@@ -36,6 +36,8 @@ const { guestAuth, guestCreateLimiter } = require('./middleware/guest')
 const { uploadQuota, storageUsedBytes, teamStorageUsedBytes, teamStorageBytes } = require('./middleware/upload-quota')
 const collaboration = require('./services/collaboration')
 const teams = require('./services/teams')
+const accountDeletion = require('./services/account-deletion')
+const { writeAccountExport } = require('./services/account-export')
 const emailService = require('./services/email')
 const { teamInviteEmail } = require('./services/team-invite-email')
 const teamSpace = require('./services/team-space')
@@ -777,6 +779,40 @@ app.get('/api/plugin-files/:pluginId/:version/*', async (req, res) => {
   try { await sendPluginVersionFile(req, res, req.params[0]) } catch (err) { res.status(500).json({ error: safeErrorMessage(err) }) }
 })
 
+// "Download everything" (services/account-export.js). A signed-in POST to
+// /api/me/export makes a short-lived link, so the browser downloads the zip
+// itself, streamed, rather than holding it in memory first.
+const EXPORT_TICKET_MS = 5 * 60 * 1000
+const exportTickets = new Map() // ticket -> { userId, expires }
+const exportsRunning = new Set() // users with an export being written
+if (IS_CLOUD) {
+  app.get('/api/account-export/:ticket', async (req, res) => {
+    const ticket = exportTickets.get(req.params.ticket)
+    exportTickets.delete(req.params.ticket)
+    if (!ticket || ticket.expires < Date.now()) return res.status(404).json({ error: 'This download link has expired. Start the download again.' })
+    if (exportsRunning.has(ticket.userId)) return res.status(429).json({ error: 'A download of your account is already running' })
+    exportsRunning.add(ticket.userId)
+    const day = new Date().toISOString().slice(0, 10)
+    res.setHeader('Content-Type', 'application/zip')
+    res.setHeader('Content-Disposition', `attachment; filename="parallax-export-${day}.zip"`)
+    res.setHeader('Cache-Control', 'private, no-store')
+    try {
+      await writeAccountExport(storage, ticket.userId, res, {
+        deckJson: id => storage.getPresentation(id, ticket.userId),
+        deckHtml: async deck => generateRevealHTML(deck, { deckData: await deckData(deck, ticket.userId) }),
+        localFile: uploadsFile,
+        dataDir: DATA_DIR,
+      })
+    } catch (err) {
+      console.error('Account export failed:', err.message)
+      if (!res.headersSent) res.status(500).json({ error: safeErrorMessage(err) })
+      else res.destroy(err)
+    } finally {
+      exportsRunning.delete(ticket.userId)
+    }
+  })
+}
+
 // Protect all /api routes in cloud mode, but for the slide feed of a live
 // session, which its audience follows without signing in
 const LIVE_FEED = /^\/live\/[^/]+\/(stream|status)$/
@@ -850,6 +886,8 @@ app.get('/api/me', async (req, res) => {
       isAdmin: isAdmin(req),
       // The sign-up questions, not answered yet (services/signup-survey.js)
       survey: { pending: !req.isGuest && !!req.userId && await signupSurvey.isPending(storage, req.userId) },
+      // When the account is to be deleted, if its owner asked (services/account-deletion.js)
+      deletionScheduledAt: await deletionScheduledAt(req.userId),
     })
   } catch (err) { res.status(500).json({ error: safeErrorMessage(err) }) }
 })
@@ -875,6 +913,64 @@ app.get('/api/me/survey', surveyRoute(async (req, res) => {
 
 app.put('/api/me/survey', surveyRoute(async (req, res) => {
   res.json({ answers: await signupSurvey.saveAnswers(storage, req.userId, req.body || {}) })
+}))
+
+// --- Your data: download everything, and delete the account (cloud only,
+// signed-in accounts; services/account-export.js, services/account-deletion.js)
+async function deletionScheduledAt(userId) {
+  if (!storage.query || !userId) return null
+  const { rows } = await storage.query('SELECT deletion_scheduled_at FROM users WHERE id = $1', [userId])
+  return rows[0]?.deletion_scheduled_at ? rows[0].deletion_scheduled_at.toISOString() : null
+}
+function accountRoute(handler) {
+  return async (req, res) => {
+    if (!IS_CLOUD || !storage.query || req.isGuest || !req.userId) return res.status(404).json({ error: 'Not found' })
+    try {
+      await handler(req, res)
+    } catch (err) {
+      if (err instanceof accountDeletion.AccountError) {
+        return res.status(err.status).json({ error: err.message, ...(err.blockingTeams ? { blockingTeams: err.blockingTeams } : {}) })
+      }
+      console.error('Account route error:', err.message)
+      res.status(500).json({ error: safeErrorMessage(err) })
+    }
+  }
+}
+
+// POST /api/me/export: a link that downloads the account as a zip, for 5 minutes
+app.post('/api/me/export', accountRoute(async (req, res) => {
+  for (const [t, v] of exportTickets) if (v.expires < Date.now()) exportTickets.delete(t)
+  const ticket = crypto.randomBytes(24).toString('base64url')
+  exportTickets.set(ticket, { userId: req.userId, expires: Date.now() + EXPORT_TICKET_MS })
+  res.json({ url: `/api/account-export/${ticket}` })
+}))
+
+// GET: what deleting would take, and the date if asked; POST { confirm: email }
+// schedules it; DELETE keeps the account
+app.get('/api/me/deletion', accountRoute(async (req, res) => {
+  res.json(await accountDeletion.deletionSummary(storage, req.userId))
+}))
+app.post('/api/me/deletion', accountRoute(async (req, res) => {
+  const summary = await accountDeletion.requestDeletion(storage, req.userId, { confirm: req.body?.confirm })
+  console.log(`Account ${req.userId} scheduled for deletion on ${summary.scheduledAt}`)
+  if (emailService.isEnabled()) {
+    const day = new Date(summary.scheduledAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+    emailService.send({
+      to: summary.email,
+      subject: 'Your Parallax account will be deleted',
+      text: `You asked to delete your Parallax account. It and everything in it will be deleted on ${day}.\n\n`
+        + `Changed your mind? Sign in at ${req.headers.origin || 'https://parallax-presentations.com'}/dashboard before then and choose Keep my account.\n\n`
+        + 'You can still download everything from Your data in the account menu until that date.\n',
+      replyTo: 'support@parallax-presentations.com',
+      idempotencyKey: `account-deletion-${req.userId}-${summary.scheduledAt}`,
+    }).catch(err => console.error('Deletion email failed:', err.message))
+  }
+  res.json(summary)
+}))
+app.delete('/api/me/deletion', accountRoute(async (req, res) => {
+  const summary = await accountDeletion.cancelDeletion(storage, req.userId)
+  console.log(`Account ${req.userId} kept: deletion canceled`)
+  res.json(summary)
 }))
 
 
@@ -4580,6 +4676,23 @@ if (IS_CLOUD) {
       sweepingGuests = false
     }
   }, 60 * 1000)
+
+  // Accounts whose deletion date has passed (services/account-deletion.js)
+  let sweepingAccounts = false
+  setInterval(async () => {
+    if (sweepingAccounts || !storage.query) return
+    sweepingAccounts = true
+    try {
+      const deleted = await accountDeletion.sweepDeletions(storage, {
+        clerkClient, onDeleted: user => provisionCache.delete(user.auth_id),
+      })
+      if (deleted > 0) console.log(`Cleanup: deleted ${deleted} accounts`)
+    } catch (err) {
+      console.error('Account deletion sweep error:', err.message)
+    } finally {
+      sweepingAccounts = false
+    }
+  }, 60 * 60 * 1000)
 
   // Container CPU and memory for the admin dashboard
   startSystemSampling()

@@ -363,6 +363,16 @@ export const api = {
 
   // User / plan
   getMe: () => authFetch(`${BASE}/me`).then(safeJson),
+  // Your data: a link that downloads everything as a zip, and deleting the
+  // account after its grace period (server/services/account-*.js)
+  startAccountExport: () => authFetch(`${BASE}/me/export`, { method: 'POST' }).then(r => checked(r, 'Could not start the download')),
+  getAccountDeletion: () => authFetch(`${BASE}/me/deletion`).then(r => checked(r, 'Could not load your account')),
+  requestAccountDeletion: confirm => authFetch(`${BASE}/me/deletion`, jsonBody('POST', { confirm })).then(async r => {
+    const b = await safeJson(r)
+    if (!r.ok) throw Object.assign(new Error(b.error || 'Could not delete your account'), { blockingTeams: b.blockingTeams || [] })
+    return b
+  }),
+  cancelAccountDeletion: () => authFetch(`${BASE}/me/deletion`, { method: 'DELETE' }).then(r => checked(r, 'Could not keep your account')),
 
   // Share links
   enableShare: (id) => authFetch(`${BASE}/presentations/${id}/share`, { method: 'POST' }).then(safeJson),

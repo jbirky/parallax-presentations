@@ -6,7 +6,7 @@ Parallax is a presentation editor for science and teaching, run by Jess Birky. T
 
 If you run Parallax yourself, on your own server or as the desktop app, your presentations stay where you run it, and this policy doesn't apply to them.
 
-**In short:** we collect what it takes to run your account and keep your presentations. We don't sell your data, show ads, or use ad trackers. Our analytics use no cookies. Your presentations are yours: you can export them, and ask us to delete everything.
+**In short:** we collect what it takes to run your account and keep your presentations. We don't sell your data, show ads, or use ad trackers. Our analytics use no cookies. Your presentations are yours: you can download everything, and delete your account.
 
 ## What we collect
 
@@ -80,7 +80,7 @@ Clerk uses cookies to keep you signed in, and Cloudflare may set one to tell peo
 Your data is kept in the United States. If you use Parallax from elsewhere, it's transferred there.
 
 - We keep your account and what you make while your account exists. What you delete is deleted, though copies remain in backups for a while (below).
-- If you ask us to delete your account, we delete it and everything in it within 30 days.
+- When you delete your account, from **Your data** in the account menu, it and everything in it are deleted 30 days later. Until then you can change your mind and keep it. Presentations you made in a team stay with the team, passing to its owner.
 - Backups are encrypted, and kept on a separate server we control: daily backups for 30 days, and one a month for a year. After that, deleted data is gone from them too.
 - Guest sessions are deleted after 12 hours without use.
 
@@ -90,8 +90,8 @@ The site is served over HTTPS only. AI access tokens and links are stored as has
 
 ## Your choices and rights
 
-- Change your name and picture in your account, and export your presentations from the editor.
-- Delete presentations, files and datasets, revoke AI tokens and turn off connected apps, and skip the sign-up questions.
+- Change your name and picture in your account, export a presentation from the editor, or download everything in your account at once from **Your data** in the account menu.
+- Delete presentations, files and datasets, revoke AI tokens and turn off connected apps, skip the sign-up questions, and delete your account from **Your data**.
 - Ask us for a copy of your data, to correct it, to delete it, or to stop using it for something: email support@parallax-presentations.com. We'll answer within 30 days.
 
 Depending on where you live, such as in the European Union, the United Kingdom or California, the law gives you these rights; we give them to everyone. You can also complain to your data protection authority.
