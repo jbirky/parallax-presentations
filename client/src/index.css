@@ -966,8 +966,8 @@ sup[data-cite] { font-weight: 700; }
 }
 @media (max-width: 370px) { .lp-links > button, .lp-links > a, .lp-menu > button { padding-inline: 5px; } .lp-links > .lp-signin { padding-inline: 8px; } }
 /* The smallest phones: the mark alone (the button's label still says Parallax) */
-/* Below 380px the bar has room for the mark alone, beside Sections' icon */
-@media (max-width: 380px) { .lp-nav .lp-word { display: none; } .lp-nav .px-wordmark-p { width: 24px; height: 24px; margin: 0; } }
+/* Below 400px the bar has room for the mark alone, beside Sections' icon */
+@media (max-width: 400px) { .lp-nav .lp-word { display: none; } .lp-nav .px-wordmark-p { width: 24px; height: 24px; margin: 0; } }
 
 /* Hero */
 .lp-hero { padding-block: clamp(56px, 8vw, 88px) clamp(72px, 9vw, 104px); scroll-margin-top: 80px; }
