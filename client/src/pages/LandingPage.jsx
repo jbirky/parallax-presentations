@@ -21,7 +21,7 @@
 // has analytics set up.
 
 import { useState, useEffect, useRef } from 'react'
-import { ArrowRight, ChevronLeft, ChevronRight, Moon, Sun, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Moon, Sun, X } from 'lucide-react'
 import DocsPage from '../components/DocsPage'
 import BetaBadge from '../components/BetaBadge'
 import Mark, { Wordmark } from '../components/ParallaxMark'
@@ -56,6 +56,73 @@ const COMPARED = ['PowerPoint, Google Slides', 'LaTeX Beamer', 'reveal.js', 'Par
 
 // The home tab's sections an address can name, as in /#examples
 const HOME_SECTIONS = ['top', 'features', 'examples', 'compare', 'workflow', 'practice', 'ai', 'start', 'install']
+
+// The top bar's Sections menu: the home tab's sections, in page order
+const SECTION_LINKS = [
+  ['features', 'Features'],
+  ['examples', 'Examples'],
+  ['compare', 'Compared with other tools'],
+  ['workflow', 'How it works'],
+  ['ai', 'AI agents'],
+  ['start', 'Sign up or self host'],
+  ['install', 'Download'],
+]
+
+// A menu button listing the home sections; choosing one scrolls to it (from
+// another tab too). Opens on click, or the down arrow; the arrows move
+// between items, and Escape, Tab or a click elsewhere closes it.
+function SectionsMenu({ onGo }) {
+  const [open, setOpen] = useState(false)
+  const wrap = useRef(null)
+  const button = useRef(null)
+  const items = () => [...(wrap.current?.querySelectorAll('[role="menuitem"]') || [])]
+  const focusItem = i => { const list = items(); list[(i + list.length) % list.length]?.focus() }
+
+  useEffect(() => {
+    if (!open) return
+    const away = e => { if (!wrap.current?.contains(e.target)) setOpen(false) }
+    document.addEventListener('pointerdown', away)
+    return () => document.removeEventListener('pointerdown', away)
+  }, [open])
+
+  const close = (refocus = true) => { setOpen(false); if (refocus) button.current?.focus() }
+  const onButtonKey = e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      setOpen(true)
+      const last = e.key === 'ArrowUp'
+      requestAnimationFrame(() => focusItem(last ? -1 : 0))
+    }
+  }
+  const onMenuKey = e => {
+    const at = items().indexOf(document.activeElement)
+    if (e.key === 'ArrowDown') { e.preventDefault(); focusItem(at + 1) }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); focusItem(at - 1) }
+    else if (e.key === 'Home') { e.preventDefault(); focusItem(0) }
+    else if (e.key === 'End') { e.preventDefault(); focusItem(-1) }
+    else if (e.key === 'Escape') { e.preventDefault(); close() }
+    else if (e.key === 'Tab') close(false)
+  }
+
+  return (
+    <div className="lp-menu" ref={wrap}>
+      <button type="button" ref={button} aria-haspopup="menu" aria-expanded={open} aria-controls="lp-sections-menu"
+        onClick={() => setOpen(o => !o)} onKeyDown={onButtonKey}>
+        Sections <ChevronDown size={14} aria-hidden="true" />
+      </button>
+      {open && (
+        <div className="lp-menu-list" id="lp-sections-menu" role="menu" aria-label="Sections" onKeyDown={onMenuKey}>
+          {SECTION_LINKS.map(([id, label]) => (
+            <button key={id} type="button" role="menuitem" tabIndex={-1}
+              onClick={() => { setOpen(false); onGo(id) }}>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
 
 // The built-in examples, as the server lists them
 const BUILT_IN_LIST = { hero: HERO_EXAMPLE, examples: BUILT_IN.map(e => ({ ...e, thumbnail: `/examples/thumbs/${e.slug}.jpg` })), templates: [] }
@@ -272,6 +339,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
         <div className="lp-wrap lp-nav-row">
           <button type="button" className="lp-logo" aria-label="Parallax" onClick={() => goTo('top')}><Wordmark id="nav" wordClass="lp-word" /><BetaBadge /></button>
           <div className="lp-links">
+            <SectionsMenu onGo={id => { track('section', { id, from: 'nav' }); goTo(id) }} />
             {(templates.length > 0 || tab === 'templates') && (
               <button type="button" className={tab === 'templates' ? 'on' : ''} aria-current={tab === 'templates' ? 'page' : undefined} onClick={() => { track('templates', { from: 'nav' }); switchTab('templates') }}>Templates</button>
             )}

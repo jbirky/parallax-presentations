@@ -237,6 +237,40 @@ describe('the landing page', () => {
     expect(window.location.hash).toBe('#tutorials')
   })
 
+  it('jumps to each section from the nav’s Sections menu, from another tab too', async () => {
+    track.mockClear()
+    await mount()
+    const toggle = [...el.querySelectorAll('.lp-menu > button')][0]
+    expect(toggle.textContent).toBe('Sections ')
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    expect(el.querySelector('[role="menu"]')).toBeNull()
+    await act(async () => toggle.click())
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+    const items = [...el.querySelectorAll('[role="menuitem"]')]
+    expect(items.map(b => b.textContent)).toEqual(['Features', 'Examples', 'Compared with other tools', 'How it works', 'AI agents', 'Sign up or self host', 'Download'])
+    // Every item names a section that's on the page
+    expect(['features', 'examples', 'compare', 'workflow', 'ai', 'start', 'install'].every(id => el.querySelector(`#${id}`))).toBe(true)
+    await act(async () => items[4].click())
+    expect(track).toHaveBeenLastCalledWith('section', { id: 'ai', from: 'nav' })
+    expect(el.querySelector('[role="menu"]')).toBeNull()
+
+    // From the docs, it comes back home
+    await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Docs').click())
+    expect(el.querySelector('#features')).toBeNull()
+    await act(async () => el.querySelector('.lp-menu > button').click())
+    await act(async () => [...el.querySelectorAll('[role="menuitem"]')][0].click())
+    expect(el.querySelector('#features')).not.toBeNull()
+    expect(window.location.hash).toBe('')
+
+    // Escape and a click elsewhere close it
+    await act(async () => el.querySelector('.lp-menu > button').click())
+    await act(async () => el.querySelector('[role="menu"]').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
+    expect(el.querySelector('[role="menu"]')).toBeNull()
+    await act(async () => el.querySelector('.lp-menu > button').click())
+    await act(async () => document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })))
+    expect(el.querySelector('[role="menu"]')).toBeNull()
+  })
+
   it('opens the docs in place, and comes back to a section', async () => {
     await mount()
     await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Docs').click())
