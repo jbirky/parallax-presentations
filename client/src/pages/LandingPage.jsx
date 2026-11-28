@@ -21,7 +21,7 @@
 // has analytics set up.
 
 import { useState, useEffect, useRef } from 'react'
-import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Moon, Sun, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Menu, Moon, Sun, X } from 'lucide-react'
 import DocsPage from '../components/DocsPage'
 import BetaBadge from '../components/BetaBadge'
 import Mark, { Wordmark } from '../components/ParallaxMark'
@@ -106,9 +106,11 @@ function SectionsMenu({ onGo }) {
 
   return (
     <div className="lp-menu" ref={wrap}>
-      <button type="button" ref={button} aria-haspopup="menu" aria-expanded={open} aria-controls="lp-sections-menu"
+      {/* On a phone, an icon alone, so the bar keeps its Sign in */}
+      <button type="button" ref={button} aria-haspopup="menu" aria-expanded={open} aria-controls="lp-sections-menu" aria-label="Sections"
         onClick={() => setOpen(o => !o)} onKeyDown={onButtonKey}>
-        Sections <ChevronDown size={14} aria-hidden="true" />
+        <span className="lp-menu-label">Sections</span><ChevronDown className="lp-menu-chevron" size={14} aria-hidden="true" />
+        <Menu className="lp-menu-icon" size={20} aria-hidden="true" />
       </button>
       {open && (
         <div className="lp-menu-list" id="lp-sections-menu" role="menu" aria-label="Sections" onKeyDown={onMenuKey}>

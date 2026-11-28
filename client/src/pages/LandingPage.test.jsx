@@ -241,7 +241,8 @@ describe('the landing page', () => {
     track.mockClear()
     await mount()
     const toggle = [...el.querySelectorAll('.lp-menu > button')][0]
-    expect(toggle.textContent).toBe('Sections ')
+    expect(toggle.getAttribute('aria-label')).toBe('Sections')
+    expect(toggle.querySelector('.lp-menu-label').textContent).toBe('Sections')
     expect(toggle.getAttribute('aria-expanded')).toBe('false')
     expect(el.querySelector('[role="menu"]')).toBeNull()
     await act(async () => toggle.click())
