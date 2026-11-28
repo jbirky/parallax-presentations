@@ -242,7 +242,7 @@ describe('the landing page', () => {
     await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Docs').click())
     expect(el.querySelector('.docs-stub')).not.toBeNull()
     expect(window.location.hash).toBe('#docs')
-    await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Examples').click())
+    await act(async () => el.querySelector('.lp-logo').click())
     expect(el.querySelector('.docs-stub')).toBeNull()
     expect(el.querySelector('#examples')).not.toBeNull()
   })
@@ -337,9 +337,8 @@ describe('what sets Parallax apart', () => {
     expect(ways.map(w => w.querySelector('a').getAttribute('href'))).toEqual(['https://github.com/jbirky/parallax-agent', '#docs/tutorials/ai-access', '#docs/tutorials/ai-collaborators'])
     expect(ways[0].querySelector('a').getAttribute('target')).toBe('_blank')
     expect(el.querySelector('.lp-agents-more a').getAttribute('href')).toBe('#docs/tutorials/ai-agents')
-    // The nav and the footer lead to it
-    await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'AI agents').click())
-    expect(track).toHaveBeenCalledWith('ai-agents', { from: 'nav' })
+    // The footer leads to it; the nav no longer does
+    expect([...el.querySelectorAll('.lp-links button')].map(b => b.textContent)).not.toContain('AI agents')
     expect([...el.querySelectorAll('.lp-footer button')].map(b => b.textContent)).toContain('AI agents')
   })
 

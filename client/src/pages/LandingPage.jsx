@@ -272,15 +272,10 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
         <div className="lp-wrap lp-nav-row">
           <button type="button" className="lp-logo" aria-label="Parallax" onClick={() => goTo('top')}><Wordmark id="nav" wordClass="lp-word" /><BetaBadge /></button>
           <div className="lp-links">
-            <button type="button" className="lp-wide" onClick={() => goTo('features')}>Features</button>
-            {/* On a phone, Templates takes its place; the hero's See the examples leads there */}
-            <button type="button" className={templates.length > 0 ? 'lp-mid' : undefined} onClick={() => goTo('examples')}>Examples</button>
             {(templates.length > 0 || tab === 'templates') && (
               <button type="button" className={tab === 'templates' ? 'on' : ''} aria-current={tab === 'templates' ? 'page' : undefined} onClick={() => { track('templates', { from: 'nav' }); switchTab('templates') }}>Templates</button>
             )}
             <a className="lp-wide" href="/plugins" onClick={() => track('plugins', { from: 'nav' })}>Plugins</a>
-            <button type="button" className="lp-wide" onClick={() => goTo('workflow')}>How it works</button>
-            <button type="button" className="lp-wide" onClick={() => { track('ai-agents', { from: 'nav' }); goTo('ai') }}>AI agents</button>
             <button type="button" className={tab === 'tutorials' ? 'lp-mid on' : 'lp-mid'} aria-current={tab === 'tutorials' ? 'page' : undefined} onClick={() => { track('tutorials', { from: 'nav' }); switchTab('tutorials') }}>Tutorials</button>
             <button type="button" className={tab === 'docs' ? 'on' : ''} aria-current={tab === 'docs' ? 'page' : undefined} onClick={() => { track('docs', { from: 'nav' }); switchTab('docs') }}>Docs</button>
             <a className="lp-wide" href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => track('github', { from: 'nav' })}>GitHub</a>
