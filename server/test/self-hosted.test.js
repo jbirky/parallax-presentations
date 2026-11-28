@@ -45,6 +45,18 @@ describe('the self-hosted version', () => {
   })
   after(() => server?.close())
 
+  it('reports its health: counts to this machine, only up or down through Cloudflare', async () => {
+    await call('GET', '/api/presentations')
+    const local = await call('GET', '/api/health')
+    assert.equal(local.status, 200)
+    assert.equal(local.body.ok, true)
+    assert.ok(local.body.requests.last5m.requests >= 1)
+    assert.equal(typeof local.body.queues.slideRenders, 'number')
+    const res = await fetch(base + '/api/health', { headers: { 'CF-Connecting-IP': '203.0.113.7' } })
+    assert.equal(res.headers.get('cache-control'), 'no-store')
+    assert.deepEqual(await res.json(), { ok: true, db: 'unknown' })
+  })
+
   it('opens and saves a presentation, with no version check', async () => {
     const created = await call('POST', '/api/presentations', { title: 'Local talk' })
     assert.equal(created.status, 201)

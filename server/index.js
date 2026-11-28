@@ -27,7 +27,8 @@ const {
   GUEST_IDLE_HOURS, isGuestModeEnabled, verifyTurnstile, guestSessionsMayExist,
   createGuestSession, closeGuestSession, sweepGuestSessions, endAllGuestSessions,
 } = require('./services/guest-service')
-const { startSystemSampling, recordUsage, getAdminOverview, setUserPlan } = require('./services/admin-service')
+const { startSystemSampling, systemStats, recordUsage, getAdminOverview, setUserPlan } = require('./services/admin-service')
+const { createHealth, isLocalRequest } = require('./services/health')
 const {
   loadPlans, listPlans, planFor, priceFor, assignablePlans, purchasablePlans, teamPlans, toJSON: planJSON,
   PlanError, createPlan, updatePlan, deletePlan, addPlanPrice, removePlanPrice,
@@ -133,6 +134,26 @@ async function userIdForToken(token) {
   const { rows } = await storage.query('SELECT id FROM users WHERE auth_id = $1', [sub])
   return rows[0]?.id || null
 }
+
+// Uptime and error rate (services/health.js): counts every response, so first
+const health = createHealth()
+if (storage.pool) health.watchPool(storage.pool)
+app.use(health.middleware)
+// Up, and the database answering; to a request from this machine, the
+// numbers scripts/monitor/prod-check.sh alerts on
+app.get('/api/health', (req, res) => {
+  res.set('Cache-Control', 'no-store')
+  const summary = health.summary()
+  if (!isLocalRequest(req)) return res.status(summary.ok ? 200 : 503).json(summary)
+  let liveViewers = 0
+  for (const s of liveSessions.values()) liveViewers += s.viewers.size
+  res.status(summary.ok ? 200 : 503).json(health.details({
+    container: IS_CLOUD ? systemStats() : null,
+    collab: collab ? { connections: collab.hocuspocus.getConnectionsCount(), documents: collab.hocuspocus.getDocumentsCount() } : null,
+    liveSessions: { sessions: liveSessions.size, viewers: liveViewers },
+    queues: { slideRenders: queueLength(), toolsRunning, toolsWaiting: toolQueue.length },
+  }))
+})
 
 app.use(helmetConfig())
 if (!IS_CLOUD) app.use(localOnly())
@@ -302,7 +323,7 @@ app.get('/sitemap.xml', async (req, res) => {
 // (built-in thumbnails, the molecule's structure file) is a static file.
 const examples = require('./services/landing-examples')
 const exampleData = require('./services/example-datasets')
-const { renderFirstSlide, chromiumPath, ThumbnailError } = require('./services/slide-thumbnail')
+const { renderFirstSlide, chromiumPath, queueLength, ThumbnailError } = require('./services/slide-thumbnail')
 const EXAMPLE_SLUG = /^[a-z0-9-]{1,64}$/
 const exampleHtml = new Map()
 // An example's deck page is built again when the deck changes, or the data

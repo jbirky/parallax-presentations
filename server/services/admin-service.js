@@ -208,4 +208,4 @@ async function setUserPlan(storage, planLimits, userId, plan) {
   return { previousPlan: r.plan, plan, authId: r.auth_id, hasSubscription: r.has_subscription, unexpired: r.unexpired }
 }
 
-module.exports = { startSystemSampling, recordUsage, getAdminOverview, setUserPlan }
+module.exports = { startSystemSampling, systemStats, recordUsage, getAdminOverview, setUserPlan }
