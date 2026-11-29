@@ -40792,7 +40792,8 @@ var equilibrium_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
    The title slide is a market: demand and supply crossing, the consumer's
    and producer's surplus shaded, the equilibrium price and quantity marked.
    Section slides show a price missing by less each period until it settles.
-   Presented, both are drawn in left to right as their slide opens, once.
+   Presented, both are drawn in left to right as their slide opens, once, in
+   little over a second: before the server's thumbnails are taken.
    Everywhere else (the editor, thumbnails, the PDF, print, reduced motion,
    reveal's overview) they're the finished drawing.
 
@@ -40867,7 +40868,7 @@ var equilibrium_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
   mask: var(--eq-cross-mask) 0 0 / 132px 16px no-repeat;
 }
 .deck-theme-equilibrium.reveal:not(.overview) .slides section.px-slide.present:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
-  animation: equilibrium-draw 0.9s cubic-bezier(0.3, 0.6, 0.3, 1) 0.1s both;
+  animation: equilibrium-draw 0.8s cubic-bezier(0.3, 0.6, 0.3, 1) 0.1s both;
 }
 @keyframes equilibrium-draw {
   from { clip-path: inset(0 100% 0 0); }
@@ -40898,7 +40899,7 @@ var equilibrium_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
   pointer-events: none;
   background: var(--eq-market) 0 0 / 396px 360px no-repeat;
 }
-.deck-theme-equilibrium.reveal:not(.overview) .slides section.px-slide.present[data-layout=title]:not([data-own-background])::after { animation: equilibrium-draw 1.8s cubic-bezier(0.45, 0.1, 0.3, 1) 0.25s both; }
+.deck-theme-equilibrium.reveal:not(.overview) .slides section.px-slide.present[data-layout=title]:not([data-own-background])::after { animation: equilibrium-draw 1s cubic-bezier(0.45, 0.1, 0.3, 1) 0.1s both; }
 .deck-theme-equilibrium.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2),
 .deck-theme-equilibrium .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2) {
   box-sizing: border-box;
@@ -40957,7 +40958,7 @@ var equilibrium_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
   pointer-events: none;
   background: var(--eq-ticker) 0 0 / 860px 112px no-repeat;
 }
-.deck-theme-equilibrium.reveal:not(.overview) .slides section.px-slide.present[data-layout=section-header]:not([data-own-background])::after { animation: equilibrium-draw 2.4s linear 0.25s both; }
+.deck-theme-equilibrium.reveal:not(.overview) .slides section.px-slide.present[data-layout=section-header]:not([data-own-background])::after { animation: equilibrium-draw 1.05s linear 0.1s both; }
 /* The layout's rule, in gold */
 .deck-theme-equilibrium.px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"],
 .deck-theme-equilibrium .px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"] { fill: #ffc857; }
@@ -41106,6 +41107,10 @@ var equilibrium_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 .deck-theme-equilibrium.px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]),
 .deck-theme-equilibrium .px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]) { color: #b23c1e !important; }
 
+/* Shapes' labels in the text face */
+.deck-theme-equilibrium.px-slide text:is([style*="font-family:inherit"], [style*="font-family: inherit"]),
+.deck-theme-equilibrium .px-slide text:is([style*="font-family:inherit"], [style*="font-family: inherit"]) { font-family: 'Source Sans 3', sans-serif !important; }
+
 /* Inline code: a figure on a paper label */
 .deck-theme-equilibrium .px-text :not(pre) > code {
   padding: 0.05em 0.34em 0.08em;
@@ -41249,7 +41254,7 @@ var equilibrium_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 }
 .deck-theme-equilibrium.px-slide[data-layout=big-number][data-own-background] [data-placeholder=title] h1 :is(code, em),
 .deck-theme-equilibrium .px-slide[data-layout=big-number][data-own-background] [data-placeholder=title] h1 :is(code, em) { color: inherit; outline: none; }
-.deck-theme-equilibrium.reveal:not(.overview) .slides section.px-slide.present[data-layout=big-number]:not([data-own-background]) [data-placeholder=title] h1 { animation: equilibrium-swing 1.4s cubic-bezier(0.3, 0.7, 0.4, 1) 0.1s both; }
+.deck-theme-equilibrium.reveal:not(.overview) .slides section.px-slide.present[data-layout=big-number]:not([data-own-background]) [data-placeholder=title] h1 { animation: equilibrium-swing 1s cubic-bezier(0.3, 0.7, 0.4, 1) 0.1s both; }
 @keyframes equilibrium-swing {
   0% { transform: rotate(-9deg); opacity: 0; }
   30% { transform: rotate(4deg); opacity: 1; }
