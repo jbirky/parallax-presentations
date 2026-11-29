@@ -192,6 +192,17 @@ export default function AdminPromotions() {
           </Table>
         )}
 
+        {data.email && (<>
+          <h4 style={{ fontSize: 13, margin: '22px 0 4px' }}>News email</h4>
+          <p style={ui.sub} data-testid="news-email">
+            {data.email.optedIn} {data.email.optedIn === 1 ? 'person has' : 'people have'} said yes to news and offers by email.{' '}
+            {data.email.sync
+              ? `Their choices are copied to Resend’s contacts${data.email.segment ? ' (RESEND_SEGMENT_ID)' : ''}${data.email.pending ? `; ${data.email.pending} waiting to go` : ''}. Write and send campaigns as Broadcasts in Resend, with {{{RESEND_UNSUBSCRIBE_URL}}} in each.`
+              : `Copying to Resend is off (PARALLAX_MARKETING_SYNC=on and RESEND_API_KEY turn it on)${data.email.pending ? `; ${data.email.pending} choice${data.email.pending === 1 ? '' : 's'} will go then` : ''}.`}
+            {' '}{data.email.webhook ? 'Unsubscribes and spam complaints come back through the webhook.' : 'Set RESEND_WEBHOOK_SECRET so unsubscribes in Resend come back here.'}
+          </p>
+        </>)}
+
         <h4 style={{ fontSize: 13, margin: '22px 0 4px' }}>Promotion codes</h4>
         {!data.billing ? (
           <p style={ui.sub}>Billing is switched off (PARALLAX_BILLING), so there’s no checkout to type a code at. Codes are made here once it’s on.</p>

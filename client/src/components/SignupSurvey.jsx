@@ -51,6 +51,8 @@ export default function SignupSurvey({ firstTime = false, onClose }) {
   const [other, setOther] = useState({})
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  // News and offers by email: only ever ticked by them (server/services/marketing.js)
+  const [news, setNews] = useState(false)
   const dialog = useRef(null)
 
   useEffect(() => {
@@ -89,8 +91,9 @@ export default function SignupSurvey({ firstTime = false, onClose }) {
     setBusy(true)
     setError('')
     try {
-      await api.saveSurvey(toBody(questions, picked, other))
-      onClose(true)
+      if (answeredAny) await api.saveSurvey(toBody(questions, picked, other))
+      if (news) await api.setEmailPreferences(true)
+      onClose(answeredAny)
     } catch (err) {
       setError(err.message)
       setBusy(false)
@@ -133,9 +136,13 @@ export default function SignupSurvey({ firstTime = false, onClose }) {
                 )}
               </fieldset>
             ))}
+            <label className="signup-survey-news">
+              <input type="checkbox" checked={news} onChange={e => setNews(e.target.checked)} />
+              <span>Email me news and offers from Parallax: a few times a year, and you can unsubscribe from any of them.</span>
+            </label>
             <div className="signup-survey-actions">
               <button type="button" className="btn btn-secondary" onClick={pass} disabled={busy}>{firstTime ? 'Not now' : 'Cancel'}</button>
-              <button type="submit" className="btn btn-primary" disabled={busy || !answeredAny} title={answeredAny ? undefined : 'Pick at least one answer'}>{busy ? 'Saving…' : 'Save'}</button>
+              <button type="submit" className="btn btn-primary" disabled={busy || (!answeredAny && !news)} title={answeredAny || news ? undefined : 'Pick at least one answer'}>{busy ? 'Saving…' : 'Save'}</button>
             </div>
           </form>
         )}

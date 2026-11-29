@@ -1798,6 +1798,8 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .signup-survey-choices label.picked { border-color: var(--accent); background: rgba(99,102,241,0.12); }
 .signup-survey-choices input { margin: 0; accent-color: var(--accent); }
 .signup-survey-other { margin-top: 8px; font-size: 13px; }
+.signup-survey-news { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: var(--text-secondary); margin: 0 0 14px; cursor: pointer; }
+.signup-survey-news input { margin-top: 3px; flex-shrink: 0; }
 .signup-survey-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 
 /* The sign-up answers in /admin (SurveyAnswersPanel) */

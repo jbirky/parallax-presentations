@@ -40,6 +40,7 @@ const teams = require('./services/teams')
 const accountDeletion = require('./services/account-deletion')
 const inviteRewards = require('./services/invite-rewards')
 const promotions = require('./services/promotions')
+const marketing = require('./services/marketing')
 const { writeAccountExport } = require('./services/account-export')
 const emailService = require('./services/email')
 const { teamInviteEmail } = require('./services/team-invite-email')
@@ -191,6 +192,24 @@ if (stripeService.isEnabled()) {
     } catch (err) {
       console.error('Stripe webhook error:', err.message)
       res.status(400).json({ error: err.message })
+    }
+  })
+}
+
+// Resend's webhook: unsubscribes and spam complaints for news email
+// (services/marketing.js). Raw body, for the signature.
+if (IS_CLOUD) {
+  app.post('/api/email/webhook', express.raw({ type: '*/*', limit: '1mb' }), async (req, res) => {
+    if (!process.env.RESEND_WEBHOOK_SECRET || !storage.query) return res.status(404).json({ error: 'Not found' })
+    const raw = Buffer.isBuffer(req.body) ? req.body.toString('utf8') : ''
+    if (!marketing.verifyWebhook(raw, req.headers)) return res.status(400).json({ error: 'Bad signature' })
+    try {
+      const changed = await marketing.handleWebhookEvent(storage, JSON.parse(raw))
+      if (changed) console.log(`Email webhook: ${changed} account(s) unsubscribed from news email`)
+      res.json({ received: true })
+    } catch (err) {
+      console.error('Email webhook error:', err.message)
+      res.status(500).json({ error: 'Failed' })
     }
   })
 }
@@ -924,6 +943,8 @@ app.get('/api/me', async (req, res) => {
       survey: { pending: !req.isGuest && !!req.userId && await signupSurvey.isPending(storage, req.userId) },
       // When the account is to be deleted, if its owner asked (services/account-deletion.js)
       deletionScheduledAt: await deletionScheduledAt(req.userId),
+      // Whether they said yes to news and offers by email (services/marketing.js)
+      marketingEmail: req.isGuest ? false : (await marketing.getChoice(storage, req.userId)).optedIn,
       // Pro earned by bringing people in through invite links: { days,
       // planExpiresAt, joined }, or null (services/invite-rewards.js)
       inviteRewards: req.isGuest ? null : await inviteRewards.rewardSummary(storage, req.userId),
@@ -984,6 +1005,16 @@ app.post('/api/me/export', accountRoute(async (req, res) => {
   res.json({ url: `/api/account-export/${ticket}` })
 }))
 
+// News and offers by email (services/marketing.js): GET { optedIn, at };
+// PUT { optedIn } says yes or no
+app.get('/api/me/email-preferences', accountRoute(async (req, res) => {
+  res.json(await marketing.getChoice(storage, req.userId))
+}))
+app.put('/api/me/email-preferences', accountRoute(async (req, res) => {
+  if (typeof req.body?.optedIn !== 'boolean') return res.status(400).json({ error: 'Say optedIn: true or false' })
+  res.json(await marketing.setChoice(storage, req.userId, req.body.optedIn))
+}))
+
 // GET: what deleting would take, and the date if asked; POST { confirm: email }
 // schedules it; DELETE keeps the account
 app.get('/api/me/deletion', accountRoute(async (req, res) => {
@@ -992,6 +1023,8 @@ app.get('/api/me/deletion', accountRoute(async (req, res) => {
 app.post('/api/me/deletion', accountRoute(async (req, res) => {
   const summary = await accountDeletion.requestDeletion(storage, req.userId, { confirm: req.body?.confirm })
   console.log(`Account ${req.userId} scheduled for deletion on ${summary.scheduledAt}`)
+  // Asking to delete the account stops news email at once
+  await marketing.setChoice(storage, req.userId, false).catch(err => console.error('Marketing opt-out failed:', err.message))
   if (emailService.isEnabled()) {
     const day = new Date(summary.scheduledAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
     emailService.send({
@@ -1146,6 +1179,7 @@ app.get('/api/admin/promotions', planRoute(async (req, res) => {
     maxGrantDays: promotions.MAX_GRANT_DAYS,
     plans: assignablePlans().filter(p => p !== 'free'),
     billing: stripeService.isEnabled(), codes, codesError,
+    email: await marketing.summary(storage),
   })
 }))
 
@@ -4795,7 +4829,7 @@ if (IS_CLOUD) {
     sweepingAccounts = true
     try {
       const deleted = await accountDeletion.sweepDeletions(storage, {
-        clerkClient, onDeleted: user => provisionCache.delete(user.auth_id),
+        clerkClient, onDeleted: user => provisionCache.delete(user.auth_id), forgetMarketing: marketing.forget,
       })
       if (deleted > 0) console.log(`Cleanup: deleted ${deleted} accounts`)
     } catch (err) {
@@ -4804,6 +4838,17 @@ if (IS_CLOUD) {
       sweepingAccounts = false
     }
   }, 60 * 60 * 1000)
+
+  // News-email choices waiting to be copied to Resend (services/marketing.js)
+  setInterval(async () => {
+    if (!storage.query || !marketing.syncEnabled()) return
+    try {
+      const n = await marketing.syncPending(storage)
+      if (n) console.log(`Marketing: copied ${n} email choice(s) to Resend`)
+    } catch (err) {
+      console.error('Marketing sync error:', err.message)
+    }
+  }, 10 * 60 * 1000)
 
   // Reward Pro that has ended goes back to Free (services/invite-rewards.js)
   setInterval(async () => {

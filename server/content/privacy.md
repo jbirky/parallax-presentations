@@ -1,6 +1,6 @@
 # Privacy policy
 
-_Last updated November 28, 2026_
+_Last updated November 29, 2026_
 
 Parallax is a presentation editor for science and teaching, run by Jess Birky. This policy says what the hosted service at parallax-presentations.com collects, why, who else handles it, and what you can do about it. It covers the website and editor, the MCP server that AI apps connect to, and the Parallax plugin for Claude.
 
@@ -39,7 +39,7 @@ Guest mode makes a temporary session. It and everything made in it are deleted w
 - To run the service: to show, save and sync your presentations as you and others edit them, draw slides, and export them.
 - To keep it working and safe: plan limits, preventing abuse, and fixing problems.
 - To understand how Parallax is used, in aggregate, and make it better.
-- To email you about your account, or with a team invitation someone sent you. We don't send marketing email without your consent.
+- To email you about your account, or with a team invitation someone sent you. We send news and offers only if you said yes, in the sign-up questions or Your data, and every one of them has a link to unsubscribe. Saying no in Your data stops them too.
 
 We don't sell or rent personal information, we don't show ads, and we don't use your presentations to train AI models.
 
@@ -60,7 +60,7 @@ We use these services to run Parallax. Each gets only what its job needs.
 | Amazon Web Services | The server Parallax runs on (Lightsail, Oregon) | What the app handles |
 | Neon | The database, on Amazon Web Services | Accounts, presentations and settings |
 | Stripe | Payments, once paid plans start | Billing details |
-| Resend | Email the site sends, such as team invitations | The recipient's address and the message |
+| Resend | Email the site sends, such as team invitations, and news email if you said yes | The recipient's address and the message; for news email, your address and name in its contact list, deleted with your account |
 | Google Fonts | The fonts on the site's own pages | Your IP address and browser, when a page loads its fonts |
 
 We don't share personal information with anyone else, except when the law requires it, to protect people or the service, or if Parallax changes hands, in which case we'd tell you first.

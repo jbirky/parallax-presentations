@@ -9,6 +9,7 @@ const base = () => ({
   rewards: [{ inviter: 'ada@uni.edu', invitee: 'bob@uni.edu', deck: 'Thesis talk', days: 30, grantedUntil: until, createdAt: '2026-11-29T00:00:00.000Z' }],
   totals: { rewards: 1, applied: 1, inviters: 1 },
   rewardDays: 30, maxGrantDays: 730, plans: ['pro', 'team'], billing: true, codesError: null,
+  email: { optedIn: 12, pending: 2, sync: false, segment: false, webhook: false },
   codes: [
     { id: 'promo_1', code: 'LAUNCH50', active: true, timesRedeemed: 2, maxRedemptions: 100, expiresAt: null, firstTimeOnly: true,
       coupon: { id: 'c1', percentOff: 50, amountOffCents: null, duration: 'repeating', durationMonths: 3 } },
@@ -85,6 +86,16 @@ describe('promotions in /admin', () => {
     expect(api.createPromotionCode).toHaveBeenCalledWith(expect.objectContaining({ code: 'spring25', amountOffCents: 500, duration: 'once', firstTimeOnly: false }))
     await act(async () => button('Turn off').click())
     expect(api.setPromotionCodeActive).toHaveBeenCalledWith('promo_1', false)
+    act(() => root.unmount())
+  })
+
+  it('counts the yeses to news email, and says what copying to Resend needs', async () => {
+    const { el, root } = await render()
+    const line = el.querySelector('[data-testid="news-email"]').textContent
+    expect(line).toContain('12 people have said yes')
+    expect(line).toContain('Copying to Resend is off')
+    expect(line).toContain('2 choices will go then')
+    expect(line).toContain('Set RESEND_WEBHOOK_SECRET')
     act(() => root.unmount())
   })
 

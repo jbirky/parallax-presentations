@@ -396,6 +396,8 @@ export const api = {
   // The optional sign-up questions (server/services/signup-survey.js):
   // { questions, answers }, and saving answers
   getSurvey: () => authFetch(`${BASE}/me/survey`).then(r => checked(r, 'Could not load the questions')),
+  getEmailPreferences: () => authFetch(`${BASE}/me/email-preferences`).then(r => checked(r, 'Could not load your email choice')),
+  setEmailPreferences: (optedIn) => authFetch(`${BASE}/me/email-preferences`, json('PUT', { optedIn })).then(r => checked(r, 'Could not save your email choice')),
   saveSurvey: (answers) => authFetch(`${BASE}/me/survey`, json('PUT', answers)).then(r => checked(r, 'Could not save your answers')),
   // Admins: the answers totaled, and every answer as a CSV file (a Blob)
   // Problem reports (server/services/issue-reports.js): anyone sends one;

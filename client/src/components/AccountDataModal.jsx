@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// Your data (cloud only), from the dashboard's account menu: download
-// everything in the account as one zip, and delete the account. Deleting is
+// Your data (cloud only), from the dashboard's account menu: news email yes
+// or no, download everything in the account as one zip, and delete the account. Deleting is
 // scheduled 30 days ahead (server/services/account-deletion.js): until then
 // the account works, and Keep my account cancels it. The owner of a team with
 // others in it hands the team over first, in Teams.
@@ -25,6 +25,15 @@ export default function AccountDataModal({ onClose, onChanged, onManageTeams }) 
   const [error, setError] = useState('')
 
   useEffect(() => { api.getAccountDeletion().then(setSummary).catch(err => setError(err.message)) }, [])
+
+  // News and offers by email (server/services/marketing.js)
+  const [news, setNews] = useState(null)
+  useEffect(() => { api.getEmailPreferences().then(c => setNews(c.optedIn)).catch(() => {}) }, [])
+  const toggleNews = async on => {
+    setError('')
+    setNews(on)
+    try { setNews((await api.setEmailPreferences(on)).optedIn) } catch (err) { setNews(!on); setError(err.message) }
+  }
 
   const download = async () => {
     setError('')
@@ -70,6 +79,18 @@ export default function AccountDataModal({ onClose, onChanged, onManageTeams }) 
         </div>
 
         <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <h4 style={heading}>Email</h4>
+          <label style={{ ...muted, display: 'flex', gap: 8, alignItems: 'flex-start', cursor: 'pointer' }}>
+            <input type="checkbox" checked={!!news} disabled={news === null || !!scheduled} onChange={e => toggleNews(e.target.checked)}
+              style={{ marginTop: 2, flexShrink: 0 }} aria-label="Email me news and offers" />
+            <span>
+              Email me news and offers from Parallax, a few times a year. Email about your account, such as team
+              invitations, comes either way.{scheduled ? ' Off while your account is due to be deleted.' : ''}
+            </span>
+          </label>
+        </section>
+
+        <section style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingTop: 16, borderTop: '1px solid var(--border, rgba(127,127,127,0.25))' }}>
           <h4 style={heading}>Download everything</h4>
           <p style={muted}>
             One zip of your account: each presentation as Parallax saves it and as a web page, with its files,
