@@ -131,6 +131,7 @@ const THEME_TOGGLE = `(function () {
 // the shared ones.
 function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], main, styles = '', script = '' }) {
   const links = nav.map(n => {
+    if (n === SECTIONS) return sectionsMenu()
     const { href, text, hide, current, external } = Array.isArray(n) ? { href: n[0], text: n[1], hide: n[2] } : n
     const cls = hide === 'wide' || hide === 'mid' ? hide : hide ? 'hide' : ''
     return `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}"${current ? ` aria-current="${esc(current)}"` : ''}${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(text)}</a>`
@@ -207,6 +208,18 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
       footer { border-top: 1px solid var(--line); padding-block: 32px; color: var(--faint); font-size: 13.5px; }
       footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
       footer a { color: var(--soft); }
+      /* The Sections menu, as the landing page's: a list under its button */
+      .sections { position: relative; }
+      .sections > summary { display: inline-flex; align-items: center; gap: 4px; padding: 12px 10px; font-size: 14.5px; font-weight: 500; white-space: nowrap; cursor: pointer; list-style: none; text-underline-offset: 7px; text-decoration-thickness: 2px; }
+      .sections > summary::-webkit-details-marker { display: none; }
+      .sections > summary:hover { text-decoration: underline; text-decoration-color: var(--edge); }
+      .sections > summary .chev { width: 14px; height: 14px; transition: transform 0.15s; }
+      .sections[open] > summary .chev { transform: rotate(180deg); }
+      .sections > summary .icon { display: none; width: 20px; height: 20px; }
+      .sections > div { position: absolute; top: calc(100% + 2px); left: 0; z-index: 10; min-width: 230px; display: flex; flex-direction: column; padding: 6px; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28); }
+      .sections > div a { padding: 10px 12px; font-size: 14.5px; text-decoration: none; white-space: nowrap; }
+      .sections > div a:hover, .sections > div a:focus-visible { background: var(--line); outline: none; }
+      @media (max-width: 600px) { .sections { position: static; } .sections > div { position: fixed; top: 58px; left: 16px; right: 16px; min-width: 0; } .sections > summary { padding-inline: 6px; } .sections > summary .label-text, .sections > summary .chev { display: none; } .sections > summary .icon { display: block; } }
       @media (max-width: 680px) { nav .hide { display: none; } }
       @media (max-width: 960px) { nav .wide { display: none; } }
       @media (max-width: 600px) { nav .mid { display: none; } }
@@ -244,22 +257,34 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
 `
 }
 
+// The landing page's Sections menu (SECTION_LINKS in
+// client/src/pages/LandingPage.jsx): its home tab's sections, by their ids
+// there, which it scrolls to. A <details>, so it needs no script.
+const SECTION_LINKS = [
+  ['features', 'Features'],
+  ['examples', 'Examples'],
+  ['compare', 'Compared with other tools'],
+  ['workflow', 'How it works'],
+  ['ai', 'AI agents'],
+  ['start', 'Sign up or self host'],
+  ['install', 'Download'],
+]
+const SECTIONS = Symbol('sections')
+const sectionsMenu = () => `<details class="sections"><summary aria-label="Sections"><span class="label-text">Sections</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><div>${SECTION_LINKS.map(([id, text]) => `<a href="/#${id}">${esc(text)}</a>`).join('')}</div></details>`
+
 // The landing page's tabs, in its order (client/src/pages/LandingPage.jsx),
-// to its sections by their ids there, which it scrolls to; `href` is the
-// tab of the page they head, marked with `current` (its aria-current). For
-// the hosted site's pages, where there are a landing page, templates and a
-// sign-in: SIGN_IN ends their header
+// after its Sections menu; `href` is the tab of the page they head, marked
+// with `current` (its aria-current). For the hosted site's pages, where
+// there are a landing page, templates and a sign-in: SIGN_IN ends their header
 const LANDING_TABS = [
-  { href: '/#features', text: 'Features', hide: 'wide' },
-  { href: '/#examples', text: 'Examples', hide: 'mid' },
+  SECTIONS,
   { href: '/#templates', text: 'Templates' },
   { href: '/plugins', text: 'Plugins', hide: 'wide' },
-  { href: '/#workflow', text: 'How it works', hide: 'wide' },
-  { href: '/#ai', text: 'AI agents', hide: 'wide' },
+  { href: '/#tutorials', text: 'Tutorials', hide: 'mid' },
   { href: '/#docs', text: 'Docs' },
   { href: 'https://github.com/jbirky/parallax-presentations', text: 'GitHub', hide: 'wide', external: true },
 ]
-const landingTabs = (href, current = 'true') => LANDING_TABS.map(n => (n.href === href ? { ...n, current } : n))
+const landingTabs = (href, current = 'true') => LANDING_TABS.map(n => (n !== SECTIONS && n.href === href ? { ...n, current } : n))
 const SIGN_IN = ['/sign-in', 'Sign in']
 
 // Scales a page's 960 × 540 deck, or a w × h element, in #slide to the page's width
@@ -307,7 +332,7 @@ function examplePage({ origin, example: e, others, guestEnabled, analytics, inde
     : `<a class="btn primary" href="/" data-umami-event="sign-in" data-umami-event-from="example-page">Make your own with Parallax</a>`
   return sitePage({
     meta, analytics,
-    ...(cloud ? { nav: landingTabs('/#examples'), end: SIGN_IN } : { nav: [['/#examples', 'All examples', true], ['/plugins', 'Plugins', true], ['/#docs', 'Docs', true]] }),
+    ...(cloud ? { nav: landingTabs(null), end: SIGN_IN } : { nav: [['/#examples', 'All examples', true], ['/plugins', 'Plugins', true], ['/#docs', 'Docs', true]] }),
     styles: MORE_STYLES,
     main: `
       ${e.field ? `<div class="label">${esc(e.field)}</div>` : ''}

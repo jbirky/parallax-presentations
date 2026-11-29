@@ -99,12 +99,18 @@ describe('what link previews and search engines see', () => {
   it('heads the hosted site’s example and template pages with the landing page’s tabs', () => {
     const tabsOf = html => {
       const nav = html.match(/<nav aria-label="Main">([\s\S]*?)<\/nav>/)[1]
-      return { nav, tabs: [...nav.matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map(m => m[1]) }
+      const menu = nav.match(/<details class="sections">([\s\S]*?)<\/details>/)?.[1] || ''
+      const links = text => [...text.matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map(m => m[1])
+      return { nav, tabs: links(nav.replace(menu, '')), sections: links(menu) }
     }
-    const landing = ['Features', 'Examples', 'Templates', 'Plugins', 'How it works', 'AI agents', 'Docs', 'GitHub', 'Sign in']
+    // As the landing page's nav: its Sections menu, then its tabs
+    const landing = ['Templates', 'Plugins', 'Tutorials', 'Docs', 'GitHub', 'Sign in']
+    const sections = ['Features', 'Examples', 'Compared with other tools', 'How it works', 'AI agents', 'Sign up or self host', 'Download']
     const ex = tabsOf(examplePage({ origin, example, others: [], guestEnabled: true, analytics: null, index: false, cloud: true }))
     assert.deepEqual(ex.tabs, landing)
-    assert.match(ex.nav, /<a class="mid" href="\/#examples" aria-current="true">Examples<\/a>/)
+    assert.deepEqual(ex.sections, sections)
+    assert.match(ex.nav, /<a href="\/#examples">Examples<\/a>/)
+    assert.match(ex.nav, /<a class="mid" href="\/#tutorials">Tutorials<\/a>/)
     assert.match(ex.nav, /<a class="btn" href="\/sign-in">Sign in<\/a>/)
     const template = { slug: 'lecture', field: 'Teaching', title: 'Physics lecture', desc: '', tags: [], thumbnail: null, background: null }
     const facts = { theme: { label: 'Bauhaus' }, colors: [], fonts: { text: 'Jost', heading: 'Jost' }, sizes: [], slides: [{ title: 'Forces', layout: '', kinds: [] }], contents: [] }
