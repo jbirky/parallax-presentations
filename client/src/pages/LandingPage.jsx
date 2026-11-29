@@ -270,6 +270,13 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
   const [field, setField] = useState('All')
   // The page of example cards showing, EXAMPLES_PER_PAGE to a page
   const [examplePage, setExamplePage] = useState(0)
+  const exampleGrid = useRef(null)
+  // Another page of cards, with the grid's top back in view if it was scrolled past
+  const turnExamplePage = n => {
+    setExamplePage(n)
+    const g = exampleGrid.current
+    if (g && g.getBoundingClientRect().top < 0) g.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  }
   const [viewing, setViewing] = useState(null)
   const [templateField, setTemplateField] = useState('All')
   const [scrollTo, setScrollTo] = useState(null)
@@ -460,7 +467,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                   </button>
                 ))}
               </div>
-              <div className="lp-grid lp-grid-3">
+              <div className="lp-grid lp-grid-3" ref={exampleGrid}>
                 {shown.slice(pageFirst, pageFirst + EXAMPLES_PER_PAGE).map((e, k) => { const i = pageFirst + k; return (
                   <a key={e.slug} href={`/examples/${e.slug}`} className="lp-card" aria-label={`${e.title}, ${e.field}: open the live deck`} onClick={ev => {
                     // A link to the example's page, for new tabs and search engines; a click opens it here
@@ -484,11 +491,11 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
               </div>
               {examplePages > 1 && (
                 <nav className="lp-pager" aria-label="Example pages">
-                  <button type="button" aria-label="Previous examples" disabled={pageAt === 0} onClick={() => setExamplePage(pageAt - 1)}>‹</button>
+                  <button type="button" aria-label="Previous examples" disabled={pageAt === 0} onClick={() => turnExamplePage(pageAt - 1)}>‹</button>
                   {Array.from({ length: examplePages }, (_, n) => (
-                    <button key={n} type="button" aria-label={`Examples page ${n + 1}`} aria-current={n === pageAt ? 'page' : undefined} onClick={() => { track('example-page', { page: n + 1 }); setExamplePage(n) }}>{n + 1}</button>
+                    <button key={n} type="button" aria-label={`Examples page ${n + 1}`} aria-current={n === pageAt ? 'page' : undefined} onClick={() => { track('example-page', { page: n + 1 }); turnExamplePage(n) }}>{n + 1}</button>
                   ))}
-                  <button type="button" aria-label="Next examples" disabled={pageAt === examplePages - 1} onClick={() => setExamplePage(pageAt + 1)}>›</button>
+                  <button type="button" aria-label="Next examples" disabled={pageAt === examplePages - 1} onClick={() => turnExamplePage(pageAt + 1)}>›</button>
                 </nav>
               )}
             </div>
