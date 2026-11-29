@@ -409,6 +409,11 @@ export const api = {
   getEducationDomains: () => authFetch(`${BASE}/admin/education-domains`).then(r => checked(r, 'Could not load the school domains')),
   addEducationDomain: (domain, note) => authFetch(`${BASE}/admin/education-domains`, json('POST', { domain, note })).then(r => checked(r, 'Could not add the domain')),
   dropEducationDomain: (domain) => authFetch(`${BASE}/admin/education-domains/${encodeURIComponent(domain)}`, { method: 'DELETE' }).then(r => checked(r, 'Could not take the domain off')),
+  getPromotions: () => authFetch(`${BASE}/admin/promotions`).then(r => checked(r, 'Could not load the promotions')),
+  grantPlan: (body) => authFetch(`${BASE}/admin/promotions/grants`, json('POST', body)).then(r => checked(r, 'Could not give the plan')),
+  endGrant: (userId) => authFetch(`${BASE}/admin/promotions/grants/${userId}`, { method: 'DELETE' }).then(r => checked(r, 'Could not end the plan')),
+  createPromotionCode: (body) => authFetch(`${BASE}/admin/promotions/codes`, json('POST', body)).then(r => checked(r, 'Could not make the code')),
+  setPromotionCodeActive: (id, active) => authFetch(`${BASE}/admin/promotions/codes/${encodeURIComponent(id)}`, json('PATCH', { active })).then(r => checked(r, 'Could not change the code')),
   // What checkout takes off: { promotionCodes, education: { percentOff, …, eligible, domain } | null }
   getBillingDiscounts: () => authFetch(`${BASE}/billing/discounts`).then(r => checked(r, 'Could not load discounts')),
   getBillingStatus: () => authFetch(`${BASE}/billing/status`).then(safeJson),

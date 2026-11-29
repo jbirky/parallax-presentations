@@ -39,6 +39,7 @@ const collaboration = require('./services/collaboration')
 const teams = require('./services/teams')
 const accountDeletion = require('./services/account-deletion')
 const inviteRewards = require('./services/invite-rewards')
+const promotions = require('./services/promotions')
 const { writeAccountExport } = require('./services/account-export')
 const emailService = require('./services/email')
 const { teamInviteEmail } = require('./services/team-invite-email')
@@ -1067,7 +1068,7 @@ function planRoute(handler) {
     try {
       await handler(req, res)
     } catch (err) {
-      if (err instanceof PlanError || err instanceof education.EducationError) return res.status(err.status).json({ error: err.message })
+      if (err instanceof PlanError || err instanceof education.EducationError || err instanceof promotions.PromotionError) return res.status(err.status).json({ error: err.message })
       console.error('Plan edit error:', err.message)
       res.status(500).json({ error: safeErrorMessage(err) })
     }
@@ -1128,6 +1129,61 @@ app.delete('/api/admin/education-domains/:domain', planRoute(async (req, res) =>
   await education.removeDomain(storage, req.params.domain)
   console.log(`Admin removed education domain ${req.params.domain}`)
   res.json({ success: true })
+}))
+
+// Promotions (services/promotions.js): GET lists accounts on a plan for a set
+// time, invite rewards, the reward's length, and Stripe promotion codes (null
+// while billing is off; codesError when Stripe failed).
+app.get('/api/admin/promotions', planRoute(async (req, res) => {
+  let codes = null, codesError = null
+  if (stripeService.isEnabled()) {
+    try { codes = await promotions.listCodes(stripeService.getStripe()) } catch (err) { codesError = safeErrorMessage(err) }
+  }
+  res.json({
+    temporary: await promotions.listTemporaryPlans(storage),
+    ...(await promotions.listInviteRewards(storage)),
+    rewardDays: inviteRewards.rewardDays(),
+    maxGrantDays: promotions.MAX_GRANT_DAYS,
+    plans: assignablePlans().filter(p => p !== 'free'),
+    billing: stripeService.isEnabled(), codes, codesError,
+  })
+}))
+
+// Body: { email | userId, plan, days, note? }: the plan for that many days,
+// then back to Free
+app.post('/api/admin/promotions/grants', planRoute(async (req, res) => {
+  const { email, userId, plan, days, note } = req.body || {}
+  const grant = await promotions.grantPlan(storage, { email, userId, plan, days, note, grantedBy: req.userId }, assignablePlans())
+  if (grant.authId) provisionCache.delete(grant.authId)
+  console.log(`Admin gave ${grant.email} ${grant.plan} until ${grant.until}`)
+  const { authId, ...rest } = grant
+  res.status(201).json(rest)
+}))
+
+// Ends an account's plan for a set time now
+app.delete('/api/admin/promotions/grants/:userId', planRoute(async (req, res) => {
+  if (!isValidUUID(req.params.userId)) return res.status(400).json({ error: 'Invalid id' })
+  const authId = await promotions.endGrant(storage, req.params.userId)
+  if (authId === null) return res.status(404).json({ error: 'That account has no plan for a set time' })
+  provisionCache.delete(authId)
+  console.log(`Admin ended the plan for a set time of ${req.params.userId}`)
+  res.json({ success: true })
+}))
+
+// Stripe promotion codes: POST makes a coupon and its code; PATCH { active }
+// turns one off or back on
+app.post('/api/admin/promotions/codes', planRoute(async (req, res) => {
+  if (!stripeService.isEnabled()) return res.status(409).json({ error: 'Billing is switched off (PARALLAX_BILLING)' })
+  const code = await promotions.createCode(stripeService.getStripe(), req.body || {})
+  console.log(`Admin made promotion code ${code.code}`)
+  res.status(201).json(code)
+}))
+
+app.patch('/api/admin/promotions/codes/:id', planRoute(async (req, res) => {
+  if (!stripeService.isEnabled()) return res.status(409).json({ error: 'Billing is switched off (PARALLAX_BILLING)' })
+  const code = await promotions.setCodeActive(stripeService.getStripe(), req.params.id, req.body?.active)
+  console.log(`Admin turned promotion code ${code.code} ${code.active ? 'on' : 'off'}`)
+  res.json(code)
 }))
 
 // The sign-up answers, for admins: GET /api/admin/survey totals them;
