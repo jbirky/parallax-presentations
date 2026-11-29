@@ -16,7 +16,7 @@ import Table from '@tiptap/extension-table'
 import TableRow from '@tiptap/extension-table-row'
 import TableHeader from '@tiptap/extension-table-header'
 import TableCell from '@tiptap/extension-table-cell'
-import { ChevronLeft, Pencil, List, ChevronDown, Play, Timer, ListChecks, Github, Settings, Check, X, Search, Share2, CloudUpload, Bot, Video, Music, Clock, History, Monitor, FileText, Users, Type, Box, Code2, Star, Minus, LayoutGrid, Puzzle, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend, Activity, ChartGantt, DraftingCompass, FlaskConical, Grid3x3, Globe, FileCode } from 'lucide-react'
+import { ChevronLeft, Pencil, List, ChevronDown, Play, Timer, ListChecks, Github, Settings, Check, X, Search, Share2, CloudUpload, Bot, Video, Music, Clock, History, Monitor, FileText, Users, Type, Box, Code2, Star, Minus, LayoutGrid, Puzzle, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend, Activity, ChartGantt, Aperture, DraftingCompass, FlaskConical, Grid3x3, Globe, FileCode } from 'lucide-react'
 import { api, getAuthToken } from '../utils/api'
 import { connectLive } from '../utils/liveDeck'
 import { peersFrom, distinctPeople, peopleBySlide, elementsInUse, editorOf, shouldLetGo, editingMessage } from '../utils/presence'
@@ -98,8 +98,10 @@ import { FREEBODY_FIELDS } from '../utils/freebodySolve'
 import { defaultVenn, vennBox, VENN_FIELDS } from '../utils/vennDiagram'
 import TimingEditorModal from '../components/TimingEditorModal'
 import GanttEditorModal from '../components/GanttEditorModal'
+import OpticsEditorModal from '../components/OpticsEditorModal'
 import { defaultTiming, timingBox, TIMING_FIELDS } from '../utils/timingDiagram'
 import { defaultGantt, ganttBox, GANTT_FIELDS } from '../utils/ganttChart'
+import { defaultOptics, opticsBox, OPTICS_FIELDS } from '../utils/opticsDiagram'
 import GeometryEditorModal from '../components/GeometryEditorModal'
 import { defaultGeometry, GEOMETRY_FIELDS, GEOMETRY_SIZE } from '../utils/geometryDiagram'
 import BibliographyModal from '../components/BibliographyModal'
@@ -399,6 +401,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   const [vennEditor, setVennEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
   const [timingEditor, setTimingEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
   const [ganttEditor, setGanttEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
+  const [opticsEditor, setOpticsEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
   const [geometryEditor, setGeometryEditor] = useState(null) // { elementId (null for a new one), diagram, size, slideBg }
   const [moleculePicker, setMoleculePicker] = useState(null) // { elementId (null for a new one) }
   const [liveSession, setLiveSession] = useState(null) // { sessionId, url }
@@ -743,7 +746,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   // Editing live: tell the others where this tab is, what it has selected,
   // and what it has open (the text box being typed in, or an element editor)
   const openElementId = editingElementId || htmlEditorState?.elementId || p5EditorState?.elementId || codeEditorState?.elementId
-    || latexEditorState?.elementId || tikzEditor?.elementId || graphEditor?.elementId || equationEditor?.elementId || feynmanEditor?.elementId || circuitEditor?.elementId || logicEditor?.elementId || freebodyEditor?.elementId || vennEditor?.elementId || timingEditor?.elementId || ganttEditor?.elementId || geometryEditor?.elementId || moleculePicker?.elementId || recording?.elementId || null
+    || latexEditorState?.elementId || tikzEditor?.elementId || graphEditor?.elementId || equationEditor?.elementId || feynmanEditor?.elementId || circuitEditor?.elementId || logicEditor?.elementId || freebodyEditor?.elementId || vennEditor?.elementId || timingEditor?.elementId || ganttEditor?.elementId || opticsEditor?.elementId || geometryEditor?.elementId || moleculePicker?.elementId || recording?.elementId || null
   useEffect(() => {
     const awareness = live?.synced && liveRef.current?.awareness
     if (!awareness) return
@@ -1828,6 +1831,42 @@ function draw() {
     }
     setGanttEditor(null)
   }, [ganttEditor, presentation, updateElement, slideW, slideH])
+
+  const addOptics = useCallback(() => {
+    setOpticsEditor({ elementId: null, diagram: defaultOptics(slideIsDark()), slideBg: slideBackdrop() })
+  }, [slideIsDark, slideBackdrop])
+
+  const openOpticsEditor = useCallback((elementId) => {
+    const element = presentation?.slides[currentSlideIndexRef.current]?.elements?.find(el => el.id === elementId)
+    if (!element || element.type !== 'raydiagram' || heldByOther(elementId)) return
+    const diagram = {}
+    for (const key of OPTICS_FIELDS) if (element[key] !== undefined) diagram[key] = element[key]
+    setOpticsEditor({ elementId, diagram, slideBg: slideBackdrop() })
+  }, [presentation, slideBackdrop])
+
+  const saveOptics = useCallback((diagram) => {
+    const elementId = opticsEditor?.elementId
+    const box = opticsBox(diagram)
+    if (elementId) {
+      const element = presentation?.slides[currentSlideIndexRef.current]?.elements?.find(el => el.id === elementId)
+      // Keep its width; its height follows the diagram's new shape
+      const w = element?.width || Math.round(box.w)
+      updateElement(elementId, { ...diagram, height: Math.max(20, Math.round(w * box.h / box.w)) })
+    } else {
+      const fit = Math.min(1, (slideW * 0.9) / box.w, (slideH * 0.82) / box.h)
+      const w = Math.round(box.w * fit), h = Math.round(box.h * fit)
+      const newEl = {
+        id: crypto.randomUUID(), type: 'raydiagram', x: Math.round((slideW - w) / 2), y: Math.round((slideH - h) / 2),
+        width: w, height: h, zIndex: 2, ...diagram,
+      }
+      setPresentation(prev => {
+        if (!prev) return prev
+        return { ...prev, slides: prev.slides.map((s, i) => i === currentSlideIndexRef.current ? { ...s, elements: [...(s.elements || []), newEl] } : s) }
+      })
+      setSelectedElementIds([newEl.id])
+    }
+    setOpticsEditor(null)
+  }, [opticsEditor, presentation, updateElement, slideW, slideH])
 
   const addGeometry = useCallback(() => {
     setGeometryEditor({ elementId: null, diagram: defaultGeometry(slideIsDark()), size: GEOMETRY_SIZE, slideBg: slideBackdrop() })
@@ -3349,6 +3388,7 @@ function draw() {
     { label: 'Free-body diagram', icon: <ArrowDownToDot size={14} />, title: 'A body and the forces on it', keywords: 'forces physics mechanics', action: addFreebody },
     { label: 'Venn diagram', icon: <Blend size={14} />, title: 'Sets shaded from an expression or by clicking regions', keywords: 'sets', action: addVenn },
     { label: 'Timing diagram', icon: <Activity size={14} />, title: 'Clock, signal and bus waveforms', keywords: 'wavedrom waveform', action: addTiming },
+    { label: 'Ray diagram', icon: <Aperture size={14} />, title: 'Lenses, mirrors, prisms and glass, with every ray traced and the image found', keywords: 'optics lens mirror refraction snell prism', action: addOptics },
     { label: 'Gantt chart', icon: <ChartGantt size={14} />, title: 'Tasks on a timeline, with milestones and dependencies', keywords: 'schedule timeline project plan mermaid', action: addGantt },
     { label: 'Geometry', icon: <DraftingCompass size={14} />, title: 'Ruler-and-compass constructions', keywords: 'construction geogebra', action: addGeometry },
     { label: 'Molecule', icon: <FlaskConical size={14} />, title: 'A 3D structure from PubChem, the Protein Data Bank or a file', keywords: 'chemistry protein', action: addMolecule },
@@ -5116,6 +5156,7 @@ function draw() {
               onOpenVennEditor={openVennEditor}
               onOpenTimingEditor={openTimingEditor}
               onOpenGanttEditor={openGanttEditor}
+              onOpenOpticsEditor={openOpticsEditor}
               onOpenGeometryEditor={openGeometryEditor}
               onAddImage={async (file, dropX, dropY) => {
                 try {
@@ -5180,6 +5221,7 @@ function draw() {
           onEditVenn={() => selectedElementId && openVennEditor(selectedElementId)}
           onEditTiming={() => selectedElementId && openTimingEditor(selectedElementId)}
           onEditGantt={() => selectedElementId && openGanttEditor(selectedElementId)}
+          onEditOptics={() => selectedElementId && openOpticsEditor(selectedElementId)}
           onEditGeometry={() => selectedElementId && openGeometryEditor(selectedElementId)}
           onEditMolecule={() => selectedElementId && openMoleculePicker(selectedElementId)}
           onCiteElement={citeElement}
@@ -5590,6 +5632,16 @@ function draw() {
           isNew={!ganttEditor.elementId}
           onSave={saveGantt}
           onClose={() => setGanttEditor(null)}
+        />
+      )}
+
+      {opticsEditor && (
+        <OpticsEditorModal
+          initial={opticsEditor.diagram}
+          slideBg={opticsEditor.slideBg}
+          isNew={!opticsEditor.elementId}
+          onSave={saveOptics}
+          onClose={() => setOpticsEditor(null)}
         />
       )}
 

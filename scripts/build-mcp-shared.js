@@ -43,6 +43,7 @@ const SOURCES = {
   'client/src/utils/freebodyDiagram.js': ['FREEBODY_TEMPLATES', 'freebodyBox'],
   'client/src/utils/vennDiagram.js': ['VENN_FIELDS', 'VENN_TEMPLATES', 'vennModel', 'analyzeVenn', 'buildUp', 'vennBox'],
   'client/src/utils/timingDiagram.js': ['TIMING_FIELDS', 'TIMING_TEMPLATES', 'parseTiming', 'drawTiming', 'timingModel', 'timingBox', 'defaultTiming'],
+  'client/src/utils/opticsDiagram.js': ['OPTICS_FIELDS', 'OPTICS_TEMPLATES', 'opticsModel', 'opticsFromTemplate', 'opticsBox', 'opticsReadout', 'opticsStepCount'],
   'client/src/utils/ganttChart.js': ['GANTT_FIELDS', 'GANTT_TEMPLATES', 'parseGantt', 'ganttModel', 'ganttBox', 'ganttStepCount'],
   'client/src/utils/geometryDiagram.js': ['GEOMETRY_FIELDS', 'GEOMETRY_SIZE', 'GEOMETRY_TEMPLATES', 'geometryModel', 'geometryFromTemplate', 'fitView', 'stepsPerLine'],
   'client/src/utils/geometryEngine.js': ['GEO'],

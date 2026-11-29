@@ -3,7 +3,7 @@
 
 // The elements an AI collaborator can add beyond text boxes and shapes:
 // graphs, equations, tables, code, LaTeX, timelines, HTML embeds, and the diagrams
-// (circuits, Feynman, logic, free-body, Venn, timing, Gantt, geometry), the
+// (circuits, Feynman, logic, free-body, Venn, timing, Gantt, ray, geometry), the
 // periodic table and spherical harmonics. For each: a guide (get_element_
 // guide) saying what it takes, with examples; make(spec, cx), which checks
 // what the AI wrote, as the element's editor would, and returns the
@@ -459,6 +459,28 @@ function makeGantt(spec, cx, template) {
 }
 const readGantt = el => [`   source: ${json(clip(el.source, 400))}`, `   reveal: ${el.reveal || 'none'}${el.reveal && el.reveal !== 'none' ? ` (${shared.ganttStepCount(el)} steps)` : ''}`]
 
+const OPTICS_PART_KINDS = ['lens', 'mirror', 'flatmirror', 'block', 'prism', 'semicircle', 'glasslens', 'interface', 'stop', 'screen']
+const OPTICS_SOURCE_KINDS = ['object', 'point', 'beam', 'laser']
+function makeOptics(spec, cx, template) {
+  only(spec, 'spec', shared.OPTICS_FIELDS)
+  const start = template ? shared.opticsFromTemplate(templateOf(shared.OPTICS_TEMPLATES, template, 'raydiagram').key, { dark: cx.dark }) : {}
+  const given = plain(spec, 'spec', 40000)
+  if (!template && !Array.isArray(given.parts) && !Array.isArray(given.sources)) fail('A ray diagram needs parts (lenses, mirrors, glass) and sources (an object, a beam, a laser or a point source), or a template to start from.')
+  ;(given.parts || []).forEach((p, i) => { object(p, `parts[${i}]`); oneOf(p.kind, `parts[${i}].kind`, OPTICS_PART_KINDS) })
+  ;(given.sources || []).forEach((s, i) => { object(s, `sources[${i}]`); oneOf(s.kind, `sources[${i}].kind`, OPTICS_SOURCE_KINDS) })
+  const m = shared.opticsModel({ color: ink(cx.dark), ...start, ...given })
+  if (!m.parts.length && !m.sources.length) fail('The diagram has nothing in it: give it parts and sources.')
+  const fields = pick(m, shared.OPTICS_FIELDS)
+  const notes = shared.opticsReadout({ ...fields, type: 'raydiagram' }).map(r => `${r.title}: ${r.lines.join(' ')}`)
+  return { fields, notes }
+}
+const readOptics = el => {
+  const parts = (el.parts || []).map(p => `${p.id} ${p.kind}${p.kind === 'lens' ? ` f=${p.f}` : p.kind === 'mirror' ? ` R=${p.R}` : p.glass ? ` ${p.glass}` : ''} at x=${p.x}`)
+  const sources = (el.sources || []).map(s => `${s.id} ${s.kind} at (${s.x}, ${s.y || 0})${s.kind === 'object' ? ` h=${s.h}` : ''}`)
+  const what = shared.opticsReadout({ ...el, type: 'raydiagram' }).map(r => `${r.title}: ${r.lines.join(' ')}`)
+  return [`   parts: ${parts.join('; ') || 'none'}`, `   light: ${sources.join('; ') || 'none'}`, ...what.slice(0, 3).map(l => `   ${clip(l, 200)}`)]
+}
+
 function makeGeometry(spec, cx, template, size) {
   only(spec, 'spec', shared.GEOMETRY_FIELDS)
   const W = size.w, H = size.h
@@ -643,6 +665,19 @@ source, one item a line: title Text; dateFormat YYYY-MM-DD (the default; also DD
 
 Example: { "op": "add_element", "slide": 4, "type": "gantt", "spec": { "source": "title Survey plan\\ndateFormat YYYY-MM-DD\\nsection Observing\\nCommissioning :done, comm, 2027-01-04, 6w\\nSurvey :crit, survey, after comm, 20w\\nsection Analysis\\nPipeline :pipe, 2027-02-01, 12w\\nFirst results :milestone, after survey pipe, 0d\\ntoday 2027-03-01", "reveal": "section" } }`,
   },
+  raydiagram: {
+    label: 'Ray diagram', about: 'Geometric optics traced exactly: lenses, mirrors, prisms and glass with an object, a beam, a laser or a point source; the image found and the lens equation worked; rays drawn in at steps.',
+    keepsShape: true, make: makeOptics, templates: shared.OPTICS_TEMPLATES, size: shared.opticsBox, fit: { cap: 1, fw: 0.9, fh: 0.8 }, read: readOptics, fromTemplate: true,
+    text: `spec: { "parts": [...], "sources": [...], and optional rays, image ({ "show", "label", "step" }), captions ({ "1": "text with $math$" }), convention ("real" or "cartesian"), ambient (1 for air, 1.333 for water), dimPast }. Lengths are cm, y up, the optical axis along y = 0. Most diagrams start best from a template, with spec changing a number or two.
+
+Parts (each { "id", "kind", "x", "y", "rot" (degrees) } and): lens { f (negative: diverging), aperture (half-height), label, look: "symbol" | "shape", marks }; mirror { R (positive: concave; f = R/2), aperture, hole, exact (true: a real sphere, showing aberration), label; rot 0 faces left, 180 faces right }; flatmirror { length }; block { w, h, glass }; prism { size, apex, glass }; semicircle { r, glass }; glasslens { R1, R2, t, d, glass }; interface { glass } (the material fills the side the normal points to); stop { aperture, opening }; screen { aperture }. glass: water, acrylic, crown, flint, diamond, or an index.
+
+Sources: object { x, y, h, label, rays: [{ "kind": "parallel" | "center" | "focal" | "C" | "vertex", "on": true, "step": 1 }], fan, target (the part its textbook rays are drawn for) }; point { x, y, fan }; beam { x, y, angle, width, count, light: null | "white" (splits into colors in glass), step }; laser { x, y, angle, light (nm: 650, 532, 405), step }.
+
+The result says where the image is and works the lens or mirror equation, so check it says what the slide should.
+
+Example: { "op": "add_element", "slide": 3, "type": "raydiagram", "spec": { "parts": [ { "id": "L1", "kind": "lens", "x": 0, "f": 10, "aperture": 4, "label": "L" } ], "sources": [ { "id": "O1", "kind": "object", "x": -25, "h": 3, "rays": [ { "kind": "parallel", "on": true, "step": 1 }, { "kind": "center", "on": true, "step": 2 }, { "kind": "focal", "on": true, "step": 3 } ] } ], "image": { "show": true, "label": "I", "step": 4 } } }`,
+  },
   geometry: {
     label: 'Geometry construction', about: 'A compass-and-straightedge construction from a script, drawn in at steps; its points can be dragged when presenting.',
     make: makeGeometry, templates: shared.GEOMETRY_TEMPLATES, size: (f, cx) => { const w = Math.min(shared.GEOMETRY_SIZE.w, cx.slideW * 0.9); return { w, h: Math.round(w * shared.GEOMETRY_SIZE.h / shared.GEOMETRY_SIZE.w) } },
@@ -686,7 +721,7 @@ const FIELDS = {
   code: ['content', 'language', 'fontSize', 'borderRadius'], latex: ['content', 'textColor', 'fontSize'], html: ['content', 'steps', 'stepStart'],
   timeline: ['startDate', 'endDate', 'items', 'tickSpacing', 'lineColor', 'dotColor', 'textColor', 'fontSize'],
   ...Object.fromEntries(Object.entries(PART_DIAGRAMS).map(([type, d]) => [type, d.fields])),
-  venn: shared.VENN_FIELDS, timing: shared.TIMING_FIELDS, gantt: shared.GANTT_FIELDS, geometry: shared.GEOMETRY_FIELDS, periodic: shared.PERIODIC_FIELDS, harmonics: shared.HARMONICS_FIELDS,
+  venn: shared.VENN_FIELDS, timing: shared.TIMING_FIELDS, gantt: shared.GANTT_FIELDS, raydiagram: shared.OPTICS_FIELDS, geometry: shared.GEOMETRY_FIELDS, periodic: shared.PERIODIC_FIELDS, harmonics: shared.HARMONICS_FIELDS,
 }
 
 const TYPES = Object.keys(GUIDES)

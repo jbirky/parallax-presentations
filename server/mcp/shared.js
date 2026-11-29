@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/ganttChart.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js
+// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/opticsDiagram.js, client/src/utils/ganttChart.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js
 // and what they import; edit those, then run the script.
 
 var __create = Object.create;
@@ -250,16 +250,16 @@ var require_parse = __commonJS({
         return pre;
       }, {});
     }
-    function parse51(str7) {
+    function parse51(str8) {
       var state, res, i, m, a;
-      if (str7 === void 0) {
+      if (str8 === void 0) {
         return [];
       }
-      if (typeof str7 === "number") {
-        return [str7 + ""];
+      if (typeof str8 === "number") {
+        return [str8 + ""];
       }
-      if (typeof str7 !== "string") {
-        return [str7];
+      if (typeof str8 !== "string") {
+        return [str8];
       }
       res = [];
       state = {
@@ -271,19 +271,19 @@ var require_parse = __commonJS({
         "font-family": {}
       };
       while (true) {
-        i = str7.search(token);
+        i = str8.search(token);
         if (i === -1) {
-          res.push(["tspan", dump(state), xscape(str7)]);
+          res.push(["tspan", dump(state), xscape(str8)]);
           return res;
         }
         if (i > 0) {
-          a = str7.slice(0, i);
+          a = str8.slice(0, i);
           res.push(["tspan", dump(state), xscape(a)]);
         }
-        m = str7.match(token)[0];
+        m = str8.match(token)[0];
         update(state, trans[m]);
-        str7 = str7.slice(i + m.length);
-        if (str7.length === 0) {
+        str8 = str8.slice(i + m.length);
+        if (str8.length === 0) {
           return res;
         }
       }
@@ -297,10 +297,10 @@ var require_reparse = __commonJS({
   "node_modules/tspan/lib/reparse.js"(exports2, module2) {
     "use strict";
     var parse51 = require_parse();
-    function deDash(str7) {
-      var m = str7.match(/(\w+)-(\w)(\w+)/);
+    function deDash(str8) {
+      var m = str8.match(/(\w+)-(\w)(\w+)/);
       if (m === null) {
-        return str7;
+        return str8;
       }
       var newStr = m[1] + m[2].toUpperCase() + m[3];
       return newStr;
@@ -319,8 +319,8 @@ var require_reparse = __commonJS({
         newAttr.key = i;
         return $(tag, newAttr, body);
       }
-      return function(str7) {
-        return parse51(str7).map(reTspan);
+      return function(str8) {
+        return parse51(str8).map(reTspan);
       };
     }
     module2.exports = reparse;
@@ -1850,7 +1850,7 @@ var require_render2 = __commonJS({
       // 'hsl(215,100%,50%)'
     };
     var typeStyle = (t) => colors[t] !== void 0 ? ";fill:" + colors[t] : "";
-    var norm = (obj, other) => Object.assign(
+    var norm3 = (obj, other) => Object.assign(
       Object.keys(obj).reduce((prev, key) => {
         const val = Number(obj[key]);
         const valInt = isNaN(val) ? 0 : Math.round(val);
@@ -1879,17 +1879,17 @@ var require_render2 = __commonJS({
       }
       return ["g", tt(round(x), round(y)), ["text", props].concat(tspan.parse(body))];
     };
-    var hline = (len2, x, y) => ["line", norm({ x1: x, x2: x + len2, y1: y, y2: y })];
-    var vline = (len2, x, y) => ["line", norm({ x1: x, x2: x, y1: y, y2: y + len2 })];
-    var getLabel = (val, x, y, step, len2, rotate) => {
+    var hline = (len4, x, y) => ["line", norm3({ x1: x, x2: x + len4, y1: y, y2: y })];
+    var vline = (len4, x, y) => ["line", norm3({ x1: x, x2: x, y1: y, y2: y + len4 })];
+    var getLabel = (val, x, y, step, len4, rotate) => {
       if (typeof val !== "number") {
         return text(val, x, y, rotate);
       }
       const res = ["g", {}];
-      for (let i = 0; i < len2; i++) {
+      for (let i = 0; i < len4; i++) {
         res.push(text(
           val >> i & 1,
-          x + step * (len2 / 2 - i - 0.5),
+          x + step * (len4 / 2 - i - 0.5),
           y
         ));
       }
@@ -1954,7 +1954,7 @@ var require_render2 = __commonJS({
           if (!(opt.compact && e.type === void 0)) {
             blanks.push(["rect", Object.assign(
               {},
-              norm({
+              norm3({
                 x: step * (vflip ? lsbm : mod - msbm - 1),
                 width: step * (msbm - lsbm + 1),
                 height
@@ -1991,7 +1991,7 @@ var require_render2 = __commonJS({
       let x = width / 2 - Object.keys(legend).length / 2 * (legendSquarePadding + legendNamePadding);
       for (const key in legend) {
         const value = legend[key];
-        items.push(["rect", norm({
+        items.push(["rect", norm3({
           x,
           width: 12,
           height: 12
@@ -2859,7 +2859,7 @@ var require_render_marks = __commonJS({
       }
       return [];
     }
-    function ticktock(cxt, ref1, ref2, x, dx, y, len2) {
+    function ticktock(cxt, ref1, ref2, x, dx, y, len4) {
       let offset;
       let L = [];
       if (cxt[ref1] === void 0 || cxt[ref1][ref2] === void 0) {
@@ -2871,7 +2871,7 @@ var require_render_marks = __commonJS({
       } else if (typeof val === "number" || typeof val === "boolean") {
         offset = Number(val);
         val = [];
-        for (let i = 0; i < len2; i += 1) {
+        for (let i = 0; i < len4; i += 1) {
           val.push(i + offset);
         }
       }
@@ -2883,7 +2883,7 @@ var require_render_marks = __commonJS({
           if (isNaN(offset)) {
             L = val;
           } else {
-            for (let i = 0; i < len2; i += 1) {
+            for (let i = 0; i < len4; i += 1) {
               L[i] = i + offset;
             }
           }
@@ -2899,7 +2899,7 @@ var require_render_marks = __commonJS({
             L = val;
           } else {
             offset = step * offset;
-            for (let i = 0; i < len2; i += 1) {
+            for (let i = 0; i < len4; i += 1) {
               L[i] = (step * i + offset).toFixed(dp);
             }
           }
@@ -2914,7 +2914,7 @@ var require_render_marks = __commonJS({
         "text-anchor": "middle",
         "xml:space": "preserve"
       }];
-      for (let i = 0; i < len2; i += 1) {
+      for (let i = 0; i < len4; i += 1) {
         if (cxt[ref1] && cxt[ref1].every && (i + offset) % cxt[ref1].every != 0) {
           continue;
         }
@@ -3112,11 +3112,11 @@ var require_text_width = __commonJS({
   "node_modules/wavedrom/lib/text-width.js"(exports2, module2) {
     "use strict";
     var charWidth = require_char_width();
-    module2.exports = function(str7, size) {
+    module2.exports = function(str8, size) {
       size = size || 11;
       let width = 0;
-      for (let i = 0; i < str7.length; i++) {
-        const c = str7.charCodeAt(i);
+      for (let i = 0; i < str8.length; i++) {
+        const c = str8.charCodeAt(i);
         let w = charWidth.chars[c];
         if (w === void 0) {
           w = charWidth.other;
@@ -3544,8 +3544,8 @@ var require_render_over_under = __commonJS({
           { style: "stroke-width:3" }
         )];
         const arr = el[key].split("");
-        arr.map(function(dot2, i) {
-          if (dot2 !== "." && start !== void 0) {
+        arr.map(function(dot4, i) {
+          if (dot4 !== "." && start !== void 0) {
             res = res.concat(line(i));
             if (key === "over") {
               res.push(["path", {
@@ -3554,11 +3554,11 @@ var require_render_over_under = __commonJS({
               }]);
             }
           }
-          if (dot2 === "0") {
+          if (dot4 === "0") {
             start = void 0;
-          } else if (dot2 !== ".") {
+          } else if (dot4 !== ".") {
             start = i;
-            color = colors[dot2] || colors[1];
+            color = colors[dot4] || colors[1];
           }
         });
         if (start !== void 0) {
@@ -3740,7 +3740,7 @@ var require_render_signal = __commonJS({
       const content = parseWaveLanes(ret.lanes, lane);
       const waveLanes = renderWaveLane(content, index, lane);
       const waveGroups = renderGroups(ret.groups, index, lane);
-      const xmax = waveLanes.glengths.reduce((res, len2, i) => Math.max(res, len2 + ret.width[i]), 0);
+      const xmax = waveLanes.glengths.reduce((res, len4, i) => Math.max(res, len4 + ret.width[i]), 0);
       lane.xg = Math.ceil((xmax - lane.tgo) / lane.xs) * lane.xs;
       return insertSVGTemplate(
         index,
@@ -5061,23 +5061,23 @@ var require_util2 = __commonJS({
     exports2.urlGenerate = urlGenerate;
     var MAX_CACHED_INPUTS = 32;
     function lruMemoize(f) {
-      var cache3 = [];
+      var cache4 = [];
       return function(input) {
-        for (var i = 0; i < cache3.length; i++) {
-          if (cache3[i].input === input) {
-            var temp = cache3[0];
-            cache3[0] = cache3[i];
-            cache3[i] = temp;
-            return cache3[0].result;
+        for (var i = 0; i < cache4.length; i++) {
+          if (cache4[i].input === input) {
+            var temp = cache4[0];
+            cache4[0] = cache4[i];
+            cache4[i] = temp;
+            return cache4[0].result;
           }
         }
         var result = f(input);
-        cache3.unshift({
+        cache4.unshift({
           input,
           result
         });
-        if (cache3.length > MAX_CACHED_INPUTS) {
-          cache3.pop();
+        if (cache4.length > MAX_CACHED_INPUTS) {
+          cache4.pop();
         }
         return result;
       };
@@ -5358,8 +5358,8 @@ var require_util2 = __commonJS({
       return strcmp(mappingA.name, mappingB.name);
     }
     exports2.compareByGeneratedPositionsInflated = compareByGeneratedPositionsInflated;
-    function parseSourceMapInput(str7) {
-      return JSON.parse(str7.replace(/^\)]}'[^\n]*\n/, ""));
+    function parseSourceMapInput(str8) {
+      return JSON.parse(str8.replace(/^\)]}'[^\n]*\n/, ""));
     }
     exports2.parseSourceMapInput = parseSourceMapInput;
     function computeSourceURL(sourceRoot, sourceURL, sourceMapURL) {
@@ -5401,7 +5401,7 @@ var require_array_set = __commonJS({
     }
     ArraySet.fromArray = function ArraySet_fromArray(aArray, aAllowDuplicates) {
       var set = new ArraySet();
-      for (var i = 0, len2 = aArray.length; i < len2; i++) {
+      for (var i = 0, len4 = aArray.length; i < len4; i++) {
         set.add(aArray[i], aAllowDuplicates);
       }
       return set;
@@ -5717,7 +5717,7 @@ var require_source_map_generator = __commonJS({
       var nameIdx;
       var sourceIdx;
       var mappings = this._mappings.toArray();
-      for (var i = 0, len2 = mappings.length; i < len2; i++) {
+      for (var i = 0, len4 = mappings.length; i < len4; i++) {
         mapping = mappings[i];
         next = "";
         if (mapping.generatedLine !== previousGeneratedLine) {
@@ -5833,6 +5833,8 @@ __export(shared_exports, {
   MAX_TERMS: () => MAX_TERMS,
   MAX_THEME_CSS: () => MAX_THEME_CSS,
   MIN_SIZE: () => MIN_SIZE,
+  OPTICS_FIELDS: () => OPTICS_FIELDS,
+  OPTICS_TEMPLATES: () => OPTICS_TEMPLATES,
   PERIODIC_FIELDS: () => PERIODIC_FIELDS,
   PT: () => PT,
   PlotError: () => PlotError,
@@ -5881,6 +5883,11 @@ __export(shared_exports, {
   logicModel: () => logicModel,
   looseEnds: () => looseEnds,
   mergeBibliography: () => mergeBibliography,
+  opticsBox: () => opticsBox,
+  opticsFromTemplate: () => opticsFromTemplate,
+  opticsModel: () => opticsModel,
+  opticsReadout: () => opticsReadout,
+  opticsStepCount: () => opticsStepCount,
   panelNamed: () => panelNamed,
   panelPlot: () => panelPlot,
   parseBibtex: () => parseBibtex,
@@ -6034,9 +6041,9 @@ function topLevel(s, test) {
 function splitTop(s, test) {
   const parts = [];
   let from = 0;
-  for (const { at, len: len2 } of topLevel(s, test)) {
+  for (const { at, len: len4 } of topLevel(s, test)) {
     parts.push(s.slice(from, at));
-    from = at + len2;
+    from = at + len4;
   }
   parts.push(s.slice(from));
   return parts;
@@ -6053,8 +6060,8 @@ function parseKeyval(s) {
 }
 var RELATIVE = { textwidth: "tw", linewidth: "tw", columnwidth: "tw", hsize: "tw", paperwidth: "pw", textheight: "th", vsize: "th", paperheight: "ph" };
 var MM = { cm: 10, mm: 1, in: 25.4, pt: 0.35146, bp: 0.35278, pc: 4.2175, dd: 0.376, cc: 4.512, em: 3.87, ex: 1.7 };
-function parseLength(str7) {
-  const t = String(str7 || "").replace(/\s+/g, "");
+function parseLength(str8) {
+  const t = String(str8 || "").replace(/\s+/g, "");
   const r = /^(-?[\d.]*)\\([a-z]+)$/.exec(t);
   if (r && RELATIVE[r[2]]) return { v: r[1] === "" ? 1 : r[1] === "-" ? -1 : parseFloat(r[1]), unit: RELATIVE[r[2]] };
   const u = /^(-?[\d.]+)([a-z]{2})$/.exec(t);
@@ -6112,7 +6119,7 @@ function mathEnd(s, i, display) {
   return s.length;
 }
 function resolveOverlays(s, frameDefault = null) {
-  let counter = 1, steps = 1;
+  let counter = 1, steps2 = 1;
   const lists = [];
   let out = "", i = 0;
   const resolve = (spec2) => {
@@ -6122,7 +6129,7 @@ function resolveOverlays(s, frameDefault = null) {
       return String((sign === "+" ? counter : counter - 1) + (off ? +off : 0));
     });
     if (plus) counter++;
-    for (const n of r.split("|")[0].match(/\d+/g) || []) steps = Math.max(steps, +n);
+    for (const n of r.split("|")[0].match(/\d+/g) || []) steps2 = Math.max(steps2, +n);
     return r;
   };
   while (i < s.length) {
@@ -6153,7 +6160,7 @@ function resolveOverlays(s, frameDefault = null) {
       if (o && /^\s*\d+\s*$/.test(o.content)) counter = +o.content;
       else counter++;
       out += `\\pause[${counter}]`;
-      steps = Math.max(steps, counter);
+      steps2 = Math.max(steps2, counter);
       i = o ? o.end : cmd.end;
       continue;
     }
@@ -6210,7 +6217,7 @@ function resolveOverlays(s, frameDefault = null) {
     out += s.slice(i, cmd.end);
     i = cmd.end;
   }
-  return { text: out, steps };
+  return { text: out, steps: steps2 };
 }
 var VERBATIM_ENV = /^\\begin\{(verbatim\*?|Verbatim|BVerbatim|lstlisting|minted|semiverbatim)\}/;
 function stripComments(src, verbatim) {
@@ -6822,7 +6829,7 @@ function inline(s, marks, runs, ix) {
     flush();
     m = { ...m, ...changes };
   };
-  const sub2 = (src, mm) => {
+  const sub4 = (src, mm) => {
     flush();
     inline(src, mm, runs, ix);
   };
@@ -6841,7 +6848,7 @@ function inline(s, marks, runs, ix) {
     }
     if (c === "{") {
       const g = readGroup(s, i);
-      sub2(g.content, m);
+      sub4(g.content, m);
       i = g.end;
       continue;
     }
@@ -6966,12 +6973,12 @@ function inline(s, marks, runs, ix) {
         if (name50 === "hyperlink" || name50 === "hypertarget") {
           const b = reqArg(s, a.end);
           if (b) {
-            sub2(b.content, m);
+            sub4(b.content, m);
             i = b.end;
             continue;
           }
         }
-        sub2(a.content, STYLED[name50](m));
+        sub4(a.content, STYLED[name50](m));
         i = a.end;
         continue;
       }
@@ -6981,7 +6988,7 @@ function inline(s, marks, runs, ix) {
       const col = reqArg(s, model ? model.end : j);
       const a = col && reqArg(s, col.end);
       if (a) {
-        sub2(a.content, { ...m, color: resolveColor(col.content, st.doc.colors, model?.content) || m.color });
+        sub4(a.content, { ...m, color: resolveColor(col.content, st.doc.colors, model?.content) || m.color });
         i = a.end;
         continue;
       }
@@ -6990,7 +6997,7 @@ function inline(s, marks, runs, ix) {
       const url = reqArg(s, j);
       const a = url && reqArg(s, url.end);
       if (a) {
-        sub2(a.content, { ...m, href: url.content.trim() });
+        sub4(a.content, { ...m, href: url.content.trim() });
         i = a.end;
         continue;
       }
@@ -7064,22 +7071,22 @@ function inline(s, marks, runs, ix) {
         const b = reqArg(s, a.end);
         const d = name50 === "temporal" && b ? reqArg(s, b.end) : null;
         if (name50 === "alt" && b) {
-          sub2(a.content, { ...m, vis: intersect(m.vis, spec2) });
-          sub2(b.content, { ...m, vis: intersect(m.vis, spec2 ? complement(spec2, false) : { ranges: [], reserve: false }) });
+          sub4(a.content, { ...m, vis: intersect(m.vis, spec2) });
+          sub4(b.content, { ...m, vis: intersect(m.vis, spec2 ? complement(spec2, false) : { ranges: [], reserve: false }) });
           i = b.end;
           continue;
         }
         if (d && spec2) {
           const lo = firstStep(spec2), hi = Math.max(...spec2.ranges.map((r) => r[1]));
-          sub2(a.content, { ...m, vis: intersect(m.vis, lo > 1 ? { ranges: [[1, lo - 1]], reserve: false } : { ranges: [], reserve: false }) });
-          sub2(b.content, { ...m, vis: intersect(m.vis, { ...spec2, reserve: false }) });
-          sub2(d.content, { ...m, vis: intersect(m.vis, hi < INF ? { ranges: [[hi + 1, INF]], reserve: false } : { ranges: [], reserve: false }) });
+          sub4(a.content, { ...m, vis: intersect(m.vis, lo > 1 ? { ranges: [[1, lo - 1]], reserve: false } : { ranges: [], reserve: false }) });
+          sub4(b.content, { ...m, vis: intersect(m.vis, { ...spec2, reserve: false }) });
+          sub4(d.content, { ...m, vis: intersect(m.vis, hi < INF ? { ranges: [[hi + 1, INF]], reserve: false } : { ranges: [], reserve: false }) });
           i = d.end;
           continue;
         }
       }
       const v = name50 === "invisible" ? complement(spec2, true) : spec2;
-      sub2(a.content, { ...m, vis: intersect(m.vis, v) });
+      sub4(a.content, { ...m, vis: intersect(m.vis, v) });
       i = a.end;
       continue;
     }
@@ -7152,7 +7159,7 @@ function inline(s, marks, runs, ix) {
           continue;
         }
         if (name50 === "centerline") ix.align = "center";
-        sub2(a.content, { ...mm, hlFrame: void 0 });
+        sub4(a.content, { ...mm, hlFrame: void 0 });
       }
       i = k2;
       continue;
@@ -7170,7 +7177,7 @@ function inline(s, marks, runs, ix) {
           runs.push({ t: "text", text: "• ", m: { ...m } });
           inline(item.replace(/^\s*<[^>]*>/, "").replace(/^\s*\[[^\]]*\]/, ""), m, runs, ix);
         }
-      } else if (env !== "comment") sub2(inner, m);
+      } else if (env !== "comment") sub4(inner, m);
       i = end;
       continue;
     }
@@ -7219,7 +7226,7 @@ function inline(s, marks, runs, ix) {
       let last = readGroup(s, k);
       while (s[skipSpace(s, last.end)] === "{" && !/\n\s*\n/.test(s.slice(last.end, skipSpace(s, last.end)))) last = readGroup(s, skipSpace(s, last.end));
       st.warn("cmd:" + name50, `\\${name50} isn’t known here, so only its text was kept`);
-      sub2(last.content, m);
+      sub4(last.content, m);
       i = last.end;
       continue;
     }
@@ -7833,9 +7840,9 @@ function blocksText(blocks, depth = 0) {
   return lines.filter((l) => l.trim());
 }
 function noteText(tex, st, opt) {
-  const sub2 = { ...st, current: null, footnotes: [], notes: [], warn: () => {
+  const sub4 = { ...st, current: null, footnotes: [], notes: [], warn: () => {
   } };
-  const text = blocksText(parseBlocks(tex, sub2, { vis: null, marks: {}, align: null })).join("\n");
+  const text = blocksText(parseBlocks(tex, sub4, { vis: null, marks: {}, align: null })).join("\n");
   return opt && /item/.test(opt) ? "• " + text : text;
 }
 var ASPECTS = { 169: [160, 90], 1610: [160, 100], 149: [140, 90], 141: [148.5, 105], 54: [125, 100], 43: [128, 96], 32: [135, 90], 1609: [160, 90] };
@@ -8013,9 +8020,9 @@ function bodyItems(body, warn) {
 }
 function readBeamer(source, { files = null } = {}) {
   const warnings = /* @__PURE__ */ new Map();
-  const warn = (key, message, frame) => {
+  const warn = (key, message, frame3) => {
     const w = warnings.get(key) || { message, frames: /* @__PURE__ */ new Set() };
-    if (frame) w.frames.add(frame);
+    if (frame3) w.frames.add(frame3);
     warnings.set(key, w);
   };
   const verbatim = [];
@@ -8093,10 +8100,10 @@ function readBeamer(source, { files = null } = {}) {
   let section = "", subsection = "", sectionIndex = -1;
   const labeled = /* @__PURE__ */ new Map();
   const emit = (it, extra = {}) => {
-    const frame = readFrame(it, doc, { section, subsection, sectionIndex, number: doc.frames.length + 1, warn, ...extra });
-    if (!frame) return;
+    const frame3 = readFrame(it, doc, { section, subsection, sectionIndex, number: doc.frames.length + 1, warn, ...extra });
+    if (!frame3) return;
     if (it.options.label) labeled.set(String(it.options.label), it);
-    doc.frames.push(frame);
+    doc.frames.push(frame3);
   };
   for (const it of items) {
     if (it.type === "hook") {
@@ -8165,7 +8172,7 @@ function readFrame(it, doc, ctx) {
   const empty = !blocks.length && !plainText(titleRuns) && !st.notes.length;
   if (empty || st.bibliography && !blocks.length) return null;
   let cumulative = !st.mixed;
-  const steps = resolved.steps;
+  const steps2 = resolved.steps;
   const visit = (v) => {
     if (!isCumulative(v)) cumulative = false;
   };
@@ -8198,7 +8205,7 @@ function readFrame(it, doc, ctx) {
     subsection: ctx.subsection,
     sectionIndex: ctx.sectionIndex,
     hook: !!ctx.hook,
-    steps,
+    steps: steps2,
     cumulative
   };
 }
@@ -8220,15 +8227,15 @@ function parseBibtex(input) {
   }
   return entries;
 }
-function extractBraced(str7, from) {
+function extractBraced(str8, from) {
   let depth = 1;
   let i = from;
-  while (i < str7.length && depth > 0) {
-    if (str7[i] === "{") depth++;
-    else if (str7[i] === "}") depth--;
+  while (i < str8.length && depth > 0) {
+    if (str8[i] === "{") depth++;
+    else if (str8[i] === "}") depth--;
     i++;
   }
-  return depth === 0 ? str7.slice(from, i - 1) : null;
+  return depth === 0 ? str8.slice(from, i - 1) : null;
 }
 var VERBATIM = /* @__PURE__ */ new Set(["url", "doi", "eprint", "file"]);
 function parseFields(body) {
@@ -8243,37 +8250,37 @@ function parseFields(body) {
   }
   return fields;
 }
-function readValue(str7, from) {
+function readValue(str8, from) {
   let i = from;
-  while (i < str7.length && /\s/.test(str7[i])) i++;
-  if (i >= str7.length) return null;
-  if (str7[i] === "{") {
+  while (i < str8.length && /\s/.test(str8[i])) i++;
+  if (i >= str8.length) return null;
+  if (str8[i] === "{") {
     let depth = 1;
     let start2 = i + 1;
     i++;
-    while (i < str7.length && depth > 0) {
-      if (str7[i] === "{") depth++;
-      else if (str7[i] === "}") depth--;
+    while (i < str8.length && depth > 0) {
+      if (str8[i] === "{") depth++;
+      else if (str8[i] === "}") depth--;
       i++;
     }
-    return str7.slice(start2, i - 1);
+    return str8.slice(start2, i - 1);
   }
-  if (str7[i] === '"') {
+  if (str8[i] === '"') {
     let start2 = i + 1;
     i++;
-    while (i < str7.length && str7[i] !== '"') {
-      if (str7[i] === "\\") i++;
+    while (i < str8.length && str8[i] !== '"') {
+      if (str8[i] === "\\") i++;
       i++;
     }
-    return str7.slice(start2, i);
+    return str8.slice(start2, i);
   }
   let start = i;
-  while (i < str7.length && /[a-zA-Z0-9]/.test(str7[i])) i++;
-  return str7.slice(start, i);
+  while (i < str8.length && /[a-zA-Z0-9]/.test(str8[i])) i++;
+  return str8.slice(start, i);
 }
-var texDashes = (str7) => str7.replace(/---/g, "—").replace(/--/g, "–");
-function cleanLatex(str7) {
-  return texDashes(str7).replace(/\{([^{}]*)\}/g, "$1").replace(/\\&/g, "&").replace(/~/g, " ").replace(/``/g, '"').replace(/''/g, '"').replace(/\\textit\{([^}]*)\}/g, "$1").replace(/\\textbf\{([^}]*)\}/g, "$1").replace(/\\emph\{([^}]*)\}/g, "$1").trim();
+var texDashes = (str8) => str8.replace(/---/g, "—").replace(/--/g, "–");
+function cleanLatex(str8) {
+  return texDashes(str8).replace(/\{([^{}]*)\}/g, "$1").replace(/\\&/g, "&").replace(/~/g, " ").replace(/``/g, '"').replace(/''/g, '"').replace(/\\textit\{([^}]*)\}/g, "$1").replace(/\\textbf\{([^}]*)\}/g, "$1").replace(/\\emph\{([^}]*)\}/g, "$1").trim();
 }
 
 // client/src/utils/citationIndex.js
@@ -8844,17 +8851,17 @@ function titlePage(doc, cx) {
   const line = (runs, size, color) => runs ? para(runsHtml(runs, { ...cx, size: cx.size * size, color }), cx.size * size, "center") : "";
   return line(m.title, 1.6, cx.pal.title) + line(m.subtitle, 1.05, cx.pal.structure) + line(m.author, 1, cx.pal.text) + line(m.institute, 0.8, cx.pal.text) + line(m.date, 0.8, cx.pal.text);
 }
-function standingOut(frame, cx) {
+function standingOut(frame3, cx) {
   const pal = { ...cx.pal, background: cx.pal.standout, text: "#ffffff", structure: "#ffffff", title: "#ffffff", muted: "#c8c8d0", alert: legible(cx.pal.alert, cx.pal.standout) };
-  const blocks = frame.blocks.map((b) => b.kind === "para" || b.kind === "math" ? { ...b, align: "center" } : b);
-  return [{ ...frame, blocks }, { ...cx, pal, color: "#ffffff", base: cx.base * 1.44, size: cx.base * 1.44 }];
+  const blocks = frame3.blocks.map((b) => b.kind === "para" || b.kind === "math" ? { ...b, align: "center" } : b);
+  return [{ ...frame3, blocks }, { ...cx, pal, color: "#ffffff", base: cx.base * 1.44, size: cx.base * 1.44 }];
 }
-function frameSlide(frame, page, cx) {
-  if (frame.options.standout) [frame, cx] = standingOut(frame, cx);
+function frameSlide(frame3, page, cx) {
+  if (frame3.options.standout) [frame3, cx] = standingOut(frame3, cx);
   const fx = {
     ...cx,
     page,
-    sectionIndex: frame.sectionIndex,
+    sectionIndex: frame3.sectionIndex,
     shows: (v) => page == null || visibleAt(v, page),
     from: (v) => page == null ? Math.max(1, firstStep(v)) : 1,
     missing: cx.missing
@@ -8864,24 +8871,24 @@ function frameSlide(frame, page, cx) {
   const left = Math.max(4, M - PAD_X), width = slideW - 2 * left;
   const els = [];
   let top = Math.round(ppm * 4);
-  const titleRuns = frame.title && plainText(frame.title) ? frame.title : null;
+  const titleRuns = frame3.title && plainText(frame3.title) ? frame3.title : null;
   if (titleRuns) {
     let html = para(runsHtml(titleRuns, { ...fx, size: cx.base * 1.44, color: cx.pal.title }), cx.base * 1.44);
-    if (frame.subtitle && plainText(frame.subtitle)) html += para(runsHtml(frame.subtitle, { ...fx, size: cx.base * 0.9, color: cx.pal.structure }), cx.base * 0.9);
+    if (frame3.subtitle && plainText(frame3.subtitle)) html += para(runsHtml(frame3.subtitle, { ...fx, size: cx.base * 0.9, color: cx.pal.structure }), cx.base * 0.9);
     const y = Math.max(4, Math.round(ppm * 2.5) - PAD_Y);
     const h = cx.measure(html, width);
     els.push({ type: "text", x: left, y, width, height: h + 4, zIndex: 3, content: html, outline: "title", from: 1 });
     top = y + h - PAD_Y + Math.round(ppm * 1.5);
   }
   let bottom = slideH - Math.round(ppm * 5);
-  if (frame.footnotes.length) {
-    const html = frame.footnotes.map((n, k) => para(runsHtml([{ t: "text", text: String(k + 1), m: { sup: true, size: 0.7 } }, { t: "text", text: " ", m: { size: 0.7 } }, ...n.map((r) => r.m ? { ...r, m: { ...r.m, size: 0.7 } } : r)], fx), cx.base * 0.7)).join("");
+  if (frame3.footnotes.length) {
+    const html = frame3.footnotes.map((n, k) => para(runsHtml([{ t: "text", text: String(k + 1), m: { sup: true, size: 0.7 } }, { t: "text", text: " ", m: { size: 0.7 } }, ...n.map((r) => r.m ? { ...r, m: { ...r.m, size: 0.7 } } : r)], fx), cx.base * 0.7)).join("");
     const h = cx.measure(html, width);
     bottom -= h - PAD_Y;
     els.push({ type: "text", x: left, y: bottom, width, height: h + 4, zIndex: 2, content: html, from: 1 });
   }
   const bodyH = Math.max(40, bottom - top);
-  if (frame.blocks.some((b) => b.kind === "titlepage")) {
+  if (frame3.blocks.some((b) => b.kind === "titlepage")) {
     const html = titlePage(cx.doc, fx);
     const graphic = (cx.doc.meta.graphic || [])[0];
     const gh = graphic ? Math.round(bodyH * 0.25) : 0;
@@ -8896,19 +8903,19 @@ function frameSlide(frame, page, cx) {
     let f = 1, placed;
     for (let k = 0; k < 5; k++) {
       const bx = { ...fx, f, size: cx.base * f, bodyH };
-      placed = placeItems(stackItems(frame.blocks, bx), left, width, bx);
+      placed = placeItems(stackItems(frame3.blocks, bx), left, width, bx);
       if (placed.h <= bodyH || f <= MIN_FIT) break;
       f = Math.max(MIN_FIT, f * Math.min(0.97, bodyH / placed.h));
     }
-    if (placed.h > bodyH * 1.02) cx.crowded.add(frame.number);
-    const valign = frame.options.t || cx.doc.size.top && !frame.options.c ? "top" : frame.options.b ? "bottom" : "center";
+    if (placed.h > bodyH * 1.02) cx.crowded.add(frame3.number);
+    const valign = frame3.options.t || cx.doc.size.top && !frame3.options.c ? "top" : frame3.options.b ? "bottom" : "center";
     const dy = top + (valign === "top" ? 0 : valign === "bottom" ? Math.max(0, bodyH - placed.h) : Math.max(0, (bodyH - placed.h) / 2));
     for (const e of placed.els) els.push({ ...e, y: Math.round(e.y + dy) });
   }
-  const steps = [...new Set(els.map((e) => e.from).filter((n) => n > 1 && n < Infinity))].sort((a, b) => a - b);
+  const steps2 = [...new Set(els.map((e) => e.from).filter((n) => n > 1 && n < Infinity))].sort((a, b) => a - b);
   const elements = els.map(({ from, ...e }) => {
     const out = { id: cx.newId(), ...e, x: Math.round(e.x), y: Math.round(e.y), width: Math.max(8, Math.round(e.width)), height: Math.max(8, Math.round(e.height)) };
-    if (from > 1 && from < Infinity) Object.assign(out, { fragment: true, fragmentIndex: steps.indexOf(from) + 1, fragmentAnimation: "fade-in" });
+    if (from > 1 && from < Infinity) Object.assign(out, { fragment: true, fragmentIndex: steps2.indexOf(from) + 1, fragmentAnimation: "fade-in" });
     return out;
   });
   return { elements };
@@ -8922,7 +8929,7 @@ function beamerSlides(doc, opts = {}) {
     measure = estimateTextHeight,
     image = () => null,
     cite = null,
-    newId = () => globalThis.crypto.randomUUID(),
+    newId: newId2 = () => globalThis.crypto.randomUUID(),
     frames = null
   } = opts;
   const pal = palette(look, doc);
@@ -8943,27 +8950,27 @@ function beamerSlides(doc, opts = {}) {
     measure,
     image,
     cite,
-    newId,
+    newId: newId2,
     hidden: false,
     missing: /* @__PURE__ */ new Set(),
     crowded: /* @__PURE__ */ new Set()
   };
   const out = [];
-  for (const frame of doc.frames) {
-    if (frames && !frames.has(frame.number)) continue;
-    const n = Math.max(1, frame.steps || 1);
-    const pages = overlays === "none" ? [n] : overlays === "slides" || !frame.cumulative ? Array.from({ length: n }, (_, k) => k + 1) : [null];
+  for (const frame3 of doc.frames) {
+    if (frames && !frames.has(frame3.number)) continue;
+    const n = Math.max(1, frame3.steps || 1);
+    const pages = overlays === "none" ? [n] : overlays === "slides" || !frame3.cumulative ? Array.from({ length: n }, (_, k) => k + 1) : [null];
     let prev = null;
     for (const page of pages) {
-      const { elements } = frameSlide(frame, page, cx);
+      const { elements } = frameSlide(frame3, page, cx);
       const sig = JSON.stringify(elements.map(({ id, ...e }) => e));
       if (sig === prev) continue;
       prev = sig;
-      const again = out.length > 0 && out[out.length - 1].frame === frame.number;
-      const slide = { id: newId(), elements, notes: again ? "" : frame.notes.join("\n\n"), background: { type: "color", color: frame.options.standout ? pal.standout : pal.background } };
+      const again = out.length > 0 && out[out.length - 1].frame === frame3.number;
+      const slide = { id: newId2(), elements, notes: again ? "" : frame3.notes.join("\n\n"), background: { type: "color", color: frame3.options.standout ? pal.standout : pal.background } };
       if (again) slide.transition = "none";
-      if (doc.sections.length && frame.section) slide.section = frame.section;
-      out.push({ frame: frame.number, page, slide });
+      if (doc.sections.length && frame3.section) slide.section = frame3.section;
+      out.push({ frame: frame3.number, page, slide });
     }
   }
   return { slides: out, missing: [...cx.missing], crowded: [...cx.crowded] };
@@ -9212,9 +9219,9 @@ function createMathParser() {
             if (s[j + 1] === "{") {
               const end = s.indexOf("}", j + 2);
               if (end < 0) fail3("A subscript _{ needs its }");
-              const sub2 = s.slice(j + 2, end).trim();
-              if (!sub2 || ![...sub2].every(isWord)) fail3("Subscripts are letters and digits, like a_1");
-              name50 += "_" + sub2;
+              const sub4 = s.slice(j + 2, end).trim();
+              if (!sub4 || ![...sub4].every(isWord)) fail3("Subscripts are letters and digits, like a_1");
+              name50 += "_" + sub4;
               j = end + 1;
             } else {
               let k2 = j + 1;
@@ -9760,7 +9767,7 @@ function createMathParser() {
       else Object.assign(it, { kind: "error", error: it.kind === "solution" ? "y(…) = … needs a slope field, like dy/dx = x − y" : "(x, y)(0) = (…) needs a field or a system to follow" });
     }
   }
-  function analyze(expressions, opts) {
+  function analyze2(expressions, opts) {
     const dims3 = !!(opts && opts.dims === 3);
     const RES = dims3 ? RESERVED_3D : RESERVED;
     const onlyRes = (set, names) => [...set].every((v) => !RES.includes(v) || names.includes(v));
@@ -10148,7 +10155,7 @@ function createMathParser() {
     }
     return env;
   }
-  return { tokenize: tokenize4, parseStatement, freeVars, compile, analyze, paramValues, normalize, RESERVED, RESERVED_3D };
+  return { tokenize: tokenize4, parseStatement, freeVars, compile, analyze: analyze2, paramValues, normalize, RESERVED, RESERVED_3D };
 }
 
 // client/src/utils/graphPage.js
@@ -10403,9 +10410,9 @@ function tokenize(src) {
       }
       continue;
     }
-    const len2 = src.codePointAt(i) > 65535 ? 2 : 1;
-    out.push({ t: "{}^_&[]".includes(c) ? c : "char", start: i, end: i + len2 });
-    i += len2;
+    const len4 = src.codePointAt(i) > 65535 ? 2 : 1;
+    out.push({ t: "{}^_&[]".includes(c) ? c : "char", start: i, end: i + len4 });
+    i += len4;
   }
   return out;
 }
@@ -10716,15 +10723,15 @@ function formatSI(v, unit) {
   if (v == null || !isFinite(v)) return "";
   const a = Math.abs(v);
   if (a < 1e-13) return `0 ${unit}`;
-  const steps = [[1e9, "G"], [1e6, "M"], [1e3, "k"], [1, ""], [1e-3, "m"], [1e-6, "µ"], [1e-9, "n"], [1e-12, "p"]];
-  let pick = steps[steps.length - 1];
-  for (const s of steps) if (a >= s[0] * 0.9995) {
+  const steps2 = [[1e9, "G"], [1e6, "M"], [1e3, "k"], [1, ""], [1e-3, "m"], [1e-6, "µ"], [1e-9, "n"], [1e-12, "p"]];
+  let pick = steps2[steps2.length - 1];
+  for (const s of steps2) if (a >= s[0] * 0.9995) {
     pick = s;
     break;
   }
-  const num8 = v / pick[0];
-  const str7 = Math.abs(num8) >= 99.95 ? String(Math.round(num8)) : String(Number(num8.toPrecision(3)));
-  return `${str7} ${pick[1]}${unit}`;
+  const num9 = v / pick[0];
+  const str8 = Math.abs(num9) >= 99.95 ? String(Math.round(num9)) : String(Number(num9.toPrecision(3)));
+  return `${str8} ${pick[1]}${unit}`;
 }
 var valueOf = (e) => {
   const v = parseValue(e.value);
@@ -10903,13 +10910,13 @@ function texRuns(src) {
   return runs;
 }
 function texBox(src, fs) {
-  let w = 0, sup = false, sub2 = false;
+  let w = 0, sup = false, sub4 = false;
   for (const r of texRuns(src)) {
     w += r.t.replace(COMBINING, "").length * fs * 0.5 * (r.lvl ? 0.7 : 1);
     if (r.lvl > 0) sup = true;
-    if (r.lvl < 0) sub2 = true;
+    if (r.lvl < 0) sub4 = true;
   }
-  return { w: Math.max(w, fs * 0.4), h: fs * (1 + (sup ? 0.25 : 0) + (sub2 ? 0.2 : 0)) };
+  return { w: Math.max(w, fs * 0.4), h: fs * (1 + (sup ? 0.25 : 0) + (sub4 ? 0.2 : 0)) };
 }
 function texLiteHtml(src) {
   return texRuns(src).map((r) => {
@@ -11190,15 +11197,15 @@ function looseEnds(m) {
   const conn = connections(m);
   return m.vertices.filter((v) => conn[v.id] === 1 && !v.ground && v.kind !== "terminal").map((v) => v.id);
 }
-function partShape(part2, len2, u, k, lw, ink, style) {
+function partShape(part2, len4, u, k, lw, ink, style) {
   const L = (x1, y1, x2, y2, w = lw) => `<path d="M${n12(x1)} ${n12(y1)}L${n12(x2)} ${n12(y2)}" stroke="${esc3(ink)}" stroke-width="${n12(w)}" stroke-linecap="round" fill="none"/>`;
   const circ = (cx, r) => `<circle cx="${n12(cx)}" cy="0" r="${n12(r)}" fill="none" stroke="${esc3(ink)}" stroke-width="${n12(lw)}"/>`;
-  const b = part2 === "wire" ? 0 : Math.max(Math.min(BODY * u, len2 - 0.3 * u), Math.min(len2 * 0.7, 0.5 * u));
-  const a = (len2 - b) / 2, c = len2 / 2;
-  const leads = () => L(0, 0, a, 0) + L(a + b, 0, len2, 0);
+  const b = part2 === "wire" ? 0 : Math.max(Math.min(BODY * u, len4 - 0.3 * u), Math.min(len4 * 0.7, 0.5 * u));
+  const a = (len4 - b) / 2, c = len4 / 2;
+  const leads = () => L(0, 0, a, 0) + L(a + b, 0, len4, 0);
   const out = { body: "", ext: [0.06 * u, 0.06 * u], glyphs: [], a, b };
   if (part2 === "wire") {
-    out.body = L(0, 0, len2, 0);
+    out.body = L(0, 0, len4, 0);
     out.ext = [0.04 * u, 0.04 * u];
   } else if (part2 === "resistor") {
     if (style === "iec") out.body = leads() + `<rect x="${n12(a)}" y="${n12(-0.14 * u)}" width="${n12(b)}" height="${n12(0.28 * u)}" fill="none" stroke="${esc3(ink)}" stroke-width="${n12(lw)}"/>`;
@@ -11211,7 +11218,7 @@ function partShape(part2, len2, u, k, lw, ink, style) {
     out.ext = [0.17 * u, 0.17 * u];
   } else if (part2 === "capacitor") {
     const g = 0.08 * u, p = 0.3 * u;
-    out.body = L(0, 0, c - g, 0) + L(c + g, 0, len2, 0) + L(c - g, -p, c - g, p, lw * 1.4) + L(c + g, -p, c + g, p, lw * 1.4);
+    out.body = L(0, 0, c - g, 0) + L(c + g, 0, len4, 0) + L(c - g, -p, c - g, p, lw * 1.4) + L(c + g, -p, c + g, p, lw * 1.4);
     out.ext = [p, p];
   } else if (part2 === "inductor") {
     if (style === "iec") {
@@ -11226,12 +11233,12 @@ function partShape(part2, len2, u, k, lw, ink, style) {
     }
   } else if (part2 === "battery") {
     const offs = [-0.27, -0.09, 0.09, 0.27].map((o) => c + o * u);
-    out.body = L(0, 0, offs[0], 0) + L(offs[3], 0, len2, 0) + offs.map((x, i) => i % 2 ? L(x, -0.32 * u, x, 0.32 * u) : L(x, -0.15 * u, x, 0.15 * u, lw * 2.2)).join("");
+    out.body = L(0, 0, offs[0], 0) + L(offs[3], 0, len4, 0) + offs.map((x, i) => i % 2 ? L(x, -0.32 * u, x, 0.32 * u) : L(x, -0.15 * u, x, 0.15 * u, lw * 2.2)).join("");
     out.glyphs.push([offs[3] + 0.16 * u, -0.34 * u, "+", 0.3 * u]);
     out.ext = [0.34 * u, 0.33 * u];
   } else if (["vsource", "acsource", "isource", "ammeter", "voltmeter", "lamp"].includes(part2)) {
     const r = 0.3 * u;
-    out.body = L(0, 0, c - r, 0) + L(c + r, 0, len2, 0) + circ(c, r);
+    out.body = L(0, 0, c - r, 0) + L(c + r, 0, len4, 0) + circ(c, r);
     out.ext = [r, r];
     if (part2 === "vsource") {
       if (style === "iec") out.body += L(c - r, 0, c + r, 0);
@@ -11256,12 +11263,12 @@ function partShape(part2, len2, u, k, lw, ink, style) {
   } else if (part2 === "switch") {
     const tr = 0.06 * u, x0 = a, x1 = a + b, ang = 28 * Math.PI / 180;
     const ring = (x) => `<circle cx="${n12(x)}" cy="0" r="${n12(tr)}" fill="none" stroke="${esc3(ink)}" stroke-width="${n12(lw * 0.8)}"/>`;
-    out.body = L(0, 0, x0 - tr, 0) + L(x1 + tr, 0, len2, 0) + ring(x0) + ring(x1);
+    out.body = L(0, 0, x0 - tr, 0) + L(x1 + tr, 0, len4, 0) + ring(x0) + ring(x1);
     out.blade = (closed) => closed ? L(x0, 0, x1, 0) : L(x0, 0, x0 + b * Math.cos(ang), -b * Math.sin(ang));
     out.ext = [b * Math.sin(ang) + 0.04 * u, 0.08 * u];
   } else if (part2 === "diode") {
     const t = 0.2 * u, h = 0.22 * u;
-    out.body = L(0, 0, c - t, 0) + L(c + t, 0, len2, 0) + `<path d="M${n12(c - t)} ${n12(-h)}L${n12(c - t)} ${n12(h)}L${n12(c + t)} 0Z" fill="${style === "iec" ? "none" : esc3(ink)}" stroke="${esc3(ink)}" stroke-width="${n12(lw)}" stroke-linejoin="round"/>` + L(c + t, -h, c + t, h);
+    out.body = L(0, 0, c - t, 0) + L(c + t, 0, len4, 0) + `<path d="M${n12(c - t)} ${n12(-h)}L${n12(c - t)} ${n12(h)}L${n12(c + t)} 0Z" fill="${style === "iec" ? "none" : esc3(ink)}" stroke="${esc3(ink)}" stroke-width="${n12(lw)}" stroke-linejoin="round"/>` + L(c + t, -h, c + t, h);
     out.ext = [h, h];
   }
   return out;
@@ -11320,10 +11327,10 @@ function drawCircuit(m, o = {}) {
     const s = e.step || 0;
     if (deck == null && !shownAt(s, step)) continue;
     const P = CIRCUIT_PARTS[e.part] || CIRCUIT_PARTS.wire;
-    const X1 = A.x * u, Y1 = -A.y * u, X2 = B.x * u, Y2 = -B.y * u, dx = X2 - X1, dy = Y2 - Y1, len2 = Math.hypot(dx, dy) || 1;
-    const ux = dx / len2, uy = dy / len2, ang = Math.atan2(dy, dx) * 180 / Math.PI;
+    const X1 = A.x * u, Y1 = -A.y * u, X2 = B.x * u, Y2 = -B.y * u, dx = X2 - X1, dy = Y2 - Y1, len4 = Math.hypot(dx, dy) || 1;
+    const ux = dx / len4, uy = dy / len4, ang = Math.atan2(dy, dx) * 180 / Math.PI;
     const G2 = (sx, sy) => [X1 + ux * sx - uy * sy, Y1 + uy * sx + ux * sy];
-    const sh = partShape(e.part, len2, u, k, lw, ink, o.style);
+    const sh = partShape(e.part, len4, u, k, lw, ink, o.style);
     let body = sh.body;
     if (sh.blade) {
       if (deck != null && e.flipAt != null) body += `<g data-fx-in="0-${e.flipAt - 1}">${sh.blade(!!e.closed)}</g><g data-fx-in="${e.flipAt}-">${sh.blade(!e.closed)}</g>`;
@@ -11331,7 +11338,7 @@ function drawCircuit(m, o = {}) {
     }
     grow(X1, Y1, lw);
     grow(X2, Y2, lw);
-    for (const [gx, gy] of [G2(len2 / 2, -sh.ext[0]), G2(len2 / 2, sh.ext[1])]) grow(gx, gy);
+    for (const [gx, gy] of [G2(len4 / 2, -sh.ext[0]), G2(len4 / 2, sh.ext[1])]) grow(gx, gy);
     let lines = "";
     if (o.editor && o.sel && o.sel.kind === "e" && o.sel.id === e.id) lines += `<path d="M${n12(X1)} ${n12(Y1)}L${n12(X2)} ${n12(Y2)}" stroke="${esc3(o.accent)}" stroke-opacity=".3" stroke-width="${n12(16 * k)}" stroke-linecap="round"/>`;
     if (o.editor && warn.has(e.id)) lines += `<path d="M${n12(X1)} ${n12(Y1)}L${n12(X2)} ${n12(Y2)}" stroke="${esc3(o.warnColor)}" stroke-opacity=".45" stroke-width="${n12(16 * k)}" stroke-linecap="round"/>`;
@@ -11349,7 +11356,7 @@ function drawCircuit(m, o = {}) {
       return [px + nx * reach, py + ny * reach, reach * 2];
     };
     if (e.label && e.part !== "wire") {
-      const [x, y] = place(len2 / 2, side, 0.12 * u, texBox(e.label, fs));
+      const [x, y] = place(len4 / 2, side, 0.12 * u, texBox(e.label, fs));
       labels += label(e.label, x, y, fs);
     }
     let depth = 0;
@@ -11357,27 +11364,27 @@ function drawCircuit(m, o = {}) {
     const valueText = P.unit && e.value !== "" ? parsed != null ? formatSI(parsed, P.unit) : e.value : "";
     if (valueText) {
       const bx = { w: Math.max(valueText.length * fs * 0.9 * 0.5, fs * 0.4), h: fs * 0.95 };
-      const [x, y, d] = place(len2 / 2, -side, 0.12 * u, bx);
+      const [x, y, d] = place(len4 / 2, -side, 0.12 * u, bx);
       depth = d;
       labels += plain2(valueText, x, y, fs * 0.9);
     }
     if (e.current) {
-      const sx = e.part === "wire" ? len2 * 0.62 : len2 - sh.a / 2, hs = 0.12 * u;
+      const sx = e.part === "wire" ? len4 * 0.62 : len4 - sh.a / 2, hs = 0.12 * u;
       const [tx, ty] = G2(sx + hs * 0.6, 0), [b1x, b1y] = G2(sx - hs * 0.6, -hs * 0.65), [b2x, b2y] = G2(sx - hs * 0.6, hs * 0.65);
       labels += `<path d="M${n12(tx)} ${n12(ty)}L${n12(b1x)} ${n12(b1y)}L${n12(b2x)} ${n12(b2y)}Z" fill="${esc3(ink)}"/>`;
       const [x, y] = place(sx, side, 0.16 * u, texBox(e.current, fs * 0.85));
       labels += label(e.current, x, y, fs * 0.85);
     }
     if (e.voltage && e.part !== "wire") {
-      const inset = Math.max(Math.min(sh.a * 0.5, len2 * 0.2), 0.12 * u), off = -side * (sh.ext[side < 0 ? 1 : 0] + 0.2 * u);
-      const [px, py] = G2(inset, off), [qx, qy] = G2(len2 - inset, off);
+      const inset = Math.max(Math.min(sh.a * 0.5, len4 * 0.2), 0.12 * u), off = -side * (sh.ext[side < 0 ? 1 : 0] + 0.2 * u);
+      const [px, py] = G2(inset, off), [qx, qy] = G2(len4 - inset, off);
       labels += plain2("+", px, py, fs * 0.85) + plain2("−", qx, qy, fs * 0.85);
-      const [x, y, d] = place(len2 / 2, -side, 0.12 * u + depth, texBox(e.voltage, fs * 0.9));
+      const [x, y, d] = place(len4 / 2, -side, 0.12 * u + depth, texBox(e.voltage, fs * 0.9));
       depth += d + 0.06 * u;
       labels += label(e.voltage, x, y, fs * 0.9);
     }
     if (o.editor) labels += `<path class="pxcx-hit" data-e="${esc3(e.id)}" d="M${n12(X1)} ${n12(Y1)}L${n12(X2)} ${n12(Y2)}" stroke="#000" stroke-opacity="0" stroke-width="${n12(18 * k)}" pointer-events="stroke"/>`;
-    placed[e.id] = { e, X1, Y1, X2, Y2, len: len2, G: G2, at: s, reading: (text, size) => place(len2 / 2, -side, 0.12 * u + depth, { w: text.length * size * 0.5, h: size * 1.05 }) };
+    placed[e.id] = { e, X1, Y1, X2, Y2, len: len4, G: G2, at: s, reading: (text, size) => place(len4 / 2, -side, 0.12 * u + depth, { w: text.length * size * 0.5, h: size * 1.05 }) };
     parts += wrap(s, lines, labels, `M${n12(X1)} ${n12(Y1)}L${n12(X2)} ${n12(Y2)}`, false, e.id);
   }
   let verts = "";
@@ -13499,10 +13506,10 @@ var UNIVERSE_CHARS = ["Ω", "ξ", "ℰ", "𝒰", "ε"];
 var UNIVERSE_CMDS = { Omega: 1, xi: 1, varepsilon: 1 };
 var UNIVERSE_TEXT = { "\\Omega": "Ω", "\\xi": "ξ", "\\mathcal{E}": "ℰ", "\\mathcal{U}": "𝒰", "\\varepsilon": "ε" };
 var OP_TEXT = { or: "∪", and: "∩", diff: "∖", xor: "Δ", not: "′", comp: "′", lp: "(", rp: ")" };
-function fail(msg, at, len2) {
+function fail(msg, at, len4) {
   const e = new Error(msg);
   e.at = at;
-  e.len = len2 || 1;
+  e.len = len4 || 1;
   e.venn = true;
   throw e;
 }
@@ -13512,7 +13519,7 @@ function tokenize2(src, ctx) {
   const ids = ctx.ids;
   const uni = String(ctx.universe || "U");
   const uniLetter = /^[A-Za-z]$/.test(uni) && !ids.includes(uni) ? uni : null;
-  const push = (k, at, len2, v) => toks.push({ k, at, len: len2, v });
+  const push = (k, at, len4, v) => toks.push({ k, at, len: len4, v });
   function letter(c, at) {
     if (ids.includes(c)) return push("set", at, 1, ids.indexOf(c));
     if (c === uniLetter || c === "U" && !ids.includes("U")) return push("U", at, 1);
@@ -13630,8 +13637,8 @@ function tokenize2(src, ctx) {
         inner = src[i] || "";
         i++;
       }
-      const norm = inner.replace(/\\(mathrm|mathsf|text|textrm|mathit)\s*/g, "").replace(/[{}\s]/g, "");
-      if (["c", "C", "\\complement", "∁", "\\prime", "'", "′", "\\mathcal{C}", "\\mathcalC"].includes(norm)) {
+      const norm3 = inner.replace(/\\(mathrm|mathsf|text|textrm|mathit)\s*/g, "").replace(/[{}\s]/g, "");
+      if (["c", "C", "\\complement", "∁", "\\prime", "'", "′", "\\mathcal{C}", "\\mathcalC"].includes(norm3)) {
         push("comp", at, i - at);
         continue;
       }
@@ -14169,9 +14176,9 @@ function arrangement(shapes, box) {
           pts.push([b.x0, b.y0], [b.x1, b.y0], [b.x1, b.y1], [b.x0, b.y1]);
           continue;
         }
-        const a = seg.arc, steps = Math.max(8, Math.ceil((a.t1 - a.t0) / 0.05));
-        for (let k = 0; k < steps; k++) {
-          const t = seg.fwd ? a.t0 + (a.t1 - a.t0) * (k / steps) : a.t1 - (a.t1 - a.t0) * (k / steps);
+        const a = seg.arc, steps2 = Math.max(8, Math.ceil((a.t1 - a.t0) / 0.05));
+        for (let k = 0; k < steps2; k++) {
+          const t = seg.fwd ? a.t0 + (a.t1 - a.t0) * (k / steps2) : a.t1 - (a.t1 - a.t0) * (k / steps2);
           pts.push(fns[a.i].at(t));
         }
       }
@@ -14786,7 +14793,7 @@ function buildUp(m, detail = "every") {
   let step = 0, k = 0;
   const HATCH = ["hatch-ne", "hatch-nw"], SPARE = [SET_COLORS[0], SET_COLORS[1]];
   const colorOf = (nd, j) => nd.t === "set" ? m.sets[nd.i].color : nd.t === "not" && nd.a.t === "set" ? m.sets[nd.a.i].color : SPARE[j];
-  const newId = () => {
+  const newId2 = () => {
     const used = new Set(m.layers.map((l) => l.id).concat(layers.map((l) => l.id)));
     while (used.has("l" + ++k)) ;
     return "l" + k;
@@ -14808,7 +14815,7 @@ function buildUp(m, detail = "every") {
       else {
         kids.forEach((c, j) => {
           if (solids[j]) solids[j].until = step - 1;
-          layers.push({ id: newId(), expr: fmt(c), style: nd.t === "not" ? "hatch-ne" : HATCH[j], color: colorOf(c, j), step, until: step, panel: p });
+          layers.push({ id: newId2(), expr: fmt(c), style: nd.t === "not" ? "hatch-ne" : HATCH[j], color: colorOf(c, j), step, until: step, panel: p });
         });
         const first = side && !layers.some((l) => l.panel === p && l.step < step);
         const say = nd.t === "not" ? `start from ${capT(kids[0])}.` : `shade ${capT(kids[0])} one way and ${capT(kids[1])} the other.`;
@@ -14820,7 +14827,7 @@ function buildUp(m, detail = "every") {
         ends[p] = step;
         return null;
       }
-      const solid = { id: newId(), expr: fmt(nd), style: "fill", color: null, step, until: null, panel: p };
+      const solid = { id: newId2(), expr: fmt(nd), style: "fill", color: null, step, until: null, panel: p };
       layers.push(solid);
       return solid;
     };
@@ -15120,7 +15127,7 @@ function drawTiming(el, prefix = "tm") {
   return out;
 }
 function timingModel(el) {
-  const steps = (Array.isArray(el?.steps) ? el.steps : []).slice(0, 200).map((s) => ({
+  const steps2 = (Array.isArray(el?.steps) ? el.steps : []).slice(0, 200).map((s) => ({
     to: Math.max(0, Math.min(1e4, Math.round((Number(s?.to) || 0) * 2) / 2)),
     caption: typeof s?.caption === "string" ? s.caption.slice(0, 300) : ""
   }));
@@ -15128,7 +15135,7 @@ function timingModel(el) {
   return {
     source: String(el?.source ?? ""),
     theme: el?.theme === "light" ? "light" : "dark",
-    steps,
+    steps: steps2,
     revealFrom: Math.max(0, Math.min(1e4, Math.round((Number(el?.revealFrom) || 0) * 2) / 2)),
     cursor: el?.cursor !== false,
     stepStart: start >= 1 && start <= 1e3 ? start : 1
@@ -15238,9 +15245,1070 @@ function defaultTiming(dark = true) {
   return { source: TIMING_TEMPLATES[0].source, theme: dark ? "dark" : "light", steps: [], revealFrom: 0, cursor: true, stepStart: 1 };
 }
 
+// client/src/utils/opticsTrace.js
+var opticsTrace_exports = {};
+__export(opticsTrace_exports, {
+  D2R: () => D2R3,
+  D_LINE: () => D_LINE,
+  GLASSES: () => GLASSES,
+  IDEAL: () => IDEAL,
+  PRINCIPAL: () => PRINCIPAL,
+  RAY_COLORS: () => RAY_COLORS,
+  REFRACTOR: () => REFRACTOR,
+  SPECTRUM: () => SPECTRUM,
+  add: () => add2,
+  angOf: () => angOf2,
+  cross: () => cross,
+  dispersive: () => dispersive,
+  dot: () => dot2,
+  firstIdeal: () => firstIdeal,
+  focal: () => focal,
+  frame: () => frame,
+  idealImage: () => idealImage,
+  imageOf: () => imageOf,
+  indexOf: () => indexOf,
+  insidePart: () => insidePart,
+  lamColor: () => lamColor,
+  len: () => len2,
+  lensSurfaces: () => lensSurfaces,
+  mul: () => mul2,
+  norm: () => norm,
+  padBox: () => padBox,
+  perp: () => perp,
+  principalRay: () => principalRay,
+  prismPts: () => prismPts,
+  refractorPieces: () => refractorPieces,
+  sag: () => sag,
+  sceneBounds: () => sceneBounds,
+  sourceRays: () => sourceRays,
+  steps: () => steps,
+  sub: () => sub2,
+  traceRay: () => traceRay,
+  traceScene: () => traceScene,
+  uvec: () => uvec2
+});
+var D2R3 = Math.PI / 180;
+var EPS = 1e-7;
+var add2 = (a, b) => [a[0] + b[0], a[1] + b[1]];
+var sub2 = (a, b) => [a[0] - b[0], a[1] - b[1]];
+var mul2 = (a, k) => [a[0] * k, a[1] * k];
+var dot2 = (a, b) => a[0] * b[0] + a[1] * b[1];
+var cross = (a, b) => a[0] * b[1] - a[1] * b[0];
+var len2 = (a) => Math.hypot(a[0], a[1]);
+var norm = (a) => {
+  const l = len2(a);
+  return l > 0 ? [a[0] / l, a[1] / l] : [1, 0];
+};
+var uvec2 = (deg) => [Math.cos(deg * D2R3), Math.sin(deg * D2R3)];
+var angOf2 = (v) => Math.atan2(v[1], v[0]) / D2R3;
+var perp = (v) => [-v[1], v[0]];
+var GLASSES = {
+  water: { name: "Water", A: 1.3242, B: 306e-5 },
+  acrylic: { name: "Acrylic", A: 1.4793, B: 449e-5 },
+  crown: { name: "Crown glass", A: 1.5046, B: 42e-4 },
+  flint: { name: "Flint glass", A: 1.67, B: 743e-5 },
+  diamond: { name: "Diamond", A: 2.3818, B: 0.0121 }
+};
+var D_LINE = 589.3;
+function indexOf(medium, lam) {
+  if (medium == null) return 1;
+  if (typeof medium === "number") return medium;
+  const g = GLASSES[medium];
+  if (!g) return 1;
+  const um = (lam || D_LINE) / 1e3;
+  return g.A + g.B / (um * um);
+}
+var dispersive = (m) => typeof m === "string" && GLASSES[m] && GLASSES[m].B > 0;
+var SPECTRUM = [680, 630, 590, 555, 515, 475, 430];
+function lamColor(l) {
+  let r = 0, g = 0, b = 0;
+  if (l < 440) {
+    r = -(l - 440) / 60;
+    b = 1;
+  } else if (l < 490) {
+    g = (l - 440) / 50;
+    b = 1;
+  } else if (l < 510) {
+    g = 1;
+    b = -(l - 510) / 20;
+  } else if (l < 580) {
+    r = (l - 510) / 70;
+    g = 1;
+  } else if (l < 645) {
+    r = 1;
+    g = -(l - 645) / 65;
+  } else r = 1;
+  const f = l < 420 ? 0.3 + 0.7 * (l - 380) / 40 : l > 700 ? 0.3 + 0.7 * (780 - l) / 80 : 1;
+  const c = (v) => Math.round(255 * Math.pow(Math.max(0, v * f), 0.8)).toString(16).padStart(2, "0");
+  return "#" + c(r) + c(g) + c(b);
+}
+function frame(p) {
+  const N3 = uvec2(p.rot || 0), T2 = perp(N3), O = [p.x, p.y || 0];
+  return {
+    O,
+    N: N3,
+    T: T2,
+    local: (q) => {
+      const v = sub2(q, O);
+      return [dot2(v, N3), dot2(v, T2)];
+    },
+    world: (s, t) => add2(O, add2(mul2(N3, s), mul2(T2, t))),
+    dir: (s, t) => add2(mul2(N3, s), mul2(T2, t))
+  };
+}
+var IDEAL = { lens: 1, mirror: 1 };
+var REFRACTOR = { block: 1, prism: 1, semicircle: 1, glasslens: 1, interface: 1 };
+var focal = (p) => p.kind === "lens" ? p.f : p.kind === "mirror" ? p.R / 2 : null;
+var sag = (R2, t) => Math.abs(R2) > 1e6 ? 0 : -R2 + Math.sign(R2) * Math.sqrt(Math.max(0, R2 * R2 - t * t));
+function rayCircle(p, d, c, r) {
+  const f = sub2(p, c), b = dot2(f, d), cc = dot2(f, f) - r * r, disc = b * b - cc;
+  if (disc < 0) return [];
+  const s = Math.sqrt(disc);
+  return [-b - s, -b + s].filter((l) => l > EPS);
+}
+function raySeg(p, d, a, b) {
+  const e = sub2(b, a), den = cross(d, e);
+  if (Math.abs(den) < 1e-12) return null;
+  const w = sub2(a, p), l = cross(w, e) / den, u = cross(w, d) / den;
+  return l > EPS && u >= -1e-9 && u <= 1 + 1e-9 ? { l, u } : null;
+}
+function prismPts(p) {
+  const b = p.size, H = b / 2 / Math.tan((p.apex || 60) * D2R3 / 2);
+  return [[0, 2 * H / 3], [-b / 2, -H / 3], [b / 2, -H / 3]];
+}
+function lensSurfaces(p) {
+  const v1 = -p.t / 2, v2 = p.t / 2, h = p.d / 2;
+  const s = (v, R2, y) => v + (Math.abs(R2) > 1e6 ? 0 : R2 - Math.sign(R2) * Math.sqrt(Math.max(0, R2 * R2 - y * y)));
+  return { v1, v2, h, s1: (y) => s(v1, p.R1, y), s2: (y) => s(v2, p.R2, y) };
+}
+function refractorPieces(p, F3, big) {
+  const W2 = (x, y) => F3.world(x, y);
+  const segs = [];
+  const arcs = [];
+  if (p.kind === "block") {
+    const w = p.w / 2, h = p.h / 2, c = [W2(-w, -h), W2(w, -h), W2(w, h), W2(-w, h)];
+    for (let k = 0; k < 4; k++) segs.push([c[k], c[(k + 1) % 4]]);
+  } else if (p.kind === "prism") {
+    const c = prismPts(p).map((q) => W2(q[0], q[1]));
+    for (let k = 0; k < 3; k++) segs.push([c[k], c[(k + 1) % 3]]);
+  } else if (p.kind === "semicircle") {
+    segs.push([W2(0, -p.r), W2(0, p.r)]);
+    arcs.push({ c: W2(0, 0), r: p.r, ok: (q) => F3.local(q)[0] >= -1e-7 });
+  } else if (p.kind === "glasslens") {
+    const L = lensSurfaces(p);
+    for (const [v, R2, sf] of [[L.v1, p.R1, L.s1], [L.v2, p.R2, L.s2]]) {
+      if (Math.abs(R2) > 1e6) segs.push([W2(v, -L.h), W2(v, L.h)]);
+      else arcs.push({ c: W2(v + R2, 0), r: Math.abs(R2), ok: (q) => {
+        const l = F3.local(q);
+        return Math.abs(l[1]) <= L.h + 1e-7 && Math.abs(l[0] - sf(l[1])) < 1e-5;
+      } });
+    }
+    const top = [L.s1(L.h), L.s2(L.h)];
+    if (top[1] - top[0] > 1e-6) {
+      segs.push([W2(top[0], L.h), W2(top[1], L.h)]);
+      segs.push([W2(top[0], -L.h), W2(top[1], -L.h)]);
+    }
+  } else if (p.kind === "interface") {
+    segs.push([W2(0, -big), W2(0, big)]);
+  }
+  return { segs, arcs };
+}
+function insidePart(p, q) {
+  const l = frame(p).local(q), x = l[0], y = l[1];
+  if (p.kind === "block") return Math.abs(x) <= p.w / 2 && Math.abs(y) <= p.h / 2;
+  if (p.kind === "semicircle") return x >= 0 && x * x + y * y <= p.r * p.r;
+  if (p.kind === "interface") return x >= 0;
+  if (p.kind === "prism") {
+    const v = prismPts(p);
+    let s = 0;
+    for (let k = 0; k < 3; k++) {
+      const a = v[k], b = v[(k + 1) % 3];
+      const c = cross(sub2(b, a), sub2([x, y], a));
+      if (c < 0) s |= 1;
+      if (c > 0) s |= 2;
+    }
+    return s !== 3;
+  }
+  if (p.kind === "glasslens") {
+    const L = lensSurfaces(p);
+    return Math.abs(y) <= L.h && x >= L.s1(y) && x <= L.s2(y);
+  }
+  return false;
+}
+function sceneBounds(sc) {
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  const ext = (x, y) => {
+    x0 = Math.min(x0, x);
+    x1 = Math.max(x1, x);
+    y0 = Math.min(y0, y);
+    y1 = Math.max(y1, y);
+  };
+  for (const p of sc.parts) {
+    const F3 = frame(p), r = p.aperture || p.length / 2 || p.r || p.size || Math.max(p.w || 0, p.h || 0) / 2 || p.d / 2 || 3;
+    ext(...F3.world(0, r));
+    ext(...F3.world(0, -r));
+    ext(...F3.world(r * 0.6, 0));
+    ext(...F3.world(-r * 0.6, 0));
+    const f = focal(p);
+    if (f && Math.abs(f) < 200 && p.marks !== false) {
+      const reach = sc.sources.some((q) => q.kind === "object") ? 2 : 1;
+      ext(...F3.world(-Math.abs(f) * reach, 0));
+      if (p.kind === "lens") ext(...F3.world(Math.abs(f) * reach, 0));
+      if (p.kind === "mirror") ext(...F3.world(-Math.abs(p.R), 0));
+    }
+  }
+  for (const s of sc.sources) {
+    ext(s.x, s.y || 0);
+    if (s.kind === "object") ext(s.x, s.h);
+    if (s.kind === "beam") {
+      const n = perp(uvec2(s.angle || 0));
+      ext(...add2([s.x, s.y || 0], mul2(n, s.width / 2)));
+      ext(...add2([s.x, s.y || 0], mul2(n, -s.width / 2)));
+    }
+  }
+  if (!isFinite(x0)) {
+    x0 = -10;
+    x1 = 10;
+    y0 = -5;
+    y1 = 5;
+  }
+  return { x0, x1, y0, y1 };
+}
+function firstIdeal(sc, from, dir = [1, 0]) {
+  let best = null, bd = Infinity;
+  for (const p of sc.parts) {
+    if (!IDEAL[p.kind]) continue;
+    const d = dot2(sub2([p.x, p.y || 0], from), dir);
+    if (d > 1e-6 && d < bd) {
+      bd = d;
+      best = p;
+    }
+  }
+  return best;
+}
+function idealImage(p, src, sigma) {
+  const F3 = frame(p), f = focal(p), mirror = p.kind === "mirror";
+  const out = (s, t2) => ({ pt: F3.world(s, t2) });
+  const outDir = (slope) => ({ dir: norm(F3.dir(mirror ? -sigma : sigma, slope)) });
+  if (src.dir) {
+    const a = dot2(src.dir, F3.N) * sigma, m = dot2(src.dir, F3.T) / a;
+    if (!isFinite(m) || Math.abs(f) > 1e8) return outDir(m);
+    return out(sigma * (mirror ? -f : f), m * f);
+  }
+  const l = F3.local(src.pt), dO = -sigma * l[0], t = l[1];
+  if (Math.abs(f) > 1e8) return mirror ? { pt: F3.world(-l[0], t) } : { pt: src.pt };
+  if (Math.abs(dO - f) < 1e-9 * Math.max(1, Math.abs(f))) return outDir(-t / f);
+  if (Math.abs(dO) < 1e-12) return { pt: src.pt };
+  const dI = 1 / (1 / f - 1 / dO), tI = -t * dI / dO;
+  return out(mirror ? -sigma * dI : sigma * dI, tI);
+}
+function towardImage(img, P, along2) {
+  if (img.dir) return dot2(img.dir, along2) < 0 ? mul2(img.dir, -1) : img.dir;
+  const v = sub2(img.pt, P), L = len2(v);
+  if (L < 1e-9) return null;
+  const d = mul2(v, 1 / L);
+  return dot2(d, along2) < 0 ? mul2(d, -1) : d;
+}
+function reflectSrc(src, a, n) {
+  if (!src) return null;
+  if (src.dir) return { dir: sub2(src.dir, mul2(n, 2 * dot2(src.dir, n))) };
+  const v = sub2(src.pt, a);
+  return { pt: sub2(src.pt, mul2(n, 2 * dot2(v, n))) };
+}
+function snell(d, n, n17, n22) {
+  const cosi = -dot2(n, d), eta = n17 / n22, k2 = 1 - eta * eta * (1 - cosi * cosi);
+  const ev = { n1: n17, n2: n22, th1: Math.acos(Math.min(1, cosi)) / D2R3 };
+  if (n17 > n22) ev.critical = Math.asin(n22 / n17) / D2R3;
+  if (k2 < 0) {
+    ev.tir = true;
+    return { d: norm(add2(d, mul2(n, 2 * cosi))), ev };
+  }
+  const nd = norm(add2(mul2(d, eta), mul2(n, eta * cosi - Math.sqrt(k2))));
+  ev.th2 = Math.acos(Math.min(1, Math.abs(dot2(nd, n)))) / D2R3;
+  return { d: nd, ev };
+}
+function traceRay(sc, ray0, opts = {}) {
+  const box = opts.box || sceneBounds(sc);
+  const big = 4 * Math.max(box.x1 - box.x0, box.y1 - box.y0, 20);
+  const ambient = sc.ambient || 1;
+  const mediumAt = (q, lam) => {
+    for (const p of sc.parts) if (REFRACTOR[p.kind] && insidePart(p, q)) return indexOf(p.glass, lam);
+    return ambient;
+  };
+  const pieces = /* @__PURE__ */ new Map();
+  for (const p of sc.parts) if (REFRACTOR[p.kind]) pieces.set(p.id, refractorPieces(p, frame(p), big));
+  const out = [];
+  const queue = [{ ...ray0, depth: ray0.depth || 0 }];
+  let guard = 0;
+  while (queue.length && guard++ < 60) {
+    const ray = queue.shift();
+    const path = { pts: [ray.p], lam: ray.lam, color: ray.color, weight: ray.weight == null ? 1 : ray.weight, events: [], src: ray.src, end: "out", ray, srcHistory: [] };
+    let p = ray.p, d = norm(ray.d), src = ray.src, lam = ray.lam;
+    if (ray.firstEvent) path.events.push(ray.firstEvent);
+    for (let k = 0; k < 40; k++) {
+      let hit = null;
+      const consider = (l, info) => {
+        if (l > EPS && (!hit || l < hit.l)) hit = { l, ...info };
+      };
+      for (const part3 of sc.parts) {
+        const F4 = frame(part3);
+        if (part3.kind === "lens" || part3.kind === "stop" || part3.kind === "screen" || part3.kind === "flatmirror") {
+          const a = dot2(d, F4.N);
+          if (Math.abs(a) < 1e-12) continue;
+          const l = -F4.local(p)[0] / a;
+          if (l <= EPS) continue;
+          const t = F4.local(add2(p, mul2(d, l)))[1];
+          const half2 = part3.kind === "flatmirror" ? part3.length / 2 : part3.aperture;
+          const within = Math.abs(t) <= half2 + 1e-9;
+          if (part3.kind === "lens" && !within && !(ray.extended && opts.extendPlanes !== false)) continue;
+          if (!within && part3.kind !== "lens") continue;
+          consider(l, { part: part3, t, F: F4, beyond: !within });
+        } else if (part3.kind === "mirror") {
+          const R2 = part3.R, a = part3.aperture, hole = part3.hole || 0;
+          if (Math.abs(R2) > 1e6) continue;
+          const c = F4.world(-R2, 0);
+          const reach = ray.extended && !part3.exact && opts.extendPlanes !== false;
+          let found = false;
+          for (const l of rayCircle(p, d, c, Math.abs(R2))) {
+            const q = add2(p, mul2(d, l)), lq = F4.local(q);
+            if (Math.abs(lq[1]) > Math.abs(R2) * 0.95 || Math.abs(lq[0] - sag(R2, lq[1])) > 1e-6) continue;
+            if (Math.abs(lq[1]) < hole) continue;
+            const within = Math.abs(lq[1]) <= a + 1e-9;
+            if (!within && !reach) continue;
+            consider(l, { part: part3, t: lq[1], F: F4, c, beyond: !within });
+            found = true;
+            break;
+          }
+          if (!found && reach) {
+            const a2 = dot2(d, F4.N);
+            if (a2 > 1e-12) {
+              const l = -F4.local(p)[0] / a2;
+              if (l > EPS) consider(l, { part: part3, t: F4.local(add2(p, mul2(d, l)))[1], F: F4, beyond: true });
+            }
+          }
+        } else if (REFRACTOR[part3.kind]) {
+          const pc = pieces.get(part3.id);
+          for (const [a, b] of pc.segs) {
+            const r = raySeg(p, d, a, b);
+            if (r) consider(r.l, { part: part3, normal: norm(perp(sub2(b, a))) });
+          }
+          for (const arc of pc.arcs) {
+            for (const l of rayCircle(p, d, arc.c, arc.r)) {
+              const q = add2(p, mul2(d, l));
+              if (!arc.ok(q)) continue;
+              consider(l, { part: part3, normal: norm(sub2(q, arc.c)) });
+              break;
+            }
+          }
+        }
+      }
+      if (!hit) {
+        let l = Infinity;
+        for (const [a, b] of [[[box.x0, box.y0], [box.x1, box.y0]], [[box.x1, box.y0], [box.x1, box.y1]], [[box.x1, box.y1], [box.x0, box.y1]], [[box.x0, box.y1], [box.x0, box.y0]]]) {
+          const r = raySeg(p, d, a, b);
+          if (r && r.l < l) l = r.l;
+        }
+        path.pts.push(add2(p, mul2(d, isFinite(l) ? l : big)));
+        path.end = "out";
+        break;
+      }
+      const P = add2(p, mul2(d, hit.l)), part2 = hit.part, F3 = hit.F || frame(part2);
+      path.pts.push(P);
+      const sigma = Math.sign(dot2(d, F3.N)) || 1;
+      if (part2.kind === "lens") {
+        const f = part2.f;
+        let nd = null;
+        if (src) {
+          const img = idealImage(part2, src, sigma);
+          path.srcHistory.push({ part: part2.id, before: src, after: img, sigma });
+          nd = towardImage(img, P, mul2(F3.N, sigma));
+          src = img;
+        }
+        if (!nd) {
+          const m = dot2(d, F3.T) / Math.abs(dot2(d, F3.N)) - hit.t / f;
+          nd = norm(F3.dir(sigma, m));
+        }
+        path.events.push({ kind: "lens", part: part2.id, P, beyond: hit.beyond });
+        d = nd;
+      } else if (part2.kind === "mirror") {
+        if (sigma < 0) {
+          path.end = "blocked";
+          path.events.push({ kind: "back", part: part2.id, P });
+          break;
+        }
+        if (part2.exact) {
+          const n = norm(sub2(P, hit.c));
+          d = norm(sub2(d, mul2(n, 2 * dot2(d, n))));
+          src = null;
+        } else {
+          let nd = null;
+          if (src) {
+            const img = idealImage(part2, src, sigma);
+            path.srcHistory.push({ part: part2.id, before: src, after: img, sigma });
+            nd = towardImage(img, P, mul2(F3.N, -sigma));
+            src = img;
+          }
+          if (!nd) {
+            const m = dot2(d, F3.T) / Math.abs(dot2(d, F3.N)) - hit.t / (part2.R / 2);
+            nd = norm(F3.dir(-sigma, m));
+          }
+          d = nd;
+        }
+        path.events.push({ kind: "mirror", part: part2.id, P });
+      } else if (part2.kind === "flatmirror") {
+        if (sigma < 0) {
+          path.end = "blocked";
+          break;
+        }
+        src = reflectSrc(src, F3.O, F3.N);
+        d = sub2(d, mul2(F3.N, 2 * dot2(d, F3.N)));
+        path.events.push({ kind: "mirror", part: part2.id, P });
+      } else if (part2.kind === "stop") {
+        if (Math.abs(hit.t) > (part2.opening || 0)) {
+          path.end = "blocked";
+          break;
+        }
+      } else if (part2.kind === "screen") {
+        path.end = "screen";
+        path.events.push({ kind: "screen", part: part2.id, P });
+        break;
+      } else if (REFRACTOR[part2.kind]) {
+        let n = hit.normal;
+        if (dot2(n, d) > 0) n = mul2(n, -1);
+        const before = add2(P, mul2(d, -1e-5)), after = add2(P, mul2(d, 1e-5));
+        const isWhite = lam === "white";
+        if (isWhite && (dispersive(part2.glass) || sc.parts.some((q) => REFRACTOR[q.kind] && dispersive(q.glass) && insidePart(q, before)))) {
+          path.end = "split";
+          for (const l of SPECTRUM) {
+            const r = snell(d, n, mediumAt(before, l), mediumAt(after, l));
+            queue.push({ p: P, d: r.d, lam: l, color: lamColor(l), src: null, weight: path.weight, depth: ray.depth, group: ray.group, kind: ray.kind, firstEvent: { kind: "refract", part: part2.id, P, n: mul2(n, -1), lam: l, ...r.ev } });
+          }
+          break;
+        }
+        const n17 = mediumAt(before, lam === "white" ? null : lam), n22 = mediumAt(after, lam === "white" ? null : lam);
+        if (Math.abs(n17 - n22) < 1e-9) {
+          p = P;
+          continue;
+        }
+        const cosi = -dot2(n, d), eta = n17 / n22, k2 = 1 - eta * eta * (1 - cosi * cosi);
+        const th1 = Math.acos(Math.min(1, cosi)) / D2R3;
+        const ev = { kind: "refract", part: part2.id, P, n: mul2(n, -1), n1: n17, n2: n22, th1, lam };
+        const refl = norm(add2(d, mul2(n, 2 * cosi)));
+        if (k2 < 0) {
+          ev.tir = true;
+          ev.critical = Math.asin(n22 / n17) / D2R3;
+          d = refl;
+        } else {
+          const nd = norm(add2(mul2(d, eta), mul2(n, eta * cosi - Math.sqrt(k2))));
+          ev.th2 = Math.acos(Math.min(1, Math.abs(dot2(nd, n)))) / D2R3;
+          if (n17 > n22) ev.critical = Math.asin(n22 / n17) / D2R3;
+          if (opts.partial && ray.depth < 1) {
+            const cost = Math.sqrt(k2);
+            const rs = ((n17 * cosi - n22 * cost) / (n17 * cosi + n22 * cost)) ** 2, rp = ((n17 * cost - n22 * cosi) / (n17 * cost + n22 * cosi)) ** 2;
+            const R2 = (rs + rp) / 2;
+            ev.R = R2;
+            if (R2 * path.weight > 0.02) queue.push({ p: P, d: refl, lam, color: path.color, src: null, weight: R2 * path.weight, depth: ray.depth + 1, partial: true, group: ray.group, kind: "partial" });
+          }
+          d = nd;
+        }
+        path.events.push(ev);
+        src = null;
+      }
+      p = P;
+    }
+    path.src = src;
+    path.dEnd = d;
+    out.push(path);
+  }
+  return out;
+}
+var PRINCIPAL = {
+  lens: [
+    { kind: "parallel", name: "Parallel to the axis" },
+    { kind: "center", name: "Through the center" },
+    { kind: "focal", name: "Through the focal point" }
+  ],
+  mirror: [
+    { kind: "parallel", name: "Parallel to the axis" },
+    { kind: "focal", name: "Through the focal point" },
+    { kind: "C", name: "Through the center of curvature" },
+    { kind: "vertex", name: "To the vertex" }
+  ]
+};
+var RAY_COLORS = { parallel: "#e5484d", center: "#3b82f6", vertex: "#3b82f6", focal: "#22c55e", C: "#d97706" };
+function principalRay(target, T2, kind) {
+  const F3 = frame(target), f = focal(target), sigma = Math.sign(dot2(sub2(F3.O, T2), F3.N)) || 1;
+  const ahead = mul2(F3.N, sigma);
+  let aim = null, d;
+  if (kind === "parallel") d = ahead;
+  else {
+    if (kind === "center" || kind === "vertex") aim = F3.O;
+    else if (kind === "focal") aim = F3.world(-sigma * f, 0);
+    else if (kind === "C") aim = F3.world(-sigma * target.R, 0);
+    const v = sub2(aim, T2);
+    if (len2(v) < 1e-6) return null;
+    d = norm(v);
+    if (dot2(d, ahead) < 0) d = mul2(d, -1);
+    if (dot2(d, ahead) < 1e-6) return null;
+  }
+  return { d, aim };
+}
+function sourceRays(sc, s) {
+  const rays = [];
+  const base3 = [s.x, s.y || 0];
+  if (s.kind === "object" || s.kind === "point") {
+    const T2 = s.kind === "object" ? [s.x, (s.y || 0) + s.h] : base3;
+    const target = sc.parts.find((p) => p.id === s.target) || firstIdeal(sc, T2);
+    if (target && s.kind === "object") {
+      for (const r of s.rays || []) {
+        if (!r.on) continue;
+        if (!PRINCIPAL[target.kind] || !PRINCIPAL[target.kind].some((x) => x.kind === r.kind)) continue;
+        const pr = principalRay(target, T2, r.kind);
+        if (!pr) continue;
+        rays.push({ p: T2, d: pr.d, lam: s.light || null, color: r.color || RAY_COLORS[r.kind], src: { pt: T2 }, extended: true, principal: r.kind, aim: pr.aim, step: r.step || 0, source: s.id, target: target.id });
+      }
+    }
+    const fan = s.fan || 0;
+    if (fan > 0) {
+      let dirs = [];
+      const ref = target || sc.parts[0];
+      if (ref) {
+        const F3 = frame(ref), a = ref.aperture || ref.length / 2 || ref.r || ref.size / 2 || ref.d / 2 || 3;
+        for (let k = 0; k < fan; k++) {
+          const t = fan === 1 ? 0 : -a * 0.92 + 2 * a * 0.92 * k / (fan - 1);
+          dirs.push(norm(sub2(F3.world(0, t), T2)));
+        }
+      } else {
+        const spread = s.spread || 30;
+        for (let k = 0; k < fan; k++) dirs.push(uvec2(-spread / 2 + spread * (fan === 1 ? 0.5 : k / (fan - 1))));
+      }
+      for (const d of dirs) rays.push({ p: T2, d, lam: s.light || null, color: s.color || "#a78bfa", src: { pt: T2 }, step: s.fanStep || 0, source: s.id, fan: true });
+    }
+  } else if (s.kind === "beam") {
+    const d = uvec2(s.angle || 0), n = perp(d), count = Math.max(1, s.count || 1);
+    for (let k = 0; k < count; k++) {
+      const off = count === 1 ? 0 : -s.width / 2 + s.width * k / (count - 1);
+      rays.push({ p: add2(base3, mul2(n, off)), d, lam: s.light || null, color: s.color || "#fbbf24", src: { dir: d }, step: s.step || 0, source: s.id });
+    }
+  } else if (s.kind === "laser") {
+    rays.push({ p: base3, d: uvec2(s.angle || 0), lam: s.light || null, color: s.color || (typeof s.light === "number" ? lamColor(s.light) : "#ef4444"), src: null, step: s.step || 0, source: s.id, laser: true });
+  }
+  return rays;
+}
+function imageOf(sc, s, box) {
+  const T2 = s.kind === "object" ? [s.x, (s.y || 0) + s.h] : [s.x, s.y || 0];
+  const B = [s.x, s.y || 0];
+  const target = sc.parts.find((p) => p.id === s.target) || firstIdeal(sc, T2) || sc.parts[0];
+  if (!target) return null;
+  const toward = (Q) => {
+    const F3 = frame(target);
+    const v = sub2(F3.O, Q);
+    return len2(v) > 1e-6 ? norm(v) : F3.N;
+  };
+  function find(Q) {
+    const d0 = toward(Q);
+    const probe = (dd) => traceRay(sc, { p: Q, d: dd, lam: s.light === "white" ? null : s.light || null, src: { pt: Q } }, { box, partial: false })[0];
+    const c = probe(d0);
+    if (!c || !c.srcHistory.length && !c.events.length) return null;
+    if (c.events.some((e) => e.kind === "back") || c.end === "blocked") return { blocked: true };
+    let img = c.src;
+    const lastStart = c.pts[c.pts.length - 2], dEnd = c.dEnd;
+    if (!img) {
+      const a = angOf2(d0), e = 0.4;
+      const p1 = probe(uvec2(a + e)), p2 = probe(uvec2(a - e));
+      if (!p1 || !p2) return null;
+      const A = p1.pts[p1.pts.length - 2], dA = p1.dEnd, Bq = p2.pts[p2.pts.length - 2], dB = p2.dEnd;
+      const den = cross(dA, dB);
+      if (Math.abs(den) < 1e-9) img = { dir: dEnd };
+      else {
+        const l = cross(sub2(Bq, A), dB) / den;
+        img = { pt: add2(A, mul2(dA, l)) };
+      }
+    }
+    return { img, history: c.srcHistory, lastStart, dEnd, chief: c };
+  }
+  const tip = find(T2);
+  if (!tip) return null;
+  if (tip.blocked) return { blocked: true };
+  const foot = s.kind === "object" ? find(B) : null;
+  const res = { tip: tip.img, foot: foot && !foot.blocked ? foot.img : null, history: tip.history, dEnd: tip.dEnd, target: target.id, throughGlass: tip.chief.events.some((e) => e.kind === "refract") };
+  if (tip.img.pt) {
+    res.real = dot2(sub2(tip.img.pt, tip.lastStart), tip.dEnd) > 1e-6;
+    const far = 6 * Math.max(box.x1 - box.x0, box.y1 - box.y0);
+    res.far = len2(sub2(tip.img.pt, T2)) > far;
+    if (res.foot && res.foot.pt && s.kind === "object" && Math.abs(s.h) > 1e-9) res.m = (tip.img.pt[1] - res.foot.pt[1]) / s.h;
+  } else res.infinite = true;
+  return res;
+}
+function steps(sc, history) {
+  const out = [];
+  for (const h of history) {
+    const p = sc.parts.find((q) => q.id === h.part);
+    if (!p) continue;
+    const F3 = frame(p), f = focal(p);
+    const row = { part: p.id, kind: p.kind, f };
+    const sO = h.before.pt ? F3.local(h.before.pt)[0] : null, sI = h.after.pt ? F3.local(h.after.pt)[0] : null;
+    const sigma = h.sigma;
+    row.dO = h.before.dir ? Infinity : -sigma * sO;
+    row.dI = h.after.dir ? Infinity : p.kind === "mirror" ? -sigma * sI : sigma * sI;
+    if (h.before.pt && h.after.pt) {
+      const tO = F3.local(h.before.pt)[1], tI = F3.local(h.after.pt)[1];
+      row.m = Math.abs(tO) > 1e-9 ? tI / tO : -row.dI / row.dO;
+    }
+    out.push(row);
+  }
+  return out;
+}
+function traceScene(sc, opts = {}) {
+  const box = opts.box || padBox(sceneBounds(sc), sc);
+  const paths = [];
+  for (const s of sc.sources) {
+    for (const r of sourceRays(sc, s)) {
+      for (const pth of traceRay(sc, r, { box, partial: !!(sc.rays && sc.rays.partial), extendPlanes: sc.rays ? sc.rays.extendPlanes !== false : true })) {
+        pth.source = s.id;
+        pth.principal = r.principal;
+        pth.aim = r.aim;
+        pth.step = r.step || 0;
+        pth.target = r.target;
+        pth.fan = r.fan;
+        pth.laser = r.laser;
+        paths.push(pth);
+      }
+    }
+  }
+  const images = {};
+  for (const s of sc.sources) if (s.kind === "object" || s.kind === "point") images[s.id] = imageOf(sc, s, box);
+  return { box, paths, images };
+}
+function padBox(b, sc) {
+  const w = b.x1 - b.x0, h = b.y1 - b.y0;
+  const px = Math.max(2, w * 0.08), py = Math.max(1.5, h * 0.2);
+  return { x0: b.x0 - px, x1: b.x1 + px, y0: Math.min(b.y0 - py, -3), y1: Math.max(b.y1 + py, 3) };
+}
+
+// client/src/utils/opticsDiagram.js
+var { add: add3, sub: sub3, mul: mul3, dot: dot3, len: len3, norm: norm2, uvec: uvec3, angOf: angOf3, perp: perp2, frame: frame2, focal: focal2, D2R: D2R4 } = opticsTrace_exports;
+var sig32 = (v) => {
+  const a = Math.abs(v);
+  if (a < 5e-4) return "0";
+  return a >= 100 ? String(Math.round(v)) : String(Number(v.toPrecision(3)));
+};
+var PART_KINDS = {
+  lens: { name: "Converging lens", make: (x) => ({ kind: "lens", x, y: 0, rot: 0, f: 10, aperture: 4, label: "L", look: "symbol", marks: true }) },
+  dlens: { name: "Diverging lens", make: (x) => ({ kind: "lens", x, y: 0, rot: 0, f: -10, aperture: 4, label: "L", look: "symbol", marks: true }) },
+  concave: { name: "Concave mirror", make: (x) => ({ kind: "mirror", x, y: 0, rot: 0, R: 20, aperture: 5, hole: 0, exact: false, label: "M", marks: true }) },
+  convex: { name: "Convex mirror", make: (x) => ({ kind: "mirror", x, y: 0, rot: 0, R: -20, aperture: 5, hole: 0, exact: false, label: "M", marks: true }) },
+  flatmirror: { name: "Plane mirror", make: (x) => ({ kind: "flatmirror", x, y: 0, rot: 0, length: 8, label: "" }) },
+  block: { name: "Glass block", make: (x) => ({ kind: "block", x, y: 0, rot: 0, w: 4, h: 6, glass: "crown" }) },
+  prism: { name: "Prism", make: (x) => ({ kind: "prism", x, y: 0, rot: 0, size: 6, apex: 60, glass: "flint" }) },
+  semicircle: { name: "Semicircle", make: (x) => ({ kind: "semicircle", x, y: 0, rot: 0, r: 4, glass: "acrylic" }) },
+  glasslens: { name: "Glass lens", make: (x) => ({ kind: "glasslens", x, y: 0, rot: 0, R1: 15, R2: -15, t: 1.6, d: 7, glass: "crown" }) },
+  interface: { name: "Water surface", make: (x) => ({ kind: "interface", x, y: 0, rot: 0, glass: "water" }) },
+  stop: { name: "Aperture stop", make: (x) => ({ kind: "stop", x, y: 0, rot: 0, aperture: 5, opening: 1.5 }) },
+  screen: { name: "Screen", make: (x) => ({ kind: "screen", x, y: 0, rot: 0, aperture: 5 }) }
+};
+var SOURCE_KINDS = {
+  object: { name: "Object", make: (x) => ({ kind: "object", x, y: 0, h: 3, label: "O", fan: 0, rays: [{ kind: "parallel", on: true, step: 0 }, { kind: "center", on: true, step: 0 }, { kind: "focal", on: true, step: 0 }, { kind: "C", on: false, step: 0 }, { kind: "vertex", on: false, step: 0 }] }) },
+  point: { name: "Point source", make: (x) => ({ kind: "point", x, y: 1, fan: 7, color: "#a78bfa" }) },
+  beam: { name: "Parallel beam", make: (x) => ({ kind: "beam", x, y: 0, angle: 0, width: 5, count: 5, light: null, color: "#fbbf24" }) },
+  laser: { name: "Laser", make: (x) => ({ kind: "laser", x, y: 2, angle: -10, light: 650 }) }
+};
+var KIND_NAME = { lens: "Lens", mirror: "Mirror", flatmirror: "Plane mirror", block: "Glass block", prism: "Prism", semicircle: "Semicircle", glasslens: "Glass lens", interface: "Boundary", stop: "Aperture stop", screen: "Screen", object: "Object", point: "Point source", beam: "Parallel beam", laser: "Laser" };
+function baseModel() {
+  return {
+    type: "raydiagram",
+    unit: "cm",
+    convention: "real",
+    ambient: 1,
+    parts: [],
+    sources: [],
+    rays: { arrows: true, virtual: true, normals: false, angles: false, partial: false, extendPlanes: true },
+    image: { show: true, label: "I", step: 0 },
+    captions: {},
+    stepStart: 1,
+    dimPast: false
+  };
+}
+function newId(m, prefix) {
+  const used = new Set([...m.parts, ...m.sources].map((p) => p.id));
+  let k = 1;
+  while (used.has(prefix + k)) k++;
+  return prefix + k;
+}
+function analyze(m) {
+  const sc = { parts: m.parts, sources: m.sources, ambient: m.ambient, rays: m.rays };
+  const tr = traceScene(sc, m.view ? { box: m.view } : {});
+  const res = { tr, notes: [], objects: [], lasers: [], beams: [] };
+  for (const s of m.sources) {
+    if (s.kind === "object" || s.kind === "point") {
+      const img = tr.images[s.id];
+      const st = img && img.history ? steps(sc, img.history) : [];
+      res.objects.push({ s, img, steps: st });
+    } else if (s.kind === "laser") {
+      const evs = tr.paths.filter((p) => p.source === s.id && !p.ray.partial).flatMap((p) => p.events.filter((e) => e.kind === "refract"));
+      res.lasers.push({ s, evs });
+    } else if (s.kind === "beam") {
+      const ps = tr.paths.filter((p) => p.source === s.id && !p.ray.partial && p.end !== "blocked");
+      const split = ps.filter((p) => typeof p.lam === "number");
+      res.beams.push({ s, ps, split });
+    }
+  }
+  res.maxStep = maxStep5(m);
+  return res;
+}
+function maxStep5(m) {
+  let s = m.image.step || 0;
+  for (const src of m.sources) {
+    s = Math.max(s, src.step || 0, src.fanStep || 0);
+    for (const r of src.rays || []) if (r.on) s = Math.max(s, r.step || 0);
+  }
+  for (const k of Object.keys(m.captions)) if (m.captions[k]) s = Math.max(s, +k);
+  return s;
+}
+function viewOf(m, tr) {
+  if (m.view) return m.view;
+  const b = tr.box;
+  let { x0, x1, y0, y1 } = b;
+  for (const id in tr.images) {
+    const im = tr.images[id];
+    if (im && im.tip && im.tip.pt && !im.far) {
+      x0 = Math.min(x0, im.tip.pt[0] - 1.5);
+      x1 = Math.max(x1, im.tip.pt[0] + 1.5);
+      y0 = Math.min(y0, im.tip.pt[1] - 1.5);
+      y1 = Math.max(y1, im.tip.pt[1] + 1.5);
+    }
+  }
+  return { x0, x1, y0, y1 };
+}
+function partName(m, id) {
+  const p = m.parts.find((q) => q.id === id);
+  return p ? p.label ? `${p.label}` : KIND_NAME[p.kind].toLowerCase() : id;
+}
+function readout(m, a) {
+  const out = [];
+  const unit = m.unit;
+  for (const { s, img, steps: steps2 } of a.objects) {
+    const item = { title: s.kind === "object" ? `Image of ${s.label || "the object"}` : "Image of the point source", lines: [], tone: "ok", eq: null, table: null };
+    if (!img) {
+      item.tone = "warn";
+      item.lines.push("No lens or mirror in front of it yet.");
+      out.push(item);
+      continue;
+    }
+    if (img.blocked) {
+      item.tone = "warn";
+      item.lines.push("Its light is blocked before it can form an image.");
+      out.push(item);
+      continue;
+    }
+    if (img.infinite) {
+      item.lines.push("At infinity: the rays leave parallel, so no image forms.");
+      item.tone = "idle";
+    } else {
+      const one = steps2.length === 1 && !img.throughGlass ? steps2[0] : null;
+      const part2 = one && m.parts.find((q) => q.id === one.part);
+      const where = one && isFinite(one.dI) ? `${sig32(Math.abs(one.dI))} ${unit} ${one.dI > 0 ? part2.kind === "mirror" ? "in front of the mirror" : "past the lens" : part2.kind === "mirror" ? "behind the mirror" : "before the lens, on the object’s side"}` : `at (${sig32(img.tip.pt[0])}, ${sig32(img.tip.pt[1])})`;
+      const bits = [where, img.real ? "real" : "virtual"];
+      if (img.m != null) bits.push(img.m < 0 ? "inverted" : "upright", `×${sig32(Math.abs(img.m))} (${Math.abs(img.m) > 1.0005 ? "larger" : Math.abs(img.m) < 0.9995 ? "smaller" : "same size"})`);
+      item.lines.push(bits.join(" · "));
+      if (img.far) item.lines.push("It’s off the diagram.");
+      if (one && part2 && (part2.kind === "lens" || part2.kind === "mirror")) item.eq = equation(m, part2, one);
+    }
+    if (steps2.length > 1 && !img.throughGlass) {
+      item.table = steps2.map((r) => ({ name: partName(m, r.part), dO: r.dO, dI: r.dI, m: r.m }));
+      const ms = steps2.map((r) => r.m).filter((x) => x != null);
+      if (ms.length === steps2.length && !img.infinite) item.lines.push(`Total magnification ×${sig32(ms.reduce((x, y) => x * y, 1))}`);
+    }
+    if (a.tr.paths.some((p) => p.source === s.id && p.events.some((e) => e.kind === "refract"))) item.lines.push("Through glass, this is the paraxial image: where rays close to the axis meet.");
+    out.push(item);
+  }
+  for (const { s, ps, split } of a.beams) {
+    const item = { title: s.light === "white" ? "White light" : "Parallel beam", lines: [], tone: "ok" };
+    const finals = ps.filter((p) => p.end !== "blocked");
+    if (split.length) {
+      const byLam = /* @__PURE__ */ new Map();
+      for (const p of split) if (!byLam.has(p.lam)) byLam.set(p.lam, p);
+      const red = byLam.get(Math.max(...byLam.keys())), vio = byLam.get(Math.min(...byLam.keys()));
+      const dev = (p) => {
+        let x = angOf3(p.dEnd) - (s.angle || 0);
+        x = (x + 540) % 360 - 180;
+        return Math.abs(x);
+      };
+      item.lines.push(`Red is turned ${sig32(dev(red))}°, violet ${sig32(dev(vio))}°: a spread of ${sig32(Math.abs(dev(vio) - dev(red)))}°.`);
+    } else if (finals.length) {
+      const ends = finals.map((p) => p.dEnd), parallel = ends.every((e) => Math.abs(cross(e, ends[0])) < 1e-4);
+      const lensHits = finals[0].events.filter((e) => e.kind === "lens" || e.kind === "mirror").length;
+      if (parallel && lensHits >= 2 && Math.abs(s.angle || 0) > 0.01) {
+        const tin = Math.tan((s.angle || 0) * D2R4), tout = ends[0][1] / ends[0][0];
+        item.lines.push(`Parallel in, parallel out. Angular magnification ${sig32(tout / tin)}.`);
+      }
+      const c = finals[Math.floor(finals.length / 2)];
+      if (c && c.src && c.src.pt && !parallel) item.lines.push(`The rays meet at (${sig32(c.src.pt[0])}, ${sig32(c.src.pt[1])}).`);
+      else if (!parallel && finals.length > 2 && Math.abs(s.angle || 0) < 0.01) {
+        const xs = finals.map((p) => {
+          const q = p.pts[p.pts.length - 2], d = p.dEnd;
+          return Math.abs(d[1]) > 1e-9 && Math.abs(q[1]) > 1e-6 ? q[0] - q[1] * d[0] / d[1] : null;
+        }).filter((x) => x != null);
+        if (xs.length > 2) {
+          const near = xs.reduce((a2, b) => Math.abs(b - xs[0]) > Math.abs(a2 - xs[0]) ? b : a2, xs[0]);
+          const lo = Math.min(...xs), hi = Math.max(...xs);
+          if (hi - lo > 0.05) item.lines.push(`The rays cross the axis anywhere from x = ${sig32(lo)} to ${sig32(hi)}: the edge rays focus ${sig32(hi - lo)} ${m.unit} short of the ones near the axis. That spread is spherical aberration.`);
+        }
+      }
+      if (!item.lines.length) item.lines.push(`${finals.length} ray${finals.length === 1 ? "" : "s"} traced.`);
+    }
+    const allBlocked = a.tr.paths.filter((p) => p.source === s.id && p.end === "blocked").length;
+    if (allBlocked) item.lines.push(`${allBlocked} ray${allBlocked === 1 ? " is" : "s are"} blocked on the way.`);
+    out.push(item);
+  }
+  for (const { s, evs } of a.lasers) {
+    const item = { title: "Laser", lines: [], tone: "ok" };
+    for (const e of evs.slice(0, 5)) {
+      if (e.th1 < 0.05 && !e.tir) {
+        item.lines.push(`Meets the ${partName(m, e.part)} along the normal, so it doesn’t bend.`);
+        continue;
+      }
+      if (e.tir) item.lines.push(`Total internal reflection: ${e.th1.toFixed(1)}° is past the critical angle, ${e.critical.toFixed(1)}°.`);
+      else item.lines.push(`${e.n1.toFixed(2)} sin ${e.th1.toFixed(1)}° = ${e.n2.toFixed(2)} sin θ, so θ = ${e.th2.toFixed(1)}°${e.critical ? ` (critical angle ${e.critical.toFixed(1)}°)` : ""}`);
+    }
+    if (!evs.length) item.lines.push("It meets no glass.");
+    out.push(item);
+  }
+  return out;
+}
+function equation(m, part2, r) {
+  const f = focal2(part2), dO = r.dO, dI = r.dI;
+  if (!isFinite(dO) || !isFinite(dI)) return null;
+  const mirror = part2.kind === "mirror";
+  if (m.convention === "cartesian") {
+    const u = -dO, v = mirror ? -dI : dI, fc = mirror ? -f : f;
+    return mirror ? { lines: ["1/v + 1/u = 1/f", `1/v + 1/(${sig32(u)}) = 1/(${sig32(fc)})`, `v = ${sig32(v)} \\text{${m.unit}}`, `m = −v/u = ${sig32(-v / u)}`] } : { lines: ["1/v − 1/u = 1/f", `1/v − 1/(${sig32(u)}) = 1/${sig32(fc)}`, `v = ${sig32(v)} \\text{${m.unit}}`, `m = v/u = ${sig32(v / u)}`] };
+  }
+  return { lines: ["1/f = 1/d_o + 1/d_i", `1/${sig32(f)} = 1/${sig32(dO)} + 1/d_i`, `d_i = ${sig32(dI)} \\text{${m.unit}}`, `m = −d_i/d_o = ${sig32(-dI / dO)}`] };
+}
+var objRays = (on, steps2) => ["parallel", "center", "focal", "C", "vertex"].map((k, i) => ({ kind: k, on: on.includes(k), step: steps2 ? steps2[k] || 0 : 0 }));
+var T = (key, name50, build) => ({ key, name: name50, build });
+var OPTICS_TEMPLATES = [
+  T("camera", "Camera: object beyond 2F", () => ({
+    ...baseModel(),
+    parts: [{ id: "L1", ...PART_KINDS.lens.make(0) }],
+    sources: [{ id: "O1", ...SOURCE_KINDS.object.make(-25), h: 3, rays: objRays(["parallel", "center", "focal"], { parallel: 1, center: 2, focal: 3 }) }],
+    image: { show: true, label: "I", step: 4 },
+    captions: { 1: "A ray parallel to the axis bends through $F'$.", 2: "A ray through the center goes straight on.", 3: "A ray through $F$ leaves parallel.", 4: "They meet at the image: real, inverted and smaller." }
+  })),
+  T("magnifier", "Magnifying glass: object inside F", () => ({
+    ...baseModel(),
+    parts: [{ id: "L1", ...PART_KINDS.lens.make(0) }],
+    sources: [{ id: "O1", ...SOURCE_KINDS.object.make(-6), h: 2, rays: objRays(["parallel", "center", "focal"], { parallel: 1, center: 2, focal: 3 }) }],
+    image: { show: true, label: "I", step: 4 },
+    captions: { 3: "The rays spread apart after the lens.", 4: "Traced back, they meet behind the object: a virtual, upright, larger image." }
+  })),
+  T("diverging", "Diverging lens", () => ({
+    ...baseModel(),
+    parts: [{ id: "L1", ...PART_KINDS.dlens.make(0) }],
+    sources: [{ id: "O1", ...SOURCE_KINDS.object.make(-20), h: 3, rays: objRays(["parallel", "center", "focal"], { parallel: 1, center: 2, focal: 3 }) }],
+    image: { show: true, label: "I", step: 4 }
+  })),
+  T("concave", "Concave mirror: object between F and C", () => ({
+    ...baseModel(),
+    parts: [{ id: "M1", ...PART_KINDS.concave.make(0) }],
+    sources: [{ id: "O1", ...SOURCE_KINDS.object.make(-15), h: 2, rays: objRays(["parallel", "focal", "vertex"], { parallel: 1, focal: 2, vertex: 3 }) }],
+    image: { show: true, label: "I", step: 4 }
+  })),
+  T("convex", "Convex mirror", () => ({
+    ...baseModel(),
+    parts: [{ id: "M1", ...PART_KINDS.convex.make(0) }],
+    sources: [{ id: "O1", ...SOURCE_KINDS.object.make(-20), h: 3, rays: objRays(["parallel", "focal", "vertex"], { parallel: 1, focal: 2, vertex: 3 }) }],
+    image: { show: true, label: "I", step: 4 }
+  })),
+  T("snell", "Snell’s law and total internal reflection", () => ({
+    ...baseModel(),
+    rays: { arrows: true, virtual: true, normals: true, angles: true, partial: true, extendPlanes: true },
+    parts: [{ id: "S1", ...PART_KINDS.semicircle.make(0), r: 5, rot: 0 }],
+    sources: [
+      { id: "A1", kind: "laser", x: 8 * Math.cos(30 * D2R4), y: 8 * Math.sin(30 * D2R4), angle: 210, light: 650, step: 1 },
+      { id: "A2", kind: "laser", x: 8 * Math.cos(-50 * D2R4), y: 8 * Math.sin(-50 * D2R4), angle: 130, light: 520, step: 2 }
+    ],
+    captions: { 1: "At 30° the light leaves the acrylic, bent away from the normal.", 2: "Past the critical angle, 42°, all of it reflects." }
+  })),
+  T("prism", "Prism: white light into colors", () => ({
+    ...baseModel(),
+    view: { x0: -11, x1: 13, y0: -9.5, y1: 4.5 },
+    parts: [{ id: "P1", ...PART_KINDS.prism.make(0), size: 7 }],
+    sources: [{ id: "B1", kind: "beam", x: -9, y: -1.2, angle: 16, width: 0.01, count: 1, light: "white" }]
+  })),
+  T("telescope", "Keplerian telescope", () => ({
+    ...baseModel(),
+    parts: [{ id: "L1", ...PART_KINDS.lens.make(0), f: 20, aperture: 3, label: "Objective", marks: false }, { id: "L2", ...PART_KINDS.lens.make(25), f: 5, aperture: 2, label: "Eyepiece", marks: false }],
+    sources: [{ id: "B1", kind: "beam", x: -8, y: 0.28, angle: 2, width: 2.6, count: 5, light: null, color: "#fbbf24" }],
+    captions: { 0: "Parallel light from a star leaves parallel, at four times the angle." }
+  })),
+  T("aberration", "Spherical aberration", () => ({
+    ...baseModel(),
+    parts: [{ id: "M1", kind: "mirror", x: 0, y: 0, rot: 0, R: 24, aperture: 10, hole: 0, exact: true, label: "", marks: true }],
+    sources: [{ id: "B1", kind: "beam", x: -24, y: 0, angle: 0, width: 18, count: 19, light: null, color: "#fbbf24" }],
+    captions: { 0: "A spherical mirror brings rays far from the axis to a focus short of $F$." }
+  })),
+  T("cassegrain", "Cassegrain telescope", () => ({
+    ...baseModel(),
+    parts: [{ id: "M1", kind: "mirror", x: 0, y: 0, rot: 0, R: 40, aperture: 6, hole: 0.8, exact: false, label: "Primary", marks: false }, { id: "M2", kind: "mirror", x: -15, y: 0, rot: 180, R: -12.5, aperture: 1.6, hole: 0, exact: false, label: "Secondary", marks: false }, { id: "S1", kind: "screen", x: 10, y: 0, rot: 0, aperture: 1.5 }],
+    sources: [{ id: "B1", kind: "beam", x: -26, y: 0, angle: 0, width: 10, count: 6, light: null, color: "#fbbf24" }],
+    captions: { 0: "The secondary sends the light back through a hole in the primary to a focus behind it." }
+  })),
+  T("depth", "Apparent depth", () => ({
+    ...baseModel(),
+    parts: [{ id: "W1", kind: "interface", x: 0, y: 0, rot: -90, glass: "water" }],
+    sources: [{ id: "P1", kind: "point", x: 0, y: -6, fan: 7, color: "#a78bfa" }],
+    image: { show: true, label: "I", step: 0 },
+    captions: { 0: "Seen from above, the source seems nearer: 6 cm deep looks like 4.5." }
+  }))
+];
+var OPTICS_FIELDS = ["unit", "convention", "ambient", "parts", "sources", "rays", "image", "captions", "view", "color", "stepStart", "dimPast"];
+var LIMITS2 = { parts: 40, sources: 20, fan: 31, count: 41, step: 60 };
+var PART_NUMS = { x: [-1e4, 1e4], y: [-1e4, 1e4], rot: [-3600, 3600], f: [-1e5, 1e5], aperture: [0.05, 1e4], R: [-1e5, 1e5], hole: [0, 1e4], length: [0.05, 1e4], w: [0.05, 1e4], h: [0.05, 1e4], size: [0.05, 1e4], apex: [1, 179], r: [0.05, 1e4], R1: [-1e7, 1e7], R2: [-1e7, 1e7], t: [0, 1e4], d: [0.05, 1e4], opening: [0, 1e4] };
+var SOURCE_NUMS = { x: [-1e4, 1e4], y: [-1e4, 1e4], h: [-1e4, 1e4], angle: [-3600, 3600], width: [0, 1e4], spread: [1, 360] };
+var num7 = (v, [lo, hi], dflt) => {
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : dflt;
+};
+var stepOf = (v) => Math.max(0, Math.min(LIMITS2.step, Math.round(Number(v) || 0)));
+var str7 = (v, n = 60) => typeof v === "string" ? v.slice(0, n) : "";
+var ID6 = /^[A-Za-z][\w-]{0,30}$/;
+var RAY_KINDS = ["parallel", "center", "focal", "C", "vertex"];
+function cleanGlass(g) {
+  if (typeof g === "number") return num7(g, [1, 5], 1.5);
+  return GLASSES[g] ? g : "crown";
+}
+function cleanPart(p, used) {
+  const kind = p && p.kind;
+  if (!kind || !KIND_NAME[kind] || SOURCE_KINDS[kind]) return null;
+  const base3 = PART_KINDS[kind] ? PART_KINDS[kind].make(0) : PART_KINDS[kind === "mirror" ? "concave" : "lens"].make(0);
+  const out = { ...base3, kind };
+  for (const [k, range] of Object.entries(PART_NUMS)) if (k in base3 || k === "x" || k === "y" || k === "rot") out[k] = num7(p[k], range, base3[k] ?? 0);
+  if (kind === "lens" && Math.abs(out.f) < 0.2) out.f = 0.2 * (Math.sign(out.f) || 1);
+  if (kind === "mirror" && Math.abs(out.R) < 0.5) out.R = 0.5 * (Math.sign(out.R) || 1);
+  if ("label" in base3 || p.label != null) out.label = str7(p.label, 40);
+  if (kind === "lens") out.look = p.look === "shape" ? "shape" : "symbol";
+  if (kind === "lens" || kind === "mirror") out.marks = p.marks !== false;
+  if (kind === "mirror") out.exact = !!p.exact;
+  if (REFRACTOR[kind]) out.glass = cleanGlass(p.glass ?? base3.glass);
+  out.id = ID6.test(p.id) && !used.has(p.id) ? p.id : null;
+  return out;
+}
+function cleanSource(s, used) {
+  const kind = s && s.kind;
+  if (!SOURCE_KINDS[kind]) return null;
+  const base3 = SOURCE_KINDS[kind].make(0);
+  const out = { ...base3 };
+  for (const [k, range] of Object.entries(SOURCE_NUMS)) if (k in base3 || k === "x" || k === "y") out[k] = num7(s[k], range, base3[k] ?? 0);
+  if (kind === "object") {
+    if (Math.abs(out.h) < 0.05) out.h = 0.05 * (Math.sign(out.h) || 1);
+    out.label = str7(s.label ?? base3.label, 40);
+    const given = Array.isArray(s.rays) ? s.rays : base3.rays;
+    out.rays = RAY_KINDS.map((k) => {
+      const r = given.find((x) => x && x.kind === k) || { on: false };
+      return { kind: k, on: !!r.on, step: stepOf(r.step) };
+    });
+    out.fan = Math.max(0, Math.min(LIMITS2.fan, Math.round(Number(s.fan) || 0)));
+    out.fanStep = stepOf(s.fanStep);
+    if (s.target != null && ID6.test(s.target)) out.target = s.target;
+  }
+  if (kind === "point") {
+    out.fan = Math.max(1, Math.min(LIMITS2.fan, Math.round(Number(s.fan ?? base3.fan) || 1)));
+    out.fanStep = stepOf(s.fanStep);
+  }
+  if (kind === "beam") {
+    out.count = Math.max(1, Math.min(LIMITS2.count, Math.round(Number(s.count ?? base3.count) || 1)));
+    out.light = s.light === "white" ? "white" : null;
+  }
+  if (kind === "laser") out.light = [650, 532, 405].includes(Number(s.light)) ? Number(s.light) : num7(s.light, [380, 780], 650);
+  if (kind === "point" || kind === "beam") out.color = /^#[0-9a-f]{6}$/i.test(s.color) ? s.color : base3.color;
+  if (kind === "beam" || kind === "laser") out.step = stepOf(s.step);
+  out.id = ID6.test(s.id) && !used.has(s.id) ? s.id : null;
+  return out;
+}
+function opticsModel(el = {}) {
+  const m = baseModel();
+  m.convention = el.convention === "cartesian" ? "cartesian" : "real";
+  m.ambient = num7(el.ambient, [1, 3], 1);
+  const used = /* @__PURE__ */ new Set();
+  const withIds = (list, clean2, limit) => {
+    const out = [];
+    for (const x of (Array.isArray(list) ? list : []).slice(0, limit)) {
+      const c = clean2(x, used);
+      if (!c) continue;
+      out.push(c);
+      if (c.id) used.add(c.id);
+    }
+    return out;
+  };
+  m.parts = withIds(el.parts, cleanPart, LIMITS2.parts);
+  m.sources = withIds(el.sources, cleanSource, LIMITS2.sources);
+  for (const it of m.parts) if (!it.id) {
+    it.id = newId(m, it.kind === "lens" ? "L" : it.kind[0].toUpperCase());
+    used.add(it.id);
+  }
+  for (const it of m.sources) if (!it.id) {
+    it.id = newId(m, it.kind === "object" ? "O" : it.kind[0].toUpperCase());
+    used.add(it.id);
+  }
+  const r = el.rays || {};
+  m.rays = { arrows: r.arrows !== false, virtual: r.virtual !== false, extendPlanes: r.extendPlanes !== false, normals: !!r.normals, angles: !!r.angles, partial: !!r.partial };
+  const im = el.image || {};
+  m.image = { show: im.show !== false, label: str7(im.label ?? "I", 40), step: stepOf(im.step) };
+  m.captions = {};
+  for (const [k, v2] of Object.entries(el.captions || {})) {
+    const n = Number(k);
+    if (Number.isInteger(n) && n >= 0 && n <= LIMITS2.step && typeof v2 === "string" && v2.trim()) m.captions[n] = v2.slice(0, 300);
+  }
+  const v = el.view;
+  if (v && [v.x0, v.x1, v.y0, v.y1].every(Number.isFinite) && v.x1 - v.x0 > 0.5 && v.y1 - v.y0 > 0.5) m.view = { x0: v.x0, x1: v.x1, y0: v.y0, y1: v.y1 };
+  m.color = /^#[0-9a-f]{6}$/i.test(el.color) ? el.color : "#ffffff";
+  const start = Math.round(Number(el.stepStart));
+  m.stepStart = start >= 1 && start <= 1e3 ? start : 1;
+  m.dimPast = !!el.dimPast;
+  delete m.type;
+  return m;
+}
+var fieldsOf = (m) => Object.fromEntries(OPTICS_FIELDS.filter((k) => m[k] !== void 0).map((k) => [k, m[k]]));
+function opticsFromTemplate(key, { dark = true } = {}) {
+  const t = OPTICS_TEMPLATES.find((x) => x.key === key) || OPTICS_TEMPLATES[0];
+  return fieldsOf(opticsModel({ ...t.build(), color: dark ? "#ffffff" : "#1a1a1a" }));
+}
+var cache3 = /* @__PURE__ */ new Map();
+function analyzed(el) {
+  const m = opticsModel(el);
+  const key = JSON.stringify(m);
+  let hit = cache3.get(key);
+  if (!hit) {
+    hit = { m, a: analyze(m) };
+    if (cache3.size > 40) cache3.delete(cache3.keys().next().value);
+    cache3.set(key, hit);
+  }
+  return hit;
+}
+function frameOf(m, a) {
+  const v = viewOf(m, a.tr);
+  const W2 = v.x1 - v.x0, H = v.y1 - v.y0, k = Math.max(W2, H * 16 / 9) / 34;
+  const capH = Object.keys(m.captions).length ? 1.9 * k : 0;
+  return { v, W: W2, H, k, capH };
+}
+function opticsBox(el) {
+  const { m, a } = analyzed(el), f = frameOf(m, a);
+  const s = 40 * Math.min(1, 34 / Math.max(f.W, 1));
+  return { w: Math.round(f.W * s), h: Math.round((f.H + f.capH) * s) };
+}
+function opticsReadout(el) {
+  const { m, a } = analyzed(el);
+  return readout(m, a);
+}
+function opticsStepCount(el) {
+  return analyzed(el).a.maxStep;
+}
+
 // client/src/utils/ganttChart.js
 var GANTT_FIELDS = ["source", "theme", "labels", "arrows", "reveal", "stepStart", "dimPast"];
-var LIMITS2 = { source: 2e4, tasks: 150, markers: 12 };
+var LIMITS3 = { source: 2e4, tasks: 150, markers: 12 };
 var MONTHS2 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 var DAY = 864e5;
 var dayOf = (y, m, d) => Date.UTC(y, m - 1, d) / DAY;
@@ -15304,7 +16372,7 @@ var TAGS = /* @__PURE__ */ new Set(["done", "active", "crit", "milestone"]);
 var IGNORED = /^(gantt|axisFormat|tickInterval|excludes|includes|weekday|weekend|displayMode|click|accTitle|accDescr|topAxis)\b/;
 function parseGantt(source) {
   const text = String(source ?? "");
-  if (text.length > LIMITS2.source) return { error: `That's ${text.length.toLocaleString("en-US")} characters; a chart can have up to ${LIMITS2.source.toLocaleString("en-US")}.` };
+  if (text.length > LIMITS3.source) return { error: `That's ${text.length.toLocaleString("en-US")} characters; a chart can have up to ${LIMITS3.source.toLocaleString("en-US")}.` };
   const out = { title: "", dated: true, units: "", group: null, sections: [], tasks: [], markers: [], inclusive: false, todayMarker: true };
   let read = dateReader("YYYY-MM-DD"), section = null;
   const raw = [];
@@ -15342,7 +16410,7 @@ function parseGantt(source) {
       continue;
     }
     if (m = /^(today|marker)\s+(\S+)(?:\s+(.*))?$/.exec(line)) {
-      if (out.markers.length >= LIMITS2.markers) return fail3(`up to ${LIMITS2.markers} markers.`);
+      if (out.markers.length >= LIMITS3.markers) return fail3(`up to ${LIMITS3.markers} markers.`);
       out.markers.push({ when: m[2], label: (m[3] || (m[1].toLowerCase() === "today" ? "Today" : "")).slice(0, 40), today: m[1].toLowerCase() === "today", line: at });
       continue;
     }
@@ -15353,7 +16421,7 @@ function parseGantt(source) {
     }
     if (IGNORED.test(line)) continue;
     if (m = /^(.+?)\s*:\s*([^:]*)$/.exec(line)) {
-      if (raw.length >= LIMITS2.tasks) return fail3(`a chart can have up to ${LIMITS2.tasks} tasks.`);
+      if (raw.length >= LIMITS3.tasks) return fail3(`a chart can have up to ${LIMITS3.tasks} tasks.`);
       if (!section) {
         section = { name: "", index: 0 };
         out.sections.push(section);
@@ -15763,35 +16831,35 @@ function geometryRuntime() {
   var P = function(x, y) {
     return { x, y };
   };
-  var sub2 = function(a, b) {
+  var sub4 = function(a, b) {
     return P(a.x - b.x, a.y - b.y);
   };
-  var add2 = function(a, b) {
+  var add4 = function(a, b) {
     return P(a.x + b.x, a.y + b.y);
   };
-  var mul2 = function(a, k) {
+  var mul4 = function(a, k) {
     return P(a.x * k, a.y * k);
   };
-  var dot2 = function(a, b) {
+  var dot4 = function(a, b) {
     return a.x * b.x + a.y * b.y;
   };
-  var cross = function(a, b) {
+  var cross2 = function(a, b) {
     return a.x * b.y - a.y * b.x;
   };
-  var len2 = function(a) {
+  var len4 = function(a) {
     return Math.sqrt(a.x * a.x + a.y * a.y);
   };
   var unit = function(a) {
-    var l = len2(a);
-    return l > 1e-12 ? mul2(a, 1 / l) : null;
+    var l = len4(a);
+    return l > 1e-12 ? mul4(a, 1 / l) : null;
   };
-  var perp = function(a) {
+  var perp3 = function(a) {
     return P(-a.y, a.x);
   };
   var dist = function(a, b) {
-    return len2(sub2(a, b));
+    return len4(sub4(a, b));
   };
-  var EPS = 1e-9;
+  var EPS2 = 1e-9;
   var isLine = function(v) {
     return !!v && !!v.kind && !!v.p;
   };
@@ -15805,25 +16873,25 @@ function geometryRuntime() {
     return l.kind === "line" || t >= -1e-7 && (l.kind === "ray" || t <= 1 + 1e-7);
   }
   function interLL(l, m) {
-    var d1 = sub2(l.q, l.p), d2 = sub2(m.q, m.p), den = cross(d1, d2);
-    if (Math.abs(den) < EPS) return [];
-    var w = sub2(m.p, l.p), t = cross(w, d2) / den, u = cross(w, d1) / den;
-    return inRange(l, t) && inRange(m, u) ? [add2(l.p, mul2(d1, t))] : [];
+    var d1 = sub4(l.q, l.p), d2 = sub4(m.q, m.p), den = cross2(d1, d2);
+    if (Math.abs(den) < EPS2) return [];
+    var w = sub4(m.p, l.p), t = cross2(w, d2) / den, u = cross2(w, d1) / den;
+    return inRange(l, t) && inRange(m, u) ? [add4(l.p, mul4(d1, t))] : [];
   }
   function interLC(l, c) {
-    var d = sub2(l.q, l.p), f = sub2(l.p, c.c), A = dot2(d, d), B = 2 * dot2(f, d), C2 = dot2(f, f) - c.r * c.r, disc = B * B - 4 * A * C2;
-    if (A < EPS || disc < -1e-9) return [];
+    var d = sub4(l.q, l.p), f = sub4(l.p, c.c), A = dot4(d, d), B = 2 * dot4(f, d), C2 = dot4(f, f) - c.r * c.r, disc = B * B - 4 * A * C2;
+    if (A < EPS2 || disc < -1e-9) return [];
     var s = Math.sqrt(Math.max(0, disc));
     return [(-B - s) / (2 * A), (-B + s) / (2 * A)].map(function(t) {
-      return inRange(l, t) ? add2(l.p, mul2(d, t)) : null;
+      return inRange(l, t) ? add4(l.p, mul4(d, t)) : null;
     });
   }
   function interCC(a, b) {
     var d = dist(a.c, b.c);
-    if (d < EPS || d > a.r + b.r + 1e-9 || d < Math.abs(a.r - b.r) - 1e-9) return [];
+    if (d < EPS2 || d > a.r + b.r + 1e-9 || d < Math.abs(a.r - b.r) - 1e-9) return [];
     var x = (d * d + a.r * a.r - b.r * b.r) / (2 * d), h = Math.sqrt(Math.max(0, a.r * a.r - x * x));
-    var e = mul2(sub2(b.c, a.c), 1 / d), m = add2(a.c, mul2(e, x)), n = perp(e);
-    return [add2(m, mul2(n, h)), add2(m, mul2(n, -h))];
+    var e = mul4(sub4(b.c, a.c), 1 / d), m = add4(a.c, mul4(e, x)), n = perp3(e);
+    return [add4(m, mul4(n, h)), add4(m, mul4(n, -h))];
   }
   function intersections(u, v) {
     if (isLine(u) && isLine(v)) return interLL(u, v);
@@ -15838,7 +16906,7 @@ function geometryRuntime() {
     return null;
   }
   function through(p, d) {
-    return d ? { kind: "line", p, q: add2(p, d) } : null;
+    return d ? { kind: "line", p, q: add4(p, d) } : null;
   }
   var CMDS2 = {
     Point: { sig: ["n", "n"], fn: function(a) {
@@ -15850,10 +16918,10 @@ function geometryRuntime() {
       sig: ["o", "n"],
       fn: function(a) {
         var o = a[0], t = a[1];
-        if (isCircle(o)) return add2(o.c, P(o.r * Math.cos(t), o.r * Math.sin(t)));
+        if (isCircle(o)) return add4(o.c, P(o.r * Math.cos(t), o.r * Math.sin(t)));
         if (isLine(o)) {
           var tt = o.kind === "segment" ? Math.max(0, Math.min(1, t)) : o.kind === "ray" ? Math.max(0, t) : t;
-          return add2(o.p, mul2(sub2(o.q, o.p), tt));
+          return add4(o.p, mul4(sub4(o.q, o.p), tt));
         }
         return null;
       },
@@ -15867,22 +16935,22 @@ function geometryRuntime() {
       return o.name + " is where " + o.args[0] + " and " + o.args[1] + " cross";
     } },
     Midpoint: { sig: ["p", "p"], fn: function(a) {
-      return mul2(add2(a[0], a[1]), 0.5);
+      return mul4(add4(a[0], a[1]), 0.5);
     }, say: function(o) {
       return o.name + " is the midpoint of " + o.args[0] + o.args[1];
     } },
     Segment: { sig: ["p", "p"], fn: function(a) {
-      return dist(a[0], a[1]) > EPS ? { kind: "segment", p: a[0], q: a[1] } : null;
+      return dist(a[0], a[1]) > EPS2 ? { kind: "segment", p: a[0], q: a[1] } : null;
     }, say: function(o) {
       return "Draw the segment " + o.args[0] + o.args[1];
     } },
     Line: { sig: ["p", "p"], fn: function(a) {
-      return dist(a[0], a[1]) > EPS ? { kind: "line", p: a[0], q: a[1] } : null;
+      return dist(a[0], a[1]) > EPS2 ? { kind: "line", p: a[0], q: a[1] } : null;
     }, say: function(o) {
       return "Draw the line through " + o.args[0] + " and " + o.args[1];
     } },
     Ray: { sig: ["p", "p"], fn: function(a) {
-      return dist(a[0], a[1]) > EPS ? { kind: "ray", p: a[0], q: a[1] } : null;
+      return dist(a[0], a[1]) > EPS2 ? { kind: "ray", p: a[0], q: a[1] } : null;
     }, say: function(o) {
       return "Draw the ray from " + o.args[0] + " through " + o.args[1];
     } },
@@ -15891,10 +16959,10 @@ function geometryRuntime() {
       fn: function(a) {
         if (a.length === 2) {
           var r = dist(a[0], a[1]);
-          return r > EPS ? { c: a[0], r, start: Math.atan2(a[1].y - a[0].y, a[1].x - a[0].x) } : null;
+          return r > EPS2 ? { c: a[0], r, start: Math.atan2(a[1].y - a[0].y, a[1].x - a[0].x) } : null;
         }
         var A = a[0], B = a[1], C2 = a[2], d = 2 * (A.x * (B.y - C2.y) + B.x * (C2.y - A.y) + C2.x * (A.y - B.y));
-        if (Math.abs(d) < EPS) return null;
+        if (Math.abs(d) < EPS2) return null;
         var s = function(p) {
           return p.x * p.x + p.y * p.y;
         };
@@ -15909,7 +16977,7 @@ function geometryRuntime() {
       sig: ["p", "x", "p?"],
       fn: function(a) {
         var l = lineArg(a, 1);
-        return l && through(a[0], unit(perp(sub2(l.q, l.p))));
+        return l && through(a[0], unit(perp3(sub4(l.q, l.p))));
       },
       say: function(o) {
         return "Draw the line through " + o.args[0] + " perpendicular to " + o.args.slice(1).join("");
@@ -15919,7 +16987,7 @@ function geometryRuntime() {
       sig: ["p", "x", "p?"],
       fn: function(a) {
         var l = lineArg(a, 1);
-        return l && through(a[0], unit(sub2(l.q, l.p)));
+        return l && through(a[0], unit(sub4(l.q, l.p)));
       },
       say: function(o) {
         return "Draw the line through " + o.args[0] + " parallel to " + o.args.slice(1).join("");
@@ -15928,8 +16996,8 @@ function geometryRuntime() {
     PerpendicularBisector: {
       sig: ["p", "p"],
       fn: function(a) {
-        var d = unit(sub2(a[1], a[0]));
-        return d && through(mul2(add2(a[0], a[1]), 0.5), perp(d));
+        var d = unit(sub4(a[1], a[0]));
+        return d && through(mul4(add4(a[0], a[1]), 0.5), perp3(d));
       },
       say: function(o) {
         return "Draw the perpendicular bisector of " + o.args[0] + o.args[1];
@@ -15938,9 +17006,9 @@ function geometryRuntime() {
     AngleBisector: {
       sig: ["p", "p", "p"],
       fn: function(a) {
-        var u = unit(sub2(a[0], a[1])), v = unit(sub2(a[2], a[1]));
+        var u = unit(sub4(a[0], a[1])), v = unit(sub4(a[2], a[1]));
         if (!u || !v) return null;
-        return through(a[1], unit(add2(u, v)) || perp(u));
+        return through(a[1], unit(add4(u, v)) || perp3(u));
       },
       say: function(o) {
         return "Bisect the angle " + o.args.join("");
@@ -15959,9 +17027,9 @@ function geometryRuntime() {
     Angle: {
       sig: ["p", "p", "p"],
       fn: function(a) {
-        var u = sub2(a[0], a[1]), v = sub2(a[2], a[1]);
-        if (len2(u) < EPS || len2(v) < EPS) return null;
-        return { a: a[0], b: a[1], c: a[2], deg: Math.acos(Math.max(-1, Math.min(1, dot2(u, v) / (len2(u) * len2(v))))) * 180 / Math.PI };
+        var u = sub4(a[0], a[1]), v = sub4(a[2], a[1]);
+        if (len4(u) < EPS2 || len4(v) < EPS2) return null;
+        return { a: a[0], b: a[1], c: a[2], deg: Math.acos(Math.max(-1, Math.min(1, dot4(u, v) / (len4(u) * len4(v))))) * 180 / Math.PI };
       },
       say: function(o) {
         return "Measure the angle " + o.args.join("");
@@ -16099,7 +17167,7 @@ function geometryRuntime() {
     dark: { ink: "#e7ebf3", soft: "#8d96aa", grid: "#3a4152", axis: "#7d8698", blue: "#5aa2ff", red: "#ff6f61", yellow: "#ffcc4d", green: "#52c78d", purple: "#b58cff", accent: "#ffcc4d", halo: "#1e1e2e", fillOp: 0.2 },
     light: { ink: "#1b2230", soft: "#7a8396", grid: "#e1e5ec", axis: "#8790a2", blue: "#1f62c4", red: "#cc2f24", yellow: "#e3a400", green: "#2a8a57", purple: "#7a42c8", accent: "#cc2f24", halo: "#ffffff", fillOp: 0.26 }
   };
-  function frame(o) {
+  function frame3(o) {
     var W2 = o.W || 960, H = o.H || 540, v = o.view || { x: 0, y: 0, w: 16 }, k = W2 / (v.w > 0 ? v.w : 16);
     return { W: W2, H, k, cx: W2 / 2 - v.x * k, cy: H / 2 + v.y * k };
   }
@@ -16107,7 +17175,7 @@ function geometryRuntime() {
     return P(F3.cx + p.x * F3.k, F3.cy - p.y * F3.k);
   }
   function toWorld(o, sx, sy) {
-    var F3 = frame(o);
+    var F3 = frame3(o);
     return P((sx - F3.cx) / F3.k, (F3.cy - sy) / F3.k);
   }
   function colorOf(ob, th, fallback) {
@@ -16115,7 +17183,7 @@ function geometryRuntime() {
     return c ? /^(red|blue|green|yellow|purple)$/.test(c) ? th[c] : /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(c) ? c : fallback : fallback;
   }
   function clipLine(p, q, kind, R2) {
-    var d = sub2(q, p), t0 = kind === "line" ? -Infinity : 0, t1 = kind === "segment" ? 1 : Infinity;
+    var d = sub4(q, p), t0 = kind === "line" ? -Infinity : 0, t1 = kind === "segment" ? 1 : Infinity;
     var cl = [[-d.x, p.x - R2.x0], [d.x, R2.x1 - p.x], [-d.y, p.y - R2.y0], [d.y, R2.y1 - p.y]];
     for (var i = 0; i < 4; i++) {
       var pp = cl[i][0], qq = cl[i][1];
@@ -16133,14 +17201,14 @@ function geometryRuntime() {
       }
     }
     if (!isFinite(t0) || !isFinite(t1)) return null;
-    return [add2(p, mul2(d, t0)), add2(p, mul2(d, t1))];
+    return [add4(p, mul4(d, t0)), add4(p, mul4(d, t1))];
   }
   function gridStep(k) {
     var raw = 34 / k, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
     return raw <= p ? p : raw <= 2 * p ? 2 * p : raw <= 5 * p ? 5 * p : 10 * p;
   }
   function render(objs, vals, o) {
-    var th = THEMES2[o.dark ? "dark" : "light"], F3 = frame(o), W2 = F3.W, H = F3.H;
+    var th = THEMES2[o.dark ? "dark" : "light"], F3 = frame3(o), W2 = F3.W, H = F3.H;
     var S = function(p) {
       return toScreen(F3, p);
     };
@@ -16198,7 +17266,7 @@ function geometryRuntime() {
         var d = "M" + n17(seg[0].x) + " " + n17(seg[0].y) + "L" + n17(seg[1].x) + " " + n17(seg[1].y);
         if (h) L.line += glow(d);
         L.line += "<path" + tag + ' d="' + d + '" fill="none" stroke="' + (cons ? th.soft : colorOf(ob, th, th.ink)) + '" stroke-width="' + w + '"' + dash + ' stroke-linecap="round"/>';
-        L.label += fl(nameLabel(mul2(add2(seg[0], seg[1]), 0.5), 12, -12));
+        L.label += fl(nameLabel(mul4(add4(seg[0], seg[1]), 0.5), 12, -12));
       } else if (isCircle(v)) {
         var c = S(v.c), r = v.r * F3.k, s0 = v.start || 0;
         if (r > 2e4) return;
@@ -16248,20 +17316,20 @@ function geometryRuntime() {
     return out;
   }
   function angleAt(a, b, c) {
-    var u = unit(sub2(a, b)), v = unit(sub2(c, b));
+    var u = unit(sub4(a, b)), v = unit(sub4(c, b));
     if (!u || !v) return null;
-    var bis = unit(add2(u, v)) || perp(u);
-    return { t: add2(b, mul2(bis, 47)), w: add2(b, mul2(bis, 13)) };
+    var bis = unit(add4(u, v)) || perp3(u);
+    return { t: add4(b, mul4(bis, 47)), w: add4(b, mul4(bis, 13)) };
   }
   function distAt(a, b) {
-    var nrm = unit(perp(sub2(b, a))) || P(0, -1);
-    if (nrm.y > 0) nrm = mul2(nrm, -1);
-    return add2(mul2(add2(a, b), 0.5), mul2(nrm, 15));
+    var nrm = unit(perp3(sub4(b, a))) || P(0, -1);
+    if (nrm.y > 0) nrm = mul4(nrm, -1);
+    return add4(mul4(add4(a, b), 0.5), mul4(nrm, 15));
   }
   var SPOTS = [[1, -1], [-1, -1], [1, 1], [-1, 1], [0, -1.35], [1.35, 0], [-1.35, 0], [0, 1.35]];
   function segDist(q, a, b) {
-    var d = sub2(b, a), l2 = dot2(d, d), t = l2 ? Math.max(0, Math.min(1, dot2(sub2(q, a), d) / l2)) : 0;
-    return dist(q, add2(a, mul2(d, t)));
+    var d = sub4(b, a), l2 = dot4(d, d), t = l2 ? Math.max(0, Math.min(1, dot4(sub4(q, a), d) / l2)) : 0;
+    return dist(q, add4(a, mul4(d, t)));
   }
   function spot(sp, obs) {
     var best = null, room = -Infinity;
@@ -16280,32 +17348,32 @@ function geometryRuntime() {
     return best;
   }
   function angleMark(a, b, c, deg, col, th, tag, h, halo, ob) {
-    var u = unit(sub2(a, b)), v = unit(sub2(c, b));
+    var u = unit(sub4(a, b)), v = unit(sub4(c, b));
     if (!u || !v) return "";
     var r = 26, out = "";
     if (Math.abs(deg - 90) < 0.05) {
-      var p1 = add2(b, mul2(u, 14)), p2 = add2(p1, mul2(v, 14)), p3 = add2(b, mul2(v, 14));
+      var p1 = add4(b, mul4(u, 14)), p2 = add4(p1, mul4(v, 14)), p3 = add4(b, mul4(v, 14));
       out += "<path" + tag + ' d="M' + n17(p1.x) + " " + n17(p1.y) + "L" + n17(p2.x) + " " + n17(p2.y) + "L" + n17(p3.x) + " " + n17(p3.y) + '" fill="none" stroke="' + col + '" stroke-width="2"/>';
     } else {
-      var s = add2(b, mul2(u, r)), e = add2(b, mul2(v, r));
-      out += "<path" + tag + ' d="M' + n17(b.x) + " " + n17(b.y) + "L" + n17(s.x) + " " + n17(s.y) + "A" + r + " " + r + " 0 0 " + (cross(u, v) < 0 ? 1 : 0) + " " + n17(e.x) + " " + n17(e.y) + 'Z" fill="' + col + '" fill-opacity="' + (h ? 0.45 : 0.22) + '" stroke="' + col + '" stroke-width="1.8"/>';
+      var s = add4(b, mul4(u, r)), e = add4(b, mul4(v, r));
+      out += "<path" + tag + ' d="M' + n17(b.x) + " " + n17(b.y) + "L" + n17(s.x) + " " + n17(s.y) + "A" + r + " " + r + " 0 0 " + (cross2(u, v) < 0 ? 1 : 0) + " " + n17(e.x) + " " + n17(e.y) + 'Z" fill="' + col + '" fill-opacity="' + (h ? 0.45 : 0.22) + '" stroke="' + col + '" stroke-width="1.8"/>';
     }
     var t = angleAt(a, b, c).t, text = deg.toFixed(1) + "°";
     if (ob.opts.label && ob.opts.label !== true) text = ob.opts.label + " = " + text;
     return out + '<text x="' + n17(t.x) + '" y="' + n17(t.y + 5) + '" text-anchor="middle" font-family="' + SANS + '" font-size="15" font-weight="600" fill="' + col + '"' + halo + ">" + esc8(text) + "</text>";
   }
   function hit(objs, vals, o, sx, sy, upto) {
-    var F3 = frame(o), m = P(sx, sy), out = [];
+    var F3 = frame3(o), m = P(sx, sy), out = [];
     objs.slice(0, upto == null ? objs.length : upto).forEach(function(ob) {
       var v = vals[ob.name];
       if (!v || ob.opts.hidden) return;
       var d = Infinity;
       if (isPoint(v)) d = dist(toScreen(F3, v), m) - 4;
       else if (isLine(v)) {
-        var a = toScreen(F3, v.p), b = toScreen(F3, v.q), ab = sub2(b, a), t = dot2(sub2(m, a), ab) / dot2(ab, ab);
+        var a = toScreen(F3, v.p), b = toScreen(F3, v.q), ab = sub4(b, a), t = dot4(sub4(m, a), ab) / dot4(ab, ab);
         if (v.kind === "segment") t = Math.max(0, Math.min(1, t));
         else if (v.kind === "ray") t = Math.max(0, t);
-        d = dist(add2(a, mul2(ab, t)), m);
+        d = dist(add4(a, mul4(ab, t)), m);
       } else if (isCircle(v)) d = Math.abs(dist(toScreen(F3, v.c), m) - v.r * F3.k);
       else if (v.pts) d = inside(v.pts.map(function(p) {
         return toScreen(F3, p);
@@ -16330,8 +17398,8 @@ function geometryRuntime() {
       var v = vals[ob.args[0]];
       if (isCircle(v)) ob.args[1] = Math.round(Math.atan2(w.y - v.c.y, w.x - v.c.x) * 1e3) / 1e3;
       else if (isLine(v)) {
-        var d = sub2(v.q, v.p);
-        ob.args[1] = Math.round(dot2(sub2(w, v.p), d) / dot2(d, d) * 1e3) / 1e3;
+        var d = sub4(v.q, v.p);
+        ob.args[1] = Math.round(dot4(sub4(w, v.p), d) / dot4(d, d) * 1e3) / 1e3;
       } else return false;
       return true;
     }
@@ -16402,7 +17470,7 @@ function geometryRuntime() {
       var ob = objs.filter(function(o) {
         return o.name === drag.name;
       })[0];
-      if (ob && dragTo(ob, vals, toWorld(base3, p.x, p.y), cfg.grid ? gridStep(frame(base3).k) : 0)) {
+      if (ob && dragTo(ob, vals, toWorld(base3, p.x, p.y), cfg.grid ? gridStep(frame3(base3).k) : 0)) {
         vals = compute(objs);
         draw();
       }
@@ -16452,7 +17520,7 @@ function geometryRuntime() {
     labelTex,
     render,
     hit,
-    frame,
+    frame: frame3,
     toWorld,
     toScreen,
     gridStep,
@@ -16463,12 +17531,12 @@ function geometryRuntime() {
     isLine,
     isCircle,
     dist,
-    cross,
-    sub: sub2,
-    add: add2,
-    mul: mul2,
-    dot: dot2,
-    len: len2
+    cross: cross2,
+    sub: sub4,
+    add: add4,
+    mul: mul4,
+    dot: dot4,
+    len: len4
   };
 }
 var GEO = geometryRuntime();
@@ -16476,13 +17544,13 @@ var GEO = geometryRuntime();
 // client/src/utils/geometryDiagram.js
 var GEOMETRY_FIELDS = ["script", "view", "theme", "axes", "grid", "steps", "start", "tidy", "captions", "stepStart"];
 var GEOMETRY_SIZE = { w: 640, h: 400 };
-var num7 = (v, lo, hi, d) => Number.isFinite(+v) ? Math.max(lo, Math.min(hi, +v)) : d;
+var num8 = (v, lo, hi, d) => Number.isFinite(+v) ? Math.max(lo, Math.min(hi, +v)) : d;
 function geometryModel(el) {
   const v = el?.view || {};
   const start = Math.round(Number(el?.stepStart));
   return {
     script: String(el?.script ?? "").slice(0, 4e4),
-    view: { x: num7(v.x, -1e6, 1e6, 0), y: num7(v.y, -1e6, 1e6, 0), w: num7(v.w, 0.01, 1e6, 12) },
+    view: { x: num8(v.x, -1e6, 1e6, 0), y: num8(v.y, -1e6, 1e6, 0), w: num8(v.w, 0.01, 1e6, 12) },
     theme: el?.theme === "light" ? "light" : "dark",
     axes: !!el?.axes,
     grid: !!el?.grid,
@@ -16491,8 +17559,8 @@ function geometryModel(el) {
     tidy: !!el?.tidy,
     captions: el?.captions !== false,
     stepStart: start >= 1 && start <= 1e3 ? start : 1,
-    W: num7(el?.width, 20, 2e4, GEOMETRY_SIZE.w),
-    H: num7(el?.height, 20, 2e4, GEOMETRY_SIZE.h)
+    W: num8(el?.width, 20, 2e4, GEOMETRY_SIZE.w),
+    H: num8(el?.height, 20, 2e4, GEOMETRY_SIZE.h)
   };
 }
 function stepsPerLine(objs, start) {
@@ -17294,7 +18362,7 @@ function periodicRuntime(ROWS) {
     for (var si = 0; si < sizes.length && !place; si++) {
       bw = sizes[si];
       var bh = bw + 4, x = 0, y = 0, items = [], rowH = 12 + bh + 7;
-      var add2 = function(w, item) {
+      var add4 = function(w, item) {
         if (x > 0 && x + w > area2.w) {
           x = 0;
           y += rowH;
@@ -17304,9 +18372,9 @@ function periodicRuntime(ROWS) {
         items.push(item);
         x += w + 9;
       };
-      if (core) add2(textW2(core, 11, 0.6) + 12, { core: true });
-      subs.forEach(function(sub2) {
-        add2((2 * sub2.l + 1) * bw + 1, { sub: sub2 });
+      if (core) add4(textW2(core, 11, 0.6) + 12, { core: true });
+      subs.forEach(function(sub4) {
+        add4((2 * sub4.l + 1) * bw + 1, { sub: sub4 });
       });
       if (y + rowH - 7 <= area2.h || si === sizes.length - 1) place = { items, bh };
     }
@@ -17484,17 +18552,17 @@ function periodicRuntime(ROWS) {
     });
     return clouds[key] = { pts, r90: rs[Math.floor(rs.length * 0.92)] };
   }
-  function cloudChoice(z, sub2) {
+  function cloudChoice(z, sub4) {
     var p = parse51(z), valence = p.subs.length ? p.subs : fullSubs(z);
     var names = valence.map(subName), front = valence[valence.length - 1];
     valence.forEach(function(v) {
       if (v.e < 2 * (2 * v.l + 1) && (front.e >= 2 * (2 * front.l + 1) || v.l > front.l)) front = v;
     });
-    var i = names.indexOf(sub2);
+    var i = names.indexOf(sub4);
     return { valence, sel: i >= 0 ? valence[i] : front };
   }
-  function cloudCells(sub2, w, h) {
-    var k = 2 * sub2.l + 1, up = Math.min(sub2.e, k), down = Math.max(0, sub2.e - k);
+  function cloudCells(sub4, w, h) {
+    var k = 2 * sub4.l + 1, up = Math.min(sub4.e, k), down = Math.max(0, sub4.e - k);
     var rows = k === 1 ? [1] : k === 3 ? [3] : k === 5 ? [3, 2] : [4, 3];
     var labH = 13, cellH = (h - rows.length * labH) / rows.length, cw0 = w / rows[0], cells = [], m = 0;
     rows.forEach(function(cnt, ri) {
@@ -17503,8 +18571,8 @@ function periodicRuntime(ROWS) {
     });
     return cells;
   }
-  function projectCell(sub2, c, a, count, each2) {
-    var data = samples(sub2.n, sub2.l, c.m), pts = data.pts, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(0.42), sb = Math.sin(0.42);
+  function projectCell(sub4, c, a, count, each2) {
+    var data = samples(sub4.n, sub4.l, c.m), pts = data.pts, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(0.42), sb = Math.sin(0.42);
     var R2 = Math.min(c.w, c.h) / 2 * 0.92 / data.r90, cx = c.x + c.w / 2, cy = c.y + c.h / 2;
     var n = Math.min(count || Infinity, pts.length / 4);
     for (var i = 0; i < n * 4; i += 4) {
@@ -17691,9 +18759,9 @@ function periodicRuntime(ROWS) {
       stopClouds();
       var mark = mode === "deck" && opts.animate && root.querySelector("[data-pt-cloud]");
       if (!mark || !win.requestAnimationFrame) return;
-      var sub2 = { n: +mark.getAttribute("data-n"), l: +mark.getAttribute("data-l"), e: +mark.getAttribute("data-e") };
+      var sub4 = { n: +mark.getAttribute("data-n"), l: +mark.getAttribute("data-l"), e: +mark.getAttribute("data-e") };
       var A = { x: +mark.getAttribute("data-x"), y: +mark.getAttribute("data-y"), w: +mark.getAttribute("data-w"), h: +mark.getAttribute("data-h") };
-      var cells = cloudCells(sub2, A.w, A.h), k = 2 * sub2.l + 1, sz = k >= 5 ? 1.1 : 1.3;
+      var cells = cloudCells(sub4, A.w, A.h), k = 2 * sub4.l + 1, sz = k >= 5 ? 1.1 : 1.3;
       var cv = root.ownerDocument.createElement("canvas");
       cv.setAttribute("aria-hidden", "true");
       cv.style.cssText = "position:absolute;pointer-events:none;";
@@ -17705,8 +18773,8 @@ function periodicRuntime(ROWS) {
       var still = root.querySelector("[data-pt-cloud-static]");
       if (still) still.setAttribute("visibility", "hidden");
       var t0 = win.performance ? win.performance.now() : Date.now();
-      function frame(now) {
-        if (!reduce) raf = win.requestAnimationFrame(frame);
+      function frame3(now) {
+        if (!reduce) raf = win.requestAnimationFrame(frame3);
         if (!visible() || !root.clientWidth) return;
         var vb = L.vb, cw = root.clientWidth, chh = root.clientHeight, kk = Math.min(cw / vb.w, chh / vb.h);
         var ox = (cw - vb.w * kk) / 2, oy = (chh - vb.h * kk) / 2;
@@ -17723,7 +18791,7 @@ function periodicRuntime(ROWS) {
         var a = 0.6 + (reduce ? 0 : ((now || t0) - t0) / 1e3 * 0.35);
         cells.forEach(function(c) {
           var base3 = c.occ ? 1 : 0.16;
-          projectCell(sub2, c, a, 0, function(px, py, depth, sign) {
+          projectCell(sub4, c, a, 0, function(px, py, depth, sign) {
             ctx.globalAlpha = base3 * (0.42 - 0.22 * depth);
             ctx.fillStyle = sign > 0 ? th.pos : th.neg;
             ctx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
@@ -17731,7 +18799,7 @@ function periodicRuntime(ROWS) {
         });
         ctx.globalAlpha = 1;
       }
-      raf = win.requestAnimationFrame(frame);
+      raf = win.requestAnimationFrame(frame3);
     }
     function tileOf(t) {
       var g = t && t.closest ? t.closest("[data-pt-z]") : null;
@@ -17989,11 +19057,11 @@ function harmonicsCore() {
     return r;
   }
   var NORMS = ["orthonormal", "4pi", "schmidt", "unnormalized"];
-  function normFactor(l, m, form, norm) {
+  function normFactor(l, m, form, norm3) {
     var am = Math.abs(m);
-    if (norm === "4pi") return Math.sqrt(4 * PI);
-    if (norm === "schmidt") return Math.sqrt(4 * PI / (2 * l + 1));
-    if (norm === "unnormalized") {
+    if (norm3 === "4pi") return Math.sqrt(4 * PI);
+    if (norm3 === "schmidt") return Math.sqrt(4 * PI / (2 * l + 1));
+    if (norm3 === "unnormalized") {
       var N3 = Math.sqrt((2 * l + 1) / (4 * PI) * factRatio(l, am));
       return 1 / (N3 * (form === "real" && am ? Math.SQRT2 : 1));
     }
@@ -18188,7 +19256,7 @@ function harmonicsCore() {
       });
       return r2;
     }
-    function add2(a, b, sign) {
+    function add4(a, b, sign) {
       var r2 = lin([a.c[0] + sign * b.c[0], a.c[1] + sign * b.c[1]]);
       Object.keys(a.t).forEach(function(k) {
         r2.t[k] = a.t[k].slice();
@@ -18340,7 +19408,7 @@ function harmonicsCore() {
         var c = peek();
         if (c === "+" || c === "-") {
           pos++;
-          a = add2(a, term(), c === "+" ? 1 : -1);
+          a = add4(a, term(), c === "+" ? 1 : -1);
         } else return a;
       }
     }
@@ -18422,8 +19490,8 @@ function harmonicsCore() {
     var c = [];
     for (var j = 0; j <= l; j++) c.push(BigInt(0));
     for (var k = 0; 2 * k <= l; k++) {
-      var num8 = bfact(2 * l - 2 * k) / (bfact(k) * bfact(l - k) * bfact(l - 2 * k));
-      c[l - 2 * k] = (k % 2 ? -BigInt(1) : BigInt(1)) * num8;
+      var num9 = bfact(2 * l - 2 * k) / (bfact(k) * bfact(l - k) * bfact(l - 2 * k));
+      c[l - 2 * k] = (k % 2 ? -BigInt(1) : BigInt(1)) * num9;
     }
     for (var d = 0; d < m; d++) {
       var n = [];
@@ -18488,30 +19556,30 @@ function harmonicsCore() {
     gn /= gg;
     gd /= gg;
     var real = form === "real", two = real && am ? BigInt(2) : BigInt(1);
-    var num8, den, pp;
+    var num9, den, pp;
     var fr = { n: bfact(l - am), d: bfact(l + am) };
     if (conv.norm === "unnormalized") {
-      num8 = gn * gn;
+      num9 = gn * gn;
       den = gd * gd;
       pp = 0;
     } else if (conv.norm === "4pi") {
-      num8 = gn * gn * BigInt(2 * l + 1) * fr.n * two;
+      num9 = gn * gn * BigInt(2 * l + 1) * fr.n * two;
       den = gd * gd * fr.d;
       pp = 0;
     } else if (conv.norm === "schmidt") {
-      num8 = gn * gn * fr.n * two;
+      num9 = gn * gn * fr.n * two;
       den = gd * gd * fr.d;
       pp = 0;
     } else {
-      num8 = gn * gn * BigInt(2 * l + 1) * fr.n * two;
+      num9 = gn * gn * BigInt(2 * l + 1) * fr.n * two;
       den = BigInt(4) * gd * gd * fr.d;
       pp = -1;
     }
     if (!real && m > 0 && conv.cs && am % 2) sign = -sign;
-    var r = bgcd(num8, den);
-    num8 /= r;
+    var r = bgcd(num9, den);
+    num9 /= r;
     den /= r;
-    var sn = squareOut(num8), sd = squareOut(den);
+    var sn = squareOut(num9), sd = squareOut(den);
     var ra = sn.a, rb = sd.a, k = bgcd(ra, rb);
     ra /= k;
     rb /= k;
@@ -18716,10 +19784,10 @@ function harmonicsCore() {
       }
     });
     for (var p2 = 0; p2 < n * 3; p2 += 3) {
-      var len2 = Math.hypot(nor[p2], nor[p2 + 1], nor[p2 + 2]) || 1;
-      nor[p2] /= len2;
-      nor[p2 + 1] /= len2;
-      nor[p2 + 2] /= len2;
+      var len4 = Math.hypot(nor[p2], nor[p2 + 1], nor[p2 + 2]) || 1;
+      nor[p2] /= len4;
+      nor[p2 + 1] /= len4;
+      nor[p2 + 2] /= len4;
     }
     return { pos, nor };
   }
@@ -18987,12 +20055,12 @@ function harmonicsRuntime(SH2) {
   function pick(v, list, dflt) {
     return list.indexOf(v) >= 0 ? v : dflt;
   }
-  function num8(v, lo, hi, dflt) {
+  function num9(v, lo, hi, dflt) {
     v = +v;
     return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : dflt;
   }
   function int7(v, lo, hi, dflt) {
-    return Math.round(num8(v, lo, hi, dflt));
+    return Math.round(num9(v, lo, hi, dflt));
   }
   function clean2(o, base3) {
     var s = {};
@@ -19002,19 +20070,19 @@ function harmonicsRuntime(SH2) {
     s.form = pick(o.form, FORMS, base3.form);
     s.expr = typeof o.expr === "string" ? o.expr.slice(0, 2e3) : base3.expr;
     var c = o.cap || {}, bc = base3.cap;
-    s.cap = { theta: num8(c.theta, 0, 180, bc.theta), phi: num8(c.phi, -180, 360, bc.phi), radius: num8(c.radius, 1, 179, bc.radius), lmax: int7(c.lmax, 0, 60, bc.lmax) };
+    s.cap = { theta: num9(c.theta, 0, 180, bc.theta), phi: num9(c.phi, -180, 360, bc.phi), radius: num9(c.radius, 1, 179, bc.radius), lmax: int7(c.lmax, 0, 60, bc.lmax) };
     var k = o.sky || {}, bk = base3.sky;
-    s.sky = { seed: int7(k.seed, 1, 1e9, bk.seed), slope: num8(k.slope, 0, 6, bk.slope), lmax: int7(k.lmax, 2, 60, bk.lmax) };
+    s.sky = { seed: int7(k.seed, 1, 1e9, bk.seed), slope: num9(k.slope, 0, 6, bk.slope), lmax: int7(k.lmax, 2, 60, bk.lmax) };
     s.part = pick(o.part, PARTS, base3.part);
     s.view = pick(o.view, VIEWS, base3.view);
     s.tableMax = int7(o.tableMax, 0, 5, base3.tableMax);
     s.tableCell = pick(o.tableCell, ["lobes", "sphere"], base3.tableCell);
     s.projection = pick(o.projection, ["mollweide", "plate"], base3.projection);
     s.eastLeft = o.eastLeft === void 0 ? base3.eastLeft : !!o.eastLeft;
-    s.amplitude = num8(o.amplitude, 0.05, 0.6, base3.amplitude);
+    s.amplitude = num9(o.amplitude, 0.05, 0.6, base3.amplitude);
     s.motion = pick(o.motion, MOTIONS, base3.motion);
-    s.turn = num8(o.turn, -720, 720, base3.turn);
-    s.tilt = num8(o.tilt, -89, 89, base3.tilt);
+    s.turn = num9(o.turn, -720, 720, base3.turn);
+    s.tilt = num9(o.tilt, -89, 89, base3.tilt);
     s.nodes = o.nodes === void 0 ? base3.nodes : !!o.nodes;
     s.axes = o.axes === void 0 ? base3.axes : !!o.axes;
     return s;
@@ -19022,7 +20090,7 @@ function harmonicsRuntime(SH2) {
   function normalize(el) {
     el = el || {};
     var s = clean2(el, DEFAULTS2);
-    s.speed = num8(el.speed, 0.1, 4, 1);
+    s.speed = num9(el.speed, 0.1, 4, 1);
     s.key = el.key === void 0 ? true : !!el.key;
     s.label = pick(el.label, LABELS, "name");
     s.cs = el.cs !== false;
@@ -19131,11 +20199,11 @@ function harmonicsRuntime(SH2) {
     for (var k = 0; k < a.length; k++) o[k] = a[k] + (b[k] - a[k]) * u;
     return o;
   }
-  function axesMesh(len2) {
-    var key = len2.toFixed(2);
+  function axesMesh(len4) {
+    var key = len4.toFixed(2);
     if (GL.valid(axesMeshes[key])) return axesMeshes[key];
-    var P = [], N3 = [], I = [], seg = 14, rad = 75e-4 * len2, cone = 0.075 * len2, crad = 0.026 * len2;
-    function add2(d) {
+    var P = [], N3 = [], I = [], seg = 14, rad = 75e-4 * len4, cone = 0.075 * len4, crad = 0.026 * len4;
+    function add4(d) {
       var u = Math.abs(d[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1];
       var v = [d[1] * u[2] - d[2] * u[1], d[2] * u[0] - d[0] * u[2], d[0] * u[1] - d[1] * u[0]];
       u = [v[1] * d[2] - v[2] * d[1], v[2] * d[0] - v[0] * d[2], v[0] * d[1] - v[1] * d[0]];
@@ -19143,13 +20211,13 @@ function harmonicsRuntime(SH2) {
       for (var i = 0; i <= seg; i++) {
         var a = 2 * PI * i / seg, ca = Math.cos(a), sa = Math.sin(a);
         var nx = u[0] * ca + v[0] * sa, ny = u[1] * ca + v[1] * sa, nz = u[2] * ca + v[2] * sa;
-        [-len2, len2 - cone].forEach(function(t) {
+        [-len4, len4 - cone].forEach(function(t) {
           P.push(d[0] * t + nx * rad, d[1] * t + ny * rad, d[2] * t + nz * rad);
           N3.push(nx, ny, nz);
         });
-        P.push(d[0] * (len2 - cone) + nx * crad, d[1] * (len2 - cone) + ny * crad, d[2] * (len2 - cone) + nz * crad);
+        P.push(d[0] * (len4 - cone) + nx * crad, d[1] * (len4 - cone) + ny * crad, d[2] * (len4 - cone) + nz * crad);
         N3.push(nx * 0.9 + d[0] * 0.4, ny * 0.9 + d[1] * 0.4, nz * 0.9 + d[2] * 0.4);
-        P.push(d[0] * len2, d[1] * len2, d[2] * len2);
+        P.push(d[0] * len4, d[1] * len4, d[2] * len4);
         N3.push(nx * 0.9 + d[0] * 0.4, ny * 0.9 + d[1] * 0.4, nz * 0.9 + d[2] * 0.4);
       }
       for (i = 0; i < seg; i++) {
@@ -19157,9 +20225,9 @@ function harmonicsRuntime(SH2) {
         I.push(a0, a1, a0 + 1, a1, a1 + 1, a0 + 1, a0 + 2, a1 + 2, a0 + 3, a1 + 2, a1 + 3, a0 + 3);
       }
     }
-    add2([1, 0, 0]);
-    add2([0, 1, 0]);
-    add2([0, 0, 1]);
+    add4([1, 0, 0]);
+    add4([0, 1, 0]);
+    add4([0, 0, 1]);
     return axesMeshes[key] = GL.mesh(new Float32Array(P), new Float32Array(N3), new Float32Array(P.length / 3 * 2), new Uint32Array(I));
   }
   var FOV = 24 * DEG;
@@ -19305,7 +20373,7 @@ function harmonicsRuntime(SH2) {
     });
   }
   var SERIF = '"KaTeX_Main", "STIX Two Text", "Times New Roman", Times, serif';
-  function overlayAxes(ctx, cam, vp, len2, dpr, th, size) {
+  function overlayAxes(ctx, cam, vp, len4, dpr, th, size) {
     ctx.save();
     ctx.scale(dpr, dpr);
     ctx.fillStyle = th.muted;
@@ -19313,7 +20381,7 @@ function harmonicsRuntime(SH2) {
     ctx.textBaseline = "middle";
     ctx.font = "italic " + Math.max(10, Math.min(24, size * 0.045)).toFixed(1) + "px " + SERIF;
     [["x", [1, 0, 0]], ["y", [0, 1, 0]], ["z", [0, 0, 1]]].forEach(function(a) {
-      var tip = toScreen(cam, [a[1][0] * len2, a[1][1] * len2, a[1][2] * len2], vp), o = toScreen(cam, [0, 0, 0], vp);
+      var tip = toScreen(cam, [a[1][0] * len4, a[1][1] * len4, a[1][2] * len4], vp), o = toScreen(cam, [0, 0, 0], vp);
       var dx = tip[0] - o[0], dy = tip[1] - o[1], d = Math.hypot(dx, dy) || 1, off = Math.max(8, size * 0.03);
       ctx.fillText(a[0], tip[0] + dx / d * off, tip[1] + dy / d * off);
     });
@@ -19450,24 +20518,24 @@ function harmonicsRuntime(SH2) {
     return t.replace(/\^\{?2\}?/g, "²").replace(/\^\{?3\}?/g, "³").replace(/-/g, "−").replace(/[{}]/g, "");
   }
   function drawName(ctx, x, y, form, l, m, size, color) {
-    var base3, sub2, sup = "";
+    var base3, sub4, sup = "";
     var orb = form === "real" ? SH2.orbitalTex(l, m) : null;
     if (orb) {
       base3 = orb[0];
-      sub2 = uni(orb.slice(2));
+      sub4 = uni(orb.slice(2));
     } else if (form === "real") {
       base3 = "Y";
-      sub2 = l + "," + String(m).replace("-", "−");
+      sub4 = l + "," + String(m).replace("-", "−");
     } else {
       base3 = "Y";
-      sub2 = String(l);
+      sub4 = String(l);
       sup = String(m).replace("-", "−");
     }
     var big = "italic " + size.toFixed(1) + "px " + SERIF, small = (orb ? "italic " : "") + (size * 0.68).toFixed(1) + "px " + SERIF;
     ctx.font = big;
     var bw = ctx.measureText(base3).width;
     ctx.font = small;
-    var sw = Math.max(ctx.measureText(sub2).width, ctx.measureText(sup).width);
+    var sw = Math.max(ctx.measureText(sub4).width, ctx.measureText(sup).width);
     var x0 = x - (bw + sw + 1) / 2;
     ctx.fillStyle = color;
     ctx.textAlign = "left";
@@ -19475,7 +20543,7 @@ function harmonicsRuntime(SH2) {
     ctx.font = big;
     ctx.fillText(base3, x0, y + size * 0.3);
     ctx.font = small;
-    ctx.fillText(sub2, x0 + bw + 1, y + size * 0.52);
+    ctx.fillText(sub4, x0 + bw + 1, y + size * 0.52);
     if (sup) ctx.fillText(sup, x0 + bw + 1, y - size * 0.12);
   }
   function labelTex(s) {
@@ -21281,8 +22349,8 @@ function createParser(config) {
     cmpChar(offset, charCode) {
       return cmpChar(source, offset, charCode);
     },
-    cmpStr(offsetStart, offsetEnd, str7) {
-      return cmpStr(source, offsetStart, offsetEnd, str7);
+    cmpStr(offsetStart, offsetEnd, str8) {
+      return cmpStr(source, offsetStart, offsetEnd, str8);
     },
     consume(tokenType) {
       const start = this.tokenStart;
@@ -22756,9 +23824,9 @@ __export(Declaration_exports, {
 
 // node_modules/css-tree/lib/utils/names.js
 var HYPHENMINUS3 = 45;
-function isCustomProperty(str7, offset) {
+function isCustomProperty(str8, offset) {
   offset = offset || 0;
-  return str7.length - offset >= 2 && str7.charCodeAt(offset) === HYPHENMINUS3 && str7.charCodeAt(offset + 1) === HYPHENMINUS3;
+  return str8.length - offset >= 2 && str8.charCodeAt(offset) === HYPHENMINUS3 && str8.charCodeAt(offset + 1) === HYPHENMINUS3;
 }
 
 // node_modules/css-tree/lib/syntax/node/Declaration.js
@@ -24130,45 +25198,45 @@ __export(String_exports, {
 var REVERSE_SOLIDUS = 92;
 var QUOTATION_MARK = 34;
 var APOSTROPHE = 39;
-function decode(str7) {
-  const len2 = str7.length;
-  const firstChar = str7.charCodeAt(0);
+function decode(str8) {
+  const len4 = str8.length;
+  const firstChar = str8.charCodeAt(0);
   const start = firstChar === QUOTATION_MARK || firstChar === APOSTROPHE ? 1 : 0;
-  const end = start === 1 && len2 > 1 && str7.charCodeAt(len2 - 1) === firstChar ? len2 - 2 : len2 - 1;
+  const end = start === 1 && len4 > 1 && str8.charCodeAt(len4 - 1) === firstChar ? len4 - 2 : len4 - 1;
   let decoded = "";
   for (let i = start; i <= end; i++) {
-    let code2 = str7.charCodeAt(i);
+    let code2 = str8.charCodeAt(i);
     if (code2 === REVERSE_SOLIDUS) {
       if (i === end) {
-        if (i !== len2 - 1) {
-          decoded = str7.substr(i + 1);
+        if (i !== len4 - 1) {
+          decoded = str8.substr(i + 1);
         }
         break;
       }
-      code2 = str7.charCodeAt(++i);
+      code2 = str8.charCodeAt(++i);
       if (isValidEscape(REVERSE_SOLIDUS, code2)) {
         const escapeStart = i - 1;
-        const escapeEnd = consumeEscaped(str7, escapeStart);
+        const escapeEnd = consumeEscaped(str8, escapeStart);
         i = escapeEnd - 1;
-        decoded += decodeEscaped(str7.substring(escapeStart + 1, escapeEnd));
+        decoded += decodeEscaped(str8.substring(escapeStart + 1, escapeEnd));
       } else {
-        if (code2 === 13 && str7.charCodeAt(i + 1) === 10) {
+        if (code2 === 13 && str8.charCodeAt(i + 1) === 10) {
           i++;
         }
       }
     } else {
-      decoded += str7[i];
+      decoded += str8[i];
     }
   }
   return decoded;
 }
-function encode(str7, apostrophe) {
+function encode(str8, apostrophe) {
   const quote = apostrophe ? "'" : '"';
   const quoteCode = apostrophe ? APOSTROPHE : QUOTATION_MARK;
   let encoded = "";
   let wsBeforeHexIsNeeded = false;
-  for (let i = 0; i < str7.length; i++) {
-    const code2 = str7.charCodeAt(i);
+  for (let i = 0; i < str8.length; i++) {
+    const code2 = str8.charCodeAt(i);
     if (code2 === 0) {
       encoded += "�";
       continue;
@@ -24179,13 +25247,13 @@ function encode(str7, apostrophe) {
       continue;
     }
     if (code2 === quoteCode || code2 === REVERSE_SOLIDUS) {
-      encoded += "\\" + str7.charAt(i);
+      encoded += "\\" + str8.charAt(i);
       wsBeforeHexIsNeeded = false;
     } else {
       if (wsBeforeHexIsNeeded && (isHexDigit(code2) || isWhiteSpace(code2))) {
         encoded += " ";
       }
-      encoded += str7.charAt(i);
+      encoded += str8.charAt(i);
       wsBeforeHexIsNeeded = false;
     }
   }
@@ -24360,26 +25428,26 @@ var PLUSSIGN6 = 43;
 var HYPHENMINUS4 = 45;
 var QUESTIONMARK = 63;
 function eatHexSequence(offset, allowDash) {
-  let len2 = 0;
+  let len4 = 0;
   for (let pos = this.tokenStart + offset; pos < this.tokenEnd; pos++) {
     const code2 = this.charCodeAt(pos);
-    if (code2 === HYPHENMINUS4 && allowDash && len2 !== 0) {
-      eatHexSequence.call(this, offset + len2 + 1, false);
+    if (code2 === HYPHENMINUS4 && allowDash && len4 !== 0) {
+      eatHexSequence.call(this, offset + len4 + 1, false);
       return -1;
     }
     if (!isHexDigit(code2)) {
       this.error(
-        allowDash && len2 !== 0 ? "Hyphen minus" + (len2 < 6 ? " or hex digit" : "") + " is expected" : len2 < 6 ? "Hex digit is expected" : "Unexpected input",
+        allowDash && len4 !== 0 ? "Hyphen minus" + (len4 < 6 ? " or hex digit" : "") + " is expected" : len4 < 6 ? "Hex digit is expected" : "Unexpected input",
         pos
       );
     }
-    if (++len2 > 6) {
+    if (++len4 > 6) {
       this.error("Too many hex digits", pos);
     }
     ;
   }
   this.next();
-  return len2;
+  return len4;
 }
 function eatQuestionMarkSequence(max) {
   let count = 0;
@@ -24467,48 +25535,48 @@ var QUOTATION_MARK2 = 34;
 var APOSTROPHE2 = 39;
 var LEFTPARENTHESIS = 40;
 var RIGHTPARENTHESIS = 41;
-function decode2(str7) {
-  const len2 = str7.length;
+function decode2(str8) {
+  const len4 = str8.length;
   let start = 4;
-  let end = str7.charCodeAt(len2 - 1) === RIGHTPARENTHESIS ? len2 - 2 : len2 - 1;
+  let end = str8.charCodeAt(len4 - 1) === RIGHTPARENTHESIS ? len4 - 2 : len4 - 1;
   let decoded = "";
-  while (start < end && isWhiteSpace(str7.charCodeAt(start))) {
+  while (start < end && isWhiteSpace(str8.charCodeAt(start))) {
     start++;
   }
-  while (start < end && isWhiteSpace(str7.charCodeAt(end))) {
+  while (start < end && isWhiteSpace(str8.charCodeAt(end))) {
     end--;
   }
   for (let i = start; i <= end; i++) {
-    let code2 = str7.charCodeAt(i);
+    let code2 = str8.charCodeAt(i);
     if (code2 === REVERSE_SOLIDUS2) {
       if (i === end) {
-        if (i !== len2 - 1) {
-          decoded = str7.substr(i + 1);
+        if (i !== len4 - 1) {
+          decoded = str8.substr(i + 1);
         }
         break;
       }
-      code2 = str7.charCodeAt(++i);
+      code2 = str8.charCodeAt(++i);
       if (isValidEscape(REVERSE_SOLIDUS2, code2)) {
         const escapeStart = i - 1;
-        const escapeEnd = consumeEscaped(str7, escapeStart);
+        const escapeEnd = consumeEscaped(str8, escapeStart);
         i = escapeEnd - 1;
-        decoded += decodeEscaped(str7.substring(escapeStart + 1, escapeEnd));
+        decoded += decodeEscaped(str8.substring(escapeStart + 1, escapeEnd));
       } else {
-        if (code2 === 13 && str7.charCodeAt(i + 1) === 10) {
+        if (code2 === 13 && str8.charCodeAt(i + 1) === 10) {
           i++;
         }
       }
     } else {
-      decoded += str7[i];
+      decoded += str8[i];
     }
   }
   return decoded;
 }
-function encode2(str7) {
+function encode2(str8) {
   let encoded = "";
   let wsBeforeHexIsNeeded = false;
-  for (let i = 0; i < str7.length; i++) {
-    const code2 = str7.charCodeAt(i);
+  for (let i = 0; i < str8.length; i++) {
+    const code2 = str8.charCodeAt(i);
     if (code2 === 0) {
       encoded += "�";
       continue;
@@ -24519,13 +25587,13 @@ function encode2(str7) {
       continue;
     }
     if (code2 === SPACE || code2 === REVERSE_SOLIDUS2 || code2 === QUOTATION_MARK2 || code2 === APOSTROPHE2 || code2 === LEFTPARENTHESIS || code2 === RIGHTPARENTHESIS) {
-      encoded += "\\" + str7.charAt(i);
+      encoded += "\\" + str8.charAt(i);
       wsBeforeHexIsNeeded = false;
     } else {
       if (wsBeforeHexIsNeeded && isHexDigit(code2)) {
         encoded += " ";
       }
-      encoded += str7.charAt(i);
+      encoded += str8.charAt(i);
       wsBeforeHexIsNeeded = false;
     }
   }
@@ -25468,7 +26536,7 @@ function scopeThemeCss(source) {
           kept.push(node);
         } else if (/^(-webkit-)?keyframes$/.test(name50) && node.block && keyframes.has(generator_default2(node.prelude).trim())) {
           node.prelude = { type: "Raw", value: keyframes.get(generator_default2(node.prelude).trim()) };
-          for (const frame of node.block.children.toArray()) if (frame.block) cleanBlock(frame.block);
+          for (const frame3 of node.block.children.toArray()) if (frame3.block) cleanBlock(frame3.block);
           kept.push(node);
         } else if (name50 === "import" && node.prelude) {
           let url = "";
@@ -25913,13 +26981,13 @@ function styleOf2(el) {
 }
 function shapeOf(el) {
   const tag = el.localName;
-  const num8 = (a) => parseFloat(el.getAttribute(a)) || 0;
+  const num9 = (a) => parseFloat(el.getAttribute(a)) || 0;
   if (tag === "path") return parsePathData(el.getAttribute("d") || "");
   if (tag === "rect") {
-    const x = num8("x"), y = num8("y"), w = num8("width"), h = num8("height");
+    const x = num9("x"), y = num9("y"), w = num9("width"), h = num9("height");
     return { segs: [[[x, y], [x + w, y], [x + w, y + h], [x, y + h]]], closed: true, curves: 0 };
   }
-  if (tag === "line") return { segs: [[[num8("x1"), num8("y1")], [num8("x2"), num8("y2")]]], closed: false, curves: 0 };
+  if (tag === "line") return { segs: [[[num9("x1"), num9("y1")], [num9("x2"), num9("y2")]]], closed: false, curves: 0 };
   if (tag === "polyline" || tag === "polygon") {
     const v = (el.getAttribute("points") || "").trim().split(/[\s,]+/).map(Number);
     const pts = [];
@@ -25927,7 +26995,7 @@ function shapeOf(el) {
     return { segs: [pts], closed: tag === "polygon", curves: 0 };
   }
   if (tag === "circle" || tag === "ellipse") {
-    const cx = num8("cx"), cy = num8("cy"), rx = tag === "circle" ? num8("r") : num8("rx"), ry = tag === "circle" ? num8("r") : num8("ry");
+    const cx = num9("cx"), cy = num9("cy"), rx = tag === "circle" ? num9("r") : num9("rx"), ry = tag === "circle" ? num9("r") : num9("ry");
     return { segs: [[[cx + rx, cy], [cx, cy + ry], [cx - rx, cy], [cx, cy - ry]]], closed: true, curves: 4 };
   }
   return null;
@@ -26368,11 +27436,11 @@ function labelsOf(drawing, panels, ids, { texts = [], outer = null } = {}) {
       ["ylabel2", twin ? twin.yLabelText : w.y2],
       ["xlabel2", twin ? twin.xLabelText : null]
     ];
-    for (const [kind, t] of found) add2(kind, t, box, ids ? ids[i] : null);
+    for (const [kind, t] of found) add4(kind, t, box, ids ? ids[i] : null);
   });
-  if (sup) add2("suptitle", sup, { x0: 0, y0: 0, x1: drawing.width || 0, y1: drawing.height || 0 }, null);
+  if (sup) add4("suptitle", sup, { x0: 0, y0: 0, x1: drawing.width || 0, y1: drawing.height || 0 }, null);
   return out.map(({ t, ...rest }) => rest);
-  function add2(kind, t, box, panel) {
+  function add4(kind, t, box, panel) {
     if (!t || !t.s || out.some((o) => o.t === t)) return;
     const entry = {
       t,
@@ -26407,9 +27475,9 @@ function labelsOf(drawing, panels, ids, { texts = [], outer = null } = {}) {
 function alignOf(t, box) {
   const a = (t.angle || 0) * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a);
   const along2 = (x, y) => x * dx + y * dy;
-  const start = along2(t.x, t.y), len2 = t.w || 0;
+  const start = along2(t.x, t.y), len4 = t.w || 0;
   const ends = [along2(box.x0, box.y0), along2(box.x1, box.y1)].sort((p, q) => p - q);
-  const marks = { start: [start, ends[0]], center: [start + len2 / 2, (ends[0] + ends[1]) / 2], end: [start + len2, ends[1]] };
+  const marks = { start: [start, ends[0]], center: [start + len4 / 2, (ends[0] + ends[1]) / 2], end: [start + len4, ends[1]] };
   let best = "center", gap = Math.abs(marks.center[0] - marks.center[1]) - 1;
   for (const k of ["start", "end"]) {
     const g = Math.abs(marks[k][0] - marks[k][1]);
@@ -26788,14 +27856,14 @@ function ticksOf(d, box, texts) {
   const rows = { x: /* @__PURE__ */ new Map(), y: /* @__PURE__ */ new Map() };
   for (const s of strokes) {
     const [[ax, ay], [bx, by]] = s;
-    const len2 = Math.hypot(bx - ax, by - ay);
+    const len4 = Math.hypot(bx - ax, by - ay);
     const upright = Math.abs(ax - bx) < 0.01, level2 = Math.abs(ay - by) < 0.01;
     if (upright && ax >= box.x0 - 1 && ax <= box.x1 + 1) {
       if (Math.min(ay, by) <= box.y0 + 1 && Math.max(ay, by) >= box.y1 - 1) {
         places.x.push(ax);
         continue;
       }
-      if (len2 > TICK_MAX) continue;
+      if (len4 > TICK_MAX) continue;
       for (const y2 of [ay, by]) if (y2 <= box.y0 + EDGE || y2 >= box.y1 - EDGE) {
         const k = y2.toFixed(1);
         if (!rows.x.has(k)) rows.x.set(k, []);
@@ -26806,7 +27874,7 @@ function ticksOf(d, box, texts) {
         places.y.push(ay);
         continue;
       }
-      if (len2 > TICK_MAX) continue;
+      if (len4 > TICK_MAX) continue;
       for (const x2 of [ax, bx]) if (x2 <= box.x0 + EDGE || x2 >= box.x1 - EDGE) {
         const k = x2.toFixed(1);
         if (!rows.y.has(k)) rows.y.set(k, []);
@@ -26970,10 +28038,10 @@ function legendOf(d, box, texts, axesId) {
   const ours = (it) => it.role === "legend" && (!axesId || it.axes === axesId);
   const own = [...d.paths || [], ...d.marks || []].filter(ours);
   if (own.length) {
-    const frame = own.find((p) => p.segs && p.fill && p.segs.length === 1 && p.segs[0].length >= 4);
+    const frame3 = own.find((p) => p.segs && p.fill && p.segs.length === 1 && p.segs[0].length >= 4);
     const words2 = (d.texts || []).filter(ours).flatMap((t) => [[t.x, t.y], [t.x + t.w, t.y + t.size]]);
-    const b2 = frame ? bboxOf(frame.segs[0]) : bboxOf([...own.flatMap((p) => p.segs ? p.segs.flat() : [[p.x, p.y]]), ...words2]);
-    return { box: b2, order: Math.min(...own.map((p) => p.order ?? 0)), frame: frame || null };
+    const b2 = frame3 ? bboxOf(frame3.segs[0]) : bboxOf([...own.flatMap((p) => p.segs ? p.segs.flat() : [[p.x, p.y]]), ...words2]);
+    return { box: b2, order: Math.min(...own.map((p) => p.order ?? 0)), frame: frame3 || null };
   }
   if (axesId && [...d.paths || [], ...d.marks || []].some((it) => it.role === "legend")) return null;
   const words = texts.filter((t) => !t.angle && !parseTickLabel(t.s) && t.x > box.x0 && t.x < box.x1 && t.y > box.y0 && t.y < box.y1);
@@ -26999,10 +28067,10 @@ function figureLegend(d, boxes, texts) {
   if (items.some((it) => it.role === "legend") || (d.texts || []).some((t) => t.role === "legend")) {
     const own = items.filter((it) => it.role === "legend" && !it.axes);
     if (!own.length) return null;
-    const frame = own.find((p) => p.segs && p.fill && p.segs.length === 1 && p.segs[0].length >= 4) || null;
+    const frame3 = own.find((p) => p.segs && p.fill && p.segs.length === 1 && p.segs[0].length >= 4) || null;
     const words2 = (d.texts || []).filter((t) => t.role === "legend" && !t.axes).flatMap((t) => [[t.x, t.y], [t.x + t.w, t.y + t.size]]);
-    const b2 = frame ? bboxOf(frame.segs[0]) : bboxOf([...own.flatMap((p) => p.segs ? p.segs.flat() : [[p.x, p.y]]), ...words2]);
-    return { box: b2, order: Math.min(...own.map((p) => p.order ?? 0)), frame };
+    const b2 = frame3 ? bboxOf(frame3.segs[0]) : bboxOf([...own.flatMap((p) => p.segs ? p.segs.flat() : [[p.x, p.y]]), ...words2]);
+    return { box: b2, order: Math.min(...own.map((p) => p.order ?? 0)), frame: frame3 };
   }
   const page = (d.width || 0) * (d.height || 0);
   const words = texts.filter((t) => !t.angle && !parseTickLabel(t.s) && outside(t.x, t.y));
@@ -27167,8 +28235,8 @@ function isSpine(p, b, box) {
 }
 function isInnerTick(p, b, box) {
   if (!p.stroke || p.segs.length !== 1 || p.segs[0].length !== 2) return false;
-  const len2 = Math.max(b.x1 - b.x0, b.y1 - b.y0);
-  if (len2 > TICK_MAX) return false;
+  const len4 = Math.max(b.x1 - b.x0, b.y1 - b.y0);
+  if (len4 > TICK_MAX) return false;
   const onEdge = Math.abs(b.y0 - box.y0) < EDGE || Math.abs(b.y1 - box.y1) < EDGE || Math.abs(b.x0 - box.x0) < EDGE || Math.abs(b.x1 - box.x1) < EDGE;
   return onEdge;
 }
@@ -27321,6 +28389,8 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   MAX_TERMS,
   MAX_THEME_CSS,
   MIN_SIZE,
+  OPTICS_FIELDS,
+  OPTICS_TEMPLATES,
   PERIODIC_FIELDS,
   PT,
   PlotError,
@@ -27369,6 +28439,11 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   logicModel,
   looseEnds,
   mergeBibliography,
+  opticsBox,
+  opticsFromTemplate,
+  opticsModel,
+  opticsReadout,
+  opticsStepCount,
   panelNamed,
   panelPlot,
   parseBibtex,

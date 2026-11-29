@@ -107,7 +107,7 @@ The commands are shortcuts. You can also just ask, and Claude uses the plugin's 
 | `building-a-talk` | The workflow: audience, outline, layouts, speaker notes, checks |
 | `paper-to-talk`, `paper-reader` | Reads a paper into a talk brief and puts its figures on slides with credit |
 | `scientific-figures`, `figure-builder` | Turns your data, plotting script or matplotlib figure (SVG or PDF) into a live graph, or a picture when it can't |
-| `diagrams` | Picks the built-in element for a subject: graphs, circuits, Feynman, logic, free-body, Venn, timing, Gantt, geometry, TikZ |
+| `diagrams` | Picks the built-in element for a subject: graphs, circuits, Feynman, logic, free-body, Venn, timing, Gantt, ray diagrams, geometry, TikZ |
 | `math-and-notation` | Inline math, annotated equations, derivations and chemistry |
 | `deck-themes`, `theme-designer` | Picks a theme for the subject and audience, adjusts colors, fonts and the stylesheet, designs a look from a reference with its contrast checked, and keeps it in your theme library |
 | `beamer-migration` | Moves a LaTeX Beamer talk into Parallax: imports it, puts its figures in, and fixes what didn't carry over |

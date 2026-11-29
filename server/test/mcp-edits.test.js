@@ -213,6 +213,21 @@ describe("an AI collaborator's edits", () => {
     assert.match([].concat(require('../mcp/guides').readElement(chart)).join('\n'), /reveal: task \(2 steps\)/)
   })
 
+  it('add ray diagrams, saying where the image is', () => {
+    const d = deck()
+    const { lines } = runEdits(d, [
+      { op: 'add_element', slide: 2, type: 'raydiagram', spec: { parts: [{ id: 'L1', kind: 'lens', x: 0, f: 10 }], sources: [{ id: 'O1', kind: 'object', x: -25, h: 3, rays: [{ kind: 'parallel', on: true, step: 1 }, { kind: 'center', on: true, step: 2 }] }], image: { step: 3 } } },
+      { op: 'add_element', slide: 1, type: 'raydiagram', template: 'prism' },
+    ])
+    const ray = d.slides[1].elements[2], prism = d.slides[0].elements[2]
+    assert.deepEqual([ray.type, ray.color, ray.parts[0].f, ray.image.step], ['raydiagram', '#ffffff', 10, 3])
+    assert.match(lines.join('\n'), /16\.7 cm past the lens · real · inverted/)
+    assert.equal(prism.parts[0].kind, 'prism')
+    assert.match([].concat(require('../mcp/guides').readElement(ray)).join('\n'), /L1 lens f=10 at x=0/)
+    fails([{ op: 'add_element', slide: 1, type: 'raydiagram', spec: { parts: [{ kind: 'wormhole' }] } }], /parts\[0\]\.kind must be one of: lens, mirror/)
+    fails([{ op: 'add_element', slide: 1, type: 'raydiagram', spec: {} }], /A ray diagram needs parts/)
+  })
+
   it('add graphs, tables and diagrams from their guides, checked as their editors check them', () => {
     const d = { ...deck(), theme: 'white' }
     const datasets = [{ name: 'planets', columns: [{ name: 'period' }, { name: 'mass' }] }]
