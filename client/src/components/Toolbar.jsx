@@ -261,16 +261,30 @@ export default function Toolbar({
   const measureCompact = useRef(() => {})
   measureCompact.current = () => {
     const el = toolbarRef.current
-    const width = el?.clientWidth
-    if (!width) return
+    if (!el?.clientWidth) return
+    // Widths to the fraction of a pixel (scrollWidth and clientWidth are
+    // rounded, and a row that rounds to just fit still wraps): the room
+    // inside the borders, and how far the row reaches unwrapped, to its
+    // last button's right edge and the padding after it
+    const box = el.getBoundingClientRect()
+    const style = getComputedStyle(el)
+    const width = box.width - (parseFloat(style.borderLeftWidth) || 0) - (parseFloat(style.borderRightWidth) || 0)
+    const reach = () => {
+      let right = 0
+      for (const child of el.children) {
+        const r = child.getBoundingClientRect()
+        if (r.width) right = Math.max(right, r.right)
+      }
+      return right ? right - box.left - (parseFloat(style.borderLeftWidth) || 0) + (parseFloat(style.paddingRight) || 0) : el.scrollWidth
+    }
     const classes = el.classList
     const had = [...classes].filter(c => c.startsWith('toolbar-compact'))
     const wrap = el.style.flexWrap
     had.forEach(c => classes.remove(c))
     el.style.flexWrap = 'nowrap'
-    const natural = el.scrollWidth
+    const natural = reach()
     classes.add('toolbar-compact', 'toolbar-compact-1')
-    const minorHidden = el.scrollWidth
+    const minorHidden = reach()
     classes.remove('toolbar-compact', 'toolbar-compact-1')
     el.style.flexWrap = wrap
     had.forEach(c => classes.add(c))

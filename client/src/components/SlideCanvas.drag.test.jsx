@@ -71,3 +71,39 @@ describe('dragging on the canvas', () => {
     act(() => page.root.unmount())
   })
 })
+
+describe('selecting several elements on the canvas', () => {
+  const shape = { id: 'shp', type: 'shape', shape: 'rect', x: 500, y: 100, width: 100, height: 80, zIndex: 2 }
+  async function mountWith(element) {
+    const el = document.createElement('div')
+    document.body.appendChild(el)
+    const root = createRoot(el)
+    const toggle = vi.fn()
+    await act(async () => root.render(
+      <SlideCanvas slide={{ id: 's1', elements: [element] }} selectedElementIds={[]} editingElementId={null}
+        onToggleSelectElement={toggle} onStartEdit={() => {}} onStopEdit={() => {}}
+        onUpdateElement={() => {}} onUpdateElements={() => {}} />
+    ))
+    const box = el.querySelector(`[data-element-id="${element.id}"]`)
+    const shiftClick = () => act(async () => {
+      for (const type of ['mousedown', 'mouseup', 'click']) {
+        (type === 'mouseup' ? document : box).dispatchEvent(new MouseEvent(type, { bubbles: true, clientX: 550, clientY: 140, buttons: type === 'mousedown' ? 1 : 0, button: 0, shiftKey: true }))
+      }
+    })
+    return { root, toggle, shiftClick }
+  }
+
+  it('adds an element on a shift-click, once, without the click taking it away again', async () => {
+    const page = await mountWith(shape)
+    await page.shiftClick()
+    expect(page.toggle.mock.calls).toEqual([['shp', true]])
+    act(() => page.root.unmount())
+  })
+
+  it('adds a locked element on a shift-click too', async () => {
+    const page = await mountWith({ ...shape, locked: true })
+    await page.shiftClick()
+    expect(page.toggle.mock.calls).toEqual([['shp', true]])
+    act(() => page.root.unmount())
+  })
+})

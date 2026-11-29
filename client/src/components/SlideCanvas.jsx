@@ -1233,7 +1233,10 @@ export default function SlideCanvas({ editor, slide, fadedIds, unseenIds, select
               e.stopPropagation()
               if (cropMode || drawToolRef.current) return
               const many = e.shiftKey || e.ctrlKey || e.metaKey
-              onToggleSelectElement(element.id, many)
+              // Shift, Ctrl or Cmd: the press already added (or took away)
+              // the element, and toggling it again here would undo that (a
+              // locked one, which the press leaves alone, is toggled here)
+              if (!many || element.locked) onToggleSelectElement(element.id, many)
               // One click on an empty placeholder starts typing in it, as in
               // PowerPoint, Keynote and Google Slides (not after a drag)
               if (!many && !element.locked && isEmptyPlaceholder(element) && Date.now() - dragEndedRef.current > 250) onStartEdit(element.id)
