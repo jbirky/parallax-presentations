@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js
+// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/ganttChart.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js
 // and what they import; edit those, then run the script.
 
 var __create = Object.create;
@@ -5810,6 +5810,8 @@ __export(shared_exports, {
   FORCE_KINDS: () => FORCE_KINDS,
   FREEBODY_FIELDS: () => FREEBODY_FIELDS,
   FREEBODY_TEMPLATES: () => FREEBODY_TEMPLATES,
+  GANTT_FIELDS: () => GANTT_FIELDS,
+  GANTT_TEMPLATES: () => GANTT_TEMPLATES,
   GEO: () => GEO,
   GEOMETRY_FIELDS: () => GEOMETRY_FIELDS,
   GEOMETRY_SIZE: () => GEOMETRY_SIZE,
@@ -5870,6 +5872,9 @@ __export(shared_exports, {
   flowWarnings: () => flowWarnings,
   freebodyBox: () => freebodyBox,
   freebodyModel: () => freebodyModel,
+  ganttBox: () => ganttBox,
+  ganttModel: () => ganttModel,
+  ganttStepCount: () => ganttStepCount,
   geometryFromTemplate: () => geometryFromTemplate,
   geometryModel: () => geometryModel,
   logicBox: () => logicBox,
@@ -5879,6 +5884,7 @@ __export(shared_exports, {
   panelNamed: () => panelNamed,
   panelPlot: () => panelPlot,
   parseBibtex: () => parseBibtex,
+  parseGantt: () => parseGantt,
   parseTiming: () => parseTiming,
   periodicBox: () => periodicBox,
   plainText: () => plainText,
@@ -10938,7 +10944,12 @@ var DIAGRAM_CSS = [
   ".pxlg-sig{animation:pxfx-fade .28s ease-out both}",
   // A Venn diagram's shading, numbers or verdict: in at once, with nothing drawn first
   ".pxfx-new .pxvn-in{animation:pxfx-fade .45s ease-out both}",
-  "@media (prefers-reduced-motion:reduce){.pxfx-new .pxfx-reveal,.pxfx-new .pxfx-fade,.pxfx-new.pxfx-v,.pxcx-flow,.pxlg-sig,.pxfx-new .pxvn-in{animation:none}.pxfx-part{transition:none}}"
+  // A Gantt chart's bar grows from its start, a milestone pops in, labels and arrows fade in
+  ".pxfx-new .pxgt-grow{transform-box:fill-box;transform-origin:0 50%;animation:pxgt-grow .5s ease-out both}",
+  ".pxfx-new .pxgt-pop{transform-box:fill-box;transform-origin:50% 50%;animation:pxgt-grow .35s ease-out both}",
+  ".pxfx-new .pxgt-fade{animation:pxfx-fade .35s .2s ease-out both}",
+  "@keyframes pxgt-grow{from{transform:scale(0,1)}to{transform:none}}",
+  "@media (prefers-reduced-motion:reduce){.pxfx-new .pxfx-reveal,.pxfx-new .pxfx-fade,.pxfx-new.pxfx-v,.pxcx-flow,.pxlg-sig,.pxfx-new .pxvn-in,.pxfx-new .pxgt-grow,.pxfx-new .pxgt-pop,.pxfx-new .pxgt-fade{animation:none}.pxfx-part{transition:none}}"
 ].join("\n");
 
 // client/src/utils/circuitSolve.js
@@ -14603,11 +14614,11 @@ function regionPath(a, mask, off, u) {
   return d;
 }
 function vennFrame(m, a) {
-  const box = a.g.box, W = box.x1 - box.x0;
+  const box = a.g.box, W2 = box.x1 - box.x0;
   const panels = a.rel ? 2 : 1;
-  const offs = panels === 2 ? [0, W + GAP] : [0];
+  const offs = panels === 2 ? [0, W2 + GAP] : [0];
   const verdict = a.rel && m.verdict.show ? 0.85 : 0;
-  return { box, W, panels, offs, x0: box.x0 - 0.12, x1: box.x1 + offs[panels - 1] + 0.12, y0: box.y0 - 0.12 - verdict, y1: box.y1 + 0.12 };
+  return { box, W: W2, panels, offs, x0: box.x0 - 0.12, x1: box.x1 + offs[panels - 1] + 0.12, y0: box.y0 - 0.12 - verdict, y1: box.y1 + 0.12 };
 }
 function drawVenn(m, o = {}) {
   const u = VENN_UNIT, ink = o.ink || m.color;
@@ -15227,6 +15238,513 @@ function defaultTiming(dark = true) {
   return { source: TIMING_TEMPLATES[0].source, theme: dark ? "dark" : "light", steps: [], revealFrom: 0, cursor: true, stepStart: 1 };
 }
 
+// client/src/utils/ganttChart.js
+var GANTT_FIELDS = ["source", "theme", "labels", "arrows", "reveal", "stepStart", "dimPast"];
+var LIMITS2 = { source: 2e4, tasks: 150, markers: 12 };
+var MONTHS2 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+var DAY = 864e5;
+var dayOf = (y, m, d) => Date.UTC(y, m - 1, d) / DAY;
+var ymd = (day) => {
+  const t = new Date(Math.round(day) * DAY);
+  return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate(), wd: t.getUTCDay() };
+};
+function addMonths(day, n) {
+  const whole = Math.floor(n), { y, m, d } = ymd(day);
+  const base3 = Math.min(d, new Date(Date.UTC(y, m - 1 + whole + 1, 0)).getUTCDate());
+  const out = dayOf(y, m + whole, base3) + (day - Math.floor(day));
+  return n === whole ? out : out + (n - whole) * 30.44;
+}
+function dateReader(format2) {
+  const f = String(format2 || "YYYY-MM-DD").trim();
+  if (/^(number|x|plain|units?)$/i.test(f)) return null;
+  const order = [];
+  const src = f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/YYYY|MM|DD|M|D/g, (t) => {
+    order.push(t[0]);
+    return t.length === 4 ? "(\\d{4})" : "(\\d{1,2})";
+  });
+  if (!order.includes("Y")) return void 0;
+  const full = new RegExp("^" + src + "$"), noDay = order.includes("D") ? null : full;
+  return (text) => {
+    const s = String(text).trim();
+    let m = full.exec(s);
+    const iso = /^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/.exec(s);
+    if (!m && !iso) return null;
+    let y, mo, d;
+    if (m) {
+      const v = {};
+      order.forEach((k, i) => {
+        v[k] = +m[i + 1];
+      });
+      y = v.Y;
+      mo = v.M || 1;
+      d = v.D || 1;
+    } else {
+      y = +iso[1];
+      mo = +iso[2];
+      d = iso[3] ? +iso[3] : 1;
+    }
+    if (noDay && !m) d = d || 1;
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    const day = dayOf(y, mo, d);
+    return ymd(day).d === d ? day : null;
+  };
+}
+function readDuration(text, dated) {
+  const m = /^(\d+(?:\.\d+)?)\s*(ms|s|m|h|d|w|mo|months?|M|y|years?|days?|weeks?)?$/.exec(String(text).trim());
+  if (!m) return null;
+  const v = +m[1], u = m[2] || (dated ? "d" : "");
+  if (!dated) return { v, months: 0 };
+  if (u === "ms" || u === "s" || u === "m" || u === "h") return { v: v * { ms: 1 / DAY, s: 1 / 86400, m: 1 / 1440, h: 1 / 24 }[u], months: 0 };
+  if (u === "d" || /^days?$/.test(u)) return { v, months: 0 };
+  if (u === "w" || /^weeks?$/.test(u)) return { v: 7 * v, months: 0 };
+  if (u === "mo" || u === "M" || /^months?$/.test(u)) return { v: 0, months: v };
+  return { v: 0, months: 12 * v };
+}
+var TAGS = /* @__PURE__ */ new Set(["done", "active", "crit", "milestone"]);
+var IGNORED = /^(gantt|axisFormat|tickInterval|excludes|includes|weekday|weekend|displayMode|click|accTitle|accDescr|topAxis)\b/;
+function parseGantt(source) {
+  const text = String(source ?? "");
+  if (text.length > LIMITS2.source) return { error: `That's ${text.length.toLocaleString("en-US")} characters; a chart can have up to ${LIMITS2.source.toLocaleString("en-US")}.` };
+  const out = { title: "", dated: true, units: "", group: null, sections: [], tasks: [], markers: [], inclusive: false, todayMarker: true };
+  let read = dateReader("YYYY-MM-DD"), section = null;
+  const raw = [];
+  const lines = text.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim(), at = i + 1;
+    if (!line || line.startsWith("%%") || line.startsWith("#") || line.startsWith("//")) continue;
+    const fail3 = (msg) => ({ error: `Line ${at}: ${msg}`, line: at });
+    let m;
+    if (m = /^title\s+(.*)$/.exec(line)) {
+      out.title = m[1].trim().slice(0, 160);
+      continue;
+    }
+    if (m = /^dateFormat\s+(.*)$/i.exec(line)) {
+      const r = dateReader(m[1]);
+      if (r === void 0) return fail3(`“${m[1].trim()}” isn't a date format I can read: use YYYY-MM-DD (or DD/MM/YYYY and the like), or number for plain units.`);
+      read = r;
+      out.dated = !!r;
+      continue;
+    }
+    if (m = /^units\s+(.*)$/.exec(line)) {
+      out.units = m[1].trim().slice(0, 30);
+      continue;
+    }
+    if (m = /^group\s+(\d+(?:\.\d+)?)\s+(.+)$/.exec(line)) {
+      out.group = { every: +m[1], name: m[2].trim().slice(0, 30) };
+      continue;
+    }
+    if (/^inclusiveEndDates\b/i.test(line)) {
+      out.inclusive = true;
+      continue;
+    }
+    if (m = /^todayMarker\s+(.*)$/i.exec(line)) {
+      out.todayMarker = !/^off$/i.test(m[1].trim());
+      continue;
+    }
+    if (m = /^(today|marker)\s+(\S+)(?:\s+(.*))?$/.exec(line)) {
+      if (out.markers.length >= LIMITS2.markers) return fail3(`up to ${LIMITS2.markers} markers.`);
+      out.markers.push({ when: m[2], label: (m[3] || (m[1].toLowerCase() === "today" ? "Today" : "")).slice(0, 40), today: m[1].toLowerCase() === "today", line: at });
+      continue;
+    }
+    if (m = /^section(?:\s+(.*))?$/.exec(line)) {
+      section = { name: (m[1] || "").trim().slice(0, 80), index: out.sections.length };
+      out.sections.push(section);
+      continue;
+    }
+    if (IGNORED.test(line)) continue;
+    if (m = /^(.+?)\s*:\s*([^:]*)$/.exec(line)) {
+      if (raw.length >= LIMITS2.tasks) return fail3(`a chart can have up to ${LIMITS2.tasks} tasks.`);
+      if (!section) {
+        section = { name: "", index: 0 };
+        out.sections.push(section);
+      }
+      raw.push({ name: m[1].trim().slice(0, 120), meta: m[2].split(",").map((s) => s.trim()).filter(Boolean), section: section.index, line: at });
+      continue;
+    }
+    return fail3(`“${line.length > 40 ? line.slice(0, 39) + "…" : line}” isn't a task (Name : start, duration), a section or a setting.`);
+  }
+  if (!raw.length) return { error: "No tasks yet: write one a line, like  Write proposal :a1, 2027-01-04, 3w" };
+  const ids = /* @__PURE__ */ new Map();
+  for (const [k, r] of raw.entries()) {
+    const t = { name: r.name, section: r.section, line: r.line, index: k, tags: /* @__PURE__ */ new Set(), id: "", progress: null, after: [] };
+    let meta = r.meta.slice();
+    while (meta.length && TAGS.has(meta[0].toLowerCase())) t.tags.add(meta.shift().toLowerCase());
+    const pct = meta.length && /^(\d+(?:\.\d+)?)\s*%$/.exec(meta[meta.length - 1]);
+    if (pct) {
+      t.progress = Math.min(100, +pct[1]);
+      meta.pop();
+    }
+    if (meta.length > 3) return { error: `Line ${r.line}: too many parts after the colon; write tags, then an id, a start and an end or duration.`, line: r.line };
+    if (meta.length === 3) [t.id, t.start, t.end] = meta;
+    else if (meta.length === 2) [t.start, t.end] = meta;
+    else if (meta.length === 1) t.end = meta[0];
+    else if (!t.tags.has("milestone")) return { error: `Line ${r.line}: ${r.name} needs a duration or an end, like :2w or :2027-01-04, 2027-02-01.`, line: r.line };
+    if (t.id) {
+      if (!/^[A-Za-z_][\w-]*$/.test(t.id)) return { error: `Line ${r.line}: “${t.id}” can't be an id; use letters, digits, - and _.`, line: r.line };
+      if (ids.has(t.id)) return { error: `Line ${r.line}: the id ${t.id} is already line ${ids.get(t.id).line}'s.`, line: r.line };
+      ids.set(t.id, t);
+    }
+    out.tasks.push(t);
+  }
+  const state = /* @__PURE__ */ new Map();
+  const resolve = (t, chain2 = []) => {
+    if (state.get(t) === "done") return null;
+    if (state.get(t) === "busy") return { error: `Line ${t.line}: ${[...chain2, t].map((x) => x.id || x.name).join(" → ")} go round in a circle.`, line: t.line };
+    state.set(t, "busy");
+    const err = (msg) => ({ error: `Line ${t.line}: ${msg}`, line: t.line });
+    const refs = (list, word) => {
+      const found = [];
+      for (const id of list) {
+        const u = ids.get(id);
+        if (!u) return err(`there's no task with the id ${id} for ${word}.`);
+        const e = resolve(u, [...chain2, t]);
+        if (e) return e;
+        found.push(u);
+      }
+      return found;
+    };
+    let m;
+    if (t.start == null) {
+      const prev = out.tasks[t.index - 1];
+      if (!prev) return err(`the first task needs a start, like :2027-01-04, 3w${out.dated ? "" : " (or :0, 3)"}.`);
+      const e = resolve(prev, [...chain2, t]);
+      if (e) return e;
+      t.s = prev.e;
+    } else if (m = /^after\s+(.+)$/i.exec(t.start)) {
+      const found = refs(m[1].trim().split(/\s+/), "after");
+      if (found.error) return found;
+      t.after = found;
+      t.s = Math.max(...found.map((u) => u.e));
+    } else {
+      const v = out.dated ? read(t.start) : Number(t.start);
+      if (v == null || !Number.isFinite(v)) return err(out.dated ? `“${t.start}” isn't a date in the chart's format.` : `“${t.start}” isn't a number (the chart counts in plain units).`);
+      t.s = v;
+    }
+    if (t.end == null) t.e = t.s;
+    else if (m = /^until\s+(.+)$/i.exec(t.end)) {
+      const found = refs(m[1].trim().split(/\s+/), "until");
+      if (found.error) return found;
+      t.e = Math.min(...found.map((u) => u.s));
+    } else {
+      const v = out.dated ? read(t.end) : null;
+      if (v != null) t.e = v + (out.inclusive ? 1 : 0);
+      else {
+        const d = readDuration(t.end, out.dated);
+        if (!d) return err(`“${t.end}” isn't ${out.dated ? "a date or a duration (3d, 2w, 1mo)" : "a number of units"}.`);
+        t.e = (d.months ? addMonths(t.s, d.months) : t.s) + d.v;
+      }
+    }
+    if (t.e < t.s) return err(`${t.name} ends before it starts.`);
+    if (t.tags.has("milestone")) t.e = t.s;
+    state.set(t, "done");
+    return null;
+  };
+  for (const t of out.tasks) {
+    const e = resolve(t);
+    if (e) return e;
+  }
+  for (const mk of out.markers) {
+    const v = out.dated ? read(mk.when) : Number(mk.when);
+    if (v == null || !Number.isFinite(v)) return { error: `Line ${mk.line}: “${mk.when}” isn't ${out.dated ? "a date in the chart's format" : "a number"}.`, line: mk.line };
+    mk.at = v;
+  }
+  if (!out.todayMarker) out.markers = out.markers.filter((mk) => !mk.today);
+  const span = Math.max(...out.tasks.map((t) => t.e)) - Math.min(...out.tasks.map((t) => t.s));
+  if (out.dated && span > 366 * 60) return { error: `The tasks span ${Math.round(span / 365.25)} years; a chart can show up to 60.` };
+  if (!out.dated && span > 2e3) return { error: "The tasks span more than 2,000 units; a chart can show up to that." };
+  return out;
+}
+function ganttModel(el) {
+  const start = Math.round(Number(el?.stepStart));
+  return {
+    source: String(el?.source ?? ""),
+    theme: el?.theme === "light" ? "light" : "dark",
+    labels: el?.labels === "bar" ? "bar" : "left",
+    arrows: el?.arrows !== false,
+    reveal: el?.reveal === "task" || el?.reveal === "section" ? el.reveal : "none",
+    stepStart: start >= 1 && start <= 1e3 ? start : 1,
+    dimPast: !!el?.dimPast
+  };
+}
+var COLORS = {
+  dark: {
+    ink: "#e8ecf3",
+    muted: "rgba(232,236,243,0.62)",
+    grid: "rgba(255,255,255,0.13)",
+    crit: "#ff6b6b",
+    marker: "#ffb454",
+    onBar: "#10131a",
+    palette: ["#6ea8fe", "#f59f62", "#63d1a4", "#c79bff", "#f783ac", "#5fd3e6", "#e9c46a"]
+  },
+  light: {
+    ink: "#222222",
+    muted: "rgba(34,34,34,0.6)",
+    grid: "rgba(0,0,0,0.12)",
+    crit: "#d93838",
+    marker: "#c2410c",
+    onBar: "#ffffff",
+    palette: ["#2f6fdb", "#d9692c", "#1f9e74", "#8a55d6", "#d6457f", "#1597ad", "#a87a05"]
+  }
+};
+function niceStep(raw) {
+  const p = 10 ** Math.floor(Math.log10(raw)), f = raw / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
+}
+function dateAxis(lo, hi, plotW) {
+  const span = Math.max(1, hi - lo);
+  const top = [], bottom = [], grid = [];
+  const monthStart = (y, m) => dayOf(y, m, 1);
+  let a, b;
+  const months = (from, to, cb) => {
+    const { y, m } = ymd(from);
+    for (let k = 0, s = monthStart(y, m); s < to; k++, s = monthStart(y, m + k)) {
+      const d = ymd(s);
+      cb(s, monthStart(y, m + k + 1), d.y, d.m - 1);
+    }
+  };
+  const years = (from, to, cb) => {
+    for (let y = ymd(from).y; dayOf(y, 1, 1) < to; y++) cb(dayOf(y, 1, 1), dayOf(y + 1, 1, 1), y);
+  };
+  if (span <= 50) {
+    a = Math.floor(lo);
+    b = Math.ceil(hi);
+    const every = niceStep(Math.max(1, (b - a) / (plotW / 26)));
+    for (let d = a; d < b; d++) {
+      grid.push(d);
+      if ((ymd(d).d - 1) % every === 0) bottom.push({ s: d, e: d + every, text: String(ymd(d).d), tick: every > 1 });
+    }
+    months(a, b, (s, e, y, m) => top.push({ s, e, text: `${MONTHS2[m]} ${y}` }));
+  } else if (span <= 300) {
+    a = Math.floor(lo) - (ymd(lo).wd + 6) % 7;
+    b = Math.ceil(hi);
+    b += (7 - (b - a) % 7) % 7;
+    const every = Math.max(1, Math.ceil((b - a) / 7 / (plotW / 30)));
+    for (let d = a, k = 0; d < b; d += 7, k++) {
+      grid.push(d);
+      if (k % every === 0) bottom.push({ s: d, e: d + 7 * every, text: String(ymd(d).d), tick: every > 1 });
+    }
+    months(a, b, (s, e, y, m) => top.push({ s, e, text: `${MONTHS2[m]} ${y}` }));
+  } else if (span <= 1600) {
+    const l = ymd(lo), h = ymd(Math.ceil(hi) - 1e-9);
+    a = monthStart(l.y, l.m);
+    b = monthStart(h.y, h.m + 1);
+    const n = Math.round((b - a) / 30.44), cell2 = plotW / n;
+    months(a, b, (s, e, y, m) => {
+      grid.push(s);
+      bottom.push({ s, e, text: cell2 >= 30 ? MONTHS2[m] : cell2 >= 11 ? MONTHS2[m][0] : "" });
+    });
+    years(a, b, (s, e, y) => top.push({ s, e, text: String(y) }));
+  } else {
+    a = dayOf(ymd(lo).y, 1, 1);
+    b = dayOf(ymd(Math.ceil(hi) - 1e-9).y + 1, 1, 1);
+    const n = Math.round((b - a) / 365.25), cell2 = plotW / n;
+    if (cell2 >= 64) {
+      years(a, b, (s, e, y) => {
+        top.push({ s, e, text: String(y) });
+        for (let q = 0; q < 4; q++) {
+          const qs = dayOf(y, 1 + 3 * q, 1);
+          grid.push(qs);
+          bottom.push({ s: qs, e: dayOf(y, 4 + 3 * q, 1), text: `Q${q + 1}` });
+        }
+      });
+    } else {
+      const every = niceStep(Math.max(1, n / (plotW / 44)));
+      years(a, b, (s, e, y) => {
+        grid.push(s);
+        if (y % every === 0) bottom.push({ s, e: every > 1 ? dayOf(y + every, 1, 1) : e, text: String(y), tick: every > 1 });
+      });
+    }
+  }
+  return { lo: a, hi: b, top, bottom, grid };
+}
+function plainAxis(lo, hi, plotW, group) {
+  const a = Math.floor(lo), b = Math.max(a + 1, Math.ceil(hi));
+  const n = b - a, cell2 = plotW / n;
+  const every = cell2 >= 18 ? 1 : niceStep(18 / cell2);
+  const bottom = [], grid = [], top = [];
+  for (let k = a; k < b; k++) {
+    grid.push(k);
+    if ((k + 1) % every === 0 || every === 1) bottom.push({ s: k, e: k + every, text: String(k + 1), tick: every > 1 });
+  }
+  if (group && group.every > 0) {
+    const g = group.every;
+    for (let s = Math.floor(a / g) * g, i = Math.floor(a / g) + 1; s < b; s += g, i++) top.push({ s: Math.max(a, s), e: Math.min(b, s + g), text: `${group.name} ${i}` });
+  }
+  return { lo: a, hi: b, top, bottom, grid, major: group && group.every > 0 ? top.map((t) => t.s) : [] };
+}
+var W = 900;
+var PAD = 10;
+var ROW = 28;
+var SEC = 24;
+var HEAD = 20;
+var TITLE = 30;
+var FS = 13;
+var textW = (s, fs = FS) => [...String(s)].reduce((w, c) => w + (/[ilj.,:;'|!]/.test(c) ? 0.3 : /[mwMW@]/.test(c) ? 0.85 : /[A-Z0-9]/.test(c) ? 0.64 : 0.54), 0) * fs;
+function layoutGantt(el) {
+  const m = ganttModel(el);
+  const p = parseGantt(m.source);
+  if (p.error) return { error: p.error, line: p.line };
+  const left = m.labels === "left";
+  const labelW = left ? Math.min(W * 0.38, Math.max(80, ...p.tasks.map((t) => textW(t.name) + 14))) : 0;
+  const plotX = PAD + labelW, plotW = W - PAD - plotX;
+  const lo = Math.min(...p.tasks.map((t) => t.s), ...p.markers.map((mk) => mk.at)), hi0 = Math.max(...p.tasks.map((t) => t.e), ...p.markers.map((mk) => mk.at));
+  const hi = hi0 > lo ? hi0 : lo + (p.dated ? 7 : 1);
+  let axis = p.dated ? dateAxis(lo, hi, plotW) : plainAxis(lo, hi, plotW, p.group);
+  if (!left) {
+    for (let k = 0; k < 3; k++) {
+      const x = (v) => plotX + (v - axis.lo) / (axis.hi - axis.lo) * plotW;
+      const over = Math.max(0, ...p.tasks.map((t) => x(t.e) + (t.tags.has("milestone") ? 10 : 6) + textW(t.name) - (W - PAD)));
+      if (over <= 0) break;
+      const extra = over / plotW * (axis.hi - axis.lo) * 1.1;
+      axis = p.dated ? dateAxis(lo, hi + extra, plotW) : plainAxis(lo, hi + extra, plotW, p.group);
+    }
+  }
+  const X = (v) => plotX + (v - axis.lo) / (axis.hi - axis.lo) * plotW;
+  let y = PAD + (p.title ? TITLE : 0);
+  const headTop = y, hasTop = axis.top.length > 0;
+  y += HEAD * (hasTop ? 2 : 1) + 4;
+  const rows = [], bodyTop = y;
+  let step = 0;
+  for (const sec of p.sections) {
+    const tasks = p.tasks.filter((t) => t.section === sec.index);
+    if (!tasks.length) continue;
+    if (m.reveal === "section") step++;
+    const color = COLORS[m.theme].palette[sec.index % COLORS[m.theme].palette.length];
+    const first = m.reveal === "task" ? step + 1 : step;
+    if (sec.name) {
+      rows.push({ kind: "section", name: sec.name, y, h: SEC, color, at: first, band: tasks.length });
+      y += SEC;
+    }
+    for (const t of tasks) {
+      if (m.reveal === "task") step++;
+      rows.push({ kind: "task", t, y, h: ROW, color, at: m.reveal === "none" ? 0 : step });
+      t.row = rows[rows.length - 1];
+      y += ROW;
+    }
+  }
+  const bodyBottom = y;
+  return { m, p, W, H: y + PAD + (p.markers.some((mk) => mk.label) ? 16 : 0), plotX, plotW, labelW, headTop, hasTop, bodyTop, bodyBottom, axis, X, rows, steps: m.reveal === "none" ? 0 : step };
+}
+function ganttBox(el) {
+  const L = layoutGantt(el);
+  return L.error ? { w: 520, h: 140 } : { w: L.W, h: L.H };
+}
+function ganttStepCount(el) {
+  if (ganttModel(el).reveal === "none") return 0;
+  const L = layoutGantt(el);
+  return L.error ? 0 : L.steps;
+}
+var GANTT_TEMPLATES = [
+  {
+    key: "research",
+    name: "Research project (a year)",
+    source: `title A year of observing
+dateFormat YYYY-MM-DD
+section Proposal
+Write proposal       :done, prop, 2027-01-04, 6w
+Panel review         :done, review, after prop, 8w
+Time awarded         :milestone, awarded, after review, 0d
+section Observations
+Observing run 1      :active, run1, 2027-04-12, 3w
+Observing run 2      :run2, 2027-07-05, 3w
+section Analysis
+Data reduction       :crit, reduce, after run1, 10w, 40%
+Modeling             :model, after reduce, 8w
+section Paper
+Draft                :draft, after model run2, 6w
+Submit               :milestone, after draft, 0d
+today 2027-05-17`
+  },
+  {
+    key: "grant",
+    name: "Three-year grant (by month)",
+    source: `title Project timeline
+dateFormat number
+units Month
+group 12 Year
+section Aim 1: Instrument
+Design and build     :build, 0, 9
+Commissioning        :comm, after build, 4
+section Aim 2: Survey
+Survey operations    :survey, after comm, 15
+Data releases        :milestone, 20, 0
+Final data release   :milestone, after survey, 0
+section Aim 3: Science
+Pipeline development :pipe, 3, 14
+Analysis and papers  :crit, after pipe, 19
+section Training
+Student mentoring    :0, 36`
+  },
+  {
+    key: "thesis",
+    name: "PhD thesis",
+    source: `title PhD timeline
+dateFormat YYYY-MM
+section Coursework
+Core courses         :done, courses, 2025-09, 2027-05
+Qualifying exam      :milestone, done, quals, 2027-05, 0d
+section Research
+Project 1            :done, p1, 2026-01, 18mo
+Project 2            :active, p2, after p1, 15mo, 60%
+Project 3            :p3, after p2, 12mo
+section Writing
+Paper 1              :done, after p1, 4mo
+Paper 2              :after p2, 4mo
+Thesis               :crit, thesis, 2029-10, 7mo
+Defense              :milestone, after thesis, 0d`
+  },
+  {
+    key: "release",
+    name: "Software release (weeks)",
+    source: `title Version 2.0
+dateFormat YYYY-MM-DD
+section Design
+Requirements         :done, req, 2027-03-01, 1w
+API design           :done, api, after req, 2w
+section Build
+Core library         :crit, active, core, after api, 3w
+Command-line tool    :cli, after api, 2w
+Documentation        :docs, after cli, 2w
+section Release
+Beta                 :milestone, beta, after core, 0d
+User testing         :crit, test, after beta, 2w
+Release 2.0          :milestone, after test docs, 0d
+today 2027-04-05`
+  },
+  {
+    key: "mission",
+    name: "Space mission phases",
+    source: `title Mission lifecycle
+dateFormat YYYY-MM-DD
+section Formulation
+Phase A: concept     :done, a, 2024-01-01, 18mo
+Phase B: preliminary design :done, b, after a, 2y
+section Implementation
+Phase C: final design and build :active, c, after b, 30mo
+Phase D: integration and launch :crit, d, after c, 18mo
+Launch               :milestone, launch, after d, 0d
+section Operations
+Phase E: science operations :e, after launch, 5y
+today 2027-03-01`
+  },
+  {
+    key: "semester",
+    name: "Course semester (by week)",
+    source: `title Fall semester
+dateFormat number
+units Week
+section Lectures
+Mechanics            :mech, 0, 5
+Waves                :waves, after mech, 3
+Thermodynamics       :thermo, after waves, 4
+Review               :after thermo, 2
+section Assessments
+Midterm              :crit, milestone, 7, 0
+Project              :proj, 6, 7
+Final exam           :crit, milestone, 14, 0`
+  }
+];
+
 // client/src/utils/geometryEngine.js
 function geometryRuntime() {
   var NAME = /^[A-Za-zα-ωΑ-Ω][A-Za-z0-9α-ωΑ-Ω_']*$/;
@@ -15582,8 +16100,8 @@ function geometryRuntime() {
     light: { ink: "#1b2230", soft: "#7a8396", grid: "#e1e5ec", axis: "#8790a2", blue: "#1f62c4", red: "#cc2f24", yellow: "#e3a400", green: "#2a8a57", purple: "#7a42c8", accent: "#cc2f24", halo: "#ffffff", fillOp: 0.26 }
   };
   function frame(o) {
-    var W = o.W || 960, H = o.H || 540, v = o.view || { x: 0, y: 0, w: 16 }, k = W / (v.w > 0 ? v.w : 16);
-    return { W, H, k, cx: W / 2 - v.x * k, cy: H / 2 + v.y * k };
+    var W2 = o.W || 960, H = o.H || 540, v = o.view || { x: 0, y: 0, w: 16 }, k = W2 / (v.w > 0 ? v.w : 16);
+    return { W: W2, H, k, cx: W2 / 2 - v.x * k, cy: H / 2 + v.y * k };
   }
   function toScreen(F3, p) {
     return P(F3.cx + p.x * F3.k, F3.cy - p.y * F3.k);
@@ -15622,11 +16140,11 @@ function geometryRuntime() {
     return raw <= p ? p : raw <= 2 * p ? 2 * p : raw <= 5 * p ? 5 * p : 10 * p;
   }
   function render(objs, vals, o) {
-    var th = THEMES2[o.dark ? "dark" : "light"], F3 = frame(o), W = F3.W, H = F3.H;
+    var th = THEMES2[o.dark ? "dark" : "light"], F3 = frame(o), W2 = F3.W, H = F3.H;
     var S = function(p) {
       return toScreen(F3, p);
     };
-    var R2 = { x0: -40, y0: -40, x1: W + 40, y1: H + 40 };
+    var R2 = { x0: -40, y0: -40, x1: W2 + 40, y1: H + 40 };
     var label = o.label || function(tex, x, y, size, color) {
       return '<text x="' + n17(x) + '" y="' + n17(y + size * 0.34) + '" text-anchor="middle" font-family="' + SERIF + '" font-size="' + size + '" font-style="italic" fill="' + color + '">' + esc8(tex) + "</text>";
     };
@@ -15710,8 +16228,8 @@ function geometryRuntime() {
         }
       }
     });
-    var cap = o.caption ? '<text x="' + n17(W / 2) + '" y="' + n17(H - 14) + '" text-anchor="middle" font-family="' + SANS + '" font-size="18" fill="' + th.ink + '"' + halo + ">" + esc8(o.caption) + "</text>" : "";
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n17(W) + " " + n17(H) + '" preserveAspectRatio="xMidYMid meet"' + (o.standalone ? ' width="' + n17(W) + '" height="' + n17(H) + '"' : "") + ' style="display:block;width:100%;height:100%;overflow:hidden">' + L.back + "<g>" + L.fill + "</g><g>" + L.line + "</g><g>" + L.mark + "</g><g>" + L.point + '</g><g style="pointer-events:none">' + L.label + "</g>" + cap + "</svg>";
+    var cap = o.caption ? '<text x="' + n17(W2 / 2) + '" y="' + n17(H - 14) + '" text-anchor="middle" font-family="' + SANS + '" font-size="18" fill="' + th.ink + '"' + halo + ">" + esc8(o.caption) + "</text>" : "";
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n17(W2) + " " + n17(H) + '" preserveAspectRatio="xMidYMid meet"' + (o.standalone ? ' width="' + n17(W2) + '" height="' + n17(H) + '"' : "") + ' style="display:block;width:100%;height:100%;overflow:hidden">' + L.back + "<g>" + L.fill + "</g><g>" + L.line + "</g><g>" + L.mark + "</g><g>" + L.point + '</g><g style="pointer-events:none">' + L.label + "</g>" + cap + "</svg>";
   }
   function backdrop(F3, th, o) {
     var s = gridStep(F3.k), out = "", x0 = -F3.cx / F3.k, x1 = (F3.W - F3.cx) / F3.k, y0 = (F3.cy - F3.H) / F3.k, y1 = F3.cy / F3.k;
@@ -15984,7 +16502,7 @@ function stepsPerLine(objs, start) {
   for (let t = from + 1; t <= objs.length; t++) out.push({ to: t, caption: "" });
   return out;
 }
-function fitView(objs, vals, W = GEOMETRY_SIZE.w, H = GEOMETRY_SIZE.h) {
+function fitView(objs, vals, W2 = GEOMETRY_SIZE.w, H = GEOMETRY_SIZE.h) {
   const xs = [], ys = [];
   objs.forEach((o) => {
     const v = vals[o.name];
@@ -15999,8 +16517,8 @@ function fitView(objs, vals, W = GEOMETRY_SIZE.w, H = GEOMETRY_SIZE.h) {
   });
   if (!xs.length) return { x: 0, y: 0, w: 12 };
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  const w = Math.max((x1 - x0) * 1.22, (y1 - y0) * 1.3 * W / H, 2);
-  return { x: Math.round((x0 + x1) / 2 * 100) / 100, y: Math.round(((y0 + y1) / 2 - w * H / W * 0.02) * 100) / 100, w: Math.round(w * 100) / 100 };
+  const w = Math.max((x1 - x0) * 1.22, (y1 - y0) * 1.3 * W2 / H, 2);
+  return { x: Math.round((x0 + x1) / 2 * 100) / 100, y: Math.round(((y0 + y1) / 2 - w * H / W2 * 0.02) * 100) / 100, w: Math.round(w * 100) / 100 };
 }
 var GEOMETRY_CSS = [
   ".pxgm-new[pathLength]{stroke-dasharray:1;animation:pxgm-draw .9s ease-in-out both}",
@@ -16099,12 +16617,12 @@ r = Segment(O, T)
 β = Angle(O, T, P)` },
   { key: "blank", name: "Blank", script: "" }
 ];
-function geometryFromTemplate(key, { dark = true, W = GEOMETRY_SIZE.w, H = GEOMETRY_SIZE.h } = {}) {
+function geometryFromTemplate(key, { dark = true, W: W2 = GEOMETRY_SIZE.w, H = GEOMETRY_SIZE.h } = {}) {
   const t = GEOMETRY_TEMPLATES.find((x) => x.key === key) || GEOMETRY_TEMPLATES[0];
   const p = GEO.parse(t.script), vals = GEO.compute(p.objs);
   return {
     script: t.script,
-    view: t.key === "blank" ? { x: 0, y: 0, w: 12 } : fitView(p.objs, vals, W, H),
+    view: t.key === "blank" ? { x: 0, y: 0, w: 12 } : fitView(p.objs, vals, W2, H),
     theme: dark ? "dark" : "light",
     axes: false,
     grid: false,
@@ -16526,7 +17044,7 @@ function periodicRuntime(ROWS) {
   }
   var CARD_WIDE = { w: 636, h: 188 }, CARD_TALL = { w: 372, h: 360 };
   var ROW_H = 18;
-  function textW(s, fs, k) {
+  function textW2(s, fs, k) {
     return String(s).length * fs * (k || 0.52);
   }
   function legendItems(colorBy, g3) {
@@ -16544,7 +17062,7 @@ function periodicRuntime(ROWS) {
   function flowLegend(items, w) {
     var x = 0, row = 0, out = [];
     items.forEach(function(it) {
-      var iw = (it.key != null ? 15 : 0) + textW(it.label, 11);
+      var iw = (it.key != null ? 15 : 0) + textW2(it.label, 11);
       if (x > 0 && x + iw > w) {
         x = 0;
         row++;
@@ -16606,7 +17124,7 @@ function periodicRuntime(ROWS) {
     if (s.card === "gap" && wide) card = { x: X(3), y: Y(1), w: CARD_WIDE.w, h: CARD_WIDE.h, mode: "wide" };
     else if (s.card !== "none") card = maxPeriod <= 3 && !withF ? { x: right + 16, y: Y(1), w: CARD_WIDE.w, h: CARD_WIDE.h, mode: "wide" } : { x: right + 16, y: Y(1), w: CARD_TALL.w, h: CARD_TALL.h, mode: "tall" };
     L.card = card;
-    var W = card ? Math.max(right, card.x + card.w) : right;
+    var W2 = card ? Math.max(right, card.x + card.w) : right;
     var H = card ? Math.max(bottom, card.y + card.h) : bottom;
     L.legend = null;
     if (s.legend) {
@@ -16615,9 +17133,9 @@ function periodicRuntime(ROWS) {
       L.legend = { x: ox + lab, y: H + 14, w: lw, h: rows * ROW_H };
       H = L.legend.y + L.legend.h;
     }
-    L.W = W;
+    L.W = W2;
     L.H = H;
-    L.vb = { x: -6, y: -6, w: W + 12, h: H + 12 };
+    L.vb = { x: -6, y: -6, w: W2 + 12, h: H + 12 };
     return L;
   }
   function fit(w, max, fs, min) {
@@ -16679,12 +17197,12 @@ function periodicRuntime(ROWS) {
     var mode = s.tileLabel === "auto" ? lk.value != null ? "value" : "name" : s.tileLabel;
     var a2 = ' text-anchor="middle" fill="' + lk.ink + '"';
     if (mode === "value" || mode === "name" && lk.value != null && s.tileLabel === "auto") {
-      h += text(30, 50.5, lk.value, a2 + ' font-family="' + MONO2 + '" font-size="' + n17(fit(textW(lk.value, 8.6, 0.6), 54, 8.6)) + '"');
+      h += text(30, 50.5, lk.value, a2 + ' font-family="' + MONO2 + '" font-size="' + n17(fit(textW2(lk.value, 8.6, 0.6), 54, 8.6)) + '"');
     } else if (mode === "name") {
-      h += text(30, 50.5, e.name, a2 + ' font-size="' + n17(fit(textW(e.name, 8.6), 54, 8.6, 6)) + '"');
+      h += text(30, 50.5, e.name, a2 + ' font-size="' + n17(fit(textW2(e.name, 8.6), 54, 8.6, 6)) + '"');
     } else if (mode === "mass") {
       var m = shortMass(e.mass);
-      h += text(30, 50.5, m, a2 + ' font-family="' + MONO2 + '" font-size="' + n17(fit(textW(m, 8.6, 0.6), 54, 8.6)) + '"');
+      h += text(30, 50.5, m, a2 + ' font-family="' + MONO2 + '" font-size="' + n17(fit(textW2(m, 8.6, 0.6), 54, 8.6)) + '"');
     } else if (mode === "valence") {
       var runs = configRuns(z).filter(function(r) {
         return r[1];
@@ -16734,27 +17252,27 @@ function periodicRuntime(ROWS) {
     h += '<rect x="8" y="8" width="108" height="104" rx="7" fill="' + (lk.fillOp === 0 ? th.code : lk.fill) + '" stroke="' + th.fg + '" stroke-opacity="' + th.edge + '"/>';
     var ink = lk.fillOp === 0 ? th.fg : lk.ink;
     h += text(15, 21, z, ' font-family="' + MONO2 + '" font-size="11" fill="' + ink + '"');
-    h += text(109, 21, e.mass, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n17(fit(textW(e.mass, 9.5, 0.6), 64, 9.5)) + '" fill="' + ink + '" opacity="0.72"');
+    h += text(109, 21, e.mass, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n17(fit(textW2(e.mass, 9.5, 0.6), 64, 9.5)) + '" fill="' + ink + '" opacity="0.72"');
     h += text(62, 72, e.sym, ' text-anchor="middle" font-size="44" font-weight="700" fill="' + ink + '"');
-    h += text(62, 98, e.name, ' text-anchor="middle" font-size="' + n17(fit(textW(e.name, 13), 100, 13, 8)) + '" font-weight="600" fill="' + ink + '"');
+    h += text(62, 98, e.name, ' text-anchor="middle" font-size="' + n17(fit(textW2(e.name, 13), 100, 13, 8)) + '" font-weight="600" fill="' + ink + '"');
     var cat = hsl(CAT_HUE[e.cat], th.strongS, th.strongL);
     h += '<rect x="8" y="121" width="8" height="8" rx="2" fill="' + cat + '"/>';
-    h += text(20, 129, e.cat, ' font-size="' + n17(fit(textW(e.cat, 10.5), 96, 10.5, 7)) + '" font-weight="600" fill="' + th.fg + '"');
+    h += text(20, 129, e.cat, ' font-size="' + n17(fit(textW2(e.cat, 10.5), 96, 10.5, 7)) + '" font-weight="600" fill="' + th.fg + '"');
     var meta = [(e.predicted ? "Predicted " + e.state.toLowerCase() : e.state) + " at 298 K", blockOf(z, s.group3) + "-block", e.year ? "Discovered " + e.year : e.yearText === "Ancient" ? "Known since antiquity" : ""];
     meta.forEach(function(m, i) {
-      if (m) h += text(8, 144 + i * 14, m, ' font-size="' + n17(fit(textW(m, 10.5), 108, 10.5, 7)) + '" fill="' + th.muted + '"');
+      if (m) h += text(8, 144 + i * 14, m, ' font-size="' + n17(fit(textW2(m, 10.5), 108, 10.5, 7)) + '" fill="' + th.muted + '"');
     });
     var x0 = 128, x1 = 364, runs = configRuns(z);
     var note = e.note ? " (" + e.note + ")" : "";
-    var cfs = fit(runsW(runs, 13, 0.6, " ") + textW(note, 10, 0.55), 236, 13, 7);
+    var cfs = fit(runsW(runs, 13, 0.6, " ") + textW2(note, 10, 0.55), 236, 13, 7);
     h += supText(x0, 25, runs, cfs, ' font-family="' + MONO2 + '" fill="' + th.fg + '"', " ").replace("</text>", note ? '<tspan dy="' + (runs[runs.length - 1][1] ? n17(cfs * 0.38) : 0) + '" font-family="' + SANS + '" font-size="' + n17(cfs * 0.75) + '" fill="' + th.muted + '">' + esc8(note) + "</tspan></text>" : "</text>");
     factRows(e).forEach(function(r, i) {
       var y = 48 + i * 16, hl = prop && (prop.key === r[0] || prop.key === "massNum" && r[0] === "mass");
       var col = hl ? th.accent : th.muted, vcol = hl ? th.accent : th.fg;
-      var lw = textW(r[1], 11) + 8, val = r[2];
-      if (textW(val, 11, 0.6) > 236 - lw) val = val.replace(/, /g, ",");
+      var lw = textW2(r[1], 11) + 8, val = r[2];
+      if (textW2(val, 11, 0.6) > 236 - lw) val = val.replace(/, /g, ",");
       h += text(x0, y, r[1], ' font-size="11" fill="' + col + '"');
-      h += text(x1, y, val, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n17(fit(textW(val, 11, 0.6), 236 - lw, 11, 6.5)) + '" fill="' + vcol + '"');
+      h += text(x1, y, val, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n17(fit(textW2(val, 11, 0.6), 236 - lw, 11, 6.5)) + '" fill="' + vcol + '"');
     });
     if (s.source) h += text(C2.mode === "wide" ? x1 : C2.w - 8, C2.h - 7, "Data: PubChem", ' text-anchor="end" font-size="8.5" fill="' + th.faint + '"');
     var B = C2.mode === "wide" ? { x: 376, y: 8, w: C2.w - 384, h: C2.h - 16 } : { x: 8, y: 190, w: C2.w - 16, h: C2.h - 210 };
@@ -16786,7 +17304,7 @@ function periodicRuntime(ROWS) {
         items.push(item);
         x += w + 9;
       };
-      if (core) add2(textW(core, 11, 0.6) + 12, { core: true });
+      if (core) add2(textW2(core, 11, 0.6) + 12, { core: true });
       subs.forEach(function(sub2) {
         add2((2 * sub2.l + 1) * bw + 1, { sub: sub2 });
       });
@@ -16795,7 +17313,7 @@ function periodicRuntime(ROWS) {
     place.items.forEach(function(it) {
       var X = area2.x + it.x, Y = area2.y + it.y;
       if (it.core) {
-        var cw = textW(core, 11, 0.6) + 12;
+        var cw = textW2(core, 11, 0.6) + 12;
         h += '<rect x="' + n17(X) + '" y="' + n17(Y + 12) + '" width="' + n17(cw) + '" height="' + n17(place.bh) + '" rx="4" fill="' + th.code + '"/>';
         h += text(X + cw / 2, Y + 12 + place.bh / 2 + 3.8, core, ' text-anchor="middle" font-family="' + MONO2 + '" font-size="11" fill="' + th.muted + '"');
         return;
@@ -17000,7 +17518,7 @@ function periodicRuntime(ROWS) {
     var ch = cloudChoice(z, o.sub), s = ch.sel;
     var h = "", x = B.x;
     ch.valence.forEach(function(v) {
-      var nm = subName(v), on = nm === subName(s), w = textW(nm, 10, 0.6) + 10;
+      var nm = subName(v), on = nm === subName(s), w = textW2(nm, 10, 0.6) + 10;
       h += "<g" + (o.mode !== "static" ? ' data-pt-sub="' + nm + '" style="cursor:pointer"' : "") + '><rect x="' + n17(x) + '" y="' + n17(B.y) + '" width="' + n17(w) + '" height="14" rx="3" fill="' + (on ? th.accent : th.surface) + '" stroke="' + (on ? th.accent : th.line) + '"/>';
       h += text(x + w / 2, B.y + 10.5, nm, ' text-anchor="middle" font-family="' + MONO2 + '" font-size="10" fill="' + (on ? th.onAccent : th.fg) + '"') + "</g>";
       x += w + 4;
@@ -17051,21 +17569,21 @@ function periodicRuntime(ROWS) {
     var prop = PROPS[v.colorBy], r = propRange(prop), lo = prop.log ? Math.pow(10, r[0]) : r[0], hi = prop.log ? Math.pow(10, r[1]) : r[1];
     var e = shown ? EL[shown] : null, t = e ? heatT(prop, e[prop.key]) : null;
     var title = prop.label + (prop.unit ? " (" + prop.unit + ")" : "") + (t != null ? " · " + e.sym + " " + fmtVal(prop, e[prop.key]) : "");
-    var oneRow = G2.w >= 700, tw = oneRow ? Math.min(300, textW(title, 11.5) + 16) : 0;
-    var by = oneRow ? G2.y + 3 : G2.y + ROW_H + 3, bx = G2.x + tw + textW(fmtVal(prop, lo), 11, 0.6) + 8;
-    var bw = Math.max(80, Math.min(320, G2.w - (bx - G2.x) - textW(fmtVal(prop, hi), 11, 0.6) - 100));
-    h += text(G2.x, G2.y + 12, title, ' font-size="' + n17(fit(textW(title, 11.5), oneRow ? tw - 16 : G2.w, 11.5, 8)) + '" font-weight="600" fill="' + th.fg + '"');
+    var oneRow = G2.w >= 700, tw = oneRow ? Math.min(300, textW2(title, 11.5) + 16) : 0;
+    var by = oneRow ? G2.y + 3 : G2.y + ROW_H + 3, bx = G2.x + tw + textW2(fmtVal(prop, lo), 11, 0.6) + 8;
+    var bw = Math.max(80, Math.min(320, G2.w - (bx - G2.x) - textW2(fmtVal(prop, hi), 11, 0.6) - 100));
+    h += text(G2.x, G2.y + 12, title, ' font-size="' + n17(fit(textW2(title, 11.5), oneRow ? tw - 16 : G2.w, 11.5, 8)) + '" font-weight="600" fill="' + th.fg + '"');
     h += text(bx - 6, by + 10, fmtVal(prop, lo), ' text-anchor="end" font-family="' + MONO2 + '" font-size="11" fill="' + th.muted + '"');
     for (var i = 0; i < 24; i++) h += '<rect x="' + n17(bx + i * bw / 24) + '" y="' + by + '" width="' + n17(bw / 24 + 0.4) + '" height="12" fill="' + rampAt((i + 0.5) / 24, th.dark).bg + '"/>';
     if (t != null) h += '<rect data-pt-mark x="' + n17(bx + t * bw - 1) + '" y="' + (by - 4) + '" width="2" height="20" rx="1" fill="' + th.fg + '"/>';
     h += text(bx + bw + 6, by + 10, fmtVal(prop, hi), ' font-family="' + MONO2 + '" font-size="11" fill="' + th.muted + '"');
-    var nx = bx + bw + 14 + textW(fmtVal(prop, hi), 11, 0.6);
+    var nx = bx + bw + 14 + textW2(fmtVal(prop, hi), 11, 0.6);
     h += '<rect x="' + n17(nx) + '" y="' + by + '" width="12" height="12" rx="3" fill="none" stroke="' + th.faint + '" stroke-dasharray="3 2"/>' + text(nx + 17, by + 10, "no data", ' font-size="11" fill="' + th.muted + '"');
     return h;
   }
   function arrowsSvg(L, v, th) {
     if (!v.arrow || !L.bands) return "";
-    var t = TRENDS[v.arrow], label = t.label + " increases", fs = 12, tw = textW(label, fs) + 16;
+    var t = TRENDS[v.arrow], label = t.label + " increases", fs = 12, tw = textW2(label, fs) + 16;
     var a = ' stroke="' + th.accent + '" stroke-width="2" stroke-linecap="round"';
     var head = function(x2, y2, dx, dy) {
       return '<path d="M' + n17(x2) + " " + n17(y2) + "l" + n17(-dx * 10 + dy * 5) + " " + n17(-dy * 10 - dx * 5) + "l" + n17(-dy * 10) + " " + n17(dx * 10) + 'z" fill="' + th.accent + '"/>';
@@ -17193,14 +17711,14 @@ function periodicRuntime(ROWS) {
         var vb = L.vb, cw = root.clientWidth, chh = root.clientHeight, kk = Math.min(cw / vb.w, chh / vb.h);
         var ox = (cw - vb.w * kk) / 2, oy = (chh - vb.h * kk) / 2;
         var zoom = root.getBoundingClientRect().width / cw, dpr = (win.devicePixelRatio || 1) * (zoom || 1);
-        var W = Math.round(A.w * kk * dpr), H = Math.round(A.h * kk * dpr);
+        var W2 = Math.round(A.w * kk * dpr), H = Math.round(A.h * kk * dpr);
         cv.style.left = ox + (A.x - vb.x) * kk + "px";
         cv.style.top = oy + (A.y - vb.y) * kk + "px";
         cv.style.width = A.w * kk + "px";
         cv.style.height = A.h * kk + "px";
-        if (cv.width !== W) cv.width = W;
+        if (cv.width !== W2) cv.width = W2;
         if (cv.height !== H) cv.height = H;
-        ctx.setTransform(W / A.w, 0, 0, H / A.h, 0, 0);
+        ctx.setTransform(W2 / A.w, 0, 0, H / A.h, 0, 0);
         ctx.clearRect(0, 0, A.w, A.h);
         var a = 0.6 + (reduce ? 0 : ((now || t0) - t0) / 1e3 * 0.35);
         cells.forEach(function(c) {
@@ -18261,7 +18779,7 @@ function harmonicsRuntime(SH2) {
   var GL = /* @__PURE__ */ function() {
     var cv = null, gl = null, prog = null, U2 = {}, failed = false;
     var VS = "#version 300 es\nin vec3 aPos; in vec3 aNor; in vec2 aVal;\nuniform mat4 uView, uProj;\nout vec3 vN; out vec3 vV; out vec2 vVal;\nvoid main() { vec4 p = uView * vec4(aPos, 1.0); vV = p.xyz; vN = mat3(uView) * aNor; vVal = aVal; gl_Position = uProj * p; }";
-    var FS = "#version 300 es\nprecision highp float;\nin vec3 vN; in vec3 vV; in vec2 vVal;\nuniform int uMode; uniform vec3 uPos, uNeg, uMid, uSolid, uNodeCol, uZero;\nuniform float uLit, uNodes, uHue0, uL, uC;\nout vec4 o;\nvec3 lin(vec3 c) { return pow(c, vec3(2.2)); }\nvec3 oklch(float L, float C, float h) {\n  float a = C * cos(h), b = C * sin(h);\n  float l_ = L + 0.3963377774 * a + 0.2158037573 * b, m_ = L - 0.1055613458 * a - 0.0638541728 * b, s_ = L - 0.0894841775 * a - 1.2914855480 * b;\n  float l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_;\n  return clamp(vec3(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s), 0.0, 1.0);\n}\nvoid main() {\n  float re = vVal.x, im = vVal.y; vec3 col;\n  if (uMode == 0) col = lin(re >= 0.0 ? uPos : uNeg);\n  else if (uMode == 1) { float t = clamp(re, -1.0, 1.0); col = mix(lin(uMid), lin(t >= 0.0 ? uPos : uNeg), pow(abs(t), 0.8)); }\n  else if (uMode == 2 || uMode == 3) {\n    col = oklch(uL, uC, uHue0 + atan(im, re));\n    if (uMode == 3) col = mix(lin(uZero), col, smoothstep(0.0, 0.55, length(vVal)));\n  }\n  else if (uMode == 5) col = mix(lin(uMid), lin(uPos), pow(clamp(re, 0.0, 1.0), 0.8));\n  else col = lin(uSolid);\n  if (uNodes > 0.0) {\n    float q = (uMode == 2 || uMode == 3) ? length(vVal) : re;\n    float d = abs(q) / max(fwidth(q), 1e-7);\n    col = mix(col, lin(uNodeCol), (1.0 - smoothstep(uNodes * 0.5, uNodes * 0.5 + 1.0, d)) * 0.9);\n  }\n  if (uLit > 0.0) {\n    vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;\n    vec3 v = normalize(-vV), L1 = normalize(vec3(-0.45, 0.7, 0.6)), L2 = normalize(vec3(0.75, -0.25, 0.45));\n    float d1 = max(dot(n, L1), 0.0), d2 = max(dot(n, L2), 0.0);\n    float sp = pow(max(dot(n, normalize(L1 + v)), 0.0), 56.0);\n    vec3 shaded = col * (0.34 + 0.6 * d1 + 0.16 * d2) + vec3(0.2 * sp);\n    col = mix(col, shaded, uLit);\n  }\n  o = vec4(pow(col, vec3(1.0 / 2.2)), 1.0);\n}";
+    var FS2 = "#version 300 es\nprecision highp float;\nin vec3 vN; in vec3 vV; in vec2 vVal;\nuniform int uMode; uniform vec3 uPos, uNeg, uMid, uSolid, uNodeCol, uZero;\nuniform float uLit, uNodes, uHue0, uL, uC;\nout vec4 o;\nvec3 lin(vec3 c) { return pow(c, vec3(2.2)); }\nvec3 oklch(float L, float C, float h) {\n  float a = C * cos(h), b = C * sin(h);\n  float l_ = L + 0.3963377774 * a + 0.2158037573 * b, m_ = L - 0.1055613458 * a - 0.0638541728 * b, s_ = L - 0.0894841775 * a - 1.2914855480 * b;\n  float l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_;\n  return clamp(vec3(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s), 0.0, 1.0);\n}\nvoid main() {\n  float re = vVal.x, im = vVal.y; vec3 col;\n  if (uMode == 0) col = lin(re >= 0.0 ? uPos : uNeg);\n  else if (uMode == 1) { float t = clamp(re, -1.0, 1.0); col = mix(lin(uMid), lin(t >= 0.0 ? uPos : uNeg), pow(abs(t), 0.8)); }\n  else if (uMode == 2 || uMode == 3) {\n    col = oklch(uL, uC, uHue0 + atan(im, re));\n    if (uMode == 3) col = mix(lin(uZero), col, smoothstep(0.0, 0.55, length(vVal)));\n  }\n  else if (uMode == 5) col = mix(lin(uMid), lin(uPos), pow(clamp(re, 0.0, 1.0), 0.8));\n  else col = lin(uSolid);\n  if (uNodes > 0.0) {\n    float q = (uMode == 2 || uMode == 3) ? length(vVal) : re;\n    float d = abs(q) / max(fwidth(q), 1e-7);\n    col = mix(col, lin(uNodeCol), (1.0 - smoothstep(uNodes * 0.5, uNodes * 0.5 + 1.0, d)) * 0.9);\n  }\n  if (uLit > 0.0) {\n    vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;\n    vec3 v = normalize(-vV), L1 = normalize(vec3(-0.45, 0.7, 0.6)), L2 = normalize(vec3(0.75, -0.25, 0.45));\n    float d1 = max(dot(n, L1), 0.0), d2 = max(dot(n, L2), 0.0);\n    float sp = pow(max(dot(n, normalize(L1 + v)), 0.0), 56.0);\n    vec3 shaded = col * (0.34 + 0.6 * d1 + 0.16 * d2) + vec3(0.2 * sp);\n    col = mix(col, shaded, uLit);\n  }\n  o = vec4(pow(col, vec3(1.0 / 2.2)), 1.0);\n}";
     function init() {
       if (gl || failed) return !!gl;
       try {
@@ -18279,7 +18797,7 @@ function harmonicsRuntime(SH2) {
         };
         prog = gl.createProgram();
         gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
-        gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+        gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS2));
         gl.bindAttribLocation(prog, 0, "aPos");
         gl.bindAttribLocation(prog, 1, "aNor");
         gl.bindAttribLocation(prog, 2, "aVal");
@@ -18344,9 +18862,9 @@ function harmonicsRuntime(SH2) {
     }
     function render(ctx, w, h, dpr, passes) {
       if (!init()) return false;
-      var W = Math.max(1, Math.round(w * dpr)), H = Math.max(1, Math.round(h * dpr));
-      if (cv.width < W || cv.height < H) {
-        cv.width = Math.max(cv.width, W);
+      var W2 = Math.max(1, Math.round(w * dpr)), H = Math.max(1, Math.round(h * dpr));
+      if (cv.width < W2 || cv.height < H) {
+        cv.width = Math.max(cv.width, W2);
         cv.height = Math.max(cv.height, H);
       }
       gl.viewport(0, 0, cv.width, cv.height);
@@ -18386,8 +18904,8 @@ function harmonicsRuntime(SH2) {
       gl.bindVertexArray(null);
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      ctx.drawImage(cv, 0, cv.height - H, W, H, 0, 0, W, H);
+      ctx.clearRect(0, 0, W2, H);
+      ctx.drawImage(cv, 0, cv.height - H, W2, H, 0, 0, W2, H);
       ctx.restore();
       return true;
     }
@@ -18666,15 +19184,15 @@ function harmonicsRuntime(SH2) {
   function draw(canvas, pic, o) {
     o = o || {};
     var w = o.w, h = o.h, dpr = o.dpr || 1;
-    var W = Math.max(1, Math.round(w * dpr)), H = Math.max(1, Math.round(h * dpr));
-    if (canvas.width !== W || canvas.height !== H) {
-      canvas.width = W;
+    var W2 = Math.max(1, Math.round(w * dpr)), H = Math.max(1, Math.round(h * dpr));
+    if (canvas.width !== W2 || canvas.height !== H) {
+      canvas.width = W2;
       canvas.height = H;
     }
     var ctx = canvas.getContext("2d");
     if (!ctx) return false;
     if (!pic || pic.error) {
-      ctx.clearRect(0, 0, W, H);
+      ctx.clearRect(0, 0, W2, H);
       return true;
     }
     var s = pic.s, th = THEMES2[s.theme] || THEMES2.dark, t = o.t || 0;
@@ -18691,9 +19209,9 @@ function harmonicsRuntime(SH2) {
     };
     if (!from) return one(ctx, pic);
     if (sameKind(from, pic)) return one(ctx, pic, from, u);
-    var a = scratch(0, W, H), b = scratch(1, W, H);
+    var a = scratch(0, W2, H), b = scratch(1, W2, H);
     if (!one(a.getContext("2d"), from) || !one(b.getContext("2d"), pic)) return false;
-    ctx.clearRect(0, 0, W, H);
+    ctx.clearRect(0, 0, W2, H);
     ctx.globalAlpha = 1 - u;
     ctx.drawImage(a, 0, 0);
     ctx.globalAlpha = u;
@@ -18709,9 +19227,9 @@ function harmonicsRuntime(SH2) {
     return a.view !== "table" && b.view !== "table" && a.view === "map" === (b.view === "map") && a.G.key === b.G.key && (a.view !== "map" || a.s.projection === b.s.projection && a.s.eastLeft === b.s.eastLeft);
   }
   var scratches = [];
-  function scratch(i, W, H) {
+  function scratch(i, W2, H) {
     var c = scratches[i] || (scratches[i] = document.createElement("canvas"));
-    c.width = W;
+    c.width = W2;
     c.height = H;
     return c;
   }
@@ -26780,6 +27298,8 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   FORCE_KINDS,
   FREEBODY_FIELDS,
   FREEBODY_TEMPLATES,
+  GANTT_FIELDS,
+  GANTT_TEMPLATES,
   GEO,
   GEOMETRY_FIELDS,
   GEOMETRY_SIZE,
@@ -26840,6 +27360,9 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   flowWarnings,
   freebodyBox,
   freebodyModel,
+  ganttBox,
+  ganttModel,
+  ganttStepCount,
   geometryFromTemplate,
   geometryModel,
   logicBox,
@@ -26849,6 +27372,7 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   panelNamed,
   panelPlot,
   parseBibtex,
+  parseGantt,
   parseTiming,
   periodicBox,
   plainText,

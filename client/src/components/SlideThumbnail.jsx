@@ -30,6 +30,7 @@ import LogicView from './LogicView'
 import FreebodyView from './FreebodyView'
 import VennView from './VennView'
 import TimingView from './TimingView'
+import GanttView from './GanttView'
 import GeometryView from './GeometryView'
 import PeriodicView from './PeriodicView'
 import HarmonicsView from './HarmonicsView'
@@ -154,6 +155,7 @@ export default function SlideThumbnail({ slide, slideW, slideH, globalFont, cita
               {el.type === 'freebody' && <FreebodyView element={el} />}
               {el.type === 'venn' && <VennView element={el} />}
               {el.type === 'timing' && <TimingView element={el} />}
+              {el.type === 'gantt' && <GanttView element={el} />}
               {el.type === 'geometry' && <GeometryView element={el} />}
               {el.type === 'periodic' && <PeriodicView element={el} />}
               {el.type === 'harmonics' && <HarmonicsView element={el} />}

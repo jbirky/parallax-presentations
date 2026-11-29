@@ -198,6 +198,21 @@ describe("an AI collaborator's edits", () => {
     fails([{ op: 'add_element', slide: 1, type: 'graph', spec: { expressions: [{ text: 'y < x', fill: 'dotted' }] } }], /fill must be one of: solid, hatched/)
   })
 
+  it('add Gantt charts from Mermaid gantt syntax or a template, sized to their shape', () => {
+    const d = deck()
+    const { lines } = runEdits(d, [
+      { op: 'add_element', slide: 2, type: 'gantt', spec: { source: 'section Build\nDesign :a1, 2027-01-04, 3w\nTesting :after a1, 2w', reveal: 'task' } },
+      { op: 'add_element', slide: 1, type: 'gantt', template: 'grant', spec: { labels: 'bar' } },
+    ])
+    const chart = d.slides[1].elements[2], grant = d.slides[0].elements[2]
+    assert.deepEqual([chart.type, chart.theme, chart.reveal, chart.arrows, chart.labels], ['gantt', 'dark', 'task', true, 'left'])
+    assert.ok(Math.abs(chart.height / chart.width - require('../mcp/shared').ganttBox(chart).h / 900) < 0.01, 'keeps its shape')
+    assert.match(grant.source, /group 12 Year/)
+    assert.equal(grant.labels, 'bar')
+    assert.match(lines[1], /from the grant template\./)
+    assert.match([].concat(require('../mcp/guides').readElement(chart)).join('\n'), /reveal: task \(2 steps\)/)
+  })
+
   it('add graphs, tables and diagrams from their guides, checked as their editors check them', () => {
     const d = { ...deck(), theme: 'white' }
     const datasets = [{ name: 'planets', columns: [{ name: 'period' }, { name: 'mass' }] }]
@@ -260,6 +275,8 @@ describe("an AI collaborator's edits", () => {
     bad({ op: 'add_element', slide: 1, type: 'venn', spec: { sets: [{ id: 'A' }, { id: 'B' }], expr: 'A ∩ (B' } }, /This bracket is never closed/)
     bad({ op: 'add_element', slide: 1, type: 'timing', spec: { source: '{ signal: [ { name: 1, wave: 42 } ] }' } }, /wave must be a string/)
     bad({ op: 'add_element', slide: 1, type: 'geometry', spec: { script: 'A = Point(0, 0)\nX = Bogus(A)' } }, /line 2: Bogus isn’t a command/)
+    bad({ op: 'add_element', slide: 1, type: 'gantt', spec: { source: 'A :a, 2027-01-01, 1w\nB :after zz, 1w' } }, /source: Line 2: there's no task with the id zz/)
+    bad({ op: 'add_element', slide: 1, type: 'gantt', spec: { source: 'A :2027-01-01, 1w', reveal: 'slowly' } }, /reveal must be one of: none, task, section/)
     bad({ op: 'add_element', slide: 1, type: 'circuit', template: 'nope' }, /circuit has no template "nope"\. Its templates: lamp, parallel/)
     bad({ op: 'add_element', slide: 1, type: 'circuit', spec: { vertices: [{ id: 'a', x: 0, y: 0 }], edges: [{ id: 'e', from: 'a', to: 'zz', part: 'resistor' }] } }, /1 of the edges couldn't be used/)
     bad({ op: 'add_element', slide: 1, type: 'table', spec: { data: [['a']] }, fill: 'red' }, /fill is for text boxes and shapes/)

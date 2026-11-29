@@ -3,7 +3,7 @@
 
 // The elements an AI collaborator can add beyond text boxes and shapes:
 // graphs, equations, tables, code, LaTeX, timelines, HTML embeds, and the diagrams
-// (circuits, Feynman, logic, free-body, Venn, timing, geometry), the
+// (circuits, Feynman, logic, free-body, Venn, timing, Gantt, geometry), the
 // periodic table and spherical harmonics. For each: a guide (get_element_
 // guide) saying what it takes, with examples; make(spec, cx), which checks
 // what the AI wrote, as the element's editor would, and returns the
@@ -441,6 +441,24 @@ function makeTiming(spec, cx, template) {
 }
 const readTiming = el => [`   source: ${json(clip(el.source, 400))}`]
 
+function makeGantt(spec, cx, template) {
+  only(spec, 'spec', shared.GANTT_FIELDS)
+  const source = spec.source !== undefined ? str(spec.source, 'source', 20000, { min: 1 }) : template ? templateOf(shared.GANTT_TEMPLATES, template, 'gantt').source : undefined
+  if (!source) fail('A Gantt chart needs source: Mermaid gantt syntax, such as "section Build\\nDesign :a1, 2027-01-04, 3w\\nTesting :after a1, 2w", or a template.')
+  const parsed = shared.parseGantt(source)
+  if (parsed.error) fail(`source: ${parsed.error}`)
+  const fields = shared.ganttModel({
+    source, theme: spec.theme === undefined ? (cx.dark ? 'dark' : 'light') : oneOf(spec.theme, 'theme', ['dark', 'light']),
+    labels: spec.labels === undefined ? 'left' : oneOf(spec.labels, 'labels', ['left', 'bar']),
+    arrows: spec.arrows === undefined ? true : bool(spec.arrows, 'arrows'),
+    reveal: spec.reveal === undefined ? 'none' : oneOf(spec.reveal, 'reveal', ['none', 'task', 'section']),
+    stepStart: spec.stepStart === undefined ? 1 : int(spec.stepStart, 'stepStart', 1, 1000),
+    dimPast: spec.dimPast === undefined ? false : bool(spec.dimPast, 'dimPast'),
+  })
+  return pick(fields, shared.GANTT_FIELDS)
+}
+const readGantt = el => [`   source: ${json(clip(el.source, 400))}`, `   reveal: ${el.reveal || 'none'}${el.reveal && el.reveal !== 'none' ? ` (${shared.ganttStepCount(el)} steps)` : ''}`]
+
 function makeGeometry(spec, cx, template, size) {
   only(spec, 'spec', shared.GEOMETRY_FIELDS)
   const W = size.w, H = size.h
@@ -616,6 +634,15 @@ source is WaveDrom's WaveJSON (JSON5): { signal: [ { name: "clk", wave: "p......
 
 Example: { "op": "add_element", "slide": 4, "type": "timing", "spec": { "source": "{ signal: [ { name: 'clk', wave: 'p.....' }, { name: 'req', wave: '01..0.' }, { name: 'ack', wave: '0.1..0' } ] }", "steps": [ { "to": 2, "caption": "Request" }, { "to": 3, "caption": "Acknowledge" } ] } }`,
   },
+  gantt: {
+    label: 'Gantt chart', about: 'Tasks on a time axis in sections, with milestones, dependency arrows, progress and a today marker, from Mermaid gantt syntax; revealed a task or a section a step.',
+    keepsShape: true, make: makeGantt, templates: shared.GANTT_TEMPLATES, size: shared.ganttBox, fit: { cap: 1, fw: 0.9, fh: 0.82 }, read: readGantt, fromTemplate: true,
+    text: `spec: { "source": "Mermaid gantt syntax", and optional labels ("left": a column of names, or "bar": names on the bars), arrows (dependency arrows, default true), reveal ("none", "task" or "section": a step each), dimPast, theme }.
+
+source, one item a line: title Text; dateFormat YYYY-MM-DD (the default; also DD/MM/YYYY and the like, or number for plain units); section Name; and tasks, Name : [tags,] [id,] [start,] end. Tags: done, active, crit, milestone. start: a date, "after id [id…]" (an arrow joins them), or left out to follow the task above. end: a date (exclusive, unless inclusiveEndDates), a duration (3d, 2w, 4mo, 1y), or "until id". A trailing 40% shows progress. today 2027-03-15 (or marker 2027-06-01 Label) draws a dashed marker. With dateFormat number, starts and durations are plain numbers counted from 0; units Month labels them and group 12 Year bands them into Year 1, Year 2. A Mermaid block pastes in as it is (its gantt line is skipped).
+
+Example: { "op": "add_element", "slide": 4, "type": "gantt", "spec": { "source": "title Survey plan\\ndateFormat YYYY-MM-DD\\nsection Observing\\nCommissioning :done, comm, 2027-01-04, 6w\\nSurvey :crit, survey, after comm, 20w\\nsection Analysis\\nPipeline :pipe, 2027-02-01, 12w\\nFirst results :milestone, after survey pipe, 0d\\ntoday 2027-03-01", "reveal": "section" } }`,
+  },
   geometry: {
     label: 'Geometry construction', about: 'A compass-and-straightedge construction from a script, drawn in at steps; its points can be dragged when presenting.',
     make: makeGeometry, templates: shared.GEOMETRY_TEMPLATES, size: (f, cx) => { const w = Math.min(shared.GEOMETRY_SIZE.w, cx.slideW * 0.9); return { w, h: Math.round(w * shared.GEOMETRY_SIZE.h / shared.GEOMETRY_SIZE.w) } },
@@ -659,7 +686,7 @@ const FIELDS = {
   code: ['content', 'language', 'fontSize', 'borderRadius'], latex: ['content', 'textColor', 'fontSize'], html: ['content', 'steps', 'stepStart'],
   timeline: ['startDate', 'endDate', 'items', 'tickSpacing', 'lineColor', 'dotColor', 'textColor', 'fontSize'],
   ...Object.fromEntries(Object.entries(PART_DIAGRAMS).map(([type, d]) => [type, d.fields])),
-  venn: shared.VENN_FIELDS, timing: shared.TIMING_FIELDS, geometry: shared.GEOMETRY_FIELDS, periodic: shared.PERIODIC_FIELDS, harmonics: shared.HARMONICS_FIELDS,
+  venn: shared.VENN_FIELDS, timing: shared.TIMING_FIELDS, gantt: shared.GANTT_FIELDS, geometry: shared.GEOMETRY_FIELDS, periodic: shared.PERIODIC_FIELDS, harmonics: shared.HARMONICS_FIELDS,
 }
 
 const TYPES = Object.keys(GUIDES)

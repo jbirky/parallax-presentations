@@ -49,6 +49,7 @@
         { "text": "Free-body diagrams", "link": "tutorials/free-body-diagrams" },
         { "text": "Venn diagrams", "link": "tutorials/venn-diagrams" },
         { "text": "Timing diagrams", "link": "tutorials/timing-diagrams" },
+        { "text": "Gantt charts", "link": "tutorials/gantt-charts" },
         { "text": "Geometry constructions", "link": "tutorials/geometry-constructions" },
         { "text": "Molecules", "link": "tutorials/molecules" },
         { "text": "Periodic table", "link": "tutorials/periodic-table" },

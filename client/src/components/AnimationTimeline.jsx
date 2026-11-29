@@ -54,6 +54,7 @@ function getElementLabel(el) {
   if (el.type === 'freebody') return 'Free-body diagram'
   if (el.type === 'venn') return 'Venn diagram'
   if (el.type === 'timing') return 'Timing diagram'
+  if (el.type === 'gantt') return 'Gantt chart'
   if (el.type === 'geometry') return 'Geometry'
   if (el.type === 'periodic') return 'Periodic table'
   if (el.type === 'harmonics') return 'Spherical harmonics'

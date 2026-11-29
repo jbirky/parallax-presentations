@@ -11,7 +11,7 @@
 import {
   Type, Spline, Image, Shapes, Star, CircleDot, Pencil, Table2, Sigma, Hexagon, Code2, Hash, Variable,
   Video, Music, Box, FileCode, Clock, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend,
-  Activity, DraftingCompass, FlaskConical, Grid3x3, Globe, Puzzle,
+  Activity, ChartGantt, DraftingCompass, FlaskConical, Grid3x3, Globe, Puzzle,
 } from 'lucide-react'
 
 export const ELEMENT_DOCS = {
@@ -42,6 +42,7 @@ export const ELEMENT_DOCS = {
   freebody: { name: 'Free-body diagram', icon: ArrowDownToDot, page: 'tutorials/free-body-diagrams' },
   venn: { name: 'Venn diagram', plural: 'Venn diagrams', icon: Blend, page: 'tutorials/venn-diagrams' },
   timing: { name: 'Timing diagram', icon: Activity, page: 'tutorials/timing-diagrams' },
+  gantt: { name: 'Gantt chart', icon: ChartGantt, page: 'tutorials/gantt-charts' },
   geometry: { name: 'Geometry construction', icon: DraftingCompass, page: 'tutorials/geometry-constructions' },
   molecule: { name: 'Molecule', icon: FlaskConical, page: 'tutorials/molecules' },
   periodic: { name: 'Periodic table', plural: 'periodic tables', icon: Grid3x3, page: 'tutorials/periodic-table' },
