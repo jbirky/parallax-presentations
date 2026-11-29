@@ -1,0 +1,537 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Copyright (c) 2026 Jessica Birky */
+
+/* The Equilibrium theme's stylesheet: supply and demand, for economics.
+   Content slides are a market diagram's page: ink (#13212e, text #26323d)
+   on warm paper (#fbf9f4) inside a price axis (P) up the left edge and a
+   quantity axis (Q) along the bottom. One color code runs through it:
+   demand is blue (#1d6fb8, also links), supply coral (#d9502f; #b23c1e
+   for text) and the equilibrium gold (#f2b33d). The title and section
+   slides are night navy (#0f1e2c). Headings in Libre Franklin, text in
+   Source Sans 3, labels and numbers in DM Mono (utils/themes.js: the
+   fonts and the text sizes, which the Themes panel's Text tab can
+   change).
+
+   It's scoped to .deck-theme-equilibrium, a class on the editor's canvas
+   and thumbnails, the presented deck's .reveal and the PDF's pages. In
+   the editor and the PDF the slide (.px-slide) carries the class too, so
+   rules about the slide itself name both. The editor loads it with the
+   app (main.jsx); presented decks and the PDF write it into their page
+   (utils/themeCss.js). Presented decks are drawn on reveal.js's white
+   theme.
+
+   The title slide is a market: demand and supply crossing, the consumer's
+   and producer's surplus shaded, the equilibrium price and quantity marked.
+   Section slides show a price missing by less each period until it settles.
+   Presented, both are drawn in left to right as their slide opens, once.
+   Everywhere else (the editor, thumbnails, the PDF, print, reduced motion,
+   reveal's overview) they're the finished drawing.
+
+   Under content titles the two curves cross over a dashed price line.
+   Bullets are equilibrium points, numbered lists count on price tags, a
+   Heading 4 is a price tag and a Heading 6 a label after both curves. A
+   quote is a note edged in both colors, its bold first words its label;
+   tables are a schedule. The Big Number is written on a price tag. The
+   Comparison layout's two sides take demand's and supply's colors. With
+   its sections in sequence the footer is a bar for each. The pictures are
+   SVG, written into this file as data URIs, and stay off slides with a
+   background of their own. */
+
+/* reveal.js: links demand blue, the arrows and the progress bar too */
+.deck-theme-equilibrium {
+  --r-background-color: #fbf9f4;
+  --r-main-color: #26323d;
+  --r-heading-color: #13212e;
+  --r-link-color: #1d6fb8;
+  --r-link-color-dark: #155389;
+  --r-link-color-hover: #b23c1e;
+  --r-selection-background-color: #fde3b0;
+  --r-selection-color: #13212e;
+  --eq-axes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 540' width='960' height='540'%3E%3Cg opacity='0.3'%3E%3Cpath d='M20 508V28M15 36L20 26L25 36M20 508H934M926 503L936 508L926 513' fill='none' stroke='%2313212e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 448H20M16 388H20M16 328H20M16 268H20M16 208H20M16 148H20M16 88H20M100 508V512M180 508V512M260 508V512M340 508V512M420 508V512M500 508V512M580 508V512M660 508V512M740 508V512M820 508V512' fill='none' stroke='%2313212e' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(30 22)'%3E%3Cpath d='M0 14V0H5.5a4 4 0 0 1 0 8H0' fill='none' stroke='%2313212e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(942 497)'%3E%3Cpath d='M6 0a6 7 0 1 0 .01 0M7 9.5L12.5 15' fill='none' stroke='%2313212e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --eq-market-base: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 540' width='960' height='540'%3E%3Cpath d='M0 0V540M40 0V540M80 0V540M120 0V540M160 0V540M200 0V540M240 0V540M280 0V540M320 0V540M360 0V540M400 0V540M440 0V540M480 0V540M520 0V540M560 0V540M600 0V540M640 0V540M680 0V540M720 0V540M760 0V540M800 0V540M840 0V540M880 0V540M920 0V540M960 0V540M0 0H960M0 40H960M0 80H960M0 120H960M0 160H960M0 200H960M0 240H960M0 280H960M0 320H960M0 360H960M0 400H960M0 440H960M0 480H960M0 520H960' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='1' fill='none'/%3E%3Cpath d='M604 420V92M599 100L604 90L609 100M604 420H928M920 415L930 420L920 425' fill='none' stroke='%23e9eef2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.75'/%3E%3Cg transform='translate(584 92)'%3E%3Cpath d='M0 14V0H5.5a4 4 0 0 1 0 8H0' fill='none' stroke='%23e9eef2' stroke-width='2.0' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(934 430)'%3E%3Cpath d='M6 0a6 7 0 1 0 .01 0M7 9.5L12.5 15' fill='none' stroke='%23e9eef2' stroke-width='2.0' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E");
+  --eq-market: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='564 90 396 360' width='396' height='360'%3E%3Cpath d='M604 112L774 265H604Z' fill='%236db3f2' fill-opacity='0.22'/%3E%3Cpath d='M604 265H774L604 406.7Z' fill='%23ff8a66' fill-opacity='0.22'/%3E%3Cpath d='M774 265H604M774 265V420' fill='none' stroke='%23e9eef2' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='3 6' stroke-opacity='0.7'/%3E%3Cpath d='M604 112L900 378.4' fill='none' stroke='%236db3f2' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M604 406.7L900 160' fill='none' stroke='%23ff8a66' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='774' cy='265' r='16' fill='none' stroke='%23ffc857' stroke-opacity='0.45' stroke-width='2'/%3E%3Ccircle cx='774' cy='265' r='8' fill='%23ffc857' stroke='%230f1e2c' stroke-width='3'/%3E%3Cg transform='translate(912 374)'%3E%3Cpath d='M0 0V14M0 0H3.5a7 7 0 0 1 0 14H0' fill='none' stroke='%236db3f2' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(912 144)'%3E%3Cpath d='M9 2.6C8 .9 6.5 0 4.8 0C2.4 0 .8 1.5.8 3.6C.8 8.6 9.4 5.6 9.4 10.4C9.4 12.6 7.5 14 4.9 14C2.9 14 1.2 13 0 11.4' fill='none' stroke='%23ff8a66' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(570 258)'%3E%3Cpath d='M0 14V0H5.5a4 4 0 0 1 0 8H0' fill='none' stroke='%23ffc857' stroke-width='2.0' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(584 255)'%3E%3Cpath d='M4 0V8M.5 2L7.5 6M7.5 2L.5 6' fill='none' stroke='%23ffc857' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(762 430)'%3E%3Cpath d='M6 0a6 7 0 1 0 .01 0M7 9.5L12.5 15' fill='none' stroke='%23ffc857' stroke-width='2.0' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(779 427)'%3E%3Cpath d='M4 0V8M.5 2L7.5 6M7.5 2L.5 6' fill='none' stroke='%23ffc857' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E");
+  --eq-night-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 540' width='960' height='540'%3E%3Cpath d='M0 0V540M40 0V540M80 0V540M120 0V540M160 0V540M200 0V540M240 0V540M280 0V540M320 0V540M360 0V540M400 0V540M440 0V540M480 0V540M520 0V540M560 0V540M600 0V540M640 0V540M680 0V540M720 0V540M760 0V540M800 0V540M840 0V540M880 0V540M920 0V540M960 0V540M0 0H960M0 40H960M0 80H960M0 120H960M0 160H960M0 200H960M0 240H960M0 280H960M0 320H960M0 360H960M0 400H960M0 440H960M0 480H960M0 520H960' stroke='%23ffffff' stroke-opacity='0.045' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+  --eq-ticker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 402 860 112' width='860' height='112'%3E%3Cpath d='M80 458H880' fill='none' stroke='%23ffc857' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='2 6'/%3E%3Cpath d='M110 414.0L184 490.6L258 433.9L332 475.8L406 444.8L480 467.8L554 450.8L628 463.3L702 454.0L776 460.9L850 455.8' fill='none' stroke='%23e9eef2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.6'/%3E%3Ccircle cx='110' cy='414.0' r='4.5' fill='%23ff8a66'/%3E%3Ccircle cx='184' cy='490.6' r='4.5' fill='%236db3f2'/%3E%3Ccircle cx='258' cy='433.9' r='4.5' fill='%23ff8a66'/%3E%3Ccircle cx='332' cy='475.8' r='4.5' fill='%236db3f2'/%3E%3Ccircle cx='406' cy='444.8' r='4.5' fill='%23ff8a66'/%3E%3Ccircle cx='480' cy='467.8' r='4.5' fill='%236db3f2'/%3E%3Ccircle cx='554' cy='450.8' r='4.5' fill='%23ff8a66'/%3E%3Ccircle cx='628' cy='463.3' r='4.5' fill='%236db3f2'/%3E%3Ccircle cx='702' cy='454.0' r='4.5' fill='%23ff8a66'/%3E%3Ccircle cx='776' cy='460.9' r='4.5' fill='%236db3f2'/%3E%3Ccircle cx='850' cy='455.8' r='13' fill='none' stroke='%23ffc857' stroke-opacity='0.45' stroke-width='2'/%3E%3Ccircle cx='850' cy='455.8' r='6.5' fill='%23ffc857'/%3E%3Cg transform='translate(52 451)'%3E%3Cpath d='M0 14V0H5.5a4 4 0 0 1 0 8H0' fill='none' stroke='%23ffc857' stroke-width='2.0' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(66 448)'%3E%3Cpath d='M4 0V8M.5 2L7.5 6M7.5 2L.5 6' fill='none' stroke='%23ffc857' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E");
+  --eq-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 16' width='132' height='16'%3E%3Cpath d='M2 2L38 14' fill='none' stroke='%231d6fb8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M2 14L38 2' fill='none' stroke='%23d9502f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M46 8H130' fill='none' stroke='%2313212e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='3 5' stroke-opacity='0.55'/%3E%3Ccircle cx='20' cy='8' r='3.8' fill='%23f2b33d' stroke='%2313212e' stroke-width='1.3'/%3E%3C/svg%3E");
+  --eq-cross-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 16' width='132' height='16'%3E%3Cpath d='M2 2L38 14' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M2 14L38 2' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M46 8H130' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='3 5'/%3E%3Ccircle cx='20' cy='8' r='4'/%3E%3C/svg%3E");
+}
+
+/* The inks; on a slide with a background of its own, its text color */
+.deck-theme-equilibrium.px-slide,
+.deck-theme-equilibrium .px-slide { --eq-ink: #13212e; --eq-on-ink: #fbf9f4; --eq-bg: #fbf9f4; --eq-text: #26323d; --eq-muted: #5f6b76; --eq-rule: #ddd8cc; --eq-card: #ffffff; --eq-wash: #f0ece1; --eq-blue: #1d6fb8; --eq-coral: #d9502f; --eq-coral-text: #b23c1e; --eq-gold: #f2b33d; --eq-tag: #fdebc4; }
+.deck-theme-equilibrium.px-slide[data-own-background],
+.deck-theme-equilibrium .px-slide[data-own-background] { --eq-ink: var(--px-text); --eq-on-ink: var(--px-bg, #ffffff); --eq-bg: var(--px-bg, #ffffff); --eq-text: var(--px-text); --eq-muted: var(--px-text); --eq-rule: var(--px-text); --eq-card: transparent; --eq-wash: transparent; --eq-blue: var(--px-link); --eq-coral: var(--px-text); --eq-coral-text: var(--px-text); --eq-tag: transparent; }
+/* The title and section slides are night */
+.deck-theme-equilibrium.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]),
+.deck-theme-equilibrium .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) { --eq-ink: #f7f5ef; --eq-on-ink: #0f1e2c; --eq-bg: #0f1e2c; --eq-text: #dbe4ec; --eq-muted: #9fb2c2; --eq-rule: #2b4054; --eq-card: #172a3c; --eq-wash: #172a3c; --eq-blue: #6db3f2; --eq-coral: #ff8a66; --eq-coral-text: #ff9f80; --eq-gold: #ffc857; --eq-tag: #3a3222; }
+
+/* Content slides: the price and quantity axes */
+.deck-theme-equilibrium.px-slide:not([data-layout=title], [data-layout=section-header], [data-own-background])::before,
+.deck-theme-equilibrium .px-slide:not([data-layout=title], [data-layout=section-header], [data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--eq-axes) 0 0 / 960px 540px no-repeat;
+}
+
+/* Headings: Libre Franklin, set tight; italic words in coral */
+.deck-theme-equilibrium .px-text :is(h1, h2, h3) { letter-spacing: -0.015em !important; line-height: 1.08; }
+.deck-theme-equilibrium .px-text :is(h1, h2, h3) em { color: var(--eq-coral-text); font-style: normal; }
+
+/* Under content titles, the curves cross over a price line */
+.deck-theme-equilibrium.px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after,
+.deck-theme-equilibrium .px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  content: "";
+  display: block;
+  width: 132px;
+  height: 16px;
+  margin-top: 0.22em;
+  background: var(--eq-cross) 0 0 / 132px 16px no-repeat;
+}
+.deck-theme-equilibrium .px-text :is(h1, h2)[style*=center]:last-child::after { margin-inline: auto; }
+.deck-theme-equilibrium .px-text :is(h1, h2)[style*=right]:last-child::after { margin-left: auto; }
+.deck-theme-equilibrium.px-slide[data-own-background]:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after,
+.deck-theme-equilibrium .px-slide[data-own-background]:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  background: currentColor;
+  -webkit-mask: var(--eq-cross-mask) 0 0 / 132px 16px no-repeat;
+  mask: var(--eq-cross-mask) 0 0 / 132px 16px no-repeat;
+}
+.deck-theme-equilibrium.reveal:not(.overview) .slides section.px-slide.present:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  animation: equilibrium-draw 0.9s cubic-bezier(0.3, 0.6, 0.3, 1) 0.1s both;
+}
+@keyframes equilibrium-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* The title slide: a market at the right, the words at the left, sized to
+   fit their boxes unshrunk (shrinking would move them off their line) */
+.deck-theme-equilibrium.px-slide[data-layout=title]:not([data-own-background])::before,
+.deck-theme-equilibrium .px-slide[data-layout=title]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--eq-market) 564px 90px / 396px 360px no-repeat, var(--eq-market-base) 0 0 / 960px 540px no-repeat, #0f1e2c;
+}
+/* Presented, the ground is the ::before and the curves the ::after, drawn
+   in once, left to right, as the slide opens */
+.deck-theme-equilibrium.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--eq-market-base) 0 0 / 960px 540px no-repeat, #0f1e2c; }
+.deck-theme-equilibrium.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 564px;
+  top: 90px;
+  width: 396px;
+  height: 360px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--eq-market) 0 0 / 396px 360px no-repeat;
+}
+.deck-theme-equilibrium.reveal:not(.overview) .slides section.px-slide.present[data-layout=title]:not([data-own-background])::after { animation: equilibrium-draw 1.8s cubic-bezier(0.45, 0.1, 0.3, 1) 0.25s both; }
+.deck-theme-equilibrium.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2),
+.deck-theme-equilibrium .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2) {
+  box-sizing: border-box;
+  max-width: 520px;
+  margin: 0 !important;
+  padding-left: 60px;
+  text-align: left !important;
+  font-size: 48px !important;
+  letter-spacing: -0.028em !important;
+  line-height: 1;
+}
+.deck-theme-equilibrium.px-slide[data-layout=title] [data-placeholder=title] :is(h1, h2)::after,
+.deck-theme-equilibrium .px-slide[data-layout=title] [data-placeholder=title] :is(h1, h2)::after {
+  content: "";
+  display: block;
+  width: 96px;
+  height: 5px;
+  margin: 0.3em 0 0;
+  background: linear-gradient(90deg, #6db3f2 0 33%, #ffc857 33% 67%, #ff8a66 67%);
+}
+.deck-theme-equilibrium.px-slide[data-layout=title][data-own-background] [data-placeholder=title] :is(h1, h2)[style*=center]::after,
+.deck-theme-equilibrium .px-slide[data-layout=title][data-own-background] [data-placeholder=title] :is(h1, h2)[style*=center]::after { margin-inline: auto; }
+/* The subtitle, level with it: the layout's subtitle box starts 60px in
+   from the title's */
+.deck-theme-equilibrium.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li, h1, h2, h3, h4, h5, h6),
+.deck-theme-equilibrium .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li, h1, h2, h3, h4, h5, h6) { max-width: 430px; margin-block: 0 !important; text-align: left !important; }
+/* The lines after the subtitle's first: who and when, in gold capitals */
+.deck-theme-equilibrium.px-slide[data-layout=title] [data-placeholder=subtitle] p + p,
+.deck-theme-equilibrium .px-slide[data-layout=title] [data-placeholder=subtitle] p + p {
+  margin-top: 0.4em !important;
+  color: var(--eq-gold) !important;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.56em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Section slides: a price finding its equilibrium along the foot */
+.deck-theme-equilibrium.px-slide[data-layout=section-header]:not([data-own-background])::before,
+.deck-theme-equilibrium .px-slide[data-layout=section-header]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--eq-ticker) 40px 402px / 860px 112px no-repeat, var(--eq-night-grid) 0 0 / 960px 540px no-repeat, #0f1e2c;
+}
+.deck-theme-equilibrium.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--eq-night-grid) 0 0 / 960px 540px no-repeat, #0f1e2c; }
+.deck-theme-equilibrium.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 40px;
+  top: 402px;
+  width: 860px;
+  height: 112px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--eq-ticker) 0 0 / 860px 112px no-repeat;
+}
+.deck-theme-equilibrium.reveal:not(.overview) .slides section.px-slide.present[data-layout=section-header]:not([data-own-background])::after { animation: equilibrium-draw 2.4s linear 0.25s both; }
+/* The layout's rule, in gold */
+.deck-theme-equilibrium.px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"],
+.deck-theme-equilibrium .px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"] { fill: #ffc857; }
+
+/* Still for those who'd rather, on paper, and in reveal's overview: the
+   finished drawing, in the ::before */
+.deck-theme-equilibrium.reveal.overview .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--eq-market) 564px 90px / 396px 360px no-repeat, var(--eq-market-base) 0 0 / 960px 540px no-repeat, #0f1e2c; }
+.deck-theme-equilibrium.reveal.overview .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--eq-ticker) 40px 402px / 860px 112px no-repeat, var(--eq-night-grid) 0 0 / 960px 540px no-repeat, #0f1e2c; }
+.deck-theme-equilibrium.reveal.overview .slides section.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background])::after { content: none; }
+/* (reveal.js hides slides' ::before in its overview, with !important) */
+.deck-theme-equilibrium.reveal.overview .slides section.px-slide:not([data-own-background])::before { display: block !important; }
+@media print, (prefers-reduced-motion: reduce) {
+  .deck-theme-equilibrium.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--eq-market) 564px 90px / 396px 360px no-repeat, var(--eq-market-base) 0 0 / 960px 540px no-repeat, #0f1e2c; }
+  .deck-theme-equilibrium.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--eq-ticker) 40px 402px / 860px 112px no-repeat, var(--eq-night-grid) 0 0 / 960px 540px no-repeat, #0f1e2c; }
+  .deck-theme-equilibrium.reveal .slides section.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background])::after { content: none; }
+  .deck-theme-equilibrium.reveal .slides section.px-slide [data-placeholder=title] :is(h1, h2)::after { animation: none !important; }
+}
+
+/* Text on the night slides (the editor's text boxes set their own color,
+   so the rule reaches their divs too) */
+.deck-theme-equilibrium.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-text,
+.deck-theme-equilibrium .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-text,
+.deck-theme-equilibrium.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-text :is(div, p, li, h1, h2, h3, h5),
+.deck-theme-equilibrium .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-text :is(div, p, li, h1, h2, h3, h5) { color: #dbe4ec !important; }
+.deck-theme-equilibrium.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) [data-placeholder=title] :is(h1, h2),
+.deck-theme-equilibrium .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) [data-placeholder=title] :is(h1, h2) { color: #f7f5ef !important; }
+.deck-theme-equilibrium.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) [data-placeholder=subtitle] :is(p, li),
+.deck-theme-equilibrium .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) [data-placeholder=subtitle] :is(p, li) { color: #b3c3d1 !important; }
+.deck-theme-equilibrium.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-text a,
+.deck-theme-equilibrium .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-text a { color: #6db3f2 !important; }
+.deck-theme-equilibrium.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] p + p,
+.deck-theme-equilibrium .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] p + p { color: #ffc857 !important; }
+
+/* Subtitles: muted */
+.deck-theme-equilibrium [data-placeholder=subtitle] :is(p, li) { color: var(--eq-muted) !important; }
+
+/* Body text: room between lines, bold words in ink */
+.deck-theme-equilibrium .px-text :is(p, li) { line-height: 1.36; }
+.deck-theme-equilibrium .px-text strong { color: var(--eq-ink); font-weight: 700; }
+
+/* A Heading 4: a price tag */
+.deck-theme-equilibrium .px-text h4 {
+  display: block;
+  width: fit-content;
+  margin: 0 0 0.6em !important;
+  padding: 0.34em 0.8em 0.28em 1.5em;
+  background: radial-gradient(circle at 0.72em 50%, var(--eq-bg) 0 0.2em, transparent 0.23em), var(--eq-gold);
+  clip-path: polygon(0 50%, 0.72em 0, 100% 0, 100% 100%, 0.72em 100%);
+  color: #13212e !important;
+  font-family: 'DM Mono', ui-monospace, monospace !important;
+  font-size: 0.52em;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em !important;
+  line-height: 1.35;
+  text-transform: uppercase !important;
+}
+.deck-theme-equilibrium.px-slide[data-own-background] .px-text h4,
+.deck-theme-equilibrium .px-slide[data-own-background] .px-text h4 { padding-left: 0; background: none; clip-path: none; color: var(--px-text) !important; }
+.deck-theme-equilibrium .px-text h4[style*=center] { margin-inline: auto !important; }
+.deck-theme-equilibrium .px-text h4[style*=right] { margin-left: auto !important; }
+
+/* A Heading 6: a label after a stroke of each curve */
+.deck-theme-equilibrium .px-text h6 {
+  margin: 0.1em 0 0.45em !important;
+  color: var(--eq-muted) !important;
+  font-family: 'DM Mono', ui-monospace, monospace !important;
+  font-size: 0.52em;
+  font-weight: 400 !important;
+  letter-spacing: 0.12em !important;
+  line-height: 1.4;
+  text-transform: uppercase !important;
+}
+.deck-theme-equilibrium .px-text h6::before {
+  content: "";
+  display: inline-block;
+  width: 1.6em;
+  height: 0.24em;
+  margin-right: 0.7em;
+  vertical-align: 0.22em;
+  background: linear-gradient(90deg, var(--eq-blue) 0 50%, var(--eq-coral) 50%);
+}
+
+/* Bullets: equilibrium points; then demand squares; then supply dashes */
+.deck-theme-equilibrium .px-text :is(ul, ol) { display: block; }
+.deck-theme-equilibrium .px-text ul { list-style: none; padding-left: 1.1em; }
+.deck-theme-equilibrium .px-text :is(ul, ol) > li { position: relative; }
+.deck-theme-equilibrium .px-text :is(ul, ol) > li + li { margin-top: 0.42em; }
+.deck-theme-equilibrium .px-text ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.02em;
+  top: 0.43em;
+  box-sizing: border-box;
+  width: 0.5em;
+  height: 0.5em;
+  border: 0.085em solid var(--eq-ink);
+  border-radius: 50%;
+  background: var(--eq-gold);
+}
+.deck-theme-equilibrium .px-text ul ul > li::before { top: 0.52em; width: 0.34em; height: 0.34em; border: 0; border-radius: 0; background: var(--eq-blue); }
+.deck-theme-equilibrium .px-text ul ul ul > li::before { top: 0.66em; width: 0.46em; height: 0.1em; background: var(--eq-coral); }
+.deck-theme-equilibrium.px-slide[data-own-background] .px-text ul > li::before,
+.deck-theme-equilibrium .px-slide[data-own-background] .px-text ul > li::before { border-color: currentColor; background: currentColor; }
+
+/* Numbered lists: price tags */
+.deck-theme-equilibrium .px-text ol { list-style: none; padding-left: 2.1em; }
+.deck-theme-equilibrium .px-text ol > li { list-style: none; }
+.deck-theme-equilibrium .px-text ol > li::before {
+  content: counter(list-item);
+  position: absolute;
+  left: -3.5em;
+  top: 0.2em;
+  box-sizing: border-box;
+  width: 2.8em;
+  height: 1.75em;
+  padding-left: 0.5em;
+  background: var(--eq-ink);
+  clip-path: polygon(0 50%, 0.6em 0, 100% 0, 100% 100%, 0.6em 100%);
+  color: var(--eq-on-ink);
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.6em;
+  font-weight: 500;
+  line-height: 1.75em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.deck-theme-equilibrium.px-slide[data-own-background] .px-text ol > li::before,
+.deck-theme-equilibrium .px-slide[data-own-background] .px-text ol > li::before { background: none; clip-path: none; color: var(--px-text); }
+
+/* Links and citation numbers: demand blue */
+.deck-theme-equilibrium .px-text a { color: var(--eq-blue) !important; text-decoration-thickness: 0.05em; text-underline-offset: 0.16em; }
+.deck-theme-equilibrium .px-text sup[data-cite] { color: var(--eq-blue) !important; }
+
+/* The Comparison layout: the left side demand's color, the right supply's
+   (its boxes and headings come in the app's own indigo and pink) */
+.deck-theme-equilibrium.px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(99,102,241,0.1)"],
+.deck-theme-equilibrium .px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(99,102,241,0.1)"] { fill: rgba(29, 111, 184, 0.07); }
+.deck-theme-equilibrium.px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#6366f1"],
+.deck-theme-equilibrium .px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#6366f1"] { stroke: #1d6fb8; }
+.deck-theme-equilibrium.px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(236,72,153,0.1)"],
+.deck-theme-equilibrium .px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(236,72,153,0.1)"] { fill: rgba(217, 80, 47, 0.07); }
+.deck-theme-equilibrium.px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#ec4899"],
+.deck-theme-equilibrium .px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#ec4899"] { stroke: #d9502f; }
+.deck-theme-equilibrium.px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#6366f1"], [style*="99, 102, 241"]),
+.deck-theme-equilibrium .px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#6366f1"], [style*="99, 102, 241"]) { color: #1d6fb8 !important; }
+.deck-theme-equilibrium.px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]),
+.deck-theme-equilibrium .px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]) { color: #b23c1e !important; }
+
+/* Inline code: a figure on a paper label */
+.deck-theme-equilibrium .px-text :not(pre) > code {
+  padding: 0.05em 0.34em 0.08em;
+  border-radius: 3px;
+  background: var(--eq-wash) !important;
+  color: var(--eq-ink);
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.82em;
+}
+.deck-theme-equilibrium.px-slide[data-own-background] .px-text :not(pre) > code,
+.deck-theme-equilibrium .px-slide[data-own-background] .px-text :not(pre) > code { background: transparent !important; color: var(--px-text); outline: 0.06em solid var(--px-text); }
+
+/* Quotes: a note edged in demand's blue and supply's coral; bold first
+   words are its label */
+.deck-theme-equilibrium .px-text blockquote {
+  margin: 0.5em 0 0.6em !important;
+  padding: 0.75em 0.95em 0.7em 1.15em !important;
+  border: 1px solid var(--eq-rule) !important;
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, var(--eq-blue) 0 50%, var(--eq-coral) 50%) 0 0 / 0.24em 100% no-repeat, var(--eq-card) !important;
+  box-shadow: 0 0.08em 0.3em rgba(19, 33, 46, 0.07) !important;
+  opacity: 1 !important;
+  color: var(--eq-ink);
+  font-style: normal;
+}
+.deck-theme-equilibrium .px-text blockquote :is(p, li) { color: var(--eq-ink) !important; line-height: 1.38; }
+.deck-theme-equilibrium .px-text blockquote > p:first-child > strong:first-child {
+  display: block;
+  margin-bottom: 0.32em;
+  color: var(--eq-coral-text);
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.58em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.deck-theme-equilibrium .px-text blockquote > :last-child { margin-bottom: 0 !important; }
+.deck-theme-equilibrium.px-slide[data-own-background] .px-text blockquote,
+.deck-theme-equilibrium .px-slide[data-own-background] .px-text blockquote { background: transparent !important; border-left: 0.24em solid var(--px-text) !important; }
+
+/* Code: a night console under a gold rule, in the theme's inks whichever
+   code theme the deck uses */
+.deck-theme-equilibrium :is(pre, pre.hljs) {
+  background: #0f1e2c !important;
+  color: #dbe4ec;
+  border: 0;
+  border-top: 3px solid #f2b33d;
+  border-radius: 0 0 4px 4px !important;
+  box-shadow: none !important;
+}
+.deck-theme-equilibrium :is(pre.hljs, pre code, pre) { font-family: 'DM Mono', monospace !important; font-variant-ligatures: none; }
+.deck-theme-equilibrium pre > code.hljs { background: transparent !important; padding: 0 !important; color: inherit; }
+.deck-theme-equilibrium .px-text pre { padding: 0.6em 0.8em !important; font-size: 0.58em; line-height: 1.55; }
+.deck-theme-equilibrium pre [class*=hljs-] { color: #dbe4ec; font-style: normal; font-weight: 400; }
+.deck-theme-equilibrium pre :is(.hljs-comment, .hljs-quote) { color: #8398aa; font-style: italic; }
+.deck-theme-equilibrium pre :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-built_in, .hljs-type) { color: #ff8a66; }
+.deck-theme-equilibrium pre :is(.hljs-string, .hljs-regexp, .hljs-addition) { color: #8fd6ae; }
+.deck-theme-equilibrium pre :is(.hljs-number, .hljs-symbol, .hljs-bullet) { color: #ffc857; }
+.deck-theme-equilibrium pre :is(.hljs-title, .hljs-section, .hljs-title.class_, .hljs-title.function_) { color: #ffffff; font-weight: 500; }
+.deck-theme-equilibrium pre :is(.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-property) { color: #6db3f2; }
+.deck-theme-equilibrium pre :is(.hljs-meta, .hljs-deletion) { color: #8398aa; }
+
+/* Tables: a schedule. An ink header row in mono capitals over a gold rule,
+   rows ruled, figures lined up. */
+.deck-theme-equilibrium table { border: 0 !important; border-collapse: collapse; background: transparent; }
+.deck-theme-equilibrium table :is(td, th) {
+  border: 0 !important;
+  border-bottom: 1px solid var(--eq-rule) !important;
+  background: transparent !important;
+  color: var(--eq-text) !important;
+  font-family: 'Source Sans 3', sans-serif;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.deck-theme-equilibrium table tr:first-child :is(td, th) {
+  border-bottom: 3px solid var(--eq-gold) !important;
+  background: var(--eq-ink) !important;
+  color: var(--eq-on-ink) !important;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.7em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.deck-theme-equilibrium table tr:not(:first-child) :is(td, th):first-child { color: var(--eq-ink) !important; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; }
+.deck-theme-equilibrium table tr:nth-child(odd):not(:first-child) :is(td, th) { background: rgba(19, 33, 46, 0.035) !important; }
+.deck-theme-equilibrium.px-slide[data-own-background] table :is(td, th),
+.deck-theme-equilibrium .px-slide[data-own-background] table :is(td, th) { background: transparent !important; color: var(--px-text) !important; border-color: var(--px-text) !important; }
+.deck-theme-equilibrium.px-slide[data-own-background] table tr:first-child :is(td, th),
+.deck-theme-equilibrium .px-slide[data-own-background] table tr:first-child :is(td, th) { color: var(--px-text) !important; }
+
+/* The Big Number: written on a price tag, its unit (inline code or italic
+   words in it) in mono. Presented, the tag swings in on its hole. */
+.deck-theme-equilibrium.px-slide[data-layout=big-number]:not([data-own-background]) [data-placeholder=title] h1,
+.deck-theme-equilibrium .px-slide[data-layout=big-number]:not([data-own-background]) [data-placeholder=title] h1 {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  margin-inline: auto !important;
+  padding: 0.1em 0.34em 0.1em 0.62em;
+  color: #13212e !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.04;
+  font-variant-numeric: tabular-nums;
+  transform-origin: 0.28em 50%;
+}
+.deck-theme-equilibrium.px-slide[data-layout=big-number]:not([data-own-background]) [data-placeholder=title] h1::before,
+.deck-theme-equilibrium .px-slide[data-layout=big-number]:not([data-own-background]) [data-placeholder=title] h1::before {
+  content: "";
+  position: absolute;
+  inset: 0.02em 0;
+  z-index: -1;
+  background: radial-gradient(circle at 0.28em 50%, #fbf9f4 0 0.062em, #13212e 0.066em 0.082em, transparent 0.086em), #fdebc4;
+  clip-path: polygon(0 50%, 0.38em 0, 100% 0, 100% 100%, 0.38em 100%);
+}
+.deck-theme-equilibrium.px-slide[data-layout=big-number]:not([data-own-background]) [data-placeholder=title] h1::after,
+.deck-theme-equilibrium .px-slide[data-layout=big-number]:not([data-own-background]) [data-placeholder=title] h1::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0.38em;
+  bottom: 0.02em;
+  height: 0.055em;
+  background: linear-gradient(90deg, #1d6fb8 0 50%, #d9502f 50%);
+}
+.deck-theme-equilibrium.px-slide[data-layout=big-number] [data-placeholder=title] h1[style*=left],
+.deck-theme-equilibrium .px-slide[data-layout=big-number] [data-placeholder=title] h1[style*=left] { margin-left: 0 !important; }
+.deck-theme-equilibrium.px-slide[data-layout=big-number] [data-placeholder=title] h1[style*=right],
+.deck-theme-equilibrium .px-slide[data-layout=big-number] [data-placeholder=title] h1[style*=right] { margin-right: 0 !important; }
+.deck-theme-equilibrium.px-slide[data-layout=big-number] [data-placeholder=title] h1 :is(code, em),
+.deck-theme-equilibrium .px-slide[data-layout=big-number] [data-placeholder=title] h1 :is(code, em) {
+  margin-left: 0.08em;
+  padding: 0 !important;
+  background: none !important;
+  color: var(--eq-coral-text);
+  font-family: 'DM Mono', ui-monospace, monospace !important;
+  font-size: 0.3em;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.deck-theme-equilibrium.px-slide[data-layout=big-number][data-own-background] [data-placeholder=title] h1 :is(code, em),
+.deck-theme-equilibrium .px-slide[data-layout=big-number][data-own-background] [data-placeholder=title] h1 :is(code, em) { color: inherit; outline: none; }
+.deck-theme-equilibrium.reveal:not(.overview) .slides section.px-slide.present[data-layout=big-number]:not([data-own-background]) [data-placeholder=title] h1 { animation: equilibrium-swing 1.4s cubic-bezier(0.3, 0.7, 0.4, 1) 0.1s both; }
+@keyframes equilibrium-swing {
+  0% { transform: rotate(-9deg); opacity: 0; }
+  30% { transform: rotate(4deg); opacity: 1; }
+  60% { transform: rotate(-1.8deg); }
+  82% { transform: rotate(0.7deg); }
+  100% { transform: none; }
+}
+@media print, (prefers-reduced-motion: reduce) {
+  .deck-theme-equilibrium.reveal .slides section.px-slide [data-placeholder=title] h1 { animation: none !important; }
+}
+
+/* The footer: mono. With its sections in sequence, a bar for each: those
+   passed in ink, the current one tall and gold, those to come outlined.
+   (The class and the slide both named, to outweigh the presented deck's
+   footer rules.) */
+.deck-theme-equilibrium.px-slide .px-footer,
+.deck-theme-equilibrium .px-slide .px-footer { padding-inline: 22px !important; color: var(--eq-muted) !important; }
+.deck-theme-equilibrium.px-slide .px-footer :is(.px-footer-label, .px-footer-page, .px-footer-section, .px-footer-time),
+.deck-theme-equilibrium .px-slide .px-footer :is(.px-footer-label, .px-footer-page, .px-footer-section, .px-footer-time) {
+  color: var(--eq-muted) !important;
+  font-family: 'DM Mono', ui-monospace, monospace !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.deck-theme-equilibrium.px-slide .px-footer .px-footer-page,
+.deck-theme-equilibrium .px-slide .px-footer .px-footer-page { color: var(--eq-ink) !important; font-weight: 500 !important; font-variant-numeric: tabular-nums; }
+.deck-theme-equilibrium.px-slide .px-footer .px-footer-page:not(:empty)::before,
+.deck-theme-equilibrium .px-slide .px-footer .px-footer-page:not(:empty)::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border: 1.5px solid var(--eq-ink); border-radius: 50%; background: var(--eq-gold); }
+.deck-theme-equilibrium.px-slide .px-footer .px-footer-sections,
+.deck-theme-equilibrium .px-slide .px-footer .px-footer-sections { justify-content: flex-start !important; gap: 3px !important; }
+.deck-theme-equilibrium.px-slide .px-footer .px-footer-section,
+.deck-theme-equilibrium .px-slide .px-footer .px-footer-section {
+  padding: 0 10px 7px !important;
+  background: linear-gradient(var(--eq-rule), var(--eq-rule)) 0 100% / 100% 2px no-repeat;
+  opacity: 1;
+}
+.deck-theme-equilibrium.px-slide .px-footer .px-footer-section[data-state=past],
+.deck-theme-equilibrium .px-slide .px-footer .px-footer-section[data-state=past] { color: var(--eq-ink) !important; background: linear-gradient(var(--eq-ink), var(--eq-ink)) 0 100% / 100% 3px no-repeat; }
+.deck-theme-equilibrium.px-slide .px-footer .px-footer-section[data-state=current],
+.deck-theme-equilibrium .px-slide .px-footer .px-footer-section[data-state=current] { color: var(--eq-ink) !important; font-weight: 500 !important; background: linear-gradient(var(--eq-gold), var(--eq-gold)) 0 100% / 100% 6px no-repeat; }
+
+/* The theme's picture in the Themes panel (components/ThemeGallery.jsx):
+   the curves crossing under the title */
+.deck-theme-equilibrium .theme-swatch-title::after {
+  content: "";
+  display: block;
+  width: 66px;
+  height: 8px;
+  margin: 5px auto 0;
+  background: var(--eq-cross) 0 0 / 66px 8px no-repeat;
+}
