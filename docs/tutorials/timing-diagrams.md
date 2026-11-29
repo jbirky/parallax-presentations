@@ -1,4 +1,4 @@
-# Timing Diagrams
+# Timing diagrams
 
 Draw clock, signal and bus waveforms from a few lines of WaveJSON, the format of [WaveDrom](https://wavedrom.com), which is what hardware datasheets and course notes use. While you present, the waveforms can appear cycle by cycle, with a cursor at the edge and a caption for each step. WaveDrom also draws a register's bit fields.
 

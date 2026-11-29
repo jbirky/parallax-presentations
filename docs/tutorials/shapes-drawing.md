@@ -1,6 +1,6 @@
-# Shapes & Drawing
+# Shapes and drawing
 
-This tutorial covers shape elements, icons, numbered callouts, freehand drawing, non-objective compositions, and modular grids.
+This page covers shape elements, icons, numbered callouts, freehand drawing, non-objective compositions and modular grids, and moving, arranging and grouping anything on a slide.
 
 ## Inserting shapes
 
@@ -38,7 +38,7 @@ A callout is a numbered circle, for pointing at parts of a figure ("1", "2", "3"
 1. Open **Insert** in the toolbar and, under **Shapes and layout**, click **Callout**.
 2. Each new callout takes the next number on the slide. Drag it onto the part of the figure it marks.
 
-Select a callout to change its **Number**, **Font Size**, **Text Color** and circle **Color** in the right panel. To show callouts one at a time, give them fragments (see [Animations & Fragments](./animations.md)).
+Select a callout to change its **Number**, **Font Size**, **Text Color** and circle **Color** in the right panel. To show callouts one at a time, give them fragments (see [Animations and fragments](./animations.md)).
 
 ## Freehand drawing
 
@@ -65,3 +65,20 @@ Creates a grid of identical shapes as a structural framework.
 2. Pick a grid: 2 × 2 squares, 3 × 2 or 4 × 3 rectangles, 3 × 3 circles, 4 × 2 cards, or a 6 × 1 strip.
 3. The grid's shapes go on the slide in rows and columns.
 4. Assign content to individual cells as needed.
+
+## Moving, resizing and rotating
+
+These work for every element, not just shapes:
+
+- **Drag** an element to move it; the arrow keys nudge it 1 px, or 10 px with `Shift`.
+- **Drag a handle** to resize it. Hold `Shift` on a corner handle to keep its proportions.
+- **Drag the rotation handle** to rotate it. Hold `Shift` to snap to 15° steps.
+- For exact values, the inspector's **Format** tab has the position, size and rotation under **Arrange**.
+
+## Layers
+
+When elements overlap, right-click one, or choose **Format › Arrange**, for **Bring to front**, **Bring forward**, **Send backward** and **Send to back**.
+
+## Grouping
+
+Select several elements (`Shift`-click them) and press `Ctrl+G` to group them, so they move and resize together. `Ctrl+Shift+G` ungroups them. Both are on the right-click menu and the toolbar too.

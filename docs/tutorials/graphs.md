@@ -182,7 +182,7 @@ While presenting, drag to turn it, scroll or pinch to zoom, and double-click to 
 
 ## Plotting data
 
-A graph can plot a dataset's rows beside its curves. Link the dataset to the deck first (**Tools › Datasets…**; see [Live Datasets](./live-datasets.md)), then click **+ Data** under the expression list. The new line plots the dataset's first two number columns; choose the dataset, and the columns for **x** and **y**, in its row. In a new graph it takes the example's place, and the view fits the rows once they arrive.
+A graph can plot a dataset's rows beside its curves. Link the dataset to the deck first (**Tools › Datasets…**; see [Live datasets](./live-datasets.md)), then click **+ Data** under the expression list. The new line plots the dataset's first two number columns; choose the dataset, and the columns for **x** and **y**, in its row. In a new graph it takes the example's place, and the view fits the rows once they arrive.
 
 | Choice | What it does |
 | --- | --- |
@@ -195,9 +195,9 @@ A graph can plot a dataset's rows beside its curves. Link the dataset to the dec
 
 Under each data line, the graph says how many rows it has, or why it has none. It plots up to 200,000 rows of a dataset. The rows are the deck's: a version the deck pins, with the dataset's steps applied. A dataset's **Steps** are the place to filter rows or bin them for a histogram.
 
-For an exoplanet plot, use the dataset from [Live Datasets](./live-datasets.md): `pl_orbper` across, `pl_bmasse` up, both scales **Log**, colored by `discoverymethod` and labeled by `pl_name`. Then add a curve such as `y = 0.5 x^(2/3)` over the points.
+For an exoplanet plot, use the dataset from [Live datasets](./live-datasets.md): `pl_orbper` across, `pl_bmasse` up, both scales **Log**, colored by `discoverymethod` and labeled by `pl_name`. Then add a curve such as `y = 0.5 x^(2/3)` over the points.
 
-Graphs show their data everywhere the deck goes: the editor, Present, share links, live sessions, exported HTML files and PDFs, and decks published to GitHub or Zenodo. The deck carries the columns its graphs plot, so it works offline and never waits on a source (see [Live Datasets](./live-datasets.md#data-in-presented-decks)).
+Graphs show their data everywhere the deck goes: the editor, Present, share links, live sessions, exported HTML files and PDFs, and decks published to GitHub or Zenodo. The deck carries the columns its graphs plot, so it works offline and never waits on a source (see [Live datasets](./live-datasets.md#data-in-presented-decks)).
 
 ## Importing a matplotlib figure
 

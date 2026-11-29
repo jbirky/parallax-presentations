@@ -1,4 +1,4 @@
-# AI Collaborators
+# AI collaborators
 
 Give an AI chat app, such as Claude or ChatGPT, a link to one of your presentations, and the AI works on it with you while you talk to it: "what's missing from this talk?", "turn my outline into slides", "tighten slide 4". It shows up in the presentation like another editor, and its changes appear as it makes them. AI collaborator links are part of the cloud version of Parallax.
 

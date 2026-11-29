@@ -1,4 +1,4 @@
-# Plugins
+# Using plugins
 
 Plugins add elements that other people made: plots, simulations, diagrams. Each one comes from a public GitHub repo, and an admin reviews every version before it's listed. Browse them in the [plugin gallery](https://parallax-presentations.com/plugins), where each runs live on its own page, or from the editor.
 
@@ -14,7 +14,7 @@ Insert it from **Insert › Plugins**, then move and resize it like any other el
 
 With the element selected, the properties panel shows which plugin it is, its version, and a link to its page in the gallery.
 
-A plugin's element looks and works the same when you present, share a link or export. It can read the deck's datasets; see [Live Datasets](./live-datasets.md#datasets-in-html-p5-and-plugin-elements).
+A plugin's element looks and works the same when you present, share a link or export. It can read the deck's datasets; see [Live datasets](./live-datasets.md#datasets-in-html-p5-and-plugin-elements).
 
 ## Versions and updates
 
@@ -36,4 +36,4 @@ It can reach only the websites its page in the gallery lists under **Reaches**. 
 
 ## Publishing your own
 
-See [Writing Plugins](./writing-plugins.md).
+See [Writing plugins](./writing-plugins.md).

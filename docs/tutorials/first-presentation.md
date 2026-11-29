@@ -1,4 +1,4 @@
-# Your First Presentation
+# Your first presentation
 
 This tutorial walks you through creating a complete presentation from scratch — from blank deck to exported HTML file.
 
@@ -82,16 +82,16 @@ To change the font size:
 
 ## 9. Exporting as HTML
 
-1. Click **File → Export → HTML**.
+1. Click **File › Export › HTML**.
 2. Save the `.html` file to your computer.
 3. Open the file in any browser — your presentation is self-contained and shareable.
 
 ::: tip
-If you plan to present without an internet connection (e.g., at a conference), choose **File → Export → Offline HTML** instead to inline all assets.
+If you plan to present without an internet connection (e.g., at a conference), choose **File › Export › Offline HTML** instead to inline all assets.
 :::
 
 Congratulations — you've built and exported your first presentation!
 
 **Next steps:**
-- [Academic Slides tutorial](/tutorials/academic-slides) — footers, LaTeX, two-column layouts
-- [Using LaTeX & Math](/tutorials/using-latex) — deep dive on equations and TikZ diagrams
+- [Themes and colors](./themes.md) — a look for the whole deck, and a footer with sections and page numbers
+- [LaTeX and math](./using-latex.md) — equations and TikZ diagrams

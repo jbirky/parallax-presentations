@@ -1,4 +1,4 @@
-# Live Datasets
+# Live datasets
 
 A live dataset comes from a web address or a TAP query instead of a file you upload. Parallax fetches it when you make it and again on the schedule you choose, so a deck that uses it keeps up with the data. Each time the data changes, Parallax keeps the new version; the last five, and any a deck holds on to, stay.
 

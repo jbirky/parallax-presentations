@@ -221,65 +221,12 @@ if (isR2Enabled()) {
 
 const DOCS_DIR = path.join(__dirname, '..', 'docs')
 
+// The docs' page list, in groups, and where retired pages went: docs/nav.json,
+// which the docs site's sidebar (docs/.vitepress/config.js) reads too
 app.get('/api/docs/sidebar', (req, res) => {
-  if (!fs.existsSync(DOCS_DIR)) return res.json({ guide: [], features: [], tutorials: [] })
-  const sidebar = {
-    guide: [
-      { text: 'Introduction', link: 'guide/getting-started' },
-      { text: 'Installation', link: 'guide/installation' },
-      { text: 'Keyboard Shortcuts', link: 'guide/keyboard-shortcuts' },
-      { text: 'Plans & Billing', link: 'guide/billing' },
-      { text: 'Your First Presentation', link: 'tutorials/first-presentation' },
-    ],
-    features: [
-      { text: 'Animations & Fragments', link: 'tutorials/animations' },
-      { text: 'Charts', link: 'features/charts' },
-      { text: 'Charts & Tables', link: 'tutorials/charts-tables' },
-      { text: 'Circuit Diagrams', link: 'tutorials/circuit-diagrams' },
-      { text: 'Citations & Bibliography', link: 'tutorials/citations' },
-      { text: 'Code, LaTeX & Markdown', link: 'tutorials/code-math' },
-      { text: 'Diagram Editor', link: 'tutorials/diagrams' },
-      { text: 'Drawing on Slides', link: 'tutorials/drawing-on-slides' },
-      { text: 'Editing with Others', link: 'tutorials/editing-with-others' },
-      { text: 'AI Collaborators', link: 'tutorials/ai-collaborators' },
-      { text: 'AI Access', link: 'tutorials/ai-access' },
-      { text: 'AI Agents: Claude & MCP', link: 'tutorials/ai-agents' },
-      { text: 'Equation Palette', link: 'tutorials/equation-palette' },
-      { text: 'Export & Sharing', link: 'features/export' },
-      { text: 'Feynman Diagrams', link: 'tutorials/feynman-diagrams' },
-      { text: 'Free-Body Diagrams', link: 'tutorials/free-body-diagrams' },
-      { text: 'Geometry Constructions', link: 'tutorials/geometry-constructions' },
-      { text: 'Graphs', link: 'tutorials/graphs' },
-      { text: 'HTML Embeds & p5.js', link: 'tutorials/html-embeds' },
-      { text: 'Images', link: 'tutorials/images' },
-      { text: 'Interactive Equations', link: 'tutorials/interactive-equations' },
-      { text: 'Kinetic Text', link: 'tutorials/kinetic-text' },
-      { text: 'LaTeX & Math', link: 'features/latex' },
-      { text: 'Logic Diagrams', link: 'tutorials/logic-diagrams' },
-      { text: 'Links, Click & Hover Actions', link: 'tutorials/interactive-slides' },
-      { text: 'Molecules', link: 'tutorials/molecules' },
-      { text: 'Overview', link: 'features/overview' },
-      { text: 'Periodic Table', link: 'tutorials/periodic-table' },
-      { text: 'Plugins', link: 'tutorials/plugins' },
-      { text: 'Presenting & Export', link: 'tutorials/presenting' },
-      { text: 'Scrolling Slides', link: 'tutorials/scrolling-slides' },
-      { text: 'Shapes & Drawing', link: 'tutorials/shapes-drawing' },
-      { text: 'Spherical Harmonics', link: 'tutorials/spherical-harmonics' },
-      { text: 'Shapes & Elements', link: 'features/shapes' },
-      { text: 'Text & Formatting', link: 'features/text-formatting' },
-      { text: 'Text & Typography', link: 'tutorials/text-typography' },
-      { text: 'Timing Diagrams', link: 'tutorials/timing-diagrams' },
-      { text: 'Transitions', link: 'tutorials/transitions' },
-      { text: 'Using LaTeX & Math', link: 'tutorials/using-latex' },
-      { text: 'Venn Diagrams', link: 'tutorials/venn-diagrams' },
-      { text: 'Version Diff', link: 'features/version-diff' },
-      { text: 'Video & Audio', link: 'tutorials/media' },
-      { text: 'Writing Plugins', link: 'tutorials/writing-plugins' },
-      // Hidden while publishing to Zenodo is turned off (ZENODO_ENABLED)
-      // { text: 'Zenodo Integration', link: 'features/zenodo' },
-    ],
-  }
-  res.json(sidebar)
+  const navFile = path.join(DOCS_DIR, 'nav.json')
+  if (!fs.existsSync(navFile)) return res.json({ groups: [], redirects: {} })
+  res.json(JSON.parse(fs.readFileSync(navFile, 'utf8')))
 })
 
 app.get('/api/docs/:section/:page', (req, res) => {

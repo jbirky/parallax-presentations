@@ -1,4 +1,4 @@
-# Logic Diagrams
+# Logic diagrams
 
 Draw logic circuits from gates, inputs, outputs, clocks and flip-flops, and the slide shows every signal as it is: flip an input or tick the clock at a step, watch the change run through the gates, and keep the truth table beside the diagram with the current row lit. The same diagram copies into a paper as CircuiTikZ, and its truth table as a LaTeX tabular.
 

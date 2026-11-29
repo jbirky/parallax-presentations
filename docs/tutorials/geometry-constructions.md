@@ -1,4 +1,4 @@
-# Geometry Constructions
+# Geometry constructions
 
 Build a ruler-and-compass construction from points, lines and circles, each made from the ones before. Drag a point and everything made from it follows, so a theorem holds as the figure moves. While you present, the construction can draw itself in a line at a time, each line with a caption, and anyone watching a shared deck can drag the points too. Each construction copies out as tkz-euclide for LaTeX.
 

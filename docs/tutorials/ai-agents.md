@@ -1,4 +1,4 @@
-# AI Agents: Claude and MCP
+# AI agents: Claude and MCP
 
 An AI agent can build a talk in Parallax while you watch: it plans the talk with you, adds the slides with diagrams, math and speaker notes, and looks at every slide it changed. The agent runs in your own AI app, on your own subscription; Parallax gives it the tools to read and change presentations, through an MCP server. AI agents are part of the cloud version of Parallax.
 
@@ -144,7 +144,7 @@ claude mcp add --transport http parallax https://parallax-presentations.com/mcp 
   --header "Authorization: Bearer plx_pat_…"
 ```
 
-[AI Access](./ai-access.md) has more on tokens, such as what they can reach and how to revoke one.
+[AI access](./ai-access.md) has more on tokens, such as what they can reach and how to revoke one.
 
 The server describes its tools to the agent. Among them:
 
@@ -161,7 +161,7 @@ The server describes its tools to the agent. Among them:
 
 ## In Claude or ChatGPT: one presentation
 
-To work on one presentation in a chat app, open it, click **Share**, choose **AI collaborator link…**, and add the link to the app as a connector. [AI Collaborators](./ai-collaborators.md) has the steps for each app. A link reaches only that presentation, and needs no sign-in.
+To work on one presentation in a chat app, open it, click **Share**, choose **AI collaborator link…**, and add the link to the app as a connector. [AI collaborators](./ai-collaborators.md) has the steps for each app. A link reaches only that presentation, and needs no sign-in.
 
 ## Staying in control
 

@@ -1,4 +1,4 @@
-# Periodic Table
+# Periodic table
 
 Put an interactive periodic table on a slide. While you present, point at an element to see its details and electron structure in the space above the transition metals, and click it to keep it there while you talk about it. The data for all 118 elements is PubChem's.
 

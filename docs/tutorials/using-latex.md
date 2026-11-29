@@ -1,8 +1,8 @@
-# Using LaTeX & Math
+# LaTeX and math
 
-This tutorial is a deep dive into writing mathematical notation and diagrams in Parallax — from simple inline expressions to complex TikZ figures.
+This page is a deep dive into writing mathematical notation and diagrams in Parallax — from simple inline expressions to complex TikZ figures.
 
-## 1. Inserting a LaTeX block
+## Inserting a LaTeX block
 
 A **LaTeX block** is a dedicated slide element for display math and diagrams.
 
@@ -13,7 +13,13 @@ A **LaTeX block** is a dedicated slide element for display math and diagrams.
 
 You can move and resize the LaTeX block like any other element after closing the panel.
 
-## 2. Writing display math
+### Example output
+
+<div style="border: 1px solid #333; border-radius: 8px; overflow: hidden; margin: 16px 0;">
+  <iframe src="/parallax-presentations/demos/latex-equation.html" style="width:100%;height:100px;border:none"></iframe>
+</div>
+
+## Writing display math
 
 Use standard LaTeX delimiters for display math. All of the following work:
 
@@ -63,7 +69,7 @@ Use standard LaTeX delimiters for display math. All of the following work:
 \]
 ```
 
-## 3. Using TikZ for diagrams
+## Using TikZ for diagrams
 
 TikZJax runs in the browser using WebAssembly. Use a `tikzpicture` environment:
 
@@ -105,7 +111,7 @@ TikZJax runs in the browser using WebAssembly. Use a `tikzpicture` environment:
 \end{tikzpicture}
 ```
 
-## 4. Inline math in text elements
+## Inline math in text elements
 
 Inside any **text box**, surround expressions with `$...$`:
 
@@ -114,7 +120,7 @@ Inside any **text box**, surround expressions with `$...$`:
 
 Inline math renders via KaTeX when you exit the text editor (press `Escape`).
 
-## 5. Common KaTeX packages and commands
+## Common KaTeX packages and commands
 
 KaTeX ships with built-in support for the most common LaTeX packages. A selection:
 
@@ -146,7 +152,7 @@ See the [KaTeX support table](https://katex.org/docs/support_table.html) for a f
 
 They work wherever math does: inline math in text boxes, LaTeX blocks, equations and diagram labels, in the editor and when presenting. The TikZ diagram editor is the exception, since its labels are written for LaTeX, which needs `\usepackage{mhchem}`. For 3D structures, see [Molecules](/tutorials/molecules).
 
-## 6. Troubleshooting rendering issues
+## Troubleshooting rendering issues
 
 **"Unknown command" error in preview**
 The command is not supported by KaTeX. Check the KaTeX support table and find an equivalent. For example, use `\mathbf` instead of `\bm`.

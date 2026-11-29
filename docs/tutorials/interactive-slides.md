@@ -1,4 +1,4 @@
-# Links, Click & Hover Actions
+# Links, click and hover actions
 
 Make slides that respond to clicks and hovers, like a website: buttons that jump to another slide, text that links to a slide, tabs that switch what's shown, elements that appear when clicked, labels that appear while the pointer is over part of a diagram, and cards that flip over or answers that turn green. Click and hover actions work when presenting, in exported HTML files and on share links.
 

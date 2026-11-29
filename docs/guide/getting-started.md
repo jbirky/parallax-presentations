@@ -1,58 +1,42 @@
-# Getting Started
+# Introduction
 
 ## What is Parallax?
 
-Parallax is a self-hostable, browser-based WYSIWYG presentation editor built on top of [reveal.js](https://revealjs.com/). It gives you the visual polish of modern slide tools without requiring a cloud account — run it on your laptop, a home server, or a Docker container.
+Parallax is a presentation editor for scientists, teachers and anyone whose slides carry equations, figures and data. You click and type on the slide, as in PowerPoint or Google Slides, and the deck is a [reveal.js](https://revealjs.com/) presentation that runs in any browser.
 
-Unlike editing raw Markdown or HTML reveal.js files, Parallax lets you:
+What sets it apart:
 
-- **Click and type** directly on slide elements with rich formatting
-- **Drag, resize, and rotate** text boxes, images, shapes, and code blocks visually
-- **Preview instantly** — no build step, no reload
-- **Export anywhere** — HTML, offline HTML, PDF, or PPTX
+- **Math and LaTeX**: inline math in any text, LaTeX and TikZ blocks, an equation palette, and slides from a LaTeX Beamer file.
+- **Live figures**: graphs drawn from your data, which can build up step by step, and diagrams for circuits, Feynman diagrams, logic, free-body diagrams, molecules and more.
+- **Citations**: cite from a BibTeX file or Zotero, with a references slide made for you.
+- **Interaction**: animations, click and hover actions, HTML embeds and plugins.
+- **Presenting**: speaker notes, a practice timer, drawing on slides, and export to HTML, PDF or PowerPoint.
+- **Working together**: edit with others at the same time, or let an AI assistant such as Claude work on the deck with you.
 
-## Key capabilities
+## Two ways to use it
 
-- **Rich text formatting** via TipTap: headings, bold/italic/underline, font size & color, highlight, lists, tables, and code blocks
-- **LaTeX & TikZ** — write display math or full TikZ diagrams in a split-pane editor with live preview
-- **Slide navigation** — vertical stacks, reorderable slides, speaker notes
-- **Themes** — 11 built-in reveal.js themes
-- **Footer sequences** — automatic section progress footers for academic talks
-- **Export options** — standalone HTML, offline HTML (CDN inlined), PDF, PPTX, shareable links, GitHub push
-
-## Choose your installation method
-
-Parallax can be run in three ways:
-
-| Method | Best for |
+| | Best for |
 |--------|----------|
-| **Docker** (recommended) | Servers, always-on setups, teams |
-| **Desktop App** | Single-user, offline, local files |
-| **Node.js from source** | Development, customization |
+| **The hosted site**, [parallax-presentations.com](https://parallax-presentations.com) | Sign in and start. Sharing links, editing with others and AI collaborators are here. Try it without an account first from the landing page. |
+| **Self-hosted**: Docker, the desktop app, or from source | Keeping everything on your own computer or server, with no account. See [Installing and self-hosting](./installation.md). |
 
-See the [Installation guide](/guide/installation) for step-by-step instructions.
-
-## Opening the editor
-
-Once running, navigate to `http://localhost:3002` in your browser. You'll land on the **home screen**, which shows:
-
-- **New Presentation** — create a blank deck or pick a template
-- **Recent files** — re-open presentations you've worked on before
-- **Open file** — load an existing `.json` presentation file from disk
+Both use the same editor. [Plans and billing](./billing.md) covers what the hosted site's plans include.
 
 ## Your first slide
 
-1. Click **New Presentation** on the home screen.
-2. Choose a template (or start blank).
-3. Click the title text on the first slide and start typing.
-4. Use the formatting toolbar that appears at the top to change font, size, or color.
-5. Press **Escape** to deselect and return to slide-selection mode.
-6. Click the **+** button in the slide panel to add a new slide.
+1. On your presentations page, click **New Presentation** and pick a theme or a template, or start blank.
+2. Click the title on the first slide and type.
+3. Use the toolbar to change the font, size or color. Press `Escape` when you're done.
+4. Press `Ctrl+M` (`⌘M` on a Mac) for a new slide after this one.
+5. Click **Present** at the top right to see it as your audience will.
 
-## Next steps
+[Your first presentation](../tutorials/first-presentation.md) goes from a blank deck to an exported file, step by step.
 
-- [Installation](/guide/installation) — detailed setup for Docker, desktop, and source
-- [Your First Presentation](/tutorials/first-presentation) — a full walkthrough from blank deck to exported file
+## Finding your way around
+
+- The **Tutorials** tab on the landing page walks through common tasks in screenshots of the editor.
+- These docs are grouped by task: text and math, pictures, data, diagrams, animation, presenting, collaboration and plugins.
+- In the editor, `Ctrl+/` lists the keyboard shortcuts, and `Alt+/` searches the menus for any command.
 
 ## Getting help
 

@@ -3246,7 +3246,7 @@ function draw() {
       { label: '3D text', icon: glyph('T', { fontWeight: 800, textShadow: '1px 1px 0 var(--accent), 2px 2px 0 var(--accent)' }), action: addText3dElement },
       { label: 'Kinetic text', icon: <Type size={14} />, title: 'Words that move in, one after another', action: () => setShowKineticModal(true) },
     ] },
-    { heading: 'Math and code', docs: 'code-math', items: [
+    { heading: 'Math and code', docs: 'using-latex', items: [
       { label: 'LaTeX and TikZ', icon: glyph('TeX', { fontFamily: 'serif', fontSize: 11, fontWeight: 700 }), keywords: 'math equation', action: addLatexElement },
       { label: 'Interactive equation', icon: glyph('x²', { fontFamily: 'serif', fontStyle: 'italic', color: 'var(--accent)' }), title: 'An equation whose terms are colored and labeled one at a time', keywords: 'math', action: addEquation },
       { label: 'Markdown', icon: glyph('M↓', { fontWeight: 700 }), action: addMarkdownElement },

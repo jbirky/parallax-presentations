@@ -10,7 +10,7 @@
 // - Present: present mode's pen, the speaker view and Live Present, whose
 //   audience joins on the presenter's slide and can page back, not ahead
 //   (server/index.js /live/:id; docs/tutorials/drawing-on-slides.md)
-// - Share: Share link, File › Export and Sync › GitHub (docs/features/export.md)
+// - Share: Share link, File › Export and Sync › GitHub (docs/tutorials/export-sharing.md)
 
 import { Fragment, useEffect, useRef, useState } from 'react'
 import katex from 'katex'

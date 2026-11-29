@@ -1,4 +1,4 @@
-# Venn Diagrams
+# Venn diagrams
 
 Type a set expression, like `A \cap (B \cup C)`, and the regions it names are shaded. Or click regions, and the expression is written for you in its simplest form. Build the shading up one operation at a time while you present, check an identity like De Morgan's law with both sides drawn next to each other, fill in the counts from a word problem, and copy the diagram into a paper as TikZ.
 

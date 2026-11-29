@@ -2,17 +2,22 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import DocsPage, { docsHref, docsSlug, docsTarget } from './DocsPage'
+import DocsPage, { docsHref, docsSlug, docsTarget, docsRedirect } from './DocsPage'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
 const response = (body, type) => Promise.resolve({ ok: true, headers: { get: () => type }, text: () => Promise.resolve(body), json: () => Promise.resolve(JSON.parse(body)) })
 
+const SIDEBAR = {
+  groups: [{ text: 'Start here', items: [{ text: 'Introduction', link: 'guide/getting-started' }] }, { text: 'Text and math', items: [{ text: 'LaTeX and math', link: 'tutorials/using-latex' }] }],
+  redirects: { 'features/latex': 'tutorials/using-latex' },
+}
+
 // The docs page opened on `initialPage`, with the server answering `answer`
 // for anything but the sidebar; resolves to what was fetched and the page
 async function open(initialPage, answer) {
   const fetch = vi.fn(url => url === '/api/docs/sidebar'
-    ? response('{"guide":[],"features":[],"tutorials":[]}', 'application/json')
+    ? response(JSON.stringify(SIDEBAR), 'application/json')
     : answer())
   vi.stubGlobal('fetch', fetch)
   const el = document.createElement('div')
@@ -32,6 +37,15 @@ describe('the docs page', () => {
     const { urls, el } = await open('guide/getting-started', () => response('# Getting started', 'text/plain; charset=utf-8'))
     expect(urls).toContain('/api/docs/guide/getting-started')
     expect(el.querySelector('.docs-markdown').textContent).toContain('Getting started')
+  })
+
+  it('lists the pages in their groups, and sends a retired page’s links to where it went', async () => {
+    const { urls, el } = await open('features/latex', () => response('# LaTeX and math', 'text/plain; charset=utf-8'))
+    expect([...el.querySelectorAll('.docs-sidebar-heading')].map(h => h.textContent)).toEqual(['Start here', 'Text and math'])
+    expect(urls).toEqual(['/api/docs/sidebar', '/api/docs/tutorials/using-latex'])
+    expect(el.querySelector('.docs-sidebar-active').textContent).toBe('LaTeX and math')
+    expect(docsRedirect('features/latex', SIDEBAR.redirects)).toBe('tutorials/using-latex')
+    expect(docsRedirect('tutorials/graphs', SIDEBAR.redirects)).toBe('tutorials/graphs')
   })
 
   it('fetches nothing but docs pages, whatever the URL says', async () => {

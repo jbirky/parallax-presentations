@@ -1,12 +1,14 @@
-# Text & Typography
+# Text and typography
 
-This tutorial covers the text tools: inserting text boxes, formatting, inline math, text paths, and 3D text.
+This page covers the text tools: inserting and editing text boxes, formatting, fitting text in its box, text styles for the whole deck, links, inline math, text paths, and 3D text.
 
 ## Inserting a text box
 
 1. Click **Text box** in the toolbar (or choose **Insert › Text box**).
 2. A text element appears on the slide. Double-click it to start typing.
 3. Press `Escape` when you're done editing.
+
+You can also click a text box once to select it, then press `Enter` or `F2`, or just start typing, to edit it at the end of its text.
 
 ## Formatting text
 
@@ -24,6 +26,36 @@ While you edit a text box, the toolbar shows its formatting tools in place of th
 You can mix fonts, sizes, and colors within the same text box by selecting individual words and applying different styles.
 :::
 
+### Keys for formatting
+
+| Format | Keys |
+|---|---|
+| Bold, italic, underline | `Ctrl+B`, `Ctrl+I`, `Ctrl+U` |
+| Strikethrough, highlight | `Ctrl+Shift+S`, `Ctrl+Shift+H` |
+| Heading 1, 2, 3, normal text | `Ctrl+Alt+1`, `Ctrl+Alt+2`, `Ctrl+Alt+3`, `Ctrl+Alt+0` |
+| Align left, center, right | `Ctrl+Shift+L`, `Ctrl+Shift+E`, `Ctrl+Shift+R` |
+| Bullet list, numbered list | `Ctrl+Shift+8`, `Ctrl+Shift+7` |
+| Inline code, code block, quote | `Ctrl+E`, `Ctrl+Alt+C`, `Ctrl+Shift+B` |
+| Link | `Ctrl+K` |
+
+On a Mac, use `⌘` for `Ctrl` and `⌥` for `Alt`. In a list, `Tab` nests an item and `Shift+Tab` un-nests it. You can change these keys: see [Keyboard shortcuts](../guide/keyboard-shortcuts.md#changing-shortcuts).
+
+## Formatting a whole text box
+
+Click a text box once to select it without editing it. The toolbar then shows the formatting tools, and what you pick applies to all of its text: font, size, bold, color, alignment, lists and the rest. `Ctrl+B`, `Ctrl+I` and `Ctrl+U` do the same for every selected text box. Click the empty slide to get the insert tools back.
+
+## Fitting text in its box
+
+The inspector's **Format** tab, under **Box**, sets what happens when the text is longer than the box:
+
+- **Fixed size**: the box and the text keep their size; what doesn't fit is cut off.
+- **Shrink text**: the text gets smaller until it fits, as in PowerPoint and Google Slides. Layouts' placeholders start this way.
+- **Grow box**: the box grows taller to hold the text.
+
+## Links
+
+Select text and click the **link** icon in the toolbar, or press `Ctrl+K`, to link it to a web page or to another slide. Links to web pages open in a new tab when you present.
+
 ## Text styles for the whole deck
 
 To change every slide's text at once, open **Theme** in the toolbar (or **Slide › Text styles…**) and choose the **Text** tab. The slide beside it shows each change as you make it.
@@ -36,7 +68,7 @@ Text you've given a size or font of its own in the toolbar keeps it. Title and b
 
 ## Inline math
 
-You can insert LaTeX math expressions directly inside running text.
+You can insert LaTeX math expressions directly inside running text. For display equations and TikZ diagrams, use a LaTeX block instead: see [LaTeX and math](./using-latex.md).
 
 1. Double-click a text box to enter edit mode.
 2. Type a LaTeX expression between dollar signs: `$E = mc^2$`

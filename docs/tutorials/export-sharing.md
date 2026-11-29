@@ -1,4 +1,4 @@
-# Export & Sharing
+# Export and sharing
 
 Parallax supports multiple export formats so you can share your presentation in any context — live on the web, offline at a conference, or embedded in a document.
 
@@ -7,7 +7,7 @@ Parallax supports multiple export formats so you can share your presentation in 
 The default HTML export produces a **self-contained `.html` file** that loads reveal.js and other assets from a CDN.
 
 - Open your presentation in the editor.
-- Click **File → Export → HTML**.
+- Choose **File › Export › HTML**.
 - Save the `.html` file to your computer.
 - Open the file in any browser to present.
 
@@ -19,7 +19,7 @@ Standalone HTML is the smallest file format because assets are fetched from a CD
 
 Offline HTML inlines all external CSS, JavaScript, and font assets so the file works **without any internet connection**.
 
-- Click **File → Export → Offline HTML**.
+- Choose **File › Export › Offline HTML**.
 - The export process downloads all CDN assets and inlines them — this may take a few seconds.
 - The resulting file is self-contained and can be copied to a USB drive or shared by email.
 
@@ -27,11 +27,19 @@ Offline HTML inlines all external CSS, JavaScript, and font assets so the file w
 Use offline HTML when presenting at a conference venue where Wi-Fi may be unreliable, or when distributing slides to students.
 :::
 
+## One slide as HTML
+
+Choose **File › Export › This slide as HTML** to download just the current slide, as a page of its own.
+
+## With annotations
+
+If you drew on the slides while presenting, **File › Export › With annotations…** exports the deck with a session's ink on it (see [Drawing on slides](./drawing-on-slides.md)).
+
 ## PDF
 
 Export a **print-ready PDF** using the browser's print dialog with reveal.js print styles applied.
 
-- Click **File → Export → PDF**.
+- Choose **File › Export › PDF**.
 - The editor opens a print-optimized view in a new tab with all fragments expanded.
 - Use **Ctrl+P** (or Cmd+P) and choose "Save as PDF" in the print dialog.
 - Set margins to "None" for best results.
@@ -44,7 +52,7 @@ PDF export relies on the browser's print engine. Complex layouts, custom fonts, 
 
 Export a **PowerPoint-compatible `.pptx` file** for editing in Microsoft Office, Google Slides, or LibreOffice Impress.
 
-- Click **File → Export → PPTX**.
+- Choose **File › Export › PowerPoint (.pptx)**.
 - Text, images, and basic shapes are exported as editable PowerPoint elements.
 - Complex elements such as LaTeX blocks are rasterized as images in the PPTX.
 
@@ -53,8 +61,9 @@ Export a **PowerPoint-compatible `.pptx` file** for editing in Microsoft Office,
 Generate a **shareable URL** that others can open to view your presentation directly in their browser — no installation required.
 
 - Click **Share** (next to **Present**) → **Share link…**.
-- Click **Enable Sharing**, then click the link to copy it.
-- To let someone edit instead, choose **Share** → **Editors…** and send them an invite link (see [Editing with Others](/tutorials/editing-with-others)).
+- Click **Enable Sharing**, then click the link to copy it. Anyone with the link can view the presentation in present mode, read-only.
+- **Disable Sharing** stops the link working. Sharing again makes a new link.
+- To let someone edit instead, choose **Share** → **Editors…** and send them an invite link (see [Editing with others](./editing-with-others.md)).
 
 ::: tip
 Sharing is only in the cloud version at parallax-presentations.com. The self-hosted version and the desktop app keep everything on your computer, so share an exported HTML file from them instead.

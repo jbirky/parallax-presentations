@@ -1,4 +1,4 @@
-# Video & Audio
+# Video and audio
 
 ## Video
 

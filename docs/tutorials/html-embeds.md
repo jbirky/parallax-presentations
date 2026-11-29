@@ -1,4 +1,4 @@
-# HTML Embeds & p5.js
+# HTML embeds and p5.js
 
 Embed custom interactive content directly on your slides — D3 visualizations, canvas animations, arbitrary HTML, or p5.js sketches.
 
@@ -96,4 +96,4 @@ An embed can build up as you click through its slide, as Parallax's own diagrams
 - Press the **Preview Slide** button in the right panel to test your embed in present mode without navigating through the full deck.
 - Embeds support mouse interaction in present mode — hover effects, click handlers, and scroll all work inside the iframe.
 - A blank embed usually means its script failed. Your browser's console shows why, and an AI agent's `render_slide` lists the errors, with their lines, and any library that didn't load.
-- HTML embeds and p5 sketches can read the deck's datasets with `parallax.datasets.query("name")`, in the editor and when presented. See [Live Datasets](./live-datasets.md#datasets-in-html-p5-and-plugin-elements).
+- HTML embeds and p5 sketches can read the deck's datasets with `parallax.datasets.query("name")`, in the editor and when presented. See [Live datasets](./live-datasets.md#datasets-in-html-p5-and-plugin-elements).

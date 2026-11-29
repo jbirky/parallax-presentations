@@ -1,8 +1,20 @@
-# Version Diff
+# Version history
 
-Compare any two versions of your presentation to see exactly what changed — which slides were added or removed, which elements moved, resized, or had content updated.
+**File › Version history…** keeps versions of a presentation to go back to, and shows what changed between one and now.
 
-## Accessing the diff viewer
+## Saving and restoring versions
+
+1. Choose **File › Version history…**.
+2. Type a name for the version if you like (it's optional), and click **Save**.
+3. To go back to a version, click **Restore** next to it.
+
+A version is also saved before an AI agent's first change in a while, so its changes can be undone from here too (see [AI collaborators](./ai-collaborators.md)).
+
+## Comparing versions
+
+Compare any two versions to see exactly what changed: which slides were added or removed, and which elements moved, resized, or had content updated.
+
+## Opening the comparison
 
 There are two ways to compare versions:
 

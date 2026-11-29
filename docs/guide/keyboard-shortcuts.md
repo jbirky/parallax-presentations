@@ -1,6 +1,18 @@
-# Keyboard Shortcuts
+# Keyboard shortcuts
 
 A complete reference for keyboard shortcuts available in Parallax. In the editor, press `Ctrl+/` (`⌘/` on a Mac), or choose **Help › Keyboard shortcuts**, to see them, with a search. `Alt+/` (`⌥/` on a Mac) searches the menus for any command. On a Mac, use `⌘` for `Ctrl`.
+
+## Changing shortcuts
+
+You can give the editor's commands keys of your own:
+
+1. Press `Ctrl+/` (or choose **Help › Keyboard shortcuts**) and click **Customize**.
+2. Click a command's keys, then press the new keys. They need `Ctrl` (`⌘`) or `Alt` (`⌥`), or can be a function key (`F1`–`F12`) on its own.
+3. If another command had those keys, it gives them up, and the sheet says which. `Backspace` leaves a command with no keys, and `Esc` cancels.
+
+The arrow next to a changed shortcut puts it back, and **Reset all** puts them all back. The menus, tooltips and the shortcuts sheet show your keys, and they work in text boxes too. Cut, copy, paste and `Delete` keep their keys.
+
+Your shortcuts are kept in this browser, so set them again on another computer or browser. The tables below list the default keys.
 
 ## Editing shortcuts
 

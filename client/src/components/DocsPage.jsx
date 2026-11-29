@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Jessica Birky
 
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { Book, FileText, Wrench, ChevronRight } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 
 // A heading's id, made as VitePress makes it, so #docs/<page>/<id> here and
 // <page>.html#<id> on the docs site go to the same heading: its text without
@@ -145,10 +145,10 @@ function renderMarkdown(md, page) {
 const DOC_LINK = /^[a-z0-9_-]+\/[a-z0-9_-]+$/i
 const NOT_FOUND = '# Not Found\n\nThis documentation page could not be loaded.'
 
-const SECTION_META = {
-  guide: { label: 'Guide', icon: Book, group: 'Getting Started' },
-  features: { label: 'Features', icon: FileText, group: 'Features' },
-  tutorials: { label: 'Tutorials', icon: Wrench, group: 'Tutorials' },
+// Where a retired page went (docs/nav.json's redirects), so old links still
+// land somewhere: 'features/latex' is 'tutorials/using-latex'
+export function docsRedirect(link, redirects = {}) {
+  return redirects[link] || link
 }
 
 export default function DocsPage({ initialPage }) {
@@ -191,33 +191,35 @@ export default function DocsPage({ initialPage }) {
       .catch(() => { setContent('<p>Failed to load documentation.</p>'); setLoading(false) })
   }, [])
 
-  useEffect(() => { loadPage(activePage) }, [activePage, loadPage])
+  // Once the page list is in, as its redirects may move the page
+  useEffect(() => {
+    if (!sidebar) return
+    const to = docsRedirect(activePage, sidebar.redirects)
+    if (to !== activePage) { setActivePage(to); return }
+    loadPage(activePage)
+  }, [activePage, loadPage, sidebar])
 
   if (!sidebar) return <div style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)' }}>Loading docs...</div>
 
   return (
     <div className="docs-layout">
       <aside className="docs-sidebar">
-        {Object.entries(SECTION_META).map(([key, meta]) => {
-          const items = sidebar[key] || []
-          if (!items.length) return null
-          const Icon = meta.icon
-          return (
-            <div key={key} className="docs-sidebar-section">
-              <div className="docs-sidebar-heading"><Icon size={14} /> {meta.label}</div>
-              {items.map(item => (
-                <button
-                  key={item.link}
-                  className={`docs-sidebar-item ${activePage === item.link ? 'docs-sidebar-active' : ''}`}
-                  onClick={() => { setHeading(null); loadPage(item.link) }}
-                >
-                  <ChevronRight size={12} className="docs-sidebar-chevron" />
-                  {item.text}
-                </button>
-              ))}
-            </div>
-          )
-        })}
+        {(sidebar.groups || []).map(group => (
+          <div key={group.text} className="docs-sidebar-section">
+            <div className="docs-sidebar-heading">{group.text}</div>
+            {group.items.map(item => (
+              <button
+                key={item.link}
+                className={`docs-sidebar-item ${activePage === item.link ? 'docs-sidebar-active' : ''}`}
+                aria-current={activePage === item.link ? 'page' : undefined}
+                onClick={() => { setHeading(null); loadPage(item.link) }}
+              >
+                <ChevronRight size={12} className="docs-sidebar-chevron" />
+                {item.text}
+              </button>
+            ))}
+          </div>
+        ))}
       </aside>
       <main className="docs-content" ref={contentRef}>
         {loading

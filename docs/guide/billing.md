@@ -1,4 +1,4 @@
-# Plans & Billing
+# Plans and billing
 
 How paying for Parallax works on the hosted site: upgrading, switching between monthly and yearly, your card and invoices, canceling, refunds, the education price, and Team seats. Self-hosted Parallax and the desktop apps are free, with no account and no limits, and none of this applies to them.
 

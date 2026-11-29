@@ -1,4 +1,4 @@
-# AI Access
+# AI access
 
 **AI access**, in your avatar menu on the dashboard, is where you see and control the AI agents that work in your whole account. An agent there can list your presentations, make new ones from a template or a theme, and change the ones you can edit while you watch. AI access is part of the cloud version of Parallax.
 
