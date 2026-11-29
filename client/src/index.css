@@ -472,6 +472,11 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 .split-button > .btn-icon:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .split-button > .split-arrow { width: 18px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
 /* The hint takes what room is left and never a row of its own */
+/* What's selected, as a button to its docs (Toolbar SelectionKind) */
+.toolbar-selection-kind { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 8px; font-size: 12px; white-space: nowrap; color: var(--text-secondary); text-decoration: none; }
+a.toolbar-selection-kind { color: var(--text-primary); }
+a.toolbar-selection-kind .toolbar-selection-docs { color: var(--text-muted); margin-left: 2px; }
+a.toolbar-selection-kind:hover .toolbar-selection-docs { color: var(--accent); }
 .toolbar-hint { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; color: var(--text-muted); }
 .toolbar-hint > span { padding-left: 8px; }
 /* A narrow toolbar (components/Toolbar.jsx) keeps its buttons' icons and

@@ -30,6 +30,7 @@ import {
   Group,
   Ungroup,
   HelpCircle,
+  BookOpen,
   Check,
   Plus,
   ChevronDown,
@@ -53,6 +54,23 @@ const DocsLink = ({ page, onClose }) => (
     </a>
   </>
 )
+
+// What's selected, by its kind (utils/elementDocs.js selectionInfo), as a
+// button to the docs for it, in a new tab; several kinds, just how many
+export function SelectionKind({ info }) {
+  if (!info) return null
+  const Icon = info.icon
+  const body = <>{Icon && <Icon size={14} />} <span className="tl-text">{info.label}</span></>
+  if (!info.href) return <span className="toolbar-selection-kind" title={info.label}>{body}</span>
+  const href = info.href.startsWith('#') ? `/${info.href}` : info.href
+  const what = `How to use ${info.count > 1 ? info.label.replace(/^\d+ /, '') : info.name}`
+  return (
+    <a className="btn-icon toolbar-labeled toolbar-selection-kind" href={href} target="_blank" rel="noopener noreferrer"
+      title={`${what}: opens the docs in a new tab`} aria-label={`${info.label}: ${what.toLowerCase()}, in the docs`}>
+      {body}<BookOpen size={12} className="toolbar-selection-docs" />
+    </a>
+  )
+}
 
 const COLOR_PALETTE = [
   '#ffffff','#e2e8f0','#94a3b8','#64748b','#334155','#1e293b','#0f172a','#000000',
@@ -197,7 +215,7 @@ export default function Toolbar({
   onNewSlide, onNewSlideFromLayout,
   onAddText, onAddImage, onUploadImage, onAddShape, onAddIcon, onAddCallout, onAddTable,
   insertGroups = [], scienceItems = [],
-  selection = null, onSelectionCommand, onAlignElements,
+  selection = null, selectionKind = null, onSelectionCommand, onAlignElements,
   slide, slides = [], onUpdateSlide,
   drawTool, onSetDrawTool,
   customFonts = [], onManageFonts,
@@ -518,10 +536,12 @@ export default function Toolbar({
           </ToolMenu>
         )}
 
-        {/* What the selection offers: an image's Crop and Replace, a
-            diagram's Edit, and for several elements, Align and Group */}
-        {selection && (selection.image || selection.editLabel || selection.count >= 2 || selection.canUngroup) && (<>
+        {/* What's selected, as a button to its docs, then what the selection
+            offers: an image's Crop and Replace, a diagram's Edit, and for
+            several elements, Align and Group */}
+        {selection && (selectionKind || selection.image || selection.editLabel || selection.count >= 2 || selection.canUngroup) && (<>
           <span className="toolbar-divider" />
+          <SelectionKind info={selectionKind} />
           {selection.image && (<>
             <button className="btn-icon toolbar-labeled" title="Crop the image" aria-label="Crop" onClick={() => onSelectionCommand?.('crop')}><Crop size={14} /> <span className="tl-text tl-minor">Crop</span></button>
             <button className="btn-icon toolbar-labeled" title="Replace the image with another file" aria-label="Replace image" onClick={() => onSelectionCommand?.('replace-image')}><ImageUp size={14} /> <span className="tl-text tl-minor">Replace</span></button>
@@ -1143,6 +1163,10 @@ export default function Toolbar({
               </div>
             )}
           </div>
+          {selectionKind && (<>
+            <span className="toolbar-divider" />
+            <SelectionKind info={selectionKind} />
+          </>)}
         </>
       )}
 

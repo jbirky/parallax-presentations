@@ -139,6 +139,7 @@ import { loadPlugins, unloadPlugin, getInsertablePluginTypes, createPluginElemen
 import { loadVersionSandbox, pluginVersionsIn, versionSandbox } from '../plugins/versionSandboxes'
 import { pluginUpdates, withPluginVersion } from '../plugins/pluginUpdates'
 import registry from '../plugins/PluginRegistry'
+import { selectionInfo } from '../utils/elementDocs'
 import PluginBrowser from '../components/PluginBrowser'
 import { libUrl, localizeLibraries } from '../utils/libraries'
 
@@ -3314,6 +3315,13 @@ function draw() {
     editLabel: singleEl && !singleEl.locked ? editLabelFor(singleEl.type) : null,
     canUngroup: selectedEls.some(el => el.groupId),
   }
+  // What's selected (or the text box being edited), by its kind, for the
+  // toolbar's button to its docs; a plugin's element by its plugin
+  const kindEls = selectedEls.length ? selectedEls : (currentSlide?.elements || []).filter(el => el.id === editingElementId)
+  const toolbarSelectionKind = selectionInfo(kindEls, type => {
+    const plugin = registry.getPluginForElement(type)
+    return plugin && { label: registry.getElementType(type)?.label, slug: plugin.slug, community: !!plugin.community }
+  })
   const selectionCommand = name => {
     if (name === 'crop' || name === 'edit') { if (singleEl) askCanvas(name, singleEl.id) }
     else elementCommand(name, singleEl?.id)
@@ -4867,6 +4875,7 @@ function draw() {
             insertGroups={insertGroups}
             scienceItems={scienceItems}
             selection={toolbarSelection}
+            selectionKind={toolbarSelectionKind}
             onSelectionCommand={selectionCommand}
             onAlignElements={alignElements}
             slide={isViewingReferences ? null : currentSlide}

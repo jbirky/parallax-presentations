@@ -1,23 +1,51 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { Book, FileText, Wrench, ChevronRight } from 'lucide-react'
 
-// A link to another docs page, as the docs write them for VitePress
-// (./ai-access.md, /tutorials/graphs, ../guide/installation.md#docker), to
-// that page here, at #docs/<section>/<page>; `section` is the one the page
-// linking is in. Anything else, null
-const DOCS_SECTIONS = ['guide', 'features', 'tutorials']
-export function docsHref(href, section) {
-  const m = href.match(/^(\.\/|\.\.\/|\/)(?:([a-z]+)\/)?([a-z0-9_-]+)(?:\.md)?(?:#[\w-]*)?$/i)
-  if (!m) return null
-  const [, start, named, page] = m
-  const to = named || (start === './' ? section : null)
-  return DOCS_SECTIONS.includes(to) ? `#docs/${to}/${page}` : null
+// A heading's id, made as VitePress makes it, so #docs/<page>/<id> here and
+// <page>.html#<id> on the docs site go to the same heading: its text without
+// Markdown, accents and punctuation, in lowercase words joined by dashes, and
+// a leading digit after an underscore ("3D Models" is _3d-models)
+export function docsSlug(text) {
+  return String(text)
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[*`]/g, '')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u0000-\u001f]/g, '')
+    .replace(/[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'\u201c\u201d\u2018\u2019<>,.?/]+/g, '-')
+    .replace(/-{2,}/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .replace(/^(\d)/, '_$1')
+    .toLowerCase()
 }
 
-function renderMarkdown(md, section) {
+// A link to another docs page, as the docs write them for VitePress
+// (./ai-access.md, /tutorials/graphs, ../guide/installation.md#docker), or to
+// a heading on this one (#docker), to that page here, at
+// #docs/<section>/<page>[/<heading>]; `page` is the one linking
+// (tutorials/graphs, or just its section). Anything else, null
+const DOCS_SECTIONS = ['guide', 'features', 'tutorials']
+export function docsHref(href, page) {
+  const [section, name] = String(page || '').split('/')
+  const own = href.match(/^#([\w-]+)$/)
+  if (own) return name ? `#docs/${section}/${name}/${own[1]}` : null
+  const m = href.match(/^(\.\/|\.\.\/|\/)(?:([a-z]+)\/)?([a-z0-9_-]+)(?:\.md)?(?:#([\w-]*))?$/i)
+  if (!m) return null
+  const [, start, named, to, heading] = m
+  const where = named || (start === './' ? section : null)
+  return DOCS_SECTIONS.includes(where) ? `#docs/${where}/${to}${heading ? `/${heading}` : ''}` : null
+}
+
+// #docs/<section>/<page>/<heading> as { page, heading }
+export function docsTarget(path) {
+  const [section, page, heading] = String(path || '').split('/')
+  return { page: section && page ? `${section}/${page}` : null, heading: heading || null }
+}
+
+function renderMarkdown(md, page) {
   // extract code blocks first to protect their content
   const codeBlocks = []
   let html = md.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) => {
@@ -64,11 +92,7 @@ function renderMarkdown(md, section) {
   })
 
   // headings
-  html = html
-    .replace(/^#### (.+)$/gm, '<h4>$1</h4>')
-    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
-    .replace(/^## (.+)$/gm, '<h2>$1</h2>')
-    .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+  html = html.replace(/^(#{1,4}) (.+)$/gm, (_, hashes, text) => `<h${hashes.length} id="${docsSlug(text)}">${text}</h${hashes.length}>`)
 
   // images
   html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" />')
@@ -79,7 +103,7 @@ function renderMarkdown(md, section) {
     .replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '<em>$1</em>')
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, text, href) => {
-      const here = docsHref(href, section)
+      const here = docsHref(href, page)
       return here ? `<a href="${here}">${text}</a>` : `<a href="${href}" target="_blank" rel="noopener">${text}</a>`
     })
 
@@ -129,7 +153,11 @@ const SECTION_META = {
 
 export default function DocsPage({ initialPage }) {
   const [sidebar, setSidebar] = useState(null)
-  const [activePage, setActivePage] = useState(initialPage || 'guide/getting-started')
+  // initialPage may name a heading too (tutorials/media/audio), to scroll to
+  const target = docsTarget(initialPage)
+  const [activePage, setActivePage] = useState(target.page || 'guide/getting-started')
+  const [heading, setHeading] = useState(target.heading)
+  const contentRef = useRef(null)
   const [content, setContent] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -138,8 +166,17 @@ export default function DocsPage({ initialPage }) {
   }, [])
 
   useEffect(() => {
-    if (initialPage && initialPage !== activePage) setActivePage(initialPage)
+    const { page, heading: h } = docsTarget(initialPage)
+    if (page && page !== activePage) setActivePage(page)
+    setHeading(h)
   }, [initialPage])
+
+  // Once the page is in, to the heading asked for
+  useEffect(() => {
+    if (loading || !heading || !contentRef.current) return
+    const el = [...contentRef.current.querySelectorAll('[id]')].find(e => e.id === heading)
+    el?.scrollIntoView?.({ block: 'start' })
+  }, [content, heading, loading])
 
   const loadPage = useCallback((link) => {
     setActivePage(link)
@@ -150,7 +187,7 @@ export default function DocsPage({ initialPage }) {
     if (!DOC_LINK.test(link)) { setContent(renderMarkdown(NOT_FOUND)); setLoading(false); return }
     fetch(`/api/docs/${link}`)
       .then(r => r.ok && (r.headers.get('content-type') || '').startsWith('text/plain') ? r.text() : NOT_FOUND)
-      .then(md => { setContent(renderMarkdown(md, link.split('/')[0])); setLoading(false) })
+      .then(md => { setContent(renderMarkdown(md, link)); setLoading(false) })
       .catch(() => { setContent('<p>Failed to load documentation.</p>'); setLoading(false) })
   }, [])
 
@@ -172,7 +209,7 @@ export default function DocsPage({ initialPage }) {
                 <button
                   key={item.link}
                   className={`docs-sidebar-item ${activePage === item.link ? 'docs-sidebar-active' : ''}`}
-                  onClick={() => loadPage(item.link)}
+                  onClick={() => { setHeading(null); loadPage(item.link) }}
                 >
                   <ChevronRight size={12} className="docs-sidebar-chevron" />
                   {item.text}
@@ -182,7 +219,7 @@ export default function DocsPage({ initialPage }) {
           )
         })}
       </aside>
-      <main className="docs-content">
+      <main className="docs-content" ref={contentRef}>
         {loading
           ? <div style={{ color: 'var(--text-muted)', padding: 40 }}>Loading...</div>
           : <div className="docs-markdown" dangerouslySetInnerHTML={{ __html: content }} />

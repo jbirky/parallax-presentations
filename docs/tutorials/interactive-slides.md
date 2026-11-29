@@ -111,6 +111,16 @@ Steps count with the slide's fragments: an element that changes state at step 2 
 - **Interactive ▾ → Quiz answers** adds a question and three answers. Clicking the first turns it green, and the others turn red.
 - **Zoom in when clicked**, under **States** for an element that has none, adds a **Zoomed** state that brings the element to the middle of the slide, larger and in front, and a click that toggles it.
 
+## Timelines of events
+
+A timeline element draws dated events along a line.
+
+1. Open **Insert** in the toolbar and, under **Interactive**, click **Timeline**.
+2. Select it, and in the right panel set its **Start** and **End** dates and the **Tick Spacing** (Auto, or every 1, 10, 100 or 1000 years; long spans switch to whole years).
+3. Under **Events**, give each one a date, a **Label** and an optional description and image, and put it above or below the line.
+
+While presenting, clicking an event that has an image or a **Detailed description (shown on expand)** opens it over the timeline, larger; click again to close it. The **Line**, **Dots** and text colors and the **Font Size** are in the same panel.
+
 ## Editing slides with hidden elements
 
 On a slide where clicks or hovers show or hide things or change states, the **Show on canvas** bar above the slide sets what the canvas shows:

@@ -2,7 +2,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import DocsPage, { docsHref } from './DocsPage'
+import DocsPage, { docsHref, docsSlug, docsTarget } from './DocsPage'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
@@ -54,10 +54,35 @@ describe('the docs page', () => {
     expect(links).toEqual([
       ['Access', '#docs/tutorials/ai-access', null],
       ['Graphs', '#docs/tutorials/graphs', null],
-      ['Install', '#docs/guide/installation', null],
+      ['Install', '#docs/guide/installation/docker', null],
       ['Site', 'https://example.com', '_blank'],
-      ['Up', '#top', '_blank'],
+      ['Up', '#docs/tutorials/ai-agents/top', null],
     ])
+  })
+
+  it('gives headings the ids VitePress gives them', async () => {
+    expect(docsSlug('3D Models')).toBe('_3d-models')
+    expect(docsSlug('LaTeX & TikZ')).toBe('latex-tikz')
+    expect(docsSlug('HTML / D3 embed')).toBe('html-d3-embed')
+    expect(docsSlug('p5.js sketches')).toBe('p5-js-sketches')
+    expect(docsSlug('Schr\u00f6dinger’s `psi` **cat**')).toBe('schrodinger-s-psi-cat')
+    const { el } = await open('tutorials/media', () => response('# Media\n\n## Video\n\n### From a URL\n\n## 3D Models', 'text/plain; charset=utf-8'))
+    expect([...el.querySelectorAll('.docs-markdown [id]')].map(h => h.id)).toEqual(['media', 'video', 'from-a-url', '_3d-models'])
+  })
+
+  it('opens a page at a heading', async () => {
+    expect(docsTarget('tutorials/media/audio')).toEqual({ page: 'tutorials/media', heading: 'audio' })
+    expect(docsTarget('tutorials/media')).toEqual({ page: 'tutorials/media', heading: null })
+    const scrolled = []
+    const scroll = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = function () { scrolled.push(this.id) }
+    try {
+      const { urls } = await open('tutorials/media/audio', () => response('# Media\n\n## Video\n\n## Audio', 'text/plain; charset=utf-8'))
+      expect(urls).toContain('/api/docs/tutorials/media')
+      expect(scrolled).toEqual(['audio'])
+    } finally {
+      Element.prototype.scrollIntoView = scroll
+    }
   })
 
   it('reads only docs sections out of a link', () => {

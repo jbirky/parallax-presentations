@@ -5,6 +5,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import Toolbar from './Toolbar'
+import { selectionInfo } from '../utils/elementDocs'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
@@ -173,5 +174,46 @@ describe('tooltips', () => {
     expect(title('Align center')).toBe(mac ? 'Align center (⌘⇧E)' : 'Align center (Ctrl+Shift+E)')
     expect(title('Heading 1')).toBe(mac ? 'Heading 1 (⌘⌥1)' : 'Heading 1 (Ctrl+Alt+1)')
     expect(title('Add link')).toBe(mac ? 'Add link (⌘K)' : 'Add link (Ctrl+K)')
+  })
+})
+
+describe('what is selected', () => {
+  const kind = () => el.querySelector('.toolbar-selection-kind')
+
+  it('names it, as a link to its docs in a new tab', async () => {
+    await render({ selection: { count: 1 }, selectionKind: selectionInfo([{ type: 'audio' }]) })
+    expect(kind().tagName).toBe('A')
+    expect(kind().textContent).toContain('Audio')
+    expect(kind().getAttribute('href')).toBe('/#docs/tutorials/media/audio')
+    expect(kind().getAttribute('target')).toBe('_blank')
+    expect(kind().title).toBe('How to use Audio: opens the docs in a new tab')
+    expect(el.querySelector('.toolbar-hint')).toBeNull()
+  })
+
+  it('counts several of a kind, and several kinds without a link', async () => {
+    await render({ selection: { count: 3 }, selectionKind: selectionInfo([{ type: 'image' }, { type: 'image' }, { type: 'image' }]) })
+    expect(kind().textContent).toContain('3 images')
+    expect(kind().title).toBe('How to use images: opens the docs in a new tab')
+    act(() => root.unmount())
+    el.remove()
+    await render({ selection: { count: 2 }, selectionKind: selectionInfo([{ type: 'image' }, { type: 'text' }]) })
+    expect(kind().tagName).toBe('SPAN')
+    expect(kind().textContent).toContain('2 selected')
+  })
+
+  it('leads a community plugin to its page on the site', async () => {
+    await render({ selection: { count: 1 }, selectionKind: selectionInfo([{ type: 'plugin:pendulum' }], () => ({ label: 'Pendulum', slug: 'jbirky-pendulum', community: true })) })
+    expect(kind().getAttribute('href')).toBe('/plugins/jbirky-pendulum')
+  })
+
+  it('names the text box being edited, beside its formatting tools', async () => {
+    await render({ editor: fakeEditor(), selectionKind: selectionInfo([{ type: 'text' }]) })
+    expect(kind().textContent).toContain('Text')
+    expect(kind().getAttribute('href')).toBe('/#docs/tutorials/text-typography')
+  })
+
+  it('says nothing when nothing is selected', async () => {
+    await render({ selection: { count: 0 } })
+    expect(kind()).toBeNull()
   })
 })
