@@ -19077,7 +19077,11 @@ function newId(m, prefix) {
 }
 function analyze(m) {
   const sc = { parts: m.parts, sources: m.sources, ambient: m.ambient, rays: m.rays };
-  const tr = traceScene(sc, m.view ? { box: m.view } : {});
+  let tr = traceScene(sc, m.view ? { box: m.view } : {});
+  if (!m.view) {
+    const v = viewOf(m, tr), b = tr.box;
+    if (v.x0 < b.x0 || v.x1 > b.x1 || v.y0 < b.y0 || v.y1 > b.y1) tr = traceScene(sc, { box: v });
+  }
   const res = { tr, notes: [], objects: [], lasers: [], beams: [] };
   for (const s of m.sources) {
     if (s.kind === "object" || s.kind === "point") {
@@ -19464,6 +19468,7 @@ function darkInk(hex) {
   const v = parseInt(m[1], 16), r = v >> 16, g = v >> 8 & 255, b = v & 255;
   return 0.299 * r + 0.587 * g + 0.114 * b < 128;
 }
+var OPTICS_FIELDS = ["unit", "convention", "ambient", "parts", "sources", "rays", "image", "captions", "view", "color", "stepStart", "dimPast"];
 var LIMITS3 = { parts: 40, sources: 20, fan: 31, count: 41, step: 60 };
 var PART_NUMS = { x: [-1e4, 1e4], y: [-1e4, 1e4], rot: [-3600, 3600], f: [-1e5, 1e5], aperture: [0.05, 1e4], R: [-1e5, 1e5], hole: [0, 1e4], length: [0.05, 1e4], w: [0.05, 1e4], h: [0.05, 1e4], size: [0.05, 1e4], apex: [1, 179], r: [0.05, 1e4], R1: [-1e7, 1e7], R2: [-1e7, 1e7], t: [0, 1e4], d: [0.05, 1e4], opening: [0, 1e4] };
 var SOURCE_NUMS = { x: [-1e4, 1e4], y: [-1e4, 1e4], h: [-1e4, 1e4], angle: [-3600, 3600], width: [0, 1e4], spread: [1, 360] };
@@ -19570,6 +19575,11 @@ function opticsModel(el = {}) {
   delete m.type;
   return m;
 }
+var fieldsOf = (m) => Object.fromEntries(OPTICS_FIELDS.filter((k) => m[k] !== void 0).map((k) => [k, m[k]]));
+function opticsFromTemplate(key, { dark = true } = {}) {
+  const t = OPTICS_TEMPLATES.find((x) => x.key === key) || OPTICS_TEMPLATES[0];
+  return fieldsOf(opticsModel({ ...t.build(), color: dark ? "#ffffff" : "#1a1a1a" }));
+}
 var cache3 = /* @__PURE__ */ new Map();
 function analyzed(el) {
   const m = opticsModel(el);
@@ -19587,6 +19597,11 @@ function frameOf(m, a) {
   const W3 = v.x1 - v.x0, H2 = v.y1 - v.y0, k = Math.max(W3, H2 * 16 / 9) / 34;
   const capH = Object.keys(m.captions).length ? 1.9 * k : 0;
   return { v, W: W3, H: H2, k, capH };
+}
+function opticsBox(el) {
+  const { m, a } = analyzed(el), f = frameOf(m, a);
+  const s = 40 * Math.min(1, 34 / Math.max(f.W, 1));
+  return { w: Math.round(f.W * s), h: Math.round((f.H + f.capH) * s) };
 }
 function captionSvg(text, X, Y, fs, fill, extra = "") {
   let spans = "";
@@ -42848,6 +42863,10 @@ var gantt = (key, dark, extra = {}) => {
   const d = { ...defaultGantt(dark), source: GANTT_TEMPLATES.find((t) => t.key === key).source.replace(/^title .*\n/, ""), ...extra };
   return [{ type: "gantt", ...d }, ganttBox(d)];
 };
+var optics = (key, dark, extra = {}) => {
+  const d = { ...opticsFromTemplate(key, { dark }), ...extra };
+  return [{ type: "raydiagram", ...d }, opticsBox(d)];
+};
 var geometry = (key, dark) => [{ type: "geometry", ...geometryFromTemplate(key, { dark }) }, GEOMETRY_SIZE];
 function rotationCurve(view) {
   const c = GRAPH_COLORS.dark;
@@ -43291,6 +43310,16 @@ var BUILDERS = {
       b.slide(false, [b.heading("A three-year grant, by month"), b.placed(...gantt("grant", false, { reveal: "task" }), area), b.caption("Counted in months, banded into years, a task a click", false)])
     ]);
   },
+  optics() {
+    const b = builder("optics");
+    const area = { x: 40, y: 96, w: 880, h: 376 };
+    return b.deck("Lenses, mirrors and light", true, [
+      b.slide(true, [b.heading("Where a lens puts the image"), b.placed(...optics("camera", true), area), b.caption("Each click draws one of the three rays every textbook uses")]),
+      b.slide(false, [b.heading("A concave mirror magnifies"), b.placed(...optics("concave", false), area), b.caption("Between F and C, the image is real, inverted and twice the size", false)]),
+      b.slide(true, [b.heading("Snell’s law, then total internal reflection"), b.placed(...optics("snell", true), area), b.caption("Traced by Snell’s law at every surface, with the angles measured")]),
+      b.slide(true, [b.heading("A prism spreads white light"), b.placed(...optics("prism", true), area), b.caption("Glass bends blue more than red: each color has its own index")])
+    ]);
+  },
   geometry() {
     const b = builder("geometry");
     return b.deck("Euclid I.1", false, [
@@ -43318,7 +43347,8 @@ var EXAMPLES = [
   { slug: "geometry", field: "Mathematics", title: "Euclid I.1", desc: "An equilateral triangle by compass and straightedge, then Thales’ theorem. Drag the points.", tags: ["Geometry construction"] },
   { slug: "exoplanets", field: "Astronomy", title: "Every exoplanet, kept current", desc: "A live dataset from the NASA Exoplanet Archive, refreshed daily: each planet’s period and mass, discoveries by year, and the newest finds.", tags: ["Live dataset", "Graph with data"] },
   { slug: "gaia", field: "Astronomy", title: "The solar neighborhood", desc: "Every well-measured star within 50 parsecs, from ESA’s Gaia archive: an HR diagram, then counts that grow as distance squared.", tags: ["Live dataset", "Graph with data"] },
-  { slug: "gantt", field: "Astronomy", title: "Planning an observing project", desc: "A year of proposals, observing runs and analysis as a Gantt chart built a section at a time, then a three-year grant counted in months.", tags: ["Gantt chart"] }
+  { slug: "gantt", field: "Astronomy", title: "Planning an observing project", desc: "A year of proposals, observing runs and analysis as a Gantt chart built a section at a time, then a three-year grant counted in months.", tags: ["Gantt chart"] },
+  { slug: "optics", field: "Physics", title: "Lenses, mirrors and light", desc: "Ray diagrams traced a ray at a time: a lens and a concave mirror finding their images, total internal reflection, and a prism splitting white light.", tags: ["Ray diagram"] }
 ];
 var HERO_EXAMPLE = "hero";
 

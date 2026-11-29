@@ -15937,7 +15937,11 @@ function newId(m, prefix) {
 }
 function analyze(m) {
   const sc = { parts: m.parts, sources: m.sources, ambient: m.ambient, rays: m.rays };
-  const tr = traceScene(sc, m.view ? { box: m.view } : {});
+  let tr = traceScene(sc, m.view ? { box: m.view } : {});
+  if (!m.view) {
+    const v = viewOf(m, tr), b = tr.box;
+    if (v.x0 < b.x0 || v.x1 > b.x1 || v.y0 < b.y0 || v.y1 > b.y1) tr = traceScene(sc, { box: v });
+  }
   const res = { tr, notes: [], objects: [], lasers: [], beams: [] };
   for (const s of m.sources) {
     if (s.kind === "object" || s.kind === "point") {

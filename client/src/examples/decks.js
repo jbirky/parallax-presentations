@@ -15,6 +15,7 @@ import { FREEBODY_TEMPLATES, freebodyBox } from '../utils/freebodyDiagram'
 import { VENN_TEMPLATES, vennBox, vennModel } from '../utils/vennDiagram'
 import { TIMING_TEMPLATES, timingBox } from '../utils/timingDiagram'
 import { GANTT_TEMPLATES, ganttBox, defaultGantt } from '../utils/ganttChart'
+import { opticsFromTemplate, opticsBox } from '../utils/opticsDiagram'
 import { geometryFromTemplate, GEOMETRY_SIZE } from '../utils/geometryDiagram'
 import { defaultPeriodic, periodicBox } from '../utils/periodicTable'
 import { defaultHarmonics } from '../utils/harmonicsView'
@@ -73,6 +74,7 @@ const venn = (key, dark) => { const d = { ...vennModel(VENN_TEMPLATES.find(t => 
 const timing = (key, dark) => { const d = { source: TIMING_TEMPLATES.find(t => t.key === key).source, theme: dark ? 'dark' : 'light', steps: [], revealFrom: 0, cursor: true, stepStart: 1 }; return [{ type: 'timing', ...d }, timingBox(d)] }
 // The slide's heading names the chart, so its own title line goes
 const gantt = (key, dark, extra = {}) => { const d = { ...defaultGantt(dark), source: GANTT_TEMPLATES.find(t => t.key === key).source.replace(/^title .*\n/, ''), ...extra }; return [{ type: 'gantt', ...d }, ganttBox(d)] }
+const optics = (key, dark, extra = {}) => { const d = { ...opticsFromTemplate(key, { dark }), ...extra }; return [{ type: 'raydiagram', ...d }, opticsBox(d)] }
 const geometry = (key, dark) => [{ type: 'geometry', ...geometryFromTemplate(key, { dark }) }, GEOMETRY_SIZE]
 
 // A galaxy's rotation speed against radius: the stars' Keplerian fall, and
@@ -545,6 +547,16 @@ const BUILDERS = {
     return b.deck('Planning an observing project', true, [
       b.slide(true, [b.heading('A year of observing'), b.placed(...gantt('research', true, { reveal: 'section' }), area), b.caption('Each click adds a section; arrows show what waits for what')]),
       b.slide(false, [b.heading('A three-year grant, by month'), b.placed(...gantt('grant', false, { reveal: 'task' }), area), b.caption('Counted in months, banded into years, a task a click', false)]),
+    ])
+  },
+  optics() {
+    const b = builder('optics')
+    const area = { x: 40, y: 96, w: 880, h: 376 }
+    return b.deck('Lenses, mirrors and light', true, [
+      b.slide(true, [b.heading('Where a lens puts the image'), b.placed(...optics('camera', true), area), b.caption('Each click draws one of the three rays every textbook uses')]),
+      b.slide(false, [b.heading('A concave mirror magnifies'), b.placed(...optics('concave', false), area), b.caption('Between F and C, the image is real, inverted and twice the size', false)]),
+      b.slide(true, [b.heading('Snell’s law, then total internal reflection'), b.placed(...optics('snell', true), area), b.caption('Traced by Snell’s law at every surface, with the angles measured')]),
+      b.slide(true, [b.heading('A prism spreads white light'), b.placed(...optics('prism', true), area), b.caption('Glass bends blue more than red: each color has its own index')]),
     ])
   },
   geometry() {
