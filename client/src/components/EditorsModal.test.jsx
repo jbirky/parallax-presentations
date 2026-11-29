@@ -37,6 +37,14 @@ beforeEach(() => {
 })
 
 describe('the Editors dialog', () => {
+  it('tells the owner what a newcomer joining earns them, when there is a reward', () => {
+    const base = { role: 'owner', you: 'u-owner', people: [ownerPerson], inviteToken: token }
+    const { el } = render({ access: { ...base, inviteRewardDays: 30 } })
+    expect(el.querySelector('[data-testid="invite-reward"]').textContent).toContain('a free month of Pro')
+    const off = render({ access: { ...base, inviteRewardDays: 0 } })
+    expect(off.el.querySelector('[data-testid="invite-reward"]')).toBeNull()
+  })
+
   it('shows the owner the invite link, and everyone who edits', () => {
     const { el, button, root } = render({ access: { role: 'owner', you: 'u-owner', inviteToken: token, people: [ownerPerson, editorPerson] } })
     expect(el.querySelector('input[aria-label="Invite link"]').value).toBe(inviteUrl(token))

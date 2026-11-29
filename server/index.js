@@ -38,6 +38,7 @@ const { uploadQuota, storageUsedBytes, teamStorageUsedBytes, teamStorageBytes } 
 const collaboration = require('./services/collaboration')
 const teams = require('./services/teams')
 const accountDeletion = require('./services/account-deletion')
+const inviteRewards = require('./services/invite-rewards')
 const { writeAccountExport } = require('./services/account-export')
 const emailService = require('./services/email')
 const { teamInviteEmail } = require('./services/team-invite-email')
@@ -627,9 +628,13 @@ async function provisionClerkUser(clerkId) {
   const cached = provisionCache.get(clerkId)
   if (cached && Date.now() - cached.cachedAt < PROVISION_TTL) return cached
 
-  const { rows } = await storage.query('SELECT id, plan FROM users WHERE auth_id = $1', [clerkId])
+  const { rows } = await storage.query('SELECT id, plan, plan_expires_at FROM users WHERE auth_id = $1', [clerkId])
   if (rows.length) {
-    const found = { id: rows[0].id, plan: rows[0].plan, cachedAt: Date.now() }
+    let plan = rows[0].plan
+    // Pro from invite rewards that has ended (services/invite-rewards.js)
+    if (rows[0].plan_expires_at && rows[0].plan_expires_at <= new Date()
+      && (await inviteRewards.expireRewards(storage, { userId: rows[0].id })).length) plan = 'free'
+    const found = { id: rows[0].id, plan, cachedAt: Date.now() }
     provisionCache.set(clerkId, found)
     return found
   }
@@ -918,6 +923,9 @@ app.get('/api/me', async (req, res) => {
       survey: { pending: !req.isGuest && !!req.userId && await signupSurvey.isPending(storage, req.userId) },
       // When the account is to be deleted, if its owner asked (services/account-deletion.js)
       deletionScheduledAt: await deletionScheduledAt(req.userId),
+      // Pro earned by bringing people in through invite links: { days,
+      // planExpiresAt, joined }, or null (services/invite-rewards.js)
+      inviteRewards: req.isGuest ? null : await inviteRewards.rewardSummary(storage, req.userId),
     })
   } catch (err) { res.status(500).json({ error: safeErrorMessage(err) }) }
 })
@@ -2661,6 +2669,9 @@ app.get('/api/presentations/:id/collaborators', requireValidId(), deckAccess(), 
     res.json({
       role: req.deck.role, you: req.userId, people, inviteToken, teamId: req.deck.teamId || null, teamRole: req.deck.teamRole || null,
       locked, lockedMessage: locked ? deckLocks.lockedMessage(req.deck.ownerPlan, { own: req.deck.ownerId === req.userId }) : null,
+      // Days of Pro its owner gets for each newcomer who joins through the
+      // invite link (services/invite-rewards.js); 0 when there's no reward
+      inviteRewardDays: req.deck.ownerId === req.userId && !req.deck.teamId ? inviteRewards.rewardDays() : 0,
     })
   } catch (err) {
     res.status(500).json({ error: safeErrorMessage(err) })
@@ -2719,7 +2730,15 @@ app.post('/api/invites/:token/accept', requireValidId('token'), async (req, res)
   try {
     const joined = await collaboration.acceptInvite(storage, req.params.token, req.userId)
     if (!joined) return res.status(404).json({ error: 'This invite link has been turned off or replaced.' })
-    res.json(joined)
+    const { added, ...rest } = joined
+    // Someone new to Parallax, brought in by the link, earns its owner Pro
+    if (added && !req.isGuest) {
+      try {
+        const reward = await inviteRewards.rewardInvite(storage, { presentationId: joined.id, inviteeId: req.userId })
+        if (reward?.inviterAuthId) provisionCache.delete(reward.inviterAuthId)
+      } catch (err) { console.error('Invite reward failed:', err.message) }
+    }
+    res.json(rest)
   } catch (err) {
     res.status(500).json({ error: safeErrorMessage(err) })
   }
@@ -4721,6 +4740,18 @@ if (IS_CLOUD) {
       console.error('Account deletion sweep error:', err.message)
     } finally {
       sweepingAccounts = false
+    }
+  }, 60 * 60 * 1000)
+
+  // Reward Pro that has ended goes back to Free (services/invite-rewards.js)
+  setInterval(async () => {
+    if (!storage.query) return
+    try {
+      const ended = await inviteRewards.expireRewards(storage)
+      ended.forEach(authId => provisionCache.delete(authId))
+      if (ended.length) console.log(`Cleanup: ${ended.length} invite-reward Pro plans ended`)
+    } catch (err) {
+      console.error('Invite reward sweep error:', err.message)
     }
   }, 60 * 60 * 1000)
 

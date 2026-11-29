@@ -166,3 +166,28 @@ describe('the sign-up questions on the dashboard', () => {
     act(() => page.root.unmount())
   })
 })
+
+describe('Pro earned through invite links', () => {
+  const until = new Date(Date.now() + 40 * 24 * 3600 * 1000).toISOString()
+  const rewarded = { id: 'u-me', plan: 'pro', planName: 'Pro', limits: { maxPresentations: null }, presentationCount: 1, billing: false,
+    inviteRewards: { days: 30, planExpiresAt: until, joined: 2 } }
+  const note = el => [...el.querySelectorAll('.home-note')].find(n => n.textContent.includes('invite links'))
+
+  it('says until when, and goes once dismissed', async () => {
+    localStorage.removeItem('parallax.rewardNoteSeen')
+    api.getMe.mockResolvedValueOnce(rewarded)
+    const page = await render()
+    expect(note(page.el).textContent).toContain('2 people who joined')
+    expect(note(page.el).textContent).toContain('Each newcomer adds a month')
+    await act(async () => [...note(page.el).querySelectorAll('button')].find(b => b.textContent === 'Got it').click())
+    expect(note(page.el)).toBeUndefined()
+    expect(localStorage.getItem('parallax.rewardNoteSeen')).toBe(until)
+    act(() => page.root.unmount())
+  })
+
+  it('isn\'t shown without reward Pro', async () => {
+    const page = await render()
+    expect(note(page.el)).toBeUndefined()
+    act(() => page.root.unmount())
+  })
+})

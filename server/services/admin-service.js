@@ -195,7 +195,7 @@ async function setUserPlan(storage, planLimits, userId, plan) {
       SELECT u.id, COALESCE(u.plan, 'free') AS plan, u.auth_id, u.stripe_subscription_id IS NOT NULL AS has_subscription
         FROM users u WHERE u.id = $1 AND ${ACCOUNT} FOR UPDATE
     ), changed AS (
-      UPDATE users u SET plan = $2 FROM target WHERE u.id = target.id RETURNING u.id
+      UPDATE users u SET plan = $2, plan_expires_at = NULL FROM target WHERE u.id = target.id RETURNING u.id
     ), unexpired AS (
       UPDATE presentations SET expires_at = NULL
        WHERE $3::boolean AND expires_at IS NOT NULL AND user_id IN (SELECT id FROM changed) RETURNING id

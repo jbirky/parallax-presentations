@@ -28,6 +28,9 @@ async function startCloudServer() {
     // Clerk's Frontend API is https://clerk.parallax.test (server/mcp/oauth.js)
     CLERK_PUBLISHABLE_KEY: 'pk_test_' + Buffer.from('clerk.parallax.test$').toString('base64'),
     SLIDES_DATA_DIR: path.join(tmp, 'data'), SLIDES_UPLOADS_DIR: path.join(tmp, 'uploads'),
+    // Joining through an invite link doesn't earn the owner Pro, so owners
+    // stay on Free; invite-rewards.test.js turns it on
+    PARALLAX_INVITE_REWARD_DAYS: '0',
   })
   delete process.env.PARALLAX_STORAGE
   delete process.env.PARALLAX_PUBLIC_URL

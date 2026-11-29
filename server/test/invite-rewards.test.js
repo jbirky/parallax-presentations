@@ -1,0 +1,114 @@
+// Invite rewards (services/invite-rewards.js): someone new who joins through
+// an invite link earns the presentation's owner a month of Pro. Against a
+// real Postgres, like collaboration.test.js; skipped without TEST_DATABASE_URL.
+
+const { describe, it, before, after } = require('node:test')
+const assert = require('node:assert/strict')
+const { DB, startCloudServer } = require('./helpers')
+
+const skip = DB ? false : 'TEST_DATABASE_URL is not set'
+const DAY = 24 * 3600 * 1000
+
+describe('invite rewards', { skip }, () => {
+  let t, call, pool, userId, createDeck
+
+  before(async () => {
+    t = await startCloudServer()
+    ;({ call, pool, userId, createDeck } = t)
+    process.env.PARALLAX_INVITE_REWARD_DAYS = '30'
+  })
+  after(() => { process.env.PARALLAX_INVITE_REWARD_DAYS = '0'; t?.stop() })
+
+  async function sharedDeck(owner) {
+    assert.equal((await call(owner, 'GET', '/api/me')).status, 200)
+    const deck = await createDeck(owner, `Rewarded ${owner}`)
+    const token = (await call(owner, 'POST', `/api/presentations/${deck}/invite`)).body.inviteToken
+    return { deck, token }
+  }
+  const join = async (who, token) => {
+    assert.equal((await call(who, 'GET', '/api/me')).status, 200)
+    return call(who, 'POST', `/api/invites/${token}/accept`)
+  }
+  const account = async who => (await pool.query('SELECT plan, plan_expires_at FROM users WHERE auth_id = $1', [who])).rows[0]
+
+  it('gives the owner a month of Pro when a newcomer joins, once per newcomer', async () => {
+    const owner = t.user('rw-owner'), newcomer = t.user('rw-new')
+    const { deck, token } = await sharedDeck(owner)
+    assert.equal((await call(owner, 'GET', `/api/presentations/${deck}/collaborators`)).body.inviteRewardDays, 30)
+
+    const joined = await join(newcomer, token)
+    assert.deepEqual(joined.body, { id: deck, title: `Rewarded ${owner}`, role: 'editor' })
+    let a = await account(owner)
+    assert.equal(a.plan, 'pro')
+    const until = a.plan_expires_at.getTime()
+    assert.ok(Math.abs(until - (Date.now() + 30 * DAY)) < 60 * 1000)
+
+    const me = (await call(owner, 'GET', '/api/me')).body
+    assert.equal(me.plan, 'pro')
+    assert.equal(me.inviteRewards.joined, 1)
+    assert.equal(me.inviteRewards.planExpiresAt, a.plan_expires_at.toISOString())
+
+    // Joining again, or another of the owner's decks, adds nothing
+    await join(newcomer, token)
+    const other = await sharedDeck(owner)
+    await join(newcomer, other.token)
+    assert.equal((await account(owner)).plan_expires_at.getTime(), until)
+
+    // A second newcomer stacks another month
+    await join(t.user('rw-new2'), token)
+    a = await account(owner)
+    assert.ok(Math.abs(a.plan_expires_at.getTime() - (until + 30 * DAY)) < 60 * 1000)
+  })
+
+  it('does not reward accounts older than a day', async () => {
+    const owner = t.user('rw-owner2'), old = t.user('rw-old')
+    const { token } = await sharedDeck(owner)
+    await call(old, 'GET', '/api/me')
+    await pool.query("UPDATE users SET created_at = NOW() - interval '3 days' WHERE auth_id = $1", [old])
+    assert.equal((await join(old, token)).status, 200)
+    assert.equal((await account(owner)).plan, 'free')
+  })
+
+  it('caps stacked Pro at a year ahead', async () => {
+    const owner = t.user('rw-owner3')
+    const { token } = await sharedDeck(owner)
+    await pool.query("UPDATE users SET plan = 'pro', plan_expires_at = NOW() + interval '360 days' WHERE auth_id = $1", [owner])
+    await join(t.user('rw-cap'), token)
+    const until = (await account(owner)).plan_expires_at.getTime()
+    assert.ok(Math.abs(until - (Date.now() + 365 * DAY)) < 60 * 1000)
+  })
+
+  it('records but does not apply a reward to a paid or admin-given plan', async () => {
+    const owner = t.user('rw-paid')
+    const { token } = await sharedDeck(owner)
+    await pool.query("UPDATE users SET plan = 'pro', plan_expires_at = NULL WHERE auth_id = $1", [owner])
+    await join(t.user('rw-paid-new'), token)
+    const a = await account(owner)
+    assert.equal(a.plan, 'pro')
+    assert.equal(a.plan_expires_at, null)
+    const { rows } = await pool.query('SELECT granted_until FROM invite_rewards WHERE inviter_id = $1', [await userId(owner)])
+    assert.deepEqual(rows, [{ granted_until: null }])
+  })
+
+  it('puts ended reward Pro back on Free', async () => {
+    const owner = t.user('rw-ended')
+    await call(owner, 'GET', '/api/me')
+    await pool.query("UPDATE users SET plan = 'pro', plan_expires_at = NOW() - interval '1 minute' WHERE auth_id = $1", [owner])
+    const { expireRewards } = require('../services/invite-rewards')
+    const ended = await expireRewards({ query: (...a) => pool.query(...a) })
+    assert.ok(ended.includes(owner))
+    assert.deepEqual(await account(owner), { plan: 'free', plan_expires_at: null })
+  })
+
+  it('is off with PARALLAX_INVITE_REWARD_DAYS=0', async () => {
+    const owner = t.user('rw-off')
+    const { deck, token } = await sharedDeck(owner)
+    process.env.PARALLAX_INVITE_REWARD_DAYS = '0'
+    try {
+      assert.equal((await call(owner, 'GET', `/api/presentations/${deck}/collaborators`)).body.inviteRewardDays, 0)
+      await join(t.user('rw-off-new'), token)
+      assert.equal((await account(owner)).plan, 'free')
+      assert.equal((await call(owner, 'GET', '/api/me')).body.inviteRewards, null)
+    } finally { process.env.PARALLAX_INVITE_REWARD_DAYS = '30' }
+  })
+})

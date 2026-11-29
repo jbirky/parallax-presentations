@@ -17,6 +17,7 @@ import BeamerImportModal from '../components/BeamerImportModal'
 import TeamsModal from '../components/TeamsModal'
 import AiTokensModal from '../components/AiTokensModal'
 import AccountDataModal, { formatDay } from '../components/AccountDataModal'
+
 import TeamSpaceView from '../components/TeamSpaceView'
 import DeckBrowser from '../components/DeckBrowser'
 import MoveDeckModal, { teamsToAddTo } from '../components/MoveDeckModal'
@@ -24,6 +25,15 @@ import DeckTile, { tileSlide } from '../components/DeckTile'
 import SignupSurvey from '../components/SignupSurvey'
 import { applyCitationNumbering } from '../utils/citationIndex'
 const isCloud = import.meta.env.VITE_PARALLAX_MODE === 'cloud'
+
+// The invite-reward note stays hidden until the Pro it names changes
+const REWARD_NOTE_KEY = 'parallax.rewardNoteSeen'
+function rewardNoteHidden(until) {
+  try { return localStorage.getItem(REWARD_NOTE_KEY) === until } catch { return false }
+}
+function hideRewardNote(until) {
+  try { localStorage.setItem(REWARD_NOTE_KEY, until) } catch {}
+}
 
 const TRANSITIONS = ['none', 'fade', 'slide', 'convex', 'concave', 'zoom']
 
@@ -730,6 +740,18 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
          <div className="home-note" role="status">
            Your account will be deleted on {formatDay(planInfo.deletionScheduledAt)}.
            <button className="btn btn-primary home-note-btn" onClick={() => setAccountData(true)}>Keep my account</button>
+         </div>
+       )}
+       {/* Pro earned through invite links (server/services/invite-rewards.js), until dismissed */}
+       {isCloud && planInfo?.inviteRewards?.planExpiresAt && !rewardNoteHidden(planInfo.inviteRewards.planExpiresAt) && (
+         <div className="home-note" role="status">
+           You have Pro until {formatDay(planInfo.inviteRewards.planExpiresAt)}, thanks to {planInfo.inviteRewards.joined === 1
+             ? 'someone who joined' : `${planInfo.inviteRewards.joined} people who joined`} through your invite links.
+           Each newcomer adds {planInfo.inviteRewards.days === 30 ? 'a month' : `${planInfo.inviteRewards.days} days`}.
+           <button className="btn btn-secondary home-note-btn" onClick={() => {
+             hideRewardNote(planInfo.inviteRewards.planExpiresAt)
+             setPlanInfo(p => ({ ...p }))
+           }}>Got it</button>
          </div>
        )}
        {/* The sign-up questions, until they've answered one (not for guests or self-hosted) */}

@@ -191,7 +191,8 @@ async function describeInvite(storage, token, userId) {
 }
 
 // Makes userId an editor of the presentation the token is for: { id, title,
-// role }, or null when no presentation has the token. The owner stays owner.
+// role, added }, or null when no presentation has the token. The owner stays
+// owner. added: whether userId wasn't an editor already.
 async function acceptInvite(storage, token, userId) {
   const { rows } = await storage.query(
     'SELECT id, title, user_id FROM presentations WHERE invite_token = $1 AND is_template = false',
@@ -199,12 +200,12 @@ async function acceptInvite(storage, token, userId) {
   )
   if (!rows.length) return null
   const { id, title, user_id: ownerId } = rows[0]
-  if (ownerId === userId) return { id, title, role: 'owner' }
-  await storage.query(
+  if (ownerId === userId) return { id, title, role: 'owner', added: false }
+  const { rowCount } = await storage.query(
     'INSERT INTO presentation_collaborators (presentation_id, user_id) VALUES ($1, $2) ON CONFLICT DO NOTHING',
     [id, userId]
   )
-  return { id, title, role: 'editor' }
+  return { id, title, role: 'editor', added: rowCount > 0 }
 }
 
 async function removeCollaborator(storage, id, userId) {
