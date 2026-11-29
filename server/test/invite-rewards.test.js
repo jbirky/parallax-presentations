@@ -84,13 +84,19 @@ describe('invite rewards', { skip }, () => {
     assert.equal((await account(old)).plan, 'free')
   })
 
-  it('caps stacked Pro at a year ahead', async () => {
+  it('caps stacked Pro at 90 days ahead, without shortening a longer end', async () => {
     const owner = t.user('rw-owner3')
     const { token } = await sharedDeck(owner)
-    await pool.query("UPDATE users SET plan = 'pro', plan_expires_at = NOW() + interval '360 days' WHERE auth_id = $1", [owner])
+    await pool.query("UPDATE users SET plan = 'pro', plan_expires_at = NOW() + interval '80 days' WHERE auth_id = $1", [owner])
     await join(t.user('rw-cap'), token)
     const until = (await account(owner)).plan_expires_at.getTime()
-    assert.ok(Math.abs(until - (Date.now() + 365 * DAY)) < 60 * 1000)
+    assert.ok(Math.abs(until - (Date.now() + 90 * DAY)) < 60 * 1000)
+
+    // Pro given for longer (from /admin) keeps its end
+    await pool.query("UPDATE users SET plan_expires_at = NOW() + interval '200 days' WHERE auth_id = $1", [owner])
+    const before = (await account(owner)).plan_expires_at.getTime()
+    await join(t.user('rw-cap2'), token)
+    assert.equal((await account(owner)).plan_expires_at.getTime(), before)
   })
 
   it('records but does not apply a reward to a paid or admin-given plan', async () => {

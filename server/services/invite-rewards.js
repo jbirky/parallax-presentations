@@ -6,7 +6,8 @@
 // - "New" means the account was made less than NEW_ACCOUNT_HOURS before it
 //   joined, and has never rewarded anyone (invite_rewards is keyed by invitee).
 // - Rewards stack, from whichever is later of now and the Pro already earned,
-//   up to MAX_AHEAD_DAYS ahead.
+//   up to MAX_AHEAD_DAYS ahead. A longer end already there (Pro given from
+//   /admin for a set time) is never shortened.
 // - Either of them already on a paid plan, an admin-given plan or any plan other
 //   than Free or reward Pro keeps it; the reward is recorded, not applied.
 // - Team presentations don't reward: their editors join through the team.
@@ -15,7 +16,7 @@
 
 const REWARD_PLAN = 'pro'
 const NEW_ACCOUNT_HOURS = 24
-const MAX_AHEAD_DAYS = 365
+const MAX_AHEAD_DAYS = 90
 
 function rewardDays() {
   const days = parseInt(process.env.PARALLAX_INVITE_REWARD_DAYS ?? '30', 10)
@@ -59,8 +60,9 @@ async function rewardInvite(storage, { presentationId, inviteeId }) {
 async function addProDays(storage, userId, days) {
   const { rows } = await storage.query(
     `UPDATE users SET plan = $2,
-            plan_expires_at = LEAST(GREATEST(COALESCE(plan_expires_at, NOW()), NOW()) + make_interval(days => $3),
-                                    NOW() + make_interval(days => $4))
+            plan_expires_at = GREATEST(COALESCE(plan_expires_at, NOW()),
+                                       LEAST(GREATEST(COALESCE(plan_expires_at, NOW()), NOW()) + make_interval(days => $3),
+                                             NOW() + make_interval(days => $4)))
       WHERE id = $1 AND stripe_subscription_id IS NULL
         AND (COALESCE(plan, 'free') = 'free' OR (plan = $2 AND plan_expires_at IS NOT NULL))
       RETURNING plan_expires_at, auth_id`,

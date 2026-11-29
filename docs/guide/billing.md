@@ -93,7 +93,7 @@ A Team subscription pays for a number of seats, at least 3. Every member and adm
 
 When you invite a co-author or advisor to edit one of your presentations, and they're new to Parallax, you both get a month of Pro once they sign up and join through your invite link (**Editors › Turn on invite link** in the editor). The invitation page tells them before they accept.
 
-- Each newcomer adds a month, starting from when your current Pro ends. You can earn up to a year ahead.
+- Each newcomer adds a month, starting from when your current Pro ends. You can earn up to 90 days ahead; past that, newcomers still get their own month.
 - Only accounts made in the last day count, and each person counts once, for whoever invited them first.
 - Presentations in a team don't earn it: their editors join through the team.
 - If either of you already pays for Pro, or is on Team or Institution, that plan stays as it is.
