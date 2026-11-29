@@ -67,6 +67,8 @@ describe('the gallery', () => {
     assert.match(nav, /href="https:\/\/github\.com\/jbirky\/parallax-presentations" target="_blank" rel="noopener noreferrer">GitHub</)
     assert.match(nav, /<a class="btn" href="\/sign-in">Sign in<\/a>/)
     assert.ok(nav.indexOf('id="theme-toggle"') < nav.indexOf('>Sign in</a>'))
+    // As wide as the landing page
+    assert.match(html, /\.wrap \{ max-width: 1340px; padding-inline: clamp\(16px, 3vw, 40px\); \}/)
   })
 
   it('lists each plugin with what search, the categories and sorting read', () => {

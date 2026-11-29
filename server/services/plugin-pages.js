@@ -86,6 +86,8 @@ async function renderReadme(markdown, { owner, repo, commit }) {
 // --- The gallery ---
 
 const GALLERY_STYLES = `
+  /* As wide as the landing page (.lp-wrap in client/src/index.css), header and footer too */
+  .wrap { max-width: 1340px; padding-inline: clamp(16px, 3vw, 40px); }
   .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
   .toolbar input, .toolbar select { min-height: 48px; padding: 0 14px; font: inherit; font-size: 15px; color: var(--text); background: transparent; border: 1.5px solid var(--edge); border-radius: 0; }
   .toolbar select { cursor: pointer; }
