@@ -66,15 +66,23 @@ describe('the landing page', () => {
     expect(el.querySelector('.lp-nav [data-eye="red"]').getAttribute('transform')).toBe('translate(-6 0)')
   })
 
-  it('shows the examples by field', async () => {
+  it('shows the examples by field, six to a page', async () => {
     await mount()
-    expect([...el.querySelectorAll('a.lp-card')].map(a => a.getAttribute('href'))).toEqual(EXAMPLES.map(e => `/examples/${e.slug}`))
-    expect(cards()).toEqual(EXAMPLES.map(e => e.title))
+    expect([...el.querySelectorAll('a.lp-card')].map(a => a.getAttribute('href'))).toEqual(EXAMPLES.slice(0, 6).map(e => `/examples/${e.slug}`))
+    const pages = Math.ceil(EXAMPLES.length / 6)
+    expect(el.querySelectorAll('.lp-pager [aria-label^="Examples page"]')).toHaveLength(pages)
+    expect(el.querySelector('[aria-label="Previous examples"]').disabled).toBe(true)
+    await act(async () => el.querySelector('[aria-label="Next examples"]').click())
+    expect(cards()).toEqual(EXAMPLES.slice(6, 12).map(e => e.title))
+    expect(el.querySelector('[aria-label="Examples page 2"]').getAttribute('aria-current')).toBe('page')
+    await act(async () => el.querySelector(`[aria-label="Examples page ${pages}"]`).click())
+    expect(cards()).toEqual(EXAMPLES.slice((pages - 1) * 6).map(e => e.title))
+    // A filter starts again from its first page
     await act(async () => button('Physics').click())
-    expect(cards()).toEqual(EXAMPLES.filter(e => e.field === 'Physics').map(e => e.title))
+    expect(cards()).toEqual(EXAMPLES.filter(e => e.field === 'Physics').slice(0, 6).map(e => e.title))
     expect(button('Physics').getAttribute('aria-pressed')).toBe('true')
     await act(async () => button('All').click())
-    expect(cards()).toHaveLength(EXAMPLES.length)
+    expect(cards()).toEqual(EXAMPLES.slice(0, 6).map(e => e.title))
   })
 
   // The site's own pages link to the home tab's sections (services/site-pages.js)
