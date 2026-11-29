@@ -40793,7 +40793,7 @@ var equilibrium_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
    and producer's surplus shaded, the equilibrium price and quantity marked.
    Section slides show a price missing by less each period until it settles.
    Presented, both are drawn in left to right as their slide opens, once, in
-   little over a second: before the server's thumbnails are taken.
+   under a second: before the server's thumbnails are taken.
    Everywhere else (the editor, thumbnails, the PDF, print, reduced motion,
    reveal's overview) they're the finished drawing.
 
@@ -40899,7 +40899,7 @@ var equilibrium_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
   pointer-events: none;
   background: var(--eq-market) 0 0 / 396px 360px no-repeat;
 }
-.deck-theme-equilibrium.reveal:not(.overview) .slides section.px-slide.present[data-layout=title]:not([data-own-background])::after { animation: equilibrium-draw 1s cubic-bezier(0.45, 0.1, 0.3, 1) 0.1s both; }
+.deck-theme-equilibrium.reveal:not(.overview) .slides section.px-slide.present[data-layout=title]:not([data-own-background])::after { animation: equilibrium-draw 0.8s cubic-bezier(0.45, 0.1, 0.3, 1) 0.05s both; }
 .deck-theme-equilibrium.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2),
 .deck-theme-equilibrium .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2) {
   box-sizing: border-box;
@@ -40958,7 +40958,7 @@ var equilibrium_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
   pointer-events: none;
   background: var(--eq-ticker) 0 0 / 860px 112px no-repeat;
 }
-.deck-theme-equilibrium.reveal:not(.overview) .slides section.px-slide.present[data-layout=section-header]:not([data-own-background])::after { animation: equilibrium-draw 1.05s linear 0.1s both; }
+.deck-theme-equilibrium.reveal:not(.overview) .slides section.px-slide.present[data-layout=section-header]:not([data-own-background])::after { animation: equilibrium-draw 0.8s linear 0.05s both; }
 /* The layout's rule, in gold */
 .deck-theme-equilibrium.px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"],
 .deck-theme-equilibrium .px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"] { fill: #ffc857; }
@@ -41107,9 +41107,11 @@ var equilibrium_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 .deck-theme-equilibrium.px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]),
 .deck-theme-equilibrium .px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]) { color: #b23c1e !important; }
 
-/* Shapes' labels in the text face */
+/* Shapes' labels, and an equation's, in the text face */
 .deck-theme-equilibrium.px-slide text:is([style*="font-family:inherit"], [style*="font-family: inherit"]),
 .deck-theme-equilibrium .px-slide text:is([style*="font-family:inherit"], [style*="font-family: inherit"]) { font-family: 'Source Sans 3', sans-serif !important; }
+.deck-theme-equilibrium.px-slide .pxeq,
+.deck-theme-equilibrium .px-slide .pxeq { font-family: 'Source Sans 3', sans-serif !important; }
 
 /* Inline code: a figure on a paper label */
 .deck-theme-equilibrium .px-text :not(pre) > code {
