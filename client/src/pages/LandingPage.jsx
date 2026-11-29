@@ -622,13 +622,10 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                   <button type="button" className="lp-logo" aria-label="Parallax" onClick={() => goTo('top')}><Wordmark id="footer" wordClass="lp-word" /><BetaBadge /></button>
                   <p>Parallax is in beta, so features may change. Tell us what breaks and what you’d like next.</p>
                 </div>
+                {/* The nav's tabs, in its order (the home tab's sections are in its Sections menu) */}
                 <div><h4>Product</h4><ul>
-                  <li><button type="button" onClick={() => goTo('features')}>Features</button></li>
-                  <li><button type="button" onClick={() => goTo('examples')}>Examples</button></li>
                   {templates.length > 0 && <li><button type="button" onClick={() => { track('templates', { from: 'footer' }); switchTab('templates') }}>Templates</button></li>}
-                  <li><button type="button" onClick={() => goTo('workflow')}>How it works</button></li>
-                  <li><button type="button" onClick={() => { track('ai-agents', { from: 'footer' }); goTo('ai') }}>AI agents</button></li>
-                  <li><button type="button" onClick={() => { track('install', { from: 'footer' }); goTo('install') }}>Download</button></li>
+                  <li><a href="/plugins" onClick={() => track('plugins', { from: 'footer' })}>Plugins</a></li>
                   <li><button type="button" onClick={() => { track('tutorials', { from: 'footer' }); switchTab('tutorials') }}>Tutorials</button></li>
                   <li><button type="button" onClick={() => { track('docs', { from: 'footer' }); switchTab('docs') }}>Docs</button></li>
                 </ul></div>

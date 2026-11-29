@@ -376,9 +376,17 @@ describe('what sets Parallax apart', () => {
     expect(ways.map(w => w.querySelector('a').getAttribute('href'))).toEqual(['https://github.com/jbirky/parallax-agent', '#docs/tutorials/ai-access', '#docs/tutorials/ai-collaborators'])
     expect(ways[0].querySelector('a').getAttribute('target')).toBe('_blank')
     expect(el.querySelector('.lp-agents-more a').getAttribute('href')).toBe('#docs/tutorials/ai-agents')
-    // The footer leads to it; the nav no longer does
+    // The nav's Sections menu leads to it, not a tab of its own
     expect([...el.querySelectorAll('.lp-links button')].map(b => b.textContent)).not.toContain('AI agents')
-    expect([...el.querySelectorAll('.lp-footer button')].map(b => b.textContent)).toContain('AI agents')
+  })
+
+  it('lists the nav’s tabs in the footer’s Product column', async () => {
+    await mount()
+    const product = [...el.querySelectorAll('.lp-footer-cols > div')].find(d => d.querySelector('h4')?.textContent === 'Product')
+    const tabs = [...el.querySelectorAll('.lp-links > button:not(.lp-theme):not(.lp-signin), .lp-links > a')]
+      .map(b => b.textContent).filter(t => t !== 'GitHub')
+    expect([...product.querySelectorAll('li')].map(li => li.textContent)).toEqual(tabs)
+    expect(product.querySelector('a').getAttribute('href')).toBe('/plugins')
   })
 
   it('compares Parallax with the tools people use', async () => {
