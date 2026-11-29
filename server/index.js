@@ -219,6 +219,7 @@ if (isR2Enabled()) {
 
 // ---- Docs API (public, before auth) ----
 
+const { buildIndex: buildDocsIndex, searchDocs } = require('./services/docs-search')
 const DOCS_DIR = path.join(__dirname, '..', 'docs')
 
 // The docs' page list, in groups, and where retired pages went: docs/nav.json,
@@ -227,6 +228,18 @@ app.get('/api/docs/sidebar', (req, res) => {
   const navFile = path.join(DOCS_DIR, 'nav.json')
   if (!fs.existsSync(navFile)) return res.json({ groups: [], redirects: {} })
   res.json(JSON.parse(fs.readFileSync(navFile, 'utf8')))
+})
+
+// Searching the docs, for the Docs tab's search box (services/docs-search.js)
+let docsIndex = null
+app.get('/api/docs/search', apiLimiter, (req, res) => {
+  try {
+    if (!docsIndex) docsIndex = fs.existsSync(path.join(DOCS_DIR, 'nav.json')) ? buildDocsIndex(DOCS_DIR) : []
+    res.json({ results: searchDocs(docsIndex, String(req.query.q || '').slice(0, 200)) })
+  } catch (err) {
+    console.error('Docs search error:', err.message)
+    res.status(500).json({ error: 'Search failed' })
+  }
 })
 
 app.get('/api/docs/:section/:page', (req, res) => {

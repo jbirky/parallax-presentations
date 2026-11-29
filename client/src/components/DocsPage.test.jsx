@@ -2,7 +2,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import DocsPage, { docsHref, docsSlug, docsTarget, docsRedirect } from './DocsPage'
+import DocsPage, { docsHref, docsSlug, docsTarget, docsRedirect, markWords } from './DocsPage'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
@@ -46,6 +46,43 @@ describe('the docs page', () => {
     expect(el.querySelector('.docs-sidebar-active').textContent).toBe('LaTeX and math')
     expect(docsRedirect('features/latex', SIDEBAR.redirects)).toBe('tutorials/using-latex')
     expect(docsRedirect('tutorials/graphs', SIDEBAR.redirects)).toBe('tutorials/graphs')
+  })
+
+  it('searches the docs, and opens a result at its heading', async () => {
+    const found = { results: [{ link: 'tutorials/using-latex', title: 'LaTeX and math', group: 'Text and math', heading: 'Using TikZ for diagrams', snippet: 'Draw with TikZ in a block.' }] }
+    const { el } = await open('guide/getting-started', () => response('# Page', 'text/plain; charset=utf-8'))
+    const fetch = vi.fn(url => url.startsWith('/api/docs/search')
+      ? response(JSON.stringify(found), 'application/json')
+      : response('# LaTeX and math\n\n## Using TikZ for diagrams\n\nText', 'text/plain; charset=utf-8'))
+    vi.stubGlobal('fetch', fetch)
+    vi.useFakeTimers()
+    const input = el.querySelector('.docs-search input')
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, 'tikz')
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    await act(async () => { vi.advanceTimersByTime(200) })
+    vi.useRealTimers()
+    await act(async () => {})
+    expect(fetch.mock.calls[0][0]).toBe('/api/docs/search?q=tikz')
+    // The groups give way to the results, the words marked
+    expect(el.querySelector('.docs-sidebar-section')).toBeNull()
+    const result = el.querySelector('.docs-search-result')
+    expect(result.textContent).toBe('LaTeX and math › Using TikZ for diagramsDraw with TikZ in a block.')
+    expect([...result.querySelectorAll('mark')].map(m => m.textContent)).toEqual(['TikZ', 'TikZ'])
+    await act(async () => result.click())
+    await act(async () => {})
+    expect(fetch.mock.calls.map(c => c[0])).toContain('/api/docs/tutorials/using-latex')
+    expect(el.querySelector('.docs-markdown h1').textContent).toBe('LaTeX and math')
+    // The results stay, to try another; clearing the search brings the groups back
+    expect(el.querySelector('.docs-search-result')).not.toBeNull()
+    await act(async () => el.querySelector('.docs-search-clear').click())
+    expect(el.querySelector('.docs-sidebar-active').textContent).toBe('LaTeX and math')
+  })
+
+  it('marks the words searched for without reading them as HTML', () => {
+    const parts = markWords('a <b>c</b> (x', '<b> (x')
+    expect(parts.filter(p => typeof p !== 'string').map(p => p.props.children)).toEqual(['<b>', '(x'])
   })
 
   it('fetches nothing but docs pages, whatever the URL says', async () => {
@@ -104,5 +141,23 @@ describe('the docs page', () => {
     expect(docsHref('/presentations/abc', 'tutorials')).toBeNull()
     expect(docsHref('name', 'tutorials')).toBeNull()
     expect(docsHref('../../etc/passwd', 'tutorials')).toBeNull()
+  })
+})
+
+describe('the docs’ Markdown', () => {
+  const render = async md => (await open('tutorials/x', () => response(md, 'text/plain; charset=utf-8'))).el.querySelector('.docs-markdown')
+
+  it('reads code in one or more backticks, as text', async () => {
+    const md = 'A value (`` `737 K` ``), then `a <b>` and `*not italic*`, then *italic*.\n\n## The `parallax` object\n\n| Key | Use |\n|---|---|\n| `a|b` | x |\n'
+    const el = await render(md)
+    expect([...el.querySelectorAll('code')].map(c => c.textContent)).toEqual(['`737 K`', 'a <b>', '*not italic*', 'parallax', 'a|b'])
+    expect(el.querySelector('em').textContent).toBe('italic')
+    expect(el.querySelector('h2').id).toBe('the-parallax-object')
+    expect(el.querySelectorAll('td').length).toBe(2)
+  })
+
+  it('lists indented items with the rest', async () => {
+    const el = await render('1. Choose it.\n2. Configure:\n   - **Labels**: on\n   - **Numbers**: off')
+    expect([...el.querySelectorAll('li')].map(li => li.textContent)).toEqual(['Choose it.', 'Configure:', 'Labels: on', 'Numbers: off'])
   })
 })

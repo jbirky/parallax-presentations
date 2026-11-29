@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Jessica Birky
 
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, Search, X } from 'lucide-react'
 
 // A heading's id, made as VitePress makes it, so #docs/<page>/<id> here and
 // <page>.html#<id> on the docs site go to the same heading: its text without
@@ -54,6 +54,18 @@ function renderMarkdown(md, page) {
     return `\n%%CODEBLOCK_${idx}%%\n`
   })
 
+  // and inline code, in runs of one or more backticks (`` `x` `` is `x` in
+  // code), so nothing in it is read as Markdown or HTML, nor a | in it as a
+  // table's column
+  const inlineCode = []
+  const inlineText = []
+  html = html.replace(/(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)/g, (_, ticks, code) => {
+    const text = /^ .* $/.test(code) && code.trim() ? code.slice(1, -1) : code
+    inlineText.push(`\`${text}\``)
+    inlineCode.push(`<code>${text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code>`)
+    return `%%INLINECODE_${inlineCode.length - 1}%%`
+  })
+
   // extract raw HTML blocks (divs, iframes, etc.)
   const htmlBlocks = []
   html = html.replace(/^(<(?:div|iframe|details|summary)[^>]*>[\s\S]*?<\/(?:div|iframe|details|summary)>)/gm, (block) => {
@@ -92,7 +104,7 @@ function renderMarkdown(md, page) {
   })
 
   // headings
-  html = html.replace(/^(#{1,4}) (.+)$/gm, (_, hashes, text) => `<h${hashes.length} id="${docsSlug(text)}">${text}</h${hashes.length}>`)
+  html = html.replace(/^(#{1,4}) (.+)$/gm, (_, hashes, text) => `<h${hashes.length} id="${docsSlug(text.replace(/%%INLINECODE_(\d+)%%/g, (__, i) => inlineText[i]))}">${text}</h${hashes.length}>`)
 
   // images
   html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" />')
@@ -101,7 +113,6 @@ function renderMarkdown(md, page) {
   html = html
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '<em>$1</em>')
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, text, href) => {
       const here = docsHref(href, page)
       return here ? `<a href="${here}">${text}</a>` : `<a href="${href}" target="_blank" rel="noopener">${text}</a>`
@@ -114,8 +125,9 @@ function renderMarkdown(md, page) {
   })
 
   // list items
-  html = html.replace(/^- (.+)$/gm, '<li>$1</li>')
-  html = html.replace(/^\d+\. (.+)$/gm, '<li>$1</li>')
+  // (an indented one, under another, as one of the list)
+  html = html.replace(/^[ \t]*- (.+)$/gm, '<li>$1</li>')
+  html = html.replace(/^[ \t]*\d+\. (.+)$/gm, '<li>$1</li>')
   html = html.replace(/((?:<li>.*<\/li>\n?)+)/g, '<ul>$1</ul>')
 
   // horizontal rules
@@ -138,6 +150,7 @@ function renderMarkdown(md, page) {
   htmlBlocks.forEach((block, i) => {
     html = html.replace(`%%HTMLBLOCK_${i}%%`, block)
   })
+  html = html.replace(/%%INLINECODE_(\d+)%%/g, (_, i) => inlineCode[i])
 
   return html
 }
@@ -151,6 +164,32 @@ export function docsRedirect(link, redirects = {}) {
   return redirects[link] || link
 }
 
+// `text` with the words searched for marked, as React nodes (never HTML)
+export function markWords(text, query) {
+  const words = String(query || '').toLowerCase().split(/\s+/).filter(Boolean)
+  if (!words.length) return [text]
+  const pattern = new RegExp(`(${words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi')
+  return String(text).split(pattern).map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part))
+}
+
+// The search box's results, a moment after typing stops
+function useDocsSearch(query) {
+  const [results, setResults] = useState(null)
+  useEffect(() => {
+    const q = query.trim()
+    if (!q) { setResults(null); return }
+    let stale = false
+    const timer = setTimeout(() => {
+      fetch(`/api/docs/search?q=${encodeURIComponent(q)}`)
+        .then(r => (r.ok ? r.json() : { results: [] }))
+        .then(data => { if (!stale) setResults(Array.isArray(data.results) ? data.results : []) })
+        .catch(() => { if (!stale) setResults([]) })
+    }, 150)
+    return () => { stale = true; clearTimeout(timer) }
+  }, [query])
+  return results
+}
+
 export default function DocsPage({ initialPage }) {
   const [sidebar, setSidebar] = useState(null)
   // initialPage may name a heading too (tutorials/media/audio), to scroll to
@@ -160,6 +199,8 @@ export default function DocsPage({ initialPage }) {
   const contentRef = useRef(null)
   const [content, setContent] = useState('')
   const [loading, setLoading] = useState(false)
+  const [query, setQuery] = useState('')
+  const results = useDocsSearch(query)
 
   useEffect(() => {
     fetch('/api/docs/sidebar').then(r => r.json()).then(setSidebar).catch(() => {})
@@ -199,11 +240,40 @@ export default function DocsPage({ initialPage }) {
     loadPage(activePage)
   }, [activePage, loadPage, sidebar])
 
+  // A search result: its page, at its heading
+  const openResult = r => {
+    setHeading(r.heading ? docsSlug(r.heading) : null)
+    loadPage(r.link)
+    contentRef.current?.scrollTo?.(0, 0)
+  }
+
   if (!sidebar) return <div style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)' }}>Loading docs...</div>
 
   return (
     <div className="docs-layout">
       <aside className="docs-sidebar">
+        <div className="docs-search">
+          <Search size={13} aria-hidden="true" />
+          <input type="search" value={query} placeholder="Search the docs" aria-label="Search the docs"
+            onChange={e => setQuery(e.target.value)}
+            onKeyDown={e => {
+              if (e.key === 'Escape' && query) { e.preventDefault(); e.stopPropagation(); setQuery('') }
+              if (e.key === 'Enter' && results?.length) openResult(results[0])
+            }} />
+          {query && <button type="button" className="docs-search-clear" aria-label="Clear the search" onClick={() => setQuery('')}><X size={12} /></button>}
+        </div>
+        {query.trim() ? (
+          <div className="docs-search-results" role="region" aria-label="Search results" aria-live="polite">
+            {results === null && <p className="docs-search-note">Searching…</p>}
+            {results?.length === 0 && <p className="docs-search-note">Nothing in the docs matches “{query.trim()}”.</p>}
+            {results?.map(r => (
+              <button key={`${r.link}#${r.heading || ''}`} type="button" className="docs-search-result" onClick={() => openResult(r)}>
+                <span className="docs-search-title">{markWords(r.title, query)}{r.heading && <> › {markWords(r.heading, query)}</>}</span>
+                <span className="docs-search-snippet">{markWords(r.snippet, query)}</span>
+              </button>
+            ))}
+          </div>
+        ) : <>
         {(sidebar.groups || []).map(group => (
           <div key={group.text} className="docs-sidebar-section">
             <div className="docs-sidebar-heading">{group.text}</div>
@@ -220,6 +290,7 @@ export default function DocsPage({ initialPage }) {
             ))}
           </div>
         ))}
+        </>}
       </aside>
       <main className="docs-content" ref={contentRef}>
         {loading
