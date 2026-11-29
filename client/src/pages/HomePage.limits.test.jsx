@@ -171,17 +171,25 @@ describe('Pro earned through invite links', () => {
   const until = new Date(Date.now() + 40 * 24 * 3600 * 1000).toISOString()
   const rewarded = { id: 'u-me', plan: 'pro', planName: 'Pro', limits: { maxPresentations: null }, presentationCount: 1, billing: false,
     inviteRewards: { days: 30, planExpiresAt: until, joined: 2 } }
-  const note = el => [...el.querySelectorAll('.home-note')].find(n => n.textContent.includes('invite links'))
+  const note = el => [...el.querySelectorAll('.home-note')].find(n => n.textContent.includes('invite link'))
 
   it('says until when, and goes once dismissed', async () => {
     localStorage.removeItem('parallax.rewardNoteSeen')
     api.getMe.mockResolvedValueOnce(rewarded)
     const page = await render()
     expect(note(page.el).textContent).toContain('2 people who joined')
-    expect(note(page.el).textContent).toContain('Each newcomer adds a month')
+    expect(note(page.el).textContent).toContain('Each newcomer you invite adds a month')
     await act(async () => [...note(page.el).querySelectorAll('button')].find(b => b.textContent === 'Got it').click())
     expect(note(page.el)).toBeUndefined()
     expect(localStorage.getItem('parallax.rewardNoteSeen')).toBe(until)
+    act(() => page.root.unmount())
+  })
+
+  it('welcomes someone who joined through an invite link', async () => {
+    localStorage.removeItem('parallax.rewardNoteSeen')
+    api.getMe.mockResolvedValueOnce({ ...rewarded, inviteRewards: { days: 30, planExpiresAt: until, joined: 0, welcomed: true } })
+    const page = await render()
+    expect(note(page.el).textContent).toContain('a welcome gift for joining through an invite link')
     act(() => page.root.unmount())
   })
 

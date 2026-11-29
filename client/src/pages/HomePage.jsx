@@ -745,9 +745,10 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
        {/* Pro earned through invite links (server/services/invite-rewards.js), until dismissed */}
        {isCloud && planInfo?.inviteRewards?.planExpiresAt && !rewardNoteHidden(planInfo.inviteRewards.planExpiresAt) && (
          <div className="home-note" role="status">
-           You have Pro until {formatDay(planInfo.inviteRewards.planExpiresAt)}, thanks to {planInfo.inviteRewards.joined === 1
-             ? 'someone who joined' : `${planInfo.inviteRewards.joined} people who joined`} through your invite links.
-           Each newcomer adds {planInfo.inviteRewards.days === 30 ? 'a month' : `${planInfo.inviteRewards.days} days`}.
+           You have Pro until {formatDay(planInfo.inviteRewards.planExpiresAt)}, {planInfo.inviteRewards.joined > 0
+             ? `thanks to ${planInfo.inviteRewards.joined === 1 ? 'someone who joined' : `${planInfo.inviteRewards.joined} people who joined`} through your invite links${planInfo.inviteRewards.welcomed ? ' and your own invitation' : ''}.`
+             : 'a welcome gift for joining through an invite link.'}
+           {' '}Each newcomer you invite adds {planInfo.inviteRewards.days === 30 ? 'a month' : `${planInfo.inviteRewards.days} days`}.
            <button className="btn btn-secondary home-note-btn" onClick={() => {
              hideRewardNote(planInfo.inviteRewards.planExpiresAt)
              setPlanInfo(p => ({ ...p }))

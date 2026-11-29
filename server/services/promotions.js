@@ -88,11 +88,11 @@ async function listTemporaryPlans(storage) {
 // --- Invite rewards ---
 
 // The latest `limit` rewards, newest first: { inviter, invitee, deck, days,
-// grantedUntil, createdAt }, and totals { rewards, applied, inviters }
+// grantedUntil, inviteeUntil, createdAt }, and totals { rewards, applied, inviters }
 async function listInviteRewards(storage, limit = 100) {
   const { rows } = await storage.query(
     `SELECT a.email AS inviter, b.email AS invitee, p.title AS deck, r.days,
-            r.granted_until AS "grantedUntil", r.created_at AS "createdAt"
+            r.granted_until AS "grantedUntil", r.invitee_until AS "inviteeUntil", r.created_at AS "createdAt"
        FROM invite_rewards r
        JOIN users a ON a.id = r.inviter_id
        JOIN users b ON b.id = r.invitee_id
@@ -105,7 +105,7 @@ async function listInviteRewards(storage, limit = 100) {
        FROM invite_rewards`
   )
   return {
-    rewards: rows.map(r => ({ ...r, grantedUntil: iso(r.grantedUntil), createdAt: iso(r.createdAt) })),
+    rewards: rows.map(r => ({ ...r, grantedUntil: iso(r.grantedUntil), inviteeUntil: iso(r.inviteeUntil), createdAt: iso(r.createdAt) })),
     totals: totals[0],
   }
 }

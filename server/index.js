@@ -2775,7 +2775,9 @@ app.get('/api/invites/:token', requireValidId('token'), async (req, res) => {
   try {
     const invite = await collaboration.describeInvite(storage, req.params.token, req.userId)
     if (!invite) return res.status(404).json({ error: 'This invite link has been turned off or replaced.' })
-    res.json(invite)
+    // Days of Pro joining gives someone new (services/invite-rewards.js)
+    const welcome = req.isGuest ? 0 : await inviteRewards.welcomeDays(storage, invite.id, req.userId)
+    res.json({ ...invite, welcomeDays: welcome })
   } catch (err) {
     res.status(500).json({ error: safeErrorMessage(err) })
   }
@@ -2792,6 +2794,10 @@ app.post('/api/invites/:token/accept', requireValidId('token'), async (req, res)
       try {
         const reward = await inviteRewards.rewardInvite(storage, { presentationId: joined.id, inviteeId: req.userId })
         if (reward?.inviterAuthId) provisionCache.delete(reward.inviterAuthId)
+        if (reward?.inviteeUntil) {
+          provisionCache.delete(req.authId)
+          rest.welcomeDays = reward.days
+        }
       } catch (err) { console.error('Invite reward failed:', err.message) }
     }
     res.json(rest)

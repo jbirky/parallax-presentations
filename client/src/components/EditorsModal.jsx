@@ -56,7 +56,7 @@ export default function EditorsModal({ presentationId, access, onChange, onClose
             </p>
             {access.inviteRewardDays > 0 && (
               <p style={{ ...muted, color: '#c4b5fd' }} data-testid="invite-reward">
-                Invite a co-author or advisor who’s new to Parallax: when they sign up and join, you get
+                Invite a co-author or advisor who’s new to Parallax: when they sign up and join, you both get
                 {access.inviteRewardDays === 30 ? ' a free month' : ` ${access.inviteRewardDays} free days`} of Pro.
               </p>
             )}

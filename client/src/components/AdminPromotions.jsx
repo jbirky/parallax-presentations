@@ -172,13 +172,13 @@ export default function AdminPromotions() {
         <h4 style={{ fontSize: 13, margin: '22px 0 4px' }}>Invite rewards</h4>
         <p style={ui.sub}>
           {data.rewardDays > 0
-            ? `A newcomer who joins through an invite link earns its owner ${data.rewardDays} days of Pro (PARALLAX_INVITE_REWARD_DAYS).`
+            ? `A newcomer who joins through an invite link gets ${data.rewardDays} days of Pro, and so does its owner (PARALLAX_INVITE_REWARD_DAYS).`
             : 'Switched off (PARALLAX_INVITE_REWARD_DAYS=0).'}
           {' '}{data.totals.rewards} so far, from {data.totals.inviters} inviter{data.totals.inviters === 1 ? '' : 's'}; {data.totals.applied} applied
           (the rest went to accounts that already had a paid or permanent plan).
         </p>
         {data.rewards.length > 0 && (
-          <Table head={['When', 'Inviter', 'Newcomer', 'Presentation', 'Pro until']}>
+          <Table head={['When', 'Inviter', 'Newcomer', 'Presentation', 'Inviter’s Pro until', 'Newcomer’s Pro until']} minWidth={720}>
             {data.rewards.map(r => (
               <tr key={`${r.invitee}-${r.createdAt}`}>
                 <td style={ui.td}>{day(r.createdAt)}</td>
@@ -186,6 +186,7 @@ export default function AdminPromotions() {
                 <td style={ui.td}>{r.invitee}</td>
                 <td style={ui.td}>{r.deck || '—'}</td>
                 <td style={ui.td}>{r.grantedUntil ? day(r.grantedUntil) : <span style={{ color: 'var(--text-muted)' }}>not applied</span>}</td>
+                <td style={ui.td}>{r.inviteeUntil ? day(r.inviteeUntil) : <span style={{ color: 'var(--text-muted)' }}>not applied</span>}</td>
               </tr>
             ))}
           </Table>

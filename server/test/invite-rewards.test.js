@@ -36,8 +36,21 @@ describe('invite rewards', { skip }, () => {
     const { deck, token } = await sharedDeck(owner)
     assert.equal((await call(owner, 'GET', `/api/presentations/${deck}/collaborators`)).body.inviteRewardDays, 30)
 
+    // The invite page tells the newcomer what joining gives them, and not the owner
+    await call(newcomer, 'GET', '/api/me')
+    assert.equal((await call(newcomer, 'GET', `/api/invites/${token}`)).body.welcomeDays, 30)
+    assert.equal((await call(owner, 'GET', `/api/invites/${token}`)).body.welcomeDays, 0)
+
     const joined = await join(newcomer, token)
-    assert.deepEqual(joined.body, { id: deck, title: `Rewarded ${owner}`, role: 'editor' })
+    assert.deepEqual(joined.body, { id: deck, title: `Rewarded ${owner}`, role: 'editor', welcomeDays: 30 })
+    // The newcomer has a month of Pro too, and is told so on the dashboard
+    const n = await account(newcomer)
+    assert.equal(n.plan, 'pro')
+    assert.ok(Math.abs(n.plan_expires_at.getTime() - (Date.now() + 30 * DAY)) < 60 * 1000)
+    const theirs = (await call(newcomer, 'GET', '/api/me')).body
+    assert.equal(theirs.plan, 'pro')
+    assert.deepEqual([theirs.inviteRewards.joined, theirs.inviteRewards.welcomed], [0, true])
+    assert.equal((await call(newcomer, 'GET', `/api/invites/${token}`)).body.welcomeDays, 0)
     let a = await account(owner)
     assert.equal(a.plan, 'pro')
     const until = a.plan_expires_at.getTime()
@@ -65,8 +78,10 @@ describe('invite rewards', { skip }, () => {
     const { token } = await sharedDeck(owner)
     await call(old, 'GET', '/api/me')
     await pool.query("UPDATE users SET created_at = NOW() - interval '3 days' WHERE auth_id = $1", [old])
+    assert.equal((await call(old, 'GET', `/api/invites/${token}`)).body.welcomeDays, 0)
     assert.equal((await join(old, token)).status, 200)
     assert.equal((await account(owner)).plan, 'free')
+    assert.equal((await account(old)).plan, 'free')
   })
 
   it('caps stacked Pro at a year ahead', async () => {
@@ -86,8 +101,9 @@ describe('invite rewards', { skip }, () => {
     const a = await account(owner)
     assert.equal(a.plan, 'pro')
     assert.equal(a.plan_expires_at, null)
-    const { rows } = await pool.query('SELECT granted_until FROM invite_rewards WHERE inviter_id = $1', [await userId(owner)])
-    assert.deepEqual(rows, [{ granted_until: null }])
+    const { rows } = await pool.query('SELECT granted_until, invitee_until IS NOT NULL AS welcomed FROM invite_rewards WHERE inviter_id = $1', [await userId(owner)])
+    assert.deepEqual(rows, [{ granted_until: null, welcomed: true }])
+    assert.equal((await account(t.user('rw-paid-new'))).plan, 'pro')
   })
 
   it('puts ended reward Pro back on Free', async () => {
@@ -106,8 +122,11 @@ describe('invite rewards', { skip }, () => {
     process.env.PARALLAX_INVITE_REWARD_DAYS = '0'
     try {
       assert.equal((await call(owner, 'GET', `/api/presentations/${deck}/collaborators`)).body.inviteRewardDays, 0)
+      await call(t.user('rw-off-new'), 'GET', '/api/me')
+      assert.equal((await call(t.user('rw-off-new'), 'GET', `/api/invites/${token}`)).body.welcomeDays, 0)
       await join(t.user('rw-off-new'), token)
       assert.equal((await account(owner)).plan, 'free')
+      assert.equal((await account(t.user('rw-off-new'))).plan, 'free')
       assert.equal((await call(owner, 'GET', '/api/me')).body.inviteRewards, null)
     } finally { process.env.PARALLAX_INVITE_REWARD_DAYS = '30' }
   })

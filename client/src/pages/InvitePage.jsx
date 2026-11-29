@@ -53,6 +53,11 @@ export default function InvitePage({ token, onOpen }) {
                 You'll be able to change it and upload to it, and it will be listed on your dashboard under Shared with you.
               </p>
             )}
+            {!invite.joined && invite.welcomeDays > 0 && (
+              <p data-testid="invite-welcome" style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: 'var(--accent-light, #a5b4fc)' }}>
+                Welcome to Parallax: accept, and you get {invite.welcomeDays === 30 ? 'a free month' : `${invite.welcomeDays} free days`} of Pro.
+              </p>
+            )}
             <button className="btn btn-primary" onClick={join} disabled={joining} style={{ justifyContent: 'center' }}>
               {joining ? 'Opening…' : invite.joined ? 'Open presentation' : 'Accept and open'}
             </button>
