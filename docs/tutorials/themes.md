@@ -99,8 +99,10 @@ The **CSS** tab holds a stylesheet for this deck's slides. It shows on the slide
 
 ```css
 [data-placeholder=title] h2 { border-bottom: 6px solid var(--px-accent); }
-.px-slide[data-layout=section-header] { background: var(--px-accent); }
+.px-slide[data-layout=section-header]:not([data-own-background]) { background: var(--px-accent) !important; }
 ```
+
+A slide's page color is set on the slide itself, so a rule that changes a slide's `background` needs `!important`. Add `:not([data-own-background])` so slides with a background of their own keep it.
 
 Some things are left out, and the CSS tab lists each one with its line: rules that reach outside the slide, `position: fixed`, at-rules other than `@media`, `@supports`, `@font-face` and `@keyframes`, and `url()` or `@import` from anywhere except your uploads, `data:` URLs and the font hosts decks already load (Google Fonts, cdnfonts, jsDelivr).
 

@@ -459,8 +459,118 @@ def present_share(s):
         ('push', push),
     ])
 
+
+# ── Make a theme your own ──────────────────────────────────────────────────
+
+def theme_library(h):
+    """/api/themes, kept in memory: what Save as theme adds, the list shows."""
+    saved = []
+
+    def themes(method, body):
+        if method == 'POST':
+            theme = {**(body or {}), 'id': f'theme-{len(saved) + 1}', 'version': 1,
+                     'createdAt': '2026-11-29T12:00:00Z', 'updatedAt': '2026-11-29T12:00:00Z'}
+            saved.append(theme)
+            return theme
+        return saved
+    h.extra['/api/themes'] = themes
+
+
+def themes_panel(page):
+    return page.get_by_role('complementary', name='Themes')
+
+
+def theme_tab(page, name):
+    themes_panel(page).get_by_role('tab', name=name, exact=True).click()
+    page.wait_for_timeout(500)
+
+
+def custom_themes(s):
+    page = s.page
+    theme_library(s.h)
+    new_deck(page, TALK, theme='Simple')
+    add_layout(page, 'Title and Content')
+    fill(page, 'Click to add title', 'Galaxies spin too fast')
+    fill(page, 'Click to add text', 'Outer stars orbit as fast as inner ones', 'Visible mass predicts they should slow down', 'Something unseen holds them in')
+    page.mouse.click(600, 110)
+    page.get_by_role('button', name='Theme', exact=True).first.click()
+    page.wait_for_timeout(700)
+    panel = themes_panel(page)
+    editor = (200, 46, 1240, 854)
+
+    # The theme's own colors, changed for this deck
+    custom = panel.get_by_text('Customize colors', exact=True)
+    if not panel.locator('details.theme-customize[open]').count():
+        custom.click()
+        page.wait_for_timeout(300)
+    for key, color in (('heading', '#1d3557'), ('accent', '#d1495b')):
+        page.locator(f'#theme-color-{key}').fill(color)
+        page.wait_for_timeout(200)
+    page.wait_for_timeout(400)
+    s.shot('colors', clip=editor, pins=[
+        ('tabs', panel.get_by_role('tablist', name='Theme')),
+        ('colors', [custom, panel.locator('.theme-colors')]),
+        ('accent', page.locator('#theme-color-accent').locator('xpath=ancestor::div[contains(@class, "text-style-row")]')),
+    ])
+
+    # Sizes and fonts for every slide's text
+    theme_tab(page, 'Text')
+    selects = panel.locator('select')
+    selects.nth(1).select_option(label='Bricolage Grotesque')
+    page.wait_for_timeout(300)
+    selects.nth(2).select_option(index=selects.nth(2).locator('option').count() - 1)
+    page.wait_for_timeout(500)
+    sizes = panel.get_by_text('Sizes', exact=True)
+    fonts = panel.get_by_text('Fonts', exact=True)
+    s.shot('text', clip=editor, pins=[
+        ('specimen', panel.locator('.text-style-specimen')),
+        ('sizes', [sizes, panel.locator('.text-style-row').last]),
+        ('fonts', [fonts, selects.nth(2)]),
+    ])
+
+    # A stylesheet of the deck's own
+    theme_tab(page, 'CSS')
+    panel.get_by_role('button', name='Start from an example').click()
+    page.wait_for_timeout(900)
+    page.mouse.click(600, 110)
+    page.wait_for_timeout(400)
+    panel.get_by_text('What a rule can target', exact=True).click()
+    page.wait_for_timeout(400)
+    s.shot('css', clip=editor, pins=[
+        ('css', panel.get_by_label('Theme CSS')),
+        ('title', on_slide(page, 'Galaxies spin too fast')),
+        ('hooks', panel.get_by_text('What a rule can target', exact=True)),
+    ])
+
+    # A rule for one layout: section headers on the accent color
+    add_layout(page, 'Section Header')
+    fill(page, 'Click to add title', 'Part two: lensing')
+    page.mouse.click(600, 110)
+    page.keyboard.press('Escape')
+    page.wait_for_timeout(600)
+    panel.get_by_label('Theme CSS').evaluate('el => { el.scrollTop = el.scrollHeight }')
+    page.wait_for_timeout(300)
+    s.shot('section', clip=editor, pins=[
+        ('slide', page.locator('.slide-canvas').first),
+        ('rule', panel.get_by_label('Theme CSS')),
+    ])
+
+    # Saved to My themes, for the next talk
+    theme_tab(page, 'Colors')
+    page.once('dialog', lambda d: d.accept('Dark matter'))
+    panel.get_by_role('button', name='Save as theme').click()
+    page.wait_for_timeout(800)
+    lib = panel.get_by_role('region', name='My themes')
+    s.shot('save', clip=editor, pins=[
+        ('save', panel.get_by_role('button', name='Save as theme')),
+        ('saved', lib.get_by_text('Dark matter', exact=True)),
+        ('files', [panel.get_by_role('button', name='Import theme'), panel.get_by_role('button', name='Export this deck’s theme')]),
+    ])
+
+
 TUTORIALS = {
     'first-talk': first_talk,
     'citations': citations,
     'present-share': present_share,
+    'custom-themes': custom_themes,
 }
