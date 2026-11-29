@@ -481,6 +481,7 @@ a.toolbar-selection-kind:hover .toolbar-selection-docs { color: var(--accent); }
 .toolbar-hint > span { padding-left: 8px; }
 /* A narrow toolbar (components/Toolbar.jsx) keeps its buttons' icons and
    drops their words */
+.toolbar-measuring > * { flex-shrink: 0 !important; }
 .toolbar-compact-1 .tl-minor, .toolbar-compact-2 .tl-text { display: none; }
 .toolbar-compact .btn-icon.toolbar-labeled { padding: 0 6px; gap: 2px; }
 .toolbar-compact .toolbar-hint { display: none; }

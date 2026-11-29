@@ -281,11 +281,14 @@ export default function Toolbar({
     const had = [...classes].filter(c => c.startsWith('toolbar-compact'))
     const wrap = el.style.flexWrap
     had.forEach(c => classes.remove(c))
+    // Unwrapped and unshrunk: a flex item would otherwise shrink to fit (a
+    // label breaking onto two lines), and the row seem to fit when it wraps
     el.style.flexWrap = 'nowrap'
+    classes.add('toolbar-measuring')
     const natural = reach()
     classes.add('toolbar-compact', 'toolbar-compact-1')
     const minorHidden = reach()
-    classes.remove('toolbar-compact', 'toolbar-compact-1')
+    classes.remove('toolbar-compact', 'toolbar-compact-1', 'toolbar-measuring')
     el.style.flexWrap = wrap
     had.forEach(c => classes.add(c))
     const level = natural <= width ? 0 : minorHidden <= width ? 1 : 2
