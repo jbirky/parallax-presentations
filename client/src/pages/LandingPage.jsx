@@ -12,7 +12,8 @@
 // and blue as offset shadows (index.css, Landing Page). It's dark unless
 // light is chosen, with the nav's toggle or the dashboard's (theme,
 // onToggleTheme; utils/theme.js). The docs
-// open in place of it, at #docs, and the
+// open in place of it, at #docs; the tutorials at #tutorials and
+// #tutorials/<slug> (components/landing/Tutorials.jsx); and the
 // templates at #templates: each opens its own page (/templates/<slug>, which
 // the server builds, server/services/site-pages.js), where people copy it
 // into their account (/templates/<slug>/use, TemplateUsePage.jsx). What
@@ -20,7 +21,7 @@
 // has analytics set up.
 
 import { useState, useEffect, useRef } from 'react'
-import { ArrowRight, ChevronLeft, ChevronRight, Moon, Sun, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Menu, Moon, Sun, X } from 'lucide-react'
 import DocsPage from '../components/DocsPage'
 import BetaBadge from '../components/BetaBadge'
 import Mark, { Wordmark } from '../components/ParallaxMark'
@@ -29,6 +30,7 @@ import SlideFrame from '../components/landing/SlideFrame'
 import FeatureShowcase, { FEATURES } from '../components/landing/FeatureShowcase'
 import WorkflowSteps from '../components/landing/StepDemos'
 import InstallSteps from '../components/landing/InstallSteps'
+import { TutorialList, TutorialPage } from '../components/landing/Tutorials'
 import { api } from '../utils/api'
 import { startAnalytics, track } from '../utils/analytics'
 import { EXAMPLES as BUILT_IN, EXAMPLE_FIELDS, HERO_EXAMPLE } from '../examples/catalog'
@@ -54,6 +56,75 @@ const COMPARED = ['PowerPoint, Google Slides', 'LaTeX Beamer', 'reveal.js', 'Par
 
 // The home tab's sections an address can name, as in /#examples
 const HOME_SECTIONS = ['top', 'features', 'examples', 'compare', 'workflow', 'practice', 'ai', 'start', 'install']
+
+// The top bar's Sections menu: the home tab's sections, in page order
+const SECTION_LINKS = [
+  ['features', 'Features'],
+  ['examples', 'Examples'],
+  ['compare', 'Compared with other tools'],
+  ['workflow', 'How it works'],
+  ['ai', 'AI agents'],
+  ['start', 'Sign up or self host'],
+  ['install', 'Download'],
+]
+
+// A menu button listing the home sections; choosing one scrolls to it (from
+// another tab too). Opens on click, or the down arrow; the arrows move
+// between items, and Escape, Tab or a click elsewhere closes it.
+function SectionsMenu({ onGo }) {
+  const [open, setOpen] = useState(false)
+  const wrap = useRef(null)
+  const button = useRef(null)
+  const items = () => [...(wrap.current?.querySelectorAll('[role="menuitem"]') || [])]
+  const focusItem = i => { const list = items(); list[(i + list.length) % list.length]?.focus() }
+
+  useEffect(() => {
+    if (!open) return
+    const away = e => { if (!wrap.current?.contains(e.target)) setOpen(false) }
+    document.addEventListener('pointerdown', away)
+    return () => document.removeEventListener('pointerdown', away)
+  }, [open])
+
+  const close = (refocus = true) => { setOpen(false); if (refocus) button.current?.focus() }
+  const onButtonKey = e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      setOpen(true)
+      const last = e.key === 'ArrowUp'
+      requestAnimationFrame(() => focusItem(last ? -1 : 0))
+    }
+  }
+  const onMenuKey = e => {
+    const at = items().indexOf(document.activeElement)
+    if (e.key === 'ArrowDown') { e.preventDefault(); focusItem(at + 1) }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); focusItem(at - 1) }
+    else if (e.key === 'Home') { e.preventDefault(); focusItem(0) }
+    else if (e.key === 'End') { e.preventDefault(); focusItem(-1) }
+    else if (e.key === 'Escape') { e.preventDefault(); close() }
+    else if (e.key === 'Tab') close(false)
+  }
+
+  return (
+    <div className="lp-menu" ref={wrap}>
+      {/* On a phone, an icon alone, so the bar keeps its Sign in */}
+      <button type="button" ref={button} aria-haspopup="menu" aria-expanded={open} aria-controls="lp-sections-menu" aria-label="Sections"
+        onClick={() => setOpen(o => !o)} onKeyDown={onButtonKey}>
+        <span className="lp-menu-label">Sections</span><ChevronDown className="lp-menu-chevron" size={14} aria-hidden="true" />
+        <Menu className="lp-menu-icon" size={20} aria-hidden="true" />
+      </button>
+      {open && (
+        <div className="lp-menu-list" id="lp-sections-menu" role="menu" aria-label="Sections" onKeyDown={onMenuKey}>
+          {SECTION_LINKS.map(([id, label]) => (
+            <button key={id} type="button" role="menuitem" tabIndex={-1}
+              onClick={() => { setOpen(false); onGo(id) }}>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
 
 // The built-in examples, as the server lists them
 const BUILT_IN_LIST = { hero: HERO_EXAMPLE, examples: BUILT_IN.map(e => ({ ...e, thumbnail: `/examples/thumbs/${e.slug}.jpg` })), templates: [] }
@@ -188,6 +259,8 @@ function ExampleViewer({ examples, at, onMove, onClose, guestEnabled, onSignIn }
 export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme }) {
   const [tab, setTab] = useState('home')
   const [docsPage, setDocsPage] = useState(null)
+  // The tutorial open at #tutorials/<slug>; null for the list
+  const [tutorial, setTutorial] = useState(null)
   const [guestEnabled, setGuestEnabled] = useState(false)
   const [field, setField] = useState('All')
   const [viewing, setViewing] = useState(null)
@@ -212,6 +285,9 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
         setTab('docs')
         const p = h.replace('#docs/', '').replace('#docs', '')
         if (p && p.includes('/')) setDocsPage(p)
+      } else if (h === '#tutorials' || h.startsWith('#tutorials/')) {
+        setTab('tutorials')
+        setTutorial(h.slice('#tutorials/'.length) || null)
       } else if (h === '#templates') {
         setTab('templates')
       } else {
@@ -237,6 +313,10 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
     if (tab !== 'home') switchTab('home')
     setScrollTo({ id })
   }
+  // A tutorial, or the list, opens at its top
+  useEffect(() => {
+    if (tab === 'tutorials') document.querySelector('.landing-scroll')?.scrollTo?.(0, 0)
+  }, [tab, tutorial])
   useEffect(() => {
     if (!scrollTo || tab !== 'home' || (scrollTo.afterCatalog && !catalog)) return
     document.getElementById(scrollTo.id)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
@@ -261,15 +341,12 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
         <div className="lp-wrap lp-nav-row">
           <button type="button" className="lp-logo" aria-label="Parallax" onClick={() => goTo('top')}><Wordmark id="nav" wordClass="lp-word" /><BetaBadge /></button>
           <div className="lp-links">
-            <button type="button" className="lp-wide" onClick={() => goTo('features')}>Features</button>
-            {/* On a phone, Templates takes its place; the hero's See the examples leads there */}
-            <button type="button" className={templates.length > 0 ? 'lp-mid' : undefined} onClick={() => goTo('examples')}>Examples</button>
+            <SectionsMenu onGo={id => { track('section', { id, from: 'nav' }); goTo(id) }} />
             {(templates.length > 0 || tab === 'templates') && (
               <button type="button" className={tab === 'templates' ? 'on' : ''} aria-current={tab === 'templates' ? 'page' : undefined} onClick={() => { track('templates', { from: 'nav' }); switchTab('templates') }}>Templates</button>
             )}
             <a className="lp-wide" href="/plugins" onClick={() => track('plugins', { from: 'nav' })}>Plugins</a>
-            <button type="button" className="lp-wide" onClick={() => goTo('workflow')}>How it works</button>
-            <button type="button" className="lp-wide" onClick={() => { track('ai-agents', { from: 'nav' }); goTo('ai') }}>AI agents</button>
+            <button type="button" className={tab === 'tutorials' ? 'lp-mid on' : 'lp-mid'} aria-current={tab === 'tutorials' ? 'page' : undefined} onClick={() => { track('tutorials', { from: 'nav' }); switchTab('tutorials') }}>Tutorials</button>
             <button type="button" className={tab === 'docs' ? 'on' : ''} aria-current={tab === 'docs' ? 'page' : undefined} onClick={() => { track('docs', { from: 'nav' }); switchTab('docs') }}>Docs</button>
             <a className="lp-wide" href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => track('github', { from: 'nav' })}>GitHub</a>
             {onToggleTheme && (
@@ -287,6 +364,12 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
       <div className="landing-scroll">
         {tab === 'docs' ? (
           <DocsPage initialPage={docsPage} />
+        ) : tab === 'tutorials' ? (
+          <section className="lp-band lp-tutorials" aria-labelledby="lp-tutorials">
+            {tutorial
+              ? <TutorialPage slug={tutorial} tryIt={tryIt} />
+              : <TutorialList onDocs={() => { track('docs', { from: 'tutorials' }); switchTab('docs') }} />}
+          </section>
         ) : tab === 'templates' ? (
           <section className="lp-band lp-templates" id="templates" aria-labelledby="lp-templates">
             <div className="lp-wrap">
@@ -416,6 +499,9 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                 <h2 id="lp-workflow">From outline to talk</h2>
               </div>
               <WorkflowSteps step={step} onStep={setStep} />
+              <p className="lp-workflow-more">
+                <button type="button" className="lp-quiet" onClick={() => { track('tutorials', { from: 'workflow' }); switchTab('tutorials') }}>Each step in the real editor, in the tutorials</button>
+              </p>
             </div>
           </section>
 
@@ -522,11 +608,13 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                   <li><button type="button" onClick={() => goTo('workflow')}>How it works</button></li>
                   <li><button type="button" onClick={() => { track('ai-agents', { from: 'footer' }); goTo('ai') }}>AI agents</button></li>
                   <li><button type="button" onClick={() => { track('install', { from: 'footer' }); goTo('install') }}>Download</button></li>
+                  <li><button type="button" onClick={() => { track('tutorials', { from: 'footer' }); switchTab('tutorials') }}>Tutorials</button></li>
                   <li><button type="button" onClick={() => { track('docs', { from: 'footer' }); switchTab('docs') }}>Docs</button></li>
                 </ul></div>
                 <div><h4>Project</h4><ul>
                   <li><a href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => track('github', { from: 'footer' })}>GitHub</a></li>
                   <li><a href={`${GITHUB}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">License, AGPL-3.0</a></li>
+                  <li><a href="/privacy">Privacy</a></li>
                 </ul></div>
                 <div><h4>Support</h4>
                   <div className="lp-support"><a href={`mailto:${SUPPORT}`} onClick={() => track('support', { how: 'email' })}>{SUPPORT}</a><button type="button" onClick={copySupport}>{copied ? 'Copied' : 'Copy'}</button></div>

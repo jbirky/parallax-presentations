@@ -1,0 +1,54 @@
+name: Uptime
+
+# The site, its health and /mcp, checked from outside every 5 minutes
+# (scripts/monitor/uptime-check.py). A failed run emails the repo's owner
+# (GitHub's own notice for a failed scheduled run), and with the NTFY_URL
+# secret set, a push goes out when the site goes down and when it's back.
+# GitHub runs schedules from the default branch only, and may start them late.
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths: [.github/workflows/uptime.yml, scripts/monitor/**]
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/monitor
+
+      # The last run's problems, so a push goes out only when they change
+      - uses: actions/cache/restore@v4
+        with:
+          path: .uptime-state.json
+          key: uptime-state-${{ github.run_id }}
+          restore-keys: uptime-state-
+
+      - name: Check
+        env:
+          SITE: ${{ vars.UPTIME_SITE || 'https://parallax-presentations.com' }}
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          NTFY_EMAIL: ${{ secrets.NTFY_EMAIL }}
+          MCP_TOKEN: ${{ secrets.UPTIME_MCP_TOKEN }}
+          REPEAT_MINUTES: '120'
+        run: python3 scripts/monitor/uptime-check.py --state .uptime-state.json
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .uptime-state.json
+          key: uptime-state-${{ github.run_id }}

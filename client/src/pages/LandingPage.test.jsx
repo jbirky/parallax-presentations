@@ -211,12 +211,73 @@ describe('the landing page', () => {
     expect(track).toHaveBeenLastCalledWith('open-example', { example: 'chemistry', from: 'viewer' })
   })
 
+  it('opens the tutorials, and a tutorial, from the address', async () => {
+    window.location.hash = '#tutorials'
+    await mount()
+    expect(el.querySelector('#lp-tutorials').textContent).toBe('Tutorials')
+    expect(el.querySelectorAll('.lp-tut-card').length).toBeGreaterThan(0)
+    expect([...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Tutorials').getAttribute('aria-current')).toBe('page')
+    await act(async () => { window.location.hash = '#tutorials/first-talk'; window.dispatchEvent(new HashChangeEvent('hashchange')) })
+    expect(el.querySelector('#lp-tutorials').textContent).toBe('Your first talk')
+    expect(el.querySelectorAll('.lp-tut-step').length).toBeGreaterThan(1)
+    await act(async () => { window.location.hash = '#tutorials'; window.dispatchEvent(new HashChangeEvent('hashchange')) })
+    expect(el.querySelector('.lp-tut-step')).toBeNull()
+  })
+
+  it('leads to the tutorials from the nav, the steps of a talk and the footer', async () => {
+    track.mockClear()
+    await mount()
+    await act(async () => [...el.querySelectorAll('.lp-workflow-more button')][0].click())
+    expect(window.location.hash).toBe('#tutorials')
+    expect(track).toHaveBeenLastCalledWith('tutorials', { from: 'workflow' })
+    expect(el.querySelector('.lp-tut-card')).not.toBeNull()
+    await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Docs').click())
+    await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Tutorials').click())
+    expect(track).toHaveBeenLastCalledWith('tutorials', { from: 'nav' })
+    expect(window.location.hash).toBe('#tutorials')
+  })
+
+  it('jumps to each section from the nav’s Sections menu, from another tab too', async () => {
+    track.mockClear()
+    await mount()
+    const toggle = [...el.querySelectorAll('.lp-menu > button')][0]
+    expect(toggle.getAttribute('aria-label')).toBe('Sections')
+    expect(toggle.querySelector('.lp-menu-label').textContent).toBe('Sections')
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    expect(el.querySelector('[role="menu"]')).toBeNull()
+    await act(async () => toggle.click())
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+    const items = [...el.querySelectorAll('[role="menuitem"]')]
+    expect(items.map(b => b.textContent)).toEqual(['Features', 'Examples', 'Compared with other tools', 'How it works', 'AI agents', 'Sign up or self host', 'Download'])
+    // Every item names a section that's on the page
+    expect(['features', 'examples', 'compare', 'workflow', 'ai', 'start', 'install'].every(id => el.querySelector(`#${id}`))).toBe(true)
+    await act(async () => items[4].click())
+    expect(track).toHaveBeenLastCalledWith('section', { id: 'ai', from: 'nav' })
+    expect(el.querySelector('[role="menu"]')).toBeNull()
+
+    // From the docs, it comes back home
+    await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Docs').click())
+    expect(el.querySelector('#features')).toBeNull()
+    await act(async () => el.querySelector('.lp-menu > button').click())
+    await act(async () => [...el.querySelectorAll('[role="menuitem"]')][0].click())
+    expect(el.querySelector('#features')).not.toBeNull()
+    expect(window.location.hash).toBe('')
+
+    // Escape and a click elsewhere close it
+    await act(async () => el.querySelector('.lp-menu > button').click())
+    await act(async () => el.querySelector('[role="menu"]').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
+    expect(el.querySelector('[role="menu"]')).toBeNull()
+    await act(async () => el.querySelector('.lp-menu > button').click())
+    await act(async () => document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })))
+    expect(el.querySelector('[role="menu"]')).toBeNull()
+  })
+
   it('opens the docs in place, and comes back to a section', async () => {
     await mount()
     await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Docs').click())
     expect(el.querySelector('.docs-stub')).not.toBeNull()
     expect(window.location.hash).toBe('#docs')
-    await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Examples').click())
+    await act(async () => el.querySelector('.lp-logo').click())
     expect(el.querySelector('.docs-stub')).toBeNull()
     expect(el.querySelector('#examples')).not.toBeNull()
   })
@@ -311,9 +372,8 @@ describe('what sets Parallax apart', () => {
     expect(ways.map(w => w.querySelector('a').getAttribute('href'))).toEqual(['https://github.com/jbirky/parallax-agent', '#docs/tutorials/ai-access', '#docs/tutorials/ai-collaborators'])
     expect(ways[0].querySelector('a').getAttribute('target')).toBe('_blank')
     expect(el.querySelector('.lp-agents-more a').getAttribute('href')).toBe('#docs/tutorials/ai-agents')
-    // The nav and the footer lead to it
-    await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'AI agents').click())
-    expect(track).toHaveBeenCalledWith('ai-agents', { from: 'nav' })
+    // The footer leads to it; the nav no longer does
+    expect([...el.querySelectorAll('.lp-links button')].map(b => b.textContent)).not.toContain('AI agents')
     expect([...el.querySelectorAll('.lp-footer button')].map(b => b.textContent)).toContain('AI agents')
   })
 
