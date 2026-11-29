@@ -24089,6 +24089,57 @@ function text3dShadowFilter(el) {
   return `drop-shadow(${px(el.shadowX)}px ${px(el.shadowY)}px ${Math.max(0, px(el.shadowBlur))}px ${color2})`;
 }
 
+// client/src/utils/timelineCard.js
+function paintTimelineCard(card, textColor) {
+  card.style.color = textColor;
+  const [r, g, b] = (getComputedStyle(card).color.match(/[\d.]+/g) || []).map(Number);
+  const darkText = 0.299 * r + 0.587 * g + 0.114 * b < 140;
+  card.style.background = darkText ? "rgba(255,255,255,0.96)" : "rgba(0,0,0,0.75)";
+  card.style.border = darkText ? "1px solid rgba(0,0,0,0.2)" : "none";
+}
+function timelineCardRuntime(box, data, paint) {
+  const card = box.querySelector(".tl-overlay");
+  const add4 = (parent2, tag, css, text) => {
+    const node = document.createElement(tag);
+    node.style.cssText = css;
+    if (text) node.textContent = text;
+    parent2.appendChild(node);
+    return node;
+  };
+  box.querySelectorAll(".tl-event").forEach((g) => {
+    g.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const item = data.events[g.getAttribute("data-tl-item")];
+      if (!item) return;
+      card.textContent = "";
+      if (item.image) {
+        const img = add4(card, "img", "max-width:" + (item.detailedDescription ? "45%" : "80%") + ";max-height:85%;object-fit:contain;border-radius:6px;flex-shrink:0");
+        img.src = item.image;
+        img.alt = item.label || "";
+      }
+      const body = add4(card, "div", "flex:" + (item.image ? "1" : "none") + ";max-width:" + (item.image ? "45%" : "80%") + ";overflow:auto;max-height:85%");
+      const line = (text, css) => {
+        if (text) add4(body, "div", "color:inherit;" + css, text);
+      };
+      const size = data.fontSize;
+      line(item.label, "font-weight:700;font-size:" + (size + 4) + "px;margin-bottom:4px");
+      line(item.date, "opacity:0.5;font-size:" + (size - 1) + "px;margin-bottom:8px");
+      line(item.description, "opacity:0.7;font-size:" + size + "px;margin-bottom:8px");
+      line(item.detailedDescription, "opacity:0.85;font-size:" + (size + 1) + "px;line-height:1.5;white-space:pre-wrap");
+      paint(card, data.textColor);
+      card.style.display = "flex";
+    });
+  });
+  card.addEventListener("click", (e) => {
+    e.stopPropagation();
+    card.style.display = "none";
+  });
+}
+function timelineCardHtml({ events, textColor, fontSize }) {
+  const data = JSON.stringify({ events, textColor, fontSize }).replace(/</g, "\\u003c");
+  return `<div class="tl-overlay" style="display:none;position:absolute;inset:0;border-radius:6px;z-index:10;cursor:pointer;padding:16px;align-items:center;justify-content:center;gap:16px"></div><script>(${timelineCardRuntime.toString()})(document.currentScript.parentElement,${data},${paintTimelineCard.toString()})</script>`;
+}
+
 // client/src/utils/annotationOverlay.js
 function installAnnotations(config) {
   const NS = "http://www.w3.org/2000/svg";
@@ -41670,7 +41721,8 @@ function generateRevealHTML(presentation, opts = {}) {
       }
       if (el.type === "timeline") {
         const w = el.width, h = el.height, pad = 30, lineY = h * 0.5;
-        const lc = el.lineColor || "#6366f1", dc = el.dotColor || lc, tc = el.textColor || "#fff", fs = el.fontSize || 11;
+        const textColor = String(el.textColor || "#fff"), fs = Number(el.fontSize) || 11;
+        const lc = sanitizeAttr(el.lineColor || "#6366f1"), dc = sanitizeAttr(el.dotColor) || lc, tc = sanitizeAttr(textColor);
         const spacing = el.tickSpacing || "auto";
         const yearMode = ["year", "10year", "100year", "1000year"].includes(spacing) || spacing === "auto" && String(el.startDate).match(/^-?\d+$/);
         const ticks = [];
@@ -41701,7 +41753,8 @@ function generateRevealHTML(presentation, opts = {}) {
             for (let y = d0.getFullYear(); y <= d1.getFullYear(); y += step) ticks.push({ date: `${y}-01-01`, label: String(y) });
           }
         }
-        const esc11 = (s) => (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const esc11 = (s) => escapeHtml(s ?? "");
+        const cards = [];
         let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`;
         svg += `<line x1="${pad}" y1="${lineY}" x2="${w - pad}" y2="${lineY}" stroke="${lc}" stroke-width="2"/>`;
         for (const t of ticks) {
@@ -41709,12 +41762,13 @@ function generateRevealHTML(presentation, opts = {}) {
           svg += `<line x1="${x}" y1="${lineY - 4}" x2="${x}" y2="${lineY + 4}" stroke="${lc}" stroke-width="1.5"/><text x="${x}" y="${lineY + 14}" text-anchor="end" fill="${tc}" font-size="${fs - 1}" opacity="0.5" transform="rotate(-45,${x},${lineY + 14})">${t.label}</text>`;
         }
         for (const item of el.items || []) {
-          const x = datePos(item.date), isTop = item.side !== "bottom", cl = item.connectorLength ?? 0;
+          const x = datePos(item.date), isTop = item.side !== "bottom", cl = Number(item.connectorLength) || 0;
           const cardY = isTop ? 8 - cl : lineY + 28 + cl, cardH = isTop ? lineY - 36 : h - lineY - 36;
           const connY1 = isTop ? cardY + cardH : lineY, connY2 = isTop ? lineY : cardY;
           const imgH = item.image ? Math.min(cardH * 0.55, 60) : 0;
           const hasExpand = item.image || item.detailedDescription;
-          svg += `<g${hasExpand ? ` class="tl-event" data-tl-id="${item.id}" style="cursor:pointer"` : ""}>`;
+          svg += `<g${hasExpand ? ` class="tl-event" data-tl-item="${cards.length}" style="cursor:pointer"` : ""}>`;
+          if (hasExpand) cards.push({ label: item.label, date: itemDateLabel(item.date), description: item.description, detailedDescription: item.detailedDescription, image: sanitizeUrl(item.image) ? absoluteSrc(item.image.trim()) : "" });
           svg += `<line x1="${x}" y1="${connY1}" x2="${x}" y2="${connY2}" stroke="${lc}" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>`;
           svg += `<circle cx="${x}" cy="${lineY}" r="4" fill="${dc}"/>`;
           if (isTop) {
@@ -41725,25 +41779,19 @@ function generateRevealHTML(presentation, opts = {}) {
               svg += `<text x="${x}" y="${ty}" text-anchor="middle" fill="${tc}" font-size="${fs - 1}" opacity="0.6">${esc11(item.description)}</text>`;
               ty += fs;
             }
-            svg += `<text x="${x}" y="${ty}" text-anchor="middle" fill="${tc}" font-size="${fs - 2}" opacity="0.35">${itemDateLabel(item.date)}</text>`;
+            svg += `<text x="${x}" y="${ty}" text-anchor="middle" fill="${tc}" font-size="${fs - 2}" opacity="0.35">${esc11(itemDateLabel(item.date))}</text>`;
             ty += 4;
             if (item.image) svg += `<image href="${absoluteSrc(sanitizeUrl(item.image))}" x="${x - 40}" y="${ty}" width="80" height="${imgH}" preserveAspectRatio="xMidYMid meet"/>`;
           } else {
             if (item.image) svg += `<image href="${absoluteSrc(sanitizeUrl(item.image))}" x="${x - 40}" y="${cardY}" width="80" height="${imgH}" preserveAspectRatio="xMidYMid meet"/>`;
             svg += `<text x="${x}" y="${cardY + imgH + fs + 2}" text-anchor="middle" fill="${tc}" font-size="${fs}" font-weight="600">${esc11(item.label)}</text>`;
             if (item.description) svg += `<text x="${x}" y="${cardY + imgH + fs * 2 + 4}" text-anchor="middle" fill="${tc}" font-size="${fs - 1}" opacity="0.6">${esc11(item.description)}</text>`;
-            svg += `<text x="${x}" y="${cardY + imgH + fs * (item.description ? 3 : 2) + 6}" text-anchor="middle" fill="${tc}" font-size="${fs - 2}" opacity="0.35">${itemDateLabel(item.date)}</text>`;
+            svg += `<text x="${x}" y="${cardY + imgH + fs * (item.description ? 3 : 2) + 6}" text-anchor="middle" fill="${tc}" font-size="${fs - 2}" opacity="0.35">${esc11(itemDateLabel(item.date))}</text>`;
           }
           svg += "</g>";
         }
         svg += "</svg>";
-        const expandItems = (el.items || []).filter((i) => i.image || i.detailedDescription);
-        let expandData = "";
-        if (expandItems.length) {
-          const itemsJson = JSON.stringify(expandItems.map((i) => ({ id: i.id, label: i.label, date: itemDateLabel(i.date), description: i.description, detailedDescription: i.detailedDescription, image: i.image ? absoluteSrc(sanitizeUrl(i.image)) : "" }))).replace(/</g, "\\u003c");
-          expandData = `<div class="tl-overlay" style="display:none;position:absolute;inset:0;background:rgba(0,0,0,0.75);border-radius:6px;z-index:10;cursor:pointer;padding:16px;align-items:center;justify-content:center;gap:16px"></div><script>(function(){var el=document.currentScript.parentElement;var overlay=el.querySelector('.tl-overlay');var items=${itemsJson};el.querySelectorAll('.tl-event').forEach(function(g){g.addEventListener('click',function(e){e.stopPropagation();var id=g.getAttribute('data-tl-id');var item=items.find(function(i){return i.id===id});if(!item)return;var h='';if(item.image)h+='<img src="'+item.image+'" style="max-width:'+(item.detailedDescription?'45%':'80%')+';max-height:85%;object-fit:contain;border-radius:6px;flex-shrink:0">';h+='<div style="flex:'+(item.image?1:'none')+';max-width:'+(item.image?'45%':'80%')+';overflow:auto;max-height:85%">';h+='<div style="color:${tc};font-weight:700;font-size:${fs + 4}px;margin-bottom:4px">'+item.label+'<\\/div>';h+='<div style="color:${tc};opacity:0.5;font-size:${fs - 1}px;margin-bottom:8px">'+item.date+'<\\/div>';if(item.description)h+='<div style="color:${tc};opacity:0.7;font-size:${fs}px;margin-bottom:8px">'+item.description+'<\\/div>';if(item.detailedDescription)h+='<div style="color:${tc};opacity:0.85;font-size:${fs + 1}px;line-height:1.5;white-space:pre-wrap">'+item.detailedDescription+'<\\/div>';h+='<\\/div>';overlay.innerHTML=h;overlay.style.display='flex';})});overlay.addEventListener('click',function(){overlay.style.display='none'});}());<\\/script>`;
-        }
-        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}"><div style="position:relative;width:100%;height:100%;">${svg}${expandData}</div></div>`;
+        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}"><div style="position:relative;width:100%;height:100%;">${svg}${cards.length ? timelineCardHtml({ events: cards, textColor, fontSize: fs }) : ""}</div></div>`;
       }
       if (el.type === "callout") {
         const bg = cssValue(el.calloutColor) || "#ef4444";

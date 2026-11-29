@@ -67,6 +67,7 @@ import { deckThemeClass } from '../utils/themeCss'
 import { isEmptyPlaceholder, placeholderHint, withHint } from '../utils/placeholders'
 import { fitScale, applyScale } from '../utils/shrinkFit'
 import { TEXT3D_DEFAULTS, text3dHtml, text3dShadowFilter, text3dTilt } from '../utils/text3d'
+import { paintTimelineCard } from '../utils/timelineCard'
 import { DEFAULT_DECK_FONT, deckFont } from '../utils/deckFont'
 import { textStyleVars } from '../utils/textStyles'
 
@@ -2431,8 +2432,9 @@ function TimelineRenderer({ element }) {
         })}
       </svg>
       {expandedItem && (expandedItem.image || expandedItem.detailedDescription) && (
-        <div onClick={(e) => { e.stopPropagation(); setExpandedId(null) }}
-          style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.75)', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, padding: 16, cursor: 'pointer', zIndex: 10 }}>
+        <div ref={card => { if (card) paintTimelineCard(card, textColor) }}
+          onClick={(e) => { e.stopPropagation(); setExpandedId(null) }}
+          style={{ position: 'absolute', inset: 0, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, padding: 16, cursor: 'pointer', zIndex: 10 }}>
           {expandedItem.image && (
             <img src={expandedItem.image} alt={expandedItem.label}
               style={{ maxWidth: expandedItem.detailedDescription ? '45%' : '80%', maxHeight: '85%', objectFit: 'contain', borderRadius: 6, flexShrink: 0 }} />
