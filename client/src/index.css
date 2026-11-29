@@ -180,8 +180,9 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
   -webkit-font-smoothing: antialiased;
 }
 [data-theme="light"] .home-page, [data-theme="light"] .admin-page {
-  --bg-primary: #e2e1db; --bg-secondary: #ecebe6; --bg-panel: #ecebe6; --bg-card: #ecebe6;
-  --bg-hover: #d7d6cf; --bg-active: #cfcec7; --border: #cfcec7; --border-light: #b3b2ab;
+  /* A cool off-white page (#faf9fc) with white panels and cards */
+  --bg-primary: #faf9fc; --bg-secondary: #ffffff; --bg-panel: #ffffff; --bg-card: #ffffff;
+  --bg-hover: #efeef3; --bg-active: #e6e5ec; --border: #dddce3; --border-light: #c4c3cc;
   --text-primary: #1f1f22; --text-secondary: #434347; --text-muted: #5e5e62;
   --accent-hover: #1650d8; --accent-light: #1650d8; --accent-wash: rgba(30, 96, 255, 0.12);
   --hp-tag: #b81b1b; --hp-edge: #1f1f22;
