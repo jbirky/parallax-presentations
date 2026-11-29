@@ -635,6 +635,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                   <li><a href="/privacy">Privacy</a></li>
                 </ul></div>
                 <div><h4>Support</h4>
+                  <ul><li><a href="/support" onClick={() => track('support', { how: 'page' })}>Help and support</a></li></ul>
                   <div className="lp-support"><a href={`mailto:${SUPPORT}`} onClick={() => track('support', { how: 'email' })}>{SUPPORT}</a><button type="button" onClick={copySupport}>{copied ? 'Copied' : 'Copy'}</button></div>
                 </div>
               </div>

@@ -245,7 +245,7 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
     <footer>
       <div class="wrap">
         <span>© 2026 Jess Birky. Licensed under AGPL-3.0.</span>
-        <span>Support: <a href="mailto:${SUPPORT}">${SUPPORT}</a>${CLOUD ? ' · <a href="/privacy">Privacy</a>' : ''}</span>
+        <span>Support: <a href="mailto:${SUPPORT}">${SUPPORT}</a>${CLOUD ? ' · <a href="/support">Help</a> · <a href="/privacy">Privacy</a>' : ''}</span>
       </div>
     </footer>
     <script>${THEME_TOGGLE}</script>${script ? `

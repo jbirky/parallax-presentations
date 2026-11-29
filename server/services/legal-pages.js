@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// The site's legal pages, written in Markdown in server/content and drawn in
-// the shell the site's own pages share (site-pages.js): /privacy, the privacy
-// policy of the hosted service. Cloud only, since a self-hosted copy isn't
+// The site's legal and help pages, written in Markdown in server/content and
+// drawn in the shell the site's own pages share (site-pages.js): /privacy, the
+// privacy policy of the hosted service, and /support, where to find help. Cloud only, since a self-hosted copy isn't
 // ours to make promises for (server/index.js). Each page is read and drawn
 // once, when it's first asked for.
 
@@ -16,6 +16,11 @@ const PAGES = {
     file: 'privacy.md',
     title: 'Privacy policy',
     description: 'What Parallax collects, why, who else handles it, and what you can do about it.',
+  },
+  support: {
+    file: 'support.md',
+    title: 'Help and support',
+    description: 'Find answers in the Parallax docs, report a problem, or email support.',
   },
 }
 

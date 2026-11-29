@@ -5,7 +5,7 @@ import ThemeGallery from '../components/ThemeGallery'
 import { rememberDeckCount, tickStep } from '../utils/gettingStarted'
 import { ownBackground, themeBackgroundStyle, themeOf } from '../utils/themes'
 import { useState, useEffect, useRef } from 'react'
-import { Plus, Pencil, Trash2, Presentation, Copy, Sun, Moon, Layout, ExternalLink, Gauge, GitFork, Loader, HardDrive, File, Image, Film, Music, FileText, ChevronDown, ChevronUp, Search, LogOut, Mail, FileCode, Users, User, Eye, FolderInput, LayoutTemplate, X, Lock, Bot, Database, Bug } from 'lucide-react'
+import { Plus, Pencil, Trash2, Presentation, Copy, Sun, Moon, Layout, ExternalLink, Gauge, GitFork, Loader, HardDrive, File, Image, Film, Music, FileText, ChevronDown, ChevronUp, Search, LogOut, LifeBuoy, FileCode, Users, User, Eye, FolderInput, LayoutTemplate, X, Lock, Bot, Database, Bug } from 'lucide-react'
 import { openReportProblem } from '../components/ReportProblem'
 import { api } from '../utils/api'
 import { formatSize, planSummary, priceText, discountedPrice, discountText } from '../utils/plans'
@@ -660,8 +660,8 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
             <ExternalLink size={12} /> Site
           </a>
           {isCloud && (
-            <a href="mailto:support@parallax-presentations.com" title="Email support@parallax-presentations.com" className="home-link">
-              <Mail size={12} /> Support
+            <a href="/support" target="_blank" rel="noopener noreferrer" title="Help, reporting a problem, and the support email" className="home-link">
+              <LifeBuoy size={12} /> Support
             </a>
           )}
           {planInfo?.isAdmin && (

@@ -30,3 +30,23 @@ describe('the privacy policy page', () => {
     assert.match(sitePage({ meta: '', main: '' }), /<a href="\/privacy">Privacy<\/a>/)
   })
 })
+
+describe('the support page', () => {
+  it('leads to the docs, says how to report a problem, and gives the support address', async () => {
+    const page = await legalPage('support', { origin, analytics: null, index: true })
+    assert.match(page, /<title>Help and support · Parallax<\/title>/)
+    assert.match(page, /<link rel="canonical" href="https:\/\/parallax-presentations\.com\/support" \/>/)
+    for (const heading of ['Find an answer in the docs', 'Report a problem', 'Email us']) {
+      assert.match(page, new RegExp(`<h2>${heading}</h2>`), heading)
+    }
+    assert.match(page, /<a href="\/#docs">docs<\/a>/)
+    assert.match(page, /<strong>Report a problem…<\/strong> from the <strong>Help<\/strong> menu/)
+    assert.match(page, /<a href="mailto:support@parallax-presentations\.com">support@parallax-presentations\.com<\/a>/)
+    // Its address isn't linked twice over
+    assert.doesNotMatch(page, /<a href="mailto:[^"]*"><a /)
+  })
+
+  it('is linked from the footer of the hosted site’s own pages', () => {
+    assert.match(sitePage({ meta: '', main: '' }), /<a href="\/support">Help<\/a>/)
+  })
+})
