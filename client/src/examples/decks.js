@@ -14,6 +14,7 @@ import { LOGIC_TEMPLATES, logicBox } from '../utils/logicDiagram'
 import { FREEBODY_TEMPLATES, freebodyBox } from '../utils/freebodyDiagram'
 import { VENN_TEMPLATES, vennBox, vennModel } from '../utils/vennDiagram'
 import { TIMING_TEMPLATES, timingBox } from '../utils/timingDiagram'
+import { GANTT_TEMPLATES, ganttBox, defaultGantt } from '../utils/ganttChart'
 import { geometryFromTemplate, GEOMETRY_SIZE } from '../utils/geometryDiagram'
 import { defaultPeriodic, periodicBox } from '../utils/periodicTable'
 import { defaultHarmonics } from '../utils/harmonicsView'
@@ -70,6 +71,8 @@ const logic = (key, dark) => { const d = fromTemplate(LOGIC_TEMPLATES, key, dark
 const freebody = (key, dark) => { const d = fromTemplate(FREEBODY_TEMPLATES, key, dark); return [{ type: 'freebody', ...d }, freebodyBox(d)] }
 const venn = (key, dark) => { const d = { ...vennModel(VENN_TEMPLATES.find(t => t.key === key).build()), color: ink(dark), stepStart: 1 }; return [{ type: 'venn', ...d }, vennBox(d)] }
 const timing = (key, dark) => { const d = { source: TIMING_TEMPLATES.find(t => t.key === key).source, theme: dark ? 'dark' : 'light', steps: [], revealFrom: 0, cursor: true, stepStart: 1 }; return [{ type: 'timing', ...d }, timingBox(d)] }
+// The slide's heading names the chart, so its own title line goes
+const gantt = (key, dark, extra = {}) => { const d = { ...defaultGantt(dark), source: GANTT_TEMPLATES.find(t => t.key === key).source.replace(/^title .*\n/, ''), ...extra }; return [{ type: 'gantt', ...d }, ganttBox(d)] }
 const geometry = (key, dark) => [{ type: 'geometry', ...geometryFromTemplate(key, { dark }) }, GEOMETRY_SIZE]
 
 // A galaxy's rotation speed against radius: the stars' Keplerian fall, and
@@ -534,6 +537,14 @@ const BUILDERS = {
         caption('Press → for 4πd² times one density, 0.053 stars per cubic parsec'),
         footer(),
       ]),
+    ])
+  },
+  gantt() {
+    const b = builder('gantt')
+    const area = { x: 40, y: 96, w: 880, h: 376 }
+    return b.deck('Planning an observing project', true, [
+      b.slide(true, [b.heading('A year of observing'), b.placed(...gantt('research', true, { reveal: 'section' }), area), b.caption('Each click adds a section; arrows show what waits for what')]),
+      b.slide(false, [b.heading('A three-year grant, by month'), b.placed(...gantt('grant', false, { reveal: 'task' }), area), b.caption('Counted in months, banded into years, a task a click', false)]),
     ])
   },
   geometry() {

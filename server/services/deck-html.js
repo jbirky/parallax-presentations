@@ -18088,6 +18088,10 @@ function layoutGantt(el) {
   const bodyBottom = y;
   return { m, p, W, H: y + PAD + (p.markers.some((mk) => mk.label) ? 16 : 0), plotX, plotW, labelW, headTop, hasTop, bodyTop, bodyBottom, axis, X, rows, steps: m.reveal === "none" ? 0 : step };
 }
+function ganttBox(el) {
+  const L = layoutGantt(el);
+  return L.error ? { w: 520, h: 140 } : { w: L.W, h: L.H };
+}
 var idOf2 = (el) => "gt" + String(el?.id || "x").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
 function ganttSvg(el, opts = {}) {
   const L = layoutGantt(el);
@@ -18202,6 +18206,119 @@ function ganttStepMarkers(slide) {
 }
 function hasGantt(presentation) {
   return (presentation?.slides || []).some((s) => (s.elements || []).some((el) => el.type === "gantt"));
+}
+var GANTT_TEMPLATES = [
+  {
+    key: "research",
+    name: "Research project (a year)",
+    source: `title A year of observing
+dateFormat YYYY-MM-DD
+section Proposal
+Write proposal       :done, prop, 2027-01-04, 6w
+Panel review         :done, review, after prop, 8w
+Time awarded         :milestone, awarded, after review, 0d
+section Observations
+Observing run 1      :active, run1, 2027-04-12, 3w
+Observing run 2      :run2, 2027-07-05, 3w
+section Analysis
+Data reduction       :crit, reduce, after run1, 10w, 40%
+Modeling             :model, after reduce, 8w
+section Paper
+Draft                :draft, after model run2, 6w
+Submit               :milestone, after draft, 0d
+today 2027-05-17`
+  },
+  {
+    key: "grant",
+    name: "Three-year grant (by month)",
+    source: `title Project timeline
+dateFormat number
+units Month
+group 12 Year
+section Aim 1: Instrument
+Design and build     :build, 0, 9
+Commissioning        :comm, after build, 4
+section Aim 2: Survey
+Survey operations    :survey, after comm, 15
+Data releases        :milestone, 20, 0
+Final data release   :milestone, after survey, 0
+section Aim 3: Science
+Pipeline development :pipe, 3, 14
+Analysis and papers  :crit, after pipe, 19
+section Training
+Student mentoring    :0, 36`
+  },
+  {
+    key: "thesis",
+    name: "PhD thesis",
+    source: `title PhD timeline
+dateFormat YYYY-MM
+section Coursework
+Core courses         :done, courses, 2025-09, 2027-05
+Qualifying exam      :milestone, done, quals, 2027-05, 0d
+section Research
+Project 1            :done, p1, 2026-01, 18mo
+Project 2            :active, p2, after p1, 15mo, 60%
+Project 3            :p3, after p2, 12mo
+section Writing
+Paper 1              :done, after p1, 4mo
+Paper 2              :after p2, 4mo
+Thesis               :crit, thesis, 2029-10, 7mo
+Defense              :milestone, after thesis, 0d`
+  },
+  {
+    key: "release",
+    name: "Software release (weeks)",
+    source: `title Version 2.0
+dateFormat YYYY-MM-DD
+section Design
+Requirements         :done, req, 2027-03-01, 1w
+API design           :done, api, after req, 2w
+section Build
+Core library         :crit, active, core, after api, 3w
+Command-line tool    :cli, after api, 2w
+Documentation        :docs, after cli, 2w
+section Release
+Beta                 :milestone, beta, after core, 0d
+User testing         :crit, test, after beta, 2w
+Release 2.0          :milestone, after test docs, 0d
+today 2027-04-05`
+  },
+  {
+    key: "mission",
+    name: "Space mission phases",
+    source: `title Mission lifecycle
+dateFormat YYYY-MM-DD
+section Formulation
+Phase A: concept     :done, a, 2024-01-01, 18mo
+Phase B: preliminary design :done, b, after a, 2y
+section Implementation
+Phase C: final design and build :active, c, after b, 30mo
+Phase D: integration and launch :crit, d, after c, 18mo
+Launch               :milestone, launch, after d, 0d
+section Operations
+Phase E: science operations :e, after launch, 5y
+today 2027-03-01`
+  },
+  {
+    key: "semester",
+    name: "Course semester (by week)",
+    source: `title Fall semester
+dateFormat number
+units Week
+section Lectures
+Mechanics            :mech, 0, 5
+Waves                :waves, after mech, 3
+Thermodynamics       :thermo, after waves, 4
+Review               :after thermo, 2
+section Assessments
+Midterm              :crit, milestone, 7, 0
+Project              :proj, 6, 7
+Final exam           :crit, milestone, 14, 0`
+  }
+];
+function defaultGantt(dark = true) {
+  return { source: GANTT_TEMPLATES[0].source, theme: dark ? "dark" : "light", labels: "left", arrows: true, reveal: "none", stepStart: 1, dimPast: false };
 }
 
 // client/src/utils/geometryEngine.js
@@ -41402,6 +41519,10 @@ var timing = (key, dark) => {
   const d = { source: TIMING_TEMPLATES.find((t) => t.key === key).source, theme: dark ? "dark" : "light", steps: [], revealFrom: 0, cursor: true, stepStart: 1 };
   return [{ type: "timing", ...d }, timingBox(d)];
 };
+var gantt = (key, dark, extra = {}) => {
+  const d = { ...defaultGantt(dark), source: GANTT_TEMPLATES.find((t) => t.key === key).source.replace(/^title .*\n/, ""), ...extra };
+  return [{ type: "gantt", ...d }, ganttBox(d)];
+};
 var geometry = (key, dark) => [{ type: "geometry", ...geometryFromTemplate(key, { dark }) }, GEOMETRY_SIZE];
 function rotationCurve(view) {
   const c = GRAPH_COLORS.dark;
@@ -41837,6 +41958,14 @@ var BUILDERS = {
       ])
     ]);
   },
+  gantt() {
+    const b = builder("gantt");
+    const area = { x: 40, y: 96, w: 880, h: 376 };
+    return b.deck("Planning an observing project", true, [
+      b.slide(true, [b.heading("A year of observing"), b.placed(...gantt("research", true, { reveal: "section" }), area), b.caption("Each click adds a section; arrows show what waits for what")]),
+      b.slide(false, [b.heading("A three-year grant, by month"), b.placed(...gantt("grant", false, { reveal: "task" }), area), b.caption("Counted in months, banded into years, a task a click", false)])
+    ]);
+  },
   geometry() {
     const b = builder("geometry");
     return b.deck("Euclid I.1", false, [
@@ -41863,7 +41992,8 @@ var EXAMPLES = [
   { slug: "feynman", field: "Physics", title: "Feynman diagrams", desc: "Gluon fusion to a Higgs and Compton scattering, drawn one propagator at a time.", tags: ["Feynman diagram"] },
   { slug: "geometry", field: "Mathematics", title: "Euclid I.1", desc: "An equilateral triangle by compass and straightedge, then Thales’ theorem. Drag the points.", tags: ["Geometry construction"] },
   { slug: "exoplanets", field: "Astronomy", title: "Every exoplanet, kept current", desc: "A live dataset from the NASA Exoplanet Archive, refreshed daily: each planet’s period and mass, discoveries by year, and the newest finds.", tags: ["Live dataset", "Graph with data"] },
-  { slug: "gaia", field: "Astronomy", title: "The solar neighborhood", desc: "Every well-measured star within 50 parsecs, from ESA’s Gaia archive: an HR diagram, then counts that grow as distance squared.", tags: ["Live dataset", "Graph with data"] }
+  { slug: "gaia", field: "Astronomy", title: "The solar neighborhood", desc: "Every well-measured star within 50 parsecs, from ESA’s Gaia archive: an HR diagram, then counts that grow as distance squared.", tags: ["Live dataset", "Graph with data"] },
+  { slug: "gantt", field: "Astronomy", title: "Planning an observing project", desc: "A year of proposals, observing runs and analysis as a Gantt chart built a section at a time, then a three-year grant counted in months.", tags: ["Gantt chart"] }
 ];
 var HERO_EXAMPLE = "hero";
 

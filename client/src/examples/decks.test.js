@@ -25,8 +25,8 @@ describe('the example decks', () => {
     expect(fs.existsSync(path.join(PUBLIC, CAFFEINE_SRC))).toBe(true)
   })
 
-  it('starts the server’s list (migrations 017, 019 and 020) as the catalog has it', () => {
-    const sql = ['017_landing_examples.sql', '019_exoplanets_example.sql', '020_gaia_example.sql'].map(f => fs.readFileSync(path.join(__dirname, '../../../server/migrations', f), 'utf8')).join('\n')
+  it('starts the server’s list (migrations 017, 019, 020 and 042) as the catalog has it', () => {
+    const sql = ['017_landing_examples.sql', '019_exoplanets_example.sql', '020_gaia_example.sql', '042_gantt_example.sql'].map(f => fs.readFileSync(path.join(__dirname, '../../../server/migrations', f), 'utf8')).join('\n')
     const q = v => "'" + String(v).replace(/'/g, "''") + "'"
     EXAMPLES.forEach((e, i) => expect(sql, e.slug).toContain(`(${q(e.slug)}, ${q(e.field)}, ${q(e.title)}, ${q(e.desc)}, ${q(JSON.stringify(e.tags))}, TRUE, TRUE, FALSE, ${i + 1})`))
     expect(sql).toContain(`(${q(HERO_EXAMPLE)}, '', 'Parallax',`)
@@ -40,6 +40,7 @@ describe('the example decks', () => {
     expect(types(exampleDeck('orbitals'))).toEqual([['harmonics'], ['graph']])
     expect(types(exampleDeck('exoplanets'))).toEqual([['graph', 'html'], ['graph', 'html'], ['html', 'html']])
     expect(types(exampleDeck('gaia'))).toEqual([['graph', 'html'], ['graph', 'html']])
+    expect(types(exampleDeck('gantt'))).toEqual([['gantt'], ['gantt']])
   })
 
   it('plots only datasets the server provides for examples', () => {
