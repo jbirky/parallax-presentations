@@ -52,6 +52,8 @@ const { deckAccess: deckAccessFor, ownerOnly, canEdit, canCopy } = collaboration
 const deckLocks = require('./services/deck-locks')
 const education = require('./services/education')
 const signupSurvey = require('./services/signup-survey')
+const issueReports = require('./services/issue-reports')
+const { requestIdMiddleware } = require('./services/request-id')
 const { ingestDataset, saveUpload, datasetName, applyQuery, deleteDatasetFile } = require('./services/dataset-service')
 const { readView, preview, refreshOutputColumns } = require('./services/dataset-views')
 const { normalizeTransforms } = require('./services/dataset-transforms')
@@ -134,6 +136,9 @@ async function userIdForToken(token) {
   const { rows } = await storage.query('SELECT id FROM users WHERE auth_id = $1', [sub])
   return rows[0]?.id || null
 }
+
+// An id for each request, in X-Request-Id and on its log lines (services/request-id.js)
+app.use(requestIdMiddleware())
 
 // Uptime and error rate (services/health.js): counts every response, so first
 const health = createHealth()
@@ -794,6 +799,47 @@ if (IS_CLOUD) {
     }
   })
 }
+
+// --- Problem reports (cloud only; services/issue-reports.js) ---
+// POST /api/reports from anyone: signed in, a guest, or signed out (so
+// before the sign-in check below). Admins
+// list them (GET /api/admin/reports?status=new|triaged|fixed|wontfix|all)
+// and change a report's status (PATCH /api/admin/reports/:id).
+const reportLimiter = issueReports.createLimiter()
+const clientIp = req => req.headers['cf-connecting-ip'] || req.socket.remoteAddress || ''
+function reportRoute(handler, { admin = false } = {}) {
+  return async (req, res) => {
+    if (!IS_CLOUD || !storage.query || (admin && !isAdmin(req))) return res.status(404).json({ error: 'Not found' })
+    try {
+      await handler(req, res)
+    } catch (err) {
+      if (err instanceof issueReports.ReportError) return res.status(err.status).json({ error: err.message })
+      console.error('Report error:', err.message)
+      res.status(500).json({ error: safeErrorMessage(err) })
+    }
+  }
+}
+
+app.post('/api/reports', reportRoute(async (req, res) => {
+  const report = issueReports.cleanReport(req.body || {})
+  const sender = req.isGuest ? 'guest' : req.userId ? 'account' : 'anonymous'
+  if (!reportLimiter(sender === 'account' ? `u:${req.userId}` : `ip:${clientIp(req)}`)) {
+    return res.status(429).json({ error: `That’s ${issueReports.LIMIT} reports this hour. Write to support@parallax-presentations.com, or try again later.` })
+  }
+  const made = await issueReports.createReport(storage, { userId: req.userId, sender, report })
+  issueReports.notify({ id: made.id, category: report.category }, { origin: PUBLIC_ORIGIN })
+  res.status(201).json(made)
+}))
+
+app.get('/api/admin/reports', reportRoute(async (req, res) => {
+  res.json(await issueReports.listReports(storage, { status: String(req.query.status || 'new') }))
+}, { admin: true }))
+
+app.patch('/api/admin/reports/:id', reportRoute(async (req, res) => {
+  const id = Number(req.params.id)
+  if (!Number.isSafeInteger(id) || id < 1) return res.status(404).json({ error: 'No such report' })
+  res.json(await issueReports.setStatus(storage, id, req.body?.status))
+}, { admin: true }))
 
 // Protect all /api routes in cloud mode, but for the slide feed of a live
 // session, which its audience follows without signing in
@@ -4612,7 +4658,7 @@ if (process.env.NODE_ENV === 'production') {
 // Global error handler — prevents stack traces and internal paths from leaking
 app.use((err, req, res, _next) => {
   console.error('Unhandled error:', err.message)
-  res.status(err.status || 500).json({ error: safeErrorMessage(err) })
+  res.status(err.status || 500).json({ error: safeErrorMessage(err), requestId: req.requestId })
 })
 
 // When required as a module (Electron), export startServer. Otherwise start directly.

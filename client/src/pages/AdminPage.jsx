@@ -10,6 +10,7 @@ import { api } from '../utils/api'
 import { ColumnChart, LineChart } from '../components/AdminCharts'
 import PluginReviewPanel from '../components/PluginReviewPanel'
 import AdminTeamsPanel from '../components/AdminTeamsPanel'
+import AdminReportsPanel from '../components/AdminReportsPanel'
 import { Wordmark } from '../components/ParallaxMark'
 import * as ui from '../components/adminStyles'
 import { formatSize, planSummary, priceText } from '../utils/plans'
@@ -978,6 +979,7 @@ export function adminTabs(data) {
     cloud && { id: 'teams', label: 'Teams' },
     cloud && { id: 'plans', label: 'Plans' },
     cloud && { id: 'analytics', label: 'Analytics' },
+    cloud && { id: 'reports', label: 'Reports' },
     cloud && { id: 'answers', label: 'Sign-up answers' },
     cloud && { id: 'examples', label: 'Examples' },
     cloud && { id: 'templates', label: 'Templates' },
@@ -1169,6 +1171,7 @@ export function AdminDashboard({ data, tab = 'overview', refreshing = false, onG
     </>,
     teams: <AdminTeamsPanel />,
     plans: <PlansPanel plans={data.plans} byPlan={data.accounts.byPlan} billingEnabled={data.billingEnabled} onChanged={onPlanChanged} />,
+    reports: <AdminReportsPanel />,
     answers: <SurveyAnswersPanel />,
     analytics: <LandingStatsPanel />,
     examples: <ExamplesPanel kind="example" />,

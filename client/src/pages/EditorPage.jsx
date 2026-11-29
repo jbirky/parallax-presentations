@@ -52,6 +52,7 @@ import { slidePalette, ownBackground, themeOf, deckTheme, isLegacyBackground, ne
 import { changeLayout, editingHint, placeholderHint } from '../utils/placeholders'
 import { pickFile } from '../utils/pickFile'
 import KeyboardShortcuts from '../components/KeyboardShortcuts'
+import { openReportProblem, setReportPresentation } from '../components/ReportProblem'
 import { keyLabel, SHORTCUTS, matchesShortcut, useShortcuts } from '../utils/shortcuts'
 import { CustomTextKeys } from '../utils/customTextKeys'
 import SlidePanel from '../components/SlidePanel'
@@ -265,6 +266,8 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   const pasteCountRef = useRef(0)
   const addSlideAfterRef = useRef(null)
   const [showShortcuts, setShowShortcuts] = useState(false)
+  // The presentation a problem report names (components/ReportProblem.jsx)
+  useEffect(() => { setReportPresentation(presentationId); return () => setReportPresentation(null) }, [presentationId])
   // The menus show the keys as the person set them
   useShortcuts()
   // Help › Search the menus (Alt+/)
@@ -3559,6 +3562,8 @@ function draw() {
       { label: 'Search the menus', shortcut: SHORTCUTS.searchMenus, action: () => setShowMenuSearch(true) },
       '-',
       { label: 'Getting-started checklist', title: 'Five steps to a first talk, above the slide list', action: () => { chooseLeftView('slides'); reopenChecklist() } },
+      '-',
+      { label: 'Report a problem…', action: () => openReportProblem() },
     ] },
   ]
 

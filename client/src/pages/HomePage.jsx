@@ -5,7 +5,8 @@ import ThemeGallery from '../components/ThemeGallery'
 import { rememberDeckCount, tickStep } from '../utils/gettingStarted'
 import { ownBackground, themeBackgroundStyle, themeOf } from '../utils/themes'
 import { useState, useEffect, useRef } from 'react'
-import { Plus, Pencil, Trash2, Presentation, Copy, Sun, Moon, Layout, ExternalLink, Gauge, GitFork, Loader, HardDrive, File, Image, Film, Music, FileText, ChevronDown, ChevronUp, Search, LogOut, Mail, FileCode, Users, User, Eye, FolderInput, LayoutTemplate, X, Lock, Bot, Database } from 'lucide-react'
+import { Plus, Pencil, Trash2, Presentation, Copy, Sun, Moon, Layout, ExternalLink, Gauge, GitFork, Loader, HardDrive, File, Image, Film, Music, FileText, ChevronDown, ChevronUp, Search, LogOut, Mail, FileCode, Users, User, Eye, FolderInput, LayoutTemplate, X, Lock, Bot, Database, Bug } from 'lucide-react'
+import { openReportProblem } from '../components/ReportProblem'
 import { api } from '../utils/api'
 import { formatSize, planSummary, priceText, discountedPrice, discountText } from '../utils/plans'
 
@@ -716,6 +717,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
                 <UserButton.Action label="About you" labelIcon={<User size={14} />} onClick={() => setSurvey('edit')} />
                 <UserButton.Action label="AI access" labelIcon={<Bot size={14} />} onClick={() => setAiAccess(true)} />
                 <UserButton.Action label="Your data" labelIcon={<Database size={14} />} onClick={() => setAccountData(true)} />
+                <UserButton.Action label="Report a problem" labelIcon={<Bug size={14} />} onClick={() => openReportProblem()} />
               </UserButton.MenuItems>
             </UserButton>
           )}

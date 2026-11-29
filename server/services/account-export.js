@@ -100,10 +100,17 @@ async function writeAccountExport(storage, userId, out, { deckJson, deckHtml, lo
     `SELECT t.name, m.role FROM team_members m JOIN teams t ON t.id = m.team_id WHERE m.user_id = $1 ORDER BY t.name`,
     [userId]
   )
+  // Problems they reported (migration 037), without the admin's status
+  let reports = []
+  try {
+    ;({ rows: reports } = await storage.query(
+      'SELECT category, title, body, expected, context, error, created_at AS "createdAt" FROM issue_reports WHERE user_id = $1 ORDER BY created_at', [userId]
+    ))
+  } catch (err) { if (err.code !== '42P01') throw err }
   const { user_id: _u, ...answers } = survey[0] || {}
   await add(JSON.stringify({
     email: user.email, name: user.name, avatarUrl: user.avatar_url, plan: user.plan,
-    createdAt: user.created_at, signupAnswers: survey.length ? answers : null, teams,
+    createdAt: user.created_at, signupAnswers: survey.length ? answers : null, teams, problemReports: reports,
   }, null, 2), 'account.json')
 
   // Presentations, with their files

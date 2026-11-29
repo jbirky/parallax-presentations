@@ -7,6 +7,7 @@
 
 import { useEffect, useState } from 'react'
 import { X, Search, RotateCcw } from 'lucide-react'
+import { openReportProblem } from './ReportProblem'
 import {
   shortcutGroups, keyLabel, useShortcuts, SHORTCUTS, DEFAULT_SHORTCUTS, SHORTCUT_NAMES,
   setShortcut, resetShortcut, resetAllShortcuts, customShortcuts, keysFromEvent, isShortcut,
@@ -151,6 +152,10 @@ export default function KeyboardShortcuts({ onClose }) {
           ))}
           {!(customizing ? customizeGroups : groups).length && <p style={{ fontSize: 13, color: 'var(--text-muted)', margin: 0 }}>No shortcut matches “{query.trim()}”.</p>}
         </div>
+        <p style={{ fontSize: 12, color: 'var(--text-muted)', margin: '14px 0 0' }}>
+          Something not working? <button type="button" className="link-button" onClick={() => { onClose(); openReportProblem() }}
+            style={{ background: 'none', border: 'none', padding: 0, color: 'var(--accent)', cursor: 'pointer', font: 'inherit', textDecoration: 'underline' }}>Report a problem</button>
+        </p>
       </div>
     </div>
   )

@@ -398,6 +398,11 @@ export const api = {
   getSurvey: () => authFetch(`${BASE}/me/survey`).then(r => checked(r, 'Could not load the questions')),
   saveSurvey: (answers) => authFetch(`${BASE}/me/survey`, json('PUT', answers)).then(r => checked(r, 'Could not save your answers')),
   // Admins: the answers totaled, and every answer as a CSV file (a Blob)
+  // Problem reports (server/services/issue-reports.js): anyone sends one;
+  // admins list them and change their status
+  submitReport: (report) => authFetch(`${BASE}/reports`, json('POST', report)).then(r => checked(r, 'Could not send the report')),
+  getAdminReports: (status = 'new') => authFetch(`${BASE}/admin/reports?status=${encodeURIComponent(status)}`).then(r => checked(r, 'Could not load the reports')),
+  setReportStatus: (id, status) => authFetch(`${BASE}/admin/reports/${id}`, json('PATCH', { status })).then(r => checked(r, 'Could not change the report')),
   getSurveySummary: () => authFetch(`${BASE}/admin/survey`).then(r => checked(r, 'Could not load the answers')),
   getSurveyCsv: () => authFetch(`${BASE}/admin/survey.csv`).then(async r => { if (!r.ok) throw new Error('Could not download the answers'); return r.blob() }),
   // The education price's school domains (admins): { domains, coupon }
