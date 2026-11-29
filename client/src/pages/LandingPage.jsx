@@ -161,6 +161,17 @@ const PLANS = [
   },
 ]
 
+// Questions about paying, under the plans; the billing page in the docs
+// (docs/guide/billing.md) has the whole answer to each
+const BILLING_DOCS = '#docs/guide/billing'
+const PRICING_FAQ = [
+  ['Can I switch between monthly and yearly?', 'Yes, any time, from Manage subscription › Manage billing. What’s left of the current period is credited against the new price.'],
+  ['Who gets the education price?', 'Students and educators with a verified school email (.edu, .ac.uk and the like) on their account. It takes Pro to $5 a month, or $4 billed yearly.'],
+  ['What happens if I cancel?', 'You keep Pro until the end of the period you paid for, then move to Free. Nothing is deleted: your five newest decks stay editable and older ones become read-only.'],
+  ['Do you give refunds?', 'If you were charged by mistake, or a renewal went through that you meant to cancel, write to us within 14 days for a full refund.'],
+  ['How do Team seats work?', 'Members and admins take a seat, viewers are free, and the minimum is 3. The owner adds or removes seats, and Stripe charges or credits the difference.'],
+]
+
 // The ways to connect an AI agent (#ai): what each reaches, what to type
 // (given the site's address, as the hosted site and dev differ) and where to
 // read more; the plugin for Claude (github.com/jbirky/parallax-agent) leads.
@@ -564,6 +575,16 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                   <p>Runs on your server with Docker, with no account needed and your decks on your own machine. Desktop apps for macOS, Windows and Linux.</p>
                 </div>
                 <a className="lp-btn primary" href="#docs/guide/installation" onClick={() => track('self-hosting-guide')}>Self-hosting guide</a>
+              </div>
+              <div className="lp-faq">
+                <h3>Questions about paying</h3>
+                {PRICING_FAQ.map(([q, a]) => (
+                  <details key={q}>
+                    <summary>{q}</summary>
+                    <p>{a}</p>
+                  </details>
+                ))}
+                <a className="lp-quiet" href={BILLING_DOCS} onClick={() => track('billing-docs', { from: 'pricing-faq' })}>Everything about plans and billing <ArrowRight size={14} /></a>
               </div>
             </div>
           </section>

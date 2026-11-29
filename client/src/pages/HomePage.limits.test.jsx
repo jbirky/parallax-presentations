@@ -24,6 +24,7 @@ vi.mock('../utils/api', () => ({
     listTeams: vi.fn(async () => ({ teams: [] })),
     listFolders: vi.fn(async () => ({ folders: [] })),
     getBillingStatus: vi.fn(async () => ({ active: false })),
+    createPortal: vi.fn(async () => ({ url: null })),
     getPlans: vi.fn(async () => ({ plans: [{ id: 'pro', name: 'Pro', purchasable: true, maxPresentations: null, storageBytes: 5 * 1024 ** 3,
       prices: [{ priceId: 'price_m', interval: 'month', amountCents: 1000, currency: 'usd' }, { priceId: 'price_y', interval: 'year', amountCents: 9600, currency: 'usd' }] }] })),
     getBillingDiscounts: vi.fn(async () => ({ promotionCodes: true, education: { percentOff: 50, duration: 'forever', eligible: true, domain: 'uw.edu' } })),
@@ -106,6 +107,27 @@ describe('the dashboard at a plan\'s limit', () => {
     expect(page.el.textContent).toContain('Have a promotion code? You can enter it at checkout.')
     expect([...page.el.querySelectorAll('button')].map(b => b.textContent)).toContain('Upgrade to Pro — $10 a month')
     act(() => page.root.unmount())
+  })
+
+  it('sends a subscriber to Stripe\'s billing page for the card, invoices, and monthly or yearly', async () => {
+    api.getBillingStatus.mockResolvedValueOnce({ active: true, cancelAtPeriodEnd: false, currentPeriodEnd: '2026-12-28T00:00:00Z' })
+    api.createPortal.mockResolvedValueOnce({ url: 'https://billing.stripe.test/session' })
+    const assign = vi.fn()
+    const location = window.location
+    Object.defineProperty(window, 'location', { configurable: true, value: { ...location, assign } })
+    try {
+      const page = await render()
+      await act(async () => [...page.el.querySelectorAll('button')].find(b => b.textContent.trim() === 'See plans').click())
+      const manage = [...page.el.querySelectorAll('button')].find(b => b.textContent.trim() === 'Manage billing')
+      expect(manage).toBeTruthy()
+      expect([...page.el.querySelectorAll('button')].map(b => b.textContent.trim())).toContain('Cancel renewal')
+      await act(async () => manage.click())
+      expect(api.createPortal).toHaveBeenCalled()
+      expect(assign).toHaveBeenCalledWith('https://billing.stripe.test/session')
+      act(() => page.root.unmount())
+    } finally {
+      Object.defineProperty(window, 'location', { configurable: true, value: location })
+    }
   })
 })
 

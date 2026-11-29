@@ -289,6 +289,17 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
     }
   }
 
+  // Stripe's billing page: the card, invoices, and monthly or yearly
+  async function handleManageBilling() {
+    try {
+      const { url, error } = await api.createPortal()
+      if (!url) throw new Error(error || 'Could not open billing')
+      window.location.assign(url)
+    } catch (err) {
+      alert(err.message || 'Could not open billing')
+    }
+  }
+
   async function handleResumeSubscription() {
     try {
       await api.resumeSubscription()
@@ -1324,6 +1335,11 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
                   ) : (
                     <button onClick={handleCancelSubscription} style={{ flex: 1, padding: '10px 16px', border: '1px solid var(--border)', background: 'none', color: 'var(--text-secondary)', fontSize: 14, cursor: 'pointer' }}>
                       Cancel renewal
+                    </button>
+                  )}
+                  {billingStatus?.active && (
+                    <button onClick={handleManageBilling} title="Your card, invoices, and monthly or yearly, on Stripe" style={{ padding: '10px 16px', border: '1px solid var(--border)', background: 'none', color: 'var(--text-primary)', fontSize: 14, cursor: 'pointer' }}>
+                      Manage billing
                     </button>
                   )}
                   <button onClick={() => setShowBillingModal(false)} style={{ padding: '10px 16px', border: '1px solid var(--border)', background: 'none', color: 'var(--text-secondary)', fontSize: 14, cursor: 'pointer' }}>

@@ -21,7 +21,8 @@ export default defineConfig({
           items: [
             { text: 'Introduction', link: '/guide/getting-started' },
             { text: 'Installation', link: '/guide/installation' },
-            { text: 'Keyboard Shortcuts', link: '/guide/keyboard-shortcuts' }
+            { text: 'Keyboard Shortcuts', link: '/guide/keyboard-shortcuts' },
+            { text: 'Plans & Billing', link: '/guide/billing' }
           ]
         }
       ],

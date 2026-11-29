@@ -228,6 +228,7 @@ app.get('/api/docs/sidebar', (req, res) => {
       { text: 'Introduction', link: 'guide/getting-started' },
       { text: 'Installation', link: 'guide/installation' },
       { text: 'Keyboard Shortcuts', link: 'guide/keyboard-shortcuts' },
+      { text: 'Plans & Billing', link: 'guide/billing' },
       { text: 'Your First Presentation', link: 'tutorials/first-presentation' },
     ],
     features: [
