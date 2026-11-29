@@ -42,6 +42,12 @@ describe('the support page', () => {
     assert.match(page, /<a href="\/#docs">docs<\/a>/)
     assert.match(page, /<strong>Report a problem…<\/strong> from the <strong>Help<\/strong> menu/)
     assert.match(page, /<a href="mailto:support@parallax-presentations\.com">support@parallax-presentations\.com<\/a>/)
+    // Questions about paying, open one at a time, under a heading the landing page links to
+    assert.match(page, /<h2 id="questions-about-paying">Questions about paying<\/h2>/)
+    assert.ok((page.match(/<details><summary>/g) || []).length >= 5)
+    assert.match(page, /<summary>Who gets the education price\?<\/summary>/)
+    // The header's Support tab is this page's
+    assert.match(page, /<a class="wide" href="\/support" aria-current="true">Support<\/a>/)
     // Its address isn't linked twice over
     assert.doesNotMatch(page, /<a href="mailto:[^"]*"><a /)
   })

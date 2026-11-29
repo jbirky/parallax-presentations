@@ -161,16 +161,8 @@ const PLANS = [
   },
 ]
 
-// Questions about paying, under the plans; the billing page in the docs
-// (docs/guide/billing.md) has the whole answer to each
-const BILLING_DOCS = '#docs/guide/billing'
-const PRICING_FAQ = [
-  ['Can I switch between monthly and yearly?', 'Yes, any time, from Manage subscription › Manage billing. What’s left of the current period is credited against the new price.'],
-  ['Who gets the education price?', 'Students and educators with a verified school email (.edu, .ac.uk and the like) on their account. It takes Pro to $5 a month, or $4 billed yearly.'],
-  ['What happens if I cancel?', 'You keep Pro until the end of the period you paid for, then move to Free. Nothing is deleted: your five newest decks stay editable and older ones become read-only.'],
-  ['Do you give refunds?', 'If you were charged by mistake, or a renewal went through that you meant to cancel, write to us within 14 days for a full refund.'],
-  ['How do Team seats work?', 'Members and admins take a seat, viewers are free, and the minimum is 3. The owner adds or removes seats, and Stripe charges or credits the difference.'],
-]
+// Questions about paying are on the support page (server/content/support.md)
+const PAYING_QUESTIONS = '/support#questions-about-paying'
 
 // The ways to connect an AI agent (#ai): what each reaches, what to type
 // (given the site's address, as the hosted site and dev differ) and where to
@@ -359,6 +351,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
             <a className="lp-wide" href="/plugins" onClick={() => track('plugins', { from: 'nav' })}>Plugins</a>
             <button type="button" className={tab === 'tutorials' ? 'lp-mid on' : 'lp-mid'} aria-current={tab === 'tutorials' ? 'page' : undefined} onClick={() => { track('tutorials', { from: 'nav' }); switchTab('tutorials') }}>Tutorials</button>
             <button type="button" className={tab === 'docs' ? 'on' : ''} aria-current={tab === 'docs' ? 'page' : undefined} onClick={() => { track('docs', { from: 'nav' }); switchTab('docs') }}>Docs</button>
+            <a className="lp-wide" href="/support" onClick={() => track('support', { how: 'nav' })}>Support</a>
             <a className="lp-wide" href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => track('github', { from: 'nav' })}>GitHub</a>
             {onToggleTheme && (
               <button type="button" className="lp-theme" aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
@@ -577,14 +570,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                 <a className="lp-btn primary" href="#docs/guide/installation" onClick={() => track('self-hosting-guide')}>Self-hosting guide</a>
               </div>
               <div className="lp-faq">
-                <h3>Questions about paying</h3>
-                {PRICING_FAQ.map(([q, a]) => (
-                  <details key={q}>
-                    <summary>{q}</summary>
-                    <p>{a}</p>
-                  </details>
-                ))}
-                <a className="lp-quiet" href={BILLING_DOCS} onClick={() => track('billing-docs', { from: 'pricing-faq' })}>Everything about plans and billing <ArrowRight size={14} /></a>
+                <a className="lp-quiet" href={PAYING_QUESTIONS} onClick={() => track('support', { how: 'paying-questions' })}>Questions about paying <ArrowRight size={14} /></a>
               </div>
             </div>
           </section>
@@ -628,6 +614,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                   <li><a href="/plugins" onClick={() => track('plugins', { from: 'footer' })}>Plugins</a></li>
                   <li><button type="button" onClick={() => { track('tutorials', { from: 'footer' }); switchTab('tutorials') }}>Tutorials</button></li>
                   <li><button type="button" onClick={() => { track('docs', { from: 'footer' }); switchTab('docs') }}>Docs</button></li>
+                  <li><a href="/support" onClick={() => track('support', { how: 'footer' })}>Support</a></li>
                 </ul></div>
                 <div><h4>Project</h4><ul>
                   <li><a href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => track('github', { from: 'footer' })}>GitHub</a></li>
@@ -635,7 +622,6 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                   <li><a href="/privacy">Privacy</a></li>
                 </ul></div>
                 <div><h4>Support</h4>
-                  <ul><li><a href="/support" onClick={() => track('support', { how: 'page' })}>Help and support</a></li></ul>
                   <div className="lp-support"><a href={`mailto:${SUPPORT}`} onClick={() => track('support', { how: 'email' })}>{SUPPORT}</a><button type="button" onClick={copySupport}>{copied ? 'Copied' : 'Copy'}</button></div>
                 </div>
               </div>

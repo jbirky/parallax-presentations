@@ -282,6 +282,7 @@ const LANDING_TABS = [
   { href: '/plugins', text: 'Plugins', hide: 'wide' },
   { href: '/#tutorials', text: 'Tutorials', hide: 'mid' },
   { href: '/#docs', text: 'Docs' },
+  { href: '/support', text: 'Support', hide: 'wide' },
   { href: 'https://github.com/jbirky/parallax-presentations', text: 'GitHub', hide: 'wide', external: true },
 ]
 const landingTabs = (href, current = 'true') => LANDING_TABS.map(n => (n !== SECTIONS && n.href === href ? { ...n, current } : n))

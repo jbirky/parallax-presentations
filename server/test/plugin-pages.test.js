@@ -61,7 +61,7 @@ describe('the gallery', () => {
     const nav = html.match(/<nav aria-label="Main">([\s\S]*?)<\/nav>/)[1]
     // The tabs after the Sections menu
     const tabs = [...nav.replace(/<details[\s\S]*?<\/details>/, '').matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map(m => m[1])
-    assert.deepEqual(tabs, ['Templates', 'Plugins', 'Tutorials', 'Docs', 'GitHub', 'Sign in'])
+    assert.deepEqual(tabs, ['Templates', 'Plugins', 'Tutorials', 'Docs', 'Support', 'GitHub', 'Sign in'])
     assert.match(nav, /<summary aria-label="Sections"><span class="label-text">Sections<\/span>[\s\S]*<a href="\/#features">Features<\/a>/)
     assert.match(nav, /<a class="wide" href="\/plugins" aria-current="page">Plugins<\/a>/)
     assert.match(nav, /href="https:\/\/github\.com\/jbirky\/parallax-presentations" target="_blank" rel="noopener noreferrer">GitHub</)

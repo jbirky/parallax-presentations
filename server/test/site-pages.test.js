@@ -104,7 +104,7 @@ describe('what link previews and search engines see', () => {
       return { nav, tabs: links(nav.replace(menu, '')), sections: links(menu) }
     }
     // As the landing page's nav: its Sections menu, then its tabs
-    const landing = ['Templates', 'Plugins', 'Tutorials', 'Docs', 'GitHub', 'Sign in']
+    const landing = ['Templates', 'Plugins', 'Tutorials', 'Docs', 'Support', 'GitHub', 'Sign in']
     const sections = ['Features', 'Examples', 'Compared with other tools', 'How it works', 'AI agents', 'Sign up or self host', 'Download']
     const ex = tabsOf(examplePage({ origin, example, others: [], guestEnabled: true, analytics: null, index: false, cloud: true }))
     assert.deepEqual(ex.tabs, landing)

@@ -359,10 +359,8 @@ describe('what sets Parallax apart', () => {
     expect(track).toHaveBeenCalledWith('sign-in', { from: 'plan-free' })
     expect(plans[3].querySelector('a.lp-btn').getAttribute('href')).toMatch(/^mailto:support@parallax-presentations\.com\?subject=/)
     expect(el.querySelector('.lp-selfhost a').getAttribute('href')).toBe('#docs/guide/installation')
-    // Questions about paying, and the billing page in the docs
-    expect(el.querySelectorAll('.lp-faq details').length).toBeGreaterThanOrEqual(5)
-    expect(el.querySelector('.lp-faq').textContent).toContain('Who gets the education price?')
-    expect(el.querySelector('.lp-faq a').getAttribute('href')).toBe('#docs/guide/billing')
+    // Questions about paying are on the support page
+    expect(el.querySelector('.lp-faq a').getAttribute('href')).toBe('/support#questions-about-paying')
   })
 
   it('shows the ways to connect an AI agent, and leads to the tutorial', async () => {
