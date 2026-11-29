@@ -482,6 +482,10 @@ a.toolbar-selection-kind:hover .toolbar-selection-docs { color: var(--accent); }
 /* A narrow toolbar (components/Toolbar.jsx) keeps its buttons' icons and
    drops their words */
 .toolbar-measuring > * { flex-shrink: 0 !important; }
+/* The selection's docs button, pushed to the toolbar's right end (but not
+   while measuring, so the row's reach is its content's) */
+.toolbar-end { margin-left: auto; display: inline-flex; align-items: center; padding-left: 8px; }
+.toolbar-measuring > .toolbar-end { margin-left: 0 !important; }
 .toolbar-compact-1 .tl-minor, .toolbar-compact-2 .tl-text { display: none; }
 .toolbar-compact .btn-icon.toolbar-labeled { padding: 0 6px; gap: 2px; }
 .toolbar-compact .toolbar-hint { display: none; }

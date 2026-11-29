@@ -555,12 +555,10 @@ export default function Toolbar({
           </ToolMenu>
         )}
 
-        {/* What's selected, as a button to its docs, then what the selection
-            offers: an image's Crop and Replace, a diagram's Edit, and for
-            several elements, Align and Group */}
-        {selection && (selectionKind || selection.image || selection.editLabel || selection.count >= 2 || selection.canUngroup) && (<>
+        {/* What the selection offers: an image's Crop and Replace, a
+            diagram's Edit, and for several elements, Align and Group */}
+        {selection && (selection.image || selection.editLabel || selection.count >= 2 || selection.canUngroup) && (<>
           <span className="toolbar-divider" />
-          <SelectionKind info={selectionKind} />
           {selection.image && (<>
             <button className="btn-icon toolbar-labeled" title="Crop the image" aria-label="Crop" onClick={() => onSelectionCommand?.('crop')}><Crop size={14} /> <span className="tl-text tl-minor">Crop</span></button>
             <button className="btn-icon toolbar-labeled" title="Replace the image with another file" aria-label="Replace image" onClick={() => onSelectionCommand?.('replace-image')}><ImageUp size={14} /> <span className="tl-text tl-minor">Replace</span></button>
@@ -603,6 +601,8 @@ export default function Toolbar({
         {!selection?.count && (
           <span className="toolbar-hint"><span>Double-click a text box to edit</span></span>
         )}
+        {/* What's selected, as a button to its docs, at the right end */}
+        {selectionKind && <span className="toolbar-end"><SelectionKind info={selectionKind} /></span>}
       </>)}
 
       {/* Drawing: the pen, in place of the insert tools */}
@@ -1182,10 +1182,7 @@ export default function Toolbar({
               </div>
             )}
           </div>
-          {selectionKind && (<>
-            <span className="toolbar-divider" />
-            <SelectionKind info={selectionKind} />
-          </>)}
+          {selectionKind && <span className="toolbar-end"><SelectionKind info={selectionKind} /></span>}
         </>
       )}
 
