@@ -38,6 +38,7 @@ import FreebodyView from './FreebodyView'
 import VennView from './VennView'
 import TimingView from './TimingView'
 import GeometryView from './GeometryView'
+import { SHORTCUTS } from '../utils/shortcuts'
 import PeriodicView from './PeriodicView'
 import HarmonicsView from './HarmonicsView'
 import { pointsToPath } from '../utils/drawingUtils'
@@ -1434,10 +1435,10 @@ export default function SlideCanvas({ editor, slide, fadedIds, unseenIds, select
         const canOpen = el.type === 'text' || el.type === 'textpath' || !!openers[el.type]
         return (
           <ContextMenu x={contextMenu.x} y={contextMenu.y} onClose={closeMenus} label="Element" items={[
-            { label: 'Cut', shortcut: 'Mod+X', action: command('cut') },
-            { label: 'Copy', shortcut: 'Mod+C', action: command('copy') },
-            { label: 'Paste', shortcut: 'Mod+V', action: command('paste') },
-            { label: 'Duplicate', shortcut: 'Mod+D', action: command('duplicate') },
+            { label: 'Cut', shortcut: SHORTCUTS.cut, action: command('cut') },
+            { label: 'Copy', shortcut: SHORTCUTS.copy, action: command('copy') },
+            { label: 'Paste', shortcut: SHORTCUTS.paste, action: command('paste') },
+            { label: 'Duplicate', shortcut: SHORTCUTS.duplicate, action: command('duplicate') },
             { label: 'Delete', shortcut: 'Delete', action: command('delete') },
             '-',
             canOpen && { label: editLabel, action: () => openElement(el) },
@@ -1453,8 +1454,8 @@ export default function SlideCanvas({ editor, slide, fadedIds, unseenIds, select
             { label: 'Send backward', action: () => reorderElement(id, 'backward') },
             { label: 'Send to back', action: () => reorderElement(id, 'back') },
             '-',
-            selected.length >= 2 && { label: 'Group', shortcut: 'Mod+G', action: command('group') },
-            all.some(e => e.groupId) && { label: 'Ungroup', shortcut: 'Mod+Shift+G', action: command('ungroup') },
+            selected.length >= 2 && { label: 'Group', shortcut: SHORTCUTS.group, action: command('group') },
+            all.some(e => e.groupId) && { label: 'Ungroup', shortcut: SHORTCUTS.ungroup, action: command('ungroup') },
             all.every(e => e.locked)
               ? { label: 'Unlock', action: command('unlock') }
               : { label: 'Lock', action: command('lock') },
@@ -1463,8 +1464,8 @@ export default function SlideCanvas({ editor, slide, fadedIds, unseenIds, select
       })()}
       {canvasMenu && (
         <ContextMenu x={canvasMenu.x} y={canvasMenu.y} onClose={closeMenus} label="Slide" items={[
-          { label: 'Paste', shortcut: 'Mod+V', action: () => onCanvasCommand('paste') },
-          { label: 'Select all', shortcut: 'Mod+A', action: () => onCanvasCommand('select-all'), disabled: !slide?.elements?.length },
+          { label: 'Paste', shortcut: SHORTCUTS.paste, action: () => onCanvasCommand('paste') },
+          { label: 'Select all', shortcut: SHORTCUTS.selectAll, action: () => onCanvasCommand('select-all'), disabled: !slide?.elements?.length },
           '-',
           { label: 'Change layout\u2026', action: () => onCanvasCommand('change-layout') },
           { label: 'Background\u2026', action: () => onCanvasCommand('background') },

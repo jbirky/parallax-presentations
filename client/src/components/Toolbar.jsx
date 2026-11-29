@@ -10,7 +10,7 @@
 
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { slideHref, slideIdFromHref, slideLabel } from '../utils/clickActions'
-import { keyLabel, withShortcut, SHORTCUTS } from '../utils/shortcuts'
+import { keyLabel, withShortcut, SHORTCUTS, matchesShortcut, useShortcuts } from '../utils/shortcuts'
 import BackgroundEditor, { BackgroundSwatch } from './BackgroundEditor'
 import {
   Undo2, Redo2,
@@ -222,6 +222,8 @@ export default function Toolbar({
   request = null,
   theme = 'black', themeColors = null, onTheme, themesOpen = false,
 }) {
+  // Its tooltips show the keys as the person set them
+  useShortcuts()
   // The insert tools' dropdown that's open: 'image', 'shape', 'table',
   // 'insert', 'science', 'align' or 'background'
   const [openMenu, setOpenMenu] = useState(null)
@@ -394,7 +396,7 @@ export default function Toolbar({
   useEffect(() => {
     if (!editor || !editingElementId) return
     const onKey = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      if (matchesShortcut(e, SHORTCUTS.link)) {
         e.preventDefault()
         handleLink()
       }

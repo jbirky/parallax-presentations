@@ -52,7 +52,8 @@ import { slidePalette, ownBackground, themeOf, deckTheme, isLegacyBackground, ne
 import { changeLayout, editingHint, placeholderHint } from '../utils/placeholders'
 import { pickFile } from '../utils/pickFile'
 import KeyboardShortcuts from '../components/KeyboardShortcuts'
-import { keyLabel, SHORTCUTS, matchesShortcut } from '../utils/shortcuts'
+import { keyLabel, SHORTCUTS, matchesShortcut, useShortcuts } from '../utils/shortcuts'
+import { CustomTextKeys } from '../utils/customTextKeys'
 import SlidePanel from '../components/SlidePanel'
 import OutlinePanel, { PanelViewSwitch } from '../components/OutlinePanel'
 import PracticeRunsModal from '../components/PracticeRunsModal'
@@ -186,6 +187,8 @@ const TRANSITIONS = ['none', 'fade', 'slide', 'convex', 'concave', 'zoom', 'diff
 // The text editor's extensions: for editing a text box, and for formatting a
 // selected one as a whole (utils/wholeBoxEditor.js)
 const textExtensions = () => [
+  // The person's own keys, before TipTap's (utils/customTextKeys.js)
+  CustomTextKeys,
   StarterKit,
   Underline,
   TextAlign.configure({ types: ['heading', 'paragraph'] }),
@@ -262,6 +265,8 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   const pasteCountRef = useRef(0)
   const addSlideAfterRef = useRef(null)
   const [showShortcuts, setShowShortcuts] = useState(false)
+  // The menus show the keys as the person set them
+  useShortcuts()
   // Help › Search the menus (Alt+/)
   const [showMenuSearch, setShowMenuSearch] = useState(false)
   // A menu asking the toolbar for a dropdown (Slide › Background…, Insert ›
@@ -2688,22 +2693,26 @@ function draw() {
 
       // The keys in the shortcuts table (utils/shortcuts.js), which the
       // Ctrl+/ sheet, the menus and the tooltips show
+      // (as the person set them: with Ctrl/⌘, ⌥, or a function key alone)
       const is = name => matchesShortcut(e, SHORTCUTS[name])
-      if (ctrl && !e.altKey) {
+      if (ctrl || e.altKey || /^F\d{1,2}$/.test(e.key)) {
         if (is('undo')) { doUndo(); e.preventDefault(); return }
         if (is('redo') || is('redoAlt')) { doRedo(); e.preventDefault(); return }
         if (is('find')) { setShowFindReplace(v => !v); e.preventDefault(); return }
         if (is('newSlide')) { addSlideAfterRef.current?.(); e.preventDefault(); return }
         if (is('shortcuts')) { setShowShortcuts(v => !v); e.preventDefault(); return }
-        if (inSlideList) return
-        if (is('selectAll')) { setSelectedElementIds((slide?.elements || []).map(el => el.id)); e.preventDefault(); return }
-        if (!selected.length) return
-        if (is('duplicate')) { duplicateSelection(); e.preventDefault(); return }
-        if (is('group')) { groupElements(); e.preventDefault(); return }
-        if (is('ungroup')) { ungroupElements(); e.preventDefault(); return }
-        const mark = is('bold') ? 'b' : is('italic') ? 'i' : is('underline') ? 'u' : null
-        if (mark && formatSelectedText(mark)) e.preventDefault()
-        return
+        if (!inSlideList) {
+          if (is('selectAll')) { setSelectedElementIds((slide?.elements || []).map(el => el.id)); e.preventDefault(); return }
+          if (selected.length) {
+            if (is('duplicate')) { duplicateSelection(); e.preventDefault(); return }
+            if (is('group')) { groupElements(); e.preventDefault(); return }
+            if (is('ungroup')) { ungroupElements(); e.preventDefault(); return }
+            const mark = is('bold') ? 'b' : is('italic') ? 'i' : is('underline') ? 'u' : null
+            if (mark && formatSelectedText(mark)) { e.preventDefault(); return }
+          }
+        }
+        // A function key that's no command's goes on (F2 edits a text box)
+        if (ctrl || e.altKey) return
       }
       if (e.altKey || inSlideList || !selected.length) return
       const move = nudgeFor(e.key, { shift: e.shiftKey, grid: showGrid, gridSize })
