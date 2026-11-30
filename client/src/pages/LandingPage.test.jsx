@@ -37,11 +37,26 @@ describe('the landing page', () => {
     expect(el.querySelector('.lp-support a').getAttribute('href')).toBe('mailto:support@parallax-presentations.com')
   })
 
+  it('swaps the title’s adjective in a loop, the old word leaving as the new one comes in', async () => {
+    vi.useFakeTimers()
+    try {
+      await mount()
+      const word = () => el.querySelector('.lp-hero h1 .lp-rotate-cur').textContent
+      expect(word()).toBe('interactive')
+      await act(async () => { vi.advanceTimersByTime(2400) })
+      expect(word()).toBe('animated')
+      expect(el.querySelector('.lp-rotate-out').textContent).toBe('interactive')
+      expect(el.querySelector('.lp-rotate-out').getAttribute('aria-hidden')).toBe('true')
+      await act(async () => { vi.advanceTimersByTime(2400 * 4) })
+      expect(word()).toBe('interactive')
+    } finally { vi.useRealTimers() }
+  })
+
   it('moves the title’s last words’ red and blue copies with the pointer', async () => {
     await mount()
     const words = el.querySelector('.lp-hero h1 .lp-parallax')
     expect(words.textContent).toBe('complex concepts.')
-    expect(el.querySelector('.lp-hero h1').textContent).toBe('Create interactive and intuitive slides\u00a0forcomplex concepts.')
+    expect(el.querySelector('.lp-hero h1').textContent).toBe('Create interactive slides\u00a0forcomplex concepts.')
     await act(async () => {
       window.dispatchEvent(new PointerEvent('pointermove', { clientX: 400, clientY: 300, pointerType: 'mouse' }))
       await new Promise(r => setTimeout(r, 100))

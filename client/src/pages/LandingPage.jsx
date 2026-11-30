@@ -20,7 +20,7 @@
 // visitors open and click is counted (utils/analytics.js) where the server
 // has analytics set up.
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Menu, Moon, Sun, X } from 'lucide-react'
 import DocsPage from '../components/DocsPage'
 import BetaBadge from '../components/BetaBadge'
@@ -203,6 +203,32 @@ export function ParallaxWords({ children }) {
   const ref = useRef(null)
   usePointerDepth(ref, setDepthVars)
   return <em ref={ref} className="lp-parallax">{children}</em>
+}
+
+// The hero title's adjective, swapped in a loop: the old word rises out as
+// the new one rises in, and the slot's width eases to the new word's (in em,
+// so it holds through a resize). Still, with reduced motion.
+export const HERO_WORDS = ['interactive', 'animated', 'live', 'data-driven', 'intuitive']
+export function RotatingWord({ words = HERO_WORDS, every = 2400 }) {
+  const [at, setAt] = useState({ i: 0, prev: null })
+  const [width, setWidth] = useState(null)
+  const cur = useRef(null)
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => setAt(a => ({ i: (a.i + 1) % words.length, prev: a.i })), every)
+    return () => clearInterval(t)
+  }, [words, every])
+  useLayoutEffect(() => {
+    const el = cur.current
+    const w = el?.offsetWidth, fs = parseFloat(getComputedStyle(el).fontSize)
+    if (w && fs) setWidth(w / fs)
+  }, [at.i])
+  return (
+    <span className="lp-rotate" style={width ? { width: `${width}em` } : undefined}>
+      {at.prev !== null && <span key={`out-${at.prev}-${at.i}`} className="lp-rotate-out" aria-hidden="true">{words[at.prev]}</span>}
+      <span key={`in-${at.i}`} ref={cur} className={at.prev === null ? 'lp-rotate-cur' : 'lp-rotate-cur lp-rotate-in'}>{words[at.i]}</span>
+    </span>
+  )
 }
 
 // An example, live, with what it shows and a way into the editor
@@ -430,7 +456,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
         ) : (<>
           <header className="lp-hero lp-wrap" id="top">
             <div className="lp-eyebrow">Slides for research talks, lectures and seminars</div>
-            <h1>Create interactive and intuitive slides&nbsp;for<br /><ParallaxWords>complex concepts.</ParallaxWords></h1>
+            <h1>Create <RotatingWord /> slides&nbsp;for<br /><ParallaxWords>complex concepts.</ParallaxWords></h1>
             <div className="lp-ctas">
               {tryIt('hero')}
               <button type="button" className="lp-btn ghost" onClick={() => { track('see-examples'); goTo('examples') }}>See the examples</button>
