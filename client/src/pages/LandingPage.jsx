@@ -218,10 +218,19 @@ export function RotatingWord({ words = HERO_WORDS, every = 2400 }) {
     const t = setInterval(() => setAt(a => ({ i: (a.i + 1) % words.length, prev: a.i })), every)
     return () => clearInterval(t)
   }, [words, every])
+  // Measured again when the word's box changes, as when the web font loads
   useLayoutEffect(() => {
     const el = cur.current
-    const w = el?.offsetWidth, fs = parseFloat(getComputedStyle(el).fontSize)
-    if (w && fs) setWidth(w / fs)
+    if (!el) return
+    const measure = () => {
+      const w = el.offsetWidth, fs = parseFloat(getComputedStyle(el).fontSize)
+      if (w && fs) setWidth(w / fs)
+    }
+    measure()
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
   }, [at.i])
   return (
     <span className="lp-rotate" style={width ? { width: `${width}em` } : undefined}>
