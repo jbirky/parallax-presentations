@@ -72,7 +72,7 @@ const joinPage = require('./services/join-page')
 const reviewPage = require('./services/review-page')
 const { resultsCsv } = require('./services/live-results')
 const {
-  corsConfig, helmetConfig, apiLimiter, uploadLimiter, sourceFetchLimiter, pluginImportLimiter, authLimiter, deckPageLimiter, mcpLinkLimiter, mcpMissLimiter, mcpTokenLimiter, statsLimiter, localOnly, listenHost,
+  corsConfig, helmetConfig, clientIpKey, apiLimiter, uploadLimiter, sourceFetchLimiter, pluginImportLimiter, authLimiter, deckPageLimiter, mcpLinkLimiter, mcpMissLimiter, mcpTokenLimiter, statsLimiter, localOnly, listenHost,
   presenterLimiter, liveAudienceLimiter, liveVoteLimiter,
   requireValidId, requireValidSlug, requireValidSHA, validateUpload, isValidUUID,
   safeErrorMessage, PUBLIC_ORIGIN,
@@ -3605,24 +3605,25 @@ app.get('/api/live/:sessionId/status', audienceRoute((req, res, session) => {
 
 // POST /api/live/:sessionId/vote — { poll, voter, choices }, or { poll, voter,
 // value } for a number poll, rating or market order, or { poll, voter, words }:
-// a phone's answer
+// a phone's answer. Each passes on the phone's network, which can add only so
+// many new phones and questions to a session (live-sessions.js NETWORK_LIMITS)
 app.post('/api/live/:sessionId/vote', liveVoteLimiter, audienceRoute(async (req, res, session) => {
-  res.json(await presenting.vote(session, req.body || {}))
+  res.json(await presenting.vote(session, req.body || {}, clientIpKey(req)))
 }))
 
 // POST /api/live/:sessionId/market — { poll, voter }: a phone's part in a
 // market, and once it closes what that came to
 app.post('/api/live/:sessionId/market', liveVoteLimiter, audienceRoute(async (req, res, session) => {
-  res.json(await presenting.trade(session, req.body || {}))
+  res.json(await presenting.trade(session, req.body || {}, clientIpKey(req)))
 }))
 
 // POST /api/live/:sessionId/ask — { voter, text }: a question for the Q&A;
 // /upvote — { voter, question, on }: an upvote on one, or taken back
 app.post('/api/live/:sessionId/ask', liveVoteLimiter, audienceRoute(async (req, res, session) => {
-  res.json(await presenting.ask(session, req.body || {}))
+  res.json(await presenting.ask(session, req.body || {}, clientIpKey(req)))
 }))
 app.post('/api/live/:sessionId/upvote', liveVoteLimiter, audienceRoute(async (req, res, session) => {
-  res.json(await presenting.upvote(session, req.body || {}))
+  res.json(await presenting.upvote(session, req.body || {}, clientIpKey(req)))
 }))
 
 // GET and POST /api/live/:sessionId/review — the words of a session's word

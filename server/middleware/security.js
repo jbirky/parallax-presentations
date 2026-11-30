@@ -126,7 +126,9 @@ const deckPageLimiter = rateLimit({
 
 // Live presenting (services/live-sessions.js). The presenter's window posts
 // each slide and poll; a room of phones may share one address, so what the
-// audience does is limited per address generously, and votes per phone
+// audience does is limited per address generously, and votes per phone. A
+// phone picks its own id, so the session also limits how many new phones and
+// questions one address adds to it (live-sessions.js NETWORK_LIMITS)
 const presenterLimiter = rateLimit({
   windowMs: 5 * 60 * 1000,
   max: IS_CLOUD ? 1200 : 0,

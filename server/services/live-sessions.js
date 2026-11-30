@@ -62,6 +62,16 @@ const ASKED = ['pending', 'approved', 'answered', 'hidden']
 const GOLDEN = 0.618033988749895
 // The random id a phone keeps
 const VOTER = /^[A-Za-z0-9_-]{16,64}$/
+// What one network, by its address, may do in a session in a while: a room's
+// phones may share one address, so these are a room's limits, and one phone
+// that keeps changing its random id can't get past them. New phones count
+// whenever they first vote, ask, upvote or take a market part
+const NETWORK_LIMITS = {
+  join: { max: 100, ms: 60 * 1000, error: 'So many phones on this network joined in the last minute that yours has to wait. Try again in a minute.' },
+  ask: { max: 60, ms: 5 * 60 * 1000, error: 'This network has sent a lot of questions. Try again in a few minutes.' },
+}
+// Networks a session keeps count of before it forgets those whose time is up
+const NETWORKS_KEPT = 2000
 
 class LiveError extends Error {
   constructor(message, status = 400) { super(message); this.status = status }
@@ -179,6 +189,18 @@ function clearing(bids, asks) {
   const low = Math.max(a[trades - 1], trades < b.length ? b[trades] : -Infinity)
   const high = Math.min(b[trades - 1], trades < a.length ? a[trades] : Infinity)
   return { trades, price: Math.round(((low + high) / 2) * 1e6) / 1e6 }
+}
+
+// A market part's value or cost: the `count`th of its role, spread evenly over
+// the market's range from a start drawn from `seed`. The seed has the
+// session's secret in it, so the code and the poll's id, which the audience
+// has, don't tell anyone the values and costs of the others
+function partValue(seed, poll, role, count) {
+  const start = parseInt(sha256(`${seed}:${poll.id}:${role}`).slice(0, 8), 16) / 0x100000000
+  const span = poll.max - poll.min
+  const unit = span >= 50 ? 1 : span >= 5 ? 0.1 : 0.01
+  const value = Math.round((poll.min + ((start + count * GOLDEN) % 1) * span) / unit) * unit
+  return Math.round(Math.min(poll.max, Math.max(poll.min, value)) * 100) / 100
 }
 
 // A market's orders matched: who trades at what price, and how that compares
@@ -365,7 +387,7 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS, quest
   const make = fields => ({
     currentSlide: 0, unlocked: new Set([0]), activePoll: null, polls: new Map(), voters: new Set(),
     viewers: new Set(), presenters: new Set(), changed: new Set(), lastActive: Date.now(), timer: null, pushedAt: 0,
-    qa: null, questions: new Map(), qaTimer: null, qaToldAt: 0, ...fields,
+    qa: null, questions: new Map(), qaTimer: null, qaToldAt: 0, networks: new Map(), ...fields,
   })
 
   async function touch(s) {
@@ -528,33 +550,49 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS, quest
     if (typeof voter !== 'string' || !VOTER.test(voter)) throw new LiveError('A vote needs a voter id')
     return sha256(`${s.code}:${voter}`)
   }
-  // Counts a phone among the session's voters, up to its limit; true if new
-  function join(s, hash) {
+  // One more of `kind` (NETWORK_LIMITS) from the network `from`, if it has any
+  // left; with no network known, as in tests, there's no limit
+  function spend(s, from, kind) {
+    if (!from) return
+    const { max, ms, error } = NETWORK_LIMITS[kind]
+    const now = Date.now()
+    const key = `${kind}:${from}`
+    let used = s.networks.get(key)
+    if (!used || now - used.at >= ms) {
+      if (s.networks.size >= NETWORKS_KEPT) {
+        for (const [k, u] of s.networks) if (now - u.at >= NETWORK_LIMITS[k.slice(0, k.indexOf(':'))].ms) s.networks.delete(k)
+      }
+      s.networks.set(key, (used = { at: now, n: 0 }))
+    }
+    if (used.n >= max) throw new LiveError(error, 429)
+    used.n++
+  }
+
+  // Counts a phone among the session's voters, up to its limit and its
+  // network's; true if new
+  function join(s, hash, from) {
     if (s.voters.has(hash)) return false
     if (s.voters.size >= s.maxVoters) throw new LiveError(`This session takes votes from ${s.maxVoters} people, and they’re all taken`, 403)
+    spend(s, from, 'join')
     s.voters.add(hash)
     return true
   }
 
   // A phone's part in a market: buyer or seller, in turn, with a value or cost
-  // spread evenly over the range from a start of the market's own; once the
-  // market closes, what it came to for them
-  async function trade(s, { poll: pollId, voter } = {}) {
+  // (partValue); once the market closes, what it came to for them. `from` is
+  // the phone's network, as are the others'
+  async function trade(s, { poll: pollId, voter } = {}, from) {
     const poll = s.polls.get(pollId)
     if (!poll || poll.kind !== 'market') throw new LiveError('There’s no such market', 404)
     const hash = voterHash(s, voter)
     let part = poll.roles.get(hash)
     if (!part) {
       if (s.activePoll !== poll.id || poll.state !== 'open') throw new LiveError('The market has closed', 409)
-      const joining = join(s, hash)
+      const joining = join(s, hash, from)
       const count = { buyer: 0, seller: 0 }
       for (const p of poll.roles.values()) count[p.role]++
       const role = count.buyer <= count.seller ? 'buyer' : 'seller'
-      const start = parseInt(sha256(`${s.code}:${poll.id}:${role}`).slice(0, 8), 16) / 0x100000000
-      const span = poll.max - poll.min
-      const unit = span >= 50 ? 1 : span >= 5 ? 0.1 : 0.01
-      const value = Math.round((poll.min + ((start + count[role] * GOLDEN) % 1) * span) / unit) * unit
-      part = { role, value: Math.round(Math.min(poll.max, Math.max(poll.min, value)) * 100) / 100 }
+      part = { role, value: partValue(`${s.moderatorHash || ''}:${s.code}`, poll, role, count[role]) }
       // Held while it's saved, so the next phone's part follows it
       poll.roles.set(hash, part)
       try {
@@ -576,7 +614,7 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS, quest
   }
 
   // A question for the session's Q&A
-  async function ask(s, { voter, text } = {}) {
+  async function ask(s, { voter, text } = {}, from) {
     if (!s.qa) throw new LiveError('This session takes no questions', 404)
     const hash = voterHash(s, voter)
     const long = `A question can be up to ${MAX_QUESTION} characters`
@@ -587,7 +625,8 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS, quest
     const mine = [...s.questions.values()].filter(q => q.voter === hash && (q.status === 'pending' || q.status === 'approved')).length
     if (mine >= QUESTIONS_EACH) throw new LiveError(`You have ${QUESTIONS_EACH} questions waiting or showing already`, 429)
     if (s.questions.size >= MAX_QUESTIONS) throw new LiveError('This session has taken all the questions it can', 429)
-    const joining = join(s, hash)
+    spend(s, from, 'ask')
+    const joining = join(s, hash, from)
     const question = { id: crypto.randomBytes(6).toString('base64url'), voter: hash, text: clean, status: s.qa.moderate ? 'pending' : 'approved', at: Date.now(), votes: new Set() }
     s.questions.set(question.id, question)
     try {
@@ -602,13 +641,13 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS, quest
   }
 
   // A phone's upvote on a question that's showing, or (on: false) taken back
-  async function upvote(s, { voter, question: id, on = true } = {}) {
+  async function upvote(s, { voter, question: id, on = true } = {}, from) {
     if (!s.qa) throw new LiveError('This session takes no questions', 404)
     const hash = voterHash(s, voter)
     const question = s.questions.get(id)
     if (!question || question.status !== 'approved') throw new LiveError('That question isn’t up for votes', 409)
     if (on) {
-      join(s, hash)
+      join(s, hash, from)
       question.votes.add(hash)
       await query('INSERT INTO live_question_votes (code, question_id, voter) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING', [s.code, id, hash])
     } else {
@@ -620,7 +659,7 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS, quest
   }
 
   // A phone's answer to the open poll; a second one replaces its first
-  async function vote(s, { poll: pollId, voter, choices, value, words } = {}) {
+  async function vote(s, { poll: pollId, voter, choices, value, words } = {}, from) {
     const poll = active(s)
     if (!poll || poll.id !== pollId) throw new LiveError('That question isn’t open', 409)
     if (poll.state !== 'open') throw new LiveError('Voting has closed', 409)
@@ -658,7 +697,7 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS, quest
     }
     const kept = answer ?? picked
     // Their place is held while the vote is saved, so the limit holds
-    const joining = join(s, hash)
+    const joining = join(s, hash, from)
     try {
       await query(
         `INSERT INTO live_votes (code, poll_id, voter, choices, answer) VALUES ($1, $2, $3, $4, $5)
@@ -850,4 +889,4 @@ function summary(poll) {
   return { ...base, options: poll.options.map((text, i) => ({ text, votes: counts[i], correct: poll.correct.includes(i) })) }
 }
 
-module.exports = { createLiveSessions, cleanPoll, publicPoll, wordList, wordKey, qaOf, marketOf, clearing, LiveError, VOTER_LIMITS, PAID_VOTERS, KEEP_DAYS }
+module.exports = { createLiveSessions, cleanPoll, publicPoll, wordList, wordKey, qaOf, marketOf, clearing, partValue, LiveError, VOTER_LIMITS, PAID_VOTERS, KEEP_DAYS, NETWORK_LIMITS }

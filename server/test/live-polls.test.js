@@ -7,7 +7,7 @@ const { describe, it, before, after } = require('node:test')
 const assert = require('node:assert/strict')
 const { EventEmitter } = require('events')
 const { DB, DB_UNVERIFIED, startCloudServer, until } = require('./helpers')
-const { createLiveSessions, cleanPoll, publicPoll, clearing, LiveError } = require('../services/live-sessions')
+const { createLiveSessions, cleanPoll, publicPoll, clearing, partValue, LiveError, NETWORK_LIMITS } = require('../services/live-sessions')
 const joinPage = require('../services/join-page')
 const reviewPage = require('../services/review-page')
 const { resultsCsv } = require('../services/live-results')
@@ -308,6 +308,38 @@ describe('a live session, in memory', () => {
     await assert.rejects(live.ask(s, { voter: phone(6), text: 'one more' }), refused(429, /waiting or showing already/))
     // a session of a deck without a Q&A takes none
     await assert.rejects(live.ask(await start(), { voter: phone(1), text: 'Hi?' }), refused(404, /no questions/))
+  })
+
+  it('limits the new phones and questions one network adds to a session, however many ids it makes up', async () => {
+    const s = await live.start({ presentationId: 'deck', userId: 'me', plan: 'pro', qa: { ...asking, moderate: false } })
+    const { join, ask } = NETWORK_LIMITS
+    // questions, five a phone, until the network's run out
+    for (let n = 0; n < ask.max; n++) await live.ask(s, { voter: phone(1000 + Math.floor(n / 5)), text: `Question ${n}` }, 'net-a')
+    await assert.rejects(live.ask(s, { voter: phone(2000), text: 'One more' }, 'net-a'), refused(429, /questions/))
+    assert.equal(s.questions.size, ask.max)
+    // another network's phones ask as before
+    await live.ask(s, { voter: phone(2001), text: 'A real question' }, 'net-b')
+    // new phones, until the network's run out (its askers among them); those
+    // already counted vote on
+    await live.setPoll(s, quiz, 'open')
+    for (let n = ask.max / 5; n < join.max; n++) await live.vote(s, { poll: 'q1', voter: phone(3000 + n), choices: [0] }, 'net-a')
+    await assert.rejects(live.vote(s, { poll: 'q1', voter: phone(4000), choices: [0] }, 'net-a'), refused(429, /network/))
+    await assert.rejects(live.upvote(s, { voter: phone(4001), question: [...s.questions.keys()][0] }, 'net-a'), refused(429, /network/))
+    await live.vote(s, { poll: 'q1', voter: phone(1000), choices: [1] }, 'net-a')
+    await live.vote(s, { poll: 'q1', voter: phone(4003), choices: [1] }, 'net-b')
+    // and again once the time's up
+    for (const used of s.networks.values()) used.at -= ask.ms
+    await live.vote(s, { poll: 'q1', voter: phone(4000), choices: [0] }, 'net-a')
+    await live.ask(s, { voter: phone(4000), text: 'Later' }, 'net-a')
+  })
+
+  it('draws market values from the session’s secret, not from the code and poll alone', () => {
+    const poll = { id: 'm1', min: 0, max: 1000 }
+    const values = seed => [0, 1, 2, 3].map(n => partValue(seed, poll, 'buyer', n))
+    assert.deepEqual(values('secret-1:abcdef'), values('secret-1:abcdef'))
+    assert.notDeepEqual(values('secret-1:abcdef'), values(':abcdef'))
+    assert.notDeepEqual(values('secret-1:abcdef'), values('secret-2:abcdef'))
+    assert.ok(values('secret-1:abcdef').every(v => v >= 0 && v <= 1000))
   })
 
   it('tells the presenter of every poll with news, whichever is open', async () => {
