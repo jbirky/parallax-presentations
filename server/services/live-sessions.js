@@ -5,8 +5,9 @@
 // has a six-character code, which its audience uses without signing in, to
 // follow the slides (/live/<code>) or to answer polls on a phone
 // (/j/<code>). The presenter's window says which slide shows and which poll
-// is open, and hears the votes. Sessions, polls and votes are kept in the
-// database (migration 044), so a restart doesn't lose them; without it, in
+// is open, and hears the votes. A poll takes options picked from its list, or,
+// a number poll, a number. Sessions, polls and votes are kept in the database
+// (migrations 044 and 045), so a restart doesn't lose them; without it, in
 // memory only.
 
 const crypto = require('crypto')
@@ -28,6 +29,8 @@ const PAID_VOTERS = 500
 const MAX_POLLS = 100
 const STATES = ['open', 'closed', 'revealed']
 const POLL_ID = /^[A-Za-z0-9_-]{1,64}$/
+// The widest a number poll's range reaches, either side of 0
+const NUMBER_LIMIT = 1e12
 // The random id a phone keeps
 const VOTER = /^[A-Za-z0-9_-]{16,64}$/
 
@@ -43,21 +46,28 @@ function indices(value, length) {
   return set.length === value.length ? set : null
 }
 
+const isNumber = n => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= NUMBER_LIMIT
+
 // A poll as the presenter's window sends it, checked
 function cleanPoll(input) {
   const text = (v, max) => typeof v === 'string' && v.length <= max
   if (!input || typeof input !== 'object' || !POLL_ID.test(input.id || '')) throw new LiveError('A poll needs an id')
   if (!text(input.question, 500)) throw new LiveError('A question can be up to 500 characters')
+  const showResults = input.showResults === 'closed' ? 'closed' : 'live'
+  if (input.kind === 'number') {
+    const { min, max, answer = null, prefix = '', suffix = '' } = input
+    if (!isNumber(min) || !isNumber(max) || !(min < max)) throw new LiveError('A number poll needs a lowest answer below its highest')
+    if (answer !== null && (!isNumber(answer) || answer < min || answer > max)) throw new LiveError('The correct answer must be within the poll’s range')
+    if (!text(prefix, 12) || !text(suffix, 12)) throw new LiveError('A unit can be up to 12 characters')
+    return { id: input.id, kind: 'number', question: input.question, min, max, answer, prefix, suffix, showResults }
+  }
   const { options } = input
   if (!Array.isArray(options) || options.length < 2 || options.length > 10 || !options.every(o => text(o, 200))) {
     throw new LiveError('A poll has 2 to 10 options, of up to 200 characters each')
   }
   const correct = indices(input.correct || [], options.length)
   if (!correct) throw new LiveError('The correct answers must be options of the poll')
-  return {
-    id: input.id, question: input.question, options: [...options], correct,
-    multiple: !!input.multiple, showResults: input.showResults === 'closed' ? 'closed' : 'live',
-  }
+  return { id: input.id, kind: 'choice', question: input.question, options: [...options], correct, multiple: !!input.multiple, showResults }
 }
 
 // Votes for each option
@@ -67,13 +77,37 @@ function tally(poll) {
   return counts
 }
 
+// A number poll's answers, smallest first, so none says who gave it
+const numbers = poll => [...poll.votes.values()].sort((a, b) => a - b)
+const median = sorted => (sorted.length ? (sorted[(sorted.length - 1) >> 1] + sorted[sorted.length >> 1]) / 2 : null)
+
+// Whether two polls take the same answers, so votes on one count on the other
+const sameAnswers = (a, b) => (a.kind === 'number') === (b.kind === 'number')
+  && (a.kind === 'number' ? a.min === b.min && a.max === b.max : JSON.stringify(a.options) === JSON.stringify(b.options))
+
+// A poll's votes, for the presenter's window
+function results(poll) {
+  const counted = poll.kind === 'number' ? { values: numbers(poll) } : { counts: tally(poll) }
+  return { id: poll.id, state: poll.state, ...counted, voters: poll.votes.size }
+}
+
 // A poll as the audience may see it: its votes once voting is over, and the
 // correct answers once they're revealed
 function publicPoll(poll) {
   if (!poll) return null
-  const { id, question, options, multiple, state } = poll
+  const { id, question, state } = poll
+  if (poll.kind === 'number') {
+    const { min, max, prefix, suffix, answer } = poll
+    const quiz = answer !== null && answer !== undefined
+    return {
+      id, kind: 'number', question, min, max, prefix, suffix, state, quiz,
+      ...(quiz && state === 'revealed' && { answer }),
+      ...(state !== 'open' && { voters: poll.votes.size, median: median(numbers(poll)) }),
+    }
+  }
+  const { options, multiple } = poll
   return {
-    id, question, options, multiple, state, quiz: poll.correct.length > 0,
+    id, kind: 'choice', question, options, multiple, state, quiz: poll.correct.length > 0,
     ...(state === 'revealed' && { correct: poll.correct }),
     ...(state !== 'open' && { counts: tally(poll), voters: poll.votes.size }),
   }
@@ -84,11 +118,12 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
   const loading = new Map()
   let tables = false
 
-  // Whether the database has migration 044
+  // Whether the database has migrations 044 and 045
   async function persisted() {
     if (tables) return true
     if (!storage?.query) return false
-    const { rows: [r] } = await storage.query("SELECT to_regclass('live_votes') IS NOT NULL AS ok")
+    const { rows: [r] } = await storage.query(
+      "SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'live_votes' AND column_name = 'answer') AS ok")
     tables = !!r?.ok
     return tables
   }
@@ -98,12 +133,15 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
   const toAudience = (s, data) => { for (const res of s.viewers) send(res, data) }
   const active = s => (s.activePoll ? s.polls.get(s.activePoll) || null : null)
 
-  // What the presenter's window shows: the open poll's votes, and who's there
-  function presenterView(s) {
+  // What the presenter's window shows: who's there, the open poll's votes
+  // (`poll`), and those of `ids`, or of every poll asked (`polls`), which
+  // graphs on other slides plot
+  function presenterView(s, ids = s.polls.keys()) {
     const poll = active(s)
     return {
       type: 'results', viewers: s.viewers.size, voters: s.voters.size, maxVoters: s.maxVoters,
-      poll: poll ? { id: poll.id, state: poll.state, counts: tally(poll), voters: poll.votes.size } : null,
+      poll: poll ? results(poll) : null,
+      polls: [...ids].map(id => s.polls.get(id)).filter(Boolean).map(results),
     }
   }
 
@@ -113,7 +151,9 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
     const now = () => {
       s.timer = null
       s.pushedAt = Date.now()
-      const view = presenterView(s)
+      // The open poll, and any other with news since the last time
+      const view = presenterView(s, new Set([...s.changed, ...(s.activePoll ? [s.activePoll] : [])]))
+      s.changed.clear()
       for (const res of s.presenters) send(res, view)
     }
     const wait = s.pushedAt + pushMs - Date.now()
@@ -124,7 +164,7 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
 
   const make = fields => ({
     currentSlide: 0, unlocked: new Set([0]), activePoll: null, polls: new Map(), voters: new Set(),
-    viewers: new Set(), presenters: new Set(), lastActive: Date.now(), timer: null, pushedAt: 0, ...fields,
+    viewers: new Set(), presenters: new Set(), changed: new Set(), lastActive: Date.now(), timer: null, pushedAt: 0, ...fields,
   })
 
   async function touch(s) {
@@ -162,9 +202,10 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
     })
     const { rows: polls } = await query('SELECT poll_id, question, state FROM live_polls WHERE code = $1', [code])
     for (const p of polls) s.polls.set(p.poll_id, { ...p.question, id: p.poll_id, state: p.state, votes: new Map() })
-    const { rows: votes } = await query('SELECT poll_id, voter, choices FROM live_votes WHERE code = $1', [code])
+    const { rows: votes } = await query('SELECT poll_id, voter, choices, answer FROM live_votes WHERE code = $1', [code])
     for (const v of votes) {
-      s.polls.get(v.poll_id)?.votes.set(v.voter, v.choices)
+      const poll = s.polls.get(v.poll_id)
+      poll?.votes.set(v.voter, poll.kind === 'number' ? v.answer : v.choices)
       s.voters.add(v.voter)
     }
     return s
@@ -205,6 +246,7 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
   // The presenter's window shows `input`, a poll, in `state`; or, with null,
   // no poll
   async function setPoll(s, input, state) {
+    const previous = s.activePoll
     if (input === null) {
       s.activePoll = null
     } else {
@@ -212,8 +254,8 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
       if (!STATES.includes(state)) throw new LiveError(`A poll is ${STATES.join(', ')} or none`)
       const before = s.polls.get(poll.id)
       if (!before && s.polls.size >= MAX_POLLS) throw new LiveError('This session has too many polls')
-      // Votes are for the options as they were: changed ones start again
-      const same = !!before && JSON.stringify(before.options) === JSON.stringify(poll.options)
+      // Votes are for the answers as they were: changed ones start again
+      const same = !!before && sameAnswers(before, poll)
       const { id, ...question } = poll
       await query(
         `INSERT INTO live_polls (code, poll_id, question, state) VALUES ($1, $2, $3, $4)
@@ -222,7 +264,10 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
       // The votes' own map, so one that arrives meanwhile isn't lost
       s.polls.set(id, { ...poll, state, votes: same ? before.votes : new Map() })
       s.activePoll = id
+      s.changed.add(id)
     }
+    // The one left behind may have votes the presenter hasn't heard of
+    if (previous) s.changed.add(previous)
     toAudience(s, { type: 'poll', poll: publicPoll(active(s)) })
     push(s)
     await touch(s)
@@ -230,14 +275,22 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
   }
 
   // A phone's answer to the open poll; a second one replaces its first
-  async function vote(s, { poll: pollId, voter, choices } = {}) {
+  async function vote(s, { poll: pollId, voter, choices, value } = {}) {
     const poll = active(s)
     if (!poll || poll.id !== pollId) throw new LiveError('That question isn’t open', 409)
     if (poll.state !== 'open') throw new LiveError('Voting has closed', 409)
     if (typeof voter !== 'string' || !VOTER.test(voter)) throw new LiveError('A vote needs a voter id')
-    const picked = indices(choices, poll.options.length)
-    if (!picked?.length) throw new LiveError('Pick one of the options')
-    if (!poll.multiple && picked.length > 1) throw new LiveError('Pick one option')
+    const numeric = poll.kind === 'number'
+    let picked = []
+    let number = null
+    if (numeric) {
+      if (!isNumber(value) || value < poll.min || value > poll.max) throw new LiveError(`Answer with a number from ${poll.min} to ${poll.max}`)
+      number = Math.round(value * 1e6) / 1e6
+    } else {
+      picked = indices(choices, poll.options.length)
+      if (!picked?.length) throw new LiveError('Pick one of the options')
+      if (!poll.multiple && picked.length > 1) throw new LiveError('Pick one option')
+    }
     const hash = crypto.createHash('sha256').update(`${s.code}:${voter}`).digest('hex')
     const joining = !s.voters.has(hash)
     if (joining && s.voters.size >= s.maxVoters) {
@@ -247,15 +300,17 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
     s.voters.add(hash)
     try {
       await query(
-        `INSERT INTO live_votes (code, poll_id, voter, choices) VALUES ($1, $2, $3, $4)
-         ON CONFLICT (code, poll_id, voter) DO UPDATE SET choices = $4, updated_at = NOW()`, [s.code, poll.id, hash, picked])
+        `INSERT INTO live_votes (code, poll_id, voter, choices, answer) VALUES ($1, $2, $3, $4, $5)
+         ON CONFLICT (code, poll_id, voter) DO UPDATE SET choices = $4, answer = $5, updated_at = NOW()`,
+        [s.code, poll.id, hash, picked, numeric ? JSON.stringify(number) : null])
     } catch (err) {
       if (joining) s.voters.delete(hash)
       throw err
     }
-    s.polls.get(poll.id).votes.set(hash, picked)
+    s.polls.get(poll.id).votes.set(hash, numeric ? number : picked)
+    s.changed.add(poll.id)
     push(s)
-    return { choices: picked }
+    return numeric ? { value: number } : { choices: picked }
   }
 
   function stream(res, set) {

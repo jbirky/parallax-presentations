@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { Window } from 'happy-dom'
-import { pollModel, pollMarkup, pollSteps, pollDeckScript, pollRuntime } from './pollElement'
+import { pollModel, pollMarkup, pollSteps, pollDeckScript, pollRuntime, pollStats, pollRows, pollDeckHtml } from './pollElement'
+import { pollGraphs } from './pollData'
 import { generateRevealHTML, relayLiveSlides } from './generateHTML'
 import { joinQr } from './joinQr'
 
@@ -59,6 +60,63 @@ describe('a poll', () => {
   })
 })
 
+const guess = { id: 'n1', type: 'poll', x: 80, y: 140, width: 800, height: 340, kind: 'number', question: 'The most you’d pay?', min: 0, max: 20, prefix: '$' }
+const demand = { id: 'g-1', type: 'graph', x: 0, y: 0, width: 560, height: 400, view: { xMin: 0, xMax: 25, yMin: 0, yMax: 20 },
+  expressions: [{ id: 'a', text: '', data: { dataset: 'poll:n1', x: 'at_least', y: 'answer', mark: 'line' } }] }
+
+describe('a number poll', () => {
+  it('keeps its range in order, and a right answer only within it', () => {
+    expect(pollModel(guess)).toMatchObject({ kind: 'number', min: 0, max: 20, answer: null, prefix: '$', options: [], correct: [] })
+    expect(pollModel({ kind: 'number', min: 5, max: 1 })).toMatchObject({ min: 5, max: 105 })
+    expect(pollModel({ ...guess, answer: '8' }).answer).toBe(8)
+    expect(pollModel({ ...guess, answer: 30 }).answer).toBeNull()
+    expect(pollSteps({ ...guess, answer: 8 }, 'presenter')).toEqual({ closeAt: 1, revealAt: 2 })
+    expect(pollSteps(guess, 'presenter')).toEqual({ closeAt: 1 })
+    expect(pollSteps({ ...guess, answer: 0 })).toEqual({ revealAt: 1 })
+  })
+
+  it('bins its answers across the range, a bin a whole number over a short one', () => {
+    const ratings = pollStats([1, 5, 5, 3], 1, 5)
+    expect(ratings.bins.map(b => [b.from, b.to, b.count])).toEqual([[0.5, 1.5, 1], [1.5, 2.5, 0], [2.5, 3.5, 1], [3.5, 4.5, 0], [4.5, 5.5, 2]])
+    expect([ratings.count, ratings.median, ratings.mean]).toEqual([4, 4, 3.5])
+    const wide = pollStats([0, 99, 1000], 0, 1000)
+    expect(wide.bins).toHaveLength(10)
+    expect([wide.bins[0].count, wide.bins[9].count, wide.bins[9].to]).toEqual([2, 1, 1000])
+    const fine = pollStats([0.05, 1], 0, 1)
+    expect(fine.bins.at(-1)).toMatchObject({ to: 1, count: 1 })
+    expect(pollStats([], 0, 10).median).toBeNull()
+  })
+
+  it('turns its answers into rows a graph plots', () => {
+    const model = pollModel(guess)
+    expect(pollRows(model, 'answers', { values: [8, 3, 5] }, pollStats)).toEqual({ answer: [3, 5, 8], at_least: [3, 2, 1], at_most: [1, 2, 3] })
+    const bins = pollRows(model, 'bins', { values: [8, 8, 3] }, pollStats)
+    expect(bins.count.reduce((a, b) => a + b, 0)).toBe(3)
+    expect(bins.from).toHaveLength(21)
+    expect(pollRows(model, 'bins', null, pollStats)).toEqual({ from: [], to: [], count: [] })
+    expect(pollRows(pollModel(survey), 'options', { counts: [3, 1, 0], voters: 4 }, pollStats)).toEqual(
+      { option: [1, 2, 3], label: ['Apple', 'Pear', 'Fig'], votes: [3, 1, 0], share: [75, 25, 0] })
+  })
+
+  it('draws a chart of the answers, the right one marked once revealed, and never for the audience', () => {
+    const model = pollModel({ ...guess, answer: 9 })
+    const stats = pollStats([2, 9, 9], 0, 20)
+    const open = parse(pollMarkup(model, { state: 'open', stats, voters: 3, join }))
+    expect([...open.querySelectorAll('.pp-poll-bin')].filter(b => +b.getAttribute('data-count'))).toHaveLength(2)
+    expect(open.querySelector('.pp-poll-status').textContent).toBe('Voting is open · 3 answers · median $9')
+    expect(open.querySelector('[data-correct]')).toBeNull()
+    const revealed = parse(pollMarkup(model, { state: 'revealed', stats, voters: 3, join }))
+    expect(revealed.querySelector('[data-correct]').textContent).toBe('✓ $9')
+    expect(revealed.querySelector('.pp-poll-status').textContent).toBe('Answer: $9 · 3 answers · median $9')
+    const hidden = parse(pollMarkup({ ...model, showResults: 'closed' }, { state: 'open', stats, voters: 3, join }))
+    expect(hidden.querySelectorAll('.pp-poll-bin')).toHaveLength(0)
+    expect(hidden.querySelector('.pp-poll-status').textContent).toBe('Voting is open · 3 answers')
+    expect(parse(pollMarkup(model, {})).querySelector('.pp-poll-range').textContent).toBe('Answer with a number from $0 to $20')
+    expect(parse(pollMarkup(model, { state: 'revealed' })).querySelector('.pp-poll-range').textContent).toBe('Answer: $9')
+    expect(pollDeckHtml({ ...guess, answer: 9 }, { viewer: true, joinUrl: join.url })).not.toContain('$9')
+  })
+})
+
 describe('polls in a presented deck', () => {
   const markers = html => [...parse(html).querySelectorAll('[data-poll-step]')].map(m => `${m.getAttribute('data-poll-step')}:${m.getAttribute('data-poll-step-at')}`)
 
@@ -101,7 +159,7 @@ describe('polls in a presented deck', () => {
     win.Reveal = { on: (name, fn) => { handlers[name] = fn }, isReady: () => true, getCurrentSlide: () => slides()[at] }
     const parent = { postMessage: vi.fn() }
     Object.defineProperty(win, 'parent', { value: parent, configurable: true })
-    new Function('window', pollDeckScript(presentation, live))(win)
+    new Function('window', pollDeckScript(presentation, live, live?.join ? pollGraphs(presentation) : []))(win)
     const box = id => win.document.querySelector(`.slides > section [data-poll="${id}"]`)
     const step = n => {
       slides()[at].querySelectorAll('[data-poll-step]').forEach(m => m.classList.toggle('visible', +m.getAttribute('data-poll-step-at') <= n))
@@ -128,6 +186,32 @@ describe('polls in a presented deck', () => {
     expect(t.parent.postMessage.mock.calls.length).toBe(calls)
     t.go(1)
     expect(t.parent.postMessage).toHaveBeenLastCalledWith({ type: 'parallax-poll', poll: null }, '*')
+  })
+
+  it('gives the graphs that plot a poll its answers as they come', () => {
+    const t = run(deck(guess, demand), { join })
+    const frame = t.win.document.querySelector('iframe[data-graph-id="g-1"]')
+    const graph = { postMessage: vi.fn() }
+    Object.defineProperty(frame, 'contentWindow', { value: graph, configurable: true })
+    t.say({ type: 'parallax-poll-results', id: 'n1', values: [8, 3, 5], voters: 3, state: 'open' })
+    expect(graph.postMessage).toHaveBeenLastCalledWith({ source: 'parallax-deck', type: 'graph-data',
+      data: { a: { x: [3, 2, 1], y: [3, 5, 8], total: 3, version: 'live-1' } } }, '*')
+    expect(t.box('n1').querySelectorAll('.pp-poll-bin').length).toBeGreaterThan(0)
+    t.say({ type: 'parallax-poll-results', id: 'n1', values: [8, 3, 5], voters: 3, state: 'open' })
+    expect(graph.postMessage).toHaveBeenCalledTimes(1)
+    frame.dispatchEvent(new t.win.Event('load'))
+    expect(graph.postMessage).toHaveBeenCalledTimes(2)
+  })
+
+  it('keeps a graph empty while its poll hides the answers', () => {
+    const t = run(deck({ ...guess, showResults: 'closed' }, demand), { join })
+    const frame = t.win.document.querySelector('iframe[data-graph-id="g-1"]')
+    const graph = { postMessage: vi.fn() }
+    Object.defineProperty(frame, 'contentWindow', { value: graph, configurable: true })
+    t.say({ type: 'parallax-poll-results', id: 'n1', values: [4], voters: 1, state: 'open' })
+    expect(graph.postMessage.mock.calls.at(-1)[0].data.a).toMatchObject({ x: [], y: [], note: 'Waiting for answers' })
+    t.say({ type: 'parallax-poll-results', id: 'n1', values: [4], voters: 1, state: 'closed' })
+    expect(graph.postMessage.mock.calls.at(-1)[0].data.a).toMatchObject({ x: [1], y: [4] })
   })
 
   it('reveal a quiz at its click outside a live session, saying nothing', () => {

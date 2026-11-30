@@ -6215,6 +6215,7 @@ var EMBED_VALUE_LIMIT = 2e6;
 var DATA_FIELDS = { x: "x", y: "y", x2: "x2", colorBy: "color", sizeBy: "size", label: "label", xErr: "xErr", yErr: "yErr" };
 var isDataLines = (el) => el && el.type === "graph" && Array.isArray(el.expressions) && el.expressions.some((e) => e && e.data && typeof e.data === "object");
 var EMBED_TYPES = (el) => el && (el.type === "html" || el.type === "p5" || typeof el.type === "string" && el.type.startsWith("plugin:"));
+var isPollDataset = (name50) => typeof name50 === "string" && name50.startsWith("poll:");
 function findDataset(list, name50) {
   return (list || []).find((d) => (d.alias || d.name) === name50) || (list || []).find((d) => d.name === name50) || null;
 }
@@ -6232,20 +6233,24 @@ function graphNeeds(elements) {
     if (!isDataLines(el)) continue;
     for (const e of el.expressions) {
       const spec2 = e && e.data;
-      if (!spec2 || !spec2.dataset) continue;
+      if (!spec2 || !spec2.dataset || isPollDataset(spec2.dataset)) continue;
       if (!needs.has(spec2.dataset)) needs.set(spec2.dataset, /* @__PURE__ */ new Set());
       for (const field of Object.keys(DATA_FIELDS)) if (spec2[field]) needs.get(spec2.dataset).add(spec2[field]);
     }
   }
   return needs;
 }
-function graphRowsFrom(el, datasets, tableOf) {
+function graphRowsFrom(el, datasets, tableOf, pollRowsOf) {
   const rows = {};
   for (const e of el.expressions || []) {
     const spec2 = e && e.data;
     if (!spec2) continue;
     if (!spec2.dataset || !spec2.x || !spec2.y) {
       rows[e.id] = { error: "Choose a dataset, and the columns for x and y" };
+      continue;
+    }
+    if (isPollDataset(spec2.dataset)) {
+      rows[e.id] = pollRowsOf ? pollRowsOf(spec2) : { x: [], y: [], total: 0, note: "The answers show here in Live Present", version: "poll" };
       continue;
     }
     const ds = datasets ? findDataset(datasets, spec2.dataset) : null;
@@ -8332,6 +8337,35 @@ function graphRuntime(P2, G2, G3, config) {
     if (C2.showAll) return true;
     return (!(e.step > 0) || e.step <= step) && !(e.until > 0 && e.until <= step);
   }
+  let widened = null;
+  function setData(next) {
+    C2.data = Object.assign({}, C2.data, next);
+    dataStyles = /* @__PURE__ */ new Map();
+    const placed = () => logX || logY ? logView(copyView(C2.view)) : copyView(C2.view);
+    if (!is3d() && (sameView(view, placed()) || widened && sameView(view, widened))) {
+      const box = placed();
+      for (const id of Object.keys(C2.data)) {
+        const e = (C2.expressions || []).find((x) => x.id === id);
+        const d = C2.data[id];
+        if (!e || !e.data || !d || !Array.isArray(d.x) || !Array.isArray(d.y)) continue;
+        const bars = e.data.mark === "bars";
+        for (let i = 0; i < d.x.length; i++) {
+          hold(box, "x", val(d.x[i]), logX);
+          if (bars && Array.isArray(d.x2)) hold(box, "x", val(d.x2[i]), logX);
+          hold(box, "y", val(d.y[i]), logY);
+        }
+        if (bars && !logY && d.x.length) hold(box, "y", 0, false);
+      }
+      view = widened = box;
+    }
+    request();
+  }
+  function hold(box, axis, v, log) {
+    if (!isFinite(v) || log && v <= 0) return;
+    const lo = axis + "Min", hi = axis + "Max";
+    if (v < box[lo]) box[lo] = log ? v / 1.2 : v === 0 ? 0 : v - (box[hi] - v) / 20;
+    if (v > box[hi]) box[hi] = log ? v * 1.2 : v + (v - box[lo]) / 20;
+  }
   function niceStep2(raw) {
     const p = Math.pow(10, Math.floor(Math.log10(raw)));
     const m = raw / p;
@@ -9402,16 +9436,19 @@ function graphRuntime(P2, G2, G3, config) {
   function drawDataKeys(items) {
     let top = reset.style.display === "block" ? 44 : 8;
     const notes = [], cut = [];
+    let sample = false;
     for (const it of items) {
       if (it.kind !== "data") continue;
       const e = exprOf(it);
       const spec2 = e.data || {};
       const d = (C2.data || {})[it.id];
-      if (!d || !Array.isArray(d.x)) {
+      if (!d || !Array.isArray(d.x) || d.note && !d.x.length) {
         const name50 = spec2.dataset ? "“" + spec2.dataset + "”" : "this dataset";
-        notes.push(d && d.error ? d.error : d && d.loading ? "Loading " + name50 + "…" : "The data from " + name50 + " isn’t available here");
+        const note = d && (d.error || d.note) ? d.error || d.note : d && d.loading ? "Loading " + name50 + "…" : "The data from " + name50 + " isn’t available here";
+        if (notes.indexOf(note) < 0) notes.push(note);
         continue;
       }
+      if (d.sample) sample = true;
       if (isNum(d.total) && d.total > d.x.length) cut.push("Showing " + d.x.length.toLocaleString() + " of " + d.total.toLocaleString() + " rows of " + (spec2.dataset || "data"));
       const style = dataStyle(it, e, d);
       if (style.kind === "one") continue;
@@ -9419,6 +9456,7 @@ function graphRuntime(P2, G2, G3, config) {
     }
     notes.forEach((text, k) => haloText(text, W3 / 2, H2 / 2 + (k - (notes.length - 1) / 2) * 20, "center", "middle", "14px " + FONT4, theme.text));
     cut.forEach((text, k) => haloText(text, W3 - 8, H2 - 44 - k * 16, "right", "bottom", "12px " + FONT4, theme.text));
+    if (sample) haloText("Sample answers", 8, H2 - 8, "left", "bottom", "italic 12px " + FONT4, theme.text);
   }
   function keyBox(x, y, w, h) {
     ctx.fillStyle = theme.panel;
@@ -10491,7 +10529,9 @@ function graphRuntime(P2, G2, G3, config) {
       resize();
       return;
     }
-    if (data.source === "parallax-deck" && data.type === "graph-step" && typeof data.step === "number" && !C2.showAll) {
+    if (data.source === "parallax-deck" && data.type === "graph-data" && data.data && typeof data.data === "object") {
+      setData(data.data);
+    } else if (data.source === "parallax-deck" && data.type === "graph-step" && typeof data.step === "number" && !C2.showAll) {
       step = data.step;
       request();
     } else if (data.source === "parallax-graph-editor" && data.type === "config" && data.config) {
@@ -11623,14 +11663,15 @@ function graphStability(palette) {
   for (const k of ["stable", "unstable"]) if (typeof palette?.[k] === "string" && /^#[0-9a-f]{3,8}$/i.test(palette[k])) out[k] = palette[k];
   return Object.keys(out).length ? out : null;
 }
-function graphConfig(el, { snapshotKey = null, print = false, editor = false, showAll = false, data, stability } = {}) {
+function graphConfig(el, { snapshotKey = null, print = false, editor = false, showAll = false, data, rowsOver, stability } = {}) {
   const config = {};
   for (const key of GRAPH_FIELDS) if (el[key] !== void 0) config[key] = el[key];
   const colors = graphStability(stability);
   if (colors) config.stability = colors;
   config.expressions = Array.isArray(el.expressions) ? el.expressions : [];
   config.view = validView(el.view, el.dims === 3, { xLog: el.xScale === "log", yLog: el.yScale === "log" });
-  const rows = data !== void 0 ? data : dataSource && hasDataLines(el) ? dataSource(el) : null;
+  let rows = data !== void 0 ? data : dataSource && hasDataLines(el) ? dataSource(el) : null;
+  if (rowsOver) rows = { ...rows, ...rowsOver };
   if (rows) config.data = rows;
   if (el.dims === 3) {
     const c = el.camera || {};
@@ -25951,29 +25992,102 @@ function timelineCardHtml({ events, textColor, fontSize }) {
 
 // client/src/utils/pollElement.js
 var MAX_OPTIONS = 10;
+var NUMBER_LIMIT = 1e12;
 var clamp3 = (n, min, max) => Math.min(max, Math.max(min, n));
+function numberOr(value, fallback) {
+  if (value === null || value === void 0 || String(value).trim() === "") return fallback;
+  const n = Number(value);
+  return Number.isFinite(n) ? clamp3(n, -NUMBER_LIMIT, NUMBER_LIMIT) : fallback;
+}
 function pollModel(el = {}) {
-  const options = (Array.isArray(el.options) ? el.options : []).slice(0, MAX_OPTIONS).map((o) => String(o ?? "").slice(0, 200));
-  while (options.length < 2) options.push("");
-  const correct = [...new Set(Array.isArray(el.correct) ? el.correct : [])].filter((i) => Number.isInteger(i) && i >= 0 && i < options.length).sort((a, b) => a - b);
-  return {
+  const common = {
     question: String(el.question ?? "").slice(0, 500),
-    options,
-    multiple: !!el.multiple,
-    correct,
     showResults: el.showResults === "closed" ? "closed" : "live",
     fontSize: clamp3(Number(el.fontSize) || 24, 10, 80),
     textColor: typeof el.textColor === "string" ? el.textColor.replace(/[<>"';{}\\]/g, "") : "",
     stepStart: clamp3(Math.round(Number(el.stepStart)) || 1, 1, 1e3)
   };
+  if (el.kind === "number") {
+    const min = numberOr(el.min, 0);
+    let max = numberOr(el.max, 100);
+    if (!(max > min)) max = min + 100;
+    const answer = numberOr(el.answer, null);
+    return {
+      ...common,
+      kind: "number",
+      options: [],
+      multiple: false,
+      correct: [],
+      min,
+      max,
+      answer: answer !== null && answer >= min && answer <= max ? answer : null,
+      prefix: String(el.prefix ?? "").slice(0, 12),
+      suffix: String(el.suffix ?? "").slice(0, 12)
+    };
+  }
+  const options = (Array.isArray(el.options) ? el.options : []).slice(0, MAX_OPTIONS).map((o) => String(o ?? "").slice(0, 200));
+  while (options.length < 2) options.push("");
+  const correct = [...new Set(Array.isArray(el.correct) ? el.correct : [])].filter((i) => Number.isInteger(i) && i >= 0 && i < options.length).sort((a, b) => a - b);
+  return { ...common, kind: "choice", options, multiple: !!el.multiple, correct };
+}
+var isQuiz = (model) => model.kind === "number" ? model.answer !== null : model.correct.length > 0;
+function pollStats(values, min, max) {
+  const sorted = (values || []).filter((v) => typeof v === "number" && isFinite(v)).sort((a, b) => a - b);
+  const round4 = (v) => Math.round(v * 1e9) / 1e9;
+  const span = max - min;
+  const whole = Number.isInteger(min) && Number.isInteger(max) && span >= 4;
+  const single = whole && span <= 24;
+  let step = 1;
+  if (!single) {
+    const raw = span / 12;
+    const power = Math.pow(10, Math.floor(Math.log10(raw)));
+    step = [1, 2, 2.5, 5, 10].map((m) => m * power).find((w) => w >= raw * 0.999);
+    if (whole) step = Math.ceil(step);
+  }
+  const first = single ? min - 0.5 : min;
+  const count = single ? span + 1 : Math.max(1, Math.ceil(span / step - 1e-9));
+  const bins = [];
+  for (let i = 0; i < count; i++) {
+    const to = first + (i + 1) * step;
+    bins.push({ from: round4(first + i * step), to: round4(single ? to : Math.min(max, to)), count: 0 });
+  }
+  for (const v of sorted) bins[Math.min(count - 1, Math.max(0, Math.floor((v - first) / step + 1e-9)))].count++;
+  const n = sorted.length;
+  return {
+    count: n,
+    median: n ? n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2 : null,
+    mean: n ? sorted.reduce((a, b) => a + b, 0) / n : null,
+    bins
+  };
+}
+function pollRows(poll, table, results, stats) {
+  const r = results || {};
+  if (poll.kind !== "number") {
+    const counts = r.counts || [];
+    const votes = poll.options.map((_, i) => counts[i] || 0);
+    return {
+      option: poll.options.map((_, i) => i + 1),
+      label: poll.options.slice(),
+      votes,
+      share: votes.map((n) => r.voters ? Math.round(1e3 * n / r.voters) / 10 : 0)
+    };
+  }
+  const values = (r.values || []).filter((v) => typeof v === "number" && isFinite(v)).sort((a, b) => a - b);
+  if (table === "bins") {
+    const bins = values.length ? stats(values, poll.min, poll.max).bins : [];
+    return { from: bins.map((b) => b.from), to: bins.map((b) => b.to), count: bins.map((b) => b.count) };
+  }
+  return { answer: values, at_least: values.map((_, i) => values.length - i), at_most: values.map((_, i) => i + 1) };
 }
 var pollBox = (el) => [Number(el?.width) || 800, Number(el?.height) || 340];
 var pollId = (el) => String(el?.id || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64);
 function pollSteps(el, live) {
-  const { correct, stepStart } = pollModel(el);
+  const model = pollModel(el);
+  const quiz = isQuiz(model);
+  const { stepStart } = model;
   if (live === "viewer") return {};
-  if (live) return { closeAt: stepStart, ...correct.length && { revealAt: stepStart + 1 } };
-  return correct.length ? { revealAt: stepStart } : {};
+  if (live) return { closeAt: stepStart, ...quiz && { revealAt: stepStart + 1 } };
+  return quiz ? { revealAt: stepStart } : {};
 }
 var pollStepNumbers = (el, live) => Object.values(pollSteps(el, live));
 function pollStepMarkers(slide, live) {
@@ -25989,9 +26103,12 @@ function pollMarkup(poll, view) {
   const esc12 = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const v = view || {};
   const state = v.state || "static";
-  const counting = !!v.counts && (state === "closed" || state === "revealed" || state === "open" && poll.showResults !== "closed");
+  const numeric = poll.kind === "number";
+  const shown = state === "closed" || state === "revealed" || state === "open" && poll.showResults !== "closed";
+  const counting = !numeric && !!v.counts && shown;
   const total = Math.max(1, v.voters || 0);
-  const marked = poll.correct.length > 0 && (state === "revealed" || state === "editor");
+  const marked = (numeric ? poll.answer !== null : poll.correct.length > 0) && (state === "revealed" || state === "editor");
+  const amount = (n) => (poll.prefix || "") + Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 }) + (poll.suffix || "");
   const line = "color-mix(in srgb, currentColor 24%, transparent)";
   const accent = "var(--px-accent, #6366f1)";
   const good = "#1f9d63";
@@ -26002,6 +26119,10 @@ function pollMarkup(poll, view) {
     const columns = poll.options.length > 5 ? 2 : 1;
     for (let size2 = poll.fontSize; size2 > 10; size2--) {
       const room = width - (v.join ? Math.min(width * 0.3, 9.5 * size2) + 1.1 * size2 : 0);
+      if (numeric) {
+        if (lines(poll.question, 0.71 * size2, room) * 1.54 * size2 + 7.2 * size2 <= height) return size2;
+        continue;
+      }
       const optionRoom = (room - (columns - 1) * 0.35 * size2) / columns - 5.4 * size2;
       let total2 = lines(poll.question, 0.71 * size2, room) * 1.54 * size2 + 1.8 * size2;
       for (let i = 0; i < poll.options.length; i += columns) {
@@ -26018,29 +26139,51 @@ function pollMarkup(poll, view) {
     const dim = state === "revealed" && marked && !right ? "opacity:0.5;" : "";
     return '<div class="pp-poll-option"' + (right ? " data-correct" : "") + ' style="position:relative;display:flex;align-items:center;gap:0.6em;padding:0.3em 0.55em;border:2px solid ' + (right ? good : line) + ";border-radius:0.45em;overflow:hidden;" + dim + '">' + (counting ? '<i style="position:absolute;left:0;top:0;bottom:0;width:' + share + "%;background:color-mix(in srgb, " + (right ? good : accent) + ' 30%, transparent)"></i>' : "") + '<b style="position:relative;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;border:2px solid ' + (right ? good : accent) + ';font-size:0.68em;line-height:1">' + (right ? "✓" : "ABCDEFGHIJ".charAt(i)) + '</b><span style="position:relative;flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.25">' + esc12(text) + "</span>" + (counting ? '<span class="pp-poll-share" style="position:relative;flex:none;font-weight:700;font-variant-numeric:tabular-nums">' + share + "%</span>" : "") + "</div>";
   }).join("");
+  const chart = () => {
+    const stats = v.stats;
+    const drawn = !!stats && (shown || state === "editor");
+    const live = state === "open" || state === "closed" || state === "revealed" && !!v.join;
+    if (!drawn && !live && state !== "editor") {
+      const text = marked ? "Answer: " + amount(poll.answer) : "Answer with a number from " + amount(poll.min) + " to " + amount(poll.max);
+      return '<div class="pp-poll-range" style="padding:0.6em 0.7em;border:2px solid ' + (marked ? good : line) + ';border-radius:0.45em;text-align:left">' + esc12(text) + "</div>";
+    }
+    const bins = drawn ? stats.bins : [];
+    const lo = bins.length ? bins[0].from : poll.min;
+    const hi = bins.length ? bins[bins.length - 1].to : poll.max;
+    const at = (n) => Math.max(0, Math.min(100, 100 * (n - lo) / (hi - lo || 1)));
+    const tallest = Math.max(1, ...bins.map((b) => b.count));
+    const bars = bins.map((b) => '<i class="pp-poll-bin" data-count="' + b.count + '" style="position:absolute;bottom:0;left:calc(' + at(b.from) + "% + 1px);width:calc(" + (at(b.to) - at(b.from)) + "% - 2px);height:" + Math.round(84 * b.count / tallest) + "%;background:color-mix(in srgb, " + accent + " 60%, transparent);border-radius:0.2em 0.2em 0 0" + (v.sample ? ";opacity:0.45" : "") + '"></i>').join("");
+    const middle = !drawn ? '<span style="position:absolute;left:0;right:0;top:35%;text-align:center;font-size:0.8em;opacity:0.6">' + (poll.showResults === "closed" && state === "open" ? "Answers show when voting closes" : "") + "</span>" : "";
+    const right = marked ? at(poll.answer) : 0;
+    const mark = marked ? '<span data-correct style="position:absolute;top:0;bottom:0;left:' + right + "%;border-left:3px solid " + good + '"><b style="position:absolute;top:0;' + (right > 70 ? "right:0.45em" : "left:0.3em") + ";white-space:nowrap;color:" + good + ';font-size:0.75em;line-height:1.2">✓ ' + esc12(amount(poll.answer)) + "</b></span>" : "";
+    return '<div class="pp-poll-chart" style="position:relative;flex:1;min-height:3em;border-bottom:2px solid ' + line + '">' + bars + middle + mark + '</div><div class="pp-poll-axis" style="display:flex;justify-content:space-between;font-size:0.6em;line-height:1.2;opacity:0.7"><span>' + esc12(amount(poll.min)) + "</span><span>" + esc12(amount(poll.max)) + "</span></div>";
+  };
   const answers = v.voters == null ? "" : v.voters + (v.voters === 1 ? " answer" : " answers");
+  const median = numeric && v.stats && v.stats.median !== null && shown ? "median " + amount(v.stats.median) : "";
   let status = "";
-  if (state === "open") status = ["Voting is open", poll.multiple ? "pick all that apply" : "", answers];
-  else if (state === "closed") status = ["Voting closed", answers];
-  else if (state === "revealed") status = [answers];
-  else if (state === "editor") status = ["Votes show here in Live Present", poll.multiple ? "several answers allowed" : ""];
+  if (state === "open") status = ["Voting is open", poll.multiple ? "pick all that apply" : "", answers, median];
+  else if (state === "closed") status = ["Voting closed", answers, median];
+  else if (state === "revealed") status = [numeric && v.join && marked ? "Answer: " + amount(poll.answer) : "", answers, median];
+  else if (state === "editor") status = ["Votes show here in Live Present", poll.multiple ? "several answers allowed" : "", numeric ? "from " + amount(poll.min) + " to " + amount(poll.max) : ""];
   status = status ? status.filter(Boolean).join(" · ") : "";
   const link = v.viewerUrl ? 'Answer on your phone: <a href="' + esc12(v.viewerUrl) + '" target="_blank" rel="noopener" style="color:inherit">' + esc12(v.viewerUrl.replace(/^https?:\/\//, "")) + "</a>" : "";
   const join = v.join ? '<div class="pp-poll-join" style="flex:none;width:30%;max-width:9.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.3em;text-align:center">' + (v.join.qr ? '<div style="width:100%;aspect-ratio:1;background:#fff;border-radius:0.35em;overflow:hidden">' + v.join.qr + "</div>" : "") + '<div style="font-size:0.55em;line-height:1.3;opacity:0.75;overflow-wrap:anywhere">Scan, or go to<br>' + esc12(v.join.shown) + '</div><div style="font:700 1.15em/1 ui-monospace,Menlo,monospace;letter-spacing:0.12em;text-transform:uppercase">' + esc12(v.join.code) + "</div></div>" : "";
-  return '<div class="pp-poll" data-state="' + state + '" style="box-sizing:border-box;width:100%;height:100%;display:flex;gap:1.1em;font-size:' + size + "px;color:" + (poll.textColor || "var(--px-text, inherit)") + '"><div style="flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:0.45em"><div class="pp-poll-question" style="font-weight:800;font-size:1.28em;line-height:1.2;text-align:left;overflow-wrap:anywhere">' + esc12(poll.question) + '</div><div style="display:grid;grid-template-columns:' + (poll.options.length > 5 ? "1fr 1fr" : "1fr") + ';gap:0.35em">' + rows + "</div>" + (status || link ? '<div class="pp-poll-status" style="font-size:0.62em;line-height:1.4;text-align:left;opacity:0.75">' + [status, link].filter(Boolean).join(" · ") + "</div>" : "") + "</div>" + join + "</div>";
+  return '<div class="pp-poll" data-state="' + state + '" style="box-sizing:border-box;width:100%;height:100%;display:flex;gap:1.1em;font-size:' + size + "px;color:" + (poll.textColor || "var(--px-text, inherit)") + '"><div style="flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:0.45em"><div class="pp-poll-question" style="font-weight:800;font-size:1.28em;line-height:1.2;text-align:left;overflow-wrap:anywhere">' + esc12(poll.question) + "</div>" + (numeric ? chart() : '<div style="display:grid;grid-template-columns:' + (poll.options.length > 5 ? "1fr 1fr" : "1fr") + ';gap:0.35em">' + rows + "</div>") + (status || link ? '<div class="pp-poll-status" style="font-size:0.62em;line-height:1.4;text-align:left;opacity:0.75">' + [status, link].filter(Boolean).join(" · ") + "</div>" : "") + "</div>" + join + "</div>";
 }
 function pollDeckHtml(el, live) {
   const model = pollModel(el);
   const box = pollBox(el);
-  if (live?.viewer) return pollMarkup({ ...model, correct: [] }, { state: "static", viewerUrl: live.joinUrl, box });
+  if (live?.viewer) return pollMarkup({ ...model, correct: [], answer: null }, { state: "static", viewerUrl: live.joinUrl, box });
   return pollMarkup(model, { ...live?.join ? { state: "open", join: live.join } : { state: "static" }, box });
 }
-function pollRuntime(win, config, markup) {
+function pollRuntime(win, config, markup, stats, rows) {
   const doc = win.document;
   const Reveal2 = win.Reveal;
   const polls = new Map(config.polls.map((p) => [p.id, p]));
+  const graphs = config.graphs || [];
   const results = /* @__PURE__ */ new Map();
   let told = "";
+  let version = 0;
   const stateOf = (box, poll) => {
     const slide = box.closest("section");
     let n = 0;
@@ -26057,8 +26200,35 @@ function pollRuntime(win, config, markup) {
     const poll = polls.get(box.getAttribute("data-poll"));
     if (!poll) return;
     const r = results.get(poll.id) || {};
-    box.innerHTML = markup(poll.model, { state: stateOf(box, poll), counts: r.counts, voters: r.voters, join: config.join, box: poll.box });
+    const numbers = r.values ? stats(r.values, poll.model.min, poll.model.max) : null;
+    box.innerHTML = markup(poll.model, { state: stateOf(box, poll), counts: r.counts, voters: r.voters, stats: numbers, join: config.join, box: poll.box });
   };
+  const graphData = (graph) => {
+    const data = {};
+    version++;
+    for (const line of graph.lines) {
+      const poll = polls.get(line.poll);
+      let r = results.get(line.poll);
+      if (!poll) continue;
+      if (r && poll.model.showResults === "closed" && r.state === "open") r = null;
+      const columns = rows(poll.model, line.table, r, stats);
+      const row = { version: "live-" + version };
+      for (const key in line.fields) row[key] = columns[line.fields[key]];
+      row.total = row.x.length;
+      if (!r || !r.voters) row.note = "Waiting for answers";
+      data[line.id] = row;
+    }
+    return data;
+  };
+  const framesOf = (graph) => doc.querySelectorAll('iframe[data-graph-id="' + graph.id + '"]');
+  const feed = (graph, frame3) => {
+    if (!graph.lines.some((line) => results.has(line.poll))) return;
+    try {
+      frame3.contentWindow.postMessage({ source: "parallax-deck", type: "graph-data", data: graphData(graph) }, "*");
+    } catch (e) {
+    }
+  };
+  graphs.forEach((graph) => framesOf(graph).forEach((frame3) => frame3.addEventListener("load", () => feed(graph, frame3))));
   const update = () => {
     doc.querySelectorAll("[data-poll]").forEach(draw);
     if (!config.join) return;
@@ -26071,10 +26241,16 @@ function pollRuntime(win, config, markup) {
     told = said;
     win.parent.postMessage(message, "*");
   };
+  const heard = /* @__PURE__ */ new Map();
   win.addEventListener("message", (e) => {
     if (e.source !== win.parent || !e.data || e.data.type !== "parallax-poll-results" || !polls.has(e.data.id)) return;
-    results.set(e.data.id, { counts: e.data.counts, voters: e.data.voters });
+    const r = { counts: e.data.counts, values: e.data.values, voters: e.data.voters, state: e.data.state };
+    const said = JSON.stringify(r);
+    if (heard.get(e.data.id) === said) return;
+    heard.set(e.data.id, said);
+    results.set(e.data.id, r);
     doc.querySelectorAll('[data-poll="' + e.data.id + '"]').forEach(draw);
+    graphs.filter((graph) => graph.lines.some((line) => line.poll === e.data.id)).forEach((graph) => framesOf(graph).forEach((frame3) => feed(graph, frame3)));
   });
   Reveal2.on("slidechanged", update);
   Reveal2.on("fragmentshown", update);
@@ -26082,15 +26258,85 @@ function pollRuntime(win, config, markup) {
   if (Reveal2.isReady()) update();
   else Reveal2.on("ready", update);
 }
-function pollDeckScript(presentation, live) {
+function pollDeckScript(presentation, live, graphs = []) {
   if (live?.viewer) return "";
   const polls = (presentation?.slides || []).flatMap((slide) => (slide.elements || []).filter((el) => el.type === "poll")).map((el) => ({ id: pollId(el), model: pollModel(el), box: pollBox(el), ...pollSteps(el, live?.join ? "presenter" : null) })).filter((p) => live?.join || p.revealAt);
   if (!polls.length) return "";
-  const config = JSON.stringify({ join: live?.join || null, polls }).replace(/</g, "\\u003c");
-  const code2 = `;(${pollRuntime.toString()})(window, ${config}, ${pollMarkup.toString()});`;
+  const config = JSON.stringify({ join: live?.join || null, polls, ...live?.join && graphs.length && { graphs } }).replace(/</g, "\\u003c");
+  const code2 = `;(${pollRuntime.toString()})(window, ${config}, ${pollMarkup.toString()}, ${pollStats.toString()}, ${pollRows.toString()});`;
   return `
     ${code2.replace(/<\/(script)/gi, "<\\/$1")}
 `;
+}
+
+// client/src/utils/pollData.js
+var POLL_NOTE = "The answers show here in Live Present";
+var COLUMNS = {
+  options: [["option", "integer"], ["label", "text"], ["votes", "integer"], ["share", "float"]],
+  answers: [["answer", "float"], ["at_least", "integer"], ["at_most", "integer"]],
+  bins: [["from", "float"], ["to", "float"], ["count", "integer"]]
+};
+var pollDataName = (id, table) => `poll:${id}${table === "bins" ? ":bins" : ""}`;
+var slideElements = (presentation, type) => (presentation?.slides || []).flatMap((slide) => (slide.elements || []).filter((el) => el.type === type));
+function pollTables(presentation) {
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const el of slideElements(presentation, "poll")) {
+    const id = pollId(el);
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    const model = pollModel(el);
+    const question = model.question.trim() || "A poll";
+    for (const table of model.kind === "number" ? ["answers", "bins"] : ["options"]) {
+      const name50 = pollDataName(id, table);
+      out.push({
+        id: name50,
+        name: name50,
+        pollId: id,
+        table,
+        model,
+        label: table === "bins" ? `${question} (histogram)` : question,
+        columns: COLUMNS[table].map(([column, type]) => ({ name: column, type }))
+      });
+    }
+  }
+  return out;
+}
+function pollLineRows(spec2, tables, rowsOf) {
+  const table = tables.find((t) => t.name === spec2.dataset);
+  if (!table) return { error: "The poll this line plots isn’t in the presentation" };
+  const known = new Set(table.columns.map((c) => c.name));
+  const unknown = Object.keys(DATA_FIELDS).map((f) => spec2[f]).filter((c) => c && !known.has(c));
+  if (unknown.length) return { error: `A poll’s answers have no column “${unknown[0]}”` };
+  const { columns, ...row } = rowsOf(table);
+  for (const [field, key] of Object.entries(DATA_FIELDS)) if (spec2[field]) row[key] = columns[spec2[field]];
+  row.total = row.x ? row.x.length : 0;
+  return row;
+}
+var pollLines = (el) => (el.expressions || []).filter((e) => e?.data && isPollDataset(e.data.dataset));
+function presentedPollRows(el, tables, live) {
+  const lines = pollLines(el);
+  if (!lines.length) return null;
+  const note = live === "presenter" ? "Waiting for answers" : live === "viewer" ? "The answers show on the presenter’s screen" : POLL_NOTE;
+  return Object.fromEntries(lines.map((e) => [e.id, pollLineRows(e.data, tables, (table) => ({ columns: Object.fromEntries(table.columns.map((c) => [c.name, []])), note, version: "poll" }))]));
+}
+function pollGraphs(presentation) {
+  const tables = pollTables(presentation);
+  const out = [];
+  for (const el of slideElements(presentation, "graph")) {
+    const lines = [];
+    for (const e of pollLines(el)) {
+      const table = tables.find((t) => t.name === e.data.dataset);
+      if (!table) continue;
+      const fields = {};
+      for (const [field, key] of Object.entries(DATA_FIELDS)) {
+        if (table.columns.some((c) => c.name === e.data[field])) fields[key] = e.data[field];
+      }
+      if (fields.x && fields.y) lines.push({ id: e.id, poll: table.pollId, table: table.table, fields });
+    }
+    if (lines.length) out.push({ id: String(el.id || "").replace(/[^A-Za-z0-9_-]/g, ""), lines });
+  }
+  return out;
 }
 
 // client/src/utils/annotationOverlay.js
@@ -44046,6 +44292,7 @@ var ADDRESS_GUARD_SCRIPT = `    ['replaceState', 'pushState'].forEach(function (
     });`;
 function generateRevealHTML(presentation, opts = {}) {
   const pollMode = opts.live?.viewer ? "viewer" : opts.live?.join ? "presenter" : null;
+  const polls = pollTables(presentation);
   const slideW = Number(presentation.slideWidth) || 960;
   const slideH = Number(presentation.slideHeight) || 540;
   const globalFont = cssValue(deckTextFont(presentation.globalFont, presentation.theme));
@@ -44203,7 +44450,7 @@ function generateRevealHTML(presentation, opts = {}) {
         return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}"><iframe srcdoc="${srcdoc}" style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" data-html-embed="${String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "")}"></iframe></div>`;
       }
       if (el.type === "graph") {
-        const srcdoc = graphPageHtml(el, { ...deckData?.graphs ? { data: deckData.graphs[el.id] || null } : {}, stability: palette }).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+        const srcdoc = graphPageHtml(el, { ...deckData?.graphs ? { data: deckData.graphs[el.id] || null } : {}, rowsOver: presentedPollRows(el, polls, pollMode), stability: palette }).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
         const graphId = String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "");
         return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}"><iframe srcdoc="${srcdoc}" data-graph-id="${graphId}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="Graph"></iframe></div>`;
       }
@@ -44894,7 +45141,7 @@ ${ADDRESS_GUARD_SCRIPT}
       });
       document.addEventListener('keydown', function(e) { if (e.key === 'Escape') dismissAll(); });
     })();
-${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ""}${scrollingDeck ? SCROLLING_SCRIPT : ""}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ""}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ""}${hasEquations(presentation) ? equationDeckScript() : ""}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasMusic(presentation) || hasOptics(presentation) ? diagramDeckScript() : ""}${hasMusic(presentation) ? musicDeckScript() : ""}${hasPeriodic(presentation) ? periodicDeckScript() : ""}${hasGeometry(presentation) ? geometryDeckScript() : ""}${hasHarmonics(presentation) ? harmonicsDeckScript() : ""}${pollDeckScript(presentation, opts.live)}${(presentation.slides || []).some((s) => (s.elements || []).some((el) => el.type === "graph" || el.type === "model" || el.type === "molecule")) ? EMBED_SCALE_SCRIPT : ""}
+${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ""}${scrollingDeck ? SCROLLING_SCRIPT : ""}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ""}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ""}${hasEquations(presentation) ? equationDeckScript() : ""}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasMusic(presentation) || hasOptics(presentation) ? diagramDeckScript() : ""}${hasMusic(presentation) ? musicDeckScript() : ""}${hasPeriodic(presentation) ? periodicDeckScript() : ""}${hasGeometry(presentation) ? geometryDeckScript() : ""}${hasHarmonics(presentation) ? harmonicsDeckScript() : ""}${pollDeckScript(presentation, opts.live, pollMode === "presenter" ? pollGraphs(presentation) : [])}${(presentation.slides || []).some((s) => (s.elements || []).some((el) => el.type === "graph" || el.type === "model" || el.type === "molecule")) ? EMBED_SCALE_SCRIPT : ""}
 
 ${(() => {
     const overviewLayout = presentation.overviewLayout || "linear";

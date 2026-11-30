@@ -10,7 +10,8 @@ import { useState, useMemo, useRef, useEffect, useCallback, useSyncExternalStore
 import { Eye, EyeOff, X, Plus, SlidersHorizontal, Play, Database } from 'lucide-react'
 import { createMathParser } from '../utils/graphParser'
 import { graphPageHtml, graphConfig, GRAPH_COLORS, DEFAULT_VIEW, DEFAULT_VIEW_3D, DEFAULT_CAMERA, defaultGraph, defaultGraph3d, newExpressionId } from '../utils/graphPage'
-import { subscribeGraphData, graphDataVersion, linkedDatasets, listGraphDatasets, datasetNamed, loadGraphData, graphDataFor, dataExtent, paddedView } from '../utils/graphData'
+import { subscribeGraphData, graphDataVersion, linkedDatasets, pollDatasets, listGraphDatasets, datasetNamed, loadGraphData, graphDataFor, dataExtent, paddedView } from '../utils/graphData'
+import { POLL_LINES } from '../utils/pollData'
 
 const EXAMPLES = [
   ['Function', 'y = x^2 - 2'],
@@ -172,10 +173,17 @@ const stepPatch = (ex, step) => ({ step, ...(ex.until && step && ex.until <= ste
 
 // A data line: the dataset whose rows it plots, and how. Under it, how many
 // rows it has, or why it has none
-function DataLine({ ex, index, datasets, rows, palette, open, onUpdate, onToggleOptions, onRemove }) {
+function DataLine({ ex, index, datasets, polls, rows, palette, open, onUpdate, onToggleOptions, onRemove }) {
   const spec = ex.data || {}
   const ds = datasetNamed(spec.dataset)
   const set = patch => onUpdate({ data: { ...spec, ...patch } })
+  // A poll's table comes with the columns that draw it; other datasets keep
+  // the line's own choices
+  const choose = name => {
+    const poll = polls.find(t => t.name === name)
+    if (poll) onUpdate({ data: { dataset: name, ...POLL_LINES[poll.table] } })
+    else set({ dataset: name })
+  }
   const color = ex.color || palette[0]
   const row = (label, control) => (
     <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
@@ -184,6 +192,7 @@ function DataLine({ ex, index, datasets, rows, palette, open, onUpdate, onToggle
     </div>
   )
   const status = !rows ? '' : rows.error ? rows.error : rows.loading ? 'Loading the rows…'
+    : rows.sample ? 'Sample answers, until the poll runs in Live Present'
     : Array.isArray(rows.x) ? (rows.total > rows.x.length ? `${rows.x.length.toLocaleString()} of ${rows.total.toLocaleString()} rows` : `${rows.x.length.toLocaleString()} rows`) : ''
   return (
     <div style={{ borderBottom: '1px solid var(--border, #333)', padding: '8px 10px 8px 0', display: 'flex', gap: 6 }}>
@@ -201,10 +210,15 @@ function DataLine({ ex, index, datasets, rows, palette, open, onUpdate, onToggle
       <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
         <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
           <Database size={13} style={{ color: 'var(--text-muted)', flex: 'none' }} />
-          <select value={spec.dataset || ''} onChange={e => set({ dataset: e.target.value })} aria-label="Dataset" style={{ ...inputStyle, flex: 1, minWidth: 0 }}>
+          <select value={spec.dataset || ''} onChange={e => choose(e.target.value)} aria-label="Dataset" style={{ ...inputStyle, flex: 1, minWidth: 0 }}>
             {!spec.dataset && <option value="">Choose a dataset…</option>}
             {spec.dataset && !ds && <option value={spec.dataset}>{spec.dataset}</option>}
             {(datasets || []).map(d => <option key={d.id} value={d.alias || d.name}>{d.alias || d.name}</option>)}
+            {polls.length > 0 && (
+              <optgroup label="Poll answers">
+                {polls.map(t => <option key={t.name} value={t.name}>{t.label}</option>)}
+              </optgroup>
+            )}
           </select>
           <select value={spec.mark || 'points'} onChange={e => set({ mark: e.target.value })} aria-label="Drawn as" style={{ ...inputStyle, width: 74 }}>
             {MARKS.map(([v, label]) => <option key={v} value={v}>{label}</option>)}
@@ -279,6 +293,7 @@ export default function GraphEditorModal({ initial, size, slideBg, stability = n
   // Data lines' rows come from the editor's store (graphData.js)
   const dataVersion = useSyncExternalStore(subscribeGraphData, graphDataVersion)
   const datasets = linkedDatasets()
+  const polls = pollDatasets()
   const dataRows = useMemo(() => graphDataFor(graph) || {}, [graph, dataVersion]) // eslint-disable-line react-hooks/exhaustive-deps
   const hasData = expressions.some(e => e.data)
   // The deck's datasets, for + Data
@@ -329,11 +344,13 @@ export default function GraphEditorModal({ initial, size, slideBg, stability = n
     if (prev) setFocusId(prev.id)
   }
   // A data line for the first linked dataset, plotting its first two
-  // numeric columns
+  // numeric columns; or, with none linked, the first poll's answers
   const addDataLine = () => {
     const ds = (datasets || [])[0]
     const nums = (ds?.columns || []).filter(c => NUMERIC.has(c.type)).map(c => c.name)
-    const data = { dataset: ds ? ds.alias || ds.name : '', x: nums[0], y: nums[1] || nums[0], mark: 'points' }
+    const data = !ds && polls.length
+      ? { dataset: polls[0].name, ...POLL_LINES[polls[0].table] }
+      : { dataset: ds ? ds.alias || ds.name : '', x: nums[0], y: nums[1] || nums[0], mark: 'points' }
     // A new graph's example (y = a sin(bx) and its sliders) makes way for the data
     const texts = list => (list || []).map(e => e.text).join('\n')
     const untouched = texts(expressions) === texts(defaultGraph(graph.theme === 'dark').expressions)
@@ -494,7 +511,7 @@ export default function GraphEditorModal({ initial, size, slideBg, stability = n
               {expressions.map((ex, index) => {
                 if (ex.data) {
                   return (
-                    <DataLine key={ex.id} ex={ex} index={index} datasets={datasets} rows={dataRows[ex.id]} palette={palette}
+                    <DataLine key={ex.id} ex={ex} index={index} datasets={datasets} polls={polls} rows={dataRows[ex.id]} palette={palette}
                       open={openOptions === ex.id}
                       onUpdate={patch => {
                         if (patch.data && (patch.data.x !== ex.data.x || patch.data.y !== ex.data.y || patch.data.dataset !== ex.data.dataset)) setFitPending(true)
@@ -884,9 +901,9 @@ export default function GraphEditorModal({ initial, size, slideBg, stability = n
                 <Plus size={13} /> Expression
               </button>
               {!dims3 && (
-                <button className="btn btn-secondary" onClick={addDataLine} disabled={!datasets?.length}
-                  title={datasets?.length ? 'Plot a dataset’s rows' : 'Link a dataset to this deck (Data, at the top) to plot it'}
-                  style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 4, opacity: datasets?.length ? 1 : 0.5 }}>
+                <button className="btn btn-secondary" onClick={addDataLine} disabled={!datasets?.length && !polls.length}
+                  title={datasets?.length || polls.length ? 'Plot a dataset’s rows or a poll’s answers' : 'Link a dataset to this deck (Data, at the top) or add a poll to plot'}
+                  style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 4, opacity: datasets?.length || polls.length ? 1 : 0.5 }}>
                   <Plus size={13} /> Data
                 </button>
               )}

@@ -1,17 +1,39 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// The inspector's settings for a poll: its question and answers, which are
-// correct (a quiz), how votes show, and the slide's clicks.
+// The inspector's settings for a poll: its question; its options, or for a
+// number poll its range; the correct answer (a quiz); how votes show, and the
+// slide's clicks.
 
-import { MAX_OPTIONS, pollModel } from '../utils/pollElement'
+import { useState } from 'react'
+import { MAX_OPTIONS, pollModel, isQuiz, defaultPoll } from '../utils/pollElement'
 
 const label = { fontSize: 11, color: 'var(--text-muted)', marginBottom: 3 }
 const check = { display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-secondary)', cursor: 'pointer' }
 
-export default function PollSettings({ element, onUpdate }) {
+// A number as it's typed, saved once it reads as one; an optional one can be
+// left empty
+function NumberInput({ name, value, optional, onCommit }) {
+  const [draft, setDraft] = useState(null)
+  return (
+    <input className="prop-input" type="number" step="any" aria-label={name} value={draft ?? value ?? ''} placeholder={optional ? 'None' : undefined}
+      onChange={e => {
+        const text = e.target.value
+        setDraft(text)
+        if (text.trim() === '') { if (optional) onCommit(null) } else if (Number.isFinite(Number(text))) onCommit(Number(text))
+      }}
+      onBlur={() => setDraft(null)} style={{ width: '100%' }} />
+  )
+}
+
+export default function PollSettings({ element, onUpdate, onGraphAnswers }) {
   const poll = pollModel(element)
-  const quiz = poll.correct.length > 0
+  const quiz = isQuiz(poll)
+  const numeric = poll.kind === 'number'
+  const setKind = kind => {
+    if (kind === 'number') return onUpdate({ kind, min: element.min ?? 0, max: element.max ?? 100 })
+    onUpdate({ kind, ...(!element.options?.length && { options: defaultPoll().options, correct: [] }) })
+  }
   const letter = i => 'ABCDEFGHIJ'[i]
 
   const setOption = (i, text) => onUpdate({ options: poll.options.map((o, k) => (k === i ? text : o)) })
@@ -30,6 +52,38 @@ export default function PollSettings({ element, onUpdate }) {
           onChange={e => onUpdate({ question: e.target.value })} style={{ width: '100%', resize: 'vertical', fontFamily: 'inherit' }} />
       </div>
       <div>
+        <div style={label}>Answer with</div>
+        <select className="prop-input" aria-label="Answer with" value={poll.kind} onChange={e => setKind(e.target.value)} style={{ padding: '4px 6px', width: '100%' }}>
+          <option value="choice">Options to pick from</option>
+          <option value="number">A number</option>
+        </select>
+      </div>
+      {numeric && (
+        <>
+          <div style={{ display: 'flex', gap: 10 }}>
+            <label style={{ ...label, flex: 1 }}>Lowest<NumberInput key={`${element.id}-min`} name="Lowest" value={poll.min} onCommit={min => onUpdate({ min })} /></label>
+            <label style={{ ...label, flex: 1 }}>Highest<NumberInput key={`${element.id}-max`} name="Highest" value={poll.max} onCommit={max => onUpdate({ max })} /></label>
+          </div>
+          <div style={{ display: 'flex', gap: 10 }}>
+            <label style={{ ...label, flex: 1 }}>Before
+              <input className="prop-input" type="text" aria-label="Before the number" maxLength={12} placeholder="$" value={element.prefix || ''} onChange={e => onUpdate({ prefix: e.target.value })} style={{ width: '100%' }} />
+            </label>
+            <label style={{ ...label, flex: 1 }}>After
+              <input className="prop-input" type="text" aria-label="After the number" maxLength={12} placeholder=" km" value={element.suffix || ''} onChange={e => onUpdate({ suffix: e.target.value })} style={{ width: '100%' }} />
+            </label>
+          </div>
+          <label style={label}>Correct answer (makes it a quiz)<NumberInput key={`${element.id}-answer`} name="Correct answer" value={element.answer} optional onCommit={answer => onUpdate({ answer })} /></label>
+          {element.answer !== null && element.answer !== undefined && poll.answer === null && (
+            <p style={{ fontSize: 11, color: '#e5484d', margin: 0 }}>The correct answer is outside the range, so it isn’t used.</p>
+          )}
+          {onGraphAnswers && (
+            <button type="button" className="btn btn-secondary" style={{ width: '100%', justifyContent: 'center', fontSize: 11, padding: '4px 8px' }}
+              title="A new slide after this one, with the answers sorted on a graph" onClick={() => onGraphAnswers(element)}>Add a graph of the answers</button>
+          )}
+        </>
+      )}
+      {!numeric && (
+      <div>
         <div style={{ ...label, display: 'flex', justifyContent: 'space-between' }}><span>Answers</span><span>Correct</span></div>
         {poll.options.map((option, i) => (
           <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 4 }}>
@@ -47,10 +101,13 @@ export default function PollSettings({ element, onUpdate }) {
             onClick={() => onUpdate({ options: [...poll.options, ''] })}>Add answer</button>
         )}
       </div>
-      <label style={check}>
-        <input type="checkbox" checked={poll.multiple} onChange={e => onUpdate({ multiple: e.target.checked })} />
-        Let people pick several
-      </label>
+      )}
+      {!numeric && (
+        <label style={check}>
+          <input type="checkbox" checked={poll.multiple} onChange={e => onUpdate({ multiple: e.target.checked })} />
+          Let people pick several
+        </label>
+      )}
       <div>
         <div style={label}>Show votes</div>
         <select className="prop-input" aria-label="Show votes" value={poll.showResults} onChange={e => onUpdate({ showResults: e.target.value })} style={{ padding: '4px 6px', width: '100%' }}>

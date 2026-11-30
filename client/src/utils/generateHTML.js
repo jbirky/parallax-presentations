@@ -32,6 +32,7 @@ import { diagramDeckScript } from './diagramCore'
 import { text3dHtml, text3dShadowFilter } from './text3d'
 import { timelineCardHtml } from './timelineCard'
 import { pollId, pollModel, pollMarkup, pollSteps, pollStepNumbers, pollStepMarkers, pollDeckHtml, pollDeckScript, pollBox } from './pollElement'
+import { pollTables, presentedPollRows, pollGraphs } from './pollData'
 import { DEFAULT_DECK_FONT, deckFont } from './deckFont'
 import { installAnnotations, relayAnnotations } from './annotationOverlay'
 import { ANNOTATION_MESSAGE, backupKey } from './annotations'
@@ -308,6 +309,8 @@ export const ADDRESS_GUARD_SCRIPT = `    ['replaceState', 'pushState'].forEach(f
 export function generateRevealHTML(presentation, opts = {}) {
   // Whose copy of a live session this is, for its polls
   const pollMode = opts.live?.viewer ? 'viewer' : opts.live?.join ? 'presenter' : null
+  // The polls graphs may plot
+  const polls = pollTables(presentation)
   // Numbers: they're written into pages' scripts and styles
   const slideW = Number(presentation.slideWidth) || 960
   const slideH = Number(presentation.slideHeight) || 540
@@ -515,7 +518,7 @@ export function generateRevealHTML(presentation, opts = {}) {
           return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}"><iframe srcdoc="${srcdoc}" style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" data-html-embed="${String(el.id || '').replace(/[^A-Za-z0-9_-]/g, '')}"></iframe></div>`
         }
         if (el.type === 'graph') {
-          const srcdoc = graphPageHtml(el, { ...(deckData?.graphs ? { data: deckData.graphs[el.id] || null } : {}), stability: palette }).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+          const srcdoc = graphPageHtml(el, { ...(deckData?.graphs ? { data: deckData.graphs[el.id] || null } : {}), rowsOver: presentedPollRows(el, polls, pollMode), stability: palette }).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
           const graphId = String(el.id || '').replace(/[^A-Za-z0-9_-]/g, '')
           return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}"><iframe srcdoc="${srcdoc}" data-graph-id="${graphId}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="Graph"></iframe></div>`
         }
@@ -1195,7 +1198,7 @@ ${ADDRESS_GUARD_SCRIPT}
       });
       document.addEventListener('keydown', function(e) { if (e.key === 'Escape') dismissAll(); });
     })();
-${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ''}${scrollingDeck ? SCROLLING_SCRIPT : ''}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ''}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ''}${hasEquations(presentation) ? equationDeckScript() : ''}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasMusic(presentation) || hasOptics(presentation) ? diagramDeckScript() : ''}${hasMusic(presentation) ? musicDeckScript() : ''}${hasPeriodic(presentation) ? periodicDeckScript() : ''}${hasGeometry(presentation) ? geometryDeckScript() : ''}${hasHarmonics(presentation) ? harmonicsDeckScript() : ''}${pollDeckScript(presentation, opts.live)}${(presentation.slides || []).some(s => (s.elements || []).some(el => el.type === 'graph' || el.type === 'model' || el.type === 'molecule')) ? EMBED_SCALE_SCRIPT : ''}
+${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ''}${scrollingDeck ? SCROLLING_SCRIPT : ''}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ''}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ''}${hasEquations(presentation) ? equationDeckScript() : ''}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasMusic(presentation) || hasOptics(presentation) ? diagramDeckScript() : ''}${hasMusic(presentation) ? musicDeckScript() : ''}${hasPeriodic(presentation) ? periodicDeckScript() : ''}${hasGeometry(presentation) ? geometryDeckScript() : ''}${hasHarmonics(presentation) ? harmonicsDeckScript() : ''}${pollDeckScript(presentation, opts.live, pollMode === 'presenter' ? pollGraphs(presentation) : [])}${(presentation.slides || []).some(s => (s.elements || []).some(el => el.type === 'graph' || el.type === 'model' || el.type === 'molecule')) ? EMBED_SCALE_SCRIPT : ''}
 
 ${(() => {
   const overviewLayout = presentation.overviewLayout || 'linear'
@@ -1672,7 +1675,7 @@ function generatePrintHTML(presentation) {
         }
         if (el.type === 'graph') {
           // Finished: every expression, no controls
-          const srcdoc = graphPageHtml(el, { print: true, stability: palette }).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+          const srcdoc = graphPageHtml(el, { print: true, rowsOver: presentedPollRows(el, pollTables(presentation)), stability: palette }).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
           return `<div style="${style}${vis}"><iframe srcdoc="${srcdoc}" style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="Graph"></iframe></div>`
         }
         if (el.type === 'model') {
@@ -2053,11 +2056,13 @@ export function relayLiveSlides(config, frame) {
     badge.querySelector('.pp-live-count').textContent = `${n} viewer${n !== 1 ? 's' : ''}`
     try { if (window.opener && window.opener.__liveViewerCount) window.opener.__liveViewerCount(n) } catch {}
   }
-  // The open poll's votes, from the server to the deck
+  // The polls' answers, from the server to the deck
   const take = data => {
     if (!data) return
     if (typeof data.viewers === 'number') showViewers(data.viewers)
-    if (data.poll) frame.contentWindow.postMessage({ type: 'parallax-poll-results', id: data.poll.id, counts: data.poll.counts, voters: data.poll.voters }, '*')
+    for (const p of data.polls || (data.poll ? [data.poll] : [])) {
+      frame.contentWindow.postMessage({ type: 'parallax-poll-results', id: p.id, counts: p.counts, values: p.values, voters: p.voters, state: p.state }, '*')
+    }
   }
   // What the deck says goes to the server one at a time, in order
   const waiting = []

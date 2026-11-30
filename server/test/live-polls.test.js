@@ -12,6 +12,7 @@ const joinPage = require('../services/join-page')
 
 const quiz = { id: 'q1', question: 'Which curve slopes down?', options: ['Supply', 'Demand', 'Neither'], correct: [1] }
 const survey = { id: 'p2', question: 'Pick your fruit', options: ['Strawberry', 'Blueberry'], multiple: true }
+const guess = { id: 'n1', kind: 'number', question: 'The most you’d pay for a basket?', min: 0, max: 20, answer: null, prefix: '$', suffix: '' }
 const phone = n => `voter-${String(n).padStart(12, '0')}`
 const refused = (status, words) => err => err instanceof LiveError && err.status === status && words.test(err.message)
 
@@ -26,7 +27,13 @@ function fakeStream() {
 
 describe('a poll', () => {
   it('is checked before it opens', () => {
-    assert.deepEqual(cleanPoll(quiz), { ...quiz, multiple: false, showResults: 'live' })
+    assert.deepEqual(cleanPoll(quiz), { ...quiz, kind: 'choice', multiple: false, showResults: 'live' })
+    assert.deepEqual(cleanPoll(guess), { ...guess, showResults: 'live' })
+    assert.equal(cleanPoll({ ...guess, answer: 8 }).answer, 8)
+    for (const bad of [{ ...guess, min: 20 }, { ...guess, max: '20' }, { ...guess, max: Infinity }, { ...guess, answer: 21 },
+      { ...guess, prefix: 'x'.repeat(13) }]) {
+      assert.throws(() => cleanPoll(bad), LiveError)
+    }
     for (const bad of [null, { ...quiz, id: 'no spaces' }, { ...quiz, options: ['one'] }, { ...quiz, options: Array(11).fill('x') },
       { ...quiz, question: 'x'.repeat(501) }, { ...quiz, correct: [3] }, { ...quiz, correct: [1, 1] }]) {
       assert.throws(() => cleanPoll(bad), LiveError)
@@ -35,7 +42,7 @@ describe('a poll', () => {
 
   it('keeps its votes and answers from the audience until it may show them', () => {
     const poll = { ...cleanPoll(quiz), state: 'open', votes: new Map([['a', [1]], ['b', [0]]]) }
-    assert.deepEqual(publicPoll(poll), { id: 'q1', question: quiz.question, options: quiz.options, multiple: false, state: 'open', quiz: true })
+    assert.deepEqual(publicPoll(poll), { id: 'q1', kind: 'choice', question: quiz.question, options: quiz.options, multiple: false, state: 'open', quiz: true })
     assert.deepEqual(publicPoll({ ...poll, state: 'closed' }).counts, [1, 1, 0])
     assert.equal(publicPoll({ ...poll, state: 'closed' }).correct, undefined)
     assert.deepEqual(publicPoll({ ...poll, state: 'revealed' }).correct, [1])
@@ -114,6 +121,46 @@ describe('a live session, in memory', () => {
     assert.equal(presenter.last('ended').type, 'ended')
     assert.equal(presenter.res.ended, true)
     assert.equal(await live.get(s.code), null)
+  })
+
+  it('takes a number within a number poll’s range, shows the presenter them sorted, and the audience their median once closed', async () => {
+    const s = await start()
+    const quizzed = { ...guess, answer: 9 }
+    await live.setPoll(s, quizzed, 'open')
+    const vote = (n, value) => live.vote(s, { poll: 'n1', voter: phone(n), value })
+    for (const bad of [undefined, '8', NaN, -1, 20.5]) await assert.rejects(vote(1, bad), refused(400, /from 0 to 20/))
+    await assert.rejects(live.vote(s, { poll: 'n1', voter: phone(1), choices: [0] }), refused(400, /from 0 to 20/))
+    assert.deepEqual(await vote(1, 12), { value: 12 })
+    await vote(2, 3.1234567891)
+    await vote(3, 8)
+    await vote(1, 10)
+    assert.deepEqual(live.view(s).poll, { id: 'n1', state: 'open', values: [3.123457, 8, 10], voters: 3 })
+    assert.deepEqual(publicPoll(s.polls.get('n1')), { id: 'n1', kind: 'number', question: guess.question, min: 0, max: 20, prefix: '$', suffix: '', state: 'open', quiz: true })
+    await live.setPoll(s, quizzed, 'closed')
+    const closed = publicPoll(s.polls.get('n1'))
+    assert.deepEqual([closed.voters, closed.median, closed.answer], [3, 8, undefined])
+    await live.setPoll(s, quizzed, 'revealed')
+    assert.equal(publicPoll(s.polls.get('n1')).answer, 9)
+    // a new range starts the answers again; a new right answer doesn’t
+    await live.setPoll(s, { ...quizzed, answer: 10 }, 'open')
+    assert.equal(live.view(s).poll.voters, 3)
+    await live.setPoll(s, { ...quizzed, max: 30 }, 'open')
+    assert.equal(live.view(s).poll.voters, 0)
+  })
+
+  it('tells the presenter of every poll with news, whichever is open', async () => {
+    const s = await start()
+    const presenter = fakeStream()
+    live.present(s, presenter.req, presenter.res)
+    await live.setPoll(s, guess, 'open')
+    await live.vote(s, { poll: 'n1', voter: phone(1), value: 5 })
+    await live.setPoll(s, quiz, 'open')
+    // the one left behind, whose last vote may not have been sent yet
+    await until(() => presenter.events().some(e => e.poll?.id === 'q1' && e.polls.some(p => p.id === 'n1' && p.values.length === 1)), 'the number poll’s answers')
+    // a window that connects later hears them all
+    const later = fakeStream()
+    live.present(s, later.req, later.res)
+    assert.deepEqual(later.last('results').polls.map(p => p.id), ['n1', 'q1'])
   })
 
   it('has no session for what isn’t a code', async () => {
@@ -232,6 +279,21 @@ describe('live polls over the server', { skip: DB ? false : 'TEST_DATABASE_URL i
     await phoneFeed.next(e => e.type === 'ended', 'the end')
     assert.equal((await call(null, 'GET', `${at}/status`)).status, 404)
     assert.equal((await vote(1, [0])).status, 404)
+  })
+
+  it('keeps a number poll’s answers across a restart', async () => {
+    const live = createLiveSessions({ storage })
+    const s = await live.start({ presentationId: deck, userId: await t.userId(owner), plan: 'free' })
+    await live.setPoll(s, guess, 'open')
+    await live.vote(s, { poll: 'n1', voter: phone(1), value: 7.5 })
+    await live.vote(s, { poll: 'n1', voter: phone(2), value: 0 })
+    const restarted = createLiveSessions({ storage })
+    const again = await restarted.get(s.code)
+    assert.deepEqual(restarted.view(again).poll, { id: 'n1', state: 'open', values: [0, 7.5], voters: 2 })
+    await restarted.vote(again, { poll: 'n1', voter: phone(2), value: 4 })
+    assert.deepEqual(restarted.view(again).poll.values, [4, 7.5])
+    live.close()
+    restarted.close()
   })
 
   it('deletes sessions, their polls and votes after 30 days', async () => {

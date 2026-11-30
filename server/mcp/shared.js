@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/opticsDiagram.js, client/src/utils/ganttChart.js, client/src/utils/musicNotation.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js
+// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/deckData.js, client/src/utils/pollData.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/opticsDiagram.js, client/src/utils/ganttChart.js, client/src/utils/musicNotation.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js
 // and what they import; edit those, then run the script.
 
 var __create = Object.create;
@@ -5881,6 +5881,7 @@ __export(shared_exports, {
   ganttStepCount: () => ganttStepCount,
   geometryFromTemplate: () => geometryFromTemplate,
   geometryModel: () => geometryModel,
+  isPollDataset: () => isPollDataset,
   layoutMusic: () => layoutMusic,
   logicBox: () => logicBox,
   logicModel: () => logicModel,
@@ -5904,6 +5905,7 @@ __export(shared_exports, {
   plainText: () => plainText,
   plotFromDrawing: () => plotFromDrawing,
   plotToGraph: () => plotToGraph,
+  pollTables: () => pollTables,
   readBeamer: () => readBeamer,
   readPdfDrawing: () => readPdfDrawing,
   readSvgDrawing: () => readSvgDrawing,
@@ -10165,6 +10167,86 @@ function createMathParser() {
   return { tokenize: tokenize4, parseStatement, freeVars, compile, analyze: analyze2, paramValues, normalize, RESERVED, RESERVED_3D };
 }
 
+// client/src/utils/deckData.js
+var isPollDataset = (name50) => typeof name50 === "string" && name50.startsWith("poll:");
+function datasetsClient(win) {
+  var calls = {};
+  var next = 0;
+  win.addEventListener("message", function(e) {
+    var m = e.data;
+    if (e.source !== win.parent || !m || m.source !== "parallax-datasets-reply" || !calls[m.id]) return;
+    var call = calls[m.id];
+    delete calls[m.id];
+    if (m.error) call.reject(new Error(m.error));
+    else call.resolve(m.result);
+  });
+  function ask(op, name50, opts) {
+    return new Promise(function(resolve, reject) {
+      var id = ++next;
+      calls[id] = { resolve, reject };
+      win.parent.postMessage({ source: "parallax-datasets", id, op, name: name50, opts: opts ? JSON.parse(JSON.stringify(opts)) : null }, "*");
+    });
+  }
+  return Object.freeze({
+    list: function() {
+      return ask("list");
+    },
+    schema: function(name50) {
+      return ask("schema", String(name50));
+    },
+    load: function(name50) {
+      return ask("load", String(name50));
+    },
+    query: function(name50, opts) {
+      return ask("query", String(name50), opts);
+    }
+  });
+}
+var DATASETS_CLIENT = `(${datasetsClient.toString()})(window)`;
+var EMBED_DATASETS_SCRIPT = `<script>window.parallax=window.parallax||Object.freeze({datasets:${DATASETS_CLIENT}});</script>`;
+
+// client/src/utils/pollElement.js
+var MAX_OPTIONS = 10;
+var NUMBER_LIMIT = 1e12;
+var clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+function numberOr(value, fallback) {
+  if (value === null || value === void 0 || String(value).trim() === "") return fallback;
+  const n = Number(value);
+  return Number.isFinite(n) ? clamp(n, -NUMBER_LIMIT, NUMBER_LIMIT) : fallback;
+}
+function pollModel(el = {}) {
+  const common = {
+    question: String(el.question ?? "").slice(0, 500),
+    showResults: el.showResults === "closed" ? "closed" : "live",
+    fontSize: clamp(Number(el.fontSize) || 24, 10, 80),
+    textColor: typeof el.textColor === "string" ? el.textColor.replace(/[<>"';{}\\]/g, "") : "",
+    stepStart: clamp(Math.round(Number(el.stepStart)) || 1, 1, 1e3)
+  };
+  if (el.kind === "number") {
+    const min = numberOr(el.min, 0);
+    let max = numberOr(el.max, 100);
+    if (!(max > min)) max = min + 100;
+    const answer = numberOr(el.answer, null);
+    return {
+      ...common,
+      kind: "number",
+      options: [],
+      multiple: false,
+      correct: [],
+      min,
+      max,
+      answer: answer !== null && answer >= min && answer <= max ? answer : null,
+      prefix: String(el.prefix ?? "").slice(0, 12),
+      suffix: String(el.suffix ?? "").slice(0, 12)
+    };
+  }
+  const options = (Array.isArray(el.options) ? el.options : []).slice(0, MAX_OPTIONS).map((o) => String(o ?? "").slice(0, 200));
+  while (options.length < 2) options.push("");
+  const correct = [...new Set(Array.isArray(el.correct) ? el.correct : [])].filter((i) => Number.isInteger(i) && i >= 0 && i < options.length).sort((a, b) => a - b);
+  return { ...common, kind: "choice", options, multiple: !!el.multiple, correct };
+}
+var pollId = (el) => String(el?.id || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64);
+
 // client/src/utils/graphPage.js
 var GRAPH_COLORS = {
   light: ["#c74440", "#2d70b3", "#388c46", "#6042a6", "#fa7e19", "#000000"],
@@ -10213,6 +10295,39 @@ function defaultGraph3d(dark) {
     zLabel: "",
     spin: false
   };
+}
+
+// client/src/utils/pollData.js
+var COLUMNS = {
+  options: [["option", "integer"], ["label", "text"], ["votes", "integer"], ["share", "float"]],
+  answers: [["answer", "float"], ["at_least", "integer"], ["at_most", "integer"]],
+  bins: [["from", "float"], ["to", "float"], ["count", "integer"]]
+};
+var pollDataName = (id, table) => `poll:${id}${table === "bins" ? ":bins" : ""}`;
+var slideElements = (presentation, type) => (presentation?.slides || []).flatMap((slide) => (slide.elements || []).filter((el) => el.type === type));
+function pollTables(presentation) {
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const el of slideElements(presentation, "poll")) {
+    const id = pollId(el);
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    const model = pollModel(el);
+    const question = model.question.trim() || "A poll";
+    for (const table of model.kind === "number" ? ["answers", "bins"] : ["options"]) {
+      const name50 = pollDataName(id, table);
+      out.push({
+        id: name50,
+        name: name50,
+        pollId: id,
+        table,
+        model,
+        label: table === "bins" ? `${question} (histogram)` : question,
+        columns: COLUMNS[table].map(([column, type]) => ({ name: column, type }))
+      });
+    }
+  }
+  return out;
 }
 
 // client/src/utils/equationTerms.js
@@ -11163,7 +11278,7 @@ var DIRS = { above: [0, 1], below: [0, -1], left: [-1, 0], right: [1, 0] };
 var esc3 = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 var n12 = (v) => String(Math.round(v * 10) / 10);
 var n2 = (v) => String(Math.round(v * 100) / 100);
-var clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+var clamp2 = (v, a, b) => Math.min(b, Math.max(a, v));
 function flowColorFor(ink) {
   const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(ink || "");
   const light = !m || 0.299 * parseInt(m[1], 16) + 0.587 * parseInt(m[2], 16) + 0.114 * parseInt(m[3], 16) > 140;
@@ -11447,7 +11562,7 @@ function drawCircuit(m, o = {}) {
       const I = sol.I[e.id];
       if (I == null) continue;
       if (o.flow && e.part === "lamp" && (sol.P[e.id] || 0) > 1e-4) {
-        const bright = clamp(sol.P[e.id] / (sol.P[e.id] + 0.35), 0.25, 1), [cx, cy] = p.G(p.len / 2, 0);
+        const bright = clamp2(sol.P[e.id] / (sol.P[e.id] + 0.35), 0.25, 1), [cx, cy] = p.G(p.len / 2, 0);
         for (const [r, a] of [[0.72, 0.16], [0.52, 0.24], [0.38, 0.36]]) under2 += `<circle cx="${n12(cx)}" cy="${n12(cy)}" r="${n12(r * u)}" fill="#ffcf6b" fill-opacity="${n2(a * bright)}"/>`;
       }
       if (o.flow && sol.maxI > 0 && Math.abs(I) > Math.max(1e-9, sol.maxI * 2e-3)) {
@@ -11507,7 +11622,7 @@ function awayFrom(dirs) {
   for (let i = 0; i < 8; i++) {
     const a = i * Math.PI / 4, c = [Math.round(Math.cos(a) * 1e6) / 1e6, Math.round(Math.sin(a) * 1e6) / 1e6];
     let gap = Infinity;
-    for (const d of dirs) gap = Math.min(gap, Math.acos(clamp(c[0] * d[0] + c[1] * d[1], -1, 1)));
+    for (const d of dirs) gap = Math.min(gap, Math.acos(clamp2(c[0] * d[0] + c[1] * d[1], -1, 1)));
     const sc = gap + (sl > 0.2 ? 0.3 * (-(sx * c[0] + sy * c[1]) / sl) : 0) + (i % 2 ? -0.05 : 0) + 0.04 * c[1];
     if (sc > score) {
       score = sc;
@@ -11660,11 +11775,11 @@ var LABEL_AT2 = { above: [0, 1], below: [0, -1], left: [-1, 0], right: [1, 0] };
 var FEYNMAN_FIELDS = ["vertices", "edges", "captions", "color", "stepStart", "dimPast"];
 var esc4 = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 var n13 = (v) => String(Math.round(v * 10) / 10);
-var clamp2 = (v, a, b) => Math.min(b, Math.max(a, v));
+var clamp3 = (v, a, b) => Math.min(b, Math.max(a, v));
 var ID2 = /^[A-Za-z0-9_-]{1,40}$/;
 var COLOR3 = /^#[0-9a-f]{6}$/i;
-var num3 = (v, lo, hi, dflt) => typeof v === "number" && isFinite(v) ? clamp2(v, lo, hi) : dflt;
-var int3 = (v, lo, hi, dflt) => typeof v === "number" && isFinite(v) ? clamp2(Math.round(v), lo, hi) : dflt;
+var num3 = (v, lo, hi, dflt) => typeof v === "number" && isFinite(v) ? clamp3(v, lo, hi) : dflt;
+var int3 = (v, lo, hi, dflt) => typeof v === "number" && isFinite(v) ? clamp3(Math.round(v), lo, hi) : dflt;
 var str3 = (v, max) => typeof v === "string" ? v.slice(0, max) : "";
 function feynmanModel(el) {
   const vertices = [], edges = [], ids = /* @__PURE__ */ new Set();
@@ -11785,7 +11900,7 @@ function coilPoints(g) {
     const u = i / n, th = 2 * Math.PI * N3 * u;
     const q = Math.min(u, 1 - u) * N3 * 2, w = q >= 1 ? 1 : q * q * (3 - 2 * q);
     const s = u * L - COIL * w * Math.sin(th), o = -COIL * w * Math.cos(th);
-    const tc = clamp2(s / L, 0, 1), [x, y, tx, ty] = g.at(tc), ex = s - tc * L;
+    const tc = clamp3(s / L, 0, 1), [x, y, tx, ty] = g.at(tc), ex = s - tc * L;
     pts.push([x + tx * ex - ty * o, y + ty * ex + tx * o]);
   }
   return pts;
@@ -11867,7 +11982,7 @@ function labelDirection(m, V, v) {
   for (let k = 0; k < 16; k++) {
     const a = k * Math.PI / 8, c = [Math.cos(a), Math.sin(a)];
     let gap = Infinity;
-    for (const d of dirs) gap = Math.min(gap, Math.acos(clamp2(c[0] * d[0] + c[1] * d[1], -1, 1)));
+    for (const d of dirs) gap = Math.min(gap, Math.acos(clamp3(c[0] * d[0] + c[1] * d[1], -1, 1)));
     const sc = gap + (sl > 0.2 ? 0.25 * (-(sx * c[0] + sy * c[1]) / sl) : 0) + 0.06 * c[1];
     if (sc > score) {
       score = sc;
@@ -19515,7 +19630,7 @@ function periodicRuntime(ROWS) {
   function n18(v) {
     return String(Math.round(v * 10) / 10);
   }
-  function clamp3(v, a, b) {
+  function clamp4(v, a, b) {
     return Math.max(a, Math.min(b, v));
   }
   var EL = {}, BY_SYMBOL = {};
@@ -19666,7 +19781,7 @@ function periodicRuntime(ROWS) {
   }
   function rampAt(t, dark) {
     var stops = dark ? RAMP.slice(1).reverse() : RAMP;
-    t = clamp3(t, 0, 1) * (stops.length - 1);
+    t = clamp4(t, 0, 1) * (stops.length - 1);
     var i = Math.min(stops.length - 2, Math.floor(t)), f = t - i, a = rgbOf2(stops[i]), b = rgbOf2(stops[i + 1]);
     var c = a.map(function(v, k) {
       return Math.round(v + (b[k] - v) * f);
@@ -20256,7 +20371,7 @@ function periodicRuntime(ROWS) {
     for (var i = 0; i < n * 4; i += 4) {
       var x = pts[i], y = pts[i + 1], z = pts[i + 2];
       var x1 = x * ca - y * sa, y1 = x * sa + y * ca, y2 = y1 * cb - z * sb, z2 = y1 * sb + z * cb;
-      each2(cx + x1 * R2, cy - z2 * R2, clamp3(y2 / (data.r90 || 1), -1, 1), pts[i + 3]);
+      each2(cx + x1 * R2, cy - z2 * R2, clamp4(y2 / (data.r90 || 1), -1, 1), pts[i + 3]);
     }
   }
   var STILL = [900, 520, 340, 240];
@@ -30116,6 +30231,7 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   ganttStepCount,
   geometryFromTemplate,
   geometryModel,
+  isPollDataset,
   layoutMusic,
   logicBox,
   logicModel,
@@ -30139,6 +30255,7 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   plainText,
   plotFromDrawing,
   plotToGraph,
+  pollTables,
   readBeamer,
   readPdfDrawing,
   readSvgDrawing,

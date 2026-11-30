@@ -21,6 +21,9 @@ export const DATA_FIELDS = { x: 'x', y: 'y', x2: 'x2', colorBy: 'color', sizeBy:
 const isDataLines = el => el && el.type === 'graph' && Array.isArray(el.expressions) && el.expressions.some(e => e && e.data && typeof e.data === 'object')
 const EMBED_TYPES = el => el && (el.type === 'html' || el.type === 'p5' || (typeof el.type === 'string' && el.type.startsWith('plugin:')))
 
+// A data line's dataset that is a poll's answers (pollData.js), not one linked
+export const isPollDataset = name => typeof name === 'string' && name.startsWith('poll:')
+
 // A dataset by the name slides use for it (a link's alias, or its name)
 export function findDataset(list, name) {
   return (list || []).find(d => (d.alias || d.name) === name) || (list || []).find(d => d.name === name) || null
@@ -45,7 +48,7 @@ export function graphNeeds(elements) {
     if (!isDataLines(el)) continue
     for (const e of el.expressions) {
       const spec = e && e.data
-      if (!spec || !spec.dataset) continue
+      if (!spec || !spec.dataset || isPollDataset(spec.dataset)) continue
       if (!needs.has(spec.dataset)) needs.set(spec.dataset, new Set())
       for (const field of Object.keys(DATA_FIELDS)) if (spec[field]) needs.get(spec.dataset).add(spec[field])
     }
@@ -57,13 +60,18 @@ export function graphNeeds(elements) {
 // { x, y, ..., total, version }, or { loading } or { error }. tableOf(ds)
 // gives what's been read of a dataset: { columns: {name: values}, total,
 // version }, { error }, or null while it's being read; a line whose columns
-// aren't all there yet is loading
-export function graphRowsFrom(el, datasets, tableOf) {
+// aren't all there yet is loading. A line that plots a poll's answers takes
+// pollRowsOf(spec), or none
+export function graphRowsFrom(el, datasets, tableOf, pollRowsOf) {
   const rows = {}
   for (const e of el.expressions || []) {
     const spec = e && e.data
     if (!spec) continue
     if (!spec.dataset || !spec.x || !spec.y) { rows[e.id] = { error: 'Choose a dataset, and the columns for x and y' }; continue }
+    if (isPollDataset(spec.dataset)) {
+      rows[e.id] = pollRowsOf ? pollRowsOf(spec) : { x: [], y: [], total: 0, note: 'The answers show here in Live Present', version: 'poll' }
+      continue
+    }
     const ds = datasets ? findDataset(datasets, spec.dataset) : null
     if (datasets && !ds) { rows[e.id] = { error: `No dataset “${spec.dataset}” is linked to this deck` }; continue }
     const known = new Set((ds?.columns || []).map(c => c.name))

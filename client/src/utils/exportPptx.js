@@ -200,7 +200,9 @@ export function exportToPptx(presentation) {
         const color = (poll.textColor.startsWith('#') ? poll.textColor : '#ffffff').replace('#', '')
         pptSlide.addText([
           { text: poll.question, options: { bold: true, breakLine: true } },
-          ...poll.options.map((text, i) => ({ text: `${'ABCDEFGHIJ'[i]}.  ${text}`, options: { breakLine: i < poll.options.length - 1 } })),
+          ...(poll.kind === 'number'
+            ? [{ text: `Answer with a number from ${poll.prefix}${poll.min}${poll.suffix} to ${poll.prefix}${poll.max}${poll.suffix}` }]
+            : poll.options.map((text, i) => ({ text: `${'ABCDEFGHIJ'[i]}.  ${text}`, options: { breakLine: i < poll.options.length - 1 } }))),
         ], { x, y, w, h, fontSize: Math.round(poll.fontSize * 0.75), color, valign: 'top', rotate: rotation })
       } else if (el.type === 'table' && el.data) {
         const rows = el.data.map((row, ri) =>

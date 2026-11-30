@@ -1,10 +1,10 @@
 # Audience polls
 
-Ask a question on a slide and let your audience answer it on their phones. The votes appear on the slide while you talk, and a quiz reveals the correct answer when you choose. Polls take votes in **Live Present**, in the cloud version of Parallax.
+Ask a question on a slide and let your audience answer it on their phones, by picking from your answers or typing a number. The votes appear on the slide while you talk, graphs can plot them, and a quiz reveals the correct answer when you choose. Polls take votes in **Live Present**, in the cloud version of Parallax.
 
 ## Adding a poll
 
-1. Open **Insert** in the toolbar and, under **Interactive**, choose **Audience poll**, then **Poll** or **Quiz with a correct answer**.
+1. Open **Insert** in the toolbar and, under **Interactive**, choose **Audience poll**, then **Poll**, **Quiz with a correct answer** or **Number guess**.
 2. In the right panel, write the question and its answers. A poll has 2 to 10 answers.
 3. Tick **Correct** beside an answer to make the poll a quiz. A quiz can have more than one correct answer.
 
@@ -17,6 +17,33 @@ Ask a question on a slide and let your audience answer it on their phones. The v
 
 A slide asks one poll at a time: if it has two, only the first takes votes.
 
+## Number polls
+
+A number poll asks each person for a number: a guess, an estimate, or the most they would pay. Set **Answer with** to **A number**, then:
+
+| Setting | What it does |
+| --- | --- |
+| **Lowest** / **Highest** | The range answers can be in; the slide's chart spans it |
+| **Before** / **After** | Units written around each number, such as `$` or ` km` |
+| **Correct answer** | Optional. Makes the poll a quiz, marked on the chart when you reveal it |
+
+The slide shows how the answers spread, with their median. Phones show a box to type the number in.
+
+## Plotting the answers
+
+A graph can plot any poll's answers, and draws them as they come in during Live Present.
+
+- **Quickest:** select a number poll and choose **Add a graph of the answers**. The new slide's graph sorts the answers, each against how many answered at least that much. Asked for the most each person would pay, it draws your audience's own demand curve.
+- **Your own graph:** in the graph editor, choose **+ Data** and pick the poll under **Poll answers**.
+
+| Poll | Columns |
+| --- | --- |
+| Number | `answer`, `at_least` and `at_most`: how many answered that or higher, or lower |
+| Number (histogram) | `from`, `to` and `count`: draw as bars from `from` to `to` |
+| Options | `option` (1, 2, 3…), `label`, `votes` and `share` (percent) |
+
+The editor draws these from made-up sample answers. In Live Present the graph starts empty and fills as people answer, widening its axes to fit them unless you've moved the view. A poll that shows votes only when voting closes keeps its graphs empty until then. Add equations to the same graph to compare the class with a model.
+
 ## Taking votes
 
 1. Open the menu beside **Present** and choose **Live Present**. The deck opens in a new window.
@@ -28,17 +55,17 @@ The badge at the top right of the presenting window shows the session's code and
 
 ## What your audience sees
 
-The phone page shows only the current question, with large buttons to answer it. It needs no account or app. After voting closes it shows the results, and for a quiz, whether they got it right.
+The phone page shows only the current question, with large buttons to answer it, or a box for a number. It needs no account or app. After voting closes it shows the results, and for a quiz, whether they got it right (or how far off their number was).
 
 People who open the **Live Present** link to follow your slides see each poll with a link to answer it; their copy never includes a quiz's correct answers.
 
 ## Privacy and limits
 
-- Votes are anonymous. The presenter sees how many chose each answer, not who.
+- Votes are anonymous. The presenter sees how many chose each answer, or the numbers given, not who.
 - Each phone gets one vote, replaced if it answers again. A determined person with several devices or browsers can vote more than once.
 - On the free plan, up to 50 phones can vote in a session; paid plans allow 500.
 - A session ends when you stop it, or after 12 hours without activity. Sessions and their votes are deleted after 30 days.
 
 ## Outside a live session
 
-In a shared link, an exported HTML file or a PDF, a poll shows its question and answers. A quiz shows the correct answer at a click (its own page in the PDF). The self-hosted version and the desktop app can't take votes.
+In a shared link, an exported HTML file or a PDF, a poll shows its question and answers, or its range. A quiz shows the correct answer at a click (its own page in the PDF). Graphs of its answers say that they show in Live Present. The self-hosted version and the desktop app can't take votes.

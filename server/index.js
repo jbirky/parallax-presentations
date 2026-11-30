@@ -3583,7 +3583,8 @@ app.get('/api/live/:sessionId/status', audienceRoute((req, res, session) => {
   res.json({ viewers: session.viewers.size, currentSlide: session.currentSlide })
 }))
 
-// POST /api/live/:sessionId/vote — { poll, voter, choices }: a phone's answer
+// POST /api/live/:sessionId/vote — { poll, voter, choices }, or { poll, voter,
+// value } for a number poll: a phone's answer
 app.post('/api/live/:sessionId/vote', liveVoteLimiter, audienceRoute(async (req, res, session) => {
   res.json(await presenting.vote(session, req.body || {}))
 }))

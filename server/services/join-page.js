@@ -15,7 +15,8 @@ function joinClient(win) {
   const LETTERS = 'ABCDEFGHIJ'
   let poll = null
   let picked = []
-  let sent = null
+  let sent = null     // what this phone's answer was: options, or a number
+  let draft = null    // a number as it's being typed
   let source = null
   let ended = false
 
@@ -37,7 +38,10 @@ function joinClient(win) {
     voter = Array.from(win.crypto.getRandomValues(new Uint8Array(16)), b => ('0' + b.toString(16)).slice(-2)).join('')
     store.set('pp-voter', voter)
   }
-  const voteKey = () => 'pp-vote:' + code + ':' + poll.id + ':' + poll.options.length
+  // What a poll takes: an answer saved for one is no answer to another
+  const takes = p => (p.kind === 'number' ? 'n' + p.min + '_' + p.max : p.options.join('\n'))
+  const voteKey = () => 'pp-vote:' + code + ':' + poll.id + ':' + (poll.kind === 'number' ? takes(poll) : poll.options.length)
+  const amount = n => (poll.prefix || '') + Number(n).toLocaleString('en-US', { maximumFractionDigits: 6 }) + (poll.suffix || '')
 
   function codeForm(message) {
     const form = el('form')
@@ -65,6 +69,7 @@ function joinClient(win) {
 
   function render() {
     if (!poll) return waiting()
+    if (poll.kind === 'number') return renderNumber()
     const open = poll.state === 'open'
     const total = poll.counts ? Math.max(1, poll.voters) : 0
     const list = el('div', undefined, 'options')
@@ -103,7 +108,7 @@ function joinClient(win) {
       submit = el('button', 'Send answer', 'primary')
       submit.type = 'button'
       submit.disabled = !picked.length
-      submit.addEventListener('click', vote)
+      submit.addEventListener('click', () => vote())
     }
     const hint = open && poll.multiple ? el('p', 'Pick all that apply.', 'hint') : null
     show(el('h1', poll.question), hint, list, submit)
@@ -115,35 +120,75 @@ function joinClient(win) {
     say('Voting is closed.' + (poll.counts ? ' ' + poll.voters + (poll.voters === 1 ? ' answer.' : ' answers.') : ''))
   }
 
-  function vote() {
+  function renderNumber() {
+    const open = poll.state === 'open'
+    const range = 'A number from ' + amount(poll.min) + ' to ' + amount(poll.max)
+    let form = null
+    if (open) {
+      form = el('form')
+      const row = el('div', undefined, 'amount')
+      const input = el('input')
+      Object.assign(input, { id: 'answer', type: 'number', step: 'any', min: poll.min, max: poll.max, required: true, inputMode: 'decimal', autocomplete: 'off' })
+      input.value = draft !== null ? draft : sent !== null ? sent : ''
+      input.setAttribute('aria-label', 'Your answer')
+      input.addEventListener('input', () => { draft = input.value })
+      if (poll.prefix) row.append(el('span', poll.prefix, 'unit'))
+      row.append(input)
+      if (poll.suffix) row.append(el('span', poll.suffix, 'unit'))
+      form.append(row, el('button', sent === null ? 'Send answer' : 'Change answer', 'primary'))
+      form.noValidate = true
+      form.addEventListener('submit', e => {
+        e.preventDefault()
+        const typed = String(input.value).trim()
+        const value = Number(typed)
+        if (!typed || !isFinite(value) || value < poll.min || value > poll.max) return say(range + ', please.', 'bad')
+        vote({ value: value })
+      })
+    }
+    show(el('h1', poll.question), el('p', range + '.', 'hint'), form)
+    if (open) return say(sent !== null ? 'Your answer is in: ' + amount(sent) + '. You can change it until voting closes.' : '', 'good')
+    const mine = sent !== null ? ' You said ' + amount(sent) + '.' : ''
+    if (poll.answer !== undefined) {
+      const off = sent !== null ? Math.round(Math.abs(sent - poll.answer) * 1e6) / 1e6 : null
+      const how = off === null ? '' : off === 0 ? ' You got it exactly.' : ' You said ' + amount(sent) + ', off by ' + amount(off) + '.'
+      return say('The answer is ' + amount(poll.answer) + '.' + how, off === 0 ? 'good' : '')
+    }
+    const count = poll.voters === undefined ? '' : ' ' + poll.voters + (poll.voters === 1 ? ' answer' : ' answers') + (poll.median === null || poll.median === undefined ? '.' : ', median ' + amount(poll.median) + '.')
+    say('Voting is closed.' + count + mine)
+  }
+
+  // Sends this phone's answer: { value } for a number, else the options picked
+  function vote(answer) {
     const asked = poll
-    const choices = picked.slice()
+    const body = answer && answer.value !== undefined ? answer : { choices: picked.slice() }
     say('Sending…')
     win.fetch('/api/live/' + encodeURIComponent(code) + '/vote', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ poll: asked.id, voter: voter, choices: choices }),
-    }).then(res => res.json().catch(() => ({})).then(body => {
-      if (!res.ok) throw new Error(body.error || 'That didn’t send. Try again.')
+      body: JSON.stringify(Object.assign({ poll: asked.id, voter: voter }, body)),
+    }).then(res => res.json().catch(() => ({})).then(reply => {
+      if (!res.ok) throw new Error(reply.error || 'That didn’t send. Try again.')
       if (!poll || poll.id !== asked.id) return
-      sent = body.choices
-      picked = sent.slice()
+      if (asked.kind === 'number') { sent = reply.value; draft = null } else { sent = reply.choices; picked = sent.slice() }
       store.set(voteKey(), JSON.stringify(sent))
       render()
     })).catch(err => {
       if (!poll || poll.id !== asked.id) return
-      picked = sent ? sent.slice() : []
+      if (asked.kind !== 'number') picked = sent ? sent.slice() : []
       render()
       say(err.message, 'bad')
     })
   }
 
   function take(next) {
-    const changed = !next || !poll || next.id !== poll.id || next.options.join('\n') !== poll.options.join('\n')
+    // The same again (a step on the presenter's screen) leaves what's typed
+    if (next && poll && JSON.stringify(next) === JSON.stringify(poll)) return
+    const changed = !next || !poll || next.id !== poll.id || next.kind !== poll.kind || takes(next) !== takes(poll)
     poll = next
     if (poll && changed) {
       try { sent = JSON.parse(store.get(voteKey())) } catch (e) { sent = null }
-      picked = sent ? sent.slice() : []
+      if (poll.kind === 'number') { sent = typeof sent === 'number' ? sent : null; picked = [] } else { sent = Array.isArray(sent) ? sent : null; picked = sent ? sent.slice() : [] }
+      draft = null
     }
     render()
   }
@@ -202,6 +247,9 @@ const STYLES = `
   .primary:disabled { opacity: 0.45; }
   form { display: grid; gap: 8px; }
   input { font: 600 28px/1.2 ui-monospace, Menlo, monospace; letter-spacing: 0.2em; text-transform: uppercase; padding: 12px 14px; border: 2px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); width: 100%; }
+  .amount { display: flex; align-items: center; gap: 10px; }
+  .amount input { flex: 1; min-width: 0; letter-spacing: normal; text-transform: none; }
+  .unit { flex: none; font-size: 24px; font-weight: 700; color: var(--muted); }
   a { color: var(--accent); }
   #note { min-height: 1.5em; margin: 0; font-weight: 600; color: var(--muted); }
   #note.good { color: var(--good); }

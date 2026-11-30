@@ -122,10 +122,17 @@ function makeGraph(spec, cx, template, size, kept = {}) {
     if (!expressions[i].color && !['param', 'empty', 'value', 'function', 'partner'].includes(item.kind)) expressions[i].color = palette[next++ % palette.length]
     if (item.kind === 'function' && !expressions[i].color) expressions[i].color = palette[next++ % palette.length]
   })
-  // Data lines name a dataset the presentation has, and its columns
+  // Data lines name a dataset the presentation has, or a poll of its, and
+  // that one's columns
   for (const line of expressions.filter(l => l.data)) {
-    if (!cx.datasets) continue
-    const ds = cx.datasets.find(d => d.name === line.data.dataset)
+    const poll = shared.isPollDataset(line.data.dataset)
+    if (poll ? !cx.polls : !cx.datasets) continue
+    const ds = (poll ? cx.polls : cx.datasets).find(d => d.name === line.data.dataset)
+    if (!ds && poll) {
+      fail(cx.polls.length
+        ? `There's no poll data ${json(line.data.dataset)}. The presentation's polls: ${cx.polls.map(t => `${t.name} (${json(t.label.slice(0, 60))})`).join(', ')}.`
+        : `There's no poll data ${json(line.data.dataset)}: the presentation has no poll yet. Add one first; its data is "poll:" followed by its element id.`)
+    }
     if (!ds) {
       fail(cx.datasets.length
         ? `There's no dataset ${json(line.data.dataset)} linked to the presentation. It has: ${cx.datasets.map(d => d.name).join(', ')} (list_datasets shows their columns).`
@@ -147,6 +154,8 @@ function makeGraph(spec, cx, template, size, kept = {}) {
     out.view = view
   }
   for (const key of ['equalScale', 'grid', 'axes', 'axisNumbers', 'showSliders', 'lockView', 'spin', 'colorBar']) if (spec[key] !== undefined) out[key] = bool(spec[key], key)
+  // A count against an answer: each axis has its own scale
+  if (spec.equalScale === undefined && expressions.some(l => l.data && shared.isPollDataset(l.data.dataset))) out.equalScale = false
   for (const key of ['xLabel', 'yLabel', 'zLabel']) if (spec[key] !== undefined) out[key] = str(spec[key], key, 100)
   for (const key of ['xScale', 'yScale']) if (spec[key] !== undefined) out[key] = oneOf(spec[key], key, ['linear', 'log'])
   if ((out.xScale === 'log' || out.yScale === 'log') && dims === 3) fail('Log axes are for 2D graphs.')
@@ -325,9 +334,34 @@ function makeTimeline(spec, cx, template, size, kept = {}) {
   }
 }
 const LETTERS = 'ABCDEFGHIJ'
+const POLL_KEYS = ['question', 'kind', 'options', 'multiple', 'correct', 'min', 'max', 'answer', 'prefix', 'suffix', 'showResults', 'fontSize', 'textColor', 'stepStart']
 function makePoll(spec, cx, template, size, kept = {}) {
-  only(spec, 'spec', ['question', 'options', 'multiple', 'correct', 'showResults', 'fontSize', 'textColor', 'stepStart'])
+  only(spec, 'spec', POLL_KEYS)
   const question = str(spec.question, 'question', 500, { min: 1 })
+  const kind = spec.kind === undefined ? 'choice' : oneOf(spec.kind, 'kind', ['choice', 'number'])
+  const common = {
+    question, kind,
+    showResults: spec.showResults === undefined ? 'live' : oneOf(spec.showResults, 'showResults', ['live', 'closed']),
+    fontSize: spec.fontSize === undefined ? 24 : num(spec.fontSize, 'fontSize', 10, 80),
+    ...(spec.textColor && { textColor: color(spec.textColor, 'textColor') }),
+    ...(spec.stepStart !== undefined && { stepStart: int(spec.stepStart, 'stepStart', 1, 1000) }),
+  }
+  // What an element keeps from its other kind goes unused; what's given new
+  // for the wrong kind is a mistake
+  if (kind === 'number') {
+    if (!question) fail('A poll needs a question.')
+    if (!kept.options && spec.options !== undefined) fail('A number poll takes no options: give min and max.')
+    if (!kept.correct && spec.correct !== undefined) fail('A number poll\'s right answer is answer, a number.')
+    const min = spec.min === undefined ? 0 : num(spec.min, 'min', -1e12, 1e12)
+    const max = spec.max === undefined ? 100 : num(spec.max, 'max', -1e12, 1e12)
+    if (!(max > min)) fail('max must be above min.')
+    const answer = spec.answer === undefined || spec.answer === null ? null : num(spec.answer, 'answer', min, max)
+    const unit = key => (spec[key] === undefined ? '' : str(spec[key], key, 12) ?? '')
+    return { ...common, min, max, answer, prefix: unit('prefix'), suffix: unit('suffix') }
+  }
+  if (['min', 'max', 'answer'].some(key => spec[key] !== undefined && spec[key] !== null && kept[key] === undefined)) {
+    fail('min, max and answer belong to a number poll: give "kind": "number".')
+  }
   const options = list(spec.options, 'options', 10)?.map((o, i) => str(o, `options[${i}]`, 200, { min: 1 }))
   if (!question || !options || options.length < 2) fail('A poll needs a question and 2 to 10 options, such as ["Yes", "No"].')
   // Correct answers by letter; those the element keeps are already indices
@@ -339,18 +373,17 @@ function makePoll(spec, cx, template, size, kept = {}) {
       return at
     })
   return {
-    question, options, correct: [...new Set(correct)].sort((a, b) => a - b),
+    ...common, options, correct: [...new Set(correct)].sort((a, b) => a - b),
     multiple: spec.multiple === undefined ? false : bool(spec.multiple, 'multiple'),
-    showResults: spec.showResults === undefined ? 'live' : oneOf(spec.showResults, 'showResults', ['live', 'closed']),
-    fontSize: spec.fontSize === undefined ? 24 : num(spec.fontSize, 'fontSize', 10, 80),
-    ...(spec.textColor && { textColor: color(spec.textColor, 'textColor') }),
-    ...(spec.stepStart !== undefined && { stepStart: int(spec.stepStart, 'stepStart', 1, 1000) }),
   }
 }
-const readPoll = el => [
+const readPoll = el => (el.kind === 'number' ? [
+  `   Number ${typeof el.answer === 'number' ? 'quiz' : 'poll'}: ${json(el.question || '')}, from ${el.min ?? 0} to ${el.max ?? 100}${el.prefix || el.suffix ? ` (written as ${json(`${el.prefix || ''}8${el.suffix || ''}`)})` : ''}${typeof el.answer === 'number' ? `, answer ${el.answer}` : ''}${el.showResults === 'closed' ? ', answers shown after voting closes' : ''}`,
+  `   Its answers as graph data: "poll:${el.id}" (and "poll:${el.id}:bins")`,
+] : [
   `   ${el.correct?.length ? 'Quiz' : 'Poll'}: ${json(el.question || '')}${el.multiple ? ', several answers allowed' : ''}${el.showResults === 'closed' ? ', votes shown after voting closes' : ''}`,
   ...(el.options || []).slice(0, 10).map((o, i) => `   ${LETTERS[i]}. ${clip(o, 120)}${el.correct?.includes(i) ? ' (correct)' : ''}`),
-]
+])
 
 const readTimeline = el => [`   ${el.startDate} to ${el.endDate}`, ...(el.items || []).slice(0, 15).map(it => `   - ${it.date}: ${json(it.label || '')}${it.description ? ` (${clip(it.description, 80)})` : ''}`)]
 
@@ -611,6 +644,7 @@ Each line is { "text": "…" } with optional color, step (the slide step it appe
 - piecewise: "y = {x < 0: -x, x^2}"; restricted: "y = √x {0 < x < 4}"
 - vector field: "F(x, y) = (-y, x)"; system: "(x', y') = (y, -sin x - 0.3y)"; slope field: "dy/dx = x - y" with a solution "y(0) = 1"; trajectory: "(x, y)(0) = (1, 0)"
 - data: { "data": { "dataset": "planets", "x": "period", "y": "mass", "mark": "points" } }, with optional colorBy, sizeBy, label, xErr, yErr (columns), from list_datasets
+- a poll's answers, drawn as they come in during Live Present (made-up ones in the editor; presented otherwise, the graph says where they show): the dataset is "poll:" and the poll element's id. A number poll: "poll:ID" has a row an answer, with columns answer, at_least and at_most (how many answered that or higher, or lower), so { "dataset": "poll:ID", "x": "at_least", "y": "answer", "mark": "line" } sorts them into a demand curve; "poll:ID:bins" is its histogram: { "dataset": "poll:ID:bins", "x": "from", "x2": "to", "y": "count", "mark": "bars" }. A choice poll: "poll:ID" has option (1, 2, …), label, votes and share (percent)
 Variables are ${RESERVED_2D}; any other name needs a slider or value line. Implicit multiplication (2x), sin^2 x, |x|, a_1, π and √ work.
 Functions: sin cos tan sec csc cot arcsin arccos arctan sinh cosh tanh sqrt cbrt exp ln log abs floor ceil round sign min max mod, and for probability erf, erfc, normcdf(x) or normcdf(x, μ, σ), normpdf (the same), gamma, lgamma (log Γ), beta(a, b) and nCr(n, k) (through Γ between whole numbers). Written out with parentheses, beta(…) and gamma(…) are B and Γ; β and γ are sliders. A Beta density: "y = x^(a-1)(1-x)^(b-1)/beta(a, b)"; a normal tail: "0 <= y <= normpdf(x) {x >= z}" with fill "hatched".
 
@@ -653,9 +687,11 @@ What content holds decides how it's drawn: \\begin{tikzpicture}…\\end{tikzpict
 Example: { "op": "add_element", "slide": 6, "type": "latex", "x": 280, "y": 120, "width": 400, "height": 300, "spec": { "content": "\\\\begin{tikzpicture}\\n\\\\draw[->] (0,0) -- (3,0) node[right] {$x$};\\n\\\\draw[->] (0,0) -- (0,2) node[above] {$y$};\\n\\\\end{tikzpicture}" } }`,
   },
   poll: {
-    label: 'Audience poll', about: 'A question the audience answers on their phones during Live Present; with correct answers, a quiz.',
+    label: 'Audience poll', about: 'A question the audience answers on their phones during Live Present, by picking options or typing a number; with correct answers, a quiz.',
     make: makePoll, size: (f, cx) => ({ w: cx.slideW - 160, h: 340 }), fit: { cap: 1, fw: 0.9, fh: 0.7 }, read: readPoll,
-    text: `spec: { "question", "options": [2 to 10 answers], and optional correct (the correct answers' letters, such as ["B"], which makes it a quiz), multiple (voters pick several), showResults ("live", the default, draws votes as they come in; "closed" waits until voting closes), fontSize (default 24), textColor, stepStart (the slide click that closes voting, default 1; a quiz shows its answer at the next click) }.
+    text: `Two kinds. Options to pick from: spec: { "question", "options": [2 to 10 answers], and optional correct (the correct answers' letters, such as ["B"], which makes it a quiz), multiple (voters pick several), showResults ("live", the default, draws votes as they come in; "closed" waits until voting closes), fontSize (default 24), textColor, stepStart (the slide click that closes voting, default 1; a quiz shows its answer at the next click) }.
+
+A number from each person (a guess, an estimate, the most they would pay): spec: { "question", "kind": "number", "min", "max", and optional answer (the right number, which makes it a quiz), prefix and suffix (units, such as "$" or " km"), showResults, fontSize, textColor, stepStart }. The slide draws how the answers spread across min to max, so choose a range that holds the likely ones. A graph can plot a poll's answers (get_element_guide with type graph).
 
 In Live Present the slide shows a QR code and code for phones, and votes appear on it; leave room for them (about 800×340 under a title). Presented any other way it shows the question and options. Votes are anonymous. One poll a slide takes votes.
 
@@ -788,7 +824,7 @@ const FIELDS = {
   table: ['data', 'headerRow', 'fontSize', 'textColor', 'borderColor', 'borderWidth', 'headerBgColor', 'cellBgColor', 'cellPadding'],
   code: ['content', 'language', 'fontSize', 'borderRadius'], latex: ['content', 'textColor', 'fontSize'], html: ['content', 'steps', 'stepStart'],
   timeline: ['startDate', 'endDate', 'items', 'tickSpacing', 'lineColor', 'dotColor', 'textColor', 'fontSize'],
-  poll: ['question', 'options', 'multiple', 'correct', 'showResults', 'fontSize', 'textColor', 'stepStart'],
+  poll: POLL_KEYS,
   ...Object.fromEntries(Object.entries(PART_DIAGRAMS).map(([type, d]) => [type, d.fields])),
   venn: shared.VENN_FIELDS, timing: shared.TIMING_FIELDS, gantt: shared.GANTT_FIELDS, music: shared.MUSIC_FIELDS, raydiagram: shared.OPTICS_FIELDS, geometry: shared.GEOMETRY_FIELDS, periodic: shared.PERIODIC_FIELDS, harmonics: shared.HARMONICS_FIELDS,
 }

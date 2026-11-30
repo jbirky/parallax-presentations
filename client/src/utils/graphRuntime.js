@@ -130,6 +130,41 @@ export function graphRuntime(P, G, G3, config) {
     return (!(e.step > 0) || e.step <= step) && !(e.until > 0 && e.until <= step)
   }
 
+  // Rows that arrive as a deck is presented (a poll's answers), by line id.
+  // The view widens to hold them, unless the person has moved it
+  let widened = null
+  function setData(next) {
+    C.data = Object.assign({}, C.data, next)
+    dataStyles = new Map()
+    const placed = () => (logX || logY ? logView(copyView(C.view)) : copyView(C.view))
+    // As the graph opened, as reset, or as widened before
+    if (!is3d() && (sameView(view, placed()) || (widened && sameView(view, widened)))) {
+      const box = placed()
+      for (const id of Object.keys(C.data)) {
+        const e = (C.expressions || []).find(x => x.id === id)
+        const d = C.data[id]
+        if (!e || !e.data || !d || !Array.isArray(d.x) || !Array.isArray(d.y)) continue
+        const bars = e.data.mark === 'bars'
+        for (let i = 0; i < d.x.length; i++) {
+          hold(box, 'x', val(d.x[i]), logX)
+          if (bars && Array.isArray(d.x2)) hold(box, 'x', val(d.x2[i]), logX)
+          hold(box, 'y', val(d.y[i]), logY)
+        }
+        // Bars stand on 0
+        if (bars && !logY && d.x.length) hold(box, 'y', 0, false)
+      }
+      view = widened = box
+    }
+    request()
+  }
+  // Widens a view's range on one axis to a value, with a twentieth to spare
+  function hold(box, axis, v, log) {
+    if (!isFinite(v) || (log && v <= 0)) return
+    const lo = axis + 'Min', hi = axis + 'Max'
+    if (v < box[lo]) box[lo] = log ? v / 1.2 : v === 0 ? 0 : v - (box[hi] - v) / 20
+    if (v > box[hi]) box[hi] = log ? v * 1.2 : v + (v - box[lo]) / 20
+  }
+
   // ── Numbers ──────────────────────────────────────────────────────────────
   function niceStep(raw) {
     const p = Math.pow(10, Math.floor(Math.log10(raw)))
@@ -1079,16 +1114,20 @@ export function graphRuntime(P, G, G3, config) {
     // Below the reset button when it shows
     let top = reset.style.display === 'block' ? 44 : 8
     const notes = [], cut = []
+    let sample = false
     for (const it of items) {
       if (it.kind !== 'data') continue
       const e = exprOf(it)
       const spec = e.data || {}
       const d = (C.data || {})[it.id]
-      if (!d || !Array.isArray(d.x)) {
+      if (!d || !Array.isArray(d.x) || (d.note && !d.x.length)) {
         const name = spec.dataset ? '“' + spec.dataset + '”' : 'this dataset'
-        notes.push(d && d.error ? d.error : d && d.loading ? 'Loading ' + name + '…' : 'The data from ' + name + ' isn’t available here')
+        const note = d && (d.error || d.note) ? d.error || d.note : d && d.loading ? 'Loading ' + name + '…' : 'The data from ' + name + ' isn’t available here'
+        if (notes.indexOf(note) < 0) notes.push(note)
         continue
       }
+      // A poll's answers made up for the editor
+      if (d.sample) sample = true
       if (isNum(d.total) && d.total > d.x.length) cut.push('Showing ' + d.x.length.toLocaleString() + ' of ' + d.total.toLocaleString() + ' rows of ' + (spec.dataset || 'data'))
       const style = dataStyle(it, e, d)
       if (style.kind === 'one') continue
@@ -1096,6 +1135,7 @@ export function graphRuntime(P, G, G3, config) {
     }
     notes.forEach((text, k) => haloText(text, W / 2, H / 2 + (k - (notes.length - 1) / 2) * 20, 'center', 'middle', '14px ' + FONT, theme.text))
     cut.forEach((text, k) => haloText(text, W - 8, H - 44 - k * 16, 'right', 'bottom', '12px ' + FONT, theme.text))
+    if (sample) haloText('Sample answers', 8, H - 8, 'left', 'bottom', 'italic 12px ' + FONT, theme.text)
   }
   function keyBox(x, y, w, h) {
     ctx.fillStyle = theme.panel
@@ -2040,7 +2080,9 @@ export function graphRuntime(P, G, G3, config) {
       resize()
       return
     }
-    if (data.source === 'parallax-deck' && data.type === 'graph-step' && typeof data.step === 'number' && !C.showAll) {
+    if (data.source === 'parallax-deck' && data.type === 'graph-data' && data.data && typeof data.data === 'object') {
+      setData(data.data)
+    } else if (data.source === 'parallax-deck' && data.type === 'graph-step' && typeof data.step === 'number' && !C.showAll) {
       step = data.step
       request()
     } else if (data.source === 'parallax-graph-editor' && data.type === 'config' && data.config) {

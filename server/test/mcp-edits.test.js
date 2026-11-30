@@ -216,6 +216,41 @@ describe("an AI collaborator's edits", () => {
     ]) fails([{ op: 'add_element', slide: 2, type: 'poll', spec }], why)
   })
 
+  it('add number polls and graphs of their answers', () => {
+    const d = deck()
+    runEdits(d, [{ op: 'add_element', slide: 2, type: 'poll', spec: { question: 'The most you’d pay?', kind: 'number', min: 0, max: 20, prefix: '$' } }])
+    const poll = d.slides[1].elements.at(-1)
+    assert.deepEqual([poll.kind, poll.min, poll.max, poll.answer, poll.prefix, poll.suffix], ['number', 0, 20, null, '$', ''])
+    assert.equal(poll.options, undefined)
+    const read = require('../mcp/guides').readElement(poll).join('\n')
+    assert.match(read, /Number poll: "The most you’d pay\?", from 0 to 20/)
+    assert.ok(read.includes(`"poll:${poll.id}"`))
+
+    const line = { data: { dataset: `poll:${poll.id}`, x: 'at_least', y: 'answer', mark: 'line' } }
+    runEdits(d, [{ op: 'add_element', slide: 2, type: 'graph', spec: { expressions: [line, { text: 'y = 12 - x/2' }] } }])
+    const graph = d.slides[1].elements.at(-1)
+    assert.equal(graph.expressions[0].data.dataset, `poll:${poll.id}`)
+    assert.equal(graph.equalScale, false)
+
+    const tries = (data, why) => assert.throws(() => runEdits(d, [{ op: 'add_element', slide: 2, type: 'graph', spec: { expressions: [{ data }] } }]), err => err instanceof EditError && why.test(err.message))
+    tries({ dataset: 'poll:nope', x: 'at_least', y: 'answer' }, /no poll data "poll:nope".*polls: poll:/)
+    tries({ dataset: `poll:${poll.id}`, x: 'votes', y: 'answer' }, /no column "votes".*answer, at_least, at_most/)
+    fails([{ op: 'add_element', slide: 1, type: 'graph', spec: { expressions: [line] } }], /has no poll yet/)
+
+    // the right answer makes it a quiz; a choice poll takes no range
+    runEdits(d, [{ op: 'update_element', slide: 2, element: poll.id, spec: { answer: 8 } }])
+    assert.equal(d.slides[1].elements.find(el => el.id === poll.id).answer, 8)
+    for (const [spec, why] of [
+      [{ question: 'Q', kind: 'number', options: ['a', 'b'] }, /takes no options/],
+      [{ question: 'Q', kind: 'number', min: 5, max: 5 }, /max must be above min/],
+      [{ question: 'Q', kind: 'number', max: 10, answer: 11 }, /answer/],
+      [{ question: 'Q', options: ['a', 'b'], max: 10 }, /belong to a number poll/],
+    ]) fails([{ op: 'add_element', slide: 2, type: 'poll', spec }], why)
+    // and back to options
+    runEdits(d, [{ op: 'update_element', slide: 2, element: poll.id, spec: { kind: 'choice', options: ['Yes', 'No'] } }])
+    assert.equal(d.slides[1].elements.find(el => el.id === poll.id).kind, 'choice')
+  })
+
   it('add scores from ABC notation or a template, sized to their shape', () => {
     const d = deck()
     const { lines } = runEdits(d, [

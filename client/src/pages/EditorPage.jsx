@@ -73,7 +73,7 @@ import { MODEL_DEFAULTS, isModelFile } from '../utils/modelViewer'
 import { MOLECULE_DEFAULTS } from '../utils/moleculeViewer'
 import { TEXT3D_DEFAULTS } from '../utils/text3d'
 import GraphEditorModal from '../components/GraphEditorModal'
-import { setGraphDataPresentation, refreshGraphData, loadGraphData, loadEmbedData, deckGraphs } from '../utils/graphData'
+import { setGraphDataPresentation, setGraphPolls, refreshGraphData, loadGraphData, loadEmbedData, deckGraphs } from '../utils/graphData'
 import datasetManager from '../datasets/DatasetManager'
 import { installEmbedDatasets } from '../datasets/embedBridge'
 import { EMBED_DATASETS_SCRIPT } from '../utils/deckData'
@@ -99,7 +99,8 @@ import { defaultVenn, vennBox, VENN_FIELDS } from '../utils/vennDiagram'
 import TimingEditorModal from '../components/TimingEditorModal'
 import GanttEditorModal from '../components/GanttEditorModal'
 import MusicEditorModal from '../components/MusicEditorModal'
-import { defaultPoll } from '../utils/pollElement'
+import { defaultPoll, defaultNumberPoll } from '../utils/pollElement'
+import { answersGraph } from '../utils/pollData'
 import { joinQr } from '../utils/joinQr'
 import OpticsEditorModal from '../components/OpticsEditorModal'
 import { defaultTiming, timingBox, TIMING_FIELDS } from '../utils/timingDiagram'
@@ -947,6 +948,8 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
     loadGraphData(deckGraphs(presentation))
     loadEmbedData(presentation)
   }, [presentation, isTemplate])
+  // Graphs draw lines that plot polls from the deck's polls
+  useEffect(() => { setGraphPolls(presentation) }, [presentation])
   const dataPresentation = useRef(presentation)
   dataPresentation.current = presentation
   useEffect(() => installEmbedDatasets(() => dataPresentation.current), [])
@@ -2196,12 +2199,13 @@ function draw() {
   }, [currentSlide, slideW, slideH])
 
   // A poll the audience answers on their phones during Live Present; a quiz
-  // marks its correct answer, revealed at a click
-  const addPoll = useCallback((quiz) => {
+  // marks its correct answer, revealed at a click; a number poll takes a
+  // number from each of them
+  const addPoll = useCallback((quiz, number) => {
     const top = Math.max(0, ...(currentSlide?.elements || []).map(el => el.zIndex || 0))
     const newEl = {
       id: crypto.randomUUID(), type: 'poll', x: 80, y: Math.round(slideH * 0.26), width: slideW - 160, height: Math.round(slideH * 0.64), zIndex: top + 1,
-      ...defaultPoll(),
+      ...(number ? defaultNumberPoll() : defaultPoll()),
       ...(quiz && { question: 'Which one is right?', options: ['The first', 'The second', 'The third'], correct: [0] }),
     }
     setPresentation(prev => {
@@ -2210,6 +2214,34 @@ function draw() {
     })
     setSelectedElementIds([newEl.id])
   }, [currentSlide, slideW, slideH])
+
+  // A slide after this one that graphs a number poll's answers
+  const addPollGraph = useCallback((poll) => {
+    const at = currentSlideIndexRef.current
+    const slide = presentation?.slides[at]
+    if (!slide) return
+    const dark = slideIsDark()
+    const background = newSlideBackground(slide)
+    const [title] = layoutElements(SLIDE_TEMPLATES['title-content'])
+    const graph = {
+      id: crypto.randomUUID(), type: 'graph', x: 80, y: Math.round(slideH * 0.26), width: slideW - 160, height: Math.round(slideH * 0.68), zIndex: 2,
+      ...answersGraph(poll, { dark }),
+    }
+    const newSlide = {
+      id: crypto.randomUUID(), ...(slide.column !== undefined ? { column: slide.column } : {}), layout: 'title-content', notes: '',
+      elements: [{ ...title, content: '<h2>The answers, sorted</h2>' }, graph],
+      ...(background ? { background } : {}),
+    }
+    const index = newSlideIndex(presentation.slides, at, slide.column ?? null)
+    setPresentation(prev => {
+      if (!prev) return prev
+      const slides = [...prev.slides]
+      slides.splice(index, 0, newSlide)
+      return { ...prev, slides }
+    })
+    setCurrentSlideIndex(index)
+    setSelectedElementIds([graph.id])
+  }, [presentation, slideIsDark, slideW, slideH])
 
   // A hotspot: a marker whose hover shows a card; the marker is selected, so
   // its On hover shows how
@@ -3419,9 +3451,10 @@ function draw() {
       { label: 'Hotspot', icon: glyph('ⓘ'), title: 'A marker that shows a card while the pointer is over it', action: addHotspot },
       { label: 'Flip card', icon: glyph('↻'), title: 'A card that turns over when clicked', action: () => addStatePreset(buildFlipCard, 0) },
       { label: 'Quiz', icon: glyph('✓'), title: 'A question with answers that turn green or red when clicked', action: () => addStatePreset(buildQuiz, 1) },
-      { label: 'Audience poll', icon: <Vote size={14} />, title: 'A question the audience answers on their phones during Live Present', keywords: 'live vote survey question phones clicker quiz', items: [
+      { label: 'Audience poll', icon: <Vote size={14} />, title: 'A question the audience answers on their phones during Live Present', keywords: 'live vote survey question phones clicker quiz guess number estimate', items: [
         { label: 'Poll', action: () => addPoll(false) },
         { label: 'Quiz with a correct answer', action: () => addPoll(true) },
+        { label: 'Number guess', action: () => addPoll(false, true) },
       ] },
       { label: 'Timeline', icon: <Clock size={14} />, title: 'Dates and events', action: addTimelineElement },
     ] },
@@ -5257,6 +5290,7 @@ function draw() {
             themeCss={presentation.themeCss || ''} onThemeCss={applyThemeCss}
             deck={presentation} onApplyThemeDoc={applySavedTheme} onThemeSource={setThemeSource} team={deckTeam} />
         ) : <PropertiesPanel
+          onGraphPoll={addPollGraph}
           slide={currentSlide}
           selectedElement={selectedElement}
           pluginInfo={(() => {
