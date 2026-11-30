@@ -4824,7 +4824,12 @@ if (process.env.NODE_ENV === 'production') {
     // Bundled libraries: each path names its version, so they never change
     app.use('/vendor', express.static(path.join(clientDist, 'vendor'), { immutable: true, maxAge: '1y', fallthrough: false }))
     // The app's page, with the head tags for where it opens
-    const indexTemplate = fs.readFileSync(path.join(clientDist, 'index.html'), 'utf8')
+    // Who signs people in, for the client's auth adapter (client/src/auth):
+    // read at runtime, so switching AUTH_PROVIDER is a restart, not a rebuild
+    const authMeta = AUTH_PROVIDER === 'better-auth'
+      ? `<meta name="parallax-auth" content="better-auth" data-providers="${Object.keys(require('./auth').socialProviders()).join(',')}" />`
+      : AUTH_PROVIDER ? `<meta name="parallax-auth" content="${AUTH_PROVIDER}" />` : ''
+    const indexTemplate = fs.readFileSync(path.join(clientDist, 'index.html'), 'utf8').replace('</head>', `${authMeta}</head>`)
     const sendApp = (req, res) => {
       res.type('html').send(sitePages.appHtml(indexTemplate, { origin: siteOrigin(req), path: req.path, index: SEARCH_INDEXING }))
     }

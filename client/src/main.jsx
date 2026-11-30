@@ -1,6 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { ClerkProvider, useAuth } from '@clerk/clerk-react'
+import { AuthProvider, authProvider, useSession } from './auth'
 import App from './App.jsx'
 import ErrorBoundary from './components/ErrorBoundary'
 import { ReportProblemHost } from './components/ReportProblem'
@@ -56,24 +56,22 @@ import { addLatinModernFaces } from './utils/latinModern'
 // 'Latin Modern Roman', as decks draw it
 addLatinModernFaces()
 
-const isCloud = import.meta.env.VITE_PARALLAX_MODE === 'cloud'
-const clerkPk = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
-
 // The report dialog's host sits outside the crash screen's boundary, so a
 // crash can still open it. A guest (/try) or a signed-out visitor is asked
 // for an email to answer.
 function CloudReportHost() {
-  const { isSignedIn } = useAuth()
-  return <ReportProblemHost signedIn={!!isSignedIn && window.location.pathname !== '/try'} />
+  const { signedIn } = useSession()
+  return <ReportProblemHost signedIn={signedIn && window.location.pathname !== '/try'} />
 }
 
 function Root() {
-  if (isCloud && clerkPk) {
+  // Cloud: Clerk or Better Auth signs people in (auth/)
+  if (authProvider()) {
     return (
-      <ClerkProvider publishableKey={clerkPk}>
+      <AuthProvider>
         <ErrorBoundary><App /></ErrorBoundary>
         <CloudReportHost />
-      </ClerkProvider>
+      </AuthProvider>
     )
   }
   return (

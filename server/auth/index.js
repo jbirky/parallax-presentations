@@ -80,7 +80,8 @@ function authOptions({ origin, secret, env = process.env }) {
       ...SCHEMA.account,
       // One person's Google and GitHub sign-ins share one account when
       // their verified emails match
-      accountLinking: { enabled: true, trustedProviders: ['google', 'github'] },
+      // Connecting one from Account, signed in, may use another address
+      accountLinking: { enabled: true, trustedProviders: ['google', 'github'], allowDifferentEmails: true },
     },
     session: {
       ...SCHEMA.session,
@@ -115,4 +116,4 @@ function getAuth({ pool, origin } = {}) {
   return instance
 }
 
-module.exports = { authProvider, authOptions, getAuth, SCHEMA }
+module.exports = { authProvider, authOptions, socialProviders, getAuth, SCHEMA }

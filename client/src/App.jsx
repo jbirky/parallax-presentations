@@ -1,5 +1,6 @@
 import { useState, useEffect, useLayoutEffect } from 'react'
-import { useAuth, SignIn, SignedIn, SignedOut } from '@clerk/clerk-react'
+import { SignedIn, SignedOut } from './auth'
+import SignInPageView from './auth/SignInPage'
 import HomePage from './pages/HomePage'
 import EditorPage from './pages/EditorPage'
 import LandingPage from './pages/LandingPage'
@@ -10,7 +11,6 @@ import InvitePage from './pages/InvitePage'
 import TeamJoinPage from './pages/TeamJoinPage'
 import PluginInstallPage from './pages/PluginInstallPage'
 import DocsPage from './components/DocsPage'
-import { setTokenGetter } from './utils/api'
 import { chosenTheme, defaultTheme, saveTheme, themeSurface } from './utils/theme'
 import BetaBadge from './components/BetaBadge'
 
@@ -29,12 +29,6 @@ function slugify(str) {
   return str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'untitled'
 }
 
-function TokenBridge() {
-  const { getToken } = useAuth()
-  useEffect(() => { setTokenGetter(() => getToken()) }, [getToken])
-  return null
-}
-
 // Signing in from an invite link, a plugin's Install button, or a template's
 // Use this template comes back to it
 function SignInPage() {
@@ -43,30 +37,16 @@ function SignInPage() {
   const forking = !invited && !installing && !!templateToUse()
   const comeBack = invited || installing || forking
   return (
-    <div style={{
-      minHeight: '100vh', display: 'flex', flexDirection: 'column',
-      alignItems: 'center', justifyContent: 'center', gap: 32,
-      background: 'var(--bg-primary, #0f0f1a)',
-    }}>
-      <div style={{ textAlign: 'center' }}>
-        <h1 style={{ fontSize: 36, fontWeight: 700, color: 'var(--text-primary, #fff)', margin: 0, cursor: 'pointer' }}
-            onClick={() => { window.location.href = '/' }}>
-          <span style={{ color: 'var(--accent, #6366f1)' }}>P</span>arallax<BetaBadge />
-        </h1>
-        <p style={{ color: 'var(--text-muted, #888)', marginTop: 8, fontSize: 15 }}>
-          {invited ? 'Sign in to accept the invitation' : installing ? 'Sign in to install the plugin' : forking ? 'Sign in or sign up to use the template' : 'Sign in to create and manage presentations'}
-        </p>
-      </div>
-      <SignIn routing="hash" afterSignInUrl={comeBack ? window.location.pathname : '/dashboard'} afterSignUpUrl={comeBack ? window.location.pathname : undefined} appearance={{
-        variables: { colorPrimary: '#6366f1', colorBackground: '#2a2a3e', colorText: '#f0f0f0', colorInputBackground: '#3a3a52', colorInputText: '#f0f0f0' },
-        elements: { socialButtonsBlockButton: { backgroundColor: '#ffffff', color: '#1a1a2e', borderColor: '#e0e0e0' } },
-      }} />
-      <button onClick={() => { window.location.href = '/' }}
-        style={{ color: 'var(--text-muted)', fontSize: 13, background: 'none', border: 'none', cursor: 'pointer' }}>
-        &larr; Back to home
-      </button>
-    </div>
+    <SignInPageView
+      returnTo={comeBack ? window.location.pathname : '/dashboard'}
+      message={invited ? 'Sign in to accept the invitation' : installing ? 'Sign in to install the plugin' : forking ? 'Sign in or sign up to use the template' : 'Sign in to create and manage presentations'} />
   )
+}
+
+// Leaves for href once rendered: only when its gate lets it through
+function GoTo({ href }) {
+  useEffect(() => { window.location.replace(href) }, [href])
+  return null
 }
 
 // The landing page is outside the sign-in gate; theme and onToggleTheme are
@@ -78,13 +58,12 @@ function AuthGateCloud({ children, theme, onToggleTheme }) {
 
   return (
     <>
-      <TokenBridge />
       {isLanding ? (
         <LandingPage onSignIn={() => { window.location.href = '/sign-in' }} theme={theme} onToggleTheme={onToggleTheme} />
       ) : isSignIn ? (
         <>
           <SignedOut><SignInPage /></SignedOut>
-          <SignedIn>{(() => { window.location.href = '/dashboard'; return null })()}</SignedIn>
+          <SignedIn><GoTo href="/dashboard" /></SignedIn>
         </>
       ) : (
         <>

@@ -17,12 +17,12 @@ vi.mock('../utils/api', () => ({
     removeCollaborator: vi.fn(async () => ({ success: true })),
   }, { get: (api, name) => api[name] ?? (api[name] = vi.fn(async () => null)) }),
 }))
-vi.mock('@clerk/clerk-react', () => {
-  const UserButton = () => null
-  UserButton.MenuItems = () => null
-  UserButton.Action = () => null
-  return { UserButton }
-})
+// Signed in, whoever signs people in (auth/)
+vi.mock('../auth', () => ({
+  useSession: () => ({ loaded: true, signedIn: true, user: { id: 'u-me', name: 'Ada Lovelace', email: 'ada@test.local', image: null } }),
+  useAuthActions: () => ({ signOut: () => {}, openAccount: null }),
+  signInProviders: () => ['google', 'github'],
+}))
 import { api } from '../utils/api'
 import HomePage from './HomePage'
 
