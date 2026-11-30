@@ -40,6 +40,7 @@ import './themes/fabrica.css'
 import './themes/manifest.css'
 import './themes/regolith.css'
 import './themes/equilibrium.css'
+import './themes/overtone.css'
 import 'katex/dist/katex.min.css'
 // \ce and \pu (chemical equations and units) for every KaTeX the editor
 // draws; decks load the same extension (generateHTML.js)

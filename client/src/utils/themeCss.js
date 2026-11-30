@@ -40,8 +40,9 @@ import fabrica from '../themes/fabrica.css?raw'
 import manifest from '../themes/manifest.css?raw'
 import regolith from '../themes/regolith.css?raw'
 import equilibrium from '../themes/equilibrium.css?raw'
+import overtone from '../themes/overtone.css?raw'
 
-const SHEETS = { bauhaus, pixel, mission, turin, gutter, lemma, beamline, kourou, ledger, preprint, transit, trace, prompt, zenith, quincunx, partition, holdout, separatrix, runlevel, fanout, cell, graticule, eigenstate, mise, valence, quadrille, inspiral, parti, downforce, parallax, fabrica, manifest, regolith, equilibrium }
+const SHEETS = { bauhaus, pixel, mission, turin, gutter, lemma, beamline, kourou, ledger, preprint, transit, trace, prompt, zenith, quincunx, partition, holdout, separatrix, runlevel, fanout, cell, graticule, eigenstate, mise, valence, quadrille, inspiral, parti, downforce, parallax, fabrica, manifest, regolith, equilibrium, overtone }
 
 // The class a theme's stylesheet is scoped to, for a slide's container
 export function deckThemeClass(themeId) {
