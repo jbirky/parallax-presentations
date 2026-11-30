@@ -46,6 +46,7 @@ import './themes/cycloid.css'
 import './themes/blockfall.css'
 import './themes/veduta.css'
 import './themes/aporia.css'
+import './themes/stretto.css'
 import 'katex/dist/katex.min.css'
 // \ce and \pu (chemical equations and units) for every KaTeX the editor
 // draws; decks load the same extension (generateHTML.js)

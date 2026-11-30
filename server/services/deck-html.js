@@ -6516,7 +6516,8 @@ var THEME_LIST = [
   { id: "cycloid", label: "Cycloid", background: "#f6f5ef", text: "#2b3241", heading: "#1f3d73", link: "#235f9e", accent: "#b68a2e", dark: false, reveal: "white", font: "'STIX Two Text', Georgia, serif", textStyles: { bodySize: 26, h1Size: 60, h2Size: 38, h3Size: 28, headingFont: "'Cinzel', Georgia, serif", headingWeight: 600 }, note: "Classical mechanics in engraved plates: the brachistochrone race on the title slide and a pendulum dying down on night section slides, both moving when presented; least action (the true path and two varied paths) under titles, bead bullets, Roman-numeral numbered lists, quotes as propositions, a Big Number under a pendulum, a bead on a wire per section in the footer" },
   { id: "blockfall", label: "Blockfall", background: "#0f1424", text: "#dfe4f2", heading: "#ffffff", link: "#5cc8ff", accent: "#ffb627", dark: true, reveal: "black", font: "'Lexend', sans-serif", textStyles: { bodySize: 26, h1Size: 68, h2Size: 44, h3Size: 30, headingFont: "'Rubik', sans-serif", headingWeight: 800 }, note: "A falling-block puzzle game: a well at night whose piece drops into place on the title slide, a skyline of settled pieces under section titles, a line of cells under titles, glossy cells for bullets, a score panel for the Big Number" },
   { id: "veduta", label: "Veduta", background: "#f3ede1", text: "#3a322b", heading: "#231d19", link: "#2c5d7c", accent: "#b4432a", dark: false, reveal: "white", font: "'Alegreya Sans', sans-serif", textStyles: { bodySize: 27, h1Size: 70, h2Size: 48, h3Size: 32, headingFont: "'Cormorant Garamond', Georgia, serif", headingWeight: 600 }, note: "Drawing and linear perspective, as a draftsman’s plate: a tiled floor drawn out from the vanishing point, its rows measured by the diagonal, red chalk on laid paper" },
-  { id: "aporia", label: "Aporia", background: "#efede7", text: "#2e2d33", heading: "#1c1b1f", link: "#2b5f8a", accent: "#c0392b", dark: false, reveal: "white", font: "'Public Sans', sans-serif", textStyles: { bodySize: 26, h1Size: 66, h2Size: 44, h3Size: 30, headingFont: "'Newsreader', Georgia, serif", headingWeight: 600 }, note: "Philosophy and ethics, in thought experiments: the trolley problem drawn on the title slide, a switch at night for sections, a fork under titles, premises and a therefore for arguments, truth tables, a balance for the Big Number" }
+  { id: "aporia", label: "Aporia", background: "#efede7", text: "#2e2d33", heading: "#1c1b1f", link: "#2b5f8a", accent: "#c0392b", dark: false, reveal: "white", font: "'Public Sans', sans-serif", textStyles: { bodySize: 26, h1Size: 66, h2Size: 44, h3Size: 30, headingFont: "'Newsreader', Georgia, serif", headingWeight: 600 }, note: "Philosophy and ethics, in thought experiments: the trolley problem drawn on the title slide, a switch at night for sections, a fork under titles, premises and a therefore for arguments, truth tables, a balance for the Big Number" },
+  { id: "stretto", label: "Stretto", background: "#1b2e25", text: "#ece4d0", heading: "#f7f0dd", link: "#9fcbe6", accent: "#e2b85a", dark: true, reveal: "black", font: "'Jost', sans-serif", textStyles: { bodySize: 26, h1Size: 70, h2Size: 46, h3Size: 30, headingFont: "'EB Garamond', Georgia, serif", headingWeight: 600 }, note: "Counterpoint and the Baroque, gold leaf on a harpsichord lid: a fugue’s exposition as a piano roll on the title slide, its map of entries for sections, the subject under titles, a voice’s ink for each bullet" }
 ];
 var THEMES = Object.fromEntries(THEME_LIST.map((t) => [t.id, t]));
 function themeOf(id) {
@@ -47124,8 +47125,549 @@ var aporia_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 }
 `;
 
+// raw:client/src/themes/stretto.css
+var stretto_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Copyright (c) 2026 Jessica Birky */
+
+/* The Stretto theme's stylesheet: counterpoint and the Baroque, voices
+   that enter one after another. Ivory (#ece4d0, headings #f7f0dd) on a
+   harpsichord lid's green (#1b2e25), gold leaf (#e2b85a) for what's
+   marked, and one ink for each voice: soprano gold, alto rose (#e8846b),
+   bass blue (#8cbcd9; #9fcbe6 for links). Section slides are a deeper
+   green (#13221b). Headings in EB Garamond, text in Jost, labels in EB
+   Garamond's small capitals (utils/themes.js: the fonts and the text
+   sizes, which the Themes panel's Text tab can change).
+
+   It's scoped to .deck-theme-stretto, a class on the editor's canvas and
+   thumbnails, the presented deck's .reveal and the PDF's pages. In the
+   editor and the PDF the slide (.px-slide) carries the class too, so rules
+   about the slide itself name both. The editor loads it with the app
+   (main.jsx); presented decks and the PDF write it into their page
+   (utils/themeCss.js). Presented decks are drawn on reveal.js's black
+   theme.
+
+   The pictures are drawn from the notes of Bach's Fugue in C minor
+   (BWV 847). The title slide is its exposition as a piano roll, measures
+   1 to 9 on faint ruling: the alto alone, then the soprano's answer, then
+   the bass. Presented, the voices come in left to right, in the order they
+   enter, once, in under a second; everywhere else (the editor, thumbnails,
+   the PDF, print, reduced motion, reveal's overview) the roll is whole.
+   Section slides are the whole fugue's map: a lane for each voice, its
+   free counterpoint faint and each entry of the subject a bar in the
+   voice's ink, drawn out the same way when presented.
+
+   Under content titles is the subject's outline in gold, drawn in when
+   presented. Bullets are short bars in the voices' inks; numbered lists
+   count in Roman numerals. A Heading 4 is a label in gold small capitals
+   after three entering bars; a Heading 6 a rose one. A quote is set in a
+   cartouche of double gold rules, its bold first words its label; tables
+   are a score's table of contents under a gold rule, and a Gantt chart's
+   first three sections take the voices' inks. The Big Number sits in a
+   cartouche. The Comparison layout's sides take gold and blue. The
+   footer counts folios (fol. 3), and with its sections in sequence, each
+   is a bar: those played gold, the current one rose, those to come open.
+   The pictures are SVG, written into this file as data URIs (built by a
+   script from the score), and stay off slides with a background of their
+   own. */
+
+/* reveal.js: links blue, the arrows and the progress bar too */
+.deck-theme-stretto {
+  --r-background-color: #1b2e25;
+  --r-main-color: #ece4d0;
+  --r-heading-color: #f7f0dd;
+  --r-link-color: #9fcbe6;
+  --r-link-color-dark: #7fb3d6;
+  --r-link-color-hover: #e2b85a;
+  --r-selection-background-color: #e2b85a;
+  --r-selection-color: #13221b;
+  --sr-roll: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='170' viewBox='0 0 960 170'%3E%3Cpath d='M 60.0 2 L 60.0 160' stroke='%23d9ae4f' stroke-opacity='0.28' stroke-width='1'/%3E%3Cpath d='M 153.3 2 L 153.3 160' stroke='%23d9ae4f' stroke-opacity='0.13' stroke-width='1'/%3E%3Cpath d='M 246.7 2 L 246.7 160' stroke='%23d9ae4f' stroke-opacity='0.13' stroke-width='1'/%3E%3Cpath d='M 340.0 2 L 340.0 160' stroke='%23d9ae4f' stroke-opacity='0.13' stroke-width='1'/%3E%3Cpath d='M 433.3 2 L 433.3 160' stroke='%23d9ae4f' stroke-opacity='0.13' stroke-width='1'/%3E%3Cpath d='M 526.7 2 L 526.7 160' stroke='%23d9ae4f' stroke-opacity='0.13' stroke-width='1'/%3E%3Cpath d='M 620.0 2 L 620.0 160' stroke='%23d9ae4f' stroke-opacity='0.13' stroke-width='1'/%3E%3Cpath d='M 713.3 2 L 713.3 160' stroke='%23d9ae4f' stroke-opacity='0.13' stroke-width='1'/%3E%3Cpath d='M 806.7 2 L 806.7 160' stroke='%23d9ae4f' stroke-opacity='0.13' stroke-width='1'/%3E%3Cpath d='M 900.0 2 L 900.0 160' stroke='%23d9ae4f' stroke-opacity='0.28' stroke-width='1'/%3E%3Cpath d='M 40 10.0 L 920 10.0' stroke='%23d9ae4f' stroke-opacity='.09' stroke-width='1'/%3E%3Cpath d='M 40 45.0 L 920 45.0' stroke='%23d9ae4f' stroke-opacity='.09' stroke-width='1'/%3E%3Cpath d='M 40 80.0 L 920 80.0' stroke='%23d9ae4f' stroke-opacity='.09' stroke-width='1'/%3E%3Cpath d='M 40 115.0 L 920 115.0' stroke='%23d9ae4f' stroke-opacity='.09' stroke-width='1'/%3E%3Cpath d='M 40 150.0 L 920 150.0' stroke='%23d9ae4f' stroke-opacity='.09' stroke-width='1'/%3E%3Cpath d='M260.8 25.2h0.0M266.7 28.3h0.0M272.5 25.2h5.5M284.2 46.5h5.5M295.8 37.4h5.5M307.5 25.2h0.0M313.3 28.3h0.0M319.2 25.2h5.5M330.8 19.1h5.5M342.5 40.4h5.5M354.2 25.2h0.0M360.0 28.3h0.0M365.8 25.2h5.5M377.5 19.1h5.5M389.2 46.5h0.0M395.0 40.4h0.0M400.8 37.4h17.1M424.2 40.4h0.0M430.0 46.5h0.0M435.8 52.6h5.5M447.5 37.4h0.0M453.3 40.4h0.0M459.2 37.4h5.5M470.8 61.7h5.5M482.5 58.7h5.5M494.2 31.3h0.0M500.0 37.4h0.0M505.8 31.3h5.5M517.5 55.7h5.5M529.2 52.6h5.5M540.8 25.2h0.0M546.7 31.3h0.0M552.5 25.2h5.5M564.2 49.6h5.5M575.8 46.5h5.5M587.5 40.4h0.0M593.3 37.4h0.0M599.2 31.3h17.1M622.5 31.3h5.5M634.2 37.4h0.0M640.0 40.4h0.0M645.8 46.5h0.0M651.7 52.6h0.0M657.5 58.7h0.0M663.3 61.7h0.0M669.2 67.8h5.5M680.8 22.2h5.5M692.5 25.2h5.5M704.2 31.3h5.5M715.8 37.4h5.5M727.5 40.4h5.5M739.2 37.4h5.5M750.8 31.3h5.5M762.5 49.6h5.5M774.2 46.5h5.5M785.8 40.4h5.5M797.5 49.6h5.5M809.2 46.5h5.5M820.8 25.2h0.0M826.7 28.3h0.0M832.5 25.2h5.5M844.2 40.4h5.5M855.8 37.4h17.1M890.8 34.3h5.5' stroke='%23e2b85a' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M74.2 46.5h0.0M80.0 49.6h0.0M85.8 46.5h5.5M97.5 61.7h5.5M109.2 58.7h5.5M120.8 46.5h0.0M126.7 49.6h0.0M132.5 46.5h5.5M144.2 40.4h5.5M155.8 61.7h5.5M167.5 46.5h0.0M173.3 49.6h0.0M179.2 46.5h5.5M190.8 40.4h5.5M202.5 67.8h0.0M208.3 61.7h0.0M214.2 58.7h17.1M237.5 61.7h0.0M243.3 67.8h0.0M249.2 73.9h0.0M255.0 46.5h0.0M260.8 49.6h0.0M266.7 55.7h0.0M272.5 61.7h0.0M278.3 67.8h0.0M284.2 73.9h0.0M290.0 77.0h0.0M295.8 83.0h5.5M307.5 37.4h5.5M319.2 40.4h5.5M330.8 46.5h5.5M342.5 52.6h5.5M354.2 55.7h5.5M365.8 52.6h5.5M377.5 46.5h5.5M389.2 64.8h5.5M400.8 61.7h5.5M412.5 55.7h5.5M424.2 64.8h5.5M435.8 61.7h17.1M465.0 83.0h0.0M470.8 77.0h0.0M476.7 73.9h0.0M482.5 67.8h0.0M488.3 61.7h0.0M494.2 58.7h5.5M505.8 58.7h0.0M511.7 77.0h0.0M517.5 73.9h0.0M523.3 67.8h0.0M529.2 61.7h0.0M535.0 55.7h0.0M540.8 52.6h5.5M552.5 52.6h0.0M558.3 73.9h0.0M564.2 67.8h0.0M570.0 61.7h0.0M575.8 58.7h0.0M581.7 61.7h0.0M587.5 67.8h0.0M593.3 73.9h0.0M599.2 77.0h5.5M610.8 46.5h0.0M616.7 49.6h0.0M622.5 46.5h17.1M680.8 31.3h5.5M692.5 37.4h5.5M704.2 40.4h5.5M727.5 58.7h5.5M739.2 61.7h5.5M750.8 67.8h5.5M762.5 61.7h5.5M774.2 67.8h0.0M780.0 73.9h0.0M785.8 67.8h5.5M797.5 77.0h5.5M809.2 61.7h17.1M844.2 49.6h5.5M855.8 46.5h5.5M867.5 46.5h0.0M873.3 49.6h0.0M879.2 46.5h5.5M890.8 61.7h5.5' stroke='%23e8846b' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M634.2 83.0h0.0M640.0 86.1h0.0M645.8 83.0h5.5M657.5 98.3h5.5M669.2 95.2h5.5M680.8 83.0h0.0M686.7 86.1h0.0M692.5 83.0h5.5M704.2 77.0h5.5M715.8 98.3h5.5M727.5 83.0h0.0M733.3 86.1h0.0M739.2 83.0h5.5M750.8 77.0h5.5M762.5 104.3h0.0M768.3 98.3h0.0M774.2 95.2h17.1M797.5 98.3h0.0M803.3 104.3h0.0M809.2 110.4h0.0M815.0 83.0h0.0M820.8 86.1h0.0M826.7 92.2h0.0M832.5 98.3h0.0M838.3 104.3h0.0M844.2 110.4h0.0M850.0 113.5h0.0M855.8 119.6h0.0M861.7 113.5h0.0M867.5 110.4h0.0M873.3 113.5h0.0M879.2 119.6h0.0M885.0 125.7h0.0M890.8 131.7h0.0M896.7 134.8h0.0' stroke='%238cbcd9' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  --sr-map: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='130' viewBox='0 0 960 130'%3E%3Cpath d='M 60 30 L 900 30' stroke='%23e2b85a' stroke-opacity='.22' stroke-width='1.5'/%3E%3Cpath d='M 60 72 L 900 72' stroke='%23e8846b' stroke-opacity='.22' stroke-width='1.5'/%3E%3Cpath d='M 60 114 L 900 114' stroke='%238cbcd9' stroke-opacity='.22' stroke-width='1.5'/%3E%3Cg transform='translate(0 12)'%3E%3Cpath d='M118.8 9.7h0.0M120.5 11.1h0.0M122.2 9.7h0.6M125.6 19.4h0.6M128.9 15.2h0.6M132.3 9.7h0.0M134.0 11.1h0.0M135.7 9.7h0.6M139.1 6.9h0.6M142.5 16.6h0.6M145.9 9.7h0.0M147.6 11.1h0.0M149.3 9.7h0.6M152.7 6.9h0.6M156.0 19.4h0.0M157.7 16.6h0.0M159.4 15.2h4.0M166.2 16.6h0.0M167.9 19.4h0.0M169.6 22.2h0.6M173.0 15.2h0.0M174.7 16.6h0.0M176.4 15.2h0.6M179.7 26.3h0.6M183.1 24.9h0.6M186.5 12.5h0.0M188.2 15.2h0.0M189.9 12.5h0.6M193.3 23.5h0.6M196.7 22.2h0.6M200.1 9.7h0.0M201.8 12.5h0.0M203.5 9.7h0.6M206.8 20.8h0.6M210.2 19.4h0.6M213.6 16.6h0.0M215.3 15.2h0.0M217.0 12.5h4.0M223.8 12.5h0.6M227.2 15.2h0.0M228.9 16.6h0.0M230.6 19.4h0.0M232.2 22.2h0.0M233.9 24.9h0.0M235.6 26.3h0.0M237.3 29.1h0.6M240.7 8.3h0.6M244.1 9.7h0.6M247.5 12.5h0.6M250.9 15.2h0.6M254.3 16.6h0.6M257.7 15.2h0.6M261.0 12.5h0.6M264.4 20.8h0.6M267.8 19.4h0.6M271.2 16.6h0.6M274.6 20.8h0.6M278.0 19.4h0.6M281.4 9.7h0.0M283.1 11.1h0.0M284.7 9.7h0.6M288.1 16.6h0.6M291.5 15.2h4.0M301.7 13.8h0.6M305.1 12.5h0.6M308.5 12.5h0.0M310.2 13.8h0.0M311.8 12.5h0.6M315.2 19.4h0.6M318.6 16.6h4.0M328.8 16.6h0.6M332.2 15.2h0.6M335.6 15.2h0.0M337.2 16.6h0.0M338.9 15.2h0.6M342.3 22.2h0.6M345.7 19.4h0.6M349.1 15.2h0.0M350.8 16.6h0.0M352.5 15.2h0.6M355.9 12.5h0.6M359.3 22.2h0.6M362.7 15.2h0.0M364.3 16.6h0.0M366.0 15.2h0.6M369.4 12.5h0.6M372.8 24.9h0.0M374.5 22.2h0.0M376.2 19.4h4.0M383.0 22.2h0.0M384.7 24.9h0.0M386.4 26.3h0.0M388.1 31.8h0.0M389.7 29.1h0.0M391.4 26.3h0.0M393.1 24.9h0.0M394.8 22.2h0.0M396.5 19.4h0.0M398.2 16.6h0.0M399.9 15.2h0.0M401.6 16.6h0.0M403.3 19.4h0.0M405.0 16.6h0.0M406.7 15.2h0.0M408.4 12.5h0.0M410.1 9.7h0.0M411.8 6.9h0.0M413.5 5.5h0.0M415.2 29.1h0.0M416.8 26.3h0.0M418.5 24.9h0.0M420.2 22.2h0.0M421.9 19.4h0.0M423.6 16.6h0.0M425.3 13.8h0.0M427.0 12.5h0.0M428.7 15.2h0.0M430.4 16.6h0.0M432.1 15.2h0.0M433.8 12.5h0.0M435.5 9.7h0.0M437.2 6.9h0.0M438.9 4.2h0.0M440.6 2.8h0.6M443.9 4.2h0.0M445.6 6.9h0.0M447.3 9.7h0.0M449.0 12.5h0.0M450.7 15.2h0.0M452.4 16.6h0.0M454.1 19.4h0.6M457.5 15.2h0.6M460.9 16.6h0.6M464.3 19.4h0.6M467.7 22.2h0.6M471.0 23.5h0.6M474.4 22.2h0.6M477.8 19.4h0.6M481.2 27.7h0.6M484.6 26.3h0.6M488.0 23.5h0.6M491.4 27.7h0.6M494.7 26.3h0.6M498.1 16.6h0.0M499.8 19.4h0.0M501.5 16.6h0.6M511.7 13.8h0.0M513.4 16.6h0.0M515.1 13.8h0.6M525.2 11.1h0.0M526.9 13.8h0.0M528.6 11.1h0.6M538.8 26.3h0.0M540.5 29.1h0.0M542.2 26.3h0.6M552.3 23.5h0.0M554.0 26.3h0.0M555.7 23.5h0.6M565.9 20.8h0.0M567.6 23.5h0.0M569.3 20.8h0.6M579.4 19.4h0.0M581.1 20.8h0.0M582.8 19.4h0.6M586.2 26.3h0.6M589.6 24.9h0.6M593.0 19.4h0.0M594.7 20.8h0.0M596.4 19.4h0.6M599.7 16.6h0.6M603.1 26.3h0.6M606.5 19.4h0.0M608.2 20.8h0.0M609.9 19.4h0.6M613.3 16.6h0.6M616.7 29.1h0.0M618.4 26.3h0.0M620.1 24.9h4.0M626.8 26.3h0.0M628.5 29.1h0.0M630.2 31.8h0.6M633.6 19.4h0.0M635.3 20.8h0.0M637.0 19.4h0.6M640.4 26.3h0.6M643.8 24.9h4.0M653.9 23.5h0.6M657.3 22.2h0.6M660.7 22.2h0.0M662.4 23.5h0.0M664.1 22.2h0.6M667.5 29.1h0.6M670.9 26.3h4.0M681.0 26.3h0.6M684.4 26.3h0.6M687.8 24.9h0.0M689.5 22.2h0.0M691.2 19.4h0.0M692.9 20.8h0.0M694.6 19.4h0.0M696.3 24.9h0.0M698.0 29.1h10.7M711.5 29.1h0.6M714.9 16.6h0.0M716.6 19.4h0.0M718.3 16.6h0.6M721.7 29.1h0.6M725.1 31.8h0.6M728.5 15.2h0.0M730.2 16.6h0.0M731.8 15.2h0.6M735.2 26.3h0.6M738.6 29.1h0.6M742.0 12.5h0.0M743.7 15.2h0.0M745.4 12.5h0.6M748.8 24.9h0.6M752.2 26.3h0.0M753.9 12.5h0.0M755.6 15.2h0.0M757.2 16.6h0.0M758.9 19.4h0.0M760.6 20.8h0.0M762.3 23.5h0.0M764.0 26.3h0.0M765.7 19.4h0.6M769.1 12.5h0.6M772.5 15.2h0.6M775.9 16.6h0.6M782.7 24.9h0.6M786.0 26.3h0.6M789.4 29.1h0.6M792.8 26.3h0.6M796.2 29.1h0.0M797.9 31.8h0.0M799.6 29.1h0.6M803.0 33.2h0.6M806.4 24.9h0.6M809.7 26.3h0.6M816.5 23.5h0.6M819.9 20.8h0.6M823.3 19.4h0.6M826.7 29.1h0.0M828.4 31.8h0.0M830.1 33.2h0.0M831.8 36.0h0.0M833.5 36.0h0.6M836.8 19.4h0.0M838.5 20.8h0.0M840.2 19.4h0.6M843.6 26.3h0.6M847.0 24.9h0.6M850.4 19.4h0.0M852.1 20.8h0.0M853.8 19.4h0.6M857.2 16.6h0.6M860.6 26.3h0.6M863.9 19.4h0.0M865.6 20.8h0.0M867.3 19.4h0.6M870.7 16.6h0.6M874.1 29.1h0.0M875.8 26.3h0.0M877.5 24.9h4.0M884.3 26.3h0.0M886.0 29.1h0.0M887.7 30.5h10.7' stroke='%23e2b85a' stroke-width='2.4' stroke-linecap='round' fill='none' stroke-opacity='0.32'/%3E%3C/g%3E%3Cg transform='translate(0 54)'%3E%3Cpath d='M64.6 8.3h0.0M66.3 9.7h0.0M68.0 8.3h0.6M71.4 15.2h0.6M74.7 13.8h0.6M78.1 8.3h0.0M79.8 9.7h0.0M81.5 8.3h0.6M84.9 5.5h0.6M88.3 15.2h0.6M91.7 8.3h0.0M93.4 9.7h0.0M95.1 8.3h0.6M98.5 5.5h0.6M101.8 18.0h0.0M103.5 15.2h0.0M105.2 13.8h4.0M112.0 15.2h0.0M113.7 18.0h0.0M115.4 20.8h0.0M117.1 8.3h0.0M118.8 9.7h0.0M120.5 12.5h0.0M122.2 15.2h0.0M123.9 18.0h0.0M125.6 20.8h0.0M127.2 22.2h0.0M128.9 24.9h0.6M132.3 4.2h0.6M135.7 5.5h0.6M139.1 8.3h0.6M142.5 11.1h0.6M145.9 12.5h0.6M149.3 11.1h0.6M152.7 8.3h0.6M156.0 16.6h0.6M159.4 15.2h0.6M162.8 12.5h0.6M166.2 16.6h0.6M169.6 15.2h4.0M178.1 24.9h0.0M179.7 22.2h0.0M181.4 20.8h0.0M183.1 18.0h0.0M184.8 15.2h0.0M186.5 13.8h0.6M189.9 13.8h0.0M191.6 22.2h0.0M193.3 20.8h0.0M195.0 18.0h0.0M196.7 15.2h0.0M198.4 12.5h0.0M200.1 11.1h0.6M203.5 11.1h0.0M205.2 20.8h0.0M206.8 18.0h0.0M208.5 15.2h0.0M210.2 13.8h0.0M211.9 15.2h0.0M213.6 18.0h0.0M215.3 20.8h0.0M217.0 22.2h0.6M220.4 8.3h0.0M222.1 9.7h0.0M223.8 8.3h4.0M240.7 1.4h0.6M244.1 4.2h0.6M247.5 5.5h0.6M254.3 13.8h0.6M257.7 15.2h0.6M261.0 18.0h0.6M264.4 15.2h0.6M267.8 18.0h0.0M269.5 20.8h0.0M271.2 18.0h0.6M274.6 22.2h0.6M278.0 15.2h4.0M288.1 9.7h0.6M291.5 8.3h0.6M294.9 8.3h0.0M296.6 9.7h0.0M298.3 8.3h0.6M301.7 15.2h0.6M305.1 13.8h4.0M315.2 12.5h0.6M318.6 11.1h0.6M322.0 11.1h0.0M323.7 12.5h0.0M325.4 11.1h0.6M328.8 18.0h0.6M332.2 15.2h4.0M342.3 15.2h0.6M345.7 13.8h0.6M349.1 13.8h0.6M352.5 15.2h0.6M355.9 18.0h0.6M362.7 30.5h0.6M366.0 27.7h0.6M369.4 24.9h0.6M376.2 30.5h0.0M377.9 31.8h0.0M379.6 30.5h0.6M383.0 34.6h0.6M386.4 27.7h0.6M389.7 24.9h0.6M393.1 27.7h0.6M396.5 30.5h0.6M399.9 27.7h0.6M403.3 31.8h0.6M406.7 34.6h0.6M410.1 37.4h0.6M413.5 34.6h0.6M416.8 23.5h0.6M420.2 24.9h0.6M423.6 27.7h0.6M427.0 24.9h0.6M430.4 30.5h0.6M433.8 31.8h0.6M437.2 34.6h0.6M440.6 31.8h0.6M443.9 15.2h0.0M445.6 16.6h0.0M447.3 15.2h0.6M450.7 24.9h0.6M454.1 20.8h0.6M457.5 15.2h0.0M459.2 16.6h0.0M460.9 15.2h0.6M464.3 12.5h0.6M467.7 22.2h0.6M471.0 15.2h0.0M472.7 16.6h0.0M474.4 15.2h0.6M477.8 12.5h0.6M481.2 24.9h0.0M482.9 22.2h0.0M484.6 20.8h4.0M491.4 22.2h0.0M493.1 24.9h0.0M494.7 27.7h0.6M503.2 22.2h0.0M504.9 19.4h0.0M506.6 16.6h0.0M508.3 15.2h0.0M510.0 12.5h0.0M511.7 11.1h0.6M515.1 11.1h0.0M516.8 19.4h0.0M518.5 18.0h0.0M520.2 15.2h0.0M521.8 12.5h0.0M523.5 11.1h0.0M525.2 8.3h0.6M528.6 8.3h0.0M530.3 16.6h0.0M532.0 15.2h0.0M533.7 12.5h0.0M535.4 11.1h0.6M538.8 20.8h0.0M540.5 22.2h0.0M542.2 20.8h0.6M545.6 31.8h0.6M548.9 30.5h0.6M552.3 18.0h0.0M554.0 20.8h0.0M555.7 18.0h0.6M559.1 29.1h0.6M562.5 27.7h0.6M565.9 15.2h0.0M567.6 18.0h0.0M569.3 15.2h0.6M572.7 26.3h0.6M576.0 24.9h0.0M577.7 18.0h0.0M579.4 20.8h0.0M581.1 22.2h0.0M582.8 24.9h0.0M584.5 27.7h0.0M586.2 30.5h0.0M587.9 31.8h0.0M589.6 34.6h0.6M593.0 13.8h0.6M596.4 15.2h0.6M599.7 18.0h0.6M603.1 20.8h0.6M606.5 22.2h0.6M609.9 20.8h0.6M613.3 18.0h0.6M616.7 26.3h0.6M620.1 24.9h0.6M623.5 22.2h0.6M626.8 26.3h0.6M630.2 24.9h4.0M640.4 19.4h0.6M643.8 18.0h0.6M647.2 18.0h0.0M648.9 19.4h0.0M650.6 18.0h0.6M653.9 24.9h0.6M657.3 22.2h4.0M667.5 22.2h0.6M670.9 20.8h0.6M674.3 20.8h0.0M676.0 22.2h0.0M677.7 20.8h0.6M681.0 27.7h0.6M684.4 24.9h10.7M698.0 24.9h0.6M701.4 22.2h0.0M703.1 20.8h0.0M704.7 18.0h0.0M706.4 20.8h0.0M708.1 18.0h0.0M709.8 22.2h0.0M711.5 26.3h0.6M721.7 26.3h0.6M725.1 24.9h0.6M735.2 20.8h0.6M738.6 22.2h0.6M748.8 18.0h0.6M752.2 18.0h0.6M762.3 18.0h0.6M765.7 20.8h0.6M769.1 13.8h0.6M772.5 15.2h0.6M775.9 18.0h0.6M779.3 20.8h0.6M782.7 22.2h0.6M786.0 20.8h0.6M789.4 18.0h0.6M792.8 26.3h0.6M796.2 24.9h0.6M799.6 22.2h0.6M803.0 26.3h0.6M806.4 26.3h0.6M809.7 24.9h0.6M816.5 24.9h0.6M819.9 18.0h0.0M821.6 22.2h0.0M823.3 20.8h0.0M825.0 24.9h0.0M826.7 24.9h0.6M830.1 26.3h0.6M833.5 24.9h4.0M843.6 19.4h0.6M847.0 18.0h4.0M857.2 18.0h0.6M860.6 18.0h0.6M863.9 20.8h0.0M865.6 22.2h0.0M867.3 20.8h0.6M870.7 18.0h0.6M874.1 26.3h0.6M880.9 26.3h0.6M887.7 31.8h10.7' stroke='%23e8846b' stroke-width='2.4' stroke-linecap='round' fill='none' stroke-opacity='0.32'/%3E%3C/g%3E%3Cg transform='translate(0 96)'%3E%3Cpath d='M227.2 4.8h0.0M228.9 6.0h0.0M230.6 4.8h0.6M233.9 10.8h0.6M237.3 9.6h0.6M240.7 4.8h0.0M242.4 6.0h0.0M244.1 4.8h0.6M247.5 2.4h0.6M250.9 10.8h0.6M254.3 4.8h0.0M256.0 6.0h0.0M257.7 4.8h0.6M261.0 2.4h0.6M264.4 13.2h0.0M266.1 10.8h0.0M267.8 9.6h4.0M274.6 10.8h0.0M276.3 13.2h0.0M278.0 15.6h0.0M279.7 4.8h0.0M281.4 6.0h0.0M283.1 8.4h0.0M284.7 10.8h0.0M286.4 13.2h0.0M288.1 15.6h0.0M289.8 16.8h0.0M291.5 19.2h0.0M293.2 16.8h0.0M294.9 15.6h0.0M296.6 16.8h0.0M298.3 19.2h0.0M300.0 21.6h0.0M301.7 24.0h0.0M303.4 25.2h0.0M305.1 27.6h0.0M306.8 7.2h0.0M308.5 9.6h0.0M310.2 10.8h0.0M311.8 13.2h0.0M313.5 15.6h0.0M315.2 16.8h0.0M316.9 19.2h0.0M318.6 21.6h0.0M320.3 19.2h0.0M322.0 16.8h0.0M323.7 19.2h0.0M325.4 21.6h0.0M327.1 24.0h0.0M328.8 25.2h0.0M330.5 27.6h0.0M332.2 30.0h0.0M333.9 9.6h0.0M335.6 10.8h0.0M337.2 13.2h0.0M338.9 15.6h0.0M340.6 18.0h0.0M342.3 19.2h0.0M344.0 21.6h0.0M345.7 24.0h0.6M349.1 4.8h0.6M352.5 7.2h0.6M355.9 9.6h0.6M359.3 10.8h0.6M362.7 13.2h0.6M366.0 10.8h0.6M369.4 9.6h0.6M372.8 16.8h0.6M376.2 15.6h0.6M379.6 13.2h0.6M383.0 16.8h0.6M386.4 15.6h0.6M389.7 9.6h0.6M393.1 10.8h0.6M396.5 13.2h0.6M399.9 10.8h0.6M403.3 15.6h0.6M406.7 16.8h0.6M410.1 19.2h0.6M413.5 16.8h0.6M416.8 7.2h0.6M420.2 9.6h0.6M423.6 10.8h0.6M427.0 9.6h0.6M430.4 13.2h0.6M433.8 15.6h0.6M437.2 16.8h0.6M440.6 15.6h0.6M457.5 19.2h0.6M460.9 21.6h0.6M464.3 22.8h0.6M471.0 15.6h0.6M474.4 16.8h0.6M477.8 19.2h0.6M481.2 16.8h0.6M484.6 19.2h0.0M486.3 21.6h0.0M488.0 19.2h0.6M491.4 16.8h0.6M494.7 25.2h0.6M498.1 7.2h0.0M499.8 8.4h0.0M501.5 7.2h0.6M504.9 16.8h0.6M508.3 15.6h0.6M511.7 4.8h0.0M513.4 7.2h0.0M515.1 4.8h0.6M518.5 14.4h0.6M521.8 13.2h0.6M525.2 2.4h0.0M526.9 4.8h0.0M528.6 2.4h0.6M532.0 12.0h0.6M535.4 10.8h4.0M543.9 25.2h0.0M545.6 22.8h0.0M547.2 20.4h0.0M548.9 19.2h0.0M550.6 16.8h0.0M552.3 15.6h0.6M555.7 15.6h0.0M557.4 22.8h0.0M559.1 21.6h0.0M560.8 19.2h0.0M562.5 16.8h0.0M564.2 15.6h0.0M565.9 13.2h0.6M569.3 13.2h0.0M571.0 20.4h0.0M572.7 19.2h0.0M574.3 16.8h0.0M576.0 15.6h0.6M586.2 14.4h0.6M589.6 13.2h0.6M593.0 27.6h0.6M596.4 30.0h0.6M599.7 31.2h0.6M606.5 24.0h0.6M609.9 25.2h0.6M613.3 27.6h0.6M616.7 25.2h0.6M620.1 27.6h0.0M621.8 30.0h0.0M623.5 27.6h0.6M626.8 25.2h0.6M630.2 19.2h0.0M631.9 16.8h0.0M633.6 15.6h0.0M635.3 16.8h0.0M637.0 19.2h0.0M638.7 21.6h0.0M640.4 24.0h0.0M642.1 25.2h0.0M643.8 27.6h0.0M645.5 7.2h0.0M647.2 9.6h0.0M648.9 10.8h0.0M650.6 13.2h0.0M652.2 15.6h0.0M653.9 16.8h0.0M655.6 19.2h0.0M657.3 21.6h0.0M659.0 19.2h0.0M660.7 16.8h0.0M662.4 19.2h0.0M664.1 21.6h0.0M665.8 24.0h0.0M667.5 25.2h0.0M669.2 27.6h0.0M670.9 30.0h0.0M672.6 9.6h0.0M674.3 10.8h0.0M676.0 13.2h0.0M677.7 15.6h0.0M679.3 16.8h0.0M681.0 19.2h0.0M682.7 21.6h0.0M684.4 24.0h0.0M686.1 21.6h0.0M687.8 19.2h0.0M689.5 21.6h0.0M691.2 24.0h0.0M692.9 25.2h0.0M694.6 27.6h0.0M696.3 30.0h0.0M698.0 31.2h0.0M699.7 10.8h0.0M701.4 13.2h0.0M703.1 15.6h0.0M704.7 16.8h0.0M706.4 19.2h0.0M708.1 20.4h0.0M709.8 22.8h0.0M711.5 25.2h4.0M726.8 25.2h0.0M728.5 22.8h0.0M730.2 20.4h0.0M731.8 19.2h0.0M733.5 16.8h0.0M735.2 15.6h0.0M736.9 13.2h0.0M738.6 10.8h0.0M740.3 13.2h0.0M742.0 9.6h0.0M743.7 10.8h0.0M745.4 13.2h0.0M747.1 15.6h0.0M748.8 16.8h0.0M750.5 19.2h0.0M752.2 20.4h0.6M755.6 19.2h0.0M757.2 20.4h0.0M758.9 19.2h0.6M762.3 25.2h0.6M765.7 24.0h0.6M769.1 19.2h0.0M770.8 20.4h0.0M772.5 19.2h0.6M775.9 16.8h0.6M779.3 25.2h0.6M782.7 19.2h0.0M784.3 20.4h0.0M786.0 19.2h0.6M789.4 16.8h0.6M792.8 27.6h0.0M794.5 25.2h0.0M796.2 24.0h4.0M803.0 25.2h0.0M804.7 27.6h0.0M806.4 30.0h4.0M816.5 15.6h0.6M819.9 16.8h0.6M823.3 19.2h0.6M826.7 10.8h0.6M830.1 25.2h0.6M833.5 19.2h10.7M847.0 19.2h24.3M874.1 19.2h24.3' stroke='%238cbcd9' stroke-width='2.4' stroke-linecap='round' fill='none' stroke-opacity='0.32'/%3E%3C/g%3E%3Crect x='63.4' y='65' width='52.2' height='14' rx='7' fill='%23e8846b'/%3E%3Crect x='117.6' y='23' width='52.2' height='14' rx='7' fill='%23e2b85a'/%3E%3Crect x='226.0' y='107' width='52.2' height='14' rx='7' fill='%238cbcd9'/%3E%3Crect x='334.4' y='23' width='52.2' height='14' rx='7' fill='%23e2b85a'/%3E%3Crect x='442.7' y='65' width='52.2' height='14' rx='7' fill='%23e8846b'/%3E%3Crect x='578.2' y='23' width='52.2' height='14' rx='7' fill='%23e2b85a'/%3E%3Crect x='754.4' y='107' width='52.2' height='14' rx='7' fill='%238cbcd9'/%3E%3Crect x='835.6' y='23' width='52.2' height='14' rx='7' fill='%23e2b85a'/%3E%3C/svg%3E");
+  --sr-subject: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='26' viewBox='0 0 150 26'%3E%3Cpath d='M10.5 6.2h0.7M15.0 7.2h0.7M19.5 6.2h5.1M28.4 11.4h5.1M37.3 10.4h5.1M46.2 6.2h0.7M50.7 7.2h0.7M55.2 6.2h5.1M64.1 4.1h5.1M73.0 11.4h5.1M82.0 6.2h0.7M86.4 7.2h0.7M90.9 6.2h5.1M99.8 4.1h5.1M108.7 13.5h0.7M113.2 11.4h0.7M117.7 10.4h14.1M135.5 11.4h0.7M140.0 13.5h0.7M144.5 15.6h0.7M148.9 6.2h0.7M153.4 7.2h0.7M157.8 9.3h0.7M162.3 11.4h0.7M166.8 13.5h0.7M171.2 15.6h0.7M175.7 16.7h0.7M180.2 18.8h5.1M189.1 3.0h5.1M198.0 4.1h5.1M207.0 6.2h5.1' stroke='%23e2b85a' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  --sr-subject-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='26' viewBox='0 0 150 26'%3E%3Cpath d='M10.5 6.2h0.7M15.0 7.2h0.7M19.5 6.2h5.1M28.4 11.4h5.1M37.3 10.4h5.1M46.2 6.2h0.7M50.7 7.2h0.7M55.2 6.2h5.1M64.1 4.1h5.1M73.0 11.4h5.1M82.0 6.2h0.7M86.4 7.2h0.7M90.9 6.2h5.1M99.8 4.1h5.1M108.7 13.5h0.7M113.2 11.4h0.7M117.7 10.4h14.1M135.5 11.4h0.7M140.0 13.5h0.7M144.5 15.6h0.7M148.9 6.2h0.7M153.4 7.2h0.7M157.8 9.3h0.7M162.3 11.4h0.7M166.8 13.5h0.7M171.2 15.6h0.7M175.7 16.7h0.7M180.2 18.8h5.1M189.1 3.0h5.1M198.0 4.1h5.1M207.0 6.2h5.1' stroke='%23000' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+}
+
+/* The inks; on a slide with a background of its own, its text color */
+.deck-theme-stretto.px-slide,
+.deck-theme-stretto .px-slide { --sr-ink: #f7f0dd; --sr-text: #ece4d0; --sr-muted: #b9b29c; --sr-rule: #3a5546; --sr-panel: #22382d; --sr-gold: #e2b85a; --sr-rose: #e8846b; --sr-blue: #8cbcd9; --sr-link: #9fcbe6; --sr-label: #e2b85a; --sr-bg: #1b2e25; }
+.deck-theme-stretto.px-slide[data-own-background],
+.deck-theme-stretto .px-slide[data-own-background] { --sr-ink: var(--px-text); --sr-text: var(--px-text); --sr-muted: var(--px-text); --sr-rule: var(--px-text); --sr-panel: transparent; --sr-link: var(--px-link, var(--px-text)); --sr-label: var(--px-text); --sr-bg: var(--px-bg, transparent); }
+/* Section slides are a deeper green */
+.deck-theme-stretto.px-slide[data-layout=section-header]:not([data-own-background]),
+.deck-theme-stretto .px-slide[data-layout=section-header]:not([data-own-background]) { --sr-bg: #13221b; }
+
+/* Content slides: a gold hairline down the left margin, as a score's
+   brace */
+.deck-theme-stretto.px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background])::before,
+.deck-theme-stretto .px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background])::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  bottom: 26px;
+  left: 18px;
+  width: 6px;
+  pointer-events: none;
+  border-left: 1px solid rgba(226, 184, 90, 0.4);
+  border-right: 3px solid rgba(226, 184, 90, 0.16);
+}
+.deck-theme-stretto.px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background]):has(.px-footer)::before,
+.deck-theme-stretto .px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background]):has(.px-footer)::before { bottom: 38px; }
+
+/* Headings: EB Garamond; italic words in gold */
+.deck-theme-stretto .px-text :is(h1, h2, h3) { letter-spacing: -0.005em !important; line-height: 1.08; }
+.deck-theme-stretto .px-text :is(h1, h2, h3) em { color: var(--sr-gold); }
+
+/* Under content titles, the subject's outline */
+.deck-theme-stretto.px-slide:not([data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after,
+.deck-theme-stretto .px-slide:not([data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  content: "";
+  display: block;
+  width: 150px;
+  height: 26px;
+  margin-top: 0.1em;
+  background: var(--sr-subject) 0 0 / 150px 26px no-repeat;
+}
+.deck-theme-stretto .px-text :is(h1, h2)[style*=center]:last-child::after { margin-inline: auto; }
+.deck-theme-stretto .px-text :is(h1, h2)[style*=right]:last-child::after { margin-left: auto; }
+.deck-theme-stretto.px-slide[data-own-background]:not([data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after,
+.deck-theme-stretto .px-slide[data-own-background]:not([data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  background: currentColor;
+  -webkit-mask: var(--sr-subject-mask) 0 0 / 150px 26px no-repeat;
+  mask: var(--sr-subject-mask) 0 0 / 150px 26px no-repeat;
+}
+/* Presented, the subject is drawn in as the slide opens */
+.deck-theme-stretto.reveal:not(.overview) .slides section.px-slide.present:not([data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  animation: stretto-enter 0.7s cubic-bezier(0.3, 0.6, 0.3, 1) 0.1s both;
+}
+@keyframes stretto-enter {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* The title slide: the exposition along its foot, the words above it at
+   the left, sized to fit their boxes unshrunk (shrinking would move them
+   off their line) */
+.deck-theme-stretto.px-slide[data-layout=title]:not([data-own-background])::before,
+.deck-theme-stretto .px-slide[data-layout=title]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--sr-roll) 0 350px / 960px 170px no-repeat, radial-gradient(70% 55% at 50% 100%, rgba(226, 184, 90, 0.07), transparent);
+}
+/* Presented, the ruling is the ::before and the voices the ::after, which
+   come in left to right, in the order they enter */
+.deck-theme-stretto.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: radial-gradient(70% 55% at 50% 100%, rgba(226, 184, 90, 0.07), transparent); }
+.deck-theme-stretto.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 350px;
+  width: 960px;
+  height: 170px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--sr-roll) 0 0 / 960px 170px no-repeat;
+}
+.deck-theme-stretto.reveal:not(.overview) .slides section.px-slide.present[data-layout=title]:not([data-own-background])::after { animation: stretto-enter 0.9s linear 0.05s both; }
+.deck-theme-stretto.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2),
+.deck-theme-stretto .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2) {
+  box-sizing: border-box;
+  max-width: 780px;
+  margin: 0 !important;
+  text-align: left !important;
+  font-size: 64px !important;
+  line-height: 1.02;
+}
+.deck-theme-stretto.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2)::after,
+.deck-theme-stretto .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2)::after { margin-inline: 0 !important; }
+.deck-theme-stretto.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] h4,
+.deck-theme-stretto .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] h4 { text-align: left !important; }
+/* The subtitle, level with it: the layout's subtitle box starts 60px in
+   from the title's */
+.deck-theme-stretto.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle],
+.deck-theme-stretto .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] { margin-left: -60px; }
+.deck-theme-stretto.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li, h1, h2, h3, h4, h5, h6),
+.deck-theme-stretto .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li, h1, h2, h3, h4, h5, h6) { max-width: 680px; margin-block: 0 !important; text-align: left !important; }
+.deck-theme-stretto.px-slide[data-layout=title] [data-placeholder=subtitle] p:first-child,
+.deck-theme-stretto .px-slide[data-layout=title] [data-placeholder=subtitle] p:first-child { line-height: 1.3; }
+/* The lines after the subtitle's first: who and when, in gold small
+   capitals */
+.deck-theme-stretto.px-slide[data-layout=title] [data-placeholder=subtitle] p + p,
+.deck-theme-stretto .px-slide[data-layout=title] [data-placeholder=subtitle] p + p {
+  margin-top: 0.7em !important;
+  color: var(--sr-label) !important;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 0.72em;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+}
+
+/* Section slides: the whole fugue's map of entries */
+.deck-theme-stretto.px-slide[data-layout=section-header]:not([data-own-background])::before,
+.deck-theme-stretto .px-slide[data-layout=section-header]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--sr-map) 0 384px / 960px 130px no-repeat, radial-gradient(70% 60% at 50% 30%, #1c3127, #13221b 70%);
+}
+.deck-theme-stretto.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: radial-gradient(70% 60% at 50% 30%, #1c3127, #13221b 70%); }
+.deck-theme-stretto.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 384px;
+  width: 960px;
+  height: 130px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--sr-map) 0 0 / 960px 130px no-repeat;
+}
+.deck-theme-stretto.reveal:not(.overview) .slides section.px-slide.present[data-layout=section-header]:not([data-own-background])::after { animation: stretto-enter 0.9s cubic-bezier(0.3, 0.5, 0.4, 1) 0.05s both; }
+/* The layout's rule, in gold */
+.deck-theme-stretto.px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"],
+.deck-theme-stretto .px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"] { fill: #e2b85a; fill-opacity: 0.8; }
+.deck-theme-stretto.px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li),
+.deck-theme-stretto .px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li) { color: #c9c1a9 !important; }
+
+/* Still for those who'd rather, on paper, and in reveal's overview: the
+   whole picture, in the ::before */
+.deck-theme-stretto.reveal.overview .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--sr-roll) 0 350px / 960px 170px no-repeat, radial-gradient(70% 55% at 50% 100%, rgba(226, 184, 90, 0.07), transparent); }
+.deck-theme-stretto.reveal.overview .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--sr-map) 0 384px / 960px 130px no-repeat, radial-gradient(70% 60% at 50% 30%, #1c3127, #13221b 70%); }
+.deck-theme-stretto.reveal.overview .slides section.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background])::after { content: none; }
+/* (reveal.js hides slides' ::before in its overview, with !important) */
+.deck-theme-stretto.reveal.overview .slides section.px-slide:not([data-own-background])::before { display: block !important; }
+@media print, (prefers-reduced-motion: reduce) {
+  .deck-theme-stretto.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--sr-roll) 0 350px / 960px 170px no-repeat, radial-gradient(70% 55% at 50% 100%, rgba(226, 184, 90, 0.07), transparent); }
+  .deck-theme-stretto.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--sr-map) 0 384px / 960px 130px no-repeat, radial-gradient(70% 60% at 50% 30%, #1c3127, #13221b 70%); }
+  .deck-theme-stretto.reveal .slides section.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background])::after { content: none; }
+  .deck-theme-stretto.reveal .slides section.px-slide [data-placeholder=title] :is(h1, h2)::after { animation: none !important; }
+}
+
+/* Subtitles: muted */
+.deck-theme-stretto [data-placeholder=subtitle] :is(p, li) { color: var(--sr-muted) !important; }
+
+/* Body text: room between lines, bold words in ivory */
+.deck-theme-stretto .px-text :is(p, li) { line-height: 1.42; }
+.deck-theme-stretto .px-text strong { color: var(--sr-ink); font-weight: 600; }
+
+/* A Heading 4: a label in gold small capitals, after three bars that
+   enter one after another */
+.deck-theme-stretto .px-text h4 {
+  margin: 0 0 0.35em !important;
+  color: var(--sr-label) !important;
+  font-family: 'EB Garamond', Georgia, serif !important;
+  font-size: 0.7em;
+  font-weight: 600 !important;
+  font-variant: small-caps;
+  letter-spacing: 0.12em !important;
+  line-height: 1.35;
+  text-transform: lowercase !important;
+}
+.deck-theme-stretto .px-text h4::before {
+  content: "";
+  display: inline-block;
+  width: 1.9em;
+  height: 0.62em;
+  margin-right: 0.6em;
+  vertical-align: 0.02em;
+  background: linear-gradient(#e8846b, #e8846b) 0 0 / 0.9em 0.14em no-repeat, linear-gradient(#e2b85a, #e2b85a) 0.45em 50% / 0.9em 0.14em no-repeat, linear-gradient(#8cbcd9, #8cbcd9) 0.9em 100% / 0.9em 0.14em no-repeat;
+  border-radius: 0.07em;
+}
+
+/* A Heading 6: a rose label */
+.deck-theme-stretto .px-text h6 {
+  margin: 0.1em 0 0.35em !important;
+  color: var(--sr-rose) !important;
+  font-family: 'EB Garamond', Georgia, serif !important;
+  font-size: 0.68em;
+  font-weight: 600 !important;
+  font-variant: small-caps;
+  letter-spacing: 0.1em !important;
+  line-height: 1.35;
+  text-transform: lowercase !important;
+}
+.deck-theme-stretto.px-slide[data-own-background] .px-text h6,
+.deck-theme-stretto .px-slide[data-own-background] .px-text h6 { color: var(--px-text) !important; }
+
+/* Bullets: short bars in the voices' inks, gold, rose, blue in turn */
+.deck-theme-stretto .px-text :is(ul, ol) { display: block; }
+.deck-theme-stretto .px-text ul { list-style: none; padding-left: 1.2em; }
+.deck-theme-stretto .px-text :is(ul, ol) > li { position: relative; --sr-v: var(--sr-gold); }
+.deck-theme-stretto .px-text :is(ul, ol) > li + li { margin-top: 0.4em; }
+.deck-theme-stretto .px-text :is(ul, ol) > li:nth-child(3n+2) { --sr-v: var(--sr-rose); }
+.deck-theme-stretto .px-text :is(ul, ol) > li:nth-child(3n+3) { --sr-v: var(--sr-blue); }
+.deck-theme-stretto .px-text ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.15em;
+  top: 0.6em;
+  width: 0.62em;
+  height: 0.17em;
+  border-radius: 0.09em;
+  background: var(--sr-v);
+}
+.deck-theme-stretto .px-text ul ul > li::before { width: 0.4em; opacity: 0.75; }
+.deck-theme-stretto .px-text ul ul ul > li::before { width: 0.17em; }
+.deck-theme-stretto.px-slide[data-own-background] .px-text ul > li::before,
+.deck-theme-stretto .px-slide[data-own-background] .px-text ul > li::before { background: currentColor; }
+
+/* Numbered lists: Roman numerals in gold small capitals */
+.deck-theme-stretto .px-text ol { list-style: none; padding-left: 1.9em; }
+.deck-theme-stretto .px-text ol > li { list-style: none; }
+.deck-theme-stretto .px-text ol > li::before {
+  content: counter(list-item, upper-roman) ".";
+  position: absolute;
+  left: -1.95em;
+  top: 0;
+  width: 1.6em;
+  color: var(--sr-label);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 1em;
+  font-weight: 600;
+  font-variant: small-caps;
+  text-align: right;
+  text-transform: lowercase;
+}
+
+/* Links and citation numbers: blue */
+.deck-theme-stretto .px-text a { color: var(--sr-link) !important; text-decoration-thickness: 0.05em; text-underline-offset: 0.16em; }
+.deck-theme-stretto .px-text sup[data-cite] { color: var(--sr-link) !important; }
+
+/* The Comparison layout: the left side gold, the right blue (its boxes and
+   headings come in the app's own indigo and pink) */
+.deck-theme-stretto.px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(99,102,241,0.1)"],
+.deck-theme-stretto .px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(99,102,241,0.1)"] { fill: rgba(226, 184, 90, 0.07); }
+.deck-theme-stretto.px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#6366f1"],
+.deck-theme-stretto .px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#6366f1"] { stroke: #e2b85a; }
+.deck-theme-stretto.px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(236,72,153,0.1)"],
+.deck-theme-stretto .px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(236,72,153,0.1)"] { fill: rgba(140, 188, 217, 0.07); }
+.deck-theme-stretto.px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#ec4899"],
+.deck-theme-stretto .px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#ec4899"] { stroke: #8cbcd9; }
+.deck-theme-stretto.px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#6366f1"], [style*="99, 102, 241"]),
+.deck-theme-stretto .px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#6366f1"], [style*="99, 102, 241"]) { color: #e2b85a !important; }
+.deck-theme-stretto.px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]),
+.deck-theme-stretto .px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]) { color: #9fcbe6 !important; }
+
+/* Gantt charts: their first three sections take the voices' inks,
+   soprano gold, alto rose and bass blue (the chart's own dark palette
+   begins blue, orange, green) */
+.deck-theme-stretto.px-slide:not([data-own-background]) svg [fill="#6ea8fe"],
+.deck-theme-stretto .px-slide:not([data-own-background]) svg [fill="#6ea8fe"] { fill: #e2b85a; }
+.deck-theme-stretto.px-slide:not([data-own-background]) svg [fill="#f59f62"],
+.deck-theme-stretto .px-slide:not([data-own-background]) svg [fill="#f59f62"] { fill: #e8846b; }
+.deck-theme-stretto.px-slide:not([data-own-background]) svg [fill="#63d1a4"],
+.deck-theme-stretto .px-slide:not([data-own-background]) svg [fill="#63d1a4"] { fill: #8cbcd9; }
+
+/* Shapes' labels, and an equation's, in the text face */
+.deck-theme-stretto.px-slide text:is([style*="font-family:inherit"], [style*="font-family: inherit"]),
+.deck-theme-stretto .px-slide text:is([style*="font-family:inherit"], [style*="font-family: inherit"]) { font-family: 'Jost', sans-serif !important; }
+.deck-theme-stretto.px-slide .pxeq,
+.deck-theme-stretto .px-slide .pxeq { font-family: 'Jost', sans-serif !important; }
+
+/* Inline code: a value on a gold-edged slip */
+.deck-theme-stretto .px-text :not(pre) > code {
+  padding: 0.04em 0.32em 0.08em;
+  border-radius: 3px;
+  background: #22382d !important;
+  color: var(--sr-gold);
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.8em;
+}
+.deck-theme-stretto.px-slide[data-own-background] .px-text :not(pre) > code,
+.deck-theme-stretto .px-slide[data-own-background] .px-text :not(pre) > code { background: transparent !important; color: var(--px-text); outline: 0.06em solid var(--px-text); }
+
+/* Quotes: in a cartouche of double gold rules; bold first words are its
+   label */
+.deck-theme-stretto .px-text blockquote {
+  margin: 0.5em 0 0.6em !important;
+  padding: 0.7em 1em !important;
+  border: 3px double rgba(226, 184, 90, 0.75) !important;
+  border-radius: 4px !important;
+  background: var(--sr-panel) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  color: var(--sr-ink);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-style: italic;
+}
+.deck-theme-stretto .px-text blockquote :is(p, li) { color: var(--sr-ink) !important; font-size: 1.08em; line-height: 1.35; }
+.deck-theme-stretto .px-text blockquote > p:first-child > strong:first-child {
+  display: block;
+  margin-bottom: 0.25em;
+  color: var(--sr-label);
+  font-size: 0.78em;
+  font-style: normal;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+}
+.deck-theme-stretto .px-text blockquote > :last-child { margin-bottom: 0 !important; }
+.deck-theme-stretto.px-slide[data-own-background] .px-text blockquote,
+.deck-theme-stretto .px-slide[data-own-background] .px-text blockquote { background: transparent !important; border-color: var(--px-text) !important; }
+
+/* Code: a darker slab under a gold rule, in the theme's inks whichever
+   code theme the deck uses */
+.deck-theme-stretto :is(pre, pre.hljs) {
+  background: #13221b !important;
+  color: #ece4d0;
+  border: 0;
+  border-top: 2px solid #e2b85a;
+  border-radius: 0 0 4px 4px !important;
+  box-shadow: none !important;
+}
+.deck-theme-stretto :is(pre.hljs, pre code, pre) { font-family: 'DM Mono', monospace !important; font-variant-ligatures: none; }
+.deck-theme-stretto pre > code.hljs { background: transparent !important; padding: 0 !important; color: inherit; }
+.deck-theme-stretto .px-text pre { padding: 0.6em 0.8em !important; font-size: 0.58em; line-height: 1.55; }
+.deck-theme-stretto pre [class*=hljs-] { color: #ece4d0; font-style: normal; font-weight: 400; }
+.deck-theme-stretto pre :is(.hljs-comment, .hljs-quote) { color: #8f9a88; font-style: italic; }
+.deck-theme-stretto pre :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-built_in, .hljs-type) { color: #e8846b; }
+.deck-theme-stretto pre :is(.hljs-string, .hljs-regexp, .hljs-addition) { color: #8cbcd9; }
+.deck-theme-stretto pre :is(.hljs-number, .hljs-symbol, .hljs-bullet) { color: #e2b85a; }
+.deck-theme-stretto pre :is(.hljs-title, .hljs-section, .hljs-title.class_, .hljs-title.function_) { color: #f7f0dd; font-weight: 500; }
+.deck-theme-stretto pre :is(.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-property) { color: #d7c9a6; }
+.deck-theme-stretto pre :is(.hljs-meta, .hljs-deletion) { color: #8f9a88; }
+
+/* Tables: a score's table of contents. The header in gold small capitals
+   over a gold rule, rows ruled faintly, the first column in EB Garamond */
+.deck-theme-stretto table { border: 0 !important; border-collapse: collapse; background: transparent; }
+.deck-theme-stretto table :is(td, th) {
+  border: 0 !important;
+  border-bottom: 1px solid var(--sr-rule) !important;
+  background: transparent !important;
+  color: var(--sr-text) !important;
+  font-family: 'Jost', sans-serif;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.deck-theme-stretto table tr:first-child :is(td, th) {
+  border-bottom: 1.5px solid #e2b85a !important;
+  color: var(--sr-label) !important;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 0.86em;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+}
+.deck-theme-stretto table tr:not(:first-child) :is(td, th):first-child { color: var(--sr-ink) !important; font-family: 'EB Garamond', Georgia, serif; font-size: 1.08em; font-weight: 600; }
+.deck-theme-stretto.px-slide[data-own-background] table :is(td, th),
+.deck-theme-stretto .px-slide[data-own-background] table :is(td, th) { background: transparent !important; color: var(--px-text) !important; border-color: var(--px-text) !important; }
+
+/* The Big Number: in a cartouche of double gold rules, a lozenge on its
+   top; its unit (inline code or italic words in it) in small capitals */
+.deck-theme-stretto.px-slide[data-layout=big-number]:not([data-own-background])::before,
+.deck-theme-stretto .px-slide[data-layout=big-number]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  left: 150px;
+  top: 66px;
+  width: 660px;
+  height: 226px;
+  box-sizing: border-box;
+  border: 4px double rgba(226, 184, 90, 0.7);
+  border-radius: 6px;
+  pointer-events: none;
+  background: radial-gradient(60% 70% at 50% 50%, rgba(226, 184, 90, 0.06), transparent);
+}
+.deck-theme-stretto.px-slide[data-layout=big-number]:not([data-own-background])::after,
+.deck-theme-stretto .px-slide[data-layout=big-number]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 470px;
+  top: 58px;
+  width: 20px;
+  height: 20px;
+  z-index: 0;
+  pointer-events: none;
+  background: #e2b85a;
+  box-shadow: 0 0 0 4px #1b2e25;
+  transform: rotate(45deg) scale(0.75);
+}
+.deck-theme-stretto.reveal.overview .slides section.px-slide[data-layout=big-number]:not([data-own-background])::after { display: block !important; }
+.deck-theme-stretto.px-slide[data-layout=big-number] [data-placeholder=title] h1,
+.deck-theme-stretto .px-slide[data-layout=big-number] [data-placeholder=title] h1 {
+  color: var(--sr-gold) !important;
+  font-weight: 600;
+  letter-spacing: -0.01em !important;
+  line-height: 1.02;
+  font-variant-numeric: oldstyle-nums;
+}
+.deck-theme-stretto.px-slide[data-layout=big-number] [data-placeholder=title] h1 :is(code, em),
+.deck-theme-stretto .px-slide[data-layout=big-number] [data-placeholder=title] h1 :is(code, em) {
+  margin-left: 0.1em;
+  padding: 0 !important;
+  background: none !important;
+  color: var(--sr-ink);
+  font-family: 'EB Garamond', Georgia, serif !important;
+  font-size: 0.32em;
+  font-style: normal;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+}
+
+/* The footer counts folios (fol. 3); with its sections in sequence, each
+   is a bar: those played gold, the current one rose, those to come open.
+   (The class and the slide both named, to outweigh the presented deck's
+   footer rules.) */
+.deck-theme-stretto.px-slide .px-footer,
+.deck-theme-stretto .px-slide .px-footer { padding-inline: 36px 22px !important; color: var(--sr-muted) !important; }
+.deck-theme-stretto.px-slide .px-footer :is(.px-footer-label, .px-footer-page, .px-footer-section, .px-footer-time),
+.deck-theme-stretto .px-slide .px-footer :is(.px-footer-label, .px-footer-page, .px-footer-section, .px-footer-time) {
+  color: var(--sr-muted) !important;
+  font-family: 'EB Garamond', Georgia, serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+.deck-theme-stretto.px-slide .px-footer .px-footer-page,
+.deck-theme-stretto .px-slide .px-footer .px-footer-page { color: var(--sr-ink) !important; font-variant-numeric: oldstyle-nums; }
+.deck-theme-stretto.px-slide .px-footer .px-footer-page:not(:empty)::before,
+.deck-theme-stretto .px-slide .px-footer .px-footer-page:not(:empty)::before { content: "fol. "; color: var(--sr-gold); font-style: italic; }
+.deck-theme-stretto.px-slide .px-footer .px-footer-sections,
+.deck-theme-stretto .px-slide .px-footer .px-footer-sections { justify-content: flex-start !important; gap: 18px !important; }
+.deck-theme-stretto.px-slide .px-footer .px-footer-section,
+.deck-theme-stretto .px-slide .px-footer .px-footer-section { display: inline-flex; align-items: center; gap: 7px; opacity: 1; }
+.deck-theme-stretto.px-slide .px-footer .px-footer-section::before,
+.deck-theme-stretto .px-slide .px-footer .px-footer-section::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 6px;
+  border: 1.3px solid currentColor;
+  border-radius: 3px;
+}
+.deck-theme-stretto.px-slide .px-footer .px-footer-section[data-state=past],
+.deck-theme-stretto .px-slide .px-footer .px-footer-section[data-state=past] { color: var(--sr-text) !important; }
+.deck-theme-stretto.px-slide .px-footer .px-footer-section[data-state=past]::before,
+.deck-theme-stretto .px-slide .px-footer .px-footer-section[data-state=past]::before { border-color: var(--sr-gold); background: var(--sr-gold); }
+.deck-theme-stretto.px-slide .px-footer .px-footer-section[data-state=current],
+.deck-theme-stretto .px-slide .px-footer .px-footer-section[data-state=current] { color: var(--sr-rose) !important; font-weight: 600 !important; }
+.deck-theme-stretto.px-slide .px-footer .px-footer-section[data-state=current]::before,
+.deck-theme-stretto .px-slide .px-footer .px-footer-section[data-state=current]::before { width: 22px; border-color: var(--sr-rose); background: var(--sr-rose); }
+
+/* The theme's picture in the Themes panel (components/ThemeGallery.jsx):
+   the subject under the title */
+.deck-theme-stretto .theme-swatch-title::after {
+  content: "";
+  display: block;
+  width: 75px;
+  height: 13px;
+  margin: 4px auto 0;
+  background: var(--sr-subject) 0 0 / 75px 13px no-repeat;
+}
+`;
+
 // client/src/utils/themeCss.js
-var SHEETS = { bauhaus: bauhaus_default, pixel: pixel_default, mission: mission_default, turin: turin_default, gutter: gutter_default, lemma: lemma_default, beamline: beamline_default, kourou: kourou_default, ledger: ledger_default, preprint: preprint_default, transit: transit_default, trace: trace_default, prompt: prompt_default, zenith: zenith_default, quincunx: quincunx_default, partition: partition_default, holdout: holdout_default, separatrix: separatrix_default, runlevel: runlevel_default, fanout: fanout_default, cell: cell_default, graticule: graticule_default, eigenstate: eigenstate_default, mise: mise_default, valence: valence_default, quadrille: quadrille_default, inspiral: inspiral_default, parti: parti_default, downforce: downforce_default, parallax: parallax_default, fabrica: fabrica_default, manifest: manifest_default, regolith: regolith_default, equilibrium: equilibrium_default, overtone: overtone_default, sheaf: sheaf_default, cycloid: cycloid_default, blockfall: blockfall_default, veduta: veduta_default, aporia: aporia_default };
+var SHEETS = { bauhaus: bauhaus_default, pixel: pixel_default, mission: mission_default, turin: turin_default, gutter: gutter_default, lemma: lemma_default, beamline: beamline_default, kourou: kourou_default, ledger: ledger_default, preprint: preprint_default, transit: transit_default, trace: trace_default, prompt: prompt_default, zenith: zenith_default, quincunx: quincunx_default, partition: partition_default, holdout: holdout_default, separatrix: separatrix_default, runlevel: runlevel_default, fanout: fanout_default, cell: cell_default, graticule: graticule_default, eigenstate: eigenstate_default, mise: mise_default, valence: valence_default, quadrille: quadrille_default, inspiral: inspiral_default, parti: parti_default, downforce: downforce_default, parallax: parallax_default, fabrica: fabrica_default, manifest: manifest_default, regolith: regolith_default, equilibrium: equilibrium_default, overtone: overtone_default, sheaf: sheaf_default, cycloid: cycloid_default, blockfall: blockfall_default, veduta: veduta_default, aporia: aporia_default, stretto: stretto_default };
 function deckThemeClass(themeId) {
   return /^[\w-]+$/.test(themeId || "") ? `deck-theme-${themeId}` : "";
 }
