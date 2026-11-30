@@ -28,6 +28,11 @@ function joinClient(win) {
   }
   const show = (...nodes) => { main.textContent = ''; nodes.forEach(n => n && main.appendChild(n)) }
   const say = (text, kind) => { note.textContent = text || ''; note.className = kind || '' }
+  // "Voting is closed", with "closed" in red, and what follows
+  const sayClosed = rest => {
+    say('')
+    note.append('Voting is ', el('span', 'closed', 'closed'), '.' + rest)
+  }
   const store = {
     get(key) { try { return win.localStorage.getItem(key) } catch (e) { return null } },
     set(key, value) { try { win.localStorage.setItem(key, value) } catch (e) { /* private browsing */ } },
@@ -117,7 +122,7 @@ function joinClient(win) {
       const right = sent.length === poll.correct.length && sent.every(i => poll.correct.indexOf(i) >= 0)
       return say(right ? 'You got it right.' : 'Not this time.', right ? 'good' : 'bad')
     }
-    say('Voting is closed.' + (poll.counts ? ' ' + poll.voters + (poll.voters === 1 ? ' answer.' : ' answers.') : ''))
+    sayClosed(poll.counts ? ' ' + poll.voters + (poll.voters === 1 ? ' answer.' : ' answers.') : '')
   }
 
   function renderNumber() {
@@ -154,7 +159,7 @@ function joinClient(win) {
       return say('The answer is ' + amount(poll.answer) + '.' + how, off === 0 ? 'good' : '')
     }
     const count = poll.voters === undefined ? '' : ' ' + poll.voters + (poll.voters === 1 ? ' answer' : ' answers') + (poll.median === null || poll.median === undefined ? '.' : ', median ' + amount(poll.median) + '.')
-    say('Voting is closed.' + count + mine)
+    sayClosed(count + mine)
   }
 
   // Sends this phone's answer: { value } for a number, else the options picked
@@ -254,6 +259,7 @@ const STYLES = `
   #note { min-height: 1.5em; margin: 0; font-weight: 600; color: var(--muted); }
   #note.good { color: var(--good); }
   #note.bad { color: var(--bad); }
+  #note .closed { color: var(--bad); }
   footer { margin-top: auto; font-size: 13px; color: var(--muted); }
 `
 

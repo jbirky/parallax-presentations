@@ -26160,15 +26160,21 @@ function pollMarkup(poll, view) {
   };
   const answers = v.voters == null ? "" : v.voters + (v.voters === 1 ? " answer" : " answers");
   const median = numeric && v.stats && v.stats.median !== null && shown ? "median " + amount(v.stats.median) : "";
-  let status = "";
-  if (state === "open") status = ["Voting is open", poll.multiple ? "pick all that apply" : "", answers, median];
-  else if (state === "closed") status = ["Voting closed", answers, median];
-  else if (state === "revealed") status = [numeric && v.join && marked ? "Answer: " + amount(poll.answer) : "", answers, median];
-  else if (state === "editor") status = ["Votes show here in Live Present", poll.multiple ? "several answers allowed" : "", numeric ? "from " + amount(poll.min) + " to " + amount(poll.max) : ""];
-  status = status ? status.filter(Boolean).join(" · ") : "";
+  const word = (name50, color2) => '<span class="pp-poll-' + name50 + '" style="color:' + color2 + '">' + name50 + "</span>";
+  let lead = "";
+  let parts = [];
+  if (state === "open") {
+    lead = "Voting is " + word("open", good);
+    parts = [poll.multiple ? "pick all that apply" : "", answers, median];
+  } else if (state === "closed") {
+    lead = "Voting " + word("closed", "#e5484d");
+    parts = [answers, median];
+  } else if (state === "revealed") parts = [numeric && v.join && marked ? "Answer: " + amount(poll.answer) : "", answers, median];
+  else if (state === "editor") parts = ["Votes show here in Live Present", poll.multiple ? "several answers allowed" : "", numeric ? "from " + amount(poll.min) + " to " + amount(poll.max) : ""];
+  const status = [lead].concat(parts.map(esc12)).filter(Boolean).join(" · ");
   const link = v.viewerUrl ? 'Answer on your phone: <a href="' + esc12(v.viewerUrl) + '" target="_blank" rel="noopener" style="color:inherit">' + esc12(v.viewerUrl.replace(/^https?:\/\//, "")) + "</a>" : "";
   const join = v.join ? '<div class="pp-poll-join" style="flex:none;width:30%;max-width:9.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.3em;text-align:center">' + (v.join.qr ? '<div style="width:100%;aspect-ratio:1;background:#fff;border-radius:0.35em;overflow:hidden">' + v.join.qr + "</div>" : "") + '<div style="font-size:0.55em;line-height:1.3;opacity:0.75;overflow-wrap:anywhere">Scan, or go to<br>' + esc12(v.join.shown) + '</div><div style="font:700 1.15em/1 ui-monospace,Menlo,monospace;letter-spacing:0.12em;text-transform:uppercase">' + esc12(v.join.code) + "</div></div>" : "";
-  return '<div class="pp-poll" data-state="' + state + '" style="box-sizing:border-box;width:100%;height:100%;display:flex;gap:1.1em;font-size:' + size + "px;color:" + (poll.textColor || "var(--px-text, inherit)") + '"><div style="flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:0.45em"><div class="pp-poll-question" style="font-weight:800;font-size:1.28em;line-height:1.2;text-align:left;overflow-wrap:anywhere">' + esc12(poll.question) + "</div>" + (numeric ? chart() : '<div style="display:grid;grid-template-columns:' + (poll.options.length > 5 ? "1fr 1fr" : "1fr") + ';gap:0.35em">' + rows + "</div>") + (status || link ? '<div class="pp-poll-status" style="font-size:0.62em;line-height:1.4;text-align:left;opacity:0.75">' + [status, link].filter(Boolean).join(" · ") + "</div>" : "") + "</div>" + join + "</div>";
+  return '<div class="pp-poll" data-state="' + state + '" style="box-sizing:border-box;width:100%;height:100%;display:flex;gap:1.1em;font-size:' + size + "px;color:" + (poll.textColor || "var(--px-text, inherit)") + '"><div style="flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:0.45em"><div class="pp-poll-question" style="font-weight:800;font-size:1.28em;line-height:1.2;text-align:left;overflow-wrap:anywhere">' + esc12(poll.question) + "</div>" + (numeric ? chart() : '<div style="display:grid;grid-template-columns:' + (poll.options.length > 5 ? "1fr 1fr" : "1fr") + ';gap:0.35em">' + rows + "</div>") + (status || link ? '<div class="pp-poll-status" style="font-size:0.62em;line-height:1.4;text-align:left;color:color-mix(in srgb, currentColor 75%, transparent)">' + [status, link].filter(Boolean).join(" · ") + "</div>" : "") + "</div>" + join + "</div>";
 }
 function pollDeckHtml(el, live) {
   const model = pollModel(el);

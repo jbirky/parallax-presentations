@@ -42,6 +42,15 @@ describe('a poll', () => {
     expect(revealed.querySelector('[data-correct]').textContent).toContain('Demand')
   })
 
+  it('says voting is open in green or closed in red, and writes a number’s units as text', () => {
+    const model = pollModel({ kind: 'number', question: 'How much?', min: 0, max: 20, prefix: '<img src=x>' })
+    const status = state => parse(pollMarkup(model, { state, stats: pollStats([2, 9], 0, 20), voters: 2 })).querySelector('.pp-poll-status')
+    expect(status('open').querySelector('.pp-poll-open').getAttribute('style')).toBe('color:#1f9d63')
+    expect(status('closed').querySelector('.pp-poll-closed').getAttribute('style')).toBe('color:#e5484d')
+    expect(status('closed').textContent).toBe('Voting closed · 2 answers · median <img src=x>5.5')
+    expect(status('open').querySelector('img')).toBeNull()
+  })
+
   it('sizes its text to fit its box, the same in every state', () => {
     const size = html => parseFloat(/font-size:([\d.]+)px/.exec(html)[1])
     const model = pollModel({ question: 'What is the most you would pay for a basket of strawberries?', options: ['Under $3', '$3 to $4', '$4 to $5', 'Over $5'] })
