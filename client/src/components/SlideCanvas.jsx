@@ -38,6 +38,7 @@ import FreebodyView from './FreebodyView'
 import VennView from './VennView'
 import TimingView from './TimingView'
 import GanttView from './GanttView'
+import PollView from './PollView'
 import OpticsView from './OpticsView'
 import GeometryView from './GeometryView'
 import { SHORTCUTS } from '../utils/shortcuts'
@@ -1895,6 +1896,9 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
         )}
         {element.type === 'timeline' && (
           <TimelineRenderer element={element} />
+        )}
+        {element.type === 'poll' && (
+          <PollView element={element} globalFont={globalFont} style={{ pointerEvents: 'none' }} />
         )}
         {element.type === 'callout' && (
           <CalloutRenderer element={element} />

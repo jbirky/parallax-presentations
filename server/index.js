@@ -67,8 +67,11 @@ const pluginTagCheck = require('./services/plugin-tag-check')
 const { renewSlideIds } = require('./services/click-actions')
 const deckHtml = require('./services/deck-html')
 const { deckDataFor } = require('./services/deck-data')
+const { createLiveSessions, LiveError } = require('./services/live-sessions')
+const joinPage = require('./services/join-page')
 const {
   corsConfig, helmetConfig, apiLimiter, uploadLimiter, sourceFetchLimiter, pluginImportLimiter, authLimiter, deckPageLimiter, mcpLinkLimiter, mcpMissLimiter, mcpTokenLimiter, statsLimiter, localOnly, listenHost,
+  presenterLimiter, liveAudienceLimiter, liveVoteLimiter,
   requireValidId, requireValidSlug, requireValidSHA, validateUpload, isValidUUID,
   safeErrorMessage, PUBLIC_ORIGIN,
 } = require('./middleware/security')
@@ -143,6 +146,9 @@ async function userIdForToken(token) {
 // An id for each request, in X-Request-Id and on its log lines (services/request-id.js)
 app.use(requestIdMiddleware())
 
+// Live presenting and audience polls (services/live-sessions.js)
+const presenting = createLiveSessions({ storage })
+
 // Uptime and error rate (services/health.js): counts every response, so first
 const health = createHealth()
 if (storage.pool) health.watchPool(storage.pool)
@@ -153,12 +159,10 @@ app.get('/api/health', (req, res) => {
   res.set('Cache-Control', 'no-store')
   const summary = health.summary()
   if (!isLocalRequest(req)) return res.status(summary.ok ? 200 : 503).json(summary)
-  let liveViewers = 0
-  for (const s of liveSessions.values()) liveViewers += s.viewers.size
   res.status(summary.ok ? 200 : 503).json(health.details({
     container: IS_CLOUD ? systemStats() : null,
     collab: collab ? { connections: collab.hocuspocus.getConnectionsCount(), documents: collab.hocuspocus.getDocumentsCount() } : null,
-    liveSessions: { sessions: liveSessions.size, viewers: liveViewers },
+    liveSessions: presenting.stats(),
     queues: { slideRenders: queueLength(), toolsRunning, toolsWaiting: toolQueue.length },
   }))
 })
@@ -868,11 +872,13 @@ app.patch('/api/admin/reports/:id', reportRoute(async (req, res) => {
   res.json(await issueReports.setStatus(storage, id, req.body?.status))
 }, { admin: true }))
 
-// Protect all /api routes in cloud mode, but for the slide feed of a live
-// session, which its audience follows without signing in
-const LIVE_FEED = /^\/live\/[^/]+\/(stream|status)$/
-app.use('/api', (req, res, next) => (LIVE_FEED.test(req.path) ? next() : requireUser(req, res, next)))
-app.use('/api', apiLimiter)
+// Protect all /api routes in cloud mode, but for a live session's feed and
+// votes, which its audience uses without signing in
+const LIVE_AUDIENCE = /^\/live\/[^/]+\/(stream|status|vote)$/
+app.use('/api', (req, res, next) => (LIVE_AUDIENCE.test(req.path) ? next() : requireUser(req, res, next)))
+// A live session's requests have limits of their own: a whole room's phones
+// may share one address
+app.use('/api', (req, res, next) => (req.path.startsWith('/live/') ? next() : apiLimiter(req, res, next)))
 
 // Plan quota check helper
 // Templates and saved versions are whole decks kept in the database (up to
@@ -2699,7 +2705,7 @@ app.get('/api/presentations/:id/present', requireValidId(), deckAccess(), async 
 // editor has no sign-in, so anyone who could open a link could already open
 // every presentation; and at localhost, nobody else can open one anyway.
 if (!IS_CLOUD) {
-  app.use(['/share', '/live', '/api/live', '/api/presentations/:id/share', '/api/presentations/:id/live',
+  app.use(['/share', '/live', '/j', '/api/live', '/api/presentations/:id/share', '/api/presentations/:id/live',
     '/api/invites', '/api/presentations/:id/collaborators', '/api/presentations/:id/invite',
     '/api/presentations/:id/ai-links', '/api/me/ai-tokens', '/mcp', '/ai-preview', '/api/landing-templates',
     '/api/teams', '/api/team-invites', '/api/admin/teams'],
@@ -3513,132 +3519,99 @@ app.get('/share/:token', deckPageLimiter, requireValidId('token'), async (req, r
 
 // --- Live Sessions ---
 
-const liveSessions = new Map()
-
-// Anyone with the code can watch, so it comes from crypto, not Math.random
-function generateSessionCode() {
-  const chars = 'abcdefghjkmnpqrstuvwxyz23456789'
-  let code = ''
-  for (let i = 0; i < 6; i++) code += chars[crypto.randomInt(chars.length)]
-  return code
-}
-
-// POST /api/presentations/:id/live/start
-app.post('/api/presentations/:id/live/start', requireValidId(), deckAccess(), ownerOnly, async (req, res) => {
+// A live session request: its errors say what's wrong
+const liveRoute = handler => async (req, res) => {
   try {
-    const presentation = await storage.getPresentation(req.params.id, req.deck.ownerId)
-    if (!presentation) return res.status(404).json({ error: 'Not found' })
-
-    let sessionId
-    do { sessionId = generateSessionCode() } while (liveSessions.has(sessionId))
-
-    liveSessions.set(sessionId, {
-      presentationId: req.params.id,
-      userId: req.userId,
-      currentSlide: 0,
-      unlockedSlides: new Set([0]),
-      viewers: new Set(),
-      startedAt: Date.now(),
-    })
-
-    res.json({ sessionId, url: `/live/${sessionId}` })
+    await handler(req, res)
   } catch (err) {
+    if (err instanceof LiveError) return res.status(err.status).json({ error: err.message })
+    console.error('Live session error:', err.message)
     res.status(500).json({ error: safeErrorMessage(err) })
   }
-})
+}
+// Only whoever started the session changes it or hears its votes: its code is
+// given to the audience
+const presenterRoute = handler => [presenterLimiter, liveRoute(async (req, res) => {
+  const session = await presenting.get(req.params.sessionId)
+  if (!session || session.userId !== req.userId) return res.status(404).json({ error: 'Session not found' })
+  await handler(req, res, session)
+})]
+const audienceRoute = handler => [liveAudienceLimiter, liveRoute(async (req, res) => {
+  const session = await presenting.get(req.params.sessionId)
+  if (!session) return res.status(404).json({ error: 'Session not found' })
+  await handler(req, res, session)
+})]
+
+// POST /api/presentations/:id/live/start
+app.post('/api/presentations/:id/live/start', requireValidId(), deckAccess(), ownerOnly, liveRoute(async (req, res) => {
+  const presentation = await storage.getPresentation(req.params.id, req.deck.ownerId)
+  if (!presentation) return res.status(404).json({ error: 'Not found' })
+  const session = await presenting.start({ presentationId: req.params.id, userId: req.userId, ownerId: req.deck.ownerId, plan: req.userPlan })
+  res.json({ sessionId: session.code, url: `/live/${session.code}`, joinUrl: `/j/${session.code}`, maxVoters: session.maxVoters })
+}))
 
 // POST /api/presentations/:id/live/stop
-app.post('/api/presentations/:id/live/stop', requireValidId(), async (req, res) => {
-  const { sessionId } = req.body
-  const session = liveSessions.get(sessionId)
+app.post('/api/presentations/:id/live/stop', requireValidId(), liveRoute(async (req, res) => {
+  const session = await presenting.get(req.body?.sessionId)
   if (!session || session.userId !== req.userId) return res.status(404).json({ error: 'Session not found' })
-
-  for (const viewer of session.viewers) {
-    viewer.write(`data: ${JSON.stringify({ type: 'ended' })}\n\n`)
-    viewer.end()
-  }
-  liveSessions.delete(sessionId)
+  await presenting.end(session)
   res.json({ ok: true })
-})
+}))
 
-// POST /api/live/:sessionId/slide — presenter updates current slide. Only
-// whoever started the session: its code is given to the audience
-app.post('/api/live/:sessionId/slide', async (req, res) => {
-  const session = liveSessions.get(req.params.sessionId)
-  if (!session || session.userId !== req.userId) return res.status(404).json({ error: 'Session not found' })
-
+// POST /api/live/:sessionId/slide — the presenter's window shows a slide
+app.post('/api/live/:sessionId/slide', presenterRoute(async (req, res, session) => {
   const { flatIndex } = req.body
-  if (!Number.isInteger(flatIndex) || flatIndex < 0) return res.status(400).json({ error: 'flatIndex required' })
-
-  session.currentSlide = flatIndex
-  session.unlockedSlides.add(flatIndex)
-
-  const msg = JSON.stringify({
-    type: 'slide',
-    currentSlide: flatIndex,
-    unlocked: [...session.unlockedSlides].sort((a, b) => a - b),
-  })
-  for (const viewer of session.viewers) {
-    viewer.write(`data: ${msg}\n\n`)
-  }
-
+  if (!Number.isInteger(flatIndex) || flatIndex < 0 || flatIndex > 10000) return res.status(400).json({ error: 'flatIndex required' })
+  await presenting.move(session, flatIndex)
   res.json({ ok: true, viewers: session.viewers.size })
-})
+}))
 
-// GET /api/live/:sessionId/stream — SSE for viewers
-app.get('/api/live/:sessionId/stream', (req, res) => {
-  const session = liveSessions.get(req.params.sessionId)
-  if (!session) return res.status(404).json({ error: 'Session not found' })
+// POST /api/live/:sessionId/poll — { poll, state } opens, closes or reveals a
+// poll; { poll: null } when the slide showing has none
+app.post('/api/live/:sessionId/poll', presenterRoute(async (req, res, session) => {
+  res.json(await presenting.setPoll(session, req.body?.poll ?? null, req.body?.state))
+}))
 
-  res.setHeader('Content-Type', 'text/event-stream')
-  res.setHeader('Cache-Control', 'no-cache')
-  res.setHeader('Connection', 'keep-alive')
-  res.flushHeaders()
+// GET /api/live/:sessionId/presenter — SSE of votes, for the presenter
+app.get('/api/live/:sessionId/presenter', presenterRoute((req, res, session) => presenting.present(session, req, res)))
 
-  session.viewers.add(res)
-
-  const initMsg = JSON.stringify({
-    type: 'init',
-    currentSlide: session.currentSlide,
-    unlocked: [...session.unlockedSlides].sort((a, b) => a - b),
-    viewers: session.viewers.size,
-  })
-  res.write(`data: ${initMsg}\n\n`)
-
-  // Broadcast updated viewer count
-  const countMsg = JSON.stringify({ type: 'viewers', count: session.viewers.size })
-  for (const v of session.viewers) { if (v !== res) v.write(`data: ${countMsg}\n\n`) }
-
-  req.on('close', () => {
-    session.viewers.delete(res)
-    const dcMsg = JSON.stringify({ type: 'viewers', count: session.viewers.size })
-    for (const v of session.viewers) v.write(`data: ${dcMsg}\n\n`)
-  })
-})
+// GET /api/live/:sessionId/stream — SSE for viewers and phones
+app.get('/api/live/:sessionId/stream', audienceRoute((req, res, session) => presenting.watch(session, req, res)))
 
 // GET /api/live/:sessionId/status — check if session exists
-app.get('/api/live/:sessionId/status', (req, res) => {
-  const session = liveSessions.get(req.params.sessionId)
-  if (!session) return res.status(404).json({ error: 'Session not found' })
+app.get('/api/live/:sessionId/status', audienceRoute((req, res, session) => {
   res.json({ viewers: session.viewers.size, currentSlide: session.currentSlide })
+}))
+
+// POST /api/live/:sessionId/vote — { poll, voter, choices }: a phone's answer
+app.post('/api/live/:sessionId/vote', liveVoteLimiter, audienceRoute(async (req, res, session) => {
+  res.json(await presenting.vote(session, req.body || {}))
+}))
+
+// GET /j and /j/:code — the page a phone answers polls on
+app.get(['/j', '/j/:code'], deckPageLimiter, (req, res) => {
+  res.set('Cache-Control', 'public, max-age=300')
+  res.type('html').send(joinPage())
 })
 
 // GET /live/:sessionId — serve viewer page (public, no auth)
 app.get('/live/:id', deckPageLimiter, async (req, res) => {
-  const session = liveSessions.get(req.params.id)
-  if (!session) return res.status(404).send('Live session not found or has ended.')
-
   try {
-    const presentation = await storage.getPresentation(session.presentationId, session.userId)
+    const session = await presenting.get(req.params.id)
+    if (!session) return res.status(404).send('Live session not found or has ended.')
+    const presentation = await storage.getPresentation(session.presentationId, session.ownerId)
     if (!presentation) return res.status(404).send('Presentation not found')
 
     const ownerId = (await storage.getPresentationOwner(presentation.id)) || session.userId
-    const baseHtml = localizeLibraries(await generateRevealHTML(presentation, { notes: false, deckData: await deckData(presentation, ownerId) }))
+    // The audience's copy shows each poll with a link to answer it, never its
+    // correct answers
+    const live = { viewer: true, joinUrl: `${PUBLIC_ORIGIN}/j/${session.code}`, code: session.code }
+    const baseHtml = localizeLibraries(await generateRevealHTML(presentation, { notes: false, deckData: await deckData(presentation, ownerId), live }))
     const liveScript = `
     <script>
     // ── Live session viewer ──────────────────────────────────
     (function() {
-      var sessionId = '${req.params.id}';
+      var sessionId = '${session.code}';
       var unlocked = new Set([0]);
       var maxUnlocked = 0;
       // Under the deck's Fullscreen button
@@ -4821,6 +4794,12 @@ if (IS_CLOUD) {
       sweepingGuests = false
     }
   }, 60 * 1000)
+
+  // Live sessions nobody is presenting, and old ones with their votes
+  setInterval(() => {
+    presenting.sweep().then(n => { if (n) console.log(`Cleanup: deleted ${n} old live sessions`) })
+      .catch(err => console.error('Live session sweep error:', err.message))
+  }, 60 * 60 * 1000)
 
   // Accounts whose deletion date has passed (services/account-deletion.js)
   let sweepingAccounts = false

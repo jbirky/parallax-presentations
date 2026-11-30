@@ -9,6 +9,7 @@ import { freebodySvg } from './freebodyDiagram'
 import { vennSvg } from './vennDiagram'
 import { timingSvg } from './timingDiagram'
 import { ganttSvg } from './ganttChart'
+import { pollModel } from './pollElement'
 import { opticsSvg } from './opticsDiagram'
 import { geometrySvg } from './geometryDiagram'
 import { periodicSvg } from './periodicTable'
@@ -192,6 +193,14 @@ export function exportToPptx(presentation) {
           valign: 'middle',
           rotate: rotation,
         })
+      } else if (el.type === 'poll') {
+        // The question, with its options lettered, as text to change
+        const poll = pollModel(el)
+        const color = (poll.textColor.startsWith('#') ? poll.textColor : '#ffffff').replace('#', '')
+        pptSlide.addText([
+          { text: poll.question, options: { bold: true, breakLine: true } },
+          ...poll.options.map((text, i) => ({ text: `${'ABCDEFGHIJ'[i]}.  ${text}`, options: { breakLine: i < poll.options.length - 1 } })),
+        ], { x, y, w, h, fontSize: Math.round(poll.fontSize * 0.75), color, valign: 'top', rotate: rotation })
       } else if (el.type === 'table' && el.data) {
         const rows = el.data.map((row, ri) =>
           (row || []).map(cell => ({

@@ -18,6 +18,10 @@ Click the **Present** button (play icon) in the top-right toolbar to open the fu
 
 Drawing on slides, and keeping each session's ink, is covered in [Drawing on slides](./drawing-on-slides.md). Buttons and links that respond to clicks and hovers are covered in [Links, click and hover actions](./interactive-slides.md). On a slide taller or wider than the screen, scroll with the mouse wheel or trackpad; the keys still change slides, as described in [Scrolling slides](./scrolling-slides.md).
 
+## Asking your audience
+
+In **Live Present**, a [poll](./live-polls.md) slide shows a QR code, and your audience answers on their phones while the votes appear on the slide.
+
 ## Practicing a talk
 
 Open the menu beside **Present** and choose **Practice Talk**. The deck opens in a window with a timer at the top right: the time on the slide showing, against the minutes planned for it in the [outline](./outline), and the time on the whole talk, against its length. Below the talk's time, the pace says how far ahead of or behind the plan you are, from the slides you've already shown. Time runs while a slide is showing; **Pause** stops it, for a question or a sip of water.

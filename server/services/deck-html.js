@@ -8268,7 +8268,7 @@ function graphRuntime(P, G2, G3, config) {
   const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   let shownScale = 1;
   const density = () => Math.min(4, Math.max(1, (window.devicePixelRatio || 1) * (C2.print ? Math.max(shownScale, 3) : shownScale)));
-  const clamp4 = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const clamp5 = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const copyView = (v) => {
     const out = { xMin: +v.xMin, xMax: +v.xMax, yMin: +v.yMin, yMax: +v.yMax };
     if (v.zMin !== void 0) {
@@ -8957,7 +8957,7 @@ function graphRuntime(P, G2, G3, config) {
     return runs;
   }
   function contour(F3, E, cellPx) {
-    const cell = cellPx || clamp4(6 / density(), 2, 4);
+    const cell = cellPx || clamp5(6 / density(), 2, 4);
     const nx = Math.ceil(W3 / cell) + 1, ny = Math.ceil(H2 / cell) + 1;
     const vals = new Float64Array(nx * ny);
     for (let j = 0; j < ny; j++) {
@@ -9123,7 +9123,7 @@ function graphRuntime(P, G2, G3, config) {
       strokeRuns(runs, Object.assign({}, e, { style: it.strict ? "dashed" : e.style }));
       return;
     }
-    const cell = clamp4(4.5 / density(), 1.5, 3);
+    const cell = clamp5(4.5 / density(), 1.5, 3);
     ctx.beginPath();
     for (let py = 0; py < H2; py += cell) {
       E.y = wy(py + cell / 2);
@@ -9247,7 +9247,7 @@ function graphRuntime(P, G2, G3, config) {
     return style;
   }
   function radiusOf(spec2, d) {
-    const base3 = clamp4(num10(spec2.size, 3), 0.5, 20);
+    const base3 = clamp5(num10(spec2.size, 3), 0.5, 20);
     if (!Array.isArray(d.size)) return () => base3;
     const ext = extent(d.size);
     if (!ext) return () => base3;
@@ -9265,7 +9265,7 @@ function graphRuntime(P, G2, G3, config) {
     const style = dataStyle(it, e, d);
     const color2 = style.kind === "one" ? () => style.color : style.colorOf;
     const radius = radiusOf(spec2, d);
-    const alpha2 = clamp4(num10(spec2.opacity, mark === "bars" ? 0.85 : 0.85), 0.05, 1);
+    const alpha2 = clamp5(num10(spec2.opacity, mark === "bars" ? 0.85 : 0.85), 0.05, 1);
     const hit = { it, xs: new Float32Array(n), ys: new Float32Array(n), rows: new Int32Array(n), n: 0, style };
     const pxOf = (i) => sx(val(d.x[i])), pyOf = (i) => sy(val(d.y[i]));
     const onCanvas = (px, py, m) => px >= -m && px <= W3 + m && py >= -m && py <= H2 + m;
@@ -9303,7 +9303,7 @@ function graphRuntime(P, G2, G3, config) {
       ctx.globalAlpha = 1;
     }
     if (mark === "bars") {
-      const base3 = logY ? H2 : clamp4(sy(0), 0, H2);
+      const base3 = logY ? H2 : clamp5(sy(0), 0, H2);
       const order = Array.from({ length: n }, (_, i) => i).filter((i) => isFinite(val(d.x[i])) && isFinite(val(d.y[i]))).sort((a, b) => d.x[a] - d.x[b]);
       ctx.globalAlpha = alpha2;
       order.forEach((i, k) => {
@@ -9358,7 +9358,7 @@ function graphRuntime(P, G2, G3, config) {
           hit.rows[hit.n++] = i;
         }
       }
-      ctx.lineWidth = clamp4(num10(e.width, 2), 0.5, 12);
+      ctx.lineWidth = clamp5(num10(e.width, 2), 0.5, 12);
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
       ctx.setLineDash(e.style === "dashed" ? [7, 5] : e.style === "dotted" ? [0.01, 5] : []);
@@ -10487,7 +10487,7 @@ function graphRuntime(P, G2, G3, config) {
     }
     if (!data || typeof data !== "object") return;
     if (data.type === "scale" && typeof data.scale === "number" && data.scale > 0) {
-      shownScale = clamp4(data.scale, 0.1, 8);
+      shownScale = clamp5(data.scale, 0.1, 8);
       resize();
       return;
     }
@@ -20822,7 +20822,7 @@ function periodicRuntime(ROWS) {
   function n19(v) {
     return String(Math.round(v * 10) / 10);
   }
-  function clamp4(v, a, b) {
+  function clamp5(v, a, b) {
     return Math.max(a, Math.min(b, v));
   }
   var EL = {}, BY_SYMBOL = {};
@@ -20973,7 +20973,7 @@ function periodicRuntime(ROWS) {
   }
   function rampAt(t, dark) {
     var stops = dark ? RAMP.slice(1).reverse() : RAMP;
-    t = clamp4(t, 0, 1) * (stops.length - 1);
+    t = clamp5(t, 0, 1) * (stops.length - 1);
     var i = Math.min(stops.length - 2, Math.floor(t)), f = t - i, a = rgbOf(stops[i]), b = rgbOf(stops[i + 1]);
     var c = a.map(function(v, k) {
       return Math.round(v + (b[k] - v) * f);
@@ -21563,7 +21563,7 @@ function periodicRuntime(ROWS) {
     for (var i = 0; i < n * 4; i += 4) {
       var x = pts[i], y = pts[i + 1], z = pts[i + 2];
       var x1 = x * ca - y * sa, y1 = x * sa + y * ca, y2 = y1 * cb - z * sb, z2 = y1 * sb + z * cb;
-      each2(cx + x1 * R2, cy - z2 * R2, clamp4(y2 / (data.r90 || 1), -1, 1), pts[i + 3]);
+      each2(cx + x1 * R2, cy - z2 * R2, clamp5(y2 / (data.r90 || 1), -1, 1), pts[i + 3]);
     }
   }
   var STILL = [900, 520, 340, 240];
@@ -24139,6 +24139,150 @@ function timelineCardRuntime(box, data, paint) {
 function timelineCardHtml({ events, textColor, fontSize }) {
   const data = JSON.stringify({ events, textColor, fontSize }).replace(/</g, "\\u003c");
   return `<div class="tl-overlay" style="display:none;position:absolute;inset:0;border-radius:6px;z-index:10;cursor:pointer;padding:16px;align-items:center;justify-content:center;gap:16px"></div><script>(${timelineCardRuntime.toString()})(document.currentScript.parentElement,${data},${paintTimelineCard.toString()})</script>`;
+}
+
+// client/src/utils/pollElement.js
+var MAX_OPTIONS = 10;
+var clamp3 = (n, min, max) => Math.min(max, Math.max(min, n));
+function pollModel(el = {}) {
+  const options = (Array.isArray(el.options) ? el.options : []).slice(0, MAX_OPTIONS).map((o) => String(o ?? "").slice(0, 200));
+  while (options.length < 2) options.push("");
+  const correct = [...new Set(Array.isArray(el.correct) ? el.correct : [])].filter((i) => Number.isInteger(i) && i >= 0 && i < options.length).sort((a, b) => a - b);
+  return {
+    question: String(el.question ?? "").slice(0, 500),
+    options,
+    multiple: !!el.multiple,
+    correct,
+    showResults: el.showResults === "closed" ? "closed" : "live",
+    fontSize: clamp3(Number(el.fontSize) || 24, 10, 80),
+    textColor: typeof el.textColor === "string" ? el.textColor.replace(/[<>"';{}\\]/g, "") : "",
+    stepStart: clamp3(Math.round(Number(el.stepStart)) || 1, 1, 1e3)
+  };
+}
+var pollBox = (el) => [Number(el?.width) || 800, Number(el?.height) || 340];
+var pollId = (el) => String(el?.id || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64);
+function pollSteps(el, live) {
+  const { correct, stepStart } = pollModel(el);
+  if (live === "viewer") return {};
+  if (live) return { closeAt: stepStart, ...correct.length && { revealAt: stepStart + 1 } };
+  return correct.length ? { revealAt: stepStart } : {};
+}
+var pollStepNumbers = (el, live) => Object.values(pollSteps(el, live));
+function pollStepMarkers(slide, live) {
+  let html = "";
+  for (const el of slide?.elements || []) {
+    if (el.type !== "poll") continue;
+    const id = pollId(el);
+    for (const n of pollStepNumbers(el, live)) html += `<span class="fragment" data-fragment-index="${n}" data-poll-step="${id}" data-poll-step-at="${n}" aria-hidden="true" style="position:absolute;"></span>`;
+  }
+  return html;
+}
+function pollMarkup(poll, view) {
+  const esc11 = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const v = view || {};
+  const state = v.state || "static";
+  const counting = !!v.counts && (state === "closed" || state === "revealed" || state === "open" && poll.showResults !== "closed");
+  const total = Math.max(1, v.voters || 0);
+  const marked = poll.correct.length > 0 && (state === "revealed" || state === "editor");
+  const line = "color-mix(in srgb, currentColor 24%, transparent)";
+  const accent = "var(--px-accent, #6366f1)";
+  const good = "#1f9d63";
+  const fit = () => {
+    if (!v.box) return poll.fontSize;
+    const [width, height] = v.box;
+    const lines = (text, charWidth, room) => String(text).split("\n").reduce((n, part2) => n + Math.max(1, Math.ceil(part2.length * charWidth / Math.max(1, room))), 0);
+    const columns = poll.options.length > 5 ? 2 : 1;
+    for (let size2 = poll.fontSize; size2 > 10; size2--) {
+      const room = width - (v.join ? Math.min(width * 0.3, 9.5 * size2) + 1.1 * size2 : 0);
+      const optionRoom = (room - (columns - 1) * 0.35 * size2) / columns - 5.4 * size2;
+      let total2 = lines(poll.question, 0.71 * size2, room) * 1.54 * size2 + 1.8 * size2;
+      for (let i = 0; i < poll.options.length; i += columns) {
+        total2 += Math.max(...poll.options.slice(i, i + columns).map((o) => Math.max(1.3, 1.25 * lines(o, 0.53 * size2, optionRoom)) * size2 + 0.6 * size2 + 4)) + (i ? 0.35 * size2 : 0);
+      }
+      if (total2 <= height) return size2;
+    }
+    return 10;
+  };
+  const size = fit();
+  const rows = poll.options.map((text, i) => {
+    const right = marked && poll.correct.indexOf(i) >= 0;
+    const share = counting ? Math.round(100 * (v.counts[i] || 0) / total) : 0;
+    const dim = state === "revealed" && marked && !right ? "opacity:0.5;" : "";
+    return '<div class="pp-poll-option"' + (right ? " data-correct" : "") + ' style="position:relative;display:flex;align-items:center;gap:0.6em;padding:0.3em 0.55em;border:2px solid ' + (right ? good : line) + ";border-radius:0.45em;overflow:hidden;" + dim + '">' + (counting ? '<i style="position:absolute;left:0;top:0;bottom:0;width:' + share + "%;background:color-mix(in srgb, " + (right ? good : accent) + ' 30%, transparent)"></i>' : "") + '<b style="position:relative;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;border:2px solid ' + (right ? good : accent) + ';font-size:0.68em;line-height:1">' + (right ? "✓" : "ABCDEFGHIJ".charAt(i)) + '</b><span style="position:relative;flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.25">' + esc11(text) + "</span>" + (counting ? '<span class="pp-poll-share" style="position:relative;flex:none;font-weight:700;font-variant-numeric:tabular-nums">' + share + "%</span>" : "") + "</div>";
+  }).join("");
+  const answers = v.voters == null ? "" : v.voters + (v.voters === 1 ? " answer" : " answers");
+  let status = "";
+  if (state === "open") status = ["Voting is open", poll.multiple ? "pick all that apply" : "", answers];
+  else if (state === "closed") status = ["Voting closed", answers];
+  else if (state === "revealed") status = [answers];
+  else if (state === "editor") status = ["Votes show here in Live Present", poll.multiple ? "several answers allowed" : ""];
+  status = status ? status.filter(Boolean).join(" · ") : "";
+  const link = v.viewerUrl ? 'Answer on your phone: <a href="' + esc11(v.viewerUrl) + '" target="_blank" rel="noopener" style="color:inherit">' + esc11(v.viewerUrl.replace(/^https?:\/\//, "")) + "</a>" : "";
+  const join = v.join ? '<div class="pp-poll-join" style="flex:none;width:30%;max-width:9.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.3em;text-align:center">' + (v.join.qr ? '<div style="width:100%;aspect-ratio:1;background:#fff;border-radius:0.35em;overflow:hidden">' + v.join.qr + "</div>" : "") + '<div style="font-size:0.55em;line-height:1.3;opacity:0.75;overflow-wrap:anywhere">Scan, or go to<br>' + esc11(v.join.shown) + '</div><div style="font:700 1.15em/1 ui-monospace,Menlo,monospace;letter-spacing:0.12em;text-transform:uppercase">' + esc11(v.join.code) + "</div></div>" : "";
+  return '<div class="pp-poll" data-state="' + state + '" style="box-sizing:border-box;width:100%;height:100%;display:flex;gap:1.1em;font-size:' + size + "px;color:" + (poll.textColor || "var(--px-text, inherit)") + '"><div style="flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:0.45em"><div class="pp-poll-question" style="font-weight:800;font-size:1.28em;line-height:1.2;text-align:left;overflow-wrap:anywhere">' + esc11(poll.question) + '</div><div style="display:grid;grid-template-columns:' + (poll.options.length > 5 ? "1fr 1fr" : "1fr") + ';gap:0.35em">' + rows + "</div>" + (status || link ? '<div class="pp-poll-status" style="font-size:0.62em;line-height:1.4;text-align:left;opacity:0.75">' + [status, link].filter(Boolean).join(" · ") + "</div>" : "") + "</div>" + join + "</div>";
+}
+function pollDeckHtml(el, live) {
+  const model = pollModel(el);
+  const box = pollBox(el);
+  if (live?.viewer) return pollMarkup({ ...model, correct: [] }, { state: "static", viewerUrl: live.joinUrl, box });
+  return pollMarkup(model, { ...live?.join ? { state: "open", join: live.join } : { state: "static" }, box });
+}
+function pollRuntime(win, config, markup) {
+  const doc = win.document;
+  const Reveal2 = win.Reveal;
+  const polls = new Map(config.polls.map((p) => [p.id, p]));
+  const results = /* @__PURE__ */ new Map();
+  let told = "";
+  const stateOf = (box, poll) => {
+    const slide = box.closest("section");
+    let n = 0;
+    if (slide) {
+      slide.querySelectorAll('.fragment.visible[data-poll-step="' + poll.id + '"]').forEach((m) => {
+        n = Math.max(n, +m.getAttribute("data-poll-step-at") || 0);
+      });
+    }
+    if (poll.revealAt && n >= poll.revealAt) return "revealed";
+    if (poll.closeAt && n >= poll.closeAt) return "closed";
+    return config.join ? "open" : "static";
+  };
+  const draw = (box) => {
+    const poll = polls.get(box.getAttribute("data-poll"));
+    if (!poll) return;
+    const r = results.get(poll.id) || {};
+    box.innerHTML = markup(poll.model, { state: stateOf(box, poll), counts: r.counts, voters: r.voters, join: config.join, box: poll.box });
+  };
+  const update = () => {
+    doc.querySelectorAll("[data-poll]").forEach(draw);
+    if (!config.join) return;
+    const slide = Reveal2.getCurrentSlide();
+    const box = slide && slide.querySelector("[data-poll]");
+    const poll = box && polls.get(box.getAttribute("data-poll"));
+    const message = poll ? { type: "parallax-poll", poll: Object.assign({}, poll.model, { id: poll.id }), state: stateOf(box, poll) } : { type: "parallax-poll", poll: null };
+    const said = JSON.stringify(message);
+    if (said === told) return;
+    told = said;
+    win.parent.postMessage(message, "*");
+  };
+  win.addEventListener("message", (e) => {
+    if (e.source !== win.parent || !e.data || e.data.type !== "parallax-poll-results" || !polls.has(e.data.id)) return;
+    results.set(e.data.id, { counts: e.data.counts, voters: e.data.voters });
+    doc.querySelectorAll('[data-poll="' + e.data.id + '"]').forEach(draw);
+  });
+  Reveal2.on("slidechanged", update);
+  Reveal2.on("fragmentshown", update);
+  Reveal2.on("fragmenthidden", update);
+  if (Reveal2.isReady()) update();
+  else Reveal2.on("ready", update);
+}
+function pollDeckScript(presentation, live) {
+  if (live?.viewer) return "";
+  const polls = (presentation?.slides || []).flatMap((slide) => (slide.elements || []).filter((el) => el.type === "poll")).map((el) => ({ id: pollId(el), model: pollModel(el), box: pollBox(el), ...pollSteps(el, live?.join ? "presenter" : null) })).filter((p) => live?.join || p.revealAt);
+  if (!polls.length) return "";
+  const config = JSON.stringify({ join: live?.join || null, polls }).replace(/</g, "\\u003c");
+  const code2 = `;(${pollRuntime.toString()})(window, ${config}, ${pollMarkup.toString()});`;
+  return `
+    ${code2.replace(/<\/(script)/gi, "<\\/$1")}
+`;
 }
 
 // client/src/utils/annotationOverlay.js
@@ -41397,7 +41541,7 @@ var DEFAULT_STATE_DURATION = 400;
 var SET_MODES = ["set", "toggle", "cycle"];
 var SAFE_ID = /^[A-Za-z0-9_-]+$/;
 var COLOR5 = /^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([0-9.,%\s/-]+\)|[a-z]{3,20})$/i;
-var clamp3 = (v, min, max) => typeof v === "number" && Number.isFinite(v) ? +Math.min(max, Math.max(min, v)).toFixed(2) : null;
+var clamp4 = (v, min, max) => typeof v === "number" && Number.isFinite(v) ? +Math.min(max, Math.max(min, v)).toFixed(2) : null;
 var color = (v) => typeof v === "string" && COLOR5.test(v.trim()) ? v.trim() : null;
 var flip = (v) => v === true || v === 180 ? 180 : v === -180 ? -180 : 0;
 function elementStates(el) {
@@ -41406,25 +41550,25 @@ function elementStates(el) {
 }
 function stateValues(st) {
   return {
-    x: clamp3(st.x, -1e4, 1e4),
-    y: clamp3(st.y, -1e4, 1e4),
-    width: clamp3(st.width, 1, 1e4),
-    height: clamp3(st.height, 1, 1e4),
-    rotation: clamp3(st.rotation, -3600, 3600),
-    scale: clamp3(st.scale, 0.05, 20),
+    x: clamp4(st.x, -1e4, 1e4),
+    y: clamp4(st.y, -1e4, 1e4),
+    width: clamp4(st.width, 1, 1e4),
+    height: clamp4(st.height, 1, 1e4),
+    rotation: clamp4(st.rotation, -3600, 3600),
+    scale: clamp4(st.scale, 0.05, 20),
     flipX: flip(st.flipX),
     flipY: flip(st.flipY),
-    opacity: clamp3(st.opacity, 0, 1),
-    zIndex: st.zIndex == null ? null : Math.round(clamp3(st.zIndex, -1e3, 1e5) ?? 0),
+    opacity: clamp4(st.opacity, 0, 1),
+    zIndex: st.zIndex == null ? null : Math.round(clamp4(st.zIndex, -1e3, 1e5) ?? 0),
     fill: color(st.fill),
     stroke: color(st.stroke),
     textColor: color(st.textColor),
-    filterBrightness: clamp3(st.filterBrightness, 0, 400),
-    filterContrast: clamp3(st.filterContrast, 0, 400),
-    filterGrayscale: clamp3(st.filterGrayscale, 0, 100),
+    filterBrightness: clamp4(st.filterBrightness, 0, 400),
+    filterContrast: clamp4(st.filterContrast, 0, 400),
+    filterGrayscale: clamp4(st.filterGrayscale, 0, 100),
     shape: CLOSED_SHAPES.includes(st.shape) ? st.shape : null,
-    borderRadius: clamp3(st.borderRadius, 0, 1e4),
-    duration: Math.round(clamp3(st.duration, 0, 1e4) ?? DEFAULT_STATE_DURATION),
+    borderRadius: clamp4(st.borderRadius, 0, 1e4),
+    duration: Math.round(clamp4(st.duration, 0, 1e4) ?? DEFAULT_STATE_DURATION),
     easing: STATE_EASINGS[st.easing] || "ease"
   };
 }
@@ -41569,9 +41713,9 @@ function statesCss(slides) {
         if (paint.length) rules.push(`${where(on.join(", "))} > svg > ${line ? ":is(line, polyline)" : "g"} { ${paint.join("; ")}; }`);
         if (v.textColor) rules.push(`${where(on.join(", "))} > svg > text { fill:${v.textColor}; }`);
         if (v.filterBrightness != null || v.filterContrast != null || v.filterGrayscale != null) {
-          const b = v.filterBrightness ?? clamp3(el.filterBrightness, 0, 400) ?? 100;
-          const c = v.filterContrast ?? clamp3(el.filterContrast, 0, 400) ?? 100;
-          const g = v.filterGrayscale ?? clamp3(el.filterGrayscale, 0, 100) ?? 0;
+          const b = v.filterBrightness ?? clamp4(el.filterBrightness, 0, 400) ?? 100;
+          const c = v.filterContrast ?? clamp4(el.filterContrast, 0, 400) ?? 100;
+          const g = v.filterGrayscale ?? clamp4(el.filterGrayscale, 0, 100) ?? 0;
           rules.push(`${where(on.join(", "))} img { filter:brightness(${b}%) contrast(${c}%) grayscale(${g}%) !important; }`);
         }
       });
@@ -42087,6 +42231,7 @@ function referencesHtml(citations, markerColor, light = false, font = "") {
 }
 var hasCitationMarkers = (presentation) => (presentation.slides || []).some((slide) => (slide.elements || []).some((el) => typeof el.content === "string" && el.content.includes("data-cite")));
 function generateRevealHTML(presentation, opts = {}) {
+  const pollMode = opts.live?.viewer ? "viewer" : opts.live?.join ? "presenter" : null;
   const slideW = Number(presentation.slideWidth) || 960;
   const slideH = Number(presentation.slideHeight) || 540;
   const globalFont = cssValue(deckTextFont(presentation.globalFont, presentation.theme));
@@ -42215,6 +42360,9 @@ function generateRevealHTML(presentation, opts = {}) {
       if (el.type === "gantt") {
         const fxId = String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "");
         return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} data-fx="${fxId}" data-fx-dim="${el.dimPast ? 1 : 0}" style="${style.replace("overflow:hidden;", "overflow:visible;")}">${ganttSvg(el, { deck: fxId })}</div>`;
+      }
+      if (el.type === "poll") {
+        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}${globalFont ? `font-family:${globalFont};` : ""}"><div data-poll="${pollId(el)}" style="width:100%;height:100%;">${pollDeckHtml(el, opts.live)}</div></div>`;
       }
       if (el.type === "raydiagram") {
         const fxId = String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "");
@@ -42554,7 +42702,7 @@ ${content}
     const perSlideSpeed = slide.transitionSpeed ? ` data-transition-speed="${sanitizeAttr(slide.transitionSpeed)}"` : "";
     const scrollAttr = axis === "x" ? ` data-scroll-width="${canvasW}"` : axis === "y" ? ` data-scroll-height="${canvasH}"` : "";
     const canvasBg = scrolling ? canvasBackgroundStyle(slide.background, absoluteSrc) : "";
-    const bodyHtml = (scrolling ? scrollingSlideBody({ slideW, slideH, canvasW, canvasH, axis, elementsHtml, pinnedHtml, background: canvasBg }) : elementsHtml) + stepMarkers(slide) + graphStepMarkers(slide) + equationStepMarkers(slide) + feynmanStepMarkers(slide) + circuitStepMarkers(slide) + logicStepMarkers(slide) + freebodyStepMarkers(slide) + vennStepMarkers(slide) + timingStepMarkers(slide) + ganttStepMarkers(slide) + opticsStepMarkers(slide) + geometryStepMarkers(slide) + periodicStepMarkers(slide) + harmonicsStepMarkers(slide) + htmlEmbedStepMarkers(slide);
+    const bodyHtml = (scrolling ? scrollingSlideBody({ slideW, slideH, canvasW, canvasH, axis, elementsHtml, pinnedHtml, background: canvasBg }) : elementsHtml) + stepMarkers(slide) + graphStepMarkers(slide) + equationStepMarkers(slide) + feynmanStepMarkers(slide) + circuitStepMarkers(slide) + logicStepMarkers(slide) + freebodyStepMarkers(slide) + vennStepMarkers(slide) + timingStepMarkers(slide) + ganttStepMarkers(slide) + opticsStepMarkers(slide) + geometryStepMarkers(slide) + periodicStepMarkers(slide) + harmonicsStepMarkers(slide) + htmlEmbedStepMarkers(slide) + pollStepMarkers(slide, pollMode);
     slideSectionHtmlByIndex.set(slideIndex, `    <section data-slide-id="${escapeHtml(String(slide.id || slideIndex))}"${slideIdAttr(slide)}${canvasBg ? "" : bgAttrs}${autoAnimateAttr}${autoAnimateDurAttr}${autoAnimateEasingAttr}${perSlideTransition}${customTransAttr}${perSlideSpeed}${scrollAttr} style="padding:0;width:${slideW}px;height:${slideH}px;overflow:hidden;font-size:42px;--r-heading-color:${palette.heading};--r-link-color:${palette.link};${cssText(paletteVars(palette))}" class="${SLIDE_CLASS}"${slideLayoutAttr(slide)}${ownBackgroundAttr(palette)}>
 ${bodyHtml}
 ${footerHtml}
@@ -42927,7 +43075,7 @@ ${slidesHtml}
       });
       document.addEventListener('keydown', function(e) { if (e.key === 'Escape') dismissAll(); });
     })();
-${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ""}${scrollingDeck ? SCROLLING_SCRIPT : ""}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ""}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ""}${hasEquations(presentation) ? equationDeckScript() : ""}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasOptics(presentation) ? diagramDeckScript() : ""}${hasPeriodic(presentation) ? periodicDeckScript() : ""}${hasGeometry(presentation) ? geometryDeckScript() : ""}${hasHarmonics(presentation) ? harmonicsDeckScript() : ""}${(presentation.slides || []).some((s) => (s.elements || []).some((el) => el.type === "graph" || el.type === "model" || el.type === "molecule")) ? EMBED_SCALE_SCRIPT : ""}
+${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ""}${scrollingDeck ? SCROLLING_SCRIPT : ""}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ""}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ""}${hasEquations(presentation) ? equationDeckScript() : ""}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasOptics(presentation) ? diagramDeckScript() : ""}${hasPeriodic(presentation) ? periodicDeckScript() : ""}${hasGeometry(presentation) ? geometryDeckScript() : ""}${hasHarmonics(presentation) ? harmonicsDeckScript() : ""}${pollDeckScript(presentation, opts.live)}${(presentation.slides || []).some((s) => (s.elements || []).some((el) => el.type === "graph" || el.type === "model" || el.type === "molecule")) ? EMBED_SCALE_SCRIPT : ""}
 
 ${(() => {
     const overviewLayout = presentation.overviewLayout || "linear";
@@ -44102,6 +44250,7 @@ var KINDS = {
   raydiagram: ["ray diagram", "ray diagrams"],
   geometry: ["geometry construction", "geometry constructions"],
   periodic: ["periodic table", "periodic tables"],
+  poll: ["poll", "polls"],
   harmonics: ["spherical harmonic", "spherical harmonics"],
   timeline: ["timeline", "timelines"],
   text3d: ["3D text", "3D text"],

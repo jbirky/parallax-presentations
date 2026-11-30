@@ -198,6 +198,24 @@ describe("an AI collaborator's edits", () => {
     fails([{ op: 'add_element', slide: 1, type: 'graph', spec: { expressions: [{ text: 'y < x', fill: 'dotted' }] } }], /fill must be one of: solid, hatched/)
   })
 
+  it('add audience polls, quizzes by their correct letters, and change them', () => {
+    const d = deck()
+    runEdits(d, [{ op: 'add_element', slide: 2, type: 'poll', spec: { question: 'Which is right?', options: ['One', 'Two', 'Three'], correct: ['b'] } }])
+    const poll = d.slides[1].elements.at(-1)
+    assert.deepEqual([poll.type, poll.options, poll.correct, poll.multiple, poll.showResults, poll.fontSize], ['poll', ['One', 'Two', 'Three'], [1], false, 'live', 24])
+    assert.deepEqual([poll.width, poll.height], [800, 340])
+    assert.deepEqual(require('../mcp/guides').readElement(poll).slice(0, 3), ['   Quiz: "Which is right?"', '   A. One', '   B. Two (correct)'])
+    // other fields change, the answers kept; fewer options drop their marks
+    runEdits(d, [{ op: 'update_element', slide: 2, element: poll.id, spec: { showResults: 'closed' } }])
+    assert.deepEqual(d.slides[1].elements.at(-1).correct, [1])
+    runEdits(d, [{ op: 'update_element', slide: 2, element: poll.id, spec: { options: ['Yes', 'No'], correct: [] } }])
+    assert.deepEqual(d.slides[1].elements.at(-1).correct, [])
+    for (const [spec, why] of [
+      [{ question: 'Q', options: ['only'] }, /2 to 10/], [{ question: 'Q', options: ['a', 'b'], correct: ['C'] }, /letter, A to B/],
+      [{ options: ['a', 'b'] }, /question/], [{ question: 'Q', options: ['a', 'b'], showResults: 'never' }, /showResults/],
+    ]) fails([{ op: 'add_element', slide: 2, type: 'poll', spec }], why)
+  })
+
   it('add Gantt charts from Mermaid gantt syntax or a template, sized to their shape', () => {
     const d = deck()
     const { lines } = runEdits(d, [

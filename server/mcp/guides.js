@@ -324,6 +324,34 @@ function makeTimeline(spec, cx, template, size, kept = {}) {
     fontSize: spec.fontSize === undefined ? 12 : num(spec.fontSize, 'fontSize', 8, 30),
   }
 }
+const LETTERS = 'ABCDEFGHIJ'
+function makePoll(spec, cx, template, size, kept = {}) {
+  only(spec, 'spec', ['question', 'options', 'multiple', 'correct', 'showResults', 'fontSize', 'textColor', 'stepStart'])
+  const question = str(spec.question, 'question', 500, { min: 1 })
+  const options = list(spec.options, 'options', 10)?.map((o, i) => str(o, `options[${i}]`, 200, { min: 1 }))
+  if (!question || !options || options.length < 2) fail('A poll needs a question and 2 to 10 options, such as ["Yes", "No"].')
+  // Correct answers by letter; those the element keeps are already indices
+  const correct = kept.correct
+    ? (spec.correct || []).filter(i => i < options.length)
+    : (list(spec.correct, 'correct', 10) || []).map((v, i) => {
+      const at = typeof v === 'string' ? LETTERS.indexOf(v.trim().toUpperCase()) : -1
+      if (at < 0 || at >= options.length || v.trim().length !== 1) fail(`correct[${i}] must be an option's letter, A to ${LETTERS[options.length - 1]}.`)
+      return at
+    })
+  return {
+    question, options, correct: [...new Set(correct)].sort((a, b) => a - b),
+    multiple: spec.multiple === undefined ? false : bool(spec.multiple, 'multiple'),
+    showResults: spec.showResults === undefined ? 'live' : oneOf(spec.showResults, 'showResults', ['live', 'closed']),
+    fontSize: spec.fontSize === undefined ? 24 : num(spec.fontSize, 'fontSize', 10, 80),
+    ...(spec.textColor && { textColor: color(spec.textColor, 'textColor') }),
+    ...(spec.stepStart !== undefined && { stepStart: int(spec.stepStart, 'stepStart', 1, 1000) }),
+  }
+}
+const readPoll = el => [
+  `   ${el.correct?.length ? 'Quiz' : 'Poll'}: ${json(el.question || '')}${el.multiple ? ', several answers allowed' : ''}${el.showResults === 'closed' ? ', votes shown after voting closes' : ''}`,
+  ...(el.options || []).slice(0, 10).map((o, i) => `   ${LETTERS[i]}. ${clip(o, 120)}${el.correct?.includes(i) ? ' (correct)' : ''}`),
+]
+
 const readTimeline = el => [`   ${el.startDate} to ${el.endDate}`, ...(el.items || []).slice(0, 15).map(it => `   - ${it.date}: ${json(it.label || '')}${it.description ? ` (${clip(it.description, 80)})` : ''}`)]
 
 // ── Diagrams drawn from parts (circuit, Feynman, logic, free-body) ──
@@ -602,6 +630,15 @@ What content holds decides how it's drawn: \\begin{tikzpicture}…\\end{tikzpict
 
 Example: { "op": "add_element", "slide": 6, "type": "latex", "x": 280, "y": 120, "width": 400, "height": 300, "spec": { "content": "\\\\begin{tikzpicture}\\n\\\\draw[->] (0,0) -- (3,0) node[right] {$x$};\\n\\\\draw[->] (0,0) -- (0,2) node[above] {$y$};\\n\\\\end{tikzpicture}" } }`,
   },
+  poll: {
+    label: 'Audience poll', about: 'A question the audience answers on their phones during Live Present; with correct answers, a quiz.',
+    make: makePoll, size: (f, cx) => ({ w: cx.slideW - 160, h: 340 }), fit: { cap: 1, fw: 0.9, fh: 0.7 }, read: readPoll,
+    text: `spec: { "question", "options": [2 to 10 answers], and optional correct (the correct answers' letters, such as ["B"], which makes it a quiz), multiple (voters pick several), showResults ("live", the default, draws votes as they come in; "closed" waits until voting closes), fontSize (default 24), textColor, stepStart (the slide click that closes voting, default 1; a quiz shows its answer at the next click) }.
+
+In Live Present the slide shows a QR code and code for phones, and votes appear on it; leave room for them (about 800×340 under a title). Presented any other way it shows the question and options. Votes are anonymous. One poll a slide takes votes.
+
+Example: { "op": "add_element", "slide": 4, "type": "poll", "x": 80, "y": 140, "width": 800, "height": 340, "spec": { "question": "A frost destroys part of the crop. What happens to the price?", "options": ["It rises", "It falls", "It stays the same"], "correct": ["A"] } }`,
+  },
   timeline: {
     label: 'Timeline', about: 'Events along a line of dates or years, alternating above and below it.',
     make: makeTimeline, size: (f, cx) => ({ w: cx.slideW - 80, h: 260 }), fit: { cap: 1, fw: 0.96, fh: 0.6 }, read: readTimeline,
@@ -720,6 +757,7 @@ const FIELDS = {
   table: ['data', 'headerRow', 'fontSize', 'textColor', 'borderColor', 'borderWidth', 'headerBgColor', 'cellBgColor', 'cellPadding'],
   code: ['content', 'language', 'fontSize', 'borderRadius'], latex: ['content', 'textColor', 'fontSize'], html: ['content', 'steps', 'stepStart'],
   timeline: ['startDate', 'endDate', 'items', 'tickSpacing', 'lineColor', 'dotColor', 'textColor', 'fontSize'],
+  poll: ['question', 'options', 'multiple', 'correct', 'showResults', 'fontSize', 'textColor', 'stepStart'],
   ...Object.fromEntries(Object.entries(PART_DIAGRAMS).map(([type, d]) => [type, d.fields])),
   venn: shared.VENN_FIELDS, timing: shared.TIMING_FIELDS, gantt: shared.GANTT_FIELDS, raydiagram: shared.OPTICS_FIELDS, geometry: shared.GEOMETRY_FIELDS, periodic: shared.PERIODIC_FIELDS, harmonics: shared.HARMONICS_FIELDS,
 }

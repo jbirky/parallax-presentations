@@ -30,6 +30,10 @@ If you run Parallax yourself, on your own server or as the desktop app, your pre
 - **Page views**, counted by Umami, an analytics tool we host ourselves. It sets no cookies, honors your browser's Do Not Track setting, and records the page, the page you came from, your browser, operating system, device type and country. It doesn't store your IP address.
 - **Server logs** of requests (IP address, time, address requested), kept briefly to fix problems and stop abuse.
 
+### Answering a poll
+
+When you answer a question on your phone during a live presentation, you need no account, and we don't ask your name. We keep your answers with a random id your browser makes, stored only as a hash made for that session, so that a second answer replaces your first. The presenter sees how many chose each option, not who chose it. Answers are deleted 30 days after the session starts. Your browser keeps the random id and your answers in its local storage.
+
 ### Trying Parallax without an account
 
 Guest mode makes a temporary session. It and everything made in it are deleted when you close the tab, or after 12 hours without use. Cloudflare Turnstile checks that a guest isn't a bot.
@@ -83,6 +87,7 @@ Your data is kept in the United States. If you use Parallax from elsewhere, it's
 - When you delete your account, from **Your data** in the account menu, it and everything in it are deleted 30 days later. Until then you can change your mind and keep it. Presentations you made in a team stay with the team, passing to its owner.
 - Backups are encrypted, and kept on a separate server we control: daily backups for 30 days, and one a month for a year. After that, deleted data is gone from them too.
 - Guest sessions are deleted after 12 hours without use.
+- Live presenting sessions, with their polls' answers, are deleted 30 days after they start.
 
 ## Security
 

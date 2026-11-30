@@ -30,6 +30,7 @@ import { harmonicsDeckAttrs, harmonicsStepMarkers, harmonicsSteps, harmonicsStep
 import { diagramDeckScript } from './diagramCore'
 import { text3dHtml, text3dShadowFilter } from './text3d'
 import { timelineCardHtml } from './timelineCard'
+import { pollId, pollModel, pollMarkup, pollSteps, pollStepNumbers, pollStepMarkers, pollDeckHtml, pollDeckScript, pollBox } from './pollElement'
 import { DEFAULT_DECK_FONT, deckFont } from './deckFont'
 import { installAnnotations, relayAnnotations } from './annotationOverlay'
 import { ANNOTATION_MESSAGE, backupKey } from './annotations'
@@ -234,7 +235,9 @@ const CUSTOM_TRANSITIONS = ['differential-rotation']
 // editor's plugin registry otherwise); opts.deckData is the data its slides
 // read ({ graphs: { element id: rows by line id }, datasets: { list, data } },
 // deckData.js), which the server reads for the decks it builds (the editor's
-// store, graphData.js, otherwise)
+// store, graphData.js, otherwise); opts.live is a live session's copy of the
+// deck, for its polls (pollElement.js): { join: { url, shown, code, qr } }
+// for the presenter's, or { viewer: true, joinUrl } for the audience's
 
 // A theme's stylesheet (utils/themeCss.js) as a <style> for a page's head,
 // after the page's own styles and before the deck's custom CSS, or ''. A
@@ -291,6 +294,8 @@ const hasCitationMarkers = presentation => (presentation.slides || [])
   .some(slide => (slide.elements || []).some(el => typeof el.content === 'string' && el.content.includes('data-cite')))
 
 export function generateRevealHTML(presentation, opts = {}) {
+  // Whose copy of a live session this is, for its polls
+  const pollMode = opts.live?.viewer ? 'viewer' : opts.live?.join ? 'presenter' : null
   // Numbers: they're written into pages' scripts and styles
   const slideW = Number(presentation.slideWidth) || 960
   const slideH = Number(presentation.slideHeight) || 540
@@ -458,6 +463,11 @@ export function generateRevealHTML(presentation, opts = {}) {
           // Every task, each row shown from its step by the same script
           const fxId = String(el.id || '').replace(/[^A-Za-z0-9_-]/g, '')
           return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} data-fx="${fxId}" data-fx-dim="${el.dimPast ? 1 : 0}" style="${style.replace('overflow:hidden;', 'overflow:visible;')}">${ganttSvg(el, { deck: fxId })}</div>`
+        }
+        if (el.type === 'poll') {
+          // The question and options, drawn again by the polls script as the
+          // slide's clicks and a live session's votes change it
+          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}${globalFont ? `font-family:${globalFont};` : ''}"><div data-poll="${pollId(el)}" style="width:100%;height:100%;">${pollDeckHtml(el, opts.live)}</div></div>`
         }
         if (el.type === 'raydiagram') {
           // Every ray, drawn in at its step by the same script
@@ -800,7 +810,7 @@ export function generateRevealHTML(presentation, opts = {}) {
     const scrollAttr = axis === 'x' ? ` data-scroll-width="${canvasW}"` : axis === 'y' ? ` data-scroll-height="${canvasH}"` : ''
     const canvasBg = scrolling ? canvasBackgroundStyle(slide.background, absoluteSrc) : ''
     // With the steps that put elements in states (utils/clickActions.js)
-    const bodyHtml = (scrolling ? scrollingSlideBody({ slideW, slideH, canvasW, canvasH, axis, elementsHtml, pinnedHtml, background: canvasBg }) : elementsHtml) + stepMarkers(slide) + graphStepMarkers(slide) + equationStepMarkers(slide) + feynmanStepMarkers(slide) + circuitStepMarkers(slide) + logicStepMarkers(slide) + freebodyStepMarkers(slide) + vennStepMarkers(slide) + timingStepMarkers(slide) + ganttStepMarkers(slide) + opticsStepMarkers(slide) + geometryStepMarkers(slide) + periodicStepMarkers(slide) + harmonicsStepMarkers(slide) + htmlEmbedStepMarkers(slide)
+    const bodyHtml = (scrolling ? scrollingSlideBody({ slideW, slideH, canvasW, canvasH, axis, elementsHtml, pinnedHtml, background: canvasBg }) : elementsHtml) + stepMarkers(slide) + graphStepMarkers(slide) + equationStepMarkers(slide) + feynmanStepMarkers(slide) + circuitStepMarkers(slide) + logicStepMarkers(slide) + freebodyStepMarkers(slide) + vennStepMarkers(slide) + timingStepMarkers(slide) + ganttStepMarkers(slide) + opticsStepMarkers(slide) + geometryStepMarkers(slide) + periodicStepMarkers(slide) + harmonicsStepMarkers(slide) + htmlEmbedStepMarkers(slide) + pollStepMarkers(slide, pollMode)
     slideSectionHtmlByIndex.set(slideIndex, `    <section data-slide-id="${escapeHtml(String(slide.id || slideIndex))}"${slideIdAttr(slide)}${canvasBg ? '' : bgAttrs}${autoAnimateAttr}${autoAnimateDurAttr}${autoAnimateEasingAttr}${perSlideTransition}${customTransAttr}${perSlideSpeed}${scrollAttr} style="padding:0;width:${slideW}px;height:${slideH}px;overflow:hidden;font-size:42px;--r-heading-color:${palette.heading};--r-link-color:${palette.link};${cssText(paletteVars(palette))}" class="${SLIDE_CLASS}"${slideLayoutAttr(slide)}${ownBackgroundAttr(palette)}>\n${bodyHtml}\n${footerHtml}\n${gridHtml}\n${sideCitationsHtml}\n      ${notes}\n    </section>`)
   })
   const scrollingDeck = hasScrollingSlides(presentation)
@@ -1166,7 +1176,7 @@ ${slidesHtml}
       });
       document.addEventListener('keydown', function(e) { if (e.key === 'Escape') dismissAll(); });
     })();
-${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ''}${scrollingDeck ? SCROLLING_SCRIPT : ''}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ''}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ''}${hasEquations(presentation) ? equationDeckScript() : ''}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasOptics(presentation) ? diagramDeckScript() : ''}${hasPeriodic(presentation) ? periodicDeckScript() : ''}${hasGeometry(presentation) ? geometryDeckScript() : ''}${hasHarmonics(presentation) ? harmonicsDeckScript() : ''}${(presentation.slides || []).some(s => (s.elements || []).some(el => el.type === 'graph' || el.type === 'model' || el.type === 'molecule')) ? EMBED_SCALE_SCRIPT : ''}
+${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ''}${scrollingDeck ? SCROLLING_SCRIPT : ''}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ''}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ''}${hasEquations(presentation) ? equationDeckScript() : ''}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasOptics(presentation) ? diagramDeckScript() : ''}${hasPeriodic(presentation) ? periodicDeckScript() : ''}${hasGeometry(presentation) ? geometryDeckScript() : ''}${hasHarmonics(presentation) ? harmonicsDeckScript() : ''}${pollDeckScript(presentation, opts.live)}${(presentation.slides || []).some(s => (s.elements || []).some(el => el.type === 'graph' || el.type === 'model' || el.type === 'molecule')) ? EMBED_SCALE_SCRIPT : ''}
 
 ${(() => {
   const overviewLayout = presentation.overviewLayout || 'linear'
@@ -1511,6 +1521,7 @@ function generatePrintHTML(presentation) {
       ...(slide.elements || []).flatMap(el => geometrySteps(el).map(([step]) => step)),
       ...(slide.elements || []).flatMap(el => periodicSteps(el).map(([step]) => step)),
       ...(slide.elements || []).flatMap(el => harmonicsSteps(el).map(([step]) => step)),
+      ...(slide.elements || []).filter(el => el.type === 'poll').flatMap(el => pollStepNumbers(el)),
     ])].sort((a, b) => a - b)
     pages.push({ slide, slideIndex, maxIdx: -Infinity, first: true })           // initial: no fragments
     fragIndices.forEach(idx => pages.push({ slide, slideIndex, maxIdx: idx }))
@@ -1599,6 +1610,10 @@ function generatePrintHTML(presentation) {
           // As at this page's step; a scrolling slide's page, all of it
           const at = maxIdx === Infinity ? null : ganttStepAt(el, maxIdx)
           return `<div data-gt-at-page="${at ?? 'all'}" style="${style.replace('overflow:hidden;', 'overflow:visible;')}${vis}">${ganttSvg(el, at == null || !ganttSteps(el).length ? {} : { step: at })}</div>`
+        }
+        if (el.type === 'poll') {
+          const { revealAt } = pollSteps(el)
+          return `<div style="${style}${vis}${globalFont ? `font-family:${cssValue(globalFont)};` : ''}">${pollMarkup(pollModel(el), { state: revealAt && maxIdx >= revealAt ? 'revealed' : 'static', box: pollBox(el) })}</div>`
         }
         if (el.type === 'raydiagram') {
           // As at this page's step; a scrolling slide's page, all of it
@@ -1994,34 +2009,72 @@ export function presentInWindow(presentation, { annotationSet } = {}) {
 }
 
 // The page around a live-presented deck, which is signed in (its origin is
-// this site's): tells the server each slide the deck shows, and shows how many
-// are watching, here and in the editor (window.__liveViewerCount). Injected
-// as source text.
+// this site's): tells the server each slide the deck shows and the poll on
+// it (pollElement.js), hears the votes and hands them to the deck, and shows
+// the session's code and how many are watching, here and in the editor
+// (window.__liveViewerCount). Injected as source text.
 export function relayLiveSlides(config, frame) {
   // Under the deck's Fullscreen button
   const badge = document.createElement('div')
   badge.style.cssText = 'position:fixed;top:56px;right:12px;z-index:99999;background:rgba(239,68,68,0.9);color:white;padding:6px 12px;border-radius:20px;font-family:-apple-system,sans-serif;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;pointer-events:none;'
-  badge.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:white;animation:pp-live-pulse 1.5s infinite;display:inline-block"></span> LIVE <span class="pp-live-count" style="opacity:0.8">0 viewers</span>'
+  badge.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:white;animation:pp-live-pulse 1.5s infinite;display:inline-block"></span> LIVE <span class="pp-live-code" style="font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:0.08em"></span> <span class="pp-live-count" style="opacity:0.8">0 viewers</span> <span class="pp-live-problem"></span>'
+  badge.querySelector('.pp-live-code').textContent = config.sessionId
   const style = document.createElement('style')
   style.textContent = '@keyframes pp-live-pulse{0%,100%{opacity:1}50%{opacity:0.4}}'
   document.head.appendChild(style)
   document.body.appendChild(badge)
+  const base = `${window.location.origin}/api/live/${encodeURIComponent(config.sessionId)}`
+  const showViewers = n => {
+    badge.querySelector('.pp-live-count').textContent = `${n} viewer${n !== 1 ? 's' : ''}`
+    try { if (window.opener && window.opener.__liveViewerCount) window.opener.__liveViewerCount(n) } catch {}
+  }
+  // The open poll's votes, from the server to the deck
+  const take = data => {
+    if (!data) return
+    if (typeof data.viewers === 'number') showViewers(data.viewers)
+    if (data.poll) frame.contentWindow.postMessage({ type: 'parallax-poll-results', id: data.poll.id, counts: data.poll.counts, voters: data.poll.voters }, '*')
+  }
+  // What the deck says goes to the server one at a time, in order
+  const waiting = []
+  let sending = false
+  const next = () => {
+    const task = waiting.shift()
+    sending = !!task
+    if (task) task().catch(() => {}).then(next)
+  }
+  const post = (path, body, done) => {
+    waiting.push(() => fetch(base + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(r => r.json()).then(data => {
+        badge.querySelector('.pp-live-problem').textContent = data.error ? `· ${data.error}` : ''
+        if (!data.error) done(data)
+      }))
+    if (!sending) next()
+  }
   window.addEventListener('message', e => {
-    if (e.source !== frame.contentWindow || e.data?.type !== 'parallax-deck' || !Number.isInteger(e.data.slide) || e.data.slide < 0) return
-    fetch(`${window.location.origin}/api/live/${encodeURIComponent(config.sessionId)}/slide`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ flatIndex: e.data.slide }),
-    }).then(r => r.json()).then(data => {
-      const n = data.viewers || 0
-      badge.querySelector('.pp-live-count').textContent = `${n} viewer${n !== 1 ? 's' : ''}`
-      try { if (window.opener && window.opener.__liveViewerCount) window.opener.__liveViewerCount(n) } catch {}
-    }).catch(() => {})
+    if (e.source !== frame.contentWindow || !e.data) return
+    const { type } = e.data
+    if (type === 'parallax-deck' && Number.isInteger(e.data.slide) && e.data.slide >= 0) {
+      post('/slide', { flatIndex: e.data.slide }, data => showViewers(data.viewers || 0))
+    } else if (type === 'parallax-poll') {
+      post('/poll', { poll: e.data.poll, state: e.data.state }, take)
+    }
   })
+  if (window.EventSource) {
+    const feed = new window.EventSource(`${base}/presenter`)
+    feed.onmessage = e => {
+      const data = JSON.parse(e.data)
+      if (data.type === 'ended') return feed.close()
+      if (data.type === 'results') take(data)
+    }
+  }
 }
 
-export function livePresentInWindow(presentation, sessionId, onViewerCount) {
-  const deck = localizeLibraries(generateRevealHTML(presentation, { bridge: true }))
+// The Present window of a live session: its polls say where to answer them,
+// with `qr`, the address as a QR code's SVG (utils/joinQr.js)
+export function livePresentInWindow(presentation, sessionId, onViewerCount, { qr = '' } = {}) {
+  const url = `${window.location.origin}/j/${sessionId}`
+  const join = { url, shown: url.replace(/^https?:\/\//, ''), code: sessionId, qr }
+  const deck = localizeLibraries(generateRevealHTML(presentation, { bridge: true, live: { join } }))
   const win = openDeckWindow(deck, { title: presentation.title, script: `(${relayLiveSlides.toString()})(${scriptValue({ sessionId })}, frame)` })
   if (onViewerCount) window.__liveViewerCount = onViewerCount
   return win

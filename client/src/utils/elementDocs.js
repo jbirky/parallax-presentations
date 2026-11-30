@@ -11,7 +11,7 @@
 import {
   Type, Spline, Image, Shapes, Star, CircleDot, Pencil, Table2, Sigma, Hexagon, Code2, Hash, Variable,
   Video, Music, Box, FileCode, Clock, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend,
-  Activity, ChartGantt, Aperture, DraftingCompass, FlaskConical, Grid3x3, Globe, Puzzle,
+  Activity, ChartGantt, Aperture, DraftingCompass, FlaskConical, Grid3x3, Globe, Puzzle, Vote,
 } from 'lucide-react'
 
 export const ELEMENT_DOCS = {
@@ -35,6 +35,7 @@ export const ELEMENT_DOCS = {
   html: { name: 'HTML embed', plural: 'HTML embeds', icon: FileCode, page: 'tutorials/html-embeds', section: 'html-d3-embed' },
   p5: { name: 'p5.js sketch', plural: 'p5.js sketches', icon: Code2, page: 'tutorials/html-embeds', section: 'p5-js-sketches' },
   timeline: { name: 'Timeline', icon: Clock, page: 'tutorials/interactive-slides', section: 'timelines-of-events' },
+  poll: { name: 'Poll', icon: Vote, page: 'tutorials/live-polls' },
   graph: { name: 'Graph', icon: ChartSpline, page: 'tutorials/graphs' },
   feynman: { name: 'Feynman diagram', plural: 'Feynman diagrams', icon: Atom, page: 'tutorials/feynman-diagrams' },
   circuit: { name: 'Circuit', icon: CircuitBoard, page: 'tutorials/circuit-diagrams' },

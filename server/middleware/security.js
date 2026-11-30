@@ -124,6 +124,37 @@ const deckPageLimiter = rateLimit({
   message: 'Too many requests, please try again later',
 })
 
+// Live presenting (services/live-sessions.js). The presenter's window posts
+// each slide and poll; a room of phones may share one address, so what the
+// audience does is limited per address generously, and votes per phone
+const presenterLimiter = rateLimit({
+  windowMs: 5 * 60 * 1000,
+  max: IS_CLOUD ? 1200 : 0,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: userOrIpKey,
+  skip: () => !IS_CLOUD,
+  message: { error: 'Too many requests, please slow down' },
+})
+const liveAudienceLimiter = rateLimit({
+  windowMs: 5 * 60 * 1000,
+  max: IS_CLOUD ? 6000 : 0,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: clientIpKey,
+  skip: () => !IS_CLOUD,
+  message: { error: 'Too many requests from this network, please try again in a few minutes' },
+})
+const liveVoteLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: IS_CLOUD ? 30 : 0,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: req => 'vote:' + require('crypto').createHash('sha256').update(`${req.params.sessionId}:${String(req.body?.voter || '')}`).digest('hex').slice(0, 32),
+  skip: () => !IS_CLOUD,
+  message: { error: 'That’s a lot of votes at once. Wait a moment.' },
+})
+
 // AI collaborator links (server/mcp), counted per link, not per address:
 // every Claude user's requests come from Anthropic's few addresses
 const crypto = require('crypto')
@@ -301,6 +332,9 @@ module.exports = {
   sourceFetchLimiter,
   pluginImportLimiter,
   deckPageLimiter,
+  presenterLimiter,
+  liveAudienceLimiter,
+  liveVoteLimiter,
   mcpLinkLimiter,
   mcpMissLimiter,
   mcpTokenLimiter,

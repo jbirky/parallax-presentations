@@ -20,7 +20,7 @@ const KINDS = {
   molecule: ['molecule', 'molecules'], model: ['3D model', '3D models'], feynman: ['Feynman diagram', 'Feynman diagrams'], circuit: ['circuit', 'circuits'],
   logic: ['logic diagram', 'logic diagrams'], freebody: ['free-body diagram', 'free-body diagrams'], venn: ['Venn diagram', 'Venn diagrams'],
   timing: ['timing diagram', 'timing diagrams'], gantt: ['Gantt chart', 'Gantt charts'], raydiagram: ['ray diagram', 'ray diagrams'], geometry: ['geometry construction', 'geometry constructions'], periodic: ['periodic table', 'periodic tables'],
-  harmonics: ['spherical harmonic', 'spherical harmonics'], timeline: ['timeline', 'timelines'], text3d: ['3D text', '3D text'], textpath: ['text on a path', 'texts on paths'],
+  poll: ['poll', 'polls'], harmonics: ['spherical harmonic', 'spherical harmonics'], timeline: ['timeline', 'timelines'], text3d: ['3D text', '3D text'], textpath: ['text on a path', 'texts on paths'],
   drawing: ['drawing', 'drawings'], icon: ['icon', 'icons'], callout: ['callout', 'callouts'], markdown: ['Markdown block', 'Markdown blocks'], p5: ['p5.js sketch', 'p5.js sketches'],
 }
 // The kinds a reader looks for first; text boxes and shapes come last

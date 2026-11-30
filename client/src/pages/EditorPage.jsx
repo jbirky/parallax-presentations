@@ -16,7 +16,7 @@ import Table from '@tiptap/extension-table'
 import TableRow from '@tiptap/extension-table-row'
 import TableHeader from '@tiptap/extension-table-header'
 import TableCell from '@tiptap/extension-table-cell'
-import { ChevronLeft, Pencil, List, ChevronDown, Play, Timer, ListChecks, Github, Settings, Check, X, Search, Share2, CloudUpload, Bot, Video, Music, Clock, History, Monitor, FileText, Users, Type, Box, Code2, Star, Minus, LayoutGrid, Puzzle, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend, Activity, ChartGantt, Aperture, DraftingCompass, FlaskConical, Grid3x3, Globe, FileCode } from 'lucide-react'
+import { ChevronLeft, Vote, Pencil, List, ChevronDown, Play, Timer, ListChecks, Github, Settings, Check, X, Search, Share2, CloudUpload, Bot, Video, Music, Clock, History, Monitor, FileText, Users, Type, Box, Code2, Star, Minus, LayoutGrid, Puzzle, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend, Activity, ChartGantt, Aperture, DraftingCompass, FlaskConical, Grid3x3, Globe, FileCode } from 'lucide-react'
 import { api, getAuthToken } from '../utils/api'
 import { connectLive } from '../utils/liveDeck'
 import { peersFrom, distinctPeople, peopleBySlide, elementsInUse, editorOf, shouldLetGo, editingMessage } from '../utils/presence'
@@ -98,6 +98,8 @@ import { FREEBODY_FIELDS } from '../utils/freebodySolve'
 import { defaultVenn, vennBox, VENN_FIELDS } from '../utils/vennDiagram'
 import TimingEditorModal from '../components/TimingEditorModal'
 import GanttEditorModal from '../components/GanttEditorModal'
+import { defaultPoll } from '../utils/pollElement'
+import { joinQr } from '../utils/joinQr'
 import OpticsEditorModal from '../components/OpticsEditorModal'
 import { defaultTiming, timingBox, TIMING_FIELDS } from '../utils/timingDiagram'
 import { defaultGantt, ganttBox, GANTT_FIELDS } from '../utils/ganttChart'
@@ -2154,6 +2156,22 @@ function draw() {
     setSelectedElementIds([newElements[1].id])
   }, [currentSlide, slideW, slideH])
 
+  // A poll the audience answers on their phones during Live Present; a quiz
+  // marks its correct answer, revealed at a click
+  const addPoll = useCallback((quiz) => {
+    const top = Math.max(0, ...(currentSlide?.elements || []).map(el => el.zIndex || 0))
+    const newEl = {
+      id: crypto.randomUUID(), type: 'poll', x: 80, y: Math.round(slideH * 0.26), width: slideW - 160, height: Math.round(slideH * 0.64), zIndex: top + 1,
+      ...defaultPoll(),
+      ...(quiz && { question: 'Which one is right?', options: ['The first', 'The second', 'The third'], correct: [0] }),
+    }
+    setPresentation(prev => {
+      if (!prev) return prev
+      return { ...prev, slides: prev.slides.map((s, i) => i === currentSlideIndexRef.current ? { ...s, elements: [...(s.elements || []), newEl] } : s) }
+    })
+    setSelectedElementIds([newEl.id])
+  }, [currentSlide, slideW, slideH])
+
   // A hotspot: a marker whose hover shows a card; the marker is selected, so
   // its On hover shows how
   const addHotspot = useCallback(() => {
@@ -3362,6 +3380,10 @@ function draw() {
       { label: 'Hotspot', icon: glyph('ⓘ'), title: 'A marker that shows a card while the pointer is over it', action: addHotspot },
       { label: 'Flip card', icon: glyph('↻'), title: 'A card that turns over when clicked', action: () => addStatePreset(buildFlipCard, 0) },
       { label: 'Quiz', icon: glyph('✓'), title: 'A question with answers that turn green or red when clicked', action: () => addStatePreset(buildQuiz, 1) },
+      { label: 'Audience poll', icon: <Vote size={14} />, title: 'A question the audience answers on their phones during Live Present', keywords: 'live vote survey question phones clicker quiz', items: [
+        { label: 'Poll', action: () => addPoll(false) },
+        { label: 'Quiz with a correct answer', action: () => addPoll(true) },
+      ] },
       { label: 'Timeline', icon: <Clock size={14} />, title: 'Dates and events', action: addTimelineElement },
     ] },
     { heading: 'Embed', docs: 'html-embeds', items: [
@@ -3852,7 +3874,7 @@ function draw() {
                             const { sessionId, url } = await api.startLiveSession(presentationId)
                             setLiveSession({ sessionId, url })
                             setLiveViewers(0)
-                            livePresentInWindow(presentation, sessionId, (count) => setLiveViewers(count))
+                            livePresentInWindow(presentation, sessionId, (count) => setLiveViewers(count), { qr: joinQr(`${window.location.origin}/j/${sessionId}`) })
                           } catch (e) {
                             alert('Failed to start live session: ' + e.message)
                           }
@@ -3863,6 +3885,11 @@ function draw() {
                         </span>
                         {liveSession ? 'Stop Live Session' : 'Live Present'}
                       </button>
+                      {liveSession && (
+                        <div style={{ padding: '2px 12px 8px', fontSize: 11.5, color: 'var(--text-muted)', userSelect: 'text' }}>
+                          Phones answer at {window.location.host}/j/<strong style={{ letterSpacing: '0.08em', textTransform: 'uppercase' }}>{liveSession.sessionId}</strong>
+                        </div>
+                      )}
                     </>
                   )}
                 </div>

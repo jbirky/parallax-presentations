@@ -15,6 +15,7 @@ import { freebodyTikz, freebodySteps } from '../utils/freebodyDiagram'
 import { vennTikz, vennSteps, vennExprTex } from '../utils/vennDiagram'
 import { timingSteps } from '../utils/timingDiagram'
 import { ganttSteps, ganttMermaid } from '../utils/ganttChart'
+import PollSettings from './PollSettings'
 import { opticsSteps, opticsTikz } from '../utils/opticsDiagram'
 import { geometrySteps, geometryTikz } from '../utils/geometryDiagram'
 import { SHAPES } from '../utils/shapeUtils'
@@ -331,7 +332,7 @@ const ELEMENT_NAMES = {
   equation: 'Interactive equation', timeline: 'Timeline', graph: 'Graph', tikz: 'TikZ diagram', diagram: 'Diagram',
   feynman: 'Feynman diagram', circuit: 'Circuit diagram', logic: 'Logic diagram', freebody: 'Free-body diagram',
   venn: 'Venn diagram', timing: 'Timing diagram', gantt: 'Gantt chart', raydiagram: 'Ray diagram', geometry: 'Geometry construction', molecule: 'Molecule',
-  periodic: 'Periodic table', harmonics: 'Spherical harmonics',
+  periodic: 'Periodic table', harmonics: 'Spherical harmonics', poll: 'Poll',
 }
 export function elementName(el) {
   if (el?.type === 'graph' && el.dims === 3) return '3D graph'
@@ -801,6 +802,9 @@ export default function PropertiesPanel({ slide, selectedElement, pluginInfo = n
               <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: 0 }}>The canvas shows every cycle. Double-click to edit it.</p>
             </div>
           )}
+
+          {/* Poll */}
+          {selectedElement.type === 'poll' && <PollSettings element={selectedElement} onUpdate={onUpdateElement} />}
 
           {/* Gantt chart */}
           {selectedElement.type === 'gantt' && (

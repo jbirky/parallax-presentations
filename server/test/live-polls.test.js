@@ -1,0 +1,250 @@
+// Audience polls in live sessions (services/live-sessions.js). The session
+// itself is tested without a database; the routes, and what a restart keeps,
+// against the Postgres in TEST_DATABASE_URL, as helpers.js describes (they're
+// skipped without it).
+
+const { describe, it, before, after } = require('node:test')
+const assert = require('node:assert/strict')
+const { EventEmitter } = require('events')
+const { DB, DB_UNVERIFIED, startCloudServer, until } = require('./helpers')
+const { createLiveSessions, cleanPoll, publicPoll, LiveError } = require('../services/live-sessions')
+const joinPage = require('../services/join-page')
+
+const quiz = { id: 'q1', question: 'Which curve slopes down?', options: ['Supply', 'Demand', 'Neither'], correct: [1] }
+const survey = { id: 'p2', question: 'Pick your fruit', options: ['Strawberry', 'Blueberry'], multiple: true }
+const phone = n => `voter-${String(n).padStart(12, '0')}`
+const refused = (status, words) => err => err instanceof LiveError && err.status === status && words.test(err.message)
+
+// A stream's response, keeping what's written to it
+function fakeStream() {
+  const sent = []
+  const res = { setHeader() {}, flushHeaders() {}, end() { res.ended = true }, write: text => sent.push(text) }
+  const req = new EventEmitter()
+  const events = () => sent.filter(t => t.startsWith('data: ')).map(t => JSON.parse(t.slice(6)))
+  return { res, req, sent, events, last: type => events().filter(e => e.type === type).at(-1) }
+}
+
+describe('a poll', () => {
+  it('is checked before it opens', () => {
+    assert.deepEqual(cleanPoll(quiz), { ...quiz, multiple: false, showResults: 'live' })
+    for (const bad of [null, { ...quiz, id: 'no spaces' }, { ...quiz, options: ['one'] }, { ...quiz, options: Array(11).fill('x') },
+      { ...quiz, question: 'x'.repeat(501) }, { ...quiz, correct: [3] }, { ...quiz, correct: [1, 1] }]) {
+      assert.throws(() => cleanPoll(bad), LiveError)
+    }
+  })
+
+  it('keeps its votes and answers from the audience until it may show them', () => {
+    const poll = { ...cleanPoll(quiz), state: 'open', votes: new Map([['a', [1]], ['b', [0]]]) }
+    assert.deepEqual(publicPoll(poll), { id: 'q1', question: quiz.question, options: quiz.options, multiple: false, state: 'open', quiz: true })
+    assert.deepEqual(publicPoll({ ...poll, state: 'closed' }).counts, [1, 1, 0])
+    assert.equal(publicPoll({ ...poll, state: 'closed' }).correct, undefined)
+    assert.deepEqual(publicPoll({ ...poll, state: 'revealed' }).correct, [1])
+  })
+})
+
+describe('a live session, in memory', () => {
+  let live
+  before(() => { live = createLiveSessions({ pingMs: 15, pushMs: 30 }) })
+  after(() => live.close())
+  const start = plan => live.start({ presentationId: 'deck', userId: 'me', plan })
+
+  it('takes one answer a phone, replaced by its next, while the poll is open', async () => {
+    const s = await start('free')
+    assert.match(s.code, /^[a-z2-9]{6}$/)
+    await assert.rejects(live.vote(s, { poll: 'q1', voter: phone(1), choices: [0] }), refused(409, /isn’t open/))
+    await live.setPoll(s, quiz, 'open')
+    await live.vote(s, { poll: 'q1', voter: phone(1), choices: [0] })
+    await live.vote(s, { poll: 'q1', voter: phone(1), choices: [1] })
+    await live.vote(s, { poll: 'q1', voter: phone(2), choices: [1] })
+    assert.deepEqual(live.view(s).poll, { id: 'q1', state: 'open', counts: [0, 2, 0], voters: 2 })
+    // never the phone's id itself
+    assert.equal([...s.voters].some(v => v.includes('voter-')), false)
+    for (const choices of [[], [3], [0, 1], [1.5], 'x']) {
+      await assert.rejects(live.vote(s, { poll: 'q1', voter: phone(3), choices }), LiveError)
+    }
+    await assert.rejects(live.vote(s, { poll: 'q1', voter: 'short', choices: [0] }), refused(400, /voter id/))
+    await live.setPoll(s, quiz, 'closed')
+    await assert.rejects(live.vote(s, { poll: 'q1', voter: phone(3), choices: [0] }), refused(409, /closed/))
+  })
+
+  it('takes several choices where the poll allows them, and keeps votes as the presenter moves on and back', async () => {
+    const s = await start()
+    await live.setPoll(s, survey, 'open')
+    await live.vote(s, { poll: 'p2', voter: phone(1), choices: [1, 0] })
+    await live.setPoll(s, null)
+    await assert.rejects(live.vote(s, { poll: 'p2', voter: phone(2), choices: [0] }), refused(409, /isn’t open/))
+    await live.setPoll(s, survey, 'open')
+    assert.deepEqual(live.view(s).poll.counts, [1, 1])
+    // new options start the votes again
+    await live.setPoll(s, { ...survey, options: ['Cherry', 'Blueberry'] }, 'open')
+    assert.deepEqual(live.view(s).poll.counts, [0, 0])
+    await assert.rejects(live.setPoll(s, survey, 'paused'), LiveError)
+  })
+
+  it('stops at its plan’s number of voters, but lets them change their answers', async () => {
+    const s = await start('free')
+    assert.equal(s.maxVoters, 50)
+    assert.equal((await start('pro')).maxVoters, 500)
+    await live.setPoll(s, quiz, 'open')
+    for (let n = 0; n < 50; n++) await live.vote(s, { poll: 'q1', voter: phone(n), choices: [1] })
+    await assert.rejects(live.vote(s, { poll: 'q1', voter: phone(50), choices: [1] }), refused(403, /50 people/))
+    await live.vote(s, { poll: 'q1', voter: phone(0), choices: [2] })
+    assert.deepEqual(live.view(s).poll.counts, [0, 49, 1])
+  })
+
+  it('tells the audience the question and the presenter the votes, a little while apart, with a ping to keep streams open', async () => {
+    const s = await start()
+    const viewer = fakeStream(), presenter = fakeStream()
+    live.watch(s, viewer.req, viewer.res)
+    live.present(s, presenter.req, presenter.res)
+    assert.deepEqual(viewer.last('init'), { type: 'init', currentSlide: 0, unlocked: [0], viewers: 1, poll: null })
+    await live.setPoll(s, quiz, 'open')
+    assert.equal(viewer.last('poll').poll.question, quiz.question)
+    assert.equal('correct' in viewer.last('poll').poll, false)
+    const before = presenter.events().length
+    for (let n = 0; n < 10; n++) await live.vote(s, { poll: 'q1', voter: phone(n), choices: [1] })
+    await until(() => presenter.last('results')?.poll?.voters === 10, 'the votes to reach the presenter')
+    assert.ok(presenter.events().length - before < 5, 'votes were sent together')
+    // the audience isn't told of every vote or arrival
+    assert.deepEqual([...new Set(viewer.events().map(e => e.type))], ['init', 'poll'])
+    await until(() => viewer.sent.includes(': ping\n\n') && presenter.sent.includes(': ping\n\n'), 'a ping')
+    viewer.req.emit('close')
+    await until(() => presenter.last('results').viewers === 0, 'the viewer to leave')
+    await live.end(s)
+    assert.equal(presenter.last('ended').type, 'ended')
+    assert.equal(presenter.res.ended, true)
+    assert.equal(await live.get(s.code), null)
+  })
+
+  it('has no session for what isn’t a code', async () => {
+    for (const code of [undefined, '', 'ABCDEF', '../etc', 'zzzzzz']) assert.equal(await live.get(code), null)
+  })
+})
+
+describe('the phone’s page', () => {
+  it('is one page for every session, whose script parses and writes no HTML', () => {
+    const html = joinPage()
+    assert.match(html, /<meta name="viewport"/)
+    const script = /<script>([\s\S]*)<\/script>/.exec(html)[1]
+    assert.doesNotThrow(() => new Function(script))
+    assert.doesNotMatch(script, /innerHTML|insertAdjacentHTML|document\.write/)
+  })
+})
+
+// Reads a stream of server-sent events from the server
+async function listen(url, headers = {}) {
+  const abort = new AbortController()
+  const res = await fetch(url, { headers, signal: abort.signal })
+  const events = []
+  if (res.ok) {
+    ;(async () => {
+      let buffer = ''
+      for await (const chunk of res.body) {
+        buffer += Buffer.from(chunk).toString()
+        let end
+        while ((end = buffer.indexOf('\n\n')) >= 0) {
+          const block = buffer.slice(0, end)
+          buffer = buffer.slice(end + 2)
+          if (block.startsWith('data: ')) events.push(JSON.parse(block.slice(6)))
+        }
+      }
+    })().catch(() => {})
+  }
+  return { status: res.status, events, close: () => abort.abort(), next: (match, what) => until(() => events.find(match), what) }
+}
+
+describe('live polls over the server', { skip: DB ? false : 'TEST_DATABASE_URL is not set' }, () => {
+  let t, call, owner, stranger, deck, storage
+  const streams = []
+  const open = async (...args) => { const s = await listen(...args); streams.push(s); return s }
+
+  before(async () => {
+    t = await startCloudServer()
+    call = t.call
+    ;[owner, stranger] = ['owner', 'stranger'].map(t.user)
+    for (const who of [owner, stranger]) assert.equal((await call(who, 'GET', '/api/me')).status, 200)
+    deck = await t.createDeck(owner, 'Polled talk', {
+      slides: [{ id: 's1', elements: [{ id: 'q1', type: 'poll', x: 0, y: 0, width: 800, height: 400, ...quiz }] }],
+    })
+    const PgStorage = require('../storage/pg-storage')
+    storage = new PgStorage(DB_UNVERIFIED)
+  })
+
+  after(async () => {
+    for (const s of streams) s.close()
+    await storage?.pool.end()
+    await t?.stop()
+  })
+
+  it('runs a poll from the owner’s presenter window to phones that aren’t signed in, and back', async () => {
+    assert.equal((await call(stranger, 'POST', `/api/presentations/${deck}/live/start`)).status, 404)
+    const started = (await call(owner, 'POST', `/api/presentations/${deck}/live/start`)).body
+    assert.equal(started.joinUrl, `/j/${started.sessionId}`)
+    assert.equal(started.maxVoters, 50)
+    const at = `/api/live/${started.sessionId}`
+
+    const phoneFeed = await open(t.base + `${at}/stream`)
+    assert.equal(phoneFeed.status, 200)
+    await phoneFeed.next(e => e.type === 'init', 'the phone to join')
+    // only the presenter opens polls and hears votes
+    assert.equal((await call(stranger, 'POST', `${at}/poll`, { poll: quiz, state: 'open' })).status, 404)
+    assert.equal((await call(null, 'POST', `${at}/poll`, { poll: quiz, state: 'open' })).status, 401)
+    assert.equal((await open(t.base + `${at}/presenter`, { 'X-Test-User': stranger })).status, 404)
+    const presenter = await open(t.base + `${at}/presenter`, { 'X-Test-User': owner })
+
+    assert.equal((await call(owner, 'POST', `${at}/poll`, { poll: quiz, state: 'open' })).status, 200)
+    const asked = await phoneFeed.next(e => e.type === 'poll' && e.poll, 'the question')
+    assert.deepEqual(asked.poll.options, quiz.options)
+    assert.equal(asked.poll.correct, undefined)
+
+    const vote = (n, choices) => call(null, 'POST', `${at}/vote`, { poll: 'q1', voter: phone(n), choices })
+    assert.deepEqual((await vote(1, [1])).body, { choices: [1] })
+    assert.equal((await vote(2, [0])).status, 200)
+    assert.equal((await vote(2, [1])).status, 200)
+    assert.equal((await vote(3, [7])).status, 400)
+    await presenter.next(e => e.poll?.voters === 2 && e.poll.counts[1] === 2, 'both votes')
+
+    // a restart keeps the session, its question and its votes
+    const restarted = createLiveSessions({ storage })
+    const again = await restarted.get(started.sessionId)
+    assert.deepEqual(restarted.view(again).poll, { id: 'q1', state: 'open', counts: [0, 2, 0], voters: 2 })
+    assert.equal(again.userId, await t.userId(owner))
+    await restarted.vote(again, { poll: 'q1', voter: phone(2), choices: [2] })
+    assert.deepEqual(restarted.view(again).poll.counts, [0, 1, 1])
+    restarted.close()
+
+    assert.equal((await call(owner, 'POST', `${at}/poll`, { poll: quiz, state: 'revealed' })).status, 200)
+    const shown = await phoneFeed.next(e => e.poll?.state === 'revealed', 'the answer')
+    assert.deepEqual(shown.poll.correct, [1])
+    assert.equal((await vote(1, [0])).status, 409)
+    assert.equal((await call(owner, 'POST', `${at}/poll`, { poll: null })).status, 200)
+    await phoneFeed.next(e => e.type === 'poll' && e.poll === null, 'the question to leave')
+
+    // the audience's copy of the deck: the question, where to answer, and no answer
+    const page = await (await fetch(`${t.base}/live/${started.sessionId}`)).text()
+    assert.ok(page.includes(quiz.question))
+    assert.ok(page.includes(`/j/${started.sessionId}`))
+    assert.doesNotMatch(page, /"correct":\[1\]|data-poll-step=/)
+    assert.equal((await fetch(`${t.base}/j/${started.sessionId}`)).status, 200)
+
+    assert.equal((await call(stranger, 'POST', `/api/presentations/${deck}/live/stop`, { sessionId: started.sessionId })).status, 404)
+    assert.equal((await call(owner, 'POST', `/api/presentations/${deck}/live/stop`, { sessionId: started.sessionId })).status, 200)
+    await phoneFeed.next(e => e.type === 'ended', 'the end')
+    assert.equal((await call(null, 'GET', `${at}/status`)).status, 404)
+    assert.equal((await vote(1, [0])).status, 404)
+  })
+
+  it('deletes sessions, their polls and votes after 30 days', async () => {
+    const live = createLiveSessions({ storage })
+    const s = await live.start({ presentationId: deck, userId: await t.userId(owner), plan: 'free' })
+    await live.setPoll(s, quiz, 'open')
+    await live.vote(s, { poll: 'q1', voter: phone(9), choices: [0] })
+    const count = async () => (await t.pool.query('SELECT COUNT(*)::int AS n FROM live_votes WHERE code = $1', [s.code])).rows[0].n
+    await live.sweep()
+    assert.equal(await count(), 1)
+    await t.pool.query("UPDATE live_sessions SET started_at = NOW() - INTERVAL '31 days' WHERE code = $1", [s.code])
+    assert.ok(await live.sweep() >= 1)
+    assert.equal(await count(), 0)
+    live.close()
+  })
+})

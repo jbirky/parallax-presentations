@@ -76,6 +76,7 @@
       "text": "Presenting and sharing",
       "items": [
         { "text": "Presenting", "link": "tutorials/presenting" },
+        { "text": "Audience polls", "link": "tutorials/live-polls" },
         { "text": "Drawing on slides", "link": "tutorials/drawing-on-slides" },
         { "text": "Export and sharing", "link": "tutorials/export-sharing" },
         { "text": "Version history", "link": "tutorials/version-history" }
