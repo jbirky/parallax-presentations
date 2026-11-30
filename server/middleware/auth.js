@@ -3,29 +3,46 @@
 
 const IS_CLOUD = process.env.PARALLAX_MODE === 'cloud'
 const { PUBLIC_ORIGIN } = require('./security')
+const { authProvider } = require('../auth')
 
-let clerkMiddleware, requireAuth, getAuth
+// Who signs people in, in cloud mode: Clerk until the cutover, then Better
+// Auth (server/auth). AUTH_PROVIDER picks; null when self-hosted.
+const AUTH_PROVIDER = authProvider()
 
-if (IS_CLOUD) {
+let clerkMiddleware, getAuth
+
+if (AUTH_PROVIDER === 'clerk') {
   const clerk = require('@clerk/express')
   // Only sessions signed in on this site: prod and dev share a Clerk instance,
   // and a token taken on dev would otherwise work on prod
   clerkMiddleware = clerk.clerkMiddleware({ authorizedParties: [PUBLIC_ORIGIN] })
-  requireAuth = clerk.requireAuth()
   getAuth = clerk.getAuth
 }
 
-// Attaches req.userId to every request.
-// Cloud mode: extracts from Clerk JWT (rejects unauthenticated requests on protected routes).
-// Self-hosted mode: sets req.userId = null (single-user, no auth).
+// Attaches req.userId to every request: the provider's id for the signed-in
+// person (provisioning in index.js turns it into the account's UUID), or null.
+// Self-hosted mode: always null (single-user, no auth).
 function attachUserId(req, res, next) {
-  if (IS_CLOUD) {
+  if (AUTH_PROVIDER === 'clerk') {
     const auth = getAuth(req)
     req.userId = auth?.userId || null
   } else {
     req.userId = null
   }
   next()
+}
+
+// Better Auth: the bearer token from /api/session-token (server/auth/tokens.js).
+// A missing or bad token is no one, not an error, as with Clerk: guests and
+// public pages send none, and routes that need a user say so themselves.
+function attachBetterAuthUser(req, res, next) {
+  req.userId = null
+  const token = require('../auth/tokens').bearerToken(req)
+  if (!token) return next()
+  require('../auth/tokens').verifyToken(token, { origin: PUBLIC_ORIGIN })
+    .then(claims => { req.userId = claims.sub })
+    .catch(() => {})
+    .finally(() => next())
 }
 
 // Middleware that rejects unauthenticated requests in cloud mode.
@@ -37,24 +54,23 @@ function requireUser(req, res, next) {
 }
 
 // Returns the middleware stack to apply to the Express app.
-// Cloud mode: Clerk session parser → userId extractor.
-// Self-hosted: just the userId extractor (sets null).
 function authStack() {
-  if (IS_CLOUD) {
-    return [clerkMiddleware, attachUserId]
-  }
+  if (AUTH_PROVIDER === 'clerk') return [clerkMiddleware, attachUserId]
+  if (AUTH_PROVIDER === 'better-auth') return [attachBetterAuthUser]
   return [attachUserId]
 }
 
 // Each plan's limits, by plan id; kept up to date from the plans table
 const { PLAN_LIMITS } = require('../services/plans')
 
-// Admins are listed by Clerk user ID in ADMIN_USER_IDS (comma-separated).
-// Needs the Clerk ID the provisioning middleware keeps on req.authId.
+// Admins are listed in ADMIN_USER_IDS (comma-separated), by Parallax account
+// UUID, which stays the same across sign-in providers, or by Clerk user ID
+// while Clerk is the provider. Provisioning (index.js) sets req.authId and
+// turns req.userId into the account UUID.
 function isAdmin(req) {
-  if (!IS_CLOUD || !req.authId) return false
+  if (!IS_CLOUD || !req.authId || req.isGuest) return false
   const ids = (process.env.ADMIN_USER_IDS || '').split(',').map(s => s.trim()).filter(Boolean)
-  return ids.includes(req.authId)
+  return ids.includes(req.userId) || (AUTH_PROVIDER === 'clerk' && ids.includes(req.authId))
 }
 
-module.exports = { authStack, requireUser, isAdmin, IS_CLOUD, PLAN_LIMITS }
+module.exports = { authStack, requireUser, isAdmin, IS_CLOUD, AUTH_PROVIDER, PLAN_LIMITS }

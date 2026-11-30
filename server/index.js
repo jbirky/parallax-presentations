@@ -18,7 +18,7 @@ const PORT = process.env.PORT || 3002
 require('dotenv').config({ path: path.join(__dirname, '..', '.env') })
 const createStorage = require('./storage')
 const storage = createStorage()
-const { authStack, requireUser, isAdmin, IS_CLOUD, PLAN_LIMITS } = require('./middleware/auth')
+const { authStack, requireUser, isAdmin, IS_CLOUD, AUTH_PROVIDER, PLAN_LIMITS } = require('./middleware/auth')
 const { isR2Enabled, streamFromR2, putBufferToR2, deleteFromR2, deleteManyFromR2 } = require('./services/r2')
 const { handleUpload: r2Upload, deletePresentationAndFiles } = require('./services/upload-service')
 const { setUploadHeaders } = require('./utils/upload-headers')
@@ -137,10 +137,17 @@ if (IS_CLOUD && storage.query) {
   }
 }
 
-// The user a Clerk session token is for (the WebSocket has no Clerk middleware)
+// The account a sign-in token is for: the WebSocket has no auth middleware,
+// so it checks the token the browser sends for API requests itself (a Clerk
+// session token, or Better Auth's from /api/session-token)
 async function userIdForToken(token) {
-  const { verifyToken } = require('@clerk/express')
-  const { sub } = await verifyToken(token, { secretKey: process.env.CLERK_SECRET_KEY, authorizedParties: [PUBLIC_ORIGIN] })
+  let sub
+  if (AUTH_PROVIDER === 'better-auth') {
+    ({ sub } = await require('./auth/tokens').verifyToken(token, { origin: PUBLIC_ORIGIN }))
+  } else {
+    const { verifyToken } = require('@clerk/express')
+    ;({ sub } = await verifyToken(token, { secretKey: process.env.CLERK_SECRET_KEY, authorizedParties: [PUBLIC_ORIGIN] }))
+  }
   const { rows } = await storage.query('SELECT id FROM users WHERE auth_id = $1', [sub])
   return rows[0]?.id || null
 }
@@ -218,6 +225,17 @@ if (IS_CLOUD) {
       res.status(500).json({ error: 'Failed' })
     }
   })
+}
+
+// Better Auth's own routes (server/auth) when it is the sign-in provider:
+// sign-in, the Google and GitHub callbacks, sign-out and the session; and the
+// session's bearer token for API requests. Before express.json(): Better Auth
+// reads request bodies itself.
+if (AUTH_PROVIDER === 'better-auth' && storage.pool) {
+  const { getAuth } = require('./auth')
+  const { toNodeHandler } = require('better-auth/node')
+  app.all('/api/auth/*', toNodeHandler(getAuth({ pool: storage.pool, origin: PUBLIC_ORIGIN })))
+  app.get('/api/session-token', require('./auth/tokens').sessionTokenRoute({ getAuth, origin: PUBLIC_ORIGIN }))
 }
 
 app.use(express.json({ limit: '10mb' }))
@@ -631,46 +649,54 @@ app.get(['/.well-known/oauth-authorization-server', '/.well-known/oauth-authoriz
   }
 })
 
-// Auth: in cloud mode, parses Clerk session and attaches req.userId
-// In self-hosted mode, sets req.userId = null (no-op)
+// Auth: in cloud mode, reads the sign-in (Clerk's session, or Better Auth's
+// bearer token) and attaches req.userId. Self-hosted: req.userId = null.
 authStack().forEach(mw => app.use(mw))
 
-// Signed-in users' account id and plan by Clerk ID, for CACHE_TTL. A plan
+// Signed-in users' account id and plan by auth ID, for PROVISION_TTL. A plan
 // change, from an admin or a Stripe webhook, drops the account's entry.
 const provisionCache = new Map()
 
-// User provisioning (cloud mode only): maps Clerk auth ID → internal UUID.
-// On first authenticated request, creates a row in the users table.
+// User provisioning (cloud mode only): maps the provider's auth ID (Clerk's
+// or Better Auth's) → internal UUID. On first authenticated request, creates
+// a row in the users table.
 let clerkClient = null
-if (IS_CLOUD) {
+if (AUTH_PROVIDER === 'clerk') {
   try { clerkClient = require('@clerk/express').clerkClient } catch {}
 }
 const PROVISION_TTL = 5 * 60 * 1000
 
-// The account for a Clerk ID, { id, plan }, made the first time that person
+// The account for an auth ID, { id, plan }, made the first time that person
 // signs in: by the middleware below, or by an app signing them in to /mcp
-// (server/mcp/oauth.js)
-async function provisionClerkUser(clerkId) {
-  const cached = provisionCache.get(clerkId)
+// (server/mcp/oauth.js, Clerk's ids). provider: who issued the id.
+async function provisionUser(authId, provider = AUTH_PROVIDER) {
+  const cached = provisionCache.get(authId)
   if (cached && Date.now() - cached.cachedAt < PROVISION_TTL) return cached
 
-  const { rows } = await storage.query('SELECT id, plan, plan_expires_at FROM users WHERE auth_id = $1', [clerkId])
+  const { rows } = await storage.query('SELECT id, plan, plan_expires_at FROM users WHERE auth_id = $1', [authId])
   if (rows.length) {
     let plan = rows[0].plan
     // Pro from invite rewards that has ended (services/invite-rewards.js)
     if (rows[0].plan_expires_at && rows[0].plan_expires_at <= new Date()
       && (await inviteRewards.expireRewards(storage, { userId: rows[0].id })).length) plan = 'free'
     const found = { id: rows[0].id, plan, cachedAt: Date.now() }
-    provisionCache.set(clerkId, found)
+    provisionCache.set(authId, found)
     return found
   }
 
-  let email = `${clerkId}@auth.local`
+  let email = `${authId}@auth.local`
   let name = ''
   let avatarUrl = ''
-  if (clerkClient) {
+  if (provider === 'better-auth') {
+    // Better Auth keeps the profile in its own table: no network call
+    const { rows: [profile] } = await storage.query('SELECT email, name, image FROM auth_user WHERE id = $1', [authId])
+    if (!profile) throw new Error('No Better Auth user for this token')
+    email = profile.email || email
+    name = profile.name || ''
+    avatarUrl = profile.image || ''
+  } else if (clerkClient) {
     try {
-      const cu = await clerkClient.users.getUser(clerkId)
+      const cu = await clerkClient.users.getUser(authId)
       email = cu.emailAddresses?.[0]?.emailAddress || email
       name = [cu.firstName, cu.lastName].filter(Boolean).join(' ')
       avatarUrl = cu.imageUrl || ''
@@ -678,22 +704,25 @@ async function provisionClerkUser(clerkId) {
   }
 
   const id = uuidv4()
-  await storage.query(
-    'INSERT INTO users (id, email, name, avatar_url, auth_provider, auth_id) VALUES ($1, $2, $3, $4, $5, $6)',
-    [id, email, name, avatarUrl, 'clerk', clerkId]
+  // Two first requests at once: the second finds the first's row
+  const { rows: [inserted] } = await storage.query(
+    `INSERT INTO users (id, email, name, avatar_url, auth_provider, auth_id) VALUES ($1, $2, $3, $4, $5, $6)
+     ON CONFLICT (auth_id) DO NOTHING RETURNING id`,
+    [id, email, name, avatarUrl, provider, authId]
   )
+  if (!inserted) return provisionUser(authId, provider)
   const made = { id, plan: 'free', cachedAt: Date.now() }
-  provisionCache.set(clerkId, made)
+  provisionCache.set(authId, made)
   return made
 }
 
 if (IS_CLOUD) {
   app.use(async (req, res, next) => {
     if (!req.userId) return next()
-    const clerkId = req.userId
-    req.authId = clerkId
+    const authId = req.userId
+    req.authId = authId
     try {
-      const account = await provisionClerkUser(clerkId)
+      const account = await provisionUser(authId)
       req.userId = account.id
       req.userPlan = account.plan
     } catch (err) {
@@ -3385,7 +3414,7 @@ const mcpDatasets = {
 // Apps signing in to /mcp with Clerk's OAuth (server/mcp/oauth.js); off
 // without a Clerk publishable key
 const mcpOAuth = IS_CLOUD && storage.query ? createOAuth({
-  storage, clerkClient, provision: provisionClerkUser,
+  storage, clerkClient, provision: authId => provisionUser(authId, 'clerk'),
   safeFetch: (...args) => require('./services/safe-fetch').safeFetch(...args),
 }) : null
 const mcpRoute = IS_CLOUD && storage.query ? createMcpRoute({ storage, origin: siteOrigin, collab, deckPage: mcpDeckPage, sandbox: DECK_PAGE_SANDBOX, localDir: DATA_DIR, createDeck: mcpCreateDeck, plugins: mcpPlugins, uploads: mcpUploads, datasetStore: mcpDatasets, oauth: mcpOAuth }) : null
