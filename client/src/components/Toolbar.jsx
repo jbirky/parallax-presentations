@@ -744,6 +744,7 @@ export default function Toolbar({
               <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
               <option value="'Fraunces', Georgia, serif">Fraunces</option>
               <option value="'Newsreader', Georgia, serif">Newsreader</option>
+              <option value="'Cinzel', Georgia, serif">Cinzel</option>
               <option value="Codystar, sans-serif">Codystar</option>
               <option value="'National Park', sans-serif">National Park</option>
               <option value="'Futura PT', Futura, 'Century Gothic', sans-serif">Futura</option>
