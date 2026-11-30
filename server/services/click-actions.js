@@ -307,9 +307,10 @@ function slideIdAttr(slide) {
 
 const SLIDE_LINK_RE = /#\/s-([A-Za-z0-9_-]+)/g
 
-// `slides` with their slide links and click actions pointed at new slide ids,
-// for slides copied under new ids (imported, or made from a template). Links
-// to slides not in `idMap` (old id → new id) are left as they are.
+// `slides` with their slide links, click actions and polls' next slides
+// (a choice poll's goTo) pointed at new slide ids, for slides copied under
+// new ids (imported, forked, or made from a template). Links to slides not
+// in `idMap` (old id → new id) are left as they are.
 function remapSlideLinks(slides, idMap) {
   const map = idMap instanceof Map ? idMap : new Map(Object.entries(idMap))
   const remapElement = el => {
@@ -320,6 +321,9 @@ function remapSlideLinks(slides, idMap) {
     }
     if (next.clickAction?.type === 'slide' && map.has(next.clickAction.slideId)) {
       next = { ...next, clickAction: { ...next.clickAction, slideId: map.get(next.clickAction.slideId) } }
+    }
+    if (next.type === 'poll' && Array.isArray(next.goTo) && next.goTo.some(id => map.has(id))) {
+      next = { ...next, goTo: next.goTo.map(id => (map.has(id) ? map.get(id) : id)) }
     }
     return next
   }

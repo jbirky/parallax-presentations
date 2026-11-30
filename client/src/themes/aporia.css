@@ -1,0 +1,543 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Copyright (c) 2026 Jessica Birky */
+
+/* The Aporia theme's stylesheet: philosophy and ethics, told through
+   thought experiments. Ink (#1c1b1f, text #2e2d33) on pale stone
+   (#efede7), signal red (#c0392b; #b03123 for text) for what's at stake
+   and steel blue (#2b5f8a) for links and the other way. Section slides
+   are a rail yard at night (#1a1c23). Headings in Newsreader, text in
+   Public Sans, labels, premises and code in Courier Prime (utils/themes.js:
+   the fonts and the text sizes, which the Themes panel's Text tab can
+   change).
+
+   It's scoped to .deck-theme-aporia, a class on the editor's canvas and
+   thumbnails, the presented deck's .reveal and the PDF's pages. In the
+   editor and the PDF the slide (.px-slide) carries the class too, so rules
+   about the slide itself name both. The editor loads it with the app
+   (main.jsx); presented decks and the PDF write it into their page
+   (utils/themeCss.js). Presented decks are drawn on reveal.js's white
+   theme.
+
+   The title slide is the trolley problem drawn as a line drawing along
+   its foot: a track, a switch with its lever, one person on the side
+   track and five ahead. Presented, the trolley rolls in and stops short
+   of the switch, once, in under a second, and the choice is left open;
+   everywhere else (the editor, thumbnails, the PDF, print, reduced
+   motion, reveal's overview) it's already there. Section slides are the
+   switch at night under a red signal lamp; presented, the two ways on
+   are drawn out from it.
+
+   Content slides run along a length of track at their left edge, and
+   under their titles the line forks, its side track in red, drawn in
+   when presented. Bullets are red diamonds; numbered lists are an
+   argument's premises, (1), (2), (3), and a Heading 6 is its conclusion,
+   after a red ∴. A Heading 4 is a case's label in typewriter capitals
+   after a length of track. A quote is a line of dialogue, its bold first
+   words the speaker; tables are truth tables, their verdict column set
+   off by a double rule. The Big Number sits under a balance whose beam
+   swings and settles level when presented. The Comparison layout's sides
+   take steel blue and red. The footer counts sections (§ 3), and with its
+   sections in sequence, each is a station on a line: those passed filled,
+   the current one red, those to come open. The pictures are SVG, written
+   into this file as data URIs (built by a script from the theme's
+   design), and stay off slides with a background of their own. */
+
+/* reveal.js: links steel blue, the arrows and the progress bar too */
+.deck-theme-aporia {
+  --r-background-color: #efede7;
+  --r-main-color: #2e2d33;
+  --r-heading-color: #1c1b1f;
+  --r-link-color: #2b5f8a;
+  --r-link-color-dark: #1f4a6d;
+  --r-link-color-hover: #b03123;
+  --r-selection-background-color: #f3c7bd;
+  --r-selection-color: #1c1b1f;
+  --ap-scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='190' viewBox='0 0 960 190'%3E%3Cpath d='M 420 130 C 500 130 540 70 620 70 L 980 70' fill='none' stroke='%23aba597' stroke-width='15' stroke-dasharray='2.4 7.6'/%3E%3Cpath d='M 420 130 C 500 130 540 70 620 70 L 980 70' fill='none' stroke='%231c1b1f' stroke-width='9'/%3E%3Cpath d='M 420 130 C 500 130 540 70 620 70 L 980 70' fill='none' stroke='%23efede7' stroke-width='6'/%3E%3Cpath d='M 420 130 L 980 130' fill='none' stroke='%23aba597' stroke-width='15' stroke-dasharray='2.4 7.6'/%3E%3Cpath d='M 420 130 L 980 130' fill='none' stroke='%231c1b1f' stroke-width='9'/%3E%3Cpath d='M 420 130 L 980 130' fill='none' stroke='%23efede7' stroke-width='6'/%3E%3Cpath d='M -20 130 L 420 130' fill='none' stroke='%23aba597' stroke-width='15' stroke-dasharray='2.4 7.6'/%3E%3Cpath d='M -20 130 L 420 130' fill='none' stroke='%231c1b1f' stroke-width='9'/%3E%3Cpath d='M -20 130 L 420 130' fill='none' stroke='%23efede7' stroke-width='6'/%3E%3Cpath d='M 414 128 L 454 123' stroke='%231c1b1f' stroke-width='2'/%3E%3Crect x='406' y='166' width='20' height='6' rx='1.5' fill='%231c1b1f'/%3E%3Cpath d='M 416 167 L 405 149' stroke='%231c1b1f' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='405' cy='149' r='4.5' fill='%23c0392b'/%3E%3Crect x='755.0' y='109.0' width='10.0' height='15.0' rx='4.0' fill='%231c1b1f'/%3E%3Ccircle cx='760' cy='102.5' r='5.0' fill='%231c1b1f'/%3E%3Crect x='781.0' y='109.0' width='10.0' height='15.0' rx='4.0' fill='%231c1b1f'/%3E%3Ccircle cx='786' cy='102.5' r='5.0' fill='%231c1b1f'/%3E%3Crect x='807.0' y='109.0' width='10.0' height='15.0' rx='4.0' fill='%231c1b1f'/%3E%3Ccircle cx='812' cy='102.5' r='5.0' fill='%231c1b1f'/%3E%3Crect x='833.0' y='109.0' width='10.0' height='15.0' rx='4.0' fill='%231c1b1f'/%3E%3Ccircle cx='838' cy='102.5' r='5.0' fill='%231c1b1f'/%3E%3Crect x='859.0' y='109.0' width='10.0' height='15.0' rx='4.0' fill='%231c1b1f'/%3E%3Ccircle cx='864' cy='102.5' r='5.0' fill='%231c1b1f'/%3E%3Crect x='807.0' y='49.0' width='10.0' height='15.0' rx='4.0' fill='%231c1b1f'/%3E%3Ccircle cx='812' cy='42.5' r='5.0' fill='%231c1b1f'/%3E%3C/svg%3E");
+  --ap-trolley: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='36' viewBox='0 0 64 36'%3E%3Crect x='3' y='1' width='58' height='4' rx='2' fill='%231c1b1f'/%3E%3Crect x='1' y='5' width='62' height='22' rx='5' fill='%23c0392b'/%3E%3Crect x='7' y='9' width='13' height='9' rx='1.5' fill='%23efede7'/%3E%3Crect x='25' y='9' width='13' height='9' rx='1.5' fill='%23efede7'/%3E%3Crect x='43' y='9' width='13' height='9' rx='1.5' fill='%23efede7'/%3E%3Crect x='1' y='22' width='62' height='3' fill='%231c1b1f' fill-opacity='.25'/%3E%3Ccircle cx='16' cy='30' r='5' fill='%231c1b1f'/%3E%3Ccircle cx='48' cy='30' r='5' fill='%231c1b1f'/%3E%3Ccircle cx='16' cy='30' r='1.6' fill='%23efede7'/%3E%3Ccircle cx='48' cy='30' r='1.6' fill='%23efede7'/%3E%3C/svg%3E");
+  --ap-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='210' viewBox='0 0 960 210'%3E%3Cpath d='M -20 150 L 470 150' fill='none' stroke='%233a3e4b' stroke-width='15' stroke-dasharray='2.4 7.6'/%3E%3Cpath d='M -20 150 L 470 150' fill='none' stroke='%238f95a6' stroke-width='9'/%3E%3Cpath d='M -20 150 L 470 150' fill='none' stroke='%231a1c23' stroke-width='6'/%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23ff5a47' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23ff5a47' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='430' cy='88' r='26' fill='url(%23g)'/%3E%3Crect x='428' y='96' width='4' height='46' fill='%238f95a6'/%3E%3Crect x='420' y='76' width='20' height='24' rx='5' fill='%232a2d38' stroke='%238f95a6' stroke-width='1.5'/%3E%3Ccircle cx='430' cy='88' r='6' fill='%23ff5a47'/%3E%3Crect x='456' y='186' width='20' height='6' rx='1.5' fill='%238f95a6'/%3E%3Cpath d='M 466 187 L 455 169' stroke='%238f95a6' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='455' cy='169' r='4.5' fill='%23ff5a47'/%3E%3C/svg%3E");
+  --ap-branches: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='210' viewBox='0 0 960 210'%3E%3Cpath d='M 470 150 C 560 150 600 66 690 66 L 980 66' fill='none' stroke='%233a3e4b' stroke-width='15' stroke-dasharray='2.4 7.6'/%3E%3Cpath d='M 470 150 C 560 150 600 66 690 66 L 980 66' fill='none' stroke='%238f95a6' stroke-width='9'/%3E%3Cpath d='M 470 150 C 560 150 600 66 690 66 L 980 66' fill='none' stroke='%231a1c23' stroke-width='6'/%3E%3Cpath d='M 470 150 L 980 150' fill='none' stroke='%233a3e4b' stroke-width='15' stroke-dasharray='2.4 7.6'/%3E%3Cpath d='M 470 150 L 980 150' fill='none' stroke='%238f95a6' stroke-width='9'/%3E%3Cpath d='M 470 150 L 980 150' fill='none' stroke='%231a1c23' stroke-width='6'/%3E%3Cpath d='M 464 148 L 504 143' stroke='%238f95a6' stroke-width='2'/%3E%3C/svg%3E");
+  --ap-fork: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='24' viewBox='0 0 150 24'%3E%3Crect x='3' y='12' width='1.4' height='9' fill='%231c1b1f' fill-opacity='.45'/%3E%3Crect x='10' y='12' width='1.4' height='9' fill='%231c1b1f' fill-opacity='.45'/%3E%3Crect x='17' y='12' width='1.4' height='9' fill='%231c1b1f' fill-opacity='.45'/%3E%3Crect x='24' y='12' width='1.4' height='9' fill='%231c1b1f' fill-opacity='.45'/%3E%3Crect x='31' y='12' width='1.4' height='9' fill='%231c1b1f' fill-opacity='.45'/%3E%3Crect x='38' y='12' width='1.4' height='9' fill='%231c1b1f' fill-opacity='.45'/%3E%3Crect x='45' y='12' width='1.4' height='9' fill='%231c1b1f' fill-opacity='.45'/%3E%3Crect x='52' y='12' width='1.4' height='9' fill='%231c1b1f' fill-opacity='.45'/%3E%3Crect x='59' y='12' width='1.4' height='9' fill='%231c1b1f' fill-opacity='.45'/%3E%3Crect x='66' y='12' width='1.4' height='9' fill='%231c1b1f' fill-opacity='.45'/%3E%3Crect x='73' y='12' width='1.4' height='9' fill='%231c1b1f' fill-opacity='.45'/%3E%3Cpath d='M 0 16.5 L 150 16.5' fill='none' stroke='%231c1b1f' stroke-width='5'/%3E%3Cpath d='M 0 16.5 L 150 16.5' fill='none' stroke='%23efede7' stroke-width='2'/%3E%3Cpath d='M 78 16.5 C 98 16.5 106 5.5 124 5.5 L 150 5.5' fill='none' stroke='%23c0392b' stroke-width='5'/%3E%3Cpath d='M 78 16.5 C 98 16.5 106 5.5 124 5.5 L 150 5.5' fill='none' stroke='%23efede7' stroke-width='2'/%3E%3C/svg%3E");
+  --ap-fork-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='24' viewBox='0 0 150 24'%3E%3Crect x='3' y='12' width='1.4' height='9' fill='%23000'/%3E%3Crect x='10' y='12' width='1.4' height='9' fill='%23000'/%3E%3Crect x='17' y='12' width='1.4' height='9' fill='%23000'/%3E%3Crect x='24' y='12' width='1.4' height='9' fill='%23000'/%3E%3Crect x='31' y='12' width='1.4' height='9' fill='%23000'/%3E%3Crect x='38' y='12' width='1.4' height='9' fill='%23000'/%3E%3Crect x='45' y='12' width='1.4' height='9' fill='%23000'/%3E%3Crect x='52' y='12' width='1.4' height='9' fill='%23000'/%3E%3Crect x='59' y='12' width='1.4' height='9' fill='%23000'/%3E%3Crect x='66' y='12' width='1.4' height='9' fill='%23000'/%3E%3Crect x='73' y='12' width='1.4' height='9' fill='%23000'/%3E%3Cpath d='M 0 15 L 150 15 M 0 18 L 150 18' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3Cpath d='M 78 15 C 98 15 106 4 124 4 L 150 4 M 80 18 C 100 18 108 7 124 7 L 150 7' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  --ap-stand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='100' viewBox='0 0 220 100'%3E%3Cpath d='M 110 26 L 110 90' stroke='%231c1b1f' stroke-width='3'/%3E%3Cpath d='M 76 94 L 144 94' stroke='%231c1b1f' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M 101 20 L 110 11 L 119 20 Z' fill='%23c0392b'/%3E%3C/svg%3E");
+  --ap-beam: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='100' viewBox='0 0 220 100'%3E%3Cpath d='M 26 26 L 194 26' stroke='%231c1b1f' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='110' cy='26' r='5' fill='%231c1b1f'/%3E%3Ccircle cx='110' cy='26' r='2' fill='%23efede7'/%3E%3Cpath d='M 30 26 L 8 70 M 30 26 L 52 70' stroke='%231c1b1f' stroke-width='1.2'/%3E%3Cpath d='M 2 70 Q 30 88 58 70 Z' fill='%231c1b1f'/%3E%3Cpath d='M 190 26 L 168 70 M 190 26 L 212 70' stroke='%231c1b1f' stroke-width='1.2'/%3E%3Cpath d='M 162 70 Q 190 88 218 70 Z' fill='%231c1b1f'/%3E%3C/svg%3E");
+}
+
+/* The inks; on a slide with a background of its own, its text color */
+.deck-theme-aporia.px-slide,
+.deck-theme-aporia .px-slide { --ap-ink: #1c1b1f; --ap-text: #2e2d33; --ap-muted: #67646d; --ap-rule: #d2cec3; --ap-card: #f7f6f2; --ap-wash: #e4e1d8; --ap-red: #c0392b; --ap-red-text: #b03123; --ap-steel: #2b5f8a; --ap-tie: #aba597; --ap-bg: #efede7; }
+.deck-theme-aporia.px-slide[data-own-background],
+.deck-theme-aporia .px-slide[data-own-background] { --ap-ink: var(--px-text); --ap-text: var(--px-text); --ap-muted: var(--px-text); --ap-rule: var(--px-text); --ap-card: transparent; --ap-wash: transparent; --ap-red: var(--px-text); --ap-red-text: var(--px-text); --ap-steel: var(--px-link, var(--px-text)); --ap-tie: var(--px-text); --ap-bg: var(--px-bg, transparent); }
+/* Section slides are night */
+.deck-theme-aporia.px-slide[data-layout=section-header]:not([data-own-background]),
+.deck-theme-aporia .px-slide[data-layout=section-header]:not([data-own-background]) { --ap-ink: #f4f2ec; --ap-text: #d9dbe2; --ap-muted: #a3a7b4; --ap-rule: #3a3e4b; --ap-card: #23262f; --ap-wash: #23262f; --ap-red: #ff5a47; --ap-red-text: #ff7a68; --ap-steel: #8fb8dc; --ap-tie: #3a3e4b; --ap-bg: #1a1c23; }
+
+/* Content slides: a length of track up the left edge */
+.deck-theme-aporia.px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background])::before,
+.deck-theme-aporia .px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background])::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 14px;
+  width: 13px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 3.5px, #c9c4b7 3.5px 5px, transparent 5px 8px, #c9c4b7 8px 9.5px, transparent 9.5px), repeating-linear-gradient(transparent 0 9px, #d6d2c6 9px 11px);
+}
+
+/* Headings: Newsreader; italic words in red */
+.deck-theme-aporia .px-text :is(h1, h2, h3) { letter-spacing: -0.01em !important; line-height: 1.08; }
+.deck-theme-aporia .px-text :is(h1, h2, h3) em { color: var(--ap-red-text); }
+
+/* Under content titles, the line forks, its side track in red */
+.deck-theme-aporia.px-slide:not([data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after,
+.deck-theme-aporia .px-slide:not([data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  content: "";
+  display: block;
+  width: 150px;
+  height: 24px;
+  margin-top: 0.12em;
+  background: var(--ap-fork) 0 0 / 150px 24px no-repeat;
+}
+.deck-theme-aporia .px-text :is(h1, h2)[style*=center]:last-child::after { margin-inline: auto; }
+.deck-theme-aporia .px-text :is(h1, h2)[style*=right]:last-child::after { margin-left: auto; }
+.deck-theme-aporia.px-slide[data-own-background]:not([data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after,
+.deck-theme-aporia .px-slide[data-own-background]:not([data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  background: currentColor;
+  -webkit-mask: var(--ap-fork-mask) 0 0 / 150px 24px no-repeat;
+  mask: var(--ap-fork-mask) 0 0 / 150px 24px no-repeat;
+}
+/* Presented, the line is drawn in as the slide opens */
+.deck-theme-aporia.reveal:not(.overview) .slides section.px-slide.present:not([data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  animation: aporia-draw 0.7s cubic-bezier(0.3, 0.6, 0.3, 1) 0.1s both;
+}
+@keyframes aporia-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* The title slide: the thought experiment along its foot, the words above
+   it at the left, sized to fit their boxes unshrunk (shrinking would move
+   them off their line) */
+.deck-theme-aporia.px-slide[data-layout=title]:not([data-own-background])::before,
+.deck-theme-aporia .px-slide[data-layout=title]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--ap-trolley) 320px 428px / 64px 36px no-repeat, var(--ap-scene) 0 332px / 960px 190px no-repeat;
+}
+/* Presented, the scene is the ::before and the trolley the ::after, which
+   rolls in and stops short of the switch */
+.deck-theme-aporia.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--ap-scene) 0 332px / 960px 190px no-repeat; }
+.deck-theme-aporia.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 320px;
+  top: 428px;
+  width: 64px;
+  height: 36px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--ap-trolley) 0 0 / 64px 36px no-repeat;
+}
+.deck-theme-aporia.reveal:not(.overview) .slides section.px-slide.present[data-layout=title]:not([data-own-background])::after { animation: aporia-roll 0.9s cubic-bezier(0.2, 0.6, 0.35, 1) 0.05s both; }
+@keyframes aporia-roll {
+  from { transform: translateX(-400px); }
+  to { transform: none; }
+}
+.deck-theme-aporia.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2),
+.deck-theme-aporia .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2) {
+  box-sizing: border-box;
+  max-width: 780px;
+  margin: 0 !important;
+  text-align: left !important;
+  font-size: 62px !important;
+  line-height: 1.04;
+}
+.deck-theme-aporia.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2)::after,
+.deck-theme-aporia .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2)::after { margin-inline: 0 !important; }
+.deck-theme-aporia.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] h4,
+.deck-theme-aporia .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] h4 { text-align: left !important; }
+/* The subtitle, level with it: the layout's subtitle box starts 60px in
+   from the title's */
+.deck-theme-aporia.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle],
+.deck-theme-aporia .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] { margin-left: -60px; }
+.deck-theme-aporia.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li, h1, h2, h3, h4, h5, h6),
+.deck-theme-aporia .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li, h1, h2, h3, h4, h5, h6) { max-width: 640px; margin-block: 0 !important; text-align: left !important; }
+.deck-theme-aporia.px-slide[data-layout=title] [data-placeholder=subtitle] p:first-child,
+.deck-theme-aporia .px-slide[data-layout=title] [data-placeholder=subtitle] p:first-child { line-height: 1.3; }
+/* The lines after the subtitle's first: who and when, typewritten */
+.deck-theme-aporia.px-slide[data-layout=title] [data-placeholder=subtitle] p + p,
+.deck-theme-aporia .px-slide[data-layout=title] [data-placeholder=subtitle] p + p {
+  margin-top: 0.9em !important;
+  color: var(--ap-red-text) !important;
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 0.56em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Section slides: the switch at night under its signal lamp */
+.deck-theme-aporia.px-slide[data-layout=section-header]:not([data-own-background])::before,
+.deck-theme-aporia .px-slide[data-layout=section-header]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--ap-branches) 0 314px / 960px 210px no-repeat, var(--ap-line) 0 314px / 960px 210px no-repeat, radial-gradient(70% 60% at 50% 30%, #222530, #1a1c23 70%);
+}
+.deck-theme-aporia.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--ap-line) 0 314px / 960px 210px no-repeat, radial-gradient(70% 60% at 50% 30%, #222530, #1a1c23 70%); }
+.deck-theme-aporia.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 314px;
+  width: 960px;
+  height: 210px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--ap-branches) 0 0 / 960px 210px no-repeat;
+}
+.deck-theme-aporia.reveal:not(.overview) .slides section.px-slide.present[data-layout=section-header]:not([data-own-background])::after { animation: aporia-branch 0.85s cubic-bezier(0.3, 0.6, 0.3, 1) 0.05s both; }
+@keyframes aporia-branch {
+  from { clip-path: inset(0 51% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+/* The layout's rule, in signal red */
+.deck-theme-aporia.px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"],
+.deck-theme-aporia .px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"] { fill: #ff5a47; }
+
+/* Still for those who'd rather, on paper, and in reveal's overview: the
+   finished drawing, in the ::before */
+.deck-theme-aporia.reveal.overview .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--ap-trolley) 320px 428px / 64px 36px no-repeat, var(--ap-scene) 0 332px / 960px 190px no-repeat; }
+.deck-theme-aporia.reveal.overview .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--ap-branches) 0 314px / 960px 210px no-repeat, var(--ap-line) 0 314px / 960px 210px no-repeat, radial-gradient(70% 60% at 50% 30%, #222530, #1a1c23 70%); }
+.deck-theme-aporia.reveal.overview .slides section.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background])::after { content: none; }
+/* (reveal.js hides slides' ::before in its overview, with !important) */
+.deck-theme-aporia.reveal.overview .slides section.px-slide:not([data-own-background])::before { display: block !important; }
+@media print, (prefers-reduced-motion: reduce) {
+  .deck-theme-aporia.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--ap-trolley) 320px 428px / 64px 36px no-repeat, var(--ap-scene) 0 332px / 960px 190px no-repeat; }
+  .deck-theme-aporia.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--ap-branches) 0 314px / 960px 210px no-repeat, var(--ap-line) 0 314px / 960px 210px no-repeat, radial-gradient(70% 60% at 50% 30%, #222530, #1a1c23 70%); }
+  .deck-theme-aporia.reveal .slides section.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background])::after { content: none; }
+  .deck-theme-aporia.reveal .slides section.px-slide [data-placeholder=title] :is(h1, h2)::after,
+  .deck-theme-aporia.reveal .slides section.px-slide[data-layout=big-number]::after { animation: none !important; }
+}
+
+/* Text on the night slides (the editor's text boxes set their own color,
+   so the rule reaches their divs too) */
+.deck-theme-aporia.px-slide[data-layout=section-header]:not([data-own-background]) .px-text,
+.deck-theme-aporia .px-slide[data-layout=section-header]:not([data-own-background]) .px-text,
+.deck-theme-aporia.px-slide[data-layout=section-header]:not([data-own-background]) .px-text :is(div, p, li, h1, h2, h3, h5),
+.deck-theme-aporia .px-slide[data-layout=section-header]:not([data-own-background]) .px-text :is(div, p, li, h1, h2, h3, h5) { color: #d9dbe2 !important; }
+.deck-theme-aporia.px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2),
+.deck-theme-aporia .px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2) { color: #f4f2ec !important; }
+.deck-theme-aporia.px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li),
+.deck-theme-aporia .px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li) { color: #a9adbb !important; }
+.deck-theme-aporia.px-slide[data-layout=section-header]:not([data-own-background]) .px-text a,
+.deck-theme-aporia .px-slide[data-layout=section-header]:not([data-own-background]) .px-text a { color: #8fb8dc !important; }
+
+/* Subtitles: muted */
+.deck-theme-aporia [data-placeholder=subtitle] :is(p, li) { color: var(--ap-muted) !important; }
+
+/* Body text: room between lines, bold words in ink */
+.deck-theme-aporia .px-text :is(p, li) { line-height: 1.4; }
+.deck-theme-aporia .px-text strong { color: var(--ap-ink); font-weight: 700; }
+
+/* A Heading 4: a case's label, typewritten in red capitals after a length
+   of track */
+.deck-theme-aporia .px-text h4 {
+  margin: 0 0 0.45em !important;
+  color: var(--ap-red-text) !important;
+  font-family: 'Courier Prime', 'Courier New', monospace !important;
+  font-size: 0.56em;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  line-height: 1.4;
+  text-transform: uppercase !important;
+}
+.deck-theme-aporia .px-text h4::before {
+  content: "";
+  display: inline-block;
+  width: 2.2em;
+  height: 0.7em;
+  margin-right: 0.75em;
+  vertical-align: 0.02em;
+  background: linear-gradient(currentColor, currentColor) 0 22% / 100% 0.09em no-repeat, linear-gradient(currentColor, currentColor) 0 78% / 100% 0.09em no-repeat, repeating-linear-gradient(90deg, transparent 0 0.18em, var(--ap-tie) 0.18em 0.3em, transparent 0.3em 0.48em);
+}
+
+/* A Heading 6: an argument's conclusion, after a red therefore */
+.deck-theme-aporia .px-text h6 {
+  margin: 0.5em 0 0.3em !important;
+  color: var(--ap-ink) !important;
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-size: 0.92em;
+  font-style: italic;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.3;
+  text-transform: none !important;
+}
+.deck-theme-aporia .px-text h6::before { content: "∴"; display: inline-block; width: 1.4em; color: var(--ap-red); font-style: normal; font-weight: 700; }
+
+/* Bullets: red diamonds, then open ones, then dashes */
+.deck-theme-aporia .px-text :is(ul, ol) { display: block; }
+.deck-theme-aporia .px-text ul { list-style: none; padding-left: 1.1em; }
+.deck-theme-aporia .px-text :is(ul, ol) > li { position: relative; }
+.deck-theme-aporia .px-text :is(ul, ol) > li + li { margin-top: 0.4em; }
+.deck-theme-aporia .px-text ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1em;
+  top: 0.52em;
+  width: 0.3em;
+  height: 0.3em;
+  background: var(--ap-red);
+  transform: rotate(45deg);
+}
+.deck-theme-aporia .px-text ul ul > li::before { box-sizing: border-box; background: transparent; border: 0.07em solid var(--ap-red); }
+.deck-theme-aporia .px-text ul ul ul > li::before { top: 0.66em; width: 0.4em; height: 0.07em; border: 0; background: var(--ap-muted); transform: none; }
+
+/* Numbered lists: an argument's premises, (1), (2), (3) */
+.deck-theme-aporia .px-text ol { list-style: none; padding-left: 2em; }
+.deck-theme-aporia .px-text ol > li { list-style: none; }
+.deck-theme-aporia .px-text ol > li::before {
+  content: "(" counter(list-item) ")";
+  position: absolute;
+  left: -2.45em;
+  top: 0.12em;
+  width: 2.1em;
+  color: var(--ap-red-text);
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 0.86em;
+  font-weight: 700;
+  text-align: left;
+}
+
+/* Links and citation numbers: steel blue */
+.deck-theme-aporia .px-text a { color: var(--ap-steel) !important; text-decoration-thickness: 0.05em; text-underline-offset: 0.16em; }
+.deck-theme-aporia .px-text sup[data-cite] { color: var(--ap-steel) !important; }
+
+/* The Comparison layout: the left side steel blue, the right red (its
+   boxes and headings come in the app's own indigo and pink) */
+.deck-theme-aporia.px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(99,102,241,0.1)"],
+.deck-theme-aporia .px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(99,102,241,0.1)"] { fill: rgba(43, 95, 138, 0.06); }
+.deck-theme-aporia.px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#6366f1"],
+.deck-theme-aporia .px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#6366f1"] { stroke: #2b5f8a; }
+.deck-theme-aporia.px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(236,72,153,0.1)"],
+.deck-theme-aporia .px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(236,72,153,0.1)"] { fill: rgba(192, 57, 43, 0.06); }
+.deck-theme-aporia.px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#ec4899"],
+.deck-theme-aporia .px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#ec4899"] { stroke: #c0392b; }
+.deck-theme-aporia.px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#6366f1"], [style*="99, 102, 241"]),
+.deck-theme-aporia .px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#6366f1"], [style*="99, 102, 241"]) { color: #2b5f8a !important; }
+.deck-theme-aporia.px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]),
+.deck-theme-aporia .px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]) { color: #b03123 !important; }
+
+/* Shapes' labels, and an equation's, in the text face */
+.deck-theme-aporia.px-slide text:is([style*="font-family:inherit"], [style*="font-family: inherit"]),
+.deck-theme-aporia .px-slide text:is([style*="font-family:inherit"], [style*="font-family: inherit"]) { font-family: 'Public Sans', sans-serif !important; }
+.deck-theme-aporia.px-slide .pxeq,
+.deck-theme-aporia .px-slide .pxeq { font-family: 'Public Sans', sans-serif !important; }
+
+/* Inline code: typewritten on a slip */
+.deck-theme-aporia .px-text :not(pre) > code {
+  padding: 0.04em 0.3em 0.08em;
+  border-radius: 2px;
+  background: var(--ap-wash) !important;
+  color: var(--ap-ink);
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 0.9em;
+}
+.deck-theme-aporia.px-slide[data-own-background] .px-text :not(pre) > code,
+.deck-theme-aporia .px-slide[data-own-background] .px-text :not(pre) > code { background: transparent !important; color: var(--px-text); outline: 0.06em solid var(--px-text); }
+
+/* Quotes: a line of dialogue between two rails; bold first words are the
+   speaker, in typewriter capitals */
+.deck-theme-aporia .px-text blockquote {
+  margin: 0.5em 0 0.6em !important;
+  padding: 0.15em 0 0.15em 0.9em !important;
+  border: 0 !important;
+  border-left: 0.2em double var(--ap-ink) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  color: var(--ap-ink);
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: normal;
+}
+.deck-theme-aporia .px-text blockquote :is(p, li) { color: var(--ap-ink) !important; font-size: 1.06em; line-height: 1.38; }
+.deck-theme-aporia .px-text blockquote > p:first-child > strong:first-child {
+  margin-right: 0.5em;
+  color: var(--ap-red-text);
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.deck-theme-aporia .px-text blockquote > :last-child { margin-bottom: 0 !important; }
+
+/* Code: typewritten on a slip under an ink rule, in the theme's inks
+   whichever code theme the deck uses */
+.deck-theme-aporia :is(pre, pre.hljs) {
+  background: #e4e1d8 !important;
+  color: #1c1b1f;
+  border: 0;
+  border-top: 2px solid #1c1b1f;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.deck-theme-aporia :is(pre.hljs, pre code, pre) { font-family: 'Courier Prime', 'Courier New', monospace !important; font-variant-ligatures: none; }
+.deck-theme-aporia pre > code.hljs { background: transparent !important; padding: 0 !important; color: inherit; }
+.deck-theme-aporia .px-text pre { padding: 0.6em 0.8em !important; font-size: 0.62em; line-height: 1.5; }
+.deck-theme-aporia pre [class*=hljs-] { color: #1c1b1f; font-style: normal; font-weight: 400; }
+.deck-theme-aporia pre :is(.hljs-comment, .hljs-quote) { color: #6f6b62; font-style: italic; }
+.deck-theme-aporia pre :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-built_in, .hljs-type) { color: #b03123; font-weight: 700; }
+.deck-theme-aporia pre :is(.hljs-string, .hljs-regexp, .hljs-addition) { color: #2b5f8a; }
+.deck-theme-aporia pre :is(.hljs-number, .hljs-symbol, .hljs-bullet) { color: #8a5a12; }
+.deck-theme-aporia pre :is(.hljs-title, .hljs-section, .hljs-title.class_, .hljs-title.function_) { color: #1c1b1f; font-weight: 700; }
+.deck-theme-aporia pre :is(.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-property) { color: #4f4a63; }
+.deck-theme-aporia pre :is(.hljs-meta, .hljs-deletion) { color: #6f6b62; }
+
+/* Tables: truth tables. The header typewritten over a double rule, the
+   cases' names in Newsreader, the last column (the verdict) set off by a
+   double rule */
+.deck-theme-aporia table { border: 0 !important; border-collapse: collapse; background: transparent; }
+.deck-theme-aporia table :is(td, th) {
+  border: 0 !important;
+  border-bottom: 1px solid var(--ap-rule) !important;
+  background: transparent !important;
+  color: var(--ap-text) !important;
+  font-family: 'Public Sans', sans-serif;
+  line-height: 1.35;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.deck-theme-aporia table tr:first-child :is(td, th) {
+  border-bottom: 3px double var(--ap-ink) !important;
+  color: var(--ap-ink) !important;
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 0.66em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: bottom;
+}
+.deck-theme-aporia table tr :is(td, th):first-child { text-align: left; }
+.deck-theme-aporia table tr:not(:first-child) :is(td, th):first-child { color: var(--ap-ink) !important; font-family: 'Newsreader', Georgia, serif; font-weight: 600; }
+.deck-theme-aporia table tr :is(td, th):last-child:not(:first-child) { border-left: 3px double var(--ap-ink) !important; color: var(--ap-red-text) !important; font-weight: 700; }
+.deck-theme-aporia table tr:first-child :is(td, th):last-child:not(:first-child) { color: var(--ap-red-text) !important; }
+.deck-theme-aporia.px-slide[data-own-background] table :is(td, th),
+.deck-theme-aporia .px-slide[data-own-background] table :is(td, th) { background: transparent !important; color: var(--px-text) !important; border-color: var(--px-text) !important; }
+
+/* The Big Number: under a balance whose beam, presented, swings and
+   settles level; its unit (inline code or italic words in it) typewritten */
+.deck-theme-aporia.px-slide[data-layout=big-number]:not([data-own-background])::before,
+.deck-theme-aporia .px-slide[data-layout=big-number]:not([data-own-background])::before,
+.deck-theme-aporia.px-slide[data-layout=big-number]:not([data-own-background])::after,
+.deck-theme-aporia .px-slide[data-layout=big-number]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 401px;
+  top: 6px;
+  width: 158px;
+  height: 72px;
+  pointer-events: none;
+}
+.deck-theme-aporia.px-slide[data-layout=big-number]:not([data-own-background])::before,
+.deck-theme-aporia .px-slide[data-layout=big-number]:not([data-own-background])::before { background: var(--ap-stand) 0 0 / 158px 72px no-repeat; }
+.deck-theme-aporia.px-slide[data-layout=big-number]:not([data-own-background])::after,
+.deck-theme-aporia .px-slide[data-layout=big-number]:not([data-own-background])::after { z-index: 0; background: var(--ap-beam) 0 0 / 158px 72px no-repeat; transform-origin: 79.2px 18.7px; }
+.deck-theme-aporia.reveal:not(.overview) .slides section.px-slide.present[data-layout=big-number]:not([data-own-background])::after { animation: aporia-weigh 0.9s cubic-bezier(0.3, 0.7, 0.4, 1) 0.05s both; }
+@keyframes aporia-weigh {
+  0% { transform: rotate(-12deg); }
+  35% { transform: rotate(7deg); }
+  62% { transform: rotate(-3deg); }
+  84% { transform: rotate(1deg); }
+  100% { transform: none; }
+}
+.deck-theme-aporia.reveal.overview .slides section.px-slide[data-layout=big-number]:not([data-own-background])::after { display: block !important; }
+.deck-theme-aporia.px-slide[data-layout=big-number] [data-placeholder=title] h1,
+.deck-theme-aporia .px-slide[data-layout=big-number] [data-placeholder=title] h1 {
+  color: var(--ap-ink) !important;
+  font-weight: 600;
+  letter-spacing: -0.02em !important;
+  line-height: 1.02;
+  font-variant-numeric: lining-nums;
+}
+.deck-theme-aporia.px-slide[data-layout=big-number] [data-placeholder=title] h1 :is(code, em),
+.deck-theme-aporia .px-slide[data-layout=big-number] [data-placeholder=title] h1 :is(code, em) {
+  margin-left: 0.08em;
+  padding: 0 !important;
+  background: none !important;
+  color: var(--ap-red-text);
+  font-family: 'Courier Prime', 'Courier New', monospace !important;
+  font-size: 0.3em;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* The footer counts sections (§ 3); with its sections in sequence, each
+   is a station on a line: those passed filled, the current one red, those
+   to come open. (The class and the slide both named, to outweigh the
+   presented deck's footer rules.) */
+.deck-theme-aporia.px-slide .px-footer,
+.deck-theme-aporia .px-slide .px-footer { padding-inline: 34px 22px !important; color: var(--ap-muted) !important; }
+.deck-theme-aporia.px-slide .px-footer :is(.px-footer-label, .px-footer-page, .px-footer-section, .px-footer-time),
+.deck-theme-aporia .px-slide .px-footer :is(.px-footer-label, .px-footer-page, .px-footer-section, .px-footer-time) {
+  color: var(--ap-muted) !important;
+  font-family: 'Courier Prime', 'Courier New', monospace !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.deck-theme-aporia.px-slide .px-footer .px-footer-page,
+.deck-theme-aporia .px-slide .px-footer .px-footer-page { color: var(--ap-ink) !important; font-weight: 700 !important; font-variant-numeric: tabular-nums; }
+.deck-theme-aporia.px-slide .px-footer .px-footer-page:not(:empty)::before,
+.deck-theme-aporia .px-slide .px-footer .px-footer-page:not(:empty)::before { content: "§ "; color: var(--ap-red-text); }
+.deck-theme-aporia.px-slide .px-footer .px-footer-sections,
+.deck-theme-aporia .px-slide .px-footer .px-footer-sections { position: relative; justify-content: flex-start !important; gap: 18px !important; }
+.deck-theme-aporia.px-slide .px-footer .px-footer-section,
+.deck-theme-aporia .px-slide .px-footer .px-footer-section { position: relative; display: inline-flex; align-items: center; gap: 7px; opacity: 1; }
+.deck-theme-aporia.px-slide .px-footer .px-footer-section:not(:last-child)::after,
+.deck-theme-aporia .px-slide .px-footer .px-footer-section:not(:last-child)::after {
+  content: "";
+  width: 12px;
+  height: 1.5px;
+  margin-left: 4px;
+  background: currentColor;
+  opacity: 0.5;
+}
+.deck-theme-aporia.px-slide .px-footer .px-footer-section::before,
+.deck-theme-aporia .px-slide .px-footer .px-footer-section::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: var(--ap-bg);
+}
+.deck-theme-aporia.px-slide .px-footer .px-footer-section[data-state=past],
+.deck-theme-aporia .px-slide .px-footer .px-footer-section[data-state=past] { color: var(--ap-ink) !important; }
+.deck-theme-aporia.px-slide .px-footer .px-footer-section[data-state=past]::before,
+.deck-theme-aporia .px-slide .px-footer .px-footer-section[data-state=past]::before { background: currentColor; }
+.deck-theme-aporia.px-slide .px-footer .px-footer-section[data-state=current],
+.deck-theme-aporia .px-slide .px-footer .px-footer-section[data-state=current] { color: var(--ap-red-text) !important; font-weight: 700 !important; }
+.deck-theme-aporia.px-slide .px-footer .px-footer-section[data-state=current]::before,
+.deck-theme-aporia .px-slide .px-footer .px-footer-section[data-state=current]::before { width: 10px; height: 10px; border-color: var(--ap-red); background: var(--ap-red); }
+
+/* The theme's picture in the Themes panel (components/ThemeGallery.jsx):
+   the fork under the title */
+.deck-theme-aporia .theme-swatch-title::after {
+  content: "";
+  display: block;
+  width: 75px;
+  height: 12px;
+  margin: 4px auto 0;
+  background: var(--ap-fork) 0 0 / 75px 12px no-repeat;
+}
