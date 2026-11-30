@@ -42230,6 +42230,12 @@ function referencesHtml(citations, markerColor, light = false, font = "") {
         </div>`;
 }
 var hasCitationMarkers = (presentation) => (presentation.slides || []).some((slide) => (slide.elements || []).some((el) => typeof el.content === "string" && el.content.includes("data-cite")));
+var ADDRESS_GUARD_SCRIPT = `    ['replaceState', 'pushState'].forEach(function (name) {
+      var write = window.history[name];
+      window.history[name] = function (state, unused, url) {
+        try { write.call(window.history, state, unused, url); } catch (e) { /* the address stays as it was */ }
+      };
+    });`;
 function generateRevealHTML(presentation, opts = {}) {
   const pollMode = opts.live?.viewer ? "viewer" : opts.live?.join ? "presenter" : null;
   const slideW = Number(presentation.slideWidth) || 960;
@@ -42869,6 +42875,7 @@ ${slidesHtml}
   <script src="${(0, import_libraries5.libUrl)("katex", "dist/katex.min.js")}"></script>
   <script src="${(0, import_libraries5.libUrl)("katex", "dist/contrib/mhchem.min.js")}"></script>
   <script>
+${ADDRESS_GUARD_SCRIPT}
     var _customTransitions = ['differential-rotation'];
     var _globalTransition = ${scriptValue(presentation.transition || "slide")};
     var _isGlobalCustom = _customTransitions.indexOf(_globalTransition) !== -1;

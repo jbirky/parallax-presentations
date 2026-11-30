@@ -5,7 +5,7 @@ import { Window } from 'happy-dom'
 if (!globalThis.window) globalThis.window = {}
 if (!globalThis.window.location) globalThis.window.location = { origin: 'http://localhost:3000' }
 
-import { generateRevealHTML } from './generateHTML'
+import { generateRevealHTML, ADDRESS_GUARD_SCRIPT } from './generateHTML'
 
 function makePresentation(overrides = {}) {
   return {
@@ -823,6 +823,30 @@ describe('what a deck writes into its page', () => {
     const html = generateRevealHTML(makePresentation({ transition: 'differential-rotation' }))
     expect(html).not.toMatch(/gsap/i)
     expect(html).toContain("band.animate([{ transform: 'translateX(0)' }")
+  })
+})
+
+describe('a deck whose browser refuses to write its address', () => {
+  // The deck's own guard, run as its page runs it
+  const guard = history => new Function('window', ADDRESS_GUARD_SCRIPT)({ history })
+
+  it('goes on when refused, with the guard in place before Reveal starts', () => {
+    const html = generateRevealHTML(makePresentation())
+    expect(html).toContain(ADDRESS_GUARD_SCRIPT)
+    expect(html.indexOf(ADDRESS_GUARD_SCRIPT)).toBeLessThan(html.indexOf('Reveal.initialize'))
+    const refuse = () => { throw new Error('SecurityError') }
+    const history = { replaceState: refuse, pushState: refuse }
+    guard(history)
+    expect(() => history.replaceState(null, null, '#/s-1/0')).not.toThrow()
+    expect(() => history.pushState(null, null, '#/s-2')).not.toThrow()
+  })
+
+  it('writes the address as before where the browser allows it', () => {
+    const history = { replaceState: vi.fn(), pushState: vi.fn() }
+    const { replaceState } = history
+    guard(history)
+    history.replaceState(null, null, '#/s-2')
+    expect(replaceState).toHaveBeenCalledWith(null, null, '#/s-2')
   })
 })
 

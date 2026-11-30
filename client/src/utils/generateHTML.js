@@ -293,6 +293,17 @@ function referencesHtml(citations, markerColor, light = false, font = '') {
 const hasCitationMarkers = presentation => (presentation.slides || [])
   .some(slide => (slide.elements || []).some(el => typeof el.content === 'string' && el.content.includes('data-cite')))
 
+// In every deck's page, before Reveal starts. Reveal writes the current slide
+// into the page's address as it goes, and doesn't expect to be refused. A
+// browser may refuse in a sandboxed deck (the Present windows, share and live
+// pages): the deck would never finish starting, or get past its first slide.
+export const ADDRESS_GUARD_SCRIPT = `    ['replaceState', 'pushState'].forEach(function (name) {
+      var write = window.history[name];
+      window.history[name] = function (state, unused, url) {
+        try { write.call(window.history, state, unused, url); } catch (e) { /* the address stays as it was */ }
+      };
+    });`
+
 export function generateRevealHTML(presentation, opts = {}) {
   // Whose copy of a live session this is, for its polls
   const pollMode = opts.live?.viewer ? 'viewer' : opts.live?.join ? 'presenter' : null
@@ -970,6 +981,7 @@ ${slidesHtml}
   <script src="${libUrl('katex', 'dist/katex.min.js')}"></script>
   <script src="${libUrl('katex', 'dist/contrib/mhchem.min.js')}"></script>
   <script>
+${ADDRESS_GUARD_SCRIPT}
     var _customTransitions = ['differential-rotation'];
     var _globalTransition = ${scriptValue(presentation.transition || 'slide')};
     var _isGlobalCustom = _customTransitions.indexOf(_globalTransition) !== -1;
