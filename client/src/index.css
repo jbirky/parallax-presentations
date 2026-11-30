@@ -1011,8 +1011,8 @@ sup[data-cite] { font-weight: 700; }
 
 /* Hero */
 .lp-hero { padding-block: clamp(56px, 8vw, 88px) clamp(72px, 9vw, 104px); scroll-margin-top: 80px; }
-/* The first line, "Create <word> slides for", is at most about 11.5em wide
-   (with "data-driven"); on phones it wraps after the word */
+/* The first line, "Create interactive slides for", is about 13em wide; the
+   second, the swapped subject (RotatingWord), at most about 10em */
 .lp-hero h1 { margin-top: 24px; max-width: none; font-size: clamp(36px, 4.9vw, 70px); line-height: 0.98; letter-spacing: -0.025em; color: var(--lp-strong); }
 .lp-hero h1 em, .lp-head h2 em { font-style: normal; text-shadow: var(--lp-fringe); }
 /* The fringed words in the hero, section and closing titles (ParallaxWords):
@@ -1026,7 +1026,7 @@ sup[data-cite] { font-weight: 700; }
     calc(-0.3 * var(--lp-stereo) - var(--px) * 0.1em) calc(var(--py) * -0.06em) 0 var(--lp-red),
     calc(0.3 * var(--lp-stereo) - var(--px) * 0.05em) calc(var(--py) * -0.03em) 0 var(--lp-blue);
 }
-/* The hero's swapped word (RotatingWord): the current word in flow, the
+/* The hero's swapped subject (RotatingWord): the current word in flow, the
    leaving one laid over it; the slot's width eases between words */
 .lp-rotate { position: relative; display: inline-block; vertical-align: bottom; white-space: nowrap; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 .lp-rotate-cur { display: inline-block; }

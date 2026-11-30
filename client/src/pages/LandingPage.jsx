@@ -205,10 +205,14 @@ export function ParallaxWords({ children }) {
   return <em ref={ref} className="lp-parallax">{children}</em>
 }
 
-// The hero title's adjective, swapped in a loop: the old word rises out as
+// The hero title's subject, swapped in a loop: the old one rises out as
 // the new one rises in, and the slot's width eases to the new word's (in em,
 // so it holds through a resize). Still, with reduced motion.
-export const HERO_WORDS = ['interactive', 'animated', 'live', 'data-driven', 'intuitive']
+export const HERO_WORDS = [
+  'Bayesian statistics', 'quantum mechanics', 'gene regulation', 'nonlinear dynamics',
+  'gradient descent', 'Fourier transforms', 'protein folding', 'software design',
+  'human biomechanics', 'plate tectonics', 'organic synthesis', 'stellar evolution',
+]
 export function RotatingWord({ words = HERO_WORDS, every = 2400 }) {
   const [at, setAt] = useState({ i: 0, prev: null })
   const [width, setWidth] = useState(null)
@@ -465,7 +469,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
         ) : (<>
           <header className="lp-hero lp-wrap" id="top">
             <div className="lp-eyebrow">Slides for research talks, lectures and seminars</div>
-            <h1>Create <RotatingWord /> slides&nbsp;for<br /><ParallaxWords>complex concepts.</ParallaxWords></h1>
+            <h1>Create interactive slides&nbsp;for<br /><ParallaxWords><RotatingWord />.</ParallaxWords></h1>
             <div className="lp-ctas">
               {tryIt('hero')}
               <button type="button" className="lp-btn ghost" onClick={() => { track('see-examples'); goTo('examples') }}>See the examples</button>
