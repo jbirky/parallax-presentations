@@ -1057,7 +1057,7 @@ sup[data-cite] { font-weight: 700; }
 .lp-band { padding-block: clamp(72px, 9vw, 112px); scroll-margin-top: 60px; background: var(--lp-bg); color: var(--lp-text); }
 [data-theme="light"] .landing-page .lp-band { border-top: 1px solid var(--lp-line); }
 .lp-head { display: grid; gap: 18px; max-width: 760px; }
-.lp-head h2 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1.02; letter-spacing: -0.02em; color: var(--lp-strong); }
+.lp-head h2 { font-size: clamp(28px, 3.3vw, 44px); line-height: 1.06; letter-spacing: -0.02em; color: var(--lp-strong); }
 /* A heading that reads best on fewer lines, where there's room: its paragraph keeps the usual measure */
 .lp-head.lp-head-wide { max-width: 940px; }
 /* A heading kept to one line wherever it fits (600 px and up); its paragraph keeps its own measure */
