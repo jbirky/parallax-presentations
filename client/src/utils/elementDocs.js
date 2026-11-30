@@ -11,7 +11,7 @@
 import {
   Type, Spline, Image, Shapes, Star, CircleDot, Pencil, Table2, Sigma, Hexagon, Code2, Hash, Variable,
   Video, Music, Box, FileCode, Clock, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend,
-  Activity, ChartGantt, Aperture, DraftingCompass, FlaskConical, Grid3x3, Globe, Puzzle, Vote,
+  Activity, ChartGantt, FileMusic, Aperture, DraftingCompass, FlaskConical, Grid3x3, Globe, Puzzle, Vote,
 } from 'lucide-react'
 
 export const ELEMENT_DOCS = {
@@ -44,6 +44,7 @@ export const ELEMENT_DOCS = {
   venn: { name: 'Venn diagram', plural: 'Venn diagrams', icon: Blend, page: 'tutorials/venn-diagrams' },
   timing: { name: 'Timing diagram', icon: Activity, page: 'tutorials/timing-diagrams' },
   gantt: { name: 'Gantt chart', icon: ChartGantt, page: 'tutorials/gantt-charts' },
+  music: { name: 'Music notation', plural: 'scores', icon: FileMusic, page: 'tutorials/music-notation' },
   raydiagram: { name: 'Ray diagram', icon: Aperture, page: 'tutorials/ray-diagrams' },
   geometry: { name: 'Geometry construction', icon: DraftingCompass, page: 'tutorials/geometry-constructions' },
   molecule: { name: 'Molecule', icon: FlaskConical, page: 'tutorials/molecules' },

@@ -23,6 +23,7 @@ import { freebodySvg, freebodyStepMarkers, freebodySteps, freebodyStepAt, hasFre
 import { vennSvg, vennStepMarkers, vennSteps, vennStepAt, hasVenn } from './vennDiagram'
 import { timingSvg, timingStepMarkers, timingSteps, timingStepAt, hasTiming } from './timingDiagram'
 import { ganttSvg, ganttStepMarkers, ganttSteps, ganttStepAt, hasGantt } from './ganttChart'
+import { musicSvg, musicStepMarkers, musicSteps, musicStepAt, hasMusic, musicDeckButton, musicDeckScript } from './musicNotation'
 import { opticsSvg, opticsStepMarkers, opticsSteps, opticsStepAt, hasOptics } from './opticsDiagram'
 import { geometrySvg, geometryDeckHtml, geometryDeckScript, geometryStepMarkers, geometrySteps, geometryStepAt, hasGeometry } from './geometryDiagram'
 import { periodicSvg, periodicDeckHtml, periodicStepMarkers, periodicSteps, periodicStepAt, hasPeriodic, periodicDeckScript } from './periodicTable'
@@ -475,6 +476,12 @@ export function generateRevealHTML(presentation, opts = {}) {
           const fxId = String(el.id || '').replace(/[^A-Za-z0-9_-]/g, '')
           return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} data-fx="${fxId}" data-fx-dim="${el.dimPast ? 1 : 0}" style="${style.replace('overflow:hidden;', 'overflow:visible;')}">${ganttSvg(el, { deck: fxId })}</div>`
         }
+        if (el.type === 'music') {
+          // The whole score, each measure shown from its step by the same
+          // script, and a button that plays it (musicDeckScript)
+          const fxId = String(el.id || '').replace(/[^A-Za-z0-9_-]/g, '')
+          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} data-fx="${fxId}" data-fx-dim="${el.dimPast ? 1 : 0}" style="${style.replace('overflow:hidden;', 'overflow:visible;')}">${musicSvg(el, { deck: fxId })}${musicDeckButton(el)}</div>`
+        }
         if (el.type === 'poll') {
           // The question and options, drawn again by the polls script as the
           // slide's clicks and a live session's votes change it
@@ -821,7 +828,7 @@ export function generateRevealHTML(presentation, opts = {}) {
     const scrollAttr = axis === 'x' ? ` data-scroll-width="${canvasW}"` : axis === 'y' ? ` data-scroll-height="${canvasH}"` : ''
     const canvasBg = scrolling ? canvasBackgroundStyle(slide.background, absoluteSrc) : ''
     // With the steps that put elements in states (utils/clickActions.js)
-    const bodyHtml = (scrolling ? scrollingSlideBody({ slideW, slideH, canvasW, canvasH, axis, elementsHtml, pinnedHtml, background: canvasBg }) : elementsHtml) + stepMarkers(slide) + graphStepMarkers(slide) + equationStepMarkers(slide) + feynmanStepMarkers(slide) + circuitStepMarkers(slide) + logicStepMarkers(slide) + freebodyStepMarkers(slide) + vennStepMarkers(slide) + timingStepMarkers(slide) + ganttStepMarkers(slide) + opticsStepMarkers(slide) + geometryStepMarkers(slide) + periodicStepMarkers(slide) + harmonicsStepMarkers(slide) + htmlEmbedStepMarkers(slide) + pollStepMarkers(slide, pollMode)
+    const bodyHtml = (scrolling ? scrollingSlideBody({ slideW, slideH, canvasW, canvasH, axis, elementsHtml, pinnedHtml, background: canvasBg }) : elementsHtml) + stepMarkers(slide) + graphStepMarkers(slide) + equationStepMarkers(slide) + feynmanStepMarkers(slide) + circuitStepMarkers(slide) + logicStepMarkers(slide) + freebodyStepMarkers(slide) + vennStepMarkers(slide) + timingStepMarkers(slide) + ganttStepMarkers(slide) + musicStepMarkers(slide) + opticsStepMarkers(slide) + geometryStepMarkers(slide) + periodicStepMarkers(slide) + harmonicsStepMarkers(slide) + htmlEmbedStepMarkers(slide) + pollStepMarkers(slide, pollMode)
     slideSectionHtmlByIndex.set(slideIndex, `    <section data-slide-id="${escapeHtml(String(slide.id || slideIndex))}"${slideIdAttr(slide)}${canvasBg ? '' : bgAttrs}${autoAnimateAttr}${autoAnimateDurAttr}${autoAnimateEasingAttr}${perSlideTransition}${customTransAttr}${perSlideSpeed}${scrollAttr} style="padding:0;width:${slideW}px;height:${slideH}px;overflow:hidden;font-size:42px;--r-heading-color:${palette.heading};--r-link-color:${palette.link};${cssText(paletteVars(palette))}" class="${SLIDE_CLASS}"${slideLayoutAttr(slide)}${ownBackgroundAttr(palette)}>\n${bodyHtml}\n${footerHtml}\n${gridHtml}\n${sideCitationsHtml}\n      ${notes}\n    </section>`)
   })
   const scrollingDeck = hasScrollingSlides(presentation)
@@ -1188,7 +1195,7 @@ ${ADDRESS_GUARD_SCRIPT}
       });
       document.addEventListener('keydown', function(e) { if (e.key === 'Escape') dismissAll(); });
     })();
-${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ''}${scrollingDeck ? SCROLLING_SCRIPT : ''}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ''}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ''}${hasEquations(presentation) ? equationDeckScript() : ''}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasOptics(presentation) ? diagramDeckScript() : ''}${hasPeriodic(presentation) ? periodicDeckScript() : ''}${hasGeometry(presentation) ? geometryDeckScript() : ''}${hasHarmonics(presentation) ? harmonicsDeckScript() : ''}${pollDeckScript(presentation, opts.live)}${(presentation.slides || []).some(s => (s.elements || []).some(el => el.type === 'graph' || el.type === 'model' || el.type === 'molecule')) ? EMBED_SCALE_SCRIPT : ''}
+${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ''}${scrollingDeck ? SCROLLING_SCRIPT : ''}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ''}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ''}${hasEquations(presentation) ? equationDeckScript() : ''}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasMusic(presentation) || hasOptics(presentation) ? diagramDeckScript() : ''}${hasMusic(presentation) ? musicDeckScript() : ''}${hasPeriodic(presentation) ? periodicDeckScript() : ''}${hasGeometry(presentation) ? geometryDeckScript() : ''}${hasHarmonics(presentation) ? harmonicsDeckScript() : ''}${pollDeckScript(presentation, opts.live)}${(presentation.slides || []).some(s => (s.elements || []).some(el => el.type === 'graph' || el.type === 'model' || el.type === 'molecule')) ? EMBED_SCALE_SCRIPT : ''}
 
 ${(() => {
   const overviewLayout = presentation.overviewLayout || 'linear'
@@ -1529,6 +1536,7 @@ function generatePrintHTML(presentation) {
       ...(slide.elements || []).flatMap(el => vennSteps(el).map(([step]) => step)),
       ...(slide.elements || []).flatMap(el => timingSteps(el).map(([step]) => step)),
       ...(slide.elements || []).flatMap(el => ganttSteps(el).map(([step]) => step)),
+      ...(slide.elements || []).flatMap(el => musicSteps(el).map(([step]) => step)),
       ...(slide.elements || []).flatMap(el => opticsSteps(el).map(([step]) => step)),
       ...(slide.elements || []).flatMap(el => geometrySteps(el).map(([step]) => step)),
       ...(slide.elements || []).flatMap(el => periodicSteps(el).map(([step]) => step)),
@@ -1622,6 +1630,11 @@ function generatePrintHTML(presentation) {
           // As at this page's step; a scrolling slide's page, all of it
           const at = maxIdx === Infinity ? null : ganttStepAt(el, maxIdx)
           return `<div data-gt-at-page="${at ?? 'all'}" style="${style.replace('overflow:hidden;', 'overflow:visible;')}${vis}">${ganttSvg(el, at == null || !ganttSteps(el).length ? {} : { step: at })}</div>`
+        }
+        if (el.type === 'music') {
+          // As at this page's step; a scrolling slide's page, all of it
+          const at = maxIdx === Infinity ? null : musicStepAt(el, maxIdx)
+          return `<div data-mu-at-page="${at ?? 'all'}" style="${style.replace('overflow:hidden;', 'overflow:visible;')}${vis}">${musicSvg(el, at == null || !musicSteps(el).length ? {} : { step: at })}</div>`
         }
         if (el.type === 'poll') {
           const { revealAt } = pollSteps(el)

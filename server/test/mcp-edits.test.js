@@ -216,6 +216,22 @@ describe("an AI collaborator's edits", () => {
     ]) fails([{ op: 'add_element', slide: 2, type: 'poll', spec }], why)
   })
 
+  it('add scores from ABC notation or a template, sized to their shape', () => {
+    const d = deck()
+    const { lines } = runEdits(d, [
+      { op: 'add_element', slide: 2, type: 'music', spec: { source: 'T:Scale\nM:4/4\nL:1/4\nK:C\nC D E F | G A B c |]', reveal: 'measure', noteNames: 'letters' } },
+      { op: 'add_element', slide: 1, type: 'music', template: 'piano', spec: { player: false } },
+    ])
+    const score = d.slides[1].elements[2], piano = d.slides[0].elements[2]
+    assert.deepEqual([score.type, score.theme, score.reveal, score.noteNames, score.player], ['music', 'dark', 'measure', 'letters', true])
+    const box = require('../mcp/shared').musicBox(score)
+    assert.ok(Math.abs(score.height / score.width - box.h / box.w) < 0.01, 'keeps its shape')
+    assert.match(piano.source, /V:LH clef=bass/)
+    assert.equal(piano.player, false)
+    assert.match(lines[1], /from the piano template\./)
+    assert.match([].concat(require('../mcp/guides').readElement(score)).join('\n'), /2 measures in 1 line; reveal: measure \(2 steps\)/)
+  })
+
   it('add Gantt charts from Mermaid gantt syntax or a template, sized to their shape', () => {
     const d = deck()
     const { lines } = runEdits(d, [
@@ -310,6 +326,9 @@ describe("an AI collaborator's edits", () => {
     bad({ op: 'add_element', slide: 1, type: 'geometry', spec: { script: 'A = Point(0, 0)\nX = Bogus(A)' } }, /line 2: Bogus isn’t a command/)
     bad({ op: 'add_element', slide: 1, type: 'gantt', spec: { source: 'A :a, 2027-01-01, 1w\nB :after zz, 1w' } }, /source: Line 2: there's no task with the id zz/)
     bad({ op: 'add_element', slide: 1, type: 'gantt', spec: { source: 'A :2027-01-01, 1w', reveal: 'slowly' } }, /reveal must be one of: none, task, section/)
+    bad({ op: 'add_element', slide: 1, type: 'music', spec: { source: 'K:C\nC D & E' } }, /source: Line 2: voice overlays/)
+    bad({ op: 'add_element', slide: 1, type: 'music', spec: { source: 'L:1/4\nK:C\nC5/4' } }, /source: .*tie two notes/)
+    bad({ op: 'add_element', slide: 1, type: 'music', spec: { source: 'K:C\nC', reveal: 'note' } }, /reveal must be one of: none, measure, line/)
     bad({ op: 'add_element', slide: 1, type: 'circuit', template: 'nope' }, /circuit has no template "nope"\. Its templates: lamp, parallel/)
     bad({ op: 'add_element', slide: 1, type: 'circuit', spec: { vertices: [{ id: 'a', x: 0, y: 0 }], edges: [{ id: 'e', from: 'a', to: 'zz', part: 'resistor' }] } }, /1 of the edges couldn't be used/)
     bad({ op: 'add_element', slide: 1, type: 'table', spec: { data: [['a']] }, fill: 'red' }, /fill is for text boxes and shapes/)

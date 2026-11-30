@@ -3,7 +3,7 @@
 
 // The elements an AI collaborator can add beyond text boxes and shapes:
 // graphs, equations, tables, code, LaTeX, timelines, HTML embeds, and the diagrams
-// (circuits, Feynman, logic, free-body, Venn, timing, Gantt, ray, geometry), the
+// (circuits, Feynman, logic, free-body, Venn, timing, Gantt, ray, geometry), music notation, the
 // periodic table and spherical harmonics. For each: a guide (get_element_
 // guide) saying what it takes, with examples; make(spec, cx), which checks
 // what the AI wrote, as the element's editor would, and returns the
@@ -485,6 +485,28 @@ function makeGantt(spec, cx, template) {
   })
   return pick(fields, shared.GANTT_FIELDS)
 }
+function makeMusic(spec, cx, template) {
+  only(spec, 'spec', shared.MUSIC_FIELDS)
+  const source = spec.source !== undefined ? str(spec.source, 'source', 20000, { min: 1 }) : template ? templateOf(shared.MUSIC_TEMPLATES, template, 'music').source : undefined
+  if (!source) fail('A score needs source: ABC notation, such as "T:Scale\\nM:4/4\\nL:1/4\\nK:C\\nC D E F | G A B c |]", or a template.')
+  const fields = shared.musicModel({
+    source, theme: spec.theme === undefined ? (cx.dark ? 'dark' : 'light') : oneOf(spec.theme, 'theme', ['dark', 'light']),
+    reveal: spec.reveal === undefined ? 'none' : oneOf(spec.reveal, 'reveal', ['none', 'measure', 'line']),
+    stepStart: spec.stepStart === undefined ? 1 : int(spec.stepStart, 'stepStart', 1, 1000),
+    dimPast: spec.dimPast === undefined ? false : bool(spec.dimPast, 'dimPast'),
+    noteNames: spec.noteNames === undefined ? 'none' : oneOf(spec.noteNames, 'noteNames', ['none', 'letters', 'solfege']),
+    player: spec.player === undefined ? true : bool(spec.player, 'player'),
+  })
+  const problem = shared.musicProblem(fields)
+  if (problem) fail(`source: ${problem}`)
+  return pick(fields, shared.MUSIC_FIELDS)
+}
+const readMusic = el => {
+  const L = shared.layoutMusic(el)
+  const measures = L.error ? 0 : L.systems.reduce((n, sys) => n + sys.measures.length, 0)
+  return [`   source: ${json(clip(el.source, 400))}`, `   ${measures} ${measures === 1 ? 'measure' : 'measures'}${L.error ? '' : ` in ${L.systems.length} ${L.systems.length === 1 ? 'line' : 'lines'}${L.voices.length > 1 ? ` on ${L.voices.length} staves` : ''}`}; reveal: ${el.reveal || 'none'}${el.reveal && el.reveal !== 'none' ? ` (${shared.musicStepCount(el)} steps)` : ''}`]
+}
+
 const readGantt = el => [`   source: ${json(clip(el.source, 400))}`, `   reveal: ${el.reveal || 'none'}${el.reveal && el.reveal !== 'none' ? ` (${shared.ganttStepCount(el)} steps)` : ''}`]
 
 const OPTICS_PART_KINDS = ['lens', 'mirror', 'flatmirror', 'block', 'prism', 'semicircle', 'glasslens', 'interface', 'stop', 'screen']
@@ -715,6 +737,15 @@ The result says where the image is and works the lens or mirror equation, so che
 
 Example: { "op": "add_element", "slide": 3, "type": "raydiagram", "spec": { "parts": [ { "id": "L1", "kind": "lens", "x": 0, "f": 10, "aperture": 4, "label": "L" } ], "sources": [ { "id": "O1", "kind": "object", "x": -25, "h": 3, "rays": [ { "kind": "parallel", "on": true, "step": 1 }, { "kind": "center", "on": true, "step": 2 }, { "kind": "focal", "on": true, "step": 3 } ] } ], "image": { "show": true, "label": "I", "step": 4 } } }`,
   },
+  music: {
+    label: 'Music notation', about: 'A melody, scale, chord progression or piano score engraved on staves from ABC notation, with lyrics, chord symbols and dynamics; revealed a measure or a line a step, and played from a button while presenting.',
+    keepsShape: true, make: makeMusic, templates: shared.MUSIC_TEMPLATES, size: shared.musicBox, fit: { cap: 1, fw: 0.9, fh: 0.82 }, read: readMusic, fromTemplate: true,
+    text: `spec: { "source": "ABC notation", and optional reveal ("none", "measure" or "line": a step each), dimPast, noteNames ("none", "letters" or "solfege": a name under each note), player (a play button while presenting, default true), theme }.
+
+source is ABC notation (2.1). Header, one field a line, K: last: T:Title, C:Composer, M:4/4 (or 3/4, 6/8, C, C|), L:1/8 (a plain note's length), Q:1/4=120 (tempo), K:G (key: G, Bb, F#m, D dor; add bass, alto, tenor or treble-8 for a clef). Then music, each line of music a line of the score: notes C D E F G A B from middle C, c d e an octave up, c' higher, C, lower; ^ sharp, _ flat, = natural; lengths A2 A/ A3/2 A/4, and A>B (dotted, then short); rests z z2, Z a whole measure; chords [CEG]2; ties A-A; slurs (ABc); triplets (3ABc; notes written together without a space are beamed. Bars | || |] |: :| ::, endings [1 … :|[2. "Am7" before a note is a chord symbol; "^text" an annotation. Decorations before a note: .A staccato, !accent! !tenuto! !fermata! !trill! !p! !mf! !f! … , !<(! … !<)! crescendo and !>(! … !>)! diminuendo. w: under a line of music gives its lyrics, a syllable a note (Twin-kle, _ holds, * skips). Voices: V:RH clef=treble then [V:RH] at the start of each of its lines; a treble voice over a bass voice is braced as a grand staff. Grace notes and voice overlays (&) aren't drawn.
+
+Example: { "op": "add_element", "slide": 4, "type": "music", "spec": { "source": "T:C major scale\\nM:4/4\\nL:1/4\\nQ:1/4=96\\nK:C\\nC D E F | G A B c |]", "reveal": "measure", "noteNames": "letters" } }`,
+  },
   geometry: {
     label: 'Geometry construction', about: 'A compass-and-straightedge construction from a script, drawn in at steps; its points can be dragged when presenting.',
     make: makeGeometry, templates: shared.GEOMETRY_TEMPLATES, size: (f, cx) => { const w = Math.min(shared.GEOMETRY_SIZE.w, cx.slideW * 0.9); return { w, h: Math.round(w * shared.GEOMETRY_SIZE.h / shared.GEOMETRY_SIZE.w) } },
@@ -759,7 +790,7 @@ const FIELDS = {
   timeline: ['startDate', 'endDate', 'items', 'tickSpacing', 'lineColor', 'dotColor', 'textColor', 'fontSize'],
   poll: ['question', 'options', 'multiple', 'correct', 'showResults', 'fontSize', 'textColor', 'stepStart'],
   ...Object.fromEntries(Object.entries(PART_DIAGRAMS).map(([type, d]) => [type, d.fields])),
-  venn: shared.VENN_FIELDS, timing: shared.TIMING_FIELDS, gantt: shared.GANTT_FIELDS, raydiagram: shared.OPTICS_FIELDS, geometry: shared.GEOMETRY_FIELDS, periodic: shared.PERIODIC_FIELDS, harmonics: shared.HARMONICS_FIELDS,
+  venn: shared.VENN_FIELDS, timing: shared.TIMING_FIELDS, gantt: shared.GANTT_FIELDS, music: shared.MUSIC_FIELDS, raydiagram: shared.OPTICS_FIELDS, geometry: shared.GEOMETRY_FIELDS, periodic: shared.PERIODIC_FIELDS, harmonics: shared.HARMONICS_FIELDS,
 }
 
 const TYPES = Object.keys(GUIDES)

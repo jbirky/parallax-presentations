@@ -18,6 +18,7 @@ The same menu has the other diagram tools:
 - **Timing Diagram**, waveforms and register fields drawn by WaveDrom (see [Timing diagrams](/tutorials/timing-diagrams))
 - **Ray Diagram**, lenses, mirrors, prisms and glass with every ray traced and the image found (see [Ray diagrams](/tutorials/ray-diagrams))
 - **Gantt Chart**, tasks on a timeline with milestones and dependencies, from Mermaid's gantt syntax (see [Gantt charts](/tutorials/gantt-charts))
+- **Music Notation**, staves and notes written in ABC notation, built up a measure at a time and played (see [Music notation](/tutorials/music-notation))
 - **Geometry**, ruler-and-compass constructions whose points can be dragged (see [Geometry constructions](/tutorials/geometry-constructions))
 - **Molecule**, a 3D structure to turn while presenting (see [Molecules](/tutorials/molecules))
 - **Periodic Table**, showing each element's details and electrons as you point at it (see [Periodic table](/tutorials/periodic-table))

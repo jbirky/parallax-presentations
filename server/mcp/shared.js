@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/opticsDiagram.js, client/src/utils/ganttChart.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js
+// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/opticsDiagram.js, client/src/utils/ganttChart.js, client/src/utils/musicNotation.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js
 // and what they import; edit those, then run the script.
 
 var __create = Object.create;
@@ -5833,6 +5833,8 @@ __export(shared_exports, {
   MAX_TERMS: () => MAX_TERMS,
   MAX_THEME_CSS: () => MAX_THEME_CSS,
   MIN_SIZE: () => MIN_SIZE,
+  MUSIC_FIELDS: () => MUSIC_FIELDS,
+  MUSIC_TEMPLATES: () => MUSIC_TEMPLATES,
   OPTICS_FIELDS: () => OPTICS_FIELDS,
   OPTICS_TEMPLATES: () => OPTICS_TEMPLATES,
   PERIODIC_FIELDS: () => PERIODIC_FIELDS,
@@ -5879,10 +5881,15 @@ __export(shared_exports, {
   ganttStepCount: () => ganttStepCount,
   geometryFromTemplate: () => geometryFromTemplate,
   geometryModel: () => geometryModel,
+  layoutMusic: () => layoutMusic,
   logicBox: () => logicBox,
   logicModel: () => logicModel,
   looseEnds: () => looseEnds,
   mergeBibliography: () => mergeBibliography,
+  musicBox: () => musicBox,
+  musicModel: () => musicModel,
+  musicProblem: () => musicProblem,
+  musicStepCount: () => musicStepCount,
   opticsBox: () => opticsBox,
   opticsFromTemplate: () => opticsFromTemplate,
   opticsModel: () => opticsModel,
@@ -9166,7 +9173,7 @@ function createMathParser() {
     "η": "eta"
   };
   const CMP = ["=", "<", ">", "<=", ">="];
-  function fail3(message) {
+  function fail4(message) {
     const e = new Error(message);
     e.graphError = true;
     throw e;
@@ -9218,15 +9225,15 @@ function createMathParser() {
           if (s[j] === "_") {
             if (s[j + 1] === "{") {
               const end = s.indexOf("}", j + 2);
-              if (end < 0) fail3("A subscript _{ needs its }");
+              if (end < 0) fail4("A subscript _{ needs its }");
               const sub4 = s.slice(j + 2, end).trim();
-              if (!sub4 || ![...sub4].every(isWord)) fail3("Subscripts are letters and digits, like a_1");
+              if (!sub4 || ![...sub4].every(isWord)) fail4("Subscripts are letters and digits, like a_1");
               name50 += "_" + sub4;
               j = end + 1;
             } else {
               let k2 = j + 1;
               while (k2 < s.length && isWord(s[k2])) k2++;
-              if (k2 === j + 1) fail3("Put a letter or digit after _, like a_1");
+              if (k2 === j + 1) fail4("Put a letter or digit after _, like a_1");
               name50 += "_" + s.slice(j + 1, k2);
               j = k2;
             }
@@ -9252,7 +9259,7 @@ function createMathParser() {
         i++;
         continue;
       }
-      fail3("“" + c + "” isn’t something a graph can read");
+      fail4("“" + c + "” isn’t something a graph can read");
     }
     return tokens;
   }
@@ -9262,7 +9269,7 @@ function createMathParser() {
     const peek = () => tokens[pos];
     const isOp = (v) => pos < tokens.length && tokens[pos].t === "op" && tokens[pos].v === v;
     function expect(v, what) {
-      if (!isOp(v)) fail3(pos < tokens.length ? "Expected " + (what || v) + " before “" + tokens[pos].v + "”" : "Expected " + (what || v) + " at the end");
+      if (!isOp(v)) fail4(pos < tokens.length ? "Expected " + (what || v) + " before “" + tokens[pos].v + "”" : "Expected " + (what || v) + " at the end");
       pos++;
     }
     function startsFactor(tok) {
@@ -9344,7 +9351,7 @@ function createMathParser() {
         const c = chain2();
         if (!c.ops.length) {
           otherwise = c.parts[0];
-          if (!isOp("}")) fail3("In { }, the value for “otherwise” goes last");
+          if (!isOp("}")) fail4("In { }, the value for “otherwise” goes last");
           break;
         }
         let value = null;
@@ -9375,21 +9382,21 @@ function createMathParser() {
         pos++;
         list = args();
       } else {
-        if (!startsFactor(peek())) fail3(name50 + " needs something to work on, like " + name50 + "(x)");
+        if (!startsFactor(peek())) fail4(name50 + " needs something to work on, like " + name50 + "(x)");
         let a = power();
         while (startsFactor(peek()) && peek().t !== "fn") a = { k: "bin", op: "*", a, b: power() };
         list = [a];
       }
       const [least, most] = ARITY[name50] || [1, 1];
       if (list.length < least || list.length > most) {
-        fail3(name50 + " takes " + (least === most ? least : least + " or " + most) + " value" + (most === 1 ? "" : "s"));
+        fail4(name50 + " takes " + (least === most ? least : least + " or " + most) + " value" + (most === 1 ? "" : "s"));
       }
       const call = { k: "call", f: name50, args: list };
       return pow ? { k: "bin", op: "^", a: call, b: pow } : call;
     }
     function primary() {
       const tok = peek();
-      if (!tok) fail3("Something’s missing at the end");
+      if (!tok) fail4("Something’s missing at the end");
       if (tok.t === "num") {
         pos++;
         return { k: "num", v: tok.v };
@@ -9423,12 +9430,12 @@ function createMathParser() {
         pos++;
         return piecewise();
       }
-      fail3("“" + tok.v + "” is out of place");
+      fail4("“" + tok.v + "” is out of place");
     }
     return {
       statement() {
         const c = chain2();
-        if (pos < tokens.length) fail3("“" + tokens[pos].v + "” is out of place");
+        if (pos < tokens.length) fail4("“" + tokens[pos].v + "” is out of place");
         return c;
       }
     };
@@ -9510,7 +9517,7 @@ function createMathParser() {
         }
         const i = formals ? formals.indexOf(node.n) : -1;
         if (i >= 0) return (env, a) => a[i];
-        if (fns[node.n]) fail3(node.n + " is a function: write " + node.n + "(x)");
+        if (fns[node.n]) fail4(node.n + " is a function: write " + node.n + "(x)");
         const name50 = node.n;
         return (env) => {
           const v = env[name50];
@@ -9551,8 +9558,8 @@ function createMathParser() {
       }
       case "ucall": {
         const def = fns[node.f];
-        if (!def) fail3(node.f + "(…) has an error");
-        if (def.formals.length !== node.args.length) fail3(node.f + " takes " + def.formals.length + " value" + (def.formals.length === 1 ? "" : "s"));
+        if (!def) fail4(node.f + "(…) has an error");
+        if (def.formals.length !== node.args.length) fail4(node.f + " takes " + def.formals.length + " value" + (def.formals.length === 1 ? "" : "s"));
         const list = node.args.map(c);
         return (env, x) => def.call(env, list.map((g) => g(env, x)));
       }
@@ -9565,9 +9572,9 @@ function createMathParser() {
         };
       }
       case "tuple":
-        fail3("A point ( , ) can’t be used inside a calculation");
+        fail4("A point ( , ) can’t be used inside a calculation");
     }
-    fail3("Couldn’t read this");
+    fail4("Couldn’t read this");
   }
   function condition(ch, formals, fns) {
     const parts = ch.parts.map((p) => compile(p, formals, fns));
@@ -9648,13 +9655,13 @@ function createMathParser() {
     const fnNames = new Set(Object.keys(callable));
     const compiled = (item, text, own) => {
       const st = parseStatement(text, fnNames);
-      if (st.ops.length) fail3("One expression here, without =, < or >");
+      if (st.ops.length) fail4("One expression here, without =, < or >");
       const node = st.parts[0];
-      if (node.k === "tuple") fail3("A component is one number, not a point");
+      if (node.k === "tuple") fail4("A component is one number, not a point");
       const vars = freeVars(node);
       for (const v of vars) {
         if (own.includes(v) || params.has(v) || fnNames.has(v)) continue;
-        if (RESERVED.includes(v)) fail3(!own.length ? "A starting point is numbers or sliders" : v === "t" ? "A field here doesn’t change with t: use x, y and sliders" : "Use " + own.map((o) => o === "theta" ? "θ" : o).join(" and ") + " and sliders here");
+        if (RESERVED.includes(v)) fail4(!own.length ? "A starting point is numbers or sliders" : v === "t" ? "A field here doesn’t change with t: use x, y and sliders" : "Use " + own.map((o) => o === "theta" ? "θ" : o).join(" and ") + " and sliders here");
       }
       note(vars, item);
       return { f: compile(node, own.length ? own : null, callable), node };
@@ -9680,14 +9687,14 @@ function createMathParser() {
     for (const it of rates) {
       guard(it, () => {
         const v = it.field.v, name50 = v === "theta" ? "θ" : v;
-        if (byVar[v].length > 1) fail3(name50 + "′ is defined twice");
+        if (byVar[v].length > 1) fail4(name50 + "′ is defined twice");
         const mate = (byVar[{ x: "y", y: "x", r: "theta", theta: "r" }[v]] || [])[0];
         if (!mate) {
           if (v === "y") {
             it.field = { type: "slope", rhs: it.field.rhs };
             return;
           }
-          fail3(v === "x" ? "x′ = … needs a y′ = … line too" : v === "r" ? "r′ = … needs a θ′ = … line too" : "θ′ = … needs an r′ = … line too");
+          fail4(v === "x" ? "x′ = … needs a y′ = … line too" : v === "r" ? "r′ = … needs a θ′ = … line too" : "θ′ = … needs an r′ = … line too");
         }
         if (items.indexOf(mate) < items.indexOf(it)) {
           Object.assign(it, { kind: "partner", partnerOf: mate.id });
@@ -9720,14 +9727,14 @@ function createMathParser() {
       if (it.kind) continue;
       guard(it, () => {
         const d = it.field;
-        if (d.type === "bad") fail3(d.error);
+        if (d.type === "bad") fail4(d.error);
         if (d.type === "system" || d.type === "vector") {
           const fx = compiled(it, d.comps[0], ["x", "y"]).f, fy = compiled(it, d.comps[1], ["x", "y"]).f;
           Object.assign(it, { kind: d.type, F: xy(fx, fy), name: d.name || null });
         } else if (d.type === "grad") {
           const def = callable[d.f];
-          if (!def) fail3(d.f + "(x, y) = … isn’t defined");
-          if (def.formals.length !== 2) fail3("∇" + d.f + " needs " + d.f + "(x, y), with two variables");
+          if (!def) fail4(d.f + "(x, y) = … isn’t defined");
+          if (def.formals.length !== 2) fail4("∇" + d.f + " needs " + d.f + "(x, y), with two variables");
           Object.assign(it, {
             kind: "vector",
             gradOf: d.f,
@@ -9813,7 +9820,7 @@ function createMathParser() {
       try {
         if (item.kind === "function") {
           const st = parseStatement(item.bodyText, userFns);
-          if (st.ops.length) fail3("A function is one expression after =");
+          if (st.ops.length) fail4("A function is one expression after =");
           item.body = st.parts[0];
         } else {
           item.stmt = parseStatement(item.text, userFns);
@@ -9945,10 +9952,10 @@ function createMathParser() {
     const list = (names) => names.map((n) => said[n] || n).join(", ");
     const extra = (item, text, allowed, what) => {
       const st = parseStatement(text, userFns);
-      if (st.ops.length) fail3(what + " is one expression, without =");
+      if (st.ops.length) fail4(what + " is one expression, without =");
       const vars = freeVars(st.parts[0]);
       note(vars, item);
-      if (!onlyRes(vars, allowed)) fail3(what + (allowed.length ? " can use " + list(allowed) + " and sliders" : " is a number, or uses sliders"));
+      if (!onlyRes(vars, allowed)) fail4(what + (allowed.length ? " can use " + list(allowed) + " and sliders" : " is a number, or uses sliders"));
       return cf(st.parts[0]);
     };
     for (const [item, { colorBy, at }] of extras) {
@@ -9988,13 +9995,13 @@ function createMathParser() {
           node = node.a;
         }
         if (node.k === "tuple") {
-          if (node.items.length !== 2) fail3("A point has two coordinates, like (1, 2)");
+          if (node.items.length !== 2) fail4("A point has two coordinates, like (1, 2)");
           const [nx, ny] = restrict ? node.items.map((n) => ({ k: "bin", op: "*", a: n, b: restrict })) : node.items;
           if (vars.has("t")) {
-            if (!only(vars, ["t"])) fail3("A curve (x(t), y(t)) can use only t and sliders");
+            if (!only(vars, ["t"])) fail4("A curve (x(t), y(t)) can use only t and sliders");
             item.kind = "parametric";
           } else {
-            if (has3(vars, RESERVED)) fail3("A point’s coordinates are numbers or sliders; for a curve use t, for a vector field write F(x, y) = (…)");
+            if (has3(vars, RESERVED)) fail4("A point’s coordinates are numbers or sliders; for a curve use t, for a vector field write F(x, y) = (…)");
             item.kind = "point";
             item.dragX = node.items[0].k === "var" && params.has(node.items[0].n) ? node.items[0].n : null;
             item.dragY = node.items[1].k === "var" && params.has(node.items[1].n) ? node.items[1].n : null;
@@ -10003,14 +10010,14 @@ function createMathParser() {
           item.fy = cf(ny);
           return;
         }
-        if (has3(vars, ["y", "t", "theta", "r"])) fail3("Write it as an equation, like y = …");
+        if (has3(vars, ["y", "t", "theta", "r"])) fail4("Write it as an equation, like y = …");
         item.f = cf(node);
         item.kind = vars.has("x") ? "explicit" : "value";
         item.axis = "y";
         return;
       }
       if (ops.every((op) => op === "=")) {
-        if (ops.length > 1) fail3("Only one = per line");
+        if (ops.length > 1) fail4("Only one = per line");
         const [l, r] = parts;
         for (const [side, other] of [[l, r], [r, l]]) {
           const ov = freeVars(other);
@@ -10032,17 +10039,17 @@ function createMathParser() {
             return;
           }
         }
-        if (isVar(l, "t") || isVar(l, "theta")) fail3(l.n + " is what curves are drawn over; call this something else");
-        if (!only(vars, ["x", "y"])) fail3("An equation uses x, y and sliders; for curves over t or θ, see the examples");
-        if (!has3(vars, ["x", "y"])) fail3("There’s no x or y to draw");
+        if (isVar(l, "t") || isVar(l, "theta")) fail4(l.n + " is what curves are drawn over; call this something else");
+        if (!only(vars, ["x", "y"])) fail4("An equation uses x, y and sliders; for curves over t or θ, see the examples");
+        if (!has3(vars, ["x", "y"])) fail4("There’s no x or y to draw");
         const lf = cf(l), rf = cf(r);
         item.kind = "implicit";
         item.F = (env) => lf(env) - rf(env);
         return;
       }
-      if (ops.includes("=")) fail3("Use either = or <, >, ≤, ≥ in one line");
-      if (!only(vars, ["x", "y"])) fail3("An inequality uses x, y and sliders");
-      if (!has3(vars, ["x", "y"])) fail3("There’s no x or y to shade");
+      if (ops.includes("=")) fail4("Use either = or <, >, ≤, ≥ in one line");
+      if (!only(vars, ["x", "y"])) fail4("An inequality uses x, y and sliders");
+      if (!has3(vars, ["x", "y"])) fail4("There’s no x or y to shade");
       if (ops.length === 1) {
         const [l, r] = parts;
         const op = ops[0];
@@ -10080,16 +10087,16 @@ function createMathParser() {
           node = node.a;
         }
         if (node.k === "tuple") {
-          if (node.items.length !== 3) fail3("In 3D, a point has three coordinates, like (1, 2, 3)");
+          if (node.items.length !== 3) fail4("In 3D, a point has three coordinates, like (1, 2, 3)");
           const [nx, ny, nz] = restrict ? node.items.map((n) => ({ k: "bin", op: "*", a: n, b: restrict })) : node.items;
           if (uses(["u", "v"])) {
-            if (!onlyRes(vars, ["u", "v"])) fail3("A surface (x(u, v), y(u, v), z(u, v)) can use only u, v and sliders");
+            if (!onlyRes(vars, ["u", "v"])) fail4("A surface (x(u, v), y(u, v), z(u, v)) can use only u, v and sliders");
             item.kind = "psurface";
           } else if (vars.has("t")) {
-            if (!onlyRes(vars, ["t"])) fail3("A curve (x(t), y(t), z(t)) can use only t and sliders");
+            if (!onlyRes(vars, ["t"])) fail4("A curve (x(t), y(t), z(t)) can use only t and sliders");
             item.kind = "curve3";
           } else {
-            if (has3(vars, RES)) fail3("A point’s coordinates are numbers or sliders; for a curve use t, for a surface u and v");
+            if (has3(vars, RES)) fail4("A point’s coordinates are numbers or sliders; for a curve use t, for a surface u and v");
             item.kind = "point3";
           }
           item.fx = cf(nx);
@@ -10097,19 +10104,19 @@ function createMathParser() {
           item.fz = cf(nz);
           return;
         }
-        if (vars.has("z") || vars.has("w")) fail3("Write it as an equation, like z = … or x^2 + y^2 + z^2 = 9, or as a value in space, like w = x y z");
-        if (!onlyRes(vars, ["x", "y", "r", "theta"])) fail3("A surface z = f(x, y) uses x, y (or r and θ) and sliders");
+        if (vars.has("z") || vars.has("w")) fail4("Write it as an equation, like z = … or x^2 + y^2 + z^2 = 9, or as a value in space, like w = x y z");
+        if (!onlyRes(vars, ["x", "y", "r", "theta"])) fail4("A surface z = f(x, y) uses x, y (or r and θ) and sliders");
         item.f = cf(node);
         item.kind = uses(["x", "y", "r", "theta"]) ? "surface" : "value";
         item.axis = "z";
         return;
       }
-      if (!ops.every((op) => op === "=")) fail3("Shaded regions are 2D only: in 3D, restrict a surface with braces, like z = x^2 {x > 0}");
-      if (ops.length > 1) fail3("Only one = per line");
+      if (!ops.every((op) => op === "=")) fail4("Shaded regions are 2D only: in 3D, restrict a surface with braces, like z = x^2 {x > 0}");
+      if (ops.length > 1) fail4("Only one = per line");
       const [l, r] = parts;
       if (isVar(l, "w") || isVar(r, "w")) {
         const other = isVar(l, "w") ? r : l, ov = freeVars(other);
-        if (!onlyRes(ov, ["x", "y", "z", "r", "theta"])) fail3("A value in space, w = …, uses x, y, z (or r and θ) and sliders");
+        if (!onlyRes(ov, ["x", "y", "z", "r", "theta"])) fail4("A value in space, w = …, uses x, y, z (or r and θ) and sliders");
         Object.assign(item, { kind: "field3", name: "w", f: cf(other) });
         return;
       }
@@ -10128,9 +10135,9 @@ function createMathParser() {
           return;
         }
       }
-      if (vars.has("w")) fail3("w is a value in space: give it a line of its own, like w = x y z");
-      if (uses(["t", "u", "v"])) fail3("An equation uses x, y, z (or r and θ) and sliders; for curves over t or surfaces over u and v, see the examples");
-      if (!uses(["x", "y", "z", "r", "theta"])) fail3("There’s no x, y or z to draw");
+      if (vars.has("w")) fail4("w is a value in space: give it a line of its own, like w = x y z");
+      if (uses(["t", "u", "v"])) fail4("An equation uses x, y, z (or r and θ) and sliders; for curves over t or surfaces over u and v, see the examples");
+      if (!uses(["x", "y", "z", "r", "theta"])) fail4("There’s no x, y or z to draw");
       const lf = cf(l), rf = cf(r);
       item.kind = "implicit3";
       item.F = (env) => lf(env) - rf(env);
@@ -11096,7 +11103,7 @@ function solveCircuit(m, step = Infinity) {
     }
     if (!changed) break;
   }
-  const V = {}, I = {}, P = {}, inj = {};
+  const V = {}, I = {}, P2 = {}, inj = {};
   for (const id of ids) V[id] = volt(id);
   for (const e of edges) {
     if (isShort(e, step)) continue;
@@ -11105,7 +11112,7 @@ function solveCircuit(m, step = Infinity) {
     if (kind(e) === "R") {
       const R2 = Math.max(1e-6, valueOf(e));
       c = dv / R2;
-      P[e.id] = c * c * R2;
+      P2[e.id] = c * c * R2;
     } else if (kind(e) === "diode") c = on.get(e.id) ? GON * (dv - VF) : 0;
     else if (kind(e) === "I") c = valueOf(e);
     else if (kind(e) === "V" || kind(e) === "V0") c = -x[N3 + vsrc.indexOf(e)];
@@ -11143,7 +11150,7 @@ function solveCircuit(m, step = Infinity) {
   }
   for (const e of edges) if (I[e.id] == null || Math.abs(I[e.id]) < 1e-9) I[e.id] = 0;
   const maxI = Math.max(0, ...edges.map((e) => Math.abs(I[e.id])));
-  return { status: maxI < 1e-9 ? "still" : "ok", V, I, P, maxI };
+  return { status: maxI < 1e-9 ? "still" : "ok", V, I, P: P2, maxI };
 }
 
 // client/src/utils/circuitDiagram.js
@@ -11326,7 +11333,7 @@ function drawCircuit(m, o = {}) {
     if (!A || !B || A === B) continue;
     const s = e.step || 0;
     if (deck == null && !shownAt(s, step)) continue;
-    const P = CIRCUIT_PARTS[e.part] || CIRCUIT_PARTS.wire;
+    const P2 = CIRCUIT_PARTS[e.part] || CIRCUIT_PARTS.wire;
     const X1 = A.x * u, Y1 = -A.y * u, X2 = B.x * u, Y2 = -B.y * u, dx = X2 - X1, dy = Y2 - Y1, len4 = Math.hypot(dx, dy) || 1;
     const ux = dx / len4, uy = dy / len4, ang = Math.atan2(dy, dx) * 180 / Math.PI;
     const G2 = (sx, sy) => [X1 + ux * sx - uy * sy, Y1 + uy * sx + ux * sy];
@@ -11361,7 +11368,7 @@ function drawCircuit(m, o = {}) {
     }
     let depth = 0;
     const parsed = parseValue(e.value);
-    const valueText = P.unit && e.value !== "" ? parsed != null ? formatSI(parsed, P.unit) : e.value : "";
+    const valueText = P2.unit && e.value !== "" ? parsed != null ? formatSI(parsed, P2.unit) : e.value : "";
     if (valueText) {
       const bx = { w: Math.max(valueText.length * fs * 0.9 * 0.5, fs * 0.4), h: fs * 0.95 };
       const [x, y, d] = place(len4 / 2, -side, 0.12 * u, bx);
@@ -11881,7 +11888,7 @@ function drawDiagram(m, o = {}) {
     box.y0 = Math.min(box.y0, Y - ry);
     box.y1 = Math.max(box.y1, Y + ry);
   };
-  const P = (pts, measure = true) => {
+  const P2 = (pts, measure = true) => {
     let d = "";
     pts.forEach((p, i) => {
       const X = p[0] * u, Y = -p[1] * u;
@@ -11907,7 +11914,7 @@ function drawDiagram(m, o = {}) {
       const cls = `pxfx-part${isVertex ? " pxfx-v" : ""}`;
       if (s > 0 && revealPts) {
         const mid = `pxfxm-${deck}-${id}`;
-        return `<g class="${cls}" data-fx-at="${s}"><mask id="${mid}" maskUnits="userSpaceOnUse" x="-100000" y="-100000" width="200000" height="200000"><path class="pxfx-reveal" pathLength="1" d="${P(revealPts, false)}" fill="none" stroke="#fff" stroke-width="${n13(40 * k)}" stroke-linecap="round"/></mask><g mask="url(#${mid})">${lines}</g><g class="pxfx-fade">${labels}</g></g>`;
+        return `<g class="${cls}" data-fx-at="${s}"><mask id="${mid}" maskUnits="userSpaceOnUse" x="-100000" y="-100000" width="200000" height="200000"><path class="pxfx-reveal" pathLength="1" d="${P2(revealPts, false)}" fill="none" stroke="#fff" stroke-width="${n13(40 * k)}" stroke-linecap="round"/></mask><g mask="url(#${mid})">${lines}</g><g class="pxfx-fade">${labels}</g></g>`;
       }
       return `<g class="${cls}" data-fx-at="${s}">${lines}${labels}</g>`;
     }
@@ -11931,14 +11938,14 @@ function drawDiagram(m, o = {}) {
     const t0 = loop ? 0 : Math.min(0.45, trim(e.from)), t1 = loop ? 1 : 1 - Math.min(0.45, trim(e.to));
     const g = t0 > 0 || t1 < 1 ? part(g0, t0, t1) : g0;
     let lines = "";
-    if (o.editor && o.sel && o.sel.kind === "e" && o.sel.id === e.id) lines += `<path d="${P(basePoints(g0))}" fill="none" stroke="${esc4(o.accent)}" stroke-opacity=".32" stroke-width="${n13(14 * k)}" stroke-linecap="round"/>`;
-    if (t.deco === "wave") lines += stroke(P(wavePoints(g)), ink);
-    else if (t.deco === "wave2") lines += stroke(P(wavePoints(g, DBL)), ink) + stroke(P(wavePoints(g, -DBL)), ink);
-    else if (t.deco === "coil") lines += stroke(P(coilPoints(g)), ink);
-    else if (t.deco === "double") lines += stroke(P(basePoints(g, DBL)), ink, "", lw * 0.8) + stroke(P(basePoints(g, -DBL)), ink, "", lw * 0.8);
-    else if (t.dash === "dot") lines += stroke(P(basePoints(g)), ink, ` stroke-dasharray="0.1 ${n13(6 * k)}"`, lw * 1.45);
-    else if (t.dash) lines += stroke(P(basePoints(g)), ink, ` stroke-dasharray="${t.dash.split(" ").map((x) => n13(x * k)).join(" ")}"`);
-    else lines += stroke(P(basePoints(g)), ink);
+    if (o.editor && o.sel && o.sel.kind === "e" && o.sel.id === e.id) lines += `<path d="${P2(basePoints(g0))}" fill="none" stroke="${esc4(o.accent)}" stroke-opacity=".32" stroke-width="${n13(14 * k)}" stroke-linecap="round"/>`;
+    if (t.deco === "wave") lines += stroke(P2(wavePoints(g)), ink);
+    else if (t.deco === "wave2") lines += stroke(P2(wavePoints(g, DBL)), ink) + stroke(P2(wavePoints(g, -DBL)), ink);
+    else if (t.deco === "coil") lines += stroke(P2(coilPoints(g)), ink);
+    else if (t.deco === "double") lines += stroke(P2(basePoints(g, DBL)), ink, "", lw * 0.8) + stroke(P2(basePoints(g, -DBL)), ink, "", lw * 0.8);
+    else if (t.dash === "dot") lines += stroke(P2(basePoints(g)), ink, ` stroke-dasharray="0.1 ${n13(6 * k)}"`, lw * 1.45);
+    else if (t.dash) lines += stroke(P2(basePoints(g)), ink, ` stroke-dasharray="${t.dash.split(" ").map((x) => n13(x * k)).join(" ")}"`);
+    else lines += stroke(P2(basePoints(g)), ink);
     if (t.arrow) {
       const [x, y, tx, ty] = g.at(0.5), X = x * u, Y = -y * u;
       const dx = tx * t.arrow, dy = -ty * t.arrow, nx = -dy, ny = dx, aL = 7.5 * k, aW = 5.4 * k;
@@ -11956,7 +11963,7 @@ function drawDiagram(m, o = {}) {
       const a = pts[pts.length - 2], b = pts[pts.length - 1];
       const hx = (b[0] - a[0]) * u, hy = -(b[1] - a[1]) * u, hl = Math.hypot(hx, hy) || 1, ux = hx / hl, uy = hy / hl;
       const BX = b[0] * u, BY = -b[1] * u, hs = 6 * k;
-      labels += stroke(P(pts), ink, "", 1.4 * k);
+      labels += stroke(P2(pts), ink, "", 1.4 * k);
       labels += `<path d="M${n13(BX - ux * hs - uy * hs * 0.6)} ${n13(BY - uy * hs + ux * hs * 0.6)}L${n13(BX)} ${n13(BY)}L${n13(BX - ux * hs + uy * hs * 0.6)} ${n13(BY - uy * hs - ux * hs * 0.6)}" fill="none" stroke="${esc4(ink)}" stroke-width="${n13(1.4 * k)}" stroke-linecap="round" stroke-linejoin="round"/>`;
       const [x, y, tx, ty] = g.at(0.5), nX = -ty * ms, nY = tx * ms;
       const bx = texBox(e.momentum, fs * 0.85), ext = (Math.abs(nX) * bx.w / 2 + Math.abs(nY) * bx.h / 2) / u;
@@ -11969,7 +11976,7 @@ function drawDiagram(m, o = {}) {
       const L = amp + 0.13 + ext + (e.momentum && ms === ls ? 0.5 : 0);
       labels += label(e.label, (x + nX * L) * u, -(y + nY * L) * u, fs, ink);
     }
-    if (o.editor) labels += `<path class="pxfx-hit" data-e="${esc4(e.id)}" d="${P(basePoints(g0), false)}" fill="none" stroke="#000" stroke-opacity="0" stroke-width="${n13(16 * k)}" pointer-events="stroke"/>`;
+    if (o.editor) labels += `<path class="pxfx-hit" data-e="${esc4(e.id)}" d="${P2(basePoints(g0), false)}" fill="none" stroke="#000" stroke-opacity="0" stroke-width="${n13(16 * k)}" pointer-events="stroke"/>`;
     out += wrap(s, lines, labels, basePoints(g0), false, e.id);
   }
   const warn = new Set(o.warn || []);
@@ -12152,10 +12159,10 @@ function endpoints(m, step = null) {
   return E;
 }
 var snapTo = (v) => Math.round(v / LOGIC_SNAP) * LOGIC_SNAP;
-function route(P, Q, mx) {
-  if (Math.abs(P.y - Q.y) < 1e-9) return [P, Q];
-  const x = mx ?? snapTo((P.x + Q.x) / 2);
-  return [P, { x, y: P.y }, { x, y: Q.y }, Q].filter((p, i, a) => i === 0 || Math.hypot(p.x - a[i - 1].x, p.y - a[i - 1].y) > 1e-9);
+function route(P2, Q, mx) {
+  if (Math.abs(P2.y - Q.y) < 1e-9) return [P2, Q];
+  const x = mx ?? snapTo((P2.x + Q.x) / 2);
+  return [P2, { x, y: P2.y }, { x, y: Q.y }, Q].filter((p, i, a) => i === 0 || Math.hypot(p.x - a[i - 1].x, p.y - a[i - 1].y) > 1e-9);
 }
 var inputAt = (p, s) => {
   let v = p.value ? 1 : 0;
@@ -13020,13 +13027,13 @@ function ropeGeom(m, f, sol) {
 function surfaceGeom(m) {
   const k = m.surface.kind;
   if (k === "none") return null;
-  const a = alpha(m), s = uvec(a), n = uvec(a + 90), P = contact(m);
+  const a = alpha(m), s = uvec(a), n = uvec(a + 90), P2 = contact(m);
   if (k === "incline") {
-    const E1 = add(P, mul(s, -3.2)), E2 = add(P, mul(s, 2));
+    const E1 = add(P2, mul(s, -3.2)), E2 = add(P2, mul(s, 2));
     const low = E1[1] <= E2[1] ? E1 : E2, high = low === E1 ? E2 : E1;
-    return { k, a, s, n, P, line: [E1, E2], low, high, B: [high[0], low[1]] };
+    return { k, a, s, n, P: P2, line: [E1, E2], low, high, B: [high[0], low[1]] };
   }
-  return { k, a, s, n, P, line: [add(P, mul(s, -2.6)), add(P, mul(s, 2.6))] };
+  return { k, a, s, n, P: P2, line: [add(P2, mul(s, -2.6)), add(P2, mul(s, 2.6))] };
 }
 function inclineArc(sg) {
   const a0 = sg.B[0] > sg.low[0] ? 0 : 180;
@@ -15502,9 +15509,9 @@ function idealImage(p, src, sigma) {
   const dI = 1 / (1 / f - 1 / dO), tI = -t * dI / dO;
   return out(mirror ? -sigma * dI : sigma * dI, tI);
 }
-function towardImage(img, P, along2) {
+function towardImage(img, P2, along2) {
   if (img.dir) return dot2(img.dir, along2) < 0 ? mul2(img.dir, -1) : img.dir;
-  const v = sub2(img.pt, P), L = len2(v);
+  const v = sub2(img.pt, P2), L = len2(v);
   if (L < 1e-9) return null;
   const d = mul2(v, 1 / L);
   return dot2(d, along2) < 0 ? mul2(d, -1) : d;
@@ -15515,10 +15522,10 @@ function reflectSrc(src, a, n) {
   const v = sub2(src.pt, a);
   return { pt: sub2(src.pt, mul2(n, 2 * dot2(v, n))) };
 }
-function snell(d, n, n17, n22) {
-  const cosi = -dot2(n, d), eta = n17 / n22, k2 = 1 - eta * eta * (1 - cosi * cosi);
-  const ev = { n1: n17, n2: n22, th1: Math.acos(Math.min(1, cosi)) / D2R3 };
-  if (n17 > n22) ev.critical = Math.asin(n22 / n17) / D2R3;
+function snell(d, n, n18, n22) {
+  const cosi = -dot2(n, d), eta = n18 / n22, k2 = 1 - eta * eta * (1 - cosi * cosi);
+  const ev = { n1: n18, n2: n22, th1: Math.acos(Math.min(1, cosi)) / D2R3 };
+  if (n18 > n22) ev.critical = Math.asin(n22 / n18) / D2R3;
   if (k2 < 0) {
     ev.tir = true;
     return { d: norm(add2(d, mul2(n, 2 * cosi))), ev };
@@ -15612,8 +15619,8 @@ function traceRay(sc, ray0, opts = {}) {
         path.end = "out";
         break;
       }
-      const P = add2(p, mul2(d, hit.l)), part2 = hit.part, F3 = hit.F || frame(part2);
-      path.pts.push(P);
+      const P2 = add2(p, mul2(d, hit.l)), part2 = hit.part, F3 = hit.F || frame(part2);
+      path.pts.push(P2);
       const sigma = Math.sign(dot2(d, F3.N)) || 1;
       if (part2.kind === "lens") {
         const f = part2.f;
@@ -15621,23 +15628,23 @@ function traceRay(sc, ray0, opts = {}) {
         if (src) {
           const img = idealImage(part2, src, sigma);
           path.srcHistory.push({ part: part2.id, before: src, after: img, sigma });
-          nd = towardImage(img, P, mul2(F3.N, sigma));
+          nd = towardImage(img, P2, mul2(F3.N, sigma));
           src = img;
         }
         if (!nd) {
           const m = dot2(d, F3.T) / Math.abs(dot2(d, F3.N)) - hit.t / f;
           nd = norm(F3.dir(sigma, m));
         }
-        path.events.push({ kind: "lens", part: part2.id, P, beyond: hit.beyond });
+        path.events.push({ kind: "lens", part: part2.id, P: P2, beyond: hit.beyond });
         d = nd;
       } else if (part2.kind === "mirror") {
         if (sigma < 0) {
           path.end = "blocked";
-          path.events.push({ kind: "back", part: part2.id, P });
+          path.events.push({ kind: "back", part: part2.id, P: P2 });
           break;
         }
         if (part2.exact) {
-          const n = norm(sub2(P, hit.c));
+          const n = norm(sub2(P2, hit.c));
           d = norm(sub2(d, mul2(n, 2 * dot2(d, n))));
           src = null;
         } else {
@@ -15645,7 +15652,7 @@ function traceRay(sc, ray0, opts = {}) {
           if (src) {
             const img = idealImage(part2, src, sigma);
             path.srcHistory.push({ part: part2.id, before: src, after: img, sigma });
-            nd = towardImage(img, P, mul2(F3.N, -sigma));
+            nd = towardImage(img, P2, mul2(F3.N, -sigma));
             src = img;
           }
           if (!nd) {
@@ -15654,7 +15661,7 @@ function traceRay(sc, ray0, opts = {}) {
           }
           d = nd;
         }
-        path.events.push({ kind: "mirror", part: part2.id, P });
+        path.events.push({ kind: "mirror", part: part2.id, P: P2 });
       } else if (part2.kind === "flatmirror") {
         if (sigma < 0) {
           path.end = "blocked";
@@ -15662,7 +15669,7 @@ function traceRay(sc, ray0, opts = {}) {
         }
         src = reflectSrc(src, F3.O, F3.N);
         d = sub2(d, mul2(F3.N, 2 * dot2(d, F3.N)));
-        path.events.push({ kind: "mirror", part: part2.id, P });
+        path.events.push({ kind: "mirror", part: part2.id, P: P2 });
       } else if (part2.kind === "stop") {
         if (Math.abs(hit.t) > (part2.opening || 0)) {
           path.end = "blocked";
@@ -15670,51 +15677,51 @@ function traceRay(sc, ray0, opts = {}) {
         }
       } else if (part2.kind === "screen") {
         path.end = "screen";
-        path.events.push({ kind: "screen", part: part2.id, P });
+        path.events.push({ kind: "screen", part: part2.id, P: P2 });
         break;
       } else if (REFRACTOR[part2.kind]) {
         let n = hit.normal;
         if (dot2(n, d) > 0) n = mul2(n, -1);
-        const before = add2(P, mul2(d, -1e-5)), after = add2(P, mul2(d, 1e-5));
+        const before = add2(P2, mul2(d, -1e-5)), after = add2(P2, mul2(d, 1e-5));
         const isWhite = lam === "white";
         if (isWhite && (dispersive(part2.glass) || sc.parts.some((q) => REFRACTOR[q.kind] && dispersive(q.glass) && insidePart(q, before)))) {
           path.end = "split";
           for (const l of SPECTRUM) {
             const r = snell(d, n, mediumAt(before, l), mediumAt(after, l));
-            queue.push({ p: P, d: r.d, lam: l, color: lamColor(l), src: null, weight: path.weight, depth: ray.depth, group: ray.group, kind: ray.kind, firstEvent: { kind: "refract", part: part2.id, P, n: mul2(n, -1), lam: l, ...r.ev } });
+            queue.push({ p: P2, d: r.d, lam: l, color: lamColor(l), src: null, weight: path.weight, depth: ray.depth, group: ray.group, kind: ray.kind, firstEvent: { kind: "refract", part: part2.id, P: P2, n: mul2(n, -1), lam: l, ...r.ev } });
           }
           break;
         }
-        const n17 = mediumAt(before, lam === "white" ? null : lam), n22 = mediumAt(after, lam === "white" ? null : lam);
-        if (Math.abs(n17 - n22) < 1e-9) {
-          p = P;
+        const n18 = mediumAt(before, lam === "white" ? null : lam), n22 = mediumAt(after, lam === "white" ? null : lam);
+        if (Math.abs(n18 - n22) < 1e-9) {
+          p = P2;
           continue;
         }
-        const cosi = -dot2(n, d), eta = n17 / n22, k2 = 1 - eta * eta * (1 - cosi * cosi);
+        const cosi = -dot2(n, d), eta = n18 / n22, k2 = 1 - eta * eta * (1 - cosi * cosi);
         const th1 = Math.acos(Math.min(1, cosi)) / D2R3;
-        const ev = { kind: "refract", part: part2.id, P, n: mul2(n, -1), n1: n17, n2: n22, th1, lam };
+        const ev = { kind: "refract", part: part2.id, P: P2, n: mul2(n, -1), n1: n18, n2: n22, th1, lam };
         const refl = norm(add2(d, mul2(n, 2 * cosi)));
         if (k2 < 0) {
           ev.tir = true;
-          ev.critical = Math.asin(n22 / n17) / D2R3;
+          ev.critical = Math.asin(n22 / n18) / D2R3;
           d = refl;
         } else {
           const nd = norm(add2(mul2(d, eta), mul2(n, eta * cosi - Math.sqrt(k2))));
           ev.th2 = Math.acos(Math.min(1, Math.abs(dot2(nd, n)))) / D2R3;
-          if (n17 > n22) ev.critical = Math.asin(n22 / n17) / D2R3;
+          if (n18 > n22) ev.critical = Math.asin(n22 / n18) / D2R3;
           if (opts.partial && ray.depth < 1) {
             const cost = Math.sqrt(k2);
-            const rs = ((n17 * cosi - n22 * cost) / (n17 * cosi + n22 * cost)) ** 2, rp = ((n17 * cost - n22 * cosi) / (n17 * cost + n22 * cosi)) ** 2;
+            const rs = ((n18 * cosi - n22 * cost) / (n18 * cosi + n22 * cost)) ** 2, rp = ((n18 * cost - n22 * cosi) / (n18 * cost + n22 * cosi)) ** 2;
             const R2 = (rs + rp) / 2;
             ev.R = R2;
-            if (R2 * path.weight > 0.02) queue.push({ p: P, d: refl, lam, color: path.color, src: null, weight: R2 * path.weight, depth: ray.depth + 1, partial: true, group: ray.group, kind: "partial" });
+            if (R2 * path.weight > 0.02) queue.push({ p: P2, d: refl, lam, color: path.color, src: null, weight: R2 * path.weight, depth: ray.depth + 1, partial: true, group: ray.group, kind: "partial" });
           }
           d = nd;
         }
         path.events.push(ev);
         src = null;
       }
-      p = P;
+      p = P2;
     }
     path.src = src;
     path.dEnd = d;
@@ -16384,7 +16391,7 @@ function parseGantt(source) {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim(), at = i + 1;
     if (!line || line.startsWith("%%") || line.startsWith("#") || line.startsWith("//")) continue;
-    const fail3 = (msg) => ({ error: `Line ${at}: ${msg}`, line: at });
+    const fail4 = (msg) => ({ error: `Line ${at}: ${msg}`, line: at });
     let m;
     if (m = /^title\s+(.*)$/.exec(line)) {
       out.title = m[1].trim().slice(0, 160);
@@ -16392,7 +16399,7 @@ function parseGantt(source) {
     }
     if (m = /^dateFormat\s+(.*)$/i.exec(line)) {
       const r = dateReader(m[1]);
-      if (r === void 0) return fail3(`“${m[1].trim()}” isn't a date format I can read: use YYYY-MM-DD (or DD/MM/YYYY and the like), or number for plain units.`);
+      if (r === void 0) return fail4(`“${m[1].trim()}” isn't a date format I can read: use YYYY-MM-DD (or DD/MM/YYYY and the like), or number for plain units.`);
       read = r;
       out.dated = !!r;
       continue;
@@ -16414,7 +16421,7 @@ function parseGantt(source) {
       continue;
     }
     if (m = /^(today|marker)\s+(\S+)(?:\s+(.*))?$/.exec(line)) {
-      if (out.markers.length >= LIMITS3.markers) return fail3(`up to ${LIMITS3.markers} markers.`);
+      if (out.markers.length >= LIMITS3.markers) return fail4(`up to ${LIMITS3.markers} markers.`);
       out.markers.push({ when: m[2], label: (m[3] || (m[1].toLowerCase() === "today" ? "Today" : "")).slice(0, 40), today: m[1].toLowerCase() === "today", line: at });
       continue;
     }
@@ -16425,7 +16432,7 @@ function parseGantt(source) {
     }
     if (IGNORED.test(line)) continue;
     if (m = /^(.+?)\s*:\s*([^:]*)$/.exec(line)) {
-      if (raw.length >= LIMITS3.tasks) return fail3(`a chart can have up to ${LIMITS3.tasks} tasks.`);
+      if (raw.length >= LIMITS3.tasks) return fail4(`a chart can have up to ${LIMITS3.tasks} tasks.`);
       if (!section) {
         section = { name: "", index: 0 };
         out.sections.push(section);
@@ -16433,7 +16440,7 @@ function parseGantt(source) {
       raw.push({ name: m[1].trim().slice(0, 120), meta: m[2].split(",").map((s) => s.trim()).filter(Boolean), section: section.index, line: at });
       continue;
     }
-    return fail3(`“${line.length > 40 ? line.slice(0, 39) + "…" : line}” isn't a task (Name : start, duration), a section or a setting.`);
+    return fail4(`“${line.length > 40 ? line.slice(0, 39) + "…" : line}” isn't a task (Name : start, duration), a section or a setting.`);
   }
   if (!raw.length) return { error: "No tasks yet: write one a line, like  Write proposal :a1, 2027-01-04, 3w" };
   const ids = /* @__PURE__ */ new Map();
@@ -16817,32 +16824,1699 @@ Final exam           :crit, milestone, 14, 0`
   }
 ];
 
+// client/src/utils/musicNotation.js
+var esc8 = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+var n17 = (v) => String(Math.round(v * 100) / 100);
+var MUSIC_FIELDS = ["source", "theme", "reveal", "stepStart", "dimPast", "noteNames", "player"];
+var LIMITS4 = { source: 2e4, events: 2500, voices: 8 };
+var FONT = "Helvetica, Arial, sans-serif";
+var SERIF = "'Times New Roman', Times, Georgia, serif";
+function musicModel(el) {
+  const start = Math.round(Number(el?.stepStart));
+  return {
+    source: String(el?.source ?? ""),
+    theme: el?.theme === "light" ? "light" : "dark",
+    reveal: el?.reveal === "measure" || el?.reveal === "line" ? el.reveal : "none",
+    stepStart: start >= 1 && start <= 1e3 ? start : 1,
+    dimPast: !!el?.dimPast,
+    noteNames: el?.noteNames === "letters" || el?.noteNames === "solfege" ? el.noteNames : "none",
+    player: el?.player !== false
+  };
+}
+var COLORS2 = {
+  dark: { ink: "#e8ecf3", muted: "rgba(232,236,243,0.66)", hl: "#ffb454", names: "#8fc1ff" },
+  light: { ink: "#1d1d1f", muted: "rgba(29,29,31,0.62)", hl: "#d9692c", names: "#2f6fdb" }
+};
+var WHOLE = 1920;
+var LETTERS = "CDEFGAB";
+var SEMIS = [0, 2, 4, 5, 7, 9, 11];
+var SHARPS = "FCGDAEB";
+var MODES = { "": 0, maj: 0, major: 0, ion: 0, ionian: 0, m: -3, min: -3, minor: -3, aeo: -3, aeolian: -3, dor: -2, dorian: -2, phr: -4, phrygian: -4, lyd: 1, lydian: 1, mix: -1, mixolydian: -1, loc: -5, locrian: -5 };
+var CLEFS = {
+  treble: { bottom: 30, sharps: 3, flats: 1 },
+  bass: { bottom: 18, sharps: 1, flats: -1 },
+  alto: { bottom: 24, sharps: 2, flats: 0 },
+  tenor: { bottom: 22, sharps: 1, flats: 2 }
+};
+var AbcError = class extends Error {
+  constructor(message, line) {
+    super(message);
+    this.line = line;
+  }
+};
+var fail2 = (message, line) => {
+  throw new AbcError(line ? `Line ${line}: ${message}` : message, line);
+};
+function readKey(text, line) {
+  const s = String(text || "").trim();
+  const out = { fifths: 0, clef: null, octave: 0, name: s };
+  const keep = [];
+  for (const tok of s.split(/\s+/).filter(Boolean)) {
+    const c = tok.match(/^(?:clef=)?(treble|bass|alto|tenor|perc|none)(-8|\+8)?$/i) || tok.match(/^clef=([GFC])(-8|\+8)?$/i);
+    if (c && (keep.length || !/^none$/i.test(tok))) {
+      const name50 = c[1].toLowerCase();
+      out.clef = name50 === "g" || name50 === "perc" || name50 === "none" ? "treble" : name50 === "f" ? "bass" : name50 === "c" ? "alto" : name50;
+      out.octave = c[2] === "-8" ? -1 : c[2] === "+8" ? 1 : 0;
+      continue;
+    }
+    if (/^[a-z]+=/i.test(tok)) continue;
+    keep.push(tok);
+  }
+  const rest = keep.join(" ");
+  if (!rest || /^none$/i.test(rest)) return out;
+  if (/^HP$/i.test(rest)) {
+    out.fifths = 2;
+    return out;
+  }
+  const m = rest.match(/^([A-G])([#b]?)\s*([A-Za-z]*)$/);
+  if (!m) fail2(`“${s}” isn’t a key: write K:G, K:Bb, K:F#m or K:D dor, say`, line);
+  const tonic = m[1] + m[2];
+  const mode = m[3].toLowerCase();
+  const modeKey = mode in MODES ? mode : mode.slice(0, 3);
+  if (!(modeKey in MODES)) fail2(`“${m[3]}” isn’t a mode: use m, dor, phr, lyd, mix or loc`, line);
+  const tonicFifths = { C: 0, G: 1, D: 2, A: 3, E: 4, B: 5, "F#": 6, "C#": 7, F: -1, Bb: -2, Eb: -3, Ab: -4, Db: -5, Gb: -6, Cb: -7, "G#": 8, "D#": 9, "A#": 10, Fb: -8 }[tonic];
+  if (tonicFifths === void 0) fail2(`“${tonic}” isn’t a key note`, line);
+  const fifths = tonicFifths + MODES[modeKey];
+  if (fifths > 7 || fifths < -7) fail2(`${s} would need more than seven sharps or flats`, line);
+  out.fifths = fifths;
+  return out;
+}
+function readMeter(text, line) {
+  const s = String(text || "").trim();
+  if (!s || /^none$/i.test(s)) return { num: 0, den: 0, sym: null, ticks: 0 };
+  if (s === "C") return { num: 4, den: 4, sym: "C", ticks: WHOLE };
+  if (s === "C|") return { num: 2, den: 2, sym: "C|", ticks: WHOLE };
+  const m = s.match(/^\(?([\d+]+)\)?\s*\/\s*(\d+)$/);
+  if (!m) fail2(`“${s}” isn’t a meter: write M:3/4, M:6/8, M:C or M:C|`, line);
+  const num9 = m[1].split("+").reduce((a, b) => a + (+b || 0), 0), den = +m[2];
+  if (!num9 || ![1, 2, 4, 8, 16, 32].includes(den) || num9 > 32) fail2(`“${s}” isn’t a meter`, line);
+  return { num: num9, den, sym: null, text: m[1], ticks: WHOLE * num9 / den };
+}
+function readFraction(text, line, what) {
+  const m = String(text || "").trim().match(/^(\d+)\s*\/\s*(\d+)$/);
+  if (!m || !+m[1] || !+m[2]) fail2(`“${text}” isn’t a note length for ${what}: write 1/8, say`, line);
+  return WHOLE * +m[1] / +m[2];
+}
+function readTempo(text, line) {
+  const s = String(text || "").trim();
+  const label = (s.match(/"([^"]*)"/) || [])[1] || "";
+  const body = s.replace(/"[^"]*"/g, "").trim();
+  let m = body.match(/(\d+)\s*\/\s*(\d+)\s*=\s*(\d+)/);
+  if (m) return { beat: WHOLE * +m[1] / +m[2], bpm: Math.max(20, Math.min(400, +m[3])), label, shown: true };
+  m = body.match(/^(\d+)$/);
+  if (m) return { beat: WHOLE / 4, bpm: Math.max(20, Math.min(400, +m[1])), label, shown: true };
+  if (label) return { beat: WHOLE / 4, bpm: 100, label, shown: false };
+  fail2(`“${s}” isn’t a tempo: write Q:1/4=120`, line);
+}
+function voiceProps(text) {
+  const s = String(text || "").trim();
+  const id = (s.match(/^\S+/) || ["1"])[0];
+  const name50 = (s.match(/\b(?:name|nm)\s*=\s*"([^"]*)"/) || s.match(/\b(?:name|nm)\s*=\s*(\S+)/) || [])[1];
+  const short = (s.match(/\b(?:subname|snm)\s*=\s*"([^"]*)"/) || s.match(/\b(?:subname|snm)\s*=\s*(\S+)/) || [])[1];
+  const clefM = s.replace(/"[^"]*"/g, "").match(/(?:^|\s)(?:clef\s*=\s*)?(treble|bass|alto|tenor)(-8|\+8)?(?=\s|$)/i);
+  return { id, name: name50, short, clef: clefM ? clefM[1].toLowerCase() : null, octave: clefM ? clefM[2] === "-8" ? -1 : clefM[2] === "+8" ? 1 : 0 : null };
+}
+var DECOS = {
+  ".": "staccato",
+  H: "fermata",
+  L: "accent",
+  M: "mordent",
+  P: "mordent",
+  T: "trill",
+  u: "upbow",
+  v: "downbow",
+  S: "segno",
+  O: "coda",
+  "~": "roll"
+};
+var DECO_ALIAS = { emphasis: "accent", ">": "accent", "invertedfermata": "fermata", "tr": "trill", "<(": "crescendo(", "<)": "crescendo)", ">(": "diminuendo(", ">)": "diminuendo)" };
+var DYNAMICS = /* @__PURE__ */ new Set(["pppp", "ppp", "pp", "p", "mp", "mf", "f", "ff", "fff", "ffff", "sfz", "sf", "fp", "sfp", "rfz"]);
+function noteValue(ticks) {
+  for (const base3 of [WHOLE * 2, WHOLE, 960, 480, 240, 120, 60, 30]) {
+    if (ticks === base3) return { base: base3, dots: 0 };
+    if (ticks === base3 * 1.5) return { base: base3, dots: 1 };
+    if (ticks === base3 * 1.75) return { base: base3, dots: 2 };
+  }
+  return null;
+}
+function parseMusic(source) {
+  try {
+    return readAbc(source);
+  } catch (e) {
+    if (e instanceof AbcError) return { error: e.message, line: e.line };
+    throw e;
+  }
+}
+function readAbc(source) {
+  const text = String(source ?? "");
+  if (text.length > LIMITS4.source) fail2(`The source is longer than ${LIMITS4.source.toLocaleString("en-US")} characters`);
+  const rawLines = text.split(/\r?\n/);
+  const out = { title: "", subtitle: "", composer: "", tempo: null, meter: { num: 4, den: 4, sym: null, ticks: WHOLE }, key: { fifths: 0, clef: null, octave: 0 }, unit: null, voices: [], braces: null, events: 0 };
+  const voiceById = /* @__PURE__ */ new Map();
+  let inBody = false;
+  let unit = null, meter = null, key = null;
+  let cur = null;
+  let lastLine = null;
+  let pending = "";
+  let pendingAt = 0;
+  const getVoice = (id, props = {}) => {
+    let v = voiceById.get(id);
+    if (!v) {
+      if (voiceById.size >= LIMITS4.voices) fail2(`A score can have at most ${LIMITS4.voices} voices`);
+      v = { id, name: "", short: "", clef: null, octave: 0, lines: [], key: null, meter: null, unit: null };
+      voiceById.set(id, v);
+      out.voices.push(v);
+    }
+    if (props.name) v.name = props.name;
+    if (props.short) v.short = props.short;
+    if (props.clef) {
+      v.clef = props.clef;
+      v.octave = props.octave || 0;
+    }
+    return v;
+  };
+  const state = (v) => ({ unit: v.unit ?? unit, meter: v.meter ?? meter, key: v.key ?? key });
+  for (let i = 0; i < rawLines.length; i++) {
+    const lineNo = i + 1;
+    let raw = rawLines[i];
+    if (/^\s*%%/.test(raw)) {
+      const d = raw.trim().match(/^%%\s*(score|staves)\s+(.*)$/);
+      if (d) out.braces = d[2];
+      continue;
+    }
+    raw = raw.replace(/(^|[^\\])%.*$/, "$1");
+    if (!raw.trim()) {
+      continue;
+    }
+    const field = raw.match(/^\s*([A-Za-z]):(.*)$/);
+    if (field && !pending) {
+      const [, f, valueRaw] = field;
+      const value = valueRaw.trim();
+      if (f === "w" || f === "W") {
+        if (f === "w") {
+          if (!lastLine) fail2("Lyrics (w:) need a line of music above them", lineNo);
+          lastLine.lyrics = (lastLine.lyrics ? lastLine.lyrics + " " : "") + value;
+        }
+        continue;
+      }
+      if (!inBody) {
+        if (f === "T") {
+          if (!out.title) out.title = value;
+          else if (!out.subtitle) out.subtitle = value;
+        } else if (f === "C") out.composer = out.composer ? out.composer + ", " + value : value;
+        else if (f === "M") meter = readMeter(value, lineNo);
+        else if (f === "L") unit = readFraction(value, lineNo, "L:");
+        else if (f === "Q") out.tempo = readTempo(value, lineNo);
+        else if (f === "V") {
+          const p = voiceProps(value);
+          getVoice(p.id, p);
+        } else if (f === "K") {
+          key = readKey(value, lineNo);
+          inBody = true;
+        }
+        continue;
+      }
+      if (f === "V") {
+        const p = voiceProps(value);
+        cur = getVoice(p.id, p);
+        lastLine = null;
+        continue;
+      }
+      if (!cur) cur = getVoice("1");
+      if (f === "K") {
+        pushChange(cur, { k: "key", key: readKey(value, lineNo) }, lineNo);
+        continue;
+      }
+      if (f === "M") {
+        pushChange(cur, { k: "meter", meter: readMeter(value, lineNo) }, lineNo);
+        continue;
+      }
+      if (f === "L") {
+        cur.unit = readFraction(value, lineNo, "L:");
+        continue;
+      }
+      if (f === "Q") {
+        if (!out.tempo) out.tempo = readTempo(value, lineNo);
+        continue;
+      }
+      if (f === "T" && !out.title) out.title = value;
+      continue;
+    }
+    if (!inBody) {
+      if (!/^\s*[A-Za-z]:/.test(raw)) {
+        inBody = true;
+        key = key || { fifths: 0, clef: null, octave: 0 };
+      } else continue;
+    }
+    let body = raw;
+    const inlineV = body.match(/^\s*\[V:\s*([^\]]*)\]/);
+    if (inlineV && !pending) {
+      const p = voiceProps(inlineV[1]);
+      cur = getVoice(p.id, p);
+      body = body.slice(inlineV[0].length);
+    }
+    if (!cur) cur = getVoice(out.voices[0]?.id || "1");
+    if (/\\\s*$/.test(body)) {
+      if (!pending) pendingAt = lineNo;
+      pending += body.replace(/\\\s*$/, " ");
+      continue;
+    }
+    const at = pending ? pendingAt : lineNo;
+    body = pending + body;
+    pending = "";
+    if (!body.trim()) continue;
+    const st = state(cur);
+    const parsed = readMusicLine(body, at, cur, st, out);
+    if (cur.pendingChanges) {
+      parsed.items.unshift(...cur.pendingChanges);
+      cur.pendingChanges = null;
+    }
+    lastLine = { items: parsed.items, lyrics: "", at };
+    cur.lines.push(lastLine);
+  }
+  if (!inBody && !out.voices.length) fail2("There’s no music yet: after the header and K:, write notes such as C D E F | G2 G2 |");
+  out.meter = meter || out.meter;
+  out.unit = unit;
+  out.key = key || out.key;
+  out.voices = out.voices.filter((v) => v.lines.length);
+  if (!out.voices.length) fail2("There’s no music yet: after K:, write notes such as C D E F | G2 G2 |");
+  for (const v of out.voices) if (!v.clef) {
+    v.clef = out.key.clef || "treble";
+    v.octave = out.key.octave || 0;
+  }
+  return out;
+}
+function pushChange(voice, change, line) {
+  change.line = line;
+  if (change.k === "key") voice.key = change.key;
+  if (change.k === "meter") voice.meter = change.meter;
+  (voice.pendingChanges = voice.pendingChanges || []).push(change);
+}
+function readMusicLine(body, line, voice, st, out) {
+  const items = [];
+  let unit = st.unit ?? (st.meter && st.meter.ticks && st.meter.ticks < WHOLE * 0.75 ? WHOLE / 16 : WHOLE / 8);
+  let i = 0;
+  let gap = true;
+  let decos = [], chordSym = null, annots = [], slurs = 0;
+  let tuplet = null;
+  let broken = 0;
+  let last = null;
+  const s = body;
+  const take = () => {
+    const d = { decos, chordSym, annots, slurs };
+    decos = [];
+    chordSym = null;
+    annots = [];
+    slurs = 0;
+    return d;
+  };
+  const readLength = () => {
+    let m = s.slice(i).match(/^(\d*)(\/+)?(\d*)/);
+    let num9 = 1, den = 1;
+    if (m && m[0]) {
+      if (m[1]) num9 = +m[1];
+      if (m[2]) {
+        if (m[3]) den = +m[3];
+        else den = Math.pow(2, m[2].length);
+        if (m[2].length > 1 && m[3]) den = +m[3] * Math.pow(2, m[2].length - 1);
+      }
+      i += m[0].length;
+    }
+    if (!num9 || !den) fail2(`“${m[0]}” isn’t a note length`, line);
+    return num9 / den;
+  };
+  const readPitch = () => {
+    let acc = null;
+    const am = s.slice(i).match(/^(\^\^|\^|__|_|=)/);
+    if (am) {
+      acc = { "^^": 2, "^": 1, "__": -2, "_": -1, "=": 0 }[am[1]];
+      i += am[1].length;
+    }
+    const c = s[i];
+    if (!c || !/[A-Ga-g]/.test(c)) fail2(`an accidental needs a note after it`, line);
+    i++;
+    let octave = c === c.toUpperCase() ? 4 : 5;
+    while (s[i] === "," || s[i] === "'") {
+      octave += s[i] === "'" ? 1 : -1;
+      i++;
+    }
+    const letter = LETTERS.indexOf(c.toUpperCase());
+    return { step: octave * 7 + letter, acc, letter, octave };
+  };
+  const tupletScale = () => {
+    if (!tuplet) return 1;
+    const f = tuplet.q / tuplet.p;
+    tuplet.left--;
+    const t = tuplet;
+    if (tuplet.left <= 0) tuplet = null;
+    return { f, t };
+  };
+  const addEvent = (ev, mult) => {
+    if (broken) {
+      mult *= broken;
+      broken = 0;
+    }
+    let written = unit * mult;
+    let dur = written;
+    const tp = tupletScale();
+    if (tp !== 1) {
+      dur = written * tp.f;
+      ev.tuplet = tp.t;
+      if (!tp.t.first) tp.t.first = ev;
+      tp.t.last = ev;
+    }
+    ev.written = Math.round(written);
+    ev.dur = Math.round(dur);
+    if (ev.dur <= 0) fail2("a note is too short to write", line);
+    ev.gap = gap;
+    gap = false;
+    Object.assign(ev, take());
+    items.push(ev);
+    out.events++;
+    if (out.events > LIMITS4.events) fail2(`A score can have at most ${LIMITS4.events.toLocaleString("en-US")} notes and rests`, line);
+    last = ev;
+    return ev;
+  };
+  while (i < s.length) {
+    const c = s[i];
+    if (c === " " || c === "	") {
+      gap = true;
+      i++;
+      continue;
+    }
+    if (c === "`" || c === "$" || c === "*" || c === "\\") {
+      i++;
+      continue;
+    }
+    if (c === "y") {
+      gap = true;
+      i++;
+      continue;
+    }
+    if (c === '"') {
+      const j = s.indexOf('"', i + 1);
+      if (j < 0) fail2("a quoted chord symbol or annotation is never closed", line);
+      const t = s.slice(i + 1, j);
+      if (/^[\^_<>@]/.test(t)) annots.push({ where: t[0] === "_" ? "below" : "above", text: t.slice(1) });
+      else if (t.trim()) chordSym = t.trim();
+      i = j + 1;
+      continue;
+    }
+    if (c === "!" || c === "+" && s.indexOf("+", i + 1) > i) {
+      const j = s.indexOf(c, i + 1);
+      if (j < 0) fail2(`a decoration that starts with ${c} is never closed`, line);
+      const name50 = s.slice(i + 1, j).trim();
+      decos.push(DECO_ALIAS[name50] || name50);
+      i = j + 1;
+      continue;
+    }
+    if (DECOS[c]) {
+      decos.push(DECOS[c]);
+      i++;
+      continue;
+    }
+    if (c === "{") {
+      const j = s.indexOf("}", i);
+      if (j < 0) fail2("grace notes in { are never closed", line);
+      i = j + 1;
+      continue;
+    }
+    if (c === "(") {
+      const tm = s.slice(i).match(/^\((\d)(?::(\d)?)?(?::(\d))?/);
+      if (tm) {
+        const p = +tm[1];
+        if (p < 2) fail2(`(${p} isn’t a tuplet`, line);
+        const compound = st.meter && st.meter.den === 8 && st.meter.num % 3 === 0 && st.meter.num > 3;
+        const q = tm[2] ? +tm[2] : { 2: 3, 3: 2, 4: 3, 6: 2, 8: 3 }[p] || (compound ? 3 : 2);
+        const r = tm[3] ? +tm[3] : p;
+        tuplet = { p, q, left: r, n: p };
+        i += tm[0].length;
+        continue;
+      }
+      slurs++;
+      i++;
+      continue;
+    }
+    if (c === ")") {
+      if (last) last.slurEnd = (last.slurEnd || 0) + 1;
+      i++;
+      continue;
+    }
+    if (c === "-") {
+      if (last && last.k === "note") last.tie = true;
+      i++;
+      continue;
+    }
+    if (c === ">" || c === "<") {
+      let n = 0;
+      while (s[i] === c) {
+        n++;
+        i++;
+      }
+      const f = [0, 0.5, 0.25, 0.125][n] || 0.125;
+      if (!last || last.k === "bar") fail2(`${c} needs a note before it`, line);
+      const before = c === ">" ? 2 - f : f, after = c === ">" ? f : 2 - f;
+      const scale = (ev) => {
+        ev.written = Math.round(ev.written * before);
+        ev.dur = Math.round(ev.dur * before);
+      };
+      scale(last);
+      broken = after;
+      continue;
+    }
+    if (c === "&") fail2("voice overlays (&) can’t be drawn yet: write the second voice under V: of its own", line);
+    if (c === "[" && /^\[[A-Za-z]:/.test(s.slice(i))) {
+      const j = s.indexOf("]", i);
+      if (j < 0) fail2("an inline field [K:…] is never closed", line);
+      const f = s[i + 1], v = s.slice(i + 3, j);
+      if (f === "K") items.push({ k: "key", key: readKey(v, line) });
+      else if (f === "M") items.push({ k: "meter", meter: readMeter(v, line) });
+      else if (f === "L") unit = readFraction(v, line, "L:");
+      i = j + 1;
+      continue;
+    }
+    if (c === "|" || c === ":" || c === "[" && (s[i + 1] === "|" || /\d/.test(s[i + 1] || ""))) {
+      if (c === "[" && /\d/.test(s[i + 1])) {
+        const m2 = s.slice(i).match(/^\[(\d+(?:[,-]\d+)*)/);
+        i += m2[0].length;
+        const prev = items[items.length - 1];
+        if (prev && prev.k === "bar") prev.ending = m2[1];
+        else items.push({ k: "bar", type: "", ending: m2[1] });
+        gap = true;
+        continue;
+      }
+      const m = s.slice(i).match(/^(:*\[?\|+\]?:*|:+)/);
+      let type = m[0];
+      i += type.length;
+      const em = s.slice(i).match(/^\s?(\d+(?:[,-]\d+)*)/);
+      let ending = null;
+      if (em && /[|\]]$/.test(type.replace(/:+$/, ""))) {
+        ending = em[1];
+        i += em[0].length;
+      }
+      const norm3 = type.startsWith(":") && type.endsWith(":") ? "::" : type.startsWith(":") ? ":|" : type.endsWith(":") ? "|:" : type === "||" ? "||" : type === "|]" || type === "||]" ? "|]" : type === "[|" ? "[|" : "|";
+      items.push({ k: "bar", type: norm3, ending });
+      last = null;
+      gap = true;
+      continue;
+    }
+    if (c === "[") {
+      i++;
+      const notes = [];
+      let mult = null;
+      let tieAll = false;
+      while (i < s.length && s[i] !== "]") {
+        if (s[i] === " ") {
+          i++;
+          continue;
+        }
+        if (s[i] === "-") {
+          if (notes.length) notes[notes.length - 1].tie = true;
+          i++;
+          continue;
+        }
+        if (s[i] === "!" || s[i] === ".") {
+          if (s[i] === "!") {
+            const j = s.indexOf("!", i + 1);
+            decos.push(s.slice(i + 1, j));
+            i = j + 1;
+          } else {
+            decos.push("staccato");
+            i++;
+          }
+          continue;
+        }
+        const p = readPitch();
+        const len4 = readLength();
+        if (mult === null) mult = len4;
+        notes.push(p);
+      }
+      if (s[i] !== "]") fail2("a chord in [ is never closed", line);
+      i++;
+      if (!notes.length) fail2("a chord needs notes", line);
+      mult = (mult ?? 1) * readLength();
+      if (s[i] === "-") {
+        tieAll = true;
+        i++;
+      }
+      const ev = addEvent({ k: "note", notes }, mult);
+      if (tieAll || notes.every((n) => n.tie)) ev.tie = true;
+      continue;
+    }
+    if (/[\^_=A-Ga-g]/.test(c)) {
+      const p = readPitch();
+      const mult = readLength();
+      addEvent({ k: "note", notes: [p] }, mult);
+      continue;
+    }
+    if (c === "z" || c === "x") {
+      i++;
+      const mult = readLength();
+      addEvent({ k: "rest", invisible: c === "x" }, mult);
+      continue;
+    }
+    if (c === "Z" || c === "X") {
+      i++;
+      const m = s.slice(i).match(/^\d+/);
+      const n = m ? +m[0] : 1;
+      if (m) i += m[0].length;
+      if (n > 64) fail2("a multi-measure rest can be at most 64 measures", line);
+      for (let k = 0; k < n; k++) {
+        if (k > 0) items.push({ k: "bar", type: "|" });
+        items.push({ k: "rest", bar: true, invisible: c === "X", written: 0, dur: 0, gap: true, decos: [], annots: [] });
+      }
+      last = null;
+      continue;
+    }
+    if (c === "]") {
+      i++;
+      continue;
+    }
+    fail2(`“${c}” isn’t part of ABC notation`, line);
+  }
+  if (decos.length && last && last.k !== "bar") last.decos = [...last.decos || [], ...decos];
+  return { items };
+}
+function scoreOf(p) {
+  const voices = p.voices.map((v) => {
+    let key = p.key.fifths, meter = p.meter;
+    const clef = v.clef in CLEFS ? v.clef : "treble";
+    const lines = [];
+    let clefNow = clef, octaveNow = v.octave || 0;
+    for (const line of v.lines) {
+      const measures = [];
+      for (const it of line.items) {
+        if (it.k !== "key" && it.k !== "meter") break;
+        if (it.k === "key" && it.key.clef) {
+          clefNow = it.key.clef in CLEFS ? it.key.clef : "treble";
+          octaveNow = it.key.octave || 0;
+        }
+      }
+      let m = null;
+      const fresh = () => ({ events: [], open: null, close: null, ending: null, changes: [], key, meter, t: 0, line: line.at });
+      m = fresh();
+      let alter = {};
+      for (const it of line.items) {
+        if (it.k === "key") {
+          key = it.key.fifths;
+          m.key = key;
+          m.changes.push({ k: "key", fifths: key });
+          continue;
+        }
+        if (it.k === "meter") {
+          meter = it.meter;
+          m.meter = meter;
+          m.changes.push({ k: "meter", meter });
+          continue;
+        }
+        if (it.k === "bar") {
+          if (!m.events.length) {
+            if (measures.length && !m.changes.length) {
+              const prev = measures[measures.length - 1];
+              if (it.type !== "|" || !prev.close) prev.close = mergeBars(prev.close, it.type);
+              if (it.ending) m.ending = it.ending;
+              if (it.type === "::" || it.type === "|:") m.open = "|:";
+              continue;
+            }
+            m.open = it.type === "::" ? "|:" : it.type === ":|" ? null : it.type;
+            if (it.ending) m.ending = it.ending;
+            continue;
+          }
+          m.close = it.type === "::" ? ":|" : it.type;
+          measures.push(m);
+          m = fresh();
+          alter = {};
+          if (it.type === "::" || it.type === "|:") m.open = "|:";
+          if (it.ending) m.ending = it.ending;
+          continue;
+        }
+        const ev = { ...it, t: m.t };
+        if (it.k === "note") {
+          ev.midis = it.notes.map((n) => {
+            const k = n.step;
+            if (n.acc !== null) alter[k] = n.acc;
+            const a = alter[k] ?? keyAlter(key, n.letter);
+            return 12 * (Math.floor(n.step / 7) + 1) + SEMIS[n.letter] + a + 12 * octaveNow;
+          });
+        }
+        m.events.push(ev);
+        m.t += it.dur;
+      }
+      if (m.events.length || m.changes.length) measures.push(m);
+      lines.push({ measures, lyrics: line.lyrics, at: line.at, clef: clefNow, octave: octaveNow });
+    }
+    return { id: v.id, name: v.name, short: v.short, clef, octave: v.octave || 0, lines };
+  });
+  for (const v of voices) for (const line of v.lines) for (const m of line.measures) {
+    const bar = m.events.find((e) => e.bar);
+    if (bar) {
+      const len4 = m.meter.ticks || WHOLE;
+      bar.dur = len4;
+      m.t = len4;
+    }
+  }
+  return voices;
+}
+function mergeBars(a, b) {
+  if (!a || a === "|") return b;
+  if (a === ":|" && b === "|:") return "::";
+  return b === "|" ? a : b;
+}
+function keyAlter(fifths, letter) {
+  const name50 = LETTERS[letter];
+  if (fifths > 0) return SHARPS.indexOf(name50) < fifths ? 1 : 0;
+  if (fifths < 0) return SHARPS.split("").reverse().join("").indexOf(name50) < -fifths ? -1 : 0;
+  return 0;
+}
+function P(d, x, y, k) {
+  const tokens = d.match(/[MLCSQTHVAZ]|-?\d*\.?\d+/g) || [];
+  let out = "", cmd = "", args = [];
+  const flush = () => {
+    if (!cmd) return;
+    if (cmd === "Z") {
+      out += "Z";
+      return;
+    }
+    const nums = args.map(Number);
+    const parts = [];
+    if (cmd === "H") nums.forEach((v) => parts.push(n17(x + v * k)));
+    else if (cmd === "V") nums.forEach((v) => parts.push(n17(y + v * k)));
+    else if (cmd === "A") for (let i = 0; i + 6 < nums.length + 1; i += 7) parts.push(n17(nums[i] * k), n17(nums[i + 1] * k), nums[i + 2], nums[i + 3], nums[i + 4], n17(x + nums[i + 5] * k), n17(y + nums[i + 6] * k));
+    else for (let i = 0; i + 1 < nums.length; i += 2) parts.push(n17(x + nums[i] * k), n17(y + nums[i + 1] * k));
+    out += cmd + parts.join(" ");
+  };
+  for (const t of tokens) {
+    if (/[A-Z]/.test(t)) {
+      flush();
+      cmd = t;
+      args = [];
+    } else args.push(t);
+  }
+  flush();
+  return out;
+}
+var G_CLEF = "M1.47 0.28 C1.07 0.42 0.83 0.06 0.95 -0.28 C1.07 -0.62 1.52 -0.72 1.86 -0.5 C2.32 -0.2 2.33 0.52 1.88 0.9 C1.38 1.32 0.52 1.24 0.16 0.66 C-0.24 0.02 0.06 -0.84 0.78 -1.42 C1.18 -1.74 1.5 -2.1 1.64 -2.62 C1.8 -3.2 1.74 -3.86 1.5 -4.2 C1.4 -4.34 1.3 -4.3 1.16 -4.16 C0.78 -3.76 0.66 -3.02 0.86 -2.24 L1.62 1.8 C1.7 2.24 1.5 2.62 1.04 2.66 C0.66 2.7 0.42 2.44 0.46 2.16 L0.62 2.16 C0.62 2.38 0.84 2.52 1.06 2.48 C1.36 2.42 1.48 2.12 1.42 1.8 L0.64 -2.24 C0.44 -3.1 0.62 -3.96 1.12 -4.46 C1.36 -4.7 1.56 -4.62 1.7 -4.36 C2.02 -3.76 2.0 -3.02 1.82 -2.48 C1.62 -1.94 1.24 -1.56 0.92 -1.28 C0.36 -0.8 0.18 -0.14 0.46 0.42 C0.74 0.98 1.42 1.04 1.8 0.72 C2.12 0.44 2.06 -0.06 1.76 -0.26 C1.48 -0.44 1.12 -0.32 1.08 -0.06 C1.04 0.16 1.2 0.24 1.47 0.28 Z";
+var F_CLEF = "M0.08 0 C0.04 -0.62 0.56 -1.02 1.18 -1.02 C2.04 -1.02 2.6 -0.44 2.6 0.36 C2.6 1.5 1.62 2.4 0.18 3.0 L0.12 2.88 C1.26 2.28 1.98 1.4 1.98 0.36 C1.98 -0.36 1.66 -0.84 1.12 -0.84 C0.76 -0.84 0.5 -0.66 0.44 -0.42 C0.86 -0.62 1.0 -0.1 0.74 0.16 C0.52 0.38 0.12 0.32 0.08 0 Z";
+var C_CLEF = "M0 -2 H0.46 V2 H0 Z M0.66 -2 H0.82 V-0.08 C1.0 -0.2 1.14 -0.46 1.22 -0.8 C1.3 -0.4 1.5 -0.24 1.76 -0.24 C2.12 -0.24 2.22 -0.76 2.22 -1.24 C2.22 -1.7 2.04 -1.86 1.8 -1.86 C1.62 -1.86 1.5 -1.78 1.48 -1.68 C1.7 -1.68 1.82 -1.52 1.78 -1.32 C1.74 -1.08 1.44 -1.02 1.3 -1.2 C1.14 -1.44 1.32 -2.02 1.86 -2.02 C2.46 -2.02 2.84 -1.66 2.84 -1.22 C2.84 -0.56 2.32 -0.1 1.72 -0.1 C1.5 -0.1 1.36 -0.14 1.26 -0.2 L1.12 0 L1.26 0.2 C1.36 0.14 1.5 0.1 1.72 0.1 C2.32 0.1 2.84 0.56 2.84 1.22 C2.84 1.66 2.46 2.02 1.86 2.02 C1.32 2.02 1.14 1.44 1.3 1.2 C1.44 1.02 1.74 1.08 1.78 1.32 C1.82 1.52 1.7 1.68 1.48 1.68 C1.5 1.78 1.62 1.86 1.8 1.86 C2.04 1.86 2.22 1.7 2.22 1.24 C2.22 0.76 2.12 0.24 1.76 0.24 C1.5 0.24 1.3 0.4 1.22 0.8 C1.14 0.46 1.0 0.2 0.82 0.08 V2 H0.66 Z";
+var SHARP = "M-0.32 -1.2 H-0.2 V1.34 H-0.32 Z M0.2 -1.34 H0.32 V1.2 H0.2 Z M-0.56 -0.3 L0.56 -0.62 V-0.26 L-0.56 0.06 Z M-0.56 0.62 L0.56 0.3 V0.66 L-0.56 0.98 Z";
+var FLAT = "M-0.38 -1.9 H-0.26 V0.06 C-0.06 -0.26 0.26 -0.4 0.46 -0.24 C0.7 -0.04 0.56 0.36 0.2 0.62 L-0.38 1.04 Z M-0.26 0.82 L0.08 0.54 C0.34 0.32 0.4 0.04 0.28 -0.06 C0.14 -0.18 -0.12 -0.02 -0.26 0.24 Z";
+var NATURAL = "M-0.34 -1.36 H-0.22 V0.52 H-0.34 Z M0.22 -0.52 H0.34 V1.36 H0.22 Z M-0.34 -0.26 L0.34 -0.46 V-0.14 L-0.34 0.06 Z M-0.34 0.46 L0.34 0.26 V0.58 L-0.34 0.78 Z";
+var DOUBLE_SHARP = "M-0.44 -0.44 L-0.14 -0.44 L0 -0.18 L0.14 -0.44 L0.44 -0.44 L0.44 -0.14 L0.18 0 L0.44 0.14 L0.44 0.44 L0.14 0.44 L0 0.18 L-0.14 0.44 L-0.44 0.44 L-0.44 0.14 L-0.18 0 L-0.44 -0.14 Z";
+var QUARTER_REST = "M0.12 -1.46 L0.84 -0.56 C0.5 -0.28 0.34 0.1 0.66 0.5 L0.94 0.84 C0.62 0.68 0.22 0.72 0.26 1.08 C0.28 1.3 0.42 1.46 0.52 1.54 C0.2 1.44 -0.1 1.14 -0.02 0.8 C0.04 0.5 0.34 0.42 0.6 0.48 L0.04 -0.18 C0.38 -0.46 0.5 -0.8 0.22 -1.18 Z";
+var REST_HOOK = "M0.82 -0.62 C0.6 -0.3 0.3 -0.2 0.06 -0.24 C0.1 -0.04 0.26 0.02 0.4 0.0 C0.58 -0.02 0.72 -0.16 0.8 -0.32 Z";
+var FLAG_UP = "M0 0 C0.06 0.62 0.48 0.92 0.8 1.34 C1.16 1.8 1.2 2.42 0.92 2.96 C1.06 2.4 0.94 1.94 0.6 1.62 C0.38 1.42 0.16 1.3 0 1.24 Z";
+var FERMATA = "M-0.9 0 C-0.86 -0.62 -0.44 -0.98 0 -0.98 C0.44 -0.98 0.86 -0.62 0.9 0 L0.8 0 C0.72 -0.44 0.4 -0.7 0 -0.7 C-0.4 -0.7 -0.72 -0.44 -0.8 0 Z";
+function ellipse(cx, cy, rx, ry, rot) {
+  const a = rot * Math.PI / 180, ux = Math.cos(a) * rx, uy = Math.sin(a) * rx;
+  return `M${n17(cx - ux)} ${n17(cy - uy)}A${n17(rx)} ${n17(ry)} ${rot} 1 0 ${n17(cx + ux)} ${n17(cy + uy)}A${n17(rx)} ${n17(ry)} ${rot} 1 0 ${n17(cx - ux)} ${n17(cy - uy)}Z`;
+}
+var SP = 10;
+var MAXW = 900;
+var PAD2 = 8;
+var HEAD_RX = 0.6;
+var STEM_W = 0.12;
+var textW2 = (s, fs) => [...String(s)].reduce((w, c) => w + (/[ilj.,:;'|!]/.test(c) ? 0.3 : /[mwMW@]/.test(c) ? 0.85 : /[A-Z0-9#]/.test(c) ? 0.64 : 0.54), 0) * fs;
+function springFor(gap) {
+  return SP * Math.max(1.5, 1.9 + 1.1 * Math.log2(Math.max(30, gap) / 120));
+}
+function syllables(text) {
+  const out = [];
+  const s = String(text || "");
+  const re = /(\|)|(\*)|(_)|(-)|([^\s|*_-]+)/g;
+  let m, prevHyphen = false;
+  while (m = re.exec(s)) {
+    if (m[1]) {
+      out.push({ bar: true });
+      continue;
+    }
+    if (m[2]) {
+      out.push({ text: "" });
+      continue;
+    }
+    if (m[3]) {
+      out.push({ hold: true });
+      continue;
+    }
+    if (m[4]) {
+      if (prevHyphen) out.push({ text: "" });
+      if (out.length) out[out.length - 1].hyphen = true;
+      prevHyphen = true;
+      continue;
+    }
+    out.push({ text: m[5].replace(/~/g, " ").replace(/\\-/g, "-") });
+    prevHyphen = false;
+    continue;
+  }
+  return out;
+}
+function assignLyrics(line) {
+  if (!line.lyrics) return;
+  const syl = syllables(line.lyrics);
+  let k = 0;
+  const notes = [];
+  line.measures.forEach((m, mi) => m.events.forEach((e) => {
+    if (e.k === "note") notes.push({ e, mi });
+  }));
+  let tiedFrom = false;
+  for (let n = 0; n < notes.length && k < syl.length; n++) {
+    const { e, mi } = notes[n];
+    if (tiedFrom) {
+      tiedFrom = e.tie;
+      continue;
+    }
+    tiedFrom = !!e.tie;
+    let s = syl[k];
+    if (s.bar) {
+      k++;
+      if (n > 0 && notes[n - 1].mi === mi) {
+        while (n < notes.length && notes[n].mi === mi) n++;
+        n--;
+        continue;
+      }
+      s = syl[k];
+      if (!s) break;
+    }
+    if (s.hold) {
+      k++;
+      continue;
+    }
+    if (s.text) e.lyric = { text: s.text, hyphen: !!s.hyphen };
+    k++;
+  }
+}
+var SOLFEGE = ["do", "re", "mi", "fa", "sol", "la", "ti"];
+function layoutMusic(el) {
+  const m = musicModel(el);
+  const p = parseMusic(m.source);
+  if (p.error) return { error: p.error, line: p.line };
+  const voices = scoreOf(p);
+  for (const v of voices) for (const line of v.lines) assignLyrics(line);
+  const nSystems = Math.max(...voices.map((v) => v.lines.length));
+  const nameW = Math.max(0, ...voices.map((v) => v.name ? textW2(v.name, 12) + 10 : 0));
+  const multi = voices.length > 1;
+  const brace = voices.length === 2 && voices[0].clef !== "bass" && voices[1].clef === "bass" || multi && /\{/.test(p.braces || "");
+  const lead = PAD2 + (multi ? SP * 1.4 : 0);
+  const systems = [];
+  let measureNo = 0;
+  const firstMeasureLen = voices[0].lines[0]?.measures[0]?.t || 0;
+  const pickup = p.meter.ticks && firstMeasureLen && firstMeasureLen < p.meter.ticks && voices[0].lines[0].measures.length > 1;
+  if (!pickup) measureNo = 1;
+  let key = p.key.fifths, meter = p.meter;
+  for (let si = 0; si < nSystems; si++) {
+    const staves = voices.map((v) => v.lines[si] || { measures: [] });
+    const nM = Math.max(...staves.map((s) => s.measures.length));
+    let meterChanged = false;
+    for (const st of staves) {
+      const first = st.measures[0];
+      if (!first || !first.changes.length) continue;
+      for (const ch of first.changes) {
+        if (ch.k === "key") key = ch.fifths;
+        if (ch.k === "meter") {
+          meter = ch.meter;
+          meterChanged = true;
+        }
+      }
+      first.changes = [];
+    }
+    const sys = { index: si, staves, measures: [], firstNo: measureNo, key, meter, showMeter: (si === 0 || meterChanged) && !!meter.ticks, nameW: si === 0 ? nameW : 0 };
+    const x0 = lead + sys.nameW;
+    const clefW = SP * 3.7;
+    const keyW = Math.abs(key) ? SP * (Math.abs(key) * 1 + 0.6) : 0;
+    const meterW = sys.showMeter ? SP * 2.8 : 0;
+    sys.x0 = x0;
+    sys.headerW = clefW + keyW + meterW + SP * 0.6;
+    for (let j = 0; j < nM; j++) {
+      const ms = staves.map((s) => s.measures[j] || null);
+      const ref = ms.find(Boolean);
+      const len4 = Math.max(...ms.map((mm) => mm ? mm.t : 0));
+      const changes = ref.changes || [];
+      let changeW = 0;
+      for (const ch of changes) {
+        if (ch.k === "key") {
+          changeW += SP * (Math.max(Math.abs(ch.fifths), Math.abs(key)) * 1 + 0.8);
+        }
+        if (ch.k === "meter" && ch.meter.ticks) changeW += SP * 2.8;
+      }
+      const onsets = [...new Set(ms.flatMap((mm) => mm ? mm.events.map((e) => e.t) : []))].sort((a, b) => a - b);
+      const cols = onsets.map((t, k) => {
+        const next = k + 1 < onsets.length ? onsets[k + 1] : Math.max(len4, t + 1);
+        let acc = 0, text = 0, lyric = 0, dots = 0;
+        for (const mm of ms) {
+          if (!mm) continue;
+          for (const e of mm.events) {
+            if (e.t !== t) continue;
+            if (e.k === "note") {
+              const nAcc = e.notes.filter((n) => n.acc !== null).length;
+              acc = Math.max(acc, nAcc ? Math.min(3, nAcc) : 0);
+              const v = noteValue(e.written);
+              if (v?.dots) dots = Math.max(dots, v.dots);
+            }
+            if (e.chordSym) text = Math.max(text, textW2(e.chordSym, 14) + SP * 0.8);
+            if (e.lyric) lyric = Math.max(lyric, textW2(e.lyric.text, 13) + SP * (e.lyric.hyphen ? 1.4 : 0.8));
+            if (m.noteNames !== "none" && e.k === "note") lyric = Math.max(lyric, textW2(m.noteNames === "solfege" ? "sol" : "C#", 12) + SP * 0.8);
+            for (const a of e.annots || []) text = Math.max(text, textW2(a.text, 13) + SP * 0.8);
+          }
+        }
+        const bar = ms.some((mm) => mm && mm.events.some((e) => e.t === t && e.bar));
+        return { t, spring: bar ? SP * 7 : springFor(next - t), acc, text, lyric, dots };
+      });
+      const pad = SP * 1.1;
+      const accW = (c) => c.acc ? SP * (0.9 + 0.95 * (c.acc - 1)) + SP * 0.35 : 0;
+      const close = ms.map((mm) => mm?.close).find(Boolean) || null;
+      const open = ms.map((mm) => mm?.open).find(Boolean) || null;
+      const closeW = close === ":|" || close === "::" ? SP * 1.6 : close === "|]" ? SP * 1.2 : close === "||" ? SP * 0.8 : SP * 0.4;
+      const openW = open === "|:" ? SP * 1.6 : open === "[|" ? SP * 1 : 0;
+      const meas = { j, ms, len: len4, onsets: cols, changes, changeW, pad, openW, closeW, close, open, ending: ms.map((mm) => mm?.ending).find(Boolean) || null, no: measureNo, step: 0, accW };
+      for (const ch of changes) {
+        if (ch.k === "key") key = ch.fifths;
+        if (ch.k === "meter") meter = ch.meter;
+      }
+      sys.measures.push(meas);
+      measureNo++;
+    }
+    systems.push(sys);
+  }
+  const natural = (sys) => {
+    let fixed = sys.x0 + sys.headerW + PAD2, spring = 0;
+    for (const mm of sys.measures) {
+      fixed += mm.changeW + mm.pad + mm.openW + mm.closeW;
+      mm.onsets.forEach((c, k) => {
+        const nx = mm.onsets[k + 1];
+        fixed += mm.accW(c) * (k === 0 ? 1 : 0);
+        const need = Math.max(c.text, nx ? (c.lyric + nx.lyric) / 2 : c.lyric, (nx ? mm.accW(nx) : 0) + SP * 1.7 + (c.dots ? SP * 0.5 * c.dots + SP * 0.3 : 0));
+        c.need = need;
+        spring += Math.max(c.spring, need);
+      });
+    }
+    return { fixed, spring };
+  };
+  const widths = systems.map(natural);
+  const tightest = Math.max(...widths.map((w) => w.fixed + w.spring * 0.65));
+  const widest = Math.max(...widths.map((w) => w.fixed + w.spring));
+  const W2 = Math.max(220, tightest > MAXW ? tightest : Math.min(MAXW, widest));
+  systems.forEach((sys, si) => {
+    const { fixed, spring } = widths[si];
+    const isLast = si === systems.length - 1;
+    const target = W2 - fixed;
+    let scale = spring > 0 ? target / spring : 1;
+    if (isLast && systems.length > 1 && fixed + spring < W2 * 0.7) scale = 1;
+    if (systems.length === 1 && fixed + spring <= W2) scale = Math.max(1, target / spring);
+    let x = sys.x0 + sys.headerW;
+    for (const mm of sys.measures) {
+      mm.x0 = x;
+      x += mm.changeW;
+      mm.changeX = mm.x0;
+      x += mm.openW + mm.pad;
+      mm.onsets.forEach((c, k) => {
+        if (k === 0) x += mm.accW(c);
+        c.x = x;
+        x += Math.max(c.need, c.spring * scale);
+      });
+      x += mm.closeW;
+      mm.x1 = x;
+    }
+    sys.x1 = sys.measures.length ? x : W2 - PAD2;
+    sys.width = W2;
+  });
+  const steps2 = { count: 0 };
+  if (m.reveal !== "none") {
+    let n = 0;
+    for (const sys of systems) {
+      if (m.reveal === "line") {
+        n++;
+        sys.measures.forEach((mm) => {
+          mm.step = n;
+        });
+        sys.step = n;
+      } else {
+        sys.measures.forEach((mm) => {
+          n++;
+          mm.step = n;
+        });
+        sys.step = sys.measures[0]?.step || n;
+      }
+    }
+    steps2.count = n;
+  }
+  return { m, p, voices, systems, W: W2, brace, multi, steps: steps2.count, pickup };
+}
+function musicBox(el) {
+  const L = layoutMusic(el);
+  if (L.error) return { w: 520, h: 140 };
+  try {
+    return { w: L.W, h: drawMusic(L, el, {}).H };
+  } catch (e) {
+    if (e instanceof AbcError) return { w: 520, h: 140 };
+    throw e;
+  }
+}
+function drawMusic(L, el, opts) {
+  const { m, p, systems, W: W2 } = L;
+  const C2 = COLORS2[m.theme];
+  const ink = C2.ink;
+  const at = opts.deck ? null : opts.step != null ? Math.max(0, Math.min(L.steps, opts.step)) : null;
+  const shown = (s) => at == null || s <= at;
+  const part2 = (s, inner) => !inner ? "" : opts.deck && s > 0 ? `<g class="pxfx-part" data-fx-at="${s}">${inner}</g>` : shown(s) ? inner : "";
+  const text = (x, y2, s, { fs = 13, fill: fill2 = ink, anchor = "start", weight = "normal", style = "normal", family = FONT } = {}) => `<text x="${n17(x)}" y="${n17(y2)}" font-family="${esc8(family)}" font-size="${fs}" font-weight="${weight}"${style !== "normal" ? ` font-style="${style}"` : ""} text-anchor="${anchor}" fill="${fill2}">${esc8(s)}</text>`;
+  const path = (d, extra = "") => `<path d="${d}"${extra}/>`;
+  const glyph = (d, x, y2, k = SP, extra = "") => path(P(d, x, y2, k), extra);
+  let out = "";
+  let y = PAD2;
+  if (p.title) {
+    y += 22;
+    out += text(W2 / 2, y, p.title, { fs: 20, weight: "700", anchor: "middle" });
+  }
+  if (p.subtitle) {
+    y += 18;
+    out += text(W2 / 2, y, p.subtitle, { fs: 14, anchor: "middle", fill: C2.muted });
+  }
+  if (p.composer) {
+    y += 16;
+    out += text(W2 - PAD2, y, p.composer, { fs: 12.5, anchor: "end", fill: C2.muted });
+  }
+  const tempoShown = p.tempo && (p.tempo.shown || p.tempo.label);
+  if (tempoShown) y += 6;
+  y += 8;
+  const events = [];
+  const noteIx = /* @__PURE__ */ new Map();
+  systems.forEach((sys, si) => {
+    const staffSvgs = [];
+    sys.staves.forEach((line, vi) => {
+      const voice = { ...L.voices[vi], clef: line.clef || L.voices[vi].clef, octave: line.octave ?? L.voices[vi].octave };
+      const clef = CLEFS[voice.clef] || CLEFS.treble;
+      const posOf = (step) => step - clef.bottom;
+      const yOf = (pos) => (8 - pos) * SP / 2;
+      let top = 0, bottom = 4 * SP;
+      const ext = (y0, y1 = y0) => {
+        top = Math.min(top, y0, y1);
+        bottom = Math.max(bottom, y0, y1);
+      };
+      const byStep = /* @__PURE__ */ new Map();
+      const add4 = (s, svg) => {
+        if (!svg) return;
+        byStep.set(s, (byStep.get(s) || "") + svg);
+      };
+      let base3 = "";
+      for (let k = 0; k < 5; k++) base3 += `<line x1="${n17(sys.x0)}" y1="${k * SP}" x2="${n17(sys.x1)}" y2="${k * SP}" stroke="${ink}" stroke-width="1"/>`;
+      let hx = sys.x0 + SP * 0.5;
+      if (voice.clef === "treble") base3 += glyph(G_CLEF, hx, yOf(2), SP, ` fill="${ink}"`);
+      else if (voice.clef === "bass") {
+        base3 += glyph(F_CLEF, hx, yOf(6), SP, ` fill="${ink}"`);
+        base3 += `<circle cx="${n17(hx + SP * 2.9)}" cy="${n17(yOf(6) - SP * 0.5)}" r="${n17(SP * 0.17)}" fill="${ink}"/><circle cx="${n17(hx + SP * 2.9)}" cy="${n17(yOf(6) + SP * 0.5)}" r="${n17(SP * 0.17)}" fill="${ink}"/>`;
+      } else base3 += glyph(C_CLEF, hx, yOf(voice.clef === "tenor" ? 6 : 4), SP, ` fill="${ink}"`);
+      if (voice.octave) base3 += text(hx + SP * 1.2, voice.octave < 0 ? yOf(-1) + SP * 2.4 : yOf(9) - SP * 1.6, "8", { fs: 10, family: SERIF, style: "italic", anchor: "middle" });
+      if (voice.clef === "treble") ext(yOf(2) - SP * 4.6, yOf(2) + SP * 2.8);
+      hx += SP * 3.7;
+      const keySig = (fifths, x, cancel = 0) => {
+        let s = "";
+        const n = Math.abs(fifths);
+        const sharp = fifths > 0;
+        if (cancel && Math.sign(cancel) !== Math.sign(fifths) || cancel && Math.abs(cancel) > n) {
+          const cn = Math.abs(cancel), cs = cancel > 0;
+          const from = Math.sign(cancel) === Math.sign(fifths) ? n : 0;
+          for (let k = from; k < cn; k++) {
+            const letter = LETTERS.indexOf(cs ? SHARPS[k] : SHARPS[6 - k]);
+            const lo = cs ? clef.sharps : clef.flats;
+            let pos = ((letter - clef.bottom) % 7 + 7) % 7;
+            while (pos < lo) pos += 7;
+            while (pos > lo + 6) pos -= 7;
+            s += glyph(NATURAL, x + SP * 0.4, yOf(pos), SP, ` fill="${ink}"`);
+            x += SP * 0.9;
+          }
+        }
+        for (let k = 0; k < n; k++) {
+          const letter = LETTERS.indexOf(sharp ? SHARPS[k] : SHARPS[6 - k]);
+          const lo = sharp ? clef.sharps : clef.flats;
+          let pos = ((letter - clef.bottom) % 7 + 7) % 7;
+          while (pos < lo) pos += 7;
+          while (pos > lo + 6) pos -= 7;
+          s += glyph(sharp ? SHARP : FLAT, x + SP * 0.45, yOf(pos), SP, ` fill="${ink}"`);
+          x += SP * 1;
+        }
+        return s;
+      };
+      const meterSig = (mt, x) => {
+        if (!mt.ticks) return "";
+        const cx = x + SP * 1.1;
+        if (mt.sym === "C" || mt.sym === "C|") {
+          let s = path(`M${n17(cx + SP * 0.75)} ${n17(SP * 1.25)}C${n17(cx + SP * 0.55)} ${n17(SP * 0.95)} ${n17(cx + SP * 0.25)} ${n17(SP * 0.9)} ${n17(cx)} ${n17(SP * 0.9)}C${n17(cx - SP * 0.7)} ${n17(SP * 0.9)} ${n17(cx - SP * 1)} ${n17(SP * 1.5)} ${n17(cx - SP * 1)} ${n17(SP * 2)}C${n17(cx - SP * 1)} ${n17(SP * 2.6)} ${n17(cx - SP * 0.6)} ${n17(SP * 3.1)} ${n17(cx)} ${n17(SP * 3.1)}C${n17(cx + SP * 0.4)} ${n17(SP * 3.1)} ${n17(cx + SP * 0.7)} ${n17(SP * 2.9)} ${n17(cx + SP * 0.85)} ${n17(SP * 2.6)}`, ` fill="none" stroke="${ink}" stroke-width="${n17(SP * 0.38)}"`);
+          if (mt.sym === "C|") s += `<rect x="${n17(cx - SP * 0.07)}" y="${n17(SP * 0.2)}" width="${n17(SP * 0.14)}" height="${n17(SP * 3.6)}" fill="${ink}"/>`;
+          return s;
+        }
+        const num9 = String(mt.text || mt.num), den = String(mt.den);
+        return text(cx, SP * 1.84, num9, { fs: SP * 2.85, weight: "700", family: SERIF, anchor: "middle" }) + text(cx, SP * 3.84, den, { fs: SP * 2.85, weight: "700", family: SERIF, anchor: "middle" });
+      };
+      base3 += keySig(sys.key, hx);
+      hx += Math.abs(sys.key) ? SP * (Math.abs(sys.key) * 1 + 0.6) : 0;
+      if (sys.showMeter) base3 += meterSig(sys.meter, hx);
+      if (vi === 0 && si > 0 && sys.measures.length) base3 += text(sys.x0 + SP * 0.2, -SP * 1.2, String(sys.firstNo), { fs: 10.5, fill: C2.muted, style: "italic" });
+      let keyNow = sys.key;
+      const placed = [];
+      sys.measures.forEach((mm, mi) => {
+        const meas = mm.ms[vi];
+        const step = mm.step;
+        let g = "";
+        let cx = mm.changeX + SP * 0.3;
+        for (const ch of mm.changes) {
+          if (ch.k === "key") {
+            g += keySig(ch.fifths, cx, keyNow);
+            cx += SP * (Math.max(Math.abs(ch.fifths), Math.abs(keyNow)) * 1 + 0.8);
+            keyNow = ch.fifths;
+          }
+          if (ch.k === "meter" && ch.meter.ticks) {
+            g += meterSig(ch.meter, cx - SP * 0.2);
+            cx += SP * 2.8;
+          }
+        }
+        const barAt = (x, type) => {
+          let s = "";
+          const thin = (bx) => `<rect x="${n17(bx - 0.6)}" y="0" width="1.2" height="${4 * SP}" fill="${ink}"/>`;
+          const thick = (bx) => `<rect x="${n17(bx - SP * 0.25)}" y="0" width="${n17(SP * 0.5)}" height="${4 * SP}" fill="${ink}"/>`;
+          const dots = (bx) => `<circle cx="${n17(bx)}" cy="${n17(SP * 1.5)}" r="${n17(SP * 0.2)}" fill="${ink}"/><circle cx="${n17(bx)}" cy="${n17(SP * 2.5)}" r="${n17(SP * 0.2)}" fill="${ink}"/>`;
+          if (type === "||") s += thin(x - SP * 0.4) + thin(x);
+          else if (type === "|]") s += thin(x - SP * 0.75) + thick(x - SP * 0.25);
+          else if (type === ":|" || type === "::") s += dots(x - SP * 1.35) + thin(x - SP * 0.85) + thick(x - SP * 0.25);
+          else s += thin(x);
+          return s;
+        };
+        const lastInSystem = mi === sys.measures.length - 1;
+        if (mm.close) g += barAt(mm.x1, mm.close);
+        else if (lastInSystem) g += barAt(mm.x1, "|");
+        else g += barAt(mm.x1, "|");
+        if (mm.open === "|:") {
+          const ox = mm.x0 + mm.changeW;
+          g += `<rect x="${n17(ox)}" y="0" width="${n17(SP * 0.5)}" height="${4 * SP}" fill="${ink}"/><rect x="${n17(ox + SP * 0.8)}" y="0" width="1.2" height="${4 * SP}" fill="${ink}"/><circle cx="${n17(ox + SP * 1.35)}" cy="${n17(SP * 1.5)}" r="${n17(SP * 0.2)}" fill="${ink}"/><circle cx="${n17(ox + SP * 1.35)}" cy="${n17(SP * 2.5)}" r="${n17(SP * 0.2)}" fill="${ink}"/>`;
+        } else if (mm.open === "[|") {
+          const ox = mm.x0 + mm.changeW;
+          g += `<rect x="${n17(ox)}" y="0" width="${n17(SP * 0.5)}" height="${4 * SP}" fill="${ink}"/><rect x="${n17(ox + SP * 0.8)}" y="0" width="1.2" height="${4 * SP}" fill="${ink}"/>`;
+        }
+        if (!meas) {
+          add4(step, g);
+          return;
+        }
+        const colX = (t) => (mm.onsets.find((c) => c.t === t) || mm.onsets[0]).x;
+        for (const e of meas.events) {
+          const x = colX(e.t);
+          if (e.k === "rest") {
+            if (e.invisible) {
+              placed.push({ e, x, rest: true, mi, step });
+              continue;
+            }
+            if (e.bar) {
+              const bx = (mm.x0 + mm.changeW + mm.openW + mm.x1 - mm.closeW) / 2;
+              g += `<rect x="${n17(bx - SP * 0.6)}" y="${n17(SP * 1)}" width="${n17(SP * 1.2)}" height="${n17(SP * 0.5)}" fill="${ink}"/>`;
+              placed.push({ e, x: bx, rest: true, mi, step });
+              continue;
+            }
+            const v2 = noteValue(e.written);
+            if (!v2) fail2(`a rest ${e.written}/${WHOLE} of a whole note long can’t be written as one rest`, mm.ms[vi]?.line);
+            g += restGlyph(v2.base, x, ink, glyph);
+            for (let d = 0; d < v2.dots; d++) g += `<circle cx="${n17(x + SP * (1.2 + 0.5 * d))}" cy="${n17(SP * 1.5)}" r="${n17(SP * 0.16)}" fill="${ink}"/>`;
+            placed.push({ e, x, rest: true, mi, step });
+            continue;
+          }
+          const v = noteValue(e.written);
+          if (!v) fail2(`a note ${fracText(e.written)} of a whole note long can’t be written as one note: tie two notes, as in C3/2-C/2 or A2-A/2`, meas.line);
+          const heads = e.notes.map((n, k) => ({ pos: posOf(n.step), acc: n.acc, k, midi: e.midis[k], letter: n.letter, n }));
+          placed.push({ e, x, heads, v, mi, step, meas: mm });
+        }
+        add4(step, g);
+      });
+      const groups = [];
+      let grp = null;
+      placed.forEach((pl) => {
+        const beamable = !pl.rest && pl.v && pl.v.base <= 240;
+        const joins = grp && beamable && !pl.e.gap && pl.mi === grp[grp.length - 1].mi;
+        if (joins) grp.push(pl);
+        else {
+          if (grp && grp.length > 1) groups.push(grp);
+          grp = beamable ? [pl] : null;
+        }
+        if (!beamable) {
+          if (grp && grp.length > 1) groups.push(grp);
+          grp = null;
+        }
+      });
+      if (grp && grp.length > 1) groups.push(grp);
+      for (const gr of groups) for (const pl of gr) pl.group = gr;
+      const upOf = (heads) => {
+        const hi = Math.max(...heads.map((h) => h.pos)), lo = Math.min(...heads.map((h) => h.pos));
+        return 4 - lo > hi - 4;
+      };
+      for (const pl of placed) {
+        if (pl.rest) continue;
+        if (pl.group) {
+          if (pl.group.up === void 0) {
+            pl.group.up = upOf(pl.group.flatMap((q) => q.heads));
+          }
+          pl.up = pl.group.up;
+        } else pl.up = upOf(pl.heads);
+        if (pl.v.base >= WHOLE) pl.up = upOf(pl.heads);
+      }
+      for (const pl of placed) {
+        if (pl.rest) continue;
+        const { x, heads, v, up } = pl;
+        const hollow = v.base >= 960, whole = v.base >= WHOLE;
+        const rx = whole ? SP * 0.78 : SP * HEAD_RX;
+        const sorted = [...heads].sort((a, b) => up ? a.pos - b.pos : b.pos - a.pos);
+        let prev = null;
+        for (const h of sorted) {
+          h.dx = 0;
+          if (prev && Math.abs(h.pos - prev.pos) === 1 && !prev.dx) h.dx = (up ? 1 : -1) * rx * 1.9;
+          prev = h;
+        }
+        let heads_ = "", ledg = "", accs = "";
+        const lw = rx * 1.55;
+        const ledgerSet = /* @__PURE__ */ new Set();
+        for (const h of heads) {
+          const hx2 = x + h.dx;
+          if (h.pos <= -2) for (let lp = -2; lp >= h.pos; lp -= 2) ledgerSet.add(lp + ":" + Math.round(hx2));
+          if (h.pos >= 10) for (let lp = 10; lp <= h.pos; lp += 2) ledgerSet.add(lp + ":" + Math.round(hx2));
+          const cy = yOf(h.pos);
+          if (whole) heads_ += `<path d="${ellipse(hx2, cy, SP * 0.78, SP * 0.5, 0)} ${ellipse(hx2, cy, SP * 0.42, SP * 0.3, -48)}" fill-rule="evenodd"/>`;
+          else if (hollow) heads_ += `<path d="${ellipse(hx2, cy, SP * 0.62, SP * 0.44, -22)} ${ellipse(hx2, cy, SP * 0.52, SP * 0.2, -32)}" fill-rule="evenodd"/>`;
+          else heads_ += `<path d="${ellipse(hx2, cy, SP * 0.6, SP * 0.42, -22)}"/>`;
+          ext(cy - SP * 0.6, cy + SP * 0.6);
+        }
+        for (const key of ledgerSet) {
+          const [lp, lx] = key.split(":").map(Number);
+          ledg += `<line x1="${n17(lx - lw)}" y1="${n17(yOf(lp))}" x2="${n17(lx + lw)}" y2="${n17(yOf(lp))}" stroke="${ink}" stroke-width="1.2"/>`;
+        }
+        const withAcc = [...heads].filter((h) => h.acc !== null).sort((a, b) => b.pos - a.pos);
+        const colsUsed = [];
+        for (const h of withAcc) {
+          let col = 0;
+          while ((colsUsed[col] || []).some((pp) => Math.abs(pp - h.pos) < 6)) col++;
+          (colsUsed[col] = colsUsed[col] || []).push(h.pos);
+          const leftHead = Math.min(0, ...heads.map((q) => q.dx));
+          const ax = x + leftHead - rx - SP * 0.55 - col * SP * 0.95;
+          const d = h.acc === 1 ? SHARP : h.acc === -1 ? FLAT : h.acc === 0 ? NATURAL : h.acc === 2 ? DOUBLE_SHARP : null;
+          if (d) accs += glyph(d, ax, yOf(h.pos), SP);
+          if (h.acc === -2) accs += glyph(FLAT, ax - SP * 0.3, yOf(h.pos), SP) + glyph(FLAT, ax + SP * 0.35, yOf(h.pos), SP);
+        }
+        let dots = "";
+        const dotX = x + Math.max(0, ...heads.map((h) => h.dx)) + rx + SP * 0.45;
+        for (const h of heads) {
+          const dy = yOf(h.pos % 2 === 0 ? h.pos + 1 : h.pos);
+          for (let d = 0; d < v.dots; d++) dots += `<circle cx="${n17(dotX + d * SP * 0.5)}" cy="${n17(dy)}" r="${n17(SP * 0.17)}"/>`;
+        }
+        const hiPos = Math.max(...heads.map((h) => h.pos)), loPos = Math.min(...heads.map((h) => h.pos));
+        pl.stemX = up ? x + SP * 0.56 : x - SP * 0.56;
+        pl.stemFrom = up ? yOf(loPos) : yOf(hiPos);
+        const flags = v.base <= 240 ? Math.round(Math.log2(240 / v.base)) + 1 : 0;
+        pl.flags = flags;
+        let stemEnd = up ? yOf(hiPos) - SP * 3.5 : yOf(loPos) + SP * 3.5;
+        if (flags > 1) stemEnd += (up ? -1 : 1) * SP * 0.75 * (flags - 1);
+        if (up && stemEnd > yOf(4)) stemEnd = yOf(4);
+        if (!up && stemEnd < yOf(4)) stemEnd = yOf(4);
+        pl.stemEnd = stemEnd;
+        pl.whole = whole;
+        pl.headTop = yOf(hiPos) - SP * 0.5;
+        pl.headBottom = yOf(loPos) + SP * 0.5;
+        pl.svg = { heads_, ledg, accs, dots };
+      }
+      for (const gr of groups) {
+        const up = gr.up;
+        const first = gr[0], lastN = gr[gr.length - 1];
+        const ends = gr.map((q) => up ? yOf(Math.max(...q.heads.map((h) => h.pos))) : yOf(Math.min(...q.heads.map((h) => h.pos))));
+        const dx = lastN.stemX - first.stemX || 1;
+        let slope = (ends[ends.length - 1] - ends[0]) / dx;
+        slope = Math.max(-0.22, Math.min(0.22, slope));
+        if (gr.length > 2) {
+          const inner = ends.slice(1, -1);
+          if (up ? Math.min(...inner) < Math.min(ends[0], ends[ends.length - 1]) : Math.max(...inner) > Math.max(ends[0], ends[ends.length - 1])) slope = 0;
+        }
+        const levels = Math.max(...gr.map((q) => q.flags));
+        const minStem = SP * 3.25 + SP * 0.75 * (levels - 1);
+        let b0 = up ? Infinity : -Infinity;
+        gr.forEach((q, k) => {
+          const need = up ? ends[k] - minStem : ends[k] + minStem;
+          const off = slope * (q.stemX - first.stemX);
+          b0 = up ? Math.min(b0, need - off) : Math.max(b0, need - off);
+        });
+        const beamY = (x) => b0 + slope * (x - first.stemX);
+        gr.forEach((q) => {
+          q.stemEnd = beamY(q.stemX);
+        });
+        const thick = SP * 0.5, sep = SP * 0.75;
+        let beams = "";
+        for (let lv = 1; lv <= levels; lv++) {
+          const off = (lv - 1) * sep * (up ? 1 : -1);
+          let k = 0;
+          while (k < gr.length) {
+            if (gr[k].flags < lv) {
+              k++;
+              continue;
+            }
+            let e2 = k;
+            while (e2 + 1 < gr.length && gr[e2 + 1].flags >= lv) e2++;
+            let xa = gr[k].stemX, xb = gr[e2].stemX;
+            if (e2 === k) {
+              if (k === gr.length - 1 || k > 0 && gr[k - 1].flags < lv && k > 0) {
+                xb = xa;
+                xa = xa - SP * 1.1;
+              } else xb = xa + SP * 1.1;
+            }
+            const ya = beamY(xa) + off, yb = beamY(xb) + off;
+            const t = up ? thick : -thick;
+            beams += `<path d="M${n17(xa - (up ? 0.6 : 0.6))} ${n17(ya)}L${n17(xb + 0.6)} ${n17(yb)}L${n17(xb + 0.6)} ${n17(yb + t)}L${n17(xa - 0.6)} ${n17(ya + t)}Z"/>`;
+            k = e2 + 1;
+          }
+        }
+        gr.beamSvg = beams;
+        gr.forEach((q) => ext(q.stemEnd));
+      }
+      placed.forEach((pl) => {
+        if (pl.rest) return;
+        const { svg } = pl;
+        let stem = "";
+        if (!pl.whole) {
+          const y0 = Math.min(pl.stemFrom, pl.stemEnd), y1 = Math.max(pl.stemFrom, pl.stemEnd);
+          stem = `<rect x="${n17(pl.stemX - SP * STEM_W / 2)}" y="${n17(y0)}" width="${n17(SP * STEM_W)}" height="${n17(y1 - y0)}"/>`;
+          ext(pl.stemEnd);
+          if (!pl.group && pl.flags) {
+            for (let f = 0; f < pl.flags; f++) {
+              const fy = pl.stemEnd + (pl.up ? 1 : -1) * f * SP * 0.8;
+              stem += pl.up ? glyph(FLAG_UP, pl.stemX - SP * STEM_W / 2, fy, SP) : `<g transform="translate(${n17(pl.stemX - SP * STEM_W / 2)} ${n17(fy)}) scale(1 -1)">${glyph(FLAG_UP, 0, 0, SP)}</g>`;
+            }
+          }
+        }
+        const k = events.length;
+        noteIx.set(pl, k);
+        events.push({ pl, si, vi });
+        const html = `<g data-mn="${k}" fill="${ink}">${svg.heads_}${svg.accs}${svg.dots}</g><g fill="${ink}">${svg.ledg}${stem}</g>`;
+        add4(pl.step, html);
+      });
+      for (const gr of groups) add4(gr[gr.length - 1].step, `<g fill="${ink}">${gr.beamSvg}</g>`);
+      const curve = (xa, ya, xb, yb, above2, h) => {
+        const dir = above2 ? -1 : 1;
+        const mx1 = xa + (xb - xa) * 0.25, mx2 = xa + (xb - xa) * 0.75;
+        const t = SP * 0.22;
+        return `<path d="M${n17(xa)} ${n17(ya)}C${n17(mx1)} ${n17(ya + dir * h)} ${n17(mx2)} ${n17(yb + dir * h)} ${n17(xb)} ${n17(yb)}C${n17(mx2)} ${n17(yb + dir * (h - t))} ${n17(mx1)} ${n17(ya + dir * (h - t))} ${n17(xa)} ${n17(ya)}Z" fill="${ink}"/>`;
+      };
+      const notesOnly = placed.filter((q) => !q.rest);
+      notesOnly.forEach((pl, k) => {
+        if (!pl.e.tie) return;
+        const next = notesOnly[k + 1];
+        const above2 = !pl.up;
+        for (const h of pl.heads) {
+          const nh = next && next.heads.find((q) => q.midi === h.midi);
+          const ya = yOf(h.pos) + (above2 ? -SP * 0.55 : SP * 0.55);
+          const xa = pl.x + SP * 0.7;
+          const xb = nh ? next.x - SP * 0.7 : Math.min(sys.x1 - SP * 0.4, xa + SP * 3);
+          const len4 = xb - xa;
+          add4(nh ? next.step : pl.step, curve(xa, ya, xb, ya, above2, Math.min(SP * 1.2, SP * 0.5 + len4 * 0.06)));
+          ext(ya + (above2 ? -SP : SP));
+        }
+      });
+      const open = [];
+      for (const pl of placed) {
+        for (let s = 0; s < (pl.e.slurs || 0); s++) open.push(pl);
+        for (let s = 0; s < (pl.e.slurEnd || 0); s++) {
+          const from = open.pop();
+          if (!from || from === pl || from.rest || pl.rest) continue;
+          const span = notesOnly.slice(notesOnly.indexOf(from), notesOnly.indexOf(pl) + 1);
+          const above2 = !(from.up && pl.up) && !span.every((q) => q.up);
+          const edgeY = (q) => above2 ? q.up ? Math.min(q.stemEnd, q.headTop) : q.headTop : q.up ? q.headBottom : Math.max(q.stemEnd, q.headBottom);
+          const endY = (q) => above2 ? q.up ? Math.min(q.headTop, q.stemEnd) - SP * 0.4 : q.headTop - SP * 0.3 : q.up ? q.headBottom + SP * 0.3 : Math.max(q.headBottom, q.stemEnd) + SP * 0.4;
+          const ya = endY(from), yb = endY(pl);
+          const xa = from.x + (above2 === from.up ? from.up ? SP * 0.56 : -SP * 0.56 : 0), xb = pl.x + (above2 === pl.up ? pl.up ? SP * 0.56 : -SP * 0.56 : 0);
+          let h = Math.min(SP * 2, SP * 0.7 + (xb - xa) * 0.05);
+          for (const q of span.slice(1, -1)) {
+            const tt = (q.x - xa) / (xb - xa || 1);
+            const lineY = ya + (yb - ya) * tt + (above2 ? -1 : 1) * h * 0.75;
+            const e2 = edgeY(q) + (above2 ? -SP * 0.5 : SP * 0.5);
+            if (above2 ? e2 < lineY : e2 > lineY) h += Math.abs(e2 - lineY) / 0.75;
+          }
+          add4(pl.step, curve(xa, ya, xb, yb, above2, h));
+          ext(Math.min(ya, yb) - (above2 ? h : 0), Math.max(ya, yb) + (above2 ? 0 : h));
+        }
+      }
+      const tuplets = new Set(placed.filter((q) => q.e.tuplet).map((q) => q.e.tuplet));
+      for (const t of tuplets) {
+        const span = placed.filter((q) => q.e.tuplet === t);
+        if (!span.length) continue;
+        const notes = span.filter((q) => !q.rest);
+        const up = notes.length ? notes.filter((q) => q.up).length >= notes.length / 2 : true;
+        const xa = span[0].x - SP * 0.6, xb = span[span.length - 1].x + SP * 0.6;
+        const edge = up ? Math.min(...span.map((q) => q.rest ? 0 : Math.min(q.stemEnd, q.headTop)), 0) - SP * 1 : Math.max(...span.map((q) => q.rest ? 4 * SP : Math.max(q.stemEnd, q.headBottom)), 4 * SP) + SP * 1;
+        const beamed = notes.length === span.length && notes[0].group && notes.every((q) => q.group === notes[0].group);
+        let s = text((xa + xb) / 2, edge + (up ? 0 : SP * 1), String(t.n), { fs: 12, style: "italic", weight: "700", family: SERIF, anchor: "middle" });
+        if (!beamed) {
+          const by = edge - (up ? SP * 0.45 : -SP * 0.45) + (up ? 0 : SP * 0);
+          const mid = (xa + xb) / 2, gap = SP * 0.8;
+          const hook = up ? SP * 0.5 : -SP * 0.5;
+          s += `<path d="M${n17(xa)} ${n17(by + hook)}V${n17(by)}H${n17(mid - gap)}M${n17(mid + gap)} ${n17(by)}H${n17(xb)}V${n17(by + hook)}" fill="none" stroke="${ink}" stroke-width="1"/>`;
+        }
+        add4(span[span.length - 1].step, s);
+        ext(edge - SP * 1.2, edge + SP * 1.2);
+      }
+      const above = [], below = [];
+      const hairpins = [];
+      let openHair = null;
+      for (const pl of placed) {
+        const e = pl.e;
+        const x = pl.x;
+        let s = "";
+        for (const d0 of e.decos || []) {
+          const d = String(d0);
+          if (pl.rest && d !== "fermata" && !DYNAMICS.has(d)) continue;
+          const noteSide = pl.rest ? null : pl.up ? "below" : "above";
+          const yNear = pl.rest ? 0 : noteSide === "above" ? pl.headTop - SP * 0.45 : pl.headBottom + SP * 0.45;
+          if (d === "staccato") {
+            s += `<circle cx="${n17(x)}" cy="${n17(yNear + (noteSide === "above" ? -SP * 0.15 : SP * 0.15))}" r="${n17(SP * 0.2)}" fill="${ink}"/>`;
+            ext(yNear - SP, yNear + SP);
+          } else if (d === "accent") {
+            const ay = yNear + (noteSide === "above" ? -SP * 0.6 : SP * 0.6);
+            s += `<path d="M${n17(x - SP * 0.65)} ${n17(ay - SP * 0.35)}L${n17(x + SP * 0.65)} ${n17(ay)}L${n17(x - SP * 0.65)} ${n17(ay + SP * 0.35)}" fill="none" stroke="${ink}" stroke-width="1.3"/>`;
+            ext(ay - SP, ay + SP);
+          } else if (d === "tenuto") {
+            const ty = yNear + (noteSide === "above" ? -SP * 0.2 : SP * 0.2);
+            s += `<rect x="${n17(x - SP * 0.6)}" y="${n17(ty - 0.7)}" width="${n17(SP * 1.2)}" height="1.4" fill="${ink}"/>`;
+          } else if (d === "marcato") {
+            const my = yNear + (noteSide === "above" ? -SP * 0.4 : SP * 0.4);
+            s += `<path d="M${n17(x - SP * 0.5)} ${n17(my + SP * 0.4)}L${n17(x)} ${n17(my - SP * 0.5)}L${n17(x + SP * 0.5)} ${n17(my + SP * 0.4)}" fill="none" stroke="${ink}" stroke-width="1.6"/>`;
+          } else if (d === "fermata" || d === "trill" || d === "mordent" || d === "upbow" || d === "downbow" || d === "segno" || d === "coda") above.push({ pl, x, d });
+          else if (DYNAMICS.has(d)) below.push({ pl, x, d });
+          else if (d === "crescendo(" || d === "diminuendo(") openHair = { from: pl, kind: d[0] };
+          else if ((d === "crescendo)" || d === "diminuendo)") && openHair) {
+            hairpins.push({ ...openHair, to: pl });
+            openHair = null;
+          }
+        }
+        if (s) add4(pl.step, s);
+      }
+      const noteTops = placed.map((q) => q.rest ? 0 : Math.min(q.headTop, q.up ? q.stemEnd : q.headTop));
+      const noteBottoms = placed.map((q) => q.rest ? 4 * SP : Math.max(q.headBottom, q.up ? q.headBottom : q.stemEnd));
+      const topY = Math.min(0, ...noteTops) - SP * 0.6;
+      const ornY = Math.min(-SP * 1.2, topY) - SP * 0.2;
+      for (const o of above) {
+        const oy = Math.min(-SP * 1, (o.pl.rest ? 0 : Math.min(o.pl.headTop, o.pl.up ? o.pl.stemEnd : o.pl.headTop)) - SP * 0.8);
+        let s = "";
+        if (o.d === "fermata") s = glyph(FERMATA, o.x, oy, SP * 1, ` fill="${ink}"`) + `<circle cx="${n17(o.x)}" cy="${n17(oy - SP * 0.25)}" r="${n17(SP * 0.16)}" fill="${ink}"/>`;
+        else if (o.d === "trill") s = text(o.x, oy, "tr", { fs: 15, weight: "700", style: "italic", family: SERIF, anchor: "middle" });
+        else if (o.d === "mordent") s = `<path d="M${n17(o.x - SP * 0.9)} ${n17(oy - SP * 0.1)}l${SP * 0.45} ${-SP * 0.45} ${SP * 0.45} ${SP * 0.45} ${SP * 0.45} ${-SP * 0.45} ${SP * 0.45} ${SP * 0.45}" fill="none" stroke="${ink}" stroke-width="1.6"/>`;
+        else if (o.d === "downbow") s = `<path d="M${n17(o.x - SP * 0.6)} ${n17(oy)}V${n17(oy - SP * 0.9)}H${n17(o.x + SP * 0.6)}V${n17(oy)}" fill="none" stroke="${ink}" stroke-width="1.4"/>`;
+        else if (o.d === "upbow") s = `<path d="M${n17(o.x - SP * 0.45)} ${n17(oy - SP * 1)}L${n17(o.x)} ${n17(oy)}L${n17(o.x + SP * 0.45)} ${n17(oy - SP * 1)}" fill="none" stroke="${ink}" stroke-width="1.3"/>`;
+        else s = text(o.x, oy, o.d === "segno" ? "𝄋" : "Ø", { fs: 14, anchor: "middle" });
+        add4(o.pl.step, s);
+        ext(oy - SP * 1.4);
+      }
+      const symY = Math.min(ornY - (above.length ? SP * 1.6 : 0), -SP * 1.8);
+      let anyAbove = false;
+      for (const pl of placed) {
+        const e = pl.e;
+        if (e.chordSym) {
+          add4(pl.step, text(pl.x - SP * 0.5, symY, e.chordSym, { fs: 14, weight: "600" }));
+          anyAbove = true;
+        }
+        for (const a of e.annots || []) {
+          if (a.where === "above") {
+            add4(pl.step, text(pl.x - SP * 0.5, symY - (e.chordSym ? SP * 1.6 : 0), a.text, { fs: 13, style: "italic" }));
+            anyAbove = true;
+            ext(symY - SP * 3);
+          }
+        }
+      }
+      if (anyAbove) ext(symY - SP * 1.6);
+      const lowY = Math.max(4 * SP, ...noteBottoms) + SP * 0.6;
+      let rowY = Math.max(lowY, 4 * SP + SP * 1.4);
+      if (below.length || hairpins.length) {
+        const dy = rowY + SP * 1.6;
+        for (const b of below) add4(b.pl.step, text(b.x, dy, b.d, { fs: 17, weight: "700", style: "italic", family: SERIF, anchor: "middle" }));
+        for (const hp of hairpins) {
+          const endsOnDynamic = (hp.to.e.decos || []).some((d2) => DYNAMICS.has(String(d2)));
+          const xa = hp.from.x - SP * 0.2 + ((hp.from.e.decos || []).some((d2) => DYNAMICS.has(String(d2))) ? SP * 1.4 : 0);
+          const xb = Math.max(hp.to.x - (endsOnDynamic ? SP * 1.4 : 0), xa + SP * 2);
+          const hy = dy - SP * 0.5, op = SP * 0.6;
+          const d = hp.kind === "c" ? `M${n17(xb)} ${n17(hy - op)}L${n17(xa)} ${n17(hy)}L${n17(xb)} ${n17(hy + op)}` : `M${n17(xa)} ${n17(hy - op)}L${n17(xb)} ${n17(hy)}L${n17(xa)} ${n17(hy + op)}`;
+          add4(hp.to.step, `<path d="${d}" fill="none" stroke="${ink}" stroke-width="1.2"/>`);
+        }
+        rowY = dy + SP * 0.6;
+        ext(rowY);
+      }
+      for (const pl of placed) {
+        for (const a of pl.e.annots || []) if (a.where === "below") {
+          add4(pl.step, text(pl.x - SP * 0.5, rowY + SP * 1.4, a.text, { fs: 13, style: "italic" }));
+          ext(rowY + SP * 1.8);
+        }
+      }
+      if (placed.some((q) => (q.e.annots || []).some((a) => a.where === "below"))) rowY += SP * 1.8;
+      if (m.noteNames !== "none") {
+        const ny = rowY + SP * 1.4;
+        for (const pl of placed) {
+          if (pl.rest) continue;
+          const nm = [...pl.heads].sort((a, b) => b.pos - a.pos).map((h) => {
+            const letter = LETTERS[h.letter];
+            const pc = (h.midi % 12 + 12) % 12;
+            const natural = SEMIS[h.letter];
+            const diff = (pc - natural + 18) % 12 - 6;
+            const accTxt = diff === 1 ? "♯" : diff === -1 ? "♭" : diff === 2 ? "𝄪" : diff === -2 ? "𝄫" : "";
+            return m.noteNames === "solfege" ? SOLFEGE[h.letter] + accTxt : letter + accTxt;
+          });
+          nm.forEach((t, k) => add4(pl.step, text(pl.x, ny + k * 13, t, { fs: 12, weight: "600", fill: C2.names, anchor: "middle" })));
+        }
+        const most = Math.max(1, ...placed.filter((q) => !q.rest).map((q) => q.heads.length));
+        rowY = ny + (most - 1) * 13 + SP * 0.4;
+        ext(rowY);
+      }
+      if (placed.some((q) => q.e.lyric)) {
+        const ly = rowY + SP * 1.5;
+        const withLyric = placed.filter((q) => q.e.lyric);
+        withLyric.forEach((pl, k) => {
+          const w = textW2(pl.e.lyric.text, 13);
+          add4(pl.step, text(pl.x, ly, pl.e.lyric.text, { fs: 13, anchor: "middle" }));
+          if (pl.e.lyric.hyphen && withLyric[k + 1]) {
+            const nx = withLyric[k + 1];
+            const a = pl.x + w / 2 + 2, b = nx.x - textW2(nx.e.lyric.text, 13) / 2 - 2;
+            if (b - a > 4) add4(nx.step, `<rect x="${n17((a + b) / 2 - 3)}" y="${n17(ly - 4.5)}" width="6" height="1.2" fill="${ink}"/>`);
+          }
+        });
+        rowY = ly + SP * 0.5;
+        ext(rowY);
+      }
+      if (vi === 0) {
+        sys.measures.forEach((mm, mi) => {
+          if (!mm.ending) return;
+          let last = mi;
+          while (last + 1 < sys.measures.length && !sys.measures[last].close?.match(/:\||\|\]|\|\|/) && !sys.measures[last + 1].ending) last++;
+          const xa = mm.x0 + mm.changeW + SP * 0.2, xb = sys.measures[last].x1 - SP * 0.4;
+          const ey = Math.min(topY, -SP * 1.4, anyAbove ? symY - SP * 1.4 : 0) - SP * 1.4;
+          const closed = sys.measures[last].close === ":|" || sys.measures[last].close === "::";
+          add4(mm.step, `<path d="M${n17(xa)} ${n17(ey + SP * 1.5)}V${n17(ey)}H${n17(xb)}${closed ? `V${n17(ey + SP * 1.5)}` : ""}" fill="none" stroke="${ink}" stroke-width="1.1"/>` + text(xa + SP * 0.4, ey + SP * 1.25, mm.ending + ".", { fs: 12 }));
+          ext(ey - SP * 0.3);
+        });
+      }
+      let body = base3;
+      for (const [s, g] of [...byStep.entries()].sort((a, b) => a[0] - b[0])) body += part2(s, g);
+      staffSvgs.push({ body, top, bottom });
+    });
+    const gapStaff = SP * 2.2;
+    let sy = y + Math.max(0, -staffSvgs[0].top) + (si === 0 && tempoShown ? SP * 1.4 : SP * 0.4);
+    if (si === 0 && tempoShown) {
+      const tx = sys.x0 + SP * 0.4, ty = sy + staffSvgs[0].top - SP * 0.9;
+      let s = "";
+      if (p.tempo.label) s += text(tx, ty, p.tempo.label, { fs: 13, weight: "700" });
+      if (p.tempo.shown) {
+        const lx = tx + (p.tempo.label ? textW2(p.tempo.label, 13) + 10 : 0);
+        const v = noteValue(Math.round(p.tempo.beat)) || { base: 480, dots: 0 };
+        const k = 0.75;
+        const hx = lx + SP * 0.6 * k, hy = ty - SP * 0.35;
+        s += `<g fill="${ink}"><path d="${v.base >= 960 ? `${ellipse(hx, hy, SP * 0.62 * k, SP * 0.44 * k, -22)} ${ellipse(hx, hy, SP * 0.5 * k, SP * 0.2 * k, -32)}` : ellipse(hx, hy, SP * 0.6 * k, SP * 0.42 * k, -22)}" fill-rule="evenodd"/>` + (v.base < WHOLE ? `<rect x="${n17(hx + SP * 0.48 * k)}" y="${n17(hy - SP * 3 * k)}" width="1.1" height="${n17(SP * 3 * k)}"/>` : "") + (v.base <= 240 ? glyph(FLAG_UP, hx + SP * 0.48 * k + 0.5, hy - SP * 3 * k, SP * k) : "") + (v.dots ? `<circle cx="${n17(hx + SP * 1.1)}" cy="${n17(hy)}" r="1.4"/>` : "") + "</g>";
+        s += text(lx + SP * (v.dots ? 2 : 1.5), ty, `= ${p.tempo.bpm}`, { fs: 13 });
+      }
+      out += s;
+    }
+    const tops = [];
+    staffSvgs.forEach((st, k) => {
+      if (k > 0) sy += Math.max(SP * 4, staffSvgs[k - 1].bottom - 4 * SP + gapStaff + Math.max(0, -st.top)) + 4 * SP - 4 * SP;
+      if (k > 0) sy += 0;
+      tops.push(sy);
+      out += `<g transform="translate(0 ${n17(sy)})">${st.body}</g>`;
+      if (k < staffSvgs.length - 1) sy += 4 * SP;
+    });
+    if (sys.nameW) sys.staves.forEach((_, k) => {
+      const v = L.voices[k];
+      if (v.name) out += text(sys.x0 - SP * 1.6 - (L.multi ? SP * 0 : 0), tops[k] + SP * 2.4, v.name, { fs: 12, anchor: "end" });
+    });
+    if (L.multi) {
+      const ya = tops[0], yb = tops[tops.length - 1] + 4 * SP;
+      out += `<rect x="${n17(sys.x0 - 0.6)}" y="${n17(ya)}" width="1.2" height="${n17(yb - ya)}" fill="${ink}"/>`;
+      if (L.brace) out += braceSvg(sys.x0 - SP * 0.5, ya, yb, ink);
+      else out += `<rect x="${n17(sys.x0 - SP * 0.95)}" y="${n17(ya - SP * 0.3)}" width="${n17(SP * 0.45)}" height="${n17(yb - ya + SP * 0.6)}" fill="${ink}"/><path d="M${n17(sys.x0 - SP * 0.95)} ${n17(ya - SP * 0.3)}C${n17(sys.x0)} ${n17(ya - SP * 0.4)} ${n17(sys.x0 + SP * 0.3)} ${n17(ya - SP * 0.8)} ${n17(sys.x0 + SP * 0.6)} ${n17(ya - SP * 1.3)}C${n17(sys.x0 + SP * 0.2)} ${n17(ya - SP * 0.6)} ${n17(sys.x0 - SP * 0.2)} ${n17(ya + SP * 0.15)} ${n17(sys.x0 - SP * 0.95)} ${n17(ya + SP * 0.15)}ZM${n17(sys.x0 - SP * 0.95)} ${n17(yb + SP * 0.3)}C${n17(sys.x0)} ${n17(yb + SP * 0.4)} ${n17(sys.x0 + SP * 0.3)} ${n17(yb + SP * 0.8)} ${n17(sys.x0 + SP * 0.6)} ${n17(yb + SP * 1.3)}C${n17(sys.x0 + SP * 0.2)} ${n17(yb + SP * 0.6)} ${n17(sys.x0 - SP * 0.2)} ${n17(yb - SP * 0.15)} ${n17(sys.x0 - SP * 0.95)} ${n17(yb - SP * 0.15)}Z" fill="${ink}"/>`;
+      if (L.brace) {
+        for (let k = 0; k + 1 < tops.length; k++) {
+          const ga = tops[k] + 4 * SP, gb = tops[k + 1];
+          sys.measures.forEach((mm) => {
+            const xs = mm.close === "||" ? [mm.x1 - SP * 0.4, mm.x1] : mm.close === "|]" ? [mm.x1 - SP * 0.75] : mm.close === ":|" || mm.close === "::" ? [mm.x1 - SP * 0.85] : [mm.x1];
+            let s = xs.map((bx) => `<rect x="${n17(bx - 0.6)}" y="${n17(ga)}" width="1.2" height="${n17(gb - ga)}" fill="${ink}"/>`).join("");
+            if (mm.close === "|]" || mm.close === ":|" || mm.close === "::") s += `<rect x="${n17(mm.x1 - SP * 0.5)}" y="${n17(ga)}" width="${n17(SP * 0.5)}" height="${n17(gb - ga)}" fill="${ink}"/>`;
+            out += part2(mm.step, s);
+          });
+        }
+      }
+    }
+    y = sy + 4 * SP + staffSvgs[staffSvgs.length - 1].bottom - 4 * SP + SP * 2.2;
+  });
+  const H = y - SP * 2.2 + PAD2 + SP * 0.6;
+  return { svg: out, H, events, noteIx };
+}
+function braceSvg(x, ya, yb, ink) {
+  const h = yb - ya, m = (ya + yb) / 2, w = SP * 1.1;
+  const xl = x - w;
+  return `<path d="M${n17(x)} ${n17(ya)}C${n17(xl - w * 0.2)} ${n17(ya + h * 0.12)} ${n17(x + w * 0.1)} ${n17(m - h * 0.18)} ${n17(xl)} ${n17(m)}C${n17(x + w * 0.1)} ${n17(m + h * 0.18)} ${n17(xl - w * 0.2)} ${n17(yb - h * 0.12)} ${n17(x)} ${n17(yb)}C${n17(xl + w * 0.35)} ${n17(yb - h * 0.12)} ${n17(x + w * 0.55)} ${n17(m + h * 0.16)} ${n17(xl)} ${n17(m)}C${n17(x + w * 0.55)} ${n17(m - h * 0.16)} ${n17(xl + w * 0.35)} ${n17(ya + h * 0.12)} ${n17(x)} ${n17(ya)}Z" fill="${ink}"/>`;
+}
+function restGlyph(base3, x, ink, glyph) {
+  if (base3 >= WHOLE * 2) return `<rect x="${n17(x - SP * 0.5)}" y="${n17(SP * 1)}" width="${n17(SP * 1)}" height="${n17(SP * 1)}" fill="${ink}"/>`;
+  if (base3 === WHOLE) return `<rect x="${n17(x - SP * 0.6)}" y="${n17(SP * 1)}" width="${n17(SP * 1.2)}" height="${n17(SP * 0.5)}" fill="${ink}"/>`;
+  if (base3 === 960) return `<rect x="${n17(x - SP * 0.6)}" y="${n17(SP * 1.5)}" width="${n17(SP * 1.2)}" height="${n17(SP * 0.5)}" fill="${ink}"/>`;
+  if (base3 === 480) return glyph(QUARTER_REST, x - SP * 0.45, SP * 2, SP, ` fill="${ink}"`);
+  const hooks = Math.round(Math.log2(240 / base3)) + 1;
+  const topY = SP * 1.5 - (hooks > 2 ? SP : 0);
+  const x0 = x - SP * 0.3;
+  let s = "";
+  const slope = 0.28;
+  const bottomY = topY + SP * (1 * hooks + 1);
+  s += `<path d="M${n17(x0 + SP * 0.82)} ${n17(topY - SP * 0.62)}L${n17(x0 + SP * 0.82 - slope * (bottomY - topY + SP * 0.62))} ${n17(bottomY)}" stroke="${ink}" stroke-width="${n17(SP * 0.13)}" stroke-linecap="round"/>`;
+  for (let k = 0; k < hooks; k++) {
+    const hy = topY + k * SP, hx = x0 - slope * k * SP;
+    s += `<circle cx="${n17(hx + SP * 0.24)}" cy="${n17(hy - SP * 0.28)}" r="${n17(SP * 0.24)}" fill="${ink}"/>` + glyph(REST_HOOK, hx, hy, SP, ` fill="${ink}"`);
+  }
+  return s;
+}
+function fracText(ticks) {
+  const g = (a, b) => b ? g(b, a % b) : a;
+  const d = g(ticks, WHOLE);
+  return `${ticks / d}/${WHOLE / d}`;
+}
+function musicProblem(el) {
+  const L = layoutMusic(el);
+  if (L.error) return L.error;
+  try {
+    drawMusic(L, el, {});
+  } catch (e) {
+    if (e instanceof AbcError) return e.message;
+    throw e;
+  }
+  return null;
+}
+function musicStepCount(el) {
+  if (musicModel(el).reveal === "none") return 0;
+  const L = layoutMusic(el);
+  return L.error ? 0 : L.steps;
+}
+var MUSIC_TEMPLATES = [
+  {
+    key: "melody",
+    name: "A melody with lyrics",
+    source: `T:Twinkle, Twinkle, Little Star
+M:4/4
+L:1/4
+Q:1/4=100
+K:C
+C C G G | A A G2 | F F E E | D D C2 |
+w: Twin-kle, twin-kle, lit-tle star, how I won-der what you are!
+G G F F | E E D2 | G G F F | E E D2 |
+w: Up a-bove the world so high, like a dia-mond in the sky.`
+  },
+  {
+    key: "scale",
+    name: "A major scale, up and down",
+    source: `T:C major scale
+M:4/4
+L:1/4
+Q:1/4=96
+K:C
+C D E F | G A B c | c B A G | F E D C |]`
+  },
+  {
+    key: "chords",
+    name: "A chord progression (I–IV–V–I)",
+    source: `T:I – IV – V – I in C major
+M:4/4
+L:1/2
+Q:1/4=80
+K:C
+"C"[CEG]2 | "F"[CFA]2 | "G"[B,DG]2 | "C"[CEGc]2 |]
+w: I IV V I`
+  },
+  {
+    key: "piano",
+    name: "Piano, on a grand staff",
+    source: `T:Minuet in G
+C:attributed to J. S. Bach
+M:3/4
+L:1/8
+Q:1/4=112
+K:G
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] d2 GA Bc | d2 G2 G2 | e2 cd ef | g2 G2 G2 |
+[V:LH] [G,,B,,D,]4 A,,2 | B,,6 | C,6 | B,,6 |
+[V:RH] c2 dc BA | B2 cB AG | F2 GA BG | A6 |]
+[V:LH] C,6 | B,,6 | A,,4 G,,2 | D,4 D,,2 |]`
+  },
+  {
+    key: "rhythm",
+    name: "Note values and rests",
+    source: `T:Note values
+M:4/4
+L:1/4
+K:C clef=treble
+B4 | B2 B2 | B B B B | B/B/ B/B/ B/B/ B/B/ |
+B/4B/4B/4B/4 B/4B/4B/4B/4 B/4B/4B/4B/4 B/4B/4B/4B/4 | (3B/B/B/ (3B/B/B/ B3/2 B/ B |
+z4 | z2 z2 | z z z z | z/z/ z/z/ z/z/ z/z/ |]`
+  },
+  {
+    key: "expression",
+    name: "Dynamics and articulation",
+    source: `T:Expression
+M:3/4
+L:1/8
+Q:"Andante" 1/4=76
+K:D
+!p! (FA d2) .c.B | !<(! (A2 G2) F2 !<)! | !f! !accent!e2 !tenuto!d2 !tenuto!c2 | !>(! (B4 A2) !>)! |
+"^rit." !mp! (d2 c2 B2) | !fermata!d6 |]`
+  },
+  {
+    key: "folk",
+    name: "A folk tune with repeats",
+    source: `T:Over the Hills
+M:6/8
+L:1/8
+Q:3/8=96
+K:G
+|: D | "G"GAB "C"c2 B | "G"B2 A G2 D | "G"GAB "D"A2 G |1 "D"F3 D2 :|2 "D"F3 "G"G2 ||
+|: d | "G"d2 B "C"c2 A | "G"B2 G "D"A2 F | "G"GAB "C"cBA |1 "D"G3 F2 :|2 "G"G3 G2 |]`
+  }
+];
+
 // client/src/utils/geometryEngine.js
 function geometryRuntime() {
   var NAME = /^[A-Za-zα-ωΑ-Ω][A-Za-z0-9α-ωΑ-Ω_']*$/;
   var SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
-  var SERIF = "'Latin Modern Roman', 'Times New Roman', Times, serif";
-  function esc8(s) {
+  var SERIF2 = "'Latin Modern Roman', 'Times New Roman', Times, serif";
+  function esc9(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-  function n17(v) {
+  function n18(v) {
     return String(Math.round(v * 10) / 10);
   }
   function n22(v) {
     var r = Math.round(v * 100) / 100;
     return String(r === 0 ? 0 : r);
   }
-  var P = function(x, y) {
+  var P2 = function(x, y) {
     return { x, y };
   };
   var sub4 = function(a, b) {
-    return P(a.x - b.x, a.y - b.y);
+    return P2(a.x - b.x, a.y - b.y);
   };
   var add4 = function(a, b) {
-    return P(a.x + b.x, a.y + b.y);
+    return P2(a.x + b.x, a.y + b.y);
   };
   var mul4 = function(a, k) {
-    return P(a.x * k, a.y * k);
+    return P2(a.x * k, a.y * k);
   };
   var dot4 = function(a, b) {
     return a.x * b.x + a.y * b.y;
@@ -16858,7 +18532,7 @@ function geometryRuntime() {
     return l > 1e-12 ? mul4(a, 1 / l) : null;
   };
   var perp3 = function(a) {
-    return P(-a.y, a.x);
+    return P2(-a.y, a.x);
   };
   var dist = function(a, b) {
     return len4(sub4(a, b));
@@ -16914,7 +18588,7 @@ function geometryRuntime() {
   }
   var CMDS2 = {
     Point: { sig: ["n", "n"], fn: function(a) {
-      return P(a[0], a[1]);
+      return P2(a[0], a[1]);
     }, say: function(o) {
       return "Mark a point " + o.name;
     } },
@@ -16922,7 +18596,7 @@ function geometryRuntime() {
       sig: ["o", "n"],
       fn: function(a) {
         var o = a[0], t = a[1];
-        if (isCircle(o)) return add4(o.c, P(o.r * Math.cos(t), o.r * Math.sin(t)));
+        if (isCircle(o)) return add4(o.c, P2(o.r * Math.cos(t), o.r * Math.sin(t)));
         if (isLine(o)) {
           var tt = o.kind === "segment" ? Math.max(0, Math.min(1, t)) : o.kind === "ray" ? Math.max(0, t) : t;
           return add4(o.p, mul4(sub4(o.q, o.p), tt));
@@ -16970,7 +18644,7 @@ function geometryRuntime() {
         var s = function(p) {
           return p.x * p.x + p.y * p.y;
         };
-        var c = P((s(A) * (B.y - C2.y) + s(B) * (C2.y - A.y) + s(C2) * (A.y - B.y)) / d, (s(A) * (C2.x - B.x) + s(B) * (A.x - C2.x) + s(C2) * (B.x - A.x)) / d);
+        var c = P2((s(A) * (B.y - C2.y) + s(B) * (C2.y - A.y) + s(C2) * (A.y - B.y)) / d, (s(A) * (C2.x - B.x) + s(B) * (A.x - C2.x) + s(C2) * (B.x - A.x)) / d);
         return { c, r: dist(c, A), start: Math.atan2(A.y - c.y, A.x - c.x) };
       },
       say: function(o) {
@@ -17176,11 +18850,11 @@ function geometryRuntime() {
     return { W: W2, H, k, cx: W2 / 2 - v.x * k, cy: H / 2 + v.y * k };
   }
   function toScreen(F3, p) {
-    return P(F3.cx + p.x * F3.k, F3.cy - p.y * F3.k);
+    return P2(F3.cx + p.x * F3.k, F3.cy - p.y * F3.k);
   }
   function toWorld(o, sx, sy) {
     var F3 = frame3(o);
-    return P((sx - F3.cx) / F3.k, (F3.cy - sy) / F3.k);
+    return P2((sx - F3.cx) / F3.k, (F3.cy - sy) / F3.k);
   }
   function colorOf(ob, th, fallback) {
     var c = ob.opts && ob.opts.color;
@@ -17218,7 +18892,7 @@ function geometryRuntime() {
     };
     var R2 = { x0: -40, y0: -40, x1: W2 + 40, y1: H + 40 };
     var label = o.label || function(tex, x, y, size, color) {
-      return '<text x="' + n17(x) + '" y="' + n17(y + size * 0.34) + '" text-anchor="middle" font-family="' + SERIF + '" font-size="' + size + '" font-style="italic" fill="' + color + '">' + esc8(tex) + "</text>";
+      return '<text x="' + n18(x) + '" y="' + n18(y + size * 0.34) + '" text-anchor="middle" font-family="' + SERIF2 + '" font-size="' + size + '" font-style="italic" fill="' + color + '">' + esc9(tex) + "</text>";
     };
     var upto = o.upto == null ? objs.length : o.upto, L = { back: "", fill: "", line: "", mark: "", point: "", label: "" };
     var hl = function(name50) {
@@ -17241,10 +18915,10 @@ function geometryRuntime() {
         });
       } else if (v.deg != null) {
         var ta = angleAt(S(v.a), S(v.b), S(v.c));
-        if (ta) obs.push({ a: P(ta.t.x - 20, ta.t.y), b: P(ta.t.x + 20, ta.t.y), pad: 7 }, { p: ta.w, pad: 6 });
+        if (ta) obs.push({ a: P2(ta.t.x - 20, ta.t.y), b: P2(ta.t.x + 20, ta.t.y), pad: 7 }, { p: ta.w, pad: 6 });
       } else if (v.d != null) {
         var td = distAt(S(v.p), S(v.q));
-        obs.push({ a: P(td.x - 30, td.y), b: P(td.x + 30, td.y), pad: 7 });
+        obs.push({ a: P2(td.x - 30, td.y), b: P2(td.x + 30, td.y), pad: 7 });
       } else if (isPoint(v)) obs.push({ p: S(v), pad: 5 });
     });
     objs.slice(0, upto).forEach(function(ob, i) {
@@ -17255,7 +18929,7 @@ function geometryRuntime() {
         return isNew && m ? '<g class="pxgm-fade">' + m + "</g>" : m;
       };
       var w = cons ? 1.3 : 2.2, dash = cons ? ' stroke-dasharray="6 5"' : ob.opts.dashed ? ' stroke-dasharray="8 6"' : "";
-      var tag = ' data-name="' + esc8(ob.name) + '"' + (isNew ? dash ? ' class="pxgm-new pxgm-fade"' : ' class="pxgm-new" pathLength="1"' : "");
+      var tag = ' data-name="' + esc9(ob.name) + '"' + (isNew ? dash ? ' class="pxgm-new pxgm-fade"' : ' class="pxgm-new" pathLength="1"' : "");
       var glow = function(d2) {
         return '<path d="' + d2 + '" stroke="' + th.accent + '" stroke-width="' + (w + 7) + '" stroke-opacity="0.35" fill="none" stroke-linecap="round"/>';
       };
@@ -17267,7 +18941,7 @@ function geometryRuntime() {
       if (isLine(v)) {
         var seg = clipLine(S(v.p), S(v.q), v.kind, R2);
         if (!seg) return;
-        var d = "M" + n17(seg[0].x) + " " + n17(seg[0].y) + "L" + n17(seg[1].x) + " " + n17(seg[1].y);
+        var d = "M" + n18(seg[0].x) + " " + n18(seg[0].y) + "L" + n18(seg[1].x) + " " + n18(seg[1].y);
         if (h) L.line += glow(d);
         L.line += "<path" + tag + ' d="' + d + '" fill="none" stroke="' + (cons ? th.soft : colorOf(ob, th, th.ink)) + '" stroke-width="' + w + '"' + dash + ' stroke-linecap="round"/>';
         L.label += fl(nameLabel(mul4(add4(seg[0], seg[1]), 0.5), 12, -12));
@@ -17275,24 +18949,24 @@ function geometryRuntime() {
         var c = S(v.c), r = v.r * F3.k, s0 = v.start || 0;
         if (r > 2e4) return;
         var x1 = c.x + r * Math.cos(s0), y1 = c.y - r * Math.sin(s0), x2 = c.x - r * Math.cos(s0), y2 = c.y + r * Math.sin(s0);
-        var dc = "M" + n17(x1) + " " + n17(y1) + "A" + n17(r) + " " + n17(r) + " 0 1 0 " + n17(x2) + " " + n17(y2) + "A" + n17(r) + " " + n17(r) + " 0 1 0 " + n17(x1) + " " + n17(y1);
+        var dc = "M" + n18(x1) + " " + n18(y1) + "A" + n18(r) + " " + n18(r) + " 0 1 0 " + n18(x2) + " " + n18(y2) + "A" + n18(r) + " " + n18(r) + " 0 1 0 " + n18(x1) + " " + n18(y1);
         if (h) L.line += glow(dc);
         L.line += "<path" + tag + ' d="' + dc + '" fill="none" stroke="' + (cons ? th.soft : colorOf(ob, th, th.blue)) + '" stroke-width="' + w + '"' + dash + "/>";
-        L.label += fl(nameLabel(P(c.x + r * 0.71, c.y - r * 0.71), 14, -10));
+        L.label += fl(nameLabel(P2(c.x + r * 0.71, c.y - r * 0.71), 14, -10));
       } else if (v.pts) {
         var pts = v.pts.map(S), dp = "M" + pts.map(function(p) {
-          return n17(p.x) + " " + n17(p.y);
+          return n18(p.x) + " " + n18(p.y);
         }).join("L") + "Z";
         L.fill += "<path" + tag + ' d="' + dp + '" fill="' + colorOf(ob, th, th.yellow) + '" fill-opacity="' + th.fillOp + '" stroke="' + (h ? th.accent : th.ink) + '" stroke-width="' + (h ? 3.2 : 2) + '" stroke-linejoin="round"/>';
       } else if (v.deg != null) {
         L.mark += angleMark(S(v.a), S(v.b), S(v.c), v.deg, colorOf(ob, th, th.red), th, tag, h, halo, ob);
       } else if (v.d != null) {
         var at = distAt(S(v.p), S(v.q));
-        L.mark += "<text" + tag + ' x="' + n17(at.x) + '" y="' + n17(at.y + 5) + '" text-anchor="middle" font-family="' + SANS + '" font-size="15" fill="' + colorOf(ob, th, th.red) + '"' + halo + ">" + esc8((ob.opts.label && ob.opts.label !== true ? ob.opts.label : ob.args[0] + ob.args[1]) + " = " + v.d.toFixed(2)) + "</text>";
+        L.mark += "<text" + tag + ' x="' + n18(at.x) + '" y="' + n18(at.y + 5) + '" text-anchor="middle" font-family="' + SANS + '" font-size="15" fill="' + colorOf(ob, th, th.red) + '"' + halo + ">" + esc9((ob.opts.label && ob.opts.label !== true ? ob.opts.label : ob.args[0] + ob.args[1]) + " = " + v.d.toFixed(2)) + "</text>";
       } else if (isPoint(v)) {
         var sp = S(v), free = ob.cmd === "Point", glide = ob.cmd === "PointOn";
         var pc = colorOf(ob, th, free ? th.blue : glide ? th.green : th.ink);
-        L.point += "<g" + tag + ">" + (h ? '<circle cx="' + n17(sp.x) + '" cy="' + n17(sp.y) + '" r="12" fill="' + th.accent + '" fill-opacity="0.35"/>' : "") + '<circle cx="' + n17(sp.x) + '" cy="' + n17(sp.y) + '" r="' + (free || glide ? 5.5 : 4.3) + '" fill="' + pc + '" stroke="' + th.halo + '" stroke-width="1.6"/></g>';
+        L.point += "<g" + tag + ">" + (h ? '<circle cx="' + n18(sp.x) + '" cy="' + n18(sp.y) + '" r="12" fill="' + th.accent + '" fill-opacity="0.35"/>' : "") + '<circle cx="' + n18(sp.x) + '" cy="' + n18(sp.y) + '" r="' + (free || glide ? 5.5 : 4.3) + '" fill="' + pc + '" stroke="' + th.halo + '" stroke-width="1.6"/></g>';
         if (ob.opts.label !== "none" && !cons) {
           var q = spot(sp, obs);
           L.label += fl(label(ob.opts.label && ob.opts.label !== true ? ob.opts.label : labelTex(ob.name), q.x, q.y, 20, th.ink));
@@ -17300,21 +18974,21 @@ function geometryRuntime() {
         }
       }
     });
-    var cap = o.caption ? '<text x="' + n17(W2 / 2) + '" y="' + n17(H - 14) + '" text-anchor="middle" font-family="' + SANS + '" font-size="18" fill="' + th.ink + '"' + halo + ">" + esc8(o.caption) + "</text>" : "";
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n17(W2) + " " + n17(H) + '" preserveAspectRatio="xMidYMid meet"' + (o.standalone ? ' width="' + n17(W2) + '" height="' + n17(H) + '"' : "") + ' style="display:block;width:100%;height:100%;overflow:hidden">' + L.back + "<g>" + L.fill + "</g><g>" + L.line + "</g><g>" + L.mark + "</g><g>" + L.point + '</g><g style="pointer-events:none">' + L.label + "</g>" + cap + "</svg>";
+    var cap = o.caption ? '<text x="' + n18(W2 / 2) + '" y="' + n18(H - 14) + '" text-anchor="middle" font-family="' + SANS + '" font-size="18" fill="' + th.ink + '"' + halo + ">" + esc9(o.caption) + "</text>" : "";
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n18(W2) + " " + n18(H) + '" preserveAspectRatio="xMidYMid meet"' + (o.standalone ? ' width="' + n18(W2) + '" height="' + n18(H) + '"' : "") + ' style="display:block;width:100%;height:100%;overflow:hidden">' + L.back + "<g>" + L.fill + "</g><g>" + L.line + "</g><g>" + L.mark + "</g><g>" + L.point + '</g><g style="pointer-events:none">' + L.label + "</g>" + cap + "</svg>";
   }
   function backdrop(F3, th, o) {
     var s = gridStep(F3.k), out = "", x0 = -F3.cx / F3.k, x1 = (F3.W - F3.cx) / F3.k, y0 = (F3.cy - F3.H) / F3.k, y1 = F3.cy / F3.k;
     if (o.grid) {
       var d = "";
-      for (var x = Math.ceil(x0 / s) * s; x <= x1; x += s) d += "M" + n17(F3.cx + x * F3.k) + " 0V" + n17(F3.H);
-      for (var y = Math.ceil(y0 / s) * s; y <= y1; y += s) d += "M0 " + n17(F3.cy - y * F3.k) + "H" + n17(F3.W);
+      for (var x = Math.ceil(x0 / s) * s; x <= x1; x += s) d += "M" + n18(F3.cx + x * F3.k) + " 0V" + n18(F3.H);
+      for (var y = Math.ceil(y0 / s) * s; y <= y1; y += s) d += "M0 " + n18(F3.cy - y * F3.k) + "H" + n18(F3.W);
       out += '<path d="' + d + '" stroke="' + th.grid + '" stroke-width="1" fill="none"/>';
     }
     if (o.axes) {
-      var ax = '<path d="M0 ' + n17(F3.cy) + "H" + n17(F3.W) + "M" + n17(F3.cx) + " 0V" + n17(F3.H) + '" stroke="' + th.axis + '" stroke-width="1.4" fill="none"/>', lab = "";
-      for (var tx = Math.ceil(x0 / s) * s; tx <= x1; tx += s) if (Math.abs(tx) > s / 2) lab += '<text x="' + n17(F3.cx + tx * F3.k) + '" y="' + n17(Math.min(F3.H - 4, Math.max(14, F3.cy + 15))) + '" text-anchor="middle">' + n22(tx) + "</text>";
-      for (var ty = Math.ceil(y0 / s) * s; ty <= y1; ty += s) if (Math.abs(ty) > s / 2) lab += '<text x="' + n17(Math.min(F3.W - 4, Math.max(16, F3.cx - 6))) + '" y="' + n17(F3.cy - ty * F3.k + 4) + '" text-anchor="end">' + n22(ty) + "</text>";
+      var ax = '<path d="M0 ' + n18(F3.cy) + "H" + n18(F3.W) + "M" + n18(F3.cx) + " 0V" + n18(F3.H) + '" stroke="' + th.axis + '" stroke-width="1.4" fill="none"/>', lab = "";
+      for (var tx = Math.ceil(x0 / s) * s; tx <= x1; tx += s) if (Math.abs(tx) > s / 2) lab += '<text x="' + n18(F3.cx + tx * F3.k) + '" y="' + n18(Math.min(F3.H - 4, Math.max(14, F3.cy + 15))) + '" text-anchor="middle">' + n22(tx) + "</text>";
+      for (var ty = Math.ceil(y0 / s) * s; ty <= y1; ty += s) if (Math.abs(ty) > s / 2) lab += '<text x="' + n18(Math.min(F3.W - 4, Math.max(16, F3.cx - 6))) + '" y="' + n18(F3.cy - ty * F3.k + 4) + '" text-anchor="end">' + n22(ty) + "</text>";
       out += ax + '<g font-family="' + SANS + '" font-size="11" fill="' + th.axis + '">' + lab + "</g>";
     }
     return out;
@@ -17326,7 +19000,7 @@ function geometryRuntime() {
     return { t: add4(b, mul4(bis, 47)), w: add4(b, mul4(bis, 13)) };
   }
   function distAt(a, b) {
-    var nrm = unit(perp3(sub4(b, a))) || P(0, -1);
+    var nrm = unit(perp3(sub4(b, a))) || P2(0, -1);
     if (nrm.y > 0) nrm = mul4(nrm, -1);
     return add4(mul4(add4(a, b), 0.5), mul4(nrm, 15));
   }
@@ -17338,7 +19012,7 @@ function geometryRuntime() {
   function spot(sp, obs) {
     var best = null, room = -Infinity;
     for (var k = 0; k < SPOTS.length; k++) {
-      var q = P(sp.x + SPOTS[k][0] * 13, sp.y + SPOTS[k][1] * 13), m = Infinity;
+      var q = P2(sp.x + SPOTS[k][0] * 13, sp.y + SPOTS[k][1] * 13), m = Infinity;
       for (var i = 0; i < obs.length; i++) {
         var b = obs[i], d = b.a ? segDist(q, b.a, b.b) : b.c ? Math.abs(dist(q, b.c) - b.r) : dist(q, b.p);
         if (d - b.pad < m) m = d - b.pad;
@@ -17357,17 +19031,17 @@ function geometryRuntime() {
     var r = 26, out = "";
     if (Math.abs(deg - 90) < 0.05) {
       var p1 = add4(b, mul4(u, 14)), p2 = add4(p1, mul4(v, 14)), p3 = add4(b, mul4(v, 14));
-      out += "<path" + tag + ' d="M' + n17(p1.x) + " " + n17(p1.y) + "L" + n17(p2.x) + " " + n17(p2.y) + "L" + n17(p3.x) + " " + n17(p3.y) + '" fill="none" stroke="' + col + '" stroke-width="2"/>';
+      out += "<path" + tag + ' d="M' + n18(p1.x) + " " + n18(p1.y) + "L" + n18(p2.x) + " " + n18(p2.y) + "L" + n18(p3.x) + " " + n18(p3.y) + '" fill="none" stroke="' + col + '" stroke-width="2"/>';
     } else {
       var s = add4(b, mul4(u, r)), e = add4(b, mul4(v, r));
-      out += "<path" + tag + ' d="M' + n17(b.x) + " " + n17(b.y) + "L" + n17(s.x) + " " + n17(s.y) + "A" + r + " " + r + " 0 0 " + (cross2(u, v) < 0 ? 1 : 0) + " " + n17(e.x) + " " + n17(e.y) + 'Z" fill="' + col + '" fill-opacity="' + (h ? 0.45 : 0.22) + '" stroke="' + col + '" stroke-width="1.8"/>';
+      out += "<path" + tag + ' d="M' + n18(b.x) + " " + n18(b.y) + "L" + n18(s.x) + " " + n18(s.y) + "A" + r + " " + r + " 0 0 " + (cross2(u, v) < 0 ? 1 : 0) + " " + n18(e.x) + " " + n18(e.y) + 'Z" fill="' + col + '" fill-opacity="' + (h ? 0.45 : 0.22) + '" stroke="' + col + '" stroke-width="1.8"/>';
     }
     var t = angleAt(a, b, c).t, text = deg.toFixed(1) + "°";
     if (ob.opts.label && ob.opts.label !== true) text = ob.opts.label + " = " + text;
-    return out + '<text x="' + n17(t.x) + '" y="' + n17(t.y + 5) + '" text-anchor="middle" font-family="' + SANS + '" font-size="15" font-weight="600" fill="' + col + '"' + halo + ">" + esc8(text) + "</text>";
+    return out + '<text x="' + n18(t.x) + '" y="' + n18(t.y + 5) + '" text-anchor="middle" font-family="' + SANS + '" font-size="15" font-weight="600" fill="' + col + '"' + halo + ">" + esc9(text) + "</text>";
   }
   function hit(objs, vals, o, sx, sy, upto) {
-    var F3 = frame3(o), m = P(sx, sy), out = [];
+    var F3 = frame3(o), m = P2(sx, sy), out = [];
     objs.slice(0, upto == null ? objs.length : upto).forEach(function(ob) {
       var v = vals[ob.name];
       if (!v || ob.opts.hidden) return;
@@ -17835,10 +19509,10 @@ function periodicRuntime(ROWS) {
   var SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
   var MONO2 = "Menlo, Consolas, monospace";
   var NS = "http://www.w3.org/2000/svg";
-  function esc8(s) {
+  function esc9(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-  function n17(v) {
+  function n18(v) {
     return String(Math.round(v * 10) / 10);
   }
   function clamp3(v, a, b) {
@@ -18116,7 +19790,7 @@ function periodicRuntime(ROWS) {
   }
   var CARD_WIDE = { w: 636, h: 188 }, CARD_TALL = { w: 372, h: 360 };
   var ROW_H = 18;
-  function textW2(s, fs, k) {
+  function textW3(s, fs, k) {
     return String(s).length * fs * (k || 0.52);
   }
   function legendItems(colorBy, g3) {
@@ -18134,7 +19808,7 @@ function periodicRuntime(ROWS) {
   function flowLegend(items, w) {
     var x = 0, row = 0, out = [];
     items.forEach(function(it) {
-      var iw = (it.key != null ? 15 : 0) + textW2(it.label, 11);
+      var iw = (it.key != null ? 15 : 0) + textW3(it.label, 11);
       if (x > 0 && x + iw > w) {
         x = 0;
         row++;
@@ -18214,19 +19888,19 @@ function periodicRuntime(ROWS) {
     return w > max ? Math.max(min || 5, fs * max / w) : fs;
   }
   function text(x, y, s, a) {
-    return '<text x="' + n17(x) + '" y="' + n17(y) + '"' + (a || "") + ">" + esc8(s) + "</text>";
+    return '<text x="' + n18(x) + '" y="' + n18(y) + '"' + (a || "") + ">" + esc9(s) + "</text>";
   }
   function supText(x, y, runs, fs, a, sep) {
     var out = "", down = false;
     runs.forEach(function(r, i) {
-      out += "<tspan" + (down ? ' dy="' + n17(fs * 0.38) + '"' : "") + ">" + esc8((i && sep ? sep : "") + r[0]) + "</tspan>";
+      out += "<tspan" + (down ? ' dy="' + n18(fs * 0.38) + '"' : "") + ">" + esc9((i && sep ? sep : "") + r[0]) + "</tspan>";
       down = false;
       if (r[1]) {
-        out += '<tspan dy="' + n17(-fs * 0.38) + '" font-size="' + n17(fs * 0.7) + '">' + esc8(r[1]) + "</tspan>";
+        out += '<tspan dy="' + n18(-fs * 0.38) + '" font-size="' + n18(fs * 0.7) + '">' + esc9(r[1]) + "</tspan>";
         down = true;
       }
     });
-    return '<text x="' + n17(x) + '" y="' + n17(y) + '" font-size="' + n17(fs) + '"' + (a || "") + ">" + out + "</text>";
+    return '<text x="' + n18(x) + '" y="' + n18(y) + '" font-size="' + n18(fs) + '"' + (a || "") + ">" + out + "</text>";
   }
   function runsW(runs, fs, k, sep) {
     return runs.reduce(function(w, r, i) {
@@ -18259,7 +19933,7 @@ function periodicRuntime(ROWS) {
   function tileSvg(t, s, v, th, o) {
     var z = t.z, e = EL[z], lk = look(z, v, s, th);
     var a = ' data-pt-z="' + z + '" transform="translate(' + t.x + " " + t.y + ')"' + (dimmed(z, v, s, o.key) ? ' opacity="0.22"' : "");
-    if (o.mode === "deck") a += ' tabindex="' + (z === o.tab ? 0 : -1) + '" role="button" aria-label="' + esc8(e.name + ", " + z) + '" style="cursor:pointer;outline:none;transition:opacity .18s"';
+    if (o.mode === "deck") a += ' tabindex="' + (z === o.tab ? 0 : -1) + '" role="button" aria-label="' + esc9(e.name + ", " + z) + '" style="cursor:pointer;outline:none;transition:opacity .18s"';
     else if (o.mode === "canvas") a += ' style="cursor:pointer;transition:opacity .18s"';
     var h = "<g" + a + '><rect width="60" height="60" rx="6" fill="' + lk.fill + '"' + (lk.fillOp === 0 ? ' fill-opacity="0"' : "");
     h += lk.dash ? ' stroke="' + lk.stroke + '" stroke-dasharray="3 2"/>' : ' stroke="' + th.fg + '" stroke-opacity="' + th.edge + '"/>';
@@ -18269,12 +19943,12 @@ function periodicRuntime(ROWS) {
     var mode = s.tileLabel === "auto" ? lk.value != null ? "value" : "name" : s.tileLabel;
     var a2 = ' text-anchor="middle" fill="' + lk.ink + '"';
     if (mode === "value" || mode === "name" && lk.value != null && s.tileLabel === "auto") {
-      h += text(30, 50.5, lk.value, a2 + ' font-family="' + MONO2 + '" font-size="' + n17(fit(textW2(lk.value, 8.6, 0.6), 54, 8.6)) + '"');
+      h += text(30, 50.5, lk.value, a2 + ' font-family="' + MONO2 + '" font-size="' + n18(fit(textW3(lk.value, 8.6, 0.6), 54, 8.6)) + '"');
     } else if (mode === "name") {
-      h += text(30, 50.5, e.name, a2 + ' font-size="' + n17(fit(textW2(e.name, 8.6), 54, 8.6, 6)) + '"');
+      h += text(30, 50.5, e.name, a2 + ' font-size="' + n18(fit(textW3(e.name, 8.6), 54, 8.6, 6)) + '"');
     } else if (mode === "mass") {
       var m = shortMass(e.mass);
-      h += text(30, 50.5, m, a2 + ' font-family="' + MONO2 + '" font-size="' + n17(fit(textW2(m, 8.6, 0.6), 54, 8.6)) + '"');
+      h += text(30, 50.5, m, a2 + ' font-family="' + MONO2 + '" font-size="' + n18(fit(textW3(m, 8.6, 0.6), 54, 8.6)) + '"');
     } else if (mode === "valence") {
       var runs = configRuns(z).filter(function(r) {
         return r[1];
@@ -18324,27 +19998,27 @@ function periodicRuntime(ROWS) {
     h += '<rect x="8" y="8" width="108" height="104" rx="7" fill="' + (lk.fillOp === 0 ? th.code : lk.fill) + '" stroke="' + th.fg + '" stroke-opacity="' + th.edge + '"/>';
     var ink = lk.fillOp === 0 ? th.fg : lk.ink;
     h += text(15, 21, z, ' font-family="' + MONO2 + '" font-size="11" fill="' + ink + '"');
-    h += text(109, 21, e.mass, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n17(fit(textW2(e.mass, 9.5, 0.6), 64, 9.5)) + '" fill="' + ink + '" opacity="0.72"');
+    h += text(109, 21, e.mass, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n18(fit(textW3(e.mass, 9.5, 0.6), 64, 9.5)) + '" fill="' + ink + '" opacity="0.72"');
     h += text(62, 72, e.sym, ' text-anchor="middle" font-size="44" font-weight="700" fill="' + ink + '"');
-    h += text(62, 98, e.name, ' text-anchor="middle" font-size="' + n17(fit(textW2(e.name, 13), 100, 13, 8)) + '" font-weight="600" fill="' + ink + '"');
+    h += text(62, 98, e.name, ' text-anchor="middle" font-size="' + n18(fit(textW3(e.name, 13), 100, 13, 8)) + '" font-weight="600" fill="' + ink + '"');
     var cat = hsl(CAT_HUE[e.cat], th.strongS, th.strongL);
     h += '<rect x="8" y="121" width="8" height="8" rx="2" fill="' + cat + '"/>';
-    h += text(20, 129, e.cat, ' font-size="' + n17(fit(textW2(e.cat, 10.5), 96, 10.5, 7)) + '" font-weight="600" fill="' + th.fg + '"');
+    h += text(20, 129, e.cat, ' font-size="' + n18(fit(textW3(e.cat, 10.5), 96, 10.5, 7)) + '" font-weight="600" fill="' + th.fg + '"');
     var meta = [(e.predicted ? "Predicted " + e.state.toLowerCase() : e.state) + " at 298 K", blockOf(z, s.group3) + "-block", e.year ? "Discovered " + e.year : e.yearText === "Ancient" ? "Known since antiquity" : ""];
     meta.forEach(function(m, i) {
-      if (m) h += text(8, 144 + i * 14, m, ' font-size="' + n17(fit(textW2(m, 10.5), 108, 10.5, 7)) + '" fill="' + th.muted + '"');
+      if (m) h += text(8, 144 + i * 14, m, ' font-size="' + n18(fit(textW3(m, 10.5), 108, 10.5, 7)) + '" fill="' + th.muted + '"');
     });
     var x0 = 128, x1 = 364, runs = configRuns(z);
     var note = e.note ? " (" + e.note + ")" : "";
-    var cfs = fit(runsW(runs, 13, 0.6, " ") + textW2(note, 10, 0.55), 236, 13, 7);
-    h += supText(x0, 25, runs, cfs, ' font-family="' + MONO2 + '" fill="' + th.fg + '"', " ").replace("</text>", note ? '<tspan dy="' + (runs[runs.length - 1][1] ? n17(cfs * 0.38) : 0) + '" font-family="' + SANS + '" font-size="' + n17(cfs * 0.75) + '" fill="' + th.muted + '">' + esc8(note) + "</tspan></text>" : "</text>");
+    var cfs = fit(runsW(runs, 13, 0.6, " ") + textW3(note, 10, 0.55), 236, 13, 7);
+    h += supText(x0, 25, runs, cfs, ' font-family="' + MONO2 + '" fill="' + th.fg + '"', " ").replace("</text>", note ? '<tspan dy="' + (runs[runs.length - 1][1] ? n18(cfs * 0.38) : 0) + '" font-family="' + SANS + '" font-size="' + n18(cfs * 0.75) + '" fill="' + th.muted + '">' + esc9(note) + "</tspan></text>" : "</text>");
     factRows(e).forEach(function(r, i) {
       var y = 48 + i * 16, hl = prop && (prop.key === r[0] || prop.key === "massNum" && r[0] === "mass");
       var col = hl ? th.accent : th.muted, vcol = hl ? th.accent : th.fg;
-      var lw = textW2(r[1], 11) + 8, val = r[2];
-      if (textW2(val, 11, 0.6) > 236 - lw) val = val.replace(/, /g, ",");
+      var lw = textW3(r[1], 11) + 8, val = r[2];
+      if (textW3(val, 11, 0.6) > 236 - lw) val = val.replace(/, /g, ",");
       h += text(x0, y, r[1], ' font-size="11" fill="' + col + '"');
-      h += text(x1, y, val, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n17(fit(textW2(val, 11, 0.6), 236 - lw, 11, 6.5)) + '" fill="' + vcol + '"');
+      h += text(x1, y, val, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n18(fit(textW3(val, 11, 0.6), 236 - lw, 11, 6.5)) + '" fill="' + vcol + '"');
     });
     if (s.source) h += text(C2.mode === "wide" ? x1 : C2.w - 8, C2.h - 7, "Data: PubChem", ' text-anchor="end" font-size="8.5" fill="' + th.faint + '"');
     var B = C2.mode === "wide" ? { x: 376, y: 8, w: C2.w - 384, h: C2.h - 16 } : { x: 8, y: 190, w: C2.w - 16, h: C2.h - 210 };
@@ -18376,7 +20050,7 @@ function periodicRuntime(ROWS) {
         items.push(item);
         x += w + 9;
       };
-      if (core) add4(textW2(core, 11, 0.6) + 12, { core: true });
+      if (core) add4(textW3(core, 11, 0.6) + 12, { core: true });
       subs.forEach(function(sub4) {
         add4((2 * sub4.l + 1) * bw + 1, { sub: sub4 });
       });
@@ -18385,8 +20059,8 @@ function periodicRuntime(ROWS) {
     place.items.forEach(function(it) {
       var X = area2.x + it.x, Y = area2.y + it.y;
       if (it.core) {
-        var cw = textW2(core, 11, 0.6) + 12;
-        h += '<rect x="' + n17(X) + '" y="' + n17(Y + 12) + '" width="' + n17(cw) + '" height="' + n17(place.bh) + '" rx="4" fill="' + th.code + '"/>';
+        var cw = textW3(core, 11, 0.6) + 12;
+        h += '<rect x="' + n18(X) + '" y="' + n18(Y + 12) + '" width="' + n18(cw) + '" height="' + n18(place.bh) + '" rx="4" fill="' + th.code + '"/>';
         h += text(X + cw / 2, Y + 12 + place.bh / 2 + 3.8, core, ' text-anchor="middle" font-family="' + MONO2 + '" font-size="11" fill="' + th.muted + '"');
         return;
       }
@@ -18395,11 +20069,11 @@ function periodicRuntime(ROWS) {
       h += text(X, Y + 9, subName(sb), ' font-family="' + MONO2 + '" font-size="10" fill="' + (isFront ? th.accent : th.muted) + '"');
       for (var i = 0; i < k; i++) {
         var bx = X + i * w + 0.5, by = Y + 12.5;
-        h += '<rect x="' + n17(bx) + '" y="' + n17(by) + '" width="' + w + '" height="' + bh2 + '" fill="none" stroke="' + th.muted + '"/>';
+        h += '<rect x="' + n18(bx) + '" y="' + n18(by) + '" width="' + w + '" height="' + bh2 + '" fill="none" stroke="' + th.muted + '"/>';
         var a1 = bx + w * 0.34, a2 = bx + w * 0.66, t = by + bh2 * 0.18, bt = by + bh2 * 0.82, hd = w * 0.2;
         var line = ' fill="none" stroke="' + th.fg + '" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>';
-        if (i < up) h += '<path d="M' + n17(a1) + " " + n17(bt) + "V" + n17(t) + "l" + n17(-hd) + " " + n17(hd * 1.2) + '"' + line;
-        if (i < down) h += '<path d="M' + n17(a2) + " " + n17(t) + "V" + n17(bt) + "l" + n17(hd) + " " + n17(-hd * 1.2) + '"' + line;
+        if (i < up) h += '<path d="M' + n18(a1) + " " + n18(bt) + "V" + n18(t) + "l" + n18(-hd) + " " + n18(hd * 1.2) + '"' + line;
+        if (i < down) h += '<path d="M' + n18(a2) + " " + n18(t) + "V" + n18(bt) + "l" + n18(hd) + " " + n18(-hd * 1.2) + '"' + line;
       }
     });
     return h;
@@ -18410,19 +20084,19 @@ function periodicRuntime(ROWS) {
     var area2 = { x: B.x, y: B.y + 16, w: B.w, h: B.h - 16 };
     var R2 = Math.max(20, Math.min(area2.h / 2 - 2, (area2.w - 56) / 2)), cx = area2.x + R2 + 2, cy = area2.y + area2.h / 2;
     var rIn = Math.max(10, R2 * 0.28), nucleus = R2 * 0.17;
-    h += '<circle cx="' + n17(cx) + '" cy="' + n17(cy) + '" r="' + n17(nucleus) + '" fill="' + hsl(CAT_HUE[e.cat], th.strongS, th.strongL) + '"/>';
-    h += text(cx, cy + nucleus * 0.3, e.sym, ' text-anchor="middle" font-size="' + n17(nucleus * 0.85) + '" font-weight="700" fill="' + th.surface + '"');
+    h += '<circle cx="' + n18(cx) + '" cy="' + n18(cy) + '" r="' + n18(nucleus) + '" fill="' + hsl(CAT_HUE[e.cat], th.strongS, th.strongL) + '"/>';
+    h += text(cx, cy + nucleus * 0.3, e.sym, ' text-anchor="middle" font-size="' + n18(nucleus * 0.85) + '" font-weight="700" fill="' + th.surface + '"');
     for (var k = 0; k < N3; k++) {
       var r = N3 === 1 ? R2 * 0.55 : rIn + k * (R2 - rIn) / (N3 - 1), outer = k === N3 - 1, n = counts[k], off = k * 0.5;
-      h += '<circle cx="' + n17(cx) + '" cy="' + n17(cy) + '" r="' + n17(r) + '" fill="none" stroke="' + th.line + '"/>';
+      h += '<circle cx="' + n18(cx) + '" cy="' + n18(cy) + '" r="' + n18(r) + '" fill="none" stroke="' + th.line + '"/>';
       h += "<g>";
       for (var j = 0; j < n; j++) {
         var a = off + j * 2 * Math.PI / n;
-        h += '<circle cx="' + n17(cx + r * Math.cos(a)) + '" cy="' + n17(cy + r * Math.sin(a)) + '" r="' + n17(R2 * (n > 18 ? 0.029 : 0.035)) + '" fill="' + (outer ? th.accent : th.fg) + '"/>';
+        h += '<circle cx="' + n18(cx + r * Math.cos(a)) + '" cy="' + n18(cy + r * Math.sin(a)) + '" r="' + n18(R2 * (n > 18 ? 0.029 : 0.035)) + '" fill="' + (outer ? th.accent : th.fg) + '"/>';
       }
       if (animate) {
         var dur = 14 + k * 7, from = k % 2 ? 360 : 0;
-        h += '<animateTransform attributeName="transform" type="rotate" from="' + from + " " + n17(cx) + " " + n17(cy) + '" to="' + (360 - from) + " " + n17(cx) + " " + n17(cy) + '" dur="' + dur + 's" repeatCount="indefinite"/>';
+        h += '<animateTransform attributeName="transform" type="rotate" from="' + from + " " + n18(cx) + " " + n18(cy) + '" to="' + (360 - from) + " " + n18(cx) + " " + n18(cy) + '" dur="' + dur + 's" repeatCount="indefinite"/>';
       }
       h += "</g>";
       h += text(cx + R2 + 14, area2.y + 12 + k * 15, "KLMNOPQ"[k] + " " + n, ' font-family="' + MONO2 + '" font-size="10.5" fill="' + (outer ? th.accent : th.muted) + '"');
@@ -18590,8 +20264,8 @@ function periodicRuntime(ROWS) {
     var ch = cloudChoice(z, o.sub), s = ch.sel;
     var h = "", x = B.x;
     ch.valence.forEach(function(v) {
-      var nm = subName(v), on = nm === subName(s), w = textW2(nm, 10, 0.6) + 10;
-      h += "<g" + (o.mode !== "static" ? ' data-pt-sub="' + nm + '" style="cursor:pointer"' : "") + '><rect x="' + n17(x) + '" y="' + n17(B.y) + '" width="' + n17(w) + '" height="14" rx="3" fill="' + (on ? th.accent : th.surface) + '" stroke="' + (on ? th.accent : th.line) + '"/>';
+      var nm = subName(v), on = nm === subName(s), w = textW3(nm, 10, 0.6) + 10;
+      h += "<g" + (o.mode !== "static" ? ' data-pt-sub="' + nm + '" style="cursor:pointer"' : "") + '><rect x="' + n18(x) + '" y="' + n18(B.y) + '" width="' + n18(w) + '" height="14" rx="3" fill="' + (on ? th.accent : th.surface) + '" stroke="' + (on ? th.accent : th.line) + '"/>';
       h += text(x + w / 2, B.y + 10.5, nm, ' text-anchor="middle" font-family="' + MONO2 + '" font-size="10" fill="' + (on ? th.onAccent : th.fg) + '"') + "</g>";
       x += w + 4;
     });
@@ -18604,19 +20278,19 @@ function periodicRuntime(ROWS) {
       projectCell(s, c, 0.6, STILL[s.l], function(px, py, depth, sign) {
         var bucket = Math.min(3, Math.floor((depth + 1) * 2)), key = (sign > 0 ? "p" : "n") + bucket + (base3 < 1 ? "e" : "");
         var d = paths[key] || (paths[key] = { d: [], sign, op: base3 * (0.42 - 0.22 * (bucket / 2 - 0.75)) });
-        d.d.push("M" + n17(A.x + px - sz / 2) + " " + n17(A.y + py - sz / 2) + "h" + sz + "v" + sz + "h-" + sz + "z");
+        d.d.push("M" + n18(A.x + px - sz / 2) + " " + n18(A.y + py - sz / 2) + "h" + sz + "v" + sz + "h-" + sz + "z");
       });
     });
     h += "<g data-pt-cloud-static>";
     Object.keys(paths).sort().forEach(function(key) {
       var p = paths[key];
-      h += '<path d="' + p.d.join("") + '" fill="' + (p.sign > 0 ? th.pos : th.neg) + '" fill-opacity="' + n17(p.op * 100) / 100 + '"/>';
+      h += '<path d="' + p.d.join("") + '" fill="' + (p.sign > 0 ? th.pos : th.neg) + '" fill-opacity="' + n18(p.op * 100) / 100 + '"/>';
     });
     h += "</g>";
-    h += '<rect data-pt-cloud data-n="' + s.n + '" data-l="' + s.l + '" data-e="' + s.e + '" data-x="' + n17(at.x + A.x) + '" data-y="' + n17(at.y + A.y) + '" data-w="' + n17(A.w) + '" data-h="' + n17(A.h) + '" x="' + n17(A.x) + '" y="' + n17(A.y) + '" width="' + n17(A.w) + '" height="' + n17(A.h) + '" fill="none"/>';
+    h += '<rect data-pt-cloud data-n="' + s.n + '" data-l="' + s.l + '" data-e="' + s.e + '" data-x="' + n18(at.x + A.x) + '" data-y="' + n18(at.y + A.y) + '" data-w="' + n18(A.w) + '" data-h="' + n18(A.h) + '" x="' + n18(A.x) + '" y="' + n18(A.y) + '" width="' + n18(A.w) + '" height="' + n18(A.h) + '" fill="none"/>';
     cells.forEach(function(c) {
       var lab = ANG[s.l][c.m].lab, occ = c.occ === 2 ? " ↑↓" : c.occ === 1 ? " ↑" : "";
-      h += '<text x="' + n17(A.x + c.x + c.w / 2) + '" y="' + n17(A.y + c.y + c.h + 10) + '" text-anchor="middle" font-family="' + MONO2 + '" font-size="10" fill="' + (c.occ ? th.fg : th.muted) + '">' + esc8(lab[0]) + (lab[1] ? '<tspan dy="2.5" font-size="7.5">' + esc8(lab[1]) + '</tspan><tspan dy="-2.5">' + esc8(occ) + "</tspan>" : esc8(occ)) + "</text>";
+      h += '<text x="' + n18(A.x + c.x + c.w / 2) + '" y="' + n18(A.y + c.y + c.h + 10) + '" text-anchor="middle" font-family="' + MONO2 + '" font-size="10" fill="' + (c.occ ? th.fg : th.muted) + '">' + esc9(lab[0]) + (lab[1] ? '<tspan dy="2.5" font-size="7.5">' + esc9(lab[1]) + '</tspan><tspan dy="-2.5">' + esc9(occ) + "</tspan>" : esc9(occ)) + "</text>";
     });
     return h;
   }
@@ -18631,9 +20305,9 @@ function periodicRuntime(ROWS) {
           h += text(x, y, it.label, ' font-size="11" fill="' + th.muted + '" font-style="italic"');
           return;
         }
-        h += "<g" + (o.mode === "deck" ? ' data-pt-key="' + esc8(it.key) + '" style="cursor:pointer"' : "") + ">";
-        h += '<rect x="' + n17(x - 3) + '" y="' + n17(y - 12) + '" width="' + n17(f.w + 6) + '" height="16" fill="' + th.surface + '" fill-opacity="0"' + (on ? ' stroke="' + th.accent + '" rx="4"' : "") + "/>";
-        h += '<rect x="' + n17(x) + '" y="' + n17(y - 9) + '" width="10" height="10" rx="2" fill="' + hsl(it.hue, th.strongS, th.strongL) + '"/>';
+        h += "<g" + (o.mode === "deck" ? ' data-pt-key="' + esc9(it.key) + '" style="cursor:pointer"' : "") + ">";
+        h += '<rect x="' + n18(x - 3) + '" y="' + n18(y - 12) + '" width="' + n18(f.w + 6) + '" height="16" fill="' + th.surface + '" fill-opacity="0"' + (on ? ' stroke="' + th.accent + '" rx="4"' : "") + "/>";
+        h += '<rect x="' + n18(x) + '" y="' + n18(y - 9) + '" width="10" height="10" rx="2" fill="' + hsl(it.hue, th.strongS, th.strongL) + '"/>';
         h += text(x + 15, y, it.label, ' font-size="11" fill="' + th.fg + '"') + "</g>";
       });
       return h;
@@ -18641,33 +20315,33 @@ function periodicRuntime(ROWS) {
     var prop = PROPS[v.colorBy], r = propRange(prop), lo = prop.log ? Math.pow(10, r[0]) : r[0], hi = prop.log ? Math.pow(10, r[1]) : r[1];
     var e = shown ? EL[shown] : null, t = e ? heatT(prop, e[prop.key]) : null;
     var title = prop.label + (prop.unit ? " (" + prop.unit + ")" : "") + (t != null ? " · " + e.sym + " " + fmtVal(prop, e[prop.key]) : "");
-    var oneRow = G2.w >= 700, tw = oneRow ? Math.min(300, textW2(title, 11.5) + 16) : 0;
-    var by = oneRow ? G2.y + 3 : G2.y + ROW_H + 3, bx = G2.x + tw + textW2(fmtVal(prop, lo), 11, 0.6) + 8;
-    var bw = Math.max(80, Math.min(320, G2.w - (bx - G2.x) - textW2(fmtVal(prop, hi), 11, 0.6) - 100));
-    h += text(G2.x, G2.y + 12, title, ' font-size="' + n17(fit(textW2(title, 11.5), oneRow ? tw - 16 : G2.w, 11.5, 8)) + '" font-weight="600" fill="' + th.fg + '"');
+    var oneRow = G2.w >= 700, tw = oneRow ? Math.min(300, textW3(title, 11.5) + 16) : 0;
+    var by = oneRow ? G2.y + 3 : G2.y + ROW_H + 3, bx = G2.x + tw + textW3(fmtVal(prop, lo), 11, 0.6) + 8;
+    var bw = Math.max(80, Math.min(320, G2.w - (bx - G2.x) - textW3(fmtVal(prop, hi), 11, 0.6) - 100));
+    h += text(G2.x, G2.y + 12, title, ' font-size="' + n18(fit(textW3(title, 11.5), oneRow ? tw - 16 : G2.w, 11.5, 8)) + '" font-weight="600" fill="' + th.fg + '"');
     h += text(bx - 6, by + 10, fmtVal(prop, lo), ' text-anchor="end" font-family="' + MONO2 + '" font-size="11" fill="' + th.muted + '"');
-    for (var i = 0; i < 24; i++) h += '<rect x="' + n17(bx + i * bw / 24) + '" y="' + by + '" width="' + n17(bw / 24 + 0.4) + '" height="12" fill="' + rampAt((i + 0.5) / 24, th.dark).bg + '"/>';
-    if (t != null) h += '<rect data-pt-mark x="' + n17(bx + t * bw - 1) + '" y="' + (by - 4) + '" width="2" height="20" rx="1" fill="' + th.fg + '"/>';
+    for (var i = 0; i < 24; i++) h += '<rect x="' + n18(bx + i * bw / 24) + '" y="' + by + '" width="' + n18(bw / 24 + 0.4) + '" height="12" fill="' + rampAt((i + 0.5) / 24, th.dark).bg + '"/>';
+    if (t != null) h += '<rect data-pt-mark x="' + n18(bx + t * bw - 1) + '" y="' + (by - 4) + '" width="2" height="20" rx="1" fill="' + th.fg + '"/>';
     h += text(bx + bw + 6, by + 10, fmtVal(prop, hi), ' font-family="' + MONO2 + '" font-size="11" fill="' + th.muted + '"');
-    var nx = bx + bw + 14 + textW2(fmtVal(prop, hi), 11, 0.6);
-    h += '<rect x="' + n17(nx) + '" y="' + by + '" width="12" height="12" rx="3" fill="none" stroke="' + th.faint + '" stroke-dasharray="3 2"/>' + text(nx + 17, by + 10, "no data", ' font-size="11" fill="' + th.muted + '"');
+    var nx = bx + bw + 14 + textW3(fmtVal(prop, hi), 11, 0.6);
+    h += '<rect x="' + n18(nx) + '" y="' + by + '" width="12" height="12" rx="3" fill="none" stroke="' + th.faint + '" stroke-dasharray="3 2"/>' + text(nx + 17, by + 10, "no data", ' font-size="11" fill="' + th.muted + '"');
     return h;
   }
   function arrowsSvg(L, v, th) {
     if (!v.arrow || !L.bands) return "";
-    var t = TRENDS[v.arrow], label = t.label + " increases", fs = 12, tw = textW2(label, fs) + 16;
+    var t = TRENDS[v.arrow], label = t.label + " increases", fs = 12, tw = textW3(label, fs) + 16;
     var a = ' stroke="' + th.accent + '" stroke-width="2" stroke-linecap="round"';
     var head = function(x2, y2, dx, dy) {
-      return '<path d="M' + n17(x2) + " " + n17(y2) + "l" + n17(-dx * 10 + dy * 5) + " " + n17(-dy * 10 - dx * 5) + "l" + n17(-dy * 10) + " " + n17(dx * 10) + 'z" fill="' + th.accent + '"/>';
+      return '<path d="M' + n18(x2) + " " + n18(y2) + "l" + n18(-dx * 10 + dy * 5) + " " + n18(-dy * 10 - dx * 5) + "l" + n18(-dy * 10) + " " + n18(dx * 10) + 'z" fill="' + th.accent + '"/>';
     };
     var y = L.oy - 17, x0 = L.tx0, x1 = L.tx1, mx = (x0 + x1) / 2;
-    var h = '<line x1="' + n17(x0) + '" y1="' + n17(y) + '" x2="' + n17(mx - tw / 2) + '" y2="' + n17(y) + '"' + a + '/><line x1="' + n17(mx + tw / 2) + '" y1="' + n17(y) + '" x2="' + n17(x1) + '" y2="' + n17(y) + '"' + a + "/>";
+    var h = '<line x1="' + n18(x0) + '" y1="' + n18(y) + '" x2="' + n18(mx - tw / 2) + '" y2="' + n18(y) + '"' + a + '/><line x1="' + n18(mx + tw / 2) + '" y1="' + n18(y) + '" x2="' + n18(x1) + '" y2="' + n18(y) + '"' + a + "/>";
     h += t.right ? head(x1 + 2, y, 1, 0) : head(x0 - 2, y, -1, 0);
     h += text(mx, y + 4.2, label, ' text-anchor="middle" font-size="' + fs + '" font-weight="600" fill="' + th.accent + '"');
     var x = L.ox - 17, y0 = L.ty0, y1 = L.ty1, my = (y0 + y1) / 2, th2 = Math.min(tw, y1 - y0 - 40), vfs = fit(tw - 16, th2 - 16, fs, 7);
-    h += '<line x1="' + n17(x) + '" y1="' + n17(y0) + '" x2="' + n17(x) + '" y2="' + n17(my - th2 / 2) + '"' + a + '/><line x1="' + n17(x) + '" y1="' + n17(my + th2 / 2) + '" x2="' + n17(x) + '" y2="' + n17(y1) + '"' + a + "/>";
+    h += '<line x1="' + n18(x) + '" y1="' + n18(y0) + '" x2="' + n18(x) + '" y2="' + n18(my - th2 / 2) + '"' + a + '/><line x1="' + n18(x) + '" y1="' + n18(my + th2 / 2) + '" x2="' + n18(x) + '" y2="' + n18(y1) + '"' + a + "/>";
     h += t.up ? head(x, y0 - 2, 0, -1) : head(x, y1 + 2, 0, 1);
-    h += '<text transform="translate(' + n17(x + 4.2) + " " + n17(my) + ') rotate(-90)" text-anchor="middle" font-size="' + n17(vfs) + '" font-weight="600" fill="' + th.accent + '">' + esc8(label) + "</text>";
+    h += '<text transform="translate(' + n18(x + 4.2) + " " + n18(my) + ') rotate(-90)" text-anchor="middle" font-size="' + n18(vfs) + '" font-weight="600" fill="' + th.accent + '">' + esc9(label) + "</text>";
     return h;
   }
   function render(s, o) {
@@ -18700,8 +20374,8 @@ function periodicRuntime(ROWS) {
     if (L.tiles.length) h += ringsSvg(L, shown, pinned, th);
     if (L.card) h += '<g data-pt-card transform="translate(' + L.card.x + " " + L.card.y + ')">' + cardSvg(shown, s, v, th, ro, L.card, L.card) + "</g>";
     if (L.legend) h += "<g data-pt-legend>" + legendSvg(L, s, v, th, ro, shown) + "</g>";
-    var vb = L.vb, size = o.standalone ? ' width="' + n17(vb.w) + '" height="' + n17(vb.h) + '"' : "";
-    return '<svg xmlns="' + NS + '" viewBox="' + n17(vb.x) + " " + n17(vb.y) + " " + n17(vb.w) + " " + n17(vb.h) + '" preserveAspectRatio="xMidYMid meet"' + size + ' role="group" aria-label="Periodic table" font-family="' + esc8(SANS) + '" style="width:100%;height:100%;display:block;overflow:visible">' + h + "</svg>";
+    var vb = L.vb, size = o.standalone ? ' width="' + n18(vb.w) + '" height="' + n18(vb.h) + '"' : "";
+    return '<svg xmlns="' + NS + '" viewBox="' + n18(vb.x) + " " + n18(vb.y) + " " + n18(vb.w) + " " + n18(vb.h) + '" preserveAspectRatio="xMidYMid meet"' + size + ' role="group" aria-label="Periodic table" font-family="' + esc9(SANS) + '" style="width:100%;height:100%;display:block;overflow:visible">' + h + "</svg>";
   }
   var live = [], escOn = false;
   function attach(root, el, opts) {
@@ -19123,11 +20797,11 @@ function harmonicsCore() {
     return C2;
   }
   function capCoefs(theta0, phi0, alpha2, L) {
-    var c = Math.cos(alpha2), P = [1, c];
-    for (var l = 1; l <= L; l++) P[l + 1] = ((2 * l + 1) * c * P[l] - l * P[l - 1]) / (l + 1);
+    var c = Math.cos(alpha2), P2 = [1, c];
+    for (var l = 1; l <= L; l++) P2[l + 1] = ((2 * l + 1) * c * P2[l] - l * P2[l - 1]) / (l + 1);
     var C2 = coefs(L), y = legendre(L, Math.cos(theta0), Math.sin(theta0));
     for (l = 0; l <= L; l++) {
-      var al = 2 * PI * Math.sqrt((2 * l + 1) / (4 * PI)) * (l === 0 ? 1 - c : (P[l - 1] - P[l + 1]) / (2 * l + 1));
+      var al = 2 * PI * Math.sqrt((2 * l + 1) / (4 * PI)) * (l === 0 ? 1 - c : (P2[l - 1] - P2[l + 1]) / (2 * l + 1));
       var w = al * Math.sqrt(4 * PI / (2 * l + 1));
       for (var m = 0; m <= l; m++) {
         var k = idx(l, m), yy = w * y[k] * (m ? 2 : 1);
@@ -19633,7 +21307,7 @@ function harmonicsCore() {
     xy.forEach(function(t) {
       t[0] /= g;
     });
-    var P = pref({ n: g < BigInt(0) ? -g : g, d: BigInt(1) }), s = sign * (g < BigInt(0) ? -1 : 1);
+    var P2 = pref({ n: g < BigInt(0) ? -g : g, d: BigInt(1) }), s = sign * (g < BigInt(0) ? -1 : 1);
     var zr = [];
     for (var j = poly.length - 1; j >= 0; j--) if (poly[j]) zr.push([poly[j], j, l - am - j]);
     var zmin = Math.min.apply(null, zr.map(function(t) {
@@ -19660,7 +21334,7 @@ function harmonicsCore() {
     var numer = common + xyRest + zRest;
     if (!common && !(xyRest && zRest) && /^\([^()]*\)$/.test(numer)) numer = numer.slice(1, -1);
     var frac = l === 0 ? "" : "\\frac{" + (numer || "1") + "}{" + pw("r", l) + "}";
-    return (s < 0 ? "-" : "") + P.tex + (frac ? "\\," + frac : "");
+    return (s < 0 ? "-" : "") + P2.tex + (frac ? "\\," + frac : "");
   }
   function binom(n, k) {
     var r = 1;
@@ -19945,16 +21619,16 @@ function harmonicsRuntime(SH2) {
       gl.enable(gl.DEPTH_TEST);
       gl.disable(gl.CULL_FACE);
       gl.useProgram(prog);
-      passes.forEach(function(P) {
-        var vx = Math.round(P.vp[0] * dpr), vw = Math.round(P.vp[2] * dpr), vh = Math.round(P.vp[3] * dpr);
-        var vy = H - Math.round(P.vp[1] * dpr) - vh;
+      passes.forEach(function(P2) {
+        var vx = Math.round(P2.vp[0] * dpr), vw = Math.round(P2.vp[2] * dpr), vh = Math.round(P2.vp[3] * dpr);
+        var vy = H - Math.round(P2.vp[1] * dpr) - vh;
         gl.enable(gl.SCISSOR_TEST);
         gl.scissor(vx, vy, vw, vh);
         gl.viewport(vx, vy, vw, vh);
         gl.clear(gl.DEPTH_BUFFER_BIT);
-        gl.uniformMatrix4fv(U2.uView, false, new Float32Array(P.cam.view));
-        gl.uniformMatrix4fv(U2.uProj, false, new Float32Array(P.cam.proj));
-        P.draws.forEach(function(d) {
+        gl.uniformMatrix4fv(U2.uView, false, new Float32Array(P2.cam.view));
+        gl.uniformMatrix4fv(U2.uProj, false, new Float32Array(P2.cam.proj));
+        P2.draws.forEach(function(d) {
           var s = d.style, c = s.colors;
           gl.uniform1i(U2.uMode, s.mode);
           gl.uniform1f(U2.uLit, s.lit);
@@ -20206,22 +21880,22 @@ function harmonicsRuntime(SH2) {
   function axesMesh(len4) {
     var key = len4.toFixed(2);
     if (GL.valid(axesMeshes[key])) return axesMeshes[key];
-    var P = [], N3 = [], I = [], seg = 14, rad = 75e-4 * len4, cone = 0.075 * len4, crad = 0.026 * len4;
+    var P2 = [], N3 = [], I = [], seg = 14, rad = 75e-4 * len4, cone = 0.075 * len4, crad = 0.026 * len4;
     function add4(d) {
       var u = Math.abs(d[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1];
       var v = [d[1] * u[2] - d[2] * u[1], d[2] * u[0] - d[0] * u[2], d[0] * u[1] - d[1] * u[0]];
       u = [v[1] * d[2] - v[2] * d[1], v[2] * d[0] - v[0] * d[2], v[0] * d[1] - v[1] * d[0]];
-      var base3 = P.length / 3;
+      var base3 = P2.length / 3;
       for (var i = 0; i <= seg; i++) {
         var a = 2 * PI * i / seg, ca = Math.cos(a), sa = Math.sin(a);
         var nx = u[0] * ca + v[0] * sa, ny = u[1] * ca + v[1] * sa, nz = u[2] * ca + v[2] * sa;
         [-len4, len4 - cone].forEach(function(t) {
-          P.push(d[0] * t + nx * rad, d[1] * t + ny * rad, d[2] * t + nz * rad);
+          P2.push(d[0] * t + nx * rad, d[1] * t + ny * rad, d[2] * t + nz * rad);
           N3.push(nx, ny, nz);
         });
-        P.push(d[0] * (len4 - cone) + nx * crad, d[1] * (len4 - cone) + ny * crad, d[2] * (len4 - cone) + nz * crad);
+        P2.push(d[0] * (len4 - cone) + nx * crad, d[1] * (len4 - cone) + ny * crad, d[2] * (len4 - cone) + nz * crad);
         N3.push(nx * 0.9 + d[0] * 0.4, ny * 0.9 + d[1] * 0.4, nz * 0.9 + d[2] * 0.4);
-        P.push(d[0] * len4, d[1] * len4, d[2] * len4);
+        P2.push(d[0] * len4, d[1] * len4, d[2] * len4);
         N3.push(nx * 0.9 + d[0] * 0.4, ny * 0.9 + d[1] * 0.4, nz * 0.9 + d[2] * 0.4);
       }
       for (i = 0; i < seg; i++) {
@@ -20232,7 +21906,7 @@ function harmonicsRuntime(SH2) {
     add4([1, 0, 0]);
     add4([0, 1, 0]);
     add4([0, 0, 1]);
-    return axesMeshes[key] = GL.mesh(new Float32Array(P), new Float32Array(N3), new Float32Array(P.length / 3 * 2), new Uint32Array(I));
+    return axesMeshes[key] = GL.mesh(new Float32Array(P2), new Float32Array(N3), new Float32Array(P2.length / 3 * 2), new Uint32Array(I));
   }
   var FOV = 24 * DEG;
   function camera(turn, tilt, R2, w, h) {
@@ -20376,14 +22050,14 @@ function harmonicsRuntime(SH2) {
       if (i >= 0) cellMeshes.splice(i, 1);
     });
   }
-  var SERIF = '"KaTeX_Main", "STIX Two Text", "Times New Roman", Times, serif';
+  var SERIF2 = '"KaTeX_Main", "STIX Two Text", "Times New Roman", Times, serif';
   function overlayAxes(ctx, cam, vp, len4, dpr, th, size) {
     ctx.save();
     ctx.scale(dpr, dpr);
     ctx.fillStyle = th.muted;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = "italic " + Math.max(10, Math.min(24, size * 0.045)).toFixed(1) + "px " + SERIF;
+    ctx.font = "italic " + Math.max(10, Math.min(24, size * 0.045)).toFixed(1) + "px " + SERIF2;
     [["x", [1, 0, 0]], ["y", [0, 1, 0]], ["z", [0, 0, 1]]].forEach(function(a) {
       var tip = toScreen(cam, [a[1][0] * len4, a[1][1] * len4, a[1][2] * len4], vp), o = toScreen(cam, [0, 0, 0], vp);
       var dx = tip[0] - o[0], dy = tip[1] - o[1], d = Math.hypot(dx, dy) || 1, off = Math.max(8, size * 0.03);
@@ -20438,7 +22112,7 @@ function harmonicsRuntime(SH2) {
     ctx.globalAlpha = 1;
     var fs = Math.max(9, Math.min(16, vp[3] * 0.04));
     ctx.fillStyle = th.muted;
-    ctx.font = "italic " + fs.toFixed(1) + "px " + SERIF;
+    ctx.font = "italic " + fs.toFixed(1) + "px " + SERIF2;
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
     var e = pt(0, 0);
@@ -20449,7 +22123,7 @@ function harmonicsRuntime(SH2) {
     ctx.save();
     ctx.scale(dpr, dpr);
     var k = Math.max(0.6, Math.min(1.8, Math.min(w, h) / 320)), x = w - 10 * k, y = top ? 34 * k : h - 12 * k, fs = 11 * k;
-    ctx.font = fs.toFixed(1) + "px " + SERIF;
+    ctx.font = fs.toFixed(1) + "px " + SERIF2;
     ctx.textBaseline = "middle";
     ctx.fillStyle = th.muted;
     if (mode === 0) {
@@ -20535,7 +22209,7 @@ function harmonicsRuntime(SH2) {
       sub4 = String(l);
       sup = String(m).replace("-", "−");
     }
-    var big = "italic " + size.toFixed(1) + "px " + SERIF, small = (orb ? "italic " : "") + (size * 0.68).toFixed(1) + "px " + SERIF;
+    var big = "italic " + size.toFixed(1) + "px " + SERIF2, small = (orb ? "italic " : "") + (size * 0.68).toFixed(1) + "px " + SERIF2;
     ctx.font = big;
     var bw = ctx.measureText(base3).width;
     ctx.font = small;
@@ -20776,14 +22450,14 @@ function harmonicsRuntime(SH2) {
     if (state.label !== "none" && state.source === "single" && state.view !== "table") {
       var name50 = state.part === "re" ? "Re " : state.part === "im" ? "Im " : "";
       ctx.fillStyle = th.fg;
-      ctx.font = fs + "px " + SERIF;
+      ctx.font = fs + "px " + SERIF2;
       ctx.textBaseline = "alphabetic";
       ctx.fillText(name50, w * 0.015, fs * 1.2);
       drawName(ctx, w * 0.015 + ctx.measureText(name50).width + fs * 0.45, fs * 0.95, state.form, state.l, state.m, fs, th.fg);
     }
     if (state.caption) {
       ctx.fillStyle = th.fg;
-      ctx.font = Math.max(10, h * 0.055) + "px " + SERIF;
+      ctx.font = Math.max(10, h * 0.055) + "px " + SERIF2;
       ctx.textAlign = "center";
       ctx.textBaseline = "bottom";
       ctx.fillText(state.caption, w / 2, h - 2);
@@ -20898,7 +22572,7 @@ var DEFAULT_SIZES = {
   h2Size: BODY_SIZE * HEADING_SCALE.h2,
   h3Size: BODY_SIZE * HEADING_SCALE.h3
 };
-var FONT = /^[\w\s,'"-]{1,200}$/;
+var FONT2 = /^[\w\s,'"-]{1,200}$/;
 function cleanTextStyles(styles) {
   if (!styles || typeof styles !== "object") return null;
   const out = {};
@@ -20907,7 +22581,7 @@ function cleanTextStyles(styles) {
     if (styles[key] != null && styles[key] !== "" && Number.isFinite(n) && n >= MIN_SIZE && n <= MAX_SIZE) out[key] = Math.round(n * 10) / 10;
   }
   const font = typeof styles.headingFont === "string" ? styles.headingFont.trim() : "";
-  if (font && FONT.test(font)) out.headingFont = font;
+  if (font && FONT2.test(font)) out.headingFont = font;
   const weight = Number(styles.headingWeight);
   if (HEADING_WEIGHTS.includes(weight)) out.headingWeight = weight;
   return Object.keys(out).length ? out : null;
@@ -26628,39 +28302,39 @@ function cleanThemeColors(colors) {
 // client/src/utils/customTheme.js
 var MAX_THEME_NAME = 80;
 var MAX_LIBRARY_THEMES = 100;
-var FONT2 = /^[\w\s,'"-]{1,200}$/;
+var FONT3 = /^[\w\s,'"-]{1,200}$/;
 var ThemeDocError = class extends Error {
 };
-var fail2 = (message) => {
+var fail3 = (message) => {
   throw new ThemeDocError(message);
 };
 function cleanThemeDoc(input) {
-  if (!input || typeof input !== "object" || Array.isArray(input)) fail2("A theme must be an object.");
+  if (!input || typeof input !== "object" || Array.isArray(input)) fail3("A theme must be an object.");
   const name50 = typeof input.name === "string" ? input.name.replace(/\s+/g, " ").trim() : "";
-  if (!name50) fail2("A theme needs a name.");
-  if (name50.length > MAX_THEME_NAME) fail2(`A theme's name can be up to ${MAX_THEME_NAME} characters.`);
+  if (!name50) fail3("A theme needs a name.");
+  if (name50.length > MAX_THEME_NAME) fail3(`A theme's name can be up to ${MAX_THEME_NAME} characters.`);
   const base3 = typeof input.base === "string" && Object.prototype.hasOwnProperty.call(THEMES, input.base) ? input.base : null;
-  if (!base3) fail2(`A theme's base must be one of: ${Object.keys(THEMES).join(", ")}.`);
+  if (!base3) fail3(`A theme's base must be one of: ${Object.keys(THEMES).join(", ")}.`);
   const doc = { name: name50, base: base3 };
   if (input.colors != null) {
     const colors = cleanThemeColors(input.colors);
     const given = typeof input.colors === "object" ? Object.keys(input.colors).filter((k) => input.colors[k] != null && input.colors[k] !== "") : [];
-    if (given.length && (!colors || Object.keys(colors).length !== given.length)) fail2("A theme's colors must be background, text, heading, link and accent, each a hex or rgb() color.");
+    if (given.length && (!colors || Object.keys(colors).length !== given.length)) fail3("A theme's colors must be background, text, heading, link and accent, each a hex or rgb() color.");
     if (colors) doc.colors = colors;
   }
   if (input.font != null && input.font !== "") {
-    if (typeof input.font !== "string" || !FONT2.test(input.font.trim())) fail2(`A theme's font must be a CSS font family list, such as "Georgia, serif".`);
+    if (typeof input.font !== "string" || !FONT3.test(input.font.trim())) fail3(`A theme's font must be a CSS font family list, such as "Georgia, serif".`);
     doc.font = input.font.trim();
   }
   if (input.textStyles != null) {
     const styles = cleanTextStyles(input.textStyles);
     const given = typeof input.textStyles === "object" ? Object.keys(input.textStyles).filter((k) => input.textStyles[k] != null && input.textStyles[k] !== "") : [];
-    if (given.length && (!styles || Object.keys(styles).length !== given.length)) fail2("A theme's text styles must be sizes from 8 to 300 px, a heading font and a weight from 400 to 900.");
+    if (given.length && (!styles || Object.keys(styles).length !== given.length)) fail3("A theme's text styles must be sizes from 8 to 300 px, a heading font and a weight from 400 to 900.");
     if (styles) doc.textStyles = styles;
   }
   if (input.css != null && input.css !== "") {
-    if (typeof input.css !== "string") fail2("A theme's css must be text.");
-    if (input.css.length > MAX_THEME_CSS) fail2(`A theme's stylesheet can be up to ${MAX_THEME_CSS} characters.`);
+    if (typeof input.css !== "string") fail3("A theme's css must be text.");
+    if (input.css.length > MAX_THEME_CSS) fail3(`A theme's stylesheet can be up to ${MAX_THEME_CSS} characters.`);
     if (input.css.trim()) doc.css = input.css;
   }
   return doc;
@@ -28394,6 +30068,8 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   MAX_TERMS,
   MAX_THEME_CSS,
   MIN_SIZE,
+  MUSIC_FIELDS,
+  MUSIC_TEMPLATES,
   OPTICS_FIELDS,
   OPTICS_TEMPLATES,
   PERIODIC_FIELDS,
@@ -28440,10 +30116,15 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   ganttStepCount,
   geometryFromTemplate,
   geometryModel,
+  layoutMusic,
   logicBox,
   logicModel,
   looseEnds,
   mergeBibliography,
+  musicBox,
+  musicModel,
+  musicProblem,
+  musicStepCount,
   opticsBox,
   opticsFromTemplate,
   opticsModel,

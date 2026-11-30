@@ -50,6 +50,7 @@
         { "text": "Venn diagrams", "link": "tutorials/venn-diagrams" },
         { "text": "Timing diagrams", "link": "tutorials/timing-diagrams" },
         { "text": "Gantt charts", "link": "tutorials/gantt-charts" },
+        { "text": "Music notation", "link": "tutorials/music-notation" },
         { "text": "Ray diagrams", "link": "tutorials/ray-diagrams" },
         { "text": "Geometry constructions", "link": "tutorials/geometry-constructions" },
         { "text": "Molecules", "link": "tutorials/molecules" },
