@@ -1596,6 +1596,8 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-footer { padding-block: 64px 48px; background: var(--lp-bg); color: var(--lp-faint); border-top: 1px solid var(--lp-line); font-size: 14px; }
 .lp-footer-cols { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 40px; }
 .lp-footer-cols > div:first-child p { margin-top: 14px; max-width: 36ch; line-height: 1.55; }
+.lp-footer-cols > div:first-child p.lp-tagline { margin-top: 10px; color: var(--lp-strong); font-weight: 600; }
+.lp-footer-cols > div:first-child p.lp-tagline + p { margin-top: 6px; }
 .lp-footer .px-wordmark { font-size: 24px; }
 .lp-footer h4 { margin-bottom: 12px; font: 600 12px var(--lp-sans); letter-spacing: 0.15em; text-transform: uppercase; color: var(--lp-strong); }
 .lp-footer ul { list-style: none; display: grid; gap: 4px; }

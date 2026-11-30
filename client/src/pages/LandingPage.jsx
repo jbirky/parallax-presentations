@@ -652,8 +652,8 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
             <div className="lp-wrap lp-cta-row">
               <div className="lp-cta-text">
                 <div className="lp-eyebrow">Try it</div>
-                <h2 id="lp-cta"><ParallaxWords>Make your next talk in Parallax</ParallaxWords></h2>
-                <p>Free to start, no card needed.</p>
+                <h2 id="lp-cta">Slides that change <ParallaxWords>your perspective</ParallaxWords></h2>
+                <p>Make your next talk in Parallax. Free to start, no card needed.</p>
                 <div className="lp-ctas">
                   {tryIt('cta')}
                   {guestEnabled && <button type="button" className="lp-btn ghost" onClick={() => { track('sign-in', { from: 'cta' }); onSignIn() }}>Sign in</button>}
@@ -668,6 +668,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
               <div className="lp-footer-cols">
                 <div>
                   <button type="button" className="lp-logo" aria-label="Parallax" onClick={() => goTo('top')}><Wordmark id="footer" wordClass="lp-word" /><BetaBadge /></button>
+                  <p className="lp-tagline">Slides that change your perspective.</p>
                   <p>Parallax is in beta, so features may change. Tell us what breaks and what you’d like next.</p>
                 </div>
                 {/* The nav's tabs, in its order (the home tab's sections are in its Sections menu) */}
