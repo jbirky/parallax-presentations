@@ -317,6 +317,8 @@ function FontFamilySelect({ value, onChange, globalFont }) {
         <option value="'Fraunces', Georgia, serif">Fraunces</option>
         <option value="'Newsreader', Georgia, serif">Newsreader</option>
         <option value="'Cinzel', Georgia, serif">Cinzel</option>
+        <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond</option>
+        <option value="'Alegreya Sans', sans-serif">Alegreya Sans</option>
         <option value="Codystar, sans-serif">Codystar</option>
         <option value="'National Park', sans-serif">National Park</option>
         <option value="'Futura PT', Futura, 'Century Gothic', sans-serif">Futura</option>

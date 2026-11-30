@@ -10,7 +10,7 @@
 // Zenith, Quincunx, Partition, Holdout, Separatrix, Runlevel, Fanout, Cell,
 // Graticule, Eigenstate, Mise, Valence, Quadrille, Inspiral, Parti, Downforce,
 // Parallax, Fabrica, Manifest, Regolith, Equilibrium, Overtone, Sheaf, Cycloid,
-// Blockfall), which
+// Blockfall, Veduta), which
 // name the reveal.js theme they're drawn on (`reveal`). A theme is its colors;
 // Parallax's own can also have a font (`font`), which a deck's text is set in
 // until Settings › Font picks one (deckTextFont), text styles (`textStyles`,
@@ -77,6 +77,7 @@ const THEME_LIST = [
   { id: 'sheaf', label: 'Sheaf', background: '#fbf8f2', text: '#3d3439', heading: '#2b2130', link: '#3f6a46', accent: '#b4462b', dark: false, reveal: 'white', font: "'Newsreader', Georgia, serif", textStyles: { bodySize: 28, h1Size: 66, h2Size: 46, h3Size: 30, headingFont: "'Fraunces', Georgia, serif", headingWeight: 600 }, note: 'Poetry and close reading, autumn and harvest: an evening over the stubble-plains in an arched window on the title slide and across section slides, its barred clouds drifting in when presented; a line-counting rule in the margin, a line scanned in iambs under titles, wheat-grain bullets, stanza numbers in roman, a gloss-card quote, a Big Number under a sheaf, the footer’s sections as stanzas' },
   { id: 'cycloid', label: 'Cycloid', background: '#f6f5ef', text: '#2b3241', heading: '#1f3d73', link: '#235f9e', accent: '#b68a2e', dark: false, reveal: 'white', font: "'STIX Two Text', Georgia, serif", textStyles: { bodySize: 26, h1Size: 60, h2Size: 38, h3Size: 28, headingFont: "'Cinzel', Georgia, serif", headingWeight: 600 }, note: 'Classical mechanics in engraved plates: the brachistochrone race on the title slide and a pendulum dying down on night section slides, both moving when presented; least action (the true path and two varied paths) under titles, bead bullets, Roman-numeral numbered lists, quotes as propositions, a Big Number under a pendulum, a bead on a wire per section in the footer' },
   { id: 'blockfall', label: 'Blockfall', background: '#0f1424', text: '#dfe4f2', heading: '#ffffff', link: '#5cc8ff', accent: '#ffb627', dark: true, reveal: 'black', font: "'Lexend', sans-serif", textStyles: { bodySize: 26, h1Size: 68, h2Size: 44, h3Size: 30, headingFont: "'Rubik', sans-serif", headingWeight: 800 }, note: 'A falling-block puzzle game: a well at night whose piece drops into place on the title slide, a skyline of settled pieces under section titles, a line of cells under titles, glossy cells for bullets, a score panel for the Big Number' },
+  { id: 'veduta', label: 'Veduta', background: '#f3ede1', text: '#3a322b', heading: '#231d19', link: '#2c5d7c', accent: '#b4432a', dark: false, reveal: 'white', font: "'Alegreya Sans', sans-serif", textStyles: { bodySize: 27, h1Size: 70, h2Size: 48, h3Size: 32, headingFont: "'Cormorant Garamond', Georgia, serif", headingWeight: 600 }, note: 'Drawing and linear perspective, as a draftsman’s plate: a tiled floor drawn out from the vanishing point, its rows measured by the diagonal, red chalk on laid paper' },
 ]
 
 const THEMES = Object.fromEntries(THEME_LIST.map(t => [t.id, t]))

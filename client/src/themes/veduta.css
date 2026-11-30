@@ -1,0 +1,577 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Copyright (c) 2026 Jessica Birky */
+
+/* The Veduta theme's stylesheet: drawing and linear perspective, as a
+   draftsman's perspective plate. Sepia ink (#2e2620, text #3a322b) on
+   laid paper (#f3ede1), red chalk (sanguine, #b4432a; #8f3420 for text)
+   for the horizon, the vanishing points and what's marked, links in an
+   indigo wash (#2c5d7c), ochre (#c9973f) in the floor's tiles. Section
+   slides are blue paper (#34414f) drawn in white chalk. Headings in
+   Cormorant Garamond, text in Alegreya Sans (utils/themes.js: the fonts
+   and the text sizes, which the Themes panel's Text tab can change).
+
+   It's scoped to .deck-theme-veduta, a class on the editor's canvas and
+   thumbnails, the presented deck's .reveal and the PDF's pages. In the
+   editor and the PDF the slide (.px-slide) carries the class too, so rules
+   about the slide itself name both. The editor loads it with the app
+   (main.jsx); presented decks and the PDF write it into their page
+   (utils/themeCss.js). Presented decks are drawn on reveal.js's white
+   theme.
+
+   The title slide is the costruzione legittima inside the picture plane's
+   frame: a floor of square tiles laid from the ground line to the
+   vanishing point V on the horizon, its rows measured by the diagonal to
+   the distance point D, with a block standing on it. Presented, the floor
+   is drawn out from V as the slide opens, once, in under a second. Section
+   slides are blue paper: the horizon across the slide in red chalk, V and
+   D on it, and a pavement in white chalk running out from V to the
+   slide's edges, its rows fading toward the horizon; presented, it too is
+   drawn out from V.
+
+   Under content titles is a fan of orthogonals meeting at V on the
+   horizon. Content slides sit inside a plate mark, ticked along the top
+   and left like the threads of a drawing frame. Bullets are floor tiles
+   in perspective, numbered lists italic numerals in red chalk. A Heading
+   4 is a kicker in small capitals after V; a Heading 6 a caption in
+   italics. A quote is a note under a horizon line, its first paragraph
+   the label when it has more than one. Tables are ruled in ink, the
+   header in small capitals. The Big Number stands under five equal posts
+   walking off to V, each as tall as 1/d makes it. The Comparison layout's
+   two sides take the indigo wash and red chalk. The footer puts the
+   plate number (tav.) at the left, clear of reveal's arrows, and with its
+   sections in sequence each is a tile: those passed in ink, the current
+   one in red chalk, those to come open. The pictures are SVG, written
+   into this file as data URIs (built by a script from the theme's
+   design), and stay off slides with a background of their own. */
+
+/* reveal.js: links in the indigo wash, the arrows and the progress bar too */
+.deck-theme-veduta {
+  --r-background-color: #f3ede1;
+  --r-main-color: #3a322b;
+  --r-heading-color: #231d19;
+  --r-link-color: #2c5d7c;
+  --r-link-color-dark: #214a63;
+  --r-link-color-hover: #8f3420;
+  --r-selection-background-color: #ecd3c4;
+  --r-selection-color: #2e2620;
+  --vd-plate: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 400' width='420' height='400'%3E%3Crect x='8.5' y='8.5' width='403' height='348' fill='none' stroke='%232e2620' stroke-opacity='0.7' stroke-width='1.1'/%3E%3Crect x='13.5' y='13.5' width='393' height='338' fill='none' stroke='%232e2620' stroke-opacity='0.3' stroke-width='0.7'/%3E%3Cpath d='M28 8.5v-5M52 8.5v-5M76 8.5v-5M100 8.5v-5M124 8.5v-5M148 8.5v-5M172 8.5v-5M196 8.5v-5M220 8.5v-5M244 8.5v-5M268 8.5v-5M292 8.5v-5M316 8.5v-5M340 8.5v-5M364 8.5v-5M388 8.5v-5M8.5 28h-5M8.5 52h-5M8.5 76h-5M8.5 100h-5M8.5 124h-5M8.5 148h-5M8.5 172h-5M8.5 196h-5M8.5 220h-5M8.5 244h-5M8.5 268h-5M8.5 292h-5M8.5 316h-5M8.5 340h-5' stroke='%232e2620' stroke-opacity='0.35' stroke-width='0.7'/%3E%3Cpath d='M14 104H406' stroke='%23b4432a' stroke-width='1.3'/%3E%3Ccircle cx='212' cy='104' r='4.2' fill='%23f3ede1' stroke='%23b4432a' stroke-width='1.3'/%3E%3Cpath d='M205 104h14M212 97v14' stroke='%23b4432a' stroke-width='0.9'/%3E%3Ctext x='222' y='94' font-family=%22'Cormorant Garamond', Georgia, 'Times New Roman', serif%22 font-style='italic' font-size='19' fill='%238f3420'%3EV%3C/text%3E%3Ccircle cx='402' cy='104' r='4.2' fill='%23f3ede1' stroke='%23b4432a' stroke-width='1.3'/%3E%3Cpath d='M395 104h14M402 97v14' stroke='%23b4432a' stroke-width='0.9'/%3E%3Ctext x='386' y='94' font-family=%22'Cormorant Garamond', Georgia, 'Times New Roman', serif%22 font-style='italic' font-size='19' fill='%238f3420'%3ED%3C/text%3E%3Ctext x='22' y='96' font-family=%22'Cormorant Garamond', Georgia, 'Times New Roman', serif%22 font-style='italic' font-size='14' fill='%232e2620' fill-opacity='0.75'%3Ehorizon%3C/text%3E%3Cpath d='M20 330H400' stroke='%232e2620' stroke-width='1.3'/%3E%3Ctext x='398' y='346' text-anchor='end' font-family=%22'Cormorant Garamond', Georgia, 'Times New Roman', serif%22 font-style='italic' font-size='13' fill='%232e2620' fill-opacity='0.75'%3Eground line%3C/text%3E%3Ctext x='210.0' y='382' text-anchor='middle' font-family=%22'Cormorant Garamond', Georgia, 'Times New Roman', serif%22 font-size='12.5' letter-spacing='3' fill='%238f3420'%3ECOSTRUZIONE LEGITTIMA%3C/text%3E%3C/svg%3E");
+  --vd-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 100 420 236' width='420' height='236'%3E%3Cpath d='M52 330L92 330L112.9 290.7L79.8 290.7Z' fill='%23c9973f' fill-opacity='0.3'/%3E%3Cpath d='M132 330L172 330L179 290.7L145.9 290.7Z' fill='%23c9973f' fill-opacity='0.3'/%3E%3Cpath d='M212 330L252 330L245 290.7L212 290.7Z' fill='%23c9973f' fill-opacity='0.3'/%3E%3Cpath d='M292 330L332 330L311.1 290.7L278.1 290.7Z' fill='%23c9973f' fill-opacity='0.3'/%3E%3Cpath d='M112.9 290.7L145.9 290.7L155.7 263L127.6 263Z' fill='%23c9973f' fill-opacity='0.3'/%3E%3Cpath d='M179 290.7L212 290.7L212 263L183.9 263Z' fill='%23c9973f' fill-opacity='0.3'/%3E%3Cpath d='M245 290.7L278.1 290.7L268.3 263L240.1 263Z' fill='%23c9973f' fill-opacity='0.3'/%3E%3Cpath d='M311.1 290.7L344.2 290.7L324.6 263L296.4 263Z' fill='%23c9973f' fill-opacity='0.3'/%3E%3Cpath d='M99.4 263L127.6 263L138.5 242.5L113.9 242.5Z' fill='%23c9973f' fill-opacity='0.3'/%3E%3Cpath d='M155.7 263L183.9 263L187.5 242.5L163 242.5Z' fill='%23c9973f' fill-opacity='0.3'/%3E%3Cpath d='M212 263L240.1 263L236.5 242.5L212 242.5Z' fill='%23c9973f' fill-opacity='0.3'/%3E%3Cpath d='M268.3 263L296.4 263L285.5 242.5L261 242.5Z' fill='%23c9973f' fill-opacity='0.3'/%3E%3Cpath d='M138.5 242.5L163 242.5L168.6 226.7L146.9 226.7Z' fill='%23c9973f' fill-opacity='0.3'/%3E%3Cpath d='M187.5 242.5L212 242.5L212 226.7L190.3 226.7Z' fill='%23c9973f' fill-opacity='0.3'/%3E%3Cpath d='M236.5 242.5L261 242.5L255.4 226.7L233.7 226.7Z' fill='%23c9973f' fill-opacity='0.3'/%3E%3Cpath d='M285.5 242.5L310.1 242.5L298.9 226.7L277.1 226.7Z' fill='%23c9973f' fill-opacity='0.3'/%3E%3Cpath d='M125.1 226.7L146.9 226.7L153.5 214.1L134.1 214.1Z' fill='%23c9973f' fill-opacity='0.2'/%3E%3Cpath d='M168.6 226.7L190.3 226.7L192.5 214.1L173 214.1Z' fill='%23c9973f' fill-opacity='0.2'/%3E%3Cpath d='M212 226.7L233.7 226.7L231.5 214.1L212 214.1Z' fill='%23c9973f' fill-opacity='0.2'/%3E%3Cpath d='M255.4 226.7L277.1 226.7L270.5 214.1L251 214.1Z' fill='%23c9973f' fill-opacity='0.2'/%3E%3Cpath d='M153.5 214.1L173 214.1L176.7 203.9L159 203.9Z' fill='%23c9973f' fill-opacity='0.2'/%3E%3Cpath d='M192.5 214.1L212 214.1L212 203.9L194.3 203.9Z' fill='%23c9973f' fill-opacity='0.2'/%3E%3Cpath d='M231.5 214.1L251 214.1L247.3 203.9L229.7 203.9Z' fill='%23c9973f' fill-opacity='0.2'/%3E%3Cpath d='M270.5 214.1L289.9 214.1L282.7 203.9L265 203.9Z' fill='%23c9973f' fill-opacity='0.2'/%3E%3Cpath d='M141.3 203.9L159 203.9L163.5 195.4L147.3 195.4Z' fill='%23c9973f' fill-opacity='0.2'/%3E%3Cpath d='M176.7 203.9L194.3 203.9L195.8 195.4L179.7 195.4Z' fill='%23c9973f' fill-opacity='0.2'/%3E%3Cpath d='M212 203.9L229.7 203.9L228.2 195.4L212 195.4Z' fill='%23c9973f' fill-opacity='0.2'/%3E%3Cpath d='M247.3 203.9L265 203.9L260.5 195.4L244.3 195.4Z' fill='%23c9973f' fill-opacity='0.2'/%3E%3Cpath d='M163.5 195.4L179.7 195.4L182.2 188.2L167.3 188.2Z' fill='%23c9973f' fill-opacity='0.2'/%3E%3Cpath d='M195.8 195.4L212 195.4L212 188.2L197.1 188.2Z' fill='%23c9973f' fill-opacity='0.2'/%3E%3Cpath d='M228.2 195.4L244.3 195.4L241.8 188.2L226.9 188.2Z' fill='%23c9973f' fill-opacity='0.2'/%3E%3Cpath d='M260.5 195.4L276.7 195.4L271.6 188.2L256.7 188.2Z' fill='%23c9973f' fill-opacity='0.2'/%3E%3Cpath d='M152.4 188.2L212 104M167.3 188.2L212 104M182.2 188.2L212 104M197.1 188.2L212 104M212 188.2L212 104M226.9 188.2L212 104M241.8 188.2L212 104M256.7 188.2L212 104M271.6 188.2L212 104' stroke='%238a8174' stroke-opacity='0.75' stroke-width='0.7' stroke-dasharray='2 2.5'/%3E%3Cpath d='M52 330L152.4 188.2M92 330L167.3 188.2M132 330L182.2 188.2M172 330L197.1 188.2M212 330L212 188.2M252 330L226.9 188.2M292 330L241.8 188.2M332 330L256.7 188.2M372 330L271.6 188.2' stroke='%232e2620' stroke-opacity='0.8' stroke-width='0.9'/%3E%3Cpath d='M52 330L372 330M79.8 290.7L344.2 290.7M99.4 263L324.6 263M113.9 242.5L310.1 242.5M125.1 226.7L298.9 226.7M134.1 214.1L289.9 214.1M141.3 203.9L282.7 203.9M147.3 195.4L276.7 195.4M152.4 188.2L271.6 188.2' stroke='%232e2620' stroke-opacity='0.7' stroke-width='0.8'/%3E%3Cpath d='M52 330L402 104' stroke='%23b4432a' stroke-width='1.1' stroke-dasharray='5 3'/%3E%3Cpath d='M163 242.5L173 214.1L173 173.2L163 191Z' fill='%23d9c9aa' stroke='%232e2620' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M163 236.8L173 209.6M163 231.1L173 205M163 225.4L173 200.5M163 219.6L173 195.9M163 213.9L173 191.4M163 208.2L173 186.8M163 202.5L173 182.3M163 196.8L173 177.7' stroke='%232e2620' stroke-opacity='0.35' stroke-width='0.6'/%3E%3Cpath d='M113.9 191L163 191L173 173.2L134.1 173.2Z' fill='%23f8f3e8' stroke='%232e2620' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M113.9 242.5L163 242.5L163 191L113.9 191Z' fill='%23efe5d1' stroke='%232e2620' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M173 173.2L212 104M134.1 173.2L212 104' stroke='%23b4432a' stroke-opacity='0.7' stroke-width='0.7' stroke-dasharray='2 2.5'/%3E%3C/svg%3E");
+  --vd-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 26' width='200' height='26'%3E%3Cpath d='M0 9H200' stroke='%23b4432a' stroke-width='1.2'/%3E%3Cpath d='M2 24L186 9M2 17.5L186 9M2 12.5L186 9' stroke='%232e2620' stroke-opacity='0.7' stroke-width='1'/%3E%3Cpath d='M2 25H70' stroke='%232e2620' stroke-width='1.4'/%3E%3Ccircle cx='186' cy='9' r='3.6' fill='%23f3ede1' stroke='%23b4432a' stroke-width='1.3'/%3E%3C/svg%3E");
+  --vd-rule-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 26' width='200' height='26'%3E%3Cpath d='M0 9H200' stroke='%23000' stroke-width='1.2'/%3E%3Cpath d='M2 24L186 9M2 17.5L186 9M2 12.5L186 9' stroke='%23000' stroke-opacity='1' stroke-width='1'/%3E%3Cpath d='M2 25H70' stroke='%23000' stroke-width='1.4'/%3E%3Ccircle cx='186' cy='9' r='3.6' fill='%23000' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E");
+  --vd-sec-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 244' width='960' height='244'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='8' x2='0' y2='244'%3E%3Cstop offset='0' stop-color='%23f1ece0' stop-opacity='0'/%3E%3Cstop offset='0.5' stop-color='%23f1ece0' stop-opacity='0.2'/%3E%3Cstop offset='1' stop-color='%23f1ece0' stop-opacity='0.5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-192 244L-80 244L72.2 179.8L-9.3 179.8Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M32 244L144 244L235.3 179.8L153.8 179.8Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M256 244L368 244L398.4 179.8L316.9 179.8Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M480 244L592 244L561.6 179.8L480 179.8Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M704 244L816 244L724.7 179.8L643.1 179.8Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M928 244L1040 244L887.8 179.8L806.2 179.8Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M-90.9 179.8L-9.3 179.8L95.3 143.1L31.1 143.1Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M72.2 179.8L153.8 179.8L223.5 143.1L159.4 143.1Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M235.3 179.8L316.9 179.8L351.8 143.1L287.6 143.1Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M398.4 179.8L480 179.8L480 143.1L415.9 143.1Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M561.6 179.8L643.1 179.8L608.2 143.1L544.1 143.1Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M724.7 179.8L806.2 179.8L736.5 143.1L672.4 143.1Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M887.8 179.8L969.3 179.8L864.7 143.1L800.6 143.1Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M1050.9 179.8L1132.4 179.8L993 143.1L928.9 143.1Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M-161.2 143.1L-97.1 143.1L4.5 119.3L-48.3 119.3Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M-33 143.1L31.1 143.1L110.2 119.3L57.4 119.3Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M95.3 143.1L159.4 143.1L215.8 119.3L163 119.3Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M223.5 143.1L287.6 143.1L321.5 119.3L268.7 119.3Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M351.8 143.1L415.9 143.1L427.2 119.3L374.3 119.3Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M480 143.1L544.1 143.1L532.8 119.3L480 119.3Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M608.2 143.1L672.4 143.1L638.5 119.3L585.7 119.3Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M736.5 143.1L800.6 143.1L744.2 119.3L691.3 119.3Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M864.7 143.1L928.9 143.1L849.8 119.3L797 119.3Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M993 143.1L1057.1 143.1L955.5 119.3L902.6 119.3Z' fill='%23f1ece0' fill-opacity='0.1'/%3E%3Cpath d='M-101.1 119.3L-48.3 119.3L30.8 102.7L-14.1 102.7Z' fill='%23f1ece0' fill-opacity='0'/%3E%3Cpath d='M4.5 119.3L57.4 119.3L120.6 102.7L75.7 102.7Z' fill='%23f1ece0' fill-opacity='0'/%3E%3Cpath d='M110.2 119.3L163 119.3L210.5 102.7L165.6 102.7Z' fill='%23f1ece0' fill-opacity='0'/%3E%3Cpath d='M215.8 119.3L268.7 119.3L300.3 102.7L255.4 102.7Z' fill='%23f1ece0' fill-opacity='0'/%3E%3Cpath d='M321.5 119.3L374.3 119.3L390.2 102.7L345.2 102.7Z' fill='%23f1ece0' fill-opacity='0'/%3E%3Cpath d='M427.2 119.3L480 119.3L480 102.7L435.1 102.7Z' fill='%23f1ece0' fill-opacity='0'/%3E%3Cpath d='M532.8 119.3L585.7 119.3L569.8 102.7L524.9 102.7Z' fill='%23f1ece0' fill-opacity='0'/%3E%3Cpath d='M638.5 119.3L691.3 119.3L659.7 102.7L614.8 102.7Z' fill='%23f1ece0' fill-opacity='0'/%3E%3Cpath d='M744.2 119.3L797 119.3L749.5 102.7L704.6 102.7Z' fill='%23f1ece0' fill-opacity='0'/%3E%3Cpath d='M849.8 119.3L902.6 119.3L839.4 102.7L794.4 102.7Z' fill='%23f1ece0' fill-opacity='0'/%3E%3Cpath d='M955.5 119.3L1008.3 119.3L929.2 102.7L884.3 102.7Z' fill='%23f1ece0' fill-opacity='0'/%3E%3Cpath d='M0 71.2L480 8M0 75.4L480 8M0 80.2L480 8M0 85.8L480 8M0 92.3L480 8M0 99.9L480 8M0 109.1L480 8M0 120.4L480 8M0 134.4L480 8M0 152.5L480 8M0 176.6L480 8M0 210.3L480 8M32 244L480 8M144 244L480 8M256 244L480 8M368 244L480 8M480 244L480 8M592 244L480 8M704 244L480 8M816 244L480 8M928 244L480 8M960 210.3L480 8M960 176.6L480 8M960 152.5L480 8M960 134.4L480 8M960 120.4L480 8M960 109.1L480 8M960 99.9L480 8M960 92.3L480 8M960 85.8L480 8M960 80.2L480 8M960 75.4L480 8M960 71.2L480 8M0 244H960M0 179.8H960M0 143.1H960M0 119.3H960M0 102.7H960M0 90.3H960M0 80.8H960M0 73.3H960M0 67.2H960M0 62.1H960M0 57.9H960M0 54.2H960' stroke='url(%23g)' stroke-width='1' fill='none'/%3E%3Cpath d='M32 244L780 8' stroke='%23ec8f6c' stroke-opacity='0.75' stroke-width='1.2' stroke-dasharray='6 4'/%3E%3C/svg%3E");
+  --vd-sec-horizon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 20' width='960' height='20'%3E%3Cpath d='M0 8H960' stroke='%23ec8f6c' stroke-width='1.4'/%3E%3Ccircle cx='480' cy='8' r='4.5' fill='%2334414f' stroke='%23ec8f6c' stroke-width='1.4'/%3E%3Ccircle cx='780' cy='8' r='4.5' fill='%2334414f' stroke='%23ec8f6c' stroke-width='1.4'/%3E%3C/svg%3E");
+  --vd-posts: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 66' width='520' height='66'%3E%3Cpath d='M0 10H520' stroke='%23b4432a' stroke-width='1.2'/%3E%3Cpath d='M14 60L504 10' stroke='%232e2620' stroke-opacity='0.5' stroke-width='0.9'/%3E%3Cpath d='M14 60V18' stroke='%232e2620' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M197.8 41.2V15' stroke='%232e2620' stroke-width='2.1' stroke-linecap='round'/%3E%3Cpath d='M315.5 29.2V13.1' stroke='%232e2620' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M387.3 21.9V11.9' stroke='%232e2620' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M431.9 17.4V11.2' stroke='%232e2620' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M14 18L504 10' stroke='%23b4432a' stroke-opacity='0.8' stroke-width='0.9' stroke-dasharray='3 3'/%3E%3Ccircle cx='14' cy='18' r='2.2' fill='%23b4432a'/%3E%3Ccircle cx='197.8' cy='15' r='2.2' fill='%23b4432a'/%3E%3Ccircle cx='315.5' cy='13.1' r='2.2' fill='%23b4432a'/%3E%3Ccircle cx='387.3' cy='11.9' r='2.2' fill='%23b4432a'/%3E%3Ccircle cx='431.9' cy='11.2' r='2.2' fill='%23b4432a'/%3E%3Ccircle cx='504' cy='10' r='3.6' fill='%23f3ede1' stroke='%23b4432a' stroke-width='1.3'/%3E%3C/svg%3E");
+  --vd-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12'%3E%3Cpath d='M1 11L11 11L8.6 3L3.4 3Z' fill='%23b4432a'/%3E%3C/svg%3E");
+  --vd-tile-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12'%3E%3Cpath d='M1 11L11 11L8.6 3L3.4 3Z' fill='none' stroke='%23b4432a' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --vd-tile-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12'%3E%3Cpath d='M1 11L11 11L8.6 3L3.4 3Z' fill='%23000'/%3E%3C/svg%3E");
+  --vd-vmark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' width='14' height='14'%3E%3Ccircle cx='7' cy='7' r='3.6' fill='none' stroke='%23b4432a' stroke-width='1.3'/%3E%3Cpath d='M0 7h14M7 0v14' stroke='%23b4432a' stroke-width='1'/%3E%3C/svg%3E");
+  --vd-paper-bg: radial-gradient(80% 90% at 70% 40%, #f7f2e8, #f3ede1 55%, #ebe3d3);
+  --vd-blue-bg: radial-gradient(80% 70% at 50% 30%, #3d4b5a, #34414f 60%, #2b3642);
+}
+
+/* The inks; on a slide with a background of its own, its text color */
+.deck-theme-veduta.px-slide,
+.deck-theme-veduta .px-slide { --vd-ink: #2e2620; --vd-bg: #f3ede1; --vd-text: #3a322b; --vd-muted: #776d61; --vd-rule-color: #d9cfbd; --vd-card: #faf6ec; --vd-wash: #e9e0cf; --vd-indigo: #2c5d7c; --vd-link: #2c5d7c; --vd-sang: #b4432a; --vd-sang-text: #8f3420; }
+.deck-theme-veduta.px-slide[data-own-background],
+.deck-theme-veduta .px-slide[data-own-background] { --vd-ink: var(--px-text); --vd-bg: var(--px-bg, #ffffff); --vd-text: var(--px-text); --vd-muted: var(--px-text); --vd-rule-color: var(--px-text); --vd-card: transparent; --vd-wash: transparent; --vd-indigo: var(--px-text); --vd-link: var(--px-link); --vd-sang: var(--px-text); --vd-sang-text: var(--px-text); }
+/* Section slides are blue paper */
+.deck-theme-veduta.px-slide[data-layout=section-header]:not([data-own-background]),
+.deck-theme-veduta .px-slide[data-layout=section-header]:not([data-own-background]) { --vd-ink: #f6f1e6; --vd-bg: #34414f; --vd-text: #e6e1d6; --vd-muted: #b9c0c8; --vd-rule-color: #4f5d6c; --vd-card: #3b4958; --vd-wash: #3b4958; --vd-indigo: #b9d2e4; --vd-link: #a9cbe3; --vd-sang: #ec8f6c; --vd-sang-text: #f2a587; }
+
+/* Content slides: a plate mark, ticked along the top and the left like a
+   drawing frame's threads */
+.deck-theme-veduta.px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background])::before,
+.deck-theme-veduta .px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background])::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  border: 1px solid rgba(46, 38, 32, 0.2);
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(46, 38, 32, 0.32) 0 1px, transparent 1px 48px) 47px 0 / calc(100% - 94px) 5px no-repeat, repeating-linear-gradient(rgba(46, 38, 32, 0.32) 0 1px, transparent 1px 48px) 0 47px / 5px calc(100% - 94px) no-repeat;
+}
+.deck-theme-veduta.px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background]):has(.px-footer)::before,
+.deck-theme-veduta .px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background]):has(.px-footer)::before { bottom: 32px; }
+
+/* Headings: Cormorant Garamond; italic words in red chalk */
+.deck-theme-veduta .px-text :is(h1, h2, h3) { letter-spacing: 0.005em !important; line-height: 1.08; }
+.deck-theme-veduta .px-text :is(h1, h2, h3) em { color: var(--vd-sang-text); }
+
+/* Under content titles: orthogonals meeting at V on the horizon */
+.deck-theme-veduta.px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after,
+.deck-theme-veduta .px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  content: "";
+  display: block;
+  width: 200px;
+  height: 26px;
+  margin-top: 0.12em;
+  background: var(--vd-rule) 0 0 / 200px 26px no-repeat;
+}
+.deck-theme-veduta .px-text :is(h1, h2)[style*=center]:last-child::after { margin-inline: auto; }
+.deck-theme-veduta .px-text :is(h1, h2)[style*=right]:last-child::after { margin-left: auto; }
+.deck-theme-veduta.px-slide[data-own-background]:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after,
+.deck-theme-veduta .px-slide[data-own-background]:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  background: currentColor;
+  -webkit-mask: var(--vd-rule-mask) 0 0 / 200px 26px no-repeat;
+  mask: var(--vd-rule-mask) 0 0 / 200px 26px no-repeat;
+}
+/* Presented, the fan is drawn back from V */
+.deck-theme-veduta.reveal:not(.overview) .slides section.px-slide.present:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  animation: veduta-draw 0.7s cubic-bezier(0.3, 0.6, 0.3, 1) 0.1s both;
+}
+@keyframes veduta-draw {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* The title slide: the plate at the right, the words at the left, sized
+   to fit their boxes unshrunk (shrinking would move them off their line) */
+.deck-theme-veduta.px-slide[data-layout=title]:not([data-own-background])::before,
+.deck-theme-veduta .px-slide[data-layout=title]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--vd-floor) 528px calc(64px + 100px) / 420px auto no-repeat, var(--vd-plate) 528px 64px / 420px 400px no-repeat, var(--vd-paper-bg);
+}
+/* Presented, the plate is the ::before and the floor the ::after, drawn
+   out from V as the slide opens, once */
+.deck-theme-veduta.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--vd-plate) 528px 64px / 420px 400px no-repeat, var(--vd-paper-bg); }
+.deck-theme-veduta.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 528px;
+  top: calc(64px + 100px);
+  width: 420px;
+  height: 236px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--vd-floor) 0 0 / 420px 236px no-repeat;
+}
+.deck-theme-veduta.reveal:not(.overview) .slides section.px-slide.present[data-layout=title]:not([data-own-background])::after { animation: veduta-rake 0.85s cubic-bezier(0.4, 0.1, 0.4, 1) 0.1s both; }
+@keyframes veduta-rake {
+  from { clip-path: circle(0 at 212px 4px); }
+  to { clip-path: circle(470px at 212px 4px); }
+}
+.deck-theme-veduta.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2),
+.deck-theme-veduta .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2) {
+  box-sizing: border-box;
+  max-width: 500px;
+  margin: 0 !important;
+  padding-left: 20px;
+  text-align: left !important;
+  font-size: 50px !important;
+  line-height: 1.04;
+}
+.deck-theme-veduta.px-slide[data-layout=title] [data-placeholder=title] :is(h1, h2)::after,
+.deck-theme-veduta .px-slide[data-layout=title] [data-placeholder=title] :is(h1, h2)::after {
+  content: "";
+  display: block;
+  width: 200px;
+  height: 26px;
+  margin: 0.3em 0 0;
+  background: var(--vd-rule) 0 0 / 200px 26px no-repeat;
+}
+.deck-theme-veduta.px-slide[data-layout=title][data-own-background] [data-placeholder=title] :is(h1, h2)::after,
+.deck-theme-veduta .px-slide[data-layout=title][data-own-background] [data-placeholder=title] :is(h1, h2)::after {
+  background: currentColor;
+  -webkit-mask: var(--vd-rule-mask) 0 0 / 200px 26px no-repeat;
+  mask: var(--vd-rule-mask) 0 0 / 200px 26px no-repeat;
+}
+.deck-theme-veduta.px-slide[data-layout=title][data-own-background] [data-placeholder=title] :is(h1, h2)[style*=center]::after,
+.deck-theme-veduta .px-slide[data-layout=title][data-own-background] [data-placeholder=title] :is(h1, h2)[style*=center]::after { margin-inline: auto; }
+/* The subtitle, level with it: the layout's subtitle box starts 60px in
+   from the title's */
+.deck-theme-veduta.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle],
+.deck-theme-veduta .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] { margin-left: -40px; }
+.deck-theme-veduta.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li, h1, h2, h3, h4, h5, h6),
+.deck-theme-veduta .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li, h1, h2, h3, h4, h5, h6) { max-width: 450px; margin-block: 0 !important; text-align: left !important; }
+.deck-theme-veduta.px-slide[data-layout=title] [data-placeholder=subtitle] p:first-child,
+.deck-theme-veduta .px-slide[data-layout=title] [data-placeholder=subtitle] p:first-child { font-style: italic; line-height: 1.3; }
+/* The lines after the subtitle's first: who and when, in small capitals */
+.deck-theme-veduta.px-slide[data-layout=title] [data-placeholder=subtitle] p + p,
+.deck-theme-veduta .px-slide[data-layout=title] [data-placeholder=subtitle] p + p {
+  margin-top: 0.5em !important;
+  color: var(--vd-sang-text) !important;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.66em;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Section slides: blue paper, the horizon in red chalk across it, and a
+   pavement in white chalk running out from V */
+.deck-theme-veduta.px-slide[data-layout=section-header]:not([data-own-background])::before,
+.deck-theme-veduta .px-slide[data-layout=section-header]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--vd-sec-horizon) 0 296px / 960px 20px no-repeat, var(--vd-sec-floor) 0 296px / 960px 244px no-repeat, var(--vd-blue-bg);
+}
+/* Presented, the pavement is the ::after, drawn out from V */
+.deck-theme-veduta.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--vd-sec-horizon) 0 296px / 960px 20px no-repeat, var(--vd-blue-bg); }
+.deck-theme-veduta.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 296px;
+  width: 960px;
+  height: 244px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--vd-sec-floor) 0 0 / 960px 244px no-repeat;
+}
+.deck-theme-veduta.reveal:not(.overview) .slides section.px-slide.present[data-layout=section-header]:not([data-own-background])::after { animation: veduta-pave 0.9s cubic-bezier(0.4, 0.1, 0.4, 1) 0.05s both; }
+@keyframes veduta-pave {
+  from { clip-path: circle(0 at 480px 8px); }
+  to { clip-path: circle(560px at 480px 8px); }
+}
+/* The layout's rule gives way to the horizon */
+.deck-theme-veduta.px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"],
+.deck-theme-veduta .px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"] { fill: transparent; }
+
+/* Still for those who'd rather, on paper, and in reveal's overview: the
+   finished drawing, in the ::before */
+.deck-theme-veduta.reveal.overview .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--vd-floor) 528px calc(64px + 100px) / 420px auto no-repeat, var(--vd-plate) 528px 64px / 420px 400px no-repeat, var(--vd-paper-bg); }
+.deck-theme-veduta.reveal.overview .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--vd-sec-horizon) 0 296px / 960px 20px no-repeat, var(--vd-sec-floor) 0 296px / 960px 244px no-repeat, var(--vd-blue-bg); }
+.deck-theme-veduta.reveal.overview .slides section.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background])::after { content: none; }
+/* (reveal.js hides slides' ::before in its overview, with !important) */
+.deck-theme-veduta.reveal.overview .slides section.px-slide:not([data-own-background])::before { display: block !important; }
+@media print, (prefers-reduced-motion: reduce) {
+  .deck-theme-veduta.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--vd-floor) 528px calc(64px + 100px) / 420px auto no-repeat, var(--vd-plate) 528px 64px / 420px 400px no-repeat, var(--vd-paper-bg); }
+  .deck-theme-veduta.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--vd-sec-horizon) 0 296px / 960px 20px no-repeat, var(--vd-sec-floor) 0 296px / 960px 244px no-repeat, var(--vd-blue-bg); }
+  .deck-theme-veduta.reveal .slides section.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background])::after { content: none; }
+  .deck-theme-veduta.reveal .slides section.px-slide [data-placeholder=title] :is(h1, h2)::after { animation: none !important; }
+}
+
+/* Text on blue paper (the editor's text boxes set their own color, so
+   the rule reaches their divs too) */
+.deck-theme-veduta.px-slide[data-layout=section-header]:not([data-own-background]) .px-text,
+.deck-theme-veduta .px-slide[data-layout=section-header]:not([data-own-background]) .px-text,
+.deck-theme-veduta.px-slide[data-layout=section-header]:not([data-own-background]) .px-text :is(div, p, li, h1, h2, h3, h5),
+.deck-theme-veduta .px-slide[data-layout=section-header]:not([data-own-background]) .px-text :is(div, p, li, h1, h2, h3, h5) { color: #e6e1d6 !important; }
+.deck-theme-veduta.px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2),
+.deck-theme-veduta .px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2) { color: #f6f1e6 !important; text-shadow: 0 0 0.4em #34414f, 0 0 0.15em #34414f; }
+.deck-theme-veduta.px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2) em,
+.deck-theme-veduta .px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2) em { color: #f2a587 !important; }
+.deck-theme-veduta.px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li),
+.deck-theme-veduta .px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li) { color: #d5d9dd !important; font-style: italic; text-shadow: 0 0 0.3em #34414f, 0 0 0.6em #34414f, 0 0 0.1em #34414f; }
+.deck-theme-veduta.px-slide[data-layout=section-header]:not([data-own-background]) .px-text a,
+.deck-theme-veduta .px-slide[data-layout=section-header]:not([data-own-background]) .px-text a { color: #a9cbe3 !important; }
+
+/* Subtitles: muted */
+.deck-theme-veduta [data-placeholder=subtitle] :is(p, li) { color: var(--vd-muted) !important; }
+
+/* Body text: room between lines, bold words in ink */
+.deck-theme-veduta .px-text :is(p, li) { line-height: 1.36; }
+.deck-theme-veduta .px-text strong { color: var(--vd-ink); font-weight: 700; }
+
+/* A Heading 4: a kicker in small capitals after V */
+.deck-theme-veduta .px-text h4 {
+  margin: 0 0 0.45em !important;
+  color: var(--vd-sang-text) !important;
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 0.66em;
+  font-weight: 700 !important;
+  letter-spacing: 0.16em !important;
+  line-height: 1.4;
+  text-transform: uppercase !important;
+}
+.deck-theme-veduta .px-text h4::before {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.55em;
+  vertical-align: -0.1em;
+  background: var(--vd-vmark) 50% 50% / contain no-repeat;
+}
+.deck-theme-veduta.px-slide[data-own-background] .px-text h4::before,
+.deck-theme-veduta .px-slide[data-own-background] .px-text h4::before { background: none; border: 0.1em solid currentColor; border-radius: 50%; width: 0.5em; height: 0.5em; }
+
+/* A Heading 6: a figure's caption, in italics */
+.deck-theme-veduta .px-text h6 {
+  margin: 0.1em 0 0.4em !important;
+  color: var(--vd-muted) !important;
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 0.8em;
+  font-style: italic;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.3;
+  text-transform: none !important;
+}
+
+/* Bullets: floor tiles in perspective, red chalk, then open, then a short
+   stroke of ink */
+.deck-theme-veduta .px-text :is(ul, ol) { display: block; }
+.deck-theme-veduta .px-text ul { list-style: none; padding-left: 1.05em; }
+.deck-theme-veduta .px-text :is(ul, ol) > li { position: relative; }
+.deck-theme-veduta .px-text :is(ul, ol) > li + li { margin-top: 0.38em; }
+.deck-theme-veduta .px-text ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.04em;
+  top: 0.36em;
+  width: 0.56em;
+  height: 0.56em;
+  background: var(--vd-tile) 50% 50% / contain no-repeat;
+}
+.deck-theme-veduta .px-text ul ul > li::before { background-image: var(--vd-tile-open); }
+.deck-theme-veduta .px-text ul ul ul > li::before { top: 0.68em; left: -0.9em; width: 0.5em; height: 0.07em; background: var(--vd-ink); }
+.deck-theme-veduta.px-slide[data-own-background] .px-text ul > li::before,
+.deck-theme-veduta .px-slide[data-own-background] .px-text ul > li::before {
+  background: currentColor;
+  -webkit-mask: var(--vd-tile-mask) 50% 50% / contain no-repeat;
+  mask: var(--vd-tile-mask) 50% 50% / contain no-repeat;
+}
+
+/* Numbered lists: italic numerals in red chalk */
+.deck-theme-veduta .px-text ol { list-style: none; padding-left: 1.5em; }
+.deck-theme-veduta .px-text ol > li { list-style: none; }
+.deck-theme-veduta .px-text ol > li::before {
+  content: counter(list-item);
+  position: absolute;
+  left: -2.1em;
+  top: -0.06em;
+  width: 1.5em;
+  color: var(--vd-sang-text);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.08em;
+  font-style: italic;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: oldstyle-nums;
+}
+.deck-theme-veduta .px-text ol ol > li::before { content: counter(list-item, lower-alpha) "."; font-weight: 500; font-size: 0.95em; }
+
+/* Links and citation numbers: the indigo wash */
+.deck-theme-veduta .px-text a { color: var(--vd-link) !important; text-decoration-thickness: 0.05em; text-underline-offset: 0.16em; }
+.deck-theme-veduta .px-text sup[data-cite] { color: var(--vd-link) !important; }
+
+/* The Comparison layout: the left side the indigo wash, the right red
+   chalk (its boxes and headings come in the app's own indigo and pink) */
+.deck-theme-veduta.px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(99,102,241,0.1)"],
+.deck-theme-veduta .px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(99,102,241,0.1)"] { fill: rgba(44, 93, 124, 0.06); }
+.deck-theme-veduta.px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#6366f1"],
+.deck-theme-veduta .px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#6366f1"] { stroke: #2c5d7c; }
+.deck-theme-veduta.px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(236,72,153,0.1)"],
+.deck-theme-veduta .px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(236,72,153,0.1)"] { fill: rgba(180, 67, 42, 0.06); }
+.deck-theme-veduta.px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#ec4899"],
+.deck-theme-veduta .px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#ec4899"] { stroke: #b4432a; }
+.deck-theme-veduta.px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#6366f1"], [style*="99, 102, 241"]),
+.deck-theme-veduta .px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#6366f1"], [style*="99, 102, 241"]) { color: #2c5d7c !important; }
+.deck-theme-veduta.px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]),
+.deck-theme-veduta .px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]) { color: #8f3420 !important; }
+
+/* Shapes' labels, and an equation's, in the text face */
+.deck-theme-veduta.px-slide text:is([style*="font-family:inherit"], [style*="font-family: inherit"]),
+.deck-theme-veduta .px-slide text:is([style*="font-family:inherit"], [style*="font-family: inherit"]) { font-family: 'Alegreya Sans', sans-serif !important; }
+.deck-theme-veduta.px-slide .pxeq,
+.deck-theme-veduta .px-slide .pxeq { font-family: 'Alegreya Sans', sans-serif !important; }
+
+/* Inline code: a measure pencilled on a slip */
+.deck-theme-veduta .px-text :not(pre) > code {
+  padding: 0.05em 0.34em 0.08em;
+  border-radius: 2px;
+  background: var(--vd-wash) !important;
+  color: var(--vd-ink);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.8em;
+}
+.deck-theme-veduta.px-slide[data-own-background] .px-text :not(pre) > code,
+.deck-theme-veduta .px-slide[data-own-background] .px-text :not(pre) > code { background: transparent !important; color: var(--px-text); outline: 0.06em solid var(--px-text); }
+
+/* Quotes: a note under a horizon line, V on it; with more than one
+   paragraph, the first (plain, italic or bold) is its label */
+.deck-theme-veduta .px-text blockquote {
+  position: relative;
+  margin: 0.5em 0 0.6em !important;
+  padding: 0.66em 0.95em 0.66em !important;
+  border: 1px solid var(--vd-rule-color) !important;
+  border-top: 2px solid var(--vd-sang) !important;
+  border-radius: 0 !important;
+  background: var(--vd-card) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  color: var(--vd-ink);
+  font-style: normal;
+}
+.deck-theme-veduta .px-text blockquote::before {
+  content: "";
+  position: absolute;
+  top: -0.42em;
+  left: 1.2em;
+  width: 0.8em;
+  height: 0.8em;
+  background: var(--vd-card) var(--vd-vmark) 50% 50% / contain no-repeat;
+  border-radius: 50%;
+}
+.deck-theme-veduta .px-text blockquote :is(p, li) { color: var(--vd-ink) !important; line-height: 1.36; }
+.deck-theme-veduta .px-text blockquote > p:first-child:not(:only-child) {
+  margin: 0 0 0.3em !important;
+  color: var(--vd-sang-text) !important;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.66em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.deck-theme-veduta .px-text blockquote > p:first-child:not(:only-child) :is(em, strong) { color: inherit; font-style: normal; font-weight: inherit; }
+.deck-theme-veduta .px-text blockquote ul { padding-left: 1em; }
+.deck-theme-veduta .px-text blockquote > :last-child { margin-bottom: 0 !important; }
+.deck-theme-veduta.px-slide[data-own-background] .px-text blockquote,
+.deck-theme-veduta .px-slide[data-own-background] .px-text blockquote { background: transparent !important; border-color: var(--px-text) !important; }
+.deck-theme-veduta.px-slide[data-own-background] .px-text blockquote::before,
+.deck-theme-veduta .px-slide[data-own-background] .px-text blockquote::before { content: none; }
+
+/* Code: walnut ink under a rule of red chalk, in the theme's inks
+   whichever code theme the deck uses */
+.deck-theme-veduta :is(pre, pre.hljs) {
+  background: #2a231e !important;
+  color: #efe6d6;
+  border: 0;
+  border-top: 3px solid #b4432a;
+  border-radius: 0 0 3px 3px !important;
+  box-shadow: none !important;
+}
+.deck-theme-veduta :is(pre.hljs, pre code, pre) { font-family: 'JetBrains Mono', monospace !important; font-variant-ligatures: none; }
+.deck-theme-veduta pre > code.hljs { background: transparent !important; padding: 0 !important; color: inherit; }
+.deck-theme-veduta .px-text pre { padding: 0.6em 0.8em !important; font-size: 0.56em; line-height: 1.55; }
+.deck-theme-veduta pre [class*=hljs-] { color: #efe6d6; font-style: normal; font-weight: 400; }
+.deck-theme-veduta pre :is(.hljs-comment, .hljs-quote) { color: #a1958a; font-style: italic; }
+.deck-theme-veduta pre :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-built_in, .hljs-type) { color: #f0a07f; }
+.deck-theme-veduta pre :is(.hljs-string, .hljs-regexp, .hljs-addition) { color: #d9bd7a; }
+.deck-theme-veduta pre :is(.hljs-number, .hljs-symbol, .hljs-bullet) { color: #a9cbe3; }
+.deck-theme-veduta pre :is(.hljs-title, .hljs-section, .hljs-title.class_, .hljs-title.function_) { color: #ffffff; font-weight: 500; }
+.deck-theme-veduta pre :is(.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-property) { color: #d6c9b4; }
+.deck-theme-veduta pre :is(.hljs-meta, .hljs-deletion) { color: #a1958a; }
+
+/* Tables: ruled in ink, the header in small capitals over a double rule,
+   the first column in italics */
+.deck-theme-veduta table { border: 0 !important; border-collapse: collapse; background: transparent; }
+.deck-theme-veduta table :is(td, th) {
+  border: 0 !important;
+  border-bottom: 1px solid var(--vd-rule-color) !important;
+  background: transparent !important;
+  color: var(--vd-text) !important;
+  font-family: 'Alegreya Sans', sans-serif;
+  line-height: 1.35;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.deck-theme-veduta table tr:first-child :is(td, th) {
+  border-bottom: 0 !important;
+  background: linear-gradient(var(--vd-ink), var(--vd-ink)) 0 100% / 100% 1.5px no-repeat, linear-gradient(var(--vd-ink), var(--vd-ink)) 0 calc(100% - 4px) / 100% 0.75px no-repeat !important;
+  padding-bottom: 0.5em !important;
+  color: var(--vd-sang-text) !important;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.74em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.deck-theme-veduta table tr:last-child :is(td, th) { border-bottom: 1px solid var(--vd-ink) !important; }
+.deck-theme-veduta table tr:not(:first-child) :is(td, th):first-child { color: var(--vd-ink) !important; font-style: italic; }
+.deck-theme-veduta.px-slide[data-own-background] table :is(td, th),
+.deck-theme-veduta .px-slide[data-own-background] table :is(td, th) { background: transparent !important; color: var(--px-text) !important; border-color: var(--px-text) !important; }
+.deck-theme-veduta.px-slide[data-own-background] table tr:first-child :is(td, th),
+.deck-theme-veduta .px-slide[data-own-background] table tr:first-child :is(td, th) { border-bottom: 2px solid var(--px-text) !important; }
+
+/* The Big Number: under five equal posts walking off to V, each as tall
+   as 1/d makes it; its unit (inline code or italic words in it) in small
+   capitals */
+.deck-theme-veduta.px-slide[data-layout=big-number]:not([data-own-background])::before,
+.deck-theme-veduta .px-slide[data-layout=big-number]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  left: 220px;
+  top: 14px;
+  width: 520px;
+  height: 66px;
+  pointer-events: none;
+  background: var(--vd-posts) 0 0 / 520px 66px no-repeat;
+}
+.deck-theme-veduta.px-slide[data-layout=big-number] [data-placeholder=title] h1,
+.deck-theme-veduta .px-slide[data-layout=big-number] [data-placeholder=title] h1 {
+  color: var(--vd-ink) !important;
+  font-weight: 600;
+  letter-spacing: 0 !important;
+  line-height: 1.02;
+  font-variant-numeric: lining-nums;
+}
+.deck-theme-veduta.px-slide[data-layout=big-number] [data-placeholder=title] h1 :is(code, em),
+.deck-theme-veduta .px-slide[data-layout=big-number] [data-placeholder=title] h1 :is(code, em) {
+  margin-left: 0.1em;
+  padding: 0 !important;
+  background: none !important;
+  color: var(--vd-sang-text);
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 0.3em;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* The footer: the plate number (tav.) at the left, clear of reveal's
+   arrows; with its sections in sequence, each is a tile: those passed in
+   ink, the current one in red chalk, those to come open. (The class and
+   the slide both named, to outweigh the presented deck's footer rules.) */
+.deck-theme-veduta.px-slide .px-footer,
+.deck-theme-veduta .px-slide .px-footer { padding-inline: 24px !important; color: var(--vd-muted) !important; }
+.deck-theme-veduta.px-slide .px-footer[data-footer=basic],
+.deck-theme-veduta .px-slide .px-footer[data-footer=basic] { justify-content: flex-start !important; gap: 18px; }
+.deck-theme-veduta.px-slide .px-footer :is(.px-footer-label, .px-footer-page, .px-footer-section, .px-footer-time),
+.deck-theme-veduta .px-slide .px-footer :is(.px-footer-label, .px-footer-page, .px-footer-section, .px-footer-time) {
+  color: var(--vd-muted) !important;
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.deck-theme-veduta.px-slide .px-footer .px-footer-page,
+.deck-theme-veduta .px-slide .px-footer .px-footer-page { order: -1; margin: 0 18px 0 0 !important; color: var(--vd-ink) !important; font-style: italic; font-size: 14px !important; letter-spacing: 0.02em; font-variant-numeric: oldstyle-nums tabular-nums; }
+.deck-theme-veduta.px-slide .px-footer .px-footer-page:not(:empty)::before,
+.deck-theme-veduta .px-slide .px-footer .px-footer-page:not(:empty)::before { content: "tav. "; color: var(--vd-sang-text); }
+.deck-theme-veduta.px-slide .px-footer .px-footer-sections,
+.deck-theme-veduta .px-slide .px-footer .px-footer-sections { justify-content: flex-start !important; gap: 20px !important; }
+.deck-theme-veduta.px-slide .px-footer .px-footer-section,
+.deck-theme-veduta .px-slide .px-footer .px-footer-section { display: inline-flex; align-items: center; gap: 7px; text-transform: uppercase; opacity: 1; }
+.deck-theme-veduta.px-slide .px-footer .px-footer-section::before,
+.deck-theme-veduta .px-slide .px-footer .px-footer-section::before {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 9px;
+  background: var(--vd-tile-open) 50% 50% / 11px 11px no-repeat;
+  opacity: 0.7;
+}
+.deck-theme-veduta.px-slide .px-footer .px-footer-section[data-state=past],
+.deck-theme-veduta .px-slide .px-footer .px-footer-section[data-state=past] { color: var(--vd-ink) !important; }
+.deck-theme-veduta.px-slide .px-footer .px-footer-section:is([data-state=past], [data-state=current])::before,
+.deck-theme-veduta .px-slide .px-footer .px-footer-section:is([data-state=past], [data-state=current])::before {
+  background: currentColor;
+  opacity: 1;
+  -webkit-mask: var(--vd-tile-mask) 50% 50% / 11px 11px no-repeat;
+  mask: var(--vd-tile-mask) 50% 50% / 11px 11px no-repeat;
+}
+.deck-theme-veduta.px-slide .px-footer .px-footer-section[data-state=current],
+.deck-theme-veduta .px-slide .px-footer .px-footer-section[data-state=current] { color: var(--vd-sang-text) !important; font-weight: 700 !important; }
+
+/* The theme's picture in the Themes panel (components/ThemeGallery.jsx):
+   the fan of orthogonals under the title */
+.deck-theme-veduta .theme-swatch-title::after {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 13px;
+  margin: 5px auto 0;
+  background: var(--vd-rule) 0 0 / 100px 13px no-repeat;
+}
