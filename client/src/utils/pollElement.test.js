@@ -126,6 +126,50 @@ describe('a number poll', () => {
   })
 })
 
+describe('a rating and a word cloud', () => {
+  const scale = pollModel({ kind: 'rating', question: 'How clear?', min: 1, max: 5, lowLabel: 'Lost', highLabel: 'Clear' })
+  const cloud = pollModel({ kind: 'words', question: 'One word?' })
+
+  it('keep their scale and limits in range', () => {
+    expect(pollModel({ kind: 'rating', min: 0, max: 10 })).toMatchObject({ min: 0, max: 10, options: [], correct: [] })
+    expect(pollModel({ kind: 'rating', min: 7, max: 100 })).toMatchObject({ min: 1, max: 5 })
+    expect(pollModel({ kind: 'words', maxAnswers: 9, moderate: false })).toMatchObject({ maxAnswers: 3, moderate: false })
+    expect(cloud).toMatchObject({ kind: 'words', maxAnswers: 3, moderate: true })
+    expect(pollSteps({ kind: 'rating' }, 'presenter')).toEqual({ closeAt: 1 })
+    expect(pollSteps({ kind: 'words' })).toEqual({})
+  })
+
+  it('draw a bar a point of the scale, with the average', () => {
+    const doc = parse(pollMarkup(scale, { state: 'open', values: [5, 4, 5], voters: 3, join }))
+    expect([...doc.querySelectorAll('.pp-poll-bin')].map(b => +b.getAttribute('data-count'))).toEqual([0, 0, 0, 1, 2])
+    expect(doc.querySelector('.pp-poll-ends').textContent).toBe('LostClear')
+    expect(doc.querySelector('.pp-poll-status').textContent).toBe('Voting is open · 3 answers · average 4.7')
+    const resting = parse(pollMarkup(scale, {}))
+    expect([...resting.querySelectorAll('.pp-poll-scale b')].map(b => b.textContent)).toEqual(['1', '2', '3', '4', '5'])
+  })
+
+  it('draw commoner words bigger, as text, and say how many wait', () => {
+    const words = [{ word: '<img src=x>', count: 4 }, { word: 'wave', count: 1 }]
+    const doc = parse(pollMarkup(cloud, { state: 'open', words, pending: 2, voters: 4, box: [800, 340], join }))
+    expect(doc.querySelector('img')).toBeNull()
+    const size = word => parseFloat([...doc.querySelectorAll('.pp-poll-word')].find(s => s.textContent === word).style.fontSize)
+    expect(size('<img src=x>')).toBeGreaterThan(size('wave'))
+    expect(doc.querySelector('.pp-poll-status').textContent).toBe('Voting is open · 4 answers · 2 waiting for approval')
+    expect(parse(pollMarkup({ ...cloud, showResults: 'closed' }, { state: 'open', words })).querySelector('.pp-poll-note').textContent).toBe('Words show when voting closes')
+    expect(parse(pollMarkup(cloud, { state: 'open' })).querySelector('.pp-poll-note').textContent).toBe('Waiting for words')
+    expect(parse(pollMarkup(cloud, {})).querySelector('.pp-poll-range').textContent).toBe('Answer with a word or short phrase')
+    // many long words still fit the box, smaller
+    const many = Array.from({ length: 40 }, (_, i) => ({ word: `a rather long phrase ${i}`, count: 3 }))
+    const tight = parse(pollMarkup(cloud, { state: 'closed', words: many, box: [600, 260] }))
+    expect(parseFloat(tight.querySelector('.pp-poll-word').style.fontSize)).toBeLessThan(1)
+  })
+
+  it('give graphs a row a point or a word', () => {
+    expect(pollRows(scale, 'ratings', { values: [5, 1, 5, 4] }, pollStats)).toEqual({ value: [1, 2, 3, 4, 5], count: [1, 0, 0, 1, 2], share: [25, 0, 0, 25, 50] })
+    expect(pollRows(cloud, 'words', { words: [{ word: 'b', count: 1 }, { word: 'a', count: 3 }] }, pollStats)).toEqual({ rank: [1, 2], word: ['a', 'b'], count: [3, 1] })
+  })
+})
+
 describe('polls in a presented deck', () => {
   const markers = html => [...parse(html).querySelectorAll('[data-poll-step]')].map(m => `${m.getAttribute('data-poll-step')}:${m.getAttribute('data-poll-step-at')}`)
 
@@ -197,6 +241,13 @@ describe('polls in a presented deck', () => {
     expect(t.parent.postMessage).toHaveBeenLastCalledWith({ type: 'parallax-poll', poll: null }, '*')
   })
 
+  it('show a live deck the words it’s given', () => {
+    const t = run(deck({ id: 'w1', type: 'poll', width: 800, height: 340, kind: 'words', question: 'One word?' }), { join })
+    t.say({ type: 'parallax-poll-results', id: 'w1', words: [{ word: 'orbit', count: 2 }], pending: 1, voters: 3, state: 'open' })
+    expect(t.box('w1').querySelector('.pp-poll-word').textContent).toBe('orbit')
+    expect(t.box('w1').textContent).toContain('1 waiting for approval')
+  })
+
   it('gives the graphs that plot a poll its answers as they come', () => {
     const t = run(deck(guess, demand), { join })
     const frame = t.win.document.querySelector('iframe[data-graph-id="g-1"]')
@@ -262,6 +313,10 @@ describe('the page around a live deck, with polls', () => {
     await vi.waitFor(() => expect(deckWin.postMessage).toHaveBeenCalledWith({ type: 'parallax-poll-results', id: 'q-1', counts: [0, 1], voters: 1 }, '*'))
     feed.onmessage({ data: JSON.stringify({ type: 'results', viewers: 5, poll: { id: 'q-1', counts: [2, 1], voters: 3 } }) })
     expect(deckWin.postMessage).toHaveBeenLastCalledWith({ type: 'parallax-poll-results', id: 'q-1', counts: [2, 1], voters: 3 }, '*')
+    const words = { id: 'w1', state: 'open', words: [{ word: 'orbit', count: 2 }], pending: 1, voters: 3 }
+    feed.onmessage({ data: JSON.stringify({ type: 'results', viewers: 5, polls: [words, { id: 'n1', state: 'open', values: [4], voters: 1 }] }) })
+    expect(deckWin.postMessage).toHaveBeenCalledWith({ type: 'parallax-poll-results', ...words }, '*')
+    expect(deckWin.postMessage).toHaveBeenLastCalledWith({ type: 'parallax-poll-results', id: 'n1', state: 'open', values: [4], voters: 1 }, '*')
     expect(document.body.textContent).toContain('5 viewers')
     expect(document.body.textContent).toContain('abc234')
     feed.onmessage({ data: JSON.stringify({ type: 'ended' }) })

@@ -3,8 +3,9 @@
 
 // The page a phone answers a live session's polls on (/j, /j/<code>): small,
 // the same for every session, and with no account. It follows the session's
-// feed (services/live-sessions.js) and shows the open question, taking one
-// answer per phone, which can be changed until voting closes.
+// feed (services/live-sessions.js) and shows the open question (options, a
+// number, a rating or words), taking one answer per phone, which can be
+// changed until voting closes.
 
 // The page's script, run as source text: it uses nothing from outside itself
 function joinClient(win) {
@@ -15,8 +16,8 @@ function joinClient(win) {
   const LETTERS = 'ABCDEFGHIJ'
   let poll = null
   let picked = []
-  let sent = null     // what this phone's answer was: options, or a number
-  let draft = null    // a number as it's being typed
+  let sent = null     // what this phone's answer was: options, a number or words
+  let draft = null    // a number, or words, as they're being typed
   let source = null
   let ended = false
 
@@ -44,8 +45,10 @@ function joinClient(win) {
     store.set('pp-voter', voter)
   }
   // What a poll takes: an answer saved for one is no answer to another
-  const takes = p => (p.kind === 'number' ? 'n' + p.min + '_' + p.max : p.options.join('\n'))
-  const voteKey = () => 'pp-vote:' + code + ':' + poll.id + ':' + (poll.kind === 'number' ? takes(poll) : poll.options.length)
+  const kindOf = p => p.kind || 'choice'
+  const takes = p => (kindOf(p) === 'choice' ? p.options.join('\n') : kindOf(p) === 'words' ? 'w' : kindOf(p).charAt(0) + p.min + '_' + p.max)
+  const voteKey = () => 'pp-vote:' + code + ':' + poll.id + ':' + (kindOf(poll) === 'choice' ? poll.options.length : takes(poll))
+  const answered = n => n + (n === 1 ? ' answer' : ' answers')
   const amount = n => (poll.prefix || '') + Number(n).toLocaleString('en-US', { maximumFractionDigits: 6 }) + (poll.suffix || '')
 
   function codeForm(message) {
@@ -75,6 +78,8 @@ function joinClient(win) {
   function render() {
     if (!poll) return waiting()
     if (poll.kind === 'number') return renderNumber()
+    if (poll.kind === 'rating') return renderRating()
+    if (poll.kind === 'words') return renderWords()
     const open = poll.state === 'open'
     const total = poll.counts ? Math.max(1, poll.voters) : 0
     const list = el('div', undefined, 'options')
@@ -158,14 +163,72 @@ function joinClient(win) {
       const how = off === null ? '' : off === 0 ? ' You got it exactly.' : ' You said ' + amount(sent) + ', off by ' + amount(off) + '.'
       return say('The answer is ' + amount(poll.answer) + '.' + how, off === 0 ? 'good' : '')
     }
-    const count = poll.voters === undefined ? '' : ' ' + poll.voters + (poll.voters === 1 ? ' answer' : ' answers') + (poll.median === null || poll.median === undefined ? '.' : ', median ' + amount(poll.median) + '.')
+    const count = poll.voters === undefined ? '' : ' ' + answered(poll.voters) + (poll.median === null || poll.median === undefined ? '.' : ', median ' + amount(poll.median) + '.')
     sayClosed(count + mine)
   }
 
-  // Sends this phone's answer: { value } for a number, else the options picked
+  function renderRating() {
+    const open = poll.state === 'open'
+    const row = el('div', undefined, 'scale')
+    for (let n = poll.min; n <= poll.max; n++) {
+      const point = el('button', String(n), 'point' + (sent === n ? ' mine' : ''))
+      point.type = 'button'
+      point.disabled = !open
+      point.setAttribute('aria-pressed', sent === n ? 'true' : 'false')
+      point.addEventListener('click', () => vote({ value: n }))
+      row.append(point)
+    }
+    let ends = null
+    if (poll.lowLabel || poll.highLabel) {
+      ends = el('div', undefined, 'ends')
+      ends.append(el('span', poll.lowLabel), el('span', poll.highLabel))
+    }
+    show(el('h1', poll.question), el('p', 'Rate from ' + poll.min + ' to ' + poll.max + '.', 'hint'), row, ends)
+    if (open) return say(sent !== null ? 'Your answer is in: ' + sent + '. You can change it until voting closes.' : '', 'good')
+    const average = poll.mean === undefined || poll.mean === null ? '' : ', average ' + poll.mean.toFixed(1)
+    sayClosed((poll.voters === undefined ? '' : ' ' + answered(poll.voters) + average + '.') + (sent !== null ? ' You said ' + sent + '.' : ''))
+  }
+
+  function renderWords() {
+    const open = poll.state === 'open'
+    let form = null
+    if (open) {
+      form = el('form', undefined, 'words')
+      const inputs = []
+      for (let i = 0; i < poll.maxAnswers; i++) {
+        const input = el('input')
+        Object.assign(input, { type: 'text', maxLength: 40, autocomplete: 'off', placeholder: i ? 'Another, if you like' : 'A word or short phrase' })
+        input.setAttribute('aria-label', 'Word ' + (i + 1))
+        input.value = (draft || sent || [])[i] || ''
+        input.addEventListener('input', () => { draft = inputs.map(x => x.value) })
+        inputs.push(input)
+        form.append(input)
+      }
+      form.append(el('button', sent ? 'Change answer' : 'Send', 'primary'))
+      form.addEventListener('submit', e => {
+        e.preventDefault()
+        const words = inputs.map(x => x.value.trim()).filter(Boolean)
+        if (!words.length) return say('Type a word first.', 'bad')
+        vote({ words: words })
+      })
+    }
+    // Once closed, what the screen shows
+    let cloud = null
+    if (!open && poll.words && poll.words.length) {
+      cloud = el('ul', undefined, 'cloud')
+      poll.words.forEach(w => cloud.append(el('li', w.word + (w.count > 1 ? ' ×' + w.count : ''))))
+    }
+    const ask = poll.maxAnswers === 1 ? 'Send one word or short phrase.' : 'Send up to ' + poll.maxAnswers + ' words or short phrases.'
+    show(el('h1', poll.question), el('p', ask, 'hint'), form, cloud)
+    if (open) return say(sent ? 'Sent: ' + sent.join(', ') + '. You can change your answer until voting closes.' : '', 'good')
+    sayClosed((poll.voters === undefined ? '' : ' ' + answered(poll.voters) + '.') + (sent ? ' You said ' + sent.join(', ') + '.' : ''))
+  }
+
+  // Sends this phone's answer: { value } for a number or rating, { words }, or
+  // else the options picked
   function vote(answer) {
     const asked = poll
-    const body = answer && answer.value !== undefined ? answer : { choices: picked.slice() }
+    const body = answer || { choices: picked.slice() }
     say('Sending…')
     win.fetch('/api/live/' + encodeURIComponent(code) + '/vote', {
       method: 'POST',
@@ -174,12 +237,13 @@ function joinClient(win) {
     }).then(res => res.json().catch(() => ({})).then(reply => {
       if (!res.ok) throw new Error(reply.error || 'That didn’t send. Try again.')
       if (!poll || poll.id !== asked.id) return
-      if (asked.kind === 'number') { sent = reply.value; draft = null } else { sent = reply.choices; picked = sent.slice() }
+      draft = null
+      if (kindOf(asked) === 'choice') { sent = reply.choices; picked = sent.slice() } else sent = kindOf(asked) === 'words' ? reply.words : reply.value
       store.set(voteKey(), JSON.stringify(sent))
       render()
     })).catch(err => {
       if (!poll || poll.id !== asked.id) return
-      if (asked.kind !== 'number') picked = sent ? sent.slice() : []
+      if (kindOf(asked) === 'choice') picked = sent ? sent.slice() : []
       render()
       say(err.message, 'bad')
     })
@@ -192,7 +256,11 @@ function joinClient(win) {
     poll = next
     if (poll && changed) {
       try { sent = JSON.parse(store.get(voteKey())) } catch (e) { sent = null }
-      if (poll.kind === 'number') { sent = typeof sent === 'number' ? sent : null; picked = [] } else { sent = Array.isArray(sent) ? sent : null; picked = sent ? sent.slice() : [] }
+      // As kept for this kind of answer
+      const kind = kindOf(poll)
+      if (kind === 'number' || kind === 'rating') sent = typeof sent === 'number' ? sent : null
+      else sent = Array.isArray(sent) ? sent : null
+      picked = kind === 'choice' && sent ? sent.slice() : []
       draft = null
     }
     render()
@@ -255,6 +323,15 @@ const STYLES = `
   .amount { display: flex; align-items: center; gap: 10px; }
   .amount input { flex: 1; min-width: 0; letter-spacing: normal; text-transform: none; }
   .unit { flex: none; font-size: 24px; font-weight: 700; color: var(--muted); }
+  .scale { display: grid; grid-template-columns: repeat(auto-fit, minmax(52px, 1fr)); gap: 8px; }
+  .point { min-height: 56px; font-size: 20px; font-weight: 700; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 10px; }
+  .point.mine { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+  .ends { display: flex; justify-content: space-between; gap: 16px; margin-top: 8px; color: var(--muted); font-size: 14px; }
+  .ends span:last-child { text-align: right; }
+  .words { gap: 10px; }
+  .words input { font: 600 20px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: normal; text-transform: none; }
+  .cloud { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .cloud li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; overflow-wrap: anywhere; }
   a { color: var(--accent); }
   #note { min-height: 1.5em; margin: 0; font-weight: 600; color: var(--muted); }
   #note.good { color: var(--good); }

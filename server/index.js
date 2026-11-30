@@ -69,6 +69,8 @@ const deckHtml = require('./services/deck-html')
 const { deckDataFor } = require('./services/deck-data')
 const { createLiveSessions, LiveError } = require('./services/live-sessions')
 const joinPage = require('./services/join-page')
+const reviewPage = require('./services/review-page')
+const { resultsCsv } = require('./services/live-results')
 const {
   corsConfig, helmetConfig, apiLimiter, uploadLimiter, sourceFetchLimiter, pluginImportLimiter, authLimiter, deckPageLimiter, mcpLinkLimiter, mcpMissLimiter, mcpTokenLimiter, statsLimiter, localOnly, listenHost,
   presenterLimiter, liveAudienceLimiter, liveVoteLimiter,
@@ -874,7 +876,7 @@ app.patch('/api/admin/reports/:id', reportRoute(async (req, res) => {
 
 // Protect all /api routes in cloud mode, but for a live session's feed and
 // votes, which its audience uses without signing in
-const LIVE_AUDIENCE = /^\/live\/[^/]+\/(stream|status|vote)$/
+const LIVE_AUDIENCE = /^\/live\/[^/]+\/(stream|status|vote|review)$/
 app.use('/api', (req, res, next) => (LIVE_AUDIENCE.test(req.path) ? next() : requireUser(req, res, next)))
 // A live session's requests have limits of their own: a whole room's phones
 // may share one address
@@ -2705,7 +2707,7 @@ app.get('/api/presentations/:id/present', requireValidId(), deckAccess(), async 
 // editor has no sign-in, so anyone who could open a link could already open
 // every presentation; and at localhost, nobody else can open one anyway.
 if (!IS_CLOUD) {
-  app.use(['/share', '/live', '/j', '/api/live', '/api/presentations/:id/share', '/api/presentations/:id/live',
+  app.use(['/share', '/live', '/j', '/m', '/api/live', '/api/presentations/:id/share', '/api/presentations/:id/live',
     '/api/invites', '/api/presentations/:id/collaborators', '/api/presentations/:id/invite',
     '/api/presentations/:id/ai-links', '/api/me/ai-tokens', '/mcp', '/ai-preview', '/api/landing-templates',
     '/api/teams', '/api/team-invites', '/api/admin/teams'],
@@ -3547,7 +3549,25 @@ app.post('/api/presentations/:id/live/start', requireValidId(), deckAccess(), ow
   const presentation = await storage.getPresentation(req.params.id, req.deck.ownerId)
   if (!presentation) return res.status(404).json({ error: 'Not found' })
   const session = await presenting.start({ presentationId: req.params.id, userId: req.userId, ownerId: req.deck.ownerId, plan: req.userPlan })
-  res.json({ sessionId: session.code, url: `/live/${session.code}`, joinUrl: `/j/${session.code}`, maxVoters: session.maxVoters })
+  // reviewToken opens the review page, /m/<code>#<reviewToken>, which only the
+  // presenter should have
+  res.json({ sessionId: session.code, url: `/live/${session.code}`, joinUrl: `/j/${session.code}`, maxVoters: session.maxVoters, reviewToken: session.moderatorToken })
+}))
+
+// GET /api/presentations/:id/live/sessions — its sessions of the last 30 days,
+// with their polls' results
+app.get('/api/presentations/:id/live/sessions', requireValidId(), deckAccess(), ownerOnly, liveRoute(async (req, res) => {
+  res.json({ sessions: await presenting.history(req.params.id) })
+}))
+
+// GET /api/presentations/:id/live/sessions/:code/results.csv — a session's
+// answers, a row each
+app.get('/api/presentations/:id/live/sessions/:code/results.csv', requireValidId(), deckAccess(), ownerOnly, liveRoute(async (req, res) => {
+  const polls = await presenting.sessionPolls(req.params.id, req.params.code)
+  if (!polls) return res.status(404).json({ error: 'Session not found' })
+  res.set('Content-Type', 'text/csv; charset=utf-8')
+  res.set('Content-Disposition', `attachment; filename="poll-results-${req.params.code}.csv"`)
+  res.send(resultsCsv(polls))
 }))
 
 // POST /api/presentations/:id/live/stop
@@ -3588,6 +3608,28 @@ app.get('/api/live/:sessionId/status', audienceRoute((req, res, session) => {
 app.post('/api/live/:sessionId/vote', liveVoteLimiter, audienceRoute(async (req, res, session) => {
   res.json(await presenting.vote(session, req.body || {}))
 }))
+
+// GET and POST /api/live/:sessionId/review — the words of a session's word
+// clouds, and the presenter's say on them ({ poll, words, status }), for
+// whoever has the review page's token
+const reviewRoute = handler => [liveAudienceLimiter, liveRoute(async (req, res) => {
+  const session = await presenting.get(req.params.sessionId)
+  if (!session || !presenting.canModerate(session, req.get('x-review-token'))) return res.status(404).json({ error: 'Session not found' })
+  res.set('Cache-Control', 'no-store')
+  await handler(req, res, session)
+})]
+app.get('/api/live/:sessionId/review', reviewRoute((req, res, session) => {
+  res.json(presenting.reviewView(session))
+}))
+app.post('/api/live/:sessionId/review', reviewRoute(async (req, res, session) => {
+  res.json(await presenting.review(session, req.body || {}))
+}))
+
+// GET /m/:code — the page the presenter reviews typed words on
+app.get(['/m', '/m/:code'], deckPageLimiter, (req, res) => {
+  res.set('Cache-Control', 'no-store')
+  res.type('html').send(reviewPage())
+})
 
 // GET /j and /j/:code — the page a phone answers polls on
 app.get(['/j', '/j/:code'], deckPageLimiter, (req, res) => {

@@ -30,6 +30,18 @@ describe('a poll’s answers as graph data', () => {
     ])
   })
 
+  it('are a table for a rating and a word cloud, made up in the editor', () => {
+    const rating = { id: 'r', type: 'poll', kind: 'rating', question: 'Clear?', min: 1, max: 5 }
+    const words = { id: 'w', type: 'poll', kind: 'words', question: 'Word?' }
+    const tables = pollTables({ slides: [{ id: 's', elements: [rating, words] }] })
+    expect(tables.map(t => [t.name, t.columns.map(c => c.name).join()])).toEqual([['poll:r', 'value,count,share'], ['poll:w', 'rank,word,count']])
+    const bars = sampleLineRows({ dataset: 'poll:r', x: 'value', y: 'count' }, tables)
+    expect(bars.x).toEqual([1, 2, 3, 4, 5])
+    expect(bars.y.reduce((a, b) => a + b, 0)).toBe(24)
+    const cloud = sampleLineRows({ dataset: 'poll:w', x: 'rank', y: 'count', label: 'word' }, tables)
+    expect(cloud.label.slice(0, 2)).toEqual(['curious', 'energy'])
+  })
+
   it('are made up in the editor, within the poll’s range, the same each time', () => {
     const { values } = sampleResults({ kind: 'number', min: 0, max: 20 })
     expect(values).toHaveLength(24)

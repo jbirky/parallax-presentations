@@ -1,15 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// The inspector's settings for a poll: its question; its options, or for a
-// number poll its range; the correct answer (a quiz); how votes show, and the
-// slide's clicks.
+// The inspector's settings for a poll: its question; what people answer with
+// (its options, a number in a range, a point on a rating scale, or words); the
+// correct answer (a quiz); how votes show, and the slide's clicks.
 
 import { useState } from 'react'
 import { MAX_OPTIONS, pollModel, isQuiz, defaultPoll } from '../utils/pollElement'
 
 const label = { fontSize: 11, color: 'var(--text-muted)', marginBottom: 3 }
 const check = { display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-secondary)', cursor: 'pointer' }
+
+// A rating's scales, as [lowest, highest]
+const SCALES = [[1, 3], [1, 5], [1, 7], [1, 10], [0, 10]]
 
 // A number as it's typed, saved once it reads as one; an optional one can be
 // left empty
@@ -30,10 +33,14 @@ export default function PollSettings({ element, onUpdate, onGraphAnswers }) {
   const poll = pollModel(element)
   const quiz = isQuiz(poll)
   const numeric = poll.kind === 'number'
+  const choice = poll.kind === 'choice'
   const setKind = kind => {
     if (kind === 'number') return onUpdate({ kind, min: element.min ?? 0, max: element.max ?? 100 })
+    if (kind === 'rating') return onUpdate({ kind, min: 1, max: 5 })
+    if (kind === 'words') return onUpdate({ kind })
     onUpdate({ kind, ...(!element.options?.length && { options: defaultPoll().options, correct: [] }) })
   }
+  const scale = `${poll.min}-${poll.max}`
   const letter = i => 'ABCDEFGHIJ'[i]
 
   const setOption = (i, text) => onUpdate({ options: poll.options.map((o, k) => (k === i ? text : o)) })
@@ -56,8 +63,45 @@ export default function PollSettings({ element, onUpdate, onGraphAnswers }) {
         <select className="prop-input" aria-label="Answer with" value={poll.kind} onChange={e => setKind(e.target.value)} style={{ padding: '4px 6px', width: '100%' }}>
           <option value="choice">Options to pick from</option>
           <option value="number">A number</option>
+          <option value="rating">A rating</option>
+          <option value="words">Words (a word cloud)</option>
         </select>
       </div>
+      {poll.kind === 'rating' && (
+        <>
+          <div>
+            <div style={label}>Scale</div>
+            <select className="prop-input" aria-label="Scale" value={scale} onChange={e => { const [min, max] = e.target.value.split('-').map(Number); onUpdate({ min, max }) }} style={{ padding: '4px 6px', width: '100%' }}>
+              {!SCALES.some(([a, b]) => `${a}-${b}` === scale) && <option value={scale}>{poll.min} to {poll.max}</option>}
+              {SCALES.map(([min, max]) => <option key={`${min}-${max}`} value={`${min}-${max}`}>{min} to {max}</option>)}
+            </select>
+          </div>
+          <div style={{ display: 'flex', gap: 10 }}>
+            <label style={{ ...label, flex: 1 }}>Low end
+              <input className="prop-input" type="text" aria-label="Low end" maxLength={40} placeholder="Not at all" value={element.lowLabel || ''} onChange={e => onUpdate({ lowLabel: e.target.value })} style={{ width: '100%' }} />
+            </label>
+            <label style={{ ...label, flex: 1 }}>High end
+              <input className="prop-input" type="text" aria-label="High end" maxLength={40} placeholder="Very" value={element.highLabel || ''} onChange={e => onUpdate({ highLabel: e.target.value })} style={{ width: '100%' }} />
+            </label>
+          </div>
+        </>
+      )}
+      {poll.kind === 'words' && (
+        <>
+          <label style={label}>Words each person can send
+            <select className="prop-input" aria-label="Words each person can send" value={poll.maxAnswers} onChange={e => onUpdate({ maxAnswers: Number(e.target.value) })} style={{ padding: '4px 6px', width: '100%' }}>
+              {[1, 2, 3, 4, 5].map(n => <option key={n} value={n}>{n}</option>)}
+            </select>
+          </label>
+          <label style={check}>
+            <input type="checkbox" checked={poll.moderate} onChange={e => onUpdate({ moderate: e.target.checked })} />
+            Approve words before they show
+          </label>
+          <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: 0 }}>
+            In Live Present, <strong>Review words</strong> in the red LIVE bar opens a page only you see, on this computer or your phone.
+          </p>
+        </>
+      )}
       {numeric && (
         <>
           <div style={{ display: 'flex', gap: 10 }}>
@@ -82,7 +126,7 @@ export default function PollSettings({ element, onUpdate, onGraphAnswers }) {
           )}
         </>
       )}
-      {!numeric && (
+      {choice && (
       <div>
         <div style={{ ...label, display: 'flex', justifyContent: 'space-between' }}><span>Answers</span><span>Correct</span></div>
         {poll.options.map((option, i) => (
@@ -102,7 +146,7 @@ export default function PollSettings({ element, onUpdate, onGraphAnswers }) {
         )}
       </div>
       )}
-      {!numeric && (
+      {choice && (
         <label style={check}>
           <input type="checkbox" checked={poll.multiple} onChange={e => onUpdate({ multiple: e.target.checked })} />
           Let people pick several
@@ -128,7 +172,7 @@ export default function PollSettings({ element, onUpdate, onGraphAnswers }) {
       <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: 0 }}>
         In <strong>Live Present</strong> (cloud version), the audience answers on their phones. {quiz
           ? `Click ${poll.stepStart} closes voting and click ${poll.stepStart + 1} shows the answer. Presented any other way, click ${poll.stepStart} shows it.`
-          : `Click ${poll.stepStart} closes voting. Presented any other way, the slide shows the question and answers.`} A slide asks its first poll only.
+          : `Click ${poll.stepStart} closes voting. Presented any other way, the slide shows the question and how to answer.`} A slide asks its first poll only.
       </p>
     </div>
   )

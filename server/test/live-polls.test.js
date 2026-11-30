@@ -9,11 +9,15 @@ const { EventEmitter } = require('events')
 const { DB, DB_UNVERIFIED, startCloudServer, until } = require('./helpers')
 const { createLiveSessions, cleanPoll, publicPoll, LiveError } = require('../services/live-sessions')
 const joinPage = require('../services/join-page')
+const reviewPage = require('../services/review-page')
+const { resultsCsv } = require('../services/live-results')
 
 const quiz = { id: 'q1', question: 'Which curve slopes down?', options: ['Supply', 'Demand', 'Neither'], correct: [1] }
 const survey = { id: 'p2', question: 'Pick your fruit', options: ['Strawberry', 'Blueberry'], multiple: true }
 const guess = { id: 'n1', kind: 'number', question: 'The most you’d pay for a basket?', min: 0, max: 20, answer: null, prefix: '$', suffix: '' }
 const phone = n => `voter-${String(n).padStart(12, '0')}`
+const rating = { id: 'r1', kind: 'rating', question: 'How clear was that?', min: 1, max: 5, lowLabel: 'Not at all', highLabel: 'Very' }
+const words = { id: 'w1', kind: 'words', question: 'One word for today?', maxAnswers: 2, moderate: true }
 const refused = (status, words) => err => err instanceof LiveError && err.status === status && words.test(err.message)
 
 // A stream's response, keeping what's written to it
@@ -36,6 +40,15 @@ describe('a poll', () => {
     }
     for (const bad of [null, { ...quiz, id: 'no spaces' }, { ...quiz, options: ['one'] }, { ...quiz, options: Array(11).fill('x') },
       { ...quiz, question: 'x'.repeat(501) }, { ...quiz, correct: [3] }, { ...quiz, correct: [1, 1] }]) {
+      assert.throws(() => cleanPoll(bad), LiveError)
+    }
+  })
+
+  it('takes ratings and word clouds as their limits allow', () => {
+    assert.deepEqual(cleanPoll(rating), { ...rating, showResults: 'live' })
+    assert.deepEqual(cleanPoll({ id: 'w2', kind: 'words', question: 'Q' }), { id: 'w2', kind: 'words', question: 'Q', maxAnswers: 3, moderate: true, showResults: 'live' })
+    for (const bad of [{ ...rating, min: 2 }, { ...rating, max: 11 }, { ...rating, max: 1 }, { ...rating, lowLabel: 'x'.repeat(41) },
+      { ...words, maxAnswers: 0 }, { ...words, maxAnswers: 6 }]) {
       assert.throws(() => cleanPoll(bad), LiveError)
     }
   })
@@ -148,6 +161,82 @@ describe('a live session, in memory', () => {
     assert.equal(live.view(s).poll.voters, 0)
   })
 
+  it('takes a rating on the scale, and shows its average once closed', async () => {
+    const s = await start()
+    await live.setPoll(s, rating, 'open')
+    const vote = (n, value) => live.vote(s, { poll: 'r1', voter: phone(n), value })
+    for (const bad of [0, 6, 2.5, '4']) await assert.rejects(vote(1, bad), refused(400, /from 1 to 5/))
+    assert.deepEqual(await vote(1, 4), { value: 4 })
+    await vote(2, 5)
+    assert.deepEqual(live.view(s).poll, { id: 'r1', state: 'open', values: [4, 5], voters: 2 })
+    assert.equal('mean' in publicPoll(s.polls.get('r1')), false)
+    await live.setPoll(s, rating, 'closed')
+    assert.equal(publicPoll(s.polls.get('r1')).mean, 4.5)
+  })
+
+  it('shows typed words to the room only once the presenter approves them', async () => {
+    const s = await start()
+    const viewer = fakeStream(), presenter = fakeStream()
+    live.watch(s, viewer.req, viewer.res)
+    live.present(s, presenter.req, presenter.res)
+    await live.setPoll(s, words, 'open')
+    const vote = (n, list) => live.vote(s, { poll: 'w1', voter: phone(n), words: list })
+    for (const bad of [[], ['a', 'b', 'c'], [' '], ['x'.repeat(41)], [3], 'orbit']) await assert.rejects(vote(1, bad), LiveError)
+    // spaces single, control and direction characters gone, each once
+    assert.deepEqual(await vote(1, ['  Grav\u0007ity   waves\u202e ', 'grav ity waves']), { words: ['Grav ity waves'] })
+    assert.deepEqual(await vote(1, ['Orbit', 'orbit']), { words: ['Orbit'] })
+    await vote(2, ['orbit', 'moon'])
+    await vote(3, ['ORBIT'])
+    assert.deepEqual(live.view(s).poll, { id: 'w1', state: 'open', words: [], pending: 2, voters: 3 })
+    assert.deepEqual(live.reviewView(s).polls[0].words.map(w => [w.key, w.word, w.count, w.status]), [['orbit', 'ORBIT', 3, 'pending'], ['moon', 'moon', 1, 'pending']])
+
+    await live.review(s, { poll: 'w1', words: ['orbit', 'nothing'], status: 'approved' })
+    await live.review(s, { poll: 'w1', words: ['moon'], status: 'hidden' })
+    assert.deepEqual(live.view(s).poll, { id: 'w1', state: 'open', words: [{ word: 'ORBIT', count: 3 }], pending: 0, voters: 3 })
+    await until(() => presenter.events().some(e => e.poll?.words?.length === 1), 'the presenter to hear')
+    // an approved word stays so as more send it; a taken-back one waits again
+    await vote(4, ['Orbit'])
+    assert.equal(live.view(s).poll.words[0].count, 4)
+    await live.review(s, { poll: 'w1', words: ['moon'], status: 'pending' })
+    assert.equal(live.view(s).poll.pending, 1)
+
+    await live.setPoll(s, words, 'closed')
+    assert.deepEqual(viewer.last('poll').poll.words, [{ word: 'Orbit', count: 4 }])
+    await live.review(s, { poll: 'w1', words: ['moon'], status: 'approved' })
+    assert.equal(viewer.last('poll').poll.words.length, 2)
+    await assert.rejects(live.review(s, { poll: 'q1', words: ['moon'], status: 'approved' }), refused(404, /takes no words/))
+    await assert.rejects(live.review(s, { poll: 'w1', words: ['moon'], status: 'loved' }), refused(400, /approved, hidden, pending/))
+
+    assert.equal(live.canModerate(s, s.moderatorToken), true)
+    for (const token of [undefined, '', 'x'.repeat(24)]) assert.equal(live.canModerate(s, token), false)
+
+    // unreviewed clouds show words as they come, hidden ones aside
+    await live.setPoll(s, { ...words, id: 'w3', moderate: false }, 'open')
+    await live.vote(s, { poll: 'w3', voter: phone(1), words: ['now', 'later'] })
+    await live.review(s, { poll: 'w3', words: ['later'], status: 'hidden' })
+    assert.deepEqual(live.view(s).poll.words, [{ word: 'now', count: 1 }])
+  })
+
+  it('writes a session’s answers as CSV, sorted, with formulas defused', () => {
+    const polls = [
+      { kind: 'choice', question: 'Pick, "one"', options: ['=SUM(A1)', 'Pear'], votes: new Map([['a', [1]], ['b', [0]]]) },
+      { kind: 'number', question: '-How low?', votes: new Map([['a', 3], ['b', -4]]) },
+      { kind: 'words', question: 'Word?', moderate: true, review: { zed: 'approved' }, votes: new Map([['a', ['Zed']], ['b', ['+1', 'ant']]]) },
+    ]
+    const csv = resultsCsv(polls)
+    assert.equal(csv.charCodeAt(0), 0xfeff)
+    assert.deepEqual(csv.slice(1).trimEnd().split('\r\n'), [
+      'question_number,question,type,answer,review',
+      `1,"Pick, ""one""",options,'=SUM(A1),`,
+      '1,"Pick, ""one""",options,Pear,',
+      `2,'-How low?,number,-4,`,
+      `2,'-How low?,number,3,`,
+      `3,Word?,words,'+1,pending`,
+      '3,Word?,words,ant,pending',
+      '3,Word?,words,Zed,approved',
+    ])
+  })
+
   it('tells the presenter of every poll with news, whichever is open', async () => {
     const s = await start()
     const presenter = fakeStream()
@@ -169,12 +258,13 @@ describe('a live session, in memory', () => {
 })
 
 describe('the phone’s page', () => {
-  it('is one page for every session, whose script parses and writes no HTML', () => {
-    const html = joinPage()
-    assert.match(html, /<meta name="viewport"/)
-    const script = /<script>([\s\S]*)<\/script>/.exec(html)[1]
-    assert.doesNotThrow(() => new Function(script))
-    assert.doesNotMatch(script, /innerHTML|insertAdjacentHTML|document\.write/)
+  it('is one page for every session, as the review page is, whose scripts parse and write no HTML', () => {
+    for (const html of [joinPage(), reviewPage()]) {
+      assert.match(html, /<meta name="viewport"/)
+      const script = /<script>([\s\S]*)<\/script>/.exec(html)[1]
+      assert.doesNotThrow(() => new Function(script))
+      assert.doesNotMatch(script, /innerHTML|insertAdjacentHTML|document\.write/)
+    }
   })
 })
 
@@ -279,6 +369,53 @@ describe('live polls over the server', { skip: DB ? false : 'TEST_DATABASE_URL i
     await phoneFeed.next(e => e.type === 'ended', 'the end')
     assert.equal((await call(null, 'GET', `${at}/status`)).status, 404)
     assert.equal((await vote(1, [0])).status, 404)
+  })
+
+  it('lets the review page’s token holder review words, and the owner read a session’s results afterwards', async () => {
+    const started = (await call(owner, 'POST', `/api/presentations/${deck}/live/start`)).body
+    assert.match(started.reviewToken, /^[A-Za-z0-9_-]{24}$/)
+    const at = `/api/live/${started.sessionId}`
+    await call(owner, 'POST', `${at}/poll`, { poll: words, state: 'open' })
+    assert.equal((await call(null, 'POST', `${at}/vote`, { poll: 'w1', voter: phone(1), words: ['Tides', 'moon'] })).status, 200)
+    await call(owner, 'POST', `${at}/poll`, { poll: rating, state: 'open' })
+    assert.equal((await call(null, 'POST', `${at}/vote`, { poll: 'r1', voter: phone(1), value: 4 })).status, 200)
+
+    const review = (token, body) => fetch(t.base + `${at}/review`, {
+      method: body ? 'POST' : 'GET', headers: { 'X-Review-Token': token, 'Content-Type': 'application/json' }, body: body && JSON.stringify(body),
+    })
+    assert.equal((await review('wrong')).status, 404)
+    // signing in as the owner isn't enough: it's the link's token
+    assert.equal((await call(owner, 'GET', `${at}/review`)).status, 404)
+    const listed = await (await review(started.reviewToken)).json()
+    assert.deepEqual(listed.polls[0].words.map(w => w.status), ['pending', 'pending'])
+    assert.equal((await review(started.reviewToken, { poll: 'w1', words: ['tides'], status: 'approved' })).status, 200)
+    await review(started.reviewToken, { poll: 'w1', words: ['moon'], status: 'hidden' })
+    assert.equal((await fetch(`${t.base}/m/${started.sessionId}`)).status, 200)
+
+    // a restart keeps the token and what was said of the words
+    const restarted = createLiveSessions({ storage })
+    const again = await restarted.get(started.sessionId)
+    assert.equal(restarted.canModerate(again, started.reviewToken), true)
+    assert.deepEqual(restarted.reviewView(again).polls[0].words.map(w => [w.word, w.status]), [['moon', 'hidden'], ['Tides', 'approved']])
+    restarted.close()
+
+    await call(owner, 'POST', `/api/presentations/${deck}/live/stop`, { sessionId: started.sessionId })
+    assert.equal((await review(started.reviewToken)).status, 404)
+    assert.equal((await call(stranger, 'GET', `/api/presentations/${deck}/live/sessions`)).status, 404)
+    const { sessions } = (await call(owner, 'GET', `/api/presentations/${deck}/live/sessions`)).body
+    const session = sessions.find(s => s.code === started.sessionId)
+    assert.equal(session.running, false)
+    assert.deepEqual(session.polls.map(p => [p.id, p.kind, p.voters]), [['w1', 'words', 1], ['r1', 'rating', 1]])
+    assert.deepEqual(session.polls[1].counts, [0, 0, 0, 1, 0])
+
+    const csvAt = `/api/presentations/${deck}/live/sessions/${started.sessionId}/results.csv`
+    assert.equal((await call(stranger, 'GET', csvAt)).status, 404)
+    const file = await fetch(t.base + csvAt, { headers: { 'X-Test-User': owner } })
+    assert.match(file.headers.get('content-disposition'), new RegExp(`poll-results-${started.sessionId}\\.csv`))
+    const text = await file.text()
+    assert.ok(text.includes('One word for today?,words,Tides,approved'))
+    assert.ok(text.includes('How clear was that?,rating,4,'))
+    assert.equal((await call(owner, 'GET', `/api/presentations/${deck}/live/sessions/zzzzzz/results.csv`)).status, 404)
   })
 
   it('keeps a number poll’s answers across a restart', async () => {

@@ -334,11 +334,11 @@ function makeTimeline(spec, cx, template, size, kept = {}) {
   }
 }
 const LETTERS = 'ABCDEFGHIJ'
-const POLL_KEYS = ['question', 'kind', 'options', 'multiple', 'correct', 'min', 'max', 'answer', 'prefix', 'suffix', 'showResults', 'fontSize', 'textColor', 'stepStart']
+const POLL_KEYS = ['question', 'kind', 'options', 'multiple', 'correct', 'min', 'max', 'answer', 'prefix', 'suffix', 'lowLabel', 'highLabel', 'maxAnswers', 'moderate', 'showResults', 'fontSize', 'textColor', 'stepStart']
 function makePoll(spec, cx, template, size, kept = {}) {
   only(spec, 'spec', POLL_KEYS)
   const question = str(spec.question, 'question', 500, { min: 1 })
-  const kind = spec.kind === undefined ? 'choice' : oneOf(spec.kind, 'kind', ['choice', 'number'])
+  const kind = spec.kind === undefined ? 'choice' : oneOf(spec.kind, 'kind', ['choice', 'number', 'rating', 'words'])
   const common = {
     question, kind,
     showResults: spec.showResults === undefined ? 'live' : oneOf(spec.showResults, 'showResults', ['live', 'closed']),
@@ -346,8 +346,27 @@ function makePoll(spec, cx, template, size, kept = {}) {
     ...(spec.textColor && { textColor: color(spec.textColor, 'textColor') }),
     ...(spec.stepStart !== undefined && { stepStart: int(spec.stepStart, 'stepStart', 1, 1000) }),
   }
-  // What an element keeps from its other kind goes unused; what's given new
-  // for the wrong kind is a mistake
+  // What an element keeps (`kept`, in an update) from another kind goes
+  // unused; what's given new for the wrong kind is a mistake
+  if (kind === 'rating' || kind === 'words') {
+    if (!question) fail('A poll needs a question.')
+    if (!kept.options && spec.options !== undefined) fail(`A ${kind === 'words' ? 'word cloud' : 'rating'} takes no options.`)
+    if (kind === 'words') {
+      return {
+        ...common,
+        maxAnswers: spec.maxAnswers === undefined ? 3 : int(spec.maxAnswers, 'maxAnswers', 1, 5),
+        moderate: spec.moderate === undefined ? true : bool(spec.moderate, 'moderate'),
+      }
+    }
+    // A range the element keeps that isn't a scale (a number poll's) goes
+    const low = spec.min ?? 1, high = spec.max ?? 5
+    const stale = (kept.min || kept.max) && !((low === 0 || low === 1) && Number.isInteger(high) && high > low && high <= 10)
+    const scale = key => (stale && kept[key] ? undefined : spec[key])
+    const min = scale('min') === undefined ? 1 : int(scale('min'), 'min', 0, 1)
+    const max = scale('max') === undefined ? 5 : int(scale('max'), 'max', min + 1, 10)
+    const end = key => (spec[key] === undefined ? '' : str(spec[key], key, 40) ?? '')
+    return { ...common, min, max, lowLabel: end('lowLabel'), highLabel: end('highLabel') }
+  }
   if (kind === 'number') {
     if (!question) fail('A poll needs a question.')
     if (!kept.options && spec.options !== undefined) fail('A number poll takes no options: give min and max.')
@@ -359,8 +378,9 @@ function makePoll(spec, cx, template, size, kept = {}) {
     const unit = key => (spec[key] === undefined ? '' : str(spec[key], key, 12) ?? '')
     return { ...common, min, max, answer, prefix: unit('prefix'), suffix: unit('suffix') }
   }
-  if (['min', 'max', 'answer'].some(key => spec[key] !== undefined && spec[key] !== null && kept[key] === undefined)) {
-    fail('min, max and answer belong to a number poll: give "kind": "number".')
+  const others = ['min', 'max', 'answer', 'lowLabel', 'highLabel', 'maxAnswers', 'moderate']
+  if (others.some(key => spec[key] !== undefined && spec[key] !== null && !kept[key])) {
+    fail(`${others.join(', ')} belong to other kinds of poll: give "kind": "number", "rating" or "words".`)
   }
   const options = list(spec.options, 'options', 10)?.map((o, i) => str(o, `options[${i}]`, 200, { min: 1 }))
   if (!question || !options || options.length < 2) fail('A poll needs a question and 2 to 10 options, such as ["Yes", "No"].')
@@ -377,7 +397,13 @@ function makePoll(spec, cx, template, size, kept = {}) {
     multiple: spec.multiple === undefined ? false : bool(spec.multiple, 'multiple'),
   }
 }
-const readPoll = el => (el.kind === 'number' ? [
+const readPoll = el => (el.kind === 'rating' ? [
+  `   Rating: ${json(el.question || '')}, from ${el.min ?? 1} to ${el.max ?? 5}${el.lowLabel || el.highLabel ? ` (low: ${json(el.lowLabel || '')}, high: ${json(el.highLabel || '')})` : ''}${el.showResults === 'closed' ? ', answers shown after voting closes' : ''}`,
+  `   Its answers as graph data: "poll:${el.id}"`,
+] : el.kind === 'words' ? [
+  `   Word cloud: ${json(el.question || '')}, up to ${el.maxAnswers ?? 3} words from each person${el.moderate === false ? '' : ', each approved by the presenter before it shows'}${el.showResults === 'closed' ? ', words shown after voting closes' : ''}`,
+  `   Its words as graph data: "poll:${el.id}"`,
+] : el.kind === 'number' ? [
   `   Number ${typeof el.answer === 'number' ? 'quiz' : 'poll'}: ${json(el.question || '')}, from ${el.min ?? 0} to ${el.max ?? 100}${el.prefix || el.suffix ? ` (written as ${json(`${el.prefix || ''}8${el.suffix || ''}`)})` : ''}${typeof el.answer === 'number' ? `, answer ${el.answer}` : ''}${el.showResults === 'closed' ? ', answers shown after voting closes' : ''}`,
   `   Its answers as graph data: "poll:${el.id}" (and "poll:${el.id}:bins")`,
 ] : [
@@ -644,7 +670,7 @@ Each line is { "text": "…" } with optional color, step (the slide step it appe
 - piecewise: "y = {x < 0: -x, x^2}"; restricted: "y = √x {0 < x < 4}"
 - vector field: "F(x, y) = (-y, x)"; system: "(x', y') = (y, -sin x - 0.3y)"; slope field: "dy/dx = x - y" with a solution "y(0) = 1"; trajectory: "(x, y)(0) = (1, 0)"
 - data: { "data": { "dataset": "planets", "x": "period", "y": "mass", "mark": "points" } }, with optional colorBy, sizeBy, label, xErr, yErr (columns), from list_datasets
-- a poll's answers, drawn as they come in during Live Present (made-up ones in the editor; presented otherwise, the graph says where they show): the dataset is "poll:" and the poll element's id. A number poll: "poll:ID" has a row an answer, with columns answer, at_least and at_most (how many answered that or higher, or lower), so { "dataset": "poll:ID", "x": "at_least", "y": "answer", "mark": "line" } sorts them into a demand curve; "poll:ID:bins" is its histogram: { "dataset": "poll:ID:bins", "x": "from", "x2": "to", "y": "count", "mark": "bars" }. A choice poll: "poll:ID" has option (1, 2, …), label, votes and share (percent)
+- a poll's answers, drawn as they come in during Live Present (made-up ones in the editor; presented otherwise, the graph says where they show): the dataset is "poll:" and the poll element's id. A number poll: "poll:ID" has a row an answer, with columns answer, at_least and at_most (how many answered that or higher, or lower), so { "dataset": "poll:ID", "x": "at_least", "y": "answer", "mark": "line" } sorts them into a demand curve; "poll:ID:bins" is its histogram: { "dataset": "poll:ID:bins", "x": "from", "x2": "to", "y": "count", "mark": "bars" }. A choice poll: "poll:ID" has option (1, 2, …), label, votes and share (percent). A rating: "poll:ID" has value, count and share. A word cloud: "poll:ID" has rank (1 for the commonest), word and count: { "x": "rank", "y": "count", "label": "word", "mark": "bars" }
 Variables are ${RESERVED_2D}; any other name needs a slider or value line. Implicit multiplication (2x), sin^2 x, |x|, a_1, π and √ work.
 Functions: sin cos tan sec csc cot arcsin arccos arctan sinh cosh tanh sqrt cbrt exp ln log abs floor ceil round sign min max mod, and for probability erf, erfc, normcdf(x) or normcdf(x, μ, σ), normpdf (the same), gamma, lgamma (log Γ), beta(a, b) and nCr(n, k) (through Γ between whole numbers). Written out with parentheses, beta(…) and gamma(…) are B and Γ; β and γ are sliders. A Beta density: "y = x^(a-1)(1-x)^(b-1)/beta(a, b)"; a normal tail: "0 <= y <= normpdf(x) {x >= z}" with fill "hatched".
 
@@ -687,11 +713,15 @@ What content holds decides how it's drawn: \\begin{tikzpicture}…\\end{tikzpict
 Example: { "op": "add_element", "slide": 6, "type": "latex", "x": 280, "y": 120, "width": 400, "height": 300, "spec": { "content": "\\\\begin{tikzpicture}\\n\\\\draw[->] (0,0) -- (3,0) node[right] {$x$};\\n\\\\draw[->] (0,0) -- (0,2) node[above] {$y$};\\n\\\\end{tikzpicture}" } }`,
   },
   poll: {
-    label: 'Audience poll', about: 'A question the audience answers on their phones during Live Present, by picking options or typing a number; with correct answers, a quiz.',
+    label: 'Audience poll', about: 'A question the audience answers on their phones during Live Present: picking options, a number, a rating or words (a word cloud); with correct answers, a quiz.',
     make: makePoll, size: (f, cx) => ({ w: cx.slideW - 160, h: 340 }), fit: { cap: 1, fw: 0.9, fh: 0.7 }, read: readPoll,
-    text: `Two kinds. Options to pick from: spec: { "question", "options": [2 to 10 answers], and optional correct (the correct answers' letters, such as ["B"], which makes it a quiz), multiple (voters pick several), showResults ("live", the default, draws votes as they come in; "closed" waits until voting closes), fontSize (default 24), textColor, stepStart (the slide click that closes voting, default 1; a quiz shows its answer at the next click) }.
+    text: `Four kinds. Options to pick from: spec: { "question", "options": [2 to 10 answers], and optional correct (the correct answers' letters, such as ["B"], which makes it a quiz), multiple (voters pick several), showResults ("live", the default, draws votes as they come in; "closed" waits until voting closes), fontSize (default 24), textColor, stepStart (the slide click that closes voting, default 1; a quiz shows its answer at the next click) }.
 
 A number from each person (a guess, an estimate, the most they would pay): spec: { "question", "kind": "number", "min", "max", and optional answer (the right number, which makes it a quiz), prefix and suffix (units, such as "$" or " km"), showResults, fontSize, textColor, stepStart }. The slide draws how the answers spread across min to max, so choose a range that holds the likely ones. A graph can plot a poll's answers (get_element_guide with type graph).
+
+A rating on a scale: spec: { "question", "kind": "rating", and optional min (0 or 1, default 1), max (up to 10, default 5), lowLabel and highLabel (what the ends mean, such as "Not at all" and "Very"), showResults, fontSize, textColor, stepStart }.
+
+A word cloud: spec: { "question", "kind": "words", and optional maxAnswers (words each person can send, 1 to 5, default 3), moderate (default true: the presenter approves each word on a private page before it shows; false shows words as they arrive), showResults, fontSize, textColor, stepStart }.
 
 In Live Present the slide shows a QR code and code for phones, and votes appear on it; leave room for them (about 800×340 under a title). Presented any other way it shows the question and options. Votes are anonymous. One poll a slide takes votes.
 

@@ -244,11 +244,37 @@ describe("an AI collaborator's edits", () => {
       [{ question: 'Q', kind: 'number', options: ['a', 'b'] }, /takes no options/],
       [{ question: 'Q', kind: 'number', min: 5, max: 5 }, /max must be above min/],
       [{ question: 'Q', kind: 'number', max: 10, answer: 11 }, /answer/],
-      [{ question: 'Q', options: ['a', 'b'], max: 10 }, /belong to a number poll/],
+      [{ question: 'Q', options: ['a', 'b'], max: 10 }, /other kinds of poll/],
     ]) fails([{ op: 'add_element', slide: 2, type: 'poll', spec }], why)
     // and back to options
     runEdits(d, [{ op: 'update_element', slide: 2, element: poll.id, spec: { kind: 'choice', options: ['Yes', 'No'] } }])
     assert.equal(d.slides[1].elements.find(el => el.id === poll.id).kind, 'choice')
+  })
+
+  it('add ratings and word clouds, and switch a poll between kinds', () => {
+    const d = deck()
+    runEdits(d, [
+      { op: 'add_element', slide: 2, type: 'poll', spec: { question: 'How clear?', kind: 'rating', max: 7, lowLabel: 'Lost' } },
+      { op: 'add_element', slide: 2, type: 'poll', spec: { question: 'One word?', kind: 'words', moderate: false } },
+    ])
+    const [rating, cloud] = d.slides[1].elements.slice(-2)
+    assert.deepEqual([rating.kind, rating.min, rating.max, rating.lowLabel, rating.highLabel], ['rating', 1, 7, 'Lost', ''])
+    assert.deepEqual([cloud.kind, cloud.maxAnswers, cloud.moderate], ['words', 3, false])
+    const read = el => require('../mcp/guides').readElement(el).join('\n')
+    assert.match(read(rating), /Rating: "How clear\?", from 1 to 7 \(low: "Lost"/)
+    assert.match(read(cloud), /Word cloud: "One word\?", up to 3 words from each person/)
+    runEdits(d, [{ op: 'add_element', slide: 2, type: 'graph', spec: { expressions: [{ data: { dataset: `poll:${cloud.id}`, x: 'rank', y: 'count', label: 'word', mark: 'bars' } }] } }])
+    // a number poll's range isn't a rating's scale
+    runEdits(d, [{ op: 'update_element', slide: 2, element: rating.id, spec: { kind: 'number', min: 0, max: 100 } }])
+    runEdits(d, [{ op: 'update_element', slide: 2, element: rating.id, spec: { kind: 'rating' } }])
+    const again = d.slides[1].elements.find(el => el.id === rating.id)
+    assert.deepEqual([again.kind, again.min, again.max], ['rating', 1, 5])
+    for (const [spec, why] of [
+      [{ question: 'Q', kind: 'rating', max: 11 }, /max/],
+      [{ question: 'Q', kind: 'words', maxAnswers: 6 }, /maxAnswers/],
+      [{ question: 'Q', kind: 'words', options: ['a', 'b'] }, /takes no options/],
+      [{ question: 'Q', options: ['a', 'b'], moderate: true }, /other kinds of poll/],
+    ]) fails([{ op: 'add_element', slide: 2, type: 'poll', spec }], why)
   })
 
   it('add scores from ABC notation or a template, sized to their shape', () => {

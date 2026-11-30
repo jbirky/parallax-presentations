@@ -2060,9 +2060,8 @@ export function relayLiveSlides(config, frame) {
   const take = data => {
     if (!data) return
     if (typeof data.viewers === 'number') showViewers(data.viewers)
-    for (const p of data.polls || (data.poll ? [data.poll] : [])) {
-      frame.contentWindow.postMessage({ type: 'parallax-poll-results', id: p.id, counts: p.counts, values: p.values, voters: p.voters, state: p.state }, '*')
-    }
+    // Each as the server says it: counts, values or words, and the state
+    for (const p of data.polls || (data.poll ? [data.poll] : [])) frame.contentWindow.postMessage(Object.assign({ type: 'parallax-poll-results' }, p), '*')
   }
   // What the deck says goes to the server one at a time, in order
   const waiting = []

@@ -10207,6 +10207,8 @@ var EMBED_DATASETS_SCRIPT = `<script>window.parallax=window.parallax||Object.fre
 
 // client/src/utils/pollElement.js
 var MAX_OPTIONS = 10;
+var MAX_RATING = 10;
+var MAX_WORD_ANSWERS = 5;
 var NUMBER_LIMIT = 1e12;
 var clamp = (n, min, max) => Math.min(max, Math.max(min, n));
 function numberOr(value, fallback) {
@@ -10238,6 +10240,33 @@ function pollModel(el = {}) {
       answer: answer !== null && answer >= min && answer <= max ? answer : null,
       prefix: String(el.prefix ?? "").slice(0, 12),
       suffix: String(el.suffix ?? "").slice(0, 12)
+    };
+  }
+  if (el.kind === "rating") {
+    const min = Number(el.min) === 0 && el.min !== "" && el.min !== null ? 0 : 1;
+    const top = Number(el.max);
+    return {
+      ...common,
+      kind: "rating",
+      options: [],
+      multiple: false,
+      correct: [],
+      min,
+      max: Number.isInteger(top) && top > min && top <= MAX_RATING ? top : 5,
+      lowLabel: String(el.lowLabel ?? "").slice(0, 40),
+      highLabel: String(el.highLabel ?? "").slice(0, 40)
+    };
+  }
+  if (el.kind === "words") {
+    const each2 = Math.round(Number(el.maxAnswers));
+    return {
+      ...common,
+      kind: "words",
+      options: [],
+      multiple: false,
+      correct: [],
+      maxAnswers: each2 >= 1 && each2 <= MAX_WORD_ANSWERS ? each2 : 3,
+      moderate: el.moderate !== false
     };
   }
   const options = (Array.isArray(el.options) ? el.options : []).slice(0, MAX_OPTIONS).map((o) => String(o ?? "").slice(0, 200));
@@ -10301,8 +10330,11 @@ function defaultGraph3d(dark) {
 var COLUMNS = {
   options: [["option", "integer"], ["label", "text"], ["votes", "integer"], ["share", "float"]],
   answers: [["answer", "float"], ["at_least", "integer"], ["at_most", "integer"]],
-  bins: [["from", "float"], ["to", "float"], ["count", "integer"]]
+  bins: [["from", "float"], ["to", "float"], ["count", "integer"]],
+  ratings: [["value", "integer"], ["count", "integer"], ["share", "float"]],
+  words: [["rank", "integer"], ["word", "text"], ["count", "integer"]]
 };
+var TABLES = { choice: ["options"], number: ["answers", "bins"], rating: ["ratings"], words: ["words"] };
 var pollDataName = (id, table) => `poll:${id}${table === "bins" ? ":bins" : ""}`;
 var slideElements = (presentation, type) => (presentation?.slides || []).flatMap((slide) => (slide.elements || []).filter((el) => el.type === type));
 function pollTables(presentation) {
@@ -10314,7 +10346,7 @@ function pollTables(presentation) {
     seen.add(id);
     const model = pollModel(el);
     const question = model.question.trim() || "A poll";
-    for (const table of model.kind === "number" ? ["answers", "bins"] : ["options"]) {
+    for (const table of TABLES[model.kind]) {
       const name50 = pollDataName(id, table);
       out.push({
         id: name50,

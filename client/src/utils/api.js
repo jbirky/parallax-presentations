@@ -139,6 +139,13 @@ export const api = {
 
   // Live sessions
   startLiveSession: (id) => authFetch(`${BASE}/presentations/${id}/live/start`, { method: 'POST' }).then(safeJson),
+  // A deck's live sessions of the last 30 days with their polls' results, and
+  // one's answers as a CSV file
+  getLiveResults: id => authFetch(`${BASE}/presentations/${id}/live/sessions`).then(adminJson('The results couldn’t be read')),
+  getLiveResultsCsv: (id, code) => authFetch(`${BASE}/presentations/${id}/live/sessions/${code}/results.csv`).then(r => {
+    if (!r.ok) throw new Error('The file couldn’t be made')
+    return r.blob()
+  }),
   stopLiveSession: (id, sessionId) => authFetch(`${BASE}/presentations/${id}/live/stop`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

@@ -25992,6 +25992,8 @@ function timelineCardHtml({ events, textColor, fontSize }) {
 
 // client/src/utils/pollElement.js
 var MAX_OPTIONS = 10;
+var MAX_RATING = 10;
+var MAX_WORD_ANSWERS = 5;
 var NUMBER_LIMIT = 1e12;
 var clamp3 = (n, min, max) => Math.min(max, Math.max(min, n));
 function numberOr(value, fallback) {
@@ -26023,6 +26025,33 @@ function pollModel(el = {}) {
       answer: answer !== null && answer >= min && answer <= max ? answer : null,
       prefix: String(el.prefix ?? "").slice(0, 12),
       suffix: String(el.suffix ?? "").slice(0, 12)
+    };
+  }
+  if (el.kind === "rating") {
+    const min = Number(el.min) === 0 && el.min !== "" && el.min !== null ? 0 : 1;
+    const top = Number(el.max);
+    return {
+      ...common,
+      kind: "rating",
+      options: [],
+      multiple: false,
+      correct: [],
+      min,
+      max: Number.isInteger(top) && top > min && top <= MAX_RATING ? top : 5,
+      lowLabel: String(el.lowLabel ?? "").slice(0, 40),
+      highLabel: String(el.highLabel ?? "").slice(0, 40)
+    };
+  }
+  if (el.kind === "words") {
+    const each2 = Math.round(Number(el.maxAnswers));
+    return {
+      ...common,
+      kind: "words",
+      options: [],
+      multiple: false,
+      correct: [],
+      maxAnswers: each2 >= 1 && each2 <= MAX_WORD_ANSWERS ? each2 : 3,
+      moderate: el.moderate !== false
     };
   }
   const options = (Array.isArray(el.options) ? el.options : []).slice(0, MAX_OPTIONS).map((o) => String(o ?? "").slice(0, 200));
@@ -26062,6 +26091,17 @@ function pollStats(values, min, max) {
 }
 function pollRows(poll, table, results, stats) {
   const r = results || {};
+  if (poll.kind === "rating") {
+    const given = r.values || [];
+    const value = [];
+    for (let n = poll.min; n <= poll.max; n++) value.push(n);
+    const count = value.map((n) => given.filter((x) => x === n).length);
+    return { value, count, share: count.map((n) => given.length ? Math.round(1e3 * n / given.length) / 10 : 0) };
+  }
+  if (poll.kind === "words") {
+    const list = (r.words || []).slice().sort((a, b) => b.count - a.count);
+    return { rank: list.map((_, i) => i + 1), word: list.map((w) => w.word), count: list.map((w) => w.count) };
+  }
   if (poll.kind !== "number") {
     const counts = r.counts || [];
     const votes = poll.options.map((_, i) => counts[i] || 0);
@@ -26104,8 +26144,12 @@ function pollMarkup(poll, view) {
   const v = view || {};
   const state = v.state || "static";
   const numeric = poll.kind === "number";
+  const rated = poll.kind === "rating";
+  const worded = poll.kind === "words";
+  const drawing = numeric || rated || worded;
   const shown = state === "closed" || state === "revealed" || state === "open" && poll.showResults !== "closed";
-  const counting = !numeric && !!v.counts && shown;
+  const counting = !drawing && !!v.counts && shown;
+  const running = state === "open" || state === "closed" || state === "revealed" && !!v.join;
   const total = Math.max(1, v.voters || 0);
   const marked = (numeric ? poll.answer !== null : poll.correct.length > 0) && (state === "revealed" || state === "editor");
   const amount = (n) => (poll.prefix || "") + Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 }) + (poll.suffix || "");
@@ -26119,7 +26163,7 @@ function pollMarkup(poll, view) {
     const columns = poll.options.length > 5 ? 2 : 1;
     for (let size2 = poll.fontSize; size2 > 10; size2--) {
       const room = width - (v.join ? Math.min(width * 0.3, 9.5 * size2) + 1.1 * size2 : 0);
-      if (numeric) {
+      if (drawing) {
         if (lines(poll.question, 0.71 * size2, room) * 1.54 * size2 + 7.2 * size2 <= height) return size2;
         continue;
       }
@@ -26142,8 +26186,7 @@ function pollMarkup(poll, view) {
   const chart = () => {
     const stats = v.stats;
     const drawn = !!stats && (shown || state === "editor");
-    const live = state === "open" || state === "closed" || state === "revealed" && !!v.join;
-    if (!drawn && !live && state !== "editor") {
+    if (!drawn && !running && state !== "editor") {
       const text = marked ? "Answer: " + amount(poll.answer) : "Answer with a number from " + amount(poll.min) + " to " + amount(poll.max);
       return '<div class="pp-poll-range" style="padding:0.6em 0.7em;border:2px solid ' + (marked ? good : line) + ';border-radius:0.45em;text-align:left">' + esc12(text) + "</div>";
     }
@@ -26158,23 +26201,63 @@ function pollMarkup(poll, view) {
     const mark = marked ? '<span data-correct style="position:absolute;top:0;bottom:0;left:' + right + "%;border-left:3px solid " + good + '"><b style="position:absolute;top:0;' + (right > 70 ? "right:0.45em" : "left:0.3em") + ";white-space:nowrap;color:" + good + ';font-size:0.75em;line-height:1.2">✓ ' + esc12(amount(poll.answer)) + "</b></span>" : "";
     return '<div class="pp-poll-chart" style="position:relative;flex:1;min-height:3em;border-bottom:2px solid ' + line + '">' + bars + middle + mark + '</div><div class="pp-poll-axis" style="display:flex;justify-content:space-between;font-size:0.6em;line-height:1.2;opacity:0.7"><span>' + esc12(amount(poll.min)) + "</span><span>" + esc12(amount(poll.max)) + "</span></div>";
   };
+  const instead = (text) => '<div class="pp-poll-range" style="padding:0.6em 0.7em;border:2px solid ' + line + ';border-radius:0.45em;text-align:left">' + esc12(text) + "</div>";
+  const note = (text) => '<span class="pp-poll-note" style="position:absolute;left:0;right:0;top:35%;text-align:center;font-size:0.8em;opacity:0.6">' + esc12(text) + "</span>";
+  const held = state === "open" && poll.showResults === "closed";
+  const ratings = () => {
+    const points = [];
+    for (let n = poll.min; n <= poll.max; n++) points.push(n);
+    const given = v.values && (shown || state === "editor") ? v.values : null;
+    const ends = poll.lowLabel || poll.highLabel ? '<div class="pp-poll-ends" style="display:flex;justify-content:space-between;gap:1em;font-size:0.62em;line-height:1.25;opacity:0.75;text-align:left"><span>' + esc12(poll.lowLabel) + '</span><span style="text-align:right">' + esc12(poll.highLabel) + "</span></div>" : "";
+    if (!given && !running && state !== "editor") {
+      return '<div class="pp-poll-scale" style="display:flex;gap:0.45em">' + points.map((n) => '<b style="display:flex;flex:1;align-items:center;justify-content:center;max-width:2.6em;height:2.6em;border:2px solid ' + accent + ';border-radius:0.5em">' + n + "</b>").join("") + "</div>" + ends;
+    }
+    const counts = points.map((n) => given ? given.filter((x) => x === n).length : 0);
+    const tallest = Math.max(1, ...counts);
+    const columns = points.map((n, i) => '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:0.2em"><div style="position:relative;flex:1;border-bottom:2px solid ' + line + '"><i class="pp-poll-bin" data-count="' + counts[i] + '" style="position:absolute;bottom:0;left:6%;width:88%;height:' + Math.round(92 * counts[i] / tallest) + "%;background:color-mix(in srgb, " + accent + " 60%, transparent);border-radius:0.2em 0.2em 0 0" + (v.sample ? ";opacity:0.45" : "") + '"></i></div><b style="font-size:0.7em;line-height:1.2;text-align:center">' + n + "</b></div>").join("");
+    return '<div class="pp-poll-chart" style="position:relative;flex:1;min-height:3.5em;display:flex;gap:0.35em">' + columns + (held ? note("Answers show when voting closes") : "") + "</div>" + ends;
+  };
+  const cloud = () => {
+    const list = v.words && (shown || state === "editor") ? v.words.slice(0, 60) : [];
+    if (!list.length && !running && state !== "editor") return instead("Answer with a word or short phrase");
+    const top = Math.max(1, ...list.map((w) => w.count));
+    const sizes = list.map((w) => top === 1 ? 1.4 : 0.9 + 1.7 * (Math.sqrt(w.count) - 1) / (Math.sqrt(top) - 1));
+    const box = v.box || [800, 340];
+    const width = box[0] - (v.join ? Math.min(box[0] * 0.3, 9.5 * size) + 1.1 * size : 0);
+    const height = Math.max(3 * size, box[1] - 5 * size);
+    const area = list.reduce((sum, w, i) => sum + (w.word.length * 0.58 + 0.7) * sizes[i] * size * (1.25 * sizes[i] * size), 0);
+    const scale = Math.min(1, Math.sqrt(0.75 * width * height / Math.max(1, area)));
+    const colors = [accent, "inherit", good, "color-mix(in srgb, " + accent + " 55%, currentColor)"];
+    const mix = (text) => {
+      let h = 0;
+      for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) % 100003;
+      return h;
+    };
+    const spans = list.map((w, i) => ({ w, em: Math.min(sizes[i] * scale, width / Math.max(1, w.word.length * 0.62 * size)), key: mix(w.word) })).sort((a, b) => a.key - b.key).map((x) => '<span class="pp-poll-word" data-count="' + x.w.count + '" style="font-size:' + Math.round(x.em * 100) / 100 + "em;font-weight:700;line-height:1.2;max-width:100%;overflow-wrap:anywhere;color:" + colors[x.key % colors.length] + (v.sample ? ";opacity:0.45" : "") + '">' + esc12(x.w.word) + "</span>").join("");
+    const empty = !list.length ? note(held ? "Words show when voting closes" : "Waiting for words") : "";
+    return '<div class="pp-poll-cloud" style="position:relative;flex:1;min-height:3.5em;overflow:hidden;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:baseline;column-gap:0.7em;row-gap:0.1em;text-align:center">' + spans + empty + "</div>";
+  };
   const answers = v.voters == null ? "" : v.voters + (v.voters === 1 ? " answer" : " answers");
+  const average = rated && shown && v.values && v.values.length ? "average " + (v.values.reduce((a, b) => a + b, 0) / v.values.length).toFixed(1) : "";
+  const waiting = worded && v.pending ? v.pending + " waiting for approval" : "";
   const median = numeric && v.stats && v.stats.median !== null && shown ? "median " + amount(v.stats.median) : "";
   const word = (name50, color2) => '<span class="pp-poll-' + name50 + '" style="color:' + color2 + '">' + name50 + "</span>";
   let lead = "";
   let parts = [];
   if (state === "open") {
     lead = "Voting is " + word("open", good);
-    parts = [poll.multiple ? "pick all that apply" : "", answers, median];
+    parts = [poll.multiple ? "pick all that apply" : "", answers, median, average, waiting];
   } else if (state === "closed") {
     lead = "Voting " + word("closed", "#e5484d");
-    parts = [answers, median];
-  } else if (state === "revealed") parts = [numeric && v.join && marked ? "Answer: " + amount(poll.answer) : "", answers, median];
+    parts = [answers, median, average, waiting];
+  } else if (state === "revealed") parts = [numeric && v.join && marked ? "Answer: " + amount(poll.answer) : "", answers, median, average, waiting];
+  else if (state === "editor" && worded) parts = ["Words show here in Live Present", poll.moderate ? "once you approve them" : ""];
+  else if (state === "editor" && rated) parts = ["Ratings show here in Live Present"];
   else if (state === "editor") parts = ["Votes show here in Live Present", poll.multiple ? "several answers allowed" : "", numeric ? "from " + amount(poll.min) + " to " + amount(poll.max) : ""];
   const status = [lead].concat(parts.map(esc12)).filter(Boolean).join(" · ");
   const link = v.viewerUrl ? 'Answer on your phone: <a href="' + esc12(v.viewerUrl) + '" target="_blank" rel="noopener" style="color:inherit">' + esc12(v.viewerUrl.replace(/^https?:\/\//, "")) + "</a>" : "";
   const join = v.join ? '<div class="pp-poll-join" style="flex:none;width:30%;max-width:9.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.3em;text-align:center">' + (v.join.qr ? '<div style="width:100%;aspect-ratio:1;background:#fff;border-radius:0.35em;overflow:hidden">' + v.join.qr + "</div>" : "") + '<div style="font-size:0.55em;line-height:1.3;opacity:0.75;overflow-wrap:anywhere">Scan, or go to<br>' + esc12(v.join.shown) + '</div><div style="font:700 1.15em/1 ui-monospace,Menlo,monospace;letter-spacing:0.12em;text-transform:uppercase">' + esc12(v.join.code) + "</div></div>" : "";
-  return '<div class="pp-poll" data-state="' + state + '" style="box-sizing:border-box;width:100%;height:100%;display:flex;gap:1.1em;font-size:' + size + "px;color:" + (poll.textColor || "var(--px-text, inherit)") + '"><div style="flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:0.45em"><div class="pp-poll-question" style="font-weight:800;font-size:1.28em;line-height:1.2;text-align:left;overflow-wrap:anywhere">' + esc12(poll.question) + "</div>" + (numeric ? chart() : '<div style="display:grid;grid-template-columns:' + (poll.options.length > 5 ? "1fr 1fr" : "1fr") + ';gap:0.35em">' + rows + "</div>") + (status || link ? '<div class="pp-poll-status" style="font-size:0.62em;line-height:1.4;text-align:left;color:color-mix(in srgb, currentColor 75%, transparent)">' + [status, link].filter(Boolean).join(" · ") + "</div>" : "") + "</div>" + join + "</div>";
+  return '<div class="pp-poll" data-state="' + state + '" style="box-sizing:border-box;width:100%;height:100%;display:flex;gap:1.1em;font-size:' + size + "px;color:" + (poll.textColor || "var(--px-text, inherit)") + '"><div style="flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:0.45em"><div class="pp-poll-question" style="font-weight:800;font-size:1.28em;line-height:1.2;text-align:left;overflow-wrap:anywhere">' + esc12(poll.question) + "</div>" + (numeric ? chart() : rated ? ratings() : worded ? cloud() : '<div style="display:grid;grid-template-columns:' + (poll.options.length > 5 ? "1fr 1fr" : "1fr") + ';gap:0.35em">' + rows + "</div>") + (status || link ? '<div class="pp-poll-status" style="font-size:0.62em;line-height:1.4;text-align:left;color:color-mix(in srgb, currentColor 75%, transparent)">' + [status, link].filter(Boolean).join(" · ") + "</div>" : "") + "</div>" + join + "</div>";
 }
 function pollDeckHtml(el, live) {
   const model = pollModel(el);
@@ -26206,8 +26289,8 @@ function pollRuntime(win, config, markup, stats, rows) {
     const poll = polls.get(box.getAttribute("data-poll"));
     if (!poll) return;
     const r = results.get(poll.id) || {};
-    const numbers = r.values ? stats(r.values, poll.model.min, poll.model.max) : null;
-    box.innerHTML = markup(poll.model, { state: stateOf(box, poll), counts: r.counts, voters: r.voters, stats: numbers, join: config.join, box: poll.box });
+    const numbers = poll.model.kind === "number" && r.values ? stats(r.values, poll.model.min, poll.model.max) : null;
+    box.innerHTML = markup(poll.model, { state: stateOf(box, poll), counts: r.counts, voters: r.voters, stats: numbers, values: r.values, words: r.words, pending: r.pending, join: config.join, box: poll.box });
   };
   const graphData = (graph) => {
     const data = {};
@@ -26250,7 +26333,7 @@ function pollRuntime(win, config, markup, stats, rows) {
   const heard = /* @__PURE__ */ new Map();
   win.addEventListener("message", (e) => {
     if (e.source !== win.parent || !e.data || e.data.type !== "parallax-poll-results" || !polls.has(e.data.id)) return;
-    const r = { counts: e.data.counts, values: e.data.values, voters: e.data.voters, state: e.data.state };
+    const r = { counts: e.data.counts, values: e.data.values, words: e.data.words, pending: e.data.pending, voters: e.data.voters, state: e.data.state };
     const said = JSON.stringify(r);
     if (heard.get(e.data.id) === said) return;
     heard.set(e.data.id, said);
@@ -26280,8 +26363,11 @@ var POLL_NOTE = "The answers show here in Live Present";
 var COLUMNS = {
   options: [["option", "integer"], ["label", "text"], ["votes", "integer"], ["share", "float"]],
   answers: [["answer", "float"], ["at_least", "integer"], ["at_most", "integer"]],
-  bins: [["from", "float"], ["to", "float"], ["count", "integer"]]
+  bins: [["from", "float"], ["to", "float"], ["count", "integer"]],
+  ratings: [["value", "integer"], ["count", "integer"], ["share", "float"]],
+  words: [["rank", "integer"], ["word", "text"], ["count", "integer"]]
 };
+var TABLES = { choice: ["options"], number: ["answers", "bins"], rating: ["ratings"], words: ["words"] };
 var pollDataName = (id, table) => `poll:${id}${table === "bins" ? ":bins" : ""}`;
 var slideElements = (presentation, type) => (presentation?.slides || []).flatMap((slide) => (slide.elements || []).filter((el) => el.type === type));
 function pollTables(presentation) {
@@ -26293,7 +26379,7 @@ function pollTables(presentation) {
     seen.add(id);
     const model = pollModel(el);
     const question = model.question.trim() || "A poll";
-    for (const table of model.kind === "number" ? ["answers", "bins"] : ["options"]) {
+    for (const table of TABLES[model.kind]) {
       const name50 = pollDataName(id, table);
       out.push({
         id: name50,

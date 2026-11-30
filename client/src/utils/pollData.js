@@ -2,9 +2,9 @@
 // Copyright (c) 2026 Jessica Birky
 
 // Poll answers as data graphs plot. A graph's data line names a poll's table
-// as its dataset: "poll:<element id>" (a choice poll's options, or a number
-// poll's answers, one a row) or "poll:<element id>:bins" (a number poll's
-// histogram). The editor draws them from made-up answers; a live session's
+// as its dataset: "poll:<element id>" (a choice poll's options, a number
+// poll's answers, one a row, a rating's points or a word cloud's words) or
+// "poll:<element id>:bins" (a number poll's histogram). The editor draws them from made-up answers; a live session's
 // presenter window from the answers as they come in (pollElement.js
 // pollRuntime). Shared by the editor, the decks it and the server build, and
 // the MCP server.
@@ -20,13 +20,19 @@ const COLUMNS = {
   options: [['option', 'integer'], ['label', 'text'], ['votes', 'integer'], ['share', 'float']],
   answers: [['answer', 'float'], ['at_least', 'integer'], ['at_most', 'integer']],
   bins: [['from', 'float'], ['to', 'float'], ['count', 'integer']],
+  ratings: [['value', 'integer'], ['count', 'integer'], ['share', 'float']],
+  words: [['rank', 'integer'], ['word', 'text'], ['count', 'integer']],
 }
+// A poll's tables, by its kind; the first is "poll:<id>"
+const TABLES = { choice: ['options'], number: ['answers', 'bins'], rating: ['ratings'], words: ['words'] }
 
 // The data line that plots each table, as it's first chosen
 export const POLL_LINES = {
   options: { x: 'option', y: 'votes', mark: 'bars' },
   answers: { x: 'at_least', y: 'answer', mark: 'line' },
   bins: { x: 'from', y: 'count', x2: 'to', mark: 'bars' },
+  ratings: { x: 'value', y: 'count', mark: 'bars' },
+  words: { x: 'rank', y: 'count', label: 'word', mark: 'bars' },
 }
 
 export const pollDataName = (id, table) => `poll:${id}${table === 'bins' ? ':bins' : ''}`
@@ -44,7 +50,7 @@ export function pollTables(presentation) {
     seen.add(id)
     const model = pollModel(el)
     const question = model.question.trim() || 'A poll'
-    for (const table of model.kind === 'number' ? ['answers', 'bins'] : ['options']) {
+    for (const table of TABLES[model.kind]) {
       const name = pollDataName(id, table)
       out.push({
         id: name, name, pollId: id, table, model, label: table === 'bins' ? `${question} (histogram)` : question,
@@ -55,8 +61,17 @@ export function pollTables(presentation) {
   return out
 }
 
+const SAMPLE_WORDS = [['curious', 7], ['energy', 5], ['waves', 4], ['clear', 3], ['light', 3], ['surprising', 2], ['more', 2], ['orbit', 1], ['why', 1]]
+
 // Answers made up for the editor, the same each time
 export function sampleResults(model) {
+  if (model.kind === 'words') return { words: SAMPLE_WORDS.map(([word, count]) => ({ word, count })), voters: 14 }
+  if (model.kind === 'rating') {
+    // More toward the upper end of the scale
+    const points = model.max - model.min + 1
+    const values = Array.from({ length: 24 }, (_, i) => model.min + Math.min(points - 1, Math.floor(points * Math.sqrt((i + 0.5) / 24))))
+    return { values, voters: values.length }
+  }
   if (model.kind === 'number') {
     const n = 24
     const span = model.max - model.min
