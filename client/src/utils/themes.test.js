@@ -3,7 +3,7 @@ import { THEME_LIST, themeOf, revealTheme, deckTextFont, deckTextStyles, slidePa
 
 describe('themes', () => {
   it('has reveal’s eleven and Parallax’s own, light and dark', () => {
-    expect(THEME_LIST.map(t => t.id)).toEqual(['black', 'white', 'league', 'beige', 'sky', 'night', 'serif', 'simple', 'solarized', 'moon', 'dracula', 'bauhaus', 'pixel', 'mission', 'turin', 'gutter', 'lemma', 'beamline', 'kourou', 'ledger', 'preprint', 'transit', 'trace', 'prompt', 'zenith', 'quincunx', 'partition', 'holdout', 'separatrix', 'runlevel', 'fanout', 'cell', 'graticule', 'eigenstate', 'mise', 'valence', 'quadrille', 'inspiral', 'parti', 'downforce', 'parallax', 'fabrica', 'manifest', 'regolith', 'equilibrium', 'overtone', 'sheaf', 'cycloid'])
+    expect(THEME_LIST.map(t => t.id)).toEqual(['black', 'white', 'league', 'beige', 'sky', 'night', 'serif', 'simple', 'solarized', 'moon', 'dracula', 'bauhaus', 'pixel', 'mission', 'turin', 'gutter', 'lemma', 'beamline', 'kourou', 'ledger', 'preprint', 'transit', 'trace', 'prompt', 'zenith', 'quincunx', 'partition', 'holdout', 'separatrix', 'runlevel', 'fanout', 'cell', 'graticule', 'eigenstate', 'mise', 'valence', 'quadrille', 'inspiral', 'parti', 'downforce', 'parallax', 'fabrica', 'manifest', 'regolith', 'equilibrium', 'overtone', 'sheaf', 'cycloid', 'blockfall'])
     expect(THEME_LIST.filter(t => !t.dark).map(t => t.id)).toEqual(['white', 'beige', 'sky', 'serif', 'simple', 'solarized', 'bauhaus', 'mission', 'turin', 'gutter', 'lemma', 'kourou', 'ledger', 'preprint', 'transit', 'trace', 'quincunx', 'partition', 'holdout', 'separatrix', 'runlevel', 'fanout', 'cell', 'graticule', 'eigenstate', 'mise', 'valence', 'quadrille', 'inspiral', 'parti', 'parallax', 'fabrica', 'manifest', 'regolith', 'equilibrium', 'overtone', 'sheaf', 'cycloid'])
     expect(themeOf('nope').id).toBe('black')
     expect(themeBackgroundStyle('sky').background).toMatch(/^radial-gradient/)
@@ -136,6 +136,9 @@ describe('themes', () => {
     expect(deckTextFont('', 'cycloid')).toBe("'STIX Two Text', Georgia, serif")
     expect(deckTextStyles(null, 'cycloid')).toMatchObject({ headingFont: "'Cinzel', Georgia, serif", headingWeight: 600, h2Size: 38 })
     expect(slidePalette({}, 'cycloid')).toMatchObject({ text: '#2b3241', heading: '#1f3d73', link: '#235f9e', accent: '#b68a2e', dark: false })
+    expect(deckTextFont('', 'blockfall')).toBe("'Lexend', sans-serif")
+    expect(deckTextStyles(null, 'blockfall')).toMatchObject({ headingFont: "'Rubik', sans-serif", headingWeight: 800, h2Size: 44 })
+    expect(slidePalette({}, 'blockfall')).toMatchObject({ text: '#dfe4f2', heading: '#ffffff', link: '#5cc8ff', accent: '#ffb627', dark: true })
     // Colors of stability: Separatrix's, kept on a light background of a slide's own, and no other theme's
     expect(slidePalette({}, 'separatrix')).toMatchObject({ stable: '#1d5fa8', unstable: '#cf4f1b' })
     expect(slidePalette({ background: { type: 'color', color: '#f0f0e8' } }, 'separatrix')).toMatchObject({ stable: '#1d5fa8', unstable: '#cf4f1b' })

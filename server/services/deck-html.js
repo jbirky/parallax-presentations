@@ -6513,7 +6513,8 @@ var THEME_LIST = [
   { id: "equilibrium", label: "Equilibrium", background: "#fbf9f4", text: "#26323d", heading: "#13212e", link: "#1d6fb8", accent: "#d9502f", dark: false, reveal: "white", font: "'Source Sans 3', sans-serif", textStyles: { bodySize: 27, h1Size: 68, h2Size: 44, h3Size: 30, headingFont: "'Libre Franklin', sans-serif", headingWeight: 800 }, note: "Supply and demand, for economics: a market with its surplus shaded on the title slide and a price settling on its equilibrium on section slides, both drawn in when presented; price and quantity axes around content slides, crossing curves under titles, price-tag kickers and numbered lists, demand and supply colors for comparisons, a Big Number on a price tag, a bar per section in the footer" },
   { id: "overtone", label: "Overtone", background: "#faf8f3", text: "#2f3342", heading: "#171a2b", link: "#16707a", accent: "#d4462c", dark: false, reveal: "white", font: "'Figtree', sans-serif", textStyles: { bodySize: 26, h1Size: 68, h2Size: 46, h3Size: 30, headingFont: "'Playfair Display', Georgia, serif", headingWeight: 700 }, note: "Music theory and acoustics: a string’s first six modes, its harmonics named, on the title slide and the circle of fifths on night section slides, both drawn in when presented; a monochord under titles, notehead bullets, harmonic-marker numbered lists, a tempo-marking Heading 6, a concert-program table, a Big Number under a tuner’s dial, a notehead per section in the footer" },
   { id: "sheaf", label: "Sheaf", background: "#fbf8f2", text: "#3d3439", heading: "#2b2130", link: "#3f6a46", accent: "#b4462b", dark: false, reveal: "white", font: "'Newsreader', Georgia, serif", textStyles: { bodySize: 28, h1Size: 66, h2Size: 46, h3Size: 30, headingFont: "'Fraunces', Georgia, serif", headingWeight: 600 }, note: "Poetry and close reading, autumn and harvest: an evening over the stubble-plains in an arched window on the title slide and across section slides, its barred clouds drifting in when presented; a line-counting rule in the margin, a line scanned in iambs under titles, wheat-grain bullets, stanza numbers in roman, a gloss-card quote, a Big Number under a sheaf, the footer’s sections as stanzas" },
-  { id: "cycloid", label: "Cycloid", background: "#f6f5ef", text: "#2b3241", heading: "#1f3d73", link: "#235f9e", accent: "#b68a2e", dark: false, reveal: "white", font: "'STIX Two Text', Georgia, serif", textStyles: { bodySize: 26, h1Size: 60, h2Size: 38, h3Size: 28, headingFont: "'Cinzel', Georgia, serif", headingWeight: 600 }, note: "Classical mechanics in engraved plates: the brachistochrone race on the title slide and a pendulum dying down on night section slides, both moving when presented; least action (the true path and two varied paths) under titles, bead bullets, Roman-numeral numbered lists, quotes as propositions, a Big Number under a pendulum, a bead on a wire per section in the footer" }
+  { id: "cycloid", label: "Cycloid", background: "#f6f5ef", text: "#2b3241", heading: "#1f3d73", link: "#235f9e", accent: "#b68a2e", dark: false, reveal: "white", font: "'STIX Two Text', Georgia, serif", textStyles: { bodySize: 26, h1Size: 60, h2Size: 38, h3Size: 28, headingFont: "'Cinzel', Georgia, serif", headingWeight: 600 }, note: "Classical mechanics in engraved plates: the brachistochrone race on the title slide and a pendulum dying down on night section slides, both moving when presented; least action (the true path and two varied paths) under titles, bead bullets, Roman-numeral numbered lists, quotes as propositions, a Big Number under a pendulum, a bead on a wire per section in the footer" },
+  { id: "blockfall", label: "Blockfall", background: "#0f1424", text: "#dfe4f2", heading: "#ffffff", link: "#5cc8ff", accent: "#ffb627", dark: true, reveal: "black", font: "'Lexend', sans-serif", textStyles: { bodySize: 26, h1Size: 68, h2Size: 44, h3Size: 30, headingFont: "'Rubik', sans-serif", headingWeight: 800 }, note: "A falling-block puzzle game: a well at night whose piece drops into place on the title slide, a skyline of settled pieces under section titles, a line of cells under titles, glossy cells for bullets, a score panel for the Big Number" }
 ];
 var THEMES = Object.fromEntries(THEME_LIST.map((t) => [t.id, t]));
 function themeOf(id) {
@@ -45443,8 +45444,560 @@ var cycloid_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 }
 `;
 
+// raw:client/src/themes/blockfall.css
+var blockfall_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Copyright (c) 2026 Jessica Birky */
+
+/* The Blockfall theme's stylesheet: a falling-block puzzle game. Slides
+   are the well at night (#0f1424, text #dfe4f2, headings white) on a faint
+   grid of cells, in seven glossy inks: amber (#ffb627, the accent), mint
+   (#2ed3b7), coral (#ff5d5d), sky (#4dabf7; #5cc8ff for links), lime
+   (#94d82d), violet (#9775fa) and pink (#f783ac). Headings in Rubik, text
+   in Lexend, labels and numbers in Martian Mono, code in JetBrains Mono
+   (utils/themes.js: the fonts and the text sizes, which the Themes panel's
+   Text tab can change).
+
+   It's scoped to .deck-theme-blockfall, a class on the editor's canvas and
+   thumbnails, the presented deck's .reveal and the PDF's pages. In the
+   editor and the PDF the slide (.px-slide) carries the class too, so rules
+   about the slide itself name both. The editor loads it with the app
+   (main.jsx); presented decks and the PDF write it into their page
+   (utils/themeCss.js). Presented decks are drawn on reveal.js's black
+   theme.
+
+   The title slide is a well at the right, its stack two rows from clearing,
+   with a next box and a level meter beside it. Presented, a piece falls
+   down the well a row at a time and locks into the gap, once, in under a
+   second; everywhere else (the editor, thumbnails, the PDF, print, reduced
+   motion, reveal's overview) it's already in place. Section slides stand
+   on a skyline of settled pieces along the well's floor, where another
+   piece falls into its slot the same way.
+
+   Content slides carry the well's side wall at the right edge, its lowest
+   cells lit, and under their titles a line of ten cells, filled in a cell
+   at a time when presented. Bullets are cells, a new ink for each item;
+   numbered lists number their cells. A Heading 4 is a kicker in amber
+   capitals after a small piece; a Heading 6 a mint label. A quote is a
+   panel with a column of cells at its left, its bold first words its
+   label; code is a dark slab under a stripe of the seven inks, and tables
+   head their columns with one. The Big Number sits in a score panel. The
+   footer counts levels, and with its sections in sequence, each is a cell:
+   those cleared mint, the current one amber, those to come empty. The
+   pictures are SVG, written into this file as data URIs (built by a script
+   from the theme's design), and stay off slides with a background of
+   their own. */
+
+/* reveal.js: links sky, the arrows and the progress bar too */
+.deck-theme-blockfall {
+  --r-background-color: #0f1424;
+  --r-main-color: #dfe4f2;
+  --r-heading-color: #ffffff;
+  --r-link-color: #5cc8ff;
+  --r-link-color-dark: #2f9fe0;
+  --r-link-color-hover: #ffb627;
+  --r-selection-background-color: #ffb627;
+  --r-selection-color: #0f1424;
+  --bf-board: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='330' height='450' viewBox='0 0 330 450'%3E%3Cdefs%3E%3Csymbol id='a20' viewBox='0 0 20 20'%3E%3Crect x='1.2' y='1.2' width='17.6' height='17.6' rx='3.2' fill='%23ad7c1b'/%3E%3Crect x='1.2' y='1.2' width='17.6' height='15.14' rx='3.2' fill='%23ffb627'/%3E%3Crect x='4.0' y='3.2' width='12.0' height='3.4' rx='1.7' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='c20' viewBox='0 0 20 20'%3E%3Crect x='1.2' y='1.2' width='17.6' height='17.6' rx='3.2' fill='%23ad3f3f'/%3E%3Crect x='1.2' y='1.2' width='17.6' height='15.14' rx='3.2' fill='%23ff5d5d'/%3E%3Crect x='4.0' y='3.2' width='12.0' height='3.4' rx='1.7' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='l20' viewBox='0 0 20 20'%3E%3Crect x='1.2' y='1.2' width='17.6' height='17.6' rx='3.2' fill='%2365931f'/%3E%3Crect x='1.2' y='1.2' width='17.6' height='15.14' rx='3.2' fill='%2394d82d'/%3E%3Crect x='4.0' y='3.2' width='12.0' height='3.4' rx='1.7' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='m20' viewBox='0 0 20 20'%3E%3Crect x='1.2' y='1.2' width='17.6' height='17.6' rx='3.2' fill='%231f8f7c'/%3E%3Crect x='1.2' y='1.2' width='17.6' height='15.14' rx='3.2' fill='%232ed3b7'/%3E%3Crect x='4.0' y='3.2' width='12.0' height='3.4' rx='1.7' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='p20' viewBox='0 0 20 20'%3E%3Crect x='1.2' y='1.2' width='17.6' height='17.6' rx='3.2' fill='%23a85975'/%3E%3Crect x='1.2' y='1.2' width='17.6' height='15.14' rx='3.2' fill='%23f783ac'/%3E%3Crect x='4.0' y='3.2' width='12.0' height='3.4' rx='1.7' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='s20' viewBox='0 0 20 20'%3E%3Crect x='1.2' y='1.2' width='17.6' height='17.6' rx='3.2' fill='%233474a8'/%3E%3Crect x='1.2' y='1.2' width='17.6' height='15.14' rx='3.2' fill='%234dabf7'/%3E%3Crect x='4.0' y='3.2' width='12.0' height='3.4' rx='1.7' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='v20' viewBox='0 0 20 20'%3E%3Crect x='1.2' y='1.2' width='17.6' height='17.6' rx='3.2' fill='%236750aa'/%3E%3Crect x='1.2' y='1.2' width='17.6' height='15.14' rx='3.2' fill='%239775fa'/%3E%3Crect x='4.0' y='3.2' width='12.0' height='3.4' rx='1.7' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3C/defs%3E%3Cdefs%3E%3Cpattern id='g' width='20' height='20' patternUnits='userSpaceOnUse' x='15' y='15'%3E%3Cpath d='M20 0H0V20' fill='none' stroke='%23fff' stroke-opacity='.05'/%3E%3C/pattern%3E%3Csymbol id='b12' viewBox='0 0 60 12'%3E%3Crect width='60' height='12' rx='3' fill='%231f2844'/%3E%3C/symbol%3E%3C/defs%3E%3Crect x='8' y='8' width='214' height='434' rx='9' fill='%230b101d' stroke='%232a3456' stroke-width='2'/%3E%3Crect x='15' y='15' width='200' height='420' fill='url(%23g)'/%3E%3Cuse href='%23a20' x='195' y='315' width='20' height='20'/%3E%3Cuse href='%23s20' x='15' y='335' width='20' height='20'/%3E%3Cuse href='%23a20' x='195' y='335' width='20' height='20'/%3E%3Cuse href='%23s20' x='15' y='355' width='20' height='20'/%3E%3Cuse href='%23p20' x='175' y='355' width='20' height='20'/%3E%3Cuse href='%23a20' x='195' y='355' width='20' height='20'/%3E%3Cuse href='%23s20' x='15' y='375' width='20' height='20'/%3E%3Cuse href='%23s20' x='35' y='375' width='20' height='20'/%3E%3Cuse href='%23m20' x='55' y='375' width='20' height='20'/%3E%3Cuse href='%23p20' x='155' y='375' width='20' height='20'/%3E%3Cuse href='%23p20' x='175' y='375' width='20' height='20'/%3E%3Cuse href='%23p20' x='195' y='375' width='20' height='20'/%3E%3Cuse href='%23v20' x='15' y='395' width='20' height='20'/%3E%3Cuse href='%23m20' x='35' y='395' width='20' height='20'/%3E%3Cuse href='%23m20' x='55' y='395' width='20' height='20'/%3E%3Cuse href='%23l20' x='135' y='395' width='20' height='20'/%3E%3Cuse href='%23l20' x='155' y='395' width='20' height='20'/%3E%3Cuse href='%23c20' x='175' y='395' width='20' height='20'/%3E%3Cuse href='%23c20' x='195' y='395' width='20' height='20'/%3E%3Cuse href='%23v20' x='15' y='415' width='20' height='20'/%3E%3Cuse href='%23v20' x='35' y='415' width='20' height='20'/%3E%3Cuse href='%23m20' x='55' y='415' width='20' height='20'/%3E%3Cuse href='%23c20' x='75' y='415' width='20' height='20'/%3E%3Cuse href='%23l20' x='115' y='415' width='20' height='20'/%3E%3Cuse href='%23l20' x='135' y='415' width='20' height='20'/%3E%3Cuse href='%23c20' x='155' y='415' width='20' height='20'/%3E%3Cuse href='%23c20' x='175' y='415' width='20' height='20'/%3E%3Cuse href='%23l20' x='195' y='415' width='20' height='20'/%3E%3Crect x='236' y='8' width='86' height='86' rx='9' fill='%23161d33' stroke='%232a3456' stroke-width='2'/%3E%3Cuse href='%23v20' x='271' y='35' width='16' height='16'/%3E%3Cuse href='%23v20' x='287' y='35' width='16' height='16'/%3E%3Cuse href='%23v20' x='255' y='51' width='16' height='16'/%3E%3Cuse href='%23v20' x='271' y='51' width='16' height='16'/%3E%3Crect x='236' y='104' width='86' height='150' rx='9' fill='%23161d33' stroke='%232a3456' stroke-width='2'/%3E%3Crect x='249' y='118' width='60' height='12' rx='3' fill='%231f2844'/%3E%3Crect x='249' y='136' width='60' height='12' rx='3' fill='%231f2844'/%3E%3Crect x='249' y='154' width='60' height='12' rx='3' fill='%231f2844'/%3E%3Crect x='249' y='172' width='60' height='12' rx='3' fill='%2394d82d'/%3E%3Crect x='253' y='174' width='52' height='2.5' rx='1.2' fill='%23fff' fill-opacity='.38'/%3E%3Crect x='249' y='190' width='60' height='12' rx='3' fill='%234dabf7'/%3E%3Crect x='253' y='192' width='52' height='2.5' rx='1.2' fill='%23fff' fill-opacity='.38'/%3E%3Crect x='249' y='208' width='60' height='12' rx='3' fill='%232ed3b7'/%3E%3Crect x='253' y='210' width='52' height='2.5' rx='1.2' fill='%23fff' fill-opacity='.38'/%3E%3Crect x='249' y='226' width='60' height='12' rx='3' fill='%23ffb627'/%3E%3Crect x='253' y='228' width='52' height='2.5' rx='1.2' fill='%23fff' fill-opacity='.38'/%3E%3C/svg%3E");
+  --bf-piece: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40' viewBox='0 0 60 40'%3E%3Cdefs%3E%3Csymbol id='a20' viewBox='0 0 20 20'%3E%3Crect x='1.2' y='1.2' width='17.6' height='17.6' rx='3.2' fill='%23ad7c1b'/%3E%3Crect x='1.2' y='1.2' width='17.6' height='15.14' rx='3.2' fill='%23ffb627'/%3E%3Crect x='4.0' y='3.2' width='12.0' height='3.4' rx='1.7' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3C/defs%3E%3Cuse href='%23a20' x='0' y='0' width='20' height='20'/%3E%3Cuse href='%23a20' x='20' y='0' width='20' height='20'/%3E%3Cuse href='%23a20' x='40' y='0' width='20' height='20'/%3E%3Cuse href='%23a20' x='20' y='20' width='20' height='20'/%3E%3C/svg%3E");
+  --bf-skyline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='124' viewBox='0 0 960 124'%3E%3Cdefs%3E%3Csymbol id='a24' viewBox='0 0 24 24'%3E%3Crect x='1.44' y='1.44' width='21.12' height='21.12' rx='3.84' fill='%23ad7c1b'/%3E%3Crect x='1.44' y='1.44' width='21.12' height='18.16' rx='3.84' fill='%23ffb627'/%3E%3Crect x='4.8' y='3.84' width='14.4' height='4.08' rx='2.04' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='c24' viewBox='0 0 24 24'%3E%3Crect x='1.44' y='1.44' width='21.12' height='21.12' rx='3.84' fill='%23ad3f3f'/%3E%3Crect x='1.44' y='1.44' width='21.12' height='18.16' rx='3.84' fill='%23ff5d5d'/%3E%3Crect x='4.8' y='3.84' width='14.4' height='4.08' rx='2.04' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='l24' viewBox='0 0 24 24'%3E%3Crect x='1.44' y='1.44' width='21.12' height='21.12' rx='3.84' fill='%2365931f'/%3E%3Crect x='1.44' y='1.44' width='21.12' height='18.16' rx='3.84' fill='%2394d82d'/%3E%3Crect x='4.8' y='3.84' width='14.4' height='4.08' rx='2.04' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='m24' viewBox='0 0 24 24'%3E%3Crect x='1.44' y='1.44' width='21.12' height='21.12' rx='3.84' fill='%231f8f7c'/%3E%3Crect x='1.44' y='1.44' width='21.12' height='18.16' rx='3.84' fill='%232ed3b7'/%3E%3Crect x='4.8' y='3.84' width='14.4' height='4.08' rx='2.04' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='p24' viewBox='0 0 24 24'%3E%3Crect x='1.44' y='1.44' width='21.12' height='21.12' rx='3.84' fill='%23a85975'/%3E%3Crect x='1.44' y='1.44' width='21.12' height='18.16' rx='3.84' fill='%23f783ac'/%3E%3Crect x='4.8' y='3.84' width='14.4' height='4.08' rx='2.04' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='s24' viewBox='0 0 24 24'%3E%3Crect x='1.44' y='1.44' width='21.12' height='21.12' rx='3.84' fill='%233474a8'/%3E%3Crect x='1.44' y='1.44' width='21.12' height='18.16' rx='3.84' fill='%234dabf7'/%3E%3Crect x='4.8' y='3.84' width='14.4' height='4.08' rx='2.04' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='v24' viewBox='0 0 24 24'%3E%3Crect x='1.44' y='1.44' width='21.12' height='21.12' rx='3.84' fill='%236750aa'/%3E%3Crect x='1.44' y='1.44' width='21.12' height='18.16' rx='3.84' fill='%239775fa'/%3E%3Crect x='4.8' y='3.84' width='14.4' height='4.08' rx='2.04' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3C/defs%3E%3Cg opacity='.5'%3E%3Cuse href='%23v24' x='24' y='0' width='24' height='24'/%3E%3Cuse href='%23v24' x='48' y='0' width='24' height='24'/%3E%3Cuse href='%23s24' x='72' y='0' width='24' height='24'/%3E%3Cuse href='%23p24' x='96' y='0' width='24' height='24'/%3E%3Cuse href='%23p24' x='120' y='0' width='24' height='24'/%3E%3Cuse href='%23p24' x='144' y='0' width='24' height='24'/%3E%3Cuse href='%23l24' x='192' y='0' width='24' height='24'/%3E%3Cuse href='%23l24' x='216' y='0' width='24' height='24'/%3E%3Cuse href='%23l24' x='240' y='0' width='24' height='24'/%3E%3Cuse href='%23v24' x='264' y='0' width='24' height='24'/%3E%3Cuse href='%23s24' x='648' y='0' width='24' height='24'/%3E%3Cuse href='%23s24' x='672' y='0' width='24' height='24'/%3E%3Cuse href='%23c24' x='864' y='0' width='24' height='24'/%3E%3Cuse href='%23m24' x='912' y='0' width='24' height='24'/%3E%3Cuse href='%23m24' x='936' y='0' width='24' height='24'/%3E%3Cuse href='%23v24' x='0' y='24' width='24' height='24'/%3E%3Cuse href='%23v24' x='24' y='24' width='24' height='24'/%3E%3Cuse href='%23s24' x='48' y='24' width='24' height='24'/%3E%3Cuse href='%23s24' x='72' y='24' width='24' height='24'/%3E%3Cuse href='%23m24' x='96' y='24' width='24' height='24'/%3E%3Cuse href='%23m24' x='120' y='24' width='24' height='24'/%3E%3Cuse href='%23p24' x='144' y='24' width='24' height='24'/%3E%3Cuse href='%23l24' x='192' y='24' width='24' height='24'/%3E%3Cuse href='%23a24' x='240' y='24' width='24' height='24'/%3E%3Cuse href='%23v24' x='264' y='24' width='24' height='24'/%3E%3Cuse href='%23v24' x='288' y='24' width='24' height='24'/%3E%3Cuse href='%23v24' x='648' y='24' width='24' height='24'/%3E%3Cuse href='%23s24' x='672' y='24' width='24' height='24'/%3E%3Cuse href='%23s24' x='696' y='24' width='24' height='24'/%3E%3Cuse href='%23c24' x='864' y='24' width='24' height='24'/%3E%3Cuse href='%23m24' x='912' y='24' width='24' height='24'/%3E%3Cuse href='%23m24' x='936' y='24' width='24' height='24'/%3E%3Cuse href='%23m24' x='0' y='48' width='24' height='24'/%3E%3Cuse href='%23m24' x='24' y='48' width='24' height='24'/%3E%3Cuse href='%23s24' x='48' y='48' width='24' height='24'/%3E%3Cuse href='%23p24' x='72' y='48' width='24' height='24'/%3E%3Cuse href='%23m24' x='96' y='48' width='24' height='24'/%3E%3Cuse href='%23m24' x='120' y='48' width='24' height='24'/%3E%3Cuse href='%23a24' x='168' y='48' width='24' height='24'/%3E%3Cuse href='%23a24' x='240' y='48' width='24' height='24'/%3E%3Cuse href='%23a24' x='264' y='48' width='24' height='24'/%3E%3Cuse href='%23v24' x='288' y='48' width='24' height='24'/%3E%3Cuse href='%23m24' x='312' y='48' width='24' height='24'/%3E%3Cuse href='%23m24' x='336' y='48' width='24' height='24'/%3E%3Cuse href='%23l24' x='360' y='48' width='24' height='24'/%3E%3Cuse href='%23l24' x='384' y='48' width='24' height='24'/%3E%3Cuse href='%23l24' x='408' y='48' width='24' height='24'/%3E%3Cuse href='%23l24' x='432' y='48' width='24' height='24'/%3E%3Cuse href='%23m24' x='456' y='48' width='24' height='24'/%3E%3Cuse href='%23m24' x='480' y='48' width='24' height='24'/%3E%3Cuse href='%23l24' x='504' y='48' width='24' height='24'/%3E%3Cuse href='%23l24' x='528' y='48' width='24' height='24'/%3E%3Cuse href='%23l24' x='552' y='48' width='24' height='24'/%3E%3Cuse href='%23l24' x='576' y='48' width='24' height='24'/%3E%3Cuse href='%23m24' x='600' y='48' width='24' height='24'/%3E%3Cuse href='%23m24' x='624' y='48' width='24' height='24'/%3E%3Cuse href='%23v24' x='648' y='48' width='24' height='24'/%3E%3Cuse href='%23v24' x='672' y='48' width='24' height='24'/%3E%3Cuse href='%23s24' x='744' y='48' width='24' height='24'/%3E%3Cuse href='%23s24' x='768' y='48' width='24' height='24'/%3E%3Cuse href='%23m24' x='816' y='48' width='24' height='24'/%3E%3Cuse href='%23m24' x='840' y='48' width='24' height='24'/%3E%3Cuse href='%23c24' x='864' y='48' width='24' height='24'/%3E%3Cuse href='%23p24' x='888' y='48' width='24' height='24'/%3E%3Cuse href='%23p24' x='912' y='48' width='24' height='24'/%3E%3Cuse href='%23p24' x='936' y='48' width='24' height='24'/%3E%3Cuse href='%23m24' x='0' y='72' width='24' height='24'/%3E%3Cuse href='%23m24' x='24' y='72' width='24' height='24'/%3E%3Cuse href='%23p24' x='72' y='72' width='24' height='24'/%3E%3Cuse href='%23p24' x='96' y='72' width='24' height='24'/%3E%3Cuse href='%23p24' x='120' y='72' width='24' height='24'/%3E%3Cuse href='%23a24' x='144' y='72' width='24' height='24'/%3E%3Cuse href='%23a24' x='168' y='72' width='24' height='24'/%3E%3Cuse href='%23a24' x='192' y='72' width='24' height='24'/%3E%3Cuse href='%23a24' x='240' y='72' width='24' height='24'/%3E%3Cuse href='%23m24' x='312' y='72' width='24' height='24'/%3E%3Cuse href='%23m24' x='336' y='72' width='24' height='24'/%3E%3Cuse href='%23l24' x='360' y='72' width='24' height='24'/%3E%3Cuse href='%23l24' x='384' y='72' width='24' height='24'/%3E%3Cuse href='%23l24' x='408' y='72' width='24' height='24'/%3E%3Cuse href='%23l24' x='432' y='72' width='24' height='24'/%3E%3Cuse href='%23m24' x='456' y='72' width='24' height='24'/%3E%3Cuse href='%23m24' x='480' y='72' width='24' height='24'/%3E%3Cuse href='%23l24' x='504' y='72' width='24' height='24'/%3E%3Cuse href='%23l24' x='528' y='72' width='24' height='24'/%3E%3Cuse href='%23l24' x='552' y='72' width='24' height='24'/%3E%3Cuse href='%23l24' x='576' y='72' width='24' height='24'/%3E%3Cuse href='%23m24' x='600' y='72' width='24' height='24'/%3E%3Cuse href='%23m24' x='624' y='72' width='24' height='24'/%3E%3Cuse href='%23v24' x='672' y='72' width='24' height='24'/%3E%3Cuse href='%23s24' x='768' y='72' width='24' height='24'/%3E%3Cuse href='%23s24' x='792' y='72' width='24' height='24'/%3E%3Cuse href='%23m24' x='816' y='72' width='24' height='24'/%3E%3Cuse href='%23m24' x='840' y='72' width='24' height='24'/%3E%3Cuse href='%23c24' x='864' y='72' width='24' height='24'/%3E%3Cuse href='%23p24' x='936' y='72' width='24' height='24'/%3E%3C/g%3E%3Crect y='96' width='960' height='28' fill='%230b101d'/%3E%3Crect y='96' width='960' height='2' fill='%232a3456'/%3E%3C/svg%3E");
+  --bf-sec-piece: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='48' viewBox='0 0 72 48'%3E%3Cdefs%3E%3Csymbol id='l24' viewBox='0 0 24 24'%3E%3Crect x='1.44' y='1.44' width='21.12' height='21.12' rx='3.84' fill='%2365931f'/%3E%3Crect x='1.44' y='1.44' width='21.12' height='18.16' rx='3.84' fill='%2394d82d'/%3E%3Crect x='4.8' y='3.84' width='14.4' height='4.08' rx='2.04' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3C/defs%3E%3Cuse href='%23l24' x='0' y='0' width='24' height='24'/%3E%3Cuse href='%23l24' x='24' y='0' width='24' height='24'/%3E%3Cuse href='%23l24' x='48' y='0' width='24' height='24'/%3E%3Cuse href='%23l24' x='0' y='24' width='24' height='24'/%3E%3C/svg%3E");
+  --bf-wall: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='500' viewBox='0 0 14 500'%3E%3Cdefs%3E%3Csymbol id='a14' viewBox='0 0 14 14'%3E%3Crect x='0.84' y='0.84' width='12.32' height='12.32' rx='2.24' fill='%23ad7c1b'/%3E%3Crect x='0.84' y='0.84' width='12.32' height='10.6' rx='2.24' fill='%23ffb627'/%3E%3Crect x='2.8' y='2.24' width='8.4' height='2.38' rx='1.19' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='c14' viewBox='0 0 14 14'%3E%3Crect x='0.84' y='0.84' width='12.32' height='12.32' rx='2.24' fill='%23ad3f3f'/%3E%3Crect x='0.84' y='0.84' width='12.32' height='10.6' rx='2.24' fill='%23ff5d5d'/%3E%3Crect x='2.8' y='2.24' width='8.4' height='2.38' rx='1.19' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='m14' viewBox='0 0 14 14'%3E%3Crect x='0.84' y='0.84' width='12.32' height='12.32' rx='2.24' fill='%231f8f7c'/%3E%3Crect x='0.84' y='0.84' width='12.32' height='10.6' rx='2.24' fill='%232ed3b7'/%3E%3Crect x='2.8' y='2.24' width='8.4' height='2.38' rx='1.19' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='s14' viewBox='0 0 14 14'%3E%3Crect x='0.84' y='0.84' width='12.32' height='12.32' rx='2.24' fill='%233474a8'/%3E%3Crect x='0.84' y='0.84' width='12.32' height='10.6' rx='2.24' fill='%234dabf7'/%3E%3Crect x='2.8' y='2.24' width='8.4' height='2.38' rx='1.19' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3C/defs%3E%3Crect x='1' y='5' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='21' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='37' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='53' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='69' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='85' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='101' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='117' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='133' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='149' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='165' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='181' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='197' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='213' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='229' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='245' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='261' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='277' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='293' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='309' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='325' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='341' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='357' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='373' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='389' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='405' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Crect x='1' y='421' width='12' height='12' rx='2.2' fill='%231b2340'/%3E%3Cuse href='%23c14' x='0' y='436' width='14' height='14'/%3E%3Cuse href='%23s14' x='0' y='452' width='14' height='14'/%3E%3Cuse href='%23m14' x='0' y='468' width='14' height='14'/%3E%3Cuse href='%23a14' x='0' y='484' width='14' height='14'/%3E%3C/svg%3E");
+  --bf-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='148' height='13' viewBox='0 0 148 13'%3E%3Cdefs%3E%3Csymbol id='a13' viewBox='0 0 13 13'%3E%3Crect x='0.78' y='0.78' width='11.44' height='11.44' rx='2.08' fill='%23ad7c1b'/%3E%3Crect x='0.78' y='0.78' width='11.44' height='9.84' rx='2.08' fill='%23ffb627'/%3E%3Crect x='2.6' y='2.08' width='7.8' height='2.21' rx='1.1' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='c13' viewBox='0 0 13 13'%3E%3Crect x='0.78' y='0.78' width='11.44' height='11.44' rx='2.08' fill='%23ad3f3f'/%3E%3Crect x='0.78' y='0.78' width='11.44' height='9.84' rx='2.08' fill='%23ff5d5d'/%3E%3Crect x='2.6' y='2.08' width='7.8' height='2.21' rx='1.1' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='l13' viewBox='0 0 13 13'%3E%3Crect x='0.78' y='0.78' width='11.44' height='11.44' rx='2.08' fill='%2365931f'/%3E%3Crect x='0.78' y='0.78' width='11.44' height='9.84' rx='2.08' fill='%2394d82d'/%3E%3Crect x='2.6' y='2.08' width='7.8' height='2.21' rx='1.1' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='m13' viewBox='0 0 13 13'%3E%3Crect x='0.78' y='0.78' width='11.44' height='11.44' rx='2.08' fill='%231f8f7c'/%3E%3Crect x='0.78' y='0.78' width='11.44' height='9.84' rx='2.08' fill='%232ed3b7'/%3E%3Crect x='2.6' y='2.08' width='7.8' height='2.21' rx='1.1' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='p13' viewBox='0 0 13 13'%3E%3Crect x='0.78' y='0.78' width='11.44' height='11.44' rx='2.08' fill='%23a85975'/%3E%3Crect x='0.78' y='0.78' width='11.44' height='9.84' rx='2.08' fill='%23f783ac'/%3E%3Crect x='2.6' y='2.08' width='7.8' height='2.21' rx='1.1' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='s13' viewBox='0 0 13 13'%3E%3Crect x='0.78' y='0.78' width='11.44' height='11.44' rx='2.08' fill='%233474a8'/%3E%3Crect x='0.78' y='0.78' width='11.44' height='9.84' rx='2.08' fill='%234dabf7'/%3E%3Crect x='2.6' y='2.08' width='7.8' height='2.21' rx='1.1' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3Csymbol id='v13' viewBox='0 0 13 13'%3E%3Crect x='0.78' y='0.78' width='11.44' height='11.44' rx='2.08' fill='%236750aa'/%3E%3Crect x='0.78' y='0.78' width='11.44' height='9.84' rx='2.08' fill='%239775fa'/%3E%3Crect x='2.6' y='2.08' width='7.8' height='2.21' rx='1.1' fill='%23fff' fill-opacity='.38'/%3E%3C/symbol%3E%3C/defs%3E%3Cuse href='%23a13' x='0' y='0' width='13' height='13'/%3E%3Cuse href='%23m13' x='15' y='0' width='13' height='13'/%3E%3Cuse href='%23c13' x='30' y='0' width='13' height='13'/%3E%3Cuse href='%23s13' x='45' y='0' width='13' height='13'/%3E%3Cuse href='%23l13' x='60' y='0' width='13' height='13'/%3E%3Cuse href='%23v13' x='75' y='0' width='13' height='13'/%3E%3Cuse href='%23p13' x='90' y='0' width='13' height='13'/%3E%3Cuse href='%23a13' x='105' y='0' width='13' height='13'/%3E%3Cuse href='%23m13' x='120' y='0' width='13' height='13'/%3E%3Cuse href='%23c13' x='135' y='0' width='13' height='13'/%3E%3C/svg%3E");
+  --bf-grid: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+
+/* The inks; on a slide with a background of its own, its text color */
+.deck-theme-blockfall.px-slide,
+.deck-theme-blockfall .px-slide { --bf-ink: #ffffff; --bf-text: #dfe4f2; --bf-muted: #98a2c3; --bf-panel: #161d33; --bf-rule: #2a3456; --bf-accent: #ffb627; --bf-link: #5cc8ff; --bf-label: #2ed3b7; --bf-amber: #ffb627; --bf-mint: #2ed3b7; --bf-coral: #ff5d5d; --bf-sky: #4dabf7; --bf-lime: #94d82d; --bf-violet: #9775fa; --bf-pink: #f783ac; }
+.deck-theme-blockfall.px-slide[data-own-background],
+.deck-theme-blockfall .px-slide[data-own-background] { --bf-ink: var(--px-text); --bf-text: var(--px-text); --bf-muted: var(--px-text); --bf-panel: transparent; --bf-rule: var(--px-text); --bf-accent: var(--px-text); --bf-link: var(--px-link, var(--px-text)); --bf-label: var(--px-text); }
+
+/* Content slides: the cells of the grid, and the well's side wall at the
+   right edge, its lowest cells lit */
+.deck-theme-blockfall.px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background])::before,
+.deck-theme-blockfall .px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--bf-wall) 936px 20px / 14px 500px no-repeat, var(--bf-grid);
+}
+.deck-theme-blockfall.px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background]):has(.px-footer)::before,
+.deck-theme-blockfall .px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background]):has(.px-footer)::before { background: var(--bf-wall) 936px -14px / 14px 500px no-repeat, var(--bf-grid); }
+
+/* Headings: Rubik; italic words in amber */
+.deck-theme-blockfall .px-text :is(h1, h2, h3) { letter-spacing: -0.015em !important; line-height: 1.06; }
+.deck-theme-blockfall .px-text :is(h1, h2, h3) em { color: var(--bf-accent); }
+
+/* Under content titles, a line of ten cells */
+.deck-theme-blockfall.px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after,
+.deck-theme-blockfall .px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  content: "";
+  display: block;
+  width: 148px;
+  height: 13px;
+  margin-top: 0.2em;
+  background: var(--bf-line) 0 0 / 148px 13px no-repeat;
+}
+.deck-theme-blockfall .px-text :is(h1, h2)[style*=center]:last-child::after { margin-inline: auto; }
+.deck-theme-blockfall .px-text :is(h1, h2)[style*=right]:last-child::after { margin-left: auto; }
+/* Presented, the line fills in a cell at a time as the slide opens */
+.deck-theme-blockfall.reveal:not(.overview) .slides section.px-slide.present:not([data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  animation: blockfall-fill 0.5s steps(10, end) 0.15s both;
+}
+@keyframes blockfall-fill {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* The title slide: the well at the right, the words at the left, sized to
+   fit their boxes unshrunk (shrinking would move them off their line) */
+.deck-theme-blockfall.px-slide[data-layout=title]:not([data-own-background])::before,
+.deck-theme-blockfall .px-slide[data-layout=title]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--bf-piece) 660px 440px / 60px 40px no-repeat, var(--bf-board) 585px 45px / 330px 450px no-repeat, radial-gradient(300px 280px at 720px 280px, rgba(151, 117, 250, 0.13), transparent), var(--bf-grid);
+}
+/* Presented, the stack is the ::before and the piece the ::after, which
+   falls down the well a row at a time as the slide opens */
+.deck-theme-blockfall.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--bf-board) 585px 45px / 330px 450px no-repeat, radial-gradient(300px 280px at 720px 280px, rgba(151, 117, 250, 0.13), transparent), var(--bf-grid); }
+.deck-theme-blockfall.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 660px;
+  top: 440px;
+  width: 60px;
+  height: 40px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--bf-piece) 0 0 / 60px 40px no-repeat;
+}
+.deck-theme-blockfall.reveal:not(.overview) .slides section.px-slide.present[data-layout=title]:not([data-own-background])::after { animation: blockfall-drop-title 0.8s steps(19, end) 0.05s both; }
+@keyframes blockfall-drop-title {
+  from { transform: translateY(-380px); }
+  to { transform: none; }
+}
+.deck-theme-blockfall.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2),
+.deck-theme-blockfall .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2) {
+  box-sizing: border-box;
+  max-width: 500px;
+  margin: 0 !important;
+  text-align: left !important;
+  font-size: 56px !important;
+  line-height: 1.02;
+  text-shadow: 0.035em 0.045em 0 #232c4a;
+}
+.deck-theme-blockfall.px-slide[data-layout=title] [data-placeholder=title] :is(h1, h2)::after,
+.deck-theme-blockfall .px-slide[data-layout=title] [data-placeholder=title] :is(h1, h2)::after {
+  content: "";
+  display: block;
+  width: 148px;
+  height: 13px;
+  margin: 0.3em 0 0;
+  background: var(--bf-line) 0 0 / 148px 13px no-repeat;
+}
+.deck-theme-blockfall.px-slide[data-layout=title][data-own-background] [data-placeholder=title] :is(h1, h2)[style*=center]::after,
+.deck-theme-blockfall .px-slide[data-layout=title][data-own-background] [data-placeholder=title] :is(h1, h2)[style*=center]::after { margin-inline: auto; }
+/* The subtitle, level with it: the layout's subtitle box starts 60px in
+   from the title's */
+.deck-theme-blockfall.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle],
+.deck-theme-blockfall .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] { margin-left: -60px; }
+.deck-theme-blockfall.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li, h1, h2, h3, h4, h5, h6),
+.deck-theme-blockfall .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li, h1, h2, h3, h4, h5, h6) { max-width: 460px; margin-block: 0 !important; text-align: left !important; }
+.deck-theme-blockfall.px-slide[data-layout=title] [data-placeholder=subtitle] p:first-child,
+.deck-theme-blockfall .px-slide[data-layout=title] [data-placeholder=subtitle] p:first-child { line-height: 1.3; }
+/* The lines after the subtitle's first: who and when, in mono capitals */
+.deck-theme-blockfall.px-slide[data-layout=title] [data-placeholder=subtitle] p + p,
+.deck-theme-blockfall .px-slide[data-layout=title] [data-placeholder=subtitle] p + p {
+  margin-top: 1.5em !important;
+  color: var(--bf-accent) !important;
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-size: 0.5em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Section slides: a skyline of settled pieces on the well's floor */
+.deck-theme-blockfall.px-slide[data-layout=section-header]:not([data-own-background])::before,
+.deck-theme-blockfall .px-slide[data-layout=section-header]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--bf-sec-piece) 792px 440px / 72px 48px no-repeat, var(--bf-skyline) 0 416px / 960px 124px no-repeat, radial-gradient(520px 260px at 480px 230px, rgba(255, 182, 39, 0.07), transparent), var(--bf-grid);
+}
+.deck-theme-blockfall.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--bf-skyline) 0 416px / 960px 124px no-repeat, radial-gradient(520px 260px at 480px 230px, rgba(255, 182, 39, 0.07), transparent), var(--bf-grid); }
+.deck-theme-blockfall.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 792px;
+  top: 440px;
+  width: 72px;
+  height: 48px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--bf-sec-piece) 0 0 / 72px 48px no-repeat;
+}
+.deck-theme-blockfall.reveal:not(.overview) .slides section.px-slide.present[data-layout=section-header]:not([data-own-background])::after { animation: blockfall-drop-section 0.8s steps(19, end) 0.05s both; }
+@keyframes blockfall-drop-section {
+  from { transform: translateY(-456px); }
+  to { transform: none; }
+}
+/* The layout's rule, in amber */
+.deck-theme-blockfall.px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"],
+.deck-theme-blockfall .px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"] { fill: #ffb627; }
+.deck-theme-blockfall.px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2),
+.deck-theme-blockfall .px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2) { text-shadow: 0.035em 0.045em 0 #232c4a; }
+.deck-theme-blockfall.px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li),
+.deck-theme-blockfall .px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li) { color: #b9c1dc !important; }
+
+/* Still for those who'd rather, on paper, and in reveal's overview: the
+   piece in place, in the ::before */
+.deck-theme-blockfall.reveal.overview .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--bf-piece) 660px 440px / 60px 40px no-repeat, var(--bf-board) 585px 45px / 330px 450px no-repeat, radial-gradient(300px 280px at 720px 280px, rgba(151, 117, 250, 0.13), transparent), var(--bf-grid); }
+.deck-theme-blockfall.reveal.overview .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--bf-sec-piece) 792px 440px / 72px 48px no-repeat, var(--bf-skyline) 0 416px / 960px 124px no-repeat, radial-gradient(520px 260px at 480px 230px, rgba(255, 182, 39, 0.07), transparent), var(--bf-grid); }
+.deck-theme-blockfall.reveal.overview .slides section.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background])::after { content: none; }
+/* (reveal.js hides slides' ::before in its overview, with !important) */
+.deck-theme-blockfall.reveal.overview .slides section.px-slide:not([data-own-background])::before { display: block !important; }
+@media print, (prefers-reduced-motion: reduce) {
+  .deck-theme-blockfall.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--bf-piece) 660px 440px / 60px 40px no-repeat, var(--bf-board) 585px 45px / 330px 450px no-repeat, radial-gradient(300px 280px at 720px 280px, rgba(151, 117, 250, 0.13), transparent), var(--bf-grid); }
+  .deck-theme-blockfall.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--bf-sec-piece) 792px 440px / 72px 48px no-repeat, var(--bf-skyline) 0 416px / 960px 124px no-repeat, radial-gradient(520px 260px at 480px 230px, rgba(255, 182, 39, 0.07), transparent), var(--bf-grid); }
+  .deck-theme-blockfall.reveal .slides section.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background])::after { content: none; }
+  .deck-theme-blockfall.reveal .slides section.px-slide [data-placeholder=title] :is(h1, h2)::after,
+  .deck-theme-blockfall.reveal .slides section.px-slide[data-layout=big-number]::after { animation: none !important; }
+}
+
+/* Subtitles: muted */
+.deck-theme-blockfall [data-placeholder=subtitle] :is(p, li) { color: var(--bf-muted) !important; }
+.deck-theme-blockfall.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] p:first-child,
+.deck-theme-blockfall .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] p:first-child { color: #b9c1dc !important; }
+
+/* Body text: room between lines, bold words in white */
+.deck-theme-blockfall .px-text :is(p, li) { line-height: 1.4; }
+.deck-theme-blockfall .px-text strong { color: var(--bf-ink); font-weight: 600; }
+
+/* A Heading 4: a kicker in amber capitals, after a small piece */
+.deck-theme-blockfall .px-text h4 {
+  margin: 0 0 0.6em !important;
+  color: var(--bf-accent) !important;
+  font-family: 'Martian Mono', ui-monospace, monospace !important;
+  font-size: 0.48em;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  line-height: 1.4;
+  text-transform: uppercase !important;
+}
+.deck-theme-blockfall .px-text h4::before {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin: 0 1.5em 0 0;
+  border-radius: 0.07em;
+  vertical-align: 0.3em;
+  background: var(--bf-mint);
+  box-shadow: 0.46em 0 0 var(--bf-mint), 0.92em 0 0 var(--bf-mint), 0.46em 0.46em 0 var(--bf-mint);
+}
+
+/* A Heading 6: a mint label */
+.deck-theme-blockfall .px-text h6 {
+  margin: 0.1em 0 0.5em !important;
+  color: var(--bf-label) !important;
+  font-family: 'Martian Mono', ui-monospace, monospace !important;
+  font-size: 0.46em;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  line-height: 1.4;
+  text-transform: uppercase !important;
+}
+
+/* Bullets: cells, a new ink for each item; then empty cells, then small
+   squares */
+.deck-theme-blockfall .px-text :is(ul, ol) { display: block; }
+.deck-theme-blockfall .px-text ul { list-style: none; padding-left: 1.15em; }
+.deck-theme-blockfall .px-text :is(ul, ol) > li { position: relative; --bf-c: var(--bf-amber); }
+.deck-theme-blockfall .px-text :is(ul, ol) > li + li { margin-top: 0.42em; }
+.deck-theme-blockfall .px-text :is(ul, ol) > li:nth-child(7n+2) { --bf-c: var(--bf-mint); }
+.deck-theme-blockfall .px-text :is(ul, ol) > li:nth-child(7n+3) { --bf-c: var(--bf-coral); }
+.deck-theme-blockfall .px-text :is(ul, ol) > li:nth-child(7n+4) { --bf-c: var(--bf-sky); }
+.deck-theme-blockfall .px-text :is(ul, ol) > li:nth-child(7n+5) { --bf-c: var(--bf-lime); }
+.deck-theme-blockfall .px-text :is(ul, ol) > li:nth-child(7n+6) { --bf-c: var(--bf-violet); }
+.deck-theme-blockfall .px-text :is(ul, ol) > li:nth-child(7n+7) { --bf-c: var(--bf-pink); }
+.deck-theme-blockfall .px-text ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.08em;
+  top: 0.36em;
+  width: 0.58em;
+  height: 0.58em;
+  border-radius: 0.1em;
+  background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)) 50% 0.08em / 64% 0.1em no-repeat, linear-gradient(transparent 82%, rgba(0, 0, 0, 0.3) 82%), var(--bf-c);
+}
+.deck-theme-blockfall .px-text ul ul > li::before { top: 0.42em; width: 0.46em; height: 0.46em; box-sizing: border-box; border: 0.08em solid var(--bf-c); background: transparent; }
+.deck-theme-blockfall .px-text ul ul ul > li::before { top: 0.56em; left: -0.9em; width: 0.22em; height: 0.22em; border: 0; border-radius: 0.04em; background: var(--bf-muted); }
+
+/* Numbered lists: the number in its cell */
+.deck-theme-blockfall .px-text ol { list-style: none; padding-left: 1.8em; }
+.deck-theme-blockfall .px-text ol > li { list-style: none; }
+.deck-theme-blockfall .px-text ol > li::before {
+  content: counter(list-item);
+  position: absolute;
+  left: -2.85em;
+  top: 0.26em;
+  box-sizing: border-box;
+  width: 1.75em;
+  height: 1.75em;
+  border-radius: 0.24em;
+  background: linear-gradient(rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.38)) 50% 0.16em / 70% 0.2em no-repeat, linear-gradient(transparent 84%, rgba(0, 0, 0, 0.28) 84%), var(--bf-c);
+  color: #0f1424;
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-size: 0.6em;
+  font-weight: 700;
+  line-height: 1.75em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Links and citation numbers: sky */
+.deck-theme-blockfall .px-text a { color: var(--bf-link) !important; text-decoration-thickness: 0.05em; text-underline-offset: 0.16em; }
+.deck-theme-blockfall .px-text sup[data-cite] { color: var(--bf-link) !important; }
+
+/* The Comparison layout: the left side sky, the right coral (its boxes and
+   headings come in the app's own indigo and pink) */
+.deck-theme-blockfall.px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(99,102,241,0.1)"],
+.deck-theme-blockfall .px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(99,102,241,0.1)"] { fill: rgba(77, 171, 247, 0.07); }
+.deck-theme-blockfall.px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#6366f1"],
+.deck-theme-blockfall .px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#6366f1"] { stroke: #4dabf7; }
+.deck-theme-blockfall.px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(236,72,153,0.1)"],
+.deck-theme-blockfall .px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(236,72,153,0.1)"] { fill: rgba(255, 93, 93, 0.07); }
+.deck-theme-blockfall.px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#ec4899"],
+.deck-theme-blockfall .px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#ec4899"] { stroke: #ff5d5d; }
+.deck-theme-blockfall.px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#6366f1"], [style*="99, 102, 241"]),
+.deck-theme-blockfall .px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#6366f1"], [style*="99, 102, 241"]) { color: #5cc8ff !important; }
+.deck-theme-blockfall.px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]),
+.deck-theme-blockfall .px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]) { color: #ff7b7b !important; }
+
+/* Shapes' labels, and an equation's, in the text face */
+.deck-theme-blockfall.px-slide text:is([style*="font-family:inherit"], [style*="font-family: inherit"]),
+.deck-theme-blockfall .px-slide text:is([style*="font-family:inherit"], [style*="font-family: inherit"]) { font-family: 'Lexend', sans-serif !important; }
+.deck-theme-blockfall.px-slide .pxeq,
+.deck-theme-blockfall .px-slide .pxeq { font-family: 'Lexend', sans-serif !important; }
+
+/* Inline code: a value in a small panel */
+.deck-theme-blockfall .px-text :not(pre) > code {
+  padding: 0.06em 0.34em 0.1em;
+  border-radius: 4px;
+  background: #1b2440 !important;
+  color: var(--bf-mint);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.82em;
+}
+.deck-theme-blockfall.px-slide[data-own-background] .px-text :not(pre) > code,
+.deck-theme-blockfall .px-slide[data-own-background] .px-text :not(pre) > code { background: transparent !important; color: var(--px-text); outline: 0.06em solid var(--px-text); }
+
+/* Quotes: a panel with a column of cells at its left; bold first words are
+   its label */
+.deck-theme-blockfall .px-text blockquote {
+  position: relative;
+  margin: 0.5em 0 0.6em !important;
+  padding: 0.7em 1em 0.75em 1.5em !important;
+  border: 2px solid var(--bf-rule) !important;
+  border-radius: 12px !important;
+  background: var(--bf-panel) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  color: var(--bf-ink);
+  font-style: normal;
+}
+.deck-theme-blockfall .px-text blockquote::before {
+  content: "";
+  position: absolute;
+  left: 0.5em;
+  top: 0.75em;
+  bottom: 0.75em;
+  width: 0.36em;
+  background: repeating-linear-gradient(var(--bf-amber) 0 0.36em, transparent 0.36em 0.48em);
+  border-radius: 0.06em;
+}
+.deck-theme-blockfall .px-text blockquote :is(p, li) { color: var(--bf-ink) !important; line-height: 1.4; }
+.deck-theme-blockfall .px-text blockquote > p:first-child > strong:first-child {
+  display: block;
+  margin-bottom: 0.35em;
+  color: var(--bf-accent);
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-size: 0.52em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.deck-theme-blockfall .px-text blockquote > :last-child { margin-bottom: 0 !important; }
+.deck-theme-blockfall.px-slide[data-own-background] .px-text blockquote,
+.deck-theme-blockfall .px-slide[data-own-background] .px-text blockquote { background: transparent !important; border-color: var(--px-text) !important; }
+
+/* Code: a dark slab under a stripe of the seven inks, in the theme's inks
+   whichever code theme the deck uses */
+.deck-theme-blockfall :is(pre, pre.hljs) {
+  background: linear-gradient(90deg, #ffb627 0 14.28%, #2ed3b7 0 28.57%, #ff5d5d 0 42.85%, #4dabf7 0 57.14%, #94d82d 0 71.42%, #9775fa 0 85.71%, #f783ac 0) 0 0 / 100% 4px no-repeat, #0a0e1a !important;
+  color: #dfe4f2;
+  border: 1.5px solid #2a3456;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.deck-theme-blockfall :is(pre.hljs, pre code, pre) { font-family: 'JetBrains Mono', monospace !important; font-variant-ligatures: none; }
+.deck-theme-blockfall pre > code.hljs { background: transparent !important; padding: 0 !important; color: inherit; }
+.deck-theme-blockfall .px-text pre { padding: 0.75em 0.85em 0.6em !important; font-size: 0.58em; line-height: 1.55; }
+.deck-theme-blockfall pre [class*=hljs-] { color: #dfe4f2; font-style: normal; font-weight: 400; }
+.deck-theme-blockfall pre :is(.hljs-comment, .hljs-quote) { color: #6f7aa0; font-style: italic; }
+.deck-theme-blockfall pre :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-built_in, .hljs-type) { color: #ff7b7b; }
+.deck-theme-blockfall pre :is(.hljs-string, .hljs-regexp, .hljs-addition) { color: #2ed3b7; }
+.deck-theme-blockfall pre :is(.hljs-number, .hljs-symbol, .hljs-bullet) { color: #ffb627; }
+.deck-theme-blockfall pre :is(.hljs-title, .hljs-section, .hljs-title.class_, .hljs-title.function_) { color: #ffffff; font-weight: 600; }
+.deck-theme-blockfall pre :is(.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-property) { color: #7cc4ff; }
+.deck-theme-blockfall pre :is(.hljs-meta, .hljs-deletion) { color: #b39bff; }
+
+/* Tables: the header in mono capitals over a stripe of the seven inks, rows
+   ruled, the first column in white */
+.deck-theme-blockfall table { border: 0 !important; border-collapse: collapse; background: transparent; }
+.deck-theme-blockfall table :is(td, th) {
+  border: 0 !important;
+  border-bottom: 1px solid var(--bf-rule) !important;
+  background: transparent !important;
+  color: var(--bf-text) !important;
+  font-family: 'Lexend', sans-serif;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.deck-theme-blockfall table tr:first-child :is(td, th) {
+  border-bottom: 0 !important;
+  background: linear-gradient(90deg, #ffb627 0 14.28%, #2ed3b7 0 28.57%, #ff5d5d 0 42.85%, #4dabf7 0 57.14%, #94d82d 0 71.42%, #9775fa 0 85.71%, #f783ac 0) 0 100% / 100% 3px no-repeat !important;
+  padding-bottom: 0.55em !important;
+  color: var(--bf-accent) !important;
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-size: 0.6em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.deck-theme-blockfall table tr:not(:first-child) :is(td, th):first-child { color: var(--bf-ink) !important; font-weight: 600; }
+.deck-theme-blockfall.px-slide[data-own-background] table :is(td, th),
+.deck-theme-blockfall .px-slide[data-own-background] table :is(td, th) { background: transparent !important; color: var(--px-text) !important; border-color: var(--px-text) !important; }
+.deck-theme-blockfall.px-slide[data-own-background] table tr:first-child :is(td, th),
+.deck-theme-blockfall .px-slide[data-own-background] table tr:first-child :is(td, th) { border-bottom: 2px solid var(--px-text) !important; }
+
+/* The Big Number: in a score panel, a line of cells on its top edge (filled
+   in a cell at a time when presented), its unit (inline code or italic
+   words in it) in mono */
+.deck-theme-blockfall.px-slide[data-layout=big-number]:not([data-own-background])::before,
+.deck-theme-blockfall .px-slide[data-layout=big-number]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  left: 130px;
+  top: 64px;
+  width: 700px;
+  height: 232px;
+  box-sizing: border-box;
+  border: 2px solid #2a3456;
+  border-radius: 16px;
+  pointer-events: none;
+  background: radial-gradient(60% 80% at 50% 50%, rgba(255, 182, 39, 0.08), transparent), #131a2e;
+}
+.deck-theme-blockfall.px-slide[data-layout=big-number]:not([data-own-background])::after,
+.deck-theme-blockfall .px-slide[data-layout=big-number]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 406px;
+  top: 57.5px;
+  width: 148px;
+  height: 13px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--bf-line) 0 0 / 148px 13px no-repeat;
+}
+.deck-theme-blockfall.reveal:not(.overview) .slides section.px-slide.present[data-layout=big-number]:not([data-own-background])::after { animation: blockfall-fill 0.5s steps(10, end) 0.1s both; }
+.deck-theme-blockfall.reveal.overview .slides section.px-slide[data-layout=big-number]:not([data-own-background])::after { display: block !important; }
+.deck-theme-blockfall.px-slide[data-layout=big-number] [data-placeholder=title] h1,
+.deck-theme-blockfall .px-slide[data-layout=big-number] [data-placeholder=title] h1 {
+  color: var(--bf-accent) !important;
+  font-weight: 900;
+  letter-spacing: -0.02em !important;
+  line-height: 1.02;
+  text-shadow: 0 0.045em 0 #9a6200;
+  font-variant-numeric: tabular-nums;
+}
+.deck-theme-blockfall.px-slide[data-layout=big-number][data-own-background] [data-placeholder=title] h1,
+.deck-theme-blockfall .px-slide[data-layout=big-number][data-own-background] [data-placeholder=title] h1 { text-shadow: none; }
+.deck-theme-blockfall.px-slide[data-layout=big-number] [data-placeholder=title] h1 :is(code, em),
+.deck-theme-blockfall .px-slide[data-layout=big-number] [data-placeholder=title] h1 :is(code, em) {
+  margin-left: 0.08em;
+  padding: 0 !important;
+  background: none !important;
+  color: var(--bf-muted);
+  font-family: 'Martian Mono', ui-monospace, monospace !important;
+  font-size: 0.26em;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-shadow: none;
+}
+
+/* The footer counts levels; with its sections in sequence, each is a
+   cell: those cleared mint, the current one amber, those to come empty.
+   (The class and the slide both named, to outweigh the presented deck's
+   footer rules.) */
+.deck-theme-blockfall.px-slide .px-footer,
+.deck-theme-blockfall .px-slide .px-footer { padding-inline: 22px !important; color: var(--bf-muted) !important; }
+.deck-theme-blockfall.px-slide .px-footer :is(.px-footer-label, .px-footer-page, .px-footer-section, .px-footer-time),
+.deck-theme-blockfall .px-slide .px-footer :is(.px-footer-label, .px-footer-page, .px-footer-section, .px-footer-time) {
+  color: var(--bf-muted) !important;
+  font-family: 'Martian Mono', ui-monospace, monospace !important;
+  font-size: 9.5px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.deck-theme-blockfall.px-slide .px-footer .px-footer-page,
+.deck-theme-blockfall .px-slide .px-footer .px-footer-page { color: var(--bf-ink) !important; font-weight: 600 !important; font-variant-numeric: tabular-nums; }
+.deck-theme-blockfall.px-slide .px-footer .px-footer-page:not(:empty)::before,
+.deck-theme-blockfall .px-slide .px-footer .px-footer-page:not(:empty)::before { content: "LV "; color: var(--bf-accent); font-weight: 600; }
+.deck-theme-blockfall.px-slide .px-footer .px-footer-sections,
+.deck-theme-blockfall .px-slide .px-footer .px-footer-sections { justify-content: flex-start !important; gap: 16px !important; }
+.deck-theme-blockfall.px-slide .px-footer .px-footer-section,
+.deck-theme-blockfall .px-slide .px-footer .px-footer-section { display: inline-flex; align-items: center; gap: 6px; opacity: 1; }
+.deck-theme-blockfall.px-slide .px-footer .px-footer-section::before,
+.deck-theme-blockfall .px-slide .px-footer .px-footer-section::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border: 1.3px solid currentColor;
+  border-radius: 2px;
+}
+.deck-theme-blockfall.px-slide .px-footer .px-footer-section[data-state=past],
+.deck-theme-blockfall .px-slide .px-footer .px-footer-section[data-state=past] { color: var(--bf-text) !important; }
+.deck-theme-blockfall.px-slide .px-footer .px-footer-section[data-state=past]::before,
+.deck-theme-blockfall .px-slide .px-footer .px-footer-section[data-state=past]::before { border-color: var(--bf-mint); background: var(--bf-mint); }
+.deck-theme-blockfall.px-slide .px-footer .px-footer-section[data-state=current],
+.deck-theme-blockfall .px-slide .px-footer .px-footer-section[data-state=current] { color: var(--bf-accent) !important; font-weight: 600 !important; }
+.deck-theme-blockfall.px-slide .px-footer .px-footer-section[data-state=current]::before,
+.deck-theme-blockfall .px-slide .px-footer .px-footer-section[data-state=current]::before { width: 10px; height: 10px; border-color: var(--bf-amber); background: var(--bf-amber); }
+
+/* The theme's picture in the Themes panel (components/ThemeGallery.jsx):
+   the line of cells under the title */
+.deck-theme-blockfall .theme-swatch-title::after {
+  content: "";
+  display: block;
+  width: 74px;
+  height: 6.5px;
+  margin: 5px auto 0;
+  background: var(--bf-line) 0 0 / 74px 6.5px no-repeat;
+}
+`;
+
 // client/src/utils/themeCss.js
-var SHEETS = { bauhaus: bauhaus_default, pixel: pixel_default, mission: mission_default, turin: turin_default, gutter: gutter_default, lemma: lemma_default, beamline: beamline_default, kourou: kourou_default, ledger: ledger_default, preprint: preprint_default, transit: transit_default, trace: trace_default, prompt: prompt_default, zenith: zenith_default, quincunx: quincunx_default, partition: partition_default, holdout: holdout_default, separatrix: separatrix_default, runlevel: runlevel_default, fanout: fanout_default, cell: cell_default, graticule: graticule_default, eigenstate: eigenstate_default, mise: mise_default, valence: valence_default, quadrille: quadrille_default, inspiral: inspiral_default, parti: parti_default, downforce: downforce_default, parallax: parallax_default, fabrica: fabrica_default, manifest: manifest_default, regolith: regolith_default, equilibrium: equilibrium_default, overtone: overtone_default, sheaf: sheaf_default, cycloid: cycloid_default };
+var SHEETS = { bauhaus: bauhaus_default, pixel: pixel_default, mission: mission_default, turin: turin_default, gutter: gutter_default, lemma: lemma_default, beamline: beamline_default, kourou: kourou_default, ledger: ledger_default, preprint: preprint_default, transit: transit_default, trace: trace_default, prompt: prompt_default, zenith: zenith_default, quincunx: quincunx_default, partition: partition_default, holdout: holdout_default, separatrix: separatrix_default, runlevel: runlevel_default, fanout: fanout_default, cell: cell_default, graticule: graticule_default, eigenstate: eigenstate_default, mise: mise_default, valence: valence_default, quadrille: quadrille_default, inspiral: inspiral_default, parti: parti_default, downforce: downforce_default, parallax: parallax_default, fabrica: fabrica_default, manifest: manifest_default, regolith: regolith_default, equilibrium: equilibrium_default, overtone: overtone_default, sheaf: sheaf_default, cycloid: cycloid_default, blockfall: blockfall_default };
 function deckThemeClass(themeId) {
   return /^[\w-]+$/.test(themeId || "") ? `deck-theme-${themeId}` : "";
 }

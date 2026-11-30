@@ -9,7 +9,8 @@
 // Gutter, Lemma, Beamline, Kourou, Ledger, Preprint, Transit, Trace, Prompt,
 // Zenith, Quincunx, Partition, Holdout, Separatrix, Runlevel, Fanout, Cell,
 // Graticule, Eigenstate, Mise, Valence, Quadrille, Inspiral, Parti, Downforce,
-// Parallax, Fabrica, Manifest, Regolith, Equilibrium, Overtone, Sheaf, Cycloid), which
+// Parallax, Fabrica, Manifest, Regolith, Equilibrium, Overtone, Sheaf, Cycloid,
+// Blockfall), which
 // name the reveal.js theme they're drawn on (`reveal`). A theme is its colors;
 // Parallax's own can also have a font (`font`), which a deck's text is set in
 // until Settings › Font picks one (deckTextFont), text styles (`textStyles`,
@@ -75,6 +76,7 @@ const THEME_LIST = [
   { id: 'overtone', label: 'Overtone', background: '#faf8f3', text: '#2f3342', heading: '#171a2b', link: '#16707a', accent: '#d4462c', dark: false, reveal: 'white', font: "'Figtree', sans-serif", textStyles: { bodySize: 26, h1Size: 68, h2Size: 46, h3Size: 30, headingFont: "'Playfair Display', Georgia, serif", headingWeight: 700 }, note: 'Music theory and acoustics: a string’s first six modes, its harmonics named, on the title slide and the circle of fifths on night section slides, both drawn in when presented; a monochord under titles, notehead bullets, harmonic-marker numbered lists, a tempo-marking Heading 6, a concert-program table, a Big Number under a tuner’s dial, a notehead per section in the footer' },
   { id: 'sheaf', label: 'Sheaf', background: '#fbf8f2', text: '#3d3439', heading: '#2b2130', link: '#3f6a46', accent: '#b4462b', dark: false, reveal: 'white', font: "'Newsreader', Georgia, serif", textStyles: { bodySize: 28, h1Size: 66, h2Size: 46, h3Size: 30, headingFont: "'Fraunces', Georgia, serif", headingWeight: 600 }, note: 'Poetry and close reading, autumn and harvest: an evening over the stubble-plains in an arched window on the title slide and across section slides, its barred clouds drifting in when presented; a line-counting rule in the margin, a line scanned in iambs under titles, wheat-grain bullets, stanza numbers in roman, a gloss-card quote, a Big Number under a sheaf, the footer’s sections as stanzas' },
   { id: 'cycloid', label: 'Cycloid', background: '#f6f5ef', text: '#2b3241', heading: '#1f3d73', link: '#235f9e', accent: '#b68a2e', dark: false, reveal: 'white', font: "'STIX Two Text', Georgia, serif", textStyles: { bodySize: 26, h1Size: 60, h2Size: 38, h3Size: 28, headingFont: "'Cinzel', Georgia, serif", headingWeight: 600 }, note: 'Classical mechanics in engraved plates: the brachistochrone race on the title slide and a pendulum dying down on night section slides, both moving when presented; least action (the true path and two varied paths) under titles, bead bullets, Roman-numeral numbered lists, quotes as propositions, a Big Number under a pendulum, a bead on a wire per section in the footer' },
+  { id: 'blockfall', label: 'Blockfall', background: '#0f1424', text: '#dfe4f2', heading: '#ffffff', link: '#5cc8ff', accent: '#ffb627', dark: true, reveal: 'black', font: "'Lexend', sans-serif", textStyles: { bodySize: 26, h1Size: 68, h2Size: 44, h3Size: 30, headingFont: "'Rubik', sans-serif", headingWeight: 800 }, note: 'A falling-block puzzle game: a well at night whose piece drops into place on the title slide, a skyline of settled pieces under section titles, a line of cells under titles, glossy cells for bullets, a score panel for the Big Number' },
 ]
 
 const THEMES = Object.fromEntries(THEME_LIST.map(t => [t.id, t]))
