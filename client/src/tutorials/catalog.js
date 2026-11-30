@@ -311,6 +311,99 @@ export const TUTORIALS = [
       ['Text and typography', 'tutorials/text-typography'],
     ],
   },
+  {
+    slug: 'collaborators',
+    title: 'Invite collaborators',
+    summary: 'Send an invite link, edit the talk together while seeing who’s where, and remove editors when you’re done. Or give an AI chat app a link of its own.',
+    minutes: 5,
+    uses: ['Invite link', 'Live editing', 'Editors', 'AI collaborators'],
+    cover: 'together',
+    steps: [
+      {
+        shot: 'share-menu',
+        title: 'Open the editors',
+        where: ['Share ▾', 'Editors…'],
+        text: 'Share, beside Present, has three ways to let people in. A share link lets anyone look through the talk. Editors is for people who’ll change it with you. An AI collaborator link is for an AI chat app.',
+        pins: {
+          share: 'Share, at the top right of the editor.',
+          editors: 'Who edits the talk, and the link that invites them.',
+          ai: 'A link for Claude, ChatGPT or another AI chat app (the last step).',
+        },
+      },
+      {
+        shot: 'invite-link',
+        title: 'Turn on the invite link, and send it',
+        where: ['Editors…', 'Turn on invite link'],
+        text: 'Click Turn on invite link, then Copy, and send the link by email or chat. Anyone who opens it while signed in can edit the talk. Their uploads count against your storage, and deleting the talk, share links, presenting live and GitHub stay with you.',
+        pins: {
+          link: 'The invite link.',
+          copy: 'Copies it, to send.',
+          new: 'Replaces the link, if it went somewhere it shouldn’t. The old one stops working.',
+          off: 'Stops the link working for anyone new. People who’ve joined stay.',
+        },
+      },
+      {
+        shot: 'accept',
+        title: 'They accept',
+        where: ['The invite link'],
+        text: 'Whoever opens the link signs in if they aren’t already, and sees whose talk it is. Accept and open makes them an editor and takes them straight to the editor.',
+        pins: {
+          who: 'Who invited them, and to what.',
+          accept: 'Makes them an editor, and opens the talk.',
+        },
+      },
+      {
+        shot: 'shared',
+        title: 'It’s on their dashboard',
+        where: ['Dashboard', 'Shared with you'],
+        text: 'From then on the talk is on their dashboard, under Shared with you, with its owner’s name. When they’re done with it, Leave takes it off.',
+        pins: {
+          section: 'Presentations others invited them to edit.',
+          owner: 'Whose talk it is.',
+          leave: 'Leave: stop editing it, and take it off the dashboard.',
+        },
+      },
+      {
+        shot: 'together',
+        title: 'Edit at the same time',
+        where: ['The editor'],
+        text: 'Everyone editing sees the others’ changes as they’re made, and there’s nothing to save: Saved, beside the title, means everyone has yours. The editor shows who’s here and where: a picture for each person by the title, a dot in their color on the slide they’re on, and an outline on what they’ve selected.',
+        pins: {
+          avatars: 'Who else is editing. Click someone to go to their slide.',
+          selected: 'What Sam has selected, outlined in Sam’s color.',
+          editing: 'Maya is typing in this box, so it stays closed to everyone else until Maya’s done.',
+          dot: 'Claude, an AI collaborator, at work on slide 5.',
+        },
+        tip: 'Undo takes back only your own changes, never anyone else’s.',
+      },
+      {
+        shot: 'people',
+        title: 'See who edits it, and remove someone',
+        where: ['Share ▾', 'Editors…'],
+        text: 'Editors lists everyone who can edit the talk. When the work is done, remove the people who joined, then turn the link off or make a new one: while the old link works, anyone with it can join again.',
+        pins: {
+          owner: 'You, the owner.',
+          editor: 'Someone who joined through the link.',
+          remove: 'Removes them, so they can no longer open the talk.',
+        },
+      },
+      {
+        shot: 'ai',
+        title: 'Or invite an AI',
+        where: ['Share ▾', 'AI collaborator link…'],
+        text: 'An AI collaborator link lets an AI chat app such as Claude or ChatGPT read and change the talk while you talk to it: “tighten slide 4”, “what’s missing?”. Add the link to the app as a connector. The AI shows up like another editor, and a version is saved before each session, so you can undo its changes from History.',
+        pins: {
+          name: 'The name it goes by in the editor.',
+          lasts: 'How long the link works: 7, 30 or 90 days, or until you revoke it.',
+          make: 'Makes the link. Copy it then: it isn’t shown again.',
+        },
+      },
+    ],
+    docs: [
+      ['Editing with others', 'tutorials/editing-with-others'],
+      ['AI collaborators', 'tutorials/ai-collaborators'],
+    ],
+  },
 ]
 
 export const tutorialBySlug = slug => TUTORIALS.find(t => t.slug === slug) || null

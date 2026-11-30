@@ -12,13 +12,23 @@ export const SignedIn = ({ children }) => children
 export const SignedOut = () => null
 export const SignIn = () => null
 
-// The avatar, with its menu left out
+// The avatar, with its menu left out. localStorage 'tutorial-avatar' ("SL
+// #0f9d58": initials and a color) shows someone else signed in.
+function avatar() {
+  try {
+    const [initials, color] = (localStorage.getItem('tutorial-avatar') || '').split(' ')
+    if (initials) return { initials, color: color || '#0f9d58' }
+  } catch { /* the usual one */ }
+  return { initials: 'AR', color: '#1e60ff' }
+}
+
 export function UserButton() {
+  const { initials, color } = avatar()
   return (
     <span aria-hidden="true" style={{
       display: 'inline-grid', placeItems: 'center', width: 32, height: 32, borderRadius: '50%',
-      background: '#1e60ff', color: '#fff', font: '600 13px/1 Inter, sans-serif',
-    }}>AR</span>
+      background: color, color: '#fff', font: '600 13px/1 Inter, sans-serif',
+    }}>{initials}</span>
   )
 }
 UserButton.MenuItems = () => null

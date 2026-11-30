@@ -7,9 +7,10 @@ A function per tutorial takes a capture.Shooter (s.page, s.h, s.shot) and
 names its shots and pins as client/src/tutorials/catalog.js does.
 """
 
+import json
 import re
 
-from harness import ORIGIN
+from harness import ORIGIN, ME, tile
 
 TALK = 'Dark matter in ten minutes'
 
@@ -568,9 +569,174 @@ def custom_themes(s):
     ])
 
 
+# ── Invite collaborators ───────────────────────────────────────────────────
+
+OWNER = {'id': ME['id'], 'name': 'Alex Rivera', 'email': 'alex.rivera@example.org', 'avatarUrl': '', 'role': 'owner'}
+SAM = {'id': 'user_sam', 'name': 'Sam Lee', 'email': 'sam.lee@example.org', 'avatarUrl': '', 'role': 'editor'}
+MAYA = {'id': 'user_maya', 'name': 'Maya Chen', 'email': 'maya.chen@example.org', 'avatarUrl': '', 'role': 'editor'}
+INVITE = '3f9a6c1e-8b2d-4e7a-a5c0-71d4e2b96f08'
+
+
+def element_with(deck, text):
+    """The slide and element whose text holds text, from a saved deck."""
+    for slide in deck['slides']:
+        for el in slide.get('elements') or []:
+            if text in json.dumps(el.get('content', '')):
+                return slide, el
+    raise RuntimeError(f'no element with {text!r}')
+
+
+SAMS = (('Group meeting, November 18', 'Preprint', '2026-11-18T10:00:00Z'),
+        ('Thesis committee update', 'Lemma', '2026-11-12T16:30:00Z'))
+
+
+def collaborators(s):
+    page, h = s.page, s.h
+    # Two talks of Sam's own, for their dashboard later on
+    for title, theme, _ in SAMS:
+        new_deck(page, title, theme=theme)
+        add_layout(page, 'Title Slide')
+        fill(page, 'Click to add title', title)
+        fill(page, 'Click to add subtitle', SAM['name'])
+        page.wait_for_timeout(2500)
+    build_talk(page)
+    by_title = {d.get('title'): d for d in h.decks.values()}
+    deck = by_title[TALK]
+    deck_id = deck['id']
+
+    # Who edits it, and its invite link, as the server keeps them
+    access = {'people': [OWNER], 'token': None}
+    h.extra[f'/api/presentations/{deck_id}/collaborators'] = lambda method, body: {
+        'role': 'owner', 'you': ME['id'], 'people': access['people'], 'inviteToken': access['token'],
+        'teamId': None, 'teamRole': None, 'locked': False, 'lockedMessage': None}
+
+    def invite(method, body):
+        access['token'] = INVITE if method == 'POST' else None
+        return {'inviteToken': access['token']}
+    h.extra[f'/api/presentations/{deck_id}/invite'] = invite
+    h.extra[f'/api/presentations/{deck_id}/ai-links'] = {'links': []}
+
+    # Share › Editors…
+    share = page.get_by_role('button', name='Share', exact=True)
+    share.click()
+    page.wait_for_timeout(300)
+    editors = page.get_by_text('Editors…', exact=True)
+    ai = page.get_by_text('AI collaborator link…', exact=True)
+    s.shot('share-menu', clip=[share, ai, page.get_by_role('button', name='Present', exact=True)], pad=18, min_width=420, pins=[
+        ('share', share),
+        ('editors', editors.locator('xpath=..')),
+        ('ai', ai.locator('xpath=..')),
+    ])
+    editors.click()
+    page.wait_for_timeout(400)
+
+    # The invite link
+    page.get_by_role('button', name='Turn on invite link').click()
+    page.wait_for_timeout(500)
+    dialog = page.get_by_role('dialog', name='Editors')
+    s.shot('invite-link', clip=dialog, pins=[
+        ('link', dialog.get_by_label('Invite link')),
+        ('copy', dialog.get_by_role('button', name='Copy')),
+        ('new', dialog.get_by_role('button', name='New link')),
+        ('off', dialog.get_by_role('button', name='Turn off link')),
+    ])
+    dialog.get_by_role('button', name='Close').click()
+    page.wait_for_timeout(300)
+
+    # Sam opens the link, signed in as themself
+    h.extra[f'/api/invites/{INVITE}'] = {'title': TALK, 'ownerName': OWNER['name'], 'joined': False}
+    h.extra[f'/api/invites/{INVITE}/accept'] = {'id': deck_id, 'title': TALK}
+    page.evaluate("localStorage.setItem('tutorial-avatar', 'SL #0f9d58')")
+    page.goto(f'{ORIGIN}/invite/{INVITE}')
+    accept = page.get_by_role('button', name='Accept and open')
+    accept.wait_for()
+    page.wait_for_timeout(400)
+    card = page.get_by_role('heading', level=1).locator('xpath=..')
+    s.shot('accept', clip=card, pad=40, pins=[
+        ('who', page.get_by_role('heading', level=1)),
+        ('accept', accept),
+    ])
+
+    # On Sam's dashboard, beside presentations of their own
+    sams = [{**tile(by_title[title]), 'updatedAt': when} for title, _, when in SAMS]
+    alexs = {**tile(deck), 'role': 'editor', 'ownerName': OWNER['name'], 'updatedAt': '2026-11-20T15:05:00Z'}
+    h.extra['/api/presentations'] = lambda method, body: sams + [alexs]
+    page.goto(f'{ORIGIN}/dashboard')
+    shared = page.get_by_text('Shared with you', exact=True).first
+    shared.wait_for()
+    page.wait_for_timeout(800)
+    shared_card = page.locator('.presentation-card').filter(has_text='Owned by')
+    mine = page.get_by_text('My presentations', exact=True).first
+    mine.evaluate("el => el.scrollIntoView({ block: 'start' })")
+    page.mouse.wheel(0, -40)
+    page.wait_for_timeout(300)
+    shared_card.hover()
+    page.wait_for_timeout(300)
+    s.shot('shared', clip=[mine, page.locator('.presentation-card').nth(1), shared_card], pad=24, pins=[
+        ('section', shared),
+        ('owner', shared_card.get_by_text('Owned by', exact=False)),
+        ('leave', shared_card.get_by_title('Leave')),
+    ])
+
+    # Back to Alex, editing live with Sam, Maya and an AI
+    del h.extra['/api/presentations']
+    access['people'] = [OWNER, SAM, MAYA]
+    page.evaluate("localStorage.removeItem('tutorial-avatar'); localStorage.setItem('tutorial-live', '1')")
+    h.open_editor(page, deck_id)
+    page.wait_for_function('() => typeof window.__tutorialPeers === "function"')
+    slide, title = element_with(deck, 'Galaxies spin too fast')
+    _, body = element_with(deck, 'Outer stars orbit')
+    lensing, lens_title = element_with(deck, 'Lensing sees it too')
+    page.evaluate('peers => window.__tutorialPeers(peers)', [
+        {'clientId': 101, 'state': {'user': SAM['id'], 'slide': slide['id'], 'selected': [title['id']], 'editing': None}},
+        {'clientId': 102, 'state': {'user': MAYA['id'], 'slide': slide['id'], 'selected': [body['id']], 'editing': body['id']}},
+        {'clientId': 103, 'state': {'ai': {'link': 'link-claude', 'name': 'Claude'}, 'slide': lensing['id'], 'selected': [lens_title['id']]}},
+    ])
+    go_slide(page, deck['slides'].index(slide) + 1)
+    page.locator('body').click(position={'x': 1300, 'y': 160})
+    page.wait_for_timeout(800)
+    canvas = page.locator('.slide-canvas')
+    # Left of the panel on the right, and above the speaker notes
+    s.shot('together', clip=(0, 0, 1190, 770), pins=[
+        ('avatars', page.locator('.presence-avatars')),
+        ('selected', canvas.locator(f'[data-element-id="{title["id"]}"]')),
+        ('editing', canvas.get_by_text('Maya Chen is editing', exact=True)),
+        ('dot', page.locator('.slide-list [role="img"][aria-label^="Here:"]').last),
+    ])
+
+    # Who edits it
+    share.click()
+    page.wait_for_timeout(300)
+    page.get_by_text('Editors…', exact=True).click()
+    page.wait_for_timeout(500)
+    dialog = page.get_by_role('dialog', name='Editors')
+    rows = dialog.locator('li')
+    s.shot('people', clip=dialog, pins=[
+        ('owner', rows.nth(0)),
+        ('editor', rows.nth(1)),
+        ('remove', dialog.get_by_role('button', name=f'Remove {SAM["name"]}')),
+    ])
+    dialog.get_by_role('button', name='Close').click()
+    page.wait_for_timeout(300)
+
+    # An AI collaborator link
+    share.click()
+    page.wait_for_timeout(300)
+    page.get_by_text('AI collaborator link…', exact=True).click()
+    dialog = page.get_by_role('dialog', name='AI collaborator links')
+    dialog.wait_for()
+    page.wait_for_timeout(400)
+    s.shot('ai', clip=dialog, pins=[
+        ('name', dialog.get_by_placeholder('Claude')),
+        ('lasts', dialog.locator('select')),
+        ('make', dialog.get_by_role('button', name='Make link')),
+    ])
+
+
 TUTORIALS = {
     'first-talk': first_talk,
     'citations': citations,
     'present-share': present_share,
     'custom-themes': custom_themes,
+    'collaborators': collaborators,
 }
