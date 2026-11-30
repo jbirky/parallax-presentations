@@ -1,10 +1,13 @@
 <div align="center">
 
-<a href="https://parallax-presentations.com">
-  <img src="client/public/social/parallax.jpg" alt="Parallax: interactive slides for complex concepts" width="820">
-</a>
-
-# Parallax
+<h1>
+  <a href="https://parallax-presentations.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
+      <img src=".github/assets/logo-light.svg" alt="Parallax" height="72">
+    </picture>
+  </a>
+</h1>
 
 **Presentations for science and teaching.**<br>
 Click-and-type slides with LaTeX, live graphs and diagrams, built on reveal.js.
