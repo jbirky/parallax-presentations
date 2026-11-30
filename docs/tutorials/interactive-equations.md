@@ -1,4 +1,4 @@
-# Interactive Equations
+# Interactive equations
 
 Explain an equation one piece at a time. Mark parts of it as terms, give each a color, a label and a short explanation, and when presenting each press of → colors the next term, dims the rest and labels it. Readers of a shared deck can point at a term to see what it means.
 

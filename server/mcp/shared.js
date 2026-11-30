@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js
+// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/opticsDiagram.js, client/src/utils/ganttChart.js, client/src/utils/musicNotation.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js
 // and what they import; edit those, then run the script.
 
 var __create = Object.create;
@@ -250,16 +250,16 @@ var require_parse = __commonJS({
         return pre;
       }, {});
     }
-    function parse51(str7) {
+    function parse51(str8) {
       var state, res, i, m, a;
-      if (str7 === void 0) {
+      if (str8 === void 0) {
         return [];
       }
-      if (typeof str7 === "number") {
-        return [str7 + ""];
+      if (typeof str8 === "number") {
+        return [str8 + ""];
       }
-      if (typeof str7 !== "string") {
-        return [str7];
+      if (typeof str8 !== "string") {
+        return [str8];
       }
       res = [];
       state = {
@@ -271,19 +271,19 @@ var require_parse = __commonJS({
         "font-family": {}
       };
       while (true) {
-        i = str7.search(token);
+        i = str8.search(token);
         if (i === -1) {
-          res.push(["tspan", dump(state), xscape(str7)]);
+          res.push(["tspan", dump(state), xscape(str8)]);
           return res;
         }
         if (i > 0) {
-          a = str7.slice(0, i);
+          a = str8.slice(0, i);
           res.push(["tspan", dump(state), xscape(a)]);
         }
-        m = str7.match(token)[0];
+        m = str8.match(token)[0];
         update(state, trans[m]);
-        str7 = str7.slice(i + m.length);
-        if (str7.length === 0) {
+        str8 = str8.slice(i + m.length);
+        if (str8.length === 0) {
           return res;
         }
       }
@@ -297,10 +297,10 @@ var require_reparse = __commonJS({
   "node_modules/tspan/lib/reparse.js"(exports2, module2) {
     "use strict";
     var parse51 = require_parse();
-    function deDash(str7) {
-      var m = str7.match(/(\w+)-(\w)(\w+)/);
+    function deDash(str8) {
+      var m = str8.match(/(\w+)-(\w)(\w+)/);
       if (m === null) {
-        return str7;
+        return str8;
       }
       var newStr = m[1] + m[2].toUpperCase() + m[3];
       return newStr;
@@ -319,8 +319,8 @@ var require_reparse = __commonJS({
         newAttr.key = i;
         return $(tag, newAttr, body);
       }
-      return function(str7) {
-        return parse51(str7).map(reTspan);
+      return function(str8) {
+        return parse51(str8).map(reTspan);
       };
     }
     module2.exports = reparse;
@@ -1850,7 +1850,7 @@ var require_render2 = __commonJS({
       // 'hsl(215,100%,50%)'
     };
     var typeStyle = (t) => colors[t] !== void 0 ? ";fill:" + colors[t] : "";
-    var norm = (obj, other) => Object.assign(
+    var norm3 = (obj, other) => Object.assign(
       Object.keys(obj).reduce((prev, key) => {
         const val = Number(obj[key]);
         const valInt = isNaN(val) ? 0 : Math.round(val);
@@ -1879,17 +1879,17 @@ var require_render2 = __commonJS({
       }
       return ["g", tt(round(x), round(y)), ["text", props].concat(tspan.parse(body))];
     };
-    var hline = (len2, x, y) => ["line", norm({ x1: x, x2: x + len2, y1: y, y2: y })];
-    var vline = (len2, x, y) => ["line", norm({ x1: x, x2: x, y1: y, y2: y + len2 })];
-    var getLabel = (val, x, y, step, len2, rotate) => {
+    var hline = (len4, x, y) => ["line", norm3({ x1: x, x2: x + len4, y1: y, y2: y })];
+    var vline = (len4, x, y) => ["line", norm3({ x1: x, x2: x, y1: y, y2: y + len4 })];
+    var getLabel = (val, x, y, step, len4, rotate) => {
       if (typeof val !== "number") {
         return text(val, x, y, rotate);
       }
       const res = ["g", {}];
-      for (let i = 0; i < len2; i++) {
+      for (let i = 0; i < len4; i++) {
         res.push(text(
           val >> i & 1,
-          x + step * (len2 / 2 - i - 0.5),
+          x + step * (len4 / 2 - i - 0.5),
           y
         ));
       }
@@ -1954,7 +1954,7 @@ var require_render2 = __commonJS({
           if (!(opt.compact && e.type === void 0)) {
             blanks.push(["rect", Object.assign(
               {},
-              norm({
+              norm3({
                 x: step * (vflip ? lsbm : mod - msbm - 1),
                 width: step * (msbm - lsbm + 1),
                 height
@@ -1991,7 +1991,7 @@ var require_render2 = __commonJS({
       let x = width / 2 - Object.keys(legend).length / 2 * (legendSquarePadding + legendNamePadding);
       for (const key in legend) {
         const value = legend[key];
-        items.push(["rect", norm({
+        items.push(["rect", norm3({
           x,
           width: 12,
           height: 12
@@ -2859,7 +2859,7 @@ var require_render_marks = __commonJS({
       }
       return [];
     }
-    function ticktock(cxt, ref1, ref2, x, dx, y, len2) {
+    function ticktock(cxt, ref1, ref2, x, dx, y, len4) {
       let offset;
       let L = [];
       if (cxt[ref1] === void 0 || cxt[ref1][ref2] === void 0) {
@@ -2871,7 +2871,7 @@ var require_render_marks = __commonJS({
       } else if (typeof val === "number" || typeof val === "boolean") {
         offset = Number(val);
         val = [];
-        for (let i = 0; i < len2; i += 1) {
+        for (let i = 0; i < len4; i += 1) {
           val.push(i + offset);
         }
       }
@@ -2883,7 +2883,7 @@ var require_render_marks = __commonJS({
           if (isNaN(offset)) {
             L = val;
           } else {
-            for (let i = 0; i < len2; i += 1) {
+            for (let i = 0; i < len4; i += 1) {
               L[i] = i + offset;
             }
           }
@@ -2899,7 +2899,7 @@ var require_render_marks = __commonJS({
             L = val;
           } else {
             offset = step * offset;
-            for (let i = 0; i < len2; i += 1) {
+            for (let i = 0; i < len4; i += 1) {
               L[i] = (step * i + offset).toFixed(dp);
             }
           }
@@ -2914,7 +2914,7 @@ var require_render_marks = __commonJS({
         "text-anchor": "middle",
         "xml:space": "preserve"
       }];
-      for (let i = 0; i < len2; i += 1) {
+      for (let i = 0; i < len4; i += 1) {
         if (cxt[ref1] && cxt[ref1].every && (i + offset) % cxt[ref1].every != 0) {
           continue;
         }
@@ -3112,11 +3112,11 @@ var require_text_width = __commonJS({
   "node_modules/wavedrom/lib/text-width.js"(exports2, module2) {
     "use strict";
     var charWidth = require_char_width();
-    module2.exports = function(str7, size) {
+    module2.exports = function(str8, size) {
       size = size || 11;
       let width = 0;
-      for (let i = 0; i < str7.length; i++) {
-        const c = str7.charCodeAt(i);
+      for (let i = 0; i < str8.length; i++) {
+        const c = str8.charCodeAt(i);
         let w = charWidth.chars[c];
         if (w === void 0) {
           w = charWidth.other;
@@ -3544,8 +3544,8 @@ var require_render_over_under = __commonJS({
           { style: "stroke-width:3" }
         )];
         const arr = el[key].split("");
-        arr.map(function(dot2, i) {
-          if (dot2 !== "." && start !== void 0) {
+        arr.map(function(dot4, i) {
+          if (dot4 !== "." && start !== void 0) {
             res = res.concat(line(i));
             if (key === "over") {
               res.push(["path", {
@@ -3554,11 +3554,11 @@ var require_render_over_under = __commonJS({
               }]);
             }
           }
-          if (dot2 === "0") {
+          if (dot4 === "0") {
             start = void 0;
-          } else if (dot2 !== ".") {
+          } else if (dot4 !== ".") {
             start = i;
-            color = colors[dot2] || colors[1];
+            color = colors[dot4] || colors[1];
           }
         });
         if (start !== void 0) {
@@ -3740,7 +3740,7 @@ var require_render_signal = __commonJS({
       const content = parseWaveLanes(ret.lanes, lane);
       const waveLanes = renderWaveLane(content, index, lane);
       const waveGroups = renderGroups(ret.groups, index, lane);
-      const xmax = waveLanes.glengths.reduce((res, len2, i) => Math.max(res, len2 + ret.width[i]), 0);
+      const xmax = waveLanes.glengths.reduce((res, len4, i) => Math.max(res, len4 + ret.width[i]), 0);
       lane.xg = Math.ceil((xmax - lane.tgo) / lane.xs) * lane.xs;
       return insertSVGTemplate(
         index,
@@ -5061,23 +5061,23 @@ var require_util2 = __commonJS({
     exports2.urlGenerate = urlGenerate;
     var MAX_CACHED_INPUTS = 32;
     function lruMemoize(f) {
-      var cache3 = [];
+      var cache4 = [];
       return function(input) {
-        for (var i = 0; i < cache3.length; i++) {
-          if (cache3[i].input === input) {
-            var temp = cache3[0];
-            cache3[0] = cache3[i];
-            cache3[i] = temp;
-            return cache3[0].result;
+        for (var i = 0; i < cache4.length; i++) {
+          if (cache4[i].input === input) {
+            var temp = cache4[0];
+            cache4[0] = cache4[i];
+            cache4[i] = temp;
+            return cache4[0].result;
           }
         }
         var result = f(input);
-        cache3.unshift({
+        cache4.unshift({
           input,
           result
         });
-        if (cache3.length > MAX_CACHED_INPUTS) {
-          cache3.pop();
+        if (cache4.length > MAX_CACHED_INPUTS) {
+          cache4.pop();
         }
         return result;
       };
@@ -5358,8 +5358,8 @@ var require_util2 = __commonJS({
       return strcmp(mappingA.name, mappingB.name);
     }
     exports2.compareByGeneratedPositionsInflated = compareByGeneratedPositionsInflated;
-    function parseSourceMapInput(str7) {
-      return JSON.parse(str7.replace(/^\)]}'[^\n]*\n/, ""));
+    function parseSourceMapInput(str8) {
+      return JSON.parse(str8.replace(/^\)]}'[^\n]*\n/, ""));
     }
     exports2.parseSourceMapInput = parseSourceMapInput;
     function computeSourceURL(sourceRoot, sourceURL, sourceMapURL) {
@@ -5401,7 +5401,7 @@ var require_array_set = __commonJS({
     }
     ArraySet.fromArray = function ArraySet_fromArray(aArray, aAllowDuplicates) {
       var set = new ArraySet();
-      for (var i = 0, len2 = aArray.length; i < len2; i++) {
+      for (var i = 0, len4 = aArray.length; i < len4; i++) {
         set.add(aArray[i], aAllowDuplicates);
       }
       return set;
@@ -5717,7 +5717,7 @@ var require_source_map_generator = __commonJS({
       var nameIdx;
       var sourceIdx;
       var mappings = this._mappings.toArray();
-      for (var i = 0, len2 = mappings.length; i < len2; i++) {
+      for (var i = 0, len4 = mappings.length; i < len4; i++) {
         mapping = mappings[i];
         next = "";
         if (mapping.generatedLine !== previousGeneratedLine) {
@@ -5810,6 +5810,8 @@ __export(shared_exports, {
   FORCE_KINDS: () => FORCE_KINDS,
   FREEBODY_FIELDS: () => FREEBODY_FIELDS,
   FREEBODY_TEMPLATES: () => FREEBODY_TEMPLATES,
+  GANTT_FIELDS: () => GANTT_FIELDS,
+  GANTT_TEMPLATES: () => GANTT_TEMPLATES,
   GEO: () => GEO,
   GEOMETRY_FIELDS: () => GEOMETRY_FIELDS,
   GEOMETRY_SIZE: () => GEOMETRY_SIZE,
@@ -5831,6 +5833,10 @@ __export(shared_exports, {
   MAX_TERMS: () => MAX_TERMS,
   MAX_THEME_CSS: () => MAX_THEME_CSS,
   MIN_SIZE: () => MIN_SIZE,
+  MUSIC_FIELDS: () => MUSIC_FIELDS,
+  MUSIC_TEMPLATES: () => MUSIC_TEMPLATES,
+  OPTICS_FIELDS: () => OPTICS_FIELDS,
+  OPTICS_TEMPLATES: () => OPTICS_TEMPLATES,
   PERIODIC_FIELDS: () => PERIODIC_FIELDS,
   PT: () => PT,
   PlotError: () => PlotError,
@@ -5870,15 +5876,29 @@ __export(shared_exports, {
   flowWarnings: () => flowWarnings,
   freebodyBox: () => freebodyBox,
   freebodyModel: () => freebodyModel,
+  ganttBox: () => ganttBox,
+  ganttModel: () => ganttModel,
+  ganttStepCount: () => ganttStepCount,
   geometryFromTemplate: () => geometryFromTemplate,
   geometryModel: () => geometryModel,
+  layoutMusic: () => layoutMusic,
   logicBox: () => logicBox,
   logicModel: () => logicModel,
   looseEnds: () => looseEnds,
   mergeBibliography: () => mergeBibliography,
+  musicBox: () => musicBox,
+  musicModel: () => musicModel,
+  musicProblem: () => musicProblem,
+  musicStepCount: () => musicStepCount,
+  opticsBox: () => opticsBox,
+  opticsFromTemplate: () => opticsFromTemplate,
+  opticsModel: () => opticsModel,
+  opticsReadout: () => opticsReadout,
+  opticsStepCount: () => opticsStepCount,
   panelNamed: () => panelNamed,
   panelPlot: () => panelPlot,
   parseBibtex: () => parseBibtex,
+  parseGantt: () => parseGantt,
   parseTiming: () => parseTiming,
   periodicBox: () => periodicBox,
   plainText: () => plainText,
@@ -6028,9 +6048,9 @@ function topLevel(s, test) {
 function splitTop(s, test) {
   const parts = [];
   let from = 0;
-  for (const { at, len: len2 } of topLevel(s, test)) {
+  for (const { at, len: len4 } of topLevel(s, test)) {
     parts.push(s.slice(from, at));
-    from = at + len2;
+    from = at + len4;
   }
   parts.push(s.slice(from));
   return parts;
@@ -6047,8 +6067,8 @@ function parseKeyval(s) {
 }
 var RELATIVE = { textwidth: "tw", linewidth: "tw", columnwidth: "tw", hsize: "tw", paperwidth: "pw", textheight: "th", vsize: "th", paperheight: "ph" };
 var MM = { cm: 10, mm: 1, in: 25.4, pt: 0.35146, bp: 0.35278, pc: 4.2175, dd: 0.376, cc: 4.512, em: 3.87, ex: 1.7 };
-function parseLength(str7) {
-  const t = String(str7 || "").replace(/\s+/g, "");
+function parseLength(str8) {
+  const t = String(str8 || "").replace(/\s+/g, "");
   const r = /^(-?[\d.]*)\\([a-z]+)$/.exec(t);
   if (r && RELATIVE[r[2]]) return { v: r[1] === "" ? 1 : r[1] === "-" ? -1 : parseFloat(r[1]), unit: RELATIVE[r[2]] };
   const u = /^(-?[\d.]+)([a-z]{2})$/.exec(t);
@@ -6106,7 +6126,7 @@ function mathEnd(s, i, display) {
   return s.length;
 }
 function resolveOverlays(s, frameDefault = null) {
-  let counter = 1, steps = 1;
+  let counter = 1, steps2 = 1;
   const lists = [];
   let out = "", i = 0;
   const resolve = (spec2) => {
@@ -6116,7 +6136,7 @@ function resolveOverlays(s, frameDefault = null) {
       return String((sign === "+" ? counter : counter - 1) + (off ? +off : 0));
     });
     if (plus) counter++;
-    for (const n of r.split("|")[0].match(/\d+/g) || []) steps = Math.max(steps, +n);
+    for (const n of r.split("|")[0].match(/\d+/g) || []) steps2 = Math.max(steps2, +n);
     return r;
   };
   while (i < s.length) {
@@ -6147,7 +6167,7 @@ function resolveOverlays(s, frameDefault = null) {
       if (o && /^\s*\d+\s*$/.test(o.content)) counter = +o.content;
       else counter++;
       out += `\\pause[${counter}]`;
-      steps = Math.max(steps, counter);
+      steps2 = Math.max(steps2, counter);
       i = o ? o.end : cmd.end;
       continue;
     }
@@ -6204,7 +6224,7 @@ function resolveOverlays(s, frameDefault = null) {
     out += s.slice(i, cmd.end);
     i = cmd.end;
   }
-  return { text: out, steps };
+  return { text: out, steps: steps2 };
 }
 var VERBATIM_ENV = /^\\begin\{(verbatim\*?|Verbatim|BVerbatim|lstlisting|minted|semiverbatim)\}/;
 function stripComments(src, verbatim) {
@@ -6816,7 +6836,7 @@ function inline(s, marks, runs, ix) {
     flush();
     m = { ...m, ...changes };
   };
-  const sub2 = (src, mm) => {
+  const sub4 = (src, mm) => {
     flush();
     inline(src, mm, runs, ix);
   };
@@ -6835,7 +6855,7 @@ function inline(s, marks, runs, ix) {
     }
     if (c === "{") {
       const g = readGroup(s, i);
-      sub2(g.content, m);
+      sub4(g.content, m);
       i = g.end;
       continue;
     }
@@ -6960,12 +6980,12 @@ function inline(s, marks, runs, ix) {
         if (name50 === "hyperlink" || name50 === "hypertarget") {
           const b = reqArg(s, a.end);
           if (b) {
-            sub2(b.content, m);
+            sub4(b.content, m);
             i = b.end;
             continue;
           }
         }
-        sub2(a.content, STYLED[name50](m));
+        sub4(a.content, STYLED[name50](m));
         i = a.end;
         continue;
       }
@@ -6975,7 +6995,7 @@ function inline(s, marks, runs, ix) {
       const col = reqArg(s, model ? model.end : j);
       const a = col && reqArg(s, col.end);
       if (a) {
-        sub2(a.content, { ...m, color: resolveColor(col.content, st.doc.colors, model?.content) || m.color });
+        sub4(a.content, { ...m, color: resolveColor(col.content, st.doc.colors, model?.content) || m.color });
         i = a.end;
         continue;
       }
@@ -6984,7 +7004,7 @@ function inline(s, marks, runs, ix) {
       const url = reqArg(s, j);
       const a = url && reqArg(s, url.end);
       if (a) {
-        sub2(a.content, { ...m, href: url.content.trim() });
+        sub4(a.content, { ...m, href: url.content.trim() });
         i = a.end;
         continue;
       }
@@ -7058,22 +7078,22 @@ function inline(s, marks, runs, ix) {
         const b = reqArg(s, a.end);
         const d = name50 === "temporal" && b ? reqArg(s, b.end) : null;
         if (name50 === "alt" && b) {
-          sub2(a.content, { ...m, vis: intersect(m.vis, spec2) });
-          sub2(b.content, { ...m, vis: intersect(m.vis, spec2 ? complement(spec2, false) : { ranges: [], reserve: false }) });
+          sub4(a.content, { ...m, vis: intersect(m.vis, spec2) });
+          sub4(b.content, { ...m, vis: intersect(m.vis, spec2 ? complement(spec2, false) : { ranges: [], reserve: false }) });
           i = b.end;
           continue;
         }
         if (d && spec2) {
           const lo = firstStep(spec2), hi = Math.max(...spec2.ranges.map((r) => r[1]));
-          sub2(a.content, { ...m, vis: intersect(m.vis, lo > 1 ? { ranges: [[1, lo - 1]], reserve: false } : { ranges: [], reserve: false }) });
-          sub2(b.content, { ...m, vis: intersect(m.vis, { ...spec2, reserve: false }) });
-          sub2(d.content, { ...m, vis: intersect(m.vis, hi < INF ? { ranges: [[hi + 1, INF]], reserve: false } : { ranges: [], reserve: false }) });
+          sub4(a.content, { ...m, vis: intersect(m.vis, lo > 1 ? { ranges: [[1, lo - 1]], reserve: false } : { ranges: [], reserve: false }) });
+          sub4(b.content, { ...m, vis: intersect(m.vis, { ...spec2, reserve: false }) });
+          sub4(d.content, { ...m, vis: intersect(m.vis, hi < INF ? { ranges: [[hi + 1, INF]], reserve: false } : { ranges: [], reserve: false }) });
           i = d.end;
           continue;
         }
       }
       const v = name50 === "invisible" ? complement(spec2, true) : spec2;
-      sub2(a.content, { ...m, vis: intersect(m.vis, v) });
+      sub4(a.content, { ...m, vis: intersect(m.vis, v) });
       i = a.end;
       continue;
     }
@@ -7146,7 +7166,7 @@ function inline(s, marks, runs, ix) {
           continue;
         }
         if (name50 === "centerline") ix.align = "center";
-        sub2(a.content, { ...mm, hlFrame: void 0 });
+        sub4(a.content, { ...mm, hlFrame: void 0 });
       }
       i = k2;
       continue;
@@ -7164,7 +7184,7 @@ function inline(s, marks, runs, ix) {
           runs.push({ t: "text", text: "• ", m: { ...m } });
           inline(item.replace(/^\s*<[^>]*>/, "").replace(/^\s*\[[^\]]*\]/, ""), m, runs, ix);
         }
-      } else if (env !== "comment") sub2(inner, m);
+      } else if (env !== "comment") sub4(inner, m);
       i = end;
       continue;
     }
@@ -7213,7 +7233,7 @@ function inline(s, marks, runs, ix) {
       let last = readGroup(s, k);
       while (s[skipSpace(s, last.end)] === "{" && !/\n\s*\n/.test(s.slice(last.end, skipSpace(s, last.end)))) last = readGroup(s, skipSpace(s, last.end));
       st.warn("cmd:" + name50, `\\${name50} isn’t known here, so only its text was kept`);
-      sub2(last.content, m);
+      sub4(last.content, m);
       i = last.end;
       continue;
     }
@@ -7827,9 +7847,9 @@ function blocksText(blocks, depth = 0) {
   return lines.filter((l) => l.trim());
 }
 function noteText(tex, st, opt) {
-  const sub2 = { ...st, current: null, footnotes: [], notes: [], warn: () => {
+  const sub4 = { ...st, current: null, footnotes: [], notes: [], warn: () => {
   } };
-  const text = blocksText(parseBlocks(tex, sub2, { vis: null, marks: {}, align: null })).join("\n");
+  const text = blocksText(parseBlocks(tex, sub4, { vis: null, marks: {}, align: null })).join("\n");
   return opt && /item/.test(opt) ? "• " + text : text;
 }
 var ASPECTS = { 169: [160, 90], 1610: [160, 100], 149: [140, 90], 141: [148.5, 105], 54: [125, 100], 43: [128, 96], 32: [135, 90], 1609: [160, 90] };
@@ -8007,9 +8027,9 @@ function bodyItems(body, warn) {
 }
 function readBeamer(source, { files = null } = {}) {
   const warnings = /* @__PURE__ */ new Map();
-  const warn = (key, message, frame) => {
+  const warn = (key, message, frame3) => {
     const w = warnings.get(key) || { message, frames: /* @__PURE__ */ new Set() };
-    if (frame) w.frames.add(frame);
+    if (frame3) w.frames.add(frame3);
     warnings.set(key, w);
   };
   const verbatim = [];
@@ -8087,10 +8107,10 @@ function readBeamer(source, { files = null } = {}) {
   let section = "", subsection = "", sectionIndex = -1;
   const labeled = /* @__PURE__ */ new Map();
   const emit = (it, extra = {}) => {
-    const frame = readFrame(it, doc, { section, subsection, sectionIndex, number: doc.frames.length + 1, warn, ...extra });
-    if (!frame) return;
+    const frame3 = readFrame(it, doc, { section, subsection, sectionIndex, number: doc.frames.length + 1, warn, ...extra });
+    if (!frame3) return;
     if (it.options.label) labeled.set(String(it.options.label), it);
-    doc.frames.push(frame);
+    doc.frames.push(frame3);
   };
   for (const it of items) {
     if (it.type === "hook") {
@@ -8159,7 +8179,7 @@ function readFrame(it, doc, ctx) {
   const empty = !blocks.length && !plainText(titleRuns) && !st.notes.length;
   if (empty || st.bibliography && !blocks.length) return null;
   let cumulative = !st.mixed;
-  const steps = resolved.steps;
+  const steps2 = resolved.steps;
   const visit = (v) => {
     if (!isCumulative(v)) cumulative = false;
   };
@@ -8192,7 +8212,7 @@ function readFrame(it, doc, ctx) {
     subsection: ctx.subsection,
     sectionIndex: ctx.sectionIndex,
     hook: !!ctx.hook,
-    steps,
+    steps: steps2,
     cumulative
   };
 }
@@ -8214,15 +8234,15 @@ function parseBibtex(input) {
   }
   return entries;
 }
-function extractBraced(str7, from) {
+function extractBraced(str8, from) {
   let depth = 1;
   let i = from;
-  while (i < str7.length && depth > 0) {
-    if (str7[i] === "{") depth++;
-    else if (str7[i] === "}") depth--;
+  while (i < str8.length && depth > 0) {
+    if (str8[i] === "{") depth++;
+    else if (str8[i] === "}") depth--;
     i++;
   }
-  return depth === 0 ? str7.slice(from, i - 1) : null;
+  return depth === 0 ? str8.slice(from, i - 1) : null;
 }
 var VERBATIM = /* @__PURE__ */ new Set(["url", "doi", "eprint", "file"]);
 function parseFields(body) {
@@ -8237,37 +8257,37 @@ function parseFields(body) {
   }
   return fields;
 }
-function readValue(str7, from) {
+function readValue(str8, from) {
   let i = from;
-  while (i < str7.length && /\s/.test(str7[i])) i++;
-  if (i >= str7.length) return null;
-  if (str7[i] === "{") {
+  while (i < str8.length && /\s/.test(str8[i])) i++;
+  if (i >= str8.length) return null;
+  if (str8[i] === "{") {
     let depth = 1;
     let start2 = i + 1;
     i++;
-    while (i < str7.length && depth > 0) {
-      if (str7[i] === "{") depth++;
-      else if (str7[i] === "}") depth--;
+    while (i < str8.length && depth > 0) {
+      if (str8[i] === "{") depth++;
+      else if (str8[i] === "}") depth--;
       i++;
     }
-    return str7.slice(start2, i - 1);
+    return str8.slice(start2, i - 1);
   }
-  if (str7[i] === '"') {
+  if (str8[i] === '"') {
     let start2 = i + 1;
     i++;
-    while (i < str7.length && str7[i] !== '"') {
-      if (str7[i] === "\\") i++;
+    while (i < str8.length && str8[i] !== '"') {
+      if (str8[i] === "\\") i++;
       i++;
     }
-    return str7.slice(start2, i);
+    return str8.slice(start2, i);
   }
   let start = i;
-  while (i < str7.length && /[a-zA-Z0-9]/.test(str7[i])) i++;
-  return str7.slice(start, i);
+  while (i < str8.length && /[a-zA-Z0-9]/.test(str8[i])) i++;
+  return str8.slice(start, i);
 }
-var texDashes = (str7) => str7.replace(/---/g, "—").replace(/--/g, "–");
-function cleanLatex(str7) {
-  return texDashes(str7).replace(/\{([^{}]*)\}/g, "$1").replace(/\\&/g, "&").replace(/~/g, " ").replace(/``/g, '"').replace(/''/g, '"').replace(/\\textit\{([^}]*)\}/g, "$1").replace(/\\textbf\{([^}]*)\}/g, "$1").replace(/\\emph\{([^}]*)\}/g, "$1").trim();
+var texDashes = (str8) => str8.replace(/---/g, "—").replace(/--/g, "–");
+function cleanLatex(str8) {
+  return texDashes(str8).replace(/\{([^{}]*)\}/g, "$1").replace(/\\&/g, "&").replace(/~/g, " ").replace(/``/g, '"').replace(/''/g, '"').replace(/\\textit\{([^}]*)\}/g, "$1").replace(/\\textbf\{([^}]*)\}/g, "$1").replace(/\\emph\{([^}]*)\}/g, "$1").trim();
 }
 
 // client/src/utils/citationIndex.js
@@ -8838,17 +8858,17 @@ function titlePage(doc, cx) {
   const line = (runs, size, color) => runs ? para(runsHtml(runs, { ...cx, size: cx.size * size, color }), cx.size * size, "center") : "";
   return line(m.title, 1.6, cx.pal.title) + line(m.subtitle, 1.05, cx.pal.structure) + line(m.author, 1, cx.pal.text) + line(m.institute, 0.8, cx.pal.text) + line(m.date, 0.8, cx.pal.text);
 }
-function standingOut(frame, cx) {
+function standingOut(frame3, cx) {
   const pal = { ...cx.pal, background: cx.pal.standout, text: "#ffffff", structure: "#ffffff", title: "#ffffff", muted: "#c8c8d0", alert: legible(cx.pal.alert, cx.pal.standout) };
-  const blocks = frame.blocks.map((b) => b.kind === "para" || b.kind === "math" ? { ...b, align: "center" } : b);
-  return [{ ...frame, blocks }, { ...cx, pal, color: "#ffffff", base: cx.base * 1.44, size: cx.base * 1.44 }];
+  const blocks = frame3.blocks.map((b) => b.kind === "para" || b.kind === "math" ? { ...b, align: "center" } : b);
+  return [{ ...frame3, blocks }, { ...cx, pal, color: "#ffffff", base: cx.base * 1.44, size: cx.base * 1.44 }];
 }
-function frameSlide(frame, page, cx) {
-  if (frame.options.standout) [frame, cx] = standingOut(frame, cx);
+function frameSlide(frame3, page, cx) {
+  if (frame3.options.standout) [frame3, cx] = standingOut(frame3, cx);
   const fx = {
     ...cx,
     page,
-    sectionIndex: frame.sectionIndex,
+    sectionIndex: frame3.sectionIndex,
     shows: (v) => page == null || visibleAt(v, page),
     from: (v) => page == null ? Math.max(1, firstStep(v)) : 1,
     missing: cx.missing
@@ -8858,24 +8878,24 @@ function frameSlide(frame, page, cx) {
   const left = Math.max(4, M - PAD_X), width = slideW - 2 * left;
   const els = [];
   let top = Math.round(ppm * 4);
-  const titleRuns = frame.title && plainText(frame.title) ? frame.title : null;
+  const titleRuns = frame3.title && plainText(frame3.title) ? frame3.title : null;
   if (titleRuns) {
     let html = para(runsHtml(titleRuns, { ...fx, size: cx.base * 1.44, color: cx.pal.title }), cx.base * 1.44);
-    if (frame.subtitle && plainText(frame.subtitle)) html += para(runsHtml(frame.subtitle, { ...fx, size: cx.base * 0.9, color: cx.pal.structure }), cx.base * 0.9);
+    if (frame3.subtitle && plainText(frame3.subtitle)) html += para(runsHtml(frame3.subtitle, { ...fx, size: cx.base * 0.9, color: cx.pal.structure }), cx.base * 0.9);
     const y = Math.max(4, Math.round(ppm * 2.5) - PAD_Y);
     const h = cx.measure(html, width);
     els.push({ type: "text", x: left, y, width, height: h + 4, zIndex: 3, content: html, outline: "title", from: 1 });
     top = y + h - PAD_Y + Math.round(ppm * 1.5);
   }
   let bottom = slideH - Math.round(ppm * 5);
-  if (frame.footnotes.length) {
-    const html = frame.footnotes.map((n, k) => para(runsHtml([{ t: "text", text: String(k + 1), m: { sup: true, size: 0.7 } }, { t: "text", text: " ", m: { size: 0.7 } }, ...n.map((r) => r.m ? { ...r, m: { ...r.m, size: 0.7 } } : r)], fx), cx.base * 0.7)).join("");
+  if (frame3.footnotes.length) {
+    const html = frame3.footnotes.map((n, k) => para(runsHtml([{ t: "text", text: String(k + 1), m: { sup: true, size: 0.7 } }, { t: "text", text: " ", m: { size: 0.7 } }, ...n.map((r) => r.m ? { ...r, m: { ...r.m, size: 0.7 } } : r)], fx), cx.base * 0.7)).join("");
     const h = cx.measure(html, width);
     bottom -= h - PAD_Y;
     els.push({ type: "text", x: left, y: bottom, width, height: h + 4, zIndex: 2, content: html, from: 1 });
   }
   const bodyH = Math.max(40, bottom - top);
-  if (frame.blocks.some((b) => b.kind === "titlepage")) {
+  if (frame3.blocks.some((b) => b.kind === "titlepage")) {
     const html = titlePage(cx.doc, fx);
     const graphic = (cx.doc.meta.graphic || [])[0];
     const gh = graphic ? Math.round(bodyH * 0.25) : 0;
@@ -8890,19 +8910,19 @@ function frameSlide(frame, page, cx) {
     let f = 1, placed;
     for (let k = 0; k < 5; k++) {
       const bx = { ...fx, f, size: cx.base * f, bodyH };
-      placed = placeItems(stackItems(frame.blocks, bx), left, width, bx);
+      placed = placeItems(stackItems(frame3.blocks, bx), left, width, bx);
       if (placed.h <= bodyH || f <= MIN_FIT) break;
       f = Math.max(MIN_FIT, f * Math.min(0.97, bodyH / placed.h));
     }
-    if (placed.h > bodyH * 1.02) cx.crowded.add(frame.number);
-    const valign = frame.options.t || cx.doc.size.top && !frame.options.c ? "top" : frame.options.b ? "bottom" : "center";
+    if (placed.h > bodyH * 1.02) cx.crowded.add(frame3.number);
+    const valign = frame3.options.t || cx.doc.size.top && !frame3.options.c ? "top" : frame3.options.b ? "bottom" : "center";
     const dy = top + (valign === "top" ? 0 : valign === "bottom" ? Math.max(0, bodyH - placed.h) : Math.max(0, (bodyH - placed.h) / 2));
     for (const e of placed.els) els.push({ ...e, y: Math.round(e.y + dy) });
   }
-  const steps = [...new Set(els.map((e) => e.from).filter((n) => n > 1 && n < Infinity))].sort((a, b) => a - b);
+  const steps2 = [...new Set(els.map((e) => e.from).filter((n) => n > 1 && n < Infinity))].sort((a, b) => a - b);
   const elements = els.map(({ from, ...e }) => {
     const out = { id: cx.newId(), ...e, x: Math.round(e.x), y: Math.round(e.y), width: Math.max(8, Math.round(e.width)), height: Math.max(8, Math.round(e.height)) };
-    if (from > 1 && from < Infinity) Object.assign(out, { fragment: true, fragmentIndex: steps.indexOf(from) + 1, fragmentAnimation: "fade-in" });
+    if (from > 1 && from < Infinity) Object.assign(out, { fragment: true, fragmentIndex: steps2.indexOf(from) + 1, fragmentAnimation: "fade-in" });
     return out;
   });
   return { elements };
@@ -8916,7 +8936,7 @@ function beamerSlides(doc, opts = {}) {
     measure = estimateTextHeight,
     image = () => null,
     cite = null,
-    newId = () => globalThis.crypto.randomUUID(),
+    newId: newId2 = () => globalThis.crypto.randomUUID(),
     frames = null
   } = opts;
   const pal = palette(look, doc);
@@ -8937,27 +8957,27 @@ function beamerSlides(doc, opts = {}) {
     measure,
     image,
     cite,
-    newId,
+    newId: newId2,
     hidden: false,
     missing: /* @__PURE__ */ new Set(),
     crowded: /* @__PURE__ */ new Set()
   };
   const out = [];
-  for (const frame of doc.frames) {
-    if (frames && !frames.has(frame.number)) continue;
-    const n = Math.max(1, frame.steps || 1);
-    const pages = overlays === "none" ? [n] : overlays === "slides" || !frame.cumulative ? Array.from({ length: n }, (_, k) => k + 1) : [null];
+  for (const frame3 of doc.frames) {
+    if (frames && !frames.has(frame3.number)) continue;
+    const n = Math.max(1, frame3.steps || 1);
+    const pages = overlays === "none" ? [n] : overlays === "slides" || !frame3.cumulative ? Array.from({ length: n }, (_, k) => k + 1) : [null];
     let prev = null;
     for (const page of pages) {
-      const { elements } = frameSlide(frame, page, cx);
+      const { elements } = frameSlide(frame3, page, cx);
       const sig = JSON.stringify(elements.map(({ id, ...e }) => e));
       if (sig === prev) continue;
       prev = sig;
-      const again = out.length > 0 && out[out.length - 1].frame === frame.number;
-      const slide = { id: newId(), elements, notes: again ? "" : frame.notes.join("\n\n"), background: { type: "color", color: frame.options.standout ? pal.standout : pal.background } };
+      const again = out.length > 0 && out[out.length - 1].frame === frame3.number;
+      const slide = { id: newId2(), elements, notes: again ? "" : frame3.notes.join("\n\n"), background: { type: "color", color: frame3.options.standout ? pal.standout : pal.background } };
       if (again) slide.transition = "none";
-      if (doc.sections.length && frame.section) slide.section = frame.section;
-      out.push({ frame: frame.number, page, slide });
+      if (doc.sections.length && frame3.section) slide.section = frame3.section;
+      out.push({ frame: frame3.number, page, slide });
     }
   }
   return { slides: out, missing: [...cx.missing], crowded: [...cx.crowded] };
@@ -9153,7 +9173,7 @@ function createMathParser() {
     "η": "eta"
   };
   const CMP = ["=", "<", ">", "<=", ">="];
-  function fail3(message) {
+  function fail4(message) {
     const e = new Error(message);
     e.graphError = true;
     throw e;
@@ -9205,15 +9225,15 @@ function createMathParser() {
           if (s[j] === "_") {
             if (s[j + 1] === "{") {
               const end = s.indexOf("}", j + 2);
-              if (end < 0) fail3("A subscript _{ needs its }");
-              const sub2 = s.slice(j + 2, end).trim();
-              if (!sub2 || ![...sub2].every(isWord)) fail3("Subscripts are letters and digits, like a_1");
-              name50 += "_" + sub2;
+              if (end < 0) fail4("A subscript _{ needs its }");
+              const sub4 = s.slice(j + 2, end).trim();
+              if (!sub4 || ![...sub4].every(isWord)) fail4("Subscripts are letters and digits, like a_1");
+              name50 += "_" + sub4;
               j = end + 1;
             } else {
               let k2 = j + 1;
               while (k2 < s.length && isWord(s[k2])) k2++;
-              if (k2 === j + 1) fail3("Put a letter or digit after _, like a_1");
+              if (k2 === j + 1) fail4("Put a letter or digit after _, like a_1");
               name50 += "_" + s.slice(j + 1, k2);
               j = k2;
             }
@@ -9239,7 +9259,7 @@ function createMathParser() {
         i++;
         continue;
       }
-      fail3("“" + c + "” isn’t something a graph can read");
+      fail4("“" + c + "” isn’t something a graph can read");
     }
     return tokens;
   }
@@ -9249,7 +9269,7 @@ function createMathParser() {
     const peek = () => tokens[pos];
     const isOp = (v) => pos < tokens.length && tokens[pos].t === "op" && tokens[pos].v === v;
     function expect(v, what) {
-      if (!isOp(v)) fail3(pos < tokens.length ? "Expected " + (what || v) + " before “" + tokens[pos].v + "”" : "Expected " + (what || v) + " at the end");
+      if (!isOp(v)) fail4(pos < tokens.length ? "Expected " + (what || v) + " before “" + tokens[pos].v + "”" : "Expected " + (what || v) + " at the end");
       pos++;
     }
     function startsFactor(tok) {
@@ -9331,7 +9351,7 @@ function createMathParser() {
         const c = chain2();
         if (!c.ops.length) {
           otherwise = c.parts[0];
-          if (!isOp("}")) fail3("In { }, the value for “otherwise” goes last");
+          if (!isOp("}")) fail4("In { }, the value for “otherwise” goes last");
           break;
         }
         let value = null;
@@ -9362,21 +9382,21 @@ function createMathParser() {
         pos++;
         list = args();
       } else {
-        if (!startsFactor(peek())) fail3(name50 + " needs something to work on, like " + name50 + "(x)");
+        if (!startsFactor(peek())) fail4(name50 + " needs something to work on, like " + name50 + "(x)");
         let a = power();
         while (startsFactor(peek()) && peek().t !== "fn") a = { k: "bin", op: "*", a, b: power() };
         list = [a];
       }
       const [least, most] = ARITY[name50] || [1, 1];
       if (list.length < least || list.length > most) {
-        fail3(name50 + " takes " + (least === most ? least : least + " or " + most) + " value" + (most === 1 ? "" : "s"));
+        fail4(name50 + " takes " + (least === most ? least : least + " or " + most) + " value" + (most === 1 ? "" : "s"));
       }
       const call = { k: "call", f: name50, args: list };
       return pow ? { k: "bin", op: "^", a: call, b: pow } : call;
     }
     function primary() {
       const tok = peek();
-      if (!tok) fail3("Something’s missing at the end");
+      if (!tok) fail4("Something’s missing at the end");
       if (tok.t === "num") {
         pos++;
         return { k: "num", v: tok.v };
@@ -9410,12 +9430,12 @@ function createMathParser() {
         pos++;
         return piecewise();
       }
-      fail3("“" + tok.v + "” is out of place");
+      fail4("“" + tok.v + "” is out of place");
     }
     return {
       statement() {
         const c = chain2();
-        if (pos < tokens.length) fail3("“" + tokens[pos].v + "” is out of place");
+        if (pos < tokens.length) fail4("“" + tokens[pos].v + "” is out of place");
         return c;
       }
     };
@@ -9497,7 +9517,7 @@ function createMathParser() {
         }
         const i = formals ? formals.indexOf(node.n) : -1;
         if (i >= 0) return (env, a) => a[i];
-        if (fns[node.n]) fail3(node.n + " is a function: write " + node.n + "(x)");
+        if (fns[node.n]) fail4(node.n + " is a function: write " + node.n + "(x)");
         const name50 = node.n;
         return (env) => {
           const v = env[name50];
@@ -9538,8 +9558,8 @@ function createMathParser() {
       }
       case "ucall": {
         const def = fns[node.f];
-        if (!def) fail3(node.f + "(…) has an error");
-        if (def.formals.length !== node.args.length) fail3(node.f + " takes " + def.formals.length + " value" + (def.formals.length === 1 ? "" : "s"));
+        if (!def) fail4(node.f + "(…) has an error");
+        if (def.formals.length !== node.args.length) fail4(node.f + " takes " + def.formals.length + " value" + (def.formals.length === 1 ? "" : "s"));
         const list = node.args.map(c);
         return (env, x) => def.call(env, list.map((g) => g(env, x)));
       }
@@ -9552,9 +9572,9 @@ function createMathParser() {
         };
       }
       case "tuple":
-        fail3("A point ( , ) can’t be used inside a calculation");
+        fail4("A point ( , ) can’t be used inside a calculation");
     }
-    fail3("Couldn’t read this");
+    fail4("Couldn’t read this");
   }
   function condition(ch, formals, fns) {
     const parts = ch.parts.map((p) => compile(p, formals, fns));
@@ -9635,13 +9655,13 @@ function createMathParser() {
     const fnNames = new Set(Object.keys(callable));
     const compiled = (item, text, own) => {
       const st = parseStatement(text, fnNames);
-      if (st.ops.length) fail3("One expression here, without =, < or >");
+      if (st.ops.length) fail4("One expression here, without =, < or >");
       const node = st.parts[0];
-      if (node.k === "tuple") fail3("A component is one number, not a point");
+      if (node.k === "tuple") fail4("A component is one number, not a point");
       const vars = freeVars(node);
       for (const v of vars) {
         if (own.includes(v) || params.has(v) || fnNames.has(v)) continue;
-        if (RESERVED.includes(v)) fail3(!own.length ? "A starting point is numbers or sliders" : v === "t" ? "A field here doesn’t change with t: use x, y and sliders" : "Use " + own.map((o) => o === "theta" ? "θ" : o).join(" and ") + " and sliders here");
+        if (RESERVED.includes(v)) fail4(!own.length ? "A starting point is numbers or sliders" : v === "t" ? "A field here doesn’t change with t: use x, y and sliders" : "Use " + own.map((o) => o === "theta" ? "θ" : o).join(" and ") + " and sliders here");
       }
       note(vars, item);
       return { f: compile(node, own.length ? own : null, callable), node };
@@ -9667,14 +9687,14 @@ function createMathParser() {
     for (const it of rates) {
       guard(it, () => {
         const v = it.field.v, name50 = v === "theta" ? "θ" : v;
-        if (byVar[v].length > 1) fail3(name50 + "′ is defined twice");
+        if (byVar[v].length > 1) fail4(name50 + "′ is defined twice");
         const mate = (byVar[{ x: "y", y: "x", r: "theta", theta: "r" }[v]] || [])[0];
         if (!mate) {
           if (v === "y") {
             it.field = { type: "slope", rhs: it.field.rhs };
             return;
           }
-          fail3(v === "x" ? "x′ = … needs a y′ = … line too" : v === "r" ? "r′ = … needs a θ′ = … line too" : "θ′ = … needs an r′ = … line too");
+          fail4(v === "x" ? "x′ = … needs a y′ = … line too" : v === "r" ? "r′ = … needs a θ′ = … line too" : "θ′ = … needs an r′ = … line too");
         }
         if (items.indexOf(mate) < items.indexOf(it)) {
           Object.assign(it, { kind: "partner", partnerOf: mate.id });
@@ -9707,14 +9727,14 @@ function createMathParser() {
       if (it.kind) continue;
       guard(it, () => {
         const d = it.field;
-        if (d.type === "bad") fail3(d.error);
+        if (d.type === "bad") fail4(d.error);
         if (d.type === "system" || d.type === "vector") {
           const fx = compiled(it, d.comps[0], ["x", "y"]).f, fy = compiled(it, d.comps[1], ["x", "y"]).f;
           Object.assign(it, { kind: d.type, F: xy(fx, fy), name: d.name || null });
         } else if (d.type === "grad") {
           const def = callable[d.f];
-          if (!def) fail3(d.f + "(x, y) = … isn’t defined");
-          if (def.formals.length !== 2) fail3("∇" + d.f + " needs " + d.f + "(x, y), with two variables");
+          if (!def) fail4(d.f + "(x, y) = … isn’t defined");
+          if (def.formals.length !== 2) fail4("∇" + d.f + " needs " + d.f + "(x, y), with two variables");
           Object.assign(it, {
             kind: "vector",
             gradOf: d.f,
@@ -9754,7 +9774,7 @@ function createMathParser() {
       else Object.assign(it, { kind: "error", error: it.kind === "solution" ? "y(…) = … needs a slope field, like dy/dx = x − y" : "(x, y)(0) = (…) needs a field or a system to follow" });
     }
   }
-  function analyze(expressions, opts) {
+  function analyze2(expressions, opts) {
     const dims3 = !!(opts && opts.dims === 3);
     const RES = dims3 ? RESERVED_3D : RESERVED;
     const onlyRes = (set, names) => [...set].every((v) => !RES.includes(v) || names.includes(v));
@@ -9800,7 +9820,7 @@ function createMathParser() {
       try {
         if (item.kind === "function") {
           const st = parseStatement(item.bodyText, userFns);
-          if (st.ops.length) fail3("A function is one expression after =");
+          if (st.ops.length) fail4("A function is one expression after =");
           item.body = st.parts[0];
         } else {
           item.stmt = parseStatement(item.text, userFns);
@@ -9932,10 +9952,10 @@ function createMathParser() {
     const list = (names) => names.map((n) => said[n] || n).join(", ");
     const extra = (item, text, allowed, what) => {
       const st = parseStatement(text, userFns);
-      if (st.ops.length) fail3(what + " is one expression, without =");
+      if (st.ops.length) fail4(what + " is one expression, without =");
       const vars = freeVars(st.parts[0]);
       note(vars, item);
-      if (!onlyRes(vars, allowed)) fail3(what + (allowed.length ? " can use " + list(allowed) + " and sliders" : " is a number, or uses sliders"));
+      if (!onlyRes(vars, allowed)) fail4(what + (allowed.length ? " can use " + list(allowed) + " and sliders" : " is a number, or uses sliders"));
       return cf(st.parts[0]);
     };
     for (const [item, { colorBy, at }] of extras) {
@@ -9975,13 +9995,13 @@ function createMathParser() {
           node = node.a;
         }
         if (node.k === "tuple") {
-          if (node.items.length !== 2) fail3("A point has two coordinates, like (1, 2)");
+          if (node.items.length !== 2) fail4("A point has two coordinates, like (1, 2)");
           const [nx, ny] = restrict ? node.items.map((n) => ({ k: "bin", op: "*", a: n, b: restrict })) : node.items;
           if (vars.has("t")) {
-            if (!only(vars, ["t"])) fail3("A curve (x(t), y(t)) can use only t and sliders");
+            if (!only(vars, ["t"])) fail4("A curve (x(t), y(t)) can use only t and sliders");
             item.kind = "parametric";
           } else {
-            if (has3(vars, RESERVED)) fail3("A point’s coordinates are numbers or sliders; for a curve use t, for a vector field write F(x, y) = (…)");
+            if (has3(vars, RESERVED)) fail4("A point’s coordinates are numbers or sliders; for a curve use t, for a vector field write F(x, y) = (…)");
             item.kind = "point";
             item.dragX = node.items[0].k === "var" && params.has(node.items[0].n) ? node.items[0].n : null;
             item.dragY = node.items[1].k === "var" && params.has(node.items[1].n) ? node.items[1].n : null;
@@ -9990,14 +10010,14 @@ function createMathParser() {
           item.fy = cf(ny);
           return;
         }
-        if (has3(vars, ["y", "t", "theta", "r"])) fail3("Write it as an equation, like y = …");
+        if (has3(vars, ["y", "t", "theta", "r"])) fail4("Write it as an equation, like y = …");
         item.f = cf(node);
         item.kind = vars.has("x") ? "explicit" : "value";
         item.axis = "y";
         return;
       }
       if (ops.every((op) => op === "=")) {
-        if (ops.length > 1) fail3("Only one = per line");
+        if (ops.length > 1) fail4("Only one = per line");
         const [l, r] = parts;
         for (const [side, other] of [[l, r], [r, l]]) {
           const ov = freeVars(other);
@@ -10019,17 +10039,17 @@ function createMathParser() {
             return;
           }
         }
-        if (isVar(l, "t") || isVar(l, "theta")) fail3(l.n + " is what curves are drawn over; call this something else");
-        if (!only(vars, ["x", "y"])) fail3("An equation uses x, y and sliders; for curves over t or θ, see the examples");
-        if (!has3(vars, ["x", "y"])) fail3("There’s no x or y to draw");
+        if (isVar(l, "t") || isVar(l, "theta")) fail4(l.n + " is what curves are drawn over; call this something else");
+        if (!only(vars, ["x", "y"])) fail4("An equation uses x, y and sliders; for curves over t or θ, see the examples");
+        if (!has3(vars, ["x", "y"])) fail4("There’s no x or y to draw");
         const lf = cf(l), rf = cf(r);
         item.kind = "implicit";
         item.F = (env) => lf(env) - rf(env);
         return;
       }
-      if (ops.includes("=")) fail3("Use either = or <, >, ≤, ≥ in one line");
-      if (!only(vars, ["x", "y"])) fail3("An inequality uses x, y and sliders");
-      if (!has3(vars, ["x", "y"])) fail3("There’s no x or y to shade");
+      if (ops.includes("=")) fail4("Use either = or <, >, ≤, ≥ in one line");
+      if (!only(vars, ["x", "y"])) fail4("An inequality uses x, y and sliders");
+      if (!has3(vars, ["x", "y"])) fail4("There’s no x or y to shade");
       if (ops.length === 1) {
         const [l, r] = parts;
         const op = ops[0];
@@ -10067,16 +10087,16 @@ function createMathParser() {
           node = node.a;
         }
         if (node.k === "tuple") {
-          if (node.items.length !== 3) fail3("In 3D, a point has three coordinates, like (1, 2, 3)");
+          if (node.items.length !== 3) fail4("In 3D, a point has three coordinates, like (1, 2, 3)");
           const [nx, ny, nz] = restrict ? node.items.map((n) => ({ k: "bin", op: "*", a: n, b: restrict })) : node.items;
           if (uses(["u", "v"])) {
-            if (!onlyRes(vars, ["u", "v"])) fail3("A surface (x(u, v), y(u, v), z(u, v)) can use only u, v and sliders");
+            if (!onlyRes(vars, ["u", "v"])) fail4("A surface (x(u, v), y(u, v), z(u, v)) can use only u, v and sliders");
             item.kind = "psurface";
           } else if (vars.has("t")) {
-            if (!onlyRes(vars, ["t"])) fail3("A curve (x(t), y(t), z(t)) can use only t and sliders");
+            if (!onlyRes(vars, ["t"])) fail4("A curve (x(t), y(t), z(t)) can use only t and sliders");
             item.kind = "curve3";
           } else {
-            if (has3(vars, RES)) fail3("A point’s coordinates are numbers or sliders; for a curve use t, for a surface u and v");
+            if (has3(vars, RES)) fail4("A point’s coordinates are numbers or sliders; for a curve use t, for a surface u and v");
             item.kind = "point3";
           }
           item.fx = cf(nx);
@@ -10084,19 +10104,19 @@ function createMathParser() {
           item.fz = cf(nz);
           return;
         }
-        if (vars.has("z") || vars.has("w")) fail3("Write it as an equation, like z = … or x^2 + y^2 + z^2 = 9, or as a value in space, like w = x y z");
-        if (!onlyRes(vars, ["x", "y", "r", "theta"])) fail3("A surface z = f(x, y) uses x, y (or r and θ) and sliders");
+        if (vars.has("z") || vars.has("w")) fail4("Write it as an equation, like z = … or x^2 + y^2 + z^2 = 9, or as a value in space, like w = x y z");
+        if (!onlyRes(vars, ["x", "y", "r", "theta"])) fail4("A surface z = f(x, y) uses x, y (or r and θ) and sliders");
         item.f = cf(node);
         item.kind = uses(["x", "y", "r", "theta"]) ? "surface" : "value";
         item.axis = "z";
         return;
       }
-      if (!ops.every((op) => op === "=")) fail3("Shaded regions are 2D only: in 3D, restrict a surface with braces, like z = x^2 {x > 0}");
-      if (ops.length > 1) fail3("Only one = per line");
+      if (!ops.every((op) => op === "=")) fail4("Shaded regions are 2D only: in 3D, restrict a surface with braces, like z = x^2 {x > 0}");
+      if (ops.length > 1) fail4("Only one = per line");
       const [l, r] = parts;
       if (isVar(l, "w") || isVar(r, "w")) {
         const other = isVar(l, "w") ? r : l, ov = freeVars(other);
-        if (!onlyRes(ov, ["x", "y", "z", "r", "theta"])) fail3("A value in space, w = …, uses x, y, z (or r and θ) and sliders");
+        if (!onlyRes(ov, ["x", "y", "z", "r", "theta"])) fail4("A value in space, w = …, uses x, y, z (or r and θ) and sliders");
         Object.assign(item, { kind: "field3", name: "w", f: cf(other) });
         return;
       }
@@ -10115,9 +10135,9 @@ function createMathParser() {
           return;
         }
       }
-      if (vars.has("w")) fail3("w is a value in space: give it a line of its own, like w = x y z");
-      if (uses(["t", "u", "v"])) fail3("An equation uses x, y, z (or r and θ) and sliders; for curves over t or surfaces over u and v, see the examples");
-      if (!uses(["x", "y", "z", "r", "theta"])) fail3("There’s no x, y or z to draw");
+      if (vars.has("w")) fail4("w is a value in space: give it a line of its own, like w = x y z");
+      if (uses(["t", "u", "v"])) fail4("An equation uses x, y, z (or r and θ) and sliders; for curves over t or surfaces over u and v, see the examples");
+      if (!uses(["x", "y", "z", "r", "theta"])) fail4("There’s no x, y or z to draw");
       const lf = cf(l), rf = cf(r);
       item.kind = "implicit3";
       item.F = (env) => lf(env) - rf(env);
@@ -10142,7 +10162,7 @@ function createMathParser() {
     }
     return env;
   }
-  return { tokenize: tokenize4, parseStatement, freeVars, compile, analyze, paramValues, normalize, RESERVED, RESERVED_3D };
+  return { tokenize: tokenize4, parseStatement, freeVars, compile, analyze: analyze2, paramValues, normalize, RESERVED, RESERVED_3D };
 }
 
 // client/src/utils/graphPage.js
@@ -10397,9 +10417,9 @@ function tokenize(src) {
       }
       continue;
     }
-    const len2 = src.codePointAt(i) > 65535 ? 2 : 1;
-    out.push({ t: "{}^_&[]".includes(c) ? c : "char", start: i, end: i + len2 });
-    i += len2;
+    const len4 = src.codePointAt(i) > 65535 ? 2 : 1;
+    out.push({ t: "{}^_&[]".includes(c) ? c : "char", start: i, end: i + len4 });
+    i += len4;
   }
   return out;
 }
@@ -10710,15 +10730,15 @@ function formatSI(v, unit) {
   if (v == null || !isFinite(v)) return "";
   const a = Math.abs(v);
   if (a < 1e-13) return `0 ${unit}`;
-  const steps = [[1e9, "G"], [1e6, "M"], [1e3, "k"], [1, ""], [1e-3, "m"], [1e-6, "µ"], [1e-9, "n"], [1e-12, "p"]];
-  let pick = steps[steps.length - 1];
-  for (const s of steps) if (a >= s[0] * 0.9995) {
+  const steps2 = [[1e9, "G"], [1e6, "M"], [1e3, "k"], [1, ""], [1e-3, "m"], [1e-6, "µ"], [1e-9, "n"], [1e-12, "p"]];
+  let pick = steps2[steps2.length - 1];
+  for (const s of steps2) if (a >= s[0] * 0.9995) {
     pick = s;
     break;
   }
-  const num8 = v / pick[0];
-  const str7 = Math.abs(num8) >= 99.95 ? String(Math.round(num8)) : String(Number(num8.toPrecision(3)));
-  return `${str7} ${pick[1]}${unit}`;
+  const num9 = v / pick[0];
+  const str8 = Math.abs(num9) >= 99.95 ? String(Math.round(num9)) : String(Number(num9.toPrecision(3)));
+  return `${str8} ${pick[1]}${unit}`;
 }
 var valueOf = (e) => {
   const v = parseValue(e.value);
@@ -10897,13 +10917,13 @@ function texRuns(src) {
   return runs;
 }
 function texBox(src, fs) {
-  let w = 0, sup = false, sub2 = false;
+  let w = 0, sup = false, sub4 = false;
   for (const r of texRuns(src)) {
     w += r.t.replace(COMBINING, "").length * fs * 0.5 * (r.lvl ? 0.7 : 1);
     if (r.lvl > 0) sup = true;
-    if (r.lvl < 0) sub2 = true;
+    if (r.lvl < 0) sub4 = true;
   }
-  return { w: Math.max(w, fs * 0.4), h: fs * (1 + (sup ? 0.25 : 0) + (sub2 ? 0.2 : 0)) };
+  return { w: Math.max(w, fs * 0.4), h: fs * (1 + (sup ? 0.25 : 0) + (sub4 ? 0.2 : 0)) };
 }
 function texLiteHtml(src) {
   return texRuns(src).map((r) => {
@@ -10938,7 +10958,12 @@ var DIAGRAM_CSS = [
   ".pxlg-sig{animation:pxfx-fade .28s ease-out both}",
   // A Venn diagram's shading, numbers or verdict: in at once, with nothing drawn first
   ".pxfx-new .pxvn-in{animation:pxfx-fade .45s ease-out both}",
-  "@media (prefers-reduced-motion:reduce){.pxfx-new .pxfx-reveal,.pxfx-new .pxfx-fade,.pxfx-new.pxfx-v,.pxcx-flow,.pxlg-sig,.pxfx-new .pxvn-in{animation:none}.pxfx-part{transition:none}}"
+  // A Gantt chart's bar grows from its start, a milestone pops in, labels and arrows fade in
+  ".pxfx-new .pxgt-grow{transform-box:fill-box;transform-origin:0 50%;animation:pxgt-grow .5s ease-out both}",
+  ".pxfx-new .pxgt-pop{transform-box:fill-box;transform-origin:50% 50%;animation:pxgt-grow .35s ease-out both}",
+  ".pxfx-new .pxgt-fade{animation:pxfx-fade .35s .2s ease-out both}",
+  "@keyframes pxgt-grow{from{transform:scale(0,1)}to{transform:none}}",
+  "@media (prefers-reduced-motion:reduce){.pxfx-new .pxfx-reveal,.pxfx-new .pxfx-fade,.pxfx-new.pxfx-v,.pxcx-flow,.pxlg-sig,.pxfx-new .pxvn-in,.pxfx-new .pxgt-grow,.pxfx-new .pxgt-pop,.pxfx-new .pxgt-fade{animation:none}.pxfx-part{transition:none}}"
 ].join("\n");
 
 // client/src/utils/circuitSolve.js
@@ -11078,7 +11103,7 @@ function solveCircuit(m, step = Infinity) {
     }
     if (!changed) break;
   }
-  const V = {}, I = {}, P = {}, inj = {};
+  const V = {}, I = {}, P2 = {}, inj = {};
   for (const id of ids) V[id] = volt(id);
   for (const e of edges) {
     if (isShort(e, step)) continue;
@@ -11087,7 +11112,7 @@ function solveCircuit(m, step = Infinity) {
     if (kind(e) === "R") {
       const R2 = Math.max(1e-6, valueOf(e));
       c = dv / R2;
-      P[e.id] = c * c * R2;
+      P2[e.id] = c * c * R2;
     } else if (kind(e) === "diode") c = on.get(e.id) ? GON * (dv - VF) : 0;
     else if (kind(e) === "I") c = valueOf(e);
     else if (kind(e) === "V" || kind(e) === "V0") c = -x[N3 + vsrc.indexOf(e)];
@@ -11125,7 +11150,7 @@ function solveCircuit(m, step = Infinity) {
   }
   for (const e of edges) if (I[e.id] == null || Math.abs(I[e.id]) < 1e-9) I[e.id] = 0;
   const maxI = Math.max(0, ...edges.map((e) => Math.abs(I[e.id])));
-  return { status: maxI < 1e-9 ? "still" : "ok", V, I, P, maxI };
+  return { status: maxI < 1e-9 ? "still" : "ok", V, I, P: P2, maxI };
 }
 
 // client/src/utils/circuitDiagram.js
@@ -11179,15 +11204,15 @@ function looseEnds(m) {
   const conn = connections(m);
   return m.vertices.filter((v) => conn[v.id] === 1 && !v.ground && v.kind !== "terminal").map((v) => v.id);
 }
-function partShape(part2, len2, u, k, lw, ink, style) {
+function partShape(part2, len4, u, k, lw, ink, style) {
   const L = (x1, y1, x2, y2, w = lw) => `<path d="M${n12(x1)} ${n12(y1)}L${n12(x2)} ${n12(y2)}" stroke="${esc3(ink)}" stroke-width="${n12(w)}" stroke-linecap="round" fill="none"/>`;
   const circ = (cx, r) => `<circle cx="${n12(cx)}" cy="0" r="${n12(r)}" fill="none" stroke="${esc3(ink)}" stroke-width="${n12(lw)}"/>`;
-  const b = part2 === "wire" ? 0 : Math.max(Math.min(BODY * u, len2 - 0.3 * u), Math.min(len2 * 0.7, 0.5 * u));
-  const a = (len2 - b) / 2, c = len2 / 2;
-  const leads = () => L(0, 0, a, 0) + L(a + b, 0, len2, 0);
+  const b = part2 === "wire" ? 0 : Math.max(Math.min(BODY * u, len4 - 0.3 * u), Math.min(len4 * 0.7, 0.5 * u));
+  const a = (len4 - b) / 2, c = len4 / 2;
+  const leads = () => L(0, 0, a, 0) + L(a + b, 0, len4, 0);
   const out = { body: "", ext: [0.06 * u, 0.06 * u], glyphs: [], a, b };
   if (part2 === "wire") {
-    out.body = L(0, 0, len2, 0);
+    out.body = L(0, 0, len4, 0);
     out.ext = [0.04 * u, 0.04 * u];
   } else if (part2 === "resistor") {
     if (style === "iec") out.body = leads() + `<rect x="${n12(a)}" y="${n12(-0.14 * u)}" width="${n12(b)}" height="${n12(0.28 * u)}" fill="none" stroke="${esc3(ink)}" stroke-width="${n12(lw)}"/>`;
@@ -11200,7 +11225,7 @@ function partShape(part2, len2, u, k, lw, ink, style) {
     out.ext = [0.17 * u, 0.17 * u];
   } else if (part2 === "capacitor") {
     const g = 0.08 * u, p = 0.3 * u;
-    out.body = L(0, 0, c - g, 0) + L(c + g, 0, len2, 0) + L(c - g, -p, c - g, p, lw * 1.4) + L(c + g, -p, c + g, p, lw * 1.4);
+    out.body = L(0, 0, c - g, 0) + L(c + g, 0, len4, 0) + L(c - g, -p, c - g, p, lw * 1.4) + L(c + g, -p, c + g, p, lw * 1.4);
     out.ext = [p, p];
   } else if (part2 === "inductor") {
     if (style === "iec") {
@@ -11215,12 +11240,12 @@ function partShape(part2, len2, u, k, lw, ink, style) {
     }
   } else if (part2 === "battery") {
     const offs = [-0.27, -0.09, 0.09, 0.27].map((o) => c + o * u);
-    out.body = L(0, 0, offs[0], 0) + L(offs[3], 0, len2, 0) + offs.map((x, i) => i % 2 ? L(x, -0.32 * u, x, 0.32 * u) : L(x, -0.15 * u, x, 0.15 * u, lw * 2.2)).join("");
+    out.body = L(0, 0, offs[0], 0) + L(offs[3], 0, len4, 0) + offs.map((x, i) => i % 2 ? L(x, -0.32 * u, x, 0.32 * u) : L(x, -0.15 * u, x, 0.15 * u, lw * 2.2)).join("");
     out.glyphs.push([offs[3] + 0.16 * u, -0.34 * u, "+", 0.3 * u]);
     out.ext = [0.34 * u, 0.33 * u];
   } else if (["vsource", "acsource", "isource", "ammeter", "voltmeter", "lamp"].includes(part2)) {
     const r = 0.3 * u;
-    out.body = L(0, 0, c - r, 0) + L(c + r, 0, len2, 0) + circ(c, r);
+    out.body = L(0, 0, c - r, 0) + L(c + r, 0, len4, 0) + circ(c, r);
     out.ext = [r, r];
     if (part2 === "vsource") {
       if (style === "iec") out.body += L(c - r, 0, c + r, 0);
@@ -11245,12 +11270,12 @@ function partShape(part2, len2, u, k, lw, ink, style) {
   } else if (part2 === "switch") {
     const tr = 0.06 * u, x0 = a, x1 = a + b, ang = 28 * Math.PI / 180;
     const ring = (x) => `<circle cx="${n12(x)}" cy="0" r="${n12(tr)}" fill="none" stroke="${esc3(ink)}" stroke-width="${n12(lw * 0.8)}"/>`;
-    out.body = L(0, 0, x0 - tr, 0) + L(x1 + tr, 0, len2, 0) + ring(x0) + ring(x1);
+    out.body = L(0, 0, x0 - tr, 0) + L(x1 + tr, 0, len4, 0) + ring(x0) + ring(x1);
     out.blade = (closed) => closed ? L(x0, 0, x1, 0) : L(x0, 0, x0 + b * Math.cos(ang), -b * Math.sin(ang));
     out.ext = [b * Math.sin(ang) + 0.04 * u, 0.08 * u];
   } else if (part2 === "diode") {
     const t = 0.2 * u, h = 0.22 * u;
-    out.body = L(0, 0, c - t, 0) + L(c + t, 0, len2, 0) + `<path d="M${n12(c - t)} ${n12(-h)}L${n12(c - t)} ${n12(h)}L${n12(c + t)} 0Z" fill="${style === "iec" ? "none" : esc3(ink)}" stroke="${esc3(ink)}" stroke-width="${n12(lw)}" stroke-linejoin="round"/>` + L(c + t, -h, c + t, h);
+    out.body = L(0, 0, c - t, 0) + L(c + t, 0, len4, 0) + `<path d="M${n12(c - t)} ${n12(-h)}L${n12(c - t)} ${n12(h)}L${n12(c + t)} 0Z" fill="${style === "iec" ? "none" : esc3(ink)}" stroke="${esc3(ink)}" stroke-width="${n12(lw)}" stroke-linejoin="round"/>` + L(c + t, -h, c + t, h);
     out.ext = [h, h];
   }
   return out;
@@ -11308,11 +11333,11 @@ function drawCircuit(m, o = {}) {
     if (!A || !B || A === B) continue;
     const s = e.step || 0;
     if (deck == null && !shownAt(s, step)) continue;
-    const P = CIRCUIT_PARTS[e.part] || CIRCUIT_PARTS.wire;
-    const X1 = A.x * u, Y1 = -A.y * u, X2 = B.x * u, Y2 = -B.y * u, dx = X2 - X1, dy = Y2 - Y1, len2 = Math.hypot(dx, dy) || 1;
-    const ux = dx / len2, uy = dy / len2, ang = Math.atan2(dy, dx) * 180 / Math.PI;
+    const P2 = CIRCUIT_PARTS[e.part] || CIRCUIT_PARTS.wire;
+    const X1 = A.x * u, Y1 = -A.y * u, X2 = B.x * u, Y2 = -B.y * u, dx = X2 - X1, dy = Y2 - Y1, len4 = Math.hypot(dx, dy) || 1;
+    const ux = dx / len4, uy = dy / len4, ang = Math.atan2(dy, dx) * 180 / Math.PI;
     const G2 = (sx, sy) => [X1 + ux * sx - uy * sy, Y1 + uy * sx + ux * sy];
-    const sh = partShape(e.part, len2, u, k, lw, ink, o.style);
+    const sh = partShape(e.part, len4, u, k, lw, ink, o.style);
     let body = sh.body;
     if (sh.blade) {
       if (deck != null && e.flipAt != null) body += `<g data-fx-in="0-${e.flipAt - 1}">${sh.blade(!!e.closed)}</g><g data-fx-in="${e.flipAt}-">${sh.blade(!e.closed)}</g>`;
@@ -11320,7 +11345,7 @@ function drawCircuit(m, o = {}) {
     }
     grow(X1, Y1, lw);
     grow(X2, Y2, lw);
-    for (const [gx, gy] of [G2(len2 / 2, -sh.ext[0]), G2(len2 / 2, sh.ext[1])]) grow(gx, gy);
+    for (const [gx, gy] of [G2(len4 / 2, -sh.ext[0]), G2(len4 / 2, sh.ext[1])]) grow(gx, gy);
     let lines = "";
     if (o.editor && o.sel && o.sel.kind === "e" && o.sel.id === e.id) lines += `<path d="M${n12(X1)} ${n12(Y1)}L${n12(X2)} ${n12(Y2)}" stroke="${esc3(o.accent)}" stroke-opacity=".3" stroke-width="${n12(16 * k)}" stroke-linecap="round"/>`;
     if (o.editor && warn.has(e.id)) lines += `<path d="M${n12(X1)} ${n12(Y1)}L${n12(X2)} ${n12(Y2)}" stroke="${esc3(o.warnColor)}" stroke-opacity=".45" stroke-width="${n12(16 * k)}" stroke-linecap="round"/>`;
@@ -11338,35 +11363,35 @@ function drawCircuit(m, o = {}) {
       return [px + nx * reach, py + ny * reach, reach * 2];
     };
     if (e.label && e.part !== "wire") {
-      const [x, y] = place(len2 / 2, side, 0.12 * u, texBox(e.label, fs));
+      const [x, y] = place(len4 / 2, side, 0.12 * u, texBox(e.label, fs));
       labels += label(e.label, x, y, fs);
     }
     let depth = 0;
     const parsed = parseValue(e.value);
-    const valueText = P.unit && e.value !== "" ? parsed != null ? formatSI(parsed, P.unit) : e.value : "";
+    const valueText = P2.unit && e.value !== "" ? parsed != null ? formatSI(parsed, P2.unit) : e.value : "";
     if (valueText) {
       const bx = { w: Math.max(valueText.length * fs * 0.9 * 0.5, fs * 0.4), h: fs * 0.95 };
-      const [x, y, d] = place(len2 / 2, -side, 0.12 * u, bx);
+      const [x, y, d] = place(len4 / 2, -side, 0.12 * u, bx);
       depth = d;
       labels += plain2(valueText, x, y, fs * 0.9);
     }
     if (e.current) {
-      const sx = e.part === "wire" ? len2 * 0.62 : len2 - sh.a / 2, hs = 0.12 * u;
+      const sx = e.part === "wire" ? len4 * 0.62 : len4 - sh.a / 2, hs = 0.12 * u;
       const [tx, ty] = G2(sx + hs * 0.6, 0), [b1x, b1y] = G2(sx - hs * 0.6, -hs * 0.65), [b2x, b2y] = G2(sx - hs * 0.6, hs * 0.65);
       labels += `<path d="M${n12(tx)} ${n12(ty)}L${n12(b1x)} ${n12(b1y)}L${n12(b2x)} ${n12(b2y)}Z" fill="${esc3(ink)}"/>`;
       const [x, y] = place(sx, side, 0.16 * u, texBox(e.current, fs * 0.85));
       labels += label(e.current, x, y, fs * 0.85);
     }
     if (e.voltage && e.part !== "wire") {
-      const inset = Math.max(Math.min(sh.a * 0.5, len2 * 0.2), 0.12 * u), off = -side * (sh.ext[side < 0 ? 1 : 0] + 0.2 * u);
-      const [px, py] = G2(inset, off), [qx, qy] = G2(len2 - inset, off);
+      const inset = Math.max(Math.min(sh.a * 0.5, len4 * 0.2), 0.12 * u), off = -side * (sh.ext[side < 0 ? 1 : 0] + 0.2 * u);
+      const [px, py] = G2(inset, off), [qx, qy] = G2(len4 - inset, off);
       labels += plain2("+", px, py, fs * 0.85) + plain2("−", qx, qy, fs * 0.85);
-      const [x, y, d] = place(len2 / 2, -side, 0.12 * u + depth, texBox(e.voltage, fs * 0.9));
+      const [x, y, d] = place(len4 / 2, -side, 0.12 * u + depth, texBox(e.voltage, fs * 0.9));
       depth += d + 0.06 * u;
       labels += label(e.voltage, x, y, fs * 0.9);
     }
     if (o.editor) labels += `<path class="pxcx-hit" data-e="${esc3(e.id)}" d="M${n12(X1)} ${n12(Y1)}L${n12(X2)} ${n12(Y2)}" stroke="#000" stroke-opacity="0" stroke-width="${n12(18 * k)}" pointer-events="stroke"/>`;
-    placed[e.id] = { e, X1, Y1, X2, Y2, len: len2, G: G2, at: s, reading: (text, size) => place(len2 / 2, -side, 0.12 * u + depth, { w: text.length * size * 0.5, h: size * 1.05 }) };
+    placed[e.id] = { e, X1, Y1, X2, Y2, len: len4, G: G2, at: s, reading: (text, size) => place(len4 / 2, -side, 0.12 * u + depth, { w: text.length * size * 0.5, h: size * 1.05 }) };
     parts += wrap(s, lines, labels, `M${n12(X1)} ${n12(Y1)}L${n12(X2)} ${n12(Y2)}`, false, e.id);
   }
   let verts = "";
@@ -11863,7 +11888,7 @@ function drawDiagram(m, o = {}) {
     box.y0 = Math.min(box.y0, Y - ry);
     box.y1 = Math.max(box.y1, Y + ry);
   };
-  const P = (pts, measure = true) => {
+  const P2 = (pts, measure = true) => {
     let d = "";
     pts.forEach((p, i) => {
       const X = p[0] * u, Y = -p[1] * u;
@@ -11889,7 +11914,7 @@ function drawDiagram(m, o = {}) {
       const cls = `pxfx-part${isVertex ? " pxfx-v" : ""}`;
       if (s > 0 && revealPts) {
         const mid = `pxfxm-${deck}-${id}`;
-        return `<g class="${cls}" data-fx-at="${s}"><mask id="${mid}" maskUnits="userSpaceOnUse" x="-100000" y="-100000" width="200000" height="200000"><path class="pxfx-reveal" pathLength="1" d="${P(revealPts, false)}" fill="none" stroke="#fff" stroke-width="${n13(40 * k)}" stroke-linecap="round"/></mask><g mask="url(#${mid})">${lines}</g><g class="pxfx-fade">${labels}</g></g>`;
+        return `<g class="${cls}" data-fx-at="${s}"><mask id="${mid}" maskUnits="userSpaceOnUse" x="-100000" y="-100000" width="200000" height="200000"><path class="pxfx-reveal" pathLength="1" d="${P2(revealPts, false)}" fill="none" stroke="#fff" stroke-width="${n13(40 * k)}" stroke-linecap="round"/></mask><g mask="url(#${mid})">${lines}</g><g class="pxfx-fade">${labels}</g></g>`;
       }
       return `<g class="${cls}" data-fx-at="${s}">${lines}${labels}</g>`;
     }
@@ -11913,14 +11938,14 @@ function drawDiagram(m, o = {}) {
     const t0 = loop ? 0 : Math.min(0.45, trim(e.from)), t1 = loop ? 1 : 1 - Math.min(0.45, trim(e.to));
     const g = t0 > 0 || t1 < 1 ? part(g0, t0, t1) : g0;
     let lines = "";
-    if (o.editor && o.sel && o.sel.kind === "e" && o.sel.id === e.id) lines += `<path d="${P(basePoints(g0))}" fill="none" stroke="${esc4(o.accent)}" stroke-opacity=".32" stroke-width="${n13(14 * k)}" stroke-linecap="round"/>`;
-    if (t.deco === "wave") lines += stroke(P(wavePoints(g)), ink);
-    else if (t.deco === "wave2") lines += stroke(P(wavePoints(g, DBL)), ink) + stroke(P(wavePoints(g, -DBL)), ink);
-    else if (t.deco === "coil") lines += stroke(P(coilPoints(g)), ink);
-    else if (t.deco === "double") lines += stroke(P(basePoints(g, DBL)), ink, "", lw * 0.8) + stroke(P(basePoints(g, -DBL)), ink, "", lw * 0.8);
-    else if (t.dash === "dot") lines += stroke(P(basePoints(g)), ink, ` stroke-dasharray="0.1 ${n13(6 * k)}"`, lw * 1.45);
-    else if (t.dash) lines += stroke(P(basePoints(g)), ink, ` stroke-dasharray="${t.dash.split(" ").map((x) => n13(x * k)).join(" ")}"`);
-    else lines += stroke(P(basePoints(g)), ink);
+    if (o.editor && o.sel && o.sel.kind === "e" && o.sel.id === e.id) lines += `<path d="${P2(basePoints(g0))}" fill="none" stroke="${esc4(o.accent)}" stroke-opacity=".32" stroke-width="${n13(14 * k)}" stroke-linecap="round"/>`;
+    if (t.deco === "wave") lines += stroke(P2(wavePoints(g)), ink);
+    else if (t.deco === "wave2") lines += stroke(P2(wavePoints(g, DBL)), ink) + stroke(P2(wavePoints(g, -DBL)), ink);
+    else if (t.deco === "coil") lines += stroke(P2(coilPoints(g)), ink);
+    else if (t.deco === "double") lines += stroke(P2(basePoints(g, DBL)), ink, "", lw * 0.8) + stroke(P2(basePoints(g, -DBL)), ink, "", lw * 0.8);
+    else if (t.dash === "dot") lines += stroke(P2(basePoints(g)), ink, ` stroke-dasharray="0.1 ${n13(6 * k)}"`, lw * 1.45);
+    else if (t.dash) lines += stroke(P2(basePoints(g)), ink, ` stroke-dasharray="${t.dash.split(" ").map((x) => n13(x * k)).join(" ")}"`);
+    else lines += stroke(P2(basePoints(g)), ink);
     if (t.arrow) {
       const [x, y, tx, ty] = g.at(0.5), X = x * u, Y = -y * u;
       const dx = tx * t.arrow, dy = -ty * t.arrow, nx = -dy, ny = dx, aL = 7.5 * k, aW = 5.4 * k;
@@ -11938,7 +11963,7 @@ function drawDiagram(m, o = {}) {
       const a = pts[pts.length - 2], b = pts[pts.length - 1];
       const hx = (b[0] - a[0]) * u, hy = -(b[1] - a[1]) * u, hl = Math.hypot(hx, hy) || 1, ux = hx / hl, uy = hy / hl;
       const BX = b[0] * u, BY = -b[1] * u, hs = 6 * k;
-      labels += stroke(P(pts), ink, "", 1.4 * k);
+      labels += stroke(P2(pts), ink, "", 1.4 * k);
       labels += `<path d="M${n13(BX - ux * hs - uy * hs * 0.6)} ${n13(BY - uy * hs + ux * hs * 0.6)}L${n13(BX)} ${n13(BY)}L${n13(BX - ux * hs + uy * hs * 0.6)} ${n13(BY - uy * hs - ux * hs * 0.6)}" fill="none" stroke="${esc4(ink)}" stroke-width="${n13(1.4 * k)}" stroke-linecap="round" stroke-linejoin="round"/>`;
       const [x, y, tx, ty] = g.at(0.5), nX = -ty * ms, nY = tx * ms;
       const bx = texBox(e.momentum, fs * 0.85), ext = (Math.abs(nX) * bx.w / 2 + Math.abs(nY) * bx.h / 2) / u;
@@ -11951,7 +11976,7 @@ function drawDiagram(m, o = {}) {
       const L = amp + 0.13 + ext + (e.momentum && ms === ls ? 0.5 : 0);
       labels += label(e.label, (x + nX * L) * u, -(y + nY * L) * u, fs, ink);
     }
-    if (o.editor) labels += `<path class="pxfx-hit" data-e="${esc4(e.id)}" d="${P(basePoints(g0), false)}" fill="none" stroke="#000" stroke-opacity="0" stroke-width="${n13(16 * k)}" pointer-events="stroke"/>`;
+    if (o.editor) labels += `<path class="pxfx-hit" data-e="${esc4(e.id)}" d="${P2(basePoints(g0), false)}" fill="none" stroke="#000" stroke-opacity="0" stroke-width="${n13(16 * k)}" pointer-events="stroke"/>`;
     out += wrap(s, lines, labels, basePoints(g0), false, e.id);
   }
   const warn = new Set(o.warn || []);
@@ -12134,10 +12159,10 @@ function endpoints(m, step = null) {
   return E;
 }
 var snapTo = (v) => Math.round(v / LOGIC_SNAP) * LOGIC_SNAP;
-function route(P, Q, mx) {
-  if (Math.abs(P.y - Q.y) < 1e-9) return [P, Q];
-  const x = mx ?? snapTo((P.x + Q.x) / 2);
-  return [P, { x, y: P.y }, { x, y: Q.y }, Q].filter((p, i, a) => i === 0 || Math.hypot(p.x - a[i - 1].x, p.y - a[i - 1].y) > 1e-9);
+function route(P2, Q, mx) {
+  if (Math.abs(P2.y - Q.y) < 1e-9) return [P2, Q];
+  const x = mx ?? snapTo((P2.x + Q.x) / 2);
+  return [P2, { x, y: P2.y }, { x, y: Q.y }, Q].filter((p, i, a) => i === 0 || Math.hypot(p.x - a[i - 1].x, p.y - a[i - 1].y) > 1e-9);
 }
 var inputAt = (p, s) => {
   let v = p.value ? 1 : 0;
@@ -13002,13 +13027,13 @@ function ropeGeom(m, f, sol) {
 function surfaceGeom(m) {
   const k = m.surface.kind;
   if (k === "none") return null;
-  const a = alpha(m), s = uvec(a), n = uvec(a + 90), P = contact(m);
+  const a = alpha(m), s = uvec(a), n = uvec(a + 90), P2 = contact(m);
   if (k === "incline") {
-    const E1 = add(P, mul(s, -3.2)), E2 = add(P, mul(s, 2));
+    const E1 = add(P2, mul(s, -3.2)), E2 = add(P2, mul(s, 2));
     const low = E1[1] <= E2[1] ? E1 : E2, high = low === E1 ? E2 : E1;
-    return { k, a, s, n, P, line: [E1, E2], low, high, B: [high[0], low[1]] };
+    return { k, a, s, n, P: P2, line: [E1, E2], low, high, B: [high[0], low[1]] };
   }
-  return { k, a, s, n, P, line: [add(P, mul(s, -2.6)), add(P, mul(s, 2.6))] };
+  return { k, a, s, n, P: P2, line: [add(P2, mul(s, -2.6)), add(P2, mul(s, 2.6))] };
 }
 function inclineArc(sg) {
   const a0 = sg.B[0] > sg.low[0] ? 0 : 180;
@@ -13488,10 +13513,10 @@ var UNIVERSE_CHARS = ["Ω", "ξ", "ℰ", "𝒰", "ε"];
 var UNIVERSE_CMDS = { Omega: 1, xi: 1, varepsilon: 1 };
 var UNIVERSE_TEXT = { "\\Omega": "Ω", "\\xi": "ξ", "\\mathcal{E}": "ℰ", "\\mathcal{U}": "𝒰", "\\varepsilon": "ε" };
 var OP_TEXT = { or: "∪", and: "∩", diff: "∖", xor: "Δ", not: "′", comp: "′", lp: "(", rp: ")" };
-function fail(msg, at, len2) {
+function fail(msg, at, len4) {
   const e = new Error(msg);
   e.at = at;
-  e.len = len2 || 1;
+  e.len = len4 || 1;
   e.venn = true;
   throw e;
 }
@@ -13501,7 +13526,7 @@ function tokenize2(src, ctx) {
   const ids = ctx.ids;
   const uni = String(ctx.universe || "U");
   const uniLetter = /^[A-Za-z]$/.test(uni) && !ids.includes(uni) ? uni : null;
-  const push = (k, at, len2, v) => toks.push({ k, at, len: len2, v });
+  const push = (k, at, len4, v) => toks.push({ k, at, len: len4, v });
   function letter(c, at) {
     if (ids.includes(c)) return push("set", at, 1, ids.indexOf(c));
     if (c === uniLetter || c === "U" && !ids.includes("U")) return push("U", at, 1);
@@ -13619,8 +13644,8 @@ function tokenize2(src, ctx) {
         inner = src[i] || "";
         i++;
       }
-      const norm = inner.replace(/\\(mathrm|mathsf|text|textrm|mathit)\s*/g, "").replace(/[{}\s]/g, "");
-      if (["c", "C", "\\complement", "∁", "\\prime", "'", "′", "\\mathcal{C}", "\\mathcalC"].includes(norm)) {
+      const norm3 = inner.replace(/\\(mathrm|mathsf|text|textrm|mathit)\s*/g, "").replace(/[{}\s]/g, "");
+      if (["c", "C", "\\complement", "∁", "\\prime", "'", "′", "\\mathcal{C}", "\\mathcalC"].includes(norm3)) {
         push("comp", at, i - at);
         continue;
       }
@@ -14158,9 +14183,9 @@ function arrangement(shapes, box) {
           pts.push([b.x0, b.y0], [b.x1, b.y0], [b.x1, b.y1], [b.x0, b.y1]);
           continue;
         }
-        const a = seg.arc, steps = Math.max(8, Math.ceil((a.t1 - a.t0) / 0.05));
-        for (let k = 0; k < steps; k++) {
-          const t = seg.fwd ? a.t0 + (a.t1 - a.t0) * (k / steps) : a.t1 - (a.t1 - a.t0) * (k / steps);
+        const a = seg.arc, steps2 = Math.max(8, Math.ceil((a.t1 - a.t0) / 0.05));
+        for (let k = 0; k < steps2; k++) {
+          const t = seg.fwd ? a.t0 + (a.t1 - a.t0) * (k / steps2) : a.t1 - (a.t1 - a.t0) * (k / steps2);
           pts.push(fns[a.i].at(t));
         }
       }
@@ -14603,11 +14628,11 @@ function regionPath(a, mask, off, u) {
   return d;
 }
 function vennFrame(m, a) {
-  const box = a.g.box, W = box.x1 - box.x0;
+  const box = a.g.box, W2 = box.x1 - box.x0;
   const panels = a.rel ? 2 : 1;
-  const offs = panels === 2 ? [0, W + GAP] : [0];
+  const offs = panels === 2 ? [0, W2 + GAP] : [0];
   const verdict = a.rel && m.verdict.show ? 0.85 : 0;
-  return { box, W, panels, offs, x0: box.x0 - 0.12, x1: box.x1 + offs[panels - 1] + 0.12, y0: box.y0 - 0.12 - verdict, y1: box.y1 + 0.12 };
+  return { box, W: W2, panels, offs, x0: box.x0 - 0.12, x1: box.x1 + offs[panels - 1] + 0.12, y0: box.y0 - 0.12 - verdict, y1: box.y1 + 0.12 };
 }
 function drawVenn(m, o = {}) {
   const u = VENN_UNIT, ink = o.ink || m.color;
@@ -14775,7 +14800,7 @@ function buildUp(m, detail = "every") {
   let step = 0, k = 0;
   const HATCH = ["hatch-ne", "hatch-nw"], SPARE = [SET_COLORS[0], SET_COLORS[1]];
   const colorOf = (nd, j) => nd.t === "set" ? m.sets[nd.i].color : nd.t === "not" && nd.a.t === "set" ? m.sets[nd.a.i].color : SPARE[j];
-  const newId = () => {
+  const newId2 = () => {
     const used = new Set(m.layers.map((l) => l.id).concat(layers.map((l) => l.id)));
     while (used.has("l" + ++k)) ;
     return "l" + k;
@@ -14797,7 +14822,7 @@ function buildUp(m, detail = "every") {
       else {
         kids.forEach((c, j) => {
           if (solids[j]) solids[j].until = step - 1;
-          layers.push({ id: newId(), expr: fmt(c), style: nd.t === "not" ? "hatch-ne" : HATCH[j], color: colorOf(c, j), step, until: step, panel: p });
+          layers.push({ id: newId2(), expr: fmt(c), style: nd.t === "not" ? "hatch-ne" : HATCH[j], color: colorOf(c, j), step, until: step, panel: p });
         });
         const first = side && !layers.some((l) => l.panel === p && l.step < step);
         const say = nd.t === "not" ? `start from ${capT(kids[0])}.` : `shade ${capT(kids[0])} one way and ${capT(kids[1])} the other.`;
@@ -14809,7 +14834,7 @@ function buildUp(m, detail = "every") {
         ends[p] = step;
         return null;
       }
-      const solid = { id: newId(), expr: fmt(nd), style: "fill", color: null, step, until: null, panel: p };
+      const solid = { id: newId2(), expr: fmt(nd), style: "fill", color: null, step, until: null, panel: p };
       layers.push(solid);
       return solid;
     };
@@ -15109,7 +15134,7 @@ function drawTiming(el, prefix = "tm") {
   return out;
 }
 function timingModel(el) {
-  const steps = (Array.isArray(el?.steps) ? el.steps : []).slice(0, 200).map((s) => ({
+  const steps2 = (Array.isArray(el?.steps) ? el.steps : []).slice(0, 200).map((s) => ({
     to: Math.max(0, Math.min(1e4, Math.round((Number(s?.to) || 0) * 2) / 2)),
     caption: typeof s?.caption === "string" ? s.caption.slice(0, 300) : ""
   }));
@@ -15117,7 +15142,7 @@ function timingModel(el) {
   return {
     source: String(el?.source ?? ""),
     theme: el?.theme === "light" ? "light" : "dark",
-    steps,
+    steps: steps2,
     revealFrom: Math.max(0, Math.min(1e4, Math.round((Number(el?.revealFrom) || 0) * 2) / 2)),
     cursor: el?.cursor !== false,
     stepStart: start >= 1 && start <= 1e3 ? start : 1
@@ -15227,53 +15252,3292 @@ function defaultTiming(dark = true) {
   return { source: TIMING_TEMPLATES[0].source, theme: dark ? "dark" : "light", steps: [], revealFrom: 0, cursor: true, stepStart: 1 };
 }
 
+// client/src/utils/opticsTrace.js
+var opticsTrace_exports = {};
+__export(opticsTrace_exports, {
+  D2R: () => D2R3,
+  D_LINE: () => D_LINE,
+  GLASSES: () => GLASSES,
+  IDEAL: () => IDEAL,
+  PRINCIPAL: () => PRINCIPAL,
+  RAY_COLORS: () => RAY_COLORS,
+  REFRACTOR: () => REFRACTOR,
+  SPECTRUM: () => SPECTRUM,
+  add: () => add2,
+  angOf: () => angOf2,
+  cross: () => cross,
+  dispersive: () => dispersive,
+  dot: () => dot2,
+  firstIdeal: () => firstIdeal,
+  focal: () => focal,
+  frame: () => frame,
+  idealImage: () => idealImage,
+  imageOf: () => imageOf,
+  indexOf: () => indexOf,
+  insidePart: () => insidePart,
+  lamColor: () => lamColor,
+  len: () => len2,
+  lensSurfaces: () => lensSurfaces,
+  mul: () => mul2,
+  norm: () => norm,
+  padBox: () => padBox,
+  perp: () => perp,
+  principalRay: () => principalRay,
+  prismPts: () => prismPts,
+  refractorPieces: () => refractorPieces,
+  sag: () => sag,
+  sceneBounds: () => sceneBounds,
+  sourceRays: () => sourceRays,
+  steps: () => steps,
+  sub: () => sub2,
+  traceRay: () => traceRay,
+  traceScene: () => traceScene,
+  uvec: () => uvec2
+});
+var D2R3 = Math.PI / 180;
+var EPS = 1e-7;
+var add2 = (a, b) => [a[0] + b[0], a[1] + b[1]];
+var sub2 = (a, b) => [a[0] - b[0], a[1] - b[1]];
+var mul2 = (a, k) => [a[0] * k, a[1] * k];
+var dot2 = (a, b) => a[0] * b[0] + a[1] * b[1];
+var cross = (a, b) => a[0] * b[1] - a[1] * b[0];
+var len2 = (a) => Math.hypot(a[0], a[1]);
+var norm = (a) => {
+  const l = len2(a);
+  return l > 0 ? [a[0] / l, a[1] / l] : [1, 0];
+};
+var uvec2 = (deg) => [Math.cos(deg * D2R3), Math.sin(deg * D2R3)];
+var angOf2 = (v) => Math.atan2(v[1], v[0]) / D2R3;
+var perp = (v) => [-v[1], v[0]];
+var GLASSES = {
+  water: { name: "Water", A: 1.3242, B: 306e-5 },
+  acrylic: { name: "Acrylic", A: 1.4793, B: 449e-5 },
+  crown: { name: "Crown glass", A: 1.5046, B: 42e-4 },
+  flint: { name: "Flint glass", A: 1.67, B: 743e-5 },
+  diamond: { name: "Diamond", A: 2.3818, B: 0.0121 }
+};
+var D_LINE = 589.3;
+function indexOf(medium, lam) {
+  if (medium == null) return 1;
+  if (typeof medium === "number") return medium;
+  const g = GLASSES[medium];
+  if (!g) return 1;
+  const um = (lam || D_LINE) / 1e3;
+  return g.A + g.B / (um * um);
+}
+var dispersive = (m) => typeof m === "string" && GLASSES[m] && GLASSES[m].B > 0;
+var SPECTRUM = [680, 630, 590, 555, 515, 475, 430];
+function lamColor(l) {
+  let r = 0, g = 0, b = 0;
+  if (l < 440) {
+    r = -(l - 440) / 60;
+    b = 1;
+  } else if (l < 490) {
+    g = (l - 440) / 50;
+    b = 1;
+  } else if (l < 510) {
+    g = 1;
+    b = -(l - 510) / 20;
+  } else if (l < 580) {
+    r = (l - 510) / 70;
+    g = 1;
+  } else if (l < 645) {
+    r = 1;
+    g = -(l - 645) / 65;
+  } else r = 1;
+  const f = l < 420 ? 0.3 + 0.7 * (l - 380) / 40 : l > 700 ? 0.3 + 0.7 * (780 - l) / 80 : 1;
+  const c = (v) => Math.round(255 * Math.pow(Math.max(0, v * f), 0.8)).toString(16).padStart(2, "0");
+  return "#" + c(r) + c(g) + c(b);
+}
+function frame(p) {
+  const N3 = uvec2(p.rot || 0), T2 = perp(N3), O = [p.x, p.y || 0];
+  return {
+    O,
+    N: N3,
+    T: T2,
+    local: (q) => {
+      const v = sub2(q, O);
+      return [dot2(v, N3), dot2(v, T2)];
+    },
+    world: (s, t) => add2(O, add2(mul2(N3, s), mul2(T2, t))),
+    dir: (s, t) => add2(mul2(N3, s), mul2(T2, t))
+  };
+}
+var IDEAL = { lens: 1, mirror: 1 };
+var REFRACTOR = { block: 1, prism: 1, semicircle: 1, glasslens: 1, interface: 1 };
+var focal = (p) => p.kind === "lens" ? p.f : p.kind === "mirror" ? p.R / 2 : null;
+var sag = (R2, t) => Math.abs(R2) > 1e6 ? 0 : -R2 + Math.sign(R2) * Math.sqrt(Math.max(0, R2 * R2 - t * t));
+function rayCircle(p, d, c, r) {
+  const f = sub2(p, c), b = dot2(f, d), cc = dot2(f, f) - r * r, disc = b * b - cc;
+  if (disc < 0) return [];
+  const s = Math.sqrt(disc);
+  return [-b - s, -b + s].filter((l) => l > EPS);
+}
+function raySeg(p, d, a, b) {
+  const e = sub2(b, a), den = cross(d, e);
+  if (Math.abs(den) < 1e-12) return null;
+  const w = sub2(a, p), l = cross(w, e) / den, u = cross(w, d) / den;
+  return l > EPS && u >= -1e-9 && u <= 1 + 1e-9 ? { l, u } : null;
+}
+function prismPts(p) {
+  const b = p.size, H = b / 2 / Math.tan((p.apex || 60) * D2R3 / 2);
+  return [[0, 2 * H / 3], [-b / 2, -H / 3], [b / 2, -H / 3]];
+}
+function lensSurfaces(p) {
+  const v1 = -p.t / 2, v2 = p.t / 2, h = p.d / 2;
+  const s = (v, R2, y) => v + (Math.abs(R2) > 1e6 ? 0 : R2 - Math.sign(R2) * Math.sqrt(Math.max(0, R2 * R2 - y * y)));
+  return { v1, v2, h, s1: (y) => s(v1, p.R1, y), s2: (y) => s(v2, p.R2, y) };
+}
+function refractorPieces(p, F3, big) {
+  const W2 = (x, y) => F3.world(x, y);
+  const segs = [];
+  const arcs = [];
+  if (p.kind === "block") {
+    const w = p.w / 2, h = p.h / 2, c = [W2(-w, -h), W2(w, -h), W2(w, h), W2(-w, h)];
+    for (let k = 0; k < 4; k++) segs.push([c[k], c[(k + 1) % 4]]);
+  } else if (p.kind === "prism") {
+    const c = prismPts(p).map((q) => W2(q[0], q[1]));
+    for (let k = 0; k < 3; k++) segs.push([c[k], c[(k + 1) % 3]]);
+  } else if (p.kind === "semicircle") {
+    segs.push([W2(0, -p.r), W2(0, p.r)]);
+    arcs.push({ c: W2(0, 0), r: p.r, ok: (q) => F3.local(q)[0] >= -1e-7 });
+  } else if (p.kind === "glasslens") {
+    const L = lensSurfaces(p);
+    for (const [v, R2, sf] of [[L.v1, p.R1, L.s1], [L.v2, p.R2, L.s2]]) {
+      if (Math.abs(R2) > 1e6) segs.push([W2(v, -L.h), W2(v, L.h)]);
+      else arcs.push({ c: W2(v + R2, 0), r: Math.abs(R2), ok: (q) => {
+        const l = F3.local(q);
+        return Math.abs(l[1]) <= L.h + 1e-7 && Math.abs(l[0] - sf(l[1])) < 1e-5;
+      } });
+    }
+    const top = [L.s1(L.h), L.s2(L.h)];
+    if (top[1] - top[0] > 1e-6) {
+      segs.push([W2(top[0], L.h), W2(top[1], L.h)]);
+      segs.push([W2(top[0], -L.h), W2(top[1], -L.h)]);
+    }
+  } else if (p.kind === "interface") {
+    segs.push([W2(0, -big), W2(0, big)]);
+  }
+  return { segs, arcs };
+}
+function insidePart(p, q) {
+  const l = frame(p).local(q), x = l[0], y = l[1];
+  if (p.kind === "block") return Math.abs(x) <= p.w / 2 && Math.abs(y) <= p.h / 2;
+  if (p.kind === "semicircle") return x >= 0 && x * x + y * y <= p.r * p.r;
+  if (p.kind === "interface") return x >= 0;
+  if (p.kind === "prism") {
+    const v = prismPts(p);
+    let s = 0;
+    for (let k = 0; k < 3; k++) {
+      const a = v[k], b = v[(k + 1) % 3];
+      const c = cross(sub2(b, a), sub2([x, y], a));
+      if (c < 0) s |= 1;
+      if (c > 0) s |= 2;
+    }
+    return s !== 3;
+  }
+  if (p.kind === "glasslens") {
+    const L = lensSurfaces(p);
+    return Math.abs(y) <= L.h && x >= L.s1(y) && x <= L.s2(y);
+  }
+  return false;
+}
+function sceneBounds(sc) {
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  const ext = (x, y) => {
+    x0 = Math.min(x0, x);
+    x1 = Math.max(x1, x);
+    y0 = Math.min(y0, y);
+    y1 = Math.max(y1, y);
+  };
+  for (const p of sc.parts) {
+    const F3 = frame(p), r = p.aperture || p.length / 2 || p.r || p.size || Math.max(p.w || 0, p.h || 0) / 2 || p.d / 2 || 3;
+    ext(...F3.world(0, r));
+    ext(...F3.world(0, -r));
+    ext(...F3.world(r * 0.6, 0));
+    ext(...F3.world(-r * 0.6, 0));
+    const f = focal(p);
+    if (f && Math.abs(f) < 200 && p.marks !== false) {
+      const reach = sc.sources.some((q) => q.kind === "object") ? 2 : 1;
+      ext(...F3.world(-Math.abs(f) * reach, 0));
+      if (p.kind === "lens") ext(...F3.world(Math.abs(f) * reach, 0));
+      if (p.kind === "mirror") ext(...F3.world(-Math.abs(p.R), 0));
+    }
+  }
+  for (const s of sc.sources) {
+    ext(s.x, s.y || 0);
+    if (s.kind === "object") ext(s.x, s.h);
+    if (s.kind === "beam") {
+      const n = perp(uvec2(s.angle || 0));
+      ext(...add2([s.x, s.y || 0], mul2(n, s.width / 2)));
+      ext(...add2([s.x, s.y || 0], mul2(n, -s.width / 2)));
+    }
+  }
+  if (!isFinite(x0)) {
+    x0 = -10;
+    x1 = 10;
+    y0 = -5;
+    y1 = 5;
+  }
+  return { x0, x1, y0, y1 };
+}
+function firstIdeal(sc, from, dir = [1, 0]) {
+  let best = null, bd = Infinity;
+  for (const p of sc.parts) {
+    if (!IDEAL[p.kind]) continue;
+    const d = dot2(sub2([p.x, p.y || 0], from), dir);
+    if (d > 1e-6 && d < bd) {
+      bd = d;
+      best = p;
+    }
+  }
+  return best;
+}
+function idealImage(p, src, sigma) {
+  const F3 = frame(p), f = focal(p), mirror = p.kind === "mirror";
+  const out = (s, t2) => ({ pt: F3.world(s, t2) });
+  const outDir = (slope) => ({ dir: norm(F3.dir(mirror ? -sigma : sigma, slope)) });
+  if (src.dir) {
+    const a = dot2(src.dir, F3.N) * sigma, m = dot2(src.dir, F3.T) / a;
+    if (!isFinite(m) || Math.abs(f) > 1e8) return outDir(m);
+    return out(sigma * (mirror ? -f : f), m * f);
+  }
+  const l = F3.local(src.pt), dO = -sigma * l[0], t = l[1];
+  if (Math.abs(f) > 1e8) return mirror ? { pt: F3.world(-l[0], t) } : { pt: src.pt };
+  if (Math.abs(dO - f) < 1e-9 * Math.max(1, Math.abs(f))) return outDir(-t / f);
+  if (Math.abs(dO) < 1e-12) return { pt: src.pt };
+  const dI = 1 / (1 / f - 1 / dO), tI = -t * dI / dO;
+  return out(mirror ? -sigma * dI : sigma * dI, tI);
+}
+function towardImage(img, P2, along2) {
+  if (img.dir) return dot2(img.dir, along2) < 0 ? mul2(img.dir, -1) : img.dir;
+  const v = sub2(img.pt, P2), L = len2(v);
+  if (L < 1e-9) return null;
+  const d = mul2(v, 1 / L);
+  return dot2(d, along2) < 0 ? mul2(d, -1) : d;
+}
+function reflectSrc(src, a, n) {
+  if (!src) return null;
+  if (src.dir) return { dir: sub2(src.dir, mul2(n, 2 * dot2(src.dir, n))) };
+  const v = sub2(src.pt, a);
+  return { pt: sub2(src.pt, mul2(n, 2 * dot2(v, n))) };
+}
+function snell(d, n, n18, n22) {
+  const cosi = -dot2(n, d), eta = n18 / n22, k2 = 1 - eta * eta * (1 - cosi * cosi);
+  const ev = { n1: n18, n2: n22, th1: Math.acos(Math.min(1, cosi)) / D2R3 };
+  if (n18 > n22) ev.critical = Math.asin(n22 / n18) / D2R3;
+  if (k2 < 0) {
+    ev.tir = true;
+    return { d: norm(add2(d, mul2(n, 2 * cosi))), ev };
+  }
+  const nd = norm(add2(mul2(d, eta), mul2(n, eta * cosi - Math.sqrt(k2))));
+  ev.th2 = Math.acos(Math.min(1, Math.abs(dot2(nd, n)))) / D2R3;
+  return { d: nd, ev };
+}
+function traceRay(sc, ray0, opts = {}) {
+  const box = opts.box || sceneBounds(sc);
+  const big = 4 * Math.max(box.x1 - box.x0, box.y1 - box.y0, 20);
+  const ambient = sc.ambient || 1;
+  const mediumAt = (q, lam) => {
+    for (const p of sc.parts) if (REFRACTOR[p.kind] && insidePart(p, q)) return indexOf(p.glass, lam);
+    return ambient;
+  };
+  const pieces = /* @__PURE__ */ new Map();
+  for (const p of sc.parts) if (REFRACTOR[p.kind]) pieces.set(p.id, refractorPieces(p, frame(p), big));
+  const out = [];
+  const queue = [{ ...ray0, depth: ray0.depth || 0 }];
+  let guard = 0;
+  while (queue.length && guard++ < 60) {
+    const ray = queue.shift();
+    const path = { pts: [ray.p], lam: ray.lam, color: ray.color, weight: ray.weight == null ? 1 : ray.weight, events: [], src: ray.src, end: "out", ray, srcHistory: [] };
+    let p = ray.p, d = norm(ray.d), src = ray.src, lam = ray.lam;
+    if (ray.firstEvent) path.events.push(ray.firstEvent);
+    for (let k = 0; k < 40; k++) {
+      let hit = null;
+      const consider = (l, info) => {
+        if (l > EPS && (!hit || l < hit.l)) hit = { l, ...info };
+      };
+      for (const part3 of sc.parts) {
+        const F4 = frame(part3);
+        if (part3.kind === "lens" || part3.kind === "stop" || part3.kind === "screen" || part3.kind === "flatmirror") {
+          const a = dot2(d, F4.N);
+          if (Math.abs(a) < 1e-12) continue;
+          const l = -F4.local(p)[0] / a;
+          if (l <= EPS) continue;
+          const t = F4.local(add2(p, mul2(d, l)))[1];
+          const half2 = part3.kind === "flatmirror" ? part3.length / 2 : part3.aperture;
+          const within = Math.abs(t) <= half2 + 1e-9;
+          if (part3.kind === "lens" && !within && !(ray.extended && opts.extendPlanes !== false)) continue;
+          if (!within && part3.kind !== "lens") continue;
+          consider(l, { part: part3, t, F: F4, beyond: !within });
+        } else if (part3.kind === "mirror") {
+          const R2 = part3.R, a = part3.aperture, hole = part3.hole || 0;
+          if (Math.abs(R2) > 1e6) continue;
+          const c = F4.world(-R2, 0);
+          const reach = ray.extended && !part3.exact && opts.extendPlanes !== false;
+          let found = false;
+          for (const l of rayCircle(p, d, c, Math.abs(R2))) {
+            const q = add2(p, mul2(d, l)), lq = F4.local(q);
+            if (Math.abs(lq[1]) > Math.abs(R2) * 0.95 || Math.abs(lq[0] - sag(R2, lq[1])) > 1e-6) continue;
+            if (Math.abs(lq[1]) < hole) continue;
+            const within = Math.abs(lq[1]) <= a + 1e-9;
+            if (!within && !reach) continue;
+            consider(l, { part: part3, t: lq[1], F: F4, c, beyond: !within });
+            found = true;
+            break;
+          }
+          if (!found && reach) {
+            const a2 = dot2(d, F4.N);
+            if (a2 > 1e-12) {
+              const l = -F4.local(p)[0] / a2;
+              if (l > EPS) consider(l, { part: part3, t: F4.local(add2(p, mul2(d, l)))[1], F: F4, beyond: true });
+            }
+          }
+        } else if (REFRACTOR[part3.kind]) {
+          const pc = pieces.get(part3.id);
+          for (const [a, b] of pc.segs) {
+            const r = raySeg(p, d, a, b);
+            if (r) consider(r.l, { part: part3, normal: norm(perp(sub2(b, a))) });
+          }
+          for (const arc of pc.arcs) {
+            for (const l of rayCircle(p, d, arc.c, arc.r)) {
+              const q = add2(p, mul2(d, l));
+              if (!arc.ok(q)) continue;
+              consider(l, { part: part3, normal: norm(sub2(q, arc.c)) });
+              break;
+            }
+          }
+        }
+      }
+      if (!hit) {
+        let l = Infinity;
+        for (const [a, b] of [[[box.x0, box.y0], [box.x1, box.y0]], [[box.x1, box.y0], [box.x1, box.y1]], [[box.x1, box.y1], [box.x0, box.y1]], [[box.x0, box.y1], [box.x0, box.y0]]]) {
+          const r = raySeg(p, d, a, b);
+          if (r && r.l < l) l = r.l;
+        }
+        path.pts.push(add2(p, mul2(d, isFinite(l) ? l : big)));
+        path.end = "out";
+        break;
+      }
+      const P2 = add2(p, mul2(d, hit.l)), part2 = hit.part, F3 = hit.F || frame(part2);
+      path.pts.push(P2);
+      const sigma = Math.sign(dot2(d, F3.N)) || 1;
+      if (part2.kind === "lens") {
+        const f = part2.f;
+        let nd = null;
+        if (src) {
+          const img = idealImage(part2, src, sigma);
+          path.srcHistory.push({ part: part2.id, before: src, after: img, sigma });
+          nd = towardImage(img, P2, mul2(F3.N, sigma));
+          src = img;
+        }
+        if (!nd) {
+          const m = dot2(d, F3.T) / Math.abs(dot2(d, F3.N)) - hit.t / f;
+          nd = norm(F3.dir(sigma, m));
+        }
+        path.events.push({ kind: "lens", part: part2.id, P: P2, beyond: hit.beyond });
+        d = nd;
+      } else if (part2.kind === "mirror") {
+        if (sigma < 0) {
+          path.end = "blocked";
+          path.events.push({ kind: "back", part: part2.id, P: P2 });
+          break;
+        }
+        if (part2.exact) {
+          const n = norm(sub2(P2, hit.c));
+          d = norm(sub2(d, mul2(n, 2 * dot2(d, n))));
+          src = null;
+        } else {
+          let nd = null;
+          if (src) {
+            const img = idealImage(part2, src, sigma);
+            path.srcHistory.push({ part: part2.id, before: src, after: img, sigma });
+            nd = towardImage(img, P2, mul2(F3.N, -sigma));
+            src = img;
+          }
+          if (!nd) {
+            const m = dot2(d, F3.T) / Math.abs(dot2(d, F3.N)) - hit.t / (part2.R / 2);
+            nd = norm(F3.dir(-sigma, m));
+          }
+          d = nd;
+        }
+        path.events.push({ kind: "mirror", part: part2.id, P: P2 });
+      } else if (part2.kind === "flatmirror") {
+        if (sigma < 0) {
+          path.end = "blocked";
+          break;
+        }
+        src = reflectSrc(src, F3.O, F3.N);
+        d = sub2(d, mul2(F3.N, 2 * dot2(d, F3.N)));
+        path.events.push({ kind: "mirror", part: part2.id, P: P2 });
+      } else if (part2.kind === "stop") {
+        if (Math.abs(hit.t) > (part2.opening || 0)) {
+          path.end = "blocked";
+          break;
+        }
+      } else if (part2.kind === "screen") {
+        path.end = "screen";
+        path.events.push({ kind: "screen", part: part2.id, P: P2 });
+        break;
+      } else if (REFRACTOR[part2.kind]) {
+        let n = hit.normal;
+        if (dot2(n, d) > 0) n = mul2(n, -1);
+        const before = add2(P2, mul2(d, -1e-5)), after = add2(P2, mul2(d, 1e-5));
+        const isWhite = lam === "white";
+        if (isWhite && (dispersive(part2.glass) || sc.parts.some((q) => REFRACTOR[q.kind] && dispersive(q.glass) && insidePart(q, before)))) {
+          path.end = "split";
+          for (const l of SPECTRUM) {
+            const r = snell(d, n, mediumAt(before, l), mediumAt(after, l));
+            queue.push({ p: P2, d: r.d, lam: l, color: lamColor(l), src: null, weight: path.weight, depth: ray.depth, group: ray.group, kind: ray.kind, firstEvent: { kind: "refract", part: part2.id, P: P2, n: mul2(n, -1), lam: l, ...r.ev } });
+          }
+          break;
+        }
+        const n18 = mediumAt(before, lam === "white" ? null : lam), n22 = mediumAt(after, lam === "white" ? null : lam);
+        if (Math.abs(n18 - n22) < 1e-9) {
+          p = P2;
+          continue;
+        }
+        const cosi = -dot2(n, d), eta = n18 / n22, k2 = 1 - eta * eta * (1 - cosi * cosi);
+        const th1 = Math.acos(Math.min(1, cosi)) / D2R3;
+        const ev = { kind: "refract", part: part2.id, P: P2, n: mul2(n, -1), n1: n18, n2: n22, th1, lam };
+        const refl = norm(add2(d, mul2(n, 2 * cosi)));
+        if (k2 < 0) {
+          ev.tir = true;
+          ev.critical = Math.asin(n22 / n18) / D2R3;
+          d = refl;
+        } else {
+          const nd = norm(add2(mul2(d, eta), mul2(n, eta * cosi - Math.sqrt(k2))));
+          ev.th2 = Math.acos(Math.min(1, Math.abs(dot2(nd, n)))) / D2R3;
+          if (n18 > n22) ev.critical = Math.asin(n22 / n18) / D2R3;
+          if (opts.partial && ray.depth < 1) {
+            const cost = Math.sqrt(k2);
+            const rs = ((n18 * cosi - n22 * cost) / (n18 * cosi + n22 * cost)) ** 2, rp = ((n18 * cost - n22 * cosi) / (n18 * cost + n22 * cosi)) ** 2;
+            const R2 = (rs + rp) / 2;
+            ev.R = R2;
+            if (R2 * path.weight > 0.02) queue.push({ p: P2, d: refl, lam, color: path.color, src: null, weight: R2 * path.weight, depth: ray.depth + 1, partial: true, group: ray.group, kind: "partial" });
+          }
+          d = nd;
+        }
+        path.events.push(ev);
+        src = null;
+      }
+      p = P2;
+    }
+    path.src = src;
+    path.dEnd = d;
+    out.push(path);
+  }
+  return out;
+}
+var PRINCIPAL = {
+  lens: [
+    { kind: "parallel", name: "Parallel to the axis" },
+    { kind: "center", name: "Through the center" },
+    { kind: "focal", name: "Through the focal point" }
+  ],
+  mirror: [
+    { kind: "parallel", name: "Parallel to the axis" },
+    { kind: "focal", name: "Through the focal point" },
+    { kind: "C", name: "Through the center of curvature" },
+    { kind: "vertex", name: "To the vertex" }
+  ]
+};
+var RAY_COLORS = { parallel: "#e5484d", center: "#3b82f6", vertex: "#3b82f6", focal: "#22c55e", C: "#d97706" };
+function principalRay(target, T2, kind) {
+  const F3 = frame(target), f = focal(target), sigma = Math.sign(dot2(sub2(F3.O, T2), F3.N)) || 1;
+  const ahead = mul2(F3.N, sigma);
+  let aim = null, d;
+  if (kind === "parallel") d = ahead;
+  else {
+    if (kind === "center" || kind === "vertex") aim = F3.O;
+    else if (kind === "focal") aim = F3.world(-sigma * f, 0);
+    else if (kind === "C") aim = F3.world(-sigma * target.R, 0);
+    const v = sub2(aim, T2);
+    if (len2(v) < 1e-6) return null;
+    d = norm(v);
+    if (dot2(d, ahead) < 0) d = mul2(d, -1);
+    if (dot2(d, ahead) < 1e-6) return null;
+  }
+  return { d, aim };
+}
+function sourceRays(sc, s) {
+  const rays = [];
+  const base3 = [s.x, s.y || 0];
+  if (s.kind === "object" || s.kind === "point") {
+    const T2 = s.kind === "object" ? [s.x, (s.y || 0) + s.h] : base3;
+    const target = sc.parts.find((p) => p.id === s.target) || firstIdeal(sc, T2);
+    if (target && s.kind === "object") {
+      for (const r of s.rays || []) {
+        if (!r.on) continue;
+        if (!PRINCIPAL[target.kind] || !PRINCIPAL[target.kind].some((x) => x.kind === r.kind)) continue;
+        const pr = principalRay(target, T2, r.kind);
+        if (!pr) continue;
+        rays.push({ p: T2, d: pr.d, lam: s.light || null, color: r.color || RAY_COLORS[r.kind], src: { pt: T2 }, extended: true, principal: r.kind, aim: pr.aim, step: r.step || 0, source: s.id, target: target.id });
+      }
+    }
+    const fan = s.fan || 0;
+    if (fan > 0) {
+      let dirs = [];
+      const ref = target || sc.parts[0];
+      if (ref) {
+        const F3 = frame(ref), a = ref.aperture || ref.length / 2 || ref.r || ref.size / 2 || ref.d / 2 || 3;
+        for (let k = 0; k < fan; k++) {
+          const t = fan === 1 ? 0 : -a * 0.92 + 2 * a * 0.92 * k / (fan - 1);
+          dirs.push(norm(sub2(F3.world(0, t), T2)));
+        }
+      } else {
+        const spread = s.spread || 30;
+        for (let k = 0; k < fan; k++) dirs.push(uvec2(-spread / 2 + spread * (fan === 1 ? 0.5 : k / (fan - 1))));
+      }
+      for (const d of dirs) rays.push({ p: T2, d, lam: s.light || null, color: s.color || "#a78bfa", src: { pt: T2 }, step: s.fanStep || 0, source: s.id, fan: true });
+    }
+  } else if (s.kind === "beam") {
+    const d = uvec2(s.angle || 0), n = perp(d), count = Math.max(1, s.count || 1);
+    for (let k = 0; k < count; k++) {
+      const off = count === 1 ? 0 : -s.width / 2 + s.width * k / (count - 1);
+      rays.push({ p: add2(base3, mul2(n, off)), d, lam: s.light || null, color: s.color || "#fbbf24", src: { dir: d }, step: s.step || 0, source: s.id });
+    }
+  } else if (s.kind === "laser") {
+    rays.push({ p: base3, d: uvec2(s.angle || 0), lam: s.light || null, color: s.color || (typeof s.light === "number" ? lamColor(s.light) : "#ef4444"), src: null, step: s.step || 0, source: s.id, laser: true });
+  }
+  return rays;
+}
+function imageOf(sc, s, box) {
+  const T2 = s.kind === "object" ? [s.x, (s.y || 0) + s.h] : [s.x, s.y || 0];
+  const B = [s.x, s.y || 0];
+  const target = sc.parts.find((p) => p.id === s.target) || firstIdeal(sc, T2) || sc.parts[0];
+  if (!target) return null;
+  const toward = (Q) => {
+    const F3 = frame(target);
+    const v = sub2(F3.O, Q);
+    return len2(v) > 1e-6 ? norm(v) : F3.N;
+  };
+  function find(Q) {
+    const d0 = toward(Q);
+    const probe = (dd) => traceRay(sc, { p: Q, d: dd, lam: s.light === "white" ? null : s.light || null, src: { pt: Q } }, { box, partial: false })[0];
+    const c = probe(d0);
+    if (!c || !c.srcHistory.length && !c.events.length) return null;
+    if (c.events.some((e) => e.kind === "back") || c.end === "blocked") return { blocked: true };
+    let img = c.src;
+    const lastStart = c.pts[c.pts.length - 2], dEnd = c.dEnd;
+    if (!img) {
+      const a = angOf2(d0), e = 0.4;
+      const p1 = probe(uvec2(a + e)), p2 = probe(uvec2(a - e));
+      if (!p1 || !p2) return null;
+      const A = p1.pts[p1.pts.length - 2], dA = p1.dEnd, Bq = p2.pts[p2.pts.length - 2], dB = p2.dEnd;
+      const den = cross(dA, dB);
+      if (Math.abs(den) < 1e-9) img = { dir: dEnd };
+      else {
+        const l = cross(sub2(Bq, A), dB) / den;
+        img = { pt: add2(A, mul2(dA, l)) };
+      }
+    }
+    return { img, history: c.srcHistory, lastStart, dEnd, chief: c };
+  }
+  const tip = find(T2);
+  if (!tip) return null;
+  if (tip.blocked) return { blocked: true };
+  const foot = s.kind === "object" ? find(B) : null;
+  const res = { tip: tip.img, foot: foot && !foot.blocked ? foot.img : null, history: tip.history, dEnd: tip.dEnd, target: target.id, throughGlass: tip.chief.events.some((e) => e.kind === "refract") };
+  if (tip.img.pt) {
+    res.real = dot2(sub2(tip.img.pt, tip.lastStart), tip.dEnd) > 1e-6;
+    const far = 6 * Math.max(box.x1 - box.x0, box.y1 - box.y0);
+    res.far = len2(sub2(tip.img.pt, T2)) > far;
+    if (res.foot && res.foot.pt && s.kind === "object" && Math.abs(s.h) > 1e-9) res.m = (tip.img.pt[1] - res.foot.pt[1]) / s.h;
+  } else res.infinite = true;
+  return res;
+}
+function steps(sc, history) {
+  const out = [];
+  for (const h of history) {
+    const p = sc.parts.find((q) => q.id === h.part);
+    if (!p) continue;
+    const F3 = frame(p), f = focal(p);
+    const row = { part: p.id, kind: p.kind, f };
+    const sO = h.before.pt ? F3.local(h.before.pt)[0] : null, sI = h.after.pt ? F3.local(h.after.pt)[0] : null;
+    const sigma = h.sigma;
+    row.dO = h.before.dir ? Infinity : -sigma * sO;
+    row.dI = h.after.dir ? Infinity : p.kind === "mirror" ? -sigma * sI : sigma * sI;
+    if (h.before.pt && h.after.pt) {
+      const tO = F3.local(h.before.pt)[1], tI = F3.local(h.after.pt)[1];
+      row.m = Math.abs(tO) > 1e-9 ? tI / tO : -row.dI / row.dO;
+    }
+    out.push(row);
+  }
+  return out;
+}
+function traceScene(sc, opts = {}) {
+  const box = opts.box || padBox(sceneBounds(sc), sc);
+  const paths = [];
+  for (const s of sc.sources) {
+    for (const r of sourceRays(sc, s)) {
+      for (const pth of traceRay(sc, r, { box, partial: !!(sc.rays && sc.rays.partial), extendPlanes: sc.rays ? sc.rays.extendPlanes !== false : true })) {
+        pth.source = s.id;
+        pth.principal = r.principal;
+        pth.aim = r.aim;
+        pth.step = r.step || 0;
+        pth.target = r.target;
+        pth.fan = r.fan;
+        pth.laser = r.laser;
+        paths.push(pth);
+      }
+    }
+  }
+  const images = {};
+  for (const s of sc.sources) if (s.kind === "object" || s.kind === "point") images[s.id] = imageOf(sc, s, box);
+  return { box, paths, images };
+}
+function padBox(b, sc) {
+  const w = b.x1 - b.x0, h = b.y1 - b.y0;
+  const px = Math.max(2, w * 0.08), py = Math.max(1.5, h * 0.2);
+  return { x0: b.x0 - px, x1: b.x1 + px, y0: Math.min(b.y0 - py, -3), y1: Math.max(b.y1 + py, 3) };
+}
+
+// client/src/utils/opticsDiagram.js
+var { add: add3, sub: sub3, mul: mul3, dot: dot3, len: len3, norm: norm2, uvec: uvec3, angOf: angOf3, perp: perp2, frame: frame2, focal: focal2, D2R: D2R4 } = opticsTrace_exports;
+var sig32 = (v) => {
+  const a = Math.abs(v);
+  if (a < 5e-4) return "0";
+  return a >= 100 ? String(Math.round(v)) : String(Number(v.toPrecision(3)));
+};
+var PART_KINDS = {
+  lens: { name: "Converging lens", make: (x) => ({ kind: "lens", x, y: 0, rot: 0, f: 10, aperture: 4, label: "L", look: "symbol", marks: true }) },
+  dlens: { name: "Diverging lens", make: (x) => ({ kind: "lens", x, y: 0, rot: 0, f: -10, aperture: 4, label: "L", look: "symbol", marks: true }) },
+  concave: { name: "Concave mirror", make: (x) => ({ kind: "mirror", x, y: 0, rot: 0, R: 20, aperture: 5, hole: 0, exact: false, label: "M", marks: true }) },
+  convex: { name: "Convex mirror", make: (x) => ({ kind: "mirror", x, y: 0, rot: 0, R: -20, aperture: 5, hole: 0, exact: false, label: "M", marks: true }) },
+  flatmirror: { name: "Plane mirror", make: (x) => ({ kind: "flatmirror", x, y: 0, rot: 0, length: 8, label: "" }) },
+  block: { name: "Glass block", make: (x) => ({ kind: "block", x, y: 0, rot: 0, w: 4, h: 6, glass: "crown" }) },
+  prism: { name: "Prism", make: (x) => ({ kind: "prism", x, y: 0, rot: 0, size: 6, apex: 60, glass: "flint" }) },
+  semicircle: { name: "Semicircle", make: (x) => ({ kind: "semicircle", x, y: 0, rot: 0, r: 4, glass: "acrylic" }) },
+  glasslens: { name: "Glass lens", make: (x) => ({ kind: "glasslens", x, y: 0, rot: 0, R1: 15, R2: -15, t: 1.6, d: 7, glass: "crown" }) },
+  interface: { name: "Water surface", make: (x) => ({ kind: "interface", x, y: 0, rot: 0, glass: "water" }) },
+  stop: { name: "Aperture stop", make: (x) => ({ kind: "stop", x, y: 0, rot: 0, aperture: 5, opening: 1.5 }) },
+  screen: { name: "Screen", make: (x) => ({ kind: "screen", x, y: 0, rot: 0, aperture: 5 }) }
+};
+var SOURCE_KINDS = {
+  object: { name: "Object", make: (x) => ({ kind: "object", x, y: 0, h: 3, label: "O", fan: 0, rays: [{ kind: "parallel", on: true, step: 0 }, { kind: "center", on: true, step: 0 }, { kind: "focal", on: true, step: 0 }, { kind: "C", on: false, step: 0 }, { kind: "vertex", on: false, step: 0 }] }) },
+  point: { name: "Point source", make: (x) => ({ kind: "point", x, y: 1, fan: 7, color: "#a78bfa" }) },
+  beam: { name: "Parallel beam", make: (x) => ({ kind: "beam", x, y: 0, angle: 0, width: 5, count: 5, light: null, color: "#fbbf24" }) },
+  laser: { name: "Laser", make: (x) => ({ kind: "laser", x, y: 2, angle: -10, light: 650 }) }
+};
+var KIND_NAME = { lens: "Lens", mirror: "Mirror", flatmirror: "Plane mirror", block: "Glass block", prism: "Prism", semicircle: "Semicircle", glasslens: "Glass lens", interface: "Boundary", stop: "Aperture stop", screen: "Screen", object: "Object", point: "Point source", beam: "Parallel beam", laser: "Laser" };
+function baseModel() {
+  return {
+    type: "raydiagram",
+    unit: "cm",
+    convention: "real",
+    ambient: 1,
+    parts: [],
+    sources: [],
+    rays: { arrows: true, virtual: true, normals: false, angles: false, partial: false, extendPlanes: true },
+    image: { show: true, label: "I", step: 0 },
+    captions: {},
+    stepStart: 1,
+    dimPast: false
+  };
+}
+function newId(m, prefix) {
+  const used = new Set([...m.parts, ...m.sources].map((p) => p.id));
+  let k = 1;
+  while (used.has(prefix + k)) k++;
+  return prefix + k;
+}
+function analyze(m) {
+  const sc = { parts: m.parts, sources: m.sources, ambient: m.ambient, rays: m.rays };
+  let tr = traceScene(sc, m.view ? { box: m.view } : {});
+  if (!m.view) {
+    const v = viewOf(m, tr), b = tr.box;
+    if (v.x0 < b.x0 || v.x1 > b.x1 || v.y0 < b.y0 || v.y1 > b.y1) tr = traceScene(sc, { box: v });
+  }
+  const res = { tr, notes: [], objects: [], lasers: [], beams: [] };
+  for (const s of m.sources) {
+    if (s.kind === "object" || s.kind === "point") {
+      const img = tr.images[s.id];
+      const st = img && img.history ? steps(sc, img.history) : [];
+      res.objects.push({ s, img, steps: st });
+    } else if (s.kind === "laser") {
+      const evs = tr.paths.filter((p) => p.source === s.id && !p.ray.partial).flatMap((p) => p.events.filter((e) => e.kind === "refract"));
+      res.lasers.push({ s, evs });
+    } else if (s.kind === "beam") {
+      const ps = tr.paths.filter((p) => p.source === s.id && !p.ray.partial && p.end !== "blocked");
+      const split = ps.filter((p) => typeof p.lam === "number");
+      res.beams.push({ s, ps, split });
+    }
+  }
+  res.maxStep = maxStep5(m);
+  return res;
+}
+function maxStep5(m) {
+  let s = m.image.step || 0;
+  for (const src of m.sources) {
+    s = Math.max(s, src.step || 0, src.fanStep || 0);
+    for (const r of src.rays || []) if (r.on) s = Math.max(s, r.step || 0);
+  }
+  for (const k of Object.keys(m.captions)) if (m.captions[k]) s = Math.max(s, +k);
+  return s;
+}
+function viewOf(m, tr) {
+  if (m.view) return m.view;
+  const b = tr.box;
+  let { x0, x1, y0, y1 } = b;
+  for (const id in tr.images) {
+    const im = tr.images[id];
+    if (im && im.tip && im.tip.pt && !im.far) {
+      x0 = Math.min(x0, im.tip.pt[0] - 1.5);
+      x1 = Math.max(x1, im.tip.pt[0] + 1.5);
+      y0 = Math.min(y0, im.tip.pt[1] - 1.5);
+      y1 = Math.max(y1, im.tip.pt[1] + 1.5);
+    }
+  }
+  return { x0, x1, y0, y1 };
+}
+function partName(m, id) {
+  const p = m.parts.find((q) => q.id === id);
+  return p ? p.label ? `${p.label}` : KIND_NAME[p.kind].toLowerCase() : id;
+}
+function readout(m, a) {
+  const out = [];
+  const unit = m.unit;
+  for (const { s, img, steps: steps2 } of a.objects) {
+    const item = { title: s.kind === "object" ? `Image of ${s.label || "the object"}` : "Image of the point source", lines: [], tone: "ok", eq: null, table: null };
+    if (!img) {
+      item.tone = "warn";
+      item.lines.push("No lens or mirror in front of it yet.");
+      out.push(item);
+      continue;
+    }
+    if (img.blocked) {
+      item.tone = "warn";
+      item.lines.push("Its light is blocked before it can form an image.");
+      out.push(item);
+      continue;
+    }
+    if (img.infinite) {
+      item.lines.push("At infinity: the rays leave parallel, so no image forms.");
+      item.tone = "idle";
+    } else {
+      const one = steps2.length === 1 && !img.throughGlass ? steps2[0] : null;
+      const part2 = one && m.parts.find((q) => q.id === one.part);
+      const where = one && isFinite(one.dI) ? `${sig32(Math.abs(one.dI))} ${unit} ${one.dI > 0 ? part2.kind === "mirror" ? "in front of the mirror" : "past the lens" : part2.kind === "mirror" ? "behind the mirror" : "before the lens, on the object’s side"}` : `at (${sig32(img.tip.pt[0])}, ${sig32(img.tip.pt[1])})`;
+      const bits = [where, img.real ? "real" : "virtual"];
+      if (img.m != null) bits.push(img.m < 0 ? "inverted" : "upright", `×${sig32(Math.abs(img.m))} (${Math.abs(img.m) > 1.0005 ? "larger" : Math.abs(img.m) < 0.9995 ? "smaller" : "same size"})`);
+      item.lines.push(bits.join(" · "));
+      if (img.far) item.lines.push("It’s off the diagram.");
+      if (one && part2 && (part2.kind === "lens" || part2.kind === "mirror")) item.eq = equation(m, part2, one);
+    }
+    if (steps2.length > 1 && !img.throughGlass) {
+      item.table = steps2.map((r) => ({ name: partName(m, r.part), dO: r.dO, dI: r.dI, m: r.m }));
+      const ms = steps2.map((r) => r.m).filter((x) => x != null);
+      if (ms.length === steps2.length && !img.infinite) item.lines.push(`Total magnification ×${sig32(ms.reduce((x, y) => x * y, 1))}`);
+    }
+    if (a.tr.paths.some((p) => p.source === s.id && p.events.some((e) => e.kind === "refract"))) item.lines.push("Through glass, this is the paraxial image: where rays close to the axis meet.");
+    out.push(item);
+  }
+  for (const { s, ps, split } of a.beams) {
+    const item = { title: s.light === "white" ? "White light" : "Parallel beam", lines: [], tone: "ok" };
+    const finals = ps.filter((p) => p.end !== "blocked");
+    if (split.length) {
+      const byLam = /* @__PURE__ */ new Map();
+      for (const p of split) if (!byLam.has(p.lam)) byLam.set(p.lam, p);
+      const red = byLam.get(Math.max(...byLam.keys())), vio = byLam.get(Math.min(...byLam.keys()));
+      const dev = (p) => {
+        let x = angOf3(p.dEnd) - (s.angle || 0);
+        x = (x + 540) % 360 - 180;
+        return Math.abs(x);
+      };
+      item.lines.push(`Red is turned ${sig32(dev(red))}°, violet ${sig32(dev(vio))}°: a spread of ${sig32(Math.abs(dev(vio) - dev(red)))}°.`);
+    } else if (finals.length) {
+      const ends = finals.map((p) => p.dEnd), parallel = ends.every((e) => Math.abs(cross(e, ends[0])) < 1e-4);
+      const lensHits = finals[0].events.filter((e) => e.kind === "lens" || e.kind === "mirror").length;
+      if (parallel && lensHits >= 2 && Math.abs(s.angle || 0) > 0.01) {
+        const tin = Math.tan((s.angle || 0) * D2R4), tout = ends[0][1] / ends[0][0];
+        item.lines.push(`Parallel in, parallel out. Angular magnification ${sig32(tout / tin)}.`);
+      }
+      const c = finals[Math.floor(finals.length / 2)];
+      if (c && c.src && c.src.pt && !parallel) item.lines.push(`The rays meet at (${sig32(c.src.pt[0])}, ${sig32(c.src.pt[1])}).`);
+      else if (!parallel && finals.length > 2 && Math.abs(s.angle || 0) < 0.01) {
+        const xs = finals.map((p) => {
+          const q = p.pts[p.pts.length - 2], d = p.dEnd;
+          return Math.abs(d[1]) > 1e-9 && Math.abs(q[1]) > 1e-6 ? q[0] - q[1] * d[0] / d[1] : null;
+        }).filter((x) => x != null);
+        if (xs.length > 2) {
+          const near = xs.reduce((a2, b) => Math.abs(b - xs[0]) > Math.abs(a2 - xs[0]) ? b : a2, xs[0]);
+          const lo = Math.min(...xs), hi = Math.max(...xs);
+          if (hi - lo > 0.05) item.lines.push(`The rays cross the axis anywhere from x = ${sig32(lo)} to ${sig32(hi)}: the edge rays focus ${sig32(hi - lo)} ${m.unit} short of the ones near the axis. That spread is spherical aberration.`);
+        }
+      }
+      if (!item.lines.length) item.lines.push(`${finals.length} ray${finals.length === 1 ? "" : "s"} traced.`);
+    }
+    const allBlocked = a.tr.paths.filter((p) => p.source === s.id && p.end === "blocked").length;
+    if (allBlocked) item.lines.push(`${allBlocked} ray${allBlocked === 1 ? " is" : "s are"} blocked on the way.`);
+    out.push(item);
+  }
+  for (const { s, evs } of a.lasers) {
+    const item = { title: "Laser", lines: [], tone: "ok" };
+    for (const e of evs.slice(0, 5)) {
+      if (e.th1 < 0.05 && !e.tir) {
+        item.lines.push(`Meets the ${partName(m, e.part)} along the normal, so it doesn’t bend.`);
+        continue;
+      }
+      if (e.tir) item.lines.push(`Total internal reflection: ${e.th1.toFixed(1)}° is past the critical angle, ${e.critical.toFixed(1)}°.`);
+      else item.lines.push(`${e.n1.toFixed(2)} sin ${e.th1.toFixed(1)}° = ${e.n2.toFixed(2)} sin θ, so θ = ${e.th2.toFixed(1)}°${e.critical ? ` (critical angle ${e.critical.toFixed(1)}°)` : ""}`);
+    }
+    if (!evs.length) item.lines.push("It meets no glass.");
+    out.push(item);
+  }
+  return out;
+}
+function equation(m, part2, r) {
+  const f = focal2(part2), dO = r.dO, dI = r.dI;
+  if (!isFinite(dO) || !isFinite(dI)) return null;
+  const mirror = part2.kind === "mirror";
+  if (m.convention === "cartesian") {
+    const u = -dO, v = mirror ? -dI : dI, fc = mirror ? -f : f;
+    return mirror ? { lines: ["1/v + 1/u = 1/f", `1/v + 1/(${sig32(u)}) = 1/(${sig32(fc)})`, `v = ${sig32(v)} \\text{${m.unit}}`, `m = −v/u = ${sig32(-v / u)}`] } : { lines: ["1/v − 1/u = 1/f", `1/v − 1/(${sig32(u)}) = 1/${sig32(fc)}`, `v = ${sig32(v)} \\text{${m.unit}}`, `m = v/u = ${sig32(v / u)}`] };
+  }
+  return { lines: ["1/f = 1/d_o + 1/d_i", `1/${sig32(f)} = 1/${sig32(dO)} + 1/d_i`, `d_i = ${sig32(dI)} \\text{${m.unit}}`, `m = −d_i/d_o = ${sig32(-dI / dO)}`] };
+}
+var objRays = (on, steps2) => ["parallel", "center", "focal", "C", "vertex"].map((k, i) => ({ kind: k, on: on.includes(k), step: steps2 ? steps2[k] || 0 : 0 }));
+var T = (key, name50, build) => ({ key, name: name50, build });
+var OPTICS_TEMPLATES = [
+  T("camera", "Camera: object beyond 2F", () => ({
+    ...baseModel(),
+    parts: [{ id: "L1", ...PART_KINDS.lens.make(0) }],
+    sources: [{ id: "O1", ...SOURCE_KINDS.object.make(-25), h: 3, rays: objRays(["parallel", "center", "focal"], { parallel: 1, center: 2, focal: 3 }) }],
+    image: { show: true, label: "I", step: 4 },
+    captions: { 1: "A ray parallel to the axis bends through $F'$.", 2: "A ray through the center goes straight on.", 3: "A ray through $F$ leaves parallel.", 4: "They meet at the image: real, inverted and smaller." }
+  })),
+  T("magnifier", "Magnifying glass: object inside F", () => ({
+    ...baseModel(),
+    parts: [{ id: "L1", ...PART_KINDS.lens.make(0) }],
+    sources: [{ id: "O1", ...SOURCE_KINDS.object.make(-6), h: 2, rays: objRays(["parallel", "center", "focal"], { parallel: 1, center: 2, focal: 3 }) }],
+    image: { show: true, label: "I", step: 4 },
+    captions: { 3: "The rays spread apart after the lens.", 4: "Traced back, they meet behind the object: a virtual, upright, larger image." }
+  })),
+  T("diverging", "Diverging lens", () => ({
+    ...baseModel(),
+    parts: [{ id: "L1", ...PART_KINDS.dlens.make(0) }],
+    sources: [{ id: "O1", ...SOURCE_KINDS.object.make(-20), h: 3, rays: objRays(["parallel", "center", "focal"], { parallel: 1, center: 2, focal: 3 }) }],
+    image: { show: true, label: "I", step: 4 }
+  })),
+  T("concave", "Concave mirror: object between F and C", () => ({
+    ...baseModel(),
+    parts: [{ id: "M1", ...PART_KINDS.concave.make(0) }],
+    sources: [{ id: "O1", ...SOURCE_KINDS.object.make(-15), h: 2, rays: objRays(["parallel", "focal", "vertex"], { parallel: 1, focal: 2, vertex: 3 }) }],
+    image: { show: true, label: "I", step: 4 }
+  })),
+  T("convex", "Convex mirror", () => ({
+    ...baseModel(),
+    parts: [{ id: "M1", ...PART_KINDS.convex.make(0) }],
+    sources: [{ id: "O1", ...SOURCE_KINDS.object.make(-20), h: 3, rays: objRays(["parallel", "focal", "vertex"], { parallel: 1, focal: 2, vertex: 3 }) }],
+    image: { show: true, label: "I", step: 4 }
+  })),
+  T("snell", "Snell’s law and total internal reflection", () => ({
+    ...baseModel(),
+    rays: { arrows: true, virtual: true, normals: true, angles: true, partial: true, extendPlanes: true },
+    parts: [{ id: "S1", ...PART_KINDS.semicircle.make(0), r: 5, rot: 0 }],
+    sources: [
+      { id: "A1", kind: "laser", x: 8 * Math.cos(30 * D2R4), y: 8 * Math.sin(30 * D2R4), angle: 210, light: 650, step: 1 },
+      { id: "A2", kind: "laser", x: 8 * Math.cos(-50 * D2R4), y: 8 * Math.sin(-50 * D2R4), angle: 130, light: 520, step: 2 }
+    ],
+    captions: { 1: "At 30° the light leaves the acrylic, bent away from the normal.", 2: "Past the critical angle, 42°, all of it reflects." }
+  })),
+  T("prism", "Prism: white light into colors", () => ({
+    ...baseModel(),
+    view: { x0: -11, x1: 13, y0: -9.5, y1: 4.5 },
+    parts: [{ id: "P1", ...PART_KINDS.prism.make(0), size: 7 }],
+    sources: [{ id: "B1", kind: "beam", x: -9, y: -1.2, angle: 16, width: 0.01, count: 1, light: "white" }]
+  })),
+  T("telescope", "Keplerian telescope", () => ({
+    ...baseModel(),
+    parts: [{ id: "L1", ...PART_KINDS.lens.make(0), f: 20, aperture: 3, label: "Objective", marks: false }, { id: "L2", ...PART_KINDS.lens.make(25), f: 5, aperture: 2, label: "Eyepiece", marks: false }],
+    sources: [{ id: "B1", kind: "beam", x: -8, y: 0.28, angle: 2, width: 2.6, count: 5, light: null, color: "#fbbf24" }],
+    captions: { 0: "Parallel light from a star leaves parallel, at four times the angle." }
+  })),
+  T("aberration", "Spherical aberration", () => ({
+    ...baseModel(),
+    parts: [{ id: "M1", kind: "mirror", x: 0, y: 0, rot: 0, R: 24, aperture: 10, hole: 0, exact: true, label: "", marks: true }],
+    sources: [{ id: "B1", kind: "beam", x: -24, y: 0, angle: 0, width: 18, count: 19, light: null, color: "#fbbf24" }],
+    captions: { 0: "A spherical mirror brings rays far from the axis to a focus short of $F$." }
+  })),
+  T("cassegrain", "Cassegrain telescope", () => ({
+    ...baseModel(),
+    parts: [{ id: "M1", kind: "mirror", x: 0, y: 0, rot: 0, R: 40, aperture: 6, hole: 0.8, exact: false, label: "Primary", marks: false }, { id: "M2", kind: "mirror", x: -15, y: 0, rot: 180, R: -12.5, aperture: 1.6, hole: 0, exact: false, label: "Secondary", marks: false }, { id: "S1", kind: "screen", x: 10, y: 0, rot: 0, aperture: 1.5 }],
+    sources: [{ id: "B1", kind: "beam", x: -26, y: 0, angle: 0, width: 10, count: 6, light: null, color: "#fbbf24" }],
+    captions: { 0: "The secondary sends the light back through a hole in the primary to a focus behind it." }
+  })),
+  T("depth", "Apparent depth", () => ({
+    ...baseModel(),
+    parts: [{ id: "W1", kind: "interface", x: 0, y: 0, rot: -90, glass: "water" }],
+    sources: [{ id: "P1", kind: "point", x: 0, y: -6, fan: 7, color: "#a78bfa" }],
+    image: { show: true, label: "I", step: 0 },
+    captions: { 0: "Seen from above, the source seems nearer: 6 cm deep looks like 4.5." }
+  }))
+];
+var OPTICS_FIELDS = ["unit", "convention", "ambient", "parts", "sources", "rays", "image", "captions", "view", "color", "stepStart", "dimPast"];
+var LIMITS2 = { parts: 40, sources: 20, fan: 31, count: 41, step: 60 };
+var PART_NUMS = { x: [-1e4, 1e4], y: [-1e4, 1e4], rot: [-3600, 3600], f: [-1e5, 1e5], aperture: [0.05, 1e4], R: [-1e5, 1e5], hole: [0, 1e4], length: [0.05, 1e4], w: [0.05, 1e4], h: [0.05, 1e4], size: [0.05, 1e4], apex: [1, 179], r: [0.05, 1e4], R1: [-1e7, 1e7], R2: [-1e7, 1e7], t: [0, 1e4], d: [0.05, 1e4], opening: [0, 1e4] };
+var SOURCE_NUMS = { x: [-1e4, 1e4], y: [-1e4, 1e4], h: [-1e4, 1e4], angle: [-3600, 3600], width: [0, 1e4], spread: [1, 360] };
+var num7 = (v, [lo, hi], dflt) => {
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : dflt;
+};
+var stepOf = (v) => Math.max(0, Math.min(LIMITS2.step, Math.round(Number(v) || 0)));
+var str7 = (v, n = 60) => typeof v === "string" ? v.slice(0, n) : "";
+var ID6 = /^[A-Za-z][\w-]{0,30}$/;
+var RAY_KINDS = ["parallel", "center", "focal", "C", "vertex"];
+function cleanGlass(g) {
+  if (typeof g === "number") return num7(g, [1, 5], 1.5);
+  return GLASSES[g] ? g : "crown";
+}
+function cleanPart(p, used) {
+  const kind = p && p.kind;
+  if (!kind || !KIND_NAME[kind] || SOURCE_KINDS[kind]) return null;
+  const base3 = PART_KINDS[kind] ? PART_KINDS[kind].make(0) : PART_KINDS[kind === "mirror" ? "concave" : "lens"].make(0);
+  const out = { ...base3, kind };
+  for (const [k, range] of Object.entries(PART_NUMS)) if (k in base3 || k === "x" || k === "y" || k === "rot") out[k] = num7(p[k], range, base3[k] ?? 0);
+  if (kind === "lens" && Math.abs(out.f) < 0.2) out.f = 0.2 * (Math.sign(out.f) || 1);
+  if (kind === "mirror" && Math.abs(out.R) < 0.5) out.R = 0.5 * (Math.sign(out.R) || 1);
+  if ("label" in base3 || p.label != null) out.label = str7(p.label, 40);
+  if (kind === "lens") out.look = p.look === "shape" ? "shape" : "symbol";
+  if (kind === "lens" || kind === "mirror") out.marks = p.marks !== false;
+  if (kind === "mirror") out.exact = !!p.exact;
+  if (REFRACTOR[kind]) out.glass = cleanGlass(p.glass ?? base3.glass);
+  out.id = ID6.test(p.id) && !used.has(p.id) ? p.id : null;
+  return out;
+}
+function cleanSource(s, used) {
+  const kind = s && s.kind;
+  if (!SOURCE_KINDS[kind]) return null;
+  const base3 = SOURCE_KINDS[kind].make(0);
+  const out = { ...base3 };
+  for (const [k, range] of Object.entries(SOURCE_NUMS)) if (k in base3 || k === "x" || k === "y") out[k] = num7(s[k], range, base3[k] ?? 0);
+  if (kind === "object") {
+    if (Math.abs(out.h) < 0.05) out.h = 0.05 * (Math.sign(out.h) || 1);
+    out.label = str7(s.label ?? base3.label, 40);
+    const given = Array.isArray(s.rays) ? s.rays : base3.rays;
+    out.rays = RAY_KINDS.map((k) => {
+      const r = given.find((x) => x && x.kind === k) || { on: false };
+      return { kind: k, on: !!r.on, step: stepOf(r.step) };
+    });
+    out.fan = Math.max(0, Math.min(LIMITS2.fan, Math.round(Number(s.fan) || 0)));
+    out.fanStep = stepOf(s.fanStep);
+    if (s.target != null && ID6.test(s.target)) out.target = s.target;
+  }
+  if (kind === "point") {
+    out.fan = Math.max(1, Math.min(LIMITS2.fan, Math.round(Number(s.fan ?? base3.fan) || 1)));
+    out.fanStep = stepOf(s.fanStep);
+  }
+  if (kind === "beam") {
+    out.count = Math.max(1, Math.min(LIMITS2.count, Math.round(Number(s.count ?? base3.count) || 1)));
+    out.light = s.light === "white" ? "white" : null;
+  }
+  if (kind === "laser") out.light = [650, 532, 405].includes(Number(s.light)) ? Number(s.light) : num7(s.light, [380, 780], 650);
+  if (kind === "point" || kind === "beam") out.color = /^#[0-9a-f]{6}$/i.test(s.color) ? s.color : base3.color;
+  if (kind === "beam" || kind === "laser") out.step = stepOf(s.step);
+  out.id = ID6.test(s.id) && !used.has(s.id) ? s.id : null;
+  return out;
+}
+function opticsModel(el = {}) {
+  const m = baseModel();
+  m.convention = el.convention === "cartesian" ? "cartesian" : "real";
+  m.ambient = num7(el.ambient, [1, 3], 1);
+  const used = /* @__PURE__ */ new Set();
+  const withIds = (list, clean2, limit) => {
+    const out = [];
+    for (const x of (Array.isArray(list) ? list : []).slice(0, limit)) {
+      const c = clean2(x, used);
+      if (!c) continue;
+      out.push(c);
+      if (c.id) used.add(c.id);
+    }
+    return out;
+  };
+  m.parts = withIds(el.parts, cleanPart, LIMITS2.parts);
+  m.sources = withIds(el.sources, cleanSource, LIMITS2.sources);
+  for (const it of m.parts) if (!it.id) {
+    it.id = newId(m, it.kind === "lens" ? "L" : it.kind[0].toUpperCase());
+    used.add(it.id);
+  }
+  for (const it of m.sources) if (!it.id) {
+    it.id = newId(m, it.kind === "object" ? "O" : it.kind[0].toUpperCase());
+    used.add(it.id);
+  }
+  const r = el.rays || {};
+  m.rays = { arrows: r.arrows !== false, virtual: r.virtual !== false, extendPlanes: r.extendPlanes !== false, normals: !!r.normals, angles: !!r.angles, partial: !!r.partial };
+  const im = el.image || {};
+  m.image = { show: im.show !== false, label: str7(im.label ?? "I", 40), step: stepOf(im.step) };
+  m.captions = {};
+  for (const [k, v2] of Object.entries(el.captions || {})) {
+    const n = Number(k);
+    if (Number.isInteger(n) && n >= 0 && n <= LIMITS2.step && typeof v2 === "string" && v2.trim()) m.captions[n] = v2.slice(0, 300);
+  }
+  const v = el.view;
+  if (v && [v.x0, v.x1, v.y0, v.y1].every(Number.isFinite) && v.x1 - v.x0 > 0.5 && v.y1 - v.y0 > 0.5) m.view = { x0: v.x0, x1: v.x1, y0: v.y0, y1: v.y1 };
+  m.color = /^#[0-9a-f]{6}$/i.test(el.color) ? el.color : "#ffffff";
+  const start = Math.round(Number(el.stepStart));
+  m.stepStart = start >= 1 && start <= 1e3 ? start : 1;
+  m.dimPast = !!el.dimPast;
+  delete m.type;
+  return m;
+}
+var fieldsOf = (m) => Object.fromEntries(OPTICS_FIELDS.filter((k) => m[k] !== void 0).map((k) => [k, m[k]]));
+function opticsFromTemplate(key, { dark = true } = {}) {
+  const t = OPTICS_TEMPLATES.find((x) => x.key === key) || OPTICS_TEMPLATES[0];
+  return fieldsOf(opticsModel({ ...t.build(), color: dark ? "#ffffff" : "#1a1a1a" }));
+}
+var cache3 = /* @__PURE__ */ new Map();
+function analyzed(el) {
+  const m = opticsModel(el);
+  const key = JSON.stringify(m);
+  let hit = cache3.get(key);
+  if (!hit) {
+    hit = { m, a: analyze(m) };
+    if (cache3.size > 40) cache3.delete(cache3.keys().next().value);
+    cache3.set(key, hit);
+  }
+  return hit;
+}
+function frameOf(m, a) {
+  const v = viewOf(m, a.tr);
+  const W2 = v.x1 - v.x0, H = v.y1 - v.y0, k = Math.max(W2, H * 16 / 9) / 34;
+  const capH = Object.keys(m.captions).length ? 1.9 * k : 0;
+  return { v, W: W2, H, k, capH };
+}
+function opticsBox(el) {
+  const { m, a } = analyzed(el), f = frameOf(m, a);
+  const s = 40 * Math.min(1, 34 / Math.max(f.W, 1));
+  return { w: Math.round(f.W * s), h: Math.round((f.H + f.capH) * s) };
+}
+function opticsReadout(el) {
+  const { m, a } = analyzed(el);
+  return readout(m, a);
+}
+function opticsStepCount(el) {
+  return analyzed(el).a.maxStep;
+}
+
+// client/src/utils/ganttChart.js
+var GANTT_FIELDS = ["source", "theme", "labels", "arrows", "reveal", "stepStart", "dimPast"];
+var LIMITS3 = { source: 2e4, tasks: 150, markers: 12 };
+var MONTHS2 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+var DAY = 864e5;
+var dayOf = (y, m, d) => Date.UTC(y, m - 1, d) / DAY;
+var ymd = (day) => {
+  const t = new Date(Math.round(day) * DAY);
+  return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate(), wd: t.getUTCDay() };
+};
+function addMonths(day, n) {
+  const whole = Math.floor(n), { y, m, d } = ymd(day);
+  const base3 = Math.min(d, new Date(Date.UTC(y, m - 1 + whole + 1, 0)).getUTCDate());
+  const out = dayOf(y, m + whole, base3) + (day - Math.floor(day));
+  return n === whole ? out : out + (n - whole) * 30.44;
+}
+function dateReader(format2) {
+  const f = String(format2 || "YYYY-MM-DD").trim();
+  if (/^(number|x|plain|units?)$/i.test(f)) return null;
+  const order = [];
+  const src = f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/YYYY|MM|DD|M|D/g, (t) => {
+    order.push(t[0]);
+    return t.length === 4 ? "(\\d{4})" : "(\\d{1,2})";
+  });
+  if (!order.includes("Y")) return void 0;
+  const full = new RegExp("^" + src + "$"), noDay = order.includes("D") ? null : full;
+  return (text) => {
+    const s = String(text).trim();
+    let m = full.exec(s);
+    const iso = /^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/.exec(s);
+    if (!m && !iso) return null;
+    let y, mo, d;
+    if (m) {
+      const v = {};
+      order.forEach((k, i) => {
+        v[k] = +m[i + 1];
+      });
+      y = v.Y;
+      mo = v.M || 1;
+      d = v.D || 1;
+    } else {
+      y = +iso[1];
+      mo = +iso[2];
+      d = iso[3] ? +iso[3] : 1;
+    }
+    if (noDay && !m) d = d || 1;
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    const day = dayOf(y, mo, d);
+    return ymd(day).d === d ? day : null;
+  };
+}
+function readDuration(text, dated) {
+  const m = /^(\d+(?:\.\d+)?)\s*(ms|s|m|h|d|w|mo|months?|M|y|years?|days?|weeks?)?$/.exec(String(text).trim());
+  if (!m) return null;
+  const v = +m[1], u = m[2] || (dated ? "d" : "");
+  if (!dated) return { v, months: 0 };
+  if (u === "ms" || u === "s" || u === "m" || u === "h") return { v: v * { ms: 1 / DAY, s: 1 / 86400, m: 1 / 1440, h: 1 / 24 }[u], months: 0 };
+  if (u === "d" || /^days?$/.test(u)) return { v, months: 0 };
+  if (u === "w" || /^weeks?$/.test(u)) return { v: 7 * v, months: 0 };
+  if (u === "mo" || u === "M" || /^months?$/.test(u)) return { v: 0, months: v };
+  return { v: 0, months: 12 * v };
+}
+var TAGS = /* @__PURE__ */ new Set(["done", "active", "crit", "milestone"]);
+var IGNORED = /^(gantt|axisFormat|tickInterval|excludes|includes|weekday|weekend|displayMode|click|accTitle|accDescr|topAxis)\b/;
+function parseGantt(source) {
+  const text = String(source ?? "");
+  if (text.length > LIMITS3.source) return { error: `That's ${text.length.toLocaleString("en-US")} characters; a chart can have up to ${LIMITS3.source.toLocaleString("en-US")}.` };
+  const out = { title: "", dated: true, units: "", group: null, sections: [], tasks: [], markers: [], inclusive: false, todayMarker: true };
+  let read = dateReader("YYYY-MM-DD"), section = null;
+  const raw = [];
+  const lines = text.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim(), at = i + 1;
+    if (!line || line.startsWith("%%") || line.startsWith("#") || line.startsWith("//")) continue;
+    const fail4 = (msg) => ({ error: `Line ${at}: ${msg}`, line: at });
+    let m;
+    if (m = /^title\s+(.*)$/.exec(line)) {
+      out.title = m[1].trim().slice(0, 160);
+      continue;
+    }
+    if (m = /^dateFormat\s+(.*)$/i.exec(line)) {
+      const r = dateReader(m[1]);
+      if (r === void 0) return fail4(`“${m[1].trim()}” isn't a date format I can read: use YYYY-MM-DD (or DD/MM/YYYY and the like), or number for plain units.`);
+      read = r;
+      out.dated = !!r;
+      continue;
+    }
+    if (m = /^units\s+(.*)$/.exec(line)) {
+      out.units = m[1].trim().slice(0, 30);
+      continue;
+    }
+    if (m = /^group\s+(\d+(?:\.\d+)?)\s+(.+)$/.exec(line)) {
+      out.group = { every: +m[1], name: m[2].trim().slice(0, 30) };
+      continue;
+    }
+    if (/^inclusiveEndDates\b/i.test(line)) {
+      out.inclusive = true;
+      continue;
+    }
+    if (m = /^todayMarker\s+(.*)$/i.exec(line)) {
+      out.todayMarker = !/^off$/i.test(m[1].trim());
+      continue;
+    }
+    if (m = /^(today|marker)\s+(\S+)(?:\s+(.*))?$/.exec(line)) {
+      if (out.markers.length >= LIMITS3.markers) return fail4(`up to ${LIMITS3.markers} markers.`);
+      out.markers.push({ when: m[2], label: (m[3] || (m[1].toLowerCase() === "today" ? "Today" : "")).slice(0, 40), today: m[1].toLowerCase() === "today", line: at });
+      continue;
+    }
+    if (m = /^section(?:\s+(.*))?$/.exec(line)) {
+      section = { name: (m[1] || "").trim().slice(0, 80), index: out.sections.length };
+      out.sections.push(section);
+      continue;
+    }
+    if (IGNORED.test(line)) continue;
+    if (m = /^(.+?)\s*:\s*([^:]*)$/.exec(line)) {
+      if (raw.length >= LIMITS3.tasks) return fail4(`a chart can have up to ${LIMITS3.tasks} tasks.`);
+      if (!section) {
+        section = { name: "", index: 0 };
+        out.sections.push(section);
+      }
+      raw.push({ name: m[1].trim().slice(0, 120), meta: m[2].split(",").map((s) => s.trim()).filter(Boolean), section: section.index, line: at });
+      continue;
+    }
+    return fail4(`“${line.length > 40 ? line.slice(0, 39) + "…" : line}” isn't a task (Name : start, duration), a section or a setting.`);
+  }
+  if (!raw.length) return { error: "No tasks yet: write one a line, like  Write proposal :a1, 2027-01-04, 3w" };
+  const ids = /* @__PURE__ */ new Map();
+  for (const [k, r] of raw.entries()) {
+    const t = { name: r.name, section: r.section, line: r.line, index: k, tags: /* @__PURE__ */ new Set(), id: "", progress: null, after: [] };
+    let meta = r.meta.slice();
+    while (meta.length && TAGS.has(meta[0].toLowerCase())) t.tags.add(meta.shift().toLowerCase());
+    const pct = meta.length && /^(\d+(?:\.\d+)?)\s*%$/.exec(meta[meta.length - 1]);
+    if (pct) {
+      t.progress = Math.min(100, +pct[1]);
+      meta.pop();
+    }
+    if (meta.length > 3) return { error: `Line ${r.line}: too many parts after the colon; write tags, then an id, a start and an end or duration.`, line: r.line };
+    if (meta.length === 3) [t.id, t.start, t.end] = meta;
+    else if (meta.length === 2) [t.start, t.end] = meta;
+    else if (meta.length === 1) t.end = meta[0];
+    else if (!t.tags.has("milestone")) return { error: `Line ${r.line}: ${r.name} needs a duration or an end, like :2w or :2027-01-04, 2027-02-01.`, line: r.line };
+    if (t.id) {
+      if (!/^[A-Za-z_][\w-]*$/.test(t.id)) return { error: `Line ${r.line}: “${t.id}” can't be an id; use letters, digits, - and _.`, line: r.line };
+      if (ids.has(t.id)) return { error: `Line ${r.line}: the id ${t.id} is already line ${ids.get(t.id).line}'s.`, line: r.line };
+      ids.set(t.id, t);
+    }
+    out.tasks.push(t);
+  }
+  const state = /* @__PURE__ */ new Map();
+  const resolve = (t, chain2 = []) => {
+    if (state.get(t) === "done") return null;
+    if (state.get(t) === "busy") return { error: `Line ${t.line}: ${[...chain2, t].map((x) => x.id || x.name).join(" → ")} go round in a circle.`, line: t.line };
+    state.set(t, "busy");
+    const err = (msg) => ({ error: `Line ${t.line}: ${msg}`, line: t.line });
+    const refs = (list, word) => {
+      const found = [];
+      for (const id of list) {
+        const u = ids.get(id);
+        if (!u) return err(`there's no task with the id ${id} for ${word}.`);
+        const e = resolve(u, [...chain2, t]);
+        if (e) return e;
+        found.push(u);
+      }
+      return found;
+    };
+    let m;
+    if (t.start == null) {
+      const prev = out.tasks[t.index - 1];
+      if (!prev) return err(`the first task needs a start, like :2027-01-04, 3w${out.dated ? "" : " (or :0, 3)"}.`);
+      const e = resolve(prev, [...chain2, t]);
+      if (e) return e;
+      t.s = prev.e;
+    } else if (m = /^after\s+(.+)$/i.exec(t.start)) {
+      const found = refs(m[1].trim().split(/\s+/), "after");
+      if (found.error) return found;
+      t.after = found;
+      t.s = Math.max(...found.map((u) => u.e));
+    } else {
+      const v = out.dated ? read(t.start) : Number(t.start);
+      if (v == null || !Number.isFinite(v)) return err(out.dated ? `“${t.start}” isn't a date in the chart's format.` : `“${t.start}” isn't a number (the chart counts in plain units).`);
+      t.s = v;
+    }
+    if (t.end == null) t.e = t.s;
+    else if (m = /^until\s+(.+)$/i.exec(t.end)) {
+      const found = refs(m[1].trim().split(/\s+/), "until");
+      if (found.error) return found;
+      t.e = Math.min(...found.map((u) => u.s));
+    } else {
+      const v = out.dated ? read(t.end) : null;
+      if (v != null) t.e = v + (out.inclusive ? 1 : 0);
+      else {
+        const d = readDuration(t.end, out.dated);
+        if (!d) return err(`“${t.end}” isn't ${out.dated ? "a date or a duration (3d, 2w, 1mo)" : "a number of units"}.`);
+        t.e = (d.months ? addMonths(t.s, d.months) : t.s) + d.v;
+      }
+    }
+    if (t.e < t.s) return err(`${t.name} ends before it starts.`);
+    if (t.tags.has("milestone")) t.e = t.s;
+    state.set(t, "done");
+    return null;
+  };
+  for (const t of out.tasks) {
+    const e = resolve(t);
+    if (e) return e;
+  }
+  for (const mk of out.markers) {
+    const v = out.dated ? read(mk.when) : Number(mk.when);
+    if (v == null || !Number.isFinite(v)) return { error: `Line ${mk.line}: “${mk.when}” isn't ${out.dated ? "a date in the chart's format" : "a number"}.`, line: mk.line };
+    mk.at = v;
+  }
+  if (!out.todayMarker) out.markers = out.markers.filter((mk) => !mk.today);
+  const span = Math.max(...out.tasks.map((t) => t.e)) - Math.min(...out.tasks.map((t) => t.s));
+  if (out.dated && span > 366 * 60) return { error: `The tasks span ${Math.round(span / 365.25)} years; a chart can show up to 60.` };
+  if (!out.dated && span > 2e3) return { error: "The tasks span more than 2,000 units; a chart can show up to that." };
+  return out;
+}
+function ganttModel(el) {
+  const start = Math.round(Number(el?.stepStart));
+  return {
+    source: String(el?.source ?? ""),
+    theme: el?.theme === "light" ? "light" : "dark",
+    labels: el?.labels === "bar" ? "bar" : "left",
+    arrows: el?.arrows !== false,
+    reveal: el?.reveal === "task" || el?.reveal === "section" ? el.reveal : "none",
+    stepStart: start >= 1 && start <= 1e3 ? start : 1,
+    dimPast: !!el?.dimPast
+  };
+}
+var COLORS = {
+  dark: {
+    ink: "#e8ecf3",
+    muted: "rgba(232,236,243,0.62)",
+    grid: "rgba(255,255,255,0.13)",
+    crit: "#ff6b6b",
+    marker: "#ffb454",
+    onBar: "#10131a",
+    palette: ["#6ea8fe", "#f59f62", "#63d1a4", "#c79bff", "#f783ac", "#5fd3e6", "#e9c46a"]
+  },
+  light: {
+    ink: "#222222",
+    muted: "rgba(34,34,34,0.6)",
+    grid: "rgba(0,0,0,0.12)",
+    crit: "#d93838",
+    marker: "#c2410c",
+    onBar: "#ffffff",
+    palette: ["#2f6fdb", "#d9692c", "#1f9e74", "#8a55d6", "#d6457f", "#1597ad", "#a87a05"]
+  }
+};
+function niceStep(raw) {
+  const p = 10 ** Math.floor(Math.log10(raw)), f = raw / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
+}
+function dateAxis(lo, hi, plotW) {
+  const span = Math.max(1, hi - lo);
+  const top = [], bottom = [], grid = [];
+  const monthStart = (y, m) => dayOf(y, m, 1);
+  let a, b;
+  const months = (from, to, cb) => {
+    const { y, m } = ymd(from);
+    for (let k = 0, s = monthStart(y, m); s < to; k++, s = monthStart(y, m + k)) {
+      const d = ymd(s);
+      cb(s, monthStart(y, m + k + 1), d.y, d.m - 1);
+    }
+  };
+  const years = (from, to, cb) => {
+    for (let y = ymd(from).y; dayOf(y, 1, 1) < to; y++) cb(dayOf(y, 1, 1), dayOf(y + 1, 1, 1), y);
+  };
+  if (span <= 50) {
+    a = Math.floor(lo);
+    b = Math.ceil(hi);
+    const every = niceStep(Math.max(1, (b - a) / (plotW / 26)));
+    for (let d = a; d < b; d++) {
+      grid.push(d);
+      if ((ymd(d).d - 1) % every === 0) bottom.push({ s: d, e: d + every, text: String(ymd(d).d), tick: every > 1 });
+    }
+    months(a, b, (s, e, y, m) => top.push({ s, e, text: `${MONTHS2[m]} ${y}` }));
+  } else if (span <= 300) {
+    a = Math.floor(lo) - (ymd(lo).wd + 6) % 7;
+    b = Math.ceil(hi);
+    b += (7 - (b - a) % 7) % 7;
+    const every = Math.max(1, Math.ceil((b - a) / 7 / (plotW / 30)));
+    for (let d = a, k = 0; d < b; d += 7, k++) {
+      grid.push(d);
+      if (k % every === 0) bottom.push({ s: d, e: d + 7 * every, text: String(ymd(d).d), tick: every > 1 });
+    }
+    months(a, b, (s, e, y, m) => top.push({ s, e, text: `${MONTHS2[m]} ${y}` }));
+  } else if (span <= 1600) {
+    const l = ymd(lo), h = ymd(Math.ceil(hi) - 1e-9);
+    a = monthStart(l.y, l.m);
+    b = monthStart(h.y, h.m + 1);
+    const n = Math.round((b - a) / 30.44), cell2 = plotW / n;
+    months(a, b, (s, e, y, m) => {
+      grid.push(s);
+      bottom.push({ s, e, text: cell2 >= 30 ? MONTHS2[m] : cell2 >= 11 ? MONTHS2[m][0] : "" });
+    });
+    years(a, b, (s, e, y) => top.push({ s, e, text: String(y) }));
+  } else {
+    a = dayOf(ymd(lo).y, 1, 1);
+    b = dayOf(ymd(Math.ceil(hi) - 1e-9).y + 1, 1, 1);
+    const n = Math.round((b - a) / 365.25), cell2 = plotW / n;
+    if (cell2 >= 64) {
+      years(a, b, (s, e, y) => {
+        top.push({ s, e, text: String(y) });
+        for (let q = 0; q < 4; q++) {
+          const qs = dayOf(y, 1 + 3 * q, 1);
+          grid.push(qs);
+          bottom.push({ s: qs, e: dayOf(y, 4 + 3 * q, 1), text: `Q${q + 1}` });
+        }
+      });
+    } else {
+      const every = niceStep(Math.max(1, n / (plotW / 44)));
+      years(a, b, (s, e, y) => {
+        grid.push(s);
+        if (y % every === 0) bottom.push({ s, e: every > 1 ? dayOf(y + every, 1, 1) : e, text: String(y), tick: every > 1 });
+      });
+    }
+  }
+  return { lo: a, hi: b, top, bottom, grid };
+}
+function plainAxis(lo, hi, plotW, group) {
+  const a = Math.floor(lo), b = Math.max(a + 1, Math.ceil(hi));
+  const n = b - a, cell2 = plotW / n;
+  const every = cell2 >= 18 ? 1 : niceStep(18 / cell2);
+  const bottom = [], grid = [], top = [];
+  for (let k = a; k < b; k++) {
+    grid.push(k);
+    if ((k + 1) % every === 0 || every === 1) bottom.push({ s: k, e: k + every, text: String(k + 1), tick: every > 1 });
+  }
+  if (group && group.every > 0) {
+    const g = group.every;
+    for (let s = Math.floor(a / g) * g, i = Math.floor(a / g) + 1; s < b; s += g, i++) top.push({ s: Math.max(a, s), e: Math.min(b, s + g), text: `${group.name} ${i}` });
+  }
+  return { lo: a, hi: b, top, bottom, grid, major: group && group.every > 0 ? top.map((t) => t.s) : [] };
+}
+var W = 900;
+var PAD = 10;
+var ROW = 28;
+var SEC = 24;
+var HEAD = 20;
+var TITLE = 30;
+var FS = 13;
+var textW = (s, fs = FS) => [...String(s)].reduce((w, c) => w + (/[ilj.,:;'|!]/.test(c) ? 0.3 : /[mwMW@]/.test(c) ? 0.85 : /[A-Z0-9]/.test(c) ? 0.64 : 0.54), 0) * fs;
+function layoutGantt(el) {
+  const m = ganttModel(el);
+  const p = parseGantt(m.source);
+  if (p.error) return { error: p.error, line: p.line };
+  const left = m.labels === "left";
+  const labelW = left ? Math.min(W * 0.38, Math.max(80, ...p.tasks.map((t) => textW(t.name) + 14))) : 0;
+  const plotX = PAD + labelW, plotW = W - PAD - plotX;
+  const lo = Math.min(...p.tasks.map((t) => t.s), ...p.markers.map((mk) => mk.at)), hi0 = Math.max(...p.tasks.map((t) => t.e), ...p.markers.map((mk) => mk.at));
+  const hi = hi0 > lo ? hi0 : lo + (p.dated ? 7 : 1);
+  let axis = p.dated ? dateAxis(lo, hi, plotW) : plainAxis(lo, hi, plotW, p.group);
+  if (!left) {
+    for (let k = 0; k < 3; k++) {
+      const x = (v) => plotX + (v - axis.lo) / (axis.hi - axis.lo) * plotW;
+      const over = Math.max(0, ...p.tasks.map((t) => x(t.e) + (t.tags.has("milestone") ? 10 : 6) + textW(t.name) - (W - PAD)));
+      if (over <= 0) break;
+      const extra = over / plotW * (axis.hi - axis.lo) * 1.1;
+      axis = p.dated ? dateAxis(lo, hi + extra, plotW) : plainAxis(lo, hi + extra, plotW, p.group);
+    }
+  }
+  const X = (v) => plotX + (v - axis.lo) / (axis.hi - axis.lo) * plotW;
+  let y = PAD + (p.title ? TITLE : 0);
+  const headTop = y, hasTop = axis.top.length > 0;
+  y += HEAD * (hasTop ? 2 : 1) + 4;
+  const rows = [], bodyTop = y;
+  let step = 0;
+  for (const sec of p.sections) {
+    const tasks = p.tasks.filter((t) => t.section === sec.index);
+    if (!tasks.length) continue;
+    if (m.reveal === "section") step++;
+    const color = COLORS[m.theme].palette[sec.index % COLORS[m.theme].palette.length];
+    const first = m.reveal === "task" ? step + 1 : step;
+    if (sec.name) {
+      rows.push({ kind: "section", name: sec.name, y, h: SEC, color, at: first, band: tasks.length });
+      y += SEC;
+    }
+    for (const t of tasks) {
+      if (m.reveal === "task") step++;
+      rows.push({ kind: "task", t, y, h: ROW, color, at: m.reveal === "none" ? 0 : step });
+      t.row = rows[rows.length - 1];
+      y += ROW;
+    }
+  }
+  const bodyBottom = y;
+  return { m, p, W, H: y + PAD + (p.markers.some((mk) => mk.label) ? 16 : 0), plotX, plotW, labelW, headTop, hasTop, bodyTop, bodyBottom, axis, X, rows, steps: m.reveal === "none" ? 0 : step };
+}
+function ganttBox(el) {
+  const L = layoutGantt(el);
+  return L.error ? { w: 520, h: 140 } : { w: L.W, h: L.H };
+}
+function ganttStepCount(el) {
+  if (ganttModel(el).reveal === "none") return 0;
+  const L = layoutGantt(el);
+  return L.error ? 0 : L.steps;
+}
+var GANTT_TEMPLATES = [
+  {
+    key: "research",
+    name: "Research project (a year)",
+    source: `title A year of observing
+dateFormat YYYY-MM-DD
+section Proposal
+Write proposal       :done, prop, 2027-01-04, 6w
+Panel review         :done, review, after prop, 8w
+Time awarded         :milestone, awarded, after review, 0d
+section Observations
+Observing run 1      :active, run1, 2027-04-12, 3w
+Observing run 2      :run2, 2027-07-05, 3w
+section Analysis
+Data reduction       :crit, reduce, after run1, 10w, 40%
+Modeling             :model, after reduce, 8w
+section Paper
+Draft                :draft, after model run2, 6w
+Submit               :milestone, after draft, 0d
+today 2027-05-17`
+  },
+  {
+    key: "grant",
+    name: "Three-year grant (by month)",
+    source: `title Project timeline
+dateFormat number
+units Month
+group 12 Year
+section Aim 1: Instrument
+Design and build     :build, 0, 9
+Commissioning        :comm, after build, 4
+section Aim 2: Survey
+Survey operations    :survey, after comm, 15
+Data releases        :milestone, 20, 0
+Final data release   :milestone, after survey, 0
+section Aim 3: Science
+Pipeline development :pipe, 3, 14
+Analysis and papers  :crit, after pipe, 19
+section Training
+Student mentoring    :0, 36`
+  },
+  {
+    key: "thesis",
+    name: "PhD thesis",
+    source: `title PhD timeline
+dateFormat YYYY-MM
+section Coursework
+Core courses         :done, courses, 2025-09, 2027-05
+Qualifying exam      :milestone, done, quals, 2027-05, 0d
+section Research
+Project 1            :done, p1, 2026-01, 18mo
+Project 2            :active, p2, after p1, 15mo, 60%
+Project 3            :p3, after p2, 12mo
+section Writing
+Paper 1              :done, after p1, 4mo
+Paper 2              :after p2, 4mo
+Thesis               :crit, thesis, 2029-10, 7mo
+Defense              :milestone, after thesis, 0d`
+  },
+  {
+    key: "release",
+    name: "Software release (weeks)",
+    source: `title Version 2.0
+dateFormat YYYY-MM-DD
+section Design
+Requirements         :done, req, 2027-03-01, 1w
+API design           :done, api, after req, 2w
+section Build
+Core library         :crit, active, core, after api, 3w
+Command-line tool    :cli, after api, 2w
+Documentation        :docs, after cli, 2w
+section Release
+Beta                 :milestone, beta, after core, 0d
+User testing         :crit, test, after beta, 2w
+Release 2.0          :milestone, after test docs, 0d
+today 2027-04-05`
+  },
+  {
+    key: "mission",
+    name: "Space mission phases",
+    source: `title Mission lifecycle
+dateFormat YYYY-MM-DD
+section Formulation
+Phase A: concept     :done, a, 2024-01-01, 18mo
+Phase B: preliminary design :done, b, after a, 2y
+section Implementation
+Phase C: final design and build :active, c, after b, 30mo
+Phase D: integration and launch :crit, d, after c, 18mo
+Launch               :milestone, launch, after d, 0d
+section Operations
+Phase E: science operations :e, after launch, 5y
+today 2027-03-01`
+  },
+  {
+    key: "semester",
+    name: "Course semester (by week)",
+    source: `title Fall semester
+dateFormat number
+units Week
+section Lectures
+Mechanics            :mech, 0, 5
+Waves                :waves, after mech, 3
+Thermodynamics       :thermo, after waves, 4
+Review               :after thermo, 2
+section Assessments
+Midterm              :crit, milestone, 7, 0
+Project              :proj, 6, 7
+Final exam           :crit, milestone, 14, 0`
+  }
+];
+
+// client/src/utils/musicNotation.js
+var esc8 = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+var n17 = (v) => String(Math.round(v * 100) / 100);
+var MUSIC_FIELDS = ["source", "theme", "reveal", "stepStart", "dimPast", "noteNames", "player"];
+var LIMITS4 = { source: 2e4, events: 2500, voices: 8 };
+var FONT = "Helvetica, Arial, sans-serif";
+var SERIF = "'Times New Roman', Times, Georgia, serif";
+function musicModel(el) {
+  const start = Math.round(Number(el?.stepStart));
+  return {
+    source: String(el?.source ?? ""),
+    theme: el?.theme === "light" ? "light" : "dark",
+    reveal: el?.reveal === "measure" || el?.reveal === "line" ? el.reveal : "none",
+    stepStart: start >= 1 && start <= 1e3 ? start : 1,
+    dimPast: !!el?.dimPast,
+    noteNames: el?.noteNames === "letters" || el?.noteNames === "solfege" ? el.noteNames : "none",
+    player: el?.player !== false
+  };
+}
+var COLORS2 = {
+  dark: { ink: "#e8ecf3", muted: "rgba(232,236,243,0.66)", hl: "#ffb454", names: "#8fc1ff" },
+  light: { ink: "#1d1d1f", muted: "rgba(29,29,31,0.62)", hl: "#d9692c", names: "#2f6fdb" }
+};
+var WHOLE = 1920;
+var LETTERS = "CDEFGAB";
+var SEMIS = [0, 2, 4, 5, 7, 9, 11];
+var SHARPS = "FCGDAEB";
+var MODES = { "": 0, maj: 0, major: 0, ion: 0, ionian: 0, m: -3, min: -3, minor: -3, aeo: -3, aeolian: -3, dor: -2, dorian: -2, phr: -4, phrygian: -4, lyd: 1, lydian: 1, mix: -1, mixolydian: -1, loc: -5, locrian: -5 };
+var CLEFS = {
+  treble: { bottom: 30, sharps: 3, flats: 1 },
+  bass: { bottom: 18, sharps: 1, flats: -1 },
+  alto: { bottom: 24, sharps: 2, flats: 0 },
+  tenor: { bottom: 22, sharps: 1, flats: 2 }
+};
+var AbcError = class extends Error {
+  constructor(message, line) {
+    super(message);
+    this.line = line;
+  }
+};
+var fail2 = (message, line) => {
+  throw new AbcError(line ? `Line ${line}: ${message}` : message, line);
+};
+function readKey(text, line) {
+  const s = String(text || "").trim();
+  const out = { fifths: 0, clef: null, octave: 0, name: s };
+  const keep = [];
+  for (const tok of s.split(/\s+/).filter(Boolean)) {
+    const c = tok.match(/^(?:clef=)?(treble|bass|alto|tenor|perc|none)(-8|\+8)?$/i) || tok.match(/^clef=([GFC])(-8|\+8)?$/i);
+    if (c && (keep.length || !/^none$/i.test(tok))) {
+      const name50 = c[1].toLowerCase();
+      out.clef = name50 === "g" || name50 === "perc" || name50 === "none" ? "treble" : name50 === "f" ? "bass" : name50 === "c" ? "alto" : name50;
+      out.octave = c[2] === "-8" ? -1 : c[2] === "+8" ? 1 : 0;
+      continue;
+    }
+    if (/^[a-z]+=/i.test(tok)) continue;
+    keep.push(tok);
+  }
+  const rest = keep.join(" ");
+  if (!rest || /^none$/i.test(rest)) return out;
+  if (/^HP$/i.test(rest)) {
+    out.fifths = 2;
+    return out;
+  }
+  const m = rest.match(/^([A-G])([#b]?)\s*([A-Za-z]*)$/);
+  if (!m) fail2(`“${s}” isn’t a key: write K:G, K:Bb, K:F#m or K:D dor, say`, line);
+  const tonic = m[1] + m[2];
+  const mode = m[3].toLowerCase();
+  const modeKey = mode in MODES ? mode : mode.slice(0, 3);
+  if (!(modeKey in MODES)) fail2(`“${m[3]}” isn’t a mode: use m, dor, phr, lyd, mix or loc`, line);
+  const tonicFifths = { C: 0, G: 1, D: 2, A: 3, E: 4, B: 5, "F#": 6, "C#": 7, F: -1, Bb: -2, Eb: -3, Ab: -4, Db: -5, Gb: -6, Cb: -7, "G#": 8, "D#": 9, "A#": 10, Fb: -8 }[tonic];
+  if (tonicFifths === void 0) fail2(`“${tonic}” isn’t a key note`, line);
+  const fifths = tonicFifths + MODES[modeKey];
+  if (fifths > 7 || fifths < -7) fail2(`${s} would need more than seven sharps or flats`, line);
+  out.fifths = fifths;
+  return out;
+}
+function readMeter(text, line) {
+  const s = String(text || "").trim();
+  if (!s || /^none$/i.test(s)) return { num: 0, den: 0, sym: null, ticks: 0 };
+  if (s === "C") return { num: 4, den: 4, sym: "C", ticks: WHOLE };
+  if (s === "C|") return { num: 2, den: 2, sym: "C|", ticks: WHOLE };
+  const m = s.match(/^\(?([\d+]+)\)?\s*\/\s*(\d+)$/);
+  if (!m) fail2(`“${s}” isn’t a meter: write M:3/4, M:6/8, M:C or M:C|`, line);
+  const num9 = m[1].split("+").reduce((a, b) => a + (+b || 0), 0), den = +m[2];
+  if (!num9 || ![1, 2, 4, 8, 16, 32].includes(den) || num9 > 32) fail2(`“${s}” isn’t a meter`, line);
+  return { num: num9, den, sym: null, text: m[1], ticks: WHOLE * num9 / den };
+}
+function readFraction(text, line, what) {
+  const m = String(text || "").trim().match(/^(\d+)\s*\/\s*(\d+)$/);
+  if (!m || !+m[1] || !+m[2]) fail2(`“${text}” isn’t a note length for ${what}: write 1/8, say`, line);
+  return WHOLE * +m[1] / +m[2];
+}
+function readTempo(text, line) {
+  const s = String(text || "").trim();
+  const label = (s.match(/"([^"]*)"/) || [])[1] || "";
+  const body = s.replace(/"[^"]*"/g, "").trim();
+  let m = body.match(/(\d+)\s*\/\s*(\d+)\s*=\s*(\d+)/);
+  if (m) return { beat: WHOLE * +m[1] / +m[2], bpm: Math.max(20, Math.min(400, +m[3])), label, shown: true };
+  m = body.match(/^(\d+)$/);
+  if (m) return { beat: WHOLE / 4, bpm: Math.max(20, Math.min(400, +m[1])), label, shown: true };
+  if (label) return { beat: WHOLE / 4, bpm: 100, label, shown: false };
+  fail2(`“${s}” isn’t a tempo: write Q:1/4=120`, line);
+}
+function voiceProps(text) {
+  const s = String(text || "").trim();
+  const id = (s.match(/^\S+/) || ["1"])[0];
+  const name50 = (s.match(/\b(?:name|nm)\s*=\s*"([^"]*)"/) || s.match(/\b(?:name|nm)\s*=\s*(\S+)/) || [])[1];
+  const short = (s.match(/\b(?:subname|snm)\s*=\s*"([^"]*)"/) || s.match(/\b(?:subname|snm)\s*=\s*(\S+)/) || [])[1];
+  const clefM = s.replace(/"[^"]*"/g, "").match(/(?:^|\s)(?:clef\s*=\s*)?(treble|bass|alto|tenor)(-8|\+8)?(?=\s|$)/i);
+  return { id, name: name50, short, clef: clefM ? clefM[1].toLowerCase() : null, octave: clefM ? clefM[2] === "-8" ? -1 : clefM[2] === "+8" ? 1 : 0 : null };
+}
+var DECOS = {
+  ".": "staccato",
+  H: "fermata",
+  L: "accent",
+  M: "mordent",
+  P: "mordent",
+  T: "trill",
+  u: "upbow",
+  v: "downbow",
+  S: "segno",
+  O: "coda",
+  "~": "roll"
+};
+var DECO_ALIAS = { emphasis: "accent", ">": "accent", "invertedfermata": "fermata", "tr": "trill", "<(": "crescendo(", "<)": "crescendo)", ">(": "diminuendo(", ">)": "diminuendo)" };
+var DYNAMICS = /* @__PURE__ */ new Set(["pppp", "ppp", "pp", "p", "mp", "mf", "f", "ff", "fff", "ffff", "sfz", "sf", "fp", "sfp", "rfz"]);
+function noteValue(ticks) {
+  for (const base3 of [WHOLE * 2, WHOLE, 960, 480, 240, 120, 60, 30]) {
+    if (ticks === base3) return { base: base3, dots: 0 };
+    if (ticks === base3 * 1.5) return { base: base3, dots: 1 };
+    if (ticks === base3 * 1.75) return { base: base3, dots: 2 };
+  }
+  return null;
+}
+function parseMusic(source) {
+  try {
+    return readAbc(source);
+  } catch (e) {
+    if (e instanceof AbcError) return { error: e.message, line: e.line };
+    throw e;
+  }
+}
+function readAbc(source) {
+  const text = String(source ?? "");
+  if (text.length > LIMITS4.source) fail2(`The source is longer than ${LIMITS4.source.toLocaleString("en-US")} characters`);
+  const rawLines = text.split(/\r?\n/);
+  const out = { title: "", subtitle: "", composer: "", tempo: null, meter: { num: 4, den: 4, sym: null, ticks: WHOLE }, key: { fifths: 0, clef: null, octave: 0 }, unit: null, voices: [], braces: null, events: 0 };
+  const voiceById = /* @__PURE__ */ new Map();
+  let inBody = false;
+  let unit = null, meter = null, key = null;
+  let cur = null;
+  let lastLine = null;
+  let pending = "";
+  let pendingAt = 0;
+  const getVoice = (id, props = {}) => {
+    let v = voiceById.get(id);
+    if (!v) {
+      if (voiceById.size >= LIMITS4.voices) fail2(`A score can have at most ${LIMITS4.voices} voices`);
+      v = { id, name: "", short: "", clef: null, octave: 0, lines: [], key: null, meter: null, unit: null };
+      voiceById.set(id, v);
+      out.voices.push(v);
+    }
+    if (props.name) v.name = props.name;
+    if (props.short) v.short = props.short;
+    if (props.clef) {
+      v.clef = props.clef;
+      v.octave = props.octave || 0;
+    }
+    return v;
+  };
+  const state = (v) => ({ unit: v.unit ?? unit, meter: v.meter ?? meter, key: v.key ?? key });
+  for (let i = 0; i < rawLines.length; i++) {
+    const lineNo = i + 1;
+    let raw = rawLines[i];
+    if (/^\s*%%/.test(raw)) {
+      const d = raw.trim().match(/^%%\s*(score|staves)\s+(.*)$/);
+      if (d) out.braces = d[2];
+      continue;
+    }
+    raw = raw.replace(/(^|[^\\])%.*$/, "$1");
+    if (!raw.trim()) {
+      continue;
+    }
+    const field = raw.match(/^\s*([A-Za-z]):(.*)$/);
+    if (field && !pending) {
+      const [, f, valueRaw] = field;
+      const value = valueRaw.trim();
+      if (f === "w" || f === "W") {
+        if (f === "w") {
+          if (!lastLine) fail2("Lyrics (w:) need a line of music above them", lineNo);
+          lastLine.lyrics = (lastLine.lyrics ? lastLine.lyrics + " " : "") + value;
+        }
+        continue;
+      }
+      if (!inBody) {
+        if (f === "T") {
+          if (!out.title) out.title = value;
+          else if (!out.subtitle) out.subtitle = value;
+        } else if (f === "C") out.composer = out.composer ? out.composer + ", " + value : value;
+        else if (f === "M") meter = readMeter(value, lineNo);
+        else if (f === "L") unit = readFraction(value, lineNo, "L:");
+        else if (f === "Q") out.tempo = readTempo(value, lineNo);
+        else if (f === "V") {
+          const p = voiceProps(value);
+          getVoice(p.id, p);
+        } else if (f === "K") {
+          key = readKey(value, lineNo);
+          inBody = true;
+        }
+        continue;
+      }
+      if (f === "V") {
+        const p = voiceProps(value);
+        cur = getVoice(p.id, p);
+        lastLine = null;
+        continue;
+      }
+      if (!cur) cur = getVoice("1");
+      if (f === "K") {
+        pushChange(cur, { k: "key", key: readKey(value, lineNo) }, lineNo);
+        continue;
+      }
+      if (f === "M") {
+        pushChange(cur, { k: "meter", meter: readMeter(value, lineNo) }, lineNo);
+        continue;
+      }
+      if (f === "L") {
+        cur.unit = readFraction(value, lineNo, "L:");
+        continue;
+      }
+      if (f === "Q") {
+        if (!out.tempo) out.tempo = readTempo(value, lineNo);
+        continue;
+      }
+      if (f === "T" && !out.title) out.title = value;
+      continue;
+    }
+    if (!inBody) {
+      if (!/^\s*[A-Za-z]:/.test(raw)) {
+        inBody = true;
+        key = key || { fifths: 0, clef: null, octave: 0 };
+      } else continue;
+    }
+    let body = raw;
+    const inlineV = body.match(/^\s*\[V:\s*([^\]]*)\]/);
+    if (inlineV && !pending) {
+      const p = voiceProps(inlineV[1]);
+      cur = getVoice(p.id, p);
+      body = body.slice(inlineV[0].length);
+    }
+    if (!cur) cur = getVoice(out.voices[0]?.id || "1");
+    if (/\\\s*$/.test(body)) {
+      if (!pending) pendingAt = lineNo;
+      pending += body.replace(/\\\s*$/, " ");
+      continue;
+    }
+    const at = pending ? pendingAt : lineNo;
+    body = pending + body;
+    pending = "";
+    if (!body.trim()) continue;
+    const st = state(cur);
+    const parsed = readMusicLine(body, at, cur, st, out);
+    if (cur.pendingChanges) {
+      parsed.items.unshift(...cur.pendingChanges);
+      cur.pendingChanges = null;
+    }
+    lastLine = { items: parsed.items, lyrics: "", at };
+    cur.lines.push(lastLine);
+  }
+  if (!inBody && !out.voices.length) fail2("There’s no music yet: after the header and K:, write notes such as C D E F | G2 G2 |");
+  out.meter = meter || out.meter;
+  out.unit = unit;
+  out.key = key || out.key;
+  out.voices = out.voices.filter((v) => v.lines.length);
+  if (!out.voices.length) fail2("There’s no music yet: after K:, write notes such as C D E F | G2 G2 |");
+  for (const v of out.voices) if (!v.clef) {
+    v.clef = out.key.clef || "treble";
+    v.octave = out.key.octave || 0;
+  }
+  return out;
+}
+function pushChange(voice, change, line) {
+  change.line = line;
+  if (change.k === "key") voice.key = change.key;
+  if (change.k === "meter") voice.meter = change.meter;
+  (voice.pendingChanges = voice.pendingChanges || []).push(change);
+}
+function readMusicLine(body, line, voice, st, out) {
+  const items = [];
+  let unit = st.unit ?? (st.meter && st.meter.ticks && st.meter.ticks < WHOLE * 0.75 ? WHOLE / 16 : WHOLE / 8);
+  let i = 0;
+  let gap = true;
+  let decos = [], chordSym = null, annots = [], slurs = 0;
+  let tuplet = null;
+  let broken = 0;
+  let last = null;
+  const s = body;
+  const take = () => {
+    const d = { decos, chordSym, annots, slurs };
+    decos = [];
+    chordSym = null;
+    annots = [];
+    slurs = 0;
+    return d;
+  };
+  const readLength = () => {
+    let m = s.slice(i).match(/^(\d*)(\/+)?(\d*)/);
+    let num9 = 1, den = 1;
+    if (m && m[0]) {
+      if (m[1]) num9 = +m[1];
+      if (m[2]) {
+        if (m[3]) den = +m[3];
+        else den = Math.pow(2, m[2].length);
+        if (m[2].length > 1 && m[3]) den = +m[3] * Math.pow(2, m[2].length - 1);
+      }
+      i += m[0].length;
+    }
+    if (!num9 || !den) fail2(`“${m[0]}” isn’t a note length`, line);
+    return num9 / den;
+  };
+  const readPitch = () => {
+    let acc = null;
+    const am = s.slice(i).match(/^(\^\^|\^|__|_|=)/);
+    if (am) {
+      acc = { "^^": 2, "^": 1, "__": -2, "_": -1, "=": 0 }[am[1]];
+      i += am[1].length;
+    }
+    const c = s[i];
+    if (!c || !/[A-Ga-g]/.test(c)) fail2(`an accidental needs a note after it`, line);
+    i++;
+    let octave = c === c.toUpperCase() ? 4 : 5;
+    while (s[i] === "," || s[i] === "'") {
+      octave += s[i] === "'" ? 1 : -1;
+      i++;
+    }
+    const letter = LETTERS.indexOf(c.toUpperCase());
+    return { step: octave * 7 + letter, acc, letter, octave };
+  };
+  const tupletScale = () => {
+    if (!tuplet) return 1;
+    const f = tuplet.q / tuplet.p;
+    tuplet.left--;
+    const t = tuplet;
+    if (tuplet.left <= 0) tuplet = null;
+    return { f, t };
+  };
+  const addEvent = (ev, mult) => {
+    if (broken) {
+      mult *= broken;
+      broken = 0;
+    }
+    let written = unit * mult;
+    let dur = written;
+    const tp = tupletScale();
+    if (tp !== 1) {
+      dur = written * tp.f;
+      ev.tuplet = tp.t;
+      if (!tp.t.first) tp.t.first = ev;
+      tp.t.last = ev;
+    }
+    ev.written = Math.round(written);
+    ev.dur = Math.round(dur);
+    if (ev.dur <= 0) fail2("a note is too short to write", line);
+    ev.gap = gap;
+    gap = false;
+    Object.assign(ev, take());
+    items.push(ev);
+    out.events++;
+    if (out.events > LIMITS4.events) fail2(`A score can have at most ${LIMITS4.events.toLocaleString("en-US")} notes and rests`, line);
+    last = ev;
+    return ev;
+  };
+  while (i < s.length) {
+    const c = s[i];
+    if (c === " " || c === "	") {
+      gap = true;
+      i++;
+      continue;
+    }
+    if (c === "`" || c === "$" || c === "*" || c === "\\") {
+      i++;
+      continue;
+    }
+    if (c === "y") {
+      gap = true;
+      i++;
+      continue;
+    }
+    if (c === '"') {
+      const j = s.indexOf('"', i + 1);
+      if (j < 0) fail2("a quoted chord symbol or annotation is never closed", line);
+      const t = s.slice(i + 1, j);
+      if (/^[\^_<>@]/.test(t)) annots.push({ where: t[0] === "_" ? "below" : "above", text: t.slice(1) });
+      else if (t.trim()) chordSym = t.trim();
+      i = j + 1;
+      continue;
+    }
+    if (c === "!" || c === "+" && s.indexOf("+", i + 1) > i) {
+      const j = s.indexOf(c, i + 1);
+      if (j < 0) fail2(`a decoration that starts with ${c} is never closed`, line);
+      const name50 = s.slice(i + 1, j).trim();
+      decos.push(DECO_ALIAS[name50] || name50);
+      i = j + 1;
+      continue;
+    }
+    if (DECOS[c]) {
+      decos.push(DECOS[c]);
+      i++;
+      continue;
+    }
+    if (c === "{") {
+      const j = s.indexOf("}", i);
+      if (j < 0) fail2("grace notes in { are never closed", line);
+      i = j + 1;
+      continue;
+    }
+    if (c === "(") {
+      const tm = s.slice(i).match(/^\((\d)(?::(\d)?)?(?::(\d))?/);
+      if (tm) {
+        const p = +tm[1];
+        if (p < 2) fail2(`(${p} isn’t a tuplet`, line);
+        const compound = st.meter && st.meter.den === 8 && st.meter.num % 3 === 0 && st.meter.num > 3;
+        const q = tm[2] ? +tm[2] : { 2: 3, 3: 2, 4: 3, 6: 2, 8: 3 }[p] || (compound ? 3 : 2);
+        const r = tm[3] ? +tm[3] : p;
+        tuplet = { p, q, left: r, n: p };
+        i += tm[0].length;
+        continue;
+      }
+      slurs++;
+      i++;
+      continue;
+    }
+    if (c === ")") {
+      if (last) last.slurEnd = (last.slurEnd || 0) + 1;
+      i++;
+      continue;
+    }
+    if (c === "-") {
+      if (last && last.k === "note") last.tie = true;
+      i++;
+      continue;
+    }
+    if (c === ">" || c === "<") {
+      let n = 0;
+      while (s[i] === c) {
+        n++;
+        i++;
+      }
+      const f = [0, 0.5, 0.25, 0.125][n] || 0.125;
+      if (!last || last.k === "bar") fail2(`${c} needs a note before it`, line);
+      const before = c === ">" ? 2 - f : f, after = c === ">" ? f : 2 - f;
+      const scale = (ev) => {
+        ev.written = Math.round(ev.written * before);
+        ev.dur = Math.round(ev.dur * before);
+      };
+      scale(last);
+      broken = after;
+      continue;
+    }
+    if (c === "&") fail2("voice overlays (&) can’t be drawn yet: write the second voice under V: of its own", line);
+    if (c === "[" && /^\[[A-Za-z]:/.test(s.slice(i))) {
+      const j = s.indexOf("]", i);
+      if (j < 0) fail2("an inline field [K:…] is never closed", line);
+      const f = s[i + 1], v = s.slice(i + 3, j);
+      if (f === "K") items.push({ k: "key", key: readKey(v, line) });
+      else if (f === "M") items.push({ k: "meter", meter: readMeter(v, line) });
+      else if (f === "L") unit = readFraction(v, line, "L:");
+      i = j + 1;
+      continue;
+    }
+    if (c === "|" || c === ":" || c === "[" && (s[i + 1] === "|" || /\d/.test(s[i + 1] || ""))) {
+      if (c === "[" && /\d/.test(s[i + 1])) {
+        const m2 = s.slice(i).match(/^\[(\d+(?:[,-]\d+)*)/);
+        i += m2[0].length;
+        const prev = items[items.length - 1];
+        if (prev && prev.k === "bar") prev.ending = m2[1];
+        else items.push({ k: "bar", type: "", ending: m2[1] });
+        gap = true;
+        continue;
+      }
+      const m = s.slice(i).match(/^(:*\[?\|+\]?:*|:+)/);
+      let type = m[0];
+      i += type.length;
+      const em = s.slice(i).match(/^\s?(\d+(?:[,-]\d+)*)/);
+      let ending = null;
+      if (em && /[|\]]$/.test(type.replace(/:+$/, ""))) {
+        ending = em[1];
+        i += em[0].length;
+      }
+      const norm3 = type.startsWith(":") && type.endsWith(":") ? "::" : type.startsWith(":") ? ":|" : type.endsWith(":") ? "|:" : type === "||" ? "||" : type === "|]" || type === "||]" ? "|]" : type === "[|" ? "[|" : "|";
+      items.push({ k: "bar", type: norm3, ending });
+      last = null;
+      gap = true;
+      continue;
+    }
+    if (c === "[") {
+      i++;
+      const notes = [];
+      let mult = null;
+      let tieAll = false;
+      while (i < s.length && s[i] !== "]") {
+        if (s[i] === " ") {
+          i++;
+          continue;
+        }
+        if (s[i] === "-") {
+          if (notes.length) notes[notes.length - 1].tie = true;
+          i++;
+          continue;
+        }
+        if (s[i] === "!" || s[i] === ".") {
+          if (s[i] === "!") {
+            const j = s.indexOf("!", i + 1);
+            decos.push(s.slice(i + 1, j));
+            i = j + 1;
+          } else {
+            decos.push("staccato");
+            i++;
+          }
+          continue;
+        }
+        const p = readPitch();
+        const len4 = readLength();
+        if (mult === null) mult = len4;
+        notes.push(p);
+      }
+      if (s[i] !== "]") fail2("a chord in [ is never closed", line);
+      i++;
+      if (!notes.length) fail2("a chord needs notes", line);
+      mult = (mult ?? 1) * readLength();
+      if (s[i] === "-") {
+        tieAll = true;
+        i++;
+      }
+      const ev = addEvent({ k: "note", notes }, mult);
+      if (tieAll || notes.every((n) => n.tie)) ev.tie = true;
+      continue;
+    }
+    if (/[\^_=A-Ga-g]/.test(c)) {
+      const p = readPitch();
+      const mult = readLength();
+      addEvent({ k: "note", notes: [p] }, mult);
+      continue;
+    }
+    if (c === "z" || c === "x") {
+      i++;
+      const mult = readLength();
+      addEvent({ k: "rest", invisible: c === "x" }, mult);
+      continue;
+    }
+    if (c === "Z" || c === "X") {
+      i++;
+      const m = s.slice(i).match(/^\d+/);
+      const n = m ? +m[0] : 1;
+      if (m) i += m[0].length;
+      if (n > 64) fail2("a multi-measure rest can be at most 64 measures", line);
+      for (let k = 0; k < n; k++) {
+        if (k > 0) items.push({ k: "bar", type: "|" });
+        items.push({ k: "rest", bar: true, invisible: c === "X", written: 0, dur: 0, gap: true, decos: [], annots: [] });
+      }
+      last = null;
+      continue;
+    }
+    if (c === "]") {
+      i++;
+      continue;
+    }
+    fail2(`“${c}” isn’t part of ABC notation`, line);
+  }
+  if (decos.length && last && last.k !== "bar") last.decos = [...last.decos || [], ...decos];
+  return { items };
+}
+function scoreOf(p) {
+  const voices = p.voices.map((v) => {
+    let key = p.key.fifths, meter = p.meter;
+    const clef = v.clef in CLEFS ? v.clef : "treble";
+    const lines = [];
+    let clefNow = clef, octaveNow = v.octave || 0;
+    for (const line of v.lines) {
+      const measures = [];
+      for (const it of line.items) {
+        if (it.k !== "key" && it.k !== "meter") break;
+        if (it.k === "key" && it.key.clef) {
+          clefNow = it.key.clef in CLEFS ? it.key.clef : "treble";
+          octaveNow = it.key.octave || 0;
+        }
+      }
+      let m = null;
+      const fresh = () => ({ events: [], open: null, close: null, ending: null, changes: [], key, meter, t: 0, line: line.at });
+      m = fresh();
+      let alter = {};
+      for (const it of line.items) {
+        if (it.k === "key") {
+          key = it.key.fifths;
+          m.key = key;
+          m.changes.push({ k: "key", fifths: key });
+          continue;
+        }
+        if (it.k === "meter") {
+          meter = it.meter;
+          m.meter = meter;
+          m.changes.push({ k: "meter", meter });
+          continue;
+        }
+        if (it.k === "bar") {
+          if (!m.events.length) {
+            if (measures.length && !m.changes.length) {
+              const prev = measures[measures.length - 1];
+              if (it.type !== "|" || !prev.close) prev.close = mergeBars(prev.close, it.type);
+              if (it.ending) m.ending = it.ending;
+              if (it.type === "::" || it.type === "|:") m.open = "|:";
+              continue;
+            }
+            m.open = it.type === "::" ? "|:" : it.type === ":|" ? null : it.type;
+            if (it.ending) m.ending = it.ending;
+            continue;
+          }
+          m.close = it.type === "::" ? ":|" : it.type;
+          measures.push(m);
+          m = fresh();
+          alter = {};
+          if (it.type === "::" || it.type === "|:") m.open = "|:";
+          if (it.ending) m.ending = it.ending;
+          continue;
+        }
+        const ev = { ...it, t: m.t };
+        if (it.k === "note") {
+          ev.midis = it.notes.map((n) => {
+            const k = n.step;
+            if (n.acc !== null) alter[k] = n.acc;
+            const a = alter[k] ?? keyAlter(key, n.letter);
+            return 12 * (Math.floor(n.step / 7) + 1) + SEMIS[n.letter] + a + 12 * octaveNow;
+          });
+        }
+        m.events.push(ev);
+        m.t += it.dur;
+      }
+      if (m.events.length || m.changes.length) measures.push(m);
+      lines.push({ measures, lyrics: line.lyrics, at: line.at, clef: clefNow, octave: octaveNow });
+    }
+    return { id: v.id, name: v.name, short: v.short, clef, octave: v.octave || 0, lines };
+  });
+  for (const v of voices) for (const line of v.lines) for (const m of line.measures) {
+    const bar = m.events.find((e) => e.bar);
+    if (bar) {
+      const len4 = m.meter.ticks || WHOLE;
+      bar.dur = len4;
+      m.t = len4;
+    }
+  }
+  return voices;
+}
+function mergeBars(a, b) {
+  if (!a || a === "|") return b;
+  if (a === ":|" && b === "|:") return "::";
+  return b === "|" ? a : b;
+}
+function keyAlter(fifths, letter) {
+  const name50 = LETTERS[letter];
+  if (fifths > 0) return SHARPS.indexOf(name50) < fifths ? 1 : 0;
+  if (fifths < 0) return SHARPS.split("").reverse().join("").indexOf(name50) < -fifths ? -1 : 0;
+  return 0;
+}
+function P(d, x, y, k) {
+  const tokens = d.match(/[MLCSQTHVAZ]|-?\d*\.?\d+/g) || [];
+  let out = "", cmd = "", args = [];
+  const flush = () => {
+    if (!cmd) return;
+    if (cmd === "Z") {
+      out += "Z";
+      return;
+    }
+    const nums = args.map(Number);
+    const parts = [];
+    if (cmd === "H") nums.forEach((v) => parts.push(n17(x + v * k)));
+    else if (cmd === "V") nums.forEach((v) => parts.push(n17(y + v * k)));
+    else if (cmd === "A") for (let i = 0; i + 6 < nums.length + 1; i += 7) parts.push(n17(nums[i] * k), n17(nums[i + 1] * k), nums[i + 2], nums[i + 3], nums[i + 4], n17(x + nums[i + 5] * k), n17(y + nums[i + 6] * k));
+    else for (let i = 0; i + 1 < nums.length; i += 2) parts.push(n17(x + nums[i] * k), n17(y + nums[i + 1] * k));
+    out += cmd + parts.join(" ");
+  };
+  for (const t of tokens) {
+    if (/[A-Z]/.test(t)) {
+      flush();
+      cmd = t;
+      args = [];
+    } else args.push(t);
+  }
+  flush();
+  return out;
+}
+var G_CLEF = "M1.47 0.28 C1.07 0.42 0.83 0.06 0.95 -0.28 C1.07 -0.62 1.52 -0.72 1.86 -0.5 C2.32 -0.2 2.33 0.52 1.88 0.9 C1.38 1.32 0.52 1.24 0.16 0.66 C-0.24 0.02 0.06 -0.84 0.78 -1.42 C1.18 -1.74 1.5 -2.1 1.64 -2.62 C1.8 -3.2 1.74 -3.86 1.5 -4.2 C1.4 -4.34 1.3 -4.3 1.16 -4.16 C0.78 -3.76 0.66 -3.02 0.86 -2.24 L1.62 1.8 C1.7 2.24 1.5 2.62 1.04 2.66 C0.66 2.7 0.42 2.44 0.46 2.16 L0.62 2.16 C0.62 2.38 0.84 2.52 1.06 2.48 C1.36 2.42 1.48 2.12 1.42 1.8 L0.64 -2.24 C0.44 -3.1 0.62 -3.96 1.12 -4.46 C1.36 -4.7 1.56 -4.62 1.7 -4.36 C2.02 -3.76 2.0 -3.02 1.82 -2.48 C1.62 -1.94 1.24 -1.56 0.92 -1.28 C0.36 -0.8 0.18 -0.14 0.46 0.42 C0.74 0.98 1.42 1.04 1.8 0.72 C2.12 0.44 2.06 -0.06 1.76 -0.26 C1.48 -0.44 1.12 -0.32 1.08 -0.06 C1.04 0.16 1.2 0.24 1.47 0.28 Z";
+var F_CLEF = "M0.08 0 C0.04 -0.62 0.56 -1.02 1.18 -1.02 C2.04 -1.02 2.6 -0.44 2.6 0.36 C2.6 1.5 1.62 2.4 0.18 3.0 L0.12 2.88 C1.26 2.28 1.98 1.4 1.98 0.36 C1.98 -0.36 1.66 -0.84 1.12 -0.84 C0.76 -0.84 0.5 -0.66 0.44 -0.42 C0.86 -0.62 1.0 -0.1 0.74 0.16 C0.52 0.38 0.12 0.32 0.08 0 Z";
+var C_CLEF = "M0 -2 H0.46 V2 H0 Z M0.66 -2 H0.82 V-0.08 C1.0 -0.2 1.14 -0.46 1.22 -0.8 C1.3 -0.4 1.5 -0.24 1.76 -0.24 C2.12 -0.24 2.22 -0.76 2.22 -1.24 C2.22 -1.7 2.04 -1.86 1.8 -1.86 C1.62 -1.86 1.5 -1.78 1.48 -1.68 C1.7 -1.68 1.82 -1.52 1.78 -1.32 C1.74 -1.08 1.44 -1.02 1.3 -1.2 C1.14 -1.44 1.32 -2.02 1.86 -2.02 C2.46 -2.02 2.84 -1.66 2.84 -1.22 C2.84 -0.56 2.32 -0.1 1.72 -0.1 C1.5 -0.1 1.36 -0.14 1.26 -0.2 L1.12 0 L1.26 0.2 C1.36 0.14 1.5 0.1 1.72 0.1 C2.32 0.1 2.84 0.56 2.84 1.22 C2.84 1.66 2.46 2.02 1.86 2.02 C1.32 2.02 1.14 1.44 1.3 1.2 C1.44 1.02 1.74 1.08 1.78 1.32 C1.82 1.52 1.7 1.68 1.48 1.68 C1.5 1.78 1.62 1.86 1.8 1.86 C2.04 1.86 2.22 1.7 2.22 1.24 C2.22 0.76 2.12 0.24 1.76 0.24 C1.5 0.24 1.3 0.4 1.22 0.8 C1.14 0.46 1.0 0.2 0.82 0.08 V2 H0.66 Z";
+var SHARP = "M-0.32 -1.2 H-0.2 V1.34 H-0.32 Z M0.2 -1.34 H0.32 V1.2 H0.2 Z M-0.56 -0.3 L0.56 -0.62 V-0.26 L-0.56 0.06 Z M-0.56 0.62 L0.56 0.3 V0.66 L-0.56 0.98 Z";
+var FLAT = "M-0.38 -1.9 H-0.26 V0.06 C-0.06 -0.26 0.26 -0.4 0.46 -0.24 C0.7 -0.04 0.56 0.36 0.2 0.62 L-0.38 1.04 Z M-0.26 0.82 L0.08 0.54 C0.34 0.32 0.4 0.04 0.28 -0.06 C0.14 -0.18 -0.12 -0.02 -0.26 0.24 Z";
+var NATURAL = "M-0.34 -1.36 H-0.22 V0.52 H-0.34 Z M0.22 -0.52 H0.34 V1.36 H0.22 Z M-0.34 -0.26 L0.34 -0.46 V-0.14 L-0.34 0.06 Z M-0.34 0.46 L0.34 0.26 V0.58 L-0.34 0.78 Z";
+var DOUBLE_SHARP = "M-0.44 -0.44 L-0.14 -0.44 L0 -0.18 L0.14 -0.44 L0.44 -0.44 L0.44 -0.14 L0.18 0 L0.44 0.14 L0.44 0.44 L0.14 0.44 L0 0.18 L-0.14 0.44 L-0.44 0.44 L-0.44 0.14 L-0.18 0 L-0.44 -0.14 Z";
+var QUARTER_REST = "M0.12 -1.46 L0.84 -0.56 C0.5 -0.28 0.34 0.1 0.66 0.5 L0.94 0.84 C0.62 0.68 0.22 0.72 0.26 1.08 C0.28 1.3 0.42 1.46 0.52 1.54 C0.2 1.44 -0.1 1.14 -0.02 0.8 C0.04 0.5 0.34 0.42 0.6 0.48 L0.04 -0.18 C0.38 -0.46 0.5 -0.8 0.22 -1.18 Z";
+var REST_HOOK = "M0.82 -0.62 C0.6 -0.3 0.3 -0.2 0.06 -0.24 C0.1 -0.04 0.26 0.02 0.4 0.0 C0.58 -0.02 0.72 -0.16 0.8 -0.32 Z";
+var FLAG_UP = "M0 0 C0.06 0.62 0.48 0.92 0.8 1.34 C1.16 1.8 1.2 2.42 0.92 2.96 C1.06 2.4 0.94 1.94 0.6 1.62 C0.38 1.42 0.16 1.3 0 1.24 Z";
+var FERMATA = "M-0.9 0 C-0.86 -0.62 -0.44 -0.98 0 -0.98 C0.44 -0.98 0.86 -0.62 0.9 0 L0.8 0 C0.72 -0.44 0.4 -0.7 0 -0.7 C-0.4 -0.7 -0.72 -0.44 -0.8 0 Z";
+function ellipse(cx, cy, rx, ry, rot) {
+  const a = rot * Math.PI / 180, ux = Math.cos(a) * rx, uy = Math.sin(a) * rx;
+  return `M${n17(cx - ux)} ${n17(cy - uy)}A${n17(rx)} ${n17(ry)} ${rot} 1 0 ${n17(cx + ux)} ${n17(cy + uy)}A${n17(rx)} ${n17(ry)} ${rot} 1 0 ${n17(cx - ux)} ${n17(cy - uy)}Z`;
+}
+var SP = 10;
+var MAXW = 900;
+var PAD2 = 8;
+var HEAD_RX = 0.6;
+var STEM_W = 0.12;
+var textW2 = (s, fs) => [...String(s)].reduce((w, c) => w + (/[ilj.,:;'|!]/.test(c) ? 0.3 : /[mwMW@]/.test(c) ? 0.85 : /[A-Z0-9#]/.test(c) ? 0.64 : 0.54), 0) * fs;
+function springFor(gap) {
+  return SP * Math.max(1.5, 1.9 + 1.1 * Math.log2(Math.max(30, gap) / 120));
+}
+function syllables(text) {
+  const out = [];
+  const s = String(text || "");
+  const re = /(\|)|(\*)|(_)|(-)|([^\s|*_-]+)/g;
+  let m, prevHyphen = false;
+  while (m = re.exec(s)) {
+    if (m[1]) {
+      out.push({ bar: true });
+      continue;
+    }
+    if (m[2]) {
+      out.push({ text: "" });
+      continue;
+    }
+    if (m[3]) {
+      out.push({ hold: true });
+      continue;
+    }
+    if (m[4]) {
+      if (prevHyphen) out.push({ text: "" });
+      if (out.length) out[out.length - 1].hyphen = true;
+      prevHyphen = true;
+      continue;
+    }
+    out.push({ text: m[5].replace(/~/g, " ").replace(/\\-/g, "-") });
+    prevHyphen = false;
+    continue;
+  }
+  return out;
+}
+function assignLyrics(line) {
+  if (!line.lyrics) return;
+  const syl = syllables(line.lyrics);
+  let k = 0;
+  const notes = [];
+  line.measures.forEach((m, mi) => m.events.forEach((e) => {
+    if (e.k === "note") notes.push({ e, mi });
+  }));
+  let tiedFrom = false;
+  for (let n = 0; n < notes.length && k < syl.length; n++) {
+    const { e, mi } = notes[n];
+    if (tiedFrom) {
+      tiedFrom = e.tie;
+      continue;
+    }
+    tiedFrom = !!e.tie;
+    let s = syl[k];
+    if (s.bar) {
+      k++;
+      if (n > 0 && notes[n - 1].mi === mi) {
+        while (n < notes.length && notes[n].mi === mi) n++;
+        n--;
+        continue;
+      }
+      s = syl[k];
+      if (!s) break;
+    }
+    if (s.hold) {
+      k++;
+      continue;
+    }
+    if (s.text) e.lyric = { text: s.text, hyphen: !!s.hyphen };
+    k++;
+  }
+}
+var SOLFEGE = ["do", "re", "mi", "fa", "sol", "la", "ti"];
+function layoutMusic(el) {
+  const m = musicModel(el);
+  const p = parseMusic(m.source);
+  if (p.error) return { error: p.error, line: p.line };
+  const voices = scoreOf(p);
+  for (const v of voices) for (const line of v.lines) assignLyrics(line);
+  const nSystems = Math.max(...voices.map((v) => v.lines.length));
+  const nameW = Math.max(0, ...voices.map((v) => v.name ? textW2(v.name, 12) + 10 : 0));
+  const multi = voices.length > 1;
+  const brace = voices.length === 2 && voices[0].clef !== "bass" && voices[1].clef === "bass" || multi && /\{/.test(p.braces || "");
+  const lead = PAD2 + (multi ? SP * 1.4 : 0);
+  const systems = [];
+  let measureNo = 0;
+  const firstMeasureLen = voices[0].lines[0]?.measures[0]?.t || 0;
+  const pickup = p.meter.ticks && firstMeasureLen && firstMeasureLen < p.meter.ticks && voices[0].lines[0].measures.length > 1;
+  if (!pickup) measureNo = 1;
+  let key = p.key.fifths, meter = p.meter;
+  for (let si = 0; si < nSystems; si++) {
+    const staves = voices.map((v) => v.lines[si] || { measures: [] });
+    const nM = Math.max(...staves.map((s) => s.measures.length));
+    let meterChanged = false;
+    for (const st of staves) {
+      const first = st.measures[0];
+      if (!first || !first.changes.length) continue;
+      for (const ch of first.changes) {
+        if (ch.k === "key") key = ch.fifths;
+        if (ch.k === "meter") {
+          meter = ch.meter;
+          meterChanged = true;
+        }
+      }
+      first.changes = [];
+    }
+    const sys = { index: si, staves, measures: [], firstNo: measureNo, key, meter, showMeter: (si === 0 || meterChanged) && !!meter.ticks, nameW: si === 0 ? nameW : 0 };
+    const x0 = lead + sys.nameW;
+    const clefW = SP * 3.7;
+    const keyW = Math.abs(key) ? SP * (Math.abs(key) * 1 + 0.6) : 0;
+    const meterW = sys.showMeter ? SP * 2.8 : 0;
+    sys.x0 = x0;
+    sys.headerW = clefW + keyW + meterW + SP * 0.6;
+    for (let j = 0; j < nM; j++) {
+      const ms = staves.map((s) => s.measures[j] || null);
+      const ref = ms.find(Boolean);
+      const len4 = Math.max(...ms.map((mm) => mm ? mm.t : 0));
+      const changes = ref.changes || [];
+      let changeW = 0;
+      for (const ch of changes) {
+        if (ch.k === "key") {
+          changeW += SP * (Math.max(Math.abs(ch.fifths), Math.abs(key)) * 1 + 0.8);
+        }
+        if (ch.k === "meter" && ch.meter.ticks) changeW += SP * 2.8;
+      }
+      const onsets = [...new Set(ms.flatMap((mm) => mm ? mm.events.map((e) => e.t) : []))].sort((a, b) => a - b);
+      const cols = onsets.map((t, k) => {
+        const next = k + 1 < onsets.length ? onsets[k + 1] : Math.max(len4, t + 1);
+        let acc = 0, text = 0, lyric = 0, dots = 0;
+        for (const mm of ms) {
+          if (!mm) continue;
+          for (const e of mm.events) {
+            if (e.t !== t) continue;
+            if (e.k === "note") {
+              const nAcc = e.notes.filter((n) => n.acc !== null).length;
+              acc = Math.max(acc, nAcc ? Math.min(3, nAcc) : 0);
+              const v = noteValue(e.written);
+              if (v?.dots) dots = Math.max(dots, v.dots);
+            }
+            if (e.chordSym) text = Math.max(text, textW2(e.chordSym, 14) + SP * 0.8);
+            if (e.lyric) lyric = Math.max(lyric, textW2(e.lyric.text, 13) + SP * (e.lyric.hyphen ? 1.4 : 0.8));
+            if (m.noteNames !== "none" && e.k === "note") lyric = Math.max(lyric, textW2(m.noteNames === "solfege" ? "sol" : "C#", 12) + SP * 0.8);
+            for (const a of e.annots || []) text = Math.max(text, textW2(a.text, 13) + SP * 0.8);
+          }
+        }
+        const bar = ms.some((mm) => mm && mm.events.some((e) => e.t === t && e.bar));
+        return { t, spring: bar ? SP * 7 : springFor(next - t), acc, text, lyric, dots };
+      });
+      const pad = SP * 1.1;
+      const accW = (c) => c.acc ? SP * (0.9 + 0.95 * (c.acc - 1)) + SP * 0.35 : 0;
+      const close = ms.map((mm) => mm?.close).find(Boolean) || null;
+      const open = ms.map((mm) => mm?.open).find(Boolean) || null;
+      const closeW = close === ":|" || close === "::" ? SP * 1.6 : close === "|]" ? SP * 1.2 : close === "||" ? SP * 0.8 : SP * 0.4;
+      const openW = open === "|:" ? SP * 1.6 : open === "[|" ? SP * 1 : 0;
+      const meas = { j, ms, len: len4, onsets: cols, changes, changeW, pad, openW, closeW, close, open, ending: ms.map((mm) => mm?.ending).find(Boolean) || null, no: measureNo, step: 0, accW };
+      for (const ch of changes) {
+        if (ch.k === "key") key = ch.fifths;
+        if (ch.k === "meter") meter = ch.meter;
+      }
+      sys.measures.push(meas);
+      measureNo++;
+    }
+    systems.push(sys);
+  }
+  const natural = (sys) => {
+    let fixed = sys.x0 + sys.headerW + PAD2, spring = 0;
+    for (const mm of sys.measures) {
+      fixed += mm.changeW + mm.pad + mm.openW + mm.closeW;
+      mm.onsets.forEach((c, k) => {
+        const nx = mm.onsets[k + 1];
+        fixed += mm.accW(c) * (k === 0 ? 1 : 0);
+        const need = Math.max(c.text, nx ? (c.lyric + nx.lyric) / 2 : c.lyric, (nx ? mm.accW(nx) : 0) + SP * 1.7 + (c.dots ? SP * 0.5 * c.dots + SP * 0.3 : 0));
+        c.need = need;
+        spring += Math.max(c.spring, need);
+      });
+    }
+    return { fixed, spring };
+  };
+  const widths = systems.map(natural);
+  const tightest = Math.max(...widths.map((w) => w.fixed + w.spring * 0.65));
+  const widest = Math.max(...widths.map((w) => w.fixed + w.spring));
+  const W2 = Math.max(220, tightest > MAXW ? tightest : Math.min(MAXW, widest));
+  systems.forEach((sys, si) => {
+    const { fixed, spring } = widths[si];
+    const isLast = si === systems.length - 1;
+    const target = W2 - fixed;
+    let scale = spring > 0 ? target / spring : 1;
+    if (isLast && systems.length > 1 && fixed + spring < W2 * 0.7) scale = 1;
+    if (systems.length === 1 && fixed + spring <= W2) scale = Math.max(1, target / spring);
+    let x = sys.x0 + sys.headerW;
+    for (const mm of sys.measures) {
+      mm.x0 = x;
+      x += mm.changeW;
+      mm.changeX = mm.x0;
+      x += mm.openW + mm.pad;
+      mm.onsets.forEach((c, k) => {
+        if (k === 0) x += mm.accW(c);
+        c.x = x;
+        x += Math.max(c.need, c.spring * scale);
+      });
+      x += mm.closeW;
+      mm.x1 = x;
+    }
+    sys.x1 = sys.measures.length ? x : W2 - PAD2;
+    sys.width = W2;
+  });
+  const steps2 = { count: 0 };
+  if (m.reveal !== "none") {
+    let n = 0;
+    for (const sys of systems) {
+      if (m.reveal === "line") {
+        n++;
+        sys.measures.forEach((mm) => {
+          mm.step = n;
+        });
+        sys.step = n;
+      } else {
+        sys.measures.forEach((mm) => {
+          n++;
+          mm.step = n;
+        });
+        sys.step = sys.measures[0]?.step || n;
+      }
+    }
+    steps2.count = n;
+  }
+  return { m, p, voices, systems, W: W2, brace, multi, steps: steps2.count, pickup };
+}
+function musicBox(el) {
+  const L = layoutMusic(el);
+  if (L.error) return { w: 520, h: 140 };
+  try {
+    return { w: L.W, h: drawMusic(L, el, {}).H };
+  } catch (e) {
+    if (e instanceof AbcError) return { w: 520, h: 140 };
+    throw e;
+  }
+}
+function drawMusic(L, el, opts) {
+  const { m, p, systems, W: W2 } = L;
+  const C2 = COLORS2[m.theme];
+  const ink = C2.ink;
+  const at = opts.deck ? null : opts.step != null ? Math.max(0, Math.min(L.steps, opts.step)) : null;
+  const shown = (s) => at == null || s <= at;
+  const part2 = (s, inner) => !inner ? "" : opts.deck && s > 0 ? `<g class="pxfx-part" data-fx-at="${s}">${inner}</g>` : shown(s) ? inner : "";
+  const text = (x, y2, s, { fs = 13, fill: fill2 = ink, anchor = "start", weight = "normal", style = "normal", family = FONT } = {}) => `<text x="${n17(x)}" y="${n17(y2)}" font-family="${esc8(family)}" font-size="${fs}" font-weight="${weight}"${style !== "normal" ? ` font-style="${style}"` : ""} text-anchor="${anchor}" fill="${fill2}">${esc8(s)}</text>`;
+  const path = (d, extra = "") => `<path d="${d}"${extra}/>`;
+  const glyph = (d, x, y2, k = SP, extra = "") => path(P(d, x, y2, k), extra);
+  let out = "";
+  let y = PAD2;
+  if (p.title) {
+    y += 22;
+    out += text(W2 / 2, y, p.title, { fs: 20, weight: "700", anchor: "middle" });
+  }
+  if (p.subtitle) {
+    y += 18;
+    out += text(W2 / 2, y, p.subtitle, { fs: 14, anchor: "middle", fill: C2.muted });
+  }
+  if (p.composer) {
+    y += 16;
+    out += text(W2 - PAD2, y, p.composer, { fs: 12.5, anchor: "end", fill: C2.muted });
+  }
+  const tempoShown = p.tempo && (p.tempo.shown || p.tempo.label);
+  if (tempoShown) y += 6;
+  y += 8;
+  const events = [];
+  const noteIx = /* @__PURE__ */ new Map();
+  systems.forEach((sys, si) => {
+    const staffSvgs = [];
+    sys.staves.forEach((line, vi) => {
+      const voice = { ...L.voices[vi], clef: line.clef || L.voices[vi].clef, octave: line.octave ?? L.voices[vi].octave };
+      const clef = CLEFS[voice.clef] || CLEFS.treble;
+      const posOf = (step) => step - clef.bottom;
+      const yOf = (pos) => (8 - pos) * SP / 2;
+      let top = 0, bottom = 4 * SP;
+      const ext = (y0, y1 = y0) => {
+        top = Math.min(top, y0, y1);
+        bottom = Math.max(bottom, y0, y1);
+      };
+      const byStep = /* @__PURE__ */ new Map();
+      const add4 = (s, svg) => {
+        if (!svg) return;
+        byStep.set(s, (byStep.get(s) || "") + svg);
+      };
+      let base3 = "";
+      for (let k = 0; k < 5; k++) base3 += `<line x1="${n17(sys.x0)}" y1="${k * SP}" x2="${n17(sys.x1)}" y2="${k * SP}" stroke="${ink}" stroke-width="1"/>`;
+      let hx = sys.x0 + SP * 0.5;
+      if (voice.clef === "treble") base3 += glyph(G_CLEF, hx, yOf(2), SP, ` fill="${ink}"`);
+      else if (voice.clef === "bass") {
+        base3 += glyph(F_CLEF, hx, yOf(6), SP, ` fill="${ink}"`);
+        base3 += `<circle cx="${n17(hx + SP * 2.9)}" cy="${n17(yOf(6) - SP * 0.5)}" r="${n17(SP * 0.17)}" fill="${ink}"/><circle cx="${n17(hx + SP * 2.9)}" cy="${n17(yOf(6) + SP * 0.5)}" r="${n17(SP * 0.17)}" fill="${ink}"/>`;
+      } else base3 += glyph(C_CLEF, hx, yOf(voice.clef === "tenor" ? 6 : 4), SP, ` fill="${ink}"`);
+      if (voice.octave) base3 += text(hx + SP * 1.2, voice.octave < 0 ? yOf(-1) + SP * 2.4 : yOf(9) - SP * 1.6, "8", { fs: 10, family: SERIF, style: "italic", anchor: "middle" });
+      if (voice.clef === "treble") ext(yOf(2) - SP * 4.6, yOf(2) + SP * 2.8);
+      hx += SP * 3.7;
+      const keySig = (fifths, x, cancel = 0) => {
+        let s = "";
+        const n = Math.abs(fifths);
+        const sharp = fifths > 0;
+        if (cancel && Math.sign(cancel) !== Math.sign(fifths) || cancel && Math.abs(cancel) > n) {
+          const cn = Math.abs(cancel), cs = cancel > 0;
+          const from = Math.sign(cancel) === Math.sign(fifths) ? n : 0;
+          for (let k = from; k < cn; k++) {
+            const letter = LETTERS.indexOf(cs ? SHARPS[k] : SHARPS[6 - k]);
+            const lo = cs ? clef.sharps : clef.flats;
+            let pos = ((letter - clef.bottom) % 7 + 7) % 7;
+            while (pos < lo) pos += 7;
+            while (pos > lo + 6) pos -= 7;
+            s += glyph(NATURAL, x + SP * 0.4, yOf(pos), SP, ` fill="${ink}"`);
+            x += SP * 0.9;
+          }
+        }
+        for (let k = 0; k < n; k++) {
+          const letter = LETTERS.indexOf(sharp ? SHARPS[k] : SHARPS[6 - k]);
+          const lo = sharp ? clef.sharps : clef.flats;
+          let pos = ((letter - clef.bottom) % 7 + 7) % 7;
+          while (pos < lo) pos += 7;
+          while (pos > lo + 6) pos -= 7;
+          s += glyph(sharp ? SHARP : FLAT, x + SP * 0.45, yOf(pos), SP, ` fill="${ink}"`);
+          x += SP * 1;
+        }
+        return s;
+      };
+      const meterSig = (mt, x) => {
+        if (!mt.ticks) return "";
+        const cx = x + SP * 1.1;
+        if (mt.sym === "C" || mt.sym === "C|") {
+          let s = path(`M${n17(cx + SP * 0.75)} ${n17(SP * 1.25)}C${n17(cx + SP * 0.55)} ${n17(SP * 0.95)} ${n17(cx + SP * 0.25)} ${n17(SP * 0.9)} ${n17(cx)} ${n17(SP * 0.9)}C${n17(cx - SP * 0.7)} ${n17(SP * 0.9)} ${n17(cx - SP * 1)} ${n17(SP * 1.5)} ${n17(cx - SP * 1)} ${n17(SP * 2)}C${n17(cx - SP * 1)} ${n17(SP * 2.6)} ${n17(cx - SP * 0.6)} ${n17(SP * 3.1)} ${n17(cx)} ${n17(SP * 3.1)}C${n17(cx + SP * 0.4)} ${n17(SP * 3.1)} ${n17(cx + SP * 0.7)} ${n17(SP * 2.9)} ${n17(cx + SP * 0.85)} ${n17(SP * 2.6)}`, ` fill="none" stroke="${ink}" stroke-width="${n17(SP * 0.38)}"`);
+          if (mt.sym === "C|") s += `<rect x="${n17(cx - SP * 0.07)}" y="${n17(SP * 0.2)}" width="${n17(SP * 0.14)}" height="${n17(SP * 3.6)}" fill="${ink}"/>`;
+          return s;
+        }
+        const num9 = String(mt.text || mt.num), den = String(mt.den);
+        return text(cx, SP * 1.84, num9, { fs: SP * 2.85, weight: "700", family: SERIF, anchor: "middle" }) + text(cx, SP * 3.84, den, { fs: SP * 2.85, weight: "700", family: SERIF, anchor: "middle" });
+      };
+      base3 += keySig(sys.key, hx);
+      hx += Math.abs(sys.key) ? SP * (Math.abs(sys.key) * 1 + 0.6) : 0;
+      if (sys.showMeter) base3 += meterSig(sys.meter, hx);
+      if (vi === 0 && si > 0 && sys.measures.length) base3 += text(sys.x0 + SP * 0.2, -SP * 1.2, String(sys.firstNo), { fs: 10.5, fill: C2.muted, style: "italic" });
+      let keyNow = sys.key;
+      const placed = [];
+      sys.measures.forEach((mm, mi) => {
+        const meas = mm.ms[vi];
+        const step = mm.step;
+        let g = "";
+        let cx = mm.changeX + SP * 0.3;
+        for (const ch of mm.changes) {
+          if (ch.k === "key") {
+            g += keySig(ch.fifths, cx, keyNow);
+            cx += SP * (Math.max(Math.abs(ch.fifths), Math.abs(keyNow)) * 1 + 0.8);
+            keyNow = ch.fifths;
+          }
+          if (ch.k === "meter" && ch.meter.ticks) {
+            g += meterSig(ch.meter, cx - SP * 0.2);
+            cx += SP * 2.8;
+          }
+        }
+        const barAt = (x, type) => {
+          let s = "";
+          const thin = (bx) => `<rect x="${n17(bx - 0.6)}" y="0" width="1.2" height="${4 * SP}" fill="${ink}"/>`;
+          const thick = (bx) => `<rect x="${n17(bx - SP * 0.25)}" y="0" width="${n17(SP * 0.5)}" height="${4 * SP}" fill="${ink}"/>`;
+          const dots = (bx) => `<circle cx="${n17(bx)}" cy="${n17(SP * 1.5)}" r="${n17(SP * 0.2)}" fill="${ink}"/><circle cx="${n17(bx)}" cy="${n17(SP * 2.5)}" r="${n17(SP * 0.2)}" fill="${ink}"/>`;
+          if (type === "||") s += thin(x - SP * 0.4) + thin(x);
+          else if (type === "|]") s += thin(x - SP * 0.75) + thick(x - SP * 0.25);
+          else if (type === ":|" || type === "::") s += dots(x - SP * 1.35) + thin(x - SP * 0.85) + thick(x - SP * 0.25);
+          else s += thin(x);
+          return s;
+        };
+        const lastInSystem = mi === sys.measures.length - 1;
+        if (mm.close) g += barAt(mm.x1, mm.close);
+        else if (lastInSystem) g += barAt(mm.x1, "|");
+        else g += barAt(mm.x1, "|");
+        if (mm.open === "|:") {
+          const ox = mm.x0 + mm.changeW;
+          g += `<rect x="${n17(ox)}" y="0" width="${n17(SP * 0.5)}" height="${4 * SP}" fill="${ink}"/><rect x="${n17(ox + SP * 0.8)}" y="0" width="1.2" height="${4 * SP}" fill="${ink}"/><circle cx="${n17(ox + SP * 1.35)}" cy="${n17(SP * 1.5)}" r="${n17(SP * 0.2)}" fill="${ink}"/><circle cx="${n17(ox + SP * 1.35)}" cy="${n17(SP * 2.5)}" r="${n17(SP * 0.2)}" fill="${ink}"/>`;
+        } else if (mm.open === "[|") {
+          const ox = mm.x0 + mm.changeW;
+          g += `<rect x="${n17(ox)}" y="0" width="${n17(SP * 0.5)}" height="${4 * SP}" fill="${ink}"/><rect x="${n17(ox + SP * 0.8)}" y="0" width="1.2" height="${4 * SP}" fill="${ink}"/>`;
+        }
+        if (!meas) {
+          add4(step, g);
+          return;
+        }
+        const colX = (t) => (mm.onsets.find((c) => c.t === t) || mm.onsets[0]).x;
+        for (const e of meas.events) {
+          const x = colX(e.t);
+          if (e.k === "rest") {
+            if (e.invisible) {
+              placed.push({ e, x, rest: true, mi, step });
+              continue;
+            }
+            if (e.bar) {
+              const bx = (mm.x0 + mm.changeW + mm.openW + mm.x1 - mm.closeW) / 2;
+              g += `<rect x="${n17(bx - SP * 0.6)}" y="${n17(SP * 1)}" width="${n17(SP * 1.2)}" height="${n17(SP * 0.5)}" fill="${ink}"/>`;
+              placed.push({ e, x: bx, rest: true, mi, step });
+              continue;
+            }
+            const v2 = noteValue(e.written);
+            if (!v2) fail2(`a rest ${e.written}/${WHOLE} of a whole note long can’t be written as one rest`, mm.ms[vi]?.line);
+            g += restGlyph(v2.base, x, ink, glyph);
+            for (let d = 0; d < v2.dots; d++) g += `<circle cx="${n17(x + SP * (1.2 + 0.5 * d))}" cy="${n17(SP * 1.5)}" r="${n17(SP * 0.16)}" fill="${ink}"/>`;
+            placed.push({ e, x, rest: true, mi, step });
+            continue;
+          }
+          const v = noteValue(e.written);
+          if (!v) fail2(`a note ${fracText(e.written)} of a whole note long can’t be written as one note: tie two notes, as in C3/2-C/2 or A2-A/2`, meas.line);
+          const heads = e.notes.map((n, k) => ({ pos: posOf(n.step), acc: n.acc, k, midi: e.midis[k], letter: n.letter, n }));
+          placed.push({ e, x, heads, v, mi, step, meas: mm });
+        }
+        add4(step, g);
+      });
+      const groups = [];
+      let grp = null;
+      placed.forEach((pl) => {
+        const beamable = !pl.rest && pl.v && pl.v.base <= 240;
+        const joins = grp && beamable && !pl.e.gap && pl.mi === grp[grp.length - 1].mi;
+        if (joins) grp.push(pl);
+        else {
+          if (grp && grp.length > 1) groups.push(grp);
+          grp = beamable ? [pl] : null;
+        }
+        if (!beamable) {
+          if (grp && grp.length > 1) groups.push(grp);
+          grp = null;
+        }
+      });
+      if (grp && grp.length > 1) groups.push(grp);
+      for (const gr of groups) for (const pl of gr) pl.group = gr;
+      const upOf = (heads) => {
+        const hi = Math.max(...heads.map((h) => h.pos)), lo = Math.min(...heads.map((h) => h.pos));
+        return 4 - lo > hi - 4;
+      };
+      for (const pl of placed) {
+        if (pl.rest) continue;
+        if (pl.group) {
+          if (pl.group.up === void 0) {
+            pl.group.up = upOf(pl.group.flatMap((q) => q.heads));
+          }
+          pl.up = pl.group.up;
+        } else pl.up = upOf(pl.heads);
+        if (pl.v.base >= WHOLE) pl.up = upOf(pl.heads);
+      }
+      for (const pl of placed) {
+        if (pl.rest) continue;
+        const { x, heads, v, up } = pl;
+        const hollow = v.base >= 960, whole = v.base >= WHOLE;
+        const rx = whole ? SP * 0.78 : SP * HEAD_RX;
+        const sorted = [...heads].sort((a, b) => up ? a.pos - b.pos : b.pos - a.pos);
+        let prev = null;
+        for (const h of sorted) {
+          h.dx = 0;
+          if (prev && Math.abs(h.pos - prev.pos) === 1 && !prev.dx) h.dx = (up ? 1 : -1) * rx * 1.9;
+          prev = h;
+        }
+        let heads_ = "", ledg = "", accs = "";
+        const lw = rx * 1.55;
+        const ledgerSet = /* @__PURE__ */ new Set();
+        for (const h of heads) {
+          const hx2 = x + h.dx;
+          if (h.pos <= -2) for (let lp = -2; lp >= h.pos; lp -= 2) ledgerSet.add(lp + ":" + Math.round(hx2));
+          if (h.pos >= 10) for (let lp = 10; lp <= h.pos; lp += 2) ledgerSet.add(lp + ":" + Math.round(hx2));
+          const cy = yOf(h.pos);
+          if (whole) heads_ += `<path d="${ellipse(hx2, cy, SP * 0.78, SP * 0.5, 0)} ${ellipse(hx2, cy, SP * 0.42, SP * 0.3, -48)}" fill-rule="evenodd"/>`;
+          else if (hollow) heads_ += `<path d="${ellipse(hx2, cy, SP * 0.62, SP * 0.44, -22)} ${ellipse(hx2, cy, SP * 0.52, SP * 0.2, -32)}" fill-rule="evenodd"/>`;
+          else heads_ += `<path d="${ellipse(hx2, cy, SP * 0.6, SP * 0.42, -22)}"/>`;
+          ext(cy - SP * 0.6, cy + SP * 0.6);
+        }
+        for (const key of ledgerSet) {
+          const [lp, lx] = key.split(":").map(Number);
+          ledg += `<line x1="${n17(lx - lw)}" y1="${n17(yOf(lp))}" x2="${n17(lx + lw)}" y2="${n17(yOf(lp))}" stroke="${ink}" stroke-width="1.2"/>`;
+        }
+        const withAcc = [...heads].filter((h) => h.acc !== null).sort((a, b) => b.pos - a.pos);
+        const colsUsed = [];
+        for (const h of withAcc) {
+          let col = 0;
+          while ((colsUsed[col] || []).some((pp) => Math.abs(pp - h.pos) < 6)) col++;
+          (colsUsed[col] = colsUsed[col] || []).push(h.pos);
+          const leftHead = Math.min(0, ...heads.map((q) => q.dx));
+          const ax = x + leftHead - rx - SP * 0.55 - col * SP * 0.95;
+          const d = h.acc === 1 ? SHARP : h.acc === -1 ? FLAT : h.acc === 0 ? NATURAL : h.acc === 2 ? DOUBLE_SHARP : null;
+          if (d) accs += glyph(d, ax, yOf(h.pos), SP);
+          if (h.acc === -2) accs += glyph(FLAT, ax - SP * 0.3, yOf(h.pos), SP) + glyph(FLAT, ax + SP * 0.35, yOf(h.pos), SP);
+        }
+        let dots = "";
+        const dotX = x + Math.max(0, ...heads.map((h) => h.dx)) + rx + SP * 0.45;
+        for (const h of heads) {
+          const dy = yOf(h.pos % 2 === 0 ? h.pos + 1 : h.pos);
+          for (let d = 0; d < v.dots; d++) dots += `<circle cx="${n17(dotX + d * SP * 0.5)}" cy="${n17(dy)}" r="${n17(SP * 0.17)}"/>`;
+        }
+        const hiPos = Math.max(...heads.map((h) => h.pos)), loPos = Math.min(...heads.map((h) => h.pos));
+        pl.stemX = up ? x + SP * 0.56 : x - SP * 0.56;
+        pl.stemFrom = up ? yOf(loPos) : yOf(hiPos);
+        const flags = v.base <= 240 ? Math.round(Math.log2(240 / v.base)) + 1 : 0;
+        pl.flags = flags;
+        let stemEnd = up ? yOf(hiPos) - SP * 3.5 : yOf(loPos) + SP * 3.5;
+        if (flags > 1) stemEnd += (up ? -1 : 1) * SP * 0.75 * (flags - 1);
+        if (up && stemEnd > yOf(4)) stemEnd = yOf(4);
+        if (!up && stemEnd < yOf(4)) stemEnd = yOf(4);
+        pl.stemEnd = stemEnd;
+        pl.whole = whole;
+        pl.headTop = yOf(hiPos) - SP * 0.5;
+        pl.headBottom = yOf(loPos) + SP * 0.5;
+        pl.svg = { heads_, ledg, accs, dots };
+      }
+      for (const gr of groups) {
+        const up = gr.up;
+        const first = gr[0], lastN = gr[gr.length - 1];
+        const ends = gr.map((q) => up ? yOf(Math.max(...q.heads.map((h) => h.pos))) : yOf(Math.min(...q.heads.map((h) => h.pos))));
+        const dx = lastN.stemX - first.stemX || 1;
+        let slope = (ends[ends.length - 1] - ends[0]) / dx;
+        slope = Math.max(-0.22, Math.min(0.22, slope));
+        if (gr.length > 2) {
+          const inner = ends.slice(1, -1);
+          if (up ? Math.min(...inner) < Math.min(ends[0], ends[ends.length - 1]) : Math.max(...inner) > Math.max(ends[0], ends[ends.length - 1])) slope = 0;
+        }
+        const levels = Math.max(...gr.map((q) => q.flags));
+        const minStem = SP * 3.25 + SP * 0.75 * (levels - 1);
+        let b0 = up ? Infinity : -Infinity;
+        gr.forEach((q, k) => {
+          const need = up ? ends[k] - minStem : ends[k] + minStem;
+          const off = slope * (q.stemX - first.stemX);
+          b0 = up ? Math.min(b0, need - off) : Math.max(b0, need - off);
+        });
+        const beamY = (x) => b0 + slope * (x - first.stemX);
+        gr.forEach((q) => {
+          q.stemEnd = beamY(q.stemX);
+        });
+        const thick = SP * 0.5, sep = SP * 0.75;
+        let beams = "";
+        for (let lv = 1; lv <= levels; lv++) {
+          const off = (lv - 1) * sep * (up ? 1 : -1);
+          let k = 0;
+          while (k < gr.length) {
+            if (gr[k].flags < lv) {
+              k++;
+              continue;
+            }
+            let e2 = k;
+            while (e2 + 1 < gr.length && gr[e2 + 1].flags >= lv) e2++;
+            let xa = gr[k].stemX, xb = gr[e2].stemX;
+            if (e2 === k) {
+              if (k === gr.length - 1 || k > 0 && gr[k - 1].flags < lv && k > 0) {
+                xb = xa;
+                xa = xa - SP * 1.1;
+              } else xb = xa + SP * 1.1;
+            }
+            const ya = beamY(xa) + off, yb = beamY(xb) + off;
+            const t = up ? thick : -thick;
+            beams += `<path d="M${n17(xa - (up ? 0.6 : 0.6))} ${n17(ya)}L${n17(xb + 0.6)} ${n17(yb)}L${n17(xb + 0.6)} ${n17(yb + t)}L${n17(xa - 0.6)} ${n17(ya + t)}Z"/>`;
+            k = e2 + 1;
+          }
+        }
+        gr.beamSvg = beams;
+        gr.forEach((q) => ext(q.stemEnd));
+      }
+      placed.forEach((pl) => {
+        if (pl.rest) return;
+        const { svg } = pl;
+        let stem = "";
+        if (!pl.whole) {
+          const y0 = Math.min(pl.stemFrom, pl.stemEnd), y1 = Math.max(pl.stemFrom, pl.stemEnd);
+          stem = `<rect x="${n17(pl.stemX - SP * STEM_W / 2)}" y="${n17(y0)}" width="${n17(SP * STEM_W)}" height="${n17(y1 - y0)}"/>`;
+          ext(pl.stemEnd);
+          if (!pl.group && pl.flags) {
+            for (let f = 0; f < pl.flags; f++) {
+              const fy = pl.stemEnd + (pl.up ? 1 : -1) * f * SP * 0.8;
+              stem += pl.up ? glyph(FLAG_UP, pl.stemX - SP * STEM_W / 2, fy, SP) : `<g transform="translate(${n17(pl.stemX - SP * STEM_W / 2)} ${n17(fy)}) scale(1 -1)">${glyph(FLAG_UP, 0, 0, SP)}</g>`;
+            }
+          }
+        }
+        const k = events.length;
+        noteIx.set(pl, k);
+        events.push({ pl, si, vi });
+        const html = `<g data-mn="${k}" fill="${ink}">${svg.heads_}${svg.accs}${svg.dots}</g><g fill="${ink}">${svg.ledg}${stem}</g>`;
+        add4(pl.step, html);
+      });
+      for (const gr of groups) add4(gr[gr.length - 1].step, `<g fill="${ink}">${gr.beamSvg}</g>`);
+      const curve = (xa, ya, xb, yb, above2, h) => {
+        const dir = above2 ? -1 : 1;
+        const mx1 = xa + (xb - xa) * 0.25, mx2 = xa + (xb - xa) * 0.75;
+        const t = SP * 0.22;
+        return `<path d="M${n17(xa)} ${n17(ya)}C${n17(mx1)} ${n17(ya + dir * h)} ${n17(mx2)} ${n17(yb + dir * h)} ${n17(xb)} ${n17(yb)}C${n17(mx2)} ${n17(yb + dir * (h - t))} ${n17(mx1)} ${n17(ya + dir * (h - t))} ${n17(xa)} ${n17(ya)}Z" fill="${ink}"/>`;
+      };
+      const notesOnly = placed.filter((q) => !q.rest);
+      notesOnly.forEach((pl, k) => {
+        if (!pl.e.tie) return;
+        const next = notesOnly[k + 1];
+        const above2 = !pl.up;
+        for (const h of pl.heads) {
+          const nh = next && next.heads.find((q) => q.midi === h.midi);
+          const ya = yOf(h.pos) + (above2 ? -SP * 0.55 : SP * 0.55);
+          const xa = pl.x + SP * 0.7;
+          const xb = nh ? next.x - SP * 0.7 : Math.min(sys.x1 - SP * 0.4, xa + SP * 3);
+          const len4 = xb - xa;
+          add4(nh ? next.step : pl.step, curve(xa, ya, xb, ya, above2, Math.min(SP * 1.2, SP * 0.5 + len4 * 0.06)));
+          ext(ya + (above2 ? -SP : SP));
+        }
+      });
+      const open = [];
+      for (const pl of placed) {
+        for (let s = 0; s < (pl.e.slurs || 0); s++) open.push(pl);
+        for (let s = 0; s < (pl.e.slurEnd || 0); s++) {
+          const from = open.pop();
+          if (!from || from === pl || from.rest || pl.rest) continue;
+          const span = notesOnly.slice(notesOnly.indexOf(from), notesOnly.indexOf(pl) + 1);
+          const above2 = !(from.up && pl.up) && !span.every((q) => q.up);
+          const edgeY = (q) => above2 ? q.up ? Math.min(q.stemEnd, q.headTop) : q.headTop : q.up ? q.headBottom : Math.max(q.stemEnd, q.headBottom);
+          const endY = (q) => above2 ? q.up ? Math.min(q.headTop, q.stemEnd) - SP * 0.4 : q.headTop - SP * 0.3 : q.up ? q.headBottom + SP * 0.3 : Math.max(q.headBottom, q.stemEnd) + SP * 0.4;
+          const ya = endY(from), yb = endY(pl);
+          const xa = from.x + (above2 === from.up ? from.up ? SP * 0.56 : -SP * 0.56 : 0), xb = pl.x + (above2 === pl.up ? pl.up ? SP * 0.56 : -SP * 0.56 : 0);
+          let h = Math.min(SP * 2, SP * 0.7 + (xb - xa) * 0.05);
+          for (const q of span.slice(1, -1)) {
+            const tt = (q.x - xa) / (xb - xa || 1);
+            const lineY = ya + (yb - ya) * tt + (above2 ? -1 : 1) * h * 0.75;
+            const e2 = edgeY(q) + (above2 ? -SP * 0.5 : SP * 0.5);
+            if (above2 ? e2 < lineY : e2 > lineY) h += Math.abs(e2 - lineY) / 0.75;
+          }
+          add4(pl.step, curve(xa, ya, xb, yb, above2, h));
+          ext(Math.min(ya, yb) - (above2 ? h : 0), Math.max(ya, yb) + (above2 ? 0 : h));
+        }
+      }
+      const tuplets = new Set(placed.filter((q) => q.e.tuplet).map((q) => q.e.tuplet));
+      for (const t of tuplets) {
+        const span = placed.filter((q) => q.e.tuplet === t);
+        if (!span.length) continue;
+        const notes = span.filter((q) => !q.rest);
+        const up = notes.length ? notes.filter((q) => q.up).length >= notes.length / 2 : true;
+        const xa = span[0].x - SP * 0.6, xb = span[span.length - 1].x + SP * 0.6;
+        const edge = up ? Math.min(...span.map((q) => q.rest ? 0 : Math.min(q.stemEnd, q.headTop)), 0) - SP * 1 : Math.max(...span.map((q) => q.rest ? 4 * SP : Math.max(q.stemEnd, q.headBottom)), 4 * SP) + SP * 1;
+        const beamed = notes.length === span.length && notes[0].group && notes.every((q) => q.group === notes[0].group);
+        let s = text((xa + xb) / 2, edge + (up ? 0 : SP * 1), String(t.n), { fs: 12, style: "italic", weight: "700", family: SERIF, anchor: "middle" });
+        if (!beamed) {
+          const by = edge - (up ? SP * 0.45 : -SP * 0.45) + (up ? 0 : SP * 0);
+          const mid = (xa + xb) / 2, gap = SP * 0.8;
+          const hook = up ? SP * 0.5 : -SP * 0.5;
+          s += `<path d="M${n17(xa)} ${n17(by + hook)}V${n17(by)}H${n17(mid - gap)}M${n17(mid + gap)} ${n17(by)}H${n17(xb)}V${n17(by + hook)}" fill="none" stroke="${ink}" stroke-width="1"/>`;
+        }
+        add4(span[span.length - 1].step, s);
+        ext(edge - SP * 1.2, edge + SP * 1.2);
+      }
+      const above = [], below = [];
+      const hairpins = [];
+      let openHair = null;
+      for (const pl of placed) {
+        const e = pl.e;
+        const x = pl.x;
+        let s = "";
+        for (const d0 of e.decos || []) {
+          const d = String(d0);
+          if (pl.rest && d !== "fermata" && !DYNAMICS.has(d)) continue;
+          const noteSide = pl.rest ? null : pl.up ? "below" : "above";
+          const yNear = pl.rest ? 0 : noteSide === "above" ? pl.headTop - SP * 0.45 : pl.headBottom + SP * 0.45;
+          if (d === "staccato") {
+            s += `<circle cx="${n17(x)}" cy="${n17(yNear + (noteSide === "above" ? -SP * 0.15 : SP * 0.15))}" r="${n17(SP * 0.2)}" fill="${ink}"/>`;
+            ext(yNear - SP, yNear + SP);
+          } else if (d === "accent") {
+            const ay = yNear + (noteSide === "above" ? -SP * 0.6 : SP * 0.6);
+            s += `<path d="M${n17(x - SP * 0.65)} ${n17(ay - SP * 0.35)}L${n17(x + SP * 0.65)} ${n17(ay)}L${n17(x - SP * 0.65)} ${n17(ay + SP * 0.35)}" fill="none" stroke="${ink}" stroke-width="1.3"/>`;
+            ext(ay - SP, ay + SP);
+          } else if (d === "tenuto") {
+            const ty = yNear + (noteSide === "above" ? -SP * 0.2 : SP * 0.2);
+            s += `<rect x="${n17(x - SP * 0.6)}" y="${n17(ty - 0.7)}" width="${n17(SP * 1.2)}" height="1.4" fill="${ink}"/>`;
+          } else if (d === "marcato") {
+            const my = yNear + (noteSide === "above" ? -SP * 0.4 : SP * 0.4);
+            s += `<path d="M${n17(x - SP * 0.5)} ${n17(my + SP * 0.4)}L${n17(x)} ${n17(my - SP * 0.5)}L${n17(x + SP * 0.5)} ${n17(my + SP * 0.4)}" fill="none" stroke="${ink}" stroke-width="1.6"/>`;
+          } else if (d === "fermata" || d === "trill" || d === "mordent" || d === "upbow" || d === "downbow" || d === "segno" || d === "coda") above.push({ pl, x, d });
+          else if (DYNAMICS.has(d)) below.push({ pl, x, d });
+          else if (d === "crescendo(" || d === "diminuendo(") openHair = { from: pl, kind: d[0] };
+          else if ((d === "crescendo)" || d === "diminuendo)") && openHair) {
+            hairpins.push({ ...openHair, to: pl });
+            openHair = null;
+          }
+        }
+        if (s) add4(pl.step, s);
+      }
+      const noteTops = placed.map((q) => q.rest ? 0 : Math.min(q.headTop, q.up ? q.stemEnd : q.headTop));
+      const noteBottoms = placed.map((q) => q.rest ? 4 * SP : Math.max(q.headBottom, q.up ? q.headBottom : q.stemEnd));
+      const topY = Math.min(0, ...noteTops) - SP * 0.6;
+      const ornY = Math.min(-SP * 1.2, topY) - SP * 0.2;
+      for (const o of above) {
+        const oy = Math.min(-SP * 1, (o.pl.rest ? 0 : Math.min(o.pl.headTop, o.pl.up ? o.pl.stemEnd : o.pl.headTop)) - SP * 0.8);
+        let s = "";
+        if (o.d === "fermata") s = glyph(FERMATA, o.x, oy, SP * 1, ` fill="${ink}"`) + `<circle cx="${n17(o.x)}" cy="${n17(oy - SP * 0.25)}" r="${n17(SP * 0.16)}" fill="${ink}"/>`;
+        else if (o.d === "trill") s = text(o.x, oy, "tr", { fs: 15, weight: "700", style: "italic", family: SERIF, anchor: "middle" });
+        else if (o.d === "mordent") s = `<path d="M${n17(o.x - SP * 0.9)} ${n17(oy - SP * 0.1)}l${SP * 0.45} ${-SP * 0.45} ${SP * 0.45} ${SP * 0.45} ${SP * 0.45} ${-SP * 0.45} ${SP * 0.45} ${SP * 0.45}" fill="none" stroke="${ink}" stroke-width="1.6"/>`;
+        else if (o.d === "downbow") s = `<path d="M${n17(o.x - SP * 0.6)} ${n17(oy)}V${n17(oy - SP * 0.9)}H${n17(o.x + SP * 0.6)}V${n17(oy)}" fill="none" stroke="${ink}" stroke-width="1.4"/>`;
+        else if (o.d === "upbow") s = `<path d="M${n17(o.x - SP * 0.45)} ${n17(oy - SP * 1)}L${n17(o.x)} ${n17(oy)}L${n17(o.x + SP * 0.45)} ${n17(oy - SP * 1)}" fill="none" stroke="${ink}" stroke-width="1.3"/>`;
+        else s = text(o.x, oy, o.d === "segno" ? "𝄋" : "Ø", { fs: 14, anchor: "middle" });
+        add4(o.pl.step, s);
+        ext(oy - SP * 1.4);
+      }
+      const symY = Math.min(ornY - (above.length ? SP * 1.6 : 0), -SP * 1.8);
+      let anyAbove = false;
+      for (const pl of placed) {
+        const e = pl.e;
+        if (e.chordSym) {
+          add4(pl.step, text(pl.x - SP * 0.5, symY, e.chordSym, { fs: 14, weight: "600" }));
+          anyAbove = true;
+        }
+        for (const a of e.annots || []) {
+          if (a.where === "above") {
+            add4(pl.step, text(pl.x - SP * 0.5, symY - (e.chordSym ? SP * 1.6 : 0), a.text, { fs: 13, style: "italic" }));
+            anyAbove = true;
+            ext(symY - SP * 3);
+          }
+        }
+      }
+      if (anyAbove) ext(symY - SP * 1.6);
+      const lowY = Math.max(4 * SP, ...noteBottoms) + SP * 0.6;
+      let rowY = Math.max(lowY, 4 * SP + SP * 1.4);
+      if (below.length || hairpins.length) {
+        const dy = rowY + SP * 1.6;
+        for (const b of below) add4(b.pl.step, text(b.x, dy, b.d, { fs: 17, weight: "700", style: "italic", family: SERIF, anchor: "middle" }));
+        for (const hp of hairpins) {
+          const endsOnDynamic = (hp.to.e.decos || []).some((d2) => DYNAMICS.has(String(d2)));
+          const xa = hp.from.x - SP * 0.2 + ((hp.from.e.decos || []).some((d2) => DYNAMICS.has(String(d2))) ? SP * 1.4 : 0);
+          const xb = Math.max(hp.to.x - (endsOnDynamic ? SP * 1.4 : 0), xa + SP * 2);
+          const hy = dy - SP * 0.5, op = SP * 0.6;
+          const d = hp.kind === "c" ? `M${n17(xb)} ${n17(hy - op)}L${n17(xa)} ${n17(hy)}L${n17(xb)} ${n17(hy + op)}` : `M${n17(xa)} ${n17(hy - op)}L${n17(xb)} ${n17(hy)}L${n17(xa)} ${n17(hy + op)}`;
+          add4(hp.to.step, `<path d="${d}" fill="none" stroke="${ink}" stroke-width="1.2"/>`);
+        }
+        rowY = dy + SP * 0.6;
+        ext(rowY);
+      }
+      for (const pl of placed) {
+        for (const a of pl.e.annots || []) if (a.where === "below") {
+          add4(pl.step, text(pl.x - SP * 0.5, rowY + SP * 1.4, a.text, { fs: 13, style: "italic" }));
+          ext(rowY + SP * 1.8);
+        }
+      }
+      if (placed.some((q) => (q.e.annots || []).some((a) => a.where === "below"))) rowY += SP * 1.8;
+      if (m.noteNames !== "none") {
+        const ny = rowY + SP * 1.4;
+        for (const pl of placed) {
+          if (pl.rest) continue;
+          const nm = [...pl.heads].sort((a, b) => b.pos - a.pos).map((h) => {
+            const letter = LETTERS[h.letter];
+            const pc = (h.midi % 12 + 12) % 12;
+            const natural = SEMIS[h.letter];
+            const diff = (pc - natural + 18) % 12 - 6;
+            const accTxt = diff === 1 ? "♯" : diff === -1 ? "♭" : diff === 2 ? "𝄪" : diff === -2 ? "𝄫" : "";
+            return m.noteNames === "solfege" ? SOLFEGE[h.letter] + accTxt : letter + accTxt;
+          });
+          nm.forEach((t, k) => add4(pl.step, text(pl.x, ny + k * 13, t, { fs: 12, weight: "600", fill: C2.names, anchor: "middle" })));
+        }
+        const most = Math.max(1, ...placed.filter((q) => !q.rest).map((q) => q.heads.length));
+        rowY = ny + (most - 1) * 13 + SP * 0.4;
+        ext(rowY);
+      }
+      if (placed.some((q) => q.e.lyric)) {
+        const ly = rowY + SP * 1.5;
+        const withLyric = placed.filter((q) => q.e.lyric);
+        withLyric.forEach((pl, k) => {
+          const w = textW2(pl.e.lyric.text, 13);
+          add4(pl.step, text(pl.x, ly, pl.e.lyric.text, { fs: 13, anchor: "middle" }));
+          if (pl.e.lyric.hyphen && withLyric[k + 1]) {
+            const nx = withLyric[k + 1];
+            const a = pl.x + w / 2 + 2, b = nx.x - textW2(nx.e.lyric.text, 13) / 2 - 2;
+            if (b - a > 4) add4(nx.step, `<rect x="${n17((a + b) / 2 - 3)}" y="${n17(ly - 4.5)}" width="6" height="1.2" fill="${ink}"/>`);
+          }
+        });
+        rowY = ly + SP * 0.5;
+        ext(rowY);
+      }
+      if (vi === 0) {
+        sys.measures.forEach((mm, mi) => {
+          if (!mm.ending) return;
+          let last = mi;
+          while (last + 1 < sys.measures.length && !sys.measures[last].close?.match(/:\||\|\]|\|\|/) && !sys.measures[last + 1].ending) last++;
+          const xa = mm.x0 + mm.changeW + SP * 0.2, xb = sys.measures[last].x1 - SP * 0.4;
+          const ey = Math.min(topY, -SP * 1.4, anyAbove ? symY - SP * 1.4 : 0) - SP * 1.4;
+          const closed = sys.measures[last].close === ":|" || sys.measures[last].close === "::";
+          add4(mm.step, `<path d="M${n17(xa)} ${n17(ey + SP * 1.5)}V${n17(ey)}H${n17(xb)}${closed ? `V${n17(ey + SP * 1.5)}` : ""}" fill="none" stroke="${ink}" stroke-width="1.1"/>` + text(xa + SP * 0.4, ey + SP * 1.25, mm.ending + ".", { fs: 12 }));
+          ext(ey - SP * 0.3);
+        });
+      }
+      let body = base3;
+      for (const [s, g] of [...byStep.entries()].sort((a, b) => a[0] - b[0])) body += part2(s, g);
+      staffSvgs.push({ body, top, bottom });
+    });
+    const gapStaff = SP * 2.2;
+    let sy = y + Math.max(0, -staffSvgs[0].top) + (si === 0 && tempoShown ? SP * 1.4 : SP * 0.4);
+    if (si === 0 && tempoShown) {
+      const tx = sys.x0 + SP * 0.4, ty = sy + staffSvgs[0].top - SP * 0.9;
+      let s = "";
+      if (p.tempo.label) s += text(tx, ty, p.tempo.label, { fs: 13, weight: "700" });
+      if (p.tempo.shown) {
+        const lx = tx + (p.tempo.label ? textW2(p.tempo.label, 13) + 10 : 0);
+        const v = noteValue(Math.round(p.tempo.beat)) || { base: 480, dots: 0 };
+        const k = 0.75;
+        const hx = lx + SP * 0.6 * k, hy = ty - SP * 0.35;
+        s += `<g fill="${ink}"><path d="${v.base >= 960 ? `${ellipse(hx, hy, SP * 0.62 * k, SP * 0.44 * k, -22)} ${ellipse(hx, hy, SP * 0.5 * k, SP * 0.2 * k, -32)}` : ellipse(hx, hy, SP * 0.6 * k, SP * 0.42 * k, -22)}" fill-rule="evenodd"/>` + (v.base < WHOLE ? `<rect x="${n17(hx + SP * 0.48 * k)}" y="${n17(hy - SP * 3 * k)}" width="1.1" height="${n17(SP * 3 * k)}"/>` : "") + (v.base <= 240 ? glyph(FLAG_UP, hx + SP * 0.48 * k + 0.5, hy - SP * 3 * k, SP * k) : "") + (v.dots ? `<circle cx="${n17(hx + SP * 1.1)}" cy="${n17(hy)}" r="1.4"/>` : "") + "</g>";
+        s += text(lx + SP * (v.dots ? 2 : 1.5), ty, `= ${p.tempo.bpm}`, { fs: 13 });
+      }
+      out += s;
+    }
+    const tops = [];
+    staffSvgs.forEach((st, k) => {
+      if (k > 0) sy += Math.max(SP * 4, staffSvgs[k - 1].bottom - 4 * SP + gapStaff + Math.max(0, -st.top)) + 4 * SP - 4 * SP;
+      if (k > 0) sy += 0;
+      tops.push(sy);
+      out += `<g transform="translate(0 ${n17(sy)})">${st.body}</g>`;
+      if (k < staffSvgs.length - 1) sy += 4 * SP;
+    });
+    if (sys.nameW) sys.staves.forEach((_, k) => {
+      const v = L.voices[k];
+      if (v.name) out += text(sys.x0 - SP * 1.6 - (L.multi ? SP * 0 : 0), tops[k] + SP * 2.4, v.name, { fs: 12, anchor: "end" });
+    });
+    if (L.multi) {
+      const ya = tops[0], yb = tops[tops.length - 1] + 4 * SP;
+      out += `<rect x="${n17(sys.x0 - 0.6)}" y="${n17(ya)}" width="1.2" height="${n17(yb - ya)}" fill="${ink}"/>`;
+      if (L.brace) out += braceSvg(sys.x0 - SP * 0.5, ya, yb, ink);
+      else out += `<rect x="${n17(sys.x0 - SP * 0.95)}" y="${n17(ya - SP * 0.3)}" width="${n17(SP * 0.45)}" height="${n17(yb - ya + SP * 0.6)}" fill="${ink}"/><path d="M${n17(sys.x0 - SP * 0.95)} ${n17(ya - SP * 0.3)}C${n17(sys.x0)} ${n17(ya - SP * 0.4)} ${n17(sys.x0 + SP * 0.3)} ${n17(ya - SP * 0.8)} ${n17(sys.x0 + SP * 0.6)} ${n17(ya - SP * 1.3)}C${n17(sys.x0 + SP * 0.2)} ${n17(ya - SP * 0.6)} ${n17(sys.x0 - SP * 0.2)} ${n17(ya + SP * 0.15)} ${n17(sys.x0 - SP * 0.95)} ${n17(ya + SP * 0.15)}ZM${n17(sys.x0 - SP * 0.95)} ${n17(yb + SP * 0.3)}C${n17(sys.x0)} ${n17(yb + SP * 0.4)} ${n17(sys.x0 + SP * 0.3)} ${n17(yb + SP * 0.8)} ${n17(sys.x0 + SP * 0.6)} ${n17(yb + SP * 1.3)}C${n17(sys.x0 + SP * 0.2)} ${n17(yb + SP * 0.6)} ${n17(sys.x0 - SP * 0.2)} ${n17(yb - SP * 0.15)} ${n17(sys.x0 - SP * 0.95)} ${n17(yb - SP * 0.15)}Z" fill="${ink}"/>`;
+      if (L.brace) {
+        for (let k = 0; k + 1 < tops.length; k++) {
+          const ga = tops[k] + 4 * SP, gb = tops[k + 1];
+          sys.measures.forEach((mm) => {
+            const xs = mm.close === "||" ? [mm.x1 - SP * 0.4, mm.x1] : mm.close === "|]" ? [mm.x1 - SP * 0.75] : mm.close === ":|" || mm.close === "::" ? [mm.x1 - SP * 0.85] : [mm.x1];
+            let s = xs.map((bx) => `<rect x="${n17(bx - 0.6)}" y="${n17(ga)}" width="1.2" height="${n17(gb - ga)}" fill="${ink}"/>`).join("");
+            if (mm.close === "|]" || mm.close === ":|" || mm.close === "::") s += `<rect x="${n17(mm.x1 - SP * 0.5)}" y="${n17(ga)}" width="${n17(SP * 0.5)}" height="${n17(gb - ga)}" fill="${ink}"/>`;
+            out += part2(mm.step, s);
+          });
+        }
+      }
+    }
+    y = sy + 4 * SP + staffSvgs[staffSvgs.length - 1].bottom - 4 * SP + SP * 2.2;
+  });
+  const H = y - SP * 2.2 + PAD2 + SP * 0.6;
+  return { svg: out, H, events, noteIx };
+}
+function braceSvg(x, ya, yb, ink) {
+  const h = yb - ya, m = (ya + yb) / 2, w = SP * 1.1;
+  const xl = x - w;
+  return `<path d="M${n17(x)} ${n17(ya)}C${n17(xl - w * 0.2)} ${n17(ya + h * 0.12)} ${n17(x + w * 0.1)} ${n17(m - h * 0.18)} ${n17(xl)} ${n17(m)}C${n17(x + w * 0.1)} ${n17(m + h * 0.18)} ${n17(xl - w * 0.2)} ${n17(yb - h * 0.12)} ${n17(x)} ${n17(yb)}C${n17(xl + w * 0.35)} ${n17(yb - h * 0.12)} ${n17(x + w * 0.55)} ${n17(m + h * 0.16)} ${n17(xl)} ${n17(m)}C${n17(x + w * 0.55)} ${n17(m - h * 0.16)} ${n17(xl + w * 0.35)} ${n17(ya + h * 0.12)} ${n17(x)} ${n17(ya)}Z" fill="${ink}"/>`;
+}
+function restGlyph(base3, x, ink, glyph) {
+  if (base3 >= WHOLE * 2) return `<rect x="${n17(x - SP * 0.5)}" y="${n17(SP * 1)}" width="${n17(SP * 1)}" height="${n17(SP * 1)}" fill="${ink}"/>`;
+  if (base3 === WHOLE) return `<rect x="${n17(x - SP * 0.6)}" y="${n17(SP * 1)}" width="${n17(SP * 1.2)}" height="${n17(SP * 0.5)}" fill="${ink}"/>`;
+  if (base3 === 960) return `<rect x="${n17(x - SP * 0.6)}" y="${n17(SP * 1.5)}" width="${n17(SP * 1.2)}" height="${n17(SP * 0.5)}" fill="${ink}"/>`;
+  if (base3 === 480) return glyph(QUARTER_REST, x - SP * 0.45, SP * 2, SP, ` fill="${ink}"`);
+  const hooks = Math.round(Math.log2(240 / base3)) + 1;
+  const topY = SP * 1.5 - (hooks > 2 ? SP : 0);
+  const x0 = x - SP * 0.3;
+  let s = "";
+  const slope = 0.28;
+  const bottomY = topY + SP * (1 * hooks + 1);
+  s += `<path d="M${n17(x0 + SP * 0.82)} ${n17(topY - SP * 0.62)}L${n17(x0 + SP * 0.82 - slope * (bottomY - topY + SP * 0.62))} ${n17(bottomY)}" stroke="${ink}" stroke-width="${n17(SP * 0.13)}" stroke-linecap="round"/>`;
+  for (let k = 0; k < hooks; k++) {
+    const hy = topY + k * SP, hx = x0 - slope * k * SP;
+    s += `<circle cx="${n17(hx + SP * 0.24)}" cy="${n17(hy - SP * 0.28)}" r="${n17(SP * 0.24)}" fill="${ink}"/>` + glyph(REST_HOOK, hx, hy, SP, ` fill="${ink}"`);
+  }
+  return s;
+}
+function fracText(ticks) {
+  const g = (a, b) => b ? g(b, a % b) : a;
+  const d = g(ticks, WHOLE);
+  return `${ticks / d}/${WHOLE / d}`;
+}
+function musicProblem(el) {
+  const L = layoutMusic(el);
+  if (L.error) return L.error;
+  try {
+    drawMusic(L, el, {});
+  } catch (e) {
+    if (e instanceof AbcError) return e.message;
+    throw e;
+  }
+  return null;
+}
+function musicStepCount(el) {
+  if (musicModel(el).reveal === "none") return 0;
+  const L = layoutMusic(el);
+  return L.error ? 0 : L.steps;
+}
+var MUSIC_TEMPLATES = [
+  {
+    key: "melody",
+    name: "A melody with lyrics",
+    source: `T:Twinkle, Twinkle, Little Star
+M:4/4
+L:1/4
+Q:1/4=100
+K:C
+C C G G | A A G2 | F F E E | D D C2 |
+w: Twin-kle, twin-kle, lit-tle star, how I won-der what you are!
+G G F F | E E D2 | G G F F | E E D2 |
+w: Up a-bove the world so high, like a dia-mond in the sky.`
+  },
+  {
+    key: "scale",
+    name: "A major scale, up and down",
+    source: `T:C major scale
+M:4/4
+L:1/4
+Q:1/4=96
+K:C
+C D E F | G A B c | c B A G | F E D C |]`
+  },
+  {
+    key: "chords",
+    name: "A chord progression (I–IV–V–I)",
+    source: `T:I – IV – V – I in C major
+M:4/4
+L:1/2
+Q:1/4=80
+K:C
+"C"[CEG]2 | "F"[CFA]2 | "G"[B,DG]2 | "C"[CEGc]2 |]
+w: I IV V I`
+  },
+  {
+    key: "piano",
+    name: "Piano, on a grand staff",
+    source: `T:Minuet in G
+C:attributed to J. S. Bach
+M:3/4
+L:1/8
+Q:1/4=112
+K:G
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] d2 GA Bc | d2 G2 G2 | e2 cd ef | g2 G2 G2 |
+[V:LH] [G,,B,,D,]4 A,,2 | B,,6 | C,6 | B,,6 |
+[V:RH] c2 dc BA | B2 cB AG | F2 GA BG | A6 |]
+[V:LH] C,6 | B,,6 | A,,4 G,,2 | D,4 D,,2 |]`
+  },
+  {
+    key: "rhythm",
+    name: "Note values and rests",
+    source: `T:Note values
+M:4/4
+L:1/4
+K:C clef=treble
+B4 | B2 B2 | B B B B | B/B/ B/B/ B/B/ B/B/ |
+B/4B/4B/4B/4 B/4B/4B/4B/4 B/4B/4B/4B/4 B/4B/4B/4B/4 | (3B/B/B/ (3B/B/B/ B3/2 B/ B |
+z4 | z2 z2 | z z z z | z/z/ z/z/ z/z/ z/z/ |]`
+  },
+  {
+    key: "expression",
+    name: "Dynamics and articulation",
+    source: `T:Expression
+M:3/4
+L:1/8
+Q:"Andante" 1/4=76
+K:D
+!p! (FA d2) .c.B | !<(! (A2 G2) F2 !<)! | !f! !accent!e2 !tenuto!d2 !tenuto!c2 | !>(! (B4 A2) !>)! |
+"^rit." !mp! (d2 c2 B2) | !fermata!d6 |]`
+  },
+  {
+    key: "folk",
+    name: "A folk tune with repeats",
+    source: `T:Over the Hills
+M:6/8
+L:1/8
+Q:3/8=96
+K:G
+|: D | "G"GAB "C"c2 B | "G"B2 A G2 D | "G"GAB "D"A2 G |1 "D"F3 D2 :|2 "D"F3 "G"G2 ||
+|: d | "G"d2 B "C"c2 A | "G"B2 G "D"A2 F | "G"GAB "C"cBA |1 "D"G3 F2 :|2 "G"G3 G2 |]`
+  }
+];
+
 // client/src/utils/geometryEngine.js
 function geometryRuntime() {
   var NAME = /^[A-Za-zα-ωΑ-Ω][A-Za-z0-9α-ωΑ-Ω_']*$/;
   var SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
-  var SERIF = "'Latin Modern Roman', 'Times New Roman', Times, serif";
-  function esc8(s) {
+  var SERIF2 = "'Latin Modern Roman', 'Times New Roman', Times, serif";
+  function esc9(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-  function n17(v) {
+  function n18(v) {
     return String(Math.round(v * 10) / 10);
   }
   function n22(v) {
     var r = Math.round(v * 100) / 100;
     return String(r === 0 ? 0 : r);
   }
-  var P = function(x, y) {
+  var P2 = function(x, y) {
     return { x, y };
   };
-  var sub2 = function(a, b) {
-    return P(a.x - b.x, a.y - b.y);
+  var sub4 = function(a, b) {
+    return P2(a.x - b.x, a.y - b.y);
   };
-  var add2 = function(a, b) {
-    return P(a.x + b.x, a.y + b.y);
+  var add4 = function(a, b) {
+    return P2(a.x + b.x, a.y + b.y);
   };
-  var mul2 = function(a, k) {
-    return P(a.x * k, a.y * k);
+  var mul4 = function(a, k) {
+    return P2(a.x * k, a.y * k);
   };
-  var dot2 = function(a, b) {
+  var dot4 = function(a, b) {
     return a.x * b.x + a.y * b.y;
   };
-  var cross = function(a, b) {
+  var cross2 = function(a, b) {
     return a.x * b.y - a.y * b.x;
   };
-  var len2 = function(a) {
+  var len4 = function(a) {
     return Math.sqrt(a.x * a.x + a.y * a.y);
   };
   var unit = function(a) {
-    var l = len2(a);
-    return l > 1e-12 ? mul2(a, 1 / l) : null;
+    var l = len4(a);
+    return l > 1e-12 ? mul4(a, 1 / l) : null;
   };
-  var perp = function(a) {
-    return P(-a.y, a.x);
+  var perp3 = function(a) {
+    return P2(-a.y, a.x);
   };
   var dist = function(a, b) {
-    return len2(sub2(a, b));
+    return len4(sub4(a, b));
   };
-  var EPS = 1e-9;
+  var EPS2 = 1e-9;
   var isLine = function(v) {
     return !!v && !!v.kind && !!v.p;
   };
@@ -15287,25 +18551,25 @@ function geometryRuntime() {
     return l.kind === "line" || t >= -1e-7 && (l.kind === "ray" || t <= 1 + 1e-7);
   }
   function interLL(l, m) {
-    var d1 = sub2(l.q, l.p), d2 = sub2(m.q, m.p), den = cross(d1, d2);
-    if (Math.abs(den) < EPS) return [];
-    var w = sub2(m.p, l.p), t = cross(w, d2) / den, u = cross(w, d1) / den;
-    return inRange(l, t) && inRange(m, u) ? [add2(l.p, mul2(d1, t))] : [];
+    var d1 = sub4(l.q, l.p), d2 = sub4(m.q, m.p), den = cross2(d1, d2);
+    if (Math.abs(den) < EPS2) return [];
+    var w = sub4(m.p, l.p), t = cross2(w, d2) / den, u = cross2(w, d1) / den;
+    return inRange(l, t) && inRange(m, u) ? [add4(l.p, mul4(d1, t))] : [];
   }
   function interLC(l, c) {
-    var d = sub2(l.q, l.p), f = sub2(l.p, c.c), A = dot2(d, d), B = 2 * dot2(f, d), C2 = dot2(f, f) - c.r * c.r, disc = B * B - 4 * A * C2;
-    if (A < EPS || disc < -1e-9) return [];
+    var d = sub4(l.q, l.p), f = sub4(l.p, c.c), A = dot4(d, d), B = 2 * dot4(f, d), C2 = dot4(f, f) - c.r * c.r, disc = B * B - 4 * A * C2;
+    if (A < EPS2 || disc < -1e-9) return [];
     var s = Math.sqrt(Math.max(0, disc));
     return [(-B - s) / (2 * A), (-B + s) / (2 * A)].map(function(t) {
-      return inRange(l, t) ? add2(l.p, mul2(d, t)) : null;
+      return inRange(l, t) ? add4(l.p, mul4(d, t)) : null;
     });
   }
   function interCC(a, b) {
     var d = dist(a.c, b.c);
-    if (d < EPS || d > a.r + b.r + 1e-9 || d < Math.abs(a.r - b.r) - 1e-9) return [];
+    if (d < EPS2 || d > a.r + b.r + 1e-9 || d < Math.abs(a.r - b.r) - 1e-9) return [];
     var x = (d * d + a.r * a.r - b.r * b.r) / (2 * d), h = Math.sqrt(Math.max(0, a.r * a.r - x * x));
-    var e = mul2(sub2(b.c, a.c), 1 / d), m = add2(a.c, mul2(e, x)), n = perp(e);
-    return [add2(m, mul2(n, h)), add2(m, mul2(n, -h))];
+    var e = mul4(sub4(b.c, a.c), 1 / d), m = add4(a.c, mul4(e, x)), n = perp3(e);
+    return [add4(m, mul4(n, h)), add4(m, mul4(n, -h))];
   }
   function intersections(u, v) {
     if (isLine(u) && isLine(v)) return interLL(u, v);
@@ -15320,11 +18584,11 @@ function geometryRuntime() {
     return null;
   }
   function through(p, d) {
-    return d ? { kind: "line", p, q: add2(p, d) } : null;
+    return d ? { kind: "line", p, q: add4(p, d) } : null;
   }
   var CMDS2 = {
     Point: { sig: ["n", "n"], fn: function(a) {
-      return P(a[0], a[1]);
+      return P2(a[0], a[1]);
     }, say: function(o) {
       return "Mark a point " + o.name;
     } },
@@ -15332,10 +18596,10 @@ function geometryRuntime() {
       sig: ["o", "n"],
       fn: function(a) {
         var o = a[0], t = a[1];
-        if (isCircle(o)) return add2(o.c, P(o.r * Math.cos(t), o.r * Math.sin(t)));
+        if (isCircle(o)) return add4(o.c, P2(o.r * Math.cos(t), o.r * Math.sin(t)));
         if (isLine(o)) {
           var tt = o.kind === "segment" ? Math.max(0, Math.min(1, t)) : o.kind === "ray" ? Math.max(0, t) : t;
-          return add2(o.p, mul2(sub2(o.q, o.p), tt));
+          return add4(o.p, mul4(sub4(o.q, o.p), tt));
         }
         return null;
       },
@@ -15349,22 +18613,22 @@ function geometryRuntime() {
       return o.name + " is where " + o.args[0] + " and " + o.args[1] + " cross";
     } },
     Midpoint: { sig: ["p", "p"], fn: function(a) {
-      return mul2(add2(a[0], a[1]), 0.5);
+      return mul4(add4(a[0], a[1]), 0.5);
     }, say: function(o) {
       return o.name + " is the midpoint of " + o.args[0] + o.args[1];
     } },
     Segment: { sig: ["p", "p"], fn: function(a) {
-      return dist(a[0], a[1]) > EPS ? { kind: "segment", p: a[0], q: a[1] } : null;
+      return dist(a[0], a[1]) > EPS2 ? { kind: "segment", p: a[0], q: a[1] } : null;
     }, say: function(o) {
       return "Draw the segment " + o.args[0] + o.args[1];
     } },
     Line: { sig: ["p", "p"], fn: function(a) {
-      return dist(a[0], a[1]) > EPS ? { kind: "line", p: a[0], q: a[1] } : null;
+      return dist(a[0], a[1]) > EPS2 ? { kind: "line", p: a[0], q: a[1] } : null;
     }, say: function(o) {
       return "Draw the line through " + o.args[0] + " and " + o.args[1];
     } },
     Ray: { sig: ["p", "p"], fn: function(a) {
-      return dist(a[0], a[1]) > EPS ? { kind: "ray", p: a[0], q: a[1] } : null;
+      return dist(a[0], a[1]) > EPS2 ? { kind: "ray", p: a[0], q: a[1] } : null;
     }, say: function(o) {
       return "Draw the ray from " + o.args[0] + " through " + o.args[1];
     } },
@@ -15373,14 +18637,14 @@ function geometryRuntime() {
       fn: function(a) {
         if (a.length === 2) {
           var r = dist(a[0], a[1]);
-          return r > EPS ? { c: a[0], r, start: Math.atan2(a[1].y - a[0].y, a[1].x - a[0].x) } : null;
+          return r > EPS2 ? { c: a[0], r, start: Math.atan2(a[1].y - a[0].y, a[1].x - a[0].x) } : null;
         }
         var A = a[0], B = a[1], C2 = a[2], d = 2 * (A.x * (B.y - C2.y) + B.x * (C2.y - A.y) + C2.x * (A.y - B.y));
-        if (Math.abs(d) < EPS) return null;
+        if (Math.abs(d) < EPS2) return null;
         var s = function(p) {
           return p.x * p.x + p.y * p.y;
         };
-        var c = P((s(A) * (B.y - C2.y) + s(B) * (C2.y - A.y) + s(C2) * (A.y - B.y)) / d, (s(A) * (C2.x - B.x) + s(B) * (A.x - C2.x) + s(C2) * (B.x - A.x)) / d);
+        var c = P2((s(A) * (B.y - C2.y) + s(B) * (C2.y - A.y) + s(C2) * (A.y - B.y)) / d, (s(A) * (C2.x - B.x) + s(B) * (A.x - C2.x) + s(C2) * (B.x - A.x)) / d);
         return { c, r: dist(c, A), start: Math.atan2(A.y - c.y, A.x - c.x) };
       },
       say: function(o) {
@@ -15391,7 +18655,7 @@ function geometryRuntime() {
       sig: ["p", "x", "p?"],
       fn: function(a) {
         var l = lineArg(a, 1);
-        return l && through(a[0], unit(perp(sub2(l.q, l.p))));
+        return l && through(a[0], unit(perp3(sub4(l.q, l.p))));
       },
       say: function(o) {
         return "Draw the line through " + o.args[0] + " perpendicular to " + o.args.slice(1).join("");
@@ -15401,7 +18665,7 @@ function geometryRuntime() {
       sig: ["p", "x", "p?"],
       fn: function(a) {
         var l = lineArg(a, 1);
-        return l && through(a[0], unit(sub2(l.q, l.p)));
+        return l && through(a[0], unit(sub4(l.q, l.p)));
       },
       say: function(o) {
         return "Draw the line through " + o.args[0] + " parallel to " + o.args.slice(1).join("");
@@ -15410,8 +18674,8 @@ function geometryRuntime() {
     PerpendicularBisector: {
       sig: ["p", "p"],
       fn: function(a) {
-        var d = unit(sub2(a[1], a[0]));
-        return d && through(mul2(add2(a[0], a[1]), 0.5), perp(d));
+        var d = unit(sub4(a[1], a[0]));
+        return d && through(mul4(add4(a[0], a[1]), 0.5), perp3(d));
       },
       say: function(o) {
         return "Draw the perpendicular bisector of " + o.args[0] + o.args[1];
@@ -15420,9 +18684,9 @@ function geometryRuntime() {
     AngleBisector: {
       sig: ["p", "p", "p"],
       fn: function(a) {
-        var u = unit(sub2(a[0], a[1])), v = unit(sub2(a[2], a[1]));
+        var u = unit(sub4(a[0], a[1])), v = unit(sub4(a[2], a[1]));
         if (!u || !v) return null;
-        return through(a[1], unit(add2(u, v)) || perp(u));
+        return through(a[1], unit(add4(u, v)) || perp3(u));
       },
       say: function(o) {
         return "Bisect the angle " + o.args.join("");
@@ -15441,9 +18705,9 @@ function geometryRuntime() {
     Angle: {
       sig: ["p", "p", "p"],
       fn: function(a) {
-        var u = sub2(a[0], a[1]), v = sub2(a[2], a[1]);
-        if (len2(u) < EPS || len2(v) < EPS) return null;
-        return { a: a[0], b: a[1], c: a[2], deg: Math.acos(Math.max(-1, Math.min(1, dot2(u, v) / (len2(u) * len2(v))))) * 180 / Math.PI };
+        var u = sub4(a[0], a[1]), v = sub4(a[2], a[1]);
+        if (len4(u) < EPS2 || len4(v) < EPS2) return null;
+        return { a: a[0], b: a[1], c: a[2], deg: Math.acos(Math.max(-1, Math.min(1, dot4(u, v) / (len4(u) * len4(v))))) * 180 / Math.PI };
       },
       say: function(o) {
         return "Measure the angle " + o.args.join("");
@@ -15581,23 +18845,23 @@ function geometryRuntime() {
     dark: { ink: "#e7ebf3", soft: "#8d96aa", grid: "#3a4152", axis: "#7d8698", blue: "#5aa2ff", red: "#ff6f61", yellow: "#ffcc4d", green: "#52c78d", purple: "#b58cff", accent: "#ffcc4d", halo: "#1e1e2e", fillOp: 0.2 },
     light: { ink: "#1b2230", soft: "#7a8396", grid: "#e1e5ec", axis: "#8790a2", blue: "#1f62c4", red: "#cc2f24", yellow: "#e3a400", green: "#2a8a57", purple: "#7a42c8", accent: "#cc2f24", halo: "#ffffff", fillOp: 0.26 }
   };
-  function frame(o) {
-    var W = o.W || 960, H = o.H || 540, v = o.view || { x: 0, y: 0, w: 16 }, k = W / (v.w > 0 ? v.w : 16);
-    return { W, H, k, cx: W / 2 - v.x * k, cy: H / 2 + v.y * k };
+  function frame3(o) {
+    var W2 = o.W || 960, H = o.H || 540, v = o.view || { x: 0, y: 0, w: 16 }, k = W2 / (v.w > 0 ? v.w : 16);
+    return { W: W2, H, k, cx: W2 / 2 - v.x * k, cy: H / 2 + v.y * k };
   }
   function toScreen(F3, p) {
-    return P(F3.cx + p.x * F3.k, F3.cy - p.y * F3.k);
+    return P2(F3.cx + p.x * F3.k, F3.cy - p.y * F3.k);
   }
   function toWorld(o, sx, sy) {
-    var F3 = frame(o);
-    return P((sx - F3.cx) / F3.k, (F3.cy - sy) / F3.k);
+    var F3 = frame3(o);
+    return P2((sx - F3.cx) / F3.k, (F3.cy - sy) / F3.k);
   }
   function colorOf(ob, th, fallback) {
     var c = ob.opts && ob.opts.color;
     return c ? /^(red|blue|green|yellow|purple)$/.test(c) ? th[c] : /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(c) ? c : fallback : fallback;
   }
   function clipLine(p, q, kind, R2) {
-    var d = sub2(q, p), t0 = kind === "line" ? -Infinity : 0, t1 = kind === "segment" ? 1 : Infinity;
+    var d = sub4(q, p), t0 = kind === "line" ? -Infinity : 0, t1 = kind === "segment" ? 1 : Infinity;
     var cl = [[-d.x, p.x - R2.x0], [d.x, R2.x1 - p.x], [-d.y, p.y - R2.y0], [d.y, R2.y1 - p.y]];
     for (var i = 0; i < 4; i++) {
       var pp = cl[i][0], qq = cl[i][1];
@@ -15615,20 +18879,20 @@ function geometryRuntime() {
       }
     }
     if (!isFinite(t0) || !isFinite(t1)) return null;
-    return [add2(p, mul2(d, t0)), add2(p, mul2(d, t1))];
+    return [add4(p, mul4(d, t0)), add4(p, mul4(d, t1))];
   }
   function gridStep(k) {
     var raw = 34 / k, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
     return raw <= p ? p : raw <= 2 * p ? 2 * p : raw <= 5 * p ? 5 * p : 10 * p;
   }
   function render(objs, vals, o) {
-    var th = THEMES2[o.dark ? "dark" : "light"], F3 = frame(o), W = F3.W, H = F3.H;
+    var th = THEMES2[o.dark ? "dark" : "light"], F3 = frame3(o), W2 = F3.W, H = F3.H;
     var S = function(p) {
       return toScreen(F3, p);
     };
-    var R2 = { x0: -40, y0: -40, x1: W + 40, y1: H + 40 };
+    var R2 = { x0: -40, y0: -40, x1: W2 + 40, y1: H + 40 };
     var label = o.label || function(tex, x, y, size, color) {
-      return '<text x="' + n17(x) + '" y="' + n17(y + size * 0.34) + '" text-anchor="middle" font-family="' + SERIF + '" font-size="' + size + '" font-style="italic" fill="' + color + '">' + esc8(tex) + "</text>";
+      return '<text x="' + n18(x) + '" y="' + n18(y + size * 0.34) + '" text-anchor="middle" font-family="' + SERIF2 + '" font-size="' + size + '" font-style="italic" fill="' + color + '">' + esc9(tex) + "</text>";
     };
     var upto = o.upto == null ? objs.length : o.upto, L = { back: "", fill: "", line: "", mark: "", point: "", label: "" };
     var hl = function(name50) {
@@ -15651,10 +18915,10 @@ function geometryRuntime() {
         });
       } else if (v.deg != null) {
         var ta = angleAt(S(v.a), S(v.b), S(v.c));
-        if (ta) obs.push({ a: P(ta.t.x - 20, ta.t.y), b: P(ta.t.x + 20, ta.t.y), pad: 7 }, { p: ta.w, pad: 6 });
+        if (ta) obs.push({ a: P2(ta.t.x - 20, ta.t.y), b: P2(ta.t.x + 20, ta.t.y), pad: 7 }, { p: ta.w, pad: 6 });
       } else if (v.d != null) {
         var td = distAt(S(v.p), S(v.q));
-        obs.push({ a: P(td.x - 30, td.y), b: P(td.x + 30, td.y), pad: 7 });
+        obs.push({ a: P2(td.x - 30, td.y), b: P2(td.x + 30, td.y), pad: 7 });
       } else if (isPoint(v)) obs.push({ p: S(v), pad: 5 });
     });
     objs.slice(0, upto).forEach(function(ob, i) {
@@ -15665,7 +18929,7 @@ function geometryRuntime() {
         return isNew && m ? '<g class="pxgm-fade">' + m + "</g>" : m;
       };
       var w = cons ? 1.3 : 2.2, dash = cons ? ' stroke-dasharray="6 5"' : ob.opts.dashed ? ' stroke-dasharray="8 6"' : "";
-      var tag = ' data-name="' + esc8(ob.name) + '"' + (isNew ? dash ? ' class="pxgm-new pxgm-fade"' : ' class="pxgm-new" pathLength="1"' : "");
+      var tag = ' data-name="' + esc9(ob.name) + '"' + (isNew ? dash ? ' class="pxgm-new pxgm-fade"' : ' class="pxgm-new" pathLength="1"' : "");
       var glow = function(d2) {
         return '<path d="' + d2 + '" stroke="' + th.accent + '" stroke-width="' + (w + 7) + '" stroke-opacity="0.35" fill="none" stroke-linecap="round"/>';
       };
@@ -15677,32 +18941,32 @@ function geometryRuntime() {
       if (isLine(v)) {
         var seg = clipLine(S(v.p), S(v.q), v.kind, R2);
         if (!seg) return;
-        var d = "M" + n17(seg[0].x) + " " + n17(seg[0].y) + "L" + n17(seg[1].x) + " " + n17(seg[1].y);
+        var d = "M" + n18(seg[0].x) + " " + n18(seg[0].y) + "L" + n18(seg[1].x) + " " + n18(seg[1].y);
         if (h) L.line += glow(d);
         L.line += "<path" + tag + ' d="' + d + '" fill="none" stroke="' + (cons ? th.soft : colorOf(ob, th, th.ink)) + '" stroke-width="' + w + '"' + dash + ' stroke-linecap="round"/>';
-        L.label += fl(nameLabel(mul2(add2(seg[0], seg[1]), 0.5), 12, -12));
+        L.label += fl(nameLabel(mul4(add4(seg[0], seg[1]), 0.5), 12, -12));
       } else if (isCircle(v)) {
         var c = S(v.c), r = v.r * F3.k, s0 = v.start || 0;
         if (r > 2e4) return;
         var x1 = c.x + r * Math.cos(s0), y1 = c.y - r * Math.sin(s0), x2 = c.x - r * Math.cos(s0), y2 = c.y + r * Math.sin(s0);
-        var dc = "M" + n17(x1) + " " + n17(y1) + "A" + n17(r) + " " + n17(r) + " 0 1 0 " + n17(x2) + " " + n17(y2) + "A" + n17(r) + " " + n17(r) + " 0 1 0 " + n17(x1) + " " + n17(y1);
+        var dc = "M" + n18(x1) + " " + n18(y1) + "A" + n18(r) + " " + n18(r) + " 0 1 0 " + n18(x2) + " " + n18(y2) + "A" + n18(r) + " " + n18(r) + " 0 1 0 " + n18(x1) + " " + n18(y1);
         if (h) L.line += glow(dc);
         L.line += "<path" + tag + ' d="' + dc + '" fill="none" stroke="' + (cons ? th.soft : colorOf(ob, th, th.blue)) + '" stroke-width="' + w + '"' + dash + "/>";
-        L.label += fl(nameLabel(P(c.x + r * 0.71, c.y - r * 0.71), 14, -10));
+        L.label += fl(nameLabel(P2(c.x + r * 0.71, c.y - r * 0.71), 14, -10));
       } else if (v.pts) {
         var pts = v.pts.map(S), dp = "M" + pts.map(function(p) {
-          return n17(p.x) + " " + n17(p.y);
+          return n18(p.x) + " " + n18(p.y);
         }).join("L") + "Z";
         L.fill += "<path" + tag + ' d="' + dp + '" fill="' + colorOf(ob, th, th.yellow) + '" fill-opacity="' + th.fillOp + '" stroke="' + (h ? th.accent : th.ink) + '" stroke-width="' + (h ? 3.2 : 2) + '" stroke-linejoin="round"/>';
       } else if (v.deg != null) {
         L.mark += angleMark(S(v.a), S(v.b), S(v.c), v.deg, colorOf(ob, th, th.red), th, tag, h, halo, ob);
       } else if (v.d != null) {
         var at = distAt(S(v.p), S(v.q));
-        L.mark += "<text" + tag + ' x="' + n17(at.x) + '" y="' + n17(at.y + 5) + '" text-anchor="middle" font-family="' + SANS + '" font-size="15" fill="' + colorOf(ob, th, th.red) + '"' + halo + ">" + esc8((ob.opts.label && ob.opts.label !== true ? ob.opts.label : ob.args[0] + ob.args[1]) + " = " + v.d.toFixed(2)) + "</text>";
+        L.mark += "<text" + tag + ' x="' + n18(at.x) + '" y="' + n18(at.y + 5) + '" text-anchor="middle" font-family="' + SANS + '" font-size="15" fill="' + colorOf(ob, th, th.red) + '"' + halo + ">" + esc9((ob.opts.label && ob.opts.label !== true ? ob.opts.label : ob.args[0] + ob.args[1]) + " = " + v.d.toFixed(2)) + "</text>";
       } else if (isPoint(v)) {
         var sp = S(v), free = ob.cmd === "Point", glide = ob.cmd === "PointOn";
         var pc = colorOf(ob, th, free ? th.blue : glide ? th.green : th.ink);
-        L.point += "<g" + tag + ">" + (h ? '<circle cx="' + n17(sp.x) + '" cy="' + n17(sp.y) + '" r="12" fill="' + th.accent + '" fill-opacity="0.35"/>' : "") + '<circle cx="' + n17(sp.x) + '" cy="' + n17(sp.y) + '" r="' + (free || glide ? 5.5 : 4.3) + '" fill="' + pc + '" stroke="' + th.halo + '" stroke-width="1.6"/></g>';
+        L.point += "<g" + tag + ">" + (h ? '<circle cx="' + n18(sp.x) + '" cy="' + n18(sp.y) + '" r="12" fill="' + th.accent + '" fill-opacity="0.35"/>' : "") + '<circle cx="' + n18(sp.x) + '" cy="' + n18(sp.y) + '" r="' + (free || glide ? 5.5 : 4.3) + '" fill="' + pc + '" stroke="' + th.halo + '" stroke-width="1.6"/></g>';
         if (ob.opts.label !== "none" && !cons) {
           var q = spot(sp, obs);
           L.label += fl(label(ob.opts.label && ob.opts.label !== true ? ob.opts.label : labelTex(ob.name), q.x, q.y, 20, th.ink));
@@ -15710,45 +18974,45 @@ function geometryRuntime() {
         }
       }
     });
-    var cap = o.caption ? '<text x="' + n17(W / 2) + '" y="' + n17(H - 14) + '" text-anchor="middle" font-family="' + SANS + '" font-size="18" fill="' + th.ink + '"' + halo + ">" + esc8(o.caption) + "</text>" : "";
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n17(W) + " " + n17(H) + '" preserveAspectRatio="xMidYMid meet"' + (o.standalone ? ' width="' + n17(W) + '" height="' + n17(H) + '"' : "") + ' style="display:block;width:100%;height:100%;overflow:hidden">' + L.back + "<g>" + L.fill + "</g><g>" + L.line + "</g><g>" + L.mark + "</g><g>" + L.point + '</g><g style="pointer-events:none">' + L.label + "</g>" + cap + "</svg>";
+    var cap = o.caption ? '<text x="' + n18(W2 / 2) + '" y="' + n18(H - 14) + '" text-anchor="middle" font-family="' + SANS + '" font-size="18" fill="' + th.ink + '"' + halo + ">" + esc9(o.caption) + "</text>" : "";
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n18(W2) + " " + n18(H) + '" preserveAspectRatio="xMidYMid meet"' + (o.standalone ? ' width="' + n18(W2) + '" height="' + n18(H) + '"' : "") + ' style="display:block;width:100%;height:100%;overflow:hidden">' + L.back + "<g>" + L.fill + "</g><g>" + L.line + "</g><g>" + L.mark + "</g><g>" + L.point + '</g><g style="pointer-events:none">' + L.label + "</g>" + cap + "</svg>";
   }
   function backdrop(F3, th, o) {
     var s = gridStep(F3.k), out = "", x0 = -F3.cx / F3.k, x1 = (F3.W - F3.cx) / F3.k, y0 = (F3.cy - F3.H) / F3.k, y1 = F3.cy / F3.k;
     if (o.grid) {
       var d = "";
-      for (var x = Math.ceil(x0 / s) * s; x <= x1; x += s) d += "M" + n17(F3.cx + x * F3.k) + " 0V" + n17(F3.H);
-      for (var y = Math.ceil(y0 / s) * s; y <= y1; y += s) d += "M0 " + n17(F3.cy - y * F3.k) + "H" + n17(F3.W);
+      for (var x = Math.ceil(x0 / s) * s; x <= x1; x += s) d += "M" + n18(F3.cx + x * F3.k) + " 0V" + n18(F3.H);
+      for (var y = Math.ceil(y0 / s) * s; y <= y1; y += s) d += "M0 " + n18(F3.cy - y * F3.k) + "H" + n18(F3.W);
       out += '<path d="' + d + '" stroke="' + th.grid + '" stroke-width="1" fill="none"/>';
     }
     if (o.axes) {
-      var ax = '<path d="M0 ' + n17(F3.cy) + "H" + n17(F3.W) + "M" + n17(F3.cx) + " 0V" + n17(F3.H) + '" stroke="' + th.axis + '" stroke-width="1.4" fill="none"/>', lab = "";
-      for (var tx = Math.ceil(x0 / s) * s; tx <= x1; tx += s) if (Math.abs(tx) > s / 2) lab += '<text x="' + n17(F3.cx + tx * F3.k) + '" y="' + n17(Math.min(F3.H - 4, Math.max(14, F3.cy + 15))) + '" text-anchor="middle">' + n22(tx) + "</text>";
-      for (var ty = Math.ceil(y0 / s) * s; ty <= y1; ty += s) if (Math.abs(ty) > s / 2) lab += '<text x="' + n17(Math.min(F3.W - 4, Math.max(16, F3.cx - 6))) + '" y="' + n17(F3.cy - ty * F3.k + 4) + '" text-anchor="end">' + n22(ty) + "</text>";
+      var ax = '<path d="M0 ' + n18(F3.cy) + "H" + n18(F3.W) + "M" + n18(F3.cx) + " 0V" + n18(F3.H) + '" stroke="' + th.axis + '" stroke-width="1.4" fill="none"/>', lab = "";
+      for (var tx = Math.ceil(x0 / s) * s; tx <= x1; tx += s) if (Math.abs(tx) > s / 2) lab += '<text x="' + n18(F3.cx + tx * F3.k) + '" y="' + n18(Math.min(F3.H - 4, Math.max(14, F3.cy + 15))) + '" text-anchor="middle">' + n22(tx) + "</text>";
+      for (var ty = Math.ceil(y0 / s) * s; ty <= y1; ty += s) if (Math.abs(ty) > s / 2) lab += '<text x="' + n18(Math.min(F3.W - 4, Math.max(16, F3.cx - 6))) + '" y="' + n18(F3.cy - ty * F3.k + 4) + '" text-anchor="end">' + n22(ty) + "</text>";
       out += ax + '<g font-family="' + SANS + '" font-size="11" fill="' + th.axis + '">' + lab + "</g>";
     }
     return out;
   }
   function angleAt(a, b, c) {
-    var u = unit(sub2(a, b)), v = unit(sub2(c, b));
+    var u = unit(sub4(a, b)), v = unit(sub4(c, b));
     if (!u || !v) return null;
-    var bis = unit(add2(u, v)) || perp(u);
-    return { t: add2(b, mul2(bis, 47)), w: add2(b, mul2(bis, 13)) };
+    var bis = unit(add4(u, v)) || perp3(u);
+    return { t: add4(b, mul4(bis, 47)), w: add4(b, mul4(bis, 13)) };
   }
   function distAt(a, b) {
-    var nrm = unit(perp(sub2(b, a))) || P(0, -1);
-    if (nrm.y > 0) nrm = mul2(nrm, -1);
-    return add2(mul2(add2(a, b), 0.5), mul2(nrm, 15));
+    var nrm = unit(perp3(sub4(b, a))) || P2(0, -1);
+    if (nrm.y > 0) nrm = mul4(nrm, -1);
+    return add4(mul4(add4(a, b), 0.5), mul4(nrm, 15));
   }
   var SPOTS = [[1, -1], [-1, -1], [1, 1], [-1, 1], [0, -1.35], [1.35, 0], [-1.35, 0], [0, 1.35]];
   function segDist(q, a, b) {
-    var d = sub2(b, a), l2 = dot2(d, d), t = l2 ? Math.max(0, Math.min(1, dot2(sub2(q, a), d) / l2)) : 0;
-    return dist(q, add2(a, mul2(d, t)));
+    var d = sub4(b, a), l2 = dot4(d, d), t = l2 ? Math.max(0, Math.min(1, dot4(sub4(q, a), d) / l2)) : 0;
+    return dist(q, add4(a, mul4(d, t)));
   }
   function spot(sp, obs) {
     var best = null, room = -Infinity;
     for (var k = 0; k < SPOTS.length; k++) {
-      var q = P(sp.x + SPOTS[k][0] * 13, sp.y + SPOTS[k][1] * 13), m = Infinity;
+      var q = P2(sp.x + SPOTS[k][0] * 13, sp.y + SPOTS[k][1] * 13), m = Infinity;
       for (var i = 0; i < obs.length; i++) {
         var b = obs[i], d = b.a ? segDist(q, b.a, b.b) : b.c ? Math.abs(dist(q, b.c) - b.r) : dist(q, b.p);
         if (d - b.pad < m) m = d - b.pad;
@@ -15762,32 +19026,32 @@ function geometryRuntime() {
     return best;
   }
   function angleMark(a, b, c, deg, col, th, tag, h, halo, ob) {
-    var u = unit(sub2(a, b)), v = unit(sub2(c, b));
+    var u = unit(sub4(a, b)), v = unit(sub4(c, b));
     if (!u || !v) return "";
     var r = 26, out = "";
     if (Math.abs(deg - 90) < 0.05) {
-      var p1 = add2(b, mul2(u, 14)), p2 = add2(p1, mul2(v, 14)), p3 = add2(b, mul2(v, 14));
-      out += "<path" + tag + ' d="M' + n17(p1.x) + " " + n17(p1.y) + "L" + n17(p2.x) + " " + n17(p2.y) + "L" + n17(p3.x) + " " + n17(p3.y) + '" fill="none" stroke="' + col + '" stroke-width="2"/>';
+      var p1 = add4(b, mul4(u, 14)), p2 = add4(p1, mul4(v, 14)), p3 = add4(b, mul4(v, 14));
+      out += "<path" + tag + ' d="M' + n18(p1.x) + " " + n18(p1.y) + "L" + n18(p2.x) + " " + n18(p2.y) + "L" + n18(p3.x) + " " + n18(p3.y) + '" fill="none" stroke="' + col + '" stroke-width="2"/>';
     } else {
-      var s = add2(b, mul2(u, r)), e = add2(b, mul2(v, r));
-      out += "<path" + tag + ' d="M' + n17(b.x) + " " + n17(b.y) + "L" + n17(s.x) + " " + n17(s.y) + "A" + r + " " + r + " 0 0 " + (cross(u, v) < 0 ? 1 : 0) + " " + n17(e.x) + " " + n17(e.y) + 'Z" fill="' + col + '" fill-opacity="' + (h ? 0.45 : 0.22) + '" stroke="' + col + '" stroke-width="1.8"/>';
+      var s = add4(b, mul4(u, r)), e = add4(b, mul4(v, r));
+      out += "<path" + tag + ' d="M' + n18(b.x) + " " + n18(b.y) + "L" + n18(s.x) + " " + n18(s.y) + "A" + r + " " + r + " 0 0 " + (cross2(u, v) < 0 ? 1 : 0) + " " + n18(e.x) + " " + n18(e.y) + 'Z" fill="' + col + '" fill-opacity="' + (h ? 0.45 : 0.22) + '" stroke="' + col + '" stroke-width="1.8"/>';
     }
     var t = angleAt(a, b, c).t, text = deg.toFixed(1) + "°";
     if (ob.opts.label && ob.opts.label !== true) text = ob.opts.label + " = " + text;
-    return out + '<text x="' + n17(t.x) + '" y="' + n17(t.y + 5) + '" text-anchor="middle" font-family="' + SANS + '" font-size="15" font-weight="600" fill="' + col + '"' + halo + ">" + esc8(text) + "</text>";
+    return out + '<text x="' + n18(t.x) + '" y="' + n18(t.y + 5) + '" text-anchor="middle" font-family="' + SANS + '" font-size="15" font-weight="600" fill="' + col + '"' + halo + ">" + esc9(text) + "</text>";
   }
   function hit(objs, vals, o, sx, sy, upto) {
-    var F3 = frame(o), m = P(sx, sy), out = [];
+    var F3 = frame3(o), m = P2(sx, sy), out = [];
     objs.slice(0, upto == null ? objs.length : upto).forEach(function(ob) {
       var v = vals[ob.name];
       if (!v || ob.opts.hidden) return;
       var d = Infinity;
       if (isPoint(v)) d = dist(toScreen(F3, v), m) - 4;
       else if (isLine(v)) {
-        var a = toScreen(F3, v.p), b = toScreen(F3, v.q), ab = sub2(b, a), t = dot2(sub2(m, a), ab) / dot2(ab, ab);
+        var a = toScreen(F3, v.p), b = toScreen(F3, v.q), ab = sub4(b, a), t = dot4(sub4(m, a), ab) / dot4(ab, ab);
         if (v.kind === "segment") t = Math.max(0, Math.min(1, t));
         else if (v.kind === "ray") t = Math.max(0, t);
-        d = dist(add2(a, mul2(ab, t)), m);
+        d = dist(add4(a, mul4(ab, t)), m);
       } else if (isCircle(v)) d = Math.abs(dist(toScreen(F3, v.c), m) - v.r * F3.k);
       else if (v.pts) d = inside(v.pts.map(function(p) {
         return toScreen(F3, p);
@@ -15812,8 +19076,8 @@ function geometryRuntime() {
       var v = vals[ob.args[0]];
       if (isCircle(v)) ob.args[1] = Math.round(Math.atan2(w.y - v.c.y, w.x - v.c.x) * 1e3) / 1e3;
       else if (isLine(v)) {
-        var d = sub2(v.q, v.p);
-        ob.args[1] = Math.round(dot2(sub2(w, v.p), d) / dot2(d, d) * 1e3) / 1e3;
+        var d = sub4(v.q, v.p);
+        ob.args[1] = Math.round(dot4(sub4(w, v.p), d) / dot4(d, d) * 1e3) / 1e3;
       } else return false;
       return true;
     }
@@ -15884,7 +19148,7 @@ function geometryRuntime() {
       var ob = objs.filter(function(o) {
         return o.name === drag.name;
       })[0];
-      if (ob && dragTo(ob, vals, toWorld(base3, p.x, p.y), cfg.grid ? gridStep(frame(base3).k) : 0)) {
+      if (ob && dragTo(ob, vals, toWorld(base3, p.x, p.y), cfg.grid ? gridStep(frame3(base3).k) : 0)) {
         vals = compute(objs);
         draw();
       }
@@ -15934,7 +19198,7 @@ function geometryRuntime() {
     labelTex,
     render,
     hit,
-    frame,
+    frame: frame3,
     toWorld,
     toScreen,
     gridStep,
@@ -15945,12 +19209,12 @@ function geometryRuntime() {
     isLine,
     isCircle,
     dist,
-    cross,
-    sub: sub2,
-    add: add2,
-    mul: mul2,
-    dot: dot2,
-    len: len2
+    cross: cross2,
+    sub: sub4,
+    add: add4,
+    mul: mul4,
+    dot: dot4,
+    len: len4
   };
 }
 var GEO = geometryRuntime();
@@ -15958,13 +19222,13 @@ var GEO = geometryRuntime();
 // client/src/utils/geometryDiagram.js
 var GEOMETRY_FIELDS = ["script", "view", "theme", "axes", "grid", "steps", "start", "tidy", "captions", "stepStart"];
 var GEOMETRY_SIZE = { w: 640, h: 400 };
-var num7 = (v, lo, hi, d) => Number.isFinite(+v) ? Math.max(lo, Math.min(hi, +v)) : d;
+var num8 = (v, lo, hi, d) => Number.isFinite(+v) ? Math.max(lo, Math.min(hi, +v)) : d;
 function geometryModel(el) {
   const v = el?.view || {};
   const start = Math.round(Number(el?.stepStart));
   return {
     script: String(el?.script ?? "").slice(0, 4e4),
-    view: { x: num7(v.x, -1e6, 1e6, 0), y: num7(v.y, -1e6, 1e6, 0), w: num7(v.w, 0.01, 1e6, 12) },
+    view: { x: num8(v.x, -1e6, 1e6, 0), y: num8(v.y, -1e6, 1e6, 0), w: num8(v.w, 0.01, 1e6, 12) },
     theme: el?.theme === "light" ? "light" : "dark",
     axes: !!el?.axes,
     grid: !!el?.grid,
@@ -15973,8 +19237,8 @@ function geometryModel(el) {
     tidy: !!el?.tidy,
     captions: el?.captions !== false,
     stepStart: start >= 1 && start <= 1e3 ? start : 1,
-    W: num7(el?.width, 20, 2e4, GEOMETRY_SIZE.w),
-    H: num7(el?.height, 20, 2e4, GEOMETRY_SIZE.h)
+    W: num8(el?.width, 20, 2e4, GEOMETRY_SIZE.w),
+    H: num8(el?.height, 20, 2e4, GEOMETRY_SIZE.h)
   };
 }
 function stepsPerLine(objs, start) {
@@ -15984,7 +19248,7 @@ function stepsPerLine(objs, start) {
   for (let t = from + 1; t <= objs.length; t++) out.push({ to: t, caption: "" });
   return out;
 }
-function fitView(objs, vals, W = GEOMETRY_SIZE.w, H = GEOMETRY_SIZE.h) {
+function fitView(objs, vals, W2 = GEOMETRY_SIZE.w, H = GEOMETRY_SIZE.h) {
   const xs = [], ys = [];
   objs.forEach((o) => {
     const v = vals[o.name];
@@ -15999,8 +19263,8 @@ function fitView(objs, vals, W = GEOMETRY_SIZE.w, H = GEOMETRY_SIZE.h) {
   });
   if (!xs.length) return { x: 0, y: 0, w: 12 };
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  const w = Math.max((x1 - x0) * 1.22, (y1 - y0) * 1.3 * W / H, 2);
-  return { x: Math.round((x0 + x1) / 2 * 100) / 100, y: Math.round(((y0 + y1) / 2 - w * H / W * 0.02) * 100) / 100, w: Math.round(w * 100) / 100 };
+  const w = Math.max((x1 - x0) * 1.22, (y1 - y0) * 1.3 * W2 / H, 2);
+  return { x: Math.round((x0 + x1) / 2 * 100) / 100, y: Math.round(((y0 + y1) / 2 - w * H / W2 * 0.02) * 100) / 100, w: Math.round(w * 100) / 100 };
 }
 var GEOMETRY_CSS = [
   ".pxgm-new[pathLength]{stroke-dasharray:1;animation:pxgm-draw .9s ease-in-out both}",
@@ -16099,12 +19363,12 @@ r = Segment(O, T)
 β = Angle(O, T, P)` },
   { key: "blank", name: "Blank", script: "" }
 ];
-function geometryFromTemplate(key, { dark = true, W = GEOMETRY_SIZE.w, H = GEOMETRY_SIZE.h } = {}) {
+function geometryFromTemplate(key, { dark = true, W: W2 = GEOMETRY_SIZE.w, H = GEOMETRY_SIZE.h } = {}) {
   const t = GEOMETRY_TEMPLATES.find((x) => x.key === key) || GEOMETRY_TEMPLATES[0];
   const p = GEO.parse(t.script), vals = GEO.compute(p.objs);
   return {
     script: t.script,
-    view: t.key === "blank" ? { x: 0, y: 0, w: 12 } : fitView(p.objs, vals, W, H),
+    view: t.key === "blank" ? { x: 0, y: 0, w: 12 } : fitView(p.objs, vals, W2, H),
     theme: dark ? "dark" : "light",
     axes: false,
     grid: false,
@@ -16245,10 +19509,10 @@ function periodicRuntime(ROWS) {
   var SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
   var MONO2 = "Menlo, Consolas, monospace";
   var NS = "http://www.w3.org/2000/svg";
-  function esc8(s) {
+  function esc9(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-  function n17(v) {
+  function n18(v) {
     return String(Math.round(v * 10) / 10);
   }
   function clamp3(v, a, b) {
@@ -16526,7 +19790,7 @@ function periodicRuntime(ROWS) {
   }
   var CARD_WIDE = { w: 636, h: 188 }, CARD_TALL = { w: 372, h: 360 };
   var ROW_H = 18;
-  function textW(s, fs, k) {
+  function textW3(s, fs, k) {
     return String(s).length * fs * (k || 0.52);
   }
   function legendItems(colorBy, g3) {
@@ -16544,7 +19808,7 @@ function periodicRuntime(ROWS) {
   function flowLegend(items, w) {
     var x = 0, row = 0, out = [];
     items.forEach(function(it) {
-      var iw = (it.key != null ? 15 : 0) + textW(it.label, 11);
+      var iw = (it.key != null ? 15 : 0) + textW3(it.label, 11);
       if (x > 0 && x + iw > w) {
         x = 0;
         row++;
@@ -16606,7 +19870,7 @@ function periodicRuntime(ROWS) {
     if (s.card === "gap" && wide) card = { x: X(3), y: Y(1), w: CARD_WIDE.w, h: CARD_WIDE.h, mode: "wide" };
     else if (s.card !== "none") card = maxPeriod <= 3 && !withF ? { x: right + 16, y: Y(1), w: CARD_WIDE.w, h: CARD_WIDE.h, mode: "wide" } : { x: right + 16, y: Y(1), w: CARD_TALL.w, h: CARD_TALL.h, mode: "tall" };
     L.card = card;
-    var W = card ? Math.max(right, card.x + card.w) : right;
+    var W2 = card ? Math.max(right, card.x + card.w) : right;
     var H = card ? Math.max(bottom, card.y + card.h) : bottom;
     L.legend = null;
     if (s.legend) {
@@ -16615,28 +19879,28 @@ function periodicRuntime(ROWS) {
       L.legend = { x: ox + lab, y: H + 14, w: lw, h: rows * ROW_H };
       H = L.legend.y + L.legend.h;
     }
-    L.W = W;
+    L.W = W2;
     L.H = H;
-    L.vb = { x: -6, y: -6, w: W + 12, h: H + 12 };
+    L.vb = { x: -6, y: -6, w: W2 + 12, h: H + 12 };
     return L;
   }
   function fit(w, max, fs, min) {
     return w > max ? Math.max(min || 5, fs * max / w) : fs;
   }
   function text(x, y, s, a) {
-    return '<text x="' + n17(x) + '" y="' + n17(y) + '"' + (a || "") + ">" + esc8(s) + "</text>";
+    return '<text x="' + n18(x) + '" y="' + n18(y) + '"' + (a || "") + ">" + esc9(s) + "</text>";
   }
   function supText(x, y, runs, fs, a, sep) {
     var out = "", down = false;
     runs.forEach(function(r, i) {
-      out += "<tspan" + (down ? ' dy="' + n17(fs * 0.38) + '"' : "") + ">" + esc8((i && sep ? sep : "") + r[0]) + "</tspan>";
+      out += "<tspan" + (down ? ' dy="' + n18(fs * 0.38) + '"' : "") + ">" + esc9((i && sep ? sep : "") + r[0]) + "</tspan>";
       down = false;
       if (r[1]) {
-        out += '<tspan dy="' + n17(-fs * 0.38) + '" font-size="' + n17(fs * 0.7) + '">' + esc8(r[1]) + "</tspan>";
+        out += '<tspan dy="' + n18(-fs * 0.38) + '" font-size="' + n18(fs * 0.7) + '">' + esc9(r[1]) + "</tspan>";
         down = true;
       }
     });
-    return '<text x="' + n17(x) + '" y="' + n17(y) + '" font-size="' + n17(fs) + '"' + (a || "") + ">" + out + "</text>";
+    return '<text x="' + n18(x) + '" y="' + n18(y) + '" font-size="' + n18(fs) + '"' + (a || "") + ">" + out + "</text>";
   }
   function runsW(runs, fs, k, sep) {
     return runs.reduce(function(w, r, i) {
@@ -16669,7 +19933,7 @@ function periodicRuntime(ROWS) {
   function tileSvg(t, s, v, th, o) {
     var z = t.z, e = EL[z], lk = look(z, v, s, th);
     var a = ' data-pt-z="' + z + '" transform="translate(' + t.x + " " + t.y + ')"' + (dimmed(z, v, s, o.key) ? ' opacity="0.22"' : "");
-    if (o.mode === "deck") a += ' tabindex="' + (z === o.tab ? 0 : -1) + '" role="button" aria-label="' + esc8(e.name + ", " + z) + '" style="cursor:pointer;outline:none;transition:opacity .18s"';
+    if (o.mode === "deck") a += ' tabindex="' + (z === o.tab ? 0 : -1) + '" role="button" aria-label="' + esc9(e.name + ", " + z) + '" style="cursor:pointer;outline:none;transition:opacity .18s"';
     else if (o.mode === "canvas") a += ' style="cursor:pointer;transition:opacity .18s"';
     var h = "<g" + a + '><rect width="60" height="60" rx="6" fill="' + lk.fill + '"' + (lk.fillOp === 0 ? ' fill-opacity="0"' : "");
     h += lk.dash ? ' stroke="' + lk.stroke + '" stroke-dasharray="3 2"/>' : ' stroke="' + th.fg + '" stroke-opacity="' + th.edge + '"/>';
@@ -16679,12 +19943,12 @@ function periodicRuntime(ROWS) {
     var mode = s.tileLabel === "auto" ? lk.value != null ? "value" : "name" : s.tileLabel;
     var a2 = ' text-anchor="middle" fill="' + lk.ink + '"';
     if (mode === "value" || mode === "name" && lk.value != null && s.tileLabel === "auto") {
-      h += text(30, 50.5, lk.value, a2 + ' font-family="' + MONO2 + '" font-size="' + n17(fit(textW(lk.value, 8.6, 0.6), 54, 8.6)) + '"');
+      h += text(30, 50.5, lk.value, a2 + ' font-family="' + MONO2 + '" font-size="' + n18(fit(textW3(lk.value, 8.6, 0.6), 54, 8.6)) + '"');
     } else if (mode === "name") {
-      h += text(30, 50.5, e.name, a2 + ' font-size="' + n17(fit(textW(e.name, 8.6), 54, 8.6, 6)) + '"');
+      h += text(30, 50.5, e.name, a2 + ' font-size="' + n18(fit(textW3(e.name, 8.6), 54, 8.6, 6)) + '"');
     } else if (mode === "mass") {
       var m = shortMass(e.mass);
-      h += text(30, 50.5, m, a2 + ' font-family="' + MONO2 + '" font-size="' + n17(fit(textW(m, 8.6, 0.6), 54, 8.6)) + '"');
+      h += text(30, 50.5, m, a2 + ' font-family="' + MONO2 + '" font-size="' + n18(fit(textW3(m, 8.6, 0.6), 54, 8.6)) + '"');
     } else if (mode === "valence") {
       var runs = configRuns(z).filter(function(r) {
         return r[1];
@@ -16734,27 +19998,27 @@ function periodicRuntime(ROWS) {
     h += '<rect x="8" y="8" width="108" height="104" rx="7" fill="' + (lk.fillOp === 0 ? th.code : lk.fill) + '" stroke="' + th.fg + '" stroke-opacity="' + th.edge + '"/>';
     var ink = lk.fillOp === 0 ? th.fg : lk.ink;
     h += text(15, 21, z, ' font-family="' + MONO2 + '" font-size="11" fill="' + ink + '"');
-    h += text(109, 21, e.mass, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n17(fit(textW(e.mass, 9.5, 0.6), 64, 9.5)) + '" fill="' + ink + '" opacity="0.72"');
+    h += text(109, 21, e.mass, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n18(fit(textW3(e.mass, 9.5, 0.6), 64, 9.5)) + '" fill="' + ink + '" opacity="0.72"');
     h += text(62, 72, e.sym, ' text-anchor="middle" font-size="44" font-weight="700" fill="' + ink + '"');
-    h += text(62, 98, e.name, ' text-anchor="middle" font-size="' + n17(fit(textW(e.name, 13), 100, 13, 8)) + '" font-weight="600" fill="' + ink + '"');
+    h += text(62, 98, e.name, ' text-anchor="middle" font-size="' + n18(fit(textW3(e.name, 13), 100, 13, 8)) + '" font-weight="600" fill="' + ink + '"');
     var cat = hsl(CAT_HUE[e.cat], th.strongS, th.strongL);
     h += '<rect x="8" y="121" width="8" height="8" rx="2" fill="' + cat + '"/>';
-    h += text(20, 129, e.cat, ' font-size="' + n17(fit(textW(e.cat, 10.5), 96, 10.5, 7)) + '" font-weight="600" fill="' + th.fg + '"');
+    h += text(20, 129, e.cat, ' font-size="' + n18(fit(textW3(e.cat, 10.5), 96, 10.5, 7)) + '" font-weight="600" fill="' + th.fg + '"');
     var meta = [(e.predicted ? "Predicted " + e.state.toLowerCase() : e.state) + " at 298 K", blockOf(z, s.group3) + "-block", e.year ? "Discovered " + e.year : e.yearText === "Ancient" ? "Known since antiquity" : ""];
     meta.forEach(function(m, i) {
-      if (m) h += text(8, 144 + i * 14, m, ' font-size="' + n17(fit(textW(m, 10.5), 108, 10.5, 7)) + '" fill="' + th.muted + '"');
+      if (m) h += text(8, 144 + i * 14, m, ' font-size="' + n18(fit(textW3(m, 10.5), 108, 10.5, 7)) + '" fill="' + th.muted + '"');
     });
     var x0 = 128, x1 = 364, runs = configRuns(z);
     var note = e.note ? " (" + e.note + ")" : "";
-    var cfs = fit(runsW(runs, 13, 0.6, " ") + textW(note, 10, 0.55), 236, 13, 7);
-    h += supText(x0, 25, runs, cfs, ' font-family="' + MONO2 + '" fill="' + th.fg + '"', " ").replace("</text>", note ? '<tspan dy="' + (runs[runs.length - 1][1] ? n17(cfs * 0.38) : 0) + '" font-family="' + SANS + '" font-size="' + n17(cfs * 0.75) + '" fill="' + th.muted + '">' + esc8(note) + "</tspan></text>" : "</text>");
+    var cfs = fit(runsW(runs, 13, 0.6, " ") + textW3(note, 10, 0.55), 236, 13, 7);
+    h += supText(x0, 25, runs, cfs, ' font-family="' + MONO2 + '" fill="' + th.fg + '"', " ").replace("</text>", note ? '<tspan dy="' + (runs[runs.length - 1][1] ? n18(cfs * 0.38) : 0) + '" font-family="' + SANS + '" font-size="' + n18(cfs * 0.75) + '" fill="' + th.muted + '">' + esc9(note) + "</tspan></text>" : "</text>");
     factRows(e).forEach(function(r, i) {
       var y = 48 + i * 16, hl = prop && (prop.key === r[0] || prop.key === "massNum" && r[0] === "mass");
       var col = hl ? th.accent : th.muted, vcol = hl ? th.accent : th.fg;
-      var lw = textW(r[1], 11) + 8, val = r[2];
-      if (textW(val, 11, 0.6) > 236 - lw) val = val.replace(/, /g, ",");
+      var lw = textW3(r[1], 11) + 8, val = r[2];
+      if (textW3(val, 11, 0.6) > 236 - lw) val = val.replace(/, /g, ",");
       h += text(x0, y, r[1], ' font-size="11" fill="' + col + '"');
-      h += text(x1, y, val, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n17(fit(textW(val, 11, 0.6), 236 - lw, 11, 6.5)) + '" fill="' + vcol + '"');
+      h += text(x1, y, val, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n18(fit(textW3(val, 11, 0.6), 236 - lw, 11, 6.5)) + '" fill="' + vcol + '"');
     });
     if (s.source) h += text(C2.mode === "wide" ? x1 : C2.w - 8, C2.h - 7, "Data: PubChem", ' text-anchor="end" font-size="8.5" fill="' + th.faint + '"');
     var B = C2.mode === "wide" ? { x: 376, y: 8, w: C2.w - 384, h: C2.h - 16 } : { x: 8, y: 190, w: C2.w - 16, h: C2.h - 210 };
@@ -16776,7 +20040,7 @@ function periodicRuntime(ROWS) {
     for (var si = 0; si < sizes.length && !place; si++) {
       bw = sizes[si];
       var bh = bw + 4, x = 0, y = 0, items = [], rowH = 12 + bh + 7;
-      var add2 = function(w, item) {
+      var add4 = function(w, item) {
         if (x > 0 && x + w > area2.w) {
           x = 0;
           y += rowH;
@@ -16786,17 +20050,17 @@ function periodicRuntime(ROWS) {
         items.push(item);
         x += w + 9;
       };
-      if (core) add2(textW(core, 11, 0.6) + 12, { core: true });
-      subs.forEach(function(sub2) {
-        add2((2 * sub2.l + 1) * bw + 1, { sub: sub2 });
+      if (core) add4(textW3(core, 11, 0.6) + 12, { core: true });
+      subs.forEach(function(sub4) {
+        add4((2 * sub4.l + 1) * bw + 1, { sub: sub4 });
       });
       if (y + rowH - 7 <= area2.h || si === sizes.length - 1) place = { items, bh };
     }
     place.items.forEach(function(it) {
       var X = area2.x + it.x, Y = area2.y + it.y;
       if (it.core) {
-        var cw = textW(core, 11, 0.6) + 12;
-        h += '<rect x="' + n17(X) + '" y="' + n17(Y + 12) + '" width="' + n17(cw) + '" height="' + n17(place.bh) + '" rx="4" fill="' + th.code + '"/>';
+        var cw = textW3(core, 11, 0.6) + 12;
+        h += '<rect x="' + n18(X) + '" y="' + n18(Y + 12) + '" width="' + n18(cw) + '" height="' + n18(place.bh) + '" rx="4" fill="' + th.code + '"/>';
         h += text(X + cw / 2, Y + 12 + place.bh / 2 + 3.8, core, ' text-anchor="middle" font-family="' + MONO2 + '" font-size="11" fill="' + th.muted + '"');
         return;
       }
@@ -16805,11 +20069,11 @@ function periodicRuntime(ROWS) {
       h += text(X, Y + 9, subName(sb), ' font-family="' + MONO2 + '" font-size="10" fill="' + (isFront ? th.accent : th.muted) + '"');
       for (var i = 0; i < k; i++) {
         var bx = X + i * w + 0.5, by = Y + 12.5;
-        h += '<rect x="' + n17(bx) + '" y="' + n17(by) + '" width="' + w + '" height="' + bh2 + '" fill="none" stroke="' + th.muted + '"/>';
+        h += '<rect x="' + n18(bx) + '" y="' + n18(by) + '" width="' + w + '" height="' + bh2 + '" fill="none" stroke="' + th.muted + '"/>';
         var a1 = bx + w * 0.34, a2 = bx + w * 0.66, t = by + bh2 * 0.18, bt = by + bh2 * 0.82, hd = w * 0.2;
         var line = ' fill="none" stroke="' + th.fg + '" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>';
-        if (i < up) h += '<path d="M' + n17(a1) + " " + n17(bt) + "V" + n17(t) + "l" + n17(-hd) + " " + n17(hd * 1.2) + '"' + line;
-        if (i < down) h += '<path d="M' + n17(a2) + " " + n17(t) + "V" + n17(bt) + "l" + n17(hd) + " " + n17(-hd * 1.2) + '"' + line;
+        if (i < up) h += '<path d="M' + n18(a1) + " " + n18(bt) + "V" + n18(t) + "l" + n18(-hd) + " " + n18(hd * 1.2) + '"' + line;
+        if (i < down) h += '<path d="M' + n18(a2) + " " + n18(t) + "V" + n18(bt) + "l" + n18(hd) + " " + n18(-hd * 1.2) + '"' + line;
       }
     });
     return h;
@@ -16820,19 +20084,19 @@ function periodicRuntime(ROWS) {
     var area2 = { x: B.x, y: B.y + 16, w: B.w, h: B.h - 16 };
     var R2 = Math.max(20, Math.min(area2.h / 2 - 2, (area2.w - 56) / 2)), cx = area2.x + R2 + 2, cy = area2.y + area2.h / 2;
     var rIn = Math.max(10, R2 * 0.28), nucleus = R2 * 0.17;
-    h += '<circle cx="' + n17(cx) + '" cy="' + n17(cy) + '" r="' + n17(nucleus) + '" fill="' + hsl(CAT_HUE[e.cat], th.strongS, th.strongL) + '"/>';
-    h += text(cx, cy + nucleus * 0.3, e.sym, ' text-anchor="middle" font-size="' + n17(nucleus * 0.85) + '" font-weight="700" fill="' + th.surface + '"');
+    h += '<circle cx="' + n18(cx) + '" cy="' + n18(cy) + '" r="' + n18(nucleus) + '" fill="' + hsl(CAT_HUE[e.cat], th.strongS, th.strongL) + '"/>';
+    h += text(cx, cy + nucleus * 0.3, e.sym, ' text-anchor="middle" font-size="' + n18(nucleus * 0.85) + '" font-weight="700" fill="' + th.surface + '"');
     for (var k = 0; k < N3; k++) {
       var r = N3 === 1 ? R2 * 0.55 : rIn + k * (R2 - rIn) / (N3 - 1), outer = k === N3 - 1, n = counts[k], off = k * 0.5;
-      h += '<circle cx="' + n17(cx) + '" cy="' + n17(cy) + '" r="' + n17(r) + '" fill="none" stroke="' + th.line + '"/>';
+      h += '<circle cx="' + n18(cx) + '" cy="' + n18(cy) + '" r="' + n18(r) + '" fill="none" stroke="' + th.line + '"/>';
       h += "<g>";
       for (var j = 0; j < n; j++) {
         var a = off + j * 2 * Math.PI / n;
-        h += '<circle cx="' + n17(cx + r * Math.cos(a)) + '" cy="' + n17(cy + r * Math.sin(a)) + '" r="' + n17(R2 * (n > 18 ? 0.029 : 0.035)) + '" fill="' + (outer ? th.accent : th.fg) + '"/>';
+        h += '<circle cx="' + n18(cx + r * Math.cos(a)) + '" cy="' + n18(cy + r * Math.sin(a)) + '" r="' + n18(R2 * (n > 18 ? 0.029 : 0.035)) + '" fill="' + (outer ? th.accent : th.fg) + '"/>';
       }
       if (animate) {
         var dur = 14 + k * 7, from = k % 2 ? 360 : 0;
-        h += '<animateTransform attributeName="transform" type="rotate" from="' + from + " " + n17(cx) + " " + n17(cy) + '" to="' + (360 - from) + " " + n17(cx) + " " + n17(cy) + '" dur="' + dur + 's" repeatCount="indefinite"/>';
+        h += '<animateTransform attributeName="transform" type="rotate" from="' + from + " " + n18(cx) + " " + n18(cy) + '" to="' + (360 - from) + " " + n18(cx) + " " + n18(cy) + '" dur="' + dur + 's" repeatCount="indefinite"/>';
       }
       h += "</g>";
       h += text(cx + R2 + 14, area2.y + 12 + k * 15, "KLMNOPQ"[k] + " " + n, ' font-family="' + MONO2 + '" font-size="10.5" fill="' + (outer ? th.accent : th.muted) + '"');
@@ -16966,17 +20230,17 @@ function periodicRuntime(ROWS) {
     });
     return clouds[key] = { pts, r90: rs[Math.floor(rs.length * 0.92)] };
   }
-  function cloudChoice(z, sub2) {
+  function cloudChoice(z, sub4) {
     var p = parse51(z), valence = p.subs.length ? p.subs : fullSubs(z);
     var names = valence.map(subName), front = valence[valence.length - 1];
     valence.forEach(function(v) {
       if (v.e < 2 * (2 * v.l + 1) && (front.e >= 2 * (2 * front.l + 1) || v.l > front.l)) front = v;
     });
-    var i = names.indexOf(sub2);
+    var i = names.indexOf(sub4);
     return { valence, sel: i >= 0 ? valence[i] : front };
   }
-  function cloudCells(sub2, w, h) {
-    var k = 2 * sub2.l + 1, up = Math.min(sub2.e, k), down = Math.max(0, sub2.e - k);
+  function cloudCells(sub4, w, h) {
+    var k = 2 * sub4.l + 1, up = Math.min(sub4.e, k), down = Math.max(0, sub4.e - k);
     var rows = k === 1 ? [1] : k === 3 ? [3] : k === 5 ? [3, 2] : [4, 3];
     var labH = 13, cellH = (h - rows.length * labH) / rows.length, cw0 = w / rows[0], cells = [], m = 0;
     rows.forEach(function(cnt, ri) {
@@ -16985,8 +20249,8 @@ function periodicRuntime(ROWS) {
     });
     return cells;
   }
-  function projectCell(sub2, c, a, count, each2) {
-    var data = samples(sub2.n, sub2.l, c.m), pts = data.pts, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(0.42), sb = Math.sin(0.42);
+  function projectCell(sub4, c, a, count, each2) {
+    var data = samples(sub4.n, sub4.l, c.m), pts = data.pts, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(0.42), sb = Math.sin(0.42);
     var R2 = Math.min(c.w, c.h) / 2 * 0.92 / data.r90, cx = c.x + c.w / 2, cy = c.y + c.h / 2;
     var n = Math.min(count || Infinity, pts.length / 4);
     for (var i = 0; i < n * 4; i += 4) {
@@ -17000,8 +20264,8 @@ function periodicRuntime(ROWS) {
     var ch = cloudChoice(z, o.sub), s = ch.sel;
     var h = "", x = B.x;
     ch.valence.forEach(function(v) {
-      var nm = subName(v), on = nm === subName(s), w = textW(nm, 10, 0.6) + 10;
-      h += "<g" + (o.mode !== "static" ? ' data-pt-sub="' + nm + '" style="cursor:pointer"' : "") + '><rect x="' + n17(x) + '" y="' + n17(B.y) + '" width="' + n17(w) + '" height="14" rx="3" fill="' + (on ? th.accent : th.surface) + '" stroke="' + (on ? th.accent : th.line) + '"/>';
+      var nm = subName(v), on = nm === subName(s), w = textW3(nm, 10, 0.6) + 10;
+      h += "<g" + (o.mode !== "static" ? ' data-pt-sub="' + nm + '" style="cursor:pointer"' : "") + '><rect x="' + n18(x) + '" y="' + n18(B.y) + '" width="' + n18(w) + '" height="14" rx="3" fill="' + (on ? th.accent : th.surface) + '" stroke="' + (on ? th.accent : th.line) + '"/>';
       h += text(x + w / 2, B.y + 10.5, nm, ' text-anchor="middle" font-family="' + MONO2 + '" font-size="10" fill="' + (on ? th.onAccent : th.fg) + '"') + "</g>";
       x += w + 4;
     });
@@ -17014,19 +20278,19 @@ function periodicRuntime(ROWS) {
       projectCell(s, c, 0.6, STILL[s.l], function(px, py, depth, sign) {
         var bucket = Math.min(3, Math.floor((depth + 1) * 2)), key = (sign > 0 ? "p" : "n") + bucket + (base3 < 1 ? "e" : "");
         var d = paths[key] || (paths[key] = { d: [], sign, op: base3 * (0.42 - 0.22 * (bucket / 2 - 0.75)) });
-        d.d.push("M" + n17(A.x + px - sz / 2) + " " + n17(A.y + py - sz / 2) + "h" + sz + "v" + sz + "h-" + sz + "z");
+        d.d.push("M" + n18(A.x + px - sz / 2) + " " + n18(A.y + py - sz / 2) + "h" + sz + "v" + sz + "h-" + sz + "z");
       });
     });
     h += "<g data-pt-cloud-static>";
     Object.keys(paths).sort().forEach(function(key) {
       var p = paths[key];
-      h += '<path d="' + p.d.join("") + '" fill="' + (p.sign > 0 ? th.pos : th.neg) + '" fill-opacity="' + n17(p.op * 100) / 100 + '"/>';
+      h += '<path d="' + p.d.join("") + '" fill="' + (p.sign > 0 ? th.pos : th.neg) + '" fill-opacity="' + n18(p.op * 100) / 100 + '"/>';
     });
     h += "</g>";
-    h += '<rect data-pt-cloud data-n="' + s.n + '" data-l="' + s.l + '" data-e="' + s.e + '" data-x="' + n17(at.x + A.x) + '" data-y="' + n17(at.y + A.y) + '" data-w="' + n17(A.w) + '" data-h="' + n17(A.h) + '" x="' + n17(A.x) + '" y="' + n17(A.y) + '" width="' + n17(A.w) + '" height="' + n17(A.h) + '" fill="none"/>';
+    h += '<rect data-pt-cloud data-n="' + s.n + '" data-l="' + s.l + '" data-e="' + s.e + '" data-x="' + n18(at.x + A.x) + '" data-y="' + n18(at.y + A.y) + '" data-w="' + n18(A.w) + '" data-h="' + n18(A.h) + '" x="' + n18(A.x) + '" y="' + n18(A.y) + '" width="' + n18(A.w) + '" height="' + n18(A.h) + '" fill="none"/>';
     cells.forEach(function(c) {
       var lab = ANG[s.l][c.m].lab, occ = c.occ === 2 ? " ↑↓" : c.occ === 1 ? " ↑" : "";
-      h += '<text x="' + n17(A.x + c.x + c.w / 2) + '" y="' + n17(A.y + c.y + c.h + 10) + '" text-anchor="middle" font-family="' + MONO2 + '" font-size="10" fill="' + (c.occ ? th.fg : th.muted) + '">' + esc8(lab[0]) + (lab[1] ? '<tspan dy="2.5" font-size="7.5">' + esc8(lab[1]) + '</tspan><tspan dy="-2.5">' + esc8(occ) + "</tspan>" : esc8(occ)) + "</text>";
+      h += '<text x="' + n18(A.x + c.x + c.w / 2) + '" y="' + n18(A.y + c.y + c.h + 10) + '" text-anchor="middle" font-family="' + MONO2 + '" font-size="10" fill="' + (c.occ ? th.fg : th.muted) + '">' + esc9(lab[0]) + (lab[1] ? '<tspan dy="2.5" font-size="7.5">' + esc9(lab[1]) + '</tspan><tspan dy="-2.5">' + esc9(occ) + "</tspan>" : esc9(occ)) + "</text>";
     });
     return h;
   }
@@ -17041,9 +20305,9 @@ function periodicRuntime(ROWS) {
           h += text(x, y, it.label, ' font-size="11" fill="' + th.muted + '" font-style="italic"');
           return;
         }
-        h += "<g" + (o.mode === "deck" ? ' data-pt-key="' + esc8(it.key) + '" style="cursor:pointer"' : "") + ">";
-        h += '<rect x="' + n17(x - 3) + '" y="' + n17(y - 12) + '" width="' + n17(f.w + 6) + '" height="16" fill="' + th.surface + '" fill-opacity="0"' + (on ? ' stroke="' + th.accent + '" rx="4"' : "") + "/>";
-        h += '<rect x="' + n17(x) + '" y="' + n17(y - 9) + '" width="10" height="10" rx="2" fill="' + hsl(it.hue, th.strongS, th.strongL) + '"/>';
+        h += "<g" + (o.mode === "deck" ? ' data-pt-key="' + esc9(it.key) + '" style="cursor:pointer"' : "") + ">";
+        h += '<rect x="' + n18(x - 3) + '" y="' + n18(y - 12) + '" width="' + n18(f.w + 6) + '" height="16" fill="' + th.surface + '" fill-opacity="0"' + (on ? ' stroke="' + th.accent + '" rx="4"' : "") + "/>";
+        h += '<rect x="' + n18(x) + '" y="' + n18(y - 9) + '" width="10" height="10" rx="2" fill="' + hsl(it.hue, th.strongS, th.strongL) + '"/>';
         h += text(x + 15, y, it.label, ' font-size="11" fill="' + th.fg + '"') + "</g>";
       });
       return h;
@@ -17051,33 +20315,33 @@ function periodicRuntime(ROWS) {
     var prop = PROPS[v.colorBy], r = propRange(prop), lo = prop.log ? Math.pow(10, r[0]) : r[0], hi = prop.log ? Math.pow(10, r[1]) : r[1];
     var e = shown ? EL[shown] : null, t = e ? heatT(prop, e[prop.key]) : null;
     var title = prop.label + (prop.unit ? " (" + prop.unit + ")" : "") + (t != null ? " · " + e.sym + " " + fmtVal(prop, e[prop.key]) : "");
-    var oneRow = G2.w >= 700, tw = oneRow ? Math.min(300, textW(title, 11.5) + 16) : 0;
-    var by = oneRow ? G2.y + 3 : G2.y + ROW_H + 3, bx = G2.x + tw + textW(fmtVal(prop, lo), 11, 0.6) + 8;
-    var bw = Math.max(80, Math.min(320, G2.w - (bx - G2.x) - textW(fmtVal(prop, hi), 11, 0.6) - 100));
-    h += text(G2.x, G2.y + 12, title, ' font-size="' + n17(fit(textW(title, 11.5), oneRow ? tw - 16 : G2.w, 11.5, 8)) + '" font-weight="600" fill="' + th.fg + '"');
+    var oneRow = G2.w >= 700, tw = oneRow ? Math.min(300, textW3(title, 11.5) + 16) : 0;
+    var by = oneRow ? G2.y + 3 : G2.y + ROW_H + 3, bx = G2.x + tw + textW3(fmtVal(prop, lo), 11, 0.6) + 8;
+    var bw = Math.max(80, Math.min(320, G2.w - (bx - G2.x) - textW3(fmtVal(prop, hi), 11, 0.6) - 100));
+    h += text(G2.x, G2.y + 12, title, ' font-size="' + n18(fit(textW3(title, 11.5), oneRow ? tw - 16 : G2.w, 11.5, 8)) + '" font-weight="600" fill="' + th.fg + '"');
     h += text(bx - 6, by + 10, fmtVal(prop, lo), ' text-anchor="end" font-family="' + MONO2 + '" font-size="11" fill="' + th.muted + '"');
-    for (var i = 0; i < 24; i++) h += '<rect x="' + n17(bx + i * bw / 24) + '" y="' + by + '" width="' + n17(bw / 24 + 0.4) + '" height="12" fill="' + rampAt((i + 0.5) / 24, th.dark).bg + '"/>';
-    if (t != null) h += '<rect data-pt-mark x="' + n17(bx + t * bw - 1) + '" y="' + (by - 4) + '" width="2" height="20" rx="1" fill="' + th.fg + '"/>';
+    for (var i = 0; i < 24; i++) h += '<rect x="' + n18(bx + i * bw / 24) + '" y="' + by + '" width="' + n18(bw / 24 + 0.4) + '" height="12" fill="' + rampAt((i + 0.5) / 24, th.dark).bg + '"/>';
+    if (t != null) h += '<rect data-pt-mark x="' + n18(bx + t * bw - 1) + '" y="' + (by - 4) + '" width="2" height="20" rx="1" fill="' + th.fg + '"/>';
     h += text(bx + bw + 6, by + 10, fmtVal(prop, hi), ' font-family="' + MONO2 + '" font-size="11" fill="' + th.muted + '"');
-    var nx = bx + bw + 14 + textW(fmtVal(prop, hi), 11, 0.6);
-    h += '<rect x="' + n17(nx) + '" y="' + by + '" width="12" height="12" rx="3" fill="none" stroke="' + th.faint + '" stroke-dasharray="3 2"/>' + text(nx + 17, by + 10, "no data", ' font-size="11" fill="' + th.muted + '"');
+    var nx = bx + bw + 14 + textW3(fmtVal(prop, hi), 11, 0.6);
+    h += '<rect x="' + n18(nx) + '" y="' + by + '" width="12" height="12" rx="3" fill="none" stroke="' + th.faint + '" stroke-dasharray="3 2"/>' + text(nx + 17, by + 10, "no data", ' font-size="11" fill="' + th.muted + '"');
     return h;
   }
   function arrowsSvg(L, v, th) {
     if (!v.arrow || !L.bands) return "";
-    var t = TRENDS[v.arrow], label = t.label + " increases", fs = 12, tw = textW(label, fs) + 16;
+    var t = TRENDS[v.arrow], label = t.label + " increases", fs = 12, tw = textW3(label, fs) + 16;
     var a = ' stroke="' + th.accent + '" stroke-width="2" stroke-linecap="round"';
     var head = function(x2, y2, dx, dy) {
-      return '<path d="M' + n17(x2) + " " + n17(y2) + "l" + n17(-dx * 10 + dy * 5) + " " + n17(-dy * 10 - dx * 5) + "l" + n17(-dy * 10) + " " + n17(dx * 10) + 'z" fill="' + th.accent + '"/>';
+      return '<path d="M' + n18(x2) + " " + n18(y2) + "l" + n18(-dx * 10 + dy * 5) + " " + n18(-dy * 10 - dx * 5) + "l" + n18(-dy * 10) + " " + n18(dx * 10) + 'z" fill="' + th.accent + '"/>';
     };
     var y = L.oy - 17, x0 = L.tx0, x1 = L.tx1, mx = (x0 + x1) / 2;
-    var h = '<line x1="' + n17(x0) + '" y1="' + n17(y) + '" x2="' + n17(mx - tw / 2) + '" y2="' + n17(y) + '"' + a + '/><line x1="' + n17(mx + tw / 2) + '" y1="' + n17(y) + '" x2="' + n17(x1) + '" y2="' + n17(y) + '"' + a + "/>";
+    var h = '<line x1="' + n18(x0) + '" y1="' + n18(y) + '" x2="' + n18(mx - tw / 2) + '" y2="' + n18(y) + '"' + a + '/><line x1="' + n18(mx + tw / 2) + '" y1="' + n18(y) + '" x2="' + n18(x1) + '" y2="' + n18(y) + '"' + a + "/>";
     h += t.right ? head(x1 + 2, y, 1, 0) : head(x0 - 2, y, -1, 0);
     h += text(mx, y + 4.2, label, ' text-anchor="middle" font-size="' + fs + '" font-weight="600" fill="' + th.accent + '"');
     var x = L.ox - 17, y0 = L.ty0, y1 = L.ty1, my = (y0 + y1) / 2, th2 = Math.min(tw, y1 - y0 - 40), vfs = fit(tw - 16, th2 - 16, fs, 7);
-    h += '<line x1="' + n17(x) + '" y1="' + n17(y0) + '" x2="' + n17(x) + '" y2="' + n17(my - th2 / 2) + '"' + a + '/><line x1="' + n17(x) + '" y1="' + n17(my + th2 / 2) + '" x2="' + n17(x) + '" y2="' + n17(y1) + '"' + a + "/>";
+    h += '<line x1="' + n18(x) + '" y1="' + n18(y0) + '" x2="' + n18(x) + '" y2="' + n18(my - th2 / 2) + '"' + a + '/><line x1="' + n18(x) + '" y1="' + n18(my + th2 / 2) + '" x2="' + n18(x) + '" y2="' + n18(y1) + '"' + a + "/>";
     h += t.up ? head(x, y0 - 2, 0, -1) : head(x, y1 + 2, 0, 1);
-    h += '<text transform="translate(' + n17(x + 4.2) + " " + n17(my) + ') rotate(-90)" text-anchor="middle" font-size="' + n17(vfs) + '" font-weight="600" fill="' + th.accent + '">' + esc8(label) + "</text>";
+    h += '<text transform="translate(' + n18(x + 4.2) + " " + n18(my) + ') rotate(-90)" text-anchor="middle" font-size="' + n18(vfs) + '" font-weight="600" fill="' + th.accent + '">' + esc9(label) + "</text>";
     return h;
   }
   function render(s, o) {
@@ -17110,8 +20374,8 @@ function periodicRuntime(ROWS) {
     if (L.tiles.length) h += ringsSvg(L, shown, pinned, th);
     if (L.card) h += '<g data-pt-card transform="translate(' + L.card.x + " " + L.card.y + ')">' + cardSvg(shown, s, v, th, ro, L.card, L.card) + "</g>";
     if (L.legend) h += "<g data-pt-legend>" + legendSvg(L, s, v, th, ro, shown) + "</g>";
-    var vb = L.vb, size = o.standalone ? ' width="' + n17(vb.w) + '" height="' + n17(vb.h) + '"' : "";
-    return '<svg xmlns="' + NS + '" viewBox="' + n17(vb.x) + " " + n17(vb.y) + " " + n17(vb.w) + " " + n17(vb.h) + '" preserveAspectRatio="xMidYMid meet"' + size + ' role="group" aria-label="Periodic table" font-family="' + esc8(SANS) + '" style="width:100%;height:100%;display:block;overflow:visible">' + h + "</svg>";
+    var vb = L.vb, size = o.standalone ? ' width="' + n18(vb.w) + '" height="' + n18(vb.h) + '"' : "";
+    return '<svg xmlns="' + NS + '" viewBox="' + n18(vb.x) + " " + n18(vb.y) + " " + n18(vb.w) + " " + n18(vb.h) + '" preserveAspectRatio="xMidYMid meet"' + size + ' role="group" aria-label="Periodic table" font-family="' + esc9(SANS) + '" style="width:100%;height:100%;display:block;overflow:visible">' + h + "</svg>";
   }
   var live = [], escOn = false;
   function attach(root, el, opts) {
@@ -17173,9 +20437,9 @@ function periodicRuntime(ROWS) {
       stopClouds();
       var mark = mode === "deck" && opts.animate && root.querySelector("[data-pt-cloud]");
       if (!mark || !win.requestAnimationFrame) return;
-      var sub2 = { n: +mark.getAttribute("data-n"), l: +mark.getAttribute("data-l"), e: +mark.getAttribute("data-e") };
+      var sub4 = { n: +mark.getAttribute("data-n"), l: +mark.getAttribute("data-l"), e: +mark.getAttribute("data-e") };
       var A = { x: +mark.getAttribute("data-x"), y: +mark.getAttribute("data-y"), w: +mark.getAttribute("data-w"), h: +mark.getAttribute("data-h") };
-      var cells = cloudCells(sub2, A.w, A.h), k = 2 * sub2.l + 1, sz = k >= 5 ? 1.1 : 1.3;
+      var cells = cloudCells(sub4, A.w, A.h), k = 2 * sub4.l + 1, sz = k >= 5 ? 1.1 : 1.3;
       var cv = root.ownerDocument.createElement("canvas");
       cv.setAttribute("aria-hidden", "true");
       cv.style.cssText = "position:absolute;pointer-events:none;";
@@ -17187,25 +20451,25 @@ function periodicRuntime(ROWS) {
       var still = root.querySelector("[data-pt-cloud-static]");
       if (still) still.setAttribute("visibility", "hidden");
       var t0 = win.performance ? win.performance.now() : Date.now();
-      function frame(now) {
-        if (!reduce) raf = win.requestAnimationFrame(frame);
+      function frame3(now) {
+        if (!reduce) raf = win.requestAnimationFrame(frame3);
         if (!visible() || !root.clientWidth) return;
         var vb = L.vb, cw = root.clientWidth, chh = root.clientHeight, kk = Math.min(cw / vb.w, chh / vb.h);
         var ox = (cw - vb.w * kk) / 2, oy = (chh - vb.h * kk) / 2;
         var zoom = root.getBoundingClientRect().width / cw, dpr = (win.devicePixelRatio || 1) * (zoom || 1);
-        var W = Math.round(A.w * kk * dpr), H = Math.round(A.h * kk * dpr);
+        var W2 = Math.round(A.w * kk * dpr), H = Math.round(A.h * kk * dpr);
         cv.style.left = ox + (A.x - vb.x) * kk + "px";
         cv.style.top = oy + (A.y - vb.y) * kk + "px";
         cv.style.width = A.w * kk + "px";
         cv.style.height = A.h * kk + "px";
-        if (cv.width !== W) cv.width = W;
+        if (cv.width !== W2) cv.width = W2;
         if (cv.height !== H) cv.height = H;
-        ctx.setTransform(W / A.w, 0, 0, H / A.h, 0, 0);
+        ctx.setTransform(W2 / A.w, 0, 0, H / A.h, 0, 0);
         ctx.clearRect(0, 0, A.w, A.h);
         var a = 0.6 + (reduce ? 0 : ((now || t0) - t0) / 1e3 * 0.35);
         cells.forEach(function(c) {
           var base3 = c.occ ? 1 : 0.16;
-          projectCell(sub2, c, a, 0, function(px, py, depth, sign) {
+          projectCell(sub4, c, a, 0, function(px, py, depth, sign) {
             ctx.globalAlpha = base3 * (0.42 - 0.22 * depth);
             ctx.fillStyle = sign > 0 ? th.pos : th.neg;
             ctx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
@@ -17213,7 +20477,7 @@ function periodicRuntime(ROWS) {
         });
         ctx.globalAlpha = 1;
       }
-      raf = win.requestAnimationFrame(frame);
+      raf = win.requestAnimationFrame(frame3);
     }
     function tileOf(t) {
       var g = t && t.closest ? t.closest("[data-pt-z]") : null;
@@ -17471,11 +20735,11 @@ function harmonicsCore() {
     return r;
   }
   var NORMS = ["orthonormal", "4pi", "schmidt", "unnormalized"];
-  function normFactor(l, m, form, norm) {
+  function normFactor(l, m, form, norm3) {
     var am = Math.abs(m);
-    if (norm === "4pi") return Math.sqrt(4 * PI);
-    if (norm === "schmidt") return Math.sqrt(4 * PI / (2 * l + 1));
-    if (norm === "unnormalized") {
+    if (norm3 === "4pi") return Math.sqrt(4 * PI);
+    if (norm3 === "schmidt") return Math.sqrt(4 * PI / (2 * l + 1));
+    if (norm3 === "unnormalized") {
       var N3 = Math.sqrt((2 * l + 1) / (4 * PI) * factRatio(l, am));
       return 1 / (N3 * (form === "real" && am ? Math.SQRT2 : 1));
     }
@@ -17533,11 +20797,11 @@ function harmonicsCore() {
     return C2;
   }
   function capCoefs(theta0, phi0, alpha2, L) {
-    var c = Math.cos(alpha2), P = [1, c];
-    for (var l = 1; l <= L; l++) P[l + 1] = ((2 * l + 1) * c * P[l] - l * P[l - 1]) / (l + 1);
+    var c = Math.cos(alpha2), P2 = [1, c];
+    for (var l = 1; l <= L; l++) P2[l + 1] = ((2 * l + 1) * c * P2[l] - l * P2[l - 1]) / (l + 1);
     var C2 = coefs(L), y = legendre(L, Math.cos(theta0), Math.sin(theta0));
     for (l = 0; l <= L; l++) {
-      var al = 2 * PI * Math.sqrt((2 * l + 1) / (4 * PI)) * (l === 0 ? 1 - c : (P[l - 1] - P[l + 1]) / (2 * l + 1));
+      var al = 2 * PI * Math.sqrt((2 * l + 1) / (4 * PI)) * (l === 0 ? 1 - c : (P2[l - 1] - P2[l + 1]) / (2 * l + 1));
       var w = al * Math.sqrt(4 * PI / (2 * l + 1));
       for (var m = 0; m <= l; m++) {
         var k = idx(l, m), yy = w * y[k] * (m ? 2 : 1);
@@ -17670,7 +20934,7 @@ function harmonicsCore() {
       });
       return r2;
     }
-    function add2(a, b, sign) {
+    function add4(a, b, sign) {
       var r2 = lin([a.c[0] + sign * b.c[0], a.c[1] + sign * b.c[1]]);
       Object.keys(a.t).forEach(function(k) {
         r2.t[k] = a.t[k].slice();
@@ -17822,7 +21086,7 @@ function harmonicsCore() {
         var c = peek();
         if (c === "+" || c === "-") {
           pos++;
-          a = add2(a, term(), c === "+" ? 1 : -1);
+          a = add4(a, term(), c === "+" ? 1 : -1);
         } else return a;
       }
     }
@@ -17904,8 +21168,8 @@ function harmonicsCore() {
     var c = [];
     for (var j = 0; j <= l; j++) c.push(BigInt(0));
     for (var k = 0; 2 * k <= l; k++) {
-      var num8 = bfact(2 * l - 2 * k) / (bfact(k) * bfact(l - k) * bfact(l - 2 * k));
-      c[l - 2 * k] = (k % 2 ? -BigInt(1) : BigInt(1)) * num8;
+      var num9 = bfact(2 * l - 2 * k) / (bfact(k) * bfact(l - k) * bfact(l - 2 * k));
+      c[l - 2 * k] = (k % 2 ? -BigInt(1) : BigInt(1)) * num9;
     }
     for (var d = 0; d < m; d++) {
       var n = [];
@@ -17970,30 +21234,30 @@ function harmonicsCore() {
     gn /= gg;
     gd /= gg;
     var real = form === "real", two = real && am ? BigInt(2) : BigInt(1);
-    var num8, den, pp;
+    var num9, den, pp;
     var fr = { n: bfact(l - am), d: bfact(l + am) };
     if (conv.norm === "unnormalized") {
-      num8 = gn * gn;
+      num9 = gn * gn;
       den = gd * gd;
       pp = 0;
     } else if (conv.norm === "4pi") {
-      num8 = gn * gn * BigInt(2 * l + 1) * fr.n * two;
+      num9 = gn * gn * BigInt(2 * l + 1) * fr.n * two;
       den = gd * gd * fr.d;
       pp = 0;
     } else if (conv.norm === "schmidt") {
-      num8 = gn * gn * fr.n * two;
+      num9 = gn * gn * fr.n * two;
       den = gd * gd * fr.d;
       pp = 0;
     } else {
-      num8 = gn * gn * BigInt(2 * l + 1) * fr.n * two;
+      num9 = gn * gn * BigInt(2 * l + 1) * fr.n * two;
       den = BigInt(4) * gd * gd * fr.d;
       pp = -1;
     }
     if (!real && m > 0 && conv.cs && am % 2) sign = -sign;
-    var r = bgcd(num8, den);
-    num8 /= r;
+    var r = bgcd(num9, den);
+    num9 /= r;
     den /= r;
-    var sn = squareOut(num8), sd = squareOut(den);
+    var sn = squareOut(num9), sd = squareOut(den);
     var ra = sn.a, rb = sd.a, k = bgcd(ra, rb);
     ra /= k;
     rb /= k;
@@ -18043,7 +21307,7 @@ function harmonicsCore() {
     xy.forEach(function(t) {
       t[0] /= g;
     });
-    var P = pref({ n: g < BigInt(0) ? -g : g, d: BigInt(1) }), s = sign * (g < BigInt(0) ? -1 : 1);
+    var P2 = pref({ n: g < BigInt(0) ? -g : g, d: BigInt(1) }), s = sign * (g < BigInt(0) ? -1 : 1);
     var zr = [];
     for (var j = poly.length - 1; j >= 0; j--) if (poly[j]) zr.push([poly[j], j, l - am - j]);
     var zmin = Math.min.apply(null, zr.map(function(t) {
@@ -18070,7 +21334,7 @@ function harmonicsCore() {
     var numer = common + xyRest + zRest;
     if (!common && !(xyRest && zRest) && /^\([^()]*\)$/.test(numer)) numer = numer.slice(1, -1);
     var frac = l === 0 ? "" : "\\frac{" + (numer || "1") + "}{" + pw("r", l) + "}";
-    return (s < 0 ? "-" : "") + P.tex + (frac ? "\\," + frac : "");
+    return (s < 0 ? "-" : "") + P2.tex + (frac ? "\\," + frac : "");
   }
   function binom(n, k) {
     var r = 1;
@@ -18198,10 +21462,10 @@ function harmonicsCore() {
       }
     });
     for (var p2 = 0; p2 < n * 3; p2 += 3) {
-      var len2 = Math.hypot(nor[p2], nor[p2 + 1], nor[p2 + 2]) || 1;
-      nor[p2] /= len2;
-      nor[p2 + 1] /= len2;
-      nor[p2 + 2] /= len2;
+      var len4 = Math.hypot(nor[p2], nor[p2 + 1], nor[p2 + 2]) || 1;
+      nor[p2] /= len4;
+      nor[p2 + 1] /= len4;
+      nor[p2 + 2] /= len4;
     }
     return { pos, nor };
   }
@@ -18261,7 +21525,7 @@ function harmonicsRuntime(SH2) {
   var GL = /* @__PURE__ */ function() {
     var cv = null, gl = null, prog = null, U2 = {}, failed = false;
     var VS = "#version 300 es\nin vec3 aPos; in vec3 aNor; in vec2 aVal;\nuniform mat4 uView, uProj;\nout vec3 vN; out vec3 vV; out vec2 vVal;\nvoid main() { vec4 p = uView * vec4(aPos, 1.0); vV = p.xyz; vN = mat3(uView) * aNor; vVal = aVal; gl_Position = uProj * p; }";
-    var FS = "#version 300 es\nprecision highp float;\nin vec3 vN; in vec3 vV; in vec2 vVal;\nuniform int uMode; uniform vec3 uPos, uNeg, uMid, uSolid, uNodeCol, uZero;\nuniform float uLit, uNodes, uHue0, uL, uC;\nout vec4 o;\nvec3 lin(vec3 c) { return pow(c, vec3(2.2)); }\nvec3 oklch(float L, float C, float h) {\n  float a = C * cos(h), b = C * sin(h);\n  float l_ = L + 0.3963377774 * a + 0.2158037573 * b, m_ = L - 0.1055613458 * a - 0.0638541728 * b, s_ = L - 0.0894841775 * a - 1.2914855480 * b;\n  float l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_;\n  return clamp(vec3(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s), 0.0, 1.0);\n}\nvoid main() {\n  float re = vVal.x, im = vVal.y; vec3 col;\n  if (uMode == 0) col = lin(re >= 0.0 ? uPos : uNeg);\n  else if (uMode == 1) { float t = clamp(re, -1.0, 1.0); col = mix(lin(uMid), lin(t >= 0.0 ? uPos : uNeg), pow(abs(t), 0.8)); }\n  else if (uMode == 2 || uMode == 3) {\n    col = oklch(uL, uC, uHue0 + atan(im, re));\n    if (uMode == 3) col = mix(lin(uZero), col, smoothstep(0.0, 0.55, length(vVal)));\n  }\n  else if (uMode == 5) col = mix(lin(uMid), lin(uPos), pow(clamp(re, 0.0, 1.0), 0.8));\n  else col = lin(uSolid);\n  if (uNodes > 0.0) {\n    float q = (uMode == 2 || uMode == 3) ? length(vVal) : re;\n    float d = abs(q) / max(fwidth(q), 1e-7);\n    col = mix(col, lin(uNodeCol), (1.0 - smoothstep(uNodes * 0.5, uNodes * 0.5 + 1.0, d)) * 0.9);\n  }\n  if (uLit > 0.0) {\n    vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;\n    vec3 v = normalize(-vV), L1 = normalize(vec3(-0.45, 0.7, 0.6)), L2 = normalize(vec3(0.75, -0.25, 0.45));\n    float d1 = max(dot(n, L1), 0.0), d2 = max(dot(n, L2), 0.0);\n    float sp = pow(max(dot(n, normalize(L1 + v)), 0.0), 56.0);\n    vec3 shaded = col * (0.34 + 0.6 * d1 + 0.16 * d2) + vec3(0.2 * sp);\n    col = mix(col, shaded, uLit);\n  }\n  o = vec4(pow(col, vec3(1.0 / 2.2)), 1.0);\n}";
+    var FS2 = "#version 300 es\nprecision highp float;\nin vec3 vN; in vec3 vV; in vec2 vVal;\nuniform int uMode; uniform vec3 uPos, uNeg, uMid, uSolid, uNodeCol, uZero;\nuniform float uLit, uNodes, uHue0, uL, uC;\nout vec4 o;\nvec3 lin(vec3 c) { return pow(c, vec3(2.2)); }\nvec3 oklch(float L, float C, float h) {\n  float a = C * cos(h), b = C * sin(h);\n  float l_ = L + 0.3963377774 * a + 0.2158037573 * b, m_ = L - 0.1055613458 * a - 0.0638541728 * b, s_ = L - 0.0894841775 * a - 1.2914855480 * b;\n  float l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_;\n  return clamp(vec3(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s), 0.0, 1.0);\n}\nvoid main() {\n  float re = vVal.x, im = vVal.y; vec3 col;\n  if (uMode == 0) col = lin(re >= 0.0 ? uPos : uNeg);\n  else if (uMode == 1) { float t = clamp(re, -1.0, 1.0); col = mix(lin(uMid), lin(t >= 0.0 ? uPos : uNeg), pow(abs(t), 0.8)); }\n  else if (uMode == 2 || uMode == 3) {\n    col = oklch(uL, uC, uHue0 + atan(im, re));\n    if (uMode == 3) col = mix(lin(uZero), col, smoothstep(0.0, 0.55, length(vVal)));\n  }\n  else if (uMode == 5) col = mix(lin(uMid), lin(uPos), pow(clamp(re, 0.0, 1.0), 0.8));\n  else col = lin(uSolid);\n  if (uNodes > 0.0) {\n    float q = (uMode == 2 || uMode == 3) ? length(vVal) : re;\n    float d = abs(q) / max(fwidth(q), 1e-7);\n    col = mix(col, lin(uNodeCol), (1.0 - smoothstep(uNodes * 0.5, uNodes * 0.5 + 1.0, d)) * 0.9);\n  }\n  if (uLit > 0.0) {\n    vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;\n    vec3 v = normalize(-vV), L1 = normalize(vec3(-0.45, 0.7, 0.6)), L2 = normalize(vec3(0.75, -0.25, 0.45));\n    float d1 = max(dot(n, L1), 0.0), d2 = max(dot(n, L2), 0.0);\n    float sp = pow(max(dot(n, normalize(L1 + v)), 0.0), 56.0);\n    vec3 shaded = col * (0.34 + 0.6 * d1 + 0.16 * d2) + vec3(0.2 * sp);\n    col = mix(col, shaded, uLit);\n  }\n  o = vec4(pow(col, vec3(1.0 / 2.2)), 1.0);\n}";
     function init() {
       if (gl || failed) return !!gl;
       try {
@@ -18279,7 +21543,7 @@ function harmonicsRuntime(SH2) {
         };
         prog = gl.createProgram();
         gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
-        gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+        gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS2));
         gl.bindAttribLocation(prog, 0, "aPos");
         gl.bindAttribLocation(prog, 1, "aNor");
         gl.bindAttribLocation(prog, 2, "aVal");
@@ -18344,9 +21608,9 @@ function harmonicsRuntime(SH2) {
     }
     function render(ctx, w, h, dpr, passes) {
       if (!init()) return false;
-      var W = Math.max(1, Math.round(w * dpr)), H = Math.max(1, Math.round(h * dpr));
-      if (cv.width < W || cv.height < H) {
-        cv.width = Math.max(cv.width, W);
+      var W2 = Math.max(1, Math.round(w * dpr)), H = Math.max(1, Math.round(h * dpr));
+      if (cv.width < W2 || cv.height < H) {
+        cv.width = Math.max(cv.width, W2);
         cv.height = Math.max(cv.height, H);
       }
       gl.viewport(0, 0, cv.width, cv.height);
@@ -18355,16 +21619,16 @@ function harmonicsRuntime(SH2) {
       gl.enable(gl.DEPTH_TEST);
       gl.disable(gl.CULL_FACE);
       gl.useProgram(prog);
-      passes.forEach(function(P) {
-        var vx = Math.round(P.vp[0] * dpr), vw = Math.round(P.vp[2] * dpr), vh = Math.round(P.vp[3] * dpr);
-        var vy = H - Math.round(P.vp[1] * dpr) - vh;
+      passes.forEach(function(P2) {
+        var vx = Math.round(P2.vp[0] * dpr), vw = Math.round(P2.vp[2] * dpr), vh = Math.round(P2.vp[3] * dpr);
+        var vy = H - Math.round(P2.vp[1] * dpr) - vh;
         gl.enable(gl.SCISSOR_TEST);
         gl.scissor(vx, vy, vw, vh);
         gl.viewport(vx, vy, vw, vh);
         gl.clear(gl.DEPTH_BUFFER_BIT);
-        gl.uniformMatrix4fv(U2.uView, false, new Float32Array(P.cam.view));
-        gl.uniformMatrix4fv(U2.uProj, false, new Float32Array(P.cam.proj));
-        P.draws.forEach(function(d) {
+        gl.uniformMatrix4fv(U2.uView, false, new Float32Array(P2.cam.view));
+        gl.uniformMatrix4fv(U2.uProj, false, new Float32Array(P2.cam.proj));
+        P2.draws.forEach(function(d) {
           var s = d.style, c = s.colors;
           gl.uniform1i(U2.uMode, s.mode);
           gl.uniform1f(U2.uLit, s.lit);
@@ -18386,8 +21650,8 @@ function harmonicsRuntime(SH2) {
       gl.bindVertexArray(null);
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      ctx.drawImage(cv, 0, cv.height - H, W, H, 0, 0, W, H);
+      ctx.clearRect(0, 0, W2, H);
+      ctx.drawImage(cv, 0, cv.height - H, W2, H, 0, 0, W2, H);
       ctx.restore();
       return true;
     }
@@ -18469,12 +21733,12 @@ function harmonicsRuntime(SH2) {
   function pick(v, list, dflt) {
     return list.indexOf(v) >= 0 ? v : dflt;
   }
-  function num8(v, lo, hi, dflt) {
+  function num9(v, lo, hi, dflt) {
     v = +v;
     return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : dflt;
   }
   function int7(v, lo, hi, dflt) {
-    return Math.round(num8(v, lo, hi, dflt));
+    return Math.round(num9(v, lo, hi, dflt));
   }
   function clean2(o, base3) {
     var s = {};
@@ -18484,19 +21748,19 @@ function harmonicsRuntime(SH2) {
     s.form = pick(o.form, FORMS, base3.form);
     s.expr = typeof o.expr === "string" ? o.expr.slice(0, 2e3) : base3.expr;
     var c = o.cap || {}, bc = base3.cap;
-    s.cap = { theta: num8(c.theta, 0, 180, bc.theta), phi: num8(c.phi, -180, 360, bc.phi), radius: num8(c.radius, 1, 179, bc.radius), lmax: int7(c.lmax, 0, 60, bc.lmax) };
+    s.cap = { theta: num9(c.theta, 0, 180, bc.theta), phi: num9(c.phi, -180, 360, bc.phi), radius: num9(c.radius, 1, 179, bc.radius), lmax: int7(c.lmax, 0, 60, bc.lmax) };
     var k = o.sky || {}, bk = base3.sky;
-    s.sky = { seed: int7(k.seed, 1, 1e9, bk.seed), slope: num8(k.slope, 0, 6, bk.slope), lmax: int7(k.lmax, 2, 60, bk.lmax) };
+    s.sky = { seed: int7(k.seed, 1, 1e9, bk.seed), slope: num9(k.slope, 0, 6, bk.slope), lmax: int7(k.lmax, 2, 60, bk.lmax) };
     s.part = pick(o.part, PARTS, base3.part);
     s.view = pick(o.view, VIEWS, base3.view);
     s.tableMax = int7(o.tableMax, 0, 5, base3.tableMax);
     s.tableCell = pick(o.tableCell, ["lobes", "sphere"], base3.tableCell);
     s.projection = pick(o.projection, ["mollweide", "plate"], base3.projection);
     s.eastLeft = o.eastLeft === void 0 ? base3.eastLeft : !!o.eastLeft;
-    s.amplitude = num8(o.amplitude, 0.05, 0.6, base3.amplitude);
+    s.amplitude = num9(o.amplitude, 0.05, 0.6, base3.amplitude);
     s.motion = pick(o.motion, MOTIONS, base3.motion);
-    s.turn = num8(o.turn, -720, 720, base3.turn);
-    s.tilt = num8(o.tilt, -89, 89, base3.tilt);
+    s.turn = num9(o.turn, -720, 720, base3.turn);
+    s.tilt = num9(o.tilt, -89, 89, base3.tilt);
     s.nodes = o.nodes === void 0 ? base3.nodes : !!o.nodes;
     s.axes = o.axes === void 0 ? base3.axes : !!o.axes;
     return s;
@@ -18504,7 +21768,7 @@ function harmonicsRuntime(SH2) {
   function normalize(el) {
     el = el || {};
     var s = clean2(el, DEFAULTS2);
-    s.speed = num8(el.speed, 0.1, 4, 1);
+    s.speed = num9(el.speed, 0.1, 4, 1);
     s.key = el.key === void 0 ? true : !!el.key;
     s.label = pick(el.label, LABELS, "name");
     s.cs = el.cs !== false;
@@ -18613,25 +21877,25 @@ function harmonicsRuntime(SH2) {
     for (var k = 0; k < a.length; k++) o[k] = a[k] + (b[k] - a[k]) * u;
     return o;
   }
-  function axesMesh(len2) {
-    var key = len2.toFixed(2);
+  function axesMesh(len4) {
+    var key = len4.toFixed(2);
     if (GL.valid(axesMeshes[key])) return axesMeshes[key];
-    var P = [], N3 = [], I = [], seg = 14, rad = 75e-4 * len2, cone = 0.075 * len2, crad = 0.026 * len2;
-    function add2(d) {
+    var P2 = [], N3 = [], I = [], seg = 14, rad = 75e-4 * len4, cone = 0.075 * len4, crad = 0.026 * len4;
+    function add4(d) {
       var u = Math.abs(d[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1];
       var v = [d[1] * u[2] - d[2] * u[1], d[2] * u[0] - d[0] * u[2], d[0] * u[1] - d[1] * u[0]];
       u = [v[1] * d[2] - v[2] * d[1], v[2] * d[0] - v[0] * d[2], v[0] * d[1] - v[1] * d[0]];
-      var base3 = P.length / 3;
+      var base3 = P2.length / 3;
       for (var i = 0; i <= seg; i++) {
         var a = 2 * PI * i / seg, ca = Math.cos(a), sa = Math.sin(a);
         var nx = u[0] * ca + v[0] * sa, ny = u[1] * ca + v[1] * sa, nz = u[2] * ca + v[2] * sa;
-        [-len2, len2 - cone].forEach(function(t) {
-          P.push(d[0] * t + nx * rad, d[1] * t + ny * rad, d[2] * t + nz * rad);
+        [-len4, len4 - cone].forEach(function(t) {
+          P2.push(d[0] * t + nx * rad, d[1] * t + ny * rad, d[2] * t + nz * rad);
           N3.push(nx, ny, nz);
         });
-        P.push(d[0] * (len2 - cone) + nx * crad, d[1] * (len2 - cone) + ny * crad, d[2] * (len2 - cone) + nz * crad);
+        P2.push(d[0] * (len4 - cone) + nx * crad, d[1] * (len4 - cone) + ny * crad, d[2] * (len4 - cone) + nz * crad);
         N3.push(nx * 0.9 + d[0] * 0.4, ny * 0.9 + d[1] * 0.4, nz * 0.9 + d[2] * 0.4);
-        P.push(d[0] * len2, d[1] * len2, d[2] * len2);
+        P2.push(d[0] * len4, d[1] * len4, d[2] * len4);
         N3.push(nx * 0.9 + d[0] * 0.4, ny * 0.9 + d[1] * 0.4, nz * 0.9 + d[2] * 0.4);
       }
       for (i = 0; i < seg; i++) {
@@ -18639,10 +21903,10 @@ function harmonicsRuntime(SH2) {
         I.push(a0, a1, a0 + 1, a1, a1 + 1, a0 + 1, a0 + 2, a1 + 2, a0 + 3, a1 + 2, a1 + 3, a0 + 3);
       }
     }
-    add2([1, 0, 0]);
-    add2([0, 1, 0]);
-    add2([0, 0, 1]);
-    return axesMeshes[key] = GL.mesh(new Float32Array(P), new Float32Array(N3), new Float32Array(P.length / 3 * 2), new Uint32Array(I));
+    add4([1, 0, 0]);
+    add4([0, 1, 0]);
+    add4([0, 0, 1]);
+    return axesMeshes[key] = GL.mesh(new Float32Array(P2), new Float32Array(N3), new Float32Array(P2.length / 3 * 2), new Uint32Array(I));
   }
   var FOV = 24 * DEG;
   function camera(turn, tilt, R2, w, h) {
@@ -18666,15 +21930,15 @@ function harmonicsRuntime(SH2) {
   function draw(canvas, pic, o) {
     o = o || {};
     var w = o.w, h = o.h, dpr = o.dpr || 1;
-    var W = Math.max(1, Math.round(w * dpr)), H = Math.max(1, Math.round(h * dpr));
-    if (canvas.width !== W || canvas.height !== H) {
-      canvas.width = W;
+    var W2 = Math.max(1, Math.round(w * dpr)), H = Math.max(1, Math.round(h * dpr));
+    if (canvas.width !== W2 || canvas.height !== H) {
+      canvas.width = W2;
       canvas.height = H;
     }
     var ctx = canvas.getContext("2d");
     if (!ctx) return false;
     if (!pic || pic.error) {
-      ctx.clearRect(0, 0, W, H);
+      ctx.clearRect(0, 0, W2, H);
       return true;
     }
     var s = pic.s, th = THEMES2[s.theme] || THEMES2.dark, t = o.t || 0;
@@ -18691,9 +21955,9 @@ function harmonicsRuntime(SH2) {
     };
     if (!from) return one(ctx, pic);
     if (sameKind(from, pic)) return one(ctx, pic, from, u);
-    var a = scratch(0, W, H), b = scratch(1, W, H);
+    var a = scratch(0, W2, H), b = scratch(1, W2, H);
     if (!one(a.getContext("2d"), from) || !one(b.getContext("2d"), pic)) return false;
-    ctx.clearRect(0, 0, W, H);
+    ctx.clearRect(0, 0, W2, H);
     ctx.globalAlpha = 1 - u;
     ctx.drawImage(a, 0, 0);
     ctx.globalAlpha = u;
@@ -18709,9 +21973,9 @@ function harmonicsRuntime(SH2) {
     return a.view !== "table" && b.view !== "table" && a.view === "map" === (b.view === "map") && a.G.key === b.G.key && (a.view !== "map" || a.s.projection === b.s.projection && a.s.eastLeft === b.s.eastLeft);
   }
   var scratches = [];
-  function scratch(i, W, H) {
+  function scratch(i, W2, H) {
     var c = scratches[i] || (scratches[i] = document.createElement("canvas"));
-    c.width = W;
+    c.width = W2;
     c.height = H;
     return c;
   }
@@ -18786,16 +22050,16 @@ function harmonicsRuntime(SH2) {
       if (i >= 0) cellMeshes.splice(i, 1);
     });
   }
-  var SERIF = '"KaTeX_Main", "STIX Two Text", "Times New Roman", Times, serif';
-  function overlayAxes(ctx, cam, vp, len2, dpr, th, size) {
+  var SERIF2 = '"KaTeX_Main", "STIX Two Text", "Times New Roman", Times, serif';
+  function overlayAxes(ctx, cam, vp, len4, dpr, th, size) {
     ctx.save();
     ctx.scale(dpr, dpr);
     ctx.fillStyle = th.muted;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = "italic " + Math.max(10, Math.min(24, size * 0.045)).toFixed(1) + "px " + SERIF;
+    ctx.font = "italic " + Math.max(10, Math.min(24, size * 0.045)).toFixed(1) + "px " + SERIF2;
     [["x", [1, 0, 0]], ["y", [0, 1, 0]], ["z", [0, 0, 1]]].forEach(function(a) {
-      var tip = toScreen(cam, [a[1][0] * len2, a[1][1] * len2, a[1][2] * len2], vp), o = toScreen(cam, [0, 0, 0], vp);
+      var tip = toScreen(cam, [a[1][0] * len4, a[1][1] * len4, a[1][2] * len4], vp), o = toScreen(cam, [0, 0, 0], vp);
       var dx = tip[0] - o[0], dy = tip[1] - o[1], d = Math.hypot(dx, dy) || 1, off = Math.max(8, size * 0.03);
       ctx.fillText(a[0], tip[0] + dx / d * off, tip[1] + dy / d * off);
     });
@@ -18848,7 +22112,7 @@ function harmonicsRuntime(SH2) {
     ctx.globalAlpha = 1;
     var fs = Math.max(9, Math.min(16, vp[3] * 0.04));
     ctx.fillStyle = th.muted;
-    ctx.font = "italic " + fs.toFixed(1) + "px " + SERIF;
+    ctx.font = "italic " + fs.toFixed(1) + "px " + SERIF2;
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
     var e = pt(0, 0);
@@ -18859,7 +22123,7 @@ function harmonicsRuntime(SH2) {
     ctx.save();
     ctx.scale(dpr, dpr);
     var k = Math.max(0.6, Math.min(1.8, Math.min(w, h) / 320)), x = w - 10 * k, y = top ? 34 * k : h - 12 * k, fs = 11 * k;
-    ctx.font = fs.toFixed(1) + "px " + SERIF;
+    ctx.font = fs.toFixed(1) + "px " + SERIF2;
     ctx.textBaseline = "middle";
     ctx.fillStyle = th.muted;
     if (mode === 0) {
@@ -18932,24 +22196,24 @@ function harmonicsRuntime(SH2) {
     return t.replace(/\^\{?2\}?/g, "²").replace(/\^\{?3\}?/g, "³").replace(/-/g, "−").replace(/[{}]/g, "");
   }
   function drawName(ctx, x, y, form, l, m, size, color) {
-    var base3, sub2, sup = "";
+    var base3, sub4, sup = "";
     var orb = form === "real" ? SH2.orbitalTex(l, m) : null;
     if (orb) {
       base3 = orb[0];
-      sub2 = uni(orb.slice(2));
+      sub4 = uni(orb.slice(2));
     } else if (form === "real") {
       base3 = "Y";
-      sub2 = l + "," + String(m).replace("-", "−");
+      sub4 = l + "," + String(m).replace("-", "−");
     } else {
       base3 = "Y";
-      sub2 = String(l);
+      sub4 = String(l);
       sup = String(m).replace("-", "−");
     }
-    var big = "italic " + size.toFixed(1) + "px " + SERIF, small = (orb ? "italic " : "") + (size * 0.68).toFixed(1) + "px " + SERIF;
+    var big = "italic " + size.toFixed(1) + "px " + SERIF2, small = (orb ? "italic " : "") + (size * 0.68).toFixed(1) + "px " + SERIF2;
     ctx.font = big;
     var bw = ctx.measureText(base3).width;
     ctx.font = small;
-    var sw = Math.max(ctx.measureText(sub2).width, ctx.measureText(sup).width);
+    var sw = Math.max(ctx.measureText(sub4).width, ctx.measureText(sup).width);
     var x0 = x - (bw + sw + 1) / 2;
     ctx.fillStyle = color;
     ctx.textAlign = "left";
@@ -18957,7 +22221,7 @@ function harmonicsRuntime(SH2) {
     ctx.font = big;
     ctx.fillText(base3, x0, y + size * 0.3);
     ctx.font = small;
-    ctx.fillText(sub2, x0 + bw + 1, y + size * 0.52);
+    ctx.fillText(sub4, x0 + bw + 1, y + size * 0.52);
     if (sup) ctx.fillText(sup, x0 + bw + 1, y - size * 0.12);
   }
   function labelTex(s) {
@@ -19186,14 +22450,14 @@ function harmonicsRuntime(SH2) {
     if (state.label !== "none" && state.source === "single" && state.view !== "table") {
       var name50 = state.part === "re" ? "Re " : state.part === "im" ? "Im " : "";
       ctx.fillStyle = th.fg;
-      ctx.font = fs + "px " + SERIF;
+      ctx.font = fs + "px " + SERIF2;
       ctx.textBaseline = "alphabetic";
       ctx.fillText(name50, w * 0.015, fs * 1.2);
       drawName(ctx, w * 0.015 + ctx.measureText(name50).width + fs * 0.45, fs * 0.95, state.form, state.l, state.m, fs, th.fg);
     }
     if (state.caption) {
       ctx.fillStyle = th.fg;
-      ctx.font = Math.max(10, h * 0.055) + "px " + SERIF;
+      ctx.font = Math.max(10, h * 0.055) + "px " + SERIF2;
       ctx.textAlign = "center";
       ctx.textBaseline = "bottom";
       ctx.fillText(state.caption, w / 2, h - 2);
@@ -19308,7 +22572,7 @@ var DEFAULT_SIZES = {
   h2Size: BODY_SIZE * HEADING_SCALE.h2,
   h3Size: BODY_SIZE * HEADING_SCALE.h3
 };
-var FONT = /^[\w\s,'"-]{1,200}$/;
+var FONT2 = /^[\w\s,'"-]{1,200}$/;
 function cleanTextStyles(styles) {
   if (!styles || typeof styles !== "object") return null;
   const out = {};
@@ -19317,7 +22581,7 @@ function cleanTextStyles(styles) {
     if (styles[key] != null && styles[key] !== "" && Number.isFinite(n) && n >= MIN_SIZE && n <= MAX_SIZE) out[key] = Math.round(n * 10) / 10;
   }
   const font = typeof styles.headingFont === "string" ? styles.headingFont.trim() : "";
-  if (font && FONT.test(font)) out.headingFont = font;
+  if (font && FONT2.test(font)) out.headingFont = font;
   const weight = Number(styles.headingWeight);
   if (HEADING_WEIGHTS.includes(weight)) out.headingWeight = weight;
   return Object.keys(out).length ? out : null;
@@ -20763,8 +24027,8 @@ function createParser(config) {
     cmpChar(offset, charCode) {
       return cmpChar(source, offset, charCode);
     },
-    cmpStr(offsetStart, offsetEnd, str7) {
-      return cmpStr(source, offsetStart, offsetEnd, str7);
+    cmpStr(offsetStart, offsetEnd, str8) {
+      return cmpStr(source, offsetStart, offsetEnd, str8);
     },
     consume(tokenType) {
       const start = this.tokenStart;
@@ -22238,9 +25502,9 @@ __export(Declaration_exports, {
 
 // node_modules/css-tree/lib/utils/names.js
 var HYPHENMINUS3 = 45;
-function isCustomProperty(str7, offset) {
+function isCustomProperty(str8, offset) {
   offset = offset || 0;
-  return str7.length - offset >= 2 && str7.charCodeAt(offset) === HYPHENMINUS3 && str7.charCodeAt(offset + 1) === HYPHENMINUS3;
+  return str8.length - offset >= 2 && str8.charCodeAt(offset) === HYPHENMINUS3 && str8.charCodeAt(offset + 1) === HYPHENMINUS3;
 }
 
 // node_modules/css-tree/lib/syntax/node/Declaration.js
@@ -23612,45 +26876,45 @@ __export(String_exports, {
 var REVERSE_SOLIDUS = 92;
 var QUOTATION_MARK = 34;
 var APOSTROPHE = 39;
-function decode(str7) {
-  const len2 = str7.length;
-  const firstChar = str7.charCodeAt(0);
+function decode(str8) {
+  const len4 = str8.length;
+  const firstChar = str8.charCodeAt(0);
   const start = firstChar === QUOTATION_MARK || firstChar === APOSTROPHE ? 1 : 0;
-  const end = start === 1 && len2 > 1 && str7.charCodeAt(len2 - 1) === firstChar ? len2 - 2 : len2 - 1;
+  const end = start === 1 && len4 > 1 && str8.charCodeAt(len4 - 1) === firstChar ? len4 - 2 : len4 - 1;
   let decoded = "";
   for (let i = start; i <= end; i++) {
-    let code2 = str7.charCodeAt(i);
+    let code2 = str8.charCodeAt(i);
     if (code2 === REVERSE_SOLIDUS) {
       if (i === end) {
-        if (i !== len2 - 1) {
-          decoded = str7.substr(i + 1);
+        if (i !== len4 - 1) {
+          decoded = str8.substr(i + 1);
         }
         break;
       }
-      code2 = str7.charCodeAt(++i);
+      code2 = str8.charCodeAt(++i);
       if (isValidEscape(REVERSE_SOLIDUS, code2)) {
         const escapeStart = i - 1;
-        const escapeEnd = consumeEscaped(str7, escapeStart);
+        const escapeEnd = consumeEscaped(str8, escapeStart);
         i = escapeEnd - 1;
-        decoded += decodeEscaped(str7.substring(escapeStart + 1, escapeEnd));
+        decoded += decodeEscaped(str8.substring(escapeStart + 1, escapeEnd));
       } else {
-        if (code2 === 13 && str7.charCodeAt(i + 1) === 10) {
+        if (code2 === 13 && str8.charCodeAt(i + 1) === 10) {
           i++;
         }
       }
     } else {
-      decoded += str7[i];
+      decoded += str8[i];
     }
   }
   return decoded;
 }
-function encode(str7, apostrophe) {
+function encode(str8, apostrophe) {
   const quote = apostrophe ? "'" : '"';
   const quoteCode = apostrophe ? APOSTROPHE : QUOTATION_MARK;
   let encoded = "";
   let wsBeforeHexIsNeeded = false;
-  for (let i = 0; i < str7.length; i++) {
-    const code2 = str7.charCodeAt(i);
+  for (let i = 0; i < str8.length; i++) {
+    const code2 = str8.charCodeAt(i);
     if (code2 === 0) {
       encoded += "�";
       continue;
@@ -23661,13 +26925,13 @@ function encode(str7, apostrophe) {
       continue;
     }
     if (code2 === quoteCode || code2 === REVERSE_SOLIDUS) {
-      encoded += "\\" + str7.charAt(i);
+      encoded += "\\" + str8.charAt(i);
       wsBeforeHexIsNeeded = false;
     } else {
       if (wsBeforeHexIsNeeded && (isHexDigit(code2) || isWhiteSpace(code2))) {
         encoded += " ";
       }
-      encoded += str7.charAt(i);
+      encoded += str8.charAt(i);
       wsBeforeHexIsNeeded = false;
     }
   }
@@ -23842,26 +27106,26 @@ var PLUSSIGN6 = 43;
 var HYPHENMINUS4 = 45;
 var QUESTIONMARK = 63;
 function eatHexSequence(offset, allowDash) {
-  let len2 = 0;
+  let len4 = 0;
   for (let pos = this.tokenStart + offset; pos < this.tokenEnd; pos++) {
     const code2 = this.charCodeAt(pos);
-    if (code2 === HYPHENMINUS4 && allowDash && len2 !== 0) {
-      eatHexSequence.call(this, offset + len2 + 1, false);
+    if (code2 === HYPHENMINUS4 && allowDash && len4 !== 0) {
+      eatHexSequence.call(this, offset + len4 + 1, false);
       return -1;
     }
     if (!isHexDigit(code2)) {
       this.error(
-        allowDash && len2 !== 0 ? "Hyphen minus" + (len2 < 6 ? " or hex digit" : "") + " is expected" : len2 < 6 ? "Hex digit is expected" : "Unexpected input",
+        allowDash && len4 !== 0 ? "Hyphen minus" + (len4 < 6 ? " or hex digit" : "") + " is expected" : len4 < 6 ? "Hex digit is expected" : "Unexpected input",
         pos
       );
     }
-    if (++len2 > 6) {
+    if (++len4 > 6) {
       this.error("Too many hex digits", pos);
     }
     ;
   }
   this.next();
-  return len2;
+  return len4;
 }
 function eatQuestionMarkSequence(max) {
   let count = 0;
@@ -23949,48 +27213,48 @@ var QUOTATION_MARK2 = 34;
 var APOSTROPHE2 = 39;
 var LEFTPARENTHESIS = 40;
 var RIGHTPARENTHESIS = 41;
-function decode2(str7) {
-  const len2 = str7.length;
+function decode2(str8) {
+  const len4 = str8.length;
   let start = 4;
-  let end = str7.charCodeAt(len2 - 1) === RIGHTPARENTHESIS ? len2 - 2 : len2 - 1;
+  let end = str8.charCodeAt(len4 - 1) === RIGHTPARENTHESIS ? len4 - 2 : len4 - 1;
   let decoded = "";
-  while (start < end && isWhiteSpace(str7.charCodeAt(start))) {
+  while (start < end && isWhiteSpace(str8.charCodeAt(start))) {
     start++;
   }
-  while (start < end && isWhiteSpace(str7.charCodeAt(end))) {
+  while (start < end && isWhiteSpace(str8.charCodeAt(end))) {
     end--;
   }
   for (let i = start; i <= end; i++) {
-    let code2 = str7.charCodeAt(i);
+    let code2 = str8.charCodeAt(i);
     if (code2 === REVERSE_SOLIDUS2) {
       if (i === end) {
-        if (i !== len2 - 1) {
-          decoded = str7.substr(i + 1);
+        if (i !== len4 - 1) {
+          decoded = str8.substr(i + 1);
         }
         break;
       }
-      code2 = str7.charCodeAt(++i);
+      code2 = str8.charCodeAt(++i);
       if (isValidEscape(REVERSE_SOLIDUS2, code2)) {
         const escapeStart = i - 1;
-        const escapeEnd = consumeEscaped(str7, escapeStart);
+        const escapeEnd = consumeEscaped(str8, escapeStart);
         i = escapeEnd - 1;
-        decoded += decodeEscaped(str7.substring(escapeStart + 1, escapeEnd));
+        decoded += decodeEscaped(str8.substring(escapeStart + 1, escapeEnd));
       } else {
-        if (code2 === 13 && str7.charCodeAt(i + 1) === 10) {
+        if (code2 === 13 && str8.charCodeAt(i + 1) === 10) {
           i++;
         }
       }
     } else {
-      decoded += str7[i];
+      decoded += str8[i];
     }
   }
   return decoded;
 }
-function encode2(str7) {
+function encode2(str8) {
   let encoded = "";
   let wsBeforeHexIsNeeded = false;
-  for (let i = 0; i < str7.length; i++) {
-    const code2 = str7.charCodeAt(i);
+  for (let i = 0; i < str8.length; i++) {
+    const code2 = str8.charCodeAt(i);
     if (code2 === 0) {
       encoded += "�";
       continue;
@@ -24001,13 +27265,13 @@ function encode2(str7) {
       continue;
     }
     if (code2 === SPACE || code2 === REVERSE_SOLIDUS2 || code2 === QUOTATION_MARK2 || code2 === APOSTROPHE2 || code2 === LEFTPARENTHESIS || code2 === RIGHTPARENTHESIS) {
-      encoded += "\\" + str7.charAt(i);
+      encoded += "\\" + str8.charAt(i);
       wsBeforeHexIsNeeded = false;
     } else {
       if (wsBeforeHexIsNeeded && isHexDigit(code2)) {
         encoded += " ";
       }
-      encoded += str7.charAt(i);
+      encoded += str8.charAt(i);
       wsBeforeHexIsNeeded = false;
     }
   }
@@ -24950,7 +28214,7 @@ function scopeThemeCss(source) {
           kept.push(node);
         } else if (/^(-webkit-)?keyframes$/.test(name50) && node.block && keyframes.has(generator_default2(node.prelude).trim())) {
           node.prelude = { type: "Raw", value: keyframes.get(generator_default2(node.prelude).trim()) };
-          for (const frame of node.block.children.toArray()) if (frame.block) cleanBlock(frame.block);
+          for (const frame3 of node.block.children.toArray()) if (frame3.block) cleanBlock(frame3.block);
           kept.push(node);
         } else if (name50 === "import" && node.prelude) {
           let url = "";
@@ -25019,7 +28283,8 @@ var THEME_LIST = [
   { id: "parallax", label: "Parallax", background: "#fafaf7", text: "#2e2e31", heading: "#0c0c0d", link: "#1a56e8", accent: "#ee2b2b", dark: false, reveal: "white", font: "Inter, sans-serif", textStyles: { bodySize: 26, h1Size: 72, h2Size: 44, h3Size: 30, headingFont: "Archivo, sans-serif", headingWeight: 800 }, note: "Parallax’s own look: ink on paper, the red and blue of 3D glasses as stereo fringes, title and section slides in ink with red and blue edges, the mark, Archivo headings" },
   { id: "fabrica", label: "Fabrica", background: "#f6f0e4", backgroundCss: "radial-gradient(130% 125% at 50% 42%, #f6f0e4 58%, #ebe0ca)", text: "#3b2f26", heading: "#2a1f17", link: "#2c5a85", accent: "#a8322a", dark: false, reveal: "white", font: "'Source Sans 3', sans-serif", textStyles: { bodySize: 26, h1Size: 64, h2Size: 46, h3Size: 30, headingFont: "'EB Garamond', Georgia, serif", headingWeight: 600 }, note: "Anatomy as the plates of an atlas: sepia on vellum inside a double rule, an engraved nerve, artery and vein on the title slide, label-leader bullets, Latin names in italic, a clinical-note quote, EB Garamond headings" },
   { id: "manifest", label: "Manifest", background: "#f3f2ee", text: "#26343f", heading: "#0e2233", link: "#1d5fae", accent: "#e8590c", dark: false, reveal: "white", font: "'IBM Plex Sans', sans-serif", textStyles: { bodySize: 26, h1Size: 76, h2Size: 50, h3Size: 32, headingFont: "'Big Shoulders Display', sans-serif", headingWeight: 800 }, note: "International supply chains and logistics: a world map of shipping lanes on the title slide and a container ship at a night terminal on section slides, both moving when presented; a container train under titles, container bullets, milestone lists, a split-flap Big Number, a tracking footer" },
-  { id: "regolith", label: "Regolith", background: "#f4f1eb", text: "#34303f", heading: "#1d1a2b", link: "#2a6f97", accent: "#d9541e", dark: false, reveal: "white", font: "'IBM Plex Sans', sans-serif", textStyles: { bodySize: 26, h1Size: 70, h2Size: 46, h3Size: 30, headingFont: "'Space Grotesk', sans-serif", headingWeight: 700 }, note: "Planetary science, surface to core: a planet cut away to its core on the title slide and a planet’s limb with a probe on its parachute on section slides, both moving when presented; a crater profile under titles, lit-planet bullets, numbered lists as a stratigraphic column, an orbiting Big Number, a core-sample footer" }
+  { id: "regolith", label: "Regolith", background: "#f4f1eb", text: "#34303f", heading: "#1d1a2b", link: "#2a6f97", accent: "#d9541e", dark: false, reveal: "white", font: "'IBM Plex Sans', sans-serif", textStyles: { bodySize: 26, h1Size: 70, h2Size: 46, h3Size: 30, headingFont: "'Space Grotesk', sans-serif", headingWeight: 700 }, note: "Planetary science, surface to core: a planet cut away to its core on the title slide and a planet’s limb with a probe on its parachute on section slides, both moving when presented; a crater profile under titles, lit-planet bullets, numbered lists as a stratigraphic column, an orbiting Big Number, a core-sample footer" },
+  { id: "equilibrium", label: "Equilibrium", background: "#fbf9f4", text: "#26323d", heading: "#13212e", link: "#1d6fb8", accent: "#d9502f", dark: false, reveal: "white", font: "'Source Sans 3', sans-serif", textStyles: { bodySize: 27, h1Size: 68, h2Size: 44, h3Size: 30, headingFont: "'Libre Franklin', sans-serif", headingWeight: 800 }, note: "Supply and demand, for economics: a market with its surplus shaded on the title slide and a price settling on its equilibrium on section slides, both drawn in when presented; price and quantity axes around content slides, crossing curves under titles, price-tag kickers and numbered lists, demand and supply colors for comparisons, a Big Number on a price tag, a bar per section in the footer" }
 ];
 var THEMES = Object.fromEntries(THEME_LIST.map((t) => [t.id, t]));
 var THEME_COLOR_KEYS = ["background", "text", "heading", "link", "accent"];
@@ -25037,39 +28302,39 @@ function cleanThemeColors(colors) {
 // client/src/utils/customTheme.js
 var MAX_THEME_NAME = 80;
 var MAX_LIBRARY_THEMES = 100;
-var FONT2 = /^[\w\s,'"-]{1,200}$/;
+var FONT3 = /^[\w\s,'"-]{1,200}$/;
 var ThemeDocError = class extends Error {
 };
-var fail2 = (message) => {
+var fail3 = (message) => {
   throw new ThemeDocError(message);
 };
 function cleanThemeDoc(input) {
-  if (!input || typeof input !== "object" || Array.isArray(input)) fail2("A theme must be an object.");
+  if (!input || typeof input !== "object" || Array.isArray(input)) fail3("A theme must be an object.");
   const name50 = typeof input.name === "string" ? input.name.replace(/\s+/g, " ").trim() : "";
-  if (!name50) fail2("A theme needs a name.");
-  if (name50.length > MAX_THEME_NAME) fail2(`A theme's name can be up to ${MAX_THEME_NAME} characters.`);
+  if (!name50) fail3("A theme needs a name.");
+  if (name50.length > MAX_THEME_NAME) fail3(`A theme's name can be up to ${MAX_THEME_NAME} characters.`);
   const base3 = typeof input.base === "string" && Object.prototype.hasOwnProperty.call(THEMES, input.base) ? input.base : null;
-  if (!base3) fail2(`A theme's base must be one of: ${Object.keys(THEMES).join(", ")}.`);
+  if (!base3) fail3(`A theme's base must be one of: ${Object.keys(THEMES).join(", ")}.`);
   const doc = { name: name50, base: base3 };
   if (input.colors != null) {
     const colors = cleanThemeColors(input.colors);
     const given = typeof input.colors === "object" ? Object.keys(input.colors).filter((k) => input.colors[k] != null && input.colors[k] !== "") : [];
-    if (given.length && (!colors || Object.keys(colors).length !== given.length)) fail2("A theme's colors must be background, text, heading, link and accent, each a hex or rgb() color.");
+    if (given.length && (!colors || Object.keys(colors).length !== given.length)) fail3("A theme's colors must be background, text, heading, link and accent, each a hex or rgb() color.");
     if (colors) doc.colors = colors;
   }
   if (input.font != null && input.font !== "") {
-    if (typeof input.font !== "string" || !FONT2.test(input.font.trim())) fail2(`A theme's font must be a CSS font family list, such as "Georgia, serif".`);
+    if (typeof input.font !== "string" || !FONT3.test(input.font.trim())) fail3(`A theme's font must be a CSS font family list, such as "Georgia, serif".`);
     doc.font = input.font.trim();
   }
   if (input.textStyles != null) {
     const styles = cleanTextStyles(input.textStyles);
     const given = typeof input.textStyles === "object" ? Object.keys(input.textStyles).filter((k) => input.textStyles[k] != null && input.textStyles[k] !== "") : [];
-    if (given.length && (!styles || Object.keys(styles).length !== given.length)) fail2("A theme's text styles must be sizes from 8 to 300 px, a heading font and a weight from 400 to 900.");
+    if (given.length && (!styles || Object.keys(styles).length !== given.length)) fail3("A theme's text styles must be sizes from 8 to 300 px, a heading font and a weight from 400 to 900.");
     if (styles) doc.textStyles = styles;
   }
   if (input.css != null && input.css !== "") {
-    if (typeof input.css !== "string") fail2("A theme's css must be text.");
-    if (input.css.length > MAX_THEME_CSS) fail2(`A theme's stylesheet can be up to ${MAX_THEME_CSS} characters.`);
+    if (typeof input.css !== "string") fail3("A theme's css must be text.");
+    if (input.css.length > MAX_THEME_CSS) fail3(`A theme's stylesheet can be up to ${MAX_THEME_CSS} characters.`);
     if (input.css.trim()) doc.css = input.css;
   }
   return doc;
@@ -25395,13 +28660,13 @@ function styleOf2(el) {
 }
 function shapeOf(el) {
   const tag = el.localName;
-  const num8 = (a) => parseFloat(el.getAttribute(a)) || 0;
+  const num9 = (a) => parseFloat(el.getAttribute(a)) || 0;
   if (tag === "path") return parsePathData(el.getAttribute("d") || "");
   if (tag === "rect") {
-    const x = num8("x"), y = num8("y"), w = num8("width"), h = num8("height");
+    const x = num9("x"), y = num9("y"), w = num9("width"), h = num9("height");
     return { segs: [[[x, y], [x + w, y], [x + w, y + h], [x, y + h]]], closed: true, curves: 0 };
   }
-  if (tag === "line") return { segs: [[[num8("x1"), num8("y1")], [num8("x2"), num8("y2")]]], closed: false, curves: 0 };
+  if (tag === "line") return { segs: [[[num9("x1"), num9("y1")], [num9("x2"), num9("y2")]]], closed: false, curves: 0 };
   if (tag === "polyline" || tag === "polygon") {
     const v = (el.getAttribute("points") || "").trim().split(/[\s,]+/).map(Number);
     const pts = [];
@@ -25409,7 +28674,7 @@ function shapeOf(el) {
     return { segs: [pts], closed: tag === "polygon", curves: 0 };
   }
   if (tag === "circle" || tag === "ellipse") {
-    const cx = num8("cx"), cy = num8("cy"), rx = tag === "circle" ? num8("r") : num8("rx"), ry = tag === "circle" ? num8("r") : num8("ry");
+    const cx = num9("cx"), cy = num9("cy"), rx = tag === "circle" ? num9("r") : num9("rx"), ry = tag === "circle" ? num9("r") : num9("ry");
     return { segs: [[[cx + rx, cy], [cx, cy + ry], [cx - rx, cy], [cx, cy - ry]]], closed: true, curves: 4 };
   }
   return null;
@@ -25850,11 +29115,11 @@ function labelsOf(drawing, panels, ids, { texts = [], outer = null } = {}) {
       ["ylabel2", twin ? twin.yLabelText : w.y2],
       ["xlabel2", twin ? twin.xLabelText : null]
     ];
-    for (const [kind, t] of found) add2(kind, t, box, ids ? ids[i] : null);
+    for (const [kind, t] of found) add4(kind, t, box, ids ? ids[i] : null);
   });
-  if (sup) add2("suptitle", sup, { x0: 0, y0: 0, x1: drawing.width || 0, y1: drawing.height || 0 }, null);
+  if (sup) add4("suptitle", sup, { x0: 0, y0: 0, x1: drawing.width || 0, y1: drawing.height || 0 }, null);
   return out.map(({ t, ...rest }) => rest);
-  function add2(kind, t, box, panel) {
+  function add4(kind, t, box, panel) {
     if (!t || !t.s || out.some((o) => o.t === t)) return;
     const entry = {
       t,
@@ -25889,9 +29154,9 @@ function labelsOf(drawing, panels, ids, { texts = [], outer = null } = {}) {
 function alignOf(t, box) {
   const a = (t.angle || 0) * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a);
   const along2 = (x, y) => x * dx + y * dy;
-  const start = along2(t.x, t.y), len2 = t.w || 0;
+  const start = along2(t.x, t.y), len4 = t.w || 0;
   const ends = [along2(box.x0, box.y0), along2(box.x1, box.y1)].sort((p, q) => p - q);
-  const marks = { start: [start, ends[0]], center: [start + len2 / 2, (ends[0] + ends[1]) / 2], end: [start + len2, ends[1]] };
+  const marks = { start: [start, ends[0]], center: [start + len4 / 2, (ends[0] + ends[1]) / 2], end: [start + len4, ends[1]] };
   let best = "center", gap = Math.abs(marks.center[0] - marks.center[1]) - 1;
   for (const k of ["start", "end"]) {
     const g = Math.abs(marks[k][0] - marks[k][1]);
@@ -26270,14 +29535,14 @@ function ticksOf(d, box, texts) {
   const rows = { x: /* @__PURE__ */ new Map(), y: /* @__PURE__ */ new Map() };
   for (const s of strokes) {
     const [[ax, ay], [bx, by]] = s;
-    const len2 = Math.hypot(bx - ax, by - ay);
+    const len4 = Math.hypot(bx - ax, by - ay);
     const upright = Math.abs(ax - bx) < 0.01, level2 = Math.abs(ay - by) < 0.01;
     if (upright && ax >= box.x0 - 1 && ax <= box.x1 + 1) {
       if (Math.min(ay, by) <= box.y0 + 1 && Math.max(ay, by) >= box.y1 - 1) {
         places.x.push(ax);
         continue;
       }
-      if (len2 > TICK_MAX) continue;
+      if (len4 > TICK_MAX) continue;
       for (const y2 of [ay, by]) if (y2 <= box.y0 + EDGE || y2 >= box.y1 - EDGE) {
         const k = y2.toFixed(1);
         if (!rows.x.has(k)) rows.x.set(k, []);
@@ -26288,7 +29553,7 @@ function ticksOf(d, box, texts) {
         places.y.push(ay);
         continue;
       }
-      if (len2 > TICK_MAX) continue;
+      if (len4 > TICK_MAX) continue;
       for (const x2 of [ax, bx]) if (x2 <= box.x0 + EDGE || x2 >= box.x1 - EDGE) {
         const k = x2.toFixed(1);
         if (!rows.y.has(k)) rows.y.set(k, []);
@@ -26452,10 +29717,10 @@ function legendOf(d, box, texts, axesId) {
   const ours = (it) => it.role === "legend" && (!axesId || it.axes === axesId);
   const own = [...d.paths || [], ...d.marks || []].filter(ours);
   if (own.length) {
-    const frame = own.find((p) => p.segs && p.fill && p.segs.length === 1 && p.segs[0].length >= 4);
+    const frame3 = own.find((p) => p.segs && p.fill && p.segs.length === 1 && p.segs[0].length >= 4);
     const words2 = (d.texts || []).filter(ours).flatMap((t) => [[t.x, t.y], [t.x + t.w, t.y + t.size]]);
-    const b2 = frame ? bboxOf(frame.segs[0]) : bboxOf([...own.flatMap((p) => p.segs ? p.segs.flat() : [[p.x, p.y]]), ...words2]);
-    return { box: b2, order: Math.min(...own.map((p) => p.order ?? 0)), frame: frame || null };
+    const b2 = frame3 ? bboxOf(frame3.segs[0]) : bboxOf([...own.flatMap((p) => p.segs ? p.segs.flat() : [[p.x, p.y]]), ...words2]);
+    return { box: b2, order: Math.min(...own.map((p) => p.order ?? 0)), frame: frame3 || null };
   }
   if (axesId && [...d.paths || [], ...d.marks || []].some((it) => it.role === "legend")) return null;
   const words = texts.filter((t) => !t.angle && !parseTickLabel(t.s) && t.x > box.x0 && t.x < box.x1 && t.y > box.y0 && t.y < box.y1);
@@ -26481,10 +29746,10 @@ function figureLegend(d, boxes, texts) {
   if (items.some((it) => it.role === "legend") || (d.texts || []).some((t) => t.role === "legend")) {
     const own = items.filter((it) => it.role === "legend" && !it.axes);
     if (!own.length) return null;
-    const frame = own.find((p) => p.segs && p.fill && p.segs.length === 1 && p.segs[0].length >= 4) || null;
+    const frame3 = own.find((p) => p.segs && p.fill && p.segs.length === 1 && p.segs[0].length >= 4) || null;
     const words2 = (d.texts || []).filter((t) => t.role === "legend" && !t.axes).flatMap((t) => [[t.x, t.y], [t.x + t.w, t.y + t.size]]);
-    const b2 = frame ? bboxOf(frame.segs[0]) : bboxOf([...own.flatMap((p) => p.segs ? p.segs.flat() : [[p.x, p.y]]), ...words2]);
-    return { box: b2, order: Math.min(...own.map((p) => p.order ?? 0)), frame };
+    const b2 = frame3 ? bboxOf(frame3.segs[0]) : bboxOf([...own.flatMap((p) => p.segs ? p.segs.flat() : [[p.x, p.y]]), ...words2]);
+    return { box: b2, order: Math.min(...own.map((p) => p.order ?? 0)), frame: frame3 };
   }
   const page = (d.width || 0) * (d.height || 0);
   const words = texts.filter((t) => !t.angle && !parseTickLabel(t.s) && outside(t.x, t.y));
@@ -26649,8 +29914,8 @@ function isSpine(p, b, box) {
 }
 function isInnerTick(p, b, box) {
   if (!p.stroke || p.segs.length !== 1 || p.segs[0].length !== 2) return false;
-  const len2 = Math.max(b.x1 - b.x0, b.y1 - b.y0);
-  if (len2 > TICK_MAX) return false;
+  const len4 = Math.max(b.x1 - b.x0, b.y1 - b.y0);
+  if (len4 > TICK_MAX) return false;
   const onEdge = Math.abs(b.y0 - box.y0) < EDGE || Math.abs(b.y1 - box.y1) < EDGE || Math.abs(b.x0 - box.x0) < EDGE || Math.abs(b.x1 - box.x1) < EDGE;
   return onEdge;
 }
@@ -26780,6 +30045,8 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   FORCE_KINDS,
   FREEBODY_FIELDS,
   FREEBODY_TEMPLATES,
+  GANTT_FIELDS,
+  GANTT_TEMPLATES,
   GEO,
   GEOMETRY_FIELDS,
   GEOMETRY_SIZE,
@@ -26801,6 +30068,10 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   MAX_TERMS,
   MAX_THEME_CSS,
   MIN_SIZE,
+  MUSIC_FIELDS,
+  MUSIC_TEMPLATES,
+  OPTICS_FIELDS,
+  OPTICS_TEMPLATES,
   PERIODIC_FIELDS,
   PT,
   PlotError,
@@ -26840,15 +30111,29 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   flowWarnings,
   freebodyBox,
   freebodyModel,
+  ganttBox,
+  ganttModel,
+  ganttStepCount,
   geometryFromTemplate,
   geometryModel,
+  layoutMusic,
   logicBox,
   logicModel,
   looseEnds,
   mergeBibliography,
+  musicBox,
+  musicModel,
+  musicProblem,
+  musicStepCount,
+  opticsBox,
+  opticsFromTemplate,
+  opticsModel,
+  opticsReadout,
+  opticsStepCount,
   panelNamed,
   panelPlot,
   parseBibtex,
+  parseGantt,
   parseTiming,
   periodicBox,
   plainText,

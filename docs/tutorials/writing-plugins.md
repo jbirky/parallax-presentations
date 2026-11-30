@@ -1,4 +1,4 @@
-# Writing Plugins
+# Writing plugins
 
 A plugin is a web page that draws one kind of slide element. Parallax shows the page in a sandboxed frame, gives it the element's settings, and saves the settings it changes. You keep the plugin in a public GitHub repo; Parallax imports a version from a tag, and an admin reviews it before it's listed in the [gallery](https://parallax-presentations.com/plugins).
 
@@ -81,7 +81,7 @@ Parallax puts `window.parallax` in the page before the page's own scripts run.
 | `parallax.onDataChanged(fn)` | Calls `fn` with the settings when they change: when the editor first sends them, after **Undo**, or when someone editing with you changes them |
 | `parallax.updateData(patch)` | Merges `patch` into the settings. In the editor, the change is saved and can be undone. In a presented deck, it lasts for the talk. |
 | `parallax.width`, `parallax.height`, `parallax.onResize(fn)` | The element's size |
-| `parallax.datasets` | The deck's datasets: `list()`, `schema(name)`, `query(name, { columns, limit, offset })` and `load(name)`, as [Live Datasets](./live-datasets.md#datasets-in-html-p5-and-plugin-elements) describes |
+| `parallax.datasets` | The deck's datasets: `list()`, `schema(name)`, `query(name, { columns, limit, offset })` and `load(name)`, as [Live datasets](./live-datasets.md#datasets-in-html-p5-and-plugin-elements) describes |
 | `parallax.fetch(url, options)` | `fetch`, for the hosts your `permissions` list |
 | `parallax.reportError(message)` | Writes the message in the editor's console |
 

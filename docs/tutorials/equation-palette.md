@@ -1,4 +1,4 @@
-# Equation Palette
+# Equation palette
 
 The equation palette is a visual symbol picker built into the LaTeX editor. It lets you insert math symbols, Greek letters, and equation structures by clicking, without needing to memorize LaTeX commands.
 

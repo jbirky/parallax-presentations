@@ -5,7 +5,8 @@ import ThemeGallery from '../components/ThemeGallery'
 import { rememberDeckCount, tickStep } from '../utils/gettingStarted'
 import { ownBackground, themeBackgroundStyle, themeOf } from '../utils/themes'
 import { useState, useEffect, useRef } from 'react'
-import { Plus, Pencil, Trash2, Presentation, Copy, Sun, Moon, Layout, ExternalLink, Gauge, GitFork, Loader, HardDrive, File, Image, Film, Music, FileText, ChevronDown, ChevronUp, Search, LogOut, Mail, FileCode, Users, User, Eye, FolderInput, LayoutTemplate, X, Lock, Bot, Database } from 'lucide-react'
+import { Plus, Pencil, Trash2, Presentation, Copy, Sun, Moon, Layout, ExternalLink, Gauge, GitFork, Loader, HardDrive, File, Image, Film, Music, FileText, ChevronDown, ChevronUp, Search, LogOut, LifeBuoy, FileCode, Users, User, Eye, FolderInput, LayoutTemplate, X, Lock, Bot, Database, Bug } from 'lucide-react'
+import { openReportProblem } from '../components/ReportProblem'
 import { api } from '../utils/api'
 import { formatSize, planSummary, priceText, discountedPrice, discountText } from '../utils/plans'
 
@@ -16,6 +17,7 @@ import BeamerImportModal from '../components/BeamerImportModal'
 import TeamsModal from '../components/TeamsModal'
 import AiTokensModal from '../components/AiTokensModal'
 import AccountDataModal, { formatDay } from '../components/AccountDataModal'
+
 import TeamSpaceView from '../components/TeamSpaceView'
 import DeckBrowser from '../components/DeckBrowser'
 import MoveDeckModal, { teamsToAddTo } from '../components/MoveDeckModal'
@@ -23,6 +25,15 @@ import DeckTile, { tileSlide } from '../components/DeckTile'
 import SignupSurvey from '../components/SignupSurvey'
 import { applyCitationNumbering } from '../utils/citationIndex'
 const isCloud = import.meta.env.VITE_PARALLAX_MODE === 'cloud'
+
+// The invite-reward note stays hidden until the Pro it names changes
+const REWARD_NOTE_KEY = 'parallax.rewardNoteSeen'
+function rewardNoteHidden(until) {
+  try { return localStorage.getItem(REWARD_NOTE_KEY) === until } catch { return false }
+}
+function hideRewardNote(until) {
+  try { localStorage.setItem(REWARD_NOTE_KEY, until) } catch {}
+}
 
 const TRANSITIONS = ['none', 'fade', 'slide', 'convex', 'concave', 'zoom']
 
@@ -286,6 +297,17 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
       setBillingStatus(prev => ({ ...prev, cancelAtPeriodEnd: true, currentPeriodEnd: result.cancelAt }))
     } catch (err) {
       alert(err.message || 'Failed to cancel')
+    }
+  }
+
+  // Stripe's billing page: the card, invoices, and monthly or yearly
+  async function handleManageBilling() {
+    try {
+      const { url, error } = await api.createPortal()
+      if (!url) throw new Error(error || 'Could not open billing')
+      window.location.assign(url)
+    } catch (err) {
+      alert(err.message || 'Could not open billing')
     }
   }
 
@@ -648,8 +670,8 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
             <ExternalLink size={12} /> Site
           </a>
           {isCloud && (
-            <a href="mailto:support@parallax-presentations.com" title="Email support@parallax-presentations.com" className="home-link">
-              <Mail size={12} /> Support
+            <a href="/support" target="_blank" rel="noopener noreferrer" title="Help, reporting a problem, and the support email" className="home-link">
+              <LifeBuoy size={12} /> Support
             </a>
           )}
           {planInfo?.isAdmin && (
@@ -705,6 +727,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
                 <UserButton.Action label="About you" labelIcon={<User size={14} />} onClick={() => setSurvey('edit')} />
                 <UserButton.Action label="AI access" labelIcon={<Bot size={14} />} onClick={() => setAiAccess(true)} />
                 <UserButton.Action label="Your data" labelIcon={<Database size={14} />} onClick={() => setAccountData(true)} />
+                <UserButton.Action label="Report a problem" labelIcon={<Bug size={14} />} onClick={() => openReportProblem()} />
               </UserButton.MenuItems>
             </UserButton>
           )}
@@ -717,6 +740,19 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
          <div className="home-note" role="status">
            Your account will be deleted on {formatDay(planInfo.deletionScheduledAt)}.
            <button className="btn btn-primary home-note-btn" onClick={() => setAccountData(true)}>Keep my account</button>
+         </div>
+       )}
+       {/* Pro earned through invite links (server/services/invite-rewards.js), until dismissed */}
+       {isCloud && planInfo?.inviteRewards?.planExpiresAt && !rewardNoteHidden(planInfo.inviteRewards.planExpiresAt) && (
+         <div className="home-note" role="status">
+           You have Pro until {formatDay(planInfo.inviteRewards.planExpiresAt)}, {planInfo.inviteRewards.joined > 0
+             ? `thanks to ${planInfo.inviteRewards.joined === 1 ? 'someone who joined' : `${planInfo.inviteRewards.joined} people who joined`} through your invite links${planInfo.inviteRewards.welcomed ? ' and your own invitation' : ''}.`
+             : 'a welcome gift for joining through an invite link.'}
+           {' '}Each newcomer you invite adds {planInfo.inviteRewards.days === 30 ? 'a month' : `${planInfo.inviteRewards.days} days`}.
+           <button className="btn btn-secondary home-note-btn" onClick={() => {
+             hideRewardNote(planInfo.inviteRewards.planExpiresAt)
+             setPlanInfo(p => ({ ...p }))
+           }}>Got it</button>
          </div>
        )}
        {/* The sign-up questions, until they've answered one (not for guests or self-hosted) */}
@@ -1324,6 +1360,11 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
                   ) : (
                     <button onClick={handleCancelSubscription} style={{ flex: 1, padding: '10px 16px', border: '1px solid var(--border)', background: 'none', color: 'var(--text-secondary)', fontSize: 14, cursor: 'pointer' }}>
                       Cancel renewal
+                    </button>
+                  )}
+                  {billingStatus?.active && (
+                    <button onClick={handleManageBilling} title="Your card, invoices, and monthly or yearly, on Stripe" style={{ padding: '10px 16px', border: '1px solid var(--border)', background: 'none', color: 'var(--text-primary)', fontSize: 14, cursor: 'pointer' }}>
+                      Manage billing
                     </button>
                   )}
                   <button onClick={() => setShowBillingModal(false)} style={{ padding: '10px 16px', border: '1px solid var(--border)', background: 'none', color: 'var(--text-secondary)', fontSize: 14, cursor: 'pointer' }}>

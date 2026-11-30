@@ -1,4 +1,4 @@
-# Outlining a Talk
+# Outlining a talk
 
 The outline is a place to plan a talk: a list of your slides, each with notes under it about what it's for and what you'll say. The notes are yours alone and stay in the outline. They never change a slide, and they don't show when you present, not even in the speaker notes. You can type freely without moving anything on the slides.
 

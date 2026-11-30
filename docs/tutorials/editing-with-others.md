@@ -1,4 +1,4 @@
-# Editing with Others
+# Editing with others
 
 Invite other people to edit a presentation with you. You send them an invite link; anyone who opens it while signed in becomes an **editor**. Editing with others is part of the cloud version of Parallax, on every plan.
 

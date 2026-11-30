@@ -10,7 +10,7 @@
 
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { slideHref, slideIdFromHref, slideLabel } from '../utils/clickActions'
-import { keyLabel, withShortcut, SHORTCUTS } from '../utils/shortcuts'
+import { keyLabel, withShortcut, SHORTCUTS, matchesShortcut, useShortcuts } from '../utils/shortcuts'
 import BackgroundEditor, { BackgroundSwatch } from './BackgroundEditor'
 import {
   Undo2, Redo2,
@@ -30,6 +30,7 @@ import {
   Group,
   Ungroup,
   HelpCircle,
+  BookOpen,
   Check,
   Plus,
   ChevronDown,
@@ -53,6 +54,23 @@ const DocsLink = ({ page, onClose }) => (
     </a>
   </>
 )
+
+// What's selected, by its kind (utils/elementDocs.js selectionInfo), as a
+// button to the docs for it, in a new tab; several kinds, just how many
+export function SelectionKind({ info }) {
+  if (!info) return null
+  const Icon = info.icon
+  const body = <>{Icon && <Icon size={14} />} <span className="tl-text">{info.label}</span></>
+  if (!info.href) return <span className="toolbar-selection-kind" title={info.label}>{body}</span>
+  const href = info.href.startsWith('#') ? `/${info.href}` : info.href
+  const what = `How to use ${info.count > 1 ? info.label.replace(/^\d+ /, '') : info.name}`
+  return (
+    <a className="btn-icon toolbar-labeled toolbar-selection-kind" href={href} target="_blank" rel="noopener noreferrer"
+      title={`${what}: opens the docs in a new tab`} aria-label={`${info.label}: ${what.toLowerCase()}, in the docs`}>
+      {body}<BookOpen size={12} className="toolbar-selection-docs" />
+    </a>
+  )
+}
 
 const COLOR_PALETTE = [
   '#ffffff','#e2e8f0','#94a3b8','#64748b','#334155','#1e293b','#0f172a','#000000',
@@ -197,13 +215,15 @@ export default function Toolbar({
   onNewSlide, onNewSlideFromLayout,
   onAddText, onAddImage, onUploadImage, onAddShape, onAddIcon, onAddCallout, onAddTable,
   insertGroups = [], scienceItems = [],
-  selection = null, onSelectionCommand, onAlignElements,
+  selection = null, selectionKind = null, onSelectionCommand, onAlignElements,
   slide, slides = [], onUpdateSlide,
   drawTool, onSetDrawTool,
   customFonts = [], onManageFonts,
   request = null,
   theme = 'black', themeColors = null, onTheme, themesOpen = false,
 }) {
+  // Its tooltips show the keys as the person set them
+  useShortcuts()
   // The insert tools' dropdown that's open: 'image', 'shape', 'table',
   // 'insert', 'science', 'align' or 'background'
   const [openMenu, setOpenMenu] = useState(null)
@@ -243,17 +263,34 @@ export default function Toolbar({
   const measureCompact = useRef(() => {})
   measureCompact.current = () => {
     const el = toolbarRef.current
-    const width = el?.clientWidth
-    if (!width) return
+    if (!el?.clientWidth) return
+    // Widths to the fraction of a pixel (scrollWidth and clientWidth are
+    // rounded, and a row that rounds to just fit still wraps): the room
+    // inside the borders, and how far the row reaches unwrapped, to its
+    // last button's right edge and the padding after it
+    const box = el.getBoundingClientRect()
+    const style = getComputedStyle(el)
+    const width = box.width - (parseFloat(style.borderLeftWidth) || 0) - (parseFloat(style.borderRightWidth) || 0)
+    const reach = () => {
+      let right = 0
+      for (const child of el.children) {
+        const r = child.getBoundingClientRect()
+        if (r.width) right = Math.max(right, r.right)
+      }
+      return right ? right - box.left - (parseFloat(style.borderLeftWidth) || 0) + (parseFloat(style.paddingRight) || 0) : el.scrollWidth
+    }
     const classes = el.classList
     const had = [...classes].filter(c => c.startsWith('toolbar-compact'))
     const wrap = el.style.flexWrap
     had.forEach(c => classes.remove(c))
+    // Unwrapped and unshrunk: a flex item would otherwise shrink to fit (a
+    // label breaking onto two lines), and the row seem to fit when it wraps
     el.style.flexWrap = 'nowrap'
-    const natural = el.scrollWidth
+    classes.add('toolbar-measuring')
+    const natural = reach()
     classes.add('toolbar-compact', 'toolbar-compact-1')
-    const minorHidden = el.scrollWidth
-    classes.remove('toolbar-compact', 'toolbar-compact-1')
+    const minorHidden = reach()
+    classes.remove('toolbar-compact', 'toolbar-compact-1', 'toolbar-measuring')
     el.style.flexWrap = wrap
     had.forEach(c => classes.add(c))
     const level = natural <= width ? 0 : minorHidden <= width ? 1 : 2
@@ -359,7 +396,7 @@ export default function Toolbar({
   useEffect(() => {
     if (!editor || !editingElementId) return
     const onKey = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      if (matchesShortcut(e, SHORTCUTS.link)) {
         e.preventDefault()
         handleLink()
       }
@@ -564,6 +601,8 @@ export default function Toolbar({
         {!selection?.count && (
           <span className="toolbar-hint"><span>Double-click a text box to edit</span></span>
         )}
+        {/* What's selected, as a button to its docs, at the right end */}
+        {selectionKind && <span className="toolbar-end"><SelectionKind info={selectionKind} /></span>}
       </>)}
 
       {/* Drawing: the pen, in place of the insert tools */}
@@ -1143,6 +1182,7 @@ export default function Toolbar({
               </div>
             )}
           </div>
+          {selectionKind && <span className="toolbar-end"><SelectionKind info={selectionKind} /></span>}
         </>
       )}
 

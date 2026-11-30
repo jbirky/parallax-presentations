@@ -1,4 +1,4 @@
-# Installation
+# Installing and self-hosting
 
 Parallax can be run via Docker, as a desktop app, or directly from source with Node.js.
 

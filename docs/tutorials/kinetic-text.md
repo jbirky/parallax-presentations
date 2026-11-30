@@ -1,4 +1,4 @@
-# Kinetic Text
+# Kinetic text
 
 The Kinetic Text tool lets you insert animated text effects with a template gallery — no coding required.
 

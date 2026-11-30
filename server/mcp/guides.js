@@ -3,7 +3,7 @@
 
 // The elements an AI collaborator can add beyond text boxes and shapes:
 // graphs, equations, tables, code, LaTeX, timelines, HTML embeds, and the diagrams
-// (circuits, Feynman, logic, free-body, Venn, timing, geometry), the
+// (circuits, Feynman, logic, free-body, Venn, timing, Gantt, ray, geometry), music notation, the
 // periodic table and spherical harmonics. For each: a guide (get_element_
 // guide) saying what it takes, with examples; make(spec, cx), which checks
 // what the AI wrote, as the element's editor would, and returns the
@@ -324,6 +324,34 @@ function makeTimeline(spec, cx, template, size, kept = {}) {
     fontSize: spec.fontSize === undefined ? 12 : num(spec.fontSize, 'fontSize', 8, 30),
   }
 }
+const LETTERS = 'ABCDEFGHIJ'
+function makePoll(spec, cx, template, size, kept = {}) {
+  only(spec, 'spec', ['question', 'options', 'multiple', 'correct', 'showResults', 'fontSize', 'textColor', 'stepStart'])
+  const question = str(spec.question, 'question', 500, { min: 1 })
+  const options = list(spec.options, 'options', 10)?.map((o, i) => str(o, `options[${i}]`, 200, { min: 1 }))
+  if (!question || !options || options.length < 2) fail('A poll needs a question and 2 to 10 options, such as ["Yes", "No"].')
+  // Correct answers by letter; those the element keeps are already indices
+  const correct = kept.correct
+    ? (spec.correct || []).filter(i => i < options.length)
+    : (list(spec.correct, 'correct', 10) || []).map((v, i) => {
+      const at = typeof v === 'string' ? LETTERS.indexOf(v.trim().toUpperCase()) : -1
+      if (at < 0 || at >= options.length || v.trim().length !== 1) fail(`correct[${i}] must be an option's letter, A to ${LETTERS[options.length - 1]}.`)
+      return at
+    })
+  return {
+    question, options, correct: [...new Set(correct)].sort((a, b) => a - b),
+    multiple: spec.multiple === undefined ? false : bool(spec.multiple, 'multiple'),
+    showResults: spec.showResults === undefined ? 'live' : oneOf(spec.showResults, 'showResults', ['live', 'closed']),
+    fontSize: spec.fontSize === undefined ? 24 : num(spec.fontSize, 'fontSize', 10, 80),
+    ...(spec.textColor && { textColor: color(spec.textColor, 'textColor') }),
+    ...(spec.stepStart !== undefined && { stepStart: int(spec.stepStart, 'stepStart', 1, 1000) }),
+  }
+}
+const readPoll = el => [
+  `   ${el.correct?.length ? 'Quiz' : 'Poll'}: ${json(el.question || '')}${el.multiple ? ', several answers allowed' : ''}${el.showResults === 'closed' ? ', votes shown after voting closes' : ''}`,
+  ...(el.options || []).slice(0, 10).map((o, i) => `   ${LETTERS[i]}. ${clip(o, 120)}${el.correct?.includes(i) ? ' (correct)' : ''}`),
+]
+
 const readTimeline = el => [`   ${el.startDate} to ${el.endDate}`, ...(el.items || []).slice(0, 15).map(it => `   - ${it.date}: ${json(it.label || '')}${it.description ? ` (${clip(it.description, 80)})` : ''}`)]
 
 // ── Diagrams drawn from parts (circuit, Feynman, logic, free-body) ──
@@ -440,6 +468,68 @@ function makeTiming(spec, cx, template) {
   return pick(fields, shared.TIMING_FIELDS)
 }
 const readTiming = el => [`   source: ${json(clip(el.source, 400))}`]
+
+function makeGantt(spec, cx, template) {
+  only(spec, 'spec', shared.GANTT_FIELDS)
+  const source = spec.source !== undefined ? str(spec.source, 'source', 20000, { min: 1 }) : template ? templateOf(shared.GANTT_TEMPLATES, template, 'gantt').source : undefined
+  if (!source) fail('A Gantt chart needs source: Mermaid gantt syntax, such as "section Build\\nDesign :a1, 2027-01-04, 3w\\nTesting :after a1, 2w", or a template.')
+  const parsed = shared.parseGantt(source)
+  if (parsed.error) fail(`source: ${parsed.error}`)
+  const fields = shared.ganttModel({
+    source, theme: spec.theme === undefined ? (cx.dark ? 'dark' : 'light') : oneOf(spec.theme, 'theme', ['dark', 'light']),
+    labels: spec.labels === undefined ? 'left' : oneOf(spec.labels, 'labels', ['left', 'bar']),
+    arrows: spec.arrows === undefined ? true : bool(spec.arrows, 'arrows'),
+    reveal: spec.reveal === undefined ? 'none' : oneOf(spec.reveal, 'reveal', ['none', 'task', 'section']),
+    stepStart: spec.stepStart === undefined ? 1 : int(spec.stepStart, 'stepStart', 1, 1000),
+    dimPast: spec.dimPast === undefined ? false : bool(spec.dimPast, 'dimPast'),
+  })
+  return pick(fields, shared.GANTT_FIELDS)
+}
+function makeMusic(spec, cx, template) {
+  only(spec, 'spec', shared.MUSIC_FIELDS)
+  const source = spec.source !== undefined ? str(spec.source, 'source', 20000, { min: 1 }) : template ? templateOf(shared.MUSIC_TEMPLATES, template, 'music').source : undefined
+  if (!source) fail('A score needs source: ABC notation, such as "T:Scale\\nM:4/4\\nL:1/4\\nK:C\\nC D E F | G A B c |]", or a template.')
+  const fields = shared.musicModel({
+    source, theme: spec.theme === undefined ? (cx.dark ? 'dark' : 'light') : oneOf(spec.theme, 'theme', ['dark', 'light']),
+    reveal: spec.reveal === undefined ? 'none' : oneOf(spec.reveal, 'reveal', ['none', 'measure', 'line']),
+    stepStart: spec.stepStart === undefined ? 1 : int(spec.stepStart, 'stepStart', 1, 1000),
+    dimPast: spec.dimPast === undefined ? false : bool(spec.dimPast, 'dimPast'),
+    noteNames: spec.noteNames === undefined ? 'none' : oneOf(spec.noteNames, 'noteNames', ['none', 'letters', 'solfege']),
+    player: spec.player === undefined ? true : bool(spec.player, 'player'),
+  })
+  const problem = shared.musicProblem(fields)
+  if (problem) fail(`source: ${problem}`)
+  return pick(fields, shared.MUSIC_FIELDS)
+}
+const readMusic = el => {
+  const L = shared.layoutMusic(el)
+  const measures = L.error ? 0 : L.systems.reduce((n, sys) => n + sys.measures.length, 0)
+  return [`   source: ${json(clip(el.source, 400))}`, `   ${measures} ${measures === 1 ? 'measure' : 'measures'}${L.error ? '' : ` in ${L.systems.length} ${L.systems.length === 1 ? 'line' : 'lines'}${L.voices.length > 1 ? ` on ${L.voices.length} staves` : ''}`}; reveal: ${el.reveal || 'none'}${el.reveal && el.reveal !== 'none' ? ` (${shared.musicStepCount(el)} steps)` : ''}`]
+}
+
+const readGantt = el => [`   source: ${json(clip(el.source, 400))}`, `   reveal: ${el.reveal || 'none'}${el.reveal && el.reveal !== 'none' ? ` (${shared.ganttStepCount(el)} steps)` : ''}`]
+
+const OPTICS_PART_KINDS = ['lens', 'mirror', 'flatmirror', 'block', 'prism', 'semicircle', 'glasslens', 'interface', 'stop', 'screen']
+const OPTICS_SOURCE_KINDS = ['object', 'point', 'beam', 'laser']
+function makeOptics(spec, cx, template) {
+  only(spec, 'spec', shared.OPTICS_FIELDS)
+  const start = template ? shared.opticsFromTemplate(templateOf(shared.OPTICS_TEMPLATES, template, 'raydiagram').key, { dark: cx.dark }) : {}
+  const given = plain(spec, 'spec', 40000)
+  if (!template && !Array.isArray(given.parts) && !Array.isArray(given.sources)) fail('A ray diagram needs parts (lenses, mirrors, glass) and sources (an object, a beam, a laser or a point source), or a template to start from.')
+  ;(given.parts || []).forEach((p, i) => { object(p, `parts[${i}]`); oneOf(p.kind, `parts[${i}].kind`, OPTICS_PART_KINDS) })
+  ;(given.sources || []).forEach((s, i) => { object(s, `sources[${i}]`); oneOf(s.kind, `sources[${i}].kind`, OPTICS_SOURCE_KINDS) })
+  const m = shared.opticsModel({ color: ink(cx.dark), ...start, ...given })
+  if (!m.parts.length && !m.sources.length) fail('The diagram has nothing in it: give it parts and sources.')
+  const fields = pick(m, shared.OPTICS_FIELDS)
+  const notes = shared.opticsReadout({ ...fields, type: 'raydiagram' }).map(r => `${r.title}: ${r.lines.join(' ')}`)
+  return { fields, notes }
+}
+const readOptics = el => {
+  const parts = (el.parts || []).map(p => `${p.id} ${p.kind}${p.kind === 'lens' ? ` f=${p.f}` : p.kind === 'mirror' ? ` R=${p.R}` : p.glass ? ` ${p.glass}` : ''} at x=${p.x}`)
+  const sources = (el.sources || []).map(s => `${s.id} ${s.kind} at (${s.x}, ${s.y || 0})${s.kind === 'object' ? ` h=${s.h}` : ''}`)
+  const what = shared.opticsReadout({ ...el, type: 'raydiagram' }).map(r => `${r.title}: ${r.lines.join(' ')}`)
+  return [`   parts: ${parts.join('; ') || 'none'}`, `   light: ${sources.join('; ') || 'none'}`, ...what.slice(0, 3).map(l => `   ${clip(l, 200)}`)]
+}
 
 function makeGeometry(spec, cx, template, size) {
   only(spec, 'spec', shared.GEOMETRY_FIELDS)
@@ -562,6 +652,15 @@ What content holds decides how it's drawn: \\begin{tikzpicture}…\\end{tikzpict
 
 Example: { "op": "add_element", "slide": 6, "type": "latex", "x": 280, "y": 120, "width": 400, "height": 300, "spec": { "content": "\\\\begin{tikzpicture}\\n\\\\draw[->] (0,0) -- (3,0) node[right] {$x$};\\n\\\\draw[->] (0,0) -- (0,2) node[above] {$y$};\\n\\\\end{tikzpicture}" } }`,
   },
+  poll: {
+    label: 'Audience poll', about: 'A question the audience answers on their phones during Live Present; with correct answers, a quiz.',
+    make: makePoll, size: (f, cx) => ({ w: cx.slideW - 160, h: 340 }), fit: { cap: 1, fw: 0.9, fh: 0.7 }, read: readPoll,
+    text: `spec: { "question", "options": [2 to 10 answers], and optional correct (the correct answers' letters, such as ["B"], which makes it a quiz), multiple (voters pick several), showResults ("live", the default, draws votes as they come in; "closed" waits until voting closes), fontSize (default 24), textColor, stepStart (the slide click that closes voting, default 1; a quiz shows its answer at the next click) }.
+
+In Live Present the slide shows a QR code and code for phones, and votes appear on it; leave room for them (about 800×340 under a title). Presented any other way it shows the question and options. Votes are anonymous. One poll a slide takes votes.
+
+Example: { "op": "add_element", "slide": 4, "type": "poll", "x": 80, "y": 140, "width": 800, "height": 340, "spec": { "question": "A frost destroys part of the crop. What happens to the price?", "options": ["It rises", "It falls", "It stays the same"], "correct": ["A"] } }`,
+  },
   timeline: {
     label: 'Timeline', about: 'Events along a line of dates or years, alternating above and below it.',
     make: makeTimeline, size: (f, cx) => ({ w: cx.slideW - 80, h: 260 }), fit: { cap: 1, fw: 0.96, fh: 0.6 }, read: readTimeline,
@@ -616,6 +715,37 @@ source is WaveDrom's WaveJSON (JSON5): { signal: [ { name: "clk", wave: "p......
 
 Example: { "op": "add_element", "slide": 4, "type": "timing", "spec": { "source": "{ signal: [ { name: 'clk', wave: 'p.....' }, { name: 'req', wave: '01..0.' }, { name: 'ack', wave: '0.1..0' } ] }", "steps": [ { "to": 2, "caption": "Request" }, { "to": 3, "caption": "Acknowledge" } ] } }`,
   },
+  gantt: {
+    label: 'Gantt chart', about: 'Tasks on a time axis in sections, with milestones, dependency arrows, progress and a today marker, from Mermaid gantt syntax; revealed a task or a section a step.',
+    keepsShape: true, make: makeGantt, templates: shared.GANTT_TEMPLATES, size: shared.ganttBox, fit: { cap: 1, fw: 0.9, fh: 0.82 }, read: readGantt, fromTemplate: true,
+    text: `spec: { "source": "Mermaid gantt syntax", and optional labels ("left": a column of names, or "bar": names on the bars), arrows (dependency arrows, default true), reveal ("none", "task" or "section": a step each), dimPast, theme }.
+
+source, one item a line: title Text; dateFormat YYYY-MM-DD (the default; also DD/MM/YYYY and the like, or number for plain units); section Name; and tasks, Name : [tags,] [id,] [start,] end. Tags: done, active, crit, milestone. start: a date, "after id [id…]" (an arrow joins them), or left out to follow the task above. end: a date (exclusive, unless inclusiveEndDates), a duration (3d, 2w, 4mo, 1y), or "until id". A trailing 40% shows progress. today 2027-03-15 (or marker 2027-06-01 Label) draws a dashed marker. With dateFormat number, starts and durations are plain numbers counted from 0; units Month labels them and group 12 Year bands them into Year 1, Year 2. A Mermaid block pastes in as it is (its gantt line is skipped).
+
+Example: { "op": "add_element", "slide": 4, "type": "gantt", "spec": { "source": "title Survey plan\\ndateFormat YYYY-MM-DD\\nsection Observing\\nCommissioning :done, comm, 2027-01-04, 6w\\nSurvey :crit, survey, after comm, 20w\\nsection Analysis\\nPipeline :pipe, 2027-02-01, 12w\\nFirst results :milestone, after survey pipe, 0d\\ntoday 2027-03-01", "reveal": "section" } }`,
+  },
+  raydiagram: {
+    label: 'Ray diagram', about: 'Geometric optics traced exactly: lenses, mirrors, prisms and glass with an object, a beam, a laser or a point source; the image found and the lens equation worked; rays drawn in at steps.',
+    keepsShape: true, make: makeOptics, templates: shared.OPTICS_TEMPLATES, size: shared.opticsBox, fit: { cap: 1, fw: 0.9, fh: 0.8 }, read: readOptics, fromTemplate: true,
+    text: `spec: { "parts": [...], "sources": [...], and optional rays, image ({ "show", "label", "step" }), captions ({ "1": "text with $math$" }), convention ("real" or "cartesian"), ambient (1 for air, 1.333 for water), dimPast }. Lengths are cm, y up, the optical axis along y = 0. Most diagrams start best from a template, with spec changing a number or two.
+
+Parts (each { "id", "kind", "x", "y", "rot" (degrees) } and): lens { f (negative: diverging), aperture (half-height), label, look: "symbol" | "shape", marks }; mirror { R (positive: concave; f = R/2), aperture, hole, exact (true: a real sphere, showing aberration), label; rot 0 faces left, 180 faces right }; flatmirror { length }; block { w, h, glass }; prism { size, apex, glass }; semicircle { r, glass }; glasslens { R1, R2, t, d, glass }; interface { glass } (the material fills the side the normal points to); stop { aperture, opening }; screen { aperture }. glass: water, acrylic, crown, flint, diamond, or an index.
+
+Sources: object { x, y, h, label, rays: [{ "kind": "parallel" | "center" | "focal" | "C" | "vertex", "on": true, "step": 1 }], fan, target (the part its textbook rays are drawn for) }; point { x, y, fan }; beam { x, y, angle, width, count, light: null | "white" (splits into colors in glass), step }; laser { x, y, angle, light (nm: 650, 532, 405), step }.
+
+The result says where the image is and works the lens or mirror equation, so check it says what the slide should.
+
+Example: { "op": "add_element", "slide": 3, "type": "raydiagram", "spec": { "parts": [ { "id": "L1", "kind": "lens", "x": 0, "f": 10, "aperture": 4, "label": "L" } ], "sources": [ { "id": "O1", "kind": "object", "x": -25, "h": 3, "rays": [ { "kind": "parallel", "on": true, "step": 1 }, { "kind": "center", "on": true, "step": 2 }, { "kind": "focal", "on": true, "step": 3 } ] } ], "image": { "show": true, "label": "I", "step": 4 } } }`,
+  },
+  music: {
+    label: 'Music notation', about: 'A melody, scale, chord progression or piano score engraved on staves from ABC notation, with lyrics, chord symbols and dynamics; revealed a measure or a line a step, and played from a button while presenting.',
+    keepsShape: true, make: makeMusic, templates: shared.MUSIC_TEMPLATES, size: shared.musicBox, fit: { cap: 1, fw: 0.9, fh: 0.82 }, read: readMusic, fromTemplate: true,
+    text: `spec: { "source": "ABC notation", and optional reveal ("none", "measure" or "line": a step each), dimPast, noteNames ("none", "letters" or "solfege": a name under each note), player (a play button while presenting, default true), theme }.
+
+source is ABC notation (2.1). Header, one field a line, K: last: T:Title, C:Composer, M:4/4 (or 3/4, 6/8, C, C|), L:1/8 (a plain note's length), Q:1/4=120 (tempo), K:G (key: G, Bb, F#m, D dor; add bass, alto, tenor or treble-8 for a clef). Then music, each line of music a line of the score: notes C D E F G A B from middle C, c d e an octave up, c' higher, C, lower; ^ sharp, _ flat, = natural; lengths A2 A/ A3/2 A/4, and A>B (dotted, then short); rests z z2, Z a whole measure; chords [CEG]2; ties A-A; slurs (ABc); triplets (3ABc; notes written together without a space are beamed. Bars | || |] |: :| ::, endings [1 … :|[2. "Am7" before a note is a chord symbol; "^text" an annotation. Decorations before a note: .A staccato, !accent! !tenuto! !fermata! !trill! !p! !mf! !f! … , !<(! … !<)! crescendo and !>(! … !>)! diminuendo. w: under a line of music gives its lyrics, a syllable a note (Twin-kle, _ holds, * skips). Voices: V:RH clef=treble then [V:RH] at the start of each of its lines; a treble voice over a bass voice is braced as a grand staff. Grace notes and voice overlays (&) aren't drawn.
+
+Example: { "op": "add_element", "slide": 4, "type": "music", "spec": { "source": "T:C major scale\\nM:4/4\\nL:1/4\\nQ:1/4=96\\nK:C\\nC D E F | G A B c |]", "reveal": "measure", "noteNames": "letters" } }`,
+  },
   geometry: {
     label: 'Geometry construction', about: 'A compass-and-straightedge construction from a script, drawn in at steps; its points can be dragged when presenting.',
     make: makeGeometry, templates: shared.GEOMETRY_TEMPLATES, size: (f, cx) => { const w = Math.min(shared.GEOMETRY_SIZE.w, cx.slideW * 0.9); return { w, h: Math.round(w * shared.GEOMETRY_SIZE.h / shared.GEOMETRY_SIZE.w) } },
@@ -658,8 +788,9 @@ const FIELDS = {
   table: ['data', 'headerRow', 'fontSize', 'textColor', 'borderColor', 'borderWidth', 'headerBgColor', 'cellBgColor', 'cellPadding'],
   code: ['content', 'language', 'fontSize', 'borderRadius'], latex: ['content', 'textColor', 'fontSize'], html: ['content', 'steps', 'stepStart'],
   timeline: ['startDate', 'endDate', 'items', 'tickSpacing', 'lineColor', 'dotColor', 'textColor', 'fontSize'],
+  poll: ['question', 'options', 'multiple', 'correct', 'showResults', 'fontSize', 'textColor', 'stepStart'],
   ...Object.fromEntries(Object.entries(PART_DIAGRAMS).map(([type, d]) => [type, d.fields])),
-  venn: shared.VENN_FIELDS, timing: shared.TIMING_FIELDS, geometry: shared.GEOMETRY_FIELDS, periodic: shared.PERIODIC_FIELDS, harmonics: shared.HARMONICS_FIELDS,
+  venn: shared.VENN_FIELDS, timing: shared.TIMING_FIELDS, gantt: shared.GANTT_FIELDS, music: shared.MUSIC_FIELDS, raydiagram: shared.OPTICS_FIELDS, geometry: shared.GEOMETRY_FIELDS, periodic: shared.PERIODIC_FIELDS, harmonics: shared.HARMONICS_FIELDS,
 }
 
 const TYPES = Object.keys(GUIDES)

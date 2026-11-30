@@ -38,6 +38,9 @@ const { uploadQuota, storageUsedBytes, teamStorageUsedBytes, teamStorageBytes } 
 const collaboration = require('./services/collaboration')
 const teams = require('./services/teams')
 const accountDeletion = require('./services/account-deletion')
+const inviteRewards = require('./services/invite-rewards')
+const promotions = require('./services/promotions')
+const marketing = require('./services/marketing')
 const { writeAccountExport } = require('./services/account-export')
 const emailService = require('./services/email')
 const { teamInviteEmail } = require('./services/team-invite-email')
@@ -52,6 +55,8 @@ const { deckAccess: deckAccessFor, ownerOnly, canEdit, canCopy } = collaboration
 const deckLocks = require('./services/deck-locks')
 const education = require('./services/education')
 const signupSurvey = require('./services/signup-survey')
+const issueReports = require('./services/issue-reports')
+const { requestIdMiddleware } = require('./services/request-id')
 const { ingestDataset, saveUpload, datasetName, applyQuery, deleteDatasetFile } = require('./services/dataset-service')
 const { readView, preview, refreshOutputColumns } = require('./services/dataset-views')
 const { normalizeTransforms } = require('./services/dataset-transforms')
@@ -62,8 +67,11 @@ const pluginTagCheck = require('./services/plugin-tag-check')
 const { renewSlideIds } = require('./services/click-actions')
 const deckHtml = require('./services/deck-html')
 const { deckDataFor } = require('./services/deck-data')
+const { createLiveSessions, LiveError } = require('./services/live-sessions')
+const joinPage = require('./services/join-page')
 const {
   corsConfig, helmetConfig, apiLimiter, uploadLimiter, sourceFetchLimiter, pluginImportLimiter, authLimiter, deckPageLimiter, mcpLinkLimiter, mcpMissLimiter, mcpTokenLimiter, statsLimiter, localOnly, listenHost,
+  presenterLimiter, liveAudienceLimiter, liveVoteLimiter,
   requireValidId, requireValidSlug, requireValidSHA, validateUpload, isValidUUID,
   safeErrorMessage, PUBLIC_ORIGIN,
 } = require('./middleware/security')
@@ -135,6 +143,12 @@ async function userIdForToken(token) {
   return rows[0]?.id || null
 }
 
+// An id for each request, in X-Request-Id and on its log lines (services/request-id.js)
+app.use(requestIdMiddleware())
+
+// Live presenting and audience polls (services/live-sessions.js)
+const presenting = createLiveSessions({ storage })
+
 // Uptime and error rate (services/health.js): counts every response, so first
 const health = createHealth()
 if (storage.pool) health.watchPool(storage.pool)
@@ -145,12 +159,10 @@ app.get('/api/health', (req, res) => {
   res.set('Cache-Control', 'no-store')
   const summary = health.summary()
   if (!isLocalRequest(req)) return res.status(summary.ok ? 200 : 503).json(summary)
-  let liveViewers = 0
-  for (const s of liveSessions.values()) liveViewers += s.viewers.size
   res.status(summary.ok ? 200 : 503).json(health.details({
     container: IS_CLOUD ? systemStats() : null,
     collab: collab ? { connections: collab.hocuspocus.getConnectionsCount(), documents: collab.hocuspocus.getDocumentsCount() } : null,
-    liveSessions: { sessions: liveSessions.size, viewers: liveViewers },
+    liveSessions: presenting.stats(),
     queues: { slideRenders: queueLength(), toolsRunning, toolsWaiting: toolQueue.length },
   }))
 })
@@ -188,6 +200,24 @@ if (stripeService.isEnabled()) {
   })
 }
 
+// Resend's webhook: unsubscribes and spam complaints for news email
+// (services/marketing.js). Raw body, for the signature.
+if (IS_CLOUD) {
+  app.post('/api/email/webhook', express.raw({ type: '*/*', limit: '1mb' }), async (req, res) => {
+    if (!process.env.RESEND_WEBHOOK_SECRET || !storage.query) return res.status(404).json({ error: 'Not found' })
+    const raw = Buffer.isBuffer(req.body) ? req.body.toString('utf8') : ''
+    if (!marketing.verifyWebhook(raw, req.headers)) return res.status(400).json({ error: 'Bad signature' })
+    try {
+      const changed = await marketing.handleWebhookEvent(storage, JSON.parse(raw))
+      if (changed) console.log(`Email webhook: ${changed} account(s) unsubscribed from news email`)
+      res.json({ received: true })
+    } catch (err) {
+      console.error('Email webhook error:', err.message)
+      res.status(500).json({ error: 'Failed' })
+    }
+  })
+}
+
 app.use(express.json({ limit: '10mb' }))
 if (isR2Enabled()) {
   app.get('/uploads/*', async (req, res) => {
@@ -219,66 +249,27 @@ if (isR2Enabled()) {
 
 // ---- Docs API (public, before auth) ----
 
+const { buildIndex: buildDocsIndex, searchDocs } = require('./services/docs-search')
 const DOCS_DIR = path.join(__dirname, '..', 'docs')
 
+// The docs' page list, in groups, and where retired pages went: docs/nav.json,
+// which the docs site's sidebar (docs/.vitepress/config.js) reads too
 app.get('/api/docs/sidebar', (req, res) => {
-  if (!fs.existsSync(DOCS_DIR)) return res.json({ guide: [], features: [], tutorials: [] })
-  const sidebar = {
-    guide: [
-      { text: 'Introduction', link: 'guide/getting-started' },
-      { text: 'Installation', link: 'guide/installation' },
-      { text: 'Keyboard Shortcuts', link: 'guide/keyboard-shortcuts' },
-      { text: 'Your First Presentation', link: 'tutorials/first-presentation' },
-    ],
-    features: [
-      { text: 'Animations & Fragments', link: 'tutorials/animations' },
-      { text: 'Charts', link: 'features/charts' },
-      { text: 'Charts & Tables', link: 'tutorials/charts-tables' },
-      { text: 'Circuit Diagrams', link: 'tutorials/circuit-diagrams' },
-      { text: 'Citations & Bibliography', link: 'tutorials/citations' },
-      { text: 'Code, LaTeX & Markdown', link: 'tutorials/code-math' },
-      { text: 'Diagram Editor', link: 'tutorials/diagrams' },
-      { text: 'Drawing on Slides', link: 'tutorials/drawing-on-slides' },
-      { text: 'Editing with Others', link: 'tutorials/editing-with-others' },
-      { text: 'AI Collaborators', link: 'tutorials/ai-collaborators' },
-      { text: 'AI Access', link: 'tutorials/ai-access' },
-      { text: 'AI Agents: Claude & MCP', link: 'tutorials/ai-agents' },
-      { text: 'Equation Palette', link: 'tutorials/equation-palette' },
-      { text: 'Export & Sharing', link: 'features/export' },
-      { text: 'Feynman Diagrams', link: 'tutorials/feynman-diagrams' },
-      { text: 'Free-Body Diagrams', link: 'tutorials/free-body-diagrams' },
-      { text: 'Geometry Constructions', link: 'tutorials/geometry-constructions' },
-      { text: 'Graphs', link: 'tutorials/graphs' },
-      { text: 'HTML Embeds & p5.js', link: 'tutorials/html-embeds' },
-      { text: 'Images', link: 'tutorials/images' },
-      { text: 'Interactive Equations', link: 'tutorials/interactive-equations' },
-      { text: 'Kinetic Text', link: 'tutorials/kinetic-text' },
-      { text: 'LaTeX & Math', link: 'features/latex' },
-      { text: 'Logic Diagrams', link: 'tutorials/logic-diagrams' },
-      { text: 'Links, Click & Hover Actions', link: 'tutorials/interactive-slides' },
-      { text: 'Molecules', link: 'tutorials/molecules' },
-      { text: 'Overview', link: 'features/overview' },
-      { text: 'Periodic Table', link: 'tutorials/periodic-table' },
-      { text: 'Plugins', link: 'tutorials/plugins' },
-      { text: 'Presenting & Export', link: 'tutorials/presenting' },
-      { text: 'Scrolling Slides', link: 'tutorials/scrolling-slides' },
-      { text: 'Shapes & Drawing', link: 'tutorials/shapes-drawing' },
-      { text: 'Spherical Harmonics', link: 'tutorials/spherical-harmonics' },
-      { text: 'Shapes & Elements', link: 'features/shapes' },
-      { text: 'Text & Formatting', link: 'features/text-formatting' },
-      { text: 'Text & Typography', link: 'tutorials/text-typography' },
-      { text: 'Timing Diagrams', link: 'tutorials/timing-diagrams' },
-      { text: 'Transitions', link: 'tutorials/transitions' },
-      { text: 'Using LaTeX & Math', link: 'tutorials/using-latex' },
-      { text: 'Venn Diagrams', link: 'tutorials/venn-diagrams' },
-      { text: 'Version Diff', link: 'features/version-diff' },
-      { text: 'Video & Audio', link: 'tutorials/media' },
-      { text: 'Writing Plugins', link: 'tutorials/writing-plugins' },
-      // Hidden while publishing to Zenodo is turned off (ZENODO_ENABLED)
-      // { text: 'Zenodo Integration', link: 'features/zenodo' },
-    ],
+  const navFile = path.join(DOCS_DIR, 'nav.json')
+  if (!fs.existsSync(navFile)) return res.json({ groups: [], redirects: {} })
+  res.json(JSON.parse(fs.readFileSync(navFile, 'utf8')))
+})
+
+// Searching the docs, for the Docs tab's search box (services/docs-search.js)
+let docsIndex = null
+app.get('/api/docs/search', apiLimiter, (req, res) => {
+  try {
+    if (!docsIndex) docsIndex = fs.existsSync(path.join(DOCS_DIR, 'nav.json')) ? buildDocsIndex(DOCS_DIR) : []
+    res.json({ results: searchDocs(docsIndex, String(req.query.q || '').slice(0, 200)) })
+  } catch (err) {
+    console.error('Docs search error:', err.message)
+    res.status(500).json({ error: 'Search failed' })
   }
-  res.json(sidebar)
 })
 
 app.get('/api/docs/:section/:page', (req, res) => {
@@ -436,17 +427,19 @@ app.get('/templates/:slug/slides/:key/:n.jpg', (req, res, next) => {
 const pluginPages = require('./services/plugin-pages')
 const GALLERY_SLUG = /^[a-z0-9][a-z0-9_-]{0,63}$/
 const pageAnalytics = () => (analyticsOn ? { websiteId: UMAMI_WEBSITE_ID } : null)
-// /privacy: the hosted service's privacy policy (services/legal-pages.js,
-// from server/content/privacy.md). Cloud only.
+// /privacy and /support: the hosted service's privacy policy, and where to
+// find help (services/legal-pages.js, from server/content/*.md). Cloud only.
 const legalPages = require('./services/legal-pages')
-app.get('/privacy', deckPageLimiter, async (req, res, next) => {
-  if (!IS_CLOUD) return next()
-  try {
-    res.type('html').send(await legalPages.legalPage('privacy', { origin: siteOrigin(req), analytics: pageAnalytics(), index: SEARCH_INDEXING }))
-  } catch (err) {
-    next(err)
-  }
-})
+for (const name of legalPages.LEGAL_PAGES) {
+  app.get(`/${name}`, deckPageLimiter, async (req, res, next) => {
+    if (!IS_CLOUD) return next()
+    try {
+      res.type('html').send(await legalPages.legalPage(name, { origin: siteOrigin(req), analytics: pageAnalytics(), index: SEARCH_INDEXING }))
+    } catch (err) {
+      next(err)
+    }
+  })
+}
 app.get('/plugins', deckPageLimiter, async (req, res, next) => {
   if (!IS_CLOUD) return next()
   try {
@@ -659,9 +652,13 @@ async function provisionClerkUser(clerkId) {
   const cached = provisionCache.get(clerkId)
   if (cached && Date.now() - cached.cachedAt < PROVISION_TTL) return cached
 
-  const { rows } = await storage.query('SELECT id, plan FROM users WHERE auth_id = $1', [clerkId])
+  const { rows } = await storage.query('SELECT id, plan, plan_expires_at FROM users WHERE auth_id = $1', [clerkId])
   if (rows.length) {
-    const found = { id: rows[0].id, plan: rows[0].plan, cachedAt: Date.now() }
+    let plan = rows[0].plan
+    // Pro from invite rewards that has ended (services/invite-rewards.js)
+    if (rows[0].plan_expires_at && rows[0].plan_expires_at <= new Date()
+      && (await inviteRewards.expireRewards(storage, { userId: rows[0].id })).length) plan = 'free'
+    const found = { id: rows[0].id, plan, cachedAt: Date.now() }
     provisionCache.set(clerkId, found)
     return found
   }
@@ -834,11 +831,54 @@ if (IS_CLOUD) {
   })
 }
 
-// Protect all /api routes in cloud mode, but for the slide feed of a live
-// session, which its audience follows without signing in
-const LIVE_FEED = /^\/live\/[^/]+\/(stream|status)$/
-app.use('/api', (req, res, next) => (LIVE_FEED.test(req.path) ? next() : requireUser(req, res, next)))
-app.use('/api', apiLimiter)
+// --- Problem reports (cloud only; services/issue-reports.js) ---
+// POST /api/reports from anyone: signed in, a guest, or signed out (so
+// before the sign-in check below). Admins
+// list them (GET /api/admin/reports?status=new|triaged|fixed|wontfix|all)
+// and change a report's status (PATCH /api/admin/reports/:id).
+const reportLimiter = issueReports.createLimiter()
+const clientIp = req => req.headers['cf-connecting-ip'] || req.socket.remoteAddress || ''
+function reportRoute(handler, { admin = false } = {}) {
+  return async (req, res) => {
+    if (!IS_CLOUD || !storage.query || (admin && !isAdmin(req))) return res.status(404).json({ error: 'Not found' })
+    try {
+      await handler(req, res)
+    } catch (err) {
+      if (err instanceof issueReports.ReportError) return res.status(err.status).json({ error: err.message })
+      console.error('Report error:', err.message)
+      res.status(500).json({ error: safeErrorMessage(err) })
+    }
+  }
+}
+
+app.post('/api/reports', reportRoute(async (req, res) => {
+  const report = issueReports.cleanReport(req.body || {})
+  const sender = req.isGuest ? 'guest' : req.userId ? 'account' : 'anonymous'
+  if (!reportLimiter(sender === 'account' ? `u:${req.userId}` : `ip:${clientIp(req)}`)) {
+    return res.status(429).json({ error: `That’s ${issueReports.LIMIT} reports this hour. Write to support@parallax-presentations.com, or try again later.` })
+  }
+  const made = await issueReports.createReport(storage, { userId: req.userId, sender, report })
+  issueReports.notify({ id: made.id, category: report.category }, { origin: PUBLIC_ORIGIN })
+  res.status(201).json(made)
+}))
+
+app.get('/api/admin/reports', reportRoute(async (req, res) => {
+  res.json(await issueReports.listReports(storage, { status: String(req.query.status || 'new') }))
+}, { admin: true }))
+
+app.patch('/api/admin/reports/:id', reportRoute(async (req, res) => {
+  const id = Number(req.params.id)
+  if (!Number.isSafeInteger(id) || id < 1) return res.status(404).json({ error: 'No such report' })
+  res.json(await issueReports.setStatus(storage, id, req.body?.status))
+}, { admin: true }))
+
+// Protect all /api routes in cloud mode, but for a live session's feed and
+// votes, which its audience uses without signing in
+const LIVE_AUDIENCE = /^\/live\/[^/]+\/(stream|status|vote)$/
+app.use('/api', (req, res, next) => (LIVE_AUDIENCE.test(req.path) ? next() : requireUser(req, res, next)))
+// A live session's requests have limits of their own: a whole room's phones
+// may share one address
+app.use('/api', (req, res, next) => (req.path.startsWith('/live/') ? next() : apiLimiter(req, res, next)))
 
 // Plan quota check helper
 // Templates and saved versions are whole decks kept in the database (up to
@@ -909,6 +949,11 @@ app.get('/api/me', async (req, res) => {
       survey: { pending: !req.isGuest && !!req.userId && await signupSurvey.isPending(storage, req.userId) },
       // When the account is to be deleted, if its owner asked (services/account-deletion.js)
       deletionScheduledAt: await deletionScheduledAt(req.userId),
+      // Whether they said yes to news and offers by email (services/marketing.js)
+      marketingEmail: req.isGuest ? false : (await marketing.getChoice(storage, req.userId)).optedIn,
+      // Pro earned by bringing people in through invite links: { days,
+      // planExpiresAt, joined }, or null (services/invite-rewards.js)
+      inviteRewards: req.isGuest ? null : await inviteRewards.rewardSummary(storage, req.userId),
     })
   } catch (err) { res.status(500).json({ error: safeErrorMessage(err) }) }
 })
@@ -966,6 +1011,16 @@ app.post('/api/me/export', accountRoute(async (req, res) => {
   res.json({ url: `/api/account-export/${ticket}` })
 }))
 
+// News and offers by email (services/marketing.js): GET { optedIn, at };
+// PUT { optedIn } says yes or no
+app.get('/api/me/email-preferences', accountRoute(async (req, res) => {
+  res.json(await marketing.getChoice(storage, req.userId))
+}))
+app.put('/api/me/email-preferences', accountRoute(async (req, res) => {
+  if (typeof req.body?.optedIn !== 'boolean') return res.status(400).json({ error: 'Say optedIn: true or false' })
+  res.json(await marketing.setChoice(storage, req.userId, req.body.optedIn))
+}))
+
 // GET: what deleting would take, and the date if asked; POST { confirm: email }
 // schedules it; DELETE keeps the account
 app.get('/api/me/deletion', accountRoute(async (req, res) => {
@@ -974,6 +1029,8 @@ app.get('/api/me/deletion', accountRoute(async (req, res) => {
 app.post('/api/me/deletion', accountRoute(async (req, res) => {
   const summary = await accountDeletion.requestDeletion(storage, req.userId, { confirm: req.body?.confirm })
   console.log(`Account ${req.userId} scheduled for deletion on ${summary.scheduledAt}`)
+  // Asking to delete the account stops news email at once
+  await marketing.setChoice(storage, req.userId, false).catch(err => console.error('Marketing opt-out failed:', err.message))
   if (emailService.isEnabled()) {
     const day = new Date(summary.scheduledAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
     emailService.send({
@@ -1050,7 +1107,7 @@ function planRoute(handler) {
     try {
       await handler(req, res)
     } catch (err) {
-      if (err instanceof PlanError || err instanceof education.EducationError) return res.status(err.status).json({ error: err.message })
+      if (err instanceof PlanError || err instanceof education.EducationError || err instanceof promotions.PromotionError) return res.status(err.status).json({ error: err.message })
       console.error('Plan edit error:', err.message)
       res.status(500).json({ error: safeErrorMessage(err) })
     }
@@ -1111,6 +1168,62 @@ app.delete('/api/admin/education-domains/:domain', planRoute(async (req, res) =>
   await education.removeDomain(storage, req.params.domain)
   console.log(`Admin removed education domain ${req.params.domain}`)
   res.json({ success: true })
+}))
+
+// Promotions (services/promotions.js): GET lists accounts on a plan for a set
+// time, invite rewards, the reward's length, and Stripe promotion codes (null
+// while billing is off; codesError when Stripe failed).
+app.get('/api/admin/promotions', planRoute(async (req, res) => {
+  let codes = null, codesError = null
+  if (stripeService.isEnabled()) {
+    try { codes = await promotions.listCodes(stripeService.getStripe()) } catch (err) { codesError = safeErrorMessage(err) }
+  }
+  res.json({
+    temporary: await promotions.listTemporaryPlans(storage),
+    ...(await promotions.listInviteRewards(storage)),
+    rewardDays: inviteRewards.rewardDays(),
+    maxGrantDays: promotions.MAX_GRANT_DAYS,
+    plans: assignablePlans().filter(p => p !== 'free'),
+    billing: stripeService.isEnabled(), codes, codesError,
+    email: await marketing.summary(storage),
+  })
+}))
+
+// Body: { email | userId, plan, days, note? }: the plan for that many days,
+// then back to Free
+app.post('/api/admin/promotions/grants', planRoute(async (req, res) => {
+  const { email, userId, plan, days, note } = req.body || {}
+  const grant = await promotions.grantPlan(storage, { email, userId, plan, days, note, grantedBy: req.userId }, assignablePlans())
+  if (grant.authId) provisionCache.delete(grant.authId)
+  console.log(`Admin gave ${grant.email} ${grant.plan} until ${grant.until}`)
+  const { authId, ...rest } = grant
+  res.status(201).json(rest)
+}))
+
+// Ends an account's plan for a set time now
+app.delete('/api/admin/promotions/grants/:userId', planRoute(async (req, res) => {
+  if (!isValidUUID(req.params.userId)) return res.status(400).json({ error: 'Invalid id' })
+  const authId = await promotions.endGrant(storage, req.params.userId)
+  if (authId === null) return res.status(404).json({ error: 'That account has no plan for a set time' })
+  provisionCache.delete(authId)
+  console.log(`Admin ended the plan for a set time of ${req.params.userId}`)
+  res.json({ success: true })
+}))
+
+// Stripe promotion codes: POST makes a coupon and its code; PATCH { active }
+// turns one off or back on
+app.post('/api/admin/promotions/codes', planRoute(async (req, res) => {
+  if (!stripeService.isEnabled()) return res.status(409).json({ error: 'Billing is switched off (PARALLAX_BILLING)' })
+  const code = await promotions.createCode(stripeService.getStripe(), req.body || {})
+  console.log(`Admin made promotion code ${code.code}`)
+  res.status(201).json(code)
+}))
+
+app.patch('/api/admin/promotions/codes/:id', planRoute(async (req, res) => {
+  if (!stripeService.isEnabled()) return res.status(409).json({ error: 'Billing is switched off (PARALLAX_BILLING)' })
+  const code = await promotions.setCodeActive(stripeService.getStripe(), req.params.id, req.body?.active)
+  console.log(`Admin turned promotion code ${code.code} ${code.active ? 'on' : 'off'}`)
+  res.json(code)
 }))
 
 // The sign-up answers, for admins: GET /api/admin/survey totals them;
@@ -2592,7 +2705,7 @@ app.get('/api/presentations/:id/present', requireValidId(), deckAccess(), async 
 // editor has no sign-in, so anyone who could open a link could already open
 // every presentation; and at localhost, nobody else can open one anyway.
 if (!IS_CLOUD) {
-  app.use(['/share', '/live', '/api/live', '/api/presentations/:id/share', '/api/presentations/:id/live',
+  app.use(['/share', '/live', '/j', '/api/live', '/api/presentations/:id/share', '/api/presentations/:id/live',
     '/api/invites', '/api/presentations/:id/collaborators', '/api/presentations/:id/invite',
     '/api/presentations/:id/ai-links', '/api/me/ai-tokens', '/mcp', '/ai-preview', '/api/landing-templates',
     '/api/teams', '/api/team-invites', '/api/admin/teams'],
@@ -2652,6 +2765,9 @@ app.get('/api/presentations/:id/collaborators', requireValidId(), deckAccess(), 
     res.json({
       role: req.deck.role, you: req.userId, people, inviteToken, teamId: req.deck.teamId || null, teamRole: req.deck.teamRole || null,
       locked, lockedMessage: locked ? deckLocks.lockedMessage(req.deck.ownerPlan, { own: req.deck.ownerId === req.userId }) : null,
+      // Days of Pro its owner gets for each newcomer who joins through the
+      // invite link (services/invite-rewards.js); 0 when there's no reward
+      inviteRewardDays: req.deck.ownerId === req.userId && !req.deck.teamId ? inviteRewards.rewardDays() : 0,
     })
   } catch (err) {
     res.status(500).json({ error: safeErrorMessage(err) })
@@ -2699,7 +2815,9 @@ app.get('/api/invites/:token', requireValidId('token'), async (req, res) => {
   try {
     const invite = await collaboration.describeInvite(storage, req.params.token, req.userId)
     if (!invite) return res.status(404).json({ error: 'This invite link has been turned off or replaced.' })
-    res.json(invite)
+    // Days of Pro joining gives someone new (services/invite-rewards.js)
+    const welcome = req.isGuest ? 0 : await inviteRewards.welcomeDays(storage, invite.id, req.userId)
+    res.json({ ...invite, welcomeDays: welcome })
   } catch (err) {
     res.status(500).json({ error: safeErrorMessage(err) })
   }
@@ -2710,7 +2828,19 @@ app.post('/api/invites/:token/accept', requireValidId('token'), async (req, res)
   try {
     const joined = await collaboration.acceptInvite(storage, req.params.token, req.userId)
     if (!joined) return res.status(404).json({ error: 'This invite link has been turned off or replaced.' })
-    res.json(joined)
+    const { added, ...rest } = joined
+    // Someone new to Parallax, brought in by the link, earns its owner Pro
+    if (added && !req.isGuest) {
+      try {
+        const reward = await inviteRewards.rewardInvite(storage, { presentationId: joined.id, inviteeId: req.userId })
+        if (reward?.inviterAuthId) provisionCache.delete(reward.inviterAuthId)
+        if (reward?.inviteeUntil) {
+          provisionCache.delete(req.authId)
+          rest.welcomeDays = reward.days
+        }
+      } catch (err) { console.error('Invite reward failed:', err.message) }
+    }
+    res.json(rest)
   } catch (err) {
     res.status(500).json({ error: safeErrorMessage(err) })
   }
@@ -3389,132 +3519,99 @@ app.get('/share/:token', deckPageLimiter, requireValidId('token'), async (req, r
 
 // --- Live Sessions ---
 
-const liveSessions = new Map()
-
-// Anyone with the code can watch, so it comes from crypto, not Math.random
-function generateSessionCode() {
-  const chars = 'abcdefghjkmnpqrstuvwxyz23456789'
-  let code = ''
-  for (let i = 0; i < 6; i++) code += chars[crypto.randomInt(chars.length)]
-  return code
-}
-
-// POST /api/presentations/:id/live/start
-app.post('/api/presentations/:id/live/start', requireValidId(), deckAccess(), ownerOnly, async (req, res) => {
+// A live session request: its errors say what's wrong
+const liveRoute = handler => async (req, res) => {
   try {
-    const presentation = await storage.getPresentation(req.params.id, req.deck.ownerId)
-    if (!presentation) return res.status(404).json({ error: 'Not found' })
-
-    let sessionId
-    do { sessionId = generateSessionCode() } while (liveSessions.has(sessionId))
-
-    liveSessions.set(sessionId, {
-      presentationId: req.params.id,
-      userId: req.userId,
-      currentSlide: 0,
-      unlockedSlides: new Set([0]),
-      viewers: new Set(),
-      startedAt: Date.now(),
-    })
-
-    res.json({ sessionId, url: `/live/${sessionId}` })
+    await handler(req, res)
   } catch (err) {
+    if (err instanceof LiveError) return res.status(err.status).json({ error: err.message })
+    console.error('Live session error:', err.message)
     res.status(500).json({ error: safeErrorMessage(err) })
   }
-})
+}
+// Only whoever started the session changes it or hears its votes: its code is
+// given to the audience
+const presenterRoute = handler => [presenterLimiter, liveRoute(async (req, res) => {
+  const session = await presenting.get(req.params.sessionId)
+  if (!session || session.userId !== req.userId) return res.status(404).json({ error: 'Session not found' })
+  await handler(req, res, session)
+})]
+const audienceRoute = handler => [liveAudienceLimiter, liveRoute(async (req, res) => {
+  const session = await presenting.get(req.params.sessionId)
+  if (!session) return res.status(404).json({ error: 'Session not found' })
+  await handler(req, res, session)
+})]
+
+// POST /api/presentations/:id/live/start
+app.post('/api/presentations/:id/live/start', requireValidId(), deckAccess(), ownerOnly, liveRoute(async (req, res) => {
+  const presentation = await storage.getPresentation(req.params.id, req.deck.ownerId)
+  if (!presentation) return res.status(404).json({ error: 'Not found' })
+  const session = await presenting.start({ presentationId: req.params.id, userId: req.userId, ownerId: req.deck.ownerId, plan: req.userPlan })
+  res.json({ sessionId: session.code, url: `/live/${session.code}`, joinUrl: `/j/${session.code}`, maxVoters: session.maxVoters })
+}))
 
 // POST /api/presentations/:id/live/stop
-app.post('/api/presentations/:id/live/stop', requireValidId(), async (req, res) => {
-  const { sessionId } = req.body
-  const session = liveSessions.get(sessionId)
+app.post('/api/presentations/:id/live/stop', requireValidId(), liveRoute(async (req, res) => {
+  const session = await presenting.get(req.body?.sessionId)
   if (!session || session.userId !== req.userId) return res.status(404).json({ error: 'Session not found' })
-
-  for (const viewer of session.viewers) {
-    viewer.write(`data: ${JSON.stringify({ type: 'ended' })}\n\n`)
-    viewer.end()
-  }
-  liveSessions.delete(sessionId)
+  await presenting.end(session)
   res.json({ ok: true })
-})
+}))
 
-// POST /api/live/:sessionId/slide — presenter updates current slide. Only
-// whoever started the session: its code is given to the audience
-app.post('/api/live/:sessionId/slide', async (req, res) => {
-  const session = liveSessions.get(req.params.sessionId)
-  if (!session || session.userId !== req.userId) return res.status(404).json({ error: 'Session not found' })
-
+// POST /api/live/:sessionId/slide — the presenter's window shows a slide
+app.post('/api/live/:sessionId/slide', presenterRoute(async (req, res, session) => {
   const { flatIndex } = req.body
-  if (!Number.isInteger(flatIndex) || flatIndex < 0) return res.status(400).json({ error: 'flatIndex required' })
-
-  session.currentSlide = flatIndex
-  session.unlockedSlides.add(flatIndex)
-
-  const msg = JSON.stringify({
-    type: 'slide',
-    currentSlide: flatIndex,
-    unlocked: [...session.unlockedSlides].sort((a, b) => a - b),
-  })
-  for (const viewer of session.viewers) {
-    viewer.write(`data: ${msg}\n\n`)
-  }
-
+  if (!Number.isInteger(flatIndex) || flatIndex < 0 || flatIndex > 10000) return res.status(400).json({ error: 'flatIndex required' })
+  await presenting.move(session, flatIndex)
   res.json({ ok: true, viewers: session.viewers.size })
-})
+}))
 
-// GET /api/live/:sessionId/stream — SSE for viewers
-app.get('/api/live/:sessionId/stream', (req, res) => {
-  const session = liveSessions.get(req.params.sessionId)
-  if (!session) return res.status(404).json({ error: 'Session not found' })
+// POST /api/live/:sessionId/poll — { poll, state } opens, closes or reveals a
+// poll; { poll: null } when the slide showing has none
+app.post('/api/live/:sessionId/poll', presenterRoute(async (req, res, session) => {
+  res.json(await presenting.setPoll(session, req.body?.poll ?? null, req.body?.state))
+}))
 
-  res.setHeader('Content-Type', 'text/event-stream')
-  res.setHeader('Cache-Control', 'no-cache')
-  res.setHeader('Connection', 'keep-alive')
-  res.flushHeaders()
+// GET /api/live/:sessionId/presenter — SSE of votes, for the presenter
+app.get('/api/live/:sessionId/presenter', presenterRoute((req, res, session) => presenting.present(session, req, res)))
 
-  session.viewers.add(res)
-
-  const initMsg = JSON.stringify({
-    type: 'init',
-    currentSlide: session.currentSlide,
-    unlocked: [...session.unlockedSlides].sort((a, b) => a - b),
-    viewers: session.viewers.size,
-  })
-  res.write(`data: ${initMsg}\n\n`)
-
-  // Broadcast updated viewer count
-  const countMsg = JSON.stringify({ type: 'viewers', count: session.viewers.size })
-  for (const v of session.viewers) { if (v !== res) v.write(`data: ${countMsg}\n\n`) }
-
-  req.on('close', () => {
-    session.viewers.delete(res)
-    const dcMsg = JSON.stringify({ type: 'viewers', count: session.viewers.size })
-    for (const v of session.viewers) v.write(`data: ${dcMsg}\n\n`)
-  })
-})
+// GET /api/live/:sessionId/stream — SSE for viewers and phones
+app.get('/api/live/:sessionId/stream', audienceRoute((req, res, session) => presenting.watch(session, req, res)))
 
 // GET /api/live/:sessionId/status — check if session exists
-app.get('/api/live/:sessionId/status', (req, res) => {
-  const session = liveSessions.get(req.params.sessionId)
-  if (!session) return res.status(404).json({ error: 'Session not found' })
+app.get('/api/live/:sessionId/status', audienceRoute((req, res, session) => {
   res.json({ viewers: session.viewers.size, currentSlide: session.currentSlide })
+}))
+
+// POST /api/live/:sessionId/vote — { poll, voter, choices }: a phone's answer
+app.post('/api/live/:sessionId/vote', liveVoteLimiter, audienceRoute(async (req, res, session) => {
+  res.json(await presenting.vote(session, req.body || {}))
+}))
+
+// GET /j and /j/:code — the page a phone answers polls on
+app.get(['/j', '/j/:code'], deckPageLimiter, (req, res) => {
+  res.set('Cache-Control', 'public, max-age=300')
+  res.type('html').send(joinPage())
 })
 
 // GET /live/:sessionId — serve viewer page (public, no auth)
 app.get('/live/:id', deckPageLimiter, async (req, res) => {
-  const session = liveSessions.get(req.params.id)
-  if (!session) return res.status(404).send('Live session not found or has ended.')
-
   try {
-    const presentation = await storage.getPresentation(session.presentationId, session.userId)
+    const session = await presenting.get(req.params.id)
+    if (!session) return res.status(404).send('Live session not found or has ended.')
+    const presentation = await storage.getPresentation(session.presentationId, session.ownerId)
     if (!presentation) return res.status(404).send('Presentation not found')
 
     const ownerId = (await storage.getPresentationOwner(presentation.id)) || session.userId
-    const baseHtml = localizeLibraries(await generateRevealHTML(presentation, { notes: false, deckData: await deckData(presentation, ownerId) }))
+    // The audience's copy shows each poll with a link to answer it, never its
+    // correct answers
+    const live = { viewer: true, joinUrl: `${PUBLIC_ORIGIN}/j/${session.code}`, code: session.code }
+    const baseHtml = localizeLibraries(await generateRevealHTML(presentation, { notes: false, deckData: await deckData(presentation, ownerId), live }))
     const liveScript = `
     <script>
     // ── Live session viewer ──────────────────────────────────
     (function() {
-      var sessionId = '${req.params.id}';
+      var sessionId = '${session.code}';
       var unlocked = new Set([0]);
       var maxUnlocked = 0;
       // Under the deck's Fullscreen button
@@ -4651,7 +4748,7 @@ if (process.env.NODE_ENV === 'production') {
 // Global error handler — prevents stack traces and internal paths from leaking
 app.use((err, req, res, _next) => {
   console.error('Unhandled error:', err.message)
-  res.status(err.status || 500).json({ error: safeErrorMessage(err) })
+  res.status(err.status || 500).json({ error: safeErrorMessage(err), requestId: req.requestId })
 })
 
 // When required as a module (Electron), export startServer. Otherwise start directly.
@@ -4698,6 +4795,12 @@ if (IS_CLOUD) {
     }
   }, 60 * 1000)
 
+  // Live sessions nobody is presenting, and old ones with their votes
+  setInterval(() => {
+    presenting.sweep().then(n => { if (n) console.log(`Cleanup: deleted ${n} old live sessions`) })
+      .catch(err => console.error('Live session sweep error:', err.message))
+  }, 60 * 60 * 1000)
+
   // Accounts whose deletion date has passed (services/account-deletion.js)
   let sweepingAccounts = false
   setInterval(async () => {
@@ -4705,13 +4808,36 @@ if (IS_CLOUD) {
     sweepingAccounts = true
     try {
       const deleted = await accountDeletion.sweepDeletions(storage, {
-        clerkClient, onDeleted: user => provisionCache.delete(user.auth_id),
+        clerkClient, onDeleted: user => provisionCache.delete(user.auth_id), forgetMarketing: marketing.forget,
       })
       if (deleted > 0) console.log(`Cleanup: deleted ${deleted} accounts`)
     } catch (err) {
       console.error('Account deletion sweep error:', err.message)
     } finally {
       sweepingAccounts = false
+    }
+  }, 60 * 60 * 1000)
+
+  // News-email choices waiting to be copied to Resend (services/marketing.js)
+  setInterval(async () => {
+    if (!storage.query || !marketing.syncEnabled()) return
+    try {
+      const n = await marketing.syncPending(storage)
+      if (n) console.log(`Marketing: copied ${n} email choice(s) to Resend`)
+    } catch (err) {
+      console.error('Marketing sync error:', err.message)
+    }
+  }, 10 * 60 * 1000)
+
+  // Reward Pro that has ended goes back to Free (services/invite-rewards.js)
+  setInterval(async () => {
+    if (!storage.query) return
+    try {
+      const ended = await inviteRewards.expireRewards(storage)
+      ended.forEach(authId => provisionCache.delete(authId))
+      if (ended.length) console.log(`Cleanup: ${ended.length} invite-reward Pro plans ended`)
+    } catch (err) {
+      console.error('Invite reward sweep error:', err.message)
     }
   }, 60 * 60 * 1000)
 

@@ -5,7 +5,7 @@ import { useState, useRef, useEffect, useMemo, useCallback, useSyncExternalStore
 import ContextMenu from './ContextMenu'
 import SlideThumbnail, { THUMB_W } from './SlideThumbnail'
 import { Plus, Copy, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Trash2, ChevronDown } from 'lucide-react'
-import { keyLabel } from '../utils/shortcuts'
+import { withShortcut, matchesShortcut, SHORTCUTS, useShortcuts } from '../utils/shortcuts'
 import { subscribeSnapshots, getSnapshotVersion } from '../utils/embedSnapshots'
 import { subscribeGraphData, graphDataVersion } from '../utils/graphData'
 
@@ -41,6 +41,7 @@ function PresenceDots({ people }) {
 }
 
 export default function SlidePanel({ slides, currentIndex, onSelect, selectedIds = [], onToggleSelect, onMoveMultiple, onAdd, onAddColumn, onDelete, onDuplicate, onMove, onMoveInColumn, onMoveToColumn, slideW = 960, slideH = 540, referencesSlideIndex = -1, referencesCount = 0, presence = null, globalFont = '', citationLabels = {}, viewSwitch = null, onNewSlideAfter, onDeleteMultiple, onBackground, onChangeLayout, theme = 'black', textStyles = null, themeColors = null, notice = null }) {
+  useShortcuts()
   // A graph's thumbnail waits for its data lines' rows (graphData.js)
   useSyncExternalStore(subscribeGraphData, graphDataVersion)
   const [dragOverInfo, setDragOverInfo] = useState(null) // { flatIndex, colNum }
@@ -114,8 +115,8 @@ export default function SlidePanel({ slides, currentIndex, onSelect, selectedIds
     const many = isMultiSelect && selectedIndices.includes(index)
     return (
       <ContextMenu x={menu.x} y={menu.y} onClose={closeMenu} label="Slide" items={[
-        onNewSlideAfter && { label: 'New slide', shortcut: 'Mod+M', action: () => onNewSlideAfter(index) },
-        { label: 'Duplicate slide', shortcut: 'Mod+D', action: () => onDuplicate(index) },
+        onNewSlideAfter && { label: 'New slide', shortcut: SHORTCUTS.newSlide, action: () => onNewSlideAfter(index) },
+        { label: 'Duplicate slide', shortcut: SHORTCUTS.duplicate, action: () => onDuplicate(index) },
         many
           ? { label: `Delete ${selectedIndices.length} slides`, shortcut: 'Delete', action: () => onDeleteMultiple?.(selectedIndices), disabled: !onDeleteMultiple || selectedIndices.length >= slides.length }
           : { label: 'Delete slide', shortcut: 'Delete', action: () => onDelete(index), disabled: slides.length <= 1 },
@@ -151,7 +152,7 @@ export default function SlidePanel({ slides, currentIndex, onSelect, selectedIds
       deleteSelected()
       return
     }
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') {
+    if (matchesShortcut(e, SHORTCUTS.duplicate)) {
       e.preventDefault()
       onDuplicate(currentIndex)
       return
@@ -196,7 +197,7 @@ export default function SlidePanel({ slides, currentIndex, onSelect, selectedIds
   // layout that follows its own (Ctrl+M); ▾ picks a layout
   const newSlideBar = colNum => (
     <div className="new-slide-bar">
-      <button className="add-slide-btn" onClick={() => (onNewSlideAfter ? onNewSlideAfter(currentIndex) : onAdd(colNum))} title={`New slide after this one (${keyLabel('Mod+M')})`}>
+      <button className="add-slide-btn" onClick={() => (onNewSlideAfter ? onNewSlideAfter(currentIndex) : onAdd(colNum))} title={withShortcut('New slide after this one', SHORTCUTS.newSlide)}>
         <Plus size={14} />
         New slide
       </button>

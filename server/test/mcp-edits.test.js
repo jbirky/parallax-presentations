@@ -198,6 +198,70 @@ describe("an AI collaborator's edits", () => {
     fails([{ op: 'add_element', slide: 1, type: 'graph', spec: { expressions: [{ text: 'y < x', fill: 'dotted' }] } }], /fill must be one of: solid, hatched/)
   })
 
+  it('add audience polls, quizzes by their correct letters, and change them', () => {
+    const d = deck()
+    runEdits(d, [{ op: 'add_element', slide: 2, type: 'poll', spec: { question: 'Which is right?', options: ['One', 'Two', 'Three'], correct: ['b'] } }])
+    const poll = d.slides[1].elements.at(-1)
+    assert.deepEqual([poll.type, poll.options, poll.correct, poll.multiple, poll.showResults, poll.fontSize], ['poll', ['One', 'Two', 'Three'], [1], false, 'live', 24])
+    assert.deepEqual([poll.width, poll.height], [800, 340])
+    assert.deepEqual(require('../mcp/guides').readElement(poll).slice(0, 3), ['   Quiz: "Which is right?"', '   A. One', '   B. Two (correct)'])
+    // other fields change, the answers kept; fewer options drop their marks
+    runEdits(d, [{ op: 'update_element', slide: 2, element: poll.id, spec: { showResults: 'closed' } }])
+    assert.deepEqual(d.slides[1].elements.at(-1).correct, [1])
+    runEdits(d, [{ op: 'update_element', slide: 2, element: poll.id, spec: { options: ['Yes', 'No'], correct: [] } }])
+    assert.deepEqual(d.slides[1].elements.at(-1).correct, [])
+    for (const [spec, why] of [
+      [{ question: 'Q', options: ['only'] }, /2 to 10/], [{ question: 'Q', options: ['a', 'b'], correct: ['C'] }, /letter, A to B/],
+      [{ options: ['a', 'b'] }, /question/], [{ question: 'Q', options: ['a', 'b'], showResults: 'never' }, /showResults/],
+    ]) fails([{ op: 'add_element', slide: 2, type: 'poll', spec }], why)
+  })
+
+  it('add scores from ABC notation or a template, sized to their shape', () => {
+    const d = deck()
+    const { lines } = runEdits(d, [
+      { op: 'add_element', slide: 2, type: 'music', spec: { source: 'T:Scale\nM:4/4\nL:1/4\nK:C\nC D E F | G A B c |]', reveal: 'measure', noteNames: 'letters' } },
+      { op: 'add_element', slide: 1, type: 'music', template: 'piano', spec: { player: false } },
+    ])
+    const score = d.slides[1].elements[2], piano = d.slides[0].elements[2]
+    assert.deepEqual([score.type, score.theme, score.reveal, score.noteNames, score.player], ['music', 'dark', 'measure', 'letters', true])
+    const box = require('../mcp/shared').musicBox(score)
+    assert.ok(Math.abs(score.height / score.width - box.h / box.w) < 0.01, 'keeps its shape')
+    assert.match(piano.source, /V:LH clef=bass/)
+    assert.equal(piano.player, false)
+    assert.match(lines[1], /from the piano template\./)
+    assert.match([].concat(require('../mcp/guides').readElement(score)).join('\n'), /2 measures in 1 line; reveal: measure \(2 steps\)/)
+  })
+
+  it('add Gantt charts from Mermaid gantt syntax or a template, sized to their shape', () => {
+    const d = deck()
+    const { lines } = runEdits(d, [
+      { op: 'add_element', slide: 2, type: 'gantt', spec: { source: 'section Build\nDesign :a1, 2027-01-04, 3w\nTesting :after a1, 2w', reveal: 'task' } },
+      { op: 'add_element', slide: 1, type: 'gantt', template: 'grant', spec: { labels: 'bar' } },
+    ])
+    const chart = d.slides[1].elements[2], grant = d.slides[0].elements[2]
+    assert.deepEqual([chart.type, chart.theme, chart.reveal, chart.arrows, chart.labels], ['gantt', 'dark', 'task', true, 'left'])
+    assert.ok(Math.abs(chart.height / chart.width - require('../mcp/shared').ganttBox(chart).h / 900) < 0.01, 'keeps its shape')
+    assert.match(grant.source, /group 12 Year/)
+    assert.equal(grant.labels, 'bar')
+    assert.match(lines[1], /from the grant template\./)
+    assert.match([].concat(require('../mcp/guides').readElement(chart)).join('\n'), /reveal: task \(2 steps\)/)
+  })
+
+  it('add ray diagrams, saying where the image is', () => {
+    const d = deck()
+    const { lines } = runEdits(d, [
+      { op: 'add_element', slide: 2, type: 'raydiagram', spec: { parts: [{ id: 'L1', kind: 'lens', x: 0, f: 10 }], sources: [{ id: 'O1', kind: 'object', x: -25, h: 3, rays: [{ kind: 'parallel', on: true, step: 1 }, { kind: 'center', on: true, step: 2 }] }], image: { step: 3 } } },
+      { op: 'add_element', slide: 1, type: 'raydiagram', template: 'prism' },
+    ])
+    const ray = d.slides[1].elements[2], prism = d.slides[0].elements[2]
+    assert.deepEqual([ray.type, ray.color, ray.parts[0].f, ray.image.step], ['raydiagram', '#ffffff', 10, 3])
+    assert.match(lines.join('\n'), /16\.7 cm past the lens · real · inverted/)
+    assert.equal(prism.parts[0].kind, 'prism')
+    assert.match([].concat(require('../mcp/guides').readElement(ray)).join('\n'), /L1 lens f=10 at x=0/)
+    fails([{ op: 'add_element', slide: 1, type: 'raydiagram', spec: { parts: [{ kind: 'wormhole' }] } }], /parts\[0\]\.kind must be one of: lens, mirror/)
+    fails([{ op: 'add_element', slide: 1, type: 'raydiagram', spec: {} }], /A ray diagram needs parts/)
+  })
+
   it('add graphs, tables and diagrams from their guides, checked as their editors check them', () => {
     const d = { ...deck(), theme: 'white' }
     const datasets = [{ name: 'planets', columns: [{ name: 'period' }, { name: 'mass' }] }]
@@ -260,6 +324,11 @@ describe("an AI collaborator's edits", () => {
     bad({ op: 'add_element', slide: 1, type: 'venn', spec: { sets: [{ id: 'A' }, { id: 'B' }], expr: 'A ∩ (B' } }, /This bracket is never closed/)
     bad({ op: 'add_element', slide: 1, type: 'timing', spec: { source: '{ signal: [ { name: 1, wave: 42 } ] }' } }, /wave must be a string/)
     bad({ op: 'add_element', slide: 1, type: 'geometry', spec: { script: 'A = Point(0, 0)\nX = Bogus(A)' } }, /line 2: Bogus isn’t a command/)
+    bad({ op: 'add_element', slide: 1, type: 'gantt', spec: { source: 'A :a, 2027-01-01, 1w\nB :after zz, 1w' } }, /source: Line 2: there's no task with the id zz/)
+    bad({ op: 'add_element', slide: 1, type: 'gantt', spec: { source: 'A :2027-01-01, 1w', reveal: 'slowly' } }, /reveal must be one of: none, task, section/)
+    bad({ op: 'add_element', slide: 1, type: 'music', spec: { source: 'K:C\nC D & E' } }, /source: Line 2: voice overlays/)
+    bad({ op: 'add_element', slide: 1, type: 'music', spec: { source: 'L:1/4\nK:C\nC5/4' } }, /source: .*tie two notes/)
+    bad({ op: 'add_element', slide: 1, type: 'music', spec: { source: 'K:C\nC', reveal: 'note' } }, /reveal must be one of: none, measure, line/)
     bad({ op: 'add_element', slide: 1, type: 'circuit', template: 'nope' }, /circuit has no template "nope"\. Its templates: lamp, parallel/)
     bad({ op: 'add_element', slide: 1, type: 'circuit', spec: { vertices: [{ id: 'a', x: 0, y: 0 }], edges: [{ id: 'e', from: 'a', to: 'zz', part: 'resistor' }] } }, /1 of the edges couldn't be used/)
     bad({ op: 'add_element', slide: 1, type: 'table', spec: { data: [['a']] }, fill: 'red' }, /fill is for text boxes and shapes/)

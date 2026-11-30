@@ -17,8 +17,10 @@ const EXAMPLE = `/* A rule under slide titles, in the accent color */
 /* Square bullets */
 .px-text li::marker { content: "\\25A0  "; color: var(--px-accent); }
 
-/* Section headers on the accent color */
-.px-slide[data-layout=section-header] { background: var(--px-accent); }
+/* Section headers on the accent color (!important: over the theme's page,
+   but not a slide's own background), in white */
+.px-slide[data-layout=section-header]:not([data-own-background]) { background: var(--px-accent) !important; }
+.px-slide[data-layout=section-header]:not([data-own-background]) :is(h1, p) { color: #fff; }
 `
 
 const HOOKS = [

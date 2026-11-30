@@ -9,6 +9,8 @@ vi.mock('../utils/api', () => ({
     requestAccountDeletion: vi.fn(),
     cancelAccountDeletion: vi.fn(),
     startAccountExport: vi.fn(async () => ({ url: '/api/account-export/abc' })),
+    getEmailPreferences: vi.fn(async () => ({ optedIn: false, at: null })),
+    setEmailPreferences: vi.fn(async on => ({ optedIn: on })),
   },
 }))
 import { api } from '../utils/api'
@@ -38,6 +40,25 @@ const type = async (input, value) => {
 
 describe('AccountDataModal', () => {
   beforeEach(() => { vi.clearAllMocks(); document.body.innerHTML = '' })
+
+  it('says yes or no to news email', async () => {
+    api.getAccountDeletion.mockResolvedValue(base)
+    const { el } = await render()
+    const box = el.querySelector('input[aria-label="Email me news and offers"]')
+    expect(box.checked).toBe(false)
+    await act(async () => box.click())
+    expect(api.setEmailPreferences).toHaveBeenCalledWith(true)
+    expect(box.checked).toBe(true)
+    await act(async () => box.click())
+    expect(api.setEmailPreferences).toHaveBeenLastCalledWith(false)
+    expect(box.checked).toBe(false)
+  })
+
+  it('keeps news email off while the account is due to be deleted', async () => {
+    api.getAccountDeletion.mockResolvedValue({ ...base, scheduledAt: later })
+    const { el } = await render()
+    expect(el.querySelector('input[aria-label="Email me news and offers"]').disabled).toBe(true)
+  })
 
   it('asks for the email address before scheduling the deletion', async () => {
     api.getAccountDeletion.mockResolvedValue(base)

@@ -66,15 +66,23 @@ describe('the landing page', () => {
     expect(el.querySelector('.lp-nav [data-eye="red"]').getAttribute('transform')).toBe('translate(-6 0)')
   })
 
-  it('shows the examples by field', async () => {
+  it('shows the examples by field, six to a page', async () => {
     await mount()
-    expect([...el.querySelectorAll('a.lp-card')].map(a => a.getAttribute('href'))).toEqual(EXAMPLES.map(e => `/examples/${e.slug}`))
-    expect(cards()).toEqual(EXAMPLES.map(e => e.title))
+    expect([...el.querySelectorAll('a.lp-card')].map(a => a.getAttribute('href'))).toEqual(EXAMPLES.slice(0, 6).map(e => `/examples/${e.slug}`))
+    const pages = Math.ceil(EXAMPLES.length / 6)
+    expect(el.querySelectorAll('.lp-pager [aria-label^="Examples page"]')).toHaveLength(pages)
+    expect(el.querySelector('[aria-label="Previous examples"]').disabled).toBe(true)
+    await act(async () => el.querySelector('[aria-label="Next examples"]').click())
+    expect(cards()).toEqual(EXAMPLES.slice(6, 12).map(e => e.title))
+    expect(el.querySelector('[aria-label="Examples page 2"]').getAttribute('aria-current')).toBe('page')
+    await act(async () => el.querySelector(`[aria-label="Examples page ${pages}"]`).click())
+    expect(cards()).toEqual(EXAMPLES.slice((pages - 1) * 6).map(e => e.title))
+    // A filter starts again from its first page
     await act(async () => button('Physics').click())
-    expect(cards()).toEqual(EXAMPLES.filter(e => e.field === 'Physics').map(e => e.title))
+    expect(cards()).toEqual(EXAMPLES.filter(e => e.field === 'Physics').slice(0, 6).map(e => e.title))
     expect(button('Physics').getAttribute('aria-pressed')).toBe('true')
     await act(async () => button('All').click())
-    expect(cards()).toHaveLength(EXAMPLES.length)
+    expect(cards()).toEqual(EXAMPLES.slice(0, 6).map(e => e.title))
   })
 
   // The site's own pages link to the home tab's sections (services/site-pages.js)
@@ -359,6 +367,8 @@ describe('what sets Parallax apart', () => {
     expect(track).toHaveBeenCalledWith('sign-in', { from: 'plan-free' })
     expect(plans[3].querySelector('a.lp-btn').getAttribute('href')).toMatch(/^mailto:support@parallax-presentations\.com\?subject=/)
     expect(el.querySelector('.lp-selfhost a').getAttribute('href')).toBe('#docs/guide/installation')
+    // Questions about paying are on the support page
+    expect(el.querySelector('.lp-faq a').getAttribute('href')).toBe('/support#questions-about-paying')
   })
 
   it('shows the ways to connect an AI agent, and leads to the tutorial', async () => {
@@ -372,9 +382,17 @@ describe('what sets Parallax apart', () => {
     expect(ways.map(w => w.querySelector('a').getAttribute('href'))).toEqual(['https://github.com/jbirky/parallax-agent', '#docs/tutorials/ai-access', '#docs/tutorials/ai-collaborators'])
     expect(ways[0].querySelector('a').getAttribute('target')).toBe('_blank')
     expect(el.querySelector('.lp-agents-more a').getAttribute('href')).toBe('#docs/tutorials/ai-agents')
-    // The footer leads to it; the nav no longer does
+    // The nav's Sections menu leads to it, not a tab of its own
     expect([...el.querySelectorAll('.lp-links button')].map(b => b.textContent)).not.toContain('AI agents')
-    expect([...el.querySelectorAll('.lp-footer button')].map(b => b.textContent)).toContain('AI agents')
+  })
+
+  it('lists the nav’s tabs in the footer’s Product column', async () => {
+    await mount()
+    const product = [...el.querySelectorAll('.lp-footer-cols > div')].find(d => d.querySelector('h4')?.textContent === 'Product')
+    const tabs = [...el.querySelectorAll('.lp-links > button:not(.lp-theme):not(.lp-signin), .lp-links > a')]
+      .map(b => b.textContent).filter(t => t !== 'GitHub')
+    expect([...product.querySelectorAll('li')].map(li => li.textContent)).toEqual(tabs)
+    expect(product.querySelector('a').getAttribute('href')).toBe('/plugins')
   })
 
   it('compares Parallax with the tools people use', async () => {

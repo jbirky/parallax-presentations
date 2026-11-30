@@ -1,0 +1,121 @@
+{
+  "groups": [
+    {
+      "text": "Start here",
+      "items": [
+        { "text": "Introduction", "link": "guide/getting-started" },
+        { "text": "Your first presentation", "link": "tutorials/first-presentation" },
+        { "text": "Outlining a talk", "link": "tutorials/outline" },
+        { "text": "Slides from LaTeX Beamer", "link": "tutorials/beamer-import" },
+        { "text": "Installing and self-hosting", "link": "guide/installation" }
+      ]
+    },
+    {
+      "text": "Text and math",
+      "items": [
+        { "text": "Text and typography", "link": "tutorials/text-typography" },
+        { "text": "LaTeX and math", "link": "tutorials/using-latex" },
+        { "text": "Equation palette", "link": "tutorials/equation-palette" },
+        { "text": "Interactive equations", "link": "tutorials/interactive-equations" },
+        { "text": "Code and Markdown blocks", "link": "tutorials/code-math" },
+        { "text": "Kinetic text", "link": "tutorials/kinetic-text" },
+        { "text": "Citations and bibliography", "link": "tutorials/citations" }
+      ]
+    },
+    {
+      "text": "Pictures and media",
+      "items": [
+        { "text": "Images", "link": "tutorials/images" },
+        { "text": "Shapes and drawing", "link": "tutorials/shapes-drawing" },
+        { "text": "Tables", "link": "tutorials/tables" },
+        { "text": "Video and audio", "link": "tutorials/media" },
+        { "text": "HTML embeds and p5.js", "link": "tutorials/html-embeds" }
+      ]
+    },
+    {
+      "text": "Data",
+      "items": [
+        { "text": "Graphs", "link": "tutorials/graphs" },
+        { "text": "Live datasets", "link": "tutorials/live-datasets" }
+      ]
+    },
+    {
+      "text": "Science diagrams",
+      "items": [
+        { "text": "Diagram editor", "link": "tutorials/diagrams" },
+        { "text": "Circuit diagrams", "link": "tutorials/circuit-diagrams" },
+        { "text": "Feynman diagrams", "link": "tutorials/feynman-diagrams" },
+        { "text": "Logic diagrams", "link": "tutorials/logic-diagrams" },
+        { "text": "Free-body diagrams", "link": "tutorials/free-body-diagrams" },
+        { "text": "Venn diagrams", "link": "tutorials/venn-diagrams" },
+        { "text": "Timing diagrams", "link": "tutorials/timing-diagrams" },
+        { "text": "Gantt charts", "link": "tutorials/gantt-charts" },
+        { "text": "Music notation", "link": "tutorials/music-notation" },
+        { "text": "Ray diagrams", "link": "tutorials/ray-diagrams" },
+        { "text": "Geometry constructions", "link": "tutorials/geometry-constructions" },
+        { "text": "Molecules", "link": "tutorials/molecules" },
+        { "text": "Periodic table", "link": "tutorials/periodic-table" },
+        { "text": "Spherical harmonics", "link": "tutorials/spherical-harmonics" }
+      ]
+    },
+    {
+      "text": "Look and layout",
+      "items": [
+        { "text": "Themes and colors", "link": "tutorials/themes" }
+      ]
+    },
+    {
+      "text": "Animation and interaction",
+      "items": [
+        { "text": "Animations and fragments", "link": "tutorials/animations" },
+        { "text": "Transitions", "link": "tutorials/transitions" },
+        { "text": "Links, click and hover actions", "link": "tutorials/interactive-slides" },
+        { "text": "Scrolling slides", "link": "tutorials/scrolling-slides" }
+      ]
+    },
+    {
+      "text": "Presenting and sharing",
+      "items": [
+        { "text": "Presenting", "link": "tutorials/presenting" },
+        { "text": "Audience polls", "link": "tutorials/live-polls" },
+        { "text": "Drawing on slides", "link": "tutorials/drawing-on-slides" },
+        { "text": "Export and sharing", "link": "tutorials/export-sharing" },
+        { "text": "Version history", "link": "tutorials/version-history" }
+      ]
+    },
+    {
+      "text": "Collaboration and AI",
+      "items": [
+        { "text": "Editing with others", "link": "tutorials/editing-with-others" },
+        { "text": "AI collaborators", "link": "tutorials/ai-collaborators" },
+        { "text": "AI access", "link": "tutorials/ai-access" },
+        { "text": "AI agents: Claude and MCP", "link": "tutorials/ai-agents" }
+      ]
+    },
+    {
+      "text": "Plugins",
+      "items": [
+        { "text": "Using plugins", "link": "tutorials/plugins" },
+        { "text": "Writing plugins", "link": "tutorials/writing-plugins" }
+      ]
+    },
+    {
+      "text": "Reference",
+      "items": [
+        { "text": "Keyboard shortcuts", "link": "guide/keyboard-shortcuts" },
+        { "text": "Plans and billing", "link": "guide/billing" }
+      ]
+    }
+  ],
+  "redirects": {
+    "features/overview": "guide/getting-started",
+    "features/text-formatting": "tutorials/text-typography",
+    "features/shapes": "tutorials/shapes-drawing",
+    "features/latex": "tutorials/using-latex",
+    "features/export": "tutorials/export-sharing",
+    "features/version-diff": "tutorials/version-history",
+    "features/charts": "tutorials/graphs",
+    "tutorials/charts-tables": "tutorials/graphs",
+    "tutorials/academic-slides": "tutorials/first-presentation"
+  }
+}

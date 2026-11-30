@@ -109,7 +109,8 @@ function DocsOverlay({ onClose, initialPage }) {
         <div style={{ fontSize: 20, fontWeight: 700, color: '#fff' }}><span style={{ color: 'var(--accent)' }}>P</span>arallax<BetaBadge /> Docs</div>
         <button onClick={onClose} style={{ background: 'none', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 6, padding: '6px 14px', color: 'rgba(255,255,255,0.7)', cursor: 'pointer', fontSize: 13 }}>Back to app</button>
       </nav>
-      <div style={{ flex: 1, overflow: 'hidden' }}>
+      {/* A flex box, so the docs fill its height and their sidebar and page scroll on their own */}
+      <div style={{ flex: 1, minHeight: 0, overflow: 'hidden', display: 'flex' }}>
         <DocsPage initialPage={initialPage} />
       </div>
     </div>

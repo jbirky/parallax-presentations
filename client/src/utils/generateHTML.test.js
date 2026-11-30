@@ -5,7 +5,7 @@ import { Window } from 'happy-dom'
 if (!globalThis.window) globalThis.window = {}
 if (!globalThis.window.location) globalThis.window.location = { origin: 'http://localhost:3000' }
 
-import { generateRevealHTML } from './generateHTML'
+import { generateRevealHTML, ADDRESS_GUARD_SCRIPT } from './generateHTML'
 
 function makePresentation(overrides = {}) {
   return {
@@ -825,3 +825,96 @@ describe('what a deck writes into its page', () => {
     expect(html).toContain("band.animate([{ transform: 'translateX(0)' }")
   })
 })
+
+describe('a deck whose browser refuses to write its address', () => {
+  // The deck's own guard, run as its page runs it
+  const guard = history => new Function('window', ADDRESS_GUARD_SCRIPT)({ history })
+
+  it('goes on when refused, with the guard in place before Reveal starts', () => {
+    const html = generateRevealHTML(makePresentation())
+    expect(html).toContain(ADDRESS_GUARD_SCRIPT)
+    expect(html.indexOf(ADDRESS_GUARD_SCRIPT)).toBeLessThan(html.indexOf('Reveal.initialize'))
+    const refuse = () => { throw new Error('SecurityError') }
+    const history = { replaceState: refuse, pushState: refuse }
+    guard(history)
+    expect(() => history.replaceState(null, null, '#/s-1/0')).not.toThrow()
+    expect(() => history.pushState(null, null, '#/s-2')).not.toThrow()
+  })
+
+  it('writes the address as before where the browser allows it', () => {
+    const history = { replaceState: vi.fn(), pushState: vi.fn() }
+    const { replaceState } = history
+    guard(history)
+    history.replaceState(null, null, '#/s-2')
+    expect(replaceState).toHaveBeenCalledWith(null, null, '#/s-2')
+  })
+})
+
+describe('timelines whose events open a card', () => {
+  const deck = (items, look = {}) => makePresentation({
+    slides: [
+      { id: 's1', elements: [{ id: 't', type: 'timeline', x: 40, y: 140, width: 880, height: 260, zIndex: 1, startDate: '1939', endDate: '1945', textColor: 'rgb(43, 33, 24)', items, ...look }] },
+      { id: 's2', elements: [] },
+    ],
+  })
+  const event = (extra = {}) => ({ id: 'a', date: '1940', label: 'Dunkirk', description: 'Evacuation', side: 'top', detailedDescription: 'Troops leave by sea.', ...extra })
+
+  // The deck as a browser parses it, with the timeline's own script run: a
+  // click on one of its events, and the card that opens
+  function open(items, look) {
+    const win = new Window()
+    const doc = new win.DOMParser().parseFromString(generateRevealHTML(deck(items, look)), 'text/html')
+    const card = doc.querySelector('.tl-overlay')
+    const script = card.nextElementSibling
+    new Function('document', 'getComputedStyle', script.textContent)(
+      { currentScript: script, createElement: tag => doc.createElement(tag) },
+      el => ({ color: el.style.color }),
+    )
+    const click = el => el.dispatchEvent(new win.Event('click', { bubbles: true }))
+    return { doc, card, click, events: [...doc.querySelectorAll('.tl-event')] }
+  }
+
+  it('close their script, so the rest of the deck is still there', () => {
+    const html = generateRevealHTML(deck([event()]))
+    const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1])
+    expect(scripts.some(code => code.includes('tl-event'))).toBe(true)
+    scripts.forEach(code => expect(() => new Function(code)).not.toThrow())
+    const doc = new (new Window().DOMParser)().parseFromString(html, 'text/html')
+    expect(doc.querySelectorAll('.slides > section')).toHaveLength(2)
+  })
+
+  it('open the clicked event and close on another click', () => {
+    const { card, click, events } = open([event(), event({ id: 'b', date: '1944', label: 'D-Day', detailedDescription: '', image: '/uploads/beach.jpg' }), event({ id: 'c', detailedDescription: '' })])
+    expect(events).toHaveLength(2) // the third has nothing to open
+    expect(card.style.display).toBe('none')
+    click(events[0])
+    expect(card.style.display).toBe('flex')
+    expect(card.textContent).toBe('Dunkirk1940EvacuationTroops leave by sea.')
+    click(card)
+    expect(card.style.display).toBe('none')
+    click(events[1])
+    expect(card.textContent).toBe('D-Day1944Evacuation')
+    expect(card.querySelector('img').getAttribute('src')).toBe('http://localhost:3000/uploads/beach.jpg')
+  })
+
+  it('show what an event says as text, never as HTML', () => {
+    const markup = '<img src=x onerror=alert(1)></script><b>bold</b>'
+    const { doc, card, click, events } = open([event({ date: '1940<b>', label: markup, description: markup, detailedDescription: markup, image: 'javascript:alert(1)' })], { textColor: '"><b>' })
+    click(events[0])
+    expect(card.querySelectorAll('img, b, script')).toHaveLength(0)
+    expect(card.textContent.split(markup)).toHaveLength(4)
+    expect(doc.querySelector('.slides b')).toBeNull()
+    expect([...doc.querySelectorAll('.tl-event text')].map(t => t.textContent)).toEqual([markup, markup, '1940'])
+  })
+
+  it('put dark text on a light card and light text on a dark one', () => {
+    const background = textColor => {
+      const { card, click, events } = open([event()], { textColor })
+      click(events[0])
+      return card.style.background.replace(/ /g, '')
+    }
+    expect(background('rgb(43, 33, 24)')).toBe('rgba(255,255,255,0.96)')
+    expect(background('rgb(255, 255, 255)')).toBe('rgba(0,0,0,0.75)')
+  })
+})
+

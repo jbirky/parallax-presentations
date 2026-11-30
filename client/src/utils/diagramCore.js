@@ -165,10 +165,15 @@ export const DIAGRAM_CSS = [
   '.pxlg-sig{animation:pxfx-fade .28s ease-out both}',
   // A Venn diagram's shading, numbers or verdict: in at once, with nothing drawn first
   '.pxfx-new .pxvn-in{animation:pxfx-fade .45s ease-out both}',
-  '@media (prefers-reduced-motion:reduce){.pxfx-new .pxfx-reveal,.pxfx-new .pxfx-fade,.pxfx-new.pxfx-v,.pxcx-flow,.pxlg-sig,.pxfx-new .pxvn-in{animation:none}.pxfx-part{transition:none}}',
+  // A Gantt chart's bar grows from its start, a milestone pops in, labels and arrows fade in
+  '.pxfx-new .pxgt-grow{transform-box:fill-box;transform-origin:0 50%;animation:pxgt-grow .5s ease-out both}',
+  '.pxfx-new .pxgt-pop{transform-box:fill-box;transform-origin:50% 50%;animation:pxgt-grow .35s ease-out both}',
+  '.pxfx-new .pxgt-fade{animation:pxfx-fade .35s .2s ease-out both}',
+  '@keyframes pxgt-grow{from{transform:scale(0,1)}to{transform:none}}',
+  '@media (prefers-reduced-motion:reduce){.pxfx-new .pxfx-reveal,.pxfx-new .pxfx-fade,.pxfx-new.pxfx-v,.pxcx-flow,.pxlg-sig,.pxfx-new .pxvn-in,.pxfx-new .pxgt-grow,.pxfx-new .pxgt-pop,.pxfx-new .pxgt-fade{animation:none}.pxfx-part{transition:none}}',
 ].join('\n')
 
-// In a deck with Feynman, circuit, logic, free-body or Venn diagrams: tells each its slide's step,
+// In a deck with Feynman, circuit, logic, free-body, Venn, timing or Gantt diagrams: tells each its slide's step,
 // drawing in a step's parts when it's stepped to
 let deckScript = null
 export function diagramDeckScript() {

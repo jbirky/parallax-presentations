@@ -7,7 +7,8 @@ state that keeps a problem from alerting again every few minutes.
 Settings (environment, or a KEY=value file the scripts read first):
   NTFY_URL     https://ntfy.sh/<a long random topic>, or your own ntfy server
   NTFY_TOKEN   an access token, if the topic is protected
-  NTFY_EMAIL   also email each alert to this address (ntfy forwards it)
+  NTFY_EMAIL   also email each alert to this address (ntfy forwards it; ntfy.sh
+               needs an account and NTFY_TOKEN for that, else the push goes alone)
   REPEAT_MINUTES  alert again about a problem that lasts this long (120)
 """
 
@@ -15,6 +16,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.request
 
 
@@ -43,10 +45,23 @@ def send(title, message, priority='high', tags=None):
         headers['Authorization'] = 'Bearer ' + os.environ['NTFY_TOKEN']
     if os.environ.get('NTFY_EMAIL'):
         headers['Email'] = os.environ['NTFY_EMAIL']
-    req = urllib.request.Request(url, data=message.encode(), headers=headers, method='POST')
-    try:
+    def post(h):
+        req = urllib.request.Request(url, data=message.encode(), headers=h, method='POST')
         with urllib.request.urlopen(req, timeout=15) as r:
             return 200 <= r.status < 300
+    try:
+        return post(headers)
+    except urllib.error.HTTPError as e:
+        # ntfy refuses the whole message when it won't send the email copy
+        # (ntfy.sh sends none for anonymous publishers): send the push alone
+        body = e.read().decode('utf-8', 'replace')[:200]
+        print(f'ntfy refused it ({e.code}): {body}', file=sys.stderr)
+        if 'Email' in headers:
+            try:
+                return post({k: v for k, v in headers.items() if k != 'Email'})
+            except Exception as e2:
+                print(f'ntfy failed without the email too: {e2}', file=sys.stderr)
+        return False
     except Exception as e:  # an alert that can't be sent mustn't stop the check
         print(f'ntfy failed: {e}', file=sys.stderr)
         return False

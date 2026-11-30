@@ -205,7 +205,7 @@ function Panel({ feature, guestEnabled }) {
           <Facts rows={[['Push', 'Sync › GitHub…, a commit message, Push'], ['History', 'Every push is a commit you can go back to'], ['Host', 'you.github.io/talks/dark-matter-seminar/presentation.html']]} />
         </div>
       </div>
-      <Links links={[['Export and GitHub', '#docs/features/export']]} />
+      <Links links={[['Export and GitHub', '#docs/tutorials/export-sharing']]} />
     </>)
     case 'ai': return (<>
       <h3>Bring Claude or ChatGPT into the deck</h3>

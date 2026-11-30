@@ -1,7 +1,9 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { ClerkProvider } from '@clerk/clerk-react'
+import { ClerkProvider, useAuth } from '@clerk/clerk-react'
 import App from './App.jsx'
+import ErrorBoundary from './components/ErrorBoundary'
+import { ReportProblemHost } from './components/ReportProblem'
 import './index.css'
 // The themes' stylesheets, scoped to their slides (utils/themeCss.js)
 import './themes/bauhaus.css'
@@ -37,6 +39,7 @@ import './themes/parallax.css'
 import './themes/fabrica.css'
 import './themes/manifest.css'
 import './themes/regolith.css'
+import './themes/equilibrium.css'
 import 'katex/dist/katex.min.css'
 // \ce and \pu (chemical equations and units) for every KaTeX the editor
 // draws; decks load the same extension (generateHTML.js)
@@ -49,15 +52,29 @@ addLatinModernFaces()
 const isCloud = import.meta.env.VITE_PARALLAX_MODE === 'cloud'
 const clerkPk = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
 
+// The report dialog's host sits outside the crash screen's boundary, so a
+// crash can still open it. A guest (/try) or a signed-out visitor is asked
+// for an email to answer.
+function CloudReportHost() {
+  const { isSignedIn } = useAuth()
+  return <ReportProblemHost signedIn={!!isSignedIn && window.location.pathname !== '/try'} />
+}
+
 function Root() {
   if (isCloud && clerkPk) {
     return (
       <ClerkProvider publishableKey={clerkPk}>
-        <App />
+        <ErrorBoundary><App /></ErrorBoundary>
+        <CloudReportHost />
       </ClerkProvider>
     )
   }
-  return <App />
+  return (
+    <>
+      <ErrorBoundary><App /></ErrorBoundary>
+      <ReportProblemHost />
+    </>
+  )
 }
 
 ReactDOM.createRoot(document.getElementById('root')).render(

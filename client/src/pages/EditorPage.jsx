@@ -16,7 +16,7 @@ import Table from '@tiptap/extension-table'
 import TableRow from '@tiptap/extension-table-row'
 import TableHeader from '@tiptap/extension-table-header'
 import TableCell from '@tiptap/extension-table-cell'
-import { ChevronLeft, Pencil, List, ChevronDown, Play, Timer, ListChecks, Github, Settings, Check, X, Search, Share2, CloudUpload, Bot, Video, Music, Clock, History, Monitor, FileText, Users, Type, Box, Code2, Star, Minus, LayoutGrid, Puzzle, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend, Activity, DraftingCompass, FlaskConical, Grid3x3, Globe, FileCode } from 'lucide-react'
+import { ChevronLeft, Vote, Pencil, List, ChevronDown, Play, Timer, ListChecks, Github, Settings, Check, X, Search, Share2, CloudUpload, Bot, Video, Music, Clock, History, Monitor, FileText, Users, Type, Box, Code2, Star, Minus, LayoutGrid, Puzzle, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend, Activity, ChartGantt, FileMusic, Aperture, DraftingCompass, FlaskConical, Grid3x3, Globe, FileCode } from 'lucide-react'
 import { api, getAuthToken } from '../utils/api'
 import { connectLive } from '../utils/liveDeck'
 import { peersFrom, distinctPeople, peopleBySlide, elementsInUse, editorOf, shouldLetGo, editingMessage } from '../utils/presence'
@@ -52,7 +52,9 @@ import { slidePalette, ownBackground, themeOf, deckTheme, isLegacyBackground, ne
 import { changeLayout, editingHint, placeholderHint } from '../utils/placeholders'
 import { pickFile } from '../utils/pickFile'
 import KeyboardShortcuts from '../components/KeyboardShortcuts'
-import { keyLabel, SHORTCUTS, matchesShortcut } from '../utils/shortcuts'
+import { openReportProblem, setReportPresentation } from '../components/ReportProblem'
+import { keyLabel, SHORTCUTS, matchesShortcut, useShortcuts } from '../utils/shortcuts'
+import { CustomTextKeys } from '../utils/customTextKeys'
 import SlidePanel from '../components/SlidePanel'
 import OutlinePanel, { PanelViewSwitch } from '../components/OutlinePanel'
 import PracticeRunsModal from '../components/PracticeRunsModal'
@@ -95,7 +97,15 @@ import { defaultHarmonics } from '../utils/harmonicsView'
 import { FREEBODY_FIELDS } from '../utils/freebodySolve'
 import { defaultVenn, vennBox, VENN_FIELDS } from '../utils/vennDiagram'
 import TimingEditorModal from '../components/TimingEditorModal'
+import GanttEditorModal from '../components/GanttEditorModal'
+import MusicEditorModal from '../components/MusicEditorModal'
+import { defaultPoll } from '../utils/pollElement'
+import { joinQr } from '../utils/joinQr'
+import OpticsEditorModal from '../components/OpticsEditorModal'
 import { defaultTiming, timingBox, TIMING_FIELDS } from '../utils/timingDiagram'
+import { defaultGantt, ganttBox, GANTT_FIELDS } from '../utils/ganttChart'
+import { defaultMusic, musicBox, MUSIC_FIELDS } from '../utils/musicNotation'
+import { defaultOptics, opticsBox, OPTICS_FIELDS } from '../utils/opticsDiagram'
 import GeometryEditorModal from '../components/GeometryEditorModal'
 import { defaultGeometry, GEOMETRY_FIELDS, GEOMETRY_SIZE } from '../utils/geometryDiagram'
 import BibliographyModal from '../components/BibliographyModal'
@@ -139,6 +149,7 @@ import { loadPlugins, unloadPlugin, getInsertablePluginTypes, createPluginElemen
 import { loadVersionSandbox, pluginVersionsIn, versionSandbox } from '../plugins/versionSandboxes'
 import { pluginUpdates, withPluginVersion } from '../plugins/pluginUpdates'
 import registry from '../plugins/PluginRegistry'
+import { selectionInfo } from '../utils/elementDocs'
 import PluginBrowser from '../components/PluginBrowser'
 import { libUrl, localizeLibraries } from '../utils/libraries'
 
@@ -185,6 +196,8 @@ const TRANSITIONS = ['none', 'fade', 'slide', 'convex', 'concave', 'zoom', 'diff
 // The text editor's extensions: for editing a text box, and for formatting a
 // selected one as a whole (utils/wholeBoxEditor.js)
 const textExtensions = () => [
+  // The person's own keys, before TipTap's (utils/customTextKeys.js)
+  CustomTextKeys,
   StarterKit,
   Underline,
   TextAlign.configure({ types: ['heading', 'paragraph'] }),
@@ -261,6 +274,10 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   const pasteCountRef = useRef(0)
   const addSlideAfterRef = useRef(null)
   const [showShortcuts, setShowShortcuts] = useState(false)
+  // The presentation a problem report names (components/ReportProblem.jsx)
+  useEffect(() => { setReportPresentation(presentationId); return () => setReportPresentation(null) }, [presentationId])
+  // The menus show the keys as the person set them
+  useShortcuts()
   // Help › Search the menus (Alt+/)
   const [showMenuSearch, setShowMenuSearch] = useState(false)
   // A menu asking the toolbar for a dropdown (Slide › Background…, Insert ›
@@ -387,6 +404,9 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   const [freebodyEditor, setFreebodyEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
   const [vennEditor, setVennEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
   const [timingEditor, setTimingEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
+  const [ganttEditor, setGanttEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
+  const [musicEditor, setMusicEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
+  const [opticsEditor, setOpticsEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
   const [geometryEditor, setGeometryEditor] = useState(null) // { elementId (null for a new one), diagram, size, slideBg }
   const [moleculePicker, setMoleculePicker] = useState(null) // { elementId (null for a new one) }
   const [liveSession, setLiveSession] = useState(null) // { sessionId, url }
@@ -731,7 +751,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   // Editing live: tell the others where this tab is, what it has selected,
   // and what it has open (the text box being typed in, or an element editor)
   const openElementId = editingElementId || htmlEditorState?.elementId || p5EditorState?.elementId || codeEditorState?.elementId
-    || latexEditorState?.elementId || tikzEditor?.elementId || graphEditor?.elementId || equationEditor?.elementId || feynmanEditor?.elementId || circuitEditor?.elementId || logicEditor?.elementId || freebodyEditor?.elementId || vennEditor?.elementId || timingEditor?.elementId || geometryEditor?.elementId || moleculePicker?.elementId || recording?.elementId || null
+    || latexEditorState?.elementId || tikzEditor?.elementId || graphEditor?.elementId || equationEditor?.elementId || feynmanEditor?.elementId || circuitEditor?.elementId || logicEditor?.elementId || freebodyEditor?.elementId || vennEditor?.elementId || timingEditor?.elementId || ganttEditor?.elementId || musicEditor?.elementId || opticsEditor?.elementId || geometryEditor?.elementId || moleculePicker?.elementId || recording?.elementId || null
   useEffect(() => {
     const awareness = live?.synced && liveRef.current?.awareness
     if (!awareness) return
@@ -1781,6 +1801,114 @@ function draw() {
     setTimingEditor(null)
   }, [timingEditor, presentation, updateElement, slideW, slideH])
 
+  const addGantt = useCallback(() => {
+    setGanttEditor({ elementId: null, diagram: defaultGantt(slideIsDark()), slideBg: slideBackdrop() })
+  }, [slideIsDark, slideBackdrop])
+
+  const openGanttEditor = useCallback((elementId) => {
+    const element = presentation?.slides[currentSlideIndexRef.current]?.elements?.find(el => el.id === elementId)
+    if (!element || element.type !== 'gantt' || heldByOther(elementId)) return
+    const diagram = {}
+    for (const key of GANTT_FIELDS) if (element[key] !== undefined) diagram[key] = element[key]
+    setGanttEditor({ elementId, diagram, slideBg: slideBackdrop() })
+  }, [presentation, slideBackdrop])
+
+  const saveGantt = useCallback((diagram) => {
+    const elementId = ganttEditor?.elementId
+    const box = ganttBox(diagram)
+    if (elementId) {
+      const element = presentation?.slides[currentSlideIndexRef.current]?.elements?.find(el => el.id === elementId)
+      // Keep its width; its height follows the chart's new shape
+      const w = element?.width || Math.round(box.w)
+      updateElement(elementId, { ...diagram, height: Math.max(20, Math.round(w * box.h / box.w)) })
+    } else {
+      const fit = Math.min(1, (slideW * 0.9) / box.w, (slideH * 0.82) / box.h)
+      const w = Math.round(box.w * fit), h = Math.round(box.h * fit)
+      const newEl = {
+        id: crypto.randomUUID(), type: 'gantt', x: Math.round((slideW - w) / 2), y: Math.round((slideH - h) / 2),
+        width: w, height: h, zIndex: 2, ...diagram,
+      }
+      setPresentation(prev => {
+        if (!prev) return prev
+        return { ...prev, slides: prev.slides.map((s, i) => i === currentSlideIndexRef.current ? { ...s, elements: [...(s.elements || []), newEl] } : s) }
+      })
+      setSelectedElementIds([newEl.id])
+    }
+    setGanttEditor(null)
+  }, [ganttEditor, presentation, updateElement, slideW, slideH])
+
+  const addMusic = useCallback(() => {
+    setMusicEditor({ elementId: null, diagram: defaultMusic(slideIsDark()), slideBg: slideBackdrop() })
+  }, [slideIsDark, slideBackdrop])
+
+  const openMusicEditor = useCallback((elementId) => {
+    const element = presentation?.slides[currentSlideIndexRef.current]?.elements?.find(el => el.id === elementId)
+    if (!element || element.type !== 'music' || heldByOther(elementId)) return
+    const diagram = {}
+    for (const key of MUSIC_FIELDS) if (element[key] !== undefined) diagram[key] = element[key]
+    setMusicEditor({ elementId, diagram, slideBg: slideBackdrop() })
+  }, [presentation, slideBackdrop])
+
+  const saveMusic = useCallback((diagram) => {
+    const elementId = musicEditor?.elementId
+    const box = musicBox(diagram)
+    if (elementId) {
+      const element = presentation?.slides[currentSlideIndexRef.current]?.elements?.find(el => el.id === elementId)
+      // Keep its width; its height follows the score's new shape
+      const w = element?.width || Math.round(box.w)
+      updateElement(elementId, { ...diagram, height: Math.max(20, Math.round(w * box.h / box.w)) })
+    } else {
+      const fit = Math.min(1, (slideW * 0.9) / box.w, (slideH * 0.82) / box.h)
+      const w = Math.round(box.w * fit), h = Math.round(box.h * fit)
+      const newEl = {
+        id: crypto.randomUUID(), type: 'music', x: Math.round((slideW - w) / 2), y: Math.round((slideH - h) / 2),
+        width: w, height: h, zIndex: 2, ...diagram,
+      }
+      setPresentation(prev => {
+        if (!prev) return prev
+        return { ...prev, slides: prev.slides.map((s, i) => i === currentSlideIndexRef.current ? { ...s, elements: [...(s.elements || []), newEl] } : s) }
+      })
+      setSelectedElementIds([newEl.id])
+    }
+    setMusicEditor(null)
+  }, [musicEditor, presentation, updateElement, slideW, slideH])
+
+  const addOptics = useCallback(() => {
+    setOpticsEditor({ elementId: null, diagram: defaultOptics(slideIsDark()), slideBg: slideBackdrop() })
+  }, [slideIsDark, slideBackdrop])
+
+  const openOpticsEditor = useCallback((elementId) => {
+    const element = presentation?.slides[currentSlideIndexRef.current]?.elements?.find(el => el.id === elementId)
+    if (!element || element.type !== 'raydiagram' || heldByOther(elementId)) return
+    const diagram = {}
+    for (const key of OPTICS_FIELDS) if (element[key] !== undefined) diagram[key] = element[key]
+    setOpticsEditor({ elementId, diagram, slideBg: slideBackdrop() })
+  }, [presentation, slideBackdrop])
+
+  const saveOptics = useCallback((diagram) => {
+    const elementId = opticsEditor?.elementId
+    const box = opticsBox(diagram)
+    if (elementId) {
+      const element = presentation?.slides[currentSlideIndexRef.current]?.elements?.find(el => el.id === elementId)
+      // Keep its width; its height follows the diagram's new shape
+      const w = element?.width || Math.round(box.w)
+      updateElement(elementId, { ...diagram, height: Math.max(20, Math.round(w * box.h / box.w)) })
+    } else {
+      const fit = Math.min(1, (slideW * 0.9) / box.w, (slideH * 0.82) / box.h)
+      const w = Math.round(box.w * fit), h = Math.round(box.h * fit)
+      const newEl = {
+        id: crypto.randomUUID(), type: 'raydiagram', x: Math.round((slideW - w) / 2), y: Math.round((slideH - h) / 2),
+        width: w, height: h, zIndex: 2, ...diagram,
+      }
+      setPresentation(prev => {
+        if (!prev) return prev
+        return { ...prev, slides: prev.slides.map((s, i) => i === currentSlideIndexRef.current ? { ...s, elements: [...(s.elements || []), newEl] } : s) }
+      })
+      setSelectedElementIds([newEl.id])
+    }
+    setOpticsEditor(null)
+  }, [opticsEditor, presentation, updateElement, slideW, slideH])
+
   const addGeometry = useCallback(() => {
     setGeometryEditor({ elementId: null, diagram: defaultGeometry(slideIsDark()), size: GEOMETRY_SIZE, slideBg: slideBackdrop() })
   }, [slideIsDark, slideBackdrop])
@@ -2065,6 +2193,22 @@ function draw() {
       }
     })
     setSelectedElementIds([newElements[1].id])
+  }, [currentSlide, slideW, slideH])
+
+  // A poll the audience answers on their phones during Live Present; a quiz
+  // marks its correct answer, revealed at a click
+  const addPoll = useCallback((quiz) => {
+    const top = Math.max(0, ...(currentSlide?.elements || []).map(el => el.zIndex || 0))
+    const newEl = {
+      id: crypto.randomUUID(), type: 'poll', x: 80, y: Math.round(slideH * 0.26), width: slideW - 160, height: Math.round(slideH * 0.64), zIndex: top + 1,
+      ...defaultPoll(),
+      ...(quiz && { question: 'Which one is right?', options: ['The first', 'The second', 'The third'], correct: [0] }),
+    }
+    setPresentation(prev => {
+      if (!prev) return prev
+      return { ...prev, slides: prev.slides.map((s, i) => i === currentSlideIndexRef.current ? { ...s, elements: [...(s.elements || []), newEl] } : s) }
+    })
+    setSelectedElementIds([newEl.id])
   }, [currentSlide, slideW, slideH])
 
   // A hotspot: a marker whose hover shows a card; the marker is selected, so
@@ -2687,22 +2831,26 @@ function draw() {
 
       // The keys in the shortcuts table (utils/shortcuts.js), which the
       // Ctrl+/ sheet, the menus and the tooltips show
+      // (as the person set them: with Ctrl/⌘, ⌥, or a function key alone)
       const is = name => matchesShortcut(e, SHORTCUTS[name])
-      if (ctrl && !e.altKey) {
+      if (ctrl || e.altKey || /^F\d{1,2}$/.test(e.key)) {
         if (is('undo')) { doUndo(); e.preventDefault(); return }
         if (is('redo') || is('redoAlt')) { doRedo(); e.preventDefault(); return }
         if (is('find')) { setShowFindReplace(v => !v); e.preventDefault(); return }
         if (is('newSlide')) { addSlideAfterRef.current?.(); e.preventDefault(); return }
         if (is('shortcuts')) { setShowShortcuts(v => !v); e.preventDefault(); return }
-        if (inSlideList) return
-        if (is('selectAll')) { setSelectedElementIds((slide?.elements || []).map(el => el.id)); e.preventDefault(); return }
-        if (!selected.length) return
-        if (is('duplicate')) { duplicateSelection(); e.preventDefault(); return }
-        if (is('group')) { groupElements(); e.preventDefault(); return }
-        if (is('ungroup')) { ungroupElements(); e.preventDefault(); return }
-        const mark = is('bold') ? 'b' : is('italic') ? 'i' : is('underline') ? 'u' : null
-        if (mark && formatSelectedText(mark)) e.preventDefault()
-        return
+        if (!inSlideList) {
+          if (is('selectAll')) { setSelectedElementIds((slide?.elements || []).map(el => el.id)); e.preventDefault(); return }
+          if (selected.length) {
+            if (is('duplicate')) { duplicateSelection(); e.preventDefault(); return }
+            if (is('group')) { groupElements(); e.preventDefault(); return }
+            if (is('ungroup')) { ungroupElements(); e.preventDefault(); return }
+            const mark = is('bold') ? 'b' : is('italic') ? 'i' : is('underline') ? 'u' : null
+            if (mark && formatSelectedText(mark)) { e.preventDefault(); return }
+          }
+        }
+        // A function key that's no command's goes on (F2 edits a text box)
+        if (ctrl || e.altKey) return
       }
       if (e.altKey || inSlideList || !selected.length) return
       const move = nudgeFor(e.key, { shift: e.shiftKey, grid: showGrid, gridSize })
@@ -3236,7 +3384,7 @@ function draw() {
       { label: '3D text', icon: glyph('T', { fontWeight: 800, textShadow: '1px 1px 0 var(--accent), 2px 2px 0 var(--accent)' }), action: addText3dElement },
       { label: 'Kinetic text', icon: <Type size={14} />, title: 'Words that move in, one after another', action: () => setShowKineticModal(true) },
     ] },
-    { heading: 'Math and code', docs: 'code-math', items: [
+    { heading: 'Math and code', docs: 'using-latex', items: [
       { label: 'LaTeX and TikZ', icon: glyph('TeX', { fontFamily: 'serif', fontSize: 11, fontWeight: 700 }), keywords: 'math equation', action: addLatexElement },
       { label: 'Interactive equation', icon: glyph('x²', { fontFamily: 'serif', fontStyle: 'italic', color: 'var(--accent)' }), title: 'An equation whose terms are colored and labeled one at a time', keywords: 'math', action: addEquation },
       { label: 'Markdown', icon: glyph('M↓', { fontWeight: 700 }), action: addMarkdownElement },
@@ -3271,6 +3419,10 @@ function draw() {
       { label: 'Hotspot', icon: glyph('ⓘ'), title: 'A marker that shows a card while the pointer is over it', action: addHotspot },
       { label: 'Flip card', icon: glyph('↻'), title: 'A card that turns over when clicked', action: () => addStatePreset(buildFlipCard, 0) },
       { label: 'Quiz', icon: glyph('✓'), title: 'A question with answers that turn green or red when clicked', action: () => addStatePreset(buildQuiz, 1) },
+      { label: 'Audience poll', icon: <Vote size={14} />, title: 'A question the audience answers on their phones during Live Present', keywords: 'live vote survey question phones clicker quiz', items: [
+        { label: 'Poll', action: () => addPoll(false) },
+        { label: 'Quiz with a correct answer', action: () => addPoll(true) },
+      ] },
       { label: 'Timeline', icon: <Clock size={14} />, title: 'Dates and events', action: addTimelineElement },
     ] },
     { heading: 'Embed', docs: 'html-embeds', items: [
@@ -3297,6 +3449,9 @@ function draw() {
     { label: 'Free-body diagram', icon: <ArrowDownToDot size={14} />, title: 'A body and the forces on it', keywords: 'forces physics mechanics', action: addFreebody },
     { label: 'Venn diagram', icon: <Blend size={14} />, title: 'Sets shaded from an expression or by clicking regions', keywords: 'sets', action: addVenn },
     { label: 'Timing diagram', icon: <Activity size={14} />, title: 'Clock, signal and bus waveforms', keywords: 'wavedrom waveform', action: addTiming },
+    { label: 'Ray diagram', icon: <Aperture size={14} />, title: 'Lenses, mirrors, prisms and glass, with every ray traced and the image found', keywords: 'optics lens mirror refraction snell prism', action: addOptics },
+    { label: 'Gantt chart', icon: <ChartGantt size={14} />, title: 'Tasks on a timeline, with milestones and dependencies', keywords: 'schedule timeline project plan mermaid', action: addGantt },
+    { label: 'Music notation', icon: <FileMusic size={14} />, title: 'Staves and notes from ABC notation, built up a measure at a time and played', keywords: 'music score notes staff melody chords abc sheet', action: addMusic },
     { label: 'Geometry', icon: <DraftingCompass size={14} />, title: 'Ruler-and-compass constructions', keywords: 'construction geogebra', action: addGeometry },
     { label: 'Molecule', icon: <FlaskConical size={14} />, title: 'A 3D structure from PubChem, the Protein Data Bank or a file', keywords: 'chemistry protein', action: addMolecule },
     { label: 'Periodic table', icon: <Grid3x3 size={14} />, title: 'Point at an element to see its details', keywords: 'chemistry elements', action: addPeriodic },
@@ -3314,6 +3469,13 @@ function draw() {
     editLabel: singleEl && !singleEl.locked ? editLabelFor(singleEl.type) : null,
     canUngroup: selectedEls.some(el => el.groupId),
   }
+  // What's selected (or the text box being edited), by its kind, for the
+  // toolbar's button to its docs; a plugin's element by its plugin
+  const kindEls = selectedEls.length ? selectedEls : (currentSlide?.elements || []).filter(el => el.id === editingElementId)
+  const toolbarSelectionKind = selectionInfo(kindEls, type => {
+    const plugin = registry.getPluginForElement(type)
+    return plugin && { label: registry.getElementType(type)?.label, slug: plugin.slug, community: !!plugin.community }
+  })
   const selectionCommand = name => {
     if (name === 'crop' || name === 'edit') { if (singleEl) askCanvas(name, singleEl.id) }
     else elementCommand(name, singleEl?.id)
@@ -3542,6 +3704,8 @@ function draw() {
       { label: 'Search the menus', shortcut: SHORTCUTS.searchMenus, action: () => setShowMenuSearch(true) },
       '-',
       { label: 'Getting-started checklist', title: 'Five steps to a first talk, above the slide list', action: () => { chooseLeftView('slides'); reopenChecklist() } },
+      '-',
+      { label: 'Report a problem…', action: () => openReportProblem() },
     ] },
   ]
 
@@ -3750,7 +3914,7 @@ function draw() {
                             const { sessionId, url } = await api.startLiveSession(presentationId)
                             setLiveSession({ sessionId, url })
                             setLiveViewers(0)
-                            livePresentInWindow(presentation, sessionId, (count) => setLiveViewers(count))
+                            livePresentInWindow(presentation, sessionId, (count) => setLiveViewers(count), { qr: joinQr(`${window.location.origin}/j/${sessionId}`) })
                           } catch (e) {
                             alert('Failed to start live session: ' + e.message)
                           }
@@ -3761,6 +3925,11 @@ function draw() {
                         </span>
                         {liveSession ? 'Stop Live Session' : 'Live Present'}
                       </button>
+                      {liveSession && (
+                        <div style={{ padding: '2px 12px 8px', fontSize: 11.5, color: 'var(--text-muted)', userSelect: 'text' }}>
+                          Phones answer at {window.location.host}/j/<strong style={{ letterSpacing: '0.08em', textTransform: 'uppercase' }}>{liveSession.sessionId}</strong>
+                        </div>
+                      )}
                     </>
                   )}
                 </div>
@@ -4867,6 +5036,7 @@ function draw() {
             insertGroups={insertGroups}
             scienceItems={scienceItems}
             selection={toolbarSelection}
+            selectionKind={toolbarSelectionKind}
             onSelectionCommand={selectionCommand}
             onAlignElements={alignElements}
             slide={isViewingReferences ? null : currentSlide}
@@ -5052,6 +5222,9 @@ function draw() {
               onOpenFreebodyEditor={openFreebodyEditor}
               onOpenVennEditor={openVennEditor}
               onOpenTimingEditor={openTimingEditor}
+              onOpenGanttEditor={openGanttEditor}
+              onOpenMusicEditor={openMusicEditor}
+              onOpenOpticsEditor={openOpticsEditor}
               onOpenGeometryEditor={openGeometryEditor}
               onAddImage={async (file, dropX, dropY) => {
                 try {
@@ -5115,6 +5288,9 @@ function draw() {
           onEditFreebody={() => selectedElementId && openFreebodyEditor(selectedElementId)}
           onEditVenn={() => selectedElementId && openVennEditor(selectedElementId)}
           onEditTiming={() => selectedElementId && openTimingEditor(selectedElementId)}
+          onEditGantt={() => selectedElementId && openGanttEditor(selectedElementId)}
+          onEditMusic={() => selectedElementId && openMusicEditor(selectedElementId)}
+          onEditOptics={() => selectedElementId && openOpticsEditor(selectedElementId)}
           onEditGeometry={() => selectedElementId && openGeometryEditor(selectedElementId)}
           onEditMolecule={() => selectedElementId && openMoleculePicker(selectedElementId)}
           onCiteElement={citeElement}
@@ -5515,6 +5691,36 @@ function draw() {
           isNew={!timingEditor.elementId}
           onSave={saveTiming}
           onClose={() => setTimingEditor(null)}
+        />
+      )}
+
+      {ganttEditor && (
+        <GanttEditorModal
+          initial={ganttEditor.diagram}
+          slideBg={ganttEditor.slideBg}
+          isNew={!ganttEditor.elementId}
+          onSave={saveGantt}
+          onClose={() => setGanttEditor(null)}
+        />
+      )}
+
+      {musicEditor && (
+        <MusicEditorModal
+          initial={musicEditor.diagram}
+          slideBg={musicEditor.slideBg}
+          isNew={!musicEditor.elementId}
+          onSave={saveMusic}
+          onClose={() => setMusicEditor(null)}
+        />
+      )}
+
+      {opticsEditor && (
+        <OpticsEditorModal
+          initial={opticsEditor.diagram}
+          slideBg={opticsEditor.slideBg}
+          isNew={!opticsEditor.elementId}
+          onSave={saveOptics}
+          onClose={() => setOpticsEditor(null)}
         />
       )}
 

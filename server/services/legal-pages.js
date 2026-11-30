@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// The site's legal pages, written in Markdown in server/content and drawn in
-// the shell the site's own pages share (site-pages.js): /privacy, the privacy
-// policy of the hosted service. Cloud only, since a self-hosted copy isn't
+// The site's legal and help pages, written in Markdown in server/content and
+// drawn in the shell the site's own pages share (site-pages.js): /privacy, the
+// privacy policy of the hosted service, and /support, where to find help. Cloud only, since a self-hosted copy isn't
 // ours to make promises for (server/index.js). Each page is read and drawn
 // once, when it's first asked for.
 
@@ -16,6 +16,11 @@ const PAGES = {
     file: 'privacy.md',
     title: 'Privacy policy',
     description: 'What Parallax collects, why, who else handles it, and what you can do about it.',
+  },
+  support: {
+    file: 'support.md',
+    title: 'Help and support',
+    description: 'Find answers in the Parallax docs, report a problem, or email support.',
   },
 }
 
@@ -31,6 +36,12 @@ const STYLES = `
   .legal table { width: 100%; border-collapse: collapse; font-size: 14.5px; display: block; overflow-x: auto; }
   .legal th, .legal td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
   .legal th { font-weight: 600; border-bottom: 2px solid var(--text); }
+  /* Below the sticky header, when a link lands on one */
+  .legal [id] { scroll-margin-top: 84px; }
+  .legal details { border-top: 1px solid var(--line); }
+  .legal details:last-of-type { border-bottom: 1px solid var(--line); margin-bottom: 1em; }
+  .legal summary { padding: 12px 0; cursor: pointer; font-weight: 600; }
+  .legal details p { margin: 0 0 14px; color: var(--muted); }
 `
 
 const drawn = new Map()
@@ -55,7 +66,7 @@ async function legalPage(name, { origin, analytics, index }) {
   return sitePage({
     meta: pageMeta({ origin, path: `/${name}`, title: `${page.title} · Parallax`, description: page.description, index }),
     analytics,
-    nav: landingTabs(null),
+    nav: landingTabs(`/${name}`),
     end: SIGN_IN,
     styles: STYLES,
     main: `<article class="legal">${await bodyOf(name)}</article>`,

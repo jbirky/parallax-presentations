@@ -1,4 +1,4 @@
-# Animations & Fragments
+# Animations and fragments
 
 ## Entry animations
 

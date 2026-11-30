@@ -34,6 +34,17 @@ describe('opening an invite link', () => {
     act(() => root.unmount())
   })
 
+  it('tells someone new the month of Pro joining gives them', async () => {
+    api.getInvite.mockResolvedValue({ id: 'p1', title: 'Group talk', ownerName: 'Ada', joined: false, welcomeDays: 30 })
+    const { el, root } = await render()
+    expect(el.querySelector('[data-testid="invite-welcome"]').textContent).toContain('you get a free month of Pro')
+    act(() => root.unmount())
+    api.getInvite.mockResolvedValue({ id: 'p1', title: 'Group talk', ownerName: 'Ada', joined: false, welcomeDays: 0 })
+    const other = await render()
+    expect(other.el.querySelector('[data-testid="invite-welcome"]')).toBeNull()
+    act(() => other.root.unmount())
+  })
+
   it('just opens a presentation they can already edit', async () => {
     api.getInvite.mockResolvedValue({ id: 'p1', title: 'Group talk', ownerName: 'Ada', joined: true })
     const { el, button, root } = await render()

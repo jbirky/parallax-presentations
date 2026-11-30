@@ -16,6 +16,7 @@ vi.mock('../utils/api', () => ({
   api: {
     getSurvey: vi.fn(async () => ({ questions: QUESTIONS, answers: null })),
     saveSurvey: vi.fn(async () => ({ answers: {} })),
+    setEmailPreferences: vi.fn(async () => ({ optedIn: true })),
   },
 }))
 import { api } from '../utils/api'
@@ -42,6 +43,31 @@ async function mount(props) {
 beforeEach(() => vi.clearAllMocks())
 
 describe('the sign-up questions', () => {
+  it('asks about news email unticked, and saves a yes on its own', async () => {
+    const page = await mount({ firstTime: true })
+    const box = page.el.querySelector('.signup-survey-news input')
+    expect(box.checked).toBe(false)
+    expect(page.button('Save').disabled).toBe(true)
+    await act(async () => box.click())
+    expect(page.button('Save').disabled).toBe(false)
+    await act(async () => page.el.querySelector('form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })))
+    expect(api.setEmailPreferences).toHaveBeenCalledWith(true)
+    expect(api.saveSurvey).not.toHaveBeenCalled()
+    // The questions stay unanswered, so they're asked again
+    expect(page.onClose).toHaveBeenCalledWith(false)
+    act(() => page.root.unmount())
+  })
+
+  it('leaves news email alone when the box isn\'t ticked', async () => {
+    const page = await mount({ firstTime: true })
+    await page.pick('Astronomy and astrophysics')
+    await act(async () => page.el.querySelector('form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })))
+    expect(api.saveSurvey).toHaveBeenCalled()
+    expect(api.setEmailPreferences).not.toHaveBeenCalled()
+    expect(page.onClose).toHaveBeenCalledWith(true)
+    act(() => page.root.unmount())
+  })
+
   it('asks the server\'s questions, and saves what\'s picked, with "something else" in words', async () => {
     const page = await mount({ firstTime: true })
     expect(page.el.querySelector('h2').textContent).toBe('Tell us about you')

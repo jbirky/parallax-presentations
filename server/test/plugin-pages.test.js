@@ -59,13 +59,16 @@ describe('the gallery', () => {
   it('has the landing page’s tabs in its header, with a way to sign in', () => {
     const html = galleryPage({ origin, plugins: [lorenz], analytics: null, index: true })
     const nav = html.match(/<nav aria-label="Main">([\s\S]*?)<\/nav>/)[1]
-    const tabs = [...nav.matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map(m => m[1])
-    assert.deepEqual(tabs, ['Features', 'Examples', 'Templates', 'Plugins', 'How it works', 'AI agents', 'Docs', 'GitHub', 'Sign in'])
-    assert.match(nav, /<a class="wide" href="\/#features">Features<\/a>/)
+    // The tabs after the Sections menu
+    const tabs = [...nav.replace(/<details[\s\S]*?<\/details>/, '').matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map(m => m[1])
+    assert.deepEqual(tabs, ['Templates', 'Plugins', 'Tutorials', 'Docs', 'Support', 'GitHub', 'Sign in'])
+    assert.match(nav, /<summary aria-label="Sections"><span class="label-text">Sections<\/span>[\s\S]*<a href="\/#features">Features<\/a>/)
     assert.match(nav, /<a class="wide" href="\/plugins" aria-current="page">Plugins<\/a>/)
     assert.match(nav, /href="https:\/\/github\.com\/jbirky\/parallax-presentations" target="_blank" rel="noopener noreferrer">GitHub</)
     assert.match(nav, /<a class="btn" href="\/sign-in">Sign in<\/a>/)
     assert.ok(nav.indexOf('id="theme-toggle"') < nav.indexOf('>Sign in</a>'))
+    // As wide as the landing page
+    assert.match(html, /\.wrap \{ max-width: 1340px; padding-inline: clamp\(16px, 3vw, 40px\); \}/)
   })
 
   it('lists each plugin with what search, the categories and sorting read', () => {

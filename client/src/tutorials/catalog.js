@@ -243,6 +243,167 @@ export const TUTORIALS = [
       ['Editing with others', 'tutorials/editing-with-others'],
     ],
   },
+  {
+    slug: 'custom-themes',
+    title: 'Make a theme your own',
+    summary: 'Change a theme’s colors, fonts and text sizes, style the slides with CSS of your own, and save the result as a theme for your next talk.',
+    minutes: 8,
+    uses: ['Themes', 'Colors', 'Fonts', 'CSS', 'My themes'],
+    cover: 'section',
+    steps: [
+      {
+        shot: 'colors',
+        title: 'Start from a theme, then change its colors',
+        where: ['Toolbar', 'Theme', 'Colors'],
+        text: 'Click Theme and pick the theme closest to what you want; here it’s Simple. Open Customize colors to change its page, text, heading and link colors for this deck. The accent color shows nowhere on its own: it’s there for your CSS to use.',
+        pins: {
+          tabs: 'Colors, Text and CSS: the three layers of a deck’s look.',
+          colors: 'This deck’s own colors, over the theme’s. The arrow beside one sets it back.',
+          accent: 'The accent, for CSS rules to use as var(--px-accent).',
+        },
+      },
+      {
+        shot: 'text',
+        title: 'Set the fonts and sizes',
+        where: ['Theme', 'Text'],
+        text: 'The Text tab sets the size of every slide’s headings and body text, and the fonts they’re set in. The sample at the top shows the result before you look at a slide. Text you sized by hand keeps its own size.',
+        pins: {
+          specimen: 'A sample of the headings and body text, as they’ll look.',
+          sizes: 'Sizes in slide pixels: section headers, slide titles, column headings and body text.',
+          fonts: 'A font for the body text and one for headings, and how heavy headings are.',
+        },
+      },
+      {
+        shot: 'css',
+        title: 'Write CSS for the slides',
+        where: ['Theme', 'CSS'],
+        text: 'The CSS tab is a stylesheet for this deck’s slides. It changes the slide as you type, and goes with the deck when you present, share or export a PDF. Start from an example puts in three rules: a line under slide titles, square bullets, and section headers on the accent color.',
+        pins: {
+          css: 'The deck’s stylesheet. Rules apply inside slides only.',
+          title: 'A slide title with the first rule: a line in the accent color.',
+          hooks: 'What a rule can target: every slide, one layout, text boxes, placeholders, and the slide’s colors.',
+        },
+      },
+      {
+        shot: 'section',
+        title: 'Style one layout',
+        where: ['New slide ▾', 'Section Header'],
+        text: 'Every slide carries its layout’s name, so a rule can style one kind of slide. Here [data-layout=section-header] puts section headers on the accent color, in white. A slide’s page color is set on the slide, so a background rule needs !important.',
+        pins: {
+          slide: 'A section header, styled by the rule for its layout.',
+          rule: 'The rule: .px-slide[data-layout=section-header].',
+        },
+      },
+      {
+        shot: 'save',
+        title: 'Save it as a theme',
+        where: ['Theme', 'Colors', 'My themes', '+'],
+        text: 'The + beside My themes saves the deck’s look, its theme, colors, fonts, sizes and CSS, under a name. Click it in another deck to use it there. Export saves a theme as a file to share; Import brings one in.',
+        pins: {
+          save: 'Saves this deck’s look as a theme.',
+          saved: 'Your theme, ready for your other decks. The tick shows this deck uses it.',
+          files: 'Import a theme from a file, or export this deck’s.',
+        },
+      },
+    ],
+    docs: [
+      ['Themes', 'tutorials/themes'],
+      ['Text and typography', 'tutorials/text-typography'],
+    ],
+  },
+  {
+    slug: 'collaborators',
+    title: 'Invite collaborators',
+    summary: 'Send an invite link, edit the talk together while seeing who’s where, and remove editors when you’re done. Or give an AI chat app a link of its own.',
+    minutes: 5,
+    uses: ['Invite link', 'Live editing', 'Editors', 'AI collaborators'],
+    cover: 'together',
+    steps: [
+      {
+        shot: 'share-menu',
+        title: 'Open the editors',
+        where: ['Share ▾', 'Editors…'],
+        text: 'Share, beside Present, has three ways to let people in. A share link lets anyone look through the talk. Editors is for people who’ll change it with you. An AI collaborator link is for an AI chat app.',
+        pins: {
+          share: 'Share, at the top right of the editor.',
+          editors: 'Who edits the talk, and the link that invites them.',
+          ai: 'A link for Claude, ChatGPT or another AI chat app (the last step).',
+        },
+      },
+      {
+        shot: 'invite-link',
+        title: 'Turn on the invite link, and send it',
+        where: ['Editors…', 'Turn on invite link'],
+        text: 'Click Turn on invite link, then Copy, and send the link by email or chat. Anyone who opens it while signed in can edit the talk. Their uploads count against your storage, and deleting the talk, share links, presenting live and GitHub stay with you.',
+        pins: {
+          link: 'The invite link.',
+          copy: 'Copies it, to send.',
+          new: 'Replaces the link, if it went somewhere it shouldn’t. The old one stops working.',
+          off: 'Stops the link working for anyone new. People who’ve joined stay.',
+        },
+      },
+      {
+        shot: 'accept',
+        title: 'They accept',
+        where: ['The invite link'],
+        text: 'Whoever opens the link signs in if they aren’t already, and sees whose talk it is. Accept and open makes them an editor and takes them straight to the editor.',
+        pins: {
+          who: 'Who invited them, and to what.',
+          accept: 'Makes them an editor, and opens the talk.',
+        },
+      },
+      {
+        shot: 'shared',
+        title: 'It’s on their dashboard',
+        where: ['Dashboard', 'Shared with you'],
+        text: 'From then on the talk is on their dashboard, under Shared with you, with its owner’s name. When they’re done with it, Leave takes it off.',
+        pins: {
+          section: 'Presentations others invited them to edit.',
+          owner: 'Whose talk it is.',
+          leave: 'Leave: stop editing it, and take it off the dashboard.',
+        },
+      },
+      {
+        shot: 'together',
+        title: 'Edit at the same time',
+        where: ['The editor'],
+        text: 'Everyone editing sees the others’ changes as they’re made, and there’s nothing to save: Saved, beside the title, means everyone has yours. The editor shows who’s here and where: a picture for each person by the title, a dot in their color on the slide they’re on, and an outline on what they’ve selected.',
+        pins: {
+          avatars: 'Who else is editing. Click someone to go to their slide.',
+          selected: 'What Sam has selected, outlined in Sam’s color.',
+          editing: 'Maya is typing in this box, so it stays closed to everyone else until Maya’s done.',
+          dot: 'Claude, an AI collaborator, at work on slide 5.',
+        },
+        tip: 'Undo takes back only your own changes, never anyone else’s.',
+      },
+      {
+        shot: 'people',
+        title: 'See who edits it, and remove someone',
+        where: ['Share ▾', 'Editors…'],
+        text: 'Editors lists everyone who can edit the talk. When the work is done, remove the people who joined, then turn the link off or make a new one: while the old link works, anyone with it can join again.',
+        pins: {
+          owner: 'You, the owner.',
+          editor: 'Someone who joined through the link.',
+          remove: 'Removes them, so they can no longer open the talk.',
+        },
+      },
+      {
+        shot: 'ai',
+        title: 'Or invite an AI',
+        where: ['Share ▾', 'AI collaborator link…'],
+        text: 'An AI collaborator link lets an AI chat app such as Claude or ChatGPT read and change the talk while you talk to it: “tighten slide 4”, “what’s missing?”. Add the link to the app as a connector. The AI shows up like another editor, and a version is saved before each session, so you can undo its changes from History.',
+        pins: {
+          name: 'The name it goes by in the editor.',
+          lasts: 'How long the link works: 7, 30 or 90 days, or until you revoke it.',
+          make: 'Makes the link. Copy it then: it isn’t shown again.',
+        },
+      },
+    ],
+    docs: [
+      ['Editing with others', 'tutorials/editing-with-others'],
+      ['AI collaborators', 'tutorials/ai-collaborators'],
+    ],
+  },
 ]
 
 export const tutorialBySlug = slug => TUTORIALS.find(t => t.slug === slug) || null

@@ -1,4 +1,4 @@
-# Circuit Diagrams
+# Circuit diagrams
 
 Draw circuit schematics from parts on a grid, show the current flowing through them and what their meters read, build them up one step at a time while you present, and copy the same circuit into a paper as CircuiTikZ code.
 

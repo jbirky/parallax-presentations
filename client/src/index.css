@@ -180,8 +180,9 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
   -webkit-font-smoothing: antialiased;
 }
 [data-theme="light"] .home-page, [data-theme="light"] .admin-page {
-  --bg-primary: #e2e1db; --bg-secondary: #ecebe6; --bg-panel: #ecebe6; --bg-card: #ecebe6;
-  --bg-hover: #d7d6cf; --bg-active: #cfcec7; --border: #cfcec7; --border-light: #b3b2ab;
+  /* A white page with cool off-white (#faf9fc) panels and cards */
+  --bg-primary: #ffffff; --bg-secondary: #faf9fc; --bg-panel: #faf9fc; --bg-card: #faf9fc;
+  --bg-hover: #efeef3; --bg-active: #e6e5ec; --border: #dddce3; --border-light: #c4c3cc;
   --text-primary: #1f1f22; --text-secondary: #434347; --text-muted: #5e5e62;
   --accent-hover: #1650d8; --accent-light: #1650d8; --accent-wash: rgba(30, 96, 255, 0.12);
   --hp-tag: #b81b1b; --hp-edge: #1f1f22;
@@ -471,10 +472,20 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 .split-button > .btn-icon:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .split-button > .split-arrow { width: 18px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
 /* The hint takes what room is left and never a row of its own */
+/* What's selected, as a button to its docs (Toolbar SelectionKind) */
+.toolbar-selection-kind { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 8px; font-size: 12px; white-space: nowrap; color: var(--text-secondary); text-decoration: none; }
+a.toolbar-selection-kind { color: var(--text-primary); }
+a.toolbar-selection-kind .toolbar-selection-docs { color: var(--text-muted); margin-left: 2px; }
+a.toolbar-selection-kind:hover .toolbar-selection-docs { color: var(--accent); }
 .toolbar-hint { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; color: var(--text-muted); }
 .toolbar-hint > span { padding-left: 8px; }
 /* A narrow toolbar (components/Toolbar.jsx) keeps its buttons' icons and
    drops their words */
+.toolbar-measuring > * { flex-shrink: 0 !important; }
+/* The selection's docs button, pushed to the toolbar's right end (but not
+   while measuring, so the row's reach is its content's) */
+.toolbar-end { margin-left: auto; display: inline-flex; align-items: center; padding-left: 8px; }
+.toolbar-measuring > .toolbar-end { margin-left: 0 !important; }
 .toolbar-compact-1 .tl-minor, .toolbar-compact-2 .tl-text { display: none; }
 .toolbar-compact .btn-icon.toolbar-labeled { padding: 0 6px; gap: 2px; }
 .toolbar-compact .toolbar-hint { display: none; }
@@ -1021,6 +1032,15 @@ sup[data-cite] { font-weight: 700; }
 :is(.lp-filters, .lp-install-tabs) button[aria-pressed="true"] { color: var(--lp-bg); background: var(--lp-strong); }
 :is(.lp-filters, .lp-install-tabs) button[aria-pressed="true"] span { color: color-mix(in srgb, var(--lp-bg) 62%, var(--lp-strong)); }
 .lp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; margin-top: 32px; }
+/* The examples: three columns by two rows, the rest on further pages */
+.lp-grid.lp-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); scroll-margin-top: 84px; }
+@media (max-width: 960px) { .lp-grid.lp-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .lp-grid.lp-grid-3 { grid-template-columns: minmax(0, 1fr); } }
+.lp-pager { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.lp-pager button { min-width: 44px; min-height: 44px; padding: 0 12px; font-size: 15px; font-weight: 600; color: var(--lp-strong); border: 1.5px solid var(--lp-strong); background: transparent; cursor: pointer; }
+.lp-pager button:hover:not(:disabled, [aria-current="page"]) { background: color-mix(in srgb, var(--lp-strong) 7%, transparent); }
+.lp-pager button[aria-current="page"] { color: var(--lp-bg); background: var(--lp-strong); }
+.lp-pager button:disabled { opacity: 0.35; cursor: default; }
 .lp-card { display: grid; grid-template-rows: auto 1fr; text-align: left; text-decoration: none; color: var(--lp-text); background: var(--lp-card); border-top: 4px solid var(--lp-strong); transition: box-shadow 0.15s, transform 0.15s; }
 .lp-card:hover { transform: translateY(-3px); box-shadow: var(--lp-small-shadow); }
 /* The Templates tab's cards open the viewer, so they're buttons */
@@ -1471,6 +1491,14 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 :is(.lp-selfhost, .lp-agents-more) > div { flex: 1 1 520px; display: flex; flex-direction: column; gap: 8px; }
 :is(.lp-selfhost, .lp-agents-more) p { font-size: 16px; line-height: 1.5; color: var(--lp-strong); }
 @media (max-width: 600px) { :is(.lp-selfhost, .lp-agents-more) { padding: 24px 20px; } :is(.lp-selfhost, .lp-agents-more) .lp-btn { width: 100%; } }
+/* Questions about paying, under the plans (PRICING_FAQ), and a link to the billing docs */
+.lp-faq { max-width: 760px; margin-top: 48px; display: flex; flex-direction: column; }
+.lp-faq h3 { margin: 0 0 12px; font-size: 22px; color: var(--lp-strong); }
+.lp-faq details { border-top: 1px solid var(--lp-line); }
+.lp-faq details:last-of-type { border-bottom: 1px solid var(--lp-line); }
+.lp-faq summary { padding: 14px 0; cursor: pointer; font-weight: 600; color: var(--lp-strong); }
+.lp-faq details p { margin: 0 0 16px; font-size: 15px; line-height: 1.55; color: var(--lp-text); }
+.lp-faq .lp-quiet { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 16px; color: var(--lp-link); }
 /* AI agents (#ai): a card for each way to connect one, with what to type,
    the Claude Code plugin's lit like the lead plan */
 .lp-agents { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 24px; margin-top: 48px; }
@@ -1556,6 +1584,20 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
   background: var(--bg-secondary, rgba(0,0,0,0.15));
 }
 .docs-sidebar-section { margin-bottom: 20px; }
+.docs-search { position: relative; display: flex; align-items: center; margin: 0 16px 18px; color: var(--text-muted); }
+.docs-search > svg { position: absolute; left: 10px; pointer-events: none; }
+.docs-search input { width: 100%; padding: 8px 28px 8px 30px; font-size: 13px; color: var(--text-primary); background: var(--bg-primary, transparent); border: 1px solid var(--border); border-radius: 6px; }
+.docs-search input::-webkit-search-cancel-button { display: none; }
+.docs-search input:focus { outline: none; border-color: var(--accent); }
+.docs-search-clear { position: absolute; right: 6px; display: grid; place-items: center; width: 20px; height: 20px; padding: 0; color: var(--text-muted); background: none; border: none; cursor: pointer; }
+.docs-search-clear:hover { color: var(--text-primary); }
+.docs-search-results { display: flex; flex-direction: column; }
+.docs-search-note { margin: 0; padding: 4px 20px; font-size: 13px; color: var(--text-muted); }
+.docs-search-result { display: flex; flex-direction: column; gap: 3px; width: 100%; padding: 8px 20px; text-align: left; background: none; border: none; cursor: pointer; }
+.docs-search-result:hover, .docs-search-result:focus-visible { background: rgba(255,255,255,0.04); outline: none; }
+.docs-search-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.docs-search-snippet { font-size: 12px; line-height: 1.45; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.docs-search-result mark { color: inherit; background: color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 2px; }
 .docs-sidebar-heading {
   display: flex; align-items: center; gap: 8px;
   padding: 0 20px; margin-bottom: 6px;
@@ -1765,6 +1807,8 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .signup-survey-choices label.picked { border-color: var(--accent); background: rgba(99,102,241,0.12); }
 .signup-survey-choices input { margin: 0; accent-color: var(--accent); }
 .signup-survey-other { margin-top: 8px; font-size: 13px; }
+.signup-survey-news { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: var(--text-secondary); margin: 0 0 14px; cursor: pointer; }
+.signup-survey-news input { margin-top: 3px; flex-shrink: 0; }
 .signup-survey-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 
 /* The sign-up answers in /admin (SurveyAnswersPanel) */

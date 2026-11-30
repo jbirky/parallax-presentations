@@ -1,4 +1,4 @@
-# Free-Body Diagrams
+# Free-body diagrams
 
 Draw a body and the forces on it: a block on a floor or an incline, a sign on two ropes, a ball falling through air. Leave the forces you don't know as unknowns, and the diagram works them out from Newton's second law, so the arrows come out the right length. Build the diagram up force by force while you present, and copy it into a paper as TikZ.
 

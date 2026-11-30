@@ -37,7 +37,12 @@ import LogicView from './LogicView'
 import FreebodyView from './FreebodyView'
 import VennView from './VennView'
 import TimingView from './TimingView'
+import GanttView from './GanttView'
+import MusicView from './MusicView'
+import PollView from './PollView'
+import OpticsView from './OpticsView'
 import GeometryView from './GeometryView'
+import { SHORTCUTS } from '../utils/shortcuts'
 import PeriodicView from './PeriodicView'
 import HarmonicsView from './HarmonicsView'
 import { pointsToPath } from '../utils/drawingUtils'
@@ -64,6 +69,7 @@ import { deckThemeClass } from '../utils/themeCss'
 import { isEmptyPlaceholder, placeholderHint, withHint } from '../utils/placeholders'
 import { fitScale, applyScale } from '../utils/shrinkFit'
 import { TEXT3D_DEFAULTS, text3dHtml, text3dShadowFilter, text3dTilt } from '../utils/text3d'
+import { paintTimelineCard } from '../utils/timelineCard'
 import { DEFAULT_DECK_FONT, deckFont } from '../utils/deckFont'
 import { textStyleVars } from '../utils/textStyles'
 
@@ -262,12 +268,12 @@ ${userCode}
 }
 
 // What Edit… is called on an element that opens in an editor, or null
-const EDIT_LABELS = { html: 'Edit HTML', code: 'Edit code', latex: 'Edit LaTeX', graph: 'Edit graph', equation: 'Edit equation', circuit: 'Edit circuit', geometry: 'Edit construction', p5: 'Edit sketch', tikz: 'Edit diagram', feynman: 'Edit diagram', logic: 'Edit diagram', freebody: 'Edit diagram', venn: 'Edit diagram', timing: 'Edit diagram' }
+const EDIT_LABELS = { html: 'Edit HTML', code: 'Edit code', latex: 'Edit LaTeX', graph: 'Edit graph', equation: 'Edit equation', circuit: 'Edit circuit', geometry: 'Edit construction', p5: 'Edit sketch', tikz: 'Edit diagram', feynman: 'Edit diagram', logic: 'Edit diagram', freebody: 'Edit diagram', venn: 'Edit diagram', timing: 'Edit diagram', gantt: 'Edit chart', music: 'Edit score', raydiagram: 'Edit diagram' }
 export function editLabelFor(type) {
   return EDIT_LABELS[type] || null
 }
 
-export default function SlideCanvas({ editor, slide, fadedIds, unseenIds, selectedElementIds, editingElementId, showGrid, gridSize = 40, showFooter, showPageNumbers, footerTimeMode = 'none', timerDuration = 20, pageNumberFormat, pageNumber, totalSlides, sectionName, footerFontSize = 14, footerFontFamily = '-apple-system,sans-serif', footerColor = 'rgba(255,255,255,0.65)', footerInactiveColor = 'rgba(255,255,255,0.25)', smartGuidesEnabled = true, footerMode = 'basic', sequenceSections = [], activeSection = null, showRulers = false, persistentGuides = [], onAddGuide, onRemoveGuide, onUpdateGuide, onToggleSelectElement, onStartEdit, onStopEdit, onUpdateElement, onUpdateElements, onDeleteElement, onDeleteSelectedElements, onAddImage, onOpenHtmlEditor, onOpenCodeEditor, onOpenLatexEditor, onOpenTikzEditor, onOpenGraphEditor, onOpenEquationEditor, onOpenFeynmanEditor, onOpenCircuitEditor, onOpenLogicEditor, onOpenFreebodyEditor, onOpenVennEditor, onOpenTimingEditor, onOpenGeometryEditor, onOpenP5Editor, slideW = 960, slideH = 540, drawTool = null, onAddDrawingStroke, globalFont = '', onUpdateAxisLines, onAddFigure, citationFontSize = 10, citationFontFamily = '-apple-system,sans-serif', citationLabels = {}, remoteUse = null, onElementCommand, onCanvasCommand, request = null, theme = 'black', textStyles = null, themeColors = null }) {
+export default function SlideCanvas({ editor, slide, fadedIds, unseenIds, selectedElementIds, editingElementId, showGrid, gridSize = 40, showFooter, showPageNumbers, footerTimeMode = 'none', timerDuration = 20, pageNumberFormat, pageNumber, totalSlides, sectionName, footerFontSize = 14, footerFontFamily = '-apple-system,sans-serif', footerColor = 'rgba(255,255,255,0.65)', footerInactiveColor = 'rgba(255,255,255,0.25)', smartGuidesEnabled = true, footerMode = 'basic', sequenceSections = [], activeSection = null, showRulers = false, persistentGuides = [], onAddGuide, onRemoveGuide, onUpdateGuide, onToggleSelectElement, onStartEdit, onStopEdit, onUpdateElement, onUpdateElements, onDeleteElement, onDeleteSelectedElements, onAddImage, onOpenHtmlEditor, onOpenCodeEditor, onOpenLatexEditor, onOpenTikzEditor, onOpenGraphEditor, onOpenEquationEditor, onOpenFeynmanEditor, onOpenCircuitEditor, onOpenLogicEditor, onOpenFreebodyEditor, onOpenVennEditor, onOpenTimingEditor, onOpenGanttEditor, onOpenMusicEditor, onOpenOpticsEditor, onOpenGeometryEditor, onOpenP5Editor, slideW = 960, slideH = 540, drawTool = null, onAddDrawingStroke, globalFont = '', onUpdateAxisLines, onAddFigure, citationFontSize = 10, citationFontFamily = '-apple-system,sans-serif', citationLabels = {}, remoteUse = null, onElementCommand, onCanvasCommand, request = null, theme = 'black', textStyles = null, themeColors = null }) {
   // The slide's colors: its background, or the theme's (utils/themes.js)
   const palette = slidePalette(slide, theme, themeColors)
   // Graphs' fixed points and separatrices, in the theme's colors of stability
@@ -767,7 +773,7 @@ export default function SlideCanvas({ editor, slide, fadedIds, unseenIds, select
     html: onOpenHtmlEditor, code: onOpenCodeEditor, latex: onOpenLatexEditor, tikz: onOpenTikzEditor,
     graph: onOpenGraphEditor, equation: onOpenEquationEditor, feynman: onOpenFeynmanEditor,
     circuit: onOpenCircuitEditor, logic: onOpenLogicEditor, freebody: onOpenFreebodyEditor,
-    venn: onOpenVennEditor, timing: onOpenTimingEditor, geometry: onOpenGeometryEditor, p5: onOpenP5Editor,
+    venn: onOpenVennEditor, timing: onOpenTimingEditor, gantt: onOpenGanttEditor, music: onOpenMusicEditor, raydiagram: onOpenOpticsEditor, geometry: onOpenGeometryEditor, p5: onOpenP5Editor,
   }
   const openElement = (element) => {
     if (element.type === 'text' || element.type === 'textpath') { onStartEdit(element.id); return true }
@@ -1233,7 +1239,10 @@ export default function SlideCanvas({ editor, slide, fadedIds, unseenIds, select
               e.stopPropagation()
               if (cropMode || drawToolRef.current) return
               const many = e.shiftKey || e.ctrlKey || e.metaKey
-              onToggleSelectElement(element.id, many)
+              // Shift, Ctrl or Cmd: the press already added (or took away)
+              // the element, and toggling it again here would undo that (a
+              // locked one, which the press leaves alone, is toggled here)
+              if (!many || element.locked) onToggleSelectElement(element.id, many)
               // One click on an empty placeholder starts typing in it, as in
               // PowerPoint, Keynote and Google Slides (not after a drag)
               if (!many && !element.locked && isEmptyPlaceholder(element) && Date.now() - dragEndedRef.current > 250) onStartEdit(element.id)
@@ -1431,10 +1440,10 @@ export default function SlideCanvas({ editor, slide, fadedIds, unseenIds, select
         const canOpen = el.type === 'text' || el.type === 'textpath' || !!openers[el.type]
         return (
           <ContextMenu x={contextMenu.x} y={contextMenu.y} onClose={closeMenus} label="Element" items={[
-            { label: 'Cut', shortcut: 'Mod+X', action: command('cut') },
-            { label: 'Copy', shortcut: 'Mod+C', action: command('copy') },
-            { label: 'Paste', shortcut: 'Mod+V', action: command('paste') },
-            { label: 'Duplicate', shortcut: 'Mod+D', action: command('duplicate') },
+            { label: 'Cut', shortcut: SHORTCUTS.cut, action: command('cut') },
+            { label: 'Copy', shortcut: SHORTCUTS.copy, action: command('copy') },
+            { label: 'Paste', shortcut: SHORTCUTS.paste, action: command('paste') },
+            { label: 'Duplicate', shortcut: SHORTCUTS.duplicate, action: command('duplicate') },
             { label: 'Delete', shortcut: 'Delete', action: command('delete') },
             '-',
             canOpen && { label: editLabel, action: () => openElement(el) },
@@ -1450,8 +1459,8 @@ export default function SlideCanvas({ editor, slide, fadedIds, unseenIds, select
             { label: 'Send backward', action: () => reorderElement(id, 'backward') },
             { label: 'Send to back', action: () => reorderElement(id, 'back') },
             '-',
-            selected.length >= 2 && { label: 'Group', shortcut: 'Mod+G', action: command('group') },
-            all.some(e => e.groupId) && { label: 'Ungroup', shortcut: 'Mod+Shift+G', action: command('ungroup') },
+            selected.length >= 2 && { label: 'Group', shortcut: SHORTCUTS.group, action: command('group') },
+            all.some(e => e.groupId) && { label: 'Ungroup', shortcut: SHORTCUTS.ungroup, action: command('ungroup') },
             all.every(e => e.locked)
               ? { label: 'Unlock', action: command('unlock') }
               : { label: 'Lock', action: command('lock') },
@@ -1460,8 +1469,8 @@ export default function SlideCanvas({ editor, slide, fadedIds, unseenIds, select
       })()}
       {canvasMenu && (
         <ContextMenu x={canvasMenu.x} y={canvasMenu.y} onClose={closeMenus} label="Slide" items={[
-          { label: 'Paste', shortcut: 'Mod+V', action: () => onCanvasCommand('paste') },
-          { label: 'Select all', shortcut: 'Mod+A', action: () => onCanvasCommand('select-all'), disabled: !slide?.elements?.length },
+          { label: 'Paste', shortcut: SHORTCUTS.paste, action: () => onCanvasCommand('paste') },
+          { label: 'Select all', shortcut: SHORTCUTS.selectAll, action: () => onCanvasCommand('select-all'), disabled: !slide?.elements?.length },
           '-',
           { label: 'Change layout\u2026', action: () => onCanvasCommand('change-layout') },
           { label: 'Background\u2026', action: () => onCanvasCommand('background') },
@@ -1857,6 +1866,15 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
         {element.type === 'timing' && (
           <TimingView element={element} style={{ pointerEvents: 'none' }} />
         )}
+        {element.type === 'gantt' && (
+          <GanttView element={element} style={{ pointerEvents: 'none' }} />
+        )}
+        {element.type === 'music' && (
+          <MusicView element={element} style={{ pointerEvents: 'none' }} />
+        )}
+        {element.type === 'raydiagram' && (
+          <OpticsView element={element} style={{ pointerEvents: 'none' }} />
+        )}
         {element.type === 'geometry' && (
           <GeometryView element={element} style={{ pointerEvents: 'none' }} />
         )}
@@ -1882,6 +1900,9 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
         )}
         {element.type === 'timeline' && (
           <TimelineRenderer element={element} />
+        )}
+        {element.type === 'poll' && (
+          <PollView element={element} globalFont={globalFont} style={{ pointerEvents: 'none' }} />
         )}
         {element.type === 'callout' && (
           <CalloutRenderer element={element} />
@@ -2419,8 +2440,9 @@ function TimelineRenderer({ element }) {
         })}
       </svg>
       {expandedItem && (expandedItem.image || expandedItem.detailedDescription) && (
-        <div onClick={(e) => { e.stopPropagation(); setExpandedId(null) }}
-          style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.75)', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, padding: 16, cursor: 'pointer', zIndex: 10 }}>
+        <div ref={card => { if (card) paintTimelineCard(card, textColor) }}
+          onClick={(e) => { e.stopPropagation(); setExpandedId(null) }}
+          style={{ position: 'absolute', inset: 0, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, padding: 16, cursor: 'pointer', zIndex: 10 }}>
           {expandedItem.image && (
             <img src={expandedItem.image} alt={expandedItem.label}
               style={{ maxWidth: expandedItem.detailedDescription ? '45%' : '80%', maxHeight: '85%', objectFit: 'contain', borderRadius: 6, flexShrink: 0 }} />

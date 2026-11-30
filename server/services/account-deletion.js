@@ -192,9 +192,9 @@ async function handOverTeamWork(storage, userId) {
 // Deletes the account now. Returns false, deleting nothing, when it isn't
 // scheduled or now owns a team with others in it (it waits for a sweep after
 // the team is handed over).
-async function deleteAccountNow(storage, userId, { clerkClient = null, stripe = getStripe(), onDeleted = () => {} } = {}) {
+async function deleteAccountNow(storage, userId, { clerkClient = null, stripe = getStripe(), onDeleted = () => {}, forgetMarketing = null } = {}) {
   const { rows: [user] } = await storage.query(
-    'SELECT id, auth_id, deletion_scheduled_at FROM users WHERE id = $1', [userId]
+    'SELECT id, auth_id, email, deletion_scheduled_at, marketing_synced_at FROM users WHERE id = $1', [userId]
   )
   if (!user?.deletion_scheduled_at) return false
   if ((await blockingTeams(storage, userId)).length) {
@@ -216,6 +216,9 @@ async function deleteAccountNow(storage, userId, { clerkClient = null, stripe = 
     const failed = await deleteManyFromR2(keys)
     if (failed.length) throw new Error(`could not delete ${failed.length} R2 files; will retry`)
   }
+
+  // Its contact in Resend's news-email list (services/marketing.js)
+  if (forgetMarketing) await forgetMarketing(user)
 
   if (clerkClient && user.auth_id) {
     try { await clerkClient.users.deleteUser(user.auth_id) } catch (err) { if (err?.status !== 404) throw err }

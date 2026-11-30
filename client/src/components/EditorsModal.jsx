@@ -54,6 +54,12 @@ export default function EditorsModal({ presentationId, access, onChange, onClose
                 ? ' Their uploads count against your team’s storage. Everyone in the team can open it already.'
                 : ' Their uploads count against your storage. Deleting it, share links, presenting live, and GitHub stay with you.'}
             </p>
+            {access.inviteRewardDays > 0 && (
+              <p style={{ ...muted, color: '#c4b5fd' }} data-testid="invite-reward">
+                Invite a co-author or advisor who’s new to Parallax: when they sign up and join, you both get
+                {access.inviteRewardDays === 30 ? ' a free month' : ` ${access.inviteRewardDays} free days`} of Pro.
+              </p>
+            )}
             {access.inviteToken ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <div style={{ display: 'flex', gap: 8 }}>

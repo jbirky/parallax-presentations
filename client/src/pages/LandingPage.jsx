@@ -127,6 +127,8 @@ function SectionsMenu({ onGo }) {
 }
 
 // The built-in examples, as the server lists them
+// The examples section shows three columns by two rows at a time
+const EXAMPLES_PER_PAGE = 6
 const BUILT_IN_LIST = { hero: HERO_EXAMPLE, examples: BUILT_IN.map(e => ({ ...e, thumbnail: `/examples/thumbs/${e.slug}.jpg` })), templates: [] }
 // The filters: the usual fields first, then any others the examples have
 const fieldsOf = examples => {
@@ -160,6 +162,9 @@ const PLANS = [
     items: [['Single sign-on, domain capture', 'soon'], ['Audit log', 'soon'], ['Invoices and purchase orders'], ['Custom storage and data'], ['Support agreement']],
   },
 ]
+
+// Questions about paying are on the support page (server/content/support.md)
+const PAYING_QUESTIONS = '/support#questions-about-paying'
 
 // The ways to connect an AI agent (#ai): what each reaches, what to type
 // (given the site's address, as the hosted site and dev differ) and where to
@@ -263,6 +268,15 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
   const [tutorial, setTutorial] = useState(null)
   const [guestEnabled, setGuestEnabled] = useState(false)
   const [field, setField] = useState('All')
+  // The page of example cards showing, EXAMPLES_PER_PAGE to a page
+  const [examplePage, setExamplePage] = useState(0)
+  const exampleGrid = useRef(null)
+  // Another page of cards, with the grid's top back in view if it was scrolled past
+  const turnExamplePage = n => {
+    setExamplePage(n)
+    const g = exampleGrid.current
+    if (g && g.getBoundingClientRect().top < 0) g.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  }
   const [viewing, setViewing] = useState(null)
   const [templateField, setTemplateField] = useState('All')
   const [scrollTo, setScrollTo] = useState(null)
@@ -324,6 +338,9 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
 
   const examples = catalog?.examples || []
   const shown = field === 'All' ? examples : examples.filter(e => e.field === field)
+  const examplePages = Math.max(1, Math.ceil(shown.length / EXAMPLES_PER_PAGE))
+  const pageAt = Math.min(examplePage, examplePages - 1)
+  const pageFirst = pageAt * EXAMPLES_PER_PAGE
   const templates = catalog?.templates || []
   const templatesShown = templateField === 'All' ? templates : templates.filter(e => e.field === templateField)
   const tryIt = from => guestEnabled
@@ -348,6 +365,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
             <a className="lp-wide" href="/plugins" onClick={() => track('plugins', { from: 'nav' })}>Plugins</a>
             <button type="button" className={tab === 'tutorials' ? 'lp-mid on' : 'lp-mid'} aria-current={tab === 'tutorials' ? 'page' : undefined} onClick={() => { track('tutorials', { from: 'nav' }); switchTab('tutorials') }}>Tutorials</button>
             <button type="button" className={tab === 'docs' ? 'on' : ''} aria-current={tab === 'docs' ? 'page' : undefined} onClick={() => { track('docs', { from: 'nav' }); switchTab('docs') }}>Docs</button>
+            <a className="lp-wide" href="/support" onClick={() => track('support', { how: 'nav' })}>Support</a>
             <a className="lp-wide" href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => track('github', { from: 'nav' })}>GitHub</a>
             {onToggleTheme && (
               <button type="button" className="lp-theme" aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
@@ -444,13 +462,13 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
               </div>
               <div className="lp-filters" role="group" aria-label="Show examples from">
                 {['All', ...fieldsOf(examples)].map(f => (
-                  <button key={f} type="button" aria-pressed={field === f} onClick={() => { track('filter', { field: f }); setField(f) }}>
+                  <button key={f} type="button" aria-pressed={field === f} onClick={() => { track('filter', { field: f }); setField(f); setExamplePage(0) }}>
                     {f}<span>{f === 'All' ? examples.length : examples.filter(e => e.field === f).length}</span>
                   </button>
                 ))}
               </div>
-              <div className="lp-grid">
-                {shown.map((e, i) => (
+              <div className="lp-grid lp-grid-3" ref={exampleGrid}>
+                {shown.slice(pageFirst, pageFirst + EXAMPLES_PER_PAGE).map((e, k) => { const i = pageFirst + k; return (
                   <a key={e.slug} href={`/examples/${e.slug}`} className="lp-card" aria-label={`${e.title}, ${e.field}: open the live deck`} onClick={ev => {
                     // A link to the example's page, for new tabs and search engines; a click opens it here
                     if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return
@@ -469,8 +487,17 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                       <div className="lp-tags">{e.tags.map(t => <span key={t}>{t}</span>)}</div>
                     </div>
                   </a>
-                ))}
+                ) })}
               </div>
+              {examplePages > 1 && (
+                <nav className="lp-pager" aria-label="Example pages">
+                  <button type="button" aria-label="Previous examples" disabled={pageAt === 0} onClick={() => turnExamplePage(pageAt - 1)}>‹</button>
+                  {Array.from({ length: examplePages }, (_, n) => (
+                    <button key={n} type="button" aria-label={`Examples page ${n + 1}`} aria-current={n === pageAt ? 'page' : undefined} onClick={() => { track('example-page', { page: n + 1 }); turnExamplePage(n) }}>{n + 1}</button>
+                  ))}
+                  <button type="button" aria-label="Next examples" disabled={pageAt === examplePages - 1} onClick={() => turnExamplePage(pageAt + 1)}>›</button>
+                </nav>
+              )}
             </div>
           </section>
 
@@ -565,6 +592,9 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                 </div>
                 <a className="lp-btn primary" href="#docs/guide/installation" onClick={() => track('self-hosting-guide')}>Self-hosting guide</a>
               </div>
+              <div className="lp-faq">
+                <a className="lp-quiet" href={PAYING_QUESTIONS} onClick={() => track('support', { how: 'paying-questions' })}>Questions about paying <ArrowRight size={14} /></a>
+              </div>
             </div>
           </section>
 
@@ -601,15 +631,13 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                   <button type="button" className="lp-logo" aria-label="Parallax" onClick={() => goTo('top')}><Wordmark id="footer" wordClass="lp-word" /><BetaBadge /></button>
                   <p>Parallax is in beta, so features may change. Tell us what breaks and what you’d like next.</p>
                 </div>
+                {/* The nav's tabs, in its order (the home tab's sections are in its Sections menu) */}
                 <div><h4>Product</h4><ul>
-                  <li><button type="button" onClick={() => goTo('features')}>Features</button></li>
-                  <li><button type="button" onClick={() => goTo('examples')}>Examples</button></li>
                   {templates.length > 0 && <li><button type="button" onClick={() => { track('templates', { from: 'footer' }); switchTab('templates') }}>Templates</button></li>}
-                  <li><button type="button" onClick={() => goTo('workflow')}>How it works</button></li>
-                  <li><button type="button" onClick={() => { track('ai-agents', { from: 'footer' }); goTo('ai') }}>AI agents</button></li>
-                  <li><button type="button" onClick={() => { track('install', { from: 'footer' }); goTo('install') }}>Download</button></li>
+                  <li><a href="/plugins" onClick={() => track('plugins', { from: 'footer' })}>Plugins</a></li>
                   <li><button type="button" onClick={() => { track('tutorials', { from: 'footer' }); switchTab('tutorials') }}>Tutorials</button></li>
                   <li><button type="button" onClick={() => { track('docs', { from: 'footer' }); switchTab('docs') }}>Docs</button></li>
+                  <li><a href="/support" onClick={() => track('support', { how: 'footer' })}>Support</a></li>
                 </ul></div>
                 <div><h4>Project</h4><ul>
                   <li><a href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => track('github', { from: 'footer' })}>GitHub</a></li>
@@ -631,6 +659,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
           const next = (viewing + d + shown.length) % shown.length
           track('open-example', { example: shown[next].slug, from: 'viewer' })
           setViewing(next)
+          setExamplePage(Math.floor(next / EXAMPLES_PER_PAGE))
         }} guestEnabled={guestEnabled} onSignIn={onSignIn} />
     </div>
   )

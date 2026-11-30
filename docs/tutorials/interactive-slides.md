@@ -1,4 +1,4 @@
-# Links, Click & Hover Actions
+# Links, click and hover actions
 
 Make slides that respond to clicks and hovers, like a website: buttons that jump to another slide, text that links to a slide, tabs that switch what's shown, elements that appear when clicked, labels that appear while the pointer is over part of a diagram, and cards that flip over or answers that turn green. Click and hover actions work when presenting, in exported HTML files and on share links.
 
@@ -110,6 +110,16 @@ Steps count with the slide's fragments: an element that changes state at step 2 
 - **Interactive ▾ → Flip card** adds a front and a back that turn over, in 3D, when clicked. They're grouped, and clicking the card selects the face you see: change its words with **Label Text**. To edit the back, pick the card's name under **Show on canvas**, which shows the slide after the card is clicked.
 - **Interactive ▾ → Quiz answers** adds a question and three answers. Clicking the first turns it green, and the others turn red.
 - **Zoom in when clicked**, under **States** for an element that has none, adds a **Zoomed** state that brings the element to the middle of the slide, larger and in front, and a click that toggles it.
+
+## Timelines of events
+
+A timeline element draws dated events along a line.
+
+1. Open **Insert** in the toolbar and, under **Interactive**, click **Timeline**.
+2. Select it, and in the right panel set its **Start** and **End** dates and the **Tick Spacing** (Auto, or every 1, 10, 100 or 1000 years; long spans switch to whole years).
+3. Under **Events**, give each one a date, a **Label** and an optional description and image, and put it above or below the line.
+
+While presenting, clicking an event that has an image or a **Detailed description (shown on expand)** opens it over the timeline, larger; click again to close it. The **Line**, **Dots** and text colors and the **Font Size** are in the same panel.
 
 ## Editing slides with hidden elements
 

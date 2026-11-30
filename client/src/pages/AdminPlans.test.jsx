@@ -11,6 +11,7 @@ vi.mock('../utils/api', () => ({
     getEducationDomains: vi.fn(async () => ({ domains: [{ domain: 'ethz.ch', note: 'ETH Zürich' }], coupon: { id: 'coupon_edu50', percentOff: 50 } })),
     addEducationDomain: vi.fn(async () => ({})),
     dropEducationDomain: vi.fn(async () => ({})),
+    getPromotions: vi.fn(async () => ({ temporary: [], rewards: [], totals: { rewards: 0, applied: 0, inviters: 0 }, rewardDays: 30, maxGrantDays: 730, plans: ['pro'], billing: false, codes: null })),
   },
 }))
 import { api } from '../utils/api'

@@ -1,4 +1,4 @@
-# Scrolling Slides
+# Scrolling slides
 
 A slide is normally one screen. Give it a taller or wider canvas and it becomes a scrolling slide: the audience sees one screen at a time, and you scroll through the rest before moving on, down or sideways. Scrolling down suits anything too long for one screen that shouldn't be cut into separate slides, such as a derivation, a tall figure or a code walkthrough. Scrolling sideways suits a timeline, a wide panorama or a process that reads left to right.
 

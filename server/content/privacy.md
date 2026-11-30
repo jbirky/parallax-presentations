@@ -1,6 +1,6 @@
 # Privacy policy
 
-_Last updated November 28, 2026_
+_Last updated November 29, 2026_
 
 Parallax is a presentation editor for science and teaching, run by Jess Birky. This policy says what the hosted service at parallax-presentations.com collects, why, who else handles it, and what you can do about it. It covers the website and editor, the MCP server that AI apps connect to, and the Parallax plugin for Claude.
 
@@ -30,6 +30,10 @@ If you run Parallax yourself, on your own server or as the desktop app, your pre
 - **Page views**, counted by Umami, an analytics tool we host ourselves. It sets no cookies, honors your browser's Do Not Track setting, and records the page, the page you came from, your browser, operating system, device type and country. It doesn't store your IP address.
 - **Server logs** of requests (IP address, time, address requested), kept briefly to fix problems and stop abuse.
 
+### Answering a poll
+
+When you answer a question on your phone during a live presentation, you need no account, and we don't ask your name. We keep your answers with a random id your browser makes, stored only as a hash made for that session, so that a second answer replaces your first. The presenter sees how many chose each option, not who chose it. Answers are deleted 30 days after the session starts. Your browser keeps the random id and your answers in its local storage.
+
 ### Trying Parallax without an account
 
 Guest mode makes a temporary session. It and everything made in it are deleted when you close the tab, or after 12 hours without use. Cloudflare Turnstile checks that a guest isn't a bot.
@@ -39,7 +43,7 @@ Guest mode makes a temporary session. It and everything made in it are deleted w
 - To run the service: to show, save and sync your presentations as you and others edit them, draw slides, and export them.
 - To keep it working and safe: plan limits, preventing abuse, and fixing problems.
 - To understand how Parallax is used, in aggregate, and make it better.
-- To email you about your account, or with a team invitation someone sent you. We don't send marketing email without your consent.
+- To email you about your account, or with a team invitation someone sent you. We send news and offers only if you said yes, in the sign-up questions or Your data, and every one of them has a link to unsubscribe. Saying no in Your data stops them too.
 
 We don't sell or rent personal information, we don't show ads, and we don't use your presentations to train AI models.
 
@@ -60,7 +64,7 @@ We use these services to run Parallax. Each gets only what its job needs.
 | Amazon Web Services | The server Parallax runs on (Lightsail, Oregon) | What the app handles |
 | Neon | The database, on Amazon Web Services | Accounts, presentations and settings |
 | Stripe | Payments, once paid plans start | Billing details |
-| Resend | Email the site sends, such as team invitations | The recipient's address and the message |
+| Resend | Email the site sends, such as team invitations, and news email if you said yes | The recipient's address and the message; for news email, your address and name in its contact list, deleted with your account |
 | Google Fonts | The fonts on the site's own pages | Your IP address and browser, when a page loads its fonts |
 
 We don't share personal information with anyone else, except when the law requires it, to protect people or the service, or if Parallax changes hands, in which case we'd tell you first.
@@ -83,6 +87,7 @@ Your data is kept in the United States. If you use Parallax from elsewhere, it's
 - When you delete your account, from **Your data** in the account menu, it and everything in it are deleted 30 days later. Until then you can change your mind and keep it. Presentations you made in a team stay with the team, passing to its owner.
 - Backups are encrypted, and kept on a separate server we control: daily backups for 30 days, and one a month for a year. After that, deleted data is gone from them too.
 - Guest sessions are deleted after 12 hours without use.
+- Live presenting sessions, with their polls' answers, are deleted 30 days after they start.
 
 ## Security
 

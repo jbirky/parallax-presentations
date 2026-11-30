@@ -1,4 +1,4 @@
-# Feynman Diagrams
+# Feynman diagrams
 
 Draw Feynman diagrams from vertices and propagator lines, build them up one line at a time while you present, and copy the same diagram into a paper as TikZ-Feynman code.
 

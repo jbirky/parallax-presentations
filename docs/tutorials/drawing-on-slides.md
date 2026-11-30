@@ -1,4 +1,4 @@
-# Drawing on Slides
+# Drawing on slides
 
 Draw, highlight and point on your slides while you present. Each time you present is kept as its own **annotation session**, separate from the slides, so the deck itself stays clean and you can come back to any session later.
 
@@ -41,7 +41,7 @@ Clicking **Present** always starts a new session. To keep drawing on an earlier 
 
 ## Managing sessions
 
-Open **Present ▾ → All sessions…**, or **Export → Export Annotated…**, to see every session, newest first, with how many slides and boards have ink.
+Open **Present ▾ › All sessions…**, or **File › Export › With annotations…**, to see every session, newest first, with how many slides and boards have ink.
 
 | Button | What it does |
 |--------|--------------|
@@ -61,5 +61,5 @@ Sessions suit teaching: present to one section, start a new session for the next
 
 - Undo and redo in the editor leave ink alone, and restoring an older version keeps your current sessions.
 - Version history snapshots, templates made with **Save as template**, and pushes to GitHub leave the ink out.
-- Share links, **Presenter Mode** and the regular exports show the slides without ink. Use **Export Annotated…** for a copy with it.
+- Share links, **Presenter Mode** and the regular exports show the slides without ink. Use **File › Export › With annotations…** for a copy with it.
 - Templates don't have the pen or sessions.

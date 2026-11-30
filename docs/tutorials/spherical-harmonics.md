@@ -1,4 +1,4 @@
-# Spherical Harmonics
+# Spherical harmonics
 
 Put spherical harmonics Yₗᵐ, and sums of them, on a slide: as lobes, as a colored sphere, as a vibrating surface, as a sky map, or as the whole table of ℓ and m. Drag one to turn it while you present, set it spinning or moving as a wave, and step through pictures that morph from one to the next.
 

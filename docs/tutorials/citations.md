@@ -1,4 +1,4 @@
-# Citations & Bibliography
+# Citations and bibliography
 
 Parallax has a built-in citation manager that lets you import references from BibTeX files or your Zotero library, insert citation markers in text, auto-fill image and molecule citations, and generate a references slide at the end of your presentation.
 
