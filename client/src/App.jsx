@@ -1,6 +1,8 @@
 import { useState, useEffect, useLayoutEffect } from 'react'
 import { SignedIn, SignedOut } from './auth'
 import SignInPageView from './auth/SignInPage'
+import { oauthQuery } from './auth/betterAuth'
+import OAuthConsent from './pages/OAuthConsent'
 import HomePage from './pages/HomePage'
 import EditorPage from './pages/EditorPage'
 import LandingPage from './pages/LandingPage'
@@ -36,10 +38,12 @@ function SignInPage() {
   const installing = !invited && !!pluginToInstall()
   const forking = !invited && !installing && !!templateToUse()
   const comeBack = invited || installing || forking
+  // An AI app signing in to Parallax (Better Auth's MCP sign-in, server/auth)
+  const forApp = !!oauthQuery()
   return (
     <SignInPageView
       returnTo={comeBack ? window.location.pathname : '/dashboard'}
-      message={invited ? 'Sign in to accept the invitation' : installing ? 'Sign in to install the plugin' : forking ? 'Sign in or sign up to use the template' : 'Sign in to create and manage presentations'} />
+      message={forApp ? 'Sign in to connect an AI app to your Parallax account' : invited ? 'Sign in to accept the invitation' : installing ? 'Sign in to install the plugin' : forking ? 'Sign in or sign up to use the template' : 'Sign in to create and manage presentations'} />
   )
 }
 
@@ -60,6 +64,9 @@ function AuthGateCloud({ children, theme, onToggleTheme }) {
     <>
       {isLanding ? (
         <LandingPage onSignIn={() => { window.location.href = '/sign-in' }} theme={theme} onToggleTheme={onToggleTheme} />
+      ) : isSignIn && oauthQuery() ? (
+        // An AI app asking someone to sign in: even if already signed in
+        <SignInPage />
       ) : isSignIn ? (
         <>
           <SignedOut><SignInPage /></SignedOut>
@@ -218,6 +225,15 @@ export default function App() {
     return (
       <AuthGate>
         <TeamJoinPage token={teamInvite} />
+      </AuthGate>
+    )
+  }
+
+  // An AI app asking to use the account (Better Auth's MCP sign-in)
+  if (isCloud && window.location.pathname === '/oauth/consent') {
+    return (
+      <AuthGate>
+        <OAuthConsent />
       </AuthGate>
     )
   }

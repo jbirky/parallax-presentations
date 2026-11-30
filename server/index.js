@@ -50,7 +50,7 @@ const teamLibrary = require('./services/team-library')
 const aiLinks = require('./services/ai-links')
 const aiTokens = require('./services/ai-tokens')
 const { createMcpRoute } = require('./mcp')
-const { createOAuth } = require('./mcp/oauth')
+const { createOAuth, createBetterAuthOAuth } = require('./mcp/oauth')
 const { deckAccess: deckAccessFor, ownerOnly, canEdit, canCopy } = collaboration
 const deckLocks = require('./services/deck-locks')
 const education = require('./services/education')
@@ -185,7 +185,9 @@ if (!IS_CLOUD) app.use(localOnly())
 // cookie (a browser-based MCP client calls them from its own origin), and
 // their viewer's preview pages, which it fetches to draw where it can't
 // frame them (server/mcp/viewer.js).
-const PUBLIC_CORS = /^\/(vendor|uploads|examples|mcp|ai-preview)\/|^\/mcp$|^\/\.well-known\/oauth-|^\/api\/live\/[^/]+\/(stream|status)$/
+// So do the parts of the MCP sign-in a browser-based app calls itself,
+// which take no cookies: discovery, registration, tokens, keys.
+const PUBLIC_CORS = /^\/(vendor|uploads|examples|mcp|ai-preview)\/|^\/mcp$|^\/\.well-known\/(oauth-|openid-configuration)|^\/api\/auth\/(oauth2\/(token|register|revoke|introspect|userinfo)|jwks)$|^\/api\/live\/[^/]+\/(stream|status)$/
 // An app that signs in to /mcp from a page reads the 401's WWW-Authenticate
 const publicCors = cors({ exposedHeaders: ['WWW-Authenticate', 'Mcp-Session-Id'] })
 const appCors = cors(corsConfig())
@@ -640,11 +642,23 @@ const mcpSignIn = (req, res, next) => (mcpRoute?.oauth?.enabled ? next() : res.s
 app.get(['/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp'], mcpSignIn, (req, res) => {
   res.set('Cache-Control', 'public, max-age=300').json(mcpRoute.oauth.resourceMetadata(siteOrigin(req)))
 })
-app.get(['/.well-known/oauth-authorization-server', '/.well-known/oauth-authorization-server/mcp'], mcpSignIn, async (req, res) => {
+// With Better Auth the authorization server is <origin>/api/auth, so RFC
+// 8414 puts its metadata at /.well-known/oauth-authorization-server/api/auth
+// (and OpenID's likewise); the bare paths answer the same, as Clerk's did
+app.get(['/.well-known/oauth-authorization-server', '/.well-known/oauth-authorization-server/mcp', '/.well-known/oauth-authorization-server/api/auth'], mcpSignIn, async (req, res) => {
   try {
     res.set('Cache-Control', 'public, max-age=300').json(await mcpRoute.oauth.authorizationServerMetadata())
   } catch (err) {
-    console.error('MCP OAuth: Clerk\'s metadata failed:', err.message)
+    console.error('MCP OAuth: the authorization server\'s metadata failed:', err.message)
+    res.status(502).json({ error: 'The sign-in server could not be reached. Try again shortly.' })
+  }
+})
+app.get(['/.well-known/openid-configuration', '/.well-known/openid-configuration/api/auth'], mcpSignIn, async (req, res, next) => {
+  if (!mcpRoute.oauth.openIdConfiguration) return next()
+  try {
+    res.set('Cache-Control', 'public, max-age=300').json(await mcpRoute.oauth.openIdConfiguration())
+  } catch (err) {
+    console.error('MCP OAuth: the OpenID configuration failed:', err.message)
     res.status(502).json({ error: 'The sign-in server could not be reached. Try again shortly.' })
   }
 })
@@ -3441,12 +3455,16 @@ const mcpDatasets = {
     }
   },
 }
-// Apps signing in to /mcp with Clerk's OAuth (server/mcp/oauth.js); off
-// without a Clerk publishable key
-const mcpOAuth = IS_CLOUD && storage.query ? createOAuth({
-  storage, clerkClient, provision: authId => provisionUser(authId, 'clerk'),
-  safeFetch: (...args) => require('./services/safe-fetch').safeFetch(...args),
-}) : null
+// Apps signing in to /mcp with OAuth (server/mcp/oauth.js): Clerk's (off
+// without a Clerk publishable key), or Parallax's own with Better Auth
+const mcpOAuth = !IS_CLOUD || !storage.query ? null
+  : AUTH_PROVIDER === 'better-auth' ? createBetterAuthOAuth({
+    storage, getAuth: () => require('./auth').getAuth(), provision: authId => provisionUser(authId, 'better-auth'), origin: PUBLIC_ORIGIN,
+  })
+    : createOAuth({
+      storage, clerkClient, provision: authId => provisionUser(authId, 'clerk'),
+      safeFetch: (...args) => require('./services/safe-fetch').safeFetch(...args),
+    })
 const mcpRoute = IS_CLOUD && storage.query ? createMcpRoute({ storage, origin: siteOrigin, collab, deckPage: mcpDeckPage, sandbox: DECK_PAGE_SANDBOX, localDir: DATA_DIR, createDeck: mcpCreateDeck, plugins: mcpPlugins, uploads: mcpUploads, datasetStore: mcpDatasets, oauth: mcpOAuth }) : null
 
 const aiLinkFailed = (res, err) => res.status(err.status || 500).json({ error: err.expose ? err.message : safeErrorMessage(err) })

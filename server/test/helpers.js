@@ -147,4 +147,8 @@ function addFolderPlugin(dataDir, { slug = 'local-counter', id = 'org.example.co
   fs.writeFileSync(path.join(dir, 'dist', 'sandbox.html'), '<!DOCTYPE html><html><head></head><body><div id="val">0</div></body></html>')
 }
 
-module.exports = { DB, DB_UNVERIFIED, startCloudServer, until, addFolderPlugin }
+// Better Auth's secret in the tests (AUTH_PROVIDER=better-auth): the same
+// every run, since it encrypts the signing keys kept in the test database
+const BETTER_AUTH_TEST_SECRET = 'parallax-tests-better-auth-secret-0123456789abcdef'
+
+module.exports = { DB, DB_UNVERIFIED, startCloudServer, until, addFolderPlugin, BETTER_AUTH_TEST_SECRET }

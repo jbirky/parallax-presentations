@@ -67,10 +67,42 @@ export function getToken() {
   return fetchingToken
 }
 
+// The signed query an AI app's sign-in (/api/auth/oauth2/authorize) sent
+// this page with, to pass back as oauth_query; '' on an ordinary page.
+// Better Auth signs every parameter it sent, so this page's own (?error=)
+// stay out.
+export function oauthQuery(search = window.location.search) {
+  const q = new URLSearchParams(search)
+  if (!q.has('sig')) return ''
+  q.delete('error')
+  q.delete('error_description')
+  return q.toString()
+}
+
 // Off to Google or GitHub, coming back to returnTo (a path on this site).
 // A failed or canceled sign-in comes back to errorTo with ?error=<code>.
-export async function signIn(provider, { returnTo = '/dashboard', errorTo = window.location.pathname } = {}) {
-  const { url } = await post('/sign-in/social', { provider, callbackURL: returnTo, errorCallbackURL: errorTo })
+// Signing in for an AI app carries its signed query, so Better Auth goes on
+// to the consent page and back to the app afterwards.
+export async function signIn(provider, { returnTo = '/dashboard', errorTo } = {}) {
+  const oauth_query = oauthQuery()
+  errorTo ||= window.location.pathname + (oauth_query ? `?${oauth_query}` : '')
+  const { url } = await post('/sign-in/social', { provider, callbackURL: returnTo, errorCallbackURL: errorTo, ...(oauth_query && { oauth_query }) })
+  window.location.assign(url)
+}
+
+// The app asking to sign in (on the consent page): { client_name,
+// client_uri, logo_uri, … }
+export async function publicClient(clientId) {
+  const res = await _fetch(`${BASE}/oauth2/public-client?client_id=${encodeURIComponent(clientId)}`, { credentials: 'same-origin', cache: 'no-store' })
+  const json = await res.json().catch(() => null)
+  if (!res.ok) throw new Error(json?.message || `Could not look up the app (${res.status})`)
+  return json
+}
+
+// Allow or deny the app; Better Auth answers with where to go next (back to
+// the app, with a code or access_denied)
+export async function consent(accept) {
+  const { url } = await post('/oauth2/consent', { accept, oauth_query: oauthQuery() })
   window.location.assign(url)
 }
 

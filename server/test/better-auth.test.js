@@ -7,7 +7,7 @@ const { describe, it, before, after } = require('node:test')
 const assert = require('node:assert/strict')
 const crypto = require('crypto')
 const Y = require('yjs')
-const { DB, startCloudServer } = require('./helpers')
+const { DB, startCloudServer, BETTER_AUTH_TEST_SECRET } = require('./helpers')
 
 const nodeMajor = Number(process.versions.node.split('.')[0])
 const skip = !DB ? 'TEST_DATABASE_URL is not set' : nodeMajor < 22 ? 'Better Auth needs Node 22' : false
@@ -21,7 +21,7 @@ describe('signing in with Better Auth', { skip }, () => {
 
   before(async () => {
     t = await startCloudServer({ env: {
-      AUTH_PROVIDER: 'better-auth', BETTER_AUTH_SECRET: crypto.randomBytes(32).toString('hex'),
+      AUTH_PROVIDER: 'better-auth', BETTER_AUTH_SECRET: BETTER_AUTH_TEST_SECRET,
       GITHUB_CLIENT_ID: 'gh-test-client', GITHUB_CLIENT_SECRET: 'gh-test-secret',
       GOOGLE_CLIENT_ID: 'google-test-client', GOOGLE_CLIENT_SECRET: 'google-test-secret',
     } })

@@ -42,7 +42,7 @@ function ProviderButtons({ returnTo }) {
     setGoing(provider)
     try {
       // A canceled or failed sign-in comes back here, with ?error=
-      await betterAuth.signIn(provider, { returnTo, errorTo: window.location.pathname })
+      await betterAuth.signIn(provider, { returnTo })
     } catch (err) {
       setGoing(null)
       setError(err.message || errorMessage('unknown'))

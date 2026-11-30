@@ -62,6 +62,30 @@ describe('Better Auth in the browser', () => {
     expect(assign).toHaveBeenCalledWith('https://github.com/login/oauth/authorize?x=1')
   })
 
+  it('carries an AI app’s signed query through sign-in, leaving this page’s own error out', async () => {
+    window.history.replaceState(null, '', '/sign-in?response_type=code&client_id=abc&exp=1&sig=s1g&error=access_denied')
+    expect(betterAuth.oauthQuery()).toBe('response_type=code&client_id=abc&exp=1&sig=s1g')
+    fetch.mockResolvedValueOnce(json({ url: 'https://github.com/login/oauth/authorize', redirect: true }))
+    await betterAuth.signIn('github')
+    expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({
+      provider: 'github', callbackURL: '/dashboard',
+      errorCallbackURL: '/sign-in?response_type=code&client_id=abc&exp=1&sig=s1g',
+      oauth_query: 'response_type=code&client_id=abc&exp=1&sig=s1g',
+    })
+    window.history.replaceState(null, '', '/dashboard')
+    expect(betterAuth.oauthQuery()).toBe('')
+  })
+
+  it('answers an AI app’s consent with the signed query, and follows where it says', async () => {
+    window.history.replaceState(null, '', '/oauth/consent?client_id=abc&scope=openid&exp=1&sig=s1g')
+    fetch.mockResolvedValueOnce(json({ redirect: true, url: 'https://claude.ai/api/mcp/auth_callback?code=c0de&state=s' }))
+    await betterAuth.consent(true)
+    expect(fetch.mock.calls[0][0]).toBe('/api/auth/oauth2/consent')
+    expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ accept: true, oauth_query: 'client_id=abc&scope=openid&exp=1&sig=s1g' })
+    expect(assign).toHaveBeenCalledWith('https://claude.ai/api/mcp/auth_callback?code=c0de&state=s')
+    window.history.replaceState(null, '', '/dashboard')
+  })
+
   it('says why a request failed', async () => {
     fetch.mockResolvedValueOnce(json({ code: 'PROVIDER_NOT_FOUND', message: 'Provider not found' }, 404))
     await expect(betterAuth.signIn('gitlab')).rejects.toMatchObject({ message: 'Provider not found', code: 'PROVIDER_NOT_FOUND' })

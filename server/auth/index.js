@@ -64,6 +64,57 @@ function socialProviders(env = process.env) {
   return providers
 }
 
+// clientId → client_id, requirePKCE → require_pkce
+const snake = name => name.replace(/([a-z0-9])([A-Z])/g, '$1_$2').replace(/([A-Z])([A-Z][a-z])/g, '$1_$2').toLowerCase()
+
+// A plugin's tables, prefixed auth_ and with snake_case columns like the
+// core ones above, read from the plugin itself: { oauthClient: { modelName:
+// 'auth_oauth_client', fields: { clientId: 'client_id', … } }, … }
+function snakeSchemaOf(plugin) {
+  const { getAuthTables } = require('better-auth/db')
+  const core = getAuthTables({})
+  const schema = {}
+  for (const [model, table] of Object.entries(getAuthTables({ plugins: [plugin] }))) {
+    if (core[model]) continue
+    const fields = Object.fromEntries(Object.keys(table.fields).filter(f => /[A-Z]/.test(f)).map(f => [f, snake(f)]))
+    schema[model] = { modelName: `auth_${snake(model)}`, fields }
+  }
+  return schema
+}
+
+// The MCP authorization server, for AI apps signing in to /mcp
+// (server/mcp/oauth.js), as phase 0 of the move to Better Auth tested it
+// with claude.ai and ChatGPT:
+// - mcp() is Better Auth's OAuth provider with MCP's defaults: apps sign the
+//   person in at /sign-in, agree at /oauth/consent, and get access tokens
+//   for <origin>/mcp (RFC 8707);
+// - cimd(): apps identify by a Client ID Metadata Document, as claude.ai and
+//   ChatGPT do; dynamic registration stays on for apps that don't;
+// - jwt() signs those tokens. Its own browser token (/token and the
+//   set-auth-jwt header) is off: the browser's API token is ./tokens.js.
+function oauthPlugins(origin) {
+  const { jwt } = require('better-auth/plugins')
+  const { mcp } = require('@better-auth/mcp')
+  const { cimd } = require('@better-auth/cimd')
+  const { fetchClientMetadataResource } = require('@better-auth/cimd/node')
+  const make = schema => [
+    jwt({ disableSettingJwtHeader: true, schema: schema?.jwt }),
+    mcp({
+      loginPage: '/sign-in',
+      consentPage: '/oauth/consent',
+      resource: `${origin}/mcp`,
+      scopes: ['openid', 'profile', 'email', 'offline_access'],
+      allowDynamicClientRegistration: true,
+      allowUnauthenticatedClientRegistration: true,
+      clientRegistrationDefaultApplicationType: 'infer',
+      schema: schema?.mcp,
+    }),
+    cimd({ fetchClientMetadataResource, metadataProfile: 'mcp-2026-07-28' }),
+  ]
+  const [jwtPlugin, mcpPlugin] = make()
+  return make({ jwt: snakeSchemaOf(jwtPlugin), mcp: snakeSchemaOf(mcpPlugin) })
+}
+
 // The options, apart from the database and the test plugin; exported for
 // the tests and for generating the migration
 function authOptions({ origin, secret, env = process.env }) {
@@ -73,6 +124,8 @@ function authOptions({ origin, secret, env = process.env }) {
     basePath: '/api/auth',
     secret,
     trustedOrigins: [origin],
+    disabledPaths: ['/token'],
+    plugins: oauthPlugins(origin),
     user: SCHEMA.user,
     verification: SCHEMA.verification,
     socialProviders: socialProviders(env),
@@ -108,11 +161,15 @@ function getAuth({ pool, origin } = {}) {
   if (!secret || secret.length < 32) throw new Error('BETTER_AUTH_SECRET must be set, at least 32 characters')
   if (!pool || !origin) throw new Error('getAuth needs the database pool and the site origin the first time')
   const { betterAuth } = require('better-auth')
-  const plugins = []
+  const options = authOptions({ origin, secret })
   // ctx.test in the server's tests: users and sessions without a provider.
   // It adds no routes.
-  if (process.env.NODE_ENV === 'test') plugins.push(require('better-auth/plugins').testUtils())
-  instance = betterAuth({ ...authOptions({ origin, secret }), database: pool, plugins })
+  // The tests' requests all come from 127.0.0.1, so rate limits would trip.
+  if (process.env.NODE_ENV === 'test') {
+    options.plugins.push(require('better-auth/plugins').testUtils())
+    options.rateLimit.enabled = false
+  }
+  instance = betterAuth({ ...options, database: pool })
   return instance
 }
 
