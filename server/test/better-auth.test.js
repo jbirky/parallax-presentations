@@ -139,6 +139,40 @@ describe('signing in with Better Auth', { skip }, () => {
     delete process.env.ADMIN_USER_IDS
   })
 
+  it('counts the verified sign-in address for the education price, not an unverified one', async () => {
+    const education = require('../services/education')
+    const signUp = async (email, emailVerified) => {
+      const user = await ctx.test.saveUser(ctx.test.createUser({ email, name: 'Student', emailVerified }))
+      const { headers } = await ctx.test.login({ userId: user.id })
+      const { token } = (await sessionToken(headers.get('cookie'))).body
+      const me = await api(token, 'GET', '/api/me')
+      return { userId: me.body.id, authId: user.id, provider: 'better-auth' }
+    }
+    assert.deepEqual(await education.educationFor(t.pool, await signUp(`kim-${t.run}@cs.uw.edu`, true)), { eligible: true, domain: 'cs.uw.edu' })
+    assert.deepEqual(await education.educationFor(t.pool, await signUp(`lee-${t.run}@ox.ac.uk`, false)), { eligible: false, domain: null })
+    assert.deepEqual(await education.educationFor(t.pool, await signUp(`max-${t.run}@gmail.com`, true)), { eligible: false, domain: null })
+  })
+
+  it('deletes the Better Auth user, its sessions and sign-ins, with the account', async () => {
+    const accountDeletion = require('../services/account-deletion')
+    const { user, cookie } = await signedIn('leaver')
+    await ctx.internalAdapter.linkAccount({ userId: user.id, providerId: 'github', accountId: `gh-${t.run}` })
+    const { token } = (await sessionToken(cookie)).body
+    const me = (await api(token, 'GET', '/api/me')).body
+    await t.pool.query("INSERT INTO user_emails (user_id, email, verified_at) VALUES ($1, $2, NOW())", [me.id, `leaver-${t.run}@school.edu`])
+    assert.equal((await api(token, 'POST', '/api/me/deletion', { confirm: user.email })).status, 200)
+    await t.pool.query("UPDATE users SET deletion_scheduled_at = NOW() - interval '1 minute' WHERE id = $1", [me.id])
+
+    assert.equal(await accountDeletion.deleteAccountNow(t.pool, me.id, { stripe: null }), true)
+    const count = async (table, column, id) => (await t.pool.query(`SELECT count(*)::int AS n FROM ${table} WHERE ${column} = $1`, [id])).rows[0].n
+    assert.equal(await count('users', 'id', me.id), 0)
+    assert.equal(await count('user_emails', 'user_id', me.id), 0)
+    assert.equal(await count('auth_user', 'id', user.id), 0)
+    assert.equal(await count('auth_session', 'user_id', user.id), 0)
+    assert.equal(await count('auth_account', 'user_id', user.id), 0)
+    assert.equal((await sessionToken(cookie)).status, 401)
+  })
+
   it('opens live editing with the same token', async () => {
     const { HocuspocusProvider } = require('@hocuspocus/provider')
     const { cookie } = await signedIn('editor')

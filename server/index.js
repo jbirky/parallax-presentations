@@ -1052,6 +1052,36 @@ app.put('/api/me/email-preferences', accountRoute(async (req, res) => {
   res.json(await marketing.setChoice(storage, req.userId, req.body.optedIn))
 }))
 
+// More email addresses on the account, verified with a code
+// (services/user-emails.js), such as a school address for the education
+// price. GET lists them with the sign-in address; POST { email } sends a
+// code; POST /verify { email, code } checks it; DELETE removes one.
+const userEmails = require('./services/user-emails')
+const userEmailRoute = handler => accountRoute(async (req, res) => {
+  try { await handler(req, res) } catch (err) {
+    if (err instanceof userEmails.UserEmailError) return res.status(err.status).json({ error: err.message })
+    throw err
+  }
+})
+app.get('/api/me/emails', userEmailRoute(async (req, res) => {
+  const { rows: [me] } = await storage.query('SELECT email FROM users WHERE id = $1', [req.userId])
+  res.json({ signInEmail: me?.email || null, emails: await userEmails.listEmails(storage, req.userId), canSend: emailService.isEnabled() })
+}))
+app.post('/api/me/emails', authLimiter, userEmailRoute(async (req, res) => {
+  if (!emailService.isEnabled()) return res.status(503).json({ error: 'This server can’t send email, so addresses can’t be verified here' })
+  const sent = await userEmails.startVerification(storage, req.userId, req.body?.email, {
+    send: ({ to, code, minutes }) => emailService.send({ to, ...userEmails.codeEmail({ code, minutes }), replyTo: 'support@parallax-presentations.com' }),
+  })
+  res.status(201).json(sent)
+}))
+app.post('/api/me/emails/verify', authLimiter, userEmailRoute(async (req, res) => {
+  res.json(await userEmails.confirmEmail(storage, req.userId, req.body?.email, req.body?.code))
+}))
+app.delete('/api/me/emails/:email', userEmailRoute(async (req, res) => {
+  await userEmails.removeEmail(storage, req.userId, req.params.email)
+  res.json({ removed: true })
+}))
+
 // GET: what deleting would take, and the date if asked; POST { confirm: email }
 // schedules it; DELETE keeps the account
 app.get('/api/me/deletion', accountRoute(async (req, res) => {
@@ -1284,7 +1314,7 @@ if (IS_CLOUD && stripeService.isEnabled()) {
       if (!rows[0]) return res.status(404).json({ error: 'User not found' })
       // Students and educators: the education coupon, for a verified school email
       const coupon = education.educationCoupon()
-      const school = coupon ? await education.educationFor(storage, req.authId) : { eligible: false }
+      const school = coupon ? await education.educationFor(storage, { userId: req.userId, authId: req.authId, provider: AUTH_PROVIDER }) : { eligible: false }
       const baseUrl = req.headers.origin || 'https://parallax-presentations.com'
       const session = await stripeService.createCheckoutSession(
         storage, req.userId, rows[0].email, rows[0].name, plan,
@@ -1304,7 +1334,7 @@ if (IS_CLOUD && stripeService.isEnabled()) {
     try {
       const coupon = education.educationCoupon()
       const discount = coupon ? await stripeService.describeCoupon(coupon) : null
-      const school = discount ? await education.educationFor(storage, req.authId) : null
+      const school = discount ? await education.educationFor(storage, { userId: req.userId, authId: req.authId, provider: AUTH_PROVIDER }) : null
       res.json({ promotionCodes: true, education: discount ? { ...discount, ...school } : null })
     } catch (err) { res.status(500).json({ error: safeErrorMessage(err) }) }
   })

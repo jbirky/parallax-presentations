@@ -13,6 +13,7 @@ vi.mock('../auth/betterAuth', () => ({
   linkAccount: (...a) => ba.linkAccount(...a),
   unlinkAccount: (...a) => ba.unlinkAccount(...a),
 }))
+vi.mock('./AccountEmails', () => ({ default: () => null }))
 import AccountModal, { linkNoticeFromUrl } from './AccountModal'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true

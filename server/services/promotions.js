@@ -32,7 +32,7 @@ async function grantPlan(storage, { userId, email, plan, days, note = '', grante
   if (!Number.isInteger(n) || n < 1 || n > MAX_GRANT_DAYS) throw new PromotionError(400, `Give it for 1 to ${MAX_GRANT_DAYS} days`)
   const { rows: found } = await storage.query(
     `SELECT id, email, auth_id, stripe_subscription_id FROM users
-      WHERE auth_provider = 'clerk' AND (id::text = $1 OR lower(email) = lower($2)) LIMIT 1`,
+      WHERE auth_provider IN ('clerk', 'better-auth') AND (id::text = $1 OR lower(email) = lower($2)) LIMIT 1`,
     [userId || '', String(email || '').trim()]
   )
   const account = found[0]

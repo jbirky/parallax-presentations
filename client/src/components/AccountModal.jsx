@@ -2,8 +2,9 @@
 // Copyright (c) 2026 Jessica Birky
 
 // Account, from the dashboard's account menu, with Better Auth (with Clerk,
-// Clerk's own dialog opens instead): who is signed in, and the Google and
-// GitHub sign-ins linked to the account, to connect or disconnect. The last
+// Clerk's own dialog opens instead): who is signed in, the Google and
+// GitHub sign-ins linked to the account, to connect or disconnect, and its
+// email addresses (AccountEmails). The last
 // one can't be disconnected: it is the only way back in.
 //
 // Connecting goes to the provider and comes back to the dashboard with
@@ -16,6 +17,7 @@ import { useSession, signInProviders } from '../auth'
 import * as betterAuth from '../auth/betterAuth'
 import { errorMessage, providerName } from '../auth/errors'
 import { Avatar } from './AccountMenu'
+import AccountEmails from './AccountEmails'
 
 const muted = { fontSize: 12, color: 'var(--text-secondary, #6b6b70)', margin: 0, lineHeight: 1.5 }
 
@@ -67,7 +69,7 @@ export default function AccountModal({ onClose, notice = null }) {
   return (
     <div className="modal-overlay" onClick={e => { if (e.target === e.currentTarget) onClose() }}
       onKeyDown={e => { if (e.key === 'Escape') onClose() }}>
-      <div className="modal" role="dialog" aria-modal="true" aria-labelledby="account-title" style={{ width: 460, maxWidth: '92vw', display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <div className="modal" role="dialog" aria-modal="true" aria-labelledby="account-title" style={{ width: 480, maxWidth: '92vw', maxHeight: '88vh', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <UserCircle size={18} />
           <h2 id="account-title" style={{ margin: 0, flex: 1 }}>Account</h2>
@@ -107,6 +109,11 @@ export default function AccountModal({ onClose, notice = null }) {
           {message && (
             <p role={message.ok ? 'status' : 'alert'} style={{ ...muted, color: message.ok ? 'var(--success)' : 'var(--hp-tag, var(--danger))' }}>{message.message}</p>
           )}
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <h3 style={{ fontSize: 13, fontWeight: 600, margin: 0 }}>Email addresses</h3>
+          <AccountEmails />
         </div>
       </div>
     </div>

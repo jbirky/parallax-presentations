@@ -34,7 +34,7 @@ async function rewardInvite(storage, { presentationId, inviteeId }) {
      SELECT n.id, p.user_id, p.id, $3
        FROM users n, presentations p
       WHERE n.id = $2 AND p.id = $1 AND p.user_id <> n.id AND p.team_id IS NULL
-        AND n.auth_provider = 'clerk'
+        AND n.auth_provider IN ('clerk', 'better-auth')
         AND n.created_at > NOW() - make_interval(hours => $4)
      ON CONFLICT (invitee_id) DO NOTHING
      RETURNING inviter_id`,
@@ -79,7 +79,7 @@ async function welcomeDays(storage, presentationId, userId) {
   const { rows } = await storage.query(
     `SELECT 1 FROM users n, presentations p
       WHERE n.id = $2 AND p.id = $1 AND p.user_id <> n.id AND p.team_id IS NULL
-        AND n.auth_provider = 'clerk' AND n.stripe_subscription_id IS NULL
+        AND n.auth_provider IN ('clerk', 'better-auth') AND n.stripe_subscription_id IS NULL
         AND COALESCE(n.plan, 'free') = 'free'
         AND n.created_at > NOW() - make_interval(hours => $3)
         AND NOT EXISTS (SELECT 1 FROM invite_rewards r WHERE r.invitee_id = n.id)
