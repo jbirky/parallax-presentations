@@ -14,8 +14,9 @@
 import { api } from './api'
 import { setGraphDataSource, hasDataLines } from './graphPage'
 import {
-  MAX_ROWS, graphNeeds, graphRowsFrom, findDataset, embedDatasetNames, datasetSummary, carriedData, setDeckDataSource,
+  MAX_ROWS, graphNeeds, graphRowsFrom, findDataset, embedDatasetNames, datasetSummary, carriedData, setDeckDataSource, isPollDataset,
 } from './deckData'
+import { pollTables, sampleLineRows } from './pollData'
 import registry from '../plugins/PluginRegistry'
 
 let presentationId = null
@@ -23,6 +24,8 @@ let datasets = null         // the deck's linked datasets, once listed
 let tables = new Map()      // dataset id -> { columns: {name: values}, have: Set, total, loading: Set, error, version, whole, wholeLoad }
 let version = 0
 let listing = null
+let polls = []              // the deck's polls' tables (pollData.js), for lines that plot them
+let pollsKey = '[]'
 const listeners = new Set()
 const built = new WeakMap() // element -> { version, rows }
 
@@ -38,10 +41,22 @@ export function subscribeGraphData(fn) {
 export function graphDataVersion() { return version }
 
 // A data line's dataset, by the name it plots it under (a link's alias, or
-// the dataset's name)
+// the dataset's name, or a poll's table)
 export function datasetNamed(name) {
+  if (isPollDataset(name)) return polls.find(t => t.name === name) || null
   return findDataset(datasets, name)
 }
+
+// The polls of the deck being edited, which graphs may plot
+export function setGraphPolls(presentation) {
+  const next = pollTables(presentation)
+  const key = JSON.stringify(next.map(t => [t.name, t.model]))
+  if (key === pollsKey) return
+  pollsKey = key
+  polls = next
+  notify()
+}
+export function pollDatasets() { return polls }
 
 // The deck's linked datasets, or null until they're listed (listGraphDatasets)
 export function linkedDatasets() { return datasets }
@@ -144,7 +159,7 @@ export function graphDataFor(el) {
   if (!hasDataLines(el)) return null
   const kept = built.get(el)
   if (kept && kept.version === version) return kept.rows
-  const rows = graphRowsFrom(el, datasets, tableOf)
+  const rows = graphRowsFrom(el, datasets, tableOf, spec => sampleLineRows(spec, polls))
   built.set(el, { version, rows })
   return rows
 }

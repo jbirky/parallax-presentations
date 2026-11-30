@@ -30,6 +30,8 @@ const SOURCES = {
   'client/src/utils/beamerSlides.js': ['beamerSlides', 'mergeBibliography', 'citedKeys', 'citeKeyFinder'],
   'client/src/utils/bibtexParser.js': ['parseBibtex'],
   'client/src/utils/graphParser.js': ['createMathParser'],
+  'client/src/utils/deckData.js': ['isPollDataset'],
+  'client/src/utils/pollData.js': ['pollTables'],
   'client/src/utils/graphPage.js': ['GRAPH_FIELDS', 'GRAPH_COLORS', 'DEFAULT_VIEW', 'DEFAULT_VIEW_3D', 'DEFAULT_CAMERA', 'defaultGraph', 'defaultGraph3d'],
   'client/src/utils/equationTerms.js': ['EQUATION_COLORS', 'LABEL_STYLES', 'INTERACTIONS', 'EQUATION_SIZE', 'EQUATION_FIELDS', 'MAX_TERMS', 'TERM_ID',
     'defaultEquation', 'termIdsIn', 'badTermIds', 'equationConfig', 'sentenceParts'],

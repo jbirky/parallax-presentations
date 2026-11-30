@@ -1,0 +1,558 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Copyright (c) 2026 Jessica Birky */
+
+/* The Overtone theme's stylesheet: music theory and acoustics. Ink
+   (#171a2b, text #2f3342) on white staff paper (#faf8f3), vermilion
+   (#d4462c; #b8381f for text) for what's marked, resonant teal (#16707a)
+   for links and brass (#c99a2e) in the drawings. Section slides are a
+   concert hall's night (#151a2e). Headings in Playfair Display, text in
+   Figtree, labels and numbers in DM Mono (utils/themes.js: the fonts and
+   the text sizes, which the Themes panel's Text tab can change).
+
+   It's scoped to .deck-theme-overtone, a class on the editor's canvas and
+   thumbnails, the presented deck's .reveal and the PDF's pages. In the
+   editor and the PDF the slide (.px-slide) carries the class too, so rules
+   about the slide itself name both. The editor loads it with the app
+   (main.jsx); presented decks and the PDF write it into their page
+   (utils/themeCss.js). Presented decks are drawn on reveal.js's white
+   theme.
+
+   The title slide is a string's first six modes, stacked: each standing
+   wave in its envelope, its nodes marked, the note it sounds at its left
+   (C, C, G, C, E, G) and the multiple of the fundamental at its right, the
+   fifth (3f over 2f) bracketed in vermilion. Section slides are the
+   circle of fifths drawn through the chromatic circle, its first fifth
+   (C to G) in vermilion. Presented, the strings are drawn in left to right
+   and the circle turns into place as their slide opens, once, in under a
+   second; everywhere else (the editor, thumbnails, the PDF, print, reduced
+   motion, reveal's overview) they're the finished drawing.
+
+   Under content titles is a monochord, its bridge at two thirds: the part
+   that sounds a fifth above the open string, vibrating. Content slides end
+   in a final barline at the right. Bullets are noteheads, numbered lists
+   harmonic markers (a number in a small circle). A Heading 4 is a kicker
+   in vermilion capitals after a short staff; a Heading 6 a tempo marking,
+   in bold italic Playfair. A quote is a program note, its bold first words
+   its label; tables are a concert program over a final barline's double
+   rule. The Big Number sits under a tuner's dial, its needle swinging to
+   center when presented. The Comparison layout's two sides take teal and
+   vermilion. The footer counts measures, and with its sections in
+   sequence, each is a notehead: those played filled, the current one
+   vermilion, those to come open. The pictures are SVG, written into this
+   file as data URIs (built by a script from the theme's design), and stay
+   off slides with a background of their own. */
+
+/* reveal.js: links teal, the arrows and the progress bar too */
+.deck-theme-overtone {
+  --r-background-color: #faf8f3;
+  --r-main-color: #2f3342;
+  --r-heading-color: #171a2b;
+  --r-link-color: #16707a;
+  --r-link-color-dark: #0f545c;
+  --r-link-color-hover: #b8381f;
+  --r-selection-background-color: #f6d9a6;
+  --r-selection-color: #171a2b;
+  --ov-modes-base: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 372 372' width='372' height='372'%3E%3Cpath d='M64 34L68.9 33L73.8 32L78.8 31.1L83.7 30.1L88.6 29.2L93.5 28.3L98.4 27.4L103.3 26.5L108.2 25.7L113.2 24.9L118.1 24.1L123 23.4L127.9 22.7L132.8 22.1L137.8 21.5L142.7 21L147.6 20.5L152.5 20.1L157.4 19.8L162.3 19.5L167.2 19.3L172.2 19.1L177.1 19L182 19L186.9 19L191.8 19.1L196.8 19.3L201.7 19.5L206.6 19.8L211.5 20.1L216.4 20.5L221.3 21L226.2 21.5L231.2 22.1L236.1 22.7L241 23.4L245.9 24.1L250.8 24.9L255.8 25.7L260.7 26.5L265.6 27.4L270.5 28.3L275.4 29.2L280.3 30.1L285.2 31.1L290.2 32L295.1 33L300 34L300 34L295.1 35L290.2 36L285.2 36.9L280.3 37.9L275.4 38.8L270.5 39.7L265.6 40.6L260.7 41.5L255.8 42.3L250.8 43.1L245.9 43.9L241 44.6L236.1 45.3L231.2 45.9L226.2 46.5L221.3 47L216.4 47.5L211.5 47.9L206.6 48.2L201.7 48.5L196.8 48.7L191.8 48.9L186.9 49L182 49L177.1 49L172.2 48.9L167.2 48.7L162.3 48.5L157.4 48.2L152.5 47.9L147.6 47.5L142.7 47L137.8 46.5L132.8 45.9L127.9 45.3L123 44.6L118.1 43.9L113.2 43.1L108.2 42.3L103.3 41.5L98.4 40.6L93.5 39.7L88.6 38.8L83.7 37.9L78.8 36.9L73.8 36L68.9 35L64 34Z' fill='%2334408f' fill-opacity='0.12'/%3E%3Cpath d='M64 34L68.9 35L73.8 36L78.8 36.9L83.7 37.9L88.6 38.8L93.5 39.7L98.4 40.6L103.3 41.5L108.2 42.3L113.2 43.1L118.1 43.9L123 44.6L127.9 45.3L132.8 45.9L137.8 46.5L142.7 47L147.6 47.5L152.5 47.9L157.4 48.2L162.3 48.5L167.2 48.7L172.2 48.9L177.1 49L182 49L186.9 49L191.8 48.9L196.8 48.7L201.7 48.5L206.6 48.2L211.5 47.9L216.4 47.5L221.3 47L226.2 46.5L231.2 45.9L236.1 45.3L241 44.6L245.9 43.9L250.8 43.1L255.8 42.3L260.7 41.5L265.6 40.6L270.5 39.7L275.4 38.8L280.3 37.9L285.2 36.9L290.2 36L295.1 35L300 34' fill='none' stroke='%2334408f' stroke-opacity='0.45' stroke-width='1.2' stroke-dasharray='2 3'/%3E%3Cpath d='M64 34H300' stroke='%23171a2b' stroke-opacity='0.25' stroke-width='0.8'/%3E%3Cpath d='M59 41L64 34L69 41Z' fill='%23171a2b'/%3E%3Cpath d='M295 41L300 34L305 41Z' fill='%23171a2b'/%3E%3Ctext x='42' y='40' text-anchor='middle' font-family=%22Georgia, 'Times New Roman', serif%22 font-size='19' font-weight='normal' fill='%23171a2b'%3EC%3C/text%3E%3Ctext x='316' y='38' font-family=%22ui-monospace, Menlo, Consolas, monospace%22 font-size='11' fill='%23171a2b' fill-opacity='0.6'%3E1f%3C/text%3E%3Cpath d='M64 94L68.9 92L73.8 90.1L78.8 88.3L83.7 86.5L88.6 84.9L93.5 83.4L98.4 82.1L103.3 81L108.2 80.1L113.2 79.5L118.1 79.1L123 79L127.9 79.1L132.8 79.5L137.8 80.1L142.7 81L147.6 82.1L152.5 83.4L157.4 84.9L162.3 86.5L167.2 88.3L172.2 90.1L177.1 92L182 94L186.9 96L191.8 97.9L196.8 99.7L201.7 101.5L206.6 103.1L211.5 104.6L216.4 105.9L221.3 107L226.2 107.9L231.2 108.5L236.1 108.9L241 109L245.9 108.9L250.8 108.5L255.8 107.9L260.7 107L265.6 105.9L270.5 104.6L275.4 103.1L280.3 101.5L285.2 99.7L290.2 97.9L295.1 96L300 94L300 94L295.1 92L290.2 90.1L285.2 88.3L280.3 86.5L275.4 84.9L270.5 83.4L265.6 82.1L260.7 81L255.8 80.1L250.8 79.5L245.9 79.1L241 79L236.1 79.1L231.2 79.5L226.2 80.1L221.3 81L216.4 82.1L211.5 83.4L206.6 84.9L201.7 86.5L196.8 88.3L191.8 90.1L186.9 92L182 94L177.1 96L172.2 97.9L167.2 99.7L162.3 101.5L157.4 103.1L152.5 104.6L147.6 105.9L142.7 107L137.8 107.9L132.8 108.5L127.9 108.9L123 109L118.1 108.9L113.2 108.5L108.2 107.9L103.3 107L98.4 105.9L93.5 104.6L88.6 103.1L83.7 101.5L78.8 99.7L73.8 97.9L68.9 96L64 94Z' fill='%2316707a' fill-opacity='0.12'/%3E%3Cpath d='M64 94L68.9 96L73.8 97.9L78.8 99.7L83.7 101.5L88.6 103.1L93.5 104.6L98.4 105.9L103.3 107L108.2 107.9L113.2 108.5L118.1 108.9L123 109L127.9 108.9L132.8 108.5L137.8 107.9L142.7 107L147.6 105.9L152.5 104.6L157.4 103.1L162.3 101.5L167.2 99.7L172.2 97.9L177.1 96L182 94L186.9 92L191.8 90.1L196.8 88.3L201.7 86.5L206.6 84.9L211.5 83.4L216.4 82.1L221.3 81L226.2 80.1L231.2 79.5L236.1 79.1L241 79L245.9 79.1L250.8 79.5L255.8 80.1L260.7 81L265.6 82.1L270.5 83.4L275.4 84.9L280.3 86.5L285.2 88.3L290.2 90.1L295.1 92L300 94' fill='none' stroke='%2316707a' stroke-opacity='0.45' stroke-width='1.2' stroke-dasharray='2 3'/%3E%3Cpath d='M64 94H300' stroke='%23171a2b' stroke-opacity='0.25' stroke-width='0.8'/%3E%3Ccircle cx='182' cy='94' r='2.6' fill='%23faf8f3' stroke='%23171a2b' stroke-width='1.1'/%3E%3Cpath d='M59 101L64 94L69 101Z' fill='%23171a2b'/%3E%3Cpath d='M295 101L300 94L305 101Z' fill='%23171a2b'/%3E%3Ctext x='42' y='100' text-anchor='middle' font-family=%22Georgia, 'Times New Roman', serif%22 font-size='19' font-weight='normal' fill='%23171a2b'%3EC%3C/text%3E%3Ctext x='316' y='98' font-family=%22ui-monospace, Menlo, Consolas, monospace%22 font-size='11' fill='%23171a2b' fill-opacity='0.6'%3E2f%3C/text%3E%3Cpath d='M64 154L68.9 151.1L73.8 148.3L78.8 145.7L83.7 143.4L88.6 141.5L93.5 140.1L98.4 139.3L103.3 139L108.2 139.3L113.2 140.1L118.1 141.5L123 143.4L127.9 145.7L132.8 148.3L137.8 151.1L142.7 154L147.6 156.9L152.5 159.7L157.4 162.3L162.3 164.6L167.2 166.5L172.2 167.9L177.1 168.7L182 169L186.9 168.7L191.8 167.9L196.8 166.5L201.7 164.6L206.6 162.3L211.5 159.7L216.4 156.9L221.3 154L226.2 151.1L231.2 148.3L236.1 145.7L241 143.4L245.9 141.5L250.8 140.1L255.8 139.3L260.7 139L265.6 139.3L270.5 140.1L275.4 141.5L280.3 143.4L285.2 145.7L290.2 148.3L295.1 151.1L300 154L300 154L295.1 156.9L290.2 159.7L285.2 162.3L280.3 164.6L275.4 166.5L270.5 167.9L265.6 168.7L260.7 169L255.8 168.7L250.8 167.9L245.9 166.5L241 164.6L236.1 162.3L231.2 159.7L226.2 156.9L221.3 154L216.4 151.1L211.5 148.3L206.6 145.7L201.7 143.4L196.8 141.5L191.8 140.1L186.9 139.3L182 139L177.1 139.3L172.2 140.1L167.2 141.5L162.3 143.4L157.4 145.7L152.5 148.3L147.6 151.1L142.7 154L137.8 156.9L132.8 159.7L127.9 162.3L123 164.6L118.1 166.5L113.2 167.9L108.2 168.7L103.3 169L98.4 168.7L93.5 167.9L88.6 166.5L83.7 164.6L78.8 162.3L73.8 159.7L68.9 156.9L64 154Z' fill='%23d4462c' fill-opacity='0.12'/%3E%3Cpath d='M64 154L68.9 156.9L73.8 159.7L78.8 162.3L83.7 164.6L88.6 166.5L93.5 167.9L98.4 168.7L103.3 169L108.2 168.7L113.2 167.9L118.1 166.5L123 164.6L127.9 162.3L132.8 159.7L137.8 156.9L142.7 154L147.6 151.1L152.5 148.3L157.4 145.7L162.3 143.4L167.2 141.5L172.2 140.1L177.1 139.3L182 139L186.9 139.3L191.8 140.1L196.8 141.5L201.7 143.4L206.6 145.7L211.5 148.3L216.4 151.1L221.3 154L226.2 156.9L231.2 159.7L236.1 162.3L241 164.6L245.9 166.5L250.8 167.9L255.8 168.7L260.7 169L265.6 168.7L270.5 167.9L275.4 166.5L280.3 164.6L285.2 162.3L290.2 159.7L295.1 156.9L300 154' fill='none' stroke='%23d4462c' stroke-opacity='0.45' stroke-width='1.2' stroke-dasharray='2 3'/%3E%3Cpath d='M64 154H300' stroke='%23171a2b' stroke-opacity='0.25' stroke-width='0.8'/%3E%3Ccircle cx='142.7' cy='154' r='2.6' fill='%23faf8f3' stroke='%23171a2b' stroke-width='1.1'/%3E%3Ccircle cx='221.3' cy='154' r='2.6' fill='%23faf8f3' stroke='%23171a2b' stroke-width='1.1'/%3E%3Cpath d='M59 161L64 154L69 161Z' fill='%23171a2b'/%3E%3Cpath d='M295 161L300 154L305 161Z' fill='%23171a2b'/%3E%3Ctext x='42' y='160' text-anchor='middle' font-family=%22Georgia, 'Times New Roman', serif%22 font-size='19' font-weight='bold' fill='%23d4462c'%3EG%3C/text%3E%3Ctext x='316' y='158' font-family=%22ui-monospace, Menlo, Consolas, monospace%22 font-size='11' fill='%23171a2b' fill-opacity='0.6'%3E3f%3C/text%3E%3Cpath d='M64 214L68.9 210.1L73.8 206.5L78.8 203.4L83.7 201L88.6 199.5L93.5 199L98.4 199.5L103.3 201L108.2 203.4L113.2 206.5L118.1 210.1L123 214L127.9 217.9L132.8 221.5L137.8 224.6L142.7 227L147.6 228.5L152.5 229L157.4 228.5L162.3 227L167.2 224.6L172.2 221.5L177.1 217.9L182 214L186.9 210.1L191.8 206.5L196.8 203.4L201.7 201L206.6 199.5L211.5 199L216.4 199.5L221.3 201L226.2 203.4L231.2 206.5L236.1 210.1L241 214L245.9 217.9L250.8 221.5L255.8 224.6L260.7 227L265.6 228.5L270.5 229L275.4 228.5L280.3 227L285.2 224.6L290.2 221.5L295.1 217.9L300 214L300 214L295.1 210.1L290.2 206.5L285.2 203.4L280.3 201L275.4 199.5L270.5 199L265.6 199.5L260.7 201L255.8 203.4L250.8 206.5L245.9 210.1L241 214L236.1 217.9L231.2 221.5L226.2 224.6L221.3 227L216.4 228.5L211.5 229L206.6 228.5L201.7 227L196.8 224.6L191.8 221.5L186.9 217.9L182 214L177.1 210.1L172.2 206.5L167.2 203.4L162.3 201L157.4 199.5L152.5 199L147.6 199.5L142.7 201L137.8 203.4L132.8 206.5L127.9 210.1L123 214L118.1 217.9L113.2 221.5L108.2 224.6L103.3 227L98.4 228.5L93.5 229L88.6 228.5L83.7 227L78.8 224.6L73.8 221.5L68.9 217.9L64 214Z' fill='%234f8a5b' fill-opacity='0.12'/%3E%3Cpath d='M64 214L68.9 217.9L73.8 221.5L78.8 224.6L83.7 227L88.6 228.5L93.5 229L98.4 228.5L103.3 227L108.2 224.6L113.2 221.5L118.1 217.9L123 214L127.9 210.1L132.8 206.5L137.8 203.4L142.7 201L147.6 199.5L152.5 199L157.4 199.5L162.3 201L167.2 203.4L172.2 206.5L177.1 210.1L182 214L186.9 217.9L191.8 221.5L196.8 224.6L201.7 227L206.6 228.5L211.5 229L216.4 228.5L221.3 227L226.2 224.6L231.2 221.5L236.1 217.9L241 214L245.9 210.1L250.8 206.5L255.8 203.4L260.7 201L265.6 199.5L270.5 199L275.4 199.5L280.3 201L285.2 203.4L290.2 206.5L295.1 210.1L300 214' fill='none' stroke='%234f8a5b' stroke-opacity='0.45' stroke-width='1.2' stroke-dasharray='2 3'/%3E%3Cpath d='M64 214H300' stroke='%23171a2b' stroke-opacity='0.25' stroke-width='0.8'/%3E%3Ccircle cx='123' cy='214' r='2.6' fill='%23faf8f3' stroke='%23171a2b' stroke-width='1.1'/%3E%3Ccircle cx='182' cy='214' r='2.6' fill='%23faf8f3' stroke='%23171a2b' stroke-width='1.1'/%3E%3Ccircle cx='241' cy='214' r='2.6' fill='%23faf8f3' stroke='%23171a2b' stroke-width='1.1'/%3E%3Cpath d='M59 221L64 214L69 221Z' fill='%23171a2b'/%3E%3Cpath d='M295 221L300 214L305 221Z' fill='%23171a2b'/%3E%3Ctext x='42' y='220' text-anchor='middle' font-family=%22Georgia, 'Times New Roman', serif%22 font-size='19' font-weight='normal' fill='%23171a2b'%3EC%3C/text%3E%3Ctext x='316' y='218' font-family=%22ui-monospace, Menlo, Consolas, monospace%22 font-size='11' fill='%23171a2b' fill-opacity='0.6'%3E4f%3C/text%3E%3Cpath d='M64 274L68.9 269.2L73.8 264.9L78.8 261.5L83.7 259.5L88.6 259L93.5 260.1L98.4 262.7L103.3 266.5L108.2 271.1L113.2 276L118.1 280.6L123 284.6L127.9 287.5L132.8 288.9L137.8 288.7L142.7 287L147.6 283.9L152.5 279.7L157.4 275L162.3 270.1L167.2 265.7L172.2 262.1L177.1 259.8L182 259L186.9 259.8L191.8 262.1L196.8 265.7L201.7 270.1L206.6 275L211.5 279.7L216.4 283.9L221.3 287L226.2 288.7L231.2 288.9L236.1 287.5L241 284.6L245.9 280.6L250.8 276L255.8 271.1L260.7 266.5L265.6 262.7L270.5 260.1L275.4 259L280.3 259.5L285.2 261.5L290.2 264.9L295.1 269.2L300 274L300 274L295.1 278.8L290.2 283.1L285.2 286.5L280.3 288.5L275.4 289L270.5 287.9L265.6 285.3L260.7 281.5L255.8 276.9L250.8 272L245.9 267.4L241 263.4L236.1 260.5L231.2 259.1L226.2 259.3L221.3 261L216.4 264.1L211.5 268.3L206.6 273L201.7 277.9L196.8 282.3L191.8 285.9L186.9 288.2L182 289L177.1 288.2L172.2 285.9L167.2 282.3L162.3 277.9L157.4 273L152.5 268.3L147.6 264.1L142.7 261L137.8 259.3L132.8 259.1L127.9 260.5L123 263.4L118.1 267.4L113.2 272L108.2 276.9L103.3 281.5L98.4 285.3L93.5 287.9L88.6 289L83.7 288.5L78.8 286.5L73.8 283.1L68.9 278.8L64 274Z' fill='%23c99a2e' fill-opacity='0.12'/%3E%3Cpath d='M64 274L68.9 278.8L73.8 283.1L78.8 286.5L83.7 288.5L88.6 289L93.5 287.9L98.4 285.3L103.3 281.5L108.2 276.9L113.2 272L118.1 267.4L123 263.4L127.9 260.5L132.8 259.1L137.8 259.3L142.7 261L147.6 264.1L152.5 268.3L157.4 273L162.3 277.9L167.2 282.3L172.2 285.9L177.1 288.2L182 289L186.9 288.2L191.8 285.9L196.8 282.3L201.7 277.9L206.6 273L211.5 268.3L216.4 264.1L221.3 261L226.2 259.3L231.2 259.1L236.1 260.5L241 263.4L245.9 267.4L250.8 272L255.8 276.9L260.7 281.5L265.6 285.3L270.5 287.9L275.4 289L280.3 288.5L285.2 286.5L290.2 283.1L295.1 278.8L300 274' fill='none' stroke='%23c99a2e' stroke-opacity='0.45' stroke-width='1.2' stroke-dasharray='2 3'/%3E%3Cpath d='M64 274H300' stroke='%23171a2b' stroke-opacity='0.25' stroke-width='0.8'/%3E%3Ccircle cx='111.2' cy='274' r='2.6' fill='%23faf8f3' stroke='%23171a2b' stroke-width='1.1'/%3E%3Ccircle cx='158.4' cy='274' r='2.6' fill='%23faf8f3' stroke='%23171a2b' stroke-width='1.1'/%3E%3Ccircle cx='205.6' cy='274' r='2.6' fill='%23faf8f3' stroke='%23171a2b' stroke-width='1.1'/%3E%3Ccircle cx='252.8' cy='274' r='2.6' fill='%23faf8f3' stroke='%23171a2b' stroke-width='1.1'/%3E%3Cpath d='M59 281L64 274L69 281Z' fill='%23171a2b'/%3E%3Cpath d='M295 281L300 274L305 281Z' fill='%23171a2b'/%3E%3Ctext x='42' y='280' text-anchor='middle' font-family=%22Georgia, 'Times New Roman', serif%22 font-size='19' font-weight='normal' fill='%23171a2b'%3EE%3C/text%3E%3Ctext x='316' y='278' font-family=%22ui-monospace, Menlo, Consolas, monospace%22 font-size='11' fill='%23171a2b' fill-opacity='0.6'%3E5f%3C/text%3E%3Cpath d='M64 334L68.9 328.3L73.8 323.4L78.8 320.1L83.7 319L88.6 320.1L93.5 323.4L98.4 328.3L103.3 334L108.2 339.7L113.2 344.6L118.1 347.9L123 349L127.9 347.9L132.8 344.6L137.8 339.7L142.7 334L147.6 328.3L152.5 323.4L157.4 320.1L162.3 319L167.2 320.1L172.2 323.4L177.1 328.3L182 334L186.9 339.7L191.8 344.6L196.8 347.9L201.7 349L206.6 347.9L211.5 344.6L216.4 339.7L221.3 334L226.2 328.3L231.2 323.4L236.1 320.1L241 319L245.9 320.1L250.8 323.4L255.8 328.3L260.7 334L265.6 339.7L270.5 344.6L275.4 347.9L280.3 349L285.2 347.9L290.2 344.6L295.1 339.7L300 334L300 334L295.1 328.3L290.2 323.4L285.2 320.1L280.3 319L275.4 320.1L270.5 323.4L265.6 328.3L260.7 334L255.8 339.7L250.8 344.6L245.9 347.9L241 349L236.1 347.9L231.2 344.6L226.2 339.7L221.3 334L216.4 328.3L211.5 323.4L206.6 320.1L201.7 319L196.8 320.1L191.8 323.4L186.9 328.3L182 334L177.1 339.7L172.2 344.6L167.2 347.9L162.3 349L157.4 347.9L152.5 344.6L147.6 339.7L142.7 334L137.8 328.3L132.8 323.4L127.9 320.1L123 319L118.1 320.1L113.2 323.4L108.2 328.3L103.3 334L98.4 339.7L93.5 344.6L88.6 347.9L83.7 349L78.8 347.9L73.8 344.6L68.9 339.7L64 334Z' fill='%238a4f9e' fill-opacity='0.12'/%3E%3Cpath d='M64 334L68.9 339.7L73.8 344.6L78.8 347.9L83.7 349L88.6 347.9L93.5 344.6L98.4 339.7L103.3 334L108.2 328.3L113.2 323.4L118.1 320.1L123 319L127.9 320.1L132.8 323.4L137.8 328.3L142.7 334L147.6 339.7L152.5 344.6L157.4 347.9L162.3 349L167.2 347.9L172.2 344.6L177.1 339.7L182 334L186.9 328.3L191.8 323.4L196.8 320.1L201.7 319L206.6 320.1L211.5 323.4L216.4 328.3L221.3 334L226.2 339.7L231.2 344.6L236.1 347.9L241 349L245.9 347.9L250.8 344.6L255.8 339.7L260.7 334L265.6 328.3L270.5 323.4L275.4 320.1L280.3 319L285.2 320.1L290.2 323.4L295.1 328.3L300 334' fill='none' stroke='%238a4f9e' stroke-opacity='0.45' stroke-width='1.2' stroke-dasharray='2 3'/%3E%3Cpath d='M64 334H300' stroke='%23171a2b' stroke-opacity='0.25' stroke-width='0.8'/%3E%3Ccircle cx='103.3' cy='334' r='2.6' fill='%23faf8f3' stroke='%23171a2b' stroke-width='1.1'/%3E%3Ccircle cx='142.7' cy='334' r='2.6' fill='%23faf8f3' stroke='%23171a2b' stroke-width='1.1'/%3E%3Ccircle cx='182' cy='334' r='2.6' fill='%23faf8f3' stroke='%23171a2b' stroke-width='1.1'/%3E%3Ccircle cx='221.3' cy='334' r='2.6' fill='%23faf8f3' stroke='%23171a2b' stroke-width='1.1'/%3E%3Ccircle cx='260.7' cy='334' r='2.6' fill='%23faf8f3' stroke='%23171a2b' stroke-width='1.1'/%3E%3Cpath d='M59 341L64 334L69 341Z' fill='%23171a2b'/%3E%3Cpath d='M295 341L300 334L305 341Z' fill='%23171a2b'/%3E%3Ctext x='42' y='340' text-anchor='middle' font-family=%22Georgia, 'Times New Roman', serif%22 font-size='19' font-weight='normal' fill='%23171a2b'%3EG%3C/text%3E%3Ctext x='316' y='338' font-family=%22ui-monospace, Menlo, Consolas, monospace%22 font-size='11' fill='%23171a2b' fill-opacity='0.6'%3E6f%3C/text%3E%3Cpath d='M334 94h5V154h-5' fill='none' stroke='%23d4462c' stroke-width='1.3'/%3E%3Ctext x='344' y='128.0' font-family=%22ui-monospace, Menlo, Consolas, monospace%22 font-size='11' fill='%23d4462c'%3E3:2%3C/text%3E%3C/svg%3E");
+  --ov-modes-strings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 372 372' width='372' height='372'%3E%3Cpath d='M64 34L68.9 33L73.8 32L78.8 31.1L83.7 30.1L88.6 29.2L93.5 28.3L98.4 27.4L103.3 26.5L108.2 25.7L113.2 24.9L118.1 24.1L123 23.4L127.9 22.7L132.8 22.1L137.8 21.5L142.7 21L147.6 20.5L152.5 20.1L157.4 19.8L162.3 19.5L167.2 19.3L172.2 19.1L177.1 19L182 19L186.9 19L191.8 19.1L196.8 19.3L201.7 19.5L206.6 19.8L211.5 20.1L216.4 20.5L221.3 21L226.2 21.5L231.2 22.1L236.1 22.7L241 23.4L245.9 24.1L250.8 24.9L255.8 25.7L260.7 26.5L265.6 27.4L270.5 28.3L275.4 29.2L280.3 30.1L285.2 31.1L290.2 32L295.1 33L300 34' fill='none' stroke='%2334408f' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M64 94L68.9 92L73.8 90.1L78.8 88.3L83.7 86.5L88.6 84.9L93.5 83.4L98.4 82.1L103.3 81L108.2 80.1L113.2 79.5L118.1 79.1L123 79L127.9 79.1L132.8 79.5L137.8 80.1L142.7 81L147.6 82.1L152.5 83.4L157.4 84.9L162.3 86.5L167.2 88.3L172.2 90.1L177.1 92L182 94L186.9 96L191.8 97.9L196.8 99.7L201.7 101.5L206.6 103.1L211.5 104.6L216.4 105.9L221.3 107L226.2 107.9L231.2 108.5L236.1 108.9L241 109L245.9 108.9L250.8 108.5L255.8 107.9L260.7 107L265.6 105.9L270.5 104.6L275.4 103.1L280.3 101.5L285.2 99.7L290.2 97.9L295.1 96L300 94' fill='none' stroke='%2316707a' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M64 154L68.9 151.1L73.8 148.3L78.8 145.7L83.7 143.4L88.6 141.5L93.5 140.1L98.4 139.3L103.3 139L108.2 139.3L113.2 140.1L118.1 141.5L123 143.4L127.9 145.7L132.8 148.3L137.8 151.1L142.7 154L147.6 156.9L152.5 159.7L157.4 162.3L162.3 164.6L167.2 166.5L172.2 167.9L177.1 168.7L182 169L186.9 168.7L191.8 167.9L196.8 166.5L201.7 164.6L206.6 162.3L211.5 159.7L216.4 156.9L221.3 154L226.2 151.1L231.2 148.3L236.1 145.7L241 143.4L245.9 141.5L250.8 140.1L255.8 139.3L260.7 139L265.6 139.3L270.5 140.1L275.4 141.5L280.3 143.4L285.2 145.7L290.2 148.3L295.1 151.1L300 154' fill='none' stroke='%23d4462c' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M64 214L68.9 210.1L73.8 206.5L78.8 203.4L83.7 201L88.6 199.5L93.5 199L98.4 199.5L103.3 201L108.2 203.4L113.2 206.5L118.1 210.1L123 214L127.9 217.9L132.8 221.5L137.8 224.6L142.7 227L147.6 228.5L152.5 229L157.4 228.5L162.3 227L167.2 224.6L172.2 221.5L177.1 217.9L182 214L186.9 210.1L191.8 206.5L196.8 203.4L201.7 201L206.6 199.5L211.5 199L216.4 199.5L221.3 201L226.2 203.4L231.2 206.5L236.1 210.1L241 214L245.9 217.9L250.8 221.5L255.8 224.6L260.7 227L265.6 228.5L270.5 229L275.4 228.5L280.3 227L285.2 224.6L290.2 221.5L295.1 217.9L300 214' fill='none' stroke='%234f8a5b' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M64 274L68.9 269.2L73.8 264.9L78.8 261.5L83.7 259.5L88.6 259L93.5 260.1L98.4 262.7L103.3 266.5L108.2 271.1L113.2 276L118.1 280.6L123 284.6L127.9 287.5L132.8 288.9L137.8 288.7L142.7 287L147.6 283.9L152.5 279.7L157.4 275L162.3 270.1L167.2 265.7L172.2 262.1L177.1 259.8L182 259L186.9 259.8L191.8 262.1L196.8 265.7L201.7 270.1L206.6 275L211.5 279.7L216.4 283.9L221.3 287L226.2 288.7L231.2 288.9L236.1 287.5L241 284.6L245.9 280.6L250.8 276L255.8 271.1L260.7 266.5L265.6 262.7L270.5 260.1L275.4 259L280.3 259.5L285.2 261.5L290.2 264.9L295.1 269.2L300 274' fill='none' stroke='%23c99a2e' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M64 334L68.9 328.3L73.8 323.4L78.8 320.1L83.7 319L88.6 320.1L93.5 323.4L98.4 328.3L103.3 334L108.2 339.7L113.2 344.6L118.1 347.9L123 349L127.9 347.9L132.8 344.6L137.8 339.7L142.7 334L147.6 328.3L152.5 323.4L157.4 320.1L162.3 319L167.2 320.1L172.2 323.4L177.1 328.3L182 334L186.9 339.7L191.8 344.6L196.8 347.9L201.7 349L206.6 347.9L211.5 344.6L216.4 339.7L221.3 334L226.2 328.3L231.2 323.4L236.1 320.1L241 319L245.9 320.1L250.8 323.4L255.8 328.3L260.7 334L265.6 339.7L270.5 344.6L275.4 347.9L280.3 349L285.2 347.9L290.2 344.6L295.1 339.7L300 334' fill='none' stroke='%238a4f9e' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  --ov-monochord: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 20' width='150' height='20'%3E%3Cpath d='M98 9H144' stroke='%23171a2b' stroke-width='1.3'/%3E%3Cpath d='M6 9L7.5 8.8L9.1 8.7L10.6 8.5L12.1 8.3L13.7 8.2L15.2 8L16.7 7.9L18.3 7.7L19.8 7.5L21.3 7.4L22.9 7.3L24.4 7.1L25.9 7L27.5 6.9L29 6.7L30.5 6.6L32.1 6.5L33.6 6.4L35.1 6.3L36.7 6.2L38.2 6.1L39.7 6.1L41.3 6L42.8 6L44.3 5.9L45.9 5.9L47.4 5.8L48.9 5.8L50.5 5.8L52 5.8L53.5 5.8L55.1 5.8L56.6 5.8L58.1 5.9L59.7 5.9L61.2 6L62.7 6L64.3 6.1L65.8 6.1L67.3 6.2L68.9 6.3L70.4 6.4L71.9 6.5L73.5 6.6L75 6.7L76.5 6.9L78.1 7L79.6 7.1L81.1 7.3L82.7 7.4L84.2 7.5L85.7 7.7L87.3 7.9L88.8 8L90.3 8.2L91.9 8.3L93.4 8.5L94.9 8.7L96.5 8.8L98 9' fill='none' stroke='%23d4462c' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M6 9H98' stroke='%23d4462c' stroke-opacity='0.35' stroke-width='1'/%3E%3Cpath d='M2 17L6 9L10 17ZM140 17L144 9L148 17Z' fill='%23171a2b'/%3E%3Cpath d='M93 18L98 9L103 18Z' fill='%23d4462c'/%3E%3Cpath d='M75 15V18' stroke='%23171a2b' stroke-opacity='0.45' stroke-width='1'/%3E%3Cpath d='M109.5 15V18' stroke='%23171a2b' stroke-opacity='0.45' stroke-width='1'/%3E%3C/svg%3E");
+  --ov-monochord-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 20' width='150' height='20'%3E%3Cpath d='M98 9H144' stroke='%23000' stroke-width='1.3'/%3E%3Cpath d='M6 9L7.5 8.8L9.1 8.7L10.6 8.5L12.1 8.3L13.7 8.2L15.2 8L16.7 7.9L18.3 7.7L19.8 7.5L21.3 7.4L22.9 7.3L24.4 7.1L25.9 7L27.5 6.9L29 6.7L30.5 6.6L32.1 6.5L33.6 6.4L35.1 6.3L36.7 6.2L38.2 6.1L39.7 6.1L41.3 6L42.8 6L44.3 5.9L45.9 5.9L47.4 5.8L48.9 5.8L50.5 5.8L52 5.8L53.5 5.8L55.1 5.8L56.6 5.8L58.1 5.9L59.7 5.9L61.2 6L62.7 6L64.3 6.1L65.8 6.1L67.3 6.2L68.9 6.3L70.4 6.4L71.9 6.5L73.5 6.6L75 6.7L76.5 6.9L78.1 7L79.6 7.1L81.1 7.3L82.7 7.4L84.2 7.5L85.7 7.7L87.3 7.9L88.8 8L90.3 8.2L91.9 8.3L93.4 8.5L94.9 8.7L96.5 8.8L98 9' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M6 9H98' stroke='%23000' stroke-opacity='0.35' stroke-width='1'/%3E%3Cpath d='M2 17L6 9L10 17ZM140 17L144 9L148 17Z' fill='%23000'/%3E%3Cpath d='M93 18L98 9L103 18Z' fill='%23000'/%3E%3Cpath d='M75 15V18' stroke='%23000' stroke-opacity='1' stroke-width='1'/%3E%3Cpath d='M109.5 15V18' stroke='%23000' stroke-opacity='1' stroke-width='1'/%3E%3C/svg%3E");
+  --ov-fifths: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 520' width='520' height='520'%3E%3Ccircle cx='260' cy='260' r='206' fill='none' stroke='%23e9c46a' stroke-opacity='0.28' stroke-width='1'/%3E%3Ccircle cx='260' cy='260' r='220' fill='none' stroke='%23e9c46a' stroke-opacity='0.12' stroke-width='1'/%3E%3Cpath d='M157 438.4L438.4 157L54 260L438.4 363L157 81.6L260 466L363 81.6L81.6 363L466 260L81.6 157L363 438.4L260 54Z' fill='none' stroke='%23e9c46a' stroke-opacity='0.2' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M260 54L157 438.4' stroke='%23ff7a5c' stroke-opacity='0.6' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='260' cy='54' r='4.2' fill='%23ff7a5c' fill-opacity='0.95'/%3E%3Ctext x='260' y='26' text-anchor='middle' font-family=%22Georgia, 'Times New Roman', serif%22 font-size='17' fill='%23ffb3a1' fill-opacity='0.9'%3EC%3C/text%3E%3Ccircle cx='363' cy='81.6' r='2.6' fill='%23e9c46a' fill-opacity='0.5'/%3E%3Ctext x='380' y='58.2' text-anchor='middle' font-family=%22Georgia, 'Times New Roman', serif%22 font-size='17' fill='%23e9dcb8' fill-opacity='0.42'%3EC%E2%99%AF%3C/text%3E%3Ccircle cx='438.4' cy='157' r='2.6' fill='%23e9c46a' fill-opacity='0.5'/%3E%3Ctext x='467.8' y='146' text-anchor='middle' font-family=%22Georgia, 'Times New Roman', serif%22 font-size='17' fill='%23e9dcb8' fill-opacity='0.42'%3ED%3C/text%3E%3Ccircle cx='466' cy='260' r='2.6' fill='%23e9c46a' fill-opacity='0.5'/%3E%3Ctext x='500' y='266' text-anchor='middle' font-family=%22Georgia, 'Times New Roman', serif%22 font-size='17' fill='%23e9dcb8' fill-opacity='0.42'%3EE%E2%99%AD%3C/text%3E%3Ccircle cx='438.4' cy='363' r='2.6' fill='%23e9c46a' fill-opacity='0.5'/%3E%3Ctext x='467.8' y='386' text-anchor='middle' font-family=%22Georgia, 'Times New Roman', serif%22 font-size='17' fill='%23e9dcb8' fill-opacity='0.42'%3EE%3C/text%3E%3Ccircle cx='363' cy='438.4' r='2.6' fill='%23e9c46a' fill-opacity='0.5'/%3E%3Ctext x='380' y='473.8' text-anchor='middle' font-family=%22Georgia, 'Times New Roman', serif%22 font-size='17' fill='%23e9dcb8' fill-opacity='0.42'%3EF%3C/text%3E%3Ccircle cx='260' cy='466' r='2.6' fill='%23e9c46a' fill-opacity='0.5'/%3E%3Ctext x='260' y='506' text-anchor='middle' font-family=%22Georgia, 'Times New Roman', serif%22 font-size='17' fill='%23e9dcb8' fill-opacity='0.42'%3EF%E2%99%AF%3C/text%3E%3Ccircle cx='157' cy='438.4' r='4.2' fill='%23ff7a5c' fill-opacity='0.95'/%3E%3Ctext x='140' y='473.8' text-anchor='middle' font-family=%22Georgia, 'Times New Roman', serif%22 font-size='17' fill='%23ffb3a1' fill-opacity='0.9'%3EG%3C/text%3E%3Ccircle cx='81.6' cy='363' r='2.6' fill='%23e9c46a' fill-opacity='0.5'/%3E%3Ctext x='52.2' y='386' text-anchor='middle' font-family=%22Georgia, 'Times New Roman', serif%22 font-size='17' fill='%23e9dcb8' fill-opacity='0.42'%3EA%E2%99%AD%3C/text%3E%3Ccircle cx='54' cy='260' r='2.6' fill='%23e9c46a' fill-opacity='0.5'/%3E%3Ctext x='20' y='266' text-anchor='middle' font-family=%22Georgia, 'Times New Roman', serif%22 font-size='17' fill='%23e9dcb8' fill-opacity='0.42'%3EA%3C/text%3E%3Ccircle cx='81.6' cy='157' r='2.6' fill='%23e9c46a' fill-opacity='0.5'/%3E%3Ctext x='52.2' y='146' text-anchor='middle' font-family=%22Georgia, 'Times New Roman', serif%22 font-size='17' fill='%23e9dcb8' fill-opacity='0.42'%3EB%E2%99%AD%3C/text%3E%3Ccircle cx='157' cy='81.6' r='2.6' fill='%23e9c46a' fill-opacity='0.5'/%3E%3Ctext x='140' y='58.2' text-anchor='middle' font-family=%22Georgia, 'Times New Roman', serif%22 font-size='17' fill='%23e9dcb8' fill-opacity='0.42'%3EB%3C/text%3E%3C/svg%3E");
+  --ov-dial: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 92' width='300' height='92'%3E%3Cpath d='M78 46.2L87 56.9' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Ctext x='70.9' y='40.8' text-anchor='middle' font-family=%22ui-monospace, Menlo, Consolas, monospace%22 font-size='10' fill='%23171a2b' fill-opacity='0.6'%3E%E2%88%9250%3C/text%3E%3Cpath d='M84.2 41.4L87.1 45.4' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M90.6 37L95.4 44.7' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M97.4 33.1L99.8 37.5' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M104.4 29.7L108.1 37.9' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M111.7 26.8L116.5 39.9' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Ctext x='107.9' y='19.4' text-anchor='middle' font-family=%22ui-monospace, Menlo, Consolas, monospace%22 font-size='10' fill='%23171a2b' fill-opacity='0.6'%3E%E2%88%9225%3C/text%3E%3Cpath d='M119.1 24.3L121.6 33' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M126.7 22.4L127.8 27.3' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M134.4 21.1L135.7 30' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M142.2 20.3L142.5 25.3' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M150 20L150 34' stroke='%23d4462c' stroke-opacity='0.9' stroke-width='2' stroke-linecap='round'/%3E%3Ctext x='150' y='12' text-anchor='middle' font-family=%22ui-monospace, Menlo, Consolas, monospace%22 font-size='10' fill='%23171a2b' fill-opacity='0.6'%3E0%3C/text%3E%3Cpath d='M157.8 20.3L157.5 25.3' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M165.6 21.1L164.3 30' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M173.3 22.4L172.2 27.3' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M180.9 24.3L178.4 33' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M188.3 26.8L183.5 39.9' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Ctext x='192.1' y='19.4' text-anchor='middle' font-family=%22ui-monospace, Menlo, Consolas, monospace%22 font-size='10' fill='%23171a2b' fill-opacity='0.6'%3E%2B25%3C/text%3E%3Cpath d='M195.6 29.7L191.9 37.9' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M202.6 33.1L200.2 37.5' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M209.4 37L204.6 44.7' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M215.8 41.4L212.9 45.4' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M222 46.2L213 56.9' stroke='%23171a2b' stroke-opacity='0.5' stroke-width='1.2' stroke-linecap='round'/%3E%3Ctext x='229.1' y='40.8' text-anchor='middle' font-family=%22ui-monospace, Menlo, Consolas, monospace%22 font-size='10' fill='%23171a2b' fill-opacity='0.6'%3E%2B50%3C/text%3E%3Cpath d='M78 46.2A112 112 0 0 1 222 46.2' fill='none' stroke='%23171a2b' stroke-opacity='0.35' stroke-width='1'/%3E%3Ctext x='212' y='86' text-anchor='middle' font-family=%22ui-monospace, Menlo, Consolas, monospace%22 font-size='9' letter-spacing='2' fill='%23171a2b' fill-opacity='0.5'%3ECENTS%3C/text%3E%3C/svg%3E");
+  --ov-needle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 92' width='300' height='92'%3E%3Cpath d='M150 132L150 30' stroke='%23d4462c' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='150' cy='30' r='3.2' fill='%23d4462c'/%3E%3C/svg%3E");
+  --ov-head: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' width='20' height='14'%3E%3Cellipse cx='10' cy='7' rx='7.6' ry='5' transform='rotate(-22 10 7)' fill='%23d4462c'/%3E%3C/svg%3E");
+  --ov-head-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' width='20' height='14'%3E%3Cellipse cx='10' cy='7' rx='7.6' ry='5' transform='rotate(-22 10 7)' fill='none' stroke='%23d4462c' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+
+/* The inks; on a slide with a background of its own, its text color */
+.deck-theme-overtone.px-slide,
+.deck-theme-overtone .px-slide { --ov-ink: #171a2b; --ov-on-ink: #faf8f3; --ov-bg: #faf8f3; --ov-text: #2f3342; --ov-muted: #686c7b; --ov-rule: #dedad0; --ov-card: #ffffff; --ov-wash: #f1eee6; --ov-verm: #d4462c; --ov-verm-text: #b8381f; --ov-teal: #16707a; --ov-brass: #c99a2e; }
+.deck-theme-overtone.px-slide[data-own-background],
+.deck-theme-overtone .px-slide[data-own-background] { --ov-ink: var(--px-text); --ov-on-ink: var(--px-bg, #ffffff); --ov-bg: var(--px-bg, #ffffff); --ov-text: var(--px-text); --ov-muted: var(--px-text); --ov-rule: var(--px-text); --ov-card: transparent; --ov-wash: transparent; --ov-verm: var(--px-text); --ov-verm-text: var(--px-text); --ov-teal: var(--px-link); --ov-brass: var(--px-text); }
+/* Section slides are night */
+.deck-theme-overtone.px-slide[data-layout=section-header]:not([data-own-background]),
+.deck-theme-overtone .px-slide[data-layout=section-header]:not([data-own-background]) { --ov-ink: #f6f2e8; --ov-on-ink: #151a2e; --ov-bg: #151a2e; --ov-text: #dfe1ea; --ov-muted: #a7abc0; --ov-rule: #2c3350; --ov-card: #1d2340; --ov-wash: #1d2340; --ov-verm: #ff7a5c; --ov-verm-text: #ff9a80; --ov-teal: #6cc6cf; --ov-brass: #e9c46a; }
+
+/* Content slides: a final barline at the right edge, thin then thick */
+.deck-theme-overtone.px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background])::before,
+.deck-theme-overtone .px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background])::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  right: 14px;
+  bottom: 26px;
+  width: 9px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #171a2b 0 1px, transparent 1px 4px, #171a2b 4px 9px);
+  opacity: 0.22;
+}
+.deck-theme-overtone.px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background]):has(.px-footer)::before,
+.deck-theme-overtone .px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background]):has(.px-footer)::before { bottom: 36px; }
+
+/* Headings: Playfair Display; italic words in vermilion */
+.deck-theme-overtone .px-text :is(h1, h2, h3) { letter-spacing: -0.01em !important; line-height: 1.08; }
+.deck-theme-overtone .px-text :is(h1, h2, h3) em { color: var(--ov-verm-text); }
+
+/* Under content titles, a monochord, its bridge at two thirds */
+.deck-theme-overtone.px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after,
+.deck-theme-overtone .px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  content: "";
+  display: block;
+  width: 150px;
+  height: 20px;
+  margin-top: 0.16em;
+  background: var(--ov-monochord) 0 0 / 150px 20px no-repeat;
+}
+.deck-theme-overtone .px-text :is(h1, h2)[style*=center]:last-child::after { margin-inline: auto; }
+.deck-theme-overtone .px-text :is(h1, h2)[style*=right]:last-child::after { margin-left: auto; }
+.deck-theme-overtone.px-slide[data-own-background]:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after,
+.deck-theme-overtone .px-slide[data-own-background]:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  background: currentColor;
+  -webkit-mask: var(--ov-monochord-mask) 0 0 / 150px 20px no-repeat;
+  mask: var(--ov-monochord-mask) 0 0 / 150px 20px no-repeat;
+}
+.deck-theme-overtone.reveal:not(.overview) .slides section.px-slide.present:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  animation: overtone-draw 0.7s cubic-bezier(0.3, 0.6, 0.3, 1) 0.1s both;
+}
+@keyframes overtone-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* The title slide: a string's modes at the right, the words at the left,
+   sized to fit their boxes unshrunk (shrinking would move them off their
+   line) */
+.deck-theme-overtone.px-slide[data-layout=title]:not([data-own-background])::before,
+.deck-theme-overtone .px-slide[data-layout=title]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--ov-modes-strings) 558px 70px / 372px 372px no-repeat, var(--ov-modes-base) 558px 70px / 372px 372px no-repeat, linear-gradient(90deg, transparent 0 540px, rgba(23, 26, 43, 0.035) 540px), #faf8f3;
+}
+/* Presented, the envelopes are the ::before and the strings the ::after,
+   drawn in once, left to right, as the slide opens */
+.deck-theme-overtone.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--ov-modes-base) 558px 70px / 372px 372px no-repeat, linear-gradient(90deg, transparent 0 540px, rgba(23, 26, 43, 0.035) 540px), #faf8f3; }
+.deck-theme-overtone.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 558px;
+  top: 70px;
+  width: 372px;
+  height: 372px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--ov-modes-strings) 0 0 / 372px 372px no-repeat;
+}
+.deck-theme-overtone.reveal:not(.overview) .slides section.px-slide.present[data-layout=title]:not([data-own-background])::after { animation: overtone-draw 0.85s cubic-bezier(0.45, 0.1, 0.3, 1) 0.05s both; }
+.deck-theme-overtone.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2),
+.deck-theme-overtone .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2) {
+  box-sizing: border-box;
+  max-width: 500px;
+  margin: 0 !important;
+  padding-left: 20px;
+  text-align: left !important;
+  font-size: 52px !important;
+  line-height: 1.04;
+}
+.deck-theme-overtone.px-slide[data-layout=title] [data-placeholder=title] :is(h1, h2)::after,
+.deck-theme-overtone .px-slide[data-layout=title] [data-placeholder=title] :is(h1, h2)::after {
+  content: "";
+  display: block;
+  width: 150px;
+  height: 20px;
+  margin: 0.24em 0 0;
+  background: var(--ov-monochord) 0 0 / 150px 20px no-repeat;
+}
+.deck-theme-overtone.px-slide[data-layout=title][data-own-background] [data-placeholder=title] :is(h1, h2)::after,
+.deck-theme-overtone .px-slide[data-layout=title][data-own-background] [data-placeholder=title] :is(h1, h2)::after {
+  background: currentColor;
+  -webkit-mask: var(--ov-monochord-mask) 0 0 / 150px 20px no-repeat;
+  mask: var(--ov-monochord-mask) 0 0 / 150px 20px no-repeat;
+}
+.deck-theme-overtone.px-slide[data-layout=title][data-own-background] [data-placeholder=title] :is(h1, h2)[style*=center]::after,
+.deck-theme-overtone .px-slide[data-layout=title][data-own-background] [data-placeholder=title] :is(h1, h2)[style*=center]::after { margin-inline: auto; }
+/* The subtitle, level with it: the layout's subtitle box starts 60px in
+   from the title's */
+.deck-theme-overtone.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle],
+.deck-theme-overtone .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] { margin-left: -40px; }
+.deck-theme-overtone.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li, h1, h2, h3, h4, h5, h6),
+.deck-theme-overtone .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li, h1, h2, h3, h4, h5, h6) { max-width: 440px; margin-block: 0 !important; text-align: left !important; }
+.deck-theme-overtone.px-slide[data-layout=title] [data-placeholder=subtitle] p:first-child,
+.deck-theme-overtone .px-slide[data-layout=title] [data-placeholder=subtitle] p:first-child { line-height: 1.3; }
+/* The lines after the subtitle's first: who and when, in mono capitals */
+.deck-theme-overtone.px-slide[data-layout=title] [data-placeholder=subtitle] p + p,
+.deck-theme-overtone .px-slide[data-layout=title] [data-placeholder=subtitle] p + p {
+  margin-top: 0.5em !important;
+  color: var(--ov-verm-text) !important;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.56em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Section slides: the circle of fifths, behind the words */
+.deck-theme-overtone.px-slide[data-layout=section-header]:not([data-own-background])::before,
+.deck-theme-overtone .px-slide[data-layout=section-header]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--ov-fifths) 220px 10px / 520px 520px no-repeat, radial-gradient(60% 70% at 50% 50%, #1c2340, #151a2e 70%);
+}
+.deck-theme-overtone.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: radial-gradient(60% 70% at 50% 50%, #1c2340, #151a2e 70%); }
+.deck-theme-overtone.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 220px;
+  top: 10px;
+  width: 520px;
+  height: 520px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--ov-fifths) 0 0 / 520px 520px no-repeat;
+}
+.deck-theme-overtone.reveal:not(.overview) .slides section.px-slide.present[data-layout=section-header]:not([data-own-background])::after { animation: overtone-turn 0.9s cubic-bezier(0.25, 0.7, 0.3, 1) 0.05s both; }
+@keyframes overtone-turn {
+  from { transform: rotate(-30deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+/* The layout's rule, in brass */
+.deck-theme-overtone.px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"],
+.deck-theme-overtone .px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"] { fill: #e9c46a; fill-opacity: 0.75; }
+
+/* Still for those who'd rather, on paper, and in reveal's overview: the
+   finished drawing, in the ::before */
+.deck-theme-overtone.reveal.overview .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--ov-modes-strings) 558px 70px / 372px 372px no-repeat, var(--ov-modes-base) 558px 70px / 372px 372px no-repeat, linear-gradient(90deg, transparent 0 540px, rgba(23, 26, 43, 0.035) 540px), #faf8f3; }
+.deck-theme-overtone.reveal.overview .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--ov-fifths) 220px 10px / 520px 520px no-repeat, radial-gradient(60% 70% at 50% 50%, #1c2340, #151a2e 70%); }
+.deck-theme-overtone.reveal.overview .slides section.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background])::after { content: none; }
+/* (reveal.js hides slides' ::before in its overview, with !important) */
+.deck-theme-overtone.reveal.overview .slides section.px-slide:not([data-own-background])::before { display: block !important; }
+@media print, (prefers-reduced-motion: reduce) {
+  .deck-theme-overtone.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--ov-modes-strings) 558px 70px / 372px 372px no-repeat, var(--ov-modes-base) 558px 70px / 372px 372px no-repeat, linear-gradient(90deg, transparent 0 540px, rgba(23, 26, 43, 0.035) 540px), #faf8f3; }
+  .deck-theme-overtone.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--ov-fifths) 220px 10px / 520px 520px no-repeat, radial-gradient(60% 70% at 50% 50%, #1c2340, #151a2e 70%); }
+  .deck-theme-overtone.reveal .slides section.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background])::after { content: none; }
+  .deck-theme-overtone.reveal .slides section.px-slide [data-placeholder=title] :is(h1, h2)::after { animation: none !important; }
+}
+
+/* Text on the night slides (the editor's text boxes set their own color,
+   so the rule reaches their divs too) */
+.deck-theme-overtone.px-slide[data-layout=section-header]:not([data-own-background]) .px-text,
+.deck-theme-overtone .px-slide[data-layout=section-header]:not([data-own-background]) .px-text,
+.deck-theme-overtone.px-slide[data-layout=section-header]:not([data-own-background]) .px-text :is(div, p, li, h1, h2, h3, h5),
+.deck-theme-overtone .px-slide[data-layout=section-header]:not([data-own-background]) .px-text :is(div, p, li, h1, h2, h3, h5) { color: #dfe1ea !important; }
+.deck-theme-overtone.px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2),
+.deck-theme-overtone .px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2) { color: #f6f2e8 !important; text-shadow: 0 0 0.4em #151a2e, 0 0 0.15em #151a2e; }
+.deck-theme-overtone.px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li),
+.deck-theme-overtone .px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li) { color: #b9bdd0 !important; text-shadow: 0 0 0.4em #151a2e; }
+.deck-theme-overtone.px-slide[data-layout=section-header]:not([data-own-background]) .px-text a,
+.deck-theme-overtone .px-slide[data-layout=section-header]:not([data-own-background]) .px-text a { color: #6cc6cf !important; }
+
+/* Subtitles: muted */
+.deck-theme-overtone [data-placeholder=subtitle] :is(p, li) { color: var(--ov-muted) !important; }
+
+/* Body text: room between lines, bold words in ink */
+.deck-theme-overtone .px-text :is(p, li) { line-height: 1.38; }
+.deck-theme-overtone .px-text strong { color: var(--ov-ink); font-weight: 700; }
+
+/* A Heading 4: a kicker in vermilion capitals, after a short staff */
+.deck-theme-overtone .px-text h4 {
+  margin: 0 0 0.5em !important;
+  color: var(--ov-verm-text) !important;
+  font-family: 'DM Mono', ui-monospace, monospace !important;
+  font-size: 0.54em;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em !important;
+  line-height: 1.4;
+  text-transform: uppercase !important;
+}
+.deck-theme-overtone .px-text h4::before {
+  content: "";
+  display: inline-block;
+  width: 1.9em;
+  height: 0.9em;
+  margin-right: 0.7em;
+  vertical-align: -0.08em;
+  background: repeating-linear-gradient(currentColor 0 1px, transparent 1px 0.2em);
+  opacity: 0.7;
+}
+
+/* A Heading 6: a tempo marking */
+.deck-theme-overtone .px-text h6 {
+  margin: 0.1em 0 0.4em !important;
+  color: var(--ov-ink) !important;
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: 0.8em;
+  font-style: italic;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.3;
+  text-transform: none !important;
+}
+
+/* Bullets: noteheads, filled, then open, then a short stem */
+.deck-theme-overtone .px-text :is(ul, ol) { display: block; }
+.deck-theme-overtone .px-text ul { list-style: none; padding-left: 1.1em; }
+.deck-theme-overtone .px-text :is(ul, ol) > li { position: relative; }
+.deck-theme-overtone .px-text :is(ul, ol) > li + li { margin-top: 0.42em; }
+.deck-theme-overtone .px-text ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.08em;
+  top: 0.44em;
+  width: 0.62em;
+  height: 0.44em;
+  background: var(--ov-head) 50% 50% / contain no-repeat;
+}
+.deck-theme-overtone .px-text ul ul > li::before { background-image: var(--ov-head-open); }
+.deck-theme-overtone .px-text ul ul ul > li::before { top: 0.3em; left: -0.8em; width: 0.08em; height: 0.7em; background: var(--ov-verm); }
+.deck-theme-overtone.px-slide[data-own-background] .px-text ul > li::before,
+.deck-theme-overtone .px-slide[data-own-background] .px-text ul > li::before {
+  background: currentColor;
+  -webkit-mask: var(--ov-head) 50% 50% / contain no-repeat;
+  mask: var(--ov-head) 50% 50% / contain no-repeat;
+}
+
+/* Numbered lists: harmonic markers, the number in a small circle */
+.deck-theme-overtone .px-text ol { list-style: none; padding-left: 1.7em; }
+.deck-theme-overtone .px-text ol > li { list-style: none; }
+.deck-theme-overtone .px-text ol > li::before {
+  content: counter(list-item);
+  position: absolute;
+  left: -2.75em;
+  top: 0.24em;
+  box-sizing: border-box;
+  width: 1.75em;
+  height: 1.75em;
+  border: 0.09em solid var(--ov-verm);
+  border-radius: 50%;
+  color: var(--ov-verm-text);
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.6em;
+  font-weight: 500;
+  line-height: 1.6em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Links and citation numbers: teal */
+.deck-theme-overtone .px-text a { color: var(--ov-teal) !important; text-decoration-thickness: 0.05em; text-underline-offset: 0.16em; }
+.deck-theme-overtone .px-text sup[data-cite] { color: var(--ov-teal) !important; }
+
+/* The Comparison layout: the left side teal, the right vermilion (its
+   boxes and headings come in the app's own indigo and pink) */
+.deck-theme-overtone.px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(99,102,241,0.1)"],
+.deck-theme-overtone .px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(99,102,241,0.1)"] { fill: rgba(22, 112, 122, 0.06); }
+.deck-theme-overtone.px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#6366f1"],
+.deck-theme-overtone .px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#6366f1"] { stroke: #16707a; }
+.deck-theme-overtone.px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(236,72,153,0.1)"],
+.deck-theme-overtone .px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(236,72,153,0.1)"] { fill: rgba(212, 70, 44, 0.06); }
+.deck-theme-overtone.px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#ec4899"],
+.deck-theme-overtone .px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#ec4899"] { stroke: #d4462c; }
+.deck-theme-overtone.px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#6366f1"], [style*="99, 102, 241"]),
+.deck-theme-overtone .px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#6366f1"], [style*="99, 102, 241"]) { color: #16707a !important; }
+.deck-theme-overtone.px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]),
+.deck-theme-overtone .px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]) { color: #b8381f !important; }
+
+/* Shapes' labels, and an equation's, in the text face */
+.deck-theme-overtone.px-slide text:is([style*="font-family:inherit"], [style*="font-family: inherit"]),
+.deck-theme-overtone .px-slide text:is([style*="font-family:inherit"], [style*="font-family: inherit"]) { font-family: 'Figtree', sans-serif !important; }
+.deck-theme-overtone.px-slide .pxeq,
+.deck-theme-overtone .px-slide .pxeq { font-family: 'Figtree', sans-serif !important; }
+
+/* Inline code: a value on a slip of paper */
+.deck-theme-overtone .px-text :not(pre) > code {
+  padding: 0.05em 0.34em 0.08em;
+  border-radius: 3px;
+  background: var(--ov-wash) !important;
+  color: var(--ov-ink);
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.82em;
+}
+.deck-theme-overtone.px-slide[data-own-background] .px-text :not(pre) > code,
+.deck-theme-overtone .px-slide[data-own-background] .px-text :not(pre) > code { background: transparent !important; color: var(--px-text); outline: 0.06em solid var(--px-text); }
+
+/* Quotes: a program note, a brass rule at its left; bold first words are
+   its label */
+.deck-theme-overtone .px-text blockquote {
+  margin: 0.5em 0 0.6em !important;
+  padding: 0.7em 0.95em 0.7em 1.15em !important;
+  border: 0 !important;
+  border-left: 0.2em solid var(--ov-brass) !important;
+  border-radius: 0 !important;
+  background: var(--ov-card) !important;
+  box-shadow: 0 0.08em 0.3em rgba(23, 26, 43, 0.07) !important;
+  opacity: 1 !important;
+  color: var(--ov-ink);
+  font-style: normal;
+}
+.deck-theme-overtone .px-text blockquote :is(p, li) { color: var(--ov-ink) !important; line-height: 1.38; }
+.deck-theme-overtone .px-text blockquote > p:first-child > strong:first-child {
+  display: block;
+  margin-bottom: 0.3em;
+  color: var(--ov-verm-text);
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.58em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.deck-theme-overtone .px-text blockquote > :last-child { margin-bottom: 0 !important; }
+.deck-theme-overtone.px-slide[data-own-background] .px-text blockquote,
+.deck-theme-overtone .px-slide[data-own-background] .px-text blockquote { background: transparent !important; box-shadow: none !important; border-left-color: var(--px-text) !important; }
+
+/* Code: a night console under a brass rule, in the theme's inks whichever
+   code theme the deck uses */
+.deck-theme-overtone :is(pre, pre.hljs) {
+  background: #151a2e !important;
+  color: #dfe1ea;
+  border: 0;
+  border-top: 3px solid #c99a2e;
+  border-radius: 0 0 4px 4px !important;
+  box-shadow: none !important;
+}
+.deck-theme-overtone :is(pre.hljs, pre code, pre) { font-family: 'DM Mono', monospace !important; font-variant-ligatures: none; }
+.deck-theme-overtone pre > code.hljs { background: transparent !important; padding: 0 !important; color: inherit; }
+.deck-theme-overtone .px-text pre { padding: 0.6em 0.8em !important; font-size: 0.58em; line-height: 1.55; }
+.deck-theme-overtone pre [class*=hljs-] { color: #dfe1ea; font-style: normal; font-weight: 400; }
+.deck-theme-overtone pre :is(.hljs-comment, .hljs-quote) { color: #8a8fa8; font-style: italic; }
+.deck-theme-overtone pre :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-built_in, .hljs-type) { color: #ff7a5c; }
+.deck-theme-overtone pre :is(.hljs-string, .hljs-regexp, .hljs-addition) { color: #6cc6cf; }
+.deck-theme-overtone pre :is(.hljs-number, .hljs-symbol, .hljs-bullet) { color: #e9c46a; }
+.deck-theme-overtone pre :is(.hljs-title, .hljs-section, .hljs-title.class_, .hljs-title.function_) { color: #ffffff; font-weight: 500; }
+.deck-theme-overtone pre :is(.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-property) { color: #a9b4f0; }
+.deck-theme-overtone pre :is(.hljs-meta, .hljs-deletion) { color: #8a8fa8; }
+
+/* Tables: a concert program. The header in mono capitals over a final
+   barline's double rule, rows ruled, the first column in Playfair. */
+.deck-theme-overtone table { border: 0 !important; border-collapse: collapse; background: transparent; }
+.deck-theme-overtone table :is(td, th) {
+  border: 0 !important;
+  border-bottom: 1px solid var(--ov-rule) !important;
+  background: transparent !important;
+  color: var(--ov-text) !important;
+  font-family: 'Figtree', sans-serif;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.deck-theme-overtone table tr:first-child :is(td, th) {
+  border-bottom: 0 !important;
+  background: linear-gradient(var(--ov-ink), var(--ov-ink)) 0 100% / 100% 3px no-repeat, linear-gradient(var(--ov-ink), var(--ov-ink)) 0 calc(100% - 6px) / 100% 1px no-repeat !important;
+  padding-bottom: 0.55em !important;
+  color: var(--ov-verm-text) !important;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.66em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.deck-theme-overtone table tr:not(:first-child) :is(td, th):first-child { color: var(--ov-ink) !important; font-family: 'Playfair Display', Georgia, serif; font-weight: 600; }
+.deck-theme-overtone.px-slide[data-own-background] table :is(td, th),
+.deck-theme-overtone .px-slide[data-own-background] table :is(td, th) { background: transparent !important; color: var(--px-text) !important; border-color: var(--px-text) !important; }
+.deck-theme-overtone.px-slide[data-own-background] table tr:first-child :is(td, th),
+.deck-theme-overtone .px-slide[data-own-background] table tr:first-child :is(td, th) { border-bottom: 2px solid var(--px-text) !important; }
+
+/* The Big Number: under a tuner's dial, its unit (inline code or italic
+   words in it) in mono. Presented, the needle swings and settles on center. */
+.deck-theme-overtone.px-slide[data-layout=big-number]:not([data-own-background])::before,
+.deck-theme-overtone .px-slide[data-layout=big-number]:not([data-own-background])::before,
+.deck-theme-overtone.px-slide[data-layout=big-number]:not([data-own-background])::after,
+.deck-theme-overtone .px-slide[data-layout=big-number]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 290px;
+  top: 4px;
+  width: 380px;
+  height: 116.5px;
+  pointer-events: none;
+}
+.deck-theme-overtone.px-slide[data-layout=big-number]:not([data-own-background])::before,
+.deck-theme-overtone .px-slide[data-layout=big-number]:not([data-own-background])::before { background: var(--ov-dial) 0 0 / 380px 116.5px no-repeat; }
+.deck-theme-overtone.px-slide[data-layout=big-number]:not([data-own-background])::after,
+.deck-theme-overtone .px-slide[data-layout=big-number]:not([data-own-background])::after { z-index: 0; background: var(--ov-needle) 0 0 / 380px 116.5px no-repeat; transform-origin: 190px 167.2px; }
+.deck-theme-overtone.reveal:not(.overview) .slides section.px-slide.present[data-layout=big-number]:not([data-own-background])::after { animation: overtone-tune 0.9s cubic-bezier(0.3, 0.7, 0.4, 1) 0.05s both; }
+@keyframes overtone-tune {
+  0% { transform: rotate(-34deg); }
+  35% { transform: rotate(12deg); }
+  60% { transform: rotate(-5deg); }
+  82% { transform: rotate(1.6deg); }
+  100% { transform: none; }
+}
+.deck-theme-overtone.reveal.overview .slides section.px-slide[data-layout=big-number]:not([data-own-background])::after { display: block !important; }
+.deck-theme-overtone.px-slide[data-layout=big-number] [data-placeholder=title] h1,
+.deck-theme-overtone .px-slide[data-layout=big-number] [data-placeholder=title] h1 {
+  color: var(--ov-ink) !important;
+  font-weight: 700;
+  letter-spacing: -0.02em !important;
+  line-height: 1.02;
+  font-variant-numeric: lining-nums;
+}
+.deck-theme-overtone.px-slide[data-layout=big-number] [data-placeholder=title] h1 :is(code, em),
+.deck-theme-overtone .px-slide[data-layout=big-number] [data-placeholder=title] h1 :is(code, em) {
+  margin-left: 0.08em;
+  padding: 0 !important;
+  background: none !important;
+  color: var(--ov-verm-text);
+  font-family: 'DM Mono', ui-monospace, monospace !important;
+  font-size: 0.3em;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+@media print, (prefers-reduced-motion: reduce) {
+  .deck-theme-overtone.reveal .slides section.px-slide[data-layout=big-number]::after { animation: none !important; }
+}
+
+/* The footer counts measures; with its sections in sequence, each is a
+   notehead: those played filled, the current one vermilion, those to come
+   open. (The class and the slide both named, to outweigh the presented
+   deck's footer rules.) */
+.deck-theme-overtone.px-slide .px-footer,
+.deck-theme-overtone .px-slide .px-footer { padding-inline: 22px !important; color: var(--ov-muted) !important; }
+.deck-theme-overtone.px-slide .px-footer :is(.px-footer-label, .px-footer-page, .px-footer-section, .px-footer-time),
+.deck-theme-overtone .px-slide .px-footer :is(.px-footer-label, .px-footer-page, .px-footer-section, .px-footer-time) {
+  color: var(--ov-muted) !important;
+  font-family: 'DM Mono', ui-monospace, monospace !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.deck-theme-overtone.px-slide .px-footer .px-footer-page,
+.deck-theme-overtone .px-slide .px-footer .px-footer-page { color: var(--ov-ink) !important; font-weight: 500 !important; font-variant-numeric: tabular-nums; }
+.deck-theme-overtone.px-slide .px-footer .px-footer-page:not(:empty)::before,
+.deck-theme-overtone .px-slide .px-footer .px-footer-page:not(:empty)::before { content: "m. "; color: var(--ov-muted); font-weight: 400; text-transform: none; }
+.deck-theme-overtone.px-slide .px-footer .px-footer-sections,
+.deck-theme-overtone .px-slide .px-footer .px-footer-sections { justify-content: flex-start !important; gap: 16px !important; }
+.deck-theme-overtone.px-slide .px-footer .px-footer-section,
+.deck-theme-overtone .px-slide .px-footer .px-footer-section { display: inline-flex; align-items: center; gap: 6px; opacity: 1; }
+.deck-theme-overtone.px-slide .px-footer .px-footer-section::before,
+.deck-theme-overtone .px-slide .px-footer .px-footer-section::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 9px;
+  height: 6.5px;
+  border: 1.3px solid currentColor;
+  border-radius: 50%;
+  transform: rotate(-22deg);
+}
+.deck-theme-overtone.px-slide .px-footer .px-footer-section[data-state=past],
+.deck-theme-overtone .px-slide .px-footer .px-footer-section[data-state=past] { color: var(--ov-ink) !important; }
+.deck-theme-overtone.px-slide .px-footer .px-footer-section[data-state=past]::before,
+.deck-theme-overtone .px-slide .px-footer .px-footer-section[data-state=past]::before { background: currentColor; }
+.deck-theme-overtone.px-slide .px-footer .px-footer-section[data-state=current],
+.deck-theme-overtone .px-slide .px-footer .px-footer-section[data-state=current] { color: var(--ov-verm-text) !important; font-weight: 500 !important; }
+.deck-theme-overtone.px-slide .px-footer .px-footer-section[data-state=current]::before,
+.deck-theme-overtone .px-slide .px-footer .px-footer-section[data-state=current]::before { width: 11px; height: 8px; border-color: var(--ov-verm); background: var(--ov-verm); }
+
+/* The theme's picture in the Themes panel (components/ThemeGallery.jsx):
+   the monochord under the title */
+.deck-theme-overtone .theme-swatch-title::after {
+  content: "";
+  display: block;
+  width: 75px;
+  height: 10px;
+  margin: 5px auto 0;
+  background: var(--ov-monochord) 0 0 / 75px 10px no-repeat;
+}

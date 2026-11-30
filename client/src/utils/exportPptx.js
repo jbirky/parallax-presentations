@@ -36,6 +36,19 @@ function pxToInch(px) { return px / 96 }
 const SCALE_X = 10 / 960
 const SCALE_Y = 5.625 / 540
 
+// What a poll's slide asks for, under its question
+function pollLines(poll) {
+  if (poll.kind === 'number') return [{ text: `Answer with a number from ${poll.prefix}${poll.min}${poll.suffix} to ${poll.prefix}${poll.max}${poll.suffix}` }]
+  if (poll.kind === 'rating') {
+    const end = (n, text) => (text ? `${n} (${text})` : `${n}`)
+    return [{ text: `Rate from ${end(poll.min, poll.lowLabel)} to ${end(poll.max, poll.highLabel)}` }]
+  }
+  if (poll.kind === 'words') return [{ text: 'Answer with a word or short phrase' }]
+  if (poll.kind === 'qa') return [{ text: 'Ask questions from your phone during Live Present' }]
+  if (poll.kind === 'market') return [{ text: 'A market game: the audience buys and sells in Live Present' }]
+  return poll.options.map((text, i) => ({ text: `${'ABCDEFGHIJ'[i]}.  ${text}`, options: { breakLine: i < poll.options.length - 1 } }))
+}
+
 export function exportToPptx(presentation) {
   const pptx = new pptxgen()
   pptx.layout = 'LAYOUT_WIDE' // 13.33x7.5 — we'll use custom
@@ -200,7 +213,7 @@ export function exportToPptx(presentation) {
         const color = (poll.textColor.startsWith('#') ? poll.textColor : '#ffffff').replace('#', '')
         pptSlide.addText([
           { text: poll.question, options: { bold: true, breakLine: true } },
-          ...poll.options.map((text, i) => ({ text: `${'ABCDEFGHIJ'[i]}.  ${text}`, options: { breakLine: i < poll.options.length - 1 } })),
+          ...pollLines(poll),
         ], { x, y, w, h, fontSize: Math.round(poll.fontSize * 0.75), color, valign: 'top', rotate: rotation })
       } else if (el.type === 'table' && el.data) {
         const rows = el.data.map((row, ri) =>

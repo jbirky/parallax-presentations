@@ -79,6 +79,11 @@ export default function DeckFontOptions() {
         <option value="'Big Shoulders Display', sans-serif">Big Shoulders</option>
         <option value="'Big Shoulders Stencil Display', sans-serif">Big Shoulders Stencil</option>
         <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+        <option value="'Fraunces', Georgia, serif">Fraunces</option>
+        <option value="'Newsreader', Georgia, serif">Newsreader</option>
+        <option value="'Cinzel', Georgia, serif">Cinzel</option>
+        <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond</option>
+        <option value="'Alegreya Sans', sans-serif">Alegreya Sans</option>
         <option value="Codystar, sans-serif">Codystar</option>
         <option value="'National Park', sans-serif">National Park</option>
         <option value="'Futura PT', Futura, 'Century Gothic', sans-serif">Futura</option>

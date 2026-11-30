@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/opticsDiagram.js, client/src/utils/ganttChart.js, client/src/utils/musicNotation.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js
+// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/deckData.js, client/src/utils/pollData.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/opticsDiagram.js, client/src/utils/ganttChart.js, client/src/utils/musicNotation.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js
 // and what they import; edit those, then run the script.
 
 var __create = Object.create;
@@ -5881,6 +5881,7 @@ __export(shared_exports, {
   ganttStepCount: () => ganttStepCount,
   geometryFromTemplate: () => geometryFromTemplate,
   geometryModel: () => geometryModel,
+  isPollDataset: () => isPollDataset,
   layoutMusic: () => layoutMusic,
   logicBox: () => logicBox,
   logicModel: () => logicModel,
@@ -5904,6 +5905,7 @@ __export(shared_exports, {
   plainText: () => plainText,
   plotFromDrawing: () => plotFromDrawing,
   plotToGraph: () => plotToGraph,
+  pollTables: () => pollTables,
   readBeamer: () => readBeamer,
   readPdfDrawing: () => readPdfDrawing,
   readSvgDrawing: () => readSvgDrawing,
@@ -10165,6 +10167,135 @@ function createMathParser() {
   return { tokenize: tokenize4, parseStatement, freeVars, compile, analyze: analyze2, paramValues, normalize, RESERVED, RESERVED_3D };
 }
 
+// client/src/utils/deckData.js
+var isPollDataset = (name50) => typeof name50 === "string" && name50.startsWith("poll:");
+function datasetsClient(win) {
+  var calls = {};
+  var next = 0;
+  win.addEventListener("message", function(e) {
+    var m = e.data;
+    if (e.source !== win.parent || !m || m.source !== "parallax-datasets-reply" || !calls[m.id]) return;
+    var call = calls[m.id];
+    delete calls[m.id];
+    if (m.error) call.reject(new Error(m.error));
+    else call.resolve(m.result);
+  });
+  function ask(op, name50, opts) {
+    return new Promise(function(resolve, reject) {
+      var id = ++next;
+      calls[id] = { resolve, reject };
+      win.parent.postMessage({ source: "parallax-datasets", id, op, name: name50, opts: opts ? JSON.parse(JSON.stringify(opts)) : null }, "*");
+    });
+  }
+  return Object.freeze({
+    list: function() {
+      return ask("list");
+    },
+    schema: function(name50) {
+      return ask("schema", String(name50));
+    },
+    load: function(name50) {
+      return ask("load", String(name50));
+    },
+    query: function(name50, opts) {
+      return ask("query", String(name50), opts);
+    }
+  });
+}
+var DATASETS_CLIENT = `(${datasetsClient.toString()})(window)`;
+var EMBED_DATASETS_SCRIPT = `<script>window.parallax=window.parallax||Object.freeze({datasets:${DATASETS_CLIENT}});</script>`;
+
+// client/src/utils/pollElement.js
+var MAX_OPTIONS = 10;
+var MAX_RATING = 10;
+var MAX_WORD_ANSWERS = 5;
+var NUMBER_LIMIT = 1e12;
+var clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+function numberOr(value, fallback) {
+  if (value === null || value === void 0 || String(value).trim() === "") return fallback;
+  const n = Number(value);
+  return Number.isFinite(n) ? clamp(n, -NUMBER_LIMIT, NUMBER_LIMIT) : fallback;
+}
+function pollModel(el = {}) {
+  const common = {
+    question: String(el.question ?? "").slice(0, 500),
+    showResults: el.showResults === "closed" ? "closed" : "live",
+    fontSize: clamp(Number(el.fontSize) || 24, 10, 80),
+    textColor: typeof el.textColor === "string" ? el.textColor.replace(/[<>"';{}\\]/g, "") : "",
+    stepStart: clamp(Math.round(Number(el.stepStart)) || 1, 1, 1e3)
+  };
+  if (el.kind === "number") {
+    const min = numberOr(el.min, 0);
+    let max = numberOr(el.max, 100);
+    if (!(max > min)) max = min + 100;
+    const answer = numberOr(el.answer, null);
+    return {
+      ...common,
+      kind: "number",
+      options: [],
+      multiple: false,
+      correct: [],
+      min,
+      max,
+      answer: answer !== null && answer >= min && answer <= max ? answer : null,
+      prefix: String(el.prefix ?? "").slice(0, 12),
+      suffix: String(el.suffix ?? "").slice(0, 12)
+    };
+  }
+  if (el.kind === "rating") {
+    const min = Number(el.min) === 0 && el.min !== "" && el.min !== null ? 0 : 1;
+    const top = Number(el.max);
+    return {
+      ...common,
+      kind: "rating",
+      options: [],
+      multiple: false,
+      correct: [],
+      min,
+      max: Number.isInteger(top) && top > min && top <= MAX_RATING ? top : 5,
+      lowLabel: String(el.lowLabel ?? "").slice(0, 40),
+      highLabel: String(el.highLabel ?? "").slice(0, 40)
+    };
+  }
+  if (el.kind === "words") {
+    const each2 = Math.round(Number(el.maxAnswers));
+    return {
+      ...common,
+      kind: "words",
+      options: [],
+      multiple: false,
+      correct: [],
+      maxAnswers: each2 >= 1 && each2 <= MAX_WORD_ANSWERS ? each2 : 3,
+      moderate: el.moderate !== false
+    };
+  }
+  if (el.kind === "qa") return { ...common, kind: "qa", options: [], multiple: false, correct: [], moderate: el.moderate !== false };
+  if (el.kind === "market") {
+    const min = numberOr(el.min, 1);
+    let max = numberOr(el.max, 10);
+    if (!(max > min)) max = min + 10;
+    return {
+      ...common,
+      kind: "market",
+      options: [],
+      multiple: false,
+      correct: [],
+      min,
+      max,
+      showResults: "closed",
+      prefix: String(el.prefix ?? "").slice(0, 12),
+      suffix: String(el.suffix ?? "").slice(0, 12)
+    };
+  }
+  const options = (Array.isArray(el.options) ? el.options : []).slice(0, MAX_OPTIONS).map((o) => String(o ?? "").slice(0, 200));
+  while (options.length < 2) options.push("");
+  const goTo = options.map((_, i) => typeof el.goTo?.[i] === "string" && el.goTo[i] ? el.goTo[i].slice(0, 64) : null);
+  if (goTo.some(Boolean)) return { ...common, kind: "choice", options, multiple: false, correct: [], goTo };
+  const correct = [...new Set(Array.isArray(el.correct) ? el.correct : [])].filter((i) => Number.isInteger(i) && i >= 0 && i < options.length).sort((a, b) => a - b);
+  return { ...common, kind: "choice", options, multiple: !!el.multiple, correct };
+}
+var pollId = (el) => String(el?.id || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64);
+
 // client/src/utils/graphPage.js
 var GRAPH_COLORS = {
   light: ["#c74440", "#2d70b3", "#388c46", "#6042a6", "#fa7e19", "#000000"],
@@ -10213,6 +10344,43 @@ function defaultGraph3d(dark) {
     zLabel: "",
     spin: false
   };
+}
+
+// client/src/utils/pollData.js
+var COLUMNS = {
+  options: [["option", "integer"], ["label", "text"], ["votes", "integer"], ["share", "float"]],
+  answers: [["answer", "float"], ["at_least", "integer"], ["at_most", "integer"]],
+  bins: [["from", "float"], ["to", "float"], ["count", "integer"]],
+  ratings: [["value", "integer"], ["count", "integer"], ["share", "float"]],
+  words: [["rank", "integer"], ["word", "text"], ["count", "integer"]],
+  market: [["quantity", "integer"], ["bid", "float"], ["ask", "float"], ["value", "float"], ["cost", "float"]]
+};
+var TABLES = { choice: ["options"], number: ["answers", "bins"], rating: ["ratings"], words: ["words"], market: ["market"], qa: [] };
+var pollDataName = (id, table) => `poll:${id}${table === "bins" ? ":bins" : ""}`;
+var slideElements = (presentation, type) => (presentation?.slides || []).flatMap((slide) => (slide.elements || []).filter((el) => el.type === type));
+function pollTables(presentation) {
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const el of slideElements(presentation, "poll")) {
+    const id = pollId(el);
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    const model = pollModel(el);
+    const question = model.question.trim() || "A poll";
+    for (const table of TABLES[model.kind]) {
+      const name50 = pollDataName(id, table);
+      out.push({
+        id: name50,
+        name: name50,
+        pollId: id,
+        table,
+        model,
+        label: table === "bins" ? `${question} (histogram)` : question,
+        columns: COLUMNS[table].map(([column, type]) => ({ name: column, type }))
+      });
+    }
+  }
+  return out;
 }
 
 // client/src/utils/equationTerms.js
@@ -11163,7 +11331,7 @@ var DIRS = { above: [0, 1], below: [0, -1], left: [-1, 0], right: [1, 0] };
 var esc3 = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 var n12 = (v) => String(Math.round(v * 10) / 10);
 var n2 = (v) => String(Math.round(v * 100) / 100);
-var clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+var clamp2 = (v, a, b) => Math.min(b, Math.max(a, v));
 function flowColorFor(ink) {
   const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(ink || "");
   const light = !m || 0.299 * parseInt(m[1], 16) + 0.587 * parseInt(m[2], 16) + 0.114 * parseInt(m[3], 16) > 140;
@@ -11447,7 +11615,7 @@ function drawCircuit(m, o = {}) {
       const I = sol.I[e.id];
       if (I == null) continue;
       if (o.flow && e.part === "lamp" && (sol.P[e.id] || 0) > 1e-4) {
-        const bright = clamp(sol.P[e.id] / (sol.P[e.id] + 0.35), 0.25, 1), [cx, cy] = p.G(p.len / 2, 0);
+        const bright = clamp2(sol.P[e.id] / (sol.P[e.id] + 0.35), 0.25, 1), [cx, cy] = p.G(p.len / 2, 0);
         for (const [r, a] of [[0.72, 0.16], [0.52, 0.24], [0.38, 0.36]]) under2 += `<circle cx="${n12(cx)}" cy="${n12(cy)}" r="${n12(r * u)}" fill="#ffcf6b" fill-opacity="${n2(a * bright)}"/>`;
       }
       if (o.flow && sol.maxI > 0 && Math.abs(I) > Math.max(1e-9, sol.maxI * 2e-3)) {
@@ -11507,7 +11675,7 @@ function awayFrom(dirs) {
   for (let i = 0; i < 8; i++) {
     const a = i * Math.PI / 4, c = [Math.round(Math.cos(a) * 1e6) / 1e6, Math.round(Math.sin(a) * 1e6) / 1e6];
     let gap = Infinity;
-    for (const d of dirs) gap = Math.min(gap, Math.acos(clamp(c[0] * d[0] + c[1] * d[1], -1, 1)));
+    for (const d of dirs) gap = Math.min(gap, Math.acos(clamp2(c[0] * d[0] + c[1] * d[1], -1, 1)));
     const sc = gap + (sl > 0.2 ? 0.3 * (-(sx * c[0] + sy * c[1]) / sl) : 0) + (i % 2 ? -0.05 : 0) + 0.04 * c[1];
     if (sc > score) {
       score = sc;
@@ -11660,11 +11828,11 @@ var LABEL_AT2 = { above: [0, 1], below: [0, -1], left: [-1, 0], right: [1, 0] };
 var FEYNMAN_FIELDS = ["vertices", "edges", "captions", "color", "stepStart", "dimPast"];
 var esc4 = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 var n13 = (v) => String(Math.round(v * 10) / 10);
-var clamp2 = (v, a, b) => Math.min(b, Math.max(a, v));
+var clamp3 = (v, a, b) => Math.min(b, Math.max(a, v));
 var ID2 = /^[A-Za-z0-9_-]{1,40}$/;
 var COLOR3 = /^#[0-9a-f]{6}$/i;
-var num3 = (v, lo, hi, dflt) => typeof v === "number" && isFinite(v) ? clamp2(v, lo, hi) : dflt;
-var int3 = (v, lo, hi, dflt) => typeof v === "number" && isFinite(v) ? clamp2(Math.round(v), lo, hi) : dflt;
+var num3 = (v, lo, hi, dflt) => typeof v === "number" && isFinite(v) ? clamp3(v, lo, hi) : dflt;
+var int3 = (v, lo, hi, dflt) => typeof v === "number" && isFinite(v) ? clamp3(Math.round(v), lo, hi) : dflt;
 var str3 = (v, max) => typeof v === "string" ? v.slice(0, max) : "";
 function feynmanModel(el) {
   const vertices = [], edges = [], ids = /* @__PURE__ */ new Set();
@@ -11785,7 +11953,7 @@ function coilPoints(g) {
     const u = i / n, th = 2 * Math.PI * N3 * u;
     const q = Math.min(u, 1 - u) * N3 * 2, w = q >= 1 ? 1 : q * q * (3 - 2 * q);
     const s = u * L - COIL * w * Math.sin(th), o = -COIL * w * Math.cos(th);
-    const tc = clamp2(s / L, 0, 1), [x, y, tx, ty] = g.at(tc), ex = s - tc * L;
+    const tc = clamp3(s / L, 0, 1), [x, y, tx, ty] = g.at(tc), ex = s - tc * L;
     pts.push([x + tx * ex - ty * o, y + ty * ex + tx * o]);
   }
   return pts;
@@ -11867,7 +12035,7 @@ function labelDirection(m, V, v) {
   for (let k = 0; k < 16; k++) {
     const a = k * Math.PI / 8, c = [Math.cos(a), Math.sin(a)];
     let gap = Infinity;
-    for (const d of dirs) gap = Math.min(gap, Math.acos(clamp2(c[0] * d[0] + c[1] * d[1], -1, 1)));
+    for (const d of dirs) gap = Math.min(gap, Math.acos(clamp3(c[0] * d[0] + c[1] * d[1], -1, 1)));
     const sc = gap + (sl > 0.2 ? 0.25 * (-(sx * c[0] + sy * c[1]) / sl) : 0) + 0.06 * c[1];
     if (sc > score) {
       score = sc;
@@ -19515,7 +19683,7 @@ function periodicRuntime(ROWS) {
   function n18(v) {
     return String(Math.round(v * 10) / 10);
   }
-  function clamp3(v, a, b) {
+  function clamp4(v, a, b) {
     return Math.max(a, Math.min(b, v));
   }
   var EL = {}, BY_SYMBOL = {};
@@ -19666,7 +19834,7 @@ function periodicRuntime(ROWS) {
   }
   function rampAt(t, dark) {
     var stops = dark ? RAMP.slice(1).reverse() : RAMP;
-    t = clamp3(t, 0, 1) * (stops.length - 1);
+    t = clamp4(t, 0, 1) * (stops.length - 1);
     var i = Math.min(stops.length - 2, Math.floor(t)), f = t - i, a = rgbOf2(stops[i]), b = rgbOf2(stops[i + 1]);
     var c = a.map(function(v, k) {
       return Math.round(v + (b[k] - v) * f);
@@ -20256,7 +20424,7 @@ function periodicRuntime(ROWS) {
     for (var i = 0; i < n * 4; i += 4) {
       var x = pts[i], y = pts[i + 1], z = pts[i + 2];
       var x1 = x * ca - y * sa, y1 = x * sa + y * ca, y2 = y1 * cb - z * sb, z2 = y1 * sb + z * cb;
-      each2(cx + x1 * R2, cy - z2 * R2, clamp3(y2 / (data.r90 || 1), -1, 1), pts[i + 3]);
+      each2(cx + x1 * R2, cy - z2 * R2, clamp4(y2 / (data.r90 || 1), -1, 1), pts[i + 3]);
     }
   }
   var STILL = [900, 520, 340, 240];
@@ -28284,7 +28452,14 @@ var THEME_LIST = [
   { id: "fabrica", label: "Fabrica", background: "#f6f0e4", backgroundCss: "radial-gradient(130% 125% at 50% 42%, #f6f0e4 58%, #ebe0ca)", text: "#3b2f26", heading: "#2a1f17", link: "#2c5a85", accent: "#a8322a", dark: false, reveal: "white", font: "'Source Sans 3', sans-serif", textStyles: { bodySize: 26, h1Size: 64, h2Size: 46, h3Size: 30, headingFont: "'EB Garamond', Georgia, serif", headingWeight: 600 }, note: "Anatomy as the plates of an atlas: sepia on vellum inside a double rule, an engraved nerve, artery and vein on the title slide, label-leader bullets, Latin names in italic, a clinical-note quote, EB Garamond headings" },
   { id: "manifest", label: "Manifest", background: "#f3f2ee", text: "#26343f", heading: "#0e2233", link: "#1d5fae", accent: "#e8590c", dark: false, reveal: "white", font: "'IBM Plex Sans', sans-serif", textStyles: { bodySize: 26, h1Size: 76, h2Size: 50, h3Size: 32, headingFont: "'Big Shoulders Display', sans-serif", headingWeight: 800 }, note: "International supply chains and logistics: a world map of shipping lanes on the title slide and a container ship at a night terminal on section slides, both moving when presented; a container train under titles, container bullets, milestone lists, a split-flap Big Number, a tracking footer" },
   { id: "regolith", label: "Regolith", background: "#f4f1eb", text: "#34303f", heading: "#1d1a2b", link: "#2a6f97", accent: "#d9541e", dark: false, reveal: "white", font: "'IBM Plex Sans', sans-serif", textStyles: { bodySize: 26, h1Size: 70, h2Size: 46, h3Size: 30, headingFont: "'Space Grotesk', sans-serif", headingWeight: 700 }, note: "Planetary science, surface to core: a planet cut away to its core on the title slide and a planet’s limb with a probe on its parachute on section slides, both moving when presented; a crater profile under titles, lit-planet bullets, numbered lists as a stratigraphic column, an orbiting Big Number, a core-sample footer" },
-  { id: "equilibrium", label: "Equilibrium", background: "#fbf9f4", text: "#26323d", heading: "#13212e", link: "#1d6fb8", accent: "#d9502f", dark: false, reveal: "white", font: "'Source Sans 3', sans-serif", textStyles: { bodySize: 27, h1Size: 68, h2Size: 44, h3Size: 30, headingFont: "'Libre Franklin', sans-serif", headingWeight: 800 }, note: "Supply and demand, for economics: a market with its surplus shaded on the title slide and a price settling on its equilibrium on section slides, both drawn in when presented; price and quantity axes around content slides, crossing curves under titles, price-tag kickers and numbered lists, demand and supply colors for comparisons, a Big Number on a price tag, a bar per section in the footer" }
+  { id: "equilibrium", label: "Equilibrium", background: "#fbf9f4", text: "#26323d", heading: "#13212e", link: "#1d6fb8", accent: "#d9502f", dark: false, reveal: "white", font: "'Source Sans 3', sans-serif", textStyles: { bodySize: 27, h1Size: 68, h2Size: 44, h3Size: 30, headingFont: "'Libre Franklin', sans-serif", headingWeight: 800 }, note: "Supply and demand, for economics: a market with its surplus shaded on the title slide and a price settling on its equilibrium on section slides, both drawn in when presented; price and quantity axes around content slides, crossing curves under titles, price-tag kickers and numbered lists, demand and supply colors for comparisons, a Big Number on a price tag, a bar per section in the footer" },
+  { id: "overtone", label: "Overtone", background: "#faf8f3", text: "#2f3342", heading: "#171a2b", link: "#16707a", accent: "#d4462c", dark: false, reveal: "white", font: "'Figtree', sans-serif", textStyles: { bodySize: 26, h1Size: 68, h2Size: 46, h3Size: 30, headingFont: "'Playfair Display', Georgia, serif", headingWeight: 700 }, note: "Music theory and acoustics: a string’s first six modes, its harmonics named, on the title slide and the circle of fifths on night section slides, both drawn in when presented; a monochord under titles, notehead bullets, harmonic-marker numbered lists, a tempo-marking Heading 6, a concert-program table, a Big Number under a tuner’s dial, a notehead per section in the footer" },
+  { id: "sheaf", label: "Sheaf", background: "#fbf8f2", text: "#3d3439", heading: "#2b2130", link: "#3f6a46", accent: "#b4462b", dark: false, reveal: "white", font: "'Newsreader', Georgia, serif", textStyles: { bodySize: 28, h1Size: 66, h2Size: 46, h3Size: 30, headingFont: "'Fraunces', Georgia, serif", headingWeight: 600 }, note: "Poetry and close reading, autumn and harvest: an evening over the stubble-plains in an arched window on the title slide and across section slides, its barred clouds drifting in when presented; a line-counting rule in the margin, a line scanned in iambs under titles, wheat-grain bullets, stanza numbers in roman, a gloss-card quote, a Big Number under a sheaf, the footer’s sections as stanzas" },
+  { id: "cycloid", label: "Cycloid", background: "#f6f5ef", text: "#2b3241", heading: "#1f3d73", link: "#235f9e", accent: "#b68a2e", dark: false, reveal: "white", font: "'STIX Two Text', Georgia, serif", textStyles: { bodySize: 26, h1Size: 60, h2Size: 38, h3Size: 28, headingFont: "'Cinzel', Georgia, serif", headingWeight: 600 }, note: "Classical mechanics in engraved plates: the brachistochrone race on the title slide and a pendulum dying down on night section slides, both moving when presented; least action (the true path and two varied paths) under titles, bead bullets, Roman-numeral numbered lists, quotes as propositions, a Big Number under a pendulum, a bead on a wire per section in the footer" },
+  { id: "blockfall", label: "Blockfall", background: "#0f1424", text: "#dfe4f2", heading: "#ffffff", link: "#5cc8ff", accent: "#ffb627", dark: true, reveal: "black", font: "'Lexend', sans-serif", textStyles: { bodySize: 26, h1Size: 68, h2Size: 44, h3Size: 30, headingFont: "'Rubik', sans-serif", headingWeight: 800 }, note: "A falling-block puzzle game: a well at night whose piece drops into place on the title slide, a skyline of settled pieces under section titles, a line of cells under titles, glossy cells for bullets, a score panel for the Big Number" },
+  { id: "veduta", label: "Veduta", background: "#f3ede1", text: "#3a322b", heading: "#231d19", link: "#2c5d7c", accent: "#b4432a", dark: false, reveal: "white", font: "'Alegreya Sans', sans-serif", textStyles: { bodySize: 27, h1Size: 70, h2Size: 48, h3Size: 32, headingFont: "'Cormorant Garamond', Georgia, serif", headingWeight: 600 }, note: "Drawing and linear perspective, as a draftsman’s plate: a tiled floor drawn out from the vanishing point, its rows measured by the diagonal, red chalk on laid paper" },
+  { id: "aporia", label: "Aporia", background: "#efede7", text: "#2e2d33", heading: "#1c1b1f", link: "#2b5f8a", accent: "#c0392b", dark: false, reveal: "white", font: "'Public Sans', sans-serif", textStyles: { bodySize: 26, h1Size: 66, h2Size: 44, h3Size: 30, headingFont: "'Newsreader', Georgia, serif", headingWeight: 600 }, note: "Philosophy and ethics, in thought experiments: the trolley problem drawn on the title slide, a switch at night for sections, a fork under titles, premises and a therefore for arguments, truth tables, a balance for the Big Number" },
+  { id: "stretto", label: "Stretto", background: "#1b2e25", text: "#ece4d0", heading: "#f7f0dd", link: "#9fcbe6", accent: "#e2b85a", dark: true, reveal: "black", font: "'Jost', sans-serif", textStyles: { bodySize: 26, h1Size: 70, h2Size: 46, h3Size: 30, headingFont: "'EB Garamond', Georgia, serif", headingWeight: 600 }, note: "Counterpoint and the Baroque, gold leaf on a harpsichord lid: a fugue’s exposition as a piano roll on the title slide, its map of entries for sections, the subject under titles, a voice’s ink for each bullet" }
 ];
 var THEMES = Object.fromEntries(THEME_LIST.map((t) => [t.id, t]));
 var THEME_COLOR_KEYS = ["background", "text", "heading", "link", "accent"];
@@ -30116,6 +30291,7 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   ganttStepCount,
   geometryFromTemplate,
   geometryModel,
+  isPollDataset,
   layoutMusic,
   logicBox,
   logicModel,
@@ -30139,6 +30315,7 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   plainText,
   plotFromDrawing,
   plotToGraph,
+  pollTables,
   readBeamer,
   readPdfDrawing,
   readSvgDrawing,

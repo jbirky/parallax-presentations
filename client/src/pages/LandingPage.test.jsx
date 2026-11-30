@@ -10,7 +10,7 @@ vi.mock('../utils/api', () => ({ api: { getGuestConfig: vi.fn(async () => guest)
 vi.mock('../components/DocsPage', () => ({ default: () => <div className="docs-stub">Docs</div> }))
 vi.mock('../utils/analytics', () => ({ startAnalytics: vi.fn(), track: vi.fn() }))
 import { startAnalytics, track } from '../utils/analytics'
-import LandingPage from './LandingPage'
+import LandingPage, { HERO_WORDS } from './LandingPage'
 import { EXAMPLES } from '../examples/catalog'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
@@ -37,11 +37,26 @@ describe('the landing page', () => {
     expect(el.querySelector('.lp-support a').getAttribute('href')).toBe('mailto:support@parallax-presentations.com')
   })
 
+  it('swaps the title’s subject in a loop, the old one leaving as the new one comes in', async () => {
+    vi.useFakeTimers()
+    try {
+      await mount()
+      const word = () => el.querySelector('.lp-hero h1 .lp-rotate-cur').textContent
+      expect(word()).toBe('Bayesian statistics')
+      await act(async () => { vi.advanceTimersByTime(2400) })
+      expect(word()).toBe('quantum mechanics')
+      expect(el.querySelector('.lp-rotate-out').textContent).toBe('Bayesian statistics')
+      expect(el.querySelector('.lp-rotate-out').getAttribute('aria-hidden')).toBe('true')
+      await act(async () => { vi.advanceTimersByTime(2400 * (HERO_WORDS.length - 1)) })
+      expect(word()).toBe('Bayesian statistics')
+    } finally { vi.useRealTimers() }
+  })
+
   it('moves the title’s last words’ red and blue copies with the pointer', async () => {
     await mount()
     const words = el.querySelector('.lp-hero h1 .lp-parallax')
-    expect(words.textContent).toBe('complex concepts.')
-    expect(el.querySelector('.lp-hero h1').textContent).toBe('Create interactive and intuitive slides\u00a0forcomplex concepts.')
+    expect(words.textContent).toBe('Bayesian statistics.')
+    expect(el.querySelector('.lp-hero h1').textContent).toBe('Create interactive slides\u00a0forBayesian statistics.')
     await act(async () => {
       window.dispatchEvent(new PointerEvent('pointermove', { clientX: 400, clientY: 300, pointerType: 'mouse' }))
       await new Promise(r => setTimeout(r, 100))
@@ -50,7 +65,7 @@ describe('the landing page', () => {
     expect(Number(words.style.getPropertyValue('--py'))).toBeGreaterThan(0)
     // The section and closing titles' fringed words move too
     const moving = [...el.querySelectorAll('.lp-parallax')]
-    expect(moving.map(w => w.textContent)).toEqual(['complex concepts.', 'your research', 'LaTeX, BibTeX and git', 'an AI agent', 'your computer', 'Make your next talk in Parallax'])
+    expect(moving.map(w => w.textContent)).toEqual(['Bayesian statistics.', 'your research', 'LaTeX, BibTeX and git', 'an AI agent', 'your computer', 'Make your next talk in Parallax'])
     for (const w of moving) expect(w.style.getPropertyValue('--px')).not.toBe('')
     // And the closing mark's red and blue P's (the clip path's red P too), the red twice as far
     const eyes = [...el.querySelectorAll('.lp-cta-mark [data-eye]')]

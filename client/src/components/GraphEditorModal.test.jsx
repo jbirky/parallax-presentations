@@ -6,12 +6,16 @@ import { createRoot } from 'react-dom/client'
 const DATASETS = [{ id: 'ds1', name: 'exoplanets', columns: [
   { name: 'pl_name', type: 'string' }, { name: 'pl_orbper', type: 'float' }, { name: 'pl_bmasse', type: 'float' }, { name: 'discoverymethod', type: 'string' },
 ] }]
+const POLLS = [{ name: 'poll:p1', table: 'answers', label: 'The most you’d pay?', columns: [
+  { name: 'answer', type: 'float' }, { name: 'at_least', type: 'integer' }, { name: 'at_most', type: 'integer' },
+] }]
 vi.mock('../utils/graphData', () => ({
   subscribeGraphData: () => () => {},
+  pollDatasets: () => POLLS,
   graphDataVersion: () => 1,
   linkedDatasets: () => DATASETS,
   listGraphDatasets: vi.fn(async () => DATASETS),
-  datasetNamed: name => DATASETS.find(d => d.name === name) || null,
+  datasetNamed: name => [...DATASETS, ...POLLS].find(d => d.name === name) || null,
   loadGraphData: vi.fn(async () => {}),
   graphDataFor: vi.fn(el => Object.fromEntries((el.expressions || []).filter(e => e.data).map(e => [e.id, { x: [1, 10, 100], y: [2, 20, 200], total: 3 }]))),
   dataExtent: vi.fn(() => ({ xMin: 1, xMax: 100, yMin: 2, yMax: 200 })),
@@ -59,6 +63,16 @@ describe('a graph’s data lines', () => {
     expect(saved.xScale).toBe('log')
     expect(saved.equalScale).toBe(false)
     expect(saved.view).toEqual({ xMin: 0.5, xMax: 200, yMin: 1, yMax: 400 })
+  })
+
+  it('plot a poll’s answers, with the columns that draw them', async () => {
+    const initial = { ...defaultGraph(false), expressions: [{ id: 'd', text: '', data: { dataset: 'exoplanets', x: 'pl_orbper', y: 'pl_bmasse', mark: 'points' } }] }
+    const { el, button, onSave } = render(initial)
+    const dataset = el.querySelector('select[aria-label="Dataset"]')
+    expect([...dataset.querySelectorAll('optgroup[label="Poll answers"] option')].map(o => [o.value, o.textContent])).toEqual([['poll:p1', 'The most you’d pay?']])
+    await choose(dataset, 'poll:p1')
+    await click(button('Insert'))
+    expect(onSave.mock.calls[0][0].expressions[0].data).toEqual({ dataset: 'poll:p1', x: 'at_least', y: 'answer', mark: 'line' })
   })
 
   it('color and label by columns, chosen in their options', async () => {

@@ -73,7 +73,7 @@ import { MODEL_DEFAULTS, isModelFile } from '../utils/modelViewer'
 import { MOLECULE_DEFAULTS } from '../utils/moleculeViewer'
 import { TEXT3D_DEFAULTS } from '../utils/text3d'
 import GraphEditorModal from '../components/GraphEditorModal'
-import { setGraphDataPresentation, refreshGraphData, loadGraphData, loadEmbedData, deckGraphs } from '../utils/graphData'
+import { setGraphDataPresentation, setGraphPolls, refreshGraphData, loadGraphData, loadEmbedData, deckGraphs } from '../utils/graphData'
 import datasetManager from '../datasets/DatasetManager'
 import { installEmbedDatasets } from '../datasets/embedBridge'
 import { EMBED_DATASETS_SCRIPT } from '../utils/deckData'
@@ -99,8 +99,11 @@ import { defaultVenn, vennBox, VENN_FIELDS } from '../utils/vennDiagram'
 import TimingEditorModal from '../components/TimingEditorModal'
 import GanttEditorModal from '../components/GanttEditorModal'
 import MusicEditorModal from '../components/MusicEditorModal'
-import { defaultPoll } from '../utils/pollElement'
+import { defaultPoll, defaultNumberPoll, defaultRatingPoll, defaultWordsPoll, defaultQaPoll, defaultMarketPoll } from '../utils/pollElement'
+import { answersGraph } from '../utils/pollData'
 import { joinQr } from '../utils/joinQr'
+import PollResultsModal from '../components/PollResultsModal'
+import ReviewWordsModal from '../components/ReviewWordsModal'
 import OpticsEditorModal from '../components/OpticsEditorModal'
 import { defaultTiming, timingBox, TIMING_FIELDS } from '../utils/timingDiagram'
 import { defaultGantt, ganttBox, GANTT_FIELDS } from '../utils/ganttChart'
@@ -239,6 +242,10 @@ const migrateSlide = (slide) => {
   }
   return slide
 }
+
+// Whether any slide asks a poll, of `kind` if given
+const hasPolls = (presentation, kind) => (presentation?.slides || [])
+  .some(slide => (slide.elements || []).some(el => el.type === 'poll' && (!kind || el.kind === kind)))
 
 export default function EditorPage({ presentationId, isTemplate = false, onGoHome, guest = null, theme, onThemeChange }) {
   // The deck lives in a Yjs document; setPresentation works like a useState setter
@@ -409,7 +416,10 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   const [opticsEditor, setOpticsEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
   const [geometryEditor, setGeometryEditor] = useState(null) // { elementId (null for a new one), diagram, size, slideBg }
   const [moleculePicker, setMoleculePicker] = useState(null) // { elementId (null for a new one) }
-  const [liveSession, setLiveSession] = useState(null) // { sessionId, url }
+  const [liveSession, setLiveSession] = useState(null) // { sessionId, url, reviewToken }
+  const [showReviewWords, setShowReviewWords] = useState(false)
+  const [showPollResults, setShowPollResults] = useState(false)
+  const [liveLinkCopied, setLiveLinkCopied] = useState(false)
   const [liveViewers, setLiveViewers] = useState(0)
   const [showHistoryModal, setShowHistoryModal] = useState(false)
   const [snapshots, setSnapshots] = useState([])
@@ -947,6 +957,8 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
     loadGraphData(deckGraphs(presentation))
     loadEmbedData(presentation)
   }, [presentation, isTemplate])
+  // Graphs draw lines that plot polls from the deck's polls
+  useEffect(() => { setGraphPolls(presentation) }, [presentation])
   const dataPresentation = useRef(presentation)
   dataPresentation.current = presentation
   useEffect(() => installEmbedDatasets(() => dataPresentation.current), [])
@@ -2195,14 +2207,15 @@ function draw() {
     setSelectedElementIds([newElements[1].id])
   }, [currentSlide, slideW, slideH])
 
-  // A poll the audience answers on their phones during Live Present; a quiz
-  // marks its correct answer, revealed at a click
-  const addPoll = useCallback((quiz) => {
+  // A poll the audience answers on their phones during Live Present, of a
+  // `kind`: 'poll' (options), 'quiz' (one correct, revealed at a click),
+  // 'number', 'rating', 'words', 'qa' (their questions) or 'market'
+  const addPoll = useCallback((kind) => {
     const top = Math.max(0, ...(currentSlide?.elements || []).map(el => el.zIndex || 0))
     const newEl = {
       id: crypto.randomUUID(), type: 'poll', x: 80, y: Math.round(slideH * 0.26), width: slideW - 160, height: Math.round(slideH * 0.64), zIndex: top + 1,
-      ...defaultPoll(),
-      ...(quiz && { question: 'Which one is right?', options: ['The first', 'The second', 'The third'], correct: [0] }),
+      ...({ number: defaultNumberPoll, rating: defaultRatingPoll, words: defaultWordsPoll, qa: defaultQaPoll, market: defaultMarketPoll }[kind] || defaultPoll)(),
+      ...(kind === 'quiz' && { question: 'Which one is right?', options: ['The first', 'The second', 'The third'], correct: [0] }),
     }
     setPresentation(prev => {
       if (!prev) return prev
@@ -2210,6 +2223,34 @@ function draw() {
     })
     setSelectedElementIds([newEl.id])
   }, [currentSlide, slideW, slideH])
+
+  // A slide after this one that graphs a number poll's answers
+  const addPollGraph = useCallback((poll) => {
+    const at = currentSlideIndexRef.current
+    const slide = presentation?.slides[at]
+    if (!slide) return
+    const dark = slideIsDark()
+    const background = newSlideBackground(slide)
+    const [title] = layoutElements(SLIDE_TEMPLATES['title-content'])
+    const graph = {
+      id: crypto.randomUUID(), type: 'graph', x: 80, y: Math.round(slideH * 0.26), width: slideW - 160, height: Math.round(slideH * 0.68), zIndex: 2,
+      ...answersGraph(poll, { dark }),
+    }
+    const newSlide = {
+      id: crypto.randomUUID(), ...(slide.column !== undefined ? { column: slide.column } : {}), layout: 'title-content', notes: '',
+      elements: [{ ...title, content: '<h2>The answers, sorted</h2>' }, graph],
+      ...(background ? { background } : {}),
+    }
+    const index = newSlideIndex(presentation.slides, at, slide.column ?? null)
+    setPresentation(prev => {
+      if (!prev) return prev
+      const slides = [...prev.slides]
+      slides.splice(index, 0, newSlide)
+      return { ...prev, slides }
+    })
+    setCurrentSlideIndex(index)
+    setSelectedElementIds([graph.id])
+  }, [presentation, slideIsDark, slideW, slideH])
 
   // A hotspot: a marker whose hover shows a card; the marker is selected, so
   // its On hover shows how
@@ -3419,9 +3460,14 @@ function draw() {
       { label: 'Hotspot', icon: glyph('ⓘ'), title: 'A marker that shows a card while the pointer is over it', action: addHotspot },
       { label: 'Flip card', icon: glyph('↻'), title: 'A card that turns over when clicked', action: () => addStatePreset(buildFlipCard, 0) },
       { label: 'Quiz', icon: glyph('✓'), title: 'A question with answers that turn green or red when clicked', action: () => addStatePreset(buildQuiz, 1) },
-      { label: 'Audience poll', icon: <Vote size={14} />, title: 'A question the audience answers on their phones during Live Present', keywords: 'live vote survey question phones clicker quiz', items: [
-        { label: 'Poll', action: () => addPoll(false) },
-        { label: 'Quiz with a correct answer', action: () => addPoll(true) },
+      { label: 'Audience poll', icon: <Vote size={14} />, title: 'A question the audience answers on their phones during Live Present', keywords: 'live vote survey question phones clicker quiz guess number estimate rating likert scale feedback word cloud moderate q&a questions ask upvote market game auction economics supply demand branch choose', items: [
+        { label: 'Poll', action: () => addPoll('poll') },
+        { label: 'Quiz with a correct answer', action: () => addPoll('quiz') },
+        { label: 'Number guess', action: () => addPoll('number') },
+        { label: 'Rating scale', action: () => addPoll('rating') },
+        { label: 'Word cloud', action: () => addPoll('words') },
+        { label: 'Q&A', action: () => addPoll('qa') },
+        { label: 'Market game', action: () => addPoll('market') },
       ] },
       { label: 'Timeline', icon: <Clock size={14} />, title: 'Dates and events', action: addTimelineElement },
     ] },
@@ -3776,15 +3822,18 @@ function draw() {
 
 
           {liveSession && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 10px', background: 'rgba(239,68,68,0.15)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: 6, fontSize: 11 }}>
+            <div className="live-bar">
               <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#ef4444', animation: 'pulse 1.5s infinite', flexShrink: 0 }} />
-              <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>LIVE</span>
-              <input readOnly value={`${window.location.origin}${liveSession.url}`}
-                style={{ width: 180, background: 'var(--bg-hover)', border: '1px solid var(--border)', borderRadius: 4, color: 'var(--text-primary)', fontSize: 11, padding: '2px 6px' }}
-                onClick={e => { e.target.select(); navigator.clipboard.writeText(e.target.value).catch(() => {}) }} />
-              <span style={{ color: 'var(--text-muted)' }}>{liveViewers} viewer{liveViewers !== 1 ? 's' : ''}</span>
-              <button onClick={async () => { await api.stopLiveSession(presentationId, liveSession.sessionId).catch(() => {}); setLiveSession(null); setLiveViewers(0) }}
-                style={{ background: 'none', border: 'none', color: 'var(--danger)', cursor: 'pointer', fontSize: 11, fontWeight: 600, padding: '2px 4px' }}>
+              <span className="live-wide" style={{ color: 'var(--text-primary)', fontWeight: 600 }}>LIVE</span>
+              <button title={`Copy the link your audience follows the slides at: ${window.location.origin}${liveSession.url}`}
+                onClick={() => navigator.clipboard?.writeText(`${window.location.origin}${liveSession.url}`).then(() => setLiveLinkCopied(true)).catch(() => {})}>
+                {liveLinkCopied ? 'Copied' : <>Copy<span className="live-wide"> link</span></>}
+              </button>
+              <span className="live-viewers" style={{ color: 'var(--text-muted)' }}>{liveViewers} viewer{liveViewers !== 1 ? 's' : ''}</span>
+              {liveSession.reviewToken && (hasPolls(presentation, 'words') || hasPolls(presentation, 'qa')) && (
+                <button onClick={() => setShowReviewWords(true)} title="Approve or hide typed words and questions, on a page only you see">Review</button>
+              )}
+              <button className="live-stop" onClick={async () => { await api.stopLiveSession(presentationId, liveSession.sessionId).catch(() => {}); setLiveSession(null); setLiveViewers(0) }}>
                 Stop
               </button>
             </div>
@@ -3911,8 +3960,9 @@ function draw() {
                             return
                           }
                           try {
-                            const { sessionId, url } = await api.startLiveSession(presentationId)
-                            setLiveSession({ sessionId, url })
+                            const { sessionId, url, reviewToken } = await api.startLiveSession(presentationId)
+                            setLiveSession({ sessionId, url, reviewToken })
+                            setLiveLinkCopied(false)
                             setLiveViewers(0)
                             livePresentInWindow(presentation, sessionId, (count) => setLiveViewers(count), { qr: joinQr(`${window.location.origin}/j/${sessionId}`) })
                           } catch (e) {
@@ -3929,6 +3979,18 @@ function draw() {
                         <div style={{ padding: '2px 12px 8px', fontSize: 11.5, color: 'var(--text-muted)', userSelect: 'text' }}>
                           Phones answer at {window.location.host}/j/<strong style={{ letterSpacing: '0.08em', textTransform: 'uppercase' }}>{liveSession.sessionId}</strong>
                         </div>
+                      )}
+                      {!isTemplate && (
+                        <button
+                          style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '7px 12px', background: 'none', border: 'none', color: 'var(--text-secondary)', fontSize: 13, cursor: 'pointer', textAlign: 'left' }}
+                          onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-hover)'}
+                          onMouseLeave={e => e.currentTarget.style.background = 'none'}
+                          onClick={() => { setShowPresentDropdown(false); setShowPollResults(true) }}
+                          title="What your audience answered in Live Present, and a CSV file of it"
+                        >
+                          <Vote size={14} />
+                          Poll results…
+                        </button>
                       )}
                     </>
                   )}
@@ -5257,6 +5319,7 @@ function draw() {
             themeCss={presentation.themeCss || ''} onThemeCss={applyThemeCss}
             deck={presentation} onApplyThemeDoc={applySavedTheme} onThemeSource={setThemeSource} team={deckTeam} />
         ) : <PropertiesPanel
+          onGraphPoll={addPollGraph}
           slide={currentSlide}
           selectedElement={selectedElement}
           pluginInfo={(() => {
@@ -5593,6 +5656,11 @@ function draw() {
       )}
 
       {/* Bibliography Modal */}
+      {showPollResults && <PollResultsModal presentationId={presentationId} onClose={() => setShowPollResults(false)} />}
+      {showReviewWords && liveSession && (
+        <ReviewWordsModal url={`${window.location.origin}/m/${liveSession.sessionId}#${liveSession.reviewToken}`} onClose={() => setShowReviewWords(false)} />
+      )}
+
       {showBibliographyModal && (
         <BibliographyModal
           bibliography={presentation.bibliography || []}

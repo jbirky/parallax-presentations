@@ -314,6 +314,11 @@ function FontFamilySelect({ value, onChange, globalFont }) {
         <option value="'Big Shoulders Display', sans-serif">Big Shoulders</option>
         <option value="'Big Shoulders Stencil Display', sans-serif">Big Shoulders Stencil</option>
         <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+        <option value="'Fraunces', Georgia, serif">Fraunces</option>
+        <option value="'Newsreader', Georgia, serif">Newsreader</option>
+        <option value="'Cinzel', Georgia, serif">Cinzel</option>
+        <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond</option>
+        <option value="'Alegreya Sans', sans-serif">Alegreya Sans</option>
         <option value="Codystar, sans-serif">Codystar</option>
         <option value="'National Park', sans-serif">National Park</option>
         <option value="'Futura PT', Futura, 'Century Gothic', sans-serif">Futura</option>
@@ -340,7 +345,7 @@ export function elementName(el) {
   return ELEMENT_NAMES[el?.type] || (el?.type ? el.type.charAt(0).toUpperCase() + el.type.slice(1) : 'Element')
 }
 
-export default function PropertiesPanel({ slide, selectedElement, pluginInfo = null, onUpdatePlugin, onUpdateSlide, onUpdateElement, onUpdateWithGroup, onSelectElement, onDeleteElement, onBringForward, onSendBackward, onEditHtml, onEditCode, onEditLatex, onEditTikz, onEditGraph, onEditEquation, onEditFeynman, onEditCircuit, onEditLogic, onEditFreebody, onEditVenn, onEditTiming, onEditGantt, onEditMusic, onEditOptics, onEditGeometry, onEditMolecule, onCiteElement, onEditP5, presentation, onUpdatePresentation, selectedElementIds, onDeleteSelectedElements, isTemplate = false, activeMathNode, onUpdateMathNode, onCloseMathNode, onPreviewSlide, currentSlideIndex, recordingState = null, onRecordState, tab: tabProp, onTabChange, theme = 'black', themeColors = null }) {
+export default function PropertiesPanel({ slide, selectedElement, pluginInfo = null, onUpdatePlugin, onUpdateSlide, onUpdateElement, onUpdateWithGroup, onSelectElement, onDeleteElement, onBringForward, onSendBackward, onEditHtml, onEditCode, onEditLatex, onEditTikz, onEditGraph, onEditEquation, onEditFeynman, onEditCircuit, onEditLogic, onEditFreebody, onEditVenn, onEditTiming, onEditGantt, onEditMusic, onEditOptics, onEditGeometry, onEditMolecule, onGraphPoll, onCiteElement, onEditP5, presentation, onUpdatePresentation, selectedElementIds, onDeleteSelectedElements, isTemplate = false, activeMathNode, onUpdateMathNode, onCloseMathNode, onPreviewSlide, currentSlideIndex, recordingState = null, onRecordState, tab: tabProp, onTabChange, theme = 'black', themeColors = null }) {
   // The inspector's tab, Format, Animate or Slide, as in Keynote; the editor
   // can choose it (Slide › Transition… opens Animate)
   const [ownTab, setOwnTab] = useState('format')
@@ -805,7 +810,7 @@ export default function PropertiesPanel({ slide, selectedElement, pluginInfo = n
           )}
 
           {/* Poll */}
-          {selectedElement.type === 'poll' && <PollSettings element={selectedElement} onUpdate={onUpdateElement} />}
+          {selectedElement.type === 'poll' && <PollSettings element={selectedElement} onUpdate={onUpdateElement} onGraphAnswers={onGraphPoll} slides={presentation?.slides} />}
 
           {/* Gantt chart */}
           {selectedElement.type === 'gantt' && (

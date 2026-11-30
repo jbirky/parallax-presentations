@@ -104,7 +104,7 @@ export function graphStability(palette) {
 // at a step (the editor, thumbnails and the PDF show the finished graph).
 // `stability` is the slide's palette (or its colors of stability), for the
 // fixed points and separatrices.
-export function graphConfig(el, { snapshotKey = null, print = false, editor = false, showAll = false, data, stability } = {}) {
+export function graphConfig(el, { snapshotKey = null, print = false, editor = false, showAll = false, data, rowsOver, stability } = {}) {
   const config = {}
   for (const key of GRAPH_FIELDS) if (el[key] !== undefined) config[key] = el[key]
   const colors = graphStability(stability)
@@ -113,7 +113,9 @@ export function graphConfig(el, { snapshotKey = null, print = false, editor = fa
   config.view = validView(el.view, el.dims === 3, { xLog: el.xScale === 'log', yLog: el.yScale === 'log' })
   // The rows its data lines plot, by line id: written in, since a graph's
   // frame can't fetch them (see setGraphDataSource)
-  const rows = data !== undefined ? data : dataSource && hasDataLines(el) ? dataSource(el) : null
+  let rows = data !== undefined ? data : dataSource && hasDataLines(el) ? dataSource(el) : null
+  // Rows that stand in for some lines': a presented deck's, for poll lines
+  if (rowsOver) rows = { ...rows, ...rowsOver }
   if (rows) config.data = rows
   if (el.dims === 3) {
     const c = el.camera || {}

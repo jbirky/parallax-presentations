@@ -3,7 +3,7 @@
 /* Google Fonts — batch 2: rounded / geometric */
 @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600;700;800;900&family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&family=VT323&family=B612+Mono:wght@400;700&family=Titillium+Web:ital,wght@0,400;0,600;0,700;1,400&family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Questrial&family=Didact+Gothic&family=Nunito:wght@300;400;500;600;700;800;900&family=Nunito+Sans:wght@300;400;500;600;700;800;900&family=Quicksand:wght@300;400;500;600;700&family=Dosis:wght@300;400;500;600;700;800&family=M+PLUS+Rounded+1c:wght@300;400;500;700;900&family=Jura:wght@300;400;500;600;700&family=Codystar:wght@300;400&family=Barlow:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=Asap+Condensed:wght@400;500;600;700;900&family=Istok+Web:wght@400;700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 /* Google Fonts — batch 3: modern / technical */
-@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@300;400;500;600;700;800;900&family=Source+Sans+3:wght@300;400;500;600;700;800;900&family=Fira+Sans:wght@300;400;500;600;700;800;900&family=Roboto+Condensed:wght@300;400;500;700&family=Roboto+Mono:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700;800;900&family=Ubuntu:wght@300;400;500;700&family=Manrope:wght@300;400;500;600;700;800&family=Bebas+Neue&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Roboto+Flex:wght@300;400;500;600;700&family=Inter+Tight:wght@300;400;500;600;700;800;900&family=Geist:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Figtree:wght@300;400;500;600;700;800;900&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@400..700&family=Lexend:wght@300..800&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Architects+Daughter&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Saira:ital,wdth,wght@0,50..125,100..900;1,50..125,100..900&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=Big+Shoulders+Display:wght@500..900&family=Big+Shoulders+Stencil+Display:wght@600..900&family=Space+Grotesk:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@300;400;500;600;700;800;900&family=Source+Sans+3:wght@300;400;500;600;700;800;900&family=Fira+Sans:wght@300;400;500;600;700;800;900&family=Roboto+Condensed:wght@300;400;500;700&family=Roboto+Mono:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700;800;900&family=Ubuntu:wght@300;400;500;700&family=Manrope:wght@300;400;500;600;700;800&family=Bebas+Neue&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Roboto+Flex:wght@300;400;500;600;700&family=Inter+Tight:wght@300;400;500;600;700;800;900&family=Geist:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Figtree:wght@300;400;500;600;700;800;900&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@400..700&family=Lexend:wght@300..800&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Architects+Daughter&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Saira:ital,wdth,wght@0,50..125,100..900;1,50..125,100..900&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=Big+Shoulders+Display:wght@500..900&family=Big+Shoulders+Stencil+Display:wght@600..900&family=Space+Grotesk:wght@300..700&family=Cinzel:wght@400..900&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap');
 /* Computer Modern fonts (CMU) */
 @import url('https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css');
 /* Futura PT */
@@ -289,6 +289,14 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 /* Narrower, Settings, Sync and Share show just their icons (their names stay in aria-label and the tooltip) */
 @media (max-width: 1199px) { .header-btn-label { display: none; } .header-controls .btn-secondary { padding-left: 9px; padding-right: 9px; } }
 .header-controls > * { flex-shrink: 0; }
+/* During a live session its bar takes the labels' room, so Share and Present stay on screen */
+.header-controls:has(.live-bar) .header-btn-label { display: none; }
+.header-controls:has(.live-bar) .btn-secondary { padding-left: 9px; padding-right: 9px; }
+.live-bar { display: flex; align-items: center; gap: 8px; padding: 4px 10px; white-space: nowrap; font-size: 11px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; }
+.live-bar button { background: none; border: 1px solid var(--border); border-radius: 4px; color: var(--text-primary); cursor: pointer; font-size: 11px; font-weight: 600; padding: 2px 6px; }
+.live-bar button.live-stop { border-color: transparent; color: var(--danger); }
+@media (max-width: 1365px) { .live-bar .live-viewers { display: none; } }
+@media (max-width: 1199px) { .live-bar { gap: 4px; padding: 4px 6px; } .live-bar .live-wide { display: none; } }
 /* The menu bar (components/MenuBar.jsx), after the title, as in Google Slides */
 .menu-bar { display: flex; align-items: center; gap: 0; flex-shrink: 0; margin-left: -4px; }
 .menu-title { padding: 5px 8px; border-radius: 5px; font-size: 13px; color: var(--text-secondary); background: none; border: none; cursor: pointer; white-space: nowrap; }
@@ -381,6 +389,27 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 .practice-modal .pr-acts { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
 .practice-modal .pr-acts .grow { flex: 1; }
 @media (max-width: 640px) { .practice-modal .pr-body { grid-template-columns: minmax(0, 1fr); } .practice-modal .pr-runs { border-right: none; padding-right: 0; flex-direction: row; overflow-x: auto; } }
+
+/* Poll results (components/PollResultsModal.jsx), laid out as practice runs are */
+.poll-results-modal .plr-polls { overflow: auto; min-height: 0; flex: 1; font-size: 13px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.poll-results-modal section { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border); }
+.poll-results-modal h3 { margin: 0 0 2px; font-size: 14px; color: var(--text-primary); overflow-wrap: anywhere; }
+.poll-results-modal section p { margin: 6px 0; }
+.poll-results-modal .plr-sum { font-size: 11.5px; margin-bottom: 6px; }
+.poll-results-modal .plr-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 36px; gap: 8px; align-items: center; padding: 2px 0; }
+.poll-results-modal .plr-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); }
+.poll-results-modal .plr-right { color: var(--success); }
+.poll-results-modal .plr-bar { height: 8px; border-radius: 3px; background: var(--bg-hover); overflow: hidden; }
+.poll-results-modal .plr-bar i { display: block; height: 100%; background: var(--accent-light); }
+.poll-results-modal .plr-count { text-align: right; }
+.poll-results-modal .plr-words { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 6px 0 0; padding: 0; }
+.poll-results-modal .plr-words li { border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; color: var(--text-primary); overflow-wrap: anywhere; }
+.poll-results-modal .plr-words li.hidden, .poll-results-modal .plr-words li.pending { border-style: dashed; color: var(--text-muted); }
+.poll-results-modal .plr-status { font-size: 10.5px; margin-left: 6px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.poll-results-modal .plr-questions { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.poll-results-modal .plr-questions li { display: flex; gap: 10px; color: var(--text-primary); overflow-wrap: anywhere; }
+.poll-results-modal .plr-questions li b { flex: none; min-width: 34px; color: var(--text-secondary); font-weight: 600; }
+.poll-results-modal .plr-questions li.hidden, .poll-results-modal .plr-questions li.pending { color: var(--text-muted); }
 
 /* OUTLINE (components/OutlinePanel.jsx): the deck as lines, in place of the slides */
 .slide-panel.outline-panel { width: 340px; }
@@ -982,10 +1011,12 @@ sup[data-cite] { font-weight: 700; }
 
 /* Hero */
 .lp-hero { padding-block: clamp(56px, 8vw, 88px) clamp(72px, 9vw, 104px); scroll-margin-top: 80px; }
-/* The first line, "Create interactive and intuitive slides for", is about
-   17.3em wide: at 4.9vw it fits the column from about 690px up; narrower,
-   it wraps */
+/* The first line, "Create interactive slides for", is about 13em wide; the
+   second, the swapped subject (RotatingWord), at most about 10em */
 .lp-hero h1 { margin-top: 24px; max-width: none; font-size: clamp(36px, 4.9vw, 70px); line-height: 0.98; letter-spacing: -0.025em; color: var(--lp-strong); }
+/* Below about 400px, the longest subject ("human biomechanics.", about 9.7em)
+   needs the type to shrink with the screen to fit the column */
+@media (max-width: 400px) { .lp-hero h1 { font-size: min(36px, 9vw); } }
 .lp-hero h1 em, .lp-head h2 em { font-style: normal; text-shadow: var(--lp-fringe); }
 /* The fringed words in the hero, section and closing titles (ParallaxWords):
    the fringe's red copy a depth behind the blue, both behind the ink, moving
@@ -998,6 +1029,15 @@ sup[data-cite] { font-weight: 700; }
     calc(-0.3 * var(--lp-stereo) - var(--px) * 0.1em) calc(var(--py) * -0.06em) 0 var(--lp-red),
     calc(0.3 * var(--lp-stereo) - var(--px) * 0.05em) calc(var(--py) * -0.03em) 0 var(--lp-blue);
 }
+/* The hero's swapped subject (RotatingWord): the current word in flow, the
+   leaving one laid over it; the slot's width eases between words */
+.lp-rotate { position: relative; display: inline-block; vertical-align: bottom; white-space: nowrap; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.lp-rotate-cur { display: inline-block; }
+.lp-rotate-in { animation: lp-word-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.lp-rotate-out { position: absolute; left: 0; bottom: 0; animation: lp-word-out 0.35s ease-in both; pointer-events: none; }
+@keyframes lp-word-in { from { opacity: 0; transform: translateY(0.45em); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes lp-word-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-0.45em); filter: blur(3px); } }
+@media (prefers-reduced-motion: reduce) { .lp-rotate-in, .lp-rotate-out { animation: none; } .lp-rotate-out { display: none; } }
 .lp-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin-top: 36px; }
 .lp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; font-size: 16px; font-weight: 600; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: box-shadow 0.15s, background-color 0.15s; }
 /* Hovered, the two eyes' copies move apart */
@@ -1017,7 +1057,7 @@ sup[data-cite] { font-weight: 700; }
 .lp-band { padding-block: clamp(72px, 9vw, 112px); scroll-margin-top: 60px; background: var(--lp-bg); color: var(--lp-text); }
 [data-theme="light"] .landing-page .lp-band { border-top: 1px solid var(--lp-line); }
 .lp-head { display: grid; gap: 18px; max-width: 760px; }
-.lp-head h2 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1.02; letter-spacing: -0.02em; color: var(--lp-strong); }
+.lp-head h2 { font-size: clamp(28px, 3.3vw, 44px); line-height: 1.06; letter-spacing: -0.02em; color: var(--lp-strong); }
 /* A heading that reads best on fewer lines, where there's room: its paragraph keeps the usual measure */
 .lp-head.lp-head-wide { max-width: 940px; }
 /* A heading kept to one line wherever it fits (600 px and up); its paragraph keeps its own measure */

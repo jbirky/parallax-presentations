@@ -608,6 +608,17 @@ describe('slide links under new ids', () => {
     expect(slides[0].elements[1].clickAction.slideId).toBe('old2') // the originals are left alone
   })
 
+  it('follows the slides a poll’s answers lead to', () => {
+    const poll = { id: 'q', type: 'poll', question: 'Pull the lever?', options: ['Pull', 'Wait', 'Ask'], goTo: ['old2', null, 'gone'] }
+    const [a] = client.remapSlideLinks([{ id: 'old1', elements: [poll] }], ids)
+    expect(a.elements[0].goTo).toEqual(['new2', null, 'gone'])
+    expect(poll.goTo[0]).toBe('old2')
+    expect(server.remapSlideLinks([{ id: 'old1', elements: [poll] }], ids)).toEqual([a])
+    let n = 0
+    const [b, c] = client.renewSlideIds([{ id: 'old1', elements: [poll] }, { id: 'old2', elements: [] }], () => `n${++n}`)
+    expect(b.elements[0].goTo).toEqual([c.id, null, 'gone'])
+  })
+
   it('gives slides and their elements new ids, with links and show/hide following them', () => {
     const deck = [...slides, { elements: [text('t', { clickAction: { type: 'visibility', show: ['p'] } }), text('p', { startHidden: true })] }]
     let n = 0
