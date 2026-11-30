@@ -8,7 +8,9 @@ names its shots and pins as client/src/tutorials/catalog.js does.
 """
 
 import json
+import pathlib
 import re
+import subprocess
 
 from harness import ORIGIN, ME, tile
 
@@ -733,10 +735,325 @@ def collaborators(s):
     ])
 
 
+# ── Poll your audience ─────────────────────────────────────────────────────
+
+POLL_TALK = 'Prices in the classroom'
+CODE = 'k7m2qd'
+REVIEW = 'ZpX0hrDk8Jt3mQy5VbW2sNaC'
+FROST = ['It rises', 'It falls', 'It stays the same']
+QUESTIONS = [('Does a price floor ever help buyers?', 7), ('What if one farm sets the price?', 4), ('How fast does a market reach that price?', 2)]
+PAID = [3, 3.5, 4, 4, 4.5, 5, 5, 5, 5.5, 6, 6, 6, 6.5, 7, 7, 7.5, 8, 8.5, 9, 10]
+
+
+def server_page(module):
+    """A page the server draws itself (server/services/<module>.js), as it sends it."""
+    root = pathlib.Path(__file__).resolve().parents[2]
+    return subprocess.run(['node', '-e', f"process.stdout.write(require('./server/services/{module}')())"],
+                          cwd=root, check=True, capture_output=True, text=True).stdout
+
+
+def clearing(bids, asks):
+    """The market's price, as server/services/live-sessions.js finds it."""
+    b, a = sorted(bids, reverse=True), sorted(asks)
+    q = 0
+    while q < min(len(b), len(a)) and b[q] >= a[q]:
+        q += 1
+    low = max(a[q - 1], b[q] if q < len(b) else float('-inf'))
+    high = min(b[q - 1], a[q] if q < len(a) else float('inf'))
+    return q, round((low + high) / 2, 2)
+
+
+def sample_market():
+    values = [9.6, 8.9, 8.1, 7.4, 6.8, 6.1, 5.3, 4.6, 3.7, 2.9]
+    costs = [1.4, 2.1, 2.8, 3.6, 4.2, 4.9, 5.7, 6.4, 7.5, 8.8]
+    # Offers short of the true values and costs, enough to lose one trade
+    bids = [8.9, 8.2, 7.1, 6.6, 6.0, 4.9, 4.7, 4.0, 3.2, 2.5]
+    asks = [2.2, 2.9, 3.5, 4.4, 4.9, 5.6, 6.1, 7.0, 8.0, 9.3]
+    trades, price = clearing(bids, asks)
+    eq_trades, eq = clearing(values, costs)
+    gains = sum(values[:trades]) - sum(costs[:trades])
+    most = sum(values[:eq_trades]) - sum(costs[:eq_trades])
+    return {'id': 'market', 'state': 'revealed', 'voters': 20, 'buyers': 10, 'sellers': 10, 'bids': bids, 'asks': asks,
+            'price': price, 'trades': trades, 'buyerValues': values, 'sellerCosts': costs, 'eqPrice': eq, 'eqTrades': eq_trades,
+            'efficiency': round(gains / most, 3)}
+
+
+def poll_deck():
+    def title(i, text):
+        return {'id': f'title{i}', 'type': 'text', 'placeholder': 'title', 'sizeMode': 'shrink', 'x': 40, 'y': 28, 'width': 880,
+                'height': 96, 'zIndex': 1, 'content': f'<h2>{text}</h2>'}
+
+    def poll(el_id, **fields):
+        return {'id': el_id, 'type': 'poll', 'x': 70, 'y': 140, 'width': 820, 'height': 370, 'zIndex': 2, 'fontSize': 24,
+                'showResults': 'live', **fields}
+
+    def slide(i, heading, *elements, layout='title-content'):
+        return {'id': f's{i}', 'layout': layout, 'notes': '', 'elements': [title(i, heading), *elements]}
+
+    graph = {'id': 'curve', 'type': 'graph', 'x': 80, 'y': 140, 'width': 800, 'height': 370, 'zIndex': 2, 'theme': 'light',
+             'background': 'transparent', 'grid': True, 'axes': True, 'axisNumbers': True, 'equalScale': False, 'showSliders': False,
+             'view': {'xMin': 0, 'xMax': 22, 'yMin': 0, 'yMax': 12}, 'xLabel': 'How many would pay at least this', 'yLabel': 'Price ($)',
+             'expressions': [{'id': f'd{n}', 'text': '', 'color': '#2d70b3',
+                              'data': {'dataset': 'poll:price', 'x': 'at_least', 'y': 'answer', 'mark': mark}} for n, mark in enumerate(['line', 'points'])]}
+    return {
+        'title': POLL_TALK, 'theme': 'equilibrium', 'transition': 'slide', 'slideWidth': 960, 'slideHeight': 540,
+        'slides': [
+            {'id': 's1', 'layout': 'title', 'notes': '', 'elements': [
+                {'id': 'cover', 'type': 'text', 'placeholder': 'title', 'sizeMode': 'shrink', 'x': 60, 'y': 150, 'width': 840, 'height': 120, 'zIndex': 1, 'content': f'<h2 style="text-align:center">{POLL_TALK}</h2>'}]},
+            slide(2, 'A frost hits the farms', poll('quiz', question='Half the strawberry crop freezes. What happens to the price?', options=FROST, correct=[0])),
+            slide(3, 'What would you pay?', poll('price', kind='number', question='The most you’d pay for a basket of strawberries?', min=0, max=12, prefix='$')),
+            slide(4, 'The class’s demand curve', graph),
+            slide(5, 'In a word', poll('words', kind='words', question='What moves a price?', maxAnswers=2, moderate=True)),
+            slide(6, 'Market day', poll('market', kind='market', question='A basket of strawberries', min=1, max=10, prefix='$')),
+            slide(7, 'Questions', poll('qa', kind='qa', question='Questions?', moderate=True)),
+            slide(8, 'Where next?', poll('next', question='What should we look at?', options=['Supply shocks', 'Price floors'], goTo=['s9', 's10'])),
+            slide(9, 'Supply shocks'),
+            slide(10, 'Price floors'),
+        ],
+    }
+
+
+def sample_sessions():
+    market = sample_market()
+    return {'sessions': [
+        {'code': CODE, 'startedAt': '2026-11-20T18:02:00Z', 'endedAt': '2026-11-20T18:55:00Z', 'running': False, 'polls': [
+            {'id': 'quiz', 'kind': 'choice', 'question': 'Half the strawberry crop freezes. What happens to the price?', 'voters': 23,
+             'options': [{'text': t, 'votes': n, 'correct': i == 0} for i, (t, n) in enumerate(zip(FROST, [18, 3, 2]))]},
+            {'id': 'price', 'kind': 'number', 'question': 'The most you’d pay for a basket of strawberries?', 'voters': 20, 'min': 0, 'max': 12,
+             'prefix': '$', 'suffix': '', 'answer': None, 'median': 6, 'mean': 5.98, 'lowest': 3, 'highest': 10},
+            {'id': 'market', 'kind': 'market', 'question': 'A basket of strawberries', 'voters': 20, 'prefix': '$', 'suffix': '',
+             **{k: market[k] for k in ('buyers', 'sellers', 'trades', 'price', 'eqPrice', 'eqTrades', 'efficiency')}},
+        ]},
+        {'code': 'p3w8xe', 'startedAt': '2026-11-18T18:01:00Z', 'endedAt': '2026-11-18T18:50:00Z', 'running': False, 'polls': [
+            {'id': 'words', 'kind': 'words', 'question': 'What moves a price?', 'voters': 21, 'words': [{'word': 'demand', 'count': 9, 'status': 'approved'}]},
+        ]},
+    ]}
+
+
+# A phone's or the presenter window's feed from the session, in place of the
+# server's: phones hear their demo (?demo=…) once, and the presenter window's
+# waits for window.__presenter.onmessage to be called
+FEEDS = """(demos => {
+  window.EventSource = class {
+    constructor(url) {
+      this.readyState = 1
+      if (url.includes('/presenter')) window.__presenter = this
+      const demo = demos[new URLSearchParams(location.search).get('demo')]
+      if (url.includes('/stream') && demo) setTimeout(() => this.onmessage && this.onmessage({ data: JSON.stringify(demo) }), 80)
+    }
+    close() {}
+  }
+})(%s)"""
+
+
+def live_polls(s):
+    page, h = s.page, s.h
+    deck_id = '5b0c7f31-9a2e-4d1c-8c57-2f64a1e9b0d3'
+    h.decks[deck_id] = {**poll_deck(), 'id': deck_id, 'createdAt': '2026-11-20T14:00:00Z', 'updatedAt': '2026-11-20T14:30:00Z'}
+    live = f'/api/presentations/{deck_id}/live'
+    h.extra[f'{live}/start'] = {'sessionId': CODE, 'url': f'/live/{CODE}', 'joinUrl': f'/j/{CODE}', 'maxVoters': 50, 'reviewToken': REVIEW}
+    h.extra[f'{live}/stop'] = {'ok': True}
+    # The presenting window tells the server its slide, and hears who's watching
+    h.extra[f'/api/live/{CODE}/slide'] = {'viewers': 24}
+    h.extra[f'{live}/sessions'] = sample_sessions()
+    qa = {'title': 'Questions?', 'questions': [{'id': f'q{i}', 'text': t, 'votes': n} for i, (t, n) in enumerate(QUESTIONS[:2])]}
+    asked = {'id': 'quiz', 'kind': 'choice', 'question': 'Half the strawberry crop freezes. What happens to the price?', 'options': FROST, 'multiple': False, 'state': 'open', 'quiz': True}
+    number = {'id': 'price', 'kind': 'number', 'question': 'The most you’d pay for a basket of strawberries?', 'min': 0, 'max': 12, 'prefix': '$', 'suffix': '', 'state': 'open', 'quiz': False}
+    init = lambda poll, questions=None: {'type': 'init', 'currentSlide': 1, 'unlocked': [0, 1], 'viewers': 24, 'poll': poll, 'qa': questions}
+    page.context.add_init_script(FEEDS % json.dumps({'quiz': init(asked), 'number': init(number), 'ask': init(None, qa)}))
+    h.extra[f'/api/live/{CODE}/vote'] = lambda method, body: {k: v for k, v in (body or {}).items() if k in ('choices', 'value', 'words')}
+    h.extra[f'/api/live/{CODE}/ask'] = {'id': 'q9', 'status': 'pending'}
+    h.extra[f'/api/live/{CODE}/review'] = {
+        'polls': [{'id': 'words', 'question': 'What moves a price?', 'state': 'open', 'active': False, 'moderate': True, 'voters': 18,
+                   'words': [{'key': w.lower(), 'word': w, 'count': n, 'status': st} for w, n, st in [('demand', 7, 'approved'), ('weather', 4, 'approved'), ('greed', 1, 'pending')]]}],
+        'qa': {'title': 'Questions?', 'moderate': True, 'questions': [
+            {'id': 'q9', 'text': 'Why is the price the same for everyone?', 'votes': 0, 'status': 'pending'},
+            {'id': 'q0', 'text': QUESTIONS[0][0], 'votes': 7, 'status': 'approved'}]}}
+    h.pages[f'/j/{CODE}'] = server_page('join-page')
+    h.pages[f'/m/{CODE}'] = server_page('review-page')
+
+    h.open_editor(page, deck_id)
+    insert = page.get_by_title('Everything else that can go on a slide')
+    canvas = page.locator('.slide-canvas')
+    def panel(text):
+        """Selects the element showing text, clicking where the editor listens, over it."""
+        box = canvas.get_by_text(text, exact=False).first.bounding_box()
+        page.mouse.click(box['x'] + 20, box['y'] + box['height'] / 2)
+    right = (1200, 52, 240, 848)
+
+    # Add a poll: Insert, under Interactive
+    go_slide(page, 9)
+    insert.click()
+    page.wait_for_timeout(300)
+    item = page.get_by_text('Audience poll', exact=True).first
+    item.evaluate("el => el.scrollIntoView({ block: 'center' })")
+    item.click()
+    page.wait_for_timeout(400)
+    last = page.get_by_text('Market game', exact=True).first
+    # The menu scrolled so the Interactive tools are at its top
+    page.get_by_text('Interactive', exact=True).first.evaluate("el => el.scrollIntoView({ block: 'start' })")
+    page.wait_for_timeout(300)
+    poll_box, last_box = item.bounding_box(), last.bounding_box()
+    top = poll_box['y'] + poll_box['height'] + 4
+    kinds = (last_box['x'] - 8, top, 200, last_box['y'] + last_box['height'] + 4 - top)
+    s.shot('add', clip=[insert, item, last], pad=26, min_width=520, pins=[
+        ('insert', insert),
+        ('poll', item.locator('xpath=..')),
+        ('kinds', kinds),
+    ])
+    page.keyboard.press('Escape')
+    page.wait_for_timeout(300)
+
+    # The quiz's settings
+    go_slide(page, 2)
+    panel('Half the strawberry crop')
+    page.wait_for_timeout(500)
+    question = page.get_by_label('Question', exact=True)
+    s.shot('quiz', clip=(200, 98, 1240, 720), pins=[
+        ('question', question),
+        ('answers', [page.get_by_label('Answer A', exact=True), page.get_by_label('Answer C', exact=True)]),
+        ('correct', page.get_by_label('Answer A is correct')),
+        ('votes', page.get_by_label('Show votes')),
+    ])
+
+    # Other kinds of answer: a word cloud's settings
+    go_slide(page, 5)
+    panel('What moves a price?')
+    page.wait_for_timeout(500)
+    approve = page.get_by_text('Approve words before they show', exact=True)
+    s.shot('kinds', clip=(200, 98, 1240, 720), pins=[
+        ('kind', page.get_by_label('Answer with')),
+        ('each', page.get_by_label('Words each person can send')),
+        ('approve', approve),
+        ('cloud', canvas.locator('[data-element-id="words"]')),
+    ])
+
+    # Answers that choose the next slide
+    go_slide(page, 8)
+    panel('What should we look at?')
+    page.wait_for_timeout(500)
+    s.shot('branch', clip=(200, 98, 1240, 720), pins=[
+        ('check', page.get_by_text('Answers choose the next slide', exact=True)),
+        ('goes', [page.get_by_label('Answer A goes to'), page.get_by_label('Answer B goes to')]),
+        ('slide', canvas.locator('[data-element-id="next"]')),
+    ])
+
+    # Start Live Present
+    go_slide(page, 2)
+    present_menu(page)
+    start = page.get_by_text('Live Present', exact=True)
+    results = page.get_by_text('Poll results…', exact=True)
+    s.shot('start', clip=[page.get_by_title('Present options'), start, results, page.get_by_text('Practice Talk', exact=True)], pad=22, min_width=420, pins=[
+        ('arrow', page.get_by_title('Present options')),
+        ('live', start),
+        ('results', results),
+    ])
+    with page.expect_popup() as popped:
+        start.click()
+    win = popped.value
+    win.set_viewport_size({'width': 1280, 'height': 720})
+    win.wait_for_load_state()
+    win.wait_for_timeout(3500)
+    deck = next(f for f in win.frames if f.evaluate('() => !!(window.Reveal && document.querySelector(".reveal"))'))
+    say = lambda data: win.evaluate('data => window.__presenter.onmessage({ data: JSON.stringify(data) })',
+                                    {'type': 'results', 'viewers': 24, **data})
+    s.page = win
+
+    # The quiz's votes arriving
+    deck.evaluate('() => Reveal.slide(1)')
+    win.wait_for_timeout(900)
+    say({'polls': [{'id': 'quiz', 'state': 'open', 'counts': [17, 4, 2], 'voters': 23}]})
+    win.wait_for_timeout(900)
+    current = deck.locator('section.present')
+    s.shot('votes', pins=[
+        ('join', current.locator('.pp-poll-join')),
+        ('badge', win.locator('.pp-live-code').locator('xpath=..')),
+        ('bars', [current.locator('.pp-poll-option').first, current.locator('.pp-poll-option').last]),
+        ('status', current.locator('.pp-poll-status')),
+    ])
+
+    # The answers on a graph
+    say({'polls': [{'id': 'price', 'state': 'closed', 'values': PAID, 'voters': len(PAID)}]})
+    deck.evaluate('() => Reveal.slide(3)')
+    win.wait_for_timeout(1500)
+    frame = current.locator('iframe[data-graph-id="curve"]')
+    box = frame.bounding_box()
+    at = lambda x, y, w, hh: (box['x'] + box['width'] * x, box['y'] + box['height'] * y, box['width'] * w, box['height'] * hh)
+    s.shot('graph', pins=[
+        ('price', at(0.012, 0.012, 0.105, 0.085)),
+        ('curve', at(0.03, 0.135, 0.895, 0.645)),
+        ('count', at(0.68, 0.86, 0.315, 0.075)),
+    ])
+
+    # A market, revealed
+    deck.evaluate('() => Reveal.slide(5, 0, 1)')
+    win.wait_for_timeout(600)
+    say({'polls': [sample_market()]})
+    win.wait_for_timeout(1200)
+    market = current.locator('.pp-market')
+    s.shot('market', pins=[
+        ('key', current.locator('.pp-market-key')),
+        ('price', market.locator('svg text').filter(has_text='Price')),
+        ('equilibrium', market.locator('svg text').filter(has_text='Equilibrium')),
+        ('status', current.locator('.pp-poll-status')),
+    ])
+    s.page = page
+    win.close()
+    page.get_by_role('button', name='Stop', exact=True).click()
+    page.wait_for_timeout(500)
+
+    # Past sessions, and their CSV file
+    present_menu(page)
+    page.get_by_text('Poll results…', exact=True).click()
+    dialog = page.get_by_role('dialog', name='Poll results')
+    download = dialog.get_by_role('button', name='Download CSV')
+    download.wait_for()
+    page.wait_for_timeout(500)
+    s.shot('results', clip=dialog, pins=[
+        ('sessions', dialog.get_by_role('listbox', name='Sessions')),
+        ('answers', dialog.locator('section').first),
+        ('csv', download),
+    ])
+
+    # Phones answering, side by side
+    def phones(path, *frames, height=640):
+        h.pages[path] = ('<!doctype html><body style="margin:0;background:#eceae3;display:flex;gap:36px;padding:30px 36px">'
+                         + ''.join(f'<iframe id="{i}" src="{src}" style="width:340px;height:{height}px;border:10px solid #1f1f22;border-radius:36px;background:#f4f3ef"></iframe>'
+                                   for i, src in frames) + '</body>')
+        page.goto(f'{ORIGIN}{path}')
+        page.wait_for_timeout(1200)
+        return [page.frame_locator(f'#{i}') for i, _ in frames]
+
+    quiz, guess = phones('/__phones', ('quiz', f'/j/{CODE}?demo=quiz'), ('guess', f'/j/{CODE}?demo=number'))
+    quiz.get_by_role('button', name='It rises').click()
+    quiz.get_by_text('Your answer is in', exact=False).wait_for()
+    guess.locator('input[type=number]').fill('6.50')
+    page.wait_for_timeout(500)
+    s.shot('phones', clip=(0, 0, 804, 720), pins=[
+        ('options', [quiz.get_by_role('button', name='It rises'), quiz.get_by_role('button', name='It stays the same')]),
+        ('sent', quiz.locator('#note')),
+        ('number', [guess.locator('.amount'), guess.get_by_role('button', name='Send answer')]),
+    ])
+
+    asker, review = phones('/__review', ('asker', f'/j/{CODE}?demo=ask'), ('review', f'/m/{CODE}#{REVIEW}'), height=750)
+    asker.get_by_label('Your question').fill('Why is the price the same for everyone?')
+    asker.get_by_role('button', name='Ask', exact=True).click()
+    asker.get_by_text('It shows once the presenter approves it.').wait_for()
+    review.get_by_role('button', name='Answered ' + QUESTIONS[0][0]).wait_for()
+    page.wait_for_timeout(500)
+    s.shot('review', clip=(0, 0, 804, 830), pins=[
+        ('ask', [asker.get_by_label('Your question'), asker.get_by_role('button', name='Ask', exact=True)]),
+        ('waiting', asker.locator('.questions li.waiting')),
+        ('approve', [review.get_by_role('button', name='Approve Why is the price the same for everyone?'), review.get_by_role('button', name='Hide Why is the price the same for everyone?')]),
+        ('answered', review.get_by_role('button', name='Answered ' + QUESTIONS[0][0])),
+    ])
+
+
 TUTORIALS = {
     'first-talk': first_talk,
     'citations': citations,
     'present-share': present_share,
+    'live-polls': live_polls,
     'custom-themes': custom_themes,
     'collaborators': collaborators,
 }

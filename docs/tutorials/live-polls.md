@@ -47,7 +47,7 @@ The slide shows how many words are waiting. With approval off, words show as the
 
 ## Letting the audience choose the next slide
 
-A poll's answers can each lead to a slide, such as two topics to explore. Add a poll after the slides it can lead to, tick **Answers choose the next slide**, and pick a slide under **Goes to** for each answer.
+A poll's answers can each lead to a slide, such as two topics to explore. Make the slides it can lead to, tick **Answers choose the next slide** on the poll, and pick a slide under **Goes to** for each answer.
 
 In Live Present, the first click closes voting and marks the winner; the next goes to its slide. Ties go to the first of them. Presented any other way, clicking an answer goes to its slide, so a shared presentation can be explored at the reader's pace.
 

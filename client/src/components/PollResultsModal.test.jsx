@@ -31,7 +31,7 @@ describe('poll results', () => {
     await act(async () => createRoot(el).render(<PollResultsModal presentationId="deck" onClose={() => {}} />))
     expect(el.querySelectorAll('[role="option"]')).toHaveLength(1)
     const text = el.textContent
-    for (const part of ['4 buyers and 4 sellers · 3 trades at $5.5', 'made 96% of the possible gains', '8 orders', '1 question from 1 person', '▲ 4', 'Why?', 'answered', '7 polls', '18 answers', 'Apple', 'Median $5', 'from $4 to $6', 'Average 4.5', 'from 1 (No) to 5 (Yes)', 'orbit ×2', 'hidden', 'No answers.']) expect(text).toContain(part)
+    for (const part of ['4 buyers and 4 sellers · 3 trades at $5.50', 'made 96% of the possible gains', '8 orders', '1 question from 1 person', '▲ 4', 'Why?', 'answered', '7 polls', '18 answers', 'Apple', 'Median $5', 'from $4 to $6', 'Average 4.5', 'from 1 (No) to 5 (Yes)', 'orbit ×2', 'hidden', 'No answers.']) expect(text).toContain(part)
     URL.createObjectURL = vi.fn(() => 'blob:x')
     URL.revokeObjectURL = vi.fn()
     await act(async () => { [...el.querySelectorAll('button')].find(b => b.textContent.trim() === 'Download CSV').click() })

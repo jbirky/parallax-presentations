@@ -213,6 +213,12 @@ describe('a choice between slides, a Q&A and a market', () => {
     const shown = parse(pollMarkup(model, { state: 'revealed', voters: 4, market, join }))
     expect(shown.querySelectorAll('path[stroke-dasharray]')).toHaveLength(2)
     expect(shown.querySelector('svg').textContent).toContain('Equilibrium $5.50')
+    // However close the two prices, their names sit on either side of the lines
+    for (const price of [5.25, 5.75]) {
+      const doc = parse(pollMarkup(model, { state: 'revealed', voters: 4, market: { ...market, price }, join }))
+      const at = word => Number([...doc.querySelectorAll('svg text')].find(t => t.textContent.startsWith(word)).getAttribute('y'))
+      expect((price < market.eqPrice ? 1 : -1) * (at('Price') - at('Equilibrium'))).toBeGreaterThan(15)
+    }
     expect(shown.querySelector('.pp-poll-status').textContent).toBe('2 trades of 2 possible · 100% of the possible gains')
     expect(pollRows(model, 'market', { ...market, state: 'closed' }, pollStats)).toEqual({ quantity: [1, 2], bid: [8, 6], ask: [3, 5], value: [null, null], cost: [null, null] })
     expect(pollRows(model, 'market', { ...market, state: 'revealed' }, pollStats).value).toEqual([9, 7])

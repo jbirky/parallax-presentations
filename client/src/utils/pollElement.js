@@ -411,8 +411,10 @@ export function pollMarkup(poll, view) {
     const y = p => top + (1 - (p - poll.min) / (poll.max - poll.min)) * (H - top - bottom)
     const step = (list, color, dashed) => (list.length ? '<path d="' + list.map((p, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(p) + 'L' + x(i + 1) + ' ' + y(p)).join('') + '" fill="none" stroke="' + color + '" stroke-width="' + (dashed ? 2 : 3.5) + '"' + (dashed ? ' stroke-dasharray="6 5"' : '') + ' stroke-linejoin="round"/>' : '')
     const level = (p, color, text, above) => (typeof p === 'number' ? '<line x1="' + left + '" x2="' + (W - right) + '" y1="' + y(p) + '" y2="' + y(p) + '" stroke="' + color + '" stroke-width="1.5" stroke-dasharray="2 4"/><text x="' + (W - right - 4) + '" y="' + (y(p) + (above ? -5 : 15)) + '" text-anchor="end" font-size="14" font-weight="700" fill="' + color + '">' + esc(text) + '</text>' : '')
+    // Demand blue and supply orange, as the phones have buyers and sellers: a
+    // theme's accent can be the orange itself
+    const demand = '#1c7ed6'
     const supply = '#e8590c'
-    const demand = accent
     const price = typeof m.price === 'number' ? m.price : null
     const eq = revealed && typeof m.eqPrice === 'number' ? m.eqPrice : null
     const axis = '<g stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" fill="none"><path d="M' + left + ' ' + top + 'V' + (H - bottom) + 'H' + (W - right) + '"/></g>'
@@ -423,8 +425,9 @@ export function pollMarkup(poll, view) {
     return '<div class="pp-market" style="flex:1;min-height:5em;display:flex;flex-direction:column;gap:0.2em' + (v.sample ? ';opacity:0.55' : '') + '">'
       + '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" style="flex:1;min-height:0;width:100%" role="img" aria-label="Supply and demand">' + axis
       + step(values, demand, true) + step(costs, supply, true) + step(bids, demand) + step(asks, supply)
-      + level(price, 'currentColor', 'Price ' + cash(price || 0), true)
-      + level(eq, '#1f9d63', 'Equilibrium ' + cash(eq || 0), false)
+      // The higher of the two lines is named above it and the other below
+      + level(price, 'currentColor', 'Price ' + cash(price || 0), !(eq > price))
+      + level(eq, '#1f9d63', 'Equilibrium ' + cash(eq || 0), price !== null && eq > price)
       + '</svg>' + key + '</div>'
   }
   const answers = v.voters == null ? '' : v.voters + (v.voters === 1 ? ' answer' : ' answers')

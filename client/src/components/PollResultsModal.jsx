@@ -12,6 +12,8 @@ const when = session => new Date(session.startedAt)
   .toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
 const answers = n => `${n} ${n === 1 ? 'answer' : 'answers'}`
 const round = n => Number(n.toFixed(2)).toLocaleString('en-US')
+// A price, with both of its cents or neither, as the market's slide writes it
+const cents = n => Number(n).toLocaleString('en-US', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 })
 
 function Bar({ label, count, most, right }) {
   return (
@@ -38,7 +40,7 @@ function Results({ poll }) {
   }
   if (!poll.voters) return <p className="dim">No answers.</p>
   if (poll.kind === 'market') {
-    const amount = n => `${poll.prefix || ''}${round(n)}${poll.suffix || ''}`
+    const amount = n => `${poll.prefix || ''}${cents(n)}${poll.suffix || ''}`
     return (
       <>
         <p>{poll.buyers} buyers and {poll.sellers} sellers · {poll.trades} {poll.trades === 1 ? 'trade' : 'trades'}{poll.price !== null && <> at <b>{amount(poll.price)}</b></>}</p>

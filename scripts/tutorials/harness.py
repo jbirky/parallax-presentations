@@ -54,6 +54,8 @@ class Harness:
         self.decks = {}
         # Answers for paths this file doesn't know: {path: body} or {path: fn(method, body)}
         self.extra = {}
+        # Pages the server draws itself, as HTML, by path
+        self.pages = {}
         self.calls = []
 
     def api(self, method, path, body):
@@ -100,6 +102,8 @@ class Harness:
                 body = None
             self.calls.append((req.method, path))
             return route.fulfill(status=200, content_type='application/json', body=json.dumps(self.api(req.method, path, body)))
+        if path in self.pages:
+            return route.fulfill(status=200, body=self.pages[path], content_type='text/html; charset=utf-8')
         f = self.build / path.lstrip('/')
         if not f.is_file():
             f = self.build / 'index.html'
