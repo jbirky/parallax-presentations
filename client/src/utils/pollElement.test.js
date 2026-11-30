@@ -170,6 +170,55 @@ describe('a rating and a word cloud', () => {
   })
 })
 
+const choose = { id: 'next', type: 'poll', width: 800, height: 340, question: 'Which next?', options: ['Optics', 'Orbits'], correct: [0], multiple: true, goTo: ['s3', 's2'] }
+const qa = { id: 'ask', type: 'poll', width: 800, height: 340, kind: 'qa', question: 'Questions?' }
+const stall = { id: 'm1', type: 'poll', width: 800, height: 400, kind: 'market', question: 'Strawberries', min: 1, max: 10, prefix: '$' }
+
+describe('a choice between slides, a Q&A and a market', () => {
+  it('lead each option to a slide, with one answer each and none right', () => {
+    expect(pollModel(choose)).toMatchObject({ goTo: ['s3', 's2'], correct: [], multiple: false })
+    expect(pollModel({ ...choose, goTo: [null, ''] }).goTo).toBeUndefined()
+    expect(pollSteps(choose, 'presenter')).toEqual({ closeAt: 1, goAt: 2 })
+    expect(pollSteps(choose)).toEqual({})
+    const closed = parse(pollMarkup(pollModel(choose), { state: 'closed', counts: [1, 3], voters: 4 }))
+    expect(closed.querySelector('[data-winner]').getAttribute('data-go')).toBe('s2')
+    expect(closed.querySelector('[data-winner] .pp-poll-arrow').textContent).toBe('Next →')
+    expect(parse(pollMarkup(pollModel(choose), {})).querySelector('.pp-poll-status').textContent).toBe('Click an answer to go to its slide')
+    expect(pollDeckHtml(choose, { viewer: true, joinUrl: join.url })).not.toContain('data-go')
+  })
+
+  it('show questions, the most upvoted first, as many as fit', () => {
+    expect(pollSteps(qa, 'presenter')).toEqual({})
+    const questions = Array.from({ length: 12 }, (_, i) => ({ text: i ? `question ${i}` : '<b>first</b>', votes: 12 - i }))
+    const doc = parse(pollMarkup(pollModel(qa), { state: 'open', questions, pending: 2, box: [800, 340], join }))
+    expect(doc.querySelector('.pp-qa-item').textContent).toBe('▲ 12<b>first</b>')
+    expect(doc.querySelector('b b')).toBeNull()
+    expect(doc.querySelectorAll('.pp-qa-item').length).toBeLessThan(12)
+    expect(doc.querySelector('.pp-qa-more').textContent).toBe(`+ ${12 - doc.querySelectorAll('.pp-qa-item').length} more`)
+    expect(doc.querySelector('.pp-poll-status').textContent).toBe('2 waiting for approval')
+  })
+
+  it('keep a market’s orders sealed, then show its price and, revealed, the true values', () => {
+    const model = pollModel({ ...stall, showResults: 'live' })
+    expect(model.showResults).toBe('closed')
+    expect(pollSteps(stall, 'presenter')).toEqual({ closeAt: 1, revealAt: 2 })
+    expect(pollSteps(stall)).toEqual({})
+    const open = parse(pollMarkup(model, { state: 'open', voters: 3, market: { buyers: 2, sellers: 1 }, join }))
+    expect(open.querySelector('.pp-market-open').textContent).toContain('3 orders in2 buyers · 1 sellers')
+    expect(open.querySelector('.pp-market')).toBeNull()
+    const market = { bids: [6, 8], asks: [3, 5], buyerValues: [9, 7], sellerCosts: [2, 4], price: 5.5, trades: 2, eqPrice: 5.5, eqTrades: 2, efficiency: 1 }
+    const closed = parse(pollMarkup(model, { state: 'closed', voters: 4, market, join }))
+    expect(closed.querySelector('.pp-poll-status').textContent).toBe('Market closed · price $5.50 · 2 trades')
+    expect(closed.querySelectorAll('path[stroke-dasharray]')).toHaveLength(0)
+    const shown = parse(pollMarkup(model, { state: 'revealed', voters: 4, market, join }))
+    expect(shown.querySelectorAll('path[stroke-dasharray]')).toHaveLength(2)
+    expect(shown.querySelector('svg').textContent).toContain('Equilibrium $5.50')
+    expect(shown.querySelector('.pp-poll-status').textContent).toBe('2 trades of 2 possible · 100% of the possible gains')
+    expect(pollRows(model, 'market', { ...market, state: 'closed' }, pollStats)).toEqual({ quantity: [1, 2], bid: [8, 6], ask: [3, 5], value: [null, null], cost: [null, null] })
+    expect(pollRows(model, 'market', { ...market, state: 'revealed' }, pollStats).value).toEqual([9, 7])
+  })
+})
+
 describe('polls in a presented deck', () => {
   const markers = html => [...parse(html).querySelectorAll('[data-poll-step]')].map(m => `${m.getAttribute('data-poll-step')}:${m.getAttribute('data-poll-step-at')}`)
 
@@ -209,7 +258,10 @@ describe('polls in a presented deck', () => {
     const handlers = {}
     const slides = () => [...win.document.querySelectorAll('.slides > section')]
     let at = 0
-    win.Reveal = { on: (name, fn) => { handlers[name] = fn }, isReady: () => true, getCurrentSlide: () => slides()[at] }
+    win.Reveal = {
+      on: (name, fn) => { handlers[name] = fn }, isReady: () => true, getCurrentSlide: () => slides()[at],
+      getIndices: slide => ({ h: slides().indexOf(slide), v: 0 }), slide: vi.fn(h => { at = h }),
+    }
     const parent = { postMessage: vi.fn() }
     Object.defineProperty(win, 'parent', { value: parent, configurable: true })
     new Function('window', pollDeckScript(presentation, live, live?.join ? pollGraphs(presentation) : []))(win)
@@ -220,7 +272,7 @@ describe('polls in a presented deck', () => {
     }
     const say = (data, source = parent) => { const e = new win.MessageEvent('message', { data }); Object.defineProperty(e, 'source', { value: source }); win.dispatchEvent(e) }
     const go = i => { at = i; handlers.slidechanged() }
-    return { win, parent, box, step, say, go }
+    return { win, parent, box, step, say, go, handlers, slides }
   }
 
   it('tell the presenter’s window which poll is showing, in what state, and draw the votes it sends back', () => {
@@ -246,6 +298,35 @@ describe('polls in a presented deck', () => {
     t.say({ type: 'parallax-poll-results', id: 'w1', words: [{ word: 'orbit', count: 2 }], pending: 1, voters: 3, state: 'open' })
     expect(t.box('w1').querySelector('.pp-poll-word').textContent).toBe('orbit')
     expect(t.box('w1').textContent).toContain('1 waiting for approval')
+  })
+
+  const three = poll => ({ title: 'Talk', theme: 'white', slides: [{ id: 's1', elements: [poll] }, { id: 's2', elements: [] }, { id: 's3', elements: [] }] })
+
+  it('goes to the winning option’s slide at the click after voting closes', async () => {
+    const t = run(three(choose), { join })
+    t.say({ type: 'parallax-poll-results', id: 'next', counts: [1, 2], voters: 3, state: 'open' })
+    const marker = t.slides()[0].querySelector('[data-poll-go]')
+    expect(marker.getAttribute('data-poll-step-at')).toBe('2')
+    t.handlers.fragmentshown({ fragment: marker, fragments: [marker] })
+    await vi.waitFor(() => expect(t.win.Reveal.slide).toHaveBeenCalledWith(1, 0))
+    // no votes, no move
+    const quiet = run(three(choose), { join })
+    quiet.handlers.fragmentshown({ fragments: [quiet.slides()[0].querySelector('[data-poll-go]')] })
+    await new Promise(resolve => setTimeout(resolve, 20))
+    expect(quiet.win.Reveal.slide).not.toHaveBeenCalled()
+  })
+
+  it('goes to a clicked option’s slide outside a live session', async () => {
+    const t = run(three(choose))
+    t.box('next').querySelector('[data-go="s3"] span').dispatchEvent(new t.win.Event('click', { bubbles: true }))
+    await vi.waitFor(() => expect(t.win.Reveal.slide).toHaveBeenCalledWith(2, 0))
+  })
+
+  it('draws a Q&A’s questions as they’re sent, and doesn’t open it for votes', () => {
+    const t = run(deck(qa), { join })
+    expect(t.parent.postMessage).toHaveBeenLastCalledWith({ type: 'parallax-poll', poll: null }, '*')
+    t.say({ type: 'parallax-qa', questions: [{ text: 'Why?', votes: 3 }], pending: 0 })
+    expect(t.box('ask').querySelector('.pp-qa-item').textContent).toBe('▲ 3Why?')
   })
 
   it('gives the graphs that plot a poll its answers as they come', () => {

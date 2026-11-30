@@ -7,7 +7,7 @@ const { describe, it, before, after } = require('node:test')
 const assert = require('node:assert/strict')
 const { EventEmitter } = require('events')
 const { DB, DB_UNVERIFIED, startCloudServer, until } = require('./helpers')
-const { createLiveSessions, cleanPoll, publicPoll, LiveError } = require('../services/live-sessions')
+const { createLiveSessions, cleanPoll, publicPoll, clearing, LiveError } = require('../services/live-sessions')
 const joinPage = require('../services/join-page')
 const reviewPage = require('../services/review-page')
 const { resultsCsv } = require('../services/live-results')
@@ -18,6 +18,8 @@ const guess = { id: 'n1', kind: 'number', question: 'The most you’d pay for a 
 const phone = n => `voter-${String(n).padStart(12, '0')}`
 const rating = { id: 'r1', kind: 'rating', question: 'How clear was that?', min: 1, max: 5, lowLabel: 'Not at all', highLabel: 'Very' }
 const words = { id: 'w1', kind: 'words', question: 'One word for today?', maxAnswers: 2, moderate: true }
+const stall = { id: 'm1', kind: 'market', question: 'Strawberries', min: 1, max: 10, prefix: '$', suffix: '' }
+const asking = { id: 'qa1', title: 'Questions?', moderate: true }
 const refused = (status, words) => err => err instanceof LiveError && err.status === status && words.test(err.message)
 
 // A stream's response, keeping what's written to it
@@ -64,7 +66,7 @@ describe('a poll', () => {
 
 describe('a live session, in memory', () => {
   let live
-  before(() => { live = createLiveSessions({ pingMs: 15, pushMs: 30 }) })
+  before(() => { live = createLiveSessions({ pingMs: 15, pushMs: 30, questionsMs: 20 }) })
   after(() => live.close())
   const start = plan => live.start({ presentationId: 'deck', userId: 'me', plan })
 
@@ -117,7 +119,7 @@ describe('a live session, in memory', () => {
     const viewer = fakeStream(), presenter = fakeStream()
     live.watch(s, viewer.req, viewer.res)
     live.present(s, presenter.req, presenter.res)
-    assert.deepEqual(viewer.last('init'), { type: 'init', currentSlide: 0, unlocked: [0], viewers: 1, poll: null })
+    assert.deepEqual(viewer.last('init'), { type: 'init', currentSlide: 0, unlocked: [0], viewers: 1, poll: null, qa: null })
     await live.setPoll(s, quiz, 'open')
     assert.equal(viewer.last('poll').poll.question, quiz.question)
     assert.equal('correct' in viewer.last('poll').poll, false)
@@ -226,15 +228,86 @@ describe('a live session, in memory', () => {
     const csv = resultsCsv(polls)
     assert.equal(csv.charCodeAt(0), 0xfeff)
     assert.deepEqual(csv.slice(1).trimEnd().split('\r\n'), [
-      'question_number,question,type,answer,review',
-      `1,"Pick, ""one""",options,'=SUM(A1),`,
-      '1,"Pick, ""one""",options,Pear,',
-      `2,'-How low?,number,-4,`,
-      `2,'-How low?,number,3,`,
-      `3,Word?,words,'+1,pending`,
-      '3,Word?,words,ant,pending',
-      '3,Word?,words,Zed,approved',
+      'question_number,question,type,answer,review,upvotes,private_value',
+      `1,"Pick, ""one""",options,'=SUM(A1),,,`,
+      '1,"Pick, ""one""",options,Pear,,,',
+      `2,'-How low?,number,-4,,,`,
+      `2,'-How low?,number,3,,,`,
+      `3,Word?,words,'+1,pending,,`,
+      '3,Word?,words,ant,pending,,',
+      '3,Word?,words,Zed,approved,,',
     ])
+  })
+
+  it('matches a market’s highest offers with its lowest prices, at a price in the middle', () => {
+    assert.deepEqual(clearing([5, 8, 4], [3, 6, 4.5]), { trades: 2, price: 4.75 })
+    assert.deepEqual(clearing([9, 8, 7], [2, 3, 4]), { trades: 3, price: 5.5 })
+    assert.deepEqual(clearing([5, 5], [3, 6]), { trades: 1, price: 5 })
+    assert.deepEqual(clearing([2], [3]), { trades: 0, price: null })
+    assert.deepEqual(clearing([], [3]), { trades: 0, price: null })
+  })
+
+  it('makes phones buyers and sellers in turn, keeps their offers within their values, and says what they earned', async () => {
+    const s = await start()
+    await assert.rejects(live.trade(s, { poll: 'm1', voter: phone(1) }), refused(404, /no such market/))
+    await live.setPoll(s, stall, 'open')
+    const parts = []
+    for (let n = 1; n <= 6; n++) parts.push(await live.trade(s, { poll: 'm1', voter: phone(n) }))
+    assert.deepEqual(parts.map(p => p.role), ['buyer', 'seller', 'buyer', 'seller', 'buyer', 'seller'])
+    assert.ok(parts.every(p => p.value >= 1 && p.value <= 10 && p.order === null))
+    // spread over the range, so no two of a kind alike
+    for (const role of ['buyer', 'seller']) assert.equal(new Set(parts.filter(p => p.role === role).map(p => p.value)).size, 3)
+    // the same part again
+    assert.deepEqual(await live.trade(s, { poll: 'm1', voter: phone(1) }), parts[0])
+    const order = (n, value) => live.vote(s, { poll: 'm1', voter: phone(n), value })
+    await assert.rejects(order(1, parts[0].value + 0.1), refused(400, /up to your value/))
+    await assert.rejects(order(2, parts[1].value - 0.1), refused(400, /from your cost/))
+    await assert.rejects(order(9, 5), refused(409, /Get your part/))
+    // everyone offers their own value or cost
+    for (let n = 1; n <= 6; n++) await order(n, parts[n - 1].value)
+    assert.deepEqual(Object.keys(live.view(s).poll).sort(), ['buyers', 'id', 'sellers', 'state', 'voters'])
+    assert.equal('price' in publicPoll(s.polls.get('m1')), false)
+
+    await live.setPoll(s, stall, 'closed')
+    const closed = live.view(s).poll
+    assert.equal(closed.bids.length, 3)
+    assert.equal('buyerValues' in closed, false)
+    const mine = await live.trade(s, { poll: 'm1', voter: phone(1) })
+    assert.equal(mine.price, closed.price)
+    if (mine.traded) assert.equal(mine.profit, Math.round((parts[0].value - closed.price) * 100) / 100)
+    await assert.rejects(live.trade(s, { poll: 'm1', voter: phone(8) }), refused(409, /closed/))
+    await live.setPoll(s, stall, 'revealed')
+    const shown = live.view(s).poll
+    assert.equal(shown.efficiency, shown.eqTrades ? 1 : null)
+    assert.equal(shown.eqPrice, closed.price)
+  })
+
+  it('takes questions all session, shows them once approved, the most upvoted first, until answered', async () => {
+    const s = await live.start({ presentationId: 'deck', userId: 'me', plan: 'free', qa: asking })
+    const viewer = fakeStream()
+    live.watch(s, viewer.req, viewer.res)
+    assert.deepEqual(viewer.last('init').qa, { title: 'Questions?', questions: [] })
+    const first = await live.ask(s, { voter: phone(1), text: '  Why is the\nsky  blue? ' })
+    const second = await live.ask(s, { voter: phone(2), text: 'And at sunset?' })
+    assert.equal(first.status, 'pending')
+    assert.deepEqual(live.view(s).qa, { questions: [], pending: 2 })
+    await assert.rejects(live.upvote(s, { voter: phone(3), question: first.id }), refused(409, /isn’t up/))
+    await live.review(s, { questions: [first.id, second.id, 'nope'], status: 'approved' })
+    await live.upvote(s, { voter: phone(3), question: second.id })
+    await live.upvote(s, { voter: phone(3), question: second.id })
+    assert.deepEqual(await live.upvote(s, { voter: phone(4), question: second.id }), { votes: 2, on: true })
+    assert.deepEqual(await live.upvote(s, { voter: phone(4), question: second.id, on: false }), { votes: 1, on: false })
+    assert.deepEqual(live.view(s).qa.questions, [{ text: 'And at sunset?', votes: 1 }, { text: 'Why is the sky blue?', votes: 0 }])
+    await until(() => viewer.last('qa')?.qa.questions.length === 2 && viewer.last('qa').qa.questions[0].votes === 1, 'the phones to hear')
+    assert.equal(viewer.sent.some(t => t.includes(phone(1))), false)
+    await live.review(s, { questions: [second.id], status: 'answered' })
+    assert.deepEqual(live.view(s).qa.questions.map(q => q.text), ['Why is the sky blue?'])
+    await until(() => viewer.last('qa').qa.questions.at(-1).answered, 'the answered one to be marked')
+    for (const bad of [{ text: ' ' }, { text: 'x'.repeat(281) }, {}]) await assert.rejects(live.ask(s, { voter: phone(5), ...bad }), LiveError)
+    for (let n = 0; n < 5; n++) await live.ask(s, { voter: phone(6), text: `q${n}` })
+    await assert.rejects(live.ask(s, { voter: phone(6), text: 'one more' }), refused(429, /waiting or showing already/))
+    // a session of a deck without a Q&A takes none
+    await assert.rejects(live.ask(await start(), { voter: phone(1), text: 'Hi?' }), refused(404, /no questions/))
   })
 
   it('tells the presenter of every poll with news, whichever is open', async () => {
@@ -369,6 +442,39 @@ describe('live polls over the server', { skip: DB ? false : 'TEST_DATABASE_URL i
     await phoneFeed.next(e => e.type === 'ended', 'the end')
     assert.equal((await call(null, 'GET', `${at}/status`)).status, 404)
     assert.equal((await vote(1, [0])).status, 404)
+  })
+
+  it('keeps questions, upvotes and market parts across a restart, and gives them back in the results', async () => {
+    const asked = await t.createDeck(owner, 'Market talk', {
+      slides: [{ id: 's1', elements: [{ type: 'poll', x: 0, y: 0, width: 800, height: 400, ...stall }, { id: 'qa1', type: 'poll', kind: 'qa', question: 'Ask me', x: 0, y: 0, width: 400, height: 300 }] }],
+    })
+    const started = (await call(owner, 'POST', `/api/presentations/${asked}/live/start`)).body
+    const at = `/api/live/${started.sessionId}`
+    await call(owner, 'POST', `${at}/poll`, { poll: stall, state: 'open' })
+    const part = (await call(null, 'POST', `${at}/market`, { poll: 'm1', voter: phone(1) })).body
+    assert.equal(part.role, 'buyer')
+    assert.equal((await call(null, 'POST', `${at}/vote`, { poll: 'm1', voter: phone(1), value: part.value })).status, 200)
+    const q = (await call(null, 'POST', `${at}/ask`, { voter: phone(2), text: 'Who sets the price?' })).body
+    const review = body => fetch(t.base + `${at}/review`, { method: 'POST', headers: { 'X-Review-Token': started.reviewToken, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    assert.equal((await review({ questions: [q.id], status: 'approved' })).status, 200)
+    assert.equal((await call(null, 'POST', `${at}/upvote`, { voter: phone(3), question: q.id })).status, 200)
+
+    const restarted = createLiveSessions({ storage })
+    const again = await restarted.get(started.sessionId)
+    assert.deepEqual(restarted.view(again).qa, { questions: [{ text: 'Who sets the price?', votes: 1 }], pending: 0 })
+    assert.deepEqual(await restarted.trade(again, { poll: 'm1', voter: phone(1) }), { ...part, order: part.value })
+    assert.equal((await restarted.trade(again, { poll: 'm1', voter: phone(4) })).role, 'seller')
+    restarted.close()
+
+    await call(owner, 'POST', `/api/presentations/${asked}/live/stop`, { sessionId: started.sessionId })
+    const { sessions } = (await call(owner, 'GET', `/api/presentations/${asked}/live/sessions`)).body
+    const session = sessions.find(s => s.code === started.sessionId)
+    assert.deepEqual(session.polls.map(p => [p.kind, p.question]), [['market', 'Strawberries'], ['qa', 'Ask me']])
+    assert.deepEqual([session.polls[0].buyers, session.polls[0].trades], [1, 0])
+    assert.deepEqual(session.polls[1].questions, [{ text: 'Who sets the price?', votes: 1, status: 'approved' }])
+    const file = await (await fetch(`${t.base}/api/presentations/${asked}/live/sessions/${started.sessionId}/results.csv`, { headers: { 'X-Test-User': owner } })).text()
+    assert.ok(file.includes(`1,Strawberries,market buyer,${part.value},,,${part.value}`), file)
+    assert.ok(file.includes('2,Ask me,question,Who sets the price?,approved,1,'), file)
   })
 
   it('lets the review page’s token holder review words, and the owner read a session’s results afterwards', async () => {

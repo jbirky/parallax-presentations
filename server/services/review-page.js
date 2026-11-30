@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// The page a presenter reviews a word cloud's words on (/m/<code>#<token>):
+// The page a presenter reviews a word cloud's words and a Q&A's questions on
+// (/m/<code>#<token>):
 // private to whoever has the link, on the presenting computer or a phone, with
 // no sign-in. The token stays in the address's fragment, which browsers don't
 // send; the page sends it with each request (services/live-sessions.js).
@@ -55,33 +56,36 @@ function reviewClient(win) {
     }).catch(() => { say('Reconnecting…'); again(5000) })
   }
 
-  function decide(poll, words, status) {
+  // `body` says which words or questions, and what's said of them
+  function decide(body) {
     say('')
     win.fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Review-Token': token },
-      body: JSON.stringify({ poll: poll, words: words, status: status }),
+      body: JSON.stringify(body),
     }).then(res => res.json().then(data => {
       if (!res.ok) throw new Error(data.error)
       render(data)
     })).catch(err => say(err.message || 'That didn’t send. Try again.', 'bad'))
   }
 
-  function group(poll, title, words, actions, extra) {
-    if (!words.length) return null
+  // A list of words or questions, `items` as { text, note }, each with
+  // `actions` ([label, status, kind]); `send(item, status)` says it
+  function group(title, items, actions, send, extra) {
+    if (!items.length) return null
     const section = el('section')
     const head = el('div', undefined, 'head')
-    head.append(el('h3', title + ' (' + words.length + ')'))
+    head.append(el('h3', title + ' (' + items.length + ')'))
     if (extra) head.append(extra)
     const list = el('ul')
-    words.forEach(w => {
+    items.forEach(item => {
       const row = el('li')
-      const text = el('span', w.word, 'word')
-      if (w.count > 1) text.append(el('small', ' ×' + w.count))
+      const text = el('span', item.text, 'word')
+      if (item.note) text.append(el('small', ' ' + item.note))
       row.append(text)
       actions.forEach(a => {
-        const b = button(a[0], a[2], () => decide(poll.id, [w.key], a[1]))
-        b.setAttribute('aria-label', a[0] + ' ' + w.word)
+        const b = button(a[0], a[2], () => send(item, a[1]))
+        b.setAttribute('aria-label', a[0] + ' ' + item.text)
         row.append(b)
       })
       list.append(row)
@@ -90,12 +94,32 @@ function reviewClient(win) {
     return section
   }
 
+  // The Q&A: waiting, showing, answered and hidden questions
+  function questions(qa) {
+    const block = el('article')
+    block.append(el('h2', qa.title))
+    block.append(el('p', 'Q&A' + (qa.moderate ? '' : ' · questions show as they arrive'), 'when'))
+    const items = status => qa.questions.filter(q => q.status === status).map(q => ({ id: q.id, text: q.text, note: q.votes ? '▲ ' + q.votes : '' }))
+    const send = (item, status) => decide({ questions: [item.id], status: status })
+    const waiting = items('pending')
+    const all = waiting.length > 1 ? button('Approve all', 'yes', () => decide({ questions: waiting.map(q => q.id), status: 'approved' })) : null
+    const groups = [
+      group('Waiting', waiting, [['Approve', 'approved', 'yes'], ['Hide', 'hidden', 'no']], send, all),
+      group('Showing', items('approved'), [['Answered', 'answered', 'yes'], ['Hide', 'hidden', 'no']], send),
+      group('Answered', items('answered'), [['Show again', 'approved', '']], send),
+      group('Hidden', items('hidden'), [['Approve', 'approved', 'yes']], send),
+    ].filter(Boolean)
+    if (!groups.length) block.append(el('p', 'No questions yet.'))
+    groups.forEach(g => block.append(g))
+    return block
+  }
+
   function render(data) {
     const said = JSON.stringify(data)
     if (said === shown) return
     shown = said
-    const title = el('h1', 'Review words')
-    if (!data.polls.length) return show(title, el('p', 'Words show here once a word cloud opens in your presentation.'))
+    const title = el('h1', 'Review')
+    if (!data.polls.length && !data.qa) return show(title, el('p', 'Words show here once a word cloud opens in your presentation.'))
     // The one on screen first
     const polls = data.polls.slice().sort((a, b) => Number(b.active) - Number(a.active))
     const blocks = polls.map(poll => {
@@ -103,19 +127,20 @@ function reviewClient(win) {
       block.append(el('h2', poll.question))
       const when = poll.active ? (poll.state === 'open' ? 'On screen, voting open' : 'On screen, voting closed') : 'Not on screen'
       block.append(el('p', when + ' · ' + poll.voters + (poll.voters === 1 ? ' person has answered' : ' people have answered') + (poll.moderate ? '' : ' · words show as they arrive'), 'when'))
-      const of = status => poll.words.filter(w => w.status === status)
+      const of = status => poll.words.filter(w => w.status === status).map(w => ({ key: w.key, text: w.word, note: w.count > 1 ? '×' + w.count : '' }))
+      const send = (item, status) => decide({ poll: poll.id, words: [item.key], status: status })
       const waiting = of('pending')
-      const all = waiting.length > 1 ? button('Approve all', 'yes', () => decide(poll.id, waiting.map(w => w.key), 'approved')) : null
+      const all = waiting.length > 1 ? button('Approve all', 'yes', () => decide({ poll: poll.id, words: waiting.map(w => w.key), status: 'approved' })) : null
       const groups = [
-        group(poll, 'Waiting', waiting, [['Approve', 'approved', 'yes'], ['Hide', 'hidden', 'no']], all),
-        group(poll, 'On the cloud', of('approved'), [['Hide', 'hidden', 'no']]),
-        group(poll, 'Hidden', of('hidden'), [['Approve', 'approved', 'yes']]),
+        group('Waiting', waiting, [['Approve', 'approved', 'yes'], ['Hide', 'hidden', 'no']], send, all),
+        group('On the cloud', of('approved'), [['Hide', 'hidden', 'no']], send),
+        group('Hidden', of('hidden'), [['Approve', 'approved', 'yes']], send),
       ].filter(Boolean)
       if (!groups.length) block.append(el('p', 'No words yet.'))
       groups.forEach(g => block.append(g))
       return block
     })
-    show(title, ...blocks)
+    show(title, data.qa && questions(data.qa), ...blocks)
   }
 
   if (!/^[a-z0-9]{6}$/.test(code) || !token) gone()
@@ -154,14 +179,14 @@ function reviewPage() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Review words · Parallax</title>
+<title>Review · Parallax</title>
 <style>${STYLES}</style>
 </head>
 <body>
 <div class="wrap">
 <header>Parallax</header>
 <p id="note" role="status" aria-live="polite"></p>
-<main id="main"><noscript>Reviewing words needs JavaScript.</noscript></main>
+<main id="main"><noscript>Reviewing needs JavaScript.</noscript></main>
 </div>
 <script>(${reviewClient.toString()})(window)</script>
 </body>

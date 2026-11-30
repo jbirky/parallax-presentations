@@ -1,10 +1,10 @@
 # Audience polls
 
-Ask a question on a slide and let your audience answer it on their phones: by picking from your answers, typing a number, rating on a scale, or sending words for a word cloud. The answers appear on the slide while you talk, graphs can plot them, and a quiz reveals the correct answer when you choose. Polls take votes in **Live Present**, in the cloud version of Parallax.
+Ask a question on a slide and let your audience answer it on their phones: by picking from your answers, typing a number, rating on a scale, or sending words for a word cloud. They can also vote on which slide comes next, ask you questions, and trade in a market game. The answers appear on the slide while you talk, graphs can plot them, and a quiz reveals the correct answer when you choose. Polls take votes in **Live Present**, in the cloud version of Parallax.
 
 ## Adding a poll
 
-1. Open **Insert** in the toolbar and, under **Interactive**, choose **Audience poll**, then **Poll**, **Quiz with a correct answer**, **Number guess**, **Rating scale** or **Word cloud**.
+1. Open **Insert** in the toolbar and, under **Interactive**, choose **Audience poll**, then **Poll**, **Quiz with a correct answer**, **Number guess**, **Rating scale**, **Word cloud**, **Q&A** or **Market game**.
 2. In the right panel, write the question and its answers. A poll has 2 to 10 answers.
 3. Tick **Correct** beside an answer to make the poll a quiz. A quiz can have more than one correct answer.
 
@@ -39,11 +39,32 @@ A word cloud asks for words or short phrases (up to 40 characters). Set **Answer
 
 **Approve words before they show** is on at first. In Live Present, a word stays off the screen until you approve it:
 
-1. In the editor, choose **Review words** in the red **LIVE** bar.
+1. In the editor, choose **Review** in the red **LIVE** bar.
 2. Open the review page on your phone with the QR code, or on this computer on a screen your audience can't see.
 3. **Approve** or **Hide** each word, or **Approve all**. A word you approve stays approved if more people send it.
 
 The slide shows how many words are waiting. With approval off, words show as they arrive, and you can still hide any from the review page. Anyone with the review page's link can approve words, so don't show it to your audience. It stops working when the session ends.
+
+## Letting the audience choose the next slide
+
+A poll's answers can each lead to a slide, such as two topics to explore. Add a poll after the slides it can lead to, tick **Answers choose the next slide**, and pick a slide under **Goes to** for each answer.
+
+In Live Present, the first click closes voting and marks the winner; the next goes to its slide. Ties go to the first of them. Presented any other way, clicking an answer goes to its slide, so a shared presentation can be explored at the reader's pace.
+
+## Questions from your audience
+
+Add **Q&A** to a slide. From the moment Live Present starts, phones can ask questions and upvote each other's, whatever slide is showing. The Q&A's slide lists the questions, the most upvoted first. A presentation uses its first Q&A.
+
+**Approve questions before they show** is on at first. Choose **Review** in the **LIVE** bar to approve or hide questions, and to mark them **Answered**, which takes them off the slide. Each person can have 5 questions waiting or showing at once.
+
+## The market game
+
+A market game is a classroom double auction. Each phone becomes a **buyer** with a private value for one unit, or a **seller** with a private cost to make it, drawn from the range you set. Buyers send the most they'll pay (at most their value) and sellers the least they'll take (at least their cost). Orders stay hidden while the market is open.
+
+1. The first click closes the market. It matches the highest offers with the lowest prices while they cross, at one **price** in the middle, and the slide shows supply, demand and that price. Phones say whether they traded, and what they earned.
+2. The next click draws the true values and costs, their **equilibrium** price, and how much of the possible gains the market made.
+
+For another round, duplicate the slide: everyone gets a new part. A graph can plot a market's `quantity`, `bid`, `ask`, `value` and `cost`.
 
 ## Plotting the answers
 
@@ -59,6 +80,7 @@ A graph can plot any poll's answers, and draws them as they come in during Live 
 | Options | `option` (1, 2, 3…), `label`, `votes` and `share` (percent) |
 | Rating | `value` (each point), `count` and `share` (percent) |
 | Word cloud | `rank` (1 for the commonest), `word` and `count`; only words on the screen |
+| Market | `quantity`, `bid` and `ask` (sorted), and once revealed `value` and `cost` |
 
 The editor draws these from made-up sample answers. In Live Present the graph starts empty and fills as people answer, widening its axes to fit them unless you've moved the view. A poll that shows votes only when voting closes keeps its graphs empty until then. Add equations to the same graph to compare the class with a model.
 
@@ -73,7 +95,7 @@ The badge at the top right of the presenting window shows the session's code and
 
 ## Results after a session
 
-Open the menu beside **Present** and choose **Poll results…** to see what each session of the last 30 days was answered. **Download CSV** saves a session's answers as a spreadsheet file, a row an answer, with each word's review status. The file doesn't say who gave an answer, or when.
+Open the menu beside **Present** and choose **Poll results…** to see what each session of the last 30 days was answered and asked. **Download CSV** saves a session's answers as a spreadsheet file, a row an answer, with each word's or question's review status, each question's upvotes, and each market order's private value or cost. The file doesn't say who gave an answer, or when.
 
 ## What your audience sees
 
@@ -83,7 +105,7 @@ People who open the **Live Present** link to follow your slides see each poll wi
 
 ## Privacy and limits
 
-- Votes are anonymous. The presenter sees how many chose each answer, and the numbers, ratings and words given, not who.
+- Votes are anonymous. The presenter sees how many chose each answer, and the numbers, ratings, words, questions and orders given, not who.
 - Each phone gets one vote, replaced if it answers again. A determined person with several devices or browsers can vote more than once.
 - On the free plan, up to 50 phones can vote in a session; paid plans allow 500.
 - A session ends when you stop it, or after 12 hours without activity. Sessions and their votes are deleted after 30 days.

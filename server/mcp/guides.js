@@ -334,11 +334,17 @@ function makeTimeline(spec, cx, template, size, kept = {}) {
   }
 }
 const LETTERS = 'ABCDEFGHIJ'
-const POLL_KEYS = ['question', 'kind', 'options', 'multiple', 'correct', 'min', 'max', 'answer', 'prefix', 'suffix', 'lowLabel', 'highLabel', 'maxAnswers', 'moderate', 'showResults', 'fontSize', 'textColor', 'stepStart']
+// A number's unit, as written, spaces and all ("$", " km")
+function pollUnit(value, name, other) {
+  if (value === undefined || value === null) return other
+  if (typeof value !== 'string' || value.length > 12) fail(`${name} must be text of up to 12 characters.`)
+  return value
+}
+const POLL_KEYS = ['question', 'kind', 'options', 'multiple', 'correct', 'goTo', 'min', 'max', 'answer', 'prefix', 'suffix', 'lowLabel', 'highLabel', 'maxAnswers', 'moderate', 'showResults', 'fontSize', 'textColor', 'stepStart']
 function makePoll(spec, cx, template, size, kept = {}) {
   only(spec, 'spec', POLL_KEYS)
   const question = str(spec.question, 'question', 500, { min: 1 })
-  const kind = spec.kind === undefined ? 'choice' : oneOf(spec.kind, 'kind', ['choice', 'number', 'rating', 'words'])
+  const kind = spec.kind === undefined ? 'choice' : oneOf(spec.kind, 'kind', ['choice', 'number', 'rating', 'words', 'qa', 'market'])
   const common = {
     question, kind,
     showResults: spec.showResults === undefined ? 'live' : oneOf(spec.showResults, 'showResults', ['live', 'closed']),
@@ -348,6 +354,19 @@ function makePoll(spec, cx, template, size, kept = {}) {
   }
   // What an element keeps (`kept`, in an update) from another kind goes
   // unused; what's given new for the wrong kind is a mistake
+  if (kind !== 'choice' && !kept.goTo && spec.goTo !== undefined) fail('goTo belongs to a choice poll, whose options lead to slides.')
+  if (kind === 'qa' || kind === 'market') {
+    if (!question) fail('A poll needs a question.')
+    if (!kept.options && spec.options !== undefined) fail(`A ${kind === 'qa' ? 'Q&A' : 'market'} takes no options.`)
+    if (kind === 'qa') {
+      const { showResults, stepStart, ...asked } = common
+      return { ...asked, moderate: spec.moderate === undefined ? true : bool(spec.moderate, 'moderate') }
+    }
+    const min = spec.min === undefined ? 1 : num(spec.min, 'min', -1e12, 1e12)
+    const max = spec.max === undefined ? 10 : num(spec.max, 'max', -1e12, 1e12)
+    if (!(max > min)) fail('max must be above min.')
+    return { ...common, showResults: 'closed', min, max, prefix: pollUnit(spec.prefix, 'prefix', '$'), suffix: pollUnit(spec.suffix, 'suffix', '') }
+  }
   if (kind === 'rating' || kind === 'words') {
     if (!question) fail('A poll needs a question.')
     if (!kept.options && spec.options !== undefined) fail(`A ${kind === 'words' ? 'word cloud' : 'rating'} takes no options.`)
@@ -375,8 +394,7 @@ function makePoll(spec, cx, template, size, kept = {}) {
     const max = spec.max === undefined ? 100 : num(spec.max, 'max', -1e12, 1e12)
     if (!(max > min)) fail('max must be above min.')
     const answer = spec.answer === undefined || spec.answer === null ? null : num(spec.answer, 'answer', min, max)
-    const unit = key => (spec[key] === undefined ? '' : str(spec[key], key, 12) ?? '')
-    return { ...common, min, max, answer, prefix: unit('prefix'), suffix: unit('suffix') }
+    return { ...common, min, max, answer, prefix: pollUnit(spec.prefix, 'prefix', ''), suffix: pollUnit(spec.suffix, 'suffix', '') }
   }
   const others = ['min', 'max', 'answer', 'lowLabel', 'highLabel', 'maxAnswers', 'moderate']
   if (others.some(key => spec[key] !== undefined && spec[key] !== null && !kept[key])) {
@@ -384,6 +402,23 @@ function makePoll(spec, cx, template, size, kept = {}) {
   }
   const options = list(spec.options, 'options', 10)?.map((o, i) => str(o, `options[${i}]`, 200, { min: 1 }))
   if (!question || !options || options.length < 2) fail('A poll needs a question and 2 to 10 options, such as ["Yes", "No"].')
+  // The slide each option leads to, by number; what the element keeps is ids
+  let goTo
+  if (kept.goTo) goTo = options.map((_, i) => spec.goTo?.[i] ?? null)
+  else if (spec.goTo !== undefined && spec.goTo !== null) {
+    const count = cx.slides?.length || 0
+    goTo = (list(spec.goTo, 'goTo', options.length) || []).map((n, i) => {
+      if (n === null) return null
+      if (!Number.isInteger(n) || n < 1 || n > count) fail(`goTo[${i}] must be a slide number from 1 to ${count}, or null.`)
+      if (n === cx.here) fail(`goTo[${i}] is the poll's own slide: name another.`)
+      return cx.slides[n - 1]
+    })
+    goTo = options.map((_, i) => goTo[i] ?? null)
+  }
+  if (goTo?.some(Boolean)) {
+    if (!kept.correct && spec.correct?.length) fail('A poll whose options lead to slides has no right answer: leave out correct.')
+    return { ...common, options, correct: [], multiple: false, goTo }
+  }
   // Correct answers by letter; those the element keeps are already indices
   const correct = kept.correct
     ? (spec.correct || []).filter(i => i < options.length)
@@ -395,9 +430,16 @@ function makePoll(spec, cx, template, size, kept = {}) {
   return {
     ...common, options, correct: [...new Set(correct)].sort((a, b) => a - b),
     multiple: spec.multiple === undefined ? false : bool(spec.multiple, 'multiple'),
+    // A poll that led to slides leads nowhere now
+    ...(goTo && { goTo: undefined }),
   }
 }
-const readPoll = el => (el.kind === 'rating' ? [
+const readPoll = (el, deck) => (el.kind === 'qa' ? [
+  `   Q&A: ${json(el.question || '')}${el.moderate === false ? '' : ', each question approved by the presenter before it shows'}; phones ask and upvote all through Live Present`,
+] : el.kind === 'market' ? [
+  `   Market game: ${json(el.question || '')}, buyers' values and sellers' costs from ${el.min ?? 1} to ${el.max ?? 10}${el.prefix || el.suffix ? ` (written as ${json(`${el.prefix || ''}8${el.suffix || ''}`)})` : ''}`,
+  `   Its orders as graph data: "poll:${el.id}"`,
+] : el.kind === 'rating' ? [
   `   Rating: ${json(el.question || '')}, from ${el.min ?? 1} to ${el.max ?? 5}${el.lowLabel || el.highLabel ? ` (low: ${json(el.lowLabel || '')}, high: ${json(el.highLabel || '')})` : ''}${el.showResults === 'closed' ? ', answers shown after voting closes' : ''}`,
   `   Its answers as graph data: "poll:${el.id}"`,
 ] : el.kind === 'words' ? [
@@ -407,8 +449,11 @@ const readPoll = el => (el.kind === 'rating' ? [
   `   Number ${typeof el.answer === 'number' ? 'quiz' : 'poll'}: ${json(el.question || '')}, from ${el.min ?? 0} to ${el.max ?? 100}${el.prefix || el.suffix ? ` (written as ${json(`${el.prefix || ''}8${el.suffix || ''}`)})` : ''}${typeof el.answer === 'number' ? `, answer ${el.answer}` : ''}${el.showResults === 'closed' ? ', answers shown after voting closes' : ''}`,
   `   Its answers as graph data: "poll:${el.id}" (and "poll:${el.id}:bins")`,
 ] : [
-  `   ${el.correct?.length ? 'Quiz' : 'Poll'}: ${json(el.question || '')}${el.multiple ? ', several answers allowed' : ''}${el.showResults === 'closed' ? ', votes shown after voting closes' : ''}`,
-  ...(el.options || []).slice(0, 10).map((o, i) => `   ${LETTERS[i]}. ${clip(o, 120)}${el.correct?.includes(i) ? ' (correct)' : ''}`),
+  `   ${el.goTo?.some(Boolean) ? 'Choice of slide' : el.correct?.length ? 'Quiz' : 'Poll'}: ${json(el.question || '')}${el.multiple ? ', several answers allowed' : ''}${el.showResults === 'closed' ? ', votes shown after voting closes' : ''}`,
+  ...(el.options || []).slice(0, 10).map((o, i) => {
+    const to = el.goTo?.[i] && (deck?.slides || []).findIndex(s => s.id === el.goTo[i]) + 1
+    return `   ${LETTERS[i]}. ${clip(o, 120)}${el.correct?.includes(i) ? ' (correct)' : ''}${el.goTo?.[i] ? ` → ${to ? `slide ${to}` : 'a deleted slide'}` : ''}`
+  }),
 ])
 
 const readTimeline = el => [`   ${el.startDate} to ${el.endDate}`, ...(el.items || []).slice(0, 15).map(it => `   - ${it.date}: ${json(it.label || '')}${it.description ? ` (${clip(it.description, 80)})` : ''}`)]
@@ -670,7 +715,7 @@ Each line is { "text": "…" } with optional color, step (the slide step it appe
 - piecewise: "y = {x < 0: -x, x^2}"; restricted: "y = √x {0 < x < 4}"
 - vector field: "F(x, y) = (-y, x)"; system: "(x', y') = (y, -sin x - 0.3y)"; slope field: "dy/dx = x - y" with a solution "y(0) = 1"; trajectory: "(x, y)(0) = (1, 0)"
 - data: { "data": { "dataset": "planets", "x": "period", "y": "mass", "mark": "points" } }, with optional colorBy, sizeBy, label, xErr, yErr (columns), from list_datasets
-- a poll's answers, drawn as they come in during Live Present (made-up ones in the editor; presented otherwise, the graph says where they show): the dataset is "poll:" and the poll element's id. A number poll: "poll:ID" has a row an answer, with columns answer, at_least and at_most (how many answered that or higher, or lower), so { "dataset": "poll:ID", "x": "at_least", "y": "answer", "mark": "line" } sorts them into a demand curve; "poll:ID:bins" is its histogram: { "dataset": "poll:ID:bins", "x": "from", "x2": "to", "y": "count", "mark": "bars" }. A choice poll: "poll:ID" has option (1, 2, …), label, votes and share (percent). A rating: "poll:ID" has value, count and share. A word cloud: "poll:ID" has rank (1 for the commonest), word and count: { "x": "rank", "y": "count", "label": "word", "mark": "bars" }
+- a poll's answers, drawn as they come in during Live Present (made-up ones in the editor; presented otherwise, the graph says where they show): the dataset is "poll:" and the poll element's id. A number poll: "poll:ID" has a row an answer, with columns answer, at_least and at_most (how many answered that or higher, or lower), so { "dataset": "poll:ID", "x": "at_least", "y": "answer", "mark": "line" } sorts them into a demand curve; "poll:ID:bins" is its histogram: { "dataset": "poll:ID:bins", "x": "from", "x2": "to", "y": "count", "mark": "bars" }. A choice poll: "poll:ID" has option (1, 2, …), label, votes and share (percent). A rating: "poll:ID" has value, count and share. A word cloud: "poll:ID" has rank (1 for the commonest), word and count: { "x": "rank", "y": "count", "label": "word", "mark": "bars" }. A market: "poll:ID" has quantity, bid (highest first), ask (lowest first), and once revealed value and cost
 Variables are ${RESERVED_2D}; any other name needs a slider or value line. Implicit multiplication (2x), sin^2 x, |x|, a_1, π and √ work.
 Functions: sin cos tan sec csc cot arcsin arccos arctan sinh cosh tanh sqrt cbrt exp ln log abs floor ceil round sign min max mod, and for probability erf, erfc, normcdf(x) or normcdf(x, μ, σ), normpdf (the same), gamma, lgamma (log Γ), beta(a, b) and nCr(n, k) (through Γ between whole numbers). Written out with parentheses, beta(…) and gamma(…) are B and Γ; β and γ are sliders. A Beta density: "y = x^(a-1)(1-x)^(b-1)/beta(a, b)"; a normal tail: "0 <= y <= normpdf(x) {x >= z}" with fill "hatched".
 
@@ -713,15 +758,21 @@ What content holds decides how it's drawn: \\begin{tikzpicture}…\\end{tikzpict
 Example: { "op": "add_element", "slide": 6, "type": "latex", "x": 280, "y": 120, "width": 400, "height": 300, "spec": { "content": "\\\\begin{tikzpicture}\\n\\\\draw[->] (0,0) -- (3,0) node[right] {$x$};\\n\\\\draw[->] (0,0) -- (0,2) node[above] {$y$};\\n\\\\end{tikzpicture}" } }`,
   },
   poll: {
-    label: 'Audience poll', about: 'A question the audience answers on their phones during Live Present: picking options, a number, a rating or words (a word cloud); with correct answers, a quiz.',
+    label: 'Audience poll', about: 'A question the audience answers on their phones during Live Present: picking options (or the next slide), a number, a rating or words (a word cloud); a Q&A of their own questions; or a market game. With correct answers, a quiz.',
     make: makePoll, size: (f, cx) => ({ w: cx.slideW - 160, h: 340 }), fit: { cap: 1, fw: 0.9, fh: 0.7 }, read: readPoll,
-    text: `Four kinds. Options to pick from: spec: { "question", "options": [2 to 10 answers], and optional correct (the correct answers' letters, such as ["B"], which makes it a quiz), multiple (voters pick several), showResults ("live", the default, draws votes as they come in; "closed" waits until voting closes), fontSize (default 24), textColor, stepStart (the slide click that closes voting, default 1; a quiz shows its answer at the next click) }.
+    text: `Six kinds. Options to pick from: spec: { "question", "options": [2 to 10 answers], and optional correct (the correct answers' letters, such as ["B"], which makes it a quiz), multiple (voters pick several), showResults ("live", the default, draws votes as they come in; "closed" waits until voting closes), fontSize (default 24), textColor, stepStart (the slide click that closes voting, default 1; a quiz shows its answer at the next click) }.
 
 A number from each person (a guess, an estimate, the most they would pay): spec: { "question", "kind": "number", "min", "max", and optional answer (the right number, which makes it a quiz), prefix and suffix (units, such as "$" or " km"), showResults, fontSize, textColor, stepStart }. The slide draws how the answers spread across min to max, so choose a range that holds the likely ones. A graph can plot a poll's answers (get_element_guide with type graph).
 
 A rating on a scale: spec: { "question", "kind": "rating", and optional min (0 or 1, default 1), max (up to 10, default 5), lowLabel and highLabel (what the ends mean, such as "Not at all" and "Very"), showResults, fontSize, textColor, stepStart }.
 
 A word cloud: spec: { "question", "kind": "words", and optional maxAnswers (words each person can send, 1 to 5, default 3), moderate (default true: the presenter approves each word on a private page before it shows; false shows words as they arrive), showResults, fontSize, textColor, stepStart }.
+
+Choosing the next slide: a choice poll with goTo, a slide number (or null) for each option, such as "goTo": [4, 6]. In Live Present the click after voting closes goes to the winning option's slide; presented otherwise, clicking an option goes to its slide. Add the slides before the poll names them.
+
+A Q&A: spec: { "question" (its title, such as "Questions?"), "kind": "qa", and optional moderate (default true), fontSize, textColor }. With one on any slide, phones can ask and upvote questions all through Live Present, and its slide shows the most upvoted. A presentation uses its first.
+
+A market game (a classroom double auction): spec: { "question" (the market, such as "A basket of strawberries"), "kind": "market", "min" and "max" (the range of values and costs, default 1 to 10), and optional prefix (default "$"), suffix, fontSize, textColor, stepStart }. Each phone is a buyer with a private value or a seller with a private cost and sends a price; the click after closing shows the price the market cleared at over supply and demand, and the next one the true values, costs and equilibrium. For another round, add another.
 
 In Live Present the slide shows a QR code and code for phones, and votes appear on it; leave room for them (about 800×340 under a title). Presented any other way it shows the question and options. Votes are anonymous. One poll a slide takes votes.
 
@@ -917,10 +968,11 @@ function guideText(type) {
 }
 
 // get_slide's lines for an element of one of these types, or null
-function readElement(el) {
+// `deck`, when given, names the slides an element points at by number
+function readElement(el, deck) {
   const guide = GUIDES[el.type]
   if (!guide || !guide.read) return null
-  try { return guide.read(el) } catch { return null }
+  try { return guide.read(el, deck) } catch { return null }
 }
 
 module.exports = { GUIDES, TYPES, FIELDS, makeSpec, defaultSize, guideText, readElement, CODE_LANGUAGES }

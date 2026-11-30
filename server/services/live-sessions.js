@@ -6,11 +6,14 @@
 // follow the slides (/live/<code>) or to answer polls on a phone
 // (/j/<code>). The presenter's window says which slide shows and which poll
 // is open, and hears the votes. A poll takes options picked from its list, a
-// number, a point on a rating scale, or words, which the presenter can approve
-// on a review page opened with the session's secret (services/review-page.js)
-// before they show. Sessions, polls and votes are kept in the database
-// (migrations 044 to 046), so a restart doesn't lose them, and a presenter can
-// read them afterwards; without it, in memory only.
+// number, a point on a rating scale, words, or a market's orders: each phone a
+// buyer with a private value or a seller with a private cost, trading at the
+// price that clears the market. A deck with a Q&A takes questions all session,
+// which phones upvote. Words and questions can wait for the presenter's say on
+// a review page opened with the session's secret (services/review-page.js).
+// Sessions, polls, votes and questions are kept in the database (migrations
+// 044 to 047), so a restart doesn't lose them, and a presenter can read them
+// afterwards; without it, in memory only.
 
 const crypto = require('crypto')
 
@@ -44,6 +47,19 @@ const SHOWN_WORDS = 60
 const SAID = ['approved', 'hidden', 'pending']
 // A deck's past sessions, as many as are listed
 const HISTORY = 100
+// A question's length, how many a phone can have waiting or showing, and a
+// session's most
+const MAX_QUESTION = 280
+const QUESTIONS_EACH = 5
+const MAX_QUESTIONS = 500
+// The most questions the presenter's slide and a phone are sent
+const SCREEN_QUESTIONS = 20
+const PHONE_QUESTIONS = 100
+// Phones hear of new questions and upvotes at most this often
+const QUESTIONS_MS = 1500
+const ASKED = ['pending', 'approved', 'answered', 'hidden']
+// The next point of an evenly spread sequence, over 0 to 1
+const GOLDEN = 0.618033988749895
 // The random id a phone keeps
 const VOTER = /^[A-Za-z0-9_-]{16,64}$/
 
@@ -85,6 +101,12 @@ function cleanPoll(input) {
     if ((min !== 0 && min !== 1) || !Number.isInteger(max) || max <= min || max > MAX_RATING) throw new LiveError(`A rating runs from 0 or 1 up to at most ${MAX_RATING}`)
     if (!text(lowLabel, 40) || !text(highLabel, 40)) throw new LiveError('A scale’s end labels can be up to 40 characters')
     return { id: input.id, kind: 'rating', question: input.question, min, max, lowLabel, highLabel, showResults }
+  }
+  if (input.kind === 'market') {
+    const { min, max, prefix = '', suffix = '' } = input
+    if (!isNumber(min) || !isNumber(max) || !(min < max)) throw new LiveError('A market needs a lowest value below its highest')
+    if (!text(prefix, 12) || !text(suffix, 12)) throw new LiveError('A unit can be up to 12 characters')
+    return { id: input.id, kind: 'market', question: input.question, min, max, prefix, suffix, showResults: 'closed' }
   }
   if (input.kind === 'words') {
     const { maxAnswers = 3 } = input
@@ -145,11 +167,53 @@ function sameAnswers(a, b) {
   return kind === 'words' || (a.min === b.min && a.max === b.max)
 }
 
+// The price a market clears at: the highest bids matched with the lowest asks
+// while a bid covers its ask, all at the middle of the prices that would trade
+// that many
+function clearing(bids, asks) {
+  const b = [...bids].sort((x, y) => y - x)
+  const a = [...asks].sort((x, y) => x - y)
+  let trades = 0
+  while (trades < b.length && trades < a.length && b[trades] >= a[trades]) trades++
+  if (!trades) return { trades, price: null }
+  const low = Math.max(a[trades - 1], trades < b.length ? b[trades] : -Infinity)
+  const high = Math.min(b[trades - 1], trades < a.length ? a[trades] : Infinity)
+  return { trades, price: Math.round(((low + high) / 2) * 1e6) / 1e6 }
+}
+
+// A market's orders matched: who trades at what price, and how that compares
+// with the best its traders' values and costs allow
+function marketOf(poll) {
+  const orders = [...poll.votes].filter(([voter]) => poll.roles.has(voter)).map(([voter, price]) => ({ voter, price, ...poll.roles.get(voter) }))
+  const first = (x, y) => (x.voter < y.voter ? -1 : 1)
+  const buyers = orders.filter(o => o.role === 'buyer').sort((x, y) => y.price - x.price || first(x, y))
+  const sellers = orders.filter(o => o.role === 'seller').sort((x, y) => x.price - y.price || first(x, y))
+  const { trades, price } = clearing(buyers.map(o => o.price), sellers.map(o => o.price))
+  const buyerValues = buyers.map(o => o.value).sort((x, y) => y - x)
+  const sellerCosts = sellers.map(o => o.value).sort((x, y) => x - y)
+  const best = clearing(buyerValues, sellerCosts)
+  const sum = list => list.reduce((a, b) => a + b, 0)
+  const got = sum(buyers.slice(0, trades).map(o => o.value)) - sum(sellers.slice(0, trades).map(o => o.value))
+  const most = sum(buyerValues.slice(0, best.trades)) - sum(sellerCosts.slice(0, best.trades))
+  return {
+    buyers, sellers, trades, price, buyerValues, sellerCosts, eqPrice: best.price, eqTrades: best.trades,
+    efficiency: most > 0 ? Math.round((got / most) * 1000) / 1000 : null,
+    traded: new Set([...buyers.slice(0, trades), ...sellers.slice(0, trades)].map(o => o.voter)),
+  }
+}
+
 // A poll's votes, for the presenter's window: words only once approved, as the
-// room sees that window
+// room sees that window, and a market's values and costs once revealed
 function results(poll) {
   let counted
-  if (numeric(poll)) counted = { values: numbers(poll) }
+  if (poll.kind === 'market') {
+    const m = marketOf(poll)
+    counted = {
+      buyers: m.buyers.length, sellers: m.sellers.length,
+      ...(poll.state !== 'open' && { bids: m.buyers.map(o => o.price), asks: m.sellers.map(o => o.price), price: m.price, trades: m.trades }),
+      ...(poll.state === 'revealed' && { buyerValues: m.buyerValues, sellerCosts: m.sellerCosts, eqPrice: m.eqPrice, eqTrades: m.eqTrades, efficiency: m.efficiency }),
+    }
+  } else if (numeric(poll)) counted = { values: numbers(poll) }
   else if (poll.kind === 'words') {
     const list = wordList(poll)
     counted = { words: approved(list), pending: list.filter(w => w.status === 'pending').length }
@@ -169,6 +233,16 @@ function publicPoll(poll) {
       id, kind: 'number', question, min, max, prefix, suffix, state, quiz,
       ...(quiz && state === 'revealed' && { answer }),
       ...(state !== 'open' && { voters: poll.votes.size, median: median(numbers(poll)) }),
+    }
+  }
+  if (poll.kind === 'market') {
+    const { min, max, prefix, suffix } = poll
+    const base = { id, kind: 'market', question, min, max, prefix, suffix, state }
+    if (state === 'open') return base
+    const m = marketOf(poll)
+    return {
+      ...base, voters: poll.votes.size, price: m.price, trades: m.trades,
+      ...(state === 'revealed' && { eqPrice: m.eqPrice, eqTrades: m.eqTrades, efficiency: m.efficiency }),
     }
   }
   if (poll.kind === 'rating') {
@@ -192,18 +266,42 @@ function publicPoll(poll) {
   }
 }
 
-function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}) {
+// A deck's Q&A, its first, as a session keeps it, or null
+function qaOf(presentation) {
+  for (const slide of presentation?.slides || []) {
+    const el = (slide.elements || []).find(e => e.type === 'poll' && e.kind === 'qa')
+    if (el) return { id: String(el.id || '').slice(0, 64), title: String(el.question || 'Questions').slice(0, 200), moderate: el.moderate !== false }
+  }
+  return null
+}
+
+// A session's questions by whether they show: approved ones, the most upvoted
+// first, before the answered ones
+const byVotes = (a, b) => b.votes.size - a.votes.size || a.at - b.at
+const showing = s => [...s.questions.values()].filter(q => q.status === 'approved').sort(byVotes)
+function publicQa(s) {
+  if (!s.qa) return null
+  const answered = [...s.questions.values()].filter(q => q.status === 'answered').sort(byVotes)
+  return {
+    title: s.qa.title,
+    questions: [...showing(s), ...answered].slice(0, PHONE_QUESTIONS)
+      .map(q => ({ id: q.id, text: q.text, votes: q.votes.size, ...(q.status === 'answered' && { answered: true }) })),
+  }
+}
+
+function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS, questionsMs = QUESTIONS_MS } = {}) {
   const sessions = new Map()
   const loading = new Map()
   let tables = false
 
-  // Whether the database has migrations 044 to 046
+  // Whether the database has migrations 044 to 047
   async function persisted() {
     if (tables) return true
     if (!storage?.query) return false
     const { rows: [r] } = await storage.query(
-      `SELECT COUNT(*) = 2 AS ok FROM information_schema.columns
-       WHERE (table_name = 'live_votes' AND column_name = 'answer') OR (table_name = 'live_polls' AND column_name = 'review')`)
+      `SELECT COUNT(*) = 3 AS ok FROM information_schema.columns
+       WHERE (table_name = 'live_votes' AND column_name = 'answer') OR (table_name = 'live_polls' AND column_name = 'review')
+         OR (table_name = 'live_sessions' AND column_name = 'qa')`)
     tables = !!r?.ok
     return tables
   }
@@ -222,8 +320,30 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
       type: 'results', viewers: s.viewers.size, voters: s.voters.size, maxVoters: s.maxVoters,
       poll: poll ? results(poll) : null,
       polls: [...ids].map(id => s.polls.get(id)).filter(Boolean).map(results),
+      ...(s.qa && {
+        qa: {
+          questions: showing(s).slice(0, SCREEN_QUESTIONS).map(q => ({ text: q.text, votes: q.votes.size })),
+          pending: [...s.questions.values()].filter(q => q.status === 'pending').length,
+        },
+      }),
     }
   }
+
+  // Tells phones of the questions at once, or, soon after the last time, a
+  // little later
+  function tellQuestions(s) {
+    if (s.qaTimer) return
+    const now = () => {
+      s.qaTimer = null
+      s.qaToldAt = Date.now()
+      toAudience(s, { type: 'qa', qa: publicQa(s) })
+    }
+    const wait = s.qaToldAt + questionsMs - Date.now()
+    if (wait <= 0) return now()
+    s.qaTimer = setTimeout(now, wait)
+    s.qaTimer.unref?.()
+  }
+  const questionsChanged = s => { push(s); tellQuestions(s) }
 
   // Tells the presenter at once, or, soon after the last time, a little later
   function push(s) {
@@ -244,7 +364,8 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
 
   const make = fields => ({
     currentSlide: 0, unlocked: new Set([0]), activePoll: null, polls: new Map(), voters: new Set(),
-    viewers: new Set(), presenters: new Set(), changed: new Set(), lastActive: Date.now(), timer: null, pushedAt: 0, ...fields,
+    viewers: new Set(), presenters: new Set(), changed: new Set(), lastActive: Date.now(), timer: null, pushedAt: 0,
+    qa: null, questions: new Map(), qaTimer: null, qaToldAt: 0, ...fields,
   })
 
   async function touch(s) {
@@ -253,8 +374,9 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
       [s.code, s.currentSlide, [...s.unlocked], s.activePoll])
   }
 
-  // A new session; `moderatorToken`, for its review page, is given only here
-  async function start({ presentationId, userId, ownerId, plan }) {
+  // A new session; `moderatorToken`, for its review page, is given only here.
+  // `qa` is its deck's Q&A (qaOf), if it has one
+  async function start({ presentationId, userId, ownerId, plan, qa = null }) {
     const maxVoters = VOTER_LIMITS[plan || 'free'] ?? PAID_VOTERS
     const moderatorToken = crypto.randomBytes(18).toString('base64url')
     const moderatorHash = sha256(moderatorToken)
@@ -264,11 +386,11 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
       if (sessions.has(code)) continue
       if (await persisted()) {
         const { rows } = await storage.query(
-          `INSERT INTO live_sessions (code, presentation_id, user_id, owner_id, max_voters, moderator_hash) VALUES ($1, $2, $3, $4, $5, $6)
-           ON CONFLICT (code) DO NOTHING RETURNING code`, [code, presentationId, userId, ownerId || userId, maxVoters, moderatorHash])
+          `INSERT INTO live_sessions (code, presentation_id, user_id, owner_id, max_voters, moderator_hash, qa) VALUES ($1, $2, $3, $4, $5, $6, $7)
+           ON CONFLICT (code) DO NOTHING RETURNING code`, [code, presentationId, userId, ownerId || userId, maxVoters, moderatorHash, qa && JSON.stringify(qa)])
         if (!rows.length) continue
       }
-      const s = make({ code, presentationId, userId, ownerId: ownerId || userId, maxVoters, moderatorHash })
+      const s = make({ code, presentationId, userId, ownerId: ownerId || userId, maxVoters, moderatorHash, qa })
       sessions.set(code, s)
       return Object.assign(s, { moderatorToken })
     }
@@ -287,13 +409,29 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
     if (!r) return null
     const s = make({
       code, presentationId: r.presentation_id, userId: r.user_id, ownerId: r.owner_id || r.user_id, maxVoters: r.max_voters,
-      currentSlide: r.current_slide, unlocked: new Set(r.unlocked), activePoll: r.active_poll, moderatorHash: r.moderator_hash,
+      currentSlide: r.current_slide, unlocked: new Set(r.unlocked), activePoll: r.active_poll, moderatorHash: r.moderator_hash, qa: r.qa,
     })
     for (const [pollId, poll] of (await pollsOf([code])).get(code) || []) {
       s.polls.set(pollId, poll)
-      for (const voter of poll.votes.keys()) s.voters.add(voter)
+      for (const voter of [...poll.votes.keys(), ...poll.roles.keys()]) s.voters.add(voter)
     }
+    s.questions = (await questionsOf([code])).get(code) || new Map()
+    for (const q of s.questions.values()) for (const voter of [q.voter, ...q.votes]) s.voters.add(voter)
     return s
+  }
+
+  // The questions of the sessions `codes`, with their upvotes, from the
+  // database: a Map of code to a Map of id to question
+  async function questionsOf(codes) {
+    const found = new Map()
+    const { rows } = await query('SELECT code, id, voter, text, status, asked_at FROM live_questions WHERE code = ANY($1) ORDER BY asked_at, id', [codes])
+    for (const q of rows) {
+      if (!found.has(q.code)) found.set(q.code, new Map())
+      found.get(q.code).set(q.id, { id: q.id, voter: q.voter, text: q.text, status: q.status, at: new Date(q.asked_at).getTime(), votes: new Set() })
+    }
+    const { rows: votes } = await query('SELECT code, question_id, voter FROM live_question_votes WHERE code = ANY($1)', [codes])
+    for (const v of votes) found.get(v.code)?.get(v.question_id)?.votes.add(v.voter)
+    return found
   }
 
   // The polls of the sessions `codes`, with their votes, from the database:
@@ -304,12 +442,14 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
       'SELECT code, poll_id, question, state, review FROM live_polls WHERE code = ANY($1) ORDER BY opened_at, poll_id', [codes])
     for (const p of polls) {
       if (!found.has(p.code)) found.set(p.code, new Map())
-      found.get(p.code).set(p.poll_id, { ...p.question, id: p.poll_id, state: p.state, review: p.review || {}, votes: new Map() })
+      found.get(p.code).set(p.poll_id, { ...p.question, id: p.poll_id, state: p.state, review: p.review || {}, votes: new Map(), roles: new Map() })
     }
+    const { rows: roles } = await query('SELECT code, poll_id, voter, role, value FROM live_roles WHERE code = ANY($1)', [codes])
+    for (const r of roles) found.get(r.code)?.get(r.poll_id)?.roles.set(r.voter, { role: r.role, value: r.value })
     const { rows: votes } = await query('SELECT code, poll_id, voter, choices, answer FROM live_votes WHERE code = ANY($1)', [codes])
     for (const v of votes) {
       const poll = found.get(v.code)?.get(v.poll_id)
-      poll?.votes.set(v.voter, numeric(poll) || poll.kind === 'words' ? v.answer : v.choices)
+      poll?.votes.set(v.voter, !poll.kind || poll.kind === 'choice' ? v.choices : v.answer)
     }
     return found
   }
@@ -334,6 +474,7 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
   async function end(s) {
     sessions.delete(s.code)
     clearTimeout(s.timer)
+    clearTimeout(s.qaTimer)
     for (const res of [...s.viewers, ...s.presenters]) { send(res, { type: 'ended' }); res.end() }
     await query('UPDATE live_sessions SET ended_at = NOW() WHERE code = $1', [s.code])
   }
@@ -365,11 +506,12 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
          ON CONFLICT (code, poll_id) DO UPDATE SET question = $3, state = $4`, [s.code, id, JSON.stringify(question), state])
       if (before && !same) {
         await query('DELETE FROM live_votes WHERE code = $1 AND poll_id = $2', [s.code, id])
+        await query('DELETE FROM live_roles WHERE code = $1 AND poll_id = $2', [s.code, id])
         await query("UPDATE live_polls SET review = '{}' WHERE code = $1 AND poll_id = $2", [s.code, id])
       }
       // The votes' own map, so one that arrives meanwhile isn't lost, and
       // what was said of the words as it now stands
-      s.polls.set(id, { ...poll, state, review: same ? s.polls.get(id).review : {}, votes: same ? before.votes : new Map() })
+      s.polls.set(id, { ...poll, state, review: same ? s.polls.get(id).review : {}, votes: same ? before.votes : new Map(), roles: same ? before.roles : new Map() })
       s.activePoll = id
       s.changed.add(id)
     }
@@ -381,18 +523,122 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
     return presenterView(s)
   }
 
+  // A phone's id as a session keeps it
+  function voterHash(s, voter) {
+    if (typeof voter !== 'string' || !VOTER.test(voter)) throw new LiveError('A vote needs a voter id')
+    return sha256(`${s.code}:${voter}`)
+  }
+  // Counts a phone among the session's voters, up to its limit; true if new
+  function join(s, hash) {
+    if (s.voters.has(hash)) return false
+    if (s.voters.size >= s.maxVoters) throw new LiveError(`This session takes votes from ${s.maxVoters} people, and they’re all taken`, 403)
+    s.voters.add(hash)
+    return true
+  }
+
+  // A phone's part in a market: buyer or seller, in turn, with a value or cost
+  // spread evenly over the range from a start of the market's own; once the
+  // market closes, what it came to for them
+  async function trade(s, { poll: pollId, voter } = {}) {
+    const poll = s.polls.get(pollId)
+    if (!poll || poll.kind !== 'market') throw new LiveError('There’s no such market', 404)
+    const hash = voterHash(s, voter)
+    let part = poll.roles.get(hash)
+    if (!part) {
+      if (s.activePoll !== poll.id || poll.state !== 'open') throw new LiveError('The market has closed', 409)
+      const joining = join(s, hash)
+      const count = { buyer: 0, seller: 0 }
+      for (const p of poll.roles.values()) count[p.role]++
+      const role = count.buyer <= count.seller ? 'buyer' : 'seller'
+      const start = parseInt(sha256(`${s.code}:${poll.id}:${role}`).slice(0, 8), 16) / 0x100000000
+      const span = poll.max - poll.min
+      const unit = span >= 50 ? 1 : span >= 5 ? 0.1 : 0.01
+      const value = Math.round((poll.min + ((start + count[role] * GOLDEN) % 1) * span) / unit) * unit
+      part = { role, value: Math.round(Math.min(poll.max, Math.max(poll.min, value)) * 100) / 100 }
+      // Held while it's saved, so the next phone's part follows it
+      poll.roles.set(hash, part)
+      try {
+        await query('INSERT INTO live_roles (code, poll_id, voter, role, value) VALUES ($1, $2, $3, $4, $5)', [s.code, poll.id, hash, part.role, part.value])
+      } catch (err) {
+        poll.roles.delete(hash)
+        if (joining) s.voters.delete(hash)
+        throw err
+      }
+    }
+    const out = { role: part.role, value: part.value, order: poll.votes.get(hash) ?? null }
+    if (poll.state === 'open') return out
+    const m = marketOf(poll)
+    const traded = m.traded.has(hash)
+    return {
+      ...out, price: m.price, traded,
+      ...(traded && { profit: Math.round((part.role === 'buyer' ? part.value - m.price : m.price - part.value) * 100) / 100 }),
+    }
+  }
+
+  // A question for the session's Q&A
+  async function ask(s, { voter, text } = {}) {
+    if (!s.qa) throw new LiveError('This session takes no questions', 404)
+    const hash = voterHash(s, voter)
+    const long = `A question can be up to ${MAX_QUESTION} characters`
+    if (typeof text !== 'string' || text.length > 4 * MAX_QUESTION) throw new LiveError(long)
+    const clean = cleanWord(text)
+    if (!clean) throw new LiveError('Type a question first')
+    if ([...clean].length > MAX_QUESTION) throw new LiveError(long)
+    const mine = [...s.questions.values()].filter(q => q.voter === hash && (q.status === 'pending' || q.status === 'approved')).length
+    if (mine >= QUESTIONS_EACH) throw new LiveError(`You have ${QUESTIONS_EACH} questions waiting or showing already`, 429)
+    if (s.questions.size >= MAX_QUESTIONS) throw new LiveError('This session has taken all the questions it can', 429)
+    const joining = join(s, hash)
+    const question = { id: crypto.randomBytes(6).toString('base64url'), voter: hash, text: clean, status: s.qa.moderate ? 'pending' : 'approved', at: Date.now(), votes: new Set() }
+    s.questions.set(question.id, question)
+    try {
+      await query('INSERT INTO live_questions (code, id, voter, text, status) VALUES ($1, $2, $3, $4, $5)', [s.code, question.id, hash, clean, question.status])
+    } catch (err) {
+      s.questions.delete(question.id)
+      if (joining) s.voters.delete(hash)
+      throw err
+    }
+    questionsChanged(s)
+    return { id: question.id, status: question.status }
+  }
+
+  // A phone's upvote on a question that's showing, or (on: false) taken back
+  async function upvote(s, { voter, question: id, on = true } = {}) {
+    if (!s.qa) throw new LiveError('This session takes no questions', 404)
+    const hash = voterHash(s, voter)
+    const question = s.questions.get(id)
+    if (!question || question.status !== 'approved') throw new LiveError('That question isn’t up for votes', 409)
+    if (on) {
+      join(s, hash)
+      question.votes.add(hash)
+      await query('INSERT INTO live_question_votes (code, question_id, voter) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING', [s.code, id, hash])
+    } else {
+      question.votes.delete(hash)
+      await query('DELETE FROM live_question_votes WHERE code = $1 AND question_id = $2 AND voter = $3', [s.code, id, hash])
+    }
+    questionsChanged(s)
+    return { votes: question.votes.size, on: question.votes.has(hash) }
+  }
+
   // A phone's answer to the open poll; a second one replaces its first
   async function vote(s, { poll: pollId, voter, choices, value, words } = {}) {
     const poll = active(s)
     if (!poll || poll.id !== pollId) throw new LiveError('That question isn’t open', 409)
     if (poll.state !== 'open') throw new LiveError('Voting has closed', 409)
-    if (typeof voter !== 'string' || !VOTER.test(voter)) throw new LiveError('A vote needs a voter id')
+    const hash = voterHash(s, voter)
     let picked = []
     // A number, a point on a scale, or words, kept as JSON
     let answer = null
     if (poll.kind === 'number') {
       if (!isNumber(value) || value < poll.min || value > poll.max) throw new LiveError(`Answer with a number from ${poll.min} to ${poll.max}`)
       answer = Math.round(value * 1e6) / 1e6
+    } else if (poll.kind === 'market') {
+      const part = poll.roles.get(hash)
+      if (!part) throw new LiveError('Get your part in the market first', 409)
+      const buying = part.role === 'buyer'
+      if (!isNumber(value) || value < (buying ? poll.min : part.value) || value > (buying ? part.value : poll.max)) {
+        throw new LiveError(buying ? `Offer from ${poll.min} up to your value, ${part.value}` : `Ask from your cost, ${part.value}, up to ${poll.max}`)
+      }
+      answer = Math.round(value * 100) / 100
     } else if (poll.kind === 'rating') {
       if (!Number.isInteger(value) || value < poll.min || value > poll.max) throw new LiveError(`Rate from ${poll.min} to ${poll.max}`)
       answer = value
@@ -411,13 +657,8 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
       if (!poll.multiple && picked.length > 1) throw new LiveError('Pick one option')
     }
     const kept = answer ?? picked
-    const hash = crypto.createHash('sha256').update(`${s.code}:${voter}`).digest('hex')
-    const joining = !s.voters.has(hash)
-    if (joining && s.voters.size >= s.maxVoters) {
-      throw new LiveError(`This session takes votes from ${s.maxVoters} people, and they’re all taken`, 403)
-    }
     // Their place is held while the vote is saved, so the limit holds
-    s.voters.add(hash)
+    const joining = join(s, hash)
     try {
       await query(
         `INSERT INTO live_votes (code, poll_id, voter, choices, answer) VALUES ($1, $2, $3, $4, $5)
@@ -440,12 +681,35 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
       polls: [...s.polls.values()].filter(p => p.kind === 'words').map(p => ({
         id: p.id, question: p.question, state: p.state, active: s.activePoll === p.id, moderate: p.moderate, voters: p.votes.size, words: wordList(p),
       })),
+      ...(s.qa && {
+        qa: {
+          title: s.qa.title, moderate: s.qa.moderate,
+          questions: [...s.questions.values()].sort(byVotes).map(q => ({ id: q.id, text: q.text, votes: q.votes.size, status: q.status })),
+        },
+      }),
     }
   }
 
-  // The presenter's say on a poll's words: show them ('approved'), keep them
-  // off ('hidden'), or take that back ('pending')
-  async function review(s, { poll: pollId, words, status } = {}) {
+  // The presenter's say on questions: show them ('approved'), mark them
+  // 'answered', keep them off ('hidden'), or take that back ('pending')
+  async function judge(s, { questions: ids, status }) {
+    if (!s.qa) throw new LiveError('This session takes no questions', 404)
+    if (!ASKED.includes(status)) throw new LiveError(`A question is ${ASKED.join(', ')}`)
+    if (!Array.isArray(ids) || !ids.length || ids.length > MAX_QUESTIONS) throw new LiveError('Say which questions')
+    const known = ids.filter(id => typeof id === 'string' && s.questions.has(id))
+    if (known.length) {
+      for (const id of known) s.questions.get(id).status = status
+      await query('UPDATE live_questions SET status = $3 WHERE code = $1 AND id = ANY($2)', [s.code, known, status])
+      questionsChanged(s)
+    }
+    return reviewView(s)
+  }
+
+  // The presenter's say on a poll's words, or on questions (judge): show them
+  // ('approved'), keep them off ('hidden'), or take that back ('pending')
+  async function review(s, body = {}) {
+    if (body.questions) return judge(s, body)
+    const { poll: pollId, words, status } = body
     const poll = s.polls.get(pollId)
     if (!poll || poll.kind !== 'words') throw new LiveError('That question takes no words', 404)
     if (!SAID.includes(status)) throw new LiveError(`A word is ${SAID.join(', ')}`)
@@ -483,7 +747,7 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
   // Someone in the audience following the session
   function watch(s, req, res) {
     stream(res, s.viewers)
-    send(res, { type: 'init', currentSlide: s.currentSlide, unlocked: [...s.unlocked].sort((a, b) => a - b), viewers: s.viewers.size, poll: publicPoll(active(s)) })
+    send(res, { type: 'init', currentSlide: s.currentSlide, unlocked: [...s.unlocked].sort((a, b) => a - b), viewers: s.viewers.size, poll: publicPoll(active(s)), qa: publicQa(s) })
     push(s)
     req.on('close', () => { s.viewers.delete(res); push(s) })
   }
@@ -517,7 +781,7 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
 
   function close() {
     clearInterval(ping)
-    for (const s of sessions.values()) clearTimeout(s.timer)
+    for (const s of sessions.values()) { clearTimeout(s.timer); clearTimeout(s.qaTimer) }
     sessions.clear()
   }
 
@@ -525,30 +789,54 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS } = {}
   // results (services/live-results.js)
   async function history(presentationId) {
     const { rows } = await query(
-      `SELECT code, started_at, ended_at, last_active FROM live_sessions WHERE presentation_id = $1 ORDER BY started_at DESC LIMIT ${HISTORY}`, [presentationId])
+      `SELECT code, started_at, ended_at, last_active, qa FROM live_sessions WHERE presentation_id = $1 ORDER BY started_at DESC LIMIT ${HISTORY}`, [presentationId])
     if (!rows.length) return []
-    const polls = await pollsOf(rows.map(r => r.code))
+    const asked = await asking(rows)
     return rows.map(r => ({
       code: r.code, startedAt: r.started_at, endedAt: r.ended_at,
       running: !r.ended_at && Date.now() - new Date(r.last_active).getTime() < IDLE_HOURS * 3600 * 1000,
-      polls: [...(polls.get(r.code)?.values() || [])].map(summary),
+      polls: asked.get(r.code).map(summary),
+    }))
+  }
+
+  // What each of the sessions in `rows` asked: its polls, and then its Q&A,
+  // if anyone asked anything, as a poll of kind 'qa'
+  async function asking(rows) {
+    const codes = rows.map(r => r.code)
+    const polls = await pollsOf(codes)
+    const questions = await questionsOf(codes)
+    return new Map(rows.map(r => {
+      const list = [...(polls.get(r.code)?.values() || [])]
+      const mine = questions.get(r.code)
+      if (r.qa && mine?.size) list.push({ id: r.qa.id, kind: 'qa', question: r.qa.title, questions: [...mine.values()].sort(byVotes) })
+      return [r.code, list]
     }))
   }
 
   // One of a deck's sessions' polls, with their votes, or null
   async function sessionPolls(presentationId, code) {
     if (typeof code !== 'string' || !CODE.test(code)) return null
-    const { rows } = await query('SELECT code FROM live_sessions WHERE code = $1 AND presentation_id = $2', [code, presentationId])
+    const { rows } = await query('SELECT code, qa FROM live_sessions WHERE code = $1 AND presentation_id = $2', [code, presentationId])
     if (!rows.length) return null
-    return [...((await pollsOf([code])).get(code)?.values() || [])]
+    return (await asking(rows)).get(code)
   }
 
-  return { start, get, end, move, setPoll, vote, watch, present, view: presenterView, canModerate, reviewView, review, history, sessionPolls, stats, sweep, close }
+  return { start, get, end, move, setPoll, vote, trade, ask, upvote, watch, present, view: presenterView, canModerate, reviewView, review, history, sessionPolls, stats, sweep, close }
 }
 
 // A poll's results at a glance, for the list of a deck's sessions
 function summary(poll) {
+  if (poll.kind === 'qa') {
+    return {
+      id: poll.id, kind: 'qa', question: poll.question, voters: new Set(poll.questions.map(q => q.voter)).size,
+      questions: poll.questions.slice(0, PHONE_QUESTIONS).map(q => ({ text: q.text, votes: q.votes.size, status: q.status })),
+    }
+  }
   const base = { id: poll.id, kind: poll.kind || 'choice', question: poll.question, voters: poll.votes.size }
+  if (poll.kind === 'market') {
+    const { buyers, sellers, trades, price, eqPrice, eqTrades, efficiency } = marketOf(poll)
+    return { ...base, prefix: poll.prefix, suffix: poll.suffix, buyers: buyers.length, sellers: sellers.length, trades, price, eqPrice, eqTrades, efficiency }
+  }
   if (poll.kind === 'words') return { ...base, words: wordList(poll).slice(0, SHOWN_WORDS).map(({ word, count, status }) => ({ word, count, status })) }
   if (numeric(poll)) {
     const values = numbers(poll)
@@ -562,4 +850,4 @@ function summary(poll) {
   return { ...base, options: poll.options.map((text, i) => ({ text, votes: counts[i], correct: poll.correct.includes(i) })) }
 }
 
-module.exports = { createLiveSessions, cleanPoll, publicPoll, wordList, wordKey, LiveError, VOTER_LIMITS, PAID_VOTERS, KEEP_DAYS }
+module.exports = { createLiveSessions, cleanPoll, publicPoll, wordList, wordKey, qaOf, marketOf, clearing, LiveError, VOTER_LIMITS, PAID_VOTERS, KEEP_DAYS }

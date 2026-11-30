@@ -68,7 +68,7 @@ function headingIn(html) {
 
 // A slide's name: its own, or its title's heading or first line, or the
 // first heading on it, or its highest text box's first line
-function slideTitle(slide, index) {
+export function slideTitle(slide, index) {
   if (typeof slide?.name === 'string' && slide.name.trim()) return shorten(slide.name.trim(), 60)
   const texts = (slide?.elements || []).filter(el => el.type === 'text' && el.content).sort((a, b) => (a.y || 0) - (b.y || 0))
   const title = texts.find(el => el.placeholder === 'title')?.content

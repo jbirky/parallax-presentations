@@ -26054,12 +26054,32 @@ function pollModel(el = {}) {
       moderate: el.moderate !== false
     };
   }
+  if (el.kind === "qa") return { ...common, kind: "qa", options: [], multiple: false, correct: [], moderate: el.moderate !== false };
+  if (el.kind === "market") {
+    const min = numberOr(el.min, 1);
+    let max = numberOr(el.max, 10);
+    if (!(max > min)) max = min + 10;
+    return {
+      ...common,
+      kind: "market",
+      options: [],
+      multiple: false,
+      correct: [],
+      min,
+      max,
+      showResults: "closed",
+      prefix: String(el.prefix ?? "").slice(0, 12),
+      suffix: String(el.suffix ?? "").slice(0, 12)
+    };
+  }
   const options = (Array.isArray(el.options) ? el.options : []).slice(0, MAX_OPTIONS).map((o) => String(o ?? "").slice(0, 200));
   while (options.length < 2) options.push("");
+  const goTo = options.map((_, i) => typeof el.goTo?.[i] === "string" && el.goTo[i] ? el.goTo[i].slice(0, 64) : null);
+  if (goTo.some(Boolean)) return { ...common, kind: "choice", options, multiple: false, correct: [], goTo };
   const correct = [...new Set(Array.isArray(el.correct) ? el.correct : [])].filter((i) => Number.isInteger(i) && i >= 0 && i < options.length).sort((a, b) => a - b);
   return { ...common, kind: "choice", options, multiple: !!el.multiple, correct };
 }
-var isQuiz = (model) => model.kind === "number" ? model.answer !== null : model.correct.length > 0;
+var isQuiz = (model) => model.kind === "market" || (model.kind === "number" ? model.answer !== null : model.correct.length > 0);
 function pollStats(values, min, max) {
   const sorted = (values || []).filter((v) => typeof v === "number" && isFinite(v)).sort((a, b) => a - b);
   const round4 = (v) => Math.round(v * 1e9) / 1e9;
@@ -26091,6 +26111,14 @@ function pollStats(values, min, max) {
 }
 function pollRows(poll, table, results, stats) {
   const r = results || {};
+  if (poll.kind === "market") {
+    const sorted = (list, down) => (list || []).slice().sort((a, b) => down ? b - a : a - b);
+    const shown = r.state === "revealed";
+    const series = [sorted(r.bids, true), sorted(r.asks), shown ? sorted(r.buyerValues, true) : [], shown ? sorted(r.sellerCosts) : []];
+    const n = Math.max(0, ...series.map((s) => s.length));
+    const pad = (s) => Array.from({ length: n }, (_, i) => i < s.length ? s[i] : null);
+    return { quantity: Array.from({ length: n }, (_, i) => i + 1), bid: pad(series[0]), ask: pad(series[1]), value: pad(series[2]), cost: pad(series[3]) };
+  }
   if (poll.kind === "rating") {
     const given = r.values || [];
     const value = [];
@@ -26123,19 +26151,19 @@ var pollBox = (el) => [Number(el?.width) || 800, Number(el?.height) || 340];
 var pollId = (el) => String(el?.id || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64);
 function pollSteps(el, live) {
   const model = pollModel(el);
-  const quiz = isQuiz(model);
+  if (model.kind === "qa" || live === "viewer") return {};
   const { stepStart } = model;
-  if (live === "viewer") return {};
+  if (model.goTo) return live ? { closeAt: stepStart, goAt: stepStart + 1 } : {};
+  const quiz = isQuiz(model);
   if (live) return { closeAt: stepStart, ...quiz && { revealAt: stepStart + 1 } };
-  return quiz ? { revealAt: stepStart } : {};
+  return quiz && model.kind !== "market" ? { revealAt: stepStart } : {};
 }
-var pollStepNumbers = (el, live) => Object.values(pollSteps(el, live));
 function pollStepMarkers(slide, live) {
   let html = "";
   for (const el of slide?.elements || []) {
     if (el.type !== "poll") continue;
     const id = pollId(el);
-    for (const n of pollStepNumbers(el, live)) html += `<span class="fragment" data-fragment-index="${n}" data-poll-step="${id}" data-poll-step-at="${n}" aria-hidden="true" style="position:absolute;"></span>`;
+    for (const [step, n] of Object.entries(pollSteps(el, live))) html += `<span class="fragment" data-fragment-index="${n}" data-poll-step="${id}" data-poll-step-at="${n}"${step === "goAt" ? " data-poll-go" : ""} aria-hidden="true" style="position:absolute;"></span>`;
   }
   return html;
 }
@@ -26146,7 +26174,9 @@ function pollMarkup(poll, view) {
   const numeric = poll.kind === "number";
   const rated = poll.kind === "rating";
   const worded = poll.kind === "words";
-  const drawing = numeric || rated || worded;
+  const asking = poll.kind === "qa";
+  const traded = poll.kind === "market";
+  const drawing = numeric || rated || worded || asking || traded;
   const shown = state === "closed" || state === "revealed" || state === "open" && poll.showResults !== "closed";
   const counting = !drawing && !!v.counts && shown;
   const running = state === "open" || state === "closed" || state === "revealed" && !!v.join;
@@ -26177,11 +26207,16 @@ function pollMarkup(poll, view) {
     return 10;
   };
   const size = fit();
+  let winner = -1;
+  if (poll.goTo && state === "closed" && v.counts) v.counts.forEach((n, i) => {
+    if (n > 0 && (winner < 0 || n > v.counts[winner])) winner = i;
+  });
   const rows = poll.options.map((text, i) => {
     const right = marked && poll.correct.indexOf(i) >= 0;
     const share = counting ? Math.round(100 * (v.counts[i] || 0) / total) : 0;
-    const dim = state === "revealed" && marked && !right ? "opacity:0.5;" : "";
-    return '<div class="pp-poll-option"' + (right ? " data-correct" : "") + ' style="position:relative;display:flex;align-items:center;gap:0.6em;padding:0.3em 0.55em;border:2px solid ' + (right ? good : line) + ";border-radius:0.45em;overflow:hidden;" + dim + '">' + (counting ? '<i style="position:absolute;left:0;top:0;bottom:0;width:' + share + "%;background:color-mix(in srgb, " + (right ? good : accent) + ' 30%, transparent)"></i>' : "") + '<b style="position:relative;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;border:2px solid ' + (right ? good : accent) + ';font-size:0.68em;line-height:1">' + (right ? "✓" : "ABCDEFGHIJ".charAt(i)) + '</b><span style="position:relative;flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.25">' + esc12(text) + "</span>" + (counting ? '<span class="pp-poll-share" style="position:relative;flex:none;font-weight:700;font-variant-numeric:tabular-nums">' + share + "%</span>" : "") + "</div>";
+    const dim = state === "revealed" && marked && !right || winner >= 0 && winner !== i ? "opacity:0.5;" : "";
+    const to = poll.goTo && poll.goTo[i] ? ' data-go="' + esc12(poll.goTo[i]) + '"' : "";
+    return '<div class="pp-poll-option"' + (right ? " data-correct" : "") + (winner === i ? " data-winner" : "") + to + ' style="position:relative;display:flex;align-items:center;gap:0.6em;padding:0.3em 0.55em;border:2px solid ' + (right ? good : winner === i ? accent : line) + ";border-radius:0.45em;overflow:hidden;" + (to ? "cursor:pointer;" : "") + dim + '">' + (counting ? '<i style="position:absolute;left:0;top:0;bottom:0;width:' + share + "%;background:color-mix(in srgb, " + (right ? good : accent) + ' 30%, transparent)"></i>' : "") + '<b style="position:relative;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;border:2px solid ' + (right ? good : accent) + ';font-size:0.68em;line-height:1">' + (right ? "✓" : "ABCDEFGHIJ".charAt(i)) + '</b><span style="position:relative;flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.25">' + esc12(text) + "</span>" + (counting ? '<span class="pp-poll-share" style="position:relative;flex:none;font-weight:700;font-variant-numeric:tabular-nums">' + share + "%</span>" : "") + (to ? '<span class="pp-poll-arrow" aria-hidden="true" style="position:relative;flex:none;font-weight:700;color:' + accent + '">' + (winner === i ? "Next →" : "→") + "</span>" : "") + "</div>";
   }).join("");
   const chart = () => {
     const stats = v.stats;
@@ -26237,32 +26272,86 @@ function pollMarkup(poll, view) {
     const empty = !list.length ? note(held ? "Words show when voting closes" : "Waiting for words") : "";
     return '<div class="pp-poll-cloud" style="position:relative;flex:1;min-height:3.5em;overflow:hidden;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:baseline;column-gap:0.7em;row-gap:0.1em;text-align:center">' + spans + empty + "</div>";
   };
+  const asks = () => {
+    const list = v.questions || [];
+    if (!list.length && !running && state !== "editor") return instead("Ask questions from your phone during Live Present");
+    const box = v.box || [800, 340];
+    const fits = Math.max(1, Math.floor((box[1] - 4.4 * size) / (2 * size)));
+    const items = list.slice(0, fits).map((q) => '<li class="pp-qa-item" style="display:flex;align-items:baseline;gap:0.6em;margin:0;padding:0.2em 0.55em;border:2px solid ' + line + ";border-radius:0.45em;text-align:left" + (v.sample ? ";opacity:0.45" : "") + '"><b style="flex:none;min-width:2.4em;font-size:0.75em;color:' + accent + ';font-variant-numeric:tabular-nums">▲ ' + (q.votes || 0) + '</b><span style="flex:1;min-width:0;font-size:0.82em;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere">' + esc12(q.text) + "</span></li>").join("");
+    const more = list.length > fits ? '<div class="pp-qa-more" style="font-size:0.65em;opacity:0.7;text-align:left">+ ' + (list.length - fits) + " more</div>" : "";
+    return '<div class="pp-qa" style="position:relative;flex:1;min-height:3em;overflow:hidden;display:flex;flex-direction:column;gap:0.3em"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.3em">' + items + "</ul>" + more + (list.length ? "" : note("Questions show here as they come in")) + "</div>";
+  };
+  const cash = (n) => (poll.prefix || "") + Number(n).toLocaleString("en-US", { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }) + (poll.suffix || "");
+  const market = () => {
+    const m = v.market || {};
+    if (!v.market && !running && state !== "editor") return instead("A market game: the audience buys and sells on their phones in Live Present");
+    if (state === "open") {
+      const orders = v.voters || 0;
+      return '<div class="pp-market-open" style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:left;gap:0.3em"><div style="font-size:2.2em;font-weight:800;line-height:1.1">' + orders + (orders === 1 ? " order in" : " orders in") + '</div><div style="font-size:0.8em;opacity:0.75">' + (m.buyers || 0) + " buyers · " + (m.sellers || 0) + ' sellers</div><div style="font-size:0.8em">Buyers offer a price; sellers ask one.</div></div>';
+    }
+    const down = (list) => (list || []).slice().sort((a, b) => b - a);
+    const up = (list) => (list || []).slice().sort((a, b) => a - b);
+    const bids = down(m.bids), asks2 = up(m.asks);
+    const revealed = state === "revealed" || state === "editor";
+    const values = revealed ? down(m.buyerValues) : [], costs = revealed ? up(m.sellerCosts) : [];
+    const n = Math.max(1, bids.length, asks2.length, values.length, costs.length);
+    const W3 = 600, H2 = 300, left = 46, right = 10, top = 10, bottom = 26;
+    const x = (q) => left + q / n * (W3 - left - right);
+    const y = (p) => top + (1 - (p - poll.min) / (poll.max - poll.min)) * (H2 - top - bottom);
+    const step = (list, color2, dashed) => list.length ? '<path d="' + list.map((p, i) => (i ? "L" : "M") + x(i) + " " + y(p) + "L" + x(i + 1) + " " + y(p)).join("") + '" fill="none" stroke="' + color2 + '" stroke-width="' + (dashed ? 2 : 3.5) + '"' + (dashed ? ' stroke-dasharray="6 5"' : "") + ' stroke-linejoin="round"/>' : "";
+    const level2 = (p, color2, text, above) => typeof p === "number" ? '<line x1="' + left + '" x2="' + (W3 - right) + '" y1="' + y(p) + '" y2="' + y(p) + '" stroke="' + color2 + '" stroke-width="1.5" stroke-dasharray="2 4"/><text x="' + (W3 - right - 4) + '" y="' + (y(p) + (above ? -5 : 15)) + '" text-anchor="end" font-size="14" font-weight="700" fill="' + color2 + '">' + esc12(text) + "</text>" : "";
+    const supply = "#e8590c";
+    const demand = accent;
+    const price = typeof m.price === "number" ? m.price : null;
+    const eq = revealed && typeof m.eqPrice === "number" ? m.eqPrice : null;
+    const axis = '<g stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" fill="none"><path d="M' + left + " " + top + "V" + (H2 - bottom) + "H" + (W3 - right) + '"/></g><g fill="currentColor" fill-opacity="0.7" font-size="13"><text x="' + (left - 6) + '" y="' + (y(poll.max) + 10) + '" text-anchor="end">' + esc12(amount(poll.max)) + '</text><text x="' + (left - 6) + '" y="' + y(poll.min) + '" text-anchor="end">' + esc12(amount(poll.min)) + '</text><text x="' + x(n) + '" y="' + (H2 - 8) + '" text-anchor="end">' + n + " units</text></g>";
+    const key = '<div class="pp-market-key" style="display:flex;flex-wrap:wrap;gap:1em;font-size:0.6em;line-height:1.3;text-align:left"><span style="color:' + demand + ';font-weight:700">Demand (bids)</span><span style="color:' + supply + ';font-weight:700">Supply (asks)</span>' + (revealed ? '<span style="opacity:0.75">Dashed: true values and costs</span>' : "") + "</div>";
+    return '<div class="pp-market" style="flex:1;min-height:5em;display:flex;flex-direction:column;gap:0.2em' + (v.sample ? ";opacity:0.55" : "") + '"><svg viewBox="0 0 ' + W3 + " " + H2 + '" preserveAspectRatio="xMidYMid meet" style="flex:1;min-height:0;width:100%" role="img" aria-label="Supply and demand">' + axis + step(values, demand, true) + step(costs, supply, true) + step(bids, demand) + step(asks2, supply) + level2(price, "currentColor", "Price " + cash(price || 0), true) + level2(eq, "#1f9d63", "Equilibrium " + cash(eq || 0), false) + "</svg>" + key + "</div>";
+  };
   const answers = v.voters == null ? "" : v.voters + (v.voters === 1 ? " answer" : " answers");
   const average = rated && shown && v.values && v.values.length ? "average " + (v.values.reduce((a, b) => a + b, 0) / v.values.length).toFixed(1) : "";
-  const waiting = worded && v.pending ? v.pending + " waiting for approval" : "";
+  const waiting = (worded || asking) && v.pending ? v.pending + " waiting for approval" : "";
+  const trades = () => {
+    const m = v.market || {};
+    const count = (n) => n + (n === 1 ? " trade" : " trades");
+    if (state === "revealed" && typeof m.eqTrades === "number") {
+      return [count(m.trades || 0) + " of " + m.eqTrades + " possible", typeof m.efficiency === "number" ? Math.round(100 * m.efficiency) + "% of the possible gains" : ""];
+    }
+    return [typeof m.price === "number" ? "price " + cash(m.price) : "no price: no bid met an ask", count(m.trades || 0)];
+  };
   const median = numeric && v.stats && v.stats.median !== null && shown ? "median " + amount(v.stats.median) : "";
   const word = (name50, color2) => '<span class="pp-poll-' + name50 + '" style="color:' + color2 + '">' + name50 + "</span>";
   let lead = "";
   let parts = [];
-  if (state === "open") {
+  if (asking) {
+    parts = state === "editor" ? ["Questions show here in Live Present", poll.moderate ? "once you approve them" : ""] : [waiting];
+  } else if (traded && state !== "static") {
+    if (state === "open") lead = "Market " + word("open", good);
+    else if (state === "closed") {
+      lead = "Market " + word("closed", "#e5484d");
+      parts = trades();
+    } else if (state === "revealed") parts = trades();
+    else parts = ["Orders show here in Live Present"];
+  } else if (state === "open") {
     lead = "Voting is " + word("open", good);
-    parts = [poll.multiple ? "pick all that apply" : "", answers, median, average, waiting];
+    parts = [poll.goTo ? "the winner shows next" : "", poll.multiple ? "pick all that apply" : "", answers, median, average, waiting];
   } else if (state === "closed") {
     lead = "Voting " + word("closed", "#e5484d");
     parts = [answers, median, average, waiting];
   } else if (state === "revealed") parts = [numeric && v.join && marked ? "Answer: " + amount(poll.answer) : "", answers, median, average, waiting];
   else if (state === "editor" && worded) parts = ["Words show here in Live Present", poll.moderate ? "once you approve them" : ""];
   else if (state === "editor" && rated) parts = ["Ratings show here in Live Present"];
-  else if (state === "editor") parts = ["Votes show here in Live Present", poll.multiple ? "several answers allowed" : "", numeric ? "from " + amount(poll.min) + " to " + amount(poll.max) : ""];
+  else if (state === "editor") parts = [poll.goTo ? "The winning answer’s slide shows next" : "Votes show here in Live Present", poll.multiple ? "several answers allowed" : "", numeric ? "from " + amount(poll.min) + " to " + amount(poll.max) : ""];
+  else if (poll.goTo && state === "static" && !v.viewerUrl) parts = ["Click an answer to go to its slide"];
   const status = [lead].concat(parts.map(esc12)).filter(Boolean).join(" · ");
   const link = v.viewerUrl ? 'Answer on your phone: <a href="' + esc12(v.viewerUrl) + '" target="_blank" rel="noopener" style="color:inherit">' + esc12(v.viewerUrl.replace(/^https?:\/\//, "")) + "</a>" : "";
   const join = v.join ? '<div class="pp-poll-join" style="flex:none;width:30%;max-width:9.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.3em;text-align:center">' + (v.join.qr ? '<div style="width:100%;aspect-ratio:1;background:#fff;border-radius:0.35em;overflow:hidden">' + v.join.qr + "</div>" : "") + '<div style="font-size:0.55em;line-height:1.3;opacity:0.75;overflow-wrap:anywhere">Scan, or go to<br>' + esc12(v.join.shown) + '</div><div style="font:700 1.15em/1 ui-monospace,Menlo,monospace;letter-spacing:0.12em;text-transform:uppercase">' + esc12(v.join.code) + "</div></div>" : "";
-  return '<div class="pp-poll" data-state="' + state + '" style="box-sizing:border-box;width:100%;height:100%;display:flex;gap:1.1em;font-size:' + size + "px;color:" + (poll.textColor || "var(--px-text, inherit)") + '"><div style="flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:0.45em"><div class="pp-poll-question" style="font-weight:800;font-size:1.28em;line-height:1.2;text-align:left;overflow-wrap:anywhere">' + esc12(poll.question) + "</div>" + (numeric ? chart() : rated ? ratings() : worded ? cloud() : '<div style="display:grid;grid-template-columns:' + (poll.options.length > 5 ? "1fr 1fr" : "1fr") + ';gap:0.35em">' + rows + "</div>") + (status || link ? '<div class="pp-poll-status" style="font-size:0.62em;line-height:1.4;text-align:left;color:color-mix(in srgb, currentColor 75%, transparent)">' + [status, link].filter(Boolean).join(" · ") + "</div>" : "") + "</div>" + join + "</div>";
+  return '<div class="pp-poll" data-state="' + state + '" style="box-sizing:border-box;width:100%;height:100%;display:flex;gap:1.1em;font-size:' + size + "px;color:" + (poll.textColor || "var(--px-text, inherit)") + '"><div style="flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:0.45em"><div class="pp-poll-question" style="font-weight:800;font-size:1.28em;line-height:1.2;text-align:left;overflow-wrap:anywhere">' + esc12(poll.question) + "</div>" + (numeric ? chart() : rated ? ratings() : worded ? cloud() : asking ? asks() : traded ? market() : '<div style="display:grid;grid-template-columns:' + (poll.options.length > 5 ? "1fr 1fr" : "1fr") + ';gap:0.35em">' + rows + "</div>") + (status || link ? '<div class="pp-poll-status" style="font-size:0.62em;line-height:1.4;text-align:left;color:color-mix(in srgb, currentColor 75%, transparent)">' + [status, link].filter(Boolean).join(" · ") + "</div>" : "") + "</div>" + join + "</div>";
 }
 function pollDeckHtml(el, live) {
   const model = pollModel(el);
   const box = pollBox(el);
-  if (live?.viewer) return pollMarkup({ ...model, correct: [], answer: null }, { state: "static", viewerUrl: live.joinUrl, box });
+  if (live?.viewer) return pollMarkup({ ...model, correct: [], answer: null, goTo: void 0 }, { state: "static", viewerUrl: live.joinUrl, box });
   return pollMarkup(model, { ...live?.join ? { state: "open", join: live.join } : { state: "static" }, box });
 }
 function pollRuntime(win, config, markup, stats, rows) {
@@ -26271,6 +26360,7 @@ function pollRuntime(win, config, markup, stats, rows) {
   const polls = new Map(config.polls.map((p) => [p.id, p]));
   const graphs = config.graphs || [];
   const results = /* @__PURE__ */ new Map();
+  let asked = {};
   let told = "";
   let version = 0;
   const stateOf = (box, poll) => {
@@ -26289,8 +26379,47 @@ function pollRuntime(win, config, markup, stats, rows) {
     const poll = polls.get(box.getAttribute("data-poll"));
     if (!poll) return;
     const r = results.get(poll.id) || {};
-    const numbers = poll.model.kind === "number" && r.values ? stats(r.values, poll.model.min, poll.model.max) : null;
-    box.innerHTML = markup(poll.model, { state: stateOf(box, poll), counts: r.counts, voters: r.voters, stats: numbers, values: r.values, words: r.words, pending: r.pending, join: config.join, box: poll.box });
+    const kind = poll.model.kind;
+    const numbers = kind === "number" && r.values ? stats(r.values, poll.model.min, poll.model.max) : null;
+    box.innerHTML = markup(poll.model, {
+      state: stateOf(box, poll),
+      counts: r.counts,
+      voters: r.voters,
+      stats: numbers,
+      values: r.values,
+      words: r.words,
+      questions: kind === "qa" ? asked.questions : null,
+      pending: kind === "qa" ? asked.pending : r.pending,
+      market: kind === "market" && results.has(poll.id) ? r : null,
+      join: config.join,
+      box: poll.box
+    });
+  };
+  const jump = (id) => {
+    const slide = id && Array.prototype.find.call(doc.querySelectorAll("section[data-slide-id]"), (s) => s.getAttribute("data-slide-id") === id);
+    if (!slide) return;
+    win.setTimeout(() => {
+      const at = Reveal2.getIndices(slide);
+      Reveal2.slide(at.h, at.v);
+    }, 0);
+  };
+  doc.addEventListener("click", (e) => {
+    const option = e.target && e.target.closest && e.target.closest("[data-poll] [data-go]");
+    if (option) jump(option.getAttribute("data-go"));
+  });
+  const follow = (e) => {
+    const marks = e && (e.fragments || e.fragment && [e.fragment]) || [];
+    Array.prototype.forEach.call(marks, (mark) => {
+      if (!mark || !mark.hasAttribute("data-poll-go")) return;
+      const poll = polls.get(mark.getAttribute("data-poll-step"));
+      const counts = poll && (results.get(poll.id) || {}).counts;
+      if (!counts) return;
+      let best = -1;
+      counts.forEach((n, i) => {
+        if (n > 0 && (best < 0 || n > counts[best])) best = i;
+      });
+      if (best >= 0) jump(poll.model.goTo[best]);
+    });
   };
   const graphData = (graph) => {
     const data = {};
@@ -26322,7 +26451,7 @@ function pollRuntime(win, config, markup, stats, rows) {
     doc.querySelectorAll("[data-poll]").forEach(draw);
     if (!config.join) return;
     const slide = Reveal2.getCurrentSlide();
-    const box = slide && slide.querySelector("[data-poll]");
+    const box = slide && Array.prototype.find.call(slide.querySelectorAll("[data-poll]"), (b) => polls.get(b.getAttribute("data-poll"))?.model.kind !== "qa");
     const poll = box && polls.get(box.getAttribute("data-poll"));
     const message = poll ? { type: "parallax-poll", poll: Object.assign({}, poll.model, { id: poll.id }), state: stateOf(box, poll) } : { type: "parallax-poll", poll: null };
     const said = JSON.stringify(message);
@@ -26332,8 +26461,18 @@ function pollRuntime(win, config, markup, stats, rows) {
   };
   const heard = /* @__PURE__ */ new Map();
   win.addEventListener("message", (e) => {
-    if (e.source !== win.parent || !e.data || e.data.type !== "parallax-poll-results" || !polls.has(e.data.id)) return;
-    const r = { counts: e.data.counts, values: e.data.values, words: e.data.words, pending: e.data.pending, voters: e.data.voters, state: e.data.state };
+    if (e.source !== win.parent || !e.data) return;
+    if (e.data.type === "parallax-qa") {
+      asked = { questions: e.data.questions, pending: e.data.pending };
+      doc.querySelectorAll("[data-poll]").forEach((box) => {
+        if (polls.get(box.getAttribute("data-poll"))?.model.kind === "qa") draw(box);
+      });
+      return;
+    }
+    if (e.data.type !== "parallax-poll-results" || !polls.has(e.data.id)) return;
+    const r = Object.assign({}, e.data);
+    delete r.type;
+    delete r.id;
     const said = JSON.stringify(r);
     if (heard.get(e.data.id) === said) return;
     heard.set(e.data.id, said);
@@ -26342,14 +26481,17 @@ function pollRuntime(win, config, markup, stats, rows) {
     graphs.filter((graph) => graph.lines.some((line) => line.poll === e.data.id)).forEach((graph) => framesOf(graph).forEach((frame3) => feed(graph, frame3)));
   });
   Reveal2.on("slidechanged", update);
-  Reveal2.on("fragmentshown", update);
+  Reveal2.on("fragmentshown", (e) => {
+    update();
+    follow(e);
+  });
   Reveal2.on("fragmenthidden", update);
   if (Reveal2.isReady()) update();
   else Reveal2.on("ready", update);
 }
 function pollDeckScript(presentation, live, graphs = []) {
   if (live?.viewer) return "";
-  const polls = (presentation?.slides || []).flatMap((slide) => (slide.elements || []).filter((el) => el.type === "poll")).map((el) => ({ id: pollId(el), model: pollModel(el), box: pollBox(el), ...pollSteps(el, live?.join ? "presenter" : null) })).filter((p) => live?.join || p.revealAt);
+  const polls = (presentation?.slides || []).flatMap((slide) => (slide.elements || []).filter((el) => el.type === "poll")).map((el) => ({ id: pollId(el), model: pollModel(el), box: pollBox(el), ...pollSteps(el, live?.join ? "presenter" : null) })).filter((p) => live?.join || p.revealAt || p.model.goTo);
   if (!polls.length) return "";
   const config = JSON.stringify({ join: live?.join || null, polls, ...live?.join && graphs.length && { graphs } }).replace(/</g, "\\u003c");
   const code2 = `;(${pollRuntime.toString()})(window, ${config}, ${pollMarkup.toString()}, ${pollStats.toString()}, ${pollRows.toString()});`;
@@ -26365,9 +26507,10 @@ var COLUMNS = {
   answers: [["answer", "float"], ["at_least", "integer"], ["at_most", "integer"]],
   bins: [["from", "float"], ["to", "float"], ["count", "integer"]],
   ratings: [["value", "integer"], ["count", "integer"], ["share", "float"]],
-  words: [["rank", "integer"], ["word", "text"], ["count", "integer"]]
+  words: [["rank", "integer"], ["word", "text"], ["count", "integer"]],
+  market: [["quantity", "integer"], ["bid", "float"], ["ask", "float"], ["value", "float"], ["cost", "float"]]
 };
-var TABLES = { choice: ["options"], number: ["answers", "bins"], rating: ["ratings"], words: ["words"] };
+var TABLES = { choice: ["options"], number: ["answers", "bins"], rating: ["ratings"], words: ["words"], market: ["market"], qa: [] };
 var pollDataName = (id, table) => `poll:${id}${table === "bins" ? ":bins" : ""}`;
 var slideElements = (presentation, type) => (presentation?.slides || []).flatMap((slide) => (slide.elements || []).filter((el) => el.type === type));
 function pollTables(presentation) {

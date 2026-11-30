@@ -42,6 +42,14 @@ describe('a poll’s answers as graph data', () => {
     expect(cloud.label.slice(0, 2)).toEqual(['curious', 'energy'])
   })
 
+  it('are a market’s orders, and nothing for a Q&A', () => {
+    const tables = pollTables({ slides: [{ id: 's', elements: [{ id: 'm', type: 'poll', kind: 'market', question: 'Berries' }, { id: 'q', type: 'poll', kind: 'qa' }] }] })
+    expect(tables.map(t => t.name)).toEqual(['poll:m'])
+    const demand = sampleLineRows({ dataset: 'poll:m', x: 'quantity', y: 'value' }, tables)
+    expect(demand.x).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
+    expect(demand.y[0]).toBeGreaterThan(demand.y[7])
+  })
+
   it('are made up in the editor, within the poll’s range, the same each time', () => {
     const { values } = sampleResults({ kind: 'number', min: 0, max: 20 })
     expect(values).toHaveLength(24)

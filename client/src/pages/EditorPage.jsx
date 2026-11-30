@@ -99,7 +99,7 @@ import { defaultVenn, vennBox, VENN_FIELDS } from '../utils/vennDiagram'
 import TimingEditorModal from '../components/TimingEditorModal'
 import GanttEditorModal from '../components/GanttEditorModal'
 import MusicEditorModal from '../components/MusicEditorModal'
-import { defaultPoll, defaultNumberPoll, defaultRatingPoll, defaultWordsPoll } from '../utils/pollElement'
+import { defaultPoll, defaultNumberPoll, defaultRatingPoll, defaultWordsPoll, defaultQaPoll, defaultMarketPoll } from '../utils/pollElement'
 import { answersGraph } from '../utils/pollData'
 import { joinQr } from '../utils/joinQr'
 import PollResultsModal from '../components/PollResultsModal'
@@ -2209,12 +2209,12 @@ function draw() {
 
   // A poll the audience answers on their phones during Live Present, of a
   // `kind`: 'poll' (options), 'quiz' (one correct, revealed at a click),
-  // 'number', 'rating' or 'words'
+  // 'number', 'rating', 'words', 'qa' (their questions) or 'market'
   const addPoll = useCallback((kind) => {
     const top = Math.max(0, ...(currentSlide?.elements || []).map(el => el.zIndex || 0))
     const newEl = {
       id: crypto.randomUUID(), type: 'poll', x: 80, y: Math.round(slideH * 0.26), width: slideW - 160, height: Math.round(slideH * 0.64), zIndex: top + 1,
-      ...(kind === 'number' ? defaultNumberPoll() : kind === 'rating' ? defaultRatingPoll() : kind === 'words' ? defaultWordsPoll() : defaultPoll()),
+      ...({ number: defaultNumberPoll, rating: defaultRatingPoll, words: defaultWordsPoll, qa: defaultQaPoll, market: defaultMarketPoll }[kind] || defaultPoll)(),
       ...(kind === 'quiz' && { question: 'Which one is right?', options: ['The first', 'The second', 'The third'], correct: [0] }),
     }
     setPresentation(prev => {
@@ -3460,12 +3460,14 @@ function draw() {
       { label: 'Hotspot', icon: glyph('ⓘ'), title: 'A marker that shows a card while the pointer is over it', action: addHotspot },
       { label: 'Flip card', icon: glyph('↻'), title: 'A card that turns over when clicked', action: () => addStatePreset(buildFlipCard, 0) },
       { label: 'Quiz', icon: glyph('✓'), title: 'A question with answers that turn green or red when clicked', action: () => addStatePreset(buildQuiz, 1) },
-      { label: 'Audience poll', icon: <Vote size={14} />, title: 'A question the audience answers on their phones during Live Present', keywords: 'live vote survey question phones clicker quiz guess number estimate rating likert scale feedback word cloud moderate', items: [
+      { label: 'Audience poll', icon: <Vote size={14} />, title: 'A question the audience answers on their phones during Live Present', keywords: 'live vote survey question phones clicker quiz guess number estimate rating likert scale feedback word cloud moderate q&a questions ask upvote market game auction economics supply demand branch choose', items: [
         { label: 'Poll', action: () => addPoll('poll') },
         { label: 'Quiz with a correct answer', action: () => addPoll('quiz') },
         { label: 'Number guess', action: () => addPoll('number') },
         { label: 'Rating scale', action: () => addPoll('rating') },
         { label: 'Word cloud', action: () => addPoll('words') },
+        { label: 'Q&A', action: () => addPoll('qa') },
+        { label: 'Market game', action: () => addPoll('market') },
       ] },
       { label: 'Timeline', icon: <Clock size={14} />, title: 'Dates and events', action: addTimelineElement },
     ] },
@@ -3828,8 +3830,8 @@ function draw() {
                 {liveLinkCopied ? 'Copied' : <>Copy<span className="live-wide"> link</span></>}
               </button>
               <span className="live-viewers" style={{ color: 'var(--text-muted)' }}>{liveViewers} viewer{liveViewers !== 1 ? 's' : ''}</span>
-              {liveSession.reviewToken && hasPolls(presentation, 'words') && (
-                <button onClick={() => setShowReviewWords(true)} title="Approve or hide typed words, on a page only you see">Review<span className="live-wide"> words</span></button>
+              {liveSession.reviewToken && (hasPolls(presentation, 'words') || hasPolls(presentation, 'qa')) && (
+                <button onClick={() => setShowReviewWords(true)} title="Approve or hide typed words and questions, on a page only you see">Review</button>
               )}
               <button className="live-stop" onClick={async () => { await api.stopLiveSession(presentationId, liveSession.sessionId).catch(() => {}); setLiveSession(null); setLiveViewers(0) }}>
                 Stop

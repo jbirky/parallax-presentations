@@ -10269,8 +10269,28 @@ function pollModel(el = {}) {
       moderate: el.moderate !== false
     };
   }
+  if (el.kind === "qa") return { ...common, kind: "qa", options: [], multiple: false, correct: [], moderate: el.moderate !== false };
+  if (el.kind === "market") {
+    const min = numberOr(el.min, 1);
+    let max = numberOr(el.max, 10);
+    if (!(max > min)) max = min + 10;
+    return {
+      ...common,
+      kind: "market",
+      options: [],
+      multiple: false,
+      correct: [],
+      min,
+      max,
+      showResults: "closed",
+      prefix: String(el.prefix ?? "").slice(0, 12),
+      suffix: String(el.suffix ?? "").slice(0, 12)
+    };
+  }
   const options = (Array.isArray(el.options) ? el.options : []).slice(0, MAX_OPTIONS).map((o) => String(o ?? "").slice(0, 200));
   while (options.length < 2) options.push("");
+  const goTo = options.map((_, i) => typeof el.goTo?.[i] === "string" && el.goTo[i] ? el.goTo[i].slice(0, 64) : null);
+  if (goTo.some(Boolean)) return { ...common, kind: "choice", options, multiple: false, correct: [], goTo };
   const correct = [...new Set(Array.isArray(el.correct) ? el.correct : [])].filter((i) => Number.isInteger(i) && i >= 0 && i < options.length).sort((a, b) => a - b);
   return { ...common, kind: "choice", options, multiple: !!el.multiple, correct };
 }
@@ -10332,9 +10352,10 @@ var COLUMNS = {
   answers: [["answer", "float"], ["at_least", "integer"], ["at_most", "integer"]],
   bins: [["from", "float"], ["to", "float"], ["count", "integer"]],
   ratings: [["value", "integer"], ["count", "integer"], ["share", "float"]],
-  words: [["rank", "integer"], ["word", "text"], ["count", "integer"]]
+  words: [["rank", "integer"], ["word", "text"], ["count", "integer"]],
+  market: [["quantity", "integer"], ["bid", "float"], ["ask", "float"], ["value", "float"], ["cost", "float"]]
 };
-var TABLES = { choice: ["options"], number: ["answers", "bins"], rating: ["ratings"], words: ["words"] };
+var TABLES = { choice: ["options"], number: ["answers", "bins"], rating: ["ratings"], words: ["words"], market: ["market"], qa: [] };
 var pollDataName = (id, table) => `poll:${id}${table === "bins" ? ":bins" : ""}`;
 var slideElements = (presentation, type) => (presentation?.slides || []).flatMap((slide) => (slide.elements || []).filter((el) => el.type === type));
 function pollTables(presentation) {

@@ -4,8 +4,9 @@
 // The page a phone answers a live session's polls on (/j, /j/<code>): small,
 // the same for every session, and with no account. It follows the session's
 // feed (services/live-sessions.js) and shows the open question (options, a
-// number, a rating or words), taking one answer per phone, which can be
-// changed until voting closes.
+// number, a rating, words, or a market where the phone buys or sells), taking
+// one answer per phone, which can be changed until voting closes. Below it, a
+// session with a Q&A takes questions and upvotes all along.
 
 // The page's script, run as source text: it uses nothing from outside itself
 function joinClient(win) {
@@ -68,6 +69,177 @@ function joinClient(win) {
     say(message, message ? 'bad' : '')
   }
 
+  // Money as it's read: cents in full ($7.30), whole amounts without ($7)
+  const cash = n => (poll.prefix || '') + Number(n).toLocaleString('en-US', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }) + (poll.suffix || '')
+  // This phone's part in the market showing: { role, value, order, … }, as
+  // the server says for its state, or why it has none
+  let part = null
+  let refused = ''
+  function loadPart() {
+    const asked = poll
+    win.fetch('/api/live/' + encodeURIComponent(code) + '/market', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ poll: asked.id, voter: voter }),
+    }).then(res => res.json().catch(() => ({})).then(reply => {
+      if (!poll || poll.id !== asked.id || poll.state !== asked.state) return
+      if (res.ok) { part = reply; refused = ''; sent = reply.order } else { part = null; refused = reply.error || 'That didn’t load. Try again.' }
+      render()
+    })).catch(() => { if (poll && poll.id === asked.id) win.setTimeout(loadPart, 3000) })
+  }
+
+  function renderMarket() {
+    const open = poll.state === 'open'
+    if (!part) {
+      show(el('h1', poll.question), el('p', refused || 'Finding your part…', 'hint'))
+      return say('')
+    }
+    const buying = part.role === 'buyer'
+    const card = el('div', undefined, 'part ' + part.role)
+    card.append(el('p', buying ? 'You’re a buyer' : 'You’re a seller', 'who'),
+      el('p', buying ? 'One unit is worth ' + cash(part.value) + ' to you.' : 'One unit costs you ' + cash(part.value) + ' to make.'))
+    let form = null
+    if (open) {
+      form = el('form')
+      const ask = el('label', buying ? 'The most you’ll pay (up to ' + cash(part.value) + ')' : 'The least you’ll sell for (' + cash(part.value) + ' or more)')
+      ask.htmlFor = 'order'
+      const row = el('div', undefined, 'amount')
+      const input = el('input')
+      Object.assign(input, { id: 'order', type: 'number', step: 'any', min: buying ? poll.min : part.value, max: buying ? part.value : poll.max, required: true, inputMode: 'decimal', autocomplete: 'off' })
+      input.value = draft !== null ? draft : sent !== null ? sent : ''
+      input.addEventListener('input', () => { draft = input.value })
+      if (poll.prefix) row.append(el('span', poll.prefix, 'unit'))
+      row.append(input)
+      if (poll.suffix) row.append(el('span', poll.suffix, 'unit'))
+      form.append(ask, row, el('button', sent === null ? (buying ? 'Make offer' : 'Set price') : 'Change', 'primary'))
+      form.noValidate = true
+      form.addEventListener('submit', e => {
+        e.preventDefault()
+        const typed = String(input.value).trim()
+        const value = Number(typed)
+        if (!typed || !isFinite(value) || value < Number(input.min) || value > Number(input.max)) {
+          return say(buying ? 'Offer at most ' + cash(part.value) + '.' : 'Ask at least ' + cash(part.value) + '.', 'bad')
+        }
+        vote({ value: value })
+      })
+    }
+    show(el('h1', poll.question), card, form)
+    if (open) return say(sent !== null ? (buying ? 'Your offer is in: ' : 'Your price is in: ') + cash(sent) + '. You can change it until the market closes.' : '', 'good')
+    note.textContent = ''
+    note.className = part.traded ? 'good' : ''
+    const price = part.price === null || part.price === undefined ? 'No trades: no offer met a price. ' : 'The price was ' + cash(part.price) + '. '
+    const mine = sent === null ? 'You didn’t send one.' : part.traded ? (buying ? 'You bought, ' : 'You sold, ') + 'earning ' + cash(part.profit) + '.' : 'No trade for you this time.'
+    const fair = poll.eqPrice === undefined || poll.eqPrice === null ? '' : ' With true values and costs, the price would be ' + cash(poll.eqPrice) + '.'
+    note.append('Market ', el('span', 'closed', 'closed'), '. ' + price + mine + fair)
+  }
+
+  // The session's questions: asked and upvoted all along
+  const panel = doc.getElementById('qa')
+  let qa = null
+  let mine = []       // this phone's questions not showing yet
+  let upvoted = []
+  let qaList = null
+  let qaNote = null
+  const keep = (key, list) => store.set(key + ':' + code, JSON.stringify(list))
+  const kept = key => { try { const list = JSON.parse(store.get(key + ':' + code)); return Array.isArray(list) ? list : [] } catch (e) { return [] } }
+  const qaSay = (text, kind) => { qaNote.textContent = text || ''; qaNote.className = 'qa-note ' + (kind || '') }
+  function send(path, body) {
+    return win.fetch('/api/live/' + encodeURIComponent(code) + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ voter: voter }, body)),
+    }).then(res => res.json().catch(() => ({})).then(reply => {
+      if (!res.ok) throw new Error(reply.error || 'That didn’t send. Try again.')
+      return reply
+    }))
+  }
+  // Built once, so what's being typed stays as the questions change
+  function buildQa() {
+    mine = kept('pp-asked')
+    upvoted = kept('pp-up')
+    const form = el('form', undefined, 'ask')
+    const input = el('textarea')
+    Object.assign(input, { id: 'question', maxLength: 280, rows: 2, placeholder: 'Ask a question' })
+    input.setAttribute('aria-label', 'Your question')
+    const button = el('button', 'Ask', 'primary')
+    form.append(input, button)
+    form.addEventListener('submit', e => {
+      e.preventDefault()
+      const text = input.value.trim()
+      if (!text) return qaSay('Type a question first.', 'bad')
+      button.disabled = true
+      send('/ask', { text: text }).then(reply => {
+        input.value = ''
+        if (reply.status === 'pending') { mine.push({ id: reply.id, text: text }); keep('pp-asked', mine) }
+        qaSay(reply.status === 'pending' ? 'Sent. It shows once the presenter approves it.' : 'Sent.', 'good')
+        renderQa()
+      }).catch(err => qaSay(err.message, 'bad')).then(() => { button.disabled = false })
+    })
+    qaNote = el('p', '', 'qa-note')
+    qaNote.setAttribute('role', 'status')
+    qaList = el('ul', undefined, 'questions')
+    panel.textContent = ''
+    panel.append(el('h2'), form, qaNote, qaList)
+  }
+  // Each question's row, kept as the list changes, so a tap isn't lost to a
+  // redraw, and in the order first shown (by votes then), so none moves from
+  // under a finger; answered ones go to the end
+  const questionRows = new Map()
+  let order = []
+  function questionRow(id) {
+    const item = el('li')
+    const up = el('button', '', 'up')
+    up.type = 'button'
+    const text = el('span', '', 'text')
+    const row = { item: item, up: up, text: text, question: null }
+    up.addEventListener('click', () => {
+      const on = upvoted.indexOf(id) < 0
+      send('/upvote', { question: id, on: on }).then(reply => {
+        upvoted = upvoted.filter(other => other !== id).concat(reply.on ? [id] : [])
+        keep('pp-up', upvoted)
+        row.question.votes = reply.votes
+        renderQa()
+      }).catch(err => qaSay(err.message, 'bad'))
+    })
+    item.append(up, text)
+    return row
+  }
+  function renderQa() {
+    if (!qa) { panel.hidden = true; return }
+    if (!qaList) buildQa()
+    panel.hidden = false
+    panel.querySelector('h2').textContent = qa.title
+    const listed = qa.questions.map(q => q.id)
+    mine = mine.filter(q => listed.indexOf(q.id) < 0)
+    keep('pp-asked', mine)
+    const byId = new Map(qa.questions.map(q => [q.id, q]))
+    order = order.filter(id => byId.has(id)).concat(listed.filter(id => order.indexOf(id) < 0))
+    const inOrder = order.map(id => byId.get(id))
+    const items = inOrder.filter(q => !q.answered).concat(inOrder.filter(q => q.answered)).map(q => {
+      let row = questionRows.get(q.id)
+      if (!row) questionRows.set(q.id, (row = questionRow(q.id)))
+      row.question = q
+      const on = upvoted.indexOf(q.id) >= 0
+      row.item.className = q.answered ? 'answered' : ''
+      row.up.textContent = '▲ ' + q.votes
+      row.up.className = 'up' + (on ? ' mine' : '')
+      row.up.disabled = !!q.answered
+      row.up.setAttribute('aria-pressed', on ? 'true' : 'false')
+      row.up.setAttribute('aria-label', (on ? 'Take back your vote for: ' : 'Vote for: ') + q.text)
+      row.text.textContent = q.text
+      if (q.answered) row.text.append(el('span', ' ✓ Answered', 'tag'))
+      return row.item
+    })
+    mine.forEach(q => {
+      const item = el('li', undefined, 'waiting')
+      item.append(el('span', q.text, 'text'), el('small', 'Waiting for approval'))
+      items.push(item)
+    })
+    if (!items.length) items.push(el('li', 'No questions yet.', 'empty'))
+    items.forEach((item, i) => { if (qaList.children[i] !== item) qaList.insertBefore(item, qaList.children[i] || null) })
+    while (qaList.children.length > items.length) qaList.removeChild(qaList.lastChild)
+  }
+
   function waiting() {
     const link = el('a', 'Follow the slides')
     link.href = '/live/' + encodeURIComponent(code)
@@ -80,6 +252,7 @@ function joinClient(win) {
     if (poll.kind === 'number') return renderNumber()
     if (poll.kind === 'rating') return renderRating()
     if (poll.kind === 'words') return renderWords()
+    if (poll.kind === 'market') return renderMarket()
     const open = poll.state === 'open'
     const total = poll.counts ? Math.max(1, poll.voters) : 0
     const list = el('div', undefined, 'options')
@@ -239,7 +412,7 @@ function joinClient(win) {
       if (!poll || poll.id !== asked.id) return
       draft = null
       if (kindOf(asked) === 'choice') { sent = reply.choices; picked = sent.slice() } else sent = kindOf(asked) === 'words' ? reply.words : reply.value
-      store.set(voteKey(), JSON.stringify(sent))
+      if (kindOf(asked) !== 'market') store.set(voteKey(), JSON.stringify(sent))
       render()
     })).catch(err => {
       if (!poll || poll.id !== asked.id) return
@@ -256,14 +429,17 @@ function joinClient(win) {
     poll = next
     if (poll && changed) {
       try { sent = JSON.parse(store.get(voteKey())) } catch (e) { sent = null }
-      // As kept for this kind of answer
+      // As kept for this kind of answer (a market's is the server's to say)
       const kind = kindOf(poll)
       if (kind === 'number' || kind === 'rating') sent = typeof sent === 'number' ? sent : null
       else sent = Array.isArray(sent) ? sent : null
       picked = kind === 'choice' && sent ? sent.slice() : []
       draft = null
+      part = null
+      refused = ''
     }
     render()
+    if (poll && kindOf(poll) === 'market') loadPart()
   }
 
   function connect() {
@@ -271,9 +447,12 @@ function joinClient(win) {
     source.onmessage = e => {
       const data = JSON.parse(e.data)
       if (data.type === 'init' || data.type === 'poll') take(data.poll)
+      if (data.type === 'init' || data.type === 'qa') { qa = data.qa; renderQa() }
       if (data.type === 'ended') {
         ended = true
         source.close()
+        qa = null
+        renderQa()
         show(el('h1', 'This session has ended'), el('p', 'Thanks for taking part.'))
         say('')
       }
@@ -332,6 +511,29 @@ const STYLES = `
   .words input { font: 600 20px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: normal; text-transform: none; }
   .cloud { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
   .cloud li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; overflow-wrap: anywhere; }
+  .part { border: 2px solid var(--line); border-radius: 12px; background: var(--card); padding: 12px 14px; margin-bottom: 14px; }
+  .part p { margin: 0; }
+  .part .who { font-weight: 800; font-size: 20px; margin-bottom: 4px; }
+  .part.buyer .who { color: var(--accent); }
+  .part.seller .who { color: #e8590c; }
+  label { font-weight: 600; }
+  #qa { border-top: 2px solid var(--line); padding-top: 12px; }
+  #qa h2 { font-size: 20px; margin: 0 0 10px; overflow-wrap: anywhere; }
+  .ask { gap: 8px; }
+  .ask textarea { font: 17px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); width: 100%; resize: vertical; }
+  .ask .primary { margin-top: 0; }
+  .qa-note { min-height: 1.5em; margin: 6px 0; font-weight: 600; color: var(--muted); }
+  .qa-note.good { color: var(--good); }
+  .qa-note.bad { color: var(--bad); }
+  .questions { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .questions li { display: flex; align-items: flex-start; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+  .questions .text { flex: 1; min-width: 0; overflow-wrap: anywhere; align-self: center; }
+  .questions .up { flex: none; min-width: 58px; min-height: 44px; font-weight: 700; color: var(--ink); background: transparent; border: 2px solid var(--line); border-radius: 8px; }
+  .questions .up.mine { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+  .questions .answered { opacity: 0.65; }
+  .questions .waiting { border-style: dashed; justify-content: space-between; }
+  .questions .waiting small { flex: none; color: var(--muted); }
+  .questions .empty { color: var(--muted); border-style: dashed; }
   a { color: var(--accent); }
   #note { min-height: 1.5em; margin: 0; font-weight: 600; color: var(--muted); }
   #note.good { color: var(--good); }
@@ -355,6 +557,7 @@ function joinPage() {
 <header>Parallax</header>
 <main id="main"><noscript>Answering questions needs JavaScript.</noscript></main>
 <p id="note" role="status" aria-live="polite"></p>
+<section id="qa" hidden></section>
 <footer>Answers are anonymous and deleted after 30 days. <a href="/privacy">Privacy</a></footer>
 </div>
 <script>(${joinClient.toString()})(window)</script>

@@ -24,7 +24,30 @@ function Bar({ label, count, most, right }) {
 }
 
 function Results({ poll }) {
+  if (poll.kind === 'qa') {
+    return (
+      <ul className="plr-questions">
+        {poll.questions.map((q, i) => (
+          <li key={i} className={q.status}>
+            <b>▲ {q.votes}</b>
+            <span>{q.text}{q.status !== 'approved' && <span className="plr-status">{q.status === 'pending' ? 'not reviewed' : q.status}</span>}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
   if (!poll.voters) return <p className="dim">No answers.</p>
+  if (poll.kind === 'market') {
+    const amount = n => `${poll.prefix || ''}${round(n)}${poll.suffix || ''}`
+    return (
+      <>
+        <p>{poll.buyers} buyers and {poll.sellers} sellers · {poll.trades} {poll.trades === 1 ? 'trade' : 'trades'}{poll.price !== null && <> at <b>{amount(poll.price)}</b></>}</p>
+        {poll.eqPrice !== null && (
+          <p>With their true values and costs: {poll.eqTrades} {poll.eqTrades === 1 ? 'trade' : 'trades'} at {amount(poll.eqPrice)}{poll.efficiency !== null && <> · the market made {Math.round(100 * poll.efficiency)}% of the possible gains</>}</p>
+        )}
+      </>
+    )
+  }
   if (poll.kind === 'number') {
     const amount = n => `${poll.prefix || ''}${round(n)}${poll.suffix || ''}`
     return (
@@ -116,7 +139,7 @@ export default function PollResultsModal({ presentationId, onClose }) {
                 {session.polls.map(poll => (
                   <section key={poll.id}>
                     <h3>{poll.question}</h3>
-                    <div className="plr-sum dim">{answers(poll.voters)}</div>
+                    <div className="plr-sum dim">{poll.kind === 'qa' ? `${poll.questions.length} ${poll.questions.length === 1 ? 'question' : 'questions'} from ${poll.voters} ${poll.voters === 1 ? 'person' : 'people'}` : poll.kind === 'market' ? `${poll.voters} ${poll.voters === 1 ? 'order' : 'orders'}` : answers(poll.voters)}</div>
                     <Results poll={poll} />
                   </section>
                 ))}

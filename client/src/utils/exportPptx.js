@@ -44,6 +44,8 @@ function pollLines(poll) {
     return [{ text: `Rate from ${end(poll.min, poll.lowLabel)} to ${end(poll.max, poll.highLabel)}` }]
   }
   if (poll.kind === 'words') return [{ text: 'Answer with a word or short phrase' }]
+  if (poll.kind === 'qa') return [{ text: 'Ask questions from your phone during Live Present' }]
+  if (poll.kind === 'market') return [{ text: 'A market game: the audience buys and sells in Live Present' }]
   return poll.options.map((text, i) => ({ text: `${'ABCDEFGHIJ'[i]}.  ${text}`, options: { breakLine: i < poll.options.length - 1 } }))
 }
 

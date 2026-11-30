@@ -67,7 +67,7 @@ const pluginTagCheck = require('./services/plugin-tag-check')
 const { renewSlideIds } = require('./services/click-actions')
 const deckHtml = require('./services/deck-html')
 const { deckDataFor } = require('./services/deck-data')
-const { createLiveSessions, LiveError } = require('./services/live-sessions')
+const { createLiveSessions, qaOf, LiveError } = require('./services/live-sessions')
 const joinPage = require('./services/join-page')
 const reviewPage = require('./services/review-page')
 const { resultsCsv } = require('./services/live-results')
@@ -876,7 +876,7 @@ app.patch('/api/admin/reports/:id', reportRoute(async (req, res) => {
 
 // Protect all /api routes in cloud mode, but for a live session's feed and
 // votes, which its audience uses without signing in
-const LIVE_AUDIENCE = /^\/live\/[^/]+\/(stream|status|vote|review)$/
+const LIVE_AUDIENCE = /^\/live\/[^/]+\/(stream|status|vote|market|ask|upvote|review)$/
 app.use('/api', (req, res, next) => (LIVE_AUDIENCE.test(req.path) ? next() : requireUser(req, res, next)))
 // A live session's requests have limits of their own: a whole room's phones
 // may share one address
@@ -3548,7 +3548,7 @@ const audienceRoute = handler => [liveAudienceLimiter, liveRoute(async (req, res
 app.post('/api/presentations/:id/live/start', requireValidId(), deckAccess(), ownerOnly, liveRoute(async (req, res) => {
   const presentation = await storage.getPresentation(req.params.id, req.deck.ownerId)
   if (!presentation) return res.status(404).json({ error: 'Not found' })
-  const session = await presenting.start({ presentationId: req.params.id, userId: req.userId, ownerId: req.deck.ownerId, plan: req.userPlan })
+  const session = await presenting.start({ presentationId: req.params.id, userId: req.userId, ownerId: req.deck.ownerId, plan: req.userPlan, qa: qaOf(presentation) })
   // reviewToken opens the review page, /m/<code>#<reviewToken>, which only the
   // presenter should have
   res.json({ sessionId: session.code, url: `/live/${session.code}`, joinUrl: `/j/${session.code}`, maxVoters: session.maxVoters, reviewToken: session.moderatorToken })
@@ -3604,9 +3604,25 @@ app.get('/api/live/:sessionId/status', audienceRoute((req, res, session) => {
 }))
 
 // POST /api/live/:sessionId/vote — { poll, voter, choices }, or { poll, voter,
-// value } for a number poll: a phone's answer
+// value } for a number poll, rating or market order, or { poll, voter, words }:
+// a phone's answer
 app.post('/api/live/:sessionId/vote', liveVoteLimiter, audienceRoute(async (req, res, session) => {
   res.json(await presenting.vote(session, req.body || {}))
+}))
+
+// POST /api/live/:sessionId/market — { poll, voter }: a phone's part in a
+// market, and once it closes what that came to
+app.post('/api/live/:sessionId/market', liveVoteLimiter, audienceRoute(async (req, res, session) => {
+  res.json(await presenting.trade(session, req.body || {}))
+}))
+
+// POST /api/live/:sessionId/ask — { voter, text }: a question for the Q&A;
+// /upvote — { voter, question, on }: an upvote on one, or taken back
+app.post('/api/live/:sessionId/ask', liveVoteLimiter, audienceRoute(async (req, res, session) => {
+  res.json(await presenting.ask(session, req.body || {}))
+}))
+app.post('/api/live/:sessionId/upvote', liveVoteLimiter, audienceRoute(async (req, res, session) => {
+  res.json(await presenting.upvote(session, req.body || {}))
 }))
 
 // GET and POST /api/live/:sessionId/review — the words of a session's word

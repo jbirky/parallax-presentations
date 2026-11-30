@@ -405,7 +405,11 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 .poll-results-modal .plr-words { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 6px 0 0; padding: 0; }
 .poll-results-modal .plr-words li { border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; color: var(--text-primary); overflow-wrap: anywhere; }
 .poll-results-modal .plr-words li.hidden, .poll-results-modal .plr-words li.pending { border-style: dashed; color: var(--text-muted); }
-.poll-results-modal .plr-status { font-size: 10.5px; margin-left: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+.poll-results-modal .plr-status { font-size: 10.5px; margin-left: 6px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.poll-results-modal .plr-questions { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.poll-results-modal .plr-questions li { display: flex; gap: 10px; color: var(--text-primary); overflow-wrap: anywhere; }
+.poll-results-modal .plr-questions li b { flex: none; min-width: 34px; color: var(--text-secondary); font-weight: 600; }
+.poll-results-modal .plr-questions li.hidden, .poll-results-modal .plr-questions li.pending { color: var(--text-muted); }
 
 /* OUTLINE (components/OutlinePanel.jsx): the deck as lines, in place of the slides */
 .slide-panel.outline-panel { width: 340px; }

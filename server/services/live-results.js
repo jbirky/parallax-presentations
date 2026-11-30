@@ -3,9 +3,10 @@
 
 // A live session's answers as a CSV file, for its presenter: a row an answer,
 // with its question, sorted within each question so none says who gave it or
-// when. Polls come as live-sessions.js reads them.
+// when. A market's orders come with each trader's private value or cost, and
+// questions with their upvotes. Polls come as live-sessions.js reads them.
 
-const { wordList, wordKey } = require('./live-sessions')
+const { wordList, wordKey, marketOf } = require('./live-sessions')
 
 const TYPES = { choice: 'options', number: 'number', rating: 'rating', words: 'words' }
 
@@ -17,8 +18,19 @@ function field(value) {
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
 }
 
-// A poll's answers, each [answer, what the presenter said of a word]
+// A poll's answers, each { answer, type, review, votes, value }
 function answers(poll) {
+  if (poll.kind === 'qa') return poll.questions.map(q => ({ type: 'question', answer: q.text, review: q.status, votes: q.votes.size }))
+  if (poll.kind === 'market') {
+    const { buyers, sellers } = marketOf(poll)
+    return [...buyers.map(o => ({ type: 'market buyer', answer: o.price, value: o.value })), ...sellers.map(o => ({ type: 'market seller', answer: o.price, value: o.value }))]
+  }
+  const type = TYPES[poll.kind || 'choice']
+  return plain(poll).map(([answer, review]) => ({ type, answer, review }))
+}
+
+// A plain poll's answers, each [answer, what the presenter said of a word]
+function plain(poll) {
   const given = [...poll.votes.values()]
   if (poll.kind === 'words') {
     const said = new Map(wordList(poll).map(w => [w.key, w.status]))
@@ -29,9 +41,9 @@ function answers(poll) {
 }
 
 function resultsCsv(polls) {
-  const rows = [['question_number', 'question', 'type', 'answer', 'review']]
+  const rows = [['question_number', 'question', 'type', 'answer', 'review', 'upvotes', 'private_value']]
   polls.forEach((poll, i) => {
-    for (const [answer, review] of answers(poll)) rows.push([i + 1, poll.question, TYPES[poll.kind || 'choice'], answer, review])
+    for (const a of answers(poll)) rows.push([i + 1, poll.question, a.type, a.answer, a.review ?? '', a.votes ?? '', a.value ?? ''])
   })
   // A byte order mark, so spreadsheets read it as UTF-8
   return String.fromCharCode(0xfeff) + rows.map(row => row.map(field).join(',')).join('\r\n') + '\r\n'

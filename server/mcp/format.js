@@ -609,7 +609,7 @@ function slideDetail(deck, found) {
     } else {
       // Graphs, diagrams and the rest as their guides read them (guides.js),
       // in the form update_element's spec takes
-      const read = require('./guides').readElement(el)
+      const read = require('./guides').readElement(el, deck)
       lines.push(...(read || fieldsOf(el).map(f => '   - ' + f)))
     }
   })

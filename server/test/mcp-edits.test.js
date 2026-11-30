@@ -277,6 +277,32 @@ describe("an AI collaborator's edits", () => {
     ]) fails([{ op: 'add_element', slide: 2, type: 'poll', spec }], why)
   })
 
+  it('add Q&As, market games and choices of the next slide', () => {
+    const d = deck()
+    runEdits(d, [
+      { op: 'add_element', slide: 1, type: 'poll', spec: { question: 'Questions?', kind: 'qa' } },
+      { op: 'add_element', slide: 1, type: 'poll', spec: { question: 'Apples', kind: 'market', max: 20, suffix: ' coins', prefix: '' } },
+      { op: 'add_element', slide: 1, type: 'poll', spec: { question: 'Which next?', options: ['Two', 'None'], goTo: [2, null] } },
+    ])
+    const [qa, market, choice] = d.slides[0].elements.slice(-3)
+    assert.deepEqual([qa.kind, qa.moderate, qa.options], ['qa', true, undefined])
+    assert.deepEqual([market.kind, market.min, market.max, market.prefix, market.suffix], ['market', 1, 20, '', ' coins'])
+    assert.deepEqual([choice.goTo, choice.correct, choice.multiple], [[d.slides[1].id, null], [], false])
+    const read = el => require('../mcp/guides').readElement(el, d).join('\n')
+    assert.match(read(choice), /Choice of slide[\s\S]*A\. Two → slide 2/)
+    assert.match(read(market), /Market game: "Apples", buyers' values and sellers' costs from 1 to 20/)
+    runEdits(d, [{ op: 'update_element', slide: 1, element: choice.id, spec: { options: ['Two', 'Three', 'Four'] } }])
+    assert.deepEqual(d.slides[0].elements.find(el => el.id === choice.id).goTo, [d.slides[1].id, null, null])
+    for (const [spec, why] of [
+      [{ question: 'Q', options: ['a', 'b'], goTo: [9, null] }, /slide number from 1 to/],
+      [{ question: 'Q', options: ['a', 'b'], goTo: [1, null] }, /own slide/],
+      [{ question: 'Q', options: ['a', 'b'], goTo: [2, null], correct: ['A'] }, /no right answer/],
+      [{ question: 'Q', kind: 'qa', options: ['a', 'b'] }, /takes no options/],
+      [{ question: 'Q', kind: 'words', goTo: [2] }, /goTo belongs/],
+      [{ question: 'Q', kind: 'market', min: 5, max: 5 }, /max must be above min/],
+    ]) fails([{ op: 'add_element', slide: 1, type: 'poll', spec }], why)
+  })
+
   it('add scores from ABC notation or a template, sized to their shape', () => {
     const d = deck()
     const { lines } = runEdits(d, [

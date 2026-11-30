@@ -32,7 +32,7 @@ If you run Parallax yourself, on your own server or as the desktop app, your pre
 
 ### Answering a poll
 
-When you answer a question on your phone during a live presentation, you need no account, and we don't ask your name. We keep your answers with a random id your browser makes, stored only as a hash made for that session, so that a second answer replaces your first. The presenter sees how many chose each option, and the numbers, ratings and words people sent, not who gave them, and can download them as a file. Words may show on the presenter’s screen. Answers are deleted 30 days after the session starts. Your browser keeps the random id and your answers in its local storage.
+When you answer a question on your phone during a live presentation, you need no account, and we don't ask your name. We keep your answers with a random id your browser makes, stored only as a hash made for that session, so that a second answer replaces your first. The presenter sees how many chose each option, and the numbers, ratings, words, questions and market prices people sent, not who gave them, and can download them as a file. Words and questions may show on the presenter’s screen, and approved questions on other people’s phones. Answers are deleted 30 days after the session starts. Your browser keeps the random id and your answers in its local storage.
 
 ### Trying Parallax without an account
 

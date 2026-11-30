@@ -3,7 +3,8 @@
 
 // Poll answers as data graphs plot. A graph's data line names a poll's table
 // as its dataset: "poll:<element id>" (a choice poll's options, a number
-// poll's answers, one a row, a rating's points or a word cloud's words) or
+// poll's answers, one a row, a rating's points, a word cloud's words or a
+// market's bids and asks; a Q&A has none) or
 // "poll:<element id>:bins" (a number poll's histogram). The editor draws them from made-up answers; a live session's
 // presenter window from the answers as they come in (pollElement.js
 // pollRuntime). Shared by the editor, the decks it and the server build, and
@@ -22,9 +23,10 @@ const COLUMNS = {
   bins: [['from', 'float'], ['to', 'float'], ['count', 'integer']],
   ratings: [['value', 'integer'], ['count', 'integer'], ['share', 'float']],
   words: [['rank', 'integer'], ['word', 'text'], ['count', 'integer']],
+  market: [['quantity', 'integer'], ['bid', 'float'], ['ask', 'float'], ['value', 'float'], ['cost', 'float']],
 }
 // A poll's tables, by its kind; the first is "poll:<id>"
-const TABLES = { choice: ['options'], number: ['answers', 'bins'], rating: ['ratings'], words: ['words'] }
+const TABLES = { choice: ['options'], number: ['answers', 'bins'], rating: ['ratings'], words: ['words'], market: ['market'], qa: [] }
 
 // The data line that plots each table, as it's first chosen
 export const POLL_LINES = {
@@ -33,6 +35,7 @@ export const POLL_LINES = {
   bins: { x: 'from', y: 'count', x2: 'to', mark: 'bars' },
   ratings: { x: 'value', y: 'count', mark: 'bars' },
   words: { x: 'rank', y: 'count', label: 'word', mark: 'bars' },
+  market: { x: 'quantity', y: 'bid', mark: 'line' },
 }
 
 export const pollDataName = (id, table) => `poll:${id}${table === 'bins' ? ':bins' : ''}`
@@ -63,8 +66,25 @@ export function pollTables(presentation) {
 
 const SAMPLE_WORDS = [['curious', 7], ['energy', 5], ['waves', 4], ['clear', 3], ['light', 3], ['surprising', 2], ['more', 2], ['orbit', 1], ['why', 1]]
 
+const SAMPLE_QUESTIONS = [['How does this change for a binary system?', 7], ['Could you show that step again?', 4], ['Where can we read more about this?', 2]]
+
+// A made-up market: eight buyers and eight sellers, bidding a little under
+// their values and asking a little over their costs
+function sampleMarket(model) {
+  const at = f => Math.round((model.min + f * (model.max - model.min)) * 100) / 100
+  const values = [0.95, 0.86, 0.74, 0.66, 0.55, 0.42, 0.31, 0.2]
+  const costs = [0.08, 0.17, 0.3, 0.38, 0.49, 0.6, 0.72, 0.86]
+  return {
+    state: 'revealed', voters: 16, buyers: 8, sellers: 8,
+    bids: values.map(v => at(v - 0.07)), asks: costs.map(c => at(c + 0.05)), buyerValues: values.map(at), sellerCosts: costs.map(at),
+    price: at(0.5), trades: 4, eqPrice: at(0.52), eqTrades: 5, efficiency: 0.93,
+  }
+}
+
 // Answers made up for the editor, the same each time
 export function sampleResults(model) {
+  if (model.kind === 'qa') return { questions: SAMPLE_QUESTIONS.map(([text, votes]) => ({ text, votes })), voters: 9 }
+  if (model.kind === 'market') return sampleMarket(model)
   if (model.kind === 'words') return { words: SAMPLE_WORDS.map(([word, count]) => ({ word, count })), voters: 14 }
   if (model.kind === 'rating') {
     // More toward the upper end of the scale

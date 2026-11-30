@@ -805,7 +805,7 @@ export default function PropertiesPanel({ slide, selectedElement, pluginInfo = n
           )}
 
           {/* Poll */}
-          {selectedElement.type === 'poll' && <PollSettings element={selectedElement} onUpdate={onUpdateElement} onGraphAnswers={onGraphPoll} />}
+          {selectedElement.type === 'poll' && <PollSettings element={selectedElement} onUpdate={onUpdateElement} onGraphAnswers={onGraphPoll} slides={presentation?.slides} />}
 
           {/* Gantt chart */}
           {selectedElement.type === 'gantt' && (

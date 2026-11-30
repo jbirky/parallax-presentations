@@ -287,7 +287,7 @@ function geometry(input, el = {}) {
 
 // What a guided element's checks need to know about where it goes
 function slideContext(deck, slide, ctx) {
-  return { dark: !!slidePalette(slide, deck.theme).dark, slideW: Number(deck.slideWidth) || 960, slideH: Number(deck.slideHeight) || 540, datasets: ctx.datasets || null, polls: shared.pollTables(deck) }
+  return { dark: !!slidePalette(slide, deck.theme).dark, slideW: Number(deck.slideWidth) || 960, slideH: Number(deck.slideHeight) || 540, datasets: ctx.datasets || null, polls: shared.pollTables(deck), slides: deck.slides.map(s => s.id), here: deck.slides.indexOf(slide) + 1 }
 }
 
 // A line saying what an edit did, with what the element's checks noticed
