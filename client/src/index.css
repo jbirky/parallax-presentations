@@ -1014,6 +1014,9 @@ sup[data-cite] { font-weight: 700; }
 /* The first line, "Create interactive slides for", is about 13em wide; the
    second, the swapped subject (RotatingWord), at most about 10em */
 .lp-hero h1 { margin-top: 24px; max-width: none; font-size: clamp(36px, 4.9vw, 70px); line-height: 0.98; letter-spacing: -0.025em; color: var(--lp-strong); }
+/* Below about 400px, the longest subject ("human biomechanics.", about 9.7em)
+   needs the type to shrink with the screen to fit the column */
+@media (max-width: 400px) { .lp-hero h1 { font-size: min(36px, 9vw); } }
 .lp-hero h1 em, .lp-head h2 em { font-style: normal; text-shadow: var(--lp-fringe); }
 /* The fringed words in the hero, section and closing titles (ParallaxWords):
    the fringe's red copy a depth behind the blue, both behind the ink, moving
