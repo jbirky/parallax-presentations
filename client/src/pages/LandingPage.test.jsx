@@ -418,7 +418,7 @@ describe('what sets Parallax apart', () => {
     expect([...bib.querySelectorAll('td')].map(td => td.className)).toEqual(['y us', 'n', 'y', 'n'])
     // Yes, No or Partly, with the longer answer behind an info mark
     expect([...bib.querySelectorAll('td .lp-compare-answer')].map(a => a.firstChild.textContent)).toEqual(['Yes', 'No', 'Yes', 'No'])
-    expect(bib.querySelector('td.us .lp-info').getAttribute('aria-label')).toBe('Yes, and from Zotero')
+    expect(bib.querySelector('td.us .lp-info').getAttribute('aria-label')).toBe('From BibTeX or Zotero')
     expect(bib.querySelectorAll('td')[1].querySelector('.lp-info')).toBeNull()
   })
 })

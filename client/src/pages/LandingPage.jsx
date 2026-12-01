@@ -44,8 +44,9 @@ const SUPPORT = 'support@parallax-presentations.com'
 const COMPARISON = [
   ['Visual editor', ['y', 'Yes'], ['y', 'Yes'], ['n', 'No, you write source'], ['n', 'No, you write source']],
   ['Collaborative editing', ['y', 'Yes, live'], ['y', 'Yes, live'], ['p', 'Through Overleaf'], ['n', 'No']],
+  ['AI collaboration', ['y', 'Claude, ChatGPT and other MCP apps build and edit slides with you, live'], ['y', 'Copilot in PowerPoint, Gemini in Slides'], ['p', 'An AI can write the LaTeX source'], ['p', 'An AI can write the code']],
   ['LaTeX math', ['y', 'Yes'], ['p', 'Partly, in PowerPoint’s equation editor'], ['y', 'Yes'], ['y', 'Yes, with its math plugin']],
-  ['Citations from BibTeX', ['y', 'Yes, and from Zotero'], ['n', 'No'], ['y', 'Yes'], ['n', 'Not built in']],
+  ['Citations from BibTeX', ['y', 'From BibTeX or Zotero'], ['n', 'No'], ['y', 'Yes'], ['n', 'Not built in']],
   ['Charts from live data', ['y', 'Yes, on a schedule'], ['p', 'Partly, from linked spreadsheets'], ['n', 'No, fixed when compiled'], ['p', 'If you code it']],
   ['Interactive graphs and diagrams', ['y', 'Built in'], ['n', 'No'], ['n', 'No'], ['p', 'If you code it']],
   ['Embed HTML or JavaScript', ['y', 'Yes'], ['n', 'No'], ['n', 'No'], ['y', 'Yes']],
@@ -60,7 +61,9 @@ const MARK_WORDS = { y: 'Yes', n: 'No', p: 'Partly' }
 // mark that shows it on hover or focus (a tap, on a phone)
 function CompareAnswer({ mark, words }) {
   const short = MARK_WORDS[mark]
-  const more = words && words !== short ? words : null
+  // The longer answer, without the short one it starts with ("Yes, and from Zotero")
+  const rest = String(words || '').replace(new RegExp(`^${short}(,\\s*|$)`), '')
+  const more = rest ? rest.charAt(0).toUpperCase() + rest.slice(1) : null
   return (<>
     {short}
     {more && (
