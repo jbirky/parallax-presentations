@@ -413,9 +413,9 @@ describe('what sets Parallax apart', () => {
   it('compares Parallax with the tools people use', async () => {
     await mount()
     const heads = [...el.querySelectorAll('.lp-compare thead th')].map(th => th.textContent)
-    expect(heads.slice(1)).toEqual(['PowerPoint, Google Slides', 'LaTeX Beamer', 'reveal.js', 'Parallax'])
+    expect(heads.slice(1)).toEqual(['Parallax', 'PowerPoint, Google Slides', 'LaTeX Beamer', 'reveal.js'])
     const bib = [...el.querySelectorAll('.lp-compare tbody tr')].find(tr => tr.textContent.startsWith('Citations from BibTeX'))
-    expect([...bib.querySelectorAll('td')].map(td => td.className)).toEqual(['n', 'y', 'n', 'y us'])
+    expect([...bib.querySelectorAll('td')].map(td => td.className)).toEqual(['y us', 'n', 'y', 'n'])
   })
 })
 
