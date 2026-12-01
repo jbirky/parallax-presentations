@@ -22,6 +22,20 @@ function avatar() {
   return { initials: 'AR', color: '#1e60ff' }
 }
 
+// The account menu (client/src/components/AccountMenu.jsx) draws the avatar
+// from the user's picture: here, the initials on their color
+const avatarImage = () => {
+  const { initials, color } = avatar()
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="${color}"/>`
+    + `<text x="32" y="32" dy="0.35em" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-weight="600" font-size="26">${initials}</text></svg>`
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`
+}
+export const useUser = () => ({
+  isLoaded: true,
+  user: { id: 'user_tutorial', fullName: 'Ada Rivera', primaryEmailAddress: { emailAddress: 'ada@example.edu' }, imageUrl: avatarImage() },
+})
+export const useClerk = () => ({ signOut: async () => {}, openUserProfile: () => {} })
+
 export function UserButton() {
   const { initials, color } = avatar()
   return (

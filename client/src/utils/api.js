@@ -405,6 +405,11 @@ export const api = {
   getSurvey: () => authFetch(`${BASE}/me/survey`).then(r => checked(r, 'Could not load the questions')),
   getEmailPreferences: () => authFetch(`${BASE}/me/email-preferences`).then(r => checked(r, 'Could not load your email choice')),
   setEmailPreferences: (optedIn) => authFetch(`${BASE}/me/email-preferences`, json('PUT', { optedIn })).then(r => checked(r, 'Could not save your email choice')),
+  // More addresses on the account, verified with an emailed code (Account)
+  getEmails: () => authFetch(`${BASE}/me/emails`).then(r => checked(r, 'Could not load your email addresses')),
+  addEmail: (email) => authFetch(`${BASE}/me/emails`, json('POST', { email })).then(r => checked(r, 'Could not send the code')),
+  verifyEmail: (email, code) => authFetch(`${BASE}/me/emails/verify`, json('POST', { email, code })).then(r => checked(r, 'Could not check the code')),
+  removeEmail: (email) => authFetch(`${BASE}/me/emails/${encodeURIComponent(email)}`, { method: 'DELETE' }).then(r => checked(r, 'Could not remove the address')),
   saveSurvey: (answers) => authFetch(`${BASE}/me/survey`, json('PUT', answers)).then(r => checked(r, 'Could not save your answers')),
   // Admins: the answers totaled, and every answer as a CSV file (a Blob)
   // Problem reports (server/services/issue-reports.js): anyone sends one;

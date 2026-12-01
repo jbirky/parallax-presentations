@@ -76,7 +76,7 @@ async function getChoice(storage, userId) {
 async function setChoice(storage, userId, optedIn) {
   const { rowCount } = await storage.query(
     `UPDATE users SET marketing_opt_in_at = CASE WHEN $2 THEN NOW() ELSE NULL END, marketing_changed_at = NOW()
-      WHERE id = $1 AND auth_provider = 'clerk' AND (marketing_opt_in_at IS NULL) = $2`,
+      WHERE id = $1 AND auth_provider IN ('clerk', 'better-auth') AND (marketing_opt_in_at IS NULL) = $2`,
     [userId, !!optedIn]
   )
   if (rowCount && syncEnabled()) {
@@ -124,7 +124,7 @@ async function summary(storage) {
             COUNT(*) FILTER (WHERE marketing_changed_at IS NOT NULL
               AND (marketing_synced_at IS NULL OR marketing_synced_at < marketing_changed_at)
               AND NOT (marketing_opt_in_at IS NULL AND marketing_synced_at IS NULL))::int AS pending
-       FROM users WHERE auth_provider = 'clerk'`
+       FROM users WHERE auth_provider IN ('clerk', 'better-auth')`
   )
   return {
     ...rows[0], sync: syncEnabled(), segment: !!process.env.RESEND_SEGMENT_ID, webhook: !!process.env.RESEND_WEBHOOK_SECRET,

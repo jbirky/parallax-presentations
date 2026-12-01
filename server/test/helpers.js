@@ -20,8 +20,9 @@ function stub(moduleName, exports) {
   require.cache[file] = { id: file, filename: file, loaded: true, exports, children: [], paths: [] }
 }
 
-// Starts the server; resolves to { base, server, pool, run, call, … }
-async function startCloudServer() {
+// Starts the server; resolves to { base, server, pool, run, call, … }.
+// env: more environment variables for the server, such as AUTH_PROVIDER.
+async function startCloudServer({ env = {} } = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'parallax-test-'))
   Object.assign(process.env, {
     PARALLAX_MODE: 'cloud', PARALLAX_DB: 'postgres', DATABASE_URL: DB_UNVERIFIED, NODE_ENV: 'test',
@@ -31,6 +32,7 @@ async function startCloudServer() {
     // Joining through an invite link doesn't earn the owner Pro, so owners
     // stay on Free; invite-rewards.test.js turns it on
     PARALLAX_INVITE_REWARD_DAYS: '0',
+    ...env,
   })
   delete process.env.PARALLAX_STORAGE
   delete process.env.PARALLAX_PUBLIC_URL
@@ -145,4 +147,8 @@ function addFolderPlugin(dataDir, { slug = 'local-counter', id = 'org.example.co
   fs.writeFileSync(path.join(dir, 'dist', 'sandbox.html'), '<!DOCTYPE html><html><head></head><body><div id="val">0</div></body></html>')
 }
 
-module.exports = { DB, DB_UNVERIFIED, startCloudServer, until, addFolderPlugin }
+// Better Auth's secret in the tests (AUTH_PROVIDER=better-auth): the same
+// every run, since it encrypts the signing keys kept in the test database
+const BETTER_AUTH_TEST_SECRET = 'parallax-tests-better-auth-secret-0123456789abcdef'
+
+module.exports = { DB, DB_UNVERIFIED, startCloudServer, until, addFolderPlugin, BETTER_AUTH_TEST_SECRET }

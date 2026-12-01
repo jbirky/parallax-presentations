@@ -10,7 +10,8 @@ import { openReportProblem } from '../components/ReportProblem'
 import { api } from '../utils/api'
 import { formatSize, planSummary, priceText, discountedPrice, discountText } from '../utils/plans'
 
-import { UserButton } from '@clerk/clerk-react'
+import AccountMenu from '../components/AccountMenu'
+import AccountModal, { linkNoticeFromUrl } from '../components/AccountModal'
 import BetaBadge from '../components/BetaBadge'
 import { Wordmark } from '../components/ParallaxMark'
 import BeamerImportModal from '../components/BeamerImportModal'
@@ -83,6 +84,17 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
   const [aiAccess, setAiAccess] = useState(false)
   // Your data (AccountDataModal): download everything, delete the account
   const [accountData, setAccountData] = useState(false)
+  // Account (Better Auth only), and what connecting a sign-in that just came
+  // back to the dashboard says (AccountModal)
+  const [account, setAccount] = useState(() => (isCloud ? linkNoticeFromUrl() : null))
+  useEffect(() => {
+    if (!account) return
+    const url = new URL(window.location.href)
+    if (!url.searchParams.has('account')) return
+    url.searchParams.delete('account')
+    url.searchParams.delete('error')
+    window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
+  }, [])
   const [uploads, setUploads] = useState([])
   const [uploadsOpen, setUploadsOpen] = useState(false)
   const [uploadFilter, setUploadFilter] = useState('')
@@ -719,17 +731,13 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
             </button>
           </>)}
           {isCloud && (
-            <UserButton appearance={{ elements: { avatarBox: { width: 32, height: 32 } } }}>
-              <UserButton.MenuItems>
-                {planInfo?.billing && (
-                  <UserButton.Action label="Manage subscription" labelIcon={<span style={{ fontSize: 14 }}>&#x2699;</span>} onClick={openBillingModal} />
-                )}
-                <UserButton.Action label="About you" labelIcon={<User size={14} />} onClick={() => setSurvey('edit')} />
-                <UserButton.Action label="AI access" labelIcon={<Bot size={14} />} onClick={() => setAiAccess(true)} />
-                <UserButton.Action label="Your data" labelIcon={<Database size={14} />} onClick={() => setAccountData(true)} />
-                <UserButton.Action label="Report a problem" labelIcon={<Bug size={14} />} onClick={() => openReportProblem()} />
-              </UserButton.MenuItems>
-            </UserButton>
+            <AccountMenu onOpenAccount={() => setAccount(true)} items={[
+              ...(planInfo?.billing ? [{ label: 'Manage subscription', icon: <span style={{ fontSize: 14 }}>&#x2699;</span>, onClick: openBillingModal }] : []),
+              { label: 'About you', icon: <User size={14} />, onClick: () => setSurvey('edit') },
+              { label: 'AI access', icon: <Bot size={14} />, onClick: () => setAiAccess(true) },
+              { label: 'Your data', icon: <Database size={14} />, onClick: () => setAccountData(true) },
+              { label: 'Report a problem', icon: <Bug size={14} />, onClick: () => openReportProblem() },
+            ]} />
           )}
         </div>
       </div>
@@ -1271,6 +1279,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
       {/* Billing modal */}
       {survey && <SignupSurvey firstTime={survey === 'first'} onClose={closeSurvey} />}
       {aiAccess && <AiTokensModal onClose={() => setAiAccess(false)} />}
+      {account && <AccountModal notice={account === true ? null : account} onClose={() => setAccount(null)} />}
       {accountData && (
         <AccountDataModal onClose={() => setAccountData(false)}
           onChanged={at => setPlanInfo(p => (p ? { ...p, deletionScheduledAt: at } : p))}

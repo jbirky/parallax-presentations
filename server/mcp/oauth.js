@@ -21,6 +21,12 @@
 // Each app a person connects is a row in ai_tokens (services/ai-tokens.js
 // connectApp), so its edits, versions and avatar name work as a token's do,
 // and the person can turn it off under AI access.
+//
+// With AUTH_PROVIDER=better-auth, Parallax is the authorization server
+// itself (createBetterAuthOAuth, server/auth): steps 2 and 3 happen at
+// <origin>/api/auth, the person signs in at /sign-in and agrees at
+// /oauth/consent, and access tokens are checked here against Better Auth's
+// signing keys, with no network call.
 
 const crypto = require('crypto')
 const { connectApp } = require('../services/ai-tokens')
@@ -147,4 +153,95 @@ function createOAuth({ storage, clerkClient, provision, safeFetch, publishableKe
   return { enabled, issuer, resourceMetadata, challenge, authorizationServerMetadata, account, forget }
 }
 
-module.exports = { createOAuth, frontendApi }
+// The same, with Better Auth as the authorization server (server/auth's
+// mcp, cimd and jwt plugins). getAuth: the Better Auth instance; origin: the
+// site's (PUBLIC_ORIGIN), which access tokens name as issuer and audience.
+function createBetterAuthOAuth({ storage, getAuth, provision, origin }) {
+  const enabled = !!(getAuth && provision && origin)
+  const issuer = `${origin}/api/auth`
+  const resource = `${origin}/mcp`
+  const metadataUrl = `${origin}/.well-known/oauth-protected-resource/mcp`
+  const tokens = new Map() // token hash → { account, until }
+  const names = new Map() // client id → { name, until }
+
+  function resourceMetadata() {
+    return {
+      resource,
+      authorization_servers: [issuer],
+      bearer_methods_supported: ['header'],
+      scopes_supported: ['openid', 'profile', 'email', 'offline_access'],
+      resource_name: 'Parallax',
+      resource_documentation: `${origin}/#docs/tutorials/ai-agents`,
+    }
+  }
+
+  function challenge(_origin, { invalid = false } = {}) {
+    return `Bearer ${invalid ? 'error="invalid_token", ' : ''}resource_metadata="${metadataUrl}"`
+  }
+
+  // RFC 8414 metadata, for apps that look for it on this site rather than
+  // under the issuer's path
+  const authorizationServerMetadata = () => getAuth().api.getOAuthServerConfig()
+  const openIdConfiguration = () => getAuth().api.getOpenIdConfig()
+
+  // The name an app registered with: its CIMD document's client_name, or
+  // the one it gave dynamic registration
+  async function appName(clientId) {
+    const known = names.get(clientId)
+    if (known && known.until > Date.now()) return known.name
+    let name = ''
+    try {
+      const { rows: [client] } = await storage.query('SELECT name FROM auth_oauth_client WHERE client_id = $1', [clientId])
+      name = client?.name || ''
+      if (!name && /^https:\/\//.test(clientId)) name = KNOWN_APPS[new URL(clientId).host] || new URL(clientId).host
+    } catch (err) {
+      console.error('MCP OAuth: reading an app\'s name failed:', err.message)
+    }
+    name = String(name).replace(/\s+/g, ' ').trim() || 'AI app'
+    names.set(clientId, { name, until: Date.now() + NAME_CACHE_MS })
+    return name
+  }
+
+  // The access token's claims, checked against Better Auth's keys (read in
+  // this process): signed by this site for /mcp, an OAuth access token
+  // (typ at+jwt, with the app as azp), unexpired. null when not.
+  async function verify(token) {
+    const { verifyAccessTokenRequest, createDpopReplayStore } = require('better-auth/oauth2')
+    const { getLocalJwksSource } = require('@better-auth/oauth-provider/internal')
+    const ctx = await getAuth().$context
+    const request = new Request(resource, { headers: { authorization: `Bearer ${token}` } })
+    try {
+      return await verifyAccessTokenRequest({ authorizationHeader: `Bearer ${token}`, method: 'POST', url: resource }, {
+        verifyOptions: { issuer, audience: resource, typ: 'at+jwt', requiredClaims: ['azp'] },
+        jwksUrl: `${issuer}/jwks`,
+        ...getLocalJwksSource(ctx, request),
+        dpop: { replayStore: createDpopReplayStore(ctx) },
+      })
+    } catch {
+      return null
+    }
+  }
+
+  async function account(token) {
+    if (!enabled || typeof token !== 'string' || token.length > 4096) return null
+    const key = hashOf(token)
+    const cached = tokens.get(key)
+    if (cached && cached.until > Date.now()) return cached.account
+    const claims = await verify(token)
+    if (!claims?.sub || !claims.azp) return null
+    // A token outlives its cache entry by no more than its own expiry
+    const until = Math.min(Date.now() + TOKEN_CACHE_MS, (claims.exp || 0) * 1000)
+    const user = await provision(claims.sub)
+    const app = await connectApp(storage, { userId: user.id, client: claims.azp, name: await appName(claims.azp) })
+    const found = app.off ? { off: true, name: app.name } : { id: app.id, name: app.name, scopes: app.scopes, userId: app.userId, userPlan: app.userPlan, app: true }
+    if (tokens.size >= TOKEN_CACHE_MAX) tokens.delete(tokens.keys().next().value)
+    tokens.set(key, { account: found, until })
+    return found
+  }
+
+  function forget() { tokens.clear() }
+
+  return { enabled, issuer, resourceMetadata, challenge, authorizationServerMetadata, openIdConfiguration, account, forget }
+}
+
+module.exports = { createOAuth, createBetterAuthOAuth, frontendApi }

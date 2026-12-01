@@ -163,7 +163,7 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
    shadows; Archivo headings over Inter; square corners. Its own values for
    the app's tokens, so the editor keeps the app's, and the dialogs it opens
    (inside .home-page) take them too. The admin page (.admin-page) shares them. */
-.home-page, .admin-page {
+.home-page, .admin-page, .signin-page {
   /* The landing page's soft ink (#1f1f22) and paper (#ecebe6), not black and white */
   --bg-primary: #1f1f22; --bg-secondary: #232326; --bg-panel: #262629; --bg-card: #2a2a2e;
   --bg-hover: #333337; --bg-active: #3c3c41; --border: rgba(236, 235, 230, 0.14); --border-light: rgba(236, 235, 230, 0.3);
@@ -179,7 +179,7 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
   font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-[data-theme="light"] .home-page, [data-theme="light"] .admin-page {
+[data-theme="light"] .home-page, [data-theme="light"] .admin-page, [data-theme="light"] .signin-page {
   /* A white page with cool off-white (#faf9fc) panels and cards */
   --bg-primary: #ffffff; --bg-secondary: #faf9fc; --bg-panel: #faf9fc; --bg-card: #faf9fc;
   --bg-hover: #efeef3; --bg-active: #e6e5ec; --border: #dddce3; --border-light: #c4c3cc;
@@ -188,7 +188,7 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
   --hp-tag: #b81b1b; --hp-edge: #1f1f22;
   color-scheme: light;
 }
-.home-page :focus-visible, .admin-page :focus-visible { outline: 3px solid var(--hp-blue); outline-offset: 2px; }
+.home-page :focus-visible, .admin-page :focus-visible, .signin-page :focus-visible { outline: 3px solid var(--hp-blue); outline-offset: 2px; }
 .home-page .home-header { padding: 10px 24px; background: var(--bg-primary); }
 [data-theme="light"] .home-page .home-header { background: var(--bg-secondary); }
 /* On a narrow screen its two groups wrap, and their buttons onto more rows */
@@ -1869,3 +1869,38 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .survey-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.3); border-radius: 8px; padding: 10px 16px; margin-bottom: 16px; font-size: 13px; color: var(--text-secondary); }
 .survey-banner strong { color: var(--text-primary); }
 .survey-banner .btn { padding: 5px 14px; font-size: 12px; }
+
+/* Sign-in (auth/SignInPage.jsx), in the dashboard's look (.home-page's tokens) */
+.signin-page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 24px 16px; background: var(--bg-primary); }
+.signin-title { font-family: var(--hp-display); font-size: 36px; font-weight: 700; color: var(--text-primary); margin: 0; cursor: pointer; }
+.signin-message { color: var(--text-secondary); margin-top: 8px; font-size: 15px; }
+.signin-box { width: min(360px, 100%); display: flex; flex-direction: column; gap: 12px; padding: 28px 24px; background: var(--bg-card); border: 1px solid var(--hp-edge); box-shadow: var(--hp-small-shadow); }
+.signin-provider { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 11px 16px; font: 600 15px/1.2 'Inter', sans-serif; color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border-light); cursor: pointer; }
+.signin-provider:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--text-secondary); }
+.signin-provider:disabled { cursor: default; opacity: 0.7; }
+.signin-error { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--hp-tag); }
+.signin-note { margin: 0 0 4px; padding: 10px 12px; font-size: 13px; line-height: 1.5; color: var(--text-secondary, var(--text-muted)); background: var(--bg-primary); border: 1px solid var(--border); border-left: 3px solid var(--accent, #6366f1); }
+.signin-legal { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-muted); text-align: center; }
+.signin-legal a { color: var(--accent-light); }
+.signin-back { color: var(--text-muted); font-size: 13px; background: none; border: none; cursor: pointer; }
+.signin-back:disabled { opacity: 0.6; cursor: default; }
+.signin-or { display: flex; align-items: center; gap: 10px; margin: 4px 0; color: var(--text-muted); font-size: 12px; }
+.signin-or::before, .signin-or::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.signin-email { display: flex; flex-direction: column; gap: 10px; }
+.signin-input { width: 100%; padding: 11px 12px; font: 15px/1.2 'Inter', sans-serif; color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border-light); }
+.signin-input:focus { outline: none; border-color: var(--accent); }
+
+/* The dashboard's account menu (components/AccountMenu.jsx) */
+.account-menu { position: relative; }
+.account-avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; overflow: hidden; border: none; cursor: pointer; background: var(--accent); color: #fff; font: 600 13px/1 'Inter', sans-serif; }
+.account-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.account-menu .menu-dropdown { position: absolute; right: 0; top: calc(100% + 6px); min-width: 240px; }
+.account-menu-who { padding: 8px 10px 6px; font-size: 12px; color: var(--text-secondary); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 280px; }
+.account-menu-who strong { display: block; font-size: 13px; color: var(--text-primary); }
+.account-menu .menu-row > button:focus-visible, .account-menu .menu-row > button:hover { background: var(--bg-hover); outline: none; }
+
+/* Account (components/AccountModal.jsx): who you are and the sign-ins linked */
+.account-providers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.account-providers li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); background: var(--bg-primary); font-size: 13px; }
+.account-providers li > span { flex: 1; }
+.account-providers button:disabled { opacity: 0.5; cursor: default; }
