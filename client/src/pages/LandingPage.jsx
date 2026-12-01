@@ -43,6 +43,7 @@ const SUPPORT = 'support@parallax-presentations.com'
 // with mark y (yes), p (partly) or n (no)
 const COMPARISON = [
   ['Visual editor', ['y', 'Yes'], ['y', 'Yes'], ['n', 'No, you write source'], ['n', 'No, you write source']],
+  ['Collaborative editing', ['y', 'Yes, live'], ['y', 'Yes, live'], ['p', 'Through Overleaf'], ['n', 'No']],
   ['LaTeX math', ['y', 'Yes'], ['p', 'Partly, in PowerPoint’s equation editor'], ['y', 'Yes'], ['y', 'Yes, with its math plugin']],
   ['Citations from BibTeX', ['y', 'Yes, and from Zotero'], ['n', 'No'], ['y', 'Yes'], ['n', 'Not built in']],
   ['Charts that refresh from a data source', ['y', 'Yes, on a schedule'], ['p', 'Partly, from linked spreadsheets'], ['n', 'No, fixed when compiled'], ['p', 'If you code it']],
