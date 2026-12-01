@@ -35,19 +35,9 @@ export async function framesReady(page: Page) {
     const f = await h.contentFrame()
     if (f) frames.push(f)
   }
-  // A frame can load before the deck lays it out, at 0×0. The deck sends its
-  // frames a resize when a slide is shown (generateHTML.js, notifyIframes),
-  // but a frame that loads after reveal.js is ready misses it, and a JSXGraph
-  // board made at 0×0 then stays blank (seen about once in five cold runs; a
-  // race people could meet too). So wait for a size, send the resize the
-  // deck would, and wait for the frame to draw.
   const ready = async (f: Frame): Promise<void> => {
     await f.waitForLoadState('load').catch(() => {})
-    await f.waitForFunction(() => innerWidth > 0 && innerHeight > 0, undefined, { timeout: 5000 }).catch(() => {})
-    await f.evaluate(() => document.fonts.ready.then(() => new Promise<void>(r => {
-      dispatchEvent(new Event('resize'))
-      setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() => r())), 50)
-    }))).catch(() => {})
+    await f.evaluate(() => document.fonts.ready.then(() => new Promise<void>(r => requestAnimationFrame(() => requestAnimationFrame(() => r()))))).catch(() => {})
     await Promise.all(f.childFrames().map(ready))
   }
   await Promise.all(frames.map(ready))
