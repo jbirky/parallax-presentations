@@ -1,0 +1,189 @@
+{
+  "id": "e2e-scrolling",
+  "title": "Scrolling slides",
+  "theme": "black",
+  "transition": "none",
+  "slideWidth": 960,
+  "slideHeight": 540,
+  "slides": [
+    {
+      "id": "before",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "before-title",
+          "type": "text",
+          "x": 60,
+          "y": 200,
+          "width": 840,
+          "height": 100,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Before the tall slide</h2>"
+        }
+      ]
+    },
+    {
+      "id": "tall",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "scrollHeight": 1620,
+      "elements": [
+        {
+          "id": "tall-title",
+          "type": "text",
+          "x": 60,
+          "y": 20,
+          "width": 840,
+          "height": 72,
+          "zIndex": 5,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">A slide three screens tall</h2>",
+          "scrollBehavior": "pin"
+        },
+        {
+          "id": "line-1",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 80,
+          "zIndex": 2,
+          "content": "<p style=\"font-size: 30px\">Line 1 of the derivation</p>"
+        },
+        {
+          "id": "line-2",
+          "type": "text",
+          "x": 60,
+          "y": 240,
+          "width": 840,
+          "height": 80,
+          "zIndex": 2,
+          "content": "<p style=\"font-size: 30px\">Line 2 of the derivation</p>"
+        },
+        {
+          "id": "line-3",
+          "type": "text",
+          "x": 60,
+          "y": 360,
+          "width": 840,
+          "height": 80,
+          "zIndex": 2,
+          "content": "<p style=\"font-size: 30px\">Line 3 of the derivation</p>"
+        },
+        {
+          "id": "line-4",
+          "type": "text",
+          "x": 60,
+          "y": 480,
+          "width": 840,
+          "height": 80,
+          "zIndex": 2,
+          "content": "<p style=\"font-size: 30px\">Line 4 of the derivation</p>"
+        },
+        {
+          "id": "line-5",
+          "type": "text",
+          "x": 60,
+          "y": 600,
+          "width": 840,
+          "height": 80,
+          "zIndex": 2,
+          "content": "<p style=\"font-size: 30px\">Line 5 of the derivation</p>"
+        },
+        {
+          "id": "line-6",
+          "type": "text",
+          "x": 60,
+          "y": 720,
+          "width": 840,
+          "height": 80,
+          "zIndex": 2,
+          "content": "<p style=\"font-size: 30px\">Line 6 of the derivation</p>"
+        },
+        {
+          "id": "line-7",
+          "type": "text",
+          "x": 60,
+          "y": 840,
+          "width": 840,
+          "height": 80,
+          "zIndex": 2,
+          "content": "<p style=\"font-size: 30px\">Line 7 of the derivation</p>"
+        },
+        {
+          "id": "line-8",
+          "type": "text",
+          "x": 60,
+          "y": 960,
+          "width": 840,
+          "height": 80,
+          "zIndex": 2,
+          "content": "<p style=\"font-size: 30px\">Line 8 of the derivation</p>"
+        },
+        {
+          "id": "line-9",
+          "type": "text",
+          "x": 60,
+          "y": 1080,
+          "width": 840,
+          "height": 80,
+          "zIndex": 2,
+          "content": "<p style=\"font-size: 30px\">Line 9 of the derivation</p>"
+        },
+        {
+          "id": "line-10",
+          "type": "text",
+          "x": 60,
+          "y": 1200,
+          "width": 840,
+          "height": 80,
+          "zIndex": 2,
+          "content": "<p style=\"font-size: 30px\">Line 10 of the derivation</p>"
+        },
+        {
+          "id": "line-11",
+          "type": "text",
+          "x": 60,
+          "y": 1320,
+          "width": 840,
+          "height": 80,
+          "zIndex": 2,
+          "content": "<p style=\"font-size: 30px\">Line 11 of the derivation</p>"
+        },
+        {
+          "id": "line-12",
+          "type": "text",
+          "x": 60,
+          "y": 1440,
+          "width": 840,
+          "height": 80,
+          "zIndex": 2,
+          "content": "<p style=\"font-size: 30px\">Line 12 of the derivation</p>"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "after-title",
+          "type": "text",
+          "x": 60,
+          "y": 200,
+          "width": 840,
+          "height": 100,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">After the tall slide</h2>"
+        }
+      ]
+    }
+  ]
+}

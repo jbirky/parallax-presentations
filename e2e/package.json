@@ -1,0 +1,15 @@
+{
+  "name": "e2e",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Browser tests of Parallax: presented decks in Chromium (cross-platform testing, phase 1)",
+  "scripts": {
+    "render": "node support/render-fixtures.mjs",
+    "test": "playwright test",
+    "test:update": "playwright test --update-snapshots",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

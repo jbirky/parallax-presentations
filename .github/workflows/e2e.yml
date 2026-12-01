@@ -1,0 +1,55 @@
+name: E2E
+
+# Browser tests (e2e/): presented fixture decks in Chromium, functional specs
+# and screenshots, inside the Playwright image the Linux baselines were made
+# in. Cross-platform testing, phase 1; the nightly matrix comes later.
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  present:
+    name: Present mode (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    container:
+      # Keep in step with @playwright/test in e2e/package.json
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --ipc=host
+    env:
+      CI: 'true'
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-e2e-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-e2e-
+
+      # The repository root (the libraries decks load), the server (deck-html
+      # and its services) and e2e; not the client or the docs
+      - name: Install dependencies
+        run: npm ci --include-workspace-root --workspace=server --workspace=e2e --no-audit --no-fund
+
+      - name: Run e2e tests
+        working-directory: e2e
+        run: npx playwright test
+
+      - name: Upload the report, traces and screenshot diffs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-report
+          path: |
+            e2e/playwright-report/
+            e2e/test-results/
+          retention-days: 14

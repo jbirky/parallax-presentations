@@ -1,0 +1,5 @@
+# Rendered fixture decks and their pictures (support/render-fixtures.mjs)
+.site/
+test-results/
+playwright-report/
+blob-report/
