@@ -589,8 +589,8 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
             <div className="lp-wrap">
               <div className="lp-head lp-head-wide">
                 <div className="lp-label">Where it fits</div>
-                <h2 id="lp-compare">A visual editor that knows <ParallaxWords>LaTeX, BibTeX and git</ParallaxWords></h2>
-                <p>Parallax keeps what researchers like about the tools they already use, in one place.</p>
+                <h2 id="lp-compare">Familiar editor, <ParallaxWords>serious tools</ParallaxWords></h2>
+                <p>As easy to use as PowerPoint, with the features researchers and developers usually have to code themselves.</p>
               </div>
               <div className="lp-compare">
                 <table>
