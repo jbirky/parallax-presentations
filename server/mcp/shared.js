@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/deckData.js, client/src/utils/pollData.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/opticsDiagram.js, client/src/utils/ganttChart.js, client/src/utils/musicNotation.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js
+// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/deckData.js, client/src/utils/pollData.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/opticsDiagram.js, client/src/utils/ganttChart.js, client/src/utils/chartData.js, client/src/utils/musicNotation.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js
 // and what they import; edit those, then run the script.
 
 var __create = Object.create;
@@ -5794,6 +5794,8 @@ var require_source_map_generator = __commonJS({
 // shared.js
 var shared_exports = {};
 __export(shared_exports, {
+  CHART_FIELDS: () => CHART_FIELDS,
+  CHART_TEMPLATES: () => CHART_TEMPLATES,
   CIRCUIT_FIELDS: () => CIRCUIT_FIELDS,
   CIRCUIT_PARTS: () => CIRCUIT_PARTS,
   CIRCUIT_TEMPLATES: () => CIRCUIT_TEMPLATES,
@@ -5853,6 +5855,9 @@ __export(shared_exports, {
   badTermIds: () => badTermIds,
   beamerSlides: () => beamerSlides,
   buildUp: () => buildUp,
+  chartBox: () => chartBox,
+  chartModel: () => chartModel,
+  chartStepCount: () => chartStepCount,
   circuitBox: () => circuitBox,
   circuitModel: () => circuitModel,
   citeKeyFinder: () => citeKeyFinder,
@@ -5882,6 +5887,7 @@ __export(shared_exports, {
   geometryFromTemplate: () => geometryFromTemplate,
   geometryModel: () => geometryModel,
   isPollDataset: () => isPollDataset,
+  layoutChart: () => layoutChart,
   layoutMusic: () => layoutMusic,
   logicBox: () => logicBox,
   logicModel: () => logicModel,
@@ -5899,6 +5905,7 @@ __export(shared_exports, {
   panelNamed: () => panelNamed,
   panelPlot: () => panelPlot,
   parseBibtex: () => parseBibtex,
+  parseChart: () => parseChart,
   parseGantt: () => parseGantt,
   parseTiming: () => parseTiming,
   periodicBox: () => periodicBox,
@@ -6511,11 +6518,11 @@ function colorRgb(e, defs, depth) {
   let c = base3(parts[0]);
   if (!c) return null;
   for (let k = 1; k < parts.length; k += 2) {
-    const pct = parseFloat(parts[k]);
-    if (isNaN(pct)) return null;
+    const pct2 = parseFloat(parts[k]);
+    if (isNaN(pct2)) return null;
     const other = parts[k + 1] !== void 0 ? base3(parts[k + 1]) : NAMED.white;
     if (!other) return null;
-    c = mix(c, other, pct / 100);
+    c = mix(c, other, pct2 / 100);
   }
   return neg ? c.map((x) => 255 - x) : c;
 }
@@ -11131,7 +11138,14 @@ var DIAGRAM_CSS = [
   ".pxfx-new .pxgt-pop{transform-box:fill-box;transform-origin:50% 50%;animation:pxgt-grow .35s ease-out both}",
   ".pxfx-new .pxgt-fade{animation:pxfx-fade .35s .2s ease-out both}",
   "@keyframes pxgt-grow{from{transform:scale(0,1)}to{transform:none}}",
-  "@media (prefers-reduced-motion:reduce){.pxfx-new .pxfx-reveal,.pxfx-new .pxfx-fade,.pxfx-new.pxfx-v,.pxcx-flow,.pxlg-sig,.pxfx-new .pxvn-in,.pxfx-new .pxgt-grow,.pxfx-new .pxgt-pop,.pxfx-new .pxgt-fade{animation:none}.pxfx-part{transition:none}}"
+  // A bar chart's bars grow from the axis (leftward when negative, up as columns), a pie's slices open out
+  ".pxfx-new .pxch-grow-l{transform-box:fill-box;transform-origin:100% 50%;animation:pxgt-grow .5s ease-out both}",
+  ".pxfx-new .pxch-rise{transform-box:fill-box;transform-origin:50% 100%;animation:pxch-rise .5s ease-out both}",
+  ".pxfx-new .pxch-drop{transform-box:fill-box;transform-origin:50% 0;animation:pxch-rise .5s ease-out both}",
+  ".pxfx-new .pxch-pie{animation:pxch-pie .45s ease-out both}",
+  "@keyframes pxch-rise{from{transform:scale(1,0)}to{transform:none}}",
+  "@keyframes pxch-pie{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}",
+  "@media (prefers-reduced-motion:reduce){.pxfx-new .pxfx-reveal,.pxfx-new .pxfx-fade,.pxfx-new.pxfx-v,.pxcx-flow,.pxlg-sig,.pxfx-new .pxvn-in,.pxfx-new .pxgt-grow,.pxfx-new .pxgt-pop,.pxfx-new .pxgt-fade,.pxfx-new .pxch-grow-l,.pxfx-new .pxch-rise,.pxfx-new .pxch-drop,.pxfx-new .pxch-pie{animation:none}.pxfx-part{transition:none}}"
 ].join("\n");
 
 // client/src/utils/circuitSolve.js
@@ -16616,9 +16630,9 @@ function parseGantt(source) {
     const t = { name: r.name, section: r.section, line: r.line, index: k, tags: /* @__PURE__ */ new Set(), id: "", progress: null, after: [] };
     let meta = r.meta.slice();
     while (meta.length && TAGS.has(meta[0].toLowerCase())) t.tags.add(meta.shift().toLowerCase());
-    const pct = meta.length && /^(\d+(?:\.\d+)?)\s*%$/.exec(meta[meta.length - 1]);
-    if (pct) {
-      t.progress = Math.min(100, +pct[1]);
+    const pct2 = meta.length && /^(\d+(?:\.\d+)?)\s*%$/.exec(meta[meta.length - 1]);
+    if (pct2) {
+      t.progress = Math.min(100, +pct2[1]);
       meta.pop();
     }
     if (meta.length > 3) return { error: `Line ${r.line}: too many parts after the colon; write tags, then an id, a start and an end or duration.`, line: r.line };
@@ -16992,11 +17006,394 @@ Final exam           :crit, milestone, 14, 0`
   }
 ];
 
+// client/src/utils/chartData.js
+var CHART_FIELDS = ["kind", "source", "theme", "orient", "mode", "totals", "legend", "labels", "donut", "reveal", "stepStart", "dimPast"];
+var LIMITS4 = { source: 2e4, rows: 60, series: 12 };
+var PAD2 = 8;
+var COLORS2 = {
+  dark: {
+    ink: "#FAFAF7",
+    muted: "#C4C4C2",
+    grid: "rgba(255,255,255,0.08)",
+    axis: "rgba(255,255,255,0.3)",
+    note: "#8DB0FF",
+    warn: "#f5a524",
+    palette: ["#2B5CFF", "#8DB0FF", "#EE2B2B", "#F5A524", "#3CCB8F", "#B57CFF", "#2EC4D6", "#F06FAE", "#A3E635", "#FB923C", "#94A3B8", "#FDE047"]
+  },
+  light: {
+    ink: "#1A1A1A",
+    muted: "#55575C",
+    grid: "rgba(0,0,0,0.09)",
+    axis: "rgba(0,0,0,0.35)",
+    note: "#2B5CFF",
+    warn: "#b45309",
+    palette: ["#2B5CFF", "#7FA2F5", "#D92B2B", "#D08700", "#139E6A", "#8A55D6", "#1597AD", "#D6457F", "#65A30D", "#EA580C", "#64748B", "#CA8A04"]
+  }
+};
+function textW2(s, fs = 13, bold = false) {
+  let w = 0;
+  for (const ch of String(s)) w += /[il.,:;'|!·]/.test(ch) ? 0.3 : /[mwMW@%]/.test(ch) ? 0.85 : /[A-Z0-9$#&]/.test(ch) ? 0.64 : ch === " " ? 0.28 : 0.53;
+  return w * fs * (bold ? 1.06 : 1);
+}
+function cellsOf(line) {
+  if (line.includes("	")) return line.split("	").map((c) => c.trim());
+  const out = [];
+  let cur = "", q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (q) {
+      if (ch === '"' && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else if (ch === '"') q = false;
+      else cur += ch;
+    } else if (ch === '"' && !cur.trim()) {
+      q = true;
+      cur = "";
+    } else if (ch === ",") {
+      out.push(cur.trim());
+      cur = "";
+    } else cur += ch;
+  }
+  out.push(cur.trim());
+  return out;
+}
+function numberOf(cell2) {
+  const s = String(cell2 ?? "").trim();
+  if (!s) return 0;
+  const t = s.replace(/[−–]/g, "-").replace(/[$€£¥%\s]/g, "").replace(/(\d),(?=\d{3}\b)/g, "$1");
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t)) return null;
+  return Number(t);
+}
+function parseFormat(f) {
+  const m = /^(.*?)([#0][#0,]*)(?:\.(0+))?(.*)$/.exec(String(f ?? "").trim());
+  if (!m) return { prefix: "", suffix: "", decimals: null };
+  return { prefix: m[1], suffix: m[4], decimals: m[3] ? m[3].length : 0 };
+}
+function formatValue(v, fmt, decimals) {
+  const d = fmt.decimals ?? decimals ?? 0;
+  const neg = v < 0;
+  const body = Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  return (neg ? "−" : "") + fmt.prefix + body + fmt.suffix;
+}
+var SETTINGS = /^(title|format|colors|colours|max)\b\s*(.*)$/i;
+function parseChart(source) {
+  const src = String(source ?? "");
+  if (src.length > LIMITS4.source) return { error: `The table is longer than ${LIMITS4.source.toLocaleString("en-US")} characters.` };
+  const out = { title: "", format: parseFormat(""), formatText: "", colors: [], max: null, categories: [], series: [], notes: [], noteName: "", decimals: 0 };
+  let header = null;
+  const rows = [];
+  for (const raw of src.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#") && !/^#[0-9a-f]{3,8}\b/i.test(line)) continue;
+    const set = !header && !line.includes("	") && SETTINGS.exec(line);
+    if (set) {
+      const key = set[1].toLowerCase(), val = set[2].trim();
+      if (key === "title") out.title = val;
+      else if (key === "format") {
+        out.format = parseFormat(val);
+        out.formatText = val;
+      } else if (key === "colors" || key === "colours") out.colors = val.split(/[\s,]+/).filter((c) => /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(c));
+      else if (key === "max") {
+        const n = numberOf(val);
+        out.max = n && n > 0 ? n : null;
+      }
+      continue;
+    }
+    if (!header) header = cellsOf(line);
+    else rows.push(cellsOf(line));
+  }
+  if (!header) return { error: "Write a header row (the categories’ name, then each series’ name), then a row for each category." };
+  if (!rows.length) return { error: "Add a row for each category under the header: its name, then its values." };
+  if (rows.length > LIMITS4.rows) return { error: `A chart can show up to ${LIMITS4.rows} categories.` };
+  const width = Math.max(header.length, ...rows.map((r) => r.length));
+  let noteCol = -1;
+  for (let c = 1; c < width; c++) {
+    const named = /^notes?$/i.test(header[c] || "");
+    const words = rows.some((r) => r[c] && numberOf(r[c]) === null);
+    if (named || words) {
+      noteCol = c;
+      break;
+    }
+  }
+  const valueCols = [];
+  for (let c = 1; c < width; c++) if (c !== noteCol && rows.some((r) => (r[c] ?? "") !== "" && numberOf(r[c]) !== null)) valueCols.push(c);
+  if (!valueCols.length) return { error: "The table has no numbers: put each category’s values in the columns after its name." };
+  if (valueCols.length > LIMITS4.series) return { error: `A chart can show up to ${LIMITS4.series} series (columns of values).` };
+  let decimals = 0;
+  for (const c of valueCols) {
+    out.series.push({ name: header[c] || `Series ${out.series.length + 1}`, values: [] });
+    for (const r of rows) {
+      const m = /\.(\d+)/.exec(String(r[c] ?? "").replace(/[^\d.]/g, ""));
+      if (m) decimals = Math.max(decimals, Math.min(2, m[1].length));
+    }
+  }
+  for (const r of rows) {
+    out.categories.push(r[0] || "");
+    out.series.forEach((s, k) => s.values.push(numberOf(r[valueCols[k]]) ?? 0));
+    out.notes.push(noteCol >= 0 ? r[noteCol] || "" : "");
+  }
+  out.noteName = noteCol >= 0 ? header[noteCol] || "" : "";
+  out.decimals = decimals;
+  return out;
+}
+function chartModel(el) {
+  const start = Math.round(Number(el?.stepStart));
+  const kind = el?.kind === "pie" ? "pie" : "bar";
+  const reveal = el?.reveal === "item" || kind === "bar" && el?.reveal === "series" ? el.reveal : "none";
+  return {
+    kind,
+    source: String(el?.source ?? ""),
+    theme: el?.theme === "light" ? "light" : "dark",
+    orient: el?.orient === "vertical" ? "vertical" : "horizontal",
+    mode: el?.mode === "grouped" ? "grouped" : "stacked",
+    totals: el?.totals !== false,
+    legend: el?.legend !== false,
+    labels: el?.labels === "value" || el?.labels === "none" ? el.labels : "percent",
+    donut: !!el?.donut,
+    reveal,
+    stepStart: start >= 1 && start <= 1e3 ? start : 1,
+    dimPast: !!el?.dimPast
+  };
+}
+function niceStep2(raw) {
+  const p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const f = raw / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+}
+function niceAxis(lo, hi) {
+  if (hi === lo) hi = lo + 1;
+  const step = niceStep2((hi - lo) / 4);
+  const a = Math.floor(lo / step + 1e-9) * step, b = Math.ceil(hi / step - 1e-9) * step;
+  const ticks = [];
+  for (let v = a; v <= b + step / 2; v += step) ticks.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+  const dec = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
+  return { lo: a, hi: b, ticks, dec: Math.min(4, dec) };
+}
+function legendLines(names, x0, x1) {
+  const lines = [[]];
+  let x = x0;
+  names.forEach((name50, k) => {
+    const w = 17 + textW2(name50, 13) + 18;
+    if (x + w > x1 && lines[lines.length - 1].length) {
+      lines.push([]);
+      x = x0;
+    }
+    lines[lines.length - 1].push({ k, name: name50, x });
+    x += w;
+  });
+  return lines;
+}
+function stepsOf(m, p) {
+  if (m.reveal === "none") return 0;
+  if (m.kind === "pie") return p.categories.length;
+  return m.reveal === "series" ? p.series.length : p.categories.length;
+}
+function layoutChart(el) {
+  const m = chartModel(el);
+  const p = parseChart(m.source);
+  if (p.error) return { m, error: p.error };
+  const C2 = COLORS2[m.theme];
+  const color = (k) => p.colors[k] || C2.palette[k % C2.palette.length];
+  if (m.kind === "pie") return layoutPie(m, p, C2, color);
+  return m.orient === "vertical" ? layoutVertical(m, p, C2, color) : layoutHorizontal(m, p, C2, color);
+}
+function barsOf(m, p) {
+  const stacked = m.mode === "stacked" || p.series.length === 1;
+  return p.categories.map((_, i) => {
+    let pos = 0, neg = 0;
+    const segs = p.series.map((s, k) => {
+      const v = s.values[i];
+      if (!stacked) return { k, v, a: Math.min(0, v), b: Math.max(0, v) };
+      if (v >= 0) {
+        const a = pos;
+        pos += v;
+        return { k, v, a, b: pos };
+      }
+      const b = neg;
+      neg += v;
+      return { k, v, a: neg, b };
+    });
+    return { segs, total: p.series.reduce((t, s) => t + s.values[i], 0), pos, neg };
+  });
+}
+function domainOf(m, p, bars) {
+  const stacked = m.mode === "stacked" || p.series.length === 1;
+  let lo = 0, hi = 0;
+  for (const b of bars) for (const s of b.segs) {
+    lo = Math.min(lo, stacked ? b.neg : s.a);
+    hi = Math.max(hi, stacked ? b.pos : s.b);
+  }
+  if (p.max) hi = Math.max(hi, p.max);
+  return niceAxis(lo, hi);
+}
+function layoutHorizontal(m, p, C2, color) {
+  const W2 = 832;
+  const stacked = m.mode === "stacked" || p.series.length === 1;
+  const fmt = p.format, bars = barsOf(m, p);
+  const tickFmt = { ...fmt, decimals: fmt.decimals };
+  const labelW = Math.min(300, Math.max(40, ...p.categories.map((c) => textW2(c, 16, true)))) + 22;
+  const plotX = PAD2 + labelW;
+  const totalText = (i) => formatValue(bars[i].total, fmt, p.decimals);
+  const reserve = m.totals ? 14 + Math.max(0, ...p.categories.map((_, i) => stacked ? Math.max(textW2(totalText(i), 15, true), textW2(p.notes[i], 12.5)) : Math.max(...p.series.map((s) => textW2(formatValue(s.values[i], fmt, p.decimals), 12.5))))) : 16;
+  const plotW = Math.max(160, W2 - PAD2 - plotX - reserve);
+  let y = PAD2;
+  const title = p.title ? { y: y + 19 } : null;
+  if (title) y += 30;
+  const showLegend = m.legend && p.series.length > 1;
+  const legend = showLegend ? legendLines(p.series.map((s) => s.name), plotX, W2 - PAD2) : [];
+  const legendTop = y;
+  if (showLegend) y += legend.length * 22 + 8;
+  const n = p.series.length;
+  const barH = stacked ? 30 : Math.max(10, Math.min(24, 64 / n));
+  const band = stacked ? 50 : Math.max(50, barH * n + 4 * (n - 1) + 22);
+  const top = y + 6;
+  const rows = p.categories.map((name50, i) => ({ i, name: name50, y: top + i * band, h: band }));
+  const bottom = top + rows.length * band - 6;
+  const axis = domainOf(m, p, bars);
+  const X = (v) => plotX + (v - axis.lo) / (axis.hi - axis.lo) * plotW;
+  return { m, p, C: C2, color, kind: "h", W: W2, H: bottom + 36, stacked, bars, fmt, tickFmt, labelW, plotX, plotW, title, legend, legendTop, rows, top, bottom, axis, X, barH, band, steps: stepsOf(m, p) };
+}
+function layoutVertical(m, p, C2, color) {
+  const W2 = 832, H = 440;
+  const stacked = m.mode === "stacked" || p.series.length === 1;
+  const fmt = p.format, bars = barsOf(m, p);
+  const axis = domainOf(m, p, bars);
+  const tickLabel = (v) => formatValue(v, fmt, fmt.decimals ?? axis.dec);
+  const plotX = PAD2 + Math.max(...axis.ticks.map((v) => textW2(tickLabel(v), 12))) + 12;
+  let y = PAD2;
+  const title = p.title ? { y: y + 19 } : null;
+  if (title) y += 30;
+  const showLegend = m.legend && p.series.length > 1;
+  const legend = showLegend ? legendLines(p.series.map((s) => s.name), plotX, W2 - PAD2) : [];
+  const legendTop = y;
+  if (showLegend) y += legend.length * 22 + 8;
+  const hasNotes = p.notes.some(Boolean);
+  const plotTop = y + (m.totals ? 26 : 10);
+  const plotBottom = H - PAD2 - 24 - (hasNotes ? 18 : 0);
+  const plotW = W2 - PAD2 - plotX;
+  const slot = plotW / p.categories.length;
+  const n = p.series.length;
+  const barW = stacked ? Math.min(96, slot * 0.58) : Math.min(40, slot * 0.76 / n);
+  const Y = (v) => plotBottom - (v - axis.lo) / (axis.hi - axis.lo) * (plotBottom - plotTop);
+  const cols = p.categories.map((name50, i) => ({ i, name: name50, x: plotX + slot * i, w: slot }));
+  return { m, p, C: C2, color, kind: "v", W: W2, H, stacked, bars, fmt, tickLabel, plotX, plotW, plotTop, plotBottom, title, legend, legendTop, cols, slot, barW, axis, Y, hasNotes, steps: stepsOf(m, p) };
+}
+function layoutPie(m, p, C2, color) {
+  const s = p.series[0];
+  const values = s.values.map((v) => Math.max(0, v));
+  const sum = values.reduce((a2, b) => a2 + b, 0);
+  if (!(sum > 0)) return { m, error: "A pie chart needs some values above zero in its first column of numbers." };
+  let y = PAD2;
+  const title = p.title ? { y: y + 19 } : null;
+  if (title) y += 34;
+  const R2 = 150;
+  const items = p.categories.map((name50, i) => ({ i, name: name50, v: values[i], raw: s.values[i] }));
+  const rowH = items.length > 10 ? 22 : 28;
+  const legendH = m.legend ? items.length * rowH : 0;
+  const bodyH = Math.max(2 * R2 + 16, legendH);
+  const cx = PAD2 + 12 + R2, cy = y + bodyH / 2;
+  const legendX = cx + R2 + 44;
+  const legendW = m.legend ? Math.max(...items.map((it) => textW2(it.name, 14) + 12 + textW2(pieValueText(it, sum, p), 13))) + 36 : 0;
+  const W2 = Math.max(m.legend ? legendX + legendW + PAD2 : cx + R2 + 12 + PAD2, title ? textW2(p.title, 17, true) + 2 * PAD2 : 0, 420);
+  let a = -Math.PI / 2;
+  const slices = items.map((it) => {
+    const da = it.v / sum * 2 * Math.PI;
+    const sl = { ...it, a0: a, a1: a + da, frac: it.v / sum };
+    a += da;
+    return sl;
+  });
+  return { m, p, C: C2, color, kind: "pie", W: W2, H: y + bodyH + PAD2 + 4, title, R: R2, cx, cy, sum, slices, legendX, legendTop: cy - legendH / 2, rowH, steps: stepsOf(m, p) };
+}
+var pct = (f) => {
+  const v = f * 100;
+  return (v < 10 && v > 0 && Math.round(v) !== v ? v.toFixed(1) : String(Math.round(v))) + "%";
+};
+var pieValueText = (it, sum, p) => formatValue(it.raw, p.format, p.decimals) + "  " + pct(it.v / sum);
+function chartBox(el) {
+  const L = layoutChart(el);
+  return L.error ? { w: 520, h: 140 } : { w: L.W, h: L.H };
+}
+function chartStepCount(el) {
+  const L = layoutChart(el);
+  return L.error ? 0 : L.steps;
+}
+var CHART_TEMPLATES = [
+  {
+    key: "stacked",
+    kind: "bar",
+    name: "Stacked bars, with notes",
+    settings: { orient: "horizontal", mode: "stacked" },
+    source: `title Telescope hours by instrument
+format 0
+Semester, Imager, Spectrograph, Polarimeter, Note
+2025A, 120, 210, 30, 82% of nights clear
+2025B, 140, 180, 45, a new detector
+2026A, 95, 260, 40, 71% of nights clear
+2026B, 150, 240, 60, best semester yet`
+  },
+  {
+    key: "grouped",
+    kind: "bar",
+    name: "Grouped columns",
+    settings: { orient: "vertical", mode: "grouped" },
+    source: `title Course survey
+format 0%
+Question, 2024, 2025, 2026
+Clear lectures, 64, 71, 82
+Useful homework, 58, 66, 74
+Fair exams, 70, 69, 77
+Would recommend, 61, 72, 85`
+  },
+  {
+    key: "single",
+    kind: "bar",
+    name: "One series, as columns",
+    settings: { orient: "vertical", mode: "stacked" },
+    source: `title Exoplanets by discovery method
+format #,##0
+Method, Planets
+Transit, 4300
+Radial velocity, 1100
+Microlensing, 230
+Imaging, 85
+Other, 60`
+  },
+  {
+    key: "budget",
+    kind: "pie",
+    name: "Budget shares",
+    settings: { donut: false },
+    source: `title Where the grant goes
+format $#,##0
+Category, Amount
+Salaries, 412000
+Equipment, 96000
+Computing, 54000
+Travel, 38000
+Publications, 12000`
+  },
+  {
+    key: "donut",
+    kind: "pie",
+    name: "Donut, with a total",
+    settings: { donut: true, labels: "percent" },
+    source: `title Time spent on a project
+format 0 h
+Activity, Hours
+Writing code, 140
+Running it, 60
+Making figures, 45
+Writing the paper, 80
+Meetings, 35`
+  }
+];
+
 // client/src/utils/musicNotation.js
 var esc8 = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 var n17 = (v) => String(Math.round(v * 100) / 100);
 var MUSIC_FIELDS = ["source", "theme", "reveal", "stepStart", "dimPast", "noteNames", "player"];
-var LIMITS4 = { source: 2e4, events: 2500, voices: 8 };
+var LIMITS5 = { source: 2e4, events: 2500, voices: 8 };
 var FONT = "Helvetica, Arial, sans-serif";
 var SERIF = "'Times New Roman', Times, Georgia, serif";
 function musicModel(el) {
@@ -17011,7 +17408,7 @@ function musicModel(el) {
     player: el?.player !== false
   };
 }
-var COLORS2 = {
+var COLORS3 = {
   dark: { ink: "#e8ecf3", muted: "rgba(232,236,243,0.66)", hl: "#ffb454", names: "#8fc1ff" },
   light: { ink: "#1d1d1f", muted: "rgba(29,29,31,0.62)", hl: "#d9692c", names: "#2f6fdb" }
 };
@@ -17137,7 +17534,7 @@ function parseMusic(source) {
 }
 function readAbc(source) {
   const text = String(source ?? "");
-  if (text.length > LIMITS4.source) fail2(`The source is longer than ${LIMITS4.source.toLocaleString("en-US")} characters`);
+  if (text.length > LIMITS5.source) fail2(`The source is longer than ${LIMITS5.source.toLocaleString("en-US")} characters`);
   const rawLines = text.split(/\r?\n/);
   const out = { title: "", subtitle: "", composer: "", tempo: null, meter: { num: 4, den: 4, sym: null, ticks: WHOLE }, key: { fifths: 0, clef: null, octave: 0 }, unit: null, voices: [], braces: null, events: 0 };
   const voiceById = /* @__PURE__ */ new Map();
@@ -17150,7 +17547,7 @@ function readAbc(source) {
   const getVoice = (id, props = {}) => {
     let v = voiceById.get(id);
     if (!v) {
-      if (voiceById.size >= LIMITS4.voices) fail2(`A score can have at most ${LIMITS4.voices} voices`);
+      if (voiceById.size >= LIMITS5.voices) fail2(`A score can have at most ${LIMITS5.voices} voices`);
       v = { id, name: "", short: "", clef: null, octave: 0, lines: [], key: null, meter: null, unit: null };
       voiceById.set(id, v);
       out.voices.push(v);
@@ -17361,7 +17758,7 @@ function readMusicLine(body, line, voice, st, out) {
     Object.assign(ev, take());
     items.push(ev);
     out.events++;
-    if (out.events > LIMITS4.events) fail2(`A score can have at most ${LIMITS4.events.toLocaleString("en-US")} notes and rests`, line);
+    if (out.events > LIMITS5.events) fail2(`A score can have at most ${LIMITS5.events.toLocaleString("en-US")} notes and rests`, line);
     last = ev;
     return ev;
   };
@@ -17700,10 +18097,10 @@ function ellipse(cx, cy, rx, ry, rot) {
 }
 var SP = 10;
 var MAXW = 900;
-var PAD2 = 8;
+var PAD3 = 8;
 var HEAD_RX = 0.6;
 var STEM_W = 0.12;
-var textW2 = (s, fs) => [...String(s)].reduce((w, c) => w + (/[ilj.,:;'|!]/.test(c) ? 0.3 : /[mwMW@]/.test(c) ? 0.85 : /[A-Z0-9#]/.test(c) ? 0.64 : 0.54), 0) * fs;
+var textW3 = (s, fs) => [...String(s)].reduce((w, c) => w + (/[ilj.,:;'|!]/.test(c) ? 0.3 : /[mwMW@]/.test(c) ? 0.85 : /[A-Z0-9#]/.test(c) ? 0.64 : 0.54), 0) * fs;
 function springFor(gap) {
   return SP * Math.max(1.5, 1.9 + 1.1 * Math.log2(Math.max(30, gap) / 120));
 }
@@ -17780,10 +18177,10 @@ function layoutMusic(el) {
   const voices = scoreOf(p);
   for (const v of voices) for (const line of v.lines) assignLyrics(line);
   const nSystems = Math.max(...voices.map((v) => v.lines.length));
-  const nameW = Math.max(0, ...voices.map((v) => v.name ? textW2(v.name, 12) + 10 : 0));
+  const nameW = Math.max(0, ...voices.map((v) => v.name ? textW3(v.name, 12) + 10 : 0));
   const multi = voices.length > 1;
   const brace = voices.length === 2 && voices[0].clef !== "bass" && voices[1].clef === "bass" || multi && /\{/.test(p.braces || "");
-  const lead = PAD2 + (multi ? SP * 1.4 : 0);
+  const lead = PAD3 + (multi ? SP * 1.4 : 0);
   const systems = [];
   let measureNo = 0;
   const firstMeasureLen = voices[0].lines[0]?.measures[0]?.t || 0;
@@ -17839,10 +18236,10 @@ function layoutMusic(el) {
               const v = noteValue(e.written);
               if (v?.dots) dots = Math.max(dots, v.dots);
             }
-            if (e.chordSym) text = Math.max(text, textW2(e.chordSym, 14) + SP * 0.8);
-            if (e.lyric) lyric = Math.max(lyric, textW2(e.lyric.text, 13) + SP * (e.lyric.hyphen ? 1.4 : 0.8));
-            if (m.noteNames !== "none" && e.k === "note") lyric = Math.max(lyric, textW2(m.noteNames === "solfege" ? "sol" : "C#", 12) + SP * 0.8);
-            for (const a of e.annots || []) text = Math.max(text, textW2(a.text, 13) + SP * 0.8);
+            if (e.chordSym) text = Math.max(text, textW3(e.chordSym, 14) + SP * 0.8);
+            if (e.lyric) lyric = Math.max(lyric, textW3(e.lyric.text, 13) + SP * (e.lyric.hyphen ? 1.4 : 0.8));
+            if (m.noteNames !== "none" && e.k === "note") lyric = Math.max(lyric, textW3(m.noteNames === "solfege" ? "sol" : "C#", 12) + SP * 0.8);
+            for (const a of e.annots || []) text = Math.max(text, textW3(a.text, 13) + SP * 0.8);
           }
         }
         const bar = ms.some((mm) => mm && mm.events.some((e) => e.t === t && e.bar));
@@ -17865,7 +18262,7 @@ function layoutMusic(el) {
     systems.push(sys);
   }
   const natural = (sys) => {
-    let fixed = sys.x0 + sys.headerW + PAD2, spring = 0;
+    let fixed = sys.x0 + sys.headerW + PAD3, spring = 0;
     for (const mm of sys.measures) {
       fixed += mm.changeW + mm.pad + mm.openW + mm.closeW;
       mm.onsets.forEach((c, k) => {
@@ -17903,7 +18300,7 @@ function layoutMusic(el) {
       x += mm.closeW;
       mm.x1 = x;
     }
-    sys.x1 = sys.measures.length ? x : W2 - PAD2;
+    sys.x1 = sys.measures.length ? x : W2 - PAD3;
     sys.width = W2;
   });
   const steps2 = { count: 0 };
@@ -17940,7 +18337,7 @@ function musicBox(el) {
 }
 function drawMusic(L, el, opts) {
   const { m, p, systems, W: W2 } = L;
-  const C2 = COLORS2[m.theme];
+  const C2 = COLORS3[m.theme];
   const ink = C2.ink;
   const at = opts.deck ? null : opts.step != null ? Math.max(0, Math.min(L.steps, opts.step)) : null;
   const shown = (s) => at == null || s <= at;
@@ -17949,7 +18346,7 @@ function drawMusic(L, el, opts) {
   const path = (d, extra = "") => `<path d="${d}"${extra}/>`;
   const glyph = (d, x, y2, k = SP, extra = "") => path(P(d, x, y2, k), extra);
   let out = "";
-  let y = PAD2;
+  let y = PAD3;
   if (p.title) {
     y += 22;
     out += text(W2 / 2, y, p.title, { fs: 20, weight: "700", anchor: "middle" });
@@ -17960,7 +18357,7 @@ function drawMusic(L, el, opts) {
   }
   if (p.composer) {
     y += 16;
-    out += text(W2 - PAD2, y, p.composer, { fs: 12.5, anchor: "end", fill: C2.muted });
+    out += text(W2 - PAD3, y, p.composer, { fs: 12.5, anchor: "end", fill: C2.muted });
   }
   const tempoShown = p.tempo && (p.tempo.shown || p.tempo.label);
   if (tempoShown) y += 6;
@@ -18452,11 +18849,11 @@ function drawMusic(L, el, opts) {
         const ly = rowY + SP * 1.5;
         const withLyric = placed.filter((q) => q.e.lyric);
         withLyric.forEach((pl, k) => {
-          const w = textW2(pl.e.lyric.text, 13);
+          const w = textW3(pl.e.lyric.text, 13);
           add4(pl.step, text(pl.x, ly, pl.e.lyric.text, { fs: 13, anchor: "middle" }));
           if (pl.e.lyric.hyphen && withLyric[k + 1]) {
             const nx = withLyric[k + 1];
-            const a = pl.x + w / 2 + 2, b = nx.x - textW2(nx.e.lyric.text, 13) / 2 - 2;
+            const a = pl.x + w / 2 + 2, b = nx.x - textW3(nx.e.lyric.text, 13) / 2 - 2;
             if (b - a > 4) add4(nx.step, `<rect x="${n17((a + b) / 2 - 3)}" y="${n17(ly - 4.5)}" width="6" height="1.2" fill="${ink}"/>`);
           }
         });
@@ -18486,7 +18883,7 @@ function drawMusic(L, el, opts) {
       let s = "";
       if (p.tempo.label) s += text(tx, ty, p.tempo.label, { fs: 13, weight: "700" });
       if (p.tempo.shown) {
-        const lx = tx + (p.tempo.label ? textW2(p.tempo.label, 13) + 10 : 0);
+        const lx = tx + (p.tempo.label ? textW3(p.tempo.label, 13) + 10 : 0);
         const v = noteValue(Math.round(p.tempo.beat)) || { base: 480, dots: 0 };
         const k = 0.75;
         const hx = lx + SP * 0.6 * k, hy = ty - SP * 0.35;
@@ -18526,7 +18923,7 @@ function drawMusic(L, el, opts) {
     }
     y = sy + 4 * SP + staffSvgs[staffSvgs.length - 1].bottom - 4 * SP + SP * 2.2;
   });
-  const H = y - SP * 2.2 + PAD2 + SP * 0.6;
+  const H = y - SP * 2.2 + PAD3 + SP * 0.6;
   return { svg: out, H, events, noteIx };
 }
 function braceSvg(x, ya, yb, ink) {
@@ -19958,7 +20355,7 @@ function periodicRuntime(ROWS) {
   }
   var CARD_WIDE = { w: 636, h: 188 }, CARD_TALL = { w: 372, h: 360 };
   var ROW_H = 18;
-  function textW3(s, fs, k) {
+  function textW4(s, fs, k) {
     return String(s).length * fs * (k || 0.52);
   }
   function legendItems(colorBy, g3) {
@@ -19976,7 +20373,7 @@ function periodicRuntime(ROWS) {
   function flowLegend(items, w) {
     var x = 0, row = 0, out = [];
     items.forEach(function(it) {
-      var iw = (it.key != null ? 15 : 0) + textW3(it.label, 11);
+      var iw = (it.key != null ? 15 : 0) + textW4(it.label, 11);
       if (x > 0 && x + iw > w) {
         x = 0;
         row++;
@@ -20111,12 +20508,12 @@ function periodicRuntime(ROWS) {
     var mode = s.tileLabel === "auto" ? lk.value != null ? "value" : "name" : s.tileLabel;
     var a2 = ' text-anchor="middle" fill="' + lk.ink + '"';
     if (mode === "value" || mode === "name" && lk.value != null && s.tileLabel === "auto") {
-      h += text(30, 50.5, lk.value, a2 + ' font-family="' + MONO2 + '" font-size="' + n18(fit(textW3(lk.value, 8.6, 0.6), 54, 8.6)) + '"');
+      h += text(30, 50.5, lk.value, a2 + ' font-family="' + MONO2 + '" font-size="' + n18(fit(textW4(lk.value, 8.6, 0.6), 54, 8.6)) + '"');
     } else if (mode === "name") {
-      h += text(30, 50.5, e.name, a2 + ' font-size="' + n18(fit(textW3(e.name, 8.6), 54, 8.6, 6)) + '"');
+      h += text(30, 50.5, e.name, a2 + ' font-size="' + n18(fit(textW4(e.name, 8.6), 54, 8.6, 6)) + '"');
     } else if (mode === "mass") {
       var m = shortMass(e.mass);
-      h += text(30, 50.5, m, a2 + ' font-family="' + MONO2 + '" font-size="' + n18(fit(textW3(m, 8.6, 0.6), 54, 8.6)) + '"');
+      h += text(30, 50.5, m, a2 + ' font-family="' + MONO2 + '" font-size="' + n18(fit(textW4(m, 8.6, 0.6), 54, 8.6)) + '"');
     } else if (mode === "valence") {
       var runs = configRuns(z).filter(function(r) {
         return r[1];
@@ -20166,27 +20563,27 @@ function periodicRuntime(ROWS) {
     h += '<rect x="8" y="8" width="108" height="104" rx="7" fill="' + (lk.fillOp === 0 ? th.code : lk.fill) + '" stroke="' + th.fg + '" stroke-opacity="' + th.edge + '"/>';
     var ink = lk.fillOp === 0 ? th.fg : lk.ink;
     h += text(15, 21, z, ' font-family="' + MONO2 + '" font-size="11" fill="' + ink + '"');
-    h += text(109, 21, e.mass, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n18(fit(textW3(e.mass, 9.5, 0.6), 64, 9.5)) + '" fill="' + ink + '" opacity="0.72"');
+    h += text(109, 21, e.mass, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n18(fit(textW4(e.mass, 9.5, 0.6), 64, 9.5)) + '" fill="' + ink + '" opacity="0.72"');
     h += text(62, 72, e.sym, ' text-anchor="middle" font-size="44" font-weight="700" fill="' + ink + '"');
-    h += text(62, 98, e.name, ' text-anchor="middle" font-size="' + n18(fit(textW3(e.name, 13), 100, 13, 8)) + '" font-weight="600" fill="' + ink + '"');
+    h += text(62, 98, e.name, ' text-anchor="middle" font-size="' + n18(fit(textW4(e.name, 13), 100, 13, 8)) + '" font-weight="600" fill="' + ink + '"');
     var cat = hsl(CAT_HUE[e.cat], th.strongS, th.strongL);
     h += '<rect x="8" y="121" width="8" height="8" rx="2" fill="' + cat + '"/>';
-    h += text(20, 129, e.cat, ' font-size="' + n18(fit(textW3(e.cat, 10.5), 96, 10.5, 7)) + '" font-weight="600" fill="' + th.fg + '"');
+    h += text(20, 129, e.cat, ' font-size="' + n18(fit(textW4(e.cat, 10.5), 96, 10.5, 7)) + '" font-weight="600" fill="' + th.fg + '"');
     var meta = [(e.predicted ? "Predicted " + e.state.toLowerCase() : e.state) + " at 298 K", blockOf(z, s.group3) + "-block", e.year ? "Discovered " + e.year : e.yearText === "Ancient" ? "Known since antiquity" : ""];
     meta.forEach(function(m, i) {
-      if (m) h += text(8, 144 + i * 14, m, ' font-size="' + n18(fit(textW3(m, 10.5), 108, 10.5, 7)) + '" fill="' + th.muted + '"');
+      if (m) h += text(8, 144 + i * 14, m, ' font-size="' + n18(fit(textW4(m, 10.5), 108, 10.5, 7)) + '" fill="' + th.muted + '"');
     });
     var x0 = 128, x1 = 364, runs = configRuns(z);
     var note = e.note ? " (" + e.note + ")" : "";
-    var cfs = fit(runsW(runs, 13, 0.6, " ") + textW3(note, 10, 0.55), 236, 13, 7);
+    var cfs = fit(runsW(runs, 13, 0.6, " ") + textW4(note, 10, 0.55), 236, 13, 7);
     h += supText(x0, 25, runs, cfs, ' font-family="' + MONO2 + '" fill="' + th.fg + '"', " ").replace("</text>", note ? '<tspan dy="' + (runs[runs.length - 1][1] ? n18(cfs * 0.38) : 0) + '" font-family="' + SANS + '" font-size="' + n18(cfs * 0.75) + '" fill="' + th.muted + '">' + esc9(note) + "</tspan></text>" : "</text>");
     factRows(e).forEach(function(r, i) {
       var y = 48 + i * 16, hl = prop && (prop.key === r[0] || prop.key === "massNum" && r[0] === "mass");
       var col = hl ? th.accent : th.muted, vcol = hl ? th.accent : th.fg;
-      var lw = textW3(r[1], 11) + 8, val = r[2];
-      if (textW3(val, 11, 0.6) > 236 - lw) val = val.replace(/, /g, ",");
+      var lw = textW4(r[1], 11) + 8, val = r[2];
+      if (textW4(val, 11, 0.6) > 236 - lw) val = val.replace(/, /g, ",");
       h += text(x0, y, r[1], ' font-size="11" fill="' + col + '"');
-      h += text(x1, y, val, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n18(fit(textW3(val, 11, 0.6), 236 - lw, 11, 6.5)) + '" fill="' + vcol + '"');
+      h += text(x1, y, val, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n18(fit(textW4(val, 11, 0.6), 236 - lw, 11, 6.5)) + '" fill="' + vcol + '"');
     });
     if (s.source) h += text(C2.mode === "wide" ? x1 : C2.w - 8, C2.h - 7, "Data: PubChem", ' text-anchor="end" font-size="8.5" fill="' + th.faint + '"');
     var B = C2.mode === "wide" ? { x: 376, y: 8, w: C2.w - 384, h: C2.h - 16 } : { x: 8, y: 190, w: C2.w - 16, h: C2.h - 210 };
@@ -20218,7 +20615,7 @@ function periodicRuntime(ROWS) {
         items.push(item);
         x += w + 9;
       };
-      if (core) add4(textW3(core, 11, 0.6) + 12, { core: true });
+      if (core) add4(textW4(core, 11, 0.6) + 12, { core: true });
       subs.forEach(function(sub4) {
         add4((2 * sub4.l + 1) * bw + 1, { sub: sub4 });
       });
@@ -20227,7 +20624,7 @@ function periodicRuntime(ROWS) {
     place.items.forEach(function(it) {
       var X = area2.x + it.x, Y = area2.y + it.y;
       if (it.core) {
-        var cw = textW3(core, 11, 0.6) + 12;
+        var cw = textW4(core, 11, 0.6) + 12;
         h += '<rect x="' + n18(X) + '" y="' + n18(Y + 12) + '" width="' + n18(cw) + '" height="' + n18(place.bh) + '" rx="4" fill="' + th.code + '"/>';
         h += text(X + cw / 2, Y + 12 + place.bh / 2 + 3.8, core, ' text-anchor="middle" font-family="' + MONO2 + '" font-size="11" fill="' + th.muted + '"');
         return;
@@ -20432,7 +20829,7 @@ function periodicRuntime(ROWS) {
     var ch = cloudChoice(z, o.sub), s = ch.sel;
     var h = "", x = B.x;
     ch.valence.forEach(function(v) {
-      var nm = subName(v), on = nm === subName(s), w = textW3(nm, 10, 0.6) + 10;
+      var nm = subName(v), on = nm === subName(s), w = textW4(nm, 10, 0.6) + 10;
       h += "<g" + (o.mode !== "static" ? ' data-pt-sub="' + nm + '" style="cursor:pointer"' : "") + '><rect x="' + n18(x) + '" y="' + n18(B.y) + '" width="' + n18(w) + '" height="14" rx="3" fill="' + (on ? th.accent : th.surface) + '" stroke="' + (on ? th.accent : th.line) + '"/>';
       h += text(x + w / 2, B.y + 10.5, nm, ' text-anchor="middle" font-family="' + MONO2 + '" font-size="10" fill="' + (on ? th.onAccent : th.fg) + '"') + "</g>";
       x += w + 4;
@@ -20483,21 +20880,21 @@ function periodicRuntime(ROWS) {
     var prop = PROPS[v.colorBy], r = propRange(prop), lo = prop.log ? Math.pow(10, r[0]) : r[0], hi = prop.log ? Math.pow(10, r[1]) : r[1];
     var e = shown ? EL[shown] : null, t = e ? heatT(prop, e[prop.key]) : null;
     var title = prop.label + (prop.unit ? " (" + prop.unit + ")" : "") + (t != null ? " · " + e.sym + " " + fmtVal(prop, e[prop.key]) : "");
-    var oneRow = G2.w >= 700, tw = oneRow ? Math.min(300, textW3(title, 11.5) + 16) : 0;
-    var by = oneRow ? G2.y + 3 : G2.y + ROW_H + 3, bx = G2.x + tw + textW3(fmtVal(prop, lo), 11, 0.6) + 8;
-    var bw = Math.max(80, Math.min(320, G2.w - (bx - G2.x) - textW3(fmtVal(prop, hi), 11, 0.6) - 100));
-    h += text(G2.x, G2.y + 12, title, ' font-size="' + n18(fit(textW3(title, 11.5), oneRow ? tw - 16 : G2.w, 11.5, 8)) + '" font-weight="600" fill="' + th.fg + '"');
+    var oneRow = G2.w >= 700, tw = oneRow ? Math.min(300, textW4(title, 11.5) + 16) : 0;
+    var by = oneRow ? G2.y + 3 : G2.y + ROW_H + 3, bx = G2.x + tw + textW4(fmtVal(prop, lo), 11, 0.6) + 8;
+    var bw = Math.max(80, Math.min(320, G2.w - (bx - G2.x) - textW4(fmtVal(prop, hi), 11, 0.6) - 100));
+    h += text(G2.x, G2.y + 12, title, ' font-size="' + n18(fit(textW4(title, 11.5), oneRow ? tw - 16 : G2.w, 11.5, 8)) + '" font-weight="600" fill="' + th.fg + '"');
     h += text(bx - 6, by + 10, fmtVal(prop, lo), ' text-anchor="end" font-family="' + MONO2 + '" font-size="11" fill="' + th.muted + '"');
     for (var i = 0; i < 24; i++) h += '<rect x="' + n18(bx + i * bw / 24) + '" y="' + by + '" width="' + n18(bw / 24 + 0.4) + '" height="12" fill="' + rampAt((i + 0.5) / 24, th.dark).bg + '"/>';
     if (t != null) h += '<rect data-pt-mark x="' + n18(bx + t * bw - 1) + '" y="' + (by - 4) + '" width="2" height="20" rx="1" fill="' + th.fg + '"/>';
     h += text(bx + bw + 6, by + 10, fmtVal(prop, hi), ' font-family="' + MONO2 + '" font-size="11" fill="' + th.muted + '"');
-    var nx = bx + bw + 14 + textW3(fmtVal(prop, hi), 11, 0.6);
+    var nx = bx + bw + 14 + textW4(fmtVal(prop, hi), 11, 0.6);
     h += '<rect x="' + n18(nx) + '" y="' + by + '" width="12" height="12" rx="3" fill="none" stroke="' + th.faint + '" stroke-dasharray="3 2"/>' + text(nx + 17, by + 10, "no data", ' font-size="11" fill="' + th.muted + '"');
     return h;
   }
   function arrowsSvg(L, v, th) {
     if (!v.arrow || !L.bands) return "";
-    var t = TRENDS[v.arrow], label = t.label + " increases", fs = 12, tw = textW3(label, fs) + 16;
+    var t = TRENDS[v.arrow], label = t.label + " increases", fs = 12, tw = textW4(label, fs) + 16;
     var a = ' stroke="' + th.accent + '" stroke-width="2" stroke-linecap="round"';
     var head = function(x2, y2, dx, dy) {
       return '<path d="M' + n18(x2) + " " + n18(y2) + "l" + n18(-dx * 10 + dy * 5) + " " + n18(-dy * 10 - dx * 5) + "l" + n18(-dy * 10) + " " + n18(dx * 10) + 'z" fill="' + th.accent + '"/>';
@@ -30204,6 +30601,8 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
 }
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
+  CHART_FIELDS,
+  CHART_TEMPLATES,
   CIRCUIT_FIELDS,
   CIRCUIT_PARTS,
   CIRCUIT_TEMPLATES,
@@ -30263,6 +30662,9 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   badTermIds,
   beamerSlides,
   buildUp,
+  chartBox,
+  chartModel,
+  chartStepCount,
   circuitBox,
   circuitModel,
   citeKeyFinder,
@@ -30292,6 +30694,7 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   geometryFromTemplate,
   geometryModel,
   isPollDataset,
+  layoutChart,
   layoutMusic,
   logicBox,
   logicModel,
@@ -30309,6 +30712,7 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   panelNamed,
   panelPlot,
   parseBibtex,
+  parseChart,
   parseGantt,
   parseTiming,
   periodicBox,

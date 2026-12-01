@@ -47,6 +47,7 @@ const SOURCES = {
   'client/src/utils/timingDiagram.js': ['TIMING_FIELDS', 'TIMING_TEMPLATES', 'parseTiming', 'drawTiming', 'timingModel', 'timingBox', 'defaultTiming'],
   'client/src/utils/opticsDiagram.js': ['OPTICS_FIELDS', 'OPTICS_TEMPLATES', 'opticsModel', 'opticsFromTemplate', 'opticsBox', 'opticsReadout', 'opticsStepCount'],
   'client/src/utils/ganttChart.js': ['GANTT_FIELDS', 'GANTT_TEMPLATES', 'parseGantt', 'ganttModel', 'ganttBox', 'ganttStepCount'],
+  'client/src/utils/chartData.js': ['CHART_FIELDS', 'CHART_TEMPLATES', 'parseChart', 'chartModel', 'chartBox', 'chartStepCount', 'layoutChart'],
   'client/src/utils/musicNotation.js': ['MUSIC_FIELDS', 'MUSIC_TEMPLATES', 'musicModel', 'musicBox', 'musicStepCount', 'musicProblem', 'layoutMusic'],
   'client/src/utils/geometryDiagram.js': ['GEOMETRY_FIELDS', 'GEOMETRY_SIZE', 'GEOMETRY_TEMPLATES', 'geometryModel', 'geometryFromTemplate', 'fitView', 'stepsPerLine'],
   'client/src/utils/geometryEngine.js': ['GEO'],

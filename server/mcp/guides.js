@@ -3,7 +3,7 @@
 
 // The elements an AI collaborator can add beyond text boxes and shapes:
 // graphs, equations, tables, code, LaTeX, timelines, HTML embeds, and the diagrams
-// (circuits, Feynman, logic, free-body, Venn, timing, Gantt, ray, geometry), music notation, the
+// (circuits, Feynman, logic, free-body, Venn, timing, Gantt, ray, geometry), bar and pie charts, music notation, the
 // periodic table and spherical harmonics. For each: a guide (get_element_
 // guide) saying what it takes, with examples; make(spec, cx), which checks
 // what the AI wrote, as the element's editor would, and returns the
@@ -589,6 +589,35 @@ function makeGantt(spec, cx, template) {
   })
   return pick(fields, shared.GANTT_FIELDS)
 }
+// A bar or pie chart: kind picks which; the rest of the spec as the editor's
+function makeChart(spec, cx, template) {
+  only(spec, 'spec', shared.CHART_FIELDS)
+  const t = template ? templateOf(shared.CHART_TEMPLATES, template, 'chart') : null
+  const kind = spec.kind !== undefined ? oneOf(spec.kind, 'kind', ['bar', 'pie']) : t ? t.kind : 'bar'
+  const source = spec.source !== undefined ? str(spec.source, 'source', 20000, { min: 1 }) : t ? t.source : undefined
+  if (!source) fail('A chart needs source: a table, its header naming the categories and then each series, such as "title Cost per user\\nformat $0.00\\nPlan, Servers, Storage\\nFree, 0.07, 0.01\\nPro, 0.08, 0.02", or a template.')
+  const parsed = shared.parseChart(source)
+  if (parsed.error) fail(`source: ${parsed.error}`)
+  const base = { ...(t?.settings || {}) }
+  const fields = shared.chartModel({
+    ...base, kind, source,
+    theme: spec.theme === undefined ? (cx.dark ? 'dark' : 'light') : oneOf(spec.theme, 'theme', ['dark', 'light']),
+    ...(spec.orient !== undefined && { orient: oneOf(spec.orient, 'orient', ['horizontal', 'vertical']) }),
+    ...(spec.mode !== undefined && { mode: oneOf(spec.mode, 'mode', ['stacked', 'grouped']) }),
+    ...(spec.totals !== undefined && { totals: bool(spec.totals, 'totals') }),
+    ...(spec.legend !== undefined && { legend: bool(spec.legend, 'legend') }),
+    ...(spec.labels !== undefined && { labels: oneOf(spec.labels, 'labels', ['percent', 'value', 'none']) }),
+    ...(spec.donut !== undefined && { donut: bool(spec.donut, 'donut') }),
+    reveal: spec.reveal === undefined ? 'none' : oneOf(spec.reveal, 'reveal', kind === 'pie' ? ['none', 'item'] : ['none', 'item', 'series']),
+    stepStart: spec.stepStart === undefined ? 1 : int(spec.stepStart, 'stepStart', 1, 1000),
+    dimPast: spec.dimPast === undefined ? false : bool(spec.dimPast, 'dimPast'),
+  })
+  const drawn = shared.layoutChart(fields)
+  if (drawn.error) fail(`source: ${drawn.error}`)
+  return pick(fields, shared.CHART_FIELDS)
+}
+const readChart = el => [`   ${el.kind === 'pie' ? 'pie' : `bar, ${el.orient || 'horizontal'}, ${el.mode || 'stacked'}`}; source: ${json(clip(el.source, 400))}`, `   reveal: ${el.reveal || 'none'}${el.reveal && el.reveal !== 'none' ? ` (${shared.chartStepCount(el)} steps)` : ''}`]
+
 function makeMusic(spec, cx, template) {
   only(spec, 'spec', shared.MUSIC_FIELDS)
   const source = spec.source !== undefined ? str(spec.source, 'source', 20000, { min: 1 }) : template ? templateOf(shared.MUSIC_TEMPLATES, template, 'music').source : undefined
@@ -841,6 +870,15 @@ source, one item a line: title Text; dateFormat YYYY-MM-DD (the default; also DD
 
 Example: { "op": "add_element", "slide": 4, "type": "gantt", "spec": { "source": "title Survey plan\\ndateFormat YYYY-MM-DD\\nsection Observing\\nCommissioning :done, comm, 2027-01-04, 6w\\nSurvey :crit, survey, after comm, 20w\\nsection Analysis\\nPipeline :pipe, 2027-02-01, 12w\\nFirst results :milestone, after survey pipe, 0d\\ntoday 2027-03-01", "reveal": "section" } }`,
   },
+  chart: {
+    label: 'Bar or pie chart', about: 'Categories and their values from a typed table: bars across or up, stacked or side by side, with totals and a note line each; or a pie or donut of shares. Built up a category, slice or series a step.',
+    keepsShape: true, make: makeChart, templates: shared.CHART_TEMPLATES, size: shared.chartBox, fit: { cap: 1, fw: 0.9, fh: 0.82 }, read: readChart, fromTemplate: true,
+    text: `spec: { "kind": "bar" or "pie", "source": "a table", and optional orient ("horizontal": bars across, or "vertical": columns), mode ("stacked" or "grouped", for several series), totals (bar: each stack's total at its end, with its note; grouped: each bar's value; default true), legend (default true), labels (pie: "percent", "value" or "none" inside the slices), donut (pie: a ring with the total in the middle), reveal ("none", "item": a category or slice a step, or "series": a bar chart's series a step), dimPast, theme }.
+
+source: optional settings lines, then a table, comma- or tab-separated, "quoted" where a name has a comma. Settings: title Text; format $0.00 (a prefix, the decimals and a suffix: 0%, 0.0 kg, $#,##0); colors #2B5CFF, #EE2B2B (the series' or slices' colors in order); max 1 (where the value axis ends, at least). The header names the categories' column, then each series. A column called Note, or any column of words, is a line under each category's total. A pie chart plots the first column of numbers. Use a graph instead for numeric x data (a dataset's rows, functions).
+
+Example: { "op": "add_element", "slide": 4, "type": "chart", "spec": { "kind": "bar", "source": "title Cost per user, per month\\nformat $0.00\\nPlan, Servers, Storage, Card fees, Note\\nFree, 0.075, 0.005, 0, no revenue\\n\\"Pro, monthly\\", 0.08, 0.02, 0.65, of $10 · 92% margin", "reveal": "item" } }`,
+  },
   raydiagram: {
     label: 'Ray diagram', about: 'Geometric optics traced exactly: lenses, mirrors, prisms and glass with an object, a beam, a laser or a point source; the image found and the lens equation worked; rays drawn in at steps.',
     keepsShape: true, make: makeOptics, templates: shared.OPTICS_TEMPLATES, size: shared.opticsBox, fit: { cap: 1, fw: 0.9, fh: 0.8 }, read: readOptics, fromTemplate: true,
@@ -907,7 +945,7 @@ const FIELDS = {
   timeline: ['startDate', 'endDate', 'items', 'tickSpacing', 'lineColor', 'dotColor', 'textColor', 'fontSize'],
   poll: POLL_KEYS,
   ...Object.fromEntries(Object.entries(PART_DIAGRAMS).map(([type, d]) => [type, d.fields])),
-  venn: shared.VENN_FIELDS, timing: shared.TIMING_FIELDS, gantt: shared.GANTT_FIELDS, music: shared.MUSIC_FIELDS, raydiagram: shared.OPTICS_FIELDS, geometry: shared.GEOMETRY_FIELDS, periodic: shared.PERIODIC_FIELDS, harmonics: shared.HARMONICS_FIELDS,
+  venn: shared.VENN_FIELDS, timing: shared.TIMING_FIELDS, gantt: shared.GANTT_FIELDS, chart: shared.CHART_FIELDS, music: shared.MUSIC_FIELDS, raydiagram: shared.OPTICS_FIELDS, geometry: shared.GEOMETRY_FIELDS, periodic: shared.PERIODIC_FIELDS, harmonics: shared.HARMONICS_FIELDS,
 }
 
 const TYPES = Object.keys(GUIDES)

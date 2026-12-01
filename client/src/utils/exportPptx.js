@@ -9,6 +9,7 @@ import { freebodySvg } from './freebodyDiagram'
 import { vennSvg } from './vennDiagram'
 import { timingSvg } from './timingDiagram'
 import { ganttSvg } from './ganttChart'
+import { chartSvg } from './chartData'
 import { musicSvg } from './musicNotation'
 import { pollModel } from './pollElement'
 import { opticsSvg } from './opticsDiagram'
@@ -114,10 +115,10 @@ export function exportToPptx(presentation) {
             pptSlide.addImage({ path: src, x, y, w, h, rotate: rotation })
           }
         } catch {}
-      } else if (el.type === 'feynman' || el.type === 'circuit' || el.type === 'logic' || el.type === 'freebody' || el.type === 'venn' || el.type === 'timing' || el.type === 'gantt' || el.type === 'music' || el.type === 'raydiagram' || el.type === 'geometry' || el.type === 'periodic') {
+      } else if (el.type === 'feynman' || el.type === 'circuit' || el.type === 'logic' || el.type === 'freebody' || el.type === 'venn' || el.type === 'timing' || el.type === 'gantt' || el.type === 'chart' || el.type === 'music' || el.type === 'raydiagram' || el.type === 'geometry' || el.type === 'periodic') {
         // As an image, with its labels as SVG text rather than KaTeX, which PowerPoint would leave out
         try {
-          const svg = (el.type === 'feynman' ? feynmanSvg : el.type === 'circuit' ? circuitSvg : el.type === 'logic' ? logicSvg : el.type === 'periodic' ? periodicSvg : el.type === 'venn' ? vennSvg : el.type === 'timing' ? timingSvg : el.type === 'gantt' ? ganttSvg : el.type === 'music' ? musicSvg : el.type === 'raydiagram' ? opticsSvg : el.type === 'geometry' ? geometrySvg : freebodySvg)(el, { labels: 'text', standalone: true })
+          const svg = (el.type === 'feynman' ? feynmanSvg : el.type === 'circuit' ? circuitSvg : el.type === 'logic' ? logicSvg : el.type === 'periodic' ? periodicSvg : el.type === 'venn' ? vennSvg : el.type === 'timing' ? timingSvg : el.type === 'gantt' ? ganttSvg : el.type === 'chart' ? chartSvg : el.type === 'music' ? musicSvg : el.type === 'raydiagram' ? opticsSvg : el.type === 'geometry' ? geometrySvg : freebodySvg)(el, { labels: 'text', standalone: true })
           const bytes = new TextEncoder().encode(svg)
           let binary = ''
           for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
