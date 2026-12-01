@@ -173,6 +173,28 @@ describe('signing in with Better Auth', { skip }, () => {
     assert.equal((await sessionToken(cookie)).status, 401)
   })
 
+  it('signs a person moved from Clerk in to their own account, decks and all', async () => {
+    const seed = require('../auth/seed-from-clerk')
+    const userId = crypto.randomUUID()
+    const address = `moved-${t.run}@gmail.com`
+    await t.pool.query("INSERT INTO users (id, email, name, auth_provider, auth_id) VALUES ($1, $2, 'Moved', 'clerk', $3)", [userId, address, `user_moved_${t.run}`])
+    await t.pool.query("INSERT INTO presentations (id, user_id, title, data) VALUES ($1, $2, 'From Clerk days', '{}')", [crypto.randomUUID(), userId])
+    const clerkClient = { users: { getUserList: async () => ({ data: [{
+      id: `user_moved_${t.run}`, firstName: 'Moved', lastName: '', primaryEmailAddressId: 'e1',
+      emailAddresses: [{ id: 'e1', emailAddress: address, verification: { status: 'verified' } }],
+      externalAccounts: [{ provider: 'oauth_google', providerUserId: `g-moved-${t.run}` }],
+    }] }) } }
+    await seed.seedFromClerk({ pool: t.pool, clerkClient, apply: true })
+    const { rows: [{ auth_id: authId }] } = await t.pool.query('SELECT auth_id FROM users WHERE id = $1', [userId])
+
+    const { headers } = await ctx.test.login({ userId: authId })
+    const { token } = (await sessionToken(headers.get('cookie'))).body
+    const me = await api(token, 'GET', '/api/me')
+    assert.equal(me.body.id, userId)
+    const decks = await api(token, 'GET', '/api/presentations')
+    assert.ok(decks.body.some(d => d.title === 'From Clerk days'))
+  })
+
   it('opens live editing with the same token', async () => {
     const { HocuspocusProvider } = require('@hocuspocus/provider')
     const { cookie } = await signedIn('editor')

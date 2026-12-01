@@ -147,6 +147,9 @@ async function userIdForToken(token) {
   } else {
     const { verifyToken } = require('@clerk/express')
     ;({ sub } = await verifyToken(token, { secretKey: process.env.CLERK_SECRET_KEY, authorizedParties: [PUBLIC_ORIGIN] }))
+    // An account already moved to Better Auth keeps its Clerk id in clerk_id
+    const { rows } = await storage.query('SELECT id FROM users WHERE auth_id = $1 OR clerk_id = $1', [sub])
+    return rows[0]?.id || null
   }
   const { rows } = await storage.query('SELECT id FROM users WHERE auth_id = $1', [sub])
   return rows[0]?.id || null
@@ -687,7 +690,10 @@ async function provisionUser(authId, provider = AUTH_PROVIDER) {
   const cached = provisionCache.get(authId)
   if (cached && Date.now() - cached.cachedAt < PROVISION_TTL) return cached
 
-  const { rows } = await storage.query('SELECT id, plan, plan_expires_at FROM users WHERE auth_id = $1', [authId])
+  // A Clerk id may be in clerk_id: the account was moved to Better Auth
+  // ahead of the switch (auth/seed-from-clerk.js) and still signs in with Clerk
+  const { rows } = await storage.query(
+    `SELECT id, plan, plan_expires_at FROM users WHERE auth_id = $1${provider === 'clerk' ? ' OR clerk_id = $1' : ''}`, [authId])
   if (rows.length) {
     let plan = rows[0].plan
     // Pro from invite rewards that has ended (services/invite-rewards.js)
