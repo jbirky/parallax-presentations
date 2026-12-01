@@ -21,7 +21,7 @@
 // has analytics set up.
 
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
-import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Copy, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Copy, Info, Menu, Moon, Sun, X } from 'lucide-react'
 import DocsPage from '../components/DocsPage'
 import BetaBadge from '../components/BetaBadge'
 import Mark, { Wordmark } from '../components/ParallaxMark'
@@ -48,12 +48,29 @@ const COMPARISON = [
   ['Citations from BibTeX', ['y', 'Yes, and from Zotero'], ['n', 'No'], ['y', 'Yes'], ['n', 'Not built in']],
   ['Charts from live data', ['y', 'Yes, on a schedule'], ['p', 'Partly, from linked spreadsheets'], ['n', 'No, fixed when compiled'], ['p', 'If you code it']],
   ['Interactive graphs and diagrams', ['y', 'Built in'], ['n', 'No'], ['n', 'No'], ['p', 'If you code it']],
-  ['Your own HTML and JavaScript', ['y', 'Yes'], ['n', 'No'], ['n', 'No'], ['y', 'Yes']],
+  ['Embed HTML or JavaScript', ['y', 'Yes'], ['n', 'No'], ['n', 'No'], ['y', 'Yes']],
   ['Git history', ['y', 'Push to GitHub'], ['n', 'No'], ['p', 'Git, by hand'], ['p', 'Git, by hand']],
   ['Export to PowerPoint', ['y', 'Yes'], ['y', 'Yes'], ['n', 'No'], ['n', 'No']],
   ['Open source, runs on your server', ['y', 'Yes'], ['n', 'No'], ['y', 'Yes'], ['y', 'Yes']],
 ]
 const COMPARED = ['Parallax', 'PowerPoint, Google Slides', 'LaTeX Beamer', 'reveal.js']
+const MARK_WORDS = { y: 'Yes', n: 'No', p: 'Partly' }
+
+// A comparison cell: Yes, No or Partly, and when there's more to say, an info
+// mark that shows it on hover or focus (a tap, on a phone)
+function CompareAnswer({ mark, words }) {
+  const short = MARK_WORDS[mark]
+  const more = words && words !== short ? words : null
+  return (<>
+    {short}
+    {more && (
+      <span className="lp-info" tabIndex={0} role="note" aria-label={more}>
+        <Info size={14} aria-hidden="true" />
+        <span className="lp-tip" aria-hidden="true">{more}</span>
+      </span>
+    )}
+  </>)
+}
 
 // The home tab's sections an address can name, as in /#examples
 const HOME_SECTIONS = ['top', 'features', 'examples', 'compare', 'workflow', 'practice', 'ai', 'start', 'install']
@@ -571,7 +588,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                 <table>
                   <thead><tr><th scope="col"><span className="lp-label">Feature</span></th>{COMPARED.map((t, i) => <th scope="col" key={t} className={i === 0 ? 'us' : undefined}>{t}</th>)}</tr></thead>
                   <tbody>{COMPARISON.map(([name, ...cells]) => (
-                    <tr key={name}><th scope="row">{name}</th>{cells.map(([mark, words], i) => <td key={i} className={`${mark}${i === 0 ? ' us' : ''}`}><span className="lp-compare-tool">{COMPARED[i]}</span>{words}</td>)}</tr>
+                    <tr key={name}><th scope="row">{name}</th>{cells.map(([mark, words], i) => <td key={i} className={`${mark}${i === 0 ? ' us' : ''}`}><span className="lp-compare-tool">{COMPARED[i]}</span><span className="lp-compare-answer"><CompareAnswer mark={mark} words={words} /></span></td>)}</tr>
                   ))}</tbody>
                 </table>
               </div>

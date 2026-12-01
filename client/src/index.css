@@ -1285,6 +1285,13 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-compare td.us { font-weight: 600; }
 .lp-compare tbody tr:last-child > * { border-bottom: 0; }
 .lp-compare-note { margin-top: 24px; font-size: 15px; color: var(--lp-faint); }
+/* A cell's longer answer: an info mark showing it above, on hover or focus */
+.lp-info { position: relative; display: inline-flex; margin-left: 6px; vertical-align: -2px; color: var(--lp-faint); cursor: help; outline: none; }
+.lp-compare td.us .lp-info { color: color-mix(in srgb, var(--lp-bg) 60%, transparent); }
+.lp-info:focus-visible { outline: 2px solid var(--lp-blue); outline-offset: 2px; border-radius: 50%; }
+.lp-tip { position: absolute; z-index: 5; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 240px; padding: 7px 10px; font: 500 13px/1.4 var(--lp-sans); color: var(--lp-bg); background: var(--lp-strong); box-shadow: var(--lp-small-shadow); opacity: 0; pointer-events: none; transition: opacity 0.12s; }
+.lp-info:hover .lp-tip, .lp-info:focus .lp-tip { opacity: 1; }
+.lp-compare td.us .lp-tip { color: var(--lp-strong); background: var(--lp-bg); }
 /* The tool's name in each cell, shown only when the table becomes a card a feature */
 .lp-compare-tool { display: none; }
 /* On a phone, a card a feature: its name, then Parallax, then the rest, each
