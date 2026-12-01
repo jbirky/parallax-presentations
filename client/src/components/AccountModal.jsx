@@ -57,7 +57,7 @@ export default function AccountModal({ onClose, notice = null }) {
     setBusy(id)
     setMessage(null)
     try {
-      await betterAuth.unlinkAccount(id)
+      await betterAuth.unlinkAccount(accounts.find(a => a.providerId === id))
       await load()
       setMessage({ ok: true, message: `${providerName(id)} is disconnected.` })
     } catch (err) {

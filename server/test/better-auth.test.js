@@ -165,6 +165,24 @@ describe('signing in with Better Auth', { skip }, () => {
     assert.deepEqual(await education.educationFor(t.pool, await signUp(`max-${t.run}@gmail.com`, true)), { eligible: false, domain: null })
   })
 
+  it('disconnects a sign-in the way the Account dialog asks, but not the last one', async () => {
+    const { user, cookie } = await signedIn('unlinker')
+    await ctx.internalAdapter.linkAccount({ userId: user.id, providerId: 'github', accountId: `gh-u-${t.run}` })
+    await ctx.internalAdapter.linkAccount({ userId: user.id, providerId: 'google', accountId: `g-u-${t.run}` })
+    const call = (method, path, body) => fetch(`${t.base}/api/auth${path}`, {
+      method, headers: { origin: ORIGIN, cookie, 'content-type': 'application/json' }, ...(body && { body: JSON.stringify(body) }),
+    })
+    const list = async () => (await (await call('GET', '/list-accounts')).json()).map(a => ({ id: a.id, providerId: a.providerId }))
+    const accounts = await list()
+    assert.deepEqual(accounts.map(a => a.providerId).sort(), ['github', 'google'])
+    const github = accounts.find(a => a.providerId === 'github')
+    const res = await call('POST', '/unlink-account', { accountId: github.id })
+    assert.equal(res.status, 200, await res.clone().text())
+    assert.deepEqual((await list()).map(a => a.providerId), ['google'])
+    const google = (await list())[0]
+    assert.equal((await call('POST', '/unlink-account', { accountId: google.id })).status, 400, 'the only way back in stays')
+  })
+
   it('deletes the Better Auth user, its sessions and sign-ins, with the account', async () => {
     const accountDeletion = require('../services/account-deletion')
     const { user, cookie } = await signedIn('leaver')

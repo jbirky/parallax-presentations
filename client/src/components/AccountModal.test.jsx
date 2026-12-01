@@ -50,11 +50,11 @@ describe('Account, with Better Auth', () => {
   })
 
   it('disconnects one of two', async () => {
-    ba.listAccounts.mockResolvedValueOnce([{ providerId: 'google', accountId: '1' }, { providerId: 'github', accountId: '2' }])
+    ba.listAccounts.mockResolvedValueOnce([{ id: 'row1', providerId: 'google', accountId: '1' }, { id: 'row2', providerId: 'github', accountId: '2' }])
     const el = await render()
     expect(rows(el)).toEqual([['Google', 'Disconnect', false], ['GitHub', 'Disconnect', false]])
     await act(async () => button(el, 'GitHub').click())
-    expect(ba.unlinkAccount).toHaveBeenCalledWith('github')
+    expect(ba.unlinkAccount).toHaveBeenCalledWith({ id: 'row2', providerId: 'github', accountId: '2' })
     expect(rows(el)).toEqual([['Google', 'Disconnect', true], ['GitHub', 'Connect', false]])
     expect(el.querySelector('[role="status"]').textContent).toBe('GitHub is disconnected.')
   })
