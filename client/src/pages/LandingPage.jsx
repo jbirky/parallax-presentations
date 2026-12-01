@@ -541,7 +541,8 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
           <section className="lp-band lp-light alt" id="examples" aria-labelledby="lp-examples">
             <div className="lp-wrap">
               <div className="lp-head">
-                <h2 id="lp-examples">Examples</h2>
+                <div className="lp-label">Examples</div>
+                <h2 id="lp-examples">Live decks to try</h2>
                 <p>Each one is a real Parallax deck. Open it, step through it with the arrow keys, and drag whatever moves.</p>
               </div>
               <div className="lp-filters" role="group" aria-label="Show examples from">
