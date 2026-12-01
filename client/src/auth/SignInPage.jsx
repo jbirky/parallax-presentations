@@ -2,14 +2,16 @@
 // Copyright (c) 2026 Jessica Birky
 
 // The sign-in page: Clerk's sign-in box, or, with Better Auth, Continue with
-// Google and Continue with GitHub. message says why ("Sign in to accept the
+// Google and Continue with GitHub, and a code emailed to an address (when the
+// server sends email). message says why ("Sign in to accept the
 // invitation"); returnTo is where a sign-in comes back to.
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SignIn } from '@clerk/clerk-react'
-import { authProvider, signInProviders } from './index'
+import { authProvider, emailSignIn, signInProviders } from './index'
 import * as betterAuth from './betterAuth'
-import { errorFromUrl, errorMessage, providerName } from './errors'
+import { codeErrorMessage, errorFromUrl, errorMessage, providerName } from './errors'
+import { loadTurnstile } from '../utils/turnstile'
 import BetaBadge from '../components/BetaBadge'
 
 function GoogleMark() {
@@ -32,6 +34,101 @@ function GitHubMark() {
 }
 
 const MARKS = { google: GoogleMark, github: GitHubMark }
+
+// Email me a code, then the code: signs in an address with an account, and
+// makes one for an address without
+function EmailCode({ returnTo, disabled }) {
+  const { turnstileSiteKey } = emailSignIn()
+  const [email, setEmail] = useState('')
+  const [sentTo, setSentTo] = useState(null)
+  const [code, setCode] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [captcha, setCaptcha] = useState(null)
+  const widgetRef = useRef(null)
+  const codeRef = useRef(null)
+
+  // The bot check, before a code is sent
+  useEffect(() => {
+    if (!turnstileSiteKey || sentTo) return
+    let widgetId
+    let cancelled = false
+    loadTurnstile().then(turnstile => {
+      if (cancelled || !widgetRef.current) return
+      widgetId = turnstile.render(widgetRef.current, {
+        sitekey: turnstileSiteKey,
+        theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
+        size: 'flexible',
+        callback: setCaptcha,
+        'expired-callback': () => setCaptcha(null),
+        'error-callback': () => setError('The verification check failed to load. Reload the page and try again.'),
+      })
+    }).catch(err => setError(err.message))
+    return () => {
+      cancelled = true
+      if (widgetId !== undefined) window.turnstile?.remove(widgetId)
+    }
+  }, [turnstileSiteKey, sentTo])
+  useEffect(() => { if (sentTo) codeRef.current?.focus() }, [sentTo])
+
+  const send = async e => {
+    e?.preventDefault()
+    setBusy(true)
+    setError('')
+    try {
+      await betterAuth.sendEmailCode(email, { captcha })
+      setSentTo(email.trim())
+      setCode('')
+    } catch (err) {
+      setError(codeErrorMessage(err))
+      setCaptcha(null)
+      window.turnstile?.reset()
+    }
+    setBusy(false)
+  }
+
+  const verify = async e => {
+    e.preventDefault()
+    setBusy(true)
+    setError('')
+    try {
+      await betterAuth.signInWithEmailCode(sentTo, code, { returnTo })
+    } catch (err) {
+      setError(codeErrorMessage(err))
+      setBusy(false)
+    }
+  }
+
+  if (sentTo) {
+    return (
+      <form className="signin-email" onSubmit={verify}>
+        <p className="signin-legal" style={{ textAlign: 'left', margin: 0 }} role="status">
+          We sent a 6-digit code to <strong>{sentTo}</strong>. It works for 10 minutes.
+        </p>
+        <input ref={codeRef} className="signin-input" inputMode="numeric" autoComplete="one-time-code" maxLength={6}
+          placeholder="6-digit code" aria-label="Code from the email" value={code}
+          onChange={e => setCode(e.target.value.replace(/\D/g, ''))} />
+        <button type="submit" className="signin-provider" disabled={busy || code.length !== 6}>{busy ? 'Signing in…' : 'Sign in'}</button>
+        {error && <p className="signin-error" role="alert">{error}</p>}
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+          <button type="button" className="signin-back" onClick={() => { setSentTo(null); setError('') }}>Use another address</button>
+          <button type="button" className="signin-back" onClick={() => send()} disabled={busy}>Send a new code</button>
+        </div>
+      </form>
+    )
+  }
+  return (
+    <form className="signin-email" onSubmit={send}>
+      <input className="signin-input" type="email" autoComplete="email" required placeholder="you@example.com"
+        aria-label="Email address" value={email} onChange={e => setEmail(e.target.value)} />
+      {turnstileSiteKey && <div ref={widgetRef} />}
+      <button type="submit" className="signin-provider" disabled={disabled || busy || !email.trim() || (turnstileSiteKey && !captcha)}>
+        {busy ? 'Sending…' : 'Email me a code'}
+      </button>
+      {error && <p className="signin-error" role="alert">{error}</p>}
+    </form>
+  )
+}
 
 // Better Auth: one button per provider the server has set up
 function ProviderButtons({ returnTo }) {
@@ -59,10 +156,14 @@ function ProviderButtons({ returnTo }) {
           </button>
         )
       })}
-      {!signInProviders().length && <p className="signin-error" role="alert">Sign-in isn’t set up on this server yet.</p>}
+      {!signInProviders().length && !emailSignIn().enabled && <p className="signin-error" role="alert">Sign-in isn’t set up on this server yet.</p>}
       {error && <p className="signin-error" role="alert">{error}</p>}
+      {emailSignIn().enabled && (<>
+        {signInProviders().length > 0 && <div className="signin-or" role="separator"><span>or</span></div>}
+        <EmailCode returnTo={returnTo} disabled={!!going} />
+      </>)}
       <p className="signin-legal">
-        New here? Either button makes your account. By continuing you agree to the <a href="/privacy">privacy policy</a>.
+        New here? Any of these makes your account. By continuing you agree to the <a href="/privacy">privacy policy</a>.
       </p>
     </div>
   )

@@ -30,6 +30,13 @@ export function authProvider() {
   return clerkPk ? 'clerk' : null
 }
 
+// Whether the server signs people in with emailed codes, and the Turnstile
+// site key it checks for bots before sending one (or null)
+export function emailSignIn() {
+  const m = meta()
+  return { enabled: m?.dataset.email === 'on', turnstileSiteKey: m?.dataset.turnstile || null }
+}
+
 // The sign-in providers the server has set up, in order: ['google', 'github']
 export function signInProviders() {
   const listed = meta()?.dataset.providers

@@ -26,15 +26,27 @@ async function jsonOf(res) {
 
 describe('AI apps signing in to /mcp with Better Auth', { skip }, () => {
   let t, ctx, as, client
+  const mail = []
+  const realFetch = globalThis.fetch
 
   before(async () => {
     t = await startCloudServer({ env: {
       AUTH_PROVIDER: 'better-auth', BETTER_AUTH_SECRET: BETTER_AUTH_TEST_SECRET,
       GITHUB_CLIENT_ID: 'gh-test-client', GITHUB_CLIENT_SECRET: 'gh-test-secret',
+      RESEND_API_KEY: 're_test', PARALLAX_EMAIL_FROM: 'Parallax <test@parallax.test>',
     } })
+    globalThis.fetch = async (url, opts = {}) => {
+      if (String(url) !== 'https://api.resend.com/emails') return realFetch(url, opts)
+      mail.push(JSON.parse(opts.body))
+      return new Response(JSON.stringify({ id: 'email' }), { status: 200 })
+    }
     ctx = await require('../auth').getAuth().$context
   })
-  after(async () => { await t?.stop() })
+  after(async () => {
+    globalThis.fetch = realFetch
+    for (const k of ['RESEND_API_KEY', 'PARALLAX_EMAIL_FROM']) delete process.env[k]
+    await t?.stop()
+  })
 
   // The site's public addresses, reached at the test server
   const local = url => url.replace(ORIGIN, t.base)
@@ -147,6 +159,15 @@ describe('AI apps signing in to /mcp with Better Auth', { skip }, () => {
       body: JSON.stringify({ provider: 'github', callbackURL: '/dashboard', oauth_query: forged.toString() }),
     })
     assert.notEqual(refused.status, 200)
+    // …and so does signing up there with an emailed code, going on to consent
+    const address = `newcomer-${t.run}@example.org`
+    const post = (path, body) => fetch(`${t.base}/api/auth${path}`, { method: 'POST', headers: { origin: ORIGIN, 'content-type': 'application/json' }, body: JSON.stringify(body) })
+    assert.equal((await post('/email-otp/send-verification-otp', { email: address, type: 'sign-in' })).status, 200)
+    const code = /\b(\d{6})\b/.exec(mail.findLast(m => m.to[0] === address).subject)[1]
+    const viaEmail = await post('/sign-in/email-otp', { email: address, otp: code, oauth_query: signIn.search.slice(1) })
+    const next = await viaEmail.json()
+    assert.equal(viaEmail.status, 200, JSON.stringify(next))
+    assert.equal(new URL(next.url, ORIGIN).pathname, '/oauth/consent')
 
     // Signed in: to the consent page
     const { user, cookie } = await signedIn('ada')

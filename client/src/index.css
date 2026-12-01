@@ -1882,6 +1882,12 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .signin-legal { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-muted); text-align: center; }
 .signin-legal a { color: var(--accent-light); }
 .signin-back { color: var(--text-muted); font-size: 13px; background: none; border: none; cursor: pointer; }
+.signin-back:disabled { opacity: 0.6; cursor: default; }
+.signin-or { display: flex; align-items: center; gap: 10px; margin: 4px 0; color: var(--text-muted); font-size: 12px; }
+.signin-or::before, .signin-or::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.signin-email { display: flex; flex-direction: column; gap: 10px; }
+.signin-input { width: 100%; padding: 11px 12px; font: 15px/1.2 'Inter', sans-serif; color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border-light); }
+.signin-input:focus { outline: none; border-color: var(--accent); }
 
 /* The dashboard's account menu (components/AccountMenu.jsx) */
 .account-menu { position: relative; }

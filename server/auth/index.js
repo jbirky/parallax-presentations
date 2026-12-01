@@ -58,8 +58,9 @@ function socialProviders(env = process.env) {
     providers.google = { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET, prompt: 'select_account' }
   }
   if (env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET) {
-    // user:email: a private primary address still comes through
-    providers.github = { clientId: env.GITHUB_CLIENT_ID, clientSecret: env.GITHUB_CLIENT_SECRET, scope: ['read:user', 'user:email'] }
+    // Better Auth asks for read:user and user:email, so a private primary
+    // address still comes through
+    providers.github = { clientId: env.GITHUB_CLIENT_ID, clientSecret: env.GITHUB_CLIENT_SECRET }
   }
   return providers
 }
@@ -115,6 +116,55 @@ function oauthPlugins(origin) {
   return make({ jwt: snakeSchemaOf(jwtPlugin), mcp: snakeSchemaOf(mcpPlugin) })
 }
 
+// Signing in with a code emailed to the address: on when the server sends
+// email (services/email.js). Signing up the same way: an address that has no
+// account gets one.
+const emailSignInEnabled = () => require('../services/email').isEnabled()
+
+// The message with the code
+function signInCodeEmail(otp) {
+  return {
+    subject: `${otp} is your Parallax sign-in code`,
+    text: `Your code to sign in to Parallax is ${otp}.\n\n`
+      + 'It works for 10 minutes. If you didn\'t try to sign in, you can ignore this email: no one gets in without the code.\n',
+  }
+}
+
+function emailPlugins(env = process.env) {
+  if (!emailSignInEnabled()) return []
+  const { emailOTP } = require('better-auth/plugins')
+  const plugins = [emailOTP({
+    otpLength: 6,
+    expiresIn: 10 * 60,
+    allowedAttempts: 5,
+    storeOTP: 'hashed',
+    // Sign-in only: there are no passwords to reset, and the other types
+    // come from routes that are off (disabledPaths below)
+    async sendVerificationOTP({ email, otp, type }) {
+      if (type !== 'sign-in') return
+      const emailService = require('../services/email')
+      await emailService.send({ to: email, ...signInCodeEmail(otp), replyTo: 'support@parallax-presentations.com' })
+    },
+  })]
+  // A bot check before a code is sent, with the keys guest mode uses
+  if (env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY) {
+    const { captcha } = require('better-auth/plugins')
+    plugins.push(captcha({ provider: 'cloudflare-turnstile', secretKey: env.TURNSTILE_SECRET_KEY, endpoints: ['/email-otp/send-verification-otp'] }))
+  }
+  return plugins
+}
+
+// What the sign-in page offers, for the meta tag on the app's page
+// (index.js): { providers: ['google', 'github'], email, turnstileSiteKey }
+function signInOptions(env = process.env) {
+  const email = emailSignInEnabled()
+  return {
+    providers: Object.keys(socialProviders(env)),
+    email,
+    turnstileSiteKey: email && env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY ? env.TURNSTILE_SITE_KEY : null,
+  }
+}
+
 // The options, apart from the database and the test plugin; exported for
 // the tests and for generating the migration
 function authOptions({ origin, secret, env = process.env }) {
@@ -124,8 +174,21 @@ function authOptions({ origin, secret, env = process.env }) {
     basePath: '/api/auth',
     secret,
     trustedOrigins: [origin],
-    disabledPaths: ['/token'],
-    plugins: oauthPlugins(origin),
+    // /token: the jwt plugin's browser token (see oauthPlugins). The rest:
+    // the email code plugin's routes for passwords and changing addresses,
+    // neither of which Parallax has
+    disabledPaths: ['/token', '/email-otp/request-password-reset', '/email-otp/reset-password', '/email-otp/check-verification-otp',
+      '/email-otp/request-email-change', '/email-otp/change-email', '/email-otp/verify-email'],
+    plugins: [...oauthPlugins(origin), ...emailPlugins(env)],
+    databaseHooks: {
+      user: {
+        create: {
+          // Signing up with an email code gives no name: start with the
+          // address's first part, as the account menu would show it
+          before: async user => ({ data: { ...user, name: String(user.name || '').trim() || String(user.email || '').split('@')[0] } }),
+        },
+      },
+    },
     user: SCHEMA.user,
     verification: SCHEMA.verification,
     socialProviders: socialProviders(env),
@@ -173,4 +236,4 @@ function getAuth({ pool, origin } = {}) {
   return instance
 }
 
-module.exports = { authProvider, authOptions, socialProviders, getAuth, SCHEMA }
+module.exports = { authProvider, authOptions, socialProviders, signInOptions, getAuth, SCHEMA }

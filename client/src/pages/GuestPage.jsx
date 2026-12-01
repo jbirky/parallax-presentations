@@ -12,6 +12,7 @@ import EditorPage from './EditorPage'
 import { api, setGuestToken } from '../utils/api'
 import { startAnalytics, track } from '../utils/analytics'
 import BetaBadge from '../components/BetaBadge'
+import { loadTurnstile } from '../utils/turnstile'
 
 const TOKEN_KEY = 'parallax-guest-token'
 // User input counts as activity; tell the server at most this often
@@ -30,18 +31,6 @@ export async function firstDeck() {
   if (!example) return BLANK
   const { id, ...deck } = example
   return deck
-}
-
-function loadTurnstile() {
-  if (window.turnstile) return Promise.resolve(window.turnstile)
-  return new Promise((resolve, reject) => {
-    const script = document.createElement('script')
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
-    script.async = true
-    script.onload = () => resolve(window.turnstile)
-    script.onerror = () => reject(new Error('Could not load the verification check. Please reload the page.'))
-    document.head.appendChild(script)
-  })
 }
 
 const muted = { color: 'var(--text-muted, #888)', fontSize: 14, maxWidth: 460, lineHeight: 1.6, margin: 0 }

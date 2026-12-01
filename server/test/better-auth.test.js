@@ -18,18 +18,30 @@ const ORIGIN = 'https://parallax-presentations.com'
 describe('signing in with Better Auth', { skip }, () => {
   let t, ctx, tokens
   const providers = []
+  const mail = []
+  const realFetch = globalThis.fetch
 
   before(async () => {
     t = await startCloudServer({ env: {
       AUTH_PROVIDER: 'better-auth', BETTER_AUTH_SECRET: BETTER_AUTH_TEST_SECRET,
       GITHUB_CLIENT_ID: 'gh-test-client', GITHUB_CLIENT_SECRET: 'gh-test-secret',
       GOOGLE_CLIENT_ID: 'google-test-client', GOOGLE_CLIENT_SECRET: 'google-test-secret',
+      // Email sign-in is on when the server sends email; Resend is faked below
+      RESEND_API_KEY: 're_test', PARALLAX_EMAIL_FROM: 'Parallax <test@parallax.test>',
     } })
+    globalThis.fetch = async (url, opts = {}) => {
+      if (String(url) !== 'https://api.resend.com/emails') return realFetch(url, opts)
+      const body = JSON.parse(opts.body)
+      mail.push({ to: body.to[0], subject: body.subject, text: body.text, code: /\b(\d{6})\b/.exec(body.subject)?.[1] })
+      return new Response(JSON.stringify({ id: `email-${mail.length}` }), { status: 200 })
+    }
     ctx = await require('../auth').getAuth().$context
     tokens = require('../auth/tokens')
   })
 
   after(async () => {
+    globalThis.fetch = realFetch
+    for (const k of ['RESEND_API_KEY', 'PARALLAX_EMAIL_FROM']) delete process.env[k]
     for (const provider of providers) provider.destroy()
     delete process.env.ADMIN_USER_IDS
     await t?.stop()
@@ -193,6 +205,64 @@ describe('signing in with Better Auth', { skip }, () => {
     assert.equal(me.body.id, userId)
     const decks = await api(token, 'GET', '/api/presentations')
     assert.ok(decks.body.some(d => d.title === 'From Clerk days'))
+  })
+
+  // Signing in, or up, with an emailed code
+  const authPost = (path, body) => fetch(`${t.base}/api/auth${path}`, {
+    method: 'POST', headers: { origin: ORIGIN, 'content-type': 'application/json' }, body: JSON.stringify(body),
+  })
+  async function emailCode(address) {
+    const sent = await authPost('/email-otp/send-verification-otp', { email: address, type: 'sign-in' })
+    assert.equal(sent.status, 200, await sent.clone().text())
+    const message = mail.findLast(m => m.to === address)
+    assert.ok(message, 'a code was emailed')
+    return message
+  }
+  const cookieOf = res => res.headers.getSetCookie().map(c => c.split(';')[0]).join('; ')
+
+  it('signs up with a code emailed to the address, naming the account after it', async () => {
+    const address = `nora-${t.run}@example.org`
+    const message = await emailCode(address)
+    assert.equal(message.subject, `${message.code} is your Parallax sign-in code`)
+    assert.match(message.text, /10 minutes/)
+
+    const wrong = await authPost('/sign-in/email-otp', { email: address, otp: message.code === '000000' ? '111111' : '000000' })
+    assert.equal(wrong.status, 400)
+    assert.equal((await wrong.json()).code, 'INVALID_OTP')
+
+    const signIn = await authPost('/sign-in/email-otp', { email: address, otp: message.code })
+    assert.equal(signIn.status, 200, await signIn.clone().text())
+    const { token } = (await sessionToken(cookieOf(signIn))).body
+    const me = await api(token, 'GET', '/api/me')
+    assert.equal(me.status, 200)
+    const { rows: [account] } = await t.pool.query(
+      `SELECT u.name, u.email, u.auth_provider, a.email_verified FROM users u JOIN auth_user a ON a.id = u.auth_id WHERE u.id = $1`, [me.body.id])
+    assert.deepEqual(account, { name: `nora-${t.run}`, email: address, auth_provider: 'better-auth', email_verified: true })
+    // A code works once
+    assert.notEqual((await authPost('/sign-in/email-otp', { email: address, otp: message.code })).status, 200)
+  })
+
+  it('signs someone who signed up with Google in to the same account with an emailed code', async () => {
+    const { user, cookie } = await signedIn('gail')
+    const { token } = (await sessionToken(cookie)).body
+    const before = (await api(token, 'GET', '/api/me')).body.id
+    const message = await emailCode(user.email)
+    const signIn = await authPost('/sign-in/email-otp', { email: user.email, otp: message.code })
+    const again = (await sessionToken(cookieOf(signIn))).body.token
+    assert.equal((await api(again, 'GET', '/api/me')).body.id, before)
+  })
+
+  it('has no password or change-address routes', async () => {
+    for (const path of ['/email-otp/request-password-reset', '/email-otp/reset-password', '/email-otp/change-email', '/email-otp/request-email-change', '/email-otp/check-verification-otp', '/email-otp/verify-email']) {
+      assert.equal((await authPost(path, { email: 'x@example.org' })).status, 404, path)
+    }
+  })
+
+  it('offers what is set up on the sign-in page', () => {
+    const { signInOptions } = require('../auth')
+    const env = { GITHUB_CLIENT_ID: 'a', GITHUB_CLIENT_SECRET: 'b' }
+    assert.deepEqual(signInOptions(env), { providers: ['github'], email: true, turnstileSiteKey: null })
+    assert.deepEqual(signInOptions({ ...env, TURNSTILE_SITE_KEY: 'site', TURNSTILE_SECRET_KEY: 'secret' }).turnstileSiteKey, 'site')
   })
 
   it('opens live editing with the same token', async () => {

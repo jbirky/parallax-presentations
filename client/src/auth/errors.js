@@ -19,6 +19,20 @@ const MESSAGES = {
   state_not_found: 'The sign-in took too long or was opened in another tab. Try again.',
 }
 
+// What a failed email code says, by Better Auth's error code
+const CODE_MESSAGES = {
+  INVALID_OTP: 'That code isn’t right. Check the latest email and try again.',
+  OTP_EXPIRED: 'That code has expired. Send a new one.',
+  TOO_MANY_ATTEMPTS: 'Too many wrong codes. Send a new one.',
+  INVALID_EMAIL: 'That doesn’t look like an email address.',
+  MISSING_RESPONSE: 'Finish the verification check first.',
+  VERIFICATION_FAILED: 'The verification check failed. Try it again.',
+}
+export function codeErrorMessage(err) {
+  if (err?.status === 429) return 'Too many tries. Wait a minute, then try again.'
+  return CODE_MESSAGES[err?.code] || err?.message || 'Something went wrong. Try again.'
+}
+
 export function errorMessage(code) {
   if (!code) return ''
   return MESSAGES[code] || 'Something went wrong signing in. Try again.'

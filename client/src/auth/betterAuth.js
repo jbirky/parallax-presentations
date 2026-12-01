@@ -24,10 +24,10 @@ export function subscribe(fn) {
 
 const userOf = u => (u ? { id: u.id, name: u.name || '', email: u.email || '', image: u.image || null } : null)
 
-async function post(path, body = {}) {
+async function post(path, body = {}, headers = {}) {
   const res = await _fetch(BASE + path, {
     method: 'POST', credentials: 'same-origin',
-    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body),
   })
   const json = await res.json().catch(() => null)
   if (!res.ok) throw Object.assign(new Error(json?.message || `Request failed (${res.status})`), { code: json?.code, status: res.status })
@@ -88,6 +88,20 @@ export async function signIn(provider, { returnTo = '/dashboard', errorTo } = {}
   errorTo ||= window.location.pathname + (oauth_query ? `?${oauth_query}` : '')
   const { url } = await post('/sign-in/social', { provider, callbackURL: returnTo, errorCallbackURL: errorTo, ...(oauth_query && { oauth_query }) })
   window.location.assign(url)
+}
+
+// Signing in, or up, with a code emailed to the address: first the code is
+// sent (captcha: Turnstile's token, when the server asks for one)…
+export async function sendEmailCode(email, { captcha } = {}) {
+  await post('/email-otp/send-verification-otp', { email: email.trim(), type: 'sign-in' }, captcha ? { 'x-captcha-response': captcha } : {})
+}
+
+// …then the code signs in, and the browser goes on to returnTo, or, for an
+// AI app's sign-in, where Better Auth says (its consent page)
+export async function signInWithEmailCode(email, otp, { returnTo = '/dashboard' } = {}) {
+  const oauth_query = oauthQuery()
+  const json = await post('/sign-in/email-otp', { email: email.trim(), otp: otp.trim(), ...(oauth_query && { oauth_query }) })
+  window.location.assign(json?.url || returnTo)
 }
 
 // The app asking to sign in (on the consent page): { client_name,

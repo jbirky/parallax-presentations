@@ -13,7 +13,7 @@
 
 import { useEffect, useState } from 'react'
 import { X, UserCircle } from 'lucide-react'
-import { useSession, signInProviders } from '../auth'
+import { useSession, signInProviders, emailSignIn } from '../auth'
 import * as betterAuth from '../auth/betterAuth'
 import { errorMessage, providerName } from '../auth/errors'
 import { Avatar } from './AccountMenu'
@@ -86,7 +86,10 @@ export default function AccountModal({ onClose, notice = null }) {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <h3 style={{ fontSize: 13, fontWeight: 600, margin: 0 }}>Sign in with</h3>
-          <p style={muted}>Connect both to sign in with either. Your name and picture come from the one you signed up with.</p>
+          <p style={muted}>
+            Connect both to sign in with either. Your name and picture come from the one you signed up with.
+            {emailSignIn().enabled && user?.email && <> You can also sign in with a code emailed to {user.email}.</>}
+          </p>
           {accounts === null ? <p style={muted}>Loading…</p> : (
             <ul className="account-providers">
               {signInProviders().map(id => (

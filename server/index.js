@@ -4880,8 +4880,9 @@ if (process.env.NODE_ENV === 'production') {
     // The app's page, with the head tags for where it opens
     // Who signs people in, for the client's auth adapter (client/src/auth):
     // read at runtime, so switching AUTH_PROVIDER is a restart, not a rebuild
-    const authMeta = AUTH_PROVIDER === 'better-auth'
-      ? `<meta name="parallax-auth" content="better-auth" data-providers="${Object.keys(require('./auth').socialProviders()).join(',')}" />`
+    const signIn = AUTH_PROVIDER === 'better-auth' ? require('./auth').signInOptions() : null
+    const authMeta = signIn
+      ? `<meta name="parallax-auth" content="better-auth" data-providers="${signIn.providers.join(',')}"${signIn.email ? ' data-email="on"' : ''}${signIn.turnstileSiteKey ? ` data-turnstile="${signIn.turnstileSiteKey.replace(/[^\w-]/g, '')}"` : ''} />`
       : AUTH_PROVIDER ? `<meta name="parallax-auth" content="${AUTH_PROVIDER}" />` : ''
     const indexTemplate = fs.readFileSync(path.join(clientDist, 'index.html'), 'utf8').replace('</head>', `${authMeta}</head>`)
     const sendApp = (req, res) => {

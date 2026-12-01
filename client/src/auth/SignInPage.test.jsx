@@ -11,6 +11,7 @@ vi.hoisted(() => {
   meta.name = 'parallax-auth'
   meta.content = 'better-auth'
   meta.dataset.providers = 'google,github'
+  meta.dataset.email = 'on'
   document.head.appendChild(meta)
 })
 vi.mock('@clerk/clerk-react', () => ({ SignIn: () => 'Clerk', ClerkProvider: ({ children }) => children, useAuth: () => ({}), useUser: () => ({}), useClerk: () => ({}) }))
@@ -46,7 +47,7 @@ describe('signing in with Better Auth', () => {
   it('offers Google and GitHub, and goes to the one chosen, coming back to the page', async () => {
     const el = await render({ returnTo: '/invite/123' })
     expect(el.querySelector('.signin-message').textContent).toBe('Sign in to accept the invitation')
-    const buttons = [...el.querySelectorAll('.signin-provider')]
+    const buttons = [...el.querySelectorAll('.signin-provider')].filter(b => b.textContent.startsWith('Continue'))
     expect(buttons.map(b => b.textContent)).toEqual(['Continue with Google', 'Continue with GitHub'])
     expect(el.textContent).not.toContain('Clerk')
 
@@ -68,10 +69,42 @@ describe('signing in with Better Auth', () => {
     expect(el.querySelector('[role="alert"]').textContent).toBe('Something went wrong signing in. Try again.')
   })
 
+  it('signs in, or up, with a code emailed to the address', async () => {
+    const replies = [
+      new Response(JSON.stringify({ success: true }), { status: 200 }),
+      new Response(JSON.stringify({ code: 'INVALID_OTP', message: 'Invalid OTP' }), { status: 400 }),
+      new Response(JSON.stringify({ token: 't', user: {} }), { status: 200 }),
+    ]
+    fetch.mockImplementation(async () => replies.shift())
+    const el = await render({ returnTo: '/invite/123' })
+    expect(el.querySelector('.signin-or').textContent).toBe('or')
+    const type = async (input, value) => act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, value)
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    const submit = async form => act(async () => { form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) })
+
+    await type(el.querySelector('input[type=email]'), ' kim@example.org ')
+    await submit(el.querySelector('.signin-email'))
+    expect(fetch.mock.calls[0][0]).toBe('/api/auth/email-otp/send-verification-otp')
+    expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ email: 'kim@example.org', type: 'sign-in' })
+    expect(el.querySelector('[role=status]').textContent).toBe('We sent a 6-digit code to kim@example.org. It works for 10 minutes.')
+
+    const code = el.querySelector('input[autocomplete=one-time-code]')
+    await type(code, '12-34 56')
+    expect(code.value).toBe('123456')
+    await submit(code.form)
+    expect(el.querySelector('[role=alert]').textContent).toBe('That code isn’t right. Check the latest email and try again.')
+    await submit(code.form)
+    expect(fetch.mock.calls[2][0]).toBe('/api/auth/sign-in/email-otp')
+    expect(JSON.parse(fetch.mock.calls[2][1].body)).toEqual({ email: 'kim@example.org', otp: '123456' })
+    expect(assign).toHaveBeenCalledWith('/invite/123')
+  })
+
   it('shows a failure to reach the server, and lets you try again', async () => {
     fetch.mockResolvedValueOnce(new Response(JSON.stringify({ message: 'Too many requests' }), { status: 429 }))
     const el = await render({})
-    const github = el.querySelectorAll('.signin-provider')[1]
+    const github = [...el.querySelectorAll('.signin-provider')].find(b => b.textContent === 'Continue with GitHub')
     await act(async () => github.click())
     expect(el.querySelector('[role="alert"]').textContent).toBe('Too many requests')
     expect(github.disabled).toBe(false)

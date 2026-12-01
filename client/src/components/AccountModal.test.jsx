@@ -6,6 +6,7 @@ import { createRoot } from 'react-dom/client'
 vi.mock('../auth', () => ({
   useSession: () => ({ loaded: true, signedIn: true, user: { id: 'u1', name: 'Ada Lovelace', email: 'ada@test.local', image: null } }),
   signInProviders: () => ['google', 'github'],
+  emailSignIn: () => ({ enabled: true, turnstileSiteKey: null }),
 }))
 const ba = vi.hoisted(() => ({ listAccounts: null, linkAccount: null, unlinkAccount: null }))
 vi.mock('../auth/betterAuth', () => ({
