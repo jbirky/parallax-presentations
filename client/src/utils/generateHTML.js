@@ -1227,6 +1227,7 @@ ${(() => {
       var slideW = ${slideW}, slideH = ${slideH};
       var thumbH = Math.round(THUMB_W * slideH / slideW);
       var isOpen = false;
+      var lazyFrames = [];
 
       countEl.textContent = SLIDES.length;
 
@@ -1285,12 +1286,39 @@ ${(() => {
           clone.setAttribute('aria-hidden', 'true');
           clone.style.cssText = 'position:absolute;top:0;left:0;width:' + slideW + 'px;height:' + slideH + 'px;transform:scale(' + (THUMB_W/slideW) + ');transform-origin:top left;pointer-events:none;overflow:hidden;';
           clone.querySelectorAll('.reveal-footer').forEach(function(f) { f.remove(); });
-          clone.querySelectorAll('iframe').forEach(function(f) { f.remove(); });
+          // Graphs stay, drawn when the panel first opens (and kept out of
+          // the deck's own graph and scaling scripts); other embeds, a box
+          clone.querySelectorAll('iframe').forEach(function(f) {
+            if (f.hasAttribute('data-graph-id') && f.hasAttribute('srcdoc') && lazyFrames.length < 40) {
+              f.setAttribute('data-ov-srcdoc', f.getAttribute('srcdoc'));
+              ['srcdoc', 'data-graph-id', 'data-deck-scale', 'id'].forEach(function(a) { f.removeAttribute(a); });
+              f.setAttribute('tabindex', '-1');
+              lazyFrames.push(f);
+            } else {
+              var box = document.createElement('div');
+              box.style.cssText = 'width:100%;height:100%;background:rgba(128,128,128,0.18);border-radius:6px;';
+              f.replaceWith(box);
+            }
+          });
           clone.querySelectorAll('video').forEach(function(v) { v.pause(); v.removeAttribute('autoplay'); });
           wrap.appendChild(clone);
-        } else {
-          wrap.style.background = 'rgba(30,30,46,0.8)';
         }
+        // The slide's background, which Reveal draws in a layer of its own
+        // rather than on the slide: the slide's background element, or the deck's
+        var bgEl = Reveal.getSlideBackground && Reveal.getSlideBackground(meta.h, meta.v);
+        var bgs = [bgEl && bgEl.querySelector('.slide-background-content'), bgEl, document.querySelector('.reveal-viewport'), document.body];
+        var color = '', image = '', size = '', position = '';
+        for (var bi = 0; bi < bgs.length; bi++) {
+          if (!bgs[bi]) continue;
+          var cs = getComputedStyle(bgs[bi]);
+          if (!image && cs.backgroundImage && cs.backgroundImage !== 'none') { image = cs.backgroundImage; size = cs.backgroundSize; position = cs.backgroundPosition; }
+          if (!color && cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') color = cs.backgroundColor;
+        }
+        var lazyImage = srcEl && srcEl.getAttribute('data-background-image');
+        if (!image && lazyImage) { image = 'url("' + lazyImage.replace(/"/g, '%22') + '")'; size = srcEl.getAttribute('data-background-size') || 'cover'; position = srcEl.getAttribute('data-background-position') || 'center'; }
+        if (!image && srcEl && srcEl.getAttribute('data-background-gradient')) image = srcEl.getAttribute('data-background-gradient');
+        wrap.style.backgroundColor = color || 'rgba(30,30,46,0.8)';
+        if (image) { wrap.style.backgroundImage = image; wrap.style.backgroundSize = size || 'cover'; wrap.style.backgroundPosition = position || 'center'; }
         wrap.onclick = function() { Reveal.slide(meta.h, meta.v); updateActive(); };
         thumbs.push({ el: wrap, h: meta.h, v: meta.v });
         return wrap;
@@ -1318,6 +1346,10 @@ ${(() => {
         isOpen = !isOpen;
         if (isOpen) panel.classList.add('open');
         else panel.classList.remove('open');
+        if (isOpen && lazyFrames.length) {
+          lazyFrames.forEach(function(f) { f.setAttribute('srcdoc', f.getAttribute('data-ov-srcdoc')); f.removeAttribute('data-ov-srcdoc'); });
+          lazyFrames = [];
+        }
         if (isOpen) updateActive();
       }
 
