@@ -600,6 +600,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                   ))}</tbody>
                 </table>
               </div>
+              <p className="lp-formats-intro">Converting from other software? Parallax can import and export from a variety of formats:</p>
               <dl className="lp-formats">
                 {FORMATS.map(([what, list]) => (
                   <div key={what}>

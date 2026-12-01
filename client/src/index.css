@@ -1292,7 +1292,8 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-compare td.us { font-weight: 600; }
 .lp-compare tbody tr:last-child > * { border-bottom: 0; }
 /* What Parallax imports and exports, under the comparison: a row of formats each */
-.lp-formats { display: grid; gap: 14px; margin: 28px 0 0; }
+.lp-formats-intro { margin-top: 32px; font-size: 16px; line-height: 1.5; color: var(--lp-text); }
+.lp-formats { display: grid; gap: 14px; margin: 16px 0 0; }
 .lp-formats > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 20px; }
 .lp-formats dt { flex: none; width: 6.5em; }
 .lp-formats dd { flex: 1 1 400px; margin: 0; }
