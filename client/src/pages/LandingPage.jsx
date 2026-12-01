@@ -469,7 +469,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
           </section>
         ) : (<>
           <header className="lp-hero lp-wrap" id="top">
-            <div className="lp-eyebrow">Slides for research talks, lectures and seminars</div>
+            <div className="lp-eyebrow">Slides for research talks, lectures, and technical ideas</div>
             <h1>Create interactive slides&nbsp;for<br /><ParallaxWords><RotatingWord />.</ParallaxWords></h1>
             <div className="lp-ctas">
               {tryIt('hero')}
