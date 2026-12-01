@@ -413,11 +413,11 @@ describe('what sets Parallax apart', () => {
   it('compares Parallax with the tools people use', async () => {
     await mount()
     const heads = [...el.querySelectorAll('.lp-compare thead th')].map(th => th.textContent)
-    expect(heads.slice(1)).toEqual(['Parallax', 'PowerPoint, Google Slides', 'LaTeX Beamer', 'reveal.js'])
+    expect(heads.slice(1)).toEqual(['Parallax', 'PowerPoint, Google Slides', 'Canva', 'Gamma', 'LaTeX Beamer', 'reveal.js'])
     const bib = [...el.querySelectorAll('.lp-compare tbody tr')].find(tr => tr.textContent.startsWith('Citations from BibTeX'))
-    expect([...bib.querySelectorAll('td')].map(td => td.className)).toEqual(['y us', 'n', 'y', 'n'])
+    expect([...bib.querySelectorAll('td')].map(td => td.className)).toEqual(['y us', 'n', 'n', 'n', 'y', 'n'])
     // Yes, No or Partly, with the longer answer behind an info mark
-    expect([...bib.querySelectorAll('td .lp-compare-answer')].map(a => a.firstChild.textContent)).toEqual(['Yes', 'No', 'Yes', 'No'])
+    expect([...bib.querySelectorAll('td .lp-compare-answer')].map(a => a.firstChild.textContent)).toEqual(['Yes', 'No', 'No', 'No', 'Yes', 'No'])
     expect(bib.querySelector('td.us .lp-info').getAttribute('aria-label')).toBe('From BibTeX or Zotero')
     expect(bib.querySelectorAll('td')[1].querySelector('.lp-info')).toBeNull()
   })
