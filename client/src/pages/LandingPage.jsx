@@ -51,7 +51,7 @@ const COMPARISON = [
   ['Charts from live data', ['y', 'Yes, on a schedule'], ['p', 'Partly, from linked spreadsheets'], ['p', 'From Google Sheets, imported by hand'], ['p', 'From Google Sheets, synced by hand'], ['n', 'No, fixed when compiled'], ['p', 'If you code it']],
   ['Interactive graphs and diagrams', ['y', 'Built in'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['p', 'If you code it']],
   ['Embed HTML or JavaScript', ['y', 'Yes'], ['n', 'No'], ['p', 'Embeds from supported sites, not your own code'], ['p', 'Embeds web pages, not your own code'], ['n', 'No'], ['y', 'Yes']],
-  ['Git history', ['y', 'Push to GitHub'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['p', 'Git, by hand'], ['p', 'Git, by hand']],
+  ['Git history', ['y', 'Full GitHub integration, tracking, and publishing'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['p', 'Git, by hand'], ['p', 'Git, by hand']],
   ['Open source, runs on your server', ['y', 'Yes'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['y', 'Yes'], ['y', 'Yes']],
 ]
 const COMPARED = ['Parallax', 'PowerPoint, Google Slides', 'Canva', 'Gamma', 'LaTeX Beamer', 'reveal.js']
