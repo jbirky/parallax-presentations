@@ -212,6 +212,7 @@ export const HERO_WORDS = [
   'Bayesian statistics', 'quantum mechanics', 'gene regulation', 'nonlinear dynamics',
   'gradient descent', 'Fourier transforms', 'protein folding', 'software design',
   'human biomechanics', 'plate tectonics', 'organic synthesis', 'stellar evolution',
+  'clinical trials', 'data analytics',
 ]
 export function RotatingWord({ words = HERO_WORDS, every = 2400 }) {
   const [at, setAt] = useState({ i: 0, prev: null })
