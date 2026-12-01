@@ -588,7 +588,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
           <section className="lp-band" id="compare" aria-labelledby="lp-compare">
             <div className="lp-wrap">
               <div className="lp-head lp-head-wide">
-                <div className="lp-label">Where it fits</div>
+                <div className="lp-label">Compared</div>
                 <h2 id="lp-compare">Familiar editor, <ParallaxWords>serious tools</ParallaxWords></h2>
                 <p>As easy to use as PowerPoint, with the features researchers and developers usually have to code themselves.</p>
               </div>
