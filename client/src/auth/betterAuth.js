@@ -143,9 +143,10 @@ export async function linkAccount(provider, { returnTo, errorTo = returnTo }) {
   window.location.assign(url)
 }
 
-// Better Auth refuses to unlink the last one
-export async function unlinkAccount(providerId) {
-  await post('/unlink-account', { providerId })
+// Disconnect one, as listAccounts gave it (Better Auth names it by its own
+// row id, not the provider's); Better Auth refuses to unlink the last one
+export async function unlinkAccount(account) {
+  await post('/unlink-account', { accountId: account.id })
 }
 
 // For tests: forget the session and token

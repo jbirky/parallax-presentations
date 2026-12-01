@@ -102,9 +102,9 @@ describe('Better Auth in the browser', () => {
     expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({ provider: 'github', callbackURL: '/dashboard?account=linked', errorCallbackURL: '/dashboard?account=link-failed' })
 
     fetch.mockResolvedValueOnce(json({ status: true }))
-    await betterAuth.unlinkAccount('google')
+    await betterAuth.unlinkAccount({ id: 'row1', providerId: 'google', accountId: '1' })
     expect(fetch.mock.calls[2][0]).toBe('/api/auth/unlink-account')
-    expect(JSON.parse(fetch.mock.calls[2][1].body)).toEqual({ providerId: 'google' })
+    expect(JSON.parse(fetch.mock.calls[2][1].body)).toEqual({ accountId: 'row1' })
   })
 
   it('signs out and goes home, even if the server is unreachable', async () => {
