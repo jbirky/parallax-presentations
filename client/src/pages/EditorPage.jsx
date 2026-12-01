@@ -16,7 +16,7 @@ import Table from '@tiptap/extension-table'
 import TableRow from '@tiptap/extension-table-row'
 import TableHeader from '@tiptap/extension-table-header'
 import TableCell from '@tiptap/extension-table-cell'
-import { ChevronLeft, Vote, Pencil, List, ChevronDown, Play, Timer, ListChecks, Github, Settings, Check, X, Search, Share2, CloudUpload, Bot, Video, Music, Clock, History, Monitor, FileText, Users, Type, Box, Code2, Star, Minus, LayoutGrid, Puzzle, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend, Activity, ChartGantt, ChartBarBig, ChartPie, FileMusic, Aperture, DraftingCompass, FlaskConical, Grid3x3, Globe, FileCode } from 'lucide-react'
+import { ChevronLeft, Vote, Pencil, List, ChevronDown, Play, Timer, ListChecks, Github, Settings, Check, X, Search, Share2, CloudUpload, Bot, Video, Music, Clock, History, Monitor, FileText, Users, Type, Box, Code2, Star, Minus, LayoutGrid, Puzzle, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend, Activity, ChartGantt, ChartBarBig, ChartPie, ChartLine, ChartColumnStacked, FileMusic, Aperture, DraftingCompass, FlaskConical, Grid3x3, Globe, FileCode } from 'lucide-react'
 import { api, getAuthToken } from '../utils/api'
 import { connectLive } from '../utils/liveDeck'
 import { peersFrom, distinctPeople, peopleBySlide, elementsInUse, editorOf, shouldLetGo, editingMessage } from '../utils/presence'
@@ -1852,12 +1852,9 @@ function draw() {
     setGanttEditor(null)
   }, [ganttEditor, presentation, updateElement, slideW, slideH])
 
-  // Bar and pie charts: one element type, two tools
-  const addBarChart = useCallback(() => {
-    setChartEditor({ elementId: null, chart: defaultChart('bar', slideIsDark()), slideBg: slideBackdrop() })
-  }, [slideIsDark, slideBackdrop])
-  const addPieChart = useCallback(() => {
-    setChartEditor({ elementId: null, chart: defaultChart('pie', slideIsDark()), slideBg: slideBackdrop() })
+  // Bar, line, waterfall and pie charts: one element type, a tool each
+  const addChart = useCallback((kind) => {
+    setChartEditor({ elementId: null, chart: defaultChart(kind, slideIsDark()), slideBg: slideBackdrop() })
   }, [slideIsDark, slideBackdrop])
 
   const openChartEditor = useCallback((elementId) => {
@@ -3529,8 +3526,10 @@ function draw() {
     { label: '2D graph', icon: <ChartSpline size={14} />, title: 'Functions, curves, regions and fields', keywords: 'plot chart function', action: addGraph },
     { label: '3D graph', icon: <ChartSpline size={14} />, title: 'Surfaces, curves and points in 3D, to turn while presenting', keywords: 'surface plot', action: addGraph3d },
     { label: 'Plot from SVG/PDF…', icon: <ChartSpline size={14} />, title: 'A matplotlib figure saved as PDF or SVG, kept as drawn or made a graph of its data, its layers coming and going by step', keywords: 'matplotlib import pdf svg data layers figure', action: importPlot },
-    { label: 'Bar chart', icon: <ChartBarBig size={14} />, title: 'Categories’ values as bars, stacked or side by side, typed or pasted from a spreadsheet', keywords: 'bar column histogram stacked grouped data table csv spreadsheet', action: addBarChart },
-    { label: 'Pie chart', icon: <ChartPie size={14} />, title: 'Shares of a whole as slices, or a donut with the total in the middle', keywords: 'pie donut doughnut shares percent proportion data table csv spreadsheet', action: addPieChart },
+    { label: 'Bar chart', icon: <ChartBarBig size={14} />, title: 'Categories’ values as bars, stacked, side by side or as 100% shares, typed or pasted from a spreadsheet', keywords: 'bar column histogram stacked grouped percent 100% share data table csv spreadsheet', action: () => addChart('bar') },
+    { label: 'Line chart', icon: <ChartLine size={14} />, title: 'Values over categories such as years or months, a line per series, drawn on point by point', keywords: 'line trend time series over years months data table csv spreadsheet', action: () => addChart('line') },
+    { label: 'Waterfall chart', icon: <ChartColumnStacked size={14} />, title: 'A start, the changes up and down from it, and the totals they come to', keywords: 'waterfall bridge budget change increase decrease running total data table csv spreadsheet', action: () => addChart('waterfall') },
+    { label: 'Pie chart', icon: <ChartPie size={14} />, title: 'Shares of a whole as slices, or a donut with the total in the middle', keywords: 'pie donut doughnut shares percent proportion data table csv spreadsheet', action: () => addChart('pie') },
     { label: 'Gantt chart', icon: <ChartGantt size={14} />, title: 'Tasks on a timeline, with milestones and dependencies', keywords: 'schedule timeline project plan mermaid', action: addGantt },
   ]
   const scienceItems = [

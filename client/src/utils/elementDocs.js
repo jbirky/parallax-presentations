@@ -44,7 +44,7 @@ export const ELEMENT_DOCS = {
   venn: { name: 'Venn diagram', plural: 'Venn diagrams', icon: Blend, page: 'tutorials/venn-diagrams' },
   timing: { name: 'Timing diagram', icon: Activity, page: 'tutorials/timing-diagrams' },
   gantt: { name: 'Gantt chart', icon: ChartGantt, page: 'tutorials/gantt-charts' },
-  chart: { name: 'Bar or pie chart', plural: 'bar and pie charts', icon: ChartBarBig, page: 'tutorials/charts' },
+  chart: { name: 'Chart', plural: 'charts', icon: ChartBarBig, page: 'tutorials/charts' },
   music: { name: 'Music notation', plural: 'scores', icon: FileMusic, page: 'tutorials/music-notation' },
   raydiagram: { name: 'Ray diagram', icon: Aperture, page: 'tutorials/ray-diagrams' },
   geometry: { name: 'Geometry construction', icon: DraftingCompass, page: 'tutorials/geometry-constructions' },

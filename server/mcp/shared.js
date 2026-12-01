@@ -11143,9 +11143,12 @@ var DIAGRAM_CSS = [
   ".pxfx-new .pxch-rise{transform-box:fill-box;transform-origin:50% 100%;animation:pxch-rise .5s ease-out both}",
   ".pxfx-new .pxch-drop{transform-box:fill-box;transform-origin:50% 0;animation:pxch-rise .5s ease-out both}",
   ".pxfx-new .pxch-pie{animation:pxch-pie .45s ease-out both}",
+  // A line chart's line draws itself along (its path has pathLength 1)
+  ".pxfx-new .pxch-draw{stroke-dasharray:1;animation:pxch-draw .5s ease-out both}",
+  "@keyframes pxch-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}",
   "@keyframes pxch-rise{from{transform:scale(1,0)}to{transform:none}}",
   "@keyframes pxch-pie{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}",
-  "@media (prefers-reduced-motion:reduce){.pxfx-new .pxfx-reveal,.pxfx-new .pxfx-fade,.pxfx-new.pxfx-v,.pxcx-flow,.pxlg-sig,.pxfx-new .pxvn-in,.pxfx-new .pxgt-grow,.pxfx-new .pxgt-pop,.pxfx-new .pxgt-fade,.pxfx-new .pxch-grow-l,.pxfx-new .pxch-rise,.pxfx-new .pxch-drop,.pxfx-new .pxch-pie{animation:none}.pxfx-part{transition:none}}"
+  "@media (prefers-reduced-motion:reduce){.pxfx-new .pxfx-reveal,.pxfx-new .pxfx-fade,.pxfx-new.pxfx-v,.pxcx-flow,.pxlg-sig,.pxfx-new .pxvn-in,.pxfx-new .pxgt-grow,.pxfx-new .pxgt-pop,.pxfx-new .pxgt-fade,.pxfx-new .pxch-grow-l,.pxfx-new .pxch-rise,.pxfx-new .pxch-drop,.pxfx-new .pxch-pie,.pxfx-new .pxch-draw{animation:none}.pxfx-part{transition:none}}"
 ].join("\n");
 
 // client/src/utils/circuitSolve.js
@@ -17007,9 +17010,11 @@ Final exam           :crit, milestone, 14, 0`
 ];
 
 // client/src/utils/chartData.js
-var CHART_FIELDS = ["kind", "source", "theme", "orient", "mode", "totals", "legend", "labels", "donut", "reveal", "stepStart", "dimPast"];
+var CHART_KINDS = ["bar", "line", "waterfall", "pie"];
+var CHART_FIELDS = ["kind", "source", "theme", "orient", "mode", "totals", "legend", "labels", "donut", "area", "reveal", "stepStart", "dimPast"];
 var LIMITS4 = { source: 2e4, rows: 60, series: 12 };
 var PAD2 = 8;
+var PERCENT = { prefix: "", suffix: "%", decimals: 0 };
 var COLORS2 = {
   dark: {
     ink: "#FAFAF7",
@@ -17018,6 +17023,9 @@ var COLORS2 = {
     axis: "rgba(255,255,255,0.3)",
     note: "#8DB0FF",
     warn: "#f5a524",
+    edge: "rgba(0,0,0,0.25)",
+    up: "#3CCB8F",
+    down: "#EE2B2B",
     palette: ["#2B5CFF", "#8DB0FF", "#EE2B2B", "#F5A524", "#3CCB8F", "#B57CFF", "#2EC4D6", "#F06FAE", "#A3E635", "#FB923C", "#94A3B8", "#FDE047"]
   },
   light: {
@@ -17027,6 +17035,9 @@ var COLORS2 = {
     axis: "rgba(0,0,0,0.35)",
     note: "#2B5CFF",
     warn: "#b45309",
+    edge: "#FFFFFF",
+    up: "#139E6A",
+    down: "#D92B2B",
     palette: ["#2B5CFF", "#7FA2F5", "#D92B2B", "#D08700", "#139E6A", "#8A55D6", "#1597AD", "#D6457F", "#65A30D", "#EA580C", "#64748B", "#CA8A04"]
   }
 };
@@ -17065,22 +17076,23 @@ function numberOf(cell2) {
   if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t)) return null;
   return Number(t);
 }
+var isTotalCell = (c) => String(c ?? "").trim() === "=";
 function parseFormat(f) {
   const m = /^(.*?)([#0][#0,]*)(?:\.(0+))?(.*)$/.exec(String(f ?? "").trim());
   if (!m) return { prefix: "", suffix: "", decimals: null };
   return { prefix: m[1], suffix: m[4], decimals: m[3] ? m[3].length : 0 };
 }
-function formatValue(v, fmt, decimals) {
+function formatValue(v, fmt, decimals, signed = false) {
   const d = fmt.decimals ?? decimals ?? 0;
   const neg = v < 0;
   const body = Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
-  return (neg ? "−" : "") + fmt.prefix + body + fmt.suffix;
+  return (neg ? "−" : signed && v > 0 ? "+" : "") + fmt.prefix + body + fmt.suffix;
 }
 var SETTINGS = /^(title|format|colors|colours|max)\b\s*(.*)$/i;
 function parseChart(source) {
   const src = String(source ?? "");
   if (src.length > LIMITS4.source) return { error: `The table is longer than ${LIMITS4.source.toLocaleString("en-US")} characters.` };
-  const out = { title: "", format: parseFormat(""), formatText: "", colors: [], max: null, categories: [], series: [], notes: [], noteName: "", decimals: 0 };
+  const out = { title: "", format: parseFormat(""), formatText: "", colors: [], max: null, categories: [], series: [], notes: [], noteName: "", totalRows: /* @__PURE__ */ new Set(), decimals: 0 };
   let header = null;
   const rows = [];
   for (const raw of src.split(/\r?\n/)) {
@@ -17110,48 +17122,55 @@ function parseChart(source) {
   let noteCol = -1;
   for (let c = 1; c < width; c++) {
     const named = /^notes?$/i.test(header[c] || "");
-    const words = rows.some((r) => r[c] && numberOf(r[c]) === null);
+    const words = rows.some((r) => r[c] && !isTotalCell(r[c]) && numberOf(r[c]) === null);
     if (named || words) {
       noteCol = c;
       break;
     }
   }
   const valueCols = [];
-  for (let c = 1; c < width; c++) if (c !== noteCol && rows.some((r) => (r[c] ?? "") !== "" && numberOf(r[c]) !== null)) valueCols.push(c);
+  for (let c = 1; c < width; c++) if (c !== noteCol && rows.some((r) => (r[c] ?? "") !== "" && (numberOf(r[c]) !== null || isTotalCell(r[c])))) valueCols.push(c);
   if (!valueCols.length) return { error: "The table has no numbers: put each category’s values in the columns after its name." };
   if (valueCols.length > LIMITS4.series) return { error: `A chart can show up to ${LIMITS4.series} series (columns of values).` };
   let decimals = 0;
   for (const c of valueCols) {
-    out.series.push({ name: header[c] || `Series ${out.series.length + 1}`, values: [] });
+    out.series.push({ name: header[c] || `Series ${out.series.length + 1}`, values: [], blank: [] });
     for (const r of rows) {
       const m = /\.(\d+)/.exec(String(r[c] ?? "").replace(/[^\d.]/g, ""));
       if (m) decimals = Math.max(decimals, Math.min(2, m[1].length));
     }
   }
-  for (const r of rows) {
+  rows.forEach((r, i) => {
     out.categories.push(r[0] || "");
-    out.series.forEach((s, k) => s.values.push(numberOf(r[valueCols[k]]) ?? 0));
+    out.series.forEach((s, k) => {
+      const cell2 = r[valueCols[k]];
+      s.values.push(numberOf(cell2) ?? 0);
+      s.blank.push(!String(cell2 ?? "").trim() || isTotalCell(cell2));
+    });
+    if (isTotalCell(r[valueCols[0]])) out.totalRows.add(i);
     out.notes.push(noteCol >= 0 ? r[noteCol] || "" : "");
-  }
+  });
   out.noteName = noteCol >= 0 ? header[noteCol] || "" : "";
   out.decimals = decimals;
   return out;
 }
+var REVEALS = { bar: ["item", "series"], line: ["item", "series"], waterfall: ["item"], pie: ["item"] };
 function chartModel(el) {
   const start = Math.round(Number(el?.stepStart));
-  const kind = el?.kind === "pie" ? "pie" : "bar";
-  const reveal = el?.reveal === "item" || kind === "bar" && el?.reveal === "series" ? el.reveal : "none";
+  const kind = CHART_KINDS.includes(el?.kind) ? el.kind : "bar";
+  const labelSet = kind === "line" ? ["end", "points", "none"] : ["percent", "value", "none"];
   return {
     kind,
     source: String(el?.source ?? ""),
     theme: el?.theme === "light" ? "light" : "dark",
-    orient: el?.orient === "vertical" ? "vertical" : "horizontal",
-    mode: el?.mode === "grouped" ? "grouped" : "stacked",
+    orient: el?.orient === "vertical" || el?.orient === void 0 && kind === "waterfall" ? "vertical" : "horizontal",
+    mode: el?.mode === "grouped" || el?.mode === "percent" ? el.mode : "stacked",
     totals: el?.totals !== false,
-    legend: el?.legend !== false,
-    labels: el?.labels === "value" || el?.labels === "none" ? el.labels : "percent",
+    legend: el?.legend !== void 0 ? el.legend !== false : kind !== "line",
+    labels: labelSet.includes(el?.labels) ? el.labels : labelSet[0],
     donut: !!el?.donut,
-    reveal,
+    area: !!el?.area,
+    reveal: REVEALS[kind].includes(el?.reveal) ? el.reveal : "none",
     stepStart: start >= 1 && start <= 1e3 ? start : 1,
     dimPast: !!el?.dimPast
   };
@@ -17170,23 +17189,22 @@ function niceAxis(lo, hi) {
   const dec = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
   return { lo: a, hi: b, ticks, dec: Math.min(4, dec) };
 }
-function legendLines(names, x0, x1) {
+function legendLines(entries, x0, x1) {
   const lines = [[]];
   let x = x0;
-  names.forEach((name50, k) => {
-    const w = 17 + textW2(name50, 13) + 18;
+  entries.forEach((e, k) => {
+    const w = 17 + textW2(e.name, 13) + 18;
     if (x + w > x1 && lines[lines.length - 1].length) {
       lines.push([]);
       x = x0;
     }
-    lines[lines.length - 1].push({ k, name: name50, x });
+    lines[lines.length - 1].push({ ...e, k, x });
     x += w;
   });
   return lines;
 }
 function stepsOf(m, p) {
   if (m.reveal === "none") return 0;
-  if (m.kind === "pie") return p.categories.length;
   return m.reveal === "series" ? p.series.length : p.categories.length;
 }
 function layoutChart(el) {
@@ -17196,88 +17214,176 @@ function layoutChart(el) {
   const C2 = COLORS2[m.theme];
   const color = (k) => p.colors[k] || C2.palette[k % C2.palette.length];
   if (m.kind === "pie") return layoutPie(m, p, C2, color);
+  if (m.kind === "line") return layoutLine(m, p, C2, color);
+  if (m.kind === "waterfall" && p.categories.length < 2) return { m, error: "A waterfall needs a starting row and at least one change under it." };
   return m.orient === "vertical" ? layoutVertical(m, p, C2, color) : layoutHorizontal(m, p, C2, color);
 }
-function barsOf(m, p) {
-  const stacked = m.mode === "stacked" || p.series.length === 1;
+function styleOf2(m, p) {
+  if (m.kind === "waterfall") return "waterfall";
+  if (p.series.length === 1) return "stacked";
+  return m.mode;
+}
+function barsOf(m, p, C2, color) {
+  const style = styleOf2(m, p), fmt = p.format;
+  if (style === "waterfall") {
+    const s = p.series[0], wc = [p.colors[0] || C2.up, p.colors[1] || C2.down, p.colors[2] || C2.palette[0]];
+    let run = 0;
+    return p.categories.map((_, i) => {
+      const total = i === 0 || p.totalRows.has(i);
+      const v = i === 0 ? s.values[0] : total ? run : s.values[i];
+      let a, b, col;
+      if (total) {
+        run = v;
+        a = Math.min(0, v);
+        b = Math.max(0, v);
+        col = wc[2];
+      } else {
+        a = Math.min(run, run + v);
+        b = Math.max(run, run + v);
+        run += v;
+        col = v < 0 ? wc[1] : wc[0];
+      }
+      const up = v >= 0;
+      return {
+        segs: [{ k: 0, v, a, b, color: col }],
+        total,
+        joinAt: run,
+        label: { text: formatValue(v, fmt, p.decimals, !total), at: total ? v >= 0 ? b : a : up ? b : a, dir: up ? 1 : -1 }
+      };
+    });
+  }
   return p.categories.map((_, i) => {
     let pos = 0, neg = 0;
-    const segs = p.series.map((s, k) => {
-      const v = s.values[i];
-      if (!stacked) return { k, v, a: Math.min(0, v), b: Math.max(0, v) };
+    const raw = p.series.map((s) => s.values[i]);
+    const sum = raw.reduce((t, v) => t + Math.max(0, v), 0);
+    const segs = raw.map((v0, k) => {
+      if (style === "grouped") return { k, v: v0, a: Math.min(0, v0), b: Math.max(0, v0) };
+      const v = style === "percent" ? sum > 0 ? Math.max(0, v0) / sum * 100 : 0 : v0;
       if (v >= 0) {
         const a = pos;
         pos += v;
-        return { k, v, a, b: pos };
+        return { k, v: v0, a, b: pos, share: style === "percent" ? v : null };
       }
       const b = neg;
       neg += v;
-      return { k, v, a: neg, b };
+      return { k, v: v0, a: neg, b };
     });
-    return { segs, total: p.series.reduce((t, s) => t + s.values[i], 0), pos, neg };
+    const total = raw.reduce((t, v) => t + v, 0);
+    const neg0 = pos === 0 && neg < 0;
+    return { segs, label: style === "grouped" ? null : { text: formatValue(total, fmt, p.decimals), at: neg0 ? neg : pos, dir: neg0 ? -1 : 1 } };
   });
 }
 function domainOf(m, p, bars) {
-  const stacked = m.mode === "stacked" || p.series.length === 1;
+  if (styleOf2(m, p) === "percent") return niceAxis(0, 100);
   let lo = 0, hi = 0;
   for (const b of bars) for (const s of b.segs) {
-    lo = Math.min(lo, stacked ? b.neg : s.a);
-    hi = Math.max(hi, stacked ? b.pos : s.b);
+    lo = Math.min(lo, s.a);
+    hi = Math.max(hi, s.b);
   }
   if (p.max) hi = Math.max(hi, p.max);
   return niceAxis(lo, hi);
 }
+function legendOf(m, p, C2, color) {
+  if (!m.legend) return [];
+  if (m.kind === "waterfall") {
+    const changes = p.series[0].values.filter((_, i) => i > 0 && !p.totalRows.has(i));
+    return [
+      changes.some((v) => v >= 0) && { name: "Increase", color: p.colors[0] || C2.up },
+      changes.some((v) => v < 0) && { name: "Decrease", color: p.colors[1] || C2.down },
+      { name: "Total", color: p.colors[2] || C2.palette[0] }
+    ].filter(Boolean);
+  }
+  return p.series.length > 1 ? p.series.map((s, k) => ({ name: s.name, color: color(k), series: k })) : [];
+}
+var axisFmtOf = (m, p, axis) => styleOf2(m, p) === "percent" ? PERCENT : { ...p.format, decimals: p.format.decimals ?? axis.dec };
 function layoutHorizontal(m, p, C2, color) {
   const W2 = 832;
-  const stacked = m.mode === "stacked" || p.series.length === 1;
-  const fmt = p.format, bars = barsOf(m, p);
-  const tickFmt = { ...fmt, decimals: fmt.decimals };
+  const style = styleOf2(m, p), grouped = style === "grouped";
+  const bars = barsOf(m, p, C2, color);
   const labelW = Math.min(300, Math.max(40, ...p.categories.map((c) => textW2(c, 16, true)))) + 22;
   const plotX = PAD2 + labelW;
-  const totalText = (i) => formatValue(bars[i].total, fmt, p.decimals);
-  const reserve = m.totals ? 14 + Math.max(0, ...p.categories.map((_, i) => stacked ? Math.max(textW2(totalText(i), 15, true), textW2(p.notes[i], 12.5)) : Math.max(...p.series.map((s) => textW2(formatValue(s.values[i], fmt, p.decimals), 12.5))))) : 16;
+  const reserve = m.totals ? 14 + Math.max(0, ...bars.map((b, i) => !grouped ? Math.max(textW2(b.label.text, 15, true), textW2(p.notes[i], 12.5)) : Math.max(...b.segs.map((s) => textW2(formatValue(s.v, p.format, p.decimals), 12.5))))) : 16;
   const plotW = Math.max(160, W2 - PAD2 - plotX - reserve);
   let y = PAD2;
   const title = p.title ? { y: y + 19 } : null;
   if (title) y += 30;
-  const showLegend = m.legend && p.series.length > 1;
-  const legend = showLegend ? legendLines(p.series.map((s) => s.name), plotX, W2 - PAD2) : [];
+  const legend = legendLines(legendOf(m, p, C2, color), plotX, W2 - PAD2);
   const legendTop = y;
-  if (showLegend) y += legend.length * 22 + 8;
+  if (legend[0].length) y += legend.length * 22 + 8;
   const n = p.series.length;
-  const barH = stacked ? 30 : Math.max(10, Math.min(24, 64 / n));
-  const band = stacked ? 50 : Math.max(50, barH * n + 4 * (n - 1) + 22);
+  const barH = !grouped ? 30 : Math.max(10, Math.min(24, 64 / n));
+  const band = !grouped ? 50 : Math.max(50, barH * n + 4 * (n - 1) + 22);
   const top = y + 6;
   const rows = p.categories.map((name50, i) => ({ i, name: name50, y: top + i * band, h: band }));
   const bottom = top + rows.length * band - 6;
   const axis = domainOf(m, p, bars);
   const X = (v) => plotX + (v - axis.lo) / (axis.hi - axis.lo) * plotW;
-  return { m, p, C: C2, color, kind: "h", W: W2, H: bottom + 36, stacked, bars, fmt, tickFmt, labelW, plotX, plotW, title, legend, legendTop, rows, top, bottom, axis, X, barH, band, steps: stepsOf(m, p) };
+  return { m, p, C: C2, color, kind: "h", W: W2, H: bottom + 36, style, bars, labelW, plotX, plotW, title, legend, legendTop, rows, top, bottom, axis, axisFmt: axisFmtOf(m, p, axis), X, barH, band, steps: stepsOf(m, p) };
+}
+function categoryLabels(p, slot) {
+  const widest = Math.max(1, ...p.categories.map((c) => textW2(c, 14, true)));
+  const fs = Math.max(11, Math.min(14, 14 * (slot - 6) / widest));
+  const every = Math.max(1, Math.ceil(widest * fs / 14 * 1.1 / slot));
+  return { fs, every };
 }
 function layoutVertical(m, p, C2, color) {
   const W2 = 832, H = 440;
-  const stacked = m.mode === "stacked" || p.series.length === 1;
-  const fmt = p.format, bars = barsOf(m, p);
+  const style = styleOf2(m, p), grouped = style === "grouped";
+  const bars = barsOf(m, p, C2, color);
   const axis = domainOf(m, p, bars);
-  const tickLabel = (v) => formatValue(v, fmt, fmt.decimals ?? axis.dec);
-  const plotX = PAD2 + Math.max(...axis.ticks.map((v) => textW2(tickLabel(v), 12))) + 12;
+  const axisFmt = axisFmtOf(m, p, axis);
+  const plotX = PAD2 + Math.max(...axis.ticks.map((v) => textW2(formatValue(v, axisFmt), 12))) + 12;
   let y = PAD2;
   const title = p.title ? { y: y + 19 } : null;
   if (title) y += 30;
-  const showLegend = m.legend && p.series.length > 1;
-  const legend = showLegend ? legendLines(p.series.map((s) => s.name), plotX, W2 - PAD2) : [];
+  const legend = legendLines(legendOf(m, p, C2, color), plotX, W2 - PAD2);
   const legendTop = y;
-  if (showLegend) y += legend.length * 22 + 8;
+  if (legend[0].length) y += legend.length * 22 + 8;
   const hasNotes = p.notes.some(Boolean);
   const plotTop = y + (m.totals ? 26 : 10);
   const plotBottom = H - PAD2 - 24 - (hasNotes ? 18 : 0);
   const plotW = W2 - PAD2 - plotX;
   const slot = plotW / p.categories.length;
   const n = p.series.length;
-  const barW = stacked ? Math.min(96, slot * 0.58) : Math.min(40, slot * 0.76 / n);
+  const barW = !grouped ? Math.min(96, slot * 0.58) : Math.min(40, slot * 0.76 / n);
   const Y = (v) => plotBottom - (v - axis.lo) / (axis.hi - axis.lo) * (plotBottom - plotTop);
   const cols = p.categories.map((name50, i) => ({ i, name: name50, x: plotX + slot * i, w: slot }));
-  return { m, p, C: C2, color, kind: "v", W: W2, H, stacked, bars, fmt, tickLabel, plotX, plotW, plotTop, plotBottom, title, legend, legendTop, cols, slot, barW, axis, Y, hasNotes, steps: stepsOf(m, p) };
+  return { m, p, C: C2, color, kind: "v", W: W2, H, style, bars, axisFmt, plotX, plotW, plotTop, plotBottom, title, legend, legendTop, cols, slot, barW, axis, Y, hasNotes, cats: categoryLabels(p, slot), steps: stepsOf(m, p) };
+}
+function layoutLine(m, p, C2, color) {
+  const W2 = 832, H = 440;
+  const vals = p.series.flatMap((s) => s.values.filter((_, i) => !s.blank[i]));
+  if (!vals.length) return { m, error: "The table has no numbers to draw: put each category’s values in the columns after its name." };
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (p.max) hi = Math.max(hi, p.max);
+  if (lo >= 0 && lo <= hi * 0.5) lo = 0;
+  if (hi <= 0 && hi >= lo * 0.5) hi = 0;
+  const axis = niceAxis(lo, hi);
+  const axisFmt = axisFmtOf(m, p, axis);
+  const plotX = PAD2 + Math.max(...axis.ticks.map((v) => textW2(formatValue(v, axisFmt), 12))) + 12;
+  let y = PAD2;
+  const title = p.title ? { y: y + 19 } : null;
+  if (title) y += 30;
+  const legend = legendLines(legendOf(m, p, C2, color), plotX, W2 - PAD2);
+  const legendTop = y;
+  if (legend[0].length) y += legend.length * 22 + 8;
+  const lastOf = (s) => {
+    for (let i = s.values.length - 1; i >= 0; i--) if (!s.blank[i]) return i;
+    return -1;
+  };
+  const endText = (s, k) => formatValue(s.values[lastOf(s)], p.format, p.decimals) + (p.series.length > 1 ? "  " + s.name : "");
+  const reserve = m.labels === "end" ? 12 + Math.max(...p.series.map((s, k) => lastOf(s) >= 0 ? textW2(endText(s, k), 13, true) : 0)) : 14;
+  const hasNotes = p.notes.some(Boolean);
+  const plotTop = y + 14;
+  const plotBottom = H - PAD2 - 24 - (hasNotes ? 18 : 0);
+  const plotW = W2 - PAD2 - reserve - plotX;
+  const slot = plotW / p.categories.length;
+  const X = (i) => plotX + slot * (i + 0.5);
+  const Y = (v) => plotBottom - (v - axis.lo) / (axis.hi - axis.lo) * (plotBottom - plotTop);
+  const ends = p.series.map((s, k) => ({ k, i: lastOf(s) })).filter((e) => e.i >= 0).map((e) => ({ ...e, y: Y(p.series[e.k].values[e.i]) + 4.5 }));
+  ends.sort((a, b) => a.y - b.y);
+  for (let j = 1; j < ends.length; j++) if (ends[j].y - ends[j - 1].y < 16) ends[j].y = ends[j - 1].y + 16;
+  return { m, p, C: C2, color, kind: "line", W: W2, H, axis, axisFmt, plotX, plotW, plotTop, plotBottom, title, legend, legendTop, slot, X, Y, hasNotes, ends, endText, cats: categoryLabels(p, slot), steps: stepsOf(m, p) };
 }
 function layoutPie(m, p, C2, color) {
   const s = p.series[0];
@@ -17346,6 +17452,19 @@ Fair exams, 70, 69, 77
 Would recommend, 61, 72, 85`
   },
   {
+    key: "percent",
+    kind: "bar",
+    name: "100% stacked",
+    settings: { orient: "horizontal", mode: "percent" },
+    source: `title How students answered
+format 0
+Question, Agree, Neutral, Disagree, Note
+Lectures were clear, 82, 12, 6, 100 answers
+Homework helped, 64, 22, 14, 97 answers
+Exams were fair, 58, 25, 17, 99 answers
+Would take it again, 77, 15, 8, 100 answers`
+  },
+  {
     key: "single",
     kind: "bar",
     name: "One series, as columns",
@@ -17360,7 +17479,74 @@ Imaging, 85
 Other, 60`
   },
   {
+    key: "trend",
+    kind: "line",
+    name: "Several lines, labeled at their ends",
+    settings: { labels: "end", legend: false },
+    source: `title Papers a year
+format 0
+Year, Transits, Radial velocity, Imaging
+2016, 410, 220, 35
+2017, 450, 230, 40
+2018, 520, 240, 48
+2019, 610, 250, 52
+2020, 700, 245, 60
+2021, 760, 260, 71
+2022, 820, 270, 78
+2023, 900, 265, 90`
+  },
+  {
+    key: "months",
+    kind: "line",
+    name: "One line, shaded, with values",
+    settings: { labels: "points", area: true, legend: false },
+    source: `title Hours of darkness at the site
+format 0.0 h
+Month, Hours
+Jan, 13.1
+Feb, 12.2
+Mar, 11.0
+Apr, 9.7
+May, 8.6
+Jun, 8.0
+Jul, 8.3
+Aug, 9.3
+Sep, 10.5
+Oct, 11.8
+Nov, 12.9
+Dec, 13.4`
+  },
+  {
     key: "budget",
+    kind: "waterfall",
+    name: "A budget, spent down",
+    settings: { orient: "vertical" },
+    source: `title A grant’s first year
+format $#,##0
+Item, Amount
+Award, 500000
+Salaries, -310000
+Equipment, -60000
+Travel, -25000
+Indirect costs, -70000
+Left, =`
+  },
+  {
+    key: "bridge",
+    kind: "waterfall",
+    name: "From one year to the next",
+    settings: { orient: "horizontal" },
+    source: `title Users, 2025 to 2026
+format #,##0
+Step, Users, Note
+2025, 12000
+New sign-ups, 6500, mostly students
+Came back, 1200
+Left, -3100
+2026, =, up 38%`
+  },
+  {
+    key: "shares",
     kind: "pie",
     name: "Budget shares",
     settings: { donut: false },
@@ -29139,7 +29325,7 @@ function addText(el, m, ctx, gid) {
     w = (last + fontMetrics(font).digit) * Math.hypot(at[0], at[1]);
   } else if (el.localName === "text") {
     at = multiply(m, [1, 0, 0, 1, parseFloat(el.getAttribute("x")) || 0, parseFloat(el.getAttribute("y")) || 0]);
-    const style = styleOf2(el);
+    const style = styleOf3(el);
     size = parseFloat(style["font-size"]) || 10;
     anchor = style["text-anchor"] || el.getAttribute("text-anchor") || "start";
     font = style["font-family"] || "";
@@ -29181,13 +29367,13 @@ function addUse(el, m, ctx) {
   const lin = [at[0], at[1], at[2], at[3], 0, 0];
   const segs = shape.segs.map((s) => s.map(([sx, sy]) => apply(lin, sx, sy)));
   const { shape: name50, size } = markerShape(segs, shape.curves);
-  const style = { ...styleOf2(def), ...styleOf2(el) };
+  const style = { ...styleOf3(def), ...styleOf3(el) };
   ctx.drawing.marks.push({ x: px, y: py, shape: name50, size, fill: paintOf(style.fill, "#000000"), stroke: paintOf(style.stroke, null), group: ctx.group, legendId: ctx.legendId, role: ctx.role, axes: ctx.axes?.id, order: ctx.drawing.drawn++ });
 }
 function addPath(el, shape, m, ctx) {
   const segs = shape.segs.map((s) => s.map(([x, y]) => apply(m, x, y)));
   if (!segs.length) return;
-  const style = styleOf2(el);
+  const style = styleOf3(el);
   const scale = Math.hypot(m[0], m[1]) || 1;
   const stroke = paintOf(style.stroke, null);
   if (ctx.tick && ctx.tick.grid == null) ctx.tick.grid = ctx.role === "tick-x" ? segs[0][0][0] : segs[0][0][1];
@@ -29218,7 +29404,7 @@ function paintOf(v, unset) {
   if (v === void 0) return unset;
   return hexColor(v);
 }
-function styleOf2(el) {
+function styleOf3(el) {
   const out = {};
   for (const a of ["fill", "stroke", "stroke-width", "stroke-dasharray", "font-size", "text-anchor", "font-family"]) {
     const v = el.getAttribute(a);
@@ -29804,7 +29990,7 @@ function readAxes(drawing, axes, all, texts, warnings, { loose = false } = {}) {
   const used = /* @__PURE__ */ new Set([...found?.used || []]);
   const words = own ? { x: axes.xLabelText || null, y: axes.yLabelText || null } : axisLabels(texts.filter((t) => !used.has(t)), box);
   const labels = own ? { x: axes.xLabel, y: axes.yLabel } : { x: words.x?.s || "", y: words.y?.s || "" };
-  const legend = legendOf(drawing, box, texts, axes.id);
+  const legend = legendOf2(drawing, box, texts, axes.id);
   const ofLegend = (it) => legend && it.order >= legend.order && inside(...centerOf(it), legend.box, 1);
   const isData = (it) => !it.role && mine(it) && drawnHere(it);
   const marks = (drawing.marks || []).filter((m) => isData(m) && inside(m.x, m.y) && !ofLegend(m) && !inOther(m.x, m.y, m.order) && !isTickMark(m, box));
@@ -30285,7 +30471,7 @@ function calibrate(ticks, offsetText, axis, warnings) {
   };
   return { scale: useLog ? "log" : "linear", toData, categories, range: null, fit: F3, approx };
 }
-function legendOf(d, box, texts, axesId) {
+function legendOf2(d, box, texts, axesId) {
   const ours = (it) => it.role === "legend" && (!axesId || it.axes === axesId);
   const own = [...d.paths || [], ...d.marks || []].filter(ours);
   if (own.length) {

@@ -550,7 +550,7 @@ export default function Toolbar({
         )}
 
         {chartItems.length > 0 && (
-          <ToolMenu id="charts" open={openMenu === 'charts'} {...menuProps} icon={<ChartSpline size={14} />} label="Charts" title="Graphs, bar and pie charts, plots from figures and Gantt charts" width={230}>
+          <ToolMenu id="charts" open={openMenu === 'charts'} {...menuProps} icon={<ChartSpline size={14} />} label="Charts" title="Graphs, bar, line, waterfall and pie charts, plots from figures and Gantt charts" width={230}>
             <InsertList groups={[{ items: chartItems, docs: 'graphs' }]} onClose={closeMenu} />
           </ToolMenu>
         )}

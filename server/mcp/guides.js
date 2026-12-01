@@ -3,7 +3,7 @@
 
 // The elements an AI collaborator can add beyond text boxes and shapes:
 // graphs, equations, tables, code, LaTeX, timelines, HTML embeds, and the diagrams
-// (circuits, Feynman, logic, free-body, Venn, timing, Gantt, ray, geometry), bar and pie charts, music notation, the
+// (circuits, Feynman, logic, free-body, Venn, timing, Gantt, ray, geometry), bar, line, waterfall and pie charts, music notation, the
 // periodic table and spherical harmonics. For each: a guide (get_element_
 // guide) saying what it takes, with examples; make(spec, cx), which checks
 // what the AI wrote, as the element's editor would, and returns the
@@ -589,11 +589,11 @@ function makeGantt(spec, cx, template) {
   })
   return pick(fields, shared.GANTT_FIELDS)
 }
-// A bar or pie chart: kind picks which; the rest of the spec as the editor's
+// A bar, line, waterfall or pie chart: kind picks which; the rest of the spec as the editor's
 function makeChart(spec, cx, template) {
   only(spec, 'spec', shared.CHART_FIELDS)
   const t = template ? templateOf(shared.CHART_TEMPLATES, template, 'chart') : null
-  const kind = spec.kind !== undefined ? oneOf(spec.kind, 'kind', ['bar', 'pie']) : t ? t.kind : 'bar'
+  const kind = spec.kind !== undefined ? oneOf(spec.kind, 'kind', ['bar', 'line', 'waterfall', 'pie']) : t ? t.kind : 'bar'
   const source = spec.source !== undefined ? str(spec.source, 'source', 20000, { min: 1 }) : t ? t.source : undefined
   if (!source) fail('A chart needs source: a table, its header naming the categories and then each series, such as "title Cost per user\\nformat $0.00\\nPlan, Servers, Storage\\nFree, 0.07, 0.01\\nPro, 0.08, 0.02", or a template.')
   const parsed = shared.parseChart(source)
@@ -603,12 +603,13 @@ function makeChart(spec, cx, template) {
     ...base, kind, source,
     theme: spec.theme === undefined ? (cx.dark ? 'dark' : 'light') : oneOf(spec.theme, 'theme', ['dark', 'light']),
     ...(spec.orient !== undefined && { orient: oneOf(spec.orient, 'orient', ['horizontal', 'vertical']) }),
-    ...(spec.mode !== undefined && { mode: oneOf(spec.mode, 'mode', ['stacked', 'grouped']) }),
+    ...(spec.mode !== undefined && { mode: oneOf(spec.mode, 'mode', ['stacked', 'grouped', 'percent']) }),
     ...(spec.totals !== undefined && { totals: bool(spec.totals, 'totals') }),
     ...(spec.legend !== undefined && { legend: bool(spec.legend, 'legend') }),
-    ...(spec.labels !== undefined && { labels: oneOf(spec.labels, 'labels', ['percent', 'value', 'none']) }),
+    ...(spec.labels !== undefined && { labels: oneOf(spec.labels, 'labels', kind === 'line' ? ['end', 'points', 'none'] : ['percent', 'value', 'none']) }),
+    ...(spec.area !== undefined && { area: bool(spec.area, 'area') }),
     ...(spec.donut !== undefined && { donut: bool(spec.donut, 'donut') }),
-    reveal: spec.reveal === undefined ? 'none' : oneOf(spec.reveal, 'reveal', kind === 'pie' ? ['none', 'item'] : ['none', 'item', 'series']),
+    reveal: spec.reveal === undefined ? 'none' : oneOf(spec.reveal, 'reveal', kind === 'pie' || kind === 'waterfall' ? ['none', 'item'] : ['none', 'item', 'series']),
     stepStart: spec.stepStart === undefined ? 1 : int(spec.stepStart, 'stepStart', 1, 1000),
     dimPast: spec.dimPast === undefined ? false : bool(spec.dimPast, 'dimPast'),
   })
@@ -616,7 +617,7 @@ function makeChart(spec, cx, template) {
   if (drawn.error) fail(`source: ${drawn.error}`)
   return pick(fields, shared.CHART_FIELDS)
 }
-const readChart = el => [`   ${el.kind === 'pie' ? 'pie' : `bar, ${el.orient || 'horizontal'}, ${el.mode || 'stacked'}`}; source: ${json(clip(el.source, 400))}`, `   reveal: ${el.reveal || 'none'}${el.reveal && el.reveal !== 'none' ? ` (${shared.chartStepCount(el)} steps)` : ''}`]
+const readChart = el => [`   ${el.kind === 'pie' || el.kind === 'line' ? el.kind : el.kind === 'waterfall' ? `waterfall, ${el.orient || 'vertical'}` : `bar, ${el.orient || 'horizontal'}, ${el.mode || 'stacked'}`}; source: ${json(clip(el.source, 400))}`, `   reveal: ${el.reveal || 'none'}${el.reveal && el.reveal !== 'none' ? ` (${shared.chartStepCount(el)} steps)` : ''}`]
 
 function makeMusic(spec, cx, template) {
   only(spec, 'spec', shared.MUSIC_FIELDS)
@@ -871,11 +872,11 @@ source, one item a line: title Text; dateFormat YYYY-MM-DD (the default; also DD
 Example: { "op": "add_element", "slide": 4, "type": "gantt", "spec": { "source": "title Survey plan\\ndateFormat YYYY-MM-DD\\nsection Observing\\nCommissioning :done, comm, 2027-01-04, 6w\\nSurvey :crit, survey, after comm, 20w\\nsection Analysis\\nPipeline :pipe, 2027-02-01, 12w\\nFirst results :milestone, after survey pipe, 0d\\ntoday 2027-03-01", "reveal": "section" } }`,
   },
   chart: {
-    label: 'Bar or pie chart', about: 'Categories and their values from a typed table: bars across or up, stacked or side by side, with totals and a note line each; or a pie or donut of shares. Built up a category, slice or series a step.',
+    label: 'Chart (bar, line, waterfall or pie)', about: 'Categories and their values from a typed table: bars across or up, stacked, side by side or 100%, with totals and a note line each; lines over categories; a waterfall of changes from a start to totals; or a pie or donut of shares. Built up a category, point, slice or series a step.',
     keepsShape: true, make: makeChart, templates: shared.CHART_TEMPLATES, size: shared.chartBox, fit: { cap: 1, fw: 0.9, fh: 0.82 }, read: readChart, fromTemplate: true,
-    text: `spec: { "kind": "bar" or "pie", "source": "a table", and optional orient ("horizontal": bars across, or "vertical": columns), mode ("stacked" or "grouped", for several series), totals (bar: each stack's total at its end, with its note; grouped: each bar's value; default true), legend (default true), labels (pie: "percent", "value" or "none" inside the slices), donut (pie: a ring with the total in the middle), reveal ("none", "item": a category or slice a step, or "series": a bar chart's series a step), dimPast, theme }.
+    text: `spec: { "kind": "bar", "line", "waterfall" or "pie", "source": "a table", and optional orient (bar, waterfall: "horizontal" bars across or "vertical" columns), mode (bar, several series: "stacked", "grouped" side by side, or "percent": each bar a whole, its parts as shares), totals (bar: each stack's total at its end, with its note; grouped: each bar's value; waterfall: each change or total; default true), legend (default true, except line), labels (pie: "percent", "value" or "none" inside the slices; line: "end" the last value at each line's end, "points" every value, or "none"), donut (pie: a ring with the total in the middle), area (line: shaded under), reveal ("none", "item": a category, point, bar or slice a step, or "series": a bar chart's series or a line a step), dimPast, theme }.
 
-source: optional settings lines, then a table, comma- or tab-separated, "quoted" where a name has a comma. Settings: title Text; format $0.00 (a prefix, the decimals and a suffix: 0%, 0.0 kg, $#,##0); colors #2B5CFF, #EE2B2B (the series' or slices' colors in order); max 1 (where the value axis ends, at least). The header names the categories' column, then each series. A column called Note, or any column of words, is a line under each category's total. A pie chart plots the first column of numbers. Use a graph instead for numeric x data (a dataset's rows, functions).
+source: optional settings lines, then a table, comma- or tab-separated, "quoted" where a name has a comma. Settings: title Text; format $0.00 (a prefix, the decimals and a suffix: 0%, 0.0 kg, $#,##0); colors #2B5CFF, #EE2B2B (the series' or slices' colors in order); max 1 (where the value axis ends, at least). The header names the categories' column, then each series. A column called Note, or any column of words, is a line under each category's total. A pie or waterfall chart plots the first column of numbers. In a waterfall the first row is where it starts, each row after it a change (negative: down), and a row whose value is = a total so far. A line chart leaves a gap at an empty cell. Use a graph instead for numeric x data (a dataset's rows, functions).
 
 Example: { "op": "add_element", "slide": 4, "type": "chart", "spec": { "kind": "bar", "source": "title Cost per user, per month\\nformat $0.00\\nPlan, Servers, Storage, Card fees, Note\\nFree, 0.075, 0.005, 0, no revenue\\n\\"Pro, monthly\\", 0.08, 0.02, 0.65, of $10 · 92% margin", "reveal": "item" } }`,
   },

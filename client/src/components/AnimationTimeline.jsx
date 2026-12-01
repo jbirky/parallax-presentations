@@ -55,7 +55,7 @@ function getElementLabel(el) {
   if (el.type === 'venn') return 'Venn diagram'
   if (el.type === 'timing') return 'Timing diagram'
   if (el.type === 'gantt') return 'Gantt chart'
-  if (el.type === 'chart') return el.kind === 'pie' ? 'Pie chart' : 'Bar chart'
+  if (el.type === 'chart') return ({ pie: 'Pie chart', line: 'Line chart', waterfall: 'Waterfall chart' })[el.kind] || 'Bar chart'
   if (el.type === 'music') return 'Music notation'
   if (el.type === 'poll') return el.question ? `Poll: ${el.question.slice(0, 30)}` : 'Poll'
   if (el.type === 'raydiagram') return 'Ray diagram'

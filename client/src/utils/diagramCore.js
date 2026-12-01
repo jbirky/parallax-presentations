@@ -175,9 +175,12 @@ export const DIAGRAM_CSS = [
   '.pxfx-new .pxch-rise{transform-box:fill-box;transform-origin:50% 100%;animation:pxch-rise .5s ease-out both}',
   '.pxfx-new .pxch-drop{transform-box:fill-box;transform-origin:50% 0;animation:pxch-rise .5s ease-out both}',
   '.pxfx-new .pxch-pie{animation:pxch-pie .45s ease-out both}',
+  // A line chart's line draws itself along (its path has pathLength 1)
+  '.pxfx-new .pxch-draw{stroke-dasharray:1;animation:pxch-draw .5s ease-out both}',
+  '@keyframes pxch-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}',
   '@keyframes pxch-rise{from{transform:scale(1,0)}to{transform:none}}',
   '@keyframes pxch-pie{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}',
-  '@media (prefers-reduced-motion:reduce){.pxfx-new .pxfx-reveal,.pxfx-new .pxfx-fade,.pxfx-new.pxfx-v,.pxcx-flow,.pxlg-sig,.pxfx-new .pxvn-in,.pxfx-new .pxgt-grow,.pxfx-new .pxgt-pop,.pxfx-new .pxgt-fade,.pxfx-new .pxch-grow-l,.pxfx-new .pxch-rise,.pxfx-new .pxch-drop,.pxfx-new .pxch-pie{animation:none}.pxfx-part{transition:none}}',
+  '@media (prefers-reduced-motion:reduce){.pxfx-new .pxfx-reveal,.pxfx-new .pxfx-fade,.pxfx-new.pxfx-v,.pxcx-flow,.pxlg-sig,.pxfx-new .pxvn-in,.pxfx-new .pxgt-grow,.pxfx-new .pxgt-pop,.pxfx-new .pxgt-fade,.pxfx-new .pxch-grow-l,.pxfx-new .pxch-rise,.pxfx-new .pxch-drop,.pxfx-new .pxch-pie,.pxfx-new .pxch-draw{animation:none}.pxfx-part{transition:none}}',
 ].join('\n')
 
 // In a deck with Feynman, circuit, logic, free-body, Venn, timing or Gantt diagrams: tells each its slide's step,

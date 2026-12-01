@@ -110,6 +110,63 @@ describe('chart steps', () => {
   })
 })
 
+describe('100% stacked bars', () => {
+  it('makes each bar a whole and writes each part’s share in it', () => {
+    const el = { kind: 'bar', mode: 'percent', source: 'Q, Yes, No\nA, 30, 10\nB, 5, 15' }
+    const L = layoutChart(el)
+    expect(L.axis.hi).toBe(100)
+    expect(L.bars[0].segs.map(s => s.b)).toEqual([75, 100])
+    expect(L.bars[1].segs.map(s => s.b)).toEqual([25, 100])
+    const svg = chartSvg(el)
+    expect(svg).toContain('75%')
+    expect(svg).toContain('>100%<')
+  })
+})
+
+describe('line charts', () => {
+  const src = 'Year, A, B\n2020, 3, 5\n2021, , 6\n2022, 4, 2\n2023, 6, 3'
+  it('draws a line per series, with a gap at an empty cell, and labels at the ends', () => {
+    const svg = chartSvg({ kind: 'line', source: src })
+    // A path per series; A's lone first point is a dot, its line only from 2022
+    expect(svg.match(/class="pxch-draw"/g)).toHaveLength(2)
+    expect(svg.match(/<circle/g)).toHaveLength(7)
+    expect(svg).toContain('  A</tspan>')
+    expect(chartModel({ kind: 'line' }).legend).toBe(false)
+    expect(chartModel({ kind: 'line' }).labels).toBe('end')
+  })
+  it('builds point by point, or a line at a time', () => {
+    const el = { id: 'l', type: 'chart', kind: 'line', source: src }
+    expect(chartSteps({ ...el, reveal: 'item' })).toHaveLength(4)
+    expect(chartSteps({ ...el, reveal: 'series' })).toHaveLength(2)
+    expect(chartSvg({ ...el, reveal: 'item' }, { step: 1 })).not.toContain('2023')
+  })
+  it('starts the axis at zero unless the values sit far above it', () => {
+    expect(layoutChart({ kind: 'line', source: src }).axis.lo).toBe(0)
+    expect(layoutChart({ kind: 'line', source: 'M, h\nJan, 13\nJun, 8\nDec, 13.4' }).axis.lo).toBeGreaterThan(0)
+  })
+})
+
+describe('waterfall charts', () => {
+  const src = 'Item, Amount\nAward, 500\nSalaries, -310\nGift, 40\nLeft, ='
+  it('starts with a total, steps each change from the last level, and draws = as the total so far', () => {
+    const L = layoutChart({ kind: 'waterfall', source: src })
+    expect(L.bars.map(b => [b.segs[0].a, b.segs[0].b])).toEqual([[0, 500], [190, 500], [190, 230], [0, 230]])
+    expect(L.bars.map(b => b.label.text)).toEqual(['500', '−310', '+40', '230'])
+    expect(L.bars[3].total).toBe(true)
+    expect(chartModel({ kind: 'waterfall' }).orient).toBe('vertical')
+  })
+  it('keys only the kinds of bars it has', () => {
+    const svg = chartSvg({ kind: 'waterfall', source: 'Item, v\nStart, 10\nDown, -3\nEnd, =' })
+    expect(svg).toContain('Decrease')
+    expect(svg).not.toContain('Increase')
+  })
+  it('needs a start and a change, and builds a bar a step, never by series', () => {
+    expect(layoutChart({ kind: 'waterfall', source: 'Item, v\nStart, 10' }).error).toBeTruthy()
+    expect(chartModel({ kind: 'waterfall', reveal: 'series' }).reveal).toBe('none')
+    expect(chartSteps({ id: 'w', type: 'chart', kind: 'waterfall', source: src, reveal: 'item' })).toHaveLength(4)
+  })
+})
+
 it('copies the table as CSV, without the settings', () => {
   expect(chartCsv(COSTS).split('\n')[0]).toBe('Plan,Servers and database,File storage,Card fees (Stripe),Note')
   expect(chartCsv(COSTS)).toContain('"Pro, monthly",0.08')

@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// The bar chart and pie chart editors (one dialog, set by the chart's kind).
+// The bar, line, waterfall and pie chart editors (one dialog, set by the
+// chart's kind).
 // On the left, the data as a table, comma- or tab-separated so it pastes in
 // from a spreadsheet, with what's wrong under it and a summary of the settings
 // lines below that; in the middle, the chart on the slide's color; on the
@@ -10,7 +11,7 @@
 
 import { useState, useRef, useMemo, useLayoutEffect, useEffect } from 'react'
 import { X } from 'lucide-react'
-import { CHART_TEMPLATES, chartSvg, chartModel, layoutChart, parseChart, chartCsv } from '../utils/chartData'
+import { CHART_TEMPLATES, CHART_NAMES, chartSvg, chartModel, layoutChart, parseChart, chartCsv } from '../utils/chartData'
 import { DIAGRAM_CSS, applyDiagramStep } from '../utils/diagramCore'
 import { safeSvg } from '../utils/safeHtml'
 
@@ -38,6 +39,26 @@ const SYNTAX = {
     ['format $0.00', 'How numbers show: 0%, 0.0 kg, $#,##0'],
     ['colors #2B5CFF, #EE2B2B', 'The series’ colors, in order'],
     ['max 1', 'Where the value axis ends, at least'],
+  ],
+  line: [
+    ['Year, Transits, Imaging', 'The header: the categories’ name, then a name for each line'],
+    ['2023, 900, 90', 'A point on each line: its category, then the values'],
+    ['2024, , 95', 'An empty cell leaves a gap in that line'],
+    ['…, Note', 'A column of words: a note under each category'],
+    ['title Papers a year', 'A title on top'],
+    ['format 0.0 h', 'How numbers show: 0%, $0.00, #,##0'],
+    ['colors #2B5CFF, #EE2B2B', 'The lines’ colors, in order'],
+    ['max 1000', 'Where the value axis ends, at least'],
+  ],
+  waterfall: [
+    ['Item, Amount', 'The header: the bars’ name, then the values’ name'],
+    ['Award, 500000', 'The first row: where it starts, as a total'],
+    ['Salaries, -310000', 'Each row after it: a change, up or down'],
+    ['Left, =', 'A total so far, as a bar from zero'],
+    ['…, Note', 'A column of words: a note under each bar’s label'],
+    ['title A grant’s first year', 'A title on top'],
+    ['format $#,##0', 'How numbers show: 0%, 0.0 kg, $0.00'],
+    ['colors #3CCB8F, #EE2B2B, #2B5CFF', 'Increases, decreases and totals'],
   ],
   pie: [
     ['Category, Amount', 'The header: the slices’ name, then the values’ name'],
@@ -70,7 +91,8 @@ export default function ChartEditorModal({ initial, slideBg, isNew, onSave, onCl
   const startJson = useRef(JSON.stringify(d))
   const dialogRef = useRef(null), previewRef = useRef(null)
   const pie = d.kind === 'pie'
-  const name = pie ? 'Pie chart' : 'Bar chart'
+  const line = d.kind === 'line', waterfall = d.kind === 'waterfall', bars = d.kind === 'bar' || waterfall
+  const name = CHART_NAMES[d.kind]
   const templates = CHART_TEMPLATES.filter(t => t.kind === d.kind)
 
   useEffect(() => { dialogRef.current?.focus() }, [])
@@ -132,8 +154,12 @@ export default function ChartEditorModal({ initial, slideBg, isNew, onSave, onCl
     ? '→ or Space goes to the next step, ← goes back, Esc returns to editing.'
     : err ? '' : pie
       ? `${nCat} ${nCat === 1 ? 'slice' : 'slices'}${nSeries > 1 ? `, from the first column of numbers (${parsed.series[0].name})` : ''}. Paste cells from a spreadsheet, or type them with commas.`
-      : `${nCat} ${nCat === 1 ? 'category' : 'categories'}, ${nSeries} ${nSeries === 1 ? 'series' : 'series'}. Paste cells from a spreadsheet, or type them with commas.`
-  const revealOptions = pie ? [['none', 'All at once'], ['item', 'By slice']] : [['none', 'All at once'], ['item', 'By category'], ...(nSeries > 1 ? [['series', 'By series']] : [])]
+      : waterfall
+        ? `A start and ${nCat - 1} ${nCat === 2 ? 'row' : 'rows'} after it${nSeries > 1 ? `, from the first column of numbers (${parsed.series[0].name})` : ''}. Paste cells from a spreadsheet, or type them with commas.`
+        : `${nCat} ${nCat === 1 ? 'category' : 'categories'}, ${nSeries} ${line ? (nSeries === 1 ? 'line' : 'lines') : 'series'}. Paste cells from a spreadsheet, or type them with commas.`
+  const revealOptions = pie ? [['none', 'All at once'], ['item', 'By slice']]
+    : waterfall ? [['none', 'All at once'], ['item', 'By bar']]
+      : [['none', 'All at once'], ['item', line ? 'Point by point' : 'By category'], ...(nSeries > 1 ? [['series', line ? 'By line' : 'By series']] : [])]
   const reveal = d.reveal === 'series' && nSeries < 2 ? 'none' : d.reveal
 
   return (
@@ -153,7 +179,7 @@ export default function ChartEditorModal({ initial, slideBg, isNew, onSave, onCl
               ? <button className="btn btn-primary" style={smallButton} onClick={() => setPreview(null)}>Back to editing</button>
               : <button className="btn btn-primary" style={smallButton} onClick={() => setPreview({ step: 0, animate: false, n: 0 })} disabled={!!err}>Preview build</button>}
           </div>
-          <a href={`/#docs/tutorials/charts#${pie ? 'pie-charts' : 'bar-charts'}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>How to use</a>
+          <a href={`/#docs/tutorials/charts#${d.kind}-charts`} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>How to use</a>
           <button onClick={cancel} aria-label="Close" style={iconButton}><X size={18} /></button>
         </div>
 
@@ -195,21 +221,38 @@ export default function ChartEditorModal({ initial, slideBg, isNew, onSave, onCl
             <section style={section}>
               <div style={sectionTitle}>Colors</div>
               <Segmented label="Colors" value={d.theme} onChange={v => edit({ theme: v })} options={[['dark', 'For a dark slide'], ['light', 'For a light slide']]} />
-              <span style={smallLabel}>A <code style={{ fontFamily: mono }}>colors</code> line in the data sets {pie ? 'the slices’' : 'the series’'} own.</span>
+              <span style={smallLabel}>A <code style={{ fontFamily: mono }}>colors</code> line in the data sets {pie ? 'the slices’' : line ? 'the lines’' : waterfall ? 'the increases’, decreases’ and totals’' : 'the series’'} own.</span>
             </section>
 
-            {!pie && (
+            {bars && (
               <section style={section}>
                 <div style={sectionTitle}>Bars</div>
                 <Segmented label="Direction" value={d.orient} onChange={v => edit({ orient: v })} options={[['horizontal', 'Across'], ['vertical', 'Up (columns)']]} />
-                {nSeries > 1 && <Segmented label="Series" value={d.mode} onChange={v => edit({ mode: v })} options={[['stacked', 'Stacked'], ['grouped', 'Side by side']]} />}
+                {!waterfall && nSeries > 1 && <Segmented label="Series" value={d.mode} onChange={v => edit({ mode: v })} options={[['stacked', 'Stacked'], ['grouped', 'Side by side'], ['percent', '100%']]} />}
+                {!waterfall && nSeries > 1 && d.mode === 'percent' && <span style={smallLabel}>Each bar is a whole, its parts shown as shares of it.</span>}
                 <label style={check}>
                   <input type="checkbox" checked={d.totals} onChange={e => edit({ totals: e.target.checked })} style={{ accentColor: 'var(--accent)' }} />
-                  {nSeries > 1 && d.mode === 'grouped' ? 'Each bar’s value, and the notes' : 'Totals at the ends, with the notes'}
+                  {waterfall ? 'Each bar’s change or total, with the notes' : nSeries > 1 && d.mode === 'grouped' ? 'Each bar’s value, and the notes' : 'Totals at the ends, with the notes'}
+                </label>
+                {(waterfall || nSeries > 1) && (
+                  <label style={check}>
+                    <input type="checkbox" checked={d.legend} onChange={e => edit({ legend: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {waterfall ? 'A key to the colors' : 'A key to the series'}
+                  </label>
+                )}
+              </section>
+            )}
+
+            {line && (
+              <section style={section}>
+                <div style={sectionTitle}>Lines</div>
+                <Segmented label="Values" value={d.labels} onChange={v => edit({ labels: v })} options={[['end', 'At the ends'], ['points', 'At every point'], ['none', 'None']]} />
+                <span style={smallLabel}>{d.labels === 'end' ? 'Each line’s last value at its end, with its name when there are several.' : d.labels === 'points' ? 'Each point’s value above it.' : 'Just the lines, read against the axis.'}</span>
+                <label style={check}>
+                  <input type="checkbox" checked={d.area} onChange={e => edit({ area: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Shade under the lines
                 </label>
                 {nSeries > 1 && (
                   <label style={check}>
-                    <input type="checkbox" checked={d.legend} onChange={e => edit({ legend: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> A key to the series
+                    <input type="checkbox" checked={d.legend} onChange={e => edit({ legend: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> A key to the lines
                   </label>
                 )}
               </section>
@@ -234,7 +277,7 @@ export default function ChartEditorModal({ initial, slideBg, isNew, onSave, onCl
               <Segmented label="Build" value={reveal} onChange={v => edit({ reveal: v })} options={revealOptions} />
               <span style={smallLabel}>
                 {reveal === 'none' ? 'The whole chart shows when the slide opens.'
-                  : `${steps} ${steps === 1 ? 'step' : 'steps'}: ${pie ? 'each slice opens out' : reveal === 'series' ? 'each series’ bars grow in' : 'each category’s bars grow in'} at a click, in the order they’re written.`}
+                  : `${steps} ${steps === 1 ? 'step' : 'steps'}: ${pie ? 'each slice opens out' : line ? (reveal === 'series' ? 'each line draws itself in' : 'the lines draw on to the next point') : waterfall ? 'each bar grows in' : reveal === 'series' ? 'each series’ bars grow in' : 'each category’s bars grow in'} at a click, in the order they’re written.`}
               </span>
               {reveal !== 'none' && (
                 <label style={check}>

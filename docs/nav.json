@@ -49,7 +49,7 @@
         { "text": "Free-body diagrams", "link": "tutorials/free-body-diagrams" },
         { "text": "Venn diagrams", "link": "tutorials/venn-diagrams" },
         { "text": "Timing diagrams", "link": "tutorials/timing-diagrams" },
-        { "text": "Bar and pie charts", "link": "tutorials/charts" },
+        { "text": "Bar, line, waterfall and pie charts", "link": "tutorials/charts" },
         { "text": "Gantt charts", "link": "tutorials/gantt-charts" },
         { "text": "Music notation", "link": "tutorials/music-notation" },
         { "text": "Ray diagrams", "link": "tutorials/ray-diagrams" },

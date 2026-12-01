@@ -15,7 +15,7 @@ import { freebodyTikz, freebodySteps } from '../utils/freebodyDiagram'
 import { vennTikz, vennSteps, vennExprTex } from '../utils/vennDiagram'
 import { timingSteps } from '../utils/timingDiagram'
 import { ganttSteps, ganttMermaid } from '../utils/ganttChart'
-import { chartSteps, chartCsv } from '../utils/chartData'
+import { chartSteps, chartCsv, CHART_NAMES } from '../utils/chartData'
 import { musicSteps } from '../utils/musicNotation'
 import PollSettings from './PollSettings'
 import { opticsSteps, opticsTikz } from '../utils/opticsDiagram'
@@ -848,11 +848,11 @@ export default function PropertiesPanel({ slide, selectedElement, pluginInfo = n
             </div>
           )}
 
-          {/* Bar or pie chart */}
+          {/* Bar, line, waterfall or pie chart */}
           {selectedElement.type === 'chart' && (
             <div style={{ marginBottom: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
               <button className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', fontSize: 12, padding: '6px 8px' }} onClick={() => onEditChart?.()}>
-                {selectedElement.kind === 'pie' ? 'Edit Pie Chart…' : 'Edit Bar Chart…'}
+                Edit {(CHART_NAMES[selectedElement.kind] || CHART_NAMES.bar).replace(/ chart$/, ' Chart')}…
               </button>
               <CopyTikzButton tikz={chartCsv(selectedElement.source)} label="Copy CSV" />
               <div>
@@ -866,8 +866,8 @@ export default function PropertiesPanel({ slide, selectedElement, pluginInfo = n
                 <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 3 }}>Build</div>
                 <select className="prop-input" value={selectedElement.reveal || 'none'} onChange={e => onUpdateElement({ reveal: e.target.value })} style={{ padding: '4px 6px', width: '100%' }}>
                   <option value="none">All at once</option>
-                  <option value="item">{selectedElement.kind === 'pie' ? 'A slice a step' : 'A category a step'}</option>
-                  {selectedElement.kind !== 'pie' && <option value="series">A series a step</option>}
+                  <option value="item">{selectedElement.kind === 'pie' ? 'A slice a step' : selectedElement.kind === 'line' ? 'A point a step' : selectedElement.kind === 'waterfall' ? 'A bar a step' : 'A category a step'}</option>
+                  {(selectedElement.kind === 'bar' || selectedElement.kind === 'line' || !selectedElement.kind) && <option value="series">{selectedElement.kind === 'line' ? 'A line a step' : 'A series a step'}</option>}
                 </select>
               </div>
               {chartSteps(selectedElement).length > 0 && (
