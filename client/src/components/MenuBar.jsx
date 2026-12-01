@@ -228,7 +228,7 @@ export default function MenuBar({ menus, label = 'Menu bar' }) {
   )
 }
 
-// Every command in the menus, as "Insert › Science › Molecule", for the search
+// Every command in the menus, as "Insert › Diagrams › Molecule", for the search
 export function menuCommands(menus) {
   const out = []
   const walk = (items, trail) => {

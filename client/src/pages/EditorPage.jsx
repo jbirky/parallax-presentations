@@ -3383,7 +3383,7 @@ function draw() {
   }
 
 
-  // ── What can be added, for the toolbar's Insert ▾ and Science ▾ and the
+  // ── What can be added, for the toolbar's Insert ▾ and Diagrams ▾ and the
   // Insert menu ─────────────────────────────────────────────────────────────
   const uploadImage = () => pickFile('image/*', async file => {
     try { const result = await api.uploadFile(file); if (result.url) addImageElement(result.url) }
@@ -3484,9 +3484,9 @@ function draw() {
     ].filter(Boolean) },
   ].filter(Boolean)
   const scienceItems = [
-    { label: 'Graph', icon: <ChartSpline size={14} />, title: 'Functions, curves, regions and fields', keywords: 'plot chart function', action: addGraph },
+    { label: '2D graph', icon: <ChartSpline size={14} />, title: 'Functions, curves, regions and fields', keywords: 'plot chart function', action: addGraph },
     { label: '3D graph', icon: <ChartSpline size={14} />, title: 'Surfaces, curves and points in 3D, to turn while presenting', keywords: 'surface plot', action: addGraph3d },
-    { label: 'Plot from a figure…', icon: <ChartSpline size={14} />, title: 'A matplotlib figure saved as PDF or SVG, kept as drawn or made a graph of its data, its layers coming and going by step', keywords: 'matplotlib import pdf svg data layers figure', action: importPlot },
+    { label: 'Plot from SVG/PDF…', icon: <ChartSpline size={14} />, title: 'A matplotlib figure saved as PDF or SVG, kept as drawn or made a graph of its data, its layers coming and going by step', keywords: 'matplotlib import pdf svg data layers figure', action: importPlot },
     { label: 'Diagram', icon: glyph('▦'), title: 'Boxes and arrows', keywords: 'flowchart', action: () => setShowDiagramModal(true) },
     { label: 'TikZ diagram', icon: glyph('⬡'), keywords: 'latex', action: () => setTikzEditor({ elementId: null, state: null, dark: slideIsDark() }) },
     { label: 'Feynman diagram', icon: <Atom size={14} />, title: 'Particle physics diagrams that build up line by line', keywords: 'particle physics', action: addFeynman },
@@ -3689,7 +3689,7 @@ function draw() {
       '-',
       ...insertGroups.map(group => ({ label: group.heading, items: asMenuItems(group.items) })),
       '-',
-      { label: 'Science', items: asMenuItems(scienceItems) },
+      { label: 'Diagrams', items: asMenuItems(scienceItems) },
     ] },
     { key: 'format', label: 'Format', items: [
       { label: 'Text', items: [

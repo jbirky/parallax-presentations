@@ -47,7 +47,7 @@ describe('Toolbar', () => {
     await render({ editor: null, canUndo: true, onUndo, onAddText, onNewSlide: () => {}, onNewSlideFromLayout: () => {}, onAddTable: () => {},
       insertGroups: [{ heading: 'Media', items: [{ label: 'Video', action: () => {} }] }], scienceItems: [{ label: 'Graph', action: () => {} }] })
     const labels = [...el.querySelectorAll('.toolbar > button, .toolbar > div > button')].map(b => b.textContent.trim()).filter(Boolean)
-    expect(labels).toEqual(['New slide', 'Text box', 'Image', 'Shape', 'Table', 'Insert', 'Science'])
+    expect(labels).toEqual(['New slide', 'Text box', 'Image', 'Shape', 'Table', 'Insert', 'Diagrams'])
     expect(el.textContent).toContain('Double-click a text box to edit')
     expect(titled('Bold')).toHaveLength(0)
     await click(titled('Text box')[0])

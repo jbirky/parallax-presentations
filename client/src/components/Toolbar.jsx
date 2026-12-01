@@ -3,7 +3,7 @@
 
 // The toolbar: one row of the basics, as in Google Slides. Undo and Redo, New
 // slide, then Text box, Image, Shape, Table, Insert (everything else, in
-// groups) and Science (Parallax's own elements), then what the selection
+// groups) and Diagrams (Parallax's own elements), then what the selection
 // offers (Crop, Edit, Align) and the slide's Background. While a text box is
 // selected or being edited, its formatting tools take the place of the
 // insert tools.
@@ -550,7 +550,7 @@ export default function Toolbar({
         )}
 
         {scienceItems.length > 0 && (
-          <ToolMenu id="science" open={openMenu === 'science'} {...menuProps} icon={<FlaskConical size={14} />} label="Science" title="Graphs, diagrams, molecules and more" width={230}>
+          <ToolMenu id="science" open={openMenu === 'science'} {...menuProps} icon={<FlaskConical size={14} />} label="Diagrams" title="Graphs, diagrams, molecules and more" width={230}>
             <InsertList groups={[{ items: scienceItems, docs: 'diagrams' }]} onClose={closeMenu} />
           </ToolMenu>
         )}
