@@ -38,21 +38,21 @@ import { EXAMPLES as BUILT_IN, EXAMPLE_FIELDS, HERO_EXAMPLE } from '../examples/
 const GITHUB = 'https://github.com/jbirky/parallax-presentations'
 const SUPPORT = 'support@parallax-presentations.com'
 
-// Parallax beside the tools researchers already use: [feature, PowerPoint
-// and Google Slides, Beamer, reveal.js, Parallax], each cell [mark, words]
+// Parallax beside the tools researchers already use: [feature, Parallax,
+// PowerPoint and Google Slides, Beamer, reveal.js], each cell [mark, words]
 // with mark y (yes), p (partly) or n (no)
 const COMPARISON = [
-  ['Visual editor', ['y', 'Yes'], ['n', 'No, you write source'], ['n', 'No, you write source'], ['y', 'Yes']],
-  ['LaTeX math', ['p', 'Partly, in PowerPoint’s equation editor'], ['y', 'Yes'], ['y', 'Yes, with its math plugin'], ['y', 'Yes']],
-  ['Citations from BibTeX', ['n', 'No'], ['y', 'Yes'], ['n', 'Not built in'], ['y', 'Yes, and from Zotero']],
-  ['Charts that refresh from a data source', ['p', 'Partly, from linked spreadsheets'], ['n', 'No, fixed when compiled'], ['p', 'If you code it'], ['y', 'Yes, on a schedule']],
-  ['Interactive graphs and diagrams', ['n', 'No'], ['n', 'No'], ['p', 'If you code it'], ['y', 'Built in']],
-  ['Your own HTML and JavaScript', ['n', 'No'], ['n', 'No'], ['y', 'Yes'], ['y', 'Yes']],
-  ['Git history', ['n', 'No'], ['p', 'Git, by hand'], ['p', 'Git, by hand'], ['y', 'Push to GitHub']],
-  ['Export to PowerPoint', ['y', 'Yes'], ['n', 'No'], ['n', 'No'], ['y', 'Yes']],
-  ['Open source, runs on your server', ['n', 'No'], ['y', 'Yes'], ['y', 'Yes'], ['y', 'Yes']],
+  ['Visual editor', ['y', 'Yes'], ['y', 'Yes'], ['n', 'No, you write source'], ['n', 'No, you write source']],
+  ['LaTeX math', ['y', 'Yes'], ['p', 'Partly, in PowerPoint’s equation editor'], ['y', 'Yes'], ['y', 'Yes, with its math plugin']],
+  ['Citations from BibTeX', ['y', 'Yes, and from Zotero'], ['n', 'No'], ['y', 'Yes'], ['n', 'Not built in']],
+  ['Charts that refresh from a data source', ['y', 'Yes, on a schedule'], ['p', 'Partly, from linked spreadsheets'], ['n', 'No, fixed when compiled'], ['p', 'If you code it']],
+  ['Interactive graphs and diagrams', ['y', 'Built in'], ['n', 'No'], ['n', 'No'], ['p', 'If you code it']],
+  ['Your own HTML and JavaScript', ['y', 'Yes'], ['n', 'No'], ['n', 'No'], ['y', 'Yes']],
+  ['Git history', ['y', 'Push to GitHub'], ['n', 'No'], ['p', 'Git, by hand'], ['p', 'Git, by hand']],
+  ['Export to PowerPoint', ['y', 'Yes'], ['y', 'Yes'], ['n', 'No'], ['n', 'No']],
+  ['Open source, runs on your server', ['y', 'Yes'], ['n', 'No'], ['y', 'Yes'], ['y', 'Yes']],
 ]
-const COMPARED = ['PowerPoint, Google Slides', 'LaTeX Beamer', 'reveal.js', 'Parallax']
+const COMPARED = ['Parallax', 'PowerPoint, Google Slides', 'LaTeX Beamer', 'reveal.js']
 
 // The home tab's sections an address can name, as in /#examples
 const HOME_SECTIONS = ['top', 'features', 'examples', 'compare', 'workflow', 'practice', 'ai', 'start', 'install']
@@ -568,9 +568,9 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
               </div>
               <div className="lp-compare">
                 <table>
-                  <thead><tr><th scope="col"><span className="lp-label">Feature</span></th>{COMPARED.map((t, i) => <th scope="col" key={t} className={i === COMPARED.length - 1 ? 'us' : undefined}>{t}</th>)}</tr></thead>
+                  <thead><tr><th scope="col"><span className="lp-label">Feature</span></th>{COMPARED.map((t, i) => <th scope="col" key={t} className={i === 0 ? 'us' : undefined}>{t}</th>)}</tr></thead>
                   <tbody>{COMPARISON.map(([name, ...cells]) => (
-                    <tr key={name}><th scope="row">{name}</th>{cells.map(([mark, words], i) => <td key={i} className={`${mark}${i === cells.length - 1 ? ' us' : ''}`}><span className="lp-compare-tool">{COMPARED[i]}</span>{words}</td>)}</tr>
+                    <tr key={name}><th scope="row">{name}</th>{cells.map(([mark, words], i) => <td key={i} className={`${mark}${i === 0 ? ' us' : ''}`}><span className="lp-compare-tool">{COMPARED[i]}</span>{words}</td>)}</tr>
                   ))}</tbody>
                 </table>
               </div>
