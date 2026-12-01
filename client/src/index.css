@@ -1049,15 +1049,8 @@ sup[data-cite] { font-weight: 700; }
 .lp-frame { overflow: hidden; background: #000; box-shadow: var(--lp-frame-shadow); }
 .lp-hint { display: flex; align-items: center; gap: 10px; margin-top: 28px; font-size: 14px; color: var(--lp-faint); }
 .lp-hint i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--lp-red); }
-/* On a wide screen, the words beside the live deck, so its sliders show
-   without scrolling; the headline smaller, to fit its column (the longest
-   subject, "human biomechanics.", is about 9.7em) */
-@media (min-width: 1100px) {
-  .lp-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 56px; padding-block: clamp(40px, 5vw, 64px) clamp(56px, 6vw, 80px); }
-  .lp-hero h1 { font-size: clamp(38px, 3.35vw, 54px); }
-  .lp-hero .lp-stage { margin-top: 0; }
-  .lp-hero .lp-hint { margin-top: 16px; }
-}
+/* The hero's live deck, a little narrower than the page's column */
+.lp-hero .lp-stage { max-width: 1080px; }
 /* A deck drawn at 960 × 540, scaled to fit (SlideFrame) */
 .lp-slide { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; overflow: hidden; }
 .lp-slide iframe { position: absolute; left: 0; top: 0; width: 960px; height: 540px; border: 0; transform-origin: 0 0; transform: scale(var(--s, 1)); }
