@@ -1286,12 +1286,12 @@ ${(() => {
           clone.setAttribute('aria-hidden', 'true');
           clone.style.cssText = 'position:absolute;top:0;left:0;width:' + slideW + 'px;height:' + slideH + 'px;transform:scale(' + (THUMB_W/slideW) + ');transform-origin:top left;pointer-events:none;overflow:hidden;';
           clone.querySelectorAll('.reveal-footer').forEach(function(f) { f.remove(); });
-          // Graphs stay, drawn when the panel first opens (and kept out of
-          // the deck's own graph and scaling scripts); other embeds, a box
+          // Graphs and HTML embeds stay, drawn when the panel first opens (and
+          // kept out of the deck's own scripts for them); other embeds, a box
           clone.querySelectorAll('iframe').forEach(function(f) {
-            if (f.hasAttribute('data-graph-id') && f.hasAttribute('srcdoc') && lazyFrames.length < 40) {
+            if ((f.hasAttribute('data-graph-id') || f.hasAttribute('data-html-embed')) && f.hasAttribute('srcdoc') && lazyFrames.length < 40) {
               f.setAttribute('data-ov-srcdoc', f.getAttribute('srcdoc'));
-              ['srcdoc', 'data-graph-id', 'data-deck-scale', 'id'].forEach(function(a) { f.removeAttribute(a); });
+              ['srcdoc', 'data-graph-id', 'data-html-embed', 'data-deck-scale', 'id'].forEach(function(a) { f.removeAttribute(a); });
               f.setAttribute('tabindex', '-1');
               lazyFrames.push(f);
             } else {
