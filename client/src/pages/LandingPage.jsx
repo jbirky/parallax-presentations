@@ -46,7 +46,7 @@ const COMPARISON = [
   ['Collaborative editing', ['y', 'Yes, live'], ['y', 'Yes, live'], ['p', 'Through Overleaf'], ['n', 'No']],
   ['LaTeX math', ['y', 'Yes'], ['p', 'Partly, in PowerPoint’s equation editor'], ['y', 'Yes'], ['y', 'Yes, with its math plugin']],
   ['Citations from BibTeX', ['y', 'Yes, and from Zotero'], ['n', 'No'], ['y', 'Yes'], ['n', 'Not built in']],
-  ['Charts that refresh from a data source', ['y', 'Yes, on a schedule'], ['p', 'Partly, from linked spreadsheets'], ['n', 'No, fixed when compiled'], ['p', 'If you code it']],
+  ['Charts from live data', ['y', 'Yes, on a schedule'], ['p', 'Partly, from linked spreadsheets'], ['n', 'No, fixed when compiled'], ['p', 'If you code it']],
   ['Interactive graphs and diagrams', ['y', 'Built in'], ['n', 'No'], ['n', 'No'], ['p', 'If you code it']],
   ['Your own HTML and JavaScript', ['y', 'Yes'], ['n', 'No'], ['n', 'No'], ['y', 'Yes']],
   ['Git history', ['y', 'Push to GitHub'], ['n', 'No'], ['p', 'Git, by hand'], ['p', 'Git, by hand']],
