@@ -1301,6 +1301,14 @@ ${(() => {
             }
           });
           clone.querySelectorAll('video').forEach(function(v) { v.pause(); v.removeAttribute('autoplay'); });
+          // As the slide ends up: every fragment shown, and every step of its
+          // diagrams and charts (diagramCore's parts, captions and spans)
+          clone.querySelectorAll('.fragment').forEach(function(el) { el.classList.add('visible'); el.classList.remove('current-fragment'); });
+          clone.querySelectorAll('.pxfx-part').forEach(function(el) { el.classList.remove('pxfx-off', 'pxfx-past', 'pxfx-new'); });
+          var caps = clone.querySelectorAll('[data-fx-cap]'), lastCap = -1;
+          caps.forEach(function(el) { lastCap = Math.max(lastCap, +el.getAttribute('data-fx-cap')); });
+          caps.forEach(function(el) { el.classList.toggle('pxfx-off', +el.getAttribute('data-fx-cap') !== lastCap); });
+          clone.querySelectorAll('[data-fx-in]').forEach(function(el) { var r = el.getAttribute('data-fx-in').split('-'); el.classList.toggle('pxfx-off', r[1] !== ''); });
           wrap.appendChild(clone);
         }
         // The slide's background, which Reveal draws in a layer of its own
