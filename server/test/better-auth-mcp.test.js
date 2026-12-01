@@ -216,6 +216,16 @@ describe('AI apps signing in to /mcp with Better Auth', { skip }, () => {
     assert.equal(again.body.access_token, next.body.access_token)
   })
 
+  it('lets one app server refresh tokens for many people a minute', () => {
+    // claude.ai's and ChatGPT's servers make every user's token requests
+    const { authOptions } = require('../auth')
+    const rules = authOptions({ origin: ORIGIN, secret: 'x'.repeat(32), env: {} }).plugins.flatMap(p => p.rateLimit || [])
+    const rule = path => rules.find(r => r.pathMatcher(path))
+    assert.ok(rule('/oauth2/token').max >= 600 && rule('/oauth2/token').window === 60)
+    assert.ok(rule('/oauth2/revoke').max >= 300)
+    assert.equal(rule('/oauth2/register').max, 5, 'registration stays tight')
+  })
+
   it('refuses tokens that aren’t access tokens for /mcp', async () => {
     const { access_token, cookie } = await connect('mallory')
     const tampered = access_token.slice(0, -6) + 'AAAAAA'

@@ -108,6 +108,11 @@ function oauthPlugins(origin) {
       allowDynamicClientRegistration: true,
       allowUnauthenticatedClientRegistration: true,
       clientRegistrationDefaultApplicationType: 'infer',
+      // Apps exchange and refresh tokens from their own servers, so one
+      // address (claude.ai's, ChatGPT's) speaks for all their users: the
+      // default 20 a minute per address would turn people away once enough
+      // of them connect. Codes (PKCE) and refresh tokens guard these anyway.
+      rateLimit: { token: { window: 60, max: 600 }, revoke: { window: 60, max: 300 } },
       schema: schema?.mcp,
     }),
     cimd({ fetchClientMetadataResource, metadataProfile: 'mcp-2026-07-28' }),
