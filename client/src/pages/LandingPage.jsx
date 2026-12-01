@@ -615,6 +615,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
           <section className="lp-band lp-light" id="workflow" aria-labelledby="lp-workflow">
             <div className="lp-wrap">
               <div className="lp-head">
+                <div className="lp-label">How it works</div>
                 <h2 id="lp-workflow">From outline to talk</h2>
               </div>
               <WorkflowSteps step={step} onStep={setStep} />
