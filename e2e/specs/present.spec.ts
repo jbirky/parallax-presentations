@@ -135,12 +135,9 @@ test.describe('a tall slide, on a touch screen', () => {
   })
 })
 
-// latex.js 0.12's browser build defines window.latexjs, but the page a LaTeX
-// table is drawn in (generateHTML.js, latexRenderer.js) calls HtmlGenerator
-// and parse as globals. Expected to fail until that's fixed: then drop
-// test.fail and the entry in visual.spec.ts's KNOWN_BROKEN.
+// latex.js 0.12's browser build defines only window.latexjs; the table's page
+// once called HtmlGenerator and parse as globals and drew an error instead
 test('a LaTeX table is drawn', async ({ page }) => {
-  test.fail(true, 'known bug: "HtmlGenerator is not defined"')
   await openDeck(page, 'latex')
   await goToSlide(page, fixture('latex').deck.slides.findIndex(s => s.id === 'tabular'))
   const frame = page.frameLocator('.reveal .slides section.present iframe').first()

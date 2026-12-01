@@ -17,7 +17,6 @@ const HEAVY_SLIDES = [0, 1, 3]
 
 // Slides whose screenshot would record a bug; present.spec.ts tracks each
 const KNOWN_BROKEN: Record<string, string> = {
-  'latex/tabular': 'LaTeX tables show "HtmlGenerator is not defined" (present.spec.ts)',
   // A frame inside a section reveal.js hasn't laid out yet is 0×0; when the
   // embed's script wins that race (about 1 load in 5 under CI load), the
   // JSXGraph board is made 0×0 and stays blank

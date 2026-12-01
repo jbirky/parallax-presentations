@@ -1,9 +1,10 @@
 // Shared LaTeX iframe HTML generator
-// Supports: KaTeX math, LaTeX tables via LaTeX.js, TikZ diagrams via TikZJax
+// Supports: KaTeX math, LaTeX tables (latexTable.js), TikZ diagrams via TikZJax
 // Only shown in the editor, so it loads the bundled libraries
 
 import { libUrl, localizeLibraries } from './libraries'
 import { parseColor } from './themes'
+import { latexTablePage } from './latexTable'
 
 // A TikZ picture in the color it should be drawn in. TikZJax draws in black
 // whatever color the page around it has, so a picture on a dark slide was
@@ -47,33 +48,7 @@ function buildLatexIframeHtml(content, textColor, fontSize, slideText) {
 </head><body><script type="text/tikz">${tikzInk(content, [textColor, slideText, c])}<\/script></body></html>`
   }
 
-  if (hasTable) {
-    const wrapped = content.includes('\\begin{document}') ? content
-      : `\\documentclass{article}\n\\usepackage{booktabs}\n\\usepackage{array}\n\\begin{document}\n${content}\n\\end{document}`
-    return `<!doctype html><html><head>
-<meta charset="utf-8">
-<script src="${libUrl('latex.js', 'dist/latex.js')}"><\/script>
-<link rel="stylesheet" href="${libUrl('latex.js', 'dist/css/base.css')}">
-<style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 8px; background: transparent; color: ${c} !important; width: 100%; height: 100%; overflow: auto; font-family: 'Computer Modern', Georgia, serif; transform: scale(${scale}); transform-origin: top left; }
-  table { border-collapse: collapse; color: ${c}; }
-  td, th { padding: 3px 10px; color: ${c} !important; }
-  p, span, div, .latex-table { color: ${c} !important; }
-  body > * { color: ${c} !important; }
-</style>
-</head><body>
-<div id="out"></div>
-<script>try {
-  var generator = new HtmlGenerator({ hyphenate: false })
-  var doc = parse(${JSON.stringify(wrapped)}, { generator: generator })
-  document.getElementById('out').appendChild(doc.domFragment())
-} catch(e) {
-  document.getElementById('out').innerHTML = '<span style="color:#f87171">Error: ' + e.message + '<\/span>'
-}
-<\/script>
-</body></html>`
-  }
+  if (hasTable) return latexTablePage(content, c, scale)
 
   // KaTeX for math expressions
   return `<!doctype html><html><head>
