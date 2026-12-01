@@ -252,8 +252,37 @@ describe('signing in with Better Auth', { skip }, () => {
     assert.equal((await api(again, 'GET', '/api/me')).body.id, before)
   })
 
-  it('has no password or change-address routes', async () => {
-    for (const path of ['/email-otp/request-password-reset', '/email-otp/reset-password', '/email-otp/change-email', '/email-otp/request-email-change', '/email-otp/check-verification-otp', '/email-otp/verify-email']) {
+  it('keeps no picture sent with an email-code sign-up', async () => {
+    const address = `pix-${t.run}@example.org`
+    const message = await emailCode(address)
+    const signIn = await authPost('/sign-in/email-otp', { email: address, otp: message.code, name: 'Pix', image: 'https://tracker.example/p.gif' })
+    assert.equal(signIn.status, 200, await signIn.clone().text())
+    const { rows: [user] } = await t.pool.query('SELECT name, image FROM auth_user WHERE email = $1', [address])
+    assert.deepEqual(user, { name: 'Pix', image: null })
+  })
+
+  it('sends one address only so many codes an hour, from anywhere', async () => {
+    const { CODES_PER_ADDRESS_PER_HOUR } = require('../auth')
+    const address = `flood-${t.run}@example.org`
+    for (let i = 0; i < CODES_PER_ADDRESS_PER_HOUR; i++) await emailCode(address)
+    const sent = mail.length
+    const more = await authPost('/email-otp/send-verification-otp', { email: address.toUpperCase(), type: 'sign-in' })
+    assert.equal(more.status, 429)
+    assert.equal((await more.json()).code, 'TOO_MANY_CODES')
+    assert.equal(mail.length, sent, 'no email')
+    // Another address is unaffected
+    await emailCode(`other-${t.run}@example.org`)
+  })
+
+  it('links a Google or GitHub sign-in to an account by email only when the provider verified it', () => {
+    const { authOptions } = require('../auth')
+    const { accountLinking } = authOptions({ origin: ORIGIN, secret: 'x'.repeat(32), env: {} }).account
+    assert.equal(accountLinking.trustedProviders, undefined)
+    assert.notEqual(accountLinking.requireLocalEmailVerified, false)
+  })
+
+  it('has no password, change-address or change-profile routes', async () => {
+    for (const path of ['/email-otp/request-password-reset', '/email-otp/reset-password', '/email-otp/change-email', '/email-otp/request-email-change', '/email-otp/check-verification-otp', '/email-otp/verify-email', '/update-user']) {
       assert.equal((await authPost(path, { email: 'x@example.org' })).status, 404, path)
     }
   })
@@ -263,6 +292,9 @@ describe('signing in with Better Auth', { skip }, () => {
     const env = { GITHUB_CLIENT_ID: 'a', GITHUB_CLIENT_SECRET: 'b' }
     assert.deepEqual(signInOptions(env), { providers: ['github'], email: true, turnstileSiteKey: null })
     assert.deepEqual(signInOptions({ ...env, TURNSTILE_SITE_KEY: 'site', TURNSTILE_SECRET_KEY: 'secret' }).turnstileSiteKey, 'site')
+    // In production, email codes need the bot check
+    assert.equal(signInOptions({ ...env, NODE_ENV: 'production' }).email, false)
+    assert.equal(signInOptions({ ...env, NODE_ENV: 'production', TURNSTILE_SITE_KEY: 'site', TURNSTILE_SECRET_KEY: 'secret' }).email, true)
   })
 
   it('opens live editing with the same token', async () => {

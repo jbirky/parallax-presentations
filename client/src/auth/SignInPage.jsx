@@ -147,6 +147,10 @@ function ProviderButtons({ returnTo }) {
   }
   return (
     <div className="signin-box">
+      {/* For the weeks after the switch from Clerk; goes with Clerk in phase 6 */}
+      <p className="signin-note">
+        Parallax has a new sign-in. Had an account already? Use the same Google or GitHub account, or its email address, and everything is where you left it.
+      </p>
       {signInProviders().map(id => {
         const Mark = MARKS[id]
         return (

@@ -117,9 +117,16 @@ function oauthPlugins(origin) {
 }
 
 // Signing in with a code emailed to the address: on when the server sends
-// email (services/email.js). Signing up the same way: an address that has no
-// account gets one.
-const emailSignInEnabled = () => require('../services/email').isEnabled()
+// email (services/email.js) and, in production, has the Turnstile keys for a
+// bot check before each code. Signing up the same way: an address that has
+// no account gets one.
+const emailSignInEnabled = (env = process.env) => require('../services/email').isEnabled()
+  && (env.NODE_ENV !== 'production' || !!(env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY))
+
+// Codes sent to one address: at most this many an hour, whatever the IP
+// (Better Auth's own limit is per IP). Each code allows 5 tries, so this
+// also bounds guessing, and stops anyone mailing someone codes over and over.
+const CODES_PER_ADDRESS_PER_HOUR = 5
 
 // The message with the code
 function signInCodeEmail(otp) {
@@ -131,7 +138,7 @@ function signInCodeEmail(otp) {
 }
 
 function emailPlugins(env = process.env) {
-  if (!emailSignInEnabled()) return []
+  if (!emailSignInEnabled(env)) return []
   const { emailOTP } = require('better-auth/plugins')
   const plugins = [emailOTP({
     otpLength: 6,
@@ -157,7 +164,7 @@ function emailPlugins(env = process.env) {
 // What the sign-in page offers, for the meta tag on the app's page
 // (index.js): { providers: ['google', 'github'], email, turnstileSiteKey }
 function signInOptions(env = process.env) {
-  const email = emailSignInEnabled()
+  const email = emailSignInEnabled(env)
   return {
     providers: Object.keys(socialProviders(env)),
     email,
@@ -178,14 +185,25 @@ function authOptions({ origin, secret, env = process.env }) {
     // the email code plugin's routes for passwords and changing addresses,
     // neither of which Parallax has
     disabledPaths: ['/token', '/email-otp/request-password-reset', '/email-otp/reset-password', '/email-otp/check-verification-otp',
-      '/email-otp/request-email-change', '/email-otp/change-email', '/email-otp/verify-email'],
+      '/email-otp/request-email-change', '/email-otp/change-email', '/email-otp/verify-email',
+      // Parallax doesn't change names or pictures through Better Auth, and
+      // its image would go to collaborators as an <img src> anyone could set
+      '/update-user'],
     plugins: [...oauthPlugins(origin), ...emailPlugins(env)],
     databaseHooks: {
       user: {
         create: {
           // Signing up with an email code gives no name: start with the
-          // address's first part, as the account menu would show it
-          before: async user => ({ data: { ...user, name: String(user.name || '').trim() || String(user.email || '').split('@')[0] } }),
+          // address's first part, as the account menu would show it. Its
+          // picture, if the request sent one, is anyone's URL: only Google's
+          // and GitHub's are kept, and those come from social sign-in
+          before: async (user, ctx) => ({
+            data: {
+              ...user,
+              name: String(user.name || '').trim() || String(user.email || '').split('@')[0],
+              ...(ctx?.path === '/sign-in/email-otp' ? { image: null } : {}),
+            },
+          }),
         },
       },
     },
@@ -195,9 +213,11 @@ function authOptions({ origin, secret, env = process.env }) {
     account: {
       ...SCHEMA.account,
       // One person's Google and GitHub sign-ins share one account when
-      // their verified emails match
+      // their emails match and the provider says its address is verified.
+      // No trustedProviders: a trusted provider skips that check, so an
+      // unverified address at GitHub or Google could take over an account.
       // Connecting one from Account, signed in, may use another address
-      accountLinking: { enabled: true, trustedProviders: ['google', 'github'], allowDifferentEmails: true },
+      accountLinking: { enabled: true, allowDifferentEmails: true },
     },
     session: {
       ...SCHEMA.session,
@@ -216,6 +236,30 @@ function authOptions({ origin, secret, env = process.env }) {
 
 let instance = null
 
+// The per-address limit on codes, before Better Auth makes one (a code made
+// and not sent would still reset the tries). Counted in auth_rate_limit,
+// under keys of its own; the captcha plugin has already run (onRequest).
+function perAddressCodeLimit(pool) {
+  const { createAuthMiddleware, APIError } = require('better-auth/api')
+  return createAuthMiddleware(async ctx => {
+    if (ctx.path !== '/email-otp/send-verification-otp') return
+    const email = String(ctx.body?.email || '').trim().toLowerCase()
+    if (!email) return
+    const now = Date.now()
+    const hourAgo = now - 60 * 60 * 1000
+    const { rows: [{ count }] } = await pool.query(
+      `INSERT INTO auth_rate_limit (id, key, count, last_request) VALUES ($1, $2, 1, $3)
+       ON CONFLICT (key) DO UPDATE SET
+         count = CASE WHEN auth_rate_limit.last_request < $4 THEN 1 ELSE auth_rate_limit.count + 1 END,
+         last_request = CASE WHEN auth_rate_limit.last_request < $4 THEN $3 ELSE auth_rate_limit.last_request END
+       RETURNING count`,
+      [require('crypto').randomUUID(), `email-code:${email}`, now, hourAgo])
+    if (count > CODES_PER_ADDRESS_PER_HOUR) {
+      throw new APIError('TOO_MANY_REQUESTS', { message: 'Too many codes for this address. Try again in an hour.', code: 'TOO_MANY_CODES' })
+    }
+  })
+}
+
 // The Better Auth instance, made once. pool: the server's pg Pool.
 function getAuth({ pool, origin } = {}) {
   if (instance) return instance
@@ -232,8 +276,9 @@ function getAuth({ pool, origin } = {}) {
     options.plugins.push(require('better-auth/plugins').testUtils())
     options.rateLimit.enabled = false
   }
+  options.hooks = { before: perAddressCodeLimit(pool) }
   instance = betterAuth({ ...options, database: pool })
   return instance
 }
 
-module.exports = { authProvider, authOptions, socialProviders, signInOptions, getAuth, SCHEMA }
+module.exports = { authProvider, authOptions, socialProviders, signInOptions, getAuth, SCHEMA, CODES_PER_ADDRESS_PER_HOUR }

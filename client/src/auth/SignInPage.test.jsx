@@ -50,6 +50,7 @@ describe('signing in with Better Auth', () => {
     const buttons = [...el.querySelectorAll('.signin-provider')].filter(b => b.textContent.startsWith('Continue'))
     expect(buttons.map(b => b.textContent)).toEqual(['Continue with Google', 'Continue with GitHub'])
     expect(el.textContent).not.toContain('Clerk')
+    expect(el.querySelector('.signin-note').textContent).toMatch(/new sign-in.*same Google or GitHub account/)
 
     await act(async () => buttons[0].click())
     const [url, init] = fetch.mock.calls[0]

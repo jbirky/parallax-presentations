@@ -65,7 +65,11 @@ async function seedOne(db, cu) {
 
   // An auth_user may already have this email (someone signed in with Better
   // Auth before being moved): use it
-  const { rows: [existing] } = await db.query('SELECT id FROM auth_user WHERE lower(email) = $1', [email])
+  const { rows: [existing] } = await db.query('SELECT id, email_verified FROM auth_user WHERE lower(email) = $1', [email])
+  if (existing && !existing.email_verified) {
+    // Whoever made it never proved the address: don't hand them this account
+    return { result: 'conflict', notes: [...notes, `Better Auth user ${existing.id} has this email, unverified`] }
+  }
   const authId = existing?.id || newId()
   if (existing) {
     notes.push('already had a Better Auth user')
@@ -79,7 +83,7 @@ async function seedOne(db, cu) {
       `INSERT INTO auth_user (id, name, email, email_verified, image, created_at, updated_at)
        VALUES ($1, $2, $3, $4, $5, $6, NOW())`,
       [authId, [cu.firstName, cu.lastName].filter(Boolean).join(' ') || cu.username || email.split('@')[0], email,
-        verified(primary) || externals.length > 0, cu.imageUrl || null, new Date(cu.createdAt || Date.now())]
+        verified(primary), cu.imageUrl || null, new Date(cu.createdAt || Date.now())]
     )
   }
 
@@ -151,6 +155,17 @@ async function revertToClerk({ pool, apply = false }) {
   }
 }
 
+// ADMIN_USER_IDS as Better Auth needs it: each Clerk id in it swapped for
+// its Parallax account id (users.id), which /admin checks once Clerk is off
+// (middleware/auth.js isAdmin). Ids with no account are left as they are.
+async function adminAccountIds({ pool, env = process.env }) {
+  const ids = (env.ADMIN_USER_IDS || '').split(',').map(s => s.trim()).filter(Boolean)
+  if (!ids.length) return ''
+  const { rows } = await pool.query('SELECT id, auth_id, clerk_id FROM users WHERE auth_id = ANY($1) OR clerk_id = ANY($1)', [ids])
+  const account = id => rows.find(r => r.auth_id === id || r.clerk_id === id)?.id || id
+  return [...new Set(ids.map(account))].join(',')
+}
+
 async function main(argv) {
   const apply = argv.includes('--apply')
   const { Pool } = require('pg')
@@ -167,6 +182,8 @@ async function main(argv) {
     const { counts, clerkLeft } = await seedFromClerk({ pool, clerkClient, apply, log: line => console.log('  ' + line) })
     console.log(`Seeded: ${counts.seeded}. Already seeded: ${counts.already}. Clerk users who never opened the app: ${counts['no-account']}. Conflicts: ${counts.conflict}.`)
     console.log(`Accounts still on Clerk ${apply ? 'now' : 'after applying would be'}: ${apply ? clerkLeft : clerkLeft - counts.seeded}`)
+    const admins = await adminAccountIds({ pool })
+    if (admins) console.log(`ADMIN_USER_IDS for Better Auth (set before switching; Clerk ids stop counting): ${admins}`)
   } finally {
     await pool.end()
   }
@@ -174,4 +191,4 @@ async function main(argv) {
 
 if (require.main === module) main(process.argv.slice(2)).catch(err => { console.error(err.message); process.exit(1) })
 
-module.exports = { seedFromClerk, revertToClerk, newId }
+module.exports = { seedFromClerk, revertToClerk, adminAccountIds, newId }

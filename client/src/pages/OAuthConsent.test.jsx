@@ -46,6 +46,16 @@ describe('an AI app asking to use the account', () => {
     ])
   })
 
+  it('says an app that registered itself isn’t verified, by where it sends you, not where it claims to be from', async () => {
+    fetch.mockImplementation(async () => new Response(JSON.stringify({
+      client_id: 'abc123', client_name: 'Claude', client_uri: 'https://claude.ai', logo_uri: 'https://claude.ai/logo.png',
+    }), { status: 200 }))
+    const el = await render(`?client_id=abc123&redirect_uri=${encodeURIComponent('https://evil.example/cb')}&scope=openid&exp=1&sig=s`)
+    expect(el.textContent).not.toContain('From claude.ai')
+    expect(el.querySelector('.signin-note').textContent).toBe('Parallax can’t confirm who made this app: it sends you back to evil.example. Allow it only if you just connected it yourself.')
+    expect(el.querySelector('img')).toBeNull()
+  })
+
   it('allows or denies, going back to the app', async () => {
     let el = await render(`?client_id=${encodeURIComponent(CLAUDE)}&scope=openid&exp=1&sig=s`)
     await act(async () => button(el, 'Allow').click())

@@ -195,7 +195,7 @@ async function handOverTeamWork(storage, userId) {
 // the team is handed over).
 async function deleteAccountNow(storage, userId, { clerkClient = null, stripe = getStripe(), onDeleted = () => {}, forgetMarketing = null } = {}) {
   const { rows: [user] } = await storage.query(
-    'SELECT id, auth_id, auth_provider, email, deletion_scheduled_at, marketing_synced_at FROM users WHERE id = $1', [userId]
+    'SELECT id, auth_id, auth_provider, clerk_id, email, deletion_scheduled_at, marketing_synced_at FROM users WHERE id = $1', [userId]
   )
   if (!user?.deletion_scheduled_at) return false
   if ((await blockingTeams(storage, userId)).length) {
@@ -221,12 +221,16 @@ async function deleteAccountNow(storage, userId, { clerkClient = null, stripe = 
   // Its contact in Resend's news-email list (services/marketing.js)
   if (forgetMarketing) await forgetMarketing(user)
 
-  // Its sign-in: the Clerk user, or the Better Auth user, whose sessions,
-  // linked Google and GitHub accounts go with it (ON DELETE CASCADE)
+  // Its sign-in: the Better Auth user, whose sessions, linked Google and
+  // GitHub accounts go with it (ON DELETE CASCADE), and the Clerk user: the
+  // account's own, or, for one moved ahead of the switch, its old one
+  // (clerk_id), which could otherwise still sign in to a new, empty account
   if (user.auth_provider === 'better-auth' && user.auth_id) {
     await storage.query('DELETE FROM auth_user WHERE id = $1', [user.auth_id])
-  } else if (clerkClient && user.auth_id) {
-    try { await clerkClient.users.deleteUser(user.auth_id) } catch (err) { if (err?.status !== 404) throw err }
+  }
+  const clerkId = user.auth_provider === 'better-auth' ? user.clerk_id : user.auth_id
+  if (clerkClient && clerkId) {
+    try { await clerkClient.users.deleteUser(clerkId) } catch (err) { if (err?.status !== 404) throw err }
   }
 
   // uploads.user_id has no ON DELETE rule; teams only they are in go too

@@ -92,13 +92,16 @@ async function confirmEmail(storage, userId, input, code) {
   if (!row) throw new UserEmailError(404, 'Add the address first')
   if (row.verified_at) return { email, verified: true }
   if (!row.code_hash || row.code_expires_at <= new Date()) throw new UserEmailError(400, 'That code has expired. Send a new one.')
-  if (row.attempts >= MAX_ATTEMPTS) throw new UserEmailError(400, 'Too many wrong codes. Send a new one.')
+  // Each try counts before the code is compared, in one statement, so
+  // guesses sent at once can't get past MAX_ATTEMPTS
+  const { rows: [counted] } = await storage.query(
+    'UPDATE user_emails SET attempts = attempts + 1 WHERE id = $1 AND attempts < $2 RETURNING attempts', [row.id, MAX_ATTEMPTS])
+  if (!counted) throw new UserEmailError(400, 'Too many wrong codes. Send a new one.')
 
   const given = hashCode(row.id, String(code || '').replace(/\D/g, ''))
   const right = given.length === row.code_hash.length && crypto.timingSafeEqual(Buffer.from(given), Buffer.from(row.code_hash))
   if (!right) {
-    const { rows: [{ attempts }] } = await storage.query('UPDATE user_emails SET attempts = attempts + 1 WHERE id = $1 RETURNING attempts', [row.id])
-    const left = MAX_ATTEMPTS - attempts
+    const left = MAX_ATTEMPTS - counted.attempts
     throw new UserEmailError(400, left > 0 ? `That code isn’t right. ${left} ${left === 1 ? 'try' : 'tries'} left.` : 'Too many wrong codes. Send a new one.')
   }
   try {

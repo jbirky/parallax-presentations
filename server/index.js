@@ -671,8 +671,18 @@ app.get(['/.well-known/openid-configuration', '/.well-known/openid-configuration
 authStack().forEach(mw => app.use(mw))
 
 // Signed-in users' account id and plan by auth ID, for PROVISION_TTL. A plan
-// change, from an admin or a Stripe webhook, drops the account's entry.
-const provisionCache = new Map()
+// change, from an admin or a Stripe webhook, drops the account's entry, by
+// users.auth_id. An account moved to Better Auth ahead of the switch is
+// cached under the Clerk id it signs in with, so delete() also drops entries
+// whose account has that auth_id.
+class ProvisionCache extends Map {
+  delete(authId) {
+    let hit = super.delete(authId)
+    for (const [key, entry] of this) if (entry.authId === authId) hit = super.delete(key) || hit
+    return hit
+  }
+}
+const provisionCache = new ProvisionCache()
 
 // User provisioning (cloud mode only): maps the provider's auth ID (Clerk's
 // or Better Auth's) → internal UUID. On first authenticated request, creates
@@ -693,13 +703,13 @@ async function provisionUser(authId, provider = AUTH_PROVIDER) {
   // A Clerk id may be in clerk_id: the account was moved to Better Auth
   // ahead of the switch (auth/seed-from-clerk.js) and still signs in with Clerk
   const { rows } = await storage.query(
-    `SELECT id, plan, plan_expires_at FROM users WHERE auth_id = $1${provider === 'clerk' ? ' OR clerk_id = $1' : ''}`, [authId])
+    `SELECT id, auth_id, plan, plan_expires_at FROM users WHERE auth_id = $1${provider === 'clerk' ? ' OR clerk_id = $1' : ''}`, [authId])
   if (rows.length) {
     let plan = rows[0].plan
     // Pro from invite rewards that has ended (services/invite-rewards.js)
     if (rows[0].plan_expires_at && rows[0].plan_expires_at <= new Date()
       && (await inviteRewards.expireRewards(storage, { userId: rows[0].id })).length) plan = 'free'
-    const found = { id: rows[0].id, plan, cachedAt: Date.now() }
+    const found = { id: rows[0].id, authId: rows[0].auth_id, plan, cachedAt: Date.now() }
     provisionCache.set(authId, found)
     return found
   }
@@ -731,7 +741,7 @@ async function provisionUser(authId, provider = AUTH_PROVIDER) {
     [id, email, name, avatarUrl, provider, authId]
   )
   if (!inserted) return provisionUser(authId, provider)
-  const made = { id, plan: 'free', cachedAt: Date.now() }
+  const made = { id, authId, plan: 'free', cachedAt: Date.now() }
   provisionCache.set(authId, made)
   return made
 }

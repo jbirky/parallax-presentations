@@ -37,9 +37,13 @@ export default function OAuthConsent() {
   }, [clientId])
 
   // claude.ai's document lives on claude.ai, ChatGPT's on chatgpt.com: the
-  // host says who it is, whatever name the document gives
+  // host says who it is, whatever name the document gives. An app that
+  // registered itself (DCR) names itself as it likes, and its client_uri
+  // proves nothing: show where the sign-in goes back to (redirect_uri, in
+  // the query Better Auth signed), and say it isn't verified
+  const verified = /^https:\/\//.test(clientId)
   let host = ''
-  try { host = /^https:\/\//.test(clientId) ? new URL(clientId).host : (client?.client_uri ? new URL(client.client_uri).host : '') } catch { /* no host */ }
+  try { host = new URL(verified ? clientId : query.get('redirect_uri')).host } catch { /* no host */ }
   const name = client?.client_name || host || 'An AI app'
 
   const answer = async accept => {
@@ -60,12 +64,18 @@ export default function OAuthConsent() {
       </h1>
       <div className="signin-box" role="dialog" aria-labelledby="consent-title" style={{ width: 'min(420px, 100%)', gap: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          {client?.logo_uri
+          {verified && client?.logo_uri
             ? <img src={client.logo_uri} alt="" width="40" height="40" style={{ borderRadius: 8 }} referrerPolicy="no-referrer" />
             : <span className="account-avatar" style={{ width: 40, height: 40, cursor: 'default' }}><Bot size={20} /></span>}
           <h2 id="consent-title" style={{ fontSize: 18, margin: 0, lineHeight: 1.3 }}>{name} wants to use your Parallax account</h2>
         </div>
-        {host && <p className="signin-legal" style={{ textAlign: 'left', margin: 0 }}>From <strong>{host}</strong></p>}
+        {verified
+          ? host && <p className="signin-legal" style={{ textAlign: 'left', margin: 0 }}>From <strong>{host}</strong></p>
+          : (
+            <p className="signin-note" style={{ margin: 0 }}>
+              Parallax can’t confirm who made this app{host ? <>: it sends you back to <strong>{host}</strong></> : ''}. Allow it only if you just connected it yourself.
+            </p>
+          )}
 
         {user && (
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13 }}>

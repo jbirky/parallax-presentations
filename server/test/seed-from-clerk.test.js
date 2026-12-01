@@ -104,6 +104,38 @@ describe('seeding Better Auth from Clerk', { skip: !DB && 'TEST_DATABASE_URL is 
     assert.ok(lines.some(l => l.startsWith('conflict') && l.includes(authId)))
   })
 
+  it('leaves an account whose email a Better Auth user has unverified', async () => {
+    const { cu, userId } = await clerkUser('unv', { externals: [['oauth_google', `g-${t.run}-unv`]] })
+    const authId = seed.newId()
+    await t.pool.query('INSERT INTO auth_user (id, name, email, email_verified) VALUES ($1, $2, $3, false)', [authId, 'unv', cu.emailAddresses[0].emailAddress])
+    const lines = []
+    await seed.seedFromClerk({ pool: t.pool, clerkClient, apply: true, log: l => lines.push(l) })
+    assert.equal((await accountOf(userId)).auth_provider, 'clerk')
+    assert.ok(lines.some(l => l.startsWith('conflict') && l.includes(cu.id) && l.includes(authId) && l.includes('unverified')))
+    assert.equal((await t.pool.query('SELECT count(*)::int AS n FROM auth_account WHERE user_id = $1', [authId])).rows[0].n, 0, 'not linked to it')
+    await t.pool.query('DELETE FROM auth_user WHERE id = $1', [authId])
+  })
+
+  it('deletes a moved account’s Clerk user too, so it can’t sign in to a new, empty account', async () => {
+    const { cu, userId } = await clerkUser('gone', { externals: [['oauth_google', `g-${t.run}-gone`]] })
+    await seed.seedFromClerk({ pool: t.pool, clerkClient, apply: true })
+    const { auth_id: authId } = await accountOf(userId)
+    await t.pool.query(`UPDATE users SET deletion_scheduled_at = NOW() - interval '1 minute' WHERE id = $1`, [userId])
+    const deleted = []
+    const accountDeletion = require('../services/account-deletion')
+    assert.equal(await accountDeletion.deleteAccountNow(t.pool, userId, { stripe: null, clerkClient: { users: { deleteUser: async id => { deleted.push(id) } } } }), true)
+    assert.deepEqual(deleted, [cu.id])
+    assert.equal((await t.pool.query('SELECT count(*)::int AS n FROM auth_user WHERE id = $1', [authId])).rows[0].n, 0)
+  })
+
+  it('gives ADMIN_USER_IDS as account ids, for after the switch', async () => {
+    const { cu, userId } = await clerkUser('boss', { externals: [['oauth_google', `g-${t.run}-boss`]] })
+    await seed.seedFromClerk({ pool: t.pool, clerkClient, apply: true })
+    const ids = await seed.adminAccountIds({ pool: t.pool, env: { ADMIN_USER_IDS: ` ${cu.id}, user_nobody_${t.run}, ${userId}` } })
+    assert.equal(ids, `${userId},user_nobody_${t.run}`)
+    assert.equal(await seed.adminAccountIds({ pool: t.pool, env: {} }), '')
+  })
+
   it('reverts to Clerk ids', async () => {
     const { cu, userId } = await clerkUser('back', { externals: [['oauth_github', `${t.run}9`]] })
     await seed.seedFromClerk({ pool: t.pool, clerkClient, apply: true })
