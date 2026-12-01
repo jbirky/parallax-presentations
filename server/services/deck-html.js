@@ -50080,6 +50080,22 @@ ${(() => {
           caps.forEach(function(el) { lastCap = Math.max(lastCap, +el.getAttribute('data-fx-cap')); });
           caps.forEach(function(el) { el.classList.toggle('pxfx-off', +el.getAttribute('data-fx-cap') !== lastCap); });
           clone.querySelectorAll('[data-fx-in]').forEach(function(el) { var r = el.getAttribute('data-fx-in').split('-'); el.classList.toggle('pxfx-off', r[1] !== ''); });
+          // Its own ids: an SVG's masks, clips and gradients (url(#id), href="#id")
+          // would otherwise come from the slide itself, hidden when not current
+          var ids = {};
+          clone.querySelectorAll('[id]').forEach(function(el) { ids[el.id] = el.id + '-ov' + idx; el.id = ids[el.id]; });
+          if (Object.keys(ids).length) {
+            var refs = ['mask', 'clip-path', 'fill', 'stroke', 'filter', 'marker-start', 'marker-mid', 'marker-end', 'href', 'xlink:href', 'style'];
+            clone.querySelectorAll('*').forEach(function(el) {
+              refs.forEach(function(a) {
+                var v = el.getAttribute(a);
+                if (!v || v.indexOf('#') < 0) return;
+                var nv = v.replace(/url[(]["']?#([^"')]+)["']?[)]/g, function(m, id) { return ids[id] ? 'url(#' + ids[id] + ')' : m; });
+                if ((a === 'href' || a === 'xlink:href') && nv.charAt(0) === '#' && ids[nv.slice(1)]) nv = '#' + ids[nv.slice(1)];
+                if (nv !== v) el.setAttribute(a, nv);
+              });
+            });
+          }
           wrap.appendChild(clone);
         }
         // The slide's background, which Reveal draws in a layer of its own
