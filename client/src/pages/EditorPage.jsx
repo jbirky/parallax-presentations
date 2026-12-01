@@ -3469,7 +3469,6 @@ function draw() {
         { label: 'Q&A', action: () => addPoll('qa') },
         { label: 'Market game', action: () => addPoll('market') },
       ] },
-      { label: 'Timeline', icon: <Clock size={14} />, title: 'Dates and events', action: addTimelineElement },
     ] },
     { heading: 'Embed', docs: 'html-embeds', items: [
       { label: 'HTML', icon: <FileCode size={14} />, action: addHtmlElement },
@@ -3483,11 +3482,14 @@ function draw() {
       isCloud && !guest && { label: 'Browse plugins…', icon: <Search size={14} />, action: () => setShowPluginBrowser(true) },
     ].filter(Boolean) },
   ].filter(Boolean)
-  const scienceItems = [
+  const chartItems = [
     { label: '2D graph', icon: <ChartSpline size={14} />, title: 'Functions, curves, regions and fields', keywords: 'plot chart function', action: addGraph },
     { label: '3D graph', icon: <ChartSpline size={14} />, title: 'Surfaces, curves and points in 3D, to turn while presenting', keywords: 'surface plot', action: addGraph3d },
     { label: 'Plot from SVG/PDF…', icon: <ChartSpline size={14} />, title: 'A matplotlib figure saved as PDF or SVG, kept as drawn or made a graph of its data, its layers coming and going by step', keywords: 'matplotlib import pdf svg data layers figure', action: importPlot },
-    { label: 'Diagram', icon: glyph('▦'), title: 'Boxes and arrows', keywords: 'flowchart', action: () => setShowDiagramModal(true) },
+    { label: 'Gantt chart', icon: <ChartGantt size={14} />, title: 'Tasks on a timeline, with milestones and dependencies', keywords: 'schedule timeline project plan mermaid', action: addGantt },
+  ]
+  const scienceItems = [
+    { label: 'Basic diagram', icon: glyph('▦'), title: 'Boxes and arrows', keywords: 'flowchart', action: () => setShowDiagramModal(true) },
     { label: 'TikZ diagram', icon: glyph('⬡'), keywords: 'latex', action: () => setTikzEditor({ elementId: null, state: null, dark: slideIsDark() }) },
     { label: 'Feynman diagram', icon: <Atom size={14} />, title: 'Particle physics diagrams that build up line by line', keywords: 'particle physics', action: addFeynman },
     { label: 'Circuit', icon: <CircuitBoard size={14} />, title: 'Circuit schematics, solved to show currents and meter readings', keywords: 'electronics circuitikz', action: addCircuit },
@@ -3496,7 +3498,7 @@ function draw() {
     { label: 'Venn diagram', icon: <Blend size={14} />, title: 'Sets shaded from an expression or by clicking regions', keywords: 'sets', action: addVenn },
     { label: 'Timing diagram', icon: <Activity size={14} />, title: 'Clock, signal and bus waveforms', keywords: 'wavedrom waveform', action: addTiming },
     { label: 'Ray diagram', icon: <Aperture size={14} />, title: 'Lenses, mirrors, prisms and glass, with every ray traced and the image found', keywords: 'optics lens mirror refraction snell prism', action: addOptics },
-    { label: 'Gantt chart', icon: <ChartGantt size={14} />, title: 'Tasks on a timeline, with milestones and dependencies', keywords: 'schedule timeline project plan mermaid', action: addGantt },
+    { label: 'Timeline', icon: <Clock size={14} />, title: 'Dates and events', action: addTimelineElement },
     { label: 'Music notation', icon: <FileMusic size={14} />, title: 'Staves and notes from ABC notation, built up a measure at a time and played', keywords: 'music score notes staff melody chords abc sheet', action: addMusic },
     { label: 'Geometry', icon: <DraftingCompass size={14} />, title: 'Ruler-and-compass constructions', keywords: 'construction geogebra', action: addGeometry },
     { label: 'Molecule', icon: <FlaskConical size={14} />, title: 'A 3D structure from PubChem, the Protein Data Bank or a file', keywords: 'chemistry protein', action: addMolecule },
@@ -3689,6 +3691,7 @@ function draw() {
       '-',
       ...insertGroups.map(group => ({ label: group.heading, items: asMenuItems(group.items) })),
       '-',
+      { label: 'Charts', items: asMenuItems(chartItems) },
       { label: 'Diagrams', items: asMenuItems(scienceItems) },
     ] },
     { key: 'format', label: 'Format', items: [
@@ -5096,6 +5099,7 @@ function draw() {
             onAddCallout={() => addCalloutElement()}
             onAddTable={addTableElement}
             insertGroups={insertGroups}
+            chartItems={chartItems}
             scienceItems={scienceItems}
             selection={toolbarSelection}
             selectionKind={toolbarSelectionKind}

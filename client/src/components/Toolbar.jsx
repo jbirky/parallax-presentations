@@ -3,7 +3,7 @@
 
 // The toolbar: one row of the basics, as in Google Slides. Undo and Redo, New
 // slide, then Text box, Image, Shape, Table, Insert (everything else, in
-// groups) and Diagrams (Parallax's own elements), then what the selection
+// groups), Charts and Diagrams (Parallax's own elements), then what the selection
 // offers (Crop, Edit, Align) and the slide's Background. While a text box is
 // selected or being edited, its formatting tools take the place of the
 // insert tools.
@@ -38,7 +38,7 @@ import {
   Search,
   Crop,
   ImageUp,
-  FlaskConical,
+  FlaskConical, ChartSpline,
   LayoutGrid,
   AlignHorizontalSpaceAround,
   Palette,
@@ -214,7 +214,7 @@ export default function Toolbar({
   onUndo, onRedo, canUndo, canRedo,
   onNewSlide, onNewSlideFromLayout,
   onAddText, onAddImage, onUploadImage, onAddShape, onAddIcon, onAddCallout, onAddTable,
-  insertGroups = [], scienceItems = [],
+  insertGroups = [], chartItems = [], scienceItems = [],
   selection = null, selectionKind = null, onSelectionCommand, onAlignElements,
   slide, slides = [], onUpdateSlide,
   drawTool, onSetDrawTool,
@@ -549,8 +549,14 @@ export default function Toolbar({
           </ToolMenu>
         )}
 
+        {chartItems.length > 0 && (
+          <ToolMenu id="charts" open={openMenu === 'charts'} {...menuProps} icon={<ChartSpline size={14} />} label="Charts" title="Graphs, plots from figures and Gantt charts" width={230}>
+            <InsertList groups={[{ items: chartItems, docs: 'graphs' }]} onClose={closeMenu} />
+          </ToolMenu>
+        )}
+
         {scienceItems.length > 0 && (
-          <ToolMenu id="science" open={openMenu === 'science'} {...menuProps} icon={<FlaskConical size={14} />} label="Diagrams" title="Graphs, diagrams, molecules and more" width={230}>
+          <ToolMenu id="science" open={openMenu === 'science'} {...menuProps} icon={<FlaskConical size={14} />} label="Diagrams" title="Diagrams, molecules and more" width={230}>
             <InsertList groups={[{ items: scienceItems, docs: 'diagrams' }]} onClose={closeMenu} />
           </ToolMenu>
         )}

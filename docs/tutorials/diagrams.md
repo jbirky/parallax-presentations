@@ -5,7 +5,7 @@ The diagram editor lets you create flowcharts, system diagrams, and other schema
 ## Opening the diagram editor
 
 1. Open **Diagrams** in the toolbar (or **Insert › Diagrams** in the menu bar).
-2. Select **Diagram**.
+2. Select **Basic diagram**.
 
 The same menu has the other diagram tools:
 
