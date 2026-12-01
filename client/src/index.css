@@ -1049,6 +1049,15 @@ sup[data-cite] { font-weight: 700; }
 .lp-frame { overflow: hidden; background: #000; box-shadow: var(--lp-frame-shadow); }
 .lp-hint { display: flex; align-items: center; gap: 10px; margin-top: 28px; font-size: 14px; color: var(--lp-faint); }
 .lp-hint i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--lp-red); }
+/* On a wide screen, the words beside the live deck, so its sliders show
+   without scrolling; the headline smaller, to fit its column (the longest
+   subject, "human biomechanics.", is about 9.7em) */
+@media (min-width: 1100px) {
+  .lp-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 56px; padding-block: clamp(40px, 5vw, 64px) clamp(56px, 6vw, 80px); }
+  .lp-hero h1 { font-size: clamp(38px, 3.35vw, 54px); }
+  .lp-hero .lp-stage { margin-top: 0; }
+  .lp-hero .lp-hint { margin-top: 16px; }
+}
 /* A deck drawn at 960 × 540, scaled to fit (SlideFrame) */
 .lp-slide { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; overflow: hidden; }
 .lp-slide iframe { position: absolute; left: 0; top: 0; width: 960px; height: 540px; border: 0; transform-origin: 0 0; transform: scale(var(--s, 1)); }
@@ -1283,6 +1292,25 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-compare td.us { font-weight: 600; }
 .lp-compare tbody tr:last-child > * { border-bottom: 0; }
 .lp-compare-note { margin-top: 24px; font-size: 15px; color: var(--lp-faint); }
+/* The tool's name in each cell, shown only when the table becomes a card a feature */
+.lp-compare-tool { display: none; }
+/* On a phone, a card a feature: its name, then Parallax, then the rest, each
+   with the tool's name, rather than a table scrolled sideways past Parallax */
+@media (max-width: 720px) {
+  .lp-compare { overflow: visible; }
+  .lp-compare table { min-width: 0; font-size: 14px; }
+  .lp-compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .lp-compare tbody { display: block; }
+  .lp-compare tr { display: flex; flex-direction: column; gap: 6px; padding: 16px 0; border-bottom: 1px solid var(--lp-line); }
+  .lp-compare tbody tr:last-child { border-bottom: 0; }
+  .lp-compare tbody th, .lp-compare td { width: auto; padding: 0; border: 0; }
+  .lp-compare tbody th { order: -2; font-size: 16px; }
+  .lp-compare td { display: grid; grid-template-columns: 10px minmax(7.5em, 38%) 1fr; gap: 0 10px; align-items: baseline; }
+  .lp-compare td::before { margin: 0; align-self: center; }
+  .lp-compare td.us { order: -1; padding: 8px 10px; }
+  .lp-compare-tool { display: block; color: var(--lp-faint); }
+  .lp-compare td.us .lp-compare-tool { color: inherit; opacity: 0.7; }
+}
 
 /* Practice Talk to try (components/landing/PracticeDemo.jsx), drawn as the
    practice window's timer and summary (utils/practice.js) */
@@ -1550,6 +1578,11 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-agent > p { font-size: 15px; line-height: 1.5; }
 .lp-agent pre { margin: 4px 0 0; padding: 14px 16px; font: 13px/1.65 var(--lp-mono); color: var(--lp-strong); white-space: pre; overflow-x: auto;
   background: color-mix(in srgb, var(--lp-strong) 7%, transparent); border-left: 3px solid var(--lp-blue); }
+/* A command or address (CopyCode): wrapped rather than cut off, with a copy button */
+.lp-copycode { position: relative; min-width: 0; }
+.lp-agent .lp-copycode pre { white-space: pre-wrap; overflow-wrap: anywhere; padding-right: 48px; }
+.lp-copycode button { position: absolute; top: 12px; right: 8px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; color: var(--lp-strong); background: transparent; border: 1px solid var(--lp-edge); cursor: pointer; }
+.lp-copycode button:hover { border-color: var(--lp-strong); background: color-mix(in srgb, var(--lp-strong) 8%, transparent); }
 .lp-agent .lp-quiet { margin-top: auto; padding-top: 4px; }
 .lp-plan-row { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: auto; padding-top: 8px; }
 /* A plan that can't be bought yet: its button says Coming soon and does nothing */

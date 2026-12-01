@@ -21,7 +21,7 @@
 // has analytics set up.
 
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
-import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Copy, Menu, Moon, Sun, X } from 'lucide-react'
 import DocsPage from '../components/DocsPage'
 import BetaBadge from '../components/BetaBadge'
 import Mark, { Wordmark } from '../components/ParallaxMark'
@@ -191,6 +191,22 @@ const AGENT_WAYS = [
   },
 ]
 const AGENTS_TUTORIAL = '#docs/tutorials/ai-agents'
+
+// A command or address to paste, wrapping rather than clipped, with a copy button
+function CopyCode({ text, label }) {
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1600) } catch { /* the text is shown to select */ }
+  }
+  return (
+    <div className="lp-copycode">
+      <pre><code>{text}</code></pre>
+      <button type="button" onClick={copy} aria-label={copied ? 'Copied' : `Copy ${label}`} title={copied ? 'Copied' : 'Copy'}>
+        {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+      </button>
+    </div>
+  )
+}
 
 // Words whose red and blue copies sit at two depths behind the ink, so they
 // shift against the pointer (usePointerDepth): the red, farthest back, most,
@@ -469,11 +485,13 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
           </section>
         ) : (<>
           <header className="lp-hero lp-wrap" id="top">
-            <div className="lp-eyebrow">Slides for research talks, lectures, and technical ideas</div>
-            <h1>Create interactive slides&nbsp;for<br /><ParallaxWords><RotatingWord />.</ParallaxWords></h1>
-            <div className="lp-ctas">
-              {tryIt('hero')}
-              <button type="button" className="lp-btn ghost" onClick={() => { track('see-examples'); goTo('examples') }}>See the examples</button>
+            <div className="lp-hero-text">
+              <div className="lp-eyebrow">Slides for research talks, lectures, and technical ideas</div>
+              <h1>Create interactive slides&nbsp;for<br /><ParallaxWords><RotatingWord />.</ParallaxWords></h1>
+              <div className="lp-ctas">
+                {tryIt('hero')}
+                <button type="button" className="lp-btn ghost" onClick={() => { track('see-examples'); goTo('examples') }}>See the examples</button>
+              </div>
             </div>
             <div className="lp-stage">
               <div className="lp-frame">
@@ -552,7 +570,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                 <table>
                   <thead><tr><th scope="col"><span className="lp-label">Feature</span></th>{COMPARED.map((t, i) => <th scope="col" key={t} className={i === COMPARED.length - 1 ? 'us' : undefined}>{t}</th>)}</tr></thead>
                   <tbody>{COMPARISON.map(([name, ...cells]) => (
-                    <tr key={name}><th scope="row">{name}</th>{cells.map(([mark, words], i) => <td key={i} className={`${mark}${i === cells.length - 1 ? ' us' : ''}`}>{words}</td>)}</tr>
+                    <tr key={name}><th scope="row">{name}</th>{cells.map(([mark, words], i) => <td key={i} className={`${mark}${i === cells.length - 1 ? ' us' : ''}`}><span className="lp-compare-tool">{COMPARED[i]}</span>{words}</td>)}</tr>
                   ))}</tbody>
                 </table>
               </div>
@@ -585,7 +603,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                     <div className="lp-label">{way.label}</div>
                     <h3>{way.name}</h3>
                     <p>{way.note}</p>
-                    <pre><code>{way.code(window.location.origin)}</code></pre>
+                    <CopyCode text={way.code(window.location.origin)} label={way.id === 'plugin' ? 'the commands' : 'the address'} />
                     <a className="lp-quiet" href={way.link[1]} {...(way.link[1].startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       onClick={() => track('ai-agents', { from: way.id })}>{way.link[0]}</a>
                   </div>
