@@ -1274,7 +1274,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
     linear-gradient(to left, var(--lp-bg) 30%, transparent) right center / 48px 100% no-repeat local,
     linear-gradient(to left, rgba(0, 0, 0, 0.45), transparent) right center / 16px 100% no-repeat scroll; }
 .lp-compare table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1040px; font-size: 15px; line-height: 1.4; }
-.lp-compare th, .lp-compare td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--lp-line); }
+.lp-compare th, .lp-compare td { padding: 14px 13px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--lp-line); }
 .lp-compare thead th { padding-block: 16px; font-weight: 600; color: var(--lp-strong); }
 .lp-compare thead th .lp-label { color: var(--lp-faint); }
 .lp-compare thead th + th { width: 12.5%; }
@@ -1291,7 +1291,13 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-compare .us { color: var(--lp-bg); background: var(--lp-strong); border-bottom-color: color-mix(in srgb, var(--lp-bg) 16%, var(--lp-strong)); }
 .lp-compare td.us { font-weight: 600; }
 .lp-compare tbody tr:last-child > * { border-bottom: 0; }
-.lp-compare-note { margin-top: 24px; font-size: 15px; color: var(--lp-faint); }
+/* What Parallax imports and exports, under the comparison: a row of formats each */
+.lp-formats { display: grid; gap: 14px; margin: 28px 0 0; }
+.lp-formats > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 20px; }
+.lp-formats dt { flex: none; width: 6.5em; }
+.lp-formats dd { flex: 1 1 400px; margin: 0; }
+.lp-formats ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.lp-formats li { padding: 5px 11px; font-size: 14px; color: var(--lp-strong); border: 1px solid var(--lp-edge); }
 /* A cell's longer answer: an info mark showing it above, on hover or focus */
 .lp-info { position: relative; display: inline-flex; margin-left: 6px; vertical-align: -2px; color: var(--lp-faint); cursor: help; outline: none; }
 .lp-compare td.us .lp-info { color: color-mix(in srgb, var(--lp-bg) 60%, transparent); }

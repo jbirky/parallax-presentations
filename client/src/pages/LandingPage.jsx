@@ -45,17 +45,22 @@ const COMPARISON = [
   ['Visual editor', ['y', 'Yes'], ['y', 'Yes'], ['y', 'Yes'], ['y', 'Yes, on cards it lays out for you'], ['n', 'No, you write source'], ['n', 'No, you write source']],
   ['Collaborative editing', ['y', 'Yes, live'], ['y', 'Yes, live'], ['y', 'Yes, live'], ['y', 'Yes, live'], ['p', 'Through Overleaf'], ['n', 'No']],
   ['AI collaboration', ['y', 'Claude, ChatGPT and other MCP apps build and edit slides with you, live'], ['y', 'Copilot in PowerPoint, Gemini in Slides'], ['y', 'Canva AI and Magic Studio, in the app'], ['y', 'Writes and redesigns a deck from a prompt'], ['p', 'An AI can write the LaTeX source'], ['p', 'An AI can write the code']],
+  ['Bring your own AI model', ['y', 'Any MCP app: Claude, ChatGPT, or your own agent'], ['n', 'Copilot or Gemini only'], ['n', 'Canva’s own AI only'], ['n', 'Gamma’s own AI only'], ['p', 'Any AI can write the LaTeX source'], ['p', 'Any AI can write the code']],
   ['LaTeX math', ['y', 'Yes'], ['p', 'Partly, in PowerPoint’s equation editor'], ['p', 'Through an add-on app'], ['y', 'Yes, in KaTeX math blocks'], ['y', 'Yes'], ['y', 'Yes, with its math plugin']],
   ['Citations from BibTeX', ['y', 'From BibTeX or Zotero'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['y', 'Yes'], ['n', 'Not built in']],
   ['Charts from live data', ['y', 'Yes, on a schedule'], ['p', 'Partly, from linked spreadsheets'], ['p', 'From Google Sheets, imported by hand'], ['p', 'From Google Sheets, synced by hand'], ['n', 'No, fixed when compiled'], ['p', 'If you code it']],
   ['Interactive graphs and diagrams', ['y', 'Built in'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['p', 'If you code it']],
   ['Embed HTML or JavaScript', ['y', 'Yes'], ['n', 'No'], ['p', 'Embeds from supported sites, not your own code'], ['p', 'Embeds web pages, not your own code'], ['n', 'No'], ['y', 'Yes']],
   ['Git history', ['y', 'Push to GitHub'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['p', 'Git, by hand'], ['p', 'Git, by hand']],
-  ['Export to PowerPoint', ['y', 'Yes'], ['y', 'Yes'], ['y', 'Yes'], ['y', 'Yes'], ['n', 'No'], ['n', 'No']],
   ['Open source, runs on your server', ['y', 'Yes'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['y', 'Yes'], ['y', 'Yes']],
 ]
 const COMPARED = ['Parallax', 'PowerPoint, Google Slides', 'Canva', 'Gamma', 'LaTeX Beamer', 'reveal.js']
 const MARK_WORDS = { y: 'Yes', n: 'No', p: 'Partly' }
+// What Parallax reads and writes, under the comparison
+const FORMATS = [
+  ['Imports', ['PowerPoint (.pptx)', 'LaTeX Beamer (.tex)', 'PDF pages', 'matplotlib figures (SVG, PDF)', 'BibTeX (.bib)', 'Data (CSV, TSV, JSON)']],
+  ['Exports', ['PDF', 'PowerPoint (.pptx)', 'HTML', 'Offline HTML', 'GitHub Pages']],
+]
 
 // A comparison cell: Yes, No or Partly, and when there's more to say, an info
 // mark that shows it on hover or focus (a tap, on a phone)
@@ -595,7 +600,14 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                   ))}</tbody>
                 </table>
               </div>
-              <p className="lp-compare-note">Coming from Beamer? File › Import › LaTeX Beamer… turns a .tex talk into slides you can edit.</p>
+              <dl className="lp-formats">
+                {FORMATS.map(([what, list]) => (
+                  <div key={what}>
+                    <dt className="lp-label">{what}</dt>
+                    <dd><ul>{list.map(f => <li key={f}>{f}</li>)}</ul></dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </section>
 

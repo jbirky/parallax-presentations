@@ -420,6 +420,10 @@ describe('what sets Parallax apart', () => {
     expect([...bib.querySelectorAll('td .lp-compare-answer')].map(a => a.firstChild.textContent)).toEqual(['Yes', 'No', 'No', 'No', 'Yes', 'No'])
     expect(bib.querySelector('td.us .lp-info').getAttribute('aria-label')).toBe('From BibTeX or Zotero')
     expect(bib.querySelectorAll('td')[1].querySelector('.lp-info')).toBeNull()
+    // What it imports and exports, under the table rather than a row of it
+    expect(el.querySelector('#compare tbody').textContent).not.toMatch(/Export to PowerPoint/)
+    expect([...el.querySelectorAll('.lp-formats dt')].map(dt => dt.textContent)).toEqual(['Imports', 'Exports'])
+    expect(el.querySelector('.lp-formats').textContent).toMatch(/LaTeX Beamer \(\.tex\)/)
   })
 })
 
