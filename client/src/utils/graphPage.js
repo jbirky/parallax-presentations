@@ -151,16 +151,19 @@ export function setGraphDataSource(fn) {
 // The runtime, parser, field numerics and 3D drawing as source, made once
 let pageCode = null
 
-// Columns a deck's graphs plot, written into the deck once however many graphs
-// (or a graph's pages, in print) plot them. A graph's page is given its rows
-// whole, since its frame may not be able to reach the deck's page, so the
-// deck puts its columns in before the frame loads (graphColumnsHtml). Short
-// ones stay in the graph's page.
+// What a deck's graphs share, written into the deck once: the code above,
+// with two graphs or more (or a graph's pages, in print), and the columns they
+// plot. A graph's page has all of it, since its frame may not be able to reach
+// the deck's page, so the deck puts it in before the frame loads
+// (graphSharedHtml). Short columns stay in the graph's page.
 const SHARED_LENGTH = 100
-const COLUMNS_MARK = '<!--graph-columns-->'
-export function graphColumns() {
+const COLUMNS_MARK = '<!--graph-columns-->', CODE_MARK = '/*graph-code*/'
+// slides: the deck's, or a print's pages' slides, one for each page
+export function graphShared(slides) {
   const numbers = new Map()
+  const graphs = (slides || []).reduce((n, s) => n + (s?.elements || []).filter(el => el.type === 'graph').length, 0)
   return {
+    code: graphs > 1,
     size: () => numbers.size,
     values: () => [...numbers.keys()],
     // The column's number: the same array has the same one
@@ -187,28 +190,32 @@ function shareRows(config, columns) {
   return shared.length ? { config: { ...config, data }, shared } : { config, shared }
 }
 
-// A graph's iframe attributes: its page, or with shared columns (`columns`,
-// from graphColumns()) its page for the deck to finish
-export function graphFrameAttrs(el, opts = {}, columns = null) {
+// A graph's iframe attributes: its page, or with anything shared (`parts`,
+// from graphShared()) its page for the deck to finish
+export function graphFrameAttrs(el, opts = {}, parts = null) {
   const attr = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
-  const { html, shared } = graphPage(el, opts, columns)
-  if (!shared.length) return `srcdoc="${attr(html)}"`
+  const { html, shared } = graphPage(el, opts, parts)
+  if (!shared.length && !parts?.code) return `srcdoc="${attr(html)}"`
   return `data-graph-page="${attr(html)}" data-graph-columns="${[...new Set(shared.map(s => s[2]))].join(' ')}"`
 }
 
-// After the slides: the columns, and what puts them in the graphs' pages
-export function graphColumnsHtml(columns) {
-  if (!columns.size()) return ''
+// After the slides: what the graphs share, and what puts it in their pages
+export function graphSharedHtml(parts) {
+  if (!parts.size() && !parts.code) return ''
   // In a <script>: no "</script>" or "<!--" can come from the data
-  const tags = columns.values().map((values, n) => `  <script type="application/json" id="pp-graph-column-${n}">${JSON.stringify(values).replace(/</g, '\\u003c')}</script>\n`).join('')
-  return `\n${tags}  <script>
-    document.querySelectorAll('iframe[data-graph-columns]').forEach(function (frame) {
-      var columns = frame.getAttribute('data-graph-columns').split(' ').map(function (n) {
+  const code = parts.code ? `  <script type="text/plain" id="pp-graph-code">${graphCode()}</script>\n` : ''
+  const tags = parts.values().map((values, n) => `  <script type="application/json" id="pp-graph-column-${n}">${JSON.stringify(values).replace(/</g, '\\u003c')}</script>\n`).join('')
+  return `\n${code}${tags}  <script>
+    document.querySelectorAll('iframe[data-graph-page]').forEach(function (frame) {
+      var columns = frame.getAttribute('data-graph-columns').split(' ').filter(Boolean).map(function (n) {
         return n + ':' + document.getElementById('pp-graph-column-' + n).textContent;
       });
       var page = frame.getAttribute('data-graph-page');
       frame.removeAttribute('data-graph-page');
       frame.removeAttribute('data-graph-columns');
+      // The code first: a column may have its mark as text
+      var code = document.getElementById('pp-graph-code');
+      if (code) page = page.replace('${CODE_MARK}', function () { return code.textContent; });
       frame.setAttribute('srcdoc', page.replace('${COLUMNS_MARK}', function () { return '<script>var graphColumns={' + columns.join(',') + '}<\\/script>'; }));
     });
   </script>`
@@ -218,21 +225,25 @@ export function graphPageHtml(el, opts = {}) {
   return graphPage(el, opts, null).html
 }
 
-function graphPage(el, opts, columns) {
-  const whole = graphConfig(el, opts)
-  const { config, shared } = columns ? shareRows(whole, columns) : { config: whole, shared: [] }
+function graphCode() {
   if (!pageCode) {
     // Its own code has no "</script" or "<!--", and a minifier can't make one
     // that ends the script: in code, "<!--" is "< !--"; in a string, "<\/" is "</"
     pageCode = `(${graphRuntime.toString()})((${createMathParser.toString()})(), (${graphFields.toString()})(), (${graph3d.toString()})(), `
       .replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '< !--')
   }
+  return pageCode
+}
+
+function graphPage(el, opts, parts) {
+  const whole = graphConfig(el, opts)
+  const { config, shared } = parts ? shareRows(whole, parts) : { config: whole, shared: [] }
   // What people typed can't end the script either: every < is \u003c
   const json = v => JSON.stringify(v).replace(/</g, '\\u003c')
   const given = shared.length
     ? `(function(c,s){s.forEach(function(p){c.data[p[0]][p[1]]=graphColumns[p[2]]});return c})(${json(config)},${json(shared)})`
     : json(config)
-  const code = `${pageCode}${given});`
+  const code = `${parts?.code ? CODE_MARK : graphCode()}${given});`
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent;-webkit-user-select:none;user-select:none}</style></head><body>${shared.length ? COLUMNS_MARK : ''}<script>${code}</script></body></html>`
   return { html, shared }
 }

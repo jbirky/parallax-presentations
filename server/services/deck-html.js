@@ -12053,9 +12053,12 @@ var dataSource = null;
 var pageCode = null;
 var SHARED_LENGTH = 100;
 var COLUMNS_MARK = "<!--graph-columns-->";
-function graphColumns() {
+var CODE_MARK = "/*graph-code*/";
+function graphShared(slides) {
   const numbers = /* @__PURE__ */ new Map();
+  const graphs = (slides || []).reduce((n, s) => n + (s?.elements || []).filter((el) => el.type === "graph").length, 0);
   return {
+    code: graphs > 1,
     size: () => numbers.size,
     values: () => [...numbers.keys()],
     // The column's number: the same array has the same one
@@ -12078,38 +12081,46 @@ function shareRows(config, columns) {
   }
   return shared.length ? { config: { ...config, data }, shared } : { config, shared };
 }
-function graphFrameAttrs(el, opts = {}, columns = null) {
+function graphFrameAttrs(el, opts = {}, parts = null) {
   const attr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-  const { html, shared } = graphPage(el, opts, columns);
-  if (!shared.length) return `srcdoc="${attr(html)}"`;
+  const { html, shared } = graphPage(el, opts, parts);
+  if (!shared.length && !parts?.code) return `srcdoc="${attr(html)}"`;
   return `data-graph-page="${attr(html)}" data-graph-columns="${[...new Set(shared.map((s) => s[2]))].join(" ")}"`;
 }
-function graphColumnsHtml(columns) {
-  if (!columns.size()) return "";
-  const tags = columns.values().map((values, n) => `  <script type="application/json" id="pp-graph-column-${n}">${JSON.stringify(values).replace(/</g, "\\u003c")}</script>
+function graphSharedHtml(parts) {
+  if (!parts.size() && !parts.code) return "";
+  const code2 = parts.code ? `  <script type="text/plain" id="pp-graph-code">${graphCode()}</script>
+` : "";
+  const tags = parts.values().map((values, n) => `  <script type="application/json" id="pp-graph-column-${n}">${JSON.stringify(values).replace(/</g, "\\u003c")}</script>
 `).join("");
   return `
-${tags}  <script>
-    document.querySelectorAll('iframe[data-graph-columns]').forEach(function (frame) {
-      var columns = frame.getAttribute('data-graph-columns').split(' ').map(function (n) {
+${code2}${tags}  <script>
+    document.querySelectorAll('iframe[data-graph-page]').forEach(function (frame) {
+      var columns = frame.getAttribute('data-graph-columns').split(' ').filter(Boolean).map(function (n) {
         return n + ':' + document.getElementById('pp-graph-column-' + n).textContent;
       });
       var page = frame.getAttribute('data-graph-page');
       frame.removeAttribute('data-graph-page');
       frame.removeAttribute('data-graph-columns');
+      // The code first: a column may have its mark as text
+      var code = document.getElementById('pp-graph-code');
+      if (code) page = page.replace('${CODE_MARK}', function () { return code.textContent; });
       frame.setAttribute('srcdoc', page.replace('${COLUMNS_MARK}', function () { return '<script>var graphColumns={' + columns.join(',') + '}<\\/script>'; }));
     });
   </script>`;
 }
-function graphPage(el, opts, columns) {
-  const whole = graphConfig(el, opts);
-  const { config, shared } = columns ? shareRows(whole, columns) : { config: whole, shared: [] };
+function graphCode() {
   if (!pageCode) {
     pageCode = `(${graphRuntime.toString()})((${createMathParser.toString()})(), (${graphFields.toString()})(), (${graph3d.toString()})(), `.replace(/<\/(script)/gi, "<\\/$1").replace(/<!--/g, "< !--");
   }
+  return pageCode;
+}
+function graphPage(el, opts, parts) {
+  const whole = graphConfig(el, opts);
+  const { config, shared } = parts ? shareRows(whole, parts) : { config: whole, shared: [] };
   const json = (v) => JSON.stringify(v).replace(/</g, "\\u003c");
   const given = shared.length ? `(function(c,s){s.forEach(function(p){c.data[p[0]][p[1]]=graphColumns[p[2]]});return c})(${json(config)},${json(shared)})` : json(config);
-  const code2 = `${pageCode}${given});`;
+  const code2 = `${parts?.code ? CODE_MARK : graphCode()}${given});`;
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent;-webkit-user-select:none;user-select:none}</style></head><body>${shared.length ? COLUMNS_MARK : ""}<script>${code2}</script></body></html>`;
   return { html, shared };
 }
@@ -50228,7 +50239,7 @@ function generateRevealHTML(presentation, opts = {}) {
   const customFonts = (opts.customFonts || []).filter(Boolean);
   const pluginSandbox = opts.pluginSandbox || ((el) => plugin_registry_default.sandboxFor(el));
   const deckData = deckDataOf(presentation, opts);
-  const graphCols = graphColumns();
+  const graphParts = graphShared(presentation.slides);
   const offersData = !!(deckData?.datasets?.list?.length && hasEmbeds(presentation));
   const seenGroups = /* @__PURE__ */ new Set();
   const totalNumberedSlides = (presentation.slides || []).filter((s) => {
@@ -50366,7 +50377,7 @@ function generateRevealHTML(presentation, opts = {}) {
         return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}"><iframe srcdoc="${srcdoc}" style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" data-html-embed="${String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "")}"></iframe></div>`;
       }
       if (el.type === "graph") {
-        const page = graphFrameAttrs(el, { ...deckData?.graphs ? { data: deckData.graphs[el.id] || null } : {}, rowsOver: presentedPollRows(el, polls, pollMode), stability: palette }, graphCols);
+        const page = graphFrameAttrs(el, { ...deckData?.graphs ? { data: deckData.graphs[el.id] || null } : {}, rowsOver: presentedPollRows(el, polls, pollMode), stability: palette }, graphParts);
         const graphId = String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "");
         return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}"><iframe ${page} data-graph-id="${graphId}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="Graph"></iframe></div>`;
       }
@@ -50832,7 +50843,7 @@ ${offersData ? deckDatasetsScript(deckData.datasets) : ""}${hasHtmlEmbeds(presen
     <div class="slides">
 ${slidesHtml}
     </div>
-  </div>${graphColumnsHtml(graphCols)}
+  </div>${graphSharedHtml(graphParts)}
   <button id="fs-btn" title="Enter fullscreen (F)" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">&#x26F6; Fullscreen</button>
   <button id="overview-toggle" title="Slide overview (G)">&#x25A6; Overview</button>
   <div id="overview-panel"><div class="ov-header"><span>Slides</span><span id="ov-count"></span></div><div class="ov-body ${sanitizeAttr(presentation.overviewLayout || "linear")}" id="ov-body"></div></div>
