@@ -514,10 +514,6 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
             <div className="lp-hero-text">
               <div className="lp-eyebrow">Slides for research talks, lectures, and technical ideas</div>
               <h1>Create interactive slides&nbsp;for<br /><ParallaxWords><RotatingWord />.</ParallaxWords></h1>
-              <div className="lp-ctas">
-                {tryIt('hero')}
-                <button type="button" className="lp-btn ghost" onClick={() => { track('see-examples'); goTo('examples') }}>See the examples</button>
-              </div>
             </div>
             <div className="lp-stage">
               <div className="lp-frame">

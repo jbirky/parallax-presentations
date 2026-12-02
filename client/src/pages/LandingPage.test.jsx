@@ -29,10 +29,11 @@ const cards = () => [...el.querySelectorAll('.lp-card h3')].map(h => h.textConte
 const button = text => [...el.querySelectorAll('button')].find(b => b.textContent.startsWith(text))
 
 describe('the landing page', () => {
-  it('opens with a live deck and a way in without an account', async () => {
+  it('opens with a live deck, no buttons above it, and a way in without an account below', async () => {
     await mount()
     expect(el.querySelector('.lp-hero iframe').getAttribute('src')).toBe('/examples/hero/deck')
-    expect(el.querySelector('.lp-ctas a').getAttribute('href')).toBe('/try')
+    expect(el.querySelector('.lp-hero .lp-ctas')).toBeNull()
+    expect(el.querySelector('.lp-cta .lp-ctas a').getAttribute('href')).toBe('/try')
     expect(el.querySelector('.lp-fine').textContent).toContain('Jess Birky')
     expect(el.querySelector('.lp-support a').getAttribute('href')).toBe('mailto:support@parallax-presentations.com')
   })
@@ -223,7 +224,7 @@ describe('the landing page', () => {
     await mount()
     expect(startAnalytics).toHaveBeenCalled()
     await act(async () => el.querySelector('.lp-ctas a').click())
-    expect(track).toHaveBeenLastCalledWith('try', { from: 'hero' })
+    expect(track).toHaveBeenLastCalledWith('try', { from: 'cta' })
     await act(async () => button('Chemistry').click())
     expect(track).toHaveBeenLastCalledWith('filter', { field: 'Chemistry' })
     await act(async () => el.querySelector('.lp-card').click())
