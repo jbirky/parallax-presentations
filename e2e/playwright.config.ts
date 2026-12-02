@@ -28,8 +28,9 @@ export default defineConfig({
   forbidOnly: CI,
   retries: 0,
   workers: CI ? 4 : undefined,
-  // Edge's first start on a Windows runner can take over 30 s
-  timeout: process.platform === 'win32' ? 90_000 : 30_000,
+  // The macOS and Windows runners are slow: Edge's first start can take over
+  // 30 s, as can an iPhone going through a deck's slides
+  timeout: process.platform === 'linux' ? 30_000 : 90_000,
   reporter: CI
     ? [['list'], ['github'], ['html', { open: 'never', outputFolder: 'playwright-report' }]]
     : [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
