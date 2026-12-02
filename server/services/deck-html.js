@@ -12252,6 +12252,22 @@ function embedRuntime(win, init) {
   });
   if (prev.datasets) api.datasets = prev.datasets;
   win.parallax = Object.freeze(api);
+  function empty() {
+    return !win.innerWidth || !win.innerHeight;
+  }
+  var ranEmpty = empty();
+  if (win.document && win.document.readyState === "loading") win.document.addEventListener("DOMContentLoaded", function() {
+    ranEmpty = ranEmpty || empty();
+  });
+  win.addEventListener("resize", function() {
+    if (ranEmpty && !empty()) {
+      ranEmpty = false;
+      try {
+        win.location.reload();
+      } catch (e) {
+      }
+    }
+  });
   try {
     win.parent.postMessage({ source: "parallax-embed", type: "hello" }, "*");
   } catch (e) {
