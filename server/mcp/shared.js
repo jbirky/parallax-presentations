@@ -22725,11 +22725,24 @@ var SH = harmonicsCore();
 function harmonicsRuntime(SH2) {
   var PI = Math.PI, DEG = PI / 180;
   var GL = /* @__PURE__ */ function() {
-    var cv = null, gl = null, prog = null, U2 = {}, failed = false;
+    var cv = null, gl = null, prog = null, U2 = {};
+    var RETRY = [100, 250, 500, 1e3, 2e3], tries = 0, retryAt = 0, failed = false, drew = false;
     var VS = "#version 300 es\nin vec3 aPos; in vec3 aNor; in vec2 aVal;\nuniform mat4 uView, uProj;\nout vec3 vN; out vec3 vV; out vec2 vVal;\nvoid main() { vec4 p = uView * vec4(aPos, 1.0); vV = p.xyz; vN = mat3(uView) * aNor; vVal = aVal; gl_Position = uProj * p; }";
     var FS2 = "#version 300 es\nprecision highp float;\nin vec3 vN; in vec3 vV; in vec2 vVal;\nuniform int uMode; uniform vec3 uPos, uNeg, uMid, uSolid, uNodeCol, uZero;\nuniform float uLit, uNodes, uHue0, uL, uC;\nout vec4 o;\nvec3 lin(vec3 c) { return pow(c, vec3(2.2)); }\nvec3 oklch(float L, float C, float h) {\n  float a = C * cos(h), b = C * sin(h);\n  float l_ = L + 0.3963377774 * a + 0.2158037573 * b, m_ = L - 0.1055613458 * a - 0.0638541728 * b, s_ = L - 0.0894841775 * a - 1.2914855480 * b;\n  float l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_;\n  return clamp(vec3(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s), 0.0, 1.0);\n}\nvoid main() {\n  float re = vVal.x, im = vVal.y; vec3 col;\n  if (uMode == 0) col = lin(re >= 0.0 ? uPos : uNeg);\n  else if (uMode == 1) { float t = clamp(re, -1.0, 1.0); col = mix(lin(uMid), lin(t >= 0.0 ? uPos : uNeg), pow(abs(t), 0.8)); }\n  else if (uMode == 2 || uMode == 3) {\n    col = oklch(uL, uC, uHue0 + atan(im, re));\n    if (uMode == 3) col = mix(lin(uZero), col, smoothstep(0.0, 0.55, length(vVal)));\n  }\n  else if (uMode == 5) col = mix(lin(uMid), lin(uPos), pow(clamp(re, 0.0, 1.0), 0.8));\n  else col = lin(uSolid);\n  if (uNodes > 0.0) {\n    float q = (uMode == 2 || uMode == 3) ? length(vVal) : re;\n    float d = abs(q) / max(fwidth(q), 1e-7);\n    col = mix(col, lin(uNodeCol), (1.0 - smoothstep(uNodes * 0.5, uNodes * 0.5 + 1.0, d)) * 0.9);\n  }\n  if (uLit > 0.0) {\n    vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;\n    vec3 v = normalize(-vV), L1 = normalize(vec3(-0.45, 0.7, 0.6)), L2 = normalize(vec3(0.75, -0.25, 0.45));\n    float d1 = max(dot(n, L1), 0.0), d2 = max(dot(n, L2), 0.0);\n    float sp = pow(max(dot(n, normalize(L1 + v)), 0.0), 56.0);\n    vec3 shaded = col * (0.34 + 0.6 * d1 + 0.16 * d2) + vec3(0.2 * sp);\n    col = mix(col, shaded, uLit);\n  }\n  o = vec4(pow(col, vec3(1.0 / 2.2)), 1.0);\n}";
+    function again() {
+      if (tries >= RETRY.length) failed = true;
+      else retryAt = Date.now() + RETRY[tries++];
+    }
+    function drop() {
+      gl = null;
+      prog = null;
+      meshesLost();
+      if (!drew) again();
+    }
     function init() {
-      if (gl || failed) return !!gl;
+      if (gl && gl.isContextLost()) drop();
+      if (gl) return true;
+      if (failed || Date.now() < retryAt) return false;
       try {
         cv = document.createElement("canvas");
         cv.width = 16;
@@ -22754,16 +22767,18 @@ function harmonicsRuntime(SH2) {
         ["uView", "uProj", "uMode", "uPos", "uNeg", "uMid", "uSolid", "uNodeCol", "uZero", "uLit", "uNodes", "uHue0", "uL", "uC"].forEach(function(n) {
           U2[n] = gl.getUniformLocation(prog, n);
         });
-        cv.addEventListener("webglcontextlost", function(e) {
-          e.preventDefault();
-          gl = null;
-          prog = null;
-          meshesLost();
+        drew = false;
+        var mine = gl;
+        cv.addEventListener("webglcontextlost", function() {
+          if (gl === mine) drop();
         });
         return true;
       } catch (e) {
-        failed = true;
+        var lost = gl ? gl.isContextLost() : typeof WebGL2RenderingContext !== "undefined";
         gl = null;
+        prog = null;
+        if (lost) again();
+        else failed = true;
         return false;
       }
     }
@@ -22850,6 +22865,12 @@ function harmonicsRuntime(SH2) {
         gl.disable(gl.SCISSOR_TEST);
       });
       gl.bindVertexArray(null);
+      if (gl.isContextLost()) {
+        drop();
+        return false;
+      }
+      drew = true;
+      tries = 0;
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, W2, H);
@@ -22857,7 +22878,9 @@ function harmonicsRuntime(SH2) {
       ctx.restore();
       return true;
     }
-    return { init, mesh, update, free, valid, render };
+    return { init, mesh, update, free, valid, render, failed: function() {
+      return failed;
+    } };
   }();
   function perspective(fovy, aspect, near, far) {
     var f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
@@ -23523,6 +23546,7 @@ function harmonicsRuntime(SH2) {
         st.from = null;
       }
       var ok = draw(canvas, st.pic, { w, h, dpr, t, turn: st.turn, tilt: st.tilt, from: st.from, u, fromTurn: st.fromTurn, fromTilt: st.fromTilt });
+      if (ok === false && !GL.failed()) return false;
       if (ok === false && !st.broken) {
         st.broken = true;
         note.textContent = "Drawing this needs WebGL 2, which this browser has turned off.";
@@ -23539,7 +23563,16 @@ function harmonicsRuntime(SH2) {
       if (visible() && (st.dirty || st.from || moving())) {
         if (render(moving() ? (now() - st.t0) / 1e3 : 0)) st.dirty = false;
       }
-      if (mode !== "static") st.raf = win.requestAnimationFrame(loop);
+      if (mode !== "static") {
+        st.raf = win.requestAnimationFrame(loop);
+        return;
+      }
+      clearTimeout(st.timer);
+      if (waiting()) st.timer = setTimeout(loop, 100);
+      else if (st.done) destroy();
+    }
+    function waiting() {
+      return mode === "static" && st.dirty && root.isConnected && root.clientWidth > 0 && !GL.failed();
     }
     var drag = null;
     function onDown(e) {
@@ -23586,6 +23619,18 @@ function harmonicsRuntime(SH2) {
       if (mode === "static") loop();
     }) : null;
     if (ro) ro.observe(root);
+    function destroy() {
+      st.gone = true;
+      if (st.raf) win.cancelAnimationFrame(st.raf);
+      clearTimeout(st.timer);
+      if (ro) ro.disconnect();
+      canvas.removeEventListener("pointerdown", onDown);
+      canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerup", onUp);
+      canvas.removeEventListener("pointercancel", onUp);
+      freePicture(st.pic);
+      freePicture(st.from);
+    }
     show(step, false);
     if (mode === "static") loop();
     else st.raf = win.requestAnimationFrame(loop);
@@ -23622,15 +23667,8 @@ function harmonicsRuntime(SH2) {
         return { step, turn: st.turn, tilt: st.tilt, morphing: !!st.from, picture: st.pic, broken: st.broken };
       },
       destroy: function() {
-        st.gone = true;
-        if (st.raf) win.cancelAnimationFrame(st.raf);
-        if (ro) ro.disconnect();
-        canvas.removeEventListener("pointerdown", onDown);
-        canvas.removeEventListener("pointermove", onMove);
-        canvas.removeEventListener("pointerup", onUp);
-        canvas.removeEventListener("pointercancel", onUp);
-        freePicture(st.pic);
-        freePicture(st.from);
+        st.done = true;
+        if (!waiting()) destroy();
       }
     };
   }

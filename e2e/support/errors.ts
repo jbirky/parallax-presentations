@@ -14,9 +14,13 @@
 import { test as base, expect, type ConsoleMessage, type Page } from '@playwright/test'
 
 // What may be logged as an error without failing a spec: a pattern per
-// entry, with a line on why it's harmless. Keep it short; none are needed yet
-// (third-party requests are answered by keepOffline, so they log nothing).
-export const ALLOWED_ERRORS: RegExp[] = []
+// entry, with a line on why it's harmless. Keep it short (third-party requests
+// are answered by keepOffline, so they log nothing).
+export const ALLOWED_ERRORS: RegExp[] = [
+  // WebKit's own note when the GPU takes a context away, as a busy macOS
+  // runner's does; what drew with it draws again (webgl.spec.ts)
+  /^WebGL: context lost\.$/,
+]
 
 const EMPTY: Record<string, { type: string; body: string }> = {
   css: { type: 'text/css', body: '' },
