@@ -5,8 +5,10 @@
 // nightly workflow (.github/workflows/e2e-nightly.yml). A project with
 // screenshot baselines for this OS is tested against them. One without (a new
 // project, or a new OS) makes them instead, as does every project when
-// UPDATE=all, and e2e/.new-baselines is left behind so the workflow uploads
-// them for review. The functional specs run either way, and fail the run.
+// UPDATE=all. A new screenshot in a project that has the others is made too,
+// though Playwright fails the run for it. Whenever any are made,
+// e2e/.new-baselines is left behind so the workflow uploads them for review.
+// The functional specs run either way, and fail the run.
 //
 //   PROJECTS="webkit iphone" node support/run-projects.mjs
 
@@ -32,10 +34,16 @@ function run(names, extra = []) {
   return r.status ?? 1
 }
 
+const shots = path.join(e2eDir, '__screenshots__')
+const count = () => (fs.existsSync(shots) ? fs.readdirSync(shots, { recursive: true }).filter(f => f.endsWith('.png')).length : 0)
+const before = count()
+const fresh = [...made]
+
 let status = run(tested)
+if (count() > before) fresh.push('missing screenshots')
 if (made.length) {
   console.log(`\nNo baselines on ${process.platform} for ${made.join(', ')}${remake ? ' (remaking all)' : ''}: making them`)
   status = run(made, ['--update-snapshots=all']) || status
-  fs.writeFileSync(path.join(e2eDir, '.new-baselines'), made.join('\n') + '\n')
 }
+if (fresh.length) fs.writeFileSync(path.join(e2eDir, '.new-baselines'), fresh.join('\n') + '\n')
 process.exit(status)

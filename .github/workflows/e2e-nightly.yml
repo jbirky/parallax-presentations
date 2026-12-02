@@ -8,6 +8,8 @@ name: E2E nightly
 # project has none yet for its OS (a new project, or macOS and Windows at
 # first), the job makes them instead and uploads them as the artifact
 # e2e-baselines-<os>: review them, then commit them under e2e/__screenshots__.
+# New screenshots in a project that has the others are uploaded too, but fail
+# the run until they're committed.
 # Run it by hand with "update baselines" to remake them all (after a runner
 # image update moves the fonts, say).
 #

@@ -17,20 +17,7 @@ const HEAVY_SLIDES = [0, 1, 3]
 
 // Slides whose screenshot would record a bug, in the browsers given (all
 // when none are)
-//
-// A diagram's math labels are KaTeX in a foreignObject. WebKit (Safari, and
-// every browser on iOS) paints KaTeX's relatively positioned parts, which
-// subscripts and fractions use, away from the label: V_s, R_1 and V_out at
-// the top of the slide while "10 V" stays put. Their boxes are where they
-// belong, so only a picture shows it
-const MATH_LABELS = 'WebKit paints a diagram’s math labels away from their parts'
-const KNOWN_BROKEN: Record<string, { reason: string; browsers?: string[] }> = {
-  'diagrams/feynman-0': { reason: MATH_LABELS, browsers: ['webkit'] },
-  'diagrams/circuit-0': { reason: MATH_LABELS, browsers: ['webkit'] },
-  'diagrams/logic-0': { reason: MATH_LABELS, browsers: ['webkit'] },
-  'diagrams/freebody-0': { reason: MATH_LABELS, browsers: ['webkit'] },
-  'diagrams/venn-0': { reason: MATH_LABELS, browsers: ['webkit'] },
-}
+const KNOWN_BROKEN: Record<string, { reason: string; browsers?: string[] }> = {}
 
 for (const { name, deck } of fixtures()) {
   const slides = name === 'heavy' ? HEAVY_SLIDES : deck.slides.map((_, i) => i)

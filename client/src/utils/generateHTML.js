@@ -31,6 +31,7 @@ import { geometrySvg, geometryDeckHtml, geometryDeckScript, geometryStepMarkers,
 import { periodicSvg, periodicDeckHtml, periodicStepMarkers, periodicSteps, periodicStepAt, hasPeriodic, periodicDeckScript } from './periodicTable'
 import { harmonicsDeckAttrs, harmonicsStepMarkers, harmonicsSteps, harmonicsStepAt, hasHarmonics, harmonicsDeckScript, harmonicsPrintScript } from './harmonicsView'
 import { diagramDeckScript } from './diagramCore'
+import { svgLabelsScript } from './svgLabels'
 import { text3dHtml, text3dShadowFilter } from './text3d'
 import { timelineCardHtml } from './timelineCard'
 import { pollId, pollModel, pollMarkup, pollSteps, pollStepNumbers, pollStepMarkers, pollDeckHtml, pollDeckScript, pollBox } from './pollElement'
@@ -996,7 +997,7 @@ ${slidesHtml}
   <script src="${libUrl('katex', 'dist/katex.min.js')}"></script>
   <script src="${libUrl('katex', 'dist/contrib/mhchem.min.js')}"></script>
   <script>
-${ADDRESS_GUARD_SCRIPT}
+${ADDRESS_GUARD_SCRIPT}${svgLabelsScript(slidesHtml)}
     var _customTransitions = ['differential-rotation'];
     var _globalTransition = ${scriptValue(presentation.transition || 'slide')};
     var _isGlobalCustom = _customTransitions.indexOf(_globalTransition) !== -1;
@@ -1978,7 +1979,7 @@ ${pagesHtml}
   <script src="${libUrl('katex', 'dist/katex.min.js')}"></script>
   <script src="${libUrl('katex', 'dist/contrib/mhchem.min.js')}"></script>
   <script src="${libUrl('@highlightjs/cdn-assets', 'highlight.min.js')}"></script>
-  <script>${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ''}
+  <script>${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ''}${svgLabelsScript(pagesHtml)}
     window.addEventListener('load', function() {
       document.querySelectorAll('pre code').forEach(function(el) { try { hljs.highlightElement(el); } catch(e) {} });
       document.querySelectorAll('span[data-math-latex]').forEach(function(el) {

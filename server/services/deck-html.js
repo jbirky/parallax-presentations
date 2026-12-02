@@ -26897,6 +26897,68 @@ function harmonicsDeckScript() {
   return deckScript5;
 }
 
+// client/src/utils/svgLabels.js
+function svgLabelsRuntime(win) {
+  var doc = win.document, ua = win.navigator.userAgent;
+  if (!/AppleWebKit/.test(ua) || /Chrome|Chromium|Android/.test(ua) || !win.ResizeObserver || !win.MutationObserver) return;
+  var css = doc.createElement("style");
+  css.textContent = "svg[data-view-box] foreignObject>div{transition:opacity .35s ease}svg[data-view-box] .pxfx-past foreignObject>div{opacity:.34}svg[data-view-box] .pxfx-new .pxfx-fade foreignObject>div,svg[data-view-box] .pxfx-new.pxfx-v foreignObject>div{animation:pxfx-fade .35s .45s ease-out both}svg[data-view-box] .pxfx-new .pxvn-in foreignObject>div{animation:pxfx-fade .45s ease-out both}@media (prefers-reduced-motion:reduce){svg[data-view-box] foreignObject>div{animation:none!important;transition:none}}";
+  doc.head.appendChild(css);
+  function place(svg) {
+    var now = svg.getAttribute("viewBox");
+    var b = (now || svg.getAttribute("data-view-box") || "").trim().split(/[ ,]+/).map(Number);
+    if (b.length !== 4 || !(b[2] > 0 && b[3] > 0) || svg.getAttribute("preserveAspectRatio") === "none") return;
+    var cs = win.getComputedStyle(svg), W3 = parseFloat(cs.width), H2 = parseFloat(cs.height);
+    if (!(W3 > 0 && H2 > 0)) return;
+    var s = Math.min(W3 / b[2], H2 / b[3]), x = (W3 - b[2] * s) / 2 - b[0] * s, y = (H2 - b[3] * s) / 2 - b[1] * s;
+    if (now && !svg.hasAttribute("data-view-box") && Math.abs(s - 1) < 1e-4 && Math.abs(x) < 0.01 && Math.abs(y) < 0.01) return;
+    if (now) {
+      svg.setAttribute("data-view-box", now);
+      svg.removeAttribute("viewBox");
+    }
+    if (cs.overflowX !== "visible" || svg.style.clipPath) {
+      var l = -x / s + "px ", r = (W3 - x) / s + "px ", t = -y / s + "px", e = (H2 - y) / s + "px";
+      svg.style.clipPath = "polygon(" + [l + t, r + t, r + e, l + e].join(",") + ")";
+      svg.style.overflow = "visible";
+    }
+    svg.style.transformOrigin = "0 0";
+    svg.style.transform = "matrix(" + [s, 0, 0, s, x, y].join(",") + ")";
+  }
+  function fade2(f) {
+    var o = 1, g = f.parentNode, label = f.firstElementChild && f.firstElementChild.firstElementChild;
+    for (; g && g.localName === "g"; g = g.parentNode) if (g.hasAttribute("opacity")) o *= +g.getAttribute("opacity");
+    if (label && o < 1) label.style.opacity = o;
+  }
+  var sizes = new win.ResizeObserver(function(list) {
+    list.forEach(function(r) {
+      place(r.target);
+    });
+  });
+  var seen = new win.WeakSet();
+  function find(root) {
+    if (root.nodeType !== 1) return;
+    var all = Array.prototype.slice.call(root.querySelectorAll("foreignObject"));
+    if (root.localName === "foreignObject") all.push(root);
+    all.forEach(function(f) {
+      fade2(f);
+      var svg = f.ownerSVGElement;
+      if (!svg || seen.has(svg)) return;
+      seen.add(svg);
+      place(svg);
+      sizes.observe(svg);
+    });
+  }
+  new win.MutationObserver(function(list) {
+    list.forEach(function(m) {
+      if (m.type === "childList") m.addedNodes.forEach(find);
+      else if (seen.has(m.target) && m.target.hasAttribute("viewBox")) place(m.target);
+    });
+  }).observe(doc.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["viewBox"] });
+  find(doc.documentElement);
+}
+var svgLabelsScript = (html) => /<foreignObject/i.test(html) ? `
+    (${svgLabelsRuntime.toString()})(window);` : "";
+
 // client/src/utils/deckFont.js
 var DEFAULT_DECK_FONT = "Arial, sans-serif";
 function deckFont(globalFont) {
@@ -50131,7 +50193,7 @@ ${slidesHtml}
   <script src="${(0, import_libraries6.libUrl)("katex", "dist/katex.min.js")}"></script>
   <script src="${(0, import_libraries6.libUrl)("katex", "dist/contrib/mhchem.min.js")}"></script>
   <script>
-${ADDRESS_GUARD_SCRIPT}
+${ADDRESS_GUARD_SCRIPT}${svgLabelsScript(slidesHtml)}
     var _customTransitions = ['differential-rotation'];
     var _globalTransition = ${scriptValue(presentation.transition || "slide")};
     var _isGlobalCustom = _customTransitions.indexOf(_globalTransition) !== -1;
