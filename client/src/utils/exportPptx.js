@@ -18,6 +18,7 @@ import { geometrySvg } from './geometryDiagram'
 import { periodicSvg } from './periodicTable'
 import { harmonicsPng } from './harmonicsView'
 import { getScreenCount, scrollAxis, isPinned } from './scrollingSlides'
+import { readPicture, svgPicture, backgroundPicture, pictureBox, turned } from './pptxPictures'
 import { text3dSettings, text3dExtrusion, darken } from './text3d'
 import { buildCitationIndex, resolveCitationsInHtml } from './citationIndex'
 
@@ -51,7 +52,19 @@ function pollLines(poll) {
   return poll.options.map((text, i) => ({ text: `${'ABCDEFGHIJ'[i]}.  ${text}`, options: { breakLine: i < poll.options.length - 1 } }))
 }
 
-export function exportToPptx(presentation) {
+// Saves the presentation as a .pptx. Returns what couldn't be put in it: the
+// addresses of pictures that couldn't be read, and diagrams that couldn't be drawn.
+export async function exportToPptx(presentation) {
+  // Each picture is read once, however many slides it's on
+  const pictures = new Map()
+  const unread = new Set()
+  const picture = (src, filter = '') => {
+    if (!src) return null
+    const key = `${filter} ${src}`
+    if (!pictures.has(key)) pictures.set(key, readPicture(src, filter).catch(() => { unread.add(src); return null }))
+    return pictures.get(key)
+  }
+
   const pptx = new pptxgen()
   pptx.layout = 'LAYOUT_WIDE' // 13.33x7.5 — we'll use custom
   pptx.defineLayout({ name: 'CUSTOM', width: 10, height: 5.625 })
@@ -73,10 +86,18 @@ export function exportToPptx(presentation) {
     // Background: the slide's own color, or the theme's page
     const bg = slide.background
     const palette = slidePalette(slide, presentation.theme, presentation.themeColors)
-    if (bg?.type === 'color' && bg.color) {
+    const page = deckTheme(presentation.theme, presentation.themeColors).background
+    if (bg?.type === 'image' && bg.image) {
+      try {
+        pptSlide.background = { data: await backgroundPicture(bg, page, slideW, slideH) }
+      } catch {
+        unread.add(bg.image)
+        pptSlide.background = { color: page.replace('#', '') }
+      }
+    } else if (bg?.type === 'color' && bg.color) {
       pptSlide.background = { color: bg.color.replace('#', '') }
     } else if (!ownBackground(bg)) {
-      pptSlide.background = { color: deckTheme(presentation.theme, presentation.themeColors).background.replace('#', '') }
+      pptSlide.background = { color: page.replace('#', '') }
     }
 
     // Sort elements by zIndex; an empty placeholder never shows
@@ -93,6 +114,20 @@ export function exportToPptx(presentation) {
       const w = el.width * SCALE_X
       const h = el.height * SCALE_Y
       const rotation = el.rotation || 0
+      // A picture in a part of the element (pictureBox), cropped to what shows
+      const place = (data, box, alt) => {
+        const at = turned(box, el)
+        const { full = box, cut = { x: 0, y: 0 } } = box
+        const whole = Math.abs(full.w - box.w) < 0.01 && Math.abs(full.h - box.h) < 0.01
+        pptSlide.addImage({
+          data,
+          x: x + at.x * SCALE_X, y: y + at.y * SCALE_Y, w: full.w * SCALE_X, h: full.h * SCALE_Y,
+          rotate: rotation,
+          altText: alt || ' ', // none, and pptxgenjs writes its own file name
+          ...(whole ? {} : { sizing: { type: 'crop', x: cut.x * SCALE_X, y: cut.y * SCALE_Y, w: box.w * SCALE_X, h: box.h * SCALE_Y } }),
+        })
+      }
+      const placeSvg = async svg => place((await svgPicture(svg, { w: el.width, h: el.height })).data, { x: 0, y: 0, w: el.width, h: el.height }, el.alt)
 
       if (el.type === 'text' || el.type === 'markdown') {
         // Citations read as the index numbers them now
@@ -110,45 +145,40 @@ export function exportToPptx(presentation) {
           })
         }
       } else if (el.type === 'image') {
-        try {
-          const src = el.src
-          if (src && (src.startsWith('http') || src.startsWith('data:'))) {
-            pptSlide.addImage({ path: src, x, y, w, h, rotate: rotation })
-          }
-        } catch {}
+        const filter = [
+          (el.filterBrightness != null && el.filterBrightness !== 100) ? `brightness(${el.filterBrightness}%)` : '',
+          (el.filterContrast != null && el.filterContrast !== 100) ? `contrast(${el.filterContrast}%)` : '',
+          el.filterGrayscale ? `grayscale(${el.filterGrayscale}%)` : '',
+        ].filter(Boolean).join(' ')
+        const pic = await picture(el.src, filter)
+        const box = pic && pictureBox(el, pic)
+        if (box) place(pic.data, box, el.alt)
       } else if (el.type === 'feynman' || el.type === 'circuit' || el.type === 'logic' || el.type === 'freebody' || el.type === 'venn' || el.type === 'timing' || el.type === 'gantt' || el.type === 'chart' || el.type === 'music' || el.type === 'raydiagram' || el.type === 'geometry' || el.type === 'periodic') {
-        // As an image, with its labels as SVG text rather than KaTeX, which PowerPoint would leave out
+        // As an image, with its labels as SVG text: KaTeX's styles and fonts aren't in it
         try {
           const svg = (el.type === 'feynman' ? feynmanSvg : el.type === 'circuit' ? circuitSvg : el.type === 'logic' ? logicSvg : el.type === 'periodic' ? periodicSvg : el.type === 'venn' ? vennSvg : el.type === 'timing' ? timingSvg : el.type === 'gantt' ? ganttSvg : el.type === 'chart' ? chartSvg : el.type === 'music' ? musicSvg : el.type === 'raydiagram' ? opticsSvg : el.type === 'geometry' ? geometrySvg : freebodySvg)(el, { labels: 'text', standalone: true })
-          const bytes = new TextEncoder().encode(svg)
-          let binary = ''
-          for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
-          pptSlide.addImage({ path: `data:image/svg+xml;base64,${btoa(binary)}`, x, y, w, h, rotate: rotation })
-        } catch {}
+          await placeSvg(svg)
+        } catch { unread.add(`a ${el.type} element`) }
       } else if (el.type === 'imageviewer') {
         // Its picture whole, or both next to each other to compare
         const m = viewerModel(el), down = m.direction === 'vertical'
-        const shown = [[m.src, m.naturalW, m.naturalH], ...(viewerMode(m) === 'zoom' ? [] : [[m.src2, m.naturalW2, m.naturalH2]])].filter(([src]) => src)
-        const bw = shown.length > 1 && !down ? w / 2 : w, bh = shown.length > 1 && down ? h / 2 : h
-        shown.forEach(([src, nw, nh], i) => {
-          const r = nw && nh ? nw / nh : bw / bh
-          const iw = Math.min(bw, bh * r), ih = iw / r
-          const path = src.startsWith('/') ? `${window.location.origin}${src}` : src
-          try { pptSlide.addImage({ path, x: x + (down ? 0 : i * bw) + (bw - iw) / 2, y: y + (down ? i * bh : 0) + (bh - ih) / 2, w: iw, h: ih, rotate: rotation, altText: i ? m.alt2 : m.alt }) } catch {}
-        })
+        const shown = [m.src, ...(viewerMode(m) === 'zoom' ? [] : [m.src2])].filter(Boolean)
+        const two = shown.length > 1
+        const bw = two && !down ? el.width / 2 : el.width, bh = two && down ? el.height / 2 : el.height
+        for (const [i, src] of shown.entries()) {
+          const pic = await picture(src)
+          const box = pic && pictureBox({ width: bw, height: bh }, pic)
+          if (box) place(pic.data, { ...box, x: box.x + (down ? 0 : i * bw), y: box.y + (down ? i * bh : 0) }, i ? m.alt2 : m.alt)
+        }
       } else if (el.type === 'harmonics') {
         // As a picture, drawn by the same renderer as it rests, its label in plain text
         const png = harmonicsPng(el)
         if (png) pptSlide.addImage({ data: png, x, y, w, h, rotate: rotation })
       } else if (el.type === 'tikz' && el.svg) {
-        // As an image; its math labels are HTML inside the SVG, which PowerPoint leaves out
+        // As an image; its math labels are HTML inside the SVG, left out
         try {
-          const bytes = new TextEncoder().encode(sanitizeSvg(el.svg))
-          let binary = ''
-          for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
-          const base64 = btoa(binary)
-          pptSlide.addImage({ path: `data:image/svg+xml;base64,${base64}`, x, y, w, h, rotate: rotation })
-        } catch {}
+          await placeSvg(sanitizeSvg(el.svg).replace(/<foreignObject[^]*?<\/foreignObject>/gi, ''))
+        } catch { unread.add('a tikz element') }
       } else if (el.type === 'shape') {
         const fill = el.fill || '6366f1'
         pptSlide.addShape(pptx.ShapeType.rect, {
@@ -252,5 +282,6 @@ export function exportToPptx(presentation) {
     }
   }
 
-  pptx.writeFile({ fileName: `${(presentation.title || 'presentation').replace(/[^a-z0-9]/gi, '_')}.pptx` })
+  await pptx.writeFile({ fileName: `${(presentation.title || 'presentation').replace(/[^a-z0-9]/gi, '_')}.pptx` })
+  return [...unread]
 }

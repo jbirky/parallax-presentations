@@ -54,6 +54,7 @@ Export a **PowerPoint-compatible `.pptx` file** for editing in Microsoft Office,
 
 - Choose **File › Export › PowerPoint (.pptx)**.
 - Text, images, and basic shapes are exported as editable PowerPoint elements.
+- Pictures keep their crop and fit. A picture linked from another website may not let itself be copied; the editor lists any left out. Upload those to the presentation instead.
 - Complex elements such as LaTeX blocks are rasterized as images in the PPTX.
 
 ## Shareable links

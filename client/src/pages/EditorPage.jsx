@@ -3710,6 +3710,13 @@ function draw() {
     else if (id === 'present') presentAnnotated()
   }
 
+  const exportPptx = async () => {
+    try {
+      const unread = await exportToPptx(presentation)
+      if (unread.length) alert(`These couldn’t be added to the PowerPoint file:\n\n${unread.map(s => (s.length > 120 ? `${s.slice(0, 120)}…` : s)).join('\n')}\n\nA picture on another website may not let itself be copied: upload it to the presentation instead.`)
+    } catch (err) { alert('PowerPoint export failed: ' + err.message) }
+  }
+
   // ── The menu bar (components/MenuBar.jsx) ────────────────────────────────
   const menus = [
     { key: 'file', label: 'File', items: [
@@ -3722,7 +3729,7 @@ function draw() {
       ] },
       { label: 'Export', items: [
         { label: 'PDF', action: () => exportPDF(presentation) },
-        { label: 'PowerPoint (.pptx)', action: () => exportToPptx(presentation) },
+        { label: 'PowerPoint (.pptx)', action: exportPptx },
         { label: 'HTML', action: () => downloadHTML(presentation) },
         { label: 'This slide as HTML', action: () => downloadSlideHTML(presentation, currentSlideIndex) },
         { label: 'Offline HTML', title: 'One file that presents without a connection', action: () => downloadOfflineHTML(presentation) },
