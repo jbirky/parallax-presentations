@@ -33,6 +33,7 @@ import { periodicSvg, periodicDeckHtml, periodicStepMarkers, periodicSteps, peri
 import { harmonicsDeckAttrs, harmonicsStepMarkers, harmonicsSteps, harmonicsStepAt, hasHarmonics, harmonicsDeckScript, harmonicsPrintScript } from './harmonicsView'
 import { diagramDeckScript } from './diagramCore'
 import { svgLabelsScript } from './svgLabels'
+import { SCROLL_VIEW_PLUGIN } from './scrollViewFix'
 import { text3dHtml, text3dShadowFilter } from './text3d'
 import { timelineCardHtml } from './timelineCard'
 import { pollId, pollModel, pollMarkup, pollSteps, pollStepNumbers, pollStepMarkers, pollDeckHtml, pollDeckScript, pollBox } from './pollElement'
@@ -1016,7 +1017,7 @@ ${ADDRESS_GUARD_SCRIPT}${svgLabelsScript(slidesHtml)}
       center: false,
       transition: _isGlobalCustom ? 'none' : _globalTransition,
       autoAnimateStyles: ['opacity', 'color', 'background-color', 'padding', 'font-size', 'line-height', 'letter-spacing', 'border-width', 'border-color', 'border-radius', 'outline', 'outline-offset', 'rotate'],
-      plugins: [ RevealNotes, RevealHighlight ]
+      plugins: [ RevealNotes, RevealHighlight, ${SCROLL_VIEW_PLUGIN} ]
     });
     Reveal.on('ready', function() {
       document.querySelectorAll('span[data-math-latex]').forEach(function(el) {

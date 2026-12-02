@@ -27480,6 +27480,37 @@ function svgLabelsRuntime(win) {
 var svgLabelsScript = (html) => /<foreignObject/i.test(html) ? `
     (${svgLabelsRuntime.toString()})(window);` : "";
 
+// client/src/utils/scrollViewFix.js
+var SCROLL_VIEW_PLUGIN = `{
+        id: 'parallax-scroll-view',
+        init: function(deck) {
+          var view = deck.scroll;
+          if (!view || !view.scrollToSlide || !view.setTriggerRanges) return;
+          var toSlide = view.scrollToSlide, setRanges = view.setTriggerRanges;
+          view.scrollToSlide = function(slide) {
+            var trigger = this.active && this.getScrollTriggerBySlide(slide);
+            // Not active yet: reveal.js calls this again once it is
+            if (!trigger) return toSlide.call(this, slide);
+            this.viewportElement.scrollTop = trigger.range[0] * this.viewportElement.scrollHeight;
+          };
+          // The address as it was opened, for reveal.js's first reading of it
+          var link = window.location.hash, place = deck.location, readURL = place.readURL;
+          place.readURL = function() {
+            place.readURL = readURL;
+            if (link && view.active) window.history.replaceState(null, '', link);
+            readURL.call(place);
+          };
+          view.setTriggerRanges = function() {
+            setRanges.call(this);
+            var last = this.slideTriggers[this.slideTriggers.length - 1];
+            if (!last) return;
+            last.range[1] = 1;
+            var inner = last.page.scrollTriggers;
+            if (inner.length) inner[inner.length - 1].range[1] = 1;
+          };
+        }
+      }`;
+
 // client/src/utils/deckFont.js
 var DEFAULT_DECK_FONT = "Arial, sans-serif";
 function deckFont(globalFont) {
@@ -50731,7 +50762,7 @@ ${ADDRESS_GUARD_SCRIPT}${svgLabelsScript(slidesHtml)}
       center: false,
       transition: _isGlobalCustom ? 'none' : _globalTransition,
       autoAnimateStyles: ['opacity', 'color', 'background-color', 'padding', 'font-size', 'line-height', 'letter-spacing', 'border-width', 'border-color', 'border-radius', 'outline', 'outline-offset', 'rotate'],
-      plugins: [ RevealNotes, RevealHighlight ]
+      plugins: [ RevealNotes, RevealHighlight, ${SCROLL_VIEW_PLUGIN} ]
     });
     Reveal.on('ready', function() {
       document.querySelectorAll('span[data-math-latex]').forEach(function(el) {

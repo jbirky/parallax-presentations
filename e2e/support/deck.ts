@@ -78,9 +78,8 @@ export async function goToSlide(page: Page, i: number, { lastStep = false } = {}
   await page.evaluate(([n, last]) => {
     const R = window.Reveal
     if (R.isScrollView()) {
-      // Scrolled to, as a phone's reader does: Reveal.slide() stops short in
-      // the scroll view (present.spec.ts). A slide's page is as tall as its
-      // steps; its last step shows at the bottom of the page
+      // Scrolled to, as a phone's reader does. A slide's page is as tall as
+      // its steps; its last step shows at the bottom of the page
       const viewport = document.querySelector('.reveal-viewport') as HTMLElement
       const page = document.querySelectorAll('.reveal .slides section[data-slide-id]')[n].closest('.scroll-page') as HTMLElement
       viewport.scrollTop = last ? page.offsetTop + page.offsetHeight - viewport.clientHeight : page.offsetTop

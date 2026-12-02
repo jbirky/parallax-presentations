@@ -26,10 +26,11 @@ on:
         description: Remake every screenshot baseline, as an artifact to commit
         type: boolean
         default: false
-  # This file changing on dev runs it once, so a change to the matrix is seen
+  # This file or Playwright's config changing on dev runs it once, so a change
+  # to the matrix is seen
   push:
     branches: [dev]
-    paths: [.github/workflows/e2e-nightly.yml]
+    paths: [.github/workflows/e2e-nightly.yml, e2e/playwright.config.ts]
 
 concurrency:
   group: e2e-nightly-${{ github.ref }}

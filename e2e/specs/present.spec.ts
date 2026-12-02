@@ -162,10 +162,9 @@ test('the heavy deck loads and moves to its last slide', async ({ page, viewport
   const loadMs = Date.now() - started
   test.info().annotations.push({ type: 'load', description: `${loadMs} ms` })
   const count = fixture('heavy').deck.slides.length
-  // A phone scrolls there instead of pressing End and Home, to the slide
-  // before the last (the last is a known bug, below)
+  // A phone scrolls there instead of pressing End and Home
   const phone = inScrollView(viewport)
-  const last = phone ? count - 2 : count - 1
+  const last = count - 1
   const move = (key: string, n: number) => phone ? goToSlide(page, n) : page.keyboard.press(key)
   // WebKit takes 8-10 s over each of these jumps
   await move('End', last)
@@ -174,30 +173,55 @@ test('the heavy deck loads and moves to its last slide', async ({ page, viewport
   await expect.poll(() => slideIndex(page), { timeout: 30_000 }).toBe(0)
 })
 
-// reveal.js (5.1, and 6.0.2 still) scrolls its scroll view to i/n of the way
-// down for slide i of n, short of the slide's page, and the scroll snaps to
-// the page before: on a phone, a live session following the presenter, a
-// "go to slide" action or a #/n link lands a slide early, and a two-slide
-// deck never reaches its second. Expected to fail until that's worked around
-test('on a phone, Reveal.slide() reaches the slide', async ({ page, viewport }) => {
-  test.skip(!inScrollView(viewport), 'only the scroll view')
-  test.fail(true, 'known bug: reveal.js scroll view lands a slide early')
-  await openDeck(page, 'text-layouts')
-  const last = fixture('text-layouts').deck.slides.length - 1
-  await page.evaluate(n => window.Reveal.slide(n, 0), last)
-  await expect.poll(() => slideIndex(page), { timeout: 3000 }).toBe(last)
-})
+// reveal.js's scroll view stops short of a slide it's sent to, and the scroll
+// snaps to the one before; client/src/utils/scrollViewFix.js puts that right
+test.describe('on a phone', () => {
+  test.skip(({ viewport }) => !inScrollView(viewport), 'only the scroll view')
 
-// Scrolled to the bottom of a long deck in reveal.js's scroll view, no slide
-// is current (index 0, progress 0, none 'present'), though the last one
-// shows: its embeds aren't told they're shown and the progress bar empties.
-// The heavy deck's 80 slides do it, the shorter fixtures don't (the slides'
-// scroll ranges add up to just under 1). Expected to fail until worked around
-test('on a phone, the bottom of a long deck is its last slide', async ({ page, viewport, browserName }) => {
-  test.skip(!inScrollView(viewport), 'only the scroll view')
-  test.fail(true, 'known bug: reveal.js scroll view loses the last slide of a long deck')
-  test.setTimeout(slowDeck(browserName))
-  await openDeck(page, 'heavy')
-  await page.evaluate(() => { const v = document.querySelector('.reveal-viewport')!; v.scrollTop = v.scrollHeight })
-  await expect.poll(() => slideIndex(page), { timeout: 3000 }).toBe(fixture('heavy').deck.slides.length - 1)
+  // Where it is once the scroll has snapped, not on the way there. The scroll
+  // event comes with a drawn frame, and headless WebKit can go half a second
+  // without one
+  const settled = async (page: Page) => {
+    await settle(page)
+    await page.waitForTimeout(200)
+    await settle(page)
+    return slideIndex(page)
+  }
+
+  test('Reveal.slide() reaches every slide', async ({ page }) => {
+    await openDeck(page, 'text-layouts')
+    const count = fixture('text-layouts').deck.slides.length
+    const order = [...Array(count).keys()]
+    for (const n of [...order, ...order.reverse()]) {
+      await page.evaluate(i => window.Reveal.slide(i, 0), n)
+      expect(await settled(page), `slide ${n}`).toBe(n)
+    }
+  })
+
+  // Slides with steps have pages several screens tall
+  test('Reveal.slide() reaches every slide of a deck with steps, at its first', async ({ page }) => {
+    await openDeck(page, 'diagrams')
+    for (let n = fixture('diagrams').deck.slides.length - 1; n >= 0; n--) {
+      await page.evaluate(i => window.Reveal.slide(i, 0), n)
+      expect(await settled(page), `slide ${n}`).toBe(n)
+      expect(await page.evaluate(() => document.querySelectorAll('.reveal .slides section.present .fragment.visible').length), `steps shown on slide ${n}`).toBe(0)
+    }
+  })
+
+  test('a link to a slide opens on it', async ({ page }) => {
+    const last = fixture('text-layouts').deck.slides.length - 1
+    await page.goto(`/text-layouts.html#/${last}`, { waitUntil: 'load' })
+    await page.waitForFunction(() => window.Reveal && window.Reveal.isReady())
+    expect(await settled(page)).toBe(last)
+  })
+
+  // The slides' scroll ranges added up to just under 1 over 80 slides, so at
+  // the bottom none was current: its embeds weren't told they're shown
+  test('the bottom of a long deck is its last slide', async ({ page, browserName }) => {
+    test.setTimeout(slowDeck(browserName))
+    await openDeck(page, 'heavy')
+    await page.evaluate(() => { const v = document.querySelector('.reveal-viewport')!; v.scrollTop = v.scrollHeight })
+    await expect.poll(() => slideIndex(page), { timeout: 30_000 }).toBe(fixture('heavy').deck.slides.length - 1)
+    expect(await page.locator(`${SLIDES}.present`).count()).toBe(1)
+  })
 })
