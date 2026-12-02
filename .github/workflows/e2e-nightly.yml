@@ -57,6 +57,10 @@ jobs:
       # Keep in step with @playwright/test in e2e/package.json
       image: mcr.microsoft.com/playwright:v1.63.0-noble
       options: --ipc=host
+    env:
+      # Firefox won't start as root with a HOME it doesn't own (the
+      # container's is the runner's), as Playwright's own notice says
+      HOME: /root
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4

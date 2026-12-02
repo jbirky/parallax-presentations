@@ -33,7 +33,9 @@ export default defineConfig({
     ? [['list'], ['github'], ['html', { open: 'never', outputFolder: 'playwright-report' }]]
     : [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
   expect: {
-    toHaveScreenshot: { maxDiffPixelRatio: 0.002, animations: 'disabled', caret: 'hide', scale: 'css', stylePath: './support/screenshot.css' },
+    // 15 s to get two identical shots in a row: an iPhone's, at 3x, on a
+    // 3-core macOS runner beside other workers, took over 5
+    toHaveScreenshot: { maxDiffPixelRatio: 0.002, animations: 'disabled', caret: 'hide', scale: 'css', stylePath: './support/screenshot.css', timeout: 15_000 },
   },
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
