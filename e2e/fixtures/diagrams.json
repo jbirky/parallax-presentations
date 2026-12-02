@@ -1,0 +1,1364 @@
+{
+  "id": "e2e-diagrams",
+  "title": "Diagrams",
+  "theme": "black",
+  "transition": "slide",
+  "slideWidth": 960,
+  "slideHeight": 540,
+  "slides": [
+    {
+      "id": "feynman-0",
+      "notes": "",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "feynman-1",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 3,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Gluon fusion to a Higgs</h2>"
+        },
+        {
+          "id": "feynman-2",
+          "x": 237,
+          "y": 100,
+          "width": 486,
+          "height": 366,
+          "zIndex": 2,
+          "type": "feynman",
+          "vertices": [
+            {
+              "id": "g1",
+              "x": 0,
+              "y": 2.6,
+              "kind": "auto",
+              "label": "g",
+              "labelAt": "auto",
+              "color": null,
+              "step": null
+            },
+            {
+              "id": "g2",
+              "x": 0,
+              "y": -0.6,
+              "kind": "auto",
+              "label": "g",
+              "labelAt": "auto",
+              "color": null,
+              "step": null
+            },
+            {
+              "id": "a",
+              "x": 2,
+              "y": 2,
+              "kind": "auto",
+              "label": "",
+              "labelAt": "auto",
+              "color": null,
+              "step": null
+            },
+            {
+              "id": "b",
+              "x": 2,
+              "y": 0,
+              "kind": "auto",
+              "label": "",
+              "labelAt": "auto",
+              "color": null,
+              "step": null
+            },
+            {
+              "id": "c",
+              "x": 3.6,
+              "y": 1,
+              "kind": "auto",
+              "label": "",
+              "labelAt": "auto",
+              "color": null,
+              "step": null
+            },
+            {
+              "id": "h",
+              "x": 5.6,
+              "y": 1,
+              "kind": "auto",
+              "label": "H",
+              "labelAt": "auto",
+              "color": null,
+              "step": null
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "from": "g1",
+              "to": "a",
+              "particle": "gluon",
+              "bend": 0,
+              "label": "",
+              "labelSide": 1,
+              "momentum": "",
+              "momentumSide": -1,
+              "momentumReverse": false,
+              "color": null,
+              "step": 1
+            },
+            {
+              "id": "e2",
+              "from": "g2",
+              "to": "b",
+              "particle": "gluon",
+              "bend": 0,
+              "label": "",
+              "labelSide": 1,
+              "momentum": "",
+              "momentumSide": -1,
+              "momentumReverse": false,
+              "color": null,
+              "step": 1
+            },
+            {
+              "id": "e3",
+              "from": "a",
+              "to": "c",
+              "particle": "fermion",
+              "bend": 0,
+              "label": "t",
+              "labelSide": 1,
+              "momentum": "",
+              "momentumSide": -1,
+              "momentumReverse": false,
+              "color": null,
+              "step": 2
+            },
+            {
+              "id": "e4",
+              "from": "c",
+              "to": "b",
+              "particle": "fermion",
+              "bend": 0,
+              "label": "",
+              "labelSide": 1,
+              "momentum": "",
+              "momentumSide": -1,
+              "momentumReverse": false,
+              "color": null,
+              "step": 2
+            },
+            {
+              "id": "e5",
+              "from": "b",
+              "to": "a",
+              "particle": "fermion",
+              "bend": 0,
+              "label": "",
+              "labelSide": 1,
+              "momentum": "",
+              "momentumSide": -1,
+              "momentumReverse": false,
+              "color": null,
+              "step": 2
+            },
+            {
+              "id": "e6",
+              "from": "c",
+              "to": "h",
+              "particle": "scalar",
+              "bend": 0,
+              "label": "",
+              "labelSide": 1,
+              "momentum": "",
+              "momentumSide": -1,
+              "momentumReverse": false,
+              "color": null,
+              "step": 3
+            }
+          ],
+          "captions": {
+            "1": "Two gluons, one from each proton,",
+            "2": "fuse through a loop of top quarks",
+            "3": "and make a Higgs boson."
+          },
+          "color": "#ffffff",
+          "stepStart": 1,
+          "dimPast": true
+        },
+        {
+          "id": "feynman-3",
+          "type": "text",
+          "x": 60,
+          "y": 476,
+          "width": 840,
+          "height": 40,
+          "zIndex": 3,
+          "content": "<p style=\"text-align: center; margin: 0; font-size: 18px; line-height: 1.4; opacity: 0.72\">Press → to draw each propagator in turn</p>"
+        }
+      ]
+    },
+    {
+      "id": "circuit-0",
+      "notes": "",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "circuit-1",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 3,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">A voltage divider</h2>"
+        },
+        {
+          "id": "circuit-2",
+          "x": 223,
+          "y": 100,
+          "width": 514,
+          "height": 366,
+          "zIndex": 2,
+          "type": "circuit",
+          "vertices": [
+            {
+              "id": "a",
+              "x": 0,
+              "y": 0,
+              "kind": "auto",
+              "ground": "down",
+              "label": "",
+              "labelAt": "auto",
+              "step": null
+            },
+            {
+              "id": "b",
+              "x": 0,
+              "y": 4,
+              "kind": "auto",
+              "ground": null,
+              "label": "",
+              "labelAt": "auto",
+              "step": null
+            },
+            {
+              "id": "c",
+              "x": 3,
+              "y": 4,
+              "kind": "auto",
+              "ground": null,
+              "label": "",
+              "labelAt": "auto",
+              "step": null
+            },
+            {
+              "id": "d",
+              "x": 3,
+              "y": 2,
+              "kind": "auto",
+              "ground": null,
+              "label": "",
+              "labelAt": "auto",
+              "step": null
+            },
+            {
+              "id": "e",
+              "x": 3,
+              "y": 0,
+              "kind": "auto",
+              "ground": null,
+              "label": "",
+              "labelAt": "auto",
+              "step": null
+            },
+            {
+              "id": "o",
+              "x": 5.5,
+              "y": 2,
+              "kind": "auto",
+              "ground": null,
+              "label": "V_\\mathrm{out}",
+              "labelAt": "right",
+              "step": null
+            },
+            {
+              "id": "p",
+              "x": 5.5,
+              "y": 0,
+              "kind": "auto",
+              "ground": null,
+              "label": "",
+              "labelAt": "auto",
+              "step": null
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "from": "a",
+              "to": "b",
+              "part": "vsource",
+              "label": "V_s",
+              "value": "10",
+              "flip": false,
+              "current": "",
+              "voltage": "",
+              "closed": false,
+              "flipAt": null,
+              "step": 0
+            },
+            {
+              "id": "e2",
+              "from": "b",
+              "to": "c",
+              "part": "wire",
+              "label": "",
+              "value": "",
+              "flip": false,
+              "current": "",
+              "voltage": "",
+              "closed": false,
+              "flipAt": null,
+              "step": 0
+            },
+            {
+              "id": "e3",
+              "from": "c",
+              "to": "d",
+              "part": "resistor",
+              "label": "R_1",
+              "value": "1k",
+              "flip": false,
+              "current": "",
+              "voltage": "",
+              "closed": false,
+              "flipAt": null,
+              "step": 0
+            },
+            {
+              "id": "e4",
+              "from": "d",
+              "to": "e",
+              "part": "resistor",
+              "label": "R_2",
+              "value": "2k",
+              "flip": false,
+              "current": "",
+              "voltage": "",
+              "closed": false,
+              "flipAt": null,
+              "step": 0
+            },
+            {
+              "id": "e5",
+              "from": "e",
+              "to": "a",
+              "part": "wire",
+              "label": "",
+              "value": "",
+              "flip": false,
+              "current": "",
+              "voltage": "",
+              "closed": false,
+              "flipAt": null,
+              "step": 0
+            },
+            {
+              "id": "e6",
+              "from": "d",
+              "to": "o",
+              "part": "wire",
+              "label": "",
+              "value": "",
+              "flip": false,
+              "current": "",
+              "voltage": "",
+              "closed": false,
+              "flipAt": null,
+              "step": 0
+            },
+            {
+              "id": "e7",
+              "from": "o",
+              "to": "p",
+              "part": "voltmeter",
+              "label": "",
+              "value": "",
+              "flip": false,
+              "current": "",
+              "voltage": "",
+              "closed": false,
+              "flipAt": null,
+              "step": 0
+            },
+            {
+              "id": "e8",
+              "from": "p",
+              "to": "e",
+              "part": "wire",
+              "label": "",
+              "value": "",
+              "flip": false,
+              "current": "",
+              "voltage": "",
+              "closed": false,
+              "flipAt": null,
+              "step": 0
+            }
+          ],
+          "captions": {},
+          "color": "#ffffff",
+          "stepStart": 1,
+          "symbols": "us",
+          "flow": true,
+          "readings": true
+        },
+        {
+          "id": "circuit-3",
+          "type": "text",
+          "x": 60,
+          "y": 476,
+          "width": 840,
+          "height": 40,
+          "zIndex": 3,
+          "content": "<p style=\"text-align: center; margin: 0; font-size: 18px; line-height: 1.4; opacity: 0.72\">Currents and voltages come from a DC solver, and the current flows</p>"
+        }
+      ]
+    },
+    {
+      "id": "logic-0",
+      "notes": "",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "logic-1",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 3,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">A half adder, gate by gate</h2>"
+        },
+        {
+          "id": "logic-2",
+          "x": 60,
+          "y": 127,
+          "width": 840,
+          "height": 313,
+          "zIndex": 2,
+          "type": "logic",
+          "parts": [
+            {
+              "id": "A",
+              "kind": "input",
+              "x": 0,
+              "y": 2,
+              "label": "A",
+              "step": 0,
+              "value": 0,
+              "flips": [
+                2
+              ]
+            },
+            {
+              "id": "B",
+              "kind": "input",
+              "x": 0,
+              "y": 0,
+              "label": "B",
+              "step": 0,
+              "value": 0,
+              "flips": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "g1",
+              "kind": "xor",
+              "x": 3,
+              "y": 1.75,
+              "label": "",
+              "step": 0,
+              "inputs": 2
+            },
+            {
+              "id": "g2",
+              "kind": "and",
+              "x": 3,
+              "y": 0.25,
+              "label": "",
+              "step": 0,
+              "inputs": 2
+            },
+            {
+              "id": "S",
+              "kind": "output",
+              "x": 5.25,
+              "y": 1.75,
+              "label": "S",
+              "step": 0
+            },
+            {
+              "id": "C",
+              "kind": "output",
+              "x": 5.25,
+              "y": 0.25,
+              "label": "C",
+              "step": 0
+            }
+          ],
+          "nodes": [
+            {
+              "id": "nA",
+              "x": 1.25,
+              "y": 2,
+              "step": 0
+            },
+            {
+              "id": "nB",
+              "x": 1.75,
+              "y": 0,
+              "step": 0
+            }
+          ],
+          "wires": [
+            {
+              "id": "w1",
+              "from": "A.out",
+              "to": "nA",
+              "mx": null,
+              "step": 0
+            },
+            {
+              "id": "w2",
+              "from": "nA",
+              "to": "g1.in1",
+              "mx": null,
+              "step": 0
+            },
+            {
+              "id": "w3",
+              "from": "nA",
+              "to": "g2.in1",
+              "mx": 1.25,
+              "step": 0
+            },
+            {
+              "id": "w4",
+              "from": "B.out",
+              "to": "nB",
+              "mx": null,
+              "step": 0
+            },
+            {
+              "id": "w5",
+              "from": "nB",
+              "to": "g2.in2",
+              "mx": null,
+              "step": 0
+            },
+            {
+              "id": "w6",
+              "from": "nB",
+              "to": "g1.in2",
+              "mx": 1.75,
+              "step": 0
+            },
+            {
+              "id": "w7",
+              "from": "g1.out",
+              "to": "S.in",
+              "mx": null,
+              "step": 0
+            },
+            {
+              "id": "w8",
+              "from": "g2.out",
+              "to": "C.in",
+              "mx": null,
+              "step": 0
+            }
+          ],
+          "captions": {
+            "0": "0 + 0: sum 0, carry 0",
+            "1": "0 + 1: sum 1",
+            "2": "1 + 0: sum 1",
+            "3": "1 + 1: sum 0, carry 1"
+          },
+          "table": true,
+          "color": "#ffffff",
+          "stepStart": 1,
+          "symbols": "us",
+          "values": true
+        },
+        {
+          "id": "logic-3",
+          "type": "text",
+          "x": 60,
+          "y": 476,
+          "width": 840,
+          "height": 40,
+          "zIndex": 3,
+          "content": "<p style=\"text-align: center; margin: 0; font-size: 18px; line-height: 1.4; opacity: 0.72\">Click an input to flip it; the outputs follow</p>"
+        }
+      ]
+    },
+    {
+      "id": "logic-1",
+      "notes": "",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "logic-5",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 3,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">An SPI byte, mode 0</h2>"
+        },
+        {
+          "id": "logic-6",
+          "x": 60,
+          "y": 133,
+          "width": 840,
+          "height": 300,
+          "zIndex": 2,
+          "type": "timing",
+          "source": "{ signal: [\n  { name: 'CS',   wave: '10........1' },\n  { name: 'SCLK', wave: '0.p.......l', period: 1 },\n  { name: 'MOSI', wave: 'x.========x', data: ['b7', 'b6', 'b5', 'b4', 'b3', 'b2', 'b1', 'b0'] },\n  { name: 'MISO', wave: 'z.========z', data: ['b7', 'b6', 'b5', 'b4', 'b3', 'b2', 'b1', 'b0'] },\n],\n  head: { text: 'SPI, mode 0: sampled on the rising edge', tick: 0 },\n}",
+          "theme": "dark",
+          "steps": [],
+          "revealFrom": 0,
+          "cursor": true,
+          "stepStart": 1
+        }
+      ]
+    },
+    {
+      "id": "freebody-0",
+      "notes": "",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "freebody-1",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 3,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">A block sliding down, with friction</h2>"
+        },
+        {
+          "id": "freebody-2",
+          "x": 297,
+          "y": 100,
+          "width": 367,
+          "height": 366,
+          "zIndex": 2,
+          "type": "freebody",
+          "body": {
+            "shape": "box",
+            "w": 1.6,
+            "h": 1,
+            "label": "m",
+            "mass": "4"
+          },
+          "surface": {
+            "kind": "incline",
+            "angle": 35,
+            "angleLabel": "\\theta",
+            "show": true
+          },
+          "model": "particle",
+          "axes": "surface",
+          "motion": "slide",
+          "forceScale": 12,
+          "values": true,
+          "net": {
+            "show": true,
+            "step": 4,
+            "label": "F_{\\text{net}}"
+          },
+          "forces": [
+            {
+              "id": "f1",
+              "kind": "weight",
+              "label": "mg",
+              "magMode": "mass",
+              "mag": "",
+              "mu": "0.3",
+              "dir": {
+                "from": "level",
+                "deg": -90
+              },
+              "push": false,
+              "comps": false,
+              "compLabels": [
+                "",
+                ""
+              ],
+              "angle": "none",
+              "angleLabel": "\\theta",
+              "rope": false,
+              "color": null,
+              "step": 1
+            },
+            {
+              "id": "f2",
+              "kind": "normal",
+              "label": "F_N",
+              "magMode": "solve",
+              "mag": "",
+              "mu": "0.3",
+              "dir": {
+                "from": "surface",
+                "deg": 90
+              },
+              "push": false,
+              "comps": false,
+              "compLabels": [
+                "",
+                ""
+              ],
+              "angle": "none",
+              "angleLabel": "\\theta",
+              "rope": false,
+              "color": null,
+              "step": 2
+            },
+            {
+              "id": "f3",
+              "kind": "friction",
+              "label": "f_k",
+              "magMode": "mu",
+              "mag": "",
+              "mu": "0.25",
+              "dir": {
+                "from": "surface",
+                "deg": 0
+              },
+              "push": false,
+              "comps": false,
+              "compLabels": [
+                "",
+                ""
+              ],
+              "angle": "none",
+              "angleLabel": "\\theta",
+              "rope": false,
+              "color": null,
+              "step": 3
+            }
+          ],
+          "captions": {
+            "1": "Its weight.",
+            "2": "The normal force balances the part of the weight into the slope.",
+            "3": "Kinetic friction, μk times the normal force, acts up the slope.",
+            "4": "What’s left accelerates it down the slope."
+          },
+          "color": "#ffffff",
+          "stepStart": 1
+        },
+        {
+          "id": "freebody-3",
+          "type": "text",
+          "x": 60,
+          "y": 476,
+          "width": 840,
+          "height": 40,
+          "zIndex": 3,
+          "content": "<p style=\"text-align: center; margin: 0; font-size: 18px; line-height: 1.4; opacity: 0.72\">Each force arrives on its own step; ΣF = ma is solved for you</p>"
+        }
+      ]
+    },
+    {
+      "id": "venn-0",
+      "notes": "",
+      "background": {
+        "type": "color",
+        "color": "#fbfaf7"
+      },
+      "elements": [
+        {
+          "id": "venn-1",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 3,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">De Morgan’s law</h2>"
+        },
+        {
+          "id": "venn-2",
+          "x": 60,
+          "y": 107,
+          "width": 840,
+          "height": 352,
+          "zIndex": 2,
+          "type": "venn",
+          "sets": [
+            {
+              "id": "A",
+              "label": "A",
+              "color": "#3b82f6"
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "color": "#f97316"
+            }
+          ],
+          "layout": "overlap",
+          "shapes": [
+            {
+              "x": -0.95,
+              "y": 0,
+              "rx": 1.6,
+              "ry": 1.6,
+              "rot": 0
+            },
+            {
+              "x": 0.95,
+              "y": 0,
+              "rx": 1.6,
+              "ry": 1.6,
+              "rot": 0
+            }
+          ],
+          "universe": {
+            "show": true,
+            "label": "U"
+          },
+          "notation": {
+            "complement": "prime"
+          },
+          "outlines": "ink",
+          "expr": "(A \\cup B)' = A' \\cap B'",
+          "builtFrom": "(A \\cup B)' = A' \\cap B'",
+          "result": {
+            "style": "fill",
+            "color": null,
+            "steps": [
+              3,
+              5
+            ]
+          },
+          "layers": [
+            {
+              "id": "l1",
+              "expr": "A",
+              "style": "hatch-ne",
+              "color": "#3b82f6",
+              "step": 1,
+              "until": 1,
+              "panel": 0
+            },
+            {
+              "id": "l2",
+              "expr": "B",
+              "style": "hatch-nw",
+              "color": "#f97316",
+              "step": 1,
+              "until": 1,
+              "panel": 0
+            },
+            {
+              "id": "l3",
+              "expr": "A \\cup B",
+              "style": "fill",
+              "color": null,
+              "step": 2,
+              "until": 2,
+              "panel": 0
+            },
+            {
+              "id": "l4",
+              "expr": "A'",
+              "style": "hatch-ne",
+              "color": "#3b82f6",
+              "step": 4,
+              "until": 4,
+              "panel": 1
+            },
+            {
+              "id": "l5",
+              "expr": "B'",
+              "style": "hatch-nw",
+              "color": "#f97316",
+              "step": 4,
+              "until": 4,
+              "panel": 1
+            }
+          ],
+          "regions": {
+            "label": "none",
+            "values": "none",
+            "reveal": "together",
+            "step": 0
+          },
+          "facts": [],
+          "members": {},
+          "verdict": {
+            "show": true,
+            "step": 6
+          },
+          "captions": {
+            "1": "On the left, shade $A$ one way and $B$ the other.",
+            "2": "$A \\cup B$ is everything in $A$ or $B$, or both.",
+            "3": "$(A \\cup B)'$ is everything outside $A \\cup B$.",
+            "4": "On the right, shade $A'$ one way and $B'$ the other.",
+            "5": "$A' \\cap B'$ is where the two overlap.",
+            "6": "Both sides shade the same regions."
+          },
+          "color": "#1a1a1a",
+          "stepStart": 1,
+          "dimPast": false
+        },
+        {
+          "id": "venn-3",
+          "type": "text",
+          "x": 60,
+          "y": 476,
+          "width": 840,
+          "height": 40,
+          "zIndex": 3,
+          "content": "<p style=\"text-align: center; margin: 0; font-size: 18px; line-height: 1.4; opacity: 0.72; color: #2a2a35\">Each side shades in, step by step</p>"
+        }
+      ]
+    },
+    {
+      "id": "gantt-0",
+      "notes": "",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "gantt-1",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 3,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">A year of observing</h2>"
+        },
+        {
+          "id": "gantt-2",
+          "x": 85,
+          "y": 96,
+          "width": 791,
+          "height": 376,
+          "zIndex": 2,
+          "type": "gantt",
+          "source": "dateFormat YYYY-MM-DD\nsection Proposal\nWrite proposal       :done, prop, 2027-01-04, 6w\nPanel review         :done, review, after prop, 8w\nTime awarded         :milestone, awarded, after review, 0d\nsection Observations\nObserving run 1      :active, run1, 2027-04-12, 3w\nObserving run 2      :run2, 2027-07-05, 3w\nsection Analysis\nData reduction       :crit, reduce, after run1, 10w, 40%\nModeling             :model, after reduce, 8w\nsection Paper\nDraft                :draft, after model run2, 6w\nSubmit               :milestone, after draft, 0d\ntoday 2027-05-17",
+          "theme": "dark",
+          "labels": "left",
+          "arrows": true,
+          "reveal": "section",
+          "stepStart": 1,
+          "dimPast": false
+        },
+        {
+          "id": "gantt-3",
+          "type": "text",
+          "x": 60,
+          "y": 476,
+          "width": 840,
+          "height": 40,
+          "zIndex": 3,
+          "content": "<p style=\"text-align: center; margin: 0; font-size: 18px; line-height: 1.4; opacity: 0.72\">Each click adds a section; arrows show what waits for what</p>"
+        }
+      ]
+    },
+    {
+      "id": "optics-0",
+      "notes": "",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "optics-1",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 3,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Where a lens puts the image</h2>"
+        },
+        {
+          "id": "optics-2",
+          "x": 40,
+          "y": 165,
+          "width": 880,
+          "height": 238,
+          "zIndex": 2,
+          "type": "raydiagram",
+          "unit": "cm",
+          "convention": "real",
+          "ambient": 1,
+          "parts": [
+            {
+              "kind": "lens",
+              "x": 0,
+              "y": 0,
+              "rot": 0,
+              "f": 10,
+              "aperture": 4,
+              "label": "L",
+              "look": "symbol",
+              "marks": true,
+              "id": "L1"
+            }
+          ],
+          "sources": [
+            {
+              "kind": "object",
+              "x": -25,
+              "y": 0,
+              "h": 3,
+              "label": "O",
+              "fan": 0,
+              "rays": [
+                {
+                  "kind": "parallel",
+                  "on": true,
+                  "step": 1
+                },
+                {
+                  "kind": "center",
+                  "on": true,
+                  "step": 2
+                },
+                {
+                  "kind": "focal",
+                  "on": true,
+                  "step": 3
+                },
+                {
+                  "kind": "C",
+                  "on": false,
+                  "step": 0
+                },
+                {
+                  "kind": "vertex",
+                  "on": false,
+                  "step": 0
+                }
+              ],
+              "fanStep": 0,
+              "id": "O1"
+            }
+          ],
+          "rays": {
+            "arrows": true,
+            "virtual": true,
+            "extendPlanes": true,
+            "normals": false,
+            "angles": false,
+            "partial": false
+          },
+          "image": {
+            "show": true,
+            "label": "I",
+            "step": 4
+          },
+          "captions": {
+            "1": "A ray parallel to the axis bends through $F'$.",
+            "2": "A ray through the center goes straight on.",
+            "3": "A ray through $F$ leaves parallel.",
+            "4": "They meet at the image: real, inverted and smaller."
+          },
+          "color": "#ffffff",
+          "stepStart": 1,
+          "dimPast": false
+        },
+        {
+          "id": "optics-3",
+          "type": "text",
+          "x": 60,
+          "y": 476,
+          "width": 840,
+          "height": 40,
+          "zIndex": 3,
+          "content": "<p style=\"text-align: center; margin: 0; font-size: 18px; line-height: 1.4; opacity: 0.72\">Each click draws one of the three rays every textbook uses</p>"
+        }
+      ]
+    },
+    {
+      "id": "geometry-0",
+      "notes": "",
+      "background": {
+        "type": "color",
+        "color": "#fbfaf7"
+      },
+      "elements": [
+        {
+          "id": "geometry-1",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 3,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Euclid I.1: an equilateral triangle</h2>"
+        },
+        {
+          "id": "geometry-2",
+          "x": 187,
+          "y": 100,
+          "width": 586,
+          "height": 366,
+          "zIndex": 2,
+          "type": "geometry",
+          "script": "A = Point(-2, -1.5)\nB = Point(2, -1.5)\ns = Segment(A, B)\nc = Circle(A, B) {construction}\nd = Circle(B, A) {construction}\nC = Intersect(c, d, 0)\nt = Polygon(A, B, C)\nα = Angle(B, A, C)",
+          "view": {
+            "x": 0,
+            "y": -1.71,
+            "w": 16.64
+          },
+          "theme": "light",
+          "axes": false,
+          "grid": false,
+          "steps": [
+            {
+              "to": 3,
+              "caption": ""
+            },
+            {
+              "to": 4,
+              "caption": ""
+            },
+            {
+              "to": 5,
+              "caption": ""
+            },
+            {
+              "to": 6,
+              "caption": ""
+            },
+            {
+              "to": 7,
+              "caption": ""
+            },
+            {
+              "to": 8,
+              "caption": ""
+            }
+          ],
+          "start": null,
+          "tidy": false,
+          "captions": true,
+          "stepStart": 1
+        },
+        {
+          "id": "geometry-3",
+          "type": "text",
+          "x": 60,
+          "y": 476,
+          "width": 840,
+          "height": 40,
+          "zIndex": 3,
+          "content": "<p style=\"text-align: center; margin: 0; font-size: 18px; line-height: 1.4; opacity: 0.72; color: #2a2a35\">The construction draws itself one step at a time; drag A or B</p>"
+        }
+      ]
+    },
+    {
+      "id": "chemistry-0",
+      "notes": "",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "chemistry-1",
+          "x": 30,
+          "y": 20,
+          "width": 900,
+          "height": 500,
+          "zIndex": 2,
+          "type": "periodic",
+          "colorBy": "category",
+          "orbitalView": "boxes",
+          "showCore": false,
+          "group3": "gap",
+          "show": "all",
+          "restingElement": 26,
+          "card": "gap",
+          "tileLabel": "auto",
+          "labels": true,
+          "legend": true,
+          "source": true,
+          "theme": "dark",
+          "highlight": "",
+          "arrow": "",
+          "stepStart": 1,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "id": "orbitals-0",
+      "notes": "",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "orbitals-1",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 3,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Spherical harmonics</h2>"
+        },
+        {
+          "id": "orbitals-2",
+          "x": 209,
+          "y": 100,
+          "width": 542,
+          "height": 366,
+          "zIndex": 2,
+          "type": "harmonics",
+          "source": "single",
+          "l": 2,
+          "m": 1,
+          "form": "complex",
+          "expr": "(s + p_x + p_y + p_z)/2",
+          "cap": {
+            "theta": 35,
+            "phi": 20,
+            "radius": 25,
+            "lmax": 12
+          },
+          "sky": {
+            "seed": 7,
+            "slope": 2,
+            "lmax": 24
+          },
+          "part": "auto",
+          "view": "lobes",
+          "tableMax": 3,
+          "tableCell": "lobes",
+          "projection": "mollweide",
+          "eastLeft": false,
+          "amplitude": 0.3,
+          "motion": "none",
+          "speed": 1,
+          "turn": 52,
+          "tilt": 20,
+          "nodes": true,
+          "axes": true,
+          "key": true,
+          "label": "name",
+          "cs": true,
+          "norm": "orthonormal",
+          "theme": "dark",
+          "stepStart": 1,
+          "steps": []
+        },
+        {
+          "id": "orbitals-3",
+          "type": "text",
+          "x": 60,
+          "y": 476,
+          "width": 840,
+          "height": 40,
+          "zIndex": 3,
+          "content": "<p style=\"text-align: center; margin: 0; font-size: 18px; line-height: 1.4; opacity: 0.72\">Change l and m while you present</p>"
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "tl-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">A timeline</h2>"
+        },
+        {
+          "id": "tl",
+          "type": "timeline",
+          "x": 40,
+          "y": 140,
+          "width": 880,
+          "height": 260,
+          "zIndex": 2,
+          "startDate": "1990",
+          "endDate": "2025",
+          "textColor": "#ffffff",
+          "items": [
+            {
+              "id": "hst",
+              "date": "1990",
+              "label": "Hubble",
+              "description": "Launch",
+              "side": "top"
+            },
+            {
+              "id": "kepler",
+              "date": "2009",
+              "label": "Kepler",
+              "description": "Launch",
+              "side": "bottom"
+            },
+            {
+              "id": "gaia",
+              "date": "2013",
+              "label": "Gaia",
+              "description": "Launch",
+              "side": "top"
+            },
+            {
+              "id": "jwst",
+              "date": "2021",
+              "label": "JWST",
+              "description": "Launch",
+              "side": "bottom"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

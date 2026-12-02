@@ -1,0 +1,283 @@
+{
+  "id": "e2e-graphs",
+  "title": "Graphs and charts",
+  "theme": "black",
+  "transition": "slide",
+  "slideWidth": 960,
+  "slideHeight": 540,
+  "slides": [
+    {
+      "id": "curve",
+      "notes": "",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "rotation-1",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 3,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Why galaxies spin too fast</h2>"
+        },
+        {
+          "id": "rotation-2",
+          "x": 221,
+          "y": 100,
+          "width": 518,
+          "height": 370,
+          "zIndex": 2,
+          "type": "graph",
+          "expressions": [
+            {
+              "id": "disk",
+              "text": "y = sqrt(M/x)",
+              "color": "#5aa9ff",
+              "style": "dashed"
+            },
+            {
+              "id": "halo",
+              "text": "y = sqrt(M/x + h^2 (1 - (c/x) atan(x/c)))",
+              "color": "#ff6b64"
+            },
+            {
+              "id": "mass",
+              "text": "M = 6",
+              "slider": {
+                "min": 0,
+                "max": 20,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "speed",
+              "text": "h = 1.6",
+              "slider": {
+                "min": 0,
+                "max": 3,
+                "step": 0.05
+              }
+            },
+            {
+              "id": "core",
+              "text": "c = 2",
+              "slider": {
+                "min": 0.2,
+                "max": 8,
+                "step": 0.1
+              }
+            }
+          ],
+          "view": {
+            "xMin": 0,
+            "xMax": 20,
+            "yMin": 0,
+            "yMax": 4
+          },
+          "equalScale": false,
+          "grid": true,
+          "axes": true,
+          "axisNumbers": true,
+          "xLabel": "radius (kpc)",
+          "yLabel": "v (100 km/s)",
+          "theme": "dark",
+          "background": "transparent",
+          "showSliders": true,
+          "lockView": false
+        },
+        {
+          "id": "rotation-3",
+          "type": "text",
+          "x": 60,
+          "y": 476,
+          "width": 840,
+          "height": 40,
+          "zIndex": 3,
+          "content": "<p style=\"text-align: center; margin: 0; font-size: 18px; line-height: 1.4; opacity: 0.72\">Dashed: the stars alone. Solid: with a dark halo. Drag the sliders.</p>"
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "notes": "",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "orbitals-5",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 3,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">A surface you can turn</h2>"
+        },
+        {
+          "id": "orbitals-6",
+          "x": 224,
+          "y": 100,
+          "width": 512,
+          "height": 366,
+          "zIndex": 2,
+          "type": "graph",
+          "expressions": [
+            {
+              "id": "3ve840l8",
+              "text": "z = a sin(bx) cos(by)",
+              "color": "#5aa9ff"
+            },
+            {
+              "id": "xbus8yvn",
+              "text": "a = 4",
+              "slider": {
+                "min": -10,
+                "max": 10,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "4rsa9sx6",
+              "text": "b = 0.5",
+              "slider": {
+                "min": 0,
+                "max": 2,
+                "step": 0.05
+              }
+            }
+          ],
+          "view": {
+            "xMin": -10,
+            "xMax": 10,
+            "yMin": -10,
+            "yMax": 10,
+            "zMin": -10,
+            "zMax": 10
+          },
+          "equalScale": true,
+          "grid": true,
+          "axes": true,
+          "axisNumbers": true,
+          "xLabel": "",
+          "yLabel": "",
+          "theme": "dark",
+          "background": "transparent",
+          "showSliders": true,
+          "lockView": false,
+          "dims": 3,
+          "camera": {
+            "turn": 35,
+            "tilt": 25
+          },
+          "zLabel": "",
+          "spin": false
+        }
+      ]
+    },
+    {
+      "id": "points",
+      "background": {
+        "type": "color",
+        "color": "#fbfaf7"
+      },
+      "elements": [
+        {
+          "id": "p-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25; color: #1a1a1a\">Points and a fit</h2>"
+        },
+        {
+          "id": "p-graph",
+          "type": "graph",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "theme": "light",
+          "background": "transparent",
+          "grid": true,
+          "axes": true,
+          "axisNumbers": true,
+          "equalScale": false,
+          "showSliders": false,
+          "lockView": true,
+          "xLabel": "time (d)",
+          "yLabel": "flux",
+          "view": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0.9,
+            "yMax": 1.1
+          },
+          "expressions": [
+            {
+              "id": "pts",
+              "text": "(1, 0.98), (2, 1.02), (3, 1.05), (4, 1.01), (5, 0.97), (6, 0.95), (7, 0.99), (8, 1.03), (9, 1.04)",
+              "color": "#2d70b3"
+            },
+            {
+              "id": "fit",
+              "text": "y = 1 + 0.05 sin(2 pi x / 6)",
+              "color": "#c74440"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bars",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "ch-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">A bar chart and a pie</h2>"
+        },
+        {
+          "id": "ch-bar",
+          "type": "chart",
+          "kind": "bar",
+          "theme": "dark",
+          "x": 60,
+          "y": 110,
+          "width": 520,
+          "height": 380,
+          "zIndex": 2,
+          "source": "title Observing nights\nSemester, Granted, Clear\n2024A, 12, 9\n2024B, 10, 6\n2025A, 14, 11\n2025B, 9, 8"
+        },
+        {
+          "id": "ch-pie",
+          "type": "chart",
+          "kind": "pie",
+          "theme": "dark",
+          "x": 600,
+          "y": 110,
+          "width": 300,
+          "height": 380,
+          "zIndex": 2,
+          "source": "Time, Hours\nScience, 62\nCalibration, 18\nWeather, 20"
+        }
+      ]
+    }
+  ]
+}

@@ -21,6 +21,8 @@ Select an image to see its properties in the right panel:
 - **Round Corners** — adjustable border radius
 - **Crop** — double-click the image to enter crop mode; drag the handles to crop
 
+To zoom into a picture while presenting, or compare two, use an [image viewer](/tutorials/image-viewer).
+
 ## Click to expand
 
 This feature lets the audience click an image during a presentation to see it at full viewport size.

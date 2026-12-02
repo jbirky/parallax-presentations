@@ -1,0 +1,72 @@
+{
+  "id": "e2e-latex",
+  "title": "LaTeX and TikZ",
+  "theme": "black",
+  "transition": "slide",
+  "slideWidth": 960,
+  "slideHeight": 540,
+  "slides": [
+    {
+      "id": "tikz",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "tz-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">A TikZ picture</h2>"
+        },
+        {
+          "id": "tz-pic",
+          "type": "latex",
+          "x": 230,
+          "y": 110,
+          "width": 500,
+          "height": 380,
+          "zIndex": 2,
+          "textColor": "white",
+          "fontSize": 20,
+          "content": "\\begin{tikzpicture}\n\\draw[->] (0,0) -- (4,0) node[right] {$x$};\n\\draw[->] (0,0) -- (0,3) node[above] {$y$};\n\\draw[thick] (0,0) parabola (3,2.5);\n\\end{tikzpicture}"
+        }
+      ]
+    },
+    {
+      "id": "tabular",
+      "background": {
+        "type": "color",
+        "color": "#fbfaf7"
+      },
+      "elements": [
+        {
+          "id": "tb-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25; color: #1a1a1a\">A LaTeX table</h2>"
+        },
+        {
+          "id": "tb-table",
+          "type": "latex",
+          "x": 180,
+          "y": 120,
+          "width": 600,
+          "height": 300,
+          "zIndex": 2,
+          "textColor": "#1a1a1a",
+          "fontSize": 20,
+          "content": "\\begin{tabular}{lrr}\n\\toprule\nStar & $T_\\mathrm{eff}$ (K) & $P_\\mathrm{rot}$ (d) \\\\\n\\midrule\nSun & 5772 & 25.4 \\\\\nKepler-17 & 5781 & 12.0 \\\\\nAU Mic & 3700 & 4.86 \\\\\n\\bottomrule\n\\end{tabular}"
+        }
+      ]
+    }
+  ]
+}

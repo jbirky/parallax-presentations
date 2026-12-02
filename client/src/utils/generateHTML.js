@@ -9,9 +9,10 @@ import registry from '../plugins/PluginRegistry'
 import { buildStaticPluginSrcdoc } from '../plugins/pluginEmbed'
 import { libUrl, localizeLibraries } from './libraries'
 import { tikzInk } from './latexRenderer'
+import { latexTablePage } from './latexTable'
 import { modelViewerHtml } from './modelViewer'
 import { moleculeViewerHtml } from './moleculeViewer'
-import { graphPageHtml, graphStepMarkers, hasGraphs, GRAPH_DECK_SCRIPT } from './graphPage'
+import { graphFrameAttrs, graphShared, graphSharedHtml, graphStepMarkers, hasGraphs, GRAPH_DECK_SCRIPT } from './graphPage'
 import { deckDataOf, deckDatasetsScript, hasEmbeds, EMBED_DATASETS_SCRIPT } from './deckData'
 import { embedPage, htmlEmbedModel, htmlEmbedStepMarkers, EMBED_PROBLEMS_SCRIPT, HTML_EMBED_DECK_SCRIPT } from './embedRuntime'
 import { equationConfigAttr, equationStepMarkers, equationSteps, equationDeckScript, equationPrintScript, hasEquations } from './equationTerms'
@@ -23,12 +24,16 @@ import { freebodySvg, freebodyStepMarkers, freebodySteps, freebodyStepAt, hasFre
 import { vennSvg, vennStepMarkers, vennSteps, vennStepAt, hasVenn } from './vennDiagram'
 import { timingSvg, timingStepMarkers, timingSteps, timingStepAt, hasTiming } from './timingDiagram'
 import { ganttSvg, ganttStepMarkers, ganttSteps, ganttStepAt, hasGantt } from './ganttChart'
+import { chartSvg, chartStepMarkers, chartSteps, chartStepAt, hasChart } from './chartData'
 import { musicSvg, musicStepMarkers, musicSteps, musicStepAt, hasMusic, musicDeckButton, musicDeckScript } from './musicNotation'
+import { viewerMarkup, viewerDeckAttrs, viewerStepMarkers, viewerSteps, viewerStepAt, hasViewers, viewerDeckScript } from './imageViewer'
 import { opticsSvg, opticsStepMarkers, opticsSteps, opticsStepAt, hasOptics } from './opticsDiagram'
 import { geometrySvg, geometryDeckHtml, geometryDeckScript, geometryStepMarkers, geometrySteps, geometryStepAt, hasGeometry } from './geometryDiagram'
 import { periodicSvg, periodicDeckHtml, periodicStepMarkers, periodicSteps, periodicStepAt, hasPeriodic, periodicDeckScript } from './periodicTable'
 import { harmonicsDeckAttrs, harmonicsStepMarkers, harmonicsSteps, harmonicsStepAt, hasHarmonics, harmonicsDeckScript, harmonicsPrintScript } from './harmonicsView'
 import { diagramDeckScript } from './diagramCore'
+import { svgLabelsScript } from './svgLabels'
+import { SCROLL_VIEW_PLUGIN } from './scrollViewFix'
 import { text3dHtml, text3dShadowFilter } from './text3d'
 import { timelineCardHtml } from './timelineCard'
 import { pollId, pollModel, pollMarkup, pollSteps, pollStepNumbers, pollStepMarkers, pollDeckHtml, pollDeckScript, pollBox } from './pollElement'
@@ -345,6 +350,8 @@ export function generateRevealHTML(presentation, opts = {}) {
   const customFonts = (opts.customFonts || []).filter(Boolean)
   const pluginSandbox = opts.pluginSandbox || (el => registry.sandboxFor(el))
   const deckData = deckDataOf(presentation, opts)
+  // What its graphs share, carried once
+  const graphParts = graphShared(presentation.slides)
   // Elements' pages read datasets only in a deck that has some
   const offersData = !!(deckData?.datasets?.list?.length && hasEmbeds(presentation))
   // Compute page numbers: grouped slides share the same number
@@ -479,11 +486,20 @@ export function generateRevealHTML(presentation, opts = {}) {
           const fxId = String(el.id || '').replace(/[^A-Za-z0-9_-]/g, '')
           return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} data-fx="${fxId}" data-fx-dim="${el.dimPast ? 1 : 0}" style="${style.replace('overflow:hidden;', 'overflow:visible;')}">${ganttSvg(el, { deck: fxId })}</div>`
         }
+        if (el.type === 'chart') {
+          // Every bar or slice, each shown from its step by the same script
+          const fxId = String(el.id || '').replace(/[^A-Za-z0-9_-]/g, '')
+          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} data-fx="${fxId}" data-fx-dim="${el.dimPast ? 1 : 0}" style="${style.replace('overflow:hidden;', 'overflow:visible;')}">${chartSvg(el, { deck: fxId })}</div>`
+        }
         if (el.type === 'music') {
           // The whole score, each measure shown from its step by the same
           // script, and a button that plays it (musicDeckScript)
           const fxId = String(el.id || '').replace(/[^A-Za-z0-9_-]/g, '')
           return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} data-fx="${fxId}" data-fx-dim="${el.dimPast ? 1 : 0}" style="${style.replace('overflow:hidden;', 'overflow:visible;')}">${musicSvg(el, { deck: fxId })}${musicDeckButton(el)}</div>`
+        }
+        if (el.type === 'imageviewer') {
+          // At its first view, made live by the deck's viewer script
+          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs}${viewerDeckAttrs(el)} style="${style}${globalFont ? `font-family:${globalFont};` : ''}">${viewerMarkup(el, { srcOf: src => absoluteSrc(sanitizeUrl(src)) })}</div>`
         }
         if (el.type === 'poll') {
           // The question and options, drawn again by the polls script as the
@@ -518,9 +534,9 @@ export function generateRevealHTML(presentation, opts = {}) {
           return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}"><iframe srcdoc="${srcdoc}" style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" data-html-embed="${String(el.id || '').replace(/[^A-Za-z0-9_-]/g, '')}"></iframe></div>`
         }
         if (el.type === 'graph') {
-          const srcdoc = graphPageHtml(el, { ...(deckData?.graphs ? { data: deckData.graphs[el.id] || null } : {}), rowsOver: presentedPollRows(el, polls, pollMode), stability: palette }).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+          const page = graphFrameAttrs(el, { ...(deckData?.graphs ? { data: deckData.graphs[el.id] || null } : {}), rowsOver: presentedPollRows(el, polls, pollMode), stability: palette }, graphParts)
           const graphId = String(el.id || '').replace(/[^A-Za-z0-9_-]/g, '')
-          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}"><iframe srcdoc="${srcdoc}" data-graph-id="${graphId}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="Graph"></iframe></div>`
+          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}"><iframe ${page} data-graph-id="${graphId}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="Graph"></iframe></div>`
         }
         if (el.type === 'model') {
           const srcdoc = modelViewerHtml(el, { src: absoluteSrc(el.src) }).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
@@ -632,9 +648,7 @@ export function generateRevealHTML(presentation, opts = {}) {
             return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}"><iframe srcdoc="${escaped}" style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no"></iframe></div>`
           }
           if (hasTable) {
-            const wrapped = content.includes('\\begin{document}') ? content
-              : `\\documentclass{article}\n\\usepackage{booktabs}\n\\usepackage{array}\n\\begin{document}\n${content}\n\\end{document}`
-            const srcdoc = `<!doctype html><html><head><meta charset="utf-8"><script src="${libUrl('latex.js', 'dist/latex.js')}"><\/script><link rel="stylesheet" href="${libUrl('latex.js', 'dist/css/base.css')}"><style>*{box-sizing:border-box}html,body{margin:0;padding:8px;background:transparent;color:${lc}!important;width:100%;height:100%;overflow:auto;font-family:'Computer Modern',Georgia,serif;transform:scale(${sc});transform-origin:top left}table{border-collapse:collapse;color:${lc}}td,th{padding:3px 10px;color:${lc}!important}p,span,div{color:${lc}!important}</style></head><body><div id="out"></div><script>try{var generator=new HtmlGenerator({hyphenate:false});var doc=parse(${JSON.stringify(wrapped)},{generator:generator});document.getElementById('out').appendChild(doc.domFragment())}catch(e){document.getElementById('out').innerHTML='<span style="color:#f87171">Error: '+e.message+'<\\/span>'}<\/script></body></html>`
+            const srcdoc = latexTablePage(content, lc, sc)
             const escaped = srcdoc.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
             return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}"><iframe srcdoc="${escaped}" style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no"></iframe></div>`
           }
@@ -831,7 +845,7 @@ export function generateRevealHTML(presentation, opts = {}) {
     const scrollAttr = axis === 'x' ? ` data-scroll-width="${canvasW}"` : axis === 'y' ? ` data-scroll-height="${canvasH}"` : ''
     const canvasBg = scrolling ? canvasBackgroundStyle(slide.background, absoluteSrc) : ''
     // With the steps that put elements in states (utils/clickActions.js)
-    const bodyHtml = (scrolling ? scrollingSlideBody({ slideW, slideH, canvasW, canvasH, axis, elementsHtml, pinnedHtml, background: canvasBg }) : elementsHtml) + stepMarkers(slide) + graphStepMarkers(slide) + equationStepMarkers(slide) + feynmanStepMarkers(slide) + circuitStepMarkers(slide) + logicStepMarkers(slide) + freebodyStepMarkers(slide) + vennStepMarkers(slide) + timingStepMarkers(slide) + ganttStepMarkers(slide) + musicStepMarkers(slide) + opticsStepMarkers(slide) + geometryStepMarkers(slide) + periodicStepMarkers(slide) + harmonicsStepMarkers(slide) + htmlEmbedStepMarkers(slide) + pollStepMarkers(slide, pollMode)
+    const bodyHtml = (scrolling ? scrollingSlideBody({ slideW, slideH, canvasW, canvasH, axis, elementsHtml, pinnedHtml, background: canvasBg }) : elementsHtml) + stepMarkers(slide) + graphStepMarkers(slide) + equationStepMarkers(slide) + feynmanStepMarkers(slide) + circuitStepMarkers(slide) + logicStepMarkers(slide) + freebodyStepMarkers(slide) + vennStepMarkers(slide) + timingStepMarkers(slide) + ganttStepMarkers(slide) + chartStepMarkers(slide) + musicStepMarkers(slide) + viewerStepMarkers(slide) + opticsStepMarkers(slide) + geometryStepMarkers(slide) + periodicStepMarkers(slide) + harmonicsStepMarkers(slide) + htmlEmbedStepMarkers(slide) + pollStepMarkers(slide, pollMode)
     slideSectionHtmlByIndex.set(slideIndex, `    <section data-slide-id="${escapeHtml(String(slide.id || slideIndex))}"${slideIdAttr(slide)}${canvasBg ? '' : bgAttrs}${autoAnimateAttr}${autoAnimateDurAttr}${autoAnimateEasingAttr}${perSlideTransition}${customTransAttr}${perSlideSpeed}${scrollAttr} style="padding:0;width:${slideW}px;height:${slideH}px;overflow:hidden;font-size:42px;--r-heading-color:${palette.heading};--r-link-color:${palette.link};${cssText(paletteVars(palette))}" class="${SLIDE_CLASS}"${slideLayoutAttr(slide)}${ownBackgroundAttr(palette)}>\n${bodyHtml}\n${footerHtml}\n${gridHtml}\n${sideCitationsHtml}\n      ${notes}\n    </section>`)
   })
   const scrollingDeck = hasScrollingSlides(presentation)
@@ -979,7 +993,7 @@ ${offersData ? deckDatasetsScript(deckData.datasets) : ''}${hasHtmlEmbeds(presen
     <div class="slides">
 ${slidesHtml}
     </div>
-  </div>
+  </div>${graphSharedHtml(graphParts)}
   <button id="fs-btn" title="Enter fullscreen (F)" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">&#x26F6; Fullscreen</button>
   <button id="overview-toggle" title="Slide overview (G)">&#x25A6; Overview</button>
   <div id="overview-panel"><div class="ov-header"><span>Slides</span><span id="ov-count"></span></div><div class="ov-body ${sanitizeAttr(presentation.overviewLayout || 'linear')}" id="ov-body"></div></div>
@@ -991,7 +1005,7 @@ ${slidesHtml}
   <script src="${libUrl('katex', 'dist/katex.min.js')}"></script>
   <script src="${libUrl('katex', 'dist/contrib/mhchem.min.js')}"></script>
   <script>
-${ADDRESS_GUARD_SCRIPT}
+${ADDRESS_GUARD_SCRIPT}${svgLabelsScript(slidesHtml)}
     var _customTransitions = ['differential-rotation'];
     var _globalTransition = ${scriptValue(presentation.transition || 'slide')};
     var _isGlobalCustom = _customTransitions.indexOf(_globalTransition) !== -1;
@@ -1005,7 +1019,7 @@ ${ADDRESS_GUARD_SCRIPT}
       center: false,
       transition: _isGlobalCustom ? 'none' : _globalTransition,
       autoAnimateStyles: ['opacity', 'color', 'background-color', 'padding', 'font-size', 'line-height', 'letter-spacing', 'border-width', 'border-color', 'border-radius', 'outline', 'outline-offset', 'rotate'],
-      plugins: [ RevealNotes, RevealHighlight ]
+      plugins: [ RevealNotes, RevealHighlight, ${SCROLL_VIEW_PLUGIN} ]
     });
     Reveal.on('ready', function() {
       document.querySelectorAll('span[data-math-latex]').forEach(function(el) {
@@ -1198,7 +1212,7 @@ ${ADDRESS_GUARD_SCRIPT}
       });
       document.addEventListener('keydown', function(e) { if (e.key === 'Escape') dismissAll(); });
     })();
-${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ''}${scrollingDeck ? SCROLLING_SCRIPT : ''}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ''}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ''}${hasEquations(presentation) ? equationDeckScript() : ''}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasMusic(presentation) || hasOptics(presentation) ? diagramDeckScript() : ''}${hasMusic(presentation) ? musicDeckScript() : ''}${hasPeriodic(presentation) ? periodicDeckScript() : ''}${hasGeometry(presentation) ? geometryDeckScript() : ''}${hasHarmonics(presentation) ? harmonicsDeckScript() : ''}${pollDeckScript(presentation, opts.live, pollMode === 'presenter' ? pollGraphs(presentation) : [])}${(presentation.slides || []).some(s => (s.elements || []).some(el => el.type === 'graph' || el.type === 'model' || el.type === 'molecule')) ? EMBED_SCALE_SCRIPT : ''}
+${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ''}${scrollingDeck ? SCROLLING_SCRIPT : ''}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ''}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ''}${hasEquations(presentation) ? equationDeckScript() : ''}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasChart(presentation) || hasMusic(presentation) || hasOptics(presentation) ? diagramDeckScript() : ''}${hasMusic(presentation) ? musicDeckScript() : ''}${hasViewers(presentation) ? viewerDeckScript() : ''}${hasPeriodic(presentation) ? periodicDeckScript() : ''}${hasGeometry(presentation) ? geometryDeckScript() : ''}${hasHarmonics(presentation) ? harmonicsDeckScript() : ''}${pollDeckScript(presentation, opts.live, pollMode === 'presenter' ? pollGraphs(presentation) : [])}${(presentation.slides || []).some(s => (s.elements || []).some(el => el.type === 'graph' || el.type === 'model' || el.type === 'molecule')) ? EMBED_SCALE_SCRIPT : ''}
 
 ${(() => {
   const overviewLayout = presentation.overviewLayout || 'linear'
@@ -1221,6 +1235,7 @@ ${(() => {
       var slideW = ${slideW}, slideH = ${slideH};
       var thumbH = Math.round(THUMB_W * slideH / slideW);
       var isOpen = false;
+      var lazyFrames = [];
 
       countEl.textContent = SLIDES.length;
 
@@ -1278,13 +1293,64 @@ ${(() => {
           clone.setAttribute('inert', '');
           clone.setAttribute('aria-hidden', 'true');
           clone.style.cssText = 'position:absolute;top:0;left:0;width:' + slideW + 'px;height:' + slideH + 'px;transform:scale(' + (THUMB_W/slideW) + ');transform-origin:top left;pointer-events:none;overflow:hidden;';
-          clone.querySelectorAll('.reveal-footer').forEach(function(f) { f.remove(); });
-          clone.querySelectorAll('iframe').forEach(function(f) { f.remove(); });
+          clone.querySelectorAll('.reveal-footer, [data-iv-ui]').forEach(function(f) { f.remove(); });
+          // Graphs and HTML embeds stay, drawn when the panel first opens (and
+          // kept out of the deck's own scripts for them); other embeds, a box
+          clone.querySelectorAll('iframe').forEach(function(f) {
+            if ((f.hasAttribute('data-graph-id') || f.hasAttribute('data-html-embed')) && f.hasAttribute('srcdoc') && lazyFrames.length < 40) {
+              f.setAttribute('data-ov-srcdoc', f.getAttribute('srcdoc'));
+              ['srcdoc', 'data-graph-id', 'data-html-embed', 'data-deck-scale', 'id'].forEach(function(a) { f.removeAttribute(a); });
+              f.setAttribute('tabindex', '-1');
+              lazyFrames.push(f);
+            } else {
+              var box = document.createElement('div');
+              box.style.cssText = 'width:100%;height:100%;background:rgba(128,128,128,0.18);border-radius:6px;';
+              f.replaceWith(box);
+            }
+          });
           clone.querySelectorAll('video').forEach(function(v) { v.pause(); v.removeAttribute('autoplay'); });
+          // As the slide ends up: every fragment shown, and every step of its
+          // diagrams and charts (diagramCore's parts, captions and spans)
+          clone.querySelectorAll('.fragment').forEach(function(el) { el.classList.add('visible'); el.classList.remove('current-fragment'); });
+          clone.querySelectorAll('.pxfx-part').forEach(function(el) { el.classList.remove('pxfx-off', 'pxfx-past', 'pxfx-new'); });
+          var caps = clone.querySelectorAll('[data-fx-cap]'), lastCap = -1;
+          caps.forEach(function(el) { lastCap = Math.max(lastCap, +el.getAttribute('data-fx-cap')); });
+          caps.forEach(function(el) { el.classList.toggle('pxfx-off', +el.getAttribute('data-fx-cap') !== lastCap); });
+          clone.querySelectorAll('[data-fx-in]').forEach(function(el) { var r = el.getAttribute('data-fx-in').split('-'); el.classList.toggle('pxfx-off', r[1] !== ''); });
+          // Its own ids: an SVG's masks, clips and gradients (url(#id), href="#id")
+          // would otherwise come from the slide itself, hidden when not current
+          var ids = {};
+          clone.querySelectorAll('[id]').forEach(function(el) { ids[el.id] = el.id + '-ov' + idx; el.id = ids[el.id]; });
+          if (Object.keys(ids).length) {
+            var refs = ['mask', 'clip-path', 'fill', 'stroke', 'filter', 'marker-start', 'marker-mid', 'marker-end', 'href', 'xlink:href', 'style'];
+            clone.querySelectorAll('*').forEach(function(el) {
+              refs.forEach(function(a) {
+                var v = el.getAttribute(a);
+                if (!v || v.indexOf('#') < 0) return;
+                var nv = v.replace(/url[(]["']?#([^"')]+)["']?[)]/g, function(m, id) { return ids[id] ? 'url(#' + ids[id] + ')' : m; });
+                if ((a === 'href' || a === 'xlink:href') && nv.charAt(0) === '#' && ids[nv.slice(1)]) nv = '#' + ids[nv.slice(1)];
+                if (nv !== v) el.setAttribute(a, nv);
+              });
+            });
+          }
           wrap.appendChild(clone);
-        } else {
-          wrap.style.background = 'rgba(30,30,46,0.8)';
         }
+        // The slide's background, which Reveal draws in a layer of its own
+        // rather than on the slide: the slide's background element, or the deck's
+        var bgEl = Reveal.getSlideBackground && Reveal.getSlideBackground(meta.h, meta.v);
+        var bgs = [bgEl && bgEl.querySelector('.slide-background-content'), bgEl, document.querySelector('.reveal-viewport'), document.body];
+        var color = '', image = '', size = '', position = '';
+        for (var bi = 0; bi < bgs.length; bi++) {
+          if (!bgs[bi]) continue;
+          var cs = getComputedStyle(bgs[bi]);
+          if (!image && cs.backgroundImage && cs.backgroundImage !== 'none') { image = cs.backgroundImage; size = cs.backgroundSize; position = cs.backgroundPosition; }
+          if (!color && cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') color = cs.backgroundColor;
+        }
+        var lazyImage = srcEl && srcEl.getAttribute('data-background-image');
+        if (!image && lazyImage) { image = 'url("' + lazyImage.replace(/"/g, '%22') + '")'; size = srcEl.getAttribute('data-background-size') || 'cover'; position = srcEl.getAttribute('data-background-position') || 'center'; }
+        if (!image && srcEl && srcEl.getAttribute('data-background-gradient')) image = srcEl.getAttribute('data-background-gradient');
+        wrap.style.backgroundColor = color || 'rgba(30,30,46,0.8)';
+        if (image) { wrap.style.backgroundImage = image; wrap.style.backgroundSize = size || 'cover'; wrap.style.backgroundPosition = position || 'center'; }
         wrap.onclick = function() { Reveal.slide(meta.h, meta.v); updateActive(); };
         thumbs.push({ el: wrap, h: meta.h, v: meta.v });
         return wrap;
@@ -1312,6 +1378,10 @@ ${(() => {
         isOpen = !isOpen;
         if (isOpen) panel.classList.add('open');
         else panel.classList.remove('open');
+        if (isOpen && lazyFrames.length) {
+          lazyFrames.forEach(function(f) { f.setAttribute('srcdoc', f.getAttribute('data-ov-srcdoc')); f.removeAttribute('data-ov-srcdoc'); });
+          lazyFrames = [];
+        }
         if (isOpen) updateActive();
       }
 
@@ -1539,7 +1609,9 @@ function generatePrintHTML(presentation) {
       ...(slide.elements || []).flatMap(el => vennSteps(el).map(([step]) => step)),
       ...(slide.elements || []).flatMap(el => timingSteps(el).map(([step]) => step)),
       ...(slide.elements || []).flatMap(el => ganttSteps(el).map(([step]) => step)),
+      ...(slide.elements || []).flatMap(el => chartSteps(el).map(([step]) => step)),
       ...(slide.elements || []).flatMap(el => musicSteps(el).map(([step]) => step)),
+      ...(slide.elements || []).flatMap(el => viewerSteps(el).map(([step]) => step)),
       ...(slide.elements || []).flatMap(el => opticsSteps(el).map(([step]) => step)),
       ...(slide.elements || []).flatMap(el => geometrySteps(el).map(([step]) => step)),
       ...(slide.elements || []).flatMap(el => periodicSteps(el).map(([step]) => step)),
@@ -1552,6 +1624,7 @@ function generatePrintHTML(presentation) {
   const totalPages = pages.length
 
   const citations = buildCitationIndex(presentation)
+  const graphParts = graphShared(pages.map(p => p.slide))
   const pagesHtml = pages.map(({ slide, slideIndex, maxIdx, screen, first }, pageIndex) => {
     // As the slide opens: fragments up to this step, without what a click
     // shows, and each element in its first state or the one a step put it in
@@ -1634,10 +1707,19 @@ function generatePrintHTML(presentation) {
           const at = maxIdx === Infinity ? null : ganttStepAt(el, maxIdx)
           return `<div data-gt-at-page="${at ?? 'all'}" style="${style.replace('overflow:hidden;', 'overflow:visible;')}${vis}">${ganttSvg(el, at == null || !ganttSteps(el).length ? {} : { step: at })}</div>`
         }
+        if (el.type === 'chart') {
+          // As at this page's step; a scrolling slide's page, all of it
+          const at = maxIdx === Infinity ? null : chartStepAt(el, maxIdx)
+          return `<div data-ch-at-page="${at ?? 'all'}" style="${style.replace('overflow:hidden;', 'overflow:visible;')}${vis}">${chartSvg(el, at == null || !chartSteps(el).length ? {} : { step: at })}</div>`
+        }
         if (el.type === 'music') {
           // As at this page's step; a scrolling slide's page, all of it
           const at = maxIdx === Infinity ? null : musicStepAt(el, maxIdx)
           return `<div data-mu-at-page="${at ?? 'all'}" style="${style.replace('overflow:hidden;', 'overflow:visible;')}${vis}">${musicSvg(el, at == null || !musicSteps(el).length ? {} : { step: at })}</div>`
+        }
+        if (el.type === 'imageviewer') {
+          // At this page's view; a scrolling slide's page, at its first
+          return `<div style="${style}${vis}${globalFont ? `font-family:${cssValue(globalFont)};` : ''}">${viewerMarkup(el, { step: maxIdx === Infinity ? 0 : viewerStepAt(el, maxIdx), srcOf: src => absoluteSrc(sanitizeUrl(src)) })}</div>`
         }
         if (el.type === 'poll') {
           const { revealAt } = pollSteps(el)
@@ -1675,8 +1757,8 @@ function generatePrintHTML(presentation) {
         }
         if (el.type === 'graph') {
           // Finished: every expression, no controls
-          const srcdoc = graphPageHtml(el, { print: true, rowsOver: presentedPollRows(el, pollTables(presentation)), stability: palette }).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
-          return `<div style="${style}${vis}"><iframe srcdoc="${srcdoc}" style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="Graph"></iframe></div>`
+          const page = graphFrameAttrs(el, { print: true, rowsOver: presentedPollRows(el, pollTables(presentation)), stability: palette }, graphParts)
+          return `<div style="${style}${vis}"><iframe ${page} style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="Graph"></iframe></div>`
         }
         if (el.type === 'model') {
           // Drawn for real, held still, so the page prints what the slide shows
@@ -1907,11 +1989,11 @@ function generatePrintHTML(presentation) {
     </div>
     <button onclick="window.print()">Print / Save as PDF</button>
   </div>
-${pagesHtml}
+${pagesHtml}${graphSharedHtml(graphParts)}
   <script src="${libUrl('katex', 'dist/katex.min.js')}"></script>
   <script src="${libUrl('katex', 'dist/contrib/mhchem.min.js')}"></script>
   <script src="${libUrl('@highlightjs/cdn-assets', 'highlight.min.js')}"></script>
-  <script>${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ''}
+  <script>${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ''}${svgLabelsScript(pagesHtml)}
     window.addEventListener('load', function() {
       document.querySelectorAll('pre code').forEach(function(el) { try { hljs.highlightElement(el); } catch(e) {} });
       document.querySelectorAll('span[data-math-latex]').forEach(function(el) {

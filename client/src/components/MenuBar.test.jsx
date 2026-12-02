@@ -122,9 +122,9 @@ describe('MenuBar', () => {
 
 describe('searching the menus', () => {
   it('lists every command with the menus it’s in, and finds them by any words', () => {
-    const commands = menuCommands([...menus(), { key: 'insert', label: 'Insert', items: [{ label: 'Science', items: [{ label: 'Molecule', keywords: 'chemistry', action: () => {} }] }] }])
+    const commands = menuCommands([...menus(), { key: 'insert', label: 'Insert', items: [{ label: 'Diagrams', items: [{ label: 'Molecule', keywords: 'chemistry', action: () => {} }] }] }])
     expect(commands.map(c => [...c.trail, c.label].join(' › '))).toEqual([
-      'File › Export › PDF', 'File › Export › HTML', 'File › Deck settings…', 'Edit › Undo', 'Edit › Paste', 'Edit › Grid', 'Insert › Science › Molecule',
+      'File › Export › PDF', 'File › Export › HTML', 'File › Deck settings…', 'Edit › Undo', 'Edit › Paste', 'Edit › Grid', 'Insert › Diagrams › Molecule',
     ])
     expect(searchCommands(commands, 'export pdf').map(c => c.label)).toEqual(['PDF'])
     expect(searchCommands(commands, 'chem').map(c => c.label)).toEqual(['Molecule'])

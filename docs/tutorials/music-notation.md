@@ -4,7 +4,7 @@ Put a melody, a scale, a chord progression or a piano piece on a slide, engraved
 
 ## Making one
 
-1. Open **Science** in the toolbar and click **Music notation**.
+1. Open **Diagrams** in the toolbar and click **Music notation**.
 2. The editor opens with a melody that has lyrics. Edit the text on the left, or pick another score from **Start from…**: a major scale, a I–IV–V–I chord progression, a minuet on a grand staff, note values and rests, dynamics and articulation, or a folk tune with repeats and first and second endings.
 3. Click **Play** to hear it, then **Insert**.
 

@@ -1,0 +1,178 @@
+name: E2E nightly
+
+# Browser tests (e2e/) in every browser and device profile, on Ubuntu, macOS
+# and Windows: cross-platform testing, phase 2. Pushes run only Chromium
+# (e2e.yml). A failure sends an ntfy push (the NTFY_URL secret), with the run.
+#
+# Screenshots are compared with baselines made on the same OS. Where a
+# project has none yet for its OS (a new project, or macOS and Windows at
+# first), the job makes them instead and uploads them as the artifact
+# e2e-baselines-<os>: review them, then commit them under e2e/__screenshots__.
+# New screenshots in a project that has the others are uploaded too, but fail
+# the run until they're committed.
+# Run it by hand with "update baselines" to remake them all (after a runner
+# image update moves the fonts, say).
+#
+# GitHub runs schedules from the default branch (main) only, and may start
+# them late.
+
+on:
+  schedule:
+    # 04:00 in Oklahoma (10:00 UTC; 05:00 in summer)
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+    inputs:
+      update_baselines:
+        description: Remake every screenshot baseline, as an artifact to commit
+        type: boolean
+        default: false
+  # This file or Playwright's config changing on dev runs it once, so a change
+  # to the matrix is seen
+  push:
+    branches: [dev]
+    paths: [.github/workflows/e2e-nightly.yml, e2e/playwright.config.ts]
+
+concurrency:
+  group: e2e-nightly-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CI: 'true'
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+
+jobs:
+  linux:
+    name: Ubuntu (${{ matrix.group }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: desktop
+            projects: chromium firefox webkit
+          - group: devices
+            projects: iphone ipad pixel
+    container:
+      # Keep in step with @playwright/test in e2e/package.json
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --ipc=host
+    env:
+      # Firefox won't start as root with a HOME it doesn't own (the
+      # container's is the runner's), as Playwright's own notice says
+      HOME: /root
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-e2e-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-e2e-
+      - name: Install dependencies
+        run: npm ci --include-workspace-root --workspace=server --workspace=e2e --no-audit --no-fund
+      - name: Run e2e tests
+        working-directory: e2e
+        shell: bash
+        env:
+          PROJECTS: ${{ matrix.projects }}
+          UPDATE: ${{ inputs.update_baselines && 'all' || '' }}
+        run: node support/run-projects.mjs
+      - name: Upload new baselines
+        if: always() && hashFiles('e2e/.new-baselines') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-baselines-linux-${{ matrix.group }}
+          path: e2e/__screenshots__/
+          retention-days: 14
+      - name: Upload the report, traces and screenshot diffs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-report-linux-${{ matrix.group }}
+          path: |
+            e2e/playwright-report/
+            e2e/test-results/
+          retention-days: 14
+
+  # WebKit on macOS is closer to Safari than on Linux (Apple's fonts and
+  # graphics), though still not Safari; Chrome and Edge as installed on Windows
+  desktop:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS (WebKit, iPhone, iPad)
+            os: macos-latest
+            label: macos
+            projects: webkit iphone ipad
+            install: webkit
+          - name: Windows (Chrome, Edge)
+            os: windows-latest
+            label: windows
+            projects: chrome msedge
+            install: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --include-workspace-root --workspace=server --workspace=e2e --no-audit --no-fund
+      # Chrome and Edge come with the Windows runner; Playwright's WebKit doesn't
+      - name: Install browsers
+        if: matrix.install != ''
+        working-directory: e2e
+        run: npx playwright install ${{ matrix.install }}
+      - name: Run e2e tests
+        working-directory: e2e
+        shell: bash
+        env:
+          PROJECTS: ${{ matrix.projects }}
+          UPDATE: ${{ inputs.update_baselines && 'all' || '' }}
+        run: node support/run-projects.mjs
+      - name: Upload new baselines
+        if: always() && hashFiles('e2e/.new-baselines') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-baselines-${{ matrix.label }}
+          path: e2e/__screenshots__/
+          retention-days: 14
+      - name: Upload the report, traces and screenshot diffs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-report-${{ matrix.label }}
+          path: |
+            e2e/playwright-report/
+            e2e/test-results/
+          retention-days: 14
+
+  alert:
+    name: Alert on failure
+    needs: [linux, desktop]
+    if: failure() && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/monitor
+      - name: Send the ntfy push
+        env:
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 - <<'EOF'
+          import os, sys
+          sys.path.insert(0, 'scripts/monitor')
+          import alert
+          alert.send('Parallax nightly browser tests failed', 'A browser or OS failed the e2e suite: ' + os.environ['RUN_URL'], tags=['warning'])
+          EOF

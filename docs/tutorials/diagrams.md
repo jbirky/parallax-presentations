@@ -4,8 +4,8 @@ The diagram editor lets you create flowcharts, system diagrams, and other schema
 
 ## Opening the diagram editor
 
-1. Open **Science** in the toolbar (or **Insert › Science** in the menu bar).
-2. Select **Diagram**.
+1. Open **Diagrams** in the toolbar (or **Insert › Diagrams** in the menu bar).
+2. Select **Basic diagram**.
 
 The same menu has the other diagram tools:
 
@@ -17,6 +17,7 @@ The same menu has the other diagram tools:
 - **Venn Diagram**, shading the regions a set expression names (see [Venn diagrams](/tutorials/venn-diagrams))
 - **Timing Diagram**, waveforms and register fields drawn by WaveDrom (see [Timing diagrams](/tutorials/timing-diagrams))
 - **Ray Diagram**, lenses, mirrors, prisms and glass with every ray traced and the image found (see [Ray diagrams](/tutorials/ray-diagrams))
+- **Bar Chart**, **Line Chart**, **Waterfall Chart** and **Pie Chart**, categories' values typed or pasted from a spreadsheet (see [Charts](/tutorials/charts))
 - **Gantt Chart**, tasks on a timeline with milestones and dependencies, from Mermaid's gantt syntax (see [Gantt charts](/tutorials/gantt-charts))
 - **Music Notation**, staves and notes written in ABC notation, built up a measure at a time and played (see [Music notation](/tutorials/music-notation))
 - **Geometry**, ruler-and-compass constructions whose points can be dragged (see [Geometry constructions](/tutorials/geometry-constructions))

@@ -29,10 +29,11 @@ const cards = () => [...el.querySelectorAll('.lp-card h3')].map(h => h.textConte
 const button = text => [...el.querySelectorAll('button')].find(b => b.textContent.startsWith(text))
 
 describe('the landing page', () => {
-  it('opens with a live deck and a way in without an account', async () => {
+  it('opens with a live deck, no buttons above it, and a way in without an account below', async () => {
     await mount()
     expect(el.querySelector('.lp-hero iframe').getAttribute('src')).toBe('/examples/hero/deck')
-    expect(el.querySelector('.lp-ctas a').getAttribute('href')).toBe('/try')
+    expect(el.querySelector('.lp-hero .lp-ctas')).toBeNull()
+    expect(el.querySelector('.lp-cta .lp-ctas a').getAttribute('href')).toBe('/try')
     expect(el.querySelector('.lp-fine').textContent).toContain('Jess Birky')
     expect(el.querySelector('.lp-support a').getAttribute('href')).toBe('mailto:support@parallax-presentations.com')
   })
@@ -65,7 +66,7 @@ describe('the landing page', () => {
     expect(Number(words.style.getPropertyValue('--py'))).toBeGreaterThan(0)
     // The section and closing titles' fringed words move too
     const moving = [...el.querySelectorAll('.lp-parallax')]
-    expect(moving.map(w => w.textContent)).toEqual(['Bayesian statistics.', 'your research', 'LaTeX, BibTeX and git', 'an AI agent', 'your computer', 'your perspective'])
+    expect(moving.map(w => w.textContent)).toEqual(['Bayesian statistics.', 'your research', 'serious tools', 'an AI agent', 'your computer', 'your perspective'])
     for (const w of moving) expect(w.style.getPropertyValue('--px')).not.toBe('')
     // And the closing mark's red and blue P's (the clip path's red P too), the red twice as far
     const eyes = [...el.querySelectorAll('.lp-cta-mark [data-eye]')]
@@ -223,7 +224,7 @@ describe('the landing page', () => {
     await mount()
     expect(startAnalytics).toHaveBeenCalled()
     await act(async () => el.querySelector('.lp-ctas a').click())
-    expect(track).toHaveBeenLastCalledWith('try', { from: 'hero' })
+    expect(track).toHaveBeenLastCalledWith('try', { from: 'cta' })
     await act(async () => button('Chemistry').click())
     expect(track).toHaveBeenLastCalledWith('filter', { field: 'Chemistry' })
     await act(async () => el.querySelector('.lp-card').click())
@@ -413,9 +414,17 @@ describe('what sets Parallax apart', () => {
   it('compares Parallax with the tools people use', async () => {
     await mount()
     const heads = [...el.querySelectorAll('.lp-compare thead th')].map(th => th.textContent)
-    expect(heads.slice(1)).toEqual(['PowerPoint, Google Slides', 'LaTeX Beamer', 'reveal.js', 'Parallax'])
+    expect(heads.slice(1)).toEqual(['Parallax', 'PowerPoint, Google Slides', 'Canva', 'Gamma', 'LaTeX Beamer', 'reveal.js'])
     const bib = [...el.querySelectorAll('.lp-compare tbody tr')].find(tr => tr.textContent.startsWith('Citations from BibTeX'))
-    expect([...bib.querySelectorAll('td')].map(td => td.className)).toEqual(['n', 'y', 'n', 'y us'])
+    expect([...bib.querySelectorAll('td')].map(td => td.className)).toEqual(['y us', 'n', 'n', 'n', 'y', 'n'])
+    // Yes, No or Partly, with the longer answer behind an info mark
+    expect([...bib.querySelectorAll('td .lp-compare-answer')].map(a => a.firstChild.textContent)).toEqual(['Yes', 'No', 'No', 'No', 'Yes', 'No'])
+    expect(bib.querySelector('td.us .lp-info').getAttribute('aria-label')).toBe('From BibTeX or Zotero')
+    expect(bib.querySelectorAll('td')[1].querySelector('.lp-info')).toBeNull()
+    // What it imports and exports, under the table rather than a row of it
+    expect(el.querySelector('#compare tbody').textContent).not.toMatch(/Export to PowerPoint/)
+    expect([...el.querySelectorAll('.lp-formats dt')].map(dt => dt.textContent)).toEqual(['Imports', 'Exports'])
+    expect(el.querySelector('.lp-formats').textContent).toMatch(/LaTeX Beamer \(\.tex\)/)
   })
 })
 

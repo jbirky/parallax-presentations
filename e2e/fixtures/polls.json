@@ -1,0 +1,87 @@
+{
+  "id": "e2e-polls",
+  "title": "Polls",
+  "theme": "black",
+  "transition": "slide",
+  "slideWidth": 960,
+  "slideHeight": 540,
+  "slides": [
+    {
+      "id": "quiz",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "q-quiz",
+          "type": "poll",
+          "x": 80,
+          "y": 100,
+          "width": 800,
+          "height": 360,
+          "zIndex": 2,
+          "question": "Which curve slopes down?",
+          "options": [
+            "Supply",
+            "Demand"
+          ],
+          "correct": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "survey",
+      "background": {
+        "type": "color",
+        "color": "#fbfaf7"
+      },
+      "elements": [
+        {
+          "id": "q-survey",
+          "type": "poll",
+          "x": 80,
+          "y": 100,
+          "width": 800,
+          "height": 360,
+          "zIndex": 2,
+          "question": "Which band do you observe in?",
+          "options": [
+            "Optical",
+            "Infrared",
+            "Radio",
+            "X-ray"
+          ],
+          "multiple": true,
+          "textColor": "#1a1a1a"
+        }
+      ]
+    },
+    {
+      "id": "rating",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "q-rating",
+          "type": "poll",
+          "x": 80,
+          "y": 100,
+          "width": 800,
+          "height": 360,
+          "zIndex": 2,
+          "kind": "rating",
+          "question": "How clear was this talk?",
+          "min": 1,
+          "max": 5,
+          "lowLabel": "Lost",
+          "highLabel": "Crystal"
+        }
+      ]
+    }
+  ]
+}

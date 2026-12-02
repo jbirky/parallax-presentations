@@ -24,7 +24,10 @@ export function harmonicsRuntime(SH) {
 
   // ---------- WebGL: one context, one program
   var GL = (function () {
-    var cv = null, gl = null, prog = null, U = {}, failed = false
+    var cv = null, gl = null, prog = null, U = {}
+    // Contexts in a row that gave no picture, when to try for another, and
+    // whether to stop trying: WebGL 2 is off, or RETRY's waits (ms) ran out
+    var RETRY = [100, 250, 500, 1000, 2000], tries = 0, retryAt = 0, failed = false, drew = false
     var VS = '#version 300 es\n' +
       'in vec3 aPos; in vec3 aNor; in vec2 aVal;\n' +
       'uniform mat4 uView, uProj;\n' +
@@ -70,8 +73,21 @@ export function harmonicsRuntime(SH) {
       '  o = vec4(pow(col, vec3(1.0 / 2.2)), 1.0);\n' +
       '}'
 
+    function again() {
+      if (tries >= RETRY.length) failed = true
+      else retryAt = Date.now() + RETRY[tries++]
+    }
+    // A lost context (the GPU reset, or too many on the page) is replaced
+    // when something next draws: at once if it had drawn, else after a wait
+    function drop() {
+      gl = null; prog = null
+      meshesLost()
+      if (!drew) again()
+    }
     function init() {
-      if (gl || failed) return !!gl
+      if (gl && gl.isContextLost()) drop()
+      if (gl) return true
+      if (failed || Date.now() < retryAt) return false
       try {
         cv = document.createElement('canvas'); cv.width = 16; cv.height = 16
         gl = cv.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true })
@@ -87,11 +103,17 @@ export function harmonicsRuntime(SH) {
         gl.linkProgram(prog)
         if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog))
         ;['uView', 'uProj', 'uMode', 'uPos', 'uNeg', 'uMid', 'uSolid', 'uNodeCol', 'uZero', 'uLit', 'uNodes', 'uHue0', 'uL', 'uC'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n) })
-        // A lost context (the GPU reset, or too many on the page) is made again on the next frame
-        cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); gl = null; prog = null; meshesLost() })
+        drew = false
+        var mine = gl
+        // Not one that has been replaced already
+        cv.addEventListener('webglcontextlost', function () { if (gl === mine) drop() })
         return true
       } catch (e) {
-        failed = true; gl = null
+        // Lost while it was set up, or none to be had just now: worth another
+        // try. Not when the browser has no WebGL 2, or can't compile this
+        var lost = gl ? gl.isContextLost() : typeof WebGL2RenderingContext !== 'undefined'
+        gl = null; prog = null
+        if (lost) again(); else failed = true
         return false
       }
     }
@@ -147,6 +169,9 @@ export function harmonicsRuntime(SH) {
         gl.disable(gl.SCISSOR_TEST)
       })
       gl.bindVertexArray(null)
+      // Lost on the way, before the page is told: there's nothing to copy
+      if (gl.isContextLost()) { drop(); return false }
+      drew = true; tries = 0
       ctx.save()
       ctx.setTransform(1, 0, 0, 1, 0, 0)
       ctx.clearRect(0, 0, W, H)
@@ -154,7 +179,7 @@ export function harmonicsRuntime(SH) {
       ctx.restore()
       return true
     }
-    return { init: init, mesh: mesh, update: update, free: free, valid: valid, render: render }
+    return { init: init, mesh: mesh, update: update, free: free, valid: valid, render: render, failed: function () { return failed } }
   })()
 
   // ---------- Matrices (column-major)
@@ -637,6 +662,8 @@ export function harmonicsRuntime(SH) {
       var u = st.from ? (now() - st.morph0) / 750 : 1
       if (u >= 1 && st.from) { freePicture(st.from); st.from = null }
       var ok = draw(canvas, st.pic, { w: w, h: h, dpr: dpr, t: t, turn: st.turn, tilt: st.tilt, from: st.from, u: u, fromTurn: st.fromTurn, fromTilt: st.fromTilt })
+      // No context just now: drawn once there is one
+      if (ok === false && !GL.failed()) return false
       if (ok === false && !st.broken) {
         st.broken = true
         note.textContent = 'Drawing this needs WebGL 2, which this browser has turned off.'
@@ -651,8 +678,14 @@ export function harmonicsRuntime(SH) {
       if (visible() && (st.dirty || st.from || moving())) {
         if (render(moving() ? (now() - st.t0) / 1000 : 0)) st.dirty = false
       }
-      if (mode !== 'static') st.raf = win.requestAnimationFrame(loop)
+      if (mode !== 'static') { st.raf = win.requestAnimationFrame(loop); return }
+      // A still waiting for a context, even one its maker is done with
+      // (the overview's and print's), while it's on the page
+      clearTimeout(st.timer)
+      if (waiting()) st.timer = setTimeout(loop, 100)
+      else if (st.done) destroy()
     }
+    function waiting() { return mode === 'static' && st.dirty && root.isConnected && root.clientWidth > 0 && !GL.failed() }
 
     // Drag to turn, z kept up. Mouse-down doesn't take focus, so a clicker's
     // keys still change slides; the canvas's own handlers don't see it
@@ -691,6 +724,18 @@ export function harmonicsRuntime(SH) {
 
     var ro = win.ResizeObserver ? new win.ResizeObserver(function () { sized(); st.dirty = true; if (mode === 'static') loop() }) : null
     if (ro) ro.observe(root)
+    function destroy() {
+      st.gone = true
+      if (st.raf) win.cancelAnimationFrame(st.raf)
+      clearTimeout(st.timer)
+      if (ro) ro.disconnect()
+      canvas.removeEventListener('pointerdown', onDown)
+      canvas.removeEventListener('pointermove', onMove)
+      canvas.removeEventListener('pointerup', onUp)
+      canvas.removeEventListener('pointercancel', onUp)
+      freePicture(st.pic); freePicture(st.from)
+    }
+
     show(step, false)
     if (mode === 'static') loop(); else st.raf = win.requestAnimationFrame(loop)
 
@@ -706,14 +751,8 @@ export function harmonicsRuntime(SH) {
       png: function () { render(0); return canvas.toDataURL('image/png') },
       state: function () { return { step: step, turn: st.turn, tilt: st.tilt, morphing: !!st.from, picture: st.pic, broken: st.broken } },
       destroy: function () {
-        st.gone = true
-        if (st.raf) win.cancelAnimationFrame(st.raf)
-        if (ro) ro.disconnect()
-        canvas.removeEventListener('pointerdown', onDown)
-        canvas.removeEventListener('pointermove', onMove)
-        canvas.removeEventListener('pointerup', onUp)
-        canvas.removeEventListener('pointercancel', onUp)
-        freePicture(st.pic); freePicture(st.from)
+        st.done = true
+        if (!waiting()) destroy()
       },
     }
   }

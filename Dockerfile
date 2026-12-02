@@ -6,6 +6,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY client/package.json ./client/
 COPY server/package.json ./server/
+COPY e2e/package.json ./e2e/
 
 RUN npm ci
 
@@ -32,6 +33,7 @@ RUN apk add --no-cache ffmpeg libreoffice poppler-utils su-exec chromium-headles
 # Copy workspace manifests
 COPY package.json package-lock.json ./
 COPY server/package.json ./server/
+COPY e2e/package.json ./e2e/
 
 # Install only server (production) dependencies
 RUN npm ci --workspace=server --omit=dev

@@ -1049,6 +1049,8 @@ sup[data-cite] { font-weight: 700; }
 .lp-frame { overflow: hidden; background: #000; box-shadow: var(--lp-frame-shadow); }
 .lp-hint { display: flex; align-items: center; gap: 10px; margin-top: 28px; font-size: 14px; color: var(--lp-faint); }
 .lp-hint i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--lp-red); }
+/* The hero's live deck, a little narrower than the page's column */
+.lp-hero .lp-stage { max-width: 1080px; }
 /* A deck drawn at 960 × 540, scaled to fit (SlideFrame) */
 .lp-slide { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; overflow: hidden; }
 .lp-slide iframe { position: absolute; left: 0; top: 0; width: 960px; height: 540px; border: 0; transform-origin: 0 0; transform: scale(var(--s, 1)); }
@@ -1265,14 +1267,21 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 }
 
 /* Comparison: marks for yes, partly and no, beside the words that say it */
-.lp-compare { margin-top: 44px; overflow-x: auto; }
-.lp-compare table { border-collapse: collapse; width: 100%; min-width: 860px; font-size: 15px; line-height: 1.4; }
-.lp-compare th, .lp-compare td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--lp-line); }
+.lp-compare { margin-top: 44px; overflow-x: auto; overscroll-behavior-x: contain;
+  /* A shadow at the right edge while there's more to scroll to: the cover
+     scrolls with the table (local) and hides it at the end */
+  background:
+    linear-gradient(to left, var(--lp-bg) 30%, transparent) right center / 48px 100% no-repeat local,
+    linear-gradient(to left, rgba(0, 0, 0, 0.45), transparent) right center / 16px 100% no-repeat scroll; }
+.lp-compare table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1040px; font-size: 15px; line-height: 1.4; }
+.lp-compare th, .lp-compare td { padding: 14px 13px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--lp-line); }
 .lp-compare thead th { padding-block: 16px; font-weight: 600; color: var(--lp-strong); }
 .lp-compare thead th .lp-label { color: var(--lp-faint); }
-.lp-compare thead th + th { width: 19%; }
+.lp-compare thead th + th { width: 12.5%; }
+/* Wider than the page, the table scrolls sideways under its feature names, which stay put */
+.lp-compare tbody th, .lp-compare thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--lp-bg); box-shadow: 1px 0 0 var(--lp-line); }
 .lp-compare thead th.us { font: 800 17px/1.4 var(--lp-display); }
-.lp-compare tbody th { width: 24%; font-weight: 600; color: var(--lp-strong); }
+.lp-compare tbody th { width: 22%; font-weight: 600; color: var(--lp-strong); }
 .lp-compare td { color: var(--lp-text); }
 .lp-compare td::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 8px; }
 .lp-compare td.y::before { background: var(--lp-blue); }
@@ -1282,7 +1291,43 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-compare .us { color: var(--lp-bg); background: var(--lp-strong); border-bottom-color: color-mix(in srgb, var(--lp-bg) 16%, var(--lp-strong)); }
 .lp-compare td.us { font-weight: 600; }
 .lp-compare tbody tr:last-child > * { border-bottom: 0; }
-.lp-compare-note { margin-top: 24px; font-size: 15px; color: var(--lp-faint); }
+/* What Parallax imports and exports, under the comparison: a row of formats each */
+.lp-formats-intro { margin-top: 32px; font-size: 16px; line-height: 1.5; color: var(--lp-text); }
+.lp-formats { display: grid; gap: 14px; margin: 16px 0 0; }
+.lp-formats > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 20px; }
+.lp-formats dt { flex: none; width: 6.5em; }
+.lp-formats dd { flex: 1 1 400px; margin: 0; }
+.lp-formats ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.lp-formats li { padding: 5px 11px; font-size: 14px; color: var(--lp-strong); border: 1px solid var(--lp-edge); }
+/* A cell's longer answer: an info mark showing it above, on hover or focus */
+.lp-info { position: relative; display: inline-flex; margin-left: 6px; vertical-align: -2px; color: var(--lp-faint); cursor: help; outline: none; }
+.lp-compare td.us .lp-info { color: color-mix(in srgb, var(--lp-bg) 60%, transparent); }
+.lp-info:focus-visible { outline: 2px solid var(--lp-blue); outline-offset: 2px; border-radius: 50%; }
+.lp-tip { position: absolute; z-index: 5; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 240px; padding: 7px 10px; font: 500 13px/1.4 var(--lp-sans); color: var(--lp-bg); background: var(--lp-strong); box-shadow: var(--lp-small-shadow); display: none; pointer-events: none; }
+/* Shown only then, so hidden ones don't widen the table's scrolling */
+.lp-info:hover .lp-tip, .lp-info:focus .lp-tip { display: block; }
+/* In the last columns, opening leftward, inside the table */
+.lp-compare td:nth-last-child(-n+2) .lp-tip { left: auto; right: -8px; transform: none; }
+.lp-compare td.us .lp-tip { color: var(--lp-strong); background: var(--lp-bg); }
+/* The tool's name in each cell, shown only when the table becomes a card a feature */
+.lp-compare-tool { display: none; }
+/* On a phone, a card a feature: its name, then Parallax, then the rest, each
+   with the tool's name, rather than a table scrolled sideways past Parallax */
+@media (max-width: 720px) {
+  .lp-compare { overflow: visible; background: none; }
+  .lp-compare table { min-width: 0; font-size: 14px; }
+  .lp-compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .lp-compare tbody { display: block; }
+  .lp-compare tr { display: flex; flex-direction: column; gap: 6px; padding: 16px 0; border-bottom: 1px solid var(--lp-line); }
+  .lp-compare tbody tr:last-child { border-bottom: 0; }
+  .lp-compare tbody th, .lp-compare td { width: auto; padding: 0; border: 0; }
+  .lp-compare tbody th { order: -2; font-size: 16px; position: static; box-shadow: none; background: none; }
+  .lp-compare td { display: grid; grid-template-columns: 10px minmax(7.5em, 38%) 1fr; gap: 0 10px; align-items: baseline; }
+  .lp-compare td::before { margin: 0; align-self: center; }
+  .lp-compare td.us { order: -1; padding: 8px 10px; }
+  .lp-compare-tool { display: block; color: var(--lp-faint); }
+  .lp-compare td.us .lp-compare-tool { color: inherit; opacity: 0.7; }
+}
 
 /* Practice Talk to try (components/landing/PracticeDemo.jsx), drawn as the
    practice window's timer and summary (utils/practice.js) */
@@ -1550,6 +1595,11 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-agent > p { font-size: 15px; line-height: 1.5; }
 .lp-agent pre { margin: 4px 0 0; padding: 14px 16px; font: 13px/1.65 var(--lp-mono); color: var(--lp-strong); white-space: pre; overflow-x: auto;
   background: color-mix(in srgb, var(--lp-strong) 7%, transparent); border-left: 3px solid var(--lp-blue); }
+/* A command or address (CopyCode): wrapped rather than cut off, with a copy button */
+.lp-copycode { position: relative; min-width: 0; }
+.lp-agent .lp-copycode pre { white-space: pre-wrap; overflow-wrap: anywhere; padding-right: 48px; }
+.lp-copycode button { position: absolute; top: 12px; right: 8px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; color: var(--lp-strong); background: transparent; border: 1px solid var(--lp-edge); cursor: pointer; }
+.lp-copycode button:hover { border-color: var(--lp-strong); background: color-mix(in srgb, var(--lp-strong) 8%, transparent); }
 .lp-agent .lp-quiet { margin-top: auto; padding-top: 4px; }
 .lp-plan-row { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: auto; padding-top: 8px; }
 /* A plan that can't be bought yet: its button says Coming soon and does nothing */
@@ -1686,6 +1736,12 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 }
 .docs-markdown a { color: var(--accent); text-decoration: underline; }
 .docs-markdown a:hover { color: #818cf8; }
+/* A heading's link to itself, shown with the pointer on the heading */
+.docs-markdown .docs-anchor { margin-left: 8px; font-weight: 400; text-decoration: none; opacity: 0; }
+.docs-markdown .docs-anchor::after { content: '#'; }
+.docs-markdown .docs-anchor.copied::after { content: 'Copied'; font-size: 12px; }
+.docs-markdown :is(h1, h2, h3, h4):hover .docs-anchor, .docs-markdown .docs-anchor:focus-visible, .docs-markdown .docs-anchor.copied { opacity: 1; }
+@media (hover: none) { .docs-markdown .docs-anchor { opacity: 0.5; } }
 .docs-markdown blockquote {
   border-left: 3px solid var(--accent); margin: 0 0 14px;
   padding: 8px 16px; color: var(--text-muted); font-style: italic;

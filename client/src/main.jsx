@@ -52,9 +52,12 @@ import 'katex/dist/katex.min.css'
 // draws; decks load the same extension (generateHTML.js)
 import 'katex/contrib/mhchem'
 import { addLatinModernFaces } from './utils/latinModern'
+import { svgLabelsRuntime } from './utils/svgLabels'
 
 // 'Latin Modern Roman', as decks draw it
 addLatinModernFaces()
+// Diagrams' math labels where they belong in Safari; decks run the same
+svgLabelsRuntime(window)
 
 // The report dialog's host sits outside the crash screen's boundary, so a
 // crash can still open it. A guest (/try) or a signed-out visitor is asked

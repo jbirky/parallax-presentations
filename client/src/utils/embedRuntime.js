@@ -118,6 +118,17 @@ function embedRuntime(win, init) {
   });
   if (prev.datasets) api.datasets = prev.datasets;
   win.parallax = Object.freeze(api);
+  // A deck loads its embeds before reveal.js lays out their slides, so an
+  // embed can run while its frame is 0×0. Libraries that measure their box
+  // once (a JSXGraph board, a D3 or Plotly chart) then stay 0×0, blank. An
+  // embed that ran at no size loads again, once, when it first has one
+  // (before its slide shows: reveal.js lays out the slides near the current one)
+  function empty() { return !win.innerWidth || !win.innerHeight; }
+  var ranEmpty = empty();
+  if (win.document && win.document.readyState === 'loading') win.document.addEventListener('DOMContentLoaded', function () { ranEmpty = ranEmpty || empty(); });
+  win.addEventListener('resize', function () {
+    if (ranEmpty && !empty()) { ranEmpty = false; try { win.location.reload(); } catch (e) { /* stays as it is */ } }
+  });
   // The deck says where the embed is as soon as it hears this
   try { win.parent.postMessage({ source: 'parallax-embed', type: 'hello' }, '*'); } catch (e) { /* no deck */ }
 }

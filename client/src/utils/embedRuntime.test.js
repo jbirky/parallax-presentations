@@ -3,7 +3,7 @@ import { embedPage, htmlEmbedModel, htmlEmbedSteps, htmlEmbedStepMarkers, MAX_EM
 
 // The runtime as an embed's page runs it, against a window that keeps what
 // it's told and what it says
-function run(page) {
+function run(page, size = { innerWidth: 300, innerHeight: 200 }) {
   const scripts = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1])
   const code = scripts.find(s => s.includes("'parallax-deck'"))
   const listeners = {}
@@ -14,6 +14,8 @@ function run(page) {
     parent,
     console: { error: (...a) => errors.push(a) },
     addEventListener: (type, fn) => { (listeners[type] ||= []).push(fn) },
+    location: { reloads: 0, reload() { this.reloads++ } },
+    ...size,
   }
   new Function('window', code)(win)
   const fire = (type, e) => (listeners[type] || []).forEach(fn => fn(e))
@@ -140,5 +142,23 @@ describe('embedPage', () => {
     const { posted, fire, win } = run(embedPage('<p>x</p>', ''))
     for (let i = 0; i < 15; i++) fire('error', { message: `e${i}`, target: win })
     expect(posted.filter(m => m.type === 'problem')).toHaveLength(10)
+  })
+})
+
+describe('an embed that ran at no size', () => {
+  it('loads again, once, when its frame first has a size', () => {
+    const { win, fire } = run(embedPage('<p>x</p>', '', { inDeck: true }), { innerWidth: 0, innerHeight: 0 })
+    fire('resize')
+    expect(win.location.reloads).toBe(0)
+    Object.assign(win, { innerWidth: 840, innerHeight: 400 })
+    fire('resize'); fire('resize')
+    expect(win.location.reloads).toBe(1)
+  })
+
+  it('never reloads an embed that ran at its size', () => {
+    const { win, fire } = run(embedPage('<p>x</p>', '', { inDeck: true }))
+    Object.assign(win, { innerWidth: 0, innerHeight: 0 }); fire('resize')
+    Object.assign(win, { innerWidth: 840, innerHeight: 400 }); fire('resize')
+    expect(win.location.reloads).toBe(0)
   })
 })

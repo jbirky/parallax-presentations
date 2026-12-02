@@ -1,0 +1,4 @@
+/* Applied while a screenshot is taken (playwright.config.ts, stylePath).
+   reveal.js's scroll view (phones) shows its scrollbar while the reader
+   scrolls and fades it out on a timer, so whether a shot has it is timing */
+.reveal-viewport.reveal-scroll .scrollbar { visibility: hidden !important; }

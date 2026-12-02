@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/deckData.js, client/src/utils/pollData.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/opticsDiagram.js, client/src/utils/ganttChart.js, client/src/utils/musicNotation.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js
+// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/deckData.js, client/src/utils/pollData.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/opticsDiagram.js, client/src/utils/ganttChart.js, client/src/utils/chartData.js, client/src/utils/musicNotation.js, client/src/utils/imageViewer.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js
 // and what they import; edit those, then run the script.
 
 var __create = Object.create;
@@ -5794,6 +5794,8 @@ var require_source_map_generator = __commonJS({
 // shared.js
 var shared_exports = {};
 __export(shared_exports, {
+  CHART_FIELDS: () => CHART_FIELDS,
+  CHART_TEMPLATES: () => CHART_TEMPLATES,
   CIRCUIT_FIELDS: () => CIRCUIT_FIELDS,
   CIRCUIT_PARTS: () => CIRCUIT_PARTS,
   CIRCUIT_TEMPLATES: () => CIRCUIT_TEMPLATES,
@@ -5832,6 +5834,7 @@ __export(shared_exports, {
   MAX_SIZE: () => MAX_SIZE,
   MAX_TERMS: () => MAX_TERMS,
   MAX_THEME_CSS: () => MAX_THEME_CSS,
+  MAX_VIEWS: () => MAX_VIEWS,
   MIN_SIZE: () => MIN_SIZE,
   MUSIC_FIELDS: () => MUSIC_FIELDS,
   MUSIC_TEMPLATES: () => MUSIC_TEMPLATES,
@@ -5848,11 +5851,16 @@ __export(shared_exports, {
   ThemeDocError: () => ThemeDocError,
   VENN_FIELDS: () => VENN_FIELDS,
   VENN_TEMPLATES: () => VENN_TEMPLATES,
+  VIEWER_FIELDS: () => VIEWER_FIELDS,
+  VIEWER_MODES: () => VIEWER_MODES,
   analyzeVenn: () => analyzeVenn,
   applyHarmonicsTemplate: () => applyHarmonicsTemplate,
   badTermIds: () => badTermIds,
   beamerSlides: () => beamerSlides,
   buildUp: () => buildUp,
+  chartBox: () => chartBox,
+  chartModel: () => chartModel,
+  chartStepCount: () => chartStepCount,
   circuitBox: () => circuitBox,
   circuitModel: () => circuitModel,
   citeKeyFinder: () => citeKeyFinder,
@@ -5882,6 +5890,7 @@ __export(shared_exports, {
   geometryFromTemplate: () => geometryFromTemplate,
   geometryModel: () => geometryModel,
   isPollDataset: () => isPollDataset,
+  layoutChart: () => layoutChart,
   layoutMusic: () => layoutMusic,
   logicBox: () => logicBox,
   logicModel: () => logicModel,
@@ -5899,6 +5908,7 @@ __export(shared_exports, {
   panelNamed: () => panelNamed,
   panelPlot: () => panelPlot,
   parseBibtex: () => parseBibtex,
+  parseChart: () => parseChart,
   parseGantt: () => parseGantt,
   parseTiming: () => parseTiming,
   periodicBox: () => periodicBox,
@@ -5920,6 +5930,8 @@ __export(shared_exports, {
   timingModel: () => timingModel,
   vennBox: () => vennBox,
   vennModel: () => vennModel,
+  viewerBox: () => viewerBox,
+  viewerModel: () => viewerModel,
   withTextStyles: () => withTextStyles
 });
 module.exports = __toCommonJS(shared_exports);
@@ -6511,11 +6523,11 @@ function colorRgb(e, defs, depth) {
   let c = base3(parts[0]);
   if (!c) return null;
   for (let k = 1; k < parts.length; k += 2) {
-    const pct = parseFloat(parts[k]);
-    if (isNaN(pct)) return null;
+    const pct2 = parseFloat(parts[k]);
+    if (isNaN(pct2)) return null;
     const other = parts[k + 1] !== void 0 ? base3(parts[k + 1]) : NAMED.white;
     if (!other) return null;
-    c = mix(c, other, pct / 100);
+    c = mix(c, other, pct2 / 100);
   }
   return neg ? c.map((x) => 255 - x) : c;
 }
@@ -11131,7 +11143,17 @@ var DIAGRAM_CSS = [
   ".pxfx-new .pxgt-pop{transform-box:fill-box;transform-origin:50% 50%;animation:pxgt-grow .35s ease-out both}",
   ".pxfx-new .pxgt-fade{animation:pxfx-fade .35s .2s ease-out both}",
   "@keyframes pxgt-grow{from{transform:scale(0,1)}to{transform:none}}",
-  "@media (prefers-reduced-motion:reduce){.pxfx-new .pxfx-reveal,.pxfx-new .pxfx-fade,.pxfx-new.pxfx-v,.pxcx-flow,.pxlg-sig,.pxfx-new .pxvn-in,.pxfx-new .pxgt-grow,.pxfx-new .pxgt-pop,.pxfx-new .pxgt-fade{animation:none}.pxfx-part{transition:none}}"
+  // A bar chart's bars grow from the axis (leftward when negative, up as columns), a pie's slices open out
+  ".pxfx-new .pxch-grow-l{transform-box:fill-box;transform-origin:100% 50%;animation:pxgt-grow .5s ease-out both}",
+  ".pxfx-new .pxch-rise{transform-box:fill-box;transform-origin:50% 100%;animation:pxch-rise .5s ease-out both}",
+  ".pxfx-new .pxch-drop{transform-box:fill-box;transform-origin:50% 0;animation:pxch-rise .5s ease-out both}",
+  ".pxfx-new .pxch-pie{animation:pxch-pie .45s ease-out both}",
+  // A line chart's line draws itself along (its path has pathLength 1)
+  ".pxfx-new .pxch-draw{stroke-dasharray:1;animation:pxch-draw .5s ease-out both}",
+  "@keyframes pxch-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}",
+  "@keyframes pxch-rise{from{transform:scale(1,0)}to{transform:none}}",
+  "@keyframes pxch-pie{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}",
+  "@media (prefers-reduced-motion:reduce){.pxfx-new .pxfx-reveal,.pxfx-new .pxfx-fade,.pxfx-new.pxfx-v,.pxcx-flow,.pxlg-sig,.pxfx-new .pxvn-in,.pxfx-new .pxgt-grow,.pxfx-new .pxgt-pop,.pxfx-new .pxgt-fade,.pxfx-new .pxch-grow-l,.pxfx-new .pxch-rise,.pxfx-new .pxch-drop,.pxfx-new .pxch-pie,.pxfx-new .pxch-draw{animation:none}.pxfx-part{transition:none}}"
 ].join("\n");
 
 // client/src/utils/circuitSolve.js
@@ -16616,9 +16638,9 @@ function parseGantt(source) {
     const t = { name: r.name, section: r.section, line: r.line, index: k, tags: /* @__PURE__ */ new Set(), id: "", progress: null, after: [] };
     let meta = r.meta.slice();
     while (meta.length && TAGS.has(meta[0].toLowerCase())) t.tags.add(meta.shift().toLowerCase());
-    const pct = meta.length && /^(\d+(?:\.\d+)?)\s*%$/.exec(meta[meta.length - 1]);
-    if (pct) {
-      t.progress = Math.min(100, +pct[1]);
+    const pct2 = meta.length && /^(\d+(?:\.\d+)?)\s*%$/.exec(meta[meta.length - 1]);
+    if (pct2) {
+      t.progress = Math.min(100, +pct2[1]);
       meta.pop();
     }
     if (meta.length > 3) return { error: `Line ${r.line}: too many parts after the colon; write tags, then an id, a start and an end or duration.`, line: r.line };
@@ -16992,11 +17014,577 @@ Final exam           :crit, milestone, 14, 0`
   }
 ];
 
+// client/src/utils/chartData.js
+var CHART_KINDS = ["bar", "line", "waterfall", "pie"];
+var CHART_FIELDS = ["kind", "source", "theme", "orient", "mode", "totals", "legend", "labels", "donut", "area", "reveal", "stepStart", "dimPast"];
+var LIMITS4 = { source: 2e4, rows: 60, series: 12 };
+var PAD2 = 8;
+var PERCENT = { prefix: "", suffix: "%", decimals: 0 };
+var COLORS2 = {
+  dark: {
+    ink: "#FAFAF7",
+    muted: "#C4C4C2",
+    grid: "rgba(255,255,255,0.08)",
+    axis: "rgba(255,255,255,0.3)",
+    note: "#8DB0FF",
+    warn: "#f5a524",
+    edge: "rgba(0,0,0,0.25)",
+    up: "#3CCB8F",
+    down: "#EE2B2B",
+    palette: ["#2B5CFF", "#8DB0FF", "#EE2B2B", "#F5A524", "#3CCB8F", "#B57CFF", "#2EC4D6", "#F06FAE", "#A3E635", "#FB923C", "#94A3B8", "#FDE047"]
+  },
+  light: {
+    ink: "#1A1A1A",
+    muted: "#55575C",
+    grid: "rgba(0,0,0,0.09)",
+    axis: "rgba(0,0,0,0.35)",
+    note: "#2B5CFF",
+    warn: "#b45309",
+    edge: "#FFFFFF",
+    up: "#139E6A",
+    down: "#D92B2B",
+    palette: ["#2B5CFF", "#7FA2F5", "#D92B2B", "#D08700", "#139E6A", "#8A55D6", "#1597AD", "#D6457F", "#65A30D", "#EA580C", "#64748B", "#CA8A04"]
+  }
+};
+function textW2(s, fs = 13, bold = false) {
+  let w = 0;
+  for (const ch of String(s)) w += /[il.,:;'|!·]/.test(ch) ? 0.3 : /[mwMW@%]/.test(ch) ? 0.85 : /[A-Z0-9$#&]/.test(ch) ? 0.64 : ch === " " ? 0.28 : 0.53;
+  return w * fs * (bold ? 1.06 : 1);
+}
+function cellsOf(line) {
+  if (line.includes("	")) return line.split("	").map((c) => c.trim());
+  const out = [];
+  let cur = "", q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (q) {
+      if (ch === '"' && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else if (ch === '"') q = false;
+      else cur += ch;
+    } else if (ch === '"' && !cur.trim()) {
+      q = true;
+      cur = "";
+    } else if (ch === ",") {
+      out.push(cur.trim());
+      cur = "";
+    } else cur += ch;
+  }
+  out.push(cur.trim());
+  return out;
+}
+function numberOf(cell2) {
+  const s = String(cell2 ?? "").trim();
+  if (!s) return 0;
+  const t = s.replace(/[−–]/g, "-").replace(/[$€£¥%\s]/g, "").replace(/(\d),(?=\d{3}\b)/g, "$1");
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t)) return null;
+  return Number(t);
+}
+var isTotalCell = (c) => String(c ?? "").trim() === "=";
+function parseFormat(f) {
+  const m = /^(.*?)([#0][#0,]*)(?:\.(0+))?(.*)$/.exec(String(f ?? "").trim());
+  if (!m) return { prefix: "", suffix: "", decimals: null };
+  return { prefix: m[1], suffix: m[4], decimals: m[3] ? m[3].length : 0 };
+}
+function formatValue(v, fmt, decimals, signed = false) {
+  const d = fmt.decimals ?? decimals ?? 0;
+  const neg = v < 0;
+  const body = Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  return (neg ? "−" : signed && v > 0 ? "+" : "") + fmt.prefix + body + fmt.suffix;
+}
+var SETTINGS = /^(title|format|colors|colours|max)\b\s*(.*)$/i;
+function parseChart(source) {
+  const src = String(source ?? "");
+  if (src.length > LIMITS4.source) return { error: `The table is longer than ${LIMITS4.source.toLocaleString("en-US")} characters.` };
+  const out = { title: "", format: parseFormat(""), formatText: "", colors: [], max: null, categories: [], series: [], notes: [], noteName: "", totalRows: /* @__PURE__ */ new Set(), decimals: 0 };
+  let header = null;
+  const rows = [];
+  for (const raw of src.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#") && !/^#[0-9a-f]{3,8}\b/i.test(line)) continue;
+    const set = !header && !line.includes("	") && SETTINGS.exec(line);
+    if (set) {
+      const key = set[1].toLowerCase(), val = set[2].trim();
+      if (key === "title") out.title = val;
+      else if (key === "format") {
+        out.format = parseFormat(val);
+        out.formatText = val;
+      } else if (key === "colors" || key === "colours") out.colors = val.split(/[\s,]+/).filter((c) => /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(c));
+      else if (key === "max") {
+        const n = numberOf(val);
+        out.max = n && n > 0 ? n : null;
+      }
+      continue;
+    }
+    if (!header) header = cellsOf(line);
+    else rows.push(cellsOf(line));
+  }
+  if (!header) return { error: "Write a header row (the categories’ name, then each series’ name), then a row for each category." };
+  if (!rows.length) return { error: "Add a row for each category under the header: its name, then its values." };
+  if (rows.length > LIMITS4.rows) return { error: `A chart can show up to ${LIMITS4.rows} categories.` };
+  const width = Math.max(header.length, ...rows.map((r) => r.length));
+  let noteCol = -1;
+  for (let c = 1; c < width; c++) {
+    const named = /^notes?$/i.test(header[c] || "");
+    const words = rows.some((r) => r[c] && !isTotalCell(r[c]) && numberOf(r[c]) === null);
+    if (named || words) {
+      noteCol = c;
+      break;
+    }
+  }
+  const valueCols = [];
+  for (let c = 1; c < width; c++) if (c !== noteCol && rows.some((r) => (r[c] ?? "") !== "" && (numberOf(r[c]) !== null || isTotalCell(r[c])))) valueCols.push(c);
+  if (!valueCols.length) return { error: "The table has no numbers: put each category’s values in the columns after its name." };
+  if (valueCols.length > LIMITS4.series) return { error: `A chart can show up to ${LIMITS4.series} series (columns of values).` };
+  let decimals = 0;
+  for (const c of valueCols) {
+    out.series.push({ name: header[c] || `Series ${out.series.length + 1}`, values: [], blank: [] });
+    for (const r of rows) {
+      const m = /\.(\d+)/.exec(String(r[c] ?? "").replace(/[^\d.]/g, ""));
+      if (m) decimals = Math.max(decimals, Math.min(2, m[1].length));
+    }
+  }
+  rows.forEach((r, i) => {
+    out.categories.push(r[0] || "");
+    out.series.forEach((s, k) => {
+      const cell2 = r[valueCols[k]];
+      s.values.push(numberOf(cell2) ?? 0);
+      s.blank.push(!String(cell2 ?? "").trim() || isTotalCell(cell2));
+    });
+    if (isTotalCell(r[valueCols[0]])) out.totalRows.add(i);
+    out.notes.push(noteCol >= 0 ? r[noteCol] || "" : "");
+  });
+  out.noteName = noteCol >= 0 ? header[noteCol] || "" : "";
+  out.decimals = decimals;
+  return out;
+}
+var REVEALS = { bar: ["item", "series"], line: ["item", "series"], waterfall: ["item"], pie: ["item"] };
+function chartModel(el) {
+  const start = Math.round(Number(el?.stepStart));
+  const kind = CHART_KINDS.includes(el?.kind) ? el.kind : "bar";
+  const labelSet = kind === "line" ? ["end", "points", "none"] : ["percent", "value", "none"];
+  return {
+    kind,
+    source: String(el?.source ?? ""),
+    theme: el?.theme === "light" ? "light" : "dark",
+    orient: el?.orient === "vertical" || el?.orient === void 0 && kind === "waterfall" ? "vertical" : "horizontal",
+    mode: el?.mode === "grouped" || el?.mode === "percent" ? el.mode : "stacked",
+    totals: el?.totals !== false,
+    legend: el?.legend !== void 0 ? el.legend !== false : kind !== "line",
+    labels: labelSet.includes(el?.labels) ? el.labels : labelSet[0],
+    donut: !!el?.donut,
+    area: !!el?.area,
+    reveal: REVEALS[kind].includes(el?.reveal) ? el.reveal : "none",
+    stepStart: start >= 1 && start <= 1e3 ? start : 1,
+    dimPast: !!el?.dimPast
+  };
+}
+function niceStep2(raw) {
+  const p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const f = raw / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+}
+function niceAxis(lo, hi) {
+  if (hi === lo) hi = lo + 1;
+  const step = niceStep2((hi - lo) / 4);
+  const a = Math.floor(lo / step + 1e-9) * step, b = Math.ceil(hi / step - 1e-9) * step;
+  const ticks = [];
+  for (let v = a; v <= b + step / 2; v += step) ticks.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+  const dec = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
+  return { lo: a, hi: b, ticks, dec: Math.min(4, dec) };
+}
+function legendLines(entries, x0, x1) {
+  const lines = [[]];
+  let x = x0;
+  entries.forEach((e, k) => {
+    const w = 17 + textW2(e.name, 13) + 18;
+    if (x + w > x1 && lines[lines.length - 1].length) {
+      lines.push([]);
+      x = x0;
+    }
+    lines[lines.length - 1].push({ ...e, k, x });
+    x += w;
+  });
+  return lines;
+}
+function stepsOf(m, p) {
+  if (m.reveal === "none") return 0;
+  return m.reveal === "series" ? p.series.length : p.categories.length;
+}
+function layoutChart(el) {
+  const m = chartModel(el);
+  const p = parseChart(m.source);
+  if (p.error) return { m, error: p.error };
+  const C2 = COLORS2[m.theme];
+  const color = (k) => p.colors[k] || C2.palette[k % C2.palette.length];
+  if (m.kind === "pie") return layoutPie(m, p, C2, color);
+  if (m.kind === "line") return layoutLine(m, p, C2, color);
+  if (m.kind === "waterfall" && p.categories.length < 2) return { m, error: "A waterfall needs a starting row and at least one change under it." };
+  return m.orient === "vertical" ? layoutVertical(m, p, C2, color) : layoutHorizontal(m, p, C2, color);
+}
+function styleOf2(m, p) {
+  if (m.kind === "waterfall") return "waterfall";
+  if (p.series.length === 1) return "stacked";
+  return m.mode;
+}
+function barsOf(m, p, C2, color) {
+  const style = styleOf2(m, p), fmt = p.format;
+  if (style === "waterfall") {
+    const s = p.series[0], wc = [p.colors[0] || C2.up, p.colors[1] || C2.down, p.colors[2] || C2.palette[0]];
+    let run = 0;
+    return p.categories.map((_, i) => {
+      const total = i === 0 || p.totalRows.has(i);
+      const v = i === 0 ? s.values[0] : total ? run : s.values[i];
+      let a, b, col;
+      if (total) {
+        run = v;
+        a = Math.min(0, v);
+        b = Math.max(0, v);
+        col = wc[2];
+      } else {
+        a = Math.min(run, run + v);
+        b = Math.max(run, run + v);
+        run += v;
+        col = v < 0 ? wc[1] : wc[0];
+      }
+      const up = v >= 0;
+      return {
+        segs: [{ k: 0, v, a, b, color: col }],
+        total,
+        joinAt: run,
+        label: { text: formatValue(v, fmt, p.decimals, !total), at: total ? v >= 0 ? b : a : up ? b : a, dir: up ? 1 : -1 }
+      };
+    });
+  }
+  return p.categories.map((_, i) => {
+    let pos = 0, neg = 0;
+    const raw = p.series.map((s) => s.values[i]);
+    const sum = raw.reduce((t, v) => t + Math.max(0, v), 0);
+    const segs = raw.map((v0, k) => {
+      if (style === "grouped") return { k, v: v0, a: Math.min(0, v0), b: Math.max(0, v0) };
+      const v = style === "percent" ? sum > 0 ? Math.max(0, v0) / sum * 100 : 0 : v0;
+      if (v >= 0) {
+        const a = pos;
+        pos += v;
+        return { k, v: v0, a, b: pos, share: style === "percent" ? v : null };
+      }
+      const b = neg;
+      neg += v;
+      return { k, v: v0, a: neg, b };
+    });
+    const total = raw.reduce((t, v) => t + v, 0);
+    const neg0 = pos === 0 && neg < 0;
+    return { segs, label: style === "grouped" ? null : { text: formatValue(total, fmt, p.decimals), at: neg0 ? neg : pos, dir: neg0 ? -1 : 1 } };
+  });
+}
+function domainOf(m, p, bars) {
+  if (styleOf2(m, p) === "percent") return niceAxis(0, 100);
+  let lo = 0, hi = 0;
+  for (const b of bars) for (const s of b.segs) {
+    lo = Math.min(lo, s.a);
+    hi = Math.max(hi, s.b);
+  }
+  if (p.max) hi = Math.max(hi, p.max);
+  return niceAxis(lo, hi);
+}
+function legendOf(m, p, C2, color) {
+  if (!m.legend) return [];
+  if (m.kind === "waterfall") {
+    const changes = p.series[0].values.filter((_, i) => i > 0 && !p.totalRows.has(i));
+    return [
+      changes.some((v) => v >= 0) && { name: "Increase", color: p.colors[0] || C2.up },
+      changes.some((v) => v < 0) && { name: "Decrease", color: p.colors[1] || C2.down },
+      { name: "Total", color: p.colors[2] || C2.palette[0] }
+    ].filter(Boolean);
+  }
+  return p.series.length > 1 ? p.series.map((s, k) => ({ name: s.name, color: color(k), series: k })) : [];
+}
+var axisFmtOf = (m, p, axis) => styleOf2(m, p) === "percent" ? PERCENT : { ...p.format, decimals: p.format.decimals ?? axis.dec };
+function layoutHorizontal(m, p, C2, color) {
+  const W2 = 832;
+  const style = styleOf2(m, p), grouped = style === "grouped";
+  const bars = barsOf(m, p, C2, color);
+  const labelW = Math.min(300, Math.max(40, ...p.categories.map((c) => textW2(c, 16, true)))) + 22;
+  const plotX = PAD2 + labelW;
+  const reserve = m.totals ? 14 + Math.max(0, ...bars.map((b, i) => !grouped ? Math.max(textW2(b.label.text, 15, true), textW2(p.notes[i], 12.5)) : Math.max(...b.segs.map((s) => textW2(formatValue(s.v, p.format, p.decimals), 12.5))))) : 16;
+  const plotW = Math.max(160, W2 - PAD2 - plotX - reserve);
+  let y = PAD2;
+  const title = p.title ? { y: y + 19 } : null;
+  if (title) y += 30;
+  const legend = legendLines(legendOf(m, p, C2, color), plotX, W2 - PAD2);
+  const legendTop = y;
+  if (legend[0].length) y += legend.length * 22 + 8;
+  const n = p.series.length;
+  const barH = !grouped ? 30 : Math.max(10, Math.min(24, 64 / n));
+  const band = !grouped ? 50 : Math.max(50, barH * n + 4 * (n - 1) + 22);
+  const top = y + 6;
+  const rows = p.categories.map((name50, i) => ({ i, name: name50, y: top + i * band, h: band }));
+  const bottom = top + rows.length * band - 6;
+  const axis = domainOf(m, p, bars);
+  const X = (v) => plotX + (v - axis.lo) / (axis.hi - axis.lo) * plotW;
+  return { m, p, C: C2, color, kind: "h", W: W2, H: bottom + 36, style, bars, labelW, plotX, plotW, title, legend, legendTop, rows, top, bottom, axis, axisFmt: axisFmtOf(m, p, axis), X, barH, band, steps: stepsOf(m, p) };
+}
+function categoryLabels(p, slot) {
+  const widest = Math.max(1, ...p.categories.map((c) => textW2(c, 14, true)));
+  const fs = Math.max(11, Math.min(14, 14 * (slot - 6) / widest));
+  const every = Math.max(1, Math.ceil(widest * fs / 14 * 1.1 / slot));
+  return { fs, every };
+}
+function layoutVertical(m, p, C2, color) {
+  const W2 = 832, H = 440;
+  const style = styleOf2(m, p), grouped = style === "grouped";
+  const bars = barsOf(m, p, C2, color);
+  const axis = domainOf(m, p, bars);
+  const axisFmt = axisFmtOf(m, p, axis);
+  const plotX = PAD2 + Math.max(...axis.ticks.map((v) => textW2(formatValue(v, axisFmt), 12))) + 12;
+  let y = PAD2;
+  const title = p.title ? { y: y + 19 } : null;
+  if (title) y += 30;
+  const legend = legendLines(legendOf(m, p, C2, color), plotX, W2 - PAD2);
+  const legendTop = y;
+  if (legend[0].length) y += legend.length * 22 + 8;
+  const hasNotes = p.notes.some(Boolean);
+  const plotTop = y + (m.totals ? 26 : 10);
+  const plotBottom = H - PAD2 - 24 - (hasNotes ? 18 : 0);
+  const plotW = W2 - PAD2 - plotX;
+  const slot = plotW / p.categories.length;
+  const n = p.series.length;
+  const barW = !grouped ? Math.min(96, slot * 0.58) : Math.min(40, slot * 0.76 / n);
+  const Y = (v) => plotBottom - (v - axis.lo) / (axis.hi - axis.lo) * (plotBottom - plotTop);
+  const cols = p.categories.map((name50, i) => ({ i, name: name50, x: plotX + slot * i, w: slot }));
+  return { m, p, C: C2, color, kind: "v", W: W2, H, style, bars, axisFmt, plotX, plotW, plotTop, plotBottom, title, legend, legendTop, cols, slot, barW, axis, Y, hasNotes, cats: categoryLabels(p, slot), steps: stepsOf(m, p) };
+}
+function layoutLine(m, p, C2, color) {
+  const W2 = 832, H = 440;
+  const vals = p.series.flatMap((s) => s.values.filter((_, i) => !s.blank[i]));
+  if (!vals.length) return { m, error: "The table has no numbers to draw: put each category’s values in the columns after its name." };
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (p.max) hi = Math.max(hi, p.max);
+  if (lo >= 0 && lo <= hi * 0.5) lo = 0;
+  if (hi <= 0 && hi >= lo * 0.5) hi = 0;
+  const axis = niceAxis(lo, hi);
+  const axisFmt = axisFmtOf(m, p, axis);
+  const plotX = PAD2 + Math.max(...axis.ticks.map((v) => textW2(formatValue(v, axisFmt), 12))) + 12;
+  let y = PAD2;
+  const title = p.title ? { y: y + 19 } : null;
+  if (title) y += 30;
+  const legend = legendLines(legendOf(m, p, C2, color), plotX, W2 - PAD2);
+  const legendTop = y;
+  if (legend[0].length) y += legend.length * 22 + 8;
+  const lastOf = (s) => {
+    for (let i = s.values.length - 1; i >= 0; i--) if (!s.blank[i]) return i;
+    return -1;
+  };
+  const endText = (s, k) => formatValue(s.values[lastOf(s)], p.format, p.decimals) + (p.series.length > 1 ? "  " + s.name : "");
+  const reserve = m.labels === "end" ? 12 + Math.max(...p.series.map((s, k) => lastOf(s) >= 0 ? textW2(endText(s, k), 13, true) : 0)) : 14;
+  const hasNotes = p.notes.some(Boolean);
+  const plotTop = y + 14;
+  const plotBottom = H - PAD2 - 24 - (hasNotes ? 18 : 0);
+  const plotW = W2 - PAD2 - reserve - plotX;
+  const slot = plotW / p.categories.length;
+  const X = (i) => plotX + slot * (i + 0.5);
+  const Y = (v) => plotBottom - (v - axis.lo) / (axis.hi - axis.lo) * (plotBottom - plotTop);
+  const ends = p.series.map((s, k) => ({ k, i: lastOf(s) })).filter((e) => e.i >= 0).map((e) => ({ ...e, y: Y(p.series[e.k].values[e.i]) + 4.5 }));
+  ends.sort((a, b) => a.y - b.y);
+  for (let j = 1; j < ends.length; j++) if (ends[j].y - ends[j - 1].y < 16) ends[j].y = ends[j - 1].y + 16;
+  return { m, p, C: C2, color, kind: "line", W: W2, H, axis, axisFmt, plotX, plotW, plotTop, plotBottom, title, legend, legendTop, slot, X, Y, hasNotes, ends, endText, cats: categoryLabels(p, slot), steps: stepsOf(m, p) };
+}
+function layoutPie(m, p, C2, color) {
+  const s = p.series[0];
+  const values = s.values.map((v) => Math.max(0, v));
+  const sum = values.reduce((a2, b) => a2 + b, 0);
+  if (!(sum > 0)) return { m, error: "A pie chart needs some values above zero in its first column of numbers." };
+  let y = PAD2;
+  const title = p.title ? { y: y + 19 } : null;
+  if (title) y += 34;
+  const R2 = 150;
+  const items = p.categories.map((name50, i) => ({ i, name: name50, v: values[i], raw: s.values[i] }));
+  const rowH = items.length > 10 ? 22 : 28;
+  const legendH = m.legend ? items.length * rowH : 0;
+  const bodyH = Math.max(2 * R2 + 16, legendH);
+  const cx = PAD2 + 12 + R2, cy = y + bodyH / 2;
+  const legendX = cx + R2 + 44;
+  const legendW = m.legend ? Math.max(...items.map((it) => textW2(it.name, 14) + 12 + textW2(pieValueText(it, sum, p), 13))) + 36 : 0;
+  const W2 = Math.max(m.legend ? legendX + legendW + PAD2 : cx + R2 + 12 + PAD2, title ? textW2(p.title, 17, true) + 2 * PAD2 : 0, 420);
+  let a = -Math.PI / 2;
+  const slices = items.map((it) => {
+    const da = it.v / sum * 2 * Math.PI;
+    const sl = { ...it, a0: a, a1: a + da, frac: it.v / sum };
+    a += da;
+    return sl;
+  });
+  return { m, p, C: C2, color, kind: "pie", W: W2, H: y + bodyH + PAD2 + 4, title, R: R2, cx, cy, sum, slices, legendX, legendTop: cy - legendH / 2, rowH, steps: stepsOf(m, p) };
+}
+var pct = (f) => {
+  const v = f * 100;
+  return (v < 10 && v > 0 && Math.round(v) !== v ? v.toFixed(1) : String(Math.round(v))) + "%";
+};
+var pieValueText = (it, sum, p) => formatValue(it.raw, p.format, p.decimals) + "  " + pct(it.v / sum);
+function chartBox(el) {
+  const L = layoutChart(el);
+  return L.error ? { w: 520, h: 140 } : { w: L.W, h: L.H };
+}
+function chartStepCount(el) {
+  const L = layoutChart(el);
+  return L.error ? 0 : L.steps;
+}
+var CHART_TEMPLATES = [
+  {
+    key: "stacked",
+    kind: "bar",
+    name: "Stacked bars, with notes",
+    settings: { orient: "horizontal", mode: "stacked" },
+    source: `title Telescope hours by instrument
+format 0
+Semester, Imager, Spectrograph, Polarimeter, Note
+2025A, 120, 210, 30, 82% of nights clear
+2025B, 140, 180, 45, a new detector
+2026A, 95, 260, 40, 71% of nights clear
+2026B, 150, 240, 60, best semester yet`
+  },
+  {
+    key: "grouped",
+    kind: "bar",
+    name: "Grouped columns",
+    settings: { orient: "vertical", mode: "grouped" },
+    source: `title Course survey
+format 0%
+Question, 2024, 2025, 2026
+Clear lectures, 64, 71, 82
+Useful homework, 58, 66, 74
+Fair exams, 70, 69, 77
+Would recommend, 61, 72, 85`
+  },
+  {
+    key: "percent",
+    kind: "bar",
+    name: "100% stacked",
+    settings: { orient: "horizontal", mode: "percent" },
+    source: `title How students answered
+format 0
+Question, Agree, Neutral, Disagree, Note
+Lectures were clear, 82, 12, 6, 100 answers
+Homework helped, 64, 22, 14, 97 answers
+Exams were fair, 58, 25, 17, 99 answers
+Would take it again, 77, 15, 8, 100 answers`
+  },
+  {
+    key: "single",
+    kind: "bar",
+    name: "One series, as columns",
+    settings: { orient: "vertical", mode: "stacked" },
+    source: `title Exoplanets by discovery method
+format #,##0
+Method, Planets
+Transit, 4300
+Radial velocity, 1100
+Microlensing, 230
+Imaging, 85
+Other, 60`
+  },
+  {
+    key: "trend",
+    kind: "line",
+    name: "Several lines, labeled at their ends",
+    settings: { labels: "end", legend: false },
+    source: `title Papers a year
+format 0
+Year, Transits, Radial velocity, Imaging
+2016, 410, 220, 35
+2017, 450, 230, 40
+2018, 520, 240, 48
+2019, 610, 250, 52
+2020, 700, 245, 60
+2021, 760, 260, 71
+2022, 820, 270, 78
+2023, 900, 265, 90`
+  },
+  {
+    key: "months",
+    kind: "line",
+    name: "One line, shaded, with values",
+    settings: { labels: "points", area: true, legend: false },
+    source: `title Hours of darkness at the site
+format 0.0 h
+Month, Hours
+Jan, 13.1
+Feb, 12.2
+Mar, 11.0
+Apr, 9.7
+May, 8.6
+Jun, 8.0
+Jul, 8.3
+Aug, 9.3
+Sep, 10.5
+Oct, 11.8
+Nov, 12.9
+Dec, 13.4`
+  },
+  {
+    key: "budget",
+    kind: "waterfall",
+    name: "A budget, spent down",
+    settings: { orient: "vertical" },
+    source: `title A grant’s first year
+format $#,##0
+Item, Amount
+Award, 500000
+Salaries, -310000
+Equipment, -60000
+Travel, -25000
+Indirect costs, -70000
+Left, =`
+  },
+  {
+    key: "bridge",
+    kind: "waterfall",
+    name: "From one year to the next",
+    settings: { orient: "horizontal" },
+    source: `title Users, 2025 to 2026
+format #,##0
+Step, Users, Note
+2025, 12000
+New sign-ups, 6500, mostly students
+Came back, 1200
+Left, -3100
+2026, =, up 38%`
+  },
+  {
+    key: "shares",
+    kind: "pie",
+    name: "Budget shares",
+    settings: { donut: false },
+    source: `title Where the grant goes
+format $#,##0
+Category, Amount
+Salaries, 412000
+Equipment, 96000
+Computing, 54000
+Travel, 38000
+Publications, 12000`
+  },
+  {
+    key: "donut",
+    kind: "pie",
+    name: "Donut, with a total",
+    settings: { donut: true, labels: "percent" },
+    source: `title Time spent on a project
+format 0 h
+Activity, Hours
+Writing code, 140
+Running it, 60
+Making figures, 45
+Writing the paper, 80
+Meetings, 35`
+  }
+];
+
 // client/src/utils/musicNotation.js
 var esc8 = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 var n17 = (v) => String(Math.round(v * 100) / 100);
 var MUSIC_FIELDS = ["source", "theme", "reveal", "stepStart", "dimPast", "noteNames", "player"];
-var LIMITS4 = { source: 2e4, events: 2500, voices: 8 };
+var LIMITS5 = { source: 2e4, events: 2500, voices: 8 };
 var FONT = "Helvetica, Arial, sans-serif";
 var SERIF = "'Times New Roman', Times, Georgia, serif";
 function musicModel(el) {
@@ -17011,7 +17599,7 @@ function musicModel(el) {
     player: el?.player !== false
   };
 }
-var COLORS2 = {
+var COLORS3 = {
   dark: { ink: "#e8ecf3", muted: "rgba(232,236,243,0.66)", hl: "#ffb454", names: "#8fc1ff" },
   light: { ink: "#1d1d1f", muted: "rgba(29,29,31,0.62)", hl: "#d9692c", names: "#2f6fdb" }
 };
@@ -17137,7 +17725,7 @@ function parseMusic(source) {
 }
 function readAbc(source) {
   const text = String(source ?? "");
-  if (text.length > LIMITS4.source) fail2(`The source is longer than ${LIMITS4.source.toLocaleString("en-US")} characters`);
+  if (text.length > LIMITS5.source) fail2(`The source is longer than ${LIMITS5.source.toLocaleString("en-US")} characters`);
   const rawLines = text.split(/\r?\n/);
   const out = { title: "", subtitle: "", composer: "", tempo: null, meter: { num: 4, den: 4, sym: null, ticks: WHOLE }, key: { fifths: 0, clef: null, octave: 0 }, unit: null, voices: [], braces: null, events: 0 };
   const voiceById = /* @__PURE__ */ new Map();
@@ -17150,7 +17738,7 @@ function readAbc(source) {
   const getVoice = (id, props = {}) => {
     let v = voiceById.get(id);
     if (!v) {
-      if (voiceById.size >= LIMITS4.voices) fail2(`A score can have at most ${LIMITS4.voices} voices`);
+      if (voiceById.size >= LIMITS5.voices) fail2(`A score can have at most ${LIMITS5.voices} voices`);
       v = { id, name: "", short: "", clef: null, octave: 0, lines: [], key: null, meter: null, unit: null };
       voiceById.set(id, v);
       out.voices.push(v);
@@ -17361,7 +17949,7 @@ function readMusicLine(body, line, voice, st, out) {
     Object.assign(ev, take());
     items.push(ev);
     out.events++;
-    if (out.events > LIMITS4.events) fail2(`A score can have at most ${LIMITS4.events.toLocaleString("en-US")} notes and rests`, line);
+    if (out.events > LIMITS5.events) fail2(`A score can have at most ${LIMITS5.events.toLocaleString("en-US")} notes and rests`, line);
     last = ev;
     return ev;
   };
@@ -17700,10 +18288,10 @@ function ellipse(cx, cy, rx, ry, rot) {
 }
 var SP = 10;
 var MAXW = 900;
-var PAD2 = 8;
+var PAD3 = 8;
 var HEAD_RX = 0.6;
 var STEM_W = 0.12;
-var textW2 = (s, fs) => [...String(s)].reduce((w, c) => w + (/[ilj.,:;'|!]/.test(c) ? 0.3 : /[mwMW@]/.test(c) ? 0.85 : /[A-Z0-9#]/.test(c) ? 0.64 : 0.54), 0) * fs;
+var textW3 = (s, fs) => [...String(s)].reduce((w, c) => w + (/[ilj.,:;'|!]/.test(c) ? 0.3 : /[mwMW@]/.test(c) ? 0.85 : /[A-Z0-9#]/.test(c) ? 0.64 : 0.54), 0) * fs;
 function springFor(gap) {
   return SP * Math.max(1.5, 1.9 + 1.1 * Math.log2(Math.max(30, gap) / 120));
 }
@@ -17780,10 +18368,10 @@ function layoutMusic(el) {
   const voices = scoreOf(p);
   for (const v of voices) for (const line of v.lines) assignLyrics(line);
   const nSystems = Math.max(...voices.map((v) => v.lines.length));
-  const nameW = Math.max(0, ...voices.map((v) => v.name ? textW2(v.name, 12) + 10 : 0));
+  const nameW = Math.max(0, ...voices.map((v) => v.name ? textW3(v.name, 12) + 10 : 0));
   const multi = voices.length > 1;
   const brace = voices.length === 2 && voices[0].clef !== "bass" && voices[1].clef === "bass" || multi && /\{/.test(p.braces || "");
-  const lead = PAD2 + (multi ? SP * 1.4 : 0);
+  const lead = PAD3 + (multi ? SP * 1.4 : 0);
   const systems = [];
   let measureNo = 0;
   const firstMeasureLen = voices[0].lines[0]?.measures[0]?.t || 0;
@@ -17839,10 +18427,10 @@ function layoutMusic(el) {
               const v = noteValue(e.written);
               if (v?.dots) dots = Math.max(dots, v.dots);
             }
-            if (e.chordSym) text = Math.max(text, textW2(e.chordSym, 14) + SP * 0.8);
-            if (e.lyric) lyric = Math.max(lyric, textW2(e.lyric.text, 13) + SP * (e.lyric.hyphen ? 1.4 : 0.8));
-            if (m.noteNames !== "none" && e.k === "note") lyric = Math.max(lyric, textW2(m.noteNames === "solfege" ? "sol" : "C#", 12) + SP * 0.8);
-            for (const a of e.annots || []) text = Math.max(text, textW2(a.text, 13) + SP * 0.8);
+            if (e.chordSym) text = Math.max(text, textW3(e.chordSym, 14) + SP * 0.8);
+            if (e.lyric) lyric = Math.max(lyric, textW3(e.lyric.text, 13) + SP * (e.lyric.hyphen ? 1.4 : 0.8));
+            if (m.noteNames !== "none" && e.k === "note") lyric = Math.max(lyric, textW3(m.noteNames === "solfege" ? "sol" : "C#", 12) + SP * 0.8);
+            for (const a of e.annots || []) text = Math.max(text, textW3(a.text, 13) + SP * 0.8);
           }
         }
         const bar = ms.some((mm) => mm && mm.events.some((e) => e.t === t && e.bar));
@@ -17865,7 +18453,7 @@ function layoutMusic(el) {
     systems.push(sys);
   }
   const natural = (sys) => {
-    let fixed = sys.x0 + sys.headerW + PAD2, spring = 0;
+    let fixed = sys.x0 + sys.headerW + PAD3, spring = 0;
     for (const mm of sys.measures) {
       fixed += mm.changeW + mm.pad + mm.openW + mm.closeW;
       mm.onsets.forEach((c, k) => {
@@ -17903,7 +18491,7 @@ function layoutMusic(el) {
       x += mm.closeW;
       mm.x1 = x;
     }
-    sys.x1 = sys.measures.length ? x : W2 - PAD2;
+    sys.x1 = sys.measures.length ? x : W2 - PAD3;
     sys.width = W2;
   });
   const steps2 = { count: 0 };
@@ -17940,7 +18528,7 @@ function musicBox(el) {
 }
 function drawMusic(L, el, opts) {
   const { m, p, systems, W: W2 } = L;
-  const C2 = COLORS2[m.theme];
+  const C2 = COLORS3[m.theme];
   const ink = C2.ink;
   const at = opts.deck ? null : opts.step != null ? Math.max(0, Math.min(L.steps, opts.step)) : null;
   const shown = (s) => at == null || s <= at;
@@ -17949,7 +18537,7 @@ function drawMusic(L, el, opts) {
   const path = (d, extra = "") => `<path d="${d}"${extra}/>`;
   const glyph = (d, x, y2, k = SP, extra = "") => path(P(d, x, y2, k), extra);
   let out = "";
-  let y = PAD2;
+  let y = PAD3;
   if (p.title) {
     y += 22;
     out += text(W2 / 2, y, p.title, { fs: 20, weight: "700", anchor: "middle" });
@@ -17960,7 +18548,7 @@ function drawMusic(L, el, opts) {
   }
   if (p.composer) {
     y += 16;
-    out += text(W2 - PAD2, y, p.composer, { fs: 12.5, anchor: "end", fill: C2.muted });
+    out += text(W2 - PAD3, y, p.composer, { fs: 12.5, anchor: "end", fill: C2.muted });
   }
   const tempoShown = p.tempo && (p.tempo.shown || p.tempo.label);
   if (tempoShown) y += 6;
@@ -18452,11 +19040,11 @@ function drawMusic(L, el, opts) {
         const ly = rowY + SP * 1.5;
         const withLyric = placed.filter((q) => q.e.lyric);
         withLyric.forEach((pl, k) => {
-          const w = textW2(pl.e.lyric.text, 13);
+          const w = textW3(pl.e.lyric.text, 13);
           add4(pl.step, text(pl.x, ly, pl.e.lyric.text, { fs: 13, anchor: "middle" }));
           if (pl.e.lyric.hyphen && withLyric[k + 1]) {
             const nx = withLyric[k + 1];
-            const a = pl.x + w / 2 + 2, b = nx.x - textW2(nx.e.lyric.text, 13) / 2 - 2;
+            const a = pl.x + w / 2 + 2, b = nx.x - textW3(nx.e.lyric.text, 13) / 2 - 2;
             if (b - a > 4) add4(nx.step, `<rect x="${n17((a + b) / 2 - 3)}" y="${n17(ly - 4.5)}" width="6" height="1.2" fill="${ink}"/>`);
           }
         });
@@ -18486,7 +19074,7 @@ function drawMusic(L, el, opts) {
       let s = "";
       if (p.tempo.label) s += text(tx, ty, p.tempo.label, { fs: 13, weight: "700" });
       if (p.tempo.shown) {
-        const lx = tx + (p.tempo.label ? textW2(p.tempo.label, 13) + 10 : 0);
+        const lx = tx + (p.tempo.label ? textW3(p.tempo.label, 13) + 10 : 0);
         const v = noteValue(Math.round(p.tempo.beat)) || { base: 480, dots: 0 };
         const k = 0.75;
         const hx = lx + SP * 0.6 * k, hy = ty - SP * 0.35;
@@ -18526,7 +19114,7 @@ function drawMusic(L, el, opts) {
     }
     y = sy + 4 * SP + staffSvgs[staffSvgs.length - 1].bottom - 4 * SP + SP * 2.2;
   });
-  const H = y - SP * 2.2 + PAD2 + SP * 0.6;
+  const H = y - SP * 2.2 + PAD3 + SP * 0.6;
   return { svg: out, H, events, noteIx };
 }
 function braceSvg(x, ya, yb, ink) {
@@ -18658,6 +19246,452 @@ K:G
 |: d | "G"d2 B "C"c2 A | "G"B2 G "D"A2 F | "G"GAB "C"cBA |1 "D"G3 F2 :|2 "G"G3 G2 |]`
   }
 ];
+
+// client/src/utils/imageViewer.js
+var VIEWER_MODES = [["zoom", "Zoom"], ["slider", "Slider"], ["fade", "Fade"], ["side", "Side by side"]];
+var VIEWER_FIELDS = [
+  "mode",
+  "direction",
+  "src",
+  "alt",
+  "label",
+  "naturalW",
+  "naturalH",
+  "tiles",
+  "src2",
+  "alt2",
+  "label2",
+  "naturalW2",
+  "naturalH2",
+  "tiles2",
+  "align",
+  "start",
+  "views",
+  "stepStart",
+  "maxZoom",
+  "controls",
+  "minimap",
+  "background"
+];
+var MAX_VIEWS = 40;
+var ZOOM_LIMIT = 400;
+var numberIn = (v, min, max, otherwise) => v !== null && v !== "" && Number.isFinite(Number(v)) ? Math.min(max, Math.max(min, Number(v))) : otherwise;
+var roundTo5 = (v) => Math.round(v * 1e5) / 1e5;
+var textUpTo = (v, max) => typeof v === "string" ? v.slice(0, max) : "";
+var pictureIn = (v) => typeof v === "string" ? v : "";
+var COLOR5 = /^(transparent|#[0-9a-f]{3,8}|rgba?\([0-9.,%\s/]+\))$/i;
+function cleanView(v, split) {
+  return {
+    x: roundTo5(numberIn(v?.x, 0, 1, 0.5)),
+    y: roundTo5(numberIn(v?.y, 0, 1, 0.5)),
+    zoom: roundTo5(numberIn(v?.zoom, 1, ZOOM_LIMIT, 1)),
+    split: roundTo5(numberIn(v?.split, 0, 1, split))
+  };
+}
+function cleanTiles(t) {
+  if (!t || typeof t !== "object" || typeof t.base !== "string" || !/^https:\/\/[^\s"'<>]+$/i.test(t.base)) return null;
+  const size = (v) => Math.round(numberIn(v, 1, 1e7, 0));
+  const out = { base: t.base.slice(0, 2e3), version: t.version === 3 ? 3 : 2, w: size(t.w), h: size(t.h), tw: size(t.tw), th: size(t.th) };
+  out.factors = (Array.isArray(t.factors) ? t.factors : []).map(Number).filter((f) => Number.isInteger(f) && f >= 1 && f <= 65536).sort((a, b) => a - b).slice(0, 20);
+  return out.w && out.h && out.tw >= 64 && out.th >= 64 && out.factors.length ? out : null;
+}
+function viewerModel(el = {}) {
+  const src2 = pictureIn(el.src2);
+  const mode = VIEWER_MODES.some(([id]) => id === el.mode) ? el.mode : "zoom";
+  const split = mode === "fade" ? 0 : 0.5;
+  return {
+    mode,
+    direction: el.direction === "vertical" ? "vertical" : "horizontal",
+    src: pictureIn(el.src),
+    alt: textUpTo(el.alt, 1e3),
+    label: textUpTo(el.label, 120),
+    naturalW: numberIn(el.naturalW, 1, 1e7, null),
+    naturalH: numberIn(el.naturalH, 1, 1e7, null),
+    tiles: cleanTiles(el.tiles),
+    src2,
+    alt2: textUpTo(el.alt2, 1e3),
+    label2: textUpTo(el.label2, 120),
+    naturalW2: numberIn(el.naturalW2, 1, 1e7, null),
+    naturalH2: numberIn(el.naturalH2, 1, 1e7, null),
+    tiles2: cleanTiles(el.tiles2),
+    align: { x: roundTo5(numberIn(el.align?.x, -1, 1, 0)), y: roundTo5(numberIn(el.align?.y, -1, 1, 0)), scale: roundTo5(numberIn(el.align?.scale, 0.1, 10, 1)) },
+    start: cleanView(el.start, split),
+    views: (Array.isArray(el.views) ? el.views : []).slice(0, MAX_VIEWS).map((v) => ({ ...cleanView(v, split), caption: textUpTo(v?.caption, 400) })),
+    stepStart: Math.round(numberIn(el.stepStart, 1, 1e3, 1)),
+    maxZoom: numberIn(el.maxZoom, 1, ZOOM_LIMIT, null),
+    controls: el.controls !== false,
+    minimap: el.minimap !== false,
+    background: COLOR5.test(el.background || "") ? el.background : "transparent"
+  };
+}
+var viewerMode = (m) => m.mode !== "zoom" && !m.src2 ? "zoom" : m.mode;
+function viewerBox(el) {
+  const m = viewerModel(el);
+  const ratio = Math.min(6, Math.max(1 / 6, m.naturalW && m.naturalH ? m.naturalW / m.naturalH : 4 / 3));
+  const side = viewerMode(m) === "side";
+  const w = 900 * (side && m.direction === "horizontal" ? 2 : 1);
+  return { w, h: 900 / ratio * (side && m.direction === "vertical" ? 2 : 1) };
+}
+function imageViewerRuntime() {
+  var GAP2 = 6;
+  function place(m, mode, view, W2, H) {
+    var across = mode === "side" && m.direction !== "vertical", down = mode === "side" && m.direction === "vertical";
+    var pw = across ? (W2 - GAP2) / 2 : W2, ph = down ? (H - GAP2) / 2 : H;
+    var ratio = m.naturalW && m.naturalH ? m.naturalW / m.naturalH : pw / ph;
+    var fw = Math.min(pw, ph * ratio), w = fw * view.zoom, h = fw / ratio * view.zoom;
+    function along2(p, size, room) {
+      return size <= room + 0.01 ? (room - size) / 2 : Math.min(0, Math.max(room - size, room / 2 - p * size));
+    }
+    return { pw, ph, w, h, left: along2(view.x, w, pw), top: along2(view.y, h, ph) };
+  }
+  function settle(m, mode, view, W2, H) {
+    var b = place(m, mode, view, W2, H);
+    return { x: (b.pw / 2 - b.left) / b.w, y: (b.ph / 2 - b.top) / b.h, zoom: view.zoom, split: view.split };
+  }
+  function between(a, b, t) {
+    var zoom = a.zoom * Math.pow(b.zoom / a.zoom, t);
+    var s = Math.abs(b.zoom / a.zoom - 1) < 1e-3 ? t : (1 / zoom - 1 / a.zoom) / (1 / b.zoom - 1 / a.zoom);
+    return { x: a.x + (b.x - a.x) * s, y: a.y + (b.y - a.y) * s, zoom, split: a.split + (b.split - a.split) * t };
+  }
+  function limit(m, W2) {
+    return m.maxZoom || Math.min(400, Math.max(8, 2 * (m.naturalW || 0) / Math.max(1, W2)));
+  }
+  function tilesFor(t, b, px) {
+    var s = t.factors[0], i;
+    for (i = 0; i < t.factors.length; i++) if (t.factors[i] <= Math.max(1, t.w / px)) s = t.factors[i];
+    var tw = t.tw * s, th = t.th * s, out = [];
+    var x0 = Math.max(0, -b.left / b.w), x1 = Math.min(1, (b.pw - b.left) / b.w);
+    var y0 = Math.max(0, -b.top / b.h), y1 = Math.min(1, (b.ph - b.top) / b.h);
+    for (var r = Math.floor(y0 * t.h / th); r * th < y1 * t.h && r * th < t.h; r++) {
+      for (var c = Math.floor(x0 * t.w / tw); c * tw < x1 * t.w && c * tw < t.w; c++) {
+        var x = c * tw, y = r * th, w = Math.min(tw, t.w - x), h = Math.min(th, t.h - y);
+        var ow = Math.ceil(w / s), oh = Math.ceil(h / s);
+        var region = w === t.w && h === t.h ? "full" : [x, y, w, h].join(",");
+        var size = t.version === 3 ? ow + "," + oh : ow + ",";
+        if (region === "full" && s === 1) size = t.version === 3 ? "max" : "full";
+        out.push({ key: s + "/" + c + "/" + r, url: t.base + "/" + region + "/" + size + "/0/default.jpg", x: x / t.w, y: y / t.h, w: w / t.w, h: h / t.h });
+        if (out.length >= 200) return out;
+      }
+    }
+    return out;
+  }
+  function attach(root, m, opts) {
+    opts = opts || {};
+    var mode = m.mode !== "zoom" && !m.two ? "zoom" : m.mode;
+    var q = function(name50) {
+      return root.querySelector("[data-iv-" + name50 + "]");
+    };
+    var panes = [q('pane="1"'), q('pane="2"')], layers = [q('layer="1"'), q('layer="2"')];
+    var handle = q("handle"), caption = q("caption"), label = q('label="1"');
+    var sources = [m.tiles, m.tiles2], shown = [{}, {}];
+    var W2 = 0, H = 0, view = m.start, raf = 0, tileTimer = 0, dead = false, undo = [];
+    var sideways = m.direction !== "vertical";
+    function on(target, name50, fn, options) {
+      target.addEventListener(name50, fn, options);
+      undo.push(function() {
+        target.removeEventListener(name50, fn, options);
+      });
+    }
+    function make(tag, css, parent2) {
+      var el = document.createElement(tag);
+      el.style.cssText = css;
+      parent2.appendChild(el);
+      undo.push(function() {
+        el.remove();
+      });
+      return el;
+    }
+    var bar = null, range = null, map = null, mapBox = null;
+    function draw() {
+      W2 = root.clientWidth;
+      H = root.clientHeight;
+      if (!W2 || !H) return;
+      var b = place(m, mode, view, W2, H);
+      layers.forEach(function(layer) {
+        if (!layer) return;
+        layer.style.left = b.left + "px";
+        layer.style.top = b.top + "px";
+        layer.style.width = b.w + "px";
+        layer.style.height = b.h + "px";
+      });
+      var at = view.split * 100;
+      if (mode === "slider") {
+        panes[0].style.clipPath = sideways ? "inset(0 " + (100 - at) + "% 0 0)" : "inset(0 0 " + (100 - at) + "% 0)";
+        panes[1].style.clipPath = sideways ? "inset(0 0 0 " + at + "%)" : "inset(" + at + "% 0 0 0)";
+        if (handle) handle.style[sideways ? "left" : "top"] = at + "%";
+      } else if (mode === "fade") {
+        panes[1].style.opacity = view.split;
+        if (label) label.style.opacity = 1 - view.split;
+        if (range && +range.value !== view.split) range.value = view.split;
+      }
+      if (map) {
+        map.style.display = view.zoom > 1.05 ? "block" : "none";
+        var mw = Math.min(110, 84 * b.w / b.h);
+        map.style.width = mw + "px";
+        map.style.height = mw * b.h / b.w + "px";
+        mapBox.style.left = Math.max(0, -b.left / b.w) * 100 + "%";
+        mapBox.style.top = Math.max(0, -b.top / b.h) * 100 + "%";
+        mapBox.style.width = Math.min(1, b.pw / b.w) * 100 + "%";
+        mapBox.style.height = Math.min(1, b.ph / b.h) * 100 + "%";
+      }
+      root.style.cursor = view.zoom > 1.001 ? "grab" : mode === "slider" ? sideways ? "ew-resize" : "ns-resize" : "";
+      root.style.touchAction = scrolls && view.zoom <= 1.001 ? "pan-x pan-y" : "none";
+      if (sources[0] || sources[1]) {
+        clearTimeout(tileTimer);
+        tileTimer = setTimeout(drawTiles, 120);
+      }
+    }
+    function drawTiles() {
+      if (dead || !root.clientWidth) return;
+      var b = place(m, mode, view, W2, H);
+      var scale = root.getBoundingClientRect().width / W2 * (window.devicePixelRatio || 1);
+      sources.forEach(function(t, i) {
+        if (!t || !layers[i]) return;
+        var want = {}, old = shown[i], waiting = 0, into = layers[i].querySelector("[data-iv-fit]");
+        function clear() {
+          if (waiting || dead || shown[i] !== want) return;
+          into.querySelectorAll("[data-iv-tile]").forEach(function(img) {
+            if (want[img.getAttribute("data-iv-tile")] !== img) img.remove();
+          });
+        }
+        var f = i ? m.fit2 : { x: 0, y: 0, w: 1, h: 1 };
+        var box = { pw: b.pw, ph: b.ph, left: b.left + f.x * b.w, top: b.top + f.y * b.h, w: f.w * b.w, h: f.h * b.h };
+        var list = box.w * scale > (layers[i].querySelector("img").naturalWidth || 0) ? tilesFor(t, box, box.w * scale) : [];
+        list.forEach(function(tile) {
+          if (old[tile.key]) {
+            want[tile.key] = old[tile.key];
+            return;
+          }
+          var img = document.createElement("img");
+          img.alt = "";
+          img.draggable = false;
+          img.setAttribute("data-iv-tile", tile.key);
+          img.style.cssText = "position:absolute;margin:0;max-width:none;max-height:none;border:0;box-shadow:none;background:none;opacity:0;pointer-events:none;left:" + tile.x * 100 + "%;top:" + tile.y * 100 + "%;width:" + tile.w * 100 + "%;height:" + tile.h * 100 + "%";
+          waiting++;
+          img.onload = function() {
+            img.style.opacity = 1;
+            waiting--;
+            clear();
+          };
+          img.onerror = function() {
+            waiting--;
+            clear();
+          };
+          img.src = tile.url;
+          into.appendChild(img);
+          want[tile.key] = img;
+        });
+        shown[i] = want;
+        clear();
+      });
+    }
+    function look(next, quiet) {
+      view = W2 && H ? settle(m, mode, next, W2, H) : next;
+      draw();
+      if (opts.onChange && !quiet) opts.onChange(view);
+    }
+    function stop() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+    }
+    function go(next, animate) {
+      stop();
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!animate || still || !root.clientWidth) {
+        look(next);
+        return;
+      }
+      W2 = root.clientWidth;
+      H = root.clientHeight;
+      var from = view, to = settle(m, mode, next, W2, H), t0 = 0;
+      var far = Math.abs(Math.log(to.zoom / from.zoom)) + Math.max(Math.abs(to.x - from.x), Math.abs(to.y - from.y)) * Math.min(from.zoom, to.zoom);
+      var ms = opts.duration || Math.min(2200, 700 + 350 * far);
+      function frame3(now) {
+        if (dead) return;
+        if (!t0) t0 = now;
+        var t = Math.min(1, (now - t0) / ms), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+        look(between(from, to, e));
+        raf = t < 1 ? requestAnimationFrame(frame3) : 0;
+      }
+      raf = requestAnimationFrame(frame3);
+    }
+    var scrolls = !!root.closest(".slide-scroller");
+    function point(e) {
+      var r = root.getBoundingClientRect();
+      return { x: (e.clientX - r.left) / r.width * W2, y: (e.clientY - r.top) / r.height * H };
+    }
+    function inPane(p, b) {
+      return { x: mode === "side" && sideways && p.x > b.pw + GAP2 / 2 ? p.x - b.pw - GAP2 : p.x, y: mode === "side" && !sideways && p.y > b.ph + GAP2 / 2 ? p.y - b.ph - GAP2 : p.y };
+    }
+    function zoomAt(p, k) {
+      stop();
+      var b = place(m, mode, view, W2, H), c = inPane(p, b);
+      var zoom = Math.min(Math.max(limit(m, W2), view.zoom), Math.max(1, view.zoom * k));
+      k = zoom / view.zoom;
+      look({ x: (b.pw / 2 - c.x + (c.x - b.left) * k) / (b.w * k), y: (b.ph / 2 - c.y + (c.y - b.top) * k) / (b.h * k), zoom, split: view.split });
+    }
+    function splitAt(p) {
+      stop();
+      look({ x: view.x, y: view.y, zoom: view.zoom, split: Math.min(1, Math.max(0, sideways ? p.x / W2 : p.y / H)) });
+    }
+    var fingers = {}, sliding = false;
+    on(root, "pointerdown", function(e) {
+      if (e.button || e.target.closest && e.target.closest("[data-iv-ui]")) return;
+      if (!W2) draw();
+      stop();
+      sliding = mode === "slider" && (e.target.closest && !!e.target.closest("[data-iv-handle]") || view.zoom <= 1.001);
+      fingers[e.pointerId] = point(e);
+      if (!scrolls || view.zoom > 1.001 || sliding) {
+        try {
+          root.setPointerCapture(e.pointerId);
+        } catch (err) {
+        }
+      }
+      if (sliding && Object.keys(fingers).length === 1) splitAt(point(e));
+      if (e.pointerType === "mouse") e.preventDefault();
+    });
+    on(root, "pointermove", function(e) {
+      var was = fingers[e.pointerId];
+      if (!was) return;
+      var now = point(e), ids = Object.keys(fingers);
+      if (ids.length === 2) {
+        var other = fingers[ids[0] === String(e.pointerId) ? ids[1] : ids[0]];
+        var d0 = Math.hypot(was.x - other.x, was.y - other.y), d1 = Math.hypot(now.x - other.x, now.y - other.y);
+        if (d0 > 4) zoomAt({ x: (now.x + other.x) / 2, y: (now.y + other.y) / 2 }, d1 / d0);
+      } else if (sliding) splitAt(now);
+      else if (view.zoom > 1.001) {
+        var b = place(m, mode, view, W2, H);
+        look({ x: view.x - (now.x - was.x) / b.w, y: view.y - (now.y - was.y) / b.h, zoom: view.zoom, split: view.split });
+      }
+      fingers[e.pointerId] = now;
+    });
+    function lift(e) {
+      delete fingers[e.pointerId];
+      if (!Object.keys(fingers).length) sliding = false;
+    }
+    on(root, "pointerup", lift);
+    on(root, "pointercancel", lift);
+    on(root, "lostpointercapture", lift);
+    on(root, "dblclick", function(e) {
+      if (e.target.closest && e.target.closest("[data-iv-ui], [data-iv-handle]")) return;
+      e.preventDefault();
+      zoomAt(point(e), 2);
+    });
+    on(root, "wheel", function(e) {
+      if (scrolls && !e.ctrlKey) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (!W2) draw();
+      var dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+      zoomAt(point(e), Math.exp(-Math.max(-60, Math.min(60, dy)) * (e.ctrlKey ? 0.01 : 4e-3)));
+    }, { passive: false });
+    var ui = "position:absolute;z-index:4;";
+    if (m.controls) {
+      bar = make("div", ui + "right:8px;bottom:8px;display:flex;gap:4px", root);
+      bar.setAttribute("data-iv-ui", "");
+      var buttons = [
+        ["+", "Zoom in", function() {
+          zoomAt({ x: W2 / (mode === "side" && sideways ? 4 : 2), y: H / (mode === "side" && !sideways ? 4 : 2) }, 1.6);
+        }],
+        [String.fromCharCode(8722), "Zoom out", function() {
+          zoomAt({ x: W2 / (mode === "side" && sideways ? 4 : 2), y: H / (mode === "side" && !sideways ? 4 : 2) }, 1 / 1.6);
+        }],
+        [String.fromCharCode(8634), "Show the whole picture", function() {
+          go({ x: 0.5, y: 0.5, zoom: 1, split: view.split }, true);
+        }]
+      ];
+      buttons.forEach(function(d) {
+        var button = make("button", "all:unset;box-sizing:border-box;width:28px;height:28px;border-radius:6px;background:rgba(0,0,0,0.62);color:#fff;font:600 17px/28px system-ui,sans-serif;text-align:center;cursor:pointer;user-select:none", bar);
+        button.type = "button";
+        button.tabIndex = -1;
+        button.textContent = d[0];
+        button.title = d[1];
+        button.setAttribute("aria-label", d[1]);
+        on(button, "click", function(e) {
+          e.stopPropagation();
+          if (!W2) draw();
+          d[2]();
+          button.blur();
+        });
+      });
+    }
+    if (mode === "fade") {
+      var track = make("div", ui + "left:50%;bottom:8px;width:34%;min-width:90px;transform:translateX(-50%);height:28px;display:flex;align-items:center;padding:0 10px;box-sizing:border-box;border-radius:14px;background:rgba(0,0,0,0.62)", root);
+      track.setAttribute("data-iv-ui", "");
+      range = make("input", "width:100%;margin:0;cursor:pointer;accent-color:#fff", track);
+      range.type = "range";
+      range.min = 0;
+      range.max = 1;
+      range.step = "any";
+      range.tabIndex = -1;
+      range.value = view.split;
+      range.setAttribute("aria-label", "Fade between the pictures");
+      on(range, "input", function() {
+        stop();
+        look({ x: view.x, y: view.y, zoom: view.zoom, split: +range.value });
+      });
+      on(range, "pointerup", function() {
+        range.blur();
+      });
+      on(range, "change", function() {
+        range.blur();
+      });
+      if (caption) caption.style.bottom = "44px";
+    }
+    if (m.minimap && layers[0]) {
+      map = make("div", ui + "left:8px;bottom:8px;display:none;line-height:0;border:1px solid rgba(255,255,255,0.7);box-shadow:0 1px 6px rgba(0,0,0,0.5);background:#000;pointer-events:none;overflow:hidden", root);
+      map.setAttribute("data-iv-map", "");
+      var small = make("img", "display:block;margin:0;border:0;width:100%;height:100%", map);
+      small.alt = "";
+      small.src = layers[0].querySelector("img").src;
+      mapBox = make("div", "position:absolute;box-sizing:border-box;border:2px solid #ffcc33", map);
+    }
+    var first = layers[0] && layers[0].querySelector("img");
+    function measure() {
+      if (!m.naturalW && first.naturalWidth) {
+        m.naturalW = first.naturalWidth;
+        m.naturalH = first.naturalHeight;
+      }
+      look(view, true);
+    }
+    if (first) {
+      if (first.complete) setTimeout(function() {
+        if (!dead) measure();
+      }, 0);
+      else on(first, "load", measure);
+    }
+    var seen = window.ResizeObserver ? new ResizeObserver(function() {
+      draw();
+    }) : null;
+    if (seen) seen.observe(root);
+    draw();
+    return {
+      go,
+      view: function() {
+        return view;
+      },
+      caption: function(text) {
+        if (!caption) return;
+        caption.firstChild.textContent = text || "";
+        caption.style.display = text ? "block" : "none";
+      },
+      destroy: function() {
+        dead = true;
+        stop();
+        clearTimeout(tileTimer);
+        if (seen) seen.disconnect();
+        root.querySelectorAll("[data-iv-tile]").forEach(function(img) {
+          img.remove();
+        });
+        undo.forEach(function(f) {
+          f();
+        });
+      }
+    };
+  }
+  return { GAP: GAP2, place, settle, between, limit, tilesFor, attach };
+}
+var IV = imageViewerRuntime();
 
 // client/src/utils/geometryEngine.js
 function geometryRuntime() {
@@ -19958,7 +20992,7 @@ function periodicRuntime(ROWS) {
   }
   var CARD_WIDE = { w: 636, h: 188 }, CARD_TALL = { w: 372, h: 360 };
   var ROW_H = 18;
-  function textW3(s, fs, k) {
+  function textW4(s, fs, k) {
     return String(s).length * fs * (k || 0.52);
   }
   function legendItems(colorBy, g3) {
@@ -19976,7 +21010,7 @@ function periodicRuntime(ROWS) {
   function flowLegend(items, w) {
     var x = 0, row = 0, out = [];
     items.forEach(function(it) {
-      var iw = (it.key != null ? 15 : 0) + textW3(it.label, 11);
+      var iw = (it.key != null ? 15 : 0) + textW4(it.label, 11);
       if (x > 0 && x + iw > w) {
         x = 0;
         row++;
@@ -20111,12 +21145,12 @@ function periodicRuntime(ROWS) {
     var mode = s.tileLabel === "auto" ? lk.value != null ? "value" : "name" : s.tileLabel;
     var a2 = ' text-anchor="middle" fill="' + lk.ink + '"';
     if (mode === "value" || mode === "name" && lk.value != null && s.tileLabel === "auto") {
-      h += text(30, 50.5, lk.value, a2 + ' font-family="' + MONO2 + '" font-size="' + n18(fit(textW3(lk.value, 8.6, 0.6), 54, 8.6)) + '"');
+      h += text(30, 50.5, lk.value, a2 + ' font-family="' + MONO2 + '" font-size="' + n18(fit(textW4(lk.value, 8.6, 0.6), 54, 8.6)) + '"');
     } else if (mode === "name") {
-      h += text(30, 50.5, e.name, a2 + ' font-size="' + n18(fit(textW3(e.name, 8.6), 54, 8.6, 6)) + '"');
+      h += text(30, 50.5, e.name, a2 + ' font-size="' + n18(fit(textW4(e.name, 8.6), 54, 8.6, 6)) + '"');
     } else if (mode === "mass") {
       var m = shortMass(e.mass);
-      h += text(30, 50.5, m, a2 + ' font-family="' + MONO2 + '" font-size="' + n18(fit(textW3(m, 8.6, 0.6), 54, 8.6)) + '"');
+      h += text(30, 50.5, m, a2 + ' font-family="' + MONO2 + '" font-size="' + n18(fit(textW4(m, 8.6, 0.6), 54, 8.6)) + '"');
     } else if (mode === "valence") {
       var runs = configRuns(z).filter(function(r) {
         return r[1];
@@ -20166,27 +21200,27 @@ function periodicRuntime(ROWS) {
     h += '<rect x="8" y="8" width="108" height="104" rx="7" fill="' + (lk.fillOp === 0 ? th.code : lk.fill) + '" stroke="' + th.fg + '" stroke-opacity="' + th.edge + '"/>';
     var ink = lk.fillOp === 0 ? th.fg : lk.ink;
     h += text(15, 21, z, ' font-family="' + MONO2 + '" font-size="11" fill="' + ink + '"');
-    h += text(109, 21, e.mass, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n18(fit(textW3(e.mass, 9.5, 0.6), 64, 9.5)) + '" fill="' + ink + '" opacity="0.72"');
+    h += text(109, 21, e.mass, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n18(fit(textW4(e.mass, 9.5, 0.6), 64, 9.5)) + '" fill="' + ink + '" opacity="0.72"');
     h += text(62, 72, e.sym, ' text-anchor="middle" font-size="44" font-weight="700" fill="' + ink + '"');
-    h += text(62, 98, e.name, ' text-anchor="middle" font-size="' + n18(fit(textW3(e.name, 13), 100, 13, 8)) + '" font-weight="600" fill="' + ink + '"');
+    h += text(62, 98, e.name, ' text-anchor="middle" font-size="' + n18(fit(textW4(e.name, 13), 100, 13, 8)) + '" font-weight="600" fill="' + ink + '"');
     var cat = hsl(CAT_HUE[e.cat], th.strongS, th.strongL);
     h += '<rect x="8" y="121" width="8" height="8" rx="2" fill="' + cat + '"/>';
-    h += text(20, 129, e.cat, ' font-size="' + n18(fit(textW3(e.cat, 10.5), 96, 10.5, 7)) + '" font-weight="600" fill="' + th.fg + '"');
+    h += text(20, 129, e.cat, ' font-size="' + n18(fit(textW4(e.cat, 10.5), 96, 10.5, 7)) + '" font-weight="600" fill="' + th.fg + '"');
     var meta = [(e.predicted ? "Predicted " + e.state.toLowerCase() : e.state) + " at 298 K", blockOf(z, s.group3) + "-block", e.year ? "Discovered " + e.year : e.yearText === "Ancient" ? "Known since antiquity" : ""];
     meta.forEach(function(m, i) {
-      if (m) h += text(8, 144 + i * 14, m, ' font-size="' + n18(fit(textW3(m, 10.5), 108, 10.5, 7)) + '" fill="' + th.muted + '"');
+      if (m) h += text(8, 144 + i * 14, m, ' font-size="' + n18(fit(textW4(m, 10.5), 108, 10.5, 7)) + '" fill="' + th.muted + '"');
     });
     var x0 = 128, x1 = 364, runs = configRuns(z);
     var note = e.note ? " (" + e.note + ")" : "";
-    var cfs = fit(runsW(runs, 13, 0.6, " ") + textW3(note, 10, 0.55), 236, 13, 7);
+    var cfs = fit(runsW(runs, 13, 0.6, " ") + textW4(note, 10, 0.55), 236, 13, 7);
     h += supText(x0, 25, runs, cfs, ' font-family="' + MONO2 + '" fill="' + th.fg + '"', " ").replace("</text>", note ? '<tspan dy="' + (runs[runs.length - 1][1] ? n18(cfs * 0.38) : 0) + '" font-family="' + SANS + '" font-size="' + n18(cfs * 0.75) + '" fill="' + th.muted + '">' + esc9(note) + "</tspan></text>" : "</text>");
     factRows(e).forEach(function(r, i) {
       var y = 48 + i * 16, hl = prop && (prop.key === r[0] || prop.key === "massNum" && r[0] === "mass");
       var col = hl ? th.accent : th.muted, vcol = hl ? th.accent : th.fg;
-      var lw = textW3(r[1], 11) + 8, val = r[2];
-      if (textW3(val, 11, 0.6) > 236 - lw) val = val.replace(/, /g, ",");
+      var lw = textW4(r[1], 11) + 8, val = r[2];
+      if (textW4(val, 11, 0.6) > 236 - lw) val = val.replace(/, /g, ",");
       h += text(x0, y, r[1], ' font-size="11" fill="' + col + '"');
-      h += text(x1, y, val, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n18(fit(textW3(val, 11, 0.6), 236 - lw, 11, 6.5)) + '" fill="' + vcol + '"');
+      h += text(x1, y, val, ' text-anchor="end" font-family="' + MONO2 + '" font-size="' + n18(fit(textW4(val, 11, 0.6), 236 - lw, 11, 6.5)) + '" fill="' + vcol + '"');
     });
     if (s.source) h += text(C2.mode === "wide" ? x1 : C2.w - 8, C2.h - 7, "Data: PubChem", ' text-anchor="end" font-size="8.5" fill="' + th.faint + '"');
     var B = C2.mode === "wide" ? { x: 376, y: 8, w: C2.w - 384, h: C2.h - 16 } : { x: 8, y: 190, w: C2.w - 16, h: C2.h - 210 };
@@ -20218,7 +21252,7 @@ function periodicRuntime(ROWS) {
         items.push(item);
         x += w + 9;
       };
-      if (core) add4(textW3(core, 11, 0.6) + 12, { core: true });
+      if (core) add4(textW4(core, 11, 0.6) + 12, { core: true });
       subs.forEach(function(sub4) {
         add4((2 * sub4.l + 1) * bw + 1, { sub: sub4 });
       });
@@ -20227,7 +21261,7 @@ function periodicRuntime(ROWS) {
     place.items.forEach(function(it) {
       var X = area2.x + it.x, Y = area2.y + it.y;
       if (it.core) {
-        var cw = textW3(core, 11, 0.6) + 12;
+        var cw = textW4(core, 11, 0.6) + 12;
         h += '<rect x="' + n18(X) + '" y="' + n18(Y + 12) + '" width="' + n18(cw) + '" height="' + n18(place.bh) + '" rx="4" fill="' + th.code + '"/>';
         h += text(X + cw / 2, Y + 12 + place.bh / 2 + 3.8, core, ' text-anchor="middle" font-family="' + MONO2 + '" font-size="11" fill="' + th.muted + '"');
         return;
@@ -20432,7 +21466,7 @@ function periodicRuntime(ROWS) {
     var ch = cloudChoice(z, o.sub), s = ch.sel;
     var h = "", x = B.x;
     ch.valence.forEach(function(v) {
-      var nm = subName(v), on = nm === subName(s), w = textW3(nm, 10, 0.6) + 10;
+      var nm = subName(v), on = nm === subName(s), w = textW4(nm, 10, 0.6) + 10;
       h += "<g" + (o.mode !== "static" ? ' data-pt-sub="' + nm + '" style="cursor:pointer"' : "") + '><rect x="' + n18(x) + '" y="' + n18(B.y) + '" width="' + n18(w) + '" height="14" rx="3" fill="' + (on ? th.accent : th.surface) + '" stroke="' + (on ? th.accent : th.line) + '"/>';
       h += text(x + w / 2, B.y + 10.5, nm, ' text-anchor="middle" font-family="' + MONO2 + '" font-size="10" fill="' + (on ? th.onAccent : th.fg) + '"') + "</g>";
       x += w + 4;
@@ -20483,21 +21517,21 @@ function periodicRuntime(ROWS) {
     var prop = PROPS[v.colorBy], r = propRange(prop), lo = prop.log ? Math.pow(10, r[0]) : r[0], hi = prop.log ? Math.pow(10, r[1]) : r[1];
     var e = shown ? EL[shown] : null, t = e ? heatT(prop, e[prop.key]) : null;
     var title = prop.label + (prop.unit ? " (" + prop.unit + ")" : "") + (t != null ? " · " + e.sym + " " + fmtVal(prop, e[prop.key]) : "");
-    var oneRow = G2.w >= 700, tw = oneRow ? Math.min(300, textW3(title, 11.5) + 16) : 0;
-    var by = oneRow ? G2.y + 3 : G2.y + ROW_H + 3, bx = G2.x + tw + textW3(fmtVal(prop, lo), 11, 0.6) + 8;
-    var bw = Math.max(80, Math.min(320, G2.w - (bx - G2.x) - textW3(fmtVal(prop, hi), 11, 0.6) - 100));
-    h += text(G2.x, G2.y + 12, title, ' font-size="' + n18(fit(textW3(title, 11.5), oneRow ? tw - 16 : G2.w, 11.5, 8)) + '" font-weight="600" fill="' + th.fg + '"');
+    var oneRow = G2.w >= 700, tw = oneRow ? Math.min(300, textW4(title, 11.5) + 16) : 0;
+    var by = oneRow ? G2.y + 3 : G2.y + ROW_H + 3, bx = G2.x + tw + textW4(fmtVal(prop, lo), 11, 0.6) + 8;
+    var bw = Math.max(80, Math.min(320, G2.w - (bx - G2.x) - textW4(fmtVal(prop, hi), 11, 0.6) - 100));
+    h += text(G2.x, G2.y + 12, title, ' font-size="' + n18(fit(textW4(title, 11.5), oneRow ? tw - 16 : G2.w, 11.5, 8)) + '" font-weight="600" fill="' + th.fg + '"');
     h += text(bx - 6, by + 10, fmtVal(prop, lo), ' text-anchor="end" font-family="' + MONO2 + '" font-size="11" fill="' + th.muted + '"');
     for (var i = 0; i < 24; i++) h += '<rect x="' + n18(bx + i * bw / 24) + '" y="' + by + '" width="' + n18(bw / 24 + 0.4) + '" height="12" fill="' + rampAt((i + 0.5) / 24, th.dark).bg + '"/>';
     if (t != null) h += '<rect data-pt-mark x="' + n18(bx + t * bw - 1) + '" y="' + (by - 4) + '" width="2" height="20" rx="1" fill="' + th.fg + '"/>';
     h += text(bx + bw + 6, by + 10, fmtVal(prop, hi), ' font-family="' + MONO2 + '" font-size="11" fill="' + th.muted + '"');
-    var nx = bx + bw + 14 + textW3(fmtVal(prop, hi), 11, 0.6);
+    var nx = bx + bw + 14 + textW4(fmtVal(prop, hi), 11, 0.6);
     h += '<rect x="' + n18(nx) + '" y="' + by + '" width="12" height="12" rx="3" fill="none" stroke="' + th.faint + '" stroke-dasharray="3 2"/>' + text(nx + 17, by + 10, "no data", ' font-size="11" fill="' + th.muted + '"');
     return h;
   }
   function arrowsSvg(L, v, th) {
     if (!v.arrow || !L.bands) return "";
-    var t = TRENDS[v.arrow], label = t.label + " increases", fs = 12, tw = textW3(label, fs) + 16;
+    var t = TRENDS[v.arrow], label = t.label + " increases", fs = 12, tw = textW4(label, fs) + 16;
     var a = ' stroke="' + th.accent + '" stroke-width="2" stroke-linecap="round"';
     var head = function(x2, y2, dx, dy) {
       return '<path d="M' + n18(x2) + " " + n18(y2) + "l" + n18(-dx * 10 + dy * 5) + " " + n18(-dy * 10 - dx * 5) + "l" + n18(-dy * 10) + " " + n18(dx * 10) + 'z" fill="' + th.accent + '"/>';
@@ -21691,11 +22725,24 @@ var SH = harmonicsCore();
 function harmonicsRuntime(SH2) {
   var PI = Math.PI, DEG = PI / 180;
   var GL = /* @__PURE__ */ function() {
-    var cv = null, gl = null, prog = null, U2 = {}, failed = false;
+    var cv = null, gl = null, prog = null, U2 = {};
+    var RETRY = [100, 250, 500, 1e3, 2e3], tries = 0, retryAt = 0, failed = false, drew = false;
     var VS = "#version 300 es\nin vec3 aPos; in vec3 aNor; in vec2 aVal;\nuniform mat4 uView, uProj;\nout vec3 vN; out vec3 vV; out vec2 vVal;\nvoid main() { vec4 p = uView * vec4(aPos, 1.0); vV = p.xyz; vN = mat3(uView) * aNor; vVal = aVal; gl_Position = uProj * p; }";
     var FS2 = "#version 300 es\nprecision highp float;\nin vec3 vN; in vec3 vV; in vec2 vVal;\nuniform int uMode; uniform vec3 uPos, uNeg, uMid, uSolid, uNodeCol, uZero;\nuniform float uLit, uNodes, uHue0, uL, uC;\nout vec4 o;\nvec3 lin(vec3 c) { return pow(c, vec3(2.2)); }\nvec3 oklch(float L, float C, float h) {\n  float a = C * cos(h), b = C * sin(h);\n  float l_ = L + 0.3963377774 * a + 0.2158037573 * b, m_ = L - 0.1055613458 * a - 0.0638541728 * b, s_ = L - 0.0894841775 * a - 1.2914855480 * b;\n  float l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_;\n  return clamp(vec3(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s), 0.0, 1.0);\n}\nvoid main() {\n  float re = vVal.x, im = vVal.y; vec3 col;\n  if (uMode == 0) col = lin(re >= 0.0 ? uPos : uNeg);\n  else if (uMode == 1) { float t = clamp(re, -1.0, 1.0); col = mix(lin(uMid), lin(t >= 0.0 ? uPos : uNeg), pow(abs(t), 0.8)); }\n  else if (uMode == 2 || uMode == 3) {\n    col = oklch(uL, uC, uHue0 + atan(im, re));\n    if (uMode == 3) col = mix(lin(uZero), col, smoothstep(0.0, 0.55, length(vVal)));\n  }\n  else if (uMode == 5) col = mix(lin(uMid), lin(uPos), pow(clamp(re, 0.0, 1.0), 0.8));\n  else col = lin(uSolid);\n  if (uNodes > 0.0) {\n    float q = (uMode == 2 || uMode == 3) ? length(vVal) : re;\n    float d = abs(q) / max(fwidth(q), 1e-7);\n    col = mix(col, lin(uNodeCol), (1.0 - smoothstep(uNodes * 0.5, uNodes * 0.5 + 1.0, d)) * 0.9);\n  }\n  if (uLit > 0.0) {\n    vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;\n    vec3 v = normalize(-vV), L1 = normalize(vec3(-0.45, 0.7, 0.6)), L2 = normalize(vec3(0.75, -0.25, 0.45));\n    float d1 = max(dot(n, L1), 0.0), d2 = max(dot(n, L2), 0.0);\n    float sp = pow(max(dot(n, normalize(L1 + v)), 0.0), 56.0);\n    vec3 shaded = col * (0.34 + 0.6 * d1 + 0.16 * d2) + vec3(0.2 * sp);\n    col = mix(col, shaded, uLit);\n  }\n  o = vec4(pow(col, vec3(1.0 / 2.2)), 1.0);\n}";
+    function again() {
+      if (tries >= RETRY.length) failed = true;
+      else retryAt = Date.now() + RETRY[tries++];
+    }
+    function drop() {
+      gl = null;
+      prog = null;
+      meshesLost();
+      if (!drew) again();
+    }
     function init() {
-      if (gl || failed) return !!gl;
+      if (gl && gl.isContextLost()) drop();
+      if (gl) return true;
+      if (failed || Date.now() < retryAt) return false;
       try {
         cv = document.createElement("canvas");
         cv.width = 16;
@@ -21720,16 +22767,18 @@ function harmonicsRuntime(SH2) {
         ["uView", "uProj", "uMode", "uPos", "uNeg", "uMid", "uSolid", "uNodeCol", "uZero", "uLit", "uNodes", "uHue0", "uL", "uC"].forEach(function(n) {
           U2[n] = gl.getUniformLocation(prog, n);
         });
-        cv.addEventListener("webglcontextlost", function(e) {
-          e.preventDefault();
-          gl = null;
-          prog = null;
-          meshesLost();
+        drew = false;
+        var mine = gl;
+        cv.addEventListener("webglcontextlost", function() {
+          if (gl === mine) drop();
         });
         return true;
       } catch (e) {
-        failed = true;
+        var lost = gl ? gl.isContextLost() : typeof WebGL2RenderingContext !== "undefined";
         gl = null;
+        prog = null;
+        if (lost) again();
+        else failed = true;
         return false;
       }
     }
@@ -21816,6 +22865,12 @@ function harmonicsRuntime(SH2) {
         gl.disable(gl.SCISSOR_TEST);
       });
       gl.bindVertexArray(null);
+      if (gl.isContextLost()) {
+        drop();
+        return false;
+      }
+      drew = true;
+      tries = 0;
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, W2, H);
@@ -21823,7 +22878,9 @@ function harmonicsRuntime(SH2) {
       ctx.restore();
       return true;
     }
-    return { init, mesh, update, free, valid, render };
+    return { init, mesh, update, free, valid, render, failed: function() {
+      return failed;
+    } };
   }();
   function perspective(fovy, aspect, near, far) {
     var f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
@@ -22489,6 +23546,7 @@ function harmonicsRuntime(SH2) {
         st.from = null;
       }
       var ok = draw(canvas, st.pic, { w, h, dpr, t, turn: st.turn, tilt: st.tilt, from: st.from, u, fromTurn: st.fromTurn, fromTilt: st.fromTilt });
+      if (ok === false && !GL.failed()) return false;
       if (ok === false && !st.broken) {
         st.broken = true;
         note.textContent = "Drawing this needs WebGL 2, which this browser has turned off.";
@@ -22505,7 +23563,16 @@ function harmonicsRuntime(SH2) {
       if (visible() && (st.dirty || st.from || moving())) {
         if (render(moving() ? (now() - st.t0) / 1e3 : 0)) st.dirty = false;
       }
-      if (mode !== "static") st.raf = win.requestAnimationFrame(loop);
+      if (mode !== "static") {
+        st.raf = win.requestAnimationFrame(loop);
+        return;
+      }
+      clearTimeout(st.timer);
+      if (waiting()) st.timer = setTimeout(loop, 100);
+      else if (st.done) destroy();
+    }
+    function waiting() {
+      return mode === "static" && st.dirty && root.isConnected && root.clientWidth > 0 && !GL.failed();
     }
     var drag = null;
     function onDown(e) {
@@ -22552,6 +23619,18 @@ function harmonicsRuntime(SH2) {
       if (mode === "static") loop();
     }) : null;
     if (ro) ro.observe(root);
+    function destroy() {
+      st.gone = true;
+      if (st.raf) win.cancelAnimationFrame(st.raf);
+      clearTimeout(st.timer);
+      if (ro) ro.disconnect();
+      canvas.removeEventListener("pointerdown", onDown);
+      canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerup", onUp);
+      canvas.removeEventListener("pointercancel", onUp);
+      freePicture(st.pic);
+      freePicture(st.from);
+    }
     show(step, false);
     if (mode === "static") loop();
     else st.raf = win.requestAnimationFrame(loop);
@@ -22588,15 +23667,8 @@ function harmonicsRuntime(SH2) {
         return { step, turn: st.turn, tilt: st.tilt, morphing: !!st.from, picture: st.pic, broken: st.broken };
       },
       destroy: function() {
-        st.gone = true;
-        if (st.raf) win.cancelAnimationFrame(st.raf);
-        if (ro) ro.disconnect();
-        canvas.removeEventListener("pointerdown", onDown);
-        canvas.removeEventListener("pointermove", onMove);
-        canvas.removeEventListener("pointerup", onUp);
-        canvas.removeEventListener("pointercancel", onUp);
-        freePicture(st.pic);
-        freePicture(st.from);
+        st.done = true;
+        if (!waiting()) destroy();
       }
     };
   }
@@ -28742,7 +29814,7 @@ function addText(el, m, ctx, gid) {
     w = (last + fontMetrics(font).digit) * Math.hypot(at[0], at[1]);
   } else if (el.localName === "text") {
     at = multiply(m, [1, 0, 0, 1, parseFloat(el.getAttribute("x")) || 0, parseFloat(el.getAttribute("y")) || 0]);
-    const style = styleOf2(el);
+    const style = styleOf3(el);
     size = parseFloat(style["font-size"]) || 10;
     anchor = style["text-anchor"] || el.getAttribute("text-anchor") || "start";
     font = style["font-family"] || "";
@@ -28784,13 +29856,13 @@ function addUse(el, m, ctx) {
   const lin = [at[0], at[1], at[2], at[3], 0, 0];
   const segs = shape.segs.map((s) => s.map(([sx, sy]) => apply(lin, sx, sy)));
   const { shape: name50, size } = markerShape(segs, shape.curves);
-  const style = { ...styleOf2(def), ...styleOf2(el) };
+  const style = { ...styleOf3(def), ...styleOf3(el) };
   ctx.drawing.marks.push({ x: px, y: py, shape: name50, size, fill: paintOf(style.fill, "#000000"), stroke: paintOf(style.stroke, null), group: ctx.group, legendId: ctx.legendId, role: ctx.role, axes: ctx.axes?.id, order: ctx.drawing.drawn++ });
 }
 function addPath(el, shape, m, ctx) {
   const segs = shape.segs.map((s) => s.map(([x, y]) => apply(m, x, y)));
   if (!segs.length) return;
-  const style = styleOf2(el);
+  const style = styleOf3(el);
   const scale = Math.hypot(m[0], m[1]) || 1;
   const stroke = paintOf(style.stroke, null);
   if (ctx.tick && ctx.tick.grid == null) ctx.tick.grid = ctx.role === "tick-x" ? segs[0][0][0] : segs[0][0][1];
@@ -28821,7 +29893,7 @@ function paintOf(v, unset) {
   if (v === void 0) return unset;
   return hexColor(v);
 }
-function styleOf2(el) {
+function styleOf3(el) {
   const out = {};
   for (const a of ["fill", "stroke", "stroke-width", "stroke-dasharray", "font-size", "text-anchor", "font-family"]) {
     const v = el.getAttribute(a);
@@ -29407,7 +30479,7 @@ function readAxes(drawing, axes, all, texts, warnings, { loose = false } = {}) {
   const used = /* @__PURE__ */ new Set([...found?.used || []]);
   const words = own ? { x: axes.xLabelText || null, y: axes.yLabelText || null } : axisLabels(texts.filter((t) => !used.has(t)), box);
   const labels = own ? { x: axes.xLabel, y: axes.yLabel } : { x: words.x?.s || "", y: words.y?.s || "" };
-  const legend = legendOf(drawing, box, texts, axes.id);
+  const legend = legendOf2(drawing, box, texts, axes.id);
   const ofLegend = (it) => legend && it.order >= legend.order && inside(...centerOf(it), legend.box, 1);
   const isData = (it) => !it.role && mine(it) && drawnHere(it);
   const marks = (drawing.marks || []).filter((m) => isData(m) && inside(m.x, m.y) && !ofLegend(m) && !inOther(m.x, m.y, m.order) && !isTickMark(m, box));
@@ -29888,7 +30960,7 @@ function calibrate(ticks, offsetText, axis, warnings) {
   };
   return { scale: useLog ? "log" : "linear", toData, categories, range: null, fit: F3, approx };
 }
-function legendOf(d, box, texts, axesId) {
+function legendOf2(d, box, texts, axesId) {
   const ours = (it) => it.role === "legend" && (!axesId || it.axes === axesId);
   const own = [...d.paths || [], ...d.marks || []].filter(ours);
   if (own.length) {
@@ -30204,6 +31276,8 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
 }
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
+  CHART_FIELDS,
+  CHART_TEMPLATES,
   CIRCUIT_FIELDS,
   CIRCUIT_PARTS,
   CIRCUIT_TEMPLATES,
@@ -30242,6 +31316,7 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   MAX_SIZE,
   MAX_TERMS,
   MAX_THEME_CSS,
+  MAX_VIEWS,
   MIN_SIZE,
   MUSIC_FIELDS,
   MUSIC_TEMPLATES,
@@ -30258,11 +31333,16 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   ThemeDocError,
   VENN_FIELDS,
   VENN_TEMPLATES,
+  VIEWER_FIELDS,
+  VIEWER_MODES,
   analyzeVenn,
   applyHarmonicsTemplate,
   badTermIds,
   beamerSlides,
   buildUp,
+  chartBox,
+  chartModel,
+  chartStepCount,
   circuitBox,
   circuitModel,
   citeKeyFinder,
@@ -30292,6 +31372,7 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   geometryFromTemplate,
   geometryModel,
   isPollDataset,
+  layoutChart,
   layoutMusic,
   logicBox,
   logicModel,
@@ -30309,6 +31390,7 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   panelNamed,
   panelPlot,
   parseBibtex,
+  parseChart,
   parseGantt,
   parseTiming,
   periodicBox,
@@ -30330,5 +31412,7 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   timingModel,
   vennBox,
   vennModel,
+  viewerBox,
+  viewerModel,
   withTextStyles
 });

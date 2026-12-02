@@ -1,0 +1,277 @@
+{
+  "id": "e2e-text-layouts",
+  "title": "Text and layouts",
+  "theme": "black",
+  "transition": "slide",
+  "slideWidth": 960,
+  "slideHeight": 540,
+  "slides": [
+    {
+      "id": "title",
+      "layout": "title",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "notes": "Speaker notes stay out of the page.",
+      "elements": [
+        {
+          "id": "t-title",
+          "type": "text",
+          "x": 60,
+          "y": 150,
+          "width": 840,
+          "height": 120,
+          "zIndex": 1,
+          "content": "<h2 style=\"text-align:center\">Fixture deck: text and layouts</h2>",
+          "placeholder": "title",
+          "sizeMode": "shrink"
+        },
+        {
+          "id": "t-sub",
+          "type": "text",
+          "x": 120,
+          "y": 282,
+          "width": 720,
+          "height": 80,
+          "zIndex": 2,
+          "content": "<p style=\"text-align:center\">Placeholders, lists, two columns and a table</p>",
+          "placeholder": "subtitle",
+          "sizeMode": "shrink"
+        }
+      ]
+    },
+    {
+      "id": "bullets",
+      "layout": "title-content",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "b-title",
+          "type": "text",
+          "x": 40,
+          "y": 36,
+          "width": 880,
+          "height": 100,
+          "zIndex": 1,
+          "content": "<h2>Title and content</h2>",
+          "placeholder": "title",
+          "sizeMode": "shrink"
+        },
+        {
+          "id": "b-body",
+          "type": "text",
+          "x": 40,
+          "y": 140,
+          "width": 880,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>First point, in <strong>bold</strong> and <em>italic</em></p></li><li><p>Second point with a <a href=\"https://example.org\">link</a></p><ul><li><p>A nested point</p></li></ul></li><li><p>Third point, <code>inline code</code></p></li></ul>",
+          "placeholder": "body",
+          "sizeMode": "shrink"
+        }
+      ]
+    },
+    {
+      "id": "columns",
+      "layout": "two-column",
+      "background": {
+        "type": "color",
+        "color": "#fbfaf7"
+      },
+      "elements": [
+        {
+          "id": "c-title",
+          "type": "text",
+          "x": 40,
+          "y": 36,
+          "width": 880,
+          "height": 100,
+          "zIndex": 1,
+          "content": "<h2 style=\"color:#1a1a1a\">Two columns</h2>",
+          "placeholder": "title",
+          "sizeMode": "shrink"
+        },
+        {
+          "id": "c-left",
+          "type": "text",
+          "x": 40,
+          "y": 140,
+          "width": 420,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p style=\"color:#1a1a1a\">Left column</p></li><li><p style=\"color:#1a1a1a\">Shorter list</p></li></ul>",
+          "placeholder": "body",
+          "sizeMode": "shrink"
+        },
+        {
+          "id": "c-right",
+          "type": "text",
+          "x": 500,
+          "y": 140,
+          "width": 420,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ol><li><p style=\"color:#1a1a1a\">Numbered</p></li><li><p style=\"color:#1a1a1a\">Right column</p></li><li><p style=\"color:#1a1a1a\">Three items</p></li></ol>",
+          "placeholder": "body",
+          "sizeMode": "shrink"
+        }
+      ]
+    },
+    {
+      "id": "section",
+      "layout": "section-header",
+      "background": {
+        "type": "gradient",
+        "gradient": "linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%)"
+      },
+      "elements": [
+        {
+          "id": "s-title",
+          "type": "text",
+          "x": 80,
+          "y": 140,
+          "width": 800,
+          "height": 150,
+          "zIndex": 1,
+          "content": "<h1 style=\"text-align:center\">Section header</h1>",
+          "placeholder": "title",
+          "sizeMode": "shrink"
+        },
+        {
+          "id": "s-rule",
+          "type": "shape",
+          "shape": "rect",
+          "x": 280,
+          "y": 302,
+          "width": 400,
+          "height": 4,
+          "zIndex": 2,
+          "fill": "#6366f1",
+          "stroke": "none",
+          "strokeWidth": 0,
+          "locked": true
+        },
+        {
+          "id": "s-sub",
+          "type": "text",
+          "x": 200,
+          "y": 320,
+          "width": 560,
+          "height": 80,
+          "zIndex": 2,
+          "content": "<p style=\"text-align:center\">On a gradient background</p>",
+          "placeholder": "subtitle",
+          "sizeMode": "shrink"
+        }
+      ]
+    },
+    {
+      "id": "shapes-table",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "st-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Shapes, a table and code</h2>"
+        },
+        {
+          "id": "st-rect",
+          "type": "shape",
+          "shape": "rounded-rect",
+          "x": 60,
+          "y": 130,
+          "width": 240,
+          "height": 120,
+          "zIndex": 2,
+          "fill": "rgba(99,102,241,0.25)",
+          "stroke": "#6366f1",
+          "strokeWidth": 2,
+          "text": "Rounded",
+          "fontSize": 20,
+          "textColor": "#ffffff"
+        },
+        {
+          "id": "st-circle",
+          "type": "shape",
+          "shape": "circle",
+          "x": 120,
+          "y": 290,
+          "width": 120,
+          "height": 120,
+          "zIndex": 2,
+          "fill": "#ec4899",
+          "stroke": "none",
+          "strokeWidth": 0
+        },
+        {
+          "id": "st-table",
+          "type": "table",
+          "x": 340,
+          "y": 130,
+          "width": 560,
+          "height": 160,
+          "zIndex": 2,
+          "headerRow": true,
+          "fontSize": 16,
+          "data": [
+            [
+              "Band",
+              "Center (nm)",
+              "Width (nm)"
+            ],
+            [
+              "g",
+              "477",
+              "138"
+            ],
+            [
+              "r",
+              "623",
+              "138"
+            ],
+            [
+              "i",
+              "763",
+              "153"
+            ]
+          ]
+        },
+        {
+          "id": "st-code",
+          "type": "code",
+          "x": 340,
+          "y": 320,
+          "width": 560,
+          "height": 160,
+          "zIndex": 2,
+          "language": "python",
+          "fontSize": 15,
+          "content": "import numpy as np\n\ndef flux(t, period=2.4):\n    return 1 - 0.01 * np.cos(2 * np.pi * t / period)"
+        },
+        {
+          "id": "st-icon",
+          "type": "icon",
+          "iconName": "Star",
+          "iconColor": "#facc15",
+          "x": 130,
+          "y": 440,
+          "width": 60,
+          "height": 60,
+          "zIndex": 2
+        }
+      ]
+    }
+  ]
+}

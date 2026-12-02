@@ -31,7 +31,9 @@ import FreebodyView from './FreebodyView'
 import VennView from './VennView'
 import TimingView from './TimingView'
 import GanttView from './GanttView'
+import ChartView from './ChartView'
 import MusicView from './MusicView'
+import ImageViewerView from './ImageViewerView'
 import PollView from './PollView'
 import OpticsView from './OpticsView'
 import GeometryView from './GeometryView'
@@ -159,7 +161,9 @@ export default function SlideThumbnail({ slide, slideW, slideH, globalFont, cita
               {el.type === 'venn' && <VennView element={el} />}
               {el.type === 'timing' && <TimingView element={el} />}
               {el.type === 'gantt' && <GanttView element={el} />}
+              {el.type === 'chart' && <ChartView element={el} />}
               {el.type === 'music' && <MusicView element={el} />}
+              {el.type === 'imageviewer' && <ImageViewerView element={el} />}
               {el.type === 'poll' && <PollView element={el} globalFont={globalFont} />}
               {el.type === 'raydiagram' && <OpticsView element={el} />}
               {el.type === 'geometry' && <GeometryView element={el} />}

@@ -115,7 +115,7 @@ Steps count with the slide's fragments: an element that changes state at step 2 
 
 A timeline element draws dated events along a line.
 
-1. Open **Insert** in the toolbar and, under **Interactive**, click **Timeline**.
+1. Open **Diagrams** in the toolbar and click **Timeline**.
 2. Select it, and in the right panel set its **Start** and **End** dates and the **Tick Spacing** (Auto, or every 1, 10, 100 or 1000 years; long spans switch to whole years).
 3. Under **Events**, give each one a date, a **Label** and an optional description and image, and put it above or below the line.
 

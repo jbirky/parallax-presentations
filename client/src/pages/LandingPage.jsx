@@ -21,7 +21,7 @@
 // has analytics set up.
 
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
-import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Copy, Info, Menu, Moon, Sun, X } from 'lucide-react'
 import DocsPage from '../components/DocsPage'
 import BetaBadge from '../components/BetaBadge'
 import Mark, { Wordmark } from '../components/ParallaxMark'
@@ -38,21 +38,47 @@ import { EXAMPLES as BUILT_IN, EXAMPLE_FIELDS, HERO_EXAMPLE } from '../examples/
 const GITHUB = 'https://github.com/jbirky/parallax-presentations'
 const SUPPORT = 'support@parallax-presentations.com'
 
-// Parallax beside the tools researchers already use: [feature, PowerPoint
-// and Google Slides, Beamer, reveal.js, Parallax], each cell [mark, words]
+// Parallax beside the tools people already use: [feature, Parallax,
+// PowerPoint and Google Slides, Canva, Gamma, Beamer, reveal.js], each cell [mark, words]
 // with mark y (yes), p (partly) or n (no)
 const COMPARISON = [
-  ['Visual editor', ['y', 'Yes'], ['n', 'No, you write source'], ['n', 'No, you write source'], ['y', 'Yes']],
-  ['LaTeX math', ['p', 'Partly, in PowerPoint’s equation editor'], ['y', 'Yes'], ['y', 'Yes, with its math plugin'], ['y', 'Yes']],
-  ['Citations from BibTeX', ['n', 'No'], ['y', 'Yes'], ['n', 'Not built in'], ['y', 'Yes, and from Zotero']],
-  ['Charts that refresh from a data source', ['p', 'Partly, from linked spreadsheets'], ['n', 'No, fixed when compiled'], ['p', 'If you code it'], ['y', 'Yes, on a schedule']],
-  ['Interactive graphs and diagrams', ['n', 'No'], ['n', 'No'], ['p', 'If you code it'], ['y', 'Built in']],
-  ['Your own HTML and JavaScript', ['n', 'No'], ['n', 'No'], ['y', 'Yes'], ['y', 'Yes']],
-  ['Git history', ['n', 'No'], ['p', 'Git, by hand'], ['p', 'Git, by hand'], ['y', 'Push to GitHub']],
-  ['Export to PowerPoint', ['y', 'Yes'], ['n', 'No'], ['n', 'No'], ['y', 'Yes']],
-  ['Open source, runs on your server', ['n', 'No'], ['y', 'Yes'], ['y', 'Yes'], ['y', 'Yes']],
+  ['Visual editor', ['y', 'Yes'], ['y', 'Yes'], ['y', 'Yes'], ['y', 'Yes, on cards it lays out for you'], ['n', 'No, you write source'], ['n', 'No, you write source']],
+  ['Collaborative editing', ['y', 'Yes, live'], ['y', 'Yes, live'], ['y', 'Yes, live'], ['y', 'Yes, live'], ['p', 'Through Overleaf'], ['n', 'No']],
+  ['AI collaboration', ['y', 'Claude, ChatGPT and other MCP apps build and edit slides with you, live'], ['y', 'Copilot in PowerPoint, Gemini in Slides'], ['y', 'Canva AI and Magic Studio, in the app'], ['y', 'Writes and redesigns a deck from a prompt'], ['p', 'An AI can write the LaTeX source'], ['p', 'An AI can write the code']],
+  ['Bring your own AI model', ['y', 'Any MCP app: Claude, ChatGPT, or your own agent'], ['n', 'Copilot or Gemini only'], ['n', 'Canva’s own AI only'], ['n', 'Gamma’s own AI only'], ['p', 'Any AI can write the LaTeX source'], ['p', 'Any AI can write the code']],
+  ['LaTeX math', ['y', 'Yes'], ['p', 'Partly, in PowerPoint’s equation editor'], ['p', 'Through an add-on app'], ['y', 'Yes, in KaTeX math blocks'], ['y', 'Yes'], ['y', 'Yes, with its math plugin']],
+  ['Citations from BibTeX', ['y', 'From BibTeX or Zotero'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['y', 'Yes'], ['n', 'Not built in']],
+  ['Charts from live data', ['y', 'Yes, on a schedule'], ['p', 'Partly, from linked spreadsheets'], ['p', 'From Google Sheets, imported by hand'], ['p', 'From Google Sheets, synced by hand'], ['n', 'No, fixed when compiled'], ['p', 'If you code it']],
+  ['Interactive graphs and diagrams', ['y', 'Built in'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['p', 'If you code it']],
+  ['Embed HTML or JavaScript', ['y', 'Yes'], ['n', 'No'], ['p', 'Embeds from supported sites, not your own code'], ['p', 'Embeds web pages, not your own code'], ['n', 'No'], ['y', 'Yes']],
+  ['Git history', ['y', 'Full GitHub integration, tracking, and publishing'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['p', 'Git, by hand'], ['p', 'Git, by hand']],
+  ['Open source, runs on your server', ['y', 'Yes'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['y', 'Yes'], ['y', 'Yes']],
 ]
-const COMPARED = ['PowerPoint, Google Slides', 'LaTeX Beamer', 'reveal.js', 'Parallax']
+const COMPARED = ['Parallax', 'PowerPoint, Google Slides', 'Canva', 'Gamma', 'LaTeX Beamer', 'reveal.js']
+const MARK_WORDS = { y: 'Yes', n: 'No', p: 'Partly' }
+// What Parallax reads and writes, under the comparison
+const FORMATS = [
+  ['Imports', ['PowerPoint (.pptx)', 'LaTeX Beamer (.tex)', 'PDF pages', 'matplotlib figures (SVG, PDF)', 'BibTeX (.bib)', 'Data (CSV, TSV, JSON)']],
+  ['Exports', ['PDF', 'PowerPoint (.pptx)', 'HTML', 'Offline HTML', 'GitHub Pages']],
+]
+
+// A comparison cell: Yes, No or Partly, and when there's more to say, an info
+// mark that shows it on hover or focus (a tap, on a phone)
+function CompareAnswer({ mark, words }) {
+  const short = MARK_WORDS[mark]
+  // The longer answer, without the short one it starts with ("Yes, and from Zotero")
+  const rest = String(words || '').replace(new RegExp(`^${short}(,\\s*|$)`), '')
+  const more = rest ? rest.charAt(0).toUpperCase() + rest.slice(1) : null
+  return (<>
+    {short}
+    {more && (
+      <span className="lp-info" tabIndex={0} role="note" aria-label={more}>
+        <Info size={14} aria-hidden="true" />
+        <span className="lp-tip" aria-hidden="true">{more}</span>
+      </span>
+    )}
+  </>)
+}
 
 // The home tab's sections an address can name, as in /#examples
 const HOME_SECTIONS = ['top', 'features', 'examples', 'compare', 'workflow', 'practice', 'ai', 'start', 'install']
@@ -192,6 +218,22 @@ const AGENT_WAYS = [
 ]
 const AGENTS_TUTORIAL = '#docs/tutorials/ai-agents'
 
+// A command or address to paste, wrapping rather than clipped, with a copy button
+function CopyCode({ text, label }) {
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1600) } catch { /* the text is shown to select */ }
+  }
+  return (
+    <div className="lp-copycode">
+      <pre><code>{text}</code></pre>
+      <button type="button" onClick={copy} aria-label={copied ? 'Copied' : `Copy ${label}`} title={copied ? 'Copied' : 'Copy'}>
+        {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+      </button>
+    </div>
+  )
+}
+
 // Words whose red and blue copies sit at two depths behind the ink, so they
 // shift against the pointer (usePointerDepth): the red, farthest back, most,
 // the blue less, the ink not at all. The offsets are CSS (.lp-parallax).
@@ -212,6 +254,7 @@ export const HERO_WORDS = [
   'Bayesian statistics', 'quantum mechanics', 'gene regulation', 'nonlinear dynamics',
   'gradient descent', 'Fourier transforms', 'protein folding', 'software design',
   'human biomechanics', 'plate tectonics', 'organic synthesis', 'stellar evolution',
+  'clinical trials', 'data analytics',
 ]
 export function RotatingWord({ words = HERO_WORDS, every = 2400 }) {
   const [at, setAt] = useState({ i: 0, prev: null })
@@ -468,11 +511,9 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
           </section>
         ) : (<>
           <header className="lp-hero lp-wrap" id="top">
-            <div className="lp-eyebrow">Slides for research talks, lectures and seminars</div>
-            <h1>Create interactive slides&nbsp;for<br /><ParallaxWords><RotatingWord />.</ParallaxWords></h1>
-            <div className="lp-ctas">
-              {tryIt('hero')}
-              <button type="button" className="lp-btn ghost" onClick={() => { track('see-examples'); goTo('examples') }}>See the examples</button>
+            <div className="lp-hero-text">
+              <div className="lp-eyebrow">Slides for research talks, lectures, and technical ideas</div>
+              <h1>Create interactive slides&nbsp;for<br /><ParallaxWords><RotatingWord />.</ParallaxWords></h1>
             </div>
             <div className="lp-stage">
               <div className="lp-frame">
@@ -496,7 +537,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
           <section className="lp-band lp-light alt" id="examples" aria-labelledby="lp-examples">
             <div className="lp-wrap">
               <div className="lp-head">
-                <h2 id="lp-examples">Examples</h2>
+                <h2 id="lp-examples" className="lp-label">Examples</h2>
                 <p>Each one is a real Parallax deck. Open it, step through it with the arrow keys, and drag whatever moves.</p>
               </div>
               <div className="lp-filters" role="group" aria-label="Show examples from">
@@ -543,25 +584,34 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
           <section className="lp-band" id="compare" aria-labelledby="lp-compare">
             <div className="lp-wrap">
               <div className="lp-head lp-head-wide">
-                <div className="lp-label">Where it fits</div>
-                <h2 id="lp-compare">A visual editor that knows <ParallaxWords>LaTeX, BibTeX and git</ParallaxWords></h2>
-                <p>Parallax keeps what researchers like about the tools they already use, in one place.</p>
+                <div className="lp-label">Compared</div>
+                <h2 id="lp-compare">Familiar editor, <ParallaxWords>serious tools</ParallaxWords></h2>
+                <p>As easy to use as PowerPoint, with the features researchers and developers usually have to code themselves.</p>
               </div>
               <div className="lp-compare">
                 <table>
-                  <thead><tr><th scope="col"><span className="lp-label">Feature</span></th>{COMPARED.map((t, i) => <th scope="col" key={t} className={i === COMPARED.length - 1 ? 'us' : undefined}>{t}</th>)}</tr></thead>
+                  <thead><tr><th scope="col"><span className="lp-label">Feature</span></th>{COMPARED.map((t, i) => <th scope="col" key={t} className={i === 0 ? 'us' : undefined}>{t}</th>)}</tr></thead>
                   <tbody>{COMPARISON.map(([name, ...cells]) => (
-                    <tr key={name}><th scope="row">{name}</th>{cells.map(([mark, words], i) => <td key={i} className={`${mark}${i === cells.length - 1 ? ' us' : ''}`}>{words}</td>)}</tr>
+                    <tr key={name}><th scope="row">{name}</th>{cells.map(([mark, words], i) => <td key={i} className={`${mark}${i === 0 ? ' us' : ''}`}><span className="lp-compare-tool">{COMPARED[i]}</span><span className="lp-compare-answer"><CompareAnswer mark={mark} words={words} /></span></td>)}</tr>
                   ))}</tbody>
                 </table>
               </div>
-              <p className="lp-compare-note">Coming from Beamer? File › Import › LaTeX Beamer… turns a .tex talk into slides you can edit.</p>
+              <p className="lp-formats-intro">Converting from other software? Parallax can import and export from a variety of formats:</p>
+              <dl className="lp-formats">
+                {FORMATS.map(([what, list]) => (
+                  <div key={what}>
+                    <dt className="lp-label">{what}</dt>
+                    <dd><ul>{list.map(f => <li key={f}>{f}</li>)}</ul></dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </section>
 
           <section className="lp-band lp-light" id="workflow" aria-labelledby="lp-workflow">
             <div className="lp-wrap">
               <div className="lp-head">
+                <div className="lp-label">How it works</div>
                 <h2 id="lp-workflow">From outline to talk</h2>
               </div>
               <WorkflowSteps step={step} onStep={setStep} />
@@ -584,7 +634,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                     <div className="lp-label">{way.label}</div>
                     <h3>{way.name}</h3>
                     <p>{way.note}</p>
-                    <pre><code>{way.code(window.location.origin)}</code></pre>
+                    <CopyCode text={way.code(window.location.origin)} label={way.id === 'plugin' ? 'the commands' : 'the address'} />
                     <a className="lp-quiet" href={way.link[1]} {...(way.link[1].startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       onClick={() => track('ai-agents', { from: way.id })}>{way.link[0]}</a>
                   </div>

@@ -1,0 +1,2578 @@
+{
+  "id": "e2e-heavy",
+  "title": "Heavy deck",
+  "theme": "black",
+  "transition": "slide",
+  "slideWidth": 960,
+  "slideHeight": 540,
+  "datasets": {
+    "lightcurve": {
+      "synthetic": {
+        "rows": 50000,
+        "seed": 7
+      }
+    }
+  },
+  "slides": [
+    {
+      "id": "heavy-1",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h1-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 1</h2>"
+        },
+        {
+          "id": "h1-graph",
+          "type": "graph",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "theme": "dark",
+          "background": "transparent",
+          "grid": true,
+          "axes": true,
+          "axisNumbers": true,
+          "equalScale": false,
+          "showSliders": false,
+          "lockView": true,
+          "xLabel": "time",
+          "yLabel": "flux",
+          "view": {
+            "xMin": 0,
+            "xMax": 50000,
+            "yMin": -1.5,
+            "yMax": 1.5
+          },
+          "expressions": [
+            {
+              "id": "h1-data",
+              "text": "",
+              "color": "#5aa9ff",
+              "data": {
+                "dataset": "lightcurve",
+                "x": "t",
+                "y": "flux",
+                "mark": "points",
+                "size": 1,
+                "opacity": 0.5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heavy-2",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h2-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 2</h2>"
+        },
+        {
+          "id": "h2-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 2, with <span data-math-latex=\"x_{0}^{2}\"></span></p></li><li><p>Point 2 on slide 2, with <span data-math-latex=\"x_{1}^{2}\"></span></p></li><li><p>Point 3 on slide 2, with <span data-math-latex=\"x_{2}^{2}\"></span></p></li><li><p>Point 4 on slide 2, with <span data-math-latex=\"x_{3}^{2}\"></span></p></li><li><p>Point 5 on slide 2, with <span data-math-latex=\"x_{4}^{2}\"></span></p></li><li><p>Point 6 on slide 2, with <span data-math-latex=\"x_{5}^{2}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-3",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h3-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 3</h2>"
+        },
+        {
+          "id": "h3-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 3, with <span data-math-latex=\"x_{0}^{3}\"></span></p></li><li><p>Point 2 on slide 3, with <span data-math-latex=\"x_{1}^{3}\"></span></p></li><li><p>Point 3 on slide 3, with <span data-math-latex=\"x_{2}^{3}\"></span></p></li><li><p>Point 4 on slide 3, with <span data-math-latex=\"x_{3}^{3}\"></span></p></li><li><p>Point 5 on slide 3, with <span data-math-latex=\"x_{4}^{3}\"></span></p></li><li><p>Point 6 on slide 3, with <span data-math-latex=\"x_{5}^{3}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-4",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h4-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 4</h2>"
+        },
+        {
+          "id": "h4-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-1.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-5",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h5-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 5</h2>"
+        },
+        {
+          "id": "h5-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 5, with <span data-math-latex=\"x_{0}^{5}\"></span></p></li><li><p>Point 2 on slide 5, with <span data-math-latex=\"x_{1}^{5}\"></span></p></li><li><p>Point 3 on slide 5, with <span data-math-latex=\"x_{2}^{5}\"></span></p></li><li><p>Point 4 on slide 5, with <span data-math-latex=\"x_{3}^{5}\"></span></p></li><li><p>Point 5 on slide 5, with <span data-math-latex=\"x_{4}^{5}\"></span></p></li><li><p>Point 6 on slide 5, with <span data-math-latex=\"x_{5}^{5}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-6",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h6-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 6</h2>"
+        },
+        {
+          "id": "h6-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 6, with <span data-math-latex=\"x_{0}^{6}\"></span></p></li><li><p>Point 2 on slide 6, with <span data-math-latex=\"x_{1}^{6}\"></span></p></li><li><p>Point 3 on slide 6, with <span data-math-latex=\"x_{2}^{6}\"></span></p></li><li><p>Point 4 on slide 6, with <span data-math-latex=\"x_{3}^{6}\"></span></p></li><li><p>Point 5 on slide 6, with <span data-math-latex=\"x_{4}^{6}\"></span></p></li><li><p>Point 6 on slide 6, with <span data-math-latex=\"x_{5}^{6}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-7",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h7-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 7</h2>"
+        },
+        {
+          "id": "h7-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 7, with <span data-math-latex=\"x_{0}^{7}\"></span></p></li><li><p>Point 2 on slide 7, with <span data-math-latex=\"x_{1}^{7}\"></span></p></li><li><p>Point 3 on slide 7, with <span data-math-latex=\"x_{2}^{7}\"></span></p></li><li><p>Point 4 on slide 7, with <span data-math-latex=\"x_{3}^{7}\"></span></p></li><li><p>Point 5 on slide 7, with <span data-math-latex=\"x_{4}^{7}\"></span></p></li><li><p>Point 6 on slide 7, with <span data-math-latex=\"x_{5}^{7}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-8",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h8-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 8</h2>"
+        },
+        {
+          "id": "h8-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-2.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-9",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h9-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 9</h2>"
+        },
+        {
+          "id": "h9-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 9, with <span data-math-latex=\"x_{0}^{9}\"></span></p></li><li><p>Point 2 on slide 9, with <span data-math-latex=\"x_{1}^{9}\"></span></p></li><li><p>Point 3 on slide 9, with <span data-math-latex=\"x_{2}^{9}\"></span></p></li><li><p>Point 4 on slide 9, with <span data-math-latex=\"x_{3}^{9}\"></span></p></li><li><p>Point 5 on slide 9, with <span data-math-latex=\"x_{4}^{9}\"></span></p></li><li><p>Point 6 on slide 9, with <span data-math-latex=\"x_{5}^{9}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-10",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h10-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 10</h2>"
+        },
+        {
+          "id": "h10-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 10, with <span data-math-latex=\"x_{0}^{10}\"></span></p></li><li><p>Point 2 on slide 10, with <span data-math-latex=\"x_{1}^{10}\"></span></p></li><li><p>Point 3 on slide 10, with <span data-math-latex=\"x_{2}^{10}\"></span></p></li><li><p>Point 4 on slide 10, with <span data-math-latex=\"x_{3}^{10}\"></span></p></li><li><p>Point 5 on slide 10, with <span data-math-latex=\"x_{4}^{10}\"></span></p></li><li><p>Point 6 on slide 10, with <span data-math-latex=\"x_{5}^{10}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-11",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h11-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 11</h2>"
+        },
+        {
+          "id": "h11-graph",
+          "type": "graph",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "theme": "dark",
+          "background": "transparent",
+          "grid": true,
+          "axes": true,
+          "axisNumbers": true,
+          "equalScale": false,
+          "showSliders": false,
+          "lockView": true,
+          "xLabel": "time",
+          "yLabel": "flux",
+          "view": {
+            "xMin": 0,
+            "xMax": 50000,
+            "yMin": -1.5,
+            "yMax": 1.5
+          },
+          "expressions": [
+            {
+              "id": "h11-data",
+              "text": "",
+              "color": "#5aa9ff",
+              "data": {
+                "dataset": "lightcurve",
+                "x": "t",
+                "y": "flux",
+                "mark": "points",
+                "size": 1,
+                "opacity": 0.5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heavy-12",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h12-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 12</h2>"
+        },
+        {
+          "id": "h12-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-3.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-13",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h13-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 13</h2>"
+        },
+        {
+          "id": "h13-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 13, with <span data-math-latex=\"x_{0}^{13}\"></span></p></li><li><p>Point 2 on slide 13, with <span data-math-latex=\"x_{1}^{13}\"></span></p></li><li><p>Point 3 on slide 13, with <span data-math-latex=\"x_{2}^{13}\"></span></p></li><li><p>Point 4 on slide 13, with <span data-math-latex=\"x_{3}^{13}\"></span></p></li><li><p>Point 5 on slide 13, with <span data-math-latex=\"x_{4}^{13}\"></span></p></li><li><p>Point 6 on slide 13, with <span data-math-latex=\"x_{5}^{13}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-14",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h14-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 14</h2>"
+        },
+        {
+          "id": "h14-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 14, with <span data-math-latex=\"x_{0}^{14}\"></span></p></li><li><p>Point 2 on slide 14, with <span data-math-latex=\"x_{1}^{14}\"></span></p></li><li><p>Point 3 on slide 14, with <span data-math-latex=\"x_{2}^{14}\"></span></p></li><li><p>Point 4 on slide 14, with <span data-math-latex=\"x_{3}^{14}\"></span></p></li><li><p>Point 5 on slide 14, with <span data-math-latex=\"x_{4}^{14}\"></span></p></li><li><p>Point 6 on slide 14, with <span data-math-latex=\"x_{5}^{14}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-15",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h15-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 15</h2>"
+        },
+        {
+          "id": "h15-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 15, with <span data-math-latex=\"x_{0}^{15}\"></span></p></li><li><p>Point 2 on slide 15, with <span data-math-latex=\"x_{1}^{15}\"></span></p></li><li><p>Point 3 on slide 15, with <span data-math-latex=\"x_{2}^{15}\"></span></p></li><li><p>Point 4 on slide 15, with <span data-math-latex=\"x_{3}^{15}\"></span></p></li><li><p>Point 5 on slide 15, with <span data-math-latex=\"x_{4}^{15}\"></span></p></li><li><p>Point 6 on slide 15, with <span data-math-latex=\"x_{5}^{15}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-16",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h16-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 16</h2>"
+        },
+        {
+          "id": "h16-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-4.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-17",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h17-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 17</h2>"
+        },
+        {
+          "id": "h17-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 17, with <span data-math-latex=\"x_{0}^{17}\"></span></p></li><li><p>Point 2 on slide 17, with <span data-math-latex=\"x_{1}^{17}\"></span></p></li><li><p>Point 3 on slide 17, with <span data-math-latex=\"x_{2}^{17}\"></span></p></li><li><p>Point 4 on slide 17, with <span data-math-latex=\"x_{3}^{17}\"></span></p></li><li><p>Point 5 on slide 17, with <span data-math-latex=\"x_{4}^{17}\"></span></p></li><li><p>Point 6 on slide 17, with <span data-math-latex=\"x_{5}^{17}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-18",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h18-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 18</h2>"
+        },
+        {
+          "id": "h18-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 18, with <span data-math-latex=\"x_{0}^{18}\"></span></p></li><li><p>Point 2 on slide 18, with <span data-math-latex=\"x_{1}^{18}\"></span></p></li><li><p>Point 3 on slide 18, with <span data-math-latex=\"x_{2}^{18}\"></span></p></li><li><p>Point 4 on slide 18, with <span data-math-latex=\"x_{3}^{18}\"></span></p></li><li><p>Point 5 on slide 18, with <span data-math-latex=\"x_{4}^{18}\"></span></p></li><li><p>Point 6 on slide 18, with <span data-math-latex=\"x_{5}^{18}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-19",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h19-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 19</h2>"
+        },
+        {
+          "id": "h19-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 19, with <span data-math-latex=\"x_{0}^{19}\"></span></p></li><li><p>Point 2 on slide 19, with <span data-math-latex=\"x_{1}^{19}\"></span></p></li><li><p>Point 3 on slide 19, with <span data-math-latex=\"x_{2}^{19}\"></span></p></li><li><p>Point 4 on slide 19, with <span data-math-latex=\"x_{3}^{19}\"></span></p></li><li><p>Point 5 on slide 19, with <span data-math-latex=\"x_{4}^{19}\"></span></p></li><li><p>Point 6 on slide 19, with <span data-math-latex=\"x_{5}^{19}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-20",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h20-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 20</h2>"
+        },
+        {
+          "id": "h20-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-0.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-21",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h21-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 21</h2>"
+        },
+        {
+          "id": "h21-graph",
+          "type": "graph",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "theme": "dark",
+          "background": "transparent",
+          "grid": true,
+          "axes": true,
+          "axisNumbers": true,
+          "equalScale": false,
+          "showSliders": false,
+          "lockView": true,
+          "xLabel": "time",
+          "yLabel": "flux",
+          "view": {
+            "xMin": 0,
+            "xMax": 50000,
+            "yMin": -1.5,
+            "yMax": 1.5
+          },
+          "expressions": [
+            {
+              "id": "h21-data",
+              "text": "",
+              "color": "#5aa9ff",
+              "data": {
+                "dataset": "lightcurve",
+                "x": "t",
+                "y": "flux",
+                "mark": "points",
+                "size": 1,
+                "opacity": 0.5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heavy-22",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h22-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 22</h2>"
+        },
+        {
+          "id": "h22-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 22, with <span data-math-latex=\"x_{0}^{22}\"></span></p></li><li><p>Point 2 on slide 22, with <span data-math-latex=\"x_{1}^{22}\"></span></p></li><li><p>Point 3 on slide 22, with <span data-math-latex=\"x_{2}^{22}\"></span></p></li><li><p>Point 4 on slide 22, with <span data-math-latex=\"x_{3}^{22}\"></span></p></li><li><p>Point 5 on slide 22, with <span data-math-latex=\"x_{4}^{22}\"></span></p></li><li><p>Point 6 on slide 22, with <span data-math-latex=\"x_{5}^{22}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-23",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h23-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 23</h2>"
+        },
+        {
+          "id": "h23-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 23, with <span data-math-latex=\"x_{0}^{23}\"></span></p></li><li><p>Point 2 on slide 23, with <span data-math-latex=\"x_{1}^{23}\"></span></p></li><li><p>Point 3 on slide 23, with <span data-math-latex=\"x_{2}^{23}\"></span></p></li><li><p>Point 4 on slide 23, with <span data-math-latex=\"x_{3}^{23}\"></span></p></li><li><p>Point 5 on slide 23, with <span data-math-latex=\"x_{4}^{23}\"></span></p></li><li><p>Point 6 on slide 23, with <span data-math-latex=\"x_{5}^{23}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-24",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h24-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 24</h2>"
+        },
+        {
+          "id": "h24-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-1.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-25",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h25-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 25</h2>"
+        },
+        {
+          "id": "h25-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 25, with <span data-math-latex=\"x_{0}^{25}\"></span></p></li><li><p>Point 2 on slide 25, with <span data-math-latex=\"x_{1}^{25}\"></span></p></li><li><p>Point 3 on slide 25, with <span data-math-latex=\"x_{2}^{25}\"></span></p></li><li><p>Point 4 on slide 25, with <span data-math-latex=\"x_{3}^{25}\"></span></p></li><li><p>Point 5 on slide 25, with <span data-math-latex=\"x_{4}^{25}\"></span></p></li><li><p>Point 6 on slide 25, with <span data-math-latex=\"x_{5}^{25}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-26",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h26-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 26</h2>"
+        },
+        {
+          "id": "h26-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 26, with <span data-math-latex=\"x_{0}^{26}\"></span></p></li><li><p>Point 2 on slide 26, with <span data-math-latex=\"x_{1}^{26}\"></span></p></li><li><p>Point 3 on slide 26, with <span data-math-latex=\"x_{2}^{26}\"></span></p></li><li><p>Point 4 on slide 26, with <span data-math-latex=\"x_{3}^{26}\"></span></p></li><li><p>Point 5 on slide 26, with <span data-math-latex=\"x_{4}^{26}\"></span></p></li><li><p>Point 6 on slide 26, with <span data-math-latex=\"x_{5}^{26}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-27",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h27-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 27</h2>"
+        },
+        {
+          "id": "h27-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 27, with <span data-math-latex=\"x_{0}^{27}\"></span></p></li><li><p>Point 2 on slide 27, with <span data-math-latex=\"x_{1}^{27}\"></span></p></li><li><p>Point 3 on slide 27, with <span data-math-latex=\"x_{2}^{27}\"></span></p></li><li><p>Point 4 on slide 27, with <span data-math-latex=\"x_{3}^{27}\"></span></p></li><li><p>Point 5 on slide 27, with <span data-math-latex=\"x_{4}^{27}\"></span></p></li><li><p>Point 6 on slide 27, with <span data-math-latex=\"x_{5}^{27}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-28",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h28-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 28</h2>"
+        },
+        {
+          "id": "h28-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-2.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-29",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h29-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 29</h2>"
+        },
+        {
+          "id": "h29-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 29, with <span data-math-latex=\"x_{0}^{29}\"></span></p></li><li><p>Point 2 on slide 29, with <span data-math-latex=\"x_{1}^{29}\"></span></p></li><li><p>Point 3 on slide 29, with <span data-math-latex=\"x_{2}^{29}\"></span></p></li><li><p>Point 4 on slide 29, with <span data-math-latex=\"x_{3}^{29}\"></span></p></li><li><p>Point 5 on slide 29, with <span data-math-latex=\"x_{4}^{29}\"></span></p></li><li><p>Point 6 on slide 29, with <span data-math-latex=\"x_{5}^{29}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-30",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h30-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 30</h2>"
+        },
+        {
+          "id": "h30-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 30, with <span data-math-latex=\"x_{0}^{30}\"></span></p></li><li><p>Point 2 on slide 30, with <span data-math-latex=\"x_{1}^{30}\"></span></p></li><li><p>Point 3 on slide 30, with <span data-math-latex=\"x_{2}^{30}\"></span></p></li><li><p>Point 4 on slide 30, with <span data-math-latex=\"x_{3}^{30}\"></span></p></li><li><p>Point 5 on slide 30, with <span data-math-latex=\"x_{4}^{30}\"></span></p></li><li><p>Point 6 on slide 30, with <span data-math-latex=\"x_{5}^{30}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-31",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h31-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 31</h2>"
+        },
+        {
+          "id": "h31-graph",
+          "type": "graph",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "theme": "dark",
+          "background": "transparent",
+          "grid": true,
+          "axes": true,
+          "axisNumbers": true,
+          "equalScale": false,
+          "showSliders": false,
+          "lockView": true,
+          "xLabel": "time",
+          "yLabel": "flux",
+          "view": {
+            "xMin": 0,
+            "xMax": 50000,
+            "yMin": -1.5,
+            "yMax": 1.5
+          },
+          "expressions": [
+            {
+              "id": "h31-data",
+              "text": "",
+              "color": "#5aa9ff",
+              "data": {
+                "dataset": "lightcurve",
+                "x": "t",
+                "y": "flux",
+                "mark": "points",
+                "size": 1,
+                "opacity": 0.5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heavy-32",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h32-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 32</h2>"
+        },
+        {
+          "id": "h32-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-3.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-33",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h33-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 33</h2>"
+        },
+        {
+          "id": "h33-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 33, with <span data-math-latex=\"x_{0}^{33}\"></span></p></li><li><p>Point 2 on slide 33, with <span data-math-latex=\"x_{1}^{33}\"></span></p></li><li><p>Point 3 on slide 33, with <span data-math-latex=\"x_{2}^{33}\"></span></p></li><li><p>Point 4 on slide 33, with <span data-math-latex=\"x_{3}^{33}\"></span></p></li><li><p>Point 5 on slide 33, with <span data-math-latex=\"x_{4}^{33}\"></span></p></li><li><p>Point 6 on slide 33, with <span data-math-latex=\"x_{5}^{33}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-34",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h34-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 34</h2>"
+        },
+        {
+          "id": "h34-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 34, with <span data-math-latex=\"x_{0}^{34}\"></span></p></li><li><p>Point 2 on slide 34, with <span data-math-latex=\"x_{1}^{34}\"></span></p></li><li><p>Point 3 on slide 34, with <span data-math-latex=\"x_{2}^{34}\"></span></p></li><li><p>Point 4 on slide 34, with <span data-math-latex=\"x_{3}^{34}\"></span></p></li><li><p>Point 5 on slide 34, with <span data-math-latex=\"x_{4}^{34}\"></span></p></li><li><p>Point 6 on slide 34, with <span data-math-latex=\"x_{5}^{34}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-35",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h35-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 35</h2>"
+        },
+        {
+          "id": "h35-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 35, with <span data-math-latex=\"x_{0}^{35}\"></span></p></li><li><p>Point 2 on slide 35, with <span data-math-latex=\"x_{1}^{35}\"></span></p></li><li><p>Point 3 on slide 35, with <span data-math-latex=\"x_{2}^{35}\"></span></p></li><li><p>Point 4 on slide 35, with <span data-math-latex=\"x_{3}^{35}\"></span></p></li><li><p>Point 5 on slide 35, with <span data-math-latex=\"x_{4}^{35}\"></span></p></li><li><p>Point 6 on slide 35, with <span data-math-latex=\"x_{5}^{35}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-36",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h36-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 36</h2>"
+        },
+        {
+          "id": "h36-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-4.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-37",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h37-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 37</h2>"
+        },
+        {
+          "id": "h37-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 37, with <span data-math-latex=\"x_{0}^{37}\"></span></p></li><li><p>Point 2 on slide 37, with <span data-math-latex=\"x_{1}^{37}\"></span></p></li><li><p>Point 3 on slide 37, with <span data-math-latex=\"x_{2}^{37}\"></span></p></li><li><p>Point 4 on slide 37, with <span data-math-latex=\"x_{3}^{37}\"></span></p></li><li><p>Point 5 on slide 37, with <span data-math-latex=\"x_{4}^{37}\"></span></p></li><li><p>Point 6 on slide 37, with <span data-math-latex=\"x_{5}^{37}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-38",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h38-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 38</h2>"
+        },
+        {
+          "id": "h38-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 38, with <span data-math-latex=\"x_{0}^{38}\"></span></p></li><li><p>Point 2 on slide 38, with <span data-math-latex=\"x_{1}^{38}\"></span></p></li><li><p>Point 3 on slide 38, with <span data-math-latex=\"x_{2}^{38}\"></span></p></li><li><p>Point 4 on slide 38, with <span data-math-latex=\"x_{3}^{38}\"></span></p></li><li><p>Point 5 on slide 38, with <span data-math-latex=\"x_{4}^{38}\"></span></p></li><li><p>Point 6 on slide 38, with <span data-math-latex=\"x_{5}^{38}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-39",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h39-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 39</h2>"
+        },
+        {
+          "id": "h39-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 39, with <span data-math-latex=\"x_{0}^{39}\"></span></p></li><li><p>Point 2 on slide 39, with <span data-math-latex=\"x_{1}^{39}\"></span></p></li><li><p>Point 3 on slide 39, with <span data-math-latex=\"x_{2}^{39}\"></span></p></li><li><p>Point 4 on slide 39, with <span data-math-latex=\"x_{3}^{39}\"></span></p></li><li><p>Point 5 on slide 39, with <span data-math-latex=\"x_{4}^{39}\"></span></p></li><li><p>Point 6 on slide 39, with <span data-math-latex=\"x_{5}^{39}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-40",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h40-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 40</h2>"
+        },
+        {
+          "id": "h40-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-0.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-41",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h41-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 41</h2>"
+        },
+        {
+          "id": "h41-graph",
+          "type": "graph",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "theme": "dark",
+          "background": "transparent",
+          "grid": true,
+          "axes": true,
+          "axisNumbers": true,
+          "equalScale": false,
+          "showSliders": false,
+          "lockView": true,
+          "xLabel": "time",
+          "yLabel": "flux",
+          "view": {
+            "xMin": 0,
+            "xMax": 50000,
+            "yMin": -1.5,
+            "yMax": 1.5
+          },
+          "expressions": [
+            {
+              "id": "h41-data",
+              "text": "",
+              "color": "#5aa9ff",
+              "data": {
+                "dataset": "lightcurve",
+                "x": "t",
+                "y": "flux",
+                "mark": "points",
+                "size": 1,
+                "opacity": 0.5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heavy-42",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h42-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 42</h2>"
+        },
+        {
+          "id": "h42-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 42, with <span data-math-latex=\"x_{0}^{42}\"></span></p></li><li><p>Point 2 on slide 42, with <span data-math-latex=\"x_{1}^{42}\"></span></p></li><li><p>Point 3 on slide 42, with <span data-math-latex=\"x_{2}^{42}\"></span></p></li><li><p>Point 4 on slide 42, with <span data-math-latex=\"x_{3}^{42}\"></span></p></li><li><p>Point 5 on slide 42, with <span data-math-latex=\"x_{4}^{42}\"></span></p></li><li><p>Point 6 on slide 42, with <span data-math-latex=\"x_{5}^{42}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-43",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h43-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 43</h2>"
+        },
+        {
+          "id": "h43-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 43, with <span data-math-latex=\"x_{0}^{43}\"></span></p></li><li><p>Point 2 on slide 43, with <span data-math-latex=\"x_{1}^{43}\"></span></p></li><li><p>Point 3 on slide 43, with <span data-math-latex=\"x_{2}^{43}\"></span></p></li><li><p>Point 4 on slide 43, with <span data-math-latex=\"x_{3}^{43}\"></span></p></li><li><p>Point 5 on slide 43, with <span data-math-latex=\"x_{4}^{43}\"></span></p></li><li><p>Point 6 on slide 43, with <span data-math-latex=\"x_{5}^{43}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-44",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h44-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 44</h2>"
+        },
+        {
+          "id": "h44-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-1.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-45",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h45-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 45</h2>"
+        },
+        {
+          "id": "h45-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 45, with <span data-math-latex=\"x_{0}^{45}\"></span></p></li><li><p>Point 2 on slide 45, with <span data-math-latex=\"x_{1}^{45}\"></span></p></li><li><p>Point 3 on slide 45, with <span data-math-latex=\"x_{2}^{45}\"></span></p></li><li><p>Point 4 on slide 45, with <span data-math-latex=\"x_{3}^{45}\"></span></p></li><li><p>Point 5 on slide 45, with <span data-math-latex=\"x_{4}^{45}\"></span></p></li><li><p>Point 6 on slide 45, with <span data-math-latex=\"x_{5}^{45}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-46",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h46-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 46</h2>"
+        },
+        {
+          "id": "h46-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 46, with <span data-math-latex=\"x_{0}^{46}\"></span></p></li><li><p>Point 2 on slide 46, with <span data-math-latex=\"x_{1}^{46}\"></span></p></li><li><p>Point 3 on slide 46, with <span data-math-latex=\"x_{2}^{46}\"></span></p></li><li><p>Point 4 on slide 46, with <span data-math-latex=\"x_{3}^{46}\"></span></p></li><li><p>Point 5 on slide 46, with <span data-math-latex=\"x_{4}^{46}\"></span></p></li><li><p>Point 6 on slide 46, with <span data-math-latex=\"x_{5}^{46}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-47",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h47-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 47</h2>"
+        },
+        {
+          "id": "h47-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 47, with <span data-math-latex=\"x_{0}^{47}\"></span></p></li><li><p>Point 2 on slide 47, with <span data-math-latex=\"x_{1}^{47}\"></span></p></li><li><p>Point 3 on slide 47, with <span data-math-latex=\"x_{2}^{47}\"></span></p></li><li><p>Point 4 on slide 47, with <span data-math-latex=\"x_{3}^{47}\"></span></p></li><li><p>Point 5 on slide 47, with <span data-math-latex=\"x_{4}^{47}\"></span></p></li><li><p>Point 6 on slide 47, with <span data-math-latex=\"x_{5}^{47}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-48",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h48-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 48</h2>"
+        },
+        {
+          "id": "h48-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-2.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-49",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h49-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 49</h2>"
+        },
+        {
+          "id": "h49-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 49, with <span data-math-latex=\"x_{0}^{49}\"></span></p></li><li><p>Point 2 on slide 49, with <span data-math-latex=\"x_{1}^{49}\"></span></p></li><li><p>Point 3 on slide 49, with <span data-math-latex=\"x_{2}^{49}\"></span></p></li><li><p>Point 4 on slide 49, with <span data-math-latex=\"x_{3}^{49}\"></span></p></li><li><p>Point 5 on slide 49, with <span data-math-latex=\"x_{4}^{49}\"></span></p></li><li><p>Point 6 on slide 49, with <span data-math-latex=\"x_{5}^{49}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-50",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h50-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 50</h2>"
+        },
+        {
+          "id": "h50-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 50, with <span data-math-latex=\"x_{0}^{50}\"></span></p></li><li><p>Point 2 on slide 50, with <span data-math-latex=\"x_{1}^{50}\"></span></p></li><li><p>Point 3 on slide 50, with <span data-math-latex=\"x_{2}^{50}\"></span></p></li><li><p>Point 4 on slide 50, with <span data-math-latex=\"x_{3}^{50}\"></span></p></li><li><p>Point 5 on slide 50, with <span data-math-latex=\"x_{4}^{50}\"></span></p></li><li><p>Point 6 on slide 50, with <span data-math-latex=\"x_{5}^{50}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-51",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h51-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 51</h2>"
+        },
+        {
+          "id": "h51-graph",
+          "type": "graph",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "theme": "dark",
+          "background": "transparent",
+          "grid": true,
+          "axes": true,
+          "axisNumbers": true,
+          "equalScale": false,
+          "showSliders": false,
+          "lockView": true,
+          "xLabel": "time",
+          "yLabel": "flux",
+          "view": {
+            "xMin": 0,
+            "xMax": 50000,
+            "yMin": -1.5,
+            "yMax": 1.5
+          },
+          "expressions": [
+            {
+              "id": "h51-data",
+              "text": "",
+              "color": "#5aa9ff",
+              "data": {
+                "dataset": "lightcurve",
+                "x": "t",
+                "y": "flux",
+                "mark": "points",
+                "size": 1,
+                "opacity": 0.5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heavy-52",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h52-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 52</h2>"
+        },
+        {
+          "id": "h52-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-3.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-53",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h53-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 53</h2>"
+        },
+        {
+          "id": "h53-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 53, with <span data-math-latex=\"x_{0}^{53}\"></span></p></li><li><p>Point 2 on slide 53, with <span data-math-latex=\"x_{1}^{53}\"></span></p></li><li><p>Point 3 on slide 53, with <span data-math-latex=\"x_{2}^{53}\"></span></p></li><li><p>Point 4 on slide 53, with <span data-math-latex=\"x_{3}^{53}\"></span></p></li><li><p>Point 5 on slide 53, with <span data-math-latex=\"x_{4}^{53}\"></span></p></li><li><p>Point 6 on slide 53, with <span data-math-latex=\"x_{5}^{53}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-54",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h54-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 54</h2>"
+        },
+        {
+          "id": "h54-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 54, with <span data-math-latex=\"x_{0}^{54}\"></span></p></li><li><p>Point 2 on slide 54, with <span data-math-latex=\"x_{1}^{54}\"></span></p></li><li><p>Point 3 on slide 54, with <span data-math-latex=\"x_{2}^{54}\"></span></p></li><li><p>Point 4 on slide 54, with <span data-math-latex=\"x_{3}^{54}\"></span></p></li><li><p>Point 5 on slide 54, with <span data-math-latex=\"x_{4}^{54}\"></span></p></li><li><p>Point 6 on slide 54, with <span data-math-latex=\"x_{5}^{54}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-55",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h55-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 55</h2>"
+        },
+        {
+          "id": "h55-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 55, with <span data-math-latex=\"x_{0}^{55}\"></span></p></li><li><p>Point 2 on slide 55, with <span data-math-latex=\"x_{1}^{55}\"></span></p></li><li><p>Point 3 on slide 55, with <span data-math-latex=\"x_{2}^{55}\"></span></p></li><li><p>Point 4 on slide 55, with <span data-math-latex=\"x_{3}^{55}\"></span></p></li><li><p>Point 5 on slide 55, with <span data-math-latex=\"x_{4}^{55}\"></span></p></li><li><p>Point 6 on slide 55, with <span data-math-latex=\"x_{5}^{55}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-56",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h56-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 56</h2>"
+        },
+        {
+          "id": "h56-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-4.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-57",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h57-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 57</h2>"
+        },
+        {
+          "id": "h57-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 57, with <span data-math-latex=\"x_{0}^{57}\"></span></p></li><li><p>Point 2 on slide 57, with <span data-math-latex=\"x_{1}^{57}\"></span></p></li><li><p>Point 3 on slide 57, with <span data-math-latex=\"x_{2}^{57}\"></span></p></li><li><p>Point 4 on slide 57, with <span data-math-latex=\"x_{3}^{57}\"></span></p></li><li><p>Point 5 on slide 57, with <span data-math-latex=\"x_{4}^{57}\"></span></p></li><li><p>Point 6 on slide 57, with <span data-math-latex=\"x_{5}^{57}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-58",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h58-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 58</h2>"
+        },
+        {
+          "id": "h58-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 58, with <span data-math-latex=\"x_{0}^{58}\"></span></p></li><li><p>Point 2 on slide 58, with <span data-math-latex=\"x_{1}^{58}\"></span></p></li><li><p>Point 3 on slide 58, with <span data-math-latex=\"x_{2}^{58}\"></span></p></li><li><p>Point 4 on slide 58, with <span data-math-latex=\"x_{3}^{58}\"></span></p></li><li><p>Point 5 on slide 58, with <span data-math-latex=\"x_{4}^{58}\"></span></p></li><li><p>Point 6 on slide 58, with <span data-math-latex=\"x_{5}^{58}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-59",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h59-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 59</h2>"
+        },
+        {
+          "id": "h59-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 59, with <span data-math-latex=\"x_{0}^{59}\"></span></p></li><li><p>Point 2 on slide 59, with <span data-math-latex=\"x_{1}^{59}\"></span></p></li><li><p>Point 3 on slide 59, with <span data-math-latex=\"x_{2}^{59}\"></span></p></li><li><p>Point 4 on slide 59, with <span data-math-latex=\"x_{3}^{59}\"></span></p></li><li><p>Point 5 on slide 59, with <span data-math-latex=\"x_{4}^{59}\"></span></p></li><li><p>Point 6 on slide 59, with <span data-math-latex=\"x_{5}^{59}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-60",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h60-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 60</h2>"
+        },
+        {
+          "id": "h60-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-0.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-61",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h61-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 61</h2>"
+        },
+        {
+          "id": "h61-graph",
+          "type": "graph",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "theme": "dark",
+          "background": "transparent",
+          "grid": true,
+          "axes": true,
+          "axisNumbers": true,
+          "equalScale": false,
+          "showSliders": false,
+          "lockView": true,
+          "xLabel": "time",
+          "yLabel": "flux",
+          "view": {
+            "xMin": 0,
+            "xMax": 50000,
+            "yMin": -1.5,
+            "yMax": 1.5
+          },
+          "expressions": [
+            {
+              "id": "h61-data",
+              "text": "",
+              "color": "#5aa9ff",
+              "data": {
+                "dataset": "lightcurve",
+                "x": "t",
+                "y": "flux",
+                "mark": "points",
+                "size": 1,
+                "opacity": 0.5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heavy-62",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h62-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 62</h2>"
+        },
+        {
+          "id": "h62-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 62, with <span data-math-latex=\"x_{0}^{62}\"></span></p></li><li><p>Point 2 on slide 62, with <span data-math-latex=\"x_{1}^{62}\"></span></p></li><li><p>Point 3 on slide 62, with <span data-math-latex=\"x_{2}^{62}\"></span></p></li><li><p>Point 4 on slide 62, with <span data-math-latex=\"x_{3}^{62}\"></span></p></li><li><p>Point 5 on slide 62, with <span data-math-latex=\"x_{4}^{62}\"></span></p></li><li><p>Point 6 on slide 62, with <span data-math-latex=\"x_{5}^{62}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-63",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h63-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 63</h2>"
+        },
+        {
+          "id": "h63-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 63, with <span data-math-latex=\"x_{0}^{63}\"></span></p></li><li><p>Point 2 on slide 63, with <span data-math-latex=\"x_{1}^{63}\"></span></p></li><li><p>Point 3 on slide 63, with <span data-math-latex=\"x_{2}^{63}\"></span></p></li><li><p>Point 4 on slide 63, with <span data-math-latex=\"x_{3}^{63}\"></span></p></li><li><p>Point 5 on slide 63, with <span data-math-latex=\"x_{4}^{63}\"></span></p></li><li><p>Point 6 on slide 63, with <span data-math-latex=\"x_{5}^{63}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-64",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h64-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 64</h2>"
+        },
+        {
+          "id": "h64-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-1.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-65",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h65-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 65</h2>"
+        },
+        {
+          "id": "h65-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 65, with <span data-math-latex=\"x_{0}^{65}\"></span></p></li><li><p>Point 2 on slide 65, with <span data-math-latex=\"x_{1}^{65}\"></span></p></li><li><p>Point 3 on slide 65, with <span data-math-latex=\"x_{2}^{65}\"></span></p></li><li><p>Point 4 on slide 65, with <span data-math-latex=\"x_{3}^{65}\"></span></p></li><li><p>Point 5 on slide 65, with <span data-math-latex=\"x_{4}^{65}\"></span></p></li><li><p>Point 6 on slide 65, with <span data-math-latex=\"x_{5}^{65}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-66",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h66-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 66</h2>"
+        },
+        {
+          "id": "h66-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 66, with <span data-math-latex=\"x_{0}^{66}\"></span></p></li><li><p>Point 2 on slide 66, with <span data-math-latex=\"x_{1}^{66}\"></span></p></li><li><p>Point 3 on slide 66, with <span data-math-latex=\"x_{2}^{66}\"></span></p></li><li><p>Point 4 on slide 66, with <span data-math-latex=\"x_{3}^{66}\"></span></p></li><li><p>Point 5 on slide 66, with <span data-math-latex=\"x_{4}^{66}\"></span></p></li><li><p>Point 6 on slide 66, with <span data-math-latex=\"x_{5}^{66}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-67",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h67-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 67</h2>"
+        },
+        {
+          "id": "h67-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 67, with <span data-math-latex=\"x_{0}^{67}\"></span></p></li><li><p>Point 2 on slide 67, with <span data-math-latex=\"x_{1}^{67}\"></span></p></li><li><p>Point 3 on slide 67, with <span data-math-latex=\"x_{2}^{67}\"></span></p></li><li><p>Point 4 on slide 67, with <span data-math-latex=\"x_{3}^{67}\"></span></p></li><li><p>Point 5 on slide 67, with <span data-math-latex=\"x_{4}^{67}\"></span></p></li><li><p>Point 6 on slide 67, with <span data-math-latex=\"x_{5}^{67}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-68",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h68-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 68</h2>"
+        },
+        {
+          "id": "h68-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-2.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-69",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h69-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 69</h2>"
+        },
+        {
+          "id": "h69-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 69, with <span data-math-latex=\"x_{0}^{69}\"></span></p></li><li><p>Point 2 on slide 69, with <span data-math-latex=\"x_{1}^{69}\"></span></p></li><li><p>Point 3 on slide 69, with <span data-math-latex=\"x_{2}^{69}\"></span></p></li><li><p>Point 4 on slide 69, with <span data-math-latex=\"x_{3}^{69}\"></span></p></li><li><p>Point 5 on slide 69, with <span data-math-latex=\"x_{4}^{69}\"></span></p></li><li><p>Point 6 on slide 69, with <span data-math-latex=\"x_{5}^{69}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-70",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h70-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 70</h2>"
+        },
+        {
+          "id": "h70-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 70, with <span data-math-latex=\"x_{0}^{70}\"></span></p></li><li><p>Point 2 on slide 70, with <span data-math-latex=\"x_{1}^{70}\"></span></p></li><li><p>Point 3 on slide 70, with <span data-math-latex=\"x_{2}^{70}\"></span></p></li><li><p>Point 4 on slide 70, with <span data-math-latex=\"x_{3}^{70}\"></span></p></li><li><p>Point 5 on slide 70, with <span data-math-latex=\"x_{4}^{70}\"></span></p></li><li><p>Point 6 on slide 70, with <span data-math-latex=\"x_{5}^{70}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-71",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h71-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 71</h2>"
+        },
+        {
+          "id": "h71-graph",
+          "type": "graph",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "theme": "dark",
+          "background": "transparent",
+          "grid": true,
+          "axes": true,
+          "axisNumbers": true,
+          "equalScale": false,
+          "showSliders": false,
+          "lockView": true,
+          "xLabel": "time",
+          "yLabel": "flux",
+          "view": {
+            "xMin": 0,
+            "xMax": 50000,
+            "yMin": -1.5,
+            "yMax": 1.5
+          },
+          "expressions": [
+            {
+              "id": "h71-data",
+              "text": "",
+              "color": "#5aa9ff",
+              "data": {
+                "dataset": "lightcurve",
+                "x": "t",
+                "y": "flux",
+                "mark": "points",
+                "size": 1,
+                "opacity": 0.5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heavy-72",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h72-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 72</h2>"
+        },
+        {
+          "id": "h72-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-3.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-73",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h73-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 73</h2>"
+        },
+        {
+          "id": "h73-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 73, with <span data-math-latex=\"x_{0}^{73}\"></span></p></li><li><p>Point 2 on slide 73, with <span data-math-latex=\"x_{1}^{73}\"></span></p></li><li><p>Point 3 on slide 73, with <span data-math-latex=\"x_{2}^{73}\"></span></p></li><li><p>Point 4 on slide 73, with <span data-math-latex=\"x_{3}^{73}\"></span></p></li><li><p>Point 5 on slide 73, with <span data-math-latex=\"x_{4}^{73}\"></span></p></li><li><p>Point 6 on slide 73, with <span data-math-latex=\"x_{5}^{73}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-74",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h74-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 74</h2>"
+        },
+        {
+          "id": "h74-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 74, with <span data-math-latex=\"x_{0}^{74}\"></span></p></li><li><p>Point 2 on slide 74, with <span data-math-latex=\"x_{1}^{74}\"></span></p></li><li><p>Point 3 on slide 74, with <span data-math-latex=\"x_{2}^{74}\"></span></p></li><li><p>Point 4 on slide 74, with <span data-math-latex=\"x_{3}^{74}\"></span></p></li><li><p>Point 5 on slide 74, with <span data-math-latex=\"x_{4}^{74}\"></span></p></li><li><p>Point 6 on slide 74, with <span data-math-latex=\"x_{5}^{74}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-75",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h75-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 75</h2>"
+        },
+        {
+          "id": "h75-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 75, with <span data-math-latex=\"x_{0}^{75}\"></span></p></li><li><p>Point 2 on slide 75, with <span data-math-latex=\"x_{1}^{75}\"></span></p></li><li><p>Point 3 on slide 75, with <span data-math-latex=\"x_{2}^{75}\"></span></p></li><li><p>Point 4 on slide 75, with <span data-math-latex=\"x_{3}^{75}\"></span></p></li><li><p>Point 5 on slide 75, with <span data-math-latex=\"x_{4}^{75}\"></span></p></li><li><p>Point 6 on slide 75, with <span data-math-latex=\"x_{5}^{75}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-76",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h76-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 76</h2>"
+        },
+        {
+          "id": "h76-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-4.png"
+        }
+      ]
+    },
+    {
+      "id": "heavy-77",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h77-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 77</h2>"
+        },
+        {
+          "id": "h77-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 77, with <span data-math-latex=\"x_{0}^{77}\"></span></p></li><li><p>Point 2 on slide 77, with <span data-math-latex=\"x_{1}^{77}\"></span></p></li><li><p>Point 3 on slide 77, with <span data-math-latex=\"x_{2}^{77}\"></span></p></li><li><p>Point 4 on slide 77, with <span data-math-latex=\"x_{3}^{77}\"></span></p></li><li><p>Point 5 on slide 77, with <span data-math-latex=\"x_{4}^{77}\"></span></p></li><li><p>Point 6 on slide 77, with <span data-math-latex=\"x_{5}^{77}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-78",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h78-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 78</h2>"
+        },
+        {
+          "id": "h78-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 78, with <span data-math-latex=\"x_{0}^{78}\"></span></p></li><li><p>Point 2 on slide 78, with <span data-math-latex=\"x_{1}^{78}\"></span></p></li><li><p>Point 3 on slide 78, with <span data-math-latex=\"x_{2}^{78}\"></span></p></li><li><p>Point 4 on slide 78, with <span data-math-latex=\"x_{3}^{78}\"></span></p></li><li><p>Point 5 on slide 78, with <span data-math-latex=\"x_{4}^{78}\"></span></p></li><li><p>Point 6 on slide 78, with <span data-math-latex=\"x_{5}^{78}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-79",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h79-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 79</h2>"
+        },
+        {
+          "id": "h79-body",
+          "type": "text",
+          "x": 60,
+          "y": 120,
+          "width": 840,
+          "height": 360,
+          "zIndex": 2,
+          "content": "<ul><li><p>Point 1 on slide 79, with <span data-math-latex=\"x_{0}^{79}\"></span></p></li><li><p>Point 2 on slide 79, with <span data-math-latex=\"x_{1}^{79}\"></span></p></li><li><p>Point 3 on slide 79, with <span data-math-latex=\"x_{2}^{79}\"></span></p></li><li><p>Point 4 on slide 79, with <span data-math-latex=\"x_{3}^{79}\"></span></p></li><li><p>Point 5 on slide 79, with <span data-math-latex=\"x_{4}^{79}\"></span></p></li><li><p>Point 6 on slide 79, with <span data-math-latex=\"x_{5}^{79}\"></span></p></li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "heavy-80",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "h80-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Heavy slide 80</h2>"
+        },
+        {
+          "id": "h80-img",
+          "type": "image",
+          "x": 60,
+          "y": 100,
+          "width": 840,
+          "height": 400,
+          "zIndex": 2,
+          "src": "/assets/heavy-0.png"
+        }
+      ]
+    }
+  ]
+}

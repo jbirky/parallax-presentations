@@ -16,7 +16,7 @@ import Table from '@tiptap/extension-table'
 import TableRow from '@tiptap/extension-table-row'
 import TableHeader from '@tiptap/extension-table-header'
 import TableCell from '@tiptap/extension-table-cell'
-import { ChevronLeft, Vote, Pencil, List, ChevronDown, Play, Timer, ListChecks, Github, Settings, Check, X, Search, Share2, CloudUpload, Bot, Video, Music, Clock, History, Monitor, FileText, Users, Type, Box, Code2, Star, Minus, LayoutGrid, Puzzle, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend, Activity, ChartGantt, FileMusic, Aperture, DraftingCompass, FlaskConical, Grid3x3, Globe, FileCode } from 'lucide-react'
+import { ChevronLeft, Vote, Pencil, List, ChevronDown, Play, Timer, ListChecks, Github, Settings, Check, X, Search, Share2, CloudUpload, Bot, Video, Music, Clock, History, Monitor, FileText, Users, Type, Box, Code2, Star, Minus, LayoutGrid, Puzzle, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend, Activity, ChartGantt, ChartBarBig, ChartPie, ChartLine, ChartColumnStacked, FileMusic, Aperture, ScanSearch, DraftingCompass, FlaskConical, Grid3x3, Globe, FileCode } from 'lucide-react'
 import { api, getAuthToken } from '../utils/api'
 import { connectLive } from '../utils/liveDeck'
 import { peersFrom, distinctPeople, peopleBySlide, elementsInUse, editorOf, shouldLetGo, editingMessage } from '../utils/presence'
@@ -98,7 +98,9 @@ import { FREEBODY_FIELDS } from '../utils/freebodySolve'
 import { defaultVenn, vennBox, VENN_FIELDS } from '../utils/vennDiagram'
 import TimingEditorModal from '../components/TimingEditorModal'
 import GanttEditorModal from '../components/GanttEditorModal'
+import ChartEditorModal from '../components/ChartEditorModal'
 import MusicEditorModal from '../components/MusicEditorModal'
+import ImageViewerEditorModal from '../components/ImageViewerEditorModal'
 import { defaultPoll, defaultNumberPoll, defaultRatingPoll, defaultWordsPoll, defaultQaPoll, defaultMarketPoll } from '../utils/pollElement'
 import { answersGraph } from '../utils/pollData'
 import { joinQr } from '../utils/joinQr'
@@ -107,6 +109,8 @@ import ReviewWordsModal from '../components/ReviewWordsModal'
 import OpticsEditorModal from '../components/OpticsEditorModal'
 import { defaultTiming, timingBox, TIMING_FIELDS } from '../utils/timingDiagram'
 import { defaultGantt, ganttBox, GANTT_FIELDS } from '../utils/ganttChart'
+import { defaultChart, chartBox, CHART_FIELDS } from '../utils/chartData'
+import { viewerBox, viewerModel } from '../utils/imageViewer'
 import { defaultMusic, musicBox, MUSIC_FIELDS } from '../utils/musicNotation'
 import { defaultOptics, opticsBox, OPTICS_FIELDS } from '../utils/opticsDiagram'
 import GeometryEditorModal from '../components/GeometryEditorModal'
@@ -412,6 +416,8 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   const [vennEditor, setVennEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
   const [timingEditor, setTimingEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
   const [ganttEditor, setGanttEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
+  const [chartEditor, setChartEditor] = useState(null) // { elementId (null for a new one), chart, slideBg }
+  const [viewerEditor, setViewerEditor] = useState(null) // { elementId (null for a new one), model, box, slideBg }
   const [musicEditor, setMusicEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
   const [opticsEditor, setOpticsEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
   const [geometryEditor, setGeometryEditor] = useState(null) // { elementId (null for a new one), diagram, size, slideBg }
@@ -761,7 +767,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   // Editing live: tell the others where this tab is, what it has selected,
   // and what it has open (the text box being typed in, or an element editor)
   const openElementId = editingElementId || htmlEditorState?.elementId || p5EditorState?.elementId || codeEditorState?.elementId
-    || latexEditorState?.elementId || tikzEditor?.elementId || graphEditor?.elementId || equationEditor?.elementId || feynmanEditor?.elementId || circuitEditor?.elementId || logicEditor?.elementId || freebodyEditor?.elementId || vennEditor?.elementId || timingEditor?.elementId || ganttEditor?.elementId || musicEditor?.elementId || opticsEditor?.elementId || geometryEditor?.elementId || moleculePicker?.elementId || recording?.elementId || null
+    || latexEditorState?.elementId || tikzEditor?.elementId || graphEditor?.elementId || equationEditor?.elementId || feynmanEditor?.elementId || circuitEditor?.elementId || logicEditor?.elementId || freebodyEditor?.elementId || vennEditor?.elementId || timingEditor?.elementId || ganttEditor?.elementId || chartEditor?.elementId || musicEditor?.elementId || viewerEditor?.elementId || opticsEditor?.elementId || geometryEditor?.elementId || moleculePicker?.elementId || recording?.elementId || null
   useEffect(() => {
     const awareness = live?.synced && liveRef.current?.awareness
     if (!awareness) return
@@ -1848,6 +1854,80 @@ function draw() {
     }
     setGanttEditor(null)
   }, [ganttEditor, presentation, updateElement, slideW, slideH])
+
+  // Bar, line, waterfall and pie charts: one element type, a tool each
+  const addChart = useCallback((kind) => {
+    setChartEditor({ elementId: null, chart: defaultChart(kind, slideIsDark()), slideBg: slideBackdrop() })
+  }, [slideIsDark, slideBackdrop])
+
+  const openChartEditor = useCallback((elementId) => {
+    const element = presentation?.slides[currentSlideIndexRef.current]?.elements?.find(el => el.id === elementId)
+    if (!element || element.type !== 'chart' || heldByOther(elementId)) return
+    const chart = {}
+    for (const key of CHART_FIELDS) if (element[key] !== undefined) chart[key] = element[key]
+    setChartEditor({ elementId, chart, slideBg: slideBackdrop() })
+  }, [presentation, slideBackdrop])
+
+  const saveChart = useCallback((chart) => {
+    const elementId = chartEditor?.elementId
+    const box = chartBox(chart)
+    if (elementId) {
+      const element = presentation?.slides[currentSlideIndexRef.current]?.elements?.find(el => el.id === elementId)
+      // Keep its width; its height follows the chart's new shape
+      const w = element?.width || Math.round(box.w)
+      updateElement(elementId, { ...chart, height: Math.max(20, Math.round(w * box.h / box.w)) })
+    } else {
+      const fit = Math.min(1, (slideW * 0.9) / box.w, (slideH * 0.82) / box.h)
+      const w = Math.round(box.w * fit), h = Math.round(box.h * fit)
+      const newEl = {
+        id: crypto.randomUUID(), type: 'chart', x: Math.round((slideW - w) / 2), y: Math.round((slideH - h) / 2),
+        width: w, height: h, zIndex: 2, ...chart,
+      }
+      setPresentation(prev => {
+        if (!prev) return prev
+        return { ...prev, slides: prev.slides.map((s, i) => i === currentSlideIndexRef.current ? { ...s, elements: [...(s.elements || []), newEl] } : s) }
+      })
+      setSelectedElementIds([newEl.id])
+    }
+    setChartEditor(null)
+  }, [chartEditor, presentation, updateElement, slideW, slideH])
+
+  // An image viewer: its editor opens first, to choose its pictures
+  const addViewer = useCallback((mode = 'zoom') => {
+    setViewerEditor({ elementId: null, model: viewerModel({ mode }), box: null, slideBg: slideBackdrop() })
+  }, [slideBackdrop])
+
+  const openViewerEditor = useCallback((elementId) => {
+    const element = presentation?.slides[currentSlideIndexRef.current]?.elements?.find(el => el.id === elementId)
+    if (!element || element.type !== 'imageviewer' || heldByOther(elementId)) return
+    setViewerEditor({ elementId, model: viewerModel(element), box: { w: element.width, h: element.height }, slideBg: slideBackdrop() })
+  }, [presentation, slideBackdrop])
+
+  const uploadViewerImage = useCallback(async file => {
+    const result = await api.uploadFileToPresentation(presentationId, file)
+    if (!result?.url) throw new Error('nothing came back')
+    return result.url
+  }, [presentationId])
+
+  const saveViewer = useCallback((model) => {
+    const elementId = viewerEditor?.elementId
+    if (elementId) updateElement(elementId, model)
+    else {
+      const box = viewerBox(model)
+      const fit = Math.min((slideW * 0.9) / box.w, (slideH * 0.82) / box.h)
+      const w = Math.round(box.w * fit), h = Math.round(box.h * fit)
+      const newEl = {
+        id: crypto.randomUUID(), type: 'imageviewer', x: Math.round((slideW - w) / 2), y: Math.round((slideH - h) / 2),
+        width: w, height: h, zIndex: 2, ...model,
+      }
+      setPresentation(prev => {
+        if (!prev) return prev
+        return { ...prev, slides: prev.slides.map((s, i) => i === currentSlideIndexRef.current ? { ...s, elements: [...(s.elements || []), newEl] } : s) }
+      })
+      setSelectedElementIds([newEl.id])
+    }
+    setViewerEditor(null)
+  }, [viewerEditor, updateElement, slideW, slideH])
 
   const addMusic = useCallback(() => {
     setMusicEditor({ elementId: null, diagram: defaultMusic(slideIsDark()), slideBg: slideBackdrop() })
@@ -3383,7 +3463,7 @@ function draw() {
   }
 
 
-  // ── What can be added, for the toolbar's Insert ▾ and Science ▾ and the
+  // ── What can be added, for the toolbar's Insert ▾ and Diagrams ▾ and the
   // Insert menu ─────────────────────────────────────────────────────────────
   const uploadImage = () => pickFile('image/*', async file => {
     try { const result = await api.uploadFile(file); if (result.url) addImageElement(result.url) }
@@ -3433,6 +3513,10 @@ function draw() {
       { label: 'Math grid', icon: glyph('∮'), title: 'Equations lined up in a grid', keywords: 'equations', action: () => setShowMathGridModal(true) },
     ] },
     { heading: 'Media', docs: 'media', items: [
+      { label: 'Image viewer', icon: <ScanSearch size={14} />, title: 'A picture to zoom into, or two to compare, with views to fly to at steps', keywords: 'deep zoom pan magnify compare comparison before after slider fade side by side iiif art history medicine scan radiology microscope journalism', items: [
+        { label: 'Deep zoom', action: () => addViewer('zoom') },
+        { label: 'Compare two images', action: () => addViewer('slider') },
+      ] },
       { label: 'Upload video…', icon: <Video size={14} />, action: uploadVideo },
       { label: 'Video from URL…', icon: <Video size={14} />, keywords: 'youtube vimeo', action: videoFromUrl },
       { label: 'Upload audio…', icon: <Music size={14} />, keywords: 'sound', action: uploadAudio },
@@ -3469,7 +3553,6 @@ function draw() {
         { label: 'Q&A', action: () => addPoll('qa') },
         { label: 'Market game', action: () => addPoll('market') },
       ] },
-      { label: 'Timeline', icon: <Clock size={14} />, title: 'Dates and events', action: addTimelineElement },
     ] },
     { heading: 'Embed', docs: 'html-embeds', items: [
       { label: 'HTML', icon: <FileCode size={14} />, action: addHtmlElement },
@@ -3483,11 +3566,18 @@ function draw() {
       isCloud && !guest && { label: 'Browse plugins…', icon: <Search size={14} />, action: () => setShowPluginBrowser(true) },
     ].filter(Boolean) },
   ].filter(Boolean)
-  const scienceItems = [
-    { label: 'Graph', icon: <ChartSpline size={14} />, title: 'Functions, curves, regions and fields', keywords: 'plot chart function', action: addGraph },
+  const chartItems = [
+    { label: '2D graph', icon: <ChartSpline size={14} />, title: 'Functions, curves, regions and fields', keywords: 'plot chart function', action: addGraph },
     { label: '3D graph', icon: <ChartSpline size={14} />, title: 'Surfaces, curves and points in 3D, to turn while presenting', keywords: 'surface plot', action: addGraph3d },
-    { label: 'Plot from a figure…', icon: <ChartSpline size={14} />, title: 'A matplotlib figure saved as PDF or SVG, kept as drawn or made a graph of its data, its layers coming and going by step', keywords: 'matplotlib import pdf svg data layers figure', action: importPlot },
-    { label: 'Diagram', icon: glyph('▦'), title: 'Boxes and arrows', keywords: 'flowchart', action: () => setShowDiagramModal(true) },
+    { label: 'Plot from SVG/PDF…', icon: <ChartSpline size={14} />, title: 'A matplotlib figure saved as PDF or SVG, kept as drawn or made a graph of its data, its layers coming and going by step', keywords: 'matplotlib import pdf svg data layers figure', action: importPlot },
+    { label: 'Bar chart', icon: <ChartBarBig size={14} />, title: 'Categories’ values as bars, stacked, side by side or as 100% shares, typed or pasted from a spreadsheet', keywords: 'bar column histogram stacked grouped percent 100% share data table csv spreadsheet', action: () => addChart('bar') },
+    { label: 'Line chart', icon: <ChartLine size={14} />, title: 'Values over categories such as years or months, a line per series, drawn on point by point', keywords: 'line trend time series over years months data table csv spreadsheet', action: () => addChart('line') },
+    { label: 'Waterfall chart', icon: <ChartColumnStacked size={14} />, title: 'A start, the changes up and down from it, and the totals they come to', keywords: 'waterfall bridge budget change increase decrease running total data table csv spreadsheet', action: () => addChart('waterfall') },
+    { label: 'Pie chart', icon: <ChartPie size={14} />, title: 'Shares of a whole as slices, or a donut with the total in the middle', keywords: 'pie donut doughnut shares percent proportion data table csv spreadsheet', action: () => addChart('pie') },
+    { label: 'Gantt chart', icon: <ChartGantt size={14} />, title: 'Tasks on a timeline, with milestones and dependencies', keywords: 'schedule timeline project plan mermaid', action: addGantt },
+  ]
+  const scienceItems = [
+    { label: 'Basic diagram', icon: glyph('▦'), title: 'Boxes and arrows', keywords: 'flowchart', action: () => setShowDiagramModal(true) },
     { label: 'TikZ diagram', icon: glyph('⬡'), keywords: 'latex', action: () => setTikzEditor({ elementId: null, state: null, dark: slideIsDark() }) },
     { label: 'Feynman diagram', icon: <Atom size={14} />, title: 'Particle physics diagrams that build up line by line', keywords: 'particle physics', action: addFeynman },
     { label: 'Circuit', icon: <CircuitBoard size={14} />, title: 'Circuit schematics, solved to show currents and meter readings', keywords: 'electronics circuitikz', action: addCircuit },
@@ -3496,7 +3586,7 @@ function draw() {
     { label: 'Venn diagram', icon: <Blend size={14} />, title: 'Sets shaded from an expression or by clicking regions', keywords: 'sets', action: addVenn },
     { label: 'Timing diagram', icon: <Activity size={14} />, title: 'Clock, signal and bus waveforms', keywords: 'wavedrom waveform', action: addTiming },
     { label: 'Ray diagram', icon: <Aperture size={14} />, title: 'Lenses, mirrors, prisms and glass, with every ray traced and the image found', keywords: 'optics lens mirror refraction snell prism', action: addOptics },
-    { label: 'Gantt chart', icon: <ChartGantt size={14} />, title: 'Tasks on a timeline, with milestones and dependencies', keywords: 'schedule timeline project plan mermaid', action: addGantt },
+    { label: 'Timeline', icon: <Clock size={14} />, title: 'Dates and events', action: addTimelineElement },
     { label: 'Music notation', icon: <FileMusic size={14} />, title: 'Staves and notes from ABC notation, built up a measure at a time and played', keywords: 'music score notes staff melody chords abc sheet', action: addMusic },
     { label: 'Geometry', icon: <DraftingCompass size={14} />, title: 'Ruler-and-compass constructions', keywords: 'construction geogebra', action: addGeometry },
     { label: 'Molecule', icon: <FlaskConical size={14} />, title: 'A 3D structure from PubChem, the Protein Data Bank or a file', keywords: 'chemistry protein', action: addMolecule },
@@ -3620,6 +3710,13 @@ function draw() {
     else if (id === 'present') presentAnnotated()
   }
 
+  const exportPptx = async () => {
+    try {
+      const unread = await exportToPptx(presentation)
+      if (unread.length) alert(`These couldn’t be added to the PowerPoint file:\n\n${unread.map(s => (s.length > 120 ? `${s.slice(0, 120)}…` : s)).join('\n')}\n\nA picture on another website may not let itself be copied: upload it to the presentation instead.`)
+    } catch (err) { alert('PowerPoint export failed: ' + err.message) }
+  }
+
   // ── The menu bar (components/MenuBar.jsx) ────────────────────────────────
   const menus = [
     { key: 'file', label: 'File', items: [
@@ -3632,7 +3729,7 @@ function draw() {
       ] },
       { label: 'Export', items: [
         { label: 'PDF', action: () => exportPDF(presentation) },
-        { label: 'PowerPoint (.pptx)', action: () => exportToPptx(presentation) },
+        { label: 'PowerPoint (.pptx)', action: exportPptx },
         { label: 'HTML', action: () => downloadHTML(presentation) },
         { label: 'This slide as HTML', action: () => downloadSlideHTML(presentation, currentSlideIndex) },
         { label: 'Offline HTML', title: 'One file that presents without a connection', action: () => downloadOfflineHTML(presentation) },
@@ -3689,7 +3786,8 @@ function draw() {
       '-',
       ...insertGroups.map(group => ({ label: group.heading, items: asMenuItems(group.items) })),
       '-',
-      { label: 'Science', items: asMenuItems(scienceItems) },
+      { label: 'Charts', items: asMenuItems(chartItems) },
+      { label: 'Diagrams', items: asMenuItems(scienceItems) },
     ] },
     { key: 'format', label: 'Format', items: [
       { label: 'Text', items: [
@@ -5096,6 +5194,7 @@ function draw() {
             onAddCallout={() => addCalloutElement()}
             onAddTable={addTableElement}
             insertGroups={insertGroups}
+            chartItems={chartItems}
             scienceItems={scienceItems}
             selection={toolbarSelection}
             selectionKind={toolbarSelectionKind}
@@ -5285,7 +5384,9 @@ function draw() {
               onOpenVennEditor={openVennEditor}
               onOpenTimingEditor={openTimingEditor}
               onOpenGanttEditor={openGanttEditor}
+              onOpenChartEditor={openChartEditor}
               onOpenMusicEditor={openMusicEditor}
+              onOpenViewerEditor={openViewerEditor}
               onOpenOpticsEditor={openOpticsEditor}
               onOpenGeometryEditor={openGeometryEditor}
               onAddImage={async (file, dropX, dropY) => {
@@ -5352,7 +5453,9 @@ function draw() {
           onEditVenn={() => selectedElementId && openVennEditor(selectedElementId)}
           onEditTiming={() => selectedElementId && openTimingEditor(selectedElementId)}
           onEditGantt={() => selectedElementId && openGanttEditor(selectedElementId)}
+          onEditChart={() => selectedElementId && openChartEditor(selectedElementId)}
           onEditMusic={() => selectedElementId && openMusicEditor(selectedElementId)}
+          onEditViewer={() => selectedElementId && openViewerEditor(selectedElementId)}
           onEditOptics={() => selectedElementId && openOpticsEditor(selectedElementId)}
           onEditGeometry={() => selectedElementId && openGeometryEditor(selectedElementId)}
           onEditMolecule={() => selectedElementId && openMoleculePicker(selectedElementId)}
@@ -5762,6 +5865,16 @@ function draw() {
         />
       )}
 
+      {chartEditor && (
+        <ChartEditorModal
+          initial={chartEditor.chart}
+          slideBg={chartEditor.slideBg}
+          isNew={!chartEditor.elementId}
+          onSave={saveChart}
+          onClose={() => setChartEditor(null)}
+        />
+      )}
+
       {ganttEditor && (
         <GanttEditorModal
           initial={ganttEditor.diagram}
@@ -5769,6 +5882,18 @@ function draw() {
           isNew={!ganttEditor.elementId}
           onSave={saveGantt}
           onClose={() => setGanttEditor(null)}
+        />
+      )}
+
+      {viewerEditor && (
+        <ImageViewerEditorModal
+          initial={viewerEditor.model}
+          box={viewerEditor.box}
+          slideBg={viewerEditor.slideBg}
+          isNew={!viewerEditor.elementId}
+          onUpload={uploadViewerImage}
+          onSave={saveViewer}
+          onClose={() => setViewerEditor(null)}
         />
       )}
 

@@ -3,7 +3,7 @@
 
 // The elements an AI collaborator can add beyond text boxes and shapes:
 // graphs, equations, tables, code, LaTeX, timelines, HTML embeds, and the diagrams
-// (circuits, Feynman, logic, free-body, Venn, timing, Gantt, ray, geometry), music notation, the
+// (circuits, Feynman, logic, free-body, Venn, timing, Gantt, ray, geometry), bar, line, waterfall and pie charts, music notation, the
 // periodic table and spherical harmonics. For each: a guide (get_element_
 // guide) saying what it takes, with examples; make(spec, cx), which checks
 // what the AI wrote, as the element's editor would, and returns the
@@ -589,6 +589,70 @@ function makeGantt(spec, cx, template) {
   })
   return pick(fields, shared.GANTT_FIELDS)
 }
+// A bar, line, waterfall or pie chart: kind picks which; the rest of the spec as the editor's
+function makeChart(spec, cx, template) {
+  only(spec, 'spec', shared.CHART_FIELDS)
+  const t = template ? templateOf(shared.CHART_TEMPLATES, template, 'chart') : null
+  const kind = spec.kind !== undefined ? oneOf(spec.kind, 'kind', ['bar', 'line', 'waterfall', 'pie']) : t ? t.kind : 'bar'
+  const source = spec.source !== undefined ? str(spec.source, 'source', 20000, { min: 1 }) : t ? t.source : undefined
+  if (!source) fail('A chart needs source: a table, its header naming the categories and then each series, such as "title Cost per user\\nformat $0.00\\nPlan, Servers, Storage\\nFree, 0.07, 0.01\\nPro, 0.08, 0.02", or a template.')
+  const parsed = shared.parseChart(source)
+  if (parsed.error) fail(`source: ${parsed.error}`)
+  const base = { ...(t?.settings || {}) }
+  const fields = shared.chartModel({
+    ...base, kind, source,
+    theme: spec.theme === undefined ? (cx.dark ? 'dark' : 'light') : oneOf(spec.theme, 'theme', ['dark', 'light']),
+    ...(spec.orient !== undefined && { orient: oneOf(spec.orient, 'orient', ['horizontal', 'vertical']) }),
+    ...(spec.mode !== undefined && { mode: oneOf(spec.mode, 'mode', ['stacked', 'grouped', 'percent']) }),
+    ...(spec.totals !== undefined && { totals: bool(spec.totals, 'totals') }),
+    ...(spec.legend !== undefined && { legend: bool(spec.legend, 'legend') }),
+    ...(spec.labels !== undefined && { labels: oneOf(spec.labels, 'labels', kind === 'line' ? ['end', 'points', 'none'] : ['percent', 'value', 'none']) }),
+    ...(spec.area !== undefined && { area: bool(spec.area, 'area') }),
+    ...(spec.donut !== undefined && { donut: bool(spec.donut, 'donut') }),
+    reveal: spec.reveal === undefined ? 'none' : oneOf(spec.reveal, 'reveal', kind === 'pie' || kind === 'waterfall' ? ['none', 'item'] : ['none', 'item', 'series']),
+    stepStart: spec.stepStart === undefined ? 1 : int(spec.stepStart, 'stepStart', 1, 1000),
+    dimPast: spec.dimPast === undefined ? false : bool(spec.dimPast, 'dimPast'),
+  })
+  const drawn = shared.layoutChart(fields)
+  if (drawn.error) fail(`source: ${drawn.error}`)
+  return pick(fields, shared.CHART_FIELDS)
+}
+const readChart = el => [`   ${el.kind === 'pie' || el.kind === 'line' ? el.kind : el.kind === 'waterfall' ? `waterfall, ${el.orient || 'vertical'}` : `bar, ${el.orient || 'horizontal'}, ${el.mode || 'stacked'}`}; source: ${json(clip(el.source, 400))}`, `   reveal: ${el.reveal || 'none'}${el.reveal && el.reveal !== 'none' ? ` (${shared.chartStepCount(el)} steps)` : ''}`]
+
+// An image viewer's pictures are the presentation's: sent with
+// request_upload, or on a slide already
+function makeViewer(spec, cx) {
+  only(spec, 'spec', shared.VIEWER_FIELDS)
+  const own = shared.VIEWER_FIELDS
+  for (const key of ['src', 'src2']) {
+    const src = spec[key]
+    if (src === undefined || (key === 'src2' && src === '')) continue
+    str(src, key, 4000, { min: 1 })
+    const uploaded = cx.deckId && src.startsWith(`/uploads/${cx.deckId}/`) && /^[\w./-]+$/.test(src) && !src.includes('..')
+    if (!uploaded && !cx.pictures?.has(src)) fail(`${key} must be a picture of this presentation: the upload path request_upload's answer gave, or the src of an image on a slide (add_image adds one).`)
+  }
+  if (!spec.src) fail('src is needed: the picture to zoom into.')
+  if (!spec.alt) fail('Give alt: what the picture shows, for people who can\'t see it.')
+  if (spec.mode !== undefined) oneOf(spec.mode, 'mode', shared.VIEWER_MODES.map(([id]) => id))
+  if (spec.mode && spec.mode !== 'zoom' && !spec.src2) fail(`${spec.mode} compares two pictures: give src2.`)
+  if (spec.src2 && !spec.alt2) fail('Give alt2: what the second picture shows.')
+  if (spec.direction !== undefined) oneOf(spec.direction, 'direction', ['horizontal', 'vertical'])
+  if (spec.stepStart !== undefined) int(spec.stepStart, 'stepStart', 1, 1000)
+  if (spec.views !== undefined && (!Array.isArray(spec.views) || spec.views.length > shared.MAX_VIEWS)) fail(`views is a list of up to ${shared.MAX_VIEWS}.`)
+  for (const [i, v] of [...(spec.start ? [spec.start] : []), ...(spec.views || [])].entries()) {
+    object(v, `view ${i + 1}`)
+    only(v, `view ${i + 1}`, ['x', 'y', 'zoom', 'split', 'caption'])
+  }
+  const fields = shared.viewerModel({ ...spec, mode: spec.mode || (spec.src2 ? 'slider' : 'zoom') })
+  const notes = fields.naturalW && fields.naturalH ? [] : ['Without naturalW and naturalH (the picture\'s pixels), stills and the size it is added at may not match its shape.']
+  return { fields: pick(fields, own), notes }
+}
+const readViewer = el => {
+  const m = shared.viewerModel(el)
+  return [`   ${m.mode}; src: ${json(m.src)}${m.src2 ? `; src2: ${json(m.src2)}` : ''}; alt: ${json(clip(m.alt, 200))}${m.label || m.label2 ? `; labels: ${json([m.label, m.label2])}` : ''}`,
+    `   start: ${json(m.start)}; views: ${json(m.views)}`]
+}
+
 function makeMusic(spec, cx, template) {
   only(spec, 'spec', shared.MUSIC_FIELDS)
   const source = spec.source !== undefined ? str(spec.source, 'source', 20000, { min: 1 }) : template ? templateOf(shared.MUSIC_TEMPLATES, template, 'music').source : undefined
@@ -841,6 +905,15 @@ source, one item a line: title Text; dateFormat YYYY-MM-DD (the default; also DD
 
 Example: { "op": "add_element", "slide": 4, "type": "gantt", "spec": { "source": "title Survey plan\\ndateFormat YYYY-MM-DD\\nsection Observing\\nCommissioning :done, comm, 2027-01-04, 6w\\nSurvey :crit, survey, after comm, 20w\\nsection Analysis\\nPipeline :pipe, 2027-02-01, 12w\\nFirst results :milestone, after survey pipe, 0d\\ntoday 2027-03-01", "reveal": "section" } }`,
   },
+  chart: {
+    label: 'Chart (bar, line, waterfall or pie)', about: 'Categories and their values from a typed table: bars across or up, stacked, side by side or 100%, with totals and a note line each; lines over categories; a waterfall of changes from a start to totals; or a pie or donut of shares. Built up a category, point, slice or series a step.',
+    keepsShape: true, make: makeChart, templates: shared.CHART_TEMPLATES, size: shared.chartBox, fit: { cap: 1, fw: 0.9, fh: 0.82 }, read: readChart, fromTemplate: true,
+    text: `spec: { "kind": "bar", "line", "waterfall" or "pie", "source": "a table", and optional orient (bar, waterfall: "horizontal" bars across or "vertical" columns), mode (bar, several series: "stacked", "grouped" side by side, or "percent": each bar a whole, its parts as shares), totals (bar: each stack's total at its end, with its note; grouped: each bar's value; waterfall: each change or total; default true), legend (default true, except line), labels (pie: "percent", "value" or "none" inside the slices; line: "end" the last value at each line's end, "points" every value, or "none"), donut (pie: a ring with the total in the middle), area (line: shaded under), reveal ("none", "item": a category, point, bar or slice a step, or "series": a bar chart's series or a line a step), dimPast, theme }.
+
+source: optional settings lines, then a table, comma- or tab-separated, "quoted" where a name has a comma. Settings: title Text; format $0.00 (a prefix, the decimals and a suffix: 0%, 0.0 kg, $#,##0); colors #2B5CFF, #EE2B2B (the series' or slices' colors in order); max 1 (where the value axis ends, at least). The header names the categories' column, then each series. A column called Note, or any column of words, is a line under each category's total. A pie or waterfall chart plots the first column of numbers. In a waterfall the first row is where it starts, each row after it a change (negative: down), and a row whose value is = a total so far. A line chart leaves a gap at an empty cell. Use a graph instead for numeric x data (a dataset's rows, functions).
+
+Example: { "op": "add_element", "slide": 4, "type": "chart", "spec": { "kind": "bar", "source": "title Cost per user, per month\\nformat $0.00\\nPlan, Servers, Storage, Card fees, Note\\nFree, 0.075, 0.005, 0, no revenue\\n\\"Pro, monthly\\", 0.08, 0.02, 0.65, of $10 · 92% margin", "reveal": "item" } }`,
+  },
   raydiagram: {
     label: 'Ray diagram', about: 'Geometric optics traced exactly: lenses, mirrors, prisms and glass with an object, a beam, a laser or a point source; the image found and the lens equation worked; rays drawn in at steps.',
     keepsShape: true, make: makeOptics, templates: shared.OPTICS_TEMPLATES, size: shared.opticsBox, fit: { cap: 1, fw: 0.9, fh: 0.8 }, read: readOptics, fromTemplate: true,
@@ -862,6 +935,18 @@ Example: { "op": "add_element", "slide": 3, "type": "raydiagram", "spec": { "par
 source is ABC notation (2.1). Header, one field a line, K: last: T:Title, C:Composer, M:4/4 (or 3/4, 6/8, C, C|), L:1/8 (a plain note's length), Q:1/4=120 (tempo), K:G (key: G, Bb, F#m, D dor; add bass, alto, tenor or treble-8 for a clef). Then music, each line of music a line of the score: notes C D E F G A B from middle C, c d e an octave up, c' higher, C, lower; ^ sharp, _ flat, = natural; lengths A2 A/ A3/2 A/4, and A>B (dotted, then short); rests z z2, Z a whole measure; chords [CEG]2; ties A-A; slurs (ABc); triplets (3ABc; notes written together without a space are beamed. Bars | || |] |: :| ::, endings [1 … :|[2. "Am7" before a note is a chord symbol; "^text" an annotation. Decorations before a note: .A staccato, !accent! !tenuto! !fermata! !trill! !p! !mf! !f! … , !<(! … !<)! crescendo and !>(! … !>)! diminuendo. w: under a line of music gives its lyrics, a syllable a note (Twin-kle, _ holds, * skips). Voices: V:RH clef=treble then [V:RH] at the start of each of its lines; a treble voice over a bass voice is braced as a grand staff. Grace notes and voice overlays (&) aren't drawn.
 
 Example: { "op": "add_element", "slide": 4, "type": "music", "spec": { "source": "T:C major scale\\nM:4/4\\nL:1/4\\nQ:1/4=96\\nK:C\\nC D E F | G A B c |]", "reveal": "measure", "noteNames": "letters" } }`,
+  },
+  imageviewer: {
+    label: 'Image viewer', about: 'A picture to zoom deep into while presenting, or two to compare under a slider, by fading or side by side, with views flown to at steps.',
+    make: makeViewer, size: f => shared.viewerBox(f), fit: { cap: 1, fw: 0.9, fh: 0.78 }, read: readViewer,
+    text: `spec: { "src", "alt", "naturalW", "naturalH" (the picture's size in pixels), and to compare, "src2", "alt2", "naturalW2", "naturalH2" }, and optional mode, direction, label, label2, start, views, stepStart, align, maxZoom, controls, minimap, background.
+
+src and src2 are pictures of this presentation: the upload path from request_upload, or the src of an image already on a slide. Send the largest copy there is, so it stays sharp zoomed in.
+mode: zoom (one picture), slider (a divider dragged between two in the same place, the default with src2), fade (the second fades in over the first), side (next to each other, zoomed together). direction: horizontal (default) or vertical, for slider and side. label and label2 are short tags on the pictures, such as "Before" and "After".
+A view is { "x", "y", "zoom", "split" }: the point of the picture at the middle, as fractions of its width and height from the top left, how far in (1 shows it whole), and where the divider is, or how far the fade has gone (0 shows only the first in a fade; in a slider, 1 does). start is the view it opens at; views, each with an optional caption, are flown to at the slide's clicks from stepStart (default 1).
+align: { "x", "y", "scale" } moves the second over the first (fractions of the first, and 1). maxZoom caps the zoom. background fills around the picture (a hex color; transparent by default).
+
+Example: { "op": "add_element", "slide": 3, "type": "imageviewer", "spec": { "src": "/uploads/…/painting.jpg", "alt": "The Arnolfini Portrait", "naturalW": 6000, "naturalH": 8200, "views": [ { "x": 0.5, "y": 0.36, "zoom": 8, "caption": "The mirror shows two more people" }, { "x": 0.5, "y": 0.27, "zoom": 7, "caption": "The signature: Jan van Eyck was here, 1434" } ] } }`,
   },
   geometry: {
     label: 'Geometry construction', about: 'A compass-and-straightedge construction from a script, drawn in at steps; its points can be dragged when presenting.',
@@ -907,7 +992,7 @@ const FIELDS = {
   timeline: ['startDate', 'endDate', 'items', 'tickSpacing', 'lineColor', 'dotColor', 'textColor', 'fontSize'],
   poll: POLL_KEYS,
   ...Object.fromEntries(Object.entries(PART_DIAGRAMS).map(([type, d]) => [type, d.fields])),
-  venn: shared.VENN_FIELDS, timing: shared.TIMING_FIELDS, gantt: shared.GANTT_FIELDS, music: shared.MUSIC_FIELDS, raydiagram: shared.OPTICS_FIELDS, geometry: shared.GEOMETRY_FIELDS, periodic: shared.PERIODIC_FIELDS, harmonics: shared.HARMONICS_FIELDS,
+  venn: shared.VENN_FIELDS, timing: shared.TIMING_FIELDS, gantt: shared.GANTT_FIELDS, chart: shared.CHART_FIELDS, music: shared.MUSIC_FIELDS, imageviewer: shared.VIEWER_FIELDS, raydiagram: shared.OPTICS_FIELDS, geometry: shared.GEOMETRY_FIELDS, periodic: shared.PERIODIC_FIELDS, harmonics: shared.HARMONICS_FIELDS,
 }
 
 const TYPES = Object.keys(GUIDES)

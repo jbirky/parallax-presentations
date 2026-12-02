@@ -4,7 +4,7 @@ Draw a schedule from a few lines of text: tasks as bars on a time axis, grouped 
 
 ## Making one
 
-1. Open **Science** in the toolbar and click **Gantt chart**.
+1. Open **Charts** in the toolbar and click **Gantt chart**.
 2. The editor opens with a year of observing: a proposal, two observing runs, the analysis and a paper. Edit the text on the left, or pick another chart from **Start from…**: a three-year grant counted in months, a PhD timeline, a software release, a space mission's phases, or a semester by week.
 3. Click **Insert**.
 

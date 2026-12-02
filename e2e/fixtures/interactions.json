@@ -1,0 +1,213 @@
+{
+  "id": "e2e-interactions",
+  "title": "Interactions",
+  "theme": "black",
+  "transition": "slide",
+  "slideWidth": 960,
+  "slideHeight": 540,
+  "slides": [
+    {
+      "id": "tabs",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "ix-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25\">Click a tab</h2>"
+        },
+        {
+          "id": "tabA",
+          "type": "shape",
+          "shape": "rounded-rect",
+          "x": 60,
+          "y": 120,
+          "width": 200,
+          "height": 60,
+          "zIndex": 3,
+          "fill": "#6366f1",
+          "stroke": "none",
+          "strokeWidth": 0,
+          "text": "Tab A",
+          "fontSize": 20,
+          "textColor": "#ffffff",
+          "clickAction": {
+            "type": "visibility",
+            "show": [
+              "panelA"
+            ],
+            "hide": [
+              "panelB"
+            ]
+          },
+          "hoverEffect": "lift"
+        },
+        {
+          "id": "tabB",
+          "type": "shape",
+          "shape": "rounded-rect",
+          "x": 280,
+          "y": 120,
+          "width": 200,
+          "height": 60,
+          "zIndex": 3,
+          "fill": "#ec4899",
+          "stroke": "none",
+          "strokeWidth": 0,
+          "text": "Tab B",
+          "fontSize": 20,
+          "textColor": "#ffffff",
+          "clickAction": {
+            "type": "visibility",
+            "show": [
+              "panelB"
+            ],
+            "hide": [
+              "panelA"
+            ]
+          }
+        },
+        {
+          "id": "panelA",
+          "type": "text",
+          "x": 60,
+          "y": 210,
+          "width": 840,
+          "height": 200,
+          "zIndex": 2,
+          "content": "<p style=\"font-size: 28px\">Panel A is showing.</p>"
+        },
+        {
+          "id": "panelB",
+          "type": "text",
+          "x": 60,
+          "y": 210,
+          "width": 840,
+          "height": 200,
+          "zIndex": 2,
+          "content": "<p style=\"font-size: 28px\">Panel B is showing.</p>",
+          "startHidden": true
+        },
+        {
+          "id": "spot",
+          "type": "shape",
+          "shape": "circle",
+          "x": 760,
+          "y": 420,
+          "width": 80,
+          "height": 80,
+          "zIndex": 3,
+          "fill": "#facc15",
+          "stroke": "none",
+          "strokeWidth": 0,
+          "hoverAction": {
+            "type": "visibility",
+            "show": [
+              "tip"
+            ]
+          }
+        },
+        {
+          "id": "tip",
+          "type": "text",
+          "x": 560,
+          "y": 430,
+          "width": 180,
+          "height": 60,
+          "zIndex": 2,
+          "content": "<p>Hovered</p>",
+          "startHidden": true
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "background": {
+        "type": "color",
+        "color": "#fbfaf7"
+      },
+      "elements": [
+        {
+          "id": "st-title",
+          "type": "text",
+          "x": 60,
+          "y": 28,
+          "width": 840,
+          "height": 72,
+          "zIndex": 2,
+          "content": "<h2 style=\"margin: 0; font-size: 40px; line-height: 1.25; color: #1a1a1a\">Fragments</h2>"
+        },
+        {
+          "id": "f1",
+          "type": "text",
+          "x": 60,
+          "y": 130,
+          "width": 840,
+          "height": 60,
+          "zIndex": 2,
+          "content": "<p style=\"font-size: 28px; color: #1a1a1a\">Always here</p>"
+        },
+        {
+          "id": "f2",
+          "type": "text",
+          "x": 60,
+          "y": 210,
+          "width": 840,
+          "height": 60,
+          "zIndex": 2,
+          "content": "<p style=\"font-size: 28px; color: #1a1a1a\">First click</p>",
+          "fragment": true,
+          "fragmentIndex": 1
+        },
+        {
+          "id": "f3",
+          "type": "text",
+          "x": 60,
+          "y": 290,
+          "width": 840,
+          "height": 60,
+          "zIndex": 2,
+          "content": "<p style=\"font-size: 28px; color: #1a1a1a\">Second click</p>",
+          "fragment": true,
+          "fragmentIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "background": {
+        "type": "color",
+        "color": "#1e1e2e"
+      },
+      "elements": [
+        {
+          "id": "go",
+          "type": "shape",
+          "shape": "rounded-rect",
+          "x": 330,
+          "y": 230,
+          "width": 300,
+          "height": 80,
+          "zIndex": 2,
+          "fill": "#22c55e",
+          "stroke": "none",
+          "strokeWidth": 0,
+          "text": "Back to the start",
+          "fontSize": 22,
+          "textColor": "#ffffff",
+          "clickAction": {
+            "type": "slide",
+            "slideId": "tabs"
+          }
+        }
+      ]
+    }
+  ]
+}

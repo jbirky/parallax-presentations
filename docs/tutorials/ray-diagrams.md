@@ -4,7 +4,7 @@ Put lenses, mirrors, prisms and glass on an optical axis, shine an object, a bea
 
 ## Making one
 
-1. Open **Science** in the toolbar and click **Ray diagram**.
+1. Open **Diagrams** in the toolbar and click **Ray diagram**.
 2. The editor opens with a camera: an object beyond 2F, a converging lens and the three textbook rays. Change it, or pick another diagram from **Start from…**: a magnifying glass, a diverging lens, concave and convex mirrors, Snell's law and total internal reflection, a prism splitting white light, a Keplerian telescope, spherical aberration, a Cassegrain telescope, or apparent depth in water.
 3. Click **Insert**.
 

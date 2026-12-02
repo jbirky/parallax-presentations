@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// Insert › Science › Plot from a figure, File › Import › Plot from a PDF or
+// Insert › Diagrams › Plot from SVG/PDF, File › Import › Plot from a PDF or
 // SVG figure: a matplotlib figure, read in the browser (utils/plotImport),
 // shown beside what was found in it, its axes and its layers. Each layer can
 // be renamed, left out, and given the step it appears at and the step it
