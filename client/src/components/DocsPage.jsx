@@ -249,10 +249,28 @@ export default function DocsPage({ initialPage }) {
     loadPage(activePage)
   }, [activePage, loadPage, sidebar])
 
+  // The address names the page shown: a bare #docs (the Docs link) is given
+  // it in place, so Back never lands on an address that names no page
+  useEffect(() => {
+    const name = () => {
+      if (window.location.hash === '#docs') window.history.replaceState(window.history.state, '', `#docs/${activePage}`)
+    }
+    name()
+    window.addEventListener('hashchange', name)
+    return () => window.removeEventListener('hashchange', name)
+  }, [activePage])
+
+  // A page chosen here, from its top or at a heading; its address goes in the
+  // address bar, to copy, and Back returns to the page before
+  const openPage = (link, to = null) => {
+    setHeading(to)
+    loadPage(link)
+    window.location.hash = `#docs/${link}${to ? `/${to}` : ''}`
+  }
+
   // A search result: its page, at its heading
   const openResult = r => {
-    setHeading(r.heading ? docsSlug(r.heading) : null)
-    loadPage(r.link)
+    openPage(r.link, r.heading ? docsSlug(r.heading) : null)
     contentRef.current?.scrollTo?.(0, 0)
   }
 
@@ -303,7 +321,7 @@ export default function DocsPage({ initialPage }) {
                 key={item.link}
                 className={`docs-sidebar-item ${activePage === item.link ? 'docs-sidebar-active' : ''}`}
                 aria-current={activePage === item.link ? 'page' : undefined}
-                onClick={() => { setHeading(null); loadPage(item.link) }}
+                onClick={() => openPage(item.link)}
               >
                 <ChevronRight size={12} className="docs-sidebar-chevron" />
                 {item.text}

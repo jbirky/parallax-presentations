@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { SignedIn, SignedOut } from './auth'
 import SignInPageView from './auth/SignInPage'
 import { oauthQuery } from './auth/betterAuth'
@@ -134,6 +134,9 @@ export default function App() {
       if (hash.startsWith('#docs')) {
         const p = hash.replace('#docs/', '').replace('#docs', '')
         setDocsOverlay(p && p.includes('/') ? p : 'guide/getting-started')
+      } else {
+        // Back, past the first docs page
+        setDocsOverlay(null)
       }
     }
     check()
@@ -141,9 +144,16 @@ export default function App() {
     return () => window.removeEventListener('hashchange', check)
   }, [])
 
+  // The path, and whether the docs were open, as last drawn
+  const shown = useRef({})
+  useEffect(() => { shown.current = { path: window.location.pathname, docs: !!docsOverlay } })
+
   useEffect(() => {
     const handler = () => {
       const path = window.location.pathname
+      // The docs changing the # alone: the page under them stays as it is,
+      // not left and loaded again
+      if (path === shown.current.path && (window.location.hash.startsWith('#docs') || shown.current.docs)) return
       const match = path.match(/^\/dashboard\/(.+)/)
       if (match) {
         setInitialSlug(decodeURIComponent(match[1]))
