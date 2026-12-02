@@ -14,6 +14,9 @@
 //   under 1, so at the very bottom no slide was the current one.
 // - Starting in the scroll view writes the first slide's hash to the address
 //   before the address is read, so a #/n link opened on the first slide.
+// - It keeps its place in sessionStorage, which a sandboxed deck (every one
+//   the server sends) can't read: the error stopped it as it started, and the
+//   page stayed hidden.
 //
 // A string, not a function's source, so the editor's pages and the server's
 // are the same.
@@ -22,6 +25,9 @@ export const SCROLL_VIEW_PLUGIN = `{
         init: function(deck) {
           var view = deck.scroll;
           if (!view || !view.scrollToSlide || !view.setTriggerRanges) return;
+          // Only its place between visits is lost
+          try { window.sessionStorage.getItem('reveal-scroll-top'); }
+          catch (e) { view.storeScrollPosition = view.restoreScrollPosition = function() {}; }
           var toSlide = view.scrollToSlide, setRanges = view.setTriggerRanges;
           view.scrollToSlide = function(slide) {
             var trigger = this.active && this.getScrollTriggerBySlide(slide);

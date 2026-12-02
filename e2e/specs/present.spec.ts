@@ -215,6 +215,17 @@ test.describe('on a phone', () => {
     expect(await settled(page)).toBe(last)
   })
 
+  // The app's server sends decks sandboxed, where reading sessionStorage
+  // throws: the scroll view, which keeps its place there, never finished
+  // starting, and the page stayed hidden
+  test('a sandboxed deck shows, and follows the scroll', async ({ page }) => {
+    await page.goto('/text-layouts.html?sandbox', { waitUntil: 'load' })
+    await page.waitForFunction(() => window.Reveal && window.Reveal.isReady())
+    await expect(page.locator(`${SLIDES}`).first()).toBeVisible()
+    await page.evaluate(() => { const v = document.querySelector('.reveal-viewport')!; v.scrollTop = v.scrollHeight })
+    expect(await settled(page)).toBe(fixture('text-layouts').deck.slides.length - 1)
+  })
+
   // The slides' scroll ranges added up to just under 1 over 80 slides, so at
   // the bottom none was current: its embeds weren't told they're shown
   test('the bottom of a long deck is its last slide', async ({ page, browserName }) => {

@@ -9,6 +9,7 @@
 //   /<fixture>.html          the presented deck, library links localized
 //   /vendor/<pkg>@<ver>/...  the bundled libraries, from node_modules, as the
 //                            app serves them (server/vendor-libraries.js)
+//   /<fixture>.html?sandbox  the same, sandboxed as the app's server sends decks
 //   /assets/...              images a fixture names, drawn here
 //
 // A fixture is a deck as the editor saves it. Two extras:
@@ -36,6 +37,7 @@ const { rowsToTable, inferColumns } = require(path.join(root, 'server/services/d
 const { packages } = require(path.join(root, 'server/vendor-libraries.js'))
 
 const FIXTURES = path.join(e2eDir, 'fixtures')
+const SANDBOX = 'sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-modals allow-downloads allow-pointer-lock'
 const SITE = path.join(e2eDir, '.site')
 
 // A seeded generator, so every run draws the same data and pictures
@@ -150,7 +152,11 @@ export function serve(port) {
       res.writeHead(404, { 'Content-Type': 'text/plain' })
       return res.end('Not found')
     }
-    res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' })
+    res.writeHead(200, {
+      'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'Access-Control-Allow-Origin': '*',
+      // As the app sends decks (server/index.js, sendDeckPage): no origin, no storage
+      ...(/[?&]sandbox\b/.test(req.url) ? { 'Content-Security-Policy': SANDBOX } : {}),
+    })
     fs.createReadStream(file).pipe(res)
   })
   return new Promise(resolve => server.listen(port, '127.0.0.1', () => resolve(server)))

@@ -27524,6 +27524,9 @@ var SCROLL_VIEW_PLUGIN = `{
         init: function(deck) {
           var view = deck.scroll;
           if (!view || !view.scrollToSlide || !view.setTriggerRanges) return;
+          // Only its place between visits is lost
+          try { window.sessionStorage.getItem('reveal-scroll-top'); }
+          catch (e) { view.storeScrollPosition = view.restoreScrollPosition = function() {}; }
           var toSlide = view.scrollToSlide, setRanges = view.setTriggerRanges;
           view.scrollToSlide = function(slide) {
             var trigger = this.active && this.getScrollTriggerBySlide(slide);
