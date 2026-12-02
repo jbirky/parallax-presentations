@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/deckData.js, client/src/utils/pollData.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/opticsDiagram.js, client/src/utils/ganttChart.js, client/src/utils/chartData.js, client/src/utils/musicNotation.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js
+// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/deckData.js, client/src/utils/pollData.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/opticsDiagram.js, client/src/utils/ganttChart.js, client/src/utils/chartData.js, client/src/utils/musicNotation.js, client/src/utils/imageViewer.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js
 // and what they import; edit those, then run the script.
 
 var __create = Object.create;
@@ -5834,6 +5834,7 @@ __export(shared_exports, {
   MAX_SIZE: () => MAX_SIZE,
   MAX_TERMS: () => MAX_TERMS,
   MAX_THEME_CSS: () => MAX_THEME_CSS,
+  MAX_VIEWS: () => MAX_VIEWS,
   MIN_SIZE: () => MIN_SIZE,
   MUSIC_FIELDS: () => MUSIC_FIELDS,
   MUSIC_TEMPLATES: () => MUSIC_TEMPLATES,
@@ -5850,6 +5851,8 @@ __export(shared_exports, {
   ThemeDocError: () => ThemeDocError,
   VENN_FIELDS: () => VENN_FIELDS,
   VENN_TEMPLATES: () => VENN_TEMPLATES,
+  VIEWER_FIELDS: () => VIEWER_FIELDS,
+  VIEWER_MODES: () => VIEWER_MODES,
   analyzeVenn: () => analyzeVenn,
   applyHarmonicsTemplate: () => applyHarmonicsTemplate,
   badTermIds: () => badTermIds,
@@ -5927,6 +5930,8 @@ __export(shared_exports, {
   timingModel: () => timingModel,
   vennBox: () => vennBox,
   vennModel: () => vennModel,
+  viewerBox: () => viewerBox,
+  viewerModel: () => viewerModel,
   withTextStyles: () => withTextStyles
 });
 module.exports = __toCommonJS(shared_exports);
@@ -19242,6 +19247,452 @@ K:G
   }
 ];
 
+// client/src/utils/imageViewer.js
+var VIEWER_MODES = [["zoom", "Zoom"], ["slider", "Slider"], ["fade", "Fade"], ["side", "Side by side"]];
+var VIEWER_FIELDS = [
+  "mode",
+  "direction",
+  "src",
+  "alt",
+  "label",
+  "naturalW",
+  "naturalH",
+  "tiles",
+  "src2",
+  "alt2",
+  "label2",
+  "naturalW2",
+  "naturalH2",
+  "tiles2",
+  "align",
+  "start",
+  "views",
+  "stepStart",
+  "maxZoom",
+  "controls",
+  "minimap",
+  "background"
+];
+var MAX_VIEWS = 40;
+var ZOOM_LIMIT = 400;
+var numberIn = (v, min, max, otherwise) => v !== null && v !== "" && Number.isFinite(Number(v)) ? Math.min(max, Math.max(min, Number(v))) : otherwise;
+var roundTo5 = (v) => Math.round(v * 1e5) / 1e5;
+var textUpTo = (v, max) => typeof v === "string" ? v.slice(0, max) : "";
+var pictureIn = (v) => typeof v === "string" ? v : "";
+var COLOR5 = /^(transparent|#[0-9a-f]{3,8}|rgba?\([0-9.,%\s/]+\))$/i;
+function cleanView(v, split) {
+  return {
+    x: roundTo5(numberIn(v?.x, 0, 1, 0.5)),
+    y: roundTo5(numberIn(v?.y, 0, 1, 0.5)),
+    zoom: roundTo5(numberIn(v?.zoom, 1, ZOOM_LIMIT, 1)),
+    split: roundTo5(numberIn(v?.split, 0, 1, split))
+  };
+}
+function cleanTiles(t) {
+  if (!t || typeof t !== "object" || typeof t.base !== "string" || !/^https:\/\/[^\s"'<>]+$/i.test(t.base)) return null;
+  const size = (v) => Math.round(numberIn(v, 1, 1e7, 0));
+  const out = { base: t.base.slice(0, 2e3), version: t.version === 3 ? 3 : 2, w: size(t.w), h: size(t.h), tw: size(t.tw), th: size(t.th) };
+  out.factors = (Array.isArray(t.factors) ? t.factors : []).map(Number).filter((f) => Number.isInteger(f) && f >= 1 && f <= 65536).sort((a, b) => a - b).slice(0, 20);
+  return out.w && out.h && out.tw >= 64 && out.th >= 64 && out.factors.length ? out : null;
+}
+function viewerModel(el = {}) {
+  const src2 = pictureIn(el.src2);
+  const mode = VIEWER_MODES.some(([id]) => id === el.mode) ? el.mode : "zoom";
+  const split = mode === "fade" ? 0 : 0.5;
+  return {
+    mode,
+    direction: el.direction === "vertical" ? "vertical" : "horizontal",
+    src: pictureIn(el.src),
+    alt: textUpTo(el.alt, 1e3),
+    label: textUpTo(el.label, 120),
+    naturalW: numberIn(el.naturalW, 1, 1e7, null),
+    naturalH: numberIn(el.naturalH, 1, 1e7, null),
+    tiles: cleanTiles(el.tiles),
+    src2,
+    alt2: textUpTo(el.alt2, 1e3),
+    label2: textUpTo(el.label2, 120),
+    naturalW2: numberIn(el.naturalW2, 1, 1e7, null),
+    naturalH2: numberIn(el.naturalH2, 1, 1e7, null),
+    tiles2: cleanTiles(el.tiles2),
+    align: { x: roundTo5(numberIn(el.align?.x, -1, 1, 0)), y: roundTo5(numberIn(el.align?.y, -1, 1, 0)), scale: roundTo5(numberIn(el.align?.scale, 0.1, 10, 1)) },
+    start: cleanView(el.start, split),
+    views: (Array.isArray(el.views) ? el.views : []).slice(0, MAX_VIEWS).map((v) => ({ ...cleanView(v, split), caption: textUpTo(v?.caption, 400) })),
+    stepStart: Math.round(numberIn(el.stepStart, 1, 1e3, 1)),
+    maxZoom: numberIn(el.maxZoom, 1, ZOOM_LIMIT, null),
+    controls: el.controls !== false,
+    minimap: el.minimap !== false,
+    background: COLOR5.test(el.background || "") ? el.background : "transparent"
+  };
+}
+var viewerMode = (m) => m.mode !== "zoom" && !m.src2 ? "zoom" : m.mode;
+function viewerBox(el) {
+  const m = viewerModel(el);
+  const ratio = Math.min(6, Math.max(1 / 6, m.naturalW && m.naturalH ? m.naturalW / m.naturalH : 4 / 3));
+  const side = viewerMode(m) === "side";
+  const w = 900 * (side && m.direction === "horizontal" ? 2 : 1);
+  return { w, h: 900 / ratio * (side && m.direction === "vertical" ? 2 : 1) };
+}
+function imageViewerRuntime() {
+  var GAP2 = 6;
+  function place(m, mode, view, W2, H) {
+    var across = mode === "side" && m.direction !== "vertical", down = mode === "side" && m.direction === "vertical";
+    var pw = across ? (W2 - GAP2) / 2 : W2, ph = down ? (H - GAP2) / 2 : H;
+    var ratio = m.naturalW && m.naturalH ? m.naturalW / m.naturalH : pw / ph;
+    var fw = Math.min(pw, ph * ratio), w = fw * view.zoom, h = fw / ratio * view.zoom;
+    function along2(p, size, room) {
+      return size <= room + 0.01 ? (room - size) / 2 : Math.min(0, Math.max(room - size, room / 2 - p * size));
+    }
+    return { pw, ph, w, h, left: along2(view.x, w, pw), top: along2(view.y, h, ph) };
+  }
+  function settle(m, mode, view, W2, H) {
+    var b = place(m, mode, view, W2, H);
+    return { x: (b.pw / 2 - b.left) / b.w, y: (b.ph / 2 - b.top) / b.h, zoom: view.zoom, split: view.split };
+  }
+  function between(a, b, t) {
+    var zoom = a.zoom * Math.pow(b.zoom / a.zoom, t);
+    var s = Math.abs(b.zoom / a.zoom - 1) < 1e-3 ? t : (1 / zoom - 1 / a.zoom) / (1 / b.zoom - 1 / a.zoom);
+    return { x: a.x + (b.x - a.x) * s, y: a.y + (b.y - a.y) * s, zoom, split: a.split + (b.split - a.split) * t };
+  }
+  function limit(m, W2) {
+    return m.maxZoom || Math.min(400, Math.max(8, 2 * (m.naturalW || 0) / Math.max(1, W2)));
+  }
+  function tilesFor(t, b, px) {
+    var s = t.factors[0], i;
+    for (i = 0; i < t.factors.length; i++) if (t.factors[i] <= Math.max(1, t.w / px)) s = t.factors[i];
+    var tw = t.tw * s, th = t.th * s, out = [];
+    var x0 = Math.max(0, -b.left / b.w), x1 = Math.min(1, (b.pw - b.left) / b.w);
+    var y0 = Math.max(0, -b.top / b.h), y1 = Math.min(1, (b.ph - b.top) / b.h);
+    for (var r = Math.floor(y0 * t.h / th); r * th < y1 * t.h && r * th < t.h; r++) {
+      for (var c = Math.floor(x0 * t.w / tw); c * tw < x1 * t.w && c * tw < t.w; c++) {
+        var x = c * tw, y = r * th, w = Math.min(tw, t.w - x), h = Math.min(th, t.h - y);
+        var ow = Math.ceil(w / s), oh = Math.ceil(h / s);
+        var region = w === t.w && h === t.h ? "full" : [x, y, w, h].join(",");
+        var size = t.version === 3 ? ow + "," + oh : ow + ",";
+        if (region === "full" && s === 1) size = t.version === 3 ? "max" : "full";
+        out.push({ key: s + "/" + c + "/" + r, url: t.base + "/" + region + "/" + size + "/0/default.jpg", x: x / t.w, y: y / t.h, w: w / t.w, h: h / t.h });
+        if (out.length >= 200) return out;
+      }
+    }
+    return out;
+  }
+  function attach(root, m, opts) {
+    opts = opts || {};
+    var mode = m.mode !== "zoom" && !m.two ? "zoom" : m.mode;
+    var q = function(name50) {
+      return root.querySelector("[data-iv-" + name50 + "]");
+    };
+    var panes = [q('pane="1"'), q('pane="2"')], layers = [q('layer="1"'), q('layer="2"')];
+    var handle = q("handle"), caption = q("caption"), label = q('label="1"');
+    var sources = [m.tiles, m.tiles2], shown = [{}, {}];
+    var W2 = 0, H = 0, view = m.start, raf = 0, tileTimer = 0, dead = false, undo = [];
+    var sideways = m.direction !== "vertical";
+    function on(target, name50, fn, options) {
+      target.addEventListener(name50, fn, options);
+      undo.push(function() {
+        target.removeEventListener(name50, fn, options);
+      });
+    }
+    function make(tag, css, parent2) {
+      var el = document.createElement(tag);
+      el.style.cssText = css;
+      parent2.appendChild(el);
+      undo.push(function() {
+        el.remove();
+      });
+      return el;
+    }
+    var bar = null, range = null, map = null, mapBox = null;
+    function draw() {
+      W2 = root.clientWidth;
+      H = root.clientHeight;
+      if (!W2 || !H) return;
+      var b = place(m, mode, view, W2, H);
+      layers.forEach(function(layer) {
+        if (!layer) return;
+        layer.style.left = b.left + "px";
+        layer.style.top = b.top + "px";
+        layer.style.width = b.w + "px";
+        layer.style.height = b.h + "px";
+      });
+      var at = view.split * 100;
+      if (mode === "slider") {
+        panes[0].style.clipPath = sideways ? "inset(0 " + (100 - at) + "% 0 0)" : "inset(0 0 " + (100 - at) + "% 0)";
+        panes[1].style.clipPath = sideways ? "inset(0 0 0 " + at + "%)" : "inset(" + at + "% 0 0 0)";
+        if (handle) handle.style[sideways ? "left" : "top"] = at + "%";
+      } else if (mode === "fade") {
+        panes[1].style.opacity = view.split;
+        if (label) label.style.opacity = 1 - view.split;
+        if (range && +range.value !== view.split) range.value = view.split;
+      }
+      if (map) {
+        map.style.display = view.zoom > 1.05 ? "block" : "none";
+        var mw = Math.min(110, 84 * b.w / b.h);
+        map.style.width = mw + "px";
+        map.style.height = mw * b.h / b.w + "px";
+        mapBox.style.left = Math.max(0, -b.left / b.w) * 100 + "%";
+        mapBox.style.top = Math.max(0, -b.top / b.h) * 100 + "%";
+        mapBox.style.width = Math.min(1, b.pw / b.w) * 100 + "%";
+        mapBox.style.height = Math.min(1, b.ph / b.h) * 100 + "%";
+      }
+      root.style.cursor = view.zoom > 1.001 ? "grab" : mode === "slider" ? sideways ? "ew-resize" : "ns-resize" : "";
+      root.style.touchAction = scrolls && view.zoom <= 1.001 ? "pan-x pan-y" : "none";
+      if (sources[0] || sources[1]) {
+        clearTimeout(tileTimer);
+        tileTimer = setTimeout(drawTiles, 120);
+      }
+    }
+    function drawTiles() {
+      if (dead || !root.clientWidth) return;
+      var b = place(m, mode, view, W2, H);
+      var scale = root.getBoundingClientRect().width / W2 * (window.devicePixelRatio || 1);
+      sources.forEach(function(t, i) {
+        if (!t || !layers[i]) return;
+        var want = {}, old = shown[i], waiting = 0, into = layers[i].querySelector("[data-iv-fit]");
+        function clear() {
+          if (waiting || dead || shown[i] !== want) return;
+          into.querySelectorAll("[data-iv-tile]").forEach(function(img) {
+            if (want[img.getAttribute("data-iv-tile")] !== img) img.remove();
+          });
+        }
+        var f = i ? m.fit2 : { x: 0, y: 0, w: 1, h: 1 };
+        var box = { pw: b.pw, ph: b.ph, left: b.left + f.x * b.w, top: b.top + f.y * b.h, w: f.w * b.w, h: f.h * b.h };
+        var list = box.w * scale > (layers[i].querySelector("img").naturalWidth || 0) ? tilesFor(t, box, box.w * scale) : [];
+        list.forEach(function(tile) {
+          if (old[tile.key]) {
+            want[tile.key] = old[tile.key];
+            return;
+          }
+          var img = document.createElement("img");
+          img.alt = "";
+          img.draggable = false;
+          img.setAttribute("data-iv-tile", tile.key);
+          img.style.cssText = "position:absolute;margin:0;max-width:none;max-height:none;border:0;box-shadow:none;background:none;opacity:0;pointer-events:none;left:" + tile.x * 100 + "%;top:" + tile.y * 100 + "%;width:" + tile.w * 100 + "%;height:" + tile.h * 100 + "%";
+          waiting++;
+          img.onload = function() {
+            img.style.opacity = 1;
+            waiting--;
+            clear();
+          };
+          img.onerror = function() {
+            waiting--;
+            clear();
+          };
+          img.src = tile.url;
+          into.appendChild(img);
+          want[tile.key] = img;
+        });
+        shown[i] = want;
+        clear();
+      });
+    }
+    function look(next, quiet) {
+      view = W2 && H ? settle(m, mode, next, W2, H) : next;
+      draw();
+      if (opts.onChange && !quiet) opts.onChange(view);
+    }
+    function stop() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+    }
+    function go(next, animate) {
+      stop();
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!animate || still || !root.clientWidth) {
+        look(next);
+        return;
+      }
+      W2 = root.clientWidth;
+      H = root.clientHeight;
+      var from = view, to = settle(m, mode, next, W2, H), t0 = 0;
+      var far = Math.abs(Math.log(to.zoom / from.zoom)) + Math.max(Math.abs(to.x - from.x), Math.abs(to.y - from.y)) * Math.min(from.zoom, to.zoom);
+      var ms = opts.duration || Math.min(2200, 700 + 350 * far);
+      function frame3(now) {
+        if (dead) return;
+        if (!t0) t0 = now;
+        var t = Math.min(1, (now - t0) / ms), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+        look(between(from, to, e));
+        raf = t < 1 ? requestAnimationFrame(frame3) : 0;
+      }
+      raf = requestAnimationFrame(frame3);
+    }
+    var scrolls = !!root.closest(".slide-scroller");
+    function point(e) {
+      var r = root.getBoundingClientRect();
+      return { x: (e.clientX - r.left) / r.width * W2, y: (e.clientY - r.top) / r.height * H };
+    }
+    function inPane(p, b) {
+      return { x: mode === "side" && sideways && p.x > b.pw + GAP2 / 2 ? p.x - b.pw - GAP2 : p.x, y: mode === "side" && !sideways && p.y > b.ph + GAP2 / 2 ? p.y - b.ph - GAP2 : p.y };
+    }
+    function zoomAt(p, k) {
+      stop();
+      var b = place(m, mode, view, W2, H), c = inPane(p, b);
+      var zoom = Math.min(Math.max(limit(m, W2), view.zoom), Math.max(1, view.zoom * k));
+      k = zoom / view.zoom;
+      look({ x: (b.pw / 2 - c.x + (c.x - b.left) * k) / (b.w * k), y: (b.ph / 2 - c.y + (c.y - b.top) * k) / (b.h * k), zoom, split: view.split });
+    }
+    function splitAt(p) {
+      stop();
+      look({ x: view.x, y: view.y, zoom: view.zoom, split: Math.min(1, Math.max(0, sideways ? p.x / W2 : p.y / H)) });
+    }
+    var fingers = {}, sliding = false;
+    on(root, "pointerdown", function(e) {
+      if (e.button || e.target.closest && e.target.closest("[data-iv-ui]")) return;
+      if (!W2) draw();
+      stop();
+      sliding = mode === "slider" && (e.target.closest && !!e.target.closest("[data-iv-handle]") || view.zoom <= 1.001);
+      fingers[e.pointerId] = point(e);
+      if (!scrolls || view.zoom > 1.001 || sliding) {
+        try {
+          root.setPointerCapture(e.pointerId);
+        } catch (err) {
+        }
+      }
+      if (sliding && Object.keys(fingers).length === 1) splitAt(point(e));
+      if (e.pointerType === "mouse") e.preventDefault();
+    });
+    on(root, "pointermove", function(e) {
+      var was = fingers[e.pointerId];
+      if (!was) return;
+      var now = point(e), ids = Object.keys(fingers);
+      if (ids.length === 2) {
+        var other = fingers[ids[0] === String(e.pointerId) ? ids[1] : ids[0]];
+        var d0 = Math.hypot(was.x - other.x, was.y - other.y), d1 = Math.hypot(now.x - other.x, now.y - other.y);
+        if (d0 > 4) zoomAt({ x: (now.x + other.x) / 2, y: (now.y + other.y) / 2 }, d1 / d0);
+      } else if (sliding) splitAt(now);
+      else if (view.zoom > 1.001) {
+        var b = place(m, mode, view, W2, H);
+        look({ x: view.x - (now.x - was.x) / b.w, y: view.y - (now.y - was.y) / b.h, zoom: view.zoom, split: view.split });
+      }
+      fingers[e.pointerId] = now;
+    });
+    function lift(e) {
+      delete fingers[e.pointerId];
+      if (!Object.keys(fingers).length) sliding = false;
+    }
+    on(root, "pointerup", lift);
+    on(root, "pointercancel", lift);
+    on(root, "lostpointercapture", lift);
+    on(root, "dblclick", function(e) {
+      if (e.target.closest && e.target.closest("[data-iv-ui], [data-iv-handle]")) return;
+      e.preventDefault();
+      zoomAt(point(e), 2);
+    });
+    on(root, "wheel", function(e) {
+      if (scrolls && !e.ctrlKey) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (!W2) draw();
+      var dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+      zoomAt(point(e), Math.exp(-Math.max(-60, Math.min(60, dy)) * (e.ctrlKey ? 0.01 : 4e-3)));
+    }, { passive: false });
+    var ui = "position:absolute;z-index:4;";
+    if (m.controls) {
+      bar = make("div", ui + "right:8px;bottom:8px;display:flex;gap:4px", root);
+      bar.setAttribute("data-iv-ui", "");
+      var buttons = [
+        ["+", "Zoom in", function() {
+          zoomAt({ x: W2 / (mode === "side" && sideways ? 4 : 2), y: H / (mode === "side" && !sideways ? 4 : 2) }, 1.6);
+        }],
+        [String.fromCharCode(8722), "Zoom out", function() {
+          zoomAt({ x: W2 / (mode === "side" && sideways ? 4 : 2), y: H / (mode === "side" && !sideways ? 4 : 2) }, 1 / 1.6);
+        }],
+        [String.fromCharCode(8634), "Show the whole picture", function() {
+          go({ x: 0.5, y: 0.5, zoom: 1, split: view.split }, true);
+        }]
+      ];
+      buttons.forEach(function(d) {
+        var button = make("button", "all:unset;box-sizing:border-box;width:28px;height:28px;border-radius:6px;background:rgba(0,0,0,0.62);color:#fff;font:600 17px/28px system-ui,sans-serif;text-align:center;cursor:pointer;user-select:none", bar);
+        button.type = "button";
+        button.tabIndex = -1;
+        button.textContent = d[0];
+        button.title = d[1];
+        button.setAttribute("aria-label", d[1]);
+        on(button, "click", function(e) {
+          e.stopPropagation();
+          if (!W2) draw();
+          d[2]();
+          button.blur();
+        });
+      });
+    }
+    if (mode === "fade") {
+      var track = make("div", ui + "left:50%;bottom:8px;width:34%;min-width:90px;transform:translateX(-50%);height:28px;display:flex;align-items:center;padding:0 10px;box-sizing:border-box;border-radius:14px;background:rgba(0,0,0,0.62)", root);
+      track.setAttribute("data-iv-ui", "");
+      range = make("input", "width:100%;margin:0;cursor:pointer;accent-color:#fff", track);
+      range.type = "range";
+      range.min = 0;
+      range.max = 1;
+      range.step = "any";
+      range.tabIndex = -1;
+      range.value = view.split;
+      range.setAttribute("aria-label", "Fade between the pictures");
+      on(range, "input", function() {
+        stop();
+        look({ x: view.x, y: view.y, zoom: view.zoom, split: +range.value });
+      });
+      on(range, "pointerup", function() {
+        range.blur();
+      });
+      on(range, "change", function() {
+        range.blur();
+      });
+      if (caption) caption.style.bottom = "44px";
+    }
+    if (m.minimap && layers[0]) {
+      map = make("div", ui + "left:8px;bottom:8px;display:none;line-height:0;border:1px solid rgba(255,255,255,0.7);box-shadow:0 1px 6px rgba(0,0,0,0.5);background:#000;pointer-events:none;overflow:hidden", root);
+      map.setAttribute("data-iv-map", "");
+      var small = make("img", "display:block;margin:0;border:0;width:100%;height:100%", map);
+      small.alt = "";
+      small.src = layers[0].querySelector("img").src;
+      mapBox = make("div", "position:absolute;box-sizing:border-box;border:2px solid #ffcc33", map);
+    }
+    var first = layers[0] && layers[0].querySelector("img");
+    function measure() {
+      if (!m.naturalW && first.naturalWidth) {
+        m.naturalW = first.naturalWidth;
+        m.naturalH = first.naturalHeight;
+      }
+      look(view, true);
+    }
+    if (first) {
+      if (first.complete) setTimeout(function() {
+        if (!dead) measure();
+      }, 0);
+      else on(first, "load", measure);
+    }
+    var seen = window.ResizeObserver ? new ResizeObserver(function() {
+      draw();
+    }) : null;
+    if (seen) seen.observe(root);
+    draw();
+    return {
+      go,
+      view: function() {
+        return view;
+      },
+      caption: function(text) {
+        if (!caption) return;
+        caption.firstChild.textContent = text || "";
+        caption.style.display = text ? "block" : "none";
+      },
+      destroy: function() {
+        dead = true;
+        stop();
+        clearTimeout(tileTimer);
+        if (seen) seen.disconnect();
+        root.querySelectorAll("[data-iv-tile]").forEach(function(img) {
+          img.remove();
+        });
+        undo.forEach(function(f) {
+          f();
+        });
+      }
+    };
+  }
+  return { GAP: GAP2, place, settle, between, limit, tilesFor, attach };
+}
+var IV = imageViewerRuntime();
+
 // client/src/utils/geometryEngine.js
 function geometryRuntime() {
   var NAME = /^[A-Za-zα-ωΑ-Ω][A-Za-z0-9α-ωΑ-Ω_']*$/;
@@ -30827,6 +31278,7 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   MAX_SIZE,
   MAX_TERMS,
   MAX_THEME_CSS,
+  MAX_VIEWS,
   MIN_SIZE,
   MUSIC_FIELDS,
   MUSIC_TEMPLATES,
@@ -30843,6 +31295,8 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   ThemeDocError,
   VENN_FIELDS,
   VENN_TEMPLATES,
+  VIEWER_FIELDS,
+  VIEWER_MODES,
   analyzeVenn,
   applyHarmonicsTemplate,
   badTermIds,
@@ -30920,5 +31374,7 @@ function defaultChoices(plot, oneByOne = true, { figure = false } = {}) {
   timingModel,
   vennBox,
   vennModel,
+  viewerBox,
+  viewerModel,
   withTextStyles
 });

@@ -287,7 +287,10 @@ function geometry(input, el = {}) {
 
 // What a guided element's checks need to know about where it goes
 function slideContext(deck, slide, ctx) {
-  return { dark: !!slidePalette(slide, deck.theme).dark, slideW: Number(deck.slideWidth) || 960, slideH: Number(deck.slideHeight) || 540, datasets: ctx.datasets || null, polls: shared.pollTables(deck), slides: deck.slides.map(s => s.id), here: deck.slides.indexOf(slide) + 1 }
+  // The pictures an image viewer may show: the presentation's own uploads, and
+  // those already on its slides
+  const pictures = new Set(deck.slides.flatMap(s => (s.elements || []).filter(el => el.type === 'image' || el.type === 'imageviewer').flatMap(el => [el.src, el.src2])).filter(Boolean))
+  return { dark: !!slidePalette(slide, deck.theme).dark, slideW: Number(deck.slideWidth) || 960, slideH: Number(deck.slideHeight) || 540, datasets: ctx.datasets || null, polls: shared.pollTables(deck), slides: deck.slides.map(s => s.id), here: deck.slides.indexOf(slide) + 1, deckId: ctx.deckId || deck.id || null, pictures }
 }
 
 // A line saying what an edit did, with what the element's checks noticed
@@ -686,13 +689,13 @@ const DESTRUCTIVE = new Set(['delete_slide', 'delete_element'])
 // picture; set_theme_source, after save_theme), never apply_edits
 const INTERNAL_OPS = new Set(['add_image', 'set_theme_source'])
 
-function runEdits(deck, edits, { datasets = null, internal = false } = {}) {
+function runEdits(deck, edits, { datasets = null, internal = false, deckId = null } = {}) {
   if (!Array.isArray(edits) || !edits.length) fail('Give at least one edit.')
   if (edits.length > MAX_EDITS) fail(`Give at most ${MAX_EDITS} edits at once.`)
   let slideId = null
   let elementIds = []
   const ctx = {
-    datasets,
+    datasets, deckId,
     notes: [],
     touch(slide, elements) {
       if (slide.id !== slideId) elementIds = []

@@ -68,6 +68,7 @@ function slideProblems(deck, { slide }, known) {
     if (px !== null && px < MIN_TEXT_PX) out.push(`\`${el.id}\` has text set at ${px} px, too small to read from the back of a room.`)
   }
   for (const el of els) {
+    if (el.type === 'imageviewer' && (!String(el.alt || '').trim() || (el.src2 && !String(el.alt2 || '').trim()))) out.push(`Image viewer \`${el.id}\` has a picture with no alt text.`)
     if (el.type === 'image' && !String(el.alt || '').trim()) out.push(`Image \`${el.id}\` has no alt text.`)
   }
   const unknown = [...new Set(texts.flatMap(el => citedKeys(el.content)).filter(key => !known.has(key)))]

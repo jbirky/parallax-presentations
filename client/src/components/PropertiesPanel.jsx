@@ -17,6 +17,7 @@ import { timingSteps } from '../utils/timingDiagram'
 import { ganttSteps, ganttMermaid } from '../utils/ganttChart'
 import { chartSteps, chartCsv, CHART_NAMES } from '../utils/chartData'
 import { musicSteps } from '../utils/musicNotation'
+import { viewerSteps, VIEWER_MODES } from '../utils/imageViewer'
 import PollSettings from './PollSettings'
 import { opticsSteps, opticsTikz } from '../utils/opticsDiagram'
 import { geometrySteps, geometryTikz } from '../utils/geometryDiagram'
@@ -338,7 +339,7 @@ const ELEMENT_NAMES = {
   html: 'HTML embed', d3: 'D3 embed', p5: 'p5.js sketch', code: 'Code', latex: 'LaTeX', markdown: 'Markdown',
   equation: 'Interactive equation', timeline: 'Timeline', graph: 'Graph', tikz: 'TikZ diagram', diagram: 'Diagram',
   feynman: 'Feynman diagram', circuit: 'Circuit diagram', logic: 'Logic diagram', freebody: 'Free-body diagram',
-  venn: 'Venn diagram', timing: 'Timing diagram', gantt: 'Gantt chart', chart: 'Chart', music: 'Music notation', raydiagram: 'Ray diagram', geometry: 'Geometry construction', molecule: 'Molecule',
+  venn: 'Venn diagram', timing: 'Timing diagram', gantt: 'Gantt chart', chart: 'Chart', music: 'Music notation', imageviewer: 'Image viewer', raydiagram: 'Ray diagram', geometry: 'Geometry construction', molecule: 'Molecule',
   periodic: 'Periodic table', harmonics: 'Spherical harmonics', poll: 'Poll',
 }
 export function elementName(el) {
@@ -346,7 +347,7 @@ export function elementName(el) {
   return ELEMENT_NAMES[el?.type] || (el?.type ? el.type.charAt(0).toUpperCase() + el.type.slice(1) : 'Element')
 }
 
-export default function PropertiesPanel({ slide, selectedElement, pluginInfo = null, onUpdatePlugin, onUpdateSlide, onUpdateElement, onUpdateWithGroup, onSelectElement, onDeleteElement, onBringForward, onSendBackward, onEditHtml, onEditCode, onEditLatex, onEditTikz, onEditGraph, onEditEquation, onEditFeynman, onEditCircuit, onEditLogic, onEditFreebody, onEditVenn, onEditTiming, onEditGantt, onEditChart, onEditMusic, onEditOptics, onEditGeometry, onEditMolecule, onGraphPoll, onCiteElement, onEditP5, presentation, onUpdatePresentation, selectedElementIds, onDeleteSelectedElements, isTemplate = false, activeMathNode, onUpdateMathNode, onCloseMathNode, onPreviewSlide, currentSlideIndex, recordingState = null, onRecordState, tab: tabProp, onTabChange, theme = 'black', themeColors = null }) {
+export default function PropertiesPanel({ slide, selectedElement, pluginInfo = null, onUpdatePlugin, onUpdateSlide, onUpdateElement, onUpdateWithGroup, onSelectElement, onDeleteElement, onBringForward, onSendBackward, onEditHtml, onEditCode, onEditLatex, onEditTikz, onEditGraph, onEditEquation, onEditFeynman, onEditCircuit, onEditLogic, onEditFreebody, onEditVenn, onEditTiming, onEditGantt, onEditChart, onEditMusic, onEditViewer, onEditOptics, onEditGeometry, onEditMolecule, onGraphPoll, onCiteElement, onEditP5, presentation, onUpdatePresentation, selectedElementIds, onDeleteSelectedElements, isTemplate = false, activeMathNode, onUpdateMathNode, onCloseMathNode, onPreviewSlide, currentSlideIndex, recordingState = null, onRecordState, tab: tabProp, onTabChange, theme = 'black', themeColors = null }) {
   // The inspector's tab, Format, Animate or Slide, as in Keynote; the editor
   // can choose it (Slide › Transition… opens Animate)
   const [ownTab, setOwnTab] = useState('format')
@@ -926,6 +927,27 @@ export default function PropertiesPanel({ slide, selectedElement, pluginInfo = n
                 <input type="checkbox" checked={selectedElement.player !== false} onChange={e => onUpdateElement({ player: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Play button when presenting
               </label>
               <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: 0 }}>The canvas shows the whole score. Double-click to edit or play it.</p>
+            </div>
+          )}
+
+          {/* Image viewer */}
+          {selectedElement.type === 'imageviewer' && (
+            <div style={{ marginBottom: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <button className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', fontSize: 12, padding: '6px 8px' }} onClick={() => onEditViewer?.()}>
+                Edit Image Viewer…
+              </button>
+              {viewerSteps(selectedElement).length > 0 && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>First view at slide step</div>
+                  <input className="prop-input" type="number" min={1} max={1000} step={1}
+                    value={selectedElement.stepStart || 1}
+                    onChange={e => { const n = Math.round(Number(e.target.value)); if (n >= 1 && n <= 1000) onUpdateElement({ stepStart: n }) }}
+                    style={{ width: 50, padding: '2px 4px', fontSize: 11 }} />
+                </div>
+              )}
+              <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: 0 }}>
+                {VIEWER_MODES.find(([id]) => id === selectedElement.mode)?.[1] || 'Zoom'}{viewerSteps(selectedElement).length > 0 ? `, ${viewerSteps(selectedElement).length} ${viewerSteps(selectedElement).length === 1 ? 'view' : 'views'} at steps` : ''}. The canvas shows where it starts. Double-click to edit it.
+              </p>
             </div>
           )}
 

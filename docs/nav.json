@@ -26,6 +26,7 @@
       "text": "Pictures and media",
       "items": [
         { "text": "Images", "link": "tutorials/images" },
+        { "text": "Image comparison and deep zoom", "link": "tutorials/image-viewer" },
         { "text": "Shapes and drawing", "link": "tutorials/shapes-drawing" },
         { "text": "Tables", "link": "tutorials/tables" },
         { "text": "Video and audio", "link": "tutorials/media" },

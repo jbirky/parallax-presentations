@@ -12,6 +12,7 @@ import { ganttSvg } from './ganttChart'
 import { chartSvg } from './chartData'
 import { musicSvg } from './musicNotation'
 import { pollModel } from './pollElement'
+import { viewerModel, viewerMode } from './imageViewer'
 import { opticsSvg } from './opticsDiagram'
 import { geometrySvg } from './geometryDiagram'
 import { periodicSvg } from './periodicTable'
@@ -124,6 +125,17 @@ export function exportToPptx(presentation) {
           for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
           pptSlide.addImage({ path: `data:image/svg+xml;base64,${btoa(binary)}`, x, y, w, h, rotate: rotation })
         } catch {}
+      } else if (el.type === 'imageviewer') {
+        // Its picture whole, or both next to each other to compare
+        const m = viewerModel(el), down = m.direction === 'vertical'
+        const shown = [[m.src, m.naturalW, m.naturalH], ...(viewerMode(m) === 'zoom' ? [] : [[m.src2, m.naturalW2, m.naturalH2]])].filter(([src]) => src)
+        const bw = shown.length > 1 && !down ? w / 2 : w, bh = shown.length > 1 && down ? h / 2 : h
+        shown.forEach(([src, nw, nh], i) => {
+          const r = nw && nh ? nw / nh : bw / bh
+          const iw = Math.min(bw, bh * r), ih = iw / r
+          const path = src.startsWith('/') ? `${window.location.origin}${src}` : src
+          try { pptSlide.addImage({ path, x: x + (down ? 0 : i * bw) + (bw - iw) / 2, y: y + (down ? i * bh : 0) + (bh - ih) / 2, w: iw, h: ih, rotate: rotation, altText: i ? m.alt2 : m.alt }) } catch {}
+        })
       } else if (el.type === 'harmonics') {
         // As a picture, drawn by the same renderer as it rests, its label in plain text
         const png = harmonicsPng(el)

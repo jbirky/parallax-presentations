@@ -16,7 +16,7 @@ import Table from '@tiptap/extension-table'
 import TableRow from '@tiptap/extension-table-row'
 import TableHeader from '@tiptap/extension-table-header'
 import TableCell from '@tiptap/extension-table-cell'
-import { ChevronLeft, Vote, Pencil, List, ChevronDown, Play, Timer, ListChecks, Github, Settings, Check, X, Search, Share2, CloudUpload, Bot, Video, Music, Clock, History, Monitor, FileText, Users, Type, Box, Code2, Star, Minus, LayoutGrid, Puzzle, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend, Activity, ChartGantt, ChartBarBig, ChartPie, ChartLine, ChartColumnStacked, FileMusic, Aperture, DraftingCompass, FlaskConical, Grid3x3, Globe, FileCode } from 'lucide-react'
+import { ChevronLeft, Vote, Pencil, List, ChevronDown, Play, Timer, ListChecks, Github, Settings, Check, X, Search, Share2, CloudUpload, Bot, Video, Music, Clock, History, Monitor, FileText, Users, Type, Box, Code2, Star, Minus, LayoutGrid, Puzzle, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend, Activity, ChartGantt, ChartBarBig, ChartPie, ChartLine, ChartColumnStacked, FileMusic, Aperture, ScanSearch, DraftingCompass, FlaskConical, Grid3x3, Globe, FileCode } from 'lucide-react'
 import { api, getAuthToken } from '../utils/api'
 import { connectLive } from '../utils/liveDeck'
 import { peersFrom, distinctPeople, peopleBySlide, elementsInUse, editorOf, shouldLetGo, editingMessage } from '../utils/presence'
@@ -100,6 +100,7 @@ import TimingEditorModal from '../components/TimingEditorModal'
 import GanttEditorModal from '../components/GanttEditorModal'
 import ChartEditorModal from '../components/ChartEditorModal'
 import MusicEditorModal from '../components/MusicEditorModal'
+import ImageViewerEditorModal from '../components/ImageViewerEditorModal'
 import { defaultPoll, defaultNumberPoll, defaultRatingPoll, defaultWordsPoll, defaultQaPoll, defaultMarketPoll } from '../utils/pollElement'
 import { answersGraph } from '../utils/pollData'
 import { joinQr } from '../utils/joinQr'
@@ -109,6 +110,7 @@ import OpticsEditorModal from '../components/OpticsEditorModal'
 import { defaultTiming, timingBox, TIMING_FIELDS } from '../utils/timingDiagram'
 import { defaultGantt, ganttBox, GANTT_FIELDS } from '../utils/ganttChart'
 import { defaultChart, chartBox, CHART_FIELDS } from '../utils/chartData'
+import { viewerBox, viewerModel } from '../utils/imageViewer'
 import { defaultMusic, musicBox, MUSIC_FIELDS } from '../utils/musicNotation'
 import { defaultOptics, opticsBox, OPTICS_FIELDS } from '../utils/opticsDiagram'
 import GeometryEditorModal from '../components/GeometryEditorModal'
@@ -415,6 +417,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   const [timingEditor, setTimingEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
   const [ganttEditor, setGanttEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
   const [chartEditor, setChartEditor] = useState(null) // { elementId (null for a new one), chart, slideBg }
+  const [viewerEditor, setViewerEditor] = useState(null) // { elementId (null for a new one), model, box, slideBg }
   const [musicEditor, setMusicEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
   const [opticsEditor, setOpticsEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
   const [geometryEditor, setGeometryEditor] = useState(null) // { elementId (null for a new one), diagram, size, slideBg }
@@ -764,7 +767,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   // Editing live: tell the others where this tab is, what it has selected,
   // and what it has open (the text box being typed in, or an element editor)
   const openElementId = editingElementId || htmlEditorState?.elementId || p5EditorState?.elementId || codeEditorState?.elementId
-    || latexEditorState?.elementId || tikzEditor?.elementId || graphEditor?.elementId || equationEditor?.elementId || feynmanEditor?.elementId || circuitEditor?.elementId || logicEditor?.elementId || freebodyEditor?.elementId || vennEditor?.elementId || timingEditor?.elementId || ganttEditor?.elementId || chartEditor?.elementId || musicEditor?.elementId || opticsEditor?.elementId || geometryEditor?.elementId || moleculePicker?.elementId || recording?.elementId || null
+    || latexEditorState?.elementId || tikzEditor?.elementId || graphEditor?.elementId || equationEditor?.elementId || feynmanEditor?.elementId || circuitEditor?.elementId || logicEditor?.elementId || freebodyEditor?.elementId || vennEditor?.elementId || timingEditor?.elementId || ganttEditor?.elementId || chartEditor?.elementId || musicEditor?.elementId || viewerEditor?.elementId || opticsEditor?.elementId || geometryEditor?.elementId || moleculePicker?.elementId || recording?.elementId || null
   useEffect(() => {
     const awareness = live?.synced && liveRef.current?.awareness
     if (!awareness) return
@@ -1888,6 +1891,43 @@ function draw() {
     }
     setChartEditor(null)
   }, [chartEditor, presentation, updateElement, slideW, slideH])
+
+  // An image viewer: its editor opens first, to choose its pictures
+  const addViewer = useCallback((mode = 'zoom') => {
+    setViewerEditor({ elementId: null, model: viewerModel({ mode }), box: null, slideBg: slideBackdrop() })
+  }, [slideBackdrop])
+
+  const openViewerEditor = useCallback((elementId) => {
+    const element = presentation?.slides[currentSlideIndexRef.current]?.elements?.find(el => el.id === elementId)
+    if (!element || element.type !== 'imageviewer' || heldByOther(elementId)) return
+    setViewerEditor({ elementId, model: viewerModel(element), box: { w: element.width, h: element.height }, slideBg: slideBackdrop() })
+  }, [presentation, slideBackdrop])
+
+  const uploadViewerImage = useCallback(async file => {
+    const result = await api.uploadFileToPresentation(presentationId, file)
+    if (!result?.url) throw new Error('nothing came back')
+    return result.url
+  }, [presentationId])
+
+  const saveViewer = useCallback((model) => {
+    const elementId = viewerEditor?.elementId
+    if (elementId) updateElement(elementId, model)
+    else {
+      const box = viewerBox(model)
+      const fit = Math.min((slideW * 0.9) / box.w, (slideH * 0.82) / box.h)
+      const w = Math.round(box.w * fit), h = Math.round(box.h * fit)
+      const newEl = {
+        id: crypto.randomUUID(), type: 'imageviewer', x: Math.round((slideW - w) / 2), y: Math.round((slideH - h) / 2),
+        width: w, height: h, zIndex: 2, ...model,
+      }
+      setPresentation(prev => {
+        if (!prev) return prev
+        return { ...prev, slides: prev.slides.map((s, i) => i === currentSlideIndexRef.current ? { ...s, elements: [...(s.elements || []), newEl] } : s) }
+      })
+      setSelectedElementIds([newEl.id])
+    }
+    setViewerEditor(null)
+  }, [viewerEditor, updateElement, slideW, slideH])
 
   const addMusic = useCallback(() => {
     setMusicEditor({ elementId: null, diagram: defaultMusic(slideIsDark()), slideBg: slideBackdrop() })
@@ -3473,6 +3513,10 @@ function draw() {
       { label: 'Math grid', icon: glyph('∮'), title: 'Equations lined up in a grid', keywords: 'equations', action: () => setShowMathGridModal(true) },
     ] },
     { heading: 'Media', docs: 'media', items: [
+      { label: 'Image viewer', icon: <ScanSearch size={14} />, title: 'A picture to zoom into, or two to compare, with views to fly to at steps', keywords: 'deep zoom pan magnify compare comparison before after slider fade side by side iiif art history medicine scan radiology microscope journalism', items: [
+        { label: 'Deep zoom', action: () => addViewer('zoom') },
+        { label: 'Compare two images', action: () => addViewer('slider') },
+      ] },
       { label: 'Upload video…', icon: <Video size={14} />, action: uploadVideo },
       { label: 'Video from URL…', icon: <Video size={14} />, keywords: 'youtube vimeo', action: videoFromUrl },
       { label: 'Upload audio…', icon: <Music size={14} />, keywords: 'sound', action: uploadAudio },
@@ -5335,6 +5379,7 @@ function draw() {
               onOpenGanttEditor={openGanttEditor}
               onOpenChartEditor={openChartEditor}
               onOpenMusicEditor={openMusicEditor}
+              onOpenViewerEditor={openViewerEditor}
               onOpenOpticsEditor={openOpticsEditor}
               onOpenGeometryEditor={openGeometryEditor}
               onAddImage={async (file, dropX, dropY) => {
@@ -5403,6 +5448,7 @@ function draw() {
           onEditGantt={() => selectedElementId && openGanttEditor(selectedElementId)}
           onEditChart={() => selectedElementId && openChartEditor(selectedElementId)}
           onEditMusic={() => selectedElementId && openMusicEditor(selectedElementId)}
+          onEditViewer={() => selectedElementId && openViewerEditor(selectedElementId)}
           onEditOptics={() => selectedElementId && openOpticsEditor(selectedElementId)}
           onEditGeometry={() => selectedElementId && openGeometryEditor(selectedElementId)}
           onEditMolecule={() => selectedElementId && openMoleculePicker(selectedElementId)}
@@ -5829,6 +5875,18 @@ function draw() {
           isNew={!ganttEditor.elementId}
           onSave={saveGantt}
           onClose={() => setGanttEditor(null)}
+        />
+      )}
+
+      {viewerEditor && (
+        <ImageViewerEditorModal
+          initial={viewerEditor.model}
+          box={viewerEditor.box}
+          slideBg={viewerEditor.slideBg}
+          isNew={!viewerEditor.elementId}
+          onUpload={uploadViewerImage}
+          onSave={saveViewer}
+          onClose={() => setViewerEditor(null)}
         />
       )}
 

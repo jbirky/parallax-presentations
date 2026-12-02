@@ -4130,6 +4130,7 @@ app.post('/api/presentations/:id/zenodo/publish', requireValidId(), async (req, 
       for (const el of slide.elements || []) {
         if (el.src && el.src.startsWith('/uploads/')) uploadPaths.add(el.src)
         if (el.poster && el.poster.startsWith('/uploads/')) uploadPaths.add(el.poster)
+        if (el.src2 && el.src2.startsWith('/uploads/')) uploadPaths.add(el.src2)
         if (el.content) collectUploads(el.content)
       }
       if (slide.background?.image?.startsWith('/uploads/')) uploadPaths.add(slide.background.image)
@@ -4141,6 +4142,7 @@ app.post('/api/presentations/:id/zenodo/publish', requireValidId(), async (req, 
       for (const el of slide.elements || []) {
         if (el.src && el.src.startsWith('/uploads/')) el.src = `./assets/${assetName(el.src)}`
         if (el.poster && el.poster.startsWith('/uploads/')) el.poster = `./assets/${assetName(el.poster)}`
+        if (el.src2 && el.src2.startsWith('/uploads/')) el.src2 = `./assets/${assetName(el.src2)}`
         if (el.content && el.content.includes('/uploads/')) el.content = rewriteUploads(el.content)
       }
       if (slide.background?.image?.startsWith('/uploads/')) slide.background.image = `./assets/${assetName(slide.background.image)}`
@@ -4312,6 +4314,7 @@ app.post('/api/presentations/:id/github/push', async (req, res) => {
       for (const el of slide.elements || []) {
         if (el.src && el.src.startsWith('/uploads/')) uploadPaths.add(el.src)
         if (el.poster && el.poster.startsWith('/uploads/')) uploadPaths.add(el.poster)
+        if (el.src2 && el.src2.startsWith('/uploads/')) uploadPaths.add(el.src2)
         if (el.content) collectUploads(el.content)
       }
       if (slide.background?.image?.startsWith('/uploads/')) uploadPaths.add(slide.background.image)
@@ -4325,6 +4328,7 @@ app.post('/api/presentations/:id/github/push', async (req, res) => {
       for (const el of slide.elements || []) {
         if (el.src && el.src.startsWith('/uploads/')) el.src = `./assets/${assetName(el.src)}`
         if (el.poster && el.poster.startsWith('/uploads/')) el.poster = `./assets/${assetName(el.poster)}`
+        if (el.src2 && el.src2.startsWith('/uploads/')) el.src2 = `./assets/${assetName(el.src2)}`
         if (el.content && el.content.includes('/uploads/')) el.content = rewriteUploads(el.content)
       }
       if (slide.background?.image?.startsWith('/uploads/')) slide.background.image = `./assets/${assetName(slide.background.image)}`

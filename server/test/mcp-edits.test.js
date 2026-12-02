@@ -319,6 +319,24 @@ describe("an AI collaborator's edits", () => {
     assert.match([].concat(require('../mcp/guides').readElement(score)).join('\n'), /2 measures in 1 line; reveal: measure \(2 steps\)/)
   })
 
+  it('add image viewers of the presentation’s own pictures', () => {
+    const d = deck()
+    const src = '/uploads/d1/a.jpg', spec = { src, alt: 'A painting', naturalW: 4000, naturalH: 2000 }
+    runEdits(d, [{ op: 'add_element', slide: 2, type: 'imageviewer', spec: { ...spec, views: [{ x: 0.2, y: 0.3, zoom: 6, caption: 'The mirror' }] } }], { deckId: 'd1' })
+    const el = d.slides[1].elements[2]
+    assert.deepEqual([el.type, el.mode, el.width / el.height, el.views[0].zoom], ['imageviewer', 'zoom', 2, 6])
+    assert.match([].concat(require('../mcp/guides').readElement(el)).join('\n'), /The mirror/)
+    // One on a slide already can be compared with another, and keeps its views
+    runEdits(d, [{ op: 'update_element', slide: 2, element: el.id, spec: { mode: 'side', src2: '/uploads/d1/b.jpg', alt2: 'Its X-ray' } }], { deckId: 'd1' })
+    assert.deepEqual([d.slides[1].elements[2].mode, d.slides[1].elements[2].views.length], ['side', 1])
+    const bad = (changes, pattern) => assert.throws(() => runEdits(deck(), [{ op: 'add_element', slide: 1, type: 'imageviewer', spec: { ...spec, ...changes } }], { deckId: 'd1' }), err => err instanceof EditError && pattern.test(err.message), pattern.source)
+    bad({ src: '/uploads/d2/a.jpg' }, /picture of this presentation/)
+    bad({ src: '/uploads/d1/../d2/a.jpg' }, /picture of this presentation/)
+    bad({ src: 'https://example.org/a.jpg' }, /picture of this presentation/)
+    bad({ mode: 'fade' }, /give src2/)
+    bad({ alt: '' }, /Give alt/)
+  })
+
   it('add Gantt charts from Mermaid gantt syntax or a template, sized to their shape', () => {
     const d = deck()
     const { lines } = runEdits(d, [

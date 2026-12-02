@@ -21229,6 +21229,527 @@ function hasMusic(presentation) {
   return (presentation?.slides || []).some((s) => (s.elements || []).some((el) => el.type === "music"));
 }
 
+// client/src/utils/imageViewer.js
+var VIEWER_MODES = [["zoom", "Zoom"], ["slider", "Slider"], ["fade", "Fade"], ["side", "Side by side"]];
+var MAX_VIEWS = 40;
+var ZOOM_LIMIT = 400;
+var esc12 = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+var numberIn = (v, min, max, otherwise) => v !== null && v !== "" && Number.isFinite(Number(v)) ? Math.min(max, Math.max(min, Number(v))) : otherwise;
+var roundTo5 = (v) => Math.round(v * 1e5) / 1e5;
+var textUpTo = (v, max) => typeof v === "string" ? v.slice(0, max) : "";
+var pictureIn = (v) => typeof v === "string" ? v : "";
+var COLOR5 = /^(transparent|#[0-9a-f]{3,8}|rgba?\([0-9.,%\s/]+\))$/i;
+function cleanView(v, split) {
+  return {
+    x: roundTo5(numberIn(v?.x, 0, 1, 0.5)),
+    y: roundTo5(numberIn(v?.y, 0, 1, 0.5)),
+    zoom: roundTo5(numberIn(v?.zoom, 1, ZOOM_LIMIT, 1)),
+    split: roundTo5(numberIn(v?.split, 0, 1, split))
+  };
+}
+function cleanTiles(t) {
+  if (!t || typeof t !== "object" || typeof t.base !== "string" || !/^https:\/\/[^\s"'<>]+$/i.test(t.base)) return null;
+  const size = (v) => Math.round(numberIn(v, 1, 1e7, 0));
+  const out = { base: t.base.slice(0, 2e3), version: t.version === 3 ? 3 : 2, w: size(t.w), h: size(t.h), tw: size(t.tw), th: size(t.th) };
+  out.factors = (Array.isArray(t.factors) ? t.factors : []).map(Number).filter((f) => Number.isInteger(f) && f >= 1 && f <= 65536).sort((a, b) => a - b).slice(0, 20);
+  return out.w && out.h && out.tw >= 64 && out.th >= 64 && out.factors.length ? out : null;
+}
+function viewerModel(el = {}) {
+  const src2 = pictureIn(el.src2);
+  const mode = VIEWER_MODES.some(([id]) => id === el.mode) ? el.mode : "zoom";
+  const split = mode === "fade" ? 0 : 0.5;
+  return {
+    mode,
+    direction: el.direction === "vertical" ? "vertical" : "horizontal",
+    src: pictureIn(el.src),
+    alt: textUpTo(el.alt, 1e3),
+    label: textUpTo(el.label, 120),
+    naturalW: numberIn(el.naturalW, 1, 1e7, null),
+    naturalH: numberIn(el.naturalH, 1, 1e7, null),
+    tiles: cleanTiles(el.tiles),
+    src2,
+    alt2: textUpTo(el.alt2, 1e3),
+    label2: textUpTo(el.label2, 120),
+    naturalW2: numberIn(el.naturalW2, 1, 1e7, null),
+    naturalH2: numberIn(el.naturalH2, 1, 1e7, null),
+    tiles2: cleanTiles(el.tiles2),
+    align: { x: roundTo5(numberIn(el.align?.x, -1, 1, 0)), y: roundTo5(numberIn(el.align?.y, -1, 1, 0)), scale: roundTo5(numberIn(el.align?.scale, 0.1, 10, 1)) },
+    start: cleanView(el.start, split),
+    views: (Array.isArray(el.views) ? el.views : []).slice(0, MAX_VIEWS).map((v) => ({ ...cleanView(v, split), caption: textUpTo(v?.caption, 400) })),
+    stepStart: Math.round(numberIn(el.stepStart, 1, 1e3, 1)),
+    maxZoom: numberIn(el.maxZoom, 1, ZOOM_LIMIT, null),
+    controls: el.controls !== false,
+    minimap: el.minimap !== false,
+    background: COLOR5.test(el.background || "") ? el.background : "transparent"
+  };
+}
+var viewerMode = (m) => m.mode !== "zoom" && !m.src2 ? "zoom" : m.mode;
+function viewerSteps(el) {
+  if (el?.type !== "imageviewer") return [];
+  const m = viewerModel(el);
+  return m.views.map((_, i) => [m.stepStart + i, i + 1]).filter(([n]) => n <= 1e3);
+}
+var cleanId = (el) => String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "");
+function viewerStepMarkers(slide) {
+  let html = "";
+  for (const el of slide?.elements || []) {
+    for (const [n, s] of viewerSteps(el)) html += `<span class="fragment" data-fragment-index="${n}" data-iv-step="${cleanId(el)}" data-iv-step-at="${s}" aria-hidden="true" style="position:absolute;"></span>`;
+  }
+  return html;
+}
+function hasViewers(presentation) {
+  return (presentation?.slides || []).some((s) => (s.elements || []).some((el) => el.type === "imageviewer"));
+}
+function imageViewerRuntime() {
+  var GAP2 = 6;
+  function place(m, mode, view, W3, H2) {
+    var across = mode === "side" && m.direction !== "vertical", down = mode === "side" && m.direction === "vertical";
+    var pw = across ? (W3 - GAP2) / 2 : W3, ph2 = down ? (H2 - GAP2) / 2 : H2;
+    var ratio = m.naturalW && m.naturalH ? m.naturalW / m.naturalH : pw / ph2;
+    var fw = Math.min(pw, ph2 * ratio), w = fw * view.zoom, h = fw / ratio * view.zoom;
+    function along2(p, size, room) {
+      return size <= room + 0.01 ? (room - size) / 2 : Math.min(0, Math.max(room - size, room / 2 - p * size));
+    }
+    return { pw, ph: ph2, w, h, left: along2(view.x, w, pw), top: along2(view.y, h, ph2) };
+  }
+  function settle(m, mode, view, W3, H2) {
+    var b = place(m, mode, view, W3, H2);
+    return { x: (b.pw / 2 - b.left) / b.w, y: (b.ph / 2 - b.top) / b.h, zoom: view.zoom, split: view.split };
+  }
+  function between(a, b, t) {
+    var zoom = a.zoom * Math.pow(b.zoom / a.zoom, t);
+    var s = Math.abs(b.zoom / a.zoom - 1) < 1e-3 ? t : (1 / zoom - 1 / a.zoom) / (1 / b.zoom - 1 / a.zoom);
+    return { x: a.x + (b.x - a.x) * s, y: a.y + (b.y - a.y) * s, zoom, split: a.split + (b.split - a.split) * t };
+  }
+  function limit(m, W3) {
+    return m.maxZoom || Math.min(400, Math.max(8, 2 * (m.naturalW || 0) / Math.max(1, W3)));
+  }
+  function tilesFor(t, b, px) {
+    var s = t.factors[0], i;
+    for (i = 0; i < t.factors.length; i++) if (t.factors[i] <= Math.max(1, t.w / px)) s = t.factors[i];
+    var tw = t.tw * s, th = t.th * s, out = [];
+    var x0 = Math.max(0, -b.left / b.w), x1 = Math.min(1, (b.pw - b.left) / b.w);
+    var y0 = Math.max(0, -b.top / b.h), y1 = Math.min(1, (b.ph - b.top) / b.h);
+    for (var r = Math.floor(y0 * t.h / th); r * th < y1 * t.h && r * th < t.h; r++) {
+      for (var c = Math.floor(x0 * t.w / tw); c * tw < x1 * t.w && c * tw < t.w; c++) {
+        var x = c * tw, y = r * th, w = Math.min(tw, t.w - x), h = Math.min(th, t.h - y);
+        var ow = Math.ceil(w / s), oh = Math.ceil(h / s);
+        var region = w === t.w && h === t.h ? "full" : [x, y, w, h].join(",");
+        var size = t.version === 3 ? ow + "," + oh : ow + ",";
+        if (region === "full" && s === 1) size = t.version === 3 ? "max" : "full";
+        out.push({ key: s + "/" + c + "/" + r, url: t.base + "/" + region + "/" + size + "/0/default.jpg", x: x / t.w, y: y / t.h, w: w / t.w, h: h / t.h });
+        if (out.length >= 200) return out;
+      }
+    }
+    return out;
+  }
+  function attach(root, m, opts) {
+    opts = opts || {};
+    var mode = m.mode !== "zoom" && !m.two ? "zoom" : m.mode;
+    var q = function(name50) {
+      return root.querySelector("[data-iv-" + name50 + "]");
+    };
+    var panes = [q('pane="1"'), q('pane="2"')], layers = [q('layer="1"'), q('layer="2"')];
+    var handle = q("handle"), caption = q("caption"), label = q('label="1"');
+    var sources = [m.tiles, m.tiles2], shown = [{}, {}];
+    var W3 = 0, H2 = 0, view = m.start, raf = 0, tileTimer = 0, dead = false, undo = [];
+    var sideways = m.direction !== "vertical";
+    function on(target, name50, fn, options) {
+      target.addEventListener(name50, fn, options);
+      undo.push(function() {
+        target.removeEventListener(name50, fn, options);
+      });
+    }
+    function make(tag, css, parent2) {
+      var el = document.createElement(tag);
+      el.style.cssText = css;
+      parent2.appendChild(el);
+      undo.push(function() {
+        el.remove();
+      });
+      return el;
+    }
+    var bar = null, range = null, map = null, mapBox = null;
+    function draw() {
+      W3 = root.clientWidth;
+      H2 = root.clientHeight;
+      if (!W3 || !H2) return;
+      var b = place(m, mode, view, W3, H2);
+      layers.forEach(function(layer) {
+        if (!layer) return;
+        layer.style.left = b.left + "px";
+        layer.style.top = b.top + "px";
+        layer.style.width = b.w + "px";
+        layer.style.height = b.h + "px";
+      });
+      var at = view.split * 100;
+      if (mode === "slider") {
+        panes[0].style.clipPath = sideways ? "inset(0 " + (100 - at) + "% 0 0)" : "inset(0 0 " + (100 - at) + "% 0)";
+        panes[1].style.clipPath = sideways ? "inset(0 0 0 " + at + "%)" : "inset(" + at + "% 0 0 0)";
+        if (handle) handle.style[sideways ? "left" : "top"] = at + "%";
+      } else if (mode === "fade") {
+        panes[1].style.opacity = view.split;
+        if (label) label.style.opacity = 1 - view.split;
+        if (range && +range.value !== view.split) range.value = view.split;
+      }
+      if (map) {
+        map.style.display = view.zoom > 1.05 ? "block" : "none";
+        var mw = Math.min(110, 84 * b.w / b.h);
+        map.style.width = mw + "px";
+        map.style.height = mw * b.h / b.w + "px";
+        mapBox.style.left = Math.max(0, -b.left / b.w) * 100 + "%";
+        mapBox.style.top = Math.max(0, -b.top / b.h) * 100 + "%";
+        mapBox.style.width = Math.min(1, b.pw / b.w) * 100 + "%";
+        mapBox.style.height = Math.min(1, b.ph / b.h) * 100 + "%";
+      }
+      root.style.cursor = view.zoom > 1.001 ? "grab" : mode === "slider" ? sideways ? "ew-resize" : "ns-resize" : "";
+      root.style.touchAction = scrolls && view.zoom <= 1.001 ? "pan-x pan-y" : "none";
+      if (sources[0] || sources[1]) {
+        clearTimeout(tileTimer);
+        tileTimer = setTimeout(drawTiles, 120);
+      }
+    }
+    function drawTiles() {
+      if (dead || !root.clientWidth) return;
+      var b = place(m, mode, view, W3, H2);
+      var scale = root.getBoundingClientRect().width / W3 * (window.devicePixelRatio || 1);
+      sources.forEach(function(t, i) {
+        if (!t || !layers[i]) return;
+        var want = {}, old = shown[i], waiting = 0, into = layers[i].querySelector("[data-iv-fit]");
+        function clear() {
+          if (waiting || dead || shown[i] !== want) return;
+          into.querySelectorAll("[data-iv-tile]").forEach(function(img) {
+            if (want[img.getAttribute("data-iv-tile")] !== img) img.remove();
+          });
+        }
+        var f = i ? m.fit2 : { x: 0, y: 0, w: 1, h: 1 };
+        var box = { pw: b.pw, ph: b.ph, left: b.left + f.x * b.w, top: b.top + f.y * b.h, w: f.w * b.w, h: f.h * b.h };
+        var list = box.w * scale > (layers[i].querySelector("img").naturalWidth || 0) ? tilesFor(t, box, box.w * scale) : [];
+        list.forEach(function(tile) {
+          if (old[tile.key]) {
+            want[tile.key] = old[tile.key];
+            return;
+          }
+          var img = document.createElement("img");
+          img.alt = "";
+          img.draggable = false;
+          img.setAttribute("data-iv-tile", tile.key);
+          img.style.cssText = "position:absolute;margin:0;max-width:none;max-height:none;border:0;box-shadow:none;background:none;opacity:0;pointer-events:none;left:" + tile.x * 100 + "%;top:" + tile.y * 100 + "%;width:" + tile.w * 100 + "%;height:" + tile.h * 100 + "%";
+          waiting++;
+          img.onload = function() {
+            img.style.opacity = 1;
+            waiting--;
+            clear();
+          };
+          img.onerror = function() {
+            waiting--;
+            clear();
+          };
+          img.src = tile.url;
+          into.appendChild(img);
+          want[tile.key] = img;
+        });
+        shown[i] = want;
+        clear();
+      });
+    }
+    function look(next, quiet) {
+      view = W3 && H2 ? settle(m, mode, next, W3, H2) : next;
+      draw();
+      if (opts.onChange && !quiet) opts.onChange(view);
+    }
+    function stop() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+    }
+    function go(next, animate) {
+      stop();
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!animate || still || !root.clientWidth) {
+        look(next);
+        return;
+      }
+      W3 = root.clientWidth;
+      H2 = root.clientHeight;
+      var from = view, to = settle(m, mode, next, W3, H2), t0 = 0;
+      var far = Math.abs(Math.log(to.zoom / from.zoom)) + Math.max(Math.abs(to.x - from.x), Math.abs(to.y - from.y)) * Math.min(from.zoom, to.zoom);
+      var ms = opts.duration || Math.min(2200, 700 + 350 * far);
+      function frame3(now) {
+        if (dead) return;
+        if (!t0) t0 = now;
+        var t = Math.min(1, (now - t0) / ms), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+        look(between(from, to, e));
+        raf = t < 1 ? requestAnimationFrame(frame3) : 0;
+      }
+      raf = requestAnimationFrame(frame3);
+    }
+    var scrolls = !!root.closest(".slide-scroller");
+    function point(e) {
+      var r = root.getBoundingClientRect();
+      return { x: (e.clientX - r.left) / r.width * W3, y: (e.clientY - r.top) / r.height * H2 };
+    }
+    function inPane(p, b) {
+      return { x: mode === "side" && sideways && p.x > b.pw + GAP2 / 2 ? p.x - b.pw - GAP2 : p.x, y: mode === "side" && !sideways && p.y > b.ph + GAP2 / 2 ? p.y - b.ph - GAP2 : p.y };
+    }
+    function zoomAt(p, k) {
+      stop();
+      var b = place(m, mode, view, W3, H2), c = inPane(p, b);
+      var zoom = Math.min(Math.max(limit(m, W3), view.zoom), Math.max(1, view.zoom * k));
+      k = zoom / view.zoom;
+      look({ x: (b.pw / 2 - c.x + (c.x - b.left) * k) / (b.w * k), y: (b.ph / 2 - c.y + (c.y - b.top) * k) / (b.h * k), zoom, split: view.split });
+    }
+    function splitAt(p) {
+      stop();
+      look({ x: view.x, y: view.y, zoom: view.zoom, split: Math.min(1, Math.max(0, sideways ? p.x / W3 : p.y / H2)) });
+    }
+    var fingers = {}, sliding = false;
+    on(root, "pointerdown", function(e) {
+      if (e.button || e.target.closest && e.target.closest("[data-iv-ui]")) return;
+      if (!W3) draw();
+      stop();
+      sliding = mode === "slider" && (e.target.closest && !!e.target.closest("[data-iv-handle]") || view.zoom <= 1.001);
+      fingers[e.pointerId] = point(e);
+      if (!scrolls || view.zoom > 1.001 || sliding) {
+        try {
+          root.setPointerCapture(e.pointerId);
+        } catch (err) {
+        }
+      }
+      if (sliding && Object.keys(fingers).length === 1) splitAt(point(e));
+      if (e.pointerType === "mouse") e.preventDefault();
+    });
+    on(root, "pointermove", function(e) {
+      var was = fingers[e.pointerId];
+      if (!was) return;
+      var now = point(e), ids = Object.keys(fingers);
+      if (ids.length === 2) {
+        var other = fingers[ids[0] === String(e.pointerId) ? ids[1] : ids[0]];
+        var d0 = Math.hypot(was.x - other.x, was.y - other.y), d1 = Math.hypot(now.x - other.x, now.y - other.y);
+        if (d0 > 4) zoomAt({ x: (now.x + other.x) / 2, y: (now.y + other.y) / 2 }, d1 / d0);
+      } else if (sliding) splitAt(now);
+      else if (view.zoom > 1.001) {
+        var b = place(m, mode, view, W3, H2);
+        look({ x: view.x - (now.x - was.x) / b.w, y: view.y - (now.y - was.y) / b.h, zoom: view.zoom, split: view.split });
+      }
+      fingers[e.pointerId] = now;
+    });
+    function lift(e) {
+      delete fingers[e.pointerId];
+      if (!Object.keys(fingers).length) sliding = false;
+    }
+    on(root, "pointerup", lift);
+    on(root, "pointercancel", lift);
+    on(root, "lostpointercapture", lift);
+    on(root, "dblclick", function(e) {
+      if (e.target.closest && e.target.closest("[data-iv-ui], [data-iv-handle]")) return;
+      e.preventDefault();
+      zoomAt(point(e), 2);
+    });
+    on(root, "wheel", function(e) {
+      if (scrolls && !e.ctrlKey) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (!W3) draw();
+      var dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+      zoomAt(point(e), Math.exp(-Math.max(-60, Math.min(60, dy)) * (e.ctrlKey ? 0.01 : 4e-3)));
+    }, { passive: false });
+    var ui = "position:absolute;z-index:4;";
+    if (m.controls) {
+      bar = make("div", ui + "right:8px;bottom:8px;display:flex;gap:4px", root);
+      bar.setAttribute("data-iv-ui", "");
+      var buttons = [
+        ["+", "Zoom in", function() {
+          zoomAt({ x: W3 / (mode === "side" && sideways ? 4 : 2), y: H2 / (mode === "side" && !sideways ? 4 : 2) }, 1.6);
+        }],
+        [String.fromCharCode(8722), "Zoom out", function() {
+          zoomAt({ x: W3 / (mode === "side" && sideways ? 4 : 2), y: H2 / (mode === "side" && !sideways ? 4 : 2) }, 1 / 1.6);
+        }],
+        [String.fromCharCode(8634), "Show the whole picture", function() {
+          go({ x: 0.5, y: 0.5, zoom: 1, split: view.split }, true);
+        }]
+      ];
+      buttons.forEach(function(d) {
+        var button = make("button", "all:unset;box-sizing:border-box;width:28px;height:28px;border-radius:6px;background:rgba(0,0,0,0.62);color:#fff;font:600 17px/28px system-ui,sans-serif;text-align:center;cursor:pointer;user-select:none", bar);
+        button.type = "button";
+        button.tabIndex = -1;
+        button.textContent = d[0];
+        button.title = d[1];
+        button.setAttribute("aria-label", d[1]);
+        on(button, "click", function(e) {
+          e.stopPropagation();
+          if (!W3) draw();
+          d[2]();
+          button.blur();
+        });
+      });
+    }
+    if (mode === "fade") {
+      var track = make("div", ui + "left:50%;bottom:8px;width:34%;min-width:90px;transform:translateX(-50%);height:28px;display:flex;align-items:center;padding:0 10px;box-sizing:border-box;border-radius:14px;background:rgba(0,0,0,0.62)", root);
+      track.setAttribute("data-iv-ui", "");
+      range = make("input", "width:100%;margin:0;cursor:pointer;accent-color:#fff", track);
+      range.type = "range";
+      range.min = 0;
+      range.max = 1;
+      range.step = "any";
+      range.tabIndex = -1;
+      range.value = view.split;
+      range.setAttribute("aria-label", "Fade between the pictures");
+      on(range, "input", function() {
+        stop();
+        look({ x: view.x, y: view.y, zoom: view.zoom, split: +range.value });
+      });
+      on(range, "pointerup", function() {
+        range.blur();
+      });
+      on(range, "change", function() {
+        range.blur();
+      });
+      if (caption) caption.style.bottom = "44px";
+    }
+    if (m.minimap && layers[0]) {
+      map = make("div", ui + "left:8px;bottom:8px;display:none;line-height:0;border:1px solid rgba(255,255,255,0.7);box-shadow:0 1px 6px rgba(0,0,0,0.5);background:#000;pointer-events:none;overflow:hidden", root);
+      map.setAttribute("data-iv-map", "");
+      var small = make("img", "display:block;margin:0;border:0;width:100%;height:100%", map);
+      small.alt = "";
+      small.src = layers[0].querySelector("img").src;
+      mapBox = make("div", "position:absolute;box-sizing:border-box;border:2px solid #ffcc33", map);
+    }
+    var first = layers[0] && layers[0].querySelector("img");
+    function measure() {
+      if (!m.naturalW && first.naturalWidth) {
+        m.naturalW = first.naturalWidth;
+        m.naturalH = first.naturalHeight;
+      }
+      look(view, true);
+    }
+    if (first) {
+      if (first.complete) setTimeout(function() {
+        if (!dead) measure();
+      }, 0);
+      else on(first, "load", measure);
+    }
+    var seen = window.ResizeObserver ? new ResizeObserver(function() {
+      draw();
+    }) : null;
+    if (seen) seen.observe(root);
+    draw();
+    return {
+      go,
+      view: function() {
+        return view;
+      },
+      caption: function(text) {
+        if (!caption) return;
+        caption.firstChild.textContent = text || "";
+        caption.style.display = text ? "block" : "none";
+      },
+      destroy: function() {
+        dead = true;
+        stop();
+        clearTimeout(tileTimer);
+        if (seen) seen.disconnect();
+        root.querySelectorAll("[data-iv-tile]").forEach(function(img) {
+          img.remove();
+        });
+        undo.forEach(function(f) {
+          f();
+        });
+      }
+    };
+  }
+  return { GAP: GAP2, place, settle, between, limit, tilesFor, attach };
+}
+var IV = imageViewerRuntime();
+function viewerConfig(m) {
+  const { mode, direction, naturalW, naturalH, tiles, tiles2, start, views, maxZoom, controls, minimap, src2 } = m;
+  return { mode, direction, naturalW, naturalH, tiles, tiles2, fit2: secondFit(m), start, views, maxZoom, controls, minimap, two: !!src2 };
+}
+function secondFit(m) {
+  const { x, y, scale } = m.align;
+  const r1 = m.naturalW && m.naturalH ? m.naturalW / m.naturalH : 0, r2 = m.naturalW2 && m.naturalH2 ? m.naturalW2 / m.naturalH2 : 0;
+  const k = r1 && r2 ? r2 / r1 : 1;
+  const w = Math.min(1, k) * scale, h = Math.min(1, 1 / k) * scale;
+  return { x: roundTo5((1 - w) / 2 + x), y: roundTo5((1 - h) / 2 + y), w: roundTo5(w), h: roundTo5(h) };
+}
+var NO_STYLE = "margin:0;padding:0;border:0;box-shadow:none;background:none;max-width:none;max-height:none;";
+var TAG = "position:absolute;box-sizing:border-box;background:rgba(0,0,0,0.62);color:#fff;border-radius:5px;line-height:1.3;text-align:left;";
+function viewerMarkup(el, { step = 0, view = null, srcOf = esc12 } = {}) {
+  const m = viewerModel(el);
+  const W3 = Number(el.width) || 640, H2 = Number(el.height) || 400;
+  const mode = viewerMode(m);
+  const frame3 = `position:absolute;inset:0;overflow:hidden;background:${m.background};user-select:none;-webkit-user-select:none;`;
+  if (!m.src) {
+    return `<div style="${frame3}display:flex;align-items:center;justify-content:center;border:1px dashed rgba(128,128,128,0.7);box-sizing:border-box;color:rgb(128,128,128);font:15px/1.4 system-ui,sans-serif;">No picture yet</div>`;
+  }
+  const v = view || step > 0 && m.views[Math.min(step, m.views.length) - 1] || m.start;
+  const b = IV.place(m, mode, v, W3, H2);
+  const pct2 = (a, of) => `${roundTo5(a / of * 100)}%`;
+  const layerBox = `position:absolute;left:${pct2(b.left, b.pw)};top:${pct2(b.top, b.ph)};width:${pct2(b.w, b.pw)};height:${pct2(b.h, b.ph)};`;
+  const across = m.direction === "horizontal";
+  const at = roundTo5(v.split * 100);
+  const pane = (n) => {
+    let box = "inset:0;";
+    if (mode === "side") box = across ? `top:0;bottom:0;width:calc(50% - ${IV.GAP / 2}px);${n === 1 ? "left" : "right"}:0;` : `left:0;right:0;height:calc(50% - ${IV.GAP / 2}px);${n === 1 ? "top" : "bottom"}:0;`;
+    else if (mode === "slider") box += `clip-path:${across ? n === 1 ? `inset(0 ${roundTo5(100 - at)}% 0 0)` : `inset(0 0 0 ${at}%)` : n === 1 ? `inset(0 0 ${roundTo5(100 - at)}% 0)` : `inset(${at}% 0 0 0)`};`;
+    else if (mode === "fade" && n === 2) box += `opacity:${roundTo5(v.split)};`;
+    const f = n === 2 ? secondFit(m) : { x: 0, y: 0, w: 1, h: 1 };
+    const img = `<img src="${srcOf(n === 1 ? m.src : m.src2)}" alt="${esc12(n === 1 ? m.alt : m.alt2)}" draggable="false" style="${NO_STYLE}display:block;position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none;">`;
+    const inner = `<div data-iv-layer="${n}" style="${layerBox}"><div data-iv-fit style="position:absolute;left:${pct2(f.x, 1)};top:${pct2(f.y, 1)};width:${pct2(f.w, 1)};height:${pct2(f.h, 1)};">${img}</div></div>`;
+    const text = n === 1 ? m.label : m.label2;
+    const corner = mode === "slider" && n === 2 && !across ? "left:8px;bottom:8px;" : n === 2 && mode !== "side" ? "right:8px;top:8px;" : "left:8px;top:8px;";
+    const tag = text ? `<div data-iv-label="${n}" style="${TAG}${corner}padding:3px 8px;max-width:46%;font-size:14px;font-weight:600;pointer-events:none;${n === 1 && mode === "fade" ? `opacity:${roundTo5(1 - v.split)};` : ""}">${esc12(text)}</div>` : "";
+    return `<div data-iv-pane="${n}" style="position:absolute;overflow:hidden;${box}">${inner}${tag}</div>`;
+  };
+  const handle = mode !== "slider" ? "" : `<div data-iv-handle style="position:absolute;z-index:3;touch-action:none;${across ? `left:${at}%;top:0;bottom:0;width:32px;margin-left:-16px;cursor:ew-resize;` : `top:${at}%;left:0;right:0;height:32px;margin-top:-16px;cursor:ns-resize;`}"><div style="position:absolute;background:#fff;box-shadow:0 0 4px rgba(0,0,0,0.6);${across ? "left:15px;width:2px;top:0;bottom:0;" : "top:15px;height:2px;left:0;right:0;"}"></div><svg viewBox="0 0 32 32" width="32" height="32" style="position:absolute;${across ? "left:0;top:calc(50% - 16px);" : "top:0;left:calc(50% - 16px);transform:rotate(90deg);"}"><circle cx="16" cy="16" r="14" fill="#fff" stroke="rgba(0,0,0,0.35)"/><path d="M13 10 L7 16 L13 22 M19 10 L25 16 L19 22" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+  const said = v.caption || "";
+  const caption = m.views.some((x) => x.caption) ? `<div data-iv-caption style="position:absolute;z-index:3;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:68%;pointer-events:none;display:${said ? "block" : "none"};"><div style="${TAG}position:relative;padding:6px 12px;font-size:17px;">${esc12(said)}</div></div>` : "";
+  return `<div data-iv-root style="${frame3}">${pane(1)}${mode === "zoom" ? "" : pane(2)}${handle}${caption}</div>`;
+}
+function viewerDeckAttrs(el) {
+  return ` data-iv="${cleanId(el)}" data-iv-config="${esc12(JSON.stringify(viewerConfig(viewerModel(el))))}" data-prevent-swipe`;
+}
+var deckScript3 = null;
+function viewerDeckScript() {
+  if (!deckScript3) deckScript3 = `
+    (function() {
+      var IV = (${imageViewerRuntime.toString()})();
+      var items = [];
+      document.querySelectorAll('[data-iv]').forEach(function(el) {
+        var root = el.querySelector('[data-iv-root]'), cfg;
+        if (!root || el.closest('[inert]')) return;
+        try { cfg = JSON.parse(el.getAttribute('data-iv-config')); } catch (e) { return; }
+        items.push({ el: el, id: el.getAttribute('data-iv'), cfg: cfg, at: 0, api: IV.attach(root, cfg) });
+      });
+      function stepOf(item) {
+        var slide = item.el.closest('section'), n = 0;
+        if (!slide) return 0;
+        slide.querySelectorAll('.fragment[data-iv-step]').forEach(function(m) {
+          if (m.getAttribute('data-iv-step') === item.id && m.classList.contains('visible')) n = Math.max(n, +m.getAttribute('data-iv-step-at') || 0);
+        });
+        return n;
+      }
+      // Goes to each one's view for its slide's step; all: also those that
+      // are there already, but may have been moved by hand
+      function sync(animate, all) {
+        items.forEach(function(item) {
+          var n = stepOf(item);
+          if (n === item.at && !all) return;
+          item.at = n;
+          var view = n ? item.cfg.views[n - 1] : item.cfg.start;
+          if (!view) return;
+          item.api.caption(view.caption);
+          item.api.go(view, animate);
+        });
+      }
+      Reveal.on('ready', function() { sync(false, true); });
+      Reveal.on('fragmentshown', function() { sync(true); });
+      Reveal.on('fragmenthidden', function() { sync(true); });
+      Reveal.on('slidechanged', function() { sync(false, true); });
+    })();
+`;
+  return deckScript3;
+}
+
 // client/src/utils/opticsTrace.js
 var opticsTrace_exports = {};
 __export(opticsTrace_exports, {
@@ -21873,7 +22394,7 @@ function padBox(b, sc) {
 // client/src/utils/opticsDiagram.js
 var { add: add3, sub: sub3, mul: mul3, dot: dot3, len: len3, norm: norm2, uvec: uvec3, angOf: angOf3, perp: perp2, frame: frame2, focal: focal2, D2R: D2R4 } = opticsTrace_exports;
 var MATH_FONT2 = "'STIX Two Text', 'Latin Modern Roman', 'Times New Roman', Times, serif";
-var esc12 = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+var esc13 = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 var n22 = (v) => String(Math.round(v * 100) / 100);
 var GREEK2 = { theta: "θ", alpha: "α", beta: "β", lambda: "λ", mu: "μ", phi: "φ", delta: "δ" };
 function texRuns2(src) {
@@ -21935,10 +22456,10 @@ function texSvg2(src, X, Y, fs, fill, anchor = "middle", extra = "") {
   let cur = 0, spans = "";
   for (const r of texRuns2(src)) {
     const target = r.lvl > 0 ? -0.42 : r.lvl < 0 ? 0.25 : 0;
-    spans += `<tspan dy="${n22((target - cur) * fs)}" font-size="${n22(r.lvl ? fs * 0.72 : fs)}" font-style="${r.it ? "italic" : "normal"}">${esc12(r.t)}</tspan>`;
+    spans += `<tspan dy="${n22((target - cur) * fs)}" font-size="${n22(r.lvl ? fs * 0.72 : fs)}" font-style="${r.it ? "italic" : "normal"}">${esc13(r.t)}</tspan>`;
     cur = target;
   }
-  return `<text${extra} x="${n22(X)}" y="${n22(Y + fs * 0.34)}" text-anchor="${anchor}" font-family="${esc12(MATH_FONT2)}" font-size="${n22(fs)}" fill="${esc12(fill)}">${spans}</text>`;
+  return `<text${extra} x="${n22(X)}" y="${n22(Y + fs * 0.34)}" text-anchor="${anchor}" font-family="${esc13(MATH_FONT2)}" font-size="${n22(fs)}" fill="${esc13(fill)}">${spans}</text>`;
 }
 var PART_KINDS = {
   lens: { name: "Converging lens", make: (x) => ({ kind: "lens", x, y: 0, rot: 0, f: 10, aperture: 4, label: "L", look: "symbol", marks: true }) },
@@ -22047,12 +22568,12 @@ function render(m, a, o) {
   const line = (p, q, attrs) => `<path d="M${X(p)} ${Y(p)}L${X(q)} ${Y(q)}" ${attrs}/>`;
   let back = "", mid = "", rays = "", front = "", top = "";
   const axial = m.parts.some((p) => AXIAL[p.kind]) || m.sources.some((s) => s.kind === "object");
-  if (axial) back += line([v.x0, 0], [v.x1, 0], `stroke="${esc12(ink2)}" stroke-opacity=".35" stroke-width="${n22(sw * 0.7)}" stroke-dasharray="${n22(k * 0.6)} ${n22(k * 0.35)}"`);
+  if (axial) back += line([v.x0, 0], [v.x1, 0], `stroke="${esc13(ink2)}" stroke-opacity=".35" stroke-width="${n22(sw * 0.7)}" stroke-dasharray="${n22(k * 0.6)} ${n22(k * 0.35)}"`);
   for (const p of m.parts) {
     if (!REFRACTOR[p.kind]) continue;
     const F3 = frame2(p), sel = o.sel === p.id;
     const GLASS_COLOR = glassColor(o);
-    const fill = `fill="${GLASS_COLOR}" fill-opacity="${p.kind === "interface" ? 0.12 : 0.18}" stroke="${sel ? esc12(o.accent) : GLASS_COLOR}" stroke-opacity="${sel ? 1 : 0.75}" stroke-width="${n22(sw * (sel ? 1.6 : 1))}"`;
+    const fill = `fill="${GLASS_COLOR}" fill-opacity="${p.kind === "interface" ? 0.12 : 0.18}" stroke="${sel ? esc13(o.accent) : GLASS_COLOR}" stroke-opacity="${sel ? 1 : 0.75}" stroke-width="${n22(sw * (sel ? 1.6 : 1))}"`;
     let d = "";
     if (p.kind === "block") {
       const w = p.w / 2, h = p.h / 2;
@@ -22095,22 +22616,22 @@ function render(m, a, o) {
       const a2 = p.aperture, A = F3.world(0, a2), B = F3.world(0, -a2);
       if (reach[p.id]) {
         const r = reach[p.id] + 0.4;
-        mid += line(F3.world(0, r), F3.world(0, -r), `stroke="${esc12(ink2)}" stroke-opacity=".4" stroke-width="${n22(sw * 0.8)}" stroke-dasharray="${n22(k * 0.25)} ${n22(k * 0.25)}"`);
+        mid += line(F3.world(0, r), F3.world(0, -r), `stroke="${esc13(ink2)}" stroke-opacity=".4" stroke-width="${n22(sw * 0.8)}" stroke-dasharray="${n22(k * 0.25)} ${n22(k * 0.25)}"`);
       }
       if (p.look === "shape") {
         const bulge = Math.min(a2 * 0.35, 1.4 * k) * (p.f > 0 ? 1 : -1), w0 = p.f > 0 ? 0.08 * k : 0.35 * k;
         const P2 = (s, t) => F3.world(s, t);
         const top1 = P2(-w0, a2), top2 = P2(w0, a2), bot1 = P2(-w0, -a2), bot2 = P2(w0, -a2), cl = P2(-w0 - bulge, 0), cr = P2(w0 + bulge, 0);
-        mid += `<path d="M${X(top1)} ${Y(top1)}Q${X(cl)} ${Y(cl)} ${X(bot1)} ${Y(bot1)}L${X(bot2)} ${Y(bot2)}Q${X(cr)} ${Y(cr)} ${X(top2)} ${Y(top2)}Z" fill="${glassColor(o)}" fill-opacity=".22" stroke="${esc12(col)}" stroke-width="${n22(sw)}"/>`;
+        mid += `<path d="M${X(top1)} ${Y(top1)}Q${X(cl)} ${Y(cl)} ${X(bot1)} ${Y(bot1)}L${X(bot2)} ${Y(bot2)}Q${X(cr)} ${Y(cr)} ${X(top2)} ${Y(top2)}Z" fill="${glassColor(o)}" fill-opacity=".22" stroke="${esc13(col)}" stroke-width="${n22(sw)}"/>`;
       } else {
-        mid += line(A, B, `stroke="${esc12(col)}" stroke-width="${n22(sw * 1.3)}"`);
+        mid += line(A, B, `stroke="${esc13(col)}" stroke-width="${n22(sw * 1.3)}"`);
         const h = 0.45 * k, w = 0.32 * k;
         for (const [tip, dir] of [[A, F3.T], [B, mul3(F3.T, -1)]]) {
           const out = p.f > 0;
           const apex = out ? tip : sub3(tip, mul3(dir, h));
           const baseC = out ? sub3(tip, mul3(dir, h)) : tip;
           const l = add3(baseC, mul3(F3.N, w)), r = sub3(baseC, mul3(F3.N, w));
-          mid += `<path d="M${X(apex)} ${Y(apex)}L${X(l)} ${Y(l)}L${X(r)} ${Y(r)}Z" fill="${esc12(col)}"/>`;
+          mid += `<path d="M${X(apex)} ${Y(apex)}L${X(l)} ${Y(l)}L${X(r)} ${Y(r)}Z" fill="${esc13(col)}"/>`;
         }
       }
       if (p.label) mid += texSvg2(p.label, F3.world(0, p.aperture + 0.7 * k)[0], -F3.world(0, p.aperture + 0.7 * k)[1], fs, ink2);
@@ -22126,32 +22647,32 @@ function render(m, a, o) {
       };
       if (reach[p.id]) {
         const r = Math.min(reach[p.id] + 0.4, Math.abs(R2) * 0.95);
-        mid += arc(-r, r, `stroke="${esc12(ink2)}" stroke-opacity=".4" stroke-width="${n22(sw * 0.8)}" stroke-dasharray="${n22(k * 0.25)} ${n22(k * 0.25)}"`);
+        mid += arc(-r, r, `stroke="${esc13(ink2)}" stroke-opacity=".4" stroke-width="${n22(sw * 0.8)}" stroke-dasharray="${n22(k * 0.25)} ${n22(k * 0.25)}"`);
       }
       const pieces = hole > 0 ? [[-a2, -hole], [hole, a2]] : [[-a2, a2]];
       for (const [t0, t1] of pieces) {
-        mid += arc(t0, t1, `stroke="${esc12(col)}" stroke-width="${n22(sw * 1.6)}"`);
+        mid += arc(t0, t1, `stroke="${esc13(col)}" stroke-width="${n22(sw * 1.6)}"`);
         for (let t = t0 + 0.25 * k; t < t1 - 0.05 * k; t += 0.45 * k) {
           const q = F3.world(sag(R2, t), t), r2 = add3(q, add3(mul3(F3.N, 0.4 * k), mul3(F3.T, -0.25 * k)));
-          mid += line(q, r2, `stroke="${esc12(col)}" stroke-opacity=".6" stroke-width="${n22(sw * 0.7)}"`);
+          mid += line(q, r2, `stroke="${esc13(col)}" stroke-opacity=".6" stroke-width="${n22(sw * 0.7)}"`);
         }
       }
       if (p.exact) mid += texSvg2("exact", F3.world(0.9 * k, -a2 - 0.7 * k)[0], -F3.world(0.9 * k, -a2 - 0.7 * k)[1], fs * 0.6, ink2, "middle", ' opacity=".55"');
       if (p.label) mid += texSvg2(p.label, F3.world(0, a2 + 0.8 * k)[0], -F3.world(0, a2 + 0.8 * k)[1], fs, ink2);
     } else if (p.kind === "flatmirror") {
       const A = F3.world(0, p.length / 2), B = F3.world(0, -p.length / 2);
-      mid += line(A, B, `stroke="${esc12(col)}" stroke-width="${n22(sw * 1.6)}"`);
+      mid += line(A, B, `stroke="${esc13(col)}" stroke-width="${n22(sw * 1.6)}"`);
       for (let t = -p.length / 2 + 0.25 * k; t < p.length / 2; t += 0.45 * k) {
         const q = F3.world(0, t), r2 = add3(q, add3(mul3(F3.N, 0.4 * k), mul3(F3.T, -0.25 * k)));
-        mid += line(q, r2, `stroke="${esc12(col)}" stroke-opacity=".6" stroke-width="${n22(sw * 0.7)}"`);
+        mid += line(q, r2, `stroke="${esc13(col)}" stroke-opacity=".6" stroke-width="${n22(sw * 0.7)}"`);
       }
     } else if (p.kind === "stop") {
-      for (const sg of [1, -1]) mid += line(F3.world(0, sg * p.opening), F3.world(0, sg * p.aperture), `stroke="${esc12(col)}" stroke-width="${n22(sw * 3)}" stroke-linecap="butt"`);
+      for (const sg of [1, -1]) mid += line(F3.world(0, sg * p.opening), F3.world(0, sg * p.aperture), `stroke="${esc13(col)}" stroke-width="${n22(sw * 3)}" stroke-linecap="butt"`);
     } else if (p.kind === "screen") {
-      mid += line(F3.world(0, p.aperture), F3.world(0, -p.aperture), `stroke="${esc12(col)}" stroke-width="${n22(sw * 3.2)}" stroke-opacity=".75"`);
+      mid += line(F3.world(0, p.aperture), F3.world(0, -p.aperture), `stroke="${esc13(col)}" stroke-width="${n22(sw * 3.2)}" stroke-opacity=".75"`);
     } else if (p.kind === "interface") {
       const big = 4 * Math.max(W3, H2);
-      mid += line(F3.world(0, -big), F3.world(0, big), `stroke="${esc12(sel ? o.accent : glassColor(o))}" stroke-width="${n22(sw * (sel ? 1.6 : 1.1))}"`);
+      mid += line(F3.world(0, -big), F3.world(0, big), `stroke="${esc13(sel ? o.accent : glassColor(o))}" stroke-width="${n22(sw * (sel ? 1.6 : 1.1))}"`);
     }
     if ((p.kind === "lens" || p.kind === "mirror") && p.marks !== false && Math.abs(F3.N[1]) < 1e-9) {
       const f = focal2(p), marks = [];
@@ -22163,16 +22684,16 @@ function render(m, a, o) {
       }
       for (const [q, lb] of marks) {
         if (q[0] < v.x0 - 0.5 || q[0] > v.x1 + 0.5) continue;
-        front += `<circle cx="${X(q)}" cy="${Y(q)}" r="${n22(0.16 * k)}" fill="${esc12(ink2)}"/>`;
+        front += `<circle cx="${X(q)}" cy="${Y(q)}" r="${n22(0.16 * k)}" fill="${esc13(ink2)}"/>`;
         front += texSvg2(lb, q[0], -q[1] + 0.85 * k, fs * 0.82, ink2);
-        if (o.editor && o.sel === p.id && (lb === "F" || p.kind === "mirror" && lb === "C")) top += `<circle data-h="${lb === "C" ? "C" : "F"}" cx="${X(q)}" cy="${Y(q)}" r="${n22(0.42 * k)}" fill="${esc12(o.accent)}" fill-opacity=".85" stroke="#fff" stroke-width="${n22(sw * 0.6)}"><title>Drag to change the ${lb === "C" ? "radius" : "focal length"}</title></circle>`;
+        if (o.editor && o.sel === p.id && (lb === "F" || p.kind === "mirror" && lb === "C")) top += `<circle data-h="${lb === "C" ? "C" : "F"}" cx="${X(q)}" cy="${Y(q)}" r="${n22(0.42 * k)}" fill="${esc13(o.accent)}" fill-opacity=".85" stroke="#fff" stroke-width="${n22(sw * 0.6)}"><title>Drag to change the ${lb === "C" ? "radius" : "focal length"}</title></circle>`;
       }
     }
     if (o.editor && o.sel === p.id && !AXIAL[p.kind] || o.editor && o.sel === p.id && (p.kind === "mirror" || p.kind === "glasslens")) {
       const r = (p.r || p.size || Math.max(p.w || 0, p.h || 0) / 2 || p.length / 2 || p.aperture || p.d / 2 || 3) + 1.2 * k;
       if (p.kind !== "interface" || true) {
         const q = F3.world(0, r);
-        top += `<circle data-h="rot" cx="${X(q)}" cy="${Y(q)}" r="${n22(0.38 * k)}" fill="#fff" stroke="${esc12(o.accent)}" stroke-width="${n22(sw * 0.8)}"><title>Drag to turn it</title></circle>`;
+        top += `<circle data-h="rot" cx="${X(q)}" cy="${Y(q)}" r="${n22(0.38 * k)}" fill="#fff" stroke="${esc13(o.accent)}" stroke-width="${n22(sw * 0.8)}"><title>Drag to turn it</title></circle>`;
       }
     }
   }
@@ -22187,7 +22708,7 @@ function render(m, a, o) {
     pts.forEach((q, i) => {
       d += (i ? "L" : "M") + X(q) + " " + Y(q);
     });
-    let g = `<path class="ray${o.deck && st > 0 ? " pxfx-reveal" : ""}" d="${d}" pathLength="1" fill="none" stroke="${esc12(color2)}" stroke-width="${n22(w)}" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="${n22(op)}"/>`;
+    let g = `<path class="ray${o.deck && st > 0 ? " pxfx-reveal" : ""}" d="${d}" pathLength="1" fill="none" stroke="${esc13(color2)}" stroke-width="${n22(w)}" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="${n22(op)}"/>`;
     let after = "";
     if (m.rays.arrows) {
       for (let i = 1; i < pts.length; i++) {
@@ -22195,7 +22716,7 @@ function render(m, a, o) {
         if (L < 2.2 * k) continue;
         const u = norm2(sub3(p1, p0)), c = add3(p0, mul3(u, L * 0.5)), h = 0.55 * k * (pth.ray.partial ? 0.7 : 1), ww = 0.3 * k * (pth.ray.partial ? 0.7 : 1);
         const tip = add3(c, mul3(u, h / 2)), b = sub3(c, mul3(u, h / 2));
-        after += `<path d="M${X(tip)} ${Y(tip)}L${X(add3(b, mul3(perp2(u), ww)))} ${Y(add3(b, mul3(perp2(u), ww)))}L${X(sub3(b, mul3(perp2(u), ww)))} ${Y(sub3(b, mul3(perp2(u), ww)))}Z" fill="${esc12(color2)}" fill-opacity="${n22(op)}"/>`;
+        after += `<path d="M${X(tip)} ${Y(tip)}L${X(add3(b, mul3(perp2(u), ww)))} ${Y(add3(b, mul3(perp2(u), ww)))}L${X(sub3(b, mul3(perp2(u), ww)))} ${Y(sub3(b, mul3(perp2(u), ww)))}Z" fill="${esc13(color2)}" fill-opacity="${n22(op)}"/>`;
       }
     }
     const im = pth.source && imgs[pth.source];
@@ -22210,18 +22731,18 @@ function render(m, a, o) {
           if (Math.abs(cross(sub3(fp, a0), u)) < 1e-6) reachBack = Math.min(reachBack, dot3(sub3(fp, a0), u));
         }
       }
-      if (reachBack < -0.05) after += line(a0, add3(a0, mul3(u, reachBack)), `stroke="${esc12(color2)}" stroke-width="${n22(w * 0.8)}" stroke-dasharray="${n22(k * 0.35)} ${n22(k * 0.28)}" stroke-opacity=".75"`);
+      if (reachBack < -0.05) after += line(a0, add3(a0, mul3(u, reachBack)), `stroke="${esc13(color2)}" stroke-width="${n22(w * 0.8)}" stroke-dasharray="${n22(k * 0.35)} ${n22(k * 0.28)}" stroke-opacity=".75"`);
     }
     if (m.rays.virtual && pth.principal && pth.aim && pts.length > 1) {
       const p0 = pts[0], p1 = pts[1], u = norm2(sub3(p1, p0)), tAim = dot3(sub3(pth.aim, p0), u), tHit = len3(sub3(p1, p0));
-      if (tAim > tHit + 0.05) after += line(p1, pth.aim, `stroke="${esc12(color2)}" stroke-width="${n22(w * 0.8)}" stroke-dasharray="${n22(k * 0.35)} ${n22(k * 0.28)}" stroke-opacity=".75"`);
-      else if (tAim < -0.05) after += line(p0, pth.aim, `stroke="${esc12(color2)}" stroke-width="${n22(w * 0.8)}" stroke-dasharray="${n22(k * 0.35)} ${n22(k * 0.28)}" stroke-opacity=".75"`);
+      if (tAim > tHit + 0.05) after += line(p1, pth.aim, `stroke="${esc13(color2)}" stroke-width="${n22(w * 0.8)}" stroke-dasharray="${n22(k * 0.35)} ${n22(k * 0.28)}" stroke-opacity=".75"`);
+      else if (tAim < -0.05) after += line(p0, pth.aim, `stroke="${esc13(color2)}" stroke-width="${n22(w * 0.8)}" stroke-dasharray="${n22(k * 0.35)} ${n22(k * 0.28)}" stroke-opacity=".75"`);
     }
     if ((m.rays.normals || m.rays.angles) && !pth.ray.partial) {
       for (const e of pth.events) {
         if (e.kind !== "refract") continue;
         const nn = e.n, L = 1.6 * k;
-        if (m.rays.normals) after += line(add3(e.P, mul3(nn, -L)), add3(e.P, mul3(nn, L)), `stroke="${esc12(ink2)}" stroke-opacity=".55" stroke-width="${n22(sw * 0.7)}" stroke-dasharray="${n22(k * 0.2)} ${n22(k * 0.2)}"`);
+        if (m.rays.normals) after += line(add3(e.P, mul3(nn, -L)), add3(e.P, mul3(nn, L)), `stroke="${esc13(ink2)}" stroke-opacity=".55" stroke-width="${n22(sw * 0.7)}" stroke-dasharray="${n22(k * 0.2)} ${n22(k * 0.2)}"`);
         if (m.rays.angles && e.th1 > 0.5) {
           const r = 1.05 * k;
           const inDir = mul3(nn, -1);
@@ -22241,7 +22762,7 @@ function render(m, a, o) {
     const A = add3(P2, mul3(a2, r)), B = add3(P2, mul3(b, r));
     const sweep = cross(a2, b) > 0 ? 0 : 1;
     const mid2 = norm2(add3(a2, b)), L = add3(P2, mul3(mid2, r + 0.75 * k));
-    return `<path d="M${X(A)} ${Y(A)}A${n22(r)} ${n22(r)} 0 0 ${sweep} ${X(B)} ${Y(B)}" fill="none" stroke="${esc12(ink2)}" stroke-width="${n22(sw * 0.7)}"/>` + texSvg2(lb, L[0], -L[1], fs * 0.7, ink2);
+    return `<path d="M${X(A)} ${Y(A)}A${n22(r)} ${n22(r)} 0 0 ${sweep} ${X(B)} ${Y(B)}" fill="none" stroke="${esc13(ink2)}" stroke-width="${n22(sw * 0.7)}"/>` + texSvg2(lb, L[0], -L[1], fs * 0.7, ink2);
   }
   for (const s of m.sources) {
     const sel = o.sel === s.id, col = sel ? o.accent : ink2;
@@ -22249,7 +22770,7 @@ function render(m, a, o) {
       const base3 = [s.x, s.y || 0], tip = [s.x, (s.y || 0) + s.h];
       front += arrowShape(base3, tip, col, sw * 1.9, k);
       front += texSvg2(s.label || "O", s.x, -(tip[1] + Math.sign(s.h || 1) * 0.75 * k), fs, ink2);
-      if (o.editor && sel) top += `<circle data-h="tip" cx="${X(tip)}" cy="${Y(tip)}" r="${n22(0.42 * k)}" fill="${esc12(o.accent)}" stroke="#fff" stroke-width="${n22(sw * 0.6)}"><title>Drag to change its height</title></circle>`;
+      if (o.editor && sel) top += `<circle data-h="tip" cx="${X(tip)}" cy="${Y(tip)}" r="${n22(0.42 * k)}" fill="${esc13(o.accent)}" stroke="#fff" stroke-width="${n22(sw * 0.6)}"><title>Drag to change its height</title></circle>`;
       const im = a.tr.images[s.id];
       if (m.image.show && im && im.tip && im.tip.pt && !im.far && shown(m.image.step)) {
         const foot = im.foot && im.foot.pt ? im.foot.pt : [im.tip.pt[0], 0];
@@ -22257,22 +22778,22 @@ function render(m, a, o) {
         front += `<g ${imgCls(m.image.step)}>${arrowShape(foot, im.tip.pt, ic, sw * 1.9, k, im.real ? null : `${n22(k * 0.4)} ${n22(k * 0.3)}`)}${texSvg2(m.image.label || "I", im.tip.pt[0], -(im.tip.pt[1] + Math.sign(im.tip.pt[1] - foot[1] || 1) * 0.75 * k), fs, ink2)}</g>`;
       }
     } else if (s.kind === "point") {
-      front += `<circle cx="${n22(s.x)}" cy="${n22(-(s.y || 0))}" r="${n22(0.24 * k)}" fill="${esc12(col)}"/>`;
+      front += `<circle cx="${n22(s.x)}" cy="${n22(-(s.y || 0))}" r="${n22(0.24 * k)}" fill="${esc13(col)}"/>`;
       const im = a.tr.images[s.id];
-      if (m.image.show && im && im.tip && im.tip.pt && !im.far && shown(m.image.step)) front += `<g ${imgCls(m.image.step)}><circle cx="${X(im.tip.pt)}" cy="${Y(im.tip.pt)}" r="${n22(0.24 * k)}" fill="${im.real ? esc12(ink2) : "none"}" stroke="${esc12(ink2)}" stroke-width="${n22(sw * 0.8)}" ${im.real ? "" : `stroke-dasharray="${n22(k * 0.15)} ${n22(k * 0.12)}"`}/>${texSvg2(m.image.label || "I", im.tip.pt[0] + 0.7 * k, -im.tip.pt[1] - 0.3 * k, fs * 0.85, ink2, "start")}</g>`;
+      if (m.image.show && im && im.tip && im.tip.pt && !im.far && shown(m.image.step)) front += `<g ${imgCls(m.image.step)}><circle cx="${X(im.tip.pt)}" cy="${Y(im.tip.pt)}" r="${n22(0.24 * k)}" fill="${im.real ? esc13(ink2) : "none"}" stroke="${esc13(ink2)}" stroke-width="${n22(sw * 0.8)}" ${im.real ? "" : `stroke-dasharray="${n22(k * 0.15)} ${n22(k * 0.12)}"`}/>${texSvg2(m.image.label || "I", im.tip.pt[0] + 0.7 * k, -im.tip.pt[1] - 0.3 * k, fs * 0.85, ink2, "start")}</g>`;
     } else if (s.kind === "beam" || s.kind === "laser") {
       const d = uvec3(s.angle || 0), b = [s.x, s.y || 0];
       if (s.kind === "laser") {
         const n0 = perp2(d), L = 1.4 * k, h = 0.38 * k;
         const c = [sub3(add3(b, mul3(n0, h)), mul3(d, L)), add3(b, mul3(n0, h)), sub3(b, mul3(n0, h)), sub3(sub3(b, mul3(n0, h)), mul3(d, L))];
-        front += `<path d="${c.map((q, i) => (i ? "L" : "M") + X(q) + " " + Y(q)).join("")}Z" fill="${esc12(col)}" fill-opacity=".85"/>`;
+        front += `<path d="${c.map((q, i) => (i ? "L" : "M") + X(q) + " " + Y(q)).join("")}Z" fill="${esc13(col)}" fill-opacity=".85"/>`;
       } else {
         const n0 = perp2(d), A = add3(b, mul3(n0, s.width / 2 + 0.3 * k)), B = add3(b, mul3(n0, -s.width / 2 - 0.3 * k));
-        front += line(A, B, `stroke="${esc12(sel ? o.accent : onSlide(s.color || "#fbbf24", o))}" stroke-opacity=".6" stroke-width="${n22(sw)}" stroke-dasharray="${n22(k * 0.2)} ${n22(k * 0.2)}"`);
+        front += line(A, B, `stroke="${esc13(sel ? o.accent : onSlide(s.color || "#fbbf24", o))}" stroke-opacity=".6" stroke-width="${n22(sw)}" stroke-dasharray="${n22(k * 0.2)} ${n22(k * 0.2)}"`);
       }
       if (o.editor && sel) {
         const q = add3(b, mul3(d, 2.6 * k));
-        top += `<circle data-h="aim" cx="${X(q)}" cy="${Y(q)}" r="${n22(0.4 * k)}" fill="${esc12(o.accent)}" stroke="#fff" stroke-width="${n22(sw * 0.6)}"><title>Drag to aim it</title></circle>`;
+        top += `<circle data-h="aim" cx="${X(q)}" cy="${Y(q)}" r="${n22(0.4 * k)}" fill="${esc13(o.accent)}" stroke="#fff" stroke-width="${n22(sw * 0.6)}"><title>Drag to aim it</title></circle>`;
       }
     }
   }
@@ -22283,7 +22804,7 @@ function arrowShape(a, b, color2, w, k, dash) {
   const u = norm2(sub3(b, a)), L = len3(sub3(b, a));
   if (L < 1e-6) return "";
   const h = Math.min(0.7 * k, L * 0.45), ww = 0.36 * k, base3 = sub3(b, mul3(u, h));
-  return `<path d="M${n22(a[0])} ${n22(-a[1])}L${n22(base3[0])} ${n22(-base3[1])}" stroke="${esc12(color2)}" stroke-width="${n22(w)}"${dash ? ` stroke-dasharray="${dash}"` : ""} fill="none"/><path d="M${n22(b[0])} ${n22(-b[1])}L${n22(base3[0] + perp2(u)[0] * ww)} ${n22(-(base3[1] + perp2(u)[1] * ww))}L${n22(base3[0] - perp2(u)[0] * ww)} ${n22(-(base3[1] - perp2(u)[1] * ww))}Z" fill="${dash ? "none" : esc12(color2)}" stroke="${esc12(color2)}" stroke-width="${n22(w * 0.5)}"/>`;
+  return `<path d="M${n22(a[0])} ${n22(-a[1])}L${n22(base3[0])} ${n22(-base3[1])}" stroke="${esc13(color2)}" stroke-width="${n22(w)}"${dash ? ` stroke-dasharray="${dash}"` : ""} fill="none"/><path d="M${n22(b[0])} ${n22(-b[1])}L${n22(base3[0] + perp2(u)[0] * ww)} ${n22(-(base3[1] + perp2(u)[1] * ww))}L${n22(base3[0] - perp2(u)[0] * ww)} ${n22(-(base3[1] - perp2(u)[1] * ww))}Z" fill="${dash ? "none" : esc13(color2)}" stroke="${esc13(color2)}" stroke-width="${n22(w * 0.5)}"/>`;
 }
 var objRays = (on, steps2) => ["parallel", "center", "focal", "C", "vertex"].map((k, i) => ({ kind: k, on: on.includes(k), step: steps2 ? steps2[k] || 0 : 0 }));
 var T = (key, name50, build) => ({ key, name: name50, build });
@@ -22519,13 +23040,13 @@ function captionSvg(text, X, Y, fs, fill, extra = "") {
       let cur = 0;
       for (const r of texRuns2(p.slice(1, -1))) {
         const target = r.lvl > 0 ? -0.42 : r.lvl < 0 ? 0.25 : 0;
-        spans += `<tspan dy="${n22((target - cur) * fs)}" font-family="${esc12(MATH_FONT2)}" font-size="${n22(r.lvl ? fs * 0.72 : fs)}" font-style="${r.it ? "italic" : "normal"}">${esc12(r.t)}</tspan>`;
+        spans += `<tspan dy="${n22((target - cur) * fs)}" font-family="${esc13(MATH_FONT2)}" font-size="${n22(r.lvl ? fs * 0.72 : fs)}" font-style="${r.it ? "italic" : "normal"}">${esc13(r.t)}</tspan>`;
         cur = target;
       }
       if (cur) spans += `<tspan dy="${n22(-cur * fs)}"></tspan>`;
-    } else spans += `<tspan>${esc12(p)}</tspan>`;
+    } else spans += `<tspan>${esc13(p)}</tspan>`;
   }
-  return `<text${extra} x="${n22(X)}" y="${n22(Y)}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="${n22(fs)}" fill="${esc12(fill)}">${spans}</text>`;
+  return `<text${extra} x="${n22(X)}" y="${n22(Y)}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="${n22(fs)}" fill="${esc13(fill)}">${spans}</text>`;
 }
 function opticsSvg(el, opts = {}) {
   const { m, a } = analyzed(el);
@@ -22570,7 +23091,7 @@ function geometryRuntime() {
   var NAME2 = /^[A-Za-zα-ωΑ-Ω][A-Za-z0-9α-ωΑ-Ω_']*$/;
   var SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
   var SERIF2 = "'Latin Modern Roman', 'Times New Roman', Times, serif";
-  function esc14(s) {
+  function esc15(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
   function n111(v) {
@@ -22966,7 +23487,7 @@ function geometryRuntime() {
     };
     var R2 = { x0: -40, y0: -40, x1: W3 + 40, y1: H2 + 40 };
     var label = o.label || function(tex, x, y, size, color2) {
-      return '<text x="' + n111(x) + '" y="' + n111(y + size * 0.34) + '" text-anchor="middle" font-family="' + SERIF2 + '" font-size="' + size + '" font-style="italic" fill="' + color2 + '">' + esc14(tex) + "</text>";
+      return '<text x="' + n111(x) + '" y="' + n111(y + size * 0.34) + '" text-anchor="middle" font-family="' + SERIF2 + '" font-size="' + size + '" font-style="italic" fill="' + color2 + '">' + esc15(tex) + "</text>";
     };
     var upto = o.upto == null ? objs.length : o.upto, L = { back: "", fill: "", line: "", mark: "", point: "", label: "" };
     var hl = function(name50) {
@@ -23003,7 +23524,7 @@ function geometryRuntime() {
         return isNew && m ? '<g class="pxgm-fade">' + m + "</g>" : m;
       };
       var w = cons ? 1.3 : 2.2, dash = cons ? ' stroke-dasharray="6 5"' : ob.opts.dashed ? ' stroke-dasharray="8 6"' : "";
-      var tag = ' data-name="' + esc14(ob.name) + '"' + (isNew ? dash ? ' class="pxgm-new pxgm-fade"' : ' class="pxgm-new" pathLength="1"' : "");
+      var tag = ' data-name="' + esc15(ob.name) + '"' + (isNew ? dash ? ' class="pxgm-new pxgm-fade"' : ' class="pxgm-new" pathLength="1"' : "");
       var glow = function(d2) {
         return '<path d="' + d2 + '" stroke="' + th.accent + '" stroke-width="' + (w + 7) + '" stroke-opacity="0.35" fill="none" stroke-linecap="round"/>';
       };
@@ -23036,7 +23557,7 @@ function geometryRuntime() {
         L.mark += angleMark(S(v.a), S(v.b), S(v.c), v.deg, colorOf(ob, th, th.red), th, tag, h, halo, ob);
       } else if (v.d != null) {
         var at = distAt(S(v.p), S(v.q));
-        L.mark += "<text" + tag + ' x="' + n111(at.x) + '" y="' + n111(at.y + 5) + '" text-anchor="middle" font-family="' + SANS + '" font-size="15" fill="' + colorOf(ob, th, th.red) + '"' + halo + ">" + esc14((ob.opts.label && ob.opts.label !== true ? ob.opts.label : ob.args[0] + ob.args[1]) + " = " + v.d.toFixed(2)) + "</text>";
+        L.mark += "<text" + tag + ' x="' + n111(at.x) + '" y="' + n111(at.y + 5) + '" text-anchor="middle" font-family="' + SANS + '" font-size="15" fill="' + colorOf(ob, th, th.red) + '"' + halo + ">" + esc15((ob.opts.label && ob.opts.label !== true ? ob.opts.label : ob.args[0] + ob.args[1]) + " = " + v.d.toFixed(2)) + "</text>";
       } else if (isPoint(v)) {
         var sp = S(v), free = ob.cmd === "Point", glide = ob.cmd === "PointOn";
         var pc = colorOf(ob, th, free ? th.blue : glide ? th.green : th.ink);
@@ -23048,7 +23569,7 @@ function geometryRuntime() {
         }
       }
     });
-    var cap = o.caption ? '<text x="' + n111(W3 / 2) + '" y="' + n111(H2 - 14) + '" text-anchor="middle" font-family="' + SANS + '" font-size="18" fill="' + th.ink + '"' + halo + ">" + esc14(o.caption) + "</text>" : "";
+    var cap = o.caption ? '<text x="' + n111(W3 / 2) + '" y="' + n111(H2 - 14) + '" text-anchor="middle" font-family="' + SANS + '" font-size="18" fill="' + th.ink + '"' + halo + ">" + esc15(o.caption) + "</text>" : "";
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n111(W3) + " " + n111(H2) + '" preserveAspectRatio="xMidYMid meet"' + (o.standalone ? ' width="' + n111(W3) + '" height="' + n111(H2) + '"' : "") + ' style="display:block;width:100%;height:100%;overflow:hidden">' + L.back + "<g>" + L.fill + "</g><g>" + L.line + "</g><g>" + L.mark + "</g><g>" + L.point + '</g><g style="pointer-events:none">' + L.label + "</g>" + cap + "</svg>";
   }
   function backdrop(F3, th, o) {
@@ -23112,7 +23633,7 @@ function geometryRuntime() {
     }
     var t = angleAt(a, b, c).t, text = deg.toFixed(1) + "°";
     if (ob.opts.label && ob.opts.label !== true) text = ob.opts.label + " = " + text;
-    return out + '<text x="' + n111(t.x) + '" y="' + n111(t.y + 5) + '" text-anchor="middle" font-family="' + SANS + '" font-size="15" font-weight="600" fill="' + col + '"' + halo + ">" + esc14(text) + "</text>";
+    return out + '<text x="' + n111(t.x) + '" y="' + n111(t.y + 5) + '" text-anchor="middle" font-family="' + SANS + '" font-size="15" font-weight="600" fill="' + col + '"' + halo + ">" + esc15(text) + "</text>";
   }
   function hit(objs, vals, o, sx, sy, upto) {
     var F3 = frame3(o), m = P2(sx, sy), out = [];
@@ -23295,7 +23816,7 @@ var GEO = geometryRuntime();
 
 // client/src/utils/geometryDiagram.js
 var GEOMETRY_SIZE = { w: 640, h: 400 };
-var esc13 = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+var esc14 = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 var n23 = (v) => String(Math.round(v * 100) / 100);
 var num9 = (v, lo, hi, d) => Number.isFinite(+v) ? Math.max(lo, Math.min(hi, +v)) : d;
 function geometryModel(el) {
@@ -23349,10 +23870,10 @@ function stepsPerLine(objs, start) {
 }
 function labelBox(tex, x, y, size, color2, inner) {
   const w = Math.max(28, tex.length * size * 0.9), h = size * 2;
-  return `<foreignObject x="${n23(x - w / 2)}" y="${n23(y - h / 2)}" width="${n23(w)}" height="${n23(h)}" pointer-events="none" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1;font-size:${n23(size / 1.21)}px;color:${esc13(color2)}">${inner}</div></foreignObject>`;
+  return `<foreignObject x="${n23(x - w / 2)}" y="${n23(y - h / 2)}" width="${n23(w)}" height="${n23(h)}" pointer-events="none" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1;font-size:${n23(size / 1.21)}px;color:${esc14(color2)}">${inner}</div></foreignObject>`;
 }
 function geometryLabeler(labels) {
-  if (labels === "deck") return (tex, x, y, size, color2) => labelBox(tex, x, y, size, color2, `<span data-math-latex="${esc13(tex)}" style="font-family:${esc13(MATH_FONT)}">${texLiteHtml(tex)}</span>`);
+  if (labels === "deck") return (tex, x, y, size, color2) => labelBox(tex, x, y, size, color2, `<span data-math-latex="${esc14(tex)}" style="font-family:${esc14(MATH_FONT)}">${texLiteHtml(tex)}</span>`);
   if (typeof labels === "function") return (tex, x, y, size, color2) => labelBox(tex, x, y, size, color2, labels(tex));
   return (tex, x, y, size, color2) => texSvg(tex, x, y, size, color2);
 }
@@ -23380,7 +23901,7 @@ function geometrySvg(el, opts = {}) {
 }
 function placeholder(m, msg, opts) {
   const dark = m.theme === "dark", W3 = m.W, H2 = m.H, c = dark ? "#f5a524" : "#b45309";
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W3} ${H2}"${opts.standalone ? ` width="${W3}" height="${H2}"` : ""} style="display:block;width:100%;height:100%"><rect x="2" y="2" width="${W3 - 4}" height="${H2 - 4}" rx="10" fill="none" stroke="${c}" stroke-dasharray="7 5"/><text x="${W3 / 2}" y="${H2 / 2 - 8}" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600" fill="${c}">Geometry</text><text x="${W3 / 2}" y="${H2 / 2 + 18}" text-anchor="middle" font-family="sans-serif" font-size="13" fill="${dark ? "#e7ebf3" : "#333"}">${esc13(msg.length > 80 ? msg.slice(0, 79) + "…" : msg)}</text></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W3} ${H2}"${opts.standalone ? ` width="${W3}" height="${H2}"` : ""} style="display:block;width:100%;height:100%"><rect x="2" y="2" width="${W3 - 4}" height="${H2 - 4}" rx="10" fill="none" stroke="${c}" stroke-dasharray="7 5"/><text x="${W3 / 2}" y="${H2 / 2 - 8}" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600" fill="${c}">Geometry</text><text x="${W3 / 2}" y="${H2 / 2 + 18}" text-anchor="middle" font-family="sans-serif" font-size="13" fill="${dark ? "#e7ebf3" : "#333"}">${esc14(msg.length > 80 ? msg.slice(0, 79) + "…" : msg)}</text></svg>`;
 }
 function fitView(objs, vals, W3 = GEOMETRY_SIZE.w, H2 = GEOMETRY_SIZE.h) {
   const xs = [], ys = [];
@@ -23426,7 +23947,7 @@ function geometryDeckHtml(el) {
   if (p.errors.length) return { id, attrs: "", svg: geometrySvg(el) };
   const plan = geometryPlan(m, p.objs);
   const cfg = { script: GEO.serialize(p.objs), view: m.view, W: m.W, H: m.H, dark: m.theme === "dark", axes: m.axes, grid: m.grid, plan };
-  return { id, attrs: ` data-gm="${id}" data-gm-config="${esc13(JSON.stringify(cfg))}"`, svg: geometrySvg(el, { step: 0, labels: "deck" }) };
+  return { id, attrs: ` data-gm="${id}" data-gm-config="${esc14(JSON.stringify(cfg))}"`, svg: geometrySvg(el, { step: 0, labels: "deck" }) };
 }
 var GEOMETRY_CSS = [
   ".pxgm-new[pathLength]{stroke-dasharray:1;animation:pxgm-draw .9s ease-in-out both}",
@@ -23435,9 +23956,9 @@ var GEOMETRY_CSS = [
   "@keyframes pxgm-fade{from{opacity:0}to{opacity:1}}",
   "@media (prefers-reduced-motion:reduce){.pxgm-new,.pxgm-fade{animation:none}}"
 ].join("\n");
-var deckScript3 = null;
+var deckScript4 = null;
 function geometryDeckScript() {
-  if (!deckScript3) deckScript3 = `
+  if (!deckScript4) deckScript4 = `
     (function() {
       var G = (${geometryRuntime.toString()})();
       var css = document.createElement('style');
@@ -23485,7 +24006,7 @@ function geometryDeckScript() {
       sync();
     })();
 `;
-  return deckScript3;
+  return deckScript4;
 }
 var GEOMETRY_TEMPLATES = [
   { key: "euclid", name: "Euclid I.1: an equilateral triangle", script: `A = Point(-2, -1.5)
@@ -23723,7 +24244,7 @@ function periodicRuntime(ROWS) {
   var SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
   var MONO = "Menlo, Consolas, monospace";
   var NS = "http://www.w3.org/2000/svg";
-  function esc14(s) {
+  function esc15(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
   function n111(v) {
@@ -24102,15 +24623,15 @@ function periodicRuntime(ROWS) {
     return w > max ? Math.max(min || 5, fs * max / w) : fs;
   }
   function text(x, y, s, a) {
-    return '<text x="' + n111(x) + '" y="' + n111(y) + '"' + (a || "") + ">" + esc14(s) + "</text>";
+    return '<text x="' + n111(x) + '" y="' + n111(y) + '"' + (a || "") + ">" + esc15(s) + "</text>";
   }
   function supText(x, y, runs, fs, a, sep) {
     var out = "", down = false;
     runs.forEach(function(r, i) {
-      out += "<tspan" + (down ? ' dy="' + n111(fs * 0.38) + '"' : "") + ">" + esc14((i && sep ? sep : "") + r[0]) + "</tspan>";
+      out += "<tspan" + (down ? ' dy="' + n111(fs * 0.38) + '"' : "") + ">" + esc15((i && sep ? sep : "") + r[0]) + "</tspan>";
       down = false;
       if (r[1]) {
-        out += '<tspan dy="' + n111(-fs * 0.38) + '" font-size="' + n111(fs * 0.7) + '">' + esc14(r[1]) + "</tspan>";
+        out += '<tspan dy="' + n111(-fs * 0.38) + '" font-size="' + n111(fs * 0.7) + '">' + esc15(r[1]) + "</tspan>";
         down = true;
       }
     });
@@ -24147,7 +24668,7 @@ function periodicRuntime(ROWS) {
   function tileSvg(t, s, v, th, o) {
     var z = t.z, e = EL[z], lk = look(z, v, s, th);
     var a = ' data-pt-z="' + z + '" transform="translate(' + t.x + " " + t.y + ')"' + (dimmed(z, v, s, o.key) ? ' opacity="0.22"' : "");
-    if (o.mode === "deck") a += ' tabindex="' + (z === o.tab ? 0 : -1) + '" role="button" aria-label="' + esc14(e.name + ", " + z) + '" style="cursor:pointer;outline:none;transition:opacity .18s"';
+    if (o.mode === "deck") a += ' tabindex="' + (z === o.tab ? 0 : -1) + '" role="button" aria-label="' + esc15(e.name + ", " + z) + '" style="cursor:pointer;outline:none;transition:opacity .18s"';
     else if (o.mode === "canvas") a += ' style="cursor:pointer;transition:opacity .18s"';
     var h = "<g" + a + '><rect width="60" height="60" rx="6" fill="' + lk.fill + '"' + (lk.fillOp === 0 ? ' fill-opacity="0"' : "");
     h += lk.dash ? ' stroke="' + lk.stroke + '" stroke-dasharray="3 2"/>' : ' stroke="' + th.fg + '" stroke-opacity="' + th.edge + '"/>';
@@ -24225,7 +24746,7 @@ function periodicRuntime(ROWS) {
     var x0 = 128, x1 = 364, runs = configRuns(z);
     var note = e.note ? " (" + e.note + ")" : "";
     var cfs = fit(runsW(runs, 13, 0.6, " ") + textW4(note, 10, 0.55), 236, 13, 7);
-    h += supText(x0, 25, runs, cfs, ' font-family="' + MONO + '" fill="' + th.fg + '"', " ").replace("</text>", note ? '<tspan dy="' + (runs[runs.length - 1][1] ? n111(cfs * 0.38) : 0) + '" font-family="' + SANS + '" font-size="' + n111(cfs * 0.75) + '" fill="' + th.muted + '">' + esc14(note) + "</tspan></text>" : "</text>");
+    h += supText(x0, 25, runs, cfs, ' font-family="' + MONO + '" fill="' + th.fg + '"', " ").replace("</text>", note ? '<tspan dy="' + (runs[runs.length - 1][1] ? n111(cfs * 0.38) : 0) + '" font-family="' + SANS + '" font-size="' + n111(cfs * 0.75) + '" fill="' + th.muted + '">' + esc15(note) + "</tspan></text>" : "</text>");
     factRows(e).forEach(function(r, i) {
       var y = 48 + i * 16, hl = prop && (prop.key === r[0] || prop.key === "massNum" && r[0] === "mass");
       var col = hl ? th.accent : th.muted, vcol = hl ? th.accent : th.fg;
@@ -24504,7 +25025,7 @@ function periodicRuntime(ROWS) {
     h += '<rect data-pt-cloud data-n="' + s.n + '" data-l="' + s.l + '" data-e="' + s.e + '" data-x="' + n111(at.x + A.x) + '" data-y="' + n111(at.y + A.y) + '" data-w="' + n111(A.w) + '" data-h="' + n111(A.h) + '" x="' + n111(A.x) + '" y="' + n111(A.y) + '" width="' + n111(A.w) + '" height="' + n111(A.h) + '" fill="none"/>';
     cells.forEach(function(c) {
       var lab = ANG[s.l][c.m].lab, occ = c.occ === 2 ? " ↑↓" : c.occ === 1 ? " ↑" : "";
-      h += '<text x="' + n111(A.x + c.x + c.w / 2) + '" y="' + n111(A.y + c.y + c.h + 10) + '" text-anchor="middle" font-family="' + MONO + '" font-size="10" fill="' + (c.occ ? th.fg : th.muted) + '">' + esc14(lab[0]) + (lab[1] ? '<tspan dy="2.5" font-size="7.5">' + esc14(lab[1]) + '</tspan><tspan dy="-2.5">' + esc14(occ) + "</tspan>" : esc14(occ)) + "</text>";
+      h += '<text x="' + n111(A.x + c.x + c.w / 2) + '" y="' + n111(A.y + c.y + c.h + 10) + '" text-anchor="middle" font-family="' + MONO + '" font-size="10" fill="' + (c.occ ? th.fg : th.muted) + '">' + esc15(lab[0]) + (lab[1] ? '<tspan dy="2.5" font-size="7.5">' + esc15(lab[1]) + '</tspan><tspan dy="-2.5">' + esc15(occ) + "</tspan>" : esc15(occ)) + "</text>";
     });
     return h;
   }
@@ -24519,7 +25040,7 @@ function periodicRuntime(ROWS) {
           h += text(x, y, it.label, ' font-size="11" fill="' + th.muted + '" font-style="italic"');
           return;
         }
-        h += "<g" + (o.mode === "deck" ? ' data-pt-key="' + esc14(it.key) + '" style="cursor:pointer"' : "") + ">";
+        h += "<g" + (o.mode === "deck" ? ' data-pt-key="' + esc15(it.key) + '" style="cursor:pointer"' : "") + ">";
         h += '<rect x="' + n111(x - 3) + '" y="' + n111(y - 12) + '" width="' + n111(f.w + 6) + '" height="16" fill="' + th.surface + '" fill-opacity="0"' + (on ? ' stroke="' + th.accent + '" rx="4"' : "") + "/>";
         h += '<rect x="' + n111(x) + '" y="' + n111(y - 9) + '" width="10" height="10" rx="2" fill="' + hsl(it.hue, th.strongS, th.strongL) + '"/>';
         h += text(x + 15, y, it.label, ' font-size="11" fill="' + th.fg + '"') + "</g>";
@@ -24555,7 +25076,7 @@ function periodicRuntime(ROWS) {
     var x = L.ox - 17, y0 = L.ty0, y1 = L.ty1, my = (y0 + y1) / 2, th2 = Math.min(tw, y1 - y0 - 40), vfs = fit(tw - 16, th2 - 16, fs, 7);
     h += '<line x1="' + n111(x) + '" y1="' + n111(y0) + '" x2="' + n111(x) + '" y2="' + n111(my - th2 / 2) + '"' + a + '/><line x1="' + n111(x) + '" y1="' + n111(my + th2 / 2) + '" x2="' + n111(x) + '" y2="' + n111(y1) + '"' + a + "/>";
     h += t.up ? head(x, y0 - 2, 0, -1) : head(x, y1 + 2, 0, 1);
-    h += '<text transform="translate(' + n111(x + 4.2) + " " + n111(my) + ') rotate(-90)" text-anchor="middle" font-size="' + n111(vfs) + '" font-weight="600" fill="' + th.accent + '">' + esc14(label) + "</text>";
+    h += '<text transform="translate(' + n111(x + 4.2) + " " + n111(my) + ') rotate(-90)" text-anchor="middle" font-size="' + n111(vfs) + '" font-weight="600" fill="' + th.accent + '">' + esc15(label) + "</text>";
     return h;
   }
   function render2(s, o) {
@@ -24589,7 +25110,7 @@ function periodicRuntime(ROWS) {
     if (L.card) h += '<g data-pt-card transform="translate(' + L.card.x + " " + L.card.y + ')">' + cardSvg(shown, s, v, th, ro, L.card, L.card) + "</g>";
     if (L.legend) h += "<g data-pt-legend>" + legendSvg(L, s, v, th, ro, shown) + "</g>";
     var vb = L.vb, size = o.standalone ? ' width="' + n111(vb.w) + '" height="' + n111(vb.h) + '"' : "";
-    return '<svg xmlns="' + NS + '" viewBox="' + n111(vb.x) + " " + n111(vb.y) + " " + n111(vb.w) + " " + n111(vb.h) + '" preserveAspectRatio="xMidYMid meet"' + size + ' role="group" aria-label="Periodic table" font-family="' + esc14(SANS) + '" style="width:100%;height:100%;display:block;overflow:visible">' + h + "</svg>";
+    return '<svg xmlns="' + NS + '" viewBox="' + n111(vb.x) + " " + n111(vb.y) + " " + n111(vb.w) + " " + n111(vb.h) + '" preserveAspectRatio="xMidYMid meet"' + size + ' role="group" aria-label="Periodic table" font-family="' + esc15(SANS) + '" style="width:100%;height:100%;display:block;overflow:visible">' + h + "</svg>";
   }
   var live = [], escOn = false;
   function attach(root, el, opts) {
@@ -24942,9 +25463,9 @@ function periodicDeckHtml(el) {
   const id = String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "");
   return { id, attrs: ` data-pt="${id}" data-pt-config="${escAttr(JSON.stringify(s))}"`, svg: PT.render(s, { mode: "deck" }) };
 }
-var deckScript4 = null;
+var deckScript5 = null;
 function periodicDeckScript() {
-  if (!deckScript4) deckScript4 = `
+  if (!deckScript5) deckScript5 = `
     (function() {
       var PT = (${periodicRuntime.toString()})(${JSON.stringify(PERIODIC_ROWS)});
       var items = [];
@@ -24978,7 +25499,7 @@ function periodicDeckScript() {
       sync();
     })();
 `;
-  return deckScript4;
+  return deckScript5;
 }
 
 // client/src/utils/sphericalHarmonics.js
@@ -26849,9 +27370,9 @@ function runtimeJs() {
   if (!runtimeSource2) runtimeSource2 = `var HV = (${harmonicsRuntime.toString()})((${harmonicsCore.toString()})());`;
   return runtimeSource2;
 }
-var deckScript5 = null;
+var deckScript6 = null;
 function harmonicsDeckScript() {
-  if (!deckScript5) deckScript5 = `
+  if (!deckScript6) deckScript6 = `
     (function() {
       ${runtimeJs()}
       var items = [];
@@ -26894,7 +27415,7 @@ function harmonicsDeckScript() {
       sync(false);
     })();
 `;
-  return deckScript5;
+  return deckScript6;
 }
 
 // client/src/utils/svgLabels.js
@@ -27288,7 +27809,7 @@ function pollStepMarkers(slide, live) {
   return html;
 }
 function pollMarkup(poll, view) {
-  const esc14 = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const esc15 = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const v = view || {};
   const state = v.state || "static";
   const numeric = poll.kind === "number";
@@ -27335,15 +27856,15 @@ function pollMarkup(poll, view) {
     const right = marked && poll.correct.indexOf(i) >= 0;
     const share = counting ? Math.round(100 * (v.counts[i] || 0) / total) : 0;
     const dim = state === "revealed" && marked && !right || winner >= 0 && winner !== i ? "opacity:0.5;" : "";
-    const to = poll.goTo && poll.goTo[i] ? ' data-go="' + esc14(poll.goTo[i]) + '"' : "";
-    return '<div class="pp-poll-option"' + (right ? " data-correct" : "") + (winner === i ? " data-winner" : "") + to + ' style="position:relative;display:flex;align-items:center;gap:0.6em;padding:0.3em 0.55em;border:2px solid ' + (right ? good : winner === i ? accent : line) + ";border-radius:0.45em;overflow:hidden;" + (to ? "cursor:pointer;" : "") + dim + '">' + (counting ? '<i style="position:absolute;left:0;top:0;bottom:0;width:' + share + "%;background:color-mix(in srgb, " + (right ? good : accent) + ' 30%, transparent)"></i>' : "") + '<b style="position:relative;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;border:2px solid ' + (right ? good : accent) + ';font-size:0.68em;line-height:1">' + (right ? "✓" : "ABCDEFGHIJ".charAt(i)) + '</b><span style="position:relative;flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.25">' + esc14(text) + "</span>" + (counting ? '<span class="pp-poll-share" style="position:relative;flex:none;font-weight:700;font-variant-numeric:tabular-nums">' + share + "%</span>" : "") + (to ? '<span class="pp-poll-arrow" aria-hidden="true" style="position:relative;flex:none;font-weight:700;color:' + accent + '">' + (winner === i ? "Next →" : "→") + "</span>" : "") + "</div>";
+    const to = poll.goTo && poll.goTo[i] ? ' data-go="' + esc15(poll.goTo[i]) + '"' : "";
+    return '<div class="pp-poll-option"' + (right ? " data-correct" : "") + (winner === i ? " data-winner" : "") + to + ' style="position:relative;display:flex;align-items:center;gap:0.6em;padding:0.3em 0.55em;border:2px solid ' + (right ? good : winner === i ? accent : line) + ";border-radius:0.45em;overflow:hidden;" + (to ? "cursor:pointer;" : "") + dim + '">' + (counting ? '<i style="position:absolute;left:0;top:0;bottom:0;width:' + share + "%;background:color-mix(in srgb, " + (right ? good : accent) + ' 30%, transparent)"></i>' : "") + '<b style="position:relative;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;border:2px solid ' + (right ? good : accent) + ';font-size:0.68em;line-height:1">' + (right ? "✓" : "ABCDEFGHIJ".charAt(i)) + '</b><span style="position:relative;flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.25">' + esc15(text) + "</span>" + (counting ? '<span class="pp-poll-share" style="position:relative;flex:none;font-weight:700;font-variant-numeric:tabular-nums">' + share + "%</span>" : "") + (to ? '<span class="pp-poll-arrow" aria-hidden="true" style="position:relative;flex:none;font-weight:700;color:' + accent + '">' + (winner === i ? "Next →" : "→") + "</span>" : "") + "</div>";
   }).join("");
   const chart = () => {
     const stats = v.stats;
     const drawn = !!stats && (shown || state === "editor");
     if (!drawn && !running && state !== "editor") {
       const text = marked ? "Answer: " + amount(poll.answer) : "Answer with a number from " + amount(poll.min) + " to " + amount(poll.max);
-      return '<div class="pp-poll-range" style="padding:0.6em 0.7em;border:2px solid ' + (marked ? good : line) + ';border-radius:0.45em;text-align:left">' + esc14(text) + "</div>";
+      return '<div class="pp-poll-range" style="padding:0.6em 0.7em;border:2px solid ' + (marked ? good : line) + ';border-radius:0.45em;text-align:left">' + esc15(text) + "</div>";
     }
     const bins = drawn ? stats.bins : [];
     const lo = bins.length ? bins[0].from : poll.min;
@@ -27353,17 +27874,17 @@ function pollMarkup(poll, view) {
     const bars = bins.map((b) => '<i class="pp-poll-bin" data-count="' + b.count + '" style="position:absolute;bottom:0;left:calc(' + at(b.from) + "% + 1px);width:calc(" + (at(b.to) - at(b.from)) + "% - 2px);height:" + Math.round(84 * b.count / tallest) + "%;background:color-mix(in srgb, " + accent + " 60%, transparent);border-radius:0.2em 0.2em 0 0" + (v.sample ? ";opacity:0.45" : "") + '"></i>').join("");
     const middle = !drawn ? '<span style="position:absolute;left:0;right:0;top:35%;text-align:center;font-size:0.8em;opacity:0.6">' + (poll.showResults === "closed" && state === "open" ? "Answers show when voting closes" : "") + "</span>" : "";
     const right = marked ? at(poll.answer) : 0;
-    const mark = marked ? '<span data-correct style="position:absolute;top:0;bottom:0;left:' + right + "%;border-left:3px solid " + good + '"><b style="position:absolute;top:0;' + (right > 70 ? "right:0.45em" : "left:0.3em") + ";white-space:nowrap;color:" + good + ';font-size:0.75em;line-height:1.2">✓ ' + esc14(amount(poll.answer)) + "</b></span>" : "";
-    return '<div class="pp-poll-chart" style="position:relative;flex:1;min-height:3em;border-bottom:2px solid ' + line + '">' + bars + middle + mark + '</div><div class="pp-poll-axis" style="display:flex;justify-content:space-between;font-size:0.6em;line-height:1.2;opacity:0.7"><span>' + esc14(amount(poll.min)) + "</span><span>" + esc14(amount(poll.max)) + "</span></div>";
+    const mark = marked ? '<span data-correct style="position:absolute;top:0;bottom:0;left:' + right + "%;border-left:3px solid " + good + '"><b style="position:absolute;top:0;' + (right > 70 ? "right:0.45em" : "left:0.3em") + ";white-space:nowrap;color:" + good + ';font-size:0.75em;line-height:1.2">✓ ' + esc15(amount(poll.answer)) + "</b></span>" : "";
+    return '<div class="pp-poll-chart" style="position:relative;flex:1;min-height:3em;border-bottom:2px solid ' + line + '">' + bars + middle + mark + '</div><div class="pp-poll-axis" style="display:flex;justify-content:space-between;font-size:0.6em;line-height:1.2;opacity:0.7"><span>' + esc15(amount(poll.min)) + "</span><span>" + esc15(amount(poll.max)) + "</span></div>";
   };
-  const instead = (text) => '<div class="pp-poll-range" style="padding:0.6em 0.7em;border:2px solid ' + line + ';border-radius:0.45em;text-align:left">' + esc14(text) + "</div>";
-  const note = (text) => '<span class="pp-poll-note" style="position:absolute;left:0;right:0;top:35%;text-align:center;font-size:0.8em;opacity:0.6">' + esc14(text) + "</span>";
+  const instead = (text) => '<div class="pp-poll-range" style="padding:0.6em 0.7em;border:2px solid ' + line + ';border-radius:0.45em;text-align:left">' + esc15(text) + "</div>";
+  const note = (text) => '<span class="pp-poll-note" style="position:absolute;left:0;right:0;top:35%;text-align:center;font-size:0.8em;opacity:0.6">' + esc15(text) + "</span>";
   const held = state === "open" && poll.showResults === "closed";
   const ratings = () => {
     const points = [];
     for (let n = poll.min; n <= poll.max; n++) points.push(n);
     const given = v.values && (shown || state === "editor") ? v.values : null;
-    const ends = poll.lowLabel || poll.highLabel ? '<div class="pp-poll-ends" style="display:flex;justify-content:space-between;gap:1em;font-size:0.62em;line-height:1.25;opacity:0.75;text-align:left"><span>' + esc14(poll.lowLabel) + '</span><span style="text-align:right">' + esc14(poll.highLabel) + "</span></div>" : "";
+    const ends = poll.lowLabel || poll.highLabel ? '<div class="pp-poll-ends" style="display:flex;justify-content:space-between;gap:1em;font-size:0.62em;line-height:1.25;opacity:0.75;text-align:left"><span>' + esc15(poll.lowLabel) + '</span><span style="text-align:right">' + esc15(poll.highLabel) + "</span></div>" : "";
     if (!given && !running && state !== "editor") {
       return '<div class="pp-poll-scale" style="display:flex;gap:0.45em">' + points.map((n) => '<b style="display:flex;flex:1;align-items:center;justify-content:center;max-width:2.6em;height:2.6em;border:2px solid ' + accent + ';border-radius:0.5em">' + n + "</b>").join("") + "</div>" + ends;
     }
@@ -27388,7 +27909,7 @@ function pollMarkup(poll, view) {
       for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) % 100003;
       return h;
     };
-    const spans = list.map((w, i) => ({ w, em: Math.min(sizes[i] * scale, width / Math.max(1, w.word.length * 0.62 * size)), key: mix(w.word) })).sort((a, b) => a.key - b.key).map((x) => '<span class="pp-poll-word" data-count="' + x.w.count + '" style="font-size:' + Math.round(x.em * 100) / 100 + "em;font-weight:700;line-height:1.2;max-width:100%;overflow-wrap:anywhere;color:" + colors[x.key % colors.length] + (v.sample ? ";opacity:0.45" : "") + '">' + esc14(x.w.word) + "</span>").join("");
+    const spans = list.map((w, i) => ({ w, em: Math.min(sizes[i] * scale, width / Math.max(1, w.word.length * 0.62 * size)), key: mix(w.word) })).sort((a, b) => a.key - b.key).map((x) => '<span class="pp-poll-word" data-count="' + x.w.count + '" style="font-size:' + Math.round(x.em * 100) / 100 + "em;font-weight:700;line-height:1.2;max-width:100%;overflow-wrap:anywhere;color:" + colors[x.key % colors.length] + (v.sample ? ";opacity:0.45" : "") + '">' + esc15(x.w.word) + "</span>").join("");
     const empty = !list.length ? note(held ? "Words show when voting closes" : "Waiting for words") : "";
     return '<div class="pp-poll-cloud" style="position:relative;flex:1;min-height:3.5em;overflow:hidden;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:baseline;column-gap:0.7em;row-gap:0.1em;text-align:center">' + spans + empty + "</div>";
   };
@@ -27397,7 +27918,7 @@ function pollMarkup(poll, view) {
     if (!list.length && !running && state !== "editor") return instead("Ask questions from your phone during Live Present");
     const box = v.box || [800, 340];
     const fits = Math.max(1, Math.floor((box[1] - 4.4 * size) / (2 * size)));
-    const items = list.slice(0, fits).map((q) => '<li class="pp-qa-item" style="display:flex;align-items:baseline;gap:0.6em;margin:0;padding:0.2em 0.55em;border:2px solid ' + line + ";border-radius:0.45em;text-align:left" + (v.sample ? ";opacity:0.45" : "") + '"><b style="flex:none;min-width:2.4em;font-size:0.75em;color:' + accent + ';font-variant-numeric:tabular-nums">▲ ' + (q.votes || 0) + '</b><span style="flex:1;min-width:0;font-size:0.82em;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere">' + esc14(q.text) + "</span></li>").join("");
+    const items = list.slice(0, fits).map((q) => '<li class="pp-qa-item" style="display:flex;align-items:baseline;gap:0.6em;margin:0;padding:0.2em 0.55em;border:2px solid ' + line + ";border-radius:0.45em;text-align:left" + (v.sample ? ";opacity:0.45" : "") + '"><b style="flex:none;min-width:2.4em;font-size:0.75em;color:' + accent + ';font-variant-numeric:tabular-nums">▲ ' + (q.votes || 0) + '</b><span style="flex:1;min-width:0;font-size:0.82em;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere">' + esc15(q.text) + "</span></li>").join("");
     const more = list.length > fits ? '<div class="pp-qa-more" style="font-size:0.65em;opacity:0.7;text-align:left">+ ' + (list.length - fits) + " more</div>" : "";
     return '<div class="pp-qa" style="position:relative;flex:1;min-height:3em;overflow:hidden;display:flex;flex-direction:column;gap:0.3em"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.3em">' + items + "</ul>" + more + (list.length ? "" : note("Questions show here as they come in")) + "</div>";
   };
@@ -27419,12 +27940,12 @@ function pollMarkup(poll, view) {
     const x = (q) => left + q / n * (W3 - left - right);
     const y = (p) => top + (1 - (p - poll.min) / (poll.max - poll.min)) * (H2 - top - bottom);
     const step = (list, color2, dashed) => list.length ? '<path d="' + list.map((p, i) => (i ? "L" : "M") + x(i) + " " + y(p) + "L" + x(i + 1) + " " + y(p)).join("") + '" fill="none" stroke="' + color2 + '" stroke-width="' + (dashed ? 2 : 3.5) + '"' + (dashed ? ' stroke-dasharray="6 5"' : "") + ' stroke-linejoin="round"/>' : "";
-    const level2 = (p, color2, text, above) => typeof p === "number" ? '<line x1="' + left + '" x2="' + (W3 - right) + '" y1="' + y(p) + '" y2="' + y(p) + '" stroke="' + color2 + '" stroke-width="1.5" stroke-dasharray="2 4"/><text x="' + (W3 - right - 4) + '" y="' + (y(p) + (above ? -5 : 15)) + '" text-anchor="end" font-size="14" font-weight="700" fill="' + color2 + '">' + esc14(text) + "</text>" : "";
+    const level2 = (p, color2, text, above) => typeof p === "number" ? '<line x1="' + left + '" x2="' + (W3 - right) + '" y1="' + y(p) + '" y2="' + y(p) + '" stroke="' + color2 + '" stroke-width="1.5" stroke-dasharray="2 4"/><text x="' + (W3 - right - 4) + '" y="' + (y(p) + (above ? -5 : 15)) + '" text-anchor="end" font-size="14" font-weight="700" fill="' + color2 + '">' + esc15(text) + "</text>" : "";
     const demand = "#1c7ed6";
     const supply = "#e8590c";
     const price = typeof m.price === "number" ? m.price : null;
     const eq = revealed && typeof m.eqPrice === "number" ? m.eqPrice : null;
-    const axis = '<g stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" fill="none"><path d="M' + left + " " + top + "V" + (H2 - bottom) + "H" + (W3 - right) + '"/></g><g fill="currentColor" fill-opacity="0.7" font-size="13"><text x="' + (left - 6) + '" y="' + (y(poll.max) + 10) + '" text-anchor="end">' + esc14(amount(poll.max)) + '</text><text x="' + (left - 6) + '" y="' + y(poll.min) + '" text-anchor="end">' + esc14(amount(poll.min)) + '</text><text x="' + x(n) + '" y="' + (H2 - 8) + '" text-anchor="end">' + n + " units</text></g>";
+    const axis = '<g stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" fill="none"><path d="M' + left + " " + top + "V" + (H2 - bottom) + "H" + (W3 - right) + '"/></g><g fill="currentColor" fill-opacity="0.7" font-size="13"><text x="' + (left - 6) + '" y="' + (y(poll.max) + 10) + '" text-anchor="end">' + esc15(amount(poll.max)) + '</text><text x="' + (left - 6) + '" y="' + y(poll.min) + '" text-anchor="end">' + esc15(amount(poll.min)) + '</text><text x="' + x(n) + '" y="' + (H2 - 8) + '" text-anchor="end">' + n + " units</text></g>";
     const key = '<div class="pp-market-key" style="display:flex;flex-wrap:wrap;gap:1em;font-size:0.6em;line-height:1.3;text-align:left"><span style="color:' + demand + ';font-weight:700">Demand (bids)</span><span style="color:' + supply + ';font-weight:700">Supply (asks)</span>' + (revealed ? '<span style="opacity:0.75">Dashed: true values and costs</span>' : "") + "</div>";
     return '<div class="pp-market" style="flex:1;min-height:5em;display:flex;flex-direction:column;gap:0.2em' + (v.sample ? ";opacity:0.55" : "") + '"><svg viewBox="0 0 ' + W3 + " " + H2 + '" preserveAspectRatio="xMidYMid meet" style="flex:1;min-height:0;width:100%" role="img" aria-label="Supply and demand">' + axis + step(values, demand, true) + step(costs, supply, true) + step(bids, demand) + step(asks2, supply) + level2(price, "currentColor", "Price " + cash(price || 0), !(eq > price)) + level2(eq, "#1f9d63", "Equilibrium " + cash(eq || 0), price !== null && eq > price) + "</svg>" + key + "</div>";
   };
@@ -27463,10 +27984,10 @@ function pollMarkup(poll, view) {
   else if (state === "editor" && rated) parts = ["Ratings show here in Live Present"];
   else if (state === "editor") parts = [poll.goTo ? "The winning answer’s slide shows next" : "Votes show here in Live Present", poll.multiple ? "several answers allowed" : "", numeric ? "from " + amount(poll.min) + " to " + amount(poll.max) : ""];
   else if (poll.goTo && state === "static" && !v.viewerUrl) parts = ["Click an answer to go to its slide"];
-  const status = [lead].concat(parts.map(esc14)).filter(Boolean).join(" · ");
-  const link = v.viewerUrl ? 'Answer on your phone: <a href="' + esc14(v.viewerUrl) + '" target="_blank" rel="noopener" style="color:inherit">' + esc14(v.viewerUrl.replace(/^https?:\/\//, "")) + "</a>" : "";
-  const join = v.join ? '<div class="pp-poll-join" style="flex:none;width:30%;max-width:9.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.3em;text-align:center">' + (v.join.qr ? '<div style="width:100%;aspect-ratio:1;background:#fff;border-radius:0.35em;overflow:hidden">' + v.join.qr + "</div>" : "") + '<div style="font-size:0.55em;line-height:1.3;opacity:0.75;overflow-wrap:anywhere">Scan, or go to<br>' + esc14(v.join.shown) + '</div><div style="font:700 1.15em/1 ui-monospace,Menlo,monospace;letter-spacing:0.12em;text-transform:uppercase">' + esc14(v.join.code) + "</div></div>" : "";
-  return '<div class="pp-poll" data-state="' + state + '" style="box-sizing:border-box;width:100%;height:100%;display:flex;gap:1.1em;font-size:' + size + "px;color:" + (poll.textColor || "var(--px-text, inherit)") + '"><div style="flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:0.45em"><div class="pp-poll-question" style="font-weight:800;font-size:1.28em;line-height:1.2;text-align:left;overflow-wrap:anywhere">' + esc14(poll.question) + "</div>" + (numeric ? chart() : rated ? ratings() : worded ? cloud() : asking ? asks() : traded ? market() : '<div style="display:grid;grid-template-columns:' + (poll.options.length > 5 ? "1fr 1fr" : "1fr") + ';gap:0.35em">' + rows + "</div>") + (status || link ? '<div class="pp-poll-status" style="font-size:0.62em;line-height:1.4;text-align:left;color:color-mix(in srgb, currentColor 75%, transparent)">' + [status, link].filter(Boolean).join(" · ") + "</div>" : "") + "</div>" + join + "</div>";
+  const status = [lead].concat(parts.map(esc15)).filter(Boolean).join(" · ");
+  const link = v.viewerUrl ? 'Answer on your phone: <a href="' + esc15(v.viewerUrl) + '" target="_blank" rel="noopener" style="color:inherit">' + esc15(v.viewerUrl.replace(/^https?:\/\//, "")) + "</a>" : "";
+  const join = v.join ? '<div class="pp-poll-join" style="flex:none;width:30%;max-width:9.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.3em;text-align:center">' + (v.join.qr ? '<div style="width:100%;aspect-ratio:1;background:#fff;border-radius:0.35em;overflow:hidden">' + v.join.qr + "</div>" : "") + '<div style="font-size:0.55em;line-height:1.3;opacity:0.75;overflow-wrap:anywhere">Scan, or go to<br>' + esc15(v.join.shown) + '</div><div style="font:700 1.15em/1 ui-monospace,Menlo,monospace;letter-spacing:0.12em;text-transform:uppercase">' + esc15(v.join.code) + "</div></div>" : "";
+  return '<div class="pp-poll" data-state="' + state + '" style="box-sizing:border-box;width:100%;height:100%;display:flex;gap:1.1em;font-size:' + size + "px;color:" + (poll.textColor || "var(--px-text, inherit)") + '"><div style="flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:0.45em"><div class="pp-poll-question" style="font-weight:800;font-size:1.28em;line-height:1.2;text-align:left;overflow-wrap:anywhere">' + esc15(poll.question) + "</div>" + (numeric ? chart() : rated ? ratings() : worded ? cloud() : asking ? asks() : traded ? market() : '<div style="display:grid;grid-template-columns:' + (poll.options.length > 5 ? "1fr 1fr" : "1fr") + ';gap:0.35em">' + rows + "</div>") + (status || link ? '<div class="pp-poll-status" style="font-size:0.62em;line-height:1.4;text-align:left;color:color-mix(in srgb, currentColor 75%, transparent)">' + [status, link].filter(Boolean).join(" · ") + "</div>" : "") + "</div>" + join + "</div>";
 }
 function pollDeckHtml(el, live) {
   const model = pollModel(el);
@@ -48862,9 +49383,9 @@ var STATE_EASINGS = {
 var DEFAULT_STATE_DURATION = 400;
 var SET_MODES = ["set", "toggle", "cycle"];
 var SAFE_ID = /^[A-Za-z0-9_-]+$/;
-var COLOR5 = /^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([0-9.,%\s/-]+\)|[a-z]{3,20})$/i;
+var COLOR6 = /^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([0-9.,%\s/-]+\)|[a-z]{3,20})$/i;
 var clamp4 = (v, min, max) => typeof v === "number" && Number.isFinite(v) ? +Math.min(max, Math.max(min, v)).toFixed(2) : null;
-var color = (v) => typeof v === "string" && COLOR5.test(v.trim()) ? v.trim() : null;
+var color = (v) => typeof v === "string" && COLOR6.test(v.trim()) ? v.trim() : null;
 var flip = (v) => v === true || v === 180 ? 180 : v === -180 ? -180 : 0;
 function elementStates(el) {
   if (typeof el?.id !== "string" || !SAFE_ID.test(el.id) || !Array.isArray(el.states)) return [];
@@ -48897,7 +49418,7 @@ function stateValues(st) {
 function setList(action, modes = SET_MODES) {
   return (Array.isArray(action?.set) ? action.set : []).filter((s) => typeof s?.id === "string" && SAFE_ID.test(s.id) && (!s.state || typeof s.state === "string" && SAFE_ID.test(s.state)) && modes.includes(s.mode || "set"));
 }
-var NO_CLICK_ACTION = /* @__PURE__ */ new Set(["html", "p5", "model", "molecule", "periodic", "geometry", "harmonics", "graph", "video", "audio", "drawing"]);
+var NO_CLICK_ACTION = /* @__PURE__ */ new Set(["imageviewer", "html", "p5", "model", "molecule", "periodic", "geometry", "harmonics", "graph", "video", "audio", "drawing"]);
 function supportsClickAction(el) {
   return !!el?.type && !NO_CLICK_ACTION.has(el.type) && !el.type.startsWith("plugin:");
 }
@@ -49691,6 +50212,9 @@ function generateRevealHTML(presentation, opts = {}) {
         const fxId = String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "");
         return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} data-fx="${fxId}" data-fx-dim="${el.dimPast ? 1 : 0}" style="${style.replace("overflow:hidden;", "overflow:visible;")}">${musicSvg(el, { deck: fxId })}${musicDeckButton(el)}</div>`;
       }
+      if (el.type === "imageviewer") {
+        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2}${viewerDeckAttrs(el)} style="${style}${globalFont ? `font-family:${globalFont};` : ""}">${viewerMarkup(el, { srcOf: (src) => absoluteSrc(sanitizeUrl(src)) })}</div>`;
+      }
       if (el.type === "poll") {
         return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}${globalFont ? `font-family:${globalFont};` : ""}"><div data-poll="${pollId(el)}" style="width:100%;height:100%;">${pollDeckHtml(el, opts.live)}</div></div>`;
       }
@@ -49779,7 +50303,7 @@ function generateRevealHTML(presentation, opts = {}) {
             for (let y = d0.getFullYear(); y <= d1.getFullYear(); y += step) ticks.push({ date: `${y}-01-01`, label: String(y) });
           }
         }
-        const esc14 = (s) => escapeHtml(s ?? "");
+        const esc15 = (s) => escapeHtml(s ?? "");
         const cards = [];
         let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`;
         svg += `<line x1="${pad}" y1="${lineY}" x2="${w - pad}" y2="${lineY}" stroke="${lc}" stroke-width="2"/>`;
@@ -49799,20 +50323,20 @@ function generateRevealHTML(presentation, opts = {}) {
           svg += `<circle cx="${x}" cy="${lineY}" r="4" fill="${dc}"/>`;
           if (isTop) {
             let ty = cardY + fs;
-            svg += `<text x="${x}" y="${ty}" text-anchor="middle" fill="${tc}" font-size="${fs}" font-weight="600">${esc14(item.label)}</text>`;
+            svg += `<text x="${x}" y="${ty}" text-anchor="middle" fill="${tc}" font-size="${fs}" font-weight="600">${esc15(item.label)}</text>`;
             ty += fs + 2;
             if (item.description) {
-              svg += `<text x="${x}" y="${ty}" text-anchor="middle" fill="${tc}" font-size="${fs - 1}" opacity="0.6">${esc14(item.description)}</text>`;
+              svg += `<text x="${x}" y="${ty}" text-anchor="middle" fill="${tc}" font-size="${fs - 1}" opacity="0.6">${esc15(item.description)}</text>`;
               ty += fs;
             }
-            svg += `<text x="${x}" y="${ty}" text-anchor="middle" fill="${tc}" font-size="${fs - 2}" opacity="0.35">${esc14(itemDateLabel(item.date))}</text>`;
+            svg += `<text x="${x}" y="${ty}" text-anchor="middle" fill="${tc}" font-size="${fs - 2}" opacity="0.35">${esc15(itemDateLabel(item.date))}</text>`;
             ty += 4;
             if (item.image) svg += `<image href="${absoluteSrc(sanitizeUrl(item.image))}" x="${x - 40}" y="${ty}" width="80" height="${imgH}" preserveAspectRatio="xMidYMid meet"/>`;
           } else {
             if (item.image) svg += `<image href="${absoluteSrc(sanitizeUrl(item.image))}" x="${x - 40}" y="${cardY}" width="80" height="${imgH}" preserveAspectRatio="xMidYMid meet"/>`;
-            svg += `<text x="${x}" y="${cardY + imgH + fs + 2}" text-anchor="middle" fill="${tc}" font-size="${fs}" font-weight="600">${esc14(item.label)}</text>`;
-            if (item.description) svg += `<text x="${x}" y="${cardY + imgH + fs * 2 + 4}" text-anchor="middle" fill="${tc}" font-size="${fs - 1}" opacity="0.6">${esc14(item.description)}</text>`;
-            svg += `<text x="${x}" y="${cardY + imgH + fs * (item.description ? 3 : 2) + 6}" text-anchor="middle" fill="${tc}" font-size="${fs - 2}" opacity="0.35">${esc14(itemDateLabel(item.date))}</text>`;
+            svg += `<text x="${x}" y="${cardY + imgH + fs + 2}" text-anchor="middle" fill="${tc}" font-size="${fs}" font-weight="600">${esc15(item.label)}</text>`;
+            if (item.description) svg += `<text x="${x}" y="${cardY + imgH + fs * 2 + 4}" text-anchor="middle" fill="${tc}" font-size="${fs - 1}" opacity="0.6">${esc15(item.description)}</text>`;
+            svg += `<text x="${x}" y="${cardY + imgH + fs * (item.description ? 3 : 2) + 6}" text-anchor="middle" fill="${tc}" font-size="${fs - 2}" opacity="0.35">${esc15(itemDateLabel(item.date))}</text>`;
           }
           svg += "</g>";
         }
@@ -50026,7 +50550,7 @@ function generateRevealHTML(presentation, opts = {}) {
     const perSlideSpeed = slide.transitionSpeed ? ` data-transition-speed="${sanitizeAttr(slide.transitionSpeed)}"` : "";
     const scrollAttr = axis === "x" ? ` data-scroll-width="${canvasW}"` : axis === "y" ? ` data-scroll-height="${canvasH}"` : "";
     const canvasBg = scrolling ? canvasBackgroundStyle(slide.background, absoluteSrc) : "";
-    const bodyHtml = (scrolling ? scrollingSlideBody({ slideW, slideH, canvasW, canvasH, axis, elementsHtml, pinnedHtml, background: canvasBg }) : elementsHtml) + stepMarkers(slide) + graphStepMarkers(slide) + equationStepMarkers(slide) + feynmanStepMarkers(slide) + circuitStepMarkers(slide) + logicStepMarkers(slide) + freebodyStepMarkers(slide) + vennStepMarkers(slide) + timingStepMarkers(slide) + ganttStepMarkers(slide) + chartStepMarkers(slide) + musicStepMarkers(slide) + opticsStepMarkers(slide) + geometryStepMarkers(slide) + periodicStepMarkers(slide) + harmonicsStepMarkers(slide) + htmlEmbedStepMarkers(slide) + pollStepMarkers(slide, pollMode);
+    const bodyHtml = (scrolling ? scrollingSlideBody({ slideW, slideH, canvasW, canvasH, axis, elementsHtml, pinnedHtml, background: canvasBg }) : elementsHtml) + stepMarkers(slide) + graphStepMarkers(slide) + equationStepMarkers(slide) + feynmanStepMarkers(slide) + circuitStepMarkers(slide) + logicStepMarkers(slide) + freebodyStepMarkers(slide) + vennStepMarkers(slide) + timingStepMarkers(slide) + ganttStepMarkers(slide) + chartStepMarkers(slide) + musicStepMarkers(slide) + viewerStepMarkers(slide) + opticsStepMarkers(slide) + geometryStepMarkers(slide) + periodicStepMarkers(slide) + harmonicsStepMarkers(slide) + htmlEmbedStepMarkers(slide) + pollStepMarkers(slide, pollMode);
     slideSectionHtmlByIndex.set(slideIndex, `    <section data-slide-id="${escapeHtml(String(slide.id || slideIndex))}"${slideIdAttr(slide)}${canvasBg ? "" : bgAttrs}${autoAnimateAttr}${autoAnimateDurAttr}${autoAnimateEasingAttr}${perSlideTransition}${customTransAttr}${perSlideSpeed}${scrollAttr} style="padding:0;width:${slideW}px;height:${slideH}px;overflow:hidden;font-size:42px;--r-heading-color:${palette.heading};--r-link-color:${palette.link};${cssText(paletteVars(palette))}" class="${SLIDE_CLASS}"${slideLayoutAttr(slide)}${ownBackgroundAttr(palette)}>
 ${bodyHtml}
 ${footerHtml}
@@ -50400,7 +50924,7 @@ ${ADDRESS_GUARD_SCRIPT}${svgLabelsScript(slidesHtml)}
       });
       document.addEventListener('keydown', function(e) { if (e.key === 'Escape') dismissAll(); });
     })();
-${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ""}${scrollingDeck ? SCROLLING_SCRIPT : ""}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ""}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ""}${hasEquations(presentation) ? equationDeckScript() : ""}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasChart(presentation) || hasMusic(presentation) || hasOptics(presentation) ? diagramDeckScript() : ""}${hasMusic(presentation) ? musicDeckScript() : ""}${hasPeriodic(presentation) ? periodicDeckScript() : ""}${hasGeometry(presentation) ? geometryDeckScript() : ""}${hasHarmonics(presentation) ? harmonicsDeckScript() : ""}${pollDeckScript(presentation, opts.live, pollMode === "presenter" ? pollGraphs(presentation) : [])}${(presentation.slides || []).some((s) => (s.elements || []).some((el) => el.type === "graph" || el.type === "model" || el.type === "molecule")) ? EMBED_SCALE_SCRIPT : ""}
+${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ""}${scrollingDeck ? SCROLLING_SCRIPT : ""}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ""}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ""}${hasEquations(presentation) ? equationDeckScript() : ""}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasChart(presentation) || hasMusic(presentation) || hasOptics(presentation) ? diagramDeckScript() : ""}${hasMusic(presentation) ? musicDeckScript() : ""}${hasViewers(presentation) ? viewerDeckScript() : ""}${hasPeriodic(presentation) ? periodicDeckScript() : ""}${hasGeometry(presentation) ? geometryDeckScript() : ""}${hasHarmonics(presentation) ? harmonicsDeckScript() : ""}${pollDeckScript(presentation, opts.live, pollMode === "presenter" ? pollGraphs(presentation) : [])}${(presentation.slides || []).some((s) => (s.elements || []).some((el) => el.type === "graph" || el.type === "model" || el.type === "molecule")) ? EMBED_SCALE_SCRIPT : ""}
 
 ${(() => {
     const overviewLayout = presentation.overviewLayout || "linear";
@@ -50481,7 +51005,7 @@ ${(() => {
           clone.setAttribute('inert', '');
           clone.setAttribute('aria-hidden', 'true');
           clone.style.cssText = 'position:absolute;top:0;left:0;width:' + slideW + 'px;height:' + slideH + 'px;transform:scale(' + (THUMB_W/slideW) + ');transform-origin:top left;pointer-events:none;overflow:hidden;';
-          clone.querySelectorAll('.reveal-footer').forEach(function(f) { f.remove(); });
+          clone.querySelectorAll('.reveal-footer, [data-iv-ui]').forEach(function(f) { f.remove(); });
           // Graphs and HTML embeds stay, drawn when the panel first opens (and
           // kept out of the deck's own scripts for them); other embeds, a box
           clone.querySelectorAll('iframe').forEach(function(f) {
@@ -51630,6 +52154,7 @@ var KINDS = {
   gantt: ["Gantt chart", "Gantt charts"],
   chart: ["chart", "charts"],
   music: ["score", "scores"],
+  imageviewer: ["image viewer", "image viewers"],
   raydiagram: ["ray diagram", "ray diagrams"],
   geometry: ["geometry construction", "geometry constructions"],
   periodic: ["periodic table", "periodic tables"],

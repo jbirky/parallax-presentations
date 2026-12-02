@@ -619,6 +619,40 @@ function makeChart(spec, cx, template) {
 }
 const readChart = el => [`   ${el.kind === 'pie' || el.kind === 'line' ? el.kind : el.kind === 'waterfall' ? `waterfall, ${el.orient || 'vertical'}` : `bar, ${el.orient || 'horizontal'}, ${el.mode || 'stacked'}`}; source: ${json(clip(el.source, 400))}`, `   reveal: ${el.reveal || 'none'}${el.reveal && el.reveal !== 'none' ? ` (${shared.chartStepCount(el)} steps)` : ''}`]
 
+// An image viewer's pictures are the presentation's: sent with
+// request_upload, or on a slide already
+function makeViewer(spec, cx) {
+  only(spec, 'spec', shared.VIEWER_FIELDS)
+  const own = shared.VIEWER_FIELDS
+  for (const key of ['src', 'src2']) {
+    const src = spec[key]
+    if (src === undefined || (key === 'src2' && src === '')) continue
+    str(src, key, 4000, { min: 1 })
+    const uploaded = cx.deckId && src.startsWith(`/uploads/${cx.deckId}/`) && /^[\w./-]+$/.test(src) && !src.includes('..')
+    if (!uploaded && !cx.pictures?.has(src)) fail(`${key} must be a picture of this presentation: the upload path request_upload's answer gave, or the src of an image on a slide (add_image adds one).`)
+  }
+  if (!spec.src) fail('src is needed: the picture to zoom into.')
+  if (!spec.alt) fail('Give alt: what the picture shows, for people who can\'t see it.')
+  if (spec.mode !== undefined) oneOf(spec.mode, 'mode', shared.VIEWER_MODES.map(([id]) => id))
+  if (spec.mode && spec.mode !== 'zoom' && !spec.src2) fail(`${spec.mode} compares two pictures: give src2.`)
+  if (spec.src2 && !spec.alt2) fail('Give alt2: what the second picture shows.')
+  if (spec.direction !== undefined) oneOf(spec.direction, 'direction', ['horizontal', 'vertical'])
+  if (spec.stepStart !== undefined) int(spec.stepStart, 'stepStart', 1, 1000)
+  if (spec.views !== undefined && (!Array.isArray(spec.views) || spec.views.length > shared.MAX_VIEWS)) fail(`views is a list of up to ${shared.MAX_VIEWS}.`)
+  for (const [i, v] of [...(spec.start ? [spec.start] : []), ...(spec.views || [])].entries()) {
+    object(v, `view ${i + 1}`)
+    only(v, `view ${i + 1}`, ['x', 'y', 'zoom', 'split', 'caption'])
+  }
+  const fields = shared.viewerModel({ ...spec, mode: spec.mode || (spec.src2 ? 'slider' : 'zoom') })
+  const notes = fields.naturalW && fields.naturalH ? [] : ['Without naturalW and naturalH (the picture\'s pixels), stills and the size it is added at may not match its shape.']
+  return { fields: pick(fields, own), notes }
+}
+const readViewer = el => {
+  const m = shared.viewerModel(el)
+  return [`   ${m.mode}; src: ${json(m.src)}${m.src2 ? `; src2: ${json(m.src2)}` : ''}; alt: ${json(clip(m.alt, 200))}${m.label || m.label2 ? `; labels: ${json([m.label, m.label2])}` : ''}`,
+    `   start: ${json(m.start)}; views: ${json(m.views)}`]
+}
+
 function makeMusic(spec, cx, template) {
   only(spec, 'spec', shared.MUSIC_FIELDS)
   const source = spec.source !== undefined ? str(spec.source, 'source', 20000, { min: 1 }) : template ? templateOf(shared.MUSIC_TEMPLATES, template, 'music').source : undefined
@@ -902,6 +936,18 @@ source is ABC notation (2.1). Header, one field a line, K: last: T:Title, C:Comp
 
 Example: { "op": "add_element", "slide": 4, "type": "music", "spec": { "source": "T:C major scale\\nM:4/4\\nL:1/4\\nQ:1/4=96\\nK:C\\nC D E F | G A B c |]", "reveal": "measure", "noteNames": "letters" } }`,
   },
+  imageviewer: {
+    label: 'Image viewer', about: 'A picture to zoom deep into while presenting, or two to compare under a slider, by fading or side by side, with views flown to at steps.',
+    make: makeViewer, size: f => shared.viewerBox(f), fit: { cap: 1, fw: 0.9, fh: 0.78 }, read: readViewer,
+    text: `spec: { "src", "alt", "naturalW", "naturalH" (the picture's size in pixels), and to compare, "src2", "alt2", "naturalW2", "naturalH2" }, and optional mode, direction, label, label2, start, views, stepStart, align, maxZoom, controls, minimap, background.
+
+src and src2 are pictures of this presentation: the upload path from request_upload, or the src of an image already on a slide. Send the largest copy there is, so it stays sharp zoomed in.
+mode: zoom (one picture), slider (a divider dragged between two in the same place, the default with src2), fade (the second fades in over the first), side (next to each other, zoomed together). direction: horizontal (default) or vertical, for slider and side. label and label2 are short tags on the pictures, such as "Before" and "After".
+A view is { "x", "y", "zoom", "split" }: the point of the picture at the middle, as fractions of its width and height from the top left, how far in (1 shows it whole), and where the divider is, or how far the fade has gone (0 shows only the first in a fade; in a slider, 1 does). start is the view it opens at; views, each with an optional caption, are flown to at the slide's clicks from stepStart (default 1).
+align: { "x", "y", "scale" } moves the second over the first (fractions of the first, and 1). maxZoom caps the zoom. background fills around the picture (a hex color; transparent by default).
+
+Example: { "op": "add_element", "slide": 3, "type": "imageviewer", "spec": { "src": "/uploads/…/painting.jpg", "alt": "The Arnolfini Portrait", "naturalW": 6000, "naturalH": 8200, "views": [ { "x": 0.5, "y": 0.36, "zoom": 8, "caption": "The mirror shows two more people" }, { "x": 0.5, "y": 0.27, "zoom": 7, "caption": "The signature: Jan van Eyck was here, 1434" } ] } }`,
+  },
   geometry: {
     label: 'Geometry construction', about: 'A compass-and-straightedge construction from a script, drawn in at steps; its points can be dragged when presenting.',
     make: makeGeometry, templates: shared.GEOMETRY_TEMPLATES, size: (f, cx) => { const w = Math.min(shared.GEOMETRY_SIZE.w, cx.slideW * 0.9); return { w, h: Math.round(w * shared.GEOMETRY_SIZE.h / shared.GEOMETRY_SIZE.w) } },
@@ -946,7 +992,7 @@ const FIELDS = {
   timeline: ['startDate', 'endDate', 'items', 'tickSpacing', 'lineColor', 'dotColor', 'textColor', 'fontSize'],
   poll: POLL_KEYS,
   ...Object.fromEntries(Object.entries(PART_DIAGRAMS).map(([type, d]) => [type, d.fields])),
-  venn: shared.VENN_FIELDS, timing: shared.TIMING_FIELDS, gantt: shared.GANTT_FIELDS, chart: shared.CHART_FIELDS, music: shared.MUSIC_FIELDS, raydiagram: shared.OPTICS_FIELDS, geometry: shared.GEOMETRY_FIELDS, periodic: shared.PERIODIC_FIELDS, harmonics: shared.HARMONICS_FIELDS,
+  venn: shared.VENN_FIELDS, timing: shared.TIMING_FIELDS, gantt: shared.GANTT_FIELDS, chart: shared.CHART_FIELDS, music: shared.MUSIC_FIELDS, imageviewer: shared.VIEWER_FIELDS, raydiagram: shared.OPTICS_FIELDS, geometry: shared.GEOMETRY_FIELDS, periodic: shared.PERIODIC_FIELDS, harmonics: shared.HARMONICS_FIELDS,
 }
 
 const TYPES = Object.keys(GUIDES)
