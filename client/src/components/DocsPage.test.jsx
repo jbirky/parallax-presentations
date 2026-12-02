@@ -121,6 +121,32 @@ describe('the docs page', () => {
     expect([...el.querySelectorAll('.docs-markdown [id]')].map(h => h.id)).toEqual(['media', 'video', 'from-a-url', '_3d-models'])
   })
 
+  it('gives each heading a link to it, which copies the address', async () => {
+    const writeText = vi.fn(() => Promise.resolve())
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
+    try {
+      const { el } = await open('tutorials/media', () => response('# Media\n\n## Video\n\n### Steps\n\n## Audio\n\n### Steps', 'text/plain; charset=utf-8'))
+      const links = [...el.querySelectorAll('.docs-anchor')]
+      expect(links.map(a => a.getAttribute('href'))).toEqual([
+        '#docs/tutorials/media', '#docs/tutorials/media/video', '#docs/tutorials/media/steps',
+        '#docs/tutorials/media/audio', '#docs/tutorials/media/steps-1',
+      ])
+      // The # is drawn by CSS, so a heading's text stays its own
+      expect(el.querySelector('h2').textContent).toBe('Video')
+      await act(async () => links[1].click())
+      expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/#docs/tutorials/media/video`)
+      expect(links[1].classList.contains('copied')).toBe(true)
+    } finally {
+      delete navigator.clipboard
+    }
+  })
+
+  it('is linked to with a / before a heading, never a second #', () => {
+    const sources = import.meta.glob(['../**/*.{js,jsx}', '!../**/*.test.*'], { query: '?raw', import: 'default', eager: true })
+    expect(Object.keys(sources).length).toBeGreaterThan(50)
+    expect(Object.entries(sources).flatMap(([file, src]) => (src.match(/#docs\/[^'"`\s)]*#/g) || []).map(link => `${file}: ${link}`))).toEqual([])
+  })
+
   it('opens a page at a heading', async () => {
     expect(docsTarget('tutorials/media/audio')).toEqual({ page: 'tutorials/media', heading: 'audio' })
     expect(docsTarget('tutorials/media')).toEqual({ page: 'tutorials/media', heading: null })

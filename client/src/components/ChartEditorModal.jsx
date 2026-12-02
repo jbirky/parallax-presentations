@@ -179,7 +179,7 @@ export default function ChartEditorModal({ initial, slideBg, isNew, onSave, onCl
               ? <button className="btn btn-primary" style={smallButton} onClick={() => setPreview(null)}>Back to editing</button>
               : <button className="btn btn-primary" style={smallButton} onClick={() => setPreview({ step: 0, animate: false, n: 0 })} disabled={!!err}>Preview build</button>}
           </div>
-          <a href={`/#docs/tutorials/charts#${d.kind}-charts`} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>How to use</a>
+          <a href={`/#docs/tutorials/charts/${d.kind}-charts`} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>How to use</a>
           <button onClick={cancel} aria-label="Close" style={iconButton}><X size={18} /></button>
         </div>
 

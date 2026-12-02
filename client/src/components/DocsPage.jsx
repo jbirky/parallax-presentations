@@ -103,8 +103,17 @@ function renderMarkdown(md, page) {
     return '\n' + t + '\n'
   })
 
-  // headings
-  html = html.replace(/^(#{1,4}) (.+)$/gm, (_, hashes, text) => `<h${hashes.length} id="${docsSlug(text.replace(/%%INLINECODE_(\d+)%%/g, (__, i) => inlineText[i]))}">${text}</h${hashes.length}>`)
+  // headings, a repeated one's id numbered as VitePress numbers it, each with
+  // a link to it (the page's title, to the page)
+  const seen = {}
+  html = html.replace(/^(#{1,4}) (.+)$/gm, (_, hashes, text) => {
+    const level = hashes.length
+    const slug = docsSlug(text.replace(/%%INLINECODE_(\d+)%%/g, (__, i) => inlineText[i]))
+    const repeat = seen[slug] = (seen[slug] ?? -1) + 1
+    const id = repeat ? `${slug}-${repeat}` : slug
+    const link = page ? `<a class="docs-anchor" href="#docs/${page}${level > 1 ? `/${id}` : ''}" aria-label="Copy link to this section"></a>` : ''
+    return `<h${level} id="${id}">${text}${link}</h${level}>`
+  })
 
   // images
   html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" />')
@@ -247,6 +256,18 @@ export default function DocsPage({ initialPage }) {
     contentRef.current?.scrollTo?.(0, 0)
   }
 
+  // A heading's link goes there as links do; its address is copied as well
+  const copyLink = e => {
+    const link = e.target.closest?.('a.docs-anchor')
+    if (!link) return
+    navigator.clipboard?.writeText(`${window.location.origin}/${link.getAttribute('href')}`)
+      .then(() => {
+        link.classList.add('copied')
+        setTimeout(() => link.classList.remove('copied'), 1500)
+      })
+      .catch(() => {})
+  }
+
   if (!sidebar) return <div style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)' }}>Loading docs...</div>
 
   return (
@@ -292,7 +313,7 @@ export default function DocsPage({ initialPage }) {
         ))}
         </>}
       </aside>
-      <main className="docs-content" ref={contentRef}>
+      <main className="docs-content" ref={contentRef} onClick={copyLink}>
         {loading
           ? <div style={{ color: 'var(--text-muted)', padding: 40 }}>Loading...</div>
           : <div className="docs-markdown" dangerouslySetInnerHTML={{ __html: content }} />

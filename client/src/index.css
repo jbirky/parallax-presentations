@@ -1736,6 +1736,12 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 }
 .docs-markdown a { color: var(--accent); text-decoration: underline; }
 .docs-markdown a:hover { color: #818cf8; }
+/* A heading's link to itself, shown with the pointer on the heading */
+.docs-markdown .docs-anchor { margin-left: 8px; font-weight: 400; text-decoration: none; opacity: 0; }
+.docs-markdown .docs-anchor::after { content: '#'; }
+.docs-markdown .docs-anchor.copied::after { content: 'Copied'; font-size: 12px; }
+.docs-markdown :is(h1, h2, h3, h4):hover .docs-anchor, .docs-markdown .docs-anchor:focus-visible, .docs-markdown .docs-anchor.copied { opacity: 1; }
+@media (hover: none) { .docs-markdown .docs-anchor { opacity: 0.5; } }
 .docs-markdown blockquote {
   border-left: 3px solid var(--accent); margin: 0 0 14px;
   padding: 8px 16px; color: var(--text-muted); font-style: italic;
