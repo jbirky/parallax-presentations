@@ -51,6 +51,20 @@ export async function openDeck(page: Page, name: string) {
   await framesReady(page)
 }
 
+// Below this width reveal.js shows a deck as its scroll view (its
+// scrollActivationWidth): the slides one under another, scrolled, as on a
+// phone, with no keys to press
+export const SCROLL_VIEW_WIDTH = 435
+export const inScrollView = (viewport: { width: number } | null) => !!viewport && viewport.width < SCROLL_VIEW_WIDTH
+
+// The heavy deck's tests: 90 s, and 4 min in WebKit, which takes 3-4 times
+// as long as Chromium over the deck (12 MB: each of its 8 graphs inlines the
+// same 1.5 MB dataset), and longer still beside other workers
+export const slowDeck = (browserName: string) => (browserName === 'webkit' ? 240_000 : 90_000)
+
+// Every slide of the deck, in either view (the scroll view wraps each in a page)
+export const SLIDES = '.reveal .slides section[data-slide-id]'
+
 export const indices = (page: Page) => page.evaluate(() => window.Reveal.getIndices() as { h: number; v: number; f?: number })
 export const slideIndex = async (page: Page) => (await indices(page)).h
 
@@ -62,9 +76,19 @@ export const settle = (page: Page) => page.evaluate(() => new Promise<void>(r =>
 // that draws itself click by click is whole.
 export async function goToSlide(page: Page, i: number, { lastStep = false } = {}) {
   await page.evaluate(([n, last]) => {
-    window.Reveal.configure({ transition: 'none', backgroundTransition: 'none', fragmentInURL: false })
-    window.Reveal.slide(n, 0)
-    if (last) for (let k = 0; k < 200 && window.Reveal.nextFragment(); k++) {}
+    const R = window.Reveal
+    if (R.isScrollView()) {
+      // Scrolled to, as a phone's reader does: Reveal.slide() stops short in
+      // the scroll view (present.spec.ts). A slide's page is as tall as its
+      // steps; its last step shows at the bottom of the page
+      const viewport = document.querySelector('.reveal-viewport') as HTMLElement
+      const page = document.querySelectorAll('.reveal .slides section[data-slide-id]')[n].closest('.scroll-page') as HTMLElement
+      viewport.scrollTop = last ? page.offsetTop + page.offsetHeight - viewport.clientHeight : page.offsetTop
+      return
+    }
+    R.configure({ transition: 'none', backgroundTransition: 'none', fragmentInURL: false })
+    R.slide(n, 0)
+    if (last) for (let k = 0; k < 200 && R.nextFragment(); k++) {}
   }, [i, lastStep] as const)
   await page.waitForFunction(n => window.Reveal.getIndices().h === n && !document.querySelector('.reveal .slides section.present')?.classList.contains('past'), i)
   await page.evaluate(() => document.fonts.ready)

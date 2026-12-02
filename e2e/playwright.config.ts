@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// Browser tests of Parallax (cross-platform testing, phase 1: presented
-// decks in Chromium). Fixture decks are rendered to static pages and served
+// Browser tests of Parallax: presented decks in every browser and device
+// profile below (cross-platform testing, phases 1 and 2). Pushes run
+// chromium; the nightly runs the rest (.github/workflows/e2e-nightly.yml).
+// Fixture decks are rendered to static pages and served
 // by support/render-fixtures.mjs. Linux screenshots are made inside the
 // Playwright Docker image of the pinned version, as CI runs them:
 //
@@ -13,6 +15,10 @@ import { defineConfig, devices } from '@playwright/test'
 
 const PORT = Number(process.env.E2E_PORT || 4173)
 const CI = !!process.env.CI
+
+// A desktop browser at the slide's own size, so a screenshot is one slide
+const desktop = (name: string, device: string, extra: object = {}) =>
+  ({ name, use: { ...devices[device], viewport: { width: 960, height: 540 }, deviceScaleFactor: 1, ...extra } })
 
 export default defineConfig({
   testDir: './specs',
@@ -27,7 +33,7 @@ export default defineConfig({
     ? [['list'], ['github'], ['html', { open: 'never', outputFolder: 'playwright-report' }]]
     : [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
   expect: {
-    toHaveScreenshot: { maxDiffPixelRatio: 0.002, animations: 'disabled', caret: 'hide', scale: 'css' },
+    toHaveScreenshot: { maxDiffPixelRatio: 0.002, animations: 'disabled', caret: 'hide', scale: 'css', stylePath: './support/screenshot.css' },
   },
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
@@ -38,7 +44,20 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 } },
+    desktop('chromium', 'Desktop Chrome'),
+    desktop('firefox', 'Desktop Firefox'),
+    desktop('webkit', 'Desktop Safari'),
+    // The installed Chrome and Edge, not Playwright's builds: on Windows,
+    // where the nightly runs them (its runners come with both)
+    ...(process.platform === 'win32' ? [
+      desktop('chrome', 'Desktop Chrome', { channel: 'chrome' }),
+      desktop('msedge', 'Desktop Edge', { channel: 'msedge' }),
+    ] : []),
+    // Phones and tablets: viewport, touch, pixel ratio and user agent only
+    // (WebKit is not Safari, nor Chromium Chrome for Android)
+    { name: 'iphone', use: { ...devices['iPhone 15'] } },
+    { name: 'ipad', use: { ...devices['iPad (gen 7) landscape'] } },
+    { name: 'pixel', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
     command: `node support/render-fixtures.mjs --serve --port ${PORT}`,

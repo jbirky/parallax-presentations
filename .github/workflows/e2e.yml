@@ -2,7 +2,7 @@ name: E2E
 
 # Browser tests (e2e/): presented fixture decks in Chromium, functional specs
 # and screenshots, inside the Playwright image the Linux baselines were made
-# in. Cross-platform testing, phase 1; the nightly matrix comes later.
+# in. The other browsers, devices and OSes run nightly (e2e-nightly.yml).
 
 on:
   push:
@@ -42,7 +42,7 @@ jobs:
 
       - name: Run e2e tests
         working-directory: e2e
-        run: npx playwright test
+        run: npx playwright test --project chromium
 
       - name: Upload the report, traces and screenshot diffs
         if: failure()

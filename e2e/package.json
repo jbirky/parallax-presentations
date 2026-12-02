@@ -2,7 +2,7 @@
   "name": "e2e",
   "version": "0.0.0",
   "private": true,
-  "description": "Browser tests of Parallax: presented decks in Chromium (cross-platform testing, phase 1)",
+  "description": "Browser tests of Parallax: presented decks in every browser and device profile (cross-platform testing, phases 1 and 2)",
   "scripts": {
     "render": "node support/render-fixtures.mjs",
     "test": "playwright test",

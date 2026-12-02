@@ -6,13 +6,14 @@
 // or touch, never by keys (CLAUDE.md, product rules).
 
 import { test, expect } from '../support/errors'
-import { fixtures, fixture, openDeck, goToSlide, slideIndex, indices, settle } from '../support/deck'
+import { fixtures, fixture, openDeck, goToSlide, slideIndex, indices, settle, inScrollView, SLIDES, slowDeck } from '../support/deck'
 
 test.describe('every fixture deck', () => {
   for (const { name, deck } of fixtures()) {
-    test(`${name} loads with all its slides`, async ({ page }) => {
+    test(`${name} loads with all its slides`, async ({ page, browserName }) => {
+      if (name === 'heavy') test.setTimeout(slowDeck(browserName))
       await openDeck(page, name)
-      const ids = await page.locator('.reveal .slides > section').evaluateAll(els => els.map(el => el.getAttribute('data-slide-id')))
+      const ids = await page.locator(SLIDES).evaluateAll(els => els.map(el => el.getAttribute('data-slide-id')))
       expect(ids).toEqual(deck.slides.map(s => s.id))
       expect(await slideIndex(page)).toBe(0)
     })
@@ -20,6 +21,8 @@ test.describe('every fixture deck', () => {
 })
 
 test.describe('keys change slides', () => {
+  test.skip(({ viewport }) => inScrollView(viewport), 'a phone has no keys: reveal.js shows its scroll view')
+
   test('arrows, space and PageDown go forward; arrows, PageUp and Shift+Space go back', async ({ page }) => {
     await openDeck(page, 'text-layouts')
     await page.evaluate(() => window.Reveal.configure({ transition: 'none' }))
@@ -68,13 +71,16 @@ test.describe('a tall slide', () => {
   const scroller = '.reveal .slides section.present > .slide-scroller'
   const scrollTop = (page: import('@playwright/test').Page) => page.locator(scroller).evaluate(el => el.scrollTop)
 
+  test.skip(({ viewport }) => inScrollView(viewport), 'a phone has no keys: reveal.js shows its scroll view')
+
   test.beforeEach(async ({ page }) => {
     await openDeck(page, 'scrolling')
     await goToSlide(page, TALL)
     expect(await scrollTop(page)).toBe(0)
   })
 
-  test('scrolls with the mouse wheel and stays on the slide', async ({ page }) => {
+  test('scrolls with the mouse wheel and stays on the slide', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'a touch screen has no wheel')
     await page.mouse.move(480, 300)
     await page.mouse.wheel(0, 400)
     await expect.poll(() => scrollTop(page)).toBeGreaterThan(300)
@@ -83,7 +89,8 @@ test.describe('a tall slide', () => {
     await expect.poll(() => scrollTop(page)).toBe(0)
   })
 
-  test('scrolls with a trackpad’s many small deltas', async ({ page }) => {
+  test('scrolls with a trackpad’s many small deltas', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'a touch screen has no trackpad')
     await page.mouse.move(480, 300)
     for (let i = 0; i < 16; i++) await page.mouse.wheel(0, 18)
     await expect.poll(() => scrollTop(page)).toBeGreaterThan(200)
@@ -94,7 +101,7 @@ test.describe('a tall slide', () => {
     test(`does not scroll with ${key}`, async ({ page }) => {
       // Focus the scroller, as a click into it would, where a browser's own
       // key scrolling would act
-      await page.locator(scroller).click({ position: { x: 480, y: 300 } })
+      await page.locator(scroller).click()
       const before = await indices(page)
       await page.keyboard.press(key)
       await settle(page)
@@ -125,10 +132,13 @@ test.describe('a tall slide, on a touch screen', () => {
     await goToSlide(page, TALL)
     const scroller = page.locator('.reveal .slides section.present > .slide-scroller')
     // A finger dragged up the slide, as raw touch events (Chromium's
-    // synthesized scroll gesture doesn't scroll in headless mode)
+    // synthesized scroll gesture doesn't scroll in headless mode), from low
+    // on the slide as drawn, at whatever size the screen draws it
+    const box = (await scroller.boundingBox())!
+    const x = box.x + box.width / 2, y = box.y + box.height * 0.8, step = box.height * 0.05
     const cdp = await page.context().newCDPSession(page)
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 480, y: 420 }] })
-    for (let i = 1; i <= 10; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 480, y: 420 - i * 25 }] })
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+    for (let i = 1; i <= 10; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - i * step }] })
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
     await expect.poll(() => scroller.evaluate(el => el.scrollTop)).toBeGreaterThan(150)
     expect(await slideIndex(page)).toBe(TALL)
@@ -145,15 +155,49 @@ test('a LaTeX table is drawn', async ({ page }) => {
   await expect(frame.locator('#out table, #out .tabular').first()).toBeVisible({ timeout: 3000 })
 })
 
-test('the heavy deck loads and moves to its last slide', async ({ page }) => {
-  test.slow()
+test('the heavy deck loads and moves to its last slide', async ({ page, viewport, browserName }) => {
+  test.setTimeout(slowDeck(browserName))
   const started = Date.now()
   await openDeck(page, 'heavy')
   const loadMs = Date.now() - started
   test.info().annotations.push({ type: 'load', description: `${loadMs} ms` })
   const count = fixture('heavy').deck.slides.length
-  await page.keyboard.press('End')
-  await expect.poll(() => slideIndex(page)).toBe(count - 1)
-  await page.keyboard.press('Home')
-  await expect.poll(() => slideIndex(page)).toBe(0)
+  // A phone scrolls there instead of pressing End and Home, to the slide
+  // before the last (the last is a known bug, below)
+  const phone = inScrollView(viewport)
+  const last = phone ? count - 2 : count - 1
+  const move = (key: string, n: number) => phone ? goToSlide(page, n) : page.keyboard.press(key)
+  // WebKit takes 8-10 s over each of these jumps
+  await move('End', last)
+  await expect.poll(() => slideIndex(page), { timeout: 30_000 }).toBe(last)
+  await move('Home', 0)
+  await expect.poll(() => slideIndex(page), { timeout: 30_000 }).toBe(0)
+})
+
+// reveal.js (5.1, and 6.0.2 still) scrolls its scroll view to i/n of the way
+// down for slide i of n, short of the slide's page, and the scroll snaps to
+// the page before: on a phone, a live session following the presenter, a
+// "go to slide" action or a #/n link lands a slide early, and a two-slide
+// deck never reaches its second. Expected to fail until that's worked around
+test('on a phone, Reveal.slide() reaches the slide', async ({ page, viewport }) => {
+  test.skip(!inScrollView(viewport), 'only the scroll view')
+  test.fail(true, 'known bug: reveal.js scroll view lands a slide early')
+  await openDeck(page, 'text-layouts')
+  const last = fixture('text-layouts').deck.slides.length - 1
+  await page.evaluate(n => window.Reveal.slide(n, 0), last)
+  await expect.poll(() => slideIndex(page), { timeout: 3000 }).toBe(last)
+})
+
+// Scrolled to the bottom of a long deck in reveal.js's scroll view, no slide
+// is current (index 0, progress 0, none 'present'), though the last one
+// shows: its embeds aren't told they're shown and the progress bar empties.
+// The heavy deck's 80 slides do it, the shorter fixtures don't (the slides'
+// scroll ranges add up to just under 1). Expected to fail until worked around
+test('on a phone, the bottom of a long deck is its last slide', async ({ page, viewport, browserName }) => {
+  test.skip(!inScrollView(viewport), 'only the scroll view')
+  test.fail(true, 'known bug: reveal.js scroll view loses the last slide of a long deck')
+  test.setTimeout(slowDeck(browserName))
+  await openDeck(page, 'heavy')
+  await page.evaluate(() => { const v = document.querySelector('.reveal-viewport')!; v.scrollTop = v.scrollHeight })
+  await expect.poll(() => slideIndex(page), { timeout: 3000 }).toBe(fixture('heavy').deck.slides.length - 1)
 })
