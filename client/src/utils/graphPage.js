@@ -151,8 +151,76 @@ export function setGraphDataSource(fn) {
 // The runtime, parser, field numerics and 3D drawing as source, made once
 let pageCode = null
 
+// Columns a deck's graphs plot, written into the deck once however many graphs
+// (or a graph's pages, in print) plot them. A graph's page is given its rows
+// whole, since its frame may not be able to reach the deck's page, so the
+// deck puts its columns in before the frame loads (graphColumnsHtml). Short
+// ones stay in the graph's page.
+const SHARED_LENGTH = 100
+const COLUMNS_MARK = '<!--graph-columns-->'
+export function graphColumns() {
+  const numbers = new Map()
+  return {
+    size: () => numbers.size,
+    values: () => [...numbers.keys()],
+    // The column's number: the same array has the same one
+    add(values) {
+      if (!numbers.has(values)) numbers.set(values, numbers.size)
+      return numbers.get(values)
+    },
+  }
+}
+
+// The config without the rows that are shared columns, and where each goes:
+// [line id, field, column number]
+function shareRows(config, columns) {
+  const shared = [], data = {}
+  for (const [id, row] of Object.entries(config.data || {})) {
+    data[id] = row
+    if (!row || typeof row !== 'object') continue
+    data[id] = {}
+    for (const [field, values] of Object.entries(row)) {
+      if (Array.isArray(values) && values.length >= SHARED_LENGTH) shared.push([id, field, columns.add(values)])
+      else data[id][field] = values
+    }
+  }
+  return shared.length ? { config: { ...config, data }, shared } : { config, shared }
+}
+
+// A graph's iframe attributes: its page, or with shared columns (`columns`,
+// from graphColumns()) its page for the deck to finish
+export function graphFrameAttrs(el, opts = {}, columns = null) {
+  const attr = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+  const { html, shared } = graphPage(el, opts, columns)
+  if (!shared.length) return `srcdoc="${attr(html)}"`
+  return `data-graph-page="${attr(html)}" data-graph-columns="${[...new Set(shared.map(s => s[2]))].join(' ')}"`
+}
+
+// After the slides: the columns, and what puts them in the graphs' pages
+export function graphColumnsHtml(columns) {
+  if (!columns.size()) return ''
+  // In a <script>: no "</script>" or "<!--" can come from the data
+  const tags = columns.values().map((values, n) => `  <script type="application/json" id="pp-graph-column-${n}">${JSON.stringify(values).replace(/</g, '\\u003c')}</script>\n`).join('')
+  return `\n${tags}  <script>
+    document.querySelectorAll('iframe[data-graph-columns]').forEach(function (frame) {
+      var columns = frame.getAttribute('data-graph-columns').split(' ').map(function (n) {
+        return n + ':' + document.getElementById('pp-graph-column-' + n).textContent;
+      });
+      var page = frame.getAttribute('data-graph-page');
+      frame.removeAttribute('data-graph-page');
+      frame.removeAttribute('data-graph-columns');
+      frame.setAttribute('srcdoc', page.replace('${COLUMNS_MARK}', function () { return '<script>var graphColumns={' + columns.join(',') + '}<\\/script>'; }));
+    });
+  </script>`
+}
+
 export function graphPageHtml(el, opts = {}) {
-  const config = graphConfig(el, opts)
+  return graphPage(el, opts, null).html
+}
+
+function graphPage(el, opts, columns) {
+  const whole = graphConfig(el, opts)
+  const { config, shared } = columns ? shareRows(whole, columns) : { config: whole, shared: [] }
   if (!pageCode) {
     // Its own code has no "</script" or "<!--", and a minifier can't make one
     // that ends the script: in code, "<!--" is "< !--"; in a string, "<\/" is "</"
@@ -160,8 +228,13 @@ export function graphPageHtml(el, opts = {}) {
       .replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '< !--')
   }
   // What people typed can't end the script either: every < is \u003c
-  const code = `${pageCode}${JSON.stringify(config).replace(/</g, '\\u003c')});`
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent;-webkit-user-select:none;user-select:none}</style></head><body><script>${code}</script></body></html>`
+  const json = v => JSON.stringify(v).replace(/</g, '\\u003c')
+  const given = shared.length
+    ? `(function(c,s){s.forEach(function(p){c.data[p[0]][p[1]]=graphColumns[p[2]]});return c})(${json(config)},${json(shared)})`
+    : json(config)
+  const code = `${pageCode}${given});`
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent;-webkit-user-select:none;user-select:none}</style></head><body>${shared.length ? COLUMNS_MARK : ''}<script>${code}</script></body></html>`
+  return { html, shared }
 }
 
 // The steps a graph's expressions appear and leave at

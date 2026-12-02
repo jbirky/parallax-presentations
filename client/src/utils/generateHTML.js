@@ -12,7 +12,7 @@ import { tikzInk } from './latexRenderer'
 import { latexTablePage } from './latexTable'
 import { modelViewerHtml } from './modelViewer'
 import { moleculeViewerHtml } from './moleculeViewer'
-import { graphPageHtml, graphStepMarkers, hasGraphs, GRAPH_DECK_SCRIPT } from './graphPage'
+import { graphFrameAttrs, graphColumns, graphColumnsHtml, graphStepMarkers, hasGraphs, GRAPH_DECK_SCRIPT } from './graphPage'
 import { deckDataOf, deckDatasetsScript, hasEmbeds, EMBED_DATASETS_SCRIPT } from './deckData'
 import { embedPage, htmlEmbedModel, htmlEmbedStepMarkers, EMBED_PROBLEMS_SCRIPT, HTML_EMBED_DECK_SCRIPT } from './embedRuntime'
 import { equationConfigAttr, equationStepMarkers, equationSteps, equationDeckScript, equationPrintScript, hasEquations } from './equationTerms'
@@ -350,6 +350,8 @@ export function generateRevealHTML(presentation, opts = {}) {
   const customFonts = (opts.customFonts || []).filter(Boolean)
   const pluginSandbox = opts.pluginSandbox || (el => registry.sandboxFor(el))
   const deckData = deckDataOf(presentation, opts)
+  // The columns its graphs plot, each carried once
+  const graphCols = graphColumns()
   // Elements' pages read datasets only in a deck that has some
   const offersData = !!(deckData?.datasets?.list?.length && hasEmbeds(presentation))
   // Compute page numbers: grouped slides share the same number
@@ -532,9 +534,9 @@ export function generateRevealHTML(presentation, opts = {}) {
           return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}"><iframe srcdoc="${srcdoc}" style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" data-html-embed="${String(el.id || '').replace(/[^A-Za-z0-9_-]/g, '')}"></iframe></div>`
         }
         if (el.type === 'graph') {
-          const srcdoc = graphPageHtml(el, { ...(deckData?.graphs ? { data: deckData.graphs[el.id] || null } : {}), rowsOver: presentedPollRows(el, polls, pollMode), stability: palette }).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+          const page = graphFrameAttrs(el, { ...(deckData?.graphs ? { data: deckData.graphs[el.id] || null } : {}), rowsOver: presentedPollRows(el, polls, pollMode), stability: palette }, graphCols)
           const graphId = String(el.id || '').replace(/[^A-Za-z0-9_-]/g, '')
-          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}"><iframe srcdoc="${srcdoc}" data-graph-id="${graphId}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="Graph"></iframe></div>`
+          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}"><iframe ${page} data-graph-id="${graphId}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="Graph"></iframe></div>`
         }
         if (el.type === 'model') {
           const srcdoc = modelViewerHtml(el, { src: absoluteSrc(el.src) }).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
@@ -991,7 +993,7 @@ ${offersData ? deckDatasetsScript(deckData.datasets) : ''}${hasHtmlEmbeds(presen
     <div class="slides">
 ${slidesHtml}
     </div>
-  </div>
+  </div>${graphColumnsHtml(graphCols)}
   <button id="fs-btn" title="Enter fullscreen (F)" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">&#x26F6; Fullscreen</button>
   <button id="overview-toggle" title="Slide overview (G)">&#x25A6; Overview</button>
   <div id="overview-panel"><div class="ov-header"><span>Slides</span><span id="ov-count"></span></div><div class="ov-body ${sanitizeAttr(presentation.overviewLayout || 'linear')}" id="ov-body"></div></div>
@@ -1622,6 +1624,7 @@ function generatePrintHTML(presentation) {
   const totalPages = pages.length
 
   const citations = buildCitationIndex(presentation)
+  const graphCols = graphColumns()
   const pagesHtml = pages.map(({ slide, slideIndex, maxIdx, screen, first }, pageIndex) => {
     // As the slide opens: fragments up to this step, without what a click
     // shows, and each element in its first state or the one a step put it in
@@ -1754,8 +1757,8 @@ function generatePrintHTML(presentation) {
         }
         if (el.type === 'graph') {
           // Finished: every expression, no controls
-          const srcdoc = graphPageHtml(el, { print: true, rowsOver: presentedPollRows(el, pollTables(presentation)), stability: palette }).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
-          return `<div style="${style}${vis}"><iframe srcdoc="${srcdoc}" style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="Graph"></iframe></div>`
+          const page = graphFrameAttrs(el, { print: true, rowsOver: presentedPollRows(el, pollTables(presentation)), stability: palette }, graphCols)
+          return `<div style="${style}${vis}"><iframe ${page} style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="Graph"></iframe></div>`
         }
         if (el.type === 'model') {
           // Drawn for real, held still, so the page prints what the slide shows
@@ -1986,7 +1989,7 @@ function generatePrintHTML(presentation) {
     </div>
     <button onclick="window.print()">Print / Save as PDF</button>
   </div>
-${pagesHtml}
+${pagesHtml}${graphColumnsHtml(graphCols)}
   <script src="${libUrl('katex', 'dist/katex.min.js')}"></script>
   <script src="${libUrl('katex', 'dist/contrib/mhchem.min.js')}"></script>
   <script src="${libUrl('@highlightjs/cdn-assets', 'highlight.min.js')}"></script>

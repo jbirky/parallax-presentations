@@ -1,3 +1,4 @@
+import { Window } from 'happy-dom'
 import { describe, it, expect } from 'vitest'
 
 // Stub browser APIs that generateHTML uses (only window.location.origin for absoluteSrc)
@@ -233,5 +234,37 @@ describe('slider names', () => {
     const letters = src('./graphRuntime.js').match(/const greek = \{([^}]*)\}/)[1]
     expect(accepted).toContain('mu')
     for (const name of accepted) expect(letters).toMatch(new RegExp('\\b' + name + ": '"))
+  })
+})
+
+describe('columns several graphs plot', () => {
+  const n = 500
+  const x = Array.from({ length: n }, (_, i) => i + 0.125), y = x.map(v => v * 2)
+  const label = x.map((_, i) => `</script><!-- $& ${i}`)
+  const graph = id => ({ ...defaultGraph(), id, type: 'graph', x: 0, y: 0, width: 300, height: 200, expressions: [{ id: 'd', data: { dataset: 'stars', x: 'x', y: 'y', label: 'name' } }] })
+  const rows = { d: { x, y, label, total: n, version: 'v' } }
+  const html = generateRevealHTML({ title: 'T', slides: ['a', 'b', 'c'].map(id => ({ id: 's' + id, elements: [graph(id)] })) }, { deckData: { graphs: { a: rows, b: rows, c: rows } } })
+
+  it('are in the deck once, and nothing in them ends a script', () => {
+    expect(html.split(JSON.stringify(x)).length).toBe(2)
+    expect(html.split('id="pp-graph-column-').length).toBe(4)
+    expect(html).not.toContain('</script><!-- $&')
+  })
+
+  it('are put in each graph’s page, which gives the graph its rows whole', () => {
+    const win = new Window({ settings: { disableIframePageLoading: true } })
+    win.document.body.innerHTML = html.slice(html.indexOf('<div class="slides">'), html.indexOf('<button id="fs-btn"'))
+    const fill = [...html.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map(m => m[1]).find(c => c.includes('data-graph-columns'))
+    new Function('document', fill.replace(/<\\\//g, '</'))(win.document)
+    const frames = [...win.document.querySelectorAll('iframe[data-graph-id]')]
+    expect(frames).toHaveLength(3)
+    for (const f of frames) {
+      expect(f.hasAttribute('data-graph-page')).toBe(false)
+      const scripts = [...f.getAttribute('srcdoc').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1])
+      expect(scripts).toHaveLength(2)
+      const given = scripts[1].slice(scripts[1].lastIndexOf('(function(c,s)'), -2)
+      const config = new Function(`${scripts[0]};return ${given}`)()
+      expect(config.data.d).toEqual(rows.d)
+    }
   })
 })

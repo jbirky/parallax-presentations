@@ -155,6 +155,18 @@ test('a LaTeX table is drawn', async ({ page }) => {
   await expect(frame.locator('#out table, #out .tabular').first()).toBeVisible({ timeout: 3000 })
 })
 
+// Its 8 graphs plot one dataset, which the deck carries once and puts in each
+// graph's page: in a sandboxed deck too, whose frames can't reach its page
+test('graphs that share a dataset draw it in a sandboxed deck', async ({ page, browserName }) => {
+  test.setTimeout(slowDeck(browserName))
+  await page.goto('/heavy.html?sandbox', { waitUntil: 'load' })
+  const graphs = page.locator('.reveal .slides iframe[data-graph-id]')
+  await expect.poll(() => Promise.all(page.frames().map(f => f.evaluate(() => {
+    const columns = (window as any).graphColumns
+    return columns ? Object.values(columns).every((c: any) => c.length > 1000) && !!document.querySelector('canvas') : false
+  }).catch(() => false))).then(all => all.filter(Boolean).length), { timeout: 60_000 }).toBe(await graphs.count())
+})
+
 test('the heavy deck loads and moves to its last slide', async ({ page, viewport, browserName }) => {
   test.setTimeout(slowDeck(browserName))
   const started = Date.now()

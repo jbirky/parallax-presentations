@@ -168,7 +168,9 @@ describe('the examples’ data', () => {
     // Every star on the HR diagram, its luminosity to three figures, and a
     // bar for each parsec-thick shell
     assert.ok(page.text.includes('&quot;stars&quot;:{&quot;total&quot;:27852,'))
-    assert.ok(page.text.includes('&quot;y&quot;:[0.0016,0.00526,0.0662,'))
+    // A long column is in the deck once, for its page to put in the graph's
+    assert.match(page.text, /id="pp-graph-column-\d+">\[0\.0016,0\.00526,0\.0662,/)
+    assert.equal(page.text.split('[0.0016,0.00526,0.0662,').length, 2)
     assert.ok(page.text.includes('&quot;shells&quot;:{&quot;total&quot;:49,'))
     const data = carried(page.text)
     assert.deepEqual(data.list.map(d => [d.name, d.rowCount]).sort(), [['nearby_stars', 27852], ['star_counts', 49]])
