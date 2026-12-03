@@ -1,55 +1,53 @@
-// Copy server dependencies from root node_modules into server/node_modules
-// so electron-builder packages them with the server
+// Copies the server's dependencies into server/node_modules, so
+// electron-builder packages them with the server (extraResources). Each is
+// found as Node would find it, from the package that needs it upward, so
+// what a nested package needs from the top level (glob's own brace-expansion
+// needs concat-map) comes too. Nested packages come inside their parent;
+// a version npm keeps in server/node_modules for the server alone stays.
+//
+//   node scripts/prepare-electron.js
 const fs = require('fs')
 const path = require('path')
 
-const rootModules = path.join(__dirname, '..', 'node_modules')
-const serverDir = path.join(__dirname, '..', 'server')
-const serverModules = path.join(serverDir, 'node_modules')
-const serverPkg = require(path.join(serverDir, 'package.json'))
+const readPkg = dir => JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'))
 
-// Deps the server needs
-const directDeps = Object.keys(serverPkg.dependencies || {})
-
-// Recursively collect all sub-dependencies
-function collectDeps(pkgName, collected = new Set()) {
-  if (collected.has(pkgName)) return collected
-  collected.add(pkgName)
-  const pkgPath = path.join(rootModules, pkgName, 'package.json')
-  if (!fs.existsSync(pkgPath)) return collected
-  const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'))
-  for (const dep of Object.keys(pkg.dependencies || {})) {
-    collectDeps(dep, collected)
+// Where `name` resolves from `fromDir`, walking up to `rootDir`, or null
+function resolveFrom(name, fromDir, rootDir) {
+  for (let dir = fromDir; ; dir = path.dirname(dir)) {
+    const candidate = path.join(dir, 'node_modules', name)
+    if (fs.existsSync(path.join(candidate, 'package.json'))) return candidate
+    if (dir === rootDir || dir === path.dirname(dir)) return null
   }
-  return collected
 }
 
-const allDeps = new Set()
-for (const dep of directDeps) {
-  collectDeps(dep, allDeps)
-}
-
-// Clean and recreate server/node_modules
-if (fs.existsSync(serverModules)) {
-  fs.rmSync(serverModules, { recursive: true })
-}
-fs.mkdirSync(serverModules, { recursive: true })
-
-// Copy each dependency
-let count = 0
-for (const dep of allDeps) {
-  const src = path.join(rootModules, dep)
-  const dest = path.join(serverModules, dep)
-  if (fs.existsSync(src)) {
-    copyDirSync(src, dest)
-    count++
+// The packages server/node_modules must hold at its top level: name → where
+// it is now (the server's own node_modules first, then the root's)
+function collectServerDeps(serverDir, rootDir) {
+  const tops = new Set([path.join(serverDir, 'node_modules'), path.join(rootDir, 'node_modules')])
+  const found = new Map()
+  const seen = new Set()
+  const visit = dir => {
+    const real = fs.realpathSync(dir)
+    if (seen.has(real)) return
+    seen.add(real)
+    const pkg = readPkg(dir)
+    for (const name of Object.keys({ ...pkg.dependencies, ...pkg.optionalDependencies })) {
+      const at = resolveFrom(name, dir, rootDir)
+      if (!at) continue
+      // One at the top of a node_modules folder goes at the top of the copy;
+      // a nested one comes inside the package it's nested in
+      const parent = path.dirname(name.startsWith('@') ? path.dirname(at) : at)
+      if (tops.has(parent) && !found.has(name)) found.set(name, at)
+      visit(at)
+    }
   }
+  visit(serverDir)
+  return found
 }
 
 function copyDirSync(src, dest) {
   fs.mkdirSync(dest, { recursive: true })
-  const entries = fs.readdirSync(src, { withFileTypes: true })
-  for (const entry of entries) {
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
     const srcPath = path.join(src, entry.name)
     const destPath = path.join(dest, entry.name)
     if (entry.isDirectory()) {
@@ -63,4 +61,23 @@ function copyDirSync(src, dest) {
   }
 }
 
-console.log(`Copied ${count} packages into server/node_modules/`)
+// Collects first, from server/node_modules as it is, then puts the copy in
+// its place
+function prepare(serverDir, rootDir) {
+  const deps = collectServerDeps(serverDir, rootDir)
+  const staging = path.join(serverDir, '.node_modules-electron')
+  fs.rmSync(staging, { recursive: true, force: true })
+  for (const [name, src] of deps) copyDirSync(src, path.join(staging, name))
+  fs.mkdirSync(staging, { recursive: true })
+  const serverModules = path.join(serverDir, 'node_modules')
+  fs.rmSync(serverModules, { recursive: true, force: true })
+  fs.renameSync(staging, serverModules)
+  return deps.size
+}
+
+module.exports = { collectServerDeps, prepare }
+
+if (require.main === module) {
+  const root = path.join(__dirname, '..')
+  console.log(`Copied ${prepare(path.join(root, 'server'), root)} packages into server/node_modules/`)
+}
