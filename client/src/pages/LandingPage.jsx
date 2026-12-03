@@ -204,13 +204,13 @@ const AGENT_PLUGIN = {
 // where to read more. The tutorial is docs/tutorials/ai-agents.md.
 const AGENT_WAYS = [
   {
-    id: 'mcp', label: 'ChatGPT and other MCP apps', name: 'Your account’s MCP server',
+    id: 'mcp', name: 'Your account’s MCP server',
     note: 'Add it as a connector and sign in with your Parallax account. For a script, make an AI access token from your avatar menu and send it as a header.',
     code: site => `${site}/mcp`,
     link: ['AI access', '#docs/tutorials/ai-access'],
   },
   {
-    id: 'link', label: 'Claude and ChatGPT', name: 'One presentation, in a chat',
+    id: 'link', name: 'One presentation, in a chat',
     note: 'Share › AI collaborator link… gives a chat app one presentation to work on with you, with no token.',
     code: site => `${site}/mcp/plx_…`,
     link: ['AI collaborator links', '#docs/tutorials/ai-collaborators'],
@@ -658,7 +658,6 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
               <div className="lp-agents">
                 {AGENT_WAYS.map(way => (
                   <div key={way.id} className="lp-agent">
-                    <div className="lp-label">{way.label}</div>
                     <h3>{way.name}</h3>
                     <p>{way.note}</p>
                     <CopyCode text={way.code(window.location.origin)} label="the address" />
