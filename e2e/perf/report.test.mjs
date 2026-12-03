@@ -62,6 +62,19 @@ describe('the report', () => {
     assert.equal(run('--no-save').status, 1)
     assert.equal(history().length, 2)
   })
+
+  it('writes the summary /admin is sent: the run, what failed, the page', () => {
+    raw('chromium', 'math', 'load', { ttfs: 1700, lcp: 220 })
+    const r = run('--sha', 'def5678', '--summary', at('summary.json'))
+    assert.equal(r.status, 1)
+    const s = JSON.parse(fs.readFileSync(at('summary.json'), 'utf8'))
+    assert.equal(s.sha, 'def5678')
+    assert.equal(s.at, history().at(-1).at)
+    assert.ok(s.metrics >= 2)
+    assert.deepEqual(s.failing, [{ key: 'chromium/math/ttfs', value: 1700, unit: 'ms', why: 'over its budget of 1500' }])
+    assert.match(s.html, /^<!doctype html>/)
+    assert.match(s.html, /def5678/)
+  })
 })
 
 describe('the dashboard', () => {

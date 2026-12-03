@@ -70,6 +70,12 @@ describe('the self-hosted version', () => {
     assert.ok((await call('GET', '/api/presentations')).body.some(p => p.id === id))
   })
 
+  it('lists no custom fonts, as there is no database to keep them in', async () => {
+    const fonts = await call('GET', '/api/fonts')
+    assert.equal(fonts.status, 200)
+    assert.deepEqual(fonts.body, [])
+  })
+
   it('lists each presentation with its first slide for its card, without notes', async () => {
     const { id } = (await call('POST', '/api/presentations', { title: 'Card' })).body
     await call('PUT', `/api/presentations/${id}`, {

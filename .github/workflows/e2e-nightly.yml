@@ -1,8 +1,8 @@
 name: E2E nightly
 
 # Browser tests (e2e/) in every browser and device profile, on Ubuntu, macOS
-# and Windows, and the app itself (e2e/app) in the desktop ones:
-# cross-platform testing, phases 2 and 3. Pushes run only Chromium
+# and Windows, the app itself (e2e/app) in the desktop ones, and the desktop
+# app (e2e/electron) on all three: cross-platform testing, phases 2, 3 and 5. Pushes run only Chromium
 # (e2e.yml). A failure sends an ntfy push (the NTFY_URL secret), with the run.
 # The run's page has a table of the results, by browser and OS.
 #
@@ -32,7 +32,7 @@ on:
   # to the matrix is seen
   push:
     branches: [dev]
-    paths: [.github/workflows/e2e-nightly.yml, e2e/playwright.config.ts, e2e/playwright.app.config.ts]
+    paths: [.github/workflows/e2e-nightly.yml, e2e/playwright.config.ts, e2e/playwright.app.config.ts, e2e/playwright.electron.config.ts]
 
 concurrency:
   group: e2e-nightly-${{ github.ref }}
@@ -264,10 +264,88 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  # The editor for the desktop app, built once on Ubuntu (Vite runs only
+  # there). CI has no environment file, so it's the self-hosted version.
+  electron-build:
+    name: Desktop app build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build the editor
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e2e-electron-client
+          path: client/dist/
+          retention-days: 1
+
+  # The desktop app from source on each OS (e2e/electron), with Electron's
+  # own Chromium, in its sandbox
+  electron:
+    name: Desktop app, ${{ matrix.name }}
+    needs: electron-build
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Ubuntu, os: ubuntu-latest, label: linux }
+          - { name: macOS, os: macos-latest, label: macos }
+          - { name: Windows, os: windows-latest, label: windows }
+    env:
+      # The workflow skips Electron's download; this job needs it
+      ELECTRON_SKIP_BINARY_DOWNLOAD: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --include-workspace-root --workspace=server --workspace=e2e --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          name: e2e-electron-client
+          path: client/dist
+      # Ubuntu 24.04 keeps unprivileged programs from the user namespaces
+      # Chromium's sandbox needs; the .deb installs an AppArmor profile for that
+      - name: Let Chromium's sandbox run
+        if: matrix.label == 'linux'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Run the desktop app's tests
+        working-directory: e2e
+        shell: bash
+        run: ${{ matrix.label == 'linux' && 'xvfb-run -a ' || '' }}npx playwright test -c playwright.electron.config.ts
+      - name: Upload the report and traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-electron-report-${{ matrix.label }}
+          path: |
+            e2e/playwright-report-electron/
+            e2e/test-results-electron/
+          retention-days: 14
+      - name: Upload the results, for the table
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-electron-${{ matrix.label }}
+          path: e2e/results/
+          if-no-files-found: ignore
+          retention-days: 14
+
   # On the run's page: each browser and device, on each OS
   summary:
     name: Results table
-    needs: [linux, desktop, app-build, app]
+    needs: [linux, desktop, app-build, app, electron-build, electron]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -286,8 +364,10 @@ jobs:
 
   alert:
     name: Alert on failure
-    needs: [linux, desktop, app-build, app]
-    if: failure() && github.event_name != 'push'
+    needs: [linux, desktop, app-build, app, electron-build, electron]
+    # Not failure(): it stayed false when one job failed and GitHub found no
+    # runner for another, which counts as cancelled
+    if: ${{ !cancelled() && github.event_name != 'push' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -304,5 +384,5 @@ jobs:
           import os, sys
           sys.path.insert(0, 'scripts/monitor')
           import alert
-          alert.send('Parallax nightly browser tests failed', 'A browser or OS failed the e2e suite: ' + os.environ['RUN_URL'], tags=['warning'])
+          alert.send('Parallax nightly browser tests failed', 'The e2e suite failed, or part of it did not run: ' + os.environ['RUN_URL'], tags=['warning'])
           EOF

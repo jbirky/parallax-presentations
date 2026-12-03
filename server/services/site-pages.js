@@ -158,7 +158,7 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
         --small-shadow: calc(-0.5 * var(--stereo)) 0 0 var(--red), calc(0.5 * var(--stereo)) 0 0 var(--blue);
         --stage-shadow: var(--frame-shadow);
         --display: Archivo, Inter, -apple-system, 'Segoe UI', sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace; }
-      :root[data-theme="light"] { color-scheme: light; --bg: var(--paper); --raise: #e2e1db; --card: #e2e1db; --line: #cfcec7; --chip-line: rgba(31, 31, 34, 0.25); --edge: var(--ink); --text: var(--ink); --muted: #434347; --faint: #5e5e62; --tag: #b81b1b; --soft: #1650d8; --nav-bg: rgba(236, 235, 230, 0.92); --ring: rgba(31, 31, 34, 0.18); }
+      :root[data-theme="light"] { color-scheme: light; --bg: #ffffff; --raise: #faf9fc; --card: #faf9fc; --line: #efeef3; --chip-line: rgba(31, 31, 34, 0.25); --edge: var(--ink); --text: var(--ink); --muted: #434347; --faint: #5e5e62; --tag: #b81b1b; --soft: #1650d8; --nav-bg: rgba(255, 255, 255, 0.92); --ring: rgba(31, 31, 34, 0.18); }
       @media (max-width: 600px) { :root { --stereo: 6px; } }
       @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
       * { box-sizing: border-box; }
@@ -266,8 +266,7 @@ const SECTION_LINKS = [
   ['compare', 'Compared with other tools'],
   ['workflow', 'How it works'],
   ['ai', 'AI agents'],
-  ['start', 'Sign up or self host'],
-  ['install', 'Download'],
+  ['start', 'Sign up, self host, or download'],
 ]
 const SECTIONS = Symbol('sections')
 const sectionsMenu = () => `<details class="sections"><summary aria-label="Sections"><span class="label-text">Sections</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><div>${SECTION_LINKS.map(([id, text]) => `<a href="/#${id}">${esc(text)}</a>`).join('')}</div></details>`
@@ -281,6 +280,7 @@ const LANDING_TABS = [
   { href: '/#templates', text: 'Templates' },
   { href: '/plugins', text: 'Plugins', hide: 'wide' },
   { href: '/#tutorials', text: 'Tutorials', hide: 'mid' },
+  { href: '/#install', text: 'Install', hide: 'mid' },
   { href: '/#docs', text: 'Docs' },
   { href: '/support', text: 'Support', hide: 'wide' },
   { href: 'https://github.com/jbirky/parallax-presentations', text: 'GitHub', hide: 'wide', external: true },

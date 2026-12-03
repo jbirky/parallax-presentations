@@ -7,11 +7,13 @@
 //   results/<project>.json   this run's values, by deck
 //   --history <file>         a line a run, which the baselines come from
 //   --dashboard <file>       a page charting the history
+//   --summary <file>         the run, what failed and the dashboard as one
+//                            JSON report, which nightly.sh sends to /admin
 //
 // Exits 1 if a metric failed, 2 if nothing was measured.
 //
 //   node perf/report.mjs [--bundle ../client/dist] [--sha abc1234] [--no-save]
-//     [--results perf/results] [--history …] [--dashboard …]
+//     [--results perf/results] [--history …] [--dashboard …] [--summary …]
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -27,6 +29,7 @@ const { values: args } = parseArgs({
     results: { type: 'string', default: path.join(here, 'results') },
     history: { type: 'string' },
     dashboard: { type: 'string' },
+    summary: { type: 'string' },
     bundle: { type: 'string' },
     sha: { type: 'string', default: '' },
     'no-save': { type: 'boolean', default: false },
@@ -89,13 +92,18 @@ if (!args['no-save']) {
   fs.appendFileSync(historyFile, `${JSON.stringify(run)}\n`)
 }
 fs.mkdirSync(path.dirname(dashboardFile), { recursive: true })
-fs.writeFileSync(dashboardFile, dashboard(args['no-save'] ? history : [...history, run], rows, budgets))
+const page = dashboard(args['no-save'] ? history : [...history, run], rows, budgets)
+fs.writeFileSync(dashboardFile, page)
 
 const failed = rows.filter(r => r.status !== 'ok')
+const why = r => (r.status === 'over-budget' ? `over its budget of ${r.budget}` : `worse than its baseline of ${r.baseline}`)
+if (args.summary) {
+  const failing = failed.map(r => ({ key: r.key, value: r.value, unit: budgets.metrics[r.metric].unit, why: why(r) }))
+  fs.mkdirSync(path.dirname(args.summary), { recursive: true })
+  fs.writeFileSync(args.summary, JSON.stringify({ at: run.at, sha: run.sha, metrics: rows.length, failing, html: page }))
+}
 console.log(`${rows.length} metrics, ${failed.length} failing (${before.length} earlier runs)`)
 for (const r of failed) {
-  const unit = budgets.metrics[r.metric].unit
-  const why = r.status === 'over-budget' ? `over its budget of ${r.budget}` : `worse than its baseline of ${r.baseline}`
-  console.log(`  ${r.key}: ${r.value} ${unit}, ${why}`)
+  console.log(`  ${r.key}: ${r.value} ${budgets.metrics[r.metric].unit}, ${why(r)}`)
 }
 process.exit(failed.length ? 1 : 0)

@@ -7,6 +7,8 @@ test-results-app/
 playwright-report/
 playwright-report-app/
 test-results-perf/
+test-results-electron/
+playwright-report-electron/
 perf/results/
 blob-report/
 .new-baselines

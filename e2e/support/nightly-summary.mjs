@@ -15,12 +15,14 @@ import path from 'node:path'
 const EXPECTED = {
   present: { linux: ['chromium', 'firefox', 'webkit', 'iphone', 'ipad', 'pixel'], darwin: ['webkit', 'iphone', 'ipad'], win32: ['chrome', 'msedge'] },
   app: { linux: ['chromium', 'firefox', 'webkit'], darwin: ['webkit'], win32: ['chrome', 'msedge'] },
+  electron: { linux: ['electron'], darwin: ['electron'], win32: ['electron'] },
 }
-const SUITES = { present: 'Present mode', app: 'Editor' }
+const SUITES = { present: 'Present mode', app: 'Editor', electron: 'Desktop app' }
 const SYSTEMS = { linux: 'Ubuntu', darwin: 'macOS', win32: 'Windows' }
 const BROWSERS = {
   chromium: 'Chromium', firefox: 'Firefox', webkit: 'WebKit', chrome: 'Chrome', msedge: 'Edge',
   iphone: 'iPhone (emulated)', ipad: 'iPad (emulated)', pixel: 'Pixel (emulated)',
+  electron: 'Electron',
 }
 const MAX_FAILURES = 50
 

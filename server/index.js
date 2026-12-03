@@ -934,6 +934,21 @@ app.patch('/api/admin/reports/:id', reportRoute(async (req, res) => {
   res.json(await issueReports.setStatus(storage, id, req.body?.status))
 }, { admin: true }))
 
+// The nightly performance run's reports, with their own token (see
+// GET /api/admin/perf)
+const perfReports = require('./services/perf-reports')
+app.post('/api/perf/reports', async (req, res) => {
+  if (!storage.query || !process.env.PERF_REPORT_TOKEN) return res.status(404).json({ error: 'Not found' })
+  if (!perfReports.authorized(req.headers.authorization)) return res.status(401).json({ error: 'Not authorized' })
+  try {
+    res.status(201).json(await perfReports.save(storage, req.body))
+  } catch (err) {
+    if (err instanceof perfReports.PerfReportError) return res.status(err.status).json({ error: err.message })
+    console.error('Performance report error:', err.message)
+    res.status(500).json({ error: safeErrorMessage(err) })
+  }
+})
+
 // Protect all /api routes in cloud mode, but for a live session's feed and
 // votes, which its audience uses without signing in
 const LIVE_AUDIENCE = /^\/live\/[^/]+\/(stream|status|vote|market|ask|upvote|review)$/
@@ -1678,6 +1693,22 @@ app.get('/api/admin/stats', async (req, res) => {
   }
 })
 
+// The nightly performance run's reports (e2e/perf/nightly.sh on epyc).
+// POST /api/perf/reports takes one with PERF_REPORT_TOKEN as its bearer
+// token (not found without one set); GET /api/admin/perf lists them for
+// /admin's Performance tab, with the newest one's dashboard page. Not found
+// for anyone who isn't an admin. The POST route is above the sign-in check.
+app.get('/api/admin/perf', async (req, res) => {
+  if (!isAdmin(req)) return res.status(404).json({ error: 'Not found' })
+  if (!storage.query) return res.json({ configured: false, runs: [], latest: null })
+  try {
+    res.json(await perfReports.overview(storage))
+  } catch (err) {
+    console.error('Performance reports error:', err.message)
+    res.status(500).json({ error: safeErrorMessage(err) })
+  }
+})
+
 // ---- The landing page's examples, edited from /admin ----
 // Each not found for anyone who isn't an admin. Adding or updating an
 // example draws its thumbnail from its page on this server; if that can't be
@@ -2381,6 +2412,8 @@ app.post('/api/landing-templates/:slug/use', uploadLimiter, async (req, res) => 
 // GET /api/fonts - list user's custom fonts; ?teamId= adds that team's (each
 // with teamId), for a team's presentation
 app.get('/api/fonts', async (req, res) => {
+  // The self-hosted version and the desktop app keep no custom fonts
+  if (!storage.query) return res.json([])
   try {
     const { rows } = await storage.query(
       'SELECT id, family_name, source, url, created_at FROM user_fonts WHERE user_id = $1 AND team_id IS NULL ORDER BY family_name',

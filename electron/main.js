@@ -9,8 +9,11 @@ app.enableSandbox()
 
 // Electron names the user data folder after package.json's name. Keep the
 // folder from before the package was renamed so existing desktop installs
-// still find their presentations and uploads.
-app.setPath('userData', path.join(app.getPath('appData'), 'revealjs-editor'))
+// still find their presentations and uploads. PARALLAX_USER_DATA, an absolute
+// path, puts it elsewhere: the tests give each launch a folder of its own
+// (e2e/support/electron.ts).
+const ownData = process.env.PARALLAX_USER_DATA
+app.setPath('userData', ownData && path.isAbsolute(ownData) ? ownData : path.join(app.getPath('appData'), 'revealjs-editor'))
 
 let mainWindow
 let serverInstance

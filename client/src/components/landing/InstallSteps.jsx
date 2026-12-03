@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
-// How to install the desktop app (the landing page's #install): a tab for
+// How to install the desktop app (the landing page’s Install tab, #install): a tab for
 // each platform, the visitor's own first, with the steps from
 // docs/guide/installation.md (change the two together). On Linux, the APT
 // or RPM repository at pkg.parallax-presentations.com for each family of
