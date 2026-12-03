@@ -29,6 +29,7 @@ async function open(initialPage, answer) {
 
 afterEach(() => {
   vi.unstubAllGlobals()
+  window.history.replaceState(null, '', '/')
   document.body.innerHTML = ''
 })
 
@@ -74,6 +75,7 @@ describe('the docs page', () => {
     await act(async () => {})
     expect(fetch.mock.calls.map(c => c[0])).toContain('/api/docs/tutorials/using-latex')
     expect(el.querySelector('.docs-markdown h1').textContent).toBe('LaTeX and math')
+    expect(window.location.hash).toBe('#docs/tutorials/using-latex/using-tikz-for-diagrams')
     // The results stay, to try another; clearing the search brings the groups back
     expect(el.querySelector('.docs-search-result')).not.toBeNull()
     await act(async () => el.querySelector('.docs-search-clear').click())
@@ -145,6 +147,31 @@ describe('the docs page', () => {
     const sources = import.meta.glob(['../**/*.{js,jsx}', '!../**/*.test.*'], { query: '?raw', import: 'default', eager: true })
     expect(Object.keys(sources).length).toBeGreaterThan(50)
     expect(Object.entries(sources).flatMap(([file, src]) => (src.match(/#docs\/[^'"`\s)]*#/g) || []).map(link => `${file}: ${link}`))).toEqual([])
+  })
+
+  it('puts the page opened from the sidebar in the address', async () => {
+    window.location.hash = '#docs/guide/getting-started/page'
+    const { el } = await open('guide/getting-started/page', () => response('# Page', 'text/plain; charset=utf-8'))
+    const item = [...el.querySelectorAll('.docs-sidebar-item')].find(b => b.textContent === 'LaTeX and math')
+    await act(async () => item.click())
+    expect(window.location.hash).toBe('#docs/tutorials/using-latex')
+  })
+
+  it('names the page shown in a bare #docs address, with no new history entry', async () => {
+    window.location.hash = '#docs'
+    const entries = window.history.length
+    await open(null, () => response('# Page', 'text/plain; charset=utf-8'))
+    expect(window.location.hash).toBe('#docs/guide/getting-started')
+    expect(window.history.length).toBe(entries)
+    // The Docs link again, on the docs already
+    await act(async () => { window.location.hash = '#docs'; window.dispatchEvent(new Event('hashchange')) })
+    expect(window.location.hash).toBe('#docs/guide/getting-started')
+  })
+
+  it('leaves an address that isn’t the docs’ alone', async () => {
+    window.location.hash = '#features'
+    await open(null, () => response('# Page', 'text/plain; charset=utf-8'))
+    expect(window.location.hash).toBe('#features')
   })
 
   it('opens a page at a heading', async () => {

@@ -253,7 +253,7 @@ const hasPolls = (presentation, kind) => (presentation?.slides || [])
 
 export default function EditorPage({ presentationId, isTemplate = false, onGoHome, guest = null, theme, onThemeChange }) {
   // The deck lives in a Yjs document; setPresentation works like a useState setter
-  const { deck: presentation, setDeck, resetDeck, attachDeck, undo: undoDeck, redo: redoDeck, canUndo, canRedo, stopCapturing } = useDeckDoc()
+  const { deck: presentation, setDeck, resetDeck, attachDeck, undo: undoDeck, redo: redoDeck, canUndo, canRedo, stopCapturing, holdStep } = useDeckDoc()
   // A viewer of a team's presentation looks through it and presents it; their
   // edits go nowhere (the server refuses them too). Set once their access loads.
   const viewOnlyRef = useRef(false)
@@ -5288,6 +5288,7 @@ function draw() {
               </div>
             ) : <SlideCanvas
               editor={editor}
+              onHoldStep={holdStep}
               slide={canvasSlide}
               remoteUse={remoteUse}
               fadedIds={canvasFadedIds}

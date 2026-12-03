@@ -1,6 +1,12 @@
 # Rendered fixture decks and their pictures (support/render-fixtures.mjs)
 .site/
+# The app with its stub sign-in (support/vite.app.mjs)
+.app/
 test-results/
+test-results-app/
 playwright-report/
+playwright-report-app/
 blob-report/
 .new-baselines
+# Each project's results, for the nightly's table (support/results-reporter.ts)
+results/

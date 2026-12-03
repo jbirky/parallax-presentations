@@ -318,6 +318,8 @@ export function readDeck(doc, prev = null, changes = null) {
 // ── The editor's deck ───────────────────────────────────────────────────────
 
 export const UNDO_STEPS = 100
+// Edits closer together than this are one undo step
+const STEP_MS = 500
 
 // Undo keeps every value a step deleted, so it can put it back. Values that
 // came and went within the step (the text after each keystroke, while typing)
@@ -377,7 +379,7 @@ export function createDeckStore({ onChange = () => {}, makeId } = {}) {
   function watch() {
     undoManager = new Y.UndoManager(
       [doc.getMap('fields'), doc.getArray('slideOrder'), doc.getMap('slides')],
-      { trackedOrigins: new Set([EDIT]), captureTimeout: 500 },
+      { trackedOrigins: new Set([EDIT]), captureTimeout: STEP_MS },
     )
     changes = trackChanges(doc)
     doc.on('afterTransaction', transaction => {
@@ -441,6 +443,13 @@ export function createDeckStore({ onChange = () => {}, makeId } = {}) {
     canRedo: () => !!undoManager?.canRedo(),
     // Edits less than half a second apart are one undo step; this ends the step
     stopCapturing: () => undoManager?.stopCapturing(),
+    // While on, as through a drag, edits are one undo step of their own,
+    // however long apart
+    holdStep(on) {
+      if (!undoManager) return
+      undoManager.stopCapturing()
+      undoManager.captureTimeout = on ? Infinity : STEP_MS
+    },
     destroy: close,
   }
 }

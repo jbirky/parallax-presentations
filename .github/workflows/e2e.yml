@@ -2,7 +2,8 @@ name: E2E
 
 # Browser tests (e2e/): presented fixture decks in Chromium, functional specs
 # and screenshots, inside the Playwright image the Linux baselines were made
-# in. The other browsers, devices and OSes run nightly (e2e-nightly.yml).
+# in; and the app itself, the editor with a faked API and live sessions on the
+# real server, with a throwaway Postgres. The other browsers, devices and OSes run nightly (e2e-nightly.yml).
 
 on:
   push:
@@ -52,4 +53,39 @@ jobs:
           path: |
             e2e/playwright-report/
             e2e/test-results/
+          retention-days: 14
+
+  app:
+    name: Editor and live (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build the app
+        run: npm run build:app --workspace=e2e
+      - name: Start Postgres
+        run: sh e2e/support/postgres.sh
+      - name: Run the app's tests
+        run: >-
+          docker run --rm --ipc=host --network host --user $(id -u):$(id -g) -e HOME=/tmp -e CI
+          -e TEST_DATABASE_URL=postgres://postgres:test@127.0.0.1:55439/parallax_e2e
+          -v "$PWD":/app -w /app/e2e mcr.microsoft.com/playwright:v1.63.0-noble
+          npx playwright test -c playwright.app.config.ts --project=chromium
+      - name: Upload the report and traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-app-report
+          path: |
+            e2e/playwright-report-app/
+            e2e/test-results-app/
           retention-days: 14

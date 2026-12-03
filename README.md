@@ -13,6 +13,7 @@
 Click-and-type slides with LaTeX, live graphs and diagrams, built on reveal.js.
 
 [![Tests](https://github.com/jbirky/parallax-presentations/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/jbirky/parallax-presentations/actions/workflows/test.yml)
+[![Browsers](https://github.com/jbirky/parallax-presentations/actions/workflows/e2e-nightly.yml/badge.svg?branch=main)](https://github.com/jbirky/parallax-presentations/actions/workflows/e2e-nightly.yml)
 [![Release](https://img.shields.io/github/v/release/jbirky/parallax-presentations?color=6366f1)](https://github.com/jbirky/parallax-presentations/releases/latest)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-read-14b8a6.svg)](https://jessicabirky.com/parallax-presentations/)

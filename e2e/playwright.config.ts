@@ -32,7 +32,7 @@ export default defineConfig({
   // 30 s, as can an iPhone going through a deck's slides
   timeout: process.platform === 'linux' ? 30_000 : 90_000,
   reporter: CI
-    ? [['list'], ['github'], ['html', { open: 'never', outputFolder: 'playwright-report' }]]
+    ? [['list'], ['github'], ['html', { open: 'never', outputFolder: 'playwright-report' }], ['./support/results-reporter.ts', { suite: 'present' }]]
     : [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
   expect: {
     // 15 s to get two identical shots in a row: an iPhone's, at 3x, on a

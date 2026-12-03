@@ -1,8 +1,10 @@
 name: E2E nightly
 
 # Browser tests (e2e/) in every browser and device profile, on Ubuntu, macOS
-# and Windows: cross-platform testing, phase 2. Pushes run only Chromium
+# and Windows, and the app itself (e2e/app) in the desktop ones:
+# cross-platform testing, phases 2 and 3. Pushes run only Chromium
 # (e2e.yml). A failure sends an ntfy push (the NTFY_URL secret), with the run.
+# The run's page has a table of the results, by browser and OS.
 #
 # Screenshots are compared with baselines made on the same OS. Where a
 # project has none yet for its OS (a new project, or macOS and Windows at
@@ -30,7 +32,7 @@ on:
   # to the matrix is seen
   push:
     branches: [dev]
-    paths: [.github/workflows/e2e-nightly.yml, e2e/playwright.config.ts]
+    paths: [.github/workflows/e2e-nightly.yml, e2e/playwright.config.ts, e2e/playwright.app.config.ts]
 
 concurrency:
   group: e2e-nightly-${{ github.ref }}
@@ -96,6 +98,14 @@ jobs:
             e2e/playwright-report/
             e2e/test-results/
           retention-days: 14
+      - name: Upload the results, for the table
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-linux-${{ matrix.group }}
+          path: e2e/results/
+          if-no-files-found: ignore
+          retention-days: 14
 
   # WebKit on macOS is closer to Safari than on Linux (Apple's fonts and
   # graphics), though still not Safari; Chrome and Edge as installed on Windows
@@ -153,10 +163,130 @@ jobs:
             e2e/playwright-report/
             e2e/test-results/
           retention-days: 14
+      - name: Upload the results, for the table
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-${{ matrix.label }}
+          path: e2e/results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # Once, on Ubuntu, for every OS: the lockfile has rollup's binary for Linux
+  # only, so Vite doesn't run on the others
+  app-build:
+    name: App build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build the app
+        run: npm run build:app --workspace=e2e
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e2e-app-build
+          path: e2e/.app/
+          include-hidden-files: true
+          retention-days: 1
+
+  # The editor with a faked API, on each OS; live sessions, share links and
+  # co-editing against the real server on Ubuntu, where Postgres runs
+  app:
+    name: App, ${{ matrix.name }}
+    needs: app-build
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Ubuntu (Chromium, Firefox, WebKit)
+            os: ubuntu-latest
+            label: linux
+          - name: macOS (WebKit)
+            os: macos-latest
+            label: macos
+            projects: --project=webkit
+          - name: Windows (Chrome, Edge)
+            os: windows-latest
+            label: windows
+            projects: --project=chrome --project=msedge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --include-workspace-root --workspace=server --workspace=e2e --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          name: e2e-app-build
+          path: e2e/.app
+      - name: Install WebKit
+        if: matrix.label == 'macos'
+        working-directory: e2e
+        run: npx playwright install webkit
+      - name: Run the app's tests
+        if: matrix.label != 'linux'
+        working-directory: e2e
+        shell: bash
+        run: npx playwright test -c playwright.app.config.ts ${{ matrix.projects }}
+      - name: Run the app's tests, with Postgres
+        if: matrix.label == 'linux'
+        run: |
+          sh e2e/support/postgres.sh
+          docker run --rm --ipc=host --network host --user $(id -u):$(id -g) -e HOME=/tmp -e CI \
+            -e TEST_DATABASE_URL=postgres://postgres:test@127.0.0.1:55439/parallax_e2e \
+            -v "$PWD":/app -w /app/e2e mcr.microsoft.com/playwright:v1.63.0-noble \
+            npx playwright test -c playwright.app.config.ts
+      - name: Upload the report and traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-app-report-${{ matrix.label }}
+          path: |
+            e2e/playwright-report-app/
+            e2e/test-results-app/
+          retention-days: 14
+      - name: Upload the results, for the table
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-app-${{ matrix.label }}
+          path: e2e/results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # On the run's page: each browser and device, on each OS
+  summary:
+    name: Results table
+    needs: [linux, desktop, app-build, app]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: e2e/support
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: e2e-results-*
+          path: results
+          merge-multiple: true
+      - name: Write the table
+        run: node e2e/support/nightly-summary.mjs results >> "$GITHUB_STEP_SUMMARY"
 
   alert:
     name: Alert on failure
-    needs: [linux, desktop]
+    needs: [linux, desktop, app-build, app]
     if: failure() && github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
