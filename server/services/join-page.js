@@ -21,6 +21,8 @@ function joinClient(win) {
   let draft = null    // a number, or words, as they're being typed
   let source = null
   let ended = false
+  let held = null     // what the note said before the feed was lost
+  const LOST = 'Reconnecting…'
 
   const el = (tag, text, className) => {
     const node = doc.createElement(tag)
@@ -457,9 +459,18 @@ function joinClient(win) {
         say('')
       }
     }
+    source.onopen = () => {
+      // Unless something else has been said since
+      if (held && note.textContent === LOST) {
+        say('', held.kind)
+        held.nodes.forEach(node => note.appendChild(node))
+      }
+      held = null
+    }
     source.onerror = () => {
       if (ended) return
-      say('Reconnecting…')
+      if (note.textContent !== LOST) held = { nodes: Array.from(note.childNodes), kind: note.className }
+      say(LOST)
       // A refused feed is closed for good: find out why, and try again
       if (source.readyState !== 2) return
       win.fetch('/api/live/' + encodeURIComponent(code) + '/status').then(res => {

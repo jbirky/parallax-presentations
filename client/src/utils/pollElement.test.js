@@ -410,3 +410,61 @@ describe('the page around a live deck, with polls', () => {
     expect(feed.closed).toBe(true)
   })
 })
+
+describe('the presenter’s feed of votes', () => {
+  afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers() })
+
+  // The page around the deck, its feeds, and what the status check answers
+  function around(status) {
+    vi.useFakeTimers()
+    document.body.innerHTML = ''
+    const feeds = []
+    vi.stubGlobal('EventSource', class {
+      constructor(url) { this.url = url; this.readyState = 1; feeds.push(this) }
+      close() { this.readyState = 2 }
+    })
+    const fetch = vi.fn(() => status())
+    vi.stubGlobal('fetch', fetch)
+    relayLiveSlides({ sessionId: 'abc234' }, { contentWindow: { postMessage: vi.fn() } })
+    // As a browser does: 0 while it retries by itself, 2 once it has given up
+    const fail = readyState => { const feed = feeds.at(-1); feed.readyState = readyState; feed.onerror?.() }
+    return { feeds, fetch, fail }
+  }
+
+  it('is opened again after a gateway’s 502 closed it', async () => {
+    const t = around(() => Promise.resolve({ status: 200 }))
+    t.fail(2)
+    await vi.advanceTimersByTimeAsync(5000)
+    expect(t.fetch.mock.calls.map(c => c[0])).toEqual([`${window.location.origin}/api/live/abc234/status`])
+    expect(t.feeds).toHaveLength(2)
+    expect(t.feeds[1].url).toBe(t.feeds[0].url)
+    // And hears the votes on the new one
+    t.feeds[1].onmessage({ data: JSON.stringify({ type: 'results', viewers: 7, polls: [] }) })
+    expect(document.body.textContent).toContain('7 viewers')
+  })
+
+  it('keeps trying while the server is down', async () => {
+    const t = around(() => Promise.reject(new TypeError('Failed to fetch')))
+    t.fail(2)
+    await vi.advanceTimersByTimeAsync(5000)
+    t.fail(2)
+    await vi.advanceTimersByTimeAsync(5000)
+    expect(t.feeds).toHaveLength(3)
+  })
+
+  it('is left to the browser while that is still retrying', async () => {
+    const t = around(() => Promise.resolve({ status: 200 }))
+    t.fail(0)
+    await vi.advanceTimersByTimeAsync(60000)
+    expect(t.fetch).not.toHaveBeenCalled()
+    expect(t.feeds).toHaveLength(1)
+  })
+
+  it('stays closed once the session is gone', async () => {
+    const t = around(() => Promise.resolve({ status: 404 }))
+    t.fail(2)
+    await vi.advanceTimersByTimeAsync(60000)
+    expect(t.fetch).toHaveBeenCalledTimes(1)
+    expect(t.feeds).toHaveLength(1)
+  })
+})

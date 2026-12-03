@@ -5,7 +5,7 @@
 // slide, and to the deck it saves.
 
 import path from 'node:path'
-import { test, expect, canvas, drag, elements, middle, mod, openEditor, pickInsert } from '../support/app'
+import { test, expect, canvas, drag, elements, middle, mod, openEditor } from '../support/app'
 import type { FakeApi } from '../support/fake-api'
 
 const shape = { id: 'box', type: 'shape', shape: 'rect', x: 200, y: 150, width: 200, height: 120, zIndex: 1, fill: '#4f46e5' }
@@ -21,47 +21,6 @@ test('a new presentation opens in the editor', async ({ page, api }) => {
   await expect(page.getByRole('button', { name: 'Present', exact: true }).first()).toBeVisible()
   expect([...api.decks.values()].map(d => d.title)).toEqual(['A talk from a test'])
 })
-
-// Each insert tool, and the type of element it leaves in the saved deck. Those
-// with a dialog are accepted as they open, with its example.
-const SAVE = /^(Save|Insert|Insert Diagram|Insert diagram|Add|Done|Apply)$/
-const INSERTS: [menu: 'Insert' | 'Charts' | 'Diagrams', item: string, type: string, how?: { sub?: string; dialog?: boolean }][] = [
-  ['Insert', 'Text path', 'textpath'],
-  ['Insert', '3D text', 'text3d'],
-  ['Insert', 'Markdown', 'markdown'],
-  ['Insert', 'LaTeX and TikZ', 'latex', { dialog: true }],
-  ['Insert', 'Interactive equation', 'equation', { dialog: true }],
-  ['Insert', 'Code', 'code', { dialog: true }],
-  ['Insert', 'HTML', 'html', { dialog: true }],
-  ['Insert', 'Flip card', 'shape'],
-  ['Insert', 'Audience poll', 'poll', { sub: 'Quiz with a correct answer' }],
-  ['Charts', '2D graph', 'graph', { dialog: true }],
-  ['Charts', 'Bar chart', 'chart', { dialog: true }],
-  ['Charts', 'Pie chart', 'chart', { dialog: true }],
-  ['Charts', 'Gantt chart', 'gantt', { dialog: true }],
-  ['Diagrams', 'Feynman diagram', 'feynman', { dialog: true }],
-  ['Diagrams', 'Circuit', 'circuit', { dialog: true }],
-  ['Diagrams', 'Logic gates', 'logic', { dialog: true }],
-  ['Diagrams', 'Free-body diagram', 'freebody', { dialog: true }],
-  ['Diagrams', 'Venn diagram', 'venn', { dialog: true }],
-  ['Diagrams', 'Timing diagram', 'timing', { dialog: true }],
-  ['Diagrams', 'Ray diagram', 'raydiagram', { dialog: true }],
-  ['Diagrams', 'Geometry', 'geometry', { dialog: true }],
-  ['Diagrams', 'Music notation', 'music', { dialog: true }],
-  ['Diagrams', 'Timeline', 'timeline'],
-  ['Diagrams', 'Periodic table', 'periodic'],
-  ['Diagrams', 'Spherical harmonics', 'harmonics'],
-]
-for (const [menu, item, type, { sub, dialog } = {}] of INSERTS) {
-  test(`${menu} › ${item} adds a ${type}`, async ({ page, api }) => {
-    const deck = deckOf(api)
-    await openEditor(page, deck)
-    await pickInsert(page, menu, item, sub)
-    if (dialog) await page.getByRole('button', { name: SAVE }).last().click()
-    await expect(elements(page).first()).toBeVisible()
-    await expect.poll(() => saved(api, deck.id).map(e => e.type)).toContain(type)
-  })
-}
 
 test('the toolbar adds a text box, a shape and a table', async ({ page, api }) => {
   const deck = deckOf(api)

@@ -19,6 +19,7 @@ require('dotenv').config({ path: path.join(__dirname, '..', '.env') })
 const createStorage = require('./storage')
 const storage = createStorage()
 const { authStack, requireUser, isAdmin, IS_CLOUD, AUTH_PROVIDER, PLAN_LIMITS } = require('./middleware/auth')
+const { vendorFiles } = require('./middleware/vendor')
 const { isR2Enabled, streamFromR2, putBufferToR2, deleteFromR2, deleteManyFromR2 } = require('./services/r2')
 const { handleUpload: r2Upload, deletePresentationAndFiles } = require('./services/upload-service')
 const { setUploadHeaders } = require('./utils/upload-headers')
@@ -3773,30 +3774,47 @@ app.get('/live/:id', deckPageLimiter, async (req, res) => {
       badge.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:white;display:inline-block"></span> LIVE';
       document.body.appendChild(badge);
 
-      var es = new EventSource('/api/live/' + sessionId + '/stream');
+      function say(background, dot, word) {
+        badge.style.background = background;
+        badge.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:' + dot + ';display:inline-block"></span> ' + word;
+      }
 
-      es.onmessage = function(e) {
-        var data = JSON.parse(e.data);
-        if (data.type === 'init' || data.type === 'slide') {
-          data.unlocked.forEach(function(i) { unlocked.add(i); });
-          maxUnlocked = Math.max.apply(null, Array.from(unlocked));
-          if (data.type === 'init') {
-            // Join on the presenter's slide, once the deck is ready
-            var join = function() { var at = flatToHV(data.currentSlide); Reveal.slide(at.h, at.v); };
-            if (Reveal.isReady()) join(); else Reveal.on('ready', join);
+      var es;
+      function over() {
+        say('rgba(100,100,100,0.8)', '#999', 'ENDED');
+        es.close();
+      }
+
+      function connect() {
+        es = new EventSource('/api/live/' + sessionId + '/stream');
+        es.onopen = function() { say('rgba(34,197,94,0.9)', 'white', 'LIVE'); };
+
+        es.onmessage = function(e) {
+          var data = JSON.parse(e.data);
+          if (data.type === 'init' || data.type === 'slide') {
+            data.unlocked.forEach(function(i) { unlocked.add(i); });
+            maxUnlocked = Math.max.apply(null, Array.from(unlocked));
+            if (data.type === 'init') {
+              // Join on the presenter's slide, once the deck is ready
+              var join = function() { var at = flatToHV(data.currentSlide); Reveal.slide(at.h, at.v); };
+              if (Reveal.isReady()) join(); else Reveal.on('ready', join);
+            }
           }
-        }
-        if (data.type === 'ended') {
-          badge.style.background = 'rgba(100,100,100,0.8)';
-          badge.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:#999;display:inline-block"></span> ENDED';
-          es.close();
-        }
-      };
+          if (data.type === 'ended') over();
+        };
 
-      es.onerror = function() {
-        badge.style.background = 'rgba(239,68,68,0.9)';
-        badge.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:white;display:inline-block"></span> RECONNECTING';
-      };
+        es.onerror = function() {
+          say('rgba(239,68,68,0.9)', 'white', 'RECONNECTING');
+          // A refused feed, as a gateway's 502 while the server restarts, is
+          // closed for good: unless the session is over, open another
+          if (es.readyState !== 2) return;
+          var again = function() { setTimeout(connect, 5000); };
+          fetch('/api/live/' + sessionId + '/status').then(function(res) {
+            if (res.status === 404) over(); else again();
+          }, again);
+        };
+      }
+      connect();
 
       // Build flat→(h,v) map after Reveal is ready
       var flatMap = [];
@@ -4886,8 +4904,7 @@ if (process.env.NODE_ENV === 'production') {
     clientDist = path.join(process.resourcesPath, 'client', 'dist')
   }
   if (fs.existsSync(clientDist)) {
-    // Bundled libraries: each path names its version, so they never change
-    app.use('/vendor', express.static(path.join(clientDist, 'vendor'), { immutable: true, maxAge: '1y', fallthrough: false }))
+    app.use('/vendor', vendorFiles(path.join(clientDist, 'vendor')))
     // The app's page, with the head tags for where it opens
     // Who signs people in, for the client's auth adapter (client/src/auth):
     // read at runtime, so switching AUTH_PROVIDER is a restart, not a rebuild

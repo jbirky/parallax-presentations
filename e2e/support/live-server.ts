@@ -7,19 +7,52 @@
 // the test on an error, as in the other specs.
 
 import { spawn } from 'node:child_process'
+import net from 'node:net'
 import path from 'node:path'
 import { test as base, expect, type BrowserContext, type BrowserContextOptions, type Page } from '@playwright/test'
 import { watch } from './app'
 import { offline } from './offline'
 
 type Person = { id: string; page: Page; call: (method: string, url: string, body?: unknown) => Promise<any> }
-type Live = {
+export type Live = {
   origin: string
   person: (name: string) => Promise<Person>
   audience: (options?: BrowserContextOptions) => Promise<Page>
+  // Someone in the audience whose connection can be cut, as a phone's is while
+  // it sleeps, and mended
+  flaky: (options?: BrowserContextOptions) => Promise<{ page: Page; cut: () => void; mend: () => void }>
 }
 
-export const test = base.extend<{ live: Live }, { server: string }>({
+// A way to the server that can be cut: every connection through it dropped, and
+// new ones refused, until it's mended
+type Relay = { origin: string; cut: () => void; mend: () => void; close: () => void }
+async function relayTo(origin: string): Promise<Relay> {
+  const { hostname, port } = new URL(origin)
+  const sockets = new Set<net.Socket>()
+  let up = true
+  const relay = net.createServer(from => {
+    if (!up) return from.destroy()
+    const to = net.connect(Number(port), hostname)
+    for (const socket of [from, to]) {
+      sockets.add(socket)
+      socket.on('error', () => {})
+      socket.on('close', () => { sockets.delete(socket); from.destroy(); to.destroy() })
+    }
+    from.pipe(to).pipe(from)
+  })
+  await new Promise<void>(resolve => relay.listen(0, '127.0.0.1', resolve))
+  const drop = () => sockets.forEach(s => s.destroy())
+  return {
+    origin: `http://127.0.0.1:${(relay.address() as net.AddressInfo).port}`,
+    cut: () => { up = false; drop() },
+    mend: () => { up = true },
+    close: () => { drop(); relay.close() },
+  }
+}
+
+export const test = base.extend<{ live: Live; expected: RegExp[] }, { server: string }>({
+  // Errors one spec expects, as in app.ts: it pushes patterns here
+  expected: async ({}, use) => { await use([]) },
   server: [async ({}, use) => {
     if (!process.env.TEST_DATABASE_URL) return use('')
     const child = spawn(process.execPath, [path.join(__dirname, 'live-server.cjs')], { stdio: ['pipe', 'pipe', 'inherit'] })
@@ -31,16 +64,17 @@ export const test = base.extend<{ live: Live }, { server: string }>({
     child.stdin.end()
   }, { scope: 'worker' }],
 
-  live: async ({ browser, server }, use, testInfo) => {
+  live: async ({ browser, server, expected }, use, testInfo) => {
     testInfo.skip(!server, 'TEST_DATABASE_URL is not set')
     const problems: string[] = []
     const contexts: BrowserContext[] = []
+    const relays: Relay[] = []
     const run = `${testInfo.testId.slice(-6)}-${Date.now().toString(36)}`
-    const open = async (options: BrowserContextOptions) => {
-      const context = await browser.newContext({ baseURL: server, reducedMotion: 'reduce', ...options })
+    const open = async (options: BrowserContextOptions, origin = server) => {
+      const context = await browser.newContext({ baseURL: origin, reducedMotion: 'reduce', ...options })
       contexts.push(context)
-      watch(context, problems, server)
-      await offline(context, server)
+      watch(context, problems, origin)
+      await offline(context, origin)
       return context
     }
     await use({
@@ -58,9 +92,15 @@ export const test = base.extend<{ live: Live }, { server: string }>({
         return { id, page: await context.newPage(), call }
       },
       audience: async options => (await open(options || {})).newPage(),
+      flaky: async options => {
+        const relay = await relayTo(server)
+        relays.push(relay)
+        return { page: await (await open(options || {}, relay.origin)).newPage(), cut: relay.cut, mend: relay.mend }
+      },
     })
     await Promise.all(contexts.map(c => c.close()))
-    expect(problems, 'errors in the pages').toEqual([])
+    relays.forEach(r => r.close())
+    expect(problems.filter(p => !expected.some(re => re.test(p))), 'errors in the pages').toEqual([])
   },
 })
 export { expect }

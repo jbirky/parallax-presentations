@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "ttfs": { "label": "Time to first slide", "unit": "ms", "budget": 1500, "floor": 100 },
+    "lcp": { "label": "Largest contentful paint", "unit": "ms", "budget": 2500, "floor": 100 },
+    "cls": { "label": "Layout shift (CLS)", "unit": "", "budget": 0.1, "floor": 0.02 },
+    "longtask": { "label": "Longest task after the first slide", "unit": "ms", "budget": 200, "floor": 50 },
+    "frame_p95": { "label": "Frame time while changing slides (p95)", "unit": "ms", "budget": 20, "floor": 3 },
+    "dropped": { "label": "Frames dropped over 20 slide changes", "unit": "frames", "floor": 30 },
+    "longtask_advancing": { "label": "Longest task while changing slides", "unit": "ms", "budget": 200, "floor": 50 },
+    "heap_growth": { "label": "Heap growth over 100 slide changes", "unit": "MB", "budget": 10, "floor": 2 },
+    "bundle": { "label": "Editor code, gzipped", "unit": "kB", "worse": 0.05, "against": "previous", "floor": 0 }
+  },
+  "overrides": {
+    "heavy": {
+      "why": "80 slides loaded at once. First measured on epyc 12/3/2026: first slide 3.4 s on the slowed CPU; tasks of 730 ms after it and 383 ms while changing slides, against budgets of 3 s and 200 ms",
+      "ttfs": 2000,
+      "longtask": 1000,
+      "longtask_advancing": 600
+    },
+    "chromium-slow/heavy": {
+      "why": "Its task while changing slides is 4 times the unthrottled one (1576 ms first measured), not 2",
+      "longtask_advancing": 2000
+    },
+    "webkit": {
+      "why": "Headless WebKit draws without a GPU on Linux (p95 34 ms on a light deck, 282 ms on the heavy one): only its baseline says anything",
+      "frame_p95": null
+    }
+  }
+}

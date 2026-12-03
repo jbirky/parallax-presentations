@@ -20,6 +20,9 @@ export const ALLOWED_ERRORS: RegExp[] = [
   // WebKit's own note when the GPU takes a context away, as a busy macOS
   // runner's does; what drew with it draws again (webgl.spec.ts)
   /^WebGL: context lost\.$/,
+  // Chromium's, when p5 listens for device motion in a sketch's sandboxed
+  // frame, which isn't given the sensors
+  /^Permissions policy violation: accelerometer is not allowed in this document\.$/,
 ]
 
 const EMPTY: Record<string, { type: string; body: string }> = {
