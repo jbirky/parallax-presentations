@@ -97,7 +97,7 @@ See [Installing and self-hosting](https://jessicabirky.com/parallax-presentation
 
 React and Vite on the client, Express and Node.js on the server, [reveal.js](https://revealjs.com/) for presenting, [KaTeX](https://katex.org/) for math, [Yjs](https://yjs.dev/) for co-editing, and Electron for the desktop app.
 
-This project is tested with [BrowserStack](https://www.browserstack.com).
+This project is tested with BrowserStack.
 
 ## Contributing
 
