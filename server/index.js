@@ -19,6 +19,7 @@ require('dotenv').config({ path: path.join(__dirname, '..', '.env') })
 const createStorage = require('./storage')
 const storage = createStorage()
 const { authStack, requireUser, isAdmin, IS_CLOUD, AUTH_PROVIDER, PLAN_LIMITS } = require('./middleware/auth')
+const { vendorFiles } = require('./middleware/vendor')
 const { isR2Enabled, streamFromR2, putBufferToR2, deleteFromR2, deleteManyFromR2 } = require('./services/r2')
 const { handleUpload: r2Upload, deletePresentationAndFiles } = require('./services/upload-service')
 const { setUploadHeaders } = require('./utils/upload-headers')
@@ -4886,8 +4887,7 @@ if (process.env.NODE_ENV === 'production') {
     clientDist = path.join(process.resourcesPath, 'client', 'dist')
   }
   if (fs.existsSync(clientDist)) {
-    // Bundled libraries: each path names its version, so they never change
-    app.use('/vendor', express.static(path.join(clientDist, 'vendor'), { immutable: true, maxAge: '1y', fallthrough: false }))
+    app.use('/vendor', vendorFiles(path.join(clientDist, 'vendor')))
     // The app's page, with the head tags for where it opens
     // Who signs people in, for the client's auth adapter (client/src/auth):
     // read at runtime, so switching AUTH_PROVIDER is a restart, not a rebuild
