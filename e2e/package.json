@@ -2,12 +2,14 @@
   "name": "e2e",
   "version": "0.0.0",
   "private": true,
-  "description": "Browser tests of Parallax: presented decks in every browser and device profile (cross-platform testing, phases 1 and 2)",
+  "description": "Browser tests of Parallax: presented decks in every browser and device profile, and the app itself (cross-platform testing, phases 1 to 3)",
   "scripts": {
     "render": "node support/render-fixtures.mjs",
     "test": "playwright test",
     "test:update": "playwright test --update-snapshots",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "build:app": "cd ../client && vite build -c ../e2e/support/vite.app.mjs",
+    "test:app": "playwright test -c playwright.app.config.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0"
