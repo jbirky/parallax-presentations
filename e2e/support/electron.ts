@@ -24,9 +24,23 @@ export async function launchApp(opts: { dataDir?: string; timeout?: number } = {
   const env: Record<string, string> = { ...process.env as Record<string, string>, PARALLAX_USER_DATA: dataDir }
   delete env.ELECTRON_RUN_AS_NODE
   const exe = process.env.PARALLAX_ELECTRON_EXE
-  const app = await _electron.launch(exe
-    ? { executablePath: exe, args: [], env, timeout: opts.timeout ?? 60_000 }
-    : { args: [ROOT], env, timeout: opts.timeout ?? 60_000 })
+  const timeout = opts.timeout ?? 60_000
+  // chromiumSandbox: Playwright passes --no-sandbox unless told otherwise, and
+  // the app runs in Chromium's sandbox (main.js)
+  let app: ElectronApplication
+  if (exe) {
+    // Playwright attaches through Node's inspector flags, which an
+    // electronFuses setting can turn off in a packaged build. (No spec: a
+    // launch that times out also leaks unhandled rejections from inside
+    // Playwright 1.63, which fail any test that tries it.)
+    try {
+      app = await _electron.launch({ executablePath: exe, args: [], env, timeout, chromiumSandbox: true })
+    } catch (err) {
+      throw new Error(`Playwright couldn't attach to the packaged app (${exe}). Check that electron-builder's electronFuses leaves EnableNodeCliInspectArguments on.\n${(err as Error).message}`)
+    }
+  } else {
+    app = await _electron.launch({ args: [ROOT], env, timeout, chromiumSandbox: true })
+  }
   const window = await app.firstWindow()
   await window.waitForURL(/^http:\/\/localhost:\d+\//)
   return { app, window, dataDir }
@@ -88,5 +102,22 @@ export function filesContaining(dir: string, text: string): string[] {
   return fs.readdirSync(dir, { recursive: true, withFileTypes: true })
     .filter(e => e.isFile())
     .map(e => path.join(e.parentPath, e.name))
-    .filter(f => fs.statSync(f).size < 5_000_000 && fs.readFileSync(f, 'utf8').includes(text))
+    .filter(f => {
+      // Windows won't let a file the app is writing be read: not yet, then
+      try { return fs.statSync(f).size < 5_000_000 && fs.readFileSync(f, 'utf8').includes(text) } catch { return false }
+    })
+}
+
+// Whether the window's page runs in Chromium's sandbox, from its process: on
+// Linux one PID namespace deeper than the app (both of Chromium's sandboxes
+// make one), elsewhere as Electron's process metrics say
+export async function pageSandboxed(app: ElectronApplication, window: Page): Promise<boolean> {
+  const pid = await app.evaluate(({ webContents }, url) => webContents.getAllWebContents().find(w => w.getURL() === url)!.getOSProcessId(), window.url())
+  if (process.platform === 'linux') {
+    const main = await app.evaluate(() => process.pid)
+    // NSpid lists a process's id at each level of PID namespace it's in
+    const levels = (p: number) => fs.readFileSync(`/proc/${p}/status`, 'utf8').match(/^NSpid:\s*(.*)$/m)![1].trim().split(/\s+/).length
+    return levels(pid) > levels(main)
+  }
+  return app.evaluate(({ app }, pid) => app.getAppMetrics().find(m => m.pid === pid)?.sandboxed === true, pid)
 }

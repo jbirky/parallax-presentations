@@ -16,7 +16,10 @@ const TEXT = 'Hello from Electron'
 // TEXT as the first slide's title
 async function addText(window: Page) {
   await canvas(window).getByText('Click to add title').click()
-  await window.keyboard.type(TEXT)
+  const editor = window.locator('.ProseMirror').first()
+  await expect(editor).toBeFocused()
+  // In one go: keys typed while the title's editor starts can be lost
+  await editor.fill(TEXT)
   await window.keyboard.press('Escape')
   await window.keyboard.press('Escape')
   await expect(canvas(window)).toContainText(TEXT)

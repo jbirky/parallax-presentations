@@ -2,12 +2,12 @@
 // Copyright (c) 2026 Jessica Birky
 
 // The desktop app starts: one window on its own server, its data in the
-// folder it's given, its pages in Chromium's sandbox, and another port when
+// folder it's given, in Chromium's sandbox, and another port when
 // 3002 is taken.
 
 import net from 'node:net'
 import path from 'node:path'
-import { test, expect, launchApp, closeApp, newPresentation, filesContaining } from '../support/electron'
+import { test, expect, launchApp, closeApp, newPresentation, filesContaining, pageSandboxed } from '../support/electron'
 
 test('opens one window on the app', async ({ app, window }) => {
   expect(app.windows()).toHaveLength(1)
@@ -20,7 +20,8 @@ test('keeps its data in the folder it is given', async ({ window, dataDir }) => 
   await expect.poll(() => filesContaining(path.join(dataDir, 'data'), 'Kept in its folder').length).toBeGreaterThan(0)
 })
 
-test('runs pages in the sandbox', async ({ app, window }) => {
+test('runs in Chromium’s sandbox, with no Node in its pages', async ({ app, window }) => {
+  expect(await pageSandboxed(app, window)).toBe(true)
   expect(await window.evaluate(() => typeof (globalThis as { process?: unknown }).process)).toBe('undefined')
   expect(await app.evaluate(({ app }) => app.isPackaged)).toBe(!!process.env.PARALLAX_ELECTRON_EXE)
 })
@@ -36,3 +37,4 @@ test('starts on another port when 3002 is taken', async ({}, testInfo) => {
     } finally { await closeApp(app) }
   } finally { holder.close() }
 })
+
