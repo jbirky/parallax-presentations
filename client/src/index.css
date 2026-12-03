@@ -917,7 +917,7 @@ sup[data-cite] { font-weight: 700; }
   -webkit-font-smoothing: antialiased;
 }
 /* Ink: the page, and the panels that stay dark */
-.landing-page, .landing-page .lp-feature, .landing-page .lp-practice, .landing-page .lp-stepdemo, .landing-page .lp-plan.lead, .landing-page .lp-install-panel,
+.landing-page, .landing-page .lp-feature, .landing-page .lp-practice, .landing-page .lp-stepdemo, .landing-page .lp-plan.lead, .landing-page .lp-install-panel, .landing-page .lp-agent-solo,
 .landing-page .lp-steps > button.on, .landing-page .lp-show-tabs [aria-selected="true"] {
   --lp-bg: var(--lp-ink); --lp-raise: #28282c; --lp-card: #2e2e32;
   --lp-line: rgba(236, 235, 230, 0.16); --lp-edge: rgba(236, 235, 230, 0.45);
@@ -1604,7 +1604,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 /* The Install tab's plugin card, below the desktop app's steps */
 .lp-install-plugin { margin-top: 72px; }
 .lp-install-plugin .lp-quiet { font: inherit; text-decoration: underline; }
-.lp-agent-solo { max-width: 860px; margin-top: 24px; }
+.landing-page .lp-agent-solo { max-width: 860px; margin-top: 24px; }
 .lp-agents-more > .lp-agents-ctas { flex: 0 1 auto; flex-direction: row; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 600px) { .lp-agents-ctas { width: 100%; } }
 .lp-plan-row { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: auto; padding-top: 8px; }
