@@ -10,6 +10,8 @@ import { randomUUID } from 'node:crypto'
 import type { BrowserContext } from '@playwright/test'
 
 export type Deck = { id: string; title: string; slides: any[]; [key: string]: any }
+// An uploaded file as it's served back
+export type Upload = { ext: string; type: string; body: Buffer | string }
 
 const ME = {
   id: 'e2e-user', plan: 'free', planName: 'Free', presentationCount: 1, storageUsed: 0,
@@ -21,9 +23,11 @@ const PIXEL = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQ
 
 export class FakeApi {
   decks = new Map<string, Deck>()
-  // What an upload became: a stock picture, as Playwright doesn't pass on a
-  // file's contents (live.spec.ts uploads one for real)
-  uploads = new Set<string>()
+  // What each upload became: a stock picture, or what a spec put in `next`, as
+  // Playwright doesn't pass on a file's contents (live.spec.ts uploads one for
+  // real)
+  uploads = new Map<string, Upload>()
+  next: Upload | null = null
   // Requests this file has no answer for, which get an empty one
   unknown: string[] = []
 
@@ -68,13 +72,15 @@ export class FakeApi {
       const req = route.request()
       const { pathname } = new URL(req.url())
       if (pathname.startsWith('/uploads/')) {
-        return this.uploads.has(pathname)
-          ? route.fulfill({ status: 200, contentType: 'image/png', headers: { 'Access-Control-Allow-Origin': '*' }, body: PIXEL })
+        const file = this.uploads.get(pathname)
+        return file
+          ? route.fulfill({ status: 200, contentType: file.type, headers: { 'Access-Control-Allow-Origin': '*' }, body: file.body })
           : route.fulfill({ status: 404, body: '' })
       }
       if (req.method() === 'POST' && /\/upload$/.test(pathname)) {
-        const url = `/uploads/${randomUUID()}.png`
-        this.uploads.add(url)
+        const file = this.next || { ext: 'png', type: 'image/png', body: PIXEL }
+        const url = `/uploads/${randomUUID()}.${file.ext}`
+        this.uploads.set(url, file)
         return route.fulfill({ json: { url } })
       }
       let body: any = null

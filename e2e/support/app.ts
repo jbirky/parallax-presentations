@@ -22,15 +22,17 @@ export function watch(context: BrowserContext, problems: string[], origin: strin
   })
 }
 
-export const test = base.extend<{ api: FakeApi }>({
-  api: [async ({ context, baseURL }, use) => {
+export const test = base.extend<{ api: FakeApi; expected: RegExp[] }>({
+  // Errors one spec expects, besides the allowlist: it pushes patterns here
+  expected: async ({}, use) => { await use([]) },
+  api: [async ({ context, baseURL, expected }, use) => {
     const problems: string[] = []
     const api = new FakeApi()
     watch(context, problems, new URL(baseURL!).origin)
     await offline(context, new URL(baseURL!).origin)
     await api.serve(context, new URL(baseURL!).origin)
     await use(api)
-    expect(problems, 'errors in the app').toEqual([])
+    expect(problems.filter(p => !expected.some(re => re.test(p))), 'errors in the app').toEqual([])
   }, { auto: true }],
 })
 export { expect }
