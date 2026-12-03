@@ -45,6 +45,11 @@ jobs:
         working-directory: e2e
         run: npx playwright test --project chromium
 
+      # How the nightly performance run (on epyc) judges what it measures
+      - name: Test the performance report
+        working-directory: e2e
+        run: npm run test:perf-lib
+
       - name: Upload the report, traces and screenshot diffs
         if: failure()
         uses: actions/upload-artifact@v4
