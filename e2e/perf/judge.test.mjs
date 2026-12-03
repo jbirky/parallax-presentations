@@ -3,6 +3,7 @@
 
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
 import { median, percentile, baseline, judge } from './judge.mjs'
 
 const budgets = {
@@ -89,5 +90,15 @@ describe('judging a run', () => {
   })
   it('refuses a metric no budget names, so none goes unjudged', () => {
     assert.throws(() => one('chromium/math/mystery', 1), /mystery/)
+  })
+})
+
+describe('budgets.json', () => {
+  const own = JSON.parse(fs.readFileSync(new URL('./budgets.json', import.meta.url), 'utf8'))
+  it('overrides only metrics there are, saying why', () => {
+    for (const [scope, { why, ...limits }] of Object.entries(own.overrides)) {
+      assert.ok(why, `${scope} says why`)
+      assert.deepEqual(Object.keys(limits).filter(m => !own.metrics[m]), [], scope)
+    }
   })
 })

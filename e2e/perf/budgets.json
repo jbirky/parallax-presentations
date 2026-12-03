@@ -10,5 +10,20 @@
     "heap_growth": { "label": "Heap growth over 100 slide changes", "unit": "MB", "budget": 10, "floor": 2 },
     "bundle": { "label": "Editor code, gzipped", "unit": "kB", "worse": 0.05, "against": "previous", "floor": 0 }
   },
-  "overrides": {}
+  "overrides": {
+    "heavy": {
+      "why": "80 slides loaded at once. First measured on epyc 12/3/2026: first slide 3.4 s on the slowed CPU; tasks of 730 ms after it and 383 ms while changing slides, against budgets of 3 s and 200 ms",
+      "ttfs": 2000,
+      "longtask": 1000,
+      "longtask_advancing": 600
+    },
+    "chromium-slow/heavy": {
+      "why": "Its task while changing slides is 4 times the unthrottled one (1576 ms first measured), not 2",
+      "longtask_advancing": 2000
+    },
+    "webkit": {
+      "why": "Headless WebKit draws without a GPU on Linux (p95 34 ms on a light deck, 282 ms on the heavy one): only its baseline says anything",
+      "frame_p95": null
+    }
+  }
 }
