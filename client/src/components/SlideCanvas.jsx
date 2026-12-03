@@ -275,7 +275,7 @@ export function editLabelFor(type) {
   return EDIT_LABELS[type] || null
 }
 
-export default function SlideCanvas({ editor, slide, fadedIds, unseenIds, selectedElementIds, editingElementId, showGrid, gridSize = 40, showFooter, showPageNumbers, footerTimeMode = 'none', timerDuration = 20, pageNumberFormat, pageNumber, totalSlides, sectionName, footerFontSize = 14, footerFontFamily = '-apple-system,sans-serif', footerColor = 'rgba(255,255,255,0.65)', footerInactiveColor = 'rgba(255,255,255,0.25)', smartGuidesEnabled = true, footerMode = 'basic', sequenceSections = [], activeSection = null, showRulers = false, persistentGuides = [], onAddGuide, onRemoveGuide, onUpdateGuide, onToggleSelectElement, onStartEdit, onStopEdit, onUpdateElement, onUpdateElements, onDeleteElement, onDeleteSelectedElements, onAddImage, onOpenHtmlEditor, onOpenCodeEditor, onOpenLatexEditor, onOpenTikzEditor, onOpenGraphEditor, onOpenEquationEditor, onOpenFeynmanEditor, onOpenCircuitEditor, onOpenLogicEditor, onOpenFreebodyEditor, onOpenVennEditor, onOpenTimingEditor, onOpenGanttEditor, onOpenChartEditor, onOpenMusicEditor, onOpenViewerEditor, onOpenOpticsEditor, onOpenGeometryEditor, onOpenP5Editor, slideW = 960, slideH = 540, drawTool = null, onAddDrawingStroke, globalFont = '', onUpdateAxisLines, onAddFigure, citationFontSize = 10, citationFontFamily = '-apple-system,sans-serif', citationLabels = {}, remoteUse = null, onElementCommand, onCanvasCommand, request = null, theme = 'black', textStyles = null, themeColors = null }) {
+export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unseenIds, selectedElementIds, editingElementId, showGrid, gridSize = 40, showFooter, showPageNumbers, footerTimeMode = 'none', timerDuration = 20, pageNumberFormat, pageNumber, totalSlides, sectionName, footerFontSize = 14, footerFontFamily = '-apple-system,sans-serif', footerColor = 'rgba(255,255,255,0.65)', footerInactiveColor = 'rgba(255,255,255,0.25)', smartGuidesEnabled = true, footerMode = 'basic', sequenceSections = [], activeSection = null, showRulers = false, persistentGuides = [], onAddGuide, onRemoveGuide, onUpdateGuide, onToggleSelectElement, onStartEdit, onStopEdit, onUpdateElement, onUpdateElements, onDeleteElement, onDeleteSelectedElements, onAddImage, onOpenHtmlEditor, onOpenCodeEditor, onOpenLatexEditor, onOpenTikzEditor, onOpenGraphEditor, onOpenEquationEditor, onOpenFeynmanEditor, onOpenCircuitEditor, onOpenLogicEditor, onOpenFreebodyEditor, onOpenVennEditor, onOpenTimingEditor, onOpenGanttEditor, onOpenChartEditor, onOpenMusicEditor, onOpenViewerEditor, onOpenOpticsEditor, onOpenGeometryEditor, onOpenP5Editor, slideW = 960, slideH = 540, drawTool = null, onAddDrawingStroke, globalFont = '', onUpdateAxisLines, onAddFigure, citationFontSize = 10, citationFontFamily = '-apple-system,sans-serif', citationLabels = {}, remoteUse = null, onElementCommand, onCanvasCommand, request = null, theme = 'black', textStyles = null, themeColors = null }) {
   // The slide's colors: its background, or the theme's (utils/themes.js)
   const palette = slidePalette(slide, theme, themeColors)
   // Graphs' fixed points and separatrices, in the theme's colors of stability
@@ -341,6 +341,14 @@ export default function SlideCanvas({ editor, slide, fadedIds, unseenIds, select
   const pendingDragRef = useRef(null)
   const draggingRef = useRef(null)
   const dragEndedRef = useRef(0)
+  // A drag is one undo step, even if the pointer rests on the way
+  const stepHeldRef = useRef(false)
+  const holdStep = useCallback(on => {
+    if (stepHeldRef.current === on) return
+    stepHeldRef.current = on
+    onHoldStep?.(on)
+  }, [onHoldStep])
+  useEffect(() => () => holdStep(false), [holdStep])
   const [, forceUpdate] = useState(0)
   const showGridRef = useRef(showGrid)
   const selectedElementIdsRef = useRef(selectedElementIds)
@@ -527,6 +535,8 @@ export default function SlideCanvas({ editor, slide, fadedIds, unseenIds, select
         return
       }
 
+      if (draggingGuideRef.current || draggingAxisRef.current || tiltDragRef.current) holdStep(true)
+
       // Guide drag
       if (draggingGuideRef.current && canvasRef.current) {
         const dg = draggingGuideRef.current
@@ -576,6 +586,7 @@ export default function SlideCanvas({ editor, slide, fadedIds, unseenIds, select
             startMouseX: px.startMouseX, startMouseY: px.startMouseY, startEl: px.startEl,
             startEls: px.startEls
           }
+          holdStep(true)
           forceUpdate(n => n + 1)
         }
       }
@@ -701,6 +712,7 @@ export default function SlideCanvas({ editor, slide, fadedIds, unseenIds, select
       tiltDragRef.current = null
       pendingDragRef.current = null
       draggingRef.current = null
+      holdStep(false)
       releaseFrames()
       setActiveGuides([])
       forceUpdate(n => n + 1)
@@ -730,7 +742,7 @@ export default function SlideCanvas({ editor, slide, fadedIds, unseenIds, select
       window.removeEventListener('blur', onMouseUp)
       releaseFrames()
     }
-  }, [onUpdateElement, onUpdateElements])
+  }, [onUpdateElement, onUpdateElements, holdStep])
 
   // Keyboard shortcuts
   useEffect(() => {

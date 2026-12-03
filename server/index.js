@@ -3813,11 +3813,8 @@ app.get('/live/:id', deckPageLimiter, async (req, res) => {
       }
 
       function currentFlat() {
-        var idx = Reveal.getIndices();
-        for (var i = 0; i < flatMap.length; i++) {
-          if (flatMap[i].h === idx.h && flatMap[i].v === idx.v) return i;
-        }
-        return 0;
+        // As the presenter's window counts them
+        return Reveal.getSlides().indexOf(Reveal.getCurrentSlide());
       }
 
       // Intercept navigation — block forward past unlocked

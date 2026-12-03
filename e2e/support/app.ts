@@ -47,10 +47,11 @@ export const canvas = (page: Page) => page.locator('.slide-canvas').first()
 export const elements = (page: Page) => canvas(page).locator('[data-element-id]')
 
 // Drags from a point, in steps, as a hand does
-export async function drag(page: Page, from: { x: number; y: number }, dx: number, dy: number) {
+export async function drag(page: Page, from: { x: number; y: number }, dx: number, dy: number, rest = 0) {
   await page.mouse.move(from.x, from.y)
   await page.mouse.down()
   await page.mouse.move(from.x + dx / 2, from.y + dy / 2, { steps: 5 })
+  if (rest) await page.waitForTimeout(rest)
   await page.mouse.move(from.x + dx, from.y + dy, { steps: 5 })
   await page.mouse.up()
 }

@@ -272,6 +272,25 @@ describe('the editor’s deck', () => {
     expect(element(store.undo(), 'a').x).toBe(0)
   })
 
+  // Yjs keeps its own Date.now, which fake timers don't reach
+  it('makes a drag one step of its own, however long it rests', async () => {
+    const rest = () => new Promise(done => setTimeout(done, 600))
+    const store = createDeckStore()
+    store.set(deck())
+    const to = x => store.set(prev => editElement(prev, 'a', { x }))
+    to(1)
+    store.holdStep(true)
+    to(2)
+    await rest()
+    to(3)
+    store.holdStep(false)
+    to(4)
+    await rest()
+    to(5)
+    expect([1, 2, 3, 4].map(() => element(store.undo(), 'a').x)).toEqual([4, 3, 1, 0])
+    expect(store.canUndo()).toBe(false)
+  })
+
   // Values the document still holds after they were replaced, so undo can put them back
   const keptValues = doc => {
     let n = 0

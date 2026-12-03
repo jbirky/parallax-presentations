@@ -493,12 +493,14 @@ function createLiveSessions({ storage, pingMs = PING_MS, pushMs = PUSH_MS, quest
     return loading.get(code)
   }
 
+  // Ended in the database first: get() would load a session forgotten here
+  // before that again, and it would go on
   async function end(s) {
+    await query('UPDATE live_sessions SET ended_at = NOW() WHERE code = $1', [s.code])
     sessions.delete(s.code)
     clearTimeout(s.timer)
     clearTimeout(s.qaTimer)
     for (const res of [...s.viewers, ...s.presenters]) { send(res, { type: 'ended' }); res.end() }
-    await query('UPDATE live_sessions SET ended_at = NOW() WHERE code = $1', [s.code])
   }
 
   // The presenter showed slide `flatIndex`, which the audience may now see

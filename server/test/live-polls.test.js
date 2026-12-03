@@ -476,6 +476,21 @@ describe('live polls over the server', { skip: DB ? false : 'TEST_DATABASE_URL i
     assert.equal((await vote(1, [0])).status, 404)
   })
 
+  it('stays ended when requests come as it ends', async () => {
+    for (let i = 0; i < 10; i++) {
+      const { body: { sessionId } } = await call(owner, 'POST', `/api/presentations/${deck}/live/start`)
+      let stopping = true
+      const asking = Promise.all([1, 2, 3].map(async () => {
+        while (stopping) await fetch(`${t.base}/api/live/${sessionId}/status`).then(r => r.text())
+      }))
+      const stop = await call(owner, 'POST', `/api/presentations/${deck}/live/stop`, { sessionId })
+      stopping = false
+      await asking
+      assert.equal(stop.status, 200)
+      assert.equal((await call(null, 'GET', `/api/live/${sessionId}/status`)).status, 404)
+    }
+  })
+
   it('keeps questions, upvotes and market parts across a restart, and gives them back in the results', async () => {
     const asked = await t.createDeck(owner, 'Market talk', {
       slides: [{ id: 's1', elements: [{ type: 'poll', x: 0, y: 0, width: 800, height: 400, ...stall }, { id: 'qa1', type: 'poll', kind: 'qa', question: 'Ask me', x: 0, y: 0, width: 400, height: 300 }] }],

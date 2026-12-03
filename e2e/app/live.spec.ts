@@ -53,11 +53,15 @@ test('a live session: the audience sees the deck, and a phone’s vote lands', a
   await expect(viewer.locator('section.present p').first()).toHaveText('First slide')
   await expect(owner.page.locator('.live-viewers')).toHaveText('1 viewer')
 
-  // The audience goes at its own pace
+  // The audience goes at its own pace, behind the presenter: → works
+  // once the news that the presenter has moved gets there
   const on = (id: string) => viewer.locator(`.slides > section.present[data-slide-id="${id}"]`)
+  const onward = (id: string) => expect(async () => {
+    await viewer.keyboard.press('ArrowRight')
+    await expect(on(id)).toBeVisible({ timeout: 500 })
+  }).toPass({ timeout: 10_000 })
   await deck.locator('body').press('ArrowRight')
-  await viewer.keyboard.press('ArrowRight')
-  await expect(on('s2')).toBeVisible()
+  await onward('s2')
   // Someone who comes late starts where the presenter is
   const late = await live.audience({ viewport: { width: 960, height: 540 } })
   await late.goto(`/live/${sessionId}`)
@@ -69,27 +73,16 @@ test('a live session: the audience sees the deck, and a phone’s vote lands', a
   await voter.getByRole('button', { name: 'This way' }).click()
   await expect(voter.getByRole('button', { name: 'This way' })).toHaveAttribute('aria-pressed', 'true')
   await expect(deck.locator('.slides > section.present')).toContainText('100%')
-  await viewer.keyboard.press('ArrowRight')
+  await onward('s3')
   // The audience's copy says where to answer, not how the votes stand
   await expect(on('s3')).toContainText(`/j/${sessionId}`)
   await expect(on('s3')).not.toContainText('100%')
 
-  // Its answer first: a request that comes while the session is ending brings
-  // it back (a known bug: live-sessions.js end() forgets the session before
-  // the database says it has ended, and get() loads it again)
-  const stopped = owner.page.waitForResponse(/\/live\/stop$/)
   await owner.page.locator('.live-stop').click()
-  await stopped
   await expect.poll(async () => (await voter.request.get(`/live/${sessionId}`)).status()).toBe(404)
 })
 
-// Known bug, found by phase 3 (2026-12-02): the viewer page never holds anyone
-// back. Its currentFlat() compares reveal.js's { h } for a slide (no v) with
-// { h, v: 0 } for the current one, so every slide counts as the first
-// (server/index.js, GET /live/:id). When this is fixed, this test passes and
-// so fails: take test.fail() away.
 test('a live viewer can’t go past the slide the presenter is on', async ({ live }) => {
-  test.fail()
   const owner = await live.person('owner')
   const { id } = await owner.call('POST', '/api/presentations', { title: 'Held back', slides: slides() })
   const { url } = await owner.call('POST', `/api/presentations/${id}/live/start`)
@@ -99,6 +92,15 @@ test('a live viewer can’t go past the slide the presenter is on', async ({ liv
   await viewer.keyboard.press('ArrowRight')
   await viewer.waitForTimeout(500)
   await expect(viewer.locator('.slides > section.present')).toContainText('First slide', { timeout: 1000 })
+  // And goes on once the presenter has
+  await owner.call('POST', `/api${url}/slide`, { flatIndex: 1 })
+  await expect(async () => {
+    await viewer.keyboard.press('ArrowRight')
+    await expect(viewer.locator('.slides > section.present')).toContainText('Second slide', { timeout: 500 })
+  }).toPass({ timeout: 10_000 })
+  await viewer.keyboard.press('ArrowRight')
+  await viewer.waitForTimeout(500)
+  await expect(viewer.locator('.slides > section.present')).toContainText('Second slide', { timeout: 1000 })
 })
 
 test('two people edit one presentation, and see each other’s changes', async ({ live }) => {
