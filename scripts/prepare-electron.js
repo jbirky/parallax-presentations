@@ -4,6 +4,7 @@
 // what a nested package needs from the top level (glob's own brace-expansion
 // needs concat-map) comes too. Nested packages come inside their parent;
 // a version npm keeps in server/node_modules for the server alone stays.
+// A package needed in two versions at the top level stops it with an error.
 //
 //   node scripts/prepare-electron.js
 const fs = require('fs')
@@ -25,6 +26,7 @@ function resolveFrom(name, fromDir, rootDir) {
 function collectServerDeps(serverDir, rootDir) {
   const tops = new Set([path.join(serverDir, 'node_modules'), path.join(rootDir, 'node_modules')])
   const found = new Map()
+  const neededBy = new Map()
   const seen = new Set()
   const visit = dir => {
     const real = fs.realpathSync(dir)
@@ -37,7 +39,16 @@ function collectServerDeps(serverDir, rootDir) {
       // One at the top of a node_modules folder goes at the top of the copy;
       // a nested one comes inside the package it's nested in
       const parent = path.dirname(name.startsWith('@') ? path.dirname(at) : at)
-      if (tops.has(parent) && !found.has(name)) found.set(name, at)
+      if (tops.has(parent)) {
+        const had = found.get(name)
+        // Two copies can't share one top-level folder: rather than ship one
+        // of them to the package built against the other, stop
+        if (had && fs.realpathSync(had) !== fs.realpathSync(at)) {
+          throw new Error(`${name} is needed from ${had} (by ${neededBy.get(name)}) and from ${at} (by ${dir}); the packaged server can hold only one at its top level`)
+        }
+        found.set(name, at)
+        if (!neededBy.has(name)) neededBy.set(name, dir)
+      }
       visit(at)
     }
   }

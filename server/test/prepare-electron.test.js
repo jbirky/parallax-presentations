@@ -46,4 +46,26 @@ describe('preparing the server for the desktop app', () => {
     assert.ok(fs.existsSync(path.join(nm, 'own', 'server-copy')), 'the server’s own version')
     assert.equal(fs.existsSync(path.join(nm, 'unused')), false)
   })
+
+  describe('a package the server and a dependency need in different versions', () => {
+    let tree
+    // server needs a and x; a needs x too, and finds the root's x@1, while the
+    // server has its own x@2: one copy at the top can't serve both
+    const make = order => {
+      tree = fs.mkdtempSync(path.join(os.tmpdir(), 'prepare-electron-conflict-'))
+      const nm = path.join(tree, 'node_modules')
+      pkg(path.join(tree, 'server'), 'server', Object.fromEntries(order.map(n => [n, '*'])))
+      pkg(path.join(nm, 'a'), 'a', { x: '^1' })
+      pkg(path.join(nm, 'x'), 'x', {})
+      pkg(path.join(tree, 'server', 'node_modules', 'x'), 'x', {})
+    }
+    after(() => fs.rmSync(tree, { recursive: true, force: true }))
+    for (const order of [['a', 'x'], ['x', 'a']]) {
+      it(`is refused, by name, whichever comes first (${order})`, () => {
+        make(order)
+        assert.throws(() => collectServerDeps(path.join(tree, 'server'), tree), /x.*node_modules\/a/s)
+        fs.rmSync(tree, { recursive: true, force: true })
+      })
+    }
+  })
 })
