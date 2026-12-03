@@ -2,7 +2,7 @@
   "name": "e2e",
   "version": "0.0.0",
   "private": true,
-  "description": "Browser tests of Parallax: presented decks in every browser and device profile, and the app itself (cross-platform testing, phases 1 to 4)",
+  "description": "Browser tests of Parallax: presented decks in every browser and device profile, the app itself, and the desktop app (cross-platform testing, phases 1 to 5)",
   "scripts": {
     "render": "node support/render-fixtures.mjs",
     "test": "playwright test",
@@ -10,6 +10,8 @@
     "report": "playwright show-report",
     "build:app": "cd ../client && vite build -c ../e2e/support/vite.app.mjs",
     "test:app": "playwright test -c playwright.app.config.ts",
+    "build:electron": "cd .. && VITE_PARALLAX_MODE=selfhosted npm run build",
+    "test:electron": "playwright test -c playwright.electron.config.ts",
     "test:perf-lib": "node --test perf/judge.test.mjs perf/report.test.mjs",
     "perf": "playwright test -c playwright.perf.config.ts && node perf/report.mjs"
   },

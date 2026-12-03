@@ -2412,6 +2412,8 @@ app.post('/api/landing-templates/:slug/use', uploadLimiter, async (req, res) => 
 // GET /api/fonts - list user's custom fonts; ?teamId= adds that team's (each
 // with teamId), for a team's presentation
 app.get('/api/fonts', async (req, res) => {
+  // The self-hosted version and the desktop app keep no custom fonts
+  if (!storage.query) return res.json([])
   try {
     const { rows } = await storage.query(
       'SELECT id, family_name, source, url, created_at FROM user_fonts WHERE user_id = $1 AND team_id IS NULL ORDER BY family_name',

@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Jessica Birky
+
+// The desktop app starts: one window on its own server, its data in the
+// folder it's given, its pages in Chromium's sandbox, and another port when
+// 3002 is taken.
+
+import net from 'node:net'
+import path from 'node:path'
+import { test, expect, launchApp, closeApp, newPresentation, filesContaining } from '../support/electron'
+
+test('opens one window on the app', async ({ app, window }) => {
+  expect(app.windows()).toHaveLength(1)
+  expect(window.url()).toMatch(/^http:\/\/localhost:\d+\/$/)
+  await expect(window).toHaveTitle(/Parallax/)
+})
+
+test('keeps its data in the folder it is given', async ({ window, dataDir }) => {
+  await newPresentation(window, 'Kept in its folder')
+  await expect.poll(() => filesContaining(path.join(dataDir, 'data'), 'Kept in its folder').length).toBeGreaterThan(0)
+})
+
+test('runs pages in the sandbox', async ({ app, window }) => {
+  expect(await window.evaluate(() => typeof (globalThis as { process?: unknown }).process)).toBe('undefined')
+  expect(await app.evaluate(({ app }) => app.isPackaged)).toBe(!!process.env.PARALLAX_ELECTRON_EXE)
+})
+
+test('starts on another port when 3002 is taken', async ({}, testInfo) => {
+  const holder = net.createServer()
+  await new Promise<void>((resolve, reject) => { holder.once('error', reject); holder.listen(3002, '127.0.0.1', resolve) })
+  try {
+    const { app, window } = await launchApp({ dataDir: testInfo.outputPath('user-data') })
+    try {
+      await expect(window.getByRole('button', { name: 'New Presentation' }).last()).toBeVisible({ timeout: 20_000 })
+      expect(new URL(window.url()).port).not.toBe('3002')
+    } finally { await closeApp(app) }
+  } finally { holder.close() }
+})
