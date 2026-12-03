@@ -266,8 +266,7 @@ const SECTION_LINKS = [
   ['compare', 'Compared with other tools'],
   ['workflow', 'How it works'],
   ['ai', 'AI agents'],
-  ['start', 'Sign up or self host'],
-  ['install', 'Download'],
+  ['start', 'Sign up, self host, or download'],
 ]
 const SECTIONS = Symbol('sections')
 const sectionsMenu = () => `<details class="sections"><summary aria-label="Sections"><span class="label-text">Sections</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><div>${SECTION_LINKS.map(([id, text]) => `<a href="/#${id}">${esc(text)}</a>`).join('')}</div></details>`
@@ -281,6 +280,7 @@ const LANDING_TABS = [
   { href: '/#templates', text: 'Templates' },
   { href: '/plugins', text: 'Plugins', hide: 'wide' },
   { href: '/#tutorials', text: 'Tutorials', hide: 'mid' },
+  { href: '/#install', text: 'Install', hide: 'mid' },
   { href: '/#docs', text: 'Docs' },
   { href: '/support', text: 'Support', hide: 'wide' },
   { href: 'https://github.com/jbirky/parallax-presentations', text: 'GitHub', hide: 'wide', external: true },
