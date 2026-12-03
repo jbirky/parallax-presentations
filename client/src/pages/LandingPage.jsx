@@ -668,8 +668,8 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
               </div>
               <div className="lp-agents-more">
                 <div>
-                  <div className="lp-label">Tutorial</div>
-                  <p>Install the plugin, then build a talk, turn a paper into one, and review a deck, step by step.</p>
+                  <div className="lp-label">Plugin</div>
+                  <p>Install the plugin package with custom skills for building Parallax presentations.</p>
                 </div>
                 <div className="lp-agents-ctas">
                   <button type="button" className="lp-btn ghost" onClick={() => { track('install', { from: 'ai' }); switchTab('install') }}>Install the plugin</button>
