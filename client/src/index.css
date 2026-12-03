@@ -1103,7 +1103,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
    as steps, each a screenshot of the editor beside what it shows. The steps'
    list stays in view beside them where there's room. A pin is a box on a
    screenshot, numbered as the list beside it is, the one pointed at in blue. */
-.lp-tutorials { min-height: calc(100vh - 64px); }
+.lp-tutorials, .lp-install-page { min-height: calc(100vh - 64px); }
 .lp-tut-card .lp-thumb img { object-position: left top; }
 .lp-tut-more { margin-top: 40px; font-size: 15px; }
 .lp-workflow-more { margin-top: 28px; }
@@ -1572,6 +1572,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-plan li { display: flex; align-items: baseline; gap: 10px; }
 .lp-plan li::before { content: ''; flex: none; width: 8px; height: 8px; background: var(--lp-blue); transform: translateY(-1px); }
 .lp-soon { display: inline-block; margin-left: 2px; padding: 0 6px; font: 600 10.5px/1.6 var(--lp-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lp-tag); border: 1px solid currentColor; vertical-align: 1px; white-space: nowrap; }
+.lp-selfhost + .lp-selfhost { margin-top: 16px; }
 .lp-selfhost, .lp-agents-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: 32px; padding: 28px 32px; border: 2px solid var(--lp-strong); }
 :is(.lp-selfhost, .lp-agents-more) > div { flex: 1 1 520px; display: flex; flex-direction: column; gap: 8px; }
 :is(.lp-selfhost, .lp-agents-more) p { font-size: 16px; line-height: 1.5; color: var(--lp-strong); }
@@ -1586,8 +1587,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-faq .lp-quiet { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 16px; color: var(--lp-link); }
 /* AI agents (#ai): a card for each way to connect one, with what to type,
    the Claude Code plugin's lit like the lead plan */
-.lp-agents { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 24px; margin-top: 48px; }
-@media (max-width: 1000px) { .lp-agents { grid-template-columns: 1fr 1fr; } .lp-agent.lead { grid-column: 1 / -1; } }
+.lp-agents { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
 @media (max-width: 640px) { .lp-agents { grid-template-columns: 1fr; } }
 .lp-agent { min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 28px; background: var(--lp-card); color: var(--lp-text); border-top: 4px solid var(--lp-strong); }
 .lp-agent.lead { background: var(--lp-bg); border-top-color: var(--lp-bg); box-shadow: var(--lp-frame-shadow); }
@@ -1601,6 +1601,12 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-copycode button { position: absolute; top: 12px; right: 8px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; color: var(--lp-strong); background: transparent; border: 1px solid var(--lp-edge); cursor: pointer; }
 .lp-copycode button:hover { border-color: var(--lp-strong); background: color-mix(in srgb, var(--lp-strong) 8%, transparent); }
 .lp-agent .lp-quiet { margin-top: auto; padding-top: 4px; }
+/* The Install tab's plugin card, below the desktop app's steps */
+.lp-install-plugin { margin-top: 72px; }
+.lp-install-plugin .lp-quiet { font: inherit; text-decoration: underline; }
+.lp-agent-solo { max-width: 860px; margin-top: 24px; }
+.lp-agents-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 600px) { .lp-agents-ctas { width: 100%; } }
 .lp-plan-row { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: auto; padding-top: 8px; }
 /* A plan that can't be bought yet: its button says Coming soon and does nothing */
 .lp-plan-row .lp-btn:disabled, .lp-plan-row .lp-btn:disabled:hover { opacity: 0.6; cursor: default; background: none; border-color: var(--lp-edge); box-shadow: none; }

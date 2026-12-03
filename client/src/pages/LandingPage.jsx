@@ -7,13 +7,13 @@
 // /examples/<slug>; the built-in ones in client/src/examples if the list
 // can't be had), how it compares with the tools people use, how a talk comes
 // together, a demo for each step (StepDemos.jsx), the elements by
-// subject, the ways to connect an AI agent, the plans, how to install the
-// desktop app (components/landing/InstallSteps.jsx), and a last way in. Ink and paper bands, the mark's red
+// subject, the ways to connect an AI agent, the plans, and a last way in. Ink and paper bands, the mark's red
 // and blue as offset shadows (index.css, Landing Page). It's dark unless
 // light is chosen, with the nav's toggle or the dashboard's (theme,
 // onToggleTheme; utils/theme.js). The docs
 // open in place of it, at #docs; the tutorials at #tutorials and
-// #tutorials/<slug> (components/landing/Tutorials.jsx); and the
+// #tutorials/<slug> (components/landing/Tutorials.jsx); how to install the
+// desktop app at #install (components/landing/InstallSteps.jsx); and the
 // templates at #templates: each opens its own page (/templates/<slug>, which
 // the server builds, server/services/site-pages.js), where people copy it
 // into their account (/templates/<slug>/use, TemplateUsePage.jsx). What
@@ -81,7 +81,7 @@ function CompareAnswer({ mark, words }) {
 }
 
 // The home tab's sections an address can name, as in /#examples
-const HOME_SECTIONS = ['top', 'features', 'examples', 'compare', 'workflow', 'practice', 'ai', 'start', 'install']
+const HOME_SECTIONS = ['top', 'features', 'examples', 'compare', 'workflow', 'practice', 'ai', 'start']
 
 // The top bar's Sections menu: the home tab's sections, in page order
 const SECTION_LINKS = [
@@ -90,8 +90,7 @@ const SECTION_LINKS = [
   ['compare', 'Compared with other tools'],
   ['workflow', 'How it works'],
   ['ai', 'AI agents'],
-  ['start', 'Sign up or self host'],
-  ['install', 'Download'],
+  ['start', 'Sign up, self host, or download'],
 ]
 
 // A menu button listing the home sections; choosing one scrolls to it (from
@@ -192,17 +191,18 @@ const PLANS = [
 // Questions about paying are on the support page (server/content/support.md)
 const PAYING_QUESTIONS = '/support#questions-about-paying'
 
-// The ways to connect an AI agent (#ai): what each reaches, what to type
-// (given the site's address, as the hosted site and dev differ) and where to
-// read more; the plugin for Claude (github.com/jbirky/parallax-agent) leads.
-// The tutorial is docs/tutorials/ai-agents.md.
+// The plugin for Claude (github.com/jbirky/parallax-agent), on the Install tab
+const AGENT_PLUGIN = {
+  id: 'plugin', label: 'Claude', name: 'The Parallax plugin',
+  note: 'For claude.ai, Cowork and Claude Code. Sign in with your Parallax account, and Claude knows how a talk comes together: an outline with minutes first, a talk from an arXiv paper with its figures, a review of a whole deck.',
+  code: '/plugin marketplace add jbirky/parallax-agent\n/plugin install parallax@parallax-agent\n/parallax:from-paper 2305.16790 12',
+  link: ['The plugin on GitHub', 'https://github.com/jbirky/parallax-agent'],
+}
+
+// The other ways to connect an AI agent (#ai): what each reaches, what to
+// type (given the site's address, as the hosted site and dev differ) and
+// where to read more. The tutorial is docs/tutorials/ai-agents.md.
 const AGENT_WAYS = [
-  {
-    id: 'plugin', label: 'Claude', name: 'The Parallax plugin', lead: true,
-    note: 'For claude.ai, Cowork and Claude Code. Sign in with your Parallax account, and Claude knows how a talk comes together: an outline with minutes first, a talk from an arXiv paper with its figures, a review of a whole deck.',
-    code: () => '/plugin marketplace add jbirky/parallax-agent\n/plugin install parallax@parallax-agent\n/parallax:from-paper 2305.16790 12',
-    link: ['The plugin on GitHub', 'https://github.com/jbirky/parallax-agent'],
-  },
   {
     id: 'mcp', label: 'ChatGPT and other MCP apps', name: 'Your account’s MCP server',
     note: 'Add it as a connector and sign in with your Parallax account. For a script, make an AI access token from your avatar menu and send it as a header.',
@@ -384,6 +384,8 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
       } else if (h === '#tutorials' || h.startsWith('#tutorials/')) {
         setTab('tutorials')
         setTutorial(h.slice('#tutorials/'.length) || null)
+      } else if (h === '#install') {
+        setTab('install')
       } else if (h === '#templates') {
         setTab('templates')
       } else {
@@ -411,7 +413,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
   }
   // A tutorial, or the list, opens at its top
   useEffect(() => {
-    if (tab === 'tutorials') document.querySelector('.landing-scroll')?.scrollTo?.(0, 0)
+    if (tab === 'tutorials' || tab === 'install') document.querySelector('.landing-scroll')?.scrollTo?.(0, 0)
   }, [tab, tutorial])
   useEffect(() => {
     if (!scrollTo || tab !== 'home' || (scrollTo.afterCatalog && !catalog)) return
@@ -446,6 +448,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
             )}
             <a className="lp-wide" href="/plugins" onClick={() => track('plugins', { from: 'nav' })}>Plugins</a>
             <button type="button" className={tab === 'tutorials' ? 'lp-mid on' : 'lp-mid'} aria-current={tab === 'tutorials' ? 'page' : undefined} onClick={() => { track('tutorials', { from: 'nav' }); switchTab('tutorials') }}>Tutorials</button>
+            <button type="button" className={tab === 'install' ? 'lp-mid on' : 'lp-mid'} aria-current={tab === 'install' ? 'page' : undefined} onClick={() => { track('install', { from: 'nav' }); switchTab('install') }}>Install</button>
             <button type="button" className={tab === 'docs' ? 'on' : ''} aria-current={tab === 'docs' ? 'page' : undefined} onClick={() => { track('docs', { from: 'nav' }); switchTab('docs') }}>Docs</button>
             <a className="lp-wide" href="/support" onClick={() => track('support', { how: 'nav' })}>Support</a>
             <a className="lp-wide" href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => track('github', { from: 'nav' })}>GitHub</a>
@@ -469,6 +472,30 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
             {tutorial
               ? <TutorialPage slug={tutorial} tryIt={tryIt} />
               : <TutorialList onDocs={() => { track('docs', { from: 'tutorials' }); switchTab('docs') }} />}
+          </section>
+        ) : tab === 'install' ? (
+          <section className="lp-band lp-light lp-install-page" id="install" aria-labelledby="lp-install">
+            <div className="lp-wrap">
+              <div className="lp-head lp-head-line">
+                <div className="lp-label">Desktop app</div>
+                <h2 id="lp-install">Install Parallax on <ParallaxWords>your computer</ParallaxWords></h2>
+                <p>Install the standalone app on macOS, Windows, or Linux. Free and open source, with no account, for offline editing.</p>
+              </div>
+              <InstallSteps />
+              <div className="lp-head lp-head-line lp-install-plugin">
+                <div className="lp-label">AI agents</div>
+                <h2 id="lp-install-plugin">Add Parallax to <ParallaxWords>Claude</ParallaxWords></h2>
+                <p>The Parallax plugin gives Claude the tools to build and check your slides. Other AI apps connect another way: see <button type="button" className="lp-quiet" onClick={() => { track('section', { id: 'ai', from: 'install' }); goTo('ai') }}>AI agents</button>.</p>
+              </div>
+              <div className="lp-agent lead lp-agent-solo">
+                <div className="lp-label">{AGENT_PLUGIN.label}</div>
+                <h3>{AGENT_PLUGIN.name}</h3>
+                <p>{AGENT_PLUGIN.note}</p>
+                <CopyCode text={AGENT_PLUGIN.code} label="the commands" />
+                <a className="lp-quiet" href={AGENT_PLUGIN.link[1]} target="_blank" rel="noopener noreferrer"
+                  onClick={() => track('ai-agents', { from: 'plugin' })}>{AGENT_PLUGIN.link[0]}</a>
+              </div>
+            </div>
           </section>
         ) : tab === 'templates' ? (
           <section className="lp-band lp-templates" id="templates" aria-labelledby="lp-templates">
@@ -630,11 +657,11 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
               </div>
               <div className="lp-agents">
                 {AGENT_WAYS.map(way => (
-                  <div key={way.id} className={way.lead ? 'lp-agent lead' : 'lp-agent'}>
+                  <div key={way.id} className="lp-agent">
                     <div className="lp-label">{way.label}</div>
                     <h3>{way.name}</h3>
                     <p>{way.note}</p>
-                    <CopyCode text={way.code(window.location.origin)} label={way.id === 'plugin' ? 'the commands' : 'the address'} />
+                    <CopyCode text={way.code(window.location.origin)} label="the address" />
                     <a className="lp-quiet" href={way.link[1]} {...(way.link[1].startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       onClick={() => track('ai-agents', { from: way.id })}>{way.link[0]}</a>
                   </div>
@@ -645,7 +672,10 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                   <div className="lp-label">Tutorial</div>
                   <p>Install the plugin, then build a talk, turn a paper into one, and review a deck, step by step.</p>
                 </div>
-                <a className="lp-btn primary" href={AGENTS_TUTORIAL} onClick={() => track('ai-agents', { from: 'tutorial' })}>Read the tutorial <ArrowRight size={16} /></a>
+                <div className="lp-agents-ctas">
+                  <button type="button" className="lp-btn ghost" onClick={() => { track('install', { from: 'ai' }); switchTab('install') }}>Install the plugin</button>
+                  <a className="lp-btn primary" href={AGENTS_TUTORIAL} onClick={() => track('ai-agents', { from: 'tutorial' })}>Read the tutorial <ArrowRight size={16} /></a>
+                </div>
               </div>
             </div>
           </section>
@@ -653,7 +683,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
           <section className="lp-band lp-light alt" id="start" aria-labelledby="lp-start">
             <div className="lp-wrap">
               <div className="lp-head">
-                <h2 id="lp-start">Sign up or self host</h2>
+                <h2 id="lp-start">Sign up, self host, or download</h2>
                 <p>Sign up for an account on our servers, or host it on your own server for free. For online presentations and collaborative editing.</p>
               </div>
               <div className="lp-plans">
@@ -677,24 +707,20 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
               <div className="lp-selfhost">
                 <div>
                   <div className="lp-label">Self-hosted · free and unlimited</div>
-                  <p>Runs on your server with Docker, with no account needed and your decks on your own machine. Desktop apps for macOS, Windows and Linux.</p>
+                  <p>Runs on your server with Docker, with no account needed and your decks on your own machine.</p>
                 </div>
                 <a className="lp-btn primary" href="#docs/guide/installation" onClick={() => track('self-hosting-guide')}>Self-hosting guide</a>
+              </div>
+              <div className="lp-selfhost">
+                <div>
+                  <div className="lp-label">Desktop app · free and open source</div>
+                  <p>The standalone app for macOS, Windows and Linux, with no account needed, for editing offline.</p>
+                </div>
+                <button type="button" className="lp-btn primary" onClick={() => { track('install', { from: 'plans' }); switchTab('install') }}>Install the app</button>
               </div>
               <div className="lp-faq">
                 <a className="lp-quiet" href={PAYING_QUESTIONS} onClick={() => track('support', { how: 'paying-questions' })}>Questions about paying <ArrowRight size={14} /></a>
               </div>
-            </div>
-          </section>
-
-          <section className="lp-band lp-light" id="install" aria-labelledby="lp-install">
-            <div className="lp-wrap">
-              <div className="lp-head lp-head-line">
-                <div className="lp-label">Desktop app</div>
-                <h2 id="lp-install">Install Parallax on <ParallaxWords>your computer</ParallaxWords></h2>
-                <p>Install the standalone app on macOS, Windows, or Linux. Free and open source, with no account, for offline editing.</p>
-              </div>
-              <InstallSteps />
             </div>
           </section>
 
@@ -726,6 +752,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                   {templates.length > 0 && <li><button type="button" onClick={() => { track('templates', { from: 'footer' }); switchTab('templates') }}>Templates</button></li>}
                   <li><a href="/plugins" onClick={() => track('plugins', { from: 'footer' })}>Plugins</a></li>
                   <li><button type="button" onClick={() => { track('tutorials', { from: 'footer' }); switchTab('tutorials') }}>Tutorials</button></li>
+                  <li><button type="button" onClick={() => { track('install', { from: 'footer' }); switchTab('install') }}>Install</button></li>
                   <li><button type="button" onClick={() => { track('docs', { from: 'footer' }); switchTab('docs') }}>Docs</button></li>
                   <li><a href="/support" onClick={() => track('support', { how: 'footer' })}>Support</a></li>
                 </ul></div>

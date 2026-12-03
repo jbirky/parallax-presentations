@@ -66,7 +66,7 @@ describe('the landing page', () => {
     expect(Number(words.style.getPropertyValue('--py'))).toBeGreaterThan(0)
     // The section and closing titles' fringed words move too
     const moving = [...el.querySelectorAll('.lp-parallax')]
-    expect(moving.map(w => w.textContent)).toEqual(['Bayesian statistics.', 'your research', 'serious tools', 'an AI agent', 'your computer', 'your perspective'])
+    expect(moving.map(w => w.textContent)).toEqual(['Bayesian statistics.', 'your research', 'serious tools', 'an AI agent', 'your perspective'])
     for (const w of moving) expect(w.style.getPropertyValue('--px')).not.toBe('')
     // And the closing mark's red and blue P's (the clip path's red P too), the red twice as far
     const eyes = [...el.querySelectorAll('.lp-cta-mark [data-eye]')]
@@ -261,6 +261,21 @@ describe('the landing page', () => {
     expect(window.location.hash).toBe('#tutorials')
   })
 
+  it('opens the Install tab at #install, and from the nav', async () => {
+    track.mockClear()
+    window.location.hash = '#install'
+    await mount()
+    expect(el.querySelector('#lp-install')).not.toBeNull()
+    expect(el.querySelector('#features')).toBeNull()
+    await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Docs').click())
+    expect(el.querySelector('#lp-install')).toBeNull()
+    await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Install').click())
+    expect(track).toHaveBeenLastCalledWith('install', { from: 'nav' })
+    expect(window.location.hash).toBe('#install')
+    expect(el.querySelector('#lp-install')).not.toBeNull()
+    window.location.hash = ''
+  })
+
   it('jumps to each section from the nav’s Sections menu, from another tab too', async () => {
     track.mockClear()
     await mount()
@@ -272,9 +287,9 @@ describe('the landing page', () => {
     await act(async () => toggle.click())
     expect(toggle.getAttribute('aria-expanded')).toBe('true')
     const items = [...el.querySelectorAll('[role="menuitem"]')]
-    expect(items.map(b => b.textContent)).toEqual(['Features', 'Examples', 'Compared with other tools', 'How it works', 'AI agents', 'Sign up or self host', 'Download'])
+    expect(items.map(b => b.textContent)).toEqual(['Features', 'Examples', 'Compared with other tools', 'How it works', 'AI agents', 'Sign up, self host, or download'])
     // Every item names a section that's on the page
-    expect(['features', 'examples', 'compare', 'workflow', 'ai', 'start', 'install'].every(id => el.querySelector(`#${id}`))).toBe(true)
+    expect(['features', 'examples', 'compare', 'workflow', 'ai', 'start'].every(id => el.querySelector(`#${id}`))).toBe(true)
     await act(async () => items[4].click())
     expect(track).toHaveBeenLastCalledWith('section', { id: 'ai', from: 'nav' })
     expect(el.querySelector('[role="menu"]')).toBeNull()
@@ -385,21 +400,40 @@ describe('what sets Parallax apart', () => {
     expect(el.querySelector('.lp-selfhost a').getAttribute('href')).toBe('#docs/guide/installation')
     // Questions about paying are on the support page
     expect(el.querySelector('.lp-faq a').getAttribute('href')).toBe('/support#questions-about-paying')
+    // The desktop app's box, below it, opens the Install tab
+    expect(el.querySelector('#install')).toBeNull()
+    await act(async () => el.querySelector('.lp-selfhost + .lp-selfhost button').click())
+    expect(track).toHaveBeenLastCalledWith('install', { from: 'plans' })
+    expect(window.location.hash).toBe('#install')
+    expect(el.querySelector('#lp-install').textContent).toContain('Install Parallax on')
+    expect(el.querySelector('.lp-install-tabs')).not.toBeNull()
+    expect(el.querySelector('#start')).toBeNull()
   })
 
   it('shows the ways to connect an AI agent, and leads to the tutorial', async () => {
     await mount()
     const ways = [...el.querySelectorAll('#ai .lp-agent')]
-    expect(ways.map(w => w.querySelector('h3').textContent)).toEqual(['The Parallax plugin', 'Your account’s MCP server', 'One presentation, in a chat'])
-    expect(ways[0].classList.contains('lead')).toBe(true)
-    expect(ways[0].querySelector('pre').textContent).toContain('/plugin install parallax@parallax-agent')
+    // The plugin for Claude is on the Install tab, not here
+    expect(ways.map(w => w.querySelector('h3').textContent)).toEqual(['Your account’s MCP server', 'One presentation, in a chat'])
     // The server's address is this site's, as the hosted site and dev differ
-    expect(ways[1].querySelector('pre').textContent).toBe(`${window.location.origin}/mcp`)
-    expect(ways.map(w => w.querySelector('a').getAttribute('href'))).toEqual(['https://github.com/jbirky/parallax-agent', '#docs/tutorials/ai-access', '#docs/tutorials/ai-collaborators'])
-    expect(ways[0].querySelector('a').getAttribute('target')).toBe('_blank')
+    expect(ways[0].querySelector('pre').textContent).toBe(`${window.location.origin}/mcp`)
+    expect(ways.map(w => w.querySelector('a').getAttribute('href'))).toEqual(['#docs/tutorials/ai-access', '#docs/tutorials/ai-collaborators'])
     expect(el.querySelector('.lp-agents-more a').getAttribute('href')).toBe('#docs/tutorials/ai-agents')
     // The nav's Sections menu leads to it, not a tab of its own
     expect([...el.querySelectorAll('.lp-links button')].map(b => b.textContent)).not.toContain('AI agents')
+    // Install the plugin opens the Install tab, where the plugin's card is
+    await act(async () => el.querySelector('.lp-agents-more button').click())
+    expect(track).toHaveBeenLastCalledWith('install', { from: 'ai' })
+    expect(window.location.hash).toBe('#install')
+    const plugin = el.querySelector('.lp-install-page .lp-agent')
+    expect(plugin.querySelector('h3').textContent).toBe('The Parallax plugin')
+    expect(plugin.querySelector('pre').textContent).toContain('/plugin install parallax@parallax-agent')
+    expect(plugin.querySelector('a').getAttribute('href')).toBe('https://github.com/jbirky/parallax-agent')
+    expect(plugin.querySelector('a').getAttribute('target')).toBe('_blank')
+    // And its AI agents link goes back to the section
+    await act(async () => el.querySelector('.lp-install-plugin button').click())
+    expect(el.querySelector('#ai')).not.toBeNull()
+    expect(window.location.hash).toBe('')
   })
 
   it('lists the nav’s tabs in the footer’s Product column', async () => {
