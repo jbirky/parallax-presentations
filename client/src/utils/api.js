@@ -463,6 +463,8 @@ export const api = {
     if (!r.ok) throw new Error(b.error || 'Could not delete the plan')
     return b
   }),
+  // The nightly performance run's reports, newest first, with the newest one's page
+  getPerfReports: () => authFetch(`${BASE}/admin/perf`).then(adminJson('Could not load the performance reports')),
   // The landing page's statistics for the last `days` days
   getLandingStats: (days) => authFetch(`${BASE}/admin/stats?days=${days}`).then(adminJson('Could not load the statistics')),
   // Teams, as /admin makes and changes them

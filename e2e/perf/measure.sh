@@ -20,10 +20,10 @@ fi
 (cd client && VITE_PARALLAX_MODE=cloud npx vite build) > /tmp/build.log 2>&1 || { tail -20 /tmp/build.log; exit 3; }
 
 cd e2e
-rm -rf perf/results
+rm -rf perf/results /perf/last-report.json
 npx playwright test -c playwright.perf.config.ts
 measured=$?
-node perf/report.mjs --bundle ../client/dist --sha "$PERF_SHA" --history /perf/history.jsonl --dashboard /perf/dashboard.html
+node perf/report.mjs --bundle ../client/dist --sha "$PERF_SHA" --history /perf/history.jsonl --dashboard /perf/dashboard.html --summary /perf/last-report.json
 judged=$?
 [ $measured -eq 0 ] && exit $judged
 echo "Some measurements did not run (Playwright exit $measured)"

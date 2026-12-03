@@ -934,6 +934,21 @@ app.patch('/api/admin/reports/:id', reportRoute(async (req, res) => {
   res.json(await issueReports.setStatus(storage, id, req.body?.status))
 }, { admin: true }))
 
+// The nightly performance run's reports, with their own token (see
+// GET /api/admin/perf)
+const perfReports = require('./services/perf-reports')
+app.post('/api/perf/reports', async (req, res) => {
+  if (!storage.query || !process.env.PERF_REPORT_TOKEN) return res.status(404).json({ error: 'Not found' })
+  if (!perfReports.authorized(req.headers.authorization)) return res.status(401).json({ error: 'Not authorized' })
+  try {
+    res.status(201).json(await perfReports.save(storage, req.body))
+  } catch (err) {
+    if (err instanceof perfReports.PerfReportError) return res.status(err.status).json({ error: err.message })
+    console.error('Performance report error:', err.message)
+    res.status(500).json({ error: safeErrorMessage(err) })
+  }
+})
+
 // Protect all /api routes in cloud mode, but for a live session's feed and
 // votes, which its audience uses without signing in
 const LIVE_AUDIENCE = /^\/live\/[^/]+\/(stream|status|vote|market|ask|upvote|review)$/
@@ -1674,6 +1689,22 @@ app.get('/api/admin/stats', async (req, res) => {
   } catch (err) {
     if (err instanceof umamiStats.StatsError) return res.status(err.status).json({ error: err.message })
     console.error('Landing statistics error:', err.message)
+    res.status(500).json({ error: safeErrorMessage(err) })
+  }
+})
+
+// The nightly performance run's reports (e2e/perf/nightly.sh on epyc).
+// POST /api/perf/reports takes one with PERF_REPORT_TOKEN as its bearer
+// token (not found without one set); GET /api/admin/perf lists them for
+// /admin's Performance tab, with the newest one's dashboard page. Not found
+// for anyone who isn't an admin. The POST route is above the sign-in check.
+app.get('/api/admin/perf', async (req, res) => {
+  if (!isAdmin(req)) return res.status(404).json({ error: 'Not found' })
+  if (!storage.query) return res.json({ configured: false, runs: [], latest: null })
+  try {
+    res.json(await perfReports.overview(storage))
+  } catch (err) {
+    console.error('Performance reports error:', err.message)
     res.status(500).json({ error: safeErrorMessage(err) })
   }
 })

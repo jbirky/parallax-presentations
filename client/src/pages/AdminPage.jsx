@@ -12,6 +12,7 @@ import PluginReviewPanel from '../components/PluginReviewPanel'
 import AdminTeamsPanel from '../components/AdminTeamsPanel'
 import AdminReportsPanel from '../components/AdminReportsPanel'
 import AdminPromotions from '../components/AdminPromotions'
+import AdminPerformancePanel from '../components/AdminPerformancePanel'
 import { Wordmark } from '../components/ParallaxMark'
 import * as ui from '../components/adminStyles'
 import { formatSize, planSummary, priceText } from '../utils/plans'
@@ -987,6 +988,7 @@ export function adminTabs(data) {
     cloud && { id: 'templates', label: 'Templates' },
     { id: 'plugins', label: 'Plugins' },
     { id: 'server', label: 'Server' },
+    cloud && { id: 'performance', label: 'Performance' },
   ].filter(Boolean)
 }
 
@@ -1179,6 +1181,7 @@ export function AdminDashboard({ data, tab = 'overview', refreshing = false, onG
     examples: <ExamplesPanel kind="example" />,
     templates: <ExamplesPanel kind="template" />,
     plugins: <PluginReviewPanel />,
+    performance: <AdminPerformancePanel />,
     server: <>
       <div style={{ display: 'grid', gap: 20, gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
         <ChartPanel title="Container CPU" subtitle={`Last 24 hours · 100% = one core${system.source === 'process' ? ' · this process only' : ''} · starts over when the server restarts`}

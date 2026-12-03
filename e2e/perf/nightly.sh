@@ -13,6 +13,11 @@
 # A failure is pushed through ntfy if $PERF_HOME/ntfy.env sets NTFY_URL, and
 # NTFY_TOKEN for a protected topic (scripts/monitor/alert.py).
 #
+# Each run's report goes to /admin's Performance tab on every server named in
+# $PERF_HOME/report.env:
+#   PERF_REPORT_URLS="https://parallax-presentations.com https://dev.parallax-presentations.com"
+#   PERF_REPORT_TOKEN=<the servers' PERF_REPORT_TOKEN>
+#
 # crontab, after the 03:15 backup:
 #   30 4 * * * sh $HOME/parallax-perf/repo/e2e/perf/nightly.sh >> $HOME/parallax-perf/nightly.log 2>&1
 
@@ -25,6 +30,19 @@ import alert
 alert.load_env(sys.argv[2])
 alert.send('Parallax nightly performance failed', sys.argv[3], tags=['warning'])
 EOF
+}
+
+# Sends the run's report (measure.sh's last-report.json) to each server
+send_report() {
+  [ -f "$home/report.env" ] && [ -f "$home/last-report.json" ] || return 0
+  PERF_REPORT_URLS='' PERF_REPORT_TOKEN=''
+  . "$home/report.env"
+  for url in $PERF_REPORT_URLS; do
+    code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 60 -X POST "${url%/}/api/perf/reports" \
+      -H "Authorization: Bearer $PERF_REPORT_TOKEN" -H 'Content-Type: application/json' --data-binary "@$home/last-report.json")
+    echo "report sent to $url: $code"
+    [ "$code" = 201 ] || alert "Sending the report to $url failed ($code)"
+  done
 }
 
 # In a function, so the whole script is read before the clone it's in changes
@@ -48,6 +66,7 @@ main() {
   status=$?
   cat "$home/last-run.log"
   echo "== $(date -Is) $sha, exit $status"
+  send_report
   # The report's lines, or else the end of what stopped it
   [ $status -eq 0 ] || alert "At $sha (log: $home/last-run.log)
 $(sed -n '/ metrics, [0-9]* failing/,$p' "$home/last-run.log" | head -12 | grep . || tail -5 "$home/last-run.log")"
