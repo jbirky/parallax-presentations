@@ -37,19 +37,41 @@ export async function closeApp(app: ElectronApplication) {
   await app.close().catch(() => {})
 }
 
-export const test = base.extend<Launched & { problems: string[] }>({
+export const test = base.extend<Launched & { problems: string[]; expected: RegExp[] }>({
   problems: async ({}, use) => { await use([]) },
+  // Errors one spec expects, besides the allowlist: it pushes patterns here
+  expected: async ({}, use) => { await use([]) },
   dataDir: async ({}, use, testInfo) => { await use(testInfo.outputPath('user-data')) },
-  app: async ({ dataDir, problems }, use) => {
+  app: async ({ dataDir, problems, expected }, use) => {
     const launched = await launchApp({ dataDir })
     watch(launched.app.context(), problems, new URL(launched.window.url()).origin)
     await use(launched.app)
     await closeApp(launched.app)
-    expect(problems, 'errors in the app').toEqual([])
+    expect(problems.filter(p => !expected.some(re => re.test(p))), 'errors in the app').toEqual([])
   },
   window: async ({ app }, use) => { await use(await app.firstWindow()) },
 })
 export { expect }
+
+// Saves every download of the app in `dir`, under its own name, with no
+// dialog (in the main process)
+export async function saveDownloadsTo(app: ElectronApplication, dir: string) {
+  fs.mkdirSync(dir, { recursive: true })
+  await app.evaluate(({ session }, dir) => {
+    session.defaultSession.on('will-download', (_e, item) => item.setSavePath(`${dir}/${item.getFilename()}`))
+  }, dir)
+}
+
+// Stands in for shell.openExternal in the main process, so a link meant for
+// the browser opens nothing; resolves to a reader of the URLs it was given
+export async function recordExternalOpens(app: ElectronApplication): Promise<() => Promise<string[]>> {
+  await app.evaluate(({ shell }) => {
+    const g = globalThis as unknown as { opened: string[] }
+    g.opened = []
+    shell.openExternal = async (url: string) => { g.opened.push(url) }
+  })
+  return () => app.evaluate(() => (globalThis as unknown as { opened: string[] }).opened)
+}
 
 // Makes a presentation from the home page and waits for the editor
 export async function newPresentation(window: Page, title: string) {
