@@ -2171,14 +2171,22 @@ export function relayLiveSlides(config, frame) {
       post('/poll', { poll: e.data.poll, state: e.data.state }, take)
     }
   })
-  if (window.EventSource) {
+  // One the browser gives up on, as after a gateway's 502 while the server
+  // restarts, is opened again unless the session is gone
+  const listen = () => {
     const feed = new window.EventSource(`${base}/presenter`)
     feed.onmessage = e => {
       const data = JSON.parse(e.data)
       if (data.type === 'ended') return feed.close()
       if (data.type === 'results') take(data)
     }
+    feed.onerror = () => {
+      if (feed.readyState !== 2) return
+      const again = () => setTimeout(listen, 5000)
+      fetch(`${base}/status`).then(r => { if (r.status !== 404) again() }, again)
+    }
   }
+  if (window.EventSource) listen()
 }
 
 // The Present window of a live session: its polls say where to answer them,

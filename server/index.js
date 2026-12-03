@@ -3774,30 +3774,47 @@ app.get('/live/:id', deckPageLimiter, async (req, res) => {
       badge.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:white;display:inline-block"></span> LIVE';
       document.body.appendChild(badge);
 
-      var es = new EventSource('/api/live/' + sessionId + '/stream');
+      function say(background, dot, word) {
+        badge.style.background = background;
+        badge.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:' + dot + ';display:inline-block"></span> ' + word;
+      }
 
-      es.onmessage = function(e) {
-        var data = JSON.parse(e.data);
-        if (data.type === 'init' || data.type === 'slide') {
-          data.unlocked.forEach(function(i) { unlocked.add(i); });
-          maxUnlocked = Math.max.apply(null, Array.from(unlocked));
-          if (data.type === 'init') {
-            // Join on the presenter's slide, once the deck is ready
-            var join = function() { var at = flatToHV(data.currentSlide); Reveal.slide(at.h, at.v); };
-            if (Reveal.isReady()) join(); else Reveal.on('ready', join);
+      var es;
+      function over() {
+        say('rgba(100,100,100,0.8)', '#999', 'ENDED');
+        es.close();
+      }
+
+      function connect() {
+        es = new EventSource('/api/live/' + sessionId + '/stream');
+        es.onopen = function() { say('rgba(34,197,94,0.9)', 'white', 'LIVE'); };
+
+        es.onmessage = function(e) {
+          var data = JSON.parse(e.data);
+          if (data.type === 'init' || data.type === 'slide') {
+            data.unlocked.forEach(function(i) { unlocked.add(i); });
+            maxUnlocked = Math.max.apply(null, Array.from(unlocked));
+            if (data.type === 'init') {
+              // Join on the presenter's slide, once the deck is ready
+              var join = function() { var at = flatToHV(data.currentSlide); Reveal.slide(at.h, at.v); };
+              if (Reveal.isReady()) join(); else Reveal.on('ready', join);
+            }
           }
-        }
-        if (data.type === 'ended') {
-          badge.style.background = 'rgba(100,100,100,0.8)';
-          badge.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:#999;display:inline-block"></span> ENDED';
-          es.close();
-        }
-      };
+          if (data.type === 'ended') over();
+        };
 
-      es.onerror = function() {
-        badge.style.background = 'rgba(239,68,68,0.9)';
-        badge.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:white;display:inline-block"></span> RECONNECTING';
-      };
+        es.onerror = function() {
+          say('rgba(239,68,68,0.9)', 'white', 'RECONNECTING');
+          // A refused feed, as a gateway's 502 while the server restarts, is
+          // closed for good: unless the session is over, open another
+          if (es.readyState !== 2) return;
+          var again = function() { setTimeout(connect, 5000); };
+          fetch('/api/live/' + sessionId + '/status').then(function(res) {
+            if (res.status === 404) over(); else again();
+          }, again);
+        };
+      }
+      connect();
 
       // Build flat→(h,v) map after Reveal is ready
       var flatMap = [];
