@@ -158,7 +158,7 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
         --small-shadow: calc(-0.5 * var(--stereo)) 0 0 var(--red), calc(0.5 * var(--stereo)) 0 0 var(--blue);
         --stage-shadow: var(--frame-shadow);
         --display: Archivo, Inter, -apple-system, 'Segoe UI', sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace; }
-      :root[data-theme="light"] { color-scheme: light; --bg: var(--paper); --raise: #e2e1db; --card: #e2e1db; --line: #cfcec7; --chip-line: rgba(31, 31, 34, 0.25); --edge: var(--ink); --text: var(--ink); --muted: #434347; --faint: #5e5e62; --tag: #b81b1b; --soft: #1650d8; --nav-bg: rgba(236, 235, 230, 0.92); --ring: rgba(31, 31, 34, 0.18); }
+      :root[data-theme="light"] { color-scheme: light; --bg: #ffffff; --raise: #faf9fc; --card: #faf9fc; --line: #efeef3; --chip-line: rgba(31, 31, 34, 0.25); --edge: var(--ink); --text: var(--ink); --muted: #434347; --faint: #5e5e62; --tag: #b81b1b; --soft: #1650d8; --nav-bg: rgba(255, 255, 255, 0.92); --ring: rgba(31, 31, 34, 0.18); }
       @media (max-width: 600px) { :root { --stereo: 6px; } }
       @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
       * { box-sizing: border-box; }

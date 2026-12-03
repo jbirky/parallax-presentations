@@ -929,17 +929,17 @@ sup[data-cite] { font-weight: 700; }
 }
 /* Paper: the light bands, and the whole page when light is chosen */
 [data-theme="light"] .landing-page, .landing-page .lp-light {
-  --lp-bg: var(--lp-paper); --lp-raise: #e2e1db; --lp-card: #e2e1db;
-  --lp-line: #cfcec7; --lp-edge: var(--lp-ink);
+  --lp-bg: #ffffff; --lp-raise: #faf9fc; --lp-card: #faf9fc;
+  --lp-line: #efeef3; --lp-edge: var(--lp-ink);
   --lp-text: #434347; --lp-strong: var(--lp-ink); --lp-faint: #5e5e62;
   --lp-tag: #b81b1b; --lp-link: #1650d8; --lp-partly: #1e60ff; --lp-ok: #1650d8; --lp-warn: #b81b1b;
-  --lp-nav-bg: rgba(236, 235, 230, 0.92);
+  --lp-nav-bg: rgba(255, 255, 255, 0.92);
   color-scheme: light;
 }
-.landing-page .lp-light.alt { --lp-bg: #e2e1db; --lp-raise: var(--lp-paper); --lp-card: var(--lp-paper); }
+.landing-page .lp-light.alt { --lp-bg: #faf9fc; --lp-raise: #ffffff; --lp-card: #ffffff; }
 /* The Templates and Tutorials tabs are pages of their own, so they follow the theme: ink, or
-   in light the alternate paper, its cards on paper */
-[data-theme="light"] .landing-page .lp-templates, [data-theme="light"] .landing-page .lp-tutorials { --lp-bg: #e2e1db; --lp-raise: var(--lp-paper); --lp-card: var(--lp-paper); }
+   in light the alternate background, its cards white */
+[data-theme="light"] .landing-page .lp-templates, [data-theme="light"] .landing-page .lp-tutorials { --lp-bg: #faf9fc; --lp-raise: #ffffff; --lp-card: #ffffff; }
 [data-theme="light"] .landing-page {
   --bg-primary: #ecebe6; --bg-secondary: #f5f4f0; --bg-panel: #e6e5df; --bg-card: #f5f4f0;
   --bg-hover: #e2e1db; --bg-active: #d7d6cf; --border: #cfcec7; --border-light: #bcbbb4;
