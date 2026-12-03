@@ -287,7 +287,9 @@ jobs:
   alert:
     name: Alert on failure
     needs: [linux, desktop, app-build, app]
-    if: failure() && github.event_name != 'push'
+    # Not failure(): it stayed false when one job failed and GitHub found no
+    # runner for another, which counts as cancelled
+    if: ${{ !cancelled() && github.event_name != 'push' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -304,5 +306,5 @@ jobs:
           import os, sys
           sys.path.insert(0, 'scripts/monitor')
           import alert
-          alert.send('Parallax nightly browser tests failed', 'A browser or OS failed the e2e suite: ' + os.environ['RUN_URL'], tags=['warning'])
+          alert.send('Parallax nightly browser tests failed', 'The e2e suite failed, or part of it did not run: ' + os.environ['RUN_URL'], tags=['warning'])
           EOF
