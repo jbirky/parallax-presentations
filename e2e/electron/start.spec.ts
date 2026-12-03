@@ -26,6 +26,13 @@ test('runs in Chromium’s sandbox, with no Node in its pages', async ({ app, wi
   expect(await app.evaluate(({ app }) => app.isPackaged)).toBe(!!process.env.PARALLAX_ELECTRON_EXE)
 })
 
+test('runs self-hosted on files, whatever the repo’s env file says', async ({ app }) => {
+  // The server loads the repo's env file, which a cloud checkout fills with
+  // live settings; dotenv never overrides what is already set
+  const env = await app.evaluate(() => [process.env.PARALLAX_MODE, process.env.PARALLAX_DB, process.env.PARALLAX_STORAGE])
+  expect(env).toEqual(['selfhosted', 'file', 'local'])
+})
+
 test('starts on another port when 3002 is taken', async ({}, testInfo) => {
   const holder = net.createServer()
   await new Promise<void>((resolve, reject) => { holder.once('error', reject); holder.listen(3002, '127.0.0.1', resolve) })

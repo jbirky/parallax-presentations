@@ -14,6 +14,27 @@ test('sends an outside link to the browser', async ({ app, window }) => {
   expect(app.windows()).toHaveLength(1)
 })
 
+test('sends a page that leaves for an outside site to the browser', async ({ app, window }) => {
+  const opened = await recordExternalOpens(app)
+  const before = window.url()
+  await window.evaluate(() => { location.href = 'https://example.com/' })
+  await expect.poll(opened).toEqual(['https://example.com/'])
+  expect(window.url()).toBe(before)
+  expect(app.windows()).toHaveLength(1)
+})
+
+test('keeps a page from leaving for another local origin', async ({ app, window }) => {
+  // 127.0.0.1 is not the app's own origin (localhost), so it's refused here
+  // and handed to the browser like any other site
+  const opened = await recordExternalOpens(app)
+  const before = window.url()
+  const other = before.replace('localhost', '127.0.0.1')
+  await window.evaluate(url => { location.href = url }, other)
+  await expect.poll(opened).toEqual([other])
+  expect(window.url()).toBe(before)
+  expect(app.windows()).toHaveLength(1)
+})
+
 test('refuses a file:// window and navigation', async ({ app, window, expected }) => {
   // Chromium's own word for the refusal
   expected.push(/Not allowed to load local resource: file:\/\/\/etc\/hosts/)

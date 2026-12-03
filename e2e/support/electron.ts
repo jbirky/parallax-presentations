@@ -23,6 +23,9 @@ export async function launchApp(opts: { dataDir?: string; timeout?: number } = {
   fs.mkdirSync(dataDir, { recursive: true })
   const env: Record<string, string> = { ...process.env as Record<string, string>, PARALLAX_USER_DATA: dataDir }
   delete env.ELECTRON_RUN_AS_NODE
+  // The server loads the repo's env file (live settings in a cloud checkout);
+  // dotenv never overrides what's set, so pin the mode, database and storage
+  Object.assign(env, { PARALLAX_MODE: 'selfhosted', PARALLAX_DB: 'file', PARALLAX_STORAGE: 'local' })
   const exe = process.env.PARALLAX_ELECTRON_EXE
   const timeout = opts.timeout ?? 60_000
   // chromiumSandbox: Playwright passes --no-sandbox unless told otherwise, and
