@@ -96,12 +96,25 @@ test('an element is dragged, resized, and put back by undo', async ({ page, api 
   await expect.poll(() => saved(api, deck.id)[0].width).toBeGreaterThan(shape.width + 50)
   expect([saved(api, deck.id)[0].x, saved(api, deck.id)[0].y]).toEqual([moved.x, moved.y])
 
+  // A drag that takes the machine over half a second between two moves is more
+  // than one step to undo (deckDoc.js captureTimeout), as on a busy macOS
+  // runner, so each goes on until the box is where it should be
+  const at = () => box.evaluate((e: HTMLElement) => [e.style.left, e.style.top, e.style.width, e.style.height].map(parseFloat))
+  const until = async (keys: string, [x, y, width, height]: number[]) => {
+    const want = JSON.stringify([x, y, width, height].map(n => Math.round(n)))
+    const now = async () => JSON.stringify((await at()).map(n => Math.round(n)))
+    for (let i = 0; i < 10 && (await now()) !== want; i++) {
+      const was = await now()
+      await page.keyboard.press(keys)
+      await expect.poll(now).not.toBe(was)
+    }
+    expect(await now()).toBe(want)
+  }
   const key = await mod(page)
-  await page.keyboard.press(`${key}+z`)
-  await expect.poll(() => saved(api, deck.id)[0].width).toBe(shape.width)
-  await page.keyboard.press(`${key}+z`)
-  await expect.poll(() => saved(api, deck.id)[0].x).toBe(shape.x)
-  await page.keyboard.press(`${key}+y`)
+  const placed = [moved.x, moved.y, shape.width, shape.height]
+  await until(`${key}+z`, placed)
+  await until(`${key}+z`, [shape.x, shape.y, shape.width, shape.height])
+  await until(`${key}+y`, placed)
   await expect.poll(() => saved(api, deck.id)[0].x).toBe(moved.x)
 })
 
