@@ -1605,7 +1605,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-install-plugin { margin-top: 72px; }
 .lp-install-plugin .lp-quiet { font: inherit; text-decoration: underline; }
 .lp-agent-solo { max-width: 860px; margin-top: 24px; }
-.lp-agents-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.lp-agents-more > .lp-agents-ctas { flex: 0 1 auto; flex-direction: row; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 600px) { .lp-agents-ctas { width: 100%; } }
 .lp-plan-row { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: auto; padding-top: 8px; }
 /* A plan that can't be bought yet: its button says Coming soon and does nothing */
