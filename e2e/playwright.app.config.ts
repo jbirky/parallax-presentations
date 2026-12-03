@@ -28,7 +28,7 @@ export default defineConfig({
   timeout: process.platform === 'linux' ? 60_000 : 120_000,
   expect: { timeout: 10_000 },
   reporter: CI
-    ? [['list'], ['github'], ['html', { open: 'never', outputFolder: 'playwright-report-app' }]]
+    ? [['list'], ['github'], ['html', { open: 'never', outputFolder: 'playwright-report-app' }], ['./support/results-reporter.ts', { suite: 'app' }]]
     : [['list'], ['html', { open: 'never', outputFolder: 'playwright-report-app' }]],
   webServer: {
     command: `node support/serve-app.mjs ${PORT}`,

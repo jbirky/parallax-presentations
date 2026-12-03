@@ -8,3 +8,5 @@ playwright-report/
 playwright-report-app/
 blob-report/
 .new-baselines
+# Each project's results, for the nightly's table (support/results-reporter.ts)
+results/

@@ -4,6 +4,7 @@ name: E2E nightly
 # and Windows, and the app itself (e2e/app) in the desktop ones:
 # cross-platform testing, phases 2 and 3. Pushes run only Chromium
 # (e2e.yml). A failure sends an ntfy push (the NTFY_URL secret), with the run.
+# The run's page has a table of the results, by browser and OS.
 #
 # Screenshots are compared with baselines made on the same OS. Where a
 # project has none yet for its OS (a new project, or macOS and Windows at
@@ -97,6 +98,14 @@ jobs:
             e2e/playwright-report/
             e2e/test-results/
           retention-days: 14
+      - name: Upload the results, for the table
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-linux-${{ matrix.group }}
+          path: e2e/results/
+          if-no-files-found: ignore
+          retention-days: 14
 
   # WebKit on macOS is closer to Safari than on Linux (Apple's fonts and
   # graphics), though still not Safari; Chrome and Edge as installed on Windows
@@ -153,6 +162,14 @@ jobs:
           path: |
             e2e/playwright-report/
             e2e/test-results/
+          retention-days: 14
+      - name: Upload the results, for the table
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-${{ matrix.label }}
+          path: e2e/results/
+          if-no-files-found: ignore
           retention-days: 14
 
   # Once, on Ubuntu, for every OS: the lockfile has rollup's binary for Linux
@@ -238,6 +255,34 @@ jobs:
             e2e/playwright-report-app/
             e2e/test-results-app/
           retention-days: 14
+      - name: Upload the results, for the table
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-app-${{ matrix.label }}
+          path: e2e/results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # On the run's page: each browser and device, on each OS
+  summary:
+    name: Results table
+    needs: [linux, desktop, app-build, app]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: e2e/support
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: e2e-results-*
+          path: results
+          merge-multiple: true
+      - name: Write the table
+        run: node e2e/support/nightly-summary.mjs results >> "$GITHUB_STEP_SUMMARY"
 
   alert:
     name: Alert on failure
