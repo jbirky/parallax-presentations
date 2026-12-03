@@ -10,11 +10,15 @@ import { ALLOWED_ERRORS } from './errors'
 import { FakeApi, type Deck } from './fake-api'
 import { offline } from './offline'
 
-// Collects what goes wrong in any page of a context
-export function watch(context: BrowserContext, problems: string[]) {
+// Collects what goes wrong in any page of a context. A file another host
+// didn't give isn't counted, as the specs are offline; the app's own are.
+export function watch(context: BrowserContext, problems: string[], origin: string) {
+  const elsewhere = (url: string) => /^https?:/.test(url) && !url.startsWith(`${origin}/`)
   context.on('weberror', e => problems.push(`pageerror: ${e.error().message}`))
   context.on('console', m => {
-    if (m.type() === 'error' && !ALLOWED_ERRORS.some(re => re.test(m.text()))) problems.push(`console.error: ${m.text()} (${m.location().url})`)
+    if (m.type() !== 'error' || ALLOWED_ERRORS.some(re => re.test(m.text()))) return
+    if (/^Failed to load resource/.test(m.text()) && elsewhere(m.location().url)) return
+    problems.push(`console.error: ${m.text()} (${m.location().url})`)
   })
 }
 
@@ -22,7 +26,7 @@ export const test = base.extend<{ api: FakeApi }>({
   api: [async ({ context, baseURL }, use) => {
     const problems: string[] = []
     const api = new FakeApi()
-    watch(context, problems)
+    watch(context, problems, new URL(baseURL!).origin)
     await offline(context, new URL(baseURL!).origin)
     await api.serve(context, new URL(baseURL!).origin)
     await use(api)

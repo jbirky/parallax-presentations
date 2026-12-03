@@ -12,6 +12,9 @@ import { defineConfig, devices } from '@playwright/test'
 
 const CI = !!process.env.CI
 const PORT = Number(process.env.E2E_APP_PORT || 4179)
+// Chrome and Edge let a new frame's or window's first requests out before
+// Playwright can answer them (support/offline.ts), so they resolve no names
+const chromium = { launchOptions: { args: ['--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1'] } }
 const desktop = (name: string, device: string, extra: object = {}) =>
   ({ name, use: { ...devices[device], viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, ...extra } })
 
@@ -35,10 +38,10 @@ export default defineConfig({
   // 127.0.0.1 is a secure context, which crypto.randomUUID needs
   use: { baseURL: `http://127.0.0.1:${PORT}`, reducedMotion: 'reduce', trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   projects: [
-    desktop('chromium', 'Desktop Chrome'),
+    desktop('chromium', 'Desktop Chrome', chromium),
     desktop('firefox', 'Desktop Firefox'),
     desktop('webkit', 'Desktop Safari'),
     // As installed on the nightly's Windows runners
-    ...(process.platform === 'win32' ? [desktop('chrome', 'Desktop Chrome', { channel: 'chrome' }), desktop('msedge', 'Desktop Edge', { channel: 'msedge' })] : []),
+    ...(process.platform === 'win32' ? [desktop('chrome', 'Desktop Chrome', { ...chromium, channel: 'chrome' }), desktop('msedge', 'Desktop Edge', { ...chromium, channel: 'msedge' })] : []),
   ],
 })

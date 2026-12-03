@@ -39,7 +39,7 @@ export const test = base.extend<{ live: Live }, { server: string }>({
     const open = async (options: BrowserContextOptions) => {
       const context = await browser.newContext({ baseURL: server, reducedMotion: 'reduce', ...options })
       contexts.push(context)
-      watch(context, problems)
+      watch(context, problems, server)
       await offline(context, server)
       return context
     }
