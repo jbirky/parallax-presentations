@@ -68,7 +68,7 @@ export class FakeApi {
   }
 
   async serve(context: BrowserContext, origin: string) {
-    await context.route(url => url.origin === origin && /^\/(api|uploads|stats)\//.test(url.pathname), route => {
+    await context.route(url => url.origin === origin && /^\/(api|uploads|stats)\//.test(url.pathname), async route => {
       const req = route.request()
       const { pathname } = new URL(req.url())
       if (pathname.startsWith('/uploads/')) {
@@ -81,6 +81,8 @@ export class FakeApi {
         const file = this.next || { ext: 'png', type: 'image/png', body: PIXEL }
         const url = `/uploads/${randomUUID()}.${file.ext}`
         this.uploads.set(url, file)
+        // The server keeps it too, for a request that gets past this route
+        await fetch(origin + url, { method: 'PUT', headers: { 'Content-Type': file.type }, body: file.body })
         return route.fulfill({ json: { url } })
       }
       let body: any = null
