@@ -48,10 +48,18 @@ type Problem = { kind: 'pageerror' | 'console.error'; text: string; where: strin
 // there, each test connects a session of its own, from the project's
 // connectOptions, and closes it after
 const realDevices = base.extend({
-  context: async ({ playwright, baseURL, connectOptions }, use) => {
+  context: async ({ playwright, baseURL, connectOptions }, use, testInfo) => {
     const browser = await playwright.chromium.connect(connectOptions!.wsEndpoint, { timeout: connectOptions!.timeout })
     try {
-      await use(await browser.newContext({ baseURL }))
+      const context = await browser.newContext({ baseURL })
+      await use(context)
+      // Playwright's own screenshot on failure doesn't reach this context
+      if (testInfo.status !== testInfo.expectedStatus) {
+        for (const [i, page] of context.pages().entries()) {
+          const body = await page.screenshot().catch(() => null)
+          if (body) await testInfo.attach(`page-${i + 1}.png`, { body, contentType: 'image/png' })
+        }
+      }
     } finally {
       await browser.close().catch(() => {})
     }

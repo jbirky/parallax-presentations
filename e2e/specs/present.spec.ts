@@ -159,9 +159,16 @@ test.describe('a tall slide, on a touch screen', { tag: '@device' }, () => {
 test('a LaTeX table is drawn', { tag: '@device' }, async ({ page }) => {
   await openDeck(page, 'latex')
   await goToSlide(page, fixture('latex').deck.slides.findIndex(s => s.id === 'tabular'))
-  const frame = page.frameLocator('.reveal .slides section.present iframe').first()
-  await expect(frame.locator('#out')).not.toContainText('Error', { timeout: 3000 })
-  await expect(frame.locator('#out table, #out .tabular').first()).toBeVisible({ timeout: 3000 })
+  // Read through the parent page (the frame is same-origin srcdoc), as
+  // BrowserStack's real Safari gives Playwright no way into it
+  const out = () => page.evaluate(() => {
+    const doc = document.querySelector<HTMLIFrameElement>('.reveal .slides section.present iframe')?.contentDocument
+    const el = doc?.querySelector('#out')
+    const table = el?.querySelector('table, .tabular') as HTMLElement | null
+    return { text: el?.textContent ?? '', table: !!table && table.getBoundingClientRect().height > 0 }
+  })
+  await expect.poll(async () => (await out()).table, { timeout: 10_000 }).toBe(true)
+  expect((await out()).text).not.toContain('Error')
 })
 
 // Its 8 graphs plot one dataset, which the deck carries once and puts in each
