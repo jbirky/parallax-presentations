@@ -59,6 +59,10 @@ export class FakeApi {
     }
     if (deck && rest === 'share') return { shared: false, token: null }
     if (path === '/api/me') return ME
+    // Better Auth (client/src/auth/betterAuth.js): signed in as ME, whose
+    // token the faked API takes without looking
+    if (path === '/api/auth/get-session') return { user: { id: ME.id, name: 'E2E', email: 'e2e@test.local' }, session: { userId: ME.id } }
+    if (path === '/api/session-token') return { token: 'e2e-token', expiresAt: Date.now() + 3600_000 }
     if (path === '/api/teams') return { teams: [] }
     if (path === '/api/folders') return { folders: [] }
     if (path === '/api/plans') return { plans: [] }

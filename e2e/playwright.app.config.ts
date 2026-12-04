@@ -23,7 +23,10 @@ export default defineConfig({
   outputDir: './test-results-app',
   fullyParallel: true,
   forbidOnly: CI,
-  retries: 0,
+  // Windows runners at times run out of socket buffers (ERR_NO_BUFFER_SPACE,
+  // or a fetch failed with no response, which Chromium reports as CORS):
+  // one retry there, shown as flaky. None elsewhere.
+  retries: process.env.CI && process.platform === 'win32' ? 1 : 0,
   workers: CI ? 4 : 8,
   timeout: process.platform === 'linux' ? 60_000 : 120_000,
   expect: { timeout: 10_000 },
