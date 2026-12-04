@@ -10,6 +10,7 @@
 //   BROWSERSTACK_USERNAME=… BROWSERSTACK_ACCESS_KEY=… npx playwright test -c playwright.devices.config.ts
 
 import { defineConfig } from '@playwright/test'
+import type { TestOptions } from './support/errors'
 import { DEVICES, endpoint } from './devices/caps'
 import { deviceCaps } from './devices/run'
 
@@ -24,7 +25,7 @@ const SCREENS: Record<string, { width: number; height: number }> = {
   'ipad-real': { width: 1032, height: 1290 },
 }
 
-export default defineConfig({
+export default defineConfig<TestOptions>({
   testDir: './specs',
   outputDir: './test-results-devices',
   grep: /@device/,
@@ -40,6 +41,8 @@ export default defineConfig({
     : [['list'], ['html', { open: 'never', outputFolder: 'playwright-report-devices' }]],
   use: {
     baseURL: `http://bs-local.com:${PORT}`,
+    // support/errors.ts: no request routing on a real device
+    routeOffsite: false,
     trace: 'off',
     screenshot: 'only-on-failure',
   },

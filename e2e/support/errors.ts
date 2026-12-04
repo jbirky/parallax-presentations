@@ -43,10 +43,15 @@ export async function keepOffline(page: Page, origin: string) {
 
 type Problem = { kind: 'pageerror' | 'console.error'; text: string; where: string }
 
-export const test = base.extend<{ pageProblems: Problem[] }>({
-  pageProblems: [async ({ page, baseURL }, use, testInfo) => {
+export const test = base.extend<{ routeOffsite: boolean; pageProblems: Problem[] }>({
+  // Off on BrowserStack's real devices (playwright.devices.config.ts): with
+  // any route set, a real iPhone fetches the page over https, which the
+  // fixture server doesn't speak. They take no screenshots, so third-party
+  // fonts loading there changes nothing
+  routeOffsite: [true, { option: true }],
+  pageProblems: [async ({ page, baseURL, routeOffsite }, use, testInfo) => {
     const problems: Problem[] = []
-    await keepOffline(page, new URL(baseURL!).origin)
+    if (routeOffsite) await keepOffline(page, new URL(baseURL!).origin)
     page.on('pageerror', err => {
       problems.push({ kind: 'pageerror', text: `${err.name}: ${err.message}`, where: page.url() })
     })
@@ -66,3 +71,4 @@ export const test = base.extend<{ pageProblems: Problem[] }>({
 })
 
 export { expect }
+export type TestOptions = { routeOffsite: boolean }
