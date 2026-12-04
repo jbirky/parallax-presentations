@@ -2,8 +2,8 @@
 // Copyright (c) 2026 Jessica Birky
 
 // `test` for the specs against the real server: one server a worker, people
-// signed in to it by name (as the server tests do, with X-Test-User), and the
-// audience, who aren't. Skipped without TEST_DATABASE_URL. Every page fails
+// signed in to it with Better Auth (a session cookie from live-server.cjs),
+// and the audience, who aren't. Skipped without TEST_DATABASE_URL. Every page fails
 // the test on an error, as in the other specs.
 
 import { spawn } from 'node:child_process'
@@ -81,10 +81,19 @@ export const test = base.extend<{ live: Live; expected: RegExp[] }, { server: st
       origin: server,
       person: async name => {
         const id = `${name}-${run}`
-        const context = await open({ viewport: { width: 1440, height: 900 }, extraHTTPHeaders: { 'X-Test-User': id } })
-        await context.addInitScript(user => { try { localStorage.setItem('e2e-user', user) } catch { /* a sandboxed deck */ } }, id)
+        const context = await open({ viewport: { width: 1440, height: 900 } })
+        const signIn = await context.request.post(`/e2e/sign-in?name=${encodeURIComponent(id)}`)
+        expect(signIn.ok(), `signing in ${id}: ${signIn.status()}`).toBe(true)
+        const { cookies } = await signIn.json()
+        await context.addCookies(cookies.map((c: any) => ({ name: c.name, value: c.value, url: server })))
+        // The API takes the bearer token the page would get for its session
+        const token = async () => {
+          const res = await context.request.get('/api/session-token')
+          expect(res.ok(), `the session token for ${id}: ${res.status()}`).toBe(true)
+          return (await res.json()).token
+        }
         const call = async (method: string, url: string, data?: unknown) => {
-          const res = await context.request.fetch(url, { method, data })
+          const res = await context.request.fetch(url, { method, data, headers: { Authorization: `Bearer ${await token()}` } })
           expect(res.ok(), `${method} ${url}: ${res.status()}`).toBe(true)
           return res.json()
         }

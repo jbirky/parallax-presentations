@@ -69,15 +69,20 @@ describe('the landing page statistics', { skip }, () => {
   })
 
   it('reads Umami as its account, signing in again when the token runs out', async () => {
+    // Accounts made in the last 7 days, guests left out. Other test files
+    // make accounts in the same database meanwhile: counted before and after
+    const accounts = async () => (await t.pool.query("SELECT COUNT(*)::int AS n FROM users WHERE auth_provider IS DISTINCT FROM 'guest' AND created_at >= NOW() - INTERVAL '7 days'")).rows[0].n
+    const before = await accounts()
     const first = await t.call(admin, 'GET', '/api/admin/stats?days=7')
+    const after = await accounts()
     assert.equal(first.status, 200, JSON.stringify(first.body))
     assert.equal(first.body.totals.visitors, 20)
     assert.deepEqual(first.body.events, { try: 6, 'guest-start': 3 })
     assert.deepEqual(first.body.examples, [{ slug: 'venn', title: 'Venn diagrams', opened: 7, toEditor: 0, guestStarts: 0 }])
     assert.equal(first.body.daily.length, 8)
     assert.ok(first.body.accounts.signups >= 1, 'the account made just now counts')
-    const { rows: [{ n }] } = await t.pool.query("SELECT COUNT(*)::int AS n FROM users WHERE auth_provider IS DISTINCT FROM 'guest' AND created_at >= NOW() - INTERVAL '7 days'")
-    assert.equal(first.body.accounts.signups, n, 'guests aren’t accounts')
+    const { signups } = first.body.accounts
+    assert.ok(before <= signups && signups <= after, `guests aren’t accounts: ${signups}, not ${before}–${after}`)
     assert.equal(tokens, 1)
 
     expireNext = true

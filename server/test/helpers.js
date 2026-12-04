@@ -21,8 +21,10 @@ function stub(moduleName, exports) {
 }
 
 // Starts the server; resolves to { base, server, pool, run, call, … }.
-// env: more environment variables for the server, such as AUTH_PROVIDER.
-async function startCloudServer({ env = {} } = {}) {
+// env: more environment variables for the server, such as AUTH_PROVIDER, or
+// PARALLAX_PUBLIC_URL for a server that is its own site (prod's otherwise),
+// with the port it names.
+async function startCloudServer({ env = {}, port = 0 } = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'parallax-test-'))
   Object.assign(process.env, {
     PARALLAX_MODE: 'cloud', PARALLAX_DB: 'postgres', DATABASE_URL: DB_UNVERIFIED, NODE_ENV: 'test',
@@ -36,6 +38,7 @@ async function startCloudServer({ env = {} } = {}) {
   })
   delete process.env.PARALLAX_STORAGE
   delete process.env.PARALLAX_PUBLIC_URL
+  if (env.PARALLAX_PUBLIC_URL) process.env.PARALLAX_PUBLIC_URL = env.PARALLAX_PUBLIC_URL
   stub('dotenv', { config: () => ({ parsed: {} }) })
   // What the server asks Clerk to check, by call
   const clerkOptions = {}
@@ -75,7 +78,7 @@ async function startCloudServer({ env = {} } = {}) {
   global.setInterval = setIntervalBefore
 
   const server = await new Promise(resolve => {
-    const s = app.listen(0, '127.0.0.1', () => resolve(s))
+    const s = app.listen(port, '127.0.0.1', () => resolve(s))
   })
   attachLiveEditing(server)
   const base = `http://127.0.0.1:${server.address().port}`
