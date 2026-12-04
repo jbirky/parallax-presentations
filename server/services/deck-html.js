@@ -6507,6 +6507,7 @@ var THEME_LIST = [
   { id: "parti", label: "Parti", background: "#f5f5f2", text: "#1f1f1e", heading: "#111110", link: "#c92a2a", accent: "#c92a2a", dark: false, reveal: "white", font: "Archivo, sans-serif", textStyles: { bodySize: 26, h1Size: 60, h2Size: 38, h3Size: 28, headingFont: "Archivo, sans-serif", headingWeight: 700 }, note: "Architecture as drawing sheets: drawing titles, a title block and massing sketch, structural-grid sections, revision clouds, keynotes, schedules" },
   { id: "downforce", label: "Downforce", background: "#0f1115", backgroundCss: "radial-gradient(118% 115% at 88% -12%, #1c2232 0%, rgba(15, 17, 21, 0) 62%), #0f1115", text: "#e8ebf0", heading: "#ffffff", link: "#ff5a4f", accent: "#b98cff", dark: true, reveal: "black", font: "Saira, sans-serif", textStyles: { bodySize: 26, h1Size: 64, h2Size: 40, h3Size: 28, headingFont: "Saira, sans-serif", headingWeight: 700 }, note: "Race-car engineering as a timing screen: kerbs under titles, a circuit in sectors, start lights for sections, radio-message quotes, a sector footer" },
   { id: "parallax", label: "Parallax", background: "#fafaf7", text: "#2e2e31", heading: "#0c0c0d", link: "#1a56e8", accent: "#ee2b2b", dark: false, reveal: "white", font: "Inter, sans-serif", textStyles: { bodySize: 26, h1Size: 72, h2Size: 44, h3Size: 30, headingFont: "Archivo, sans-serif", headingWeight: 800 }, note: "Parallax’s own look: ink on paper, the red and blue of 3D glasses as stereo fringes, title and section slides in ink with red and blue edges, the mark, Archivo headings" },
+  { id: "parallax-dark", label: "Parallax Dark", background: "#121214", text: "#c4c4c2", heading: "#fafaf7", link: "#8db0ff", accent: "#ee2b2b", dark: true, reveal: "black", font: "Inter, sans-serif", textStyles: { bodySize: 26, h1Size: 72, h2Size: 44, h3Size: 30, headingFont: "Archivo, sans-serif", headingWeight: 800 }, note: "Parallax’s own look with the lights off: paper on ink, the red and blue of 3D glasses as stereo fringes, title and section slides a deeper black with red and blue edges, the mark, Archivo headings" },
   { id: "fabrica", label: "Fabrica", background: "#f6f0e4", backgroundCss: "radial-gradient(130% 125% at 50% 42%, #f6f0e4 58%, #ebe0ca)", text: "#3b2f26", heading: "#2a1f17", link: "#2c5a85", accent: "#a8322a", dark: false, reveal: "white", font: "'Source Sans 3', sans-serif", textStyles: { bodySize: 26, h1Size: 64, h2Size: 46, h3Size: 30, headingFont: "'EB Garamond', Georgia, serif", headingWeight: 600 }, note: "Anatomy as the plates of an atlas: sepia on vellum inside a double rule, an engraved nerve, artery and vein on the title slide, label-leader bullets, Latin names in italic, a clinical-note quote, EB Garamond headings" },
   { id: "manifest", label: "Manifest", background: "#f3f2ee", text: "#26343f", heading: "#0e2233", link: "#1d5fae", accent: "#e8590c", dark: false, reveal: "white", font: "'IBM Plex Sans', sans-serif", textStyles: { bodySize: 26, h1Size: 76, h2Size: 50, h3Size: 32, headingFont: "'Big Shoulders Display', sans-serif", headingWeight: 800 }, note: "International supply chains and logistics: a world map of shipping lanes on the title slide and a container ship at a night terminal on section slides, both moving when presented; a container train under titles, container bullets, milestone lists, a split-flap Big Number, a tracking footer" },
   { id: "regolith", label: "Regolith", background: "#f4f1eb", text: "#34303f", heading: "#1d1a2b", link: "#2a6f97", accent: "#d9541e", dark: false, reveal: "white", font: "'IBM Plex Sans', sans-serif", textStyles: { bodySize: 26, h1Size: 70, h2Size: 46, h3Size: 30, headingFont: "'Space Grotesk', sans-serif", headingWeight: 700 }, note: "Planetary science, surface to core: a planet cut away to its core on the title slide and a planet’s limb with a probe on its parachute on section slides, both moving when presented; a crater profile under titles, lit-planet bullets, numbered lists as a stratigraphic column, an orbiting Big Number, a core-sample footer" },
@@ -43421,6 +43422,380 @@ var parallax_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 }
 `;
 
+// raw:client/src/themes/parallax-dark.css
+var parallax_dark_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Copyright (c) 2026 Jessica Birky */
+
+/* The Parallax Dark theme's stylesheet: the Parallax theme (parallax.css)
+   with the lights off. Paper (#fafaf7) on ink (#121214), with the same red
+   (#ee2b2b) and blue (#1e60ff) of 3D glasses, the two eyes' offset copies
+   of a thing, and paler red and blue for text. Headings in Archivo at its
+   heaviest, text in Inter (utils/themes.js: the fonts and the text sizes,
+   which the Themes panel's Text tab can change).
+
+   It's scoped to .deck-theme-parallax-dark, a class on the editor's canvas
+   and thumbnails, the presented deck's .reveal and the PDF's pages. In the
+   editor and the PDF the slide (.px-slide) carries the class too, so rules
+   about the slide itself name both. The editor loads it with the app
+   (main.jsx); presented decks and the PDF write it into their page
+   (utils/themeCss.js). Presented decks are drawn on reveal.js's black theme.
+
+   Content slides are ink: their titles under the mark's three bars (red,
+   paper, blue), italic words in a heading drawn in stereo instead, as red
+   and blue fringes. The title slide and section slides are a deeper black,
+   with a red edge down the left and a blue one down the right; the title
+   slide's heading is all in stereo, beside the mark at its largest. A
+   Heading 4 is an eyebrow in spaced capitals after the bars; a Heading 6 a
+   small red tag. Bullets are blue squares; numbered lists count 01, 02 in
+   red. Inline code is a paper chip; code blocks are a raised panel. A quote
+   is a raised card with the two eyes' offset copies behind it, its bold
+   first words a label. Tables have a paper header row. The Big Number is
+   in stereo. The footer is spaced capitals, its page number after the
+   bars; with its sections in sequence, done ones are paper, the current
+   one red with a rule, those to come dim. */
+
+/* reveal.js: links pale blue, the arrows and the progress bar in paper */
+.deck-theme-parallax-dark {
+  --r-background-color: #121214;
+  --r-main-color: #c4c4c2;
+  --r-heading-color: #fafaf7;
+  --r-link-color: #8db0ff;
+  --r-link-color-dark: #b3cbff;
+  --r-link-color-hover: #fafaf7;
+  --r-selection-background-color: #2a3f73;
+  --r-selection-color: #fafaf7;
+  --pr-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='14 14 72 72' width='72' height='72'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Cpath d='M26 18H56A22 22 0 0 1 56 62H42V82H26ZM42 32H55A8 8 0 0 1 55 48H42Z' transform='translate(-6 0)' clip-rule='evenodd'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg transform='translate(-2 0)' fill-rule='evenodd'%3E%3Cpath d='M26 18H56A22 22 0 0 1 56 62H42V82H26ZM42 32H55A8 8 0 0 1 55 48H42Z' transform='translate(-6 0)' fill='%23ee2b2b'/%3E%3Cpath d='M26 18H56A22 22 0 0 1 56 62H42V82H26ZM42 32H55A8 8 0 0 1 55 48H42Z' transform='translate(6 0)' fill='%231e60ff'/%3E%3Cg clip-path='url(%23c)'%3E%3Cpath d='M26 18H56A22 22 0 0 1 56 62H42V82H26ZM42 32H55A8 8 0 0 1 55 48H42Z' transform='translate(6 0)' fill='%23fafaf7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* The inks (--pr-ink is the strongest one: paper here); on a slide with a
+   background of its own, its text color. The black slides (title, section)
+   are a shade deeper. */
+.deck-theme-parallax-dark.px-slide,
+.deck-theme-parallax-dark .px-slide { --pr-ink: #fafaf7; --pr-text: #c4c4c2; --pr-muted: #8e8e8c; --pr-pale: #4a4a4e; --pr-rule: rgba(250, 250, 247, 0.14); --pr-red: #ee2b2b; --pr-red-text: #ff8a80; --pr-blue: #1e60ff; --pr-blue-text: #8db0ff; --pr-card: #1c1c1f; }
+.deck-theme-parallax-dark.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]),
+.deck-theme-parallax-dark .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) { --pr-ink: #fafaf7; --pr-text: #c4c4c2; --pr-muted: #9c9c9a; --pr-pale: #4a4a4e; --pr-rule: rgba(250, 250, 247, 0.16); --pr-red-text: #ff8a80; --pr-blue-text: #8db0ff; --pr-card: #161618; }
+.deck-theme-parallax-dark.px-slide[data-own-background],
+.deck-theme-parallax-dark .px-slide[data-own-background] { --pr-ink: var(--px-text); --pr-text: var(--px-text); --pr-muted: var(--px-text); --pr-pale: var(--px-text); --pr-rule: var(--px-text); --pr-red-text: var(--px-text); --pr-blue-text: var(--px-text); --pr-card: transparent; }
+
+/* Headings: Archivo at its heaviest, tight. (!important: presented decks
+   set headings' spacing, and take their shadows away, with it.) Italic
+   words in them are in stereo. */
+.deck-theme-parallax-dark .px-text :is(h1, h2, h3) { letter-spacing: -0.03em !important; line-height: 1.04; }
+.deck-theme-parallax-dark .px-text :is(h1, h2, h3) em { font-style: normal; text-shadow: -0.045em 0 var(--pr-red), 0.045em 0 var(--pr-blue); }
+
+/* Content slides' titles, under the mark's three bars; or the bars before
+   an eyebrow (a Heading 4) over the title. Not on the title slide, section
+   slides, Big Numbers or blank ones. */
+.deck-theme-parallax-dark.px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):first-child::before,
+.deck-theme-parallax-dark .px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):first-child::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 10px;
+  margin-bottom: 14px;
+  background: linear-gradient(90deg, var(--pr-red) 0 7px, var(--pr-ink) 7px 25px, var(--pr-blue) 25px);
+}
+.deck-theme-parallax-dark .px-text h1[style*=center]:first-child::before,
+.deck-theme-parallax-dark .px-text h2[style*=center]:first-child::before { margin-inline: auto; }
+
+/* The black slides: the title slide and section slides, a shade deeper
+   than the rest, with the red and blue edges of the site's framed deck */
+.deck-theme-parallax-dark.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background])::before,
+.deck-theme-parallax-dark .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #ee2b2b 0 14px, transparent 14px calc(100% - 14px), #1e60ff calc(100% - 14px)),
+    #070708;
+}
+.deck-theme-parallax-dark.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-text :is(h1, h2, h3, h4, h5),
+.deck-theme-parallax-dark .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-text :is(h1, h2, h3, h4, h5) { color: #fafaf7 !important; }
+.deck-theme-parallax-dark.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-text :is(p, li, td),
+.deck-theme-parallax-dark .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-text :is(p, li, td) { color: #c4c4c2 !important; }
+
+/* The title slide: the heading at the left, all in stereo, the mark at its
+   largest at the right, and the subtitle's lines after the first in spaced
+   capitals (their widths in percent, so text that shrinks to fit still
+   gets its room) */
+.deck-theme-parallax-dark.px-slide[data-layout=title]:not([data-own-background])::after,
+.deck-theme-parallax-dark .px-slide[data-layout=title]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  right: 76px;
+  top: 50%;
+  width: 220px;
+  height: 220px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: var(--pr-mark) center / contain no-repeat;
+}
+.deck-theme-parallax-dark.px-slide[data-layout=title] [data-placeholder=title] :is(h1, h2),
+.deck-theme-parallax-dark .px-slide[data-layout=title] [data-placeholder=title] :is(h1, h2) { letter-spacing: -0.035em !important; line-height: 0.98; }
+.deck-theme-parallax-dark.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2),
+.deck-theme-parallax-dark .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2) {
+  max-width: 64%;
+  text-align: left !important;
+  text-shadow: -0.04em 0 #ee2b2b, 0.04em 0 #1e60ff !important;
+}
+.deck-theme-parallax-dark.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2)::before,
+.deck-theme-parallax-dark .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2)::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 10px;
+  margin-bottom: 22px;
+  background: linear-gradient(90deg, #ee2b2b 0 7px, #fafaf7 7px 25px, #1e60ff 25px);
+}
+.deck-theme-parallax-dark.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li, h1, h2, h3, h4, h5, h6),
+.deck-theme-parallax-dark .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li, h1, h2, h3, h4, h5, h6) { max-width: 64%; text-align: left !important; }
+.deck-theme-parallax-dark.px-slide[data-layout=title] [data-placeholder=subtitle] p + p,
+.deck-theme-parallax-dark .px-slide[data-layout=title] [data-placeholder=subtitle] p + p { margin-top: 0.5em !important; font-size: 0.55em; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+
+/* Section slides: the heading in stereo, the bars over it */
+.deck-theme-parallax-dark.px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2),
+.deck-theme-parallax-dark .px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2) { text-shadow: -0.04em 0 #ee2b2b, 0.04em 0 #1e60ff !important; }
+.deck-theme-parallax-dark.px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2)::before,
+.deck-theme-parallax-dark .px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2)::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 10px;
+  margin: 0 auto 22px;
+  background: linear-gradient(90deg, #ee2b2b 0 7px, #fafaf7 7px 25px, #1e60ff 25px);
+}
+.deck-theme-parallax-dark.px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2)[style*=left]::before,
+.deck-theme-parallax-dark .px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2)[style*=left]::before { margin-left: 0; }
+
+/* Subtitles: muted */
+.deck-theme-parallax-dark [data-placeholder=subtitle] :is(p, li) { color: var(--pr-muted) !important; }
+
+/* A Heading 4: an eyebrow in spaced capitals, after the three bars */
+.deck-theme-parallax-dark .px-text h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  margin: 0 0 0.55em !important;
+  color: var(--pr-ink) !important;
+  font-family: Inter, 'Helvetica Neue', Arial, sans-serif !important;
+  font-size: 0.5em;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  line-height: 1.4;
+  text-transform: uppercase !important;
+}
+.deck-theme-parallax-dark .px-text h4::before { content: ""; flex: none; width: 2.5em; height: 0.8em; background: linear-gradient(90deg, var(--pr-red) 0 22%, var(--pr-ink) 22% 78%, var(--pr-blue) 78%); }
+.deck-theme-parallax-dark .px-text h4[style*=center] { justify-content: center; }
+.deck-theme-parallax-dark .px-text h4 + :is(h1, h2)::before { display: none !important; }
+
+/* A Heading 6: a small red tag in capitals, as the site marks what's new */
+.deck-theme-parallax-dark .px-text h6 {
+  margin: 0.2em 0 0.3em !important;
+  color: var(--pr-red-text) !important;
+  font-family: Inter, 'Helvetica Neue', Arial, sans-serif !important;
+  font-size: 0.48em;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  line-height: 1.4;
+  text-transform: uppercase !important;
+}
+
+/* Bullets: blue squares, then open ones, then a red dash. Numbered lists
+   count 01, 02 in red, in Archivo. */
+.deck-theme-parallax-dark .px-text :is(ul, ol) { display: block; }
+.deck-theme-parallax-dark .px-text ul { list-style: none; }
+.deck-theme-parallax-dark .px-text ul > li { position: relative; }
+.deck-theme-parallax-dark .px-text ul > li::before {
+  content: "";
+  position: absolute;
+  left: -0.9em;
+  top: 0.48em;
+  width: 0.32em;
+  height: 0.32em;
+  box-sizing: border-box;
+  background: var(--pr-blue);
+}
+.deck-theme-parallax-dark .px-text ul ul > li::before { background: transparent; border: 0.07em solid var(--pr-blue); }
+.deck-theme-parallax-dark .px-text ul ul ul > li::before { top: 0.66em; width: 0.42em; height: 0; border: 0; border-top: 0.08em solid var(--pr-red); }
+.deck-theme-parallax-dark .px-text ol { list-style: none; padding-left: 1.7em; }
+.deck-theme-parallax-dark .px-text ol > li { position: relative; list-style: none; }
+.deck-theme-parallax-dark .px-text ol > li::before {
+  content: counter(list-item, decimal-leading-zero);
+  position: absolute;
+  left: -2.1em;
+  top: 0.18em;
+  color: var(--pr-red-text);
+  font-family: Archivo, Inter, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.7em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Links: blue */
+.deck-theme-parallax-dark .px-text a { color: var(--pr-blue-text) !important; text-decoration-thickness: 0.06em; text-underline-offset: 0.16em; }
+
+/* Inline code: a paper chip */
+.deck-theme-parallax-dark .px-text :not(pre) > code {
+  padding: 0.06em 0.4em 0.1em;
+  border-radius: 0;
+  background: var(--pr-ink) !important;
+  color: var(--pr-card);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.78em;
+  font-weight: 500;
+}
+.deck-theme-parallax-dark.px-slide[data-own-background] .px-text :not(pre) > code,
+.deck-theme-parallax-dark .px-slide[data-own-background] .px-text :not(pre) > code { background: transparent !important; color: var(--px-text); outline: 0.06em solid var(--px-text); }
+
+/* Quotes: a raised card under a paper rule, with the two eyes' offset copies, red
+   and blue, behind it; bold first words are its label */
+.deck-theme-parallax-dark .px-text blockquote {
+  margin: 0.5em 0.4em 0.6em !important;
+  padding: 0.7em 0.9em 0.75em !important;
+  border: 0 !important;
+  border-top: 0.16em solid var(--pr-ink) !important;
+  border-radius: 0 !important;
+  background: var(--pr-card) !important;
+  box-shadow: -0.32em 0 0 var(--pr-red), 0.32em 0 0 var(--pr-blue) !important;
+  opacity: 1 !important;
+  color: var(--pr-ink);
+  font-style: normal;
+}
+.deck-theme-parallax-dark .px-text blockquote :is(p, li) { color: var(--pr-ink) !important; line-height: 1.4; }
+.deck-theme-parallax-dark .px-text blockquote > p:first-child > strong:first-child {
+  display: block;
+  margin-bottom: 0.35em;
+  color: var(--pr-red-text);
+  font-family: Inter, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.56em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.deck-theme-parallax-dark .px-text blockquote > :last-child { margin-bottom: 0 !important; }
+.deck-theme-parallax-dark.px-slide[data-own-background] .px-text blockquote,
+.deck-theme-parallax-dark .px-slide[data-own-background] .px-text blockquote { box-shadow: none !important; border: 0.07em solid var(--px-text) !important; }
+
+/* Code: a raised panel under a blue rule, in the site's code colors
+   whichever code theme the deck uses */
+.deck-theme-parallax-dark :is(pre, pre.hljs) {
+  background: #1c1c1f !important;
+  color: #dcdcd6;
+  border: 0;
+  border-top: 4px solid #1e60ff;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.deck-theme-parallax-dark :is(pre.hljs, pre code, pre) { font-family: 'JetBrains Mono', monospace !important; font-variant-ligatures: none; }
+.deck-theme-parallax-dark pre > code.hljs { background: transparent !important; padding: 0 !important; color: inherit; }
+.deck-theme-parallax-dark .px-text pre { padding: 0.6em 0.8em !important; font-size: 0.6em; line-height: 1.55; }
+.deck-theme-parallax-dark pre [class*=hljs-] { color: #dcdcd6; font-style: normal; font-weight: 400; }
+.deck-theme-parallax-dark pre :is(.hljs-comment, .hljs-quote) { color: #8e8e8a; font-style: italic; }
+.deck-theme-parallax-dark pre :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-built_in, .hljs-type) { color: #ff8a80; }
+.deck-theme-parallax-dark pre :is(.hljs-string, .hljs-regexp, .hljs-addition) { color: #8db0ff; }
+.deck-theme-parallax-dark pre :is(.hljs-number, .hljs-symbol, .hljs-bullet) { color: #ffd27a; }
+.deck-theme-parallax-dark pre :is(.hljs-title, .hljs-section, .hljs-title.class_, .hljs-title.function_, .hljs-attr) { color: #fafaf7; font-weight: 600; }
+.deck-theme-parallax-dark pre :is(.hljs-meta, .hljs-deletion) { color: #8e8e8a; }
+
+/* Tables: the header row in paper, rows ruled, tabular figures */
+.deck-theme-parallax-dark table { border: 0 !important; border-collapse: collapse; background: var(--pr-card); }
+.deck-theme-parallax-dark table :is(td, th) {
+  border: 0 !important;
+  border-bottom: 1px solid var(--pr-rule) !important;
+  background: transparent !important;
+  color: var(--pr-text) !important;
+  font-variant-numeric: tabular-nums;
+}
+.deck-theme-parallax-dark table tr:first-child :is(td, th) {
+  border-bottom: 0 !important;
+  background: #fafaf7 !important;
+  color: #0c0c0d !important;
+  font-size: 0.76em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.deck-theme-parallax-dark table tr:not(:first-child) :is(td, th):first-child { color: var(--pr-ink) !important; font-weight: 600; }
+.deck-theme-parallax-dark.px-slide[data-own-background] table,
+.deck-theme-parallax-dark .px-slide[data-own-background] table { background: transparent; }
+.deck-theme-parallax-dark.px-slide[data-own-background] table :is(td, th),
+.deck-theme-parallax-dark .px-slide[data-own-background] table :is(td, th) { color: var(--px-text) !important; background: transparent !important; border-color: var(--px-text) !important; }
+
+/* The Big Number: Archivo at its heaviest, in stereo, its unit (inline
+   code or italic words in it) in gray */
+.deck-theme-parallax-dark.px-slide[data-layout=big-number] [data-placeholder=title] h1,
+.deck-theme-parallax-dark .px-slide[data-layout=big-number] [data-placeholder=title] h1 {
+  color: var(--px-heading, #fafaf7) !important;
+  font-weight: 800;
+  letter-spacing: -0.045em !important;
+  line-height: 1;
+  text-shadow: -0.035em 0 var(--pr-red), 0.035em 0 var(--pr-blue) !important;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.deck-theme-parallax-dark.px-slide[data-layout=big-number] [data-placeholder=title] h1 :is(code, em),
+.deck-theme-parallax-dark .px-slide[data-layout=big-number] [data-placeholder=title] h1 :is(code, em) {
+  margin-left: 0.1em;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  color: var(--pr-muted);
+  font-family: inherit !important;
+  font-size: 0.4em;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-shadow: none;
+}
+
+/* The footer: spaced capitals, the page number after the three bars. With
+   its sections in sequence: done ones in paper, the current one red with
+   a rule under it, those to come dim. (The class and the slide both named,
+   to outweigh the presented deck's footer rules.) */
+.deck-theme-parallax-dark.px-slide .px-footer,
+.deck-theme-parallax-dark .px-slide .px-footer { padding-inline: 24px !important; color: var(--pr-muted) !important; }
+.deck-theme-parallax-dark.px-slide .px-footer :is(.px-footer-label, .px-footer-page, .px-footer-section, .px-footer-time),
+.deck-theme-parallax-dark .px-slide .px-footer :is(.px-footer-label, .px-footer-page, .px-footer-section, .px-footer-time) {
+  color: var(--pr-muted) !important;
+  font-family: Inter, 'Helvetica Neue', Arial, sans-serif !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.deck-theme-parallax-dark.px-slide .px-footer .px-footer-page,
+.deck-theme-parallax-dark .px-slide .px-footer .px-footer-page { display: inline-flex; align-items: center; gap: 8px; color: var(--pr-ink) !important; font-weight: 700 !important; font-variant-numeric: tabular-nums; }
+.deck-theme-parallax-dark.px-slide .px-footer .px-footer-page::before,
+.deck-theme-parallax-dark .px-slide .px-footer .px-footer-page::before { content: ""; flex: none; width: 22px; height: 7px; background: linear-gradient(90deg, var(--pr-red) 0 5px, var(--pr-ink) 5px 17px, var(--pr-blue) 17px); }
+.deck-theme-parallax-dark.px-slide .px-footer .px-footer-sections,
+.deck-theme-parallax-dark .px-slide .px-footer .px-footer-sections { justify-content: flex-start !important; gap: 18px; }
+.deck-theme-parallax-dark.px-slide .px-footer .px-footer-section,
+.deck-theme-parallax-dark .px-slide .px-footer .px-footer-section { display: inline-flex; align-items: center; gap: 6px; padding-bottom: 2px; color: var(--pr-pale) !important; }
+.deck-theme-parallax-dark.px-slide .px-footer .px-footer-section::before,
+.deck-theme-parallax-dark .px-slide .px-footer .px-footer-section::before { content: ""; flex: none; width: 7px; height: 7px; background: var(--pr-pale); }
+.deck-theme-parallax-dark.px-slide .px-footer .px-footer-section[data-state=past],
+.deck-theme-parallax-dark .px-slide .px-footer .px-footer-section[data-state=past] { color: var(--pr-ink) !important; }
+.deck-theme-parallax-dark.px-slide .px-footer .px-footer-section[data-state=past]::before,
+.deck-theme-parallax-dark .px-slide .px-footer .px-footer-section[data-state=past]::before { background: var(--pr-ink); }
+.deck-theme-parallax-dark.px-slide .px-footer .px-footer-section[data-state=current],
+.deck-theme-parallax-dark .px-slide .px-footer .px-footer-section[data-state=current] { color: var(--pr-red-text) !important; background: linear-gradient(var(--pr-red), var(--pr-red)) 0 100% / 100% 2px no-repeat; }
+.deck-theme-parallax-dark.px-slide .px-footer .px-footer-section[data-state=current]::before,
+.deck-theme-parallax-dark .px-slide .px-footer .px-footer-section[data-state=current]::before { background: var(--pr-red); }
+
+/* The theme's picture in the Themes panel (components/ThemeGallery.jsx):
+   the three bars under the title */
+.deck-theme-parallax-dark .theme-swatch-title::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 8px;
+  margin: 5px auto 0;
+  background: linear-gradient(90deg, #ee2b2b 0 7px, #fafaf7 7px 25px, #1e60ff 25px);
+}
+`;
+
 // raw:client/src/themes/fabrica.css
 var fabrica_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 /* Copyright (c) 2026 Jessica Birky */
@@ -49438,7 +49813,7 @@ var stretto_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 `;
 
 // client/src/utils/themeCss.js
-var SHEETS = { bauhaus: bauhaus_default, pixel: pixel_default, mission: mission_default, turin: turin_default, gutter: gutter_default, lemma: lemma_default, beamline: beamline_default, kourou: kourou_default, ledger: ledger_default, preprint: preprint_default, transit: transit_default, trace: trace_default, prompt: prompt_default, zenith: zenith_default, quincunx: quincunx_default, partition: partition_default, holdout: holdout_default, separatrix: separatrix_default, runlevel: runlevel_default, fanout: fanout_default, cell: cell_default, graticule: graticule_default, eigenstate: eigenstate_default, mise: mise_default, valence: valence_default, quadrille: quadrille_default, inspiral: inspiral_default, parti: parti_default, downforce: downforce_default, parallax: parallax_default, fabrica: fabrica_default, manifest: manifest_default, regolith: regolith_default, equilibrium: equilibrium_default, overtone: overtone_default, sheaf: sheaf_default, cycloid: cycloid_default, blockfall: blockfall_default, veduta: veduta_default, aporia: aporia_default, stretto: stretto_default };
+var SHEETS = { bauhaus: bauhaus_default, pixel: pixel_default, mission: mission_default, turin: turin_default, gutter: gutter_default, lemma: lemma_default, beamline: beamline_default, kourou: kourou_default, ledger: ledger_default, preprint: preprint_default, transit: transit_default, trace: trace_default, prompt: prompt_default, zenith: zenith_default, quincunx: quincunx_default, partition: partition_default, holdout: holdout_default, separatrix: separatrix_default, runlevel: runlevel_default, fanout: fanout_default, cell: cell_default, graticule: graticule_default, eigenstate: eigenstate_default, mise: mise_default, valence: valence_default, quadrille: quadrille_default, inspiral: inspiral_default, parti: parti_default, downforce: downforce_default, parallax: parallax_default, "parallax-dark": parallax_dark_default, fabrica: fabrica_default, manifest: manifest_default, regolith: regolith_default, equilibrium: equilibrium_default, overtone: overtone_default, sheaf: sheaf_default, cycloid: cycloid_default, blockfall: blockfall_default, veduta: veduta_default, aporia: aporia_default, stretto: stretto_default };
 function deckThemeClass(themeId) {
   return /^[\w-]+$/.test(themeId || "") ? `deck-theme-${themeId}` : "";
 }
