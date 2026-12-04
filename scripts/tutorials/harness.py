@@ -11,11 +11,15 @@ WebSocket is refused, and the editor falls back to saving after its wait
 """
 
 import contextlib
+import csv
+import io
 import json
 import mimetypes
 import re
 import uuid
 from datetime import datetime, timezone
+from email.parser import BytesParser
+from email.policy import HTTP
 
 from playwright.sync_api import sync_playwright
 
@@ -57,6 +61,39 @@ class Harness:
         # Pages the server draws itself, as HTML, by path
         self.pages = {}
         self.calls = []
+        # Files uploaded, served back from where /api/upload says: {path: (bytes, type)}
+        self.files = {}
+        # Datasets uploaded ({id: {..., 'columns': {name: values}}}), and those linked to each deck
+        self.datasets = {}
+        self.links = {}
+
+    def upload(self, body):
+        f = (body or {}).get('file')
+        if not f:
+            return {'error': 'No file uploaded'}
+        name, data, kind = f
+        url = f'/uploads/{len(self.files) + 1}-{re.sub(r"[^\w.-]+", "-", name)}'
+        self.files[url] = (data, kind)
+        return {'url': url}
+
+    def add_dataset(self, body):
+        name, data, _ = body['file']
+        rows = list(csv.reader(io.StringIO(data.decode('utf-8'))))
+        head, rows = rows[0], rows[1:]
+
+        def num(v):
+            try:
+                return float(v)
+            except ValueError:
+                return v or None
+        cols = {h: [num(r[i]) if i < len(r) else None for r in rows] for i, h in enumerate(head)}
+        ds = {'id': str(uuid.uuid4()), 'name': body.get('name') or name.rsplit('.', 1)[0], 'rowCount': len(rows),
+              'columnNames': head, 'columns': cols, 'createdAt': NOW, 'updatedAt': NOW}
+        self.datasets[ds['id']] = ds
+        return self.listed(ds)
+
+    def listed(self, ds):
+        return {k: v for k, v in ds.items() if k != 'columns'} | {'columns': [{'name': c, 'type': 'number'} for c in ds['columnNames']]}
 
     def api(self, method, path, body):
         if path in self.extra:
@@ -75,6 +112,21 @@ class Harness:
                 deck.update(body or {})
                 deck['updatedAt'] = datetime.now(timezone.utc).isoformat()
             return {**deck, 'version': 1}
+        if path == '/api/upload' and method == 'POST':
+            return self.upload(body)
+        if path == '/api/datasets':
+            return self.add_dataset(body) if method == 'POST' else [self.listed(d) for d in self.datasets.values()]
+        m = re.match(r'^/api/presentations/([^/]+)/datasets$', path)
+        if m:
+            linked = self.links.setdefault(m.group(1), [])
+            if method == 'POST':
+                linked.append(body['datasetId'])
+                return {'ok': True}
+            return [self.listed(self.datasets[i]) for i in linked]
+        m = re.match(r'^/api/presentations/[^/]+/datasets/([^/]+)/data$', path)
+        if m and m.group(1) in self.datasets:
+            ds = self.datasets[m.group(1)]
+            return {'columns': ds['columns'], 'totalRows': ds['rowCount']}
         if path == '/api/me':
             return ME
         if path == '/api/teams':
@@ -92,18 +144,37 @@ class Harness:
             return {'plans': []}
         return [] if method == 'GET' else {}
 
+    @staticmethod
+    def form(kind, raw):
+        """A multipart form's fields: text as str, a file as (name, bytes, type)."""
+        msg = BytesParser(policy=HTTP).parsebytes(b'Content-Type: ' + kind.encode() + b'\r\n\r\n' + (raw or b''))
+        out = {}
+        for part in msg.iter_parts():
+            field = part.get_param('name', header='content-disposition')
+            data = part.get_payload(decode=True) or b''
+            fname = part.get_filename()
+            out[field] = (fname, data, part.get_content_type()) if fname else data.decode('utf-8')
+        return out
+
     def _route(self, route):
         req = route.request
         path = req.url[len(ORIGIN):].split('?')[0].split('#')[0]
         if path.startswith('/api/'):
-            try:
-                body = req.post_data_json
-            except Exception:
-                body = None
+            kind = req.headers.get('content-type', '')
+            if kind.startswith('multipart/form-data'):
+                body = self.form(kind, req.post_data_buffer)
+            else:
+                try:
+                    body = req.post_data_json
+                except Exception:
+                    body = None
             self.calls.append((req.method, path))
             return route.fulfill(status=200, content_type='application/json', body=json.dumps(self.api(req.method, path, body)))
         if path in self.pages:
             return route.fulfill(status=200, body=self.pages[path], content_type='text/html; charset=utf-8')
+        if path in self.files:
+            data, kind = self.files[path]
+            return route.fulfill(status=200, body=data, content_type=kind)
         f = self.build / path.lstrip('/')
         if not f.is_file():
             f = self.build / 'index.html'
