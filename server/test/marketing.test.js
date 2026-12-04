@@ -157,7 +157,7 @@ describe('news email', { skip }, () => {
     const accountDeletion = require('../services/account-deletion')
     const marketing = require('../services/marketing')
     const { rows: [{ id }] } = await pool.query('SELECT id FROM users WHERE auth_id = $1', [bea])
-    await pool.query("UPDATE users SET deletion_scheduled_at = NOW() - interval '1 minute' WHERE id = $1", [id])
+    await pool.query("UPDATE users SET deletion_scheduled_at = NOW() + interval '1 day' WHERE id = $1", [id])
     assert.equal(await accountDeletion.deleteAccountNow(pool, id, { stripe: null, forgetMarketing: marketing.forget }), true)
     assert.ok(!resend.contacts.has(email(bea)))
   })

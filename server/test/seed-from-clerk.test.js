@@ -120,7 +120,7 @@ describe('seeding Better Auth from Clerk', { skip: !DB && 'TEST_DATABASE_URL is 
     const { cu, userId } = await clerkUser('gone', { externals: [['oauth_google', `g-${t.run}-gone`]] })
     await seed.seedFromClerk({ pool: t.pool, clerkClient, apply: true })
     const { auth_id: authId } = await accountOf(userId)
-    await t.pool.query(`UPDATE users SET deletion_scheduled_at = NOW() - interval '1 minute' WHERE id = $1`, [userId])
+    await t.pool.query(`UPDATE users SET deletion_scheduled_at = NOW() + interval '1 day' WHERE id = $1`, [userId])
     const deleted = []
     const accountDeletion = require('../services/account-deletion')
     assert.equal(await accountDeletion.deleteAccountNow(t.pool, userId, { stripe: null, clerkClient: { users: { deleteUser: async id => { deleted.push(id) } } } }), true)

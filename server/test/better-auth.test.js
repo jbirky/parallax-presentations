@@ -191,7 +191,7 @@ describe('signing in with Better Auth', { skip }, () => {
     const me = (await api(token, 'GET', '/api/me')).body
     await t.pool.query("INSERT INTO user_emails (user_id, email, verified_at) VALUES ($1, $2, NOW())", [me.id, `leaver-${t.run}@school.edu`])
     assert.equal((await api(token, 'POST', '/api/me/deletion', { confirm: user.email })).status, 200)
-    await t.pool.query("UPDATE users SET deletion_scheduled_at = NOW() - interval '1 minute' WHERE id = $1", [me.id])
+    await t.pool.query("UPDATE users SET deletion_scheduled_at = NOW() + interval '1 day' WHERE id = $1", [me.id])
 
     assert.equal(await accountDeletion.deleteAccountNow(t.pool, me.id, { stripe: null }), true)
     const count = async (table, column, id) => (await t.pool.query(`SELECT count(*)::int AS n FROM ${table} WHERE ${column} = $1`, [id])).rows[0].n

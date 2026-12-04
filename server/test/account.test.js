@@ -143,7 +143,9 @@ describe('your data', { skip }, () => {
     await pool.query(`UPDATE users SET deletion_scheduled_at = NOW() - interval '1 minute' WHERE id = $1`, [me])
     assert.ok(await accountDeletion.sweepDeletions(pool, { clerkClient, stripe: null }) >= 1)
 
-    assert.deepEqual(deletedUsers, [leaver])
+    // The sweep takes every due account in the database, which other test
+    // files share: this one's among them
+    assert.ok(deletedUsers.includes(leaver), JSON.stringify(deletedUsers))
     assert.equal((await pool.query('SELECT 1 FROM users WHERE id = $1', [me])).rows.length, 0)
     assert.equal((await pool.query('SELECT 1 FROM presentations WHERE id = $1', [ownDeck])).rows.length, 0)
     assert.equal((await pool.query('SELECT 1 FROM teams WHERE id = $1', [solo])).rows.length, 0)
