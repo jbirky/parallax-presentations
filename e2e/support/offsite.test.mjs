@@ -3,7 +3,7 @@
 
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { offsite } from './offsite.mjs'
+import { offsite, httpsAttempt } from './offsite.mjs'
 
 describe('what keepOffline answers itself (support/errors.ts)', () => {
   const origin = 'http://127.0.0.1:4173'
@@ -22,3 +22,19 @@ describe('what keepOffline answers itself (support/errors.ts)', () => {
     assert.equal(offsite(new URL('https://bs-local.com:4173/math.html'), 'http://bs-local.com:4173'), false)
   })
 })
+
+// iOS Safari tries https first for an http page, logs the failure, then loads
+// it over http: on a real iPhone through BrowserStack Local
+describe('Safari’s https attempt at the fixture server', () => {
+  const origin = 'http://bs-local.com:4173'
+  const TLS = 'Failed to load resource: A TLS error caused the secure connection to fail.'
+  it('is its own failure, at the fixture server over https', () => {
+    assert.equal(httpsAttempt(TLS, 'https://bs-local.com:4173/math.html', origin), true)
+  })
+  it('is not a TLS failure elsewhere, nor another error there', () => {
+    assert.equal(httpsAttempt(TLS, 'https://cdn.example.com/lib.js', origin), false)
+    assert.equal(httpsAttempt('Failed to load resource: the server responded with a status of 404 (Not Found)', 'https://bs-local.com:4173/x', origin), false)
+    assert.equal(httpsAttempt(TLS, '', origin), false)
+  })
+})
+

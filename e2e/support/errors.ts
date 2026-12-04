@@ -12,7 +12,7 @@
 // pictures stay blank (cross-platform testing doc, open decision).
 
 import { test as base, expect, type ConsoleMessage, type Page } from '@playwright/test'
-import { offsite } from './offsite.mjs'
+import { offsite, httpsAttempt } from './offsite.mjs'
 
 // What may be logged as an error without failing a spec: a pattern per
 // entry, with a line on why it's harmless. Keep it short (third-party requests
@@ -60,6 +60,7 @@ export const test = base.extend<{ routeOffsite: boolean; pageProblems: Problem[]
       const text = msg.text()
       if (ALLOWED_ERRORS.some(re => re.test(text))) return
       const loc = msg.location()
+      if (httpsAttempt(text, loc.url, baseURL!)) return
       problems.push({ kind: 'console.error', text, where: loc.url ? `${loc.url}:${loc.lineNumber}` : page.url() })
     })
     await use(problems)

@@ -25,6 +25,7 @@ on:
       - e2e/support/errors.ts
       - e2e/support/offsite.mjs
       - e2e/support/deck.ts
+      - e2e/support/render-fixtures.mjs
 
 concurrency:
   group: e2e-devices
