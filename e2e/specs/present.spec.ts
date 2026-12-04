@@ -3,12 +3,13 @@
 
 // Present mode: every fixture deck loads without errors; the keys that move
 // through a talk change slides; and a tall slide scrolls by wheel, trackpad
-// or touch, never by keys (CLAUDE.md, product rules).
+// or touch, never by keys (CLAUDE.md, product rules). Specs tagged @device
+// also run on a real iPhone and iPad (playwright.devices.config.ts).
 
 import { test, expect } from '../support/errors'
 import { fixtures, fixture, openDeck, goToSlide, slideIndex, indices, settle, inScrollView, SLIDES, slowDeck } from '../support/deck'
 
-test.describe('every fixture deck', () => {
+test.describe('every fixture deck', { tag: '@device' }, () => {
   for (const { name, deck } of fixtures()) {
     test(`${name} loads with all its slides`, async ({ page, browserName }) => {
       if (name === 'heavy') test.setTimeout(slowDeck(browserName))
@@ -122,11 +123,14 @@ test.describe('a tall slide', () => {
   })
 })
 
-test.describe('a tall slide, on a touch screen', () => {
+test.describe('a tall slide, on a touch screen', { tag: '@device' }, () => {
   test.use({ hasTouch: true })
 
   test('scrolls with a finger', async ({ page, browserName }) => {
-    test.skip(browserName !== 'chromium', 'the touches are sent through CDP')
+    // A real device on BrowserStack (playwright.devices.config.ts) has no
+    // CDP; it scrolls by mouse.wheel, which it turns into a swipe
+    const real = test.info().project.name.endsWith('-real')
+    test.skip(browserName !== 'chromium' && !real, 'the touches are sent through CDP')
     const TALL = fixture('scrolling').deck.slides.findIndex(s => s.scrollHeight)
     await openDeck(page, 'scrolling')
     await goToSlide(page, TALL)
@@ -136,10 +140,15 @@ test.describe('a tall slide, on a touch screen', () => {
     // on the slide as drawn, at whatever size the screen draws it
     const box = (await scroller.boundingBox())!
     const x = box.x + box.width / 2, y = box.y + box.height * 0.8, step = box.height * 0.05
-    const cdp = await page.context().newCDPSession(page)
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
-    for (let i = 1; i <= 10; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - i * step }] })
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    if (real) {
+      await page.mouse.move(x, y)
+      await page.mouse.wheel(0, step * 10)
+    } else {
+      const cdp = await page.context().newCDPSession(page)
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+      for (let i = 1; i <= 10; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - i * step }] })
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    }
     await expect.poll(() => scroller.evaluate(el => el.scrollTop)).toBeGreaterThan(150)
     expect(await slideIndex(page)).toBe(TALL)
   })
@@ -147,7 +156,7 @@ test.describe('a tall slide, on a touch screen', () => {
 
 // latex.js 0.12's browser build defines only window.latexjs; the table's page
 // once called HtmlGenerator and parse as globals and drew an error instead
-test('a LaTeX table is drawn', async ({ page }) => {
+test('a LaTeX table is drawn', { tag: '@device' }, async ({ page }) => {
   await openDeck(page, 'latex')
   await goToSlide(page, fixture('latex').deck.slides.findIndex(s => s.id === 'tabular'))
   const frame = page.frameLocator('.reveal .slides section.present iframe').first()
@@ -157,7 +166,7 @@ test('a LaTeX table is drawn', async ({ page }) => {
 
 // Its 8 graphs plot one dataset, which the deck carries once and puts in each
 // graph's page: in a sandboxed deck too, whose frames can't reach its page
-test('graphs that share a dataset draw it in a sandboxed deck', async ({ page, browserName }) => {
+test('graphs that share a dataset draw it in a sandboxed deck', { tag: '@device' }, async ({ page, browserName }) => {
   test.setTimeout(slowDeck(browserName))
   await page.goto('/heavy.html?sandbox', { waitUntil: 'load' })
   const graphs = page.locator('.reveal .slides iframe[data-graph-id]')
@@ -187,7 +196,7 @@ test('the heavy deck loads and moves to its last slide', async ({ page, viewport
 
 // reveal.js's scroll view stops short of a slide it's sent to, and the scroll
 // snaps to the one before; client/src/utils/scrollViewFix.js puts that right
-test.describe('on a phone', () => {
+test.describe('on a phone', { tag: '@device' }, () => {
   test.skip(({ viewport }) => !inScrollView(viewport), 'only the scroll view')
 
   // Where it is once the scroll has snapped, not on the way there. The scroll
