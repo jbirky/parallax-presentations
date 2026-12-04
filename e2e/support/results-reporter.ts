@@ -14,7 +14,7 @@ export default class ResultsReporter implements Reporter {
   private root!: Suite
   private making = false
   private errors = 0
-  constructor(private options: { suite: 'present' | 'app' }) {}
+  constructor(private options: { suite: 'present' | 'app' | 'electron' | 'devices' }) {}
 
   onBegin(config: FullConfig, root: Suite) {
     this.root = root

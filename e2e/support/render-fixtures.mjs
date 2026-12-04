@@ -147,6 +147,8 @@ export function serve(port) {
   const server = http.createServer((req, res) => {
     let urlPath
     try { urlPath = decodeURIComponent(new URL(req.url, 'http://x').pathname) } catch { urlPath = '' }
+    // Real Safari asks for one, and logs a 404 as an error
+    if (urlPath === '/favicon.ico') { res.writeHead(204); return res.end() }
     const file = urlPath.startsWith('/vendor/') ? vendorFile(urlPath) : siteFile(urlPath)
     if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
       res.writeHead(404, { 'Content-Type': 'text/plain' })

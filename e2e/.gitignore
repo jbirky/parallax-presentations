@@ -14,3 +14,5 @@ blob-report/
 .new-baselines
 # Each project's results, for the nightly's table (support/results-reporter.ts)
 results/
+test-results-devices/
+playwright-report-devices/

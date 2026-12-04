@@ -12,7 +12,7 @@
     "test:app": "playwright test -c playwright.app.config.ts",
     "build:electron": "cd .. && VITE_PARALLAX_MODE=selfhosted npm run build",
     "test:electron": "playwright test -c playwright.electron.config.ts",
-    "test:perf-lib": "node --test perf/judge.test.mjs perf/report.test.mjs support/nightly-summary.test.mjs",
+    "test:perf-lib": "node --test perf/judge.test.mjs perf/report.test.mjs support/nightly-summary.test.mjs support/offsite.test.mjs support/render-fixtures.test.mjs",
     "perf": "playwright test -c playwright.perf.config.ts && node perf/report.mjs"
   },
   "devDependencies": {
