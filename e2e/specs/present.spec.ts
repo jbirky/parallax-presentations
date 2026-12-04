@@ -166,7 +166,9 @@ test('a LaTeX table is drawn', { tag: '@device' }, async ({ page }) => {
 
 // Its 8 graphs plot one dataset, which the deck carries once and puts in each
 // graph's page: in a sandboxed deck too, whose frames can't reach its page
-test('graphs that share a dataset draw it in a sandboxed deck', { tag: '@device' }, async ({ page, browserName }) => {
+// Not on real devices: BrowserStack's Safari can't evaluate in a sandboxed
+// deck's frames (0 of 8 found, every time)
+test('graphs that share a dataset draw it in a sandboxed deck', async ({ page, browserName }) => {
   test.setTimeout(slowDeck(browserName))
   await page.goto('/heavy.html?sandbox', { waitUntil: 'load' })
   const graphs = page.locator('.reveal .slides iframe[data-graph-id]')

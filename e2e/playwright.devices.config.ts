@@ -15,6 +15,8 @@ import { DEVICES, endpoint } from './devices/caps'
 import { deviceCaps } from './devices/run'
 
 const PORT = Number(process.env.E2E_PORT || 4173)
+// support/errors.ts: a BrowserStack session for each test
+process.env.PARALLAX_REAL_DEVICES = '1'
 const CI = !!process.env.CI
 
 // Each device's screen in CSS pixels, as the trial measured it: not applied

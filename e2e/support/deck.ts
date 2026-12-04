@@ -89,7 +89,13 @@ export async function goToSlide(page: Page, i: number, { lastStep = false } = {}
     R.slide(n, 0)
     if (last) for (let k = 0; k < 200 && R.nextFragment(); k++) {}
   }, [i, lastStep] as const)
-  await page.waitForFunction(n => window.Reveal.getIndices().h === n && !document.querySelector('.reveal .slides section.present')?.classList.contains('past'), i)
+  // Polled with evaluate, not waitForFunction with an argument, which never
+  // finishes on BrowserStack's real devices
+  const there = () => page.evaluate(n => window.Reveal.getIndices().h === n && !document.querySelector('.reveal .slides section.present')?.classList.contains('past'), i)
+  for (const end = Date.now() + 30_000; !(await there());) {
+    if (Date.now() > end) throw new Error(`goToSlide: slide ${i} wasn't reached in 30 s`)
+    await page.waitForTimeout(100)
+  }
   await page.evaluate(() => document.fonts.ready)
   await framesReady(page)
   await settle(page)

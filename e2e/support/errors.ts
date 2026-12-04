@@ -43,7 +43,23 @@ export async function keepOffline(page: Page, origin: string) {
 
 type Problem = { kind: 'pageerror' | 'console.error'; text: string; where: string }
 
-export const test = base.extend<{ routeOffsite: boolean; pageProblems: Problem[] }>({
+// BrowserStack's real devices (playwright.devices.config.ts) allow one
+// browser context a session, and Playwright keeps a session for each worker:
+// there, each test connects a session of its own, from the project's
+// connectOptions, and closes it after
+const realDevices = base.extend({
+  context: async ({ playwright, baseURL, connectOptions }, use) => {
+    const browser = await playwright.chromium.connect(connectOptions!.wsEndpoint, { timeout: connectOptions!.timeout })
+    try {
+      await use(await browser.newContext({ baseURL }))
+    } finally {
+      await browser.close().catch(() => {})
+    }
+  },
+}) as unknown as typeof base
+const root = process.env.PARALLAX_REAL_DEVICES ? realDevices : base
+
+export const test = root.extend<{ routeOffsite: boolean; pageProblems: Problem[] }>({
   // Off on BrowserStack's real devices (playwright.devices.config.ts): with
   // any route set, a real iPhone fetches the page over https, which the
   // fixture server doesn't speak. They take no screenshots, so third-party
