@@ -26,14 +26,16 @@ export default async function globalSetup(config: FullConfig) {
   // One session on the first device, to see BrowserStack Local reach the
   // fixture server
   const baseURL = config.projects[0].use.baseURL!
-  const browser = await chromium.connect(endpoint(deviceCaps(DEVICES[0].caps, 'global setup')), { timeout: 240_000 })
+  // BrowserStack refuses the session itself when the tunnel isn't up
+  let browser: Awaited<ReturnType<typeof chromium.connect>> | undefined
   try {
+    browser = await chromium.connect(endpoint(deviceCaps(DEVICES[0].caps, 'global setup')), { timeout: 240_000 })
     const page = await (await browser.newContext()).newPage()
     const res = await page.goto(new URL('/text-layouts.html', baseURL).href, { timeout: 60_000 })
     if (!res?.ok()) throw new Error(`answered ${res?.status() ?? 'nothing'}`)
   } catch (err) {
     throw new Error(`BrowserStack Local isn't reaching the fixture server at ${baseURL}: ${(err as Error).message.split('\n')[0]}`)
   } finally {
-    await browser.close()
+    await browser?.close()
   }
 }

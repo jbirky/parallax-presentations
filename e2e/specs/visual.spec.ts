@@ -27,7 +27,7 @@ for (const { name, deck } of fixtures()) {
       test(`slide ${i + 1} (${id})`, async ({ page, browserName }) => {
         const broken = KNOWN_BROKEN[`${name}/${id}`]
         test.fixme(!!broken && (!broken.browsers || broken.browsers.includes(browserName)), broken?.reason)
-        if (name === 'heavy') test.setTimeout(slowDeck(browserName))
+        if (name === 'heavy') test.setTimeout(slowDeck(browserName, test.info().timeout))
         await openDeck(page, name)
         await goToSlide(page, i, { lastStep: true })
         await expect(page).toHaveScreenshot(`${name}-${String(i + 1).padStart(2, '0')}-${id}.png`)

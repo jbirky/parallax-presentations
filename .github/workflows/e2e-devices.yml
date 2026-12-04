@@ -36,9 +36,9 @@ jobs:
     name: Real devices (iPhone, iPad)
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    # The credentials go only to the steps that use them, not to npm's
+    # install scripts
     env:
-      BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
-      BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
       BROWSERSTACK_LOCAL_IDENTIFIER: parallax-${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
@@ -50,21 +50,24 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci --include-workspace-root --workspace=server --workspace=e2e --no-audit --no-fund
-      - uses: browserstack/github-actions/setup-env@master
+      - uses: browserstack/github-actions/setup-env@897d0f94b5182da92512f9eb5c6d357890354672 # master, 2026-11-23
         with:
           username: ${{ secrets.BROWSERSTACK_USERNAME }}
           access-key: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
       - name: Start BrowserStack Local
-        uses: browserstack/github-actions/setup-local@master
+        uses: browserstack/github-actions/setup-local@897d0f94b5182da92512f9eb5c6d357890354672 # master, 2026-11-23
         with:
           local-testing: start
           local-identifier: parallax-${{ github.run_id }}
       - name: Run the specs on real devices
         working-directory: e2e
+        env:
+          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
         run: npx playwright test -c playwright.devices.config.ts
       - name: Stop BrowserStack Local
         if: always()
-        uses: browserstack/github-actions/setup-local@master
+        uses: browserstack/github-actions/setup-local@897d0f94b5182da92512f9eb5c6d357890354672 # master, 2026-11-23
         with:
           local-testing: stop
       - name: Results table

@@ -12,7 +12,7 @@ import { fixtures, fixture, openDeck, goToSlide, slideIndex, indices, settle, in
 test.describe('every fixture deck', { tag: '@device' }, () => {
   for (const { name, deck } of fixtures()) {
     test(`${name} loads with all its slides`, async ({ page, browserName }) => {
-      if (name === 'heavy') test.setTimeout(slowDeck(browserName))
+      if (name === 'heavy') test.setTimeout(slowDeck(browserName, test.info().timeout))
       await openDeck(page, name)
       const ids = await page.locator(SLIDES).evaluateAll(els => els.map(el => el.getAttribute('data-slide-id')))
       expect(ids).toEqual(deck.slides.map(s => s.id))
@@ -176,7 +176,7 @@ test('a LaTeX table is drawn', { tag: '@device' }, async ({ page }) => {
 // Not on real devices: BrowserStack's Safari can't evaluate in a sandboxed
 // deck's frames (0 of 8 found, every time)
 test('graphs that share a dataset draw it in a sandboxed deck', async ({ page, browserName }) => {
-  test.setTimeout(slowDeck(browserName))
+  test.setTimeout(slowDeck(browserName, test.info().timeout))
   await page.goto('/heavy.html?sandbox', { waitUntil: 'load' })
   const graphs = page.locator('.reveal .slides iframe[data-graph-id]')
   // None at all would pass the count below: a blank page once did
@@ -188,7 +188,7 @@ test('graphs that share a dataset draw it in a sandboxed deck', async ({ page, b
 })
 
 test('the heavy deck loads and moves to its last slide', async ({ page, viewport, browserName }) => {
-  test.setTimeout(slowDeck(browserName))
+  test.setTimeout(slowDeck(browserName, test.info().timeout))
   const started = Date.now()
   await openDeck(page, 'heavy')
   const loadMs = Date.now() - started
@@ -261,7 +261,7 @@ test.describe('on a phone', { tag: '@device' }, () => {
   // The slides' scroll ranges added up to just under 1 over 80 slides, so at
   // the bottom none was current: its embeds weren't told they're shown
   test('the bottom of a long deck is its last slide', async ({ page, browserName }) => {
-    test.setTimeout(slowDeck(browserName))
+    test.setTimeout(slowDeck(browserName, test.info().timeout))
     await openDeck(page, 'heavy')
     await page.evaluate(() => { const v = document.querySelector('.reveal-viewport')!; v.scrollTop = v.scrollHeight })
     await expect.poll(() => slideIndex(page), { timeout: 30_000 }).toBe(fixture('heavy').deck.slides.length - 1)

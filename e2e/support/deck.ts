@@ -59,8 +59,10 @@ export const inScrollView = (viewport: { width: number } | null) => !!viewport &
 
 // The heavy deck's tests: 90 s, and 4 min in WebKit, which takes 3-4 times
 // as long as Chromium over the deck (12 MB: each of its 8 graphs inlines the
-// same 1.5 MB dataset), and longer still beside other workers
-export const slowDeck = (browserName: string) => (browserName === 'webkit' ? 240_000 : 90_000)
+// same 1.5 MB dataset), and longer still beside other workers. Never less
+// than the run's own limit (current): a real device's is 180 s, which
+// includes connecting its BrowserStack session
+export const slowDeck = (browserName: string, current = 0) => Math.max(current, browserName === 'webkit' ? 240_000 : 90_000)
 
 // Every slide of the deck, in either view (the scroll view wraps each in a page)
 export const SLIDES = '.reveal .slides section[data-slide-id]'
