@@ -170,6 +170,8 @@ test('graphs that share a dataset draw it in a sandboxed deck', { tag: '@device'
   test.setTimeout(slowDeck(browserName))
   await page.goto('/heavy.html?sandbox', { waitUntil: 'load' })
   const graphs = page.locator('.reveal .slides iframe[data-graph-id]')
+  // None at all would pass the count below: a blank page once did
+  await expect(graphs.first()).toBeAttached()
   await expect.poll(() => Promise.all(page.frames().map(f => f.evaluate(() => {
     const columns = (window as any).graphColumns
     return columns ? Object.values(columns).every((c: any) => c.length > 1000) && !!document.querySelector('canvas') : false

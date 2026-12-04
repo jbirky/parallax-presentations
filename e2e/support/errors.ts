@@ -12,6 +12,7 @@
 // pictures stay blank (cross-platform testing doc, open decision).
 
 import { test as base, expect, type ConsoleMessage, type Page } from '@playwright/test'
+import { offsite } from './offsite.mjs'
 
 // What may be logged as an error without failing a spec: a pattern per
 // entry, with a line on why it's harmless. Keep it short (third-party requests
@@ -31,7 +32,7 @@ const EMPTY: Record<string, { type: string; body: string }> = {
 }
 
 export async function keepOffline(page: Page, origin: string) {
-  await page.route(url => !url.href.startsWith(origin) && !url.protocol.startsWith('data') && !url.protocol.startsWith('blob'), route => {
+  await page.route(url => offsite(url, origin), route => {
     const url = new URL(route.request().url())
     const kind = route.request().resourceType()
     if (kind === 'stylesheet' || /\/css2?(\?|$)|\.css$/.test(url.pathname + url.search)) return route.fulfill({ status: 200, contentType: EMPTY.css.type, body: EMPTY.css.body })

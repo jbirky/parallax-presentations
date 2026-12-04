@@ -1,7 +1,7 @@
 # Present-mode specs tagged @device on a real iPhone and iPad on BrowserStack
 # (e2e/playwright.devices.config.ts), through BrowserStack Local to the
 # fixture server on the runner. Not nightly: run by hand or by /promote
-# (warn only), and when its own files change on dev:
+# (warn only), and when it or what it runs changes on dev:
 #
 #   gh workflow run e2e-devices.yml --ref dev -f ref=dev
 #
@@ -21,6 +21,10 @@ on:
       - .github/workflows/e2e-devices.yml
       - e2e/playwright.devices.config.ts
       - e2e/devices/**
+      - e2e/specs/present.spec.ts
+      - e2e/support/errors.ts
+      - e2e/support/offsite.mjs
+      - e2e/support/deck.ts
 
 concurrency:
   group: e2e-devices
