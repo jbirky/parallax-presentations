@@ -35,14 +35,29 @@ function attachUserId(req, res, next) {
 // Better Auth: the bearer token from /api/session-token (server/auth/tokens.js).
 // A missing or bad token is no one, not an error, as with Clerk: guests and
 // public pages send none, and routes that need a user say so themselves.
+//
+// The presenter's window of a live session (livePresentInWindow, a blob: page
+// of this site's origin) sends no token: on its routes the session cookie
+// signs it in, as Clerk's cookie did. The cookie is SameSite=Lax, so another
+// site's page can't send it with these.
+const PRESENTER_ROUTE = /^\/api\/live\/[^/]+\/(presenter|slide|poll)$/
 function attachBetterAuthUser(req, res, next) {
   req.userId = null
   const token = require('../auth/tokens').bearerToken(req)
+  if (!token && PRESENTER_ROUTE.test(req.path) && req.headers.cookie) return userFromCookie(req).finally(() => next())
   if (!token) return next()
   require('../auth/tokens').verifyToken(token, { origin: PUBLIC_ORIGIN })
     .then(claims => { req.userId = claims.sub })
     .catch(() => {})
     .finally(() => next())
+}
+
+async function userFromCookie(req) {
+  try {
+    const { fromNodeHeaders } = require('better-auth/node')
+    const session = await require('../auth').getAuth().api.getSession({ headers: fromNodeHeaders(req.headers), query: { disableCookieCache: true } })
+    req.userId = session?.user?.id || null
+  } catch { /* no one */ }
 }
 
 // Middleware that rejects unauthenticated requests in cloud mode.

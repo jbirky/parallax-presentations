@@ -315,6 +315,30 @@ describe('signing in with Better Auth', { skip }, () => {
     assert.equal(signInOptions({ ...env, NODE_ENV: 'production', TURNSTILE_SITE_KEY: 'site', TURNSTILE_SECRET_KEY: 'secret' }).email, true)
   })
 
+  // The presenter's window (livePresentInWindow) is a page of the site's own
+  // origin that sends no token: its requests carry the session cookie
+  it('takes the session cookie from the presenter window of a live session, and only there', async () => {
+    const { cookie } = await signedIn('presenter')
+    const { token } = (await sessionToken(cookie)).body
+    const deck = await api(token, 'POST', '/api/presentations', { title: 'Live talk', slides: [{ id: 'a', elements: [] }, { id: 'b', elements: [] }] })
+    assert.equal(deck.status, 201, JSON.stringify(deck.body))
+    const { sessionId } = (await api(token, 'POST', `/api/presentations/${deck.body.id}/live/start`)).body
+    const slide = (headers) => fetch(`${t.base}/api/live/${sessionId}/slide`, {
+      method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: '{"flatIndex":1}',
+    })
+    assert.equal((await slide({ cookie })).status, 200)
+    const stop = new AbortController()
+    const feed = await fetch(`${t.base}/api/live/${sessionId}/presenter`, { headers: { cookie }, signal: stop.signal })
+    assert.equal(feed.status, 200)
+    stop.abort()
+    // Someone else's session isn't the presenter's, and no session is no one
+    const other = await signedIn('heckler')
+    assert.equal((await slide({ cookie: other.cookie })).status, 404)
+    assert.equal((await slide({})).status, 401)
+    // The rest of the API still wants the token
+    assert.equal((await fetch(`${t.base}/api/me`, { headers: { cookie } })).status, 401)
+  })
+
   it('opens live editing with the same token', async () => {
     const { HocuspocusProvider } = require('@hocuspocus/provider')
     const { cookie } = await signedIn('editor')
