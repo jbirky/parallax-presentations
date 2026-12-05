@@ -60,8 +60,8 @@ describe('the gallery', () => {
     const html = galleryPage({ origin, plugins: [lorenz], analytics: null, index: true })
     const nav = html.match(/<nav aria-label="Main">([\s\S]*?)<\/nav>/)[1]
     const tabs = [...nav.matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map(m => m[1])
-    assert.deepEqual(tabs, ['Templates', 'Tutorials', 'Docs', 'Pricing', 'GitHub', 'Sign in'])
-    assert.match(nav, /href="https:\/\/github\.com\/jbirky\/parallax-presentations" target="_blank" rel="noopener noreferrer">GitHub</)
+    assert.deepEqual(tabs, ['Templates', 'Tutorials', 'Docs', 'Pricing', 'Sign in'])
+    assert.match(nav, /href="https:\/\/github\.com\/jbirky\/parallax-presentations" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg/)
     assert.match(nav, /<a class="btn" href="\/sign-in">Sign in<\/a>/)
     assert.ok(nav.indexOf('id="theme-toggle"') < nav.indexOf('>Sign in</a>'))
     // As wide as the landing page

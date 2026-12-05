@@ -972,7 +972,7 @@ sup[data-cite] { font-weight: 700; }
 .lp-links > button, .lp-links > a { padding: 12px 10px; color: var(--lp-strong); font-size: 14.5px; font-weight: 500; text-decoration: none; text-underline-offset: 7px; text-decoration-thickness: 2px; white-space: nowrap; }
 .lp-links > button:hover, .lp-links > a:hover { text-decoration: underline; text-decoration-color: var(--lp-edge); }
 .lp-links > button.on { text-decoration: underline; text-decoration-color: var(--lp-red); }
-.lp-links > .lp-theme { display: inline-grid; place-items: center; }
+.lp-links > .lp-theme, .lp-links > .lp-icon-link { display: inline-grid; place-items: center; }
 .lp-links > .lp-signin { display: inline-flex; align-items: center; min-height: 44px; margin-left: 8px; padding: 0 18px; border: 1.5px solid var(--lp-edge); font-weight: 600; }
 .lp-links > .lp-signin:hover { text-decoration: none; color: var(--lp-bg); background: var(--lp-strong); border-color: var(--lp-strong); }
 @media (max-width: 860px) { .lp-links .lp-wide { display: none; } }

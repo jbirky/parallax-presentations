@@ -299,8 +299,12 @@ describe('the landing page', () => {
     track.mockClear()
     await mount()
     expect(el.querySelector('.lp-menu')).toBeNull()
-    const links = [...el.querySelectorAll('.lp-links > button:not(.lp-theme):not(.lp-signin), .lp-links > a')].map(b => b.textContent)
+    const links = [...el.querySelectorAll('.lp-links > button:not(.lp-theme):not(.lp-signin), .lp-links > a')].map(b => b.textContent || b.getAttribute('aria-label'))
     expect(links.filter(t => t !== 'Templates')).toEqual(['Tutorials', 'Docs', 'Pricing', 'GitHub'])
+    // GitHub is its mark, named for screen readers
+    const github = el.querySelector('.lp-links > a.lp-icon-link')
+    expect(github.textContent).toBe('')
+    expect(github.querySelector('svg')).not.toBeNull()
     // Pricing scrolls to the plans, from the docs too
     await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Docs').click())
     expect(el.querySelector('#start')).toBeNull()

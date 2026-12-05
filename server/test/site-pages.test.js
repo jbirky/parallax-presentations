@@ -103,11 +103,13 @@ describe('what link previews and search engines see', () => {
       return { nav, tabs: links(nav) }
     }
     // As the landing page's nav: short, with no Sections menu
-    const landing = ['Templates', 'Tutorials', 'Docs', 'Pricing', 'GitHub', 'Sign in']
+    // (GitHub is its mark, named by its aria-label, so not among the words)
+    const landing = ['Templates', 'Tutorials', 'Docs', 'Pricing', 'Sign in']
     const ex = tabsOf(examplePage({ origin, example, others: [], guestEnabled: true, analytics: null, index: false, cloud: true }))
     assert.deepEqual(ex.tabs, landing)
     assert.doesNotMatch(ex.nav, /<details/)
     assert.match(ex.nav, /<a class="mid" href="\/#start">Pricing<\/a>/)
+    assert.match(ex.nav, /<a class="wide icon" href="https:\/\/github\.com\/jbirky\/parallax-presentations" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg /)
     assert.match(ex.nav, /<a class="mid" href="\/#tutorials">Tutorials<\/a>/)
     assert.match(ex.nav, /<a class="btn" href="\/sign-in">Sign in<\/a>/)
     const template = { slug: 'lecture', field: 'Teaching', title: 'Physics lecture', desc: '', tags: [], thumbnail: null, background: null }

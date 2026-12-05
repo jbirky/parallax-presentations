@@ -21,7 +21,7 @@
 // has analytics set up.
 
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
-import { ArrowRight, Check, ChevronLeft, ChevronRight, Copy, Info, Moon, Sun, X } from 'lucide-react'
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Copy, Github, Info, Moon, Sun, X } from 'lucide-react'
 import DocsPage from '../components/DocsPage'
 import BetaBadge from '../components/BetaBadge'
 import Mark, { Wordmark } from '../components/ParallaxMark'
@@ -406,7 +406,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
             <button type="button" className={tab === 'tutorials' ? 'lp-mid on' : 'lp-mid'} aria-current={tab === 'tutorials' ? 'page' : undefined} onClick={() => { track('tutorials', { from: 'nav' }); switchTab('tutorials') }}>Tutorials</button>
             <button type="button" className={tab === 'docs' ? 'on' : ''} aria-current={tab === 'docs' ? 'page' : undefined} onClick={() => { track('docs', { from: 'nav' }); switchTab('docs') }}>Docs</button>
             <button type="button" className="lp-mid" onClick={() => { track('section', { id: 'start', from: 'nav' }); goTo('start') }}>Pricing</button>
-            <a className="lp-wide" href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => track('github', { from: 'nav' })}>GitHub</a>
+            <a className="lp-wide lp-icon-link" href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" onClick={() => track('github', { from: 'nav' })}><Github size={18} aria-hidden="true" /></a>
             {onToggleTheme && (
               <button type="button" className="lp-theme" aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
                 title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
