@@ -1,5 +1,5 @@
 /* Google Fonts — batch 1: core */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&family=Open+Sans:wght@300;400;500;600;700;800&family=Source+Sans+Pro:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700;1,900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Merriweather:wght@300;400;700;900&family=Fira+Code:wght@300;400;500;600;700&family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100..900&family=Open+Sans:wght@300;400;500;600;700;800&family=Source+Sans+Pro:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700;1,900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Merriweather:wght@300;400;700;900&family=Fira+Code:wght@300;400;500;600;700&family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&display=swap');
 /* Google Fonts — batch 2: rounded / geometric */
 @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600;700;800;900&family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&family=VT323&family=B612+Mono:wght@400;700&family=Titillium+Web:ital,wght@0,400;0,600;0,700;1,400&family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Questrial&family=Didact+Gothic&family=Nunito:wght@300;400;500;600;700;800;900&family=Nunito+Sans:wght@300;400;500;600;700;800;900&family=Quicksand:wght@300;400;500;600;700&family=Dosis:wght@300;400;500;600;700;800&family=M+PLUS+Rounded+1c:wght@300;400;500;700;900&family=Jura:wght@300;400;500;600;700&family=Codystar:wght@300;400&family=Barlow:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=Asap+Condensed:wght@400;500;600;700;900&family=Istok+Web:wght@400;700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 /* Google Fonts — batch 3: modern / technical */
@@ -890,7 +890,7 @@ sup[data-cite] { font-weight: 700; }
 
 /* ── Landing Page ────────────────────────────────────────── */
 /* Ink and paper bands, the red and blue of 3D glasses as offset "stereo"
-   shadows, Archivo headings over Inter, and square corners. The page is ink
+   shadows, Archivo headings over Roboto, and square corners. The page is ink
    unless light is chosen (the nav's toggle, or the dashboard's:
    utils/theme.js); the light bands (.lp-light) and the dark panels (the
    showcase, Practice Talk, the lead plan) stay as they are in either. The
@@ -908,8 +908,8 @@ sup[data-cite] { font-weight: 700; }
   --lp-frame-shadow: calc(-1 * var(--lp-stereo)) 0 0 var(--lp-red), var(--lp-stereo) 0 0 var(--lp-blue);
   --lp-small-shadow: calc(-0.5 * var(--lp-stereo)) 0 0 var(--lp-red), calc(0.5 * var(--lp-stereo)) 0 0 var(--lp-blue);
   --lp-fringe: calc(-0.3 * var(--lp-stereo)) 0 var(--lp-red), calc(0.3 * var(--lp-stereo)) 0 var(--lp-blue);
-  --lp-display: 'Archivo', 'Inter', -apple-system, 'Segoe UI', sans-serif;
-  --lp-sans: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  --lp-display: 'Archivo', 'Roboto', -apple-system, 'Segoe UI', sans-serif;
+  --lp-sans: 'Roboto', -apple-system, 'Segoe UI', sans-serif;
   --lp-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
   height: 100%; display: flex; flex-direction: column;
   background: var(--lp-bg); color: var(--lp-text);
