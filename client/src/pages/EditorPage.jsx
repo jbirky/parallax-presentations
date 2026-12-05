@@ -5655,7 +5655,7 @@ function draw() {
                   requestAnimationFrame(() => { ta.focus(); ta.selectionStart = ta.selectionEnd = s + latex.length })
                 }} />
               </div>
-              <div style={{ flex: 1, background: '#1a1a2e', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'auto', padding: 16 }}>
+              <div style={{ flex: 1, background: '#1f1f22', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'auto', padding: 16 }}>
                 <iframe
                   key={latexEditorState.content}
                   srcDoc={generateLatexIframeHtml(latexEditorState.content || '')}

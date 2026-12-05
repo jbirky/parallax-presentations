@@ -2023,7 +2023,7 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
                   onBlur={e => { onUpdateContent?.(element.id, e.target.value); onStopEdit?.() }}
                   onClick={e => e.stopPropagation()}
                   onKeyDown={e => { if (e.key === 'Escape') { onUpdateContent?.(element.id, e.target.value); onStopEdit?.() } e.stopPropagation() }}
-                  style={{ width: '90%', background: 'rgba(15,15,30,0.95)', color: 'white', border: '1px solid #1e60ff', borderRadius: 6, padding: '10px 14px', fontSize: 14, fontFamily: effectiveFont, resize: 'vertical', outline: 'none', minHeight: 48 }}
+                  style={{ width: '90%', background: 'rgba(31,31,34,0.95)', color: '#ecebe6', border: '1px solid #1e60ff', borderRadius: 6, padding: '10px 14px', fontSize: 14, fontFamily: effectiveFont, resize: 'vertical', outline: 'none', minHeight: 48 }}
                   placeholder="Use Enter for new lines in edge mode"
                   rows={3}
                 />

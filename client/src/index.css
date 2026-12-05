@@ -13,17 +13,19 @@
 /* National Park */
 @import url('https://fonts.cdnfonts.com/css/national-park');
 :root {
-  --bg-primary: #0f0f17;
-  --bg-secondary: #1a1a2e;
-  --bg-panel: #16213e;
-  --bg-card: #1e1e3f;
-  --bg-hover: #252550;
-  --bg-active: #2d2d6b;
-  --border: #2a2a4a;
-  --border-light: #3a3a5c;
-  --text-primary: #e2e8f0;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  /* Dark: the landing page's palette, its soft ink (#1f1f22) and paper
+     (#ecebe6), with charcoal panels a step lighter each */
+  --bg-primary: #1f1f22;
+  --bg-secondary: #252528;
+  --bg-panel: #29292c;
+  --bg-card: #2e2e32;
+  --bg-hover: #353539;
+  --bg-active: #3e3e43;
+  --border: #38383c;
+  --border-light: #48484d;
+  --text-primary: #ecebe6;
+  --text-secondary: #b6b6b1;
+  --text-muted: #9a9a96;
   /* The highlight colors are the dashboard's: Parallax blue, and its wash */
   --accent: #1e60ff;
   --accent-hover: #3b74ff;
@@ -168,12 +170,12 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
    (inside .home-page) take them too. The admin page (.admin-page) shares them. */
 .home-page, .admin-page, .signin-page {
   /* The landing page's soft ink (#1f1f22) and paper (#ecebe6), not black and white */
-  --bg-primary: #1f1f22; --bg-secondary: #232326; --bg-panel: #262629; --bg-card: #2a2a2e;
-  --bg-hover: #333337; --bg-active: #3c3c41; --border: rgba(236, 235, 230, 0.14); --border-light: rgba(236, 235, 230, 0.3);
+  --bg-primary: #1f1f22; --bg-secondary: #252528; --bg-panel: #28282c; --bg-card: #2e2e32;
+  --bg-hover: #353539; --bg-active: #3e3e43; --border: rgba(236, 235, 230, 0.16); --border-light: rgba(236, 235, 230, 0.45);
   --text-primary: #ecebe6; --text-secondary: #b6b6b1; --text-muted: #9a9a96;
   --accent: #1e60ff; --accent-hover: #3b74ff; --accent-light: #8db0ff; --accent-wash: rgba(30, 96, 255, 0.16);
   --hp-red: #ee2b2b; --hp-blue: #1e60ff; --hp-tag: #ff8a80; --hp-edge: rgba(236, 235, 230, 0.45);
-  --hp-stereo: 8px;
+  --hp-stereo: 10px;
   --hp-shadow: calc(-1 * var(--hp-stereo)) 0 0 var(--hp-red), var(--hp-stereo) 0 0 var(--hp-blue);
   --hp-small-shadow: calc(-0.5 * var(--hp-stereo)) 0 0 var(--hp-red), calc(0.5 * var(--hp-stereo)) 0 0 var(--hp-blue);
   --hp-display: 'Archivo', 'Inter', -apple-system, 'Segoe UI', sans-serif;
