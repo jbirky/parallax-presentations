@@ -344,9 +344,10 @@ export function imageViewerRuntime() {
     if (m.controls) {
       bar = make('div', ui + 'right:8px;bottom:8px;display:flex;gap:4px', root)
       bar.setAttribute('data-iv-ui', '')
-      var buttons = [['+', 'Zoom in', function () { zoomAt({ x: W / (mode === 'side' && sideways ? 4 : 2), y: H / (mode === 'side' && !sideways ? 4 : 2) }, 1.6) }],
-        [String.fromCharCode(8722), 'Zoom out', function () { zoomAt({ x: W / (mode === 'side' && sideways ? 4 : 2), y: H / (mode === 'side' && !sideways ? 4 : 2) }, 1 / 1.6) }],
-        [String.fromCharCode(8634), 'Show the whole picture', function () { go({ x: 0.5, y: 0.5, zoom: 1, split: view.split }, true) }]]
+      var said = m.words || {}
+      var buttons = [['+', said.zoomIn || 'Zoom in', function () { zoomAt({ x: W / (mode === 'side' && sideways ? 4 : 2), y: H / (mode === 'side' && !sideways ? 4 : 2) }, 1.6) }],
+        [String.fromCharCode(8722), said.zoomOut || 'Zoom out', function () { zoomAt({ x: W / (mode === 'side' && sideways ? 4 : 2), y: H / (mode === 'side' && !sideways ? 4 : 2) }, 1 / 1.6) }],
+        [String.fromCharCode(8634), said.showWhole || 'Show the whole picture', function () { go({ x: 0.5, y: 0.5, zoom: 1, split: view.split }, true) }]]
       buttons.forEach(function (d) {
         var button = make('button', 'all:unset;box-sizing:border-box;width:28px;height:28px;border-radius:6px;background:rgba(0,0,0,0.62);color:#fff;font:600 17px/28px system-ui,sans-serif;text-align:center;cursor:pointer;user-select:none', bar)
         button.type = 'button'; button.tabIndex = -1; button.textContent = d[0]; button.title = d[1]
@@ -359,7 +360,7 @@ export function imageViewerRuntime() {
       track.setAttribute('data-iv-ui', '')
       range = make('input', 'width:100%;margin:0;cursor:pointer;accent-color:#fff', track)
       range.type = 'range'; range.min = 0; range.max = 1; range.step = 'any'; range.tabIndex = -1; range.value = view.split
-      range.setAttribute('aria-label', 'Fade between the pictures')
+      range.setAttribute('aria-label', (m.words || {}).fade || 'Fade between the pictures')
       on(range, 'input', function () { stop(); look({ x: view.x, y: view.y, zoom: view.zoom, split: +range.value }) })
       on(range, 'pointerup', function () { range.blur() })
       on(range, 'change', function () { range.blur() })
@@ -464,9 +465,13 @@ export function viewerMarkup(el, { step = 0, view = null, srcOf = esc } = {}) {
 }
 
 // In a deck: the markup, with what the script needs to make it live
-export function viewerDeckAttrs(el) {
+// words: its controls' labels in the viewer's language ({ zoomIn, zoomOut,
+// showWhole, fade }), carried in its config
+export function viewerDeckAttrs(el, words = null) {
+  const config = viewerConfig(viewerModel(el))
+  if (words) config.words = words
   // data-prevent-swipe: a finger on it moves the picture, not the slides
-  return ` data-iv="${cleanId(el)}" data-iv-config="${esc(JSON.stringify(viewerConfig(viewerModel(el))))}" data-prevent-swipe`
+  return ` data-iv="${cleanId(el)}" data-iv-config="${esc(JSON.stringify(config))}" data-prevent-swipe`
 }
 
 let deckScript = null

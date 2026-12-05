@@ -63,6 +63,9 @@ import SlideCanvas, { editLabelFor } from '../components/SlideCanvas'
 import PropertiesPanel from '../components/PropertiesPanel'
 import HtmlEmbedModal from '../components/HtmlEmbedModal'
 import FindReplaceBar from '../components/FindReplaceBar'
+import DeckLanguageSelect from '../components/DeckLanguageSelect'
+import { langFont, langFontHref, withLangFont } from '../utils/deckLang'
+import { DEFAULT_DECK_FONT } from '../utils/deckFont'
 import TransitionPreview from '../components/TransitionPreview'
 import AnimationTimeline from '../components/AnimationTimeline'
 import KineticTextModal from '../components/KineticTextModal'
@@ -246,6 +249,13 @@ const migrateSlide = (slide) => {
     }
   }
   return slide
+}
+
+// The font text boxes are drawn in: the deck's or its theme's, then the Noto
+// font its language's script needs, if any (utils/deckLang.js)
+function canvasFont(presentation) {
+  const font = deckTextFont(presentation.globalFont, presentation.theme)
+  return langFont(presentation.lang) ? withLangFont(font || DEFAULT_DECK_FONT, presentation.lang) : font
 }
 
 // Whether any slide asks a poll, of `kind` if given
@@ -685,6 +695,17 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
     }).catch(() => {})
   }, [access?.teamId])
 
+  // The Noto font the deck's language needs (canvasFont), loaded once
+  const langFontUrl = langFontHref(presentation?.lang)
+  useEffect(() => {
+    if (!langFontUrl || loadedFontsRef.current.has(langFontUrl)) return
+    loadedFontsRef.current.add(langFontUrl)
+    const link = document.createElement('link')
+    link.rel = 'stylesheet'
+    link.href = langFontUrl
+    document.head.appendChild(link)
+  }, [langFontUrl])
+
   // Viewers, and a presentation past its owner's plan's limit (locked: read-only)
   useEffect(() => { viewOnlyRef.current = access?.role === 'viewer' || !!access?.locked }, [access])
   // A team's deck: the team's library (themes, fonts, datasets, templates) is
@@ -973,9 +994,9 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   // Presents with drawing on, into a new annotation set or on with `set`
   const presentAnnotated = useCallback((set = null) => {
     tickStep('present')
-    if (isTemplate) return presentInWindow(presentation)
-    presentInWindow(presentation, { annotationSet: set ? JSON.parse(JSON.stringify(set)) : newAnnotationSet() })
-  }, [presentation, isTemplate])
+    if (isTemplate) return presentInWindow(presentation, { locale })
+    presentInWindow(presentation, { annotationSet: set ? JSON.parse(JSON.stringify(set)) : newAnnotationSet(), locale })
+  }, [presentation, isTemplate, locale])
 
   // Auto-save with debounce; stopped while a save was refused, and not used
   // while editing live
@@ -3733,7 +3754,7 @@ function draw() {
         { label: t('editor.menu.slidesFromAnotherPresentation'), action: () => setShowImportSlideModal(true) },
       ] },
       { label: t('editor.menu.export'), items: [
-        { label: 'PDF', action: () => exportPDF(presentation) },
+        { label: 'PDF', action: () => exportPDF(presentation, { locale }) },
         { label: 'PowerPoint (.pptx)', action: exportPptx },
         { label: 'HTML', action: () => downloadHTML(presentation) },
         { label: t('editor.menu.thisSlideAsHtml'), action: () => downloadSlideHTML(presentation, currentSlideIndex) },
@@ -3989,7 +4010,7 @@ function draw() {
                     style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '8px 12px', background: 'none', border: 'none', color: 'var(--text-primary)', fontSize: 13, cursor: 'pointer', textAlign: 'left' }}
                     onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-hover)'}
                     onMouseLeave={e => e.currentTarget.style.background = 'none'}
-                    onClick={() => { setShowPresentDropdown(false); tickStep('present'); presenterInWindow(presentation) }}
+                    onClick={() => { setShowPresentDropdown(false); tickStep('present'); presenterInWindow(presentation, { locale }) }}
                   >
                     <Monitor size={14} />
                     {t('editor.present.presenterMode')}
@@ -4067,7 +4088,7 @@ function draw() {
                             setLiveSession({ sessionId, url, reviewToken })
                             setLiveLinkCopied(false)
                             setLiveViewers(0)
-                            livePresentInWindow(presentation, sessionId, (count) => setLiveViewers(count), { qr: joinQr(`${window.location.origin}/j/${sessionId}`) })
+                            livePresentInWindow(presentation, sessionId, (count) => setLiveViewers(count), { qr: joinQr(`${window.location.origin}/j/${sessionId}`), locale })
                           } catch (e) {
                             alert(t('editor.live.startFailed', { error: e.message }))
                           }
@@ -4205,6 +4226,15 @@ function draw() {
                   </div>
                 )}
               </div>
+
+              {/* The language the slides are written in */}
+              <DeckLanguageSelect value={presentation.lang}
+                onChange={lang => setPresentation(prev => {
+                  const next = { ...prev }
+                  if (lang) next.lang = lang
+                  else delete next.lang
+                  return next
+                })} />
 
               {/* Grid */}
               <div>
@@ -5149,7 +5179,7 @@ function draw() {
         <SlidePanel
           viewSwitch={<PanelViewSwitch view="slides" onChange={chooseLeftView} />}
           slides={presentation.slides}
-          globalFont={deckTextFont(presentation.globalFont, presentation.theme)}
+          globalFont={canvasFont(presentation)}
           textStyles={presentation.textStyles || null}
           citationLabels={citationIndex.labelByKey}
           presence={presenceBySlide}
@@ -5404,7 +5434,7 @@ function draw() {
               slideH={slideH}
               drawTool={drawTool}
               onAddDrawingStroke={addDrawingStroke}
-              globalFont={deckTextFont(presentation.globalFont, presentation.theme)}
+              globalFont={canvasFont(presentation)}
               textStyles={presentation.textStyles || null}
               onUpdateAxisLines={(axisLines) => updateCurrentSlide({ axisLines })}
             />}
@@ -5689,7 +5719,7 @@ function draw() {
           slide={currentSlide}
           onUpdateElement={(id, updates) => updateElement(id, updates)}
           onClose={() => setShowTimeline(false)}
-          onPreview={() => presentInWindow(presentation)}
+          onPreview={() => presentInWindow(presentation, { locale })}
         />
       )}
 
@@ -6120,9 +6150,9 @@ function draw() {
       {showSessions && (
         <AnnotationSessionsModal
           sets={recentAnnotationSets(presentation, Infinity)}
-          onView={set => presentInWindow(inkedPresentation(presentation, set))}
+          onView={set => presentInWindow(inkedPresentation(presentation, set), { locale })}
           onContinue={set => { setShowSessions(false); presentAnnotated(set) }}
-          onExportPdf={set => exportPDF(inkedPresentation(presentation, set))}
+          onExportPdf={set => exportPDF(inkedPresentation(presentation, set), { locale })}
           onExportHtml={set => downloadOfflineHTML(inkedPresentation(presentation, set), locale)}
           onRename={(id, name) => setPresentation(p => renameAnnotationSet(p, id, name))}
           onDelete={id => setPresentation(p => deleteAnnotationSet(p, id))}
@@ -6144,7 +6174,7 @@ function draw() {
           slideW={presentation.slideWidth || 960}
           slideH={presentation.slideHeight || 540}
           bibliography={presentation.bibliography || []}
-          globalFont={deckTextFont(presentation.globalFont, presentation.theme)}
+          globalFont={canvasFont(presentation)}
           dark={slidePalette(currentSlide, presentation.theme, presentation.themeColors).dark}
           onInsert={insertBeamerSlides}
           onClose={() => setShowBeamerModal(false)}

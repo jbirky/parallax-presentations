@@ -439,7 +439,19 @@ const OPS = {
     if (transition !== undefined) { deck.transition = transition; done.push(`transition to ${transition}`) }
     const minutes = num(input.talkMinutes, 'talkMinutes', 1, 600)
     if (minutes !== undefined) { deck.timerDuration = minutes; done.push(`talk length to ${minutes} minutes`) }
-    if (!done.length) fail('update_deck needs at least one of title, theme, font, textStyles, themeColors, themeCss, transition or talkMinutes.')
+    // The language its content is written in (client/src/utils/deckLang.js)
+    if (input.lang !== undefined) {
+      if (input.lang === null || input.lang === '') {
+        delete deck.lang
+        done.push('language to not set')
+      } else {
+        const lang = shared.cleanLang(input.lang)
+        if (!lang) fail('lang must be a BCP 47 language code, such as "en", "es", "pt-BR" or "zh-Hant", or "" for none.')
+        deck.lang = lang
+        done.push(`language to ${lang}`)
+      }
+    }
+    if (!done.length) fail('update_deck needs at least one of title, theme, font, textStyles, themeColors, themeCss, transition, talkMinutes or lang.')
     ctx.deckChanged = true
     return `Changed the presentation's ${done.join(', ')}.`
   },
@@ -669,7 +681,7 @@ const OPS = {
 const FIELDS = {
   add_image: ['slide', 'src', 'alt', 'fit', 'size', 'x', 'y', 'width', 'height'],
   set_theme_source: ['id', 'name', 'version'],
-  update_deck: ['title', 'theme', 'font', 'textStyles', 'themeColors', 'themeCss', 'transition', 'talkMinutes'],
+  update_deck: ['title', 'theme', 'font', 'textStyles', 'themeColors', 'themeCss', 'transition', 'talkMinutes', 'lang'],
   add_slide: ['layout', 'after', 'title', 'subtitle', 'body', 'notes', 'minutes'],
   update_slide: ['slide', 'layout', 'title', 'subtitle', 'body', 'notes', 'minutes', 'background'],
   move_slide: ['slide', 'after'],
@@ -796,6 +808,7 @@ const SCHEMAS = {
     },
     transition: { type: 'string', enum: TRANSITIONS, description: 'How slides change when presenting' },
     talkMinutes: number('How long the talk is meant to run, in minutes', 1, 600),
+    lang: { anyOf: [{ type: 'string', maxLength: 35 }, { type: 'null' }], description: 'The language the slides are written in, as a BCP 47 code ("en", "es", "pt-BR", "zh-Hant"); "" or null for not set. Presented pages carry it for screen readers, search, hyphenation and fonts (Chinese, Japanese, Korean, Arabic and Hebrew get a font for their script), right-to-left languages run right to left in text boxes, and translations start from it. It names the language the content is in: it translates nothing.' },
   }),
   add_slide: object({
     layout: { type: 'string', enum: LAYOUTS, description: `Its layout; title-content if left out. Placeholders: ${LAYOUT_LIST}` },

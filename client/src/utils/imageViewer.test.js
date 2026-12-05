@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi } from 'vitest'
-import { IV, viewerModel, viewerMode, viewerBox, viewerMarkup, viewerSteps, viewerStepAt, viewerConfig, viewerDeckScript, iiifBase, iiifPicture, imageViewerRuntime } from './imageViewer'
+import { IV, viewerModel, viewerMode, viewerBox, viewerMarkup, viewerSteps, viewerStepAt, viewerConfig, viewerDeckAttrs, viewerDeckScript, iiifBase, iiifPicture, imageViewerRuntime } from './imageViewer'
 import { generateRevealHTML, exportPDF } from './generateHTML'
 import { safeHtml } from './safeHtml'
 
@@ -124,5 +124,15 @@ describe('IIIF', () => {
     const near = IV.tilesFor(t, { pw: 1000, ph: 500, w: 8000, h: 4000, left: -512, top: -1024 }, 8000)
     expect(near.map(x => x.key)).toEqual(['1/1/2', '1/2/2'])
     expect(near[0].url).toBe(`${base}/512,1024,512,512/512,/0/default.jpg`)
+  })
+})
+
+describe('the viewer’s words in a deck', () => {
+  it('carries its controls’ labels in the viewer’s language', () => {
+    const el = { id: 'v1', type: 'imageviewer', src: 'https://example.com/a.png', width: 640, height: 400 }
+    const attrs = viewerDeckAttrs(el, { zoomIn: 'Acercar', fade: 'Fundido' })
+    const config = JSON.parse(attrs.match(/data-iv-config="([^"]*)"/)[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&'))
+    expect(config.words).toEqual({ zoomIn: 'Acercar', fade: 'Fundido' })
+    expect(viewerDeckAttrs(el)).not.toContain('words')
   })
 })

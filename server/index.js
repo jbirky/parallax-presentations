@@ -1629,6 +1629,19 @@ function blankPresentation({ title, theme, transition } = {}) {
   }
 }
 
+// A new presentation's language (deck.lang, the language its content is
+// written in): the one the client sent (the author's interface language),
+// else the account's interface language, else English
+async function newDeckLang(req, sent) {
+  const code = require('./mcp/shared').cleanLang(sent)
+  if (code) return code
+  if (req.userId && !req.isGuest) {
+    const chosen = await accountLocale.getLocale(storage, req.userId)
+    if (chosen) return chosen
+  }
+  return 'en'
+}
+
 // POST /api/presentations - create new (optionally from template)
 // With { teamId, folderId? }, it's made in that team (cloud only), for its
 // owner, admins and members; team decks don't count toward a personal plan.
@@ -1652,7 +1665,7 @@ app.post('/api/presentations', async (req, res) => {
       if (err instanceof teams.TeamError || err instanceof folders.FolderError) return res.status(err.status).json({ error: err.message })
       throw err
     }
-    const { title, theme, transition, templateId, slides: providedSlides, ...extraFields } = body
+    const { title, theme, transition, templateId, slides: providedSlides, lang: sentLang, ...extraFields } = body
     const now = new Date().toISOString()
     let presentation
 
@@ -1697,6 +1710,7 @@ app.post('/api/presentations', async (req, res) => {
     }
 
     if (!presentation) presentation = blankPresentation({ title, theme, transition })
+    presentation.lang = await newDeckLang(req, sentLang)
 
     const created = await storage.createPresentation(presentation, req.userId)
     if (team) {
@@ -2426,7 +2440,7 @@ app.post('/api/landing-templates/:slug/use', uploadLimiter, async (req, res) => 
     const template = EXAMPLE_SLUG.test(req.params.slug) && await examples.templateToUse(storage, req.params.slug)
     if (!template) return res.status(404).json({ error: 'That template isn’t available any more' })
     if (!(await checkPresentationQuota(req, res))) return
-    const created = await storage.createPresentation({ ...template.deck, id: uuidv4(), title: template.title }, req.userId, null)
+    const created = await storage.createPresentation({ ...template.deck, id: uuidv4(), title: template.title, lang: await newDeckLang(req, req.body?.lang) }, req.userId, null)
     try {
       const plan = planOf(req)
       await exampleData.copyExampleDatasets(storage, template.deck, {
@@ -3437,10 +3451,12 @@ const mcpPlugins = {
 }
 
 async function mcpCreateDeck({ userId, userPlan, title, theme, template }) {
-  if (!template) return storage.createPresentation(blankPresentation({ title, theme }), userId)
+  // In the account's interface language, else English
+  const lang = (await accountLocale.getLocale(storage, userId)) || 'en'
+  if (!template) return storage.createPresentation({ ...blankPresentation({ title, theme }), lang }, userId)
   const found = EXAMPLE_SLUG.test(template) && await examples.templateToUse(storage, template)
   if (!found) return null
-  const created = await storage.createPresentation({ ...found.deck, id: uuidv4(), title: title || found.title }, userId, null)
+  const created = await storage.createPresentation({ ...found.deck, id: uuidv4(), title: title || found.title, lang }, userId, null)
   try {
     await exampleData.copyExampleDatasets(storage, found.deck, {
       userId, presentationId: created.id, localDir: DATA_DIR,

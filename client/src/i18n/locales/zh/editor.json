@@ -509,7 +509,10 @@
     "bibliography": "参考文献",
     "editorThemeHint": "只改变编辑器在你眼中的样子，幻灯片不变",
     "addSection": "+ 添加节",
-    "manageBibliography": "管理参考文献"
+    "manageBibliography": "管理参考文献",
+    "contentLanguage": "内容语言",
+    "contentLanguageNotSet": "未设置",
+    "contentLanguageHelp": "标明幻灯片所用的语言，供屏幕阅读器、搜索、断词和字体使用。翻译也以此为源语言。"
   },
   "history": {
     "slides": {

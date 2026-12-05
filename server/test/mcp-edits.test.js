@@ -108,6 +108,21 @@ describe("an AI collaborator's edits", () => {
     assert.deepEqual(d.annotationSets, [{ id: 'ink' }])
   })
 
+  it("set the language the deck's content is in, check it, and clear it", () => {
+    const d = deck()
+    const { lines } = runEdits(d, [{ op: 'update_deck', lang: 'pt_br' }])
+    assert.equal(d.lang, 'pt-BR')
+    assert.match(lines.join('\n'), /language to pt-BR/)
+    assert.match(format.deckOutline(d), /language pt-BR/)
+    runEdits(d, [{ op: 'update_deck', lang: 'zh-hant' }])
+    assert.equal(d.lang, 'zh-Hant')
+    fails([{ op: 'update_deck', lang: 'not a language' }], /BCP 47/)
+    fails([{ op: 'update_deck', lang: 'e' }], /BCP 47/)
+    runEdits(d, [{ op: 'update_deck', lang: '' }])
+    assert.equal('lang' in d, false)
+    assert.match(format.deckOutline(d), /language not set/)
+  })
+
   it("set the deck's text styles field by field, and put them back", () => {
     const d = deck()
     const { lines } = runEdits(d, [{ op: 'update_deck', textStyles: { h2Size: 48, bodySize: '30', headingFont: "'Computer Modern Serif', serif", headingWeight: 600 } }])

@@ -5,7 +5,7 @@ import { Window } from 'happy-dom'
 if (!globalThis.window) globalThis.window = {}
 if (!globalThis.window.location) globalThis.window.location = { origin: 'http://localhost:3000' }
 
-import { generateRevealHTML, ADDRESS_GUARD_SCRIPT } from './generateHTML'
+import { generateRevealHTML, generatePrintHTML, generatePresenterHTML, ADDRESS_GUARD_SCRIPT } from './generateHTML'
 
 function makePresentation(overrides = {}) {
   return {
@@ -918,3 +918,72 @@ describe('timelines whose events open a card', () => {
   })
 })
 
+
+// The deck's language (deck.lang, utils/deckLang.js) on its pages
+describe('the deck language', () => {
+  const shape = { id: 'sh', type: 'shape', shape: 'rect', x: 0, y: 0, width: 100, height: 50, text: 'شكل' }
+  const plainShape = { id: 'sh2', type: 'shape', shape: 'rect', x: 0, y: 0, width: 100, height: 50 }
+  const deck = lang => makePresentation({ lang, slides: [{ id: 's1', elements: [
+    { id: 'e1', type: 'text', x: 80, y: 80, width: 400, height: 60, zIndex: 1, content: '<p>Hola</p>' },
+    { id: 'e2', type: 'text', x: 80, y: 180, width: 400, height: 60, zIndex: 1, sizeMode: 'shrink', content: '<p>Hola</p>' },
+    shape, plainShape,
+  ] }] })
+
+  it('marks <html lang> on the deck and its print page, and leaves it off when unset', () => {
+    expect(generateRevealHTML(deck('es'))).toContain('<html lang="es">')
+    expect(generatePrintHTML(deck('pt-br'))).toContain('<html lang="pt-BR">')
+    expect(generateRevealHTML(deck(undefined))).toContain('<html>')
+    expect(generatePrintHTML(deck(undefined))).toContain('<html>')
+    expect(generateRevealHTML(deck('"><script>'))).toContain('<html>')
+  })
+
+  it('runs right-to-left text right to left in its boxes, not on the page or slides', () => {
+    const html = generateRevealHTML(deck('ar'))
+    expect(html).toContain('<html lang="ar">')
+    expect(html).not.toMatch(/<html[^>]*dir=/)
+    expect(html).not.toMatch(/<section[^>]*dir=/)
+    // Both text boxes and the shape with text; not the shape without
+    expect(html.match(/ dir="rtl"/g)).toHaveLength(3)
+    expect(generatePrintHTML(deck('he')).match(/ dir="rtl"/g)).toHaveLength(3)
+    expect(generateRevealHTML(deck('es'))).not.toContain(' dir="rtl"')
+  })
+
+  it('loads a Noto font for scripts that need one, after the theme’s fonts', () => {
+    const cases = [['zh', 'Noto+Sans+SC'], ['zh-TW', 'Noto+Sans+TC'], ['zh-Hant', 'Noto+Sans+TC'], ['ja', 'Noto+Sans+JP'], ['ko', 'Noto+Sans+KR'], ['fa', 'Noto+Sans+Arabic'], ['he', 'Noto+Sans+Hebrew']]
+    for (const [lang, family] of cases) {
+      expect(generateRevealHTML(deck(lang))).toContain(`https://fonts.googleapis.com/css2?family=${family}:wght@400;700&display=swap`)
+      expect(generatePrintHTML(deck(lang))).toContain(`family=${family}:wght@400;700`)
+    }
+    const html = generateRevealHTML({ ...deck('ja'), globalFont: 'Georgia, serif' })
+    expect(html).toContain("font-family:Georgia, serif, 'Noto Sans JP';")
+    expect(html).toContain("font-family: Arial, sans-serif, 'Noto Sans JP';")
+    for (const lang of ['es', 'en', undefined]) expect(generateRevealHTML(deck(lang))).not.toContain('Noto+Sans')
+  })
+
+  it('gives the presenter view its own words in the viewer’s language, and the notes the deck’s', () => {
+    const p = { ...deck('ar'), title: 'Charla', slides: [{ id: 's1', notes: 'Hola', elements: [] }] }
+    const en = generatePresenterHTML(p)
+    expect(en).toContain('<html lang="en">')
+    expect(en).toContain('Speaker notes')
+    expect(en).toContain('id="pv-notes-text" lang="ar" dir="rtl"')
+    const es = generatePresenterHTML(p, { locale: 'es' })
+    expect(es).toContain('<html lang="es">')
+    expect(es).toContain('<title>Presentador — Charla</title>')
+    expect(es).toContain('Notas del orador')
+    expect(es).toContain('Diapositiva 1 / 1')
+    expect(es).toContain('Esta diapositiva no tiene notas')
+    expect(es).not.toContain('Upcoming')
+  })
+})
+
+// Present mode's drawing toolbar, in the viewer's language
+describe('the drawing toolbar', () => {
+  const set = { id: 'a1', slides: {}, boards: [] }
+  it('takes its words from the viewer’s language', () => {
+    const ja = generateRevealHTML(makePresentation(), { annotate: { set }, locale: 'ja' })
+    for (const word of ['蛍光ペン', 'レーザーポインター', '消しゴム（E）', 'スライドの書き込みを消去', '"lang":"ja"']) expect(ja).toContain(word)
+    const en = generateRevealHTML(makePresentation(), { annotate: { set } })
+    expect(en).toContain('"highlighter":"Highlighter"')
+    expect(en).not.toContain('蛍光ペン')
+  })
+})

@@ -378,6 +378,8 @@ function deckFacts(deck) {
     textStylesFacts(deck.textStyles),
     themeFacts(deck),
     deck.transition && `transition ${deck.transition}`,
+    // The language its content is written in (update_deck's lang)
+    deck.lang ? `language ${deck.lang}` : 'language not set',
   ].filter(Boolean).join(' · ')
 }
 

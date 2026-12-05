@@ -511,7 +511,10 @@
     "bibliography": "Bibliografia",
     "editorThemeHint": "Como o editor aparece para você; os slides não mudam",
     "addSection": "+ Adicionar seção",
-    "manageBibliography": "Gerenciar bibliografia"
+    "manageBibliography": "Gerenciar bibliografia",
+    "contentLanguage": "Idioma do conteúdo",
+    "contentLanguageNotSet": "Não definido",
+    "contentLanguageHelp": "Indica o idioma em que os slides estão escritos, para leitores de tela, busca, hifenização e fontes. As traduções partem dele."
   },
   "history": {
     "slides": {

@@ -62,6 +62,8 @@ const SOURCES = {
   'client/src/utils/plotImport/pdfReader.js': ['readPdfDrawing'],
   'client/src/utils/plotImport/plotModel.js': ['plotFromDrawing', 'PlotError', 'panelPlot', 'panelNamed'],
   'client/src/utils/plotImport/toGraph.js': ['plotToGraph', 'defaultChoices', 'IMPORT_WIDTH'],
+  'client/src/utils/textFields.js': ['TEXT_FIELDS', 'textFields', 'getAtPath', 'setAtPath', 'setTextField', 'slideTextFields', 'deckTextFields'],
+  'client/src/utils/deckLang.js': ['cleanLang', 'isRtl', 'langFont'],
 }
 
 // WaveDrom's renderer, as client/vite.config.js names it (timing diagrams)

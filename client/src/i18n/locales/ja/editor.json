@@ -511,7 +511,10 @@
     "bibliography": "参考文献",
     "editorThemeHint": "あなたに見えるエディターの外観です。スライドは変わりません",
     "addSection": "+ セクションを追加",
-    "manageBibliography": "参考文献を管理"
+    "manageBibliography": "参考文献を管理",
+    "contentLanguage": "コンテンツの言語",
+    "contentLanguageNotSet": "未設定",
+    "contentLanguageHelp": "スライドが書かれている言語を示します。スクリーンリーダー、検索、ハイフネーション、フォントに使われ、翻訳の元の言語になります。"
   },
   "history": {
     "slides": {

@@ -40,6 +40,7 @@ import { pollId, pollModel, pollMarkup, pollSteps, pollStepNumbers, pollStepMark
 import { pollTables, presentedPollRows, pollGraphs } from './pollData'
 import { viewerWords } from '../i18n/viewer'
 import { DEFAULT_DECK_FONT, deckFont } from './deckFont'
+import { cleanLang, isRtl, langFontHref, withLangFont } from './deckLang'
 import { installAnnotations, relayAnnotations } from './annotationOverlay'
 import { ANNOTATION_MESSAGE, backupKey } from './annotations'
 import { slidePalette, cssText, themeBackgroundStyle, themeOf, revealTheme, deckTextFont, deckTextStyles, deckTheme, cleanThemeColors, paletteVars } from './themes'
@@ -175,6 +176,29 @@ function cssValue(val) {
 }
 
 // A deck's own CSS can't leave its <style>
+// The deck's language on a page's <html> (deck.lang, utils/deckLang.js):
+// lang="…", or nothing when it isn't set
+function htmlLangAttr(presentation) {
+  const lang = cleanLang(presentation?.lang)
+  return lang ? ` lang="${lang}"` : ''
+}
+
+// The Noto font a deck's language needs, as a stylesheet link, or ''
+function langFontLink(presentation) {
+  const href = langFontHref(presentation?.lang)
+  return href ? `\n  <link rel="stylesheet" href="${href}">` : ''
+}
+
+// dir="rtl" on text boxes' and shapes' text in a right-to-left language:
+// the text runs right to left, the slide and its figures aren't mirrored
+const textDirAttr = presentation => (isRtl(presentation?.lang) ? ' dir="rtl"' : '')
+
+// The words under `prefix` ('annotate'), without it: { pen: 'Pen', … }
+function wordsUnder(words, prefix) {
+  const at = prefix + '.'
+  return Object.fromEntries(Object.entries(words).filter(([k]) => k.startsWith(at)).map(([k, v]) => [k.slice(at.length), v]))
+}
+
 function sanitizeCustomCSS(css) {
   if (!css || typeof css !== 'string') return ''
   return css
@@ -334,7 +358,11 @@ export function generateRevealHTML(presentation, opts = {}) {
   const slideW = Number(presentation.slideWidth) || 960
   const slideH = Number(presentation.slideHeight) || 540
   // The deck's font, or its theme's (utils/themes.js)
-  const globalFont = cssValue(deckTextFont(presentation.globalFont, presentation.theme))
+  // A script the theme's font may not have (deck.lang: Chinese, Japanese,
+  // Korean, Arabic, Hebrew) gets a Noto font after it
+  const baseFont = cssValue(deckTextFont(presentation.globalFont, presentation.theme))
+  const globalFont = baseFont ? withLangFont(baseFont, presentation.lang) : ''
+  const textDir = textDirAttr(presentation)
   // The deck's text styles, else its theme's (utils/textStyles.js): text
   // boxes' body size, and rules for the headings after the page's own
   const bodySize = bodySizeStyle(deckTextStyles(presentation.textStyles, presentation.theme))
@@ -427,13 +455,13 @@ export function generateRevealHTML(presentation, opts = {}) {
           const textHook = (fragClass ? fragClass.replace(/"$/, ` ${TEXT_CLASS}"`) : ` class="${TEXT_CLASS}"`) + placeholderAttr(el)
           // Text that shrinks to fit its box (utils/shrinkFit.js)
           if (el.sizeMode === 'shrink') {
-            return `<div${dataId}${textHook}${fragIdx}${enterAttrs}${actionAttrs} data-fit="shrink" style="${style} color:${palette.text};${spacingStyle}"><div style="position:relative;padding:8px 12px;box-sizing:border-box;transform-origin:0 0;">${content}</div></div>`
+            return `<div${dataId}${textHook}${textDir}${fragIdx}${enterAttrs}${actionAttrs} data-fit="shrink" style="${style} color:${palette.text};${spacingStyle}"><div style="position:relative;padding:8px 12px;box-sizing:border-box;transform-origin:0 0;">${content}</div></div>`
           }
           // Auto-sized text grows with what it holds, as on the canvas
           const textStyle = el.sizeMode === 'auto'
             ? `position:absolute;left:${el.x}px;top:${el.y}px;width:${el.width}px;height:auto;z-index:${el.zIndex || 1};overflow:visible;box-sizing:border-box;${shadowStyle}${rotationStyle}`
             : style
-          return `<div${dataId}${textHook}${fragIdx}${enterAttrs}${actionAttrs} style="${textStyle} padding:8px 12px; color:${palette.text};${spacingStyle}">${content}</div>`
+          return `<div${dataId}${textHook}${textDir}${fragIdx}${enterAttrs}${actionAttrs} style="${textStyle} padding:8px 12px; color:${palette.text};${spacingStyle}">${content}</div>`
         }
         if (el.type === 'image') {
           const src = absoluteSrc(sanitizeUrl(el.src))
@@ -460,7 +488,7 @@ export function generateRevealHTML(presentation, opts = {}) {
         }
         if (el.type === 'shape') {
           const opacityStyle = el.opacity !== undefined && el.opacity !== 1 ? `opacity:${el.opacity};` : ''
-          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}${opacityStyle}">${shapeSvg(el)}</div>`
+          return `<div${dataId}${fragClass}${el.text ? textDir : ''}${fragIdx}${enterAttrs}${actionAttrs} style="${style}${opacityStyle}">${shapeSvg(el)}</div>`
         }
         if (el.type === 'tikz') {
           return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}">${tikzDiagramSvg(el)}</div>`
@@ -509,11 +537,11 @@ export function generateRevealHTML(presentation, opts = {}) {
           // The whole score, each measure shown from its step by the same
           // script, and a button that plays it (musicDeckScript)
           const fxId = String(el.id || '').replace(/[^A-Za-z0-9_-]/g, '')
-          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} data-fx="${fxId}" data-fx-dim="${el.dimPast ? 1 : 0}" style="${style.replace('overflow:hidden;', 'overflow:visible;')}">${musicSvg(el, { deck: fxId })}${musicDeckButton(el)}</div>`
+          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} data-fx="${fxId}" data-fx-dim="${el.dimPast ? 1 : 0}" style="${style.replace('overflow:hidden;', 'overflow:visible;')}">${musicSvg(el, { deck: fxId })}${musicDeckButton(el, wordsUnder(words, 'elements'))}</div>`
         }
         if (el.type === 'imageviewer') {
           // At its first view, made live by the deck's viewer script
-          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs}${viewerDeckAttrs(el)} style="${style}${globalFont ? `font-family:${globalFont};` : ''}">${viewerMarkup(el, { srcOf: src => absoluteSrc(sanitizeUrl(src)) })}</div>`
+          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs}${viewerDeckAttrs(el, wordsUnder(words, 'elements'))} style="${style}${globalFont ? `font-family:${globalFont};` : ''}">${viewerMarkup(el, { srcOf: src => absoluteSrc(sanitizeUrl(src)) })}</div>`
         }
         if (el.type === 'poll') {
           // The question and options, drawn again by the polls script as the
@@ -886,7 +914,7 @@ export function generateRevealHTML(presentation, opts = {}) {
   }
 
   return `<!doctype html>
-<html>
+<html${htmlLangAttr(presentation)}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -902,7 +930,7 @@ export function generateRevealHTML(presentation, opts = {}) {
   <link rel="stylesheet" href="${libUrl('latex.js', 'dist/fonts/cmu.css')}">
   <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/futura-pt">
   <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/bauhaus-93">
-  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/national-park">${customFontLinks(customFonts)}
+  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/national-park">${langFontLink(presentation)}${customFontLinks(customFonts)}
   <style>${customFontFaces(customFonts)}
     ${latinModernFaces().replace(/\n/g, '\n    ')}
   </style>
@@ -911,8 +939,10 @@ export function generateRevealHTML(presentation, opts = {}) {
     /* Override reveal.js theme CSS variables to match editor */
     :root { --r-main-font-size: 42px; --r-block-margin: 0px; --r-heading-margin: 0 0 0.4em 0; --r-heading-text-transform: none; --r-heading-letter-spacing: normal; }
     /* Reset reveal.js section padding/alignment so absolute positions match the editor canvas exactly */
-    .reveal .slides section { padding: 0 !important; text-align: left !important; overflow: hidden !important; font-family: ${DEFAULT_DECK_FONT}; line-height: 1.4 !important; text-transform: none; letter-spacing: normal; }
+    .reveal .slides section { padding: 0 !important; text-align: left !important; overflow: hidden !important; font-family: ${withLangFont(DEFAULT_DECK_FONT, presentation.lang)}; line-height: 1.4 !important; text-transform: none; letter-spacing: normal; }
     .reveal .slides section > * { overflow: hidden; }
+    /* Right-to-left text boxes (deck.lang) start at the right */
+    .reveal .slides section [dir="rtl"] { text-align: start; }
     /* Headings are in the deck's font, as in the editor, not the reveal.js theme's heading font (League Gothic, Source Sans Pro, …) */
     .reveal .slides section :is(h1, h2, h3, h4, h5, h6) { font-family: inherit; }
     /* Override ALL theme element styles to match TipTap editor exactly */
@@ -1481,17 +1511,20 @@ ${showTimeWidget ? `
     })();
 ` : ''}
   </script>
-${opts.annotate ? annotationScript(presentation, opts.annotate.set) : ''}
+${opts.annotate ? annotationScript(presentation, opts.annotate.set, words) : ''}
 ${opts.bridge ? DECK_BRIDGE_SCRIPT : ''}
 </body>
 </html>`
 }
 
 // The drawing layer's source, started once reveal.js is ready
-function annotationScript(presentation, set) {
+function annotationScript(presentation, set, words = viewerWords('en')) {
   const config = {
     set, message: ANNOTATION_MESSAGE, origin: globalThis.location?.origin || '*',
     slideW: presentation.slideWidth || 960, slideH: presentation.slideHeight || 540,
+    // The toolbar's words, in the viewer's language
+    words: wordsUnder(words, 'annotate'),
+    lang: words._lang,
   }
   // Written into a <script>: no "</script>" or "<!--" can come from the data
   const json = JSON.stringify(config).replace(/</g, '\\u003c')
@@ -1577,13 +1610,15 @@ function getBgPrintStyle(bg, theme, colors = null) {
   return themed
 }
 
-function generatePrintHTML(presentation, opts = {}) {
+export function generatePrintHTML(presentation, opts = {}) {
   const words = viewerWords(opts.locale || 'en')
   const fill = (text, parts) => text.replace(/\{(\w+)\}/g, (all, name) => (name in parts ? parts[name] : all))
   // Numbers: they're written into pages' scripts and styles
   const slideW = Number(presentation.slideWidth) || 960
   const slideH = Number(presentation.slideHeight) || 540
-  const globalFont = deckTextFont(presentation.globalFont, presentation.theme)
+  const baseFont = deckTextFont(presentation.globalFont, presentation.theme)
+  const globalFont = baseFont ? withLangFont(baseFont, presentation.lang) : ''
+  const textDir = textDirAttr(presentation)
   const bodySize = bodySizeStyle(deckTextStyles(presentation.textStyles, presentation.theme))
   const headingCss = textStyleCss(deckTextStyles(presentation.textStyles, presentation.theme), '.slide-page')
   const pageClass = ['slide-page', SLIDE_CLASS, deckThemeClass(presentation.theme)].filter(Boolean).join(' ')
@@ -1675,8 +1710,8 @@ function generatePrintHTML(presentation, opts = {}) {
           const spacingStyle = `${globalFont ? `font-family:${globalFont};` : ''}${bodySize}line-height:${el.lineHeight ?? 1.5};${el.letterSpacing ? `letter-spacing:${el.letterSpacing}px;` : ''}${el.wordSpacing ? `word-spacing:${el.wordSpacing}px;` : ''}`
           const content = resolveCitationsInHtml(el.content || '', citations.labelByKey)
           const textHook = ` class="${TEXT_CLASS}"${placeholderAttr(el)}`
-          if (el.sizeMode === 'shrink') return `<div${textHook} data-fit="shrink" style="${style}${vis}color:${palette.text};${spacingStyle}"><div style="position:relative;padding:8px 12px;box-sizing:border-box;transform-origin:0 0;">${content}</div></div>`
-          return `<div${textHook} style="${style}${vis}padding:8px 12px;color:${palette.text};${spacingStyle}">${content}</div>`
+          if (el.sizeMode === 'shrink') return `<div${textHook}${textDir} data-fit="shrink" style="${style}${vis}color:${palette.text};${spacingStyle}"><div style="position:relative;padding:8px 12px;box-sizing:border-box;transform-origin:0 0;">${content}</div></div>`
+          return `<div${textHook}${textDir} style="${style}${vis}padding:8px 12px;color:${palette.text};${spacingStyle}">${content}</div>`
         }
         if (el.type === 'image') {
           const src = absoluteSrc(el.src)
@@ -1688,7 +1723,7 @@ function generatePrintHTML(presentation, opts = {}) {
         }
         if (el.type === 'shape') {
           const opacityStyle = el.opacity !== undefined && el.opacity !== 1 ? `opacity:${el.opacity};` : ''
-          return `<div style="${style}${opacityStyle}${vis}">${shapeSvgString(el)}</div>`
+          return `<div${el.text ? textDir : ''} style="${style}${opacityStyle}${vis}">${shapeSvgString(el)}</div>`
         }
         if (el.type === 'tikz') {
           return `<div style="${style}${vis}">${tikzDiagramSvg(el)}</div>`
@@ -1958,10 +1993,10 @@ function generatePrintHTML(presentation, opts = {}) {
   const title = escapeHtml(presentation.title || words['deck.untitled'])
   const pageCount = totalPages + (citations.entries.length > 0 ? 1 : 0)
   return `<!doctype html>
-<html>
+<html${htmlLangAttr(presentation)}>
 <head>
   <meta charset="utf-8">
-  <title>${fill(escapeHtml(words['print.pdfTitle']), { title })}</title>
+  <title>${fill(escapeHtml(words['print.pdfTitle']), { title })}</title>${langFontLink(presentation)}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&family=Open+Sans:wght@300;400;500;600;700;800&family=Source+Sans+Pro:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700;1,900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Merriweather:wght@300;400;700;900&family=Fira+Code:wght@300;400;500;600;700&family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&family=Jost:wght@300;400;500;600;700;800;900&family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&family=VT323&family=B612+Mono:wght@400;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Barlow:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&family=Geist:wght@300;400;500;600;700;800;900&family=Figtree:wght@300;400;500;600;700;800;900&family=Titillium+Web:ital,wght@0,400;0,600;0,700;1,400&family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Rubik:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Source+Sans+3:wght@300;400;500;600;700;800;900&family=Roboto+Mono:wght@300;400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700;800;900&family=Inconsolata:wght@300;400;500;600;700;800;900&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Asap+Condensed:wght@400;500;600;700;900&family=Nunito+Sans:wght@300;400;500;600;700;800;900&family=Roboto+Condensed:wght@300;400;500;700&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@400..700&family=Lexend:wght@300..800&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Architects+Daughter&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Saira:ital,wdth,wght@0,50..125,100..900;1,50..125,100..900&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=Big+Shoulders+Display:wght@500..900&family=Big+Shoulders+Stencil+Display:wght@600..900&family=Space+Grotesk:wght@300..700&family=Cinzel:wght@400..900&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=M+PLUS+Rounded+1c:wght@300;400;500;700;900&family=Didact+Gothic&family=Questrial&display=swap">
   <link rel="stylesheet" href="${libUrl('latex.js', 'dist/fonts/cmu.css')}">
   <link rel="stylesheet" href="${libUrl('katex', 'dist/katex.min.css')}">
@@ -1973,7 +2008,7 @@ function generatePrintHTML(presentation, opts = {}) {
     html, body { width: ${slideW}px; background: #000; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
     .slide-page {
       width: ${slideW}px; height: ${slideH}px; position: relative; overflow: hidden;
-      font-family: ${DEFAULT_DECK_FONT};
+      font-family: ${withLangFont(DEFAULT_DECK_FONT, presentation.lang)};
       break-after: page; page-break-after: always;
       print-color-adjust: exact; -webkit-print-color-adjust: exact;
     }
@@ -1988,6 +2023,7 @@ function generatePrintHTML(presentation, opts = {}) {
     .slide-page ul, .slide-page ol { padding-left: 1.5em; margin: 0 0 0.4em; }
     .slide-page li { margin-bottom: 0.2em; }
     .slide-page a  { text-decoration: underline; }
+    .slide-page [dir="rtl"] { text-align: start; }
     .slide-page img { margin: 0 !important; border: none !important; background: none !important; box-shadow: none !important; max-width: none !important; max-height: none !important; }
     #print-bar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
@@ -2036,12 +2072,13 @@ ${pagesHtml}${graphSharedHtml(graphParts)}
 </html>`
 }
 
-export function exportPDF(presentation) {
+// locale: the interface language, for the print page's own words
+export function exportPDF(presentation, { locale } = {}) {
   // Ctrl/Cmd+P prints the deck's pages, not the window's one frame of them
   const print = `window.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') { e.preventDefault(); frame.contentWindow.postMessage('parallax-print', '*') }
   })`
-  openDeckWindow(localizeLibraries(generatePrintHTML(presentation)), { title: presentation.title, script: print })
+  openDeckWindow(localizeLibraries(generatePrintHTML(presentation, { locale })), { title: presentation.title, script: print })
 }
 
 // ─── Windows opened from the editor ──────────────────────────────────────────
@@ -2131,9 +2168,10 @@ const DECK_BRIDGE_SCRIPT = `  <script>
   </script>`
 
 // With an annotation set, the window can be drawn on and saves into that set
-export function presentInWindow(presentation, { annotationSet } = {}) {
+// locale: the presenter's interface language, for the deck's own controls
+export function presentInWindow(presentation, { annotationSet, locale } = {}) {
   const set = annotationSet
-  const deck = localizeLibraries(generateRevealHTML(presentation, set ? { annotate: { set } } : {}))
+  const deck = localizeLibraries(generateRevealHTML(presentation, set ? { annotate: { set }, locale } : { locale }))
   const relay = set ? `(${relayAnnotations.toString()})(${scriptValue({
     presentationId: presentation.id, setId: set.id, backupKey: backupKey(presentation.id, set.id), message: ANNOTATION_MESSAGE,
   })}, frame)` : ''
@@ -2213,24 +2251,31 @@ export function relayLiveSlides(config, frame) {
 
 // The Present window of a live session: its polls say where to answer them,
 // with `qr`, the address as a QR code's SVG (utils/joinQr.js)
-export function livePresentInWindow(presentation, sessionId, onViewerCount, { qr = '' } = {}) {
+export function livePresentInWindow(presentation, sessionId, onViewerCount, { qr = '', locale } = {}) {
   const url = `${window.location.origin}/j/${sessionId}`
   const join = { url, shown: url.replace(/^https?:\/\//, ''), code: sessionId, qr }
-  const deck = localizeLibraries(generateRevealHTML(presentation, { bridge: true, live: { join } }))
+  const deck = localizeLibraries(generateRevealHTML(presentation, { bridge: true, live: { join }, locale }))
   const win = openDeckWindow(deck, { title: presentation.title, script: `(${relayLiveSlides.toString()})(${scriptValue({ sessionId })}, frame)` })
   if (onViewerCount) window.__liveViewerCount = onViewerCount
   return win
 }
 
-export function presenterInWindow(presentation) {
-  const html = generatePresenterHTML(presentation)
+// locale: the presenter's interface language, for the page's own words
+export function presenterInWindow(presentation, { locale } = {}) {
+  const html = generatePresenterHTML(presentation, { locale })
   const blob = new Blob([html], { type: 'text/html' })
   const url = URL.createObjectURL(blob)
   window.open(url, '_blank')
   setTimeout(() => URL.revokeObjectURL(url), 120000)
 }
 
-export function generatePresenterHTML(presentation) {
+// The presenter's view: the deck, the slide's notes, upcoming slides and a
+// timer. Its own words are in the presenter's language (opts.locale); the
+// notes and thumbnails are the deck's, in its language (deck.lang)
+export function generatePresenterHTML(presentation, opts = {}) {
+  const words = viewerWords(opts.locale || 'en')
+  const fill = (text, parts) => text.replace(/\{(\w+)\}/g, (all, name) => (name in parts ? escapeHtml(String(parts[name])) : all))
+  const contentLang = htmlLangAttr(presentation) + textDirAttr(presentation)
   // Numbers: they're written into pages' scripts and styles
   const slideW = Number(presentation.slideWidth) || 960
   const slideH = Number(presentation.slideHeight) || 540
@@ -2242,7 +2287,7 @@ export function generatePresenterHTML(presentation) {
   })))
 
   // The deck in a sandbox (deckFrameHTML), telling this page its slide
-  const deck = deckFrameHTML(localizeLibraries(generateRevealHTML(presentation, { bridge: true })))
+  const deck = deckFrameHTML(localizeLibraries(generateRevealHTML(presentation, { bridge: true, locale: opts.locale })))
 
   const thumbScale = 140 / slideW
   const thumbH = Math.round(140 * slideH / slideW)
@@ -2265,14 +2310,14 @@ export function generatePresenterHTML(presentation) {
         const plain = (el.content || '').replace(/<[^>]*>/g, '').trim()
         return plain ? `<div style="font-size:7px;color:${slidePalette(slide, presentation.theme, presentation.themeColors).text};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;">${escapeHtml(plain.substring(0, 60))}</div>` : ''
       }).join('')
-    return `<div class="pv-thumb" data-idx="${i}" style="width:140px;height:${thumbH}px;${bgStyle}">${textEls}<span class="pv-thumb-num">${i + 1}</span></div>`
+    return `<div class="pv-thumb" data-idx="${i}"${contentLang} style="width:140px;height:${thumbH}px;${bgStyle}">${textEls}<span class="pv-thumb-num">${i + 1}</span></div>`
   }).join('\n          ')
 
   return `<!doctype html>
-<html>
+<html lang="${words._lang}">
 <head>
   <meta charset="utf-8">
-  <title>Presenter — ${escapeHtml(presentation.title || 'Presentation')}</title>
+  <title>${fill(escapeHtml(words['presenter.windowTitle']), { title: presentation.title || words['deck.untitled'] })}</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0d14; color: #e0e0e0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
@@ -2306,13 +2351,13 @@ export function generatePresenterHTML(presentation) {
   <div class="pv-layout">
     <div class="pv-main">
       <div class="pv-header">
-        <span class="pv-header-title">${escapeHtml(presentation.title || 'Presentation')}</span>
-        <span class="pv-header-slide" id="pv-slide-indicator">Slide 1 / ${slides.length}</span>
+        <span class="pv-header-title"${contentLang}>${escapeHtml(presentation.title || words['deck.untitled'])}</span>
+        <span class="pv-header-slide" id="pv-slide-indicator">${fill(escapeHtml(words['presenter.slideOf']), { n: 1, total: slides.length })}</span>
         <div style="display:flex;align-items:center;gap:12px;">
-          <span class="pv-header-time" id="pv-elapsed">00:00</span>
+          <span class="pv-header-time" id="pv-elapsed" title="${escapeHtml(words['presenter.elapsed'])}">00:00</span>
           <div class="pv-nav">
-            <button id="pv-prev" title="Previous (←)">← Prev</button>
-            <button id="pv-next" title="Next (→)">Next →</button>
+            <button id="pv-prev" title="${escapeHtml(words['presenter.prevTitle'])}">${escapeHtml(words['presenter.prev'])}</button>
+            <button id="pv-next" title="${escapeHtml(words['presenter.nextTitle'])}">${escapeHtml(words['presenter.next'])}</button>
           </div>
         </div>
       </div>
@@ -2322,11 +2367,11 @@ export function generatePresenterHTML(presentation) {
     </div>
     <div class="pv-sidebar">
       <div class="pv-notes" id="pv-notes">
-        <div class="pv-notes-label">Speaker Notes</div>
-        <div class="pv-notes-text" id="pv-notes-text"></div>
+        <div class="pv-notes-label">${escapeHtml(words['presenter.notes'])}</div>
+        <div class="pv-notes-text" id="pv-notes-text"${contentLang}></div>
       </div>
       <div class="pv-upcoming" id="pv-upcoming">
-        <div class="pv-upcoming-label">Upcoming Slides</div>
+        <div class="pv-upcoming-label">${escapeHtml(words['presenter.upcoming'])}</div>
         <div class="pv-upcoming-row" id="pv-upcoming-row">
           ${thumbEntries}
         </div>
@@ -2336,6 +2381,7 @@ export function generatePresenterHTML(presentation) {
   ${deck.script}
   <script>
     var SLIDES = ${slideMeta};
+    var WORDS = ${scriptValue({ slideOf: words['presenter.slideOf'], noNotes: words['presenter.noNotes'], lang: words._lang })};
     var TOTAL = SLIDES.length;
     var currentFlat = 0;
     var iframe = document.getElementById('deck');
@@ -2375,9 +2421,16 @@ export function generatePresenterHTML(presentation) {
       var meta = SLIDES[flatIdx] || {};
       notesText.innerHTML = meta.notes
         ? '<span>' + meta.notes.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\\n/g,'<br>') + '</span>'
-        : '<span class="pv-notes-empty">No notes for this slide</span>';
+        : '';
+      if (!meta.notes) {
+        var empty = document.createElement('span');
+        empty.className = 'pv-notes-empty';
+        empty.lang = WORDS.lang;
+        empty.textContent = WORDS.noNotes;
+        notesText.appendChild(empty);
+      }
       var section = meta.section ? '  —  ' + meta.section : '';
-      indicator.textContent = 'Slide ' + (flatIdx + 1) + ' / ' + TOTAL + section;
+      indicator.textContent = WORDS.slideOf.split('{n}').join(String(flatIdx + 1)).split('{total}').join(String(TOTAL)) + section;
       thumbs.forEach(function(t, i) {
         t.classList.toggle('current', i === flatIdx);
         t.classList.toggle('active', i > flatIdx && i <= flatIdx + 3);

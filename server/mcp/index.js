@@ -206,7 +206,7 @@ const goneOf = link => link.gone || GONE
 // The write tools: one per operation in edits.js, and apply_edits for
 // several at once
 const WRITE_TOOLS = [
-  ['update_deck', 'Change the presentation', "Change the presentation's title, theme, font, text styles (the size of every slide's titles, headings and body text, and the headings' font and weight), its own colors over the theme's (themeColors), its stylesheet (themeCss, scoped to its slides: read get_theme first), default transition or planned talk length."],
+  ['update_deck', 'Change the presentation', "Change the presentation's title, theme, font, text styles (the size of every slide's titles, headings and body text, and the headings' font and weight), its own colors over the theme's (themeColors), its stylesheet (themeCss, scoped to its slides: read get_theme first), default transition, planned talk length, or the language its content is written in (lang)."],
   ['add_slide', 'Add a slide', `Add a slide in a layout, with its placeholders filled: title, subtitle and body as Markdown. It goes after the slide you name (0 for first), or at the end. Layouts and their placeholders: ${LAYOUT_LIST}.`],
   ['update_slide', 'Change a slide', "Change a slide: its layout (its title and text move into the new layout's placeholders), its title, subtitle and body placeholders (Markdown, replacing what's there), its speaker notes, planned minutes or background color."],
   ['move_slide', 'Move a slide', 'Move a slide to after another slide, or to the start with after: 0.'],

@@ -192,6 +192,9 @@ describe('playing', () => {
   it('gives a deck a play button and the script for it, with no backslashes in the script', () => {
     expect(musicDeckButton(el())).toMatch(/^<button type="button" class="pxmu-btn" aria-label="Play" data-mu-play="/)
     expect(musicDeckButton(el({ player: false }))).toBe('')
+    // Its labels, in the viewer's language
+    expect(musicDeckButton(el(), { play: 'Reproducir', stop: 'Detener' })).toContain('aria-label="Reproducir" data-mu-play=')
+    expect(musicDeckButton(el(), { play: 'Reproducir', stop: 'Detener' })).toContain('data-mu-stop-label="Detener"')
     // It runs from its source, inside the deck's script
     expect(musicRuntime.toString()).not.toContain('\\')
     expect(musicDeckScript()).toContain('pxmu-on')

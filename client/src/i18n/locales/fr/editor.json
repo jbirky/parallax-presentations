@@ -511,7 +511,10 @@
     "bibliography": "Bibliographie",
     "editorThemeHint": "L’apparence de l’éditeur pour vous ; les diapositives ne changent pas",
     "addSection": "+ Ajouter une section",
-    "manageBibliography": "Gérer la bibliographie"
+    "manageBibliography": "Gérer la bibliographie",
+    "contentLanguage": "Langue du contenu",
+    "contentLanguageNotSet": "Non définie",
+    "contentLanguageHelp": "Indique la langue dans laquelle les diapositives sont rédigées, pour les lecteurs d’écran, la recherche, la césure et les polices. Les traductions partent de cette langue."
   },
   "history": {
     "slides": {

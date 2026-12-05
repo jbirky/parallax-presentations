@@ -33,6 +33,12 @@ function serveVendorFiles() {
 }
 
 describe('offline HTML', () => {
+  it('keeps the deck’s language on <html>', async () => {
+    serveVendorFiles()
+    const html = await generateOfflineHTML(generateRevealHTML({ id: 'p1', title: 'T', lang: 'ja', slides: [{ id: 's1', elements: [] }] }))
+    expect(html).toContain('<html lang="ja">')
+  })
+
   it('inlines the libraries exactly as they are', async () => {
     const served = serveVendorFiles()
     const html = await generateOfflineHTML(generateRevealHTML({ id: 'p1', title: 'T', slides: [{ id: 's1', elements: [] }] }))

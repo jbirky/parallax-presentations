@@ -511,7 +511,10 @@
     "bibliography": "Literatur",
     "editorThemeHint": "Wie der Editor für dich aussieht; die Folien ändern sich nicht",
     "addSection": "+ Abschnitt",
-    "manageBibliography": "Literatur verwalten"
+    "manageBibliography": "Literatur verwalten",
+    "contentLanguage": "Sprache des Inhalts",
+    "contentLanguageNotSet": "Nicht festgelegt",
+    "contentLanguageHelp": "Gibt an, in welcher Sprache die Folien geschrieben sind – für Screenreader, Suche, Silbentrennung und Schriften. Übersetzungen gehen von ihr aus."
   },
   "history": {
     "slides": {

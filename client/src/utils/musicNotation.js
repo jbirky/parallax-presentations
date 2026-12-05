@@ -1684,13 +1684,15 @@ export const MUSIC_CSS = '[data-mn]{transition:fill .08s}[data-mn].pxmu-on{fill:
 const PLAY_ICON = '<svg viewBox="0 0 12 12"><path d="M2.5 1.5v9l8-4.5z"/></svg>'
 const STOP_ICON = '<svg viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1"/></svg>'
 
-// In a deck: a play button on each score that has one
-export function musicDeckButton(el) {
+// In a deck: a play button on each score that has one; words: its labels in
+// the viewer's language ({ play, stop }), which it carries for the deck script
+export function musicDeckButton(el, words = {}) {
   if (!musicModel(el).player) return ''
   const sched = musicSchedule(el)
   if (!sched.events.length) return ''
   const color = musicModel(el).theme === 'light' ? '#1d1d1f' : '#e8ecf3'
-  return `<button type="button" class="pxmu-btn" aria-label="Play" data-mu-play="${esc(JSON.stringify(sched))}" style="color:${color}">${PLAY_ICON}</button>`
+  const play = words.play || 'Play', stop = words.stop || 'Stop'
+  return `<button type="button" class="pxmu-btn" aria-label="${esc(play)}" data-mu-play="${esc(JSON.stringify(sched))}" data-mu-play-label="${esc(play)}" data-mu-stop-label="${esc(stop)}" style="color:${color}">${PLAY_ICON}</button>`
 }
 
 let deckScript = null
@@ -1703,7 +1705,7 @@ export function musicDeckScript() {
       document.head.appendChild(css);
       var PLAY = ${JSON.stringify(PLAY_ICON)}, STOP = ${JSON.stringify(STOP_ICON)};
       var playingBtn = null;
-      function reset() { if (playingBtn) { playingBtn.innerHTML = PLAY; playingBtn.setAttribute('aria-label', 'Play'); playingBtn = null; } }
+      function reset() { if (playingBtn) { playingBtn.innerHTML = PLAY; playingBtn.setAttribute('aria-label', playingBtn.getAttribute('data-mu-play-label') || 'Play'); playingBtn = null; } }
       document.querySelectorAll('[data-mu-play]').forEach(function(btn) {
         if (btn.closest('[inert]')) return;
         ['pointerdown', 'mousedown', 'touchstart'].forEach(function(n) { btn.addEventListener(n, function(e) { e.stopPropagation(); }); });
@@ -1716,7 +1718,7 @@ export function musicDeckScript() {
           try { sched = JSON.parse(btn.getAttribute('data-mu-play')); } catch (err) { return; }
           playingBtn = btn;
           btn.innerHTML = STOP;
-          btn.setAttribute('aria-label', 'Stop');
+          btn.setAttribute('aria-label', btn.getAttribute('data-mu-stop-label') || 'Stop');
           player.play(btn.parentNode, sched, reset);
         });
         btn.addEventListener('keydown', function(e) { e.stopPropagation(); });

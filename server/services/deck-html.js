@@ -7724,12 +7724,12 @@ function createMathParser() {
       return power();
     }
     function power() {
-      const base3 = primary();
+      const base4 = primary();
       if (isOp("^")) {
         pos++;
-        return { k: "bin", op: "^", a: base3, b: exponent() };
+        return { k: "bin", op: "^", a: base4, b: exponent() };
       }
-      return base3;
+      return base4;
     }
     function exponent() {
       if (isOp("{")) {
@@ -8762,8 +8762,8 @@ function graphRuntime(P2, G2, G3, config) {
   function prettyName(name50) {
     const greek = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", lambda: "λ", sigma: "σ", omega: "ω", phi: "φ", rho: "ρ", theta: "θ", mu: "μ", nu: "ν", kappa: "κ", eta: "η" };
     const i = name50.indexOf("_");
-    const base3 = i < 0 ? name50 : name50.slice(0, i);
-    return { base: greek[base3] || base3, sub: i < 0 ? "" : name50.slice(i + 1) };
+    const base4 = i < 0 ? name50 : name50.slice(0, i);
+    return { base: greek[base4] || base4, sub: i < 0 ? "" : name50.slice(i + 1) };
   }
   let X0, X1, Y0, Y1, TX0, TX1, TY0, TY1;
   let logX = false, logY = false;
@@ -9649,13 +9649,13 @@ function graphRuntime(P2, G2, G3, config) {
     return style;
   }
   function radiusOf(spec2, d) {
-    const base3 = clamp5(num10(spec2.size, 3), 0.5, 20);
-    if (!Array.isArray(d.size)) return () => base3;
+    const base4 = clamp5(num10(spec2.size, 3), 0.5, 20);
+    if (!Array.isArray(d.size)) return () => base4;
     const ext = extent(d.size);
-    if (!ext) return () => base3;
+    if (!ext) return () => base4;
     const [lo, hi] = ext;
     const span = hi > lo ? hi - lo : 1;
-    return (i) => isNum(d.size[i]) ? 2 + 8 * Math.sqrt(Math.max(0, (d.size[i] - lo) / span)) : base3;
+    return (i) => isNum(d.size[i]) ? 2 + 8 * Math.sqrt(Math.max(0, (d.size[i] - lo) / span)) : base4;
   }
   function drawData(it) {
     const e = exprOf(it);
@@ -9705,7 +9705,7 @@ function graphRuntime(P2, G2, G3, config) {
       ctx.globalAlpha = 1;
     }
     if (mark === "bars") {
-      const base3 = logY ? H2 : clamp5(sy(0), 0, H2);
+      const base4 = logY ? H2 : clamp5(sy(0), 0, H2);
       const order = Array.from({ length: n }, (_, i) => i).filter((i) => isFinite(val(d.x[i])) && isFinite(val(d.y[i]))).sort((a, b) => d.x[a] - d.x[b]);
       ctx.globalAlpha = alpha2;
       order.forEach((i, k) => {
@@ -9727,7 +9727,7 @@ function graphRuntime(P2, G2, G3, config) {
         const l = Math.max(Math.min(left, right), -2), r = Math.min(Math.max(left, right), W3 + 2);
         if (r - l < 0.5) return;
         ctx.fillStyle = color2(i);
-        ctx.fillRect(l + 0.5, Math.min(top, base3), Math.max(0.5, r - l - 1), Math.abs(base3 - top));
+        ctx.fillRect(l + 0.5, Math.min(top, base4), Math.max(0.5, r - l - 1), Math.abs(base4 - top));
         const mid = (l + r) / 2;
         if (onCanvas(mid, top, 0)) {
           hit.xs[hit.n] = mid;
@@ -10545,11 +10545,11 @@ function graphRuntime(P2, G2, G3, config) {
       });
       const label = document.createElement("span");
       const nm = prettyName(it.name);
-      const base3 = document.createElement("i");
-      base3.textContent = nm.base;
-      base3.style.fontFamily = MATH_FONT3;
-      base3.style.fontSize = "15px";
-      label.appendChild(base3);
+      const base4 = document.createElement("i");
+      base4.textContent = nm.base;
+      base4.style.fontFamily = MATH_FONT3;
+      base4.style.fontSize = "15px";
+      label.appendChild(base4);
       if (nm.sub) {
         const sub4 = document.createElement("sub");
         sub4.textContent = nm.sub;
@@ -11391,14 +11391,14 @@ function graph3d() {
           if (q2[3] === void 0) more.push(q2);
         });
       });
-      var base3 = NU * NV, P2 = new Float32Array(pos.length + more.length * 3), M2 = new Float32Array(mesh.length + more.length * 2);
+      var base4 = NU * NV, P2 = new Float32Array(pos.length + more.length * 3), M2 = new Float32Array(mesh.length + more.length * 2);
       P2.set(pos);
       M2.set(mesh);
       var k = 0;
       extra.forEach(function(poly) {
         var ids = poly.map(function(q2) {
           if (q2[3] !== void 0) return q2[3];
-          var id = base3 + k++;
+          var id = base4 + k++;
           P2[3 * id] = q2[0];
           P2[3 * id + 1] = q2[1];
           P2[3 * id + 2] = q2[2];
@@ -11816,11 +11816,11 @@ function graph3d() {
       var pos = [], other = [], side = [], idx = [], w = wOf ? [] : null;
       runs.forEach(function(run) {
         for (var i = 0; i < run.length - 1; i++) {
-          var a = run[i], b = run[i + 1], base3 = pos.length / 3;
+          var a = run[i], b = run[i + 1], base4 = pos.length / 3;
           pos.push(a[0], a[1], a[2], a[0], a[1], a[2], b[0], b[1], b[2], b[0], b[1], b[2]);
           other.push(b[0], b[1], b[2], b[0], b[1], b[2], a[0], a[1], a[2], a[0], a[1], a[2]);
           side.push(1, -1, -1, 1);
-          idx.push(base3, base3 + 1, base3 + 2, base3, base3 + 2, base3 + 3);
+          idx.push(base4, base4 + 1, base4 + 2, base4, base4 + 2, base4 + 3);
           if (w) {
             var wa = wOf(a), wb = wOf(b);
             w.push(wa, wa, wb, wb);
@@ -12014,16 +12014,16 @@ function logRange(lo, hi) {
   return [0.1, 100];
 }
 function validView(v, dims3, { xLog = false, yLog = false } = {}) {
-  const base3 = dims3 ? DEFAULT_VIEW_3D : DEFAULT_VIEW;
-  const n = (k) => v && isFinite(+v[k]) ? +v[k] : base3[k];
+  const base4 = dims3 ? DEFAULT_VIEW_3D : DEFAULT_VIEW;
+  const n = (k) => v && isFinite(+v[k]) ? +v[k] : base4[k];
   let { xMin, xMax, yMin, yMax } = { xMin: n("xMin"), xMax: n("xMax"), yMin: n("yMin"), yMax: n("yMax") };
-  if (!(xMax > xMin)) ({ xMin, xMax } = base3);
-  if (!(yMax > yMin)) ({ yMin, yMax } = base3);
+  if (!(xMax > xMin)) ({ xMin, xMax } = base4);
+  if (!(yMax > yMin)) ({ yMin, yMax } = base4);
   if (xLog && !dims3) [xMin, xMax] = logRange(xMin, xMax);
   if (yLog && !dims3) [yMin, yMax] = logRange(yMin, yMax);
   if (!dims3) return { xMin, xMax, yMin, yMax };
   let { zMin, zMax } = { zMin: n("zMin"), zMax: n("zMax") };
-  if (!(zMax > zMin)) ({ zMin, zMax } = base3);
+  if (!(zMax > zMin)) ({ zMin, zMax } = base4);
   return { xMin, xMax, yMin, yMax, zMin, zMax };
 }
 function graphStability(palette) {
@@ -13053,10 +13053,10 @@ function parseLatex(src) {
       const g = group();
       return { list: g.inner, end: g.end };
     }
-    const a = base3();
+    const a = base4();
     return a ? { list: mkList([a], a.start, a.end, false), end: a.end } : null;
   }
-  function base3() {
+  function base4() {
     const tok = toks[p];
     if (tok.t === "{") {
       const g = group();
@@ -13072,7 +13072,7 @@ function parseLatex(src) {
       p++;
       return null;
     }
-    const b = tok.t === "^" || tok.t === "_" ? null : base3();
+    const b = tok.t === "^" || tok.t === "_" ? null : base4();
     if (b && !b.wrap) return b;
     const scripts = [];
     let end = b ? b.end : tok.start, any = false;
@@ -15924,12 +15924,12 @@ function drawFreebody(m, o = {}) {
     const v = sub(h, t), L = len(v);
     if (L < 1e-6) return { shaft: "", head: "" };
     const e = mul(v, 1 / L), k = w / 2.6, hl = Math.min(0.3 * k, L * 0.6), hw2 = 0.115 * k + 0.02;
-    const base3 = sub(h, mul(e, hl * 0.82)), p = [-e[1], e[0]], back2 = sub(h, mul(e, hl));
+    const base4 = sub(h, mul(e, hl * 0.82)), p = [-e[1], e[0]], back2 = sub(h, mul(e, hl));
     const a = add(back2, mul(p, hw2)), c = sub(back2, mul(p, hw2));
     ext(h, 0.15);
     ext(t);
     return {
-      shaft: `<path${deck != null && !dash ? ' class="pxfx-reveal" pathLength="1"' : ""} d="M${X(t)} ${Y(t)}L${X(base3)} ${Y(base3)}" stroke="${esc6(color2)}" stroke-width="${n15(w * u / 46)}" stroke-linecap="round" fill="none"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`,
+      shaft: `<path${deck != null && !dash ? ' class="pxfx-reveal" pathLength="1"' : ""} d="M${X(t)} ${Y(t)}L${X(base4)} ${Y(base4)}" stroke="${esc6(color2)}" stroke-width="${n15(w * u / 46)}" stroke-linecap="round" fill="none"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`,
       head: `<path d="M${X(h)} ${Y(h)}L${X(a)} ${Y(a)}L${X(c)} ${Y(c)}Z" fill="${esc6(color2)}"/>`
     };
   }
@@ -18213,8 +18213,8 @@ var ymd = (day) => {
 };
 function addMonths(day, n) {
   const whole = Math.floor(n), { y, m, d } = ymd(day);
-  const base3 = Math.min(d, new Date(Date.UTC(y, m - 1 + whole + 1, 0)).getUTCDate());
-  const out = dayOf(y, m + whole, base3) + (day - Math.floor(day));
+  const base4 = Math.min(d, new Date(Date.UTC(y, m - 1 + whole + 1, 0)).getUTCDate());
+  const out = dayOf(y, m + whole, base4) + (day - Math.floor(day));
   return n === whole ? out : out + (n - whole) * 30.44;
 }
 function dateReader(format2) {
@@ -19384,7 +19384,7 @@ function drawVertical(L, part2, text) {
 function drawLine(L, part2, text) {
   const { m, p, C: C2, X, Y } = L;
   let out = drawTitle(L, text) + drawLegend(L, part2, text) + drawValueAxis(L, text);
-  const base3 = Y(Math.max(L.axis.lo, Math.min(L.axis.hi, 0)));
+  const base4 = Y(Math.max(L.axis.lo, Math.min(L.axis.hi, 0)));
   const nCat = p.categories.length;
   const byPoint = m.reveal === "item";
   for (let i = 0; i < nCat; i++) {
@@ -19396,7 +19396,7 @@ function drawLine(L, part2, text) {
     const has3 = (i) => i >= 0 && i < nCat && !s.blank[i];
     const P2 = (i) => `${n19(X(i))} ${n19(Y(s.values[i]))}`;
     const seg = (i) => has3(i - 1) && has3(i) ? `<path class="pxch-draw" pathLength="1" d="M${P2(i - 1)}L${P2(i)}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/>` : "";
-    const quad = (i) => has3(i - 1) && has3(i) ? `<path d="M${n19(X(i - 1))} ${n19(base3)}L${P2(i - 1)}L${P2(i)}L${n19(X(i))} ${n19(base3)}Z" fill="${col}" fill-opacity="0.16"${fade}/>` : "";
+    const quad = (i) => has3(i - 1) && has3(i) ? `<path d="M${n19(X(i - 1))} ${n19(base4)}L${P2(i - 1)}L${P2(i)}L${n19(X(i))} ${n19(base4)}Z" fill="${col}" fill-opacity="0.16"${fade}/>` : "";
     const dot4 = (i) => has3(i) ? `<circle class="pxgt-pop" cx="${n19(X(i))}" cy="${n19(Y(s.values[i]))}" r="4.5" fill="${col}"/>` : "";
     const tag = (i) => has3(i) && m.labels === "points" ? text(X(i), Y(s.values[i]) - 10, formatValue(s.values[i], p.format, p.decimals), { fs: 12, fill: C2.muted, anchor: "middle", extra: fade }) : "";
     const e = L.ends.find((x) => x.k === k);
@@ -19409,7 +19409,7 @@ function drawLine(L, part2, text) {
     const flush = () => {
       if (run.length > 1) {
         d += "M" + run.map(P2).join("L");
-        area += `M${n19(X(run[0]))} ${n19(base3)}L${run.map(P2).join("L")}L${n19(X(run[run.length - 1]))} ${n19(base3)}Z`;
+        area += `M${n19(X(run[0]))} ${n19(base4)}L${run.map(P2).join("L")}L${n19(X(run[run.length - 1]))} ${n19(base4)}Z`;
       }
       run = [];
     };
@@ -19614,10 +19614,10 @@ var DECOS = {
 var DECO_ALIAS = { emphasis: "accent", ">": "accent", "invertedfermata": "fermata", "tr": "trill", "<(": "crescendo(", "<)": "crescendo)", ">(": "diminuendo(", ">)": "diminuendo)" };
 var DYNAMICS = /* @__PURE__ */ new Set(["pppp", "ppp", "pp", "p", "mp", "mf", "f", "ff", "fff", "ffff", "sfz", "sf", "fp", "sfp", "rfz"]);
 function noteValue(ticks) {
-  for (const base3 of [WHOLE * 2, WHOLE, 960, 480, 240, 120, 60, 30]) {
-    if (ticks === base3) return { base: base3, dots: 0 };
-    if (ticks === base3 * 1.5) return { base: base3, dots: 1 };
-    if (ticks === base3 * 1.75) return { base: base3, dots: 2 };
+  for (const base4 of [WHOLE * 2, WHOLE, 960, 480, 240, 120, 60, 30]) {
+    if (ticks === base4) return { base: base4, dots: 0 };
+    if (ticks === base4 * 1.5) return { base: base4, dots: 1 };
+    if (ticks === base4 * 1.75) return { base: base4, dots: 2 };
   }
   return null;
 }
@@ -20469,15 +20469,15 @@ function drawMusic(L, el, opts) {
         if (!svg) return;
         byStep.set(s, (byStep.get(s) || "") + svg);
       };
-      let base3 = "";
-      for (let k = 0; k < 5; k++) base3 += `<line x1="${n110(sys.x0)}" y1="${k * SP}" x2="${n110(sys.x1)}" y2="${k * SP}" stroke="${ink2}" stroke-width="1"/>`;
+      let base4 = "";
+      for (let k = 0; k < 5; k++) base4 += `<line x1="${n110(sys.x0)}" y1="${k * SP}" x2="${n110(sys.x1)}" y2="${k * SP}" stroke="${ink2}" stroke-width="1"/>`;
       let hx = sys.x0 + SP * 0.5;
-      if (voice.clef === "treble") base3 += glyph(G_CLEF, hx, yOf(2), SP, ` fill="${ink2}"`);
+      if (voice.clef === "treble") base4 += glyph(G_CLEF, hx, yOf(2), SP, ` fill="${ink2}"`);
       else if (voice.clef === "bass") {
-        base3 += glyph(F_CLEF, hx, yOf(6), SP, ` fill="${ink2}"`);
-        base3 += `<circle cx="${n110(hx + SP * 2.9)}" cy="${n110(yOf(6) - SP * 0.5)}" r="${n110(SP * 0.17)}" fill="${ink2}"/><circle cx="${n110(hx + SP * 2.9)}" cy="${n110(yOf(6) + SP * 0.5)}" r="${n110(SP * 0.17)}" fill="${ink2}"/>`;
-      } else base3 += glyph(C_CLEF, hx, yOf(voice.clef === "tenor" ? 6 : 4), SP, ` fill="${ink2}"`);
-      if (voice.octave) base3 += text(hx + SP * 1.2, voice.octave < 0 ? yOf(-1) + SP * 2.4 : yOf(9) - SP * 1.6, "8", { fs: 10, family: SERIF, style: "italic", anchor: "middle" });
+        base4 += glyph(F_CLEF, hx, yOf(6), SP, ` fill="${ink2}"`);
+        base4 += `<circle cx="${n110(hx + SP * 2.9)}" cy="${n110(yOf(6) - SP * 0.5)}" r="${n110(SP * 0.17)}" fill="${ink2}"/><circle cx="${n110(hx + SP * 2.9)}" cy="${n110(yOf(6) + SP * 0.5)}" r="${n110(SP * 0.17)}" fill="${ink2}"/>`;
+      } else base4 += glyph(C_CLEF, hx, yOf(voice.clef === "tenor" ? 6 : 4), SP, ` fill="${ink2}"`);
+      if (voice.octave) base4 += text(hx + SP * 1.2, voice.octave < 0 ? yOf(-1) + SP * 2.4 : yOf(9) - SP * 1.6, "8", { fs: 10, family: SERIF, style: "italic", anchor: "middle" });
       if (voice.clef === "treble") ext(yOf(2) - SP * 4.6, yOf(2) + SP * 2.8);
       hx += SP * 3.7;
       const keySig = (fifths, x, cancel = 0) => {
@@ -20519,10 +20519,10 @@ function drawMusic(L, el, opts) {
         const num10 = String(mt.text || mt.num), den = String(mt.den);
         return text(cx, SP * 1.84, num10, { fs: SP * 2.85, weight: "700", family: SERIF, anchor: "middle" }) + text(cx, SP * 3.84, den, { fs: SP * 2.85, weight: "700", family: SERIF, anchor: "middle" });
       };
-      base3 += keySig(sys.key, hx);
+      base4 += keySig(sys.key, hx);
       hx += Math.abs(sys.key) ? SP * (Math.abs(sys.key) * 1 + 0.6) : 0;
-      if (sys.showMeter) base3 += meterSig(sys.meter, hx);
-      if (vi === 0 && si > 0 && sys.measures.length) base3 += text(sys.x0 + SP * 0.2, -SP * 1.2, String(sys.firstNo), { fs: 10.5, fill: C2.muted, style: "italic" });
+      if (sys.showMeter) base4 += meterSig(sys.meter, hx);
+      if (vi === 0 && si > 0 && sys.measures.length) base4 += text(sys.x0 + SP * 0.2, -SP * 1.2, String(sys.firstNo), { fs: 10.5, fill: C2.muted, style: "italic" });
       let keyNow = sys.key;
       const placed = [];
       sys.measures.forEach((mm, mi) => {
@@ -20960,7 +20960,7 @@ function drawMusic(L, el, opts) {
           ext(ey - SP * 0.3);
         });
       }
-      let body = base3;
+      let body = base4;
       for (const [s, g] of [...byStep.entries()].sort((a, b) => a[0] - b[0])) body += part2(s, g);
       staffSvgs.push({ body, top, bottom });
     });
@@ -21019,12 +21019,12 @@ function braceSvg(x, ya, yb, ink2) {
   const xl = x - w;
   return `<path d="M${n110(x)} ${n110(ya)}C${n110(xl - w * 0.2)} ${n110(ya + h * 0.12)} ${n110(x + w * 0.1)} ${n110(m - h * 0.18)} ${n110(xl)} ${n110(m)}C${n110(x + w * 0.1)} ${n110(m + h * 0.18)} ${n110(xl - w * 0.2)} ${n110(yb - h * 0.12)} ${n110(x)} ${n110(yb)}C${n110(xl + w * 0.35)} ${n110(yb - h * 0.12)} ${n110(x + w * 0.55)} ${n110(m + h * 0.16)} ${n110(xl)} ${n110(m)}C${n110(x + w * 0.55)} ${n110(m - h * 0.16)} ${n110(xl + w * 0.35)} ${n110(ya + h * 0.12)} ${n110(x)} ${n110(ya)}Z" fill="${ink2}"/>`;
 }
-function restGlyph(base3, x, ink2, glyph) {
-  if (base3 >= WHOLE * 2) return `<rect x="${n110(x - SP * 0.5)}" y="${n110(SP * 1)}" width="${n110(SP * 1)}" height="${n110(SP * 1)}" fill="${ink2}"/>`;
-  if (base3 === WHOLE) return `<rect x="${n110(x - SP * 0.6)}" y="${n110(SP * 1)}" width="${n110(SP * 1.2)}" height="${n110(SP * 0.5)}" fill="${ink2}"/>`;
-  if (base3 === 960) return `<rect x="${n110(x - SP * 0.6)}" y="${n110(SP * 1.5)}" width="${n110(SP * 1.2)}" height="${n110(SP * 0.5)}" fill="${ink2}"/>`;
-  if (base3 === 480) return glyph(QUARTER_REST, x - SP * 0.45, SP * 2, SP, ` fill="${ink2}"`);
-  const hooks = Math.round(Math.log2(240 / base3)) + 1;
+function restGlyph(base4, x, ink2, glyph) {
+  if (base4 >= WHOLE * 2) return `<rect x="${n110(x - SP * 0.5)}" y="${n110(SP * 1)}" width="${n110(SP * 1)}" height="${n110(SP * 1)}" fill="${ink2}"/>`;
+  if (base4 === WHOLE) return `<rect x="${n110(x - SP * 0.6)}" y="${n110(SP * 1)}" width="${n110(SP * 1.2)}" height="${n110(SP * 0.5)}" fill="${ink2}"/>`;
+  if (base4 === 960) return `<rect x="${n110(x - SP * 0.6)}" y="${n110(SP * 1.5)}" width="${n110(SP * 1.2)}" height="${n110(SP * 0.5)}" fill="${ink2}"/>`;
+  if (base4 === 480) return glyph(QUARTER_REST, x - SP * 0.45, SP * 2, SP, ` fill="${ink2}"`);
+  const hooks = Math.round(Math.log2(240 / base4)) + 1;
   const topY = SP * 1.5 - (hooks > 2 ? SP : 0);
   const x0 = x - SP * 0.3;
   let s = "";
@@ -21233,12 +21233,13 @@ function musicRuntime() {
 var MUSIC_CSS = "[data-mn]{transition:fill .08s}[data-mn].pxmu-on{fill:var(--pxmu-hl)}.pxmu-btn{position:absolute;top:2px;right:2px;width:30px;height:30px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;background:rgba(127,127,127,.28);color:inherit;opacity:.55;transition:opacity .15s;padding:0;z-index:2}.pxmu-btn:hover,.pxmu-btn:focus-visible{opacity:1}.pxmu-btn svg{width:13px;height:13px;fill:currentColor}";
 var PLAY_ICON = '<svg viewBox="0 0 12 12"><path d="M2.5 1.5v9l8-4.5z"/></svg>';
 var STOP_ICON = '<svg viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1"/></svg>';
-function musicDeckButton(el) {
+function musicDeckButton(el, words = {}) {
   if (!musicModel(el).player) return "";
   const sched = musicSchedule(el);
   if (!sched.events.length) return "";
   const color2 = musicModel(el).theme === "light" ? "#1d1d1f" : "#e8ecf3";
-  return `<button type="button" class="pxmu-btn" aria-label="Play" data-mu-play="${esc11(JSON.stringify(sched))}" style="color:${color2}">${PLAY_ICON}</button>`;
+  const play = words.play || "Play", stop = words.stop || "Stop";
+  return `<button type="button" class="pxmu-btn" aria-label="${esc11(play)}" data-mu-play="${esc11(JSON.stringify(sched))}" data-mu-play-label="${esc11(play)}" data-mu-stop-label="${esc11(stop)}" style="color:${color2}">${PLAY_ICON}</button>`;
 }
 var deckScript2 = null;
 function musicDeckScript() {
@@ -21250,7 +21251,7 @@ function musicDeckScript() {
       document.head.appendChild(css);
       var PLAY = ${JSON.stringify(PLAY_ICON)}, STOP = ${JSON.stringify(STOP_ICON)};
       var playingBtn = null;
-      function reset() { if (playingBtn) { playingBtn.innerHTML = PLAY; playingBtn.setAttribute('aria-label', 'Play'); playingBtn = null; } }
+      function reset() { if (playingBtn) { playingBtn.innerHTML = PLAY; playingBtn.setAttribute('aria-label', playingBtn.getAttribute('data-mu-play-label') || 'Play'); playingBtn = null; } }
       document.querySelectorAll('[data-mu-play]').forEach(function(btn) {
         if (btn.closest('[inert]')) return;
         ['pointerdown', 'mousedown', 'touchstart'].forEach(function(n) { btn.addEventListener(n, function(e) { e.stopPropagation(); }); });
@@ -21263,7 +21264,7 @@ function musicDeckScript() {
           try { sched = JSON.parse(btn.getAttribute('data-mu-play')); } catch (err) { return; }
           playingBtn = btn;
           btn.innerHTML = STOP;
-          btn.setAttribute('aria-label', 'Stop');
+          btn.setAttribute('aria-label', btn.getAttribute('data-mu-stop-label') || 'Stop');
           player.play(btn.parentNode, sched, reset);
         });
         btn.addEventListener('keydown', function(e) { e.stopPropagation(); });
@@ -21623,14 +21624,15 @@ function imageViewerRuntime() {
     if (m.controls) {
       bar = make("div", ui + "right:8px;bottom:8px;display:flex;gap:4px", root);
       bar.setAttribute("data-iv-ui", "");
+      var said = m.words || {};
       var buttons = [
-        ["+", "Zoom in", function() {
+        ["+", said.zoomIn || "Zoom in", function() {
           zoomAt({ x: W3 / (mode === "side" && sideways ? 4 : 2), y: H2 / (mode === "side" && !sideways ? 4 : 2) }, 1.6);
         }],
-        [String.fromCharCode(8722), "Zoom out", function() {
+        [String.fromCharCode(8722), said.zoomOut || "Zoom out", function() {
           zoomAt({ x: W3 / (mode === "side" && sideways ? 4 : 2), y: H2 / (mode === "side" && !sideways ? 4 : 2) }, 1 / 1.6);
         }],
-        [String.fromCharCode(8634), "Show the whole picture", function() {
+        [String.fromCharCode(8634), said.showWhole || "Show the whole picture", function() {
           go({ x: 0.5, y: 0.5, zoom: 1, split: view.split }, true);
         }]
       ];
@@ -21659,7 +21661,7 @@ function imageViewerRuntime() {
       range.step = "any";
       range.tabIndex = -1;
       range.value = view.split;
-      range.setAttribute("aria-label", "Fade between the pictures");
+      range.setAttribute("aria-label", (m.words || {}).fade || "Fade between the pictures");
       on(range, "input", function() {
         stop();
         look({ x: view.x, y: view.y, zoom: view.zoom, split: +range.value });
@@ -21771,8 +21773,10 @@ function viewerMarkup(el, { step = 0, view = null, srcOf = esc12 } = {}) {
   const caption = m.views.some((x) => x.caption) ? `<div data-iv-caption style="position:absolute;z-index:3;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:68%;pointer-events:none;display:${said ? "block" : "none"};"><div style="${TAG}position:relative;padding:6px 12px;font-size:17px;">${esc12(said)}</div></div>` : "";
   return `<div data-iv-root style="${frame3}">${pane(1)}${mode === "zoom" ? "" : pane(2)}${handle}${caption}</div>`;
 }
-function viewerDeckAttrs(el) {
-  return ` data-iv="${cleanId(el)}" data-iv-config="${esc12(JSON.stringify(viewerConfig(viewerModel(el))))}" data-prevent-swipe`;
+function viewerDeckAttrs(el, words = null) {
+  const config = viewerConfig(viewerModel(el));
+  if (words) config.words = words;
+  return ` data-iv="${cleanId(el)}" data-iv-config="${esc12(JSON.stringify(config))}" data-prevent-swipe`;
 }
 var deckScript3 = null;
 function viewerDeckScript() {
@@ -22326,9 +22330,9 @@ function principalRay(target, T2, kind) {
 }
 function sourceRays(sc, s) {
   const rays = [];
-  const base3 = [s.x, s.y || 0];
+  const base4 = [s.x, s.y || 0];
   if (s.kind === "object" || s.kind === "point") {
-    const T2 = s.kind === "object" ? [s.x, (s.y || 0) + s.h] : base3;
+    const T2 = s.kind === "object" ? [s.x, (s.y || 0) + s.h] : base4;
     const target = sc.parts.find((p) => p.id === s.target) || firstIdeal(sc, T2);
     if (target && s.kind === "object") {
       for (const r of s.rays || []) {
@@ -22359,10 +22363,10 @@ function sourceRays(sc, s) {
     const d = uvec2(s.angle || 0), n = perp(d), count = Math.max(1, s.count || 1);
     for (let k = 0; k < count; k++) {
       const off = count === 1 ? 0 : -s.width / 2 + s.width * k / (count - 1);
-      rays.push({ p: add2(base3, mul2(n, off)), d, lam: s.light || null, color: s.color || "#fbbf24", src: { dir: d }, step: s.step || 0, source: s.id });
+      rays.push({ p: add2(base4, mul2(n, off)), d, lam: s.light || null, color: s.color || "#fbbf24", src: { dir: d }, step: s.step || 0, source: s.id });
     }
   } else if (s.kind === "laser") {
-    rays.push({ p: base3, d: uvec2(s.angle || 0), lam: s.light || null, color: s.color || (typeof s.light === "number" ? lamColor(s.light) : "#ef4444"), src: null, step: s.step || 0, source: s.id, laser: true });
+    rays.push({ p: base4, d: uvec2(s.angle || 0), lam: s.light || null, color: s.color || (typeof s.light === "number" ? lamColor(s.light) : "#ef4444"), src: null, step: s.step || 0, source: s.id, laser: true });
   }
   return rays;
 }
@@ -22833,8 +22837,8 @@ function render(m, a, o) {
   for (const s of m.sources) {
     const sel = o.sel === s.id, col = sel ? o.accent : ink2;
     if (s.kind === "object") {
-      const base3 = [s.x, s.y || 0], tip = [s.x, (s.y || 0) + s.h];
-      front += arrowShape(base3, tip, col, sw * 1.9, k);
+      const base4 = [s.x, s.y || 0], tip = [s.x, (s.y || 0) + s.h];
+      front += arrowShape(base4, tip, col, sw * 1.9, k);
       front += texSvg2(s.label || "O", s.x, -(tip[1] + Math.sign(s.h || 1) * 0.75 * k), fs, ink2);
       if (o.editor && sel) top += `<circle data-h="tip" cx="${X(tip)}" cy="${Y(tip)}" r="${n22(0.42 * k)}" fill="${esc13(o.accent)}" stroke="#fff" stroke-width="${n22(sw * 0.6)}"><title>Drag to change its height</title></circle>`;
       const im = a.tr.images[s.id];
@@ -22869,8 +22873,8 @@ function render(m, a, o) {
 function arrowShape(a, b, color2, w, k, dash) {
   const u = norm2(sub3(b, a)), L = len3(sub3(b, a));
   if (L < 1e-6) return "";
-  const h = Math.min(0.7 * k, L * 0.45), ww = 0.36 * k, base3 = sub3(b, mul3(u, h));
-  return `<path d="M${n22(a[0])} ${n22(-a[1])}L${n22(base3[0])} ${n22(-base3[1])}" stroke="${esc13(color2)}" stroke-width="${n22(w)}"${dash ? ` stroke-dasharray="${dash}"` : ""} fill="none"/><path d="M${n22(b[0])} ${n22(-b[1])}L${n22(base3[0] + perp2(u)[0] * ww)} ${n22(-(base3[1] + perp2(u)[1] * ww))}L${n22(base3[0] - perp2(u)[0] * ww)} ${n22(-(base3[1] - perp2(u)[1] * ww))}Z" fill="${dash ? "none" : esc13(color2)}" stroke="${esc13(color2)}" stroke-width="${n22(w * 0.5)}"/>`;
+  const h = Math.min(0.7 * k, L * 0.45), ww = 0.36 * k, base4 = sub3(b, mul3(u, h));
+  return `<path d="M${n22(a[0])} ${n22(-a[1])}L${n22(base4[0])} ${n22(-base4[1])}" stroke="${esc13(color2)}" stroke-width="${n22(w)}"${dash ? ` stroke-dasharray="${dash}"` : ""} fill="none"/><path d="M${n22(b[0])} ${n22(-b[1])}L${n22(base4[0] + perp2(u)[0] * ww)} ${n22(-(base4[1] + perp2(u)[1] * ww))}L${n22(base4[0] - perp2(u)[0] * ww)} ${n22(-(base4[1] - perp2(u)[1] * ww))}Z" fill="${dash ? "none" : esc13(color2)}" stroke="${esc13(color2)}" stroke-width="${n22(w * 0.5)}"/>`;
 }
 var objRays = (on, steps2) => ["parallel", "center", "focal", "C", "vertex"].map((k, i) => ({ kind: k, on: on.includes(k), step: steps2 ? steps2[k] || 0 : 0 }));
 var T = (key, name50, build) => ({ key, name: name50, build });
@@ -22982,29 +22986,29 @@ function cleanGlass(g) {
 function cleanPart(p, used) {
   const kind = p && p.kind;
   if (!kind || !KIND_NAME[kind] || SOURCE_KINDS[kind]) return null;
-  const base3 = PART_KINDS[kind] ? PART_KINDS[kind].make(0) : PART_KINDS[kind === "mirror" ? "concave" : "lens"].make(0);
-  const out = { ...base3, kind };
-  for (const [k, range] of Object.entries(PART_NUMS)) if (k in base3 || k === "x" || k === "y" || k === "rot") out[k] = num8(p[k], range, base3[k] ?? 0);
+  const base4 = PART_KINDS[kind] ? PART_KINDS[kind].make(0) : PART_KINDS[kind === "mirror" ? "concave" : "lens"].make(0);
+  const out = { ...base4, kind };
+  for (const [k, range] of Object.entries(PART_NUMS)) if (k in base4 || k === "x" || k === "y" || k === "rot") out[k] = num8(p[k], range, base4[k] ?? 0);
   if (kind === "lens" && Math.abs(out.f) < 0.2) out.f = 0.2 * (Math.sign(out.f) || 1);
   if (kind === "mirror" && Math.abs(out.R) < 0.5) out.R = 0.5 * (Math.sign(out.R) || 1);
-  if ("label" in base3 || p.label != null) out.label = str7(p.label, 40);
+  if ("label" in base4 || p.label != null) out.label = str7(p.label, 40);
   if (kind === "lens") out.look = p.look === "shape" ? "shape" : "symbol";
   if (kind === "lens" || kind === "mirror") out.marks = p.marks !== false;
   if (kind === "mirror") out.exact = !!p.exact;
-  if (REFRACTOR[kind]) out.glass = cleanGlass(p.glass ?? base3.glass);
+  if (REFRACTOR[kind]) out.glass = cleanGlass(p.glass ?? base4.glass);
   out.id = ID6.test(p.id) && !used.has(p.id) ? p.id : null;
   return out;
 }
 function cleanSource(s, used) {
   const kind = s && s.kind;
   if (!SOURCE_KINDS[kind]) return null;
-  const base3 = SOURCE_KINDS[kind].make(0);
-  const out = { ...base3 };
-  for (const [k, range] of Object.entries(SOURCE_NUMS)) if (k in base3 || k === "x" || k === "y") out[k] = num8(s[k], range, base3[k] ?? 0);
+  const base4 = SOURCE_KINDS[kind].make(0);
+  const out = { ...base4 };
+  for (const [k, range] of Object.entries(SOURCE_NUMS)) if (k in base4 || k === "x" || k === "y") out[k] = num8(s[k], range, base4[k] ?? 0);
   if (kind === "object") {
     if (Math.abs(out.h) < 0.05) out.h = 0.05 * (Math.sign(out.h) || 1);
-    out.label = str7(s.label ?? base3.label, 40);
-    const given = Array.isArray(s.rays) ? s.rays : base3.rays;
+    out.label = str7(s.label ?? base4.label, 40);
+    const given = Array.isArray(s.rays) ? s.rays : base4.rays;
     out.rays = RAY_KINDS.map((k) => {
       const r = given.find((x) => x && x.kind === k) || { on: false };
       return { kind: k, on: !!r.on, step: stepOf(r.step) };
@@ -23014,15 +23018,15 @@ function cleanSource(s, used) {
     if (s.target != null && ID6.test(s.target)) out.target = s.target;
   }
   if (kind === "point") {
-    out.fan = Math.max(1, Math.min(LIMITS5.fan, Math.round(Number(s.fan ?? base3.fan) || 1)));
+    out.fan = Math.max(1, Math.min(LIMITS5.fan, Math.round(Number(s.fan ?? base4.fan) || 1)));
     out.fanStep = stepOf(s.fanStep);
   }
   if (kind === "beam") {
-    out.count = Math.max(1, Math.min(LIMITS5.count, Math.round(Number(s.count ?? base3.count) || 1)));
+    out.count = Math.max(1, Math.min(LIMITS5.count, Math.round(Number(s.count ?? base4.count) || 1)));
     out.light = s.light === "white" ? "white" : null;
   }
   if (kind === "laser") out.light = [650, 532, 405].includes(Number(s.light)) ? Number(s.light) : num8(s.light, [380, 780], 650);
-  if (kind === "point" || kind === "beam") out.color = /^#[0-9a-f]{6}$/i.test(s.color) ? s.color : base3.color;
+  if (kind === "point" || kind === "beam") out.color = /^#[0-9a-f]{6}$/i.test(s.color) ? s.color : base4.color;
   if (kind === "beam" || kind === "laser") out.step = stepOf(s.step);
   out.id = ID6.test(s.id) && !used.has(s.id) ? s.id : null;
   return out;
@@ -23748,7 +23752,7 @@ function geometryRuntime() {
     opts = opts || {};
     var saved = parse51(cfg.script).objs, objs = clone2(saved), vals = compute(objs), step = 0, drag = null, anim = null;
     var plan = cfg.plan || { to: [objs.length], captions: [] };
-    var base3 = { W: cfg.W, H: cfg.H, view: cfg.view, dark: cfg.dark, axes: cfg.axes, grid: cfg.grid, label: opts.label };
+    var base4 = { W: cfg.W, H: cfg.H, view: cfg.view, dark: cfg.dark, axes: cfg.axes, grid: cfg.grid, label: opts.label };
     var draggable = objs.some(function(o) {
       return o.cmd === "Point" || o.cmd === "PointOn";
     });
@@ -23762,7 +23766,7 @@ function geometryRuntime() {
     }
     function draw() {
       var o = {}, k;
-      for (k in base3) o[k] = base3[k];
+      for (k in base4) o[k] = base4[k];
       o.upto = upto();
       o.anim = anim;
       o.tidy = plan.tidyAt != null && step >= plan.tidyAt;
@@ -23782,7 +23786,7 @@ function geometryRuntime() {
     function onDown(ev) {
       var p = point(ev);
       if (!p) return;
-      var h = hit(objs, vals, base3, p.x, p.y, upto()).filter(function(x) {
+      var h = hit(objs, vals, base4, p.x, p.y, upto()).filter(function(x) {
         return x.free;
       })[0];
       if (!h) return;
@@ -23799,7 +23803,7 @@ function geometryRuntime() {
       var p = point(ev);
       if (!p) return;
       if (!drag) {
-        var h = hit(objs, vals, base3, p.x, p.y, upto()).filter(function(x) {
+        var h = hit(objs, vals, base4, p.x, p.y, upto()).filter(function(x) {
           return x.free;
         })[0];
         root.style.cursor = h ? "grab" : "";
@@ -23809,7 +23813,7 @@ function geometryRuntime() {
       var ob = objs.filter(function(o) {
         return o.name === drag.name;
       })[0];
-      if (ob && dragTo(ob, vals, toWorld(base3, p.x, p.y), cfg.grid ? gridStep(frame3(base3).k) : 0)) {
+      if (ob && dragTo(ob, vals, toWorld(base4, p.x, p.y), cfg.grid ? gridStep(frame3(base4).k) : 0)) {
         vals = compute(objs);
         draw();
       }
@@ -24406,8 +24410,8 @@ function periodicRuntime(ROWS) {
     }
     if (z <= 36) return { r: 4, c: z - 18 };
     if (z <= 54) return { r: 5, c: z - 36 };
-    var base3 = z <= 86 ? 55 : 87, r = z <= 86 ? 6 : 7, fr = z <= 86 ? 9 : 10;
-    i = z - base3;
+    var base4 = z <= 86 ? 55 : 87, r = z <= 86 ? 6 : 7, fr = z <= 86 ? 9 : 10;
+    i = z - base4;
     if (i < 2) return { r, c: i + 1 };
     var fi = i - 2;
     if (fi <= 14) {
@@ -25075,10 +25079,10 @@ function periodicRuntime(ROWS) {
     var cells = cloudCells(s, A.w, A.h), k = 2 * s.l + 1, sz = k >= 5 ? 1.1 : 1.3;
     var paths = {};
     cells.forEach(function(c) {
-      var base3 = c.occ ? 1 : 0.16;
+      var base4 = c.occ ? 1 : 0.16;
       projectCell(s, c, 0.6, STILL[s.l], function(px, py, depth, sign) {
-        var bucket = Math.min(3, Math.floor((depth + 1) * 2)), key = (sign > 0 ? "p" : "n") + bucket + (base3 < 1 ? "e" : "");
-        var d = paths[key] || (paths[key] = { d: [], sign, op: base3 * (0.42 - 0.22 * (bucket / 2 - 0.75)) });
+        var bucket = Math.min(3, Math.floor((depth + 1) * 2)), key = (sign > 0 ? "p" : "n") + bucket + (base4 < 1 ? "e" : "");
+        var d = paths[key] || (paths[key] = { d: [], sign, op: base4 * (0.42 - 0.22 * (bucket / 2 - 0.75)) });
         d.d.push("M" + n111(A.x + px - sz / 2) + " " + n111(A.y + py - sz / 2) + "h" + sz + "v" + sz + "h-" + sz + "z");
       });
     });
@@ -25269,9 +25273,9 @@ function periodicRuntime(ROWS) {
         ctx.clearRect(0, 0, A.w, A.h);
         var a = 0.6 + (reduce ? 0 : ((now || t0) - t0) / 1e3 * 0.35);
         cells.forEach(function(c) {
-          var base3 = c.occ ? 1 : 0.16;
+          var base4 = c.occ ? 1 : 0.16;
           projectCell(sub4, c, a, 0, function(px, py, depth, sign) {
-            ctx.globalAlpha = base3 * (0.42 - 0.22 * depth);
+            ctx.globalAlpha = base4 * (0.42 - 0.22 * depth);
             ctx.fillStyle = sign > 0 ? th.pos : th.neg;
             ctx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
           });
@@ -26623,29 +26627,29 @@ function harmonicsRuntime(SH2) {
   function int7(v, lo, hi, dflt) {
     return Math.round(num10(v, lo, hi, dflt));
   }
-  function clean(o, base3) {
+  function clean(o, base4) {
     var s = {};
-    s.source = pick2(o.source, SOURCES, base3.source);
-    s.l = int7(o.l, 0, 60, base3.l);
-    s.m = int7(o.m, -s.l, s.l, Math.max(-s.l, Math.min(s.l, base3.m)));
-    s.form = pick2(o.form, FORMS, base3.form);
-    s.expr = typeof o.expr === "string" ? o.expr.slice(0, 2e3) : base3.expr;
-    var c = o.cap || {}, bc = base3.cap;
+    s.source = pick2(o.source, SOURCES, base4.source);
+    s.l = int7(o.l, 0, 60, base4.l);
+    s.m = int7(o.m, -s.l, s.l, Math.max(-s.l, Math.min(s.l, base4.m)));
+    s.form = pick2(o.form, FORMS, base4.form);
+    s.expr = typeof o.expr === "string" ? o.expr.slice(0, 2e3) : base4.expr;
+    var c = o.cap || {}, bc = base4.cap;
     s.cap = { theta: num10(c.theta, 0, 180, bc.theta), phi: num10(c.phi, -180, 360, bc.phi), radius: num10(c.radius, 1, 179, bc.radius), lmax: int7(c.lmax, 0, 60, bc.lmax) };
-    var k = o.sky || {}, bk = base3.sky;
+    var k = o.sky || {}, bk = base4.sky;
     s.sky = { seed: int7(k.seed, 1, 1e9, bk.seed), slope: num10(k.slope, 0, 6, bk.slope), lmax: int7(k.lmax, 2, 60, bk.lmax) };
-    s.part = pick2(o.part, PARTS, base3.part);
-    s.view = pick2(o.view, VIEWS, base3.view);
-    s.tableMax = int7(o.tableMax, 0, 5, base3.tableMax);
-    s.tableCell = pick2(o.tableCell, ["lobes", "sphere"], base3.tableCell);
-    s.projection = pick2(o.projection, ["mollweide", "plate"], base3.projection);
-    s.eastLeft = o.eastLeft === void 0 ? base3.eastLeft : !!o.eastLeft;
-    s.amplitude = num10(o.amplitude, 0.05, 0.6, base3.amplitude);
-    s.motion = pick2(o.motion, MOTIONS, base3.motion);
-    s.turn = num10(o.turn, -720, 720, base3.turn);
-    s.tilt = num10(o.tilt, -89, 89, base3.tilt);
-    s.nodes = o.nodes === void 0 ? base3.nodes : !!o.nodes;
-    s.axes = o.axes === void 0 ? base3.axes : !!o.axes;
+    s.part = pick2(o.part, PARTS, base4.part);
+    s.view = pick2(o.view, VIEWS, base4.view);
+    s.tableMax = int7(o.tableMax, 0, 5, base4.tableMax);
+    s.tableCell = pick2(o.tableCell, ["lobes", "sphere"], base4.tableCell);
+    s.projection = pick2(o.projection, ["mollweide", "plate"], base4.projection);
+    s.eastLeft = o.eastLeft === void 0 ? base4.eastLeft : !!o.eastLeft;
+    s.amplitude = num10(o.amplitude, 0.05, 0.6, base4.amplitude);
+    s.motion = pick2(o.motion, MOTIONS, base4.motion);
+    s.turn = num10(o.turn, -720, 720, base4.turn);
+    s.tilt = num10(o.tilt, -89, 89, base4.tilt);
+    s.nodes = o.nodes === void 0 ? base4.nodes : !!o.nodes;
+    s.axes = o.axes === void 0 ? base4.axes : !!o.axes;
     return s;
   }
   function normalize(el) {
@@ -26768,7 +26772,7 @@ function harmonicsRuntime(SH2) {
       var u = Math.abs(d[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1];
       var v = [d[1] * u[2] - d[2] * u[1], d[2] * u[0] - d[0] * u[2], d[0] * u[1] - d[1] * u[0]];
       u = [v[1] * d[2] - v[2] * d[1], v[2] * d[0] - v[0] * d[2], v[0] * d[1] - v[1] * d[0]];
-      var base3 = P2.length / 3;
+      var base4 = P2.length / 3;
       for (var i = 0; i <= seg; i++) {
         var a = 2 * PI * i / seg, ca = Math.cos(a), sa = Math.sin(a);
         var nx = u[0] * ca + v[0] * sa, ny = u[1] * ca + v[1] * sa, nz = u[2] * ca + v[2] * sa;
@@ -26782,7 +26786,7 @@ function harmonicsRuntime(SH2) {
         N3.push(nx * 0.9 + d[0] * 0.4, ny * 0.9 + d[1] * 0.4, nz * 0.9 + d[2] * 0.4);
       }
       for (i = 0; i < seg; i++) {
-        var a0 = base3 + 4 * i, a1 = base3 + 4 * (i + 1);
+        var a0 = base4 + 4 * i, a1 = base4 + 4 * (i + 1);
         I.push(a0, a1, a0 + 1, a1, a1 + 1, a0 + 1, a0 + 2, a1 + 2, a0 + 3, a1 + 2, a1 + 3, a0 + 3);
       }
     }
@@ -27079,22 +27083,22 @@ function harmonicsRuntime(SH2) {
     return t.replace(/\^\{?2\}?/g, "²").replace(/\^\{?3\}?/g, "³").replace(/-/g, "−").replace(/[{}]/g, "");
   }
   function drawName(ctx, x, y, form, l, m, size, color2) {
-    var base3, sub4, sup = "";
+    var base4, sub4, sup = "";
     var orb = form === "real" ? SH2.orbitalTex(l, m) : null;
     if (orb) {
-      base3 = orb[0];
+      base4 = orb[0];
       sub4 = uni(orb.slice(2));
     } else if (form === "real") {
-      base3 = "Y";
+      base4 = "Y";
       sub4 = l + "," + String(m).replace("-", "−");
     } else {
-      base3 = "Y";
+      base4 = "Y";
       sub4 = String(l);
       sup = String(m).replace("-", "−");
     }
     var big = "italic " + size.toFixed(1) + "px " + SERIF2, small = (orb ? "italic " : "") + (size * 0.68).toFixed(1) + "px " + SERIF2;
     ctx.font = big;
-    var bw = ctx.measureText(base3).width;
+    var bw = ctx.measureText(base4).width;
     ctx.font = small;
     var sw = Math.max(ctx.measureText(sub4).width, ctx.measureText(sup).width);
     var x0 = x - (bw + sw + 1) / 2;
@@ -27102,7 +27106,7 @@ function harmonicsRuntime(SH2) {
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
     ctx.font = big;
-    ctx.fillText(base3, x0, y + size * 0.3);
+    ctx.fillText(base4, x0, y + size * 0.3);
     ctx.font = small;
     ctx.fillText(sub4, x0 + bw + 1, y + size * 0.52);
     if (sup) ctx.fillText(sup, x0 + bw + 1, y - size * 0.12);
@@ -28462,6 +28466,56 @@ var viewer_default = {
     answerOnPhone: "Answer on your phone: {link}",
     scanOrGo: "Scan, or go to",
     waitingForAnswers: "Waiting for answers"
+  },
+  annotate: {
+    toolbar: "Annotate",
+    toggle: "Annotate (D)",
+    pen: "Pen",
+    highlighter: "Highlighter",
+    eraser: "Eraser (E)",
+    laser: "Laser pointer",
+    red: "Red",
+    orange: "Orange",
+    green: "Green",
+    blue: "Blue",
+    purple: "Purple",
+    white: "White",
+    black: "Black",
+    thin: "Thin",
+    medium: "Medium",
+    thick: "Thick",
+    undo: "Undo (Ctrl+Z)",
+    clear: "Clear slide",
+    clearConfirm: "Clear the ink on this slide?",
+    newBoard: "New board after this slide",
+    board: "Board",
+    deleteBoard: "Delete this board",
+    deleteBoardConfirm: "Delete this board and its ink?",
+    stop: "Stop annotating (Esc)",
+    done: "Done",
+    saving: "Saving…",
+    saved: "Saved",
+    keptLocally: "Kept on this device. It saves when you next open the presentation."
+  },
+  presenter: {
+    windowTitle: "Presenter — {title}",
+    slideOf: "Slide {n} / {total}",
+    prev: "← Prev",
+    prevTitle: "Previous (←)",
+    next: "Next →",
+    nextTitle: "Next (→)",
+    elapsed: "Time since you started",
+    notes: "Speaker notes",
+    noNotes: "No notes for this slide",
+    upcoming: "Upcoming slides"
+  },
+  elements: {
+    play: "Play",
+    stop: "Stop",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
+    showWhole: "Show the whole picture",
+    fade: "Fade between the pictures"
   }
 };
 
@@ -28563,6 +28617,56 @@ var viewer_default2 = {
     answerOnPhone: "Responde en tu teléfono: {link}",
     scanOrGo: "Escanea o entra en",
     waitingForAnswers: "Esperando respuestas"
+  },
+  annotate: {
+    toolbar: "Anotar",
+    toggle: "Anotar (D)",
+    pen: "Lápiz",
+    highlighter: "Resaltador",
+    eraser: "Borrador (E)",
+    laser: "Puntero láser",
+    red: "Rojo",
+    orange: "Naranja",
+    green: "Verde",
+    blue: "Azul",
+    purple: "Morado",
+    white: "Blanco",
+    black: "Negro",
+    thin: "Fino",
+    medium: "Medio",
+    thick: "Grueso",
+    undo: "Deshacer (Ctrl+Z)",
+    clear: "Limpiar diapositiva",
+    clearConfirm: "¿Borrar la tinta de esta diapositiva?",
+    newBoard: "Pizarra nueva después de esta diapositiva",
+    board: "Pizarra",
+    deleteBoard: "Eliminar esta pizarra",
+    deleteBoardConfirm: "¿Eliminar esta pizarra y su tinta?",
+    stop: "Dejar de anotar (Esc)",
+    done: "Listo",
+    saving: "Guardando…",
+    saved: "Guardado",
+    keptLocally: "Guardado en este dispositivo. Se guardará la próxima vez que abras la presentación."
+  },
+  presenter: {
+    windowTitle: "Presentador — {title}",
+    slideOf: "Diapositiva {n} / {total}",
+    prev: "← Anterior",
+    prevTitle: "Anterior (←)",
+    next: "Siguiente →",
+    nextTitle: "Siguiente (→)",
+    elapsed: "Tiempo desde que empezaste",
+    notes: "Notas del orador",
+    noNotes: "Esta diapositiva no tiene notas",
+    upcoming: "Próximas diapositivas"
+  },
+  elements: {
+    play: "Reproducir",
+    stop: "Detener",
+    zoomIn: "Acercar",
+    zoomOut: "Alejar",
+    showWhole: "Mostrar la imagen completa",
+    fade: "Fundido entre las imágenes"
   }
 };
 
@@ -28664,6 +28768,56 @@ var viewer_default3 = {
     answerOnPhone: "用手机作答：{link}",
     scanOrGo: "扫码，或访问",
     waitingForAnswers: "等待回答"
+  },
+  annotate: {
+    toolbar: "批注",
+    toggle: "批注（D）",
+    pen: "画笔",
+    highlighter: "荧光笔",
+    eraser: "橡皮擦（E）",
+    laser: "激光笔",
+    red: "红色",
+    orange: "橙色",
+    green: "绿色",
+    blue: "蓝色",
+    purple: "紫色",
+    white: "白色",
+    black: "黑色",
+    thin: "细",
+    medium: "中",
+    thick: "粗",
+    undo: "撤销（Ctrl+Z）",
+    clear: "清除本页笔迹",
+    clearConfirm: "清除本页的笔迹？",
+    newBoard: "在本页后新建白板",
+    board: "白板",
+    deleteBoard: "删除此白板",
+    deleteBoardConfirm: "删除此白板及其笔迹？",
+    stop: "停止批注（Esc）",
+    done: "完成",
+    saving: "正在保存…",
+    saved: "已保存",
+    keptLocally: "已保存在此设备上，下次打开演示文稿时会同步保存。"
+  },
+  presenter: {
+    windowTitle: "演讲者视图 — {title}",
+    slideOf: "第 {n} / {total} 页",
+    prev: "← 上一页",
+    prevTitle: "上一页（←）",
+    next: "下一页 →",
+    nextTitle: "下一页（→）",
+    elapsed: "已用时间",
+    notes: "演讲者备注",
+    noNotes: "本页没有备注",
+    upcoming: "后续幻灯片"
+  },
+  elements: {
+    play: "播放",
+    stop: "停止",
+    zoomIn: "放大",
+    zoomOut: "缩小",
+    showWhole: "显示整张图片",
+    fade: "在两张图片之间渐变"
   }
 };
 
@@ -28765,6 +28919,56 @@ var viewer_default4 = {
     answerOnPhone: "Antworte auf deinem Handy: {link}",
     scanOrGo: "Scanne oder öffne",
     waitingForAnswers: "Warte auf Antworten"
+  },
+  annotate: {
+    toolbar: "Annotieren",
+    toggle: "Annotieren (D)",
+    pen: "Stift",
+    highlighter: "Textmarker",
+    eraser: "Radierer (E)",
+    laser: "Laserpointer",
+    red: "Rot",
+    orange: "Orange",
+    green: "Grün",
+    blue: "Blau",
+    purple: "Lila",
+    white: "Weiß",
+    black: "Schwarz",
+    thin: "Dünn",
+    medium: "Mittel",
+    thick: "Dick",
+    undo: "Rückgängig (Strg+Z)",
+    clear: "Folie leeren",
+    clearConfirm: "Die Tinte auf dieser Folie löschen?",
+    newBoard: "Neue Tafel nach dieser Folie",
+    board: "Tafel",
+    deleteBoard: "Diese Tafel löschen",
+    deleteBoardConfirm: "Diese Tafel samt Tinte löschen?",
+    stop: "Annotieren beenden (Esc)",
+    done: "Fertig",
+    saving: "Wird gespeichert…",
+    saved: "Gespeichert",
+    keptLocally: "Auf diesem Gerät behalten. Gespeichert wird beim nächsten Öffnen der Präsentation."
+  },
+  presenter: {
+    windowTitle: "Referentenansicht — {title}",
+    slideOf: "Folie {n} / {total}",
+    prev: "← Zurück",
+    prevTitle: "Zurück (←)",
+    next: "Weiter →",
+    nextTitle: "Weiter (→)",
+    elapsed: "Zeit seit dem Start",
+    notes: "Notizen",
+    noNotes: "Keine Notizen zu dieser Folie",
+    upcoming: "Nächste Folien"
+  },
+  elements: {
+    play: "Abspielen",
+    stop: "Stopp",
+    zoomIn: "Vergrößern",
+    zoomOut: "Verkleinern",
+    showWhole: "Ganzes Bild zeigen",
+    fade: "Zwischen den Bildern überblenden"
   }
 };
 
@@ -28866,6 +29070,56 @@ var viewer_default5 = {
     answerOnPhone: "Répondez sur votre téléphone : {link}",
     scanOrGo: "Scannez, ou allez sur",
     waitingForAnswers: "En attente de réponses"
+  },
+  annotate: {
+    toolbar: "Annoter",
+    toggle: "Annoter (D)",
+    pen: "Stylo",
+    highlighter: "Surligneur",
+    eraser: "Gomme (E)",
+    laser: "Pointeur laser",
+    red: "Rouge",
+    orange: "Orange",
+    green: "Vert",
+    blue: "Bleu",
+    purple: "Violet",
+    white: "Blanc",
+    black: "Noir",
+    thin: "Fin",
+    medium: "Moyen",
+    thick: "Épais",
+    undo: "Annuler (Ctrl+Z)",
+    clear: "Effacer la diapositive",
+    clearConfirm: "Effacer l’encre de cette diapositive ?",
+    newBoard: "Nouveau tableau après cette diapositive",
+    board: "Tableau",
+    deleteBoard: "Supprimer ce tableau",
+    deleteBoardConfirm: "Supprimer ce tableau et son encre ?",
+    stop: "Arrêter d’annoter (Échap)",
+    done: "Terminé",
+    saving: "Enregistrement…",
+    saved: "Enregistré",
+    keptLocally: "Conservé sur cet appareil. L’enregistrement se fera à la prochaine ouverture de la présentation."
+  },
+  presenter: {
+    windowTitle: "Mode présentateur — {title}",
+    slideOf: "Diapositive {n} / {total}",
+    prev: "← Préc.",
+    prevTitle: "Précédente (←)",
+    next: "Suiv. →",
+    nextTitle: "Suivante (→)",
+    elapsed: "Temps écoulé depuis le début",
+    notes: "Notes de l’orateur",
+    noNotes: "Aucune note pour cette diapositive",
+    upcoming: "Diapositives suivantes"
+  },
+  elements: {
+    play: "Jouer",
+    stop: "Arrêter",
+    zoomIn: "Zoom avant",
+    zoomOut: "Zoom arrière",
+    showWhole: "Afficher l’image entière",
+    fade: "Fondu entre les images"
   }
 };
 
@@ -28967,6 +29221,56 @@ var viewer_default6 = {
     answerOnPhone: "スマートフォンで回答：{link}",
     scanOrGo: "スキャンするか、こちらへ",
     waitingForAnswers: "回答を待っています"
+  },
+  annotate: {
+    toolbar: "書き込み",
+    toggle: "書き込み（D）",
+    pen: "ペン",
+    highlighter: "蛍光ペン",
+    eraser: "消しゴム（E）",
+    laser: "レーザーポインター",
+    red: "赤",
+    orange: "オレンジ",
+    green: "緑",
+    blue: "青",
+    purple: "紫",
+    white: "白",
+    black: "黒",
+    thin: "細",
+    medium: "中",
+    thick: "太",
+    undo: "元に戻す（Ctrl+Z）",
+    clear: "スライドの書き込みを消去",
+    clearConfirm: "このスライドの書き込みを消去しますか？",
+    newBoard: "このスライドの後に新しいボード",
+    board: "ボード",
+    deleteBoard: "このボードを削除",
+    deleteBoardConfirm: "このボードと書き込みを削除しますか？",
+    stop: "書き込みを終了（Esc）",
+    done: "完了",
+    saving: "保存中…",
+    saved: "保存済み",
+    keptLocally: "この端末に保存しました。次にプレゼンテーションを開いたときに保存されます。"
+  },
+  presenter: {
+    windowTitle: "発表者ビュー — {title}",
+    slideOf: "スライド {n} / {total}",
+    prev: "← 前へ",
+    prevTitle: "前へ（←）",
+    next: "次へ →",
+    nextTitle: "次へ（→）",
+    elapsed: "開始からの経過時間",
+    notes: "スピーカーノート",
+    noNotes: "このスライドにはノートがありません",
+    upcoming: "次のスライド"
+  },
+  elements: {
+    play: "再生",
+    stop: "停止",
+    zoomIn: "拡大",
+    zoomOut: "縮小",
+    showWhole: "画像全体を表示",
+    fade: "2 枚の画像をフェードで切り替え"
   }
 };
 
@@ -29068,6 +29372,56 @@ var viewer_default7 = {
     answerOnPhone: "Responda pelo celular: {link}",
     scanOrGo: "Escaneie ou acesse",
     waitingForAnswers: "Aguardando respostas"
+  },
+  annotate: {
+    toolbar: "Anotar",
+    toggle: "Anotar (D)",
+    pen: "Caneta",
+    highlighter: "Marca-texto",
+    eraser: "Borracha (E)",
+    laser: "Ponteiro laser",
+    red: "Vermelho",
+    orange: "Laranja",
+    green: "Verde",
+    blue: "Azul",
+    purple: "Roxo",
+    white: "Branco",
+    black: "Preto",
+    thin: "Fino",
+    medium: "Médio",
+    thick: "Grosso",
+    undo: "Desfazer (Ctrl+Z)",
+    clear: "Limpar slide",
+    clearConfirm: "Apagar a tinta deste slide?",
+    newBoard: "Novo quadro depois deste slide",
+    board: "Quadro",
+    deleteBoard: "Excluir este quadro",
+    deleteBoardConfirm: "Excluir este quadro e a tinta dele?",
+    stop: "Parar de anotar (Esc)",
+    done: "Concluir",
+    saving: "Salvando…",
+    saved: "Salvo",
+    keptLocally: "Guardado neste dispositivo. Será salvo na próxima vez que você abrir a apresentação."
+  },
+  presenter: {
+    windowTitle: "Apresentador — {title}",
+    slideOf: "Slide {n} / {total}",
+    prev: "← Anterior",
+    prevTitle: "Anterior (←)",
+    next: "Próximo →",
+    nextTitle: "Próximo (→)",
+    elapsed: "Tempo desde o início",
+    notes: "Notas do apresentador",
+    noNotes: "Este slide não tem notas",
+    upcoming: "Próximos slides"
+  },
+  elements: {
+    play: "Tocar",
+    stop: "Parar",
+    zoomIn: "Ampliar",
+    zoomOut: "Reduzir",
+    showWhole: "Mostrar a imagem inteira",
+    fade: "Transição entre as imagens"
   }
 };
 
@@ -29187,6 +29541,56 @@ var viewer_default8 = {
     answerOnPhone: "أجب من هاتفك: {link}",
     scanOrGo: "امسح الرمز، أو انتقل إلى",
     waitingForAnswers: "في انتظار الإجابات"
+  },
+  annotate: {
+    toolbar: "التعليق",
+    toggle: "التعليق (D)",
+    pen: "القلم",
+    highlighter: "قلم التمييز",
+    eraser: "الممحاة (E)",
+    laser: "مؤشر الليزر",
+    red: "أحمر",
+    orange: "برتقالي",
+    green: "أخضر",
+    blue: "أزرق",
+    purple: "بنفسجي",
+    white: "أبيض",
+    black: "أسود",
+    thin: "رفيع",
+    medium: "متوسط",
+    thick: "سميك",
+    undo: "تراجع (Ctrl+Z)",
+    clear: "مسح الشريحة",
+    clearConfirm: "هل تريد مسح الحبر من هذه الشريحة؟",
+    newBoard: "لوح جديد بعد هذه الشريحة",
+    board: "لوح",
+    deleteBoard: "حذف هذا اللوح",
+    deleteBoardConfirm: "هل تريد حذف هذا اللوح وحبره؟",
+    stop: "إيقاف التعليق (Esc)",
+    done: "تم",
+    saving: "جارٍ الحفظ…",
+    saved: "محفوظ",
+    keptLocally: "محفوظ على هذا الجهاز. سيُحفظ عند فتح العرض التقديمي في المرة القادمة."
+  },
+  presenter: {
+    windowTitle: "عرض المقدّم — {title}",
+    slideOf: "الشريحة {n} / {total}",
+    prev: "→ السابق",
+    prevTitle: "السابق (←)",
+    next: "التالي ←",
+    nextTitle: "التالي (→)",
+    elapsed: "الوقت منذ البدء",
+    notes: "ملاحظات المتحدث",
+    noNotes: "لا توجد ملاحظات لهذه الشريحة",
+    upcoming: "الشرائح التالية"
+  },
+  elements: {
+    play: "تشغيل",
+    stop: "إيقاف",
+    zoomIn: "تكبير",
+    zoomOut: "تصغير",
+    showWhole: "عرض الصورة كاملة",
+    fade: "التلاشي بين الصورتين"
   }
 };
 
@@ -29286,6 +29690,56 @@ var viewer_default9 = {
     answerOnPhone: "Antwoord op je telefoon: {link}",
     scanOrGo: "Scan, of ga naar",
     waitingForAnswers: "Wachten op antwoorden"
+  },
+  annotate: {
+    toolbar: "Aantekenen",
+    toggle: "Aantekenen (D)",
+    pen: "Pen",
+    highlighter: "Markeerstift",
+    eraser: "Gum (E)",
+    laser: "Laseraanwijzer",
+    red: "Rood",
+    orange: "Oranje",
+    green: "Groen",
+    blue: "Blauw",
+    purple: "Paars",
+    white: "Wit",
+    black: "Zwart",
+    thin: "Dun",
+    medium: "Middel",
+    thick: "Dik",
+    undo: "Ongedaan maken (Ctrl+Z)",
+    clear: "Dia wissen",
+    clearConfirm: "De inkt op deze dia wissen?",
+    newBoard: "Nieuw bord na deze dia",
+    board: "Bord",
+    deleteBoard: "Dit bord verwijderen",
+    deleteBoardConfirm: "Dit bord en de inkt erop verwijderen?",
+    stop: "Stoppen met aantekenen (Esc)",
+    done: "Gereed",
+    saving: "Opslaan…",
+    saved: "Opgeslagen",
+    keptLocally: "Op dit apparaat bewaard. Het wordt opgeslagen wanneer je de presentatie weer opent."
+  },
+  presenter: {
+    windowTitle: "Presentatorweergave — {title}",
+    slideOf: "Dia {n} / {total}",
+    prev: "← Vorige",
+    prevTitle: "Vorige (←)",
+    next: "Volgende →",
+    nextTitle: "Volgende (→)",
+    elapsed: "Tijd sinds de start",
+    notes: "Sprekersnotities",
+    noNotes: "Geen notities bij deze dia",
+    upcoming: "Volgende dia’s"
+  },
+  elements: {
+    play: "Afspelen",
+    stop: "Stoppen",
+    zoomIn: "Inzoomen",
+    zoomOut: "Uitzoomen",
+    showWhole: "Hele afbeelding tonen",
+    fade: "Overvloeien tussen de afbeeldingen"
   }
 };
 
@@ -29385,6 +29839,56 @@ var viewer_default10 = {
     answerOnPhone: "휴대폰으로 답하세요: {link}",
     scanOrGo: "스캔하거나 다음 주소로 이동하세요",
     waitingForAnswers: "응답을 기다리는 중"
+  },
+  annotate: {
+    toolbar: "필기",
+    toggle: "필기 (D)",
+    pen: "펜",
+    highlighter: "형광펜",
+    eraser: "지우개 (E)",
+    laser: "레이저 포인터",
+    red: "빨강",
+    orange: "주황",
+    green: "초록",
+    blue: "파랑",
+    purple: "보라",
+    white: "흰색",
+    black: "검은색",
+    thin: "가늘게",
+    medium: "보통",
+    thick: "굵게",
+    undo: "실행 취소 (Ctrl+Z)",
+    clear: "슬라이드 지우기",
+    clearConfirm: "이 슬라이드의 필기를 지울까요?",
+    newBoard: "이 슬라이드 뒤에 새 보드",
+    board: "보드",
+    deleteBoard: "이 보드 삭제",
+    deleteBoardConfirm: "이 보드와 필기를 삭제할까요?",
+    stop: "필기 끝내기 (Esc)",
+    done: "완료",
+    saving: "저장 중…",
+    saved: "저장됨",
+    keptLocally: "이 기기에 보관했습니다. 다음에 프레젠테이션을 열 때 저장됩니다."
+  },
+  presenter: {
+    windowTitle: "발표자 보기 — {title}",
+    slideOf: "슬라이드 {n} / {total}",
+    prev: "← 이전",
+    prevTitle: "이전 (←)",
+    next: "다음 →",
+    nextTitle: "다음 (→)",
+    elapsed: "시작한 뒤 지난 시간",
+    notes: "발표자 노트",
+    noNotes: "이 슬라이드에는 노트가 없습니다",
+    upcoming: "다음 슬라이드"
+  },
+  elements: {
+    play: "재생",
+    stop: "정지",
+    zoomIn: "확대",
+    zoomOut: "축소",
+    showWhole: "전체 그림 보기",
+    fade: "두 그림 사이 페이드"
   }
 };
 
@@ -29494,6 +29998,56 @@ var viewer_default11 = {
     answerOnPhone: "Отвечайте с телефона: {link}",
     scanOrGo: "Отсканируйте или перейдите по адресу",
     waitingForAnswers: "Ждём ответов"
+  },
+  annotate: {
+    toolbar: "Рисование",
+    toggle: "Рисование (D)",
+    pen: "Перо",
+    highlighter: "Маркер",
+    eraser: "Ластик (E)",
+    laser: "Лазерная указка",
+    red: "Красный",
+    orange: "Оранжевый",
+    green: "Зелёный",
+    blue: "Синий",
+    purple: "Фиолетовый",
+    white: "Белый",
+    black: "Чёрный",
+    thin: "Тонкая",
+    medium: "Средняя",
+    thick: "Толстая",
+    undo: "Отменить (Ctrl+Z)",
+    clear: "Очистить слайд",
+    clearConfirm: "Стереть рисунки на этом слайде?",
+    newBoard: "Новая доска после этого слайда",
+    board: "Доска",
+    deleteBoard: "Удалить эту доску",
+    deleteBoardConfirm: "Удалить эту доску и рисунки на ней?",
+    stop: "Закончить рисование (Esc)",
+    done: "Готово",
+    saving: "Сохранение…",
+    saved: "Сохранено",
+    keptLocally: "Сохранено на этом устройстве. Изменения сохранятся, когда вы снова откроете презентацию."
+  },
+  presenter: {
+    windowTitle: "Режим докладчика — {title}",
+    slideOf: "Слайд {n} / {total}",
+    prev: "← Назад",
+    prevTitle: "Назад (←)",
+    next: "Далее →",
+    nextTitle: "Далее (→)",
+    elapsed: "Время с начала",
+    notes: "Заметки докладчика",
+    noNotes: "К этому слайду нет заметок",
+    upcoming: "Следующие слайды"
+  },
+  elements: {
+    play: "Воспроизвести",
+    stop: "Стоп",
+    zoomIn: "Увеличить",
+    zoomOut: "Уменьшить",
+    showWhole: "Показать изображение целиком",
+    fade: "Плавный переход между изображениями"
   }
 };
 
@@ -29518,6 +30072,42 @@ function viewerWords(locale) {
   return { ...cache4[code2] };
 }
 
+// client/src/utils/deckLang.js
+function cleanLang(tag) {
+  if (typeof tag !== "string") return null;
+  const t = tag.trim().replace(/_/g, "-");
+  if (!t || t.length > 35 || !/^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$/.test(t)) return null;
+  return t.split("-").map((part2, i) => {
+    if (i === 0) return part2.toLowerCase();
+    if (part2.length === 4 && /^[A-Za-z]+$/.test(part2)) return part2[0].toUpperCase() + part2.slice(1).toLowerCase();
+    if (part2.length === 2 && /^[A-Za-z]+$/.test(part2)) return part2.toUpperCase();
+    return part2.toLowerCase();
+  }).join("-");
+}
+var base3 = (lang) => (cleanLang(lang) || "").split("-")[0];
+var RTL_LANGS = ["ar", "he", "fa", "ur"];
+var isRtl = (lang) => RTL_LANGS.includes(base3(lang));
+function langFont(lang) {
+  const code2 = cleanLang(lang);
+  if (!code2) return null;
+  const b = base3(code2);
+  if (b === "zh") return /-(Hant|TW|HK|MO)\b/.test(code2) ? "Noto Sans TC" : "Noto Sans SC";
+  if (b === "ja") return "Noto Sans JP";
+  if (b === "ko") return "Noto Sans KR";
+  if (b === "ar" || b === "fa" || b === "ur") return "Noto Sans Arabic";
+  if (b === "he") return "Noto Sans Hebrew";
+  return null;
+}
+function langFontHref(lang) {
+  const font = langFont(lang);
+  return font ? `https://fonts.googleapis.com/css2?family=${font.replace(/ /g, "+")}:wght@400;700&display=swap` : "";
+}
+function withLangFont(stack, lang) {
+  const font = langFont(lang);
+  if (!font) return stack || "";
+  return stack ? `${stack}, '${font}'` : `'${font}', sans-serif`;
+}
+
 // client/src/utils/annotationOverlay.js
 function installAnnotations(config) {
   const NS = "http://www.w3.org/2000/svg";
@@ -29525,8 +30115,40 @@ function installAnnotations(config) {
   const set = config.set;
   set.slides = set.slides || {};
   set.boards = set.boards || [];
+  const T2 = Object.assign({
+    toolbar: "Annotate",
+    toggle: "Annotate (D)",
+    pen: "Pen",
+    highlighter: "Highlighter",
+    eraser: "Eraser (E)",
+    laser: "Laser pointer",
+    red: "Red",
+    orange: "Orange",
+    green: "Green",
+    blue: "Blue",
+    purple: "Purple",
+    white: "White",
+    black: "Black",
+    thin: "Thin",
+    medium: "Medium",
+    thick: "Thick",
+    undo: "Undo (Ctrl+Z)",
+    clear: "Clear slide",
+    clearConfirm: "Clear the ink on this slide?",
+    newBoard: "New board after this slide",
+    board: "Board",
+    deleteBoard: "Delete this board",
+    deleteBoardConfirm: "Delete this board and its ink?",
+    stop: "Stop annotating (Esc)",
+    done: "Done",
+    saving: "Saving…",
+    saved: "Saved",
+    keptLocally: "Kept on this device. It saves when you next open the presentation."
+  }, config.words || {});
   const COLORS4 = ["#ef4444", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7", "#ffffff", "#111827"];
+  const COLOR_NAMES = ["red", "orange", "green", "blue", "purple", "white", "black"];
   const SIZES = [3, 6, 12];
+  const SIZE_NAMES = ["thin", "medium", "thick"];
   const ERASE_RADIUS = 10;
   let tool = null;
   let color2 = COLORS4[0];
@@ -29652,7 +30274,7 @@ function installAnnotations(config) {
   function clearPage() {
     const section = currentPage();
     const paths = section && pathsOf(section);
-    if (!paths || !paths.length || !confirm("Clear the ink on this slide?")) return;
+    if (!paths || !paths.length || !confirm(T2.clearConfirm)) return;
     pushUndo(section, { type: "clear", paths: paths.splice(0) });
     render2(section);
     scheduleSave();
@@ -29683,7 +30305,7 @@ function installAnnotations(config) {
   function deleteBoard() {
     const section = currentPage();
     const board = boardOf(section);
-    if (!board || board.paths.length && !confirm("Delete this board and its ink?")) return;
+    if (!board || board.paths.length && !confirm(T2.deleteBoardConfirm)) return;
     set.boards = set.boards.filter((b) => b !== board);
     for (const b of set.boards) if (b.afterId === board.id) b.afterId = board.afterId;
     Reveal.prev();
@@ -29702,7 +30324,7 @@ function installAnnotations(config) {
   }
   const hasInk = () => Object.values(set.slides).some((s) => s.paths.length) || set.boards.length > 0;
   function scheduleSave() {
-    status("Saving…");
+    status(T2.saving);
     flush();
   }
   function flush() {
@@ -29714,7 +30336,7 @@ function installAnnotations(config) {
   }
   window.addEventListener("message", (e) => {
     if (e.source !== window.parent || e.data?.type !== `${config.message}:status`) return;
-    status(e.data.saved ? "Saved" : "Kept on this device. It saves when you next open the presentation.");
+    status(e.data.saved ? T2.saved : T2.keptLocally);
   });
   const shield = document.createElement("div");
   shield.className = "pp-shield";
@@ -29849,7 +30471,8 @@ function installAnnotations(config) {
   const bar = document.createElement("div");
   bar.className = "pp-bar";
   bar.setAttribute("role", "toolbar");
-  bar.setAttribute("aria-label", "Annotate");
+  bar.setAttribute("aria-label", T2.toolbar);
+  if (config.lang) bar.setAttribute("lang", config.lang);
   const button = (label, content, onClick, extra = "") => {
     const b = document.createElement("button");
     b.type = "button";
@@ -29863,18 +30486,19 @@ function installAnnotations(config) {
     });
     return b;
   };
+  const esc15 = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const sep = () => Object.assign(document.createElement("span"), { className: "pp-sep" });
   const toolButtons = {};
   const swatchButtons = [], sizeButtons = [];
-  const toggle = button("Annotate (D)", "&#9998;", () => setTool(tool ? null : "pen"), "pp-toggle");
+  const toggle = button(T2.toggle, "&#9998;", () => setTool(tool ? null : "pen"), "pp-toggle");
   bar.append(toggle);
-  for (const [name50, label, icon] of [["pen", "Pen", "&#9998;"], ["highlighter", "Highlighter", "&#9646;"], ["eraser", "Eraser (E)", "&#9003;"], ["laser", "Laser pointer", "&#9673;"]]) {
+  for (const [name50, label, icon] of [["pen", T2.pen, "&#9998;"], ["highlighter", T2.highlighter, "&#9646;"], ["eraser", T2.eraser, "&#9003;"], ["laser", T2.laser, "&#9673;"]]) {
     toolButtons[name50] = button(label, icon, () => setTool(name50));
     bar.append(toolButtons[name50]);
   }
   bar.append(sep());
-  for (const c of COLORS4) {
-    const b = button(`Color ${c}`, `<span class="pp-swatch" style="background:${c}"></span>`, () => {
+  for (const [i, c] of COLORS4.entries()) {
+    const b = button(T2[COLOR_NAMES[i]], `<span class="pp-swatch" style="background:${c}"></span>`, () => {
       color2 = c;
       if (tool !== "highlighter") setTool("pen");
       refresh();
@@ -29884,8 +30508,8 @@ function installAnnotations(config) {
     bar.append(b);
   }
   bar.append(sep());
-  for (const s of SIZES) {
-    const b = button(`Width ${s}`, `<span class="pp-dot" style="width:${s + 3}px;height:${s + 3}px"></span>`, () => {
+  for (const [i, s] of SIZES.entries()) {
+    const b = button(T2[SIZE_NAMES[i]], `<span class="pp-dot" style="width:${s + 3}px;height:${s + 3}px"></span>`, () => {
       size = s;
       refresh();
     });
@@ -29894,15 +30518,15 @@ function installAnnotations(config) {
     bar.append(b);
   }
   bar.append(sep());
-  bar.append(button("Undo (Ctrl+Z)", "&#8630;", undo));
-  bar.append(button("Clear slide", "&#128465;", clearPage));
+  bar.append(button(T2.undo, "&#8630;", undo));
+  bar.append(button(T2.clear, "&#128465;", clearPage));
   bar.append(sep());
-  bar.append(button("New board after this slide", "&#65291; Board", addBoard));
-  bar.append(button("Delete this board", "&#10005; Board", deleteBoard, "pp-board-only"));
+  bar.append(button(T2.newBoard, "&#65291; " + esc15(T2.board), addBoard));
+  bar.append(button(T2.deleteBoard, "&#10005; " + esc15(T2.board), deleteBoard, "pp-board-only"));
   const statusEl = Object.assign(document.createElement("span"), { className: "pp-status" });
   statusEl.setAttribute("aria-live", "polite");
   bar.append(statusEl);
-  bar.append(button("Stop annotating (Esc)", "Done", () => setTool(null)));
+  bar.append(button(T2.stop, esc15(T2.done), () => setTool(null)));
   for (const type of ["pointerdown", "touchstart", "mousedown"]) bar.addEventListener(type, (e) => e.stopPropagation());
   document.body.appendChild(bar);
   function status(text) {
@@ -51209,16 +51833,16 @@ function statesCss(slides) {
       const states = elementStates(el);
       if (!states.length) continue;
       const values = states.map(stateValues);
-      const base3 = `[data-el="${el.id}"]`;
+      const base4 = `[data-el="${el.id}"]`;
       const where = (sel) => `.reveal .slides :where(${sel})`;
       const turns = values.some((v) => v.flipX || v.flipY || v.scale != null);
       const transform = (v) => `perspective(1000px) rotateX(${v.flipY || 0}deg) rotateY(${v.flipX || 0}deg) scale(${v.scale ?? 1})`;
       const own = [turns && `transform:${transform({})}`, el.backfaceHidden === true && "backface-visibility:hidden"].filter(Boolean);
-      if (own.length) rules.push(`${where(base3)} { ${own.join("; ")}; }`);
+      if (own.length) rules.push(`${where(base4)} { ${own.join("; ")}; }`);
       const line = el.shape === "line" || el.shape === "line-arrow";
       states.forEach((st, i) => {
         const v = values[i];
-        const on = [`${base3}[data-st="${st.id}"]:not([data-hover-st])`, `${base3}[data-hover-st="${st.id}"]`];
+        const on = [`${base4}[data-st="${st.id}"]:not([data-hover-st])`, `${base4}[data-hover-st="${st.id}"]`];
         const decl = [`--st-dur:${v.duration}ms`, `--st-ease:${v.easing}`];
         for (const [key, prop] of [["x", "left"], ["y", "top"], ["width", "width"], ["height", "height"]]) {
           if (v[key] != null) decl.push(`${prop}:${v[key]}px !important`);
@@ -51651,6 +52275,20 @@ function cssValue(val) {
   if (val == null) return "";
   return String(val).replace(/[<>"`;{}\\\r\n]/g, "");
 }
+function htmlLangAttr(presentation) {
+  const lang = cleanLang(presentation?.lang);
+  return lang ? ` lang="${lang}"` : "";
+}
+function langFontLink(presentation) {
+  const href = langFontHref(presentation?.lang);
+  return href ? `
+  <link rel="stylesheet" href="${href}">` : "";
+}
+var textDirAttr = (presentation) => isRtl(presentation?.lang) ? ' dir="rtl"' : "";
+function wordsUnder(words, prefix) {
+  const at = prefix + ".";
+  return Object.fromEntries(Object.entries(words).filter(([k]) => k.startsWith(at)).map(([k, v]) => [k.slice(at.length), v]));
+}
 function sanitizeCustomCSS(css) {
   if (!css || typeof css !== "string") return "";
   return css.replace(/<\/style/gi, "&lt;/style").replace(/<script/gi, "&lt;script").replace(/expression\s*\(/gi, "/* expression blocked */ (").replace(/url\s*\(\s*['"]?\s*javascript:/gi, "url(/* blocked */");
@@ -51755,7 +52393,9 @@ function generateRevealHTML(presentation, opts = {}) {
   const polls = pollTables(presentation);
   const slideW = Number(presentation.slideWidth) || 960;
   const slideH = Number(presentation.slideHeight) || 540;
-  const globalFont = cssValue(deckTextFont(presentation.globalFont, presentation.theme));
+  const baseFont = cssValue(deckTextFont(presentation.globalFont, presentation.theme));
+  const globalFont = baseFont ? withLangFont(baseFont, presentation.lang) : "";
+  const textDir = textDirAttr(presentation);
   const bodySize = bodySizeStyle(deckTextStyles(presentation.textStyles, presentation.theme));
   const headingCss = textStyleCss(deckTextStyles(presentation.textStyles, presentation.theme), ".reveal .slides section");
   const showFooter = presentation.showFooter || false;
@@ -51820,10 +52460,10 @@ function generateRevealHTML(presentation, opts = {}) {
         const content = resolveCitationsInHtml(el.content || "", citations.labelByKey);
         const textHook = (fragClass2 ? fragClass2.replace(/"$/, ` ${TEXT_CLASS}"`) : ` class="${TEXT_CLASS}"`) + placeholderAttr(el);
         if (el.sizeMode === "shrink") {
-          return `<div${dataId2}${textHook}${fragIdx2}${enterAttrs2}${actionAttrs2} data-fit="shrink" style="${style} color:${palette.text};${spacingStyle}"><div style="position:relative;padding:8px 12px;box-sizing:border-box;transform-origin:0 0;">${content}</div></div>`;
+          return `<div${dataId2}${textHook}${textDir}${fragIdx2}${enterAttrs2}${actionAttrs2} data-fit="shrink" style="${style} color:${palette.text};${spacingStyle}"><div style="position:relative;padding:8px 12px;box-sizing:border-box;transform-origin:0 0;">${content}</div></div>`;
         }
         const textStyle = el.sizeMode === "auto" ? `position:absolute;left:${el.x}px;top:${el.y}px;width:${el.width}px;height:auto;z-index:${el.zIndex || 1};overflow:visible;box-sizing:border-box;${shadowStyle}${rotationStyle}` : style;
-        return `<div${dataId2}${textHook}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${textStyle} padding:8px 12px; color:${palette.text};${spacingStyle}">${content}</div>`;
+        return `<div${dataId2}${textHook}${textDir}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${textStyle} padding:8px 12px; color:${palette.text};${spacingStyle}">${content}</div>`;
       }
       if (el.type === "image") {
         const src = absoluteSrc(sanitizeUrl(el.src));
@@ -51850,7 +52490,7 @@ function generateRevealHTML(presentation, opts = {}) {
       }
       if (el.type === "shape") {
         const opacityStyle = el.opacity !== void 0 && el.opacity !== 1 ? `opacity:${el.opacity};` : "";
-        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}${opacityStyle}">${shapeSvg(el)}</div>`;
+        return `<div${dataId2}${fragClass2}${el.text ? textDir : ""}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}${opacityStyle}">${shapeSvg(el)}</div>`;
       }
       if (el.type === "tikz") {
         return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}">${tikzDiagramSvg(el)}</div>`;
@@ -51889,10 +52529,10 @@ function generateRevealHTML(presentation, opts = {}) {
       }
       if (el.type === "music") {
         const fxId = String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "");
-        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} data-fx="${fxId}" data-fx-dim="${el.dimPast ? 1 : 0}" style="${style.replace("overflow:hidden;", "overflow:visible;")}">${musicSvg(el, { deck: fxId })}${musicDeckButton(el)}</div>`;
+        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} data-fx="${fxId}" data-fx-dim="${el.dimPast ? 1 : 0}" style="${style.replace("overflow:hidden;", "overflow:visible;")}">${musicSvg(el, { deck: fxId })}${musicDeckButton(el, wordsUnder(words, "elements"))}</div>`;
       }
       if (el.type === "imageviewer") {
-        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2}${viewerDeckAttrs(el)} style="${style}${globalFont ? `font-family:${globalFont};` : ""}">${viewerMarkup(el, { srcOf: (src) => absoluteSrc(sanitizeUrl(src)) })}</div>`;
+        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2}${viewerDeckAttrs(el, wordsUnder(words, "elements"))} style="${style}${globalFont ? `font-family:${globalFont};` : ""}">${viewerMarkup(el, { srcOf: (src) => absoluteSrc(sanitizeUrl(src)) })}</div>`;
       }
       if (el.type === "poll") {
         return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}${globalFont ? `font-family:${globalFont};` : ""}"><div data-poll="${pollId(el)}" style="width:100%;height:100%;">${pollDeckHtml(el, opts.live, words)}</div></div>`;
@@ -52259,7 +52899,7 @@ ${sections}
     </section>`;
   }
   return `<!doctype html>
-<html>
+<html${htmlLangAttr(presentation)}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -52275,7 +52915,7 @@ ${sections}
   <link rel="stylesheet" href="${(0, import_libraries6.libUrl)("latex.js", "dist/fonts/cmu.css")}">
   <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/futura-pt">
   <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/bauhaus-93">
-  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/national-park">${customFontLinks(customFonts)}
+  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/national-park">${langFontLink(presentation)}${customFontLinks(customFonts)}
   <style>${customFontFaces(customFonts)}
     ${latinModernFaces().replace(/\n/g, "\n    ")}
   </style>
@@ -52284,8 +52924,10 @@ ${sections}
     /* Override reveal.js theme CSS variables to match editor */
     :root { --r-main-font-size: 42px; --r-block-margin: 0px; --r-heading-margin: 0 0 0.4em 0; --r-heading-text-transform: none; --r-heading-letter-spacing: normal; }
     /* Reset reveal.js section padding/alignment so absolute positions match the editor canvas exactly */
-    .reveal .slides section { padding: 0 !important; text-align: left !important; overflow: hidden !important; font-family: ${DEFAULT_DECK_FONT}; line-height: 1.4 !important; text-transform: none; letter-spacing: normal; }
+    .reveal .slides section { padding: 0 !important; text-align: left !important; overflow: hidden !important; font-family: ${withLangFont(DEFAULT_DECK_FONT, presentation.lang)}; line-height: 1.4 !important; text-transform: none; letter-spacing: normal; }
     .reveal .slides section > * { overflow: hidden; }
+    /* Right-to-left text boxes (deck.lang) start at the right */
+    .reveal .slides section [dir="rtl"] { text-align: start; }
     /* Headings are in the deck's font, as in the editor, not the reveal.js theme's heading font (League Gothic, Source Sans Pro, …) */
     .reveal .slides section :is(h1, h2, h3, h4, h5, h6) { font-family: inherit; }
     /* Override ALL theme element styles to match TipTap editor exactly */
@@ -52858,18 +53500,21 @@ ${showTimeWidget ? `
     })();
 ` : ""}
   </script>
-${opts.annotate ? annotationScript(presentation, opts.annotate.set) : ""}
+${opts.annotate ? annotationScript(presentation, opts.annotate.set, words) : ""}
 ${opts.bridge ? DECK_BRIDGE_SCRIPT : ""}
 </body>
 </html>`;
 }
-function annotationScript(presentation, set) {
+function annotationScript(presentation, set, words = viewerWords("en")) {
   const config = {
     set,
     message: ANNOTATION_MESSAGE,
     origin: globalThis.location?.origin || "*",
     slideW: presentation.slideWidth || 960,
-    slideH: presentation.slideHeight || 540
+    slideH: presentation.slideHeight || 540,
+    // The toolbar's words, in the viewer's language
+    words: wordsUnder(words, "annotate"),
+    lang: words._lang
   };
   const json = JSON.stringify(config).replace(/</g, "\\u003c");
   return `  <script>

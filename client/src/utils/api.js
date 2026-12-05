@@ -1,4 +1,7 @@
-import { apiErrorText } from '../i18n'
+import { apiErrorText, activeLocale, PSEUDO } from '../i18n'
+
+// A new presentation's language (deck.lang): the author's interface language
+const newDeckLang = () => { const l = activeLocale(); return l && l !== PSEUDO ? l : 'en' }
 
 let _getToken = async () => null
 export function setTokenGetter(fn) { _getToken = fn }
@@ -112,10 +115,11 @@ async function themeReply(r) {
 export const api = {
   getPresentations: () => authFetch(`${BASE}/presentations`).then(safeJson),
   getPresentation: (id) => authFetch(`${BASE}/presentations/${id}`).then(safeJson).then(deck => noteVersion(id, deck)),
+  // In the author's interface language unless `data` says otherwise
   createPresentation: (data) => authFetch(`${BASE}/presentations`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
+    body: JSON.stringify({ lang: newDeckLang(), ...data })
   }).then(async r => { const b = await safeJson(r); if (!r.ok) throw new Error(b.message || b.error || 'Create failed'); return b }),
   updatePresentation: savePresentation,
   // After a refused save, to save over the version that's there now
@@ -525,7 +529,7 @@ export const api = {
   // The landing page's examples: { hero, examples }, or null
   getLandingExamples: () => _fetch(`${BASE}/examples`).then(r => (r.ok ? r.json() : null)),
   // A presentation of one's own from a landing page template: { id, title }
-  useTemplate: (slug) => authFetch(`${BASE}/landing-templates/${encodeURIComponent(slug)}/use`, { method: 'POST' }).then(r => checked(r, 'Could not make your copy')),
+  useTemplate: (slug) => authFetch(`${BASE}/landing-templates/${encodeURIComponent(slug)}/use`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: newDeckLang() }) }).then(r => checked(r, 'Could not make your copy')),
   // One of the landing page's example decks, or null
   getExample: (slug) => _fetch(`${BASE}/examples/${encodeURIComponent(slug)}`).then(r => (r.ok ? r.json() : null)),
   // Copies of the datasets an example deck plots, linked to presentation pid

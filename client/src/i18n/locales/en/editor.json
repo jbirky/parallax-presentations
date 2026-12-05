@@ -508,7 +508,10 @@
     "bibliography": "Bibliography",
     "editorThemeHint": "How the editor looks to you; the slides don't change",
     "addSection": "+ Add Section",
-    "manageBibliography": "Manage Bibliography"
+    "manageBibliography": "Manage Bibliography",
+    "contentLanguage": "Language of the content",
+    "contentLanguageNotSet": "Not set",
+    "contentLanguageHelp": "Marks the language the slides are written in, for screen readers, search, hyphenation and fonts. Translations start from it."
   },
   "history": {
     "slides": {

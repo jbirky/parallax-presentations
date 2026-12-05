@@ -865,7 +865,7 @@ describe('presenter mode — speaker notes panel', () => {
     const doc = parseHTML(generatePresenterHTML(makePresenterPres()))
     const notesSection = doc.getElementById('pv-notes')
     expect(notesSection).toBeTruthy()
-    expect(notesSection.querySelector('.pv-notes-label').textContent).toBe('Speaker Notes')
+    expect(notesSection.querySelector('.pv-notes-label').textContent).toBe('Speaker notes')
   })
 
   it('has a notes text container', () => {
@@ -893,7 +893,7 @@ describe('presenter mode — upcoming slides', () => {
     const doc = parseHTML(generatePresenterHTML(makePresenterPres()))
     const upcoming = doc.getElementById('pv-upcoming')
     expect(upcoming).toBeTruthy()
-    expect(upcoming.querySelector('.pv-upcoming-label').textContent).toBe('Upcoming Slides')
+    expect(upcoming.querySelector('.pv-upcoming-label').textContent).toBe('Upcoming slides')
   })
 
   it('renders a thumbnail for each slide', () => {

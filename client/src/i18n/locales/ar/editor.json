@@ -537,7 +537,10 @@
     "bibliography": "المراجع",
     "editorThemeHint": "كيف يبدو المحرر لك؛ لا تتغير الشرائح",
     "addSection": "+ إضافة قسم",
-    "manageBibliography": "إدارة المراجع"
+    "manageBibliography": "إدارة المراجع",
+    "contentLanguage": "لغة المحتوى",
+    "contentLanguageNotSet": "غير محددة",
+    "contentLanguageHelp": "تحدد اللغة التي كُتبت بها الشرائح، لقارئات الشاشة والبحث وتقسيم الكلمات والخطوط. ومنها تبدأ الترجمات."
   },
   "history": {
     "slides": {

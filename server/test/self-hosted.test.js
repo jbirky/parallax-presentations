@@ -70,6 +70,16 @@ describe('the self-hosted version', () => {
     assert.ok((await call('GET', '/api/presentations')).body.some(p => p.id === id))
   })
 
+  it('gives a new presentation the language it was made in, else English', async () => {
+    const sent = (await call('POST', '/api/presentations', { title: 'Charla', lang: 'es-mx' })).body
+    assert.equal(sent.lang, 'es-MX')
+    assert.equal((await call('POST', '/api/presentations', { title: 'Talk' })).body.lang, 'en')
+    assert.equal((await call('POST', '/api/presentations', { title: 'Odd', lang: '<b>' })).body.lang, 'en')
+    // A copy keeps its original's
+    const copy = (await call('POST', `/api/presentations/${sent.id}/duplicate`)).body
+    assert.equal(copy.lang, 'es-MX')
+  })
+
   it('lists no custom fonts, as there is no database to keep them in', async () => {
     const fonts = await call('GET', '/api/fonts')
     assert.equal(fonts.status, 200)

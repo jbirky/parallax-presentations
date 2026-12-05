@@ -509,7 +509,10 @@
     "bibliography": "Bibliografie",
     "editorThemeHint": "Hoe de editor er voor jou uitziet; de dia's veranderen niet",
     "addSection": "+ Sectie toevoegen",
-    "manageBibliography": "Bibliografie beheren"
+    "manageBibliography": "Bibliografie beheren",
+    "contentLanguage": "Taal van de inhoud",
+    "contentLanguageNotSet": "Niet ingesteld",
+    "contentLanguageHelp": "Geeft aan in welke taal de dia’s geschreven zijn, voor schermlezers, zoeken, woordafbreking en lettertypen. Vertalingen gaan hiervan uit."
   },
   "history": {
     "slides": {

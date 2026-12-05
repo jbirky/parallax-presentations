@@ -509,7 +509,10 @@
     "bibliography": "참고 문헌",
     "editorThemeHint": "내게 보이는 편집기 모양입니다. 슬라이드는 바뀌지 않습니다",
     "addSection": "+ 구역 추가",
-    "manageBibliography": "참고 문헌 관리"
+    "manageBibliography": "참고 문헌 관리",
+    "contentLanguage": "콘텐츠 언어",
+    "contentLanguageNotSet": "설정 안 함",
+    "contentLanguageHelp": "슬라이드가 쓰인 언어를 표시합니다. 화면 낭독기, 검색, 하이픈 넣기, 글꼴에 쓰이며 번역의 원문 언어가 됩니다."
   },
   "history": {
     "slides": {
