@@ -250,6 +250,10 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 /* Presentations, templates and folders: square, under a rule in the ink */
 .home-page .presentation-card { border: 0; border-top: 4px solid var(--text-primary); border-radius: 0; background: var(--bg-card); transition: transform 0.15s, box-shadow 0.15s; }
 .home-page .presentation-card:hover { border-color: var(--text-primary); transform: translateY(-3px); box-shadow: var(--hp-small-shadow); }
+/* In light, the tiles a shade grayer than the white page (the landing page's
+   #f0f0f3), with a hairline round them, so they stand off the graph paper */
+[data-theme="light"] .home-page :is(.presentation-card, .folder-tile) { background: #f0f0f3; box-shadow: 0 0 0 1px #dddce3; }
+[data-theme="light"] .home-page .presentation-card:hover { box-shadow: 0 0 0 1px #dddce3, var(--hp-small-shadow); }
 .home-page .card-info h3 { font: 700 15px/1.3 var(--hp-display); letter-spacing: -0.01em; }
 .home-page .card-locked { color: var(--hp-tag); }
 .home-page .new-card { border: 1.5px dashed var(--border-light); border-radius: 0; }
