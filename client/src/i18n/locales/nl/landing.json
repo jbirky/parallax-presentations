@@ -545,21 +545,21 @@
       "text": "Presentatie oefenen meet de tijd van elke dia tegen je planning en laat zien waar je uitloopt.",
       "tool": "Presentatie oefenen",
       "headTitle": "Meet elke dia tegen je planning",
-      "intro": "Kies Presenteren ▾ › Presentatie oefenen en je presentatie opent met een timer: de tijd van de dia tegen de geplande minuten, de tijd van de presentatie tegen de lengte, en of je voor of achter loopt op de planning. Rond af om de oefenronde dia voor dia te zien en plan daarmee de volgende."
+      "intro": "Kies Presenteren ▾ › Presentatie oefenen en je presentatie opent met een timer: de tijd van de dia tegen de geplande minuten, de tijd van de presentatie tegen de lengte, en of je voor of achter loopt op de planning. Klik op Afronden om de oefenronde dia voor dia te zien, en plan met Plannen vanuit deze ronde de volgende."
     },
     "present": {
       "title": "Presenteren",
       "text": "Sprekersnotities, tekenen op dia's en een live link die je publiek op het eigen scherm kan volgen.",
       "tool": "Presentatieweergave",
       "headTitle": "Presenteer met je notities, een pen en een link voor de zaal",
-      "intro": "Presenteren opent de presentatie in een eigen venster. Druk op <kbd>S</kbd> voor de presentatieweergave: je notities, een timer en de volgende dia. Druk op <kbd>D</kbd> om te tekenen met een pen, een markeerstift of een laseraanwijzer; de inkt blijft op de dia en elke keer dat je presenteert, heeft zijn eigen inkt. Presenteren ▾ › Live presenteren geeft je een link: het publiek komt binnen op jouw dia en kan terugkijken naar alles wat je hebt getoond, maar niet vooruitkijken. Probeer het: teken op de dia, ga dan verder en kijk naar de telefoon."
+      "intro": "Presenteren opent de presentatie in een eigen venster. Druk op <kbd>S</kbd> voor de Presentatieweergave: je notities, een timer en de volgende dia. Druk op <kbd>D</kbd> om te tekenen met een pen, een markeerstift of een laseraanwijzer; de inkt blijft op de dia en elke keer dat je presenteert, heeft zijn eigen inkt. Presenteren ▾ › Live presenteren geeft je een link: het publiek komt binnen op jouw dia en kan terugkijken naar alles wat je hebt getoond, maar niet vooruitkijken. Probeer het: teken op de dia, ga dan verder en kijk naar de telefoon."
     },
     "share": {
       "title": "Delen",
       "text": "Stuur een link, exporteer naar PDF of PowerPoint, of push naar GitHub en host op GitHub Pages.",
       "tool": "Delen en publiceren",
       "headTitle": "Deel het als link, bestand of website",
-      "intro": "Een deellink opent de presentatie in elke browser, zonder iets te installeren, en gaat uit wanneer jij dat wilt. Bestand › Exporteren slaat een PDF, een PowerPoint-bestand of HTML op die offline werkt. Sync › GitHub… pusht de presentatie naar een repository, elke push een commit, en GitHub Pages geeft hem een eigen adres."
+      "intro": "Delen › Deellink… maakt een link die de presentatie in elke browser opent, zonder iets te installeren, en die uitgaat wanneer jij dat wilt. Bestand › Exporteren slaat een PDF, een PowerPoint-bestand of HTML op die offline werkt. Sync › GitHub… pusht de presentatie naar een repository, elke push een commit, en GitHub Pages geeft hem een eigen adres."
     },
     "label": "De stappen van een presentatie"
   },
@@ -601,5 +601,173 @@
     "updates": "Zo geïnstalleerd wordt Parallax bijgewerkt samen met de rest van je systeem.",
     "foot": "De app draait de editor op je computer, zonder account, en bewaart je presentaties daar.",
     "guide": "De installatiehandleiding"
+  },
+  "demos": {
+    "plan": {
+      "outlineLabel": "Het overzicht van de presentatie",
+      "editor": "Editor",
+      "noteOn": "Notitie bij dia {n}",
+      "keys": "<kbd>Enter</kbd> nieuwe notitie · <kbd2>Backspace</kbd2> op een lege verwijdert hem",
+      "hint": "Klik op een regel en de dia verschijnt hier, zoals hij is. Typ zoveel je wilt in het overzicht: op de dia verschuift niets."
+    },
+    "build": {
+      "editor": "Editor",
+      "move": "{name}: sleep het, of verplaats het met de pijltjestoetsen",
+      "refsEmpty": "Citeer een artikel en het verschijnt hier",
+      "refsNote": "Gemaakt uit wat de dia's citeren, in de volgorde waarin ze het citeren. De lijst verandert mee.",
+      "texNote": "Gezet met KaTeX terwijl je typt. Wiskunde in de tekst schrijf je als <code>$…$</code>; TikZ-diagrammen werken ook.",
+      "citations": "Citaties en bibliografie",
+      "cite": "{name} citeren",
+      "undo": "De laatste citatie ongedaan maken"
+    },
+    "rehearse": {
+      "speed": "Hier op {speed}× snelheid",
+      "timer": "Oefentimer",
+      "start": "Begin met oefenen",
+      "kept": "In de editor worden oefenrondes bij de presentatie bewaard: {path}.",
+      "nextSlide": "Volgende dia →",
+      "againHint": "Kies Opnieuw oefenen om de presentatie nog een keer te doorlopen, of plan de volgende ronde vanuit deze.",
+      "autoHint": "Hij gaat vanzelf verder, in het tempo van een voorbeeldronde. Klik op Volgende dia om sneller verder te gaan.",
+      "outlineLabel": "Het overzicht van de presentatie",
+      "totals": "{planned} gepland · {length} presentatie",
+      "followed": "De geplande minuten volgen nu deze ronde. Kies Opnieuw oefenen om de nieuwe planning uit te proberen.",
+      "planHint": "Plannen vanuit deze ronde zet de minuten van elke dia op de tijd uit deze ronde, afgerond op een halve minuut.",
+      "before": "De geplande minuten van elke dia. Na een ronde staat de tijd ernaast, rood als de dia uitliep."
+    },
+    "present": {
+      "slideOf": "Dia {n} van {total}",
+      "draw": "Tekenen op de dia",
+      "pens": {
+        "pen": "Pen",
+        "highlighter": "Markeerstift",
+        "laser": "Laseraanwijzer"
+      },
+      "clear": "Dia wissen",
+      "previous": "← Vorige",
+      "nextSlide": "Volgende dia →",
+      "inkHint": "De inkt blijft op zijn dia: ga terug en hij staat er nog.",
+      "speakerView": "Presentatieweergave",
+      "end": "Einde van de presentatie",
+      "phone": "Live presenteren, op de telefoon van iemand in de zaal",
+      "live": "Live",
+      "theirPrevious": "Vorige dia",
+      "theirNext": "Volgende dia",
+      "shown": "{n} / {shown} getoond",
+      "behind": "Die kijker loopt achter. Hij of zij kan bijspringen naar de dia waar jij bent.",
+      "ahead": "Die kijker loopt voor, op een dia die je al hebt getoond.",
+      "same": "Op de dia die jij laat zien. Je inkt blijft in je eigen venster."
+    },
+    "share": {
+      "ways": "Manieren om te delen",
+      "link": "Deellink",
+      "export": "Een bestand exporteren",
+      "github": "GitHub en Pages",
+      "formats": {
+        "pdf": "Een afdrukweergave met elke stap zichtbaar. Sla hem in het afdrukvenster op als PDF: voor hand-outs en voor het archief.",
+        "pptx": "Tekst, afbeeldingen en eenvoudige vormen blijven bewerkbaar in PowerPoint, Google Slides of LibreOffice. LaTeX wordt een afbeelding.",
+        "html": "Eén bestand dat in elke browser opent en presenteert zoals Parallax dat doet, schuifregelaars en al. De bibliotheken laadt het van het web.",
+        "offline": "Hetzelfde, met alles erin, zodat het zonder verbinding presenteert: vanaf een USB-stick, of de laptop in een vergaderzaal."
+      },
+      "exportAs": "Exporteren als",
+      "linkOn": "Iedereen met de link kan de presentatie in een browser bekijken, zonder de editor.",
+      "linkOff": "Maak een openbare link om deze presentatie zonder de editor te bekijken. Wil je iemand laten bewerken, nodig diegene dan uit via Delen › Bewerkers.",
+      "commitLabel": "Commitbericht",
+      "commit": "Dia met de rotatiecurve toevoegen",
+      "commitFallback": "Update vanuit Parallax",
+      "repo": "Wat er in de repository staat",
+      "readme": "Een index van je presentaties",
+      "html": "Opent in elke browser",
+      "json": "Importeer het in Parallax",
+      "assets": "Figuren en media",
+      "notPushed": "Nog niet gepusht",
+      "justNow": "zojuist",
+      "pushN": "push {n}",
+      "pages": "Met GitHub Pages aan is dat het adres van de presentatie. Elke push is een commit waar je naar terug kunt.",
+      "pushHint": "Push, en de map van de presentatie bevat de HTML, de JSON en de figuren."
+    },
+    "talk": {
+      "title": "Donkere materie in tien minuten",
+      "slides": {
+        "hero": {
+          "field": "Sterrenkunde",
+          "title": "Waarom sterrenstelsels te snel draaien",
+          "text": "Volgens de zichtbare schijf alleen zouden de buitenste sterren langzamer moeten gaan. Dat doen ze niet: een donkere halo houdt de curve vlak."
+        },
+        "missing": {
+          "title": "Ontbrekende massa, twee keer",
+          "items": [
+            "De sterrenstelsels in de Coma-cluster bewegen te snel voor hun licht",
+            "De rotatiecurve van Andromeda blijft vlak tot ver voorbij haar licht",
+            "Beide wijzen op dezelfde onzichtbare materie"
+          ]
+        },
+        "number": {
+          "title": "Hoeveel er ontbreekt",
+          "caption": "van de materie in het heelal is donker"
+        },
+        "halo": {
+          "title": "Wat een halo voorspelt",
+          "items": [
+            "Rotatiecurves die ver naar buiten vlak blijven",
+            "Meer zwaartekrachtlenswerking dan het licht kan verklaren",
+            "Ongeveer vijf keer zoveel donkere als gewone materie"
+          ]
+        },
+        "next": {
+          "title": "Hoe nu verder",
+          "items": [
+            "Directe detectie diep onder de grond",
+            "Zoektochten bij deeltjesversnellers",
+            "Vragen"
+          ]
+        },
+        "flat": {
+          "title": "Waarom de curve vlak blijft",
+          "text": "Ver van het centrum draaien sterren even snel als dichtbij"
+        }
+      },
+      "figure": {
+        "halo": "Massa van de donkere halo",
+        "scale": "Schaallengte van de schijf",
+        "label": "Een rotatiecurve: gemeten baansnelheden blijven ver van het centrum vlak, zoals bij de schijf met een donkere halo, niet zoals bij de zichtbare schijf alleen",
+        "distance": "Afstand tot het centrum",
+        "speed": "Baansnelheid",
+        "disk": "Alleen de zichtbare schijf",
+        "total": "Schijf + donkere halo",
+        "measured": "Gemeten snelheden"
+      },
+      "sections": {
+        "opening": "Opening",
+        "evidence": "Het bewijs",
+        "meaning": "Wat het betekent"
+      },
+      "outline": {
+        "hero": [
+          "Begin met het raadsel: versleep de halo-schuifregelaar"
+        ],
+        "missing": [
+          "Twee aanwijzingen, veertig jaar uit elkaar",
+          "Zwicky, 1933: de sterrenstelsels in Coma",
+          "Rubin en Ford, 1970: Andromeda"
+        ],
+        "number": [
+          "Het getal van Planck: zo’n 84% van de materie is donker",
+          "Zeg wat de andere 16% is"
+        ],
+        "halo": [
+          "Eén lensplaatje, geen vergelijkingen"
+        ],
+        "next": [
+          "Houd een minuut over voor vragen"
+        ]
+      },
+      "notes": {
+        "hero": "Begin met het raadsel: de buitenste sterren zouden langzamer moeten gaan, en dat doen ze niet. Versleep de halo-schuifregelaar.",
+        "missing": "Eerst Zwicky, dan de curves van Rubin. Twee aanwijzingen, veertig jaar uit elkaar.",
+        "number": "Het getal van Planck. Laat het even bezinken voordat je het uitlegt.",
+        "halo": "Eén lensplaatje is genoeg. Sla de wiskunde over.",
+        "next": "Bedank de groep en neem dan vragen."
+      }
+    }
   }
 }

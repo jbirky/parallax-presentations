@@ -548,7 +548,7 @@
       "text": "Répéter l’exposé chronomètre chaque diapositive par rapport à votre plan et montre où vous dépassez.",
       "tool": "Répéter l’exposé",
       "headTitle": "Chronométrez chaque diapositive par rapport à votre plan",
-      "intro": "Choisissez Présenter ▾ › Répéter l’exposé et votre présentation s’ouvre avec un chronomètre : le temps passé sur la diapositive comparé aux minutes prévues, celui de l’exposé comparé à sa durée, et votre avance ou votre retard sur le plan. À la fin, revoyez la répétition diapositive par diapositive, puis préparez la suivante à partir d’elle."
+      "intro": "Choisissez Présenter ▾ › Répéter l’exposé et votre présentation s’ouvre avec un chronomètre : le temps passé sur la diapositive comparé aux minutes prévues, celui de l’exposé comparé à sa durée, et votre avance ou votre retard sur le plan. Cliquez sur Terminer pour revoir la répétition diapositive par diapositive, puis préparez la suivante avec Planifier d’après cette répétition."
     },
     "present": {
       "title": "Présenter",
@@ -604,5 +604,173 @@
     "updates": "Installé ainsi, Parallax se met à jour avec le reste de votre système.",
     "foot": "L’application exécute l’éditeur sur votre ordinateur, sans compte, et y conserve vos présentations.",
     "guide": "Le guide d’installation"
+  },
+  "demos": {
+    "plan": {
+      "outlineLabel": "Le plan de l’exposé",
+      "editor": "Éditeur",
+      "noteOn": "Note sur la diapositive {n}",
+      "keys": "<kbd>Entrée</kbd> nouvelle note · <kbd2>Retour arrière</kbd2> sur une note vide la supprime",
+      "hint": "Cliquez sur une ligne et sa diapositive s’affiche ici, telle quelle. Écrivez autant que vous voulez dans le plan : rien ne bouge sur la diapositive."
+    },
+    "build": {
+      "editor": "Éditeur",
+      "move": "{name} : faites-le glisser, ou déplacez-le avec les flèches du clavier",
+      "refsEmpty": "Citez un article et il apparaît ici",
+      "refsNote": "Établie à partir de ce que citent les diapositives, dans l’ordre des citations. Elle évolue avec elles.",
+      "texNote": "Composé avec KaTeX pendant la saisie. Dans le texte, les maths s’écrivent <code>$…$</code> ; les schémas TikZ fonctionnent aussi.",
+      "citations": "Citations et bibliographie",
+      "cite": "Citer {name}",
+      "undo": "Annuler la dernière citation"
+    },
+    "rehearse": {
+      "speed": "Ici en accéléré, à {speed}×",
+      "timer": "Chronomètre de répétition",
+      "start": "Commencer la répétition",
+      "kept": "Dans l’éditeur, les répétitions sont conservées avec la présentation : {path}.",
+      "nextSlide": "Diapositive suivante →",
+      "againHint": "Répéter encore pour refaire l’exposé, ou Planifier d’après cette répétition pour préparer la suivante.",
+      "autoHint": "La démo avance d’elle-même, au rythme d’une répétition type. Cliquez sur Diapositive suivante pour aller plus vite.",
+      "outlineLabel": "Le plan de l’exposé",
+      "totals": "{planned} prévues · exposé de {length}",
+      "followed": "Les minutes prévues suivent maintenant cette répétition. Répétez encore pour essayer le nouveau plan.",
+      "planHint": "Planifier d’après cette répétition règle les minutes de chaque diapositive sur son temps, à la demi-minute près.",
+      "before": "Les minutes prévues pour chaque diapositive. Après une répétition, son temps s’affiche à côté, en rouge en cas de dépassement."
+    },
+    "present": {
+      "slideOf": "Diapositive {n} sur {total}",
+      "draw": "Dessiner sur la diapositive",
+      "pens": {
+        "pen": "Stylo",
+        "highlighter": "Surligneur",
+        "laser": "Pointeur laser"
+      },
+      "clear": "Effacer la diapositive",
+      "previous": "← Précédente",
+      "nextSlide": "Diapositive suivante →",
+      "inkHint": "L’encre reste sur sa diapositive : revenez en arrière, elle est toujours là.",
+      "speakerView": "Mode présentateur",
+      "end": "Fin de l’exposé",
+      "phone": "Présenter en direct, sur le téléphone d’un auditeur",
+      "live": "En direct",
+      "theirPrevious": "Sa diapositive précédente",
+      "theirNext": "Sa diapositive suivante",
+      "shown": "{n} / {shown} montrées",
+      "behind": "L’auditeur est en retard sur vous. Il peut vous rejoindre sur la diapositive en cours.",
+      "ahead": "L’auditeur est en avance sur vous, sur une diapositive que vous avez déjà montrée.",
+      "same": "Sur la diapositive que vous montrez. Votre encre reste dans votre fenêtre."
+    },
+    "share": {
+      "ways": "Façons de partager",
+      "link": "Lien de partage",
+      "export": "Exporter un fichier",
+      "github": "GitHub et Pages",
+      "formats": {
+        "pdf": "Une vue d’impression avec toutes les étapes affichées. Enregistrez-la en PDF depuis la boîte de dialogue d’impression : pour les documents à distribuer, et pour les archives.",
+        "pptx": "Le texte, les images et les formes simples restent modifiables dans PowerPoint, Google Slides ou LibreOffice. Le LaTeX devient des images.",
+        "html": "Un seul fichier qui s’ouvre dans n’importe quel navigateur et se présente comme dans Parallax, curseurs compris. Ses bibliothèques se chargent depuis le web.",
+        "offline": "Le même, avec tout à l’intérieur, pour présenter sans connexion : depuis une clé USB, ou l’ordinateur d’une salle de conférence."
+      },
+      "exportAs": "Exporter en",
+      "linkOn": "Toute personne disposant du lien peut voir l’exposé dans un navigateur, sans l’éditeur.",
+      "linkOff": "Créez un lien public pour voir cette présentation sans l’éditeur. Pour permettre plutôt à quelqu’un de la modifier, invitez-le sous Partager › Éditeurs.",
+      "commitLabel": "Message de commit",
+      "commit": "Ajouter la diapositive de la courbe de rotation",
+      "commitFallback": "Mise à jour depuis Parallax",
+      "repo": "Ce que contient le dépôt",
+      "readme": "Un index de vos exposés",
+      "html": "S’ouvre dans n’importe quel navigateur",
+      "json": "À importer dans Parallax",
+      "assets": "Figures et médias",
+      "notPushed": "Pas encore poussé",
+      "justNow": "à l’instant",
+      "pushN": "push {n}",
+      "pages": "Avec GitHub Pages activé, c’est l’adresse de l’exposé. Chaque push est un commit auquel vous pouvez revenir.",
+      "pushHint": "Poussez, et le dossier de l’exposé contient le HTML, le JSON et ses figures."
+    },
+    "talk": {
+      "title": "La matière noire en dix minutes",
+      "slides": {
+        "hero": {
+          "field": "Astronomie",
+          "title": "Pourquoi les galaxies tournent trop vite",
+          "text": "À lui seul, le disque visible prédit que les étoiles externes devraient ralentir. Ce n’est pas le cas : un halo de matière noire maintient la courbe plate."
+        },
+        "missing": {
+          "title": "De la masse manquante, deux fois",
+          "items": [
+            "Les galaxies de l’amas de Coma vont trop vite pour leur luminosité",
+            "La courbe de rotation d’Andromède reste plate bien au-delà de sa lumière",
+            "Les deux indiquent la même matière invisible"
+          ]
+        },
+        "number": {
+          "title": "Combien en manque-t-il ?",
+          "caption": "de la matière de l’Univers est noire"
+        },
+        "halo": {
+          "title": "Ce que prédit un halo",
+          "items": [
+            "Des courbes de rotation qui restent plates loin du centre",
+            "Plus d’effet de lentille que la lumière ne peut l’expliquer",
+            "Environ cinq fois plus de matière noire que de matière ordinaire"
+          ]
+        },
+        "next": {
+          "title": "Et ensuite ?",
+          "items": [
+            "Détection directe en laboratoire souterrain",
+            "Recherches auprès des collisionneurs",
+            "Questions"
+          ]
+        },
+        "flat": {
+          "title": "Pourquoi la courbe reste plate",
+          "text": "Loin du centre, les étoiles orbitent aussi vite que celles qui en sont proches"
+        }
+      },
+      "figure": {
+        "halo": "Masse du halo noir",
+        "scale": "Longueur d’échelle du disque",
+        "label": "Une courbe de rotation : les vitesses orbitales mesurées restent constantes loin du centre, comme pour le disque avec un halo noir, et non comme pour le disque visible seul",
+        "distance": "Distance au centre",
+        "speed": "Vitesse orbitale",
+        "disk": "Disque visible seul",
+        "total": "Disque + halo noir",
+        "measured": "Vitesses mesurées"
+      },
+      "sections": {
+        "opening": "Introduction",
+        "evidence": "Les indices",
+        "meaning": "Ce que cela implique"
+      },
+      "outline": {
+        "hero": [
+          "Ouvrir sur l’énigme : faire glisser le curseur du halo"
+        ],
+        "missing": [
+          "Deux indices, à quarante ans d’écart",
+          "Zwicky, 1933 : les galaxies de Coma",
+          "Rubin et Ford, 1970 : Andromède"
+        ],
+        "number": [
+          "Le chiffre de Planck : environ 84 % de la matière est noire",
+          "Dire ce que sont les 16 % restants"
+        ],
+        "halo": [
+          "Une image de lentille gravitationnelle, sans équations"
+        ],
+        "next": [
+          "Garder une minute pour les questions"
+        ]
+      },
+      "notes": {
+        "hero": "Ouvrir sur l’énigme : les étoiles externes devraient ralentir, et ce n’est pas le cas. Faire glisser le curseur du halo.",
+        "missing": "D’abord Zwicky, puis les courbes de Rubin. Deux indices, à quarante ans d’écart.",
+        "number": "Le chiffre de Planck. Le laisser faire son effet avant de l’expliquer.",
+        "halo": "Une seule image de lentille suffit. Passer les maths.",
+        "next": "Remercier le groupe, puis répondre aux questions."
+      }
+    }
   }
 }

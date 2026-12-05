@@ -534,7 +534,7 @@
       "text": "Esboce cada slide com notas e os minutos que ele vai ter. As notas ficam no roteiro e nunca alteram um slide.",
       "tool": "Roteiro",
       "headTitle": "Planeje a palestra antes de montá-la",
-      "intro": "No topo do painel esquerdo, mude de Slides para Outline. Cada slide é uma linha com o título, suas notas embaixo e os minutos que ele vai ter; o roteiro soma tudo e compara com a duração da palestra. As notas são só suas: nunca alteram um slide e não aparecem na apresentação. Experimente: mude os minutos, ou digite uma nota e pressione Enter para criar outra."
+      "intro": "No topo do painel esquerdo, mude de Slides para Roteiro. Cada slide é uma linha com o título, suas notas embaixo e os minutos que ele vai ter; o roteiro soma tudo e compara com a duração da palestra. As notas são só suas: nunca alteram um slide e não aparecem na apresentação. Experimente: mude os minutos, ou digite uma nota e pressione Enter para criar outra."
     },
     "build": {
       "title": "Montar",
@@ -545,24 +545,24 @@
     },
     "rehearse": {
       "title": "Ensaiar",
-      "text": "O Practice Talk cronometra cada slide em relação ao seu plano e mostra onde você passa do tempo.",
-      "tool": "Practice Talk",
+      "text": "O modo Ensaiar palestra cronometra cada slide em relação ao seu plano e mostra onde você passa do tempo.",
+      "tool": "Ensaiar palestra",
       "headTitle": "Cronometre cada slide em relação ao seu plano",
-      "intro": "Escolha Present ▾ › Practice Talk e sua apresentação abre com um cronômetro: o tempo do slide comparado aos minutos que você planejou para ele, o tempo da palestra comparado à duração dela, e se você está adiantado ou atrasado em relação ao plano. Ao terminar, veja o ensaio slide por slide e planeje o próximo a partir dele."
+      "intro": "Escolha Apresentar ▾ › Ensaiar palestra e sua apresentação abre com um cronômetro: o tempo do slide comparado aos minutos que você planejou para ele, o tempo da palestra comparado à duração dela, e se você está adiantado ou atrasado em relação ao plano. Clique em Terminar para ver o ensaio slide por slide e planeje o próximo a partir dele."
     },
     "present": {
       "title": "Apresentar",
       "text": "Notas do apresentador, desenho nos slides e um link ao vivo que o público pode acompanhar nas próprias telas.",
       "tool": "Modo apresentador",
       "headTitle": "Apresente com suas notas, uma caneta e um link para a plateia",
-      "intro": "Present abre a apresentação em uma janela própria. Pressione <kbd>S</kbd> para o modo apresentador: suas notas, um cronômetro e o próximo slide. Pressione <kbd>D</kbd> para desenhar com uma caneta, um marca-texto ou um ponteiro laser; a tinta fica no slide, e cada apresentação guarda a sua. Present ▾ › Live Present gera um link: o público entra no seu slide e pode rever tudo o que você já mostrou, mas não passar à sua frente. Experimente: desenhe no slide, depois avance e olhe o celular."
+      "intro": "O botão Apresentar abre a apresentação em uma janela própria. Pressione <kbd>S</kbd> para o modo apresentador: suas notas, um cronômetro e o próximo slide. Pressione <kbd>D</kbd> para desenhar com uma caneta, um marca-texto ou um ponteiro laser; a tinta fica no slide, e cada apresentação guarda a sua. Apresentar ▾ › Apresentar ao vivo gera um link: o público entra no seu slide e pode rever tudo o que você já mostrou, mas não passar à sua frente. Experimente: desenhe no slide, depois avance e olhe o celular."
     },
     "share": {
       "title": "Compartilhar",
       "text": "Envie um link, exporte para PDF ou PowerPoint, ou envie para o GitHub e hospede no GitHub Pages.",
       "tool": "Compartilhar e publicar",
       "headTitle": "Compartilhe como link, arquivo ou site",
-      "intro": "Um link de compartilhamento abre a palestra em qualquer navegador, sem instalar nada, e é desativado quando você quiser. File › Export salva um PDF, um arquivo do PowerPoint ou um HTML que funciona offline. Sync › GitHub… envia a palestra para um repositório, cada push um commit, e o GitHub Pages dá a ela um endereço próprio."
+      "intro": "Um link de compartilhamento abre a palestra em qualquer navegador, sem instalar nada, e é desativado quando você quiser. Arquivo › Exportar salva um PDF, um arquivo do PowerPoint ou um HTML que funciona offline. Sincronizar › GitHub… envia a palestra para um repositório, cada envio um commit, e o GitHub Pages dá a ela um endereço próprio."
     },
     "label": "As etapas de uma palestra"
   },
@@ -604,5 +604,173 @@
     "updates": "Instalado assim, o Parallax é atualizado junto com o resto do seu sistema.",
     "foot": "O app roda o editor no seu computador, sem conta, e guarda suas apresentações nele.",
     "guide": "O guia de instalação"
+  },
+  "demos": {
+    "plan": {
+      "outlineLabel": "O roteiro da palestra",
+      "editor": "Editor",
+      "noteOn": "Nota do slide {n}",
+      "keys": "<kbd>Enter</kbd> nova nota · <kbd2>Backspace</kbd2> em uma nota vazia a remove",
+      "hint": "Clique em uma linha e o slide dela aparece aqui, do jeito que está. Digite o quanto quiser no roteiro: nada no slide se mexe."
+    },
+    "build": {
+      "editor": "Editor",
+      "move": "{name}: arraste ou mova com as setas do teclado",
+      "refsEmpty": "Cite um artigo e ele aparece aqui",
+      "refsNote": "Gerado a partir do que os slides citam, na ordem em que citam. Muda junto com eles.",
+      "texNote": "Renderizado com KaTeX enquanto você digita. Matemática no meio do texto vai entre <code>$…$</code>; diagramas TikZ também funcionam.",
+      "citations": "Citações e bibliografia",
+      "cite": "Citar {name}",
+      "undo": "Desfazer a última citação"
+    },
+    "rehearse": {
+      "speed": "Aqui em velocidade {speed}×",
+      "timer": "Cronômetro do ensaio",
+      "start": "Começar a ensaiar",
+      "kept": "No editor, os ensaios ficam salvos com a apresentação: {path}.",
+      "nextSlide": "Próximo slide →",
+      "againHint": "Clique em Ensaiar de novo para passar a palestra mais uma vez, ou planeje o próximo ensaio a partir deste.",
+      "autoHint": "Ele avança sozinho, no ritmo de um ensaio de exemplo. Clique em Próximo slide para avançar antes.",
+      "outlineLabel": "O roteiro da palestra",
+      "totals": "{planned} planejados · palestra de {length}",
+      "followed": "Os minutos planejados agora seguem este ensaio. Clique em Ensaiar de novo para testar o novo plano.",
+      "planHint": "Planejar a partir deste ensaio define os minutos de cada slide pelo tempo dele, arredondado ao meio minuto.",
+      "before": "Os minutos planejados de cada slide. Depois de um ensaio, o tempo aparece ao lado, em vermelho quando passou do previsto."
+    },
+    "present": {
+      "slideOf": "Slide {n} de {total}",
+      "draw": "Desenhe no slide",
+      "pens": {
+        "pen": "Caneta",
+        "highlighter": "Marca-texto",
+        "laser": "Ponteiro laser"
+      },
+      "clear": "Limpar slide",
+      "previous": "← Anterior",
+      "nextSlide": "Próximo slide →",
+      "inkHint": "A tinta fica no slide dela: volte e ela ainda está lá.",
+      "speakerView": "Modo apresentador",
+      "end": "Fim da palestra",
+      "phone": "Apresentar ao vivo, no celular de alguém da plateia",
+      "live": "Ao vivo",
+      "theirPrevious": "Slide anterior no celular",
+      "theirNext": "Próximo slide no celular",
+      "shown": "{n} / {shown} mostrados",
+      "behind": "Estão atrás de você. Podem avançar até o slide em que você está.",
+      "ahead": "Estão à sua frente, em um slide que você já mostrou.",
+      "same": "No slide que você está mostrando. Sua tinta fica na sua janela."
+    },
+    "share": {
+      "ways": "Formas de compartilhar",
+      "link": "Link de compartilhamento",
+      "export": "Exportar um arquivo",
+      "github": "GitHub e Pages",
+      "formats": {
+        "pdf": "Uma visualização de impressão com todas as etapas à mostra. Salve como PDF pela janela de impressão: para distribuir e para arquivar.",
+        "pptx": "Texto, imagens e formas básicas continuam editáveis no PowerPoint, no Google Slides ou no LibreOffice. O LaTeX vira imagem.",
+        "html": "Um arquivo que abre em qualquer navegador e apresenta como o Parallax, com controles deslizantes e tudo. As bibliotecas dele são carregadas da web.",
+        "offline": "O mesmo, com tudo dentro, para apresentar sem conexão: de um pen drive ou do notebook de uma sala de conferências."
+      },
+      "exportAs": "Exportar como",
+      "linkOn": "Qualquer pessoa com o link pode ver a palestra em um navegador, sem o editor.",
+      "linkOff": "Gere um link público para ver esta apresentação sem o editor. Para que alguém edite, convide a pessoa em Compartilhar › Editores.",
+      "commitLabel": "Mensagem do commit",
+      "commit": "Adiciona o slide da curva de rotação",
+      "commitFallback": "Atualização do Parallax",
+      "repo": "O que o repositório guarda",
+      "readme": "Um índice das suas palestras",
+      "html": "Abre em qualquer navegador",
+      "json": "Importe no Parallax",
+      "assets": "Figuras e mídia",
+      "notPushed": "Ainda não enviado",
+      "justNow": "agora mesmo",
+      "pushN": "envio {n}",
+      "pages": "Com o GitHub Pages ativado, esse é o endereço da palestra. Cada envio é um commit ao qual você pode voltar.",
+      "pushHint": "Clique em Enviar ao GitHub e a pasta da palestra guarda o HTML, o JSON e as figuras."
+    },
+    "talk": {
+      "title": "Matéria escura em dez minutos",
+      "slides": {
+        "hero": {
+          "field": "Astronomia",
+          "title": "Por que as galáxias giram rápido demais",
+          "text": "Só pelo disco visível, as estrelas mais externas deveriam desacelerar. Não desaceleram: um halo escuro mantém a curva plana."
+        },
+        "missing": {
+          "title": "Massa faltando, duas vezes",
+          "items": [
+            "As galáxias de Coma se movem rápido demais para a luz que emitem",
+            "A curva de rotação de Andrômeda continua plana muito além da sua luz",
+            "As duas apontam para a mesma matéria invisível"
+          ]
+        },
+        "number": {
+          "title": "Quanto está faltando",
+          "caption": "da matéria do universo é escura"
+        },
+        "halo": {
+          "title": "O que um halo prevê",
+          "items": [
+            "Curvas de rotação que continuam planas bem longe do centro",
+            "Mais efeito de lente do que a luz consegue explicar",
+            "Cerca de cinco vezes mais matéria escura que matéria comum"
+          ]
+        },
+        "next": {
+          "title": "Próximos passos",
+          "items": [
+            "Detecção direta no subsolo",
+            "Buscas em colisores",
+            "Perguntas"
+          ]
+        },
+        "flat": {
+          "title": "Por que a curva continua plana",
+          "text": "Longe do centro, as estrelas orbitam tão rápido quanto as que estão perto dele"
+        }
+      },
+      "figure": {
+        "halo": "Massa do halo escuro",
+        "scale": "Comprimento de escala do disco",
+        "label": "Uma curva de rotação: as velocidades orbitais medidas continuam planas longe do centro, como as do disco com um halo escuro, e não como as do disco visível sozinho",
+        "distance": "Distância ao centro",
+        "speed": "Velocidade orbital",
+        "disk": "Só o disco visível",
+        "total": "Disco + halo escuro",
+        "measured": "Velocidades medidas"
+      },
+      "sections": {
+        "opening": "Abertura",
+        "evidence": "As evidências",
+        "meaning": "O que significa"
+      },
+      "outline": {
+        "hero": [
+          "Abrir com o enigma: arrastar o controle do halo"
+        ],
+        "missing": [
+          "Duas pistas, com quarenta anos de distância",
+          "Zwicky, 1933: as galáxias de Coma",
+          "Rubin e Ford, 1970: Andrômeda"
+        ],
+        "number": [
+          "O número do Planck: cerca de 84% da matéria é escura",
+          "Dizer o que são os outros 16%"
+        ],
+        "halo": [
+          "Uma imagem de lente gravitacional, sem equações"
+        ],
+        "next": [
+          "Deixar um minuto para perguntas"
+        ]
+      },
+      "notes": {
+        "hero": "Abra com o enigma: as estrelas mais externas deveriam desacelerar, e não desaceleram. Arraste o controle do halo.",
+        "missing": "Primeiro Zwicky, depois as curvas da Rubin. Duas pistas, com quarenta anos de distância.",
+        "number": "O número do Planck. Deixe ele assentar antes de explicar.",
+        "halo": "Uma imagem de lente gravitacional basta. Pule a matemática.",
+        "next": "Agradeça ao grupo e depois abra para perguntas."
+      }
+    }
   }
 }

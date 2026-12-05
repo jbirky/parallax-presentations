@@ -408,7 +408,7 @@
       "name": "Figuras de matplotlib",
       "short": "Tus gráficas, capa por capa",
       "title": "Tus figuras de matplotlib, capa por capa",
-      "lede": "Suelta en una diapositiva una figura que guardaste desde matplotlib, en PDF o SVG. Haz clic derecho y elige Edit figure layers…: Parallax encuentra cada serie, sus barras de error y su entrada en la leyenda, en cada panel, y tú eliges en qué paso aparece cada una. La figura queda tal como la dibujó matplotlib, o se convierte en una gráfica de Parallax con sus datos.",
+      "lede": "Suelta en una diapositiva una figura que guardaste desde matplotlib, en PDF o SVG. Haz clic derecho y elige Editar capas de la figura…: Parallax encuentra cada serie, sus barras de error y su entrada en la leyenda, en cada panel, y tú eliges en qué paso aparece cada una. La figura queda tal como la dibujó matplotlib, o se convierte en una gráfica de Parallax con sus datos.",
       "facts": [
         [
           "1. Soltar",
@@ -416,7 +416,7 @@
         ],
         [
           "2. Clic derecho",
-          "Edit figure layers…"
+          "Editar capas de la figura…"
         ],
         [
           "3. Pasos",
@@ -534,7 +534,7 @@
       "text": "Esboza cada diapositiva con notas y los minutos que le tocan. Las notas se quedan en el esquema y nunca cambian una diapositiva.",
       "tool": "Esquema",
       "headTitle": "Planea la charla antes de crearla",
-      "intro": "Arriba del panel izquierdo, cambia de Slides a Outline. Cada diapositiva es una línea con su título, tus notas debajo y los minutos que le tocan; el esquema los suma frente a la duración de la charla. Las notas son solo tuyas: nunca cambian una diapositiva y no se ven al presentar. Pruébalo: cambia los minutos, o escribe una nota y presiona Enter para agregar otra."
+      "intro": "Arriba del panel izquierdo, cambia de Diapositivas a Esquema. Cada diapositiva es una línea con su título, tus notas debajo y los minutos que le tocan; el esquema los suma frente a la duración de la charla. Las notas son solo tuyas: nunca cambian una diapositiva y no se ven al presentar. Pruébalo: cambia los minutos, o escribe una nota y presiona Enter para agregar otra."
     },
     "build": {
       "title": "Crear",
@@ -545,24 +545,24 @@
     },
     "rehearse": {
       "title": "Ensayar",
-      "text": "Practice Talk cronometra cada diapositiva frente a tu plan y muestra dónde te extiendes.",
-      "tool": "Practice Talk",
+      "text": "El modo Ensayar charla cronometra cada diapositiva frente a tu plan y muestra dónde te extiendes.",
+      "tool": "Ensayar charla",
       "headTitle": "Cronometra cada diapositiva frente a tu plan",
-      "intro": "Elige Present ▾ › Practice Talk y tu presentación se abre con un cronómetro: el tiempo de la diapositiva frente a los minutos que planeaste, el tiempo de la charla frente a su duración, y si vas adelantado o atrasado. Al terminar, ve el ensayo diapositiva por diapositiva y planea el siguiente a partir de él."
+      "intro": "Elige Presentar ▾ › Ensayar charla y tu presentación se abre con un cronómetro: el tiempo de la diapositiva frente a los minutos que planeaste, el tiempo de la charla frente a su duración, y si vas adelantado o atrasado. Haz clic en Terminar para ver el ensayo diapositiva por diapositiva y planifica el siguiente a partir de él."
     },
     "present": {
       "title": "Presentar",
       "text": "Notas del orador, dibujo sobre las diapositivas y un enlace en vivo que tu público puede seguir en sus pantallas.",
       "tool": "Vista del orador",
       "headTitle": "Presenta con tus notas, un lápiz y un enlace para la sala",
-      "intro": "Present abre la presentación en su propia ventana. Presiona <kbd>S</kbd> para la vista del orador: tus notas, un cronómetro y la siguiente diapositiva. Presiona <kbd>D</kbd> para dibujar con un lápiz, un resaltador o un puntero láser; la tinta se queda en su diapositiva, y cada presentación guarda la suya. Present ▾ › Live Present te da un enlace: el público entra en tu diapositiva y puede volver a todo lo que ya mostraste, pero no adelantarse. Pruébalo: dibuja en la diapositiva, avanza y mira el teléfono."
+      "intro": "El botón Presentar abre la presentación en su propia ventana. Presiona <kbd>S</kbd> para la vista del orador: tus notas, un cronómetro y la siguiente diapositiva. Presiona <kbd>D</kbd> para dibujar con un lápiz, un resaltador o un puntero láser; la tinta se queda en su diapositiva, y cada presentación guarda la suya. Presentar ▾ › Presentar en vivo te da un enlace: el público entra en tu diapositiva y puede volver a todo lo que ya mostraste, pero no adelantarse. Pruébalo: dibuja en la diapositiva, avanza y mira el teléfono."
     },
     "share": {
       "title": "Compartir",
       "text": "Envía un enlace, exporta a PDF o PowerPoint, o súbela a GitHub y alójala en GitHub Pages.",
       "tool": "Compartir y publicar",
       "headTitle": "Compártela como enlace, archivo o sitio web",
-      "intro": "Un enlace para compartir abre la charla en cualquier navegador, sin instalar nada, y se desactiva cuando tú decides. File › Export guarda un PDF, un archivo de PowerPoint o un HTML que funciona sin conexión. Sync › GitHub… sube la charla a un repositorio, cada envío un commit, y GitHub Pages le da su propia dirección."
+      "intro": "Un enlace para compartir abre la charla en cualquier navegador, sin instalar nada, y se desactiva cuando tú decides. Archivo › Exportar guarda un PDF, un archivo de PowerPoint o un HTML que funciona sin conexión. Sincronizar › GitHub… sube la charla a un repositorio, cada envío un commit, y GitHub Pages le da su propia dirección."
     },
     "label": "Los pasos de una charla"
   },
@@ -604,5 +604,173 @@
     "updates": "Instalado así, Parallax se actualiza junto con el resto de tu sistema.",
     "foot": "La app ejecuta el editor en tu computadora, sin cuenta, y guarda ahí tus presentaciones.",
     "guide": "La guía de instalación"
+  },
+  "demos": {
+    "plan": {
+      "outlineLabel": "El esquema de la charla",
+      "editor": "Editor",
+      "noteOn": "Nota de la diapositiva {n}",
+      "keys": "<kbd>Enter</kbd> nota nueva · <kbd2>Retroceso</kbd2> en una vacía la elimina",
+      "hint": "Haz clic en una línea y su diapositiva aparece aquí, tal como es. Escribe todo lo que quieras en el esquema: nada se mueve en la diapositiva."
+    },
+    "build": {
+      "editor": "Editor",
+      "move": "{name}: arrástralo o muévelo con las flechas del teclado",
+      "refsEmpty": "Cita un artículo y aparecerá aquí",
+      "refsNote": "Se crea a partir de lo que citan las diapositivas, en el orden en que lo citan. Cambia cuando ellas cambian.",
+      "texNote": "Se compone con KaTeX mientras escribes. Las matemáticas en línea van entre <code>$…$</code>; también funcionan los diagramas TikZ.",
+      "citations": "Citas y bibliografía",
+      "cite": "Citar {name}",
+      "undo": "Deshacer la última cita"
+    },
+    "rehearse": {
+      "speed": "Aquí a velocidad {speed}×",
+      "timer": "Cronómetro de ensayo",
+      "start": "Empezar a ensayar",
+      "kept": "En el editor, los ensayos se guardan con la presentación: {path}.",
+      "nextSlide": "Siguiente diapositiva →",
+      "againHint": "Haz clic en Ensayar de nuevo para dar la charla otra vez, o planifica el próximo ensayo a partir de este.",
+      "autoHint": "Avanza sola, al ritmo de un ensayo de ejemplo. Haz clic en Siguiente diapositiva para avanzar antes.",
+      "outlineLabel": "El esquema de la charla",
+      "totals": "{planned} previstos · charla de {length}",
+      "followed": "Los minutos previstos ahora siguen este ensayo. Haz clic en Ensayar de nuevo para probar el nuevo plan.",
+      "planHint": "Planificar con este ensayo fija los minutos de cada diapositiva en su tiempo, redondeado al medio minuto.",
+      "before": "Los minutos previstos de cada diapositiva. Después de un ensayo, su tiempo aparece al lado, en rojo si se pasó."
+    },
+    "present": {
+      "slideOf": "Diapositiva {n} de {total}",
+      "draw": "Dibuja en la diapositiva",
+      "pens": {
+        "pen": "Lápiz",
+        "highlighter": "Resaltador",
+        "laser": "Puntero láser"
+      },
+      "clear": "Limpiar diapositiva",
+      "previous": "← Anterior",
+      "nextSlide": "Siguiente diapositiva →",
+      "inkHint": "La tinta se queda en su diapositiva: si vuelves, sigue ahí.",
+      "speakerView": "Vista del orador",
+      "end": "Fin de la charla",
+      "phone": "Presentar en vivo, en el teléfono de alguien del público",
+      "live": "En vivo",
+      "theirPrevious": "Diapositiva anterior en el teléfono",
+      "theirNext": "Diapositiva siguiente en el teléfono",
+      "shown": "{n} / {shown} mostradas",
+      "behind": "Van detrás de ti. Pueden alcanzarte en la diapositiva en la que estás.",
+      "ahead": "Van adelante de ti, en una diapositiva que ya mostraste.",
+      "same": "En la diapositiva que estás mostrando. Tu tinta se queda en tu ventana."
+    },
+    "share": {
+      "ways": "Formas de compartir",
+      "link": "Enlace para compartir",
+      "export": "Exportar un archivo",
+      "github": "GitHub y Pages",
+      "formats": {
+        "pdf": "Una vista de impresión con todos los pasos a la vista. Guárdala como PDF desde el cuadro de impresión: para repartir y para el archivo.",
+        "pptx": "El texto, las imágenes y las formas básicas siguen siendo editables en PowerPoint, Google Slides o LibreOffice. El LaTeX llega como imágenes.",
+        "html": "Un solo archivo que se abre en cualquier navegador y se presenta como en Parallax, con controles deslizantes y todo. Sus bibliotecas se cargan desde la web.",
+        "offline": "Lo mismo, con todo adentro, para presentar sin conexión: desde una memoria USB o la laptop de una sala de conferencias."
+      },
+      "exportAs": "Exportar como",
+      "linkOn": "Cualquiera con el enlace puede ver la charla en un navegador, sin el editor.",
+      "linkOff": "Crea un enlace público para ver esta presentación sin el editor. Si prefieres que alguien la edite, invítalo en Compartir › Editores.",
+      "commitLabel": "Mensaje del commit",
+      "commit": "Agregar la diapositiva de la curva de rotación",
+      "commitFallback": "Actualización desde Parallax",
+      "repo": "Lo que contiene el repositorio",
+      "readme": "Un índice de tus charlas",
+      "html": "Se abre en cualquier navegador",
+      "json": "Impórtalo en Parallax",
+      "assets": "Figuras y multimedia",
+      "notPushed": "Aún no enviado",
+      "justNow": "justo ahora",
+      "pushN": "envío {n}",
+      "pages": "Con GitHub Pages activado, esa es la dirección de la charla. Cada envío es un commit al que puedes volver.",
+      "pushHint": "Haz clic en Enviar a GitHub y la carpeta de la charla guarda el HTML, el JSON y sus figuras."
+    },
+    "talk": {
+      "title": "La materia oscura en diez minutos",
+      "slides": {
+        "hero": {
+          "field": "Astronomía",
+          "title": "Por qué las galaxias giran demasiado rápido",
+          "text": "Si solo contara el disco visible, las estrellas exteriores deberían ir más lento. No es así: un halo oscuro mantiene plana la curva."
+        },
+        "missing": {
+          "title": "Masa faltante, dos veces",
+          "items": [
+            "Las galaxias de Coma se mueven demasiado rápido para su luz",
+            "La curva de rotación de Andrómeda sigue plana mucho más allá de su luz",
+            "Ambas apuntan a la misma materia invisible"
+          ]
+        },
+        "number": {
+          "title": "Cuánta masa falta",
+          "caption": "de la materia del universo es oscura"
+        },
+        "halo": {
+          "title": "Lo que predice un halo",
+          "items": [
+            "Curvas de rotación que siguen planas a gran distancia",
+            "Más efecto de lente del que la luz puede explicar",
+            "Unas cinco veces más materia oscura que materia ordinaria"
+          ]
+        },
+        "next": {
+          "title": "Lo que sigue",
+          "items": [
+            "Detección directa bajo tierra",
+            "Búsquedas en colisionadores",
+            "Preguntas"
+          ]
+        },
+        "flat": {
+          "title": "Por qué la curva se mantiene plana",
+          "text": "Lejos del centro, las estrellas orbitan tan rápido como las cercanas a él"
+        }
+      },
+      "figure": {
+        "halo": "Masa del halo oscuro",
+        "scale": "Longitud de escala del disco",
+        "label": "Una curva de rotación: las velocidades orbitales medidas se mantienen planas lejos del centro, como las del disco con un halo oscuro, no como las del disco visible solo",
+        "distance": "Distancia al centro",
+        "speed": "Velocidad orbital",
+        "disk": "Solo el disco visible",
+        "total": "Disco + halo oscuro",
+        "measured": "Velocidades medidas"
+      },
+      "sections": {
+        "opening": "Apertura",
+        "evidence": "La evidencia",
+        "meaning": "Lo que significa"
+      },
+      "outline": {
+        "hero": [
+          "Abrir con el enigma: mover el control del halo"
+        ],
+        "missing": [
+          "Dos pistas, con cuarenta años de diferencia",
+          "Zwicky, 1933: las galaxias de Coma",
+          "Rubin y Ford, 1970: Andrómeda"
+        ],
+        "number": [
+          "El número de Planck: cerca del 84% de la materia es oscura",
+          "Decir qué es el otro 16%"
+        ],
+        "halo": [
+          "Una imagen de lente gravitacional, sin ecuaciones"
+        ],
+        "next": [
+          "Dejar un minuto para preguntas"
+        ]
+      },
+      "notes": {
+        "hero": "Abre con el enigma: las estrellas exteriores deberían ir más lento, y no lo hacen. Mueve el control del halo.",
+        "missing": "Primero Zwicky, luego las curvas de Rubin. Dos pistas, con cuarenta años de diferencia.",
+        "number": "El número de Planck. Deja que se asiente antes de explicarlo.",
+        "halo": "Basta con una imagen de lente gravitacional. Sáltate las matemáticas.",
+        "next": "Agradece al grupo y luego abre las preguntas."
+      }
+    }
   }
 }

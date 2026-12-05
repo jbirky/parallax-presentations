@@ -548,7 +548,7 @@
       "text": "Vortrag üben misst jede Folie an deinem Plan und zeigt, wo du überziehst.",
       "tool": "Vortrag üben",
       "headTitle": "Miss jede Folie an deinem Plan",
-      "intro": "Wähle Präsentieren ▾ › Vortrag üben, und deine Präsentation öffnet sich mit einem Timer: die Zeit der Folie gegenüber den geplanten Minuten, die Zeit des Vortrags gegenüber seiner Länge, und ob du dem Plan voraus bist oder hinterherhängst. Am Ende siehst du den Durchlauf Folie für Folie und planst den nächsten danach."
+      "intro": "Wähle Präsentieren ▾ › Vortrag üben, und deine Präsentation öffnet sich mit einem Timer: die Zeit der Folie gegenüber den geplanten Minuten, die Zeit des Vortrags gegenüber seiner Länge, und ob du dem Plan voraus bist oder hinterherhängst. Mit Beenden siehst du den Durchlauf Folie für Folie, und mit Aus diesem Lauf planen planst du den nächsten danach."
     },
     "present": {
       "title": "Präsentieren",
@@ -562,7 +562,7 @@
       "text": "Schick einen Link, exportiere als PDF oder PowerPoint, oder pushe zu GitHub und hoste auf GitHub Pages.",
       "tool": "Teilen und veröffentlichen",
       "headTitle": "Teile ihn als Link, Datei oder Website",
-      "intro": "Ein Freigabelink öffnet den Vortrag in jedem Browser, ohne Installation, und wird abgeschaltet, wann du willst. Datei › Exportieren speichert ein PDF, eine PowerPoint-Datei oder HTML, das offline funktioniert. Sync › GitHub… pusht den Vortrag in ein Repository, jeder Push ein Commit, und GitHub Pages gibt ihm eine eigene Adresse."
+      "intro": "Teilen › Link teilen… erstellt einen Link, der den Vortrag in jedem Browser öffnet, ohne Installation, und abgeschaltet wird, wann du willst. Datei › Exportieren speichert ein PDF, eine PowerPoint-Datei oder HTML, das offline funktioniert. Sync › GitHub… pusht den Vortrag in ein Repository, jeder Push ein Commit, und GitHub Pages gibt ihm eine eigene Adresse."
     },
     "label": "Die Schritte eines Vortrags"
   },
@@ -604,5 +604,173 @@
     "updates": "So installiert, wird Parallax zusammen mit dem Rest deines Systems aktualisiert.",
     "foot": "Die App führt den Editor auf deinem Computer aus, ohne Konto, und speichert deine Präsentationen dort.",
     "guide": "Die Installationsanleitung"
+  },
+  "demos": {
+    "plan": {
+      "outlineLabel": "Die Gliederung des Vortrags",
+      "editor": "Editor",
+      "noteOn": "Notiz zu Folie {n}",
+      "keys": "<kbd>Enter</kbd> neue Notiz · <kbd2>Rücktaste</kbd2> auf einer leeren entfernt sie",
+      "hint": "Klick auf eine Zeile, und ihre Folie erscheint hier, so wie sie ist. Tipp in der Gliederung, so viel du willst: Auf der Folie verschiebt sich nichts."
+    },
+    "build": {
+      "editor": "Editor",
+      "move": "{name}: ziehen oder mit den Pfeiltasten verschieben",
+      "refsEmpty": "Zitiere ein Paper, und es erscheint hier",
+      "refsNote": "Erstellt aus dem, was die Folien zitieren, in der Reihenfolge der Zitate. Ändern sich die Zitate, ändert sich die Liste mit.",
+      "texNote": "Mit KaTeX gesetzt, während du tippst. Mathe im Fließtext schreibst du als <code>$…$</code>; TikZ-Diagramme gehen auch.",
+      "citations": "Zitate und Literatur",
+      "cite": "{name} zitieren",
+      "undo": "Letztes Zitat rückgängig machen"
+    },
+    "rehearse": {
+      "speed": "Hier mit {speed}-facher Geschwindigkeit",
+      "timer": "Probe-Timer",
+      "start": "Probe starten",
+      "kept": "Im Editor werden die Läufe mit der Präsentation gespeichert: {path}.",
+      "nextSlide": "Nächste Folie →",
+      "againHint": "Mit Nochmal üben hältst du den Vortrag noch einmal, oder du planst den nächsten Lauf nach diesem.",
+      "autoHint": "Es geht von selbst weiter, im Tempo eines Beispiellaufs. Klick auf Nächste Folie, um früher weiterzugehen.",
+      "outlineLabel": "Die Gliederung des Vortrags",
+      "totals": "{planned} geplant · {length} Vortrag",
+      "followed": "Die geplanten Minuten folgen jetzt diesem Lauf. Mit Nochmal üben probierst du den neuen Plan aus.",
+      "planHint": "Aus diesem Lauf planen setzt die Minuten jeder Folie auf ihre Zeit in diesem Lauf, auf die halbe Minute gerundet.",
+      "before": "Die geplanten Minuten jeder Folie. Nach einem Lauf steht ihre Zeit daneben, rot, wenn sie überzogen hat."
+    },
+    "present": {
+      "slideOf": "Folie {n} von {total}",
+      "draw": "Auf der Folie zeichnen",
+      "pens": {
+        "pen": "Stift",
+        "highlighter": "Textmarker",
+        "laser": "Laserpointer"
+      },
+      "clear": "Folie leeren",
+      "previous": "← Zurück",
+      "nextSlide": "Nächste Folie →",
+      "inkHint": "Die Tinte bleibt auf ihrer Folie: Geh zurück, und sie ist noch da.",
+      "speakerView": "Referentenansicht",
+      "end": "Ende des Vortrags",
+      "phone": "Live präsentieren, auf einem Handy im Publikum",
+      "live": "Live",
+      "theirPrevious": "Vorherige Folie",
+      "theirNext": "Nächste Folie",
+      "shown": "{n} / {shown} gezeigt",
+      "behind": "Die Person am Handy ist hinter dir. Sie kann zu deiner aktuellen Folie aufschließen.",
+      "ahead": "Die Person am Handy ist voraus, auf einer Folie, die du schon gezeigt hast.",
+      "same": "Auf der Folie, die du gerade zeigst. Deine Tinte bleibt in deinem Fenster."
+    },
+    "share": {
+      "ways": "Wege zum Teilen",
+      "link": "Link teilen",
+      "export": "Als Datei exportieren",
+      "github": "GitHub und Pages",
+      "formats": {
+        "pdf": "Eine Druckansicht, in der jeder Schritt zu sehen ist. Speichere sie im Druckdialog als PDF: für Handouts und fürs Archiv.",
+        "pptx": "Text, Bilder und einfache Formen bleiben in PowerPoint, Google Slides oder LibreOffice bearbeitbar. LaTeX kommt als Bild.",
+        "html": "Eine Datei, die sich in jedem Browser öffnet und wie Parallax präsentiert, mit Schiebereglern und allem. Ihre Bibliotheken lädt sie aus dem Web.",
+        "offline": "Dasselbe, mit allem darin, sodass sie ohne Verbindung präsentiert: vom USB-Stick oder vom Laptop im Konferenzraum."
+      },
+      "exportAs": "Exportieren als",
+      "linkOn": "Jeder mit dem Link kann den Vortrag im Browser ansehen, ohne den Editor.",
+      "linkOff": "Erstelle einen öffentlichen Link, um diese Präsentation ohne den Editor anzusehen. Soll jemand stattdessen mitbearbeiten, lade die Person unter Teilen › Bearbeiter ein.",
+      "commitLabel": "Commit-Nachricht",
+      "commit": "Folie mit der Rotationskurve hinzufügen",
+      "commitFallback": "Aktualisierung aus Parallax",
+      "repo": "Was das Repository enthält",
+      "readme": "Ein Verzeichnis deiner Vorträge",
+      "html": "Öffnet sich in jedem Browser",
+      "json": "Zum Importieren in Parallax",
+      "assets": "Abbildungen und Medien",
+      "notPushed": "Noch nicht gepusht",
+      "justNow": "gerade eben",
+      "pushN": "Push {n}",
+      "pages": "Mit GitHub Pages ist das die Adresse des Vortrags. Jeder Push ist ein Commit, zu dem du zurückkehren kannst.",
+      "pushHint": "Pushe, und der Ordner des Vortrags enthält das HTML, das JSON und die Abbildungen."
+    },
+    "talk": {
+      "title": "Dunkle Materie in zehn Minuten",
+      "slides": {
+        "hero": {
+          "field": "Astronomie",
+          "title": "Warum Galaxien zu schnell rotieren",
+          "text": "Nach der sichtbaren Scheibe allein müssten die äußeren Sterne langsamer werden. Das tun sie nicht: Ein dunkler Halo hält die Kurve flach."
+        },
+        "missing": {
+          "title": "Fehlende Masse, gleich zweimal",
+          "items": [
+            "Die Galaxien im Coma-Haufen bewegen sich zu schnell für ihr Licht",
+            "Die Rotationskurve von Andromeda bleibt weit über ihr Licht hinaus flach",
+            "Beides deutet auf dieselbe unsichtbare Materie"
+          ]
+        },
+        "number": {
+          "title": "Wie viel fehlt",
+          "caption": "der Materie im Universum ist dunkel"
+        },
+        "halo": {
+          "title": "Was ein Halo vorhersagt",
+          "items": [
+            "Rotationskurven, die weit draußen flach bleiben",
+            "Mehr Gravitationslinseneffekt, als das Licht erklären kann",
+            "Etwa fünfmal so viel dunkle wie gewöhnliche Materie"
+          ]
+        },
+        "next": {
+          "title": "Wie es weitergeht",
+          "items": [
+            "Direkter Nachweis in Untergrundlaboren",
+            "Suchen an Teilchenbeschleunigern",
+            "Fragen"
+          ]
+        },
+        "flat": {
+          "title": "Warum die Kurve flach bleibt",
+          "text": "Weit vom Zentrum entfernt kreisen die Sterne so schnell wie die nahe daran"
+        }
+      },
+      "figure": {
+        "halo": "Masse des dunklen Halos",
+        "scale": "Skalenlänge der Scheibe",
+        "label": "Eine Rotationskurve: Die gemessenen Bahngeschwindigkeiten bleiben weit vom Zentrum entfernt flach, wie bei der Scheibe mit dunklem Halo, nicht wie bei der sichtbaren Scheibe allein",
+        "distance": "Abstand vom Zentrum",
+        "speed": "Bahngeschwindigkeit",
+        "disk": "Nur sichtbare Scheibe",
+        "total": "Scheibe + dunkler Halo",
+        "measured": "Gemessene Geschwindigkeiten"
+      },
+      "sections": {
+        "opening": "Einstieg",
+        "evidence": "Die Belege",
+        "meaning": "Was das bedeutet"
+      },
+      "outline": {
+        "hero": [
+          "Mit dem Rätsel einsteigen: den Halo-Regler ziehen"
+        ],
+        "missing": [
+          "Zwei Hinweise, vierzig Jahre auseinander",
+          "Zwicky, 1933: die Galaxien im Coma-Haufen",
+          "Rubin und Ford, 1970: Andromeda"
+        ],
+        "number": [
+          "Der Wert von Planck: etwa 84 % der Materie ist dunkel",
+          "Sagen, was die anderen 16 % sind"
+        ],
+        "halo": [
+          "Ein Linsenbild, keine Gleichungen"
+        ],
+        "next": [
+          "Eine Minute für Fragen lassen"
+        ]
+      },
+      "notes": {
+        "hero": "Mit dem Rätsel einsteigen: Die äußeren Sterne müssten langsamer werden, und das tun sie nicht. Den Halo-Regler ziehen.",
+        "missing": "Erst Zwicky, dann Rubins Kurven. Zwei Hinweise, vierzig Jahre auseinander.",
+        "number": "Der Wert von Planck. Erst wirken lassen, dann erklären.",
+        "halo": "Ein Linsenbild reicht. Die Mathematik weglassen.",
+        "next": "Der Gruppe danken, dann Fragen nehmen."
+      }
+    }
   }
 }
