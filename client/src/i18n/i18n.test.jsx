@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import { I18nProvider, Trans, useT, useI18n, useAccountLocale, flatten, matchLocale, resolveLocale, translate, loadCatalog, LANGUAGES, STORAGE_KEY } from './index'
+import { pseudo, PSEUDO, I18nProvider, Trans, useT, useI18n, useAccountLocale, flatten, matchLocale, resolveLocale, translate, loadCatalog, LANGUAGES, STORAGE_KEY } from './index'
 import LanguagePicker from '../components/LanguagePicker'
 const folder = code => Object.fromEntries(Object.entries(import.meta.glob('./locales/*/*.json', { eager: true, import: 'default' }))
   .filter(([p]) => p.startsWith(`./locales/${code}/`)).map(([p, v]) => [p.split('/').pop().slice(0, -5), v]))
@@ -108,5 +108,16 @@ describe('the provider', () => {
     await mount(<I18nProvider key="b" initial="es"><Account me={{ id: 'u2', locale: null }} /></I18nProvider>)
     await act(async () => {})
     expect(save).toHaveBeenCalledWith('es')
+  })
+})
+
+describe('the pseudo-language', () => {
+  it('accents and pads English, keeping placeholders and tags, and is never listed', async () => {
+    expect(pseudo('Save {name} <b>now</b>')).toBe('[Šàvé {name} <b>ñöŵ</b> ····]')
+    expect(pseudo('OK')).toBe('[ÖK]')
+    expect(matchLocale('en-XA')).toBe(PSEUDO)
+    expect(LANGUAGES.some(l => l.code === PSEUDO)).toBe(false)
+    const cat = await loadCatalog(PSEUDO)
+    expect(cat['common.cancel']).toMatch(/^\[Çàñçéļ ·+\]$/)
   })
 })

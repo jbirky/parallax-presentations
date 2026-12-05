@@ -127,6 +127,8 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 .deck-crumb { background: none; border: 1px solid transparent; border-radius: 6px; padding: 3px 8px; font-size: 16px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .deck-crumb:hover { background: var(--bg-hover); color: var(--text-primary); }
 .deck-crumb.current { color: var(--text-primary); }
+/* The root crumb is a fixed label ("My presentations"), longer in some languages: only folder names cut short */
+.deck-crumb:first-child { max-width: 420px; }
 .drop-target, .deck-crumb.drop-target, .deck-row.drop-target td { background: rgba(30, 96, 255, 0.16) !important; outline: 2px dashed var(--accent); outline-offset: -2px; }
 .view-switch { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
 .view-switch button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 28px; background: none; border: none; color: var(--text-muted); cursor: pointer; }

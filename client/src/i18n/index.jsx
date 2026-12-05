@@ -46,6 +46,21 @@ export const DEFAULT_LOCALE = 'en'
 export const STORAGE_KEY = 'parallax.locale'
 const CODES = LANGUAGES.map(l => l.code)
 
+// A pseudo-language for checking layouts, never listed in the picker: every
+// English string accented and padded about 40%, in brackets, so text that
+// would overflow or be cut off in a longer language shows, and so does any
+// left in English. ?lang=en-xa turns it on (a browser never asks for it).
+export const PSEUDO = 'en-xa'
+const ACCENTS = { a: 'à', b: 'ƀ', c: 'ç', d: 'ð', e: 'é', f: 'ƒ', g: 'ĝ', h: 'ĥ', i: 'î', j: 'ĵ', k: 'ķ', l: 'ļ', m: 'ɱ', n: 'ñ', o: 'ö', p: 'þ', r: 'ŕ', s: 'š', t: 'ţ', u: 'û', w: 'ŵ', y: 'ý', z: 'ž', A: 'Å', C: 'Ç', E: 'É', I: 'Î', O: 'Ö', U: 'Û', S: 'Š', N: 'Ñ', D: 'Ð', T: 'Ţ', Y: 'Ý', Z: 'Ž' }
+export function pseudo(v) {
+  if (Array.isArray(v)) return v.map(pseudo)
+  if (typeof v !== 'string' || !v) return v
+  // Placeholders, tags and entities stay as they are
+  const out = v.split(/(\{\w+\}|<\/?\w+>|&\w+;)/).map((part, i) => (i % 2 ? part : part.replace(/[a-zA-Z]/g, c => ACCENTS[c] || c))).join('')
+  const letters = v.replace(/\{\w+\}|<\/?\w+>/g, '').length
+  return `[${out}${letters > 3 ? ' ' + '·'.repeat(Math.ceil(letters * 0.4)) : ''}]`
+}
+
 // The other catalogs' files, each its own chunk
 const loaders = import.meta.glob(['./locales/*/*.json', '!./locales/en/*.json'])
 
@@ -72,6 +87,7 @@ const unreviewed = { en: false }
 export function matchLocale(tag) {
   if (!tag || typeof tag !== 'string') return null
   const lower = tag.toLowerCase()
+  if (lower === PSEUDO) return PSEUDO
   if (CODES.includes(lower)) return lower
   const base = lower.split(/[-_]/)[0]
   return CODES.includes(base) ? base : null
@@ -96,6 +112,7 @@ export function resolveLocale({ search = globalThis.location?.search || '', stor
 
 export async function loadCatalog(code) {
   if (catalogs[code]) return catalogs[code]
+  if (code === PSEUDO) return (catalogs[code] = Object.fromEntries(Object.entries(EN).map(([k, v]) => [k, pseudo(v)])))
   const paths = Object.keys(loaders).filter(p => p.startsWith(`./locales/${code}/`))
   if (!paths.length) return EN
   const files = await Promise.all(paths.map(p => loaders[p]().then(mod => [namespaceOf(p), mod.default || mod])))
@@ -133,6 +150,11 @@ const englishT = (key, vars) => translate('en', key, vars)
 
 // The language showing, for words said outside React (apiErrorText)
 let active = DEFAULT_LOCALE
+
+// A name set inside a sentence ("Drag to move the {name}"): lowercased, as
+// English, Spanish, French and Portuguese write it, but as is in German,
+// which capitalizes nouns (CJK has no case)
+export const lowerName = s => (active === 'de' ? String(s) : String(s).toLowerCase())
 
 // Words outside React (utils/plans.js): the language showing, and t() in it
 export const activeLocale = () => active
@@ -209,7 +231,7 @@ export function useAccountLocale(me, save) {
     const fromUrl = matchLocale(new URLSearchParams(globalThis.location?.search || '').get('lang'))
     const saved = matchLocale(me.locale)
     if (saved && !fromUrl) { if (saved !== locale) setLocale(saved, { remember: false }) }
-    else if (!saved || (fromUrl && fromUrl !== saved)) save?.(fromUrl || locale)?.catch?.(() => {})
+    else if ((!saved || (fromUrl && fromUrl !== saved)) && (fromUrl || locale) !== PSEUDO) save?.(fromUrl || locale)?.catch?.(() => {})
   }, [me, locale, setLocale, save])
 }
 export const useT = () => useContext(I18nContext).t
