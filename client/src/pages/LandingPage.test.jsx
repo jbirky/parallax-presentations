@@ -38,6 +38,22 @@ describe('the landing page', () => {
     expect(el.querySelector('.lp-support a').getAttribute('href')).toBe('mailto:support@parallax-presentations.com')
   })
 
+  it('on a phone, shows the hero deck’s first slide as a link to it, with no deck loaded', async () => {
+    const before = window.matchMedia
+    window.matchMedia = q => ({ matches: q === '(max-width: 600px)', addEventListener() {}, removeEventListener() {} })
+    try {
+      await mount()
+      const poster = el.querySelector('.lp-hero-poster')
+      expect(poster.getAttribute('href')).toBe('/examples/hero')
+      expect(poster.querySelector('img').getAttribute('src')).toBe('/examples/thumbs/hero.jpg')
+      expect(el.querySelector('.lp-hero iframe')).toBeNull()
+      expect(el.querySelector('.lp-hint')).toBeNull()
+      // If the picture won't load, the deck after all
+      await act(async () => poster.querySelector('img').dispatchEvent(new Event('error')))
+      expect(el.querySelector('.lp-hero iframe').getAttribute('src')).toBe('/examples/hero/deck')
+    } finally { window.matchMedia = before }
+  })
+
   it('swaps the title’s subject in a loop, the old one leaving as the new one comes in', async () => {
     vi.useFakeTimers()
     try {

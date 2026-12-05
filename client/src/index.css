@@ -1034,8 +1034,8 @@ sup[data-cite] { font-weight: 700; }
 .lp-hint i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--lp-red); }
 /* The hero's live deck, a little narrower than the page's column */
 /* sized so the deck and its hint fit the first screen under the title
-   (about 400px of the screen's height), within 560–1080px wide */
-.lp-hero .lp-stage { margin-top: 48px; max-width: max(560px, min(1080px, calc((100svh - 400px) * 16 / 9))); }
+   (about 440px of the screen's height), within 560–1080px wide */
+.lp-hero .lp-stage { margin-top: 48px; max-width: max(560px, min(1080px, calc((100svh - 440px) * 16 / 9))); }
 /* On a phone, the deck's first slide, a link to the live deck */
 .lp-hero-poster { position: relative; display: block; }
 .lp-hero-poster img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }

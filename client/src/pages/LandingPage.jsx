@@ -318,6 +318,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
   // On a phone the hero's deck is too small to use: its first slide instead,
   // a link to the deck's own page (and no deck loaded behind it)
   const narrow = useMedia('(max-width: 600px)')
+  const [posterFailed, setPosterFailed] = useState(false)
   const [feature, setFeature] = useState(FEATURES[0].key)
   // The step of a talk whose demo shows (StepDemos)
   const [step, setStep] = useState('plan')
@@ -375,7 +376,9 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
   }, [scrollTo, tab, catalog])
 
   const examples = catalog?.examples || []
-  const heroExample = examples.find(e => e.slug === catalog?.hero && e.thumbnail)
+  // The hero's deck isn't one of the examples; its first slide is kept beside theirs
+  // (the deck itself if the picture won't load)
+  const heroExample = catalog?.hero && !posterFailed ? { slug: catalog.hero, thumbnail: examples.find(e => e.slug === catalog.hero)?.thumbnail || `/examples/thumbs/${catalog.hero}.jpg` } : null
   const shown = field === 'All' ? examples : examples.filter(e => e.field === field)
   const examplePages = Math.max(1, Math.ceil(shown.length / EXAMPLES_PER_PAGE))
   const pageAt = Math.min(examplePage, examplePages - 1)
@@ -498,7 +501,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
               <div className="lp-frame">
                 {narrow && heroExample
                   ? <a className="lp-hero-poster" href={`/examples/${heroExample.slug}`} onClick={() => track('open-example', { example: heroExample.slug, from: 'hero' })}>
-                      <img alt={`The first slide of ${heroExample.title}`} src={heroExample.thumbnail} />
+                      <img alt="The first slide of a live Parallax deck" src={heroExample.thumbnail} onError={() => setPosterFailed(true)} />
                       <span className="lp-btn primary">Open the live deck <ArrowRight size={16} /></span>
                     </a>
                   : catalog?.hero ? <SlideFrame src={`/examples/${catalog.hero}/deck`} title="A live Parallax deck" /> : <div className="lp-slide" />}
