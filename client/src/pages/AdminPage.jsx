@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Admin dashboard (/admin): sign-ups, per-user storage and processing, and
 // the server container's CPU and memory. The server answers only for admins.

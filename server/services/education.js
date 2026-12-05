@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The education price (the pricing plan's "What to build", 1): Pro at a
 // discount for students and educators, as a Stripe coupon

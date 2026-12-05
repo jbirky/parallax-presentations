@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Helpers for driving the editor from a spec, and the `test` the editor specs
 // use: the app's build with the faked API, failing on any page error or

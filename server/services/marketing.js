@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // News and offers by email (the privacy policy: "We don't send marketing
 // email without your consent").

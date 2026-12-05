@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Fills a load-test server (serve.js) with what the scenarios use: a
 // 30-slide talk made of the example decks' slides, shared, and presented

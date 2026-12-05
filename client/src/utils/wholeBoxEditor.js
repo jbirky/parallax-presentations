@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Formatting a whole text box while it's selected, without editing it, as in
 // PowerPoint, Keynote and Google Slides: bold, a color or a size applies to

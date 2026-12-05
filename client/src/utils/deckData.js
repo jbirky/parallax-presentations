@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // What a deck's slides read from its datasets, and that data as a presented
 // deck carries it. A graph's data lines plot the columns they name, written

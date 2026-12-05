@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The deck as a Yjs document, which is what editors share when they edit a
 // deck live (server/services/collab.js). The editor keeps the deck as plain

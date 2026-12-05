@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A spherical harmonics element on the canvas and in thumbnails. Once it's
 // selected on the canvas, it shows the step the properties panel is editing

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The desktop app (cross-platform testing, phase 5), launched by
 // support/electron.ts: from source, with the editor built first, or as a

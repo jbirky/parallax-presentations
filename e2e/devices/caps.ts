@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Real devices on BrowserStack, for Playwright 1.63, as a trial on 12/3
 // found them (phase 5, Task 5):

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The editor's Plugins dialog (cloud). Browse lists the community plugins an
 // admin approved, to install into the Insert menu. Publish imports a tag of

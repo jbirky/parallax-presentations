@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The drawing layer of the editor's Present window: a pen toolbar, ink kept in
 // an SVG inside each slide (in slide coordinates, so it scales and moves with

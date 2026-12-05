@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A logic diagram's signals, step by step (logicParts.js has the model).
 // Signals are 0, 1 or null (unknown). Wires joined at pins and junctions make

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The cloud server for a load test (scripts/loadtest/run.sh): as in
 // production, but with Clerk stubbed (the X-Test-User header, or a Bearer

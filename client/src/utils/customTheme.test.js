@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A deck's own theme: its colors over its theme's (deck.themeColors), the
 // hooks theme stylesheets target (slideHooks.js) and its stylesheet

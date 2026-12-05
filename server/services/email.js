@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Email the site sends, through Resend's API
 // (https://resend.com/docs/api-reference/emails/send-email). It needs

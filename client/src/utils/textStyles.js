@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The deck's text styles (deck.textStyles), from the Themes panel's Text tab:
 // how big body text and headings are, and the headings' font and weight.

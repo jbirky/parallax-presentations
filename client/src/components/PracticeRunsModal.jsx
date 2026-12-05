@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A deck's practice runs (utils/practice.js): each run's time on every slide
 // against the minutes planned in the outline. A run's times can become the

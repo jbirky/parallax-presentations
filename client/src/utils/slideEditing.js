@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Small rules the editor follows the way PowerPoint, Keynote and Google
 // Slides do: where a new slide goes, which layout it takes, and how far the

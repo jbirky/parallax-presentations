@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The page inside a 3D model element's iframe: an STL or GLB file on an
 // orbitable Three.js stage, framed to fit. The editor's canvas, presented

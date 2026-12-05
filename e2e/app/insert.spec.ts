@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Every entry of the editor's Insert, Charts and Diagrams menus: what picking
 // it leaves in the saved deck. The last spec reads the menus, so an entry

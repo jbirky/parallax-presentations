@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The properties panel's section for spherical harmonics: the function (one
 // harmonic, a typed sum, a polar cap or a random sky), how it's shown, its

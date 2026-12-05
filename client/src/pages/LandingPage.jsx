@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The landing page, for visitors who aren't signed in: what Parallax is, a
 // live deck, what sets it apart (components/landing/FeatureShowcase.jsx), the

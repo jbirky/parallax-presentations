@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A circuit diagram element on the canvas and in thumbnails: the circuit as
 // it ends, with its current and readings (the dots stand still here), and

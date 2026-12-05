@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // An HTML embed's window: its code, and, when the code has a content block
 // (utils/embedContent.js), a Content tab that shows the block as a form beside

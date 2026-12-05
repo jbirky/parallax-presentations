@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // `test` for the specs against the real server: one server a worker, people
 // signed in to it with Better Auth (a session cookie from live-server.cjs),

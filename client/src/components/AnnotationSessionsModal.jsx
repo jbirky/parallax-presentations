@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The present-mode annotation sessions of a presentation: view one read-only,
 // keep drawing on it, export it with its ink as PDF or HTML, rename or delete

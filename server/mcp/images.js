@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Pictures an AI adds to slides (add_image, request_upload in index.js):
 // what a file is, read from its bytes rather than its name, with its size in

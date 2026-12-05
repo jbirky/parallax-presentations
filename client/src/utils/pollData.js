@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Poll answers as data graphs plot. A graph's data line names a poll's table
 // as its dataset: "poll:<element id>" (a choice poll's options, a number

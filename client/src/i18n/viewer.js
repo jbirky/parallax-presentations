@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The words Parallax puts around a shared or presented deck (its controls, the
 // print page, polls), in the viewer's language. generateHTML.js uses them, and

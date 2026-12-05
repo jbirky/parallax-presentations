@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A plot read out of a figure's drawing (drawing.js): its axes, calibrated
 // from their numbered ticks, and its layers, each with the data it draws.

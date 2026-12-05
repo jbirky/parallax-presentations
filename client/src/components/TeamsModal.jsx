@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 import { useCallback, useEffect, useState } from 'react'
 import { X, ArrowLeft, Copy, Link, LogOut, UserMinus, Crown, CreditCard, Plus, Send } from 'lucide-react'

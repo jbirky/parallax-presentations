@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Links to the browser libraries listed in server/vendor-libraries.js. Pages
 // are written with jsDelivr links (libUrl), which is what standalone exports

@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Copyright (c) 2026 Jessica Birky
+# Copyright (c) 2026 Parallax Presentations LLC
 #
 # Load-tests Parallax as one 2-vCPU, 8 GB cloud server would run it: the dev
 # image, pinned to two hyperthreads of one core (as a cloud vCPU pair) with

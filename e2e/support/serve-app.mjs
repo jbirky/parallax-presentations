@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Serves the app's build (.app, from vite.app.mjs) for the specs with the
 // faked API: its files and the bundled libraries, and its page for any path

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Reading a figure saved from matplotlib, an SVG or a PDF, into its axes and
 // layers, for import_plot (index.js), as the editor's Plot import reads one

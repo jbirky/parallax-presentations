@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The getting-started checklist's card, above the slide list
 // (utils/gettingStarted.js). A step not done yet is a button that does it,

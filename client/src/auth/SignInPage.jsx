@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The sign-in page: Clerk's sign-in box, or, with Better Auth, Continue with
 // Google and Continue with GitHub, and a code emailed to an address (when the

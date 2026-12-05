@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Structures for the molecule element, fetched in the editor from PubChem
 // (small molecules, by name or CID) and the RCSB Protein Data Bank (by PDB

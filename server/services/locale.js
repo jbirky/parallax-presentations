@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The languages Parallax's own words come in, as the client's
 // i18n/index.jsx LANGUAGES lists them (change the two together), and the

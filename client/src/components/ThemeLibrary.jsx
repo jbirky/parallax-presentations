@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The Themes panel's My themes: the themes this person saved (/api/themes,
 // utils/customTheme.js). Clicking one applies it to the deck, which keeps a

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The geometry editor, on the shared editor frame. Tools down the left; in
 // the middle, the figure on the slide's color, at the element's shape; on

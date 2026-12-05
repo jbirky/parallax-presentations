@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // What runs in a graph element's iframe: draws the graph on a canvas, and
 // lets the audience pan, zoom, drag points, move sliders and play them.

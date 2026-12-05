@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Moving a community plugin's elements to another version: when the
 // gallery lists a newer approved version than a deck's elements record, or

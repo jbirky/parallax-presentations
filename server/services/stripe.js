@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Billing through Stripe: a person's own plan (Pro), and a team's seats.
 // Off unless PARALLAX_BILLING=on and STRIPE_SECRET_KEY are set.

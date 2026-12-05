@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Present-mode specs tagged @device, on a real iPhone and iPad on BrowserStack
 // (cross-platform testing, phase 5). The fixture server runs here and the

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A deck runs its author's code, so the app keeps it to its own pages
 // (electron/main.js): an outside link goes to the browser, a file:// page is

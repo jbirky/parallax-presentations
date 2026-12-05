@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Guest mode: account-free editor sessions. A session is deleted, with all of
 // its presentations and files, when its tab closes or after GUEST_IDLE_HOURS

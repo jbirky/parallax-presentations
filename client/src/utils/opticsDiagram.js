@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Ray diagram elements (toolbar: Science → Ray diagram): lenses, mirrors,
 // prisms and glass on an optical axis, with an object, a beam, a laser or a

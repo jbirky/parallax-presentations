@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // What a session of the real-device run adds to a device's caps: BrowserStack
 // Local (its tunnel's identifier, from the workflow), and the build and name

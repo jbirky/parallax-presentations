@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // 3D graphs: the meshes a 3D graph's lines make (surfaces z = f(x, y) and
 // along the other axes, parametric surfaces over u and v, implicit surfaces

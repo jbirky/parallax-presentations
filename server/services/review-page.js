@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The page a presenter reviews a word cloud's words and a Q&A's questions on
 // (/m/<code>#<token>):

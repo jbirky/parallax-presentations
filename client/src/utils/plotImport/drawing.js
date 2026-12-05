@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // What the plot import's readers share (pdfReader.js, svgReader.js): the
 // drawing they make of a figure, and the pieces they both need to make it.

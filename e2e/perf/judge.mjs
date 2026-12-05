@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // What makes a measurement a failure (cross-platform testing, phase 4): over
 // its budget, or 20% worse than its rolling baseline. A metric's key is

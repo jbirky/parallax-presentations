@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // An imported plot (plotModel.js) as a Graph element and the dataset it
 // plots: a column for each layer's x, y and error bars, and a data line for

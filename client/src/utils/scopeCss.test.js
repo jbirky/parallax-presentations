@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 import { describe, it, expect } from 'vitest'
 import { scopeThemeCss, themeCssTag, setDocumentThemeCss, allowedUrl } from './scopeCss'

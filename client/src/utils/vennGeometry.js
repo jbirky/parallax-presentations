@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Where a Venn diagram's regions are (vennDiagram.js draws them): its sets as
 // circles and ellipses, the outline of every region between them, a point

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // reveal.js shows a deck on a phone (435 px wide or less) as its scroll view:
 // the slides one under another, scrolled. Some of that is wrong (in 5.1, and

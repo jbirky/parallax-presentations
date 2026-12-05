@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The server's own words in each language (emails, for now): catalogs in
 // i18n/locales, English the source, a missing key falling back to English

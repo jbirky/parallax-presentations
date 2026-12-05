@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Scrolling slides. A slide whose canvas is taller or wider than the deck is
 // presented one screen at a time, and scrolls: the section keeps the deck's

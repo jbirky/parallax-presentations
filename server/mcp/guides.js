@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The elements an AI collaborator can add beyond text boxes and shapes:
 // graphs, equations, tables, code, LaTeX, timelines, HTML embeds, and the diagrams

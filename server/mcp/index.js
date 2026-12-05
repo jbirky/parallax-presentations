@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The MCP server behind AI collaborator links (services/ai-links.js), at
 // /mcp/<secret>, in the cloud version. An AI chat app that adds a link as a

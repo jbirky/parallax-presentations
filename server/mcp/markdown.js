@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Markdown an AI collaborator writes (server/mcp), as the HTML a text box
 // keeps: only what the editor's text boxes understand, which are TipTap's

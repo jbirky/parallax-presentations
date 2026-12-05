@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Community plugins from GitHub: a public repo's version tags, and one tag's
 // plugin, checked against the rules a community plugin follows. The repo

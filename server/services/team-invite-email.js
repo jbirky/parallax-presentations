@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The email a team invitation for one address sends (services/email.js):
 // who invited them to which team, in what role, and the link to join, which

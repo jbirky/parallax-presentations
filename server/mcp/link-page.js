@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // What an AI collaborator link shows when it's opened as a page rather than
 // added as a connector: by a person, or by an AI reading a link pasted into a

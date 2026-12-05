@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Fetches a URL someone gave Parallax, as the server. It won't connect to an
 // address inside the server's own network (its database, the cloud's

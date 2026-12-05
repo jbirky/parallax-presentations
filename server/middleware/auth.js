@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 const IS_CLOUD = process.env.PARALLAX_MODE === 'cloud'
 const { PUBLIC_ORIGIN } = require('./security')

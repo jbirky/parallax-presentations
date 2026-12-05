@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Set expressions for Venn diagram elements (vennDiagram.js): reading them
 // (TeX, Unicode, keyboard characters or words), the regions they shade,

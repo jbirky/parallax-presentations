@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // AI access (cloud only): the AI agents that work in the person's whole
 // account through the account-level MCP server at /mcp (server/mcp/account.js),

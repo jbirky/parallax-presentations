@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A circuit's DC steady state at a step (circuitParts.js has the model):
 // the voltage at each vertex and the current through each part, from the

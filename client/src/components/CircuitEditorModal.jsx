@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The circuit diagram editor. Parts on the left; in the middle, the circuit
 // on the slide's color, solved as it's drawn; on the right, what's selected,

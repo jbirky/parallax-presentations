@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Speaker notes, in a strip under the slide as in PowerPoint, Keynote and
 // Google Slides. Without notes it's one line to click; with them, drag its

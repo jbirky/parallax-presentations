@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // What the site tells link previews and search engines: the tags in each
 // page's head (title, description, preview image, canonical address), a page
@@ -264,7 +264,7 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
     </main>
     <footer>
       <div class="wrap">
-        <span>© 2026 Jess Birky. Licensed under AGPL-3.0.</span>
+        <span>© 2026 Parallax Presentations LLC. Licensed under AGPL-3.0.</span>
         <span>Support: <a href="mailto:${SUPPORT}">${SUPPORT}</a>${CLOUD ? ' · <a href="/support">Help</a> · <a href="/privacy">Privacy</a>' : ''}</span>
       </div>
     </footer>

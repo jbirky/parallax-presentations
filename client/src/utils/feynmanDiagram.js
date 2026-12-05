@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Feynman diagram elements, made in FeynmanEditorModal (toolbar: Diagrams →
 // Feynman Diagram): { type: 'feynman', vertices, edges, captions, color,

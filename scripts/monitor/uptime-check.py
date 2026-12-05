@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Copyright (c) 2026 Jessica Birky
+# Copyright (c) 2026 Parallax Presentations LLC
 """Checks Parallax from outside, as a visitor and an AI app would reach it:
 the site, its health (up, database answering) and the MCP endpoint. A check
 that fails is tried again after 20 s before it counts.

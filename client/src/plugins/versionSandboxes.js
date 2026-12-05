@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Community plugins' sandbox pages, by the version an element records
 // (pluginVersion). The server sends each with its CSP already in place

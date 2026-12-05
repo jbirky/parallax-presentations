@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A matplotlib SVG cut into pieces, all on the same canvas, in the order it
 // draws them: runs of what one layer draws, or of what none does (the axes,

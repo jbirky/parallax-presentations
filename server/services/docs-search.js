@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Searching the docs, for the Docs tab's search box: the pages docs/nav.json
 // lists, cut into sections at their headings, matched by every word typed.

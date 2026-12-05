@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The changes an AI collaborator can make to its presentation (server/mcp).
 // Each operation takes the deck as plain JSON, changes it in place, and

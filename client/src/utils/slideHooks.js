@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The hooks a theme's stylesheet can target, the same in every place a slide
 // is drawn: the editor's canvas and thumbnails, the presented deck and the

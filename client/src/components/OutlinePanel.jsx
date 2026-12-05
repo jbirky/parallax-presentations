@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The outline: notes for planning a talk, in the left panel in place of the
 // slides. Under each slide's title (read from the slide) are its outline

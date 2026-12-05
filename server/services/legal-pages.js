@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The site's legal and help pages, written in Markdown in server/content and
 // drawn in the shell the site's own pages share (site-pages.js): /privacy, the

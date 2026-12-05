@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The desktop app under Playwright (cross-platform testing, phase 5): launched
 // from source, or, with PARALLAX_ELECTRON_EXE, as a packaged build (the

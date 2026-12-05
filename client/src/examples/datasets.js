@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The datasets the example decks plot (decks.js). The server fetches each
 // source itself, at most once a day and only once an example that uses it is

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The Feynman diagram editor. Line styles on the left; in the middle, the
 // diagram on the slide's color; on the right, what's selected, or the whole

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The languages Parallax's own words come in (not decks': those are their
 // authors'). English (locales/en/*.json) is the source and ships in the bundle;

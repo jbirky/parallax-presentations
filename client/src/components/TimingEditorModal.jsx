@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The timing diagram editor. On the left, the WaveJSON, with what's wrong
 // with it under it and the wave characters below that; in the middle, the

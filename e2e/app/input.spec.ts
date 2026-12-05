@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Text that doesn't come from keys one at a time: composed with an input
 // method, entered whole, and pasted from outside the editor.

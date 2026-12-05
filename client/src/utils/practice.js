@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Practice Talk: the deck presented in a window that times each slide, shows
 // the pace against the minutes planned in the outline, and ends with a table

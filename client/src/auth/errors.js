@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // What went wrong, for the ?error=<code> Better Auth adds when a sign-in or
 // a connect comes back without succeeding (better-auth's oauth2/errors)

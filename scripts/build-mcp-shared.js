@@ -73,7 +73,7 @@ const aliases = {
 }
 
 const HEADER = `// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Written by scripts/build-mcp-shared.js from ${Object.keys(SOURCES).join(', ')}
 // and what they import; edit those, then run the script.

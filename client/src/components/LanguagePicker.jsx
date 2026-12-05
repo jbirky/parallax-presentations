@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The language menu: a globe and the language showing, opening a list of
 // the others, each in its own name (i18n/index.jsx LANGUAGES), never a flag.

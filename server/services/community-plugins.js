@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Community plugins in the database (migration 021): the versions imported
 // from GitHub (services/plugin-import.js), their review, and their sandbox

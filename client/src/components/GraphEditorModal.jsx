@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The graph editor: expressions on the left, typed as in Desmos, and the
 // graph on the right as the slide will show it. The preview is the slide's

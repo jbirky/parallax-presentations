@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Copyright (c) 2026 Jessica Birky
+# Copyright (c) 2026 Parallax Presentations LLC
 """Alerts for the monitor scripts: a push through ntfy (its phone app shows
 it like a text message), with an email copy when NTFY_EMAIL is set, and the
 state that keeps a problem from alerting again every few minutes.

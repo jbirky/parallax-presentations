@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Whether a request goes off the fixture server, which keepOffline
 // (support/errors.ts) then answers itself. By host and port, not scheme:

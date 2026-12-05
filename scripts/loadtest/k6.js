@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Load scenarios for a load-test server (serve.js, filled by setup.js); run
 // with scripts/loadtest/run.sh <scenario>. Each visitor has an address of

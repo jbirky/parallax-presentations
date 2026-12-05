@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Written by scripts/build-deck-html.js from client/src/utils/generateHTML.js and what it
 // imports; edit those, then run the script.
@@ -35788,7 +35788,7 @@ ${css}
 
 // raw:client/src/themes/bauhaus.css
 var bauhaus_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Bauhaus theme's stylesheet: what it adds to its colors and its font
    (utils/themes.js). It's scoped to .deck-theme-bauhaus, a class on the
@@ -35856,7 +35856,7 @@ var bauhaus_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/pixel.css
 var pixel_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Pixel theme's stylesheet: an 8-bit look on top of its colors and
    fonts (utils/themes.js: Pixelify Sans for text, Press Start 2P for
@@ -35919,7 +35919,7 @@ var pixel_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/mission.css
 var mission_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Mission theme's stylesheet: an engineering drawing on top of its
    colors and fonts (utils/themes.js: IBM Plex Sans for text, Barlow Condensed
@@ -35998,7 +35998,7 @@ var mission_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/turin.css
 var turin_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Turin theme's stylesheet: LaTeX Beamer, after its Madrid and Warsaw
    themes, in Beamer's structure blue (#3333b3) and Computer Modern Sans
@@ -36125,7 +36125,7 @@ var turin_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/gutter.css
 var gutter_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Gutter theme's stylesheet: a code editor, for code-heavy talks. Light
    slides with an editor's gutter down the left and its status bar along the
@@ -36317,7 +36317,7 @@ var gutter_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/lemma.css
 var lemma_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Lemma theme's stylesheet: LaTeX Beamer for mathematics, in a slate
    structure color (#26426e) and Computer Modern Sans (utils/themes.js: the
@@ -36482,7 +36482,7 @@ var lemma_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/beamline.css
 var beamline_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Beamline theme's stylesheet: particle physics. A beam pipe's dark
    (#0a0e17), Cherenkov blue (#4fb4ff) and RF copper (#e08a4f); Manrope
@@ -36661,7 +36661,7 @@ var beamline_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/kourou.css
 var kourou_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Kourou theme's stylesheet: space science, after the look of an agency's
    science website. Deep navy (#003247) and signal red (#cf1d39), Titillium
@@ -36984,7 +36984,7 @@ var kourou_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/ledger.css
 var ledger_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Ledger theme's stylesheet: a spreadsheet, for pitches and anything
    with a model behind it. Gridlines, column letters and row numbers, and a
@@ -37172,7 +37172,7 @@ var ledger_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/preprint.css
 var preprint_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Preprint theme's stylesheet: slides set like a paper, in Computer
    Modern Serif on paper white (utils/themes.js: the font and the text sizes,
@@ -37379,7 +37379,7 @@ var preprint_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/transit.css
 var transit_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Transit theme's stylesheet: a transit map and its signs, in Barlow,
    a typeface after highway signs (utils/themes.js: the font and the text
@@ -37721,7 +37721,7 @@ var transit_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/trace.css
 var trace_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Trace theme's stylesheet: algorithms, drawn as a careful trace on a
    whiteboard. A dot grid, ink and a pointer indigo (#4338ca), titles in
@@ -37926,7 +37926,7 @@ var trace_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/prompt.css
 var prompt_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Prompt theme's stylesheet: a terminal window. Every slide sits in the
    window, under its title bar; titles are commands typed after the prompt,
@@ -38163,7 +38163,7 @@ var prompt_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/zenith.css
 var zenith_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Zenith theme's stylesheet: space science, photo-led, on black.
    Headings in Inter 800 with tight leading, text in Public Sans, labels in
@@ -38401,7 +38401,7 @@ var zenith_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/quincunx.css
 var quincunx_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Quincunx theme's stylesheet: probability and statistics, drawn as a
    Galton board. Glass (#f3f6f6) slides in ink (#11262e), with brass
@@ -38720,7 +38720,7 @@ var quincunx_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/partition.css
 var partition_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Partition theme's stylesheet: linear algebra, every slide drawn as a
    partitioned matrix. Paper (#f7f7f5) and ink (#16191e), cobalt (#2d55c4)
@@ -39011,7 +39011,7 @@ var partition_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/holdout.css
 var holdout_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Holdout theme's stylesheet: machine learning, on a figure page.
    Paper (#f7f8f6) and ink (#161b22): ink draws structure, and color is kept
@@ -39351,7 +39351,7 @@ var holdout_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/separatrix.css
 var separatrix_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Separatrix theme's stylesheet: dynamical systems, phase portraits in
    fading ink. Paper (#eef1ec), sheet (#f7f8f5) for panels, ink (#15242a),
@@ -39663,7 +39663,7 @@ var separatrix_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/runlevel.css
 var runlevel_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Runlevel theme's stylesheet: Linux systems, drawn as a text-mode
    configuration screen. Each slide is a pale dialog (#e3e7e8) with a hard
@@ -40040,7 +40040,7 @@ var runlevel_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/fanout.css
 var fanout_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Fanout theme's stylesheet: SaaS architecture, drawn as an
    architecture review's sheets. Ink (#18222d) on a cool canvas (#eef2f5),
@@ -40447,7 +40447,7 @@ var fanout_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/cell.css
 var cell_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Cell theme's stylesheet: cell biology on a stained slide. Slide
    glass (#faf7f5) in hematoxylin (#3b1f5e, text #2e1c45), eosin pink
@@ -40866,7 +40866,7 @@ var cell_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/graticule.css
 var graticule_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Graticule theme's stylesheet: maps and spatial data, drawn as a
    printed topographic sheet. Near-black ink (#1c2321) on a cool map white
@@ -41301,7 +41301,7 @@ var graticule_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/eigenstate.css
 var eigenstate_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Eigenstate theme's stylesheet: quantum mechanics, drawn as a
    textbook's figures of wave functions. Ink (#1d1f4f, text #22233a) on a
@@ -41703,7 +41703,7 @@ var eigenstate_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/mise.css
 var mise_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Mise theme's stylesheet: recipes and cooking, drawn as a well-used
    recipe index card. White card stock (#fdfdfb) ruled in faint blue (the
@@ -42093,7 +42093,7 @@ var mise_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/valence.css
 var valence_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Valence theme's stylesheet: introductory chemistry, on the
    hexagonal graph paper skeletal formulas are drawn on. Carbon charcoal
@@ -42538,7 +42538,7 @@ var valence_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/quadrille.css
 var quadrille_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Quadrille theme's stylesheet: high school geometry on graph paper.
    A pale blue grid (#dde9f2, every fifth line #bcd4e6) on white paper
@@ -42931,7 +42931,7 @@ var quadrille_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/inspiral.css
 var inspiral_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Inspiral theme's stylesheet: gravitational-wave astronomy. Content
    slides are a paper's data figures: ink (#101828, text #1d2433) on a cool
@@ -43396,7 +43396,7 @@ var inspiral_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/parti.css
 var parti_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Parti theme's stylesheet: architecture, drawn as a set of drawing
    sheets. Graphite (#161616, text #1f1f1e) on a pale board (#f5f5f2), a
@@ -43816,7 +43816,7 @@ var parti_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/downforce.css
 var downforce_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Downforce theme's stylesheet: race-car engineering, drawn as a
    timing screen. Dark, because the screens a pit wall and a broadcast read
@@ -44216,7 +44216,7 @@ var downforce_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/parallax.css
 var parallax_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Parallax theme's stylesheet: the look of Parallax's own site. Ink
    (#0c0c0d) on paper (#fafaf7), with the red (#ee2b2b) and blue (#1e60ff)
@@ -44589,7 +44589,7 @@ var parallax_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/parallax-dark.css
 var parallax_dark_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Parallax Dark theme's stylesheet: the Parallax theme (parallax.css)
    with the lights off. Paper (#fafaf7) on ink (#121214), with the same red
@@ -44963,7 +44963,7 @@ var parallax_dark_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/fabrica.css
 var fabrica_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Fabrica theme's stylesheet: anatomy and physiology as the plates of
    an anatomical atlas. Sepia ink (#2a1f17) on vellum (#f6f0e4), and the
@@ -45362,7 +45362,7 @@ var fabrica_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/manifest.css
 var manifest_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Manifest theme's stylesheet: international supply chains and
    logistics, as freight paperwork and a port at night. Content slides are
@@ -45919,7 +45919,7 @@ var manifest_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/regolith.css
 var regolith_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Regolith theme's stylesheet: planetary science, from the surface to
    the core. Content slides are a field geologist's plate: deep-space ink
@@ -46519,7 +46519,7 @@ var regolith_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/equilibrium.css
 var equilibrium_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Equilibrium theme's stylesheet: supply and demand, for economics.
    Content slides are a market diagram's page: ink (#13212e, text #26323d)
@@ -47066,7 +47066,7 @@ var equilibrium_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/overtone.css
 var overtone_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Overtone theme's stylesheet: music theory and acoustics. Ink
    (#171a2b, text #2f3342) on white staff paper (#faf8f3), vermilion
@@ -47627,7 +47627,7 @@ var overtone_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/sheaf.css
 var sheaf_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Sheaf theme's stylesheet: poetry and close reading, autumn and
    harvest. Dusk plum ink (#2b2130, text #3d3439) on a reading edition's
@@ -48161,7 +48161,7 @@ var sheaf_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/cycloid.css
 var cycloid_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Cycloid theme's stylesheet: classical mechanics, as engraved in a
    natural philosopher's plates. Ink (#1b2233, text #2b3241) on a
@@ -48760,7 +48760,7 @@ var cycloid_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/blockfall.css
 var blockfall_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Blockfall theme's stylesheet: a falling-block puzzle game. Slides
    are the well at night (#0f1424, text #dfe4f2, headings white) on a faint
@@ -49312,7 +49312,7 @@ var blockfall_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/veduta.css
 var veduta_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Veduta theme's stylesheet: drawing and linear perspective, as a
    draftsman's perspective plate. Sepia ink (#2e2620, text #3a322b) on
@@ -49892,7 +49892,7 @@ var veduta_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/aporia.css
 var aporia_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Aporia theme's stylesheet: philosophy and ethics, told through
    thought experiments. Ink (#1c1b1f, text #2e2d33) on pale stone
@@ -50438,7 +50438,7 @@ var aporia_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/stretto.css
 var stretto_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Stretto theme's stylesheet: counterpoint and the Baroque, voices
    that enter one after another. Ivory (#ece4d0, headings #f7f0dd) on a

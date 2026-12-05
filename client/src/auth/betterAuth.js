@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The browser side of Better Auth (server/auth): the session, sign-in and
 // sign-out, the bearer token every API request carries, and the Google and

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Checks the language catalogs (client/src/i18n/locales, and the server's
 // emails in server/i18n/locales, the desktop menu's in electron/locales)

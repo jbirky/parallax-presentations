@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Guest mode (/try): the editor without an account. The session token lives in
 // sessionStorage, so each tab is its own session and a reload keeps it. The

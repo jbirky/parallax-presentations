@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Measures the fixture decks, each metric the median of PERF_RUNS (5) runs,
 // into results/raw/. report.mjs gathers and judges them.

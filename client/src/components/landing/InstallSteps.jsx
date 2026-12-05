@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // How to install the desktop app (the landing page’s Install tab, #install): a tab for
 // each platform, the visitor's own first, with the steps from

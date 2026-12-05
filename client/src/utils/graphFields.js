@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The numerics behind Graph's fields (graphParser reads their lines):
 // paths by Dormand–Prince 5(4) with error control, evenly spaced

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Annotations on a kept figure (PlotImportModal.jsx): a callout (words, and
 // an arrow from them to a point), a ring round a point, or a box over a

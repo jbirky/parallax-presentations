@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 import { useState, useRef, useEffect, useMemo, useCallback, useSyncExternalStore } from 'react'
 import ContextMenu from './ContextMenu'

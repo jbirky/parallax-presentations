@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // What each kind of element is called, its icon, and the docs that say how to
 // use it: a page under docs/ and, optionally, a heading on it (its id, as

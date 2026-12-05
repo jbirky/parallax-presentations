@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // What both MCP servers share: the one behind AI collaborator links
 // (index.js, /mcp/<secret>) and the account-level one behind AI access

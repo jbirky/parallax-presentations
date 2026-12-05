@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The page a phone answers a live session's polls on (/j, /j/<code>): small,
 // the same for every session, and with no account. It follows the session's

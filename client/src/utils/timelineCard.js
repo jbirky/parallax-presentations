@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The card a click on a timeline's event opens, when the event has a picture
 // or details. The editor's canvas (SlideCanvas) colors its card with

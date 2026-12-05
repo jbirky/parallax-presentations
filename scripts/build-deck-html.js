@@ -35,7 +35,7 @@ const TEMPLATE_FACTS = 'client/src/utils/templateFacts.js'
 const TARGET = path.join(root, 'server/services/deck-html.js')
 
 const HEADER = `// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Written by scripts/build-deck-html.js from ${SOURCE} and what it
 // imports; edit those, then run the script.

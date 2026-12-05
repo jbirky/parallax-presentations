@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Free-body diagrams: the model (one body, the surface or ropes around it,
 // and the forces on it), its geometry, and the solver that works out the

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Copyright (c) 2026 Jessica Birky
+# Copyright (c) 2026 Parallax Presentations LLC
 """Checks the server Parallax runs on, from the server itself, every few
 minutes: disk, memory and swap, CPU (load, and steal: a burstable cloud
 server out of CPU credits shows it), the app container (running, restarted,

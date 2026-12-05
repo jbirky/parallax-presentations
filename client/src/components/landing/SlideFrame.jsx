@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A deck page drawn at its own 960 × 540 and scaled to the width it's
 // given, so a phone shows the slide rather than reveal.js's scroll view

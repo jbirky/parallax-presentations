@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The datasets an AI collaborator link's presentation can use (list_datasets):
 // the ones linked to it in Tools › Datasets…, each with its columns, the

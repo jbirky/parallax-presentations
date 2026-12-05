@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A poll element on the canvas and in thumbnails: its question and options,
 // a quiz's correct answers marked, or a chart, word cloud, market or list of

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The slide layouts, each drawn as it comes out in this deck's theme with its
 // placeholders' hints: for a new slide (New slide ▾), or to change the

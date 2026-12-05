@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The form for an HTML embed's content block (utils/embedContent.js): words
 // as text boxes, numbers as number boxes, lists one item per line, and lists

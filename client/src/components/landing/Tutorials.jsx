@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The landing page's Tutorials tab: at #tutorials the list of them, at
 // #tutorials/<slug> one of them, step by step. Each step is a screenshot of

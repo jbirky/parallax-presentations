@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The short-lived bearer tokens the browser sends with every API request and
 // the live-editing WebSocket when Better Auth is the provider (./index.js).

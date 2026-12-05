@@ -87,7 +87,7 @@ async function main() {
   const FIELDS = ['z', 'symbol', 'name', 'mass', 'config', 'note', 'en', 'radius', 'ie', 'ea', 'ox', 'state', 'predicted', 'mp', 'bp', 'density', 'category', 'year']
   const fetched = new Date().toISOString().slice(0, 10)
   const out = `// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Written by scripts/fetch-periodic-table.js from PubChem's periodic table,
 // ${URL}

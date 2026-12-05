@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Slides from LaTeX Beamer: source typed or pasted, or a .tex, .bib files,
 // figures or a project's .zip dropped in, read (utils/beamer.js) and laid out

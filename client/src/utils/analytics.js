@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Counting visits to the landing page and what's done there, with Umami, when
 // the server has it set up (GET /api/analytics; server/index.js passes the

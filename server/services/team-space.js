@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A team's decks and folders (phase 2 of the team subscriptions plan), and
 // moving decks between people's own folders and teams. A team deck belongs to

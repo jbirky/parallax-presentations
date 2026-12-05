@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A deck as Markdown, for AI collaborators (server/mcp): the outline get_deck
 // returns, one slide's elements for get_slide, the whole deck as text for the

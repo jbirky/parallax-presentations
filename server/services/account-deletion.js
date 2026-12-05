@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Deleting an account (cloud only). Asking schedules the deletion GRACE_DAYS
 // ahead, as the privacy policy promises, and at once turns off what reaches

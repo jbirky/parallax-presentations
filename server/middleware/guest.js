@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Guest mode auth: resolves an X-Guest-Token header to the session's user and
 // limits guests to the routes the editor needs. Anything not listed here

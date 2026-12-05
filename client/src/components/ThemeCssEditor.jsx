@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The Themes panel's CSS tab: the deck's own stylesheet (deck.themeCss),
 // scoped to its slides and checked (utils/scopeCss.js), shown on the slide

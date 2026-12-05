@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Sign-in with Better Auth, in cloud mode with AUTH_PROVIDER=better-auth.
 // Clerk stays the default until the cutover; see authProvider().

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Before the real-device run (playwright.devices.config.ts): stops it with a
 // plain reason when it couldn't work, rather than letting every spec time

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Live editing, for the tutorial screenshots only (vite.capture.mjs aliases
 // @hocuspocus/provider to this file). There's no server for the editor to

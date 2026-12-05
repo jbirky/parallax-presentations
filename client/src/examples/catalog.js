@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The example decks the landing page shows, in the order it shows them. Each
 // is built by exampleDeck (decks.js) and served at /examples/<slug>; its

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Signing in to the account-level MCP server (/mcp, account.js) with OAuth,
 // in the cloud version. AI chat apps such as claude.ai and ChatGPT can't

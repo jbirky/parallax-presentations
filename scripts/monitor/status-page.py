@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Copyright (c) 2026 Jessica Birky
+# Copyright (c) 2026 Parallax Presentations LLC
 """Builds Parallax's public status page: each part's state now, its uptime
 by day for 90 days, and the incidents posted as GitHub issues. Runs every
 5 minutes from the status repo's workflow (jbirky/parallax-status), which

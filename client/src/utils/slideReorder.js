@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Move a set of slides to sit together at a drop target, keeping their
 // relative order. Returns a new array, or null when the move is a no-op.

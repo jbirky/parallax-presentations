@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Where a live session's typed words and questions are approved: the review
 // page, opened here or, by its QR code, on the presenter's phone. Whoever has

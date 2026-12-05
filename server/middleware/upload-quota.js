@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Storage limits for uploads, checked from Content-Length before multer writes
 // the file to disk. Guests are checked in guestAuth; signed-in users on a plan

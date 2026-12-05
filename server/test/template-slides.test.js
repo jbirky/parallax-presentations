@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A landing page template's slides, drawn small for its own page
 // (services/template-slides.js), with a stand-in for the browser. Needs no

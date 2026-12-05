@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The inspector's settings for a poll: its question; what people answer with
 // (its options, a number in a range, a point on a rating scale, or words); the

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The themes as pictures: each one's title slide in its colors, in the deck's
 // font (or the theme's, when the deck has none), with the theme's stylesheet. In a panel beside the slide that applies a theme as it's clicked

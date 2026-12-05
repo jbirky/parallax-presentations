@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // check_deck: what an AI reviewing a presentation should look at, found
 // without drawing it. Per slide: elements past its edges and text boxes that

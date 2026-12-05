@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The Fonts dialog's lists: the person's own fonts (My Fonts) and, in a
 // team's deck, the team's (Team fonts). One of yours can be shared with the

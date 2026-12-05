@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Who is signed in, the same way whoever signs people in: Clerk, until the
 // cutover, or Better Auth (server/auth). The rest of the app uses only this:

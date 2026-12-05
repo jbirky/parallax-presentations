@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The desktop app's own round trip: a presentation made, kept and found
 // again after a relaunch; presented in a window of its own; and downloaded

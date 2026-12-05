@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Geometry constructions (geometryDiagram.js has the element): a figure kept
 // as how each object is made, in GeoGebra's command names (c = Circle(A, B),

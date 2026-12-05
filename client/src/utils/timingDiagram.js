@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Timing diagram elements (toolbar: Diagrams → Timing Diagram), drawn by
 // WaveDrom (MIT) from WaveJSON: signals' waveforms with buses, gaps, groups

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The toolbar: one row of the basics, as in Google Slides. Undo and Redo, New
 // slide, then Text box, Image, Shape, Table, Insert (everything else, in

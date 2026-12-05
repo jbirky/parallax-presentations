@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Folders for presentations: a person's own ({ userId }, null on a
 // self-hosted server) or a team's ({ teamId }; services/team-space.js checks

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // /oauth/consent, with Better Auth: an AI app (claude.ai, ChatGPT, …)
 // signing in to Parallax's MCP server asks to work in the account. Better

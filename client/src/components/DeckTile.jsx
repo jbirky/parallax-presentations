@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A presentation's first slide on its dashboard card, drawn as the editor's
 // filmstrip draws it (SlideThumbnail), from what the lists send of it

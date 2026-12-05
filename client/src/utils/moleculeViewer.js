@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The page inside a molecule element's iframe: a structure file (PDB, mmCIF,
 // SDF, MOL2, XYZ…) drawn by 3Dmol.js, to turn by dragging and zoom by

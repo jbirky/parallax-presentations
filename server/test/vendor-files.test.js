@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 const { describe, it, before, after, beforeEach } = require('node:test')
 const assert = require('node:assert/strict')

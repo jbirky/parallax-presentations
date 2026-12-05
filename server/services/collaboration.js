@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Editing a presentation with others, in the cloud version. Its owner turns on
 // an invite link, and each signed-in person who opens it becomes an editor.

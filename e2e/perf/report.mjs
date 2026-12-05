@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Gathers what perf.spec.ts measured (results/raw/), adds the editor's built
 // size, judges it all against budgets.json and the history, and writes:
