@@ -368,6 +368,18 @@ function themeText(deck, layouts = []) {
   return lines.join('\n')
 }
 
+// The languages it's translated into, each with what isn't done yet:
+// "translations es (12 stale), fr (3 missing, 2 drafts)"
+function translationsFacts(deck) {
+  const langs = shared.deckLanguages(deck)
+  if (!langs.length) return null
+  return `translations ${langs.map(lang => {
+    const c = shared.translationStatus(deck, lang)
+    const parts = [c.missing && `${c.missing} missing`, c.stale && `${c.stale} stale`, c.draft && `${c.draft} draft${c.draft === 1 ? '' : 's'}`].filter(Boolean)
+    return parts.length ? `${lang} (${parts.join(', ')})` : lang
+  }).join(', ')}`
+}
+
 function deckFacts(deck) {
   const w = Number(deck.slideWidth) || SLIDE_W
   const h = Number(deck.slideHeight) || SLIDE_H
@@ -380,6 +392,7 @@ function deckFacts(deck) {
     deck.transition && `transition ${deck.transition}`,
     // The language its content is written in (update_deck's lang)
     deck.lang ? `language ${deck.lang}` : 'language not set',
+    translationsFacts(deck),
   ].filter(Boolean).join(' · ')
 }
 

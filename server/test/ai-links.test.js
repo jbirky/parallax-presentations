@@ -418,6 +418,40 @@ describe('AI collaborator links', { skip }, () => {
     }
   })
 
+  it('draws slides in one of the deck\'s translations, and get_deck lists them', async () => {
+    const owner = t.user('owner13b')
+    const { textHash } = require('../mcp/shared')
+    const head = '<h2>The cutoff</h2>'
+    const slides = structuredClone(SLIDES)
+    slides[1].elements[0].i18n = { es: { content: { t: '<h2>La frecuencia de corte</h2>', s: textHash(head) }, _box: { width: 700 } } }
+    const id = await createDeck(owner, 'Translated pictures', { slides, lang: 'en', languages: ['es', 'fr'] })
+    const secret = secretOf((await makeLink(owner, id)).body.url)
+    assert.match(toolText(await callTool(secret, 'get_deck')), /language en · translations es \(\d+ missing\), fr \(\d+ missing\)/)
+    const real = { renderSlide: thumbnails.renderSlide, renderSheet: thumbnails.renderSheet, chromiumPath: thumbnails.chromiumPath }
+    const drawn = []
+    thumbnails.chromiumPath = () => '/usr/bin/chromium'
+    thumbnails.renderSlide = async opts => { drawn.push(opts); return Buffer.from('slide') }
+    thumbnails.renderSheet = async opts => { drawn.push(opts); return Buffer.from('sheet') }
+    try {
+      const es = await callTool(secret, 'render_slide', { slide: 2, lang: 'es' })
+      assert.equal(es.body.result.content[0].text, 'Slide 2 of 2, as presented in es, with all its steps shown.')
+      assert.match(drawn[0].html, /La frecuencia de corte/)
+      assert.doesNotMatch(drawn[0].html, /The cutoff/)
+      assert.match(drawn[0].html, /<html[^>]* lang="es"/)
+      // as written: drawn again, not the Spanish picture
+      await callTool(secret, 'render_slide', { slide: 2 })
+      assert.equal(drawn.length, 2)
+      assert.match(drawn[1].html, /The cutoff/)
+      await callTool(secret, 'render_deck', { lang: 'es' })
+      assert.match(drawn[2].html, /La frecuencia de corte/)
+      const de = await callTool(secret, 'render_slide', { slide: 2, lang: 'de' })
+      assert.equal(de.body.result.isError, true)
+      assert.match(toolText(de), /isn't translated into "de"\. It's written in en, with translations into es, fr\./)
+    } finally {
+      Object.assign(thumbnails, real)
+    }
+  })
+
   it('lists the datasets linked to the deck, with their columns and first rows', async () => {
     const owner = t.user('owner14')
     const id = await createDeck(owner, 'Data talk', { slides: SLIDES })

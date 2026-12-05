@@ -33,6 +33,7 @@ import { exportToPptx } from '../utils/exportPptx'
 import { getCanvasHeight, getCanvasWidth, isPinned } from '../utils/scrollingSlides'
 import { simplifyPoints } from '../utils/drawingUtils'
 import { generateOfflineHTML } from '../utils/offlineExport'
+import { localizeDeck } from '../utils/translations'
 import Toolbar, { ALIGN_COMMANDS } from '../components/Toolbar'
 import MenuBar, { MenuSearch } from '../components/MenuBar'
 import NotesStrip from '../components/NotesStrip'
@@ -176,9 +177,10 @@ const LIVE_WAIT_MS = 10000
 const ZENODO_ENABLED = false
 
 // Downloads the presentation as one HTML file with its libraries and uploads
-// inlined, so it works offline and anywhere
-async function downloadOfflineHTML(presentation, locale) {
-  const offline = await generateOfflineHTML(generateRevealHTML(presentation, { locale }))
+// inlined, so it works offline and anywhere; with lang, in that translation
+// (utils/translations.js), else as written
+async function downloadOfflineHTML(presentation, locale, lang = null) {
+  const offline = await generateOfflineHTML(generateRevealHTML(localizeDeck(presentation, lang), { locale }))
   const blob = new Blob([offline], { type: 'text/html' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')

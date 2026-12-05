@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Parallax Presentations LLC
 
-// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/deckData.js, client/src/utils/pollData.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/opticsDiagram.js, client/src/utils/ganttChart.js, client/src/utils/chartData.js, client/src/utils/musicNotation.js, client/src/utils/imageViewer.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js, client/src/utils/textFields.js, client/src/utils/deckLang.js
+// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/deckData.js, client/src/utils/pollData.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/opticsDiagram.js, client/src/utils/ganttChart.js, client/src/utils/chartData.js, client/src/utils/musicNotation.js, client/src/utils/imageViewer.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js, client/src/utils/textFields.js, client/src/utils/deckLang.js, client/src/utils/translations.js
 // and what they import; edit those, then run the script.
 
 var __create = Object.create;
@@ -5854,6 +5854,7 @@ __export(shared_exports, {
   VENN_TEMPLATES: () => VENN_TEMPLATES,
   VIEWER_FIELDS: () => VIEWER_FIELDS,
   VIEWER_MODES: () => VIEWER_MODES,
+  addLanguage: () => addLanguage,
   analyzeVenn: () => analyzeVenn,
   applyHarmonicsTemplate: () => applyHarmonicsTemplate,
   badTermIds: () => badTermIds,
@@ -5869,7 +5870,9 @@ __export(shared_exports, {
   cleanLang: () => cleanLang,
   cleanTextStyles: () => cleanTextStyles,
   cleanThemeDoc: () => cleanThemeDoc,
+  confirmTranslation: () => confirmTranslation,
   createMathParser: () => createMathParser,
+  deckLanguages: () => deckLanguages,
   deckTextFields: () => deckTextFields,
   defaultChoices: () => defaultChoices,
   defaultEquation: () => defaultEquation,
@@ -5898,6 +5901,7 @@ __export(shared_exports, {
   langFont: () => langFont,
   layoutChart: () => layoutChart,
   layoutMusic: () => layoutMusic,
+  localizeDeck: () => localizeDeck,
   logicBox: () => logicBox,
   logicModel: () => logicModel,
   looseEnds: () => looseEnds,
@@ -5917,7 +5921,9 @@ __export(shared_exports, {
   parseChart: () => parseChart,
   parseGantt: () => parseGantt,
   parseTiming: () => parseTiming,
+  pathKey: () => pathKey,
   periodicBox: () => periodicBox,
+  pickDeckLang: () => pickDeckLang,
   plainText: () => plainText,
   plotFromDrawing: () => plotFromDrawing,
   plotToGraph: () => plotToGraph,
@@ -5925,19 +5931,26 @@ __export(shared_exports, {
   readBeamer: () => readBeamer,
   readPdfDrawing: () => readPdfDrawing,
   readSvgDrawing: () => readSvgDrawing,
+  removeLanguage: () => removeLanguage,
+  requestLanguages: () => requestLanguages,
   scopeThemeCss: () => scopeThemeCss,
   sentenceParts: () => sentenceParts,
   setAtPath: () => setAtPath,
   setTextField: () => setTextField,
+  setTranslation: () => setTranslation,
+  setTranslationBox: () => setTranslationBox,
   slideTextFields: () => slideTextFields,
   solveCircuit: () => solveCircuit,
   stepsPerLine: () => stepsPerLine,
   termIdsIn: () => termIdsIn,
   textFields: () => textFields,
+  textHash: () => textHash,
   textSizes: () => textSizes,
   themeDocFromDeck: () => themeDocFromDeck,
   timingBox: () => timingBox,
   timingModel: () => timingModel,
+  translationSegments: () => translationSegments,
+  translationStatus: () => translationStatus,
   vennBox: () => vennBox,
   vennModel: () => vennModel,
   viewerBox: () => viewerBox,
@@ -6153,7 +6166,7 @@ function resolveOverlays(s, frameDefault = null) {
   let counter = 1, steps2 = 1;
   const lists = [];
   let out = "", i = 0;
-  const resolve = (spec2) => {
+  const resolve2 = (spec2) => {
     let plus = false;
     const r = spec2.replace(/([+.])(?:\((-?\d+)\))?/g, (m, sign, off) => {
       if (sign === "+") plus = true;
@@ -6208,7 +6221,7 @@ function resolveOverlays(s, frameDefault = null) {
       }
       const ov = overlayAt(s, i);
       if (ov) {
-        out += "<" + resolve(ov.content) + ">";
+        out += "<" + resolve2(ov.content) + ">";
         i = ov.end;
       }
       if (LISTS.has(env)) {
@@ -6233,14 +6246,14 @@ function resolveOverlays(s, frameDefault = null) {
       const ov = overlayAt(s, cmd.end);
       const def = lists.length ? lists[lists.length - 1] : null;
       const spec2 = ov ? ov.content : def ?? frameDefault;
-      out += spec2 ? "\\item<" + resolve(spec2) + ">" : "\\item";
+      out += spec2 ? "\\item<" + resolve2(spec2) + ">" : "\\item";
       i = ov ? ov.end : cmd.end;
       continue;
     }
     if (OVERLAY_COMMANDS.has(name50)) {
       const ov = overlayAt(s, cmd.end);
       if (ov) {
-        out += "\\" + name50 + "<" + resolve(ov.content) + ">";
+        out += "\\" + name50 + "<" + resolve2(ov.content) + ">";
         i = ov.end;
         continue;
       }
@@ -10203,9 +10216,9 @@ function datasetsClient(win) {
     else call.resolve(m.result);
   });
   function ask(op, name50, opts) {
-    return new Promise(function(resolve, reject) {
+    return new Promise(function(resolve2, reject) {
       var id = ++next;
-      calls[id] = { resolve, reject };
+      calls[id] = { resolve: resolve2, reject };
       win.parent.postMessage({ source: "parallax-datasets", id, op, name: name50, opts: opts ? JSON.parse(JSON.stringify(opts)) : null }, "*");
     });
   }
@@ -11638,7 +11651,7 @@ function drawCircuit(m, o = {}) {
     }
     if (mark || labels) verts += wrap(s, mark, labels, null, true, v.id);
   }
-  const overlay = (sol, upTo) => {
+  const overlay2 = (sol, upTo) => {
     let under2 = "", over2 = "";
     if (!sol || sol.status !== "ok" && sol.status !== "still") return { under: under2, over: over2 };
     for (const p of Object.values(placed)) {
@@ -11668,12 +11681,12 @@ function drawCircuit(m, o = {}) {
   if (o.flow || o.readings) {
     if (deck != null) {
       for (const run of o.runs || []) {
-        const lay = overlay(run.sol, run.from);
+        const lay = overlay2(run.sol, run.from);
         const span = `${run.from}-${run.to ?? ""}`;
         if (lay.under) under += `<g data-fx-in="${span}">${lay.under}</g>`;
         if (lay.over) over += `<g data-fx-in="${span}">${lay.over}</g>`;
       }
-    } else ({ under, over } = overlay(o.sol, step));
+    } else ({ under, over } = overlay2(o.sol, step));
     if (under) under = `<g pointer-events="none">${under}</g>`;
     if (over) over = `<g pointer-events="none">${over}</g>`;
   }
@@ -16666,7 +16679,7 @@ function parseGantt(source) {
     out.tasks.push(t);
   }
   const state = /* @__PURE__ */ new Map();
-  const resolve = (t, chain2 = []) => {
+  const resolve2 = (t, chain2 = []) => {
     if (state.get(t) === "done") return null;
     if (state.get(t) === "busy") return { error: `Line ${t.line}: ${[...chain2, t].map((x) => x.id || x.name).join(" → ")} go round in a circle.`, line: t.line };
     state.set(t, "busy");
@@ -16676,7 +16689,7 @@ function parseGantt(source) {
       for (const id of list) {
         const u = ids.get(id);
         if (!u) return err(`there's no task with the id ${id} for ${word}.`);
-        const e = resolve(u, [...chain2, t]);
+        const e = resolve2(u, [...chain2, t]);
         if (e) return e;
         found.push(u);
       }
@@ -16686,7 +16699,7 @@ function parseGantt(source) {
     if (t.start == null) {
       const prev = out.tasks[t.index - 1];
       if (!prev) return err(`the first task needs a start, like :2027-01-04, 3w${out.dated ? "" : " (or :0, 3)"}.`);
-      const e = resolve(prev, [...chain2, t]);
+      const e = resolve2(prev, [...chain2, t]);
       if (e) return e;
       t.s = prev.e;
     } else if (m = /^after\s+(.+)$/i.exec(t.start)) {
@@ -16719,7 +16732,7 @@ function parseGantt(source) {
     return null;
   };
   for (const t of out.tasks) {
-    const e = resolve(t);
+    const e = resolve2(t);
     if (e) return e;
   }
   for (const mk of out.markers) {
@@ -31449,6 +31462,259 @@ function langFont(lang) {
   if (b === "he") return "Noto Sans Hebrew";
   return null;
 }
+
+// client/src/utils/translations.js
+function textHash(str8) {
+  const s = String(str8 ?? "");
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(8, "0");
+}
+var pathKey = (path) => path.join(".");
+var isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+var isEntry = (e) => isObject(e) && typeof e.t === "string";
+var BOX_KEYS = ["x", "y", "width", "height"];
+function deckLanguages(deck) {
+  const source = cleanLang(deck?.lang);
+  const out = [];
+  for (const tag of Array.isArray(deck?.languages) ? deck.languages : []) {
+    const code2 = cleanLang(tag);
+    if (code2 && code2 !== source && !out.includes(code2)) out.push(code2);
+  }
+  return out;
+}
+function targetLang(deck, lang) {
+  const code2 = cleanLang(lang);
+  if (!code2 || code2 === cleanLang(deck?.lang)) return null;
+  return deckLanguages(deck).includes(code2) ? code2 : null;
+}
+function resolve(store, field, hash = textHash(field.value)) {
+  if (!isObject(store)) return null;
+  const key = pathKey(field.path);
+  const own = isEntry(store[key]) ? store[key] : null;
+  if (own && own.s === hash) return { entry: own, key, current: true };
+  for (const k of Object.keys(store)) {
+    if (k === "_box" || k === key) continue;
+    const e = store[k];
+    if (isEntry(e) && e.s === hash) return { entry: e, key: k, current: true };
+  }
+  return own ? { entry: own, key, current: false } : null;
+}
+var statusOf = (found) => !found ? "missing" : !found.current ? "stale" : found.entry.d ? "draft" : "current";
+function overlay(obj, fields, store, box) {
+  if (!isObject(store)) return obj;
+  let out = obj;
+  for (const field of fields) {
+    const found = resolve(store, field);
+    if (found && found.entry.t !== field.value) out = setAtPath(out, field.path, found.entry.t);
+  }
+  if (box && isObject(store._box)) {
+    for (const k of BOX_KEYS) {
+      const v = store._box[k];
+      if (Number.isFinite(v) && out[k] !== v) out = { ...out, [k]: v };
+    }
+  }
+  return out;
+}
+function localizeDeck(deck, lang) {
+  const code2 = targetLang(deck, lang);
+  if (!code2) return deck;
+  let out = overlay(deck, deckTextFields(deck), deck.i18n?.[code2], false);
+  if (Array.isArray(deck.slides)) {
+    let changed = false;
+    const slides = deck.slides.map((slide) => {
+      if (!isObject(slide)) return slide;
+      let next = overlay(slide, slideTextFields(slide), slide.i18n?.[code2], false);
+      if (Array.isArray(slide.elements)) {
+        let elsChanged = false;
+        const elements = slide.elements.map((el) => {
+          const t = isObject(el) ? overlay(el, textFields(el), el.i18n?.[code2], true) : el;
+          if (t !== el) elsChanged = true;
+          return t;
+        });
+        if (elsChanged) next = { ...next, elements };
+      }
+      if (next !== slide) changed = true;
+      return next;
+    });
+    if (changed) out = { ...out, slides };
+  }
+  return { ...out, lang: code2 };
+}
+function translationSegments(deck, lang) {
+  const code2 = targetLang(deck, lang);
+  if (!code2) return [];
+  const out = [];
+  const add4 = (fields, store, where) => {
+    for (const field of fields) {
+      const found = resolve(store, field);
+      const seg = { ...where, path: field.path, pathKey: pathKey(field.path), kind: field.kind, source: field.value };
+      if (found) seg.translation = found.entry.t;
+      seg.status = statusOf(found);
+      out.push(seg);
+    }
+  };
+  add4(deckTextFields(deck), deck.i18n?.[code2], { scope: "deck" });
+  for (const slide of Array.isArray(deck.slides) ? deck.slides : []) {
+    if (!isObject(slide)) continue;
+    add4(slideTextFields(slide), slide.i18n?.[code2], { slideId: slide.id, scope: "slide" });
+    for (const el of Array.isArray(slide.elements) ? slide.elements : []) {
+      if (isObject(el)) add4(textFields(el), el.i18n?.[code2], { slideId: slide.id, elementId: el.id, scope: "element" });
+    }
+  }
+  return out;
+}
+function translationStatus(deck, lang) {
+  const counts = { total: 0, missing: 0, current: 0, stale: 0, draft: 0 };
+  for (const seg of translationSegments(deck, lang)) {
+    counts.total++;
+    counts[seg.status]++;
+  }
+  return counts;
+}
+function locate(deck, ref) {
+  const scope = ref.scope || (ref.elementId !== void 0 ? "element" : ref.slideId !== void 0 ? "slide" : "deck");
+  if (scope === "deck") return { obj: deck, fields: deckTextFields(deck), put: (next) => next };
+  const slides = Array.isArray(deck.slides) ? deck.slides : [];
+  const same = (a, b) => a !== void 0 && b !== void 0 && String(a) === String(b);
+  for (let i = 0; i < slides.length; i++) {
+    const slide = slides[i];
+    if (!isObject(slide)) continue;
+    if (scope === "slide") {
+      if (!same(slide.id, ref.slideId)) continue;
+      return { obj: slide, fields: slideTextFields(slide), put: (next) => ({ ...deck, slides: slides.map((s, j) => j === i ? next : s) }) };
+    }
+    if (ref.slideId !== void 0 && !same(slide.id, ref.slideId)) continue;
+    const els = Array.isArray(slide.elements) ? slide.elements : [];
+    const k = els.findIndex((el) => isObject(el) && same(el.id, ref.elementId));
+    if (k < 0) continue;
+    return {
+      obj: els[k],
+      fields: textFields(els[k]),
+      put: (next) => ({ ...deck, slides: slides.map((s, j) => j === i ? { ...s, elements: els.map((e, m) => m === k ? next : e) } : s) })
+    };
+  }
+  throw new Error(scope === "slide" ? `No slide ${ref.slideId}` : `No element ${ref.elementId}`);
+}
+function prepare(deck, ref, lang) {
+  const code2 = targetLang(deck, lang);
+  if (!code2) throw new Error(`${lang} is not one of the deck's added languages`);
+  const at2 = locate(deck, ref);
+  const key = ref.pathKey ?? (Array.isArray(ref.path) ? pathKey(ref.path) : null);
+  const field = at2.fields.find((f) => pathKey(f.path) === key);
+  if (!field) throw new Error(`No text at ${key}`);
+  return { code: code2, at: at2, key, field };
+}
+function withStore(obj, code2, fn) {
+  const i18n = isObject(obj.i18n) ? obj.i18n : {};
+  const store = fn(isObject(i18n[code2]) ? i18n[code2] : {});
+  const nextI18n = { ...i18n };
+  if (Object.keys(store).length) nextI18n[code2] = store;
+  else delete nextI18n[code2];
+  const next = { ...obj };
+  if (Object.keys(nextI18n).length) next.i18n = nextI18n;
+  else delete next.i18n;
+  return next;
+}
+function setTranslation(deck, ref, lang, text, { draft = false } = {}) {
+  const { code: code2, at: at2, key, field } = prepare(deck, ref, lang);
+  return at2.put(withStore(at2.obj, code2, (store) => {
+    const next = { ...store };
+    if (text === null || text === void 0 || text === "") delete next[key];
+    else next[key] = draft ? { t: String(text), s: textHash(field.value), d: true } : { t: String(text), s: textHash(field.value) };
+    return next;
+  }));
+}
+function confirmTranslation(deck, ref, lang) {
+  const { code: code2, at: at2, key, field } = prepare(deck, ref, lang);
+  const found = resolve(at2.obj.i18n?.[code2], field);
+  if (!found) throw new Error(`No translation at ${key} to confirm`);
+  return at2.put(withStore(at2.obj, code2, (store) => ({ ...store, [key]: { t: found.entry.t, s: textHash(field.value) } })));
+}
+function setTranslationBox(deck, ref, lang, box) {
+  const code2 = targetLang(deck, lang);
+  if (!code2) throw new Error(`${lang} is not one of the deck's added languages`);
+  const at2 = locate(deck, { ...ref, scope: "element" });
+  return at2.put(withStore(at2.obj, code2, (store) => {
+    const next = { ...store };
+    const clean2 = {};
+    for (const k of BOX_KEYS) if (Number.isFinite(box?.[k])) clean2[k] = box[k];
+    if (Object.keys(clean2).length) next._box = clean2;
+    else delete next._box;
+    return next;
+  }));
+}
+function addLanguage(deck, lang) {
+  const code2 = cleanLang(lang);
+  if (!code2 || code2 === cleanLang(deck?.lang) || deckLanguages(deck).includes(code2)) return deck;
+  return { ...deck, languages: [...deckLanguages(deck), code2] };
+}
+function removeLanguage(deck, lang) {
+  const code2 = cleanLang(lang);
+  if (!code2) return deck;
+  const strip = (obj) => {
+    if (!isObject(obj?.i18n)) return obj;
+    const hit = Object.keys(obj.i18n).find((k) => cleanLang(k) === code2);
+    return hit === void 0 ? obj : withStore(obj, hit, () => ({}));
+  };
+  let out = strip(deck);
+  const langs = Array.isArray(deck.languages) ? deck.languages : null;
+  if (langs && langs.some((l) => cleanLang(l) === code2)) out = { ...out, languages: langs.filter((l) => cleanLang(l) !== code2) };
+  if (Array.isArray(deck.slides)) {
+    let changed = false;
+    const slides = deck.slides.map((slide) => {
+      if (!isObject(slide)) return slide;
+      let next = strip(slide);
+      if (Array.isArray(slide.elements)) {
+        let elsChanged = false;
+        const elements = slide.elements.map((el) => {
+          const s = strip(el);
+          if (s !== el) elsChanged = true;
+          return s;
+        });
+        if (elsChanged) next = { ...next, elements };
+      }
+      if (next !== slide) changed = true;
+      return next;
+    });
+    if (changed) out = { ...out, slides };
+  }
+  return out;
+}
+function pickDeckLang(deck, { explicit, preferred = [] } = {}) {
+  const source = cleanLang(deck?.lang);
+  const all = [...source ? [source] : [], ...deckLanguages(deck)];
+  const ex = cleanLang(explicit);
+  if (ex && all.includes(ex)) return ex;
+  const base4 = (t) => t.split("-")[0];
+  for (const tag of preferred) {
+    const code2 = cleanLang(tag);
+    if (!code2) continue;
+    if (all.includes(code2)) return code2;
+    const hit = all.find((l) => l === base4(code2)) || all.find((l) => base4(l) === base4(code2));
+    if (hit) return hit;
+  }
+  return source;
+}
+function requestLanguages(query, headers) {
+  const get = (name50) => (typeof headers?.get === "function" ? headers.get(name50) : headers?.[name50]) || "";
+  const out = [];
+  const push = (t) => {
+    const c = cleanLang(t);
+    if (c && !out.includes(c)) out.push(c);
+  };
+  if (typeof query?.lang === "string") push(query.lang);
+  const cookie = /(?:^|;\s*)parallax_locale=([A-Za-z0-9_-]{2,35})/.exec(String(get("cookie")));
+  if (cookie) push(cookie[1]);
+  String(get("accept-language")).split(",").map((part2, i) => {
+    const [tag, q] = part2.trim().split(/;\s*q=/);
+    return { tag, q: q === void 0 ? 1 : Number(q) || 0, i };
+  }).filter((x) => x.tag && x.tag !== "*" && x.q > 0).sort((a, b) => b.q - a.q || a.i - b.i).forEach((x) => push(x.tag));
+  return out;
+}
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   CHART_FIELDS,
@@ -31511,6 +31777,7 @@ function langFont(lang) {
   VENN_TEMPLATES,
   VIEWER_FIELDS,
   VIEWER_MODES,
+  addLanguage,
   analyzeVenn,
   applyHarmonicsTemplate,
   badTermIds,
@@ -31526,7 +31793,9 @@ function langFont(lang) {
   cleanLang,
   cleanTextStyles,
   cleanThemeDoc,
+  confirmTranslation,
   createMathParser,
+  deckLanguages,
   deckTextFields,
   defaultChoices,
   defaultEquation,
@@ -31555,6 +31824,7 @@ function langFont(lang) {
   langFont,
   layoutChart,
   layoutMusic,
+  localizeDeck,
   logicBox,
   logicModel,
   looseEnds,
@@ -31574,7 +31844,9 @@ function langFont(lang) {
   parseChart,
   parseGantt,
   parseTiming,
+  pathKey,
   periodicBox,
+  pickDeckLang,
   plainText,
   plotFromDrawing,
   plotToGraph,
@@ -31582,19 +31854,26 @@ function langFont(lang) {
   readBeamer,
   readPdfDrawing,
   readSvgDrawing,
+  removeLanguage,
+  requestLanguages,
   scopeThemeCss,
   sentenceParts,
   setAtPath,
   setTextField,
+  setTranslation,
+  setTranslationBox,
   slideTextFields,
   solveCircuit,
   stepsPerLine,
   termIdsIn,
   textFields,
+  textHash,
   textSizes,
   themeDocFromDeck,
   timingBox,
   timingModel,
+  translationSegments,
+  translationStatus,
   vennBox,
   vennModel,
   viewerBox,

@@ -67,6 +67,8 @@ const pluginImport = require('./services/plugin-import')
 const pluginTagCheck = require('./services/plugin-tag-check')
 const { renewSlideIds } = require('./services/click-actions')
 const deckHtml = require('./services/deck-html')
+// A deck's translations (client/src/utils/translations.js)
+const { localizeDeck, pickDeckLang, requestLanguages, deckLanguages, cleanLang } = require('./mcp/shared')
 const { deckDataFor } = require('./services/deck-data')
 const { createLiveSessions, qaOf, LiveError } = require('./services/live-sessions')
 const joinPage = require('./services/join-page')
@@ -377,12 +379,15 @@ app.get('/examples/:slug/deck', deckPageLimiter, async (req, res, next) => {
     if (!found) return next()
     const version = await exampleDeckVersion(found)
     const locale = viewerLocale(req)
-    let page = exampleHtml.get(`${slug}|${locale}`)
+    // Its content in the viewer's language, when it's translated into it
+    const lang = contentLang(req, found.deck)
+    const cacheKey = `${slug}|${locale}|${lang || ''}`
+    let page = exampleHtml.get(cacheKey)
     if (!page || page.version !== version) {
       const deckData = await exampleData.exampleDeckData(found.deck, { localDir: DATA_DIR, pluginSandbox: await pluginSandboxes(found.deck) })
       // A template's own page moves its deck (the deck's bridge)
-      page = { version, html: localizeLibraries(await generateRevealHTML(found.deck, { notes: false, deckData, bridge: true, locale })) }
-      exampleHtml.set(`${slug}|${locale}`, page)
+      page = { version, html: localizeLibraries(await generateRevealHTML(localizeDeck(found.deck, lang), { notes: false, deckData, bridge: true, locale })) }
+      exampleHtml.set(cacheKey, page)
     }
     sendDeckPage(res, page.html)
   } catch (err) {
@@ -1709,8 +1714,11 @@ app.post('/api/presentations', async (req, res) => {
       }
     }
 
+    // A copy keeps the language its content is written in, which its
+    // translations (deck.languages) are from; a new deck's is the person's
+    const ownLang = presentation && !cleanLang(sentLang) ? cleanLang(presentation.lang) : null
     if (!presentation) presentation = blankPresentation({ title, theme, transition })
-    presentation.lang = await newDeckLang(req, sentLang)
+    presentation.lang = ownLang || await newDeckLang(req, sentLang)
 
     const created = await storage.createPresentation(presentation, req.userId)
     if (team) {
@@ -2842,7 +2850,8 @@ app.get('/api/presentations/:id/export', requireValidId(), deckAccess(), async (
   try {
     const presentation = await storage.getPresentation(req.params.id, req.deck.ownerId)
     if (!presentation) return res.status(404).json({ error: 'Not found' })
-    const html = await generateRevealHTML(presentation, { deckData: await deckData(presentation, req.deck.ownerId) })
+    // ?lang= exports one of its translations; else it's as written
+    const html = await generateRevealHTML(deckInLang(presentation, req.query.lang), { deckData: await deckData(presentation, req.deck.ownerId) })
     const filename = `${(presentation.title || 'presentation').replace(/[^a-z0-9]/gi, '_')}.html`
     res.setHeader('Content-Type', 'text/html')
     res.setHeader('Content-Disposition', `attachment; filename="${filename}"`)
@@ -2864,6 +2873,29 @@ function viewerLocale(req) {
   return accountLocale.normalizeLocale(String(req.query?.lang || '')) || accountLocale.requestLocale(req.headers) || 'en'
 }
 
+// The language a deck page shows its content in (deck.lang and its
+// translations, deck.languages): ?lang= when the deck has it, else the
+// viewer's languages (?lang=, the parallax_locale cookie, Accept-Language)
+// matched to the deck's by primary subtag, else the deck's own
+function contentLang(req, deck) {
+  return pickDeckLang(deck, { explicit: req.query?.lang, preferred: requestLanguages(req.query, req.headers) })
+}
+
+// An explicit language only (exports): the deck in `lang` when it's one of
+// its translations, else as written
+const deckInLang = (deck, lang) => (typeof lang === 'string' && lang ? localizeDeck(deck, lang) : deck)
+
+// <link rel="alternate" hreflang> for each language a translated deck reads
+// in, its own first, at `url` with ?lang=; '' for a deck with no translations
+function hreflangLinks(deck, url) {
+  const langs = deckLanguages(deck)
+  if (!langs.length) return ''
+  const own = cleanLang(deck.lang)
+  return [...(own ? [own] : []), ...langs]
+    .map(lang => `<link rel="alternate" hreflang="${escapeHtml(lang)}" href="${escapeHtml(`${url}?lang=${encodeURIComponent(lang)}`)}">`).join('')
+}
+const withHeadLinks = (html, links) => (links ? html.replace('</head>', `${links}</head>`) : html)
+
 function sendDeckPage(res, html) {
   res.setHeader('Content-Type', 'text/html')
   res.setHeader('Vary', 'Accept-Language, Cookie')
@@ -2876,7 +2908,7 @@ app.get('/api/presentations/:id/present', requireValidId(), deckAccess(), async 
   try {
     const presentation = await storage.getPresentation(req.params.id, req.deck.ownerId)
     if (!presentation) return res.status(404).json({ error: 'Not found' })
-    sendDeckPage(res, localizeLibraries(await generateRevealHTML(presentation, { deckData: await deckData(presentation, req.deck.ownerId), locale: viewerLocale(req) })))
+    sendDeckPage(res, localizeLibraries(await generateRevealHTML(deckInLang(presentation, req.query.lang), { deckData: await deckData(presentation, req.deck.ownerId), locale: viewerLocale(req) })))
   } catch (err) {
     res.status(500).json({ error: safeErrorMessage(err) })
   }
@@ -3702,7 +3734,11 @@ app.get('/share/:token', deckPageLimiter, requireValidId('token'), async (req, r
     if (!presentation) return res.status(404).send('Presentation not found or sharing disabled')
 
     const ownerId = await storage.getPresentationOwner(presentation.id)
-    sendDeckPage(res, localizeLibraries(await generateRevealHTML(presentation, { notes: false, deckData: await deckData(presentation, ownerId), locale: viewerLocale(req) })))
+    // Its content in the viewer's language when it's translated into it; the
+    // page's own words in theirs either way
+    const shown = localizeDeck(presentation, contentLang(req, presentation))
+    const html = localizeLibraries(await generateRevealHTML(shown, { notes: false, deckData: await deckData(presentation, ownerId), locale: viewerLocale(req) }))
+    sendDeckPage(res, withHeadLinks(html, hreflangLinks(presentation, `${siteOrigin(req)}/share/${req.params.token}`)))
   } catch (err) {
     res.status(500).json({ error: safeErrorMessage(err) })
   }
@@ -3855,7 +3891,8 @@ app.get('/live/:id', deckPageLimiter, async (req, res) => {
     // The audience's copy shows each poll with a link to answer it, never its
     // correct answers
     const live = { viewer: true, joinUrl: `${PUBLIC_ORIGIN}/j/${session.code}`, code: session.code }
-    const baseHtml = localizeLibraries(await generateRevealHTML(presentation, { notes: false, deckData: await deckData(presentation, ownerId), live, locale: viewerLocale(req) }))
+    const shown = localizeDeck(presentation, contentLang(req, presentation))
+    const baseHtml = localizeLibraries(await generateRevealHTML(shown, { notes: false, deckData: await deckData(presentation, ownerId), live, locale: viewerLocale(req) }))
     const liveScript = `
     <script>
     // ── Live session viewer ──────────────────────────────────
@@ -4232,8 +4269,10 @@ app.post('/api/presentations/:id/zenodo/publish', requireValidId(), async (req, 
       }
     }
 
-    // 2. Prepare export: rewrite asset paths for self-contained HTML
-    const exportPres = JSON.parse(JSON.stringify(presentation))
+    // 2. Prepare export: rewrite asset paths for self-contained HTML. The
+    // page is in one of its translations with { lang }, else as written;
+    // presentation.json keeps every translation
+    const exportPres = JSON.parse(JSON.stringify(deckInLang(presentation, req.body?.lang)))
     const uploadPaths = new Set()
     const collectUploads = (str) => { for (const m of str.matchAll(/\/uploads\/[^\s"'<>)]+/g)) uploadPaths.add(m[0]) }
     for (const slide of presentation.slides || []) {
@@ -4430,8 +4469,10 @@ app.post('/api/presentations/:id/github/push', async (req, res) => {
       if (slide.background?.image?.startsWith('/uploads/')) uploadPaths.add(slide.background.image)
     }
 
-    // Rewrite /uploads/path to ./assets/filename for self-contained HTML
-    const exportPres = JSON.parse(JSON.stringify(presentation))
+    // Rewrite /uploads/path to ./assets/filename for self-contained HTML. The
+    // page is in one of its translations with { lang }, else as written;
+    // presentation.json keeps every translation
+    const exportPres = JSON.parse(JSON.stringify(deckInLang(presentation, req.body?.lang)))
     const assetName = (p) => path.basename(p)
     const rewriteUploads = (str) => str.replace(/\/uploads\/[^\s"'<>)]+/g, m => `./assets/${assetName(m)}`)
     for (const slide of exportPres.slides || []) {

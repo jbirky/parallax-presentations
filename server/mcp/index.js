@@ -140,13 +140,26 @@ const DATASET_INPUT = ({
   additionalProperties: false,
 })
 
+// render_slide's and render_deck's language: the presentation as it reads
+// in one of its translations (get_deck lists them)
+const LANG_INPUT = {
+  type: 'string', minLength: 2, maxLength: 35,
+  description: "Show the slides translated into this language: one of the presentation's translations that get_deck lists, as a code such as es or pt-BR. Leave out for the language it's written in.",
+}
+
 const RANGE_INPUT = ({
   type: 'object',
   properties: {
     from: { type: 'integer', minimum: 1, description: 'The first slide to show, by number (1 when left out)' },
     to: { type: 'integer', minimum: 1, description: 'The last slide to show, by number; at most 30 slides a picture' },
+    lang: LANG_INPUT,
   },
   additionalProperties: false,
+})
+
+const RENDER_SLIDE_INPUT = ({
+  ...SLIDE_INPUT,
+  properties: { ...SLIDE_INPUT.properties, lang: LANG_INPUT },
 })
 
 const SHOW_INPUT_SLIDE = {
@@ -241,6 +254,21 @@ const SHEETS_PER_HOUR = 6
 const MAX_RENDER_QUEUE = 4
 const KEEP_RENDERS = 40
 
+// The deck as it reads in `lang` (utils/translations.js): itself for no
+// language or its own, null for one it isn't translated into
+function inLanguage(deck, lang) {
+  if (lang === undefined || lang === null || lang === '') return deck
+  const code = shared.cleanLang(lang)
+  if (!code) return null
+  if (code === shared.cleanLang(deck.lang)) return deck
+  return shared.deckLanguages(deck).includes(code) ? shared.localizeDeck(deck, code) : null
+}
+const noLanguage = (deck, lang) => {
+  const langs = shared.deckLanguages(deck)
+  const own = shared.cleanLang(deck.lang)
+  return failure(`The presentation isn't translated into ${JSON.stringify(lang)}. ${own ? `It's written in ${own}` : 'Its language isn\'t set'}${langs.length ? `, with translations into ${langs.join(', ')}` : ', with no translations'}.`)
+}
+
 const noSlide = (deck, slide) => {
   const count = format.shownSlides(deck).length
   return failure(`There's no slide ${JSON.stringify(slide)}. The presentation has ${count} slide${count === 1 ? '' : 's'}: give a number from 1 to ${count}, or an id from get_deck.`)
@@ -287,10 +315,10 @@ function deckTools({ loadDeck, write, touch, render, renderSheet, datasets, prev
       }),
     read('render_slide', 'See a slide',
       'A picture of one slide as it looks when presented, with all its steps shown, for checking layout after changing it: text that overflows or wraps badly, overlaps, and how diagrams and graphs came out. It takes several seconds, so check the slides you changed rather than every slide.',
-      SLIDE_INPUT, (link, { slide }) => render(link, slide, local)),
+      RENDER_SLIDE_INPUT, (link, { slide, lang }) => render(link, slide, local, lang)),
     read('render_deck', 'See the whole presentation',
       `A picture of every slide at once, small and numbered, as presented with all their steps shown: for reviewing a deck's flow, consistency and density in one look, before checking single slides closely with render_slide. Up to ${SHEET_SLIDES} slides a picture; give from and to for a longer deck. It takes a few seconds a slide.`,
-      RANGE_INPUT, (link, { from, to } = {}) => renderSheet(link, { from, to }, local)),
+      RANGE_INPUT, (link, { from, to, lang } = {}) => renderSheet(link, { from, to }, local, lang)),
     read('check_deck', 'Check the presentation',
       "Problems on every slide, found without drawing it: elements past the slide's edges, text boxes that overlap, slides with no title, too many words, text set too small, images without alt text, citations the bibliography doesn't have, content slides without speaker notes, and the slides' minutes against the talk's length. Quick: use it first when reviewing, then look with render_deck.",
       NO_INPUT, async link => {
@@ -586,16 +614,18 @@ function createMcpRoute({ storage, origin, collab, deckPage, sandbox = 'sandbox 
   const renders = new Map()
   const rendered = new Map()
 
-  async function render(link, slide, local) {
-    const deck = await loadDeck(link)
-    if (!deck) return failure(goneOf(link))
+  async function render(link, slide, local, lang) {
+    const saved = await loadDeck(link)
+    if (!saved) return failure(goneOf(link))
+    const deck = inLanguage(saved, lang)
+    if (!deck) return noLanguage(saved, lang)
     const found = format.findSlide(deck, slide)
     if (!found) return noSlide(deck, slide)
     touch(link, { slide: found.slide.id })
     const sw = Number(deck.slideWidth) || 960, sh = Number(deck.slideHeight) || 540
     const width = 960, height = Math.min(1440, Math.max(270, Math.round(960 * sh / sw)))
-    const key = `${viewer.deckVersion(deck)}|${found.slide.id}`
-    const says = `Slide ${found.number} of ${format.shownSlides(deck).length}, as presented, with all its steps shown.`
+    const key = `${viewer.deckVersion(saved)}|${deck.lang || ''}|${found.slide.id}`
+    const says = `Slide ${found.number} of ${format.shownSlides(deck).length}, as presented${lang ? ` in ${deck.lang}` : ''}, with all its steps shown.`
     const picture = ({ image, problems }) => ({ content: [{ type: 'text', text: says }, { type: 'image', data: image.toString('base64'), mimeType: 'image/jpeg' },
       ...(problems.length ? [{ type: 'text', text: embedProblemsText(deck, problems) }] : [])] })
     if (renders.has(key)) {
@@ -631,9 +661,11 @@ function createMcpRoute({ storage, origin, collab, deckPage, sandbox = 'sandbox 
   const sheets = new Map()
   const sheeted = new Map()
 
-  async function renderSheet(link, { from, to } = {}, local) {
-    const deck = await loadDeck(link)
-    if (!deck) return failure(goneOf(link))
+  async function renderSheet(link, { from, to } = {}, local, lang) {
+    const saved = await loadDeck(link)
+    if (!saved) return failure(goneOf(link))
+    const deck = inLanguage(saved, lang)
+    if (!deck) return noLanguage(saved, lang)
     const shown = format.shownSlides(deck)
     if (!shown.length) return failure('The presentation has no slides yet.')
     const first = Math.max(1, from || 1)
@@ -645,10 +677,10 @@ function createMcpRoute({ storage, origin, collab, deckPage, sandbox = 'sandbox 
     const sw = Number(deck.slideWidth) || 960, sh = Number(deck.slideHeight) || 540
     const width = 960, height = Math.min(1440, Math.max(270, Math.round(960 * sh / sw)))
     const more = last < shown.length ? ` Slides ${last + 1}–${shown.length} aren't in it: call again with from ${last + 1}.` : ''
-    const says = `Slides ${first}–${last} of ${shown.length}, as presented, with all their steps shown, numbered as get_deck numbers them.${more}`
+    const says = `Slides ${first}–${last} of ${shown.length}, as presented${lang ? ` in ${deck.lang}` : ''}, with all their steps shown, numbered as get_deck numbers them.${more}`
     const picture = ({ image, problems }) => ({ content: [{ type: 'text', text: says }, { type: 'image', data: image.toString('base64'), mimeType: 'image/jpeg' },
       ...(problems.length ? [{ type: 'text', text: embedProblemsText(deck, problems) }] : [])] })
-    const key = `${viewer.deckVersion(deck)}|${first}-${last}`
+    const key = `${viewer.deckVersion(saved)}|${deck.lang || ''}|${first}-${last}`
     if (sheets.has(key)) return picture(sheets.get(key))
     if (!deckPage || !renderer.chromiumPath()) return failure('This Parallax server can\'t draw slides. Use check_deck and get_slide instead.')
     const hour = Date.now() - 60 * 60 * 1000

@@ -64,6 +64,8 @@ const SOURCES = {
   'client/src/utils/plotImport/toGraph.js': ['plotToGraph', 'defaultChoices', 'IMPORT_WIDTH'],
   'client/src/utils/textFields.js': ['TEXT_FIELDS', 'textFields', 'getAtPath', 'setAtPath', 'setTextField', 'slideTextFields', 'deckTextFields'],
   'client/src/utils/deckLang.js': ['cleanLang', 'isRtl', 'langFont'],
+  'client/src/utils/translations.js': ['textHash', 'pathKey', 'deckLanguages', 'localizeDeck', 'translationSegments', 'translationStatus',
+    'setTranslation', 'confirmTranslation', 'setTranslationBox', 'addLanguage', 'removeLanguage', 'pickDeckLang', 'requestLanguages'],
 }
 
 // WaveDrom's renderer, as client/vite.config.js names it (timing diagrams)
