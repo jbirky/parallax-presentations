@@ -99,17 +99,18 @@ describe('what link previews and search engines see', () => {
   it('heads the hosted site’s example and template pages with the landing page’s tabs', () => {
     const tabsOf = html => {
       const nav = html.match(/<nav aria-label="Main">([\s\S]*?)<\/nav>/)[1]
-      const menu = nav.match(/<details class="sections">([\s\S]*?)<\/details>/)?.[1] || ''
       const links = text => [...text.matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map(m => m[1])
-      return { nav, tabs: links(nav.replace(menu, '')), sections: links(menu) }
+      return { nav, tabs: links(nav) }
     }
     // As the landing page's nav: its Sections menu, then its tabs
-    const landing = ['Templates', 'Plugins', 'Tutorials', 'Install', 'Docs', 'Support', 'GitHub', 'Sign in']
-    const sections = ['Features', 'Examples', 'Compared with other tools', 'How it works', 'AI agents', 'Sign up, self host, or download']
+    // (GitHub is its mark, named by its aria-label, so not among the words)
+    const landing = ['Features', 'Examples', 'Compared with other tools', 'How it works', 'AI agents', 'Sign up, self host, or download', 'Templates', 'Plugins', 'Tutorials', 'Install', 'Docs', 'Support', 'Sign in']
     const ex = tabsOf(examplePage({ origin, example, others: [], guestEnabled: true, analytics: null, index: false, cloud: true }))
     assert.deepEqual(ex.tabs, landing)
-    assert.deepEqual(ex.sections, sections)
-    assert.match(ex.nav, /<a href="\/#examples">Examples<\/a>/)
+    assert.match(ex.nav, /<details class="sections">/)
+    assert.match(ex.nav, /<a class="wide" href="\/plugins">Plugins<\/a>/)
+    assert.match(ex.nav, /<a class="mid" href="\/#install">Install<\/a>/)
+    assert.match(ex.nav, /<a class="wide icon" href="https:\/\/github\.com\/jbirky\/parallax-presentations" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg /)
     assert.match(ex.nav, /<a class="mid" href="\/#tutorials">Tutorials<\/a>/)
     assert.match(ex.nav, /<a class="btn" href="\/sign-in">Sign in<\/a>/)
     const template = { slug: 'lecture', field: 'Teaching', title: 'Physics lecture', desc: '', tags: [], thumbnail: null, background: null }

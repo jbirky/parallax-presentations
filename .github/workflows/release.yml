@@ -120,6 +120,19 @@ jobs:
             dist-electron/*.deb
             dist-electron/*.rpm
           generate_release_notes: ${{ github.event_name == 'push' }}
+      # The same files without the version in their names, so the README can
+      # link to releases/latest/download/<name> and stay current
+      - name: Attach copies under unversioned names
+        if: ${{ !inputs.dry_run }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p latest
+          cp dist-electron/*.AppImage latest/Parallax-x86_64.AppImage
+          cp dist-electron/*.deb latest/parallax_amd64.deb
+          cp dist-electron/*.rpm latest/parallax.x86_64.rpm
+          gh release upload "$TAG" latest/* --clobber --repo "$GITHUB_REPOSITORY"
 
   build-mac:
     needs: build-client
@@ -171,6 +184,18 @@ jobs:
           files: |
             dist-electron/*.dmg
             dist-electron/*.zip
+      # The same files without the version in their names, so the README can
+      # link to releases/latest/download/<name> and stay current
+      - name: Attach copies under unversioned names
+        if: ${{ !inputs.dry_run }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p latest
+          cp dist-electron/*.dmg latest/Parallax-arm64.dmg
+          cp dist-electron/*.zip latest/Parallax-arm64-mac.zip
+          gh release upload "$TAG" latest/* --clobber --repo "$GITHUB_REPOSITORY"
 
   build-windows:
     needs: build-client
@@ -213,9 +238,21 @@ jobs:
           tag_name: ${{ env.TAG }}
           files: |
             dist-electron/*.exe
+      # The same files without the version in their names, so the README can
+      # link to releases/latest/download/<name> and stay current
+      - name: Attach copies under unversioned names
+        if: ${{ !inputs.dry_run }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p latest
+          cp dist-electron/*.exe latest/Parallax-Setup.exe
+          gh release upload "$TAG" latest/* --clobber --repo "$GITHUB_REPOSITORY"
 
   # The APT and RPM repositories, from the release's .deb and .rpm (so a run
-  # for an older tag publishes what that release has). The script comes from
+  # for an older tag publishes what that release has): the versioned ones,
+  # not their unversioned copies. The script comes from
   # what the workflow runs on: the tag, or the branch a manual run names.
   publish-repos:
     needs: build-linux
@@ -243,7 +280,7 @@ jobs:
         env:
           KEY: ${{ secrets.PACKAGE_SIGNING_KEY }}
       - name: Get the release's packages
-        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.deb' --pattern '*.rpm' --dir pkgs
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'parallax_*_*.deb' --pattern 'parallax-*.rpm' --dir pkgs
       - name: Copy down the repositories
         run: aws s3 sync "$BUCKET" site --only-show-errors
       - name: Add the packages and sign the indexes

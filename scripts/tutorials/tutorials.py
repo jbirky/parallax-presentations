@@ -1049,6 +1049,201 @@ def live_polls(s):
     ])
 
 
+# ── Bring in a matplotlib figure ───────────────────────────────────────────
+
+FIGURE = pathlib.Path(__file__).resolve().parent / 'figures' / 'rotation-curve.svg'
+
+
+def drop_body(page):
+    """Deletes the slide's empty text placeholder, from the Format panel."""
+    on_slide(page, 'Click to add text').click()
+    page.wait_for_timeout(300)
+    page.get_by_role('button', name='Delete', exact=True).filter(has_text='Delete').last.click()
+    page.wait_for_timeout(300)
+
+
+def plot_dialog(page):
+    return page.get_by_role('dialog', name='Import a plot')
+
+
+def open_plot_import(page):
+    """Toolbar › Charts › Plot from SVG/PDF…, picking the sample figure."""
+    page.get_by_title(re.compile('^Graphs, bar, line')).click()
+    page.wait_for_timeout(300)
+    with page.expect_file_chooser() as chooser:
+        page.get_by_text('Plot from SVG/PDF…', exact=True).click()
+    chooser.value.set_files(str(FIGURE))
+    plot_dialog(page).get_by_role('radiogroup', name='What to make of it').wait_for()
+    page.wait_for_timeout(600)
+
+
+def layer_row(dialog, name):
+    return dialog.get_by_role('listitem').filter(has=dialog.page.locator(f'input[value="{name}"]'))
+
+
+def saved_elements(s, test):
+    """The slide canvas's elements that the deck, as saved, has and test passes."""
+    for _ in range(40):
+        deck = list(s.h.decks.values())[-1]
+        ids = [el['id'] for slide in deck.get('slides') or [] for el in slide.get('elements') or [] if test(el)]
+        found = [s.page.locator(f'.slide-canvas [data-element-id="{i}"]') for i in ids]
+        found = [f for f in found if f.count() and f.first.is_visible()]
+        if found:
+            return found
+        s.page.wait_for_timeout(250)
+    raise RuntimeError('no such element saved')
+
+
+def plot_import(s):
+    page = s.page
+    new_deck(page, TALK, theme='Beamline')
+    add_layout(page, 'Title and Content')
+    fill(page, 'Click to add title', 'Galaxies spin too fast')
+    # Only the title: the figure takes the rest
+    drop_body(page)
+    page.mouse.click(700, 775)
+    page.wait_for_timeout(400)
+
+    # Charts › Plot from SVG/PDF…
+    charts = page.get_by_title(re.compile('^Graphs, bar, line'))
+    charts.click()
+    page.wait_for_timeout(300)
+    item = page.get_by_text('Plot from SVG/PDF…', exact=True)
+    s.shot('charts', clip=[charts, item, page.get_by_text('Pie chart', exact=False).first], pad=24, min_width=440, pins=[
+        ('charts', charts),
+        ('plot', item.locator('xpath=..')),
+    ])
+    page.keyboard.press('Escape')
+    page.wait_for_timeout(200)
+    open_plot_import(page)
+    dialog = plot_dialog(page)
+
+    # What was read: the axes, the layers, and the two ways to bring it in
+    s.shot('read', clip=dialog, pins=[
+        ('axes', dialog.locator('[title="The axes that were read"]').first),
+        ('modes', dialog.get_by_role('radiogroup', name='What to make of it')),
+        ('layers', dialog.get_by_role('list', name='Layers')),
+    ])
+
+    # Each layer a step: the measurements first, then what stars alone give, then the halo
+    measured = layer_row(dialog, 'Measured')
+    measured.get_by_role('combobox').first.select_option(label='With the slide')
+    page.wait_for_timeout(300)
+    for name, step in (('Stars and gas', 1), ('With a dark halo', 2)):
+        layer_row(dialog, name).get_by_role('combobox').first.select_option(label=f'At step {step}')
+        page.wait_for_timeout(200)
+    disk = layer_row(dialog, 'Stars and gas')
+    # (by its place in the list: renamed, its row no longer has the old name)
+    halo_name = dialog.get_by_label('Layer name').nth(1)
+    halo_name.fill('Stars, gas and a dark halo')
+    page.wait_for_timeout(400)
+    s.shot('steps', clip=dialog, pins=[
+        ('name', halo_name),
+        ('appears', disk.get_by_role('combobox').first),
+        ('leaves', disk.get_by_role('combobox').nth(1)),
+        ('order', dialog.get_by_role('button', name='One a step')),
+    ])
+
+    # For a dark slide: no white box, white axes and text, the black points
+    # made white, and words of the talk's own
+    dialog.get_by_text('Transparent background', exact=True).click()
+    dialog.get_by_role('button', name='Dark', exact=True).click()
+    dialog.get_by_label('Color of Measured').fill('#ffffff')
+    title = dialog.get_by_role('group', name='Titles and labels').get_by_role('textbox').first
+    title.fill('Speeds stay flat far from the center')
+    page.wait_for_timeout(1500)
+    dialog.locator('[data-look]').wait_for()
+    page.wait_for_timeout(600)
+    s.shot('look', clip=dialog, pins=[
+        ('clear', dialog.get_by_text('Transparent background', exact=True)),
+        ('dark', dialog.get_by_role('group', name='Axes and text')),
+        ('color', layer_row(dialog, 'Measured').get_by_title('Change its color')),
+        ('words', title),
+    ])
+
+    # An arrow to a measurement, with words of its own
+    notes = dialog.get_by_role('group', name='Annotations')
+    notes.get_by_role('button', name='+ Arrow').click()
+    page.wait_for_timeout(200)
+    sketch = dialog.locator('svg[data-notes]')
+    axes = dialog.locator('[title="The axes that were read"]').first.bounding_box()
+
+    def at(x, y):
+        """A point in the figure's data (0–31 kpc, 0–240 km/s), on the screen."""
+        return axes['x'] + axes['width'] * x / 31, axes['y'] + axes['height'] * (1 - y / 240)
+    # The point measured farthest out: it snaps to it
+    page.mouse.click(*at(28, 129.7))
+    page.wait_for_timeout(300)
+    words = notes.get_by_label('Arrow: words')
+    words.fill('Still fast at 28 kpc')
+    page.wait_for_timeout(400)
+    # Its words dragged up, clear of the curves
+    text = sketch.locator('g[data-note] text').first
+    tb = text.bounding_box()
+    page.mouse.move(tb['x'] + tb['width'] / 2, tb['y'] + tb['height'] / 2)
+    page.mouse.down()
+    to = at(19, 205)
+    page.mouse.move(*to, steps=8)
+    page.mouse.up()
+    page.mouse.move(10, 10)
+    page.wait_for_timeout(600)
+    notes.scroll_into_view_if_needed()
+    page.wait_for_timeout(300)
+    s.shot('annotate', clip=dialog, pins=[
+        ('arrow', notes.get_by_role('button', name='+ Arrow')),
+        ('note', sketch.locator('g[data-note]').first),
+        ('row', notes.locator('div[data-note]').first),
+    ])
+
+    # On the slide, a step at a time
+    dialog.get_by_role('button', name=re.compile('^Insert figure')).click()
+    dialog.wait_for(state='detached', timeout=20000)
+    page.wait_for_timeout(1200)
+    # (inserted in the middle of the slide, selected: down, clear of the title)
+    for _ in range(6):
+        page.keyboard.press('Shift+ArrowDown')
+    page.wait_for_timeout(600)
+    pieces = saved_elements(s, lambda el: bool(el.get('figure')) and el.get('type') == 'image')
+    # Right-clicked to the left, so its menu leaves the figure in view
+    fb = pieces[0].first.bounding_box()
+    page.mouse.click(fb['x'] + 60, fb['y'] + fb['height'] * 0.35, button='right')
+    page.wait_for_timeout(400)
+    edit = page.get_by_text('Edit figure layers…', exact=True)
+    s.shot('slide', clip=(200, 46, 1240, 854), pins=[
+        ('figure', [p.first for p in pieces]),
+        ('edit', edit),
+    ])
+    page.keyboard.press('Escape')
+    page.wait_for_timeout(300)
+
+    # Or a graph of its data, in the deck's look
+    add_layout(page, 'Title and Content')
+    fill(page, 'Click to add title', 'The same data, as a graph')
+    drop_body(page)
+    page.mouse.click(700, 775)
+    open_plot_import(page)
+    dialog = plot_dialog(page)
+    dialog.get_by_text('Make a graph of its data', exact=True).click()
+    dialog.get_by_label('Color of Measured').fill('#ffffff')
+    page.wait_for_timeout(500)
+    s.shot('graph', clip=dialog, pins=[
+        ('mode', dialog.get_by_text('Make a graph of its data', exact=True).locator('xpath=../..')),
+        ('fidelity', [dialog.get_by_text('Exact', exact=True).first, dialog.get_by_text('As drawn', exact=True).first]),
+        ('dataset', dialog.get_by_text('The data goes into a dataset', exact=False)),
+    ])
+    dialog.get_by_role('button', name=re.compile('^Insert graph')).click()
+    dialog.wait_for(state='detached', timeout=20000)
+    page.wait_for_timeout(1000)
+    for _ in range(6):
+        page.keyboard.press('Shift+ArrowDown')
+    page.wait_for_timeout(1000)
+    page.mouse.click(700, 775)
+    page.wait_for_timeout(600)
+    s.shot('graph-slide', clip=(200, 46, 1240, 854), pins=[
+        ('graph', saved_elements(s, lambda el: el.get('type') == 'graph')[0].first),
+    ])
+
+
 TUTORIALS = {
     'first-talk': first_talk,
     'citations': citations,
@@ -1056,4 +1251,5 @@ TUTORIALS = {
     'live-polls': live_polls,
     'custom-themes': custom_themes,
     'collaborators': collaborators,
+    'plot-import': plot_import,
 }

@@ -1002,7 +1002,7 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
           width: CANVAS_W, height: CANVAS_H,
           transform: `scale(${scale})`, transformOrigin: 'center center',
           flexShrink: 0, position: 'relative', fontSize: '42px', fontFamily: DEFAULT_DECK_FONT,
-          outline: dragOver ? '3px dashed #6366f1' : 'none',
+          outline: dragOver ? '3px dashed #1e60ff' : 'none',
           cursor: drawTool ? 'crosshair' : undefined,
           ...palette.background,
           '--slide-text': palette.text,
@@ -1043,7 +1043,7 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
         {showGrid && (
           <div style={{
             position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 998,
-            backgroundImage: 'linear-gradient(to right, rgba(99,102,241,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(99,102,241,0.18) 1px, transparent 1px)',
+            backgroundImage: 'linear-gradient(to right, rgba(30, 96, 255,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(30, 96, 255,0.18) 1px, transparent 1px)',
             backgroundSize: `${gridSize}px ${gridSize}px`
           }} />
         )}
@@ -1055,8 +1055,8 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
           <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 996 }}>
             {Array.from({ length: sideways ? Math.ceil(CANVAS_W / SLIDE_W) - 1 : Math.ceil(CANVAS_H / SLIDE_H) - 1 }, (_, i) => (
               <div key={i} style={sideways
-                ? { position: 'absolute', top: 0, left: (i + 1) * SLIDE_W, height: '100%', borderLeft: `${Math.max(1, Math.round(2 / scale))}px dashed rgba(99,102,241,0.55)` }
-                : { position: 'absolute', left: 0, top: (i + 1) * SLIDE_H, width: '100%', borderTop: `${Math.max(1, Math.round(2 / scale))}px dashed rgba(99,102,241,0.55)` }}>
+                ? { position: 'absolute', top: 0, left: (i + 1) * SLIDE_W, height: '100%', borderLeft: `${Math.max(1, Math.round(2 / scale))}px dashed rgba(30, 96, 255,0.55)` }
+                : { position: 'absolute', left: 0, top: (i + 1) * SLIDE_H, width: '100%', borderTop: `${Math.max(1, Math.round(2 / scale))}px dashed rgba(30, 96, 255,0.55)` }}>
                 <div style={{
                   position: 'absolute', [sideways ? 'left' : 'right']: Math.round(4 / scale), top: Math.round(4 / scale), whiteSpace: 'nowrap',
                   color: 'rgba(165,168,255,0.85)', fontSize: Math.round(11 / scale), fontWeight: 600, letterSpacing: 0.3,
@@ -1093,9 +1093,9 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
                   top: my,
                   width: colW,
                   height: usableH,
-                  background: 'rgba(99,102,241,0.06)',
-                  borderLeft: '1px solid rgba(99,102,241,0.25)',
-                  borderRight: '1px solid rgba(99,102,241,0.25)',
+                  background: 'rgba(30, 96, 255,0.06)',
+                  borderLeft: '1px solid rgba(30, 96, 255,0.25)',
+                  borderRight: '1px solid rgba(30, 96, 255,0.25)',
                 }} />
               ))}
               {rows > 0 && Array.from({ length: rows }, (_, i) => (
@@ -1105,13 +1105,13 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
                   left: mx,
                   width: usableW,
                   height: rowH,
-                  borderTop: '1px solid rgba(99,102,241,0.2)',
-                  borderBottom: '1px solid rgba(99,102,241,0.2)',
+                  borderTop: '1px solid rgba(30, 96, 255,0.2)',
+                  borderBottom: '1px solid rgba(30, 96, 255,0.2)',
                 }} />
               ))}
               <div style={{
                 position: 'absolute', left: mx, top: my, width: usableW, height: usableH,
-                border: '1px dashed rgba(99,102,241,0.15)',
+                border: '1px dashed rgba(30, 96, 255,0.15)',
               }} />
             </div>
           )
@@ -1305,7 +1305,7 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
         {scrolling && (
           <div style={{
             position: 'absolute', top: slide?.autoAnimate ? 26 : 6, right: 6 + CANVAS_W - SLIDE_W, zIndex: 999, pointerEvents: 'none',
-            background: 'rgba(99,102,241,0.85)', color: '#fff', fontSize: Math.round(9 / scale), fontWeight: 600,
+            background: 'rgba(30, 96, 255,0.85)', color: '#fff', fontSize: Math.round(9 / scale), fontWeight: 600,
             padding: `${Math.round(2 / scale)}px ${Math.round(6 / scale)}px`, borderRadius: 3, letterSpacing: 0.3,
           }}>SCROLL {sideways ? '→' : '↓'} {+(sideways ? CANVAS_W / SLIDE_W : CANVAS_H / SLIDE_H).toFixed(2)}&times;</div>
         )}
@@ -1314,7 +1314,7 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
         {slide?.autoAnimate && (
           <div style={{
             position: 'absolute', top: 6, right: 6 + CANVAS_W - SLIDE_W, zIndex: 999, pointerEvents: 'none',
-            background: 'rgba(99,102,241,0.85)', color: '#fff', fontSize: 9, fontWeight: 600,
+            background: 'rgba(30, 96, 255,0.85)', color: '#fff', fontSize: 9, fontWeight: 600,
             padding: '2px 6px', borderRadius: 3, letterSpacing: 0.3,
           }}>MORPH</div>
         )}
@@ -1402,7 +1402,7 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
               ))}
               {selectedElementIds.includes(el.id) && (
                 <rect x={0} y={0} width={CANVAS_W} height={CANVAS_H}
-                  fill="none" stroke="#6366f1" strokeWidth={2}
+                  fill="none" stroke="#1e60ff" strokeWidth={2}
                   strokeDasharray="6 3" pointerEvents="none"
                 />
               )}
@@ -1427,7 +1427,7 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
 
         {/* Drop hint */}
         {dragOver && (
-          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none', zIndex: 999, background: 'rgba(99,102,241,0.08)', fontSize: '16px', color: 'rgba(255,255,255,0.7)', fontFamily: 'sans-serif' }}>
+          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none', zIndex: 999, background: 'rgba(30, 96, 255,0.08)', fontSize: '16px', color: 'rgba(255,255,255,0.7)', fontFamily: 'sans-serif' }}>
             Drop an image or a figure here
           </div>
         )}
@@ -1600,7 +1600,7 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
         left: element.x, top: element.y,
         width: element.width, height: isAutoFit ? 'auto' : element.height,
         zIndex: element.zIndex || 1,
-        outline: element.locked ? '2px solid #f59e0b' : isTilting ? '2px solid #22d3ee' : (isSelected || isEditing) && !isCropping ? '2px solid #6366f1' : isCropping ? '2px solid #f59e0b' : faded ? '1px dashed rgba(148,163,184,0.8)' : 'none',
+        outline: element.locked ? '2px solid #f59e0b' : isTilting ? '2px solid #22d3ee' : (isSelected || isEditing) && !isCropping ? '2px solid #1e60ff' : isCropping ? '2px solid #f59e0b' : faded ? '1px dashed rgba(148,163,184,0.8)' : 'none',
         // Hidden when presented, at least for now: faded here, so it can still be
         // edited. A shape draws its own opacity; others have one in a state.
         opacity: faded && !isEditing ? 0.45 : element.type !== 'shape' && element.states?.length && element.opacity != null ? element.opacity : undefined,
@@ -1636,7 +1636,7 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
         transform: element.flipX || element.flipY ? `scale(${element.flipX ? -1 : 1}, ${element.flipY ? -1 : 1})` : undefined,
       }}>
         {element.animationEnter && element.animationEnter !== 'none' && !isEditing && (
-          <div style={{ position: 'absolute', top: 3, right: 3, zIndex: 20, background: 'rgba(99,102,241,0.85)', color: 'white', fontSize: 8, fontWeight: 700, padding: '1px 4px', borderRadius: 3, pointerEvents: 'none', letterSpacing: '0.04em', lineHeight: 1.5 }}>
+          <div style={{ position: 'absolute', top: 3, right: 3, zIndex: 20, background: 'rgba(30, 96, 255,0.85)', color: 'white', fontSize: 8, fontWeight: 700, padding: '1px 4px', borderRadius: 3, pointerEvents: 'none', letterSpacing: '0.04em', lineHeight: 1.5 }}>
             ▶ {element.animationDelay ? `+${element.animationDelay}ms` : 'anim'}
           </div>
         )}
@@ -1732,7 +1732,7 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
                   </div>
                 )}
                 {element.clickToExpand && (
-                  <div style={{ background: 'rgba(99,102,241,0.85)', color: 'white', fontSize: 8, fontWeight: 700, padding: '1px 4px', borderRadius: 3, letterSpacing: '0.04em', lineHeight: 1.5, display: 'flex', alignItems: 'center', gap: 2 }}>
+                  <div style={{ background: 'rgba(30, 96, 255,0.85)', color: 'white', fontSize: 8, fontWeight: 700, padding: '1px 4px', borderRadius: 3, letterSpacing: '0.04em', lineHeight: 1.5, display: 'flex', alignItems: 'center', gap: 2 }}>
                     <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
                     EXPAND
                   </div>
@@ -2023,7 +2023,7 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
                   onBlur={e => { onUpdateContent?.(element.id, e.target.value); onStopEdit?.() }}
                   onClick={e => e.stopPropagation()}
                   onKeyDown={e => { if (e.key === 'Escape') { onUpdateContent?.(element.id, e.target.value); onStopEdit?.() } e.stopPropagation() }}
-                  style={{ width: '90%', background: 'rgba(15,15,30,0.95)', color: 'white', border: '1px solid #6366f1', borderRadius: 6, padding: '10px 14px', fontSize: 14, fontFamily: effectiveFont, resize: 'vertical', outline: 'none', minHeight: 48 }}
+                  style={{ width: '90%', background: 'rgba(31,31,34,0.95)', color: '#ecebe6', border: '1px solid #1e60ff', borderRadius: 6, padding: '10px 14px', fontSize: 14, fontFamily: effectiveFont, resize: 'vertical', outline: 'none', minHeight: 48 }}
                   placeholder="Use Enter for new lines in edge mode"
                   rows={3}
                 />
@@ -2165,7 +2165,7 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
             key={handle}
             style={{
               position: 'absolute', width: 10, height: 10,
-              background: '#6366f1', border: '2px solid white', borderRadius: 2, zIndex: 100,
+              background: '#1e60ff', border: '2px solid white', borderRadius: 2, zIndex: 100,
               ...hStyle
             }}
             onMouseDown={(e) => { e.stopPropagation(); onPointerDown(e, 'resize', handle) }}
@@ -2188,13 +2188,13 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
         <>
           <div style={{
             position: 'absolute', top: -30, left: '50%', transform: 'translateX(-50%)',
-            width: 1, height: 20, background: '#6366f1', zIndex: 100, pointerEvents: 'none',
+            width: 1, height: 20, background: '#1e60ff', zIndex: 100, pointerEvents: 'none',
           }} />
           <div
             style={{
               position: 'absolute', top: -40, left: '50%', transform: 'translateX(-50%)',
               width: 14, height: 14, borderRadius: '50%',
-              background: '#6366f1', border: '2px solid white', zIndex: 100,
+              background: '#1e60ff', border: '2px solid white', zIndex: 100,
               cursor: 'grab',
             }}
             onMouseDown={(e) => { e.stopPropagation(); onPointerDown(e, 'rotate', null) }}
@@ -2519,7 +2519,7 @@ function LatexRenderer({ element, isSelected, slideText }) {
 
 function TableRenderer({ element, isEditing }) {
   const data = element.data || [['']]
-  const headerBg = element.headerBgColor || 'rgba(99,102,241,0.3)'
+  const headerBg = element.headerBgColor || 'rgba(30, 96, 255,0.3)'
   const cellBg = element.cellBgColor || 'transparent'
   const borderColor = element.borderColor || 'rgba(255,255,255,0.2)'
   const borderWidth = element.borderWidth ?? 1

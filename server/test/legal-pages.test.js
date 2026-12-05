@@ -46,8 +46,8 @@ describe('the support page', () => {
     assert.match(page, /<h2 id="questions-about-paying">Questions about paying<\/h2>/)
     assert.ok((page.match(/<details><summary>/g) || []).length >= 5)
     assert.match(page, /<summary>Who gets the education price\?<\/summary>/)
-    // The header's Support tab is this page's
-    assert.match(page, /<a class="wide" href="\/support" aria-current="true">Support<\/a>/)
+    // The header is the landing page's nav, Support among its tabs
+    assert.match(page, /<nav aria-label="Main">[\s\S]*>Support<\/a>[\s\S]*<\/nav>/)
     // Its address isn't linked twice over
     assert.doesNotMatch(page, /<a href="mailto:[^"]*"><a /)
   })

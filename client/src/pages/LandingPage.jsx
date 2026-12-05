@@ -21,7 +21,7 @@
 // has analytics set up.
 
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
-import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Copy, Info, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Copy, Github, Info, Menu, Moon, Sun, X } from 'lucide-react'
 import DocsPage from '../components/DocsPage'
 import BetaBadge from '../components/BetaBadge'
 import Mark, { Wordmark } from '../components/ParallaxMark'
@@ -54,6 +54,8 @@ const COMPARISON = [
   ['Git history', ['y', 'Full GitHub integration, tracking, and publishing'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['p', 'Git, by hand'], ['p', 'Git, by hand']],
   ['Open source, runs on your server', ['y', 'Yes'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['y', 'Yes'], ['y', 'Yes']],
 ]
+// The rows shown until the table is opened up: what sets Parallax apart most
+const COMPARE_FIRST = ['Visual editor', 'LaTeX math', 'Citations from BibTeX', 'Charts from live data', 'Interactive graphs and diagrams', 'Open source, runs on your server']
 const COMPARED = ['Parallax', 'PowerPoint, Google Slides', 'Canva', 'Gamma', 'LaTeX Beamer', 'reveal.js']
 const MARK_WORDS = { y: 'Yes', n: 'No', p: 'Partly' }
 // What Parallax reads and writes, under the comparison
@@ -247,6 +249,21 @@ export function ParallaxWords({ children }) {
   return <em ref={ref} className="lp-parallax">{children}</em>
 }
 
+// Whether a media query matches, kept up to date
+function useMedia(query) {
+  const get = () => typeof window !== 'undefined' && !!window.matchMedia?.(query).matches
+  const [on, setOn] = useState(get)
+  useEffect(() => {
+    const m = window.matchMedia?.(query)
+    if (!m) return
+    const change = () => setOn(m.matches)
+    change()
+    m.addEventListener?.('change', change)
+    return () => m.removeEventListener?.('change', change)
+  }, [query])
+  return on
+}
+
 // The hero title's subject, swapped in a loop: the old one rises out as
 // the new one rises in, and the slot's width eases to the new word's (in em,
 // so it holds through a resize). Still, with reduced motion.
@@ -364,6 +381,11 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
   const [scrollTo, setScrollTo] = useState(null)
   const [copied, setCopied] = useState(false)
   const [catalog, setCatalog] = useState(null)
+  const [compareAll, setCompareAll] = useState(false)
+  // On a phone the hero's deck is too small to use: its first slide instead,
+  // a link to the deck's own page (and no deck loaded behind it)
+  const narrow = useMedia('(max-width: 600px)')
+  const [posterFailed, setPosterFailed] = useState(false)
   const [feature, setFeature] = useState(FEATURES[0].key)
   // The step of a talk whose demo shows (StepDemos)
   const [step, setStep] = useState('plan')
@@ -421,6 +443,9 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
   }, [scrollTo, tab, catalog])
 
   const examples = catalog?.examples || []
+  // The hero's deck isn't one of the examples; its first slide is kept beside theirs
+  // (the deck itself if the picture won't load)
+  const heroExample = catalog?.hero && !posterFailed ? { slug: catalog.hero, thumbnail: examples.find(e => e.slug === catalog.hero)?.thumbnail || `/examples/thumbs/${catalog.hero}.jpg` } : null
   const shown = field === 'All' ? examples : examples.filter(e => e.field === field)
   const examplePages = Math.max(1, Math.ceil(shown.length / EXAMPLES_PER_PAGE))
   const pageAt = Math.min(examplePage, examplePages - 1)
@@ -451,7 +476,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
             <button type="button" className={tab === 'install' ? 'lp-mid on' : 'lp-mid'} aria-current={tab === 'install' ? 'page' : undefined} onClick={() => { track('install', { from: 'nav' }); switchTab('install') }}>Install</button>
             <button type="button" className={tab === 'docs' ? 'on' : ''} aria-current={tab === 'docs' ? 'page' : undefined} onClick={() => { track('docs', { from: 'nav' }); switchTab('docs') }}>Docs</button>
             <a className="lp-wide" href="/support" onClick={() => track('support', { how: 'nav' })}>Support</a>
-            <a className="lp-wide" href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => track('github', { from: 'nav' })}>GitHub</a>
+            <a className="lp-wide lp-icon-link" href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" onClick={() => track('github', { from: 'nav' })}><Github size={18} aria-hidden="true" /></a>
             {onToggleTheme && (
               <button type="button" className="lp-theme" aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
                 title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
@@ -544,9 +569,14 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
             </div>
             <div className="lp-stage">
               <div className="lp-frame">
-                {catalog?.hero ? <SlideFrame src={`/examples/${catalog.hero}/deck`} title="A live Parallax deck" /> : <div className="lp-slide" />}
+                {narrow && heroExample
+                  ? <a className="lp-hero-poster" href={`/examples/${heroExample.slug}`} onClick={() => track('open-example', { example: heroExample.slug, from: 'hero' })}>
+                      <img alt="The first slide of a live Parallax deck" src={heroExample.thumbnail} onError={() => setPosterFailed(true)} />
+                      <span className="lp-btn primary">Open the live deck <ArrowRight size={16} /></span>
+                    </a>
+                  : catalog?.hero ? <SlideFrame src={`/examples/${catalog.hero}/deck`} title="A live Parallax deck" /> : <div className="lp-slide" />}
               </div>
-              <div className="lp-hint"><i aria-hidden="true" />Live deck: drag a slider, then click and press →</div>
+              {!(narrow && heroExample) && <div className="lp-hint"><i aria-hidden="true" />Live deck: drag a slider, then click and press →</div>}
             </div>
           </header>
 
@@ -554,7 +584,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
             <div className="lp-wrap">
               <div className="lp-head lp-head-line">
                 <div className="lp-label">What sets it apart</div>
-                <h2 id="lp-features">Slides that work like <ParallaxWords>your research</ParallaxWords></h2>
+                <h2 id="lp-features">Slides that work like your research</h2>
                 <p>Your data, your references and your code are part of the talk, not pasted into it. Each of these is in Parallax today.</p>
               </div>
               <FeatureShowcase feature={feature} onFeature={setFeature} guestEnabled={guestEnabled} />
@@ -612,17 +642,22 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
             <div className="lp-wrap">
               <div className="lp-head lp-head-wide">
                 <div className="lp-label">Compared</div>
-                <h2 id="lp-compare">Familiar editor, <ParallaxWords>serious tools</ParallaxWords></h2>
+                <h2 id="lp-compare">Familiar editor, serious tools</h2>
                 <p>As easy to use as PowerPoint, with the features researchers and developers usually have to code themselves.</p>
               </div>
               <div className="lp-compare">
                 <table>
                   <thead><tr><th scope="col"><span className="lp-label">Feature</span></th>{COMPARED.map((t, i) => <th scope="col" key={t} className={i === 0 ? 'us' : undefined}>{t}</th>)}</tr></thead>
-                  <tbody>{COMPARISON.map(([name, ...cells]) => (
+                  <tbody>{COMPARISON.filter(([name]) => compareAll || COMPARE_FIRST.includes(name)).map(([name, ...cells]) => (
                     <tr key={name}><th scope="row">{name}</th>{cells.map(([mark, words], i) => <td key={i} className={`${mark}${i === 0 ? ' us' : ''}`}><span className="lp-compare-tool">{COMPARED[i]}</span><span className="lp-compare-answer"><CompareAnswer mark={mark} words={words} /></span></td>)}</tr>
                   ))}</tbody>
                 </table>
               </div>
+              {COMPARISON.length > COMPARE_FIRST.length && (
+                <button type="button" className="lp-quiet lp-compare-more" aria-expanded={compareAll} onClick={() => { track('compare-all', { open: !compareAll }); setCompareAll(o => !o) }}>
+                  {compareAll ? 'Fewer features' : `Compare all ${COMPARISON.length} features`}
+                </button>
+              )}
               <p className="lp-formats-intro">Converting from other software? Parallax can import and export from a variety of formats:</p>
               <dl className="lp-formats">
                 {FORMATS.map(([what, list]) => (
@@ -652,7 +687,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
             <div className="lp-wrap">
               <div className="lp-head lp-head-wide">
                 <div className="lp-label">With AI</div>
-                <h2 id="lp-ai">Build a talk with <ParallaxWords>an AI agent</ParallaxWords></h2>
+                <h2 id="lp-ai">Build a talk with an AI agent</h2>
                 <p>Connect Claude, ChatGPT, or any MCP apps to Parallax. The agent outlines the talk with you, builds the slides while you watch in the editor, and checks each one. It runs in your own AI app; Parallax gives it the tools, and saves a version first so you can undo its work.</p>
               </div>
               <div className="lp-agents">
@@ -696,7 +731,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                       {plan.href
                         ? <a className="lp-btn ghost" href={plan.href} onClick={() => track('contact', { from: `plan-${plan.id}` })}>{plan.cta}</a>
                         : plan.soon
-                        ? <button type="button" className="lp-btn ghost" disabled>{plan.cta}</button>
+                        ? <span className="lp-plan-soon">{plan.cta}</span>
                         : <button type="button" className={plan.lead ? 'lp-btn primary' : 'lp-btn ghost'} onClick={() => { track('sign-in', { from: `plan-${plan.id}` }); onSignIn() }}>{plan.cta}</button>}
                       {plan.id === 'free' && guestEnabled && <a className="lp-quiet" href="/try" onClick={() => track('try', { from: 'plans' })}>or try it without an account</a>}
                     </div>
@@ -746,13 +781,14 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                   <p className="lp-tagline">Slides that change your perspective.</p>
                   <p>Parallax is in beta, so features may change. Tell us what breaks and what you’d like next.</p>
                 </div>
-                {/* The nav's tabs, in its order (the home tab's sections are in its Sections menu) */}
+                {/* The site's pages, those the nav leaves out too */}
                 <div><h4>Product</h4><ul>
                   {templates.length > 0 && <li><button type="button" onClick={() => { track('templates', { from: 'footer' }); switchTab('templates') }}>Templates</button></li>}
                   <li><a href="/plugins" onClick={() => track('plugins', { from: 'footer' })}>Plugins</a></li>
                   <li><button type="button" onClick={() => { track('tutorials', { from: 'footer' }); switchTab('tutorials') }}>Tutorials</button></li>
                   <li><button type="button" onClick={() => { track('install', { from: 'footer' }); switchTab('install') }}>Install</button></li>
                   <li><button type="button" onClick={() => { track('docs', { from: 'footer' }); switchTab('docs') }}>Docs</button></li>
+                  <li><button type="button" onClick={() => { track('section', { id: 'start', from: 'footer' }); goTo('start') }}>Pricing</button></li>
                   <li><a href="/support" onClick={() => track('support', { how: 'footer' })}>Support</a></li>
                 </ul></div>
                 <div><h4>Project</h4><ul>

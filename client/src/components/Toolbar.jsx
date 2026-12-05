@@ -131,7 +131,7 @@ export function TablePicker({ onPick, rows = 8, cols = 10 }) {
             <button key={i} type="button" aria-label={`${row} × ${col}`}
               onMouseEnter={() => setSize([row, col])} onClick={() => onPick(row, col)}
               style={{ width: 16, height: 16, padding: 0, borderRadius: 2, cursor: 'pointer',
-                border: `1px solid ${on ? 'var(--accent)' : 'var(--border)'}`, background: on ? 'rgba(99,102,241,0.35)' : 'var(--bg-hover)' }} />
+                border: `1px solid ${on ? 'var(--accent)' : 'var(--border)'}`, background: on ? 'var(--accent-wash)' : 'var(--bg-hover)' }} />
           )
         })}
       </div>
@@ -1210,7 +1210,7 @@ export default function Toolbar({
                 <button key={mode} role="radio" aria-checked={linkModal.mode === mode}
                   onClick={() => setLinkModal(prev => ({ ...prev, mode }))}
                   style={{ flex: 1, padding: '5px 8px', borderRadius: 5, border: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 500,
-                    background: linkModal.mode === mode ? 'var(--accent, #6366f1)' : 'none', color: linkModal.mode === mode ? '#fff' : 'var(--text-secondary, #aaa)' }}>
+                    background: linkModal.mode === mode ? 'var(--accent, #1e60ff)' : 'none', color: linkModal.mode === mode ? '#fff' : 'var(--text-secondary, #aaa)' }}>
                   {label}
                 </button>
               ))}
@@ -1254,7 +1254,7 @@ export default function Toolbar({
                 Cancel
               </button>
               <button onClick={submitLink} disabled={linkModal.mode === 'slide' && !slides.some(s => s.id && s.id === linkModal.slideId)}
-                style={{ padding: '6px 14px', borderRadius: 6, border: 'none', background: 'var(--accent, #6366f1)', color: '#fff', cursor: 'pointer', fontSize: 12, fontWeight: 600 }}>
+                style={{ padding: '6px 14px', borderRadius: 6, border: 'none', background: 'var(--accent, #1e60ff)', color: '#fff', cursor: 'pointer', fontSize: 12, fontWeight: 600 }}>
                 {linkModal.isEdit ? 'Update' : 'Insert'}
               </button>
             </div>

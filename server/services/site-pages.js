@@ -132,9 +132,9 @@ const THEME_TOGGLE = `(function () {
 function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], main, styles = '', script = '' }) {
   const links = nav.map(n => {
     if (n === SECTIONS) return sectionsMenu()
-    const { href, text, hide, current, external } = Array.isArray(n) ? { href: n[0], text: n[1], hide: n[2] } : n
-    const cls = hide === 'wide' || hide === 'mid' ? hide : hide ? 'hide' : ''
-    return `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}"${current ? ` aria-current="${esc(current)}"` : ''}${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(text)}</a>`
+    const { href, text, hide, current, external, icon } = Array.isArray(n) ? { href: n[0], text: n[1], hide: n[2] } : n
+    const cls = [hide === 'wide' || hide === 'mid' ? hide : hide ? 'hide' : '', icon ? 'icon' : ''].filter(Boolean).join(' ')
+    return `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}"${current ? ` aria-current="${esc(current)}"` : ''}${external ? ' target="_blank" rel="noopener noreferrer"' : ''}${icon ? ` aria-label="${esc(text)}" title="${esc(text)}">${icon}` : `>${esc(text)}`}</a>`
   })
   return `<!doctype html>
 <html lang="en">
@@ -177,6 +177,7 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
       nav a { padding: 12px 10px; color: var(--text); font-size: 14.5px; font-weight: 500; text-decoration: none; text-underline-offset: 7px; text-decoration-thickness: 2px; white-space: nowrap; }
       nav a:hover { text-decoration: underline; text-decoration-color: var(--edge); }
       nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--red); }
+      nav a.icon { display: inline-grid; place-items: center; }
       /* Hovered, the two eyes' copies of a button move apart */
       .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; font-weight: 600; font-size: 15px; color: var(--text); text-decoration: none; border: 1.5px solid var(--edge); transition: box-shadow 0.15s, background-color 0.15s; }
       .btn:hover { border-color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
@@ -257,6 +258,9 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
 `
 }
 
+// GitHub's mark (lucide's github icon), as the landing page's nav has it
+const GITHUB_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>'
+
 // The landing page's Sections menu (SECTION_LINKS in
 // client/src/pages/LandingPage.jsx): its home tab's sections, by their ids
 // there, which it scrolls to. A <details>, so it needs no script.
@@ -283,7 +287,7 @@ const LANDING_TABS = [
   { href: '/#install', text: 'Install', hide: 'mid' },
   { href: '/#docs', text: 'Docs' },
   { href: '/support', text: 'Support', hide: 'wide' },
-  { href: 'https://github.com/jbirky/parallax-presentations', text: 'GitHub', hide: 'wide', external: true },
+  { href: 'https://github.com/jbirky/parallax-presentations', text: 'GitHub', hide: 'wide', external: true, icon: GITHUB_ICON },
 ]
 const landingTabs = (href, current = 'true') => LANDING_TABS.map(n => (n !== SECTIONS && n.href === href ? { ...n, current } : n))
 const SIGN_IN = ['/sign-in', 'Sign in']

@@ -92,7 +92,7 @@ export default function DiffViewer({ oldPresentation, newPresentation, oldLabel,
     }} onClick={e => { if (e.target === e.currentTarget) onClose() }}>
       <div style={{
         margin: 'auto', width: '90vw', maxWidth: 1000, height: '85vh',
-        background: '#1a1a2e', borderRadius: 12, display: 'flex', flexDirection: 'column',
+        background: 'var(--bg-secondary)', borderRadius: 12, display: 'flex', flexDirection: 'column',
         boxShadow: '0 24px 80px rgba(0,0,0,0.5)', overflow: 'hidden',
       }}>
         {/* Header */}

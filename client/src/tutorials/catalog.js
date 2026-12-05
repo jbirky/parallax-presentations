@@ -547,6 +547,106 @@ export const TUTORIALS = [
       ['AI collaborators', 'tutorials/ai-collaborators'],
     ],
   },
+  {
+    slug: 'plot-import',
+    title: 'Bring in a matplotlib figure',
+    summary: 'Import a figure saved from matplotlib as SVG or PDF, have its layers appear one step at a time, make it fit a dark slide, and annotate its data. Or turn it into a live graph.',
+    minutes: 5,
+    uses: ['matplotlib', 'SVG', 'PDF', 'Steps', 'Annotations', 'Graphs'],
+    cover: 'annotate',
+    steps: [
+      {
+        shot: 'charts',
+        title: 'Open the plot import',
+        where: ['Toolbar', 'Charts ▾', 'Plot from SVG/PDF…'],
+        text: 'Save the figure from matplotlib with savefig as an .svg or a .pdf, not a PNG: a vector file still holds its data. Then choose Plot from SVG/PDF under Charts and pick the file. It also lives at Insert › Charts in the menu bar. You can also drop the file on a slide and choose Edit figure layers… from its right-click menu.',
+        pins: {
+          charts: 'Charts: graphs, charts and figures brought in from files.',
+          plot: 'Reads a matplotlib figure saved as SVG or PDF.',
+        },
+      },
+      {
+        shot: 'read',
+        title: 'See what was read',
+        where: ['Import a plot'],
+        text: 'The figure is read in your browser, and nothing is uploaded until you insert it. The dialog shows the figure with the axes it found outlined, their scales and ranges beneath it, and the layers it found, named from the figure’s legend.',
+        pins: {
+          axes: 'The axes that were read, outlined on the figure.',
+          modes: 'Keep matplotlib’s own drawing, or rebuild the data as a Parallax graph (the last step).',
+          layers: 'Each layer: a line, a set of points or bars, with its error bars and legend entry.',
+        },
+      },
+      {
+        shot: 'steps',
+        title: 'Choose when each layer appears',
+        where: ['Import a plot', 'Layers'],
+        text: 'A layer can appear with the slide, or at a later step as you click through the talk. Here the measurements show first, then what stars and gas alone would give, then the fit with a dark halo. Rename a layer and its legend entry keeps up. Untick a layer to leave it out.',
+        pins: {
+          name: 'The layer’s name, as the editor lists it.',
+          appears: 'The step it appears at, or With the slide.',
+          leaves: 'The step it leaves at, if it shouldn’t stay to the end.',
+          order: 'One a step brings in the layers in the legend’s order. All at once shows them together.',
+        },
+      },
+      {
+        shot: 'look',
+        title: 'Make it fit the slide',
+        where: ['Import a plot', 'Keep the figure as it is'],
+        text: 'On a dark slide, turn on Transparent background so the slide shows through, and switch Axes and text to Dark for white ticks, spines and labels. Layers keep their own colors, so click a black layer’s swatch to draw it in white. Titles and axis labels can be reworded for the talk. The preview shows the figure as it will look.',
+        pins: {
+          clear: 'Leaves out the white behind the figure, as savefig(transparent=True) does.',
+          dark: 'White text and lines, for a dark slide.',
+          color: 'A layer’s color: its markers, error bars and legend entry. ↺ puts it back.',
+          words: 'A title or label, reworded and drawn again in matplotlib’s own font.',
+        },
+      },
+      {
+        shot: 'annotate',
+        title: 'Point at the data',
+        where: ['Import a plot', 'Annotations'],
+        text: 'Choose + Arrow and click a point on the figure: the arrow snaps to the nearest data point. Type its words, then drag them somewhere clear. A ring circles a point and a box marks a range. Each annotation gets a step of its own, after the layers to begin with.',
+        pins: {
+          arrow: 'Words with an arrow to a point. Ring and Box are beside it.',
+          note: 'The annotation, pinned to its point in the data.',
+          row: 'Its words, where it points, and the steps it comes and goes at.',
+        },
+      },
+      {
+        shot: 'slide',
+        title: 'On the slide, a step at a time',
+        where: ['Right-click the figure', 'Edit figure layers…'],
+        text: 'The figure goes on the slide as a group of images, one for each layer, each hidden until its step. As it opens shows the slide as it starts: just the measurements. The file is saved with the figure, so you can rename layers or change their steps, colors and look at any time from the figure’s right-click menu.',
+        pins: {
+          figure: 'The figure: its layers stacked in one group, with the annotations as text and arrows.',
+          edit: 'Opens the same dialog again, to change the layers.',
+        },
+      },
+      {
+        shot: 'graph',
+        title: 'Or make a graph of its data',
+        where: ['Import a plot', 'Make a graph of its data'],
+        text: 'Choose Make a graph of its data and the layers’ data goes into a dataset linked to the talk, plotted by a Parallax graph in the deck’s look. You can point at it, restyle it and change it like any other graph.',
+        pins: {
+          mode: 'A live graph instead of matplotlib’s drawing.',
+          fidelity: 'Exact: points and bars where the file puts them. As drawn: lines through the points matplotlib drew them with.',
+          dataset: 'Where the data goes: a dataset named after the file.',
+        },
+      },
+      {
+        shot: 'graph-slide',
+        title: 'A graph in the deck’s look',
+        where: ['Charts ▾', 'Plot from SVG/PDF…'],
+        text: 'The graph uses the deck’s fonts and the figure’s colors, and its layers still come in one step at a time. Edit Graph… changes anything else, and while presenting you can pan, zoom and hover a curve to read its values.',
+        pins: {
+          graph: 'A Parallax graph of the figure’s data.',
+        },
+      },
+    ],
+    docs: [
+      ['Importing a matplotlib figure', 'tutorials/graphs'],
+      ['AI agents (import_plot)', 'tutorials/ai-agents'],
+    ],
+  },
 ]
 
 export const tutorialBySlug = slug => TUTORIALS.find(t => t.slug === slug) || null

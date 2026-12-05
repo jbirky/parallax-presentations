@@ -38,6 +38,22 @@ describe('the landing page', () => {
     expect(el.querySelector('.lp-support a').getAttribute('href')).toBe('mailto:support@parallax-presentations.com')
   })
 
+  it('on a phone, shows the hero deck’s first slide as a link to it, with no deck loaded', async () => {
+    const before = window.matchMedia
+    window.matchMedia = q => ({ matches: q === '(max-width: 600px)', addEventListener() {}, removeEventListener() {} })
+    try {
+      await mount()
+      const poster = el.querySelector('.lp-hero-poster')
+      expect(poster.getAttribute('href')).toBe('/examples/hero')
+      expect(poster.querySelector('img').getAttribute('src')).toBe('/examples/thumbs/hero.jpg')
+      expect(el.querySelector('.lp-hero iframe')).toBeNull()
+      expect(el.querySelector('.lp-hint')).toBeNull()
+      // If the picture won't load, the deck after all
+      await act(async () => poster.querySelector('img').dispatchEvent(new Event('error')))
+      expect(el.querySelector('.lp-hero iframe').getAttribute('src')).toBe('/examples/hero/deck')
+    } finally { window.matchMedia = before }
+  })
+
   it('swaps the title’s subject in a loop, the old one leaving as the new one comes in', async () => {
     vi.useFakeTimers()
     try {
@@ -64,9 +80,10 @@ describe('the landing page', () => {
     })
     expect(Number(words.style.getPropertyValue('--px'))).toBeGreaterThan(0)
     expect(Number(words.style.getPropertyValue('--py'))).toBeGreaterThan(0)
-    // The section and closing titles' fringed words move too
+    // The closing title's fringed words move too; the sections' titles are plain
     const moving = [...el.querySelectorAll('.lp-parallax')]
-    expect(moving.map(w => w.textContent)).toEqual(['Bayesian statistics.', 'your research', 'serious tools', 'an AI agent', 'your perspective'])
+    expect(moving.map(w => w.textContent)).toEqual(['Bayesian statistics.', 'your perspective'])
+    expect(el.querySelector('#lp-features').textContent).toBe('Slides that work like your research')
     for (const w of moving) expect(w.style.getPropertyValue('--px')).not.toBe('')
     // And the closing mark's red and blue P's (the clip path's red P too), the red twice as far
     const eyes = [...el.querySelectorAll('.lp-cta-mark [data-eye]')]
@@ -261,7 +278,7 @@ describe('the landing page', () => {
     expect(window.location.hash).toBe('#tutorials')
   })
 
-  it('opens the Install tab at #install, and from the nav', async () => {
+  it('opens the Install tab at #install, and from the footer', async () => {
     track.mockClear()
     window.location.hash = '#install'
     await mount()
@@ -271,44 +288,33 @@ describe('the landing page', () => {
     expect(el.querySelector('#lp-install')).toBeNull()
     await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Install').click())
     expect(track).toHaveBeenLastCalledWith('install', { from: 'nav' })
+    expect(el.querySelector('#lp-install')).not.toBeNull()
+    await act(async () => el.querySelector('.lp-nav .lp-logo').click())
+    await act(async () => [...el.querySelectorAll('.lp-footer button')].find(b => b.textContent === 'Install').click())
+    expect(track).toHaveBeenLastCalledWith('install', { from: 'footer' })
     expect(window.location.hash).toBe('#install')
     expect(el.querySelector('#lp-install')).not.toBeNull()
     window.location.hash = ''
   })
 
-  it('jumps to each section from the nav’s Sections menu, from another tab too', async () => {
+  it('has Sections, Templates, Plugins, Tutorials, Install, Docs, Support and GitHub in the nav, and a section comes home from another tab', async () => {
     track.mockClear()
     await mount()
-    const toggle = [...el.querySelectorAll('.lp-menu > button')][0]
-    expect(toggle.getAttribute('aria-label')).toBe('Sections')
-    expect(toggle.querySelector('.lp-menu-label').textContent).toBe('Sections')
-    expect(toggle.getAttribute('aria-expanded')).toBe('false')
-    expect(el.querySelector('[role="menu"]')).toBeNull()
-    await act(async () => toggle.click())
-    expect(toggle.getAttribute('aria-expanded')).toBe('true')
-    const items = [...el.querySelectorAll('[role="menuitem"]')]
-    expect(items.map(b => b.textContent)).toEqual(['Features', 'Examples', 'Compared with other tools', 'How it works', 'AI agents', 'Sign up, self host, or download'])
-    // Every item names a section that's on the page
-    expect(['features', 'examples', 'compare', 'workflow', 'ai', 'start'].every(id => el.querySelector(`#${id}`))).toBe(true)
-    await act(async () => items[4].click())
-    expect(track).toHaveBeenLastCalledWith('section', { id: 'ai', from: 'nav' })
-    expect(el.querySelector('[role="menu"]')).toBeNull()
-
-    // From the docs, it comes back home
+    expect(el.querySelector('.lp-links > .lp-menu')).not.toBeNull()
+    const links = [...el.querySelectorAll('.lp-links > button:not(.lp-theme):not(.lp-signin), .lp-links > a')].map(b => b.textContent || b.getAttribute('aria-label'))
+    expect(links.filter(t => t !== 'Templates')).toEqual(['Plugins', 'Tutorials', 'Install', 'Docs', 'Support', 'GitHub'])
+    // GitHub is its mark, named for screen readers
+    const github = el.querySelector('.lp-links > a.lp-icon-link')
+    expect(github.textContent).toBe('')
+    expect(github.querySelector('svg')).not.toBeNull()
+    // A section from the Sections menu scrolls to it, from the docs too
     await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Docs').click())
-    expect(el.querySelector('#features')).toBeNull()
+    expect(el.querySelector('#start')).toBeNull()
     await act(async () => el.querySelector('.lp-menu > button').click())
-    await act(async () => [...el.querySelectorAll('[role="menuitem"]')][0].click())
-    expect(el.querySelector('#features')).not.toBeNull()
+    await act(async () => [...el.querySelectorAll('.lp-menu-list button')].find(b => b.textContent === 'Sign up, self host, or download').click())
+    expect(track).toHaveBeenLastCalledWith('section', { id: 'start', from: 'nav' })
+    expect(el.querySelector('#start')).not.toBeNull()
     expect(window.location.hash).toBe('')
-
-    // Escape and a click elsewhere close it
-    await act(async () => el.querySelector('.lp-menu > button').click())
-    await act(async () => el.querySelector('[role="menu"]').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
-    expect(el.querySelector('[role="menu"]')).toBeNull()
-    await act(async () => el.querySelector('.lp-menu > button').click())
-    await act(async () => document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })))
-    expect(el.querySelector('[role="menu"]')).toBeNull()
   })
 
   it('opens the docs in place, and comes back to a section', async () => {
@@ -387,11 +393,10 @@ describe('what sets Parallax apart', () => {
     expect(items[1]).toContain('Unlimited collaborators')
     expect(items[2]).toEqual(expect.arrayContaining(['Unlimited presentations', 'Unlimited collaborators']))
     expect(items.flat().join(' ')).not.toMatch(/badge|password links|view counts/)
-    // Pro and Team can't be bought yet: their buttons say so and do nothing
+    // Pro and Team can't be bought yet: they say so in words, with no button
     const ctas = plans.map(p => p.querySelector('.lp-plan-row .lp-btn'))
-    expect(ctas.map(b => b.textContent)).toEqual(['Start free', 'Coming soon', 'Coming soon', 'Talk to us'])
-    expect(ctas.map(b => b.disabled === true)).toEqual([false, true, true, false])
-    await act(async () => { ctas[1].click(); ctas[2].click() })
+    expect(ctas.map(b => b?.textContent ?? null)).toEqual(['Start free', null, null, 'Talk to us'])
+    expect(plans.map(p => p.querySelector('.lp-plan-soon')?.textContent ?? null)).toEqual([null, 'Coming soon', 'Coming soon', null])
     expect(onSignIn).not.toHaveBeenCalled()
     await act(async () => ctas[0].click())
     expect(onSignIn).toHaveBeenCalledTimes(1)
@@ -419,7 +424,7 @@ describe('what sets Parallax apart', () => {
     expect(ways[0].querySelector('pre').textContent).toBe(`${window.location.origin}/mcp`)
     expect(ways.map(w => w.querySelector('a').getAttribute('href'))).toEqual(['#docs/tutorials/ai-access', '#docs/tutorials/ai-collaborators'])
     expect(el.querySelector('.lp-agents-more a').getAttribute('href')).toBe('#docs/tutorials/ai-agents')
-    // The nav's Sections menu leads to it, not a tab of its own
+    // Not a tab of its own
     expect([...el.querySelectorAll('.lp-links button')].map(b => b.textContent)).not.toContain('AI agents')
     // Install the plugin opens the Install tab, where the plugin's card is
     await act(async () => el.querySelector('.lp-agents-more button').click())
@@ -436,12 +441,10 @@ describe('what sets Parallax apart', () => {
     expect(window.location.hash).toBe('')
   })
 
-  it('lists the nav’s tabs in the footer’s Product column', async () => {
+  it('lists the site’s pages in the footer’s Product column, those the nav leaves out too', async () => {
     await mount()
     const product = [...el.querySelectorAll('.lp-footer-cols > div')].find(d => d.querySelector('h4')?.textContent === 'Product')
-    const tabs = [...el.querySelectorAll('.lp-links > button:not(.lp-theme):not(.lp-signin), .lp-links > a')]
-      .map(b => b.textContent).filter(t => t !== 'GitHub')
-    expect([...product.querySelectorAll('li')].map(li => li.textContent)).toEqual(tabs)
+    expect([...product.querySelectorAll('li')].map(li => li.textContent)).toEqual(['Plugins', 'Tutorials', 'Install', 'Docs', 'Pricing', 'Support'])
     expect(product.querySelector('a').getAttribute('href')).toBe('/plugins')
   })
 
@@ -455,6 +458,15 @@ describe('what sets Parallax apart', () => {
     expect([...bib.querySelectorAll('td .lp-compare-answer')].map(a => a.firstChild.textContent)).toEqual(['Yes', 'No', 'No', 'No', 'Yes', 'No'])
     expect(bib.querySelector('td.us .lp-info').getAttribute('aria-label')).toBe('From BibTeX or Zotero')
     expect(bib.querySelectorAll('td')[1].querySelector('.lp-info')).toBeNull()
+    // Six rows at first, then all of them
+    const rows = () => [...el.querySelectorAll('.lp-compare tbody tr th')].map(th => th.textContent)
+    expect(rows()).toEqual(['Visual editor', 'LaTeX math', 'Citations from BibTeX', 'Charts from live data', 'Interactive graphs and diagrams', 'Open source, runs on your server'])
+    const more = el.querySelector('.lp-compare-more')
+    expect(more.textContent).toBe('Compare all 11 features')
+    await act(async () => more.click())
+    expect(rows()).toHaveLength(11)
+    expect(more.getAttribute('aria-expanded')).toBe('true')
+    expect(more.textContent).toBe('Fewer features')
     // What it imports and exports, under the table rather than a row of it
     expect(el.querySelector('#compare tbody').textContent).not.toMatch(/Export to PowerPoint/)
     expect([...el.querySelectorAll('.lp-formats dt')].map(dt => dt.textContent)).toEqual(['Imports', 'Exports'])

@@ -75,7 +75,15 @@ docker compose up -d
 
 Then open <http://localhost:3002>.
 
-**Desktop app:** installers for Linux (`.deb`, `.rpm`, AppImage), macOS (Apple silicon) and Windows are on the [Releases page](https://github.com/jbirky/parallax-presentations/releases/latest).
+**Desktop app**, the latest release (every version is on the [Releases page](https://github.com/jbirky/parallax-presentations/releases)):
+
+| Platform | Download |
+|---|---|
+| macOS (Apple silicon) | [Parallax-arm64.dmg](https://github.com/jbirky/parallax-presentations/releases/latest/download/Parallax-arm64.dmg) · [.zip](https://github.com/jbirky/parallax-presentations/releases/latest/download/Parallax-arm64-mac.zip) |
+| Windows | [Parallax-Setup.exe](https://github.com/jbirky/parallax-presentations/releases/latest/download/Parallax-Setup.exe) |
+| Linux, Debian and Ubuntu | [parallax_amd64.deb](https://github.com/jbirky/parallax-presentations/releases/latest/download/parallax_amd64.deb) |
+| Linux, Fedora and RHEL | [parallax.x86_64.rpm](https://github.com/jbirky/parallax-presentations/releases/latest/download/parallax.x86_64.rpm) |
+| Linux, any distribution | [Parallax-x86_64.AppImage](https://github.com/jbirky/parallax-presentations/releases/latest/download/Parallax-x86_64.AppImage) |
 
 **From source** (Node.js 22):
 

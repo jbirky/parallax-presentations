@@ -377,7 +377,7 @@ export default function KineticTextModal({ onInsert, onClose, slideW = 960, slid
                     if (e.key === 'Tab') { e.preventDefault(); const s = e.target.selectionStart; const val = e.target.value; setCustomCode(val.substring(0, s) + '  ' + val.substring(e.target.selectionEnd)); setTimeout(() => { e.target.selectionStart = e.target.selectionEnd = s + 2 }, 0) }
                   }}
                   spellCheck={false}
-                  style={{ flex: 1, minHeight: 180, padding: '10px 14px', background: '#1a1a2e', border: 'none', color: '#e0e0e0', fontFamily: "'Fira Code', 'JetBrains Mono', monospace", fontSize: 12, lineHeight: 1.5, resize: 'none', outline: 'none' }}
+                  style={{ flex: 1, minHeight: 180, padding: '10px 14px', background: '#1f1f22', border: 'none', color: '#ecebe6', fontFamily: "'Fira Code', 'JetBrains Mono', monospace", fontSize: 12, lineHeight: 1.5, resize: 'none', outline: 'none' }}
                 />
                 <div style={{ padding: '6px 14px', borderTop: '1px solid var(--border, #333)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{ fontSize: 10, color: 'var(--text-muted, #888)' }}>Full HTML/CSS/JS — write your own animation</span>

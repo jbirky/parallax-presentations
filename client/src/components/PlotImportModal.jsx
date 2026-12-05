@@ -36,7 +36,7 @@ const DARK_CHECKERS = 'repeating-conic-gradient(#3f3f46 0% 25%, #18181b 0% 50%) 
 const NOTE_KINDS = { arrow: 'Arrow', ring: 'Ring', box: 'Box' }
 const LABEL_KINDS = { title: 'Title', xlabel: 'x-axis label', ylabel: 'y-axis label', ylabel2: 'Right y-axis label', xlabel2: 'Top x-axis label', suptitle: 'Figure title' }
 const STEPS = Array.from({ length: 20 }, (_, i) => i + 1)
-const fmt = v => (!isFinite(v) ? '—' : Math.abs(v) >= 1e5 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(2).replace('-', '−') : String(+v.toPrecision(4)).replace('-', '−'))
+const fmt = v => (!isFinite(v) ? '—' : Math.abs(v) >= 1e5 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(2).replace(/-/g, '−') : String(+v.toPrecision(4)).replace(/-/g, '−'))
 
 function describe(layer) {
   const n = layer.data.x.filter(v => isFinite(v)).length
