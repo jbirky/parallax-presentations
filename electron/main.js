@@ -1,4 +1,5 @@
-const { app, BrowserWindow, shell, dialog, session } = require('electron')
+const { app, BrowserWindow, Menu, shell, dialog, session } = require('electron')
+const { menuTemplate, wordsFor } = require('./menu')
 const path = require('path')
 const net = require('net')
 
@@ -108,6 +109,29 @@ app.on('web-contents-created', (event, contents) => {
   })
 })
 
+// The menu in the app's language: the one picked in Parallax (its
+// parallax_locale cookie), else the system's; rebuilt when a pick changes it
+let menuLocale = null
+function setMenu(code) {
+  const locale = code || app.getLocale()
+  if (locale === menuLocale) return
+  menuLocale = locale
+  Menu.setApplicationMenu(Menu.buildFromTemplate(menuTemplate(locale, {
+    // In a window of its own, so an open editor keeps its place
+    openDocs: () => {
+      const docs = new BrowserWindow({ width: 1100, height: 800, title: 'Parallax', icon: path.join(__dirname, 'icon.png'), webPreferences: { nodeIntegration: false, contextIsolation: true } })
+      docs.loadURL(`http://localhost:${activePort}/#docs`)
+    },
+    reportProblem: () => shell.openExternal('https://github.com/jbirky/parallax-presentations/issues/new'),
+  })))
+}
+async function menuFromCookie() {
+  try {
+    const [c] = await session.defaultSession.cookies.get({ url: `http://localhost:${activePort}`, name: 'parallax_locale' })
+    setMenu(c?.value)
+  } catch { setMenu(null) }
+}
+
 // Only what the editor uses (copying, fullscreen presenting, and pointer lock
 // for 3D embeds); a camera, microphone, location and the rest are refused
 const ALLOWED_PERMISSIONS = new Set(['clipboard-sanitized-write', 'clipboard-read', 'fullscreen', 'pointerLock'])
@@ -115,11 +139,17 @@ const ALLOWED_PERMISSIONS = new Set(['clipboard-sanitized-write', 'clipboard-rea
 app.whenReady().then(async () => {
   session.defaultSession.setPermissionRequestHandler((contents, permission, callback) => callback(ALLOWED_PERMISSIONS.has(permission)))
   session.defaultSession.setPermissionCheckHandler((contents, permission) => ALLOWED_PERMISSIONS.has(permission))
+  setMenu(null)
+  session.defaultSession.cookies.on('changed', (event, cookie, cause, removed) => {
+    if (cookie.name === 'parallax_locale') setMenu(removed ? null : cookie.value)
+  })
   try {
     await startBackend()
+    await menuFromCookie()
     createWindow()
   } catch (err) {
-    dialog.showErrorBox('Startup Error', `Failed to start: ${err.message}`)
+    const t = wordsFor(app.getLocale())
+    dialog.showErrorBox(t('startupError'), t('startupFailed', { message: err.message }))
     app.quit()
   }
 
