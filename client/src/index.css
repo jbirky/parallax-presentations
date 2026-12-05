@@ -218,6 +218,24 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 .home-page .btn-ghost, .home-page .btn-icon, .admin-page .btn-ghost, .admin-page .btn-icon { border-radius: 0; }
 .home-page .btn-icon.active { background: var(--text-primary); color: var(--bg-primary); }
 .home-page .home-content { padding: 36px clamp(16px, 3vw, 40px); }
+/* Graph paper behind the dashboard: fine lines every 24px, heavier ones
+   every 120px, faint in the page's paper (or ink, in light), scrolling with
+   what's on it. Cards and panels sit on it, opaque. */
+.home-page { --hp-grid-minor: rgba(236, 235, 230, 0.035); --hp-grid-major: rgba(236, 235, 230, 0.075); }
+[data-theme="light"] .home-page { --hp-grid-minor: rgba(31, 31, 34, 0.045); --hp-grid-major: rgba(31, 31, 34, 0.09); }
+.home-page .home-content {
+  background-color: var(--bg-primary);
+  background-image:
+    linear-gradient(var(--hp-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hp-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--hp-grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hp-grid-minor) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  /* from the content's edge, so the lines meet the cards' */
+  background-origin: content-box;
+  background-position: -1px -1px;
+  background-attachment: local;
+}
 .home-page .home-content h2 { font: 800 24px/1.15 var(--hp-display); letter-spacing: -0.02em; text-transform: none; color: var(--text-primary); }
 .home-page .deck-crumb { border-radius: 0; font: 800 24px/1.15 var(--hp-display); letter-spacing: -0.02em; text-transform: none; color: var(--text-muted); }
 .home-page .deck-crumb.current { color: var(--text-primary); }
