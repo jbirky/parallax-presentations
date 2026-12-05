@@ -1,0 +1,962 @@
+{
+  "_review": [
+    "*"
+  ],
+  "harmonics": {
+    "source": {
+      "single": "単一",
+      "sum": "和",
+      "cap": "キャップ",
+      "sky": "ランダムな天球"
+    },
+    "partAuto": "値：実数なら符号付き、複素数なら位相で色分け",
+    "view": {
+      "lobes": "ローブ",
+      "sphere": "球",
+      "sphereTitle": "f で色付けした単位球",
+      "shape": "形状",
+      "map": "地図",
+      "mapTitle": "モルワイデ図法または正距円筒図法の地図",
+      "table": "表",
+      "tableTitle": "ある ℓ までのすべての調和関数"
+    },
+    "motion": {
+      "none": "静止",
+      "spin": "回転",
+      "wave": "波",
+      "waveTitle": "e^(−iωt) を掛けます：複素調和関数は進行波、実調和関数は定在波になります"
+    },
+    "norm": {
+      "orthonormal": "正規直交（物理学）",
+      "4pi": "4π（測地学）",
+      "schmidt": "シュミット準正規化（地磁気学）",
+      "unnormalized": "正規化なし"
+    },
+    "build": {
+      "m": "この ℓ の各 m",
+      "l": "ℓ = 0, 1, … からこの ℓ まで",
+      "band": "帯域制限 1, 2, 4, …（キャップまたは天球）",
+      "terms": "和を 1 項ずつ"
+    },
+    "stepDown": "{name} を下げる",
+    "stepUp": "{name} を上げる",
+    "copyFailed": "コピーできませんでした：{message}",
+    "err": {
+      "band": "帯域制限にはキャップかランダムな天球が必要です。",
+      "terms": "1 項ずつ表示するには、解釈できる和が必要です。",
+      "one": "それでは図が 1 枚しかできません。"
+    },
+    "startFrom": "開始点",
+    "startingPoint": "開始点…",
+    "editingStep": "ステップ {n} を編集中",
+    "editingStart": "開始時を編集中",
+    "function": "関数",
+    "atChar": "{error}（{pos} 文字目）",
+    "readsAs": "解釈",
+    "sumNote": "Y(ℓ,m) は下の形式に従います。Y_ℓ^m は複素、Y_{ℓ,m} や p_x、d_{xy}、d_z2 などの名前は実です。係数には i、sqrt、pi を使えます。",
+    "form": "形式",
+    "complex": "複素 Yₗᵐ",
+    "real": "実（軌道）",
+    "radius": "半径 α",
+    "seed": "シード {seed}",
+    "newDraw": "再抽選",
+    "show": "表示",
+    "viewLabel": "表示方法",
+    "amplitude": "振幅 ε",
+    "plate": "正距円筒図法",
+    "eastLeft": "天球図のように経度を左向きに増やす",
+    "upTo": "ℓ の上限 =",
+    "eachAs": "各表示",
+    "aSphere": "球",
+    "motionLabel": "動き",
+    "speed": "速度",
+    "nodes": "節線（球、形状、地図）",
+    "axes": "座標軸",
+    "key": "カラーキー",
+    "label": "ラベル",
+    "formula": "名前と式",
+    "colors": "配色",
+    "dark": "暗いスライド用",
+    "light": "明るいスライド用",
+    "conventions": "規約",
+    "cs": "コンドン–ショートレー位相 (−1)<sup>m</sup>",
+    "convNote": "θ は +z から、φ は +x から測ります。これらは式と和の各項の重みを変えますが、単一の調和関数はどちらでも収まるように拡大縮小して描きます。実調和関数では位相によらず p_x の正のローブを +x 側に保ちます。",
+    "normalized": "：正規化済み。",
+    "capNote": "{count} 項。端の波打ちはギブス現象で、ℓ が大きくなると幅は狭まりますが高さは変わりません。",
+    "skyNote": "ガウス分布の a_ℓm、Cℓ ∝ ℓ^−{slope}、2 ≤ ℓ ≤ {lmax}。ℓ の最大値を上げると、既存の構造を動かさずに細部が加わります。",
+    "tableNoteReal": "ℓ ≤ {max} のすべての実調和関数：{count} 枚の図。",
+    "tableNoteComplex": "ℓ ≤ {max} のすべての複素調和関数：{count} 枚の図。",
+    "copyPython": "Python をコピー",
+    "copyTex": "TeX をコピー",
+    "stepAngle": "ステップ {n} の角度",
+    "startAngle": "開始時の角度",
+    "keepTitle": "現在回転させている角度から始めます",
+    "keepFirst": "先にキャンバス上で回転させてください",
+    "keep": "この視点を保持",
+    "resetView": "視点をリセット",
+    "steps": "ステップ",
+    "step": "ステップ {n}",
+    "startTitle": "スライドが開いたときの図",
+    "start": "開始時",
+    "captionPlaceholder": "このステップのキャプション",
+    "addStepTitle": "このステップの後に、同じ図を表示する新しいステップ",
+    "addStep": "ステップを追加",
+    "earlier": "前へ",
+    "later": "後へ",
+    "removeStep": "このステップを削除",
+    "wrote": {
+      "one": "開始時と {count} ステップを作成しました。",
+      "other": "開始時と {count} ステップを作成しました。"
+    },
+    "buildUp": "段階的に作る…",
+    "firstStep": "最初のステップの開始位置",
+    "dragNote": "選択後のキャンバス上と発表中に、ドラッグで回転できます。ステップを進めると次の図へモーフィングします。"
+  },
+  "periodic": {
+    "show": {
+      "all": "周期表全体",
+      "periods-1-4": "第 1～4 周期",
+      "main-group": "典型元素（s ブロックと p ブロック）",
+      "periods-1-3": "第 1～3 周期、典型元素",
+      "element": "1 元素のカード"
+    },
+    "card": {
+      "gap": "遷移金属の上の空白",
+      "side": "表の横"
+    },
+    "colorBy": {
+      "category": "分類",
+      "block": "ブロック（s, p, d, f）",
+      "state": "298 K での状態"
+    },
+    "tileText": {
+      "auto": "名前（ヒートマップでは値）",
+      "mass": "原子量",
+      "valence": "価電子",
+      "none": "なし"
+    },
+    "view": {
+      "boxes": "軌道の箱",
+      "shells": "ボーアの電子殻",
+      "clouds": "電子雲",
+      "none": "表示しない"
+    },
+    "group3": {
+      "gap": "Sc、Y、続いて 57–71 と 89–103",
+      "la": "Sc、Y、La、Ac",
+      "lu": "Sc、Y、Lu、Lr（IUPAC 2021）"
+    },
+    "hl": {
+      "none": "なし",
+      "group": "族",
+      "period": "周期",
+      "block": "ブロック",
+      "category": "分類",
+      "state": "状態",
+      "z": "元素"
+    },
+    "asAtRest": "通常時と同じ",
+    "heatMap": "ヒートマップ",
+    "elementPlaceholder": "Fe または 26",
+    "elementTitle": "元素記号または原子番号",
+    "blockOption": "{block} ブロック",
+    "symbolsTitle": "元素記号または原子番号（カンマ区切り）",
+    "groupsTitle": "第 1～18 族（カンマ区切り）",
+    "periodsTitle": "第 1～7 周期（カンマ区切り）",
+    "step": "ステップ {n}",
+    "slideStep": "· スライドのステップ {n}",
+    "earlier": "前へ",
+    "later": "後へ",
+    "removeStep": "このステップを削除",
+    "highlight": "強調",
+    "pinTitle": "このステップでカードに表示して固定する元素",
+    "pin": "固定",
+    "trendArrows": "傾向の矢印",
+    "colorByLabel": "色分け",
+    "showLabel": "表示範囲",
+    "cardTitle": "空白があるのは周期表全体と第 1～4 周期だけです。それ以外ではカードは横に置かれます",
+    "cardLabel": "カード",
+    "restTitle": "誰かがタイルを指すまで、および PDF でカードに表示するもの",
+    "rest": "通常時のカード表示",
+    "doubleClick": "またはキャンバス上のタイルをダブルクリックします。",
+    "electronsAs": "電子の表示",
+    "tilesShow": "タイルの表示",
+    "group3Title": "スカンジウムとイットリウムの下に置く元素",
+    "group3Label": "第 3 族",
+    "colors": "配色",
+    "dark": "暗いスライド用",
+    "light": "明るいスライド用",
+    "showCore": "内殻電子を表示",
+    "labels": "族と周期の番号",
+    "legend": "凡例",
+    "source": "カードに「Data: PubChem」",
+    "highlightRest": "通常時の強調",
+    "arrowsTitle": "上端と側面に、性質が増す向きを示す矢印",
+    "arrowsRest": "通常時の傾向の矢印",
+    "steps": "ステップ",
+    "addStep": "ステップを追加",
+    "firstStep": "最初のステップの開始位置",
+    "note": "発表中は、タイルを指すとカードに表示され、クリックで固定されます。{key} で解除します。キャンバスでは選択後に表示されます。"
+  },
+  "equation": {
+    "style": {
+      "callout": "吹き出し",
+      "brace": "括弧",
+      "sentence": "文"
+    },
+    "anyColor": "任意の色",
+    "badName": "項の名前には文字、数字、-、_ を使え、文字で始まる必要があります。「{name}」は条件を満たしません。",
+    "cantWrap": "その部分だけでは項にできません。もう一度クリックすると周囲も選択します。",
+    "selectWords": "先に文中の語句を選択してから、それが説明する項をクリックしてください。",
+    "untitled": "無題の項",
+    "before": "前",
+    "allTerms": "すべての項",
+    "title": "インタラクティブ数式",
+    "howTo": "使い方",
+    "equation": "数式",
+    "syntax": "項は <code>{syntax}</code> と書きます。ソースの一部を選択すると、描画側でも選択されます。",
+    "terms": "項",
+    "termsCount": "項（{count}）",
+    "noTerms": "まだ項がありません。右側の数式の一部をクリックし、<b>項にする</b> をクリックしてください。",
+    "colorOf": "{name} の色",
+    "stepTitle": "色が付くスライドのステップ",
+    "labelPlaceholder": "ラベル（例：尤度）",
+    "label": "ラベル",
+    "notePlaceholder": "意味（ラベルと一緒に表示）",
+    "explanation": "説明",
+    "earlier": "前へ",
+    "moveEarlier": "前へ移動",
+    "later": "後へ",
+    "moveLater": "後へ移動",
+    "removeTitle": "項を削除（数式は残ります）",
+    "removeTerm": "項を削除",
+    "labels": "ラベル",
+    "labelStyle": "ラベルのスタイル",
+    "calloutHint": "項を枠で囲み、ラベルと説明へ線を引きます。",
+    "braceHint": "項の下（または上）に括弧を付け、ラベルと説明を添えます。",
+    "sentenceHint": "数式の下に文を置き、語句をそれが説明する項の色で表示します。",
+    "sentencePlaceholder": "数式を言葉で説明",
+    "linkTo": "選択した語句のリンク先：",
+    "linkSyntax": "リンクした語句は <code>{syntax}</code> と書きます。",
+    "presenting": "発表中",
+    "howShown": "項の見せ方",
+    "steps": "1 ステップに 1 項ずつ色付け（→ またはクリック）",
+    "hover": "ポインターを重ねた項に色付け",
+    "both": "両方",
+    "firstAt": "最初の項の開始ステップ",
+    "firstAtTitle": "スライドのステップ（フラグメントも数えます）",
+    "showAll": "最後にすべての項を色付けするステップを追加",
+    "keepTinted": "前の項を薄く色付けしたままにする",
+    "box": "ボックス",
+    "boxNote": "ラベルはボックスの外にはみ出せます。プレビューの破線がその境界です。",
+    "mode": "モード",
+    "selectTerms": "項を選択",
+    "selectHint": "数式の一部をクリックして選択します。もう一度クリックすると周囲も選択し、ドラッグで複数の部分を選択できます。",
+    "hoverHint": "項を指してホバーを試せます。",
+    "termCount": {
+      "one": "{count} 項。別の部分を選択して追加するか、項をクリックして編集します。",
+      "other": "{count} 項。別の部分を選択して追加するか、項をクリックして編集します。"
+    },
+    "nothing": "何も選択されていません。",
+    "isTerm": "は項です。左側で編集してください。",
+    "selected": "選択中",
+    "makeTerm": "項にする",
+    "step": "ステップ",
+    "palette": {
+      "cat": {
+        "greek": "ギリシャ文字",
+        "operators": "演算子",
+        "relations": "関係",
+        "arrows": "矢印",
+        "functions": "関数",
+        "accents": "アクセント",
+        "structures": "構造",
+        "misc": "その他"
+      },
+      "desc": {
+        "fraction": "分数",
+        "sqrt": "平方根",
+        "nthRoot": "n 乗根",
+        "superscript": "上付き",
+        "subscript": "下付き",
+        "sum": "総和",
+        "integral": "積分",
+        "product": "総乗",
+        "parentheses": "丸括弧",
+        "brackets": "角括弧",
+        "braces": "波括弧",
+        "abs": "絶対値",
+        "matrix": "行列",
+        "cases": "場合分け",
+        "dotsCenter": "中点リーダー",
+        "dotsVertical": "縦の点",
+        "text": "数式内のテキスト"
+      },
+      "titled": "{desc}：{latex}"
+    }
+  },
+  "mathGrid": {
+    "preset": {
+      "cartesian": "直交座標",
+      "polar": "極座標",
+      "waveMesh": "波のメッシュ",
+      "logPolar": "対数極座標",
+      "perspective": "透視",
+      "gravityWell": "重力井戸",
+      "saddle": "鞍点",
+      "spiral": "らせん",
+      "diamond": "ひし形",
+      "sinusoidal": "正弦波"
+    },
+    "invalid": "無効な式",
+    "noPoints": "有効な点がありません",
+    "title": "数式グリッド",
+    "presets": "プリセット",
+    "min": "{v} 最小",
+    "max": "{v} 最大",
+    "lines": "{v} の線数",
+    "showLines": "{v} 線",
+    "bg": "背景",
+    "dark": "ダーク",
+    "slate": "スレート",
+    "white": "白",
+    "black": "黒",
+    "available": "使用可能：{list}",
+    "enterValid": "有効な式を入力してください"
+  },
+  "imageViewer": {
+    "modeNote": {
+      "zoom": "1 枚の画像を拡大・移動して見ます。",
+      "slider": "2 枚を同じ位置に重ね、間の仕切りをドラッグします。",
+      "fade": "2 枚目が 1 枚目の上にフェードインします。",
+      "side": "並べて表示し、一緒にズーム・移動します。"
+    },
+    "mode": {
+      "zoom": "ズーム",
+      "slider": "スライダー",
+      "fade": "フェード",
+      "side": "左右に並べる"
+    },
+    "loadFailed": "その画像を読み込めませんでした。",
+    "uploadFailed": "画像をアップロードできませんでした：{message}",
+    "needHttps": "アドレスは https:// で始めてください。",
+    "discard": "この画像ビューアーへの変更を破棄しますか？",
+    "first": "1 枚目の画像",
+    "second": "2 枚目の画像",
+    "sizePx": "{w} × {h} px",
+    "sizeUnknown": "サイズ不明",
+    "tiles": "、IIIF タイル",
+    "removeSecond": "2 枚目の画像を削除",
+    "replace": "置き換え…",
+    "upload": "アップロード…",
+    "address": "{name} のアドレス",
+    "addressPlaceholder": "または画像か IIIF のアドレス",
+    "use": "使用",
+    "labelOf": "{name} のラベル",
+    "labelBefore": "画像上のラベル（例：Before）",
+    "labelAfter": "画像上のラベル（例：After）",
+    "altOf": "{name} の代替テキスト",
+    "altPlaceholder": "代替テキスト：写っているもの",
+    "title": "画像ビューアー",
+    "previewHint": "{next} または {space} で次のステップ、{back} で戻る、{esc} で編集に戻ります。",
+    "editHint": "スクロールでズーム、ドラッグで移動、ダブルクリックで拡大します。",
+    "startHint": "まず画像を用意します：アップロードするか、アドレスを貼り付けてください。",
+    "backToEditing": "編集に戻る",
+    "previewSteps": "ステップをプレビュー",
+    "howTo": "使い方",
+    "prevStep": "前のステップ",
+    "nextStep": "次のステップ",
+    "stepOf": "ステップ {n} / {total}",
+    "noSteps": "ステップはまだありません。右側で視点を追加してください。",
+    "compare": "比較",
+    "direction": "方向",
+    "leftRight": "左右",
+    "topBottom": "上下",
+    "lineUp": "2 枚目を 1 枚目に合わせる",
+    "alignRight": "右へ、%",
+    "alignDown": "下へ、%",
+    "alignSize": "サイズ、%",
+    "startsAt": "開始時の視点",
+    "useView": "この視点を使う",
+    "goThere": "移動（{zoom}）",
+    "goThereTitle": "移動",
+    "views": "ステップごとの視点",
+    "viewsHint": "スライドをクリックするたびに次の視点へ移動します。画像を目的の位置に動かし（現在 {zoom}）、追加してください。",
+    "setNowTitle": "現在の視点に設定",
+    "setNow": "視点 {n} を現在の視点に設定",
+    "moveUp": "視点 {n} を上へ",
+    "moveDown": "視点 {n} を下へ",
+    "deleteView": "視点 {n} を削除",
+    "caption": "視点 {n} のキャプション",
+    "captionPlaceholder": "キャプション（任意）",
+    "addView": "この視点を追加",
+    "firstAt": "最初のスライドのステップ",
+    "presenting": "発表中",
+    "controls": "ズームボタン",
+    "minimap": "拡大中に小さな全体図",
+    "zoomsTo": "最大拡大率",
+    "maxSharp": "鮮明に見える限界まで（最低 8×）",
+    "background": "背景",
+    "backgroundColor": "背景色"
+  },
+  "music": {
+    "syntax": [
+      "タイトルと作曲者",
+      "拍子（C は 4/4 拍子、C| は 2/2 拍子）",
+      "記号なしの音符の長さ：ここでは 8 分音符",
+      "演奏用のテンポ（Q:\"Allegro\" 1/4=120 も可）",
+      "調。ヘッダーの最後に書きます。bass、alto、tenor を付けると音部記号になります",
+      "中央のドから上の音。C, は低く、c' は高くなります",
+      "シャープ、フラット、ナチュラル",
+      "2 倍、半分、1.5 倍。A は付点、B は短く",
+      "休符。Z は 1 小節分の休み",
+      "和音。上にコードネーム",
+      "タイ、スラー、3 連符",
+      "小節線、反復記号、括弧",
+      "スタッカート、アクセント、フェルマータ（テヌート、トリルも）",
+      "強弱記号とクレッシェンドの松葉（ディミヌエンドは !>(!）",
+      "歌詞。上の行の下に、1 音符に 1 音節",
+      "独立した譜表。行頭の [V:RH] でその譜表に書きます"
+    ],
+    "discard": "この楽譜への変更を破棄しますか？",
+    "replaceTemplate": "この楽譜をテンプレートで置き換えますか？",
+    "copyFailed": "コピーできませんでした：{message}",
+    "previewHint": "{next} または {space} で次のステップ、{back} で戻る、{esc} で編集に戻ります。",
+    "measures": {
+      "one": "{count} 小節",
+      "other": "{count} 小節"
+    },
+    "onStaves": "{staves} 段の譜表に {measures}",
+    "hint": "{measures}。ABC 記譜法なので、ABC 曲集の曲をそのまま貼り付けられます。",
+    "title": "楽譜",
+    "templateLabel": "テンプレートから始める",
+    "startFrom": "テンプレート…",
+    "stop": "停止",
+    "play": "再生",
+    "backToEditing": "編集に戻る",
+    "previewBuild": "表示順をプレビュー",
+    "howTo": "使い方",
+    "abc": "ABC 記譜法",
+    "syntaxTitle": "記法",
+    "syntaxNote": "空白を入れずに続けて書いた音符は連桁になります。楽譜の 1 行が楽譜の 1 段になります。装飾音は読み込まれますが省かれます。",
+    "prevStep": "前のステップ",
+    "nextStep": "次のステップ",
+    "stepOf": "ステップ {n} / {total}",
+    "atOnce": "すべてが一度に表示されます。表示順は右側で選びます。",
+    "colors": "配色",
+    "dark": "暗いスライド用",
+    "light": "明るいスライド用",
+    "played": "演奏中の音符はオレンジ色に光ります。",
+    "noteNames": "音名",
+    "justNotes": "音符のみ。",
+    "namesHint": "各音符の下に、シャープやフラットを含めて表示します。読譜の指導用です。",
+    "steps": "ステップ",
+    "build": "表示順",
+    "allAtOnce": "一度にすべて",
+    "byMeasure": "小節ごと",
+    "byLine": "段ごと",
+    "wholeScore": "スライドが開くと楽譜全体が表示されます。",
+    "stepsMeasure": {
+      "one": "{count} ステップ：クリックごとに、すべての譜表で 1 小節ずつ表示されます。",
+      "other": "{count} ステップ：クリックごとに、すべての譜表で 1 小節ずつ表示されます。"
+    },
+    "stepsLine": {
+      "one": "{count} ステップ：クリックごとに、すべての譜表で 1 段ずつ表示されます。",
+      "other": "{count} ステップ：クリックごとに、すべての譜表で 1 段ずつ表示されます。"
+    },
+    "dimPast": "前のステップを薄くする",
+    "presenting": "発表中",
+    "player": "楽譜に再生ボタン",
+    "playerHint": "発表中にクリックすると、楽譜をそのテンポ（Q:）で再生し、各音符が鳴るたびに光ります。反復記号と括弧は書かれたとおりに演奏します。",
+    "copy": "コピー",
+    "copyHint": "ABC は MuseScore（ABC インポートを使用）、EasyABC、abcjs で開けます。"
+  },
+  "poll": {
+    "title": "タイトル",
+    "market": "市場",
+    "question": "質問",
+    "answerWith": "回答形式",
+    "kind": {
+      "choice": "選択肢から選ぶ",
+      "number": "数値",
+      "rating": "評価",
+      "words": "単語（ワードクラウド）",
+      "qa": "質問（Q&A）",
+      "market": "市場ゲーム"
+    },
+    "scale": "スケール",
+    "range": "{min}～{max}",
+    "lowEnd": "最低の端",
+    "lowPlaceholder": "まったくない",
+    "highEnd": "最高の端",
+    "highPlaceholder": "とても",
+    "wordsEach": "1 人が送れる単語数",
+    "approveWords": "単語を承認してから表示",
+    "reviewNote": "ライブ発表中は、赤い ライブ バーの <b>確認</b> から、あなただけが見るページをこのコンピューターかスマートフォンで開けます。",
+    "approveQuestions": "質問を承認してから表示",
+    "qaNote": "どこかのスライドに Q&A があると、ライブ発表の間ずっと、スマートフォンから質問の投稿と賛成票ができます。このスライドには賛成票の多い質問が表示されます。承認は赤い ライブ バーの <b>確認</b> で行います。使われる Q&A は 1 つ、デッキの最初のものです。",
+    "lowestValue": "最小値",
+    "highestValue": "最大値",
+    "before": "前",
+    "beforeNumber": "数値の前",
+    "after": "後",
+    "afterNumber": "数値の後",
+    "marketNote": "各スマートフォンは、この範囲の非公開の価値またはコストを持つ買い手か売り手になり、取引したい価格を送ります。次のラウンドを行うにはスライドを複製してください。",
+    "lowest": "最低",
+    "highest": "最高",
+    "correctQuiz": "正解（クイズにします）",
+    "correctAnswer": "正解",
+    "outside": "正解が範囲外のため、使われません。",
+    "graphTitle": "このスライドの後に、回答をグラフに並べた新しいスライド",
+    "graph": "回答のグラフを追加",
+    "answers": "回答",
+    "correct": "正解",
+    "answer": "回答 {letter}",
+    "removeAnswer": "回答 {letter} を削除",
+    "isCorrect": "回答 {letter} が正解",
+    "goesTo": "回答 {letter} の移動先",
+    "nowhere": "なし",
+    "deletedSlide": "削除されたスライド",
+    "addAnswer": "回答を追加",
+    "branching": "回答で次のスライドを選ぶ",
+    "multiple": "複数選択を許可",
+    "showVotes": "票の表示",
+    "live": "届くたびに",
+    "closed": "投票終了時",
+    "textSize": "文字サイズ",
+    "firstStep": "最初のステップ",
+    "closesAt": "終了するステップ",
+    "liveMarket": "<b>ライブ発表</b>（クラウド版）では、聴衆がスマートフォンで回答します。クリック {step} で市場を閉じて価格を表示し、クリック {next} で本当の価値とコストを表示します。各スライドで出題されるのは最初のアンケートだけです。",
+    "liveGoTo": "<b>ライブ発表</b>（クラウド版）では、聴衆がスマートフォンで回答します。クリック {step} で投票を締め切り、クリック {next} で最多得票の回答のスライドへ移動します。それ以外の発表方法では、回答をクリックするとそのスライドへ移動します。各スライドで出題されるのは最初のアンケートだけです。",
+    "liveQuiz": "<b>ライブ発表</b>（クラウド版）では、聴衆がスマートフォンで回答します。クリック {step} で投票を締め切り、クリック {next} で正解を表示します。それ以外の発表方法では、クリック {step} で正解を表示します。各スライドで出題されるのは最初のアンケートだけです。",
+    "livePlain": "<b>ライブ発表</b>（クラウド版）では、聴衆がスマートフォンで回答します。クリック {step} で投票を締め切ります。それ以外の発表方法では、スライドに質問と回答方法が表示されます。各スライドで出題されるのは最初のアンケートだけです。",
+    "results": {
+      "answers": {
+        "one": "回答 {count} 件",
+        "other": "回答 {count} 件"
+      },
+      "correctAnswer": "正解",
+      "notReviewed": "未確認",
+      "status": {
+        "answered": "回答済み",
+        "hidden": "非表示"
+      },
+      "noAnswers": "回答はありません。",
+      "trades": {
+        "one": "取引 {count} 件",
+        "other": "取引 {count} 件"
+      },
+      "market": "買い手 {buyers} 人、売り手 {sellers} 人 · {trades}",
+      "marketAt": "買い手 {buyers} 人、売り手 {sellers} 人 · <b>{price}</b> で{trades}",
+      "equilibrium": "本当の価値とコストでは：{price} で{trades}",
+      "efficiency": " · 市場は可能な利益の {percent}% を実現しました",
+      "number": "中央値 <b>{median}</b> · 平均 {mean} · {lowest}～{highest}",
+      "numberAnswer": " · 正解 {answer}",
+      "rating": "平均 <b>{mean}</b>（{low}～{high}）",
+      "withLabel": "{value}（{label}）",
+      "answer": "回答 {letter}",
+      "title": "アンケート結果",
+      "lead": "ライブ発表で聴衆が回答した内容です。セッションとその回答は開始から 30 日後に削除されます。回答は匿名です。",
+      "reading": "結果を読み込んでいます…",
+      "none": "過去 30 日間に、このプレゼンテーションのライブセッションでアンケートは行われていません。",
+      "sessions": "セッション",
+      "running": "{when} · 実施中",
+      "polls": {
+        "one": "アンケート <b>{count}</b> 件 · {answers}",
+        "other": "アンケート <b>{count}</b> 件 · {answers}"
+      },
+      "questions": {
+        "one": "{people}から質問 {count} 件",
+        "other": "{people}から質問 {count} 件"
+      },
+      "people": {
+        "one": "{count} 人",
+        "other": "{count} 人"
+      },
+      "orders": {
+        "one": "注文 {count} 件",
+        "other": "注文 {count} 件"
+      },
+      "downloadCsv": "CSV をダウンロード"
+    }
+  },
+  "bibliography": {
+    "noEntries": "有効な BibTeX エントリーが見つかりません",
+    "allDuplicates": {
+      "one": "そのエントリーはすでにライブラリにあります（同じキー、DOI、またはタイトルと年）",
+      "other": "{count} 件すべてのエントリーがすでにライブラリにあります（同じキー、DOI、またはタイトルと年）"
+    },
+    "parseFailed": "BibTeX を解析できませんでした：{message}",
+    "zoteroInvalid": "保存された認証情報が無効です：{message}",
+    "zoteroNeed": "Zotero のユーザー ID と API キーを入力してください",
+    "zoteroFailed": "接続できませんでした：{message}",
+    "searchFailed": "検索に失敗しました：{message}",
+    "title": "参考文献",
+    "citedCount": "{total} 件中 {cited} 件を引用",
+    "tab": {
+      "library": "ライブラリ",
+      "import": "BibTeX をインポート",
+      "zotero": "Zotero",
+      "settings": "設定"
+    },
+    "added": {
+      "one": "{count} 件のエントリーを追加しました。",
+      "other": "{count} 件のエントリーを追加しました。"
+    },
+    "skipped": "すでにライブラリにある {count} 件をスキップしました：{list}{more}。",
+    "skippedItem": "「{title}」",
+    "skippedAs": "「{title}」（{key} として）",
+    "andMore": "、ほか {count} 件",
+    "dismiss": "閉じる",
+    "searchPlaceholder": "タイトル、著者、年、キーで検索...",
+    "searchLabel": "ライブラリを検索",
+    "matchCount": "{count} / {total}",
+    "duplicates": {
+      "one": "重複 {count} 件",
+      "other": "重複 {count} 件"
+    },
+    "duplicatesNote": "同じ論文がライブラリに複数あるため、参考文献に 2 回載る可能性があります。下で印の付いたコピーを削除してください。",
+    "noMatch": "「{query}」に一致するエントリーはありません",
+    "empty": "参考文献のエントリーはまだありません",
+    "emptyHint": ".bib ファイルをインポートするか、Zotero に接続して文献を追加します",
+    "cited": "このプレゼンテーションで引用中",
+    "notCited": "未引用 — 番号は付かず、参考文献スライドにも載りません",
+    "untitled": "無題",
+    "duplicateTitle": "同じ DOI、または同じタイトルと年です。このコピーを削除すると、参考文献に 1 回だけ載ります",
+    "duplicateOf": "{key} の重複",
+    "citeTitle": "カーソル位置に引用を挿入",
+    "cite": "引用",
+    "clearToReorder": "並べ替えるには検索をクリアしてください",
+    "removeEntry": "{key} を削除",
+    "footer": "番号が付き、自動生成の「参考文献」スライドに載るのは引用したエントリーだけです。矢印はライブラリ自体の順序を変えます。番号は「設定」で選んだ <b>{order}</b> に従います。",
+    "orderAlphabetical": "アルファベット順",
+    "orderPresentation": "プレゼンテーション順",
+    "citationStyle": "引用スタイル",
+    "numbered": "番号 — [1], [2], [3]",
+    "authorYear": "著者と年 — (Smith et al., 2020)",
+    "indexOrder": "番号の順序",
+    "presentation": "プレゼンテーション順",
+    "presentationHelp": "引用が最初に現れた順に、スライドごと、スライド内では上から下へ番号を付けます。",
+    "alphabetical": "アルファベット順",
+    "alphabeticalHelp": "筆頭著者、年、タイトルの順で番号を付けます。",
+    "index": "番号 · ライブラリ {total} 件中 {cited} 件を引用",
+    "nothingCited": "まだ何も引用されていないため、番号は付かず、参考文献スライドも生成されません。「ライブラリ」タブからエントリーを引用すると番号が付きます。",
+    "stale": {
+      "one": "スライド内の {count} 個の引用マーカーが古い番号のままです。",
+      "other": "スライド内の {count} 個の引用マーカーが古い番号のままです。"
+    },
+    "unlinked": {
+      "one": "{count} 個のマーカーはエントリー情報を持つ前に書かれたため、番号に追従できません。",
+      "other": "{count} 個のマーカーはエントリー情報を持つ前に書かれたため、番号に追従できません。"
+    },
+    "renumberNote": "発表とエクスポートでは常に上の番号が使われます。これはスライドに保存された内容を書き換えて一致させます。",
+    "linkRenumber": "マーカーをリンクして番号を振り直す",
+    "renumber": "マーカーの番号を振り直す",
+    "uploadBib": ".bib ファイルをアップロード",
+    "pastePlaceholder": "BibTeX エントリーをここに貼り付け...",
+    "importEntries": "エントリーをインポート",
+    "zoteroIntro": "Zotero ライブラリに接続します。数字のユーザー ID の確認と API キーの作成は <link>zotero.org/settings/keys</link> で行います。",
+    "userId": "ユーザー ID",
+    "userIdHint": "（ユーザー名ではなく数字）",
+    "userIdPlaceholder": "例：12345678（zotero.org/settings/keys で確認）",
+    "apiKey": "API キー",
+    "apiKeyPlaceholder": "Zotero の API キーを入力",
+    "connecting": "接続中...",
+    "connect": "Zotero に接続",
+    "zoteroSearchPlaceholder": "タイトル、著者、年で検索...",
+    "allCollections": "すべてのコレクション",
+    "loading": "読み込み中...",
+    "itemsFound": {
+      "one": "{count} 件見つかりました",
+      "other": "{count} 件見つかりました"
+    },
+    "importAll": "表示中をすべてインポート",
+    "alreadyAs": "すでにライブラリに {key} としてあります",
+    "import": "インポート",
+    "added2": "追加済み",
+    "inLibrary": "ライブラリにあり",
+    "page": "{total} 件中 {from}–{to}",
+    "disconnect": "Zotero との接続を解除"
+  },
+  "anime": {
+    "template": {
+      "scatterDots": {
+        "name": "散らばる点",
+        "desc": "点が中心から散らばり、模様に再集合します"
+      },
+      "staggerGrid": {
+        "name": "時間差グリッド",
+        "desc": "正方形のグリッドに波紋状の時間差アニメーション"
+      },
+      "morphPath": {
+        "name": "パスのモーフィング",
+        "desc": "SVG パスが 2 つの形の間で変形します"
+      },
+      "orbit": {
+        "name": "軌道",
+        "desc": "要素が中心点の周りを回ります"
+      },
+      "waveBars": {
+        "name": "波のバー",
+        "desc": "縦のバーが正弦波状に動きます"
+      },
+      "particleBurst": {
+        "name": "粒子の爆発",
+        "desc": "粒子が外へ飛び散って消えます"
+      },
+      "textScramble": {
+        "name": "テキストスクランブル",
+        "desc": "文字が乱れた後、テキストに収まります"
+      },
+      "breathing": {
+        "name": "呼吸",
+        "desc": "同心円が呼吸のリズムで脈動します"
+      },
+      "cascadeLines": {
+        "name": "連なる線",
+        "desc": "横線が時間差で描かれます"
+      },
+      "springGrid": {
+        "name": "スプリンググリッド",
+        "desc": "ホバーで弾むばねの物理を持つグリッド"
+      },
+      "pendulum": {
+        "name": "振り子",
+        "desc": "軌跡を残して揺れる振り子"
+      },
+      "fireworks": {
+        "name": "花火",
+        "desc": "花火のように弾ける色とりどりの粒子"
+      },
+      "custom": {
+        "name": "カスタムコード",
+        "desc": "anime.js のアニメーションを一から書きます"
+      }
+    },
+    "title": "Anime.js アニメーション",
+    "preview": "Anime.js プレビュー",
+    "customLabel": "カスタム HTML + anime.js コード",
+    "refresh": "プレビューを更新",
+    "color1": "色 1",
+    "color2": "色 2",
+    "count": "数",
+    "duration": "時間（s）",
+    "bg": "背景",
+    "dark": "ダーク",
+    "slate": "スレート",
+    "black": "黒",
+    "white": "白",
+    "editAsCodeTitle": "このテンプレートのコードをカスタムエディターにコピーして手動で編集します",
+    "editAsCode": "コードとして編集"
+  },
+  "kinetic": {
+    "template": {
+      "typewriter": {
+        "name": "タイプライター",
+        "desc": "点滅するカーソルとともに文字が 1 つずつ現れます"
+      },
+      "wordReveal": {
+        "name": "単語の出現",
+        "desc": "単語が 1 つずつフェードしながらスライドインします"
+      },
+      "revolve": {
+        "name": "回転",
+        "desc": "Y 軸を中心に 3D 回転します"
+      },
+      "wave": {
+        "name": "波",
+        "desc": "文字が正弦波状にうねります"
+      },
+      "splitFlap": {
+        "name": "パタパタ表示",
+        "desc": "空港の出発案内板のようにめくれる効果"
+      },
+      "fadeCascade": {
+        "name": "連続フェード",
+        "desc": "文字が順に遅れてフェードインします"
+      },
+      "circular": {
+        "name": "円軌道",
+        "desc": "回転する円の上にテキストを配置します"
+      },
+      "glitch": {
+        "name": "グリッチ",
+        "desc": "色チャンネルがずれるデジタルグリッチ"
+      },
+      "bounce": {
+        "name": "バウンスイン",
+        "desc": "文字がばねのように弾んで落ちてきます"
+      },
+      "staggerCenter": {
+        "name": "中央から展開",
+        "desc": "文字が中央から広がります"
+      },
+      "custom": {
+        "name": "カスタムコード",
+        "desc": "キネティックテキストの HTML/CSS/JS を自分で書きます"
+      }
+    },
+    "title": "キネティックテキスト",
+    "backToTemplate": "テンプレートに戻る",
+    "editAsCode": "コードとして編集",
+    "preview": "キネティックテキストのプレビュー",
+    "customHint": "完全な HTML/CSS/JS — アニメーションを自分で書きます",
+    "refresh": "プレビューを更新",
+    "sizePx": "サイズ（px）",
+    "weight": "太さ",
+    "duration": "時間（s）",
+    "bold": "太字",
+    "italic": "斜体",
+    "underline": "下線",
+    "templateLabel": "テンプレート"
+  },
+  "three": {
+    "template": {
+      "rotatingCube": {
+        "name": "回転する立方体",
+        "desc": "軌道操作ができる色付きのシンプルな立方体"
+      },
+      "wireframeSphere": {
+        "name": "ワイヤーフレームの球",
+        "desc": "発光効果のある正二十面体のワイヤーフレーム"
+      },
+      "particleCloud": {
+        "name": "粒子の雲",
+        "desc": "浮遊する数千の粒子"
+      },
+      "torusKnot": {
+        "name": "トーラス結び目",
+        "desc": "反射のある光沢のトーラス結び目"
+      },
+      "wavePlane": {
+        "name": "波打つ平面",
+        "desc": "正弦波で変形する平面メッシュのアニメーション"
+      },
+      "galaxy": {
+        "name": "銀河",
+        "desc": "星の粒子でできた渦巻銀河"
+      },
+      "terrain": {
+        "name": "地形",
+        "desc": "高さで色分けした手続き型の地形"
+      },
+      "instancedSpheres": {
+        "name": "インスタンス化した球",
+        "desc": "波のアニメーションをする球のグリッド"
+      },
+      "custom": {
+        "name": "カスタムコード",
+        "desc": "Three.js のシーンを自分で書きます"
+      }
+    },
+    "title": "Three.js シーン",
+    "preview": "Three.js プレビュー",
+    "customLabel": "カスタム Three.js コード（ES モジュールのインポート）",
+    "refresh": "プレビューを更新",
+    "background": "背景",
+    "transparent": "透明",
+    "dark": "ダーク",
+    "slate": "スレート",
+    "black": "黒",
+    "navy": "紺",
+    "white": "白",
+    "speed": "速度",
+    "descHint": "{desc} — ドラッグで回転、スクロールでズーム",
+    "editAsCodeTitle": "このテンプレートをカスタムエディターにコピー",
+    "editAsCode": "コードとして編集"
+  },
+  "molecule": {
+    "file": "ファイル",
+    "fetching": "取得中…",
+    "adding": "追加中…",
+    "replacing": "置き換え中…",
+    "addTitle": "分子を追加",
+    "changeTitle": "分子を変更",
+    "lead": "発表中にあなたと聴衆が回転できる 3D 構造です。プレゼンテーションと一緒に保存されるので、発表にインターネットは必要ありません。",
+    "pdbPlaceholder": "PDB ID（例：1UBQ）",
+    "pubchemPlaceholder": "名前または CID（例：caffeine、2519）",
+    "pdbLabel": "PDB ID",
+    "pubchemLabel": "化合物名または PubChem CID",
+    "replace": "置き換え",
+    "try": "例",
+    "pdbNote": "rcsb.org のタンパク質、核酸、その複合体を、リガンドとともにリボンモデルで描きます。",
+    "pubchemNote": "pubchem.ncbi.nlm.nih.gov の低分子を、PubChem が計算した 3D 形状で表示します。",
+    "chooseFile": "↑ 構造ファイルを選ぶ",
+    "formats": "PDB、mmCIF、SDF、MOL、MOL2、XYZ、PQR、GRO（最大 {size}）。"
+  },
+  "tikz": {
+    "loadFailed": "エディターを読み込めませんでした：{message}",
+    "didntStart": "エディターが起動しませんでした。閉じてもう一度お試しください。",
+    "empty": "図が空です。何か描くか、キャンセルしてください。",
+    "discard": "この図への変更を破棄しますか？",
+    "title": "TikZ の図",
+    "hint": "ラベルの数式には $$…$$ を使います。保存すると図がスライドに置かれ、TikZ コードも保持されます。",
+    "frame": "TikZ 図エディター",
+    "loading": "エディターを読み込んでいます…"
+  },
+  "htmlEmbed": {
+    "label": "HTML 埋め込み",
+    "title": "HTML / D3 埋め込み",
+    "content": "内容",
+    "code": "コード",
+    "contentHint": "この埋め込みが表示する文言と数値です。「適用」でスライドに反映します。",
+    "codeHint": "D3、プレーンな HTML、任意の JavaScript — iframe 内で描画されます",
+    "fixInCode": "コードで修正してください",
+    "previewFrame": "埋め込みのプレビュー",
+    "contentNote": "埋め込みはこれらの欄を、コード内の <code>{marker}</code> で示された JSON ブロックから読み込みます。それ以外は「コード」タブにあります。",
+    "codeLabel": "埋め込みコード"
+  },
+  "embed": {
+    "badJson": "まだ有効な JSON ではありません：最後の有効な値を保持しています",
+    "onePerLine": "1 行に 1 つ",
+    "row": "行",
+    "cellLabel": "{label}、{n} 行目",
+    "addCell": "+ 追加",
+    "moveUp": "{n} 行目を上へ移動",
+    "moveUpTitle": "上へ移動",
+    "moveDown": "{n} 行目を下へ移動",
+    "moveDownTitle": "下へ移動",
+    "removeRow": "{n} 行目を削除",
+    "addRow": "+ 行を追加",
+    "onePerLineHint": " · 1 行に 1 つ",
+    "empty": "内容ブロックが空です。"
+  },
+  "plugins": {
+    "status": {
+      "pending": "審査待ち",
+      "approved": "承認済み",
+      "rejected": "未承認",
+      "revoked": "取り下げ"
+    },
+    "title": "プラグイン",
+    "browse": "探す",
+    "publish": "公開",
+    "browseIntro": "他の人が作ったプラグインです。それぞれ GitHub リポジトリから作られ、掲載前に審査されています。インストールしたプラグインの要素は「プラグイン」メニューにあります。<link>ギャラリーで実際の動作を見る</link>",
+    "search": "プラグインを検索",
+    "noneListed": "掲載中のコミュニティプラグインはまだありません。GitHub リポジトリから公開してください。",
+    "noMatch": "一致するプラグインはありません。",
+    "installs": {
+      "one": "{count} 件のインストール",
+      "other": "{count} 件のインストール"
+    },
+    "installed": "インストール済み",
+    "install": "インストール",
+    "publishIntro": "公開 GitHub リポジトリからプラグインを公開します。他の人がインストールできるようになる前に、管理者が各バージョンを審査します。プラグインは初めてですか？<link>プラグインテンプレート</link>から始めましょう。",
+    "needs": "タグの時点でリポジトリに必要なもの",
+    "need1": "ルートに <code>parallax-plugin.json</code>。その <code>version</code> がタグと一致すること（タグ <code>v1.2.0</code> または <code>1.2.0</code>）",
+    "need2": "ビルドしたプラグインを <code>dist/</code> にコミット：その <code>sandbox</code> ページは自己完結した 1 つの HTML ファイルで、合計 2 MB 以内",
+    "need3": "<code>io.github.you.plugin</code> のような <code>id</code>、<code>license</code>、そして <code>contributes.elementTypes</code> の下の要素タイプ",
+    "need4": "<code>main</code> はなし：コミュニティプラグインはサンドボックス内でのみ動作します",
+    "need5": "読み込み元や送信先の各ホストを、<code>permissions</code> に <code>network:host</code> として記載。それ以外には接続できません",
+    "repo": "GitHub リポジトリ",
+    "lookUp": "検索",
+    "noTags": "このリポジトリにはまだバージョンタグがありません。コミットに <code>v1.0.0</code> のタグを付けて、もう一度検索してください。",
+    "version": "バージョン",
+    "importing": "インポート中…",
+    "importTag": "{tag} をインポート",
+    "import": "インポート",
+    "imported": "{name} {version} をインポートしました。審査待ちです。",
+    "yourImports": "あなたのインポート",
+    "noneYet": "まだありません。"
+  }
+}

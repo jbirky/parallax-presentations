@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
+// Category names and descriptions are keys under elements.equation.palette
+
 import { useState } from 'react'
+import { useT } from '../i18n'
 
 const CATEGORIES = [
   {
@@ -73,23 +76,23 @@ const CATEGORIES = [
   {
     name: 'Structures',
     items: [
-      { label: '¹⁄ₓ', latex: '\\frac{a}{b}', desc: 'Fraction' },
-      { label: '√', latex: '\\sqrt{x}', desc: 'Square root' },
-      { label: 'ⁿ√', latex: '\\sqrt[n]{x}', desc: 'Nth root' },
-      { label: 'x²', latex: 'x^{2}', desc: 'Superscript' },
-      { label: 'xₙ', latex: 'x_{n}', desc: 'Subscript' },
-      { label: 'Σ', latex: '\\sum_{i=1}^{n}', desc: 'Sum' },
-      { label: '∫', latex: '\\int_{a}^{b}', desc: 'Integral' },
-      { label: '∏', latex: '\\prod_{i=1}^{n}', desc: 'Product' },
-      { label: '( )', latex: '\\left( \\right)', desc: 'Parentheses' },
-      { label: '[ ]', latex: '\\left[ \\right]', desc: 'Brackets' },
-      { label: '{ }', latex: '\\left\\{ \\right\\}', desc: 'Braces' },
-      { label: '|x|', latex: '\\left| x \\right|', desc: 'Absolute value' },
-      { label: '2×2', latex: '\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}', desc: 'Matrix' },
-      { label: 'cases', latex: '\\begin{cases} a & \\text{if } x > 0 \\\\ b & \\text{otherwise} \\end{cases}', desc: 'Cases' },
-      { label: '...', latex: '\\cdots', desc: 'Dots (center)' },
-      { label: '⋮', latex: '\\vdots', desc: 'Dots (vertical)' },
-      { label: 'text', latex: '\\text{}', desc: 'Text in math' },
+      { label: '¹⁄ₓ', latex: '\\frac{a}{b}', desc: 'fraction' },
+      { label: '√', latex: '\\sqrt{x}', desc: 'sqrt' },
+      { label: 'ⁿ√', latex: '\\sqrt[n]{x}', desc: 'nthRoot' },
+      { label: 'x²', latex: 'x^{2}', desc: 'superscript' },
+      { label: 'xₙ', latex: 'x_{n}', desc: 'subscript' },
+      { label: 'Σ', latex: '\\sum_{i=1}^{n}', desc: 'sum' },
+      { label: '∫', latex: '\\int_{a}^{b}', desc: 'integral' },
+      { label: '∏', latex: '\\prod_{i=1}^{n}', desc: 'product' },
+      { label: '( )', latex: '\\left( \\right)', desc: 'parentheses' },
+      { label: '[ ]', latex: '\\left[ \\right]', desc: 'brackets' },
+      { label: '{ }', latex: '\\left\\{ \\right\\}', desc: 'braces' },
+      { label: '|x|', latex: '\\left| x \\right|', desc: 'abs' },
+      { label: '2×2', latex: '\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}', desc: 'matrix' },
+      { label: 'cases', latex: '\\begin{cases} a & \\text{if } x > 0 \\\\ b & \\text{otherwise} \\end{cases}', desc: 'cases' },
+      { label: '...', latex: '\\cdots', desc: 'dotsCenter' },
+      { label: '⋮', latex: '\\vdots', desc: 'dotsVertical' },
+      { label: 'text', latex: '\\text{}', desc: 'text' },
     ],
   },
   {
@@ -105,6 +108,7 @@ const CATEGORIES = [
 ]
 
 export default function EquationPalette({ onInsert }) {
+  const t = useT()
   const [activeCategory, setActiveCategory] = useState(CATEGORIES[0].name)
   const category = CATEGORIES.find(c => c.name === activeCategory) || CATEGORIES[0]
 
@@ -121,7 +125,7 @@ export default function EquationPalette({ onInsert }) {
               borderBottom: activeCategory === cat.name ? '2px solid var(--accent)' : '2px solid transparent',
               fontWeight: activeCategory === cat.name ? 600 : 400,
             }}>
-            {cat.name}
+            {t('elements.equation.palette.cat.' + cat.name.toLowerCase())}
           </button>
         ))}
       </div>
@@ -129,7 +133,7 @@ export default function EquationPalette({ onInsert }) {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 2, padding: '6px 8px', maxHeight: 100, overflowY: 'auto' }}>
         {category.items.map((item, i) => (
           <button key={i} onClick={() => onInsert(item.latex)}
-            title={item.desc ? `${item.desc}: ${item.latex}` : item.latex}
+            title={item.desc ? t('elements.equation.palette.titled', { desc: t('elements.equation.palette.desc.' + item.desc), latex: item.latex }) : item.latex}
             style={{
               minWidth: 32, height: 28, padding: '2px 6px', fontSize: item.latex.length > 10 ? 10 : 14,
               background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 4,

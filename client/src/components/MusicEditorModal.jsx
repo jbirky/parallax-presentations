@@ -12,6 +12,7 @@ import { X, Play, Square } from 'lucide-react'
 import { MUSIC_TEMPLATES, MUSIC_CSS, musicSvg, musicModel, layoutMusic, musicProblem, musicSchedule, musicRuntime } from '../utils/musicNotation'
 import { DIAGRAM_CSS, applyDiagramStep } from '../utils/diagramCore'
 import { safeSvg } from '../utils/safeHtml'
+import { useT } from '../i18n'
 
 const inputStyle = {
   padding: '5px 7px', background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4,
@@ -25,25 +26,27 @@ const smallButton = { fontSize: 12, padding: '4px 10px' }
 const section = { display: 'flex', flexDirection: 'column', gap: 7 }
 const row = { display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }
 const WARN = '#f5a524'
+const U = 'elements.music.'
 
 // The syntax, briefly
+// The syntax, briefly: each line's words are elements.music.syntax.<i>
 const SYNTAX = [
-  ['T:Title  C:Composer', 'A title, and who wrote it'],
-  ['M:3/4  M:6/8  M:C', 'The meter (C is common time, C| cut time)'],
-  ['L:1/8', 'The length of a plain note: here an eighth'],
-  ['Q:1/4=120', 'The tempo, for playing (also Q:"Allegro" 1/4=120)'],
-  ['K:G  K:Bb  K:F#m  K:D dor', 'The key, last in the header; add bass, alto or tenor for a clef'],
-  ['C D E F G A B c d', 'Notes from middle C up; C, is lower and c\' higher'],
-  ['^F _B =E', 'Sharp, flat, natural'],
-  ['A2 A/ A3/2 A>B', 'Twice, half, one and a half; A dotted, then B short'],
-  ['z z2 Z', 'Rests; Z rests the whole measure'],
-  ['[CEG]  "Am"A', 'A chord of notes; a chord symbol above'],
-  ['A-A  (ABc)  (3ABc', 'A tie, a slur, a triplet'],
-  ['| || |] |: :| [1 [2', 'Bars, repeats and endings'],
-  ['.A !accent!A !fermata!A', 'Staccato, accent, fermata (also tenuto, trill)'],
-  ['!p! !mf! !<(! … !<)!', 'Dynamics, and crescendo hairpins (!>(! for diminuendo)'],
-  ['w: Twin-kle twin-kle', 'Lyrics, a syllable a note, under the line above'],
-  ['V:RH clef=treble', 'A staff of its own; [V:RH] at a line’s start writes in it'],
+  'T:Title  C:Composer',
+  'M:3/4  M:6/8  M:C',
+  'L:1/8',
+  'Q:1/4=120',
+  'K:G  K:Bb  K:F#m  K:D dor',
+  'C D E F G A B c d',
+  '^F _B =E',
+  'A2 A/ A3/2 A>B',
+  'z z2 Z',
+  '[CEG]  "Am"A',
+  'A-A  (ABc)  (3ABc',
+  '| || |] |: :| [1 [2',
+  '.A !accent!A !fermata!A',
+  '!p! !mf! !<(! … !<)!',
+  'w: Twin-kle twin-kle',
+  'V:RH clef=treble',
 ]
 
 function Segmented({ value, onChange, options, label }) {
@@ -60,6 +63,7 @@ function Segmented({ value, onChange, options, label }) {
 }
 
 export default function MusicEditorModal({ initial, slideBg, isNew, onSave, onClose }) {
+  const tr = useT()
   const [d, setD] = useState(() => musicModel(initial))
   const [shown, setShown] = useState(d) // what's drawn: the source a moment after typing stops
   const [preview, setPreview] = useState(null) // { step, animate, n }
@@ -114,59 +118,59 @@ export default function MusicEditorModal({ initial, slideBg, isNew, onSave, onCl
 
   const save = () => { if (!musicProblem(d)) { player.stop(); onSave(musicModel(d)) } }
   const cancel = () => {
-    if (JSON.stringify(d) !== startJson.current && !confirm('Discard your changes to this score?')) return
+    if (JSON.stringify(d) !== startJson.current && !confirm(tr(U + 'discard'))) return
     player.stop()
     onClose()
   }
   const loadTemplate = key => {
     const t = MUSIC_TEMPLATES.find(x => x.key === key)
     if (!t) return
-    if (d.source.trim() && d.source !== t.source && JSON.stringify(d) !== startJson.current && !confirm('Replace this score with the template?')) return
+    if (d.source.trim() && d.source !== t.source && JSON.stringify(d) !== startJson.current && !confirm(tr(U + 'replaceTemplate'))) return
     setD(prev => ({ ...prev, source: t.source }))
     setShown(prev => ({ ...prev, source: t.source }))
   }
   const copy = async (text, what) => {
     try { await navigator.clipboard.writeText(text); setCopied(what); setTimeout(() => setCopied(''), 1500) }
-    catch (e) { alert('Couldn’t copy: ' + e.message) }
+    catch (e) { alert(tr(U + 'copyFailed', { message: e.message })) }
   }
 
   const measures = err ? 0 : layout.systems.reduce((n, sys) => n + sys.measures.length, 0)
   const staves = err ? 0 : layout.voices.length
   const hint = preview
-    ? '→ or Space goes to the next step, ← goes back, Esc returns to editing.'
-    : err ? '' : `${measures} ${measures === 1 ? 'measure' : 'measures'}${staves > 1 ? ` on ${staves} staves` : ''}. ABC notation: a tune from an ABC collection pastes in as it is.`
+    ? tr(U + 'previewHint', { next: '→', space: 'Space', back: '←', esc: 'Esc' })
+    : err ? '' : tr(U + 'hint', { measures: staves > 1 ? tr(U + 'onStaves', { measures: tr(U + 'measures', { count: measures }), staves }) : tr(U + 'measures', { count: measures }) })
 
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 10000, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <style>{DIAGRAM_CSS}</style>
       <style>{MUSIC_CSS}</style>
-      <div ref={dialogRef} role="dialog" aria-label="Music notation" tabIndex={-1} onKeyDown={onKeyDown}
+      <div ref={dialogRef} role="dialog" aria-label={tr(U + 'title')} tabIndex={-1} onKeyDown={onKeyDown}
         style={{ background: 'var(--bg-card, #1e1e2e)', borderRadius: 12, width: 'min(1360px, 96vw)', height: 'min(860px, 94vh)', display: 'flex', flexDirection: 'column', border: '1px solid var(--border, #333)', overflow: 'hidden', outline: 'none' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '10px 16px', borderBottom: '1px solid var(--border, #333)', flexWrap: 'wrap' }}>
-          <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>Music notation</span>
+          <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>{tr(U + 'title')}</span>
           <span role="status" style={{ ...smallLabel, fontSize: 12, flex: '1 1 260px', minWidth: 0 }}>{hint}</span>
           <div style={row}>
-            <select aria-label="Start from a template" value="" disabled={!!preview} onChange={e => loadTemplate(e.target.value)} style={{ ...inputStyle, width: 'auto' }}>
-              <option value="" disabled>Start from…</option>
+            <select aria-label={tr(U + 'templateLabel')} value="" disabled={!!preview} onChange={e => loadTemplate(e.target.value)} style={{ ...inputStyle, width: 'auto' }}>
+              <option value="" disabled>{tr(U + 'startFrom')}</option>
               {MUSIC_TEMPLATES.map(t => <option key={t.key} value={t.key}>{t.name}</option>)}
             </select>
             {!preview && (
               <button className="btn btn-secondary" style={{ ...smallButton, display: 'inline-flex', alignItems: 'center', gap: 5 }} onClick={play} disabled={!!err} aria-pressed={playing}>
-                {playing ? <Square size={12} /> : <Play size={12} />} {playing ? 'Stop' : 'Play'}
+                {playing ? <Square size={12} /> : <Play size={12} />} {playing ? tr(U + 'stop') : tr(U + 'play')}
               </button>
             )}
             {preview
-              ? <button className="btn btn-primary" style={smallButton} onClick={() => setPreview(null)}>Back to editing</button>
-              : <button className="btn btn-primary" style={smallButton} onClick={() => setPreview({ step: 0, animate: false, n: 0 })} disabled={!!err}>Preview build</button>}
+              ? <button className="btn btn-primary" style={smallButton} onClick={() => setPreview(null)}>{tr(U + 'backToEditing')}</button>
+              : <button className="btn btn-primary" style={smallButton} onClick={() => setPreview({ step: 0, animate: false, n: 0 })} disabled={!!err}>{tr(U + 'previewBuild')}</button>}
           </div>
-          <a href="/#docs/tutorials/music-notation" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>How to use</a>
-          <button onClick={cancel} aria-label="Close" style={iconButton}><X size={18} /></button>
+          <a href="/#docs/tutorials/music-notation" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>{tr(U + 'howTo')}</a>
+          <button onClick={cancel} aria-label={tr('common.close')} style={iconButton}><X size={18} /></button>
         </div>
 
         <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
           {/* The source */}
           <div style={{ width: 'min(430px, 36%)', flex: 'none', borderRight: '1px solid var(--border, #333)', display: 'flex', flexDirection: 'column', minHeight: 0, opacity: preview ? 0.5 : 1 }}>
-            <textarea value={d.source} disabled={!!preview} spellCheck={false} autoCapitalize="off" autoComplete="off" aria-label="ABC notation" aria-invalid={!!err}
+            <textarea value={d.source} disabled={!!preview} spellCheck={false} autoCapitalize="off" autoComplete="off" aria-label={tr(U + 'abc')} aria-invalid={!!err}
               onChange={e => edit({ source: e.target.value })}
               onKeyDown={e => {
                 if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); const t = e.target, a = t.selectionStart; t.setRangeText('  ', a, t.selectionEnd, 'end'); edit({ source: t.value }) }
@@ -174,11 +178,11 @@ export default function MusicEditorModal({ initial, slideBg, isNew, onSave, onCl
               style={{ flex: 1, minHeight: 0, resize: 'none', border: 'none', outline: 'none', padding: '12px 14px', background: 'var(--bg-card, #1e1e2e)', color: 'var(--text-primary, #fff)', fontFamily: mono, fontSize: 12.5, lineHeight: 1.55, whiteSpace: 'pre', overflow: 'auto', tabSize: 2 }} />
             {err && <div role="alert" style={{ padding: '8px 12px', borderTop: '1px solid rgba(245,165,36,0.5)', color: WARN, fontSize: 12, lineHeight: 1.45 }}>{err}</div>}
             <details style={{ borderTop: '1px solid var(--border, #333)', padding: '8px 12px', fontSize: 12, color: 'var(--text-secondary, #ccc)' }}>
-              <summary style={{ cursor: 'pointer', ...sectionTitle }}>Syntax</summary>
+              <summary style={{ cursor: 'pointer', ...sectionTitle }}>{tr(U + 'syntaxTitle')}</summary>
               <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '4px 10px', marginTop: 8 }}>
-                {SYNTAX.map(([k, t]) => [<code key={k + 'k'} style={{ fontFamily: mono, color: 'var(--text-primary, #fff)', whiteSpace: 'nowrap' }}>{k}</code>, <span key={k + 't'}>{t}</span>])}
+                {SYNTAX.map((k, i) => [<code key={k + 'k'} style={{ fontFamily: mono, color: 'var(--text-primary, #fff)', whiteSpace: 'nowrap' }}>{k}</code>, <span key={k + 't'}>{tr(`${U}syntax.${i}`)}</span>])}
               </div>
-              <p style={{ margin: '8px 0 0', lineHeight: 1.45 }}>Notes written together without a space are beamed. Each line of music is a line of the score. Grace notes are read and left out.</p>
+              <p style={{ margin: '8px 0 0', lineHeight: 1.45 }}>{tr(U + 'syntaxNote')}</p>
             </details>
           </div>
 
@@ -191,10 +195,10 @@ export default function MusicEditorModal({ initial, slideBg, isNew, onSave, onCl
             </div>
             {preview && (
               <div style={{ ...row, fontSize: 12.5, color: 'var(--text-secondary, #ccc)' }}>
-                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(-1)} disabled={preview.step <= 0} aria-label="Previous step">◀</button>
-                <span style={{ minWidth: 92, textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>Step {preview.step} of {steps}</span>
-                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(1)} disabled={preview.step >= steps} aria-label="Next step">▶</button>
-                {!steps && <span style={smallLabel}>Everything appears at once. Choose how it builds on the right.</span>}
+                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(-1)} disabled={preview.step <= 0} aria-label={tr(U + 'prevStep')}>◀</button>
+                <span style={{ minWidth: 92, textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>{tr(U + 'stepOf', { n: preview.step, total: steps })}</span>
+                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(1)} disabled={preview.step >= steps} aria-label={tr(U + 'nextStep')}>▶</button>
+                {!steps && <span style={smallLabel}>{tr(U + 'atOnce')}</span>}
               </div>
             )}
           </div>
@@ -202,53 +206,53 @@ export default function MusicEditorModal({ initial, slideBg, isNew, onSave, onCl
           {/* Settings */}
           <div style={{ width: 290, flex: 'none', borderLeft: '1px solid var(--border, #333)', overflowY: 'auto', padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 18, fontSize: 12, color: 'var(--text-secondary, #ccc)', opacity: preview ? 0.5 : 1, pointerEvents: preview ? 'none' : undefined }}>
             <section style={section}>
-              <div style={sectionTitle}>Colors</div>
-              <Segmented label="Colors" value={d.theme} onChange={v => edit({ theme: v })} options={[['dark', 'For a dark slide'], ['light', 'For a light slide']]} />
-              <span style={smallLabel}>Played notes light up in orange.</span>
+              <div style={sectionTitle}>{tr(U + 'colors')}</div>
+              <Segmented label={tr(U + 'colors')} value={d.theme} onChange={v => edit({ theme: v })} options={[['dark', tr(U + 'dark')], ['light', tr(U + 'light')]]} />
+              <span style={smallLabel}>{tr(U + 'played')}</span>
             </section>
 
             <section style={section}>
-              <div style={sectionTitle}>Note names</div>
-              <Segmented label="Note names" value={d.noteNames} onChange={v => edit({ noteNames: v })} options={[['none', 'None'], ['letters', 'C D E'], ['solfege', 'do re mi']]} />
-              <span style={smallLabel}>{d.noteNames === 'none' ? 'Just the notes.' : 'Under each note, with its sharp or flat, for teaching to read music.'}</span>
+              <div style={sectionTitle}>{tr(U + 'noteNames')}</div>
+              <Segmented label={tr(U + 'noteNames')} value={d.noteNames} onChange={v => edit({ noteNames: v })} options={[['none', tr('common.none')], ['letters', 'C D E'], ['solfege', 'do re mi']]} />
+              <span style={smallLabel}>{d.noteNames === 'none' ? tr(U + 'justNotes') : tr(U + 'namesHint')}</span>
             </section>
 
             <section style={section}>
-              <div style={sectionTitle}>Steps</div>
-              <Segmented label="Build" value={d.reveal} onChange={v => edit({ reveal: v })} options={[['none', 'All at once'], ['measure', 'By measure'], ['line', 'By line']]} />
+              <div style={sectionTitle}>{tr(U + 'steps')}</div>
+              <Segmented label={tr(U + 'build')} value={d.reveal} onChange={v => edit({ reveal: v })} options={[['none', tr(U + 'allAtOnce')], ['measure', tr(U + 'byMeasure')], ['line', tr(U + 'byLine')]]} />
               <span style={smallLabel}>
-                {d.reveal === 'none' ? 'The whole score shows when the slide opens.'
-                  : `${steps} ${steps === 1 ? 'step' : 'steps'}: each ${d.reveal === 'measure' ? 'measure' : 'line'} appears at a click, on every staff at once.`}
+                {d.reveal === 'none' ? tr(U + 'wholeScore')
+                  : tr(d.reveal === 'measure' ? U + 'stepsMeasure' : U + 'stepsLine', { count: steps })}
               </span>
               {d.reveal !== 'none' && (
                 <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
-                  <input type="checkbox" checked={d.dimPast} onChange={e => edit({ dimPast: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Fade the earlier steps
+                  <input type="checkbox" checked={d.dimPast} onChange={e => edit({ dimPast: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {tr(U + 'dimPast')}
                 </label>
               )}
             </section>
 
             <section style={section}>
-              <div style={sectionTitle}>Presenting</div>
+              <div style={sectionTitle}>{tr(U + 'presenting')}</div>
               <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
-                <input type="checkbox" checked={d.player} onChange={e => edit({ player: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> A play button on the score
+                <input type="checkbox" checked={d.player} onChange={e => edit({ player: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {tr(U + 'player')}
               </label>
-              <span style={smallLabel}>Click it while presenting to hear the score at its tempo (Q:), each note lighting as it plays. Repeats and endings are played as written.</span>
+              <span style={smallLabel}>{tr(U + 'playerHint')}</span>
             </section>
 
             <section style={section}>
-              <div style={sectionTitle}>Copy</div>
+              <div style={sectionTitle}>{tr(U + 'copy')}</div>
               <div style={row}>
-                <button className="btn btn-secondary" style={smallButton} onClick={() => copy(d.source, 'abc')}>{copied === 'abc' ? 'Copied' : 'ABC'}</button>
-                <button className="btn btn-secondary" style={smallButton} disabled={!!err} onClick={() => copy(musicSvg({ ...d, id: 'copy' }, { standalone: true }), 'svg')}>{copied === 'svg' ? 'Copied' : 'SVG'}</button>
+                <button className="btn btn-secondary" style={smallButton} onClick={() => copy(d.source, 'abc')}>{copied === 'abc' ? tr('common.copied') : 'ABC'}</button>
+                <button className="btn btn-secondary" style={smallButton} disabled={!!err} onClick={() => copy(musicSvg({ ...d, id: 'copy' }, { standalone: true }), 'svg')}>{copied === 'svg' ? tr('common.copied') : 'SVG'}</button>
               </div>
-              <span style={smallLabel}>ABC opens in MuseScore (with its ABC import), EasyABC and abcjs.</span>
+              <span style={smallLabel}>{tr(U + 'copyHint')}</span>
             </section>
           </div>
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, padding: '10px 16px', borderTop: '1px solid var(--border, #333)' }}>
-          <button className="btn btn-secondary" onClick={cancel}>Cancel</button>
-          <button className="btn btn-primary" onClick={save} disabled={!!err}>{isNew ? 'Insert' : 'Save'}</button>
+          <button className="btn btn-secondary" onClick={cancel}>{tr('common.cancel')}</button>
+          <button className="btn btn-primary" onClick={save} disabled={!!err}>{isNew ? tr('common.insert') : tr('common.save')}</button>
         </div>
       </div>
     </div>

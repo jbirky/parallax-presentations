@@ -1,0 +1,176 @@
+{
+  "_review": [
+    "*"
+  ],
+  "aiLink": {
+    "lifetime": {
+      "days": "{count} días",
+      "never": "No caduca"
+    },
+    "ago": {
+      "justNow": "justo ahora",
+      "minutes": "hace {count} min",
+      "hours": "hace {count} h"
+    },
+    "status": {
+      "expired": "Caducado",
+      "expires": "Caduca el {date}",
+      "never": "No caduca",
+      "used": "{expiry} · usado {ago}",
+      "notUsed": "{expiry} · aún sin usar"
+    },
+    "steps": {
+      "claude": "<b>Claude</b> (claude.ai, Desktop): Customize › Connectors › Add › Add custom connector. Pega el enlace y elige “No sign-in”. Usa una cuenta personal: en los planes Team y Enterprise, los conectores se añaden para todos.",
+      "claudeCode": "<b>Claude Code</b>:",
+      "chatgpt": "<b>ChatGPT</b> (web): Plugins › + › Add custom MCP server. Pega el enlace como Server URL, elige “No authentication” y créalo como plugin. En un chat, escribe @ y elígelo. En espacios de trabajo Business y Enterprise, solo los administradores pueden añadirlo.",
+      "pasted": "Si lo pegas en un mensaje del chat, abre una página que la IA puede leer."
+    },
+    "title": "Enlaces para colaboradores IA",
+    "intro": "Añade un enlace como conector en Claude, ChatGPT u otra app de chat con IA, y la IA podrá leer y cambiar esta presentación. Sus cambios aparecen aquí a medida que los hace, y se guarda una versión antes de cada sesión, así que puedes deshacerlos desde el Historial. Cualquiera con un enlace puede usarlo hasta que lo revoques.",
+    "copyNow": "<b>{name}</b>: copia el enlace ahora. No se volverá a mostrar.",
+    "linkLabel": "Enlace para colaborador IA",
+    "makeAnother": "Crear otro enlace",
+    "lasts": "Dura",
+    "make": "Crear enlace",
+    "listTitle": "Enlaces a esta presentación",
+    "noneYet": "Aún no hay ninguno.",
+    "renewTitle": "Hacer que dure 30 días más, con el mismo enlace",
+    "renew": "Renovar {name}",
+    "revokeTitle": "Hacer que este enlace deje de funcionar",
+    "revoke": "Revocar {name}",
+    "revokeConfirm": "¿Revocar «{name}»? La app de IA que lo usa pierde el acceso de inmediato."
+  },
+  "editors": {
+    "title": "Editores",
+    "ownerTeam": "Cualquiera que abra el enlace de invitación con su sesión iniciada puede cambiar esta presentación. Lo que suba cuenta para el almacenamiento de tu equipo. Todos en el equipo ya pueden abrirla.",
+    "ownerSolo": "Cualquiera que abra el enlace de invitación con su sesión iniciada puede cambiar esta presentación. Lo que suba cuenta para tu almacenamiento. Eliminarla, los enlaces para compartir, presentar en vivo y GitHub quedan en tus manos.",
+    "rewardMonth": "Invita a un coautor o asesor que sea nuevo en Parallax: cuando se registre y se una, ambos reciben un mes gratis de Pro.",
+    "rewardDays": "Invita a un coautor o asesor que sea nuevo en Parallax: cuando se registre y se una, ambos reciben {count} días gratis de Pro.",
+    "inviteLink": "Enlace de invitación",
+    "newLinkTitle": "El enlace que compartiste deja de funcionar",
+    "newLink": "Nuevo enlace",
+    "turnOff": "Desactivar enlace",
+    "stay": "Los editores que ya se unieron se quedan hasta que los quites.",
+    "turnOn": "Activar enlace de invitación",
+    "viewer": "Esta presentación es de tu equipo. Como lector, puedes verla y presentarla, pero no cambiarla.",
+    "teamMember": "Esta presentación es de tu equipo. Puedes cambiarla y subirle archivos; lo que subas cuenta para el almacenamiento del equipo. Eliminarla, los enlaces para compartir y presentar en vivo quedan en manos de quien la creó y del propietario y los administradores del equipo.",
+    "teamMemberBy": "Esta presentación es de tu equipo y la creó {name}. Puedes cambiarla y subirle archivos; lo que subas cuenta para el almacenamiento del equipo. Eliminarla, los enlaces para compartir y presentar en vivo quedan en manos de quien la creó y del propietario y los administradores del equipo.",
+    "editor": "Puedes cambiarla y subirle archivos; lo que subas cuenta para el almacenamiento del propietario. Eliminarla, los enlaces para compartir, presentar en vivo y GitHub quedan en manos del propietario.",
+    "editorBy": "{name} es propietario de esta presentación. Puedes cambiarla y subirle archivos; lo que subas cuenta para el almacenamiento del propietario. Eliminarla, los enlaces para compartir, presentar en vivo y GitHub quedan en manos del propietario.",
+    "you": "{name} (tú)",
+    "owner": "Propietario",
+    "editorRole": "Editor",
+    "remove": "Quitar a {name}",
+    "removeConfirm": "¿Quitar a {name}? Ya no podrá abrir esta presentación.",
+    "noOneElse": "Nadie más edita esta presentación todavía.",
+    "leaveConfirm": "¿Salir de esta presentación? No podrás volver a abrirla a menos que el propietario te invite.",
+    "leave": "Salir de la presentación"
+  },
+  "practiceRuns": {
+    "rightOnTime": "justo a tiempo",
+    "over": "{time} de más",
+    "toSpare": "sobran {time}",
+    "title": "Ensayos",
+    "lead": "El tiempo dedicado a cada diapositiva en cada ensayo, frente a los minutos previstos en el esquema. Solo tú los ves; no se publican, no se comparten ni se guardan en las versiones.",
+    "empty": "Aún no hay ensayos.",
+    "practice": "Ensayar la charla",
+    "runs": "Ensayos",
+    "latest": "{when} · el último",
+    "of": "de {time}",
+    "slide": "Diapositiva",
+    "planned": "Previsto",
+    "practiceCol": "Ensayo",
+    "time": "Tiempo",
+    "skipped": "saltada",
+    "again": "Ensayar de nuevo",
+    "planTitleReplace": "Los minutos previstos de cada diapositiva pasan a ser su tiempo en este ensayo, redondeado al medio minuto",
+    "planTitleNew": "Cada diapositiva recibe como minutos previstos su tiempo en este ensayo, redondeado al medio minuto",
+    "plan": "Planificar con este ensayo",
+    "deleteTitle": "Eliminar este ensayo"
+  },
+  "annotationSessions": {
+    "slides": {
+      "one": "{count} diapositiva",
+      "other": "{count} diapositivas"
+    },
+    "boards": {
+      "one": "{count} pizarra",
+      "other": "{count} pizarras"
+    },
+    "exportFailed": "Falló la exportación: {message}",
+    "title": "Sesiones de anotación",
+    "lead": "La tinta de cada vez que presentaste con el lápiz. Las exportaciones y las vistas incluyen la tinta, y nada más aquí cambia las diapositivas.",
+    "empty": "Aún no hay sesiones. Presenta, pulsa {key} para dibujar y tu tinta se guarda aquí.",
+    "nameLabel": "Nombre de la sesión",
+    "viewTitle": "Presentar con la tinta de esta sesión, sin el lápiz",
+    "view": "Ver",
+    "continueTitle": "Presentar con el lápiz y seguir añadiendo a esta sesión",
+    "continue": "Continuar",
+    "pdfTitle": "Imprimir o guardar como PDF las diapositivas con la tinta de esta sesión",
+    "htmlTitle": "Descargar las diapositivas con la tinta de esta sesión como un solo archivo HTML que funciona sin conexión",
+    "exporting": "Exportando…",
+    "deleteConfirm": "¿Eliminar «{name}» y su tinta? No se puede deshacer.",
+    "deleteTitle": "Eliminar esta sesión",
+    "deleteLabel": "Eliminar {name}"
+  },
+  "pdfPages": {
+    "label": "Selecciona las páginas del PDF que quieres insertar",
+    "title": "Seleccionar páginas del PDF",
+    "count": {
+      "one": "{count} página: haz clic para seleccionar",
+      "other": "{count} páginas: haz clic para seleccionar"
+    },
+    "page": "Página {num}",
+    "selectAll": "Seleccionar todo",
+    "insertCount": {
+      "one": "Insertar {count} página",
+      "other": "Insertar {count} páginas"
+    }
+  },
+  "reviewWords": {
+    "title": "Revisar",
+    "body": "Aprueba u oculta palabras y preguntas escritas en una página privada, y marca preguntas como respondidas. Escanea el código con tu teléfono, o ábrelo en esta computadora en una pantalla que tu público no vea.<b> No muestres este código a tu público:</b> cualquiera que lo tenga puede aprobarlas.",
+    "openHere": "Abrir aquí",
+    "copyLink": "Copiar enlace"
+  },
+  "accountEmails": {
+    "codeSent": "Enviamos un código a {email}. Funciona durante {minutes} minutos.",
+    "verified": "{email} está verificado.",
+    "removed": "{email} se quitó.",
+    "education": "Si eres estudiante o docente, añade la dirección de tu institución y verifícala para obtener el precio educativo.",
+    "signIn": "Dirección de inicio de sesión",
+    "verifiedTag": "Verificado",
+    "sending": "Enviando…",
+    "sendNew": "Enviar un código nuevo",
+    "sendOne": "Enviar un código",
+    "remove": "Quitar {email}",
+    "codePlaceholder": "Código de 6 dígitos",
+    "codeLabel": "Código enviado a {email}",
+    "checking": "Comprobando…",
+    "verify": "Verificar",
+    "another": "Otra dirección de correo",
+    "sendCode": "Enviar código",
+    "cantSend": "Este servidor no puede enviar correos, así que aquí no se pueden añadir direcciones."
+  },
+  "importSlide": {
+    "title": "Importar diapositivas",
+    "deselectAll": "Deseleccionar todo",
+    "selectAll": "Seleccionar todo",
+    "beamer": "Desde LaTeX Beamer",
+    "beamerHint": "Escribe o pega frames, o suelta un .tex o el .zip de un proyecto",
+    "loadingDecks": "Cargando presentaciones...",
+    "noDecks": "No se encontraron otras presentaciones",
+    "untitled": "Sin título",
+    "slideCount": {
+      "one": "{count} diapositiva",
+      "other": "{count} diapositivas"
+    },
+    "loadingSlides": "Cargando diapositivas...",
+    "noSlides": "No hay diapositivas en esta presentación",
+    "slide": "Diapositiva {n}",
+    "import": {
+      "one": "Importar {count} diapositiva",
+      "other": "Importar {count} diapositivas"
+    }
+  }
+}

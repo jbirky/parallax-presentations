@@ -1,0 +1,959 @@
+{
+  "harmonics": {
+    "source": {
+      "single": "One",
+      "sum": "Sum",
+      "cap": "Cap",
+      "sky": "Random sky"
+    },
+    "partAuto": "The value: signed when real, colored by phase when complex",
+    "view": {
+      "lobes": "Lobes",
+      "sphere": "Sphere",
+      "sphereTitle": "The unit sphere colored by f",
+      "shape": "Shape",
+      "map": "Map",
+      "mapTitle": "A Mollweide or plate carrée map",
+      "table": "Table",
+      "tableTitle": "Every harmonic up to an ℓ"
+    },
+    "motion": {
+      "none": "Still",
+      "spin": "Spin",
+      "wave": "Wave",
+      "waveTitle": "Times e^(−iωt): a complex harmonic travels, a real one stands"
+    },
+    "norm": {
+      "orthonormal": "Orthonormal (physics)",
+      "4pi": "4π (geodesy)",
+      "schmidt": "Schmidt semi-normalized (geomagnetism)",
+      "unnormalized": "Unnormalized"
+    },
+    "build": {
+      "m": "Each m for this ℓ",
+      "l": "ℓ = 0, 1, … up to this one",
+      "band": "Band limits 1, 2, 4, … (cap or sky)",
+      "terms": "A sum, one term at a time"
+    },
+    "stepDown": "{name} down",
+    "stepUp": "{name} up",
+    "copyFailed": "Couldn’t copy: {message}",
+    "err": {
+      "band": "Band limits need a cap or a random sky.",
+      "terms": "One term at a time needs a sum that reads.",
+      "one": "That makes only one picture."
+    },
+    "startFrom": "Start from",
+    "startingPoint": "A starting point…",
+    "editingStep": "Editing step {n}",
+    "editingStart": "Editing the start",
+    "function": "Function",
+    "atChar": "{error} (at character {pos})",
+    "readsAs": "Reads as",
+    "sumNote": "Y(ℓ,m) follows the form below; Y_ℓ^m is complex; Y_{ℓ,m} and names like p_x, d_{xy}, d_z2 are real. Coefficients can use i, sqrt and pi.",
+    "form": "Form",
+    "complex": "Complex Yₗᵐ",
+    "real": "Real (orbitals)",
+    "radius": "Radius α",
+    "seed": "Seed {seed}",
+    "newDraw": "New Draw",
+    "show": "Show",
+    "viewLabel": "View",
+    "amplitude": "Amplitude ε",
+    "plate": "Plate carrée",
+    "eastLeft": "Longitude grows to the left, as on the sky",
+    "upTo": "Up to ℓ =",
+    "eachAs": "Each as",
+    "aSphere": "A sphere",
+    "motionLabel": "Motion",
+    "speed": "Speed",
+    "nodes": "Nodal lines (sphere, shape, map)",
+    "axes": "Axes",
+    "key": "Color key",
+    "label": "Label",
+    "formula": "Name and formula",
+    "colors": "Colors",
+    "dark": "For a dark slide",
+    "light": "For a light slide",
+    "conventions": "Conventions",
+    "cs": "Condon–Shortley phase (−1)<sup>m</sup>",
+    "convNote": "θ is measured from +z and φ from +x. These change the formulas and the weight of each term in a sum; one harmonic is drawn scaled to fit either way. Real harmonics keep p_x’s positive lobe on +x whatever the phase.",
+    "normalized": ": normalized.",
+    "capNote": "{count} terms. The ripples at the edge are Gibbs ringing: they narrow as ℓ grows but keep their height.",
+    "skyNote": "Gaussian a_ℓm with Cℓ ∝ ℓ^−{slope}, 2 ≤ ℓ ≤ {lmax}. Raising ℓ max adds detail without moving what’s already there.",
+    "tableNoteReal": "Every real harmonic with ℓ ≤ {max}: {count} pictures.",
+    "tableNoteComplex": "Every complex harmonic with ℓ ≤ {max}: {count} pictures.",
+    "copyPython": "Copy Python",
+    "copyTex": "Copy TeX",
+    "stepAngle": "Step {n}’s angle",
+    "startAngle": "Starting angle",
+    "keepTitle": "Start from the angle it’s turned to now",
+    "keepFirst": "Turn it on the canvas first",
+    "keep": "Keep This View",
+    "resetView": "Reset View",
+    "steps": "Steps",
+    "step": "Step {n}",
+    "startTitle": "The picture as the slide opens",
+    "start": "Start",
+    "captionPlaceholder": "Caption for this step",
+    "addStepTitle": "A new step after this one, showing the same picture",
+    "addStep": "Add a Step",
+    "earlier": "Earlier",
+    "later": "Later",
+    "removeStep": "Remove this step",
+    "wrote": {
+      "one": "Wrote the start and {count} step.",
+      "other": "Wrote the start and {count} steps."
+    },
+    "buildUp": "Build up…",
+    "firstStep": "First step at slide step",
+    "dragNote": "Drag it to turn it, on the canvas once it’s selected and when presenting. Moving from step to step, it morphs into the next picture."
+  },
+  "periodic": {
+    "show": {
+      "all": "The whole table",
+      "periods-1-4": "Periods 1–4",
+      "main-group": "Main groups (s and p blocks)",
+      "periods-1-3": "Periods 1–3, main groups",
+      "element": "One element’s card"
+    },
+    "card": {
+      "gap": "In the gap above the transition metals",
+      "side": "Beside the table"
+    },
+    "colorBy": {
+      "category": "Category",
+      "block": "Block (s, p, d, f)",
+      "state": "State at 298 K"
+    },
+    "tileText": {
+      "auto": "Name (in a heat map, the value)",
+      "mass": "Atomic mass",
+      "valence": "Valence electrons",
+      "none": "Nothing"
+    },
+    "view": {
+      "boxes": "Orbital boxes",
+      "shells": "Bohr shells",
+      "clouds": "Orbital clouds",
+      "none": "Not shown"
+    },
+    "group3": {
+      "gap": "Sc, Y, then 57–71 and 89–103",
+      "la": "Sc, Y, La, Ac",
+      "lu": "Sc, Y, Lu, Lr (IUPAC 2021)"
+    },
+    "hl": {
+      "none": "Nothing",
+      "group": "Groups",
+      "period": "Periods",
+      "block": "A block",
+      "category": "A category",
+      "state": "A state",
+      "z": "Elements"
+    },
+    "asAtRest": "As at rest",
+    "heatMap": "Heat map",
+    "elementPlaceholder": "Fe or 26",
+    "elementTitle": "A symbol or an atomic number",
+    "blockOption": "{block}-block",
+    "symbolsTitle": "Symbols or atomic numbers, separated by commas",
+    "groupsTitle": "Groups 1–18, separated by commas",
+    "periodsTitle": "Periods 1–7, separated by commas",
+    "step": "Step {n}",
+    "slideStep": "· slide step {n}",
+    "earlier": "Earlier",
+    "later": "Later",
+    "removeStep": "Remove this step",
+    "highlight": "Highlight",
+    "pinTitle": "The element the card shows and holds at this step",
+    "pin": "Pin",
+    "trendArrows": "Trend arrows",
+    "colorByLabel": "Color by",
+    "showLabel": "Show",
+    "cardTitle": "The gap is there only in the whole table and periods 1–4; elsewhere the card goes beside it",
+    "cardLabel": "Card",
+    "restTitle": "What the card shows until someone points at a tile, and in the PDF",
+    "rest": "Card shows at rest",
+    "doubleClick": "Or double-click a tile on the canvas.",
+    "electronsAs": "Electrons as",
+    "tilesShow": "Tiles show",
+    "group3Title": "Which elements go under scandium and yttrium",
+    "group3Label": "Group 3",
+    "colors": "Colors",
+    "dark": "For a dark slide",
+    "light": "For a light slide",
+    "showCore": "Show core electrons",
+    "labels": "Group and period numbers",
+    "legend": "Legend",
+    "source": "“Data: PubChem” on the card",
+    "highlightRest": "Highlight at rest",
+    "arrowsTitle": "Arrows along the top and side, the way the property grows",
+    "arrowsRest": "Trend arrows at rest",
+    "steps": "Steps",
+    "addStep": "Add a Step",
+    "firstStep": "First step at slide step",
+    "note": "Presenting, pointing at a tile shows it in the card and a click pins it; {key} lets go. The canvas shows it once selected."
+  },
+  "equation": {
+    "style": {
+      "callout": "Callout",
+      "brace": "Brace",
+      "sentence": "Sentence"
+    },
+    "anyColor": "Any color",
+    "badName": "A term's name can have letters, digits, - and _, and starts with a letter: \"{name}\" doesn't.",
+    "cantWrap": "That part can’t be a term on its own. Click it again to select more around it.",
+    "selectWords": "Select some words in the sentence first, then click the term they describe.",
+    "untitled": "Untitled term",
+    "before": "Before",
+    "allTerms": "All terms",
+    "title": "Interactive equation",
+    "howTo": "How to use",
+    "equation": "Equation",
+    "syntax": "Terms are written as <code>{syntax}</code>. Selecting part of the source selects it in the drawing too.",
+    "terms": "Terms",
+    "termsCount": "Terms ({count})",
+    "noTerms": "No terms yet. Click part of the equation on the right, then click <b>Make term</b>.",
+    "colorOf": "Color of {name}",
+    "stepTitle": "The slide's step when it's colored",
+    "labelPlaceholder": "Label, like Likelihood",
+    "label": "Label",
+    "notePlaceholder": "What it means (shown with the label)",
+    "explanation": "Explanation",
+    "earlier": "Earlier",
+    "moveEarlier": "Move earlier",
+    "later": "Later",
+    "moveLater": "Move later",
+    "removeTitle": "Remove the term (keeps the math)",
+    "removeTerm": "Remove term",
+    "labels": "Labels",
+    "labelStyle": "Label style",
+    "calloutHint": "A box around the term, with a line to its label and explanation.",
+    "braceHint": "A brace under (or over) the term, with its label and explanation.",
+    "sentenceHint": "A sentence under the equation, its phrases in the colors of the terms they describe.",
+    "sentencePlaceholder": "Describe the equation in words",
+    "linkTo": "Link the selected words to:",
+    "linkSyntax": "A linked phrase is written <code>{syntax}</code>.",
+    "presenting": "Presenting",
+    "howShown": "How terms are shown",
+    "steps": "Color one term per step (→ or a click)",
+    "hover": "Color a term while the pointer is over it",
+    "both": "Both",
+    "firstAt": "First term at step",
+    "firstAtTitle": "The slide's step (its fragments count too)",
+    "showAll": "Finish with a step that colors every term",
+    "keepTinted": "Keep earlier terms faintly colored",
+    "box": "Box",
+    "boxNote": "Labels can reach past the box; the dashed line in the preview is its edge.",
+    "mode": "Mode",
+    "selectTerms": "Select terms",
+    "selectHint": "Click part of the equation to select it. Click again to select more around it, or drag across parts.",
+    "hoverHint": "Point at a term to try the hover.",
+    "termCount": {
+      "one": "{count} term. Select another part to add one, or click a term to edit it.",
+      "other": "{count} terms. Select another part to add one, or click a term to edit it."
+    },
+    "nothing": "Nothing selected.",
+    "isTerm": "is a term. Edit it on the left.",
+    "selected": "Selected",
+    "makeTerm": "Make term",
+    "step": "Step",
+    "palette": {
+      "cat": {
+        "greek": "Greek",
+        "operators": "Operators",
+        "relations": "Relations",
+        "arrows": "Arrows",
+        "functions": "Functions",
+        "accents": "Accents",
+        "structures": "Structures",
+        "misc": "Misc"
+      },
+      "desc": {
+        "fraction": "Fraction",
+        "sqrt": "Square root",
+        "nthRoot": "Nth root",
+        "superscript": "Superscript",
+        "subscript": "Subscript",
+        "sum": "Sum",
+        "integral": "Integral",
+        "product": "Product",
+        "parentheses": "Parentheses",
+        "brackets": "Brackets",
+        "braces": "Braces",
+        "abs": "Absolute value",
+        "matrix": "Matrix",
+        "cases": "Cases",
+        "dotsCenter": "Dots (center)",
+        "dotsVertical": "Dots (vertical)",
+        "text": "Text in math"
+      },
+      "titled": "{desc}: {latex}"
+    }
+  },
+  "mathGrid": {
+    "preset": {
+      "cartesian": "Cartesian",
+      "polar": "Polar",
+      "waveMesh": "Wave Mesh",
+      "logPolar": "Log Polar",
+      "perspective": "Perspective",
+      "gravityWell": "Gravity Well",
+      "saddle": "Saddle",
+      "spiral": "Spiral",
+      "diamond": "Diamond",
+      "sinusoidal": "Sinusoidal"
+    },
+    "invalid": "Invalid expression",
+    "noPoints": "No valid points",
+    "title": "Math Grid",
+    "presets": "Presets",
+    "min": "{v} min",
+    "max": "{v} max",
+    "lines": "{v} lines",
+    "showLines": "{v}-lines",
+    "bg": "BG",
+    "dark": "Dark",
+    "slate": "Slate",
+    "white": "White",
+    "black": "Black",
+    "available": "Available: {list}",
+    "enterValid": "Enter valid expressions"
+  },
+  "imageViewer": {
+    "modeNote": {
+      "zoom": "One picture, to zoom into and move around.",
+      "slider": "Both in the same place, with a divider to drag between them.",
+      "fade": "The second fades in over the first.",
+      "side": "Next to each other, zoomed and moved together."
+    },
+    "mode": {
+      "zoom": "Zoom",
+      "slider": "Slider",
+      "fade": "Fade",
+      "side": "Side by side"
+    },
+    "loadFailed": "That picture couldn’t be loaded.",
+    "uploadFailed": "The image couldn’t be uploaded: {message}",
+    "needHttps": "An address starts with https://.",
+    "discard": "Discard your changes to this image viewer?",
+    "first": "First picture",
+    "second": "Second picture",
+    "sizePx": "{w} × {h} px",
+    "sizeUnknown": "Size unknown",
+    "tiles": ", IIIF, in tiles",
+    "removeSecond": "Remove the second picture",
+    "replace": "Replace…",
+    "upload": "Upload…",
+    "address": "{name}’s address",
+    "addressPlaceholder": "or an image or IIIF address",
+    "use": "Use",
+    "labelOf": "{name}’s label",
+    "labelBefore": "Label on it, such as Before",
+    "labelAfter": "Label on it, such as After",
+    "altOf": "{name}’s alt text",
+    "altPlaceholder": "Alt text: what it shows",
+    "title": "Image viewer",
+    "previewHint": "{next} or {space} goes to the next step, {back} goes back, {esc} returns to editing.",
+    "editHint": "Scroll to zoom, drag to move, double-click to zoom in.",
+    "startHint": "Start with a picture: upload one, or paste its address.",
+    "backToEditing": "Back to editing",
+    "previewSteps": "Preview steps",
+    "howTo": "How to use",
+    "prevStep": "Previous step",
+    "nextStep": "Next step",
+    "stepOf": "Step {n} of {total}",
+    "noSteps": "No steps yet. Add views on the right.",
+    "compare": "Compare",
+    "direction": "Direction",
+    "leftRight": "Left and right",
+    "topBottom": "Top and bottom",
+    "lineUp": "Line the second up with the first",
+    "alignRight": "Right, %",
+    "alignDown": "Down, %",
+    "alignSize": "Size, %",
+    "startsAt": "Starts at",
+    "useView": "Use this view",
+    "goThere": "Go there ({zoom})",
+    "goThereTitle": "Go there",
+    "views": "Views at steps",
+    "viewsHint": "Each click of the slide flies to the next view. Move the picture where you want it ({zoom} now), then add it.",
+    "setNowTitle": "Set to the view now",
+    "setNow": "Set view {n} to the view now",
+    "moveUp": "Move view {n} up",
+    "moveDown": "Move view {n} down",
+    "deleteView": "Delete view {n}",
+    "caption": "View {n}’s caption",
+    "captionPlaceholder": "Caption (optional)",
+    "addView": "Add this view",
+    "firstAt": "First at slide step",
+    "presenting": "Presenting",
+    "controls": "Zoom buttons",
+    "minimap": "A small map while zoomed in",
+    "zoomsTo": "Zooms in to",
+    "maxSharp": "As far as it’s sharp (8× at least)",
+    "background": "Background",
+    "backgroundColor": "Background color"
+  },
+  "music": {
+    "syntax": [
+      "A title, and who wrote it",
+      "The meter (C is common time, C| cut time)",
+      "The length of a plain note: here an eighth",
+      "The tempo, for playing (also Q:\"Allegro\" 1/4=120)",
+      "The key, last in the header; add bass, alto or tenor for a clef",
+      "Notes from middle C up; C, is lower and c' higher",
+      "Sharp, flat, natural",
+      "Twice, half, one and a half; A dotted, then B short",
+      "Rests; Z rests the whole measure",
+      "A chord of notes; a chord symbol above",
+      "A tie, a slur, a triplet",
+      "Bars, repeats and endings",
+      "Staccato, accent, fermata (also tenuto, trill)",
+      "Dynamics, and crescendo hairpins (!>(! for diminuendo)",
+      "Lyrics, a syllable a note, under the line above",
+      "A staff of its own; [V:RH] at a line’s start writes in it"
+    ],
+    "discard": "Discard your changes to this score?",
+    "replaceTemplate": "Replace this score with the template?",
+    "copyFailed": "Couldn’t copy: {message}",
+    "previewHint": "{next} or {space} goes to the next step, {back} goes back, {esc} returns to editing.",
+    "measures": {
+      "one": "{count} measure",
+      "other": "{count} measures"
+    },
+    "onStaves": "{measures} on {staves} staves",
+    "hint": "{measures}. ABC notation: a tune from an ABC collection pastes in as it is.",
+    "title": "Music notation",
+    "templateLabel": "Start from a template",
+    "startFrom": "Start from…",
+    "stop": "Stop",
+    "play": "Play",
+    "backToEditing": "Back to editing",
+    "previewBuild": "Preview build",
+    "howTo": "How to use",
+    "abc": "ABC notation",
+    "syntaxTitle": "Syntax",
+    "syntaxNote": "Notes written together without a space are beamed. Each line of music is a line of the score. Grace notes are read and left out.",
+    "prevStep": "Previous step",
+    "nextStep": "Next step",
+    "stepOf": "Step {n} of {total}",
+    "atOnce": "Everything appears at once. Choose how it builds on the right.",
+    "colors": "Colors",
+    "dark": "For a dark slide",
+    "light": "For a light slide",
+    "played": "Played notes light up in orange.",
+    "noteNames": "Note names",
+    "justNotes": "Just the notes.",
+    "namesHint": "Under each note, with its sharp or flat, for teaching to read music.",
+    "steps": "Steps",
+    "build": "Build",
+    "allAtOnce": "All at once",
+    "byMeasure": "By measure",
+    "byLine": "By line",
+    "wholeScore": "The whole score shows when the slide opens.",
+    "stepsMeasure": {
+      "one": "{count} step: each measure appears at a click, on every staff at once.",
+      "other": "{count} steps: each measure appears at a click, on every staff at once."
+    },
+    "stepsLine": {
+      "one": "{count} step: each line appears at a click, on every staff at once.",
+      "other": "{count} steps: each line appears at a click, on every staff at once."
+    },
+    "dimPast": "Fade the earlier steps",
+    "presenting": "Presenting",
+    "player": "A play button on the score",
+    "playerHint": "Click it while presenting to hear the score at its tempo (Q:), each note lighting as it plays. Repeats and endings are played as written.",
+    "copy": "Copy",
+    "copyHint": "ABC opens in MuseScore (with its ABC import), EasyABC and abcjs."
+  },
+  "poll": {
+    "title": "Title",
+    "market": "Market",
+    "question": "Question",
+    "answerWith": "Answer with",
+    "kind": {
+      "choice": "Options to pick from",
+      "number": "A number",
+      "rating": "A rating",
+      "words": "Words (a word cloud)",
+      "qa": "Questions (a Q&A)",
+      "market": "A market game"
+    },
+    "scale": "Scale",
+    "range": "{min} to {max}",
+    "lowEnd": "Low end",
+    "lowPlaceholder": "Not at all",
+    "highEnd": "High end",
+    "highPlaceholder": "Very",
+    "wordsEach": "Words each person can send",
+    "approveWords": "Approve words before they show",
+    "reviewNote": "In Live Present, <b>Review</b> in the red LIVE bar opens a page only you see, on this computer or your phone.",
+    "approveQuestions": "Approve questions before they show",
+    "qaNote": "With a Q&A on any slide, phones can ask and upvote questions all through Live Present; this slide shows the most upvoted. Approve them with <b>Review</b> in the red LIVE bar. One Q&A is used: the deck’s first.",
+    "lowestValue": "Lowest value",
+    "highestValue": "Highest value",
+    "before": "Before",
+    "beforeNumber": "Before the number",
+    "after": "After",
+    "afterNumber": "After the number",
+    "marketNote": "Each phone becomes a buyer or a seller with a private value or cost in this range, and sends the price it will trade at. For another round, duplicate the slide.",
+    "lowest": "Lowest",
+    "highest": "Highest",
+    "correctQuiz": "Correct answer (makes it a quiz)",
+    "correctAnswer": "Correct answer",
+    "outside": "The correct answer is outside the range, so it isn’t used.",
+    "graphTitle": "A new slide after this one, with the answers sorted on a graph",
+    "graph": "Add a graph of the answers",
+    "answers": "Answers",
+    "correct": "Correct",
+    "answer": "Answer {letter}",
+    "removeAnswer": "Remove answer {letter}",
+    "isCorrect": "Answer {letter} is correct",
+    "goesTo": "Answer {letter} goes to",
+    "nowhere": "Nowhere",
+    "deletedSlide": "A deleted slide",
+    "addAnswer": "Add answer",
+    "branching": "Answers choose the next slide",
+    "multiple": "Let people pick several",
+    "showVotes": "Show votes",
+    "live": "As they come in",
+    "closed": "When voting closes",
+    "textSize": "Text size",
+    "firstStep": "First step",
+    "closesAt": "Closes at step",
+    "liveMarket": "In <b>Live Present</b> (cloud version), the audience answers on their phones. Click {step} closes the market and shows the price; click {next} shows the true values and costs. A slide asks its first poll only.",
+    "liveGoTo": "In <b>Live Present</b> (cloud version), the audience answers on their phones. Click {step} closes voting and click {next} goes to the winning answer’s slide. Presented any other way, clicking an answer goes to its slide. A slide asks its first poll only.",
+    "liveQuiz": "In <b>Live Present</b> (cloud version), the audience answers on their phones. Click {step} closes voting and click {next} shows the answer. Presented any other way, click {step} shows it. A slide asks its first poll only.",
+    "livePlain": "In <b>Live Present</b> (cloud version), the audience answers on their phones. Click {step} closes voting. Presented any other way, the slide shows the question and how to answer. A slide asks its first poll only.",
+    "results": {
+      "answers": {
+        "one": "{count} answer",
+        "other": "{count} answers"
+      },
+      "correctAnswer": "Correct answer",
+      "notReviewed": "not reviewed",
+      "status": {
+        "answered": "answered",
+        "hidden": "hidden"
+      },
+      "noAnswers": "No answers.",
+      "trades": {
+        "one": "{count} trade",
+        "other": "{count} trades"
+      },
+      "market": "{buyers} buyers and {sellers} sellers · {trades}",
+      "marketAt": "{buyers} buyers and {sellers} sellers · {trades} at <b>{price}</b>",
+      "equilibrium": "With their true values and costs: {trades} at {price}",
+      "efficiency": " · the market made {percent}% of the possible gains",
+      "number": "Median <b>{median}</b> · average {mean} · from {lowest} to {highest}",
+      "numberAnswer": " · correct answer {answer}",
+      "rating": "Average <b>{mean}</b> from {low} to {high}",
+      "withLabel": "{value} ({label})",
+      "answer": "Answer {letter}",
+      "title": "Poll results",
+      "lead": "What your audience answered in Live Present. Sessions and their answers are deleted 30 days after they start. Answers are anonymous.",
+      "reading": "Reading the results…",
+      "none": "No live session of this presentation has asked a poll in the last 30 days.",
+      "sessions": "Sessions",
+      "running": "{when} · running",
+      "polls": {
+        "one": "<b>{count}</b> poll · {answers}",
+        "other": "<b>{count}</b> polls · {answers}"
+      },
+      "questions": {
+        "one": "{count} question from {people}",
+        "other": "{count} questions from {people}"
+      },
+      "people": {
+        "one": "{count} person",
+        "other": "{count} people"
+      },
+      "orders": {
+        "one": "{count} order",
+        "other": "{count} orders"
+      },
+      "downloadCsv": "Download CSV"
+    }
+  },
+  "bibliography": {
+    "noEntries": "No valid BibTeX entries found",
+    "allDuplicates": {
+      "one": "That entry is already in your library (the same key, DOI, or title and year)",
+      "other": "All {count} entries are already in your library (the same key, DOI, or title and year)"
+    },
+    "parseFailed": "Failed to parse BibTeX: {message}",
+    "zoteroInvalid": "Saved credentials invalid: {message}",
+    "zoteroNeed": "Enter your Zotero User ID and API Key",
+    "zoteroFailed": "Failed to connect: {message}",
+    "searchFailed": "Search failed: {message}",
+    "title": "Bibliography",
+    "citedCount": "{cited} of {total} cited",
+    "tab": {
+      "library": "Library",
+      "import": "Import BibTeX",
+      "zotero": "Zotero",
+      "settings": "Settings"
+    },
+    "added": {
+      "one": "Added {count} entry.",
+      "other": "Added {count} entries."
+    },
+    "skipped": "Skipped {count} already in your library: {list}{more}.",
+    "skippedItem": "“{title}”",
+    "skippedAs": "“{title}” (as {key})",
+    "andMore": ", and {count} more",
+    "dismiss": "Dismiss",
+    "searchPlaceholder": "Search title, author, year, key...",
+    "searchLabel": "Search the library",
+    "matchCount": "{count} of {total}",
+    "duplicates": {
+      "one": "{count} duplicate",
+      "other": "{count} duplicates"
+    },
+    "duplicatesNote": "The same paper is in the library more than once, so it can be listed twice in the references. Remove the copies marked below.",
+    "noMatch": "No entries match “{query}”",
+    "empty": "No bibliography entries yet",
+    "emptyHint": "Import a .bib file or connect to Zotero to add references",
+    "cited": "Cited in this presentation",
+    "notCited": "Not cited yet — it gets no index and stays off the references slide",
+    "untitled": "Untitled",
+    "duplicateTitle": "The same DOI, or the same title and year: remove this copy so the paper is listed once in the references",
+    "duplicateOf": "duplicate of {key}",
+    "citeTitle": "Insert citation at cursor",
+    "cite": "Cite",
+    "clearToReorder": "Clear the search to reorder",
+    "removeEntry": "Remove {key}",
+    "footer": "Only cited entries are indexed and listed on the auto-generated “References” slide. The arrows order the library itself — numbering follows <b>{order}</b>, set under Settings.",
+    "orderAlphabetical": "alphabetical order",
+    "orderPresentation": "presentation order",
+    "citationStyle": "Citation style",
+    "numbered": "Numbered — [1], [2], [3]",
+    "authorYear": "Author & year — (Smith et al., 2020)",
+    "indexOrder": "Index order",
+    "presentation": "Presentation order",
+    "presentationHelp": "Numbered as citations first appear, slide by slide and top to bottom within a slide.",
+    "alphabetical": "Alphabetical order",
+    "alphabeticalHelp": "Numbered by first author, then year, then title.",
+    "index": "Index · {cited} cited of {total} in the library",
+    "nothingCited": "Nothing is cited yet, so nothing is indexed and no references slide is generated. Cite an entry from the Library tab to give it a number.",
+    "stale": {
+      "one": "{count} marker in your slides still show an older number.",
+      "other": "{count} markers in your slides still show an older number."
+    },
+    "unlinked": {
+      "one": "{count} marker were written before markers carried their entry, so they cannot follow the index.",
+      "other": "{count} markers were written before markers carried their entry, so they cannot follow the index."
+    },
+    "renumberNote": "Presenting and exporting always use the index above; this rewrites what is stored in the slides to match.",
+    "linkRenumber": "Link and renumber markers",
+    "renumber": "Renumber markers",
+    "uploadBib": "Upload .bib file",
+    "pastePlaceholder": "Paste BibTeX entries here...",
+    "importEntries": "Import Entries",
+    "zoteroIntro": "Connect to your Zotero library. Find your numeric User ID and create an API key at <link>zotero.org/settings/keys</link>.",
+    "userId": "User ID",
+    "userIdHint": "(numeric, not username)",
+    "userIdPlaceholder": "e.g. 12345678 (from zotero.org/settings/keys)",
+    "apiKey": "API Key",
+    "apiKeyPlaceholder": "Enter your Zotero API key",
+    "connecting": "Connecting...",
+    "connect": "Connect to Zotero",
+    "zoteroSearchPlaceholder": "Search title, author, year...",
+    "allCollections": "All Collections",
+    "loading": "Loading...",
+    "itemsFound": {
+      "one": "{count} items found",
+      "other": "{count} items found"
+    },
+    "importAll": "Import all visible",
+    "alreadyAs": "Already in your library as {key}",
+    "import": "Import",
+    "added2": "Added",
+    "inLibrary": "In library",
+    "page": "{from}–{to} of {total}",
+    "disconnect": "Disconnect Zotero"
+  },
+  "anime": {
+    "template": {
+      "scatterDots": {
+        "name": "Scatter Dots",
+        "desc": "Dots scatter from center then reform into a pattern"
+      },
+      "staggerGrid": {
+        "name": "Stagger Grid",
+        "desc": "Grid of squares with ripple stagger animation"
+      },
+      "morphPath": {
+        "name": "Path Morph",
+        "desc": "SVG path morphs between two shapes"
+      },
+      "orbit": {
+        "name": "Orbital",
+        "desc": "Elements orbit around a central point"
+      },
+      "waveBars": {
+        "name": "Wave Bars",
+        "desc": "Vertical bars animate in a sine wave pattern"
+      },
+      "particleBurst": {
+        "name": "Particle Burst",
+        "desc": "Particles explode outward and fade"
+      },
+      "textScramble": {
+        "name": "Text Scramble",
+        "desc": "Characters scramble then resolve into text"
+      },
+      "breathing": {
+        "name": "Breathing",
+        "desc": "Concentric rings pulse with breathing rhythm"
+      },
+      "cascadeLines": {
+        "name": "Cascade Lines",
+        "desc": "Horizontal lines draw on with staggered timing"
+      },
+      "springGrid": {
+        "name": "Spring Grid",
+        "desc": "Grid with elastic spring physics on hover"
+      },
+      "pendulum": {
+        "name": "Pendulum",
+        "desc": "Swinging pendulum with trail"
+      },
+      "fireworks": {
+        "name": "Fireworks",
+        "desc": "Bursts of colored particles like fireworks"
+      },
+      "custom": {
+        "name": "Custom Code",
+        "desc": "Write your own anime.js animation from scratch"
+      }
+    },
+    "title": "Anime.js Animation",
+    "preview": "Anime.js preview",
+    "customLabel": "Custom HTML + anime.js code",
+    "refresh": "Refresh Preview",
+    "color1": "Color 1",
+    "color2": "Color 2",
+    "count": "Count",
+    "duration": "Duration (s)",
+    "bg": "BG",
+    "dark": "Dark",
+    "slate": "Slate",
+    "black": "Black",
+    "white": "White",
+    "editAsCodeTitle": "Copy this template's code to the custom editor for manual editing",
+    "editAsCode": "Edit as code"
+  },
+  "kinetic": {
+    "template": {
+      "typewriter": {
+        "name": "Typewriter",
+        "desc": "Characters appear one at a time with a blinking cursor"
+      },
+      "wordReveal": {
+        "name": "Word Reveal",
+        "desc": "Words fade and slide in one by one"
+      },
+      "revolve": {
+        "name": "Revolve",
+        "desc": "3D rotation around the Y-axis"
+      },
+      "wave": {
+        "name": "Wave",
+        "desc": "Letters undulate in a sine wave"
+      },
+      "splitFlap": {
+        "name": "Split-Flap",
+        "desc": "Airport departure board flip effect"
+      },
+      "fadeCascade": {
+        "name": "Fade Cascade",
+        "desc": "Letters fade in with cascading delay"
+      },
+      "circular": {
+        "name": "Circular Orbit",
+        "desc": "Text arranged on a rotating circle"
+      },
+      "glitch": {
+        "name": "Glitch",
+        "desc": "Digital glitch with color channel split"
+      },
+      "bounce": {
+        "name": "Bounce In",
+        "desc": "Letters drop in with spring physics"
+      },
+      "staggerCenter": {
+        "name": "Stagger Center",
+        "desc": "Letters spread out from center"
+      },
+      "custom": {
+        "name": "Custom Code",
+        "desc": "Write your own kinetic text HTML/CSS/JS"
+      }
+    },
+    "title": "Kinetic Text",
+    "backToTemplate": "Back to template",
+    "editAsCode": "Edit as code",
+    "preview": "Kinetic text preview",
+    "customHint": "Full HTML/CSS/JS — write your own animation",
+    "refresh": "Refresh Preview",
+    "sizePx": "Size (px)",
+    "weight": "Weight",
+    "duration": "Duration (s)",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "templateLabel": "Template"
+  },
+  "three": {
+    "template": {
+      "rotatingCube": {
+        "name": "Rotating Cube",
+        "desc": "Simple colored cube with orbit controls"
+      },
+      "wireframeSphere": {
+        "name": "Wireframe Sphere",
+        "desc": "Icosahedron wireframe with glow effect"
+      },
+      "particleCloud": {
+        "name": "Particle Cloud",
+        "desc": "Thousands of floating particles"
+      },
+      "torusKnot": {
+        "name": "Torus Knot",
+        "desc": "Shiny torus knot with reflections"
+      },
+      "wavePlane": {
+        "name": "Wave Plane",
+        "desc": "Animated sine wave deforming a plane mesh"
+      },
+      "galaxy": {
+        "name": "Galaxy",
+        "desc": "Spiral galaxy of star particles"
+      },
+      "terrain": {
+        "name": "Terrain",
+        "desc": "Procedural terrain with height-based coloring"
+      },
+      "instancedSpheres": {
+        "name": "Instanced Spheres",
+        "desc": "Grid of spheres with wave animation"
+      },
+      "custom": {
+        "name": "Custom Code",
+        "desc": "Write your own Three.js scene"
+      }
+    },
+    "title": "Three.js Scene",
+    "preview": "Three.js preview",
+    "customLabel": "Custom Three.js code (ES module imports)",
+    "refresh": "Refresh Preview",
+    "background": "Background",
+    "transparent": "Transparent",
+    "dark": "Dark",
+    "slate": "Slate",
+    "black": "Black",
+    "navy": "Navy",
+    "white": "White",
+    "speed": "Speed",
+    "descHint": "{desc} — drag to orbit, scroll to zoom",
+    "editAsCodeTitle": "Copy this template to the custom editor",
+    "editAsCode": "Edit as code"
+  },
+  "molecule": {
+    "file": "File",
+    "fetching": "Fetching…",
+    "adding": "Adding…",
+    "replacing": "Replacing…",
+    "addTitle": "Add a molecule",
+    "changeTitle": "Change the molecule",
+    "lead": "A 3D structure you and your audience can turn while you present. It's saved with the presentation, so presenting doesn't need the internet.",
+    "pdbPlaceholder": "PDB ID, like 1UBQ",
+    "pubchemPlaceholder": "Name or CID, like caffeine or 2519",
+    "pdbLabel": "PDB ID",
+    "pubchemLabel": "Compound name or PubChem CID",
+    "replace": "Replace",
+    "try": "Try",
+    "pdbNote": "Proteins, nucleic acids and their complexes from rcsb.org, drawn as cartoons with their ligands.",
+    "pubchemNote": "Small molecules from pubchem.ncbi.nlm.nih.gov, in the 3D shape PubChem computed for them.",
+    "chooseFile": "↑ Choose a structure file",
+    "formats": "PDB, mmCIF, SDF, MOL, MOL2, XYZ, PQR or GRO, up to {size}."
+  },
+  "tikz": {
+    "loadFailed": "Couldn’t load the editor: {message}",
+    "didntStart": "The editor didn’t start. Close this and try again.",
+    "empty": "The diagram is empty. Draw something, or Cancel.",
+    "discard": "Discard your changes to this diagram?",
+    "title": "TikZ diagram",
+    "hint": "Use $$…$$ for math in labels. Save puts the diagram on the slide and keeps its TikZ code.",
+    "frame": "TikZ diagram editor",
+    "loading": "Loading the editor…"
+  },
+  "htmlEmbed": {
+    "label": "HTML embed",
+    "title": "HTML / D3 Embed",
+    "content": "Content",
+    "code": "Code",
+    "contentHint": "The words and numbers this embed shows. Apply puts them on the slide.",
+    "codeHint": "D3, plain HTML, or any JavaScript — renders in an iframe",
+    "fixInCode": "Fix it in the code",
+    "previewFrame": "Embed preview",
+    "contentNote": "The embed reads these fields from a block of JSON in its code, marked <code>{marker}</code>. Anything else about it is in the Code tab.",
+    "codeLabel": "Embed code"
+  },
+  "embed": {
+    "badJson": "Not valid JSON yet: the last valid value is kept",
+    "onePerLine": "One per line",
+    "row": "Row",
+    "cellLabel": "{label}, row {n}",
+    "addCell": "+ add",
+    "moveUp": "Move row {n} up",
+    "moveUpTitle": "Move up",
+    "moveDown": "Move row {n} down",
+    "moveDownTitle": "Move down",
+    "removeRow": "Remove row {n}",
+    "addRow": "+ Add row",
+    "onePerLineHint": " · one per line",
+    "empty": "The content block is empty."
+  },
+  "plugins": {
+    "status": {
+      "pending": "Waiting for review",
+      "approved": "Approved",
+      "rejected": "Not approved",
+      "revoked": "Withdrawn"
+    },
+    "title": "Plugins",
+    "browse": "Browse",
+    "publish": "Publish",
+    "browseIntro": "Plugins made by other people, each from a GitHub repo and reviewed before it’s listed. An installed plugin’s elements are in the Plugins menu. <link>See them live in the gallery</link>",
+    "search": "Search plugins",
+    "noneListed": "No community plugins are listed yet. Publish one from a GitHub repo.",
+    "noMatch": "No plugins match.",
+    "installs": {
+      "one": "{count} install",
+      "other": "{count} installs"
+    },
+    "installed": "Installed",
+    "install": "Install",
+    "publishIntro": "Publish a plugin from a public GitHub repo. An admin reviews each version before other people can install it. New to plugins? Start from the <link>plugin template</link>.",
+    "needs": "What the repo needs at the tag",
+    "need1": "<code>parallax-plugin.json</code> at the root, its <code>version</code> the tag’s (tag <code>v1.2.0</code> or <code>1.2.0</code>)",
+    "need2": "The built plugin committed in <code>dist/</code>: its <code>sandbox</code> page, one self-contained HTML file, at most 2 MB in all",
+    "need3": "An <code>id</code> such as <code>io.github.you.plugin</code>, a <code>license</code>, and element types under <code>contributes.elementTypes</code>",
+    "need4": "No <code>main</code>: a community plugin runs only in its sandbox",
+    "need5": "Each host it loads from or sends to, as <code>network:host</code> in <code>permissions</code>; it can reach no others",
+    "repo": "GitHub repo",
+    "lookUp": "Look up",
+    "noTags": "This repo has no version tags yet. Tag a commit <code>v1.0.0</code> and look it up again.",
+    "version": "Version",
+    "importing": "Importing…",
+    "importTag": "Import {tag}",
+    "import": "Import",
+    "imported": "Imported {name} {version}. It’s waiting for review.",
+    "yourImports": "Your imports",
+    "noneYet": "None yet."
+  }
+}

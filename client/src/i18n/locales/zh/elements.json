@@ -1,0 +1,960 @@
+{
+  "_review": ["*"],
+  "harmonics": {
+    "source": {
+      "single": "单个",
+      "sum": "求和",
+      "cap": "球冠",
+      "sky": "随机天空"
+    },
+    "partAuto": "函数值：实数时显示正负，复数时按相位着色",
+    "view": {
+      "lobes": "波瓣",
+      "sphere": "球面",
+      "sphereTitle": "按 f 着色的单位球面",
+      "shape": "形状",
+      "map": "地图",
+      "mapTitle": "摩尔维德投影或等距圆柱投影地图",
+      "table": "表格",
+      "tableTitle": "直到某个 ℓ 的所有球谐函数"
+    },
+    "motion": {
+      "none": "静止",
+      "spin": "自转",
+      "wave": "波动",
+      "waveTitle": "乘以 e^(−iωt)：复球谐函数形成行波，实球谐函数形成驻波"
+    },
+    "norm": {
+      "orthonormal": "正交归一化（物理学）",
+      "4pi": "4π 归一化（大地测量学）",
+      "schmidt": "施密特半归一化（地磁学）",
+      "unnormalized": "未归一化"
+    },
+    "build": {
+      "m": "此 ℓ 下的每个 m",
+      "l": "ℓ = 0, 1, … 直到当前值",
+      "band": "带限 1, 2, 4, …（球冠或天空）",
+      "terms": "求和，每次一项"
+    },
+    "stepDown": "{name} 减小",
+    "stepUp": "{name} 增大",
+    "copyFailed": "无法复制：{message}",
+    "err": {
+      "band": "带限需要球冠或随机天空。",
+      "terms": "每次一项需要一个可解析的求和式。",
+      "one": "这样只能生成一张图。"
+    },
+    "startFrom": "起点",
+    "startingPoint": "选择起点…",
+    "editingStep": "正在编辑第 {n} 步",
+    "editingStart": "正在编辑起始画面",
+    "function": "函数",
+    "atChar": "{error}（位于第 {pos} 个字符）",
+    "readsAs": "解析为",
+    "sumNote": "Y(ℓ,m) 采用下方选择的形式；Y_ℓ^m 为复数；Y_{ℓ,m} 以及 p_x、d_{xy}、d_z2 等名称为实数。系数可以使用 i、sqrt 和 pi。",
+    "form": "形式",
+    "complex": "复数 Yₗᵐ",
+    "real": "实数（轨道）",
+    "radius": "半径 α",
+    "seed": "种子 {seed}",
+    "newDraw": "重新抽样",
+    "show": "显示",
+    "viewLabel": "视图",
+    "amplitude": "振幅 ε",
+    "plate": "等距圆柱投影",
+    "eastLeft": "经度向左增大，与天空中一致",
+    "upTo": "直到 ℓ =",
+    "eachAs": "每个显示为",
+    "aSphere": "球面",
+    "motionLabel": "运动",
+    "speed": "速度",
+    "nodes": "节线（球面、形状、地图）",
+    "axes": "坐标轴",
+    "key": "色标",
+    "label": "标签",
+    "formula": "名称和公式",
+    "colors": "颜色",
+    "dark": "适用于深色幻灯片",
+    "light": "适用于浅色幻灯片",
+    "conventions": "约定",
+    "cs": "Condon–Shortley 相位 (−1)<sup>m</sup>",
+    "convNote": "θ 从 +z 轴量起，φ 从 +x 轴量起。这些选项会改变公式以及求和中每一项的权重；单个球谐函数无论如何都会缩放到合适大小。无论相位如何，实球谐函数 p_x 的正波瓣始终位于 +x 方向。",
+    "normalized": "：已归一化。",
+    "capNote": "{count} 项。边缘的波纹是吉布斯振荡：随 ℓ 增大而变窄，但幅度不变。",
+    "skyNote": "高斯分布的 a_ℓm，Cℓ ∝ ℓ^−{slope}，2 ≤ ℓ ≤ {lmax}。提高 ℓ 最大值会增加细节，而不改变已有的结构。",
+    "tableNoteReal": "ℓ ≤ {max} 的所有实球谐函数：共 {count} 张图。",
+    "tableNoteComplex": "ℓ ≤ {max} 的所有复球谐函数：共 {count} 张图。",
+    "copyPython": "复制 Python",
+    "copyTex": "复制 TeX",
+    "stepAngle": "第 {n} 步的角度",
+    "startAngle": "起始角度",
+    "keepTitle": "从当前旋转到的角度开始",
+    "keepFirst": "请先在画布上旋转它",
+    "keep": "保留此视角",
+    "resetView": "重置视角",
+    "steps": "步骤",
+    "step": "第 {n} 步",
+    "startTitle": "幻灯片打开时的画面",
+    "start": "起始",
+    "captionPlaceholder": "此步骤的说明",
+    "addStepTitle": "在此后新增一步，显示相同的画面",
+    "addStep": "添加步骤",
+    "earlier": "提前",
+    "later": "推后",
+    "removeStep": "移除此步骤",
+    "wrote": {
+      "one": "已生成起始画面和 {count} 个步骤。",
+      "other": "已生成起始画面和 {count} 个步骤。"
+    },
+    "buildUp": "逐步构建…",
+    "firstStep": "第一步对应幻灯片步骤",
+    "dragNote": "拖动可旋转：选中后在画布上可用，演示时也可用。从一步切换到下一步时，画面会变形过渡到下一张图。"
+  },
+  "periodic": {
+    "show": {
+      "all": "完整周期表",
+      "periods-1-4": "第 1–4 周期",
+      "main-group": "主族（s 区和 p 区）",
+      "periods-1-3": "第 1–3 周期，主族",
+      "element": "单个元素卡片"
+    },
+    "card": {
+      "gap": "在过渡金属上方的空白处",
+      "side": "在周期表旁边"
+    },
+    "colorBy": {
+      "category": "类别",
+      "block": "分区（s、p、d、f）",
+      "state": "298 K 时的物态"
+    },
+    "tileText": {
+      "auto": "名称（热图中为数值）",
+      "mass": "原子质量",
+      "valence": "价电子",
+      "none": "无"
+    },
+    "view": {
+      "boxes": "轨道方框图",
+      "shells": "玻尔电子层",
+      "clouds": "电子云",
+      "none": "不显示"
+    },
+    "group3": {
+      "gap": "Sc、Y，然后是 57–71 和 89–103",
+      "la": "Sc、Y、La、Ac",
+      "lu": "Sc、Y、Lu、Lr（IUPAC 2021）"
+    },
+    "hl": {
+      "none": "无",
+      "group": "族",
+      "period": "周期",
+      "block": "分区",
+      "category": "类别",
+      "state": "物态",
+      "z": "元素"
+    },
+    "asAtRest": "与默认状态相同",
+    "heatMap": "热图",
+    "elementPlaceholder": "Fe 或 26",
+    "elementTitle": "元素符号或原子序数",
+    "blockOption": "{block} 区",
+    "symbolsTitle": "元素符号或原子序数，用逗号分隔",
+    "groupsTitle": "第 1–18 族，用逗号分隔",
+    "periodsTitle": "第 1–7 周期，用逗号分隔",
+    "step": "第 {n} 步",
+    "slideStep": "· 幻灯片第 {n} 步",
+    "earlier": "提前",
+    "later": "推后",
+    "removeStep": "移除此步骤",
+    "highlight": "突出显示",
+    "pinTitle": "此步骤中卡片显示并固定的元素",
+    "pin": "固定",
+    "trendArrows": "趋势箭头",
+    "colorByLabel": "着色依据",
+    "showLabel": "显示",
+    "cardTitle": "只有完整周期表和第 1–4 周期中才有空白处；其他情况下卡片放在旁边",
+    "cardLabel": "卡片",
+    "restTitle": "在有人指向元素格之前以及 PDF 中，卡片显示的内容",
+    "rest": "卡片默认显示",
+    "doubleClick": "也可以双击画布上的元素格。",
+    "electronsAs": "电子显示为",
+    "tilesShow": "元素格显示",
+    "group3Title": "钪和钇下方放哪些元素",
+    "group3Label": "第 3 族",
+    "colors": "颜色",
+    "dark": "适用于深色幻灯片",
+    "light": "适用于浅色幻灯片",
+    "showCore": "显示内层电子",
+    "labels": "族序数和周期序数",
+    "legend": "图例",
+    "source": "卡片上显示“Data: PubChem”",
+    "highlightRest": "默认突出显示",
+    "arrowsTitle": "沿顶部和侧边的箭头，指示性质增大的方向",
+    "arrowsRest": "默认显示趋势箭头",
+    "steps": "步骤",
+    "addStep": "添加步骤",
+    "firstStep": "第一步对应幻灯片步骤",
+    "note": "演示时，指向元素格会在卡片中显示该元素，点击可固定；按 {key} 取消固定。选中后，画布上也会显示。"
+  },
+  "equation": {
+    "style": {
+      "callout": "标注",
+      "brace": "括号",
+      "sentence": "句子"
+    },
+    "anyColor": "任意颜色",
+    "badName": "项的名称只能包含字母、数字、- 和 _，且必须以字母开头：\"{name}\" 不符合。",
+    "cantWrap": "这一部分不能单独成为一项。再次点击可选中其周围更多内容。",
+    "selectWords": "请先在句子中选中一些词语，然后点击它们描述的项。",
+    "untitled": "未命名项",
+    "before": "之前",
+    "allTerms": "所有项",
+    "title": "交互式公式",
+    "howTo": "使用方法",
+    "equation": "公式",
+    "syntax": "项写作 <code>{syntax}</code>。在源码中选中一部分，图中也会同时选中。",
+    "terms": "项",
+    "termsCount": "项（{count}）",
+    "noTerms": "还没有项。点击右侧公式中的一部分，然后点击<b>设为项</b>。",
+    "colorOf": "{name} 的颜色",
+    "stepTitle": "该项着色时幻灯片所在的步骤",
+    "labelPlaceholder": "标签，例如 似然",
+    "label": "标签",
+    "notePlaceholder": "它的含义（与标签一起显示）",
+    "explanation": "解释",
+    "earlier": "提前",
+    "moveEarlier": "提前",
+    "later": "推后",
+    "moveLater": "推后",
+    "removeTitle": "移除该项（保留公式）",
+    "removeTerm": "移除项",
+    "labels": "标签",
+    "labelStyle": "标签样式",
+    "calloutHint": "在项周围加框，并用线连到其标签和解释。",
+    "braceHint": "在项的下方（或上方）加括号，附上标签和解释。",
+    "sentenceHint": "公式下方的一句话，其中的短语使用所描述项的颜色。",
+    "sentencePlaceholder": "用文字描述这个公式",
+    "linkTo": "将所选词语关联到：",
+    "linkSyntax": "关联的短语写作 <code>{syntax}</code>。",
+    "presenting": "演示时",
+    "howShown": "项的显示方式",
+    "steps": "每步为一项着色（按 → 或点击）",
+    "hover": "指针悬停时为该项着色",
+    "both": "两者",
+    "firstAt": "第一项出现于步骤",
+    "firstAtTitle": "幻灯片的步骤（分步内容也计入）",
+    "showAll": "最后一步为所有项着色",
+    "keepTinted": "之前的项保留淡淡的颜色",
+    "box": "边框",
+    "boxNote": "标签可以超出边框；预览中的虚线就是边框的边缘。",
+    "mode": "模式",
+    "selectTerms": "选择项",
+    "selectHint": "点击公式的一部分即可选中。再次点击可选中周围更多内容，也可以拖动跨选多个部分。",
+    "hoverHint": "指向一个项，试试悬停效果。",
+    "termCount": {
+      "one": "{count} 项。选中另一部分可添加新项，点击已有项可编辑。",
+      "other": "{count} 项。选中另一部分可添加新项，点击已有项可编辑。"
+    },
+    "nothing": "未选中任何内容。",
+    "isTerm": "是一个项。请在左侧编辑。",
+    "selected": "已选中",
+    "makeTerm": "设为项",
+    "step": "步骤",
+    "palette": {
+      "cat": {
+        "greek": "希腊字母",
+        "operators": "运算符",
+        "relations": "关系符",
+        "arrows": "箭头",
+        "functions": "函数",
+        "accents": "重音符",
+        "structures": "结构",
+        "misc": "其他"
+      },
+      "desc": {
+        "fraction": "分数",
+        "sqrt": "平方根",
+        "nthRoot": "n 次方根",
+        "superscript": "上标",
+        "subscript": "下标",
+        "sum": "求和",
+        "integral": "积分",
+        "product": "连乘",
+        "parentheses": "圆括号",
+        "brackets": "方括号",
+        "braces": "花括号",
+        "abs": "绝对值",
+        "matrix": "矩阵",
+        "cases": "分段",
+        "dotsCenter": "省略号（居中）",
+        "dotsVertical": "省略号（竖直）",
+        "text": "公式中的文字"
+      },
+      "titled": "{desc}：{latex}"
+    }
+  },
+  "mathGrid": {
+    "preset": {
+      "cartesian": "直角坐标",
+      "polar": "极坐标",
+      "waveMesh": "波浪网格",
+      "logPolar": "对数极坐标",
+      "perspective": "透视",
+      "gravityWell": "引力井",
+      "saddle": "鞍面",
+      "spiral": "螺旋",
+      "diamond": "菱形",
+      "sinusoidal": "正弦"
+    },
+    "invalid": "表达式无效",
+    "noPoints": "没有有效的点",
+    "title": "公式网格",
+    "presets": "预设",
+    "min": "{v} 最小值",
+    "max": "{v} 最大值",
+    "lines": "{v} 线数",
+    "showLines": "{v} 线",
+    "bg": "背景",
+    "dark": "深色",
+    "slate": "石板灰",
+    "white": "白色",
+    "black": "黑色",
+    "available": "可用：{list}",
+    "enterValid": "请输入有效的表达式"
+  },
+  "imageViewer": {
+    "modeNote": {
+      "zoom": "一张图片，可放大和移动。",
+      "slider": "两张图片叠放在同一位置，中间有可拖动的分隔线。",
+      "fade": "第二张图片在第一张之上淡入。",
+      "side": "两张图片并排，一起缩放和移动。"
+    },
+    "mode": {
+      "zoom": "缩放",
+      "slider": "滑块",
+      "fade": "淡入淡出",
+      "side": "并排"
+    },
+    "loadFailed": "无法加载这张图片。",
+    "uploadFailed": "图片无法上传：{message}",
+    "needHttps": "地址需以 https:// 开头。",
+    "discard": "放弃你对这个图片查看器的修改？",
+    "first": "第一张图片",
+    "second": "第二张图片",
+    "sizePx": "{w} × {h} px",
+    "sizeUnknown": "尺寸未知",
+    "tiles": "，IIIF 分块",
+    "removeSecond": "移除第二张图片",
+    "replace": "替换…",
+    "upload": "上传…",
+    "address": "{name}的地址",
+    "addressPlaceholder": "或图片地址、IIIF 地址",
+    "use": "使用",
+    "labelOf": "{name}的标签",
+    "labelBefore": "图上的标签，例如 之前",
+    "labelAfter": "图上的标签，例如 之后",
+    "altOf": "{name}的替代文字",
+    "altPlaceholder": "替代文字：图片内容",
+    "title": "图片查看器",
+    "previewHint": "按 {next} 或 {space} 前进一步，{back} 后退，{esc} 返回编辑。",
+    "editHint": "滚轮缩放，拖动移动，双击放大。",
+    "startHint": "先添加一张图片：上传，或粘贴其地址。",
+    "backToEditing": "返回编辑",
+    "previewSteps": "预览步骤",
+    "howTo": "使用方法",
+    "prevStep": "上一步",
+    "nextStep": "下一步",
+    "stepOf": "第 {n} 步，共 {total} 步",
+    "noSteps": "还没有步骤。在右侧添加视图。",
+    "compare": "对比",
+    "direction": "方向",
+    "leftRight": "左右",
+    "topBottom": "上下",
+    "lineUp": "将第二张与第一张对齐",
+    "alignRight": "向右，%",
+    "alignDown": "向下，%",
+    "alignSize": "大小，%",
+    "startsAt": "起始视图",
+    "useView": "使用当前视图",
+    "goThere": "转到此处（{zoom}）",
+    "goThereTitle": "转到此处",
+    "views": "各步骤的视图",
+    "viewsHint": "幻灯片每点击一次，就飞到下一个视图。把图片移到你想要的位置（当前 {zoom}），然后添加。",
+    "setNowTitle": "设为当前视图",
+    "setNow": "将视图 {n} 设为当前视图",
+    "moveUp": "上移视图 {n}",
+    "moveDown": "下移视图 {n}",
+    "deleteView": "删除视图 {n}",
+    "caption": "视图 {n} 的说明",
+    "captionPlaceholder": "说明（可选）",
+    "addView": "添加此视图",
+    "firstAt": "第一个视图对应幻灯片步骤",
+    "presenting": "演示时",
+    "controls": "缩放按钮",
+    "minimap": "放大时显示小地图",
+    "zoomsTo": "最大放大到",
+    "maxSharp": "保持清晰的最大倍数（至少 8×）",
+    "background": "背景",
+    "backgroundColor": "背景颜色"
+  },
+  "music": {
+    "syntax": [
+      "标题和作曲者",
+      "拍号（C 为 4/4 拍，C| 为 2/2 拍）",
+      "普通音符的时值：这里为八分音符",
+      "速度，用于播放（也可写 Q:\"Allegro\" 1/4=120）",
+      "调号，写在头部最后；加 bass、alto 或 tenor 指定谱号",
+      "从中央 C 向上的音符；C, 更低，c' 更高",
+      "升号、降号、还原号",
+      "两倍、一半、一倍半；A 附点，然后 B 缩短",
+      "休止符；Z 为整小节休止",
+      "和弦音符；上方的和弦记号",
+      "延音线、圆滑线、三连音",
+      "小节线、反复和结尾",
+      "断奏、重音、延长记号（还有保持音、颤音）",
+      "力度，以及渐强记号（!>(! 为渐弱）",
+      "歌词，每个音符一个音节，写在上一行下方",
+      "独立的一行谱表；行首写 [V:RH] 即在其中书写"
+    ],
+    "discard": "放弃你对这份乐谱的修改？",
+    "replaceTemplate": "用模板替换这份乐谱？",
+    "copyFailed": "无法复制：{message}",
+    "previewHint": "按 {next} 或 {space} 前进一步，{back} 后退，{esc} 返回编辑。",
+    "measures": {
+      "one": "{count} 小节",
+      "other": "{count} 小节"
+    },
+    "onStaves": "{measures}，共 {staves} 行谱表",
+    "hint": "{measures}。ABC 记谱法：ABC 曲集中的曲子可以直接粘贴进来。",
+    "title": "乐谱",
+    "templateLabel": "从模板开始",
+    "startFrom": "从…开始",
+    "stop": "停止",
+    "play": "播放",
+    "backToEditing": "返回编辑",
+    "previewBuild": "预览呈现过程",
+    "howTo": "使用方法",
+    "abc": "ABC 记谱法",
+    "syntaxTitle": "语法",
+    "syntaxNote": "连写不加空格的音符会用符杠相连。每一行音乐对应乐谱的一行。装饰音会被读取但不显示。",
+    "prevStep": "上一步",
+    "nextStep": "下一步",
+    "stepOf": "第 {n} 步，共 {total} 步",
+    "atOnce": "所有内容一次全部出现。在右侧选择呈现方式。",
+    "colors": "颜色",
+    "dark": "适用于深色幻灯片",
+    "light": "适用于浅色幻灯片",
+    "played": "正在播放的音符以橙色亮起。",
+    "noteNames": "音名",
+    "justNotes": "只显示音符。",
+    "namesHint": "标在每个音符下方，含升降号，用于识谱教学。",
+    "steps": "步骤",
+    "build": "呈现方式",
+    "allAtOnce": "一次全部",
+    "byMeasure": "按小节",
+    "byLine": "按行",
+    "wholeScore": "幻灯片打开时显示完整乐谱。",
+    "stepsMeasure": {
+      "one": "{count} 步：每次点击出现一个小节，所有谱表同时出现。",
+      "other": "{count} 步：每次点击出现一个小节，所有谱表同时出现。"
+    },
+    "stepsLine": {
+      "one": "{count} 步：每次点击出现一行，所有谱表同时出现。",
+      "other": "{count} 步：每次点击出现一行，所有谱表同时出现。"
+    },
+    "dimPast": "淡化之前的步骤",
+    "presenting": "演示时",
+    "player": "乐谱上的播放按钮",
+    "playerHint": "演示时点击它，即可按乐谱的速度（Q:）播放，每个音符在演奏时亮起。反复和结尾按谱面演奏。",
+    "copy": "复制",
+    "copyHint": "ABC 可以在 MuseScore（通过其 ABC 导入功能）、EasyABC 和 abcjs 中打开。"
+  },
+  "poll": {
+    "title": "标题",
+    "market": "市场",
+    "question": "问题",
+    "answerWith": "回答方式",
+    "kind": {
+      "choice": "从选项中选择",
+      "number": "一个数字",
+      "rating": "评分",
+      "words": "词语（词云）",
+      "qa": "提问（问答）",
+      "market": "市场游戏"
+    },
+    "scale": "量表",
+    "range": "{min} 到 {max}",
+    "lowEnd": "低端",
+    "lowPlaceholder": "完全不",
+    "highEnd": "高端",
+    "highPlaceholder": "非常",
+    "wordsEach": "每人可发送的词语数",
+    "approveWords": "词语经批准后才显示",
+    "reviewNote": "在实时演示中，红色“实时”栏里的<b>审核</b>会打开一个只有你能看到的页面，可在这台电脑或手机上使用。",
+    "approveQuestions": "问题经批准后才显示",
+    "qaNote": "只要任何一张幻灯片上有问答，整个实时演示期间手机都可以提问并为问题点赞；这张幻灯片显示点赞最多的问题。用红色“实时”栏里的<b>审核</b>批准问题。只使用一个问答：演示文稿中的第一个。",
+    "lowestValue": "最小值",
+    "highestValue": "最大值",
+    "before": "前缀",
+    "beforeNumber": "数字前的文字",
+    "after": "后缀",
+    "afterNumber": "数字后的文字",
+    "marketNote": "每部手机成为买方或卖方，在此范围内获得一个私有的价值或成本，并提交愿意成交的价格。如需再进行一轮，请复制这张幻灯片。",
+    "lowest": "最低",
+    "highest": "最高",
+    "correctQuiz": "正确答案（使其成为测验）",
+    "correctAnswer": "正确答案",
+    "outside": "正确答案超出范围，因此不会使用。",
+    "graphTitle": "在此后新建一张幻灯片，用图表展示排序后的回答",
+    "graph": "添加回答图表",
+    "answers": "答案",
+    "correct": "正确",
+    "answer": "答案 {letter}",
+    "removeAnswer": "移除答案 {letter}",
+    "isCorrect": "答案 {letter} 正确",
+    "goesTo": "答案 {letter} 转到",
+    "nowhere": "不跳转",
+    "deletedSlide": "已删除的幻灯片",
+    "addAnswer": "添加答案",
+    "branching": "由答案决定下一张幻灯片",
+    "multiple": "允许多选",
+    "showVotes": "显示票数",
+    "live": "实时显示",
+    "closed": "投票结束后",
+    "textSize": "文字大小",
+    "firstStep": "第一步",
+    "closesAt": "结束于步骤",
+    "liveMarket": "在<b>实时演示</b>（云端版）中，观众在手机上作答。第 {step} 次点击结束市场并显示价格；第 {next} 次点击显示真实的价值和成本。每张幻灯片只使用其第一个投票。",
+    "liveGoTo": "在<b>实时演示</b>（云端版）中，观众在手机上作答。第 {step} 次点击结束投票，第 {next} 次点击转到得票最多的答案对应的幻灯片。以其他方式演示时，点击答案即转到其幻灯片。每张幻灯片只使用其第一个投票。",
+    "liveQuiz": "在<b>实时演示</b>（云端版）中，观众在手机上作答。第 {step} 次点击结束投票，第 {next} 次点击显示答案。以其他方式演示时，第 {step} 次点击显示答案。每张幻灯片只使用其第一个投票。",
+    "livePlain": "在<b>实时演示</b>（云端版）中，观众在手机上作答。第 {step} 次点击结束投票。以其他方式演示时，幻灯片显示问题和作答方式。每张幻灯片只使用其第一个投票。",
+    "results": {
+      "answers": {
+        "one": "{count} 个回答",
+        "other": "{count} 个回答"
+      },
+      "correctAnswer": "正确答案",
+      "notReviewed": "未审核",
+      "status": {
+        "answered": "已回答",
+        "hidden": "已隐藏"
+      },
+      "noAnswers": "没有回答。",
+      "trades": {
+        "one": "{count} 笔成交",
+        "other": "{count} 笔成交"
+      },
+      "market": "{buyers} 位买方和 {sellers} 位卖方 · {trades}",
+      "marketAt": "{buyers} 位买方和 {sellers} 位卖方 · {trades}，价格 <b>{price}</b>",
+      "equilibrium": "按真实价值和成本：{trades}，价格 {price}",
+      "efficiency": " · 市场实现了可能收益的 {percent}%",
+      "number": "中位数 <b>{median}</b> · 平均值 {mean} · 范围 {lowest} 到 {highest}",
+      "numberAnswer": " · 正确答案 {answer}",
+      "rating": "平均 <b>{mean}</b>，范围 {low} 到 {high}",
+      "withLabel": "{value}（{label}）",
+      "answer": "答案 {letter}",
+      "title": "投票结果",
+      "lead": "观众在实时演示中的回答。会话及其回答在开始 30 天后删除。回答均为匿名。",
+      "reading": "正在读取结果…",
+      "none": "过去 30 天内，这份演示文稿的实时演示没有发起过投票。",
+      "sessions": "会话",
+      "running": "{when} · 进行中",
+      "polls": {
+        "one": "<b>{count}</b> 个投票 · {answers}",
+        "other": "<b>{count}</b> 个投票 · {answers}"
+      },
+      "questions": {
+        "one": "{count} 个问题，来自 {people}",
+        "other": "{count} 个问题，来自 {people}"
+      },
+      "people": {
+        "one": "{count} 人",
+        "other": "{count} 人"
+      },
+      "orders": {
+        "one": "{count} 个订单",
+        "other": "{count} 个订单"
+      },
+      "downloadCsv": "下载 CSV"
+    }
+  },
+  "bibliography": {
+    "noEntries": "没有找到有效的 BibTeX 条目",
+    "allDuplicates": {
+      "one": "该条目已在你的文献库中（键、DOI 或标题和年份相同）",
+      "other": "全部 {count} 个条目都已在你的文献库中（键、DOI 或标题和年份相同）"
+    },
+    "parseFailed": "无法解析 BibTeX：{message}",
+    "zoteroInvalid": "保存的凭据无效：{message}",
+    "zoteroNeed": "请输入你的 Zotero 用户 ID 和 API 密钥",
+    "zoteroFailed": "连接失败：{message}",
+    "searchFailed": "搜索失败：{message}",
+    "title": "参考文献",
+    "citedCount": "已引用 {cited} / {total}",
+    "tab": {
+      "library": "文献库",
+      "import": "导入 BibTeX",
+      "zotero": "Zotero",
+      "settings": "设置"
+    },
+    "added": {
+      "one": "已添加 {count} 个条目。",
+      "other": "已添加 {count} 个条目。"
+    },
+    "skipped": "已跳过 {count} 个已在文献库中的条目：{list}{more}。",
+    "skippedItem": "“{title}”",
+    "skippedAs": "“{title}”（键为 {key}）",
+    "andMore": "，以及另外 {count} 个",
+    "dismiss": "关闭",
+    "searchPlaceholder": "搜索标题、作者、年份、键...",
+    "searchLabel": "搜索文献库",
+    "matchCount": "{count} / {total}",
+    "duplicates": {
+      "one": "{count} 个重复",
+      "other": "{count} 个重复"
+    },
+    "duplicatesNote": "同一篇论文在文献库中出现了多次，因此可能在参考文献中列出两次。请移除下方标记的副本。",
+    "noMatch": "没有与“{query}”匹配的条目",
+    "empty": "还没有参考文献条目",
+    "emptyHint": "导入 .bib 文件或连接 Zotero 来添加参考文献",
+    "cited": "已在这份演示文稿中引用",
+    "notCited": "尚未引用 — 不会编号，也不会出现在参考文献幻灯片上",
+    "untitled": "未命名",
+    "duplicateTitle": "DOI 相同，或标题和年份相同：移除此副本，使这篇论文在参考文献中只列出一次",
+    "duplicateOf": "{key} 的重复项",
+    "citeTitle": "在光标处插入引用",
+    "cite": "引用",
+    "clearToReorder": "清除搜索后才能重新排序",
+    "removeEntry": "移除 {key}",
+    "footer": "只有被引用的条目才会编号，并列在自动生成的“参考文献”幻灯片上。箭头只调整文献库自身的顺序 — 编号按照<b>{order}</b>，可在“设置”中更改。",
+    "orderAlphabetical": "字母顺序",
+    "orderPresentation": "演示顺序",
+    "citationStyle": "引用格式",
+    "numbered": "编号 — [1], [2], [3]",
+    "authorYear": "作者和年份 — (Smith et al., 2020)",
+    "indexOrder": "编号顺序",
+    "presentation": "演示顺序",
+    "presentationHelp": "按引用首次出现的顺序编号，逐张幻灯片，同一张幻灯片内从上到下。",
+    "alphabetical": "字母顺序",
+    "alphabeticalHelp": "按第一作者、年份、标题依次排序编号。",
+    "index": "编号 · 文献库 {total} 条中已引用 {cited} 条",
+    "nothingCited": "尚未引用任何条目，因此没有编号，也不会生成参考文献幻灯片。从“文献库”选项卡引用一个条目即可为其编号。",
+    "stale": {
+      "one": "幻灯片中有 {count} 个引用标记仍显示旧编号。",
+      "other": "幻灯片中有 {count} 个引用标记仍显示旧编号。"
+    },
+    "unlinked": {
+      "one": "有 {count} 个引用标记是在标记关联条目之前写入的，因此无法随编号更新。",
+      "other": "有 {count} 个引用标记是在标记关联条目之前写入的，因此无法随编号更新。"
+    },
+    "renumberNote": "演示和导出始终使用上面的编号；此操作会改写幻灯片中保存的内容以保持一致。",
+    "linkRenumber": "关联并重新编号标记",
+    "renumber": "重新编号标记",
+    "uploadBib": "上传 .bib 文件",
+    "pastePlaceholder": "在此粘贴 BibTeX 条目...",
+    "importEntries": "导入条目",
+    "zoteroIntro": "连接你的 Zotero 文献库。在 <link>zotero.org/settings/keys</link> 查看你的数字用户 ID 并创建 API 密钥。",
+    "userId": "用户 ID",
+    "userIdHint": "（数字，不是用户名）",
+    "userIdPlaceholder": "如 12345678（见 zotero.org/settings/keys）",
+    "apiKey": "API 密钥",
+    "apiKeyPlaceholder": "输入你的 Zotero API 密钥",
+    "connecting": "正在连接...",
+    "connect": "连接 Zotero",
+    "zoteroSearchPlaceholder": "搜索标题、作者、年份...",
+    "allCollections": "所有分类",
+    "loading": "正在加载...",
+    "itemsFound": {
+      "one": "找到 {count} 个条目",
+      "other": "找到 {count} 个条目"
+    },
+    "importAll": "导入所有可见条目",
+    "alreadyAs": "已在你的文献库中，键为 {key}",
+    "import": "导入",
+    "added2": "已添加",
+    "inLibrary": "已在库中",
+    "page": "{from}–{to}，共 {total}",
+    "disconnect": "断开 Zotero"
+  },
+  "anime": {
+    "template": {
+      "scatterDots": {
+        "name": "散点",
+        "desc": "圆点从中心散开，再重新组成图案"
+      },
+      "staggerGrid": {
+        "name": "交错网格",
+        "desc": "带波纹交错动画的方块网格"
+      },
+      "morphPath": {
+        "name": "路径变形",
+        "desc": "SVG 路径在两个形状之间变形"
+      },
+      "orbit": {
+        "name": "轨道",
+        "desc": "元素围绕中心点运行"
+      },
+      "waveBars": {
+        "name": "波浪柱",
+        "desc": "竖条按正弦波形运动"
+      },
+      "particleBurst": {
+        "name": "粒子爆发",
+        "desc": "粒子向外爆散并淡出"
+      },
+      "textScramble": {
+        "name": "文字乱码",
+        "desc": "字符先打乱，再还原为文字"
+      },
+      "breathing": {
+        "name": "呼吸",
+        "desc": "同心圆环随呼吸节奏脉动"
+      },
+      "cascadeLines": {
+        "name": "级联线条",
+        "desc": "横线依次错时绘出"
+      },
+      "springGrid": {
+        "name": "弹簧网格",
+        "desc": "悬停时带弹性弹簧物理效果的网格"
+      },
+      "pendulum": {
+        "name": "单摆",
+        "desc": "带轨迹的摆动单摆"
+      },
+      "fireworks": {
+        "name": "烟花",
+        "desc": "像烟花一样爆开的彩色粒子"
+      },
+      "custom": {
+        "name": "自定义代码",
+        "desc": "从头编写你自己的 anime.js 动画"
+      }
+    },
+    "title": "Anime.js 动画",
+    "preview": "Anime.js 预览",
+    "customLabel": "自定义 HTML + anime.js 代码",
+    "refresh": "刷新预览",
+    "color1": "颜色 1",
+    "color2": "颜色 2",
+    "count": "数量",
+    "duration": "时长 (s)",
+    "bg": "背景",
+    "dark": "深色",
+    "slate": "石板灰",
+    "black": "黑色",
+    "white": "白色",
+    "editAsCodeTitle": "将此模板的代码复制到自定义编辑器中手动编辑",
+    "editAsCode": "以代码编辑"
+  },
+  "kinetic": {
+    "template": {
+      "typewriter": {
+        "name": "打字机",
+        "desc": "字符逐个出现，带闪烁光标"
+      },
+      "wordReveal": {
+        "name": "逐词显现",
+        "desc": "词语逐个淡入并滑入"
+      },
+      "revolve": {
+        "name": "旋转",
+        "desc": "绕 Y 轴的 3D 旋转"
+      },
+      "wave": {
+        "name": "波浪",
+        "desc": "字母按正弦波起伏"
+      },
+      "splitFlap": {
+        "name": "翻牌",
+        "desc": "机场航班信息牌的翻转效果"
+      },
+      "fadeCascade": {
+        "name": "级联淡入",
+        "desc": "字母依次延迟淡入"
+      },
+      "circular": {
+        "name": "环形轨道",
+        "desc": "文字排列在旋转的圆上"
+      },
+      "glitch": {
+        "name": "故障",
+        "desc": "带色彩通道分离的数字故障效果"
+      },
+      "bounce": {
+        "name": "弹入",
+        "desc": "字母带弹簧物理效果落下"
+      },
+      "staggerCenter": {
+        "name": "中心展开",
+        "desc": "字母从中心向外展开"
+      },
+      "custom": {
+        "name": "自定义代码",
+        "desc": "编写你自己的动态文字 HTML/CSS/JS"
+      }
+    },
+    "title": "动态文字",
+    "backToTemplate": "返回模板",
+    "editAsCode": "以代码编辑",
+    "preview": "动态文字预览",
+    "customHint": "完整的 HTML/CSS/JS — 编写你自己的动画",
+    "refresh": "刷新预览",
+    "sizePx": "大小 (px)",
+    "weight": "字重",
+    "duration": "时长 (s)",
+    "bold": "粗体",
+    "italic": "斜体",
+    "underline": "下划线",
+    "templateLabel": "模板"
+  },
+  "three": {
+    "template": {
+      "rotatingCube": {
+        "name": "旋转立方体",
+        "desc": "带轨道控制的简单彩色立方体"
+      },
+      "wireframeSphere": {
+        "name": "线框球",
+        "desc": "带辉光效果的二十面体线框"
+      },
+      "particleCloud": {
+        "name": "粒子云",
+        "desc": "成千上万个漂浮的粒子"
+      },
+      "torusKnot": {
+        "name": "环面纽结",
+        "desc": "带反射的光亮环面纽结"
+      },
+      "wavePlane": {
+        "name": "波浪平面",
+        "desc": "正弦波动画使平面网格变形"
+      },
+      "galaxy": {
+        "name": "星系",
+        "desc": "由恒星粒子组成的旋涡星系"
+      },
+      "terrain": {
+        "name": "地形",
+        "desc": "按高度着色的程序生成地形"
+      },
+      "instancedSpheres": {
+        "name": "实例化球体",
+        "desc": "带波浪动画的球体网格"
+      },
+      "custom": {
+        "name": "自定义代码",
+        "desc": "编写你自己的 Three.js 场景"
+      }
+    },
+    "title": "Three.js 场景",
+    "preview": "Three.js 预览",
+    "customLabel": "自定义 Three.js 代码（ES 模块导入）",
+    "refresh": "刷新预览",
+    "background": "背景",
+    "transparent": "透明",
+    "dark": "深色",
+    "slate": "石板灰",
+    "black": "黑色",
+    "navy": "藏青",
+    "white": "白色",
+    "speed": "速度",
+    "descHint": "{desc} — 拖动环绕查看，滚轮缩放",
+    "editAsCodeTitle": "将此模板复制到自定义编辑器",
+    "editAsCode": "以代码编辑"
+  },
+  "molecule": {
+    "file": "文件",
+    "fetching": "正在获取…",
+    "adding": "正在添加…",
+    "replacing": "正在替换…",
+    "addTitle": "添加分子",
+    "changeTitle": "更换分子",
+    "lead": "演示时你和观众都可以旋转的 3D 结构。它随演示文稿一起保存，因此演示时无需联网。",
+    "pdbPlaceholder": "PDB ID，例如 1UBQ",
+    "pubchemPlaceholder": "名称或 CID，例如 caffeine 或 2519",
+    "pdbLabel": "PDB ID",
+    "pubchemLabel": "化合物名称或 PubChem CID",
+    "replace": "替换",
+    "try": "试试",
+    "pdbNote": "来自 rcsb.org 的蛋白质、核酸及其复合物，以卡通模型绘制，并显示配体。",
+    "pubchemNote": "来自 pubchem.ncbi.nlm.nih.gov 的小分子，采用 PubChem 计算的 3D 构象。",
+    "chooseFile": "↑ 选择结构文件",
+    "formats": "PDB、mmCIF、SDF、MOL、MOL2、XYZ、PQR 或 GRO，最大 {size}。"
+  },
+  "tikz": {
+    "loadFailed": "无法加载编辑器：{message}",
+    "didntStart": "编辑器没有启动。请关闭后重试。",
+    "empty": "示意图为空。请画点什么，或点击“取消”。",
+    "discard": "放弃你对这张示意图的修改？",
+    "title": "TikZ 示意图",
+    "hint": "标签中的数学公式用 $$…$$。保存后示意图会放到幻灯片上，并保留其 TikZ 代码。",
+    "frame": "TikZ 示意图编辑器",
+    "loading": "正在加载编辑器…"
+  },
+  "htmlEmbed": {
+    "label": "HTML 嵌入",
+    "title": "HTML / D3 嵌入",
+    "content": "内容",
+    "code": "代码",
+    "contentHint": "此嵌入显示的文字和数字。点击“应用”即可放到幻灯片上。",
+    "codeHint": "D3、纯 HTML 或任何 JavaScript — 在 iframe 中渲染",
+    "fixInCode": "请在代码中修正",
+    "previewFrame": "嵌入预览",
+    "contentNote": "此嵌入从其代码中标记为 <code>{marker}</code> 的 JSON 块读取这些字段。其他所有内容都在“代码”选项卡中。",
+    "codeLabel": "嵌入代码"
+  },
+  "embed": {
+    "badJson": "JSON 尚无效：保留上一个有效值",
+    "onePerLine": "每行一个",
+    "row": "行",
+    "cellLabel": "{label}，第 {n} 行",
+    "addCell": "+ 添加",
+    "moveUp": "上移第 {n} 行",
+    "moveUpTitle": "上移",
+    "moveDown": "下移第 {n} 行",
+    "moveDownTitle": "下移",
+    "removeRow": "移除第 {n} 行",
+    "addRow": "+ 添加行",
+    "onePerLineHint": " · 每行一个",
+    "empty": "内容块为空。"
+  },
+  "plugins": {
+    "status": {
+      "pending": "等待审核",
+      "approved": "已批准",
+      "rejected": "未批准",
+      "revoked": "已撤回"
+    },
+    "title": "插件",
+    "browse": "浏览",
+    "publish": "发布",
+    "browseIntro": "由其他人制作的插件，每个都来自一个 GitHub 仓库，并在上架前经过审核。已安装插件的元素位于“插件”菜单中。<link>在插件库中查看实际效果</link>",
+    "search": "搜索插件",
+    "noneListed": "目前还没有上架的社区插件。从 GitHub 仓库发布一个吧。",
+    "noMatch": "没有匹配的插件。",
+    "installs": {
+      "one": "{count} 次安装",
+      "other": "{count} 次安装"
+    },
+    "installed": "已安装",
+    "install": "安装",
+    "publishIntro": "从公开的 GitHub 仓库发布插件。每个版本都会由管理员审核后，其他人才能安装。初次接触插件？从<link>插件模板</link>开始。",
+    "needs": "仓库在该标签处需要包含的内容",
+    "need1": "根目录下的 <code>parallax-plugin.json</code>，其 <code>version</code> 与标签一致（标签为 <code>v1.2.0</code> 或 <code>1.2.0</code>）",
+    "need2": "提交在 <code>dist/</code> 中的构建好的插件：其 <code>sandbox</code> 页面为一个独立的 HTML 文件，总大小不超过 2 MB",
+    "need3": "一个 <code>id</code>，例如 <code>io.github.you.plugin</code>，一个 <code>license</code>，以及 <code>contributes.elementTypes</code> 下的元素类型",
+    "need4": "不包含 <code>main</code>：社区插件只在其沙盒中运行",
+    "need5": "它加载或发送数据的每个主机，都要在 <code>permissions</code> 中写成 <code>network:host</code>；它无法访问其他主机",
+    "repo": "GitHub 仓库",
+    "lookUp": "查询",
+    "noTags": "这个仓库还没有版本标签。为一个提交打上 <code>v1.0.0</code> 标签，然后再次查询。",
+    "version": "版本",
+    "importing": "正在导入…",
+    "importTag": "导入 {tag}",
+    "import": "导入",
+    "imported": "已导入 {name} {version}，正在等待审核。",
+    "yourImports": "你的导入",
+    "noneYet": "还没有。"
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "_review": [
+    "*"
+  ],
+  "aiLink": {
+    "lifetime": {
+      "days": "{count} Tage",
+      "never": "Läuft nie ab"
+    },
+    "ago": {
+      "justNow": "gerade eben",
+      "minutes": "vor {count} Min.",
+      "hours": "vor {count} Std."
+    },
+    "status": {
+      "expired": "Abgelaufen",
+      "expires": "Läuft ab am {date}",
+      "never": "Läuft nie ab",
+      "used": "{expiry} · verwendet {ago}",
+      "notUsed": "{expiry} · noch nicht verwendet"
+    },
+    "steps": {
+      "claude": "<b>Claude</b> (claude.ai, Desktop): Customize › Connectors › Add › Add custom connector. Füge den Link ein und wähle „No sign-in“. Nimm ein persönliches Konto: In Team- und Enterprise-Tarifen werden Connectors für alle hinzugefügt.",
+      "claudeCode": "<b>Claude Code</b>:",
+      "chatgpt": "<b>ChatGPT</b> (Web): Plugins › + › Add custom MCP server. Füge den Link als Server URL ein, wähle „No authentication“ und erstelle ihn als Plugin. Tippe in einem Chat @ und wähle ihn aus. In Business- und Enterprise-Workspaces können nur Admins einen hinzufügen.",
+      "pasted": "Stattdessen in eine Chat-Nachricht eingefügt, öffnet er eine Seite, die die KI lesen kann."
+    },
+    "title": "KI-Mitarbeiter-Links",
+    "intro": "Füge einen Link als Connector in Claude, ChatGPT oder einer anderen KI-Chat-App hinzu, und die KI kann diese Präsentation lesen und ändern. Ihre Änderungen erscheinen hier, während sie sie macht, und vor jeder Sitzung wird eine Version gespeichert, damit du sie über den Verlauf rückgängig machen kannst. Jeder mit einem Link kann ihn nutzen, bis du ihn widerrufst.",
+    "copyNow": "<b>{name}</b>: Kopiere den Link jetzt. Er wird nicht noch einmal angezeigt.",
+    "linkLabel": "KI-Mitarbeiter-Link",
+    "makeAnother": "Weiteren Link erstellen",
+    "lasts": "Gültig",
+    "make": "Link erstellen",
+    "listTitle": "Links zu dieser Präsentation",
+    "noneYet": "Noch keine.",
+    "renewTitle": "Um 30 Tage verlängern, mit demselben Link",
+    "renew": "{name} verlängern",
+    "revokeTitle": "Diesen Link deaktivieren",
+    "revoke": "{name} widerrufen",
+    "revokeConfirm": "„{name}“ widerrufen? Die KI-App, die ihn nutzt, verliert sofort den Zugriff."
+  },
+  "editors": {
+    "title": "Bearbeiter",
+    "ownerTeam": "Wer den Einladungslink angemeldet öffnet, kann diese Präsentation ändern. Ihre Uploads zählen zum Speicher deines Teams. Alle im Team können sie bereits öffnen.",
+    "ownerSolo": "Wer den Einladungslink angemeldet öffnet, kann diese Präsentation ändern. Ihre Uploads zählen zu deinem Speicher. Löschen, Teilen-Links, Live-Präsentieren und GitHub bleiben bei dir.",
+    "rewardMonth": "Lade Mitautorinnen, Mitautoren oder Betreuende ein, die neu bei Parallax sind: Wenn sie sich registrieren und beitreten, bekommt ihr beide einen Monat Pro gratis.",
+    "rewardDays": "Lade Mitautorinnen, Mitautoren oder Betreuende ein, die neu bei Parallax sind: Wenn sie sich registrieren und beitreten, bekommt ihr beide {count} Tage Pro gratis.",
+    "inviteLink": "Einladungslink",
+    "newLinkTitle": "Der Link, den du weitergegeben hast, funktioniert dann nicht mehr",
+    "newLink": "Neuer Link",
+    "turnOff": "Link ausschalten",
+    "stay": "Bearbeiter, die beigetreten sind, bleiben, bis du sie entfernst.",
+    "turnOn": "Einladungslink einschalten",
+    "viewer": "Diese Präsentation gehört deinem Team. Als Betrachter kannst du sie durchsehen und präsentieren, aber nicht ändern.",
+    "teamMember": "Diese Präsentation gehört deinem Team. Du kannst sie ändern und Dateien hochladen; Uploads zählen zum Speicher des Teams. Löschen, Teilen-Links und Live-Präsentieren bleiben bei der Person, die sie erstellt hat, sowie bei Eigentümer und Admins des Teams.",
+    "teamMemberBy": "Diese Präsentation gehört deinem Team, erstellt hat sie {name}. Du kannst sie ändern und Dateien hochladen; Uploads zählen zum Speicher des Teams. Löschen, Teilen-Links und Live-Präsentieren bleiben bei der Person, die sie erstellt hat, sowie bei Eigentümer und Admins des Teams.",
+    "editor": "Du kannst sie ändern und Dateien hochladen; deine Uploads zählen zum Speicher des Eigentümers. Löschen, Teilen-Links, Live-Präsentieren und GitHub bleiben beim Eigentümer.",
+    "editorBy": "{name} gehört diese Präsentation. Du kannst sie ändern und Dateien hochladen; deine Uploads zählen zum Speicher des Eigentümers. Löschen, Teilen-Links, Live-Präsentieren und GitHub bleiben beim Eigentümer.",
+    "you": "{name} (du)",
+    "owner": "Eigentümer",
+    "editorRole": "Bearbeiter",
+    "remove": "{name} entfernen",
+    "removeConfirm": "{name} entfernen? Diese Person kann die Präsentation dann nicht mehr öffnen.",
+    "noOneElse": "Noch bearbeitet niemand sonst diese Präsentation.",
+    "leaveConfirm": "Diese Präsentation verlassen? Du kannst sie erst wieder öffnen, wenn der Eigentümer dich einlädt.",
+    "leave": "Präsentation verlassen"
+  },
+  "practiceRuns": {
+    "rightOnTime": "genau in der Zeit",
+    "over": "{time} drüber",
+    "toSpare": "{time} übrig",
+    "title": "Probeläufe",
+    "lead": "Die Zeit auf jeder Folie bei jedem Probelauf, verglichen mit den in der Gliederung geplanten Minuten. Nur du siehst sie; sie werden nicht veröffentlicht, geteilt oder in Versionen gespeichert.",
+    "empty": "Noch keine Probeläufe.",
+    "practice": "Vortrag üben",
+    "runs": "Läufe",
+    "latest": "{when} · neuester",
+    "of": "von {time}",
+    "slide": "Folie",
+    "planned": "Geplant",
+    "practiceCol": "Probe",
+    "time": "Zeit",
+    "skipped": "übersprungen",
+    "again": "Nochmal üben",
+    "planTitleReplace": "Die geplanten Minuten jeder Folie werden zu ihrer Zeit in diesem Lauf, auf die halbe Minute",
+    "planTitleNew": "Jede Folie bekommt ihre Zeit in diesem Lauf als geplante Minuten, auf die halbe Minute",
+    "plan": "Aus diesem Lauf planen",
+    "deleteTitle": "Diesen Lauf löschen"
+  },
+  "annotationSessions": {
+    "slides": {
+      "one": "{count} Folie",
+      "other": "{count} Folien"
+    },
+    "boards": {
+      "one": "{count} Tafel",
+      "other": "{count} Tafeln"
+    },
+    "exportFailed": "Export fehlgeschlagen: {message}",
+    "title": "Anmerkungssitzungen",
+    "lead": "Die Tinte von jedem Mal, als du mit dem Stift präsentiert hast. Exporte und Ansichten enthalten die Tinte, und nichts anderes hier ändert die Folien.",
+    "empty": "Noch keine Sitzungen. Präsentiere, drück {key} zum Zeichnen, und deine Tinte wird hier aufbewahrt.",
+    "nameLabel": "Name der Sitzung",
+    "viewTitle": "Mit der Tinte dieser Sitzung präsentieren, ohne Stift",
+    "view": "Ansehen",
+    "continueTitle": "Mit dem Stift präsentieren und diese Sitzung weiter ergänzen",
+    "continue": "Fortsetzen",
+    "pdfTitle": "Die Folien mit der Tinte dieser Sitzung drucken oder als PDF speichern",
+    "htmlTitle": "Die Folien mit der Tinte dieser Sitzung als eine HTML-Datei herunterladen, die offline funktioniert",
+    "exporting": "Wird exportiert…",
+    "deleteConfirm": "„{name}“ und seine Tinte löschen? Das lässt sich nicht rückgängig machen.",
+    "deleteTitle": "Diese Sitzung löschen",
+    "deleteLabel": "{name} löschen"
+  },
+  "pdfPages": {
+    "label": "PDF-Seiten zum Einfügen auswählen",
+    "title": "PDF-Seiten zum Einfügen auswählen",
+    "count": {
+      "one": "{count} Seite — zum Auswählen klicken",
+      "other": "{count} Seiten — zum Auswählen klicken"
+    },
+    "page": "Seite {num}",
+    "selectAll": "Alle auswählen",
+    "insertCount": {
+      "one": "{count} Seite einfügen",
+      "other": "{count} Seiten einfügen"
+    }
+  },
+  "reviewWords": {
+    "title": "Prüfen",
+    "body": "Gib getippte Wörter und Fragen auf einer privaten Seite frei oder blende sie aus, und markiere Fragen als beantwortet. Scanne den Code mit deinem Handy oder öffne ihn auf diesem Computer auf einem Bildschirm, den dein Publikum nicht sieht.<b> Zeig diesen Code nicht deinem Publikum:</b> Jeder, der ihn hat, kann freigeben.",
+    "openHere": "Hier öffnen",
+    "copyLink": "Link kopieren"
+  },
+  "accountEmails": {
+    "codeSent": "Ein Code ist unterwegs an {email}. Er gilt {minutes} Minuten.",
+    "verified": "{email} ist bestätigt.",
+    "removed": "{email} wurde entfernt.",
+    "education": "Studierende und Lehrkräfte: Füge deine Hochschul- oder Schuladresse hinzu und bestätige sie für den Bildungspreis.",
+    "signIn": "Anmeldeadresse",
+    "verifiedTag": "Bestätigt",
+    "sending": "Wird gesendet…",
+    "sendNew": "Neuen Code senden",
+    "sendOne": "Code senden",
+    "remove": "{email} entfernen",
+    "codePlaceholder": "6-stelliger Code",
+    "codeLabel": "Code an {email} gesendet",
+    "checking": "Wird geprüft…",
+    "verify": "Bestätigen",
+    "another": "Weitere E-Mail-Adresse",
+    "sendCode": "Code senden",
+    "cantSend": "Dieser Server kann keine E-Mails senden, daher lassen sich hier keine Adressen hinzufügen."
+  },
+  "importSlide": {
+    "title": "Folien importieren",
+    "deselectAll": "Auswahl aufheben",
+    "selectAll": "Alle auswählen",
+    "beamer": "Aus LaTeX Beamer",
+    "beamerHint": "Frames tippen oder einfügen, oder eine .tex-Datei oder die .zip eines Projekts ablegen",
+    "loadingDecks": "Präsentationen werden geladen...",
+    "noDecks": "Keine anderen Präsentationen gefunden",
+    "untitled": "Ohne Titel",
+    "slideCount": {
+      "one": "{count} Folie",
+      "other": "{count} Folien"
+    },
+    "loadingSlides": "Folien werden geladen...",
+    "noSlides": "Keine Folien in dieser Präsentation",
+    "slide": "Folie {n}",
+    "import": {
+      "one": "{count} Folie importieren",
+      "other": "{count} Folien importieren"
+    }
+  }
+}

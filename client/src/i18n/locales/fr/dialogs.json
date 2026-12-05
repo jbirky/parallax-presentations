@@ -1,0 +1,176 @@
+{
+  "_review": [
+    "*"
+  ],
+  "aiLink": {
+    "lifetime": {
+      "days": "{count} jours",
+      "never": "N’expire jamais"
+    },
+    "ago": {
+      "justNow": "à l’instant",
+      "minutes": "il y a {count} min",
+      "hours": "il y a {count} h"
+    },
+    "status": {
+      "expired": "Expiré",
+      "expires": "Expire le {date}",
+      "never": "N’expire jamais",
+      "used": "{expiry} · utilisé {ago}",
+      "notUsed": "{expiry} · pas encore utilisé"
+    },
+    "steps": {
+      "claude": "<b>Claude</b> (claude.ai, Desktop) : Customize › Connectors › Add › Add custom connector. Collez le lien et choisissez « No sign-in ». Utilisez un compte personnel : avec les offres Team et Enterprise, les connecteurs sont ajoutés pour tout le monde.",
+      "claudeCode": "<b>Claude Code</b> :",
+      "chatgpt": "<b>ChatGPT</b> (web) : Plugins › + › Add custom MCP server. Collez le lien comme Server URL, choisissez « No authentication » et créez-le comme plugin. Dans une conversation, tapez @ et choisissez-le. Dans les espaces Business et Enterprise, seuls les administrateurs peuvent en ajouter.",
+      "pasted": "Collé dans un message de chat, il ouvre plutôt une page que l’IA peut lire."
+    },
+    "title": "Liens de collaborateur IA",
+    "intro": "Ajoutez un lien comme connecteur dans Claude, ChatGPT ou une autre app de chat IA, et l’IA pourra lire et modifier cette présentation. Ses modifications apparaissent ici au fur et à mesure, et une version est enregistrée avant chaque session : vous pouvez donc les annuler depuis l’Historique. Toute personne disposant d’un lien peut l’utiliser jusqu’à ce que vous le révoquiez.",
+    "copyNow": "<b>{name}</b> : copiez le lien maintenant. Il ne sera plus affiché.",
+    "linkLabel": "Lien de collaborateur IA",
+    "makeAnother": "Créer un autre lien",
+    "lasts": "Durée",
+    "make": "Créer le lien",
+    "listTitle": "Liens vers cette présentation",
+    "noneYet": "Aucun pour l’instant.",
+    "renewTitle": "Le prolonger de 30 jours, avec le même lien",
+    "renew": "Renouveler {name}",
+    "revokeTitle": "Désactiver ce lien",
+    "revoke": "Révoquer {name}",
+    "revokeConfirm": "Révoquer « {name} » ? L’app d’IA qui l’utilise perd l’accès immédiatement."
+  },
+  "editors": {
+    "title": "Éditeurs",
+    "ownerTeam": "Toute personne connectée qui ouvre le lien d’invitation peut modifier cette présentation. Ses fichiers importés comptent dans le stockage de votre équipe. Tous les membres de l’équipe peuvent déjà l’ouvrir.",
+    "ownerSolo": "Toute personne connectée qui ouvre le lien d’invitation peut modifier cette présentation. Ses fichiers importés comptent dans votre stockage. La suppression, les liens de partage, la présentation en direct et GitHub restent entre vos mains.",
+    "rewardMonth": "Invitez un coauteur ou un directeur de recherche qui découvre Parallax : quand il s’inscrit et rejoint la présentation, vous recevez tous deux un mois de Pro offert.",
+    "rewardDays": "Invitez un coauteur ou un directeur de recherche qui découvre Parallax : quand il s’inscrit et rejoint la présentation, vous recevez tous deux {count} jours de Pro offerts.",
+    "inviteLink": "Lien d’invitation",
+    "newLinkTitle": "Le lien que vous avez donné cesse de fonctionner",
+    "newLink": "Nouveau lien",
+    "turnOff": "Désactiver le lien",
+    "stay": "Les éditeurs qui ont rejoint restent jusqu’à ce que vous les retiriez.",
+    "turnOn": "Activer le lien d’invitation",
+    "viewer": "Cette présentation appartient à votre équipe. En tant que lecteur, vous pouvez la parcourir et la présenter, mais pas la modifier.",
+    "teamMember": "Cette présentation appartient à votre équipe. Vous pouvez la modifier et y importer des fichiers ; les imports comptent dans le stockage de l’équipe. La suppression, les liens de partage et la présentation en direct restent réservés à son créateur, ainsi qu’au propriétaire et aux administrateurs de l’équipe.",
+    "teamMemberBy": "Cette présentation appartient à votre équipe, et {name} l’a créée. Vous pouvez la modifier et y importer des fichiers ; les imports comptent dans le stockage de l’équipe. La suppression, les liens de partage et la présentation en direct restent réservés à son créateur, ainsi qu’au propriétaire et aux administrateurs de l’équipe.",
+    "editor": "Vous pouvez la modifier et y importer des fichiers ; vos imports comptent dans le stockage du propriétaire. La suppression, les liens de partage, la présentation en direct et GitHub restent réservés au propriétaire.",
+    "editorBy": "{name} est propriétaire de cette présentation. Vous pouvez la modifier et y importer des fichiers ; vos imports comptent dans le stockage du propriétaire. La suppression, les liens de partage, la présentation en direct et GitHub restent réservés au propriétaire.",
+    "you": "{name} (vous)",
+    "owner": "Propriétaire",
+    "editorRole": "Éditeur",
+    "remove": "Retirer {name}",
+    "removeConfirm": "Retirer {name} ? Cette personne ne pourra plus ouvrir cette présentation.",
+    "noOneElse": "Personne d’autre ne modifie encore cette présentation.",
+    "leaveConfirm": "Quitter cette présentation ? Vous ne pourrez plus l’ouvrir, sauf si le propriétaire vous invite à nouveau.",
+    "leave": "Quitter la présentation"
+  },
+  "practiceRuns": {
+    "rightOnTime": "pile à l’heure",
+    "over": "{time} de dépassement",
+    "toSpare": "{time} de marge",
+    "title": "Répétitions",
+    "lead": "Le temps passé sur chaque diapositive à chaque répétition, comparé aux minutes prévues dans le plan. Vous seul les voyez ; elles ne sont ni publiées, ni partagées, ni gardées dans les versions.",
+    "empty": "Aucune répétition pour l’instant.",
+    "practice": "Répéter l’exposé",
+    "runs": "Répétitions",
+    "latest": "{when} · la plus récente",
+    "of": "sur {time}",
+    "slide": "Diapositive",
+    "planned": "Prévu",
+    "practiceCol": "Répétition",
+    "time": "Durée",
+    "skipped": "sautée",
+    "again": "Répéter encore",
+    "planTitleReplace": "Les minutes prévues de chaque diapositive deviennent son temps dans cette répétition, à la demi-minute près",
+    "planTitleNew": "Chaque diapositive reçoit comme minutes prévues son temps dans cette répétition, à la demi-minute près",
+    "plan": "Planifier d’après cette répétition",
+    "deleteTitle": "Supprimer cette répétition"
+  },
+  "annotationSessions": {
+    "slides": {
+      "one": "{count} diapositive",
+      "other": "{count} diapositives"
+    },
+    "boards": {
+      "one": "{count} tableau",
+      "other": "{count} tableaux"
+    },
+    "exportFailed": "Échec de l’export : {message}",
+    "title": "Sessions d’annotation",
+    "lead": "L’encre de chaque présentation faite avec le stylo. Les exports et les vues incluent l’encre, et rien d’autre ici ne modifie les diapositives.",
+    "empty": "Aucune session pour l’instant. Présentez, appuyez sur {key} pour dessiner, et votre encre est gardée ici.",
+    "nameLabel": "Nom de la session",
+    "viewTitle": "Présenter avec l’encre de cette session, sans le stylo",
+    "view": "Voir",
+    "continueTitle": "Présenter avec le stylo, et continuer à ajouter à cette session",
+    "continue": "Continuer",
+    "pdfTitle": "Imprimer ou enregistrer les diapositives avec l’encre de cette session en PDF",
+    "htmlTitle": "Télécharger les diapositives avec l’encre de cette session en un seul fichier HTML qui fonctionne hors ligne",
+    "exporting": "Export…",
+    "deleteConfirm": "Supprimer « {name} » et son encre ? C’est irréversible.",
+    "deleteTitle": "Supprimer cette session",
+    "deleteLabel": "Supprimer {name}"
+  },
+  "pdfPages": {
+    "label": "Sélectionner les pages PDF à insérer",
+    "title": "Sélectionner les pages PDF à insérer",
+    "count": {
+      "one": "{count} page — cliquez pour sélectionner",
+      "other": "{count} pages — cliquez pour sélectionner"
+    },
+    "page": "Page {num}",
+    "selectAll": "Tout sélectionner",
+    "insertCount": {
+      "one": "Insérer {count} page",
+      "other": "Insérer {count} pages"
+    }
+  },
+  "reviewWords": {
+    "title": "Modération",
+    "body": "Approuvez ou masquez les mots et questions saisis sur une page privée, et marquez les questions comme traitées. Scannez le code avec votre téléphone, ou ouvrez-le sur cet ordinateur sur un écran que votre public ne voit pas.<b> Ne montrez pas ce code à votre public :</b> quiconque l’a peut les approuver.",
+    "openHere": "Ouvrir ici",
+    "copyLink": "Copier le lien"
+  },
+  "accountEmails": {
+    "codeSent": "Un code est en route vers {email}. Il est valable {minutes} minutes.",
+    "verified": "{email} est vérifiée.",
+    "removed": "{email} est retirée.",
+    "education": "Étudiants et enseignants : ajoutez l’adresse de votre établissement et vérifiez-la pour bénéficier du tarif éducation.",
+    "signIn": "Adresse de connexion",
+    "verifiedTag": "Vérifiée",
+    "sending": "Envoi…",
+    "sendNew": "Envoyer un nouveau code",
+    "sendOne": "Envoyer un code",
+    "remove": "Retirer {email}",
+    "codePlaceholder": "Code à 6 chiffres",
+    "codeLabel": "Code envoyé à {email}",
+    "checking": "Vérification…",
+    "verify": "Vérifier",
+    "another": "Autre adresse e-mail",
+    "sendCode": "Envoyer le code",
+    "cantSend": "Ce serveur ne peut pas envoyer d’e-mails : impossible d’ajouter des adresses ici."
+  },
+  "importSlide": {
+    "title": "Importer des diapositives",
+    "deselectAll": "Tout désélectionner",
+    "selectAll": "Tout sélectionner",
+    "beamer": "Depuis LaTeX Beamer",
+    "beamerHint": "Saisissez ou collez des frames, ou déposez un .tex ou le .zip d’un projet",
+    "loadingDecks": "Chargement des présentations…",
+    "noDecks": "Aucune autre présentation trouvée",
+    "untitled": "Sans titre",
+    "slideCount": {
+      "one": "{count} diapositive",
+      "other": "{count} diapositives"
+    },
+    "loadingSlides": "Chargement des diapositives…",
+    "noSlides": "Aucune diapositive dans cette présentation",
+    "slide": "Diapositive {n}",
+    "import": {
+      "one": "Importer {count} diapositive",
+      "other": "Importer {count} diapositives"
+    }
+  }
+}

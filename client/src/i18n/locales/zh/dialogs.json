@@ -1,0 +1,174 @@
+{
+  "_review": ["*"],
+  "aiLink": {
+    "lifetime": {
+      "days": "{count} 天",
+      "never": "永不过期"
+    },
+    "ago": {
+      "justNow": "刚刚",
+      "minutes": "{count} 分钟前",
+      "hours": "{count} 小时前"
+    },
+    "status": {
+      "expired": "已过期",
+      "expires": "{date} 过期",
+      "never": "永不过期",
+      "used": "{expiry} · {ago}使用过",
+      "notUsed": "{expiry} · 尚未使用"
+    },
+    "steps": {
+      "claude": "<b>Claude</b>（claude.ai、桌面版）：Customize › Connectors › Add › Add custom connector。粘贴链接并选择“No sign-in”。请使用个人账户：在 Team 和 Enterprise 套餐中，连接器会为所有人添加。",
+      "claudeCode": "<b>Claude Code</b>：",
+      "chatgpt": "<b>ChatGPT</b>（网页版）：Plugins › + › Add custom MCP server。将链接粘贴为 Server URL，选择“No authentication”，并将其创建为插件。在聊天中输入 @ 并选择它。在 Business 和 Enterprise 工作区中，只有管理员可以添加。",
+      "pasted": "如果改为粘贴到聊天消息中，它会打开一个 AI 可以阅读的页面。"
+    },
+    "title": "AI 协作者链接",
+    "intro": "在 Claude、ChatGPT 或其他 AI 聊天应用中将链接添加为连接器，AI 就能读取和修改这份演示文稿。它的修改会实时显示在这里，每次会话前都会保存一个版本，你可以在“历史”中撤销。在你撤销链接之前，任何拥有链接的人都可以使用。",
+    "copyNow": "<b>{name}</b>：请立即复制链接。它不会再次显示。",
+    "linkLabel": "AI 协作者链接",
+    "makeAnother": "再创建一个链接",
+    "lasts": "有效期",
+    "make": "创建链接",
+    "listTitle": "这份演示文稿的链接",
+    "noneYet": "还没有。",
+    "renewTitle": "使用同一链接，再延长 30 天",
+    "renew": "续期 {name}",
+    "revokeTitle": "让此链接失效",
+    "revoke": "撤销 {name}",
+    "revokeConfirm": "撤销“{name}”？使用它的 AI 应用将立即失去访问权限。"
+  },
+  "editors": {
+    "title": "编辑者",
+    "ownerTeam": "任何在登录状态下打开邀请链接的人都可以修改这份演示文稿。他们上传的文件计入你团队的存储空间。团队中的每个人本来就可以打开它。",
+    "ownerSolo": "任何在登录状态下打开邀请链接的人都可以修改这份演示文稿。他们上传的文件计入你的存储空间。删除、分享链接、实时演示和 GitHub 仍由你掌管。",
+    "rewardMonth": "邀请初次使用 Parallax 的合著者或导师：对方注册并加入后，你们双方都能免费获得一个月的 Pro。",
+    "rewardDays": "邀请初次使用 Parallax 的合著者或导师：对方注册并加入后，你们双方都能免费获得 {count} 天的 Pro。",
+    "inviteLink": "邀请链接",
+    "newLinkTitle": "你已发出的链接将失效",
+    "newLink": "新链接",
+    "turnOff": "关闭链接",
+    "stay": "已加入的编辑者会一直保留，直到你移除他们。",
+    "turnOn": "开启邀请链接",
+    "viewer": "这份演示文稿属于你的团队。作为查看者，你可以浏览和演示它，但不能修改。",
+    "teamMember": "这份演示文稿属于你的团队。你可以修改它并向其上传文件；上传的文件计入团队的存储空间。删除、分享链接和实时演示由创建者以及团队的所有者和管理员掌管。",
+    "teamMemberBy": "这份演示文稿属于你的团队，由 {name} 创建。你可以修改它并向其上传文件；上传的文件计入团队的存储空间。删除、分享链接和实时演示由创建者以及团队的所有者和管理员掌管。",
+    "editor": "你可以修改它并向其上传文件；你上传的文件计入所有者的存储空间。删除、分享链接、实时演示和 GitHub 由所有者掌管。",
+    "editorBy": "{name} 是这份演示文稿的所有者。你可以修改它并向其上传文件；你上传的文件计入所有者的存储空间。删除、分享链接、实时演示和 GitHub 由所有者掌管。",
+    "you": "{name}（你）",
+    "owner": "所有者",
+    "editorRole": "编辑者",
+    "remove": "移除 {name}",
+    "removeConfirm": "移除 {name}？对方将无法再打开这份演示文稿。",
+    "noOneElse": "目前还没有其他人编辑这份演示文稿。",
+    "leaveConfirm": "退出这份演示文稿？除非所有者再次邀请你，否则你将无法再打开它。",
+    "leave": "退出演示文稿"
+  },
+  "practiceRuns": {
+    "rightOnTime": "恰好准时",
+    "over": "超时 {time}",
+    "toSpare": "剩余 {time}",
+    "title": "排练记录",
+    "lead": "每次排练时每张幻灯片的用时，与提纲中为它计划的分钟数对照。只有你能看到这些记录；它们不会发布、分享或保存在版本中。",
+    "empty": "还没有排练记录。",
+    "practice": "排练报告",
+    "runs": "排练",
+    "latest": "{when} · 最近一次",
+    "of": "共 {time}",
+    "slide": "幻灯片",
+    "planned": "计划",
+    "practiceCol": "排练",
+    "time": "时间",
+    "skipped": "已跳过",
+    "again": "再排练一次",
+    "planTitleReplace": "将每张幻灯片的计划分钟数改为这次排练的用时，精确到半分钟",
+    "planTitleNew": "以这次排练的用时作为每张幻灯片的计划分钟数，精确到半分钟",
+    "plan": "据此设定计划",
+    "deleteTitle": "删除这次排练"
+  },
+  "annotationSessions": {
+    "slides": {
+      "one": "{count} 张幻灯片",
+      "other": "{count} 张幻灯片"
+    },
+    "boards": {
+      "one": "{count} 块白板",
+      "other": "{count} 块白板"
+    },
+    "exportFailed": "导出失败：{message}",
+    "title": "批注会话",
+    "lead": "每次用画笔演示时留下的笔迹。导出和查看时包含笔迹，这里的其他操作都不会改变幻灯片。",
+    "empty": "还没有会话。开始演示，按 {key} 绘图，你的笔迹就会保存在这里。",
+    "nameLabel": "会话名称",
+    "viewTitle": "带着此会话的笔迹演示，不使用画笔",
+    "view": "查看",
+    "continueTitle": "使用画笔演示，并继续添加到此会话",
+    "continue": "继续",
+    "pdfTitle": "打印幻灯片及此会话的笔迹，或将其保存为 PDF",
+    "htmlTitle": "将幻灯片及此会话的笔迹下载为一个可离线使用的 HTML 文件",
+    "exporting": "正在导出…",
+    "deleteConfirm": "删除“{name}”及其笔迹？此操作无法撤销。",
+    "deleteTitle": "删除此会话",
+    "deleteLabel": "删除 {name}"
+  },
+  "pdfPages": {
+    "label": "选择要插入的 PDF 页面",
+    "title": "选择要插入的 PDF 页面",
+    "count": {
+      "one": "{count} 页 — 点击选择",
+      "other": "{count} 页 — 点击选择"
+    },
+    "page": "第 {num} 页",
+    "selectAll": "全选",
+    "insertCount": {
+      "one": "插入 {count} 页",
+      "other": "插入 {count} 页"
+    }
+  },
+  "reviewWords": {
+    "title": "审核",
+    "body": "在私密页面上批准或隐藏观众输入的词语和问题，并将问题标记为已回答。用手机扫描二维码，或在这台电脑上、观众看不到的屏幕上打开。<b>不要向观众展示此二维码：</b>任何拥有它的人都可以批准内容。",
+    "openHere": "在此打开",
+    "copyLink": "复制链接"
+  },
+  "accountEmails": {
+    "codeSent": "验证码已发送至 {email}，{minutes} 分钟内有效。",
+    "verified": "{email} 已验证。",
+    "removed": "{email} 已移除。",
+    "education": "学生和教师：添加并验证你的学校邮箱，即可享受教育优惠价。",
+    "signIn": "登录邮箱",
+    "verifiedTag": "已验证",
+    "sending": "正在发送…",
+    "sendNew": "重新发送验证码",
+    "sendOne": "发送验证码",
+    "remove": "移除 {email}",
+    "codePlaceholder": "6 位验证码",
+    "codeLabel": "发送至 {email} 的验证码",
+    "checking": "正在验证…",
+    "verify": "验证",
+    "another": "其他邮箱地址",
+    "sendCode": "发送验证码",
+    "cantSend": "此服务器无法发送邮件，因此不能在这里添加邮箱地址。"
+  },
+  "importSlide": {
+    "title": "导入幻灯片",
+    "deselectAll": "取消全选",
+    "selectAll": "全选",
+    "beamer": "从 LaTeX Beamer 导入",
+    "beamerHint": "输入或粘贴 frame，或拖入 .tex 文件或项目的 .zip 文件",
+    "loadingDecks": "正在加载演示文稿...",
+    "noDecks": "没有找到其他演示文稿",
+    "untitled": "未命名",
+    "slideCount": {
+      "one": "{count} 张幻灯片",
+      "other": "{count} 张幻灯片"
+    },
+    "loadingSlides": "正在加载幻灯片...",
+    "noSlides": "这份演示文稿中没有幻灯片",
+    "slide": "第 {n} 张幻灯片",
+    "import": {
+      "one": "导入 {count} 张幻灯片",
+      "other": "导入 {count} 张幻灯片"
+    }
+  }
+}

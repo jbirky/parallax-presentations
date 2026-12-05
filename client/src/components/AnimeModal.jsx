@@ -3,9 +3,13 @@
 
 import { useState, useMemo } from 'react'
 import { libUrl, localizeLibraries } from '../utils/libraries'
+import { useT } from '../i18n'
 
 const ANIME_CDN = libUrl('animejs', 'lib/anime.min.js')
 
+// Each template's name and description: elements.anime.template.<id in camelCase>
+const A = 'elements.anime.'
+const tplKey = id => A + 'template.' + id.replace(/-(\w)/g, (_, c) => c.toUpperCase())
 const TEMPLATES = [
   { id: 'scatter-dots', name: 'Scatter Dots', desc: 'Dots scatter from center then reform into a pattern' },
   { id: 'stagger-grid', name: 'Stagger Grid', desc: 'Grid of squares with ripple stagger animation' },
@@ -220,6 +224,7 @@ draw();launch();
 }
 
 export default function AnimeModal({ onInsert, onClose, slideW, slideH }) {
+  const tr = useT()
   const [selected, setSelected] = useState('scatter-dots')
   const [params, setParams] = useState({
     color: '#6366f1',
@@ -246,8 +251,8 @@ export default function AnimeModal({ onInsert, onClose, slideW, slideH }) {
       <div style={{ background: 'var(--bg-card, #1e1e2e)', borderRadius: 12, width: 860, maxHeight: '90vh', display: 'flex', flexDirection: 'column', border: '1px solid var(--border, #333)', overflow: 'hidden' }}>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 20px', borderBottom: '1px solid var(--border, #333)' }}>
-          <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>Anime.js Animation</span>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--text-muted, #888)', cursor: 'pointer', fontSize: 18, lineHeight: 1 }}>&times;</button>
+          <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>{tr(A + 'title')}</span>
+          <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--text-muted, #888)', cursor: 'pointer', fontSize: 18, lineHeight: 1 }} aria-label={tr('common.close')}>&times;</button>
         </div>
 
         <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
@@ -256,14 +261,14 @@ export default function AnimeModal({ onInsert, onClose, slideW, slideH }) {
           <div style={{ width: 240, borderRight: '1px solid var(--border, #333)', overflowY: 'auto', padding: 12 }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
               {TEMPLATES.map(t => (
-                <button key={t.id} onClick={() => setSelected(t.id)} title={t.desc}
+                <button key={t.id} onClick={() => setSelected(t.id)} title={tr(tplKey(t.id) + '.desc')}
                   style={{
                     padding: '10px 6px', borderRadius: 6,
                     border: selected === t.id ? '2px solid var(--accent, #6366f1)' : '1px solid var(--border, #333)',
                     background: selected === t.id ? 'rgba(99,102,241,0.12)' : 'var(--bg-hover, #252530)',
                     color: 'var(--text-primary, #fff)', cursor: 'pointer', fontSize: 10, fontWeight: 600, textAlign: 'center', lineHeight: 1.3,
                   }}>
-                  {t.name}
+                  {tr(tplKey(t.id) + '.name')}
                 </button>
               ))}
             </div>
@@ -277,7 +282,7 @@ export default function AnimeModal({ onInsert, onClose, slideW, slideH }) {
                 srcDoc={localizeLibraries(previewHtml)}
                 style={{ width: (slideW || 960) * 0.55, height: (slideH || 540) * 0.55, border: '1px solid #333', borderRadius: 6, background: params.bg !== 'transparent' ? params.bg : '#0a0a14' }}
                 sandbox="allow-scripts"
-                title="Anime.js preview"
+                title={tr(A + 'preview')}
               />
             </div>
 
@@ -285,10 +290,10 @@ export default function AnimeModal({ onInsert, onClose, slideW, slideH }) {
               {isCustom ? (
                 <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                    <div style={{ fontSize: 11, color: 'var(--text-muted, #888)' }}>Custom HTML + anime.js code</div>
+                    <div style={{ fontSize: 11, color: 'var(--text-muted, #888)' }}>{tr(A + 'customLabel')}</div>
                     <button onClick={() => setCustomPreviewKey(k => k + 1)}
                       style={{ padding: '3px 10px', fontSize: 11, background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4, color: 'var(--text-primary, #fff)', cursor: 'pointer' }}>
-                      Refresh Preview
+                      {tr(A + 'refresh')}
                     </button>
                   </div>
                   <textarea
@@ -310,59 +315,59 @@ export default function AnimeModal({ onInsert, onClose, slideW, slideH }) {
                 <>
                   {selected === 'text-scramble' && (
                     <div style={{ marginBottom: 8 }}>
-                      <div style={{ fontSize: 11, color: 'var(--text-muted, #888)', marginBottom: 3 }}>Text</div>
+                      <div style={{ fontSize: 11, color: 'var(--text-muted, #888)', marginBottom: 3 }}>{tr('common.text')}</div>
                       <input type="text" value={params.text} onChange={e => update('text', e.target.value)}
                         style={{ width: '100%', padding: '6px 8px', background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4, color: 'var(--text-primary, #fff)', fontSize: 13 }} />
                     </div>
                   )}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr 1fr 1fr', gap: 8, marginBottom: 8 }}>
                     <div>
-                      <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>Color 1</div>
+                      <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>{tr(A + 'color1')}</div>
                       <input type="color" value={params.color} onChange={e => update('color', e.target.value)}
                         style={{ width: '100%', height: 26, border: '1px solid var(--border, #333)', borderRadius: 4, cursor: 'pointer', background: 'var(--bg-hover)' }} />
                     </div>
                     <div>
-                      <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>Color 2</div>
+                      <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>{tr(A + 'color2')}</div>
                       <input type="color" value={params.color2} onChange={e => update('color2', e.target.value)}
                         style={{ width: '100%', height: 26, border: '1px solid var(--border, #333)', borderRadius: 4, cursor: 'pointer', background: 'var(--bg-hover)' }} />
                     </div>
                     <div>
-                      <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>Count</div>
+                      <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>{tr(A + 'count')}</div>
                       <input type="number" min={3} max={100} value={params.count} onChange={e => update('count', Math.max(3, Math.min(100, Number(e.target.value) || 20)))}
                         style={{ width: '100%', padding: '4px', background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4, color: 'var(--text-primary, #fff)', fontSize: 11 }} />
                     </div>
                     <div>
-                      <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>Duration (s)</div>
+                      <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>{tr(A + 'duration')}</div>
                       <input type="number" min={0.3} max={10} step={0.1} value={params.duration} onChange={e => update('duration', Number(e.target.value) || 2)}
                         style={{ width: '100%', padding: '4px', background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4, color: 'var(--text-primary, #fff)', fontSize: 11 }} />
                     </div>
                     <div>
-                      <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>Size</div>
+                      <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>{tr('common.size')}</div>
                       <input type="number" min={2} max={40} value={params.size} onChange={e => update('size', Math.max(2, Math.min(40, Number(e.target.value) || 10)))}
                         style={{ width: '100%', padding: '4px', background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4, color: 'var(--text-primary, #fff)', fontSize: 11 }} />
                     </div>
                     <div>
-                      <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>BG</div>
+                      <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>{tr(A + 'bg')}</div>
                       <select value={params.bg} onChange={e => update('bg', e.target.value)}
                         style={{ width: '100%', padding: '4px', background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4, color: 'var(--text-primary, #fff)', fontSize: 10 }}>
-                        <option value="transparent">None</option>
-                        <option value="#0a0a14">Dark</option>
-                        <option value="#1e1e2e">Slate</option>
-                        <option value="#000000">Black</option>
-                        <option value="#ffffff">White</option>
+                        <option value="transparent">{tr('common.none')}</option>
+                        <option value="#0a0a14">{tr(A + 'dark')}</option>
+                        <option value="#1e1e2e">{tr(A + 'slate')}</option>
+                        <option value="#000000">{tr(A + 'black')}</option>
+                        <option value="#ffffff">{tr(A + 'white')}</option>
                       </select>
                     </div>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
                     <div style={{ fontSize: 11, color: 'var(--text-muted, #888)' }}>
-                      {TEMPLATES.find(t => t.id === selected)?.desc}
+                      {tr(tplKey(selected) + '.desc')}
                     </div>
                     <button onClick={() => { setCustomCode(generateHTML(selected, params)); setSelected('custom'); setCustomPreviewKey(k => k + 1) }}
                       style={{ padding: '3px 10px', fontSize: 10, background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4, color: 'var(--text-muted, #888)', cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
                       onMouseEnter={e => e.currentTarget.style.color = 'var(--text-primary, #fff)'}
                       onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted, #888)'}
-                      title="Copy this template's code to the custom editor for manual editing">
-                      Edit as code
+                      title={tr(A + 'editAsCodeTitle')}>
+                      {tr(A + 'editAsCode')}
                     </button>
                   </div>
                 </>
@@ -372,11 +377,11 @@ export default function AnimeModal({ onInsert, onClose, slideW, slideH }) {
             <div style={{ padding: '10px 16px', borderTop: '1px solid var(--border, #333)', display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
               <button onClick={onClose}
                 style={{ padding: '6px 16px', borderRadius: 6, border: '1px solid var(--border, #333)', background: 'transparent', color: 'var(--text-primary, #fff)', cursor: 'pointer', fontSize: 12 }}>
-                Cancel
+                {tr('common.cancel')}
               </button>
               <button onClick={() => onInsert(previewHtml)}
                 style={{ padding: '6px 16px', borderRadius: 6, border: 'none', background: 'var(--accent, #6366f1)', color: '#fff', cursor: 'pointer', fontSize: 12, fontWeight: 600 }}>
-                Insert
+                {tr('common.insert')}
               </button>
             </div>
           </div>

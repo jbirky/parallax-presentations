@@ -3,9 +3,14 @@
 
 import { useState, useMemo } from 'react'
 import { libUrl, localizeLibraries } from '../utils/libraries'
+import { useT } from '../i18n'
 
 const THREE_CDN = libUrl('three', 'build/three.module.js')
 const ORBIT_CDN = libUrl('three', 'examples/jsm/controls/OrbitControls.js')
+
+// Each template's name and description: elements.three.template.<id in camelCase>
+const T = 'elements.three.'
+const tplKey = id => T + 'template.' + id.replace(/-(\w)/g, (_, c) => c.toUpperCase())
 
 const TEMPLATES = [
   { id: 'rotating-cube', name: 'Rotating Cube', desc: 'Simple colored cube with orbit controls' },
@@ -260,6 +265,7 @@ window.addEventListener('resize', () => {
 </body></html>`
 
 export default function ThreeModal({ onInsert, onClose, slideW, slideH }) {
+  const tr = useT()
   const [selected, setSelected] = useState('rotating-cube')
   const [params, setParams] = useState({ color: '#6366f1', bg: '#0a0a14', speed: 1 })
   const [customCode, setCustomCode] = useState(DEFAULT_CUSTOM)
@@ -278,8 +284,8 @@ export default function ThreeModal({ onInsert, onClose, slideW, slideH }) {
       <div style={{ background: 'var(--bg-card, #1e1e2e)', borderRadius: 12, width: 900, maxHeight: '92vh', display: 'flex', flexDirection: 'column', border: '1px solid var(--border, #333)', overflow: 'hidden' }}>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 20px', borderBottom: '1px solid var(--border, #333)' }}>
-          <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>Three.js Scene</span>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--text-muted, #888)', cursor: 'pointer', fontSize: 18, lineHeight: 1 }}>&times;</button>
+          <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>{tr(T + 'title')}</span>
+          <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--text-muted, #888)', cursor: 'pointer', fontSize: 18, lineHeight: 1 }} aria-label={tr('common.close')}>&times;</button>
         </div>
 
         <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
@@ -287,14 +293,14 @@ export default function ThreeModal({ onInsert, onClose, slideW, slideH }) {
           <div style={{ width: 220, borderRight: '1px solid var(--border, #333)', overflowY: 'auto', padding: 12 }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
               {TEMPLATES.map(t => (
-                <button key={t.id} onClick={() => setSelected(t.id)} title={t.desc}
+                <button key={t.id} onClick={() => setSelected(t.id)} title={tr(tplKey(t.id) + '.desc')}
                   style={{
                     padding: '10px 6px', borderRadius: 6,
                     border: selected === t.id ? '2px solid var(--accent, #6366f1)' : '1px solid var(--border, #333)',
                     background: selected === t.id ? 'rgba(99,102,241,0.12)' : 'var(--bg-hover, #252530)',
                     color: 'var(--text-primary, #fff)', cursor: 'pointer', fontSize: 10, fontWeight: 600, textAlign: 'center', lineHeight: 1.3,
                   }}>
-                  {t.name}
+                  {tr(tplKey(t.id) + '.name')}
                 </button>
               ))}
             </div>
@@ -308,7 +314,7 @@ export default function ThreeModal({ onInsert, onClose, slideW, slideH }) {
                 srcDoc={localizeLibraries(previewHtml)}
                 style={{ width: (slideW || 960) * 0.58, height: (slideH || 540) * 0.58, border: '1px solid #333', borderRadius: 6, background: '#0a0a14' }}
                 sandbox="allow-scripts"
-                title="Three.js preview"
+                title={tr(T + 'preview')}
               />
             </div>
 
@@ -316,10 +322,10 @@ export default function ThreeModal({ onInsert, onClose, slideW, slideH }) {
               {isCustom ? (
                 <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                    <div style={{ fontSize: 11, color: 'var(--text-muted, #888)' }}>Custom Three.js code (ES module imports)</div>
+                    <div style={{ fontSize: 11, color: 'var(--text-muted, #888)' }}>{tr(T + 'customLabel')}</div>
                     <button onClick={() => setCustomPreviewKey(k => k + 1)}
                       style={{ padding: '3px 10px', fontSize: 11, background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4, color: 'var(--text-primary, #fff)', cursor: 'pointer' }}>
-                      Refresh Preview
+                      {tr(T + 'refresh')}
                     </button>
                   </div>
                   <textarea
@@ -341,38 +347,38 @@ export default function ThreeModal({ onInsert, onClose, slideW, slideH }) {
                 <>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10, marginBottom: 8 }}>
                     <div>
-                      <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>Color</div>
+                      <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>{tr('common.color')}</div>
                       <input type="color" value={params.color} onChange={e => update('color', e.target.value)}
                         style={{ width: '100%', height: 28, border: '1px solid var(--border, #333)', borderRadius: 4, cursor: 'pointer', background: 'var(--bg-hover)' }} />
                     </div>
                     <div>
-                      <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>Background</div>
+                      <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>{tr(T + 'background')}</div>
                       <select value={params.bg} onChange={e => update('bg', e.target.value)}
                         style={{ width: '100%', padding: '5px 4px', background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4, color: 'var(--text-primary, #fff)', fontSize: 11 }}>
-                        <option value="transparent">Transparent</option>
-                        <option value="#0a0a14">Dark</option>
-                        <option value="#1e1e2e">Slate</option>
-                        <option value="#000000">Black</option>
-                        <option value="#111827">Navy</option>
-                        <option value="#ffffff">White</option>
+                        <option value="transparent">{tr(T + 'transparent')}</option>
+                        <option value="#0a0a14">{tr(T + 'dark')}</option>
+                        <option value="#1e1e2e">{tr(T + 'slate')}</option>
+                        <option value="#000000">{tr(T + 'black')}</option>
+                        <option value="#111827">{tr(T + 'navy')}</option>
+                        <option value="#ffffff">{tr(T + 'white')}</option>
                       </select>
                     </div>
                     <div>
-                      <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>Speed</div>
+                      <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>{tr(T + 'speed')}</div>
                       <input type="number" min={0.1} max={5} step={0.1} value={params.speed} onChange={e => update('speed', Number(e.target.value) || 1)}
                         style={{ width: '100%', padding: '5px 6px', background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4, color: 'var(--text-primary, #fff)', fontSize: 11 }} />
                     </div>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <div style={{ fontSize: 11, color: 'var(--text-muted, #888)' }}>
-                      {TEMPLATES.find(t => t.id === selected)?.desc} — drag to orbit, scroll to zoom
+                      {tr(T + 'descHint', { desc: tr(tplKey(selected) + '.desc') })}
                     </div>
                     <button onClick={() => { setCustomCode(generateHTML(selected, params)); setSelected('custom'); setCustomPreviewKey(k => k + 1) }}
                       style={{ padding: '3px 10px', fontSize: 10, background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4, color: 'var(--text-muted, #888)', cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
                       onMouseEnter={e => e.currentTarget.style.color = 'var(--text-primary, #fff)'}
                       onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted, #888)'}
-                      title="Copy this template to the custom editor">
-                      Edit as code
+                      title={tr(T + 'editAsCodeTitle')}>
+                      {tr(T + 'editAsCode')}
                     </button>
                   </div>
                 </>
@@ -382,11 +388,11 @@ export default function ThreeModal({ onInsert, onClose, slideW, slideH }) {
             <div style={{ padding: '10px 16px', borderTop: '1px solid var(--border, #333)', display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
               <button onClick={onClose}
                 style={{ padding: '6px 16px', borderRadius: 6, border: '1px solid var(--border, #333)', background: 'transparent', color: 'var(--text-primary, #fff)', cursor: 'pointer', fontSize: 12 }}>
-                Cancel
+                {tr('common.cancel')}
               </button>
               <button onClick={() => onInsert(isCustom ? customCode : previewHtml)}
                 style={{ padding: '6px 16px', borderRadius: 6, border: 'none', background: 'var(--accent, #6366f1)', color: '#fff', cursor: 'pointer', fontSize: 12, fontWeight: 600 }}>
-                Insert
+                {tr('common.insert')}
               </button>
             </div>
           </div>

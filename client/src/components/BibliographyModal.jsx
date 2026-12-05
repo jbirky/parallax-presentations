@@ -5,6 +5,7 @@ import { useState, useRef, useEffect, useMemo } from 'react'
 import { parseBibtex, parseAuthors, formatAuthorsShort } from '../utils/bibtexParser'
 import { splitDuplicates, workFinder, duplicatesInLibrary } from '../utils/bibDuplicates'
 import { api } from '../utils/api'
+import { useT, Trans } from '../i18n'
 
 // Lowercase, without accents, whether typed (ö) or left as LaTeX (\"o, {\"o})
 const foldForSearch = s => String(s ?? '')
@@ -20,7 +21,10 @@ export function matchesLibrarySearch(entry, query) {
   return words.every(w => text.includes(w))
 }
 
+const B = 'elements.bibliography.'
+
 export default function BibliographyModal({ bibliography = [], citationStyle = 'numbered', citationOrder = 'presentation', citationIndex = null, markerCounts = { stale: 0, unlinked: 0 }, onUpdate, onInsertCitation, onRenumber, onClose }) {
+  const t = useT()
   const [tab, setTab] = useState('library') // library | import | zotero | settings
   const [bibtexInput, setBibtexInput] = useState('')
   const [importError, setImportError] = useState(null)
@@ -46,12 +50,12 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
     try {
       const entries = parseBibtex(bibtexInput)
       if (entries.length === 0) {
-        setImportError('No valid BibTeX entries found')
+        setImportError(t(B + 'noEntries'))
         return
       }
       const { kept, skipped } = splitDuplicates(entries, bibliography)
       if (kept.length === 0) {
-        setImportError(`${entries.length === 1 ? 'That entry is' : `All ${entries.length} entries are`} already in your library (the same key, DOI, or title and year)`)
+        setImportError(t(B + 'allDuplicates', { count: entries.length }))
         return
       }
       onUpdate({ bibliography: [...bibliography, ...kept] })
@@ -60,7 +64,7 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
       setImportNote(skipped.length ? { added: kept.length, skipped } : null)
       setTab('library')
     } catch (e) {
-      setImportError('Failed to parse BibTeX: ' + e.message)
+      setImportError(t(B + 'parseFailed', { message: e.message }))
     }
   }
 
@@ -108,7 +112,7 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
     } catch (e) {
       setZoteroConnected(false)
       setZoteroSaved(false)
-      setZoteroError('Saved credentials invalid: ' + e.message)
+      setZoteroError(t(B + 'zoteroInvalid', { message: e.message }))
     } finally {
       setZoteroLoading(false)
     }
@@ -116,7 +120,7 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
 
   async function connectZotero() {
     if (!zoteroUserId || !zoteroApiKey) {
-      setZoteroError('Enter your Zotero User ID and API Key')
+      setZoteroError(t(B + 'zoteroNeed'))
       return
     }
     setZoteroLoading(true)
@@ -128,7 +132,7 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
       setZoteroConnected(true)
       await loadZoteroLibrary()
     } catch (e) {
-      setZoteroError('Failed to connect: ' + e.message)
+      setZoteroError(t(B + 'zoteroFailed', { message: e.message }))
     } finally {
       setZoteroLoading(false)
     }
@@ -148,7 +152,7 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
       setZoteroTotal(total)
       setZoteroOffset(offset)
     } catch (e) {
-      setZoteroError('Search failed: ' + e.message)
+      setZoteroError(t(B + 'searchFailed', { message: e.message }))
     } finally {
       setZoteroLoading(false)
     }
@@ -215,18 +219,18 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
 
         {/* Header */}
         <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
-          <h2 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: 'var(--text-primary)' }}>Bibliography</h2>
+          <h2 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: 'var(--text-primary)' }}>{t(B + 'title')}</h2>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>
-              {indexed.size} of {bibliography.length} cited
+              {t(B + 'citedCount', { cited: indexed.size, total: bibliography.length })}
             </span>
-            <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: 18, lineHeight: 1, padding: '2px 6px' }}>&times;</button>
+            <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: 18, lineHeight: 1, padding: '2px 6px' }} aria-label={t('common.close')}>&times;</button>
           </div>
         </div>
 
         {/* Tabs */}
         <div style={{ display: 'flex', borderBottom: '1px solid var(--border)', flexShrink: 0 }}>
-          {[['library', 'Library'], ['import', 'Import BibTeX'], ['zotero', 'Zotero'], ['settings', 'Settings']].map(([id, label]) => (
+          {['library', 'import', 'zotero', 'settings'].map(id => (
             <button key={id}
               onClick={() => setTab(id)}
               style={{ flex: 1, padding: '8px 0', fontSize: 13, border: 'none', cursor: 'pointer',
@@ -235,7 +239,7 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
                 borderBottom: tab === id ? '2px solid var(--accent)' : '2px solid transparent',
                 fontWeight: tab === id ? 600 : 400,
               }}>
-              {label}
+              {t(B + 'tab.' + id)}
             </button>
           ))}
         </div>
@@ -249,12 +253,14 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
               {importNote && (
                 <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', marginBottom: 12, padding: '8px 12px', background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.35)', borderRadius: 6, fontSize: 11, color: 'var(--text-secondary)' }}>
                   <div style={{ flex: 1 }}>
-                    Added {importNote.added} {importNote.added === 1 ? 'entry' : 'entries'}.
-                    Skipped {importNote.skipped.length} already in your library:{' '}
-                    {importNote.skipped.slice(0, 3).map(({ entry, of }) => `“${entry.title || entry.key}”${of.key !== entry.key ? ` (as ${of.key})` : ''}`).join(', ')}
-                    {importNote.skipped.length > 3 ? `, and ${importNote.skipped.length - 3} more` : ''}.
+                    {t(B + 'added', { count: importNote.added })}{' '}
+                    {t(B + 'skipped', {
+                      count: importNote.skipped.length,
+                      list: importNote.skipped.slice(0, 3).map(({ entry, of }) => t(of.key !== entry.key ? B + 'skippedAs' : B + 'skippedItem', { title: entry.title || entry.key, key: of.key })).join(', '),
+                      more: importNote.skipped.length > 3 ? t(B + 'andMore', { count: importNote.skipped.length - 3 }) : '',
+                    })}
                   </div>
-                  <button onClick={() => setImportNote(null)} aria-label="Dismiss"
+                  <button onClick={() => setImportNote(null)} aria-label={t(B + 'dismiss')}
                     style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: 14, lineHeight: 1, padding: 0 }}>&times;</button>
                 </div>
               )}
@@ -267,12 +273,12 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
                       // would stop editing the text box that Cite writes into
                       if (e.key === 'Escape' && librarySearch) { setLibrarySearch(''); e.stopPropagation() }
                     }}
-                    placeholder="Search title, author, year, key..."
-                    aria-label="Search the library"
+                    placeholder={t(B + 'searchPlaceholder')}
+                    aria-label={t(B + 'searchLabel')}
                     style={{ flex: 1, padding: '6px 10px', fontSize: 12 }} />
                   {searching && (
                     <span style={{ fontSize: 11, color: 'var(--text-muted)', flexShrink: 0 }}>
-                      {matchCount} of {bibliography.length}
+                      {t(B + 'matchCount', { count: matchCount, total: bibliography.length })}
                     </span>
                   )}
                 </div>
@@ -280,21 +286,20 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
               {repeats.size > 0 && (
                 <div style={{ marginBottom: 12, fontSize: 11, color: 'var(--text-muted)' }}>
                   <span style={{ padding: '1px 6px', borderRadius: 3, background: 'rgba(245,158,11,0.18)', color: 'var(--text-primary)', fontWeight: 600 }}>
-                    {repeats.size} duplicate{repeats.size === 1 ? '' : 's'}
+                    {t(B + 'duplicates', { count: repeats.size })}
                   </span>{' '}
-                  The same paper is in the library more than once, so it can be listed twice in the
-                  references. Remove the copies marked below.
+                  {t(B + 'duplicatesNote')}
                 </div>
               )}
               {bibliography.length > 0 && matchCount === 0 && (
                 <div style={{ textAlign: 'center', padding: '24px 0', fontSize: 12, color: 'var(--text-muted)' }}>
-                  No entries match &ldquo;{librarySearch.trim()}&rdquo;
+                  {t(B + 'noMatch', { query: librarySearch.trim() })}
                 </div>
               )}
               {bibliography.length === 0 ? (
                 <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--text-muted)' }}>
-                  <p style={{ fontSize: 14, marginBottom: 8 }}>No bibliography entries yet</p>
-                  <p style={{ fontSize: 12 }}>Import a .bib file or connect to Zotero to add references</p>
+                  <p style={{ fontSize: 14, marginBottom: 8 }}>{t(B + 'empty')}</p>
+                  <p style={{ fontSize: 12 }}>{t(B + 'emptyHint')}</p>
                 </div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -305,12 +310,12 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
                       <div key={entry.key} style={{ display: 'flex', gap: 10, padding: '10px 12px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 8 }}>
                         <div style={{ fontSize: 13, fontWeight: 700, minWidth: 34, textAlign: 'center', paddingTop: 2,
                           color: indexed.has(entry.key) ? 'var(--accent)' : 'var(--text-muted)' }}
-                          title={indexed.has(entry.key) ? 'Cited in this presentation' : 'Not cited yet — it gets no index and stays off the references slide'}>
+                          title={indexed.has(entry.key) ? t(B + 'cited') : t(B + 'notCited')}>
                           {indexed.get(entry.key) || '—'}
                         </div>
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ fontSize: 13, color: 'var(--text-primary)', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            {entry.title || 'Untitled'}
+                            {entry.title || t(B + 'untitled')}
                           </div>
                           <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2 }}>
                             {formatAuthorsShort(authors)}{entry.year ? `, ${entry.year}` : ''}
@@ -319,9 +324,9 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
                           <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 1, fontFamily: 'monospace' }}>
                             @{entry.type}{'{' + entry.key + '}'}
                             {repeats.has(entry.key) && (
-                              <span title="The same DOI, or the same title and year: remove this copy so the paper is listed once in the references"
+                              <span title={t(B + 'duplicateTitle')}
                                 style={{ marginLeft: 6, padding: '0 5px', borderRadius: 3, background: 'rgba(245,158,11,0.18)', color: 'var(--text-primary)' }}>
-                                duplicate of {repeats.get(entry.key)}
+                                {t(B + 'duplicateOf', { key: repeats.get(entry.key) })}
                               </span>
                             )}
                           </div>
@@ -329,23 +334,23 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 2, flexShrink: 0 }}>
                           {onInsertCitation && (
                             <button onClick={() => onInsertCitation(entry)}
-                              title="Insert citation at cursor"
+                              title={t(B + 'citeTitle')}
                               style={{ background: 'var(--accent)', color: 'white', border: 'none', borderRadius: 4, padding: '3px 8px', fontSize: 10, cursor: 'pointer', fontWeight: 600 }}>
-                              Cite
+                              {t(B + 'cite')}
                             </button>
                           )}
                           <div style={{ display: 'flex', gap: 2 }}>
                             <button onClick={() => moveEntry(i, -1)} disabled={searching || i === 0}
-                              title={searching ? 'Clear the search to reorder' : undefined}
+                              title={searching ? t(B + 'clearToReorder') : undefined}
                               style={{ background: 'var(--bg-hover)', border: '1px solid var(--border)', borderRadius: 3, padding: '1px 4px', fontSize: 10, cursor: 'pointer', color: 'var(--text-muted)', opacity: searching || i === 0 ? 0.3 : 1 }}>
                               &uarr;
                             </button>
                             <button onClick={() => moveEntry(i, 1)} disabled={searching || i === bibliography.length - 1}
-                              title={searching ? 'Clear the search to reorder' : undefined}
+                              title={searching ? t(B + 'clearToReorder') : undefined}
                               style={{ background: 'var(--bg-hover)', border: '1px solid var(--border)', borderRadius: 3, padding: '1px 4px', fontSize: 10, cursor: 'pointer', color: 'var(--text-muted)', opacity: searching || i === bibliography.length - 1 ? 0.3 : 1 }}>
                               &darr;
                             </button>
-                            <button onClick={() => removeEntry(entry.key)}
+                            <button onClick={() => removeEntry(entry.key)} aria-label={t(B + 'removeEntry', { key: entry.key })}
                               style={{ background: 'var(--bg-hover)', border: '1px solid var(--border)', borderRadius: 3, padding: '1px 4px', fontSize: 10, cursor: 'pointer', color: 'var(--danger)' }}>
                               &times;
                             </button>
@@ -358,10 +363,7 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
               )}
               {bibliography.length > 0 && (
                 <div style={{ marginTop: 12, padding: '8px 12px', background: 'rgba(99,102,241,0.08)', borderRadius: 6, border: '1px solid rgba(99,102,241,0.2)', fontSize: 11, color: 'var(--text-muted)' }}>
-                  Only cited entries are indexed and listed on the auto-generated
-                  &ldquo;References&rdquo; slide. The arrows order the library itself —
-                  numbering follows <strong>{citationOrder === 'alphabetical' ? 'alphabetical order' : 'presentation order'}</strong>,
-                  set under Settings.
+                  <Trans k={B + 'footer'} vars={{ order: t(citationOrder === 'alphabetical' ? B + 'orderAlphabetical' : B + 'orderPresentation') }} components={{ b: <strong /> }} />
                 </div>
               )}
             </>
@@ -372,21 +374,21 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
             <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
 
               <div>
-                <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 6 }}>Citation style</div>
+                <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 6 }}>{t(B + 'citationStyle')}</div>
                 <select className="prop-input" value={citationStyle}
                   onChange={e => onUpdate({ citationStyle: e.target.value })}
                   style={{ fontSize: 12, padding: '5px 8px', width: '100%' }}>
-                  <option value="numbered">Numbered — [1], [2], [3]</option>
-                  <option value="author-year">Author &amp; year — (Smith et al., 2020)</option>
+                  <option value="numbered">{t(B + 'numbered')}</option>
+                  <option value="author-year">{t(B + 'authorYear')}</option>
                 </select>
               </div>
 
               <div>
-                <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 6 }}>Index order</div>
+                <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 6 }}>{t(B + 'indexOrder')}</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                   {[
-                    ['presentation', 'Presentation order', 'Numbered as citations first appear, slide by slide and top to bottom within a slide.'],
-                    ['alphabetical', 'Alphabetical order', 'Numbered by first author, then year, then title.'],
+                    ['presentation', t(B + 'presentation'), t(B + 'presentationHelp')],
+                    ['alphabetical', t(B + 'alphabetical'), t(B + 'alphabeticalHelp')],
                   ].map(([value, label, help]) => (
                     <label key={value} style={{ display: 'flex', gap: 8, padding: '8px 10px', borderRadius: 6, cursor: 'pointer',
                       background: citationOrder === value ? 'rgba(99,102,241,0.12)' : 'var(--bg-card)',
@@ -405,12 +407,11 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
 
               <div>
                 <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 6 }}>
-                  Index &middot; {indexed.size} cited of {bibliography.length} in the library
+                  {t(B + 'index', { cited: indexed.size, total: bibliography.length })}
                 </div>
                 {indexed.size === 0 ? (
                   <div style={{ fontSize: 11, color: 'var(--text-muted)', padding: '8px 10px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 6 }}>
-                    Nothing is cited yet, so nothing is indexed and no references slide is generated.
-                    Cite an entry from the Library tab to give it a number.
+                    {t(B + 'nothingCited')}
                   </div>
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 3, maxHeight: 200, overflowY: 'auto' }}>
@@ -420,7 +421,7 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
                           {citationIndex.labelByKey[entry.key]}
                         </span>
                         <span style={{ color: 'var(--text-secondary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          {formatAuthorsShort(parseAuthors(entry.author))}{entry.year ? `, ${entry.year}` : ''} — {entry.title || 'Untitled'}
+                          {formatAuthorsShort(parseAuthors(entry.author))}{entry.year ? `, ${entry.year}` : ''} — {entry.title || t(B + 'untitled')}
                         </span>
                       </div>
                     ))}
@@ -431,13 +432,13 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
               {onRenumber && (markerCounts.stale > 0 || markerCounts.unlinked > 0) && (
                 <div style={{ padding: '10px 12px', background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.35)', borderRadius: 6 }}>
                   <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginBottom: 8 }}>
-                    {markerCounts.stale > 0 && <>{markerCounts.stale} marker{markerCounts.stale === 1 ? '' : 's'} in your slides still show an older number. </>}
-                    {markerCounts.unlinked > 0 && <>{markerCounts.unlinked} marker{markerCounts.unlinked === 1 ? '' : 's'} were written before markers carried their entry, so they cannot follow the index. </>}
-                    Presenting and exporting always use the index above; this rewrites what is stored in the slides to match.
+                    {markerCounts.stale > 0 && <>{t(B + 'stale', { count: markerCounts.stale })} </>}
+                    {markerCounts.unlinked > 0 && <>{t(B + 'unlinked', { count: markerCounts.unlinked })} </>}
+                    {t(B + 'renumberNote')}
                   </div>
                   <button className="btn btn-secondary" style={{ fontSize: 11, padding: '4px 10px' }}
                     onClick={() => onRenumber({ linkLegacy: markerCounts.unlinked > 0 })}>
-                    {markerCounts.unlinked > 0 ? 'Link and renumber markers' : 'Renumber markers'}
+                    {markerCounts.unlinked > 0 ? t(B + 'linkRenumber') : t(B + 'renumber')}
                   </button>
                 </div>
               )}
@@ -450,7 +451,7 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
               <div style={{ marginBottom: 12 }}>
                 <button onClick={() => fileRef.current?.click()}
                   className="btn btn-secondary" style={{ fontSize: 12 }}>
-                  Upload .bib file
+                  {t(B + 'uploadBib')}
                 </button>
                 <input ref={fileRef} type="file" accept=".bib,.bibtex" style={{ display: 'none' }}
                   onChange={e => handleFileUpload(e.target.files[0])} />
@@ -458,7 +459,7 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
               <textarea
                 value={bibtexInput}
                 onChange={e => setBibtexInput(e.target.value)}
-                placeholder={'Paste BibTeX entries here...\n\n@article{key,\n  author = {Last, First},\n  title = {Title},\n  journal = {Journal},\n  year = {2024},\n}'}
+                placeholder={t(B + 'pastePlaceholder') + '\n\n@article{key,\n  author = {Last, First},\n  title = {Title},\n  journal = {Journal},\n  year = {2024},\n}'}
                 spellCheck={false}
                 style={{
                   width: '100%', minHeight: 200, background: '#0d0d1a', color: '#e2e8f0',
@@ -474,7 +475,7 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
               <button onClick={handleImportBibtex}
                 disabled={!bibtexInput.trim()}
                 className="btn btn-primary" style={{ marginTop: 12, width: '100%', justifyContent: 'center' }}>
-                Import Entries
+                {t(B + 'importEntries')}
               </button>
             </>
           )}
@@ -485,21 +486,20 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
               {!zoteroConnected ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                   <div style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.5 }}>
-                    Connect to your Zotero library. Find your numeric User ID and create an API key at{' '}
-                    <a href="https://www.zotero.org/settings/keys" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', fontWeight: 500 }}>zotero.org/settings/keys</a>.
+                    <Trans k={B + 'zoteroIntro'} components={{ link: <a href="https://www.zotero.org/settings/keys" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', fontWeight: 500 }} /> }} />
                   </div>
                   <div>
-                    <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>User ID <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>(numeric, not username)</span></div>
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>{t(B + 'userId')} <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>{t(B + 'userIdHint')}</span></div>
                     <input className="prop-input" type="text" value={zoteroUserId}
                       onChange={e => setZoteroUserId(e.target.value.replace(/\D/g, ''))}
-                      placeholder="e.g. 12345678 (from zotero.org/settings/keys)"
+                      placeholder={t(B + 'userIdPlaceholder')}
                       style={{ width: '100%', padding: '8px 12px', fontSize: 13, boxSizing: 'border-box' }} />
                   </div>
                   <div>
-                    <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>API Key</div>
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>{t(B + 'apiKey')}</div>
                     <input className="prop-input" type="password" value={zoteroApiKey}
                       onChange={e => setZoteroApiKey(e.target.value)}
-                      placeholder="Enter your Zotero API key"
+                      placeholder={t(B + 'apiKeyPlaceholder')}
                       style={{ width: '100%', padding: '8px 12px', fontSize: 13, boxSizing: 'border-box' }} />
                   </div>
                   {zoteroError && (
@@ -507,7 +507,7 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
                   )}
                   <button onClick={connectZotero} disabled={zoteroLoading}
                     className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-                    {zoteroLoading ? 'Connecting...' : 'Connect to Zotero'}
+                    {zoteroLoading ? t(B + 'connecting') : t(B + 'connect')}
                   </button>
                 </div>
               ) : (
@@ -517,19 +517,19 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
                     <input className="prop-input" type="text" value={zoteroSearch}
                       onChange={e => setZoteroSearch(e.target.value)}
                       onKeyDown={e => { if (e.key === 'Enter') searchZotero(zoteroSearch, zoteroCollection, 0) }}
-                      placeholder="Search title, author, year..."
+                      placeholder={t(B + 'zoteroSearchPlaceholder')}
                       style={{ flex: 1, padding: '6px 10px', fontSize: 12 }} />
                     <select className="prop-input" value={zoteroCollection}
                       onChange={e => { setZoteroCollection(e.target.value); searchZotero(zoteroSearch, e.target.value, 0) }}
                       style={{ width: 160, padding: '6px 8px', fontSize: 11 }}>
-                      <option value="">All Collections</option>
+                      <option value="">{t(B + 'allCollections')}</option>
                       {zoteroCollections.map(c => (
                         <option key={c.key} value={c.key}>{c.name}</option>
                       ))}
                     </select>
                     <button onClick={() => searchZotero(zoteroSearch, zoteroCollection, 0)}
                       className="btn btn-secondary" style={{ fontSize: 11, padding: '4px 10px', flexShrink: 0 }}>
-                      Search
+                      {t('common.search')}
                     </button>
                   </div>
 
@@ -538,15 +538,15 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
                   )}
 
                   {zoteroLoading ? (
-                    <div style={{ textAlign: 'center', padding: '20px 0', color: 'var(--text-muted)', fontSize: 13 }}>Loading...</div>
+                    <div style={{ textAlign: 'center', padding: '20px 0', color: 'var(--text-muted)', fontSize: 13 }}>{t(B + 'loading')}</div>
                   ) : (
                     <>
                       <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 8 }}>
-                        {zoteroTotal} items found
+                        {t(B + 'itemsFound', { count: zoteroTotal })}
                         {zoteroItems.length > 0 && (
                           <button onClick={importAllZoteroItems}
                             style={{ marginLeft: 8, background: 'var(--accent)', color: 'white', border: 'none', borderRadius: 4, padding: '2px 8px', fontSize: 10, cursor: 'pointer' }}>
-                            Import all visible
+                            {t(B + 'importAll')}
                           </button>
                         )}
                       </div>
@@ -563,7 +563,7 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
                             <div key={item.key} style={{ display: 'flex', gap: 10, padding: '8px 10px', background: added ? 'rgba(34,197,94,0.06)' : 'var(--bg-card)', border: `1px solid ${added ? 'rgba(34,197,94,0.3)' : 'var(--border)'}`, borderRadius: 6, alignItems: 'center' }}>
                               <div style={{ flex: 1, minWidth: 0 }}>
                                 <div style={{ fontSize: 12, color: 'var(--text-primary)', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                  {d.title || 'Untitled'}
+                                  {d.title || t(B + 'untitled')}
                                 </div>
                                 <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 1 }}>
                                   {authorStr}{d.date ? `, ${d.date}` : ''}
@@ -572,14 +572,14 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
                               </div>
                               <button onClick={() => importZoteroItem(item)}
                                 disabled={added}
-                                title={added && inLibrary.key !== (d.citationKey || item.key) ? `Already in your library as ${inLibrary.key}` : undefined}
+                                title={added && inLibrary.key !== (d.citationKey || item.key) ? t(B + 'alreadyAs', { key: inLibrary.key }) : undefined}
                                 style={{
                                   background: added ? 'var(--success)' : 'var(--accent)',
                                   color: 'white', border: 'none', borderRadius: 4,
                                   padding: '4px 10px', fontSize: 11, cursor: added ? 'default' : 'pointer',
                                   fontWeight: 500, flexShrink: 0, opacity: added ? 0.7 : 1,
                                 }}>
-                                {!added ? 'Import' : inLibrary.key === (d.citationKey || item.key) ? 'Added' : 'In library'}
+                                {!added ? t(B + 'import') : inLibrary.key === (d.citationKey || item.key) ? t(B + 'added2') : t(B + 'inLibrary')}
                               </button>
                             </div>
                           )
@@ -592,15 +592,15 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
                           <button onClick={() => searchZotero(zoteroSearch, zoteroCollection, Math.max(0, zoteroOffset - 25))}
                             disabled={zoteroOffset === 0}
                             className="btn btn-secondary" style={{ fontSize: 11, padding: '4px 12px' }}>
-                            Previous
+                            {t('common.previous')}
                           </button>
                           <span style={{ fontSize: 11, color: 'var(--text-muted)', alignSelf: 'center' }}>
-                            {zoteroOffset + 1}–{Math.min(zoteroOffset + 25, zoteroTotal)} of {zoteroTotal}
+                            {t(B + 'page', { from: zoteroOffset + 1, to: Math.min(zoteroOffset + 25, zoteroTotal), total: zoteroTotal })}
                           </span>
                           <button onClick={() => searchZotero(zoteroSearch, zoteroCollection, zoteroOffset + 25)}
                             disabled={zoteroOffset + 25 >= zoteroTotal}
                             className="btn btn-secondary" style={{ fontSize: 11, padding: '4px 12px' }}>
-                            Next
+                            {t('common.next')}
                           </button>
                         </div>
                       )}
@@ -609,7 +609,7 @@ export default function BibliographyModal({ bibliography = [], citationStyle = '
                       <div style={{ marginTop: 16, paddingTop: 12, borderTop: '1px solid var(--border)' }}>
                         <button onClick={() => { api.deleteZoteroConfig().catch(() => {}); setZoteroConnected(false); setZoteroSaved(false); setZoteroUserId(''); setZoteroItems([]); setZoteroCollections([]); setZoteroError(null) }}
                           className="btn btn-ghost" style={{ fontSize: 11, color: 'var(--text-muted)' }}>
-                          Disconnect Zotero
+                          {t(B + 'disconnect')}
                         </button>
                       </div>
                     </>

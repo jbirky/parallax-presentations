@@ -9,16 +9,19 @@ import { useState, useRef } from 'react'
 import { X } from 'lucide-react'
 import { fetchPubChem, fetchPdb, readStructureFile, isPdbId, PUBCHEM_EXAMPLES, PDB_EXAMPLES } from '../utils/moleculeSources'
 import { MOLECULE_FORMATS } from '../utils/moleculeViewer'
+import { useT } from '../i18n'
 
 const TABS = [
   ['pubchem', 'PubChem'],
   ['pdb', 'Protein Data Bank'],
-  ['file', 'File'],
+  ['file', null], // elements.molecule.file
 ]
 
+const M = 'elements.molecule.'
 const chipStyle = { fontSize: 11, padding: '3px 8px', borderRadius: 999, border: '1px solid var(--border)', background: 'var(--bg-hover)', color: 'var(--text-secondary)', cursor: 'pointer' }
 
 export default function MoleculeModal({ isNew, onPick, onClose }) {
+  const t = useT()
   const [tab, setTab] = useState('pubchem')
   const [query, setQuery] = useState('')
   const [busy, setBusy] = useState('')
@@ -27,10 +30,10 @@ export default function MoleculeModal({ isNew, onPick, onClose }) {
 
   const run = async load => {
     setError('')
-    setBusy('Fetching…')
+    setBusy(t(M + 'fetching'))
     try {
       const structure = await load()
-      setBusy(isNew ? 'Adding…' : 'Replacing…')
+      setBusy(isNew ? t(M + 'adding') : t(M + 'replacing'))
       await onPick(structure)
     } catch (err) {
       setError(err?.message || String(err))
@@ -56,17 +59,17 @@ export default function MoleculeModal({ isNew, onPick, onClose }) {
       <div className="modal" onClick={e => e.stopPropagation()} style={{ width: 480, maxWidth: '92vw' }}
         onKeyDown={e => { if (e.key === 'Escape' && !busy) { e.stopPropagation(); onClose() } }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-          <h2 style={{ margin: 0 }}>{isNew ? 'Add a molecule' : 'Change the molecule'}</h2>
-          <button className="btn btn-ghost" onClick={onClose} disabled={!!busy} style={{ padding: 4 }} aria-label="Close"><X size={16} /></button>
+          <h2 style={{ margin: 0 }}>{isNew ? t(M + 'addTitle') : t(M + 'changeTitle')}</h2>
+          <button className="btn btn-ghost" onClick={onClose} disabled={!!busy} style={{ padding: 4 }} aria-label={t('common.close')}><X size={16} /></button>
         </div>
         <p style={{ fontSize: 12, color: 'var(--text-muted)', margin: '0 0 12px' }}>
-          A 3D structure you and your audience can turn while you present. It's saved with the presentation, so presenting doesn't need the internet.
+          {t(M + 'lead')}
         </p>
 
         <div className="bg-type-tabs" role="tablist" style={{ marginBottom: 12 }}>
           {TABS.map(([key, label]) => (
             <button key={key} role="tab" aria-selected={tab === key} className={`bg-type-tab ${tab === key ? 'active' : ''}`}
-              disabled={!!busy} onClick={() => { setTab(key); setError('') }}>{label}</button>
+              disabled={!!busy} onClick={() => { setTab(key); setError('') }}>{label ?? t(M + key)}</button>
           ))}
         </div>
 
@@ -75,15 +78,15 @@ export default function MoleculeModal({ isNew, onPick, onClose }) {
             <form onSubmit={e => { e.preventDefault(); search() }} style={{ display: 'flex', gap: 6, marginBottom: 10 }}>
               <input className="prop-input" autoFocus value={query} disabled={!!busy}
                 onChange={e => setQuery(e.target.value)}
-                placeholder={tab === 'pdb' ? 'PDB ID, like 1UBQ' : 'Name or CID, like caffeine or 2519'}
-                aria-label={tab === 'pdb' ? 'PDB ID' : 'Compound name or PubChem CID'}
+                placeholder={tab === 'pdb' ? t(M + 'pdbPlaceholder') : t(M + 'pubchemPlaceholder')}
+                aria-label={tab === 'pdb' ? t(M + 'pdbLabel') : t(M + 'pubchemLabel')}
                 style={{ flex: 1, fontSize: 13, padding: '6px 8px' }} />
               <button type="submit" className="btn btn-primary" disabled={!!busy || !query.trim()} style={{ fontSize: 12 }}>
-                {busy || (isNew ? 'Add' : 'Replace')}
+                {busy || (isNew ? t('common.add') : t(M + 'replace'))}
               </button>
             </form>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
-              <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Try</span>
+              <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>{t(M + 'try')}</span>
               {tab === 'pdb'
                 ? PDB_EXAMPLES.map(([id, name]) => (
                   <button key={id} style={chipStyle} disabled={!!busy} title={name} onClick={() => example(id)}>{id} · {name}</button>
@@ -94,8 +97,8 @@ export default function MoleculeModal({ isNew, onPick, onClose }) {
             </div>
             <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: '10px 0 0', lineHeight: 1.45 }}>
               {tab === 'pdb'
-                ? 'Proteins, nucleic acids and their complexes from rcsb.org, drawn as cartoons with their ligands.'
-                : 'Small molecules from pubchem.ncbi.nlm.nih.gov, in the 3D shape PubChem computed for them.'}
+                ? t(M + 'pdbNote')
+                : t(M + 'pubchemNote')}
             </p>
           </>
         ) : (
@@ -104,10 +107,10 @@ export default function MoleculeModal({ isNew, onPick, onClose }) {
               onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) run(() => readStructureFile(f)) }} />
             <button className="btn btn-secondary" disabled={!!busy} onClick={() => fileRef.current?.click()}
               style={{ width: '100%', justifyContent: 'center', fontSize: 12, padding: '8px' }}>
-              {busy || '↑ Choose a structure file'}
+              {busy || t(M + 'chooseFile')}
             </button>
             <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: '10px 0 0', lineHeight: 1.45 }}>
-              PDB, mmCIF, SDF, MOL, MOL2, XYZ, PQR or GRO, up to 50 MB.
+              {t(M + 'formats', { size: '50 MB' })}
             </p>
           </>
         )}
