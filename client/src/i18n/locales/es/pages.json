@@ -26,7 +26,7 @@
       "member": "Te invitaron a unirte a {team} con el rol de miembro",
       "viewer": "Te invitaron a unirte a {team} con el rol de lector"
     },
-    "seatsFull": "Todos los puestos de {team} están ocupados. Pide a su propietario que añada un puesto y vuelve a abrir este enlace.",
+    "seatsFull": "Todos los puestos de {team} están ocupados. Pide a su propietario que agregue un puesto y vuelve a abrir este enlace.",
     "roleNotes": {
       "admin": "Como administrador, podrás invitar a personas y cambiar sus roles.",
       "member": "Ocuparás uno de los puestos del equipo.",

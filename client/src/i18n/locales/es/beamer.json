@@ -26,7 +26,7 @@
   "busy": {
     "uploading": "Subiendo figuras ({n} de {total})…",
     "making": "Creando la presentación…",
-    "adding": "Añadiendo las diapositivas…",
+    "adding": "Agregando las diapositivas…",
     "readingFigures": "Leyendo las figuras…"
   },
   "files": {
@@ -114,10 +114,10 @@
     },
     "cancel": "Cancelar",
     "create": "Crear presentación",
-    "addNone": "Añadir diapositivas",
+    "addNone": "Agregar diapositivas",
     "add": {
-      "one": "Añadir {count} diapositiva",
-      "other": "Añadir {count} diapositivas"
+      "one": "Agregar {count} diapositiva",
+      "other": "Agregar {count} diapositivas"
     }
   }
 }

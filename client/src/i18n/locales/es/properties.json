@@ -409,7 +409,7 @@
     "description": "Descripción (opcional)",
     "imageUrl": "URL de imagen (opcional)",
     "details": "Descripción detallada (se ve al expandir)",
-    "addEvent": "+ Añadir evento"
+    "addEvent": "+ Agregar evento"
   },
   "media": {
     "sourceUrl": "URL de origen",
@@ -611,7 +611,7 @@
     "unnamed": "Estado",
     "next": "Estado siguiente",
     "deleted": "El estado se eliminó",
-    "addTitle": "Añade un estado y graba cómo se ve el elemento en él",
+    "addTitle": "Agrega un estado y graba cómo se ve el elemento en él",
     "add": "+ Estado",
     "recording": "Grabando: mueve, cambia de tamaño, gira o cambia el color del elemento para modificar este estado. Predeterminado o Esc lo detiene.",
     "recordingShape": "Grabando: mueve, cambia de tamaño, gira o cambia el color del elemento, o cambia su forma, para modificar este estado. Predeterminado o Esc lo detiene.",
@@ -637,9 +637,9 @@
     "removeStep": "Quitar el paso {step}",
     "addStepTitle": "Cambia de estado cuando la diapositiva avanza un paso, con → o un control remoto",
     "addStep": "+ Paso",
-    "stepsHint": "Los pasos cuentan junto con los fragmentos de la diapositiva: el paso 1 es la primera pulsación de → o del control remoto. Retroceder los deshace.",
+    "stepsHint": "Los pasos cuentan junto con los fragmentos de la diapositiva: el paso 1 llega la primera vez que presionas → o el control remoto. Retroceder los deshace.",
     "backface": "No se ve cuando está volteado (para tarjetas giratorias)",
-    "zoomTitle": "Añade un estado Ampliado y un clic que lo alterna",
+    "zoomTitle": "Agrega un estado Ampliado y un clic que lo alterna",
     "zoom": "Ampliar al hacer clic"
   },
   "transition": {
@@ -721,7 +721,7 @@
     "marginX": "Margen X (px)",
     "marginY": "Margen Y (px)",
     "snap": "Ajustar a columnas/filas",
-    "presets": "Preajustes"
+    "presets": "Predefinidos"
   },
   "axisLines": {
     "title": "Líneas de eje",
@@ -729,7 +729,7 @@
     "horizontal": "H",
     "snap": "Ajustar",
     "remove": "Quitar línea de eje",
-    "add": "+ Añadir línea de eje"
+    "add": "+ Agregar línea de eje"
   },
   "customCss": {
     "title": "CSS personalizado",

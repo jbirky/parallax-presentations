@@ -475,8 +475,8 @@
     "version": "バージョン {version}",
     "page": "プラグインのページ",
     "unavailable": "このバージョンはもう利用できません。",
-    "use": "このデッキで {version} を使う",
-    "update": "このデッキを {version} に更新"
+    "use": "このプレゼンテーションで {version} を使う",
+    "update": "このプレゼンテーションを {version} に更新"
   },
   "box": {
     "title": "ボックス",

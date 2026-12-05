@@ -15,7 +15,7 @@
     "viewer": "Lector"
   },
   "roleHints": {
-    "admin": "Invita a personas y gestiona el equipo",
+    "admin": "Invita a personas y administra el equipo",
     "member": "Ocupa un puesto",
     "viewer": "No ocupa puesto"
   },
@@ -42,7 +42,7 @@
     "title": "Facturación",
     "seatsPaid": "Puestos pagados",
     "changeSeats": "Cambiar puestos",
-    "manage": "Gestionar la facturación",
+    "manage": "Administrar la facturación",
     "difference": "Stripe cobra o abona la diferencia por lo que queda de este período de facturación.",
     "portalNote": "Las facturas, el método de pago y la cancelación están en la página de facturación de Stripe.",
     "updatePayment": "Actualizar el método de pago",
@@ -94,7 +94,7 @@
     "remove": "Quitar a {name}",
     "removeConfirm": "¿Quitar a {name} de {team}?",
     "invites": "Enlaces de invitación",
-    "invitesEmail": "Añade el correo de alguien para enviarle una invitación: su enlace solo funciona para esa dirección. Sin correo, cualquiera con sesión iniciada que abra el enlace se une con su rol, hasta que caduque o lo revoques.",
+    "invitesEmail": "Agrega el correo de alguien para enviarle una invitación: su enlace solo funciona para esa dirección. Sin correo, cualquiera con sesión iniciada que abra el enlace se une con su rol, hasta que caduque o lo revoques.",
     "invitesNoEmail": "Cualquiera con sesión iniciada que abra un enlace se une con su rol, hasta que caduque o lo revoques. Limita un enlace a una dirección de correo para reservarlo a una persona.",
     "link": "Enlace de {role} …{hint}",
     "onlyEmail": "solo {email}",

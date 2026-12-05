@@ -4,14 +4,14 @@ source: b5f1c9d42bdc
 
 # Atajos de teclado
 
-Una referencia completa de los atajos de teclado disponibles en Parallax. En el editor, pulsa `Ctrl+/` (`⌘/` en Mac), o elige **Ayuda › Atajos de teclado**, para verlos, con un buscador. `Alt+/` (`⌥/` en Mac) busca cualquier comando en los menús. En Mac, usa `⌘` en lugar de `Ctrl`.
+Una referencia completa de los atajos de teclado disponibles en Parallax. En el editor, presiona `Ctrl+/` (`⌘/` en Mac), o elige **Ayuda › Atajos de teclado**, para verlos, con un buscador. `Alt+/` (`⌥/` en Mac) busca cualquier comando en los menús. En Mac, usa `⌘` en lugar de `Ctrl`.
 
 ## Cambiar los atajos
 
 Puedes asignar tus propias teclas a los comandos del editor:
 
-1. Pulsa `Ctrl+/` (o elige **Ayuda › Atajos de teclado**) y haz clic en **Personalizar**.
-2. Haz clic en las teclas de un comando y pulsa las nuevas. Deben incluir `Ctrl` (`⌘`) o `Alt` (`⌥`), o pueden ser una tecla de función (`F1`–`F12`) sola.
+1. Presiona `Ctrl+/` (o elige **Ayuda › Atajos de teclado**) y haz clic en **Personalizar**.
+2. Haz clic en las teclas de un comando y presiona las nuevas. Deben incluir `Ctrl` (`⌘`) o `Alt` (`⌥`), o pueden ser una tecla de función (`F1`–`F12`) sola.
 3. Si otro comando tenía esas teclas, las pierde, y la hoja te dice cuál. `Backspace` deja un comando sin teclas, y `Esc` cancela.
 
 La flecha junto a un atajo cambiado lo restablece, y **Restablecer todo** los restablece todos. Los menús, las descripciones emergentes y la hoja de atajos muestran tus teclas, y también funcionan en los cuadros de texto. Cortar, copiar, pegar y `Delete` conservan sus teclas.
@@ -98,10 +98,10 @@ Una diapositiva nueva toma el diseño de la diapositiva anterior. Después de un
 | `Ctrl+Shift+B` | Cita |
 | `Ctrl+A` | Seleccionar todo el texto del elemento |
 | `Ctrl+Z` / `Ctrl+Y` | Deshacer / rehacer en el texto |
-| `Ctrl+K` | Añadir o editar un enlace, a una página web o a una diapositiva |
+| `Ctrl+K` | Agregar o editar un enlace, a una página web o a una diapositiva |
 
 Las descripciones emergentes de la barra de herramientas también los indican, como en «Negrita (Ctrl+B)».
 
 ::: tip
-Pulsa `Escape` una vez para terminar de editar el texto y mantener el elemento seleccionado. Pulsa `Escape` otra vez para deseleccionarlo por completo.
+Presiona `Escape` una vez para terminar de editar el texto y mantener el elemento seleccionado. Presiona `Escape` otra vez para deseleccionarlo por completo.
 :::

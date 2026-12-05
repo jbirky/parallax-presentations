@@ -6,12 +6,12 @@ source: 03e02a2c45c3
 
 Trae a Parallax una charla de Beamer, o escribe frames en Beamer y obtén diapositivas. Cada frame se convierte en diapositivas que editas como cualquier otra: cuadros de texto con matemáticas, listas, figuras, tablas, código y TikZ, con `\pause` como pasos que avanzas con clics.
 
-## Añadir diapositivas a una presentación
+## Agregar diapositivas a una presentación
 
 1. Elige **Archivo › Importar › LaTeX Beamer…**.
 2. Escribe o pega código fuente de Beamer a la izquierda: un documento completo o solo algunos frames. Las diapositivas aparecen a la derecha mientras escribes. **Empezar con un ejemplo** rellena una charla corta para probar.
 3. Haz clic en un frame para dejarlo fuera, o en **No seleccionar nada** y elige los que quieras.
-4. Haz clic en **Añadir diapositivas**. Se insertan después de la diapositiva en la que estás.
+4. Haz clic en **Agregar diapositivas**. Se insertan después de la diapositiva en la que estás.
 
 ## Empezar una presentación nueva
 
@@ -21,7 +21,7 @@ En el panel principal, haz clic en **Desde Beamer**. Es la misma ventana; **Crea
 
 Suelta el `.tex` principal en la ventana, o el `.zip` del proyecto tal como lo descarga Overleaf (**Menu → Download → Source**), o haz clic en **Elegir archivos**. Con él llegan:
 
-- las figuras que nombra `\includegraphics`, buscadas como las busca LaTeX, también en las carpetas de `\graphicspath`. Las figuras en PDF se dibujan como imágenes. Se suben cuando añades las diapositivas.
+- las figuras que nombra `\includegraphics`, buscadas como las busca LaTeX, también en las carpetas de `\graphicspath`. Las figuras en PDF se dibujan como imágenes. Se suben cuando agregas las diapositivas.
 - los archivos que traen `\input` e `\include`.
 - los archivos `.bib`. Las referencias que citan las diapositivas se suman a la bibliografía, y la diapositiva de referencias se crea sola. Una referencia que la presentación ya tiene se cita tal como está.
 
@@ -60,7 +60,7 @@ En **Pasos**, elige cómo se traducen `\pause` y las especificaciones de overlay
 
 ## Estilo
 
-**Claro** es el de Beamer: una diapositiva blanca con títulos y viñetas en su azul, o en los colores propios del código fuente, tomados de `\setbeamercolor{structure}`. **Oscuro** va bien con las diapositivas oscuras de Parallax. Al añadir a una presentación, empieza con el que va bien con la diapositiva en la que estás.
+**Claro** es el de Beamer: una diapositiva blanca con títulos y viñetas en su azul, o en los colores propios del código fuente, tomados de `\setbeamercolor{structure}`. **Oscuro** va bien con las diapositivas oscuras de Parallax. Al agregar a una presentación, empieza con el que va bien con la diapositiva en la que estás.
 
 ## Qué no se conserva
 

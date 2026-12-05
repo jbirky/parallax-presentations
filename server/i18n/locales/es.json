@@ -8,7 +8,7 @@
     },
     "verify": {
       "subject": "{code} es tu código de verificación de Parallax",
-      "body": "Tu código para añadir esta dirección a tu cuenta de Parallax es {code}.",
+      "body": "Tu código para agregar esta dirección a tu cuenta de Parallax es {code}.",
       "expires": "Sirve durante {minutes} minutos. Si no lo pediste, puedes ignorar este correo: nada cambia sin el código."
     },
     "deletion": {
@@ -24,7 +24,7 @@
       "lead": "{who} a {team} en Parallax.",
       "heading": "{who} a {team}",
       "roles": {
-        "admin": "Como administrador, puedes crear y editar las presentaciones del equipo, invitar a personas y gestionar el equipo.",
+        "admin": "Como administrador, puedes crear y editar las presentaciones del equipo, invitar a personas y administrar el equipo.",
         "member": "Como miembro, puedes crear y editar las presentaciones del equipo.",
         "viewer": "Como lector, puedes ver las presentaciones del equipo sin cambiarlas."
       },

@@ -75,8 +75,8 @@
         }
       },
       "layouts": {
-        "title": "Añade diapositivas a partir de diseños",
-        "text": "La flecha junto a Nueva diapositiva abre los diseños: diapositiva de título, título y contenido, columnas, un número grande y más. Cada uno trae marcadores de posición que ya siguen tu tema. Elige uno y la diapositiva se añade después de la que tienes abierta.",
+        "title": "Agrega diapositivas a partir de diseños",
+        "text": "La flecha junto a Nueva diapositiva abre los diseños: diapositiva de título, título y contenido, columnas, un número grande y más. Cada uno trae marcadores de posición que ya siguen tu tema. Elige uno y la diapositiva se agrega después de la que tienes abierta.",
         "pins": {
           "arrow": "Abre los diseños.",
           "title-content": "Title and Content: un título sobre una lista con viñetas, la diapositiva de la que están hechas la mayoría de las charlas.",
@@ -85,7 +85,7 @@
       },
       "type": {
         "title": "Escribe en los marcadores, fórmulas incluidas",
-        "text": "Haz doble clic en un marcador de posición y escribe; Enter empieza una viñeta nueva. Para una fórmula, haz clic en ∑ en la barra de texto y escribe LaTeX. Se compone dentro de la línea, con el tamaño y el color del texto. Pulsa Escape dos veces al terminar.",
+        "text": "Haz doble clic en un marcador de posición y escribe; Enter empieza una viñeta nueva. Para una fórmula, haz clic en ∑ en la barra de texto y escribe LaTeX. Se compone dentro de la línea, con el tamaño y el color del texto. Presiona Escape dos veces al terminar.",
         "pins": {
           "box": "El cuadro de texto en el que escribes.",
           "sigma": "Fórmulas en la línea (∑) o en una línea aparte (∫), escritas en LaTeX.",
@@ -99,7 +99,7 @@
           "tab": "Cambia entre las diapositivas y el esquema.",
           "length": "Cuánto dura la charla. La barra se llena a medida que planificas los minutos.",
           "minutes": "Los minutos que le tocan a esta diapositiva.",
-          "note": "Una nota para ti. Enter añade otra, y Tab la mete debajo de la anterior."
+          "note": "Una nota para ti. Enter agrega otra, y Tab la mete debajo de la anterior."
         }
       },
       "theme": {
@@ -112,7 +112,7 @@
         }
       },
       "present": {
-        "title": "Añade notas del orador y presenta",
+        "title": "Agrega notas del orador y presenta",
         "text": "Escribe lo que vas a decir en la franja bajo la diapositiva. La flecha junto a Presentar tiene las formas de dar la charla: pantalla completa, Vista del orador con tus notas, Ensayar charla para cronometrar un ensayo y Presentar en vivo, un enlace que el público puede seguir en sus propias pantallas.",
         "pins": {
           "notes": "Notas del orador para esta diapositiva. Solo tú las ves.",
@@ -154,7 +154,7 @@
         "pins": {
           "tab": "Importar BibTeX: pega entradas o sube un archivo .bib.",
           "paste": "Tus entradas, en BibTeX.",
-          "import": "Las añade a la biblioteca de esta charla.",
+          "import": "Las agrega a la biblioteca de esta charla.",
           "zotero": "O conecta tu biblioteca de Zotero e importa desde ahí."
         }
       },
@@ -185,7 +185,7 @@
       },
       "style": {
         "title": "Números, o autor y año",
-        "text": "La pestaña Ajustes define cómo se leen las marcas, como números o como autor y año, y el orden de los números: según la charla los cita, o alfabético.",
+        "text": "La pestaña Configuración define cómo se leen las marcas, como números o como autor y año, y el orden de los números: según la charla los cita, o alfabético.",
         "pins": {
           "style": "Numeradas, como [1], o autor y año, como (Rubin & Ford, 1970).",
           "order": "Numéralas según la charla las cita, o alfabéticamente por primer autor."
@@ -267,8 +267,8 @@
     ],
     "steps": {
       "add": {
-        "title": "Añade una encuesta",
-        "text": "Abre Insertar en la barra de herramientas y, en Interactivo, elige Encuesta al público y luego el tipo que quieras: una encuesta, un cuestionario, adivinar un número, una valoración, una nube de palabras, preguntas o un juego de mercado. Se añade a la diapositiva en la que estás, lista para completar. Cada diapositiva hace una encuesta a la vez.",
+        "title": "Agrega una encuesta",
+        "text": "Abre Insertar en la barra de herramientas y, en Interactivo, elige Encuesta al público y luego el tipo que quieras: una encuesta, un cuestionario, adivinar un número, una valoración, una nube de palabras, preguntas o un juego de mercado. Se agrega a la diapositiva en la que estás, lista para completar. Cada diapositiva hace una encuesta a la vez.",
         "pins": {
           "insert": "Todo lo demás que puede ir en una diapositiva.",
           "poll": "Encuesta al público, en Interactivo.",
@@ -280,7 +280,7 @@
         "text": "Haz clic en la encuesta y escribe su pregunta y sus respuestas, de 2 a 10, en el panel de la derecha. Marca Correcta junto a una respuesta para convertir la encuesta en un cuestionario, que muestra la respuesta correcta cuando tú decidas.",
         "pins": {
           "question": "La pregunta.",
-          "answers": "Las respuestas. Añade más debajo.",
+          "answers": "Las respuestas. Agrega más debajo.",
           "correct": "Marca la respuesta correcta. Marca más de una si hay varias correctas.",
           "votes": "Si las barras crecen mientras la gente vota, o esperan a que se cierre la votación."
         }
@@ -306,7 +306,7 @@
       },
       "start": {
         "title": "Inicia Presentar en vivo",
-        "text": "Las encuestas reciben votos en Presentar en vivo, en la versión alojada de Parallax. Abre el menú junto a Presentar y elige Presentar en vivo: la charla se abre en una ventana nueva para ponerla en el proyector. La sesión dura hasta que pulses Detener en la barra roja EN VIVO.",
+        "text": "Las encuestas reciben votos en Presentar en vivo, en la versión alojada de Parallax. Abre el menú junto a Presentar y elige Presentar en vivo: la charla se abre en una ventana nueva para ponerla en el proyector. La sesión dura hasta que presiones Detener en la barra roja EN VIVO.",
         "pins": {
           "arrow": "El menú junto a Presentar.",
           "live": "Inicia una sesión.",
@@ -315,7 +315,7 @@
       },
       "votes": {
         "title": "Abre una encuesta, ciérrala, revela el resultado",
-        "text": "Ve a la diapositiva de una encuesta y la votación se abre, con un código QR, una dirección corta y un código de seis caracteres para unirse. Pulsa → (o tu control remoto) para cerrar la votación y, en un cuestionario, púlsalo otra vez para mostrar la respuesta correcta. Si vuelves a una encuesta, se abre de nuevo con los votos que ya tenía.",
+        "text": "Ve a la diapositiva de una encuesta y la votación se abre, con un código QR, una dirección corta y un código de seis caracteres para unirse. Presiona → (o tu control remoto) para cerrar la votación y, en un cuestionario, púlsalo otra vez para mostrar la respuesta correcta. Si vuelves a una encuesta, se abre de nuevo con los votos que ya tenía.",
         "pins": {
           "join": "El código QR, la dirección y el código.",
           "badge": "El código de la sesión y cuántos teléfonos están conectados.",
@@ -346,7 +346,7 @@
       },
       "graph": {
         "title": "Grafica lo que dijeron",
-        "text": "Selecciona una encuesta numérica y elige Añadir una gráfica de las respuestas, o añade una encuesta como + Datos en cualquier gráfica. La gráfica se llena a medida que la gente responde. Pregunta cuánto pagaría como máximo cada persona y dibujará la curva de demanda de tu propio público, lista para compararla con la de un modelo.",
+        "text": "Selecciona una encuesta numérica y elige Agregar una gráfica de las respuestas, o agrega una encuesta como + Datos en cualquier gráfica. La gráfica se llena a medida que la gente responde. Pregunta cuánto pagaría como máximo cada persona y dibujará la curva de demanda de tu propio público, lista para compararla con la de un modelo.",
         "pins": {
           "price": "Cada precio que alguien respondió.",
           "curve": "La curva de demanda de la clase.",
@@ -410,7 +410,7 @@
       },
       "css": {
         "title": "Escribe CSS para las diapositivas",
-        "text": "La pestaña CSS es una hoja de estilos para las diapositivas de esta presentación. Cambia la diapositiva mientras escribes y va con la presentación cuando presentas, compartes o exportas un PDF. Empezar desde un ejemplo añade tres reglas: una línea bajo los títulos, viñetas cuadradas y encabezados de sección sobre el color de acento.",
+        "text": "La pestaña CSS es una hoja de estilos para las diapositivas de esta presentación. Cambia la diapositiva mientras escribes y va con la presentación cuando presentas, compartes o exportas un PDF. Empezar desde un ejemplo agrega tres reglas: una línea bajo los títulos, viñetas cuadradas y encabezados de sección sobre el color de acento.",
         "pins": {
           "css": "La hoja de estilos de la presentación. Las reglas solo se aplican dentro de las diapositivas.",
           "title": "Un título de diapositiva con la primera regla: una línea del color de acento.",
@@ -508,7 +508,7 @@
       },
       "ai": {
         "title": "O invita a una IA",
-        "text": "Un enlace para colaborador IA permite que una app de chat con IA, como Claude o ChatGPT, lea y cambie la charla mientras hablas con ella: «ajusta la diapositiva 4», «¿qué falta?». Añade el enlace a la app como conector. La IA aparece como otro editor, y antes de cada sesión se guarda una versión, así que puedes deshacer sus cambios desde el Historial de versiones.",
+        "text": "Un enlace para colaborador IA permite que una app de chat con IA, como Claude o ChatGPT, lea y cambie la charla mientras hablas con ella: «ajusta la diapositiva 4», «¿qué falta?». Agrega el enlace a la app como conector. La IA aparece como otro editor, y antes de cada sesión se guarda una versión, así que puedes deshacer sus cambios desde el Historial de versiones.",
         "pins": {
           "name": "El nombre con el que aparece en el editor.",
           "lasts": "Cuánto dura el enlace: 7, 30 o 90 días, o hasta que lo revoques.",

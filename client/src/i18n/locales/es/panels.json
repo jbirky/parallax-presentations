@@ -33,7 +33,7 @@
     "moveDownInColumn": "Bajar en la columna",
     "moveToPrevColumn": "Mover a la columna anterior",
     "moveToNextColumn": "Mover a la columna siguiente",
-    "addColumn": "Añadir una columna nueva",
+    "addColumn": "Agregar una columna nueva",
     "col": "Col."
   },
   "outline": {
@@ -61,7 +61,7 @@
     "slideLabel": "Diapositiva {n}: {title}",
     "noSectionName": "Sin sección · ponle nombre",
     "sectionName": "Nombre de la sección",
-    "addNote": "Añadir una nota",
+    "addNote": "Agregar una nota",
     "note": "Nota",
     "section": "Sección",
     "practicedHint": "Tiempo en esta diapositiva en el último ensayo",
@@ -71,7 +71,7 @@
     "howToUse": "Cómo se usa"
   },
   "notes": {
-    "clickToAdd": "Haz clic para añadir notas del orador",
+    "clickToAdd": "Haz clic para agregar notas del orador",
     "resize": "Cambiar tamaño de las notas del orador",
     "forSlide": "Notas del orador de la diapositiva {n}",
     "placeholder": "Notas del orador: solo tú las ves, en la vista del orador"
@@ -80,9 +80,9 @@
     "typographicSystems": "Sistemas tipográficos"
   },
   "placeholders": {
-    "title": "Haz clic para añadir un título",
-    "subtitle": "Haz clic para añadir un subtítulo",
-    "body": "Haz clic para añadir texto"
+    "title": "Haz clic para agregar un título",
+    "subtitle": "Haz clic para agregar un subtítulo",
+    "body": "Haz clic para agregar texto"
   },
   "canvas": {
     "edit": {
@@ -175,9 +175,9 @@
     "stepDone": "{step}, hecho",
     "steps": {
       "theme": "Elige un tema",
-      "slide": "Añade una diapositiva",
-      "image": "Añade una imagen",
-      "notes": "Añade notas del orador",
+      "slide": "Agrega una diapositiva",
+      "image": "Agrega una imagen",
+      "notes": "Agrega notas del orador",
       "present": "Presenta"
     }
   },
@@ -227,7 +227,7 @@
     "removeFont": "Quitar fuente",
     "remove": "Quitar {name}",
     "mine": "Mis fuentes ({count})",
-    "noneYet": "Aún no has añadido fuentes propias.",
+    "noneYet": "Aún no has agregado fuentes propias.",
     "team": "Fuentes del equipo ({count})",
     "shareHint": "Comparte una de tus fuentes con el equipo para usarla en todas sus presentaciones.",
     "teamNone": "El equipo aún no ha compartido fuentes."
@@ -340,7 +340,7 @@
   },
   "diff": {
     "status": {
-      "added": "añadido",
+      "added": "agregado",
       "removed": "quitado",
       "modified": "modificado",
       "unchanged": "sin cambios",
@@ -351,7 +351,7 @@
     },
     "element": "elemento",
     "title": "Comparar versiones",
-    "summaryAdded": "+{count} añadidos",
+    "summaryAdded": "+{count} agregados",
     "summaryRemoved": "-{count} quitados",
     "summaryModified": "{count} modificados",
     "slide": "Diapositiva {n}",
@@ -363,8 +363,8 @@
     "deleted": "Eliminada",
     "noSlides": "No hay diapositivas que comparar",
     "wasAdded": {
-      "one": "Esta diapositiva se añadió. Tiene {count} elemento.",
-      "other": "Esta diapositiva se añadió. Tiene {count} elementos."
+      "one": "Esta diapositiva se agregó. Tiene {count} elemento.",
+      "other": "Esta diapositiva se agregó. Tiene {count} elementos."
     },
     "wasRemoved": {
       "one": "Esta diapositiva se quitó. Tenía {count} elemento.",

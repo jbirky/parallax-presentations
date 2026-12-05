@@ -47,7 +47,7 @@
     "posterAlt": "La primera diapositiva de una presentación de Parallax en vivo",
     "openLive": "Abrir la presentación en vivo",
     "liveDeck": "Una presentación de Parallax en vivo",
-    "hint": "Presentación en vivo: mueve un control deslizante, luego haz clic y pulsa →"
+    "hint": "Presentación en vivo: mueve un control deslizante, luego haz clic y presiona →"
   },
   "tryNoAccount": "Pruébalo, sin cuenta",
   "getStarted": "Empieza gratis",
@@ -72,7 +72,7 @@
     "next": "Ejemplo siguiente",
     "deckTitle": "{title}, una presentación de Parallax en vivo",
     "madeWith": "Hecho con",
-    "keys": "Haz clic en la diapositiva y pulsa <k1>→</k1> para avanzar y <k2>←</k2> para volver.",
+    "keys": "Haz clic en la diapositiva y presiona <k1>→</k1> para avanzar y <k2>←</k2> para volver.",
     "ownPage": "La página de este ejemplo, para compartir",
     "openEditor": "Abrir en el editor",
     "noAccount": "Abre una copia que puedes cambiar, sin cuenta. Dura hasta que cierres la pestaña.",
@@ -284,7 +284,7 @@
     "titleWords": "tu computadora",
     "intro": "Instala la app independiente en macOS, Windows o Linux. Gratis y de código abierto, sin cuenta, para editar sin conexión.",
     "pluginLabel": "Agentes de IA",
-    "pluginTitle": "Añade Parallax a",
+    "pluginTitle": "Agrega Parallax a",
     "pluginIntro": "El plugin de Parallax le da a Claude las herramientas para crear y revisar tus diapositivas. Otras apps de IA se conectan de otra forma: consulta <link>Agentes de IA</link>."
   },
   "plans": {
@@ -398,7 +398,7 @@
       "lede": "Importa un archivo .bib o tu biblioteca de Zotero y cita desde el editor. Parallax numera las citas en el orden en que las presentas y crea la diapositiva de referencias. Si mueves una diapositiva, los números la siguen; si importas el mismo artículo dos veces, aparece una sola vez.",
       "codeKind": "Importar BibTeX",
       "deckTitle": "Citas numeradas en una diapositiva, una presentación de Parallax en vivo",
-      "caption": "En vivo: haz clic en la diapositiva y pulsa → para ver las referencias",
+      "caption": "En vivo: haz clic en la diapositiva y presiona → para ver las referencias",
       "links": [
         "Citas y bibliografía",
         "Abrirla en el editor"
@@ -424,7 +424,7 @@
         ]
       ],
       "deckTitle": "Una figura de matplotlib que aparece capa por capa, una presentación de Parallax en vivo",
-      "caption": "En vivo: haz clic en la diapositiva y pulsa → para cada capa",
+      "caption": "En vivo: haz clic en la diapositiva y presiona → para cada capa",
       "links": [
         "Importar una figura de matplotlib",
         "Abrirla en el editor"
@@ -482,7 +482,7 @@
       "repoBar": "Lo que crea un envío",
       "repo": [
         "Un índice de tus charlas, siempre al día",
-        "Añade la diapositiva de la curva de rotación",
+        "Agrega la diapositiva de la curva de rotación",
         "Se abre en cualquier navegador",
         "Impórtalo en Parallax",
         "Figuras y multimedia",
@@ -510,10 +510,10 @@
       "name": "Colaboradores IA",
       "short": "Claude o ChatGPT editan a tu lado",
       "title": "Trae a Claude o ChatGPT a la presentación",
-      "lede": "Crea un enlace para una presentación y añádelo a tu app de chat con IA. La IA lee las diapositivas, las añade y las cambia mientras miras, y aparece en el editor junto a las personas que trabajan en ella. Puede mirar sus diapositivas para revisarlas, y antes de cada sesión se guarda una versión, así que deshacer una sesión es un clic.",
+      "lede": "Crea un enlace para una presentación y añádelo a tu app de chat con IA. La IA lee las diapositivas, las agrega y las cambia mientras miras, y aparece en el editor junto a las personas que trabajan en ella. Puede mirar sus diapositivas para revisarlas, y antes de cada sesión se guarda una versión, así que deshacer una sesión es un clic.",
       "chatLabel": "Una conversación en una app de chat con IA",
-      "you1": "Añade una diapositiva con una gráfica interactiva de JSXGraph de y = a sin(bx), con controles deslizantes para a y b.",
-      "bot1": "Añadí la diapositiva 5, «Una onda senoidal que puedes ajustar», con la gráfica como elemento HTML: un tablero de JSXGraph con controles para a y b. La revisé, y la curva y los controles caben bien.",
+      "you1": "Agrega una diapositiva con una gráfica interactiva de JSXGraph de y = a sin(bx), con controles deslizantes para a y b.",
+      "bot1": "Agregué la diapositiva 5, «Una onda senoidal que puedes ajustar», con la gráfica como elemento HTML: un tablero de JSXGraph con controles para a y b. La revisé, y la curva y los controles caben bien.",
       "you2": "Ahora marca dónde cruza el cero.",
       "editorBar": "Editor · diapositiva 5",
       "aiName": "Claude (IA)",
@@ -534,7 +534,7 @@
       "text": "Esboza cada diapositiva con notas y los minutos que le tocan. Las notas se quedan en el esquema y nunca cambian una diapositiva.",
       "tool": "Esquema",
       "headTitle": "Planea la charla antes de crearla",
-      "intro": "Arriba del panel izquierdo, cambia de Slides a Outline. Cada diapositiva es una línea con su título, tus notas debajo y los minutos que le tocan; el esquema los suma frente a la duración de la charla. Las notas son solo tuyas: nunca cambian una diapositiva y no se ven al presentar. Pruébalo: cambia los minutos, o escribe una nota y pulsa Enter para añadir otra."
+      "intro": "Arriba del panel izquierdo, cambia de Slides a Outline. Cada diapositiva es una línea con su título, tus notas debajo y los minutos que le tocan; el esquema los suma frente a la duración de la charla. Las notas son solo tuyas: nunca cambian una diapositiva y no se ven al presentar. Pruébalo: cambia los minutos, o escribe una nota y presiona Enter para agregar otra."
     },
     "build": {
       "title": "Crear",
@@ -555,7 +555,7 @@
       "text": "Notas del orador, dibujo sobre las diapositivas y un enlace en vivo que tu público puede seguir en sus pantallas.",
       "tool": "Vista del orador",
       "headTitle": "Presenta con tus notas, un lápiz y un enlace para la sala",
-      "intro": "Present abre la presentación en su propia ventana. Pulsa <kbd>S</kbd> para la vista del orador: tus notas, un cronómetro y la siguiente diapositiva. Pulsa <kbd>D</kbd> para dibujar con un lápiz, un resaltador o un puntero láser; la tinta se queda en su diapositiva, y cada presentación guarda la suya. Present ▾ › Live Present te da un enlace: el público entra en tu diapositiva y puede volver a todo lo que ya mostraste, pero no adelantarse. Pruébalo: dibuja en la diapositiva, avanza y mira el teléfono."
+      "intro": "Present abre la presentación en su propia ventana. Presiona <kbd>S</kbd> para la vista del orador: tus notas, un cronómetro y la siguiente diapositiva. Presiona <kbd>D</kbd> para dibujar con un lápiz, un resaltador o un puntero láser; la tinta se queda en su diapositiva, y cada presentación guarda la suya. Present ▾ › Live Present te da un enlace: el público entra en tu diapositiva y puede volver a todo lo que ya mostraste, pero no adelantarse. Pruébalo: dibuja en la diapositiva, avanza y mira el teléfono."
     },
     "share": {
       "title": "Compartir",
@@ -589,7 +589,7 @@
     "mac": [
       "Desde la última versión en GitHub, descarga <code>Parallax-…-arm64.dmg</code>. Es para Mac con Apple silicon (M1 o posterior).",
       "Ábrelo y arrastra Parallax a Aplicaciones.",
-      "La app aún no está firmada con un Apple Developer ID, así que la primera vez que la abras, macOS dirá que no puede comprobar si tiene malware. Haz clic en <b>Listo</b>, abre <b2>Ajustes del Sistema › Privacidad y seguridad</b2> y haz clic en <b3>Abrir igualmente</b3> junto al mensaje sobre Parallax. Después se abre con normalidad."
+      "La app aún no está firmada con un Apple Developer ID, así que la primera vez que la abras, macOS dirá que no puede comprobar si tiene malware. Haz clic en <b>Listo</b>, abre <b2>Configuración del Sistema › Privacidad y seguridad</b2> y haz clic en <b3>Abrir de todos modos</b3> junto al mensaje sobre Parallax. Después se abre con normalidad."
     ],
     "downloadMac": "Descargar para macOS",
     "downloadWindows": "Descargar para Windows",

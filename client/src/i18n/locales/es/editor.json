@@ -82,11 +82,11 @@
     "repositoryOwner": "Propietario del repositorio",
     "usernameOrOrg": "usuario u organización",
     "repositoryName": "Nombre del repositorio",
-    "saveSettings": "Guardar ajustes",
+    "saveSettings": "Guardar configuración",
     "commitMessageOptional": "Mensaje del commit (opcional)"
   },
   "zenodo": {
-    "settingsSaved": "Ajustes guardados",
+    "settingsSaved": "Configuración guardada",
     "creatorRequired": "Se necesita el nombre de al menos un autor",
     "publishedNewVersion": "¡Nueva versión publicada! DOI: {doi}",
     "published": "¡Publicado! DOI: {doi}"
@@ -114,10 +114,10 @@
     "readingPdf": "Leyendo el PDF…",
     "pdfReadFailed": "No se pudo leer el PDF: {error}",
     "nothingCameBack": "no se recibió nada",
-    "figureAdded": "Figura añadida: haz clic derecho y elige Editar capas de la figura… para que sus capas aparezcan y desaparezcan.",
-    "figureFailed": "No se pudo añadir la figura: {error}",
+    "figureAdded": "Figura agregada: haz clic derecho y elige Editar capas de la figura… para que sus capas aparezcan y desaparezcan.",
+    "figureFailed": "No se pudo agregar la figura: {error}",
     "structureUploadFailed": "No se pudo subir la estructura.",
-    "pasteFromApp": "Para pegar desde otra app, pulsa {keys}",
+    "pasteFromApp": "Para pegar desde otra app, presiona {keys}",
     "importFailed": "Falló la importación",
     "videoUploadFailed": "No se pudo subir el video: {error}",
     "audioUploadFailed": "No se pudo subir el audio: {error}",
@@ -125,7 +125,7 @@
     "modelUploadFailed": "No se pudo subir el modelo: {error}",
     "convertingPptx": "Convirtiendo el archivo de PowerPoint…",
     "pptxImportFailed": "No se pudo importar el archivo de PowerPoint: {error}",
-    "pastePress": "Para pegar, pulsa {keys}",
+    "pastePress": "Para pegar, presiona {keys}",
     "pageUploadFailed": "No se pudo subir una página: {error}",
     "plannedMinutesSet": "Minutos previstos tomados de este ensayo; míralos en el esquema"
   },
@@ -314,8 +314,8 @@
     "guides": "Guías",
     "smartGuides": "Guías inteligentes",
     "smartGuidesTitle": "Líneas que aparecen cuando algo se alinea con la diapositiva u otro elemento",
-    "addHorizontalGuide": "Añadir guía horizontal",
-    "addVerticalGuide": "Añadir guía vertical",
+    "addHorizontalGuide": "Agregar guía horizontal",
+    "addVerticalGuide": "Agregar guía vertical",
     "removeAllGuides": "Quitar todas las guías",
     "animationTimeline": "Línea de tiempo de animación",
     "editorTheme": "Tema del editor",
@@ -377,7 +377,7 @@
     "arrangeMenu": "Organizar"
   },
   "export": {
-    "pptxUnread": "No se pudieron añadir al archivo de PowerPoint:\n\n{list}\n\nEs posible que una imagen de otro sitio web no permita copiarse: súbela a la presentación.",
+    "pptxUnread": "No se pudieron agregar al archivo de PowerPoint:\n\n{list}\n\nEs posible que una imagen de otro sitio web no permita copiarse: súbela a la presentación.",
     "pptxFailed": "Falló la exportación a PowerPoint: {error}"
   },
   "header": {
@@ -386,10 +386,10 @@
     "template": "PLANTILLA",
     "untitledTemplate": "Plantilla sin título",
     "untitledPresentation": "Presentación sin título",
-    "deckSettings": "Ajustes",
-    "deckSettingsTitle": "Ajustes de la presentación: fuente, tema, transición, tamaño, pie de página y más, para toda la presentación",
+    "deckSettings": "Configuración",
+    "deckSettingsTitle": "Configuración de la presentación: fuente, tema, transición, tamaño, pie de página y más, para toda la presentación",
     "plugins": "Plugins",
-    "pluginsTitle": "Añade el elemento de un plugin o encuentra más plugins",
+    "pluginsTitle": "Agrega el elemento de un plugin o encuentra más plugins",
     "sync": "Sincronizar",
     "syncTitle": "GitHub e historial de git",
     "share": "Compartir",
@@ -442,7 +442,7 @@
     "practiceTalk": "Ensayar charla",
     "practiceRunsTitle": "El tiempo en cada diapositiva cada vez que ensayaste",
     "continueAnnotating": "Seguir anotando",
-    "continueSessionTitle": "Presenta con la tinta de esta sesión y sigue añadiéndole",
+    "continueSessionTitle": "Presenta con la tinta de esta sesión y sigue agregándole",
     "pages": {
       "one": "{count} página",
       "other": "{count} páginas"
@@ -475,7 +475,7 @@
     "fontMono": "Monoespaciada",
     "referencesCount": "{count} referencias",
     "autoReferences": " — diapositiva de referencias generada automáticamente",
-    "deckSettings": "Ajustes de la presentación",
+    "deckSettings": "Configuración de la presentación",
     "editorTheme": "Tema del editor",
     "light": "Claro",
     "dark": "Oscuro",
@@ -488,7 +488,7 @@
     "laserPointer": "Puntero láser",
     "laserDot": "Punto láser",
     "spotlight": "Foco",
-    "pressLDuringPresentation": "Pulsa L al presentar para activarlo o desactivarlo",
+    "pressLDuringPresentation": "Presiona L al presentar para activarlo o desactivarlo",
     "slideOverviewPresentMode": "Vista general (al presentar)",
     "linear": "Lineal",
     "groupBySection": "Agrupar por sección",
@@ -510,8 +510,8 @@
     "citationCaptionStyle": "Estilo de citas / pies",
     "bibliography": "Bibliografía",
     "editorThemeHint": "Cómo ves tú el editor; las diapositivas no cambian",
-    "addSection": "+ Añadir sección",
-    "manageBibliography": "Gestionar bibliografía"
+    "addSection": "+ Agregar sección",
+    "manageBibliography": "Administrar bibliografía"
   },
   "history": {
     "slides": {
@@ -536,9 +536,9 @@
     "uploadFailed": "Falló la subida: {error}",
     "failed": "Falló: {error}",
     "browseGoogle": "Explora en <link>fonts.google.com</link> y luego escribe aquí el nombre exacto de la fuente.",
-    "manageFonts": "Gestionar fuentes",
+    "manageFonts": "Administrar fuentes",
     "uploadAFontFile": "Subir un archivo de fuente",
-    "addFromGoogleFonts": "Añadir desde Google Fonts",
+    "addFromGoogleFonts": "Agregar desde Google Fonts",
     "fontNameEG": "Nombre de la fuente (p. ej., Lato)"
   },
   "files": {

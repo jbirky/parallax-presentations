@@ -23,13 +23,13 @@
       "notUsed": "{expiry} · aún sin usar"
     },
     "steps": {
-      "claude": "<b>Claude</b> (claude.ai, Desktop): Customize › Connectors › Add › Add custom connector. Pega el enlace y elige «No sign-in». Usa una cuenta personal: en los planes Team y Enterprise, los conectores se añaden para todos.",
+      "claude": "<b>Claude</b> (claude.ai, Desktop): Customize › Connectors › Add › Add custom connector. Pega el enlace y elige «No sign-in». Usa una cuenta personal: en los planes Team y Enterprise, los conectores se agregan para todos.",
       "claudeCode": "<b>Claude Code</b>:",
-      "chatgpt": "<b>ChatGPT</b> (web): Plugins › + › Add custom MCP server. Pega el enlace como Server URL, elige «No authentication» y créalo como plugin. En un chat, escribe @ y elígelo. En espacios de trabajo Business y Enterprise, solo los administradores pueden añadirlo.",
+      "chatgpt": "<b>ChatGPT</b> (web): Plugins › + › Add custom MCP server. Pega el enlace como Server URL, elige «No authentication» y créalo como plugin. En un chat, escribe @ y elígelo. En espacios de trabajo Business y Enterprise, solo los administradores pueden agregarlo.",
       "pasted": "Si lo pegas en un mensaje del chat, abre una página que la IA puede leer."
     },
     "title": "Enlaces para colaboradores IA",
-    "intro": "Añade un enlace como conector en Claude, ChatGPT u otra app de chat con IA, y la IA podrá leer y cambiar esta presentación. Sus cambios aparecen aquí a medida que los hace, y se guarda una versión antes de cada sesión, así que puedes deshacerlos desde el historial de versiones. Cualquiera con un enlace puede usarlo hasta que lo revoques.",
+    "intro": "Agrega un enlace como conector en Claude, ChatGPT u otra app de chat con IA, y la IA podrá leer y cambiar esta presentación. Sus cambios aparecen aquí a medida que los hace, y se guarda una versión antes de cada sesión, así que puedes deshacerlos desde el historial de versiones. Cualquiera con un enlace puede usarlo hasta que lo revoques.",
     "copyNow": "<b>{name}</b>: copia el enlace ahora. No se volverá a mostrar.",
     "linkLabel": "Enlace para colaborador IA",
     "makeAnother": "Crear otro enlace",
@@ -103,11 +103,11 @@
     "exportFailed": "Falló la exportación: {message}",
     "title": "Sesiones de anotación",
     "lead": "La tinta de cada vez que presentaste con el lápiz. Las exportaciones y las vistas incluyen la tinta, y nada más aquí cambia las diapositivas.",
-    "empty": "Aún no hay sesiones. Presenta, pulsa {key} para dibujar y tu tinta se guarda aquí.",
+    "empty": "Aún no hay sesiones. Presenta, presiona {key} para dibujar y tu tinta se guarda aquí.",
     "nameLabel": "Nombre de la sesión",
     "viewTitle": "Presentar con la tinta de esta sesión, sin el lápiz",
     "view": "Ver",
-    "continueTitle": "Presentar con el lápiz y seguir añadiendo a esta sesión",
+    "continueTitle": "Presentar con el lápiz y seguir agregando a esta sesión",
     "continue": "Continuar",
     "pdfTitle": "Imprimir o guardar como PDF las diapositivas con la tinta de esta sesión",
     "htmlTitle": "Descargar las diapositivas con la tinta de esta sesión como un solo archivo HTML que funciona sin conexión",
@@ -140,7 +140,7 @@
     "codeSent": "Enviamos un código a {email}. Funciona durante {minutes} minutos.",
     "verified": "{email} está verificado.",
     "removed": "{email} se quitó.",
-    "education": "Si eres estudiante o docente, añade la dirección de tu institución y verifícala para obtener el precio educativo.",
+    "education": "Si eres estudiante o docente, agrega la dirección de tu institución y verifícala para obtener el precio educativo.",
     "signIn": "Dirección de inicio de sesión",
     "verifiedTag": "Verificado",
     "sending": "Enviando…",
@@ -153,7 +153,7 @@
     "verify": "Verificar",
     "another": "Otra dirección de correo",
     "sendCode": "Enviar código",
-    "cantSend": "Este servidor no puede enviar correos, así que aquí no se pueden añadir direcciones."
+    "cantSend": "Este servidor no puede enviar correos, así que aquí no se pueden agregar direcciones."
   },
   "importSlide": {
     "title": "Importar diapositivas",

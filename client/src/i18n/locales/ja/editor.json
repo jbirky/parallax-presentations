@@ -46,20 +46,20 @@
       "colTime": "時間",
       "again": "もう一度リハーサル",
       "close": "閉じる",
-      "saved": "デッキに保存しました。エディターの「発表 ▾」→「リハーサル記録…」で確認できます。",
+      "saved": "プレゼンテーションに保存しました。エディターの「発表 ▾」→「リハーサル記録…」で確認できます。",
       "tooShort": "短すぎるため保存しません。",
       "notSaved": "このウィンドウを開いたエディターが閉じられたため、このリハーサルは保存されませんでした。"
     }
   },
   "plugins": {
-    "updated": "このデッキの {name} をバージョン {version} にしました",
+    "updated": "このプレゼンテーションの {name} をバージョン {version} にしました",
     "unavailable": {
-      "one": "このデッキの {name} 要素はバージョン {versions} ですが、このバージョンはもう利用できません。",
-      "other": "このデッキの {name} 要素はバージョン {versions} ですが、これらのバージョンはもう利用できません。"
+      "one": "このプレゼンテーションの {name} 要素はバージョン {versions} ですが、このバージョンはもう利用できません。",
+      "other": "このプレゼンテーションの {name} 要素はバージョン {versions} ですが、これらのバージョンはもう利用できません。"
     },
     "newVersion": {
-      "one": "{name} {version} が公開されました。このデッキの要素は {versions} です。",
-      "other": "{name} {version} が公開されました。このデッキの {count} 個の要素は {versions} です。"
+      "one": "{name} {version} が公開されました。このプレゼンテーションの要素は {versions} です。",
+      "other": "{name} {version} が公開されました。このプレゼンテーションの {count} 個の要素は {versions} です。"
     },
     "use": "{version} を使う",
     "updateTo": "{version} に更新",
@@ -386,8 +386,8 @@
     "template": "テンプレート",
     "untitledTemplate": "無題のテンプレート",
     "untitledPresentation": "無題のプレゼンテーション",
-    "deckSettings": "デッキ設定",
-    "deckSettingsTitle": "デッキ設定：フォント、テーマ、切り替え効果、サイズ、フッターなど、プレゼンテーション全体の設定",
+    "deckSettings": "プレゼンテーション設定",
+    "deckSettingsTitle": "プレゼンテーション設定：フォント、テーマ、切り替え効果、サイズ、フッターなど、全体に適用される設定",
     "plugins": "プラグイン",
     "pluginsTitle": "プラグインの要素を追加、またはプラグインを探します",
     "sync": "同期",
@@ -475,7 +475,7 @@
     "fontMono": "等幅",
     "referencesCount": "参考文献 {count} 件",
     "autoReferences": " — 自動生成の参考文献スライド",
-    "deckSettings": "デッキ設定",
+    "deckSettings": "プレゼンテーション設定",
     "editorTheme": "エディターのテーマ",
     "light": "ライト",
     "dark": "ダーク",

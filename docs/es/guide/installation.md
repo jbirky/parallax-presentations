@@ -50,7 +50,7 @@ docker compose up -d --build
 
 | Ruta dentro del contenedor | Volumen de Docker | Qué guarda |
 |---|---|---|
-| `/app/server/data` | `parallax-selfhosted-data` | Presentaciones, plantillas, historial de versiones y ajustes |
+| `/app/server/data` | `parallax-selfhosted-data` | Presentaciones, plantillas, historial de versiones y configuración |
 | `/app/server/uploads` | `parallax-selfhosted-uploads` | Imágenes, videos y otros archivos subidos |
 
 Los volúmenes se conservan cuando detienes o reconstruyes el contenedor, incluso con `docker compose down`, pero `docker compose down -v` los elimina.
@@ -61,7 +61,7 @@ Los volúmenes se conservan cuando detienes o reconstruyes el contenedor, inclus
 
 La app de escritorio incluye el editor y el servidor en una aplicación independiente: no necesitas Docker ni Node.js.
 
-### Linux: instalar con tu gestor de paquetes
+### Linux: instalar con tu administrador de paquetes
 
 Instalado así, Parallax se actualiza junto con el resto de tu sistema.
 
@@ -132,7 +132,7 @@ La app ejecuta cada página en el sandbox de Chromium, ya que una presentación 
 
 ### macOS
 
-Abre el .dmg y arrastra Parallax a Aplicaciones. La app aún no está firmada con un Apple Developer ID, así que la primera vez que la abras, macOS dirá que no puede comprobar si tiene malware. Haz clic en **Listo**, luego abre **Ajustes del Sistema → Privacidad y seguridad**, baja hasta el mensaje sobre Parallax y haz clic en **Abrir igualmente**. Después se abre con normalidad.
+Abre el .dmg y arrastra Parallax a Aplicaciones. La app aún no está firmada con un Apple Developer ID, así que la primera vez que la abras, macOS dirá que no puede comprobar si tiene malware. Haz clic en **Listo**, luego abre **Configuración del Sistema → Privacidad y seguridad**, baja hasta el mensaje sobre Parallax y haz clic en **Abrir de todos modos**. Después se abre con normalidad.
 
 La descarga es para Mac con Apple silicon (M1 y posteriores).
 

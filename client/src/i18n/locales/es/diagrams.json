@@ -311,7 +311,7 @@
     "everyOp": "Cada operación",
     "perSide": "Un paso por lado",
     "oneStep": "En un paso",
-    "addLayer": "Añadir una capa",
+    "addLayer": "Agregar una capa",
     "buildHelp": "Escribe un paso que raya los dos lados de cada operación y luego otro que rellena su resultado, con leyendas. Edítalos abajo.",
     "layers": "Capas",
     "changeShading": "Cambiar el color del sombreado",
@@ -339,7 +339,7 @@
     "negative": "{region} da {value}, lo cual es imposible.",
     "notWhole": "{region} da {value}, que no es un número entero.",
     "aboveOne": "{region} da más de 1.",
-    "addFact": "Añade un dato en cada línea.",
+    "addFact": "Agrega un dato en cada línea.",
     "unsettled": {
       "one": "{count} región aún no está determinada, se muestra como ?. Cada dato nuevo puede determinar una más.",
       "other": "{count} regiones aún no están determinadas, se muestran como ?. Cada dato nuevo puede determinar una más."
@@ -394,7 +394,7 @@
     "solved": {
       "ok": "Resuelto. La mayor corriente en cualquier punto es {current}.",
       "empty": "Dibuja un circuito para ver su corriente.",
-      "nosource": "Añade una batería o una fuente para ver la corriente.",
+      "nosource": "Agrega una batería o una fuente para ver la corriente.",
       "shorted": "Una fuente está en cortocircuito por un cable, un interruptor cerrado o un amperímetro (resaltado).",
       "conflict": "Dos fuentes fijan la misma tensión de forma distinta, así que no hay solución.",
       "still": "No circula corriente en régimen estacionario."
@@ -586,7 +586,7 @@
     "awayFromLines": "Lejos de sus líneas",
     "withFirstLine": "Con su primera línea ({step})",
     "loopTitle": "Un lazo desde este vértice hasta sí mismo, dibujado como línea de {name}",
-    "addLoop": "Añadir un lazo",
+    "addLoop": "Agregar un lazo",
     "vertexCount": {
       "one": "{count} vértice",
       "other": "{count} vértices"
@@ -619,9 +619,9 @@
     },
     "title": "Diagrama de cuerpo libre",
     "hintSelected": "Arrastra la flecha para girarla; para un valor dado, arrastrar también fija su tamaño. Supr la elimina.",
-    "hint": "Haz clic en una fuerza a la izquierda (o pulsa su tecla) para añadirla, o arrastra desde el cuerpo para dibujar una.",
+    "hint": "Haz clic en una fuerza a la izquierda (o presiona su tecla) para agregarla, o arrastra desde el cuerpo para dibujar una.",
     "forcesLabel": "Fuerzas",
-    "addForce": "Añadir una fuerza",
+    "addForce": "Agregar una fuerza",
     "forces": {
       "weight": "Peso",
       "normal": "Normal",
@@ -773,7 +773,7 @@
       "buf": "Búfer",
       "dff": "Flip-flop D"
     },
-    "noSteps": "Aún no cambia nada. Haz que una entrada cambie en un paso, añade un reloj o da un paso a un componente.",
+    "noSteps": "Aún no cambia nada. Haz que una entrada cambie en un paso, agrega un reloj o da un paso a un componente.",
     "fromTo": "De {from} a {to}.",
     "centerUpright": "Centrar su tramo vertical",
     "junction": "Unión",
@@ -823,7 +823,7 @@
       "aim": "Arrastra para orientarlo, de 1° en 1°. Mantén Shift para orientarlo libremente.",
       "tip": "Arrastra para cambiar la altura del objeto."
     },
-    "hint": "Añade componentes y luz desde la izquierda. Arrastra cualquier cosa para moverla; selecciónala para cambiarla a la derecha.",
+    "hint": "Agrega componentes y luz desde la izquierda. Arrastra cualquier cosa para moverla; selecciónala para cambiarla a la derecha.",
     "move": "Arrastra para mover: {name}. Haz clic para seleccionarlo.",
     "moveAxial": "Arrastra para mover a lo largo del eje: {name} (Shift: fuera del eje). Haz clic para seleccionarlo.",
     "kind": {
@@ -910,7 +910,7 @@
     "opening": "Apertura",
     "textbookRays": "Rayos principales",
     "forTarget": "para {name}",
-    "addAfter": "Añade una lente o un espejo después.",
+    "addAfter": "Agrega una lente o un espejo después.",
     "stepFor": "Paso para {name}",
     "fan": "Más rayos desde la punta",
     "fanStep": "Su paso",
@@ -928,10 +928,10 @@
     "lightLabel": "Luz",
     "appearsAt": "Aparece en el paso",
     "beamNote": "Arrástralo para moverlo, y su punto para orientarlo.",
-    "addLight": "Añade luz desde la izquierda: un objeto, un haz o un láser.",
+    "addLight": "Agrega luz desde la izquierda: un objeto, un haz o un láser.",
     "toolbar": "Componentes y luz",
-    "addPart": "Añadir un componente",
-    "addLightTitle": "Añadir luz",
+    "addPart": "Agregar un componente",
+    "addLightTitle": "Agregar luz",
     "whatItDoes": "Qué hace",
     "diagram": "Diagrama",
     "clickToChange": "Haz clic en un componente o una luz del diagrama para cambiarlo.",

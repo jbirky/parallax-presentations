@@ -202,12 +202,12 @@
     "upgrade": "Mejorar a {plan}: {price}",
     "yearly": "anual",
     "monthly": "mensual",
-    "educationHint": "Estudiantes y docentes tienen {discount}: añade el correo de tu institución a tu cuenta (tu foto › Cuenta › Direcciones de correo), verifícalo y vuelve aquí.",
+    "educationHint": "Estudiantes y docentes tienen {discount}: agrega el correo de tu institución a tu cuenta (tu foto › Cuenta › Direcciones de correo), verifícalo y vuelve aquí.",
     "promoCode": "¿Tienes un código promocional? Puedes ingresarlo al pagar.",
     "resume": "Reanudar la suscripción",
     "cancelRenewal": "Cancelar la renovación",
     "manageTitle": "Tu tarjeta, tus facturas y el pago mensual o anual, en Stripe",
-    "manage": "Gestionar la facturación",
+    "manage": "Administrar la facturación",
     "checkoutFailed": "No se pudo iniciar el pago",
     "cancelConfirm": "¿Cancelar tu suscripción {plan}? Conservarás el acceso hasta el final del período de facturación.",
     "cancelFailed": "No se pudo cancelar",
@@ -277,7 +277,7 @@
     "close": "Cerrar temas",
     "colors": "Colores",
     "text": "Texto",
-    "hint": "Los colores de página, texto y encabezados de cada diapositiva sin fondo propio. Bauhaus y Pixel también traen sus propias fuentes y estilo: pasa el puntero sobre uno para ver qué añade. Una fuente que elijas en Ajustes › Fuente o en la pestaña Texto tiene prioridad.",
+    "hint": "Los colores de página, texto y encabezados de cada diapositiva sin fondo propio. Bauhaus y Pixel también traen sus propias fuentes y estilo: pasa el puntero sobre uno para ver qué agrega. Una fuente que elijas en Configuración › Fuente o en la pestaña Texto tiene prioridad.",
     "customize": "Personalizar colores"
   }
 }

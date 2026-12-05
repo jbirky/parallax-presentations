@@ -30,8 +30,8 @@ Ambos usan el mismo editor. [Planes y facturación](./billing.md) explica lo que
 
 1. En tu página de presentaciones, haz clic en **Nueva presentación** y elige un tema o una plantilla, o empieza en blanco.
 2. Haz clic en el título de la primera diapositiva y escribe.
-3. Usa la barra de herramientas para cambiar la fuente, el tamaño o el color. Pulsa `Escape` cuando termines.
-4. Pulsa `Ctrl+M` (`⌘M` en Mac) para añadir una diapositiva después de esta.
+3. Usa la barra de herramientas para cambiar la fuente, el tamaño o el color. Presiona `Escape` cuando termines.
+4. Presiona `Ctrl+M` (`⌘M` en Mac) para agregar una diapositiva después de esta.
 5. Haz clic en **Presentar**, arriba a la derecha, para verla como la verá tu público.
 
 [Tu primera presentación](../tutorials/first-presentation.md) va de una presentación en blanco a un archivo exportado, paso a paso.

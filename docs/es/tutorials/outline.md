@@ -33,7 +33,7 @@ Una diapositiva que aún no tiene notas tiene una línea vacía debajo de su tí
 | **↑ ↓** | Se mueve entre las líneas. |
 | **Ctrl+Z** | Deshace, como en cualquier parte del editor. **Ctrl+Shift+Z** rehace. |
 
-Las diapositivas que añade el esquema están en blanco, sin cuadro de texto ni nada más, en la sección, la columna y con el fondo de la diapositiva anterior. El esquema solo elimina una diapositiva que sigue en blanco: sin nada en ella y sin notas ni notas del orador. Para eliminar cualquier otra diapositiva, usa el panel Diapositivas.
+Las diapositivas que agrega el esquema están en blanco, sin cuadro de texto ni nada más, en la sección, la columna y con el fondo de la diapositiva anterior. El esquema solo elimina una diapositiva que sigue en blanco: sin nada en ella y sin notas ni notas del orador. Para eliminar cualquier otra diapositiva, usa el panel Diapositivas.
 
 ## Planear el tiempo
 
