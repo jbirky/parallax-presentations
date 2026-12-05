@@ -34,7 +34,7 @@ describe('the landing page', () => {
     expect(el.querySelector('.lp-hero iframe').getAttribute('src')).toBe('/examples/hero/deck')
     expect(el.querySelector('.lp-hero .lp-ctas')).toBeNull()
     expect(el.querySelector('.lp-cta .lp-ctas a').getAttribute('href')).toBe('/try')
-    expect(el.querySelector('.lp-fine').textContent).toContain('Jess Birky')
+    expect(el.querySelector('.lp-fine').textContent).toContain('Parallax Presentations LLC')
     expect(el.querySelector('.lp-support a').getAttribute('href')).toBe('mailto:support@parallax-presentations.com')
   })
 

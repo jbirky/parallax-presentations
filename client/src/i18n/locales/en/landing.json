@@ -357,7 +357,7 @@
     "license": "License, AGPL-3.0",
     "privacy": "Privacy",
     "support": "Support",
-    "fine": "© 2026 Jess Birky. Licensed under AGPL-3.0."
+    "fine": "© 2026 Parallax Presentations LLC. Licensed under AGPL-3.0."
   },
   "showcase": {
     "data": {
@@ -549,7 +549,7 @@
     "present": {
       "title": "Present",
       "text": "Speaker notes, drawing on slides, and a live link your audience can follow on their own screens.",
-      "tool": "Presenter view",
+      "tool": "Speaker view",
       "headTitle": "Present with your notes, a pen, and a link for the room",
       "intro": "Present opens the deck in its own window. Press <kbd>S</kbd> for the speaker view: your notes, a timer and the next slide. Press <kbd>D</kbd> to draw with a pen, a highlighter or a laser pointer; the ink stays on its slide, and each time you present keeps its own. Present ▾ › Live Present gives you a link: the audience joins on your slide and can look back at anything you’ve shown, but not ahead of you. Try it: draw on the slide, then move on and watch the phone."
     },
@@ -600,5 +600,173 @@
     "updates": "Installed this way, Parallax updates along with the rest of your system.",
     "foot": "The app runs the editor on your computer, with no account, and keeps your decks there.",
     "guide": "The installation guide"
+  },
+  "demos": {
+    "plan": {
+      "outlineLabel": "The talk’s outline",
+      "editor": "Editor",
+      "noteOn": "Note on slide {n}",
+      "keys": "<kbd>Enter</kbd> new note · <kbd2>Backspace</kbd2> on an empty one removes it",
+      "hint": "Click a line and its slide shows here, as it is. Type all you like in the outline: nothing on the slide moves."
+    },
+    "build": {
+      "editor": "Editor",
+      "move": "{name}: drag it, or move it with the arrow keys",
+      "refsEmpty": "Cite a paper and it’s listed here",
+      "refsNote": "Made from what the slides cite, in the order they cite it. It changes as they do.",
+      "texNote": "Set with KaTeX as you type. Inline math in text is <code>$…$</code>; TikZ diagrams work too.",
+      "citations": "Citations and bibliography",
+      "cite": "Cite {name}",
+      "undo": "Undo the last citation"
+    },
+    "rehearse": {
+      "speed": "Here at {speed}× speed",
+      "timer": "Practice timer",
+      "start": "Start practicing",
+      "kept": "In the editor, runs are kept with the deck: {path}.",
+      "nextSlide": "Next slide →",
+      "againHint": "Practice again to run the talk once more, or plan the next run from this one.",
+      "autoHint": "It moves on by itself, at the pace of a sample run. Click Next slide to go on sooner.",
+      "outlineLabel": "The talk’s outline",
+      "totals": "{planned} planned · {length} talk",
+      "followed": "Planned minutes now follow it. Practice again to try the new plan.",
+      "planHint": "Plan from this run sets each slide’s minutes to its time, to the half minute.",
+      "before": "Each slide’s planned minutes. After a run, its time shows beside them, red when it ran over."
+    },
+    "present": {
+      "slideOf": "Slide {n} of {total}",
+      "draw": "Draw on the slide",
+      "pens": {
+        "pen": "Pen",
+        "highlighter": "Highlighter",
+        "laser": "Laser pointer"
+      },
+      "clear": "Clear slide",
+      "previous": "← Previous",
+      "nextSlide": "Next slide →",
+      "inkHint": "Ink stays on its slide: go back and it’s still there.",
+      "speakerView": "Speaker view",
+      "end": "End of the talk",
+      "phone": "Live Present, on someone’s phone",
+      "live": "Live",
+      "theirPrevious": "Their previous slide",
+      "theirNext": "Their next slide",
+      "shown": "{n} / {shown} shown",
+      "behind": "They’re behind you. They can catch up to the slide you’re on.",
+      "ahead": "They’re ahead of you, on a slide you’ve already shown.",
+      "same": "On the slide you’re showing. Your ink stays in your window."
+    },
+    "share": {
+      "ways": "Ways to share",
+      "link": "Share link",
+      "export": "Export a file",
+      "github": "GitHub and Pages",
+      "formats": {
+        "pdf": "A print view with every step shown. Save it as a PDF from the print dialog: for handouts, and for the archive.",
+        "pptx": "Text, images and basic shapes stay editable in PowerPoint, Google Slides or LibreOffice. LaTeX comes as images.",
+        "html": "One file that opens in any browser and presents as Parallax does, sliders and all. Its libraries load from the web.",
+        "offline": "The same, with everything inside it, so it presents with no connection: from a USB stick, or a conference room’s laptop."
+      },
+      "exportAs": "Export as",
+      "linkOn": "Anyone with the link can view the talk in a browser, without the editor.",
+      "linkOff": "Make a public link to view this presentation without the editor. To let someone edit instead, invite them under Share › Editors.",
+      "commitLabel": "Commit message",
+      "commit": "Add the rotation curve slide",
+      "commitFallback": "Update from Parallax",
+      "repo": "What the repository holds",
+      "readme": "An index of your talks",
+      "html": "Opens in any browser",
+      "json": "Import it into Parallax",
+      "assets": "Figures and media",
+      "notPushed": "Not pushed yet",
+      "justNow": "just now",
+      "pushN": "push {n}",
+      "pages": "With GitHub Pages on, that’s the talk’s address. Every push is a commit you can go back to.",
+      "pushHint": "Push, and the talk’s folder holds the HTML, the JSON and its figures."
+    },
+    "talk": {
+      "title": "Dark matter in ten minutes",
+      "slides": {
+        "hero": {
+          "field": "Astronomy",
+          "title": "Why galaxies spin too fast",
+          "text": "The visible disk alone says outer stars should slow down. They don’t: a dark halo keeps the curve flat."
+        },
+        "missing": {
+          "title": "Missing mass, twice",
+          "items": [
+            "Coma’s galaxies move too fast for their light",
+            "Andromeda’s rotation curve stays flat far past its light",
+            "Both point to the same unseen matter"
+          ]
+        },
+        "number": {
+          "title": "How much is missing",
+          "caption": "of the matter in the universe is dark"
+        },
+        "halo": {
+          "title": "What a halo predicts",
+          "items": [
+            "Rotation curves that stay flat far out",
+            "More lensing than the light can explain",
+            "About five times as much dark matter as ordinary matter"
+          ]
+        },
+        "next": {
+          "title": "What’s next",
+          "items": [
+            "Direct detection underground",
+            "Searches at colliders",
+            "Questions"
+          ]
+        },
+        "flat": {
+          "title": "Why the curve stays flat",
+          "text": "Far from the center, stars orbit as fast as those near it"
+        }
+      },
+      "figure": {
+        "halo": "Dark halo mass",
+        "scale": "Disk scale length",
+        "label": "A rotation curve: measured orbital speeds stay flat far from the center, as the disk with a dark halo does, not the visible disk alone",
+        "distance": "Distance from the center",
+        "speed": "Orbital speed",
+        "disk": "Visible disk alone",
+        "total": "Disk + dark halo",
+        "measured": "Measured speeds"
+      },
+      "sections": {
+        "opening": "Opening",
+        "evidence": "The evidence",
+        "meaning": "What it means"
+      },
+      "outline": {
+        "hero": [
+          "Open on the puzzle: drag the halo slider"
+        ],
+        "missing": [
+          "Two clues, forty years apart",
+          "Zwicky, 1933: Coma’s galaxies",
+          "Rubin and Ford, 1970: Andromeda"
+        ],
+        "number": [
+          "Planck’s number: about 84% of matter is dark",
+          "Say what the other 16% is"
+        ],
+        "halo": [
+          "One lensing picture, no equations"
+        ],
+        "next": [
+          "Leave a minute for questions"
+        ]
+      },
+      "notes": {
+        "hero": "Open on the puzzle: the outer stars should slow down, and they don’t. Drag the halo slider.",
+        "missing": "Zwicky first, then Rubin’s curves. Two clues, forty years apart.",
+        "number": "Planck’s number. Let it sit before explaining it.",
+        "halo": "One lensing picture is enough. Skip the math.",
+        "next": "Thank the group, then take questions."
+      }
+    }
   }
 }
