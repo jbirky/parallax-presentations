@@ -102,13 +102,14 @@ describe('what link previews and search engines see', () => {
       const links = text => [...text.matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map(m => m[1])
       return { nav, tabs: links(nav) }
     }
-    // As the landing page's nav: short, with no Sections menu
+    // As the landing page's nav: its Sections menu, then its tabs
     // (GitHub is its mark, named by its aria-label, so not among the words)
-    const landing = ['Templates', 'Tutorials', 'Docs', 'Pricing', 'Sign in']
+    const landing = ['Features', 'Examples', 'Compared with other tools', 'How it works', 'AI agents', 'Sign up, self host, or download', 'Templates', 'Plugins', 'Tutorials', 'Install', 'Docs', 'Support', 'Sign in']
     const ex = tabsOf(examplePage({ origin, example, others: [], guestEnabled: true, analytics: null, index: false, cloud: true }))
     assert.deepEqual(ex.tabs, landing)
-    assert.doesNotMatch(ex.nav, /<details/)
-    assert.match(ex.nav, /<a class="mid" href="\/#start">Pricing<\/a>/)
+    assert.match(ex.nav, /<details class="sections">/)
+    assert.match(ex.nav, /<a class="wide" href="\/plugins">Plugins<\/a>/)
+    assert.match(ex.nav, /<a class="mid" href="\/#install">Install<\/a>/)
     assert.match(ex.nav, /<a class="wide icon" href="https:\/\/github\.com\/jbirky\/parallax-presentations" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg /)
     assert.match(ex.nav, /<a class="mid" href="\/#tutorials">Tutorials<\/a>/)
     assert.match(ex.nav, /<a class="btn" href="\/sign-in">Sign in<\/a>/)

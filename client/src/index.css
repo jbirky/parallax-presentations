@@ -1009,22 +1009,38 @@ sup[data-cite] { font-weight: 700; }
 .lp-links > button:hover, .lp-links > a:hover { text-decoration: underline; text-decoration-color: var(--lp-edge); }
 .lp-links > button.on { text-decoration: underline; text-decoration-color: var(--lp-red); }
 .lp-links > .lp-theme, .lp-links > .lp-icon-link { display: inline-grid; place-items: center; }
+.lp-menu { position: relative; }
+.lp-menu > button { display: inline-flex; align-items: center; gap: 4px; padding: 12px 10px; color: var(--lp-strong); font-size: 14.5px; font-weight: 500; white-space: nowrap; text-underline-offset: 7px; text-decoration-thickness: 2px; }
+.lp-menu > button:hover { text-decoration: underline; text-decoration-color: var(--lp-edge); }
+.lp-menu > button .lp-menu-chevron { transition: transform 0.15s; }
+.lp-menu > button[aria-expanded="true"] .lp-menu-chevron { transform: rotate(180deg); }
+.lp-menu-list { position: absolute; top: calc(100% + 2px); left: 0; z-index: 110; min-width: 230px; display: flex; flex-direction: column; padding: 6px; background: var(--lp-bg); border: 1px solid var(--lp-line); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28); }
+.lp-menu-list > button { padding: 10px 12px; text-align: left; color: var(--lp-strong); font-size: 14.5px; white-space: nowrap; }
+.lp-menu-list > button:hover, .lp-menu-list > button:focus-visible { background: var(--lp-line); outline: none; }
+.lp-menu > button .lp-menu-icon { display: none; }
+@media (max-width: 520px) {
+  .lp-menu { position: static; }
+  .lp-menu-list { position: fixed; top: 58px; left: 16px; right: 16px; min-width: 0; }
+  .lp-menu > button { padding: 12px 6px; }
+  .lp-menu > button .lp-menu-label, .lp-menu > button .lp-menu-chevron { display: none; }
+  .lp-menu > button .lp-menu-icon { display: block; }
+}
 .lp-links > .lp-signin { display: inline-flex; align-items: center; min-height: 44px; margin-left: 8px; padding: 0 18px; border: 1.5px solid var(--lp-edge); font-weight: 600; }
 .lp-links > .lp-signin:hover { text-decoration: none; color: var(--lp-bg); background: var(--lp-strong); border-color: var(--lp-strong); }
 @media (max-width: 860px) { .lp-links .lp-wide { display: none; } }
 @media (max-width: 520px) {
   .lp-links .lp-mid, .lp-nav .lp-logo .beta-badge { display: none; }
   .lp-nav .px-wordmark { font-size: 25px; }
-  .lp-links > button, .lp-links > a { padding-inline: 7px; }
+  .lp-links > button, .lp-links > a, .lp-menu > button { padding-inline: 7px; }
   .lp-links > .lp-signin { margin-left: 4px; padding-inline: 12px; }
 }
 @media (max-width: 420px) {
   .lp-nav-row, .lp-logo { gap: 8px; }
   .lp-nav .px-wordmark { font-size: 23px; }
-  .lp-links > button, .lp-links > a { padding-inline: 6px; font-size: 14px; }
+  .lp-links > button, .lp-links > a, .lp-menu > button { padding-inline: 6px; font-size: 14px; }
   .lp-links > .lp-signin { margin-left: 2px; padding-inline: 10px; }
 }
-@media (max-width: 370px) { .lp-links > button, .lp-links > a { padding-inline: 5px; } .lp-links > .lp-signin { padding-inline: 8px; } }
+@media (max-width: 370px) { .lp-links > button, .lp-links > a, .lp-menu > button { padding-inline: 5px; } .lp-links > .lp-signin { padding-inline: 8px; } }
 /* The smallest phones: the mark alone (the button's label still says Parallax) */
 @media (max-width: 400px) { .lp-nav .lp-word { display: none; } .lp-nav .px-wordmark-p { width: 24px; height: 24px; margin: 0; } }
 

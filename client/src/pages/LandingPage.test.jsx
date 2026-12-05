@@ -286,7 +286,9 @@ describe('the landing page', () => {
     expect(el.querySelector('#features')).toBeNull()
     await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Docs').click())
     expect(el.querySelector('#lp-install')).toBeNull()
-    expect([...el.querySelectorAll('.lp-links button')].map(b => b.textContent)).not.toContain('Install')
+    await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Install').click())
+    expect(track).toHaveBeenLastCalledWith('install', { from: 'nav' })
+    expect(el.querySelector('#lp-install')).not.toBeNull()
     await act(async () => el.querySelector('.lp-nav .lp-logo').click())
     await act(async () => [...el.querySelectorAll('.lp-footer button')].find(b => b.textContent === 'Install').click())
     expect(track).toHaveBeenLastCalledWith('install', { from: 'footer' })
@@ -295,20 +297,21 @@ describe('the landing page', () => {
     window.location.hash = ''
   })
 
-  it('keeps the nav short: Templates, Tutorials, Docs, Pricing, GitHub, and Pricing comes home from another tab', async () => {
+  it('has Sections, Templates, Plugins, Tutorials, Install, Docs, Support and GitHub in the nav, and a section comes home from another tab', async () => {
     track.mockClear()
     await mount()
-    expect(el.querySelector('.lp-menu')).toBeNull()
+    expect(el.querySelector('.lp-links > .lp-menu')).not.toBeNull()
     const links = [...el.querySelectorAll('.lp-links > button:not(.lp-theme):not(.lp-signin), .lp-links > a')].map(b => b.textContent || b.getAttribute('aria-label'))
-    expect(links.filter(t => t !== 'Templates')).toEqual(['Tutorials', 'Docs', 'Pricing', 'GitHub'])
+    expect(links.filter(t => t !== 'Templates')).toEqual(['Plugins', 'Tutorials', 'Install', 'Docs', 'Support', 'GitHub'])
     // GitHub is its mark, named for screen readers
     const github = el.querySelector('.lp-links > a.lp-icon-link')
     expect(github.textContent).toBe('')
     expect(github.querySelector('svg')).not.toBeNull()
-    // Pricing scrolls to the plans, from the docs too
+    // A section from the Sections menu scrolls to it, from the docs too
     await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Docs').click())
     expect(el.querySelector('#start')).toBeNull()
-    await act(async () => [...el.querySelectorAll('.lp-links button')].find(b => b.textContent === 'Pricing').click())
+    await act(async () => el.querySelector('.lp-menu > button').click())
+    await act(async () => [...el.querySelectorAll('.lp-menu-list button')].find(b => b.textContent === 'Sign up, self host, or download').click())
     expect(track).toHaveBeenLastCalledWith('section', { id: 'start', from: 'nav' })
     expect(el.querySelector('#start')).not.toBeNull()
     expect(window.location.hash).toBe('')

@@ -131,6 +131,7 @@ const THEME_TOGGLE = `(function () {
 // the shared ones.
 function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], main, styles = '', script = '' }) {
   const links = nav.map(n => {
+    if (n === SECTIONS) return sectionsMenu()
     const { href, text, hide, current, external, icon } = Array.isArray(n) ? { href: n[0], text: n[1], hide: n[2] } : n
     const cls = [hide === 'wide' || hide === 'mid' ? hide : hide ? 'hide' : '', icon ? 'icon' : ''].filter(Boolean).join(' ')
     return `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}"${current ? ` aria-current="${esc(current)}"` : ''}${external ? ' target="_blank" rel="noopener noreferrer"' : ''}${icon ? ` aria-label="${esc(text)}" title="${esc(text)}">${icon}` : `>${esc(text)}`}</a>`
@@ -209,6 +210,17 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
       footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
       footer a { color: var(--soft); }
       /* The Sections menu, as the landing page's: a list under its button */
+      .sections { position: relative; }
+      .sections > summary { display: inline-flex; align-items: center; gap: 4px; padding: 12px 10px; font-size: 14.5px; font-weight: 500; white-space: nowrap; cursor: pointer; list-style: none; text-underline-offset: 7px; text-decoration-thickness: 2px; }
+      .sections > summary::-webkit-details-marker { display: none; }
+      .sections > summary:hover { text-decoration: underline; text-decoration-color: var(--edge); }
+      .sections > summary .chev { width: 14px; height: 14px; transition: transform 0.15s; }
+      .sections[open] > summary .chev { transform: rotate(180deg); }
+      .sections > summary .icon { display: none; width: 20px; height: 20px; }
+      .sections > div { position: absolute; top: calc(100% + 2px); left: 0; z-index: 10; min-width: 230px; display: flex; flex-direction: column; padding: 6px; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28); }
+      .sections > div a { padding: 10px 12px; font-size: 14.5px; text-decoration: none; white-space: nowrap; }
+      .sections > div a:hover, .sections > div a:focus-visible { background: var(--line); outline: none; }
+      @media (max-width: 600px) { .sections { position: static; } .sections > div { position: fixed; top: 58px; left: 16px; right: 16px; min-width: 0; } .sections > summary { padding-inline: 6px; } .sections > summary .label-text, .sections > summary .chev { display: none; } .sections > summary .icon { display: block; } }
       @media (max-width: 680px) { nav .hide { display: none; } }
       @media (max-width: 960px) { nav .wide { display: none; } }
       @media (max-width: 600px) { nav .mid { display: none; } }
@@ -234,7 +246,7 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
     <footer>
       <div class="wrap">
         <span>© 2026 Jess Birky. Licensed under AGPL-3.0.</span>
-        <span>Support: <a href="mailto:${SUPPORT}">${SUPPORT}</a>${CLOUD ? ' · <a href="/plugins">Plugins</a> · <a href="/#install">Install</a> · <a href="/support">Help</a> · <a href="/privacy">Privacy</a>' : ''}</span>
+        <span>Support: <a href="mailto:${SUPPORT}">${SUPPORT}</a>${CLOUD ? ' · <a href="/support">Help</a> · <a href="/privacy">Privacy</a>' : ''}</span>
       </div>
     </footer>
     <script>${THEME_TOGGLE}</script>${script ? `
@@ -249,18 +261,35 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
 // GitHub's mark (lucide's github icon), as the landing page's nav has it
 const GITHUB_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>'
 
-// The landing page's tabs, in its order (client/src/pages/LandingPage.jsx):
-// `href` is the tab of the page they head, marked
+// The landing page's Sections menu (SECTION_LINKS in
+// client/src/pages/LandingPage.jsx): its home tab's sections, by their ids
+// there, which it scrolls to. A <details>, so it needs no script.
+const SECTION_LINKS = [
+  ['features', 'Features'],
+  ['examples', 'Examples'],
+  ['compare', 'Compared with other tools'],
+  ['workflow', 'How it works'],
+  ['ai', 'AI agents'],
+  ['start', 'Sign up, self host, or download'],
+]
+const SECTIONS = Symbol('sections')
+const sectionsMenu = () => `<details class="sections"><summary aria-label="Sections"><span class="label-text">Sections</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><div>${SECTION_LINKS.map(([id, text]) => `<a href="/#${id}">${esc(text)}</a>`).join('')}</div></details>`
+
+// The landing page's tabs, in its order (client/src/pages/LandingPage.jsx),
+// after its Sections menu; `href` is the tab of the page they head, marked
 // with `current` (its aria-current). For the hosted site's pages, where
 // there are a landing page, templates and a sign-in: SIGN_IN ends their header
 const LANDING_TABS = [
+  SECTIONS,
   { href: '/#templates', text: 'Templates' },
+  { href: '/plugins', text: 'Plugins', hide: 'wide' },
   { href: '/#tutorials', text: 'Tutorials', hide: 'mid' },
+  { href: '/#install', text: 'Install', hide: 'mid' },
   { href: '/#docs', text: 'Docs' },
-  { href: '/#start', text: 'Pricing', hide: 'mid' },
+  { href: '/support', text: 'Support', hide: 'wide' },
   { href: 'https://github.com/jbirky/parallax-presentations', text: 'GitHub', hide: 'wide', external: true, icon: GITHUB_ICON },
 ]
-const landingTabs = (href, current = 'true') => LANDING_TABS.map(n => (n.href === href ? { ...n, current } : n))
+const landingTabs = (href, current = 'true') => LANDING_TABS.map(n => (n !== SECTIONS && n.href === href ? { ...n, current } : n))
 const SIGN_IN = ['/sign-in', 'Sign in']
 
 // Scales a page's 960 × 540 deck, or a w × h element, in #slide to the page's width
