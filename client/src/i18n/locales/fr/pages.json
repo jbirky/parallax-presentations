@@ -1,0 +1,93 @@
+{
+  "_review": [
+    "*"
+  ],
+  "askNewLink": "Demandez un nouveau lien à la personne qui vous l’a envoyé.",
+  "toPresentations": "Aller à vos présentations",
+  "openingInvitation": "Ouverture de l’invitation…",
+  "notNow": "Pas maintenant",
+  "teamJoin": {
+    "already": {
+      "owner": "Vous faites déjà partie de {team}, comme propriétaire.",
+      "admin": "Vous faites déjà partie de {team}, comme admin.",
+      "member": "Vous faites déjà partie de {team}, comme membre.",
+      "viewer": "Vous faites déjà partie de {team}, comme lecteur."
+    },
+    "openTeam": "Ouvrir l’équipe",
+    "invitedBy": {
+      "owner": "{name} vous invite à rejoindre {team} comme propriétaire",
+      "admin": "{name} vous invite à rejoindre {team} comme admin",
+      "member": "{name} vous invite à rejoindre {team} comme membre",
+      "viewer": "{name} vous invite à rejoindre {team} comme lecteur"
+    },
+    "invited": {
+      "owner": "Vous êtes invité à rejoindre {team} comme propriétaire",
+      "admin": "Vous êtes invité à rejoindre {team} comme admin",
+      "member": "Vous êtes invité à rejoindre {team} comme membre",
+      "viewer": "Vous êtes invité à rejoindre {team} comme lecteur"
+    },
+    "seatsFull": "Tous les sièges de {team} sont occupés. Demandez à son propriétaire d’ajouter un siège, puis rouvrez ce lien.",
+    "roleNotes": {
+      "admin": "En tant qu’admin, vous pourrez inviter des personnes et modifier leurs rôles.",
+      "member": "Vous occuperez l’un des sièges de l’équipe.",
+      "viewer": "Les lecteurs n’occupent pas de siège de l’équipe."
+    },
+    "joining": "Inscription…",
+    "join": "Rejoindre l’équipe"
+  },
+  "invite": {
+    "alreadyEdit": "Vous pouvez déjà modifier « {title} »",
+    "invitedEdit": "{name} vous invite à modifier « {title} »",
+    "untitled": "Sans titre",
+    "canChange": "Vous pourrez la modifier et y envoyer des fichiers, et elle apparaîtra sur votre tableau de bord sous Partagées avec vous.",
+    "welcomeMonth": "Bienvenue sur Parallax : acceptez, et vous recevez un mois de Pro offert.",
+    "welcomeDays": "Bienvenue sur Parallax : acceptez, et vous recevez {count} jours de Pro offerts.",
+    "opening": "Ouverture…",
+    "open": "Ouvrir la présentation",
+    "accept": "Accepter et ouvrir"
+  },
+  "consent": {
+    "notHere": "Cette page s’ouvre quand une app d’IA demande à se connecter à Parallax.",
+    "anApp": "Une app d’IA",
+    "wants": "{name} souhaite utiliser votre compte Parallax",
+    "from": "Depuis <b>{host}</b>",
+    "unverifiedHost": "Parallax ne peut pas confirmer qui a créé cette app : elle vous renvoie vers <b>{host}</b>. Ne l’autorisez que si vous venez de la connecter vous-même.",
+    "unverified": "Parallax ne peut pas confirmer qui a créé cette app. Ne l’autorisez que si vous venez de la connecter vous-même.",
+    "signedInAs": "Connecté en tant que <b>{who}</b>",
+    "ableTo": "Elle pourra :",
+    "presentations": "Lister vos présentations, en créer de nouvelles et modifier celles que vous pouvez modifier, comme vous",
+    "scopes": {
+      "profile": "Voir votre nom et votre photo",
+      "email": "Voir votre adresse e-mail",
+      "offline_access": "Rester connectée jusqu’à ce que vous la désactiviez, sous Accès IA"
+    },
+    "undo": "Une version est enregistrée avant chaque session, pour que vous puissiez annuler ses modifications depuis History. Désactivez-la à tout moment dans Parallax, sous Accès IA.",
+    "goingBack": "Retour…",
+    "deny": "Refuser",
+    "allowing": "Autorisation…",
+    "allow": "Autoriser"
+  },
+  "templateUse": {
+    "gone": "Ce modèle n’est plus disponible.",
+    "loadFailed": "Les modèles n’ont pas pu être chargés. Réessayez dans un instant.",
+    "seeTemplates": "Voir les modèles",
+    "opening": "Ouverture du modèle…",
+    "title": "Créer une présentation à partir de « {title} »",
+    "copyNote": "Une copie est ajoutée à vos présentations, à modifier librement. Le modèle reste tel quel.",
+    "making": "Création de votre copie…",
+    "make": "Créer ma copie"
+  },
+  "guest": {
+    "loading": "Chargement…",
+    "unavailable": "Le mode invité n’est pas disponible pour le moment. Connectez-vous pour utiliser l’éditeur.",
+    "signIn": "Se connecter",
+    "ended": "Cette session invité est terminée, et sa présentation et ses fichiers envoyés ont été supprimés.",
+    "startNew": "Démarrer une nouvelle session invité",
+    "tryAgain": "Réessayer",
+    "verifyFailed": "La vérification a échoué. Rechargez la page et réessayez.",
+    "title": "Essayez l’éditeur en invité",
+    "intro": "Aucun compte nécessaire. Votre présentation et vos fichiers envoyés sont supprimés à la fermeture de cet onglet, ou après {hours} heures d’inactivité. Pour garder votre travail, utilisez Export → Export Offline HTML avant de partir.",
+    "opening": "Ouverture…",
+    "open": "Ouvrir l’éditeur"
+  }
+}

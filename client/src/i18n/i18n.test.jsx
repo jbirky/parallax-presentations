@@ -4,9 +4,11 @@ import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { I18nProvider, Trans, useT, useI18n, useAccountLocale, flatten, matchLocale, resolveLocale, translate, loadCatalog, LANGUAGES, STORAGE_KEY } from './index'
 import LanguagePicker from '../components/LanguagePicker'
-import en from './locales/en.json'
-import es from './locales/es.json'
-import zh from './locales/zh.json'
+const folder = code => Object.fromEntries(Object.entries(import.meta.glob('./locales/*/*.json', { eager: true, import: 'default' }))
+  .filter(([p]) => p.startsWith(`./locales/${code}/`)).map(([p, v]) => [p.split('/').pop().slice(0, -5), v]))
+const en = folder('en')
+const es = folder('es')
+const zh = folder('zh')
 
 vi.mock('../utils/analytics', () => ({ track: vi.fn() }))
 
@@ -35,7 +37,7 @@ describe('the catalogs', () => {
   it('marks a drafted language beta until its review list is empty', () => {
     for (const [code, cat] of [['es', es], ['zh', zh]]) {
       const beta = !!LANGUAGES.find(l => l.code === code).beta
-      expect(beta, code).toBe(Array.isArray(cat._review) && cat._review.length > 0)
+      expect(beta, code).toBe(Object.values(cat).some(f => Array.isArray(f._review) && f._review.length > 0))
     }
   })
 })

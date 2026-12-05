@@ -1,0 +1,99 @@
+{
+  "_review": [
+    "*"
+  ],
+  "deck": {
+    "untitled": "プレゼンテーション",
+    "references": "参考文献"
+  },
+  "controls": {
+    "fullscreen": "全画面",
+    "fullscreenTitle": "全画面表示（F）",
+    "overview": "一覧",
+    "overviewTitle": "スライド一覧（G）",
+    "slides": "スライド",
+    "noSection": "（セクションなし）"
+  },
+  "frames": {
+    "graph": "グラフ",
+    "model": "3D モデル",
+    "molecule": "分子"
+  },
+  "print": {
+    "pdfTitle": "{title}：PDF",
+    "pages": {
+      "one": "{n} ページ（フラグメントを展開）",
+      "other": "{n} ページ（フラグメントを展開）"
+    },
+    "backgroundHint": "印刷設定で「{setting}」をオンにしてください",
+    "backgroundGraphics": "背景のグラフィック",
+    "print": "印刷 / PDF として保存"
+  },
+  "poll": {
+    "next": "次へ →",
+    "answer": "答え：{answer}",
+    "answerRange": "{min}〜{max} の数字で回答",
+    "answersWhenClosed": "投票終了後に回答を表示",
+    "answerWords": "単語か短いフレーズで回答",
+    "wordsWhenClosed": "投票終了後に言葉を表示",
+    "waitingForWords": "言葉を待っています",
+    "askFromPhone": "Live Present 中にスマートフォンから質問できます",
+    "more": "ほか {n} 件",
+    "questionsComing": "届いた質問がここに表示されます",
+    "marketGame": "マーケットゲーム：Live Present で聴衆がスマートフォンから売買します",
+    "orders": {
+      "one": "注文 {n} 件",
+      "other": "注文 {n} 件"
+    },
+    "buyersSellers": "買い手 {buyers} · 売り手 {sellers}",
+    "marketHow": "買い手は買値を、売り手は売値を提示します。",
+    "units": "{n} 単位",
+    "demand": "需要（買値）",
+    "supply": "供給（売値）",
+    "dashed": "破線：本当の価値とコスト",
+    "supplyDemand": "需要と供給",
+    "priceLine": "価格 {price}",
+    "equilibrium": "均衡価格 {price}",
+    "answers": {
+      "one": "回答 {n} 件",
+      "other": "回答 {n} 件"
+    },
+    "average": "平均 {average}",
+    "waiting": "承認待ち {n} 件",
+    "trades": {
+      "one": "取引 {n} 件",
+      "other": "取引 {n} 件"
+    },
+    "tradesOf": {
+      "one": "取引 {n} 件（可能な {possible} 件中）",
+      "other": "取引 {n} 件（可能な {possible} 件中）"
+    },
+    "gains": "可能な利益の {percent}%",
+    "price": "価格 {price}",
+    "noPrice": "価格なし：売値に届く買値がありません",
+    "median": "中央値 {median}",
+    "questionsLive": "Live Present で質問がここに表示されます",
+    "onceApproved": "承認したものから",
+    "marketOpen": "マーケット{state}",
+    "marketClosed": "マーケット{state}",
+    "ordersLive": "Live Present で注文がここに表示されます",
+    "votingOpen": "投票{state}",
+    "winnerNext": "次に勝者を表示",
+    "pickAll": "当てはまるものをすべて選択",
+    "votingClosed": "投票{state}",
+    "marketOpenWord": "受付中",
+    "marketClosedWord": "終了",
+    "votingOpenWord": "受付中",
+    "votingClosedWord": "終了",
+    "wordsLive": "Live Present で言葉がここに表示されます",
+    "ratingsLive": "Live Present で評価がここに表示されます",
+    "winnerSlideNext": "次に最多回答のスライドを表示",
+    "votesLive": "Live Present で投票がここに表示されます",
+    "severalAllowed": "複数回答可",
+    "fromTo": "{min}〜{max}",
+    "clickToGo": "回答をクリックするとそのスライドへ移動",
+    "answerOnPhone": "スマートフォンで回答：{link}",
+    "scanOrGo": "スキャンするか、こちらへ",
+    "waitingForAnswers": "回答を待っています"
+  }
+}

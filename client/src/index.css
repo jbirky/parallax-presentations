@@ -1044,6 +1044,12 @@ sup[data-cite] { font-weight: 700; }
 /* The language menu (components/LanguagePicker.jsx): in the nav, a globe
    and the language's name (the globe alone on narrower screens, and none on
    a phone, where the footer's serves); at the foot of the page, opening up */
+/* The account menu's Language row: the language showing, at the right; the
+   languages open beneath it, indented */
+.account-menu-lang { margin-left: auto; padding-left: 16px; display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); font-size: 12px; }
+.account-menu .menu-row button[aria-haspopup] { display: flex; width: 100%; align-items: center; }
+.account-menu-langs .menu-label { padding-left: 12px; }
+
 .lang-picker { position: relative; }
 .lang-picker > button { display: inline-flex; align-items: center; gap: 6px; padding: 12px 10px; color: var(--lp-strong); font-size: 14.5px; font-weight: 500; white-space: nowrap; }
 .lang-picker > button:hover .lang-picker-name { text-decoration: underline; text-decoration-color: var(--lp-edge); text-underline-offset: 7px; text-decoration-thickness: 2px; }

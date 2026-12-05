@@ -1,0 +1,283 @@
+{
+  "_review": [
+    "*"
+  ],
+  "common": {
+    "untitled": "Sem título",
+    "loading": "Carregando...",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "save": "Salvar",
+    "slideCount": {
+      "one": "{count} slide",
+      "other": "{count} slides"
+    }
+  },
+  "header": {
+    "landingTitle": "Página inicial",
+    "site": "Site",
+    "supportTitle": "Ajuda, relatar um problema e o e-mail de suporte",
+    "support": "Ajuda",
+    "adminTitle": "Cadastros, armazenamento e uso do servidor",
+    "admin": "Admin",
+    "lightTheme": "Mudar para o tema claro",
+    "darkTheme": "Mudar para o tema escuro",
+    "teamsTitle": "Suas equipes, seus membros e links de convite",
+    "createTeamTitle": "Crie uma equipe para compartilhar apresentações e pastas",
+    "teams": "Equipes",
+    "forkTitle": "Importar uma apresentação de um repositório do GitHub",
+    "fork": "Fork do Git",
+    "beamerTitle": "Criar uma apresentação a partir de código LaTeX Beamer",
+    "beamerTeamTitle": "Criar uma apresentação em {team} a partir de código LaTeX Beamer",
+    "fromBeamer": "Do Beamer",
+    "newTeamTitle": "Uma nova apresentação em {team}",
+    "newPresentation": "Nova apresentação"
+  },
+  "notes": {
+    "deletion": "Sua conta será excluída em {date}.",
+    "keepAccount": "Manter minha conta",
+    "rewardUntil": "Você tem o Pro até {date}, {reason}",
+    "rewardThanks": {
+      "one": "graças a alguém que entrou pelos seus links de convite.",
+      "other": "graças a {count} pessoas que entraram pelos seus links de convite."
+    },
+    "rewardThanksWelcomed": {
+      "one": "graças a alguém que entrou pelos seus links de convite e ao seu próprio convite.",
+      "other": "graças a {count} pessoas que entraram pelos seus links de convite e ao seu próprio convite."
+    },
+    "rewardGift": "um presente de boas-vindas por entrar por um link de convite.",
+    "rewardAdds": "Cada novato que você convida acrescenta {time}.",
+    "rewardMonth": "um mês",
+    "rewardDays": {
+      "one": "{count} dia",
+      "other": "{count} dias"
+    },
+    "gotIt": "Entendi",
+    "surveyLabel": "Sobre você",
+    "survey": "<b>Ajude a moldar o Parallax.</b> Conte um pouco sobre você: quatro perguntas opcionais, menos de um minuto.",
+    "answer": "Responder",
+    "teamWaiting": "Obrigado! Sua equipe está sendo configurada e abre aqui em alguns segundos.",
+    "teamSlow": "Seu pagamento foi aprovado, mas a equipe ainda não apareceu. Recarregue em um minuto; se ainda não estiver aqui, escreva para {email}."
+  },
+  "limit": {
+    "note": {
+      "one": "O plano {plan} mantém editável a sua {count} apresentação mais recente.",
+      "other": "O plano {plan} mantém editáveis as suas {count} apresentações mais recentes."
+    },
+    "locked": {
+      "one": "{count} mais antiga é só leitura: você ainda pode abri-la, apresentá-la, compartilhá-la e copiá-la.",
+      "other": "{count} mais antigas são só leitura: você ainda pode abri-las, apresentá-las, compartilhá-las e copiá-las."
+    },
+    "newOne": "Uma nova torna a mais antiga só leitura.",
+    "seePlans": "Ver planos",
+    "confirm": {
+      "one": "O plano {plan} mantém editável a sua {count} apresentação mais recente. Criar outra torna {which} só leitura: você ainda pode abri-la, apresentá-la, compartilhá-la e copiá-la.",
+      "other": "O plano {plan} mantém editáveis as suas {count} apresentações mais recentes. Criar outra torna {which} só leitura: você ainda pode abri-la, apresentá-la, compartilhá-la e copiá-la."
+    },
+    "quoted": "“{title}”",
+    "oldest": "a sua apresentação editável mais antiga"
+  },
+  "sidebar": {
+    "label": "Apresentações",
+    "myPresentations": "Minhas apresentações",
+    "teams": "Equipes"
+  },
+  "decks": {
+    "heading": "Minhas apresentações",
+    "rootName": "Minhas apresentações",
+    "emptyText": "Crie sua primeira apresentação para começar",
+    "sharedWithYou": "Compartilhadas com você",
+    "owner": "Proprietário"
+  },
+  "card": {
+    "ownedBy": "De {name}",
+    "by": "Por {name}",
+    "inFolder": "em {folder}",
+    "lockedShared": "Além do limite do plano do proprietário: pode ser aberta e apresentada, mas não editada",
+    "lockedOwn": "Além do limite do seu plano: pode ser aberta, apresentada, compartilhada e copiada, mas não editada. Faça upgrade, ou exclua uma apresentação mais recente, para editá-la.",
+    "readOnly": "Só leitura"
+  },
+  "deckMenu": {
+    "view": "Ver",
+    "edit": "Editar",
+    "move": "Mover",
+    "leave": "Sair",
+    "editableCopy": "Fazer uma cópia editável",
+    "duplicate": "Duplicar",
+    "saveTeamTemplate": "Salvar como modelo da equipe",
+    "delete": "Excluir",
+    "deleteConfirm": "Excluir esta apresentação? Isso não pode ser desfeito.",
+    "leaveConfirm": "Sair de “{title}”? Você não poderá abri-la de novo a menos que {owner} convide você.",
+    "theOwner": "o proprietário"
+  },
+  "templates": {
+    "heading": "Meus modelos",
+    "newTemplate": "Novo modelo",
+    "untitled": "Modelo sem título",
+    "edit": "Editar modelo",
+    "use": "Usar modelo",
+    "delete": "Excluir modelo",
+    "deleteConfirm": "Excluir este modelo?",
+    "starterTitle": "Título do modelo",
+    "starterText": "Edite este modelo"
+  },
+  "teamTemplate": {
+    "prompt": "Dê um nome ao modelo da equipe",
+    "defaultName": "{title} (modelo)",
+    "saved": "“{title}” foi salvo nos modelos da equipe. Comece uma apresentação na equipe para usá-lo.",
+    "deleteConfirm": "Excluir o modelo da equipe “{title}”? As apresentações criadas a partir dele são mantidas.",
+    "title": "O modelo da equipe",
+    "titleFrom": "O modelo da equipe, de {name}",
+    "label": "Modelo da equipe",
+    "deleteTitle": "Excluir o modelo da equipe “{title}”",
+    "deleteLabel": "Excluir o modelo da equipe {title}"
+  },
+  "create": {
+    "title": "Nova apresentação",
+    "inPlace": "Nova apresentação em {name}",
+    "theTeam": "a equipe",
+    "theFolder": "a pasta",
+    "titleLabel": "Título",
+    "titlePlaceholder": "Minha apresentação",
+    "startFrom": "Começar de",
+    "blank": "Em branco",
+    "theme": "Tema",
+    "transition": "Transição",
+    "transitions": {
+      "none": "Nenhuma",
+      "fade": "Esmaecer",
+      "slide": "Deslizar",
+      "convex": "Convexa",
+      "concave": "Côncava",
+      "zoom": "Zoom"
+    },
+    "creating": "Criando...",
+    "create": "Criar"
+  },
+  "fork": {
+    "title": "Fork do GitHub",
+    "intro": "Importe uma apresentação de qualquer repositório do GitHub exportado pelo Parallax.",
+    "repoUrl": "URL do repositório",
+    "scanning": "Analisando...",
+    "browse": "Explorar",
+    "found": {
+      "one": "{count} apresentação encontrada em <repo>{repo}</repo>",
+      "other": "{count} apresentações encontradas em <repo>{repo}</repo>"
+    },
+    "forking": "Fazendo fork...",
+    "fork": "Fork",
+    "noneFound": "Nenhuma apresentação encontrada neste repositório.",
+    "browseFailed": "Não foi possível explorar o repositório",
+    "failed": "O fork falhou"
+  },
+  "uploads": {
+    "storage": "Armazenamento",
+    "title": "Arquivos enviados",
+    "count": {
+      "one": "({count} arquivo)",
+      "other": "({count} arquivos)"
+    },
+    "filter": "Filtrar por nome, tipo ou apresentação...",
+    "clear": "Limpar",
+    "none": "Nenhum arquivo enviado ainda.",
+    "noMatch": "Nenhum arquivo corresponde ao filtro.",
+    "file": "Arquivo",
+    "presentation": "Apresentação",
+    "size": "Tamanho",
+    "date": "Data",
+    "delete": "Excluir arquivo",
+    "deleteConfirm": "Excluir este arquivo? Se ele for usado em uma apresentação, a imagem ou mídia vai quebrar.",
+    "deleteFailed": "Não foi possível excluir: {message}",
+    "unknownError": "Erro desconhecido"
+  },
+  "billing": {
+    "title": "Assinatura",
+    "currentPlan": "Plano atual",
+    "cancelsOn": "Termina em {date}",
+    "renewsOn": "Renova em {date}",
+    "usage": "Uso",
+    "presentations": "Apresentações",
+    "storage": "Armazenamento",
+    "educationPrice": "Preço para educação: {discount} pelo seu endereço {domain}, descontado no pagamento.",
+    "upgrade": "Fazer upgrade para o {plan} — {price}",
+    "yearly": "anual",
+    "monthly": "mensal",
+    "educationHint": "Estudantes e educadores ganham {discount}: adicione o e-mail da sua instituição de ensino à sua conta (sua foto › Manage account › Email addresses), verifique-o e volte aqui.",
+    "promoCode": "Tem um código promocional? Você pode inseri-lo no pagamento.",
+    "resume": "Retomar assinatura",
+    "cancelRenewal": "Cancelar renovação",
+    "manageTitle": "Seu cartão, faturas e cobrança mensal ou anual, no Stripe",
+    "manage": "Gerenciar cobrança",
+    "checkoutFailed": "Não foi possível iniciar o pagamento",
+    "cancelConfirm": "Cancelar sua assinatura {plan}? Você mantém o acesso até o fim do período de cobrança.",
+    "cancelFailed": "Não foi possível cancelar",
+    "portalFailed": "Não foi possível abrir a cobrança",
+    "resumeFailed": "Não foi possível retomar"
+  },
+  "browser": {
+    "folders": "Pastas",
+    "rename": "Renomear",
+    "renameLabel": "Renomear {name}",
+    "deleteFolder": "Excluir pasta",
+    "deleteLabel": "Excluir {name}",
+    "deleteConfirm": "Excluir a pasta “{name}”? O que estiver nela sobe para {place}.",
+    "quoted": "“{name}”",
+    "folderName": "Nome da pasta",
+    "newFolder": "Nova pasta",
+    "newFolderName": "Nome da nova pasta",
+    "showAs": "Mostrar como",
+    "tiles": "Blocos",
+    "list": "Lista",
+    "name": "Nome",
+    "slides": "Slides",
+    "modified": "Modificada",
+    "actions": "Ações",
+    "newPresentation": "Nova apresentação",
+    "newPresentationTile": "Nova apresentação",
+    "items": {
+      "one": "{count} item",
+      "other": "{count} itens"
+    },
+    "open": "Abrir {name}",
+    "emptyFolder": "Esta pasta está vazia",
+    "empty": "Nenhuma apresentação ainda"
+  },
+  "team": {
+    "lapsed": "A assinatura desta equipe terminou, então suas apresentações podem ser abertas e apresentadas, mas não alteradas.",
+    "madeBy": "Criada por",
+    "empty": "Nenhuma apresentação da equipe ainda",
+    "emptyText": "Crie uma aqui, ou mova uma das suas pelo cartão dela.",
+    "usedOf": "{used} de {limit} usados",
+    "used": "{used} usados",
+    "viewer": " · Você é leitor: pode abrir e apresentar, mas não alterar",
+    "members": "Membros"
+  },
+  "moveDialog": {
+    "title": "Mover “{title}”",
+    "to": "Para",
+    "personal": "Minhas apresentações",
+    "folder": "Pasta",
+    "noFolder": "Fora de pastas",
+    "loading": "Carregando…",
+    "stays": "Ela fica onde está, na pasta que você escolher.",
+    "becomesYours": "Ela passa a ser sua: sai da equipe, e os arquivos dela contam no seu armazenamento e no seu plano.",
+    "leavesTeam": "Ela sai da equipe. Os arquivos dela contam no seu armazenamento e no seu plano.",
+    "toTeam": "Todos em {team} poderão abri-la, e os arquivos dela contarão no armazenamento da equipe.",
+    "theTeam": "a equipe",
+    "moving": "Movendo…",
+    "move": "Mover"
+  },
+  "themes": {
+    "sampleTitle": "Título da apresentação",
+    "sampleSubtitle": "Subtítulo",
+    "label": "Tema",
+    "dark": "{name}, escuro",
+    "light": "{name}, claro",
+    "panel": "Temas",
+    "close": "Fechar temas",
+    "colors": "Cores",
+    "text": "Texto",
+    "hint": "As cores da página, do texto e dos títulos de todo slide sem fundo próprio. Bauhaus e Pixel também trazem fontes e um visual próprios: passe o mouse sobre um para ver o que ele acrescenta. Uma fonte escolhida em Settings › Font ou na aba Text tem prioridade.",
+    "customize": "Personalizar cores"
+  }
+}

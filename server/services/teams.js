@@ -30,10 +30,13 @@ const TOKEN_PATTERN = /^[A-Za-z0-9_-]{43}$/
 
 const hashOf = token => crypto.createHash('sha256').update(token).digest('hex')
 
+// `coded`: { code, vars } for the client to say it in its language
+// (locales/<lang>/errors.json), sent beside the English message
 class TeamError extends Error {
-  constructor(status, message) {
+  constructor(status, message, coded = null) {
     super(message)
     this.status = status
+    this.coded = coded
   }
 }
 

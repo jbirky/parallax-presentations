@@ -1,0 +1,16 @@
+{
+  "_review": [
+    "*"
+  ],
+  "_note": "Simplified Chinese, drafted by Claude from en.json on 2026-12-04; waiting for a native speaker's review. Empty _review once reviewed.",
+  "yes": "是",
+  "no": "否",
+  "partly": "部分",
+  "all": "全部",
+  "close": "关闭",
+  "copy": "复制",
+  "copied": "已复制",
+  "comingSoon": "即将推出",
+  "language": "语言",
+  "beta": "测试版"
+}

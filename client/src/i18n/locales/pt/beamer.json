@@ -1,0 +1,123 @@
+{
+  "_review": [
+    "*"
+  ],
+  "titleInsert": "Slides do LaTeX Beamer",
+  "titleNew": "Nova apresentação do LaTeX Beamer",
+  "intro": "Os frames viram slides editáveis: texto, matemática, listas, figuras, tabelas, etapas e notas.",
+  "help": "Como o Beamer é convertido",
+  "close": "Fechar",
+  "defaultTitle": "Palestra em Beamer",
+  "thumb": {
+    "latexTable": "Tabela LaTeX",
+    "stepByStep": "Mostrado em etapas",
+    "steps": {
+      "one": "{count} etapa",
+      "other": "{count} etapas"
+    }
+  },
+  "errors": {
+    "source": "Não foi possível ler este código: {error}",
+    "files": "Não foi possível ler esses arquivos: {error}",
+    "upload": "Uma figura não foi enviada",
+    "generic": "Algo deu errado",
+    "layout": "Não foi possível diagramar os slides: {error}"
+  },
+  "busy": {
+    "uploading": "Enviando figuras ({n} de {total})…",
+    "making": "Criando a apresentação…",
+    "adding": "Adicionando os slides…",
+    "readingFigures": "Lendo as figuras…"
+  },
+  "files": {
+    "drop": "Solte aqui um <code>.tex</code>, um <code>.zip</code> do projeto (como o Overleaf o baixa), arquivos <code>.bib</code> ou figuras.",
+    "figures": {
+      "one": "{count} figura",
+      "other": "{count} figuras"
+    },
+    "choose": "Escolher arquivos"
+  },
+  "source": {
+    "label": "Código Beamer",
+    "placeholder": "Digite ou cole código Beamer: um documento inteiro ou só alguns frames.",
+    "example": "Começar de um exemplo"
+  },
+  "options": {
+    "look": "Visual",
+    "light": "Claro",
+    "dark": "Escuro",
+    "steps": "Etapas",
+    "stepsTitle": "\\pause e overlays como <2->",
+    "buildUp": "Montar cada slide em etapas",
+    "slidePerStep": "Um slide por etapa",
+    "finalOnly": "Só a etapa final",
+    "size": "Tamanho",
+    "asSource": "Como no código",
+    "asSourceRatio": "Como no código ({ratio})",
+    "selectAll": "Selecionar tudo",
+    "selectNone": "Limpar seleção"
+  },
+  "notes": {
+    "title": "Notas",
+    "missingCount": {
+      "one": "{count} figura não encontrada",
+      "other": "{count} figuras não encontradas"
+    },
+    "unlinkedCount": {
+      "one": "{count} citação sem entrada",
+      "other": "{count} citações sem entrada"
+    },
+    "crowdedCount": {
+      "one": "{count} frame cheio demais",
+      "other": "{count} frames cheios demais"
+    },
+    "warningCount": {
+      "one": "{count} nota",
+      "other": "{count} notas"
+    },
+    "missing": "Não encontradas: {list}. Solte as figuras aqui, ou o .zip do projeto; até lá elas aparecem como caixas.",
+    "unreadable": "Não podem ser exibidas: {list}.",
+    "unreadableEps": "Não podem ser exibidas: {list} (figuras EPS precisam ser convertidas para PDF ou PNG antes).",
+    "unlinked": "Citações cujas chaves não estão em nenhum .bib fornecido aparecem como [key]. Solte o arquivo .bib para vinculá-las à bibliografia.",
+    "crowded": {
+      "one": "O frame {list} ainda transborda depois de reduzido; confira-o após importar.",
+      "other": "Os frames {list} ainda transbordam depois de reduzidos; confira-os após importar."
+    },
+    "frames": {
+      "one": "(frame {list})",
+      "other": "(frames {list})"
+    }
+  },
+  "preview": {
+    "empty1": "Os slides aparecem aqui enquanto você digita.",
+    "empty2": "Cada frame vira um slide, ou um slide por etapa, se você preferir.",
+    "noFrames": "Nenhum frame ainda: frames são <code>{code}</code>.",
+    "titlePage": "Página de título",
+    "untitled": "Sem título",
+    "slides": {
+      "one": "{count} slide",
+      "other": "{count} slides"
+    }
+  },
+  "footer": {
+    "frames": {
+      "one": "{chosen} de {count} frame",
+      "other": "{chosen} de {count} frames"
+    },
+    "slides": {
+      "one": "{count} slide",
+      "other": "{count} slides"
+    },
+    "references": {
+      "one": "{count} referência no .bib",
+      "other": "{count} referências no .bib"
+    },
+    "cancel": "Cancelar",
+    "create": "Criar apresentação",
+    "addNone": "Adicionar slides",
+    "add": {
+      "one": "Adicionar {count} slide",
+      "other": "Adicionar {count} slides"
+    }
+  }
+}

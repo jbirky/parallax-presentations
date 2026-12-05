@@ -58,6 +58,7 @@ function isGuestRoute(method, path) {
 }
 
 const GUEST_UPLOAD_MESSAGES = {
+  scope: 'guest',
   fileTooBig: limit => `Guest uploads are limited to ${limit} per file.`,
   storageFull: limit => `Guest storage is full (${limit}). Delete some files to upload more.`,
 }

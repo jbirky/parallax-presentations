@@ -1,0 +1,109 @@
+{
+  "title": "Teams",
+  "close": "Close",
+  "loading": "Loading…",
+  "notForSale": "Teams aren’t for sale yet.",
+  "cancel": "Cancel",
+  "continueToPayment": "Continue to payment",
+  "roles": {
+    "owner": "Owner",
+    "admin": "Admin",
+    "member": "Member",
+    "viewer": "Viewer"
+  },
+  "roleHints": {
+    "admin": "Invites people and runs the team",
+    "member": "Takes a seat",
+    "viewer": "Takes no seat"
+  },
+  "status": {
+    "past_due": "The last payment for this team failed. Everything still works while it is retried.",
+    "lapsed": "This team’s subscription has ended."
+  },
+  "price": {
+    "billed": "Billed",
+    "yearly": "Yearly: {price}",
+    "monthly": "Monthly: {price}",
+    "forSeats": "({price} for {seats})"
+  },
+  "create": {
+    "title": "Create a team",
+    "intro": "A team shares presentations, folders and {plan} storage. Its owner, admins and members each take a seat; viewers don’t. You’ll pay on Stripe’s page, and can change the seats later.",
+    "name": "Team name",
+    "namePlaceholder": "Exoplanet lab",
+    "seats": "Seats (at least {count})",
+    "opening": "Opening checkout…",
+    "button": "Create a team"
+  },
+  "billing": {
+    "title": "Billing",
+    "seatsPaid": "Seats paid for",
+    "changeSeats": "Change seats",
+    "manage": "Manage billing",
+    "difference": "Stripe charges or credits the difference for the rest of this billing period.",
+    "portalNote": "Invoices, the payment method and canceling are on Stripe’s billing page.",
+    "updatePayment": "Update the payment method",
+    "seats": "Seats",
+    "lapsed": "Pay for the team again to edit its presentations.",
+    "notStripe": "This team isn’t paid for through Stripe.",
+    "pay": "Pay for this team"
+  },
+  "invite": {
+    "role": "Role",
+    "roleOption": "{role}: {hint}",
+    "lasts": "Lasts",
+    "days": "{count} days",
+    "never": "No expiry",
+    "emailPlaceholder": "Their email, to send them the link",
+    "onlyEmailPlaceholder": "Only for this email (optional)",
+    "emailLabel": "Email address to send the invitation to",
+    "onlyEmailLabel": "Only for this email address",
+    "send": "Send invite",
+    "make": "Make link",
+    "newLink": "New invite link",
+    "copy": "Copy",
+    "copied": "Copied",
+    "emailed": "Invitation emailed to {email}, with this link, which works only for that address. You can also copy it now; it isn’t shown again.",
+    "notEmailed": "The invitation wasn’t emailed: {error} ",
+    "copyFor": "Copy the link now and send it to {email}: it works only for that address, and it isn’t shown again.",
+    "copyNow": "Copy it now: the link isn’t shown again. Send it to the people you’re inviting."
+  },
+  "detail": {
+    "allTeams": "All teams",
+    "teamName": "Team name",
+    "rename": "Rename",
+    "seatsUsed": "{used} of {seats} seats used.",
+    "youAre": {
+      "owner": "You’re an owner.",
+      "admin": "You’re an admin.",
+      "member": "You’re a member.",
+      "viewer": "You’re a viewer."
+    },
+    "seatRule": "Owners, admins and members take a seat each; viewers don’t.",
+    "members": "Members",
+    "you": "{name} (you)",
+    "roleOf": "Role of {name}",
+    "handTo": "Hand the team to {name}",
+    "handConfirm": "Hand {team} to {name}? They become its owner, and you become an admin.",
+    "remove": "Remove {name}",
+    "removeConfirm": "Remove {name} from {team}?",
+    "invites": "Invite links",
+    "invitesEmail": "Add someone’s email to send them an invitation: its link works only for that address. Without an email, anyone signed in who opens the link joins in its role, until it expires or you revoke it.",
+    "invitesNoEmail": "Anyone signed in who opens a link joins in its role, until it expires or you revoke it. Limit a link to one email address to keep it for one person.",
+    "link": "{role} link …{hint}",
+    "onlyEmail": "only {email}",
+    "anyone": "anyone with it",
+    "neverExpires": "never expires",
+    "expires": "expires {date}",
+    "revoke": "Revoke",
+    "leave": "Leave team",
+    "leaveConfirm": "Leave {team}? You’ll need a new invite to come back."
+  },
+  "list": {
+    "people": {
+      "one": "{count} person",
+      "other": "{count} people"
+    },
+    "none": "You’re not in a team. To join one, open an invite link from its owner or an admin."
+  }
+}

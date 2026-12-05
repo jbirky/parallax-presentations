@@ -1,0 +1,31 @@
+{
+  "_review": [
+    "*"
+  ],
+  "file_too_big_guest": "访客上传的每个文件最大 {limit}。",
+  "file_too_big_team": "在团队的 {plan} 套餐中，每个文件最大 {limit}。",
+  "file_too_big_owner": "在所有者的 {plan} 套餐中，每个文件最大 {limit}。",
+  "file_too_big_own": "在 {plan} 套餐中，每个文件最大 {limit}。",
+  "file_too_big_own_free": "在 {plan} 套餐中，每个文件最大 {limit}。",
+  "storage_full_guest": "访客存储空间已满（{limit}）。删除一些文件后才能继续上传。",
+  "storage_full_team": "团队的存储空间已满（{limit}）。请向所有者申请更多席位，或删除一些文件。",
+  "storage_full_owner": "所有者的存储空间已满（{plan} 套餐 {limit}）。请让对方释放一些空间。",
+  "storage_full_own": "你的存储空间已满（{plan} 套餐 {limit}）。删除一些文件后才能继续上传。",
+  "storage_full_own_free": "你的存储空间已满（{plan} 套餐 {limit}）。删除一些文件或升级套餐后才能继续上传。",
+  "template_limit": "最多可保存 {limit} 个模板。删除一个后才能保存新的。",
+  "version_limit": "每个演示文稿最多可保存 {limit} 个版本。请在 History 中删除一个后再保存。",
+  "guest_presentation_limit": "访客模式仅限一个演示文稿。",
+  "guest_expired": "此访客会话已结束。",
+  "guest_forbidden": "创建免费账户即可使用此功能。",
+  "view_only": "你可以查看此演示文稿，但不能修改。",
+  "not_signed_in": "尚未登录",
+  "live_limit": {
+    "one": "{plan} 套餐包含 {count} 个实时数据集，你已在使用。",
+    "other": "{plan} 套餐包含 {count} 个实时数据集，你已全部用完。"
+  },
+  "live_none": "{plan} 套餐不包含实时数据集。",
+  "team_no_room": "{team} 没有足够的空间（{size}；剩余 {free}）。",
+  "team_no_room_deck": "{team} 没有足够的空间存放其文件和数据（{size}；剩余 {free}）。",
+  "own_no_room_deck": "你的存储空间不足以存放其文件（{size}；{plan} 套餐剩余 {free}）。",
+  "bad_locale": "该语言不可用。"
+}

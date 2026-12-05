@@ -1,0 +1,112 @@
+{
+  "_review": [
+    "*"
+  ],
+  "title": "チーム",
+  "close": "閉じる",
+  "loading": "読み込んでいます…",
+  "notForSale": "チームはまだ販売していません。",
+  "cancel": "キャンセル",
+  "continueToPayment": "お支払いに進む",
+  "roles": {
+    "owner": "所有者",
+    "admin": "管理者",
+    "member": "メンバー",
+    "viewer": "閲覧者"
+  },
+  "roleHints": {
+    "admin": "メンバーを招待し、チームを運営します",
+    "member": "シートを使います",
+    "viewer": "シートを使いません"
+  },
+  "status": {
+    "past_due": "このチームの前回のお支払いが失敗しました。再試行している間も、すべて引き続き使えます。",
+    "lapsed": "このチームのサブスクリプションは終了しました。"
+  },
+  "price": {
+    "billed": "請求",
+    "yearly": "年払い：{price}",
+    "monthly": "月払い：{price}",
+    "forSeats": "（{seats}で {price}）"
+  },
+  "create": {
+    "title": "チームを作成",
+    "intro": "チームではプレゼンテーション、フォルダー、{plan} のストレージを共有します。所有者、管理者、メンバーはそれぞれシートを 1 つ使い、閲覧者は使いません。お支払いは Stripe のページで行い、シート数は後から変更できます。",
+    "name": "チーム名",
+    "namePlaceholder": "系外惑星研究室",
+    "seats": "シート数（{count} 以上）",
+    "opening": "お支払いページを開いています…",
+    "button": "チームを作成"
+  },
+  "billing": {
+    "title": "お支払い",
+    "seatsPaid": "支払い済みのシート",
+    "changeSeats": "シート数を変更",
+    "manage": "お支払いを管理",
+    "difference": "今回の請求期間の残りについて、差額を Stripe が請求または返金します。",
+    "portalNote": "請求書、支払い方法、解約は Stripe のお支払いページで行えます。",
+    "updatePayment": "支払い方法を更新",
+    "seats": "シート",
+    "lapsed": "チームのプレゼンテーションを編集するには、再度お支払いください。",
+    "notStripe": "このチームは Stripe でお支払いされていません。",
+    "pay": "このチームの料金を支払う"
+  },
+  "invite": {
+    "role": "ロール",
+    "roleOption": "{role}：{hint}",
+    "lasts": "有効期間",
+    "days": "{count} 日",
+    "never": "無期限",
+    "emailPlaceholder": "リンクを送る相手のメールアドレス",
+    "onlyEmailPlaceholder": "このメールアドレス専用（任意）",
+    "emailLabel": "招待を送るメールアドレス",
+    "onlyEmailLabel": "このメールアドレス専用",
+    "send": "招待を送信",
+    "make": "リンクを作成",
+    "newLink": "新しい招待リンク",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "emailed": "{email} に招待をメールで送りました。このリンクはそのアドレスでのみ使えます。今コピーすることもできますが、再表示はされません。",
+    "notEmailed": "招待をメールで送れませんでした：{error} ",
+    "copyFor": "今リンクをコピーして {email} に送ってください。そのアドレスでのみ使え、再表示はされません。",
+    "copyNow": "今コピーしてください。リンクは再表示されません。招待する人に送ってください。"
+  },
+  "detail": {
+    "allTeams": "すべてのチーム",
+    "teamName": "チーム名",
+    "rename": "名前を変更",
+    "seatsUsed": "{seats} シート中 {used} 使用中。",
+    "youAre": {
+      "owner": "あなたは所有者です。",
+      "admin": "あなたは管理者です。",
+      "member": "あなたはメンバーです。",
+      "viewer": "あなたは閲覧者です。"
+    },
+    "seatRule": "所有者、管理者、メンバーはそれぞれシートを 1 つ使い、閲覧者は使いません。",
+    "members": "メンバー",
+    "you": "{name}（あなた）",
+    "roleOf": "{name} のロール",
+    "handTo": "チームを {name} に引き継ぐ",
+    "handConfirm": "{team} を {name} に引き継ぎますか？相手が所有者になり、あなたは管理者になります。",
+    "remove": "{name} を削除",
+    "removeConfirm": "{name} を {team} から削除しますか？",
+    "invites": "招待リンク",
+    "invitesEmail": "メールアドレスを追加すると招待を送れます。そのリンクはそのアドレスでのみ使えます。メールアドレスがない場合、ログインした人なら誰でもリンクを開けばそのロールで参加できます。期限切れになるか取り消すまで有効です。",
+    "invitesNoEmail": "ログインした人なら誰でもリンクを開けばそのロールで参加できます。期限切れになるか取り消すまで有効です。1 人だけに使わせるには、リンクを 1 つのメールアドレスに限定してください。",
+    "link": "{role}リンク …{hint}",
+    "onlyEmail": "{email} のみ",
+    "anyone": "リンクを持つ全員",
+    "neverExpires": "無期限",
+    "expires": "{date} に期限切れ",
+    "revoke": "取り消す",
+    "leave": "チームから退出",
+    "leaveConfirm": "{team} から退出しますか？戻るには新しい招待が必要です。"
+  },
+  "list": {
+    "people": {
+      "one": "{count} 人",
+      "other": "{count} 人"
+    },
+    "none": "どのチームにも所属していません。参加するには、所有者または管理者からの招待リンクを開いてください。"
+  }
+}

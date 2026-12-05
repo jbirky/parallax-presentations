@@ -18,20 +18,23 @@ import * as betterAuth from '../auth/betterAuth'
 import { errorMessage, providerName } from '../auth/errors'
 import { Avatar } from './AccountMenu'
 import AccountEmails from './AccountEmails'
+import { useT } from '../i18n'
 
 const muted = { fontSize: 12, color: 'var(--text-secondary, #6b6b70)', margin: 0, lineHeight: 1.5 }
 
 // What a sign-in coming back to the dashboard says about connecting, from
-// its URL: { ok, message } or null
+// its URL: { ok, message } or null (key, when set, says message in the
+// language showing)
 export function linkNoticeFromUrl(search = window.location.search) {
   const q = new URLSearchParams(search)
-  if (q.get('account') === 'linked') return { ok: true, message: 'Connected. You can sign in with it from now on.' }
+  if (q.get('account') === 'linked') return { ok: true, key: 'account.modal.linked', message: 'Connected. You can sign in with it from now on.' }
   if (q.get('account') === 'link-failed') return { ok: false, message: errorMessage(q.get('error') || 'unable_to_link_account') }
   return null
 }
 
 export default function AccountModal({ onClose, notice = null }) {
   const { user } = useSession()
+  const t = useT()
   const [accounts, setAccounts] = useState(null)
   const [busy, setBusy] = useState(null)
   const [message, setMessage] = useState(notice)
@@ -59,7 +62,7 @@ export default function AccountModal({ onClose, notice = null }) {
     try {
       await betterAuth.unlinkAccount(accounts.find(a => a.providerId === id))
       await load()
-      setMessage({ ok: true, message: `${providerName(id)} is disconnected.` })
+      setMessage({ ok: true, key: 'account.modal.disconnected', vars: { provider: providerName(id) } })
     } catch (err) {
       setMessage({ ok: false, message: err.message })
     }
@@ -72,8 +75,8 @@ export default function AccountModal({ onClose, notice = null }) {
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby="account-title" style={{ width: 480, maxWidth: '92vw', maxHeight: '88vh', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <UserCircle size={18} />
-          <h2 id="account-title" style={{ margin: 0, flex: 1 }}>Account</h2>
-          <button className="btn btn-ghost" onClick={onClose} style={{ padding: 4 }} aria-label="Close" autoFocus><X size={16} /></button>
+          <h2 id="account-title" style={{ margin: 0, flex: 1 }}>{t('account.modal.title')}</h2>
+          <button className="btn btn-ghost" onClick={onClose} style={{ padding: 4 }} aria-label={t('account.modal.close')} autoFocus><X size={16} /></button>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -85,24 +88,24 @@ export default function AccountModal({ onClose, notice = null }) {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <h3 style={{ fontSize: 13, fontWeight: 600, margin: 0 }}>Sign in with</h3>
+          <h3 style={{ fontSize: 13, fontWeight: 600, margin: 0 }}>{t('account.modal.signInWith')}</h3>
           <p style={muted}>
-            Connect both to sign in with either. Your name and picture come from the one you signed up with.
-            {emailSignIn().enabled && user?.email && <> You can also sign in with a code emailed to {user.email}.</>}
+            {t('account.modal.connectBoth')}
+            {emailSignIn().enabled && user?.email && <> {t('account.modal.emailCode', { email: user.email })}</>}
           </p>
-          {accounts === null ? <p style={muted}>Loading…</p> : (
+          {accounts === null ? <p style={muted}>{t('account.modal.loading')}</p> : (
             <ul className="account-providers">
               {signInProviders().map(id => (
                 <li key={id}>
                   <span>{providerName(id)}</span>
                   {linked(id) ? (
                     <button className="btn btn-secondary" onClick={() => disconnect(id)} disabled={!!busy || count <= 1}
-                      title={count <= 1 ? 'Your only way to sign in: connect another first' : undefined}>
-                      {busy === id ? 'Disconnecting…' : 'Disconnect'}
+                      title={count <= 1 ? t('account.modal.onlyWay') : undefined}>
+                      {busy === id ? t('account.modal.disconnecting') : t('account.modal.disconnect')}
                     </button>
                   ) : (
                     <button className="btn btn-primary" onClick={() => connect(id)} disabled={!!busy}>
-                      {busy === id ? `Opening ${providerName(id)}…` : 'Connect'}
+                      {busy === id ? t('account.modal.opening', { provider: providerName(id) }) : t('account.modal.connect')}
                     </button>
                   )}
                 </li>
@@ -110,12 +113,12 @@ export default function AccountModal({ onClose, notice = null }) {
             </ul>
           )}
           {message && (
-            <p role={message.ok ? 'status' : 'alert'} style={{ ...muted, color: message.ok ? 'var(--success)' : 'var(--hp-tag, var(--danger))' }}>{message.message}</p>
+            <p role={message.ok ? 'status' : 'alert'} style={{ ...muted, color: message.ok ? 'var(--success)' : 'var(--hp-tag, var(--danger))' }}>{message.key ? t(message.key, message.vars) : message.message}</p>
           )}
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <h3 style={{ fontSize: 13, fontWeight: 600, margin: 0 }}>Email addresses</h3>
+          <h3 style={{ fontSize: 13, fontWeight: 600, margin: 0 }}>{t('account.modal.emails')}</h3>
           <AccountEmails />
         </div>
       </div>

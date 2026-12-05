@@ -1,0 +1,283 @@
+{
+  "_review": [
+    "*"
+  ],
+  "common": {
+    "untitled": "Ohne Titel",
+    "loading": "Wird geladen...",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "save": "Speichern",
+    "slideCount": {
+      "one": "{count} Folie",
+      "other": "{count} Folien"
+    }
+  },
+  "header": {
+    "landingTitle": "Startseite",
+    "site": "Website",
+    "supportTitle": "Hilfe, ein Problem melden und die Support-E-Mail",
+    "support": "Hilfe",
+    "adminTitle": "Registrierungen, Speicher und Serverauslastung",
+    "admin": "Admin",
+    "lightTheme": "Zum hellen Design wechseln",
+    "darkTheme": "Zum dunklen Design wechseln",
+    "teamsTitle": "Deine Teams, ihre Mitglieder und Einladungslinks",
+    "createTeamTitle": "Erstelle ein Team, um Präsentationen und Ordner zu teilen",
+    "teams": "Teams",
+    "forkTitle": "Eine Präsentation aus einem GitHub-Repository importieren",
+    "fork": "Aus Git forken",
+    "beamerTitle": "Eine Präsentation aus LaTeX-Beamer-Quelltext erstellen",
+    "beamerTeamTitle": "Eine Präsentation in {team} aus LaTeX-Beamer-Quelltext erstellen",
+    "fromBeamer": "Aus Beamer",
+    "newTeamTitle": "Eine neue Präsentation in {team}",
+    "newPresentation": "Neue Präsentation"
+  },
+  "notes": {
+    "deletion": "Dein Konto wird am {date} gelöscht.",
+    "keepAccount": "Mein Konto behalten",
+    "rewardUntil": "Du hast Pro bis zum {date}, {reason}",
+    "rewardThanks": {
+      "one": "dank einer Person, die über deine Einladungslinks dazugekommen ist.",
+      "other": "dank {count} Personen, die über deine Einladungslinks dazugekommen sind."
+    },
+    "rewardThanksWelcomed": {
+      "one": "dank einer Person, die über deine Einladungslinks dazugekommen ist, und deiner eigenen Einladung.",
+      "other": "dank {count} Personen, die über deine Einladungslinks dazugekommen sind, und deiner eigenen Einladung."
+    },
+    "rewardGift": "ein Willkommensgeschenk, weil du über einen Einladungslink dazugekommen bist.",
+    "rewardAdds": "Jede neue Person, die du einlädst, bringt {time} dazu.",
+    "rewardMonth": "einen Monat",
+    "rewardDays": {
+      "one": "{count} Tag",
+      "other": "{count} Tage"
+    },
+    "gotIt": "Verstanden",
+    "surveyLabel": "Über dich",
+    "survey": "<b>Gestalte Parallax mit.</b> Erzähl uns ein wenig über dich: vier freiwillige Fragen, unter einer Minute.",
+    "answer": "Antworten",
+    "teamWaiting": "Danke! Dein Team wird eingerichtet und öffnet sich hier in ein paar Sekunden.",
+    "teamSlow": "Deine Zahlung ist durchgegangen, aber das Team ist noch nicht da. Lade in einer Minute neu; ist es dann immer noch nicht da, schreib an {email}."
+  },
+  "limit": {
+    "note": {
+      "one": "Im {plan}-Tarif bleibt deine neueste Präsentation ({count}) bearbeitbar.",
+      "other": "Im {plan}-Tarif bleiben deine {count} neuesten Präsentationen bearbeitbar."
+    },
+    "locked": {
+      "one": "{count} ältere ist nur lesbar: Du kannst sie weiterhin öffnen, präsentieren, teilen und kopieren.",
+      "other": "{count} ältere sind nur lesbar: Du kannst sie weiterhin öffnen, präsentieren, teilen und kopieren."
+    },
+    "newOne": "Eine neue macht deine älteste nur lesbar.",
+    "seePlans": "Tarife ansehen",
+    "confirm": {
+      "one": "Im {plan}-Tarif bleibt deine neueste Präsentation ({count}) bearbeitbar. Eine weitere macht {which} nur lesbar: Du kannst sie weiterhin öffnen, präsentieren, teilen und kopieren.",
+      "other": "Im {plan}-Tarif bleiben deine {count} neuesten Präsentationen bearbeitbar. Eine weitere macht {which} nur lesbar: Du kannst sie weiterhin öffnen, präsentieren, teilen und kopieren."
+    },
+    "quoted": "„{title}“",
+    "oldest": "deine älteste bearbeitbare Präsentation"
+  },
+  "sidebar": {
+    "label": "Präsentationen",
+    "myPresentations": "Meine Präsentationen",
+    "teams": "Teams"
+  },
+  "decks": {
+    "heading": "Meine Präsentationen",
+    "rootName": "Meine Präsentationen",
+    "emptyText": "Erstelle deine erste Präsentation, um loszulegen",
+    "sharedWithYou": "Mit dir geteilt",
+    "owner": "Eigentümer"
+  },
+  "card": {
+    "ownedBy": "Gehört {name}",
+    "by": "Von {name}",
+    "inFolder": "in {folder}",
+    "lockedShared": "Über dem Limit des Tarifs ihres Eigentümers: Sie lässt sich öffnen und präsentieren, aber nicht bearbeiten",
+    "lockedOwn": "Über dem Limit deines Tarifs: Sie lässt sich öffnen, präsentieren, teilen und kopieren, aber nicht bearbeiten. Wechsle den Tarif oder lösche eine neuere Präsentation, um sie zu bearbeiten.",
+    "readOnly": "Nur lesbar"
+  },
+  "deckMenu": {
+    "view": "Ansehen",
+    "edit": "Bearbeiten",
+    "move": "Verschieben",
+    "leave": "Verlassen",
+    "editableCopy": "Bearbeitbare Kopie erstellen",
+    "duplicate": "Duplizieren",
+    "saveTeamTemplate": "Als Team-Vorlage speichern",
+    "delete": "Löschen",
+    "deleteConfirm": "Diese Präsentation löschen? Das lässt sich nicht rückgängig machen.",
+    "leaveConfirm": "„{title}“ verlassen? Du kannst sie erst wieder öffnen, wenn {owner} dich einlädt.",
+    "theOwner": "der Eigentümer"
+  },
+  "templates": {
+    "heading": "Meine Vorlagen",
+    "newTemplate": "Neue Vorlage",
+    "untitled": "Vorlage ohne Titel",
+    "edit": "Vorlage bearbeiten",
+    "use": "Vorlage verwenden",
+    "delete": "Vorlage löschen",
+    "deleteConfirm": "Diese Vorlage löschen?",
+    "starterTitle": "Titel der Vorlage",
+    "starterText": "Bearbeite diese Vorlage"
+  },
+  "teamTemplate": {
+    "prompt": "Gib der Team-Vorlage einen Namen",
+    "defaultName": "{title} (Vorlage)",
+    "saved": "„{title}“ wurde in den Vorlagen des Teams gespeichert. Beginne eine Präsentation im Team, um sie zu verwenden.",
+    "deleteConfirm": "Die Team-Vorlage „{title}“ löschen? Präsentationen, die daraus erstellt wurden, bleiben erhalten.",
+    "title": "Die Vorlage des Teams",
+    "titleFrom": "Die Vorlage des Teams, von {name}",
+    "label": "Team-Vorlage",
+    "deleteTitle": "Die Team-Vorlage „{title}“ löschen",
+    "deleteLabel": "Die Team-Vorlage {title} löschen"
+  },
+  "create": {
+    "title": "Neue Präsentation",
+    "inPlace": "Neue Präsentation in {name}",
+    "theTeam": "dem Team",
+    "theFolder": "dem Ordner",
+    "titleLabel": "Titel",
+    "titlePlaceholder": "Meine Präsentation",
+    "startFrom": "Beginnen mit",
+    "blank": "Leer",
+    "theme": "Design",
+    "transition": "Übergang",
+    "transitions": {
+      "none": "Keiner",
+      "fade": "Überblenden",
+      "slide": "Schieben",
+      "convex": "Konvex",
+      "concave": "Konkav",
+      "zoom": "Zoom"
+    },
+    "creating": "Wird erstellt...",
+    "create": "Erstellen"
+  },
+  "fork": {
+    "title": "Von GitHub forken",
+    "intro": "Importiere eine Präsentation aus einem beliebigen GitHub-Repository, das von Parallax exportiert wurde.",
+    "repoUrl": "Repository-URL",
+    "scanning": "Wird durchsucht...",
+    "browse": "Durchsuchen",
+    "found": {
+      "one": "{count} Präsentation in <repo>{repo}</repo> gefunden",
+      "other": "{count} Präsentationen in <repo>{repo}</repo> gefunden"
+    },
+    "forking": "Wird geforkt...",
+    "fork": "Forken",
+    "noneFound": "Keine Präsentationen in diesem Repository gefunden.",
+    "browseFailed": "Repository konnte nicht durchsucht werden",
+    "failed": "Forken fehlgeschlagen"
+  },
+  "uploads": {
+    "storage": "Speicher",
+    "title": "Hochgeladene Dateien",
+    "count": {
+      "one": "({count} Datei)",
+      "other": "({count} Dateien)"
+    },
+    "filter": "Nach Name, Typ oder Präsentation filtern...",
+    "clear": "Leeren",
+    "none": "Noch keine hochgeladenen Dateien.",
+    "noMatch": "Keine Dateien passen zu deinem Filter.",
+    "file": "Datei",
+    "presentation": "Präsentation",
+    "size": "Größe",
+    "date": "Datum",
+    "delete": "Datei löschen",
+    "deleteConfirm": "Diese Datei löschen? Wird sie in einer Präsentation verwendet, fehlt dort das Bild bzw. das Medium.",
+    "deleteFailed": "Löschen fehlgeschlagen: {message}",
+    "unknownError": "Unbekannter Fehler"
+  },
+  "billing": {
+    "title": "Abonnement",
+    "currentPlan": "Aktueller Tarif",
+    "cancelsOn": "Endet am {date}",
+    "renewsOn": "Verlängert sich am {date}",
+    "usage": "Nutzung",
+    "presentations": "Präsentationen",
+    "storage": "Speicher",
+    "educationPrice": "Bildungspreis: {discount} für deine Adresse bei {domain}, abgezogen beim Bezahlen.",
+    "upgrade": "Zu {plan} wechseln – {price}",
+    "yearly": "jährlich",
+    "monthly": "monatlich",
+    "educationHint": "Studierende und Lehrkräfte bekommen {discount}: Füge deinem Konto deine Hochschul- oder Schul-E-Mail hinzu (dein Bild › Konto verwalten › E-Mail-Adressen), bestätige sie und komm dann hierher zurück.",
+    "promoCode": "Du hast einen Aktionscode? Du kannst ihn beim Bezahlen eingeben.",
+    "resume": "Abonnement fortsetzen",
+    "cancelRenewal": "Verlängerung kündigen",
+    "manageTitle": "Deine Karte, Rechnungen und monatlich oder jährlich, bei Stripe",
+    "manage": "Abrechnung verwalten",
+    "checkoutFailed": "Bezahlvorgang konnte nicht gestartet werden",
+    "cancelConfirm": "Dein {plan}-Abonnement kündigen? Du behältst den Zugang bis zum Ende deines Abrechnungszeitraums.",
+    "cancelFailed": "Kündigen fehlgeschlagen",
+    "portalFailed": "Abrechnung konnte nicht geöffnet werden",
+    "resumeFailed": "Fortsetzen fehlgeschlagen"
+  },
+  "browser": {
+    "folders": "Ordner",
+    "rename": "Umbenennen",
+    "renameLabel": "{name} umbenennen",
+    "deleteFolder": "Ordner löschen",
+    "deleteLabel": "{name} löschen",
+    "deleteConfirm": "Den Ordner „{name}“ löschen? Sein Inhalt wandert eine Ebene nach oben, nach {place}.",
+    "quoted": "„{name}“",
+    "folderName": "Name des Ordners",
+    "newFolder": "Neuer Ordner",
+    "newFolderName": "Name des neuen Ordners",
+    "showAs": "Anzeigen als",
+    "tiles": "Kacheln",
+    "list": "Liste",
+    "name": "Name",
+    "slides": "Folien",
+    "modified": "Geändert",
+    "actions": "Aktionen",
+    "newPresentation": "Neue Präsentation",
+    "newPresentationTile": "Neue Präsentation",
+    "items": {
+      "one": "{count} Element",
+      "other": "{count} Elemente"
+    },
+    "open": "{name} öffnen",
+    "emptyFolder": "Dieser Ordner ist leer",
+    "empty": "Noch keine Präsentationen"
+  },
+  "team": {
+    "lapsed": "Das Abonnement dieses Teams ist beendet, daher lassen sich seine Präsentationen öffnen und präsentieren, aber nicht ändern.",
+    "madeBy": "Erstellt von",
+    "empty": "Noch keine Team-Präsentationen",
+    "emptyText": "Erstelle hier eine oder verschiebe eine deiner eigenen über ihre Karte hierher.",
+    "usedOf": "{used} von {limit} belegt",
+    "used": "{used} belegt",
+    "viewer": " · Du bist Betrachter: Du kannst sie öffnen und präsentieren, aber nicht ändern",
+    "members": "Mitglieder"
+  },
+  "moveDialog": {
+    "title": "„{title}“ verschieben",
+    "to": "Nach",
+    "personal": "Meine Präsentationen",
+    "folder": "Ordner",
+    "noFolder": "In keinem Ordner",
+    "loading": "Wird geladen…",
+    "stays": "Sie bleibt, wo sie ist, im Ordner deiner Wahl.",
+    "becomesYours": "Sie gehört dann dir: Sie verlässt das Team, und ihre Dateien zählen zu deinem Speicher und deinem Tarif.",
+    "leavesTeam": "Sie verlässt das Team. Ihre Dateien zählen zu deinem Speicher und deinem Tarif.",
+    "toTeam": "Alle in {team} können sie öffnen, und ihre Dateien zählen zum Speicher des Teams.",
+    "theTeam": "das Team",
+    "moving": "Wird verschoben…",
+    "move": "Verschieben"
+  },
+  "themes": {
+    "sampleTitle": "Titel der Präsentation",
+    "sampleSubtitle": "Untertitel",
+    "label": "Design",
+    "dark": "{name}, dunkel",
+    "light": "{name}, hell",
+    "panel": "Designs",
+    "close": "Designs schließen",
+    "colors": "Farben",
+    "text": "Text",
+    "hint": "Die Seiten-, Text- und Überschriftenfarben jeder Folie ohne eigenen Hintergrund. Bauhaus und Pixel bringen außerdem eigene Schriften und einen eigenen Look mit: Fahr mit der Maus über eines, um zu sehen, was es hinzufügt. Eine Schrift, die du in Settings › Font oder im Text-Tab wählst, hat Vorrang.",
+    "customize": "Farben anpassen"
+  }
+}

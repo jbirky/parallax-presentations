@@ -38,6 +38,7 @@ import { text3dHtml, text3dShadowFilter } from './text3d'
 import { timelineCardHtml } from './timelineCard'
 import { pollId, pollModel, pollMarkup, pollSteps, pollStepNumbers, pollStepMarkers, pollDeckHtml, pollDeckScript, pollBox } from './pollElement'
 import { pollTables, presentedPollRows, pollGraphs } from './pollData'
+import { viewerWords } from '../i18n/viewer'
 import { DEFAULT_DECK_FONT, deckFont } from './deckFont'
 import { installAnnotations, relayAnnotations } from './annotationOverlay'
 import { ANNOTATION_MESSAGE, backupKey } from './annotations'
@@ -244,7 +245,9 @@ const CUSTOM_TRANSITIONS = ['differential-rotation']
 // deckData.js), which the server reads for the decks it builds (the editor's
 // store, graphData.js, otherwise); opts.live is a live session's copy of the
 // deck, for its polls (pollElement.js): { join: { url, shown, code, qr } }
-// for the presenter's, or { viewer: true, joinUrl } for the audience's
+// for the presenter's, or { viewer: true, joinUrl } for the audience's;
+// opts.locale is the viewer's language ('es', 'es-MX'; English by default), for
+// the words Parallax puts around the deck (i18n/viewer.js), not the deck's own
 
 // A theme's stylesheet (utils/themeCss.js) as a <style> for a page's head,
 // after the page's own styles and before the deck's custom CSS, or ''. A
@@ -269,7 +272,7 @@ function themeStyleTag(themeId, colors = null) {
 // order and with the numbers the citation index gives them. markerColor: the
 // numbers' (the theme's link color); light: dark text, for a light page; font:
 // the deck's text font
-function referencesHtml(citations, markerColor, light = false, font = '') {
+function referencesHtml(citations, markerColor, light = false, font = '', heading = 'References') {
   const ink = alpha => light ? `rgba(0,0,0,${alpha})` : `rgba(255,255,255,${alpha})`
   const items = citations.entries.map(entry => {
     const year = entry.year || ''
@@ -290,7 +293,7 @@ function referencesHtml(citations, markerColor, light = false, font = '') {
     else if (webLink(entry.url)) line += ` <a href="${sanitizeUrl(webLink(entry.url).href)}" target="_blank" rel="noopener" style="color:rgba(99,102,241,0.8);font-size:0.85em">${escapeHtml(webLink(entry.url).site)}</a>`
     return `<div style="margin-bottom:8px;line-height:1.5;font-size:14px;color:${ink(0.85)}">${line}</div>`
   }).join('\n          ')
-  return `<h2 style="font-size:28px;margin:0 0 20px;color:${ink(0.95)}">References</h2>
+  return `<h2 style="font-size:28px;margin:0 0 20px;color:${ink(0.95)}">${escapeHtml(heading)}</h2>
         <div style="columns:${citations.entries.length > 8 ? 2 : 1};column-gap:30px${font ? `;font-family:${font}` : ''}">
           ${items}
         </div>`
@@ -312,6 +315,8 @@ export const ADDRESS_GUARD_SCRIPT = `    ['replaceState', 'pushState'].forEach(f
     });`
 
 export function generateRevealHTML(presentation, opts = {}) {
+  // The words around the deck, in the viewer's language
+  const words = viewerWords(opts.locale || 'en')
   // Whose copy of a live session this is, for its polls
   const pollMode = opts.live?.viewer ? 'viewer' : opts.live?.join ? 'presenter' : null
   // The polls graphs may plot
@@ -504,7 +509,7 @@ export function generateRevealHTML(presentation, opts = {}) {
         if (el.type === 'poll') {
           // The question and options, drawn again by the polls script as the
           // slide's clicks and a live session's votes change it
-          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}${globalFont ? `font-family:${globalFont};` : ''}"><div data-poll="${pollId(el)}" style="width:100%;height:100%;">${pollDeckHtml(el, opts.live)}</div></div>`
+          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}${globalFont ? `font-family:${globalFont};` : ''}"><div data-poll="${pollId(el)}" style="width:100%;height:100%;">${pollDeckHtml(el, opts.live, words)}</div></div>`
         }
         if (el.type === 'raydiagram') {
           // Every ray, drawn in at its step by the same script
@@ -536,17 +541,17 @@ export function generateRevealHTML(presentation, opts = {}) {
         if (el.type === 'graph') {
           const page = graphFrameAttrs(el, { ...(deckData?.graphs ? { data: deckData.graphs[el.id] || null } : {}), rowsOver: presentedPollRows(el, polls, pollMode), stability: palette }, graphParts)
           const graphId = String(el.id || '').replace(/[^A-Za-z0-9_-]/g, '')
-          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}"><iframe ${page} data-graph-id="${graphId}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="Graph"></iframe></div>`
+          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}"><iframe ${page} data-graph-id="${graphId}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="${escapeHtml(words['frames.graph'])}"></iframe></div>`
         }
         if (el.type === 'model') {
           const srcdoc = modelViewerHtml(el, { src: absoluteSrc(el.src) }).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
-          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}"><iframe srcdoc="${srcdoc}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="3D model"></iframe></div>`
+          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}"><iframe srcdoc="${srcdoc}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="${escapeHtml(words['frames.model'])}"></iframe></div>`
         }
         if (el.type === 'molecule') {
           const srcdoc = moleculeViewerHtml(el, { src: absoluteSrc(el.src) }).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
           const { citeCaption, capHtml, sup } = citationParts(el, sideCitations)
           const mStyle = citeCaption ? style.replace('overflow:hidden;', 'overflow:visible;') : style
-          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${mStyle}"><iframe srcdoc="${srcdoc}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="${escapeHtml(el.name || 'Molecule')}"></iframe>${capHtml}${sup}</div>`
+          return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${mStyle}"><iframe srcdoc="${srcdoc}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="${escapeHtml(el.name || words['frames.molecule'])}"></iframe>${capHtml}${sup}</div>`
         }
         if (el.type === 'p5') {
           const p5Doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>*{margin:0;padding:0;box-sizing:border-box;}body{background:transparent;overflow:hidden;}canvas{display:block;}</style><script src="${libUrl('p5', 'lib/p5.min.js')}"><\/script><script>${EMBED_RESIZE_LISTENER}<\/script>${offersData ? EMBED_DATASETS_SCRIPT : ''}</head><body><script>${el.content || ''}<\/script></body></html>`
@@ -866,7 +871,7 @@ export function generateRevealHTML(presentation, opts = {}) {
     // clips the list, so the slide showed empty
     slidesHtml += `\n    <section data-slide-id="references" style="padding:0;width:${slideW}px;height:${slideH}px;overflow:hidden;font-size:42px;">
       <div style="position:absolute;left:40px;top:30px;width:${slideW - 80}px;height:${slideH - 60}px;overflow:auto;z-index:1">
-        ${referencesHtml(citations, deckTheme(theme, presentation.themeColors).link, !deckTheme(theme, presentation.themeColors).dark, globalFont)}
+        ${referencesHtml(citations, deckTheme(theme, presentation.themeColors).link, !deckTheme(theme, presentation.themeColors).dark, globalFont, words['deck.references'])}
       </div>
     </section>`
   }
@@ -876,7 +881,7 @@ export function generateRevealHTML(presentation, opts = {}) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>${escapeHtml(presentation.title || 'Presentation')}</title>
+  <title>${escapeHtml(presentation.title || words['deck.untitled'])}</title>
   <link rel="stylesheet" href="${libUrl('reveal.js', 'dist/reset.css')}">
   <link rel="stylesheet" href="${libUrl('reveal.js', 'dist/reveal.css')}">
   <link rel="stylesheet" href="${libUrl('reveal.js', `dist/theme/${revealTheme(theme)}.css`)}">
@@ -994,9 +999,9 @@ ${offersData ? deckDatasetsScript(deckData.datasets) : ''}${hasHtmlEmbeds(presen
 ${slidesHtml}
     </div>
   </div>${graphSharedHtml(graphParts)}
-  <button id="fs-btn" title="Enter fullscreen (F)" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">&#x26F6; Fullscreen</button>
-  <button id="overview-toggle" title="Slide overview (G)">&#x25A6; Overview</button>
-  <div id="overview-panel"><div class="ov-header"><span>Slides</span><span id="ov-count"></span></div><div class="ov-body ${sanitizeAttr(presentation.overviewLayout || 'linear')}" id="ov-body"></div></div>
+  <button id="fs-btn" title="${escapeHtml(words['controls.fullscreenTitle'])}" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">&#x26F6; ${escapeHtml(words['controls.fullscreen'])}</button>
+  <button id="overview-toggle" title="${escapeHtml(words['controls.overviewTitle'])}">&#x25A6; ${escapeHtml(words['controls.overview'])}</button>
+  <div id="overview-panel"><div class="ov-header"><span>${escapeHtml(words['controls.slides'])}</span><span id="ov-count"></span></div><div class="ov-body ${sanitizeAttr(presentation.overviewLayout || 'linear')}" id="ov-body"></div></div>
   <div id="laser-dot"></div>
   <canvas id="spotlight-overlay"></canvas>
   <script src="${libUrl('reveal.js', 'dist/reveal.js')}"></script>
@@ -1212,7 +1217,7 @@ ${ADDRESS_GUARD_SCRIPT}${svgLabelsScript(slidesHtml)}
       });
       document.addEventListener('keydown', function(e) { if (e.key === 'Escape') dismissAll(); });
     })();
-${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ''}${scrollingDeck ? SCROLLING_SCRIPT : ''}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ''}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ''}${hasEquations(presentation) ? equationDeckScript() : ''}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasChart(presentation) || hasMusic(presentation) || hasOptics(presentation) ? diagramDeckScript() : ''}${hasMusic(presentation) ? musicDeckScript() : ''}${hasViewers(presentation) ? viewerDeckScript() : ''}${hasPeriodic(presentation) ? periodicDeckScript() : ''}${hasGeometry(presentation) ? geometryDeckScript() : ''}${hasHarmonics(presentation) ? harmonicsDeckScript() : ''}${pollDeckScript(presentation, opts.live, pollMode === 'presenter' ? pollGraphs(presentation) : [])}${(presentation.slides || []).some(s => (s.elements || []).some(el => el.type === 'graph' || el.type === 'model' || el.type === 'molecule')) ? EMBED_SCALE_SCRIPT : ''}
+${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ''}${scrollingDeck ? SCROLLING_SCRIPT : ''}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ''}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ''}${hasEquations(presentation) ? equationDeckScript() : ''}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasChart(presentation) || hasMusic(presentation) || hasOptics(presentation) ? diagramDeckScript() : ''}${hasMusic(presentation) ? musicDeckScript() : ''}${hasViewers(presentation) ? viewerDeckScript() : ''}${hasPeriodic(presentation) ? periodicDeckScript() : ''}${hasGeometry(presentation) ? geometryDeckScript() : ''}${hasHarmonics(presentation) ? harmonicsDeckScript() : ''}${pollDeckScript(presentation, opts.live, pollMode === 'presenter' ? pollGraphs(presentation) : [], words)}${(presentation.slides || []).some(s => (s.elements || []).some(el => el.type === 'graph' || el.type === 'model' || el.type === 'molecule')) ? EMBED_SCALE_SCRIPT : ''}
 
 ${(() => {
   const overviewLayout = presentation.overviewLayout || 'linear'
@@ -1255,7 +1260,7 @@ ${(() => {
           var groups = {};
           var order = [];
           SLIDES.forEach(function(s, i) {
-            var key = s.section || '(No Section)';
+            var key = s.section || ${jsString(words['controls.noSection'])};
             if (!groups[key]) { groups[key] = []; order.push(key); }
             groups[key].push({ meta: s, idx: i, el: slideEls[i] });
           });
@@ -1502,6 +1507,11 @@ function getBackgroundAttrs(bg) {
   return ''
 }
 
+// A string as a single-quoted literal in a page's inline script
+function jsString(str) {
+  return "'" + String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n').replace(/</g, '\\u003c') + "'"
+}
+
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
@@ -1558,7 +1568,9 @@ function getBgPrintStyle(bg, theme, colors = null) {
   return themed
 }
 
-function generatePrintHTML(presentation) {
+function generatePrintHTML(presentation, opts = {}) {
+  const words = viewerWords(opts.locale || 'en')
+  const fill = (text, parts) => text.replace(/\{(\w+)\}/g, (all, name) => (name in parts ? parts[name] : all))
   // Numbers: they're written into pages' scripts and styles
   const slideW = Number(presentation.slideWidth) || 960
   const slideH = Number(presentation.slideHeight) || 540
@@ -1723,7 +1735,7 @@ function generatePrintHTML(presentation) {
         }
         if (el.type === 'poll') {
           const { revealAt } = pollSteps(el)
-          return `<div style="${style}${vis}${globalFont ? `font-family:${cssValue(globalFont)};` : ''}">${pollMarkup(pollModel(el), { state: revealAt && maxIdx >= revealAt ? 'revealed' : 'static', box: pollBox(el) })}</div>`
+          return `<div style="${style}${vis}${globalFont ? `font-family:${cssValue(globalFont)};` : ''}">${pollMarkup(pollModel(el), { state: revealAt && maxIdx >= revealAt ? 'revealed' : 'static', box: pollBox(el), wording: words })}</div>`
         }
         if (el.type === 'raydiagram') {
           // As at this page's step; a scrolling slide's page, all of it
@@ -1758,17 +1770,17 @@ function generatePrintHTML(presentation) {
         if (el.type === 'graph') {
           // Finished: every expression, no controls
           const page = graphFrameAttrs(el, { print: true, rowsOver: presentedPollRows(el, pollTables(presentation)), stability: palette }, graphParts)
-          return `<div style="${style}${vis}"><iframe ${page} style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="Graph"></iframe></div>`
+          return `<div style="${style}${vis}"><iframe ${page} style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="${escapeHtml(words['frames.graph'])}"></iframe></div>`
         }
         if (el.type === 'model') {
           // Drawn for real, held still, so the page prints what the slide shows
           const srcdoc = modelViewerHtml({ ...el, autoRotate: false }, { src: absoluteSrc(el.src), print: true }).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
-          return `<div style="${style}${vis}"><iframe srcdoc="${srcdoc}" style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="3D model"></iframe></div>`
+          return `<div style="${style}${vis}"><iframe srcdoc="${srcdoc}" style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="${escapeHtml(words['frames.model'])}"></iframe></div>`
         }
         if (el.type === 'molecule') {
           // Drawn for real, held still (moleculeViewerHtml stops a spin in print)
           const srcdoc = moleculeViewerHtml(el, { src: absoluteSrc(el.src), print: true }).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
-          return `<div style="${style}${vis}"><iframe srcdoc="${srcdoc}" style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="${escapeHtml(el.name || 'Molecule')}"></iframe></div>`
+          return `<div style="${style}${vis}"><iframe srcdoc="${srcdoc}" style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="${escapeHtml(el.name || words['frames.molecule'])}"></iframe></div>`
         }
         if (el.type === 'code') {
           const lang = el.language || 'plaintext'
@@ -1929,17 +1941,18 @@ function generatePrintHTML(presentation) {
     // The references, last, as the presented deck has them
     ? `\n<div class="slide-page" style="${getBgPrintStyle(null, theme, presentation.themeColors)}font-size:42px;">
       <div style="position:absolute;left:40px;top:30px;width:${slideW - 80}px;height:${slideH - 60}px;overflow:hidden;z-index:1">
-        ${referencesHtml(citations, deckTheme(theme, presentation.themeColors).link, !deckTheme(theme, presentation.themeColors).dark, cssValue(globalFont))}
+        ${referencesHtml(citations, deckTheme(theme, presentation.themeColors).link, !deckTheme(theme, presentation.themeColors).dark, cssValue(globalFont), words['deck.references'])}
       </div>
 </div>`
     : '')
 
-  const title = escapeHtml(presentation.title || 'Presentation')
+  const title = escapeHtml(presentation.title || words['deck.untitled'])
+  const pageCount = totalPages + (citations.entries.length > 0 ? 1 : 0)
   return `<!doctype html>
 <html>
 <head>
   <meta charset="utf-8">
-  <title>${title} — PDF</title>
+  <title>${fill(escapeHtml(words['print.pdfTitle']), { title })}</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&family=Open+Sans:wght@300;400;500;600;700;800&family=Source+Sans+Pro:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700;1,900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Merriweather:wght@300;400;700;900&family=Fira+Code:wght@300;400;500;600;700&family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&family=Jost:wght@300;400;500;600;700;800;900&family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&family=VT323&family=B612+Mono:wght@400;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Barlow:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&family=Geist:wght@300;400;500;600;700;800;900&family=Figtree:wght@300;400;500;600;700;800;900&family=Titillium+Web:ital,wght@0,400;0,600;0,700;1,400&family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Rubik:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Source+Sans+3:wght@300;400;500;600;700;800;900&family=Roboto+Mono:wght@300;400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700;800;900&family=Inconsolata:wght@300;400;500;600;700;800;900&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Asap+Condensed:wght@400;500;600;700;900&family=Nunito+Sans:wght@300;400;500;600;700;800;900&family=Roboto+Condensed:wght@300;400;500;700&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@400..700&family=Lexend:wght@300..800&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Architects+Daughter&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Saira:ital,wdth,wght@0,50..125,100..900;1,50..125,100..900&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=Big+Shoulders+Display:wght@500..900&family=Big+Shoulders+Stencil+Display:wght@600..900&family=Space+Grotesk:wght@300..700&family=Cinzel:wght@400..900&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=M+PLUS+Rounded+1c:wght@300;400;500;700;900&family=Didact+Gothic&family=Questrial&display=swap">
   <link rel="stylesheet" href="${libUrl('latex.js', 'dist/fonts/cmu.css')}">
   <link rel="stylesheet" href="${libUrl('katex', 'dist/katex.min.css')}">
@@ -1984,10 +1997,10 @@ function generatePrintHTML(presentation) {
   <div id="print-bar">
     <div>
       <strong>${title}</strong>
-      <span class="hint"> &nbsp;·&nbsp; ${totalPages + (citations.entries.length > 0 ? 1 : 0)} page${totalPages !== 1 ? 's' : ''} (fragments expanded)
-        &nbsp;·&nbsp; enable <em>Background graphics</em> in print settings</span>
+      <span class="hint"> &nbsp;·&nbsp; ${escapeHtml(fill(words[pageCount === 1 ? 'print.pages.one' : 'print.pages.other'], { n: pageCount }))}
+        &nbsp;·&nbsp; ${fill(escapeHtml(words['print.backgroundHint']), { setting: `<em>${escapeHtml(words['print.backgroundGraphics'])}</em>` })}</span>
     </div>
-    <button onclick="window.print()">Print / Save as PDF</button>
+    <button onclick="window.print()">${escapeHtml(words['print.print'])}</button>
   </div>
 ${pagesHtml}${graphSharedHtml(graphParts)}
   <script src="${libUrl('katex', 'dist/katex.min.js')}"></script>

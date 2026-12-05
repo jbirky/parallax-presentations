@@ -1,0 +1,99 @@
+{
+  "_review": [
+    "*"
+  ],
+  "deck": {
+    "untitled": "Presentación",
+    "references": "Referencias"
+  },
+  "controls": {
+    "fullscreen": "Pantalla completa",
+    "fullscreenTitle": "Pantalla completa (F)",
+    "overview": "Vista general",
+    "overviewTitle": "Vista general de las diapositivas (G)",
+    "slides": "Diapositivas",
+    "noSection": "(Sin sección)"
+  },
+  "frames": {
+    "graph": "Gráfica",
+    "model": "Modelo 3D",
+    "molecule": "Molécula"
+  },
+  "print": {
+    "pdfTitle": "{title} — PDF",
+    "pages": {
+      "one": "{n} página (fragmentos desplegados)",
+      "other": "{n} páginas (fragmentos desplegados)"
+    },
+    "backgroundHint": "activa {setting} en la configuración de impresión",
+    "backgroundGraphics": "Gráficos de fondo",
+    "print": "Imprimir / Guardar como PDF"
+  },
+  "poll": {
+    "next": "Siguiente →",
+    "answer": "Respuesta: {answer}",
+    "answerRange": "Responde con un número del {min} al {max}",
+    "answersWhenClosed": "Las respuestas se muestran al cerrar la votación",
+    "answerWords": "Responde con una palabra o una frase corta",
+    "wordsWhenClosed": "Las palabras se muestran al cerrar la votación",
+    "waitingForWords": "Esperando palabras",
+    "askFromPhone": "Haz preguntas desde tu teléfono durante Live Present",
+    "more": "+ {n} más",
+    "questionsComing": "Las preguntas aparecen aquí a medida que llegan",
+    "marketGame": "Un juego de mercado: el público compra y vende desde sus teléfonos en Live Present",
+    "orders": {
+      "one": "{n} orden recibida",
+      "other": "{n} órdenes recibidas"
+    },
+    "buyersSellers": "{buyers} compradores · {sellers} vendedores",
+    "marketHow": "Los compradores ofrecen un precio; los vendedores piden uno.",
+    "units": "{n} unidades",
+    "demand": "Demanda (ofertas)",
+    "supply": "Oferta (precios pedidos)",
+    "dashed": "Discontinuo: valores y costos reales",
+    "supplyDemand": "Oferta y demanda",
+    "priceLine": "Precio {price}",
+    "equilibrium": "Equilibrio {price}",
+    "answers": {
+      "one": "{n} respuesta",
+      "other": "{n} respuestas"
+    },
+    "average": "promedio {average}",
+    "waiting": "{n} esperando aprobación",
+    "trades": {
+      "one": "{n} transacción",
+      "other": "{n} transacciones"
+    },
+    "tradesOf": {
+      "one": "{n} transacción de {possible} posibles",
+      "other": "{n} transacciones de {possible} posibles"
+    },
+    "gains": "{percent} % de las ganancias posibles",
+    "price": "precio {price}",
+    "noPrice": "sin precio: ninguna oferta alcanzó un precio pedido",
+    "median": "mediana {median}",
+    "questionsLive": "Las preguntas aparecen aquí en Live Present",
+    "onceApproved": "cuando las apruebes",
+    "marketOpen": "El mercado está {state}",
+    "marketClosed": "El mercado está {state}",
+    "ordersLive": "Las órdenes aparecen aquí en Live Present",
+    "votingOpen": "La votación está {state}",
+    "winnerNext": "luego se muestra la ganadora",
+    "pickAll": "elige todas las que correspondan",
+    "votingClosed": "La votación está {state}",
+    "marketOpenWord": "abierto",
+    "marketClosedWord": "cerrado",
+    "votingOpenWord": "abierta",
+    "votingClosedWord": "cerrada",
+    "wordsLive": "Las palabras aparecen aquí en Live Present",
+    "ratingsLive": "Las valoraciones aparecen aquí en Live Present",
+    "winnerSlideNext": "Luego se muestra la diapositiva de la respuesta ganadora",
+    "votesLive": "Los votos aparecen aquí en Live Present",
+    "severalAllowed": "se permiten varias respuestas",
+    "fromTo": "del {min} al {max}",
+    "clickToGo": "Haz clic en una respuesta para ir a su diapositiva",
+    "answerOnPhone": "Responde en tu teléfono: {link}",
+    "scanOrGo": "Escanea o entra en",
+    "waitingForAnswers": "Esperando respuestas"
+  }
+}

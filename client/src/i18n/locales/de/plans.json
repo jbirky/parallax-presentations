@@ -1,0 +1,31 @@
+{
+  "_review": [
+    "*"
+  ],
+  "unlimited": "Unbegrenzt viele Präsentationen",
+  "editable": {
+    "one": "{count} bearbeitbare Präsentation, ältere nur lesbar",
+    "other": "{count} bearbeitbare Präsentationen, ältere nur lesbar"
+  },
+  "storage": "{size} Speicherplatz",
+  "filesUpTo": "Dateien bis {size} pro Datei",
+  "percentOff": "{percent} % Rabatt",
+  "amountOff": "{amount} Rabatt",
+  "forMonths": {
+    "one": "{amount} für {count} Monat",
+    "other": "{amount} für {count} Monate"
+  },
+  "firstTime": "{amount} beim ersten Mal",
+  "by": {
+    "month": "monatlich",
+    "year": "jährlich"
+  },
+  "per": {
+    "month": "{amount} pro Monat",
+    "year": "{amount} pro Jahr"
+  },
+  "perSeat": {
+    "month": "{amount} pro Platz und Monat",
+    "year": "{amount} pro Platz und Jahr"
+  }
+}

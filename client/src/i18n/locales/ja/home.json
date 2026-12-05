@@ -1,0 +1,283 @@
+{
+  "_review": [
+    "*"
+  ],
+  "common": {
+    "untitled": "無題",
+    "loading": "読み込んでいます...",
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "save": "保存",
+    "slideCount": {
+      "one": "スライド {count} 枚",
+      "other": "スライド {count} 枚"
+    }
+  },
+  "header": {
+    "landingTitle": "トップページ",
+    "site": "サイト",
+    "supportTitle": "ヘルプ、問題の報告、サポートのメールアドレス",
+    "support": "サポート",
+    "adminTitle": "登録数、ストレージ、サーバーの使用状況",
+    "admin": "管理",
+    "lightTheme": "ライトテーマに切り替える",
+    "darkTheme": "ダークテーマに切り替える",
+    "teamsTitle": "所属チーム、そのメンバーと招待リンク",
+    "createTeamTitle": "チームを作成して、プレゼンテーションやフォルダーを共有します",
+    "teams": "チーム",
+    "forkTitle": "GitHub リポジトリからプレゼンテーションをインポートします",
+    "fork": "Git からフォーク",
+    "beamerTitle": "LaTeX Beamer のソースからプレゼンテーションを作成します",
+    "beamerTeamTitle": "LaTeX Beamer のソースから {team} にプレゼンテーションを作成します",
+    "fromBeamer": "Beamer から",
+    "newTeamTitle": "{team} の新しいプレゼンテーション",
+    "newPresentation": "新しいプレゼンテーション"
+  },
+  "notes": {
+    "deletion": "アカウントは {date} に削除されます。",
+    "keepAccount": "アカウントを残す",
+    "rewardUntil": "{date} まで Pro をご利用いただけます。{reason}",
+    "rewardThanks": {
+      "one": "あなたの招待リンクから参加した方のおかげです。",
+      "other": "あなたの招待リンクから参加した {count} 人のおかげです。"
+    },
+    "rewardThanksWelcomed": {
+      "one": "あなたの招待リンクから参加した方と、あなた自身が招待を受けたおかげです。",
+      "other": "あなたの招待リンクから参加した {count} 人と、あなた自身が招待を受けたおかげです。"
+    },
+    "rewardGift": "招待リンクから参加した方へのウェルカムギフトです。",
+    "rewardAdds": "新しく招待した方 1 人ごとに {time} 延長されます。",
+    "rewardMonth": "1 か月",
+    "rewardDays": {
+      "one": "{count} 日",
+      "other": "{count} 日"
+    },
+    "gotIt": "OK",
+    "surveyLabel": "あなたについて",
+    "survey": "<b>Parallax づくりにご協力ください。</b>あなたについて少し教えてください。任意の質問が 4 つで、1 分もかかりません。",
+    "answer": "回答する",
+    "teamWaiting": "ありがとうございます。チームを準備しています。数秒でここに表示されます。",
+    "teamSlow": "お支払いは完了しましたが、チームがまだ表示されていません。1 分ほどしてから再読み込みしてください。それでも表示されない場合は {email} までメールでお問い合わせください。"
+  },
+  "limit": {
+    "note": {
+      "one": "{plan} プランでは、新しい順に {count} 件のプレゼンテーションを編集できます。",
+      "other": "{plan} プランでは、新しい順に {count} 件のプレゼンテーションを編集できます。"
+    },
+    "locked": {
+      "one": "それより古い {count} 件は閲覧のみです。開く、発表する、共有する、コピーすることはできます。",
+      "other": "それより古い {count} 件は閲覧のみです。開く、発表する、共有する、コピーすることはできます。"
+    },
+    "newOne": "新しく作成すると、最も古いものが閲覧のみになります。",
+    "seePlans": "プランを見る",
+    "confirm": {
+      "one": "{plan} プランでは、新しい順に {count} 件のプレゼンテーションを編集できます。さらに作成すると {which} が閲覧のみになります。開く、発表する、共有する、コピーすることはできます。",
+      "other": "{plan} プランでは、新しい順に {count} 件のプレゼンテーションを編集できます。さらに作成すると {which} が閲覧のみになります。開く、発表する、共有する、コピーすることはできます。"
+    },
+    "quoted": "「{title}」",
+    "oldest": "編集できる中で最も古いプレゼンテーション"
+  },
+  "sidebar": {
+    "label": "プレゼンテーション",
+    "myPresentations": "マイプレゼンテーション",
+    "teams": "チーム"
+  },
+  "decks": {
+    "heading": "マイプレゼンテーション",
+    "rootName": "マイプレゼンテーション",
+    "emptyText": "最初のプレゼンテーションを作成して始めましょう",
+    "sharedWithYou": "共有されたもの",
+    "owner": "所有者"
+  },
+  "card": {
+    "ownedBy": "所有者：{name}",
+    "by": "作成者：{name}",
+    "inFolder": "{folder} 内",
+    "lockedShared": "所有者のプランの上限を超えています。開いて発表することはできますが、編集はできません",
+    "lockedOwn": "プランの上限を超えています。開く、発表する、共有する、コピーすることはできますが、編集はできません。編集するには、アップグレードするか、新しいプレゼンテーションを削除してください。",
+    "readOnly": "閲覧のみ"
+  },
+  "deckMenu": {
+    "view": "表示",
+    "edit": "編集",
+    "move": "移動",
+    "leave": "退出",
+    "editableCopy": "編集できるコピーを作成",
+    "duplicate": "複製",
+    "saveTeamTemplate": "チームのテンプレートとして保存",
+    "delete": "削除",
+    "deleteConfirm": "このプレゼンテーションを削除しますか？元に戻すことはできません。",
+    "leaveConfirm": "「{title}」から退出しますか？{owner}から再び招待されない限り、開けなくなります。",
+    "theOwner": "所有者"
+  },
+  "templates": {
+    "heading": "マイテンプレート",
+    "newTemplate": "新しいテンプレート",
+    "untitled": "無題のテンプレート",
+    "edit": "テンプレートを編集",
+    "use": "テンプレートを使う",
+    "delete": "テンプレートを削除",
+    "deleteConfirm": "このテンプレートを削除しますか？",
+    "starterTitle": "テンプレートのタイトル",
+    "starterText": "このテンプレートを編集してください"
+  },
+  "teamTemplate": {
+    "prompt": "チームのテンプレートの名前",
+    "defaultName": "{title}（テンプレート）",
+    "saved": "「{title}」をチームのテンプレートに保存しました。使うには、チーム内でプレゼンテーションを新しく作成してください。",
+    "deleteConfirm": "チームのテンプレート「{title}」を削除しますか？そこから作成したプレゼンテーションは残ります。",
+    "title": "チームのテンプレート",
+    "titleFrom": "チームのテンプレート（{name} 作成）",
+    "label": "チームのテンプレート",
+    "deleteTitle": "チームのテンプレート「{title}」を削除",
+    "deleteLabel": "チームのテンプレート {title} を削除"
+  },
+  "create": {
+    "title": "新しいプレゼンテーション",
+    "inPlace": "{name} に新しいプレゼンテーション",
+    "theTeam": "チーム",
+    "theFolder": "フォルダー",
+    "titleLabel": "タイトル",
+    "titlePlaceholder": "マイプレゼンテーション",
+    "startFrom": "元にするもの",
+    "blank": "白紙",
+    "theme": "テーマ",
+    "transition": "切り替え効果",
+    "transitions": {
+      "none": "なし",
+      "fade": "フェード",
+      "slide": "スライド",
+      "convex": "凸面",
+      "concave": "凹面",
+      "zoom": "ズーム"
+    },
+    "creating": "作成しています...",
+    "create": "作成"
+  },
+  "fork": {
+    "title": "GitHub からフォーク",
+    "intro": "Parallax からエクスポートされた GitHub リポジトリから、プレゼンテーションをインポートします。",
+    "repoUrl": "リポジトリの URL",
+    "scanning": "スキャンしています...",
+    "browse": "参照",
+    "found": {
+      "one": "<repo>{repo}</repo> にプレゼンテーションが {count} 件見つかりました",
+      "other": "<repo>{repo}</repo> にプレゼンテーションが {count} 件見つかりました"
+    },
+    "forking": "フォークしています...",
+    "fork": "フォーク",
+    "noneFound": "このリポジトリにプレゼンテーションは見つかりませんでした。",
+    "browseFailed": "リポジトリを参照できませんでした",
+    "failed": "フォークできませんでした"
+  },
+  "uploads": {
+    "storage": "ストレージ",
+    "title": "アップロードしたファイル",
+    "count": {
+      "one": "（{count} ファイル）",
+      "other": "（{count} ファイル）"
+    },
+    "filter": "名前、種類、プレゼンテーションで絞り込み...",
+    "clear": "クリア",
+    "none": "アップロードしたファイルはまだありません。",
+    "noMatch": "条件に一致するファイルはありません。",
+    "file": "ファイル",
+    "presentation": "プレゼンテーション",
+    "size": "サイズ",
+    "date": "日付",
+    "delete": "ファイルを削除",
+    "deleteConfirm": "このファイルを削除しますか？プレゼンテーションで使われている場合、その画像やメディアは表示されなくなります。",
+    "deleteFailed": "削除できませんでした：{message}",
+    "unknownError": "不明なエラー"
+  },
+  "billing": {
+    "title": "サブスクリプション",
+    "currentPlan": "現在のプラン",
+    "cancelsOn": "{date} に解約",
+    "renewsOn": "{date} に更新",
+    "usage": "使用状況",
+    "presentations": "プレゼンテーション",
+    "storage": "ストレージ",
+    "educationPrice": "教育価格：{domain} のアドレスで {discount}。お支払い時に差し引かれます。",
+    "upgrade": "{plan} にアップグレード：{price}",
+    "yearly": "年払い",
+    "monthly": "月払い",
+    "educationHint": "学生・教育者は {discount} になります。学校のメールアドレスをアカウントに追加し（プロフィール画像 › Manage account › Email addresses）、確認を済ませてから、ここに戻ってください。",
+    "promoCode": "プロモーションコードをお持ちの場合は、お支払い時に入力できます。",
+    "resume": "サブスクリプションを再開",
+    "cancelRenewal": "更新を停止",
+    "manageTitle": "カード、請求書、月払い・年払いの変更は Stripe で",
+    "manage": "お支払いを管理",
+    "checkoutFailed": "お支払いを開始できませんでした",
+    "cancelConfirm": "{plan} のサブスクリプションを解約しますか？請求期間の終わりまでは引き続きご利用いただけます。",
+    "cancelFailed": "解約できませんでした",
+    "portalFailed": "お支払いのページを開けませんでした",
+    "resumeFailed": "再開できませんでした"
+  },
+  "browser": {
+    "folders": "フォルダー",
+    "rename": "名前を変更",
+    "renameLabel": "{name} の名前を変更",
+    "deleteFolder": "フォルダーを削除",
+    "deleteLabel": "{name} を削除",
+    "deleteConfirm": "フォルダー「{name}」を削除しますか？中身は {place} に移動します。",
+    "quoted": "「{name}」",
+    "folderName": "フォルダーの名前",
+    "newFolder": "新しいフォルダー",
+    "newFolderName": "新しいフォルダーの名前",
+    "showAs": "表示形式",
+    "tiles": "タイル",
+    "list": "リスト",
+    "name": "名前",
+    "slides": "スライド",
+    "modified": "更新日時",
+    "actions": "操作",
+    "newPresentation": "新しいプレゼンテーション",
+    "newPresentationTile": "新しいプレゼンテーション",
+    "items": {
+      "one": "{count} 項目",
+      "other": "{count} 項目"
+    },
+    "open": "{name} を開く",
+    "emptyFolder": "このフォルダーは空です",
+    "empty": "プレゼンテーションはまだありません"
+  },
+  "team": {
+    "lapsed": "このチームのサブスクリプションは終了したため、プレゼンテーションを開いて発表することはできますが、変更はできません。",
+    "madeBy": "作成者",
+    "empty": "チームのプレゼンテーションはまだありません",
+    "emptyText": "ここで作成するか、自分のプレゼンテーションをカードから移動してください。",
+    "usedOf": "{limit} 中 {used} 使用",
+    "used": "{used} 使用",
+    "viewer": " · あなたは閲覧者です。開いて発表することはできますが、変更はできません",
+    "members": "メンバー"
+  },
+  "moveDialog": {
+    "title": "「{title}」を移動",
+    "to": "移動先",
+    "personal": "マイプレゼンテーション",
+    "folder": "フォルダー",
+    "noFolder": "フォルダーなし",
+    "loading": "読み込んでいます…",
+    "stays": "選んだフォルダーの中で、今の場所に残ります。",
+    "becomesYours": "あなたのものになります。チームから外れ、ファイルはあなたのストレージとプランに計上されます。",
+    "leavesTeam": "チームから外れます。ファイルはあなたのストレージとプランに計上されます。",
+    "toTeam": "{team} の全員が開けるようになり、ファイルはチームのストレージに計上されます。",
+    "theTeam": "チーム",
+    "moving": "移動しています…",
+    "move": "移動"
+  },
+  "themes": {
+    "sampleTitle": "プレゼンテーションのタイトル",
+    "sampleSubtitle": "サブタイトル",
+    "label": "テーマ",
+    "dark": "{name}（ダーク）",
+    "light": "{name}（ライト）",
+    "panel": "テーマ",
+    "close": "テーマを閉じる",
+    "colors": "色",
+    "text": "テキスト",
+    "hint": "独自の背景を持たないすべてのスライドの、ページ・テキスト・見出しの色です。Bauhaus と Pixel は独自のフォントと見た目も加えます。マウスを重ねると何が加わるか確認できます。Settings › Font または Text タブで選んだフォントが優先されます。",
+    "customize": "色をカスタマイズ"
+  }
+}

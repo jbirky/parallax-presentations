@@ -12,11 +12,14 @@
 import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
 import { api } from '../utils/api'
+import { useT, Trans } from '../i18n'
 
 const isCloud = import.meta.env.VITE_PARALLAX_MODE === 'cloud'
 const GITHUB_NEW_ISSUE = 'https://github.com/jbirky/parallax-presentations/issues/new'
 const OPEN_EVENT = 'parallax:report-problem'
 
+// The kinds of problem: ids, and their English names for the admin's list
+// and the GitHub issue (the dialog says them as account.report.categories.<id>)
 export const CATEGORIES = [
   ['bug', 'Something doesn’t work'],
   ['presenting', 'Presenting'],
@@ -47,7 +50,8 @@ export function reportContext() {
   }
 }
 
-// A new GitHub issue, filled in, for the self-hosted and desktop apps
+// A new GitHub issue, filled in, for the self-hosted and desktop apps: in
+// English, for the project's maintainers
 export function githubIssueUrl({ category, title, body, expected, crash }, context = reportContext()) {
   const label = CATEGORIES.find(([id]) => id === category)?.[1] || 'Something else'
   const parts = [
@@ -63,8 +67,9 @@ export function githubIssueUrl({ category, title, body, expected, crash }, conte
 }
 
 export function ReportProblemDialog({ crash = null, onClose, signedIn = true }) {
+  const t = useT()
   const [category, setCategory] = useState('bug')
-  const [title, setTitle] = useState(crash?.message ? 'The app stopped with an error' : '')
+  const [title, setTitle] = useState(crash?.message ? t('account.report.crashTitle') : '')
   const [body, setBody] = useState('')
   const [expected, setExpected] = useState('')
   const [email, setEmail] = useState('')
@@ -80,7 +85,7 @@ export function ReportProblemDialog({ crash = null, onClose, signedIn = true }) 
 
   const submit = async e => {
     e.preventDefault()
-    if (!title.trim()) { setError('Say in a few words what went wrong.'); return }
+    if (!title.trim()) { setError(t('account.report.needTitle')); return }
     setError('')
     if (!isCloud) {
       globalThis.open(githubIssueUrl({ category, title: title.trim(), body, expected, crash }), '_blank', 'noopener')
@@ -106,60 +111,60 @@ export function ReportProblemDialog({ crash = null, onClose, signedIn = true }) 
       <div className="modal report-problem" role="dialog" aria-labelledby="report-problem-title" onClick={e => e.stopPropagation()}
         style={{ maxWidth: 520, width: '92vw', maxHeight: 'calc(100vh - 48px)', overflowY: 'auto' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 12 }}>
-          <h2 id="report-problem-title" style={{ margin: 0 }}>{sent ? 'Thanks for the report' : 'Report a problem'}</h2>
-          <button type="button" className="btn-icon" onClick={onClose} title="Close" aria-label="Close"><X size={16} /></button>
+          <h2 id="report-problem-title" style={{ margin: 0 }}>{sent ? t('account.report.thanks') : t('account.report.title')}</h2>
+          <button type="button" className="btn-icon" onClick={onClose} title={t('account.report.close')} aria-label={t('account.report.close')}><X size={16} /></button>
         </div>
         {sent ? (
           <>
             <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }} role="status">
-              It’s report #{sent.id}. We read every one{signedIn || email ? ', and may write back by email' : ''}.
-              For anything urgent, write to <a href="mailto:support@parallax-presentations.com">support@parallax-presentations.com</a>.
+              {t(signedIn || email ? 'account.report.sentReply' : 'account.report.sent', { id: sent.id })}{' '}
+              <Trans k="account.report.urgent" vars={{ email: 'support@parallax-presentations.com' }} components={{ link: <a href="mailto:support@parallax-presentations.com" /> }} />
             </p>
-            <div className="modal-footer"><button type="button" className="btn btn-primary" onClick={onClose} autoFocus>Done</button></div>
+            <div className="modal-footer"><button type="button" className="btn btn-primary" onClick={onClose} autoFocus>{t('account.report.done')}</button></div>
           </>
         ) : (
           <form onSubmit={submit} noValidate>
             {crash?.message && (
               <p style={{ fontSize: 12, color: 'var(--text-muted)', margin: '0 0 14px', lineHeight: 1.5 }}>
-                The error is attached: <code style={{ wordBreak: 'break-word' }}>{crash.message}</code>
+                {t('account.report.errorAttached')} <code style={{ wordBreak: 'break-word' }}>{crash.message}</code>
               </p>
             )}
             <div className="form-group">
-              <label htmlFor="report-category">What kind of problem?</label>
+              <label htmlFor="report-category">{t('account.report.kind')}</label>
               <select id="report-category" className="form-select" value={category} onChange={e => setCategory(e.target.value)}>
-                {CATEGORIES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+                {CATEGORIES.map(([id]) => <option key={id} value={id}>{t(`account.report.categories.${id}`)}</option>)}
               </select>
             </div>
             <div className="form-group">
-              <label htmlFor="report-title">In a few words</label>
+              <label htmlFor="report-title">{t('account.report.inFewWords')}</label>
               <input id="report-title" className="form-input" value={title} maxLength={200} autoFocus={!crash}
-                onChange={e => setTitle(e.target.value)} placeholder="e.g. The graph disappears after undo" />
+                onChange={e => setTitle(e.target.value)} placeholder={t('account.report.titlePlaceholder')} />
             </div>
             <div className="form-group">
-              <label htmlFor="report-body">What happened? What were you doing just before?</label>
+              <label htmlFor="report-body">{t('account.report.what')}</label>
               <textarea id="report-body" className="form-input" rows={5} maxLength={5000} value={body} autoFocus={!!crash}
                 onChange={e => setBody(e.target.value)} style={{ resize: 'vertical' }} />
             </div>
             <div className="form-group">
-              <label htmlFor="report-expected">What did you expect? <span style={{ color: 'var(--text-muted)' }}>(optional)</span></label>
+              <label htmlFor="report-expected">{t('account.report.expected')} <span style={{ color: 'var(--text-muted)' }}>{t('account.report.optional')}</span></label>
               <textarea id="report-expected" className="form-input" rows={2} maxLength={2000} value={expected}
                 onChange={e => setExpected(e.target.value)} style={{ resize: 'vertical' }} />
             </div>
             {isCloud && !signedIn && (
               <div className="form-group">
-                <label htmlFor="report-email">Your email, if you’d like an answer <span style={{ color: 'var(--text-muted)' }}>(optional)</span></label>
+                <label htmlFor="report-email">{t('account.report.email')} <span style={{ color: 'var(--text-muted)' }}>{t('account.report.optional')}</span></label>
                 <input id="report-email" type="email" className="form-input" value={email} maxLength={254} onChange={e => setEmail(e.target.value)} />
               </div>
             )}
             <p style={{ fontSize: 12, color: 'var(--text-muted)', margin: 0, lineHeight: 1.5 }}>
               {isCloud
-                ? 'Sent with the page you’re on, the presentation open, your browser and window size. Not your slides’ content.'
-                : 'Opens a new issue on GitHub, filled in with this and your browser and window size, for you to check before posting. GitHub issues are public.'}
+                ? t('account.report.cloudNote')
+                : t('account.report.githubNote')}
             </p>
             {error && <p role="alert" style={{ color: 'var(--danger, #ef4444)', fontSize: 13, margin: '10px 0 0' }}>{error}</p>}
             <div className="modal-footer">
-              <button type="button" className="btn btn-secondary" onClick={onClose}>Cancel</button>
-              <button type="submit" className="btn btn-primary" disabled={sending}>{sending ? 'Sending…' : isCloud ? 'Send report' : 'Open on GitHub'}</button>
+              <button type="button" className="btn btn-secondary" onClick={onClose}>{t('account.report.cancel')}</button>
+              <button type="submit" className="btn btn-primary" disabled={sending}>{sending ? t('account.report.sending') : isCloud ? t('account.report.send') : t('account.report.openGithub')}</button>
             </div>
           </form>
         )}

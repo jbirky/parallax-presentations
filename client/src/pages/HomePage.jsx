@@ -8,7 +8,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Plus, Pencil, Trash2, Presentation, Copy, Sun, Moon, Layout, ExternalLink, Gauge, GitFork, Loader, HardDrive, File, Image, Film, Music, FileText, ChevronDown, ChevronUp, Search, LogOut, LifeBuoy, FileCode, Users, User, Eye, FolderInput, LayoutTemplate, X, Lock, Bot, Database, Bug } from 'lucide-react'
 import { openReportProblem } from '../components/ReportProblem'
 import { api } from '../utils/api'
-import { useAccountLocale } from '../i18n'
+import { useAccountLocale, useI18n, Trans } from '../i18n'
 import { formatSize, planSummary, priceText, discountedPrice, discountText } from '../utils/plans'
 
 import AccountMenu from '../components/AccountMenu'
@@ -39,10 +39,10 @@ function hideRewardNote(until) {
 
 const TRANSITIONS = ['none', 'fade', 'slide', 'convex', 'concave', 'zoom']
 
-function formatDate(dateStr) {
+function formatDate(dateStr, locale) {
   if (!dateStr) return ''
   const date = new Date(dateStr)
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+  return date.toLocaleDateString(locale, { month: 'short', day: 'numeric', year: 'numeric' })
 }
 
 function formatBytes(bytes) {
@@ -66,6 +66,9 @@ function slugify(str) {
 }
 
 export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) {
+  const { t, locale } = useI18n()
+  const untitled = t('home.common.untitled')
+  const slides = count => t('home.common.slideCount', { count })
   // The dashboard's graph paper (index.css, .home-main) shifted to meet the
   // first row of tiles' edges, whatever is above it
   const mainRef = useRef(null)
@@ -204,8 +207,8 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
       .filter(p => !p.teamId && p.role !== 'editor' && !p.locked)
       .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
     const next = editable[n - 1]
-    const which = next ? `“${next.title || 'Untitled'}”` : 'your oldest editable presentation'
-    return window.confirm(`The ${planInfo.planName} plan keeps your ${n} newest presentation${n === 1 ? '' : 's'} editable. Making another makes ${which} read-only: you can still open, present, share and copy it.`)
+    const which = next ? t('home.limit.quoted', { title: next.title || untitled }) : t('home.limit.oldest')
+    return window.confirm(t('home.limit.confirm', { count: n, plan: planInfo.planName, which }))
   }
 
   const [showForkModal, setShowForkModal] = useState(false)
@@ -224,12 +227,12 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
     try {
       const result = await api.browseGitRepo(forkUrl)
       if (result.presentations.length === 0) {
-        setForkError('No presentations found in this repository.')
+        setForkError(t('home.fork.noneFound'))
       } else {
         setForkBrowseResult(result)
       }
     } catch (err) {
-      setForkError(err.message || 'Failed to browse repository')
+      setForkError(err.message || t('home.fork.browseFailed'))
     } finally {
       setForkBrowsing(false)
     }
@@ -249,7 +252,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
       setForkingFolder(null)
       onOpen(pres.id, false, pres.title)
     } catch (err) {
-      setForkError(err.message || 'Fork failed')
+      setForkError(err.message || t('home.fork.failed'))
       setForkingFolder(null)
     }
   }
@@ -262,14 +265,14 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
   }
 
   async function handleDeleteUpload(uploadId) {
-    if (!confirm('Delete this file? If it\'s used in a presentation, the image/media will break.')) return
+    if (!confirm(t('home.uploads.deleteConfirm'))) return
     setDeletingUploadId(uploadId)
     try {
       await api.deleteUpload(uploadId)
       setUploads(prev => prev.filter(u => u.id !== uploadId))
       if (isCloud) api.getMe().then(setPlanInfo).catch(() => {})
     } catch (err) {
-      alert('Failed to delete: ' + (err.message || 'Unknown error'))
+      alert(t('home.uploads.deleteFailed', { message: err.message || t('home.uploads.unknownError') }))
     } finally {
       setDeletingUploadId(null)
     }
@@ -317,17 +320,17 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
       const data = await api.createCheckout(planId, priceId)
       if (data.url) window.location.href = data.url
     } catch (err) {
-      alert(err.message || 'Could not start checkout')
+      alert(err.message || t('home.billing.checkoutFailed'))
     }
   }
 
   async function handleCancelSubscription() {
-    if (!confirm(`Cancel your ${planInfo?.planName || ''} subscription? You'll keep access until the end of your billing period.`)) return
+    if (!confirm(t('home.billing.cancelConfirm', { plan: planInfo?.planName || '' }))) return
     try {
       const result = await api.cancelSubscription()
       setBillingStatus(prev => ({ ...prev, cancelAtPeriodEnd: true, currentPeriodEnd: result.cancelAt }))
     } catch (err) {
-      alert(err.message || 'Failed to cancel')
+      alert(err.message || t('home.billing.cancelFailed'))
     }
   }
 
@@ -335,10 +338,10 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
   async function handleManageBilling() {
     try {
       const { url, error } = await api.createPortal()
-      if (!url) throw new Error(error || 'Could not open billing')
+      if (!url) throw new Error(error || t('home.billing.portalFailed'))
       window.location.assign(url)
     } catch (err) {
-      alert(err.message || 'Could not open billing')
+      alert(err.message || t('home.billing.portalFailed'))
     }
   }
 
@@ -347,7 +350,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
       await api.resumeSubscription()
       setBillingStatus(prev => ({ ...prev, cancelAtPeriodEnd: false }))
     } catch (err) {
-      alert(err.message || 'Failed to resume')
+      alert(err.message || t('home.billing.resumeFailed'))
     }
   }
 
@@ -449,7 +452,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
 
   async function handleDelete(e, id, reload) {
     e.stopPropagation()
-    if (!confirm('Delete this presentation? This cannot be undone.')) return
+    if (!confirm(t('home.deckMenu.deleteConfirm'))) return
     try {
       await api.deletePresentation(id)
       if (reload) reload()
@@ -461,7 +464,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
 
   async function handleLeave(e, pres) {
     e.stopPropagation()
-    if (!confirm(`Leave “${pres.title || 'Untitled'}”? You won't be able to open it again unless ${pres.ownerName || 'the owner'} invites you.`)) return
+    if (!confirm(t('home.deckMenu.leaveConfirm', { title: pres.title || untitled, owner: pres.ownerName || t('home.deckMenu.theOwner') }))) return
     try {
       const { you } = await api.getCollaborators(pres.id)
       await api.removeCollaborator(pres.id, you)
@@ -473,7 +476,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
 
   async function handleDeleteTemplate(e, id) {
     e.stopPropagation()
-    if (!confirm('Delete this template?')) return
+    if (!confirm(t('home.templates.deleteConfirm'))) return
     try {
       await api.deleteTemplate(id)
       setTemplates(prev => prev.filter(t => t.id !== id))
@@ -485,7 +488,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
   async function handleCreateTemplate() {
     try {
       const template = await api.createTemplate({
-        title: 'New Template',
+        title: t('home.templates.newTemplate'),
         theme: 'black',
         transition: 'slide',
         slides: [
@@ -495,7 +498,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
               id: crypto.randomUUID(),
               type: 'text',
               x: 80, y: 160, width: 800, height: 220, zIndex: 1,
-              content: '<h2 style="text-align: center">Template Title</h2><p style="text-align: center">Edit this template</p>'
+              content: `<h2 style="text-align: center">${t('home.templates.starterTitle')}</h2><p style="text-align: center">${t('home.templates.starterText')}</p>`
             }],
             notes: '',
             background: { type: 'color', color: '#1e1e2e' }
@@ -537,20 +540,20 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
       <>
         <button
           className="btn-icon"
-          title={viewOnly ? 'View' : 'Edit'}
+          title={viewOnly ? t('home.deckMenu.view') : t('home.deckMenu.edit')}
           onClick={(e) => { e.stopPropagation(); onOpen(pres.id, false, pres.title) }}
         >
           {viewOnly ? <Eye size={14} /> : <Pencil size={14} />}
         </button>
         {canMoveDeck(pres) && (
-          <button className="btn-icon" title="Move" onClick={move}>
+          <button className="btn-icon" title={t('home.deckMenu.move')} onClick={move}>
             <FolderInput size={14} />
           </button>
         )}
         {shared ? (
           <button
             className="btn-icon"
-            title="Leave"
+            title={t('home.deckMenu.leave')}
             onClick={(e) => handleLeave(e, pres)}
             style={{ color: 'var(--danger)' }}
           >
@@ -561,7 +564,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
             {pres.role !== 'viewer' && (
               <button
                 className="btn-icon"
-                title={pres.locked ? 'Make an editable copy' : 'Duplicate'}
+                title={pres.locked ? t('home.deckMenu.editableCopy') : t('home.deckMenu.duplicate')}
                 onClick={(e) => handleDuplicate(e, pres.id, reload)}
               >
                 <Copy size={14} />
@@ -570,7 +573,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
             {inTeam && !viewOnly && (
               <button
                 className="btn-icon"
-                title="Save as team template"
+                title={t('home.deckMenu.saveTeamTemplate')}
                 onClick={(e) => handleSaveTeamTemplate(e, pres)}
               >
                 <LayoutTemplate size={14} />
@@ -579,7 +582,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
             {canDelete && (
               <button
                 className="btn-icon"
-                title="Delete"
+                title={t('home.deckMenu.delete')}
                 onClick={(e) => handleDelete(e, pres.id, reload)}
                 style={{ color: 'var(--danger)' }}
               >
@@ -627,19 +630,19 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
             )}
         </div>
         <div className="card-info">
-          <h3>{pres.title || 'Untitled'}</h3>
-          <p>{pres.slideCount} slide{pres.slideCount !== 1 ? 's' : ''} &middot; {formatDate(pres.updatedAt)}</p>
+          <h3>{pres.title || untitled}</h3>
+          <p>{slides(pres.slideCount)} &middot; {formatDate(pres.updatedAt, locale)}</p>
           {shared && pres.ownerName && (
-            <p style={{ fontSize: 11, margin: '2px 0 0' }}>Owned by {pres.ownerName}</p>
+            <p style={{ fontSize: 11, margin: '2px 0 0' }}>{t('home.card.ownedBy', { name: pres.ownerName })}</p>
           )}
           {inTeam && (pres.creatorName || pres.folderName) && (
             <p style={{ fontSize: 11, margin: '2px 0 0' }}>
-              {pres.creatorName && `By ${pres.creatorName}`}{pres.creatorName && pres.folderName && ' · '}{pres.folderName && `in ${pres.folderName}`}
+              {pres.creatorName && t('home.card.by', { name: pres.creatorName })}{pres.creatorName && pres.folderName && ' · '}{pres.folderName && t('home.card.inFolder', { folder: pres.folderName })}
             </p>
           )}
           {pres.locked && (
-            <p className="card-locked" title={shared ? 'Past its owner’s plan’s limit: it can be opened and presented, not edited' : 'Past your plan’s limit: it can be opened, presented, shared and copied, not edited. Upgrade, or delete a newer presentation, to edit it.'}>
-              <Lock size={11} /> Read-only
+            <p className="card-locked" title={shared ? t('home.card.lockedShared') : t('home.card.lockedOwn')}>
+              <Lock size={11} /> {t('home.card.readOnly')}
             </p>
           )}
         </div>
@@ -663,18 +666,18 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
   // the team to start from
   async function handleSaveTeamTemplate(e, pres) {
     e.stopPropagation()
-    const title = window.prompt('Name the team template', `${pres.title || 'Untitled'} (template)`)
+    const title = window.prompt(t('home.teamTemplate.prompt'), t('home.teamTemplate.defaultName', { title: pres.title || untitled }))
     if (!title || !title.trim()) return
     try {
       await api.saveTeamTemplate(pres.teamId, pres.id, title.trim())
-      alert(`Saved “${title.trim()}” to the team’s templates. Start a presentation in the team to use it.`)
+      alert(t('home.teamTemplate.saved', { title: title.trim() }))
     } catch (err) {
       alert(err.message)
     }
   }
 
   async function handleDeleteTeamTemplate(tmpl) {
-    if (!window.confirm(`Delete the team template “${tmpl.title}”? Presentations made from it are kept.`)) return
+    if (!window.confirm(t('home.teamTemplate.deleteConfirm', { title: tmpl.title }))) return
     try {
       await api.deleteTeamTemplate(tmpl.teamId, tmpl.id)
       setTeamTemplates(list => (list || []).filter(t => t.id !== tmpl.id))
@@ -687,7 +690,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
   if (initialSlug && !slugConsumed.current) {
     return (
       <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-primary, #0f0f1a)', color: 'var(--text-muted, #888)' }}>
-        Loading...
+        {t('home.common.loading')}
       </div>
     )
   }
@@ -697,17 +700,17 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
       <div className="home-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <h1 className="home-logo"><Wordmark id="home" ink="var(--text-primary)" /><BetaBadge /></h1>
-          <a href="/" target="_blank" rel="noopener noreferrer" title="Landing page" className="home-link">
-            <ExternalLink size={12} /> Site
+          <a href="/" target="_blank" rel="noopener noreferrer" title={t('home.header.landingTitle')} className="home-link">
+            <ExternalLink size={12} /> {t('home.header.site')}
           </a>
           {isCloud && (
-            <a href="/support" target="_blank" rel="noopener noreferrer" title="Help, reporting a problem, and the support email" className="home-link">
-              <LifeBuoy size={12} /> Support
+            <a href="/support" target="_blank" rel="noopener noreferrer" title={t('home.header.supportTitle')} className="home-link">
+              <LifeBuoy size={12} /> {t('home.header.support')}
             </a>
           )}
           {planInfo?.isAdmin && (
-            <a href="/admin" title="Sign-ups, storage and server usage" className="home-link">
-              <Gauge size={12} /> Admin
+            <a href="/admin" title={t('home.header.adminTitle')} className="home-link">
+              <Gauge size={12} /> {t('home.header.admin')}
             </a>
           )}
         </div>
@@ -715,47 +718,47 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
           <button
             className="btn btn-secondary"
             onClick={onToggleTheme}
-            title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={theme === 'dark' ? t('home.header.lightTheme') : t('home.header.darkTheme')}
             style={{ padding: '6px 10px' }}
           >
             {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
           </button>
           {(teams.length > 0 || planInfo?.billing) && (
             <button className="btn btn-secondary" onClick={() => setTeamsOpen(true)}
-              title={teams.length ? 'Your teams, their members and invite links' : 'Create a team to share presentations and folders'}
+              title={teams.length ? t('home.header.teamsTitle') : t('home.header.createTeamTitle')}
               style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <Users size={15} />
-              {teams.length === 1 ? teams[0].name : 'Teams'}
+              {teams.length === 1 ? teams[0].name : t('home.header.teams')}
             </button>
           )}
           {!team && (
             <button className="btn btn-secondary" onClick={() => { setShowForkModal(true); setForkUrl(''); setForkBrowseResult(null); setForkError('') }}
-              title="Import a presentation from a GitHub repository"
+              title={t('home.header.forkTitle')}
               style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <GitFork size={15} />
-              Fork from Git
+              {t('home.header.fork')}
             </button>
           )}
           {(!team || canAddToTeam) && (<>
             <button className="btn btn-secondary" onClick={() => setShowBeamerModal(true)}
-              title={team ? `Make a presentation in ${team.name} from LaTeX Beamer source` : 'Make a presentation from LaTeX Beamer source'}
+              title={team ? t('home.header.beamerTeamTitle', { team: team.name }) : t('home.header.beamerTitle')}
               style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <FileCode size={15} />
-              From Beamer
+              {t('home.header.fromBeamer')}
             </button>
             <button className="btn btn-primary" onClick={() => handleOpenModal()}
-              title={team ? `A new presentation in ${team.name}` : ''}>
+              title={team ? t('home.header.newTeamTitle', { team: team.name }) : ''}>
               <Plus size={16} />
-              New Presentation
+              {t('home.header.newPresentation')}
             </button>
           </>)}
           {isCloud && (
-            <AccountMenu onOpenAccount={() => setAccount(true)} items={[
-              ...(planInfo?.billing ? [{ label: 'Manage subscription', icon: <span style={{ fontSize: 14 }}>&#x2699;</span>, onClick: openBillingModal }] : []),
-              { label: 'About you', icon: <User size={14} />, onClick: () => setSurvey('edit') },
-              { label: 'AI access', icon: <Bot size={14} />, onClick: () => setAiAccess(true) },
-              { label: 'Your data', icon: <Database size={14} />, onClick: () => setAccountData(true) },
-              { label: 'Report a problem', icon: <Bug size={14} />, onClick: () => openReportProblem() },
+            <AccountMenu onOpenAccount={() => setAccount(true)} onLanguage={api.setAccountLocale} items={[
+              ...(planInfo?.billing ? [{ label: t('account.menu.manageSubscription'), icon: <span style={{ fontSize: 14 }}>&#x2699;</span>, onClick: openBillingModal }] : []),
+              { label: t('account.menu.aboutYou'), icon: <User size={14} />, onClick: () => setSurvey('edit') },
+              { label: t('account.menu.aiAccess'), icon: <Bot size={14} />, onClick: () => setAiAccess(true) },
+              { label: t('account.menu.yourData'), icon: <Database size={14} />, onClick: () => setAccountData(true) },
+              { label: t('account.menu.reportProblem'), icon: <Bug size={14} />, onClick: () => openReportProblem() },
             ]} />
           )}
         </div>
@@ -765,44 +768,47 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
        {/* An account its owner asked to delete, until the date or they keep it */}
        {isCloud && planInfo?.deletionScheduledAt && (
          <div className="home-note" role="status">
-           Your account will be deleted on {formatDay(planInfo.deletionScheduledAt)}.
-           <button className="btn btn-primary home-note-btn" onClick={() => setAccountData(true)}>Keep my account</button>
+           {t('home.notes.deletion', { date: formatDay(planInfo.deletionScheduledAt) })}
+           <button className="btn btn-primary home-note-btn" onClick={() => setAccountData(true)}>{t('home.notes.keepAccount')}</button>
          </div>
        )}
        {/* Pro earned through invite links (server/services/invite-rewards.js), until dismissed */}
        {isCloud && planInfo?.inviteRewards?.planExpiresAt && !rewardNoteHidden(planInfo.inviteRewards.planExpiresAt) && (
          <div className="home-note" role="status">
-           You have Pro until {formatDay(planInfo.inviteRewards.planExpiresAt)}, {planInfo.inviteRewards.joined > 0
-             ? `thanks to ${planInfo.inviteRewards.joined === 1 ? 'someone who joined' : `${planInfo.inviteRewards.joined} people who joined`} through your invite links${planInfo.inviteRewards.welcomed ? ' and your own invitation' : ''}.`
-             : 'a welcome gift for joining through an invite link.'}
-           {' '}Each newcomer you invite adds {planInfo.inviteRewards.days === 30 ? 'a month' : `${planInfo.inviteRewards.days} days`}.
+           {t('home.notes.rewardUntil', {
+             date: formatDay(planInfo.inviteRewards.planExpiresAt),
+             reason: planInfo.inviteRewards.joined > 0
+               ? t(planInfo.inviteRewards.welcomed ? 'home.notes.rewardThanksWelcomed' : 'home.notes.rewardThanks', { count: planInfo.inviteRewards.joined })
+               : t('home.notes.rewardGift'),
+           })}
+           {' '}{t('home.notes.rewardAdds', { time: planInfo.inviteRewards.days === 30 ? t('home.notes.rewardMonth') : t('home.notes.rewardDays', { count: planInfo.inviteRewards.days }) })}
            <button className="btn btn-secondary home-note-btn" onClick={() => {
              hideRewardNote(planInfo.inviteRewards.planExpiresAt)
              setPlanInfo(p => ({ ...p }))
-           }}>Got it</button>
+           }}>{t('home.notes.gotIt')}</button>
          </div>
        )}
        {/* The sign-up questions, until they've answered one (not for guests or self-hosted) */}
        {isCloud && planInfo?.survey?.pending && (
-         <div className="survey-banner" role="region" aria-label="About you">
-           <span><strong>Help shape Parallax.</strong> Tell us a little about you: four optional questions, under a minute.</span>
-           <button type="button" className="btn btn-primary" onClick={() => setSurvey('first')}>Answer</button>
+         <div className="survey-banner" role="region" aria-label={t('home.notes.surveyLabel')}>
+           <span><Trans k="home.notes.survey" components={{ b: <strong /> }} /></span>
+           <button type="button" className="btn btn-primary" onClick={() => setSurvey('first')}>{t('home.notes.answer')}</button>
          </div>
        )}
        {teamSetup && (
          <div role="status" className="home-note">
            {teamSetup === 'waiting'
-             ? 'Thanks! Your team is being set up, and opens here in a few seconds.'
-             : 'Your payment went through, but the team isn’t here yet. Reload in a minute; if it still isn’t here, email support@parallax-presentations.com.'}
+             ? t('home.notes.teamWaiting')
+             : t('home.notes.teamSlow', { email: 'support@parallax-presentations.com' })}
          </div>
        )}
        <div className={teams.length ? 'home-spaces' : undefined}>
         {teams.length > 0 && (
-          <nav className="spaces-nav" aria-label="Presentations">
+          <nav className="spaces-nav" aria-label={t('home.sidebar.label')}>
             <button type="button" className={`spaces-item${!team ? ' active' : ''}`} aria-current={!team ? 'true' : undefined} onClick={() => setSpace('personal')}>
-              <User size={14} /> <span>My presentations</span>
+              <User size={14} /> <span>{t('home.sidebar.myPresentations')}</span>
             </button>
-            <div className="spaces-heading">Teams</div>
+            <div className="spaces-heading">{t('home.sidebar.teams')}</div>
             {teams.map(t => (
               <button key={t.id} type="button" className={`spaces-item${team?.id === t.id ? ' active' : ''}`} aria-current={team?.id === t.id ? 'true' : undefined}
                 onClick={() => { setSpace(t.id); setTeamFolder(null) }}>
@@ -822,25 +828,23 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
         ) : (<>
         {atLimit && (
           <div className="home-note">
-            The {planInfo.planName} plan keeps your {planInfo.limits.maxPresentations} newest presentation{planInfo.limits.maxPresentations === 1 ? '' : 's'} editable.
-            {lockedCount > 0
-              ? ` ${lockedCount} older one${lockedCount === 1 ? ' is' : 's are'} read-only: you can still open, present, share and copy ${lockedCount === 1 ? 'it' : 'them'}.`
-              : ' A new one makes your oldest read-only.'}
+            {t('home.limit.note', { plan: planInfo.planName, count: planInfo.limits.maxPresentations })}
+            {' '}{lockedCount > 0 ? t('home.limit.locked', { count: lockedCount }) : t('home.limit.newOne')}
             {planInfo.billing && (
               <button className="btn btn-primary home-note-btn" onClick={openBillingModal}>
-                See plans
+                {t('home.limit.seePlans')}
               </button>
             )}
           </div>
         )}
         {loading ? (
           <>
-            <h2>My Presentations</h2>
-            <div style={{ color: 'var(--text-muted)', textAlign: 'center', padding: '40px' }}>Loading...</div>
+            <h2>{t('home.decks.heading')}</h2>
+            <div style={{ color: 'var(--text-muted)', textAlign: 'center', padding: '40px' }}>{t('home.common.loading')}</div>
           </>
         ) : (
           <DeckBrowser
-            rootName="My presentations" folders={folders} decks={own}
+            rootName={t('home.decks.rootName')} folders={folders} decks={own}
             folderId={folder} onOpenFolder={setFolder}
             view={deckView} onView={setDeckView}
             canEditFolders canDeleteFolders canMoveDeck={canMoveDeck}
@@ -851,24 +855,24 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
             renderTile={presentationCard} renderActions={pres => deckActions(pres)} renderThumb={deckThumb}
             onOpenDeck={pres => onOpen(pres.id, false, pres.title)}
             onNew={folderId => handleOpenModal(folderId ? { folderId } : null)}
-            emptyText="Create your first presentation to get started" />
+            emptyText={t('home.decks.emptyText')} />
         )}
 
         {shared.length > 0 && (
           <div style={{ marginTop: 40 }}>
-            <DeckBrowser flat rootName="Shared with you" decks={shared} view={deckView}
+            <DeckBrowser flat rootName={t('home.decks.sharedWithYou')} decks={shared} view={deckView}
               renderTile={presentationCard} renderActions={pres => deckActions(pres)} renderThumb={deckThumb}
               onOpenDeck={pres => onOpen(pres.id, false, pres.title)}
-              ownerColumn={{ label: 'Owner', value: pres => pres.ownerName || '' }} />
+              ownerColumn={{ label: t('home.decks.owner'), value: pres => pres.ownerName || '' }} />
           </div>
         )}
 
         {/* My Templates Section */}
-        <h2 style={{ marginTop: 40 }}>My Templates</h2>
+        <h2 style={{ marginTop: 40 }}>{t('home.templates.heading')}</h2>
         <div className="presentations-grid">
           <div className="new-card" onClick={handleCreateTemplate}>
             <Plus size={32} />
-            <span>New Template</span>
+            <span>{t('home.templates.newTemplate')}</span>
           </div>
 
           {templates.map(tmpl => {
@@ -885,27 +889,27 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
                   <Layout size={24} style={{ position: 'absolute', top: 6, right: 6, opacity: 0.5 }} />
                 </div>
                 <div className="card-info">
-                  <h3>{tmpl.title || 'Untitled Template'}</h3>
-                  <p>{tmpl.slideCount} slide{tmpl.slideCount !== 1 ? 's' : ''} &middot; {formatDate(tmpl.updatedAt)}</p>
+                  <h3>{tmpl.title || t('home.templates.untitled')}</h3>
+                  <p>{slides(tmpl.slideCount)} &middot; {formatDate(tmpl.updatedAt, locale)}</p>
                 </div>
                 <div className="card-actions">
                   <button
                     className="btn-icon"
-                    title="Edit template"
+                    title={t('home.templates.edit')}
                     onClick={(e) => { e.stopPropagation(); onOpen(tmpl.id, true) }}
                   >
                     <Pencil size={14} />
                   </button>
                   <button
                     className="btn-icon"
-                    title="Use template"
+                    title={t('home.templates.use')}
                     onClick={(e) => { e.stopPropagation(); handleCreateFromTemplate(tmpl.id) }}
                   >
                     <Copy size={14} />
                   </button>
                   <button
                     className="btn-icon"
-                    title="Delete template"
+                    title={t('home.templates.delete')}
                     onClick={(e) => handleDeleteTemplate(e, tmpl.id)}
                     style={{ color: 'var(--danger)' }}
                   >
@@ -926,7 +930,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 600 }}>
                 <HardDrive size={15} style={{ color: 'var(--text-muted)' }} />
-                Storage
+                {t('home.uploads.storage')}
               </div>
               <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                 {formatBytes(planInfo.storageUsed)} / {formatBytes(planInfo.limits.storageBytes)}
@@ -958,9 +962,9 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
               }}
             >
               <h2 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-                <HardDrive size={18} /> Uploaded Files
+                <HardDrive size={18} /> {t('home.uploads.title')}
                 <span style={{ fontSize: 13, fontWeight: 400, color: 'var(--text-muted)' }}>
-                  ({uploads.length} file{uploads.length !== 1 ? 's' : ''})
+                  {t('home.uploads.count', { count: uploads.length })}
                 </span>
               </h2>
               {uploadsOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
@@ -975,7 +979,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
                   <Search size={14} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
                   <input
                     type="text"
-                    placeholder="Filter by name, type, or presentation..."
+                    placeholder={t('home.uploads.filter')}
                     value={uploadFilter}
                     onChange={e => setUploadFilter(e.target.value)}
                     style={{
@@ -987,23 +991,23 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
                     <button onClick={() => setUploadFilter('')} style={{
                       background: 'none', border: 'none', color: 'var(--text-muted)',
                       cursor: 'pointer', padding: 2, fontSize: 12,
-                    }}>Clear</button>
+                    }}>{t('home.uploads.clear')}</button>
                   )}
                 </div>
 
                 {filteredUploads.length === 0 ? (
                   <div style={{ padding: '24px 16px', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>
-                    {uploads.length === 0 ? 'No uploaded files yet.' : 'No files match your filter.'}
+                    {uploads.length === 0 ? t('home.uploads.none') : t('home.uploads.noMatch')}
                   </div>
                 ) : (
                   <div style={{ maxHeight: 400, overflow: 'auto' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
                       <thead>
                         <tr style={{ borderBottom: '1px solid var(--border)', color: 'var(--text-muted)', fontSize: 11, textTransform: 'uppercase', letterSpacing: 0.5 }}>
-                          <th style={{ padding: '8px 14px', textAlign: 'left', fontWeight: 600 }}>File</th>
-                          <th style={{ padding: '8px 14px', textAlign: 'left', fontWeight: 600 }}>Presentation</th>
-                          <th style={{ padding: '8px 14px', textAlign: 'right', fontWeight: 600 }}>Size</th>
-                          <th style={{ padding: '8px 14px', textAlign: 'right', fontWeight: 600 }}>Date</th>
+                          <th style={{ padding: '8px 14px', textAlign: 'left', fontWeight: 600 }}>{t('home.uploads.file')}</th>
+                          <th style={{ padding: '8px 14px', textAlign: 'left', fontWeight: 600 }}>{t('home.uploads.presentation')}</th>
+                          <th style={{ padding: '8px 14px', textAlign: 'right', fontWeight: 600 }}>{t('home.uploads.size')}</th>
+                          <th style={{ padding: '8px 14px', textAlign: 'right', fontWeight: 600 }}>{t('home.uploads.date')}</th>
                           <th style={{ padding: '8px 14px', textAlign: 'center', fontWeight: 600, width: 50 }}></th>
                         </tr>
                       </thead>
@@ -1052,13 +1056,13 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
                                 {formatBytes(u.size)}
                               </td>
                               <td style={{ padding: '8px 14px', textAlign: 'right', whiteSpace: 'nowrap', color: 'var(--text-muted)' }}>
-                                {formatDate(u.createdAt)}
+                                {formatDate(u.createdAt, locale)}
                               </td>
                               <td style={{ padding: '8px 14px', textAlign: 'center' }}>
                                 <button
                                   onClick={() => handleDeleteUpload(u.id)}
                                   disabled={deletingUploadId === u.id}
-                                  title="Delete file"
+                                  title={t('home.uploads.delete')}
                                   style={{
                                     background: 'none', border: 'none', cursor: 'pointer',
                                     color: deletingUploadId === u.id ? 'var(--text-muted)' : 'var(--danger, #ef4444)',
@@ -1097,17 +1101,17 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
         <div className="modal-overlay" onClick={() => setShowModal(false)}>
           <div className="modal" onClick={e => e.stopPropagation()} style={{ maxWidth: 560 }}>
             <h2>{createTarget?.teamId
-              ? `New presentation in ${teams.find(t => t.id === createTarget.teamId)?.name || 'the team'}`
+              ? t('home.create.inPlace', { name: teams.find(tm => tm.id === createTarget.teamId)?.name || t('home.create.theTeam') })
               : createTarget?.folderId
-                ? `New presentation in ${folders.find(f => f.id === createTarget.folderId)?.name || 'the folder'}`
-                : 'New Presentation'}</h2>
+                ? t('home.create.inPlace', { name: folders.find(f => f.id === createTarget.folderId)?.name || t('home.create.theFolder') })
+                : t('home.create.title')}</h2>
             <form onSubmit={handleCreate}>
               <div className="form-group">
-                <label>Title</label>
+                <label>{t('home.create.titleLabel')}</label>
                 <input
                   className="form-input"
                   type="text"
-                  placeholder="My Presentation"
+                  placeholder={t('home.create.titlePlaceholder')}
                   value={form.title}
                   onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
                   autoFocus
@@ -1116,7 +1120,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
 
               {/* Template selector */}
               <div className="form-group">
-                <label>Start from</label>
+                <label>{t('home.create.startFrom')}</label>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginBottom: 4 }}>
                   <button
                     type="button"
@@ -1128,13 +1132,13 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
                       fontSize: 12, fontWeight: 500, textAlign: 'center',
                     }}
                   >
-                    Blank
+                    {t('home.create.blank')}
                   </button>
                   {[...templates, ...(createTarget?.teamId ? teamTemplates || [] : [])].map(tmpl => (
                     <div key={tmpl.id} style={{ position: 'relative' }}>
                     <button
                       type="button"
-                      title={tmpl.teamId ? `The team’s template${tmpl.creatorName ? `, from ${tmpl.creatorName}` : ''}` : undefined}
+                      title={tmpl.teamId ? (tmpl.creatorName ? t('home.teamTemplate.titleFrom', { name: tmpl.creatorName }) : t('home.teamTemplate.title')) : undefined}
                       onClick={() => setForm(f => ({
                         ...f,
                         templateId: tmpl.id,
@@ -1154,12 +1158,12 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
                         height: 28, marginBottom: 4,
                         ...cardBackground(tmpl),
                       }} />
-                      {tmpl.teamId && <Users size={10} style={{ marginRight: 4, verticalAlign: '-1px' }} aria-label="Team template" />}
+                      {tmpl.teamId && <Users size={10} style={{ marginRight: 4, verticalAlign: '-1px' }} aria-label={t('home.teamTemplate.label')} />}
                       {tmpl.title}
                     </button>
                     {tmpl.teamId && canDeleteTeamTemplate(tmpl) && (
-                      <button type="button" className="btn-icon template-remove" title={`Delete the team template “${tmpl.title}”`}
-                        aria-label={`Delete the team template ${tmpl.title}`} onClick={() => handleDeleteTeamTemplate(tmpl)}>
+                      <button type="button" className="btn-icon template-remove" title={t('home.teamTemplate.deleteTitle', { title: tmpl.title })}
+                        aria-label={t('home.teamTemplate.deleteLabel', { title: tmpl.title })} onClick={() => handleDeleteTeamTemplate(tmpl)}>
                         <X size={11} />
                       </button>
                     )}
@@ -1172,20 +1176,20 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
                 <>
                   {/* The themes as pictures, Black chosen, so Create alone skips them */}
                   <div className="form-group">
-                    <label id="new-theme-label">Theme</label>
+                    <label id="new-theme-label">{t('home.create.theme')}</label>
                     <div style={{ maxHeight: 260, overflowY: 'auto', padding: 2 }}>
-                      <ThemeGallery value={form.theme} onChange={t => { tickStep('theme'); setForm(f => ({ ...f, theme: t })) }} columns={4} width={100} label="Theme" />
+                      <ThemeGallery value={form.theme} onChange={th => { tickStep('theme'); setForm(f => ({ ...f, theme: th })) }} columns={4} width={100} label={t('home.create.theme')} />
                     </div>
                   </div>
                   <div className="form-group">
-                    <label>Transition</label>
+                    <label>{t('home.create.transition')}</label>
                     <select
                       className="form-select"
                       value={form.transition}
                       onChange={e => setForm(f => ({ ...f, transition: e.target.value }))}
                     >
-                      {TRANSITIONS.map(t => (
-                        <option key={t} value={t}>{t.charAt(0).toUpperCase() + t.slice(1)}</option>
+                      {TRANSITIONS.map(tr => (
+                        <option key={tr} value={tr}>{t(`home.create.transitions.${tr}`)}</option>
                       ))}
                     </select>
                   </div>
@@ -1193,10 +1197,10 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
               )}
               <div className="modal-footer">
                 <button type="button" className="btn btn-secondary" onClick={() => setShowModal(false)}>
-                  Cancel
+                  {t('home.common.cancel')}
                 </button>
                 <button type="submit" className="btn btn-primary" disabled={creating}>
-                  {creating ? 'Creating...' : 'Create'}
+                  {creating ? t('home.create.creating') : t('home.create.create')}
                 </button>
               </div>
             </form>
@@ -1218,14 +1222,14 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
         <div className="modal-overlay" onClick={() => setShowForkModal(false)}>
           <div className="modal" onClick={e => e.stopPropagation()} style={{ maxWidth: 560 }}>
             <h2 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <GitFork size={20} /> Fork from GitHub
+              <GitFork size={20} /> {t('home.fork.title')}
             </h2>
             <p style={{ fontSize: 13, color: 'var(--text-muted)', margin: '0 0 16px' }}>
-              Import a presentation from any GitHub repository that was exported by Parallax.
+              {t('home.fork.intro')}
             </p>
             <form onSubmit={handleForkBrowse}>
               <div className="form-group">
-                <label>Repository URL</label>
+                <label>{t('home.fork.repoUrl')}</label>
                 <div style={{ display: 'flex', gap: 8 }}>
                   <input
                     className="form-input"
@@ -1238,7 +1242,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
                   />
                   <button type="submit" className="btn btn-primary" disabled={forkBrowsing || !forkUrl.trim()}
                     style={{ whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: 6 }}>
-                    {forkBrowsing ? <><Loader size={14} style={{ animation: 'spin 1s linear infinite' }} /> Scanning...</> : 'Browse'}
+                    {forkBrowsing ? <><Loader size={14} style={{ animation: 'spin 1s linear infinite' }} /> {t('home.fork.scanning')}</> : t('home.fork.browse')}
                   </button>
                 </div>
               </div>
@@ -1253,8 +1257,8 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
             {forkBrowseResult && (
               <div style={{ marginTop: 16 }}>
                 <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 8 }}>
-                  Found {forkBrowseResult.presentations.length} presentation{forkBrowseResult.presentations.length !== 1 ? 's' : ''} in{' '}
-                  <strong>{forkBrowseResult.owner}/{forkBrowseResult.repo}</strong>
+                  <Trans k="home.fork.found" vars={{ count: forkBrowseResult.presentations.length, repo: `${forkBrowseResult.owner}/${forkBrowseResult.repo}` }}
+                    components={{ repo: <strong /> }} />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 300, overflow: 'auto' }}>
                   {forkBrowseResult.presentations.map(p => (
@@ -1266,7 +1270,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
                       <div>
                         <div style={{ fontSize: 14, fontWeight: 600 }}>{p.title}</div>
                         <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
-                          {p.slideCount} slide{p.slideCount !== 1 ? 's' : ''} &middot; {p.folder}/
+                          {slides(p.slideCount)} &middot; {p.folder}/
                         </div>
                       </div>
                       <button
@@ -1276,8 +1280,8 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
                         style={{ fontSize: 12, padding: '6px 14px', display: 'flex', alignItems: 'center', gap: 6 }}
                       >
                         {forkingFolder === p.folder
-                          ? <><Loader size={13} style={{ animation: 'spin 1s linear infinite' }} /> Forking...</>
-                          : <><GitFork size={13} /> Fork</>
+                          ? <><Loader size={13} style={{ animation: 'spin 1s linear infinite' }} /> {t('home.fork.forking')}</>
+                          : <><GitFork size={13} /> {t('home.fork.fork')}</>
                         }
                       </button>
                     </div>
@@ -1288,7 +1292,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
 
             <div className="modal-footer" style={{ marginTop: 16 }}>
               <button type="button" className="btn btn-secondary" onClick={() => setShowForkModal(false)}>
-                Cancel
+                {t('home.common.cancel')}
               </button>
             </div>
           </div>
@@ -1308,16 +1312,16 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
       {showBillingModal && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)' }} onClick={() => setShowBillingModal(false)}>
           <div style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border)', padding: 28, width: 400, maxWidth: '90vw', boxShadow: '0 24px 80px rgba(0,0,0,0.5)' }} onClick={e => e.stopPropagation()}>
-            <h3 style={{ margin: '0 0 20px', fontSize: 18, fontWeight: 700 }}>Subscription</h3>
+            <h3 style={{ margin: '0 0 20px', fontSize: 18, fontWeight: 700 }}>{t('home.billing.title')}</h3>
 
             {billingLoading ? (
-              <div style={{ color: 'var(--text-muted)', padding: '20px 0', textAlign: 'center' }}>Loading...</div>
+              <div style={{ color: 'var(--text-muted)', padding: '20px 0', textAlign: 'center' }}>{t('home.common.loading')}</div>
             ) : (
               <>
                 {/* Current plan */}
                 <div style={{ background: 'var(--bg-primary)', padding: 16, marginBottom: 16, border: '1px solid var(--border)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                    <span style={{ fontSize: 14, fontWeight: 600 }}>Current plan</span>
+                    <span style={{ fontSize: 14, fontWeight: 600 }}>{t('home.billing.currentPlan')}</span>
                     <span style={{
                       fontSize: 11, fontWeight: 700, padding: '3px 10px', textTransform: 'uppercase',
                       background: planInfo?.plan !== 'free' ? 'var(--accent-wash)' : 'var(--bg-hover)',
@@ -1330,8 +1334,8 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
                   {billingStatus?.active && billingStatus.currentPeriodEnd && (
                     <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 8 }}>
                       {billingStatus.cancelAtPeriodEnd
-                        ? `Cancels on ${new Date(billingStatus.currentPeriodEnd).toLocaleDateString()}`
-                        : `Renews on ${new Date(billingStatus.currentPeriodEnd).toLocaleDateString()}`
+                        ? t('home.billing.cancelsOn', { date: new Date(billingStatus.currentPeriodEnd).toLocaleDateString(locale) })
+                        : t('home.billing.renewsOn', { date: new Date(billingStatus.currentPeriodEnd).toLocaleDateString(locale) })
                       }
                     </div>
                   )}
@@ -1339,14 +1343,14 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
 
                 {/* Usage */}
                 <div style={{ background: 'var(--bg-primary)', padding: 16, marginBottom: 20, border: '1px solid var(--border)' }}>
-                  <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 8 }}>Usage</div>
+                  <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 8 }}>{t('home.billing.usage')}</div>
                   <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                      <span>Presentations</span>
+                      <span>{t('home.billing.presentations')}</span>
                       <span>{planInfo?.presentationCount || 0}{planInfo?.limits?.maxPresentations ? ` / ${planInfo.limits.maxPresentations}` : ''}</span>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span>Storage</span>
+                      <span>{t('home.billing.storage')}</span>
                       <span>{formatBytes(planInfo?.storageUsed || 0)}{planInfo?.limits?.storageBytes ? ` / ${formatSize(planInfo.limits.storageBytes)}` : ''}</span>
                     </div>
                   </div>
@@ -1360,43 +1364,43 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
                     <>
                       {edu && (
                         <p className="billing-note" role="status">
-                          Education price: {discountText(edu)} for your {edu.domain} address, taken off at checkout.
+                          {t('home.billing.educationPrice', { discount: discountText(edu), domain: edu.domain })}
                         </p>
                       )}
                       <div style={{ display: 'grid', gap: 8, marginBottom: 8 }}>
                         {plansForSale.filter(p => p.id !== planInfo?.plan).flatMap(p => (p.prices?.length ? p.prices : [null]).map(price => (
                           <button key={`${p.id}-${price?.priceId || ''}`} onClick={() => handleUpgrade(p.id, price?.priceId)} title={planSummary(p).join(' · ')}
                             style={{ padding: '10px 16px', border: 'none', background: price?.interval === 'year' ? 'none' : 'var(--accent)', color: price?.interval === 'year' ? 'var(--text-primary)' : '#fff', outline: price?.interval === 'year' ? '1px solid var(--accent)' : 'none', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>
-                            Upgrade to {p.name} — {price && price.amountCents != null ? priceText(edu ? discountedPrice(price, edu) : price) : price?.interval === 'year' ? 'yearly' : p.priceLabel || 'monthly'}
+                            {t('home.billing.upgrade', { plan: p.name, price: price && price.amountCents != null ? priceText(edu ? discountedPrice(price, edu) : price) : price?.interval === 'year' ? t('home.billing.yearly') : p.priceLabel || t('home.billing.monthly') })}
                           </button>
                         )))}
                       </div>
                       {!edu && discounts?.education && (
                         <p className="billing-note">
-                          Students and educators get {discountText(discounts.education)}: add your school email to your account (your picture › Manage account › Email addresses), verify it, then come back here.
+                          {t('home.billing.educationHint', { discount: discountText(discounts.education) })}
                         </p>
                       )}
-                      {!edu && discounts?.promotionCodes && <p className="billing-note">Have a promotion code? You can enter it at checkout.</p>}
+                      {!edu && discounts?.promotionCodes && <p className="billing-note">{t('home.billing.promoCode')}</p>}
                     </>
                   )
                 })()}
                 <div style={{ display: 'flex', gap: 8 }}>
                   {!billingStatus?.active ? null : billingStatus.cancelAtPeriodEnd ? (
                     <button onClick={handleResumeSubscription} style={{ flex: 1, padding: '10px 16px', border: 'none', background: 'var(--accent)', color: '#fff', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>
-                      Resume subscription
+                      {t('home.billing.resume')}
                     </button>
                   ) : (
                     <button onClick={handleCancelSubscription} style={{ flex: 1, padding: '10px 16px', border: '1px solid var(--border)', background: 'none', color: 'var(--text-secondary)', fontSize: 14, cursor: 'pointer' }}>
-                      Cancel renewal
+                      {t('home.billing.cancelRenewal')}
                     </button>
                   )}
                   {billingStatus?.active && (
-                    <button onClick={handleManageBilling} title="Your card, invoices, and monthly or yearly, on Stripe" style={{ padding: '10px 16px', border: '1px solid var(--border)', background: 'none', color: 'var(--text-primary)', fontSize: 14, cursor: 'pointer' }}>
-                      Manage billing
+                    <button onClick={handleManageBilling} title={t('home.billing.manageTitle')} style={{ padding: '10px 16px', border: '1px solid var(--border)', background: 'none', color: 'var(--text-primary)', fontSize: 14, cursor: 'pointer' }}>
+                      {t('home.billing.manage')}
                     </button>
                   )}
                   <button onClick={() => setShowBillingModal(false)} style={{ padding: '10px 16px', border: '1px solid var(--border)', background: 'none', color: 'var(--text-secondary)', fontSize: 14, cursor: 'pointer' }}>
-                    Close
+                    {t('home.common.close')}
                   </button>
                 </div>
               </>

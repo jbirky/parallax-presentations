@@ -243,11 +243,17 @@ export function pollStepMarkers(slide, live) {
 // price, trades }, and, revealed, buyerValues, sellerCosts, eqPrice, eqTrades
 // and efficiency), sample (the answers are made up, for the editor), join:
 // { url, shown, code, qr }, viewerUrl, box: [width, height] of its element, so
-// its text is sized to fit }. What a poll says, and what people typed, is
-// written as text; join.qr is Parallax's own SVG.
+// its text is sized to fit, wording: the words Parallax says around it, flat
+// ('poll.answersWhenClosed': …, i18n/viewer.js), English for any missing }.
+// What a poll says, and what people typed, is written as text; join.qr is
+// Parallax's own SVG.
 export function pollMarkup(poll, view) {
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
   const v = view || {}
+  // Parallax's words: each with its English, which i18n/locales/en/viewer.json
+  // repeats (viewer.test.js checks), and {name}s filled in
+  const w = (k, en) => (v.wording && v.wording[k]) || en
+  const fill = (text, parts) => text.replace(/\{(\w+)\}/g, (all, name) => (name in parts ? parts[name] : all))
   const state = v.state || 'static'
   const numeric = poll.kind === 'number'
   const rated = poll.kind === 'rating'
@@ -303,7 +309,7 @@ export function pollMarkup(poll, view) {
       + '<b style="position:relative;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;border:2px solid ' + (right ? good : accent) + ';font-size:0.68em;line-height:1">' + (right ? '✓' : 'ABCDEFGHIJ'.charAt(i)) + '</b>'
       + '<span style="position:relative;flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.25">' + esc(text) + '</span>'
       + (counting ? '<span class="pp-poll-share" style="position:relative;flex:none;font-weight:700;font-variant-numeric:tabular-nums">' + share + '%</span>' : '')
-      + (to ? '<span class="pp-poll-arrow" aria-hidden="true" style="position:relative;flex:none;font-weight:700;color:' + accent + '">' + (winner === i ? 'Next →' : '→') + '</span>' : '')
+      + (to ? '<span class="pp-poll-arrow" aria-hidden="true" style="position:relative;flex:none;font-weight:700;color:' + accent + '">' + (winner === i ? w('poll.next', 'Next →') : '→') + '</span>' : '')
       + '</div>'
   }).join('')
   // A number poll's answers, as bars across its range, with the right answer
@@ -312,7 +318,7 @@ export function pollMarkup(poll, view) {
     const stats = v.stats
     const drawn = !!stats && (shown || state === 'editor')
     if (!drawn && !running && state !== 'editor') {
-      const text = marked ? 'Answer: ' + amount(poll.answer) : 'Answer with a number from ' + amount(poll.min) + ' to ' + amount(poll.max)
+      const text = marked ? fill(w('poll.answer', 'Answer: {answer}'), { answer: amount(poll.answer) }) : fill(w('poll.answerRange', 'Answer with a number from {min} to {max}'), { min: amount(poll.min), max: amount(poll.max) })
       return '<div class="pp-poll-range" style="padding:0.6em 0.7em;border:2px solid ' + (marked ? good : line) + ';border-radius:0.45em;text-align:left">' + esc(text) + '</div>'
     }
     const bins = drawn ? stats.bins : []
@@ -321,7 +327,7 @@ export function pollMarkup(poll, view) {
     const at = n => Math.max(0, Math.min(100, (100 * (n - lo)) / (hi - lo || 1)))
     const tallest = Math.max(1, ...bins.map(b => b.count))
     const bars = bins.map(b => '<i class="pp-poll-bin" data-count="' + b.count + '" style="position:absolute;bottom:0;left:calc(' + at(b.from) + '% + 1px);width:calc(' + (at(b.to) - at(b.from)) + '% - 2px);height:' + Math.round((84 * b.count) / tallest) + '%;background:color-mix(in srgb, ' + accent + ' 60%, transparent);border-radius:0.2em 0.2em 0 0' + (v.sample ? ';opacity:0.45' : '') + '"></i>').join('')
-    const middle = !drawn ? '<span style="position:absolute;left:0;right:0;top:35%;text-align:center;font-size:0.8em;opacity:0.6">' + (poll.showResults === 'closed' && state === 'open' ? 'Answers show when voting closes' : '') + '</span>' : ''
+    const middle = !drawn ? '<span style="position:absolute;left:0;right:0;top:35%;text-align:center;font-size:0.8em;opacity:0.6">' + (poll.showResults === 'closed' && state === 'open' ? esc(w('poll.answersWhenClosed', 'Answers show when voting closes')) : '') + '</span>' : ''
     const right = marked ? at(poll.answer) : 0
     const mark = marked
       ? '<span data-correct style="position:absolute;top:0;bottom:0;left:' + right + '%;border-left:3px solid ' + good + '"><b style="position:absolute;top:0;' + (right > 70 ? 'right:0.45em' : 'left:0.3em') + ';white-space:nowrap;color:' + good + ';font-size:0.75em;line-height:1.2">✓ ' + esc(amount(poll.answer)) + '</b></span>'
@@ -349,12 +355,12 @@ export function pollMarkup(poll, view) {
     const columns = points.map((n, i) => '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:0.2em">'
       + '<div style="position:relative;flex:1;border-bottom:2px solid ' + line + '"><i class="pp-poll-bin" data-count="' + counts[i] + '" style="position:absolute;bottom:0;left:6%;width:88%;height:' + Math.round((92 * counts[i]) / tallest) + '%;background:color-mix(in srgb, ' + accent + ' 60%, transparent);border-radius:0.2em 0.2em 0 0' + (v.sample ? ';opacity:0.45' : '') + '"></i></div>'
       + '<b style="font-size:0.7em;line-height:1.2;text-align:center">' + n + '</b></div>').join('')
-    return '<div class="pp-poll-chart" style="position:relative;flex:1;min-height:3.5em;display:flex;gap:0.35em">' + columns + (held ? note('Answers show when voting closes') : '') + '</div>' + ends
+    return '<div class="pp-poll-chart" style="position:relative;flex:1;min-height:3.5em;display:flex;gap:0.35em">' + columns + (held ? note(w('poll.answersWhenClosed', 'Answers show when voting closes')) : '') + '</div>' + ends
   }
   // A word cloud: the commoner a word, the bigger, sized so they all fit
   const cloud = () => {
     const list = v.words && (shown || state === 'editor') ? v.words.slice(0, 60) : []
-    if (!list.length && !running && state !== 'editor') return instead('Answer with a word or short phrase')
+    if (!list.length && !running && state !== 'editor') return instead(w('poll.answerWords', 'Answer with a word or short phrase'))
     const top = Math.max(1, ...list.map(w => w.count))
     const sizes = list.map(w => (top === 1 ? 1.4 : 0.9 + (1.7 * (Math.sqrt(w.count) - 1)) / (Math.sqrt(top) - 1)))
     // How much of the room the words would take, by an estimate of their widths
@@ -370,20 +376,20 @@ export function pollMarkup(poll, view) {
       .sort((a, b) => a.key - b.key)
       .map(x => '<span class="pp-poll-word" data-count="' + x.w.count + '" style="font-size:' + Math.round(x.em * 100) / 100 + 'em;font-weight:700;line-height:1.2;max-width:100%;overflow-wrap:anywhere;color:' + colors[x.key % colors.length] + (v.sample ? ';opacity:0.45' : '') + '">' + esc(x.w.word) + '</span>')
       .join('')
-    const empty = !list.length ? note(held ? 'Words show when voting closes' : 'Waiting for words') : ''
+    const empty = !list.length ? note(held ? w('poll.wordsWhenClosed', 'Words show when voting closes') : w('poll.waitingForWords', 'Waiting for words')) : ''
     return '<div class="pp-poll-cloud" style="position:relative;flex:1;min-height:3.5em;overflow:hidden;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:baseline;column-gap:0.7em;row-gap:0.1em;text-align:center">' + spans + empty + '</div>'
   }
   // A Q&A: the questions, the most upvoted first, as many as fit
   const asks = () => {
     const list = v.questions || []
-    if (!list.length && !running && state !== 'editor') return instead('Ask questions from your phone during Live Present')
+    if (!list.length && !running && state !== 'editor') return instead(w('poll.askFromPhone', 'Ask questions from your phone during Live Present'))
     const box = v.box || [800, 340]
     const fits = Math.max(1, Math.floor((box[1] - 4.4 * size) / (2 * size)))
     const items = list.slice(0, fits).map(q => '<li class="pp-qa-item" style="display:flex;align-items:baseline;gap:0.6em;margin:0;padding:0.2em 0.55em;border:2px solid ' + line + ';border-radius:0.45em;text-align:left' + (v.sample ? ';opacity:0.45' : '') + '">'
       + '<b style="flex:none;min-width:2.4em;font-size:0.75em;color:' + accent + ';font-variant-numeric:tabular-nums">▲ ' + (q.votes || 0) + '</b>'
       + '<span style="flex:1;min-width:0;font-size:0.82em;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere">' + esc(q.text) + '</span></li>').join('')
-    const more = list.length > fits ? '<div class="pp-qa-more" style="font-size:0.65em;opacity:0.7;text-align:left">+ ' + (list.length - fits) + ' more</div>' : ''
-    return '<div class="pp-qa" style="position:relative;flex:1;min-height:3em;overflow:hidden;display:flex;flex-direction:column;gap:0.3em"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.3em">' + items + '</ul>' + more + (list.length ? '' : note('Questions show here as they come in')) + '</div>'
+    const more = list.length > fits ? '<div class="pp-qa-more" style="font-size:0.65em;opacity:0.7;text-align:left">' + esc(fill(w('poll.more', '+ {n} more'), { n: list.length - fits })) + '</div>' : ''
+    return '<div class="pp-qa" style="position:relative;flex:1;min-height:3em;overflow:hidden;display:flex;flex-direction:column;gap:0.3em"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.3em">' + items + '</ul>' + more + (list.length ? '' : note(w('poll.questionsComing', 'Questions show here as they come in'))) + '</div>'
   }
   // A market: the orders as they come in, sealed; once closed, supply and
   // demand and the price they clear at; once revealed, the true values and
@@ -392,13 +398,13 @@ export function pollMarkup(poll, view) {
   const cash = n => (poll.prefix || '') + Number(n).toLocaleString('en-US', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }) + (poll.suffix || '')
   const market = () => {
     const m = v.market || {}
-    if (!v.market && !running && state !== 'editor') return instead('A market game: the audience buys and sells on their phones in Live Present')
+    if (!v.market && !running && state !== 'editor') return instead(w('poll.marketGame', 'A market game: the audience buys and sells on their phones in Live Present'))
     if (state === 'open') {
       const orders = v.voters || 0
       return '<div class="pp-market-open" style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:left;gap:0.3em">'
-        + '<div style="font-size:2.2em;font-weight:800;line-height:1.1">' + orders + (orders === 1 ? ' order in' : ' orders in') + '</div>'
-        + '<div style="font-size:0.8em;opacity:0.75">' + (m.buyers || 0) + ' buyers · ' + (m.sellers || 0) + ' sellers</div>'
-        + '<div style="font-size:0.8em">Buyers offer a price; sellers ask one.</div></div>'
+        + '<div style="font-size:2.2em;font-weight:800;line-height:1.1">' + esc(fill(orders === 1 ? w('poll.orders.one', '{n} order in') : w('poll.orders.other', '{n} orders in'), { n: orders })) + '</div>'
+        + '<div style="font-size:0.8em;opacity:0.75">' + esc(fill(w('poll.buyersSellers', '{buyers} buyers · {sellers} sellers'), { buyers: m.buyers || 0, sellers: m.sellers || 0 })) + '</div>'
+        + '<div style="font-size:0.8em">' + esc(w('poll.marketHow', 'Buyers offer a price; sellers ask one.')) + '</div></div>'
     }
     const down = list => (list || []).slice().sort((a, b) => b - a)
     const up = list => (list || []).slice().sort((a, b) => a - b)
@@ -420,58 +426,63 @@ export function pollMarkup(poll, view) {
     const axis = '<g stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" fill="none"><path d="M' + left + ' ' + top + 'V' + (H - bottom) + 'H' + (W - right) + '"/></g>'
       + '<g fill="currentColor" fill-opacity="0.7" font-size="13">'
       + '<text x="' + (left - 6) + '" y="' + (y(poll.max) + 10) + '" text-anchor="end">' + esc(amount(poll.max)) + '</text><text x="' + (left - 6) + '" y="' + y(poll.min) + '" text-anchor="end">' + esc(amount(poll.min)) + '</text>'
-      + '<text x="' + x(n) + '" y="' + (H - 8) + '" text-anchor="end">' + n + ' units</text></g>'
-    const key = '<div class="pp-market-key" style="display:flex;flex-wrap:wrap;gap:1em;font-size:0.6em;line-height:1.3;text-align:left"><span style="color:' + demand + ';font-weight:700">Demand (bids)</span><span style="color:' + supply + ';font-weight:700">Supply (asks)</span>' + (revealed ? '<span style="opacity:0.75">Dashed: true values and costs</span>' : '') + '</div>'
+      + '<text x="' + x(n) + '" y="' + (H - 8) + '" text-anchor="end">' + esc(fill(w('poll.units', '{n} units'), { n: n })) + '</text></g>'
+    const key = '<div class="pp-market-key" style="display:flex;flex-wrap:wrap;gap:1em;font-size:0.6em;line-height:1.3;text-align:left"><span style="color:' + demand + ';font-weight:700">' + esc(w('poll.demand', 'Demand (bids)')) + '</span><span style="color:' + supply + ';font-weight:700">' + esc(w('poll.supply', 'Supply (asks)')) + '</span>' + (revealed ? '<span style="opacity:0.75">' + esc(w('poll.dashed', 'Dashed: true values and costs')) + '</span>' : '') + '</div>'
     return '<div class="pp-market" style="flex:1;min-height:5em;display:flex;flex-direction:column;gap:0.2em' + (v.sample ? ';opacity:0.55' : '') + '">'
-      + '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" style="flex:1;min-height:0;width:100%" role="img" aria-label="Supply and demand">' + axis
+      + '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" style="flex:1;min-height:0;width:100%" role="img" aria-label="' + esc(w('poll.supplyDemand', 'Supply and demand')) + '">' + axis
       + step(values, demand, true) + step(costs, supply, true) + step(bids, demand) + step(asks, supply)
       // The higher of the two lines is named above it and the other below
-      + level(price, 'currentColor', 'Price ' + cash(price || 0), !(eq > price))
-      + level(eq, '#1f9d63', 'Equilibrium ' + cash(eq || 0), price !== null && eq > price)
+      + level(price, 'currentColor', fill(w('poll.priceLine', 'Price {price}'), { price: cash(price || 0) }), !(eq > price))
+      + level(eq, '#1f9d63', fill(w('poll.equilibrium', 'Equilibrium {price}'), { price: cash(eq || 0) }), price !== null && eq > price)
       + '</svg>' + key + '</div>'
   }
-  const answers = v.voters == null ? '' : v.voters + (v.voters === 1 ? ' answer' : ' answers')
-  const average = rated && shown && v.values && v.values.length ? 'average ' + (v.values.reduce((a, b) => a + b, 0) / v.values.length).toFixed(1) : ''
-  const waiting = (worded || asking) && v.pending ? v.pending + ' waiting for approval' : ''
+  const answers = v.voters == null ? '' : fill(v.voters === 1 ? w('poll.answers.one', '{n} answer') : w('poll.answers.other', '{n} answers'), { n: v.voters })
+  const average = rated && shown && v.values && v.values.length ? fill(w('poll.average', 'average {average}'), { average: (v.values.reduce((a, b) => a + b, 0) / v.values.length).toFixed(1) }) : ''
+  const waiting = (worded || asking) && v.pending ? fill(w('poll.waiting', '{n} waiting for approval'), { n: v.pending }) : ''
   // What a closed or revealed market came to
   const trades = () => {
     const m = v.market || {}
-    const count = n => n + (n === 1 ? ' trade' : ' trades')
+    const count = n => fill(n === 1 ? w('poll.trades.one', '{n} trade') : w('poll.trades.other', '{n} trades'), { n: n })
     if (state === 'revealed' && typeof m.eqTrades === 'number') {
-      return [count(m.trades || 0) + ' of ' + m.eqTrades + ' possible', typeof m.efficiency === 'number' ? Math.round(100 * m.efficiency) + '% of the possible gains' : '']
+      return [fill(m.trades === 1 ? w('poll.tradesOf.one', '{n} trade of {possible} possible') : w('poll.tradesOf.other', '{n} trades of {possible} possible'), { n: m.trades || 0, possible: m.eqTrades }), typeof m.efficiency === 'number' ? fill(w('poll.gains', '{percent}% of the possible gains'), { percent: Math.round(100 * m.efficiency) }) : '']
     }
-    return [typeof m.price === 'number' ? 'price ' + cash(m.price) : 'no price: no bid met an ask', count(m.trades || 0)]
+    return [typeof m.price === 'number' ? fill(w('poll.price', 'price {price}'), { price: cash(m.price) }) : w('poll.noPrice', 'no price: no bid met an ask'), count(m.trades || 0)]
   }
-  const median = numeric && v.stats && v.stats.median !== null && shown ? 'median ' + amount(v.stats.median) : ''
-  // Whether voting is on, in its color: green while open, red once closed
-  const word = (name, color) => '<span class="pp-poll-' + name + '" style="color:' + color + '">' + name + '</span>'
+  const median = numeric && v.stats && v.stats.median !== null && shown ? fill(w('poll.median', 'median {median}'), { median: amount(v.stats.median) }) : ''
+  // Whether voting is on, in its color: green while open, red once closed, in
+  // a whole sentence, as languages order their words differently
+  const word = (name, color, label) => '<span class="pp-poll-' + name + '" style="color:' + color + '">' + esc(label) + '</span>'
+  // Each sentence has its own word for open or closed, as it may agree with
+  // its noun ("la votación está abierta", "el mercado está abierto")
+  const opened = (sentence, label) => fill(esc(sentence), { state: word('open', good, label) })
+  const closed = (sentence, label) => fill(esc(sentence), { state: word('closed', '#e5484d', label) })
   let lead = ''
   let parts = []
   if (asking) {
-    parts = state === 'editor' ? ['Questions show here in Live Present', poll.moderate ? 'once you approve them' : ''] : [waiting]
+    parts = state === 'editor' ? [w('poll.questionsLive', 'Questions show here in Live Present'), poll.moderate ? w('poll.onceApproved', 'once you approve them') : ''] : [waiting]
   } else if (traded && state !== 'static') {
-    if (state === 'open') lead = 'Market ' + word('open', good)
-    else if (state === 'closed') { lead = 'Market ' + word('closed', '#e5484d'); parts = trades() }
+    if (state === 'open') lead = opened(w('poll.marketOpen', 'Market {state}'), w('poll.marketOpenWord', 'open'))
+    else if (state === 'closed') { lead = closed(w('poll.marketClosed', 'Market {state}'), w('poll.marketClosedWord', 'closed')); parts = trades() }
     else if (state === 'revealed') parts = trades()
-    else parts = ['Orders show here in Live Present']
+    else parts = [w('poll.ordersLive', 'Orders show here in Live Present')]
   } else if (state === 'open') {
-    lead = 'Voting is ' + word('open', good)
-    parts = [poll.goTo ? 'the winner shows next' : '', poll.multiple ? 'pick all that apply' : '', answers, median, average, waiting]
+    lead = opened(w('poll.votingOpen', 'Voting is {state}'), w('poll.votingOpenWord', 'open'))
+    parts = [poll.goTo ? w('poll.winnerNext', 'the winner shows next') : '', poll.multiple ? w('poll.pickAll', 'pick all that apply') : '', answers, median, average, waiting]
   } else if (state === 'closed') {
-    lead = 'Voting ' + word('closed', '#e5484d')
+    lead = closed(w('poll.votingClosed', 'Voting {state}'), w('poll.votingClosedWord', 'closed'))
     parts = [answers, median, average, waiting]
-  } else if (state === 'revealed') parts = [numeric && v.join && marked ? 'Answer: ' + amount(poll.answer) : '', answers, median, average, waiting]
-  else if (state === 'editor' && worded) parts = ['Words show here in Live Present', poll.moderate ? 'once you approve them' : '']
-  else if (state === 'editor' && rated) parts = ['Ratings show here in Live Present']
-  else if (state === 'editor') parts = [poll.goTo ? 'The winning answer’s slide shows next' : 'Votes show here in Live Present', poll.multiple ? 'several answers allowed' : '', numeric ? 'from ' + amount(poll.min) + ' to ' + amount(poll.max) : '']
-  else if (poll.goTo && state === 'static' && !v.viewerUrl) parts = ['Click an answer to go to its slide']
+  } else if (state === 'revealed') parts = [numeric && v.join && marked ? fill(w('poll.answer', 'Answer: {answer}'), { answer: amount(poll.answer) }) : '', answers, median, average, waiting]
+  else if (state === 'editor' && worded) parts = [w('poll.wordsLive', 'Words show here in Live Present'), poll.moderate ? w('poll.onceApproved', 'once you approve them') : '']
+  else if (state === 'editor' && rated) parts = [w('poll.ratingsLive', 'Ratings show here in Live Present')]
+  else if (state === 'editor') parts = [poll.goTo ? w('poll.winnerSlideNext', 'The winning answer’s slide shows next') : w('poll.votesLive', 'Votes show here in Live Present'), poll.multiple ? w('poll.severalAllowed', 'several answers allowed') : '', numeric ? fill(w('poll.fromTo', 'from {min} to {max}'), { min: amount(poll.min), max: amount(poll.max) }) : '']
+  else if (poll.goTo && state === 'static' && !v.viewerUrl) parts = [w('poll.clickToGo', 'Click an answer to go to its slide')]
   // The rest as text: a number's units are the author's own
   const status = [lead].concat(parts.map(esc)).filter(Boolean).join(' · ')
-  const link = v.viewerUrl ? 'Answer on your phone: <a href="' + esc(v.viewerUrl) + '" target="_blank" rel="noopener" style="color:inherit">' + esc(v.viewerUrl.replace(/^https?:\/\//, '')) + '</a>' : ''
+  const link = v.viewerUrl ? fill(esc(w('poll.answerOnPhone', 'Answer on your phone: {link}')), { link: '<a href="' + esc(v.viewerUrl) + '" target="_blank" rel="noopener" style="color:inherit">' + esc(v.viewerUrl.replace(/^https?:\/\//, '')) + '</a>' }) : ''
   const join = v.join
     ? '<div class="pp-poll-join" style="flex:none;width:30%;max-width:9.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.3em;text-align:center">'
       + (v.join.qr ? '<div style="width:100%;aspect-ratio:1;background:#fff;border-radius:0.35em;overflow:hidden">' + v.join.qr + '</div>' : '')
-      + '<div style="font-size:0.55em;line-height:1.3;opacity:0.75;overflow-wrap:anywhere">Scan, or go to<br>' + esc(v.join.shown) + '</div>'
+      + '<div style="font-size:0.55em;line-height:1.3;opacity:0.75;overflow-wrap:anywhere">' + esc(w('poll.scanOrGo', 'Scan, or go to')) + '<br>' + esc(v.join.shown) + '</div>'
       + '<div style="font:700 1.15em/1 ui-monospace,Menlo,monospace;letter-spacing:0.12em;text-transform:uppercase">' + esc(v.join.code) + '</div>'
       + '</div>'
     : ''
@@ -484,12 +495,12 @@ export function pollMarkup(poll, view) {
 }
 
 // A poll's element in a presented deck, as its slide first shows it
-export function pollDeckHtml(el, live) {
+export function pollDeckHtml(el, live, wording) {
   const model = pollModel(el)
   const box = pollBox(el)
   // The audience's copy never has the right answer, nor goes to slides ahead
-  if (live?.viewer) return pollMarkup({ ...model, correct: [], answer: null, goTo: undefined }, { state: 'static', viewerUrl: live.joinUrl, box })
-  return pollMarkup(model, { ...(live?.join ? { state: 'open', join: live.join } : { state: 'static' }), box })
+  if (live?.viewer) return pollMarkup({ ...model, correct: [], answer: null, goTo: undefined }, { state: 'static', viewerUrl: live.joinUrl, box, ...(wording && { wording }) })
+  return pollMarkup(model, { ...(live?.join ? { state: 'open', join: live.join } : { state: 'static' }), box, ...(wording && { wording }) })
 }
 
 // In a presented deck: draws each poll as its slide's clicks have it, goes to
@@ -526,7 +537,7 @@ export function pollRuntime(win, config, markup, stats, rows) {
     box.innerHTML = markup(poll.model, {
       state: stateOf(box, poll), counts: r.counts, voters: r.voters, stats: numbers, values: r.values, words: r.words,
       questions: kind === 'qa' ? asked.questions : null, pending: kind === 'qa' ? asked.pending : r.pending,
-      market: kind === 'market' && results.has(poll.id) ? r : null, join: config.join, box: poll.box,
+      market: kind === 'market' && results.has(poll.id) ? r : null, join: config.join, box: poll.box, wording: config.words,
     })
   }
   const jump = id => {
@@ -565,7 +576,7 @@ export function pollRuntime(win, config, markup, stats, rows) {
       const row = { version: 'live-' + version }
       for (const key in line.fields) row[key] = columns[line.fields[key]]
       row.total = row.x.length
-      if (!r || !r.voters) row.note = 'Waiting for answers'
+      if (!r || !r.voters) row.note = (config.words && config.words['poll.waitingForAnswers']) || 'Waiting for answers'
       data[line.id] = row
     }
     return data
@@ -620,15 +631,17 @@ export function pollRuntime(win, config, markup, stats, rows) {
 
 // What a presented deck runs for its polls, or '': code for the script that
 // starts the deck. `graphs`, for the presenter's copy of a live session, are
-// those that plot polls' answers (pollData.js pollGraphs)
-export function pollDeckScript(presentation, live, graphs = []) {
+// those that plot polls' answers (pollData.js pollGraphs). `words` are the
+// viewer's (i18n/viewer.js viewerWords); the deck carries only the polls' own
+export function pollDeckScript(presentation, live, graphs = [], words) {
   if (live?.viewer) return ''
   const polls = (presentation?.slides || []).flatMap(slide => (slide.elements || []).filter(el => el.type === 'poll'))
     .map(el => ({ id: pollId(el), model: pollModel(el), box: pollBox(el), ...pollSteps(el, live?.join ? 'presenter' : null) }))
     .filter(p => live?.join || p.revealAt || p.model.goTo)
   if (!polls.length) return ''
   // In a <script>: no "</script>" or "<!--" can come from the polls
-  const config = JSON.stringify({ join: live?.join || null, polls, ...(live?.join && graphs.length && { graphs }) }).replace(/</g, '\\u003c')
+  const pollWords = words && Object.fromEntries(Object.entries(words).filter(([k]) => k.startsWith('poll.')))
+  const config = JSON.stringify({ join: live?.join || null, polls, ...(live?.join && graphs.length && { graphs }), ...(pollWords && { words: pollWords }) }).replace(/</g, '\\u003c')
   // Closed at both ends: the deck's other scripts run before and after it
   const code = `;(${pollRuntime.toString()})(window, ${config}, ${pollMarkup.toString()}, ${pollStats.toString()}, ${pollRows.toString()});`
   return `\n    ${code.replace(/<\/(script)/gi, '<\\/$1')}\n`

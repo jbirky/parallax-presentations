@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Jessica Birky
 
 // The languages Parallax's own words come in (not decks': those are their
-// authors'). English (locales/en.json) is the source and ships in the bundle;
+// authors'). English (locales/en/*.json) is the source and ships in the bundle;
 // the others load when picked. A key missing from a language falls back to
 // English, then to the key itself, so a half-translated screen still works.
 //
@@ -21,7 +21,14 @@
 // as in most tests, everything is English.
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, cloneElement, isValidElement, Fragment } from 'react'
-import en from './locales/en.json'
+
+// Each language's catalog is a folder of files, one per screen or part of
+// the site (locales/<lang>/<namespace>.json, holding that namespace's keys:
+// landing.json holds landing.*), so screens can be translated, and drafted
+// in parallel, apart. English is bundled; the others load when chosen.
+const enFiles = import.meta.glob('./locales/en/*.json', { eager: true, import: 'default' })
+const namespaceOf = path => path.slice(path.lastIndexOf('/') + 1, -'.json'.length)
+const en = Object.fromEntries(Object.entries(enFiles).map(([path, v]) => [namespaceOf(path), v]))
 
 // Each language in its own name. `beta`: drafted, not yet reviewed by a
 // native speaker (its catalog's _review list isn't empty; npm run i18n:check
@@ -39,8 +46,8 @@ export const DEFAULT_LOCALE = 'en'
 export const STORAGE_KEY = 'parallax.locale'
 const CODES = LANGUAGES.map(l => l.code)
 
-// The other catalogs, each its own chunk
-const loaders = import.meta.glob(['./locales/*.json', '!./locales/en.json'])
+// The other catalogs' files, each its own chunk
+const loaders = import.meta.glob(['./locales/*/*.json', '!./locales/en/*.json'])
 
 // { "a": { "b": "x" } } → { "a.b": "x" }; an array is kept whole and each
 // item by its place too ("a.list" and "a.list.0"). Keys starting with _ are
@@ -89,12 +96,11 @@ export function resolveLocale({ search = globalThis.location?.search || '', stor
 
 export async function loadCatalog(code) {
   if (catalogs[code]) return catalogs[code]
-  const load = loaders[`./locales/${code}.json`]
-  if (!load) return EN
-  const mod = await load()
-  const raw = mod.default || mod
-  catalogs[code] = flatten(raw)
-  unreviewed[code] = Array.isArray(raw._review) && raw._review.length > 0
+  const paths = Object.keys(loaders).filter(p => p.startsWith(`./locales/${code}/`))
+  if (!paths.length) return EN
+  const files = await Promise.all(paths.map(p => loaders[p]().then(mod => [namespaceOf(p), mod.default || mod])))
+  catalogs[code] = flatten(Object.fromEntries(files))
+  unreviewed[code] = files.some(([, raw]) => Array.isArray(raw._review) && raw._review.length > 0)
   return catalogs[code]
 }
 
@@ -124,6 +130,30 @@ export function translate(locale, key, vars) {
 }
 
 const englishT = (key, vars) => translate('en', key, vars)
+
+// The language showing, for words said outside React (apiErrorText)
+let active = DEFAULT_LOCALE
+
+// Words outside React (utils/plans.js): the language showing, and t() in it
+export const activeLocale = () => active
+export const tActive = (key, vars) => translate(active, key, vars)
+// The Intl tag for the language showing ('en' is written as in the US)
+export const intlLocale = () => (active === 'en' ? 'en-US' : active)
+
+// An API error in the language showing: the server sends a stable code (and
+// vars) beside its English message, { error, code, vars }; errors.<code> in
+// the catalog says it. Null when there's no code or no words for it, so the
+// English message is shown (utils/api.js checked()).
+export function apiErrorText(body) {
+  const code = body?.code
+  if (typeof code !== 'string' || !/^[a-z_]+$/.test(code)) return null
+  const key = `errors.${code}`
+  const cat = catalogs[active] || EN
+  const known = k => k in cat || k in EN
+  const vars = body.vars && typeof body.vars === 'object' ? body.vars : undefined
+  if (!known(key) && !known(`${key}.other`)) return null
+  return translate(active, key, vars)
+}
 const I18nContext = createContext({ locale: DEFAULT_LOCALE, t: englishT, setLocale: () => {} })
 
 export function I18nProvider({ children, initial }) {
@@ -156,7 +186,8 @@ export function I18nProvider({ children, initial }) {
 
   const value = useMemo(() => {
     const ready = loaded === locale
-    const t = (key, vars) => translate(ready ? locale : 'en', key, vars)
+    active = ready ? locale : 'en'
+    const t = (key, vars) => translate(active, key, vars)
     return { locale, t, setLocale, ready }
   }, [locale, loaded, setLocale])
 

@@ -1,0 +1,29 @@
+{
+  "_review": ["*"],
+  "unlimited": "无限演示文稿",
+  "editable": {
+    "one": "{count} 份可编辑的演示文稿，更早的为只读",
+    "other": "{count} 份可编辑的演示文稿，更早的为只读"
+  },
+  "storage": "{size} 存储空间",
+  "filesUpTo": "单个文件最大 {size}",
+  "percentOff": "优惠 {percent}%",
+  "amountOff": "立减 {amount}",
+  "forMonths": {
+    "one": "{count} 个月内 {amount}",
+    "other": "{count} 个月内 {amount}"
+  },
+  "firstTime": "首次 {amount}",
+  "by": {
+    "month": "按月",
+    "year": "按年"
+  },
+  "per": {
+    "month": "每月 {amount}",
+    "year": "每年 {amount}"
+  },
+  "perSeat": {
+    "month": "每席位每月 {amount}",
+    "year": "每席位每年 {amount}"
+  }
+}

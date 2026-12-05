@@ -1,0 +1,28 @@
+{
+  "file_too_big_guest": "Guest uploads are limited to {limit} per file.",
+  "file_too_big_team": "Files are limited to {limit} each on the team's {plan} plan.",
+  "file_too_big_owner": "Files are limited to {limit} each on the owner's {plan} plan.",
+  "file_too_big_own": "Files are limited to {limit} each on the {plan} plan.",
+  "file_too_big_own_free": "Files are limited to {limit} each on the {plan} plan.",
+  "storage_full_guest": "Guest storage is full ({limit}). Delete some files to upload more.",
+  "storage_full_team": "The team's storage is full ({limit}). Ask its owner for more seats, or delete some files.",
+  "storage_full_owner": "The owner's storage is full ({limit} on the {plan} plan). Ask them to free some space.",
+  "storage_full_own": "Your storage is full ({limit} on the {plan} plan). Delete some files to upload more.",
+  "storage_full_own_free": "Your storage is full ({limit} on the {plan} plan). Delete some files or upgrade to upload more.",
+  "template_limit": "You can keep up to {limit} templates. Delete one to save another.",
+  "version_limit": "A presentation can keep up to {limit} saved versions. Delete one in History to save another.",
+  "guest_presentation_limit": "Guest mode is limited to one presentation.",
+  "guest_expired": "This guest session has ended.",
+  "guest_forbidden": "Create a free account to use this feature.",
+  "view_only": "You can view this presentation but not change it.",
+  "not_signed_in": "Not signed in",
+  "live_limit": {
+    "one": "The {plan} plan has {count} live dataset, and you’re using it.",
+    "other": "The {plan} plan has {count} live datasets, and you’re using all of them."
+  },
+  "live_none": "The {plan} plan doesn’t include live datasets.",
+  "team_no_room": "{team} doesn't have room for it ({size}; {free} free).",
+  "team_no_room_deck": "{team} doesn't have room for its files and data ({size}; {free} free).",
+  "own_no_room_deck": "Your storage doesn't have room for its files ({size}; {free} free on the {plan} plan).",
+  "bad_locale": "That language isn’t available."
+}

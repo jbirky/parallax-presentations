@@ -13,6 +13,7 @@ import { api, setGuestToken } from '../utils/api'
 import { startAnalytics, track } from '../utils/analytics'
 import BetaBadge from '../components/BetaBadge'
 import { loadTurnstile } from '../utils/turnstile'
+import { useT } from '../i18n'
 
 const TOKEN_KEY = 'parallax-guest-token'
 // User input counts as activity; tell the server at most this often
@@ -36,6 +37,7 @@ export async function firstDeck() {
 const muted = { color: 'var(--text-muted, #888)', fontSize: 14, maxWidth: 460, lineHeight: 1.6, margin: 0 }
 
 export default function GuestPage({ theme, onThemeChange }) {
+  const t = useT()
   // loading | start | editor | expired | unavailable | error
   const [state, setState] = useState('loading')
   const [presentationId, setPresentationId] = useState(null)
@@ -108,14 +110,14 @@ export default function GuestPage({ theme, onThemeChange }) {
         theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
         callback: token => setVerification(token),
         'expired-callback': () => setVerification(null),
-        'error-callback': () => setError('Verification failed. Please reload the page and try again.'),
+        'error-callback': () => setError(t('pages.guest.verifyFailed')),
       })
     }).catch(err => setError(err.message))
     return () => {
       cancelled = true
       if (widgetId !== undefined) window.turnstile?.remove(widgetId)
     }
-  }, [state, siteKey])
+  }, [state, siteKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
   async function start() {
     setStarting(true)
@@ -179,44 +181,39 @@ export default function GuestPage({ theme, onThemeChange }) {
         <span style={{ color: 'var(--accent, #6366f1)' }}>P</span>arallax<BetaBadge />
       </h1>
 
-      {state === 'loading' && <p style={muted}>Loading…</p>}
+      {state === 'loading' && <p style={muted}>{t('pages.guest.loading')}</p>}
 
       {state === 'unavailable' && (
         <>
-          <p style={muted}>Guest mode isn't available right now. Sign in to use the editor.</p>
-          <a href="/sign-in" className="btn btn-primary" style={{ textDecoration: 'none' }}>Sign in</a>
+          <p style={muted}>{t('pages.guest.unavailable')}</p>
+          <a href="/sign-in" className="btn btn-primary" style={{ textDecoration: 'none' }}>{t('pages.guest.signIn')}</a>
         </>
       )}
 
       {state === 'expired' && (
         <>
-          <p style={muted}>
-            This guest session has ended, and its presentation and uploads were deleted.
-          </p>
-          <button className="btn btn-primary" onClick={showStart}>Start a new guest session</button>
+          <p style={muted}>{t('pages.guest.ended')}</p>
+          <button className="btn btn-primary" onClick={showStart}>{t('pages.guest.startNew')}</button>
         </>
       )}
 
       {state === 'error' && (
         <>
           <p style={muted}>{error}</p>
-          <button className="btn btn-primary" onClick={() => window.location.reload()}>Try again</button>
+          <button className="btn btn-primary" onClick={() => window.location.reload()}>{t('pages.guest.tryAgain')}</button>
         </>
       )}
 
       {state === 'start' && (
         <>
           <h2 style={{ fontSize: 18, fontWeight: 600, color: 'var(--text-primary, #fff)', margin: 0 }}>
-            Try the editor as a guest
+            {t('pages.guest.title')}
           </h2>
-          <p style={muted}>
-            No account needed. Your presentation and uploads are deleted when you close this tab,
-            or after {idleHours} hours without activity. To keep your work, use
-            Export&nbsp;→&nbsp;Export Offline HTML before you leave.
-          </p>
+          <p style={muted}>{t('pages.guest.intro', { hours: idleHours })}</p>
           <div ref={widgetRef} style={{ minHeight: 65 }} />
           <button className="btn btn-primary" disabled={!verification || starting} onClick={start}>
-            {starting ? 'Opening…' : 'Open the editor'}
+            {starting ? t('pages.guest.opening') : t('pages.guest.open')}
+
           </button>
           {error && <p style={{ ...muted, color: 'var(--danger, #ef4444)' }}>{error}</p>}
         </>

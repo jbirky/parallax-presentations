@@ -1,0 +1,93 @@
+{
+  "_review": [
+    "*"
+  ],
+  "askNewLink": "Bitte die Person, die ihn geschickt hat, um einen neuen Link.",
+  "toPresentations": "Zu deinen Präsentationen",
+  "openingInvitation": "Einladung wird geöffnet…",
+  "notNow": "Nicht jetzt",
+  "teamJoin": {
+    "already": {
+      "owner": "Du bist bereits in {team}, als Eigentümer.",
+      "admin": "Du bist bereits in {team}, als Admin.",
+      "member": "Du bist bereits in {team}, als Mitglied.",
+      "viewer": "Du bist bereits in {team}, als Betrachter."
+    },
+    "openTeam": "Team öffnen",
+    "invitedBy": {
+      "owner": "{name} hat dich eingeladen, {team} als Eigentümer beizutreten",
+      "admin": "{name} hat dich eingeladen, {team} als Admin beizutreten",
+      "member": "{name} hat dich eingeladen, {team} als Mitglied beizutreten",
+      "viewer": "{name} hat dich eingeladen, {team} als Betrachter beizutreten"
+    },
+    "invited": {
+      "owner": "Du bist eingeladen, {team} als Eigentümer beizutreten",
+      "admin": "Du bist eingeladen, {team} als Admin beizutreten",
+      "member": "Du bist eingeladen, {team} als Mitglied beizutreten",
+      "viewer": "Du bist eingeladen, {team} als Betrachter beizutreten"
+    },
+    "seatsFull": "Alle Plätze in {team} sind belegt. Bitte den Eigentümer, einen Platz hinzuzufügen, und öffne diesen Link dann noch einmal.",
+    "roleNotes": {
+      "admin": "Als Admin kannst du Leute einladen und ihre Rollen ändern.",
+      "member": "Du belegst einen der Plätze des Teams.",
+      "viewer": "Betrachter belegen keinen der Plätze des Teams."
+    },
+    "joining": "Beitritt läuft…",
+    "join": "Dem Team beitreten"
+  },
+  "invite": {
+    "alreadyEdit": "Du kannst „{title}“ bereits bearbeiten",
+    "invitedEdit": "{name} hat dich eingeladen, „{title}“ zu bearbeiten",
+    "untitled": "Ohne Titel",
+    "canChange": "Du kannst sie ändern und Dateien hochladen, und sie erscheint in deinem Dashboard unter Mit dir geteilt.",
+    "welcomeMonth": "Willkommen bei Parallax: Nimm an, und du bekommst einen Monat Pro geschenkt.",
+    "welcomeDays": "Willkommen bei Parallax: Nimm an, und du bekommst {count} Tage Pro geschenkt.",
+    "opening": "Wird geöffnet…",
+    "open": "Präsentation öffnen",
+    "accept": "Annehmen und öffnen"
+  },
+  "consent": {
+    "notHere": "Diese Seite öffnet sich, wenn eine KI-App sich bei Parallax anmelden möchte.",
+    "anApp": "Eine KI-App",
+    "wants": "{name} möchte dein Parallax-Konto nutzen",
+    "from": "Von <b>{host}</b>",
+    "unverifiedHost": "Parallax kann nicht bestätigen, wer diese App erstellt hat: Sie schickt dich zurück zu <b>{host}</b>. Erlaube sie nur, wenn du sie gerade selbst verbunden hast.",
+    "unverified": "Parallax kann nicht bestätigen, wer diese App erstellt hat. Erlaube sie nur, wenn du sie gerade selbst verbunden hast.",
+    "signedInAs": "Angemeldet als <b>{who}</b>",
+    "ableTo": "Sie wird Folgendes können:",
+    "presentations": "Deine Präsentationen auflisten, neue erstellen und die, die du bearbeiten darfst, so ändern, wie du es kannst",
+    "scopes": {
+      "profile": "Deinen Namen und dein Bild sehen",
+      "email": "Deine E-Mail-Adresse sehen",
+      "offline_access": "Verbunden bleiben, bis du sie unter KI-Zugriff abschaltest"
+    },
+    "undo": "Vor jeder Sitzung wird eine Version gespeichert, sodass du ihre Änderungen in History rückgängig machen kannst. Du kannst sie jederzeit in Parallax unter KI-Zugriff abschalten.",
+    "goingBack": "Zurück…",
+    "deny": "Ablehnen",
+    "allowing": "Wird erlaubt…",
+    "allow": "Erlauben"
+  },
+  "templateUse": {
+    "gone": "Diese Vorlage ist nicht mehr verfügbar.",
+    "loadFailed": "Die Vorlagen konnten nicht geladen werden. Versuch es gleich noch einmal.",
+    "seeTemplates": "Vorlagen ansehen",
+    "opening": "Vorlage wird geöffnet…",
+    "title": "Eine Präsentation mit „{title}“ beginnen",
+    "copyNote": "Eine Kopie landet in deinen Präsentationen, und du kannst sie frei ändern. Die Vorlage bleibt, wie sie ist.",
+    "making": "Deine Kopie wird erstellt…",
+    "make": "Meine Kopie erstellen"
+  },
+  "guest": {
+    "loading": "Wird geladen…",
+    "unavailable": "Der Gastmodus ist gerade nicht verfügbar. Melde dich an, um den Editor zu nutzen.",
+    "signIn": "Anmelden",
+    "ended": "Diese Gastsitzung ist beendet, und ihre Präsentation und Uploads wurden gelöscht.",
+    "startNew": "Neue Gastsitzung starten",
+    "tryAgain": "Erneut versuchen",
+    "verifyFailed": "Die Überprüfung ist fehlgeschlagen. Bitte lade die Seite neu und versuch es noch einmal.",
+    "title": "Den Editor als Gast ausprobieren",
+    "intro": "Kein Konto nötig. Deine Präsentation und Uploads werden gelöscht, wenn du diesen Tab schließt oder nach {hours} Stunden ohne Aktivität. Um deine Arbeit zu behalten, nutze Export → Export Offline HTML, bevor du gehst.",
+    "opening": "Wird geöffnet…",
+    "open": "Editor öffnen"
+  }
+}

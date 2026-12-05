@@ -1,0 +1,110 @@
+{
+  "_review": ["*"],
+  "title": "团队",
+  "close": "关闭",
+  "loading": "正在加载…",
+  "notForSale": "团队暂未开放购买。",
+  "cancel": "取消",
+  "continueToPayment": "继续付款",
+  "roles": {
+    "owner": "所有者",
+    "admin": "管理员",
+    "member": "成员",
+    "viewer": "查看者"
+  },
+  "roleHints": {
+    "admin": "邀请他人并管理团队",
+    "member": "占用一个席位",
+    "viewer": "不占用席位"
+  },
+  "status": {
+    "past_due": "这个团队的上一次付款失败。重试期间一切照常可用。",
+    "lapsed": "这个团队的订阅已结束。"
+  },
+  "price": {
+    "billed": "计费方式",
+    "yearly": "按年：{price}",
+    "monthly": "按月：{price}",
+    "forSeats": "（{seats} 个席位共 {price}）"
+  },
+  "create": {
+    "title": "创建团队",
+    "intro": "团队共享演示文稿、文件夹和 {plan} 存储空间。所有者、管理员和成员各占一个席位；查看者不占。你将在 Stripe 页面付款，之后可以调整席位数。",
+    "name": "团队名称",
+    "namePlaceholder": "系外行星实验室",
+    "seats": "席位（至少 {count} 个）",
+    "opening": "正在打开结账页面…",
+    "button": "创建团队"
+  },
+  "billing": {
+    "title": "账单",
+    "seatsPaid": "已付费席位",
+    "changeSeats": "调整席位",
+    "manage": "管理账单",
+    "difference": "Stripe 会按本计费周期的剩余时间收取或退还差额。",
+    "portalNote": "发票、付款方式和取消订阅都在 Stripe 的账单页面上。",
+    "updatePayment": "更新付款方式",
+    "seats": "席位",
+    "lapsed": "重新为团队付费后，即可编辑其演示文稿。",
+    "notStripe": "这个团队不是通过 Stripe 付费的。",
+    "pay": "为这个团队付费"
+  },
+  "invite": {
+    "role": "角色",
+    "roleOption": "{role}：{hint}",
+    "lasts": "有效期",
+    "days": "{count} 天",
+    "never": "永不过期",
+    "emailPlaceholder": "对方的邮箱，用于发送链接",
+    "onlyEmailPlaceholder": "仅限此邮箱（可选）",
+    "emailLabel": "接收邀请的邮箱地址",
+    "onlyEmailLabel": "仅限此邮箱地址",
+    "send": "发送邀请",
+    "make": "创建链接",
+    "newLink": "新邀请链接",
+    "copy": "复制",
+    "copied": "已复制",
+    "emailed": "邀请已发送至 {email}，附带此链接，且仅限该地址使用。你也可以现在复制它；它不会再次显示。",
+    "notEmailed": "邀请邮件未能发送：{error} ",
+    "copyFor": "请立即复制链接并发送给 {email}：它仅限该地址使用，且不会再次显示。",
+    "copyNow": "请立即复制：链接不会再次显示。把它发送给你要邀请的人。"
+  },
+  "detail": {
+    "allTeams": "所有团队",
+    "teamName": "团队名称",
+    "rename": "重命名",
+    "seatsUsed": "已用 {used} 个席位，共 {seats} 个。",
+    "youAre": {
+      "owner": "你是所有者。",
+      "admin": "你是管理员。",
+      "member": "你是成员。",
+      "viewer": "你是查看者。"
+    },
+    "seatRule": "所有者、管理员和成员各占一个席位；查看者不占。",
+    "members": "成员",
+    "you": "{name}（你）",
+    "roleOf": "{name} 的角色",
+    "handTo": "把团队转交给 {name}",
+    "handConfirm": "把 {team} 转交给 {name}？对方将成为所有者，你将成为管理员。",
+    "remove": "移除 {name}",
+    "removeConfirm": "将 {name} 从 {team} 中移除？",
+    "invites": "邀请链接",
+    "invitesEmail": "添加对方的邮箱即可向其发送邀请：链接仅限该地址使用。不填邮箱时，任何已登录的人打开链接都会以对应角色加入，直到链接过期或被你撤销。",
+    "invitesNoEmail": "任何已登录的人打开链接都会以对应角色加入，直到链接过期或被你撤销。将链接限定为一个邮箱地址，即可只给一个人使用。",
+    "link": "{role}链接 …{hint}",
+    "onlyEmail": "仅限 {email}",
+    "anyone": "任何持有链接的人",
+    "neverExpires": "永不过期",
+    "expires": "{date} 过期",
+    "revoke": "撤销",
+    "leave": "退出团队",
+    "leaveConfirm": "退出 {team}？你需要新的邀请才能重新加入。"
+  },
+  "list": {
+    "people": {
+      "one": "{count} 人",
+      "other": "{count} 人"
+    },
+    "none": "你还没有加入团队。要加入一个团队，请打开其所有者或管理员发来的邀请链接。"
+  }
+}

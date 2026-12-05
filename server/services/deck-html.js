@@ -5061,23 +5061,23 @@ var require_util2 = __commonJS({
     exports2.urlGenerate = urlGenerate;
     var MAX_CACHED_INPUTS = 32;
     function lruMemoize(f) {
-      var cache4 = [];
+      var cache5 = [];
       return function(input) {
-        for (var i = 0; i < cache4.length; i++) {
-          if (cache4[i].input === input) {
-            var temp = cache4[0];
-            cache4[0] = cache4[i];
-            cache4[i] = temp;
-            return cache4[0].result;
+        for (var i = 0; i < cache5.length; i++) {
+          if (cache5[i].input === input) {
+            var temp = cache5[0];
+            cache5[0] = cache5[i];
+            cache5[i] = temp;
+            return cache5[0].result;
           }
         }
         var result = f(input);
-        cache4.unshift({
+        cache5.unshift({
           input,
           result
         });
-        if (cache4.length > MAX_CACHED_INPUTS) {
-          cache4.pop();
+        if (cache5.length > MAX_CACHED_INPUTS) {
+          cache5.pop();
         }
         return result;
       };
@@ -27949,6 +27949,8 @@ function pollStepMarkers(slide, live) {
 function pollMarkup(poll, view) {
   const esc15 = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const v = view || {};
+  const w = (k, en) => v.wording && v.wording[k] || en;
+  const fill = (text, parts2) => text.replace(/\{(\w+)\}/g, (all, name50) => name50 in parts2 ? parts2[name50] : all);
   const state = v.state || "static";
   const numeric = poll.kind === "number";
   const rated = poll.kind === "rating";
@@ -27995,13 +27997,13 @@ function pollMarkup(poll, view) {
     const share = counting ? Math.round(100 * (v.counts[i] || 0) / total) : 0;
     const dim = state === "revealed" && marked && !right || winner >= 0 && winner !== i ? "opacity:0.5;" : "";
     const to = poll.goTo && poll.goTo[i] ? ' data-go="' + esc15(poll.goTo[i]) + '"' : "";
-    return '<div class="pp-poll-option"' + (right ? " data-correct" : "") + (winner === i ? " data-winner" : "") + to + ' style="position:relative;display:flex;align-items:center;gap:0.6em;padding:0.3em 0.55em;border:2px solid ' + (right ? good : winner === i ? accent : line) + ";border-radius:0.45em;overflow:hidden;" + (to ? "cursor:pointer;" : "") + dim + '">' + (counting ? '<i style="position:absolute;left:0;top:0;bottom:0;width:' + share + "%;background:color-mix(in srgb, " + (right ? good : accent) + ' 30%, transparent)"></i>' : "") + '<b style="position:relative;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;border:2px solid ' + (right ? good : accent) + ';font-size:0.68em;line-height:1">' + (right ? "✓" : "ABCDEFGHIJ".charAt(i)) + '</b><span style="position:relative;flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.25">' + esc15(text) + "</span>" + (counting ? '<span class="pp-poll-share" style="position:relative;flex:none;font-weight:700;font-variant-numeric:tabular-nums">' + share + "%</span>" : "") + (to ? '<span class="pp-poll-arrow" aria-hidden="true" style="position:relative;flex:none;font-weight:700;color:' + accent + '">' + (winner === i ? "Next →" : "→") + "</span>" : "") + "</div>";
+    return '<div class="pp-poll-option"' + (right ? " data-correct" : "") + (winner === i ? " data-winner" : "") + to + ' style="position:relative;display:flex;align-items:center;gap:0.6em;padding:0.3em 0.55em;border:2px solid ' + (right ? good : winner === i ? accent : line) + ";border-radius:0.45em;overflow:hidden;" + (to ? "cursor:pointer;" : "") + dim + '">' + (counting ? '<i style="position:absolute;left:0;top:0;bottom:0;width:' + share + "%;background:color-mix(in srgb, " + (right ? good : accent) + ' 30%, transparent)"></i>' : "") + '<b style="position:relative;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;border:2px solid ' + (right ? good : accent) + ';font-size:0.68em;line-height:1">' + (right ? "✓" : "ABCDEFGHIJ".charAt(i)) + '</b><span style="position:relative;flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.25">' + esc15(text) + "</span>" + (counting ? '<span class="pp-poll-share" style="position:relative;flex:none;font-weight:700;font-variant-numeric:tabular-nums">' + share + "%</span>" : "") + (to ? '<span class="pp-poll-arrow" aria-hidden="true" style="position:relative;flex:none;font-weight:700;color:' + accent + '">' + (winner === i ? w("poll.next", "Next →") : "→") + "</span>" : "") + "</div>";
   }).join("");
   const chart = () => {
     const stats = v.stats;
     const drawn = !!stats && (shown || state === "editor");
     if (!drawn && !running && state !== "editor") {
-      const text = marked ? "Answer: " + amount(poll.answer) : "Answer with a number from " + amount(poll.min) + " to " + amount(poll.max);
+      const text = marked ? fill(w("poll.answer", "Answer: {answer}"), { answer: amount(poll.answer) }) : fill(w("poll.answerRange", "Answer with a number from {min} to {max}"), { min: amount(poll.min), max: amount(poll.max) });
       return '<div class="pp-poll-range" style="padding:0.6em 0.7em;border:2px solid ' + (marked ? good : line) + ';border-radius:0.45em;text-align:left">' + esc15(text) + "</div>";
     }
     const bins = drawn ? stats.bins : [];
@@ -28010,7 +28012,7 @@ function pollMarkup(poll, view) {
     const at = (n) => Math.max(0, Math.min(100, 100 * (n - lo) / (hi - lo || 1)));
     const tallest = Math.max(1, ...bins.map((b) => b.count));
     const bars = bins.map((b) => '<i class="pp-poll-bin" data-count="' + b.count + '" style="position:absolute;bottom:0;left:calc(' + at(b.from) + "% + 1px);width:calc(" + (at(b.to) - at(b.from)) + "% - 2px);height:" + Math.round(84 * b.count / tallest) + "%;background:color-mix(in srgb, " + accent + " 60%, transparent);border-radius:0.2em 0.2em 0 0" + (v.sample ? ";opacity:0.45" : "") + '"></i>').join("");
-    const middle = !drawn ? '<span style="position:absolute;left:0;right:0;top:35%;text-align:center;font-size:0.8em;opacity:0.6">' + (poll.showResults === "closed" && state === "open" ? "Answers show when voting closes" : "") + "</span>" : "";
+    const middle = !drawn ? '<span style="position:absolute;left:0;right:0;top:35%;text-align:center;font-size:0.8em;opacity:0.6">' + (poll.showResults === "closed" && state === "open" ? esc15(w("poll.answersWhenClosed", "Answers show when voting closes")) : "") + "</span>" : "";
     const right = marked ? at(poll.answer) : 0;
     const mark = marked ? '<span data-correct style="position:absolute;top:0;bottom:0;left:' + right + "%;border-left:3px solid " + good + '"><b style="position:absolute;top:0;' + (right > 70 ? "right:0.45em" : "left:0.3em") + ";white-space:nowrap;color:" + good + ';font-size:0.75em;line-height:1.2">✓ ' + esc15(amount(poll.answer)) + "</b></span>" : "";
     return '<div class="pp-poll-chart" style="position:relative;flex:1;min-height:3em;border-bottom:2px solid ' + line + '">' + bars + middle + mark + '</div><div class="pp-poll-axis" style="display:flex;justify-content:space-between;font-size:0.6em;line-height:1.2;opacity:0.7"><span>' + esc15(amount(poll.min)) + "</span><span>" + esc15(amount(poll.max)) + "</span></div>";
@@ -28029,17 +28031,17 @@ function pollMarkup(poll, view) {
     const counts = points.map((n) => given ? given.filter((x) => x === n).length : 0);
     const tallest = Math.max(1, ...counts);
     const columns = points.map((n, i) => '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:0.2em"><div style="position:relative;flex:1;border-bottom:2px solid ' + line + '"><i class="pp-poll-bin" data-count="' + counts[i] + '" style="position:absolute;bottom:0;left:6%;width:88%;height:' + Math.round(92 * counts[i] / tallest) + "%;background:color-mix(in srgb, " + accent + " 60%, transparent);border-radius:0.2em 0.2em 0 0" + (v.sample ? ";opacity:0.45" : "") + '"></i></div><b style="font-size:0.7em;line-height:1.2;text-align:center">' + n + "</b></div>").join("");
-    return '<div class="pp-poll-chart" style="position:relative;flex:1;min-height:3.5em;display:flex;gap:0.35em">' + columns + (held ? note("Answers show when voting closes") : "") + "</div>" + ends;
+    return '<div class="pp-poll-chart" style="position:relative;flex:1;min-height:3.5em;display:flex;gap:0.35em">' + columns + (held ? note(w("poll.answersWhenClosed", "Answers show when voting closes")) : "") + "</div>" + ends;
   };
   const cloud = () => {
     const list = v.words && (shown || state === "editor") ? v.words.slice(0, 60) : [];
-    if (!list.length && !running && state !== "editor") return instead("Answer with a word or short phrase");
-    const top = Math.max(1, ...list.map((w) => w.count));
-    const sizes = list.map((w) => top === 1 ? 1.4 : 0.9 + 1.7 * (Math.sqrt(w.count) - 1) / (Math.sqrt(top) - 1));
+    if (!list.length && !running && state !== "editor") return instead(w("poll.answerWords", "Answer with a word or short phrase"));
+    const top = Math.max(1, ...list.map((w2) => w2.count));
+    const sizes = list.map((w2) => top === 1 ? 1.4 : 0.9 + 1.7 * (Math.sqrt(w2.count) - 1) / (Math.sqrt(top) - 1));
     const box = v.box || [800, 340];
     const width = box[0] - (v.join ? Math.min(box[0] * 0.3, 9.5 * size) + 1.1 * size : 0);
     const height = Math.max(3 * size, box[1] - 5 * size);
-    const area = list.reduce((sum, w, i) => sum + (w.word.length * 0.58 + 0.7) * sizes[i] * size * (1.25 * sizes[i] * size), 0);
+    const area = list.reduce((sum, w2, i) => sum + (w2.word.length * 0.58 + 0.7) * sizes[i] * size * (1.25 * sizes[i] * size), 0);
     const scale = Math.min(1, Math.sqrt(0.75 * width * height / Math.max(1, area)));
     const colors = [accent, "inherit", good, "color-mix(in srgb, " + accent + " 55%, currentColor)"];
     const mix = (text) => {
@@ -28047,26 +28049,26 @@ function pollMarkup(poll, view) {
       for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) % 100003;
       return h;
     };
-    const spans = list.map((w, i) => ({ w, em: Math.min(sizes[i] * scale, width / Math.max(1, w.word.length * 0.62 * size)), key: mix(w.word) })).sort((a, b) => a.key - b.key).map((x) => '<span class="pp-poll-word" data-count="' + x.w.count + '" style="font-size:' + Math.round(x.em * 100) / 100 + "em;font-weight:700;line-height:1.2;max-width:100%;overflow-wrap:anywhere;color:" + colors[x.key % colors.length] + (v.sample ? ";opacity:0.45" : "") + '">' + esc15(x.w.word) + "</span>").join("");
-    const empty = !list.length ? note(held ? "Words show when voting closes" : "Waiting for words") : "";
+    const spans = list.map((w2, i) => ({ w: w2, em: Math.min(sizes[i] * scale, width / Math.max(1, w2.word.length * 0.62 * size)), key: mix(w2.word) })).sort((a, b) => a.key - b.key).map((x) => '<span class="pp-poll-word" data-count="' + x.w.count + '" style="font-size:' + Math.round(x.em * 100) / 100 + "em;font-weight:700;line-height:1.2;max-width:100%;overflow-wrap:anywhere;color:" + colors[x.key % colors.length] + (v.sample ? ";opacity:0.45" : "") + '">' + esc15(x.w.word) + "</span>").join("");
+    const empty = !list.length ? note(held ? w("poll.wordsWhenClosed", "Words show when voting closes") : w("poll.waitingForWords", "Waiting for words")) : "";
     return '<div class="pp-poll-cloud" style="position:relative;flex:1;min-height:3.5em;overflow:hidden;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:baseline;column-gap:0.7em;row-gap:0.1em;text-align:center">' + spans + empty + "</div>";
   };
   const asks = () => {
     const list = v.questions || [];
-    if (!list.length && !running && state !== "editor") return instead("Ask questions from your phone during Live Present");
+    if (!list.length && !running && state !== "editor") return instead(w("poll.askFromPhone", "Ask questions from your phone during Live Present"));
     const box = v.box || [800, 340];
     const fits = Math.max(1, Math.floor((box[1] - 4.4 * size) / (2 * size)));
     const items = list.slice(0, fits).map((q) => '<li class="pp-qa-item" style="display:flex;align-items:baseline;gap:0.6em;margin:0;padding:0.2em 0.55em;border:2px solid ' + line + ";border-radius:0.45em;text-align:left" + (v.sample ? ";opacity:0.45" : "") + '"><b style="flex:none;min-width:2.4em;font-size:0.75em;color:' + accent + ';font-variant-numeric:tabular-nums">▲ ' + (q.votes || 0) + '</b><span style="flex:1;min-width:0;font-size:0.82em;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere">' + esc15(q.text) + "</span></li>").join("");
-    const more = list.length > fits ? '<div class="pp-qa-more" style="font-size:0.65em;opacity:0.7;text-align:left">+ ' + (list.length - fits) + " more</div>" : "";
-    return '<div class="pp-qa" style="position:relative;flex:1;min-height:3em;overflow:hidden;display:flex;flex-direction:column;gap:0.3em"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.3em">' + items + "</ul>" + more + (list.length ? "" : note("Questions show here as they come in")) + "</div>";
+    const more = list.length > fits ? '<div class="pp-qa-more" style="font-size:0.65em;opacity:0.7;text-align:left">' + esc15(fill(w("poll.more", "+ {n} more"), { n: list.length - fits })) + "</div>" : "";
+    return '<div class="pp-qa" style="position:relative;flex:1;min-height:3em;overflow:hidden;display:flex;flex-direction:column;gap:0.3em"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.3em">' + items + "</ul>" + more + (list.length ? "" : note(w("poll.questionsComing", "Questions show here as they come in"))) + "</div>";
   };
   const cash = (n) => (poll.prefix || "") + Number(n).toLocaleString("en-US", { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }) + (poll.suffix || "");
   const market = () => {
     const m = v.market || {};
-    if (!v.market && !running && state !== "editor") return instead("A market game: the audience buys and sells on their phones in Live Present");
+    if (!v.market && !running && state !== "editor") return instead(w("poll.marketGame", "A market game: the audience buys and sells on their phones in Live Present"));
     if (state === "open") {
       const orders = v.voters || 0;
-      return '<div class="pp-market-open" style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:left;gap:0.3em"><div style="font-size:2.2em;font-weight:800;line-height:1.1">' + orders + (orders === 1 ? " order in" : " orders in") + '</div><div style="font-size:0.8em;opacity:0.75">' + (m.buyers || 0) + " buyers · " + (m.sellers || 0) + ' sellers</div><div style="font-size:0.8em">Buyers offer a price; sellers ask one.</div></div>';
+      return '<div class="pp-market-open" style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:left;gap:0.3em"><div style="font-size:2.2em;font-weight:800;line-height:1.1">' + esc15(fill(orders === 1 ? w("poll.orders.one", "{n} order in") : w("poll.orders.other", "{n} orders in"), { n: orders })) + '</div><div style="font-size:0.8em;opacity:0.75">' + esc15(fill(w("poll.buyersSellers", "{buyers} buyers · {sellers} sellers"), { buyers: m.buyers || 0, sellers: m.sellers || 0 })) + '</div><div style="font-size:0.8em">' + esc15(w("poll.marketHow", "Buyers offer a price; sellers ask one.")) + "</div></div>";
     }
     const down = (list) => (list || []).slice().sort((a, b) => b - a);
     const up = (list) => (list || []).slice().sort((a, b) => a - b);
@@ -28083,55 +28085,57 @@ function pollMarkup(poll, view) {
     const supply = "#e8590c";
     const price = typeof m.price === "number" ? m.price : null;
     const eq = revealed && typeof m.eqPrice === "number" ? m.eqPrice : null;
-    const axis = '<g stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" fill="none"><path d="M' + left + " " + top + "V" + (H2 - bottom) + "H" + (W3 - right) + '"/></g><g fill="currentColor" fill-opacity="0.7" font-size="13"><text x="' + (left - 6) + '" y="' + (y(poll.max) + 10) + '" text-anchor="end">' + esc15(amount(poll.max)) + '</text><text x="' + (left - 6) + '" y="' + y(poll.min) + '" text-anchor="end">' + esc15(amount(poll.min)) + '</text><text x="' + x(n) + '" y="' + (H2 - 8) + '" text-anchor="end">' + n + " units</text></g>";
-    const key = '<div class="pp-market-key" style="display:flex;flex-wrap:wrap;gap:1em;font-size:0.6em;line-height:1.3;text-align:left"><span style="color:' + demand + ';font-weight:700">Demand (bids)</span><span style="color:' + supply + ';font-weight:700">Supply (asks)</span>' + (revealed ? '<span style="opacity:0.75">Dashed: true values and costs</span>' : "") + "</div>";
-    return '<div class="pp-market" style="flex:1;min-height:5em;display:flex;flex-direction:column;gap:0.2em' + (v.sample ? ";opacity:0.55" : "") + '"><svg viewBox="0 0 ' + W3 + " " + H2 + '" preserveAspectRatio="xMidYMid meet" style="flex:1;min-height:0;width:100%" role="img" aria-label="Supply and demand">' + axis + step(values, demand, true) + step(costs, supply, true) + step(bids, demand) + step(asks2, supply) + level2(price, "currentColor", "Price " + cash(price || 0), !(eq > price)) + level2(eq, "#1f9d63", "Equilibrium " + cash(eq || 0), price !== null && eq > price) + "</svg>" + key + "</div>";
+    const axis = '<g stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" fill="none"><path d="M' + left + " " + top + "V" + (H2 - bottom) + "H" + (W3 - right) + '"/></g><g fill="currentColor" fill-opacity="0.7" font-size="13"><text x="' + (left - 6) + '" y="' + (y(poll.max) + 10) + '" text-anchor="end">' + esc15(amount(poll.max)) + '</text><text x="' + (left - 6) + '" y="' + y(poll.min) + '" text-anchor="end">' + esc15(amount(poll.min)) + '</text><text x="' + x(n) + '" y="' + (H2 - 8) + '" text-anchor="end">' + esc15(fill(w("poll.units", "{n} units"), { n })) + "</text></g>";
+    const key = '<div class="pp-market-key" style="display:flex;flex-wrap:wrap;gap:1em;font-size:0.6em;line-height:1.3;text-align:left"><span style="color:' + demand + ';font-weight:700">' + esc15(w("poll.demand", "Demand (bids)")) + '</span><span style="color:' + supply + ';font-weight:700">' + esc15(w("poll.supply", "Supply (asks)")) + "</span>" + (revealed ? '<span style="opacity:0.75">' + esc15(w("poll.dashed", "Dashed: true values and costs")) + "</span>" : "") + "</div>";
+    return '<div class="pp-market" style="flex:1;min-height:5em;display:flex;flex-direction:column;gap:0.2em' + (v.sample ? ";opacity:0.55" : "") + '"><svg viewBox="0 0 ' + W3 + " " + H2 + '" preserveAspectRatio="xMidYMid meet" style="flex:1;min-height:0;width:100%" role="img" aria-label="' + esc15(w("poll.supplyDemand", "Supply and demand")) + '">' + axis + step(values, demand, true) + step(costs, supply, true) + step(bids, demand) + step(asks2, supply) + level2(price, "currentColor", fill(w("poll.priceLine", "Price {price}"), { price: cash(price || 0) }), !(eq > price)) + level2(eq, "#1f9d63", fill(w("poll.equilibrium", "Equilibrium {price}"), { price: cash(eq || 0) }), price !== null && eq > price) + "</svg>" + key + "</div>";
   };
-  const answers = v.voters == null ? "" : v.voters + (v.voters === 1 ? " answer" : " answers");
-  const average = rated && shown && v.values && v.values.length ? "average " + (v.values.reduce((a, b) => a + b, 0) / v.values.length).toFixed(1) : "";
-  const waiting = (worded || asking) && v.pending ? v.pending + " waiting for approval" : "";
+  const answers = v.voters == null ? "" : fill(v.voters === 1 ? w("poll.answers.one", "{n} answer") : w("poll.answers.other", "{n} answers"), { n: v.voters });
+  const average = rated && shown && v.values && v.values.length ? fill(w("poll.average", "average {average}"), { average: (v.values.reduce((a, b) => a + b, 0) / v.values.length).toFixed(1) }) : "";
+  const waiting = (worded || asking) && v.pending ? fill(w("poll.waiting", "{n} waiting for approval"), { n: v.pending }) : "";
   const trades = () => {
     const m = v.market || {};
-    const count = (n) => n + (n === 1 ? " trade" : " trades");
+    const count = (n) => fill(n === 1 ? w("poll.trades.one", "{n} trade") : w("poll.trades.other", "{n} trades"), { n });
     if (state === "revealed" && typeof m.eqTrades === "number") {
-      return [count(m.trades || 0) + " of " + m.eqTrades + " possible", typeof m.efficiency === "number" ? Math.round(100 * m.efficiency) + "% of the possible gains" : ""];
+      return [fill(m.trades === 1 ? w("poll.tradesOf.one", "{n} trade of {possible} possible") : w("poll.tradesOf.other", "{n} trades of {possible} possible"), { n: m.trades || 0, possible: m.eqTrades }), typeof m.efficiency === "number" ? fill(w("poll.gains", "{percent}% of the possible gains"), { percent: Math.round(100 * m.efficiency) }) : ""];
     }
-    return [typeof m.price === "number" ? "price " + cash(m.price) : "no price: no bid met an ask", count(m.trades || 0)];
+    return [typeof m.price === "number" ? fill(w("poll.price", "price {price}"), { price: cash(m.price) }) : w("poll.noPrice", "no price: no bid met an ask"), count(m.trades || 0)];
   };
-  const median = numeric && v.stats && v.stats.median !== null && shown ? "median " + amount(v.stats.median) : "";
-  const word = (name50, color2) => '<span class="pp-poll-' + name50 + '" style="color:' + color2 + '">' + name50 + "</span>";
+  const median = numeric && v.stats && v.stats.median !== null && shown ? fill(w("poll.median", "median {median}"), { median: amount(v.stats.median) }) : "";
+  const word = (name50, color2, label) => '<span class="pp-poll-' + name50 + '" style="color:' + color2 + '">' + esc15(label) + "</span>";
+  const opened = (sentence, label) => fill(esc15(sentence), { state: word("open", good, label) });
+  const closed = (sentence, label) => fill(esc15(sentence), { state: word("closed", "#e5484d", label) });
   let lead = "";
   let parts = [];
   if (asking) {
-    parts = state === "editor" ? ["Questions show here in Live Present", poll.moderate ? "once you approve them" : ""] : [waiting];
+    parts = state === "editor" ? [w("poll.questionsLive", "Questions show here in Live Present"), poll.moderate ? w("poll.onceApproved", "once you approve them") : ""] : [waiting];
   } else if (traded && state !== "static") {
-    if (state === "open") lead = "Market " + word("open", good);
+    if (state === "open") lead = opened(w("poll.marketOpen", "Market {state}"), w("poll.marketOpenWord", "open"));
     else if (state === "closed") {
-      lead = "Market " + word("closed", "#e5484d");
+      lead = closed(w("poll.marketClosed", "Market {state}"), w("poll.marketClosedWord", "closed"));
       parts = trades();
     } else if (state === "revealed") parts = trades();
-    else parts = ["Orders show here in Live Present"];
+    else parts = [w("poll.ordersLive", "Orders show here in Live Present")];
   } else if (state === "open") {
-    lead = "Voting is " + word("open", good);
-    parts = [poll.goTo ? "the winner shows next" : "", poll.multiple ? "pick all that apply" : "", answers, median, average, waiting];
+    lead = opened(w("poll.votingOpen", "Voting is {state}"), w("poll.votingOpenWord", "open"));
+    parts = [poll.goTo ? w("poll.winnerNext", "the winner shows next") : "", poll.multiple ? w("poll.pickAll", "pick all that apply") : "", answers, median, average, waiting];
   } else if (state === "closed") {
-    lead = "Voting " + word("closed", "#e5484d");
+    lead = closed(w("poll.votingClosed", "Voting {state}"), w("poll.votingClosedWord", "closed"));
     parts = [answers, median, average, waiting];
-  } else if (state === "revealed") parts = [numeric && v.join && marked ? "Answer: " + amount(poll.answer) : "", answers, median, average, waiting];
-  else if (state === "editor" && worded) parts = ["Words show here in Live Present", poll.moderate ? "once you approve them" : ""];
-  else if (state === "editor" && rated) parts = ["Ratings show here in Live Present"];
-  else if (state === "editor") parts = [poll.goTo ? "The winning answer’s slide shows next" : "Votes show here in Live Present", poll.multiple ? "several answers allowed" : "", numeric ? "from " + amount(poll.min) + " to " + amount(poll.max) : ""];
-  else if (poll.goTo && state === "static" && !v.viewerUrl) parts = ["Click an answer to go to its slide"];
+  } else if (state === "revealed") parts = [numeric && v.join && marked ? fill(w("poll.answer", "Answer: {answer}"), { answer: amount(poll.answer) }) : "", answers, median, average, waiting];
+  else if (state === "editor" && worded) parts = [w("poll.wordsLive", "Words show here in Live Present"), poll.moderate ? w("poll.onceApproved", "once you approve them") : ""];
+  else if (state === "editor" && rated) parts = [w("poll.ratingsLive", "Ratings show here in Live Present")];
+  else if (state === "editor") parts = [poll.goTo ? w("poll.winnerSlideNext", "The winning answer’s slide shows next") : w("poll.votesLive", "Votes show here in Live Present"), poll.multiple ? w("poll.severalAllowed", "several answers allowed") : "", numeric ? fill(w("poll.fromTo", "from {min} to {max}"), { min: amount(poll.min), max: amount(poll.max) }) : ""];
+  else if (poll.goTo && state === "static" && !v.viewerUrl) parts = [w("poll.clickToGo", "Click an answer to go to its slide")];
   const status = [lead].concat(parts.map(esc15)).filter(Boolean).join(" · ");
-  const link = v.viewerUrl ? 'Answer on your phone: <a href="' + esc15(v.viewerUrl) + '" target="_blank" rel="noopener" style="color:inherit">' + esc15(v.viewerUrl.replace(/^https?:\/\//, "")) + "</a>" : "";
-  const join = v.join ? '<div class="pp-poll-join" style="flex:none;width:30%;max-width:9.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.3em;text-align:center">' + (v.join.qr ? '<div style="width:100%;aspect-ratio:1;background:#fff;border-radius:0.35em;overflow:hidden">' + v.join.qr + "</div>" : "") + '<div style="font-size:0.55em;line-height:1.3;opacity:0.75;overflow-wrap:anywhere">Scan, or go to<br>' + esc15(v.join.shown) + '</div><div style="font:700 1.15em/1 ui-monospace,Menlo,monospace;letter-spacing:0.12em;text-transform:uppercase">' + esc15(v.join.code) + "</div></div>" : "";
+  const link = v.viewerUrl ? fill(esc15(w("poll.answerOnPhone", "Answer on your phone: {link}")), { link: '<a href="' + esc15(v.viewerUrl) + '" target="_blank" rel="noopener" style="color:inherit">' + esc15(v.viewerUrl.replace(/^https?:\/\//, "")) + "</a>" }) : "";
+  const join = v.join ? '<div class="pp-poll-join" style="flex:none;width:30%;max-width:9.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.3em;text-align:center">' + (v.join.qr ? '<div style="width:100%;aspect-ratio:1;background:#fff;border-radius:0.35em;overflow:hidden">' + v.join.qr + "</div>" : "") + '<div style="font-size:0.55em;line-height:1.3;opacity:0.75;overflow-wrap:anywhere">' + esc15(w("poll.scanOrGo", "Scan, or go to")) + "<br>" + esc15(v.join.shown) + '</div><div style="font:700 1.15em/1 ui-monospace,Menlo,monospace;letter-spacing:0.12em;text-transform:uppercase">' + esc15(v.join.code) + "</div></div>" : "";
   return '<div class="pp-poll" data-state="' + state + '" style="box-sizing:border-box;width:100%;height:100%;display:flex;gap:1.1em;font-size:' + size + "px;color:" + (poll.textColor || "var(--px-text, inherit)") + '"><div style="flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:0.45em"><div class="pp-poll-question" style="font-weight:800;font-size:1.28em;line-height:1.2;text-align:left;overflow-wrap:anywhere">' + esc15(poll.question) + "</div>" + (numeric ? chart() : rated ? ratings() : worded ? cloud() : asking ? asks() : traded ? market() : '<div style="display:grid;grid-template-columns:' + (poll.options.length > 5 ? "1fr 1fr" : "1fr") + ';gap:0.35em">' + rows + "</div>") + (status || link ? '<div class="pp-poll-status" style="font-size:0.62em;line-height:1.4;text-align:left;color:color-mix(in srgb, currentColor 75%, transparent)">' + [status, link].filter(Boolean).join(" · ") + "</div>" : "") + "</div>" + join + "</div>";
 }
-function pollDeckHtml(el, live) {
+function pollDeckHtml(el, live, wording) {
   const model = pollModel(el);
   const box = pollBox(el);
-  if (live?.viewer) return pollMarkup({ ...model, correct: [], answer: null, goTo: void 0 }, { state: "static", viewerUrl: live.joinUrl, box });
-  return pollMarkup(model, { ...live?.join ? { state: "open", join: live.join } : { state: "static" }, box });
+  if (live?.viewer) return pollMarkup({ ...model, correct: [], answer: null, goTo: void 0 }, { state: "static", viewerUrl: live.joinUrl, box, ...wording && { wording } });
+  return pollMarkup(model, { ...live?.join ? { state: "open", join: live.join } : { state: "static" }, box, ...wording && { wording } });
 }
 function pollRuntime(win, config, markup, stats, rows) {
   const doc = win.document;
@@ -28171,7 +28175,8 @@ function pollRuntime(win, config, markup, stats, rows) {
       pending: kind === "qa" ? asked.pending : r.pending,
       market: kind === "market" && results.has(poll.id) ? r : null,
       join: config.join,
-      box: poll.box
+      box: poll.box,
+      wording: config.words
     });
   };
   const jump = (id) => {
@@ -28212,7 +28217,7 @@ function pollRuntime(win, config, markup, stats, rows) {
       const row = { version: "live-" + version };
       for (const key in line.fields) row[key] = columns[line.fields[key]];
       row.total = row.x.length;
-      if (!r || !r.voters) row.note = "Waiting for answers";
+      if (!r || !r.voters) row.note = config.words && config.words["poll.waitingForAnswers"] || "Waiting for answers";
       data[line.id] = row;
     }
     return data;
@@ -28268,11 +28273,12 @@ function pollRuntime(win, config, markup, stats, rows) {
   if (Reveal2.isReady()) update();
   else Reveal2.on("ready", update);
 }
-function pollDeckScript(presentation, live, graphs = []) {
+function pollDeckScript(presentation, live, graphs = [], words) {
   if (live?.viewer) return "";
   const polls = (presentation?.slides || []).flatMap((slide) => (slide.elements || []).filter((el) => el.type === "poll")).map((el) => ({ id: pollId(el), model: pollModel(el), box: pollBox(el), ...pollSteps(el, live?.join ? "presenter" : null) })).filter((p) => live?.join || p.revealAt || p.model.goTo);
   if (!polls.length) return "";
-  const config = JSON.stringify({ join: live?.join || null, polls, ...live?.join && graphs.length && { graphs } }).replace(/</g, "\\u003c");
+  const pollWords = words && Object.fromEntries(Object.entries(words).filter(([k]) => k.startsWith("poll.")));
+  const config = JSON.stringify({ join: live?.join || null, polls, ...live?.join && graphs.length && { graphs }, ...pollWords && { words: pollWords } }).replace(/</g, "\\u003c");
   const code2 = `;(${pollRuntime.toString()})(window, ${config}, ${pollMarkup.toString()}, ${pollStats.toString()}, ${pollRows.toString()});`;
   return `
     ${code2.replace(/<\/(script)/gi, "<\\/$1")}
@@ -28351,6 +28357,731 @@ function pollGraphs(presentation) {
     if (lines.length) out.push({ id: String(el.id || "").replace(/[^A-Za-z0-9_-]/g, ""), lines });
   }
   return out;
+}
+
+// client/src/i18n/locales/en/viewer.json
+var viewer_default = {
+  deck: {
+    untitled: "Presentation",
+    references: "References"
+  },
+  controls: {
+    fullscreen: "Fullscreen",
+    fullscreenTitle: "Enter fullscreen (F)",
+    overview: "Overview",
+    overviewTitle: "Slide overview (G)",
+    slides: "Slides",
+    noSection: "(No Section)"
+  },
+  frames: {
+    graph: "Graph",
+    model: "3D model",
+    molecule: "Molecule"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n} page (fragments expanded)",
+      other: "{n} pages (fragments expanded)"
+    },
+    backgroundHint: "enable {setting} in print settings",
+    backgroundGraphics: "Background graphics",
+    print: "Print / Save as PDF"
+  },
+  poll: {
+    next: "Next →",
+    answer: "Answer: {answer}",
+    answerRange: "Answer with a number from {min} to {max}",
+    answersWhenClosed: "Answers show when voting closes",
+    answerWords: "Answer with a word or short phrase",
+    wordsWhenClosed: "Words show when voting closes",
+    waitingForWords: "Waiting for words",
+    askFromPhone: "Ask questions from your phone during Live Present",
+    more: "+ {n} more",
+    questionsComing: "Questions show here as they come in",
+    marketGame: "A market game: the audience buys and sells on their phones in Live Present",
+    orders: {
+      one: "{n} order in",
+      other: "{n} orders in"
+    },
+    buyersSellers: "{buyers} buyers · {sellers} sellers",
+    marketHow: "Buyers offer a price; sellers ask one.",
+    units: "{n} units",
+    demand: "Demand (bids)",
+    supply: "Supply (asks)",
+    dashed: "Dashed: true values and costs",
+    supplyDemand: "Supply and demand",
+    priceLine: "Price {price}",
+    equilibrium: "Equilibrium {price}",
+    answers: {
+      one: "{n} answer",
+      other: "{n} answers"
+    },
+    average: "average {average}",
+    waiting: "{n} waiting for approval",
+    trades: {
+      one: "{n} trade",
+      other: "{n} trades"
+    },
+    tradesOf: {
+      one: "{n} trade of {possible} possible",
+      other: "{n} trades of {possible} possible"
+    },
+    gains: "{percent}% of the possible gains",
+    price: "price {price}",
+    noPrice: "no price: no bid met an ask",
+    median: "median {median}",
+    questionsLive: "Questions show here in Live Present",
+    onceApproved: "once you approve them",
+    marketOpen: "Market {state}",
+    marketClosed: "Market {state}",
+    ordersLive: "Orders show here in Live Present",
+    votingOpen: "Voting is {state}",
+    winnerNext: "the winner shows next",
+    pickAll: "pick all that apply",
+    votingClosed: "Voting {state}",
+    marketOpenWord: "open",
+    marketClosedWord: "closed",
+    votingOpenWord: "open",
+    votingClosedWord: "closed",
+    wordsLive: "Words show here in Live Present",
+    ratingsLive: "Ratings show here in Live Present",
+    winnerSlideNext: "The winning answer’s slide shows next",
+    votesLive: "Votes show here in Live Present",
+    severalAllowed: "several answers allowed",
+    fromTo: "from {min} to {max}",
+    clickToGo: "Click an answer to go to its slide",
+    answerOnPhone: "Answer on your phone: {link}",
+    scanOrGo: "Scan, or go to",
+    waitingForAnswers: "Waiting for answers"
+  }
+};
+
+// client/src/i18n/locales/es/viewer.json
+var viewer_default2 = {
+  _review: [
+    "*"
+  ],
+  deck: {
+    untitled: "Presentación",
+    references: "Referencias"
+  },
+  controls: {
+    fullscreen: "Pantalla completa",
+    fullscreenTitle: "Pantalla completa (F)",
+    overview: "Vista general",
+    overviewTitle: "Vista general de las diapositivas (G)",
+    slides: "Diapositivas",
+    noSection: "(Sin sección)"
+  },
+  frames: {
+    graph: "Gráfica",
+    model: "Modelo 3D",
+    molecule: "Molécula"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n} página (fragmentos desplegados)",
+      other: "{n} páginas (fragmentos desplegados)"
+    },
+    backgroundHint: "activa {setting} en la configuración de impresión",
+    backgroundGraphics: "Gráficos de fondo",
+    print: "Imprimir / Guardar como PDF"
+  },
+  poll: {
+    next: "Siguiente →",
+    answer: "Respuesta: {answer}",
+    answerRange: "Responde con un número del {min} al {max}",
+    answersWhenClosed: "Las respuestas se muestran al cerrar la votación",
+    answerWords: "Responde con una palabra o una frase corta",
+    wordsWhenClosed: "Las palabras se muestran al cerrar la votación",
+    waitingForWords: "Esperando palabras",
+    askFromPhone: "Haz preguntas desde tu teléfono durante Live Present",
+    more: "+ {n} más",
+    questionsComing: "Las preguntas aparecen aquí a medida que llegan",
+    marketGame: "Un juego de mercado: el público compra y vende desde sus teléfonos en Live Present",
+    orders: {
+      one: "{n} orden recibida",
+      other: "{n} órdenes recibidas"
+    },
+    buyersSellers: "{buyers} compradores · {sellers} vendedores",
+    marketHow: "Los compradores ofrecen un precio; los vendedores piden uno.",
+    units: "{n} unidades",
+    demand: "Demanda (ofertas)",
+    supply: "Oferta (precios pedidos)",
+    dashed: "Discontinuo: valores y costos reales",
+    supplyDemand: "Oferta y demanda",
+    priceLine: "Precio {price}",
+    equilibrium: "Equilibrio {price}",
+    answers: {
+      one: "{n} respuesta",
+      other: "{n} respuestas"
+    },
+    average: "promedio {average}",
+    waiting: "{n} esperando aprobación",
+    trades: {
+      one: "{n} transacción",
+      other: "{n} transacciones"
+    },
+    tradesOf: {
+      one: "{n} transacción de {possible} posibles",
+      other: "{n} transacciones de {possible} posibles"
+    },
+    gains: "{percent} % de las ganancias posibles",
+    price: "precio {price}",
+    noPrice: "sin precio: ninguna oferta alcanzó un precio pedido",
+    median: "mediana {median}",
+    questionsLive: "Las preguntas aparecen aquí en Live Present",
+    onceApproved: "cuando las apruebes",
+    marketOpen: "El mercado está {state}",
+    marketClosed: "El mercado está {state}",
+    ordersLive: "Las órdenes aparecen aquí en Live Present",
+    votingOpen: "La votación está {state}",
+    winnerNext: "luego se muestra la ganadora",
+    pickAll: "elige todas las que correspondan",
+    votingClosed: "La votación está {state}",
+    marketOpenWord: "abierto",
+    marketClosedWord: "cerrado",
+    votingOpenWord: "abierta",
+    votingClosedWord: "cerrada",
+    wordsLive: "Las palabras aparecen aquí en Live Present",
+    ratingsLive: "Las valoraciones aparecen aquí en Live Present",
+    winnerSlideNext: "Luego se muestra la diapositiva de la respuesta ganadora",
+    votesLive: "Los votos aparecen aquí en Live Present",
+    severalAllowed: "se permiten varias respuestas",
+    fromTo: "del {min} al {max}",
+    clickToGo: "Haz clic en una respuesta para ir a su diapositiva",
+    answerOnPhone: "Responde en tu teléfono: {link}",
+    scanOrGo: "Escanea o entra en",
+    waitingForAnswers: "Esperando respuestas"
+  }
+};
+
+// client/src/i18n/locales/zh/viewer.json
+var viewer_default3 = {
+  _review: [
+    "*"
+  ],
+  deck: {
+    untitled: "演示文稿",
+    references: "参考文献"
+  },
+  controls: {
+    fullscreen: "全屏",
+    fullscreenTitle: "进入全屏（F）",
+    overview: "概览",
+    overviewTitle: "幻灯片概览（G）",
+    slides: "幻灯片",
+    noSection: "（无章节）"
+  },
+  frames: {
+    graph: "图表",
+    model: "3D 模型",
+    molecule: "分子"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n} 页（分步内容已展开）",
+      other: "{n} 页（分步内容已展开）"
+    },
+    backgroundHint: "请在打印设置中启用“{setting}”",
+    backgroundGraphics: "背景图形",
+    print: "打印 / 另存为 PDF"
+  },
+  poll: {
+    next: "下一步 →",
+    answer: "答案：{answer}",
+    answerRange: "请回答 {min} 到 {max} 之间的数字",
+    answersWhenClosed: "投票结束后显示答案",
+    answerWords: "请用一个词或短语回答",
+    wordsWhenClosed: "投票结束后显示词语",
+    waitingForWords: "等待词语",
+    askFromPhone: "在 Live Present 期间用手机提问",
+    more: "+ 另外 {n} 条",
+    questionsComing: "收到的问题会显示在这里",
+    marketGame: "市场游戏：观众在 Live Present 中用手机买卖",
+    orders: {
+      one: "已收到 {n} 笔订单",
+      other: "已收到 {n} 笔订单"
+    },
+    buyersSellers: "{buyers} 位买家 · {sellers} 位卖家",
+    marketHow: "买家出价，卖家要价。",
+    units: "{n} 个单位",
+    demand: "需求（出价）",
+    supply: "供给（要价）",
+    dashed: "虚线：真实价值和成本",
+    supplyDemand: "供给与需求",
+    priceLine: "价格 {price}",
+    equilibrium: "均衡价格 {price}",
+    answers: {
+      one: "{n} 个回答",
+      other: "{n} 个回答"
+    },
+    average: "平均 {average}",
+    waiting: "{n} 条等待审核",
+    trades: {
+      one: "{n} 笔成交",
+      other: "{n} 笔成交"
+    },
+    tradesOf: {
+      one: "成交 {n} 笔，最多可能 {possible} 笔",
+      other: "成交 {n} 笔，最多可能 {possible} 笔"
+    },
+    gains: "获得可能收益的 {percent}%",
+    price: "价格 {price}",
+    noPrice: "无价格：没有出价达到要价",
+    median: "中位数 {median}",
+    questionsLive: "在 Live Present 中，问题会显示在这里",
+    onceApproved: "经你审核后",
+    marketOpen: "市场{state}",
+    marketClosed: "市场{state}",
+    ordersLive: "在 Live Present 中，订单会显示在这里",
+    votingOpen: "投票{state}",
+    winnerNext: "下一步显示胜出项",
+    pickAll: "可多选",
+    votingClosed: "投票{state}",
+    marketOpenWord: "进行中",
+    marketClosedWord: "已结束",
+    votingOpenWord: "进行中",
+    votingClosedWord: "已结束",
+    wordsLive: "在 Live Present 中，词语会显示在这里",
+    ratingsLive: "在 Live Present 中，评分会显示在这里",
+    winnerSlideNext: "接下来显示胜出答案对应的幻灯片",
+    votesLive: "在 Live Present 中，投票会显示在这里",
+    severalAllowed: "可选多个答案",
+    fromTo: "从 {min} 到 {max}",
+    clickToGo: "点击答案，跳转到对应的幻灯片",
+    answerOnPhone: "用手机作答：{link}",
+    scanOrGo: "扫码，或访问",
+    waitingForAnswers: "等待回答"
+  }
+};
+
+// client/src/i18n/locales/de/viewer.json
+var viewer_default4 = {
+  _review: [
+    "*"
+  ],
+  deck: {
+    untitled: "Präsentation",
+    references: "Literatur"
+  },
+  controls: {
+    fullscreen: "Vollbild",
+    fullscreenTitle: "Vollbild (F)",
+    overview: "Übersicht",
+    overviewTitle: "Folienübersicht (G)",
+    slides: "Folien",
+    noSection: "(Kein Abschnitt)"
+  },
+  frames: {
+    graph: "Graph",
+    model: "3D-Modell",
+    molecule: "Molekül"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n} Seite (Fragmente aufgeklappt)",
+      other: "{n} Seiten (Fragmente aufgeklappt)"
+    },
+    backgroundHint: "aktiviere {setting} in den Druckeinstellungen",
+    backgroundGraphics: "Hintergrundgrafiken",
+    print: "Drucken / Als PDF speichern"
+  },
+  poll: {
+    next: "Weiter →",
+    answer: "Antwort: {answer}",
+    answerRange: "Antworte mit einer Zahl von {min} bis {max}",
+    answersWhenClosed: "Antworten erscheinen, wenn die Abstimmung endet",
+    answerWords: "Antworte mit einem Wort oder kurzen Satz",
+    wordsWhenClosed: "Wörter erscheinen, wenn die Abstimmung endet",
+    waitingForWords: "Warte auf Wörter",
+    askFromPhone: "Stell während Live Present Fragen von deinem Handy aus",
+    more: "+ {n} weitere",
+    questionsComing: "Fragen erscheinen hier, sobald sie eintreffen",
+    marketGame: "Ein Marktspiel: Das Publikum kauft und verkauft in Live Present auf dem Handy",
+    orders: {
+      one: "{n} Order eingegangen",
+      other: "{n} Orders eingegangen"
+    },
+    buyersSellers: "{buyers} Käufer · {sellers} Verkäufer",
+    marketHow: "Käufer bieten einen Preis, Verkäufer verlangen einen.",
+    units: "{n} Einheiten",
+    demand: "Nachfrage (Gebote)",
+    supply: "Angebot (Forderungen)",
+    dashed: "Gestrichelt: wahre Werte und Kosten",
+    supplyDemand: "Angebot und Nachfrage",
+    priceLine: "Preis {price}",
+    equilibrium: "Gleichgewicht {price}",
+    answers: {
+      one: "{n} Antwort",
+      other: "{n} Antworten"
+    },
+    average: "Mittelwert {average}",
+    waiting: "{n} warten auf Freigabe",
+    trades: {
+      one: "{n} Abschluss",
+      other: "{n} Abschlüsse"
+    },
+    tradesOf: {
+      one: "{n} Abschluss von {possible} möglichen",
+      other: "{n} Abschlüsse von {possible} möglichen"
+    },
+    gains: "{percent} % der möglichen Gewinne",
+    price: "Preis {price}",
+    noPrice: "kein Preis: kein Gebot traf auf eine Forderung",
+    median: "Median {median}",
+    questionsLive: "Fragen erscheinen hier in Live Present",
+    onceApproved: "sobald du sie freigibst",
+    marketOpen: "Markt {state}",
+    marketClosed: "Markt {state}",
+    ordersLive: "Orders erscheinen hier in Live Present",
+    votingOpen: "Abstimmung ist {state}",
+    winnerNext: "der Gewinner kommt als Nächstes",
+    pickAll: "wähle alle zutreffenden",
+    votingClosed: "Abstimmung {state}",
+    marketOpenWord: "offen",
+    marketClosedWord: "geschlossen",
+    votingOpenWord: "offen",
+    votingClosedWord: "geschlossen",
+    wordsLive: "Wörter erscheinen hier in Live Present",
+    ratingsLive: "Bewertungen erscheinen hier in Live Present",
+    winnerSlideNext: "Die Folie der Gewinnerantwort kommt als Nächstes",
+    votesLive: "Stimmen erscheinen hier in Live Present",
+    severalAllowed: "mehrere Antworten möglich",
+    fromTo: "von {min} bis {max}",
+    clickToGo: "Klick auf eine Antwort, um zu ihrer Folie zu gehen",
+    answerOnPhone: "Antworte auf deinem Handy: {link}",
+    scanOrGo: "Scannen oder gehe zu",
+    waitingForAnswers: "Warte auf Antworten"
+  }
+};
+
+// client/src/i18n/locales/fr/viewer.json
+var viewer_default5 = {
+  _review: [
+    "*"
+  ],
+  deck: {
+    untitled: "Présentation",
+    references: "Références"
+  },
+  controls: {
+    fullscreen: "Plein écran",
+    fullscreenTitle: "Passer en plein écran (F)",
+    overview: "Vue d’ensemble",
+    overviewTitle: "Vue d’ensemble des diapositives (G)",
+    slides: "Diapositives",
+    noSection: "(Sans section)"
+  },
+  frames: {
+    graph: "Graphique",
+    model: "Modèle 3D",
+    molecule: "Molécule"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n} page (fragments dépliés)",
+      other: "{n} pages (fragments dépliés)"
+    },
+    backgroundHint: "activez {setting} dans les paramètres d’impression",
+    backgroundGraphics: "Graphiques d’arrière-plan",
+    print: "Imprimer / Enregistrer en PDF"
+  },
+  poll: {
+    next: "Suivant →",
+    answer: "Réponse : {answer}",
+    answerRange: "Répondez par un nombre de {min} à {max}",
+    answersWhenClosed: "Les réponses s’affichent à la clôture du vote",
+    answerWords: "Répondez par un mot ou une courte phrase",
+    wordsWhenClosed: "Les mots s’affichent à la clôture du vote",
+    waitingForWords: "En attente de mots",
+    askFromPhone: "Posez vos questions depuis votre téléphone pendant le Live Present",
+    more: "+ {n} de plus",
+    questionsComing: "Les questions s’affichent ici à mesure qu’elles arrivent",
+    marketGame: "Un jeu de marché : le public achète et vend sur téléphone pendant le Live Present",
+    orders: {
+      one: "{n} ordre reçu",
+      other: "{n} ordres reçus"
+    },
+    buyersSellers: "{buyers} acheteurs · {sellers} vendeurs",
+    marketHow: "Les acheteurs proposent un prix ; les vendeurs en demandent un.",
+    units: "{n} unités",
+    demand: "Demande (offres d’achat)",
+    supply: "Offre (offres de vente)",
+    dashed: "En pointillés : valeurs et coûts réels",
+    supplyDemand: "Offre et demande",
+    priceLine: "Prix {price}",
+    equilibrium: "Équilibre {price}",
+    answers: {
+      one: "{n} réponse",
+      other: "{n} réponses"
+    },
+    average: "moyenne {average}",
+    waiting: "{n} en attente d’approbation",
+    trades: {
+      one: "{n} échange",
+      other: "{n} échanges"
+    },
+    tradesOf: {
+      one: "{n} échange sur {possible} possibles",
+      other: "{n} échanges sur {possible} possibles"
+    },
+    gains: "{percent} % des gains possibles",
+    price: "prix {price}",
+    noPrice: "pas de prix : aucune offre d’achat n’a rencontré d’offre de vente",
+    median: "médiane {median}",
+    questionsLive: "Les questions s’affichent ici en Live Present",
+    onceApproved: "une fois approuvées",
+    marketOpen: "Marché {state}",
+    marketClosed: "Marché {state}",
+    ordersLive: "Les ordres s’affichent ici en Live Present",
+    votingOpen: "Vote {state}",
+    winnerNext: "le gagnant s’affiche ensuite",
+    pickAll: "cochez toutes les réponses valables",
+    votingClosed: "Vote {state}",
+    marketOpenWord: "ouvert",
+    marketClosedWord: "fermé",
+    votingOpenWord: "ouvert",
+    votingClosedWord: "clos",
+    wordsLive: "Les mots s’affichent ici en Live Present",
+    ratingsLive: "Les notes s’affichent ici en Live Present",
+    winnerSlideNext: "La diapositive de la réponse gagnante s’affiche ensuite",
+    votesLive: "Les votes s’affichent ici en Live Present",
+    severalAllowed: "plusieurs réponses possibles",
+    fromTo: "de {min} à {max}",
+    clickToGo: "Cliquez sur une réponse pour aller à sa diapositive",
+    answerOnPhone: "Répondez sur votre téléphone : {link}",
+    scanOrGo: "Scannez, ou allez sur",
+    waitingForAnswers: "En attente de réponses"
+  }
+};
+
+// client/src/i18n/locales/ja/viewer.json
+var viewer_default6 = {
+  _review: [
+    "*"
+  ],
+  deck: {
+    untitled: "プレゼンテーション",
+    references: "参考文献"
+  },
+  controls: {
+    fullscreen: "全画面",
+    fullscreenTitle: "全画面表示（F）",
+    overview: "一覧",
+    overviewTitle: "スライド一覧（G）",
+    slides: "スライド",
+    noSection: "（セクションなし）"
+  },
+  frames: {
+    graph: "グラフ",
+    model: "3D モデル",
+    molecule: "分子"
+  },
+  print: {
+    pdfTitle: "{title}：PDF",
+    pages: {
+      one: "{n} ページ（フラグメントを展開）",
+      other: "{n} ページ（フラグメントを展開）"
+    },
+    backgroundHint: "印刷設定で「{setting}」をオンにしてください",
+    backgroundGraphics: "背景のグラフィック",
+    print: "印刷 / PDF として保存"
+  },
+  poll: {
+    next: "次へ →",
+    answer: "答え：{answer}",
+    answerRange: "{min}〜{max} の数字で回答",
+    answersWhenClosed: "投票終了後に回答を表示",
+    answerWords: "単語か短いフレーズで回答",
+    wordsWhenClosed: "投票終了後に言葉を表示",
+    waitingForWords: "言葉を待っています",
+    askFromPhone: "Live Present 中にスマートフォンから質問できます",
+    more: "ほか {n} 件",
+    questionsComing: "届いた質問がここに表示されます",
+    marketGame: "マーケットゲーム：Live Present で聴衆がスマートフォンから売買します",
+    orders: {
+      one: "注文 {n} 件",
+      other: "注文 {n} 件"
+    },
+    buyersSellers: "買い手 {buyers} · 売り手 {sellers}",
+    marketHow: "買い手は買値を、売り手は売値を提示します。",
+    units: "{n} 単位",
+    demand: "需要（買値）",
+    supply: "供給（売値）",
+    dashed: "破線：本当の価値とコスト",
+    supplyDemand: "需要と供給",
+    priceLine: "価格 {price}",
+    equilibrium: "均衡価格 {price}",
+    answers: {
+      one: "回答 {n} 件",
+      other: "回答 {n} 件"
+    },
+    average: "平均 {average}",
+    waiting: "承認待ち {n} 件",
+    trades: {
+      one: "取引 {n} 件",
+      other: "取引 {n} 件"
+    },
+    tradesOf: {
+      one: "取引 {n} 件（可能な {possible} 件中）",
+      other: "取引 {n} 件（可能な {possible} 件中）"
+    },
+    gains: "可能な利益の {percent}%",
+    price: "価格 {price}",
+    noPrice: "価格なし：売値に届く買値がありません",
+    median: "中央値 {median}",
+    questionsLive: "Live Present で質問がここに表示されます",
+    onceApproved: "承認したものから",
+    marketOpen: "マーケット{state}",
+    marketClosed: "マーケット{state}",
+    ordersLive: "Live Present で注文がここに表示されます",
+    votingOpen: "投票{state}",
+    winnerNext: "次に勝者を表示",
+    pickAll: "当てはまるものをすべて選択",
+    votingClosed: "投票{state}",
+    marketOpenWord: "受付中",
+    marketClosedWord: "終了",
+    votingOpenWord: "受付中",
+    votingClosedWord: "終了",
+    wordsLive: "Live Present で言葉がここに表示されます",
+    ratingsLive: "Live Present で評価がここに表示されます",
+    winnerSlideNext: "次に最多回答のスライドを表示",
+    votesLive: "Live Present で投票がここに表示されます",
+    severalAllowed: "複数回答可",
+    fromTo: "{min}〜{max}",
+    clickToGo: "回答をクリックするとそのスライドへ移動",
+    answerOnPhone: "スマートフォンで回答：{link}",
+    scanOrGo: "スキャンするか、こちらへ",
+    waitingForAnswers: "回答を待っています"
+  }
+};
+
+// client/src/i18n/locales/pt/viewer.json
+var viewer_default7 = {
+  _review: [
+    "*"
+  ],
+  deck: {
+    untitled: "Apresentação",
+    references: "Referências"
+  },
+  controls: {
+    fullscreen: "Tela cheia",
+    fullscreenTitle: "Entrar em tela cheia (F)",
+    overview: "Visão geral",
+    overviewTitle: "Visão geral dos slides (G)",
+    slides: "Slides",
+    noSection: "(Sem seção)"
+  },
+  frames: {
+    graph: "Gráfico",
+    model: "Modelo 3D",
+    molecule: "Molécula"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n} página (etapas expandidas)",
+      other: "{n} páginas (etapas expandidas)"
+    },
+    backgroundHint: "ative {setting} nas configurações de impressão",
+    backgroundGraphics: "Gráficos de fundo",
+    print: "Imprimir / Salvar como PDF"
+  },
+  poll: {
+    next: "Próximo →",
+    answer: "Resposta: {answer}",
+    answerRange: "Responda com um número de {min} a {max}",
+    answersWhenClosed: "As respostas aparecem quando a votação fecha",
+    answerWords: "Responda com uma palavra ou frase curta",
+    wordsWhenClosed: "As palavras aparecem quando a votação fecha",
+    waitingForWords: "Aguardando palavras",
+    askFromPhone: "Faça perguntas pelo celular durante o Live Present",
+    more: "+ {n} mais",
+    questionsComing: "As perguntas aparecem aqui conforme chegam",
+    marketGame: "Um jogo de mercado: o público compra e vende pelo celular no Live Present",
+    orders: {
+      one: "{n} ordem recebida",
+      other: "{n} ordens recebidas"
+    },
+    buyersSellers: "{buyers} compradores · {sellers} vendedores",
+    marketHow: "Compradores oferecem um preço; vendedores pedem um.",
+    units: "{n} unidades",
+    demand: "Demanda (ofertas de compra)",
+    supply: "Oferta (pedidos de venda)",
+    dashed: "Tracejado: valores e custos reais",
+    supplyDemand: "Oferta e demanda",
+    priceLine: "Preço {price}",
+    equilibrium: "Equilíbrio {price}",
+    answers: {
+      one: "{n} resposta",
+      other: "{n} respostas"
+    },
+    average: "média {average}",
+    waiting: "{n} aguardando aprovação",
+    trades: {
+      one: "{n} negócio",
+      other: "{n} negócios"
+    },
+    tradesOf: {
+      one: "{n} negócio de {possible} possíveis",
+      other: "{n} negócios de {possible} possíveis"
+    },
+    gains: "{percent}% dos ganhos possíveis",
+    price: "preço {price}",
+    noPrice: "sem preço: nenhuma oferta de compra atingiu um pedido de venda",
+    median: "mediana {median}",
+    questionsLive: "As perguntas aparecem aqui no Live Present",
+    onceApproved: "depois que você as aprovar",
+    marketOpen: "Mercado {state}",
+    marketClosed: "Mercado {state}",
+    ordersLive: "As ordens aparecem aqui no Live Present",
+    votingOpen: "Votação {state}",
+    winnerNext: "o vencedor aparece em seguida",
+    pickAll: "escolha todas as que se aplicam",
+    votingClosed: "Votação {state}",
+    marketOpenWord: "aberto",
+    marketClosedWord: "encerrado",
+    votingOpenWord: "aberta",
+    votingClosedWord: "encerrada",
+    wordsLive: "As palavras aparecem aqui no Live Present",
+    ratingsLive: "As avaliações aparecem aqui no Live Present",
+    winnerSlideNext: "O slide da resposta vencedora aparece em seguida",
+    votesLive: "Os votos aparecem aqui no Live Present",
+    severalAllowed: "várias respostas permitidas",
+    fromTo: "de {min} a {max}",
+    clickToGo: "Clique em uma resposta para ir ao slide dela",
+    answerOnPhone: "Responda pelo celular: {link}",
+    scanOrGo: "Escaneie ou acesse",
+    waitingForAnswers: "Aguardando respostas"
+  }
+};
+
+// client/src/i18n/viewer.js
+var FILES = { en: viewer_default, es: viewer_default2, zh: viewer_default3, de: viewer_default4, fr: viewer_default5, ja: viewer_default6, pt: viewer_default7 };
+var VIEWER_LANGUAGES = Object.keys(FILES);
+function flatten(obj, prefix = "", out = {}) {
+  for (const [k, v] of Object.entries(obj || {})) {
+    if (k.startsWith("_")) continue;
+    const key = prefix ? `${prefix}.${k}` : k;
+    if (v && typeof v === "object" && !Array.isArray(v)) flatten(v, key, out);
+    else if (typeof v === "string") out[key] = v;
+  }
+  return out;
+}
+var EN = flatten(viewer_default);
+var cache4 = { en: EN };
+function viewerWords(locale) {
+  const tag = typeof locale === "string" ? locale.toLowerCase() : "";
+  const code2 = FILES[tag] ? tag : FILES[tag.split(/[-_]/)[0]] ? tag.split(/[-_]/)[0] : "en";
+  if (!cache4[code2]) cache4[code2] = { ...EN, ...flatten(FILES[code2]) };
+  return { ...cache4[code2] };
 }
 
 // client/src/utils/annotationOverlay.js
@@ -50552,7 +51283,7 @@ function themeStyleTag(themeId, colors = null) {
 ${css.replace(/<\/style/gi, "<\\/style")}
   </style>` : "";
 }
-function referencesHtml(citations, markerColor, light = false, font = "") {
+function referencesHtml(citations, markerColor, light = false, font = "", heading = "References") {
   const ink2 = (alpha2) => light ? `rgba(0,0,0,${alpha2})` : `rgba(255,255,255,${alpha2})`;
   const items = citations.entries.map((entry) => {
     const year = entry.year || "";
@@ -50572,7 +51303,7 @@ function referencesHtml(citations, markerColor, light = false, font = "") {
     else if (webLink(entry.url)) line += ` <a href="${sanitizeUrl(webLink(entry.url).href)}" target="_blank" rel="noopener" style="color:rgba(99,102,241,0.8);font-size:0.85em">${escapeHtml(webLink(entry.url).site)}</a>`;
     return `<div style="margin-bottom:8px;line-height:1.5;font-size:14px;color:${ink2(0.85)}">${line}</div>`;
   }).join("\n          ");
-  return `<h2 style="font-size:28px;margin:0 0 20px;color:${ink2(0.95)}">References</h2>
+  return `<h2 style="font-size:28px;margin:0 0 20px;color:${ink2(0.95)}">${escapeHtml(heading)}</h2>
         <div style="columns:${citations.entries.length > 8 ? 2 : 1};column-gap:30px${font ? `;font-family:${font}` : ""}">
           ${items}
         </div>`;
@@ -50585,6 +51316,7 @@ var ADDRESS_GUARD_SCRIPT = `    ['replaceState', 'pushState'].forEach(function (
       };
     });`;
 function generateRevealHTML(presentation, opts = {}) {
+  const words = viewerWords(opts.locale || "en");
   const pollMode = opts.live?.viewer ? "viewer" : opts.live?.join ? "presenter" : null;
   const polls = pollTables(presentation);
   const slideW = Number(presentation.slideWidth) || 960;
@@ -50729,7 +51461,7 @@ function generateRevealHTML(presentation, opts = {}) {
         return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2}${viewerDeckAttrs(el)} style="${style}${globalFont ? `font-family:${globalFont};` : ""}">${viewerMarkup(el, { srcOf: (src) => absoluteSrc(sanitizeUrl(src)) })}</div>`;
       }
       if (el.type === "poll") {
-        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}${globalFont ? `font-family:${globalFont};` : ""}"><div data-poll="${pollId(el)}" style="width:100%;height:100%;">${pollDeckHtml(el, opts.live)}</div></div>`;
+        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}${globalFont ? `font-family:${globalFont};` : ""}"><div data-poll="${pollId(el)}" style="width:100%;height:100%;">${pollDeckHtml(el, opts.live, words)}</div></div>`;
       }
       if (el.type === "raydiagram") {
         const fxId = String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "");
@@ -50754,17 +51486,17 @@ function generateRevealHTML(presentation, opts = {}) {
       if (el.type === "graph") {
         const page = graphFrameAttrs(el, { ...deckData?.graphs ? { data: deckData.graphs[el.id] || null } : {}, rowsOver: presentedPollRows(el, polls, pollMode), stability: palette }, graphParts);
         const graphId = String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "");
-        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}"><iframe ${page} data-graph-id="${graphId}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="Graph"></iframe></div>`;
+        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}"><iframe ${page} data-graph-id="${graphId}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="${escapeHtml(words["frames.graph"])}"></iframe></div>`;
       }
       if (el.type === "model") {
         const srcdoc = modelViewerHtml(el, { src: absoluteSrc(el.src) }).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}"><iframe srcdoc="${srcdoc}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="3D model"></iframe></div>`;
+        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}"><iframe srcdoc="${srcdoc}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="${escapeHtml(words["frames.model"])}"></iframe></div>`;
       }
       if (el.type === "molecule") {
         const srcdoc = moleculeViewerHtml(el, { src: absoluteSrc(el.src) }).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
         const { citeCaption, capHtml, sup } = citationParts(el, sideCitations);
         const mStyle = citeCaption ? style.replace("overflow:hidden;", "overflow:visible;") : style;
-        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${mStyle}"><iframe srcdoc="${srcdoc}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="${escapeHtml(el.name || "Molecule")}"></iframe>${capHtml}${sup}</div>`;
+        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${mStyle}"><iframe srcdoc="${srcdoc}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="${escapeHtml(el.name || words["frames.molecule"])}"></iframe>${capHtml}${sup}</div>`;
       }
       if (el.type === "p5") {
         const p5Doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>*{margin:0;padding:0;box-sizing:border-box;}body{background:transparent;overflow:hidden;}canvas{display:block;}</style><script src="${(0, import_libraries6.libUrl)("p5", "lib/p5.min.js")}"></script><script>${EMBED_RESIZE_LISTENER}</script>${offersData ? EMBED_DATASETS_SCRIPT : ""}</head><body><script>${el.content || ""}</script></body></html>`;
@@ -51088,7 +51820,7 @@ ${sections}
     slidesHtml += `
     <section data-slide-id="references" style="padding:0;width:${slideW}px;height:${slideH}px;overflow:hidden;font-size:42px;">
       <div style="position:absolute;left:40px;top:30px;width:${slideW - 80}px;height:${slideH - 60}px;overflow:auto;z-index:1">
-        ${referencesHtml(citations, deckTheme(theme, presentation.themeColors).link, !deckTheme(theme, presentation.themeColors).dark, globalFont)}
+        ${referencesHtml(citations, deckTheme(theme, presentation.themeColors).link, !deckTheme(theme, presentation.themeColors).dark, globalFont, words["deck.references"])}
       </div>
     </section>`;
   }
@@ -51097,7 +51829,7 @@ ${sections}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>${escapeHtml(presentation.title || "Presentation")}</title>
+  <title>${escapeHtml(presentation.title || words["deck.untitled"])}</title>
   <link rel="stylesheet" href="${(0, import_libraries6.libUrl)("reveal.js", "dist/reset.css")}">
   <link rel="stylesheet" href="${(0, import_libraries6.libUrl)("reveal.js", "dist/reveal.css")}">
   <link rel="stylesheet" href="${(0, import_libraries6.libUrl)("reveal.js", `dist/theme/${revealTheme(theme)}.css`)}">
@@ -51219,9 +51951,9 @@ ${offersData ? deckDatasetsScript(deckData.datasets) : ""}${hasHtmlEmbeds(presen
 ${slidesHtml}
     </div>
   </div>${graphSharedHtml(graphParts)}
-  <button id="fs-btn" title="Enter fullscreen (F)" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">&#x26F6; Fullscreen</button>
-  <button id="overview-toggle" title="Slide overview (G)">&#x25A6; Overview</button>
-  <div id="overview-panel"><div class="ov-header"><span>Slides</span><span id="ov-count"></span></div><div class="ov-body ${sanitizeAttr(presentation.overviewLayout || "linear")}" id="ov-body"></div></div>
+  <button id="fs-btn" title="${escapeHtml(words["controls.fullscreenTitle"])}" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">&#x26F6; ${escapeHtml(words["controls.fullscreen"])}</button>
+  <button id="overview-toggle" title="${escapeHtml(words["controls.overviewTitle"])}">&#x25A6; ${escapeHtml(words["controls.overview"])}</button>
+  <div id="overview-panel"><div class="ov-header"><span>${escapeHtml(words["controls.slides"])}</span><span id="ov-count"></span></div><div class="ov-body ${sanitizeAttr(presentation.overviewLayout || "linear")}" id="ov-body"></div></div>
   <div id="laser-dot"></div>
   <canvas id="spotlight-overlay"></canvas>
   <script src="${(0, import_libraries6.libUrl)("reveal.js", "dist/reveal.js")}"></script>
@@ -51437,7 +52169,7 @@ ${ADDRESS_GUARD_SCRIPT}${svgLabelsScript(slidesHtml)}
       });
       document.addEventListener('keydown', function(e) { if (e.key === 'Escape') dismissAll(); });
     })();
-${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ""}${scrollingDeck ? SCROLLING_SCRIPT : ""}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ""}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ""}${hasEquations(presentation) ? equationDeckScript() : ""}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasChart(presentation) || hasMusic(presentation) || hasOptics(presentation) ? diagramDeckScript() : ""}${hasMusic(presentation) ? musicDeckScript() : ""}${hasViewers(presentation) ? viewerDeckScript() : ""}${hasPeriodic(presentation) ? periodicDeckScript() : ""}${hasGeometry(presentation) ? geometryDeckScript() : ""}${hasHarmonics(presentation) ? harmonicsDeckScript() : ""}${pollDeckScript(presentation, opts.live, pollMode === "presenter" ? pollGraphs(presentation) : [])}${(presentation.slides || []).some((s) => (s.elements || []).some((el) => el.type === "graph" || el.type === "model" || el.type === "molecule")) ? EMBED_SCALE_SCRIPT : ""}
+${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ""}${scrollingDeck ? SCROLLING_SCRIPT : ""}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ""}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ""}${hasEquations(presentation) ? equationDeckScript() : ""}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasChart(presentation) || hasMusic(presentation) || hasOptics(presentation) ? diagramDeckScript() : ""}${hasMusic(presentation) ? musicDeckScript() : ""}${hasViewers(presentation) ? viewerDeckScript() : ""}${hasPeriodic(presentation) ? periodicDeckScript() : ""}${hasGeometry(presentation) ? geometryDeckScript() : ""}${hasHarmonics(presentation) ? harmonicsDeckScript() : ""}${pollDeckScript(presentation, opts.live, pollMode === "presenter" ? pollGraphs(presentation) : [], words)}${(presentation.slides || []).some((s) => (s.elements || []).some((el) => el.type === "graph" || el.type === "model" || el.type === "molecule")) ? EMBED_SCALE_SCRIPT : ""}
 
 ${(() => {
     const overviewLayout = presentation.overviewLayout || "linear";
@@ -51480,7 +52212,7 @@ ${(() => {
           var groups = {};
           var order = [];
           SLIDES.forEach(function(s, i) {
-            var key = s.section || '(No Section)';
+            var key = s.section || ${jsString(words["controls.noSection"])};
             if (!groups[key]) { groups[key] = []; order.push(key); }
             groups[key].push({ meta: s, idx: i, el: slideEls[i] });
           });
@@ -51722,6 +52454,9 @@ function getBackgroundAttrs(bg) {
   if (bg.type === "image" && bg.image) return ` data-background-image="${absoluteSrc(sanitizeUrl(bg.image))}" data-background-size="${sanitizeAttr(bg.size || "cover")}" data-background-position="${sanitizeAttr(bg.position || "center")}"`;
   if (bg.type === "gradient" && bg.gradient) return ` data-background-gradient="${sanitizeAttr(bg.gradient)}"`;
   return "";
+}
+function jsString(str8) {
+  return "'" + String(str8).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\n/g, "\\n").replace(/</g, "\\u003c") + "'";
 }
 function escapeHtml(str8) {
   return String(str8).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

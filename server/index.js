@@ -376,12 +376,13 @@ app.get('/examples/:slug/deck', deckPageLimiter, async (req, res, next) => {
     const found = EXAMPLE_SLUG.test(slug) && await examples.getExampleDeck(storage, slug)
     if (!found) return next()
     const version = await exampleDeckVersion(found)
-    let page = exampleHtml.get(slug)
+    const locale = viewerLocale(req)
+    let page = exampleHtml.get(`${slug}|${locale}`)
     if (!page || page.version !== version) {
       const deckData = await exampleData.exampleDeckData(found.deck, { localDir: DATA_DIR, pluginSandbox: await pluginSandboxes(found.deck) })
       // A template's own page moves its deck (the deck's bridge)
-      page = { version, html: localizeLibraries(await generateRevealHTML(found.deck, { notes: false, deckData, bridge: true })) }
-      exampleHtml.set(slug, page)
+      page = { version, html: localizeLibraries(await generateRevealHTML(found.deck, { notes: false, deckData, bridge: true, locale })) }
+      exampleHtml.set(`${slug}|${locale}`, page)
     }
     sendDeckPage(res, page.html)
   } catch (err) {
@@ -983,16 +984,16 @@ const MAX_TEMPLATES = 20
 const MAX_VERSIONS = 50
 
 // Whether `sql` (with `params`) counts fewer than `limit`; else answers 403
-async function belowLimit(res, sql, params, limit, message) {
+async function belowLimit(res, sql, params, limit, message, code) {
   if (!storage.query) return true
   const { rows } = await storage.query(sql, params)
   if (rows[0].count < limit) return true
-  res.status(403).json({ error: 'limit_reached', message, limit, current: rows[0].count })
+  res.status(403).json({ error: 'limit_reached', message, code, vars: { limit }, limit, current: rows[0].count })
   return false
 }
 const belowTemplateLimit = (req, res) => belowLimit(res,
   'SELECT COUNT(*)::int AS count FROM presentations WHERE user_id = $1 AND is_template = true', [req.userId],
-  MAX_TEMPLATES, `You can keep up to ${MAX_TEMPLATES} templates. Delete one to save another.`)
+  MAX_TEMPLATES, `You can keep up to ${MAX_TEMPLATES} templates. Delete one to save another.`, 'template_limit')
 
 // A plan's presentation limit is how many of them can be edited: past it,
 // the oldest become read-only (services/deck-locks.js), so making another is
@@ -1009,6 +1010,7 @@ async function checkPresentationQuota(req, res) {
     res.status(403).json({
       error: 'presentation_limit_reached',
       message: 'Guest mode is limited to one presentation.',
+      code: 'guest_presentation_limit',
       limit: limits.maxPresentations, current: rows[0].count,
     })
     return false
@@ -2094,7 +2096,8 @@ app.post('/api/datasets/live', liveOn, sourceFetchLimiter, async (req, res) => {
     if (plan && await storage.countLiveDatasets(req.userId) >= plan.liveDatasets) {
       const n = plan.liveDatasets
       return res.status(403).json({
-        code: 'live_limit',
+        code: n ? 'live_limit' : 'live_none',
+        vars: { plan: plan.name, count: n },
         error: n
           ? `The ${plan.name} plan has ${n} live dataset${n === 1 ? '' : 's'}, and you’re using ${n === 1 ? 'it' : 'all of them'}.`
           : `The ${plan.name} plan doesn’t include live datasets.`,
@@ -2198,7 +2201,7 @@ app.get('/api/datasets', async (req, res) => {
     if (!isValidUUID(teamId)) return res.status(400).json({ error: 'Invalid id' })
     res.json([...own, ...await teamLibrary.listDatasets(storage, teamId, req.userId)])
   } catch (err) {
-    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message })
+    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message, ...err.coded })
     res.status(500).json({ error: safeErrorMessage(err) })
   }
 })
@@ -2211,7 +2214,7 @@ app.post('/api/datasets/:id/team', requireValidId(), async (req, res) => {
     if (!isValidUUID(req.body?.teamId)) return res.status(400).json({ error: 'Invalid id' })
     res.json(await teamLibrary.shareDataset(storage, req.params.id, req.userId, req.body.teamId))
   } catch (err) {
-    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message })
+    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message, ...err.coded })
     res.status(500).json({ error: safeErrorMessage(err) })
   }
 })
@@ -2329,7 +2332,7 @@ app.post('/api/presentations/:pid/datasets', requireValidId('pid'), deckAccess('
     await storage.linkDatasetToPresentation(pid, datasetId, alias)
     res.json({ success: true, movedToTeam })
   } catch (err) {
-    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message })
+    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message, ...err.coded })
     res.status(500).json({ error: safeErrorMessage(err) })
   }
 })
@@ -2458,7 +2461,7 @@ app.get('/api/fonts', async (req, res) => {
     if (!isValidUUID(teamId)) return res.status(400).json({ error: 'Invalid id' })
     res.json([...own, ...await teamLibrary.listFonts(storage, teamId, req.userId)])
   } catch (err) {
-    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message })
+    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message, ...err.coded })
     res.status(500).json({ error: safeErrorMessage(err) })
   }
 })
@@ -2620,7 +2623,7 @@ app.get('/api/themes', async (req, res) => {
     if (!isValidUUID(teamId)) return res.status(400).json({ error: 'Invalid id' })
     res.json([...own, ...await teamLibrary.listThemes(storage, teamId, req.userId)])
   } catch (err) {
-    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message })
+    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message, ...err.coded })
     res.status(500).json({ error: safeErrorMessage(err) })
   }
 })
@@ -2840,8 +2843,16 @@ app.get('/api/presentations/:id/export', requireValidId(), deckAccess(), async (
 // null: it can't read this site's cookies or storage, or use the API as
 // whoever opened it. Links and web page actions open outside the sandbox.
 const DECK_PAGE_SANDBOX = 'sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-modals allow-downloads allow-pointer-lock'
+// The language a deck page's own words (controls, polls) are in: ?lang=,
+// else the viewer's browser (services/locale.js requestLocale), else English.
+// The deck's content stays as written.
+function viewerLocale(req) {
+  return accountLocale.normalizeLocale(String(req.query?.lang || '')) || accountLocale.requestLocale(req.headers) || 'en'
+}
+
 function sendDeckPage(res, html) {
   res.setHeader('Content-Type', 'text/html')
+  res.setHeader('Vary', 'Accept-Language, Cookie')
   res.setHeader('Content-Security-Policy', DECK_PAGE_SANDBOX)
   res.send(html)
 }
@@ -2851,7 +2862,7 @@ app.get('/api/presentations/:id/present', requireValidId(), deckAccess(), async 
   try {
     const presentation = await storage.getPresentation(req.params.id, req.deck.ownerId)
     if (!presentation) return res.status(404).json({ error: 'Not found' })
-    sendDeckPage(res, localizeLibraries(await generateRevealHTML(presentation, { deckData: await deckData(presentation, req.deck.ownerId) })))
+    sendDeckPage(res, localizeLibraries(await generateRevealHTML(presentation, { deckData: await deckData(presentation, req.deck.ownerId), locale: viewerLocale(req) })))
   } catch (err) {
     res.status(500).json({ error: safeErrorMessage(err) })
   }
@@ -3367,7 +3378,7 @@ function adminTeamRoute(handler) {
     try {
       await handler(req, res)
     } catch (err) {
-      if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message })
+      if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message, ...err.coded })
       console.error('Admin team error:', err.message)
       res.status(500).json({ error: safeErrorMessage(err) })
     }
@@ -3675,7 +3686,7 @@ app.get('/share/:token', deckPageLimiter, requireValidId('token'), async (req, r
     if (!presentation) return res.status(404).send('Presentation not found or sharing disabled')
 
     const ownerId = await storage.getPresentationOwner(presentation.id)
-    sendDeckPage(res, localizeLibraries(await generateRevealHTML(presentation, { notes: false, deckData: await deckData(presentation, ownerId) })))
+    sendDeckPage(res, localizeLibraries(await generateRevealHTML(presentation, { notes: false, deckData: await deckData(presentation, ownerId), locale: viewerLocale(req) })))
   } catch (err) {
     res.status(500).json({ error: safeErrorMessage(err) })
   }
@@ -3828,7 +3839,7 @@ app.get('/live/:id', deckPageLimiter, async (req, res) => {
     // The audience's copy shows each poll with a link to answer it, never its
     // correct answers
     const live = { viewer: true, joinUrl: `${PUBLIC_ORIGIN}/j/${session.code}`, code: session.code }
-    const baseHtml = localizeLibraries(await generateRevealHTML(presentation, { notes: false, deckData: await deckData(presentation, ownerId), live }))
+    const baseHtml = localizeLibraries(await generateRevealHTML(presentation, { notes: false, deckData: await deckData(presentation, ownerId), live, locale: viewerLocale(req) }))
     const liveScript = `
     <script>
     // ── Live session viewer ──────────────────────────────────
@@ -3930,7 +3941,7 @@ app.get('/live/:id', deckPageLimiter, async (req, res) => {
 app.post('/api/presentations/:id/snapshot', requireValidId(), deckAccess(), canEdit, async (req, res) => {
   try {
     if (!await belowLimit(res, 'SELECT COUNT(*)::int AS count FROM snapshots WHERE presentation_id = $1', [req.params.id],
-      MAX_VERSIONS, `A presentation can keep up to ${MAX_VERSIONS} saved versions. Delete one in History to save another.`)) return
+      MAX_VERSIONS, `A presentation can keep up to ${MAX_VERSIONS} saved versions. Delete one in History to save another.`, 'version_limit')) return
     const result = await storage.createSnapshot(req.params.id, req.body.name, req.deck.ownerId)
     if (!result) return res.status(404).json({ error: 'Not found' })
     res.json(result)
@@ -4233,7 +4244,7 @@ app.post('/api/presentations/:id/zenodo/publish', requireValidId(), async (req, 
 
     const userFonts = await deckFonts(req.userId, req.params.id)
 
-    let htmlContent = await generateRevealHTML(exportPres, { customFonts: userFonts, deckData: await deckData(presentation, req.userId) })
+    let htmlContent = await generateRevealHTML(exportPres, { customFonts: userFonts, deckData: await deckData(presentation, req.userId), locale: viewerLocale(req) })
     const jsonContent = JSON.stringify(presentation, null, 2)
 
     // 2b. Inject citation slide with pre-reserved DOI

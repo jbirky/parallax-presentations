@@ -1,3 +1,5 @@
+import { apiErrorText } from '../i18n'
+
 let _getToken = async () => null
 export function setTokenGetter(fn) { _getToken = fn }
 // The signed-in user's session token, for live editing's WebSocket
@@ -64,7 +66,8 @@ async function datasetChecked(r, fallback) {
 async function checked(r, fallback) {
   const b = await safeJson(r)
   if (r.status === 409) throw Object.assign(new Error(b.message || 'Someone else saved this presentation'), { code: 'conflict', version: b.version })
-  if (!r.ok) throw Object.assign(new Error(b.message || b.error || fallback), { status: r.status })
+  // In the language showing when the server sent a code it has words for
+  if (!r.ok) throw Object.assign(new Error(apiErrorText(b) || b.message || b.error || fallback), { status: r.status, code: b.code })
   return b
 }
 

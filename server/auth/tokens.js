@@ -72,7 +72,7 @@ function sessionTokenRoute({ getAuth, origin }) {
       // Not from the cookie cache: a signed-out or revoked session stops
       // getting tokens at once, not up to 5 minutes later
       const session = await getAuth().api.getSession({ headers: fromNodeHeaders(req.headers), query: { disableCookieCache: true } })
-      if (!session?.user) return res.status(401).set('Cache-Control', 'no-store').json({ error: 'Not signed in' })
+      if (!session?.user) return res.status(401).set('Cache-Control', 'no-store').json({ error: 'Not signed in', code: 'not_signed_in' })
       const minted = await mintToken({ userId: session.user.id, sessionId: session.session.id, origin })
       res.set('Cache-Control', 'no-store').json(minted)
     } catch (err) {

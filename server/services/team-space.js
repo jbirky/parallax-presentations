@@ -161,7 +161,8 @@ async function moveDeck(storage, deckId, userId, userPlan, { teamId = null, fold
       carried = await teamLibrary.ownDatasetsOfDeck(storage, deckId, access.ownerId)
       const bytes = await deckBytes(storage, deckId) + carried.bytes
       if (limit !== null && used + bytes > limit) {
-        throw new TeamError(413, `${team.name} doesn't have room for its files and data (${formatSize(bytes)}; ${formatSize(Math.max(0, limit - used))} free).`)
+        const vars = { team: team.name, size: formatSize(bytes), free: formatSize(Math.max(0, limit - used)) }
+        throw new TeamError(413, `${team.name} doesn't have room for its files and data (${vars.size}; ${vars.free} free).`, { code: 'team_no_room_deck', vars })
       }
       if (carried.live) await teamLibrary.checkTeamRoom(storage, team, { live: carried.live })
     }
@@ -183,7 +184,8 @@ async function moveDeck(storage, deckId, userId, userPlan, { teamId = null, fold
     const bytes = await deckBytes(storage, deckId)
     const used = await storageUsedBytes(storage, userId)
     if (used + bytes > plan.storageBytes) {
-      throw new TeamError(413, `Your storage doesn't have room for its files (${formatSize(bytes)}; ${formatSize(Math.max(0, plan.storageBytes - used))} free on the ${plan.name} plan).`)
+      const vars = { size: formatSize(bytes), free: formatSize(Math.max(0, plan.storageBytes - used)), plan: plan.name }
+      throw new TeamError(413, `Your storage doesn't have room for its files (${vars.size}; ${vars.free} free on the ${plan.name} plan).`, { code: 'own_no_room_deck', vars })
     }
   }
   await storage.query(

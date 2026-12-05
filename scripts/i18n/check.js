@@ -47,8 +47,25 @@ if ([...SUPPORTED].sort().join() !== codes.join()) problems.push(`server SUPPORT
 // One set of catalogs: the client's (every language needs one) or the
 // server's (emails; a language without one sends English)
 function checkCatalogs(name, dir, required) {
-  const read = f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
-  const files = fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).sort()
+  // A language's catalog: <code>.json, or a folder <code>/ of one file per
+  // namespace (client), merged; _review is set if any file's is
+  const read = f => {
+    const code = f.slice(0, -5)
+    const folder = path.join(dir, code)
+    if (!fs.existsSync(folder)) return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
+    const out = {}
+    for (const file of fs.readdirSync(folder).filter(x => x.endsWith('.json')).sort()) {
+      const raw = JSON.parse(fs.readFileSync(path.join(folder, file), 'utf8'))
+      if (Array.isArray(raw._review) && raw._review.length) out._review = [...(out._review || []), `${file}:${raw._review.join(',')}`]
+      out[file.slice(0, -5)] = raw
+    }
+    if (code !== 'en') {
+      const enDir = path.join(dir, 'en')
+      if (fs.existsSync(enDir)) for (const file of fs.readdirSync(enDir)) if (!fs.existsSync(path.join(folder, file))) problems.push(`${name} ${code}: no ${code}/${file}`)
+    }
+    return out
+  }
+  const files = fs.readdirSync(dir).map(f => (f.endsWith('.json') ? f.slice(0, -5) : f)).filter(f => /^[a-z]{2}$/.test(f)).sort()
   for (const f of files) if (!codes.includes(f)) problems.push(`${name}: ${f}.json is not in LANGUAGES`)
   if (required) for (const c of codes) if (!files.includes(c)) problems.push(`${name}: no ${c}.json`)
   const en = flatten(read('en.json'))
@@ -73,6 +90,11 @@ function checkCatalogs(name, dir, required) {
     console.log(`${name} ${code}: ${Math.floor(done / words.length * 100)}% of ${words.length} strings${review ? ', awaiting review' : ''}`)
   }
 }
+// The deck pages' words are imported by name (client/src/i18n/viewer.js), for
+// the server's bundle: every language must be there
+const viewerSrc = fs.readFileSync(path.join(root, 'client/src/i18n/viewer.js'), 'utf8')
+const viewerFiles = (/const FILES = \{([^}]*)\}/.exec(viewerSrc)?.[1] || '').split(',').map(x => x.trim()).filter(Boolean).sort()
+if (viewerFiles.join() !== codes.join()) problems.push(`client/src/i18n/viewer.js FILES (${viewerFiles}) and LANGUAGES (${codes}) differ`)
 checkCatalogs('client', path.join(root, 'client/src/i18n/locales'), true)
 checkCatalogs('server', path.join(root, 'server/i18n/locales'), false)
 

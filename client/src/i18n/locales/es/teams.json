@@ -1,0 +1,112 @@
+{
+  "_review": [
+    "*"
+  ],
+  "title": "Equipos",
+  "close": "Cerrar",
+  "loading": "Cargando…",
+  "notForSale": "Los equipos aún no están a la venta.",
+  "cancel": "Cancelar",
+  "continueToPayment": "Continuar al pago",
+  "roles": {
+    "owner": "Propietario",
+    "admin": "Administrador",
+    "member": "Miembro",
+    "viewer": "Lector"
+  },
+  "roleHints": {
+    "admin": "Invita a personas y gestiona el equipo",
+    "member": "Ocupa un puesto",
+    "viewer": "No ocupa puesto"
+  },
+  "status": {
+    "past_due": "Falló el último pago de este equipo. Todo sigue funcionando mientras se reintenta.",
+    "lapsed": "La suscripción de este equipo terminó."
+  },
+  "price": {
+    "billed": "Facturación",
+    "yearly": "Anual: {price}",
+    "monthly": "Mensual: {price}",
+    "forSeats": "({price} por {seats})"
+  },
+  "create": {
+    "title": "Crear un equipo",
+    "intro": "Un equipo comparte presentaciones, carpetas y almacenamiento {plan}. Su propietario, sus administradores y sus miembros ocupan un puesto cada uno; los lectores no. Pagarás en la página de Stripe y podrás cambiar los puestos más adelante.",
+    "name": "Nombre del equipo",
+    "namePlaceholder": "Laboratorio de exoplanetas",
+    "seats": "Puestos (al menos {count})",
+    "opening": "Abriendo el pago…",
+    "button": "Crear un equipo"
+  },
+  "billing": {
+    "title": "Facturación",
+    "seatsPaid": "Puestos pagados",
+    "changeSeats": "Cambiar puestos",
+    "manage": "Gestionar la facturación",
+    "difference": "Stripe cobra o abona la diferencia por lo que queda de este período de facturación.",
+    "portalNote": "Las facturas, el método de pago y la cancelación están en la página de facturación de Stripe.",
+    "updatePayment": "Actualizar el método de pago",
+    "seats": "Puestos",
+    "lapsed": "Vuelve a pagar el equipo para editar sus presentaciones.",
+    "notStripe": "Este equipo no se paga a través de Stripe.",
+    "pay": "Pagar este equipo"
+  },
+  "invite": {
+    "role": "Rol",
+    "roleOption": "{role}: {hint}",
+    "lasts": "Dura",
+    "days": "{count} días",
+    "never": "Sin caducidad",
+    "emailPlaceholder": "Su correo, para enviarle el enlace",
+    "onlyEmailPlaceholder": "Solo para este correo (opcional)",
+    "emailLabel": "Dirección de correo a la que enviar la invitación",
+    "onlyEmailLabel": "Solo para esta dirección de correo",
+    "send": "Enviar invitación",
+    "make": "Crear enlace",
+    "newLink": "Nuevo enlace de invitación",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "emailed": "Invitación enviada a {email}, con este enlace, que solo funciona para esa dirección. También puedes copiarlo ahora; no se vuelve a mostrar.",
+    "notEmailed": "La invitación no se envió por correo: {error} ",
+    "copyFor": "Copia el enlace ahora y envíaselo a {email}: solo funciona para esa dirección y no se vuelve a mostrar.",
+    "copyNow": "Cópialo ahora: el enlace no se vuelve a mostrar. Envíalo a las personas que invitas."
+  },
+  "detail": {
+    "allTeams": "Todos los equipos",
+    "teamName": "Nombre del equipo",
+    "rename": "Renombrar",
+    "seatsUsed": "{used} de {seats} puestos ocupados.",
+    "youAre": {
+      "owner": "Tu rol: propietario.",
+      "admin": "Tu rol: administrador.",
+      "member": "Tu rol: miembro.",
+      "viewer": "Tu rol: lector."
+    },
+    "seatRule": "Propietarios, administradores y miembros ocupan un puesto cada uno; los lectores no.",
+    "members": "Miembros",
+    "you": "{name} (tú)",
+    "roleOf": "Rol de {name}",
+    "handTo": "Pasar el equipo a {name}",
+    "handConfirm": "¿Pasar {team} a {name}? Se convierte en su propietario y tú pasas a ser administrador.",
+    "remove": "Quitar a {name}",
+    "removeConfirm": "¿Quitar a {name} de {team}?",
+    "invites": "Enlaces de invitación",
+    "invitesEmail": "Añade el correo de alguien para enviarle una invitación: su enlace solo funciona para esa dirección. Sin correo, cualquiera con sesión iniciada que abra el enlace se une con su rol, hasta que caduque o lo revoques.",
+    "invitesNoEmail": "Cualquiera con sesión iniciada que abra un enlace se une con su rol, hasta que caduque o lo revoques. Limita un enlace a una dirección de correo para reservarlo a una persona.",
+    "link": "Enlace de {role} …{hint}",
+    "onlyEmail": "solo {email}",
+    "anyone": "cualquiera que lo tenga",
+    "neverExpires": "no caduca",
+    "expires": "caduca el {date}",
+    "revoke": "Revocar",
+    "leave": "Salir del equipo",
+    "leaveConfirm": "¿Salir de {team}? Necesitarás una nueva invitación para volver."
+  },
+  "list": {
+    "people": {
+      "one": "{count} persona",
+      "other": "{count} personas"
+    },
+    "none": "No estás en ningún equipo. Para unirte a uno, abre un enlace de invitación de su propietario o de un administrador."
+  }
+}

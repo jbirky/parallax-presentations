@@ -1,0 +1,16 @@
+{
+  "_review": [
+    "*"
+  ],
+  "_note": "Drafted by Claude from en.json on 2026-12-04; waiting for a native speaker's review. Empty _review once reviewed.",
+  "yes": "Ja",
+  "no": "Nein",
+  "partly": "Teilweise",
+  "all": "Alle",
+  "close": "Schließen",
+  "copy": "Kopieren",
+  "copied": "Kopiert",
+  "comingSoon": "Demnächst",
+  "language": "Sprache",
+  "beta": "Beta"
+}

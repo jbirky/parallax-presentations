@@ -1,0 +1,16 @@
+{
+  "_review": [
+    "*"
+  ],
+  "_note": "Drafted by Claude from en.json on 2026-12-04; waiting for a native speaker's review. Empty _review once reviewed.",
+  "yes": "あり",
+  "no": "なし",
+  "partly": "一部",
+  "all": "すべて",
+  "close": "閉じる",
+  "copy": "コピー",
+  "copied": "コピーしました",
+  "comingSoon": "近日公開",
+  "language": "言語",
+  "beta": "ベータ版"
+}

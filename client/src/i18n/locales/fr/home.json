@@ -1,0 +1,283 @@
+{
+  "_review": [
+    "*"
+  ],
+  "common": {
+    "untitled": "Sans titre",
+    "loading": "Chargement…",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "save": "Enregistrer",
+    "slideCount": {
+      "one": "{count} diapositive",
+      "other": "{count} diapositives"
+    }
+  },
+  "header": {
+    "landingTitle": "Page d’accueil",
+    "site": "Site",
+    "supportTitle": "Aide, signaler un problème et l’adresse e-mail d’assistance",
+    "support": "Aide",
+    "adminTitle": "Inscriptions, stockage et utilisation du serveur",
+    "admin": "Admin",
+    "lightTheme": "Passer au thème clair",
+    "darkTheme": "Passer au thème sombre",
+    "teamsTitle": "Vos équipes, leurs membres et leurs liens d’invitation",
+    "createTeamTitle": "Créez une équipe pour partager des présentations et des dossiers",
+    "teams": "Équipes",
+    "forkTitle": "Importer une présentation depuis un dépôt GitHub",
+    "fork": "Forker depuis Git",
+    "beamerTitle": "Créer une présentation à partir d’un source LaTeX Beamer",
+    "beamerTeamTitle": "Créer une présentation dans {team} à partir d’un source LaTeX Beamer",
+    "fromBeamer": "Depuis Beamer",
+    "newTeamTitle": "Une nouvelle présentation dans {team}",
+    "newPresentation": "Nouvelle présentation"
+  },
+  "notes": {
+    "deletion": "Votre compte sera supprimé le {date}.",
+    "keepAccount": "Garder mon compte",
+    "rewardUntil": "Vous avez Pro jusqu’au {date}, {reason}",
+    "rewardThanks": {
+      "one": "grâce à une personne inscrite via vos liens d’invitation.",
+      "other": "grâce à {count} personnes inscrites via vos liens d’invitation."
+    },
+    "rewardThanksWelcomed": {
+      "one": "grâce à une personne inscrite via vos liens d’invitation et à votre propre invitation.",
+      "other": "grâce à {count} personnes inscrites via vos liens d’invitation et à votre propre invitation."
+    },
+    "rewardGift": "un cadeau de bienvenue pour votre inscription via un lien d’invitation.",
+    "rewardAdds": "Chaque nouvel inscrit que vous invitez ajoute {time}.",
+    "rewardMonth": "un mois",
+    "rewardDays": {
+      "one": "{count} jour",
+      "other": "{count} jours"
+    },
+    "gotIt": "Compris",
+    "surveyLabel": "À propos de vous",
+    "survey": "<b>Aidez-nous à façonner Parallax.</b> Parlez-nous un peu de vous : quatre questions facultatives, moins d’une minute.",
+    "answer": "Répondre",
+    "teamWaiting": "Merci ! Votre équipe est en cours de création et s’ouvrira ici dans quelques secondes.",
+    "teamSlow": "Votre paiement est passé, mais l’équipe n’est pas encore là. Rechargez la page dans une minute ; si elle n’apparaît toujours pas, écrivez à {email}."
+  },
+  "limit": {
+    "note": {
+      "one": "L’offre {plan} garde modifiable votre présentation la plus récente ({count}).",
+      "other": "L’offre {plan} garde modifiables vos {count} présentations les plus récentes."
+    },
+    "locked": {
+      "one": "{count} plus ancienne est en lecture seule : vous pouvez toujours l’ouvrir, la présenter, la partager et la copier.",
+      "other": "{count} plus anciennes sont en lecture seule : vous pouvez toujours les ouvrir, les présenter, les partager et les copier."
+    },
+    "newOne": "En créer une nouvelle passe la plus ancienne en lecture seule.",
+    "seePlans": "Voir les offres",
+    "confirm": {
+      "one": "L’offre {plan} garde modifiable votre présentation la plus récente ({count}). En créer une autre passe {which} en lecture seule : vous pourrez toujours l’ouvrir, la présenter, la partager et la copier.",
+      "other": "L’offre {plan} garde modifiables vos {count} présentations les plus récentes. En créer une autre passe {which} en lecture seule : vous pourrez toujours l’ouvrir, la présenter, la partager et la copier."
+    },
+    "quoted": "« {title} »",
+    "oldest": "votre plus ancienne présentation modifiable"
+  },
+  "sidebar": {
+    "label": "Présentations",
+    "myPresentations": "Mes présentations",
+    "teams": "Équipes"
+  },
+  "decks": {
+    "heading": "Mes présentations",
+    "rootName": "Mes présentations",
+    "emptyText": "Créez votre première présentation pour commencer",
+    "sharedWithYou": "Partagées avec vous",
+    "owner": "Propriétaire"
+  },
+  "card": {
+    "ownedBy": "Appartient à {name}",
+    "by": "Par {name}",
+    "inFolder": "dans {folder}",
+    "lockedShared": "Au-delà de la limite de l’offre de son propriétaire : elle peut être ouverte et présentée, pas modifiée",
+    "lockedOwn": "Au-delà de la limite de votre offre : elle peut être ouverte, présentée, partagée et copiée, pas modifiée. Changez d’offre, ou supprimez une présentation plus récente, pour la modifier.",
+    "readOnly": "Lecture seule"
+  },
+  "deckMenu": {
+    "view": "Voir",
+    "edit": "Modifier",
+    "move": "Déplacer",
+    "leave": "Quitter",
+    "editableCopy": "Créer une copie modifiable",
+    "duplicate": "Dupliquer",
+    "saveTeamTemplate": "Enregistrer comme modèle d’équipe",
+    "delete": "Supprimer",
+    "deleteConfirm": "Supprimer cette présentation ? Cette action est irréversible.",
+    "leaveConfirm": "Quitter « {title} » ? Vous ne pourrez plus l’ouvrir, sauf si {owner} vous invite à nouveau.",
+    "theOwner": "le propriétaire"
+  },
+  "templates": {
+    "heading": "Mes modèles",
+    "newTemplate": "Nouveau modèle",
+    "untitled": "Modèle sans titre",
+    "edit": "Modifier le modèle",
+    "use": "Utiliser le modèle",
+    "delete": "Supprimer le modèle",
+    "deleteConfirm": "Supprimer ce modèle ?",
+    "starterTitle": "Titre du modèle",
+    "starterText": "Modifiez ce modèle"
+  },
+  "teamTemplate": {
+    "prompt": "Nommez le modèle d’équipe",
+    "defaultName": "{title} (modèle)",
+    "saved": "« {title} » a été ajouté aux modèles de l’équipe. Créez une présentation dans l’équipe pour l’utiliser.",
+    "deleteConfirm": "Supprimer le modèle d’équipe « {title} » ? Les présentations créées à partir de lui sont conservées.",
+    "title": "Le modèle de l’équipe",
+    "titleFrom": "Le modèle de l’équipe, par {name}",
+    "label": "Modèle d’équipe",
+    "deleteTitle": "Supprimer le modèle d’équipe « {title} »",
+    "deleteLabel": "Supprimer le modèle d’équipe {title}"
+  },
+  "create": {
+    "title": "Nouvelle présentation",
+    "inPlace": "Nouvelle présentation dans {name}",
+    "theTeam": "l’équipe",
+    "theFolder": "le dossier",
+    "titleLabel": "Titre",
+    "titlePlaceholder": "Ma présentation",
+    "startFrom": "Partir de",
+    "blank": "Vierge",
+    "theme": "Thème",
+    "transition": "Transition",
+    "transitions": {
+      "none": "Aucune",
+      "fade": "Fondu",
+      "slide": "Glissement",
+      "convex": "Convexe",
+      "concave": "Concave",
+      "zoom": "Zoom"
+    },
+    "creating": "Création…",
+    "create": "Créer"
+  },
+  "fork": {
+    "title": "Forker depuis GitHub",
+    "intro": "Importez une présentation depuis n’importe quel dépôt GitHub exporté par Parallax.",
+    "repoUrl": "URL du dépôt",
+    "scanning": "Analyse…",
+    "browse": "Parcourir",
+    "found": {
+      "one": "{count} présentation trouvée dans <repo>{repo}</repo>",
+      "other": "{count} présentations trouvées dans <repo>{repo}</repo>"
+    },
+    "forking": "Fork en cours…",
+    "fork": "Forker",
+    "noneFound": "Aucune présentation trouvée dans ce dépôt.",
+    "browseFailed": "Impossible de parcourir le dépôt",
+    "failed": "Échec du fork"
+  },
+  "uploads": {
+    "storage": "Stockage",
+    "title": "Fichiers envoyés",
+    "count": {
+      "one": "({count} fichier)",
+      "other": "({count} fichiers)"
+    },
+    "filter": "Filtrer par nom, type ou présentation…",
+    "clear": "Effacer",
+    "none": "Aucun fichier envoyé pour l’instant.",
+    "noMatch": "Aucun fichier ne correspond à votre filtre.",
+    "file": "Fichier",
+    "presentation": "Présentation",
+    "size": "Taille",
+    "date": "Date",
+    "delete": "Supprimer le fichier",
+    "deleteConfirm": "Supprimer ce fichier ? S’il est utilisé dans une présentation, l’image ou le média ne s’affichera plus.",
+    "deleteFailed": "Échec de la suppression : {message}",
+    "unknownError": "Erreur inconnue"
+  },
+  "billing": {
+    "title": "Abonnement",
+    "currentPlan": "Offre actuelle",
+    "cancelsOn": "Prend fin le {date}",
+    "renewsOn": "Se renouvelle le {date}",
+    "usage": "Utilisation",
+    "presentations": "Présentations",
+    "storage": "Stockage",
+    "educationPrice": "Tarif éducation : {discount} pour votre adresse {domain}, déduit au paiement.",
+    "upgrade": "Passer à {plan} — {price}",
+    "yearly": "à l’année",
+    "monthly": "au mois",
+    "educationHint": "Étudiants et enseignants bénéficient de {discount} : ajoutez l’adresse e-mail de votre établissement à votre compte (votre photo › Gérer le compte › Adresses e-mail), vérifiez-la, puis revenez ici.",
+    "promoCode": "Vous avez un code promotionnel ? Vous pourrez le saisir au paiement.",
+    "resume": "Reprendre l’abonnement",
+    "cancelRenewal": "Annuler le renouvellement",
+    "manageTitle": "Votre carte, vos factures, et la formule mensuelle ou annuelle, sur Stripe",
+    "manage": "Gérer la facturation",
+    "checkoutFailed": "Impossible de lancer le paiement",
+    "cancelConfirm": "Résilier votre abonnement {plan} ? Vous gardez l’accès jusqu’à la fin de votre période de facturation.",
+    "cancelFailed": "Échec de la résiliation",
+    "portalFailed": "Impossible d’ouvrir la facturation",
+    "resumeFailed": "Échec de la reprise"
+  },
+  "browser": {
+    "folders": "Dossiers",
+    "rename": "Renommer",
+    "renameLabel": "Renommer {name}",
+    "deleteFolder": "Supprimer le dossier",
+    "deleteLabel": "Supprimer {name}",
+    "deleteConfirm": "Supprimer le dossier « {name} » ? Son contenu remonte dans {place}.",
+    "quoted": "« {name} »",
+    "folderName": "Nom du dossier",
+    "newFolder": "Nouveau dossier",
+    "newFolderName": "Nom du nouveau dossier",
+    "showAs": "Afficher en",
+    "tiles": "Vignettes",
+    "list": "Liste",
+    "name": "Nom",
+    "slides": "Diapositives",
+    "modified": "Modifiée",
+    "actions": "Actions",
+    "newPresentation": "Nouvelle présentation",
+    "newPresentationTile": "Nouvelle présentation",
+    "items": {
+      "one": "{count} élément",
+      "other": "{count} éléments"
+    },
+    "open": "Ouvrir {name}",
+    "emptyFolder": "Ce dossier est vide",
+    "empty": "Pas encore de présentations"
+  },
+  "team": {
+    "lapsed": "L’abonnement de cette équipe a pris fin : ses présentations peuvent être ouvertes et présentées, mais pas modifiées.",
+    "madeBy": "Créée par",
+    "empty": "Pas encore de présentations d’équipe",
+    "emptyText": "Créez-en une ici, ou déplacez-y l’une des vôtres depuis sa carte.",
+    "usedOf": "{used} utilisés sur {limit}",
+    "used": "{used} utilisés",
+    "viewer": " · Vous êtes lecteur : vous pouvez les ouvrir et les présenter, mais pas les modifier",
+    "members": "Membres"
+  },
+  "moveDialog": {
+    "title": "Déplacer « {title} »",
+    "to": "Vers",
+    "personal": "Mes présentations",
+    "folder": "Dossier",
+    "noFolder": "Hors dossier",
+    "loading": "Chargement…",
+    "stays": "Elle reste où elle est, dans le dossier choisi.",
+    "becomesYours": "Elle devient la vôtre : elle quitte l’équipe, et ses fichiers comptent dans votre stockage et votre offre.",
+    "leavesTeam": "Elle quitte l’équipe. Ses fichiers comptent dans votre stockage et votre offre.",
+    "toTeam": "Tous les membres de {team} pourront l’ouvrir, et ses fichiers compteront dans le stockage de l’équipe.",
+    "theTeam": "l’équipe",
+    "moving": "Déplacement…",
+    "move": "Déplacer"
+  },
+  "themes": {
+    "sampleTitle": "Titre de la présentation",
+    "sampleSubtitle": "Sous-titre",
+    "label": "Thème",
+    "dark": "{name}, sombre",
+    "light": "{name}, clair",
+    "panel": "Thèmes",
+    "close": "Fermer les thèmes",
+    "colors": "Couleurs",
+    "text": "Texte",
+    "hint": "Les couleurs de page, de texte et de titres de chaque diapositive sans arrière-plan propre. Bauhaus et Pixel apportent aussi leurs propres polices et leur propre style : survolez-en un pour voir ce qu’il ajoute. Une police choisie dans Settings › Font ou dans l’onglet Text l’emporte.",
+    "customize": "Personnaliser les couleurs"
+  }
+}

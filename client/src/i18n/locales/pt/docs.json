@@ -1,0 +1,16 @@
+{
+  "_review": [
+    "*"
+  ],
+  "_note": "Drafted by Claude (Brazilian Portuguese) from en.json on 2026-12-04; waiting for a native speaker's review. Empty _review once reviewed.",
+  "loadingDocs": "Carregando a documentação...",
+  "loading": "Carregando...",
+  "failed": "Não foi possível carregar a documentação.",
+  "notFound": "# Não encontrada\n\nNão foi possível carregar esta página da documentação.",
+  "search": "Pesquisar na documentação",
+  "clearSearch": "Limpar a pesquisa",
+  "results": "Resultados da pesquisa",
+  "searching": "Pesquisando…",
+  "noMatch": "Nada na documentação corresponde a “{query}”.",
+  "untranslated": "Esta página ainda não foi traduzida, então aparece em inglês."
+}
