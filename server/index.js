@@ -999,6 +999,8 @@ async function checkPresentationQuota(req, res) {
   return true
 }
 
+const accountLocale = require('./services/locale')
+
 // GET /api/me — returns user plan and usage
 app.get('/api/me', async (req, res) => {
   if (!IS_CLOUD) return res.json({ plan: null, presentationCount: 0, limits: null })
@@ -1031,6 +1033,8 @@ app.get('/api/me', async (req, res) => {
       // Pro earned by bringing people in through invite links: { days,
       // planExpiresAt, joined }, or null (services/invite-rewards.js)
       inviteRewards: req.isGuest ? null : await inviteRewards.rewardSummary(storage, req.userId),
+      // The language they read Parallax in, or null if never chosen (services/locale.js)
+      locale: req.isGuest || !storage.query ? null : await accountLocale.getLocale(storage, req.userId),
     })
   } catch (err) { res.status(500).json({ error: safeErrorMessage(err) }) }
 })
@@ -1086,6 +1090,14 @@ app.post('/api/me/export', accountRoute(async (req, res) => {
   const ticket = crypto.randomBytes(24).toString('base64url')
   exportTickets.set(ticket, { userId: req.userId, expires: Date.now() + EXPORT_TICKET_MS })
   res.json({ url: `/api/account-export/${ticket}` })
+}))
+
+// The language they read Parallax in (services/locale.js): PUT { locale }
+// with a supported code; answers { locale }
+app.put('/api/me/locale', accountRoute(async (req, res) => {
+  const locale = await accountLocale.setLocale(storage, req.userId, req.body?.locale)
+  if (!locale) return res.status(400).json({ error: `Say locale: one of ${accountLocale.SUPPORTED.join(', ')}`, code: 'bad_locale' })
+  res.json({ locale })
 }))
 
 // News and offers by email (services/marketing.js): GET { optedIn, at };

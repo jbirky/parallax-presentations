@@ -1,0 +1,194 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Jessica Birky
+
+// The languages Parallax's own words come in (not decks': those are their
+// authors'). English (locales/en.json) is the source and ships in the bundle;
+// the others load when picked. A key missing from a language falls back to
+// English, then to the key itself, so a half-translated screen still works.
+//
+//   const t = useT()
+//   t('landing.nav.docs')                      → "Docs"
+//   t('landing.compare.all', { count: 11 })    → "Compare all 11 features"
+//   <Trans k="landing.footer.beta" components={{ link: <a href="/support" /> }} />
+//
+// Plurals are keys with Intl.PluralRules categories under them ({ "one": …,
+// "other": … }), chosen by vars.count. A value may also be an array (a list
+// of words), returned as it is.
+//
+// Which language: ?lang= in the address, then the signed-in account's
+// (setLocale from the profile), then the last one picked (localStorage), then
+// the browser's languages, then English (resolveLocale). Outside a provider,
+// as in most tests, everything is English.
+
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, cloneElement, isValidElement, Fragment } from 'react'
+import en from './locales/en.json'
+
+// Each language in its own name. `beta`: drafted, not yet reviewed by a
+// native speaker (its catalog's _review list isn't empty; npm run i18n:check
+// keeps the two in step). `rtl` would go here when a language needs it.
+export const LANGUAGES = [
+  { code: 'en', name: 'English' },
+  { code: 'es', name: 'Español', beta: true },
+  { code: 'zh', name: '中文', beta: true },
+]
+export const DEFAULT_LOCALE = 'en'
+export const STORAGE_KEY = 'parallax.locale'
+const CODES = LANGUAGES.map(l => l.code)
+
+// The other catalogs, each its own chunk
+const loaders = import.meta.glob(['./locales/*.json', '!./locales/en.json'])
+
+// { "a": { "b": "x" } } → { "a.b": "x" }; an array is kept whole and each
+// item by its place too ("a.list" and "a.list.0"). Keys starting with _ are
+// the catalog's notes (_review), not words.
+export function flatten(obj, prefix = '', out = {}) {
+  for (const [k, v] of Object.entries(obj || {})) {
+    if (k.startsWith('_')) continue
+    const key = prefix ? `${prefix}.${k}` : k
+    if (Array.isArray(v)) { out[key] = v; v.forEach((item, i) => { if (typeof item === 'string') out[`${key}.${i}`] = item }) }
+    else if (v && typeof v === 'object') flatten(v, key, out)
+    else out[key] = v
+  }
+  return out
+}
+
+const EN = flatten(en)
+const catalogs = { en: EN }
+// Whether a catalog still waits for a native speaker's review
+const unreviewed = { en: false }
+
+// The supported language closest to a tag: 'es-MX' → 'es', 'zh-Hans-CN' → 'zh'
+export function matchLocale(tag) {
+  if (!tag || typeof tag !== 'string') return null
+  const lower = tag.toLowerCase()
+  if (CODES.includes(lower)) return lower
+  const base = lower.split(/[-_]/)[0]
+  return CODES.includes(base) ? base : null
+}
+
+const readStored = () => { try { return localStorage.getItem(STORAGE_KEY) } catch { return null } }
+const writeStored = code => { try { localStorage.setItem(STORAGE_KEY, code) } catch { /* private mode */ } }
+
+// The language to start in, and whether it came from the address (which
+// counts as a choice, and is kept)
+export function resolveLocale({ search = globalThis.location?.search || '', stored = readStored(), languages = globalThis.navigator?.languages || [globalThis.navigator?.language] } = {}) {
+  const fromUrl = matchLocale(new URLSearchParams(search).get('lang'))
+  if (fromUrl) return { locale: fromUrl, fromUrl: true }
+  const saved = matchLocale(stored)
+  if (saved) return { locale: saved, fromUrl: false }
+  for (const tag of languages || []) {
+    const m = matchLocale(tag)
+    if (m) return { locale: m, fromUrl: false }
+  }
+  return { locale: DEFAULT_LOCALE, fromUrl: false }
+}
+
+export async function loadCatalog(code) {
+  if (catalogs[code]) return catalogs[code]
+  const load = loaders[`./locales/${code}.json`]
+  if (!load) return EN
+  const mod = await load()
+  const raw = mod.default || mod
+  catalogs[code] = flatten(raw)
+  unreviewed[code] = Array.isArray(raw._review) && raw._review.length > 0
+  return catalogs[code]
+}
+
+export const isUnreviewed = code => !!unreviewed[code]
+
+const missing = new Set()
+const interpolate = (s, vars) => vars ? s.replace(/\{(\w+)\}/g, (m, name) => (name in vars ? String(vars[name]) : m)) : s
+
+// The words for a key in a language: its plural form when vars.count is given
+export function translate(locale, key, vars) {
+  const cat = catalogs[locale] || EN
+  const pick = c => {
+    if (vars && typeof vars.count === 'number') {
+      let rule = 'other'
+      try { rule = new Intl.PluralRules(locale).select(vars.count) } catch { /* unknown locale */ }
+      return c[`${key}.${rule}`] ?? c[`${key}.other`] ?? c[key]
+    }
+    return c[key]
+  }
+  let v = pick(cat)
+  if (v == null && cat !== EN) v = pick(EN)
+  if (v == null) {
+    if (import.meta.env?.DEV && !missing.has(key)) { missing.add(key); console.warn(`[i18n] missing key: ${key}`) }
+    return key
+  }
+  return typeof v === 'string' ? interpolate(v, vars) : v
+}
+
+const englishT = (key, vars) => translate('en', key, vars)
+const I18nContext = createContext({ locale: DEFAULT_LOCALE, t: englishT, setLocale: () => {} })
+
+export function I18nProvider({ children, initial }) {
+  const [start] = useState(() => initial ? { locale: initial, fromUrl: false } : resolveLocale())
+  const [locale, setLocaleState] = useState(start.locale)
+  // Bumped when a catalog arrives, so the words follow
+  const [loaded, setLoaded] = useState(locale === 'en' ? 'en' : null)
+
+  useEffect(() => { if (start.fromUrl) writeStored(start.locale) }, [start])
+
+  useEffect(() => {
+    let live = true
+    loadCatalog(locale).then(() => { if (live) setLoaded(locale) }).catch(() => {})
+    if (typeof document !== 'undefined') document.documentElement.lang = locale
+    return () => { live = false }
+  }, [locale])
+
+  // remember: false for a language that comes from the account, not a pick here
+  const setLocale = useCallback((code, { remember = true } = {}) => {
+    const m = matchLocale(code)
+    if (!m) return
+    if (remember) writeStored(m)
+    setLocaleState(m)
+  }, [])
+
+  const value = useMemo(() => {
+    const ready = loaded === locale
+    const t = (key, vars) => translate(ready ? locale : 'en', key, vars)
+    return { locale, t, setLocale, ready }
+  }, [locale, loaded, setLocale])
+
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
+}
+
+export const useI18n = () => useContext(I18nContext)
+
+// Keeps the language and the signed-in account (GET /api/me's locale) in
+// step: an account's saved language is used unless the address names one;
+// an account that never chose one takes the one showing. save(code) writes it
+// (api.setAccountLocale); call this once me has loaded.
+export function useAccountLocale(me, save) {
+  const { locale, setLocale } = useI18n()
+  const done = useRef(false)
+  useEffect(() => {
+    if (!me || done.current || !('locale' in me) || !me.id) return
+    done.current = true
+    const fromUrl = matchLocale(new URLSearchParams(globalThis.location?.search || '').get('lang'))
+    const saved = matchLocale(me.locale)
+    if (saved && !fromUrl) { if (saved !== locale) setLocale(saved, { remember: false }) }
+    else if (!saved || (fromUrl && fromUrl !== saved)) save?.(fromUrl || locale)?.catch?.(() => {})
+  }, [me, locale, setLocale, save])
+}
+export const useT = () => useContext(I18nContext).t
+
+// A sentence with markup in it: "Read the <link>guide</link>." with
+// components={{ link: <a href="…" /> }}. Tags don't nest.
+export function Trans({ k, vars, components = {} }) {
+  const t = useT()
+  const text = t(k, vars)
+  if (typeof text !== 'string') return null
+  const parts = []
+  const re = /<(\w+)>(.*?)<\/\1>/g
+  let last = 0, m, i = 0
+  while ((m = re.exec(text))) {
+    if (m.index > last) parts.push(text.slice(last, m.index))
+    const el = components[m[1]]
+    parts.push(isValidElement(el) ? cloneElement(el, { key: i++ }, m[2]) : <Fragment key={i++}>{m[2]}</Fragment>)
+    last = re.lastIndex
+  }
+  if (last < text.length) parts.push(text.slice(last))
+  return <>{parts}</>
+}

@@ -1041,6 +1041,25 @@ sup[data-cite] { font-weight: 700; }
   .lp-links > .lp-signin { margin-left: 2px; padding-inline: 10px; }
 }
 @media (max-width: 370px) { .lp-links > button, .lp-links > a, .lp-menu > button { padding-inline: 5px; } .lp-links > .lp-signin { padding-inline: 8px; } }
+/* The language menu (components/LanguagePicker.jsx): in the nav, a globe
+   and the language's name (the globe alone on narrower screens, and none on
+   a phone, where the footer's serves); at the foot of the page, opening up */
+.lang-picker { position: relative; }
+.lang-picker > button { display: inline-flex; align-items: center; gap: 6px; padding: 12px 10px; color: var(--lp-strong); font-size: 14.5px; font-weight: 500; white-space: nowrap; }
+.lang-picker > button:hover .lang-picker-name { text-decoration: underline; text-decoration-color: var(--lp-edge); text-underline-offset: 7px; text-decoration-thickness: 2px; }
+.lang-picker-chevron { transition: transform 0.15s; }
+.lang-picker > button[aria-expanded="true"] .lang-picker-chevron { transform: rotate(180deg); }
+.lang-picker-list { position: absolute; top: calc(100% + 2px); right: 0; z-index: 110; min-width: 180px; display: flex; flex-direction: column; padding: 6px; background: var(--lp-bg); border: 1px solid var(--lp-line); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28); }
+.lang-picker.up .lang-picker-list { top: auto; bottom: calc(100% + 2px); }
+.lang-picker-list > button { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; text-align: left; color: var(--lp-strong); font-size: 14.5px; white-space: nowrap; }
+.lang-picker-list > button[aria-checked="true"] { font-weight: 700; }
+.lang-picker-list > button:hover, .lang-picker-list > button:focus-visible { background: var(--lp-line); outline: none; }
+.lang-picker-beta { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--lp-faint); }
+@media (max-width: 1100px) { .lp-nav .lang-picker-name, .lp-nav .lang-picker-chevron { display: none; } .lp-nav .lang-picker > button { padding-inline: 8px; } }
+@media (max-width: 520px) { .lp-nav .lang-picker { display: none; } }
+.lp-fine-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--lp-line); }
+.lp-fine-row .lp-fine { margin: 0; padding: 0; border: 0; }
+.lp-fine-row .lang-picker > button { padding-inline: 0; font-size: 13px; color: var(--lp-faint); }
 /* The smallest phones: the mark alone (the button's label still says Parallax) */
 @media (max-width: 400px) { .lp-nav .lp-word { display: none; } .lp-nav .px-wordmark-p { width: 24px; height: 24px; margin: 0; } }
 

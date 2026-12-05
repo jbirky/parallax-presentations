@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from 'react'
 import { clock } from '../../utils/practice'
 import { track } from '../../utils/analytics'
 import { MiniSlide } from './TalkSlide'
+import { useT } from '../../i18n'
 
 export { MiniSlide }
 
@@ -32,6 +33,7 @@ export const planFrom = (minutes, seconds) => (seconds > 0 ? Math.max(0.5, Math.
 const minutesText = m => `${m % 1 ? m.toFixed(1) : m} min`
 
 export default function PracticeDemo() {
+  const t = useT()
   const [plan, setPlan] = useState(() => TALK.map(s => s.minutes))
   const [changed, setChanged] = useState([])
   const [state, setState] = useState('ready') // ready, running, done
@@ -108,9 +110,9 @@ export default function PracticeDemo() {
   return (
     <div className="lp-practice" id="practice">
       <header>
-        <div className="lp-label">Rehearse</div>
-        <h3>Time every slide against your plan</h3>
-        <p>Choose Present ▾ › Practice Talk and your deck opens with a timer: the slide’s time against the minutes you planned for it, the talk’s time against its length, and whether you’re ahead of or behind the plan. Finish to see the run slide by slide, then plan the next one from it.</p>
+        <div className="lp-label">{t('landing.steps.rehearse.title')}</div>
+        <h3>{t('landing.steps.rehearse.headTitle')}</h3>
+        <p>{t('landing.steps.rehearse.intro')}</p>
       </header>
       <div className="lp-pr-grid">
         <div className="lp-pr-window">

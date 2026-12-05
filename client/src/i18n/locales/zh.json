@@ -1,0 +1,359 @@
+{
+  "_review": ["*"],
+  "_note": "Simplified Chinese, drafted by Claude from en.json on 2026-12-04; waiting for a native speaker's review. Empty _review once reviewed.",
+  "common": {
+    "yes": "是",
+    "no": "否",
+    "partly": "部分",
+    "all": "全部",
+    "close": "关闭",
+    "copy": "复制",
+    "copied": "已复制",
+    "comingSoon": "即将推出",
+    "language": "语言",
+    "beta": "测试版"
+  },
+  "landing": {
+    "nav": {
+      "main": "主导航",
+      "sections": "页面分区",
+      "templates": "模板",
+      "plugins": "插件",
+      "tutorials": "教程",
+      "install": "安装",
+      "docs": "文档",
+      "support": "帮助",
+      "signIn": "登录",
+      "toDark": "切换到深色主题",
+      "toLight": "切换到浅色主题"
+    },
+    "sectionLinks": {
+      "features": "功能",
+      "examples": "示例",
+      "compare": "与其他工具比较",
+      "workflow": "使用流程",
+      "ai": "AI 智能体",
+      "start": "注册、自行托管或下载"
+    },
+    "hero": {
+      "eyebrow": "为科研报告、课堂讲授和技术思想而生的幻灯片",
+      "title": "用交互式幻灯片讲解",
+      "words": [
+        "贝叶斯统计", "量子力学", "基因调控", "非线性动力学",
+        "梯度下降", "傅里叶变换", "蛋白质折叠", "软件设计",
+        "人体生物力学", "板块构造", "有机合成", "恒星演化",
+        "临床试验", "数据分析"
+      ],
+      "end": "。",
+      "posterAlt": "一份实时 Parallax 演示文稿的第一张幻灯片",
+      "openLive": "打开实时演示文稿",
+      "liveDeck": "一份实时 Parallax 演示文稿",
+      "hint": "实时演示文稿：拖动滑块，然后点击并按 →"
+    },
+    "tryNoAccount": "免注册试用",
+    "getStarted": "免费开始",
+    "features": {
+      "label": "与众不同之处",
+      "title": "像你的研究一样运作的幻灯片",
+      "intro": "你的数据、参考文献和代码是报告的一部分，而不是粘贴进去的。以下每一项现在都已在 Parallax 中实现。"
+    },
+    "examples": {
+      "title": "示例",
+      "intro": "每一个都是真实的 Parallax 演示文稿。打开它，用方向键逐步浏览，拖动任何能动的东西。",
+      "filter": "显示以下领域的示例",
+      "openLive": "实时打开",
+      "cardLabel": "{title}，{field}：打开实时演示文稿",
+      "pages": "示例分页",
+      "previous": "上一页示例",
+      "next": "下一页示例",
+      "page": "示例第 {n} 页"
+    },
+    "viewer": {
+      "previous": "上一个示例",
+      "next": "下一个示例",
+      "deckTitle": "{title}，一份实时 Parallax 演示文稿",
+      "madeWith": "使用的功能",
+      "keys": "点击幻灯片，然后按 <k1>→</k1> 前进，按 <k2>←</k2> 返回。",
+      "ownPage": "此示例的独立页面，便于分享",
+      "openEditor": "在编辑器中打开",
+      "noAccount": "打开一份可修改的副本，无需账户。关闭标签页后即失效。",
+      "signIn": "登录以创建你自己的"
+    },
+    "templates": {
+      "title": "模板",
+      "intro": "可直接上手的演示文稿。选用一个，你的账户中就会打开一份副本，随你修改。",
+      "none": "暂无模板。在此期间，可以通过示例了解 Parallax 能做什么。",
+      "loading": "正在加载模板…",
+      "filter": "显示以下领域的模板",
+      "preview": "预览",
+      "cardLabel": "{title}：打开模板",
+      "cardField": "，{field}",
+      "cardTheme": "，{theme} 主题"
+    },
+    "compare": {
+      "label": "比较",
+      "title": "熟悉的编辑器，专业的工具",
+      "intro": "像 PowerPoint 一样易用，同时具备研究人员和开发者通常需要自己编程才能实现的功能。",
+      "feature": "功能",
+      "tools": ["Parallax", "PowerPoint、Google Slides", "Canva", "Gamma", "LaTeX Beamer", "reveal.js"],
+      "all": "比较全部 {count} 项功能",
+      "fewer": "收起",
+      "formatsIntro": "从其他软件迁移？Parallax 支持多种格式的导入和导出：",
+      "imports": "导入",
+      "exports": "导出",
+      "importList": ["PowerPoint (.pptx)", "LaTeX Beamer (.tex)", "PDF 页面", "matplotlib 图形 (SVG, PDF)", "BibTeX (.bib)", "数据 (CSV, TSV, JSON)"],
+      "exportList": ["PDF", "PowerPoint (.pptx)", "HTML", "离线 HTML", "GitHub Pages"],
+      "rows": {
+        "visual": { "name": "可视化编辑器", "more": ["", "", "", "在它替你排版的卡片上编辑", "需要编写源代码", "需要编写源代码"] },
+        "collab": { "name": "协同编辑", "more": ["实时", "实时", "实时", "实时", "通过 Overleaf", ""] },
+        "ai": { "name": "AI 协作", "more": ["Claude、ChatGPT 及其他 MCP 应用与你实时共同创建和编辑幻灯片", "PowerPoint 中的 Copilot，Slides 中的 Gemini", "应用内的 Canva AI 和 Magic Studio", "根据提示词撰写并重新设计演示文稿", "AI 可以编写 LaTeX 源码", "AI 可以编写代码"] },
+        "byo": { "name": "自选 AI 模型", "more": ["任何 MCP 应用：Claude、ChatGPT 或你自己的智能体", "仅限 Copilot 或 Gemini", "仅限 Canva 自带的 AI", "仅限 Gamma 自带的 AI", "任何 AI 都可以编写 LaTeX 源码", "任何 AI 都可以编写代码"] },
+        "latex": { "name": "LaTeX 数学公式", "more": ["", "在 PowerPoint 的公式编辑器中", "通过附加应用", "在 KaTeX 数学块中", "", "借助其数学插件"] },
+        "cite": { "name": "BibTeX 引用", "more": ["来自 BibTeX 或 Zotero", "", "", "", "", "未内置"] },
+        "data": { "name": "实时数据图表", "more": ["按计划自动更新", "来自链接的电子表格", "来自 Google Sheets，手动导入", "来自 Google Sheets，手动同步", "编译时固定", "需自行编程"] },
+        "interactive": { "name": "交互式图表和示意图", "more": ["内置", "", "", "", "", "需自行编程"] },
+        "embed": { "name": "嵌入 HTML 或 JavaScript", "more": ["", "", "可嵌入受支持网站的内容，不能嵌入你自己的代码", "可嵌入网页，不能嵌入你自己的代码", "", ""] },
+        "git": { "name": "Git 历史", "more": ["完整的 GitHub 集成：版本追踪与发布", "", "", "", "Git，手动操作", "Git，手动操作"] },
+        "open": { "name": "开源，可部署在你的服务器上", "more": ["", "", "", "", "", ""] }
+      }
+    },
+    "workflow": {
+      "label": "使用流程",
+      "title": "从提纲到报告",
+      "more": "在教程中查看每一步在真实编辑器中的样子"
+    },
+    "ai": {
+      "label": "借助 AI",
+      "title": "与 AI 智能体一起准备报告",
+      "intro": "将 Claude、ChatGPT 或任何 MCP 应用连接到 Parallax。智能体与你一起拟定报告提纲，在你于编辑器中观看时创建幻灯片，并逐张检查。它在你自己的 AI 应用中运行；Parallax 为它提供工具，并事先保存一个版本，方便你撤销它的改动。",
+      "copyAddress": "地址",
+      "mcp": {
+        "name": "你账户的 MCP 服务器",
+        "note": "将其添加为连接器，并用你的 Parallax 账户登录。如需在脚本中使用，请在头像菜单中创建 AI 访问令牌，并将其作为请求头发送。",
+        "link": "AI 访问"
+      },
+      "link": {
+        "name": "单个演示文稿，在聊天中使用",
+        "note": "Share › AI collaborator link… 让聊天应用与你一起处理一个演示文稿，无需令牌。",
+        "link": "AI 协作者链接"
+      },
+      "pluginLabel": "插件",
+      "pluginNote": "安装插件包，其中包含用于创建 Parallax 演示文稿的专用技能。",
+      "installPlugin": "安装插件",
+      "tutorial": "阅读教程"
+    },
+    "plugin": {
+      "name": "Parallax 插件",
+      "note": "适用于 claude.ai、Cowork 和 Claude Code。用你的 Parallax 账户登录后，Claude 就知道一场报告是如何成形的：先写带时长的提纲，根据 arXiv 论文及其图表生成报告，审阅整份演示文稿。",
+      "link": "GitHub 上的插件",
+      "copyCommands": "命令"
+    },
+    "copyLabel": "复制{what}",
+    "install": {
+      "label": "桌面应用",
+      "title": "把 Parallax 安装到",
+      "titleWords": "你的电脑",
+      "intro": "在 macOS、Windows 或 Linux 上安装独立应用。免费开源，无需账户，可离线编辑。",
+      "pluginLabel": "AI 智能体",
+      "pluginTitle": "把 Parallax 添加到",
+      "pluginIntro": "Parallax 插件为 Claude 提供创建和检查幻灯片的工具。其他 AI 应用通过另一种方式连接：参见<link>AI 智能体</link>。"
+    },
+    "plans": {
+      "title": "注册、自行托管或下载",
+      "intro": "在我们的服务器上注册账户，或免费部署到你自己的服务器上。适用于在线演示和协同编辑。",
+      "free": {
+        "name": "免费版",
+        "note": "试用，并可永久使用",
+        "cta": "免费开始",
+        "items": ["5 份可编辑的演示文稿；更早的为只读", "250 MB 存储空间", "1 个实时数据集，每日更新", "每份演示文稿 1 位协作者"]
+      },
+      "pro": {
+        "name": "专业版",
+        "note": "每月，按年付费为 $8。学生和教师：$5，按年付费 $4",
+        "items": ["无限演示文稿", "10 GB 存储空间", "25 个实时数据集，每小时更新", "无限协作者"]
+      },
+      "team": {
+        "name": "团队版",
+        "note": "每席位每月，3 个席位起，按年付费更优惠",
+        "items": ["无限演示文稿", "共享文件夹和角色", "每席位 25 GB，统一共享", "100 个实时数据集，共享", "无限协作者", "团队主题、字体、数据和模板"]
+      },
+      "institution": {
+        "name": "机构版",
+        "price": "定制",
+        "note": "院系或校园年度许可",
+        "cta": "联系我们",
+        "mailSubject": "机构版 Parallax",
+        "items": ["单点登录，域名认领", "审计日志", "发票和采购订单", "定制存储和数据", "支持协议"]
+      },
+      "tryWithout": "或免注册试用",
+      "selfHostLabel": "自行托管 · 免费且无限制",
+      "selfHostNote": "用 Docker 在你的服务器上运行，无需账户，演示文稿保存在你自己的机器上。",
+      "selfHostGuide": "自行托管指南",
+      "desktopLabel": "桌面应用 · 免费开源",
+      "desktopNote": "适用于 macOS、Windows 和 Linux 的独立应用，无需账户，可离线编辑。",
+      "installApp": "安装应用",
+      "payingQuestions": "付费相关问题"
+    },
+    "cta": {
+      "eyebrow": "试一试",
+      "title": "幻灯片，改变",
+      "titleWords": "你的视角",
+      "intro": "用 Parallax 制作你的下一场报告。免费开始，无需信用卡。"
+    },
+    "footer": {
+      "tagline": "幻灯片，改变你的视角。",
+      "beta": "Parallax 正处于测试阶段，功能可能会有变化。告诉我们哪里出了问题，以及你希望接下来看到什么。",
+      "product": "产品",
+      "pricing": "价格",
+      "project": "项目",
+      "license": "许可证，AGPL-3.0",
+      "privacy": "隐私",
+      "support": "帮助",
+      "fine": "© 2026 Jess Birky。以 AGPL-3.0 许可证发布。"
+    },
+    "showcase": {
+      "data": {
+        "name": "实时数据",
+        "short": "从数据源自动刷新的图表",
+        "title": "与数据档案保持同步的图表",
+        "lede": "将数据集链接到 TAP 查询、网上的 CSV 或 JSON 文件，或上传的文件。Parallax 按计划获取数据，每次变化都保存一个版本。所有使用它的图表都会更新，幻灯片还会注明数据的新旧程度。",
+        "codeName": "数据集：系外行星",
+        "facts": [["来源", "NASA Exoplanet Archive"], ["刷新", "每日"], ["显示", "你打开当天的数据"]],
+        "deckTitle": "按轨道周期和质量排列的系外行星，一份实时 Parallax 演示文稿",
+        "caption": "实时：底部的日期就是今天的数据",
+        "links": ["实时数据集", "此演示文稿的独立页面"]
+      },
+      "cite": {
+        "name": "BibTeX 引用",
+        "short": "自动编号，自动生成参考文献页",
+        "title": "从你的 .bib 文件引用，编号自动处理。",
+        "lede": "导入 .bib 文件或你的 Zotero 文献库，即可在编辑器中引用。Parallax 按你演示的顺序为引用编号，并生成参考文献页。移动幻灯片，编号随之更新；同一篇论文导入两次，也只列出一次。",
+        "codeKind": "导入 BibTeX",
+        "deckTitle": "幻灯片上的编号引用，一份实时 Parallax 演示文稿",
+        "caption": "实时：点击幻灯片，然后按 → 查看参考文献",
+        "links": ["引用和参考文献", "在编辑器中打开"]
+      },
+      "figures": {
+        "name": "matplotlib 图形",
+        "short": "你的图表，一层一层呈现",
+        "title": "你的 matplotlib 图形，一层一层呈现",
+        "lede": "把用 matplotlib 保存的 PDF 或 SVG 图形拖到幻灯片上。右键点击并选择 Edit figure layers…：Parallax 会找出每个面板中的每条数据序列、误差棒和图例条目，由你决定每一项在第几步出现。图形可以完全保持 matplotlib 绘制的样子，也可以变成基于其数据的 Parallax 图表。",
+        "facts": [["1. 拖入", "把 decay.svg 拖到幻灯片上"], ["2. 右键", "Edit figure layers…"], ["3. 分步", "第 1 步显示模型，第 2 步显示测量值"]],
+        "deckTitle": "一层一层呈现的 matplotlib 图形，一份实时 Parallax 演示文稿",
+        "caption": "实时：点击幻灯片，然后按 → 逐层显示",
+        "links": ["导入 matplotlib 图形", "在编辑器中打开"]
+      },
+      "code": {
+        "name": "你自己的代码",
+        "short": "幻灯片上的 HTML、JavaScript 和 p5.js",
+        "title": "只要能写成代码，就能放上幻灯片",
+        "lede": "把 HTML、JavaScript 或 p5.js 草图粘贴到幻灯片上，它就会在那里运行，无论是在编辑器中还是演示时，并与页面的其余部分隔离。你的代码可以通过 <code>parallax.datasets.query()</code> 读取演示文稿的数据集。",
+        "codeName": "HTML 元素：其脚本",
+        "deckTitle": "在幻灯片上运行的扩散模拟草图，一份实时 Parallax 演示文稿",
+        "caption": "实时：每次加载，随机行走的粒子都会重新生成",
+        "links": ["HTML 嵌入和 p5.js", "在编辑器中打开"]
+      },
+      "plugins": {
+        "name": "插件",
+        "short": "一次构建元素，处处可用",
+        "title": "把元素打包一次，在每场报告中使用",
+        "lede": "插件是一个包含清单文件和沙盒页面的 GitHub 仓库。从模板开始，它会按照 Parallax 的规则检查你的插件；打上版本标签，然后提交。审核通过后，它就会出现在插件库中，供所有人使用。",
+        "codeKind": "清单文件",
+        "exoName": "系外行星图",
+        "exoNote": "所有已知系外行星按轨道周期和质量排列，数据来自 NASA Exoplanet Archive，并标出了太阳系。",
+        "templateName": "插件模板",
+        "templateNote": "一个可运行的单摆元素，供你起步。<code>npm run check</code> 会在你提交前运行 Parallax 的规则检查。",
+        "templateRepo": "GitHub 模板",
+        "facts": [["1. 模板", "在 GitHub 上使用模板"], ["2. 发布", "打上版本标签，例如 v1.0.0"], ["3. 提交", "审核后进入插件库"]],
+        "links": ["浏览插件库", "编写插件"]
+      },
+      "git": {
+        "name": "GitHub",
+        "short": "版本历史和 Pages 托管",
+        "title": "在 GitHub 上保存报告的每个版本",
+        "lede": "把演示文稿推送到 GitHub 仓库。每次推送都是一次提交，包含独立的 <code>presentation.html</code>、可再次导入的 <code>presentation.json</code> 以及其中的图片。开启 GitHub Pages 后，每场报告都有一个可在任何浏览器中打开的地址。",
+        "repoLabel": "推送两次后仓库中的内容",
+        "repoBar": "一次推送生成的内容",
+        "repo": ["你的报告索引，自动保持最新", "添加旋转曲线幻灯片", "可在任何浏览器中打开", "可导入 Parallax", "图片和媒体", "第一个版本"],
+        "facts": [["推送", "Sync › GitHub…，填写提交信息，Push"], ["历史", "每次推送都是一次可回退的提交"], ["托管", "you.github.io/talks/dark-matter-seminar/presentation.html"]],
+        "links": ["导出和 GitHub"]
+      },
+      "ai": {
+        "name": "AI 协作者",
+        "short": "Claude 或 ChatGPT 在你身边编辑",
+        "title": "让 Claude 或 ChatGPT 加入演示文稿",
+        "lede": "为一份演示文稿创建链接，并把它添加到你的 AI 聊天应用中。AI 会阅读幻灯片，在你观看时添加和修改，并与其他协作者一起出现在编辑器中。它可以查看自己做的幻灯片进行检查；每次会话前都会保存一个版本，撤销一次会话只需一次点击。",
+        "chatLabel": "AI 聊天应用中的一段对话",
+        "you1": "添加一张幻灯片，放一个 y = a sin(bx) 的交互式 JSXGraph 图，带 a 和 b 的滑块。",
+        "bot1": "已添加第 5 张幻灯片“可调节的正弦波”，图以 HTML 元素呈现：一个带 a 和 b 滑块的 JSXGraph 画板。我检查过了，曲线和滑块都放得下。",
+        "you2": "现在标出它与零轴的交点。",
+        "editorBar": "编辑器 · 第 5 张幻灯片",
+        "aiName": "Claude (AI)",
+        "deckTitle": "AI 制作的交互式 JSXGraph 图，一份实时 Parallax 演示文稿",
+        "caption": "实时：拖动 a 和 b 的滑块",
+        "links": ["AI 协作者链接", "Claude Code 中的 AI 智能体", "适用于 Claude、ChatGPT 以及其他可连接 MCP 服务器的应用"]
+      },
+      "tabs": "功能",
+      "new": "新"
+    },
+    "steps": {
+      "plan": {
+        "title": "规划",
+        "text": "为每张幻灯片写提纲，附上备注和分配的时长。备注只留在提纲中，不会改变幻灯片。",
+        "tool": "提纲",
+        "headTitle": "动手之前，先规划报告",
+        "intro": "在左侧面板顶部，从 Slides 切换到 Outline。每张幻灯片占一行，包含标题、下方的备注以及分配的时长；提纲会把时长加总，与报告总时长对照。备注只属于你：它们不会改变幻灯片，演示时也不会显示。试一试：修改时长，或输入一条备注后按 Enter 再添加一条。"
+      },
+      "build": {
+        "title": "制作",
+        "text": "在可视化编辑器中排布文字、图片和实时元素。数学公式使用 LaTeX；参考文献来自你的引用。",
+        "tool": "编辑器",
+        "headTitle": "懂 LaTeX 的可视化编辑器",
+        "intro": "在幻灯片上放置文字、图片、公式、图表和示意图，并拖到合适的位置。数学公式用 LaTeX 输入，边输入边排版。导入你的 BibTeX 或 Zotero 文献库并从中引用，引用会自动编号，参考文献页也会自动生成。试一试：拖动方框、修改 LaTeX、引用一篇论文。"
+      },
+      "rehearse": {
+        "title": "排练",
+        "text": "Practice Talk 对照你的计划为每张幻灯片计时，并显示你在哪里超时。",
+        "tool": "Practice Talk",
+        "headTitle": "对照计划为每张幻灯片计时",
+        "intro": "选择 Present ▾ › Practice Talk，演示文稿会带着计时器打开：当前幻灯片用时对比计划时长，报告总用时对比总时长，以及你是超前还是落后于计划。结束后可逐张查看这次排练，并据此规划下一次。"
+      },
+      "present": {
+        "title": "演示",
+        "text": "演讲者备注、在幻灯片上绘图，以及观众可在自己屏幕上跟随的实时链接。",
+        "tool": "演讲者视图",
+        "headTitle": "带着备注、画笔和给现场观众的链接去演示",
+        "intro": "Present 会在独立窗口中打开演示文稿。按 <kbd>S</kbd> 打开演讲者视图：你的备注、计时器和下一张幻灯片。按 <kbd>D</kbd> 用画笔、荧光笔或激光笔绘图；笔迹留在对应的幻灯片上，每次演示各自保存。Present ▾ › Live Present 会给你一个链接：观众从你当前的幻灯片加入，可以回看你已经展示过的内容，但不能超前。试一试：在幻灯片上画画，然后翻页，看看手机上的变化。"
+      },
+      "share": {
+        "title": "分享",
+        "text": "发送链接，导出 PDF 或 PowerPoint，或推送到 GitHub 并在 GitHub Pages 上托管。",
+        "tool": "分享和发布",
+        "headTitle": "以链接、文件或网站的形式分享",
+        "intro": "分享链接可在任何浏览器中打开报告，无需安装任何东西，并可随时关闭。File › Export 可保存 PDF、PowerPoint 文件或可离线使用的 HTML。Sync › GitHub… 把报告推送到仓库，每次推送都是一次提交，GitHub Pages 还会为它提供一个独立地址。"
+      },
+      "label": "一场报告的各个步骤"
+    },
+    "installSteps": {
+      "distros": {
+        "apt": { "label": "Ubuntu、Debian", "note": "Ubuntu 22.04、Debian 12 及更高版本，以及 Linux Mint。" },
+        "dnf": { "label": "Fedora、RHEL", "note": "首次安装时，dnf 会请你信任 Parallax Packages 密钥。" },
+        "zypper": { "label": "openSUSE", "note": "首次安装时，zypper 会请你信任 Parallax Packages 密钥。" },
+        "appimage": { "label": "Arch 及其他" }
+      },
+      "copyCommands": "复制命令",
+      "showFor": "显示以下平台的步骤",
+      "mac": ["从 GitHub 上的最新版本下载 <code>Parallax-…-arm64.dmg</code>。它适用于搭载 Apple 芯片（M1 及更新）的 Mac。", "打开它，把 Parallax 拖到“应用程序”文件夹。", "该应用尚未使用 Apple Developer ID 签名，因此首次打开时，macOS 会提示无法检查其是否包含恶意软件。点击<b>完成</b>，打开<b2>系统设置 › 隐私与安全性</b2>，然后在关于 Parallax 的提示旁点击<b3>仍要打开</b3>。之后即可正常打开。"],
+      "downloadMac": "下载 macOS 版",
+      "downloadWindows": "下载 Windows 版",
+      "downloadAppImage": "下载 AppImage",
+      "windows": ["从 GitHub 上的最新版本下载 <code>Parallax.Setup.….exe</code>。", "运行安装程序。它尚未使用代码签名证书签名，因此如果 SmartScreen 提示无法识别该应用，请点击<b>更多信息</b>，然后点击<b2>仍要运行</b2>。"],
+      "yourDistro": "你的发行版",
+      "appimage": "这些发行版暂无软件包。从 GitHub 上的最新版本下载 <code>Parallax-…-x86_64.AppImage</code>，然后运行：",
+      "appimageNote": "在 Arch 上，请先安装 FUSE 2：<code>sudo pacman -S fuse2</code>。在 Ubuntu 24.04 及更高版本上 AppImage 无法启动，请使用 Ubuntu 软件包。",
+      "updates": "以这种方式安装后，Parallax 会随系统其余部分一起更新。",
+      "foot": "该应用在你的电脑上运行编辑器，无需账户，演示文稿也保存在本地。",
+      "guide": "安装指南"
+    }
+  }
+}

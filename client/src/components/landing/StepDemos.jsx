@@ -18,25 +18,25 @@ import PracticeDemo, { TALK } from './PracticeDemo'
 import { MiniSlide } from './TalkSlide'
 import { clock } from '../../utils/practice'
 import { track } from '../../utils/analytics'
+import { useT, Trans } from '../../i18n'
 
-export const STEPS = [
-  { key: 'plan', title: 'Plan', text: 'Outline each slide with notes and the minutes it gets. The notes stay in the outline and never change a slide.', tool: 'Outline' },
-  { key: 'build', title: 'Build', text: 'Lay out text, figures and live elements in a visual editor. Math is LaTeX; references come from your citations.', tool: 'Editor' },
-  { key: 'rehearse', title: 'Rehearse', text: 'Practice Talk times every slide against your plan and shows where you run long.', tool: 'Practice Talk' },
-  { key: 'present', title: 'Present', text: 'Speaker notes, drawing on slides, and a live link your audience can follow on their own screens.', tool: 'Presenter view' },
-  { key: 'share', title: 'Share', text: 'Send a link, export PDF or PowerPoint, or push to GitHub and host it on GitHub Pages.', tool: 'Share and publish' },
-]
+// Each step's title, line and tool: landing.steps.<key>. The demos' heads are
+// the catalog's too (landing.steps.<key>.head, .headTitle, .intro); what's
+// inside their windows mirrors the editor, and is English while it is.
+export const STEPS = ['plan', 'build', 'rehearse', 'present', 'share'].map(key => ({ key }))
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v))
 const fmtMin = m => (m % 1 ? m.toFixed(1) : String(m))
 const num = s => Math.max(0, Number(s) || 0)
 
-function Head({ label, title, children }) {
+// A demo's head, from the catalog: landing.steps.<step>
+function Head({ step }) {
+  const t = useT()
   return (
     <header>
-      <div className="lp-label">{label}</div>
-      <h3>{title}</h3>
-      <p>{children}</p>
+      <div className="lp-label">{t(`landing.steps.${step}.title`)}</div>
+      <h3>{t(`landing.steps.${step}.headTitle`)}</h3>
+      <p><Trans k={`landing.steps.${step}.intro`} components={{ kbd: <kbd /> }} /></p>
     </header>
   )
 }
@@ -99,9 +99,7 @@ export function PlanDemo() {
 
   return (
     <div className="lp-stepdemo">
-      <Head label="Plan" title="Plan the talk before you build it">
-        At the top of the left panel, switch from Slides to Outline. Each slide is a line with its title, your notes under it, and the minutes it gets; the outline adds them up against the talk’s length. The notes are yours alone: they never change a slide, and they don’t show when you present. Try it: change the minutes, or type a note and press Enter for another.
-      </Head>
+      <Head step="plan" />
       <div className="lp-sd-grid plan">
         <aside className="lp-sd-outline" aria-label="The talk’s outline">
           <div className="lp-sd-ol-head">
@@ -212,9 +210,7 @@ export function BuildDemo() {
 
   return (
     <div className="lp-stepdemo">
-      <Head label="Build" title="A visual editor that speaks LaTeX">
-        Put text, figures, equations, graphs and diagrams on a slide and drag them where they go. Math is typed in LaTeX and set as you type. Import your BibTeX or Zotero library, cite from it, and the citations are numbered and the references slide is made for you. Try it: drag the boxes, change the LaTeX, cite a paper.
-      </Head>
+      <Head step="build" />
       <div className="lp-sd-grid build">
         <div className="lp-pr-window">
           <Chrome title="Editor · Dark matter in ten minutes" note="New slide" />
@@ -319,9 +315,7 @@ export function PresentDemo() {
 
   return (
     <div className="lp-stepdemo">
-      <Head label="Present" title="Present with your notes, a pen, and a link for the room">
-        Present opens the deck in its own window. Press <kbd>S</kbd> for the speaker view: your notes, a timer and the next slide. Press <kbd>D</kbd> to draw with a pen, a highlighter or a laser pointer; the ink stays on its slide, and each time you present keeps its own. Present ▾ › Live Present gives you a link: the audience joins on your slide and can look back at anything you’ve shown, but not ahead of you. Try it: draw on the slide, then move on and watch the phone.
-      </Head>
+      <Head step="present" />
       <div className="lp-sd-grid present">
         <div className="lp-pr-window">
           <Chrome title="Present · Dark matter in ten minutes" note={`Slide ${at + 1} of ${TALK.length}`} />
@@ -404,9 +398,7 @@ export function ShareDemo() {
 
   return (
     <div className="lp-stepdemo">
-      <Head label="Share" title="Share it as a link, a file, or a site">
-        A share link opens the talk in any browser, with nothing to install, and turns off when you say. File › Export saves a PDF, a PowerPoint file or HTML that works offline. Sync › GitHub… pushes the talk to a repository, every push a commit, and GitHub Pages gives it an address of its own.
-      </Head>
+      <Head step="share" />
       <div className="lp-sd-grid share">
         <div className="lp-sd-ways" role="group" aria-label="Ways to share">
           {WAYS.map(w => (
@@ -479,6 +471,7 @@ export function ShareDemo() {
 const PANELS = { plan: PlanDemo, build: BuildDemo, rehearse: PracticeDemo, present: PresentDemo, share: ShareDemo }
 
 export default function WorkflowSteps({ step, onStep }) {
+  const t = useT()
   const pick = key => { track('workflow-step', { step: key }); onStep(key) }
   const keyNav = (e, i) => {
     const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]
@@ -491,15 +484,15 @@ export default function WorkflowSteps({ step, onStep }) {
   const current = STEPS.find(s => s.key === step) || STEPS[0]
   const Panel = PANELS[current.key]
   return (<>
-    <div className="lp-steps" role="tablist" aria-label="The steps of a talk">
+    <div className="lp-steps" role="tablist" aria-label={t('landing.steps.label')}>
       {STEPS.map((s, i) => (
         <button key={s.key} type="button" role="tab" id={`lp-step-${s.key}`} aria-controls="lp-step-panel" aria-selected={s.key === current.key}
           tabIndex={s.key === current.key ? 0 : -1} className={s.key === current.key ? 'on' : undefined}
           onClick={() => pick(s.key)} onKeyDown={e => keyNav(e, i)}>
           <span className="n">{String(i + 1).padStart(2, '0')}</span>
-          <b>{s.title}</b>
-          <span className="d">{s.text}</span>
-          <span className="tool">{s.tool}</span>
+          <b>{t(`landing.steps.${s.key}.title`)}</b>
+          <span className="d">{t(`landing.steps.${s.key}.text`)}</span>
+          <span className="tool">{t(`landing.steps.${s.key}.tool`)}</span>
         </button>
       ))}
     </div>

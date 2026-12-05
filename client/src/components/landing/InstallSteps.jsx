@@ -13,6 +13,7 @@
 import { useState } from 'react'
 import { ArrowRight, Check, Copy } from 'lucide-react'
 import { track } from '../../utils/analytics'
+import { useT, Trans } from '../../i18n'
 
 const RELEASE = 'https://github.com/jbirky/parallax-presentations/releases/latest'
 const PKG = 'https://pkg.parallax-presentations.com'
@@ -25,20 +26,21 @@ export const PLATFORMS = [
 ]
 
 // A package manager's setup for each family, and the AppImage for the rest
+// (their names and notes: landing.installSteps.distros.<id>)
 export const DISTROS = [
   {
-    id: 'apt', label: 'Ubuntu, Debian', note: 'Ubuntu 22.04, Debian 12 and later, and Linux Mint.',
+    id: 'apt',
     code: `sudo curl -fsSLo /etc/apt/sources.list.d/parallax.sources \\\n  ${PKG}/apt/parallax.sources\nsudo apt update\nsudo apt install parallax`,
   },
   {
-    id: 'dnf', label: 'Fedora, RHEL', note: 'dnf asks you to trust the Parallax Packages key on the first install.',
+    id: 'dnf',
     code: `sudo curl -fsSLo /etc/yum.repos.d/parallax.repo \\\n  ${PKG}/rpm/parallax.repo\nsudo dnf install parallax`,
   },
   {
-    id: 'zypper', label: 'openSUSE', note: 'zypper asks you to trust the Parallax Packages key on the first install.',
+    id: 'zypper',
     code: `sudo zypper addrepo ${PKG}/rpm/parallax.repo\nsudo zypper install parallax`,
   },
-  { id: 'appimage', label: 'Arch, others', code: 'chmod +x Parallax-*.AppImage\n./Parallax-*.AppImage' },
+  { id: 'appimage', code: 'chmod +x Parallax-*.AppImage\n./Parallax-*.AppImage' },
 ]
 
 // The visitor's platform, from the browser; a phone or anything unknown gets macOS
@@ -51,6 +53,7 @@ export function visitorPlatform(nav = typeof navigator === 'undefined' ? {} : na
 }
 
 function Code({ code, what }) {
+  const t = useT()
   const [copied, setCopied] = useState(false)
   const copy = async () => {
     track('install-copy', { what })
@@ -59,7 +62,7 @@ function Code({ code, what }) {
   return (
     <div className="lp-install-code">
       <pre><code>{code}</code></pre>
-      <button type="button" onClick={copy} aria-label={copied ? 'Copied' : 'Copy the commands'} title="Copy">
+      <button type="button" onClick={copy} aria-label={copied ? t('common.copied') : t('landing.installSteps.copyCommands')} title={t('common.copy')}>
         {copied ? <Check size={15} /> : <Copy size={15} />}
       </button>
     </div>
@@ -73,13 +76,15 @@ const Download = ({ platform, children }) => (
 )
 
 export default function InstallSteps() {
+  const t = useT()
+  const T = (k, more) => <Trans k={`landing.installSteps.${k}`} components={{ code: <code />, b: <b />, b2: <b />, b3: <b />, ...more }} />
   const [platform, setPlatform] = useState(visitorPlatform)
   const [distro, setDistro] = useState('apt')
   const linux = DISTROS.find(d => d.id === distro)
 
   return (
     <div className="lp-install">
-      <div className="lp-install-tabs" role="group" aria-label="Show the steps for">
+      <div className="lp-install-tabs" role="group" aria-label={t('landing.installSteps.showFor')}>
         {PLATFORMS.map(p => (
           <button key={p.id} type="button" aria-pressed={platform === p.id} onClick={() => { track('install-platform', { platform: p.id }); setPlatform(p.id) }}>{p.label}</button>
         ))}
@@ -88,40 +93,40 @@ export default function InstallSteps() {
       <div className="lp-install-panel">
         {platform === 'mac' && (<>
           <ol>
-            <li>From the latest release on GitHub, download <code>Parallax-…-arm64.dmg</code>. It’s for Macs with Apple silicon (M1 and later).</li>
-            <li>Open it, and drag Parallax to Applications.</li>
-            <li>The app isn’t signed with an Apple Developer ID yet, so the first time you open it, macOS says it can’t check it for malware. Click <b>Done</b>, open <b>System Settings › Privacy &amp; Security</b>, and click <b>Open Anyway</b> by the message about Parallax. After that it opens normally.</li>
+            <li>{T('mac.0')}</li>
+            <li>{T('mac.1')}</li>
+            <li>{T('mac.2')}</li>
           </ol>
-          <div className="lp-install-row"><Download platform="mac">Download for macOS</Download></div>
+          <div className="lp-install-row"><Download platform="mac">{t('landing.installSteps.downloadMac')}</Download></div>
         </>)}
 
         {platform === 'windows' && (<>
           <ol>
-            <li>From the latest release on GitHub, download <code>Parallax.Setup.….exe</code>.</li>
-            <li>Run the installer. It isn’t signed with a code-signing certificate yet, so if SmartScreen says it doesn’t recognize the app, click <b>More info</b>, then <b>Run anyway</b>.</li>
+            <li>{T('windows.0')}</li>
+            <li>{T('windows.1')}</li>
           </ol>
-          <div className="lp-install-row"><Download platform="windows">Download for Windows</Download></div>
+          <div className="lp-install-row"><Download platform="windows">{t('landing.installSteps.downloadWindows')}</Download></div>
         </>)}
 
         {platform === 'linux' && (<>
-          <div className="lp-install-distros" role="group" aria-label="Your distribution">
+          <div className="lp-install-distros" role="group" aria-label={t('landing.installSteps.yourDistro')}>
             {DISTROS.map(d => (
-              <button key={d.id} type="button" aria-pressed={distro === d.id} onClick={() => { track('install-distro', { distro: d.id }); setDistro(d.id) }}>{d.label}</button>
+              <button key={d.id} type="button" aria-pressed={distro === d.id} onClick={() => { track('install-distro', { distro: d.id }); setDistro(d.id) }}>{t(`landing.installSteps.distros.${d.id}.label`)}</button>
             ))}
           </div>
           {linux.id === 'appimage' ? (<>
-            <p>There’s no package for these yet. From the latest release on GitHub, download <code>Parallax-…-x86_64.AppImage</code>, then run it:</p>
+            <p>{T('appimage')}</p>
             <Code code={linux.code} what="appimage" />
-            <p className="lp-install-note">On Arch, install FUSE 2 first: <code>sudo pacman -S fuse2</code>. On Ubuntu 24.04 and later the AppImage can’t start, so use the Ubuntu package.</p>
-            <div className="lp-install-row"><Download platform="linux">Download the AppImage</Download></div>
+            <p className="lp-install-note">{T('appimageNote')}</p>
+            <div className="lp-install-row"><Download platform="linux">{t('landing.installSteps.downloadAppImage')}</Download></div>
           </>) : (<>
-            <p>{linux.note} Installed this way, Parallax updates along with the rest of your system.</p>
+            <p>{t(`landing.installSteps.distros.${linux.id}.note`)} {t('landing.installSteps.updates')}</p>
             <Code code={linux.code} what={linux.id} />
           </>)}
         </>)}
 
         <p className="lp-install-foot">
-          The app runs the editor on your computer, with no account, and keeps your decks there. <a className="lp-quiet" href={GUIDE} onClick={() => track('install-guide')}>The installation guide</a>
+          {t('landing.installSteps.foot')} <a className="lp-quiet" href={GUIDE} onClick={() => track('install-guide')}>{t('landing.installSteps.guide')}</a>
         </p>
       </div>
     </div>

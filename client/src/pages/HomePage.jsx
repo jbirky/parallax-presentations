@@ -8,6 +8,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Plus, Pencil, Trash2, Presentation, Copy, Sun, Moon, Layout, ExternalLink, Gauge, GitFork, Loader, HardDrive, File, Image, Film, Music, FileText, ChevronDown, ChevronUp, Search, LogOut, LifeBuoy, FileCode, Users, User, Eye, FolderInput, LayoutTemplate, X, Lock, Bot, Database, Bug } from 'lucide-react'
 import { openReportProblem } from '../components/ReportProblem'
 import { api } from '../utils/api'
+import { useAccountLocale } from '../i18n'
 import { formatSize, planSummary, priceText, discountedPrice, discountText } from '../utils/plans'
 
 import AccountMenu from '../components/AccountMenu'
@@ -92,6 +93,8 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
   const [form, setForm] = useState({ title: '', theme: 'black', transition: 'slide', templateId: null })
   const [creating, setCreating] = useState(false)
   const [planInfo, setPlanInfo] = useState(null)
+  // The account's language, kept in step with the one showing (i18n)
+  useAccountLocale(planInfo, api.setAccountLocale)
   // The optional sign-up questions, open: 'first' from the note at the top
   // of the dashboard (shown until they've answered one), 'edit' from "About
   // you" in the account menu

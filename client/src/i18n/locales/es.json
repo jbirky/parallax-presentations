@@ -1,0 +1,622 @@
+{
+  "_review": [
+    "*"
+  ],
+  "_note": "Drafted by Claude from en.json on 2026-12-04; waiting for a native speaker's review. Empty _review once reviewed.",
+  "common": {
+    "yes": "Sí",
+    "no": "No",
+    "partly": "En parte",
+    "all": "Todos",
+    "close": "Cerrar",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "comingSoon": "Próximamente",
+    "language": "Idioma",
+    "beta": "beta"
+  },
+  "landing": {
+    "nav": {
+      "main": "Principal",
+      "sections": "Secciones",
+      "templates": "Plantillas",
+      "plugins": "Plugins",
+      "tutorials": "Tutoriales",
+      "install": "Instalar",
+      "docs": "Documentación",
+      "support": "Ayuda",
+      "signIn": "Iniciar sesión",
+      "toDark": "Cambiar al tema oscuro",
+      "toLight": "Cambiar al tema claro"
+    },
+    "sectionLinks": {
+      "features": "Funciones",
+      "examples": "Ejemplos",
+      "compare": "Comparado con otras herramientas",
+      "workflow": "Cómo funciona",
+      "ai": "Agentes de IA",
+      "start": "Regístrate, alójalo tú mismo o descárgalo"
+    },
+    "hero": {
+      "eyebrow": "Diapositivas para charlas de investigación, clases e ideas técnicas",
+      "title": "Crea diapositivas interactivas sobre",
+      "words": [
+        "estadística bayesiana",
+        "mecánica cuántica",
+        "regulación génica",
+        "dinámica no lineal",
+        "descenso de gradiente",
+        "transformadas de Fourier",
+        "plegamiento de proteínas",
+        "diseño de software",
+        "biomecánica humana",
+        "tectónica de placas",
+        "síntesis orgánica",
+        "evolución estelar",
+        "ensayos clínicos",
+        "análisis de datos"
+      ],
+      "end": ".",
+      "posterAlt": "La primera diapositiva de una presentación de Parallax en vivo",
+      "openLive": "Abrir la presentación en vivo",
+      "liveDeck": "Una presentación de Parallax en vivo",
+      "hint": "Presentación en vivo: mueve un control deslizante, luego haz clic y pulsa →"
+    },
+    "tryNoAccount": "Pruébalo, sin cuenta",
+    "getStarted": "Empieza gratis",
+    "features": {
+      "label": "Lo que lo distingue",
+      "title": "Diapositivas que funcionan como tu investigación",
+      "intro": "Tus datos, tus referencias y tu código forman parte de la charla, no se pegan en ella. Todo esto ya está en Parallax."
+    },
+    "examples": {
+      "title": "Ejemplos",
+      "intro": "Cada uno es una presentación real de Parallax. Ábrela, recórrela con las flechas del teclado y arrastra lo que se mueva.",
+      "filter": "Mostrar ejemplos de",
+      "openLive": "Abrir en vivo",
+      "cardLabel": "{title}, {field}: abrir la presentación en vivo",
+      "pages": "Páginas de ejemplos",
+      "previous": "Ejemplos anteriores",
+      "next": "Ejemplos siguientes",
+      "page": "Página de ejemplos {n}"
+    },
+    "viewer": {
+      "previous": "Ejemplo anterior",
+      "next": "Ejemplo siguiente",
+      "deckTitle": "{title}, una presentación de Parallax en vivo",
+      "madeWith": "Hecho con",
+      "keys": "Haz clic en la diapositiva y pulsa <k1>→</k1> para avanzar y <k2>←</k2> para volver.",
+      "ownPage": "La página de este ejemplo, para compartir",
+      "openEditor": "Abrir en el editor",
+      "noAccount": "Abre una copia que puedes cambiar, sin cuenta. Dura hasta que cierres la pestaña.",
+      "signIn": "Inicia sesión para crear la tuya"
+    },
+    "templates": {
+      "title": "Plantillas",
+      "intro": "Presentaciones listas para empezar. Usa una y se abre una copia en tu cuenta, tuya para cambiar.",
+      "none": "Aún no hay plantillas. Mientras tanto, los ejemplos muestran lo que Parallax puede hacer.",
+      "loading": "Cargando las plantillas…",
+      "filter": "Mostrar plantillas de",
+      "preview": "Vista previa",
+      "cardLabel": "{title}: abrir la plantilla",
+      "cardField": ", {field}",
+      "cardTheme": ", con el tema {theme}"
+    },
+    "compare": {
+      "label": "Comparación",
+      "title": "Un editor conocido, herramientas serias",
+      "intro": "Tan fácil de usar como PowerPoint, con las funciones que investigadores y desarrolladores suelen tener que programar.",
+      "feature": "Función",
+      "tools": [
+        "Parallax",
+        "PowerPoint, Google Slides",
+        "Canva",
+        "Gamma",
+        "LaTeX Beamer",
+        "reveal.js"
+      ],
+      "all": "Comparar las {count} funciones",
+      "fewer": "Menos funciones",
+      "formatsIntro": "¿Vienes de otro programa? Parallax importa y exporta en varios formatos:",
+      "imports": "Importa",
+      "exports": "Exporta",
+      "importList": [
+        "PowerPoint (.pptx)",
+        "LaTeX Beamer (.tex)",
+        "Páginas de PDF",
+        "Figuras de matplotlib (SVG, PDF)",
+        "BibTeX (.bib)",
+        "Datos (CSV, TSV, JSON)"
+      ],
+      "exportList": [
+        "PDF",
+        "PowerPoint (.pptx)",
+        "HTML",
+        "HTML sin conexión",
+        "GitHub Pages"
+      ],
+      "rows": {
+        "visual": {
+          "name": "Editor visual",
+          "more": [
+            "",
+            "",
+            "",
+            "En tarjetas que maqueta por ti",
+            "Escribes código fuente",
+            "Escribes código fuente"
+          ]
+        },
+        "collab": {
+          "name": "Edición colaborativa",
+          "more": [
+            "En vivo",
+            "En vivo",
+            "En vivo",
+            "En vivo",
+            "A través de Overleaf",
+            ""
+          ]
+        },
+        "ai": {
+          "name": "Colaboración con IA",
+          "more": [
+            "Claude, ChatGPT y otras apps MCP crean y editan diapositivas contigo, en vivo",
+            "Copilot en PowerPoint, Gemini en Slides",
+            "Canva AI y Magic Studio, en la app",
+            "Escribe y rediseña una presentación a partir de una instrucción",
+            "Una IA puede escribir el código LaTeX",
+            "Una IA puede escribir el código"
+          ]
+        },
+        "byo": {
+          "name": "Usa tu propio modelo de IA",
+          "more": [
+            "Cualquier app MCP: Claude, ChatGPT o tu propio agente",
+            "Solo Copilot o Gemini",
+            "Solo la IA de Canva",
+            "Solo la IA de Gamma",
+            "Cualquier IA puede escribir el código LaTeX",
+            "Cualquier IA puede escribir el código"
+          ]
+        },
+        "latex": {
+          "name": "Matemáticas en LaTeX",
+          "more": [
+            "",
+            "En el editor de ecuaciones de PowerPoint",
+            "Con una app complementaria",
+            "En bloques de KaTeX",
+            "",
+            "Con su plugin de matemáticas"
+          ]
+        },
+        "cite": {
+          "name": "Citas desde BibTeX",
+          "more": [
+            "Desde BibTeX o Zotero",
+            "",
+            "",
+            "",
+            "",
+            "No viene incluido"
+          ]
+        },
+        "data": {
+          "name": "Gráficos con datos en vivo",
+          "more": [
+            "Según un calendario",
+            "Desde hojas de cálculo vinculadas",
+            "Desde Google Sheets, importados a mano",
+            "Desde Google Sheets, sincronizados a mano",
+            "Fijos al compilar",
+            "Si lo programas"
+          ]
+        },
+        "interactive": {
+          "name": "Gráficos y diagramas interactivos",
+          "more": [
+            "Incluidos",
+            "",
+            "",
+            "",
+            "",
+            "Si lo programas"
+          ]
+        },
+        "embed": {
+          "name": "Insertar HTML o JavaScript",
+          "more": [
+            "",
+            "",
+            "Inserta contenido de sitios compatibles, no tu propio código",
+            "Inserta páginas web, no tu propio código",
+            "",
+            ""
+          ]
+        },
+        "git": {
+          "name": "Historial en Git",
+          "more": [
+            "Integración completa con GitHub: historial y publicación",
+            "",
+            "",
+            "",
+            "Git, a mano",
+            "Git, a mano"
+          ]
+        },
+        "open": {
+          "name": "Código abierto, en tu servidor",
+          "more": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      }
+    },
+    "workflow": {
+      "label": "Cómo funciona",
+      "title": "Del esquema a la charla",
+      "more": "Cada paso en el editor real, en los tutoriales"
+    },
+    "ai": {
+      "label": "Con IA",
+      "title": "Prepara una charla con un agente de IA",
+      "intro": "Conecta Claude, ChatGPT o cualquier app MCP a Parallax. El agente esboza la charla contigo, crea las diapositivas mientras miras en el editor y revisa cada una. Funciona en tu propia app de IA; Parallax le da las herramientas y guarda antes una versión para que puedas deshacer su trabajo.",
+      "copyAddress": "la dirección",
+      "mcp": {
+        "name": "El servidor MCP de tu cuenta",
+        "note": "Añádelo como conector e inicia sesión con tu cuenta de Parallax. Para un script, crea un token de acceso para IA en el menú de tu avatar y envíalo como cabecera.",
+        "link": "Acceso para IA"
+      },
+      "link": {
+        "name": "Una presentación, en un chat",
+        "note": "Compartir › Enlace de colaborador IA… da a una app de chat una presentación para trabajar contigo, sin token.",
+        "link": "Enlaces de colaborador IA"
+      },
+      "pluginLabel": "Plugin",
+      "pluginNote": "Instala el paquete del plugin, con habilidades para crear presentaciones de Parallax.",
+      "installPlugin": "Instalar el plugin",
+      "tutorial": "Leer el tutorial"
+    },
+    "plugin": {
+      "name": "El plugin de Parallax",
+      "note": "Para claude.ai, Cowork y Claude Code. Inicia sesión con tu cuenta de Parallax y Claude sabrá cómo se arma una charla: primero un esquema con los minutos, una charla a partir de un artículo de arXiv con sus figuras, la revisión de una presentación entera.",
+      "link": "El plugin en GitHub",
+      "copyCommands": "los comandos"
+    },
+    "copyLabel": "Copiar {what}",
+    "install": {
+      "label": "App de escritorio",
+      "title": "Instala Parallax en",
+      "titleWords": "tu computadora",
+      "intro": "Instala la app independiente en macOS, Windows o Linux. Gratis y de código abierto, sin cuenta, para editar sin conexión.",
+      "pluginLabel": "Agentes de IA",
+      "pluginTitle": "Añade Parallax a",
+      "pluginIntro": "El plugin de Parallax le da a Claude las herramientas para crear y revisar tus diapositivas. Otras apps de IA se conectan de otra forma: consulta <link>Agentes de IA</link>."
+    },
+    "plans": {
+      "title": "Regístrate, alójalo tú mismo o descárgalo",
+      "intro": "Crea una cuenta en nuestros servidores o alójalo gratis en tu propio servidor. Para presentaciones en línea y edición colaborativa.",
+      "free": {
+        "name": "Gratis",
+        "note": "Para probarlo, y para siempre",
+        "cta": "Empieza gratis",
+        "items": [
+          "5 presentaciones editables; las anteriores, solo lectura",
+          "250 MB de almacenamiento",
+          "1 conjunto de datos en vivo, actualizado a diario",
+          "1 colaborador por presentación"
+        ]
+      },
+      "pro": {
+        "name": "Pro",
+        "note": "al mes, o $8 con facturación anual. Estudiantes y docentes: $5, o $4 al año",
+        "items": [
+          "Presentaciones ilimitadas",
+          "10 GB de almacenamiento",
+          "25 conjuntos de datos en vivo, actualizados cada hora",
+          "Colaboradores ilimitados"
+        ]
+      },
+      "team": {
+        "name": "Equipo",
+        "note": "por puesto al mes, desde 3 puestos, menos al año",
+        "items": [
+          "Presentaciones ilimitadas",
+          "Carpetas compartidas y roles",
+          "25 GB por puesto, en común",
+          "100 conjuntos de datos en vivo, compartidos",
+          "Colaboradores ilimitados",
+          "Temas, fuentes, datos y plantillas del equipo"
+        ]
+      },
+      "institution": {
+        "name": "Institución",
+        "price": "A medida",
+        "note": "Una licencia anual para un departamento o un campus",
+        "cta": "Hablemos",
+        "mailSubject": "Parallax para una institución",
+        "items": [
+          "Inicio de sesión único, captura de dominio",
+          "Registro de auditoría",
+          "Facturas y órdenes de compra",
+          "Almacenamiento y datos a medida",
+          "Acuerdo de soporte"
+        ]
+      },
+      "tryWithout": "o pruébalo sin cuenta",
+      "selfHostLabel": "Autoalojado · gratis e ilimitado",
+      "selfHostNote": "Funciona en tu servidor con Docker, sin cuenta y con tus presentaciones en tu propia máquina.",
+      "selfHostGuide": "Guía de autoalojamiento",
+      "desktopLabel": "App de escritorio · gratis y de código abierto",
+      "desktopNote": "La app independiente para macOS, Windows y Linux, sin cuenta, para editar sin conexión.",
+      "installApp": "Instalar la app",
+      "payingQuestions": "Preguntas sobre pagos"
+    },
+    "cta": {
+      "eyebrow": "Pruébalo",
+      "title": "Diapositivas que cambian",
+      "titleWords": "tu perspectiva",
+      "intro": "Haz tu próxima charla en Parallax. Empezar es gratis, sin tarjeta."
+    },
+    "footer": {
+      "tagline": "Diapositivas que cambian tu perspectiva.",
+      "beta": "Parallax está en beta, así que las funciones pueden cambiar. Cuéntanos qué falla y qué te gustaría ver.",
+      "product": "Producto",
+      "pricing": "Precios",
+      "project": "Proyecto",
+      "license": "Licencia, AGPL-3.0",
+      "privacy": "Privacidad",
+      "support": "Ayuda",
+      "fine": "© 2026 Jess Birky. Con licencia AGPL-3.0."
+    },
+    "showcase": {
+      "data": {
+        "name": "Datos en vivo",
+        "short": "Gráficos que se actualizan desde la fuente",
+        "title": "Gráficos al día con el archivo",
+        "lede": "Vincula un conjunto de datos a una consulta TAP, a un archivo CSV o JSON en la web, o a un archivo subido. Parallax lo descarga según un calendario y guarda una versión cada vez que cambia. Todos los gráficos que lo usan se actualizan, y la diapositiva indica qué tan recientes son sus datos.",
+        "codeName": "Conjunto de datos: exoplanetas",
+        "facts": [
+          [
+            "Fuente",
+            "NASA Exoplanet Archive"
+          ],
+          [
+            "Actualización",
+            "Diaria"
+          ],
+          [
+            "Se muestra",
+            "Los datos del día en que la abres"
+          ]
+        ],
+        "deckTitle": "Exoplanetas por período orbital y masa, una presentación de Parallax en vivo",
+        "caption": "En vivo: la fecha de abajo es la de los datos de hoy",
+        "links": [
+          "Datos en vivo",
+          "La página de esta presentación"
+        ]
+      },
+      "cite": {
+        "name": "Citas BibTeX",
+        "short": "Numeradas por ti, con la diapositiva de referencias",
+        "title": "Cita desde tu archivo .bib. Los números se ordenan solos.",
+        "lede": "Importa un archivo .bib o tu biblioteca de Zotero y cita desde el editor. Parallax numera las citas en el orden en que las presentas y crea la diapositiva de referencias. Si mueves una diapositiva, los números la siguen; si importas el mismo artículo dos veces, aparece una sola vez.",
+        "codeKind": "Importar BibTeX",
+        "deckTitle": "Citas numeradas en una diapositiva, una presentación de Parallax en vivo",
+        "caption": "En vivo: haz clic en la diapositiva y pulsa → para ver las referencias",
+        "links": [
+          "Citas y bibliografía",
+          "Abrirla en el editor"
+        ]
+      },
+      "figures": {
+        "name": "Figuras de matplotlib",
+        "short": "Tus gráficas, capa por capa",
+        "title": "Tus figuras de matplotlib, capa por capa",
+        "lede": "Suelta en una diapositiva una figura que guardaste desde matplotlib, en PDF o SVG. Haz clic derecho y elige Edit figure layers…: Parallax encuentra cada serie, sus barras de error y su entrada en la leyenda, en cada panel, y tú eliges en qué paso aparece cada una. La figura queda tal como la dibujó matplotlib, o se convierte en una gráfica de Parallax con sus datos.",
+        "facts": [
+          [
+            "1. Soltar",
+            "decay.svg en una diapositiva"
+          ],
+          [
+            "2. Clic derecho",
+            "Edit figure layers…"
+          ],
+          [
+            "3. Pasos",
+            "El modelo en el 1, las mediciones en el 2"
+          ]
+        ],
+        "deckTitle": "Una figura de matplotlib que aparece capa por capa, una presentación de Parallax en vivo",
+        "caption": "En vivo: haz clic en la diapositiva y pulsa → para cada capa",
+        "links": [
+          "Importar una figura de matplotlib",
+          "Abrirla en el editor"
+        ]
+      },
+      "code": {
+        "name": "Tu propio código",
+        "short": "HTML, JavaScript y p5.js en una diapositiva",
+        "title": "Si lo puedes programar, puede ir en una diapositiva",
+        "lede": "Pega HTML, JavaScript o un sketch de p5.js en una diapositiva y se ejecuta ahí, en el editor y al presentar, aislado del resto de la página. Tu código puede leer los conjuntos de datos de la presentación con <code>parallax.datasets.query()</code>.",
+        "codeName": "Elemento HTML: su script",
+        "deckTitle": "Un sketch de difusión en una diapositiva, una presentación de Parallax en vivo",
+        "caption": "En vivo: los caminantes son nuevos cada vez que se carga",
+        "links": [
+          "HTML insertado y p5.js",
+          "Abrirla en el editor"
+        ]
+      },
+      "plugins": {
+        "name": "Plugins",
+        "short": "Crea un elemento una vez y úsalo en todas partes",
+        "title": "Empaqueta un elemento una vez y úsalo en cada charla",
+        "lede": "Un plugin es un repositorio de GitHub con un manifiesto y una página aislada. Parte de la plantilla, que revisa tu plugin según las reglas de Parallax, publica una versión y envíalo. Una vez revisado, queda en la galería de plugins para todos.",
+        "codeKind": "Manifiesto",
+        "exoName": "Gráfica de exoplanetas",
+        "exoNote": "Todos los exoplanetas conocidos por período orbital y masa, del NASA Exoplanet Archive, con el sistema solar marcado.",
+        "templateName": "Plantilla de plugin",
+        "templateNote": "Un elemento de péndulo que funciona, para empezar. <code>npm run check</code> aplica las reglas de Parallax antes de que lo envíes.",
+        "templateRepo": "plantilla de GitHub",
+        "facts": [
+          [
+            "1. Plantilla",
+            "Usa la plantilla en GitHub"
+          ],
+          [
+            "2. Versión",
+            "Etiqueta una versión, como v1.0.0"
+          ],
+          [
+            "3. Envío",
+            "Se revisa y pasa a la galería"
+          ]
+        ],
+        "links": [
+          "Explorar la galería de plugins",
+          "Escribir un plugin"
+        ]
+      },
+      "git": {
+        "name": "GitHub",
+        "short": "Historial de versiones y alojamiento en Pages",
+        "title": "Guarda cada versión de tu charla en GitHub",
+        "lede": "Sube una presentación a un repositorio de GitHub. Cada envío es un commit con un <code>presentation.html</code> autónomo, el <code>presentation.json</code> que puedes volver a importar y sus figuras. Activa GitHub Pages y cada charla tendrá una dirección que se abre en cualquier navegador.",
+        "repoLabel": "Lo que contiene un repositorio tras dos envíos",
+        "repoBar": "Lo que crea un envío",
+        "repo": [
+          "Un índice de tus charlas, siempre al día",
+          "Añade la diapositiva de la curva de rotación",
+          "Se abre en cualquier navegador",
+          "Impórtalo en Parallax",
+          "Figuras y multimedia",
+          "Primera versión"
+        ],
+        "facts": [
+          [
+            "Enviar",
+            "Sync › GitHub…, un mensaje de commit, Push"
+          ],
+          [
+            "Historial",
+            "Cada envío es un commit al que puedes volver"
+          ],
+          [
+            "Alojar",
+            "you.github.io/talks/dark-matter-seminar/presentation.html"
+          ]
+        ],
+        "links": [
+          "Exportar y GitHub"
+        ]
+      },
+      "ai": {
+        "name": "Colaboradores de IA",
+        "short": "Claude o ChatGPT editan a tu lado",
+        "title": "Trae a Claude o ChatGPT a la presentación",
+        "lede": "Crea un enlace para una presentación y añádelo a tu app de chat con IA. La IA lee las diapositivas, las añade y las cambia mientras miras, y aparece en el editor junto a las personas que trabajan en ella. Puede mirar sus diapositivas para revisarlas, y antes de cada sesión se guarda una versión, así que deshacer una sesión es un clic.",
+        "chatLabel": "Una conversación en una app de chat con IA",
+        "you1": "Añade una diapositiva con una gráfica interactiva de JSXGraph de y = a sin(bx), con controles deslizantes para a y b.",
+        "bot1": "Añadí la diapositiva 5, «Una onda senoidal que puedes ajustar», con la gráfica como elemento HTML: un tablero de JSXGraph con controles para a y b. La revisé, y la curva y los controles caben bien.",
+        "you2": "Ahora marca dónde cruza el cero.",
+        "editorBar": "Editor · diapositiva 5",
+        "aiName": "Claude (IA)",
+        "deckTitle": "Una gráfica interactiva de JSXGraph hecha por la IA, una presentación de Parallax en vivo",
+        "caption": "En vivo: mueve los controles de a y b",
+        "links": [
+          "Enlaces de colaborador IA",
+          "Agentes de IA en Claude Code",
+          "Funciona con Claude, ChatGPT y otras apps que se conectan a servidores MCP"
+        ]
+      },
+      "tabs": "Funciones",
+      "new": "Nuevo"
+    },
+    "steps": {
+      "plan": {
+        "title": "Planear",
+        "text": "Esboza cada diapositiva con notas y los minutos que le tocan. Las notas se quedan en el esquema y nunca cambian una diapositiva.",
+        "tool": "Esquema",
+        "headTitle": "Planea la charla antes de crearla",
+        "intro": "Arriba del panel izquierdo, cambia de Slides a Outline. Cada diapositiva es una línea con su título, tus notas debajo y los minutos que le tocan; el esquema los suma frente a la duración de la charla. Las notas son solo tuyas: nunca cambian una diapositiva y no se ven al presentar. Pruébalo: cambia los minutos, o escribe una nota y pulsa Enter para añadir otra."
+      },
+      "build": {
+        "title": "Crear",
+        "text": "Coloca texto, figuras y elementos en vivo en un editor visual. Las matemáticas son LaTeX; las referencias salen de tus citas.",
+        "tool": "Editor",
+        "headTitle": "Un editor visual que habla LaTeX",
+        "intro": "Pon texto, figuras, ecuaciones, gráficas y diagramas en una diapositiva y arrástralos a su sitio. Las matemáticas se escriben en LaTeX y se componen mientras escribes. Importa tu biblioteca de BibTeX o Zotero, cita desde ella, y las citas se numeran y la diapositiva de referencias se crea sola. Pruébalo: arrastra los cuadros, cambia el LaTeX, cita un artículo."
+      },
+      "rehearse": {
+        "title": "Ensayar",
+        "text": "Practice Talk cronometra cada diapositiva frente a tu plan y muestra dónde te extiendes.",
+        "tool": "Practice Talk",
+        "headTitle": "Cronometra cada diapositiva frente a tu plan",
+        "intro": "Elige Present ▾ › Practice Talk y tu presentación se abre con un cronómetro: el tiempo de la diapositiva frente a los minutos que planeaste, el tiempo de la charla frente a su duración, y si vas adelantado o atrasado. Al terminar, ve el ensayo diapositiva por diapositiva y planea el siguiente a partir de él."
+      },
+      "present": {
+        "title": "Presentar",
+        "text": "Notas del orador, dibujo sobre las diapositivas y un enlace en vivo que tu público puede seguir en sus pantallas.",
+        "tool": "Vista del presentador",
+        "headTitle": "Presenta con tus notas, un lápiz y un enlace para la sala",
+        "intro": "Present abre la presentación en su propia ventana. Pulsa <kbd>S</kbd> para la vista del orador: tus notas, un cronómetro y la siguiente diapositiva. Pulsa <kbd>D</kbd> para dibujar con un lápiz, un resaltador o un puntero láser; la tinta se queda en su diapositiva, y cada presentación guarda la suya. Present ▾ › Live Present te da un enlace: el público entra en tu diapositiva y puede volver a todo lo que ya mostraste, pero no adelantarse. Pruébalo: dibuja en la diapositiva, avanza y mira el teléfono."
+      },
+      "share": {
+        "title": "Compartir",
+        "text": "Envía un enlace, exporta a PDF o PowerPoint, o súbela a GitHub y alójala en GitHub Pages.",
+        "tool": "Compartir y publicar",
+        "headTitle": "Compártela como enlace, archivo o sitio web",
+        "intro": "Un enlace para compartir abre la charla en cualquier navegador, sin instalar nada, y se desactiva cuando tú decides. File › Export guarda un PDF, un archivo de PowerPoint o un HTML que funciona sin conexión. Sync › GitHub… sube la charla a un repositorio, cada envío un commit, y GitHub Pages le da su propia dirección."
+      },
+      "label": "Los pasos de una charla"
+    },
+    "installSteps": {
+      "distros": {
+        "apt": {
+          "label": "Ubuntu, Debian",
+          "note": "Ubuntu 22.04, Debian 12 o posterior, y Linux Mint."
+        },
+        "dnf": {
+          "label": "Fedora, RHEL",
+          "note": "dnf te pide confiar en la clave de Parallax Packages en la primera instalación."
+        },
+        "zypper": {
+          "label": "openSUSE",
+          "note": "zypper te pide confiar en la clave de Parallax Packages en la primera instalación."
+        },
+        "appimage": {
+          "label": "Arch, otras"
+        }
+      },
+      "copyCommands": "Copiar los comandos",
+      "showFor": "Mostrar los pasos para",
+      "mac": [
+        "Desde la última versión en GitHub, descarga <code>Parallax-…-arm64.dmg</code>. Es para Mac con Apple silicon (M1 o posterior).",
+        "Ábrelo y arrastra Parallax a Aplicaciones.",
+        "La app aún no está firmada con un Apple Developer ID, así que la primera vez que la abras, macOS dirá que no puede comprobar si tiene malware. Haz clic en <b>Listo</b>, abre <b2>Ajustes del Sistema › Privacidad y seguridad</b2> y haz clic en <b3>Abrir igualmente</b3> junto al mensaje sobre Parallax. Después se abre con normalidad."
+      ],
+      "downloadMac": "Descargar para macOS",
+      "downloadWindows": "Descargar para Windows",
+      "downloadAppImage": "Descargar el AppImage",
+      "windows": [
+        "Desde la última versión en GitHub, descarga <code>Parallax.Setup.….exe</code>.",
+        "Ejecuta el instalador. Aún no está firmado con un certificado de firma de código, así que si SmartScreen dice que no reconoce la app, haz clic en <b>Más información</b> y luego en <b2>Ejecutar de todas formas</b2>."
+      ],
+      "yourDistro": "Tu distribución",
+      "appimage": "Aún no hay paquete para estas. Desde la última versión en GitHub, descarga <code>Parallax-…-x86_64.AppImage</code> y ejecútalo:",
+      "appimageNote": "En Arch, instala primero FUSE 2: <code>sudo pacman -S fuse2</code>. En Ubuntu 24.04 o posterior el AppImage no arranca, así que usa el paquete de Ubuntu.",
+      "updates": "Instalado así, Parallax se actualiza junto con el resto de tu sistema.",
+      "foot": "La app ejecuta el editor en tu computadora, sin cuenta, y guarda ahí tus presentaciones.",
+      "guide": "La guía de instalación"
+    }
+  }
+}

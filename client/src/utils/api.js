@@ -370,6 +370,8 @@ export const api = {
 
   // User / plan
   getMe: () => authFetch(`${BASE}/me`).then(safeJson),
+  // The language the account reads Parallax in (i18n/index.jsx useAccountLocale)
+  setAccountLocale: locale => authFetch(`${BASE}/me/locale`, jsonBody('PUT', { locale })).then(r => checked(r, 'Could not save the language')),
   // Your data: a link that downloads everything as a zip, and deleting the
   // account after its grace period (server/services/account-*.js)
   startAccountExport: () => authFetch(`${BASE}/me/export`, { method: 'POST' }).then(r => checked(r, 'Could not start the download')),
