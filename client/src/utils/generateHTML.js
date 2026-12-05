@@ -53,6 +53,14 @@ import { getCanvasHeight, getCanvasWidth, scrollAxis, getScreenCount, isPinned, 
 import { latinModernFaces } from './latinModern'
 import { bodySizeStyle, textStyleCss } from './textStyles'
 
+// A count's words in the plural form the viewer's language uses for n
+// (i18n/viewer.js words carry _lang), else one or other
+function pluralWord(words, key, n) {
+  let form = n === 1 ? 'one' : 'other'
+  try { form = new Intl.PluralRules(words._lang || 'en').select(n) } catch { /* unknown language */ }
+  return words[`${key}.${form}`] ?? words[`${key}.other`]
+}
+
 // In an embed: the deck's resize, sent when its slide is shown (notifyIframes)
 // where the deck can't reach into the embed, as in a sandbox
 const EMBED_RESIZE_LISTENER = "window.addEventListener('message',function(e){if(e.source===window.parent&&e.data==='parallax-resize')window.dispatchEvent(new Event('resize'))});"
@@ -307,6 +315,7 @@ const hasCitationMarkers = presentation => (presentation.slides || [])
 // into the page's address as it goes, and doesn't expect to be refused. A
 // browser may refuse in a sandboxed deck (the Present windows, share and live
 // pages): the deck would never finish starting, or get past its first slide.
+
 export const ADDRESS_GUARD_SCRIPT = `    ['replaceState', 'pushState'].forEach(function (name) {
       var write = window.history[name];
       window.history[name] = function (state, unused, url) {
@@ -1997,7 +2006,7 @@ function generatePrintHTML(presentation, opts = {}) {
   <div id="print-bar">
     <div>
       <strong>${title}</strong>
-      <span class="hint"> &nbsp;·&nbsp; ${escapeHtml(fill(words[pageCount === 1 ? 'print.pages.one' : 'print.pages.other'], { n: pageCount }))}
+      <span class="hint"> &nbsp;·&nbsp; ${escapeHtml(fill(pluralWord(words, 'print.pages', pageCount), { n: pageCount }))}
         &nbsp;·&nbsp; ${fill(escapeHtml(words['print.backgroundHint']), { setting: `<em>${escapeHtml(words['print.backgroundGraphics'])}</em>` })}</span>
     </div>
     <button onclick="window.print()">${escapeHtml(words['print.print'])}</button>

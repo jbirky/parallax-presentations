@@ -1,0 +1,503 @@
+{
+  "_review": ["*"],
+  "slidePanel": {
+    "youOtherTab": "أنت، في علامة تبويب أخرى",
+    "here": "هنا: {names}",
+    "slide": "شريحة",
+    "newSlide": "شريحة جديدة",
+    "duplicateSlide": "تكرار الشريحة",
+    "deleteSlides": "حذف {count} شرائح",
+    "deleteSlide": "حذف الشريحة",
+    "changeLayout": "تغيير التخطيط…",
+    "background": "الخلفية…",
+    "moveToStart": "نقل إلى البداية",
+    "moveToEnd": "نقل إلى النهاية",
+    "newSlideAfter": "شريحة جديدة بعد هذه",
+    "newSlideFromLayout": "شريحة جديدة من تخطيط",
+    "slides": "الشرائح",
+    "selected": "{count} محددة",
+    "columnsCount": "{columns} عمود · {slides}",
+    "moveUp": "نقل للأعلى",
+    "moveDown": "نقل للأسفل",
+    "newSlideHere": "شريحة جديدة هنا",
+    "newSlideAfterN": "شريحة جديدة بعد الشريحة {n}",
+    "refBadge": "مراجع",
+    "references": "المراجع",
+    "moreRefs": "+{count} أخرى",
+    "column": "عمود {n}",
+    "moveColumnLeft": "نقل العمود لليسار",
+    "moveColumnRight": "نقل العمود لليمين",
+    "moveUpInColumn": "نقل للأعلى في العمود",
+    "moveDownInColumn": "نقل للأسفل في العمود",
+    "moveToPrevColumn": "نقل إلى العمود السابق",
+    "moveToNextColumn": "نقل إلى العمود التالي",
+    "addColumn": "إضافة عمود جديد",
+    "col": "عمود"
+  },
+  "outline": {
+    "keepOneSlide": "يحتفظ العرض بشريحة واحدة على الأقل",
+    "slideNotBlank": "هذه الشريحة فيها محتوى، لذا يحتفظ بها مخطط العرض. احذفها من «الشرائح».",
+    "panelShows": "تعرض اللوحة اليسرى",
+    "slides": "الشرائح",
+    "outline": "مخطط العرض",
+    "titleHint": "عنوان الشريحة: غيّره على الشريحة",
+    "untitled": "شريحة بلا عنوان",
+    "minutesFor": "دقائق الشريحة {n}",
+    "plannedOf": "دقيقة مخططة من",
+    "talkLength": "مدة العرض بالدقائق",
+    "talkLengthHint": "مدة العرض، ويستخدمها مؤقت التذييل أيضًا",
+    "min": "د",
+    "over": "تجاوز {time}",
+    "toSpare": "{time} متبقية",
+    "seeRuns": "عرض جلسات التدريب",
+    "lastPractice": "آخر تدريب",
+    "onTime": "في الوقت",
+    "sectionMinutes": "{section}: {minutes} د",
+    "noSection": "بلا قسم",
+    "refsHint": "مُنشأة من استشهادات العرض",
+    "references": "المراجع · {count}",
+    "slideLabel": "الشريحة {n}: {title}",
+    "noSectionName": "بلا قسم · سمِّه",
+    "sectionName": "اسم القسم",
+    "addNote": "إضافة ملاحظة",
+    "note": "ملاحظة",
+    "section": "قسم",
+    "practicedHint": "الوقت على هذه الشريحة في آخر جلسة تدريب",
+    "minutes": "{minutes} د",
+    "help": "الملاحظات هنا تبقى في مخطط العرض: لا تغيّر الشرائح أبدًا.",
+    "keys": "<enter>Enter</enter> ملاحظة جديدة · <tab>Tab</tab> <shiftTab>⇧Tab</shiftTab> المستوى ·",
+    "howToUse": "طريقة الاستخدام"
+  },
+  "notes": {
+    "clickToAdd": "انقر لإضافة ملاحظات المتحدث",
+    "resize": "تغيير حجم ملاحظات المتحدث",
+    "forSlide": "ملاحظات المتحدث للشريحة {n}",
+    "placeholder": "ملاحظات المتحدث: تراها أنت وحدك، في عرض المقدّم"
+  },
+  "layoutPicker": {
+    "typographicSystems": "أنظمة طباعية"
+  },
+  "placeholders": {
+    "title": "انقر لإضافة عنوان",
+    "subtitle": "انقر لإضافة عنوان فرعي",
+    "body": "انقر لإضافة نص"
+  },
+  "canvas": {
+    "edit": {
+      "text": "تحرير النص",
+      "html": "تحرير HTML",
+      "code": "تحرير الشيفرة",
+      "latex": "تحرير LaTeX",
+      "graph": "تحرير الرسم البياني",
+      "equation": "تحرير المعادلة",
+      "circuit": "تحرير الدائرة",
+      "construction": "تحرير الإنشاء",
+      "sketch": "تحرير الرسم",
+      "diagram": "تحرير الرسم التخطيطي",
+      "chart": "تحرير المخطط",
+      "score": "تحرير المدوّنة",
+      "viewer": "تحرير العارض"
+    },
+    "screen": "الشاشة {n}",
+    "pinned": "مثبّت",
+    "scroll": "تمرير",
+    "morph": "تحوّل",
+    "verticalGuide": "دليل عمودي x={position}: اسحب للتحريك، وانقر نقرًا مزدوجًا للحذف",
+    "horizontalGuide": "دليل أفقي y={position}: اسحب للتحريك، وانقر نقرًا مزدوجًا للحذف",
+    "axisX": "محور x={position}: اسحب للتحريك، وانقر نقرًا مزدوجًا للحذف",
+    "axisY": "محور y={position}: اسحب للتحريك، وانقر نقرًا مزدوجًا للحذف",
+    "dropHint": "أفلت صورة أو شكلًا هنا",
+    "element": "عنصر",
+    "slide": "شريحة",
+    "menu": {
+      "cut": "قص",
+      "paste": "لصق",
+      "crop": "قص الصورة",
+      "resetCrop": "إلغاء القص",
+      "editFigureLayers": "تحرير طبقات الشكل…",
+      "replaceImage": "استبدال الصورة…",
+      "copyUrl": "نسخ الرابط",
+      "bringToFront": "إحضار إلى المقدمة",
+      "bringForward": "إحضار للأمام",
+      "sendBackward": "إرسال للخلف",
+      "sendToBack": "إرسال إلى الخلفية",
+      "group": "تجميع",
+      "ungroup": "فك التجميع",
+      "unlock": "إلغاء القفل",
+      "lock": "قفل",
+      "selectAll": "تحديد الكل",
+      "changeLayout": "تغيير التخطيط…",
+      "background": "الخلفية…",
+      "grid": "الشبكة",
+      "rulers": "المساطر"
+    },
+    "frames": {
+      "graph": "رسم بياني",
+      "html": "تضمين HTML",
+      "p5": "رسم p5.js",
+      "model": "نموذج ثلاثي الأبعاد",
+      "molecule": "جزيء",
+      "latex": "LaTeX / TikZ"
+    },
+    "edgeModeHint": "استخدم Enter لأسطر جديدة في وضع الحواف",
+    "tiltHint": "اسحب للإمالة · دوران {turn}°، ميل {lean}° · {keys} عند الانتهاء",
+    "applyCrop": "تطبيق",
+    "remote": {
+      "youOtherTab": "أنت (علامة تبويب أخرى)",
+      "ai": "{name} (ذكاء اصطناعي)",
+      "youEditing": "أنت تحرر في علامة تبويب أخرى",
+      "editing": "{name} يحرر"
+    },
+    "badges": {
+      "slide": "شريحة",
+      "next": "التالي",
+      "back": "رجوع",
+      "web": "ويب",
+      "showHide": "إظهار/إخفاء",
+      "change": "تغيير",
+      "hover": "تمرير المؤشر",
+      "states": {
+        "zero": "لا حالات",
+        "one": "حالة واحدة",
+        "two": "حالتان",
+        "few": "{count} حالات",
+        "many": "{count} حالة",
+        "other": "{count} حالة"
+      },
+      "hidden": "مخفي",
+      "group": "مجموعة"
+    }
+  },
+  "gettingStarted": {
+    "title": "البدء",
+    "count": "{done} من {total}",
+    "closeTitle": "إغلاق قائمة المهام (تعيدها «المساعدة»)",
+    "close": "إغلاق قائمة المهام",
+    "allSet": "أنت جاهز تمامًا. المساعدة › البحث في القوائم يجد أي شيء آخر.",
+    "stepDone": "{step}، تم",
+    "steps": {
+      "theme": "اختر سمة",
+      "slide": "أضف شريحة",
+      "image": "أضف صورة",
+      "notes": "أضف ملاحظات المتحدث",
+      "present": "قدّم"
+    }
+  },
+  "errorBoundary": {
+    "unknown": "خطأ غير معروف",
+    "title": "حدث عطل",
+    "body": "واجه Parallax خطأ لم يستطع التعافي منه. آخر تغييراتك المحفوظة في أمان؛ وإعادة التحميل تعيدك عادةً إلى العمل.",
+    "report": "الإبلاغ عن هذه المشكلة",
+    "reload": "إعادة التحميل"
+  },
+  "themeColors": {
+    "labels": {
+      "background": "الصفحة",
+      "text": "النص",
+      "heading": "العناوين",
+      "link": "الروابط",
+      "accent": "لون التمييز"
+    },
+    "hints": {
+      "accent": "لـ CSS السمة: --px-accent"
+    },
+    "backToTheme": "إعادة {name} إلى لون السمة",
+    "themesColor": "لون السمة",
+    "reset": "إعادة تعيين لون {name}"
+  },
+  "themeCss": {
+    "intro": "ورقة أنماط لشرائح هذا العرض، في المحرر وأثناء التقديم. تنطبق القواعد داخل الشرائح فقط.",
+    "label": "CSS السمة",
+    "characters": "{length} / {max} حرف",
+    "example": "ابدأ من مثال",
+    "leftOut": "مستبعد",
+    "line": "السطر {n}: ",
+    "targets": "ما يمكن أن تستهدفه القاعدة",
+    "hooks": {
+      "slide": "كل شريحة",
+      "layout": "تخطيط الشريحة: title وtitle-content وsection-header وtwo-column…",
+      "text": "كل مربع نص",
+      "placeholder": "عنوان التخطيط أو عنوانه الفرعي أو متنه",
+      "colors": "ألوان الشريحة",
+      "sizes": "أحجام تبويب «النص»"
+    }
+  },
+  "fonts": {
+    "uploadedFile": "ملف مرفوع",
+    "sharedBy": " · شاركه {name}",
+    "share": "مشاركة {name} مع الفريق",
+    "removeFont": "إزالة الخط",
+    "remove": "إزالة {name}",
+    "mine": "خطوطي ({count})",
+    "noneYet": "لم تُضف خطوط مخصصة بعد.",
+    "team": "خطوط الفريق ({count})",
+    "shareHint": "شارك أحد خطوطك مع الفريق لاستخدامه في كل عروض الفريق التقديمية.",
+    "teamNone": "لم يشارك الفريق أي خطوط بعد."
+  },
+  "textStyles": {
+    "sizes": {
+      "h1Size": {
+        "label": "عنوان 1",
+        "hint": "عناوين الأقسام"
+      },
+      "h2Size": {
+        "label": "عنوان 2",
+        "hint": "عناوين الشرائح"
+      },
+      "h3Size": {
+        "label": "عنوان 3",
+        "hint": "عناوين الأعمدة"
+      },
+      "bodySize": {
+        "label": "نص المتن",
+        "hint": "الفقرات والقوائم"
+      }
+    },
+    "weights": {
+      "400": "عادي",
+      "500": "متوسط",
+      "600": "شبه غامق",
+      "700": "غامق",
+      "800": "غامق جدًا",
+      "900": "أسود"
+    },
+    "backToDefault": "إعادة {name} إلى حجمه الافتراضي",
+    "defaultSize": "الحجم الافتراضي",
+    "resetSize": "إعادة تعيين حجم {name}",
+    "specimen": {
+      "h1": "عنوان 1",
+      "h2": "عنوان الشريحة",
+      "h3": "عنوان 3",
+      "body": "نص المتن"
+    },
+    "intro": "حجم نص كل شريحة وخطه. النص الذي أعطيته حجمًا أو خطًا خاصًا به يحتفظ به.",
+    "sizesHeading": "الأحجام",
+    "fontsHeading": "الخطوط",
+    "bodyText": "نص المتن",
+    "defaultFont": "الافتراضي ({font})",
+    "headings": "العناوين",
+    "sameAsBody": "مثل نص المتن",
+    "headingWeight": "سماكة العناوين",
+    "weightDefault": "{name} (افتراضي)",
+    "reset": "إعادة تعيين الأحجام وخط العناوين"
+  },
+  "background": {
+    "uploadFailed": "فشل الرفع: {message}",
+    "label": "الخلفية",
+    "types": {
+      "color": "لون",
+      "gradient": "تدرج",
+      "image": "صورة",
+      "none": "بلا"
+    },
+    "color": "لون الخلفية",
+    "gradient": "تدرج {n}",
+    "uploading": "جارٍ الرفع…",
+    "uploadImage": "رفع صورة",
+    "cover": "تغطية",
+    "contain": "احتواء",
+    "stretch": "تمديد",
+    "position": "الموضع",
+    "none": "لا خلفية خاصة بها: تظهر صفحة سمة {theme}."
+  },
+  "themeLibrary": {
+    "nameForTeam": "سمِّ هذه السمة للفريق",
+    "name": "سمِّ هذه السمة",
+    "useNewest": {
+      "team": "أتريد استخدام أحدث نسخة من «{name}» من مكتبة الفريق؟ ستحل محل ألوان هذا العرض وخطوطه وأنماط نصوصه وورقة أنماطه.",
+      "own": "أتريد استخدام أحدث نسخة من «{name}» من مكتبتك؟ ستحل محل ألوان هذا العرض وخطوطه وأنماط نصوصه وورقة أنماطه."
+    },
+    "confirmDelete": {
+      "team": "أتريد حذف «{name}» من مكتبة الفريق؟ تحتفظ العروض التي تستخدمها بنسختها.",
+      "own": "أتريد حذف «{name}» من مكتبتك؟ تحتفظ العروض التي تستخدمها بنسختها."
+    },
+    "useBy": "استخدام «{name}» في هذا العرض (حفظها {creator})",
+    "use": "استخدام «{name}» في هذا العرض",
+    "inThisDeck": "في هذا العرض",
+    "copyToTeamTitle": "نسخ «{name}» إلى سمات الفريق",
+    "copyToTeam": "نسخ {name} إلى الفريق",
+    "exportTitle": "تصدير «{name}»",
+    "export": "تصدير {name}",
+    "deleteTitle": "حذف «{name}»",
+    "delete": "حذف {name}",
+    "mine": "سماتي",
+    "saveAsTitle": "حفظ مظهر هذا العرض كسمة",
+    "saveAs": "حفظ كسمة",
+    "importTitle": "استيراد سمة من ملف .json",
+    "import": "استيراد سمة",
+    "exportDeckTitle": "تصدير مظهر هذا العرض كملف .json",
+    "exportDeck": "تصدير سمة هذا العرض",
+    "changed": {
+      "team": "تغيّرت «{name}» في مكتبة الفريق.",
+      "own": "تغيّرت «{name}» في مكتبتك."
+    },
+    "update": "تحديث",
+    "saveChanges": "حفظ التغييرات في «{name}»",
+    "empty": "احفظ مظهر هذا العرض، بألوانه وخطوطه وأنماط نصوصه وCSS الخاص به، لتستخدمه في عروضك الأخرى.",
+    "team": "سمات الفريق",
+    "saveToTeamTitle": "حفظ مظهر هذا العرض في سمات الفريق",
+    "saveToTeam": "حفظ في سمات الفريق",
+    "teamHint": "السمات المحفوظة هنا لكل أعضاء الفريق.",
+    "teamNone": "لم يحفظ الفريق أي سمات بعد."
+  },
+  "diff": {
+    "status": {
+      "added": "مضاف",
+      "removed": "محذوف",
+      "modified": "معدّل",
+      "unchanged": "دون تغيير",
+      "moved": "منقول",
+      "resized": "مُغيَّر الحجم",
+      "content-changed": "تغيّر المحتوى",
+      "style-changed": "تغيّر النمط"
+    },
+    "element": "عنصر",
+    "title": "الفرق بين النسختين",
+    "summaryAdded": "+{count} مضاف",
+    "summaryRemoved": "-{count} محذوف",
+    "summaryModified": "{count} معدّل",
+    "slide": "الشريحة {n}",
+    "elementsChanged": {
+      "zero": "لم يتغير أي عنصر",
+      "one": "تغيّر عنصر واحد",
+      "two": "تغيّر عنصران",
+      "few": "تغيّرت {count} عناصر",
+      "many": "تغيّر {count} عنصرًا",
+      "other": "تغيّر {count} عنصر"
+    },
+    "newSlide": "شريحة جديدة",
+    "deleted": "محذوفة",
+    "noSlides": "لا شرائح للمقارنة",
+    "wasAdded": {
+      "zero": "أُضيفت هذه الشريحة. ليس فيها عناصر.",
+      "one": "أُضيفت هذه الشريحة. فيها عنصر واحد.",
+      "two": "أُضيفت هذه الشريحة. فيها عنصران.",
+      "few": "أُضيفت هذه الشريحة. فيها {count} عناصر.",
+      "many": "أُضيفت هذه الشريحة. فيها {count} عنصرًا.",
+      "other": "أُضيفت هذه الشريحة. فيها {count} عنصر."
+    },
+    "wasRemoved": {
+      "zero": "حُذفت هذه الشريحة. لم يكن فيها عناصر.",
+      "one": "حُذفت هذه الشريحة. كان فيها عنصر واحد.",
+      "two": "حُذفت هذه الشريحة. كان فيها عنصران.",
+      "few": "حُذفت هذه الشريحة. كان فيها {count} عناصر.",
+      "many": "حُذفت هذه الشريحة. كان فيها {count} عنصرًا.",
+      "other": "حُذفت هذه الشريحة. كان فيها {count} عنصر."
+    },
+    "noChanges": "لم تُكتشف تغييرات على هذه الشريحة.",
+    "slideProperties": "خصائص الشريحة",
+    "elementChanges": "تغييرات العناصر ({count})",
+    "selectSlide": "اختر شريحة لعرض التغييرات",
+    "changes": {
+      "none": "(لا شيء)",
+      "removed": "(محذوف)",
+      "content": "تغيّر المحتوى ({from} → {to} حرف)",
+      "background": "تغيّرت الخلفية",
+      "notes": "تغيّرت ملاحظات المتحدث",
+      "outlineNotes": "تغيّرت ملاحظات مخطط العرض",
+      "transition": "الانتقال: {from} → {to}",
+      "default": "افتراضي",
+      "section": "القسم: «{from}» → «{to}»",
+      "oneScreen": "شاشة واحدة",
+      "canvasHeight": "ارتفاع اللوحة: {from} → {to}",
+      "canvasWidth": "عرض اللوحة: {from} → {to}"
+    }
+  },
+  "timeline": {
+    "types": {
+      "graph": "رسم بياني",
+      "equation": "معادلة",
+      "feynman": "مخطط فاينمان",
+      "circuit": "مخطط دائرة",
+      "logic": "مخطط منطقي",
+      "freebody": "مخطط الجسم الحر",
+      "venn": "مخطط فن",
+      "timing": "مخطط توقيت",
+      "gantt": "مخطط غانت",
+      "music": "تدوين موسيقي",
+      "imageviewer": "عارض الصور",
+      "raydiagram": "مخطط الأشعة",
+      "geometry": "هندسة",
+      "periodic": "الجدول الدوري",
+      "harmonics": "التوافقيات الكروية",
+      "audio": "صوت",
+      "table": "جدول",
+      "image": "صورة",
+      "html": "تضمين HTML",
+      "video": "فيديو",
+      "text": "نص",
+      "shape": "شكل",
+      "code": "شيفرة ({language})",
+      "model": "نموذج ثلاثي الأبعاد",
+      "molecule": "جزيء",
+      "chart": {
+        "pie": "مخطط دائري",
+        "line": "مخطط خطي",
+        "waterfall": "مخطط شلالي",
+        "bar": "مخطط أعمدة"
+      },
+      "pollQuestion": "استطلاع: {question}",
+      "poll": "استطلاع"
+    },
+    "animations": {
+      "fade-in": "ظهور تدريجي",
+      "fade-out": "اختفاء تدريجي",
+      "fade-up": "ظهور للأعلى",
+      "fade-down": "ظهور للأسفل",
+      "fade-left": "ظهور لليسار",
+      "fade-right": "ظهور لليمين",
+      "grow": "تكبير",
+      "shrink": "تصغير",
+      "zoom-in": "تقريب",
+      "slide-up": "انزلاق للأعلى",
+      "slide-down": "انزلاق للأسفل",
+      "slide-left": "انزلاق لليسار",
+      "slide-right": "انزلاق لليمين",
+      "flip-up": "قلب للأعلى",
+      "flip-down": "قلب للأسفل",
+      "highlight-red": "تمييز بالأحمر",
+      "highlight-green": "تمييز بالأخضر",
+      "highlight-blue": "تمييز بالأزرق",
+      "highlight-current-red": "الحالي بالأحمر",
+      "highlight-current-green": "الحالي بالأخضر",
+      "highlight-current-blue": "الحالي بالأزرق",
+      "strike": "شطب",
+      "semi-fade-out": "اختفاء جزئي"
+    },
+    "title": "المخطط الزمني للحركات",
+    "animatedCount": {
+      "zero": "لا عناصر متحركة",
+      "one": "عنصر متحرك واحد",
+      "two": "عنصران متحركان",
+      "few": "{count} عناصر متحركة",
+      "many": "{count} عنصرًا متحركًا",
+      "other": "{count} عنصر متحرك"
+    },
+    "close": "إغلاق المخطط الزمني",
+    "initial": "البداية",
+    "more": "+{count} أخرى",
+    "step": "الخطوة {n}",
+    "state": "الحالة",
+    "stateHint": "يغيّر الحالة عند هذه الخطوة (تُضبط من «الحالات» في لوحة الخصائص)",
+    "element": "العنصر",
+    "dropNewStep": "أفلت هنا لخطوة جديدة"
+  },
+  "transition": {
+    "title": "معاينة الانتقال",
+    "slides": "الشريحة {from} → {to}",
+    "replay": "إعادة التشغيل",
+    "names": {
+      "none": "بلا",
+      "fade": "تلاشٍ",
+      "slide": "انزلاق",
+      "convex": "محدّب",
+      "concave": "مقعّر",
+      "zoom": "تكبير",
+      "differential-rotation": "دوران تفاضلي"
+    }
+  },
+  "thumbnail": {
+    "scrollsSideways": "يُمرَّر أفقيًا",
+    "scrollsDown": "يُمرَّر للأسفل"
+  }
+}

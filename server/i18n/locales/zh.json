@@ -1,7 +1,5 @@
 {
-  "_review": [
-    "*"
-  ],
+  "_review": ["*"],
   "email": {
     "signIn": {
       "subject": "{code} 是你的 Parallax 登录验证码",
@@ -37,5 +35,9 @@
       "joinButton": "加入 {team}",
       "orOpen": "或打开此链接："
     }
+  },
+  "site": {
+    "tagline": "为复杂概念打造的交互式幻灯片",
+    "description": "Parallax 是一款在浏览器中运行的幻灯片编辑器。在幻灯片上放置实时图表、物理和电路图、公式以及 3D 分子，并在演示时操作它们。免费开始使用，开源。"
   }
 }

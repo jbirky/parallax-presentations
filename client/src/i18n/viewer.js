@@ -13,9 +13,10 @@ import de from './locales/de/viewer.json'
 import fr from './locales/fr/viewer.json'
 import ja from './locales/ja/viewer.json'
 import pt from './locales/pt/viewer.json'
+import ar from './locales/ar/viewer.json'
 
 // Every language in index.jsx's LANGUAGES (scripts/i18n/check.js checks)
-const FILES = { en, es, zh, de, fr, ja, pt }
+const FILES = { en, es, zh, de, fr, ja, pt, ar }
 
 export const VIEWER_LANGUAGES = Object.keys(FILES)
 
@@ -30,13 +31,14 @@ function flatten(obj, prefix = '', out = {}) {
   return out
 }
 
-const EN = flatten(en)
+const EN = { ...flatten(en), _lang: 'en' }
 const cache = { en: EN }
 
 // The words for a locale ('es', 'es-MX'), English for any it lacks
 export function viewerWords(locale) {
   const tag = typeof locale === 'string' ? locale.toLowerCase() : ''
   const code = FILES[tag] ? tag : FILES[tag.split(/[-_]/)[0]] ? tag.split(/[-_]/)[0] : 'en'
-  if (!cache[code]) cache[code] = { ...EN, ...flatten(FILES[code]) }
+  // _lang: for choosing plural forms (Intl.PluralRules) in the page
+  if (!cache[code]) cache[code] = { ...EN, ...flatten(FILES[code]), _lang: code }
   return { ...cache[code] }
 }

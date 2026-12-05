@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import { pseudo, PSEUDO, I18nProvider, Trans, useT, useI18n, useAccountLocale, flatten, matchLocale, resolveLocale, translate, loadCatalog, LANGUAGES, STORAGE_KEY } from './index'
+import { pseudo, PSEUDO, I18nProvider, Trans, useT, useI18n, useAccountLocale, flatten, matchLocale, resolveLocale, translate, loadCatalog, LANGUAGES, STORAGE_KEY, landingPathLocale, isLandingPath, landingPath, dirOf } from './index'
 import LanguagePicker from '../components/LanguagePicker'
 const folder = code => Object.fromEntries(Object.entries(import.meta.glob('./locales/*/*.json', { eager: true, import: 'default' }))
   .filter(([p]) => p.startsWith(`./locales/${code}/`)).map(([p, v]) => [p.split('/').pop().slice(0, -5), v]))
@@ -119,5 +119,47 @@ describe('the pseudo-language', () => {
     expect(LANGUAGES.some(l => l.code === PSEUDO)).toBe(false)
     const cat = await loadCatalog(PSEUDO)
     expect(cat['common.cancel']).toMatch(/^\[Çàñçéļ ·+\]$/)
+  })
+})
+
+describe('the landing page in each language', () => {
+  it('lives at /<code>/, English at /', () => {
+    expect(landingPathLocale('/es/')).toBe('es')
+    expect(landingPathLocale('/zh')).toBe('zh')
+    expect(landingPathLocale('/en/')).toBe(null)
+    expect(landingPathLocale('/xx/')).toBe(null)
+    expect(landingPathLocale('/dashboard')).toBe(null)
+    expect(isLandingPath('/')).toBe(true)
+    expect(isLandingPath('/ar/')).toBe(true)
+    expect(isLandingPath('/try')).toBe(false)
+    expect(landingPath('en')).toBe('/')
+    expect(landingPath('ja')).toBe('/ja/')
+  })
+
+  it('takes the language from the address before ?lang=, the one saved and the browser’s', () => {
+    expect(resolveLocale({ path: '/de/', search: '?lang=fr', stored: 'es', languages: ['ja'] })).toEqual({ locale: 'de', fromUrl: true })
+    expect(resolveLocale({ path: '/', search: '', stored: 'es', languages: ['ja'] })).toEqual({ locale: 'es', fromUrl: false })
+  })
+
+  it('moves a pick on the landing page to that language’s address, keeping the rest of it', () => {
+    window.history.replaceState(null, '', '/?lang=es#tutorials')
+    const root = document.createElement('div')
+    let pick
+    function Grab() { pick = useI18n().setLocale; return null }
+    act(() => createRoot(root).render(<I18nProvider initial="en"><Grab /></I18nProvider>))
+    act(() => pick('fr'))
+    expect(window.location.pathname + window.location.search + window.location.hash).toBe('/fr/#tutorials')
+    act(() => pick('en'))
+    expect(window.location.pathname).toBe('/')
+    window.history.replaceState(null, '', '/dashboard')
+    act(() => pick('de'))
+    expect(window.location.pathname).toBe('/dashboard')
+    window.history.replaceState(null, '', '/')
+  })
+
+  it('writes Arabic right to left', () => {
+    expect(dirOf('ar')).toBe('rtl')
+    expect(dirOf('en')).toBe('ltr')
+    expect(dirOf('xx')).toBe('ltr')
   })
 })

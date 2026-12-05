@@ -4,7 +4,8 @@
 
 const { describe, it } = require('node:test')
 const assert = require('node:assert/strict')
-const { pageMeta, appHtml, robotsTxt, sitemapXml, examplePage, templatePage } = require('../services/site-pages')
+const { pageMeta, appHtml, robotsTxt, sitemapXml, examplePage, templatePage, landingLocale } = require('../services/site-pages')
+const { SUPPORTED } = require('../services/locale')
 
 const origin = 'https://parallax-presentations.com'
 const example = { slug: 'venn', field: 'Mathematics', title: 'Venn diagrams', desc: 'De Morgan’s law, shaded.', tags: ['Venn diagram'], thumbnail: '/examples/thumbs/venn.jpg', background: null }
@@ -34,6 +35,23 @@ describe('what link previews and search engines see', () => {
     assert.match(dashboard, /<link rel="canonical" href="https:\/\/parallax-presentations\.com\/dashboard" \/>/)
   })
 
+  it('gives the landing page at /<code>/ a head in that language, naming each language’s page', () => {
+    const template = '<html lang="en">\n<head>\n    <!-- meta -->\n    <title>Parallax</title>\n    <!-- /meta -->\n</head>'
+    const es = appHtml(template, { origin, path: '/es/', index: true })
+    assert.match(es, /<html lang="es">/)
+    assert.match(es, /<title>Parallax · Diapositivas interactivas para conceptos complejos<\/title>/)
+    assert.match(es, /<link rel="canonical" href="https:\/\/parallax-presentations\.com\/es\/" \/>/)
+    assert.match(es, /content="index, follow"/)
+    assert.match(es, /hreflang="x-default" href="https:\/\/parallax-presentations\.com\/"/)
+    for (const c of SUPPORTED) assert.match(es, new RegExp(`hreflang="${c}" href="https://parallax-presentations\\.com/${c === 'en' ? '' : `${c}/`}"`))
+    assert.match(appHtml(template, { origin, path: '/ar/', index: true }), /<html lang="ar" dir="rtl">/)
+    assert.match(appHtml(template, { origin, path: '/', index: true }), /<html lang="en">[\s\S]*hreflang="es"/)
+    assert.doesNotMatch(appHtml(template, { origin, path: '/dashboard', index: true }), /hreflang/)
+    assert.equal(landingLocale('/xx/'), null)
+    assert.equal(landingLocale('/en/'), null)
+    assert.equal(landingLocale('/zh/'), 'zh')
+  })
+
   it('lets search engines into the landing page and examples only, on an indexed site', () => {
     const robots = robotsTxt({ origin, index: true })
     assert.match(robots, /^User-agent: \*\nAllow: \//)
@@ -41,7 +59,7 @@ describe('what link previews and search engines see', () => {
     assert.match(robots, /Sitemap: https:\/\/parallax-presentations\.com\/sitemap\.xml/)
     assert.equal(robotsTxt({ origin, index: false }), 'User-agent: *\nDisallow: /\n')
     const sitemap = sitemapXml({ origin, examples: [example], templates: [{ slug: 'lecture' }] })
-    assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]), [`${origin}/`, `${origin}/examples/venn`, `${origin}/templates/lecture`])
+    assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]), [`${origin}/`, ...SUPPORTED.filter(c => c !== 'en').map(c => `${origin}/${c}/`), `${origin}/examples/venn`, `${origin}/templates/lecture`])
   })
 
   it('makes an example a page of its own, around its deck', () => {

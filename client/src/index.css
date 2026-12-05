@@ -545,7 +545,7 @@ a.toolbar-selection-kind { color: var(--text-primary); }
 a.toolbar-selection-kind .toolbar-selection-docs { color: var(--text-muted); margin-left: 2px; }
 a.toolbar-selection-kind:hover .toolbar-selection-docs { color: var(--accent); }
 .toolbar-hint { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; color: var(--text-muted); }
-.toolbar-hint > span { padding-left: 8px; }
+.toolbar-hint > span { padding-inline-start: 8px; }
 /* A narrow toolbar (components/Toolbar.jsx) keeps its buttons' icons and
    drops their words */
 .toolbar-measuring > * { flex-shrink: 0 !important; }
@@ -2037,3 +2037,18 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .account-providers li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); background: var(--bg-primary); font-size: 13px; }
 .account-providers li > span { flex: 1; }
 .account-providers button:disabled { opacity: 0.5; cursor: default; }
+
+/* Right-to-left languages (Arabic): the page's chrome mirrors, but a slide is
+   the author's, laid out left to right in pixels, so the canvas, its rulers,
+   thumbnails and previews keep left to right; fields take the direction of
+   what is typed in them (code, LaTeX and URLs stay left to right) */
+[dir="rtl"] .canvas-area,
+[dir="rtl"] .slide-thumb,
+[dir="rtl"] .slide-canvas,
+[dir="rtl"] .reveal,
+[dir="rtl"] pre,
+[dir="rtl"] code,
+[dir="rtl"] .cm-editor,
+[dir="rtl"] .px-wordmark { direction: ltr; }
+[dir="rtl"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[dir="rtl"] textarea { unicode-bidi: plaintext; }

@@ -27950,6 +27950,14 @@ function pollMarkup(poll, view) {
   const esc15 = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const v = view || {};
   const w = (k, en) => v.wording && v.wording[k] || en;
+  const pl = (k, n, one, other) => {
+    let form = n === 1 ? "one" : "other";
+    try {
+      form = new Intl.PluralRules(v.wording && v.wording._lang || "en").select(n);
+    } catch (e) {
+    }
+    return v.wording && (v.wording[k + "." + form] || v.wording[k + ".other"]) || (n === 1 ? one : other);
+  };
   const fill = (text, parts2) => text.replace(/\{(\w+)\}/g, (all, name50) => name50 in parts2 ? parts2[name50] : all);
   const state = v.state || "static";
   const numeric = poll.kind === "number";
@@ -28068,7 +28076,7 @@ function pollMarkup(poll, view) {
     if (!v.market && !running && state !== "editor") return instead(w("poll.marketGame", "A market game: the audience buys and sells on their phones in Live Present"));
     if (state === "open") {
       const orders = v.voters || 0;
-      return '<div class="pp-market-open" style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:left;gap:0.3em"><div style="font-size:2.2em;font-weight:800;line-height:1.1">' + esc15(fill(orders === 1 ? w("poll.orders.one", "{n} order in") : w("poll.orders.other", "{n} orders in"), { n: orders })) + '</div><div style="font-size:0.8em;opacity:0.75">' + esc15(fill(w("poll.buyersSellers", "{buyers} buyers · {sellers} sellers"), { buyers: m.buyers || 0, sellers: m.sellers || 0 })) + '</div><div style="font-size:0.8em">' + esc15(w("poll.marketHow", "Buyers offer a price; sellers ask one.")) + "</div></div>";
+      return '<div class="pp-market-open" style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:left;gap:0.3em"><div style="font-size:2.2em;font-weight:800;line-height:1.1">' + esc15(fill(pl("poll.orders", orders, "{n} order in", "{n} orders in"), { n: orders })) + '</div><div style="font-size:0.8em;opacity:0.75">' + esc15(fill(w("poll.buyersSellers", "{buyers} buyers · {sellers} sellers"), { buyers: m.buyers || 0, sellers: m.sellers || 0 })) + '</div><div style="font-size:0.8em">' + esc15(w("poll.marketHow", "Buyers offer a price; sellers ask one.")) + "</div></div>";
     }
     const down = (list) => (list || []).slice().sort((a, b) => b - a);
     const up = (list) => (list || []).slice().sort((a, b) => a - b);
@@ -28089,14 +28097,14 @@ function pollMarkup(poll, view) {
     const key = '<div class="pp-market-key" style="display:flex;flex-wrap:wrap;gap:1em;font-size:0.6em;line-height:1.3;text-align:left"><span style="color:' + demand + ';font-weight:700">' + esc15(w("poll.demand", "Demand (bids)")) + '</span><span style="color:' + supply + ';font-weight:700">' + esc15(w("poll.supply", "Supply (asks)")) + "</span>" + (revealed ? '<span style="opacity:0.75">' + esc15(w("poll.dashed", "Dashed: true values and costs")) + "</span>" : "") + "</div>";
     return '<div class="pp-market" style="flex:1;min-height:5em;display:flex;flex-direction:column;gap:0.2em' + (v.sample ? ";opacity:0.55" : "") + '"><svg viewBox="0 0 ' + W3 + " " + H2 + '" preserveAspectRatio="xMidYMid meet" style="flex:1;min-height:0;width:100%" role="img" aria-label="' + esc15(w("poll.supplyDemand", "Supply and demand")) + '">' + axis + step(values, demand, true) + step(costs, supply, true) + step(bids, demand) + step(asks2, supply) + level2(price, "currentColor", fill(w("poll.priceLine", "Price {price}"), { price: cash(price || 0) }), !(eq > price)) + level2(eq, "#1f9d63", fill(w("poll.equilibrium", "Equilibrium {price}"), { price: cash(eq || 0) }), price !== null && eq > price) + "</svg>" + key + "</div>";
   };
-  const answers = v.voters == null ? "" : fill(v.voters === 1 ? w("poll.answers.one", "{n} answer") : w("poll.answers.other", "{n} answers"), { n: v.voters });
+  const answers = v.voters == null ? "" : fill(pl("poll.answers", v.voters, "{n} answer", "{n} answers"), { n: v.voters });
   const average = rated && shown && v.values && v.values.length ? fill(w("poll.average", "average {average}"), { average: (v.values.reduce((a, b) => a + b, 0) / v.values.length).toFixed(1) }) : "";
   const waiting = (worded || asking) && v.pending ? fill(w("poll.waiting", "{n} waiting for approval"), { n: v.pending }) : "";
   const trades = () => {
     const m = v.market || {};
-    const count = (n) => fill(n === 1 ? w("poll.trades.one", "{n} trade") : w("poll.trades.other", "{n} trades"), { n });
+    const count = (n) => fill(pl("poll.trades", n, "{n} trade", "{n} trades"), { n });
     if (state === "revealed" && typeof m.eqTrades === "number") {
-      return [fill(m.trades === 1 ? w("poll.tradesOf.one", "{n} trade of {possible} possible") : w("poll.tradesOf.other", "{n} trades of {possible} possible"), { n: m.trades || 0, possible: m.eqTrades }), typeof m.efficiency === "number" ? fill(w("poll.gains", "{percent}% of the possible gains"), { percent: Math.round(100 * m.efficiency) }) : ""];
+      return [fill(pl("poll.tradesOf", m.trades || 0, "{n} trade of {possible} possible", "{n} trades of {possible} possible"), { n: m.trades || 0, possible: m.eqTrades }), typeof m.efficiency === "number" ? fill(w("poll.gains", "{percent}% of the possible gains"), { percent: Math.round(100 * m.efficiency) }) : ""];
     }
     return [typeof m.price === "number" ? fill(w("poll.price", "price {price}"), { price: cash(m.price) }) : w("poll.noPrice", "no price: no bid met an ask"), count(m.trades || 0)];
   };
@@ -28277,7 +28285,7 @@ function pollDeckScript(presentation, live, graphs = [], words) {
   if (live?.viewer) return "";
   const polls = (presentation?.slides || []).flatMap((slide) => (slide.elements || []).filter((el) => el.type === "poll")).map((el) => ({ id: pollId(el), model: pollModel(el), box: pollBox(el), ...pollSteps(el, live?.join ? "presenter" : null) })).filter((p) => live?.join || p.revealAt || p.model.goTo);
   if (!polls.length) return "";
-  const pollWords = words && Object.fromEntries(Object.entries(words).filter(([k]) => k.startsWith("poll.")));
+  const pollWords = words && Object.fromEntries(Object.entries(words).filter(([k]) => k.startsWith("poll.") || k === "_lang"));
   const config = JSON.stringify({ join: live?.join || null, polls, ...live?.join && graphs.length && { graphs }, ...pollWords && { words: pollWords } }).replace(/</g, "\\u003c");
   const code2 = `;(${pollRuntime.toString()})(window, ${config}, ${pollMarkup.toString()}, ${pollStats.toString()}, ${pollRows.toString()});`;
   return `
@@ -29063,8 +29071,127 @@ var viewer_default7 = {
   }
 };
 
+// client/src/i18n/locales/ar/viewer.json
+var viewer_default8 = {
+  _review: ["*"],
+  deck: {
+    untitled: "عرض تقديمي",
+    references: "المراجع"
+  },
+  controls: {
+    fullscreen: "ملء الشاشة",
+    fullscreenTitle: "ملء الشاشة (F)",
+    overview: "نظرة عامة",
+    overviewTitle: "نظرة عامة على الشرائح (G)",
+    slides: "الشرائح",
+    noSection: "(بلا قسم)"
+  },
+  frames: {
+    graph: "رسم بياني",
+    model: "نموذج ثلاثي الأبعاد",
+    molecule: "جزيء"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      zero: "{n} صفحة (مع توسيع الأجزاء)",
+      one: "صفحة واحدة (مع توسيع الأجزاء)",
+      two: "صفحتان (مع توسيع الأجزاء)",
+      few: "{n} صفحات (مع توسيع الأجزاء)",
+      many: "{n} صفحة (مع توسيع الأجزاء)",
+      other: "{n} صفحة (مع توسيع الأجزاء)"
+    },
+    backgroundHint: "فعّل {setting} في إعدادات الطباعة",
+    backgroundGraphics: "رسومات الخلفية",
+    print: "طباعة / حفظ بصيغة PDF"
+  },
+  poll: {
+    next: "التالي ←",
+    answer: "الإجابة: {answer}",
+    answerRange: "أجب برقم من {min} إلى {max}",
+    answersWhenClosed: "تظهر الإجابات عند إغلاق التصويت",
+    answerWords: "أجب بكلمة أو عبارة قصيرة",
+    wordsWhenClosed: "تظهر الكلمات عند إغلاق التصويت",
+    waitingForWords: "في انتظار الكلمات",
+    askFromPhone: "اطرح الأسئلة من هاتفك أثناء التقديم المباشر",
+    more: "+ {n} أخرى",
+    questionsComing: "تظهر الأسئلة هنا فور وصولها",
+    marketGame: "لعبة سوق: يشتري الجمهور ويبيع من هواتفهم أثناء التقديم المباشر",
+    orders: {
+      zero: "لم يصل أي طلب",
+      one: "وصل طلب واحد",
+      two: "وصل طلبان",
+      few: "وصلت {n} طلبات",
+      many: "وصل {n} طلبًا",
+      other: "وصل {n} طلب"
+    },
+    buyersSellers: "{buyers} مشترين · {sellers} بائعين",
+    marketHow: "يعرض المشترون سعرًا، ويطلب البائعون سعرًا.",
+    units: "{n} وحدة",
+    demand: "الطلب (العروض)",
+    supply: "العرض (الطلبات)",
+    dashed: "المتقطع: القيم والتكاليف الحقيقية",
+    supplyDemand: "العرض والطلب",
+    priceLine: "السعر {price}",
+    equilibrium: "التوازن {price}",
+    answers: {
+      zero: "لا إجابات",
+      one: "إجابة واحدة",
+      two: "إجابتان",
+      few: "{n} إجابات",
+      many: "{n} إجابة",
+      other: "{n} إجابة"
+    },
+    average: "المتوسط {average}",
+    waiting: "{n} بانتظار الموافقة",
+    trades: {
+      zero: "لا صفقات",
+      one: "صفقة واحدة",
+      two: "صفقتان",
+      few: "{n} صفقات",
+      many: "{n} صفقة",
+      other: "{n} صفقة"
+    },
+    tradesOf: {
+      zero: "لا صفقات من {possible} ممكنة",
+      one: "صفقة واحدة من {possible} ممكنة",
+      two: "صفقتان من {possible} ممكنة",
+      few: "{n} صفقات من {possible} ممكنة",
+      many: "{n} صفقة من {possible} ممكنة",
+      other: "{n} صفقة من {possible} ممكنة"
+    },
+    gains: "{percent}% من المكاسب الممكنة",
+    price: "السعر {price}",
+    noPrice: "لا سعر: لم يلتقِ أي عرض بطلب",
+    median: "الوسيط {median}",
+    questionsLive: "تظهر الأسئلة هنا أثناء التقديم المباشر",
+    onceApproved: "بعد أن توافق عليها",
+    marketOpen: "السوق {state}",
+    marketClosed: "السوق {state}",
+    ordersLive: "تظهر الطلبات هنا أثناء التقديم المباشر",
+    votingOpen: "التصويت {state}",
+    winnerNext: "تظهر الإجابة الفائزة تاليًا",
+    pickAll: "اختر كل ما ينطبق",
+    votingClosed: "التصويت {state}",
+    marketOpenWord: "مفتوح",
+    marketClosedWord: "مغلق",
+    votingOpenWord: "مفتوح",
+    votingClosedWord: "مغلق",
+    wordsLive: "تظهر الكلمات هنا أثناء التقديم المباشر",
+    ratingsLive: "تظهر التقييمات هنا أثناء التقديم المباشر",
+    winnerSlideNext: "تظهر شريحة الإجابة الفائزة تاليًا",
+    votesLive: "تظهر الأصوات هنا أثناء التقديم المباشر",
+    severalAllowed: "يُسمح بعدة إجابات",
+    fromTo: "من {min} إلى {max}",
+    clickToGo: "انقر إجابة للانتقال إلى شريحتها",
+    answerOnPhone: "أجب من هاتفك: {link}",
+    scanOrGo: "امسح الرمز، أو انتقل إلى",
+    waitingForAnswers: "في انتظار الإجابات"
+  }
+};
+
 // client/src/i18n/viewer.js
-var FILES = { en: viewer_default, es: viewer_default2, zh: viewer_default3, de: viewer_default4, fr: viewer_default5, ja: viewer_default6, pt: viewer_default7 };
+var FILES = { en: viewer_default, es: viewer_default2, zh: viewer_default3, de: viewer_default4, fr: viewer_default5, ja: viewer_default6, pt: viewer_default7, ar: viewer_default8 };
 var VIEWER_LANGUAGES = Object.keys(FILES);
 function flatten(obj, prefix = "", out = {}) {
   for (const [k, v] of Object.entries(obj || {})) {
@@ -29075,12 +29202,12 @@ function flatten(obj, prefix = "", out = {}) {
   }
   return out;
 }
-var EN = flatten(viewer_default);
+var EN = { ...flatten(viewer_default), _lang: "en" };
 var cache4 = { en: EN };
 function viewerWords(locale) {
   const tag = typeof locale === "string" ? locale.toLowerCase() : "";
   const code2 = FILES[tag] ? tag : FILES[tag.split(/[-_]/)[0]] ? tag.split(/[-_]/)[0] : "en";
-  if (!cache4[code2]) cache4[code2] = { ...EN, ...flatten(FILES[code2]) };
+  if (!cache4[code2]) cache4[code2] = { ...EN, ...flatten(FILES[code2]), _lang: code2 };
   return { ...cache4[code2] };
 }
 

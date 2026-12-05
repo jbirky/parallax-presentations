@@ -41,7 +41,11 @@ export const LANGUAGES = [
   { code: 'fr', name: 'Français', beta: true },
   { code: 'ja', name: '日本語', beta: true },
   { code: 'pt', name: 'Português', beta: true },
+  // Written right to left: the page's dir follows (the slides keep their own)
+  { code: 'ar', name: 'العربية', beta: true, dir: 'rtl' },
 ]
+// A language's writing direction, for the page's dir
+export const dirOf = code => LANGUAGES.find(l => l.code === code)?.dir || 'ltr'
 export const DEFAULT_LOCALE = 'en'
 export const STORAGE_KEY = 'parallax.locale'
 const CODES = LANGUAGES.map(l => l.code)
@@ -93,13 +97,23 @@ export function matchLocale(tag) {
   return CODES.includes(base) ? base : null
 }
 
+// The landing page in a language other than English lives at /<code>/ (/es/,
+// /zh/), for search engines and links; English at /. Server side, the same
+// paths get the page's head in that language (server/services/site-pages.js)
+export function landingPathLocale(path) {
+  const m = /^\/([a-z]{2})\/?$/.exec(path || '')
+  return m && m[1] !== DEFAULT_LOCALE && CODES.includes(m[1]) ? m[1] : null
+}
+export const isLandingPath = path => path === '/' || path === '' || !!landingPathLocale(path)
+export const landingPath = code => (code === DEFAULT_LOCALE || !CODES.includes(code) ? '/' : `/${code}/`)
+
 const readStored = () => { try { return localStorage.getItem(STORAGE_KEY) } catch { return null } }
 const writeStored = code => { try { localStorage.setItem(STORAGE_KEY, code) } catch { /* private mode */ } }
 
 // The language to start in, and whether it came from the address (which
 // counts as a choice, and is kept)
-export function resolveLocale({ search = globalThis.location?.search || '', stored = readStored(), languages = globalThis.navigator?.languages || [globalThis.navigator?.language] } = {}) {
-  const fromUrl = matchLocale(new URLSearchParams(search).get('lang'))
+export function resolveLocale({ path = globalThis.location?.pathname || '', search = globalThis.location?.search || '', stored = readStored(), languages = globalThis.navigator?.languages || [globalThis.navigator?.language] } = {}) {
+  const fromUrl = landingPathLocale(path) || matchLocale(new URLSearchParams(search).get('lang'))
   if (fromUrl) return { locale: fromUrl, fromUrl: true }
   const saved = matchLocale(stored)
   if (saved) return { locale: saved, fromUrl: false }
@@ -191,6 +205,7 @@ export function I18nProvider({ children, initial }) {
     loadCatalog(locale).then(() => { if (live) setLoaded(locale) }).catch(() => {})
     if (typeof document !== 'undefined') {
       document.documentElement.lang = locale
+      document.documentElement.dir = dirOf(locale)
       // For the server, which sends the sign-in code in this language
       // (server/services/locale.js requestLocale)
       document.cookie = `parallax_locale=${locale}; path=/; max-age=31536000; SameSite=Lax`
@@ -203,6 +218,14 @@ export function I18nProvider({ children, initial }) {
     const m = matchLocale(code)
     if (!m) return
     if (remember) writeStored(m)
+    // A pick on the landing page moves to that language's address, so the
+    // address shared or bookmarked says it; ?lang= gives way to it
+    const loc = globalThis.location
+    if (remember && loc && isLandingPath(loc.pathname) && m !== PSEUDO) {
+      const q = new URLSearchParams(loc.search); q.delete('lang')
+      const search = q.toString()
+      try { globalThis.history.replaceState(globalThis.history.state, '', `${landingPath(m)}${search ? `?${search}` : ''}${loc.hash}`) } catch { /* not a browser */ }
+    }
     setLocaleState(m)
   }, [])
 

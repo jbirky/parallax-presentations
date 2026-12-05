@@ -18,13 +18,18 @@ describe('the viewer’s words', () => {
     expect(viewerWords('en-US')).toEqual(EN)
     expect(viewerWords()).toEqual(EN)
     expect(Object.values(EN).every(v => typeof v === 'string')).toBe(true)
+    expect(EN._lang).toBe('en')
   })
 
   it('give each poll word in pollElement.js the English en/viewer.json has, and every poll word there is used', () => {
     const pairs = [...source.matchAll(/\bw\('([\w.]+)',\s*'((?:[^'\\]|\\.)*)'\)/g)].map(m => [m[1], m[2]])
     expect(pairs.length).toBeGreaterThan(40)
     for (const [key, english] of pairs) expect([key, EN[key]]).toEqual([key, english])
-    for (const key of Object.keys(EN).filter(k => k.startsWith('poll.'))) expect(source, key).toContain(`'${key}'`)
+    // Counts: pl('poll.orders', n, one, other)
+    const plurals = [...source.matchAll(/\bpl\('([\w.]+)',[^,]+,\s*'((?:[^'\\]|\\.)*)',\s*'((?:[^'\\]|\\.)*)'\)/g)]
+    expect(plurals.length).toBe(4)
+    for (const [, key, one, other] of plurals) expect([key, EN[`${key}.one`], EN[`${key}.other`]]).toEqual([key, one, other])
+    for (const key of Object.keys(EN).filter(k => k.startsWith('poll.'))) expect(source, key).toContain(`'${key.replace(/\.(one|other)$/, '')}'`)
   })
 })
 

@@ -5,7 +5,7 @@
 // i18n/index.jsx LANGUAGES lists them (change the two together), and the
 // account's choice (users.locale, migration 052).
 
-const SUPPORTED = ['en', 'es', 'zh', 'de', 'fr', 'ja', 'pt']
+const SUPPORTED = ['en', 'es', 'zh', 'de', 'fr', 'ja', 'pt', 'ar']
 
 // The supported code closest to a tag ('es-MX' → 'es'), or null
 function normalizeLocale(tag) {

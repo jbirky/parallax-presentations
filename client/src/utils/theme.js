@@ -23,7 +23,7 @@ const OLD_KEY = 'parallax-theme'
 
 // Which surface a page is: only the hosted site has a landing page
 export function themeSurface(isCloud, path = globalThis.location?.pathname || '/') {
-  return isCloud && (path === '/' || path === '') ? 'site' : 'app'
+  return isCloud && (path === '/' || path === '' || /^\/[a-z]{2}\/?$/.test(path)) ? 'site' : 'app'
 }
 
 const valid = t => (t === 'light' || t === 'dark' ? t : null)

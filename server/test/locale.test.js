@@ -4,7 +4,7 @@ const assert = require('node:assert/strict')
 const { SUPPORTED, normalizeLocale, getLocale, setLocale } = require('../services/locale')
 
 test('matches a tag to a supported language by its base', () => {
-  assert.deepEqual(SUPPORTED, ['en', 'es', 'zh', 'de', 'fr', 'ja', 'pt'])
+  assert.deepEqual(SUPPORTED, ['en', 'es', 'zh', 'de', 'fr', 'ja', 'pt', 'ar'])
   assert.equal(normalizeLocale('es'), 'es')
   assert.equal(normalizeLocale('es-MX'), 'es')
   assert.equal(normalizeLocale('zh_Hans_CN'), 'zh')

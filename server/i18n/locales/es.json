@@ -1,7 +1,5 @@
 {
-  "_review": [
-    "*"
-  ],
+  "_review": ["*"],
   "email": {
     "signIn": {
       "subject": "{code} es tu código para iniciar sesión en Parallax",
@@ -37,5 +35,9 @@
       "joinButton": "Unirte a {team}",
       "orOpen": "O abre este enlace:"
     }
+  },
+  "site": {
+    "tagline": "Diapositivas interactivas para conceptos complejos",
+    "description": "Parallax es un editor de diapositivas que funciona en tu navegador. Pon gráficas en vivo, diagramas de física y de circuitos, ecuaciones y moléculas en 3D en una diapositiva, y muévelos mientras presentas. Gratis para empezar, de código abierto."
   }
 }

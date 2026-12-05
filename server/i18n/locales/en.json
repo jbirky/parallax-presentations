@@ -34,5 +34,9 @@
       "joinButton": "Join {team}",
       "orOpen": "Or open this link:"
     }
+  },
+  "site": {
+    "tagline": "Interactive slides for complex concepts",
+    "description": "Parallax is a slide editor that runs in your browser. Put live graphs, physics and circuit diagrams, equations and 3D molecules on a slide, and move them while you present. Free to start, open source."
   }
 }

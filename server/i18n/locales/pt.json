@@ -1,7 +1,5 @@
 {
-  "_review": [
-    "*"
-  ],
+  "_review": ["*"],
   "email": {
     "signIn": {
       "subject": "{code} é o seu código para entrar no Parallax",
@@ -37,5 +35,9 @@
       "joinButton": "Entrar em {team}",
       "orOpen": "Ou abra este link:"
     }
+  },
+  "site": {
+    "tagline": "Slides interativos para conceitos complexos",
+    "description": "Parallax é um editor de slides que roda no seu navegador. Coloque gráficos ao vivo, diagramas de física e de circuitos, equações e moléculas em 3D em um slide, e mova-os enquanto apresenta. Grátis para começar, código aberto."
   }
 }

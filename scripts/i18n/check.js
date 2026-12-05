@@ -3,7 +3,8 @@
 // Copyright (c) 2026 Jessica Birky
 
 // Checks the language catalogs (client/src/i18n/locales, and the server's
-// emails in server/i18n/locales) against English,
+// emails in server/i18n/locales, the desktop menu's in electron/locales)
+// against English,
 // the source: no key English lacks, the same {placeholders} and <tags> in
 // each string, a list where English has a list, the client's LANGUAGES and
 // the server's SUPPORTED naming the same codes, and a language marked beta
@@ -74,7 +75,10 @@ function checkCatalogs(name, dir, required) {
   for (const { code, beta } of languages.filter(l => l.code !== 'en' && files.includes(l.code))) {
     const raw = read(`${code}.json`)
     const cat = flatten(raw)
-    for (const k of Object.keys(cat)) if (!(k in en)) problems.push(`${name} ${code}: ${k} isn't in English`)
+    // Plural forms English lacks (Arabic's zero, two, few, many; one where
+    // English has only other) stand beside the key's other form
+    const extraForm = k => /\.(zero|one|two|few|many)$/.test(k) && `${k.replace(/\.\w+$/, '')}.other` in en
+    for (const k of Object.keys(cat)) if (!(k in en) && !extraForm(k)) problems.push(`${name} ${code}: ${k} isn't in English`)
     for (const [k, v] of Object.entries(cat)) {
       if (!(k in en)) continue
       if (Array.isArray(en[k]) !== Array.isArray(v)) problems.push(`${name} ${code}: ${k} should ${Array.isArray(en[k]) ? '' : 'not '}be a list`)
@@ -82,7 +86,12 @@ function checkCatalogs(name, dir, required) {
     }
     const ss = Object.entries(cat).reduce((o, [k, v]) => strings(k, v, o), {})
     for (const [k, s] of Object.entries(ss)) {
-      if (k in enStrings && marks(s) !== marks(enStrings[k])) problems.push(`${name} ${code}: ${k} has ${marks(s) || 'no marks'}, English ${marks(enStrings[k]) || 'none'}`)
+      // A plural form may say its number in words ("one minute"), so {count}
+      // (or the viewer's {n}) is optional in every form; other marks must match English's other form
+      const plural = /\.(zero|one|two|few|many|other)$/.test(k) && `${k.replace(/\.\w+$/, '')}.other` in enStrings
+      const ref = k in enStrings ? enStrings[k] : plural ? enStrings[`${k.replace(/\.\w+$/, '')}.other`] : null
+      const bare = m => plural ? m.split(' ').filter(x => x && x !== '{count}' && x !== '{n}').join(' ') : m
+      if (ref != null && bare(marks(s)) !== bare(marks(ref))) problems.push(`${name} ${code}: ${k} has ${marks(s) || 'no marks'}, English ${marks(ref) || 'none'}`)
     }
     const review = Array.isArray(raw._review) && raw._review.length > 0
     if (required && review !== beta) problems.push(`${name} ${code}: marked ${beta ? '' : 'not '}beta, but its _review list is ${review ? 'not ' : ''}empty`)
@@ -97,6 +106,8 @@ const viewerFiles = (/const FILES = \{([^}]*)\}/.exec(viewerSrc)?.[1] || '').spl
 if (viewerFiles.join() !== codes.join()) problems.push(`client/src/i18n/viewer.js FILES (${viewerFiles}) and LANGUAGES (${codes}) differ`)
 checkCatalogs('client', path.join(root, 'client/src/i18n/locales'), true)
 checkCatalogs('server', path.join(root, 'server/i18n/locales'), false)
+// The desktop app's menu (electron/menu.js), in every language
+checkCatalogs('electron', path.join(root, 'electron/locales'), true)
 
 // The translated docs
 const crypto = require('node:crypto')

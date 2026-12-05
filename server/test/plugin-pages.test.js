@@ -6,8 +6,10 @@ const { describe, it } = require('node:test')
 const assert = require('node:assert/strict')
 const { galleryPage, pluginPage, renderReadme, iconUrl } = require('../services/plugin-pages')
 const { sitemapXml } = require('../services/site-pages')
+const { SUPPORTED } = require('../services/locale')
 
 const origin = 'https://parallax-presentations.com'
+const LANDINGS = SUPPORTED.filter(c => c !== 'en').map(c => `${origin}/${c}/`)
 const lorenz = {
   slug: 'someone--lorenz', pluginId: 'io.github.someone.lorenz', name: 'Lorenz attractor', version: '1.1.0',
   description: 'A strange attractor you can turn', installs: 12, repoOwner: 'someone', repoName: 'lorenz',
@@ -126,7 +128,7 @@ describe('a plugin’s page', () => {
 describe('the sitemap', () => {
   it('lists the gallery and each plugin, when there are some', () => {
     const urls = xml => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
-    assert.deepEqual(urls(sitemapXml({ origin, examples: [], plugins: ['someone--lorenz'] })), [`${origin}/`, `${origin}/plugins`, `${origin}/plugins/someone--lorenz`])
-    assert.deepEqual(urls(sitemapXml({ origin, examples: [] })), [`${origin}/`])
+    assert.deepEqual(urls(sitemapXml({ origin, examples: [], plugins: ['someone--lorenz'] })), [`${origin}/`, ...LANDINGS, `${origin}/plugins`, `${origin}/plugins/someone--lorenz`])
+    assert.deepEqual(urls(sitemapXml({ origin, examples: [] })), [`${origin}/`, ...LANDINGS])
   })
 })

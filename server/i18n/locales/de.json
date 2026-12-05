@@ -1,7 +1,5 @@
 {
-  "_review": [
-    "*"
-  ],
+  "_review": ["*"],
   "email": {
     "signIn": {
       "subject": "{code} ist dein Anmeldecode für Parallax",
@@ -37,5 +35,9 @@
       "joinButton": "{team} beitreten",
       "orOpen": "Oder öffne diesen Link:"
     }
+  },
+  "site": {
+    "tagline": "Interaktive Folien für komplexe Konzepte",
+    "description": "Parallax ist ein Folien-Editor, der in deinem Browser läuft. Setze Live-Graphen, Physik- und Schaltpläne, Gleichungen und 3D-Moleküle auf eine Folie und bewege sie, während du präsentierst. Kostenlos starten, Open Source."
   }
 }

@@ -13,7 +13,7 @@ vi.mock('../auth', () => ({
   useAuthActions: () => ({ signOut: auth.signOut, openAccount: auth.openAccount }),
 }))
 import AccountMenu, { initialsOf } from './AccountMenu'
-import { I18nProvider } from '../i18n'
+import { I18nProvider, LANGUAGES } from '../i18n'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
@@ -82,7 +82,7 @@ describe('the account menu', () => {
     expect(language.getAttribute('aria-expanded')).toBe('false')
     await act(async () => language.click())
     const radios = [...el.querySelectorAll('[role="menuitemradio"]')]
-    expect(radios.length).toBe(7)
+    expect(radios.length).toBe(LANGUAGES.length)
     expect(radios.find(r => r.getAttribute('aria-checked') === 'true').textContent).toBe('English')
     await act(async () => radios.find(r => r.lang === 'es').click())
     expect(onLanguage).toHaveBeenCalledWith('es')

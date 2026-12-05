@@ -253,6 +253,13 @@ export function pollMarkup(poll, view) {
   // Parallax's words: each with its English, which i18n/locales/en/viewer.json
   // repeats (viewer.test.js checks), and {name}s filled in
   const w = (k, en) => (v.wording && v.wording[k]) || en
+  // A count's words in the plural form its language uses for n (Arabic has
+  // six), else English's one or other
+  const pl = (k, n, one, other) => {
+    let form = n === 1 ? 'one' : 'other'
+    try { form = new Intl.PluralRules((v.wording && v.wording._lang) || 'en').select(n) } catch (e) { /* old browser */ }
+    return (v.wording && (v.wording[k + '.' + form] || v.wording[k + '.other'])) || (n === 1 ? one : other)
+  }
   const fill = (text, parts) => text.replace(/\{(\w+)\}/g, (all, name) => (name in parts ? parts[name] : all))
   const state = v.state || 'static'
   const numeric = poll.kind === 'number'
@@ -402,7 +409,7 @@ export function pollMarkup(poll, view) {
     if (state === 'open') {
       const orders = v.voters || 0
       return '<div class="pp-market-open" style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:left;gap:0.3em">'
-        + '<div style="font-size:2.2em;font-weight:800;line-height:1.1">' + esc(fill(orders === 1 ? w('poll.orders.one', '{n} order in') : w('poll.orders.other', '{n} orders in'), { n: orders })) + '</div>'
+        + '<div style="font-size:2.2em;font-weight:800;line-height:1.1">' + esc(fill(pl('poll.orders', orders, '{n} order in', '{n} orders in'), { n: orders })) + '</div>'
         + '<div style="font-size:0.8em;opacity:0.75">' + esc(fill(w('poll.buyersSellers', '{buyers} buyers · {sellers} sellers'), { buyers: m.buyers || 0, sellers: m.sellers || 0 })) + '</div>'
         + '<div style="font-size:0.8em">' + esc(w('poll.marketHow', 'Buyers offer a price; sellers ask one.')) + '</div></div>'
     }
@@ -436,15 +443,15 @@ export function pollMarkup(poll, view) {
       + level(eq, '#1f9d63', fill(w('poll.equilibrium', 'Equilibrium {price}'), { price: cash(eq || 0) }), price !== null && eq > price)
       + '</svg>' + key + '</div>'
   }
-  const answers = v.voters == null ? '' : fill(v.voters === 1 ? w('poll.answers.one', '{n} answer') : w('poll.answers.other', '{n} answers'), { n: v.voters })
+  const answers = v.voters == null ? '' : fill(pl('poll.answers', v.voters, '{n} answer', '{n} answers'), { n: v.voters })
   const average = rated && shown && v.values && v.values.length ? fill(w('poll.average', 'average {average}'), { average: (v.values.reduce((a, b) => a + b, 0) / v.values.length).toFixed(1) }) : ''
   const waiting = (worded || asking) && v.pending ? fill(w('poll.waiting', '{n} waiting for approval'), { n: v.pending }) : ''
   // What a closed or revealed market came to
   const trades = () => {
     const m = v.market || {}
-    const count = n => fill(n === 1 ? w('poll.trades.one', '{n} trade') : w('poll.trades.other', '{n} trades'), { n: n })
+    const count = n => fill(pl('poll.trades', n, '{n} trade', '{n} trades'), { n: n })
     if (state === 'revealed' && typeof m.eqTrades === 'number') {
-      return [fill(m.trades === 1 ? w('poll.tradesOf.one', '{n} trade of {possible} possible') : w('poll.tradesOf.other', '{n} trades of {possible} possible'), { n: m.trades || 0, possible: m.eqTrades }), typeof m.efficiency === 'number' ? fill(w('poll.gains', '{percent}% of the possible gains'), { percent: Math.round(100 * m.efficiency) }) : '']
+      return [fill(pl('poll.tradesOf', m.trades || 0, '{n} trade of {possible} possible', '{n} trades of {possible} possible'), { n: m.trades || 0, possible: m.eqTrades }), typeof m.efficiency === 'number' ? fill(w('poll.gains', '{percent}% of the possible gains'), { percent: Math.round(100 * m.efficiency) }) : '']
     }
     return [typeof m.price === 'number' ? fill(w('poll.price', 'price {price}'), { price: cash(m.price) }) : w('poll.noPrice', 'no price: no bid met an ask'), count(m.trades || 0)]
   }
@@ -640,7 +647,7 @@ export function pollDeckScript(presentation, live, graphs = [], words) {
     .filter(p => live?.join || p.revealAt || p.model.goTo)
   if (!polls.length) return ''
   // In a <script>: no "</script>" or "<!--" can come from the polls
-  const pollWords = words && Object.fromEntries(Object.entries(words).filter(([k]) => k.startsWith('poll.')))
+  const pollWords = words && Object.fromEntries(Object.entries(words).filter(([k]) => k.startsWith('poll.') || k === '_lang'))
   const config = JSON.stringify({ join: live?.join || null, polls, ...(live?.join && graphs.length && { graphs }), ...(pollWords && { words: pollWords }) }).replace(/</g, '\\u003c')
   // Closed at both ends: the deck's other scripts run before and after it
   const code = `;(${pollRuntime.toString()})(window, ${config}, ${pollMarkup.toString()}, ${pollStats.toString()}, ${pollRows.toString()});`

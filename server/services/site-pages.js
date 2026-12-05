@@ -16,6 +16,18 @@ const SUPPORT = 'support@parallax-presentations.com'
 // The hosted site has a privacy policy (/privacy, legal-pages.js); a self-hosted copy doesn't
 const CLOUD = process.env.PARALLAX_MODE === 'cloud'
 
+// The landing page in each language: English at /, the others at /<code>/
+// (client/src/i18n/index.jsx landingPathLocale), with a head in that language
+const { SUPPORTED } = require('./locale')
+const { serverT } = require('../i18n')
+const RTL = new Set(['ar'])
+const landingHref = code => (code === 'en' ? '/' : `/${code}/`)
+function landingLocale(path) {
+  if (path === '/') return 'en'
+  const m = /^\/([a-z]{2})\/$/.exec(path || '')
+  return m && m[1] !== 'en' && SUPPORTED.includes(m[1]) ? m[1] : null
+}
+
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 
 // What a frame around a deck page lets it do. The deck page is sandboxed
@@ -58,14 +70,21 @@ function pageMeta({ origin, path, title, description, image = SOCIAL_IMAGE, inde
 // The app's HTML with its head tags for `path`: the landing page's at /, and
 // a plain title, kept out of search engines, everywhere else in the app
 function appHtml(template, { origin, path, index }) {
-  const landing = path === '/'
-  const meta = pageMeta({
-    origin, path: landing ? '/' : path,
-    title: landing ? `Parallax · ${TAGLINE}` : 'Parallax',
-    description: DESCRIPTION,
+  const lang = landingLocale(path)
+  const landing = !!lang
+  let meta = pageMeta({
+    origin, path,
+    title: landing ? `Parallax · ${serverT(lang, 'site.tagline')}` : 'Parallax',
+    description: landing ? serverT(lang, 'site.description') : DESCRIPTION,
     index: landing && index,
   })
-  return template.replace(/<!-- meta -->[\s\S]*?<!-- \/meta -->/, `<!-- meta -->\n    ${meta}\n    <!-- /meta -->`)
+  // Each language's landing page names the others, for search engines
+  if (landing) {
+    meta += '\n    ' + [...SUPPORTED.map(c => `<link rel="alternate" hreflang="${c}" href="${esc(origin + landingHref(c))}" />`),
+      `<link rel="alternate" hreflang="x-default" href="${esc(origin)}/" />`].join('\n    ')
+  }
+  const html = template.replace(/<!-- meta -->[\s\S]*?<!-- \/meta -->/, `<!-- meta -->\n    ${meta}\n    <!-- /meta -->`)
+  return lang && lang !== 'en' ? html.replace(/<html lang="en"/, `<html lang="${lang}"${RTL.has(lang) ? ' dir="rtl"' : ''}`) : html
 }
 
 function robotsTxt({ origin, index }) {
@@ -83,7 +102,7 @@ function robotsTxt({ origin, index }) {
 // The landing page, each example shown as a card, and the plugin gallery
 // with each listed plugin's page (plugins: their slugs; none, no gallery)
 function sitemapXml({ origin, examples, templates = [], plugins = [] }) {
-  const urls = [`${origin}/`, ...examples.map(e => `${origin}/examples/${e.slug}`), ...templates.map(e => `${origin}/templates/${e.slug}`),
+  const urls = [`${origin}/`, ...SUPPORTED.filter(c => c !== 'en').map(c => `${origin}/${c}/`), ...examples.map(e => `${origin}/examples/${e.slug}`), ...templates.map(e => `${origin}/templates/${e.slug}`),
     ...(plugins.length ? [`${origin}/plugins`, ...plugins.map(slug => `${origin}/plugins/${slug}`)] : [])]
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`
 }
@@ -555,4 +574,4 @@ function templatePage({ origin, template: t, facts, others, guestEnabled, analyt
   })
 }
 
-module.exports = { pageMeta, appHtml, robotsTxt, sitemapXml, examplePage, templatePage, sitePage, fitScript, esc, landingTabs, SIGN_IN, DESCRIPTION, TAGLINE, SOCIAL_IMAGE }
+module.exports = { landingLocale, pageMeta, appHtml, robotsTxt, sitemapXml, examplePage, templatePage, sitePage, fitScript, esc, landingTabs, SIGN_IN, DESCRIPTION, TAGLINE, SOCIAL_IMAGE }

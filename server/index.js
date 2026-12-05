@@ -4996,6 +4996,8 @@ if (process.env.NODE_ENV === 'production') {
       res.type('html').send(sitePages.appHtml(indexTemplate, { origin: siteOrigin(req), path: req.path, index: SEARCH_INDEXING }))
     }
     app.get(['/', '/index.html'], sendApp)
+    // A language's landing page without its slash goes to the one with it
+    app.get(/^\/[a-z]{2}$/, (req, res, next) => (sitePages.landingLocale(`${req.path}/`) ? res.redirect(301, `${req.path}/`) : next()))
     app.use(express.static(clientDist, { index: false }))
     app.get('*', sendApp)
   }
