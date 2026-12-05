@@ -17,7 +17,7 @@ describe('the desktop menu', () => {
     assert.equal(matchCode('sv'), 'en')
     assert.equal(menuTemplate('de', { platform: 'linux' })[0].label, 'Datei')
     assert.equal(menuTemplate('xx', { platform: 'linux' })[0].label, 'File')
-    assert.equal(wordsFor('fr')('startupFailed', { message: 'port' }), 'Parallax n’a pas pu démarrer : port')
+    assert.equal(wordsFor('fr')('startupFailed', { message: 'port' }), 'Parallax n’a pas pu démarrer\u00a0: port')
   })
 
   it('gives every item a label, and the app menu only on macOS', () => {
