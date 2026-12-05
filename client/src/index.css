@@ -218,23 +218,32 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 .home-page .btn-ghost, .home-page .btn-icon, .admin-page .btn-ghost, .admin-page .btn-icon { border-radius: 0; }
 .home-page .btn-icon.active { background: var(--text-primary); color: var(--bg-primary); }
 .home-page .home-content { padding: 36px clamp(16px, 3vw, 40px); }
-/* Graph paper behind the dashboard: fine lines every 24px, heavier ones
-   every 120px, faint in the page's paper (or ink, in light), scrolling with
-   what's on it. Cards and panels sit on it, opaque. */
+/* Graph paper behind the dashboard's presentations (not the teams column):
+   fine lines every 20px, and heavier upright ones every 280px, a tile's
+   pitch. Tiles are 260px square with 20px gaps, so each fills one column;
+   headings and gaps come in 20px steps, so every row's edges sit on fine
+   lines; the paper is shifted (--hp-grid-y, set by HomePage) to the first. */
 .home-page { --hp-grid-minor: rgba(236, 235, 230, 0.035); --hp-grid-major: rgba(236, 235, 230, 0.075); }
 [data-theme="light"] .home-page { --hp-grid-minor: rgba(31, 31, 34, 0.045); --hp-grid-major: rgba(31, 31, 34, 0.09); }
-.home-page .home-content {
-  background-color: var(--bg-primary);
+.home-page .home-main {
   background-image:
-    linear-gradient(var(--hp-grid-major) 1px, transparent 1px),
     linear-gradient(90deg, var(--hp-grid-major) 1px, transparent 1px),
     linear-gradient(var(--hp-grid-minor) 1px, transparent 1px),
     linear-gradient(90deg, var(--hp-grid-minor) 1px, transparent 1px);
-  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-  /* from the content's edge, so the lines meet the cards' */
-  background-origin: content-box;
-  background-position: -1px -1px;
-  background-attachment: local;
+  background-size: 280px 20px, 20px 20px, 20px 20px;
+  background-position: 0 var(--hp-grid-y, 0px);
+}
+.home-page .presentations-grid { grid-template-columns: repeat(auto-fill, 260px); grid-auto-rows: 260px; gap: 20px; }
+.home-page .presentations-grid .new-card { min-height: 0; }
+/* Headings 40px tall, 40px above a section and 20px over its tiles */
+.home-page .home-content .home-main h2 { line-height: 40px; margin-bottom: 20px; }
+.home-page .home-main .deck-browser-bar { min-height: 40px; margin-bottom: 20px; }
+.home-page .home-main .deck-browser-bar h2 { margin: 0; }
+.home-page .folders-grid { grid-template-columns: repeat(auto-fill, 260px); grid-auto-rows: 60px; gap: 20px; margin-bottom: 20px; }
+/* On a phone, one tile across the column, as before */
+@media (max-width: 600px) {
+  .home-page .presentations-grid, .home-page .folders-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+  .home-page .presentations-grid .new-card { min-height: 180px; }
 }
 .home-page .home-content h2 { font: 800 24px/1.15 var(--hp-display); letter-spacing: -0.02em; text-transform: none; color: var(--text-primary); }
 .home-page .deck-crumb { border-radius: 0; font: 800 24px/1.15 var(--hp-display); letter-spacing: -0.02em; text-transform: none; color: var(--text-muted); }

@@ -65,6 +65,22 @@ function slugify(str) {
 }
 
 export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) {
+  // The dashboard's graph paper (index.css, .home-main) shifted to meet the
+  // first row of tiles' edges, whatever is above it
+  const mainRef = useRef(null)
+  useEffect(() => {
+    const main = mainRef.current
+    if (!main || typeof ResizeObserver === 'undefined') return
+    const place = () => {
+      const grid = main.querySelector('.presentations-grid')
+      const y = grid ? Math.round(grid.getBoundingClientRect().top - main.getBoundingClientRect().top) % 20 : 0
+      main.style.setProperty('--hp-grid-y', `${y}px`)
+    }
+    place()
+    const ro = new ResizeObserver(place)
+    ro.observe(main)
+    return () => ro.disconnect()
+  }, [])
   const [presentations, setPresentations] = useState([])
   // The user's own, and those others invited them to edit
   const own = presentations.filter(p => p.role !== 'editor')
@@ -792,7 +808,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
             ))}
           </nav>
         )}
-        <div style={{ minWidth: 0 }}>
+        <div className="home-main" ref={mainRef} style={{ minWidth: 0 }}>
         {team ? (
           <TeamSpaceView team={team} folder={teamFolder} onFolder={setTeamFolder} reloadKey={teamReload}
             view={deckView} onView={setDeckView}
