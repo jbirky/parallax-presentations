@@ -65,6 +65,38 @@ describe('windows opened from the editor', () => {
     }
   })
 
+  it('Present a translated deck with a menu of its languages, swapping the deck on the same slide', async () => {
+    const es = { ...deck, lang: 'es', slides: [{ id: 's1', elements: [{ id: 'e2', type: 'text', x: 0, y: 200, width: 300, height: 60, content: '<p>TEXTO</p>' }] }, { id: 's2', elements: [] }] }
+    const items = [{ code: 'en', name: 'English', machine: false }, { code: 'es', name: 'Español', machine: true }]
+    const { page, deck: framed } = await opened(() => presentInWindow(deck, { languages: { current: 'en', items, decks: { en: { ...deck, lang: 'en' }, es } } }))
+    vi.useRealTimers()
+    expect(framed).toContain('id="lang-menu"')
+    expect(framed).toContain('DECK TEXT')
+    // The deck follows the window's slide changes (DECK_BRIDGE_SCRIPT)
+    expect(framed).toContain("e.data.type !== 'parallax-deck-go'")
+    const doc = new DOMParser().parseFromString(page, 'text/html')
+    document.body.innerHTML = doc.body.innerHTML
+    for (const script of doc.querySelectorAll('script')) new Function(script.textContent)()
+    const frame = document.getElementById('deck')
+    const posted = []
+    Object.defineProperty(frame, 'contentWindow', { configurable: true, value: { postMessage: m => posted.push(m) } })
+    // Only the deck's own frame is heard
+    window.dispatchEvent(new MessageEvent('message', { data: { type: 'parallax-lang', lang: 'es', h: 1, v: 0 }, source: window }))
+    expect(frame.getAttribute('srcdoc')).toContain('DECK TEXT')
+    window.dispatchEvent(new MessageEvent('message', { data: { type: 'parallax-lang', lang: 'es', h: 1, v: 0 }, source: frame.contentWindow }))
+    const swapped = frame.getAttribute('srcdoc')
+    expect(swapped).toContain('TEXTO')
+    expect(swapped).toContain('<base href="about:srcdoc">')
+    expect(swapped).toContain('aria-checked="true" data-lang="es"')
+    frame.dispatchEvent(new Event('load'))
+    expect(posted).toEqual([{ type: 'parallax-deck-go', h: 1, v: 0 }])
+    // One language: no menu
+    vi.restoreAllMocks()
+    const one = await opened(() => presentInWindow(deck, { languages: { current: 'en', items: items.slice(0, 1), decks: { en: deck } } }))
+    expect(one.deck).not.toContain('id="lang-menu"')
+    expect(one.page).not.toContain('PAGES')
+  })
+
   it('run their own script, which fills the frame with the deck', async () => {
     const set = { id: 'set9', name: 'S', slides: {}, boards: [] }
     for (const open of [() => presentInWindow(deck, { annotationSet: set }), () => livePresentInWindow(deck, 'abc234'), () => exportPDF(deck)]) {

@@ -2177,16 +2177,32 @@ export const scriptValue = value => JSON.stringify(value).replace(/</g, '\\u003c
 // `frame` in scope. A srcdoc page's links resolve against the page around it,
 // a blob: URL, so slide links (#/s-…) and reveal.js's own would leave the
 // deck: they resolve against the deck itself (its other URLs are absolute).
-function deckFrameHTML(deckHtml, script = '') {
+// pages: a translated deck's page in each language ({ code: html }), each with
+// a language menu without links (langMenuHtml): the window swaps the deck for
+// the one its menu asks for, on the same slide (DECK_BRIDGE_SCRIPT)
+function deckFrameHTML(deckHtml, script = '', pages = null) {
   const base = '<base href="about:srcdoc">'
-  deckHtml = /<head[^>]*>/i.test(deckHtml) ? deckHtml.replace(/<head[^>]*>/i, m => m + base) : base + deckHtml
+  const withBase = html => (/<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + base) : base + html)
+  deckHtml = withBase(deckHtml)
+  const swap = pages && Object.keys(pages).length > 1 ? `
+    var PAGES = ${scriptValue(Object.fromEntries(Object.entries(pages).map(([code, html]) => [code, withBase(html)])))};
+    window.addEventListener('message', function (e) {
+      var d = e.data;
+      if (e.source !== frame.contentWindow || !d || d.type !== 'parallax-lang' || !Object.prototype.hasOwnProperty.call(PAGES, d.lang)) return;
+      var h = Math.max(0, d.h | 0), v = Math.max(0, d.v | 0);
+      frame.addEventListener('load', function go() {
+        frame.removeEventListener('load', go);
+        frame.contentWindow.postMessage({ type: 'parallax-deck-go', h: h, v: v }, '*');
+      });
+      frame.srcdoc = PAGES[d.lang];
+    });` : ''
   return {
     frame: `<iframe id="deck" sandbox="${DECK_SANDBOX}" allow="fullscreen; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>`,
     script: `<script>
   (function () {
     var frame = document.getElementById('deck');
     frame.addEventListener('load', function () { frame.focus() });
-    frame.srcdoc = ${scriptValue(deckHtml)};
+    frame.srcdoc = ${scriptValue(deckHtml)};${swap}
     ${script}
   })()
   </script>`,
@@ -2194,8 +2210,8 @@ function deckFrameHTML(deckHtml, script = '') {
 }
 
 // The page of a deck's window: the deck filling it
-export function deckWindowHTML(deckHtml, { title = 'Presentation', script = '' } = {}) {
-  const deck = deckFrameHTML(deckHtml, script)
+export function deckWindowHTML(deckHtml, { title = 'Presentation', script = '', pages = null } = {}) {
+  const deck = deckFrameHTML(deckHtml, script, pages)
   return `<!doctype html>
 <html>
 <head>
@@ -2233,6 +2249,12 @@ const DECK_BRIDGE_SCRIPT = `  <script>
       // A step forward or back, builds included, or a slide by its index
       if (e.data.step === 1) return Reveal.next();
       if (e.data.step === -1) return Reveal.prev();
+      // A slide by its place, as reveal.js counts (h, v), once it's ready
+      if (typeof e.data.h === 'number') {
+        var h = e.data.h, v = e.data.v || 0;
+        var go = function () { Reveal.slide(h, v); };
+        return Reveal.isReady() ? go() : Reveal.on('ready', go);
+      }
       var s = Reveal.getSlides()[e.data.slide];
       if (s) { var i = Reveal.getIndices(s); Reveal.slide(i.h, i.v); }
     });
@@ -2242,14 +2264,21 @@ const DECK_BRIDGE_SCRIPT = `  <script>
   </script>`
 
 // With an annotation set, the window can be drawn on and saves into that set
-// locale: the presenter's interface language, for the deck's own controls
-export function presentInWindow(presentation, { annotationSet, locale } = {}) {
+// locale: the presenter's interface language, for the deck's own controls.
+// languages, for a translated deck: { current, items, decks } with items as
+// utils/translations.js deckLanguageMenu gives them and decks the deck in
+// each language ({ code: deck }); the window then has a language menu beside
+// Fullscreen that swaps between them, `presentation` being decks[current]
+export function presentInWindow(presentation, { annotationSet, locale, languages } = {}) {
   const set = annotationSet
-  const deck = localizeLibraries(generateRevealHTML(presentation, set ? { annotate: { set }, locale } : { locale }))
+  const page = (deck, langMenu) => localizeLibraries(generateRevealHTML(deck, { ...(set && { annotate: { set } }), locale, ...(langMenu && { langMenu, bridge: true }) }))
+  const items = Array.isArray(languages?.items) ? languages.items.filter(i => languages.decks?.[i.code]) : []
+  const pages = items.length > 1 ? Object.fromEntries(items.map(i => [i.code, page(languages.decks[i.code], { current: i.code, items })])) : null
+  const deck = pages?.[languages.current] || page(presentation)
   const relay = set ? `(${relayAnnotations.toString()})(${scriptValue({
     presentationId: presentation.id, setId: set.id, backupKey: backupKey(presentation.id, set.id), message: ANNOTATION_MESSAGE,
   })}, frame)` : ''
-  openDeckWindow(deck, { title: presentation.title, script: relay })
+  openDeckWindow(deck, { title: presentation.title, script: relay, pages })
 }
 
 // The page around a live-presented deck, which is signed in (its origin is

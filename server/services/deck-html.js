@@ -53696,6 +53696,12 @@ var DECK_BRIDGE_SCRIPT = `  <script>
       // A step forward or back, builds included, or a slide by its index
       if (e.data.step === 1) return Reveal.next();
       if (e.data.step === -1) return Reveal.prev();
+      // A slide by its place, as reveal.js counts (h, v), once it's ready
+      if (typeof e.data.h === 'number') {
+        var h = e.data.h, v = e.data.v || 0;
+        var go = function () { Reveal.slide(h, v); };
+        return Reveal.isReady() ? go() : Reveal.on('ready', go);
+      }
       var s = Reveal.getSlides()[e.data.slide];
       if (s) { var i = Reveal.getIndices(s); Reveal.slide(i.h, i.v); }
     });

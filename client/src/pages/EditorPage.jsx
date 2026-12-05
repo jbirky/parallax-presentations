@@ -1071,9 +1071,13 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   // Presents with drawing on, into a new annotation set or on with `set`
   const presentAnnotated = useCallback((set = null) => {
     tickStep('present')
-    if (isTemplate) return presentInWindow(presentation, { locale })
-    presentInWindow(presentation, { annotationSet: set ? JSON.parse(JSON.stringify(set)) : newAnnotationSet(), locale })
-  }, [presentation, isTemplate, locale])
+    // A translated deck's window has a menu of its languages, opening in the
+    // one being edited
+    const items = sourceDeck ? deckLanguageMenu(sourceDeck) : []
+    const languages = items.length > 1 ? { current: activeEditLang || cleanLang(sourceDeck.lang), items, decks: Object.fromEntries(items.map(i => [i.code, localizeDeck(sourceDeck, i.code)])) } : undefined
+    if (isTemplate) return presentInWindow(presentation, { locale, languages })
+    presentInWindow(presentation, { annotationSet: set ? JSON.parse(JSON.stringify(set)) : newAnnotationSet(), locale, languages })
+  }, [presentation, sourceDeck, activeEditLang, isTemplate, locale])
 
   // Auto-save with debounce; stopped while a save was refused, and not used
   // while editing live
