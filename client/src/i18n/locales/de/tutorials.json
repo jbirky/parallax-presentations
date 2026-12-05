@@ -1,0 +1,612 @@
+{
+  "_review": [
+    "*"
+  ],
+  "ui": {
+    "heading": "Tutorials",
+    "intro": "Eine Aufgabe nach der anderen, im echten Editor, mit einem Screenshot zu jedem Schritt. Mach in einem anderen Tab mit oder lies sie erst einmal durch.",
+    "more": "Suchst du ein bestimmtes Werkzeug oder alle seine Optionen? <docs>Die Dokumentation</docs> behandelt jedes davon.",
+    "stepCount": {
+      "one": "{count} Schritt · etwa {minutes} Min.",
+      "other": "{count} Schritte · etwa {minutes} Min."
+    },
+    "label": "Tutorial · {count}",
+    "back": "Alle Tutorials",
+    "none": "Hier gibt es kein Tutorial. <link>Alle Tutorials ansehen</link>.",
+    "steps": "Schritte",
+    "where": "Wo",
+    "tip": "Tipp",
+    "onShot": "Auf dem Screenshot",
+    "stepN": "Schritt {n}: ",
+    "alt": "Der Editor bei Schritt {n}: {title}",
+    "enlarge": "Screenshot von Schritt {n} vergrößern",
+    "stepTitle": "Schritt {n}: {title}",
+    "screenshot": "Screenshot",
+    "stepOf": "Schritt {n} von {total}",
+    "previous": "Vorheriger Schritt",
+    "next": "Nächster Schritt",
+    "close": "Schließen",
+    "moreDocs": "Mehr in der Dokumentation",
+    "nextTutorial": "Nächstes Tutorial"
+  },
+  "where": {
+    "dashboard": "Dashboard",
+    "toolbar": "Werkzeugleiste",
+    "doubleClickPlaceholder": "Doppelklick auf einen Platzhalter",
+    "leftPanel": "Linkes Panel",
+    "speakerNotes": "Notizen, unter der Folie",
+    "doubleClickText": "Doppelklick auf den Text",
+    "slidesPanel": "Folien-Panel",
+    "github": "GitHub…",
+    "thePoll": "Die Umfrage",
+    "rightPanel": "Rechtes Panel",
+    "aPoll": "Eine Umfrage",
+    "presentingWindow": "Das Präsentationsfenster",
+    "phone": "Ein Handy",
+    "qrOrAddress": "Der QR-Code oder die Adresse",
+    "liveBar": "LIVE-Leiste",
+    "numberPoll": "Eine Zahlenumfrage",
+    "css": "CSS",
+    "sectionHeader": "Section Header",
+    "plus": "+",
+    "inviteLink": "Der Einladungslink",
+    "editor": "Der Editor",
+    "rightClickFigure": "Rechtsklick auf die Abbildung"
+  },
+  "first-talk": {
+    "title": "Dein erster Vortrag",
+    "summary": "Beginne eine Präsentation in einem Design, fülle Folien aus Layouts, schreib Mathematik, plane die Minuten in der Gliederung und präsentiere mit deinen Notizen vor Augen.",
+    "badge": "Hier starten",
+    "uses": [
+      "Designs",
+      "Layouts",
+      "LaTeX",
+      "Gliederung",
+      "Referentenansicht"
+    ],
+    "steps": {
+      "new-deck": {
+        "title": "Eine Präsentation beginnen",
+        "text": "Klicke auf deinem Dashboard auf Neue Präsentation. Gib dem Vortrag einen Namen und wähle ein Design. Das Design legt Farben, Schriften und Titelstile jeder Folie fest, und wenn du es später wechselst, geht nichts von deiner Arbeit verloren.",
+        "pins": {
+          "title": "Der Name des Vortrags, wie dein Dashboard ihn anzeigt.",
+          "theme": "Kourou, eines der Designs. Scroll durch die Liste für mehr: manche schlicht, manche mit eigenen Schriften und Verzierungen.",
+          "create": "Öffnet den neuen Vortrag im Editor."
+        }
+      },
+      "layouts": {
+        "title": "Folien aus Layouts hinzufügen",
+        "text": "Der Pfeil neben Neue Folie öffnet die Layouts: eine Titelfolie, Titel und Inhalt, Spalten, eine große Zahl und mehr. Jedes hat Platzhalter, die schon deinem Design folgen. Wähle eines, und die Folie kommt nach der, auf der du gerade bist.",
+        "pins": {
+          "arrow": "Öffnet die Layouts.",
+          "title-content": "Title and Content: ein Titel über einer Aufzählung, die Folie, aus der die meisten Vorträge bestehen.",
+          "typographic": "Weiter unten: Layouts auf einem typografischen Raster."
+        }
+      },
+      "type": {
+        "title": "In die Platzhalter tippen, Mathematik inklusive",
+        "text": "Doppelklicke auf einen Platzhalter und tippe; Enter beginnt einen neuen Aufzählungspunkt. Für Mathematik klickst du in der Textleiste auf ∑ und tippst LaTeX. Es wird direkt in der Zeile gesetzt, in Größe und Farbe des Texts. Drück zweimal Escape, wenn du fertig bist.",
+        "pins": {
+          "box": "Das Textfeld, in das du tippst.",
+          "sigma": "Mathematik in der Zeile (∑) oder in einer eigenen Zeile (∫), als LaTeX getippt.",
+          "math": "Die Mathematik, mit KaTeX gesetzt. Klick darauf, um sie zu ändern."
+        }
+      },
+      "outline": {
+        "title": "Die Minuten in der Gliederung planen",
+        "text": "Schalte das linke Panel auf Gliederung, und der Vortrag wird zu einer Liste seiner Folien. Gib jeder Folie ihre Minuten, und die Gliederung rechnet sie gegen die Länge des Vortrags auf. Die Notizen unter einer Folie gehören dir: Sie ändern die Folie nie und erscheinen nicht, wenn du präsentierst.",
+        "pins": {
+          "tab": "Wechselt zwischen den Folien und der Gliederung.",
+          "length": "Wie lang der Vortrag ist. Der Balken füllt sich, während du die Minuten planst.",
+          "minutes": "Die Minuten für diese Folie.",
+          "note": "Eine Notiz an dich selbst. Enter fügt eine weitere hinzu, und Tab rückt sie unter die darüber ein."
+        }
+      },
+      "theme": {
+        "title": "Das Design jederzeit wechseln",
+        "text": "Design zeigt die Designs neben deiner Folie. Klick auf eines, und jede Folie ändert sich mit. Farben anpassen ändert die Farben des Designs, und die Tabs Text und CSS gehen weiter. Speichere das Ergebnis unter Meine Designs, um es in deinem nächsten Vortrag zu verwenden.",
+        "pins": {
+          "button": "Öffnet und schließt die Designs.",
+          "custom": "Seiten-, Text- und Überschriftenfarben, für diesen Vortrag geändert.",
+          "mine": "Deine eigenen Designs, gespeichert aus einem Vortrag, der dir gefällt."
+        }
+      },
+      "present": {
+        "title": "Notizen hinzufügen, dann präsentieren",
+        "text": "Tippe, was du sagen willst, in den Streifen unter der Folie. Der Pfeil neben Präsentieren bietet die Arten, den Vortrag zu halten: Vollbild, Referentenansicht mit deinen Notizen, Vortrag üben zum Stoppen einer Probe und Live präsentieren, ein Link, dem das Publikum auf eigenen Bildschirmen folgen kann.",
+        "pins": {
+          "notes": "Notizen zu dieser Folie. Nur du siehst sie.",
+          "presenter": "Die Folie in einem Fenster, mit deinen Notizen und einem Timer.",
+          "practice": "Eine Probe, Folie für Folie gegen die geplanten Minuten gestoppt.",
+          "live": "Ein Link für den Saal. Alle sehen die Folie, auf der du bist, und können zurückblättern."
+        }
+      },
+      "speaker-view": {
+        "title": "Den Vortrag in der Referentenansicht halten",
+        "text": "Die Referentenansicht öffnet ein Fenster mit der Folie, deinen Notizen, einem Timer und den kommenden Folien. Bewege dich mit den Pfeiltasten durch den Vortrag oder mit Zurück und Weiter.",
+        "pins": {
+          "notes": "Deine Notizen zur gezeigten Folie.",
+          "timer": "Wie lange du schon sprichst, und die Knöpfe zum Weitergehen.",
+          "upcoming": "Die nächsten Folien."
+        }
+      }
+    },
+    "docs": [
+      "Deine erste Präsentation",
+      "Einen Vortrag gliedern",
+      "Text und Typografie",
+      "Präsentieren und Export"
+    ]
+  },
+  "citations": {
+    "title": "Quellen zitieren",
+    "summary": "Hol eine .bib-Datei herein, zitiere Paper auf deinen Folien und lass Nummerierung und Literaturfolie mitlaufen.",
+    "uses": [
+      "BibTeX",
+      "Zotero",
+      "Zitate",
+      "Literaturfolie"
+    ],
+    "steps": {
+      "import": {
+        "title": "Dein BibTeX hereinholen",
+        "text": "Öffne die Literatur im Menü Werkzeuge. Füge BibTeX-Einträge ein oder lade eine .bib-Datei hoch und klicke dann auf Einträge importieren. Paper, die schon in der Bibliothek sind, werden übersprungen, also schadet es nicht, dieselbe Datei zweimal zu importieren.",
+        "pins": {
+          "tab": "BibTeX importieren: Einträge einfügen oder eine .bib-Datei hochladen.",
+          "paste": "Deine Einträge, als BibTeX.",
+          "import": "Fügt sie der Bibliothek dieses Vortrags hinzu.",
+          "zotero": "Oder verbinde deine Zotero-Bibliothek und importiere daraus."
+        }
+      },
+      "library": {
+        "title": "An der Cursorposition zitieren",
+        "text": "Setz den Cursor dorthin, wo das Zitat hin soll, öffne die Literatur und klicke neben dem Paper auf Zitieren. Die Markierung landet am Cursor, als ein Stück, das sich nur als Ganzes verschieben und löschen lässt.",
+        "pins": {
+          "entry": "Ein Paper in der Bibliothek, mit Autoren, Jahr und BibTeX-Schlüssel.",
+          "cite": "Setzt seine Markierung am Cursor.",
+          "count": "Wie viele Paper der Bibliothek die Folien zitieren."
+        }
+      },
+      "marker": {
+        "title": "Die Nummern halten sich selbst in Ordnung",
+        "text": "Markierungen werden in der Reihenfolge nummeriert, in der der Vortrag zitiert, Folie für Folie und von oben nach unten. Hier wurde Zwicky zuerst zitiert, aber Rubin steht auf der Folie weiter oben, also ist Rubin [1]. Verschieb eine Folie, und die Nummern folgen.",
+        "pins": {
+          "marker": "Die Markierungen, nummeriert in Lesereihenfolge des Vortrags."
+        }
+      },
+      "references": {
+        "title": "Eine Literaturfolie, für dich erstellt",
+        "text": "Sobald der Vortrag ein Paper zitiert, erscheint am Ende eine Literaturfolie. Sie listet nur die Paper, die du zitierst, mit Links zu ihren DOIs, und geht überallhin mit, wo der Vortrag hingeht. Um sie zu ändern, änderst du die Literatur: Die Folie folgt.",
+        "pins": {
+          "thumb": "Die Literaturfolie, immer die letzte.",
+          "slide": "Ihre Vorschau, erstellt aus dem, was die Folien zitieren.",
+          "auto": "Für dich erstellt, also gibt es nichts von Hand zu bearbeiten."
+        }
+      },
+      "style": {
+        "title": "Nummern oder Autor und Jahr",
+        "text": "Der Tab Einstellungen legt fest, wie die Markierungen aussehen, als Nummern oder als Autor und Jahr, und die Reihenfolge der Nummern: wie der Vortrag zitiert oder alphabetisch.",
+        "pins": {
+          "style": "Nummeriert, als [1], oder Autor und Jahr, als (Rubin & Ford, 1970).",
+          "order": "Nummerieren, wie der Vortrag zitiert, oder alphabetisch nach Erstautor."
+        }
+      }
+    },
+    "docs": [
+      "Zitate und Literatur"
+    ]
+  },
+  "present-share": {
+    "title": "Proben, dann teilen",
+    "summary": "Stopp eine Probe gegen deinen Plan, sieh, welche Folien zu lang waren, und schick den Vortrag dann als Link, als Datei oder als Website auf GitHub Pages.",
+    "uses": [
+      "Vortrag üben",
+      "Freigabelink",
+      "Export",
+      "GitHub"
+    ],
+    "steps": {
+      "practice": {
+        "title": "Eine Probe stoppen",
+        "text": "Vortrag üben präsentiert den Vortrag mit einem Timer auf jeder Folie, gemessen an den Minuten, die du in der Gliederung geplant hast. Sprich ihn durch wie im Saal, pausiere, wenn du unterbrochen wirst, und klicke am Ende auf Beenden.",
+        "pins": {
+          "slide": "Die Zeit dieser Folie, gegen die für sie geplanten Minuten.",
+          "talk": "Der Vortrag bis jetzt, und wie weit du dem Plan voraus oder hinterher bist.",
+          "finish": "Beendet den Durchlauf und behält ihn."
+        }
+      },
+      "runs": {
+        "title": "Sehen, wo es zu lang wurde",
+        "text": "Jeder Durchlauf wird beim Vortrag gespeichert: die Zeit jeder Folie gegen ihren Plan, drüber in Orange und drunter in Blau. Aus diesem Lauf planen macht die Zeiten, die du gebraucht hast, zum neuen Plan. Nur du siehst deine Durchläufe; sie werden nicht geteilt oder veröffentlicht.",
+        "pins": {
+          "table": "Geplante und geübte Zeit, Folie für Folie.",
+          "use": "Macht die geübte Zeit jeder Folie zu ihren geplanten Minuten."
+        }
+      },
+      "share": {
+        "title": "Einen Link schicken",
+        "text": "Teilen aktivieren erstellt einen Link, der den Vortrag in jedem Browser öffnet, ohne etwas zu installieren. Soll jemand stattdessen mit dir bearbeiten, lade die Person unter Teilen › Bearbeiter ein.",
+        "pins": {
+          "link": "Der Link. Klick darauf, um ihn zu kopieren.",
+          "stop": "Schaltet den Link endgültig ab. Erneutes Teilen erstellt einen neuen."
+        }
+      },
+      "export": {
+        "title": "Oder eine Datei schicken",
+        "text": "Exportieren speichert den Vortrag als PDF, als PowerPoint-Datei oder als HTML, das wie Parallax präsentiert, mit Schiebereglern und allem. Offline-HTML trägt alles in sich, läuft also ohne Verbindung von einem USB-Stick.",
+        "pins": {
+          "export": "Datei › Exportieren.",
+          "formats": "PDF, PowerPoint, HTML für den Vortrag oder eine Folie, und Offline-HTML."
+        }
+      },
+      "github": {
+        "title": "Oder auf GitHub stellen",
+        "text": "Verbinde einmalig ein Repository, mit einem Token von GitHub. Jeder Push ist ein Commit mit dem HTML des Vortrags, seinem JSON und seinen Abbildungen, sodass du zu jeder Version zurückkehren kannst. Schalte GitHub Pages ein, und der Vortrag hat eine eigene Adresse.",
+        "pins": {
+          "repo": "Das Repository, in das deine Vorträge gehen.",
+          "message": "Was dieser Push ändert, für den Commit.",
+          "push": "Schickt den Vortrag zu GitHub."
+        }
+      }
+    },
+    "docs": [
+      "Präsentieren und Export",
+      "Export und Teilen",
+      "Gemeinsam bearbeiten"
+    ]
+  },
+  "live-polls": {
+    "title": "Dein Publikum befragen",
+    "summary": "Stell eine Frage auf eine Folie, lass den Saal bei Live präsentieren auf dem Handy antworten, gib Wörter und Fragen frei, stell die Antworten grafisch dar, spiel ein Marktspiel und behalte die Ergebnisse.",
+    "uses": [
+      "Publikumsumfragen",
+      "Live präsentieren",
+      "Quiz",
+      "Fragen & Antworten",
+      "Graphen"
+    ],
+    "steps": {
+      "add": {
+        "title": "Eine Umfrage hinzufügen",
+        "text": "Öffne Einfügen in der Werkzeugleiste und wähle unter Interaktiv die Publikumsumfrage, dann die gewünschte Art: eine Umfrage, ein Quiz, Zahl schätzen, eine Bewertung, eine Wortwolke, Fragen & Antworten oder ein Marktspiel. Sie landet auf der aktuellen Folie, bereit zum Ausfüllen. Eine Folie stellt jeweils eine Umfrage.",
+        "pins": {
+          "insert": "Alles andere, was auf eine Folie kann.",
+          "poll": "Publikumsumfrage, unter Interaktiv.",
+          "kinds": "Die Arten von Umfragen."
+        }
+      },
+      "quiz": {
+        "title": "Die Frage schreiben",
+        "text": "Klick auf die Umfrage und schreib im Panel rechts ihre Frage und ihre Antworten, 2 bis 10 davon. Hak Richtig neben einer Antwort an, um die Umfrage zum Quiz zu machen, das die richtige Antwort zeigt, wann du willst.",
+        "pins": {
+          "question": "Die Frage.",
+          "answers": "Die Antworten. Weitere fügst du darunter hinzu.",
+          "correct": "Markiert die richtige Antwort. Hak mehrere an, wenn mehrere richtig sind.",
+          "votes": "Ob die Balken wachsen, während abgestimmt wird, oder warten, bis die Abstimmung endet."
+        }
+      },
+      "kinds": {
+        "title": "Wählen, wie geantwortet wird",
+        "text": "Antworten mit legt fest, was die Handys abfragen: eine deiner Antworten, eine Zahl, eine Bewertung, Wörter, Fragen oder einen Markt. Eine Wortwolke nimmt kurze Begriffe, bis zu fünf pro Person, und zeichnet die häufigen größer. Mit Freigabe erreicht kein Wort den Bildschirm, bevor du es gesehen hast.",
+        "pins": {
+          "kind": "Die Art der Antwort.",
+          "each": "Wie viele Wörter jede Person schicken kann.",
+          "approve": "Hält jedes Wort zurück, bis du es freigibst.",
+          "cloud": "Die Folie, mit Beispielwörtern, bis die echten kommen."
+        }
+      },
+      "branch": {
+        "title": "Das Publikum entscheiden lassen, wohin es geht",
+        "text": "Erstelle die Folien, zu denen du vielleicht springst, hak dann Antworten wählen die nächste Folie an und wähle für jede Antwort eine. Bei Live präsentieren beendet der erste Klick die Abstimmung und markiert den Gewinner, der nächste geht zu dessen Folie. In einem geteilten oder exportierten Vortrag führt ein Klick auf eine Antwort dorthin.",
+        "pins": {
+          "check": "Macht die Antworten zur Wahl einer Folie.",
+          "goes": "Die Folie, zu der jede Antwort führt.",
+          "slide": "Die Umfrage, wie das Publikum sie sieht."
+        }
+      },
+      "start": {
+        "title": "Live präsentieren starten",
+        "text": "Umfragen nehmen bei Live präsentieren Stimmen an, in der gehosteten Version von Parallax. Öffne das Menü neben Präsentieren und wähle Live präsentieren: Der Vortrag öffnet sich in einem neuen Fenster für den Beamer. Die Sitzung läuft, bis du in der roten LIVE-Leiste auf Beenden drückst.",
+        "pins": {
+          "arrow": "Das Menü neben Präsentieren.",
+          "live": "Startet eine Sitzung.",
+          "results": "Was frühere Sitzungen geantwortet haben (der letzte Schritt)."
+        }
+      },
+      "votes": {
+        "title": "Eine Umfrage öffnen, schließen, auflösen",
+        "text": "Geh zur Folie einer Umfrage, und die Abstimmung öffnet sich, mit einem QR-Code, einer kurzen Adresse und einem sechsstelligen Code zum Beitreten. Drück → (oder deinen Presenter), um die Abstimmung zu beenden, und bei einem Quiz noch einmal, um die richtige Antwort zu zeigen. Gehst du zu einer Umfrage zurück, öffnet sie sich wieder, mit den Stimmen, die sie schon hat.",
+        "pins": {
+          "join": "Der QR-Code, die Adresse und der Code.",
+          "badge": "Der Code der Sitzung und wie viele Handys verbunden sind.",
+          "bars": "Die Stimmen für jede Antwort, während sie eintreffen.",
+          "status": "Ob die Abstimmung offen ist und wie viele geantwortet haben."
+        },
+        "tip": "Im kostenlosen Tarif können bis zu 50 Handys pro Sitzung abstimmen. Bezahlte Tarife erlauben 500."
+      },
+      "phones": {
+        "title": "Dein Publikum antwortet auf dem Handy",
+        "text": "Die Leute scannen den Code oder tippen die Adresse ein, ohne App und ohne Konto. Das Handy zeigt die Frage und sonst nichts: Sie tippen auf eine Antwort oder geben eine Zahl oder Wörter ein und können sie ändern, bis die Abstimmung endet. Die Stimmen sind anonym.",
+        "pins": {
+          "options": "Eine Quizfrage: Ein Tipp beantwortet sie.",
+          "sent": "Zeigt, dass die Antwort angekommen ist.",
+          "number": "Zahl schätzen: eintippen und abschicken."
+        }
+      },
+      "review": {
+        "title": "Fragen annehmen und freigeben, was erscheint",
+        "text": "Mit Fragen & Antworten auf irgendeiner Folie können Handys ab Beginn der Sitzung Fragen stellen und die der anderen hochvoten, und die Folie listet die meistgevoteten zuerst. Prüfen in der LIVE-Leiste öffnet deine Seite für Wörter und Fragen: Scanne ihren QR-Code mit deinem eigenen Handy oder öffne sie auf einem Bildschirm, den das Publikum nicht sieht.",
+        "pins": {
+          "ask": "Eine Frage von einem Handy, jederzeit geschickt.",
+          "waiting": "Sie wartet, bis du sie freigibst.",
+          "approve": "Auf deiner Seite: freigeben oder ausblenden.",
+          "answered": "Nimmt eine beantwortete Frage von der Folie."
+        },
+        "tip": "Jeder mit dem Link zur Prüfseite kann Wörter und Fragen freigeben, also behalte ihn für dich."
+      },
+      "graph": {
+        "title": "Die Antworten grafisch darstellen",
+        "text": "Wähle eine Zahlenumfrage aus und dann Graph der Antworten hinzufügen, oder füge in einem beliebigen Graphen eine Umfrage als + Daten hinzu. Der Graph füllt sich, während die Leute antworten. Frag, wie viel jede Person höchstens zahlen würde, und er zeichnet die Nachfragekurve deines Publikums, bereit zum Vergleich mit einem Modell.",
+        "pins": {
+          "price": "Jeder Preis, den jemand genannt hat.",
+          "curve": "Die Nachfragekurve des Kurses.",
+          "count": "Wie viele mindestens so viel zahlen würden."
+        }
+      },
+      "market": {
+        "title": "Einen Markt spielen",
+        "text": "Ein Marktspiel macht Handys zu Käufern, jeder mit einem privaten Wert, und Verkäufern, jeder mit privaten Kosten, und jeder schickt ein Angebot. Der erste Klick bringt sie zu einem Preis zusammen, über Angebot und Nachfrage, die ihre Gebote ergeben. Der nächste enthüllt die wahren Werte und Kosten und das Gleichgewicht, das daraus folgt.",
+        "pins": {
+          "key": "Was jede Linie ist.",
+          "price": "Der Preis, den der Markt erreicht hat.",
+          "equilibrium": "Wo sich die wahren Werte und Kosten treffen.",
+          "status": "Die abgeschlossenen Geschäfte und der Anteil an den möglichen Gewinnen."
+        },
+        "tip": "Dupliziere die Folie für eine weitere Runde: Alle bekommen eine neue Rolle."
+      },
+      "results": {
+        "title": "Die Ergebnisse behalten",
+        "text": "Umfrageergebnisse listet jede Sitzung der letzten 30 Tage mit dem, was geantwortet und gefragt wurde. CSV herunterladen speichert die Antworten einer Sitzung als Tabelle, eine Zeile pro Antwort, ohne Hinweis darauf, wer sie gegeben hat. Sitzungen werden nach 30 Tagen gelöscht, also speichere, was du behalten willst.",
+        "pins": {
+          "sessions": "Jede Live-Sitzung dieses Vortrags.",
+          "answers": "Wie der Saal geantwortet hat.",
+          "csv": "Speichert die Antworten der Sitzung als Datei."
+        }
+      }
+    },
+    "docs": [
+      "Publikumsumfragen",
+      "Präsentieren"
+    ]
+  },
+  "custom-themes": {
+    "title": "Ein Design zu deinem eigenen machen",
+    "summary": "Ändere Farben, Schriften und Textgrößen eines Designs, gestalte die Folien mit eigenem CSS und speichere das Ergebnis als Design für deinen nächsten Vortrag.",
+    "uses": [
+      "Designs",
+      "Farben",
+      "Schriften",
+      "CSS",
+      "Meine Designs"
+    ],
+    "steps": {
+      "colors": {
+        "title": "Mit einem Design beginnen, dann seine Farben ändern",
+        "text": "Klick auf Design und wähle das, was dem Gewünschten am nächsten kommt; hier ist es Simple. Öffne Farben anpassen, um Seiten-, Text-, Überschriften- und Linkfarbe für diese Präsentation zu ändern. Die Akzentfarbe erscheint nirgends von selbst: Sie ist für dein CSS da.",
+        "pins": {
+          "tabs": "Farben, Text und CSS: die drei Ebenen des Looks einer Präsentation.",
+          "colors": "Die eigenen Farben dieser Präsentation, über denen des Designs. Der Pfeil daneben setzt eine zurück.",
+          "accent": "Der Akzent, den CSS-Regeln als var(--px-accent) nutzen können."
+        }
+      },
+      "text": {
+        "title": "Schriften und Größen festlegen",
+        "text": "Der Tab Text legt die Größe der Überschriften und des Fließtexts jeder Folie fest und die Schriften, in denen sie gesetzt sind. Das Muster oben zeigt das Ergebnis, bevor du dir eine Folie ansiehst. Text, dem du von Hand eine Größe gegeben hast, behält sie.",
+        "pins": {
+          "specimen": "Ein Muster der Überschriften und des Fließtexts, wie sie aussehen werden.",
+          "sizes": "Größen in Folienpixeln: Abschnittsüberschriften, Folientitel, Spaltenüberschriften und Fließtext.",
+          "fonts": "Eine Schrift für den Fließtext und eine für Überschriften, und wie fett Überschriften sind."
+        }
+      },
+      "css": {
+        "title": "CSS für die Folien schreiben",
+        "text": "Der Tab CSS ist ein Stylesheet für die Folien dieser Präsentation. Es ändert die Folie, während du tippst, und geht mit, wenn du präsentierst, teilst oder ein PDF exportierst. Mit einem Beispiel beginnen fügt drei Regeln ein: eine Linie unter Folientiteln, eckige Aufzählungszeichen und Abschnittsüberschriften auf der Akzentfarbe.",
+        "pins": {
+          "css": "Das Stylesheet der Präsentation. Regeln gelten nur innerhalb der Folien.",
+          "title": "Ein Folientitel mit der ersten Regel: eine Linie in der Akzentfarbe.",
+          "hooks": "Was eine Regel ansprechen kann: jede Folie, ein Layout, Textfelder, Platzhalter und die Farben der Folie."
+        }
+      },
+      "section": {
+        "title": "Ein Layout gestalten",
+        "text": "Jede Folie trägt den Namen ihres Layouts, also kann eine Regel eine Art von Folie gestalten. Hier setzt [data-layout=section-header] Abschnittsüberschriften auf die Akzentfarbe, in Weiß. Die Seitenfarbe einer Folie wird an der Folie selbst gesetzt, also braucht eine Hintergrundregel !important.",
+        "pins": {
+          "slide": "Eine Abschnittsüberschrift, gestaltet von der Regel für ihr Layout.",
+          "rule": "Die Regel: .px-slide[data-layout=section-header]."
+        }
+      },
+      "save": {
+        "title": "Als Design speichern",
+        "text": "Das + neben Meine Designs speichert den Look der Präsentation, also Design, Farben, Schriften, Größen und CSS, unter einem Namen. Klick in einer anderen Präsentation darauf, um ihn dort zu verwenden. Exportieren speichert ein Design als Datei zum Weitergeben; Importieren holt eines herein.",
+        "pins": {
+          "save": "Speichert den Look dieser Präsentation als Design.",
+          "saved": "Dein Design, bereit für deine anderen Präsentationen. Der Haken zeigt, dass diese Präsentation es verwendet.",
+          "files": "Ein Design aus einer Datei importieren oder das dieser Präsentation exportieren."
+        }
+      }
+    },
+    "docs": [
+      "Designs",
+      "Text und Typografie"
+    ]
+  },
+  "collaborators": {
+    "title": "Mitarbeitende einladen",
+    "summary": "Schick einen Einladungslink, bearbeitet den Vortrag gemeinsam und seht, wer wo ist, und entferne Bearbeiter, wenn ihr fertig seid. Oder gib einer KI-Chat-App einen eigenen Link.",
+    "uses": [
+      "Einladungslink",
+      "Live-Bearbeitung",
+      "Bearbeiter",
+      "KI-Mitarbeiter"
+    ],
+    "steps": {
+      "share-menu": {
+        "title": "Die Bearbeiter öffnen",
+        "text": "Teilen, neben Präsentieren, bietet drei Wege, Leute hereinzulassen. Ein Freigabelink lässt jeden den Vortrag ansehen. Bearbeiter ist für Leute, die ihn mit dir ändern. Ein KI-Mitarbeiter-Link ist für eine KI-Chat-App.",
+        "pins": {
+          "share": "Teilen, oben rechts im Editor.",
+          "editors": "Wer den Vortrag bearbeitet, und der Link, der dazu einlädt.",
+          "ai": "Ein Link für Claude, ChatGPT oder eine andere KI-Chat-App (der letzte Schritt)."
+        }
+      },
+      "invite-link": {
+        "title": "Den Einladungslink einschalten und verschicken",
+        "text": "Klick auf Einladungslink einschalten, dann auf Kopieren, und schick den Link per E-Mail oder Chat. Jeder, der ihn angemeldet öffnet, kann den Vortrag bearbeiten. Ihre Uploads zählen zu deinem Speicher, und das Löschen des Vortrags, Freigabelinks, Live-Präsentieren und GitHub bleiben bei dir.",
+        "pins": {
+          "link": "Der Einladungslink.",
+          "copy": "Kopiert ihn zum Verschicken.",
+          "new": "Ersetzt den Link, falls er irgendwo gelandet ist, wo er nicht hingehört. Der alte funktioniert dann nicht mehr.",
+          "off": "Der Link funktioniert für niemand Neuen mehr. Wer schon beigetreten ist, bleibt."
+        }
+      },
+      "accept": {
+        "title": "Sie nehmen an",
+        "text": "Wer den Link öffnet, meldet sich an, falls nötig, und sieht, wessen Vortrag es ist. Annehmen und öffnen macht die Person zum Bearbeiter und bringt sie direkt in den Editor.",
+        "pins": {
+          "who": "Wer eingeladen hat, und wozu.",
+          "accept": "Macht sie zum Bearbeiter und öffnet den Vortrag."
+        }
+      },
+      "shared": {
+        "title": "Er steht auf ihrem Dashboard",
+        "text": "Von da an steht der Vortrag auf ihrem Dashboard, unter Mit dir geteilt, mit dem Namen des Eigentümers. Wenn sie damit fertig sind, nimmt Verlassen ihn weg.",
+        "pins": {
+          "section": "Präsentationen, zu deren Bearbeitung andere sie eingeladen haben.",
+          "owner": "Wessen Vortrag es ist.",
+          "leave": "Verlassen: nicht mehr bearbeiten und vom Dashboard nehmen."
+        }
+      },
+      "together": {
+        "title": "Gleichzeitig bearbeiten",
+        "text": "Alle, die bearbeiten, sehen die Änderungen der anderen, während sie entstehen, und es gibt nichts zu speichern: Gespeichert neben dem Titel heißt, dass alle deine Änderungen haben. Der Editor zeigt, wer da ist und wo: ein Bild für jede Person beim Titel, ein Punkt in ihrer Farbe auf ihrer Folie und ein Umriss um das, was sie ausgewählt hat.",
+        "pins": {
+          "avatars": "Wer sonst noch bearbeitet. Klick auf jemanden, um zu seiner Folie zu gehen.",
+          "selected": "Was Sam ausgewählt hat, umrandet in Sams Farbe.",
+          "editing": "Maya tippt in diesem Feld, also bleibt es für alle anderen gesperrt, bis Maya fertig ist.",
+          "dot": "Claude, ein KI-Mitarbeiter, bei der Arbeit an Folie 5."
+        },
+        "tip": "Rückgängig nimmt nur deine eigenen Änderungen zurück, nie die von anderen."
+      },
+      "people": {
+        "title": "Sehen, wer bearbeitet, und jemanden entfernen",
+        "text": "Bearbeiter listet alle, die den Vortrag bearbeiten können. Wenn die Arbeit getan ist, entferne die Beigetretenen und schalte dann den Link aus oder erstelle einen neuen: Solange der alte Link funktioniert, kann jeder damit wieder beitreten.",
+        "pins": {
+          "owner": "Du, der Eigentümer.",
+          "editor": "Jemand, der über den Link beigetreten ist.",
+          "remove": "Entfernt die Person, sodass sie den Vortrag nicht mehr öffnen kann."
+        }
+      },
+      "ai": {
+        "title": "Oder eine KI einladen",
+        "text": "Mit einem KI-Mitarbeiter-Link kann eine KI-Chat-App wie Claude oder ChatGPT den Vortrag lesen und ändern, während du mit ihr sprichst: „straffe Folie 4“, „was fehlt?“. Füge den Link in der App als Connector hinzu. Die KI erscheint wie ein weiterer Bearbeiter, und vor jeder Sitzung wird eine Version gespeichert, sodass du ihre Änderungen über den Verlauf rückgängig machen kannst.",
+        "pins": {
+          "name": "Der Name, unter dem sie im Editor erscheint.",
+          "lasts": "Wie lange der Link funktioniert: 7, 30 oder 90 Tage oder bis du ihn widerrufst.",
+          "make": "Erstellt den Link. Kopier ihn gleich: Er wird nicht noch einmal angezeigt."
+        }
+      }
+    },
+    "docs": [
+      "Gemeinsam bearbeiten",
+      "KI-Mitarbeiter"
+    ]
+  },
+  "plot-import": {
+    "title": "Eine matplotlib-Abbildung hereinholen",
+    "summary": "Importiere eine aus matplotlib als SVG oder PDF gespeicherte Abbildung, lass ihre Ebenen Schritt für Schritt erscheinen, pass sie an eine dunkle Folie an und beschrifte ihre Daten. Oder mach daraus einen Live-Graphen.",
+    "uses": [
+      "matplotlib",
+      "SVG",
+      "PDF",
+      "Schritte",
+      "Anmerkungen",
+      "Graphen"
+    ],
+    "steps": {
+      "charts": {
+        "title": "Den Plot-Import öffnen",
+        "text": "Speichere die Abbildung in matplotlib mit savefig als .svg oder .pdf, nicht als PNG: Eine Vektordatei enthält noch ihre Daten. Wähle dann unter Diagramme Plot aus SVG/PDF und die Datei. Das gibt es auch unter Einfügen › Diagramme in der Menüleiste. Du kannst die Datei auch auf eine Folie ziehen und in ihrem Rechtsklickmenü Abbildungsebenen bearbeiten… wählen.",
+        "pins": {
+          "charts": "Diagramme: Graphen, Diagramme und aus Dateien geholte Abbildungen.",
+          "plot": "Liest eine als SVG oder PDF gespeicherte matplotlib-Abbildung."
+        }
+      },
+      "read": {
+        "title": "Sehen, was gelesen wurde",
+        "text": "Die Abbildung wird in deinem Browser gelesen, und nichts wird hochgeladen, bis du sie einfügst. Der Dialog zeigt die Abbildung mit den gefundenen Achsen umrandet, darunter ihre Skalen und Bereiche, und die gefundenen Ebenen, benannt nach der Legende der Abbildung.",
+        "pins": {
+          "axes": "Die gelesenen Achsen, auf der Abbildung umrandet.",
+          "modes": "Die eigene Zeichnung von matplotlib behalten oder die Daten als Parallax-Graph neu aufbauen (der letzte Schritt).",
+          "layers": "Jede Ebene: eine Linie, eine Menge von Punkten oder Balken, mit Fehlerbalken und Legendeneintrag."
+        }
+      },
+      "steps": {
+        "title": "Wählen, wann jede Ebene erscheint",
+        "text": "Eine Ebene kann mit der Folie erscheinen oder bei einem späteren Schritt, während du dich durch den Vortrag klickst. Hier kommen zuerst die Messungen, dann das, was Sterne und Gas allein ergäben, dann der Fit mit einem dunklen Halo. Benenn eine Ebene um, und ihr Legendeneintrag zieht mit. Nimm den Haken bei einer Ebene weg, um sie wegzulassen.",
+        "pins": {
+          "name": "Der Name der Ebene, wie der Editor sie anzeigt.",
+          "appears": "Der Schritt, bei dem sie erscheint, oder Mit der Folie.",
+          "leaves": "Der Schritt, bei dem sie verschwindet, falls sie nicht bis zum Ende bleiben soll.",
+          "order": "Eine pro Schritt bringt die Ebenen in der Reihenfolge der Legende. Alle auf einmal zeigt sie zusammen."
+        }
+      },
+      "look": {
+        "title": "An die Folie anpassen",
+        "text": "Auf einer dunklen Folie schaltest du Transparenter Hintergrund ein, damit die Folie durchscheint, und stellst Achsen und Text auf Dunkel, für weiße Ticks, Achsenlinien und Beschriftungen. Ebenen behalten ihre eigenen Farben, also klick auf das Farbfeld einer schwarzen Ebene, um sie weiß zu zeichnen. Titel und Achsenbeschriftungen lassen sich für den Vortrag umformulieren. Die Vorschau zeigt die Abbildung so, wie sie aussehen wird.",
+        "pins": {
+          "clear": "Lässt das Weiß hinter der Abbildung weg, wie savefig(transparent=True).",
+          "dark": "Weißer Text und weiße Linien, für eine dunkle Folie.",
+          "color": "Die Farbe einer Ebene: ihre Marker, Fehlerbalken und ihr Legendeneintrag. ↺ stellt sie wieder her.",
+          "words": "Ein Titel oder eine Beschriftung, umformuliert und neu in der Schrift von matplotlib gezeichnet."
+        }
+      },
+      "annotate": {
+        "title": "Auf die Daten zeigen",
+        "text": "Wähle + Pfeil und klick auf einen Punkt der Abbildung: Der Pfeil rastet am nächsten Datenpunkt ein. Tippe den Text und zieh ihn an eine freie Stelle. Ein Ring kreist einen Punkt ein, ein Kasten markiert einen Bereich. Jede Anmerkung bekommt einen eigenen Schritt, anfangs nach den Ebenen.",
+        "pins": {
+          "arrow": "Text mit einem Pfeil zu einem Punkt. Ring und Kasten stehen daneben.",
+          "note": "Die Anmerkung, an ihren Punkt in den Daten geheftet.",
+          "row": "Ihr Text, worauf sie zeigt, und die Schritte, bei denen sie kommt und geht."
+        }
+      },
+      "slide": {
+        "title": "Auf der Folie, Schritt für Schritt",
+        "text": "Die Abbildung kommt als Gruppe von Bildern auf die Folie, eines pro Ebene, jedes bis zu seinem Schritt verborgen. Beim Öffnen zeigt die Folie, wie sie beginnt: nur die Messungen. Die Datei wird mit der Abbildung gespeichert, sodass du jederzeit über das Rechtsklickmenü der Abbildung Ebenen umbenennen oder ihre Schritte, Farben und ihren Look ändern kannst.",
+        "pins": {
+          "figure": "Die Abbildung: ihre Ebenen in einer Gruppe gestapelt, die Anmerkungen als Text und Pfeile.",
+          "edit": "Öffnet denselben Dialog wieder, um die Ebenen zu ändern."
+        }
+      },
+      "graph": {
+        "title": "Oder einen Graphen ihrer Daten erstellen",
+        "text": "Wähle Einen Graphen ihrer Daten erstellen, und die Daten der Ebenen kommen in einen mit dem Vortrag verknüpften Datensatz, dargestellt von einem Parallax-Graphen im Look der Präsentation. Du kannst darauf zeigen, ihn umgestalten und ändern wie jeden anderen Graphen.",
+        "pins": {
+          "mode": "Ein Live-Graph statt der Zeichnung von matplotlib.",
+          "fidelity": "Exakt: Punkte und Balken dort, wo die Datei sie hinsetzt. Wie gezeichnet: Linien durch die Punkte, mit denen matplotlib sie gezeichnet hat.",
+          "dataset": "Wohin die Daten gehen: ein Datensatz, benannt nach der Datei."
+        }
+      },
+      "graph-slide": {
+        "title": "Ein Graph im Look der Präsentation",
+        "text": "Der Graph nutzt die Schriften der Präsentation und die Farben der Abbildung, und seine Ebenen kommen weiterhin Schritt für Schritt. Graph bearbeiten… ändert alles andere, und beim Präsentieren kannst du verschieben, zoomen und mit der Maus über eine Kurve fahren, um ihre Werte abzulesen.",
+        "pins": {
+          "graph": "Ein Parallax-Graph der Daten der Abbildung."
+        }
+      }
+    },
+    "docs": [
+      "Eine matplotlib-Abbildung importieren",
+      "KI-Agenten (import_plot)"
+    ]
+  }
+}

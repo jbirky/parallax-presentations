@@ -25,4 +25,9 @@ export default mergeConfig(base, {
       '@hocuspocus/provider': path.join(here, 'live-stub.js'),
     },
   },
+  // Turns on the i18n provider's window.__parallaxLocale, for capture.py
+  // --lang to switch the editor's language between a step's shots
+  define: {
+    'import.meta.env.VITE_CAPTURE': JSON.stringify('1'),
+  },
 })
