@@ -181,8 +181,12 @@ describe('AI collaborator links', { skip }, () => {
     assert.equal(list.status, 200, JSON.stringify(list.body))
     const tools = Object.fromEntries(list.body.result.tools.map(tool => [tool.name, tool]))
     assert.deepEqual(Object.keys(tools).sort(), ['add_dataset', 'add_element', 'add_image', 'add_slide', 'apply_edits', 'check_deck', 'deck_preview', 'delete_element', 'delete_slide', 'get_deck', 'get_element_guide',
-      'get_slide', 'get_theme', 'import_beamer', 'import_plot', 'list_datasets', 'move_slide', 'render_deck', 'render_slide', 'request_upload', 'show_deck', 'update_deck', 'update_element', 'update_outline', 'update_slide'])
-    for (const name of ['get_deck', 'get_slide', 'get_theme', 'render_slide', 'render_deck', 'check_deck', 'list_datasets', 'get_element_guide', 'show_deck', 'deck_preview']) assert.equal(tools[name].annotations.readOnlyHint, true)
+      'get_slide', 'get_theme', 'get_translatable', 'import_beamer', 'import_plot', 'list_datasets', 'list_languages', 'move_slide', 'render_deck', 'render_slide', 'request_upload', 'set_translations', 'show_deck', 'update_deck', 'update_element', 'update_outline', 'update_slide'])
+    for (const name of ['get_deck', 'get_slide', 'get_theme', 'render_slide', 'render_deck', 'check_deck', 'list_datasets', 'get_element_guide', 'show_deck', 'deck_preview', 'list_languages', 'get_translatable']) assert.equal(tools[name].annotations.readOnlyHint, true)
+    assert.equal(tools.set_translations.annotations.readOnlyHint, false)
+    assert.deepEqual(tools.set_translations.inputSchema.required, ['lang', 'items'])
+    assert.ok(tools.update_deck.inputSchema.properties.languages)
+    assert.ok(tools.check_deck.inputSchema.properties.lang)
     assert.ok(tools.add_element.inputSchema.properties.type.enum.includes('circuit'))
     assert.match(toolText(await callTool(secret, 'get_element_guide')), /- \*\*graph\*\* \(Graph\)/)
     assert.match(toolText(await callTool(secret, 'get_element_guide', { type: 'circuit' })), /^# Circuit diagram \(type "circuit"\)[\s\S]*Templates \("template": key, with spec to change it\): lamp \(Switch and lamp\)/)
@@ -450,6 +454,51 @@ describe('AI collaborator links', { skip }, () => {
     } finally {
       Object.assign(thumbnails, real)
     }
+  })
+
+  it('translates the deck: lists texts, writes them live as one change, and checks them', async () => {
+    const owner = t.user('owner13c')
+    const id = await createDeck(owner, 'Translated talk', { slides: SLIDES, lang: 'en' })
+    const secret = secretOf((await makeLink(owner, id)).body.url)
+    const live = await openLive(owner, id)
+    assert.match(toolText(await callTool(secret, 'list_languages')), /is written in en\.\n\nIt has no translations yet/)
+    const none = await callTool(secret, 'get_translatable', { lang: 'es' })
+    assert.equal(none.body.result.isError, true)
+    assert.match(toolText(none), /isn't translated into "es"/)
+
+    // Writing the first ones adds the language, saving one version first
+    const head = 'sslide-c.el-hea:content'
+    const first = await callTool(secret, 'set_translations', { lang: 'es', items: [
+      { id: 'deck:title', text: 'Charla traducida' },
+      { id: head, text: '## La frecuencia de corte' },
+      { id: 'sslide-c.el-bod:content', text: '- Es [@smith2020]' },
+    ] })
+    assert.equal(first.body.result.isError, undefined, toolText(first))
+    assert.match(toolText(first), /^Wrote 2 translations into es as drafts/)
+    assert.match(toolText(first), /Added es to the presentation's languages/)
+    assert.match(toolText(first), /`sslide-c.el-bod:content`: it has 0 math spans/)
+    assert.match(toolText(first), /a version named "Before Claude's edits" was saved/)
+    await until(() => live.deck().slides[1].elements[0].i18n?.es, 'the translation to reach the open editor')
+    assert.deepEqual(live.deck().languages, ['es'])
+    assert.equal(live.deck().slides[1].elements[0].i18n.es.content.t, '<h2>La frecuencia de corte</h2>')
+
+    const listed = toolText(await callTool(secret, 'get_translatable', { lang: 'es' }))
+    assert.match(listed, /\{"id":"sslide-c.el-bod:content","kind":"html","type":"text","status":"missing","source":"- It is \$f_c = 1\/2\\\\pi RC\$\\n- As shown\[@smith2020\]"\}/)
+    assert.doesNotMatch(listed, /el-hea/)
+    const second = await callTool(secret, 'set_translations', { lang: 'es', items: [{ id: head, confirm: true }] })
+    assert.doesNotMatch(toolText(second), /version/)
+    const versions = (await call(owner, 'GET', `/api/presentations/${id}/snapshots`)).body
+    assert.deepEqual(versions.map(v => v.name), ["Before Claude's edits"])
+    assert.match(toolText(await callTool(secret, 'list_languages')), /- es: \d+ texts: 1 current, 1 draft/)
+    assert.match(toolText(await callTool(secret, 'check_deck', { lang: 'es' })), / in es\. These checks[\s\S]*In es, of \d+ texts: \d+ missing/)
+    assert.equal((await callTool(secret, 'check_deck', { lang: 'de' })).body.result.isError, true)
+    assert.equal((await callTool(secret, 'set_translations', { lang: 'en', items: [{ id: head, text: 'x' }] })).body.result.isError, true)
+
+    // Removing the language removes its translations
+    const removed = await callTool(secret, 'update_deck', { languages: [] })
+    assert.match(toolText(removed), /languages: removed es, with their translations/)
+    await until(() => !live.deck().languages?.length, 'the language to go from the open editor')
+    assert.equal(live.deck().slides[1].elements[0].i18n, undefined)
   })
 
   it('lists the datasets linked to the deck, with their columns and first rows', async () => {

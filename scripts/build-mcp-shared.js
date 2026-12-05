@@ -48,7 +48,7 @@ const SOURCES = {
   'client/src/utils/opticsDiagram.js': ['OPTICS_FIELDS', 'OPTICS_TEMPLATES', 'opticsModel', 'opticsFromTemplate', 'opticsBox', 'opticsReadout', 'opticsStepCount'],
   'client/src/utils/ganttChart.js': ['GANTT_FIELDS', 'GANTT_TEMPLATES', 'parseGantt', 'ganttModel', 'ganttBox', 'ganttStepCount'],
   'client/src/utils/chartData.js': ['CHART_FIELDS', 'CHART_TEMPLATES', 'parseChart', 'chartModel', 'chartBox', 'chartStepCount', 'layoutChart'],
-  'client/src/utils/musicNotation.js': ['MUSIC_FIELDS', 'MUSIC_TEMPLATES', 'musicModel', 'musicBox', 'musicStepCount', 'musicProblem', 'layoutMusic'],
+  'client/src/utils/musicNotation.js': ['MUSIC_FIELDS', 'MUSIC_TEMPLATES', 'parseMusic', 'musicModel', 'musicBox', 'musicStepCount', 'musicProblem', 'layoutMusic'],
   'client/src/utils/imageViewer.js': ['VIEWER_FIELDS', 'VIEWER_MODES', 'viewerModel', 'viewerBox', 'MAX_VIEWS'],
   'client/src/utils/geometryDiagram.js': ['GEOMETRY_FIELDS', 'GEOMETRY_SIZE', 'GEOMETRY_TEMPLATES', 'geometryModel', 'geometryFromTemplate', 'fitView', 'stepsPerLine'],
   'client/src/utils/geometryEngine.js': ['GEO'],

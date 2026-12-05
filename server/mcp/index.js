@@ -37,6 +37,7 @@ const thumbnails = require('../services/slide-thumbnail')
 const { datasetList } = require('./datasets')
 const guides = require('./guides')
 const review = require('./review')
+const translate = require('./translate')
 const images = require('./images')
 const plots = require('./plots')
 const shared = require('./shared')
@@ -54,6 +55,7 @@ const INSTRUCTIONS = [
   'Fill slides through their layouts: add_slide takes a layout with its title, subtitle and body, and update_slide changes them. Text in a layout\'s placeholders shrinks to fit, so it needs no positions. add_element and update_element are for anything else.',
   'Text is Markdown, with $…$ for math and [@key] for citations. apply_edits makes several changes at once, all or nothing. import_beamer turns LaTeX Beamer source into slides.',
   'get_theme shows the presentation\'s theme, and what its stylesheet can target; update_deck gives it a theme, text styles, colors of its own (themeColors) and a stylesheet (themeCss), scoped to its slides.',
+  'To translate a presentation: list_languages shows its languages, get_translatable lists texts to translate into one, set_translations writes them (as drafts for the author to review), and check_deck and render_slide take lang to check the result.',
   'show_deck shows the presentation to the person in the chat, live, in apps that show MCP Apps (claude.ai and ChatGPT among them): call it once when you start changing it, so they can watch your changes land, and it tells you which slide they\'re looking at.',
   'Before your first change in a while, a version of the presentation is saved, so the person can undo your changes from History. A text box someone is typing in is theirs until they finish: if a change is refused for that, try again later or work elsewhere.',
   'Besides text boxes and shapes, add_element adds graphs, bar, line, waterfall and pie charts, equations, tables, code, LaTeX (TikZ), timelines, image viewers (deep zoom, and two pictures compared), audience polls, HTML embeds (your own HTML and JavaScript, such as a JSXGraph or D3 plot) and diagrams (circuit, Feynman, logic, free-body, Venn, timing, Gantt, ray, geometry), music notation, the periodic table and spherical harmonics: read the type\'s guide with get_element_guide first, then check the slide with render_slide. add_image adds a picture from a public https URL, as base64, or from a file sent with request_upload. add_dataset adds data (CSV, TSV, JSON) for graphs to plot. import_plot turns a figure saved from matplotlib (SVG or PDF) into a live Graph of its data, layer by layer. Video, molecules and plugins can\'t be added yet: describe those to the person, who can add them in the editor.',
@@ -162,6 +164,73 @@ const RENDER_SLIDE_INPUT = ({
   properties: { ...SLIDE_INPUT.properties, lang: LANG_INPUT },
 })
 
+const CHECK_INPUT = ({
+  type: 'object',
+  properties: {
+    lang: { ...LANG_INPUT, description: "Check the presentation as it reads in one of its translations, as a code such as es or pt-BR: the same checks, plus text boxes whose translated text likely no longer fits. Leave out for the language it's written in." },
+  },
+  additionalProperties: false,
+})
+
+// The translation tools' inputs (translate.js)
+const TARGET_LANG = { type: 'string', minLength: 2, maxLength: 35, description: 'The language to translate into, as a BCP 47 code such as es, fr, pt-BR or zh-Hant' }
+const TRANSLATABLE_INPUT = ({
+  type: 'object',
+  properties: {
+    lang: { ...TARGET_LANG, description: 'One of the languages the presentation is translated into (list_languages names them)' },
+    status: {
+      type: 'array', minItems: 1, maxItems: 4, items: { type: 'string', enum: translate.STATUSES },
+      description: 'Which texts: missing (not translated), stale (translated from source text that has changed since), draft (machine translations not yet reviewed), current. Missing and stale when left out.',
+    },
+    slides: {
+      description: 'Only these slides: a number, a range such as "3-7", a list such as "1,4,9-11", or a list of numbers and ids from get_deck. Every slide (and the presentation\'s own title) when left out.',
+      anyOf: [{ type: 'integer', minimum: 1 }, { type: 'string', minLength: 1, maxLength: 200 }, { type: 'array', maxItems: 200, items: { anyOf: [{ type: 'integer', minimum: 1 }, { type: 'string', minLength: 1, maxLength: 100 }] } }],
+    },
+    limit: { type: 'integer', minimum: 1, maximum: translate.MAX_LIMIT, description: `At most this many texts (${translate.DEFAULT_LIMIT} when left out)` },
+    cursor: { type: 'string', maxLength: 300, description: 'From an earlier answer\'s "More" line: the texts after it' },
+  },
+  required: ['lang'],
+  additionalProperties: false,
+})
+const BOX_INPUT = {
+  anyOf: [{
+    type: 'object',
+    additionalProperties: false,
+    properties: {
+      x: { type: 'number', description: 'Left edge in pixels on the 960×540 slide' },
+      y: { type: 'number', description: 'Top edge in pixels' },
+      width: { type: 'number', description: 'Width in pixels' },
+      height: { type: 'number', description: 'Height in pixels' },
+    },
+  }, { type: 'null' }],
+  description: 'Where the element sits in this language, for translated text that needs more room (the source language keeps its own box); only the fields given change, and null removes it. With an element id alone (s<slide>.<element>), or with one of its texts\' ids.',
+}
+const SET_TRANSLATIONS_INPUT = ({
+  type: 'object',
+  properties: {
+    lang: { ...TARGET_LANG, description: 'The language these translations are in, as a BCP 47 code such as es, fr, pt-BR or zh-Hant. A language the presentation isn\'t translated into yet is added; its own language is refused.' },
+    items: {
+      type: 'array', minItems: 1, maxItems: translate.MAX_ITEMS,
+      description: 'The translations: each { id, text } with id from get_translatable; or { id, confirm: true } to mark a translation reviewed (and current, if its source changed but it still fits), { id, remove: true } to delete one, or { id, box } to give an element a box of its own in this language.',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          id: { type: 'string', minLength: 1, maxLength: 300, description: 'The text\'s id from get_translatable, such as s1a2b3c.9f8e7d:content' },
+          text: { type: 'string', maxLength: 20000, description: 'The translation: Markdown for kind html (with the source\'s $…$ math and [@key] citations), the whole source for kind dsl, plain text otherwise' },
+          confirm: { type: 'boolean', description: 'true: mark its translation reviewed, as is' },
+          remove: { type: 'boolean', description: 'true: delete its translation' },
+          box: BOX_INPUT,
+        },
+        required: ['id'],
+      },
+    },
+    draft: { type: 'boolean', description: 'Mark what is written as drafts for the author to review (true, the default, for machine translation). false only when a person gave you the wording.' },
+  },
+  required: ['lang', 'items'],
+  additionalProperties: false,
+})
+
 const SHOW_INPUT_SLIDE = {
   description: 'A slide to open at: its number as shown (1 is the first) or its id from get_deck. Leave out to open at the first slide.',
   anyOf: [{ type: 'integer', minimum: 1 }, { type: 'string', minLength: 1, maxLength: 100 }],
@@ -219,7 +288,7 @@ const goneOf = link => link.gone || GONE
 // The write tools: one per operation in edits.js, and apply_edits for
 // several at once
 const WRITE_TOOLS = [
-  ['update_deck', 'Change the presentation', "Change the presentation's title, theme, font, text styles (the size of every slide's titles, headings and body text, and the headings' font and weight), its own colors over the theme's (themeColors), its stylesheet (themeCss, scoped to its slides: read get_theme first), default transition, planned talk length, or the language its content is written in (lang)."],
+  ['update_deck', 'Change the presentation', "Change the presentation's title, theme, font, text styles (the size of every slide's titles, headings and body text, and the headings' font and weight), its own colors over the theme's (themeColors), its stylesheet (themeCss, scoped to its slides: read get_theme first), default transition, planned talk length, the language its content is written in (lang), or the languages it is translated into (languages: removing one deletes its translations)."],
   ['add_slide', 'Add a slide', `Add a slide in a layout, with its placeholders filled: title, subtitle and body as Markdown. It goes after the slide you name (0 for first), or at the end. Layouts and their placeholders: ${LAYOUT_LIST}.`],
   ['update_slide', 'Change a slide', "Change a slide: its layout (its title and text move into the new layout's placeholders), its title, subtitle and body placeholders (Markdown, replacing what's there), its speaker notes, planned minutes or background color."],
   ['move_slide', 'Move a slide', 'Move a slide to after another slide, or to the start with after: 0.'],
@@ -320,12 +389,35 @@ function deckTools({ loadDeck, write, touch, render, renderSheet, datasets, prev
       `A picture of every slide at once, small and numbered, as presented with all their steps shown: for reviewing a deck's flow, consistency and density in one look, before checking single slides closely with render_slide. Up to ${SHEET_SLIDES} slides a picture; give from and to for a longer deck. It takes a few seconds a slide.`,
       RANGE_INPUT, (link, { from, to, lang } = {}) => renderSheet(link, { from, to }, local, lang)),
     read('check_deck', 'Check the presentation',
-      "Problems on every slide, found without drawing it: elements past the slide's edges, text boxes that overlap, slides with no title, too many words, text set too small, images without alt text, citations the bibliography doesn't have, content slides without speaker notes, and the slides' minutes against the talk's length. Quick: use it first when reviewing, then look with render_deck.",
+      "Problems on every slide, found without drawing it: elements past the slide's edges, text boxes that overlap, slides with no title, too many words, text set too small, images without alt text, citations the bibliography doesn't have, content slides without speaker notes, and the slides' minutes against the talk's length. With lang, it checks one of its translations, and adds text boxes whose translated text likely no longer fits. Quick: use it first when reviewing, then look with render_deck.",
+      CHECK_INPUT, async (link, { lang } = {}) => {
+        const deck = await loadDeck(link)
+        if (!deck) return failure(goneOf(link))
+        const shown = inLanguage(deck, lang)
+        if (!shown) return noLanguage(deck, lang)
+        touch(link, {})
+        return text(shown === deck ? review.checkDeck(deck) : review.checkDeck(shown, { source: deck, lang: shown.lang }))
+      }),
+    read('list_languages', 'List the translations',
+      "The language the presentation is written in, and each language it's translated into, with how many of its texts are current, drafts (machine translations nobody has reviewed), stale (the source changed since) and missing. Start here when translating.",
       NO_INPUT, async link => {
         const deck = await loadDeck(link)
         if (!deck) return failure(goneOf(link))
         touch(link, {})
-        return text(review.checkDeck(deck))
+        return text(translate.listLanguages(deck))
+      }),
+    read('get_translatable', 'Read texts to translate',
+      "The presentation's texts to translate into one of its languages, in slide order, a page at a time: each as a line of JSON with its id, kind, status, source and any translation, under its slide's number and title, with rules for translating them. Text boxes come as Markdown, with $…$ math and [@key] citations to keep; charts', diagrams' and scores' sources come whole, with a note on what to keep. Missing and stale texts when status is left out. Write them back with set_translations.",
+      TRANSLATABLE_INPUT, async (link, input) => {
+        const deck = await loadDeck(link)
+        if (!deck) return failure(goneOf(link))
+        touch(link, {})
+        try {
+          return text(translate.getTranslatable(deck, input))
+        } catch (err) {
+          if (err instanceof EditError) return failure(err.message)
+          throw err
+        }
       }),
     live
       ? read('show_deck', 'Show the presentation',
@@ -413,6 +505,15 @@ function deckTools({ loadDeck, write, touch, render, renderSheet, datasets, prev
       write: true,
       run: (link, input) => write(link, [{ op: name, ...input }]),
     })),
+    {
+      name: 'set_translations',
+      title: 'Write translations',
+      description: `Write translations into one language, up to ${translate.MAX_ITEMS} at a time, as one change: each item { id, text } with an id from get_translatable. Text boxes take Markdown and are refused if their $…$ math or [@key] citations differ from the source's; charts', diagrams' and scores' sources are refused if they no longer read or read differently (other series, tasks or signals); labels can't be empty. Refused items are listed with why, and the rest are written. Also confirms translations (confirm: true), deletes them (remove: true), and gives an element a box of its own in the language (box). A new language is added to the presentation. Drafts by default, marked for the author to review. Viewers see a translation with ?lang= on the share link.`,
+      input: SET_TRANSLATIONS_INPUT,
+      annotations: WRITE,
+      write: true,
+      run: (link, { lang, items, draft }) => write(link, [{ op: 'set_translations', lang, items, ...(draft !== undefined && { draft }) }], { internal: true }),
+    },
     {
       name: 'apply_edits',
       title: 'Make several changes at once',
@@ -582,7 +683,7 @@ function createMcpRoute({ storage, origin, collab, deckPage, sandbox = 'sandbox 
     try {
       outcome = await collab.editDeck(link.deckId, (deck, held) => {
         const next = structuredClone(deck)
-        const result = runEdits(next, edits, { datasets, internal, deckId: link.deckId })
+        const result = runEdits(next, edits, { datasets, internal, deckId: link.deckId, held })
         const blocked = heldChanges(deck, next, held)
         if (blocked.length) throw new HeldError(blocked)
         return { deck: next, result }
