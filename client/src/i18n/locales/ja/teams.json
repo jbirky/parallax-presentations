@@ -55,7 +55,10 @@
     "role": "ロール",
     "roleOption": "{role}：{hint}",
     "lasts": "有効期間",
-    "days": "{count} 日",
+    "days": {
+      "one": "{count} 日",
+      "other": "{count} 日"
+    },
     "never": "無期限",
     "emailPlaceholder": "リンクを送る相手のメールアドレス",
     "onlyEmailPlaceholder": "このメールアドレス専用（任意）",

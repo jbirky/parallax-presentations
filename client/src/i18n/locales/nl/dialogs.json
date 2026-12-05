@@ -2,7 +2,10 @@
   "_review": ["*"],
   "aiLink": {
     "lifetime": {
-      "days": "{count} dagen",
+      "days": {
+        "one": "{count} dag",
+        "other": "{count} dagen"
+      },
       "never": "Verloopt nooit"
     },
     "ago": {

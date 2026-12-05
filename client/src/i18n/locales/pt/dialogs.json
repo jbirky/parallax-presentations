@@ -4,7 +4,10 @@
   ],
   "aiLink": {
     "lifetime": {
-      "days": "{count} dias",
+      "days": {
+        "one": "{count} dia",
+        "other": "{count} dias"
+      },
       "never": "Nunca expira"
     },
     "ago": {

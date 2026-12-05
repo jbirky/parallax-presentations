@@ -4,7 +4,10 @@
   ],
   "aiLink": {
     "lifetime": {
-      "days": "{count} 日間",
+      "days": {
+        "one": "{count} 日間",
+        "other": "{count} 日間"
+      },
       "never": "無期限"
     },
     "ago": {

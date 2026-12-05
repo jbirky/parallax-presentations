@@ -208,8 +208,8 @@
     "shownBefore": "첫 단계 전에 표시:",
     "shownBeforeLabel": "첫 단계 전에 보이는 대상",
     "objects": {
-      "one": "개 대상",
-      "other": "개 대상"
+      "one": "개",
+      "other": "개"
     },
     "stepTo": "{n}. 까지",
     "stepToLabel": "{n}단계가 보여 주는 마지막 대상",

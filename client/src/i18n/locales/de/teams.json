@@ -55,7 +55,10 @@
     "role": "Rolle",
     "roleOption": "{role}: {hint}",
     "lasts": "Gültig für",
-    "days": "{count} Tage",
+    "days": {
+      "one": "{count} Tag",
+      "other": "{count} Tage"
+    },
     "never": "Unbegrenzt",
     "emailPlaceholder": "E-Mail der Person, um ihr den Link zu schicken",
     "onlyEmailPlaceholder": "Nur für diese E-Mail (freiwillig)",

@@ -55,7 +55,10 @@
     "role": "Rôle",
     "roleOption": "{role} : {hint}",
     "lasts": "Durée",
-    "days": "{count} jours",
+    "days": {
+      "one": "{count} jour",
+      "other": "{count} jours"
+    },
     "never": "Sans expiration",
     "emailPlaceholder": "Son adresse e-mail, pour lui envoyer le lien",
     "onlyEmailPlaceholder": "Uniquement pour cette adresse e-mail (facultatif)",

@@ -55,7 +55,10 @@
     "role": "Rol",
     "roleOption": "{role}: {hint}",
     "lasts": "Dura",
-    "days": "{count} días",
+    "days": {
+      "one": "{count} día",
+      "other": "{count} días"
+    },
     "never": "Sin caducidad",
     "emailPlaceholder": "Su correo, para enviarle el enlace",
     "onlyEmailPlaceholder": "Solo para este correo (opcional)",

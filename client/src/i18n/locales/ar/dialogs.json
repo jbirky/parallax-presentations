@@ -2,7 +2,14 @@
   "_review": ["*"],
   "aiLink": {
     "lifetime": {
-      "days": "{count} يومًا",
+      "days": {
+        "zero": "{count} يوم",
+        "one": "يوم واحد",
+        "two": "يومان",
+        "few": "{count} أيام",
+        "many": "{count} يومًا",
+        "other": "{count} يوم"
+      },
       "never": "لا تنتهي صلاحيته"
     },
     "ago": {

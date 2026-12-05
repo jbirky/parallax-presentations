@@ -401,6 +401,7 @@
     "w": {
       "to": "para",
       "by": "por",
+      "byAxis": "×",
       "workOut": "calcular",
       "into": "em",
       "bins": "classes,",

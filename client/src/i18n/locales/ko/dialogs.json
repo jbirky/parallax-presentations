@@ -2,7 +2,10 @@
   "_review": ["*"],
   "aiLink": {
     "lifetime": {
-      "days": "{count}일",
+      "days": {
+        "one": "{count}일",
+        "other": "{count}일"
+      },
       "never": "만료 없음"
     },
     "ago": {

@@ -55,7 +55,10 @@
     "role": "Função",
     "roleOption": "{role}: {hint}",
     "lasts": "Validade",
-    "days": "{count} dias",
+    "days": {
+      "one": "{count} dia",
+      "other": "{count} dias"
+    },
     "never": "Sem validade",
     "emailPlaceholder": "O e-mail da pessoa, para enviar o link",
     "onlyEmailPlaceholder": "Só para este e-mail (opcional)",

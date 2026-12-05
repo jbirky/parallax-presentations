@@ -399,6 +399,7 @@
     "w": {
       "to": "naar",
       "by": "op",
+      "byAxis": "×",
       "workOut": "bereken",
       "into": "in",
       "bins": "klassen,",

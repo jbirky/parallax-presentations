@@ -401,6 +401,7 @@
     "w": {
       "to": "in",
       "by": "nach",
+      "byAxis": "×",
       "workOut": "berechnen",
       "into": "in",
       "bins": "Klassen,",

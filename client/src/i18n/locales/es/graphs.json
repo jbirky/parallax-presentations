@@ -401,6 +401,7 @@
     "w": {
       "to": "a",
       "by": "por",
+      "byAxis": "×",
       "workOut": "calcular",
       "into": "en",
       "bins": "intervalos,",

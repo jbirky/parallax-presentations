@@ -53,7 +53,10 @@
     "role": "Rol",
     "roleOption": "{role}: {hint}",
     "lasts": "Geldig",
-    "days": "{count} dagen",
+    "days": {
+      "one": "{count} dag",
+      "other": "{count} dagen"
+    },
     "never": "Verloopt niet",
     "emailPlaceholder": "Hun e-mailadres, om de link te sturen",
     "onlyEmailPlaceholder": "Alleen voor dit e-mailadres (optioneel)",

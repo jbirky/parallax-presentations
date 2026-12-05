@@ -2,7 +2,12 @@
   "_review": ["*"],
   "aiLink": {
     "lifetime": {
-      "days": "{count} дн.",
+      "days": {
+        "one": "{count} день",
+        "few": "{count} дня",
+        "many": "{count} дней",
+        "other": "{count} дня"
+      },
       "never": "Бессрочно"
     },
     "ago": {

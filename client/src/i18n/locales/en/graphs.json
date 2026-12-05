@@ -398,6 +398,7 @@
     "w": {
       "to": "to",
       "by": "by",
+      "byAxis": "by",
       "workOut": "work out",
       "into": "into",
       "bins": "bins,",

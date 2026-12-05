@@ -53,7 +53,10 @@
     "role": "역할",
     "roleOption": "{role}: {hint}",
     "lasts": "유효 기간",
-    "days": "{count}일",
+    "days": {
+      "one": "{count}일",
+      "other": "{count}일"
+    },
     "never": "만료 없음",
     "emailPlaceholder": "링크를 보낼 상대방 이메일",
     "onlyEmailPlaceholder": "이 이메일 전용(선택 사항)",

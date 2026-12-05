@@ -401,6 +401,7 @@
     "w": {
       "to": "en",
       "by": "par",
+      "byAxis": "×",
       "workOut": "auto",
       "into": "en",
       "bins": "classes,",

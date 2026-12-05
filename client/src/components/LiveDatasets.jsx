@@ -474,7 +474,7 @@ function StepFields({ step, onChange, columns, datasets }) {
     case 'bin':
       return row(<>{col('column')}{words(t('graphs.live.w.into'))}{num('bins')}{words(t('graphs.live.w.bins'))}{scale('scale')}</>)
     case 'bin2d':
-      return row(<>{col('x', t('graphs.live.ph.xColumn'))}{num('xBins', 60)}{scale('xScale')}{words(t('graphs.live.w.by'))}{col('y', t('graphs.live.ph.yColumn'))}{num('yBins', 60)}{scale('yScale')}</>)
+      return row(<>{col('x', t('graphs.live.ph.xColumn'))}{num('xBins', 60)}{scale('xScale')}{words(t('graphs.live.w.byAxis'))}{col('y', t('graphs.live.ph.yColumn'))}{num('yBins', 60)}{scale('yScale')}</>)
     case 'join':
       return row(<>
         <select value={step.dataset} onChange={e => set({ dataset: e.target.value })} style={{ ...input, width: 150 }}>

@@ -53,7 +53,12 @@
     "role": "Роль",
     "roleOption": "{role}: {hint}",
     "lasts": "Срок",
-    "days": "{count} дн.",
+    "days": {
+      "one": "{count} день",
+      "few": "{count} дня",
+      "many": "{count} дней",
+      "other": "{count} дня"
+    },
     "never": "Бессрочно",
     "emailPlaceholder": "Адрес эл. почты, чтобы отправить ссылку",
     "onlyEmailPlaceholder": "Только для этого адреса (необязательно)",

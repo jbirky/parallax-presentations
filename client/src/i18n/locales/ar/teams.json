@@ -53,7 +53,14 @@
     "role": "الدور",
     "roleOption": "{role}: {hint}",
     "lasts": "المدة",
-    "days": "{count} يومًا",
+    "days": {
+      "zero": "{count} يوم",
+      "one": "يوم واحد",
+      "two": "يومان",
+      "few": "{count} أيام",
+      "many": "{count} يومًا",
+      "other": "{count} يوم"
+    },
     "never": "بلا انتهاء",
     "emailPlaceholder": "بريده الإلكتروني، لإرسال الرابط إليه",
     "onlyEmailPlaceholder": "لهذا البريد فقط (اختياري)",

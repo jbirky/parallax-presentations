@@ -47,7 +47,7 @@ function PriceChoice({ plan, priceId, onChange, seats }) {
       {plan.prices.map(p => (
         <label key={p.priceId} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, cursor: 'pointer' }}>
           <input type="radio" name="team-price" checked={priceId === p.priceId} onChange={() => onChange(p.priceId)} />
-          <span>{t(p.interval === 'year' ? 'teams.price.yearly' : 'teams.price.monthly', { price: priceText(p, { perSeat: true }) })}</span>
+          <span>{p.amountCents == null ? priceText(p) : t(p.interval === 'year' ? 'teams.price.yearly' : 'teams.price.monthly', { price: priceText(p, { perSeat: true }) })}</span>
           {seats > 0 && p.amountCents != null && <span style={{ color: 'var(--text-muted)' }}>{t('teams.price.forSeats', { price: priceText(p, { seats }), seats })}</span>}
         </label>
       ))}

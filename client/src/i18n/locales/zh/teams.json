@@ -53,7 +53,10 @@
     "role": "角色",
     "roleOption": "{role}：{hint}",
     "lasts": "有效期",
-    "days": "{count} 天",
+    "days": {
+      "one": "{count} 天",
+      "other": "{count} 天"
+    },
     "never": "永不过期",
     "emailPlaceholder": "对方的邮箱，用于发送链接",
     "onlyEmailPlaceholder": "仅限此邮箱（可选）",
