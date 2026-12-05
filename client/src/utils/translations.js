@@ -376,16 +376,20 @@ export function segmentRef(seg) {
 
 // ── Which language a viewer sees ────────────────────────────────────────────
 
-// The language a deck is shown in: `explicit` when it's the deck's own or an
-// added one; else the first of `preferred` (the viewer's languages, best
-// first) the deck has, matched exactly, then by primary subtag (a viewer's
-// 'pt' finds the deck's 'pt-BR', and 'pt-BR' finds 'pt'); else the deck's own
-// language. null for a deck with neither a language nor translations.
-export function pickDeckLang(deck, { explicit, preferred = [] } = {}) {
+// The language a deck is shown in, first that the deck has of: `explicit`
+// (?lang= in the address), `remembered` (the viewer's last pick on this
+// deck's page), the language its author pinned its links to (deck.shareLang,
+// "Opens in"), then the first of `preferred` (the viewer's languages, best
+// first), matched exactly, then by primary subtag (a viewer's 'pt' finds the
+// deck's 'pt-BR', and 'pt-BR' finds 'pt'); else the deck's own language. null
+// for a deck with neither a language nor translations.
+export function pickDeckLang(deck, { explicit, remembered, preferred = [] } = {}) {
   const source = cleanLang(deck?.lang)
   const all = [...(source ? [source] : []), ...deckLanguages(deck)]
-  const ex = cleanLang(explicit)
-  if (ex && all.includes(ex)) return ex
+  for (const tag of [explicit, remembered, deck?.shareLang]) {
+    const code = cleanLang(tag)
+    if (code && all.includes(code)) return code
+  }
   const base = t => t.split('-')[0]
   for (const tag of preferred) {
     const code = cleanLang(tag)
@@ -395,6 +399,46 @@ export function pickDeckLang(deck, { explicit, preferred = [] } = {}) {
     if (hit) return hit
   }
   return source
+}
+
+// The language a deck's links open in when its author pinned one
+// (deck.shareLang): its own language or one it's translated into; else null,
+// for the viewer's language
+export function pinnedLang(deck) {
+  const code = cleanLang(deck?.shareLang)
+  if (!code) return null
+  return code === cleanLang(deck?.lang) || deckLanguages(deck).includes(code) ? code : null
+}
+
+// A language's name in itself ('es' → "Español", 'ja' → "日本語"), or the code
+export function nativeLanguageName(code) {
+  const tag = cleanLang(code)
+  if (!tag) return String(code || '')
+  let name = tag
+  try { name = new Intl.DisplayNames([tag], { type: 'language' }).of(tag) || tag } catch { /* no Intl.DisplayNames */ }
+  return name.charAt(0).toLocaleUpperCase(tag) + name.slice(1)
+}
+
+// Whether every translation into `lang` is a machine draft nobody has
+// reviewed: what a viewer is told is machine translated
+export function machineOnly(deck, lang) {
+  const counts = translationStatus(deck, lang)
+  return counts.draft > 0 && counts.current === 0
+}
+
+// The languages a viewer can read a translated deck in, its own first:
+// [{ code, name (in itself), machine, href }], href from `hrefFor(code)` when
+// given. [] for a deck with no translations.
+export function deckLanguageMenu(deck, hrefFor = null) {
+  const langs = deckLanguages(deck)
+  const source = cleanLang(deck?.lang)
+  if (!langs.length || !source) return []
+  return [source, ...langs].map(code => ({
+    code,
+    name: nativeLanguageName(code),
+    machine: code !== source && machineOnly(deck, code),
+    ...(hrefFor ? { href: hrefFor(code) } : {}),
+  }))
 }
 
 // The languages a request's viewer reads, best first: ?lang=, the

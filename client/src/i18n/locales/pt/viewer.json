@@ -136,7 +136,10 @@
     "elapsed": "Tempo desde o início",
     "notes": "Notas do apresentador",
     "noNotes": "Este slide não tem notas",
-    "upcoming": "Próximos slides"
+    "upcoming": "Próximos slides",
+    "presentingIn": "Apresentando em {language}",
+    "showSourceNotes": "Mostrar as notas em {language}",
+    "sourceNotes": "Notas em {language}"
   },
   "elements": {
     "play": "Tocar",
@@ -145,5 +148,9 @@
     "zoomOut": "Reduzir",
     "showWhole": "Mostrar a imagem inteira",
     "fade": "Transição entre as imagens"
+  },
+  "language": {
+    "choose": "Idioma",
+    "machine": "Tradução automática"
   }
 }

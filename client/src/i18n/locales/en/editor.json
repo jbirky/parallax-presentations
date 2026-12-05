@@ -13,7 +13,10 @@
     "disableSharing": "Disable Sharing",
     "generateAPublicLink": "Generate a public link to view this presentation without the editor.",
     "enableSharing": "Enable Sharing",
-    "disableHint": "The link stops working for good; sharing again makes a new one."
+    "disableHint": "The link stops working for good; sharing again makes a new one.",
+    "opensIn": "Opens in",
+    "opensInViewer": "The viewer’s language",
+    "opensInHint": "Viewers can switch languages from the menu beside Fullscreen."
   },
   "practice": {
     "slideN": "Slide {n}",
@@ -371,7 +374,11 @@
     "gettingStartedChecklist": "Getting-started checklist",
     "gettingStartedChecklistTitle": "Five steps to a first talk, above the slide list",
     "reportAProblem": "Report a problem…",
-    "arrangeMenu": "Arrange"
+    "arrangeMenu": "Arrange",
+    "offlineHtmlAllLanguages": "Offline HTML, every language",
+    "offlineHtmlAllLanguagesTitle": "One file that works offline, with a menu to switch between the presentation’s languages",
+    "exportLanguage": "Language: {language}",
+    "exportLanguageTitle": "The language PDF, PowerPoint, HTML, GitHub and Zenodo exports are in"
   },
   "export": {
     "pptxUnread": "These couldn’t be added to the PowerPoint file:\n\n{list}\n\nA picture on another website may not let itself be copied: upload it to the presentation instead.",

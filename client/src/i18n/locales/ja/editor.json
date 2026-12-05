@@ -16,7 +16,10 @@
     "disableSharing": "共有を停止",
     "generateAPublicLink": "エディターなしでこのプレゼンテーションを閲覧できる公開リンクを作成します。",
     "enableSharing": "共有を開始",
-    "disableHint": "リンクは完全に使えなくなります。再び共有すると新しいリンクが作成されます。"
+    "disableHint": "リンクは完全に使えなくなります。再び共有すると新しいリンクが作成されます。",
+    "opensIn": "開く言語",
+    "opensInViewer": "閲覧者の言語",
+    "opensInHint": "閲覧者は「全画面」の横のメニューから言語を切り替えられます。"
   },
   "practice": {
     "slideN": "スライド {n}",
@@ -374,7 +377,11 @@
     "gettingStartedChecklist": "はじめにのチェックリスト",
     "gettingStartedChecklistTitle": "最初の発表までの 5 ステップ。スライド一覧の上に表示されます",
     "reportAProblem": "問題を報告…",
-    "arrangeMenu": "配置"
+    "arrangeMenu": "配置",
+    "offlineHtmlAllLanguages": "オフライン HTML（全言語）",
+    "offlineHtmlAllLanguagesTitle": "オフラインで動く 1 つのファイル。プレゼンテーションの言語を切り替えるメニュー付き",
+    "exportLanguage": "言語：{language}",
+    "exportLanguageTitle": "PDF、PowerPoint、HTML、GitHub、Zenodo へのエクスポートの言語"
   },
   "export": {
     "pptxUnread": "次のものを PowerPoint ファイルに追加できませんでした：\n\n{list}\n\n他のウェブサイト上の画像はコピーできない場合があります。代わりにプレゼンテーションにアップロードしてください。",

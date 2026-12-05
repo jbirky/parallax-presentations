@@ -1,5 +1,7 @@
 {
-  "_review": ["*"],
+  "_review": [
+    "*"
+  ],
   "text": {
     "placeholder": "点击开始输入..."
   },
@@ -14,7 +16,10 @@
     "disableSharing": "关闭分享",
     "generateAPublicLink": "生成公开链接，无需编辑器即可查看这份演示文稿。",
     "enableSharing": "开启分享",
-    "disableHint": "链接将永久失效；再次分享会生成新链接。"
+    "disableHint": "链接将永久失效；再次分享会生成新链接。",
+    "opensIn": "打开时使用",
+    "opensInViewer": "观看者的语言",
+    "opensInHint": "观看者可以通过“全屏”旁的菜单切换语言。"
   },
   "practice": {
     "slideN": "第 {n} 张幻灯片",
@@ -372,7 +377,11 @@
     "gettingStartedChecklist": "入门清单",
     "gettingStartedChecklistTitle": "完成第一场报告的五个步骤，显示在幻灯片列表上方",
     "reportAProblem": "报告问题…",
-    "arrangeMenu": "排列"
+    "arrangeMenu": "排列",
+    "offlineHtmlAllLanguages": "离线 HTML（所有语言）",
+    "offlineHtmlAllLanguagesTitle": "一个可离线使用的文件，带有在演示文稿各语言之间切换的菜单",
+    "exportLanguage": "语言：{language}",
+    "exportLanguageTitle": "导出 PDF、PowerPoint、HTML、GitHub 和 Zenodo 时使用的语言"
   },
   "export": {
     "pptxUnread": "以下内容无法添加到 PowerPoint 文件中：\n\n{list}\n\n其他网站上的图片可能不允许复制：请改为将其上传到演示文稿。",

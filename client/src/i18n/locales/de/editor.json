@@ -16,7 +16,10 @@
     "disableSharing": "Teilen deaktivieren",
     "generateAPublicLink": "Erstelle einen öffentlichen Link, um diese Präsentation ohne den Editor anzusehen.",
     "enableSharing": "Teilen aktivieren",
-    "disableHint": "Der Link funktioniert dann endgültig nicht mehr; erneutes Teilen erstellt einen neuen."
+    "disableHint": "Der Link funktioniert dann endgültig nicht mehr; erneutes Teilen erstellt einen neuen.",
+    "opensIn": "Öffnet auf",
+    "opensInViewer": "Sprache der Betrachtenden",
+    "opensInHint": "Betrachtende können die Sprache über das Menü neben „Vollbild“ wechseln."
   },
   "practice": {
     "slideN": "Folie {n}",
@@ -374,7 +377,11 @@
     "gettingStartedChecklist": "Checkliste für den Einstieg",
     "gettingStartedChecklistTitle": "Fünf Schritte zum ersten Vortrag, über der Folienliste",
     "reportAProblem": "Problem melden…",
-    "arrangeMenu": "Anordnen"
+    "arrangeMenu": "Anordnen",
+    "offlineHtmlAllLanguages": "Offline-HTML, alle Sprachen",
+    "offlineHtmlAllLanguagesTitle": "Eine Datei, die offline funktioniert, mit einem Menü zum Wechseln zwischen den Sprachen der Präsentation",
+    "exportLanguage": "Sprache: {language}",
+    "exportLanguageTitle": "Die Sprache der Exporte als PDF, PowerPoint, HTML, zu GitHub und Zenodo"
   },
   "export": {
     "pptxUnread": "Diese Inhalte konnten nicht in die PowerPoint-Datei übernommen werden:\n\n{list}\n\nEin Bild auf einer anderen Website lässt sich eventuell nicht kopieren: Lade es stattdessen in die Präsentation hoch.",

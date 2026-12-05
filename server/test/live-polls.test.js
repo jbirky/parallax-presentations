@@ -476,6 +476,50 @@ describe('live polls over the server', { skip: DB ? false : 'TEST_DATABASE_URL i
     assert.equal((await vote(1, [0])).status, 404)
   })
 
+  it('shows a translated deck in the viewer’s language, with a menu of its languages, and its polls on phones in theirs', async () => {
+    const { textHash } = require('../mcp/shared')
+    const tr = (t, source) => ({ t, s: textHash(source) })
+    const translated = await t.createDeck(owner, 'Talk', {
+      lang: 'en', languages: ['es'],
+      i18n: { es: { title: tr('Charla', 'Talk') } },
+      slides: [{ id: 's1', elements: [{
+        id: 'q9', type: 'poll', x: 0, y: 0, width: 800, height: 400, ...quiz, id: 'q9',
+        i18n: { es: { question: tr('¿Qué curva baja?', quiz.question), 'options.0': tr('Oferta', 'Supply'), 'options.1': tr('Demanda', 'Demand'), 'options.2': tr('Ninguna', 'Neither') } },
+      }] }],
+    })
+    const { token } = (await call(owner, 'POST', `/api/presentations/${translated}/share`)).body
+
+    // ?lang= shows that language, puts a menu of both, and remembers the pick
+    const picked = await fetch(`${t.base}/share/${token}?lang=es`)
+    const html = await picked.text()
+    assert.match(html, /<title>Charla<\/title>/)
+    assert.match(html, /id="lang-menu"/)
+    assert.match(html, /aria-checked="true" data-lang="es" href="\/share\/[^"?]+\?lang=es"/)
+    assert.match(html, /<span lang="en">English<\/span>/)
+    const cookie = picked.headers.get('set-cookie')
+    assert.match(cookie, new RegExp(`^parallax_deck_lang_${translated}=es;`))
+    // The pick holds over the viewer's own language
+    const again = await (await fetch(`${t.base}/share/${token}`, { headers: { cookie: cookie.split(';')[0], 'accept-language': 'en' } })).text()
+    assert.match(again, /<title>Charla<\/title>/)
+    assert.match(await (await fetch(`${t.base}/share/${token}`, { headers: { 'accept-language': 'en' } })).text(), /<title>Talk<\/title>/)
+    assert.equal((await fetch(`${t.base}/share/${token}`)).headers.get('set-cookie'), null)
+
+    // Phones: their page in their language, and the deck's polls in theirs
+    const started = (await call(owner, 'POST', `/api/presentations/${translated}/live/start`)).body
+    const join = await (await fetch(`${t.base}/j/${started.sessionId}`, { headers: { 'accept-language': 'es-MX,es;q=0.9' } })).text()
+    assert.match(join, /<html lang="es">/)
+    const texts = (await call(null, 'GET', `/api/live/${started.sessionId}/texts?lang=es`)).body
+    assert.deepEqual(texts, { lang: 'es', polls: { q9: { question: '¿Qué curva baja?', options: ['Oferta', 'Demanda', 'Ninguna'] } } })
+    const asWritten = (await call(null, 'GET', `/api/live/${started.sessionId}/texts?lang=en`)).body
+    assert.equal(asWritten.polls.q9.question, quiz.question)
+    // A deck that isn't translated has none
+    const plain = (await call(owner, 'POST', `/api/presentations/${deck}/live/start`)).body
+    assert.deepEqual((await call(null, 'GET', `/api/live/${plain.sessionId}/texts`)).body, { lang: null, polls: {} })
+    assert.doesNotMatch(await (await fetch(`${t.base}/live/${plain.sessionId}`)).text(), /id="lang-menu"/)
+    assert.match(await (await fetch(`${t.base}/live/${started.sessionId}?lang=es`)).text(), /id="lang-menu"/)
+    for (const s of [started, plain]) await call(owner, 'POST', `/api/presentations/${s === started ? translated : deck}/live/stop`, { sessionId: s.sessionId })
+  })
+
   it('stays ended when requests come as it ends', async () => {
     for (let i = 0; i < 10; i++) {
       const { body: { sessionId } } = await call(owner, 'POST', `/api/presentations/${deck}/live/start`)

@@ -66,7 +66,7 @@ const SOURCES = {
   'client/src/utils/deckLang.js': ['cleanLang', 'isRtl', 'langFont'],
   'client/src/utils/translations.js': ['textHash', 'pathKey', 'deckLanguages', 'localizeDeck', 'translationSegments', 'translationStatus',
     'setTranslation', 'confirmTranslation', 'setTranslationBox', 'addLanguage', 'removeLanguage', 'pickDeckLang', 'requestLanguages',
-    'swapSourceLanguage', 'segmentRef'],
+    'swapSourceLanguage', 'segmentRef', 'pinnedLang', 'nativeLanguageName', 'machineOnly', 'deckLanguageMenu'],
   'client/src/utils/translationChecks.js': ['TranslationCheckError', 'mathCount', 'citeKeys', 'carryBlockStyles', 'dslShape', 'checkedHtml', 'checkedDsl', 'checkedTranslation'],
 }
 

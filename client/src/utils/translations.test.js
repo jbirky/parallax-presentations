@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest'
 import {
   textHash, localizeDeck, translationSegments, translationStatus, setTranslation, confirmTranslation,
   setTranslationBox, addLanguage, removeLanguage, pickDeckLang, requestLanguages, deckLanguages,
-  swapSourceLanguage, segmentRef,
+  swapSourceLanguage, segmentRef, pinnedLang, nativeLanguageName, machineOnly, deckLanguageMenu,
 } from './translations'
 
 const h = textHash
@@ -220,6 +220,15 @@ describe('pickDeckLang and requestLanguages', () => {
     expect(pickDeckLang({ title: 'x' }, { preferred: ['es'] })).toBe(null)
   })
 
+  it('puts the viewer’s last pick, then the author’s pinned language, before the viewer’s languages', () => {
+    expect(pickDeckLang(deck, { remembered: 'pt-BR', preferred: ['es'] })).toBe('pt-BR')
+    expect(pickDeckLang(deck, { explicit: 'es', remembered: 'pt-BR' })).toBe('es')
+    expect(pickDeckLang({ ...deck, shareLang: 'zh-Hant' }, { preferred: ['es'] })).toBe('zh-Hant')
+    expect(pickDeckLang({ ...deck, shareLang: 'zh-Hant' }, { remembered: 'es' })).toBe('es')
+    // A language the deck doesn't have counts for nothing
+    expect(pickDeckLang({ ...deck, shareLang: 'de' }, { remembered: 'ja', preferred: ['es'] })).toBe('es')
+  })
+
   it('reads ?lang=, the cookie, then Accept-Language by weight', () => {
     expect(requestLanguages({ lang: 'fr' }, { cookie: 'a=1; parallax_locale=de', 'accept-language': 'es;q=0.5, pt-BR, *;q=0.1' }))
       .toEqual(['fr', 'de', 'pt-BR', 'es'])
@@ -283,5 +292,37 @@ describe('segmentRef', () => {
     const seg = translationSegments(deck, 'fr').find(s => s.elementId === 'e3')
     const out = setTranslation(deck, segmentRef(seg), 'fr', 'Nom')
     expect(out.slides[0].elements[2].i18n.fr['data.0.0'].t).toBe('Nom')
+  })
+})
+
+describe('the viewer’s language menu', () => {
+  it('pins links to the deck’s own language or a translation, else to nothing', () => {
+    expect(pinnedLang({ lang: 'en', languages: ['es'], shareLang: 'es' })).toBe('es')
+    expect(pinnedLang({ lang: 'en', languages: ['es'], shareLang: 'en' })).toBe('en')
+    expect(pinnedLang({ lang: 'en', languages: ['es'], shareLang: 'fr' })).toBe(null)
+    expect(pinnedLang({ lang: 'en', languages: ['es'] })).toBe(null)
+  })
+
+  it('names each language in itself', () => {
+    expect(nativeLanguageName('es')).toBe('Español')
+    expect(nativeLanguageName('ja')).toBe('日本語')
+    expect(nativeLanguageName('')).toBe('')
+  })
+
+  it('says a language is machine translated only when every translation is an unreviewed draft', () => {
+    const deck = makeDeck()
+    expect(machineOnly(deck, 'es')).toBe(false)
+    expect(machineOnly(deck, 'fr')).toBe(false)
+    const drafts = { lang: 'en', languages: ['de'], title: 'Stars', slides: [], i18n: { de: { title: tr('Sterne', 'Stars', { d: true }) } } }
+    expect(machineOnly(drafts, 'de')).toBe(true)
+  })
+
+  it('lists the deck’s own language first, then its translations, with links when asked', () => {
+    const menu = deckLanguageMenu(makeDeck(), code => `/share/abc?lang=${code}`)
+    expect(menu.map(i => i.code)).toEqual(['en', 'es', 'fr'])
+    expect(menu[0]).toEqual({ code: 'en', name: 'English', machine: false, href: '/share/abc?lang=en' })
+    expect(deckLanguageMenu(makeDeck())[1]).not.toHaveProperty('href')
+    expect(deckLanguageMenu({ lang: 'en', slides: [] })).toEqual([])
+    expect(deckLanguageMenu({ languages: ['es'], slides: [] })).toEqual([])
   })
 })

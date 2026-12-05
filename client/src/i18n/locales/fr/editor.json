@@ -16,7 +16,10 @@
     "disableSharing": "Désactiver le partage",
     "generateAPublicLink": "Créer un lien public pour voir cette présentation sans l’éditeur.",
     "enableSharing": "Activer le partage",
-    "disableHint": "Le lien cesse de fonctionner définitivement ; partager à nouveau en crée un nouveau."
+    "disableHint": "Le lien cesse de fonctionner définitivement ; partager à nouveau en crée un nouveau.",
+    "opensIn": "S’ouvre en",
+    "opensInViewer": "La langue du spectateur",
+    "opensInHint": "Les spectateurs peuvent changer de langue depuis le menu à côté de Plein écran."
   },
   "practice": {
     "slideN": "Diapositive {n}",
@@ -374,7 +377,11 @@
     "gettingStartedChecklist": "Liste de prise en main",
     "gettingStartedChecklistTitle": "Cinq étapes vers un premier exposé, au-dessus de la liste des diapositives",
     "reportAProblem": "Signaler un problème…",
-    "arrangeMenu": "Organiser"
+    "arrangeMenu": "Organiser",
+    "offlineHtmlAllLanguages": "HTML hors ligne, toutes les langues",
+    "offlineHtmlAllLanguagesTitle": "Un seul fichier qui fonctionne hors ligne, avec un menu pour passer d’une langue de la présentation à l’autre",
+    "exportLanguage": "Langue : {language}",
+    "exportLanguageTitle": "La langue des exports PDF, PowerPoint, HTML, GitHub et Zenodo"
   },
   "export": {
     "pptxUnread": "Ces éléments n’ont pas pu être ajoutés au fichier PowerPoint :\n\n{list}\n\nUne image hébergée sur un autre site peut refuser d’être copiée : importez-la plutôt dans la présentation.",

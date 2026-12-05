@@ -68,7 +68,7 @@ const pluginTagCheck = require('./services/plugin-tag-check')
 const { renewSlideIds } = require('./services/click-actions')
 const deckHtml = require('./services/deck-html')
 // A deck's translations (client/src/utils/translations.js)
-const { localizeDeck, pickDeckLang, requestLanguages, deckLanguages, cleanLang } = require('./mcp/shared')
+const { localizeDeck, pickDeckLang, requestLanguages, deckLanguages, cleanLang, deckLanguageMenu } = require('./mcp/shared')
 const { deckDataFor } = require('./services/deck-data')
 const { createLiveSessions, qaOf, LiveError } = require('./services/live-sessions')
 const joinPage = require('./services/join-page')
@@ -386,7 +386,7 @@ app.get('/examples/:slug/deck', deckPageLimiter, async (req, res, next) => {
     if (!page || page.version !== version) {
       const deckData = await exampleData.exampleDeckData(found.deck, { localDir: DATA_DIR, pluginSandbox: await pluginSandboxes(found.deck) })
       // A template's own page moves its deck (the deck's bridge)
-      page = { version, html: localizeLibraries(await generateRevealHTML(localizeDeck(found.deck, lang), { notes: false, deckData, bridge: true, locale })) }
+      page = { version, html: localizeLibraries(await generateRevealHTML(localizeDeck(found.deck, lang), { notes: false, deckData, bridge: true, locale, langMenu: langMenu(found.deck, lang, `/examples/${slug}/deck`) })) }
       exampleHtml.set(cacheKey, page)
     }
     sendDeckPage(res, page.html)
@@ -974,7 +974,7 @@ app.post('/api/perf/reports', async (req, res) => {
 
 // Protect all /api routes in cloud mode, but for a live session's feed and
 // votes, which its audience uses without signing in
-const LIVE_AUDIENCE = /^\/live\/[^/]+\/(stream|status|vote|market|ask|upvote|review)$/
+const LIVE_AUDIENCE = /^\/live\/[^/]+\/(stream|status|texts|vote|market|ask|upvote|review)$/
 app.use('/api', (req, res, next) => (LIVE_AUDIENCE.test(req.path) ? next() : requireUser(req, res, next)))
 // A live session's requests have limits of their own: a whole room's phones
 // may share one address
@@ -2874,11 +2874,55 @@ function viewerLocale(req) {
 }
 
 // The language a deck page shows its content in (deck.lang and its
-// translations, deck.languages): ?lang= when the deck has it, else the
-// viewer's languages (?lang=, the parallax_locale cookie, Accept-Language)
-// matched to the deck's by primary subtag, else the deck's own
+// translations, deck.languages): ?lang= when the deck has it, else the one the
+// viewer last picked from its language menu (rememberLang), else the one its
+// author pinned its links to (deck.shareLang), else the viewer's languages
+// (?lang=, the parallax_locale cookie, Accept-Language) matched to the deck's
+// by primary subtag, else the deck's own
 function contentLang(req, deck) {
-  return pickDeckLang(deck, { explicit: req.query?.lang, preferred: requestLanguages(req.query, req.headers) })
+  return pickDeckLang(deck, { explicit: req.query?.lang, remembered: rememberedLang(req, deck), preferred: requestLanguages(req.query, req.headers) })
+}
+
+// A deck's polls' words, by poll id (pollElement.js pollId): what a phone
+// shows of each
+const POLL_TEXT_FIELDS = ['question', 'lowLabel', 'highLabel', 'prefix', 'suffix']
+function pollTexts(deck) {
+  const out = {}
+  for (const slide of deck?.slides || []) {
+    for (const el of slide?.elements || []) {
+      if (el?.type !== 'poll') continue
+      const id = String(el.id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64)
+      if (!id) continue
+      const texts = {}
+      for (const key of POLL_TEXT_FIELDS) if (typeof el[key] === 'string' && el[key]) texts[key] = el[key].slice(0, 500)
+      if (Array.isArray(el.options)) texts.options = el.options.map(o => String(o ?? '').slice(0, 200))
+      out[id] = texts
+    }
+  }
+  return out
+}
+
+// A viewer's pick from a translated deck's language menu, kept in a cookie
+// for that deck (share page, live session, its polls on a phone): the menu's
+// links carry ?lang=, and the pages they open remember it
+const deckLangCookie = deck => `parallax_deck_lang_${String(deck?.id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64)}`
+function rememberedLang(req, deck) {
+  if (!deck?.id || !deckLanguages(deck).length) return null
+  const name = deckLangCookie(deck)
+  const m = new RegExp(`(?:^|;\\s*)${name}=([A-Za-z0-9-]{2,35})`).exec(String(req.headers?.cookie || ''))
+  return m ? m[1] : null
+}
+function rememberLang(req, res, deck, lang) {
+  const asked = cleanLang(req.query?.lang)
+  if (!deck?.id || !asked || asked !== lang) return
+  res.append('Set-Cookie', `${deckLangCookie(deck)}=${encodeURIComponent(lang)}; Path=/; Max-Age=31536000; SameSite=Lax${PUBLIC_ORIGIN.startsWith('https:') ? '; Secure' : ''}`)
+}
+
+// A translated deck page's language menu (generateHTML.js langMenuHtml): each
+// language a link to `url` with ?lang=; undefined for a deck with none
+function langMenu(deck, current, url) {
+  const items = deckLanguageMenu(deck, code => `${url}?lang=${encodeURIComponent(code)}`)
+  return items.length > 1 ? { current, items } : undefined
 }
 
 // An explicit language only (exports): the deck in `lang` when it's one of
@@ -3736,8 +3780,10 @@ app.get('/share/:token', deckPageLimiter, requireValidId('token'), async (req, r
     const ownerId = await storage.getPresentationOwner(presentation.id)
     // Its content in the viewer's language when it's translated into it; the
     // page's own words in theirs either way
-    const shown = localizeDeck(presentation, contentLang(req, presentation))
-    const html = localizeLibraries(await generateRevealHTML(shown, { notes: false, deckData: await deckData(presentation, ownerId), locale: viewerLocale(req) }))
+    const lang = contentLang(req, presentation)
+    const shown = localizeDeck(presentation, lang)
+    rememberLang(req, res, presentation, lang)
+    const html = localizeLibraries(await generateRevealHTML(shown, { notes: false, deckData: await deckData(presentation, ownerId), locale: viewerLocale(req), langMenu: langMenu(presentation, lang, `/share/${req.params.token}`) }))
     sendDeckPage(res, withHeadLinks(html, hreflangLinks(presentation, `${siteOrigin(req)}/share/${req.params.token}`)))
   } catch (err) {
     res.status(500).json({ error: safeErrorMessage(err) })
@@ -3828,6 +3874,19 @@ app.get('/api/live/:sessionId/status', audienceRoute((req, res, session) => {
   res.json({ viewers: session.viewers.size, currentSlide: session.currentSlide })
 }))
 
+// GET /api/live/:sessionId/texts — a translated deck's polls in the phone's
+// language (contentLang), by poll id, for the phone's page to show in place of
+// the presenter's (services/join-page.js): { lang, polls: { id: { question,
+// options, lowLabel, highLabel, prefix, suffix } } }, no polls for a deck
+// that isn't translated
+app.get('/api/live/:sessionId/texts', audienceRoute(async (req, res, session) => {
+  res.set('Cache-Control', 'no-store')
+  const presentation = await storage.getPresentation(session.presentationId, session.ownerId)
+  if (!presentation || !deckLanguages(presentation).length) return res.json({ lang: null, polls: {} })
+  const lang = contentLang(req, presentation)
+  res.json({ lang, polls: pollTexts(localizeDeck(presentation, lang)) })
+}))
+
 // POST /api/live/:sessionId/vote — { poll, voter, choices }, or { poll, voter,
 // value } for a number poll, rating or market order, or { poll, voter, words }:
 // a phone's answer. Each passes on the phone's network, which can add only so
@@ -3876,7 +3935,8 @@ app.get(['/m', '/m/:code'], deckPageLimiter, (req, res) => {
 // GET /j and /j/:code — the page a phone answers polls on
 app.get(['/j', '/j/:code'], deckPageLimiter, (req, res) => {
   res.set('Cache-Control', 'public, max-age=300')
-  res.type('html').send(joinPage())
+  res.set('Vary', 'Accept-Language, Cookie')
+  res.type('html').send(joinPage(viewerLocale(req)))
 })
 
 // GET /live/:sessionId — serve viewer page (public, no auth)
@@ -3891,8 +3951,10 @@ app.get('/live/:id', deckPageLimiter, async (req, res) => {
     // The audience's copy shows each poll with a link to answer it, never its
     // correct answers
     const live = { viewer: true, joinUrl: `${PUBLIC_ORIGIN}/j/${session.code}`, code: session.code }
-    const shown = localizeDeck(presentation, contentLang(req, presentation))
-    const baseHtml = localizeLibraries(await generateRevealHTML(shown, { notes: false, deckData: await deckData(presentation, ownerId), live, locale: viewerLocale(req) }))
+    const lang = contentLang(req, presentation)
+    const shown = localizeDeck(presentation, lang)
+    rememberLang(req, res, presentation, lang)
+    const baseHtml = localizeLibraries(await generateRevealHTML(shown, { notes: false, deckData: await deckData(presentation, ownerId), live, locale: viewerLocale(req), langMenu: langMenu(presentation, lang, `/live/${session.code}`) }))
     const liveScript = `
     <script>
     // ── Live session viewer ──────────────────────────────────

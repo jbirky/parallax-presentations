@@ -1,5 +1,7 @@
 {
-  "_review": ["*"],
+  "_review": [
+    "*"
+  ],
   "deck": {
     "untitled": "عرض تقديمي",
     "references": "المراجع"
@@ -154,7 +156,10 @@
     "elapsed": "الوقت منذ البدء",
     "notes": "ملاحظات المتحدث",
     "noNotes": "لا توجد ملاحظات لهذه الشريحة",
-    "upcoming": "الشرائح التالية"
+    "upcoming": "الشرائح التالية",
+    "presentingIn": "العرض باللغة {language}",
+    "showSourceNotes": "إظهار الملاحظات باللغة {language}",
+    "sourceNotes": "الملاحظات باللغة {language}"
   },
   "elements": {
     "play": "تشغيل",
@@ -163,5 +168,9 @@
     "zoomOut": "تصغير",
     "showWhole": "عرض الصورة كاملة",
     "fade": "التلاشي بين الصورتين"
+  },
+  "language": {
+    "choose": "اللغة",
+    "machine": "ترجمة آلية"
   }
 }

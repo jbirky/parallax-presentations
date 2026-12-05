@@ -133,7 +133,10 @@
     "elapsed": "Time since you started",
     "notes": "Speaker notes",
     "noNotes": "No notes for this slide",
-    "upcoming": "Upcoming slides"
+    "upcoming": "Upcoming slides",
+    "presentingIn": "Presenting in {language}",
+    "showSourceNotes": "Show the notes in {language}",
+    "sourceNotes": "Notes in {language}"
   },
   "elements": {
     "play": "Play",
@@ -142,5 +145,9 @@
     "zoomOut": "Zoom out",
     "showWhole": "Show the whole picture",
     "fade": "Fade between the pictures"
+  },
+  "language": {
+    "choose": "Language",
+    "machine": "Machine translated"
   }
 }

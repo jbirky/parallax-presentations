@@ -16,7 +16,10 @@
     "disableSharing": "Desativar compartilhamento",
     "generateAPublicLink": "Gere um link público para ver esta apresentação sem o editor.",
     "enableSharing": "Ativar compartilhamento",
-    "disableHint": "O link para de funcionar de vez; compartilhar de novo cria um novo."
+    "disableHint": "O link para de funcionar de vez; compartilhar de novo cria um novo.",
+    "opensIn": "Abre em",
+    "opensInViewer": "O idioma de quem assiste",
+    "opensInHint": "Quem assiste pode trocar de idioma pelo menu ao lado de Tela cheia."
   },
   "practice": {
     "slideN": "Slide {n}",
@@ -374,7 +377,11 @@
     "gettingStartedChecklist": "Lista de primeiros passos",
     "gettingStartedChecklistTitle": "Cinco passos para a primeira palestra, acima da lista de slides",
     "reportAProblem": "Relatar um problema…",
-    "arrangeMenu": "Organizar"
+    "arrangeMenu": "Organizar",
+    "offlineHtmlAllLanguages": "HTML offline, todos os idiomas",
+    "offlineHtmlAllLanguagesTitle": "Um único arquivo que funciona offline, com um menu para alternar entre os idiomas da apresentação",
+    "exportLanguage": "Idioma: {language}",
+    "exportLanguageTitle": "O idioma das exportações para PDF, PowerPoint, HTML, GitHub e Zenodo"
   },
   "export": {
     "pptxUnread": "Não foi possível adicionar estes itens ao arquivo do PowerPoint:\n\n{list}\n\nUma imagem em outro site pode não permitir ser copiada: envie-a para a apresentação.",

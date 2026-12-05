@@ -134,10 +134,11 @@ export const api = {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data)
   }).then(safeJson),
-  pushToGithub: (id, message) => authFetch(`${BASE}/presentations/${id}/github/push`, {
+  // lang: one of the deck's translations for the page pushed, else as written
+  pushToGithub: (id, message, lang) => authFetch(`${BASE}/presentations/${id}/github/push`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message }),
+    body: JSON.stringify(lang ? { message, lang } : { message }),
   }).then(async r => {
     const body = await safeJson(r)
     if (!r.ok) throw new Error(body.error || 'Push failed')

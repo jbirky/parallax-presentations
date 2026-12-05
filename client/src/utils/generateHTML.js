@@ -279,7 +279,10 @@ const CUSTOM_TRANSITIONS = ['differential-rotation']
 // deck, for its polls (pollElement.js): { join: { url, shown, code, qr } }
 // for the presenter's, or { viewer: true, joinUrl } for the audience's;
 // opts.locale is the viewer's language ('es', 'es-MX'; English by default), for
-// the words Parallax puts around the deck (i18n/viewer.js), not the deck's own
+// the words Parallax puts around the deck (i18n/viewer.js), not the deck's own;
+// opts.langMenu, for a translated deck, puts a menu of the languages it reads
+// in beside the Fullscreen button (langMenuHtml): { current, items } with
+// items as utils/translations.js deckLanguageMenu gives them
 
 // A theme's stylesheet (utils/themeCss.js) as a <style> for a page's head,
 // after the page's own styles and before the deck's custom CSS, or ''. A
@@ -346,6 +349,77 @@ export const ADDRESS_GUARD_SCRIPT = `    ['replaceState', 'pushState'].forEach(f
         try { write.call(window.history, state, unused, url); } catch (e) { /* the address stays as it was */ }
       };
     });`
+
+// The viewer's language menu, for a deck translated into other languages: a
+// small button beside Fullscreen, its own language's name on it, opening the
+// list. Each language is named in itself; one nobody has reviewed says it's
+// machine translated, in the viewer's words. A language with an href is a link
+// to that page (the slide showing kept after #); one without asks the page
+// around this one for it (the offline file with every language,
+// utils/offlineExport.js). Mouse and touch only, and never focused: keys only
+// change slides. '' with fewer than two languages.
+function langMenuHtml(menu, words) {
+  const items = (Array.isArray(menu?.items) ? menu.items : []).filter(i => i && typeof i.code === 'string')
+  if (items.length < 2) return ''
+  const current = items.find(i => i.code === menu.current) || items[0]
+  const globe = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg>'
+  const list = items.map(i => {
+    const code = escapeHtml(i.code)
+    const href = typeof i.href === 'string' && i.href ? ` href="${escapeHtml(i.href)}"` : ''
+    const machine = i.machine ? `<small lang="${escapeHtml(words._lang)}">${escapeHtml(words['language.machine'])}</small>` : ''
+    return `<a role="menuitemradio" tabindex="-1" aria-checked="${i.code === current.code}" data-lang="${code}"${href}><span lang="${code}">${escapeHtml(i.name || i.code)}</span>${machine}</a>`
+  }).join('')
+  return `
+  <style>
+    #lang-menu { position:fixed; top:16px; right:16px; z-index:9999; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+    #lang-btn { display:flex; align-items:center; gap:6px; background:rgba(0,0,0,0.5); color:white; border:1px solid rgba(255,255,255,0.3); border-radius:6px; padding:6px 10px; cursor:pointer; font-size:13px; line-height:1.2; backdrop-filter:blur(4px); transition:background 0.15s; }
+    #lang-btn:hover { background:rgba(0,0,0,0.75); }
+    #lang-list { position:absolute; right:0; top:calc(100% + 6px); min-width:170px; max-height:70vh; overflow:auto; background:rgba(15,15,25,0.96); border:1px solid rgba(255,255,255,0.15); border-radius:8px; padding:4px; box-shadow:0 8px 24px rgba(0,0,0,0.45); }
+    #lang-list[hidden] { display:none; }
+    #lang-list a { display:block; padding:7px 10px; border-radius:5px; color:#fff; text-decoration:none; font-size:13px; line-height:1.3; cursor:pointer; white-space:nowrap; }
+    #lang-list a:hover { background:rgba(99,102,241,0.35); }
+    #lang-list a[aria-checked="true"] { background:rgba(99,102,241,0.6); }
+    #lang-list small { display:block; font-size:11px; color:rgba(255,255,255,0.6); }
+    :fullscreen #lang-menu, :-webkit-full-screen #lang-menu { display:none; }
+  </style>
+  <div id="lang-menu"><button id="lang-btn" type="button" tabindex="-1" aria-haspopup="menu" aria-expanded="false" title="${escapeHtml(words['language.choose'])}" aria-label="${escapeHtml(words['language.choose'])}">${globe}<span lang="${escapeHtml(current.code)}">${escapeHtml(current.name || current.code)}</span></button><div id="lang-list" role="menu" hidden>${list}</div></div>
+  <script>${LANG_MENU_SCRIPT}</script>`
+}
+
+// The menu's script (langMenuHtml). Written without backslashes: it's a
+// template literal that becomes the page's own code.
+const LANG_MENU_SCRIPT = `
+    (function () {
+      var menu = document.getElementById('lang-menu');
+      var btn = document.getElementById('lang-btn');
+      var list = document.getElementById('lang-list');
+      var fs = document.getElementById('fs-btn');
+      // Beside the Fullscreen button, whatever its width in this language
+      function place() { menu.style.right = (fs && fs.offsetWidth ? fs.offsetWidth + 24 : 16) + 'px'; }
+      place();
+      window.addEventListener('resize', place);
+      function open(on) { list.hidden = !on; btn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+      // Never focused, so Space and Enter stay the deck's
+      [btn, list].forEach(function (node) { node.addEventListener('mousedown', function (e) { e.preventDefault(); }); });
+      btn.addEventListener('click', function (e) { e.stopPropagation(); open(list.hidden); btn.blur(); });
+      document.addEventListener('click', function (e) { if (!menu.contains(e.target)) open(false); });
+      // The slide showing, as reveal.js writes it after #
+      function at() {
+        var i = window.Reveal && Reveal.getIndices ? Reveal.getIndices() : null;
+        return i ? { h: i.h || 0, v: i.v || 0, hash: '#/' + (i.h || 0) + (i.v ? '/' + i.v : '') } : { h: 0, v: 0, hash: '' };
+      }
+      list.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[data-lang]') : null;
+        if (!a) return;
+        e.preventDefault();
+        open(false);
+        if (a.getAttribute('aria-checked') === 'true') return;
+        var href = a.getAttribute('href');
+        var where = at();
+        if (href) window.location.href = href + (href.indexOf('#') < 0 ? where.hash : '');
+        else if (window.parent !== window) window.parent.postMessage({ type: 'parallax-lang', lang: a.getAttribute('data-lang'), h: where.h, v: where.v }, '*');
+      });
+    })();`
 
 export function generateRevealHTML(presentation, opts = {}) {
   // The words around the deck, in the viewer's language
@@ -1040,7 +1114,7 @@ ${slidesHtml}
   </div>${graphSharedHtml(graphParts)}
   <button id="fs-btn" title="${escapeHtml(words['controls.fullscreenTitle'])}" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">&#x26F6; ${escapeHtml(words['controls.fullscreen'])}</button>
   <button id="overview-toggle" title="${escapeHtml(words['controls.overviewTitle'])}">&#x25A6; ${escapeHtml(words['controls.overview'])}</button>
-  <div id="overview-panel"><div class="ov-header"><span>${escapeHtml(words['controls.slides'])}</span><span id="ov-count"></span></div><div class="ov-body ${sanitizeAttr(presentation.overviewLayout || 'linear')}" id="ov-body"></div></div>
+  <div id="overview-panel"><div class="ov-header"><span>${escapeHtml(words['controls.slides'])}</span><span id="ov-count"></span></div><div class="ov-body ${sanitizeAttr(presentation.overviewLayout || 'linear')}" id="ov-body"></div></div>${langMenuHtml(opts.langMenu, words)}
   <div id="laser-dot"></div>
   <canvas id="spotlight-overlay"></canvas>
   <script src="${libUrl('reveal.js', 'dist/reveal.js')}"></script>
@@ -2260,9 +2334,11 @@ export function livePresentInWindow(presentation, sessionId, onViewerCount, { qr
   return win
 }
 
-// locale: the presenter's interface language, for the page's own words
-export function presenterInWindow(presentation, { locale } = {}) {
-  const html = generatePresenterHTML(presentation, { locale })
+// locale: the presenter's interface language, for the page's own words;
+// sourceDeck: the deck as written, when `presentation` is one of its
+// translations (generatePresenterHTML)
+export function presenterInWindow(presentation, { locale, sourceDeck } = {}) {
+  const html = generatePresenterHTML(presentation, { locale, sourceDeck })
   const blob = new Blob([html], { type: 'text/html' })
   const url = URL.createObjectURL(blob)
   window.open(url, '_blank')
@@ -2271,11 +2347,22 @@ export function presenterInWindow(presentation, { locale } = {}) {
 
 // The presenter's view: the deck, the slide's notes, upcoming slides and a
 // timer. Its own words are in the presenter's language (opts.locale); the
-// notes and thumbnails are the deck's, in its language (deck.lang)
+// notes and thumbnails are the deck's, in the language presented
+// (presentation.lang). opts.sourceDeck is the deck as written, given when
+// `presentation` is one of its translations (utils/translations.js
+// localizeDeck): the header says which language is presented, and a toggle
+// shows the notes as written beneath the translated ones.
 export function generatePresenterHTML(presentation, opts = {}) {
   const words = viewerWords(opts.locale || 'en')
   const fill = (text, parts) => text.replace(/\{(\w+)\}/g, (all, name) => (name in parts ? escapeHtml(String(parts[name])) : all))
   const contentLang = htmlLangAttr(presentation) + textDirAttr(presentation)
+  // Presenting a translation: its language, and the notes as written
+  const shownLang = cleanLang(presentation.lang)
+  const sourceLang = cleanLang(opts.sourceDeck?.lang)
+  const translated = !!(shownLang && sourceLang && shownLang !== sourceLang)
+  const langName = code => { try { return new Intl.DisplayNames([words._lang, 'en'], { type: 'language' }).of(code) || code } catch { return code } }
+  const sourceNotes = translated ? (opts.sourceDeck.slides || []).map(s => (typeof s?.notes === 'string' ? s.notes : '')) : null
+  const sourceAttr = translated ? ` lang="${sourceLang}"${isRtl(sourceLang) ? ' dir="rtl"' : ''}` : ''
   // Numbers: they're written into pages' scripts and styles
   const slideW = Number(presentation.slideWidth) || 960
   const slideH = Number(presentation.slideHeight) || 540
@@ -2342,6 +2429,11 @@ export function generatePresenterHTML(presentation, opts = {}) {
     .pv-thumb.active { border-color: rgba(99,102,241,0.9); }
     .pv-thumb.current { border-color: rgba(34,197,94,0.8); }
     .pv-thumb-num { position: absolute; top: 2px; left: 2px; font-size: 8px; color: rgba(255,255,255,0.7); background: rgba(0,0,0,0.6); padding: 1px 4px; border-radius: 2px; z-index: 2; }
+    .pv-lang { font-size: 11px; font-weight: 600; color: #c7d2fe; background: rgba(99,102,241,0.25); border: 1px solid rgba(99,102,241,0.5); border-radius: 10px; padding: 2px 8px; }
+    .pv-source-toggle { display: flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 12px; color: rgba(255,255,255,0.55); cursor: pointer; user-select: none; }
+    .pv-source { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.15); }
+    .pv-source[hidden] { display: none; }
+    .pv-source .pv-notes-text { color: rgba(255,255,255,0.6); font-size: 14px; }
     .pv-nav { display: flex; gap: 6px; }
     .pv-nav button { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: #e0e0e0; border-radius: 4px; padding: 3px 10px; cursor: pointer; font-size: 12px; }
     .pv-nav button:hover { background: rgba(255,255,255,0.14); }
@@ -2354,6 +2446,7 @@ export function generatePresenterHTML(presentation, opts = {}) {
         <span class="pv-header-title"${contentLang}>${escapeHtml(presentation.title || words['deck.untitled'])}</span>
         <span class="pv-header-slide" id="pv-slide-indicator">${fill(escapeHtml(words['presenter.slideOf']), { n: 1, total: slides.length })}</span>
         <div style="display:flex;align-items:center;gap:12px;">
+${translated ? `<span class="pv-lang" id="pv-lang">${fill(escapeHtml(words['presenter.presentingIn']), { language: langName(shownLang) })}</span>` : ''}
           <span class="pv-header-time" id="pv-elapsed" title="${escapeHtml(words['presenter.elapsed'])}">00:00</span>
           <div class="pv-nav">
             <button id="pv-prev" title="${escapeHtml(words['presenter.prevTitle'])}">${escapeHtml(words['presenter.prev'])}</button>
@@ -2368,7 +2461,12 @@ export function generatePresenterHTML(presentation, opts = {}) {
     <div class="pv-sidebar">
       <div class="pv-notes" id="pv-notes">
         <div class="pv-notes-label">${escapeHtml(words['presenter.notes'])}</div>
-        <div class="pv-notes-text" id="pv-notes-text"${contentLang}></div>
+        <div class="pv-notes-text" id="pv-notes-text"${contentLang}></div>${translated ? `
+        <label class="pv-source-toggle"><input type="checkbox" id="pv-source-toggle" tabindex="-1"> ${fill(escapeHtml(words['presenter.showSourceNotes']), { language: langName(sourceLang) })}</label>
+        <div class="pv-source" id="pv-source" hidden>
+          <div class="pv-notes-label">${fill(escapeHtml(words['presenter.sourceNotes']), { language: langName(sourceLang) })}</div>
+          <div class="pv-notes-text" id="pv-source-text"${sourceAttr}></div>
+        </div>` : ''}
       </div>
       <div class="pv-upcoming" id="pv-upcoming">
         <div class="pv-upcoming-label">${escapeHtml(words['presenter.upcoming'])}</div>
@@ -2381,6 +2479,7 @@ export function generatePresenterHTML(presentation, opts = {}) {
   ${deck.script}
   <script>
     var SLIDES = ${slideMeta};
+    var SOURCE_NOTES = ${scriptValue(sourceNotes)};
     var WORDS = ${scriptValue({ slideOf: words['presenter.slideOf'], noNotes: words['presenter.noNotes'], lang: words._lang })};
     var TOTAL = SLIDES.length;
     var currentFlat = 0;
@@ -2429,6 +2528,18 @@ export function generatePresenterHTML(presentation, opts = {}) {
         empty.textContent = WORDS.noNotes;
         notesText.appendChild(empty);
       }
+      if (SOURCE_NOTES) {
+        var written = SOURCE_NOTES[flatIdx] || '';
+        var sourceText = document.getElementById('pv-source-text');
+        sourceText.textContent = written;
+        if (!written) {
+          var none = document.createElement('span');
+          none.className = 'pv-notes-empty';
+          none.lang = WORDS.lang;
+          none.textContent = WORDS.noNotes;
+          sourceText.appendChild(none);
+        }
+      }
       var section = meta.section ? '  —  ' + meta.section : '';
       indicator.textContent = WORDS.slideOf.split('{n}').join(String(flatIdx + 1)).split('{total}').join(String(TOTAL)) + section;
       thumbs.forEach(function(t, i) {
@@ -2448,6 +2559,19 @@ export function generatePresenterHTML(presentation, opts = {}) {
       if (typeof e.data.slide === 'number' && e.data.slide >= 0) updateState(e.data.slide);
     });
     updateState(0);
+
+    // The notes as written beneath the translated ones, when asked for (and
+    // remembered in this browser)
+    var sourceToggle = document.getElementById('pv-source-toggle');
+    if (sourceToggle) {
+      var showSource = function (on) {
+        document.getElementById('pv-source').hidden = !on;
+        try { localStorage.setItem('parallax-presenter-source-notes', on ? '1' : ''); } catch (e) { /* not remembered */ }
+      };
+      try { sourceToggle.checked = localStorage.getItem('parallax-presenter-source-notes') === '1'; } catch (e) { /* not remembered */ }
+      showSource(sourceToggle.checked);
+      sourceToggle.addEventListener('change', function () { showSource(sourceToggle.checked); sourceToggle.blur(); });
+    }
 
     // Navigation
     function goFlat(fi) {

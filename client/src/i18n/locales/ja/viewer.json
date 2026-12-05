@@ -136,7 +136,10 @@
     "elapsed": "開始からの経過時間",
     "notes": "スピーカーノート",
     "noNotes": "このスライドにはノートがありません",
-    "upcoming": "次のスライド"
+    "upcoming": "次のスライド",
+    "presentingIn": "{language}で発表中",
+    "showSourceNotes": "{language}のノートを表示",
+    "sourceNotes": "{language}のノート"
   },
   "elements": {
     "play": "再生",
@@ -145,5 +148,9 @@
     "zoomOut": "縮小",
     "showWhole": "画像全体を表示",
     "fade": "2 枚の画像をフェードで切り替え"
+  },
+  "language": {
+    "choose": "言語",
+    "machine": "機械翻訳"
   }
 }

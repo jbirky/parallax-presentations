@@ -1,5 +1,7 @@
 {
-  "_review": ["*"],
+  "_review": [
+    "*"
+  ],
   "text": {
     "placeholder": "انقر لبدء الكتابة..."
   },
@@ -14,7 +16,10 @@
     "disableSharing": "تعطيل المشاركة",
     "generateAPublicLink": "أنشئ رابطًا عامًا لمشاهدة هذا العرض التقديمي دون المحرر.",
     "enableSharing": "تفعيل المشاركة",
-    "disableHint": "يتوقف الرابط عن العمل نهائيًا؛ والمشاركة من جديد تنشئ رابطًا جديدًا."
+    "disableHint": "يتوقف الرابط عن العمل نهائيًا؛ والمشاركة من جديد تنشئ رابطًا جديدًا.",
+    "opensIn": "يُفتح باللغة",
+    "opensInViewer": "لغة المشاهد",
+    "opensInHint": "يمكن للمشاهدين تبديل اللغة من القائمة بجانب ملء الشاشة."
   },
   "practice": {
     "slideN": "الشريحة {n}",
@@ -392,7 +397,11 @@
     "gettingStartedChecklist": "قائمة مهام البدء",
     "gettingStartedChecklistTitle": "خمس خطوات نحو أول عرض، فوق قائمة الشرائح",
     "reportAProblem": "الإبلاغ عن مشكلة…",
-    "arrangeMenu": "ترتيب"
+    "arrangeMenu": "ترتيب",
+    "offlineHtmlAllLanguages": "HTML دون اتصال، كل اللغات",
+    "offlineHtmlAllLanguagesTitle": "ملف واحد يعمل دون اتصال، مع قائمة للتبديل بين لغات العرض التقديمي",
+    "exportLanguage": "اللغة: {language}",
+    "exportLanguageTitle": "لغة التصدير إلى PDF وPowerPoint وHTML وGitHub وZenodo"
   },
   "export": {
     "pptxUnread": "تعذّرت إضافة هذه إلى ملف PowerPoint:\n\n{list}\n\nقد لا تسمح صورة على موقع آخر بنسخها: ارفعها إلى العرض التقديمي بدلًا من ذلك.",

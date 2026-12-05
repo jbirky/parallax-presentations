@@ -974,6 +974,73 @@ describe('the deck language', () => {
     expect(es).toContain('Esta diapositiva no tiene notas')
     expect(es).not.toContain('Upcoming')
   })
+
+  it('puts a translated deck’s language menu beside Fullscreen, with each language named in itself', () => {
+    const langMenu = { current: 'es', items: [
+      { code: 'en', name: 'English', machine: false, href: '/share/t?lang=en' },
+      { code: 'es', name: 'Español', machine: false, href: '/share/t?lang=es' },
+      { code: 'de', name: 'Deutsch', machine: true, href: '/share/t?lang=de' },
+    ] }
+    const html = generateRevealHTML(deck('es'), { langMenu, locale: 'fr' })
+    expect(html).toContain('id="lang-menu"')
+    expect(html).toMatch(/<button id="lang-btn"[^>]*tabindex="-1"[^>]*title="Langue"/)
+    expect(html).toContain('<span lang="es">Español</span></button>')
+    expect(html).toContain('aria-checked="true" data-lang="es" href="/share/t?lang=es"')
+    expect(html).toContain('<small lang="fr">Traduction automatique</small>')
+    expect(html.match(/<small/g)).toHaveLength(1)
+    // No menu for one language, or none
+    expect(generateRevealHTML(deck('es'), { langMenu: { current: 'es', items: [langMenu.items[1]] } })).not.toContain('id="lang-menu"')
+    expect(generateRevealHTML(deck('es'))).not.toContain('id="lang-menu"')
+  })
+
+  it('escapes what the language menu writes', () => {
+    const langMenu = { current: 'x', items: [
+      { code: 'x', name: '<img src=x onerror=alert(1)>', href: 'javascript:"><script>' },
+      { code: 'y"><b>', name: 'Y' },
+    ] }
+    const html = generateRevealHTML(deck('es'), { langMenu })
+    expect(html).not.toContain('<img src=x')
+    expect(html).not.toContain('"><script>')
+    expect(html).not.toContain('y"><b>')
+  })
+
+  it('switches language from the menu by its link, on the slide showing, or asks the page around it', () => {
+    const items = [{ code: 'en', name: 'English' }, { code: 'es', name: 'Español' }]
+    const html = generateRevealHTML(deck('en'), { langMenu: { current: 'en', items } })
+    const [, markup, script] = /(<div id="lang-menu">[\s\S]*?<\/div><\/div>)\s*<script>([\s\S]*?)<\/script>/.exec(html)
+    expect(script).not.toContain('\\')
+    const win = new Window()
+    win.document.body.innerHTML = `<button id="fs-btn">Fullscreen</button>${markup}`
+    const posted = []
+    // In a page of its own (the offline file with every language)
+    const fakeWindow = { parent: { postMessage: m => posted.push(m) }, addEventListener: () => {}, Reveal: { getIndices: () => ({ h: 3, v: 1 }) }, location: {} }
+    new Function('window', 'document', 'Reveal', script)(fakeWindow, win.document, fakeWindow.Reveal)
+    const btn = win.document.getElementById('lang-btn')
+    const list = win.document.getElementById('lang-list')
+    expect(list.hidden).toBe(true)
+    btn.click()
+    expect(list.hidden).toBe(false)
+    expect(btn.getAttribute('aria-expanded')).toBe('true')
+    list.querySelector('a[data-lang="es"]').click()
+    expect(list.hidden).toBe(true)
+    expect(posted).toEqual([{ type: 'parallax-lang', lang: 'es', h: 3, v: 1 }])
+  })
+
+  it('shows the presenter which translation is presented, and the notes as written on request', () => {
+    const source = { ...deck('en'), title: 'Talk', slides: [{ id: 's1', notes: 'Say hello', elements: [] }] }
+    const shown = { ...source, lang: 'es', slides: [{ id: 's1', notes: 'Di hola', elements: [] }] }
+    const html = generatePresenterHTML(shown, { sourceDeck: source })
+    expect(html).toContain('id="pv-lang">Presenting in Spanish</span>')
+    expect(html).toContain('Show the notes in English')
+    expect(html).toContain('id="pv-source-text" lang="en"')
+    expect(html).toContain('var SOURCE_NOTES = ["Say hello"]')
+    expect(html).toMatch(/<input type="checkbox" id="pv-source-toggle" tabindex="-1">/)
+    // Not for the deck as written
+    const plain = generatePresenterHTML(source, { sourceDeck: source })
+    expect(plain).not.toContain('id="pv-lang"')
+    expect(plain).toContain('var SOURCE_NOTES = null')
+    expect(generatePresenterHTML(source)).not.toContain('id="pv-source-toggle"')
+  })
 })
 
 // Present mode's drawing toolbar, in the viewer's language

@@ -136,7 +136,10 @@
     "elapsed": "已用时间",
     "notes": "演讲者备注",
     "noNotes": "本页没有备注",
-    "upcoming": "后续幻灯片"
+    "upcoming": "后续幻灯片",
+    "presentingIn": "正在以{language}演示",
+    "showSourceNotes": "显示{language}备注",
+    "sourceNotes": "{language}备注"
   },
   "elements": {
     "play": "播放",
@@ -145,5 +148,9 @@
     "zoomOut": "缩小",
     "showWhole": "显示整张图片",
     "fade": "在两张图片之间渐变"
+  },
+  "language": {
+    "choose": "语言",
+    "machine": "机器翻译"
   }
 }

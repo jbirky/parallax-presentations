@@ -1,5 +1,7 @@
 {
-  "_review": ["*"],
+  "_review": [
+    "*"
+  ],
   "text": {
     "placeholder": "Klik om te beginnen met typen..."
   },
@@ -14,7 +16,10 @@
     "disableSharing": "Delen uitschakelen",
     "generateAPublicLink": "Maak een openbare link om deze presentatie zonder de editor te bekijken.",
     "enableSharing": "Delen inschakelen",
-    "disableHint": "De link werkt dan definitief niet meer; opnieuw delen maakt een nieuwe."
+    "disableHint": "De link werkt dan definitief niet meer; opnieuw delen maakt een nieuwe.",
+    "opensIn": "Opent in",
+    "opensInViewer": "De taal van de kijker",
+    "opensInHint": "Kijkers kunnen van taal wisselen via het menu naast Volledig scherm."
   },
   "practice": {
     "slideN": "Dia {n}",
@@ -372,7 +377,11 @@
     "gettingStartedChecklist": "Checklist Aan de slag",
     "gettingStartedChecklistTitle": "Vijf stappen naar een eerste presentatie, boven de dialijst",
     "reportAProblem": "Een probleem melden…",
-    "arrangeMenu": "Schikken"
+    "arrangeMenu": "Schikken",
+    "offlineHtmlAllLanguages": "Offline-HTML, alle talen",
+    "offlineHtmlAllLanguagesTitle": "Eén bestand dat offline werkt, met een menu om tussen de talen van de presentatie te wisselen",
+    "exportLanguage": "Taal: {language}",
+    "exportLanguageTitle": "De taal van exports naar PDF, PowerPoint, HTML, GitHub en Zenodo"
   },
   "export": {
     "pptxUnread": "Deze konden niet aan het PowerPoint-bestand worden toegevoegd:\n\n{list}\n\nEen afbeelding op een andere website laat zich misschien niet kopiëren: upload hem dan naar de presentatie.",

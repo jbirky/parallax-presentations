@@ -32,8 +32,9 @@ import { useDeckDoc } from '../utils/useDeckDoc'
 import { exportToPptx } from '../utils/exportPptx'
 import { getCanvasHeight, getCanvasWidth, isPinned } from '../utils/scrollingSlides'
 import { simplifyPoints } from '../utils/drawingUtils'
-import { generateOfflineHTML } from '../utils/offlineExport'
-import { localizeDeck, deckLanguages, translationSegments, confirmTranslation, segmentRef } from '../utils/translations'
+import { generateOfflineHTML, multiLanguageOfflineHTML } from '../utils/offlineExport'
+import { localizeDeck, deckLanguages, translationSegments, confirmTranslation, segmentRef, deckLanguageMenu } from '../utils/translations'
+import { cleanLang } from '../utils/deckLang'
 import { translatedEdit } from '../utils/translationEdits'
 import DeckLanguages, { contentLanguageChange } from '../components/DeckLanguages'
 import EditLanguageSwitch from '../components/EditLanguageSwitch'
@@ -195,6 +196,25 @@ async function downloadOfflineHTML(presentation, locale, lang = null) {
   URL.revokeObjectURL(url)
 }
 
+// The same, with every language a translated deck reads in: one page per
+// language, each with a language menu that swaps to another in the file
+// (offlineExport.js multiLanguageOfflineHTML), opening in `start`
+async function downloadOfflineAllLanguages(presentation, locale, start) {
+  const menu = deckLanguageMenu(presentation)
+  const pages = {}
+  for (const item of menu) {
+    pages[item.code] = await generateOfflineHTML(generateRevealHTML(localizeDeck(presentation, item.code), { locale, langMenu: { current: item.code, items: menu } }))
+  }
+  const html = multiLanguageOfflineHTML(pages, { start, title: presentation.title || '' })
+  const blob = new Blob([html], { type: 'text/html' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `${(presentation.title || 'presentation').replace(/[^a-z0-9]/gi, '_')}_offline_all_languages.html`
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
 const CODE_THEME_CSS = {
   'monokai': monokaiCSS,
   'github-dark': githubDarkCSS,
@@ -287,6 +307,16 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   const editLangRef = useRef(null)
   editLangRef.current = activeEditLang
   const presentation = useMemo(() => (activeEditLang ? localizeDeck(sourceDeck, activeEditLang) : sourceDeck), [sourceDeck, activeEditLang])
+  // The language exports are in (File > Export > Language): the one picked
+  // there, else the one being edited, else the deck's own. exportLangParam is
+  // what the server's exports take: a translation's code, or nothing for the
+  // deck as written.
+  const [exportLangPick, setExportLangPick] = useState(null)
+  const deckOwnLang = cleanLang(sourceDeck?.lang)
+  const exportLangs = sourceDeck && deckOwnLang ? [deckOwnLang, ...deckLanguages(sourceDeck)] : []
+  const exportLang = exportLangs.includes(exportLangPick) ? exportLangPick : (activeEditLang || deckOwnLang)
+  const exportLangParam = exportLang && exportLang !== deckOwnLang ? exportLang : undefined
+  const exportDeck = useMemo(() => (exportLangParam && sourceDeck ? localizeDeck(sourceDeck, exportLangParam) : sourceDeck), [sourceDeck, exportLangParam])
   const onRefusedRef = useRef(null)
   const setPresentation = update => {
     if (viewOnlyRef.current) return
@@ -787,7 +817,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
     setGithubPushing(true)
     setGithubStatus(null)
     try {
-      const result = await api.pushToGithub(presentationId, githubCommitMsg.trim() || undefined)
+      const result = await api.pushToGithub(presentationId, githubCommitMsg.trim() || undefined, exportLangParam)
       setGithubStatus({ type: 'success', message: t('editor.github.pushed'), url: result.url })
       setGithubCommitMsg('')
     } catch (err) {
@@ -821,7 +851,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
         license: zenodoMeta.license || undefined,
       }
       if (!meta.creators.length) throw new Error(t('editor.zenodo.creatorRequired'))
-      const result = await api.publishToZenodo(presentationId, meta)
+      const result = await api.publishToZenodo(presentationId, exportLangParam ? { ...meta, lang: exportLangParam } : meta)
       setZenodoStatus({ type: 'success', message: t(result.isNewVersion ? 'editor.zenodo.publishedNewVersion' : 'editor.zenodo.published', { doi: result.doi }), url: result.url, doi: result.doi })
       api.getZenodoStatus(presentationId).then(setZenodoPubStatus).catch(() => {})
     } catch (err) {
@@ -3824,7 +3854,7 @@ function draw() {
 
   const exportPptx = async () => {
     try {
-      const unread = await exportToPptx(presentation)
+      const unread = await exportToPptx(exportDeck)
       if (unread.length) alert(t('editor.export.pptxUnread', { list: unread.map(s => (s.length > 120 ? `${s.slice(0, 120)}…` : s)).join('\n') }))
     } catch (err) { alert(t('editor.export.pptxFailed', { error: err.message })) }
   }
@@ -3840,13 +3870,19 @@ function draw() {
         { label: t('editor.menu.slidesFromAnotherPresentation'), action: () => setShowImportSlideModal(true) },
       ] },
       { label: t('editor.menu.export'), items: [
-        { label: 'PDF', action: () => exportPDF(presentation, { locale }) },
+        { label: 'PDF', action: () => exportPDF(exportDeck, { locale }) },
         { label: 'PowerPoint (.pptx)', action: exportPptx },
-        { label: 'HTML', action: () => downloadHTML(presentation) },
-        { label: t('editor.menu.thisSlideAsHtml'), action: () => downloadSlideHTML(presentation, currentSlideIndex) },
-        { label: t('editor.menu.offlineHtml'), title: t('editor.menu.offlineHtmlTitle'), action: () => downloadOfflineHTML(presentation, locale) },
+        { label: 'HTML', action: () => downloadHTML(exportDeck) },
+        { label: t('editor.menu.thisSlideAsHtml'), action: () => downloadSlideHTML(exportDeck, currentSlideIndex) },
+        { label: t('editor.menu.offlineHtml'), title: t('editor.menu.offlineHtmlTitle'), action: () => downloadOfflineHTML(sourceDeck, locale, exportLangParam || null) },
+        exportLangs.length > 1 && { label: t('editor.menu.offlineHtmlAllLanguages'), title: t('editor.menu.offlineHtmlAllLanguagesTitle'), action: () => downloadOfflineAllLanguages(sourceDeck, locale, exportLang) },
         annotationSets.length > 0 && { label: t('editor.menu.withAnnotations'), action: () => setShowSessions(true) },
-      ] },
+        // A translated deck's exports are in one of its languages
+        exportLangs.length > 1 && '-',
+        exportLangs.length > 1 && { label: t('editor.menu.exportLanguage', { language: languageName(exportLang, locale) }), title: t('editor.menu.exportLanguageTitle'), items: exportLangs.map(code => ({
+          label: languageName(code, locale), radio: true, checked: code === exportLang, action: () => setExportLangPick(code),
+        })) },
+      ].filter(Boolean) },
       '-',
       { label: t('editor.menu.versionHistory'), action: openHistory },
       { label: t('editor.menu.files'), title: t('editor.menu.filesTitle'), action: openFiles },
@@ -4097,7 +4133,7 @@ function draw() {
                     style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '8px 12px', background: 'none', border: 'none', color: 'var(--text-primary)', fontSize: 13, cursor: 'pointer', textAlign: 'left' }}
                     onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-hover)'}
                     onMouseLeave={e => e.currentTarget.style.background = 'none'}
-                    onClick={() => { setShowPresentDropdown(false); tickStep('present'); presenterInWindow(presentation, { locale }) }}
+                    onClick={() => { setShowPresentDropdown(false); tickStep('present'); presenterInWindow(presentation, { locale, sourceDeck: activeEditLang ? sourceDeck : undefined }) }}
                   >
                     <Monitor size={14} />
                     {t('editor.present.presenterMode')}
@@ -6170,6 +6206,34 @@ function draw() {
                     />
                     <div style={{ fontSize: 11, color: '#a0a0b0', marginTop: 4 }}>{t('editor.share.clickToCopyLink')}</div>
                   </div>
+                  {exportLangs.length > 1 && (
+                    // A translated deck's link opens in the viewer's language,
+                    // or in one its author pins (deck.shareLang); viewers
+                    // switch from the page's language menu either way
+                    <div>
+                      <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#c0c0d0' }}>
+                        {t('editor.share.opensIn')}
+                        <select
+                          data-testid="share-opens-in"
+                          value={exportLangs.includes(cleanLang(sourceDeck?.shareLang)) ? cleanLang(sourceDeck.shareLang) : ''}
+                          onChange={e => {
+                            const code = e.target.value
+                            setSourceDeck(prev => {
+                              const next = { ...prev }
+                              if (code) next.shareLang = code
+                              else delete next.shareLang
+                              return next
+                            })
+                          }}
+                          style={{ flex: 1, padding: '6px 8px', borderRadius: 6, border: '1px solid #3a3a4e', background: '#2a2a3e', color: '#e0e0e0', fontSize: 12 }}
+                        >
+                          <option value="">{t('editor.share.opensInViewer')}</option>
+                          {exportLangs.map(code => <option key={code} value={code}>{languageName(code, locale)}</option>)}
+                        </select>
+                      </label>
+                      <div style={{ fontSize: 11, color: '#a0a0b0', marginTop: 4 }}>{t('editor.share.opensInHint')}</div>
+                    </div>
+                  )}
                   <button
                     className="btn btn-danger"
                     style={{ width: '100%', justifyContent: 'center' }}

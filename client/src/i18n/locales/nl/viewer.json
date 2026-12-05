@@ -1,5 +1,7 @@
 {
-  "_review": ["*"],
+  "_review": [
+    "*"
+  ],
   "deck": {
     "untitled": "Presentatie",
     "references": "Referenties"
@@ -134,7 +136,10 @@
     "elapsed": "Tijd sinds de start",
     "notes": "Sprekersnotities",
     "noNotes": "Geen notities bij deze dia",
-    "upcoming": "Volgende dia’s"
+    "upcoming": "Volgende dia’s",
+    "presentingIn": "Presenteren in het {language}",
+    "showSourceNotes": "Notities in het {language} tonen",
+    "sourceNotes": "Notities in het {language}"
   },
   "elements": {
     "play": "Afspelen",
@@ -143,5 +148,9 @@
     "zoomOut": "Uitzoomen",
     "showWhole": "Hele afbeelding tonen",
     "fade": "Overvloeien tussen de afbeeldingen"
+  },
+  "language": {
+    "choose": "Taal",
+    "machine": "Machinaal vertaald"
   }
 }

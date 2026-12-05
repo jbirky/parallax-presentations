@@ -136,7 +136,10 @@
     "elapsed": "Temps écoulé depuis le début",
     "notes": "Notes de l’orateur",
     "noNotes": "Aucune note pour cette diapositive",
-    "upcoming": "Diapositives suivantes"
+    "upcoming": "Diapositives suivantes",
+    "presentingIn": "Présentation en {language}",
+    "showSourceNotes": "Afficher les notes en {language}",
+    "sourceNotes": "Notes en {language}"
   },
   "elements": {
     "play": "Jouer",
@@ -145,5 +148,9 @@
     "zoomOut": "Zoom arrière",
     "showWhole": "Afficher l’image entière",
     "fade": "Fondu entre les images"
+  },
+  "language": {
+    "choose": "Langue",
+    "machine": "Traduction automatique"
   }
 }

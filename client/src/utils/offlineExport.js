@@ -120,3 +120,58 @@ export async function generateOfflineHTML(html) {
 
   return result
 }
+
+// One offline file with every language a translated deck reads in: each
+// language's page (generateOfflineHTML, its language menu without links,
+// generateHTML.js langMenuHtml) kept in this page, which shows one at a time
+// and swaps to another when its menu asks (a 'parallax-lang' message), on
+// the same slide. pages: { code: html }; start: the code shown first.
+export function multiLanguageOfflineHTML(pages, { start, title = '' } = {}) {
+  const codes = Object.keys(pages || {})
+  if (!codes.length) throw new Error('No pages to put in the file')
+  const first = codes.includes(start) ? start : codes[0]
+  const esc = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+  // In a <script>: no "</script>" or "<!--" in a page can end it
+  const data = JSON.stringify(pages).replace(/</g, '\\u003c')
+  return `<!DOCTYPE html>
+<html lang="${esc(first)}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<style>html, body { margin: 0; height: 100%; background: #000; overflow: hidden; } iframe { border: 0; width: 100%; height: 100%; display: block; }</style>
+</head>
+<body>
+<iframe id="deck" title="${esc(title)}" allow="fullscreen; autoplay; clipboard-write" allowfullscreen></iframe>
+<script type="application/json" id="pages">${data}</script>
+<script>
+(function () {
+  var PAGES = JSON.parse(document.getElementById('pages').textContent);
+  var frame = document.getElementById('deck');
+  function show(lang, h, v) {
+    frame.onload = function () {
+      var w = frame.contentWindow;
+      var tries = 0;
+      // On the slide the other language showed, once reveal.js is ready
+      (function go() {
+        if (w.Reveal && w.Reveal.isReady && w.Reveal.isReady()) { if (h || v) w.Reveal.slide(h, v); return; }
+        if (tries++ < 200) setTimeout(go, 50);
+      })();
+      w.focus();
+    };
+    frame.srcdoc = PAGES[lang];
+    document.documentElement.lang = lang;
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (e.source !== frame.contentWindow || !d || d.type !== 'parallax-lang' || !Object.prototype.hasOwnProperty.call(PAGES, d.lang)) return;
+    show(d.lang, Math.max(0, d.h | 0), Math.max(0, d.v | 0));
+  });
+  show(${JSON.stringify(first).replace(/</g, '\\u003c')}, 0, 0);
+})();
+</script>
+</body>
+</html>
+`
+}
+

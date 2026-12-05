@@ -1,5 +1,7 @@
 {
-  "_review": ["*"],
+  "_review": [
+    "*"
+  ],
   "text": {
     "placeholder": "클릭하여 입력 시작..."
   },
@@ -14,7 +16,10 @@
     "disableSharing": "공유 중지",
     "generateAPublicLink": "편집기 없이 이 프레젠테이션을 볼 수 있는 공개 링크를 만듭니다.",
     "enableSharing": "공유 사용",
-    "disableHint": "링크는 영구히 작동을 멈추며, 다시 공유하면 새 링크가 만들어집니다."
+    "disableHint": "링크는 영구히 작동을 멈추며, 다시 공유하면 새 링크가 만들어집니다.",
+    "opensIn": "열리는 언어",
+    "opensInViewer": "보는 사람의 언어",
+    "opensInHint": "보는 사람은 전체 화면 옆 메뉴에서 언어를 바꿀 수 있습니다."
   },
   "practice": {
     "slideN": "슬라이드 {n}",
@@ -372,7 +377,11 @@
     "gettingStartedChecklist": "시작하기 체크리스트",
     "gettingStartedChecklistTitle": "첫 발표까지 다섯 단계(슬라이드 목록 위에 표시)",
     "reportAProblem": "문제 신고…",
-    "arrangeMenu": "정렬"
+    "arrangeMenu": "정렬",
+    "offlineHtmlAllLanguages": "오프라인 HTML(모든 언어)",
+    "offlineHtmlAllLanguagesTitle": "오프라인에서 작동하는 파일 하나로, 프레젠테이션의 언어를 전환하는 메뉴가 있습니다",
+    "exportLanguage": "언어: {language}",
+    "exportLanguageTitle": "PDF, PowerPoint, HTML, GitHub, Zenodo 내보내기에 쓰이는 언어"
   },
   "export": {
     "pptxUnread": "다음 항목은 PowerPoint 파일에 추가할 수 없습니다.\n\n{list}\n\n다른 웹사이트의 그림은 복사가 허용되지 않을 수 있습니다. 대신 프레젠테이션에 업로드하세요.",

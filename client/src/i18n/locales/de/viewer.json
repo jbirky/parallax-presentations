@@ -136,7 +136,10 @@
     "elapsed": "Zeit seit dem Start",
     "notes": "Notizen",
     "noNotes": "Keine Notizen zu dieser Folie",
-    "upcoming": "Nächste Folien"
+    "upcoming": "Nächste Folien",
+    "presentingIn": "Präsentation auf {language}",
+    "showSourceNotes": "Notizen auf {language} zeigen",
+    "sourceNotes": "Notizen auf {language}"
   },
   "elements": {
     "play": "Abspielen",
@@ -145,5 +148,9 @@
     "zoomOut": "Verkleinern",
     "showWhole": "Ganzes Bild zeigen",
     "fade": "Zwischen den Bildern überblenden"
+  },
+  "language": {
+    "choose": "Sprache",
+    "machine": "Maschinell übersetzt"
   }
 }

@@ -1,5 +1,7 @@
 {
-  "_review": ["*"],
+  "_review": [
+    "*"
+  ],
   "deck": {
     "untitled": "프레젠테이션",
     "references": "참고 문헌"
@@ -134,7 +136,10 @@
     "elapsed": "시작한 뒤 지난 시간",
     "notes": "발표자 노트",
     "noNotes": "이 슬라이드에는 노트가 없습니다",
-    "upcoming": "다음 슬라이드"
+    "upcoming": "다음 슬라이드",
+    "presentingIn": "{language}(으)로 발표 중",
+    "showSourceNotes": "{language} 노트 보기",
+    "sourceNotes": "{language} 노트"
   },
   "elements": {
     "play": "재생",
@@ -143,5 +148,9 @@
     "zoomOut": "축소",
     "showWhole": "전체 그림 보기",
     "fade": "두 그림 사이 페이드"
+  },
+  "language": {
+    "choose": "언어",
+    "machine": "기계 번역"
   }
 }

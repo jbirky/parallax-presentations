@@ -47,4 +47,15 @@ function formatDay(locale, iso) {
   return new Date(iso).toLocaleDateString(tag, { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 }
 
-module.exports = { serverT, formatDay }
+// Every word of a group ('join'), in that language, English for any it lacks:
+// { key: text } with the group's prefix taken off
+function serverWords(locale, group) {
+  const prefix = `${group}.`
+  const out = {}
+  for (const key of Object.keys(catalog('en'))) {
+    if (key.startsWith(prefix)) out[key.slice(prefix.length)] = serverT(locale, key)
+  }
+  return out
+}
+
+module.exports = { serverT, formatDay, serverWords }
