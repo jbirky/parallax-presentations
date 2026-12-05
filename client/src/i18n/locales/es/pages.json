@@ -86,7 +86,7 @@
     "tryAgain": "Intentar de nuevo",
     "verifyFailed": "La verificación falló. Recarga la página e inténtalo de nuevo.",
     "title": "Prueba el editor como invitado",
-    "intro": "No necesitas cuenta. Tu presentación y tus archivos se borran al cerrar esta pestaña, o tras {hours} horas sin actividad. Para conservar tu trabajo, usa Export → Export Offline HTML antes de irte.",
+    "intro": "No necesitas cuenta. Tu presentación y tus archivos se borran al cerrar esta pestaña, o tras {hours} horas sin actividad. Para conservar tu trabajo, usa {path} antes de irte.",
     "opening": "Abriendo…",
     "open": "Abrir el editor"
   }

@@ -381,7 +381,7 @@
     "pptxFailed": "PowerPoint-Export fehlgeschlagen: {error}"
   },
   "header": {
-    "guestTitle": "Nichts wird in einem Konto gespeichert. Diese Präsentation und ihre Uploads werden gelöscht, wenn du diesen Tab schließt oder nach {hours} Stunden ohne Aktivität. Um eine Kopie zu behalten, nutze Exportieren → Offline-HTML.",
+    "guestTitle": "Nichts wird in einem Konto gespeichert. Diese Präsentation und ihre Uploads werden gelöscht, wenn du diesen Tab schließt oder nach {hours} Stunden ohne Aktivität. Um eine Kopie zu behalten, nutze {path}.",
     "guest": "Gast · wird beim Schließen des Tabs gelöscht",
     "template": "VORLAGE",
     "untitledTemplate": "Vorlage ohne Titel",

@@ -379,7 +379,7 @@
     "pptxFailed": "PowerPoint 导出失败：{error}"
   },
   "header": {
-    "guestTitle": "不会保存到任何账户。关闭此标签页，或闲置 {hours} 小时后，这份演示文稿及其上传的文件将被删除。如需保留副本，请使用 导出 → 导出离线 HTML。",
+    "guestTitle": "不会保存到任何账户。关闭此标签页，或闲置 {hours} 小时后，这份演示文稿及其上传的文件将被删除。如需保留副本，请使用 {path}。",
     "guest": "访客 · 关闭标签页后删除",
     "template": "模板",
     "untitledTemplate": "未命名模板",

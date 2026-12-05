@@ -381,7 +381,7 @@
     "pptxFailed": "Échec de l’export PowerPoint : {error}"
   },
   "header": {
-    "guestTitle": "Rien n’est enregistré dans un compte. Cette présentation et ses fichiers importés sont supprimés à la fermeture de cet onglet, ou après {hours} heures d’inactivité. Pour en garder une copie, utilisez Exporter → HTML hors ligne.",
+    "guestTitle": "Rien n’est enregistré dans un compte. Cette présentation et ses fichiers importés sont supprimés à la fermeture de cet onglet, ou après {hours} heures d’inactivité. Pour en garder une copie, utilisez {path}.",
     "guest": "Invité · supprimé à la fermeture de l’onglet",
     "template": "MODÈLE",
     "untitledTemplate": "Modèle sans titre",

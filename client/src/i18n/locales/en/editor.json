@@ -378,7 +378,7 @@
     "pptxFailed": "PowerPoint export failed: {error}"
   },
   "header": {
-    "guestTitle": "Nothing is saved to an account. This presentation and its uploads are deleted when you close this tab, or after {hours} hours without activity. To keep a copy, use Export → Export Offline HTML.",
+    "guestTitle": "Nothing is saved to an account. This presentation and its uploads are deleted when you close this tab, or after {hours} hours without activity. To keep a copy, use {path}.",
     "guest": "Guest · deleted when you close this tab",
     "template": "TEMPLATE",
     "untitledTemplate": "Untitled Template",

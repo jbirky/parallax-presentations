@@ -209,7 +209,7 @@ export default function GuestPage({ theme, onThemeChange }) {
           <h2 style={{ fontSize: 18, fontWeight: 600, color: 'var(--text-primary, #fff)', margin: 0 }}>
             {t('pages.guest.title')}
           </h2>
-          <p style={muted}>{t('pages.guest.intro', { hours: idleHours })}</p>
+          <p style={muted}>{t('pages.guest.intro', { hours: idleHours, path: [t('editor.menu.file'), t('editor.menu.export'), t('editor.menu.offlineHtml')].join(' › ') })}</p>
           <div ref={widgetRef} style={{ minHeight: 65 }} />
           <button className="btn btn-primary" disabled={!verification || starting} onClick={start}>
             {starting ? t('pages.guest.opening') : t('pages.guest.open')}

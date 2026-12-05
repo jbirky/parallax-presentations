@@ -83,7 +83,7 @@
     "tryAgain": "Try again",
     "verifyFailed": "Verification failed. Please reload the page and try again.",
     "title": "Try the editor as a guest",
-    "intro": "No account needed. Your presentation and uploads are deleted when you close this tab, or after {hours} hours without activity. To keep your work, use Export → Export Offline HTML before you leave.",
+    "intro": "No account needed. Your presentation and uploads are deleted when you close this tab, or after {hours} hours without activity. To keep your work, use {path} before you leave.",
     "opening": "Opening…",
     "open": "Open the editor"
   }

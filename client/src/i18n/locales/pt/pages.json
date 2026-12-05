@@ -86,7 +86,7 @@
     "tryAgain": "Tentar de novo",
     "verifyFailed": "A verificação falhou. Recarregue a página e tente de novo.",
     "title": "Experimente o editor como convidado",
-    "intro": "Não precisa de conta. Sua apresentação e seus uploads são excluídos quando você fecha esta aba, ou depois de {hours} horas sem atividade. Para guardar seu trabalho, use Export → Export Offline HTML antes de sair.",
+    "intro": "Não precisa de conta. Sua apresentação e seus uploads são excluídos quando você fecha esta aba, ou depois de {hours} horas sem atividade. Para guardar seu trabalho, use {path} antes de sair.",
     "opening": "Abrindo…",
     "open": "Abrir o editor"
   }

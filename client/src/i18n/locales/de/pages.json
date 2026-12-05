@@ -86,7 +86,7 @@
     "tryAgain": "Erneut versuchen",
     "verifyFailed": "Die Überprüfung ist fehlgeschlagen. Bitte lade die Seite neu und versuch es noch einmal.",
     "title": "Den Editor als Gast ausprobieren",
-    "intro": "Kein Konto nötig. Deine Präsentation und Uploads werden gelöscht, wenn du diesen Tab schließt oder nach {hours} Stunden ohne Aktivität. Um deine Arbeit zu behalten, nutze Export → Export Offline HTML, bevor du gehst.",
+    "intro": "Kein Konto nötig. Deine Präsentation und Uploads werden gelöscht, wenn du diesen Tab schließt oder nach {hours} Stunden ohne Aktivität. Um deine Arbeit zu behalten, nutze {path}, bevor du gehst.",
     "opening": "Wird geöffnet…",
     "open": "Editor öffnen"
   }

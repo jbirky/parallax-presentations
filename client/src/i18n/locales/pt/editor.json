@@ -381,7 +381,7 @@
     "pptxFailed": "A exportação para PowerPoint falhou: {error}"
   },
   "header": {
-    "guestTitle": "Nada é salvo em uma conta. Esta apresentação e os arquivos enviados são excluídos quando você fecha esta aba, ou após {hours} horas sem atividade. Para guardar uma cópia, use Exportar → HTML offline.",
+    "guestTitle": "Nada é salvo em uma conta. Esta apresentação e os arquivos enviados são excluídos quando você fecha esta aba, ou após {hours} horas sem atividade. Para guardar uma cópia, use {path}.",
     "guest": "Convidado · excluída ao fechar esta aba",
     "template": "MODELO",
     "untitledTemplate": "Modelo sem título",

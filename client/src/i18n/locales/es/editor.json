@@ -381,7 +381,7 @@
     "pptxFailed": "Falló la exportación a PowerPoint: {error}"
   },
   "header": {
-    "guestTitle": "Nada se guarda en una cuenta. Esta presentación y lo que subas se borran al cerrar esta pestaña, o tras {hours} horas sin actividad. Para conservar una copia, usa Exportar → HTML sin conexión.",
+    "guestTitle": "Nada se guarda en una cuenta. Esta presentación y lo que subas se borran al cerrar esta pestaña, o tras {hours} horas sin actividad. Para conservar una copia, usa {path}.",
     "guest": "Invitado · se borra al cerrar esta pestaña",
     "template": "PLANTILLA",
     "untitledTemplate": "Plantilla sin título",

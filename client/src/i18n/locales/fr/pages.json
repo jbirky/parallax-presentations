@@ -86,7 +86,7 @@
     "tryAgain": "Réessayer",
     "verifyFailed": "La vérification a échoué. Rechargez la page et réessayez.",
     "title": "Essayez l’éditeur en invité",
-    "intro": "Aucun compte nécessaire. Votre présentation et vos fichiers envoyés sont supprimés à la fermeture de cet onglet, ou après {hours} heures d’inactivité. Pour garder votre travail, utilisez Export → Export Offline HTML avant de partir.",
+    "intro": "Aucun compte nécessaire. Votre présentation et vos fichiers envoyés sont supprimés à la fermeture de cet onglet, ou après {hours} heures d’inactivité. Pour garder votre travail, utilisez {path} avant de partir.",
     "opening": "Ouverture…",
     "open": "Ouvrir l’éditeur"
   }

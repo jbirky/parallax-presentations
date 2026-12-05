@@ -3864,7 +3864,7 @@ function draw() {
       <div className="editor-header">
         {guest ? (
           <span
-            title={t('editor.header.guestTitle', { hours: guest.idleHours })}
+            title={t('editor.header.guestTitle', { hours: guest.idleHours, path: [t('editor.menu.file'), t('editor.menu.export'), t('editor.menu.offlineHtml')].join(' › ') })}
             style={{ fontSize: 11, padding: '2px 8px', borderRadius: 4, fontWeight: 600, flexShrink: 0, marginRight: 4, background: 'rgba(245,158,11,0.15)', color: '#f59e0b', cursor: 'help' }}
           >
             {t('editor.header.guest')}
