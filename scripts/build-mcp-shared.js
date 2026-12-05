@@ -65,7 +65,9 @@ const SOURCES = {
   'client/src/utils/textFields.js': ['TEXT_FIELDS', 'textFields', 'getAtPath', 'setAtPath', 'setTextField', 'slideTextFields', 'deckTextFields'],
   'client/src/utils/deckLang.js': ['cleanLang', 'isRtl', 'langFont'],
   'client/src/utils/translations.js': ['textHash', 'pathKey', 'deckLanguages', 'localizeDeck', 'translationSegments', 'translationStatus',
-    'setTranslation', 'confirmTranslation', 'setTranslationBox', 'addLanguage', 'removeLanguage', 'pickDeckLang', 'requestLanguages'],
+    'setTranslation', 'confirmTranslation', 'setTranslationBox', 'addLanguage', 'removeLanguage', 'pickDeckLang', 'requestLanguages',
+    'swapSourceLanguage', 'segmentRef'],
+  'client/src/utils/translationChecks.js': ['TranslationCheckError', 'mathCount', 'citeKeys', 'carryBlockStyles', 'dslShape', 'checkedHtml', 'checkedDsl', 'checkedTranslation'],
 }
 
 // WaveDrom's renderer, as client/vite.config.js names it (timing diagrams)

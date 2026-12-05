@@ -33,7 +33,12 @@ import { exportToPptx } from '../utils/exportPptx'
 import { getCanvasHeight, getCanvasWidth, isPinned } from '../utils/scrollingSlides'
 import { simplifyPoints } from '../utils/drawingUtils'
 import { generateOfflineHTML } from '../utils/offlineExport'
-import { localizeDeck } from '../utils/translations'
+import { localizeDeck, deckLanguages, translationSegments, confirmTranslation, segmentRef } from '../utils/translations'
+import { translatedEdit } from '../utils/translationEdits'
+import DeckLanguages, { contentLanguageChange } from '../components/DeckLanguages'
+import EditLanguageSwitch from '../components/EditLanguageSwitch'
+import TranslationBanner from '../components/TranslationBanner'
+import TranslationReview from '../components/TranslationReview'
 import Toolbar, { ALIGN_COMMANDS } from '../components/Toolbar'
 import MenuBar, { MenuSearch } from '../components/MenuBar'
 import NotesStrip from '../components/NotesStrip'
@@ -64,7 +69,7 @@ import SlideCanvas, { editLabelFor } from '../components/SlideCanvas'
 import PropertiesPanel from '../components/PropertiesPanel'
 import HtmlEmbedModal from '../components/HtmlEmbedModal'
 import FindReplaceBar from '../components/FindReplaceBar'
-import DeckLanguageSelect from '../components/DeckLanguageSelect'
+import DeckLanguageSelect, { languageName } from '../components/DeckLanguageSelect'
 import { langFont, langFontHref, withLangFont } from '../utils/deckLang'
 import { DEFAULT_DECK_FONT } from '../utils/deckFont'
 import TransitionPreview from '../components/TransitionPreview'
@@ -267,11 +272,47 @@ const hasPolls = (presentation, kind) => (presentation?.slides || [])
 export default function EditorPage({ presentationId, isTemplate = false, onGoHome, guest = null, theme, onThemeChange }) {
   const { t, locale } = useI18n()
   // The deck lives in a Yjs document; setPresentation works like a useState setter
-  const { deck: presentation, setDeck, resetDeck, attachDeck, undo: undoDeck, redo: redoDeck, canUndo, canRedo, stopCapturing, holdStep } = useDeckDoc()
+  const { deck: sourceDeck, setDeck, resetDeck, attachDeck, undo: undoDeck, redo: redoDeck, canUndo, canRedo, stopCapturing, holdStep } = useDeckDoc()
   // A viewer of a team's presentation looks through it and presents it; their
   // edits go nowhere (the server refuses them too). Set once their access loads.
   const viewOnlyRef = useRef(false)
-  const setPresentation = update => { if (!viewOnlyRef.current) setDeck(update) }
+  // The language the slides are seen and edited in: null for the deck's own,
+  // or one of its translations. In a translation the editor works on the deck
+  // as it reads there (presentation), and setPresentation turns each change
+  // back into translations and boxes, refusing any other change
+  // (utils/translationEdits.js): this is the one place edits go through.
+  // sourceDeck is the deck itself, which is saved.
+  const [editLang, setEditLang] = useState(null)
+  const activeEditLang = editLang && sourceDeck && deckLanguages(sourceDeck).includes(editLang) ? editLang : null
+  const editLangRef = useRef(null)
+  editLangRef.current = activeEditLang
+  const presentation = useMemo(() => (activeEditLang ? localizeDeck(sourceDeck, activeEditLang) : sourceDeck), [sourceDeck, activeEditLang])
+  const onRefusedRef = useRef(null)
+  const setPresentation = update => {
+    if (viewOnlyRef.current) return
+    const lang = editLangRef.current
+    if (!lang) return setDeck(update)
+    let refused = false
+    setDeck(prev => {
+      if (!prev) return prev
+      const view = localizeDeck(prev, lang)
+      const result = translatedEdit(prev, lang, view, typeof update === 'function' ? update(view) : update)
+      refused = result.refused
+      return result.deck
+    })
+    if (refused) onRefusedRef.current?.()
+  }
+  // In a translation, the slides themselves don't change: entry points that
+  // would also move to another slide or open a dialog stop here first, saying
+  // why (setPresentation would refuse their change anyway)
+  const lockedInTranslation = () => {
+    if (!editLangRef.current) return false
+    onRefusedRef.current?.()
+    return true
+  }
+  // The deck itself, as it is, whatever language is being edited: for its
+  // languages, and what isn't an edit of the slides (ink, practice runs)
+  const setSourceDeck = update => { if (!viewOnlyRef.current) setDeck(update) }
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0)
   const [selectedSlideIds, setSelectedSlideIds] = useState([])
   const [saving, setSaving] = useState(false)
@@ -388,6 +429,10 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
     clearTimeout(noticeTimerRef.current)
     noticeTimerRef.current = setTimeout(() => setNotice(null), 4000)
   }, [])
+  onRefusedRef.current = () => {
+    const lang = editLangRef.current
+    if (lang) showNotice(t('translate.banner.refused', { source: sourceDeck?.lang ? languageName(sourceDeck.lang, locale) : t('translate.switch.sourceUnnamed') }))
+  }
   // Whether someone else has the element open (a text box they're typing in,
   // or its editor); if so, says who
   const heldByOther = useCallback((elementId, why = '') => {
@@ -566,7 +611,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
           awareness.on('change', onAwareness)
           onAwareness()
           const { presentation: withInk, recovered } = recoverInk(deck)
-          if (recovered) setPresentation(withInk)
+          if (recovered) setSourceDeck(withInk)
           setLive(l => ({ ...l, synced: true }))
           opened(deck)
         },
@@ -955,7 +1000,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   useEffect(() => {
     const onMessage = e => {
       if (e.origin !== window.location.origin || e.data?.type !== ANNOTATION_MESSAGE || e.data.presentationId !== presentationId) return
-      setPresentation(prev => upsertAnnotationSet(prev, e.data.set))
+      setSourceDeck(prev => upsertAnnotationSet(prev, e.data.set))
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
@@ -966,7 +1011,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   useEffect(() => {
     const onMessage = e => {
       if (e.origin !== window.location.origin || e.data?.type !== PRACTICE_MESSAGE || e.data.presentationId !== presentationId) return
-      setPresentation(prev => upsertPracticeRun(prev, e.data.run))
+      setSourceDeck(prev => upsertPracticeRun(prev, e.data.run))
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
@@ -1003,7 +1048,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   // Auto-save with debounce; stopped while a save was refused, and not used
   // while editing live
   useEffect(() => {
-    if (!presentation || isFirstLoad.current || saveProblem || live) return
+    if (!sourceDeck || isFirstLoad.current || saveProblem || live) return
     if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
 
     setSaveStatus('saving')
@@ -1013,7 +1058,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
       if (viewOnlyRef.current) { setSaveStatus(''); return }
       try {
         const saveFn = isTemplate ? api.updateTemplate : api.updatePresentation
-        await saveFn(presentation.id, presentation)
+        await saveFn(sourceDeck.id, sourceDeck)
         setSaveStatus('saved')
         setLastSavedAt(new Date())
         setTimeout(() => setSaveStatus(''), 2000)
@@ -1028,7 +1073,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
     return () => {
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
     }
-  }, [presentation, saveProblem, live])
+  }, [sourceDeck, saveProblem, live])
 
   // After a refused save: start over from what's saved, dropping this tab's
   // changes since, or save this tab's copy over it
@@ -3117,7 +3162,7 @@ function draw() {
     if (command === 'paste') pasteFromMenu()
     else if (command === 'select-all') setSelectedElementIds((currentSlide?.elements || []).map(el => el.id))
     else if (command === 'background') openBackground()
-    else if (command === 'change-layout') setLayoutChangeIndex(currentSlideIndex)
+    else if (command === 'change-layout') { if (!lockedInTranslation()) setLayoutChangeIndex(currentSlideIndex) }
     else if (command === 'toggle-grid') setShowGrid(v => !v)
     else if (command === 'toggle-rulers') setShowRulers(v => !v)
   }
@@ -3138,6 +3183,7 @@ function draw() {
   // add it. In a deck of columns, a slide for another column (`targetColNum`)
   // goes at the end of that column.
   const addSlide = (templateKey = null, targetColNum = null, afterIndex = currentSlideIndex) => {
+    if (lockedInTranslation()) return
     const is2D = presentation.slides.some(s => s.column !== undefined)
     const colNum = targetColNum !== null
       ? targetColNum
@@ -3174,6 +3220,7 @@ function draw() {
   // A slide after the one at `index`, in the layout that follows its own:
   // Ctrl+M, Enter in the slide list, and New slide on a slide's menu
   const addSlideAfter = (index = currentSlideIndex) => {
+    if (lockedInTranslation()) return
     if (!presentation?.slides[index]) return
     addSlide(nextLayoutKey(presentation.slides[index], SLIDE_TEMPLATES), null, index)
   }
@@ -3261,6 +3308,7 @@ function draw() {
   useEffect(() => () => setDocumentThemeCss(''), [])
 
   const addColumn = () => {
+    if (lockedInTranslation()) return
     const slides = presentation?.slides || []
     const is2D = slides.some(s => s.column !== undefined)
     const maxCol = is2D ? slides.reduce((m, s) => Math.max(m, s.column ?? 0), 0) : 0
@@ -3285,6 +3333,7 @@ function draw() {
   }
 
   const moveSlideToColumn = (flatIndex, newColNum) => {
+    if (lockedInTranslation()) return
     setPresentation(prev => {
       if (!prev) return prev
       return {
@@ -3295,6 +3344,7 @@ function draw() {
   }
 
   const moveSlideInColumn = (flatIndex, direction) => {
+    if (lockedInTranslation()) return
     if (!presentation) return
     const slides = presentation.slides
     const col = slides[flatIndex]?.column ?? 0
@@ -3354,6 +3404,7 @@ function draw() {
   // Slides made from LaTeX Beamer (BeamerImportModal), after this one, with
   // the references they cite joined to the bibliography
   const insertBeamerSlides = (newSlides, bibliography) => {
+    if (lockedInTranslation()) return
     if (!newSlides.length) return
     const column = presentation.slides.some(s => s.column !== undefined) ? presentation.slides[currentSlideIndex]?.column ?? 0 : undefined
     const placed = column === undefined ? newSlides : newSlides.map(slide => ({ ...slide, column }))
@@ -3367,6 +3418,7 @@ function draw() {
   }
 
   const deleteSlide = (index) => {
+    if (lockedInTranslation()) return
     if (!presentation || presentation.slides.length <= 1) return
     // Not while someone else has something on it open
     const open = presentation.slides[index]?.elements?.map(el => editorOf(peersRef.current, el.id)).find(Boolean)
@@ -3386,6 +3438,7 @@ function draw() {
 
   // Slides deleted together from the slide list; one at least stays
   const deleteSlides = (indices) => {
+    if (lockedInTranslation()) return
     if (!presentation) return
     const doomed = new Set(indices.filter(i => i >= 0 && i < presentation.slides.length))
     if (!doomed.size || doomed.size >= presentation.slides.length) return
@@ -3404,6 +3457,7 @@ function draw() {
   }
 
   const duplicateSlide = (index) => {
+    if (lockedInTranslation()) return
     if (!presentation) return
     const slide = {
       ...presentation.slides[index],
@@ -3419,6 +3473,7 @@ function draw() {
   }
 
   const moveSlide = (fromIndex, toIndex) => {
+    if (lockedInTranslation()) return
     if (!presentation) return
     if (toIndex < 0 || toIndex >= presentation.slides.length) return
     setPresentation(prev => {
@@ -3436,6 +3491,34 @@ function draw() {
     setCurrentSlideIndex(index)
     setSelectedSlideIds([])
   }
+
+  // ── Translations ──
+  // The review table of one language, open beside the slide
+  const [reviewLang, setReviewLang] = useState(null)
+  const openTranslationReview = lang => setReviewLang(deckLanguages(sourceDeck).includes(lang) ? lang : null)
+  // Seeing and editing the slides in another language: what's being typed
+  // stops, as its text is the other language's
+  const chooseEditLang = lang => {
+    if (editingElementIdRef.current) stopEditingElement()
+    setEditLang(lang || null)
+  }
+  // A row of the review table: its slide, in that language, with its element
+  // selected
+  const jumpToTranslation = (lang, slideId, elementId) => {
+    if (lang !== activeEditLang) chooseEditLang(lang)
+    const index = (sourceDeck.slides || []).findIndex(sl => sl.id === slideId)
+    if (index < 0) return
+    selectSlide(index)
+    if (elementId) setTimeout(() => setSelectedElementIds([elementId]), 0)
+  }
+  // The selected element's texts in the language being edited
+  const selectedTranslation = useMemo(() => {
+    if (!activeEditLang || selectedElementIds.length !== 1) return []
+    return translationSegments(sourceDeck, activeEditLang).filter(seg => seg.elementId === selectedElementIds[0])
+  }, [sourceDeck, activeEditLang, selectedElementIds])
+  const confirmSegments = segs => setSourceDeck(prev => segs.reduce((d, seg) => {
+    try { return confirmTranslation(d, segmentRef(seg), activeEditLang) } catch { return d }
+  }, prev))
 
   const toggleSlideSelection = (index) => {
     if (!presentation) return
@@ -3464,6 +3547,7 @@ function draw() {
   }
 
   const moveSlides = (indices, toIndex) => {
+    if (lockedInTranslation()) return
     if (!presentation) return
     const currentId = presentation.slides[currentSlideIndex]?.id
     const slides = reorderSlides(presentation.slides, indices, toIndex)
@@ -3849,7 +3933,7 @@ function draw() {
     ] },
     { key: 'slide', label: t('editor.menu.slide'), items: [
       { label: t('editor.menu.newSlide'), shortcut: SHORTCUTS.newSlide, action: () => addSlideAfter() },
-      { label: t('editor.menu.newSlideFromA'), action: () => { setPendingAddColumn(null); setShowTemplateModal(true) } },
+      { label: t('editor.menu.newSlideFromA'), action: () => { if (lockedInTranslation()) return; setPendingAddColumn(null); setShowTemplateModal(true) } },
       { label: t('editor.menu.duplicateSlide'), action: () => duplicateSlide(currentSlideIndex), disabled: isViewingReferences },
       { label: t('editor.menu.deleteSlide'), action: () => deleteSlide(currentSlideIndex), disabled: isViewingReferences || presentation.slides.length <= 1 },
       '-',
@@ -3965,6 +4049,7 @@ function draw() {
             </div>
           )}
 
+          <EditLanguageSwitch deck={sourceDeck} value={activeEditLang} onChange={chooseEditLang} onReview={openTranslationReview} />
           <button type="button" className="btn btn-secondary" aria-label={t('editor.header.deckSettings')}
             title={t('editor.header.deckSettingsTitle')}
             onClick={() => setShowDefaultSettings(true)}>
@@ -4230,13 +4315,16 @@ function draw() {
               </div>
 
               {/* The language the slides are written in */}
-              <DeckLanguageSelect value={presentation.lang}
-                onChange={lang => setPresentation(prev => {
-                  const next = { ...prev }
-                  if (lang) next.lang = lang
-                  else delete next.lang
-                  return next
-                })} />
+              <DeckLanguageSelect value={sourceDeck.lang}
+                onChange={lang => {
+                  const change = contentLanguageChange(sourceDeck, lang, t, locale)
+                  if (change.refused) alert(change.refused)
+                  else setSourceDeck(change.update)
+                }} />
+              {/* The languages it's translated into */}
+              <DeckLanguages deck={sourceDeck} onChange={setSourceDeck}
+                onReview={lang => { setShowDefaultSettings(false); openTranslationReview(lang) }}
+                onSwapped={() => setEditLang(null)} />
 
               {/* Grid */}
               <div>
@@ -4972,10 +5060,16 @@ function draw() {
         </div>
       )}
 
+      {reviewLang && deckLanguages(sourceDeck).includes(reviewLang) && (
+        <TranslationReview deck={sourceDeck} lang={reviewLang} onChange={setSourceDeck}
+          onJump={(slideId, elementId) => jumpToTranslation(reviewLang, slideId, elementId)}
+          onClose={() => setReviewLang(null)} />
+      )}
+
       {showDiffViewer && diffOldData && (
         <DiffViewer
           oldPresentation={diffOldData}
-          newPresentation={presentation}
+          newPresentation={sourceDeck}
           oldLabel={diffOldLabel}
           newLabel={t('editor.history.current')}
           onClose={() => { setShowDiffViewer(false); setDiffOldData(null) }}
@@ -5190,13 +5284,13 @@ function draw() {
           selectedIds={selectedSlideIds}
           onToggleSelect={toggleSlideSelection}
           onMoveMultiple={moveSlides}
-          onAdd={(colNum) => { setPendingAddColumn(colNum ?? null); setShowTemplateModal(true) }}
+          onAdd={(colNum) => { if (lockedInTranslation()) return; setPendingAddColumn(colNum ?? null); setShowTemplateModal(true) }}
           onAddColumn={addColumn}
           onDelete={deleteSlide}
           onDeleteMultiple={deleteSlides}
           onNewSlideAfter={addSlideAfter}
           onBackground={openBackground}
-          onChangeLayout={index => setLayoutChangeIndex(index)}
+          onChangeLayout={index => { if (!lockedInTranslation()) setLayoutChangeIndex(index) }}
           theme={presentation.theme || 'black'}
           themeColors={presentation.themeColors || null}
           notice={!isTemplate && showChecklist(checklist, { guest: !!guest }) ? <GettingStarted onStep={checklistStep} /> : null}
@@ -5222,7 +5316,7 @@ function draw() {
             canUndo={canUndo()}
             canRedo={canRedo()}
             onNewSlide={() => addSlideAfter()}
-            onNewSlideFromLayout={() => { setPendingAddColumn(null); setShowTemplateModal(true) }}
+            onNewSlideFromLayout={() => { if (lockedInTranslation()) return; setPendingAddColumn(null); setShowTemplateModal(true) }}
             onAddText={addTextElement}
             onAddImage={imageFromUrl}
             onUploadImage={uploadImage}
@@ -5250,6 +5344,11 @@ function draw() {
             themesOpen={showThemes}
           />
           <div className="canvas-area" style={{ display: 'flex', flexDirection: 'column' }}>
+            {activeEditLang && (
+              <TranslationBanner lang={activeEditLang} source={sourceDeck.lang} segments={selectedTranslation}
+                onSwitchToSource={() => chooseEditLang(null)} onConfirm={confirmSegments}
+                onReview={() => openTranslationReview(activeEditLang)} />
+            )}
             {!isViewingReferences && !recording && offeredUpdates.map(u => (
               <div key={u.pluginId} role="status" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 8, fontSize: 12, color: 'var(--text-secondary)' }}>
                 <span>

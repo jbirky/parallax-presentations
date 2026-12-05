@@ -231,6 +231,41 @@ describe('check_deck in a translation', () => {
     assert.match(review.checkDeck(shared.localizeDeck(fixed, 'de'), { source: fixed, lang: 'de' }), /would run about \d+ px past the bottom of its box/)
   })
 
+  it('reports tables whose translated cells wrap past the bottom of their box, and shapes whose label runs past their sides', () => {
+    const d = shared.addLanguage(deck(), 'es')
+    d.slides[1].elements.push(
+      { id: 'tb55', type: 'table', x: 40, y: 300, width: 420, height: 120, fontSize: 14, cellPadding: 8, data: [['Filter', 'Cutoff', 'Use'], ['RC', '1 kHz', 'Audio'], ['RL', '10 kHz', 'Power'], ['LC', '1 MHz', 'Radio']] },
+      { id: 'sh66', type: 'shape', shape: 'rect', x: 500, y: 440, width: 140, height: 60, fontSize: 16, text: 'Input' },
+    )
+    // Fits as it is
+    assert.doesNotMatch(review.checkDeck(shared.localizeDeck(d, 'es'), { source: d, lang: 'es' }), /Table `tb55`|Shape `sh66`/)
+    const cell = (r, c) => idOf(d, 'es', x => x.id.endsWith(`:data.${r}.${c}`))
+    write(d, { lang: 'es', items: [
+      { id: cell(0, 0), text: 'Tipo de filtro pasivo de primer orden' },
+      { id: cell(0, 1), text: 'Frecuencia de corte aproximada en hercios' },
+      { id: cell(0, 2), text: 'Aplicación habitual en la práctica de laboratorio' },
+      { id: cell(1, 2), text: 'Ecualización de señales de audio en mezcladoras analógicas' },
+      { id: cell(2, 2), text: 'Fuentes de alimentación conmutadas y reguladores de potencia' },
+      { id: cell(3, 2), text: 'Sintonización de receptores y transmisores de radiofrecuencia' },
+      { id: idOf(d, 'es', x => x.id.endsWith('sh66:text')), text: 'Señal de entrada del circuito' },
+    ] })
+    const report = review.checkDeck(shared.localizeDeck(d, 'es'), { source: d, lang: 'es' })
+    assert.match(report, /## Slide 2[\s\S]*- Table `tb55` in es: its rows are about \d+% taller than the source's as the cells wrap, and would run about \d+ px past the bottom of its box\. Shorten the wording, or give it a bigger box in es/)
+    assert.match(report, /- Shape `sh66` in es: its label is about \d+ px wide, in a shape 140 px wide, so about \d+ px of it would be cut off at its sides/)
+    // Bigger boxes in Spanish make room
+    const tableId = cell(0, 0).split(':')[0]
+    const shapeId = idOf(d, 'es', x => x.id.endsWith('sh66:text')).split(':')[0]
+    write(d, { lang: 'es', items: [{ id: tableId, box: { height: 420 } }, { id: shapeId, box: { width: 300 } }] })
+    assert.doesNotMatch(review.checkDeck(shared.localizeDeck(d, 'es'), { source: d, lang: 'es' }), /Table `tb55`|Shape `sh66`/)
+  })
+
+  it('estimates a table taller as its cells wrap', () => {
+    const el = { data: [['Short', 'Row']], fontSize: 14 }
+    const wrapped = { data: [['A much longer cell that has to wrap onto several lines', 'Row']], fontSize: 14 }
+    assert.ok(review.tableHeight(wrapped, 200) > review.tableHeight(el, 200))
+    assert.equal(Math.round(review.tableHeight(el, 600)), Math.round(1 + 14 * 1.25 + 16 + 1))
+  })
+
   it('counts wide scripts as wider', () => {
     const sizes = shared.textSizes(null)
     assert.ok(review.textHeight('<p>電気回路のカットオフ周波数について説明します電気回路のカットオフ周波数</p>', 400, sizes, 42) > review.textHeight('<p>About the cutoff of circuits, briefly</p>', 400, sizes, 42))

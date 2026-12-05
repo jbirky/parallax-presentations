@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Parallax Presentations LLC
 
-// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/deckData.js, client/src/utils/pollData.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/opticsDiagram.js, client/src/utils/ganttChart.js, client/src/utils/chartData.js, client/src/utils/musicNotation.js, client/src/utils/imageViewer.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js, client/src/utils/textFields.js, client/src/utils/deckLang.js, client/src/utils/translations.js
+// Written by scripts/build-mcp-shared.js from client/src/utils/beamer.js, client/src/utils/beamerSlides.js, client/src/utils/bibtexParser.js, client/src/utils/graphParser.js, client/src/utils/deckData.js, client/src/utils/pollData.js, client/src/utils/graphPage.js, client/src/utils/equationTerms.js, client/src/utils/circuitParts.js, client/src/utils/circuitDiagram.js, client/src/utils/circuitSolve.js, client/src/utils/feynmanDiagram.js, client/src/utils/logicParts.js, client/src/utils/logicDiagram.js, client/src/utils/freebodySolve.js, client/src/utils/freebodyDiagram.js, client/src/utils/vennDiagram.js, client/src/utils/timingDiagram.js, client/src/utils/opticsDiagram.js, client/src/utils/ganttChart.js, client/src/utils/chartData.js, client/src/utils/musicNotation.js, client/src/utils/imageViewer.js, client/src/utils/geometryDiagram.js, client/src/utils/geometryEngine.js, client/src/utils/periodicTable.js, client/src/utils/harmonicsView.js, client/src/utils/sphericalHarmonics.js, client/src/utils/textStyles.js, client/src/utils/scopeCss.js, client/src/utils/customTheme.js, client/src/utils/plotImport/svgReader.js, client/src/utils/plotImport/pdfReader.js, client/src/utils/plotImport/plotModel.js, client/src/utils/plotImport/toGraph.js, client/src/utils/textFields.js, client/src/utils/deckLang.js, client/src/utils/translations.js, client/src/utils/translationChecks.js
 // and what they import; edit those, then run the script.
 
 var __create = Object.create;
@@ -5850,6 +5850,7 @@ __export(shared_exports, {
   TIMING_FIELDS: () => TIMING_FIELDS,
   TIMING_TEMPLATES: () => TIMING_TEMPLATES,
   ThemeDocError: () => ThemeDocError,
+  TranslationCheckError: () => TranslationCheckError,
   VENN_FIELDS: () => VENN_FIELDS,
   VENN_TEMPLATES: () => VENN_TEMPLATES,
   VIEWER_FIELDS: () => VIEWER_FIELDS,
@@ -5860,12 +5861,17 @@ __export(shared_exports, {
   badTermIds: () => badTermIds,
   beamerSlides: () => beamerSlides,
   buildUp: () => buildUp,
+  carryBlockStyles: () => carryBlockStyles,
   chartBox: () => chartBox,
   chartModel: () => chartModel,
   chartStepCount: () => chartStepCount,
+  checkedDsl: () => checkedDsl,
+  checkedHtml: () => checkedHtml,
+  checkedTranslation: () => checkedTranslation,
   circuitBox: () => circuitBox,
   circuitModel: () => circuitModel,
   citeKeyFinder: () => citeKeyFinder,
+  citeKeys: () => citeKeys,
   citedKeys: () => citedKeys,
   cleanLang: () => cleanLang,
   cleanTextStyles: () => cleanTextStyles,
@@ -5882,6 +5888,7 @@ __export(shared_exports, {
   defaultPeriodic: () => defaultPeriodic,
   defaultTiming: () => defaultTiming,
   drawTiming: () => drawTiming,
+  dslShape: () => dslShape,
   equationConfig: () => equationConfig,
   feynmanBox: () => feynmanBox,
   feynmanModel: () => feynmanModel,
@@ -5905,6 +5912,7 @@ __export(shared_exports, {
   logicBox: () => logicBox,
   logicModel: () => logicModel,
   looseEnds: () => looseEnds,
+  mathCount: () => mathCount,
   mergeBibliography: () => mergeBibliography,
   musicBox: () => musicBox,
   musicModel: () => musicModel,
@@ -5935,6 +5943,7 @@ __export(shared_exports, {
   removeLanguage: () => removeLanguage,
   requestLanguages: () => requestLanguages,
   scopeThemeCss: () => scopeThemeCss,
+  segmentRef: () => segmentRef,
   sentenceParts: () => sentenceParts,
   setAtPath: () => setAtPath,
   setTextField: () => setTextField,
@@ -5943,6 +5952,7 @@ __export(shared_exports, {
   slideTextFields: () => slideTextFields,
   solveCircuit: () => solveCircuit,
   stepsPerLine: () => stepsPerLine,
+  swapSourceLanguage: () => swapSourceLanguage,
   termIdsIn: () => termIdsIn,
   textFields: () => textFields,
   textHash: () => textHash,
@@ -9211,7 +9221,7 @@ function createMathParser() {
     "η": "eta"
   };
   const CMP = ["=", "<", ">", "<=", ">="];
-  function fail4(message) {
+  function fail5(message) {
     const e = new Error(message);
     e.graphError = true;
     throw e;
@@ -9263,15 +9273,15 @@ function createMathParser() {
           if (s[j] === "_") {
             if (s[j + 1] === "{") {
               const end = s.indexOf("}", j + 2);
-              if (end < 0) fail4("A subscript _{ needs its }");
+              if (end < 0) fail5("A subscript _{ needs its }");
               const sub4 = s.slice(j + 2, end).trim();
-              if (!sub4 || ![...sub4].every(isWord)) fail4("Subscripts are letters and digits, like a_1");
+              if (!sub4 || ![...sub4].every(isWord)) fail5("Subscripts are letters and digits, like a_1");
               name50 += "_" + sub4;
               j = end + 1;
             } else {
               let k2 = j + 1;
               while (k2 < s.length && isWord(s[k2])) k2++;
-              if (k2 === j + 1) fail4("Put a letter or digit after _, like a_1");
+              if (k2 === j + 1) fail5("Put a letter or digit after _, like a_1");
               name50 += "_" + s.slice(j + 1, k2);
               j = k2;
             }
@@ -9297,7 +9307,7 @@ function createMathParser() {
         i++;
         continue;
       }
-      fail4("“" + c + "” isn’t something a graph can read");
+      fail5("“" + c + "” isn’t something a graph can read");
     }
     return tokens;
   }
@@ -9307,7 +9317,7 @@ function createMathParser() {
     const peek = () => tokens[pos];
     const isOp = (v) => pos < tokens.length && tokens[pos].t === "op" && tokens[pos].v === v;
     function expect(v, what) {
-      if (!isOp(v)) fail4(pos < tokens.length ? "Expected " + (what || v) + " before “" + tokens[pos].v + "”" : "Expected " + (what || v) + " at the end");
+      if (!isOp(v)) fail5(pos < tokens.length ? "Expected " + (what || v) + " before “" + tokens[pos].v + "”" : "Expected " + (what || v) + " at the end");
       pos++;
     }
     function startsFactor(tok) {
@@ -9389,7 +9399,7 @@ function createMathParser() {
         const c = chain2();
         if (!c.ops.length) {
           otherwise = c.parts[0];
-          if (!isOp("}")) fail4("In { }, the value for “otherwise” goes last");
+          if (!isOp("}")) fail5("In { }, the value for “otherwise” goes last");
           break;
         }
         let value = null;
@@ -9420,21 +9430,21 @@ function createMathParser() {
         pos++;
         list = args();
       } else {
-        if (!startsFactor(peek())) fail4(name50 + " needs something to work on, like " + name50 + "(x)");
+        if (!startsFactor(peek())) fail5(name50 + " needs something to work on, like " + name50 + "(x)");
         let a = power();
         while (startsFactor(peek()) && peek().t !== "fn") a = { k: "bin", op: "*", a, b: power() };
         list = [a];
       }
       const [least, most] = ARITY[name50] || [1, 1];
       if (list.length < least || list.length > most) {
-        fail4(name50 + " takes " + (least === most ? least : least + " or " + most) + " value" + (most === 1 ? "" : "s"));
+        fail5(name50 + " takes " + (least === most ? least : least + " or " + most) + " value" + (most === 1 ? "" : "s"));
       }
       const call = { k: "call", f: name50, args: list };
       return pow ? { k: "bin", op: "^", a: call, b: pow } : call;
     }
     function primary() {
       const tok = peek();
-      if (!tok) fail4("Something’s missing at the end");
+      if (!tok) fail5("Something’s missing at the end");
       if (tok.t === "num") {
         pos++;
         return { k: "num", v: tok.v };
@@ -9468,12 +9478,12 @@ function createMathParser() {
         pos++;
         return piecewise();
       }
-      fail4("“" + tok.v + "” is out of place");
+      fail5("“" + tok.v + "” is out of place");
     }
     return {
       statement() {
         const c = chain2();
-        if (pos < tokens.length) fail4("“" + tokens[pos].v + "” is out of place");
+        if (pos < tokens.length) fail5("“" + tokens[pos].v + "” is out of place");
         return c;
       }
     };
@@ -9555,7 +9565,7 @@ function createMathParser() {
         }
         const i = formals ? formals.indexOf(node.n) : -1;
         if (i >= 0) return (env, a) => a[i];
-        if (fns[node.n]) fail4(node.n + " is a function: write " + node.n + "(x)");
+        if (fns[node.n]) fail5(node.n + " is a function: write " + node.n + "(x)");
         const name50 = node.n;
         return (env) => {
           const v = env[name50];
@@ -9596,8 +9606,8 @@ function createMathParser() {
       }
       case "ucall": {
         const def = fns[node.f];
-        if (!def) fail4(node.f + "(…) has an error");
-        if (def.formals.length !== node.args.length) fail4(node.f + " takes " + def.formals.length + " value" + (def.formals.length === 1 ? "" : "s"));
+        if (!def) fail5(node.f + "(…) has an error");
+        if (def.formals.length !== node.args.length) fail5(node.f + " takes " + def.formals.length + " value" + (def.formals.length === 1 ? "" : "s"));
         const list = node.args.map(c);
         return (env, x) => def.call(env, list.map((g) => g(env, x)));
       }
@@ -9610,9 +9620,9 @@ function createMathParser() {
         };
       }
       case "tuple":
-        fail4("A point ( , ) can’t be used inside a calculation");
+        fail5("A point ( , ) can’t be used inside a calculation");
     }
-    fail4("Couldn’t read this");
+    fail5("Couldn’t read this");
   }
   function condition(ch, formals, fns) {
     const parts = ch.parts.map((p) => compile(p, formals, fns));
@@ -9693,13 +9703,13 @@ function createMathParser() {
     const fnNames = new Set(Object.keys(callable));
     const compiled = (item, text, own) => {
       const st = parseStatement(text, fnNames);
-      if (st.ops.length) fail4("One expression here, without =, < or >");
+      if (st.ops.length) fail5("One expression here, without =, < or >");
       const node = st.parts[0];
-      if (node.k === "tuple") fail4("A component is one number, not a point");
+      if (node.k === "tuple") fail5("A component is one number, not a point");
       const vars = freeVars(node);
       for (const v of vars) {
         if (own.includes(v) || params.has(v) || fnNames.has(v)) continue;
-        if (RESERVED.includes(v)) fail4(!own.length ? "A starting point is numbers or sliders" : v === "t" ? "A field here doesn’t change with t: use x, y and sliders" : "Use " + own.map((o) => o === "theta" ? "θ" : o).join(" and ") + " and sliders here");
+        if (RESERVED.includes(v)) fail5(!own.length ? "A starting point is numbers or sliders" : v === "t" ? "A field here doesn’t change with t: use x, y and sliders" : "Use " + own.map((o) => o === "theta" ? "θ" : o).join(" and ") + " and sliders here");
       }
       note(vars, item);
       return { f: compile(node, own.length ? own : null, callable), node };
@@ -9725,14 +9735,14 @@ function createMathParser() {
     for (const it of rates) {
       guard(it, () => {
         const v = it.field.v, name50 = v === "theta" ? "θ" : v;
-        if (byVar[v].length > 1) fail4(name50 + "′ is defined twice");
+        if (byVar[v].length > 1) fail5(name50 + "′ is defined twice");
         const mate = (byVar[{ x: "y", y: "x", r: "theta", theta: "r" }[v]] || [])[0];
         if (!mate) {
           if (v === "y") {
             it.field = { type: "slope", rhs: it.field.rhs };
             return;
           }
-          fail4(v === "x" ? "x′ = … needs a y′ = … line too" : v === "r" ? "r′ = … needs a θ′ = … line too" : "θ′ = … needs an r′ = … line too");
+          fail5(v === "x" ? "x′ = … needs a y′ = … line too" : v === "r" ? "r′ = … needs a θ′ = … line too" : "θ′ = … needs an r′ = … line too");
         }
         if (items.indexOf(mate) < items.indexOf(it)) {
           Object.assign(it, { kind: "partner", partnerOf: mate.id });
@@ -9765,14 +9775,14 @@ function createMathParser() {
       if (it.kind) continue;
       guard(it, () => {
         const d = it.field;
-        if (d.type === "bad") fail4(d.error);
+        if (d.type === "bad") fail5(d.error);
         if (d.type === "system" || d.type === "vector") {
           const fx = compiled(it, d.comps[0], ["x", "y"]).f, fy = compiled(it, d.comps[1], ["x", "y"]).f;
           Object.assign(it, { kind: d.type, F: xy(fx, fy), name: d.name || null });
         } else if (d.type === "grad") {
           const def = callable[d.f];
-          if (!def) fail4(d.f + "(x, y) = … isn’t defined");
-          if (def.formals.length !== 2) fail4("∇" + d.f + " needs " + d.f + "(x, y), with two variables");
+          if (!def) fail5(d.f + "(x, y) = … isn’t defined");
+          if (def.formals.length !== 2) fail5("∇" + d.f + " needs " + d.f + "(x, y), with two variables");
           Object.assign(it, {
             kind: "vector",
             gradOf: d.f,
@@ -9858,7 +9868,7 @@ function createMathParser() {
       try {
         if (item.kind === "function") {
           const st = parseStatement(item.bodyText, userFns);
-          if (st.ops.length) fail4("A function is one expression after =");
+          if (st.ops.length) fail5("A function is one expression after =");
           item.body = st.parts[0];
         } else {
           item.stmt = parseStatement(item.text, userFns);
@@ -9990,10 +10000,10 @@ function createMathParser() {
     const list = (names) => names.map((n) => said[n] || n).join(", ");
     const extra = (item, text, allowed, what) => {
       const st = parseStatement(text, userFns);
-      if (st.ops.length) fail4(what + " is one expression, without =");
+      if (st.ops.length) fail5(what + " is one expression, without =");
       const vars = freeVars(st.parts[0]);
       note(vars, item);
-      if (!onlyRes(vars, allowed)) fail4(what + (allowed.length ? " can use " + list(allowed) + " and sliders" : " is a number, or uses sliders"));
+      if (!onlyRes(vars, allowed)) fail5(what + (allowed.length ? " can use " + list(allowed) + " and sliders" : " is a number, or uses sliders"));
       return cf(st.parts[0]);
     };
     for (const [item, { colorBy, at: at2 }] of extras) {
@@ -10033,13 +10043,13 @@ function createMathParser() {
           node = node.a;
         }
         if (node.k === "tuple") {
-          if (node.items.length !== 2) fail4("A point has two coordinates, like (1, 2)");
+          if (node.items.length !== 2) fail5("A point has two coordinates, like (1, 2)");
           const [nx, ny] = restrict ? node.items.map((n) => ({ k: "bin", op: "*", a: n, b: restrict })) : node.items;
           if (vars.has("t")) {
-            if (!only(vars, ["t"])) fail4("A curve (x(t), y(t)) can use only t and sliders");
+            if (!only(vars, ["t"])) fail5("A curve (x(t), y(t)) can use only t and sliders");
             item.kind = "parametric";
           } else {
-            if (has3(vars, RESERVED)) fail4("A point’s coordinates are numbers or sliders; for a curve use t, for a vector field write F(x, y) = (…)");
+            if (has3(vars, RESERVED)) fail5("A point’s coordinates are numbers or sliders; for a curve use t, for a vector field write F(x, y) = (…)");
             item.kind = "point";
             item.dragX = node.items[0].k === "var" && params.has(node.items[0].n) ? node.items[0].n : null;
             item.dragY = node.items[1].k === "var" && params.has(node.items[1].n) ? node.items[1].n : null;
@@ -10048,14 +10058,14 @@ function createMathParser() {
           item.fy = cf(ny);
           return;
         }
-        if (has3(vars, ["y", "t", "theta", "r"])) fail4("Write it as an equation, like y = …");
+        if (has3(vars, ["y", "t", "theta", "r"])) fail5("Write it as an equation, like y = …");
         item.f = cf(node);
         item.kind = vars.has("x") ? "explicit" : "value";
         item.axis = "y";
         return;
       }
       if (ops.every((op) => op === "=")) {
-        if (ops.length > 1) fail4("Only one = per line");
+        if (ops.length > 1) fail5("Only one = per line");
         const [l, r] = parts;
         for (const [side, other] of [[l, r], [r, l]]) {
           const ov = freeVars(other);
@@ -10077,17 +10087,17 @@ function createMathParser() {
             return;
           }
         }
-        if (isVar(l, "t") || isVar(l, "theta")) fail4(l.n + " is what curves are drawn over; call this something else");
-        if (!only(vars, ["x", "y"])) fail4("An equation uses x, y and sliders; for curves over t or θ, see the examples");
-        if (!has3(vars, ["x", "y"])) fail4("There’s no x or y to draw");
+        if (isVar(l, "t") || isVar(l, "theta")) fail5(l.n + " is what curves are drawn over; call this something else");
+        if (!only(vars, ["x", "y"])) fail5("An equation uses x, y and sliders; for curves over t or θ, see the examples");
+        if (!has3(vars, ["x", "y"])) fail5("There’s no x or y to draw");
         const lf = cf(l), rf = cf(r);
         item.kind = "implicit";
         item.F = (env) => lf(env) - rf(env);
         return;
       }
-      if (ops.includes("=")) fail4("Use either = or <, >, ≤, ≥ in one line");
-      if (!only(vars, ["x", "y"])) fail4("An inequality uses x, y and sliders");
-      if (!has3(vars, ["x", "y"])) fail4("There’s no x or y to shade");
+      if (ops.includes("=")) fail5("Use either = or <, >, ≤, ≥ in one line");
+      if (!only(vars, ["x", "y"])) fail5("An inequality uses x, y and sliders");
+      if (!has3(vars, ["x", "y"])) fail5("There’s no x or y to shade");
       if (ops.length === 1) {
         const [l, r] = parts;
         const op = ops[0];
@@ -10125,16 +10135,16 @@ function createMathParser() {
           node = node.a;
         }
         if (node.k === "tuple") {
-          if (node.items.length !== 3) fail4("In 3D, a point has three coordinates, like (1, 2, 3)");
+          if (node.items.length !== 3) fail5("In 3D, a point has three coordinates, like (1, 2, 3)");
           const [nx, ny, nz] = restrict ? node.items.map((n) => ({ k: "bin", op: "*", a: n, b: restrict })) : node.items;
           if (uses(["u", "v"])) {
-            if (!onlyRes(vars, ["u", "v"])) fail4("A surface (x(u, v), y(u, v), z(u, v)) can use only u, v and sliders");
+            if (!onlyRes(vars, ["u", "v"])) fail5("A surface (x(u, v), y(u, v), z(u, v)) can use only u, v and sliders");
             item.kind = "psurface";
           } else if (vars.has("t")) {
-            if (!onlyRes(vars, ["t"])) fail4("A curve (x(t), y(t), z(t)) can use only t and sliders");
+            if (!onlyRes(vars, ["t"])) fail5("A curve (x(t), y(t), z(t)) can use only t and sliders");
             item.kind = "curve3";
           } else {
-            if (has3(vars, RES)) fail4("A point’s coordinates are numbers or sliders; for a curve use t, for a surface u and v");
+            if (has3(vars, RES)) fail5("A point’s coordinates are numbers or sliders; for a curve use t, for a surface u and v");
             item.kind = "point3";
           }
           item.fx = cf(nx);
@@ -10142,19 +10152,19 @@ function createMathParser() {
           item.fz = cf(nz);
           return;
         }
-        if (vars.has("z") || vars.has("w")) fail4("Write it as an equation, like z = … or x^2 + y^2 + z^2 = 9, or as a value in space, like w = x y z");
-        if (!onlyRes(vars, ["x", "y", "r", "theta"])) fail4("A surface z = f(x, y) uses x, y (or r and θ) and sliders");
+        if (vars.has("z") || vars.has("w")) fail5("Write it as an equation, like z = … or x^2 + y^2 + z^2 = 9, or as a value in space, like w = x y z");
+        if (!onlyRes(vars, ["x", "y", "r", "theta"])) fail5("A surface z = f(x, y) uses x, y (or r and θ) and sliders");
         item.f = cf(node);
         item.kind = uses(["x", "y", "r", "theta"]) ? "surface" : "value";
         item.axis = "z";
         return;
       }
-      if (!ops.every((op) => op === "=")) fail4("Shaded regions are 2D only: in 3D, restrict a surface with braces, like z = x^2 {x > 0}");
-      if (ops.length > 1) fail4("Only one = per line");
+      if (!ops.every((op) => op === "=")) fail5("Shaded regions are 2D only: in 3D, restrict a surface with braces, like z = x^2 {x > 0}");
+      if (ops.length > 1) fail5("Only one = per line");
       const [l, r] = parts;
       if (isVar(l, "w") || isVar(r, "w")) {
         const other = isVar(l, "w") ? r : l, ov = freeVars(other);
-        if (!onlyRes(ov, ["x", "y", "z", "r", "theta"])) fail4("A value in space, w = …, uses x, y, z (or r and θ) and sliders");
+        if (!onlyRes(ov, ["x", "y", "z", "r", "theta"])) fail5("A value in space, w = …, uses x, y, z (or r and θ) and sliders");
         Object.assign(item, { kind: "field3", name: "w", f: cf(other) });
         return;
       }
@@ -10173,9 +10183,9 @@ function createMathParser() {
           return;
         }
       }
-      if (vars.has("w")) fail4("w is a value in space: give it a line of its own, like w = x y z");
-      if (uses(["t", "u", "v"])) fail4("An equation uses x, y, z (or r and θ) and sliders; for curves over t or surfaces over u and v, see the examples");
-      if (!uses(["x", "y", "z", "r", "theta"])) fail4("There’s no x, y or z to draw");
+      if (vars.has("w")) fail5("w is a value in space: give it a line of its own, like w = x y z");
+      if (uses(["t", "u", "v"])) fail5("An equation uses x, y, z (or r and θ) and sliders; for curves over t or surfaces over u and v, see the examples");
+      if (!uses(["x", "y", "z", "r", "theta"])) fail5("There’s no x, y or z to draw");
       const lf = cf(l), rf = cf(r);
       item.kind = "implicit3";
       item.F = (env) => lf(env) - rf(env);
@@ -16605,7 +16615,7 @@ function parseGantt(source) {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim(), at2 = i + 1;
     if (!line || line.startsWith("%%") || line.startsWith("#") || line.startsWith("//")) continue;
-    const fail4 = (msg) => ({ error: `Line ${at2}: ${msg}`, line: at2 });
+    const fail5 = (msg) => ({ error: `Line ${at2}: ${msg}`, line: at2 });
     let m;
     if (m = /^title\s+(.*)$/.exec(line)) {
       out.title = m[1].trim().slice(0, 160);
@@ -16613,7 +16623,7 @@ function parseGantt(source) {
     }
     if (m = /^dateFormat\s+(.*)$/i.exec(line)) {
       const r = dateReader(m[1]);
-      if (r === void 0) return fail4(`“${m[1].trim()}” isn't a date format I can read: use YYYY-MM-DD (or DD/MM/YYYY and the like), or number for plain units.`);
+      if (r === void 0) return fail5(`“${m[1].trim()}” isn't a date format I can read: use YYYY-MM-DD (or DD/MM/YYYY and the like), or number for plain units.`);
       read = r;
       out.dated = !!r;
       continue;
@@ -16635,7 +16645,7 @@ function parseGantt(source) {
       continue;
     }
     if (m = /^(today|marker)\s+(\S+)(?:\s+(.*))?$/.exec(line)) {
-      if (out.markers.length >= LIMITS3.markers) return fail4(`up to ${LIMITS3.markers} markers.`);
+      if (out.markers.length >= LIMITS3.markers) return fail5(`up to ${LIMITS3.markers} markers.`);
       out.markers.push({ when: m[2], label: (m[3] || (m[1].toLowerCase() === "today" ? "Today" : "")).slice(0, 40), today: m[1].toLowerCase() === "today", line: at2 });
       continue;
     }
@@ -16646,7 +16656,7 @@ function parseGantt(source) {
     }
     if (IGNORED.test(line)) continue;
     if (m = /^(.+?)\s*:\s*([^:]*)$/.exec(line)) {
-      if (raw.length >= LIMITS3.tasks) return fail4(`a chart can have up to ${LIMITS3.tasks} tasks.`);
+      if (raw.length >= LIMITS3.tasks) return fail5(`a chart can have up to ${LIMITS3.tasks} tasks.`);
       if (!section) {
         section = { name: "", index: 0 };
         out.sections.push(section);
@@ -16654,7 +16664,7 @@ function parseGantt(source) {
       raw.push({ name: m[1].trim().slice(0, 120), meta: m[2].split(",").map((s) => s.trim()).filter(Boolean), section: section.index, line: at2 });
       continue;
     }
-    return fail4(`“${line.length > 40 ? line.slice(0, 39) + "…" : line}” isn't a task (Name : start, duration), a section or a setting.`);
+    return fail5(`“${line.length > 40 ? line.slice(0, 39) + "…" : line}” isn't a task (Name : start, duration), a section or a setting.`);
   }
   if (!raw.length) return { error: "No tasks yet: write one a line, like  Write proposal :a1, 2027-01-04, 3w" };
   const ids = /* @__PURE__ */ new Map();
@@ -31685,6 +31695,61 @@ function removeLanguage(deck, lang) {
   }
   return out;
 }
+function swapSourceLanguage(deck, lang) {
+  const code2 = targetLang(deck, lang);
+  if (!code2) return deck;
+  const old = cleanLang(deck.lang);
+  if (!old) throw new Error("The deck has no language set to keep its current text in");
+  const swap = (obj, fields, box) => {
+    const i18n = isObject(obj.i18n) ? obj.i18n : null;
+    const hit = i18n && Object.keys(i18n).find((k) => cleanLang(k) === code2);
+    const store = hit !== void 0 && hit !== null ? i18n[hit] : null;
+    if (!isObject(store)) return obj;
+    let next = obj;
+    const kept = {};
+    for (const field of fields) {
+      const found = resolve(store, field);
+      if (!found) continue;
+      next = setAtPath(next, field.path, found.entry.t);
+      kept[pathKey(field.path)] = { t: field.value, s: textHash(found.entry.t) };
+    }
+    if (box && isObject(store._box)) {
+      const was = {};
+      for (const k of BOX_KEYS) {
+        const v = store._box[k];
+        if (!Number.isFinite(v)) continue;
+        if (Number.isFinite(obj[k])) was[k] = obj[k];
+        next = { ...next, [k]: v };
+      }
+      if (Object.keys(was).length) kept._box = was;
+    }
+    const nextI18n = { ...i18n };
+    delete nextI18n[hit];
+    if (Object.keys(kept).length) nextI18n[old] = kept;
+    else delete nextI18n[old];
+    next = { ...next };
+    if (Object.keys(nextI18n).length) next.i18n = nextI18n;
+    else delete next.i18n;
+    return next;
+  };
+  let out = swap(deck, deckTextFields(deck), false);
+  if (Array.isArray(deck.slides)) {
+    out = {
+      ...out,
+      slides: deck.slides.map((slide) => {
+        if (!isObject(slide)) return slide;
+        const next = swap(slide, slideTextFields(slide), false);
+        if (!Array.isArray(slide.elements)) return next;
+        return { ...next, elements: slide.elements.map((el) => isObject(el) ? swap(el, textFields(el), true) : el) };
+      })
+    };
+  }
+  const langs = Array.isArray(deck.languages) ? deck.languages : [];
+  return { ...out, lang: code2, languages: langs.map((l) => cleanLang(l) === code2 ? old : l) };
+}
+function segmentRef(seg) {
+  return { scope: seg.scope, slideId: seg.slideId, elementId: seg.elementId, pathKey: seg.pathKey };
+}
 function pickDeckLang(deck, { explicit, preferred = [] } = {}) {
   const source = cleanLang(deck?.lang);
   const all = [...source ? [source] : [], ...deckLanguages(deck)];
@@ -31715,6 +31780,105 @@ function requestLanguages(query, headers) {
     return { tag, q: q === void 0 ? 1 : Number(q) || 0, i };
   }).filter((x) => x.tag && x.tag !== "*" && x.q > 0).sort((a, b) => b.q - a.q || a.i - b.i).forEach((x) => push(x.tag));
   return out;
+}
+
+// client/src/utils/translationChecks.js
+var TranslationCheckError = class extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "TranslationCheckError";
+  }
+};
+var fail4 = (msg) => {
+  throw new TranslationCheckError(msg);
+};
+var plural = (n, word, many = `${word}s`) => `${n} ${n === 1 ? word : many}`;
+var mathCount = (html) => (String(html || "").match(/data-math-latex=/g) || []).length;
+function citeKeys(html) {
+  const keys = [];
+  for (const [, value] of String(html || "").matchAll(/data-cite="([^"]*)"/g)) for (const key of value.split(/[\s,;]+/)) if (key) keys.push(key);
+  return keys.sort();
+}
+var BLOCK_OPEN = /<(p|h[1-6]|li|ul|ol|blockquote|pre|table)(\s[^>]*)?>/g;
+function carryBlockStyles(source, html) {
+  const src = [...String(source).matchAll(BLOCK_OPEN)].map((m) => ({ tag: m[1], style: /\sstyle="([^"]*)"/.exec(m[2] || "")?.[1] }));
+  if (!src.some((s) => s.style)) return html;
+  const out = [...html.matchAll(BLOCK_OPEN)];
+  if (src.length !== out.length || src.some((s, i2) => s.tag !== out[i2][1])) return html;
+  let i = 0;
+  return html.replace(BLOCK_OPEN, (m, tag, attrs = "") => {
+    const s = src[i++];
+    return s.style ? `<${tag}${attrs.replace(/\sstyle="[^"]*"/, "")} style="${s.style}">` : m;
+  });
+}
+function timingShape(parsed) {
+  if (parsed.kind === "signal") {
+    let n = 0;
+    const walk3 = (list) => list.forEach((s) => {
+      if (Array.isArray(s)) walk3(s.slice(1));
+      else if (s && typeof s === "object") n++;
+    });
+    walk3(parsed.json.signal);
+    return `signal ${plural(n, "signal")}`;
+  }
+  return `${parsed.kind} ${parsed.json[parsed.kind].length}`;
+}
+function dslShape(type, path, value) {
+  const key = path[0];
+  const bad = (msg) => fail4(`it no longer reads: ${msg}. Keep the syntax as the source has it, and translate only the words.`);
+  if (type === "chart" && key === "source") {
+    const p = parseChart(value);
+    if (p.error) bad(p.error);
+    return `${plural(p.series.length, "series", "series")} and ${plural(p.categories.length, "category", "categories")}`;
+  }
+  if (type === "gantt" && key === "source") {
+    const p = parseGantt(value);
+    if (p.error) bad(p.error);
+    return `${plural(p.tasks.length, "task")}, ${plural(p.sections.length, "section")} and ${plural(p.markers.length, "marker")}`;
+  }
+  if (type === "timing" && key === "source") {
+    const p = parseTiming(value);
+    if (p.error) bad(p.error);
+    return timingShape(p);
+  }
+  if (type === "music" && key === "source") {
+    const p = parseMusic(value);
+    if (p.error) bad(p.error);
+    return `${plural(p.voices.length, "voice")} and ${plural(p.voices.reduce((n, v) => n + v.lines.length, 0), "line")} of music`;
+  }
+  if (type === "geometry" && key === "script") {
+    const p = GEO.parse(value);
+    if (p.errors.length) bad(`line ${p.errors[0].line}: ${p.errors[0].msg}`);
+    return `the objects ${p.objs.map((o) => `${o.name} = ${o.cmd}`).join(", ")}`;
+  }
+  if (type === "equation" && key === "sentence") {
+    const ids = sentenceParts(value).filter((p) => p.id).map((p) => p.id).sort();
+    return ids.length ? `phrases linked to ${ids.join(", ")}` : "no linked phrases";
+  }
+  return null;
+}
+function checkedHtml(sourceHtml, html) {
+  if (!String(html || "").replace(/<[^>]*>/g, "").trim() && !mathCount(html)) fail4("text is empty: give the translation, or remove: true to delete one.");
+  const [was, now] = [mathCount(sourceHtml), mathCount(html)];
+  if (was !== now) fail4(`it has ${plural(now, "math span")} ($…$) where the source has ${was}: keep each one as it is.`);
+  const [keysWas, keysNow] = [citeKeys(sourceHtml), citeKeys(html)];
+  if (keysWas.join(" ") !== keysNow.join(" ")) fail4(`it cites ${keysNow.length ? keysNow.map((k) => `[@${k}]`).join(", ") : "nothing"} where the source cites ${keysWas.length ? keysWas.map((k) => `[@${k}]`).join(", ") : "nothing"}: keep the citations as they are.`);
+  return carryBlockStyles(sourceHtml, html);
+}
+function checkedDsl(type, path, source, text) {
+  if (!String(text).trim()) fail4("text is empty: give the whole source, translated, or remove: true to delete a translation.");
+  const was = dslShape(type, path, source);
+  const now = dslShape(type, path, text);
+  if (was !== null && was !== now) fail4(`it reads as ${now} where the source has ${was}: translate the words and keep the structure.`);
+  return text;
+}
+function checkedTranslation(field, text, type) {
+  if (typeof text !== "string") fail4("text must be a string.");
+  if (field.kind === "html") return checkedHtml(field.value, text);
+  if (field.kind === "dsl") return checkedDsl(type, field.path, field.value, text);
+  const t = text.trim();
+  if (!t) fail4("text is empty: give the translation, or remove: true to delete one.");
+  return t;
 }
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
@@ -31774,6 +31938,7 @@ function requestLanguages(query, headers) {
   TIMING_FIELDS,
   TIMING_TEMPLATES,
   ThemeDocError,
+  TranslationCheckError,
   VENN_FIELDS,
   VENN_TEMPLATES,
   VIEWER_FIELDS,
@@ -31784,12 +31949,17 @@ function requestLanguages(query, headers) {
   badTermIds,
   beamerSlides,
   buildUp,
+  carryBlockStyles,
   chartBox,
   chartModel,
   chartStepCount,
+  checkedDsl,
+  checkedHtml,
+  checkedTranslation,
   circuitBox,
   circuitModel,
   citeKeyFinder,
+  citeKeys,
   citedKeys,
   cleanLang,
   cleanTextStyles,
@@ -31806,6 +31976,7 @@ function requestLanguages(query, headers) {
   defaultPeriodic,
   defaultTiming,
   drawTiming,
+  dslShape,
   equationConfig,
   feynmanBox,
   feynmanModel,
@@ -31829,6 +32000,7 @@ function requestLanguages(query, headers) {
   logicBox,
   logicModel,
   looseEnds,
+  mathCount,
   mergeBibliography,
   musicBox,
   musicModel,
@@ -31859,6 +32031,7 @@ function requestLanguages(query, headers) {
   removeLanguage,
   requestLanguages,
   scopeThemeCss,
+  segmentRef,
   sentenceParts,
   setAtPath,
   setTextField,
@@ -31867,6 +32040,7 @@ function requestLanguages(query, headers) {
   slideTextFields,
   solveCircuit,
   stepsPerLine,
+  swapSourceLanguage,
   termIdsIn,
   textFields,
   textHash,

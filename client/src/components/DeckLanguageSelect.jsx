@@ -19,6 +19,12 @@ export function languageOptions(locale, current) {
   return codes.map(code => ({ code, name: name(code) })).sort((a, b) => a.name.localeCompare(b.name, locale))
 }
 
+// A language code's name in `locale` ('es' → "Spanish"), or the code
+export function languageName(code, locale) {
+  if (!code) return ''
+  try { return new Intl.DisplayNames([locale === 'en' ? 'en-US' : locale, 'en'], { type: 'language' }).of(code) || code } catch { return code }
+}
+
 export default function DeckLanguageSelect({ value, onChange }) {
   const { t, locale } = useI18n()
   const options = useMemo(() => languageOptions(locale, value), [locale, value])

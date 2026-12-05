@@ -4,6 +4,7 @@ import { describe, it, expect } from 'vitest'
 import {
   textHash, localizeDeck, translationSegments, translationStatus, setTranslation, confirmTranslation,
   setTranslationBox, addLanguage, removeLanguage, pickDeckLang, requestLanguages, deckLanguages,
+  swapSourceLanguage, segmentRef,
 } from './translations'
 
 const h = textHash
@@ -223,5 +224,64 @@ describe('pickDeckLang and requestLanguages', () => {
     expect(requestLanguages({ lang: 'fr' }, { cookie: 'a=1; parallax_locale=de', 'accept-language': 'es;q=0.5, pt-BR, *;q=0.1' }))
       .toEqual(['fr', 'de', 'pt-BR', 'es'])
     expect(requestLanguages({}, {})).toEqual([])
+  })
+})
+
+describe('swapSourceLanguage', () => {
+  // makeDeck without its draft, whose mark a swap doesn't keep
+  const reviewed = () => {
+    const deck = makeDeck()
+    deck.slides[0].elements[2].i18n.es['data.0.1'] = tr('Masa', 'Mass')
+    return deck
+  }
+
+  it('makes a translation the text, keeping the old text as a translation into the old source', () => {
+    const deck = freeze(reviewed())
+    const out = swapSourceLanguage(deck, 'es')
+    expect(out.lang).toBe('es')
+    expect(out.languages).toEqual(['en', 'fr'])
+    expect(out.title).toBe('Estrellas')
+    expect(out.sequenceSections).toEqual(['Intro', { label: 'Resultados' }])
+    const [e1, e2, e3, e4] = out.slides[0].elements
+    expect(e1.content).toBe('<p>Hola <span data-math-latex="x">x</span></p>')
+    // Its Spanish box is its box; its old one, English's
+    expect([e1.x, e1.y, e1.width, e1.height]).toEqual([10, 20, 360, 90])
+    expect(e1.i18n).toEqual({ en: { content: tr('<p>Hello <span data-math-latex="x">x</span></p>', '<p>Hola <span data-math-latex="x">x</span></p>'), _box: { width: 300, height: 80 } } })
+    expect(e2.source).toBe('title: Ventas\nA: 1')
+    // A cell with no Spanish keeps its text, and is missing in English
+    expect(e3.data).toEqual([['Nombre', 'Masa'], ['Sun', '1']])
+    expect(e4).toBe(deck.slides[0].elements[3])
+    expect(out.slides[0].notes).toBe('Di hola')
+    expect(translationStatus(out, 'en')).toMatchObject({ missing: 3, stale: 0, draft: 0 })
+    expect(translationSegments(out, 'en').filter(s => s.status === 'missing').map(s => s.source)).toEqual(['Intro', 'Sun', '1'])
+    // French was made from the English text: stale where it changed
+    expect(deckLanguages(out)).toEqual(['en', 'fr'])
+  })
+
+  it('swapped back, restores the deck', () => {
+    const deck = freeze(reviewed())
+    expect(swapSourceLanguage(swapSourceLanguage(deck, 'es'), 'en')).toEqual(deck)
+  })
+
+  it('leaves the deck for a language it has not, and needs a source language', () => {
+    const deck = freeze(reviewed())
+    expect(swapSourceLanguage(deck, 'de')).toBe(deck)
+    expect(swapSourceLanguage(deck, 'en')).toBe(deck)
+    expect(() => swapSourceLanguage({ ...deck, lang: undefined }, 'es')).toThrow(/no language/)
+  })
+
+  it('drops a draft mark, as the translation is now the text', () => {
+    const out = swapSourceLanguage(makeDeck(), 'es')
+    expect(out.slides[0].elements[2].data[0][1]).toBe('Masa')
+    expect(translationStatus(out, 'en').draft).toBe(0)
+  })
+})
+
+describe('segmentRef', () => {
+  it('names a segment for setTranslation', () => {
+    const deck = makeDeck()
+    const seg = translationSegments(deck, 'fr').find(s => s.elementId === 'e3')
+    const out = setTranslation(deck, segmentRef(seg), 'fr', 'Nom')
+    expect(out.slides[0].elements[2].i18n.fr['data.0.0'].t).toBe('Nom')
   })
 })

@@ -8,7 +8,8 @@
 // no alt text, citations the bibliography doesn't have. For the deck: content
 // slides without speaker notes, and the slides' minutes against the talk's
 // length. In a translation (lang), the same checks on the deck as it reads
-// there, and text boxes whose translated text likely no longer fits.
+// there, and text boxes, tables and shapes whose translated text likely no
+// longer fits.
 // render_deck shows what this can't: how the slides look.
 
 const format = require('./format')
@@ -127,8 +128,91 @@ function textHeight(html, width, sizes, base) {
   return h + PAD_Y
 }
 
-// Text boxes whose text in a translation likely doesn't fit as the source's
-// does: lines, per element id, for its slide's problems
+// ── Tables and shapes ──
+// A table fills its box (width 100%) with columns the browser sizes by their
+// text: each at least its longest word, the room past that shared out by how
+// much longer each column's longest cell is; each row as tall as its tallest
+// cell, wrapped at its column's width, with the cell padding around it. A
+// shape's label is one line of SVG text, centered and clipped at its sides.
+
+const words_ = s => String(s).split(/\s+/).filter(Boolean)
+
+// The estimated height of a table's rows, in px, at `width`
+function tableHeight(el, width) {
+  const rows = Array.isArray(el.data) ? el.data.filter(Array.isArray) : []
+  if (!rows.length) return 0
+  const fs = Number(el.fontSize) > 0 ? Number(el.fontSize) : 14
+  // As the deck draws it (generateHTML.js)
+  const pad = Number(el.cellPadding) || 8
+  const border = Number(el.borderWidth ?? 1) || 0
+  const cols = Math.max(...rows.map(r => r.length))
+  const nat = Array(cols).fill(0)
+  const min = Array(cols).fill(0)
+  rows.forEach(row => row.forEach((cell, c) => {
+    const text = String(cell ?? '')
+    const lines = text.split('\n')
+    nat[c] = Math.max(nat[c], ...lines.map(l => emWidth(l.trim()) * fs + 2 * pad + border))
+    min[c] = Math.max(min[c], ...words_(text).map(w => emWidth(w) * fs + 2 * pad + border), 2 * pad + border)
+  }))
+  const total = Math.max(1, width)
+  const sumNat = nat.reduce((a, b) => a + b, 0)
+  const sumMin = min.reduce((a, b) => a + b, 0)
+  let widths
+  if (sumNat <= total) widths = nat.map(w => w * total / Math.max(1, sumNat))
+  else if (sumMin >= total) widths = min
+  else {
+    const spare = total - sumMin
+    const extra = nat.map((w, c) => w - min[c])
+    const sumExtra = extra.reduce((a, b) => a + b, 0) || 1
+    widths = min.map((w, c) => w + spare * extra[c] / sumExtra)
+  }
+  let h = border
+  for (const row of rows) {
+    let tallest = 0
+    row.forEach((cell, c) => {
+      const avail = Math.max(10, widths[c] - 2 * pad - border)
+      const lines = String(cell ?? '').split('\n').reduce((n, line) => n + Math.max(1, Math.ceil(emWidth(line.trim()) * fs / avail)), 0)
+      tallest = Math.max(tallest, lines * fs * LINE)
+    })
+    h += tallest + 2 * pad + border
+  }
+  return h
+}
+
+// How wide a shape's label is, in px
+const shapeTextWidth = el => emWidth(String(el.text || '').trim()) * (Number(el.fontSize) > 0 ? Number(el.fontSize) : 16)
+
+const plainFix = lang => `Shorten the wording, or give it a bigger box in ${lang} (set_translations with box).`
+
+// A table whose translated cells likely run past the bottom of its box, as
+// the source's don't: a line, or null
+function tableOverflow(src, el, lang) {
+  if (!Array.isArray(el.data) || JSON.stringify(src.data) === JSON.stringify(el.data)) return null
+  const capSrc = Math.max(1, Number(src.height) || 0)
+  const capNow = Math.max(1, Number(el.height) || 0)
+  const hSrc = tableHeight(src, Number(src.width) || 0)
+  const hNow = tableHeight(el, Number(el.width) || 0)
+  const room = Math.max(capNow, hSrc * (capNow / capSrc))
+  const over = Math.round(hNow - room)
+  if (over <= Math.max(8, capNow * 0.05)) return null
+  const longer = Math.round((hNow / Math.max(1, hSrc) - 1) * 100)
+  return `Table \`${el.id}\` in ${lang}: its rows are about ${longer}% taller than the source's as the cells wrap, and would run about ${over} px past the bottom of its box. ${plainFix(lang)}`
+}
+
+// A shape whose translated label likely runs past its sides, as the
+// source's doesn't: a line, or null
+function shapeOverflow(src, el, lang) {
+  if (!String(el.text || '').trim() || src.text === el.text) return null
+  const width = Math.max(1, Number(el.width) || 0)
+  const wSrc = shapeTextWidth(src)
+  const wNow = shapeTextWidth(el)
+  const over = Math.round(wNow - Math.max(width, wSrc * (width / Math.max(1, Number(src.width) || 0))))
+  if (over <= Math.max(8, width * 0.04)) return null
+  return `Shape \`${el.id}\` in ${lang}: its label is about ${Math.round(wNow)} px wide, in a shape ${Math.round(width)} px wide, so about ${over} px of it would be cut off at its sides (a shape's label stays on one line). ${plainFix(lang)}`
+}
+
+// Text boxes, tables and shapes whose text in a translation likely doesn't
+// fit as the source's does: lines, per element id, for its slide's problems
 function overflows(source, localized, lang) {
   const sizes = shared.textSizes(source.textStyles)
   const out = new Map()
@@ -139,6 +223,12 @@ function overflows(source, localized, lang) {
     if (!was) continue
     const before = new Map((was.elements || []).filter(Boolean).map(el => [String(el.id), el]))
     for (const el of slide.elements || []) {
+      if (el && (el.type === 'table' || el.type === 'shape')) {
+        const src = before.get(String(el.id))
+        const line = src && (el.type === 'table' ? tableOverflow(src, el, lang) : shapeOverflow(src, el, lang))
+        if (line) out.set(String(el.id), line)
+        continue
+      }
       if (!el || el.type !== 'text' || el.layoutPart) continue
       const src = before.get(String(el.id))
       if (!src || src.content === el.content || !format.hasText(el)) continue
@@ -243,4 +333,4 @@ function checkDeck(deck, { source = null, lang = null } = {}) {
   return lines.join('\n')
 }
 
-module.exports = { checkDeck, citedKeys, textHeight, overflows, MAX_WORDS, MIN_TEXT_PX }
+module.exports = { checkDeck, citedKeys, textHeight, tableHeight, overflows, MAX_WORDS, MIN_TEXT_PX }

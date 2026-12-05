@@ -304,6 +304,76 @@ export function removeLanguage(deck, lang) {
   return out
 }
 
+// The deck written in `lang`, one of its translations, with its old source
+// language kept as a translation. For every field translated into `lang`
+// (current, stale or draft), the translation becomes the field's text and
+// the text it had becomes the translation into the old source language,
+// stamped current; a field with no translation keeps its text, and is
+// missing in the old source language. An element's box in `lang` becomes
+// its box, and its old box the old source language's. deck.lang becomes
+// `lang`, and `lang` takes the old source's place in deck.languages.
+// Translations into other languages stay as they are (stale where the text
+// changed). Swapping back restores the deck, drafts' marks aside. The deck
+// itself when `lang` isn't one of its translations; throws when the deck
+// has no source language to keep the old text in.
+export function swapSourceLanguage(deck, lang) {
+  const code = targetLang(deck, lang)
+  if (!code) return deck
+  const old = cleanLang(deck.lang)
+  if (!old) throw new Error('The deck has no language set to keep its current text in')
+  const swap = (obj, fields, box) => {
+    const i18n = isObject(obj.i18n) ? obj.i18n : null
+    const hit = i18n && Object.keys(i18n).find(k => cleanLang(k) === code)
+    const store = hit !== undefined && hit !== null ? i18n[hit] : null
+    if (!isObject(store)) return obj
+    let next = obj
+    const kept = {}
+    for (const field of fields) {
+      const found = resolve(store, field)
+      if (!found) continue
+      next = setAtPath(next, field.path, found.entry.t)
+      kept[pathKey(field.path)] = { t: field.value, s: textHash(found.entry.t) }
+    }
+    if (box && isObject(store._box)) {
+      const was = {}
+      for (const k of BOX_KEYS) {
+        const v = store._box[k]
+        if (!Number.isFinite(v)) continue
+        if (Number.isFinite(obj[k])) was[k] = obj[k]
+        next = { ...next, [k]: v }
+      }
+      if (Object.keys(was).length) kept._box = was
+    }
+    const nextI18n = { ...i18n }
+    delete nextI18n[hit]
+    if (Object.keys(kept).length) nextI18n[old] = kept
+    else delete nextI18n[old]
+    next = { ...next }
+    if (Object.keys(nextI18n).length) next.i18n = nextI18n
+    else delete next.i18n
+    return next
+  }
+  let out = swap(deck, deckTextFields(deck), false)
+  if (Array.isArray(deck.slides)) {
+    out = {
+      ...out,
+      slides: deck.slides.map(slide => {
+        if (!isObject(slide)) return slide
+        const next = swap(slide, slideTextFields(slide), false)
+        if (!Array.isArray(slide.elements)) return next
+        return { ...next, elements: slide.elements.map(el => (isObject(el) ? swap(el, textFields(el), true) : el)) }
+      }),
+    }
+  }
+  const langs = Array.isArray(deck.languages) ? deck.languages : []
+  return { ...out, lang: code, languages: langs.map(l => (cleanLang(l) === code ? old : l)) }
+}
+
+// A segment's ref, as setTranslation and confirmTranslation take it
+export function segmentRef(seg) {
+  return { scope: seg.scope, slideId: seg.slideId, elementId: seg.elementId, pathKey: seg.pathKey }
+}
+
 // ── Which language a viewer sees ────────────────────────────────────────────
 
 // The language a deck is shown in: `explicit` when it's the deck's own or an
