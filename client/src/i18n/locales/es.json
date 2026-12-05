@@ -618,5 +618,17 @@
       "foot": "La app ejecuta el editor en tu computadora, sin cuenta, y guarda ahí tus presentaciones.",
       "guide": "La guía de instalación"
     }
+  },
+  "docs": {
+    "loadingDocs": "Cargando la documentación...",
+    "loading": "Cargando...",
+    "failed": "No se pudo cargar la documentación.",
+    "notFound": "# No encontrada\n\nNo se pudo cargar esta página de la documentación.",
+    "search": "Buscar en la documentación",
+    "clearSearch": "Borrar la búsqueda",
+    "results": "Resultados de la búsqueda",
+    "searching": "Buscando…",
+    "noMatch": "Nada en la documentación coincide con «{query}».",
+    "untranslated": "Esta página aún no está traducida, así que se muestra en inglés."
   }
 }

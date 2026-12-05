@@ -1,0 +1,41 @@
+{
+  "_review": [
+    "*"
+  ],
+  "email": {
+    "signIn": {
+      "subject": "{code} es tu código para iniciar sesión en Parallax",
+      "body": "Tu código para iniciar sesión en Parallax es {code}.",
+      "expires": "Sirve durante 10 minutos. Si no intentaste iniciar sesión, puedes ignorar este correo: nadie entra sin el código."
+    },
+    "verify": {
+      "subject": "{code} es tu código de verificación de Parallax",
+      "body": "Tu código para añadir esta dirección a tu cuenta de Parallax es {code}.",
+      "expires": "Sirve durante {minutes} minutos. Si no lo pediste, puedes ignorar este correo: nada cambia sin el código."
+    },
+    "deletion": {
+      "subject": "Tu cuenta de Parallax se eliminará",
+      "body": "Pediste eliminar tu cuenta de Parallax. La cuenta y todo lo que contiene se eliminarán el {day}.",
+      "keep": "¿Cambiaste de opinión? Inicia sesión en {url} antes de esa fecha y elige Keep my account.",
+      "download": "Hasta esa fecha, aún puedes descargarlo todo desde Your data en el menú de tu cuenta."
+    },
+    "teamInvite": {
+      "invitedBy": "{name} te invitó",
+      "invited": "Te invitaron",
+      "subject": "{who} a {team} en Parallax",
+      "lead": "{who} a {team} en Parallax.",
+      "heading": "{who} a {team}",
+      "roles": {
+        "admin": "Como administrador, puedes crear y editar las presentaciones del equipo, invitar a personas y gestionar el equipo.",
+        "member": "Como miembro, puedes crear y editar las presentaciones del equipo.",
+        "viewer": "Como lector, puedes ver las presentaciones del equipo sin cambiarlas."
+      },
+      "until": " hasta el {day}",
+      "forWhom": "El enlace solo funciona para {email}{until}. Inicia sesión o crea una cuenta gratuita con esa dirección para aceptarla.",
+      "ignore": "Si no esperabas esto, puedes ignorarlo: no pasa nada a menos que abras el enlace.",
+      "joinText": "Únete al equipo: {url}",
+      "joinButton": "Unirte a {team}",
+      "orOpen": "O abre este enlace:"
+    }
+  }
+}

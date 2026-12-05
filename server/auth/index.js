@@ -133,13 +133,12 @@ const emailSignInEnabled = (env = process.env) => require('../services/email').i
 // also bounds guessing, and stops anyone mailing someone codes over and over.
 const CODES_PER_ADDRESS_PER_HOUR = 5
 
-// The message with the code
-function signInCodeEmail(otp) {
-  return {
-    subject: `${otp} is your Parallax sign-in code`,
-    text: `Your code to sign in to Parallax is ${otp}.\n\n`
-      + 'It works for 10 minutes. If you didn\'t try to sign in, you can ignore this email: no one gets in without the code.\n',
-  }
+// The message with the code, in the language the browser asking reads
+// (services/locale.js requestLocale), English if none
+function signInCodeEmail(otp, locale = 'en') {
+  const { serverT } = require('../i18n')
+  const t = key => serverT(locale, `email.signIn.${key}`, { code: otp })
+  return { subject: t('subject'), text: `${t('body')}\n\n${t('expires')}\n` }
 }
 
 function emailPlugins(env = process.env) {
@@ -152,10 +151,11 @@ function emailPlugins(env = process.env) {
     storeOTP: 'hashed',
     // Sign-in only: there are no passwords to reset, and the other types
     // come from routes that are off (disabledPaths below)
-    async sendVerificationOTP({ email, otp, type }) {
+    async sendVerificationOTP({ email, otp, type }, ctx) {
       if (type !== 'sign-in') return
       const emailService = require('../services/email')
-      await emailService.send({ to: email, ...signInCodeEmail(otp), replyTo: 'support@parallax-presentations.com' })
+      const locale = require('../services/locale').requestLocale(ctx?.headers || ctx?.request?.headers) || 'en'
+      await emailService.send({ to: email, ...signInCodeEmail(otp, locale), replyTo: 'support@parallax-presentations.com' })
     },
   })]
   // A bot check before a code is sent, with the keys guest mode uses

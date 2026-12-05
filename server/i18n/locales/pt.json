@@ -1,0 +1,41 @@
+{
+  "_review": [
+    "*"
+  ],
+  "email": {
+    "signIn": {
+      "subject": "{code} é o seu código para entrar no Parallax",
+      "body": "Seu código para entrar no Parallax é {code}.",
+      "expires": "Ele vale por 10 minutos. Se você não tentou entrar, pode ignorar este e-mail: ninguém entra sem o código."
+    },
+    "verify": {
+      "subject": "{code} é o seu código de verificação do Parallax",
+      "body": "Seu código para adicionar este endereço à sua conta do Parallax é {code}.",
+      "expires": "Ele vale por {minutes} minutos. Se você não pediu, pode ignorar este e-mail: nada muda sem o código."
+    },
+    "deletion": {
+      "subject": "Sua conta do Parallax será excluída",
+      "body": "Você pediu para excluir sua conta do Parallax. Ela e tudo o que há nela serão excluídos em {day}.",
+      "keep": "Mudou de ideia? Entre em {url} antes dessa data e escolha Keep my account.",
+      "download": "Até essa data, você ainda pode baixar tudo em Your data, no menu da conta."
+    },
+    "teamInvite": {
+      "invitedBy": "{name} convidou você",
+      "invited": "Você foi convidado",
+      "subject": "{who} para {team} no Parallax",
+      "lead": "{who} para {team} no Parallax.",
+      "heading": "{who} para {team}",
+      "roles": {
+        "admin": "Como administrador, você pode criar e editar as apresentações da equipe, convidar pessoas e gerenciar a equipe.",
+        "member": "Como membro, você pode criar e editar as apresentações da equipe.",
+        "viewer": "Como leitor, você pode ver as apresentações da equipe sem alterá-las."
+      },
+      "until": " até {day}",
+      "forWhom": "O link só funciona para {email}{until}. Entre ou crie uma conta gratuita com esse endereço para aceitar.",
+      "ignore": "Se você não esperava este convite, pode ignorá-lo: nada acontece a menos que você abra o link.",
+      "joinText": "Entre na equipe: {url}",
+      "joinButton": "Entrar em {team}",
+      "orOpen": "Ou abra este link:"
+    }
+  }
+}

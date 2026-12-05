@@ -1,0 +1,38 @@
+{
+  "email": {
+    "signIn": {
+      "subject": "{code} is your Parallax sign-in code",
+      "body": "Your code to sign in to Parallax is {code}.",
+      "expires": "It works for 10 minutes. If you didn't try to sign in, you can ignore this email: no one gets in without the code."
+    },
+    "verify": {
+      "subject": "{code} is your Parallax verification code",
+      "body": "Your code to add this address to your Parallax account is {code}.",
+      "expires": "It works for {minutes} minutes. If you didn't ask for it, you can ignore this email: nothing changes without the code."
+    },
+    "deletion": {
+      "subject": "Your Parallax account will be deleted",
+      "body": "You asked to delete your Parallax account. It and everything in it will be deleted on {day}.",
+      "keep": "Changed your mind? Sign in at {url} before then and choose Keep my account.",
+      "download": "You can still download everything from Your data in the account menu until that date."
+    },
+    "teamInvite": {
+      "invitedBy": "{name} invited you",
+      "invited": "You’re invited",
+      "subject": "{who} to {team} on Parallax",
+      "lead": "{who} to {team} on Parallax.",
+      "heading": "{who} to {team}",
+      "roles": {
+        "admin": "As an admin, you can make and edit the team’s presentations, invite people and run the team.",
+        "member": "As a member, you can make and edit the team’s presentations.",
+        "viewer": "As a viewer, you can see the team’s presentations without changing them."
+      },
+      "until": " until {day}",
+      "forWhom": "The link works only for {email}{until}. Sign in or make a free account with that address to accept it.",
+      "ignore": "If you weren’t expecting this, you can ignore it: nothing happens unless you open the link.",
+      "joinText": "Join the team: {url}",
+      "joinButton": "Join {team}",
+      "orOpen": "Or open this link:"
+    }
+  }
+}

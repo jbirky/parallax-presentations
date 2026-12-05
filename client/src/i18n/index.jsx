@@ -30,6 +30,10 @@ export const LANGUAGES = [
   { code: 'en', name: 'English' },
   { code: 'es', name: 'Español', beta: true },
   { code: 'zh', name: '中文', beta: true },
+  { code: 'de', name: 'Deutsch', beta: true },
+  { code: 'fr', name: 'Français', beta: true },
+  { code: 'ja', name: '日本語', beta: true },
+  { code: 'pt', name: 'Português', beta: true },
 ]
 export const DEFAULT_LOCALE = 'en'
 export const STORAGE_KEY = 'parallax.locale'
@@ -133,7 +137,12 @@ export function I18nProvider({ children, initial }) {
   useEffect(() => {
     let live = true
     loadCatalog(locale).then(() => { if (live) setLoaded(locale) }).catch(() => {})
-    if (typeof document !== 'undefined') document.documentElement.lang = locale
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = locale
+      // For the server, which sends the sign-in code in this language
+      // (server/services/locale.js requestLocale)
+      document.cookie = `parallax_locale=${locale}; path=/; max-age=31536000; SameSite=Lax`
+    }
     return () => { live = false }
   }, [locale])
 

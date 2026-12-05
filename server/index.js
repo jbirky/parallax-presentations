@@ -280,10 +280,21 @@ const DOCS_DIR = path.join(__dirname, '..', 'docs')
 
 // The docs' page list, in groups, and where retired pages went: docs/nav.json,
 // which the docs site's sidebar (docs/.vitepress/config.js) reads too
+// ?lang= names a language: the names in it, from docs/<lang>/labels.json
+// (English where it has none). Translated pages live at docs/<lang>/<page>.md.
+const docsLang = req => { const l = accountLocale.normalizeLocale(String(req.query.lang || '')); return l && l !== 'en' ? l : null }
 app.get('/api/docs/sidebar', (req, res) => {
   const navFile = path.join(DOCS_DIR, 'nav.json')
   if (!fs.existsSync(navFile)) return res.json({ groups: [], redirects: {} })
-  res.json(JSON.parse(fs.readFileSync(navFile, 'utf8')))
+  const nav = JSON.parse(fs.readFileSync(navFile, 'utf8'))
+  const lang = docsLang(req)
+  const labelsFile = lang && path.join(DOCS_DIR, lang, 'labels.json')
+  if (labelsFile && fs.existsSync(labelsFile)) {
+    const labels = JSON.parse(fs.readFileSync(labelsFile, 'utf8'))
+    const name = text => labels[text] || text
+    nav.groups = (nav.groups || []).map(g => ({ ...g, text: name(g.text), items: (g.items || []).map(i => ({ ...i, text: name(i.text) })) }))
+  }
+  res.json(nav)
 })
 
 // Searching the docs, for the Docs tab's search box (services/docs-search.js)
@@ -303,7 +314,13 @@ app.get('/api/docs/:section/:page', (req, res) => {
   const safe = (s) => s.replace(/[^a-z0-9_-]/gi, '')
   const filePath = path.join(DOCS_DIR, safe(section), safe(page) + '.md')
   if (!fs.existsSync(filePath)) return res.status(404).json({ error: 'Doc not found' })
-  res.type('text/plain').send(fs.readFileSync(filePath, 'utf8'))
+  // The page in the language asked for, if it's translated; Content-Language
+  // says which the page is, so the Docs tab can say when it's English
+  const lang = docsLang(req)
+  const translated = lang && path.join(DOCS_DIR, lang, safe(section), safe(page) + '.md')
+  const found = translated && fs.existsSync(translated)
+  res.set('Content-Language', found ? lang : 'en')
+  res.type('text/plain').send(fs.readFileSync(found ? translated : filePath, 'utf8').replace(/^---\n[\s\S]*?\n---\n+/, ''))
 })
 
 const docsPublic = path.join(DOCS_DIR, 'public')
@@ -1000,6 +1017,7 @@ async function checkPresentationQuota(req, res) {
 }
 
 const accountLocale = require('./services/locale')
+const { serverT, formatDay } = require('./i18n')
 
 // GET /api/me — returns user plan and usage
 app.get('/api/me', async (req, res) => {
@@ -1128,7 +1146,7 @@ app.get('/api/me/emails', userEmailRoute(async (req, res) => {
 app.post('/api/me/emails', authLimiter, userEmailRoute(async (req, res) => {
   if (!emailService.isEnabled()) return res.status(503).json({ error: 'This server can’t send email, so addresses can’t be verified here' })
   const sent = await userEmails.startVerification(storage, req.userId, req.body?.email, {
-    send: ({ to, code, minutes }) => emailService.send({ to, ...userEmails.codeEmail({ code, minutes }), replyTo: 'support@parallax-presentations.com' }),
+    send: async ({ to, code, minutes }) => emailService.send({ to, ...userEmails.codeEmail({ code, minutes, locale: await accountLocale.getLocale(storage, req.userId) || 'en' }), replyTo: 'support@parallax-presentations.com' }),
   })
   res.status(201).json(sent)
 }))
@@ -1151,13 +1169,16 @@ app.post('/api/me/deletion', accountRoute(async (req, res) => {
   // Asking to delete the account stops news email at once
   await marketing.setChoice(storage, req.userId, false).catch(err => console.error('Marketing opt-out failed:', err.message))
   if (emailService.isEnabled()) {
-    const day = new Date(summary.scheduledAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+    // In the account's language (server/i18n), English if none
+    const locale = await accountLocale.getLocale(storage, req.userId) || 'en'
+    const t = (key, vars) => serverT(locale, `email.deletion.${key}`, vars)
+    const day = formatDay(locale, summary.scheduledAt)
     emailService.send({
       to: summary.email,
-      subject: 'Your Parallax account will be deleted',
-      text: `You asked to delete your Parallax account. It and everything in it will be deleted on ${day}.\n\n`
-        + `Changed your mind? Sign in at ${req.headers.origin || 'https://parallax-presentations.com'}/dashboard before then and choose Keep my account.\n\n`
-        + 'You can still download everything from Your data in the account menu until that date.\n',
+      subject: t('subject'),
+      text: `${t('body', { day })}\n\n`
+        + `${t('keep', { url: `${req.headers.origin || 'https://parallax-presentations.com'}/dashboard` })}\n\n`
+        + `${t('download')}\n`,
       replyTo: 'support@parallax-presentations.com',
       idempotencyKey: `account-deletion-${req.userId}-${summary.scheduledAt}`,
     }).catch(err => console.error('Deletion email failed:', err.message))
@@ -3179,6 +3200,8 @@ async function emailTeamInvite(req, { token, invite }) {
     const message = teamInviteEmail({
       teamName: found.teamName, invitedBy: found.invitedBy, role: invite.role, email: invite.email,
       expiresAt: invite.expiresAt, url: `${origin}/teams/join/${token}`, origin,
+      // The invitee's language if they have an account, else the inviter's
+      locale: await accountLocale.localeForEmail(storage, invite.email) || await accountLocale.getLocale(storage, req.userId) || 'en',
     })
     await emailService.send({ to: invite.email, ...message, replyTo: 'support@parallax-presentations.com', idempotencyKey: `team-invite-${invite.id}` })
     return { emailed: true }

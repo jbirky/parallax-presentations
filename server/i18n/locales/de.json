@@ -1,0 +1,41 @@
+{
+  "_review": [
+    "*"
+  ],
+  "email": {
+    "signIn": {
+      "subject": "{code} ist dein Anmeldecode für Parallax",
+      "body": "Dein Code für die Anmeldung bei Parallax lautet {code}.",
+      "expires": "Er gilt 10 Minuten. Wenn du nicht versucht hast, dich anzumelden, kannst du diese E-Mail ignorieren: Ohne den Code kommt niemand hinein."
+    },
+    "verify": {
+      "subject": "{code} ist dein Bestätigungscode für Parallax",
+      "body": "Dein Code, um diese Adresse zu deinem Parallax-Konto hinzuzufügen, lautet {code}.",
+      "expires": "Er gilt {minutes} Minuten. Wenn du ihn nicht angefordert hast, kannst du diese E-Mail ignorieren: Ohne den Code ändert sich nichts."
+    },
+    "deletion": {
+      "subject": "Dein Parallax-Konto wird gelöscht",
+      "body": "Du hast die Löschung deines Parallax-Kontos beantragt. Das Konto und alles darin wird am {day} gelöscht.",
+      "keep": "Du hast es dir anders überlegt? Melde dich vorher unter {url} an und wähle Keep my account.",
+      "download": "Bis zu diesem Datum kannst du noch alles über Your data im Kontomenü herunterladen."
+    },
+    "teamInvite": {
+      "invitedBy": "{name} hat dich eingeladen",
+      "invited": "Du bist eingeladen",
+      "subject": "{who}, {team} auf Parallax beizutreten",
+      "lead": "{who}, {team} auf Parallax beizutreten.",
+      "heading": "{who}, {team} beizutreten",
+      "roles": {
+        "admin": "Als Admin kannst du die Präsentationen des Teams erstellen und bearbeiten, Leute einladen und das Team verwalten.",
+        "member": "Als Mitglied kannst du die Präsentationen des Teams erstellen und bearbeiten.",
+        "viewer": "Als Betrachter kannst du die Präsentationen des Teams ansehen, ohne sie zu ändern."
+      },
+      "until": " bis zum {day}",
+      "forWhom": "Der Link funktioniert nur für {email}{until}. Melde dich mit dieser Adresse an oder erstelle damit ein kostenloses Konto, um die Einladung anzunehmen.",
+      "ignore": "Wenn du das nicht erwartet hast, kannst du es ignorieren: Es passiert nichts, solange du den Link nicht öffnest.",
+      "joinText": "Tritt dem Team bei: {url}",
+      "joinButton": "{team} beitreten",
+      "orOpen": "Oder öffne diesen Link:"
+    }
+  }
+}

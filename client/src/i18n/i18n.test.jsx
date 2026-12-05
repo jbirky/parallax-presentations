@@ -44,15 +44,15 @@ describe('choosing the language', () => {
   it('matches tags by their base language', () => {
     expect(matchLocale('es-MX')).toBe('es')
     expect(matchLocale('zh-Hans-CN')).toBe('zh')
-    expect(matchLocale('fr')).toBeNull()
+    expect(matchLocale('ko')).toBeNull()
     expect(matchLocale(undefined)).toBeNull()
   })
 
   it('takes the address first, then the saved choice, then the browser, then English', () => {
     expect(resolveLocale({ search: '?lang=zh', stored: 'es', languages: ['en'] })).toEqual({ locale: 'zh', fromUrl: true })
     expect(resolveLocale({ search: '?lang=xx', stored: 'es', languages: ['zh'] })).toEqual({ locale: 'es', fromUrl: false })
-    expect(resolveLocale({ search: '', stored: null, languages: ['fr-FR', 'es-AR'] })).toEqual({ locale: 'es', fromUrl: false })
-    expect(resolveLocale({ search: '', stored: null, languages: ['fr'] })).toEqual({ locale: 'en', fromUrl: false })
+    expect(resolveLocale({ search: '', stored: null, languages: ['ko-KR', 'es-AR'] })).toEqual({ locale: 'es', fromUrl: false })
+    expect(resolveLocale({ search: '', stored: null, languages: ['ko'] })).toEqual({ locale: 'en', fromUrl: false })
   })
 })
 
@@ -85,7 +85,7 @@ describe('the provider', () => {
     expect(button.getAttribute('aria-label')).toBe('Language: English')
     await act(async () => button.click())
     const items = [...el.querySelectorAll('[role="menuitemradio"]')]
-    expect(items.map(b => b.firstChild.textContent)).toEqual(['English', 'Español', '中文'])
+    expect(items.map(b => b.firstChild.textContent)).toEqual(LANGUAGES.map(l => l.name))
     expect(items[0].getAttribute('aria-checked')).toBe('true')
     await act(async () => items[1].click())
     await act(async () => {})

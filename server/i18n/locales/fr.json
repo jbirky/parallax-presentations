@@ -1,0 +1,41 @@
+{
+  "_review": [
+    "*"
+  ],
+  "email": {
+    "signIn": {
+      "subject": "{code} est votre code de connexion à Parallax",
+      "body": "Votre code pour vous connecter à Parallax est {code}.",
+      "expires": "Il est valable 10 minutes. Si vous n’avez pas essayé de vous connecter, vous pouvez ignorer cet e-mail : personne n’entre sans le code."
+    },
+    "verify": {
+      "subject": "{code} est votre code de vérification Parallax",
+      "body": "Votre code pour ajouter cette adresse à votre compte Parallax est {code}.",
+      "expires": "Il est valable {minutes} minutes. Si vous ne l’avez pas demandé, vous pouvez ignorer cet e-mail : rien ne change sans le code."
+    },
+    "deletion": {
+      "subject": "Votre compte Parallax va être supprimé",
+      "body": "Vous avez demandé la suppression de votre compte Parallax. Le compte et tout son contenu seront supprimés le {day}.",
+      "keep": "Vous avez changé d’avis ? Connectez-vous sur {url} avant cette date et choisissez Keep my account.",
+      "download": "D’ici là, vous pouvez encore tout télécharger depuis Your data dans le menu du compte."
+    },
+    "teamInvite": {
+      "invitedBy": "{name} vous invite",
+      "invited": "Vous êtes invité",
+      "subject": "{who} à rejoindre {team} sur Parallax",
+      "lead": "{who} à rejoindre {team} sur Parallax.",
+      "heading": "{who} à rejoindre {team}",
+      "roles": {
+        "admin": "En tant qu’administrateur, vous pouvez créer et modifier les présentations de l’équipe, inviter des personnes et gérer l’équipe.",
+        "member": "En tant que membre, vous pouvez créer et modifier les présentations de l’équipe.",
+        "viewer": "En tant que lecteur, vous pouvez voir les présentations de l’équipe sans les modifier."
+      },
+      "until": " jusqu’au {day}",
+      "forWhom": "Le lien ne fonctionne que pour {email}{until}. Connectez-vous ou créez un compte gratuit avec cette adresse pour accepter l’invitation.",
+      "ignore": "Si vous ne vous attendiez pas à ce message, vous pouvez l’ignorer : rien ne se passe tant que vous n’ouvrez pas le lien.",
+      "joinText": "Rejoindre l’équipe : {url}",
+      "joinButton": "Rejoindre {team}",
+      "orOpen": "Ou ouvrez ce lien :"
+    }
+  }
+}

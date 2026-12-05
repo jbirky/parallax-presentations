@@ -1752,6 +1752,8 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .docs-search-clear:hover { color: var(--text-primary); }
 .docs-search-results { display: flex; flex-direction: column; }
 .docs-search-note { margin: 0; padding: 4px 20px; font-size: 13px; color: var(--text-muted); }
+/* A page shown in English because it isn't translated into the language chosen */
+.docs-fallback { margin: 0 0 20px; padding: 10px 14px; font-size: 13.5px; color: var(--text-muted); border-left: 3px solid var(--border); background: var(--bg-secondary, transparent); }
 .docs-search-result { display: flex; flex-direction: column; gap: 3px; width: 100%; padding: 8px 20px; text-align: left; background: none; border: none; cursor: pointer; }
 .docs-search-result:hover, .docs-search-result:focus-visible { background: rgba(255,255,255,0.04); outline: none; }
 .docs-search-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }

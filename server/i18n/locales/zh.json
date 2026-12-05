@@ -1,0 +1,41 @@
+{
+  "_review": [
+    "*"
+  ],
+  "email": {
+    "signIn": {
+      "subject": "{code} 是你的 Parallax 登录验证码",
+      "body": "你登录 Parallax 的验证码是 {code}。",
+      "expires": "验证码 10 分钟内有效。如果你没有尝试登录，可以忽略这封邮件：没有验证码，任何人都无法登录。"
+    },
+    "verify": {
+      "subject": "{code} 是你的 Parallax 验证码",
+      "body": "将此邮箱地址添加到你的 Parallax 账户的验证码是 {code}。",
+      "expires": "验证码 {minutes} 分钟内有效。如果你没有申请，可以忽略这封邮件：没有验证码，什么都不会改变。"
+    },
+    "deletion": {
+      "subject": "你的 Parallax 账户将被删除",
+      "body": "你已申请删除 Parallax 账户。该账户及其中的所有内容将于 {day} 删除。",
+      "keep": "改变主意了？请在此之前登录 {url}，然后选择 Keep my account。",
+      "download": "在该日期之前，你仍可通过账户菜单中的 Your data 下载全部内容。"
+    },
+    "teamInvite": {
+      "invitedBy": "{name} 邀请你",
+      "invited": "你收到邀请",
+      "subject": "{who}加入 Parallax 上的 {team}",
+      "lead": "{who}加入 Parallax 上的 {team}。",
+      "heading": "{who}加入 {team}",
+      "roles": {
+        "admin": "作为管理员，你可以创建和编辑团队的演示文稿、邀请成员并管理团队。",
+        "member": "作为成员，你可以创建和编辑团队的演示文稿。",
+        "viewer": "作为查看者，你可以查看团队的演示文稿，但不能修改。"
+      },
+      "until": "，有效期至 {day}",
+      "forWhom": "此链接仅适用于 {email}{until}。请使用该邮箱地址登录或免费注册账户以接受邀请。",
+      "ignore": "如果你没有预料到这封邮件，可以忽略它：除非你打开链接，否则什么都不会发生。",
+      "joinText": "加入团队：{url}",
+      "joinButton": "加入 {team}",
+      "orOpen": "或打开此链接："
+    }
+  }
+}
