@@ -88,8 +88,11 @@ describe('the provider', () => {
     await act(async () => button.click())
     const items = [...el.querySelectorAll('[role="menuitemradio"]')]
     expect(items.map(b => b.firstChild.textContent)).toEqual(LANGUAGES.map(l => l.name))
-    expect(items[0].getAttribute('aria-checked')).toBe('true')
-    await act(async () => items[1].click())
+    // In the order of the languages' English names
+    expect(LANGUAGES.map(l => l.code)).toEqual(['ar', 'zh', 'nl', 'en', 'fr', 'de', 'ja', 'ko', 'pt', 'ru', 'es'])
+    const at = code => items[LANGUAGES.findIndex(l => l.code === code)]
+    expect(at('en').getAttribute('aria-checked')).toBe('true')
+    await act(async () => at('es').click())
     await act(async () => {})
     expect(localStorage.getItem(STORAGE_KEY)).toBe('es')
     expect(document.documentElement.lang).toBe('es')

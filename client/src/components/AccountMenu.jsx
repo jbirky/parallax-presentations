@@ -36,7 +36,7 @@ export default function AccountMenu({ items = [], onOpenAccount, onLanguage }) {
   const { locale, setLocale, t } = useI18n()
   const [open, setOpen] = useState(false)
   const [languages, setLanguages] = useState(false)
-  const current = LANGUAGES.find(l => l.code === locale) || LANGUAGES[0]
+  const current = LANGUAGES.find(l => l.code === locale) || LANGUAGES.find(l => l.code === 'en')
   const buttonRef = useRef(null)
   const menuRef = useRef(null)
 

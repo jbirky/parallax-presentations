@@ -18,7 +18,7 @@ export default function LanguagePicker({ className = '', from, up = false, onPic
   const [open, setOpen] = useState(false)
   const wrap = useRef(null)
   const button = useRef(null)
-  const current = LANGUAGES.find(l => l.code === locale) || LANGUAGES[0]
+  const current = LANGUAGES.find(l => l.code === locale) || LANGUAGES.find(l => l.code === 'en')
   const items = () => [...(wrap.current?.querySelectorAll('[role="menuitemradio"]') || [])]
   const focusItem = i => { const list = items(); list[(i + list.length) % list.length]?.focus() }
 

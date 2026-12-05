@@ -33,19 +33,20 @@ const en = Object.fromEntries(Object.entries(enFiles).map(([path, v]) => [namesp
 // Each language in its own name. `beta`: drafted, not yet reviewed by a
 // native speaker (its catalog's _review list isn't empty; npm run i18n:check
 // keeps the two in step). `rtl` would go here when a language needs it.
+// Listed in the order of the languages' English names
 export const LANGUAGES = [
-  { code: 'en', name: 'English' },
-  { code: 'es', name: 'Español', beta: true },
-  { code: 'zh', name: '中文', beta: true },
-  { code: 'de', name: 'Deutsch', beta: true },
-  { code: 'fr', name: 'Français', beta: true },
-  { code: 'ja', name: '日本語', beta: true },
-  { code: 'pt', name: 'Português', beta: true },
   // Written right to left: the page's dir follows (the slides keep their own)
   { code: 'ar', name: 'العربية', beta: true, dir: 'rtl' },
+  { code: 'zh', name: '中文', beta: true },
   { code: 'nl', name: 'Nederlands', beta: true },
+  { code: 'en', name: 'English' },
+  { code: 'fr', name: 'Français', beta: true },
+  { code: 'de', name: 'Deutsch', beta: true },
+  { code: 'ja', name: '日本語', beta: true },
   { code: 'ko', name: '한국어', beta: true },
+  { code: 'pt', name: 'Português', beta: true },
   { code: 'ru', name: 'Русский', beta: true },
+  { code: 'es', name: 'Español', beta: true },
 ]
 // A language's writing direction, for the page's dir
 export const dirOf = code => LANGUAGES.find(l => l.code === code)?.dir || 'ltr'
