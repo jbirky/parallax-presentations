@@ -18,7 +18,12 @@ export default defineConfig({
   // One app at a time: each starts a server and a window
   workers: 1,
   forbidOnly: CI,
-  retries: 0,
+  // One retry on CI, in a fresh worker: on GitHub's macOS runners about one
+  // packaged-app launch in 14 never returns from electron.launch (the app is
+  // up, both debugger connections made), and a timed-out launch leaks
+  // rejections that fail the rest of its test. A retry that passes shows as
+  // flaky in the report
+  retries: CI ? 1 : 0,
   timeout: 120_000,
   expect: { timeout: 15_000 },
   reporter: CI

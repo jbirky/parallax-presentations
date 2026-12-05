@@ -48,7 +48,10 @@ test('presents in a window of its own, and keys change slides', async ({ app, wi
   const deck = shown.frameLocator('iframe').first()
   await expect(deck.locator('.reveal .slides section[data-slide-id]')).toHaveCount(3, { timeout: 20_000 })
   const past = () => deck.locator('.reveal .slides > section.past').count()
+  // A key at a time, each once the slide has moved: on Windows a second key
+  // sent straight after the first was lost while the deck took the first
   await deck.locator('body').press('ArrowRight')
+  await expect.poll(past).toBe(1)
   await deck.locator('body').press('ArrowRight')
   await expect.poll(past).toBe(2)
 })
