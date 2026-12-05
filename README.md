@@ -75,16 +75,15 @@ docker compose up -d
 
 Then open <http://localhost:3002>.
 
-**Desktop app** (v1.1.1; every version is on the [Releases page](https://github.com/jbirky/parallax-presentations/releases/latest)):
+**Desktop app**, the latest release (every version is on the [Releases page](https://github.com/jbirky/parallax-presentations/releases)):
 
-<!-- The asset names carry the version: update these links with each release -->
 | Platform | Download |
 |---|---|
-| macOS (Apple silicon) | [Parallax-1.1.1-arm64.dmg](https://github.com/jbirky/parallax-presentations/releases/download/v1.1.1/Parallax-1.1.1-arm64.dmg) · [.zip](https://github.com/jbirky/parallax-presentations/releases/download/v1.1.1/Parallax-1.1.1-arm64-mac.zip) |
-| Windows | [Parallax.Setup.1.1.1.exe](https://github.com/jbirky/parallax-presentations/releases/download/v1.1.1/Parallax.Setup.1.1.1.exe) |
-| Linux, Debian and Ubuntu | [parallax_1.1.1_amd64.deb](https://github.com/jbirky/parallax-presentations/releases/download/v1.1.1/parallax_1.1.1_amd64.deb) |
-| Linux, Fedora and RHEL | [parallax-1.1.1.x86_64.rpm](https://github.com/jbirky/parallax-presentations/releases/download/v1.1.1/parallax-1.1.1.x86_64.rpm) |
-| Linux, any distribution | [Parallax-1.1.1-x86_64.AppImage](https://github.com/jbirky/parallax-presentations/releases/download/v1.1.1/Parallax-1.1.1-x86_64.AppImage) |
+| macOS (Apple silicon) | [Parallax-arm64.dmg](https://github.com/jbirky/parallax-presentations/releases/latest/download/Parallax-arm64.dmg) · [.zip](https://github.com/jbirky/parallax-presentations/releases/latest/download/Parallax-arm64-mac.zip) |
+| Windows | [Parallax-Setup.exe](https://github.com/jbirky/parallax-presentations/releases/latest/download/Parallax-Setup.exe) |
+| Linux, Debian and Ubuntu | [parallax_amd64.deb](https://github.com/jbirky/parallax-presentations/releases/latest/download/parallax_amd64.deb) |
+| Linux, Fedora and RHEL | [parallax.x86_64.rpm](https://github.com/jbirky/parallax-presentations/releases/latest/download/parallax.x86_64.rpm) |
+| Linux, any distribution | [Parallax-x86_64.AppImage](https://github.com/jbirky/parallax-presentations/releases/latest/download/Parallax-x86_64.AppImage) |
 
 **From source** (Node.js 22):
 

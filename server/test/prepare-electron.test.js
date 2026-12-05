@@ -14,6 +14,7 @@ let root
 const pkg = (dir, name, deps = {}) => {
   fs.mkdirSync(dir, { recursive: true })
   fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name, version: '1.0.0', dependencies: deps }))
+  fs.writeFileSync(path.join(dir, 'index.js'), '')
 }
 
 describe('preparing the server for the desktop app', () => {
@@ -61,9 +62,17 @@ describe('preparing the server for the desktop app', () => {
     }
     after(() => fs.rmSync(tree, { recursive: true, force: true }))
     for (const order of [['a', 'x'], ['x', 'a']]) {
-      it(`is refused, by name, whichever comes first (${order})`, () => {
+      it(`puts the server's version at the top, and the other inside the package that needs it, whichever comes first (${order})`, () => {
         make(order)
-        assert.throws(() => collectServerDeps(path.join(tree, 'server'), tree), /x.*node_modules\/a/s)
+        const deps = collectServerDeps(path.join(tree, 'server'), tree)
+        assert.equal(deps.get('x'), path.join(tree, 'server', 'node_modules', 'x'))
+        assert.equal(deps.get(path.join('a', 'node_modules', 'x')), path.join(tree, 'node_modules', 'x'))
+        prepare(path.join(tree, 'server'), tree)
+        // In the copy, each finds the version it was built against
+        const nm = path.join(tree, 'server', 'node_modules')
+        fs.rmSync(path.join(tree, 'node_modules'), { recursive: true, force: true })
+        assert.equal(require.resolve('x', { paths: [path.join(nm, 'a')] }), path.join(nm, 'a', 'node_modules', 'x', 'index.js'))
+        assert.equal(require.resolve('x', { paths: [path.join(tree, 'server')] }), path.join(nm, 'x', 'index.js'))
         fs.rmSync(tree, { recursive: true, force: true })
       })
     }
