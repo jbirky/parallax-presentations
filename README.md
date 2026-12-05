@@ -75,7 +75,16 @@ docker compose up -d
 
 Then open <http://localhost:3002>.
 
-**Desktop app:** installers for Linux (`.deb`, `.rpm`, AppImage), macOS (Apple silicon) and Windows are on the [Releases page](https://github.com/jbirky/parallax-presentations/releases/latest).
+**Desktop app** (v1.1.1; every version is on the [Releases page](https://github.com/jbirky/parallax-presentations/releases/latest)):
+
+<!-- The asset names carry the version: update these links with each release -->
+| Platform | Download |
+|---|---|
+| macOS (Apple silicon) | [Parallax-1.1.1-arm64.dmg](https://github.com/jbirky/parallax-presentations/releases/download/v1.1.1/Parallax-1.1.1-arm64.dmg) · [.zip](https://github.com/jbirky/parallax-presentations/releases/download/v1.1.1/Parallax-1.1.1-arm64-mac.zip) |
+| Windows | [Parallax.Setup.1.1.1.exe](https://github.com/jbirky/parallax-presentations/releases/download/v1.1.1/Parallax.Setup.1.1.1.exe) |
+| Linux, Debian and Ubuntu | [parallax_1.1.1_amd64.deb](https://github.com/jbirky/parallax-presentations/releases/download/v1.1.1/parallax_1.1.1_amd64.deb) |
+| Linux, Fedora and RHEL | [parallax-1.1.1.x86_64.rpm](https://github.com/jbirky/parallax-presentations/releases/download/v1.1.1/parallax-1.1.1.x86_64.rpm) |
+| Linux, any distribution | [Parallax-1.1.1-x86_64.AppImage](https://github.com/jbirky/parallax-presentations/releases/download/v1.1.1/Parallax-1.1.1-x86_64.AppImage) |
 
 **From source** (Node.js 22):
 
