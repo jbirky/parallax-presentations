@@ -2,7 +2,7 @@
 
 _Last updated November 29, 2026_
 
-Parallax is a presentation editor for science and teaching, run by Jess Birky. This policy says what the hosted service at parallax-presentations.com collects, why, who else handles it, and what you can do about it. It covers the website and editor, the MCP server that AI apps connect to, and the Parallax plugin for Claude.
+Parallax is a presentation editor for science and teaching, run by Parallax Presentations LLC. This policy says what the hosted service at parallax-presentations.com collects, why, who else handles it, and what you can do about it. It covers the website and editor, the MCP server that AI apps connect to, and the Parallax plugin for Claude.
 
 If you run Parallax yourself, on your own server or as the desktop app, your presentations stay where you run it, and this policy doesn't apply to them.
 
@@ -111,4 +111,4 @@ When we change this policy, we'll post the new version here with a new date. Bef
 
 ## Contact
 
-Jess Birky, support@parallax-presentations.com
+Parallax Presentations LLC, support@parallax-presentations.com
