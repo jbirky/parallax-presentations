@@ -1,6 +1,6 @@
 {
   "_review": ["*"],
-  "unlimited": "无限演示文稿",
+  "unlimited": "演示文稿数量不限",
   "editable": {
     "one": "{count} 份可编辑的演示文稿，更早的为只读",
     "other": "{count} 份可编辑的演示文稿，更早的为只读"
@@ -10,8 +10,8 @@
   "percentOff": "优惠 {percent}%",
   "amountOff": "立减 {amount}",
   "forMonths": {
-    "one": "{count} 个月内 {amount}",
-    "other": "{count} 个月内 {amount}"
+    "one": "前 {count} 个月 {amount}",
+    "other": "前 {count} 个月 {amount}"
   },
   "firstTime": "首次 {amount}",
   "by": {

@@ -6,7 +6,7 @@
   "share": {
     "shareLink": "공유 링크…",
     "editors": "편집자…",
-    "aiLink": "AI 협업 링크…",
+    "aiLink": "AI 협업자 링크…",
     "aiLinkTitle": "Claude나 ChatGPT 같은 AI 채팅 앱이 이 프레젠테이션을 읽고 수정하도록 허용",
     "sharePresentation": "프레젠테이션 공유",
     "sharingEnabled": "공유 사용 중",
@@ -227,7 +227,7 @@
     "groupPlugins": "플러그인",
     "browsePlugins": "플러그인 둘러보기…",
     "n2dGraph": "2D 그래프",
-    "n2dGraphTitle": "함수, 곡선, 영역, 장",
+    "n2dGraphTitle": "함수, 곡선, 영역, 벡터장",
     "n3dGraph": "3D 그래프",
     "n3dGraphTitle": "발표 중에 돌려 볼 수 있는 3D 곡면, 곡선, 점",
     "plotFromSvgPdf": "SVG/PDF에서 플롯…",
@@ -245,8 +245,8 @@
     "basicDiagram": "기본 다이어그램",
     "basicDiagramTitle": "상자와 화살표",
     "tikzDiagram": "TikZ 다이어그램",
-    "feynmanDiagram": "파인만 도형",
-    "feynmanDiagramTitle": "선을 하나씩 쌓아 가는 입자 물리 도형",
+    "feynmanDiagram": "파인만 다이어그램",
+    "feynmanDiagramTitle": "선을 하나씩 쌓아 가는 입자 물리 다이어그램",
     "circuit": "회로",
     "circuitTitle": "전류와 계기 값을 계산해 보여 주는 회로도",
     "logicGates": "논리 게이트",
@@ -487,7 +487,7 @@
     "laserDot": "레이저 점",
     "spotlight": "스포트라이트",
     "pressLDuringPresentation": "발표 중 L을 눌러 전환",
-    "slideOverviewPresentMode": "슬라이드 개요(발표 모드)",
+    "slideOverviewPresentMode": "슬라이드 전체 보기(발표 모드)",
     "linear": "순차",
     "groupBySection": "구역별로 묶기",
     "n2dSectionNavigation": "2D 구역 탐색",
@@ -513,8 +513,8 @@
   },
   "history": {
     "slides": {
-      "one": "슬라이드 {count}개",
-      "other": "슬라이드 {count}개"
+      "one": "슬라이드 {count}장",
+      "other": "슬라이드 {count}장"
     },
     "confirmRestore": "이 스냅샷을 복원할까요? 현재 변경 사항을 덮어씁니다.",
     "confirmRestoreCommit": "커밋 {sha}에서 복원할까요? 현재 변경 사항을 덮어씁니다.",
@@ -554,7 +554,7 @@
   },
   "locked": {
     "message": "이 프레젠테이션은 읽기 전용입니다.",
-    "seePlans": "플랜 보기"
+    "seePlans": "요금제 보기"
   },
   "recording": {
     "state": "상태",

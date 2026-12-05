@@ -157,7 +157,7 @@
       "web": "Web",
       "showHide": "Mostrar/ocultar",
       "change": "Mudar",
-      "hover": "Passar",
+      "hover": "Mouse sobre",
       "states": {
         "one": "{count} estado",
         "other": "{count} estados"

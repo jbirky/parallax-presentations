@@ -132,13 +132,13 @@ La app ejecuta cada página en el sandbox de Chromium, ya que una presentación 
 
 ### macOS
 
-Abre el .dmg y arrastra Parallax a Aplicaciones. La app aún no está firmada con un Apple Developer ID, así que la primera vez que la abras, macOS dirá que no puede comprobar si tiene malware. Haz clic en **Done**, luego abre **System Settings → Privacy & Security**, baja hasta el mensaje sobre Parallax y haz clic en **Open Anyway**. Después se abre con normalidad.
+Abre el .dmg y arrastra Parallax a Aplicaciones. La app aún no está firmada con un Apple Developer ID, así que la primera vez que la abras, macOS dirá que no puede comprobar si tiene malware. Haz clic en **Listo**, luego abre **Ajustes del Sistema → Privacidad y seguridad**, baja hasta el mensaje sobre Parallax y haz clic en **Abrir igualmente**. Después se abre con normalidad.
 
 La descarga es para Mac con Apple silicon (M1 y posteriores).
 
 ### Windows
 
-Ejecuta el instalador. Aún no está firmado con un certificado de firma de código, así que Windows SmartScreen puede avisar que no reconoce la app: haz clic en **More info** y luego en **Run anyway**.
+Ejecuta el instalador. Aún no está firmado con un certificado de firma de código, así que Windows SmartScreen puede avisar que no reconoce la app: haz clic en **Más información** y luego en **Ejecutar de todas formas**.
 
 ::: tip
 En el primer arranque, la app de escritorio abre la ventana del editor y un servidor local en el puerto 3002. También puedes abrir el editor desde un navegador en `http://localhost:3002`.

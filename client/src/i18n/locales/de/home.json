@@ -144,7 +144,7 @@
     "theme": "Design",
     "transition": "Übergang",
     "transitions": {
-      "none": "Keiner",
+      "none": "Ohne",
       "fade": "Überblenden",
       "slide": "Schieben",
       "convex": "Konvex",
@@ -206,7 +206,7 @@
     "promoCode": "Du hast einen Aktionscode? Du kannst ihn beim Bezahlen eingeben.",
     "resume": "Abonnement fortsetzen",
     "cancelRenewal": "Verlängerung kündigen",
-    "manageTitle": "Deine Karte, Rechnungen und monatlich oder jährlich, bei Stripe",
+    "manageTitle": "Deine Karte, Rechnungen und das Abrechnungsintervall, bei Stripe",
     "manage": "Abrechnung verwalten",
     "checkoutFailed": "Bezahlvorgang konnte nicht gestartet werden",
     "cancelConfirm": "Dein {plan}-Abonnement kündigen? Du behältst den Zugang bis zum Ende deines Abrechnungszeitraums.",
@@ -263,7 +263,7 @@
     "becomesYours": "Sie gehört dann dir: Sie verlässt das Team, und ihre Dateien zählen zu deinem Speicher und deinem Tarif.",
     "leavesTeam": "Sie verlässt das Team. Ihre Dateien zählen zu deinem Speicher und deinem Tarif.",
     "toTeam": "Alle in {team} können sie öffnen, und ihre Dateien zählen zum Speicher des Teams.",
-    "theTeam": "das Team",
+    "theTeam": "dem Team",
     "moving": "Wird verschoben…",
     "move": "Verschieben"
   },
@@ -277,7 +277,7 @@
     "close": "Designs schließen",
     "colors": "Farben",
     "text": "Text",
-    "hint": "Die Seiten-, Text- und Überschriftenfarben jeder Folie ohne eigenen Hintergrund. Bauhaus und Pixel bringen außerdem eigene Schriften und einen eigenen Look mit: Fahr mit der Maus über eines, um zu sehen, was es hinzufügt. Eine Schrift, die du in Settings › Font oder im Text-Tab wählst, hat Vorrang.",
+    "hint": "Die Seiten-, Text- und Überschriftenfarben jeder Folie ohne eigenen Hintergrund. Bauhaus und Pixel bringen außerdem eigene Schriften und einen eigenen Look mit: Fahr mit der Maus über eines, um zu sehen, was es hinzufügt. Eine Schrift, die du unter Einstellungen › Schrift oder im Tab „Text“ wählst, hat Vorrang.",
     "customize": "Farben anpassen"
   }
 }

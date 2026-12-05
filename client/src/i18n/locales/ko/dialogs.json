@@ -23,10 +23,10 @@
       "chatgpt": "<b>ChatGPT</b>(웹): Plugins › + › Add custom MCP server. 링크를 Server URL로 붙여 넣고 “No authentication”을 선택한 다음 플러그인으로 만드세요. 채팅에서 @를 입력하고 선택하면 됩니다. Business 및 Enterprise 워크스페이스에서는 관리자만 추가할 수 있습니다.",
       "pasted": "채팅 메시지에 그냥 붙여 넣으면 AI가 읽을 수 있는 페이지가 열립니다."
     },
-    "title": "AI 협업 링크",
+    "title": "AI 협업자 링크",
     "intro": "Claude, ChatGPT 또는 다른 AI 채팅 앱에 링크를 커넥터로 추가하면 AI가 이 프레젠테이션을 읽고 수정할 수 있습니다. 변경 사항은 이루어지는 즉시 여기에 표시되며, 세션마다 시작 전에 버전이 저장되므로 기록에서 되돌릴 수 있습니다. 링크를 가진 사람은 누구나 취소할 때까지 사용할 수 있습니다.",
     "copyNow": "<b>{name}</b>: 지금 링크를 복사하세요. 다시 표시되지 않습니다.",
-    "linkLabel": "AI 협업 링크",
+    "linkLabel": "AI 협업자 링크",
     "makeAnother": "링크 하나 더 만들기",
     "lasts": "유효 기간",
     "make": "링크 만들기",
@@ -88,8 +88,8 @@
   },
   "annotationSessions": {
     "slides": {
-      "one": "슬라이드 {count}개",
-      "other": "슬라이드 {count}개"
+      "one": "슬라이드 {count}장",
+      "other": "슬라이드 {count}장"
     },
     "boards": {
       "one": "보드 {count}개",
@@ -160,15 +160,15 @@
     "noDecks": "다른 프레젠테이션이 없습니다",
     "untitled": "제목 없음",
     "slideCount": {
-      "one": "슬라이드 {count}개",
-      "other": "슬라이드 {count}개"
+      "one": "슬라이드 {count}장",
+      "other": "슬라이드 {count}장"
     },
     "loadingSlides": "슬라이드 불러오는 중...",
     "noSlides": "이 프레젠테이션에 슬라이드가 없습니다",
     "slide": "슬라이드 {n}",
     "import": {
-      "one": "슬라이드 {count}개 가져오기",
-      "other": "슬라이드 {count}개 가져오기"
+      "one": "슬라이드 {count}장 가져오기",
+      "other": "슬라이드 {count}장 가져오기"
     }
   }
 }

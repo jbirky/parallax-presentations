@@ -200,7 +200,7 @@
     "axesGrid": "Axes et grille",
     "axes": "Axes, gradués",
     "grid": "Une grille, sur laquelle s’aimantent les points libres",
-    "tikzHelp": "tkz-euclide garde la construction : la figure reste dynamique aussi en LaTeX : \\usepackage{tkz-euclide}.",
+    "tikzHelp": "tkz-euclide conserve la construction, si bien que la figure reste dynamique en LaTeX aussi : \\usepackage{tkz-euclide}.",
     "labelTitle": "TeX, comme A' ou P_1",
     "working": "Construction",
     "hidden": "Masqué",

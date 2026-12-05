@@ -21,13 +21,13 @@
     "copyFailed": "복사하지 못했습니다: {message}",
     "previewHint": "→ 또는 Space는 다음 단계로, ←는 이전 단계로 가고, Esc는 편집으로 돌아갑니다.",
     "picked": "{total}개 중 {n}개 선택. Esc를 누르면 처음부터 다시 시작합니다.",
-    "undoKeys": "실행 취소 ({keys})",
-    "redoKeys": "다시 실행 ({keys})",
+    "undoKeys": "실행 취소({keys})",
+    "redoKeys": "다시 실행({keys})",
     "fit": "맞추기",
     "backToEditing": "편집으로 돌아가기",
-    "previewBuild": "빌드 미리 보기",
+    "previewBuild": "단계 미리 보기",
     "steps": "단계",
-    "discard": "취소",
+    "discard": "변경 취소",
     "colorsTitle": "색상",
     "forDark": "어두운 슬라이드용",
     "forLight": "밝은 슬라이드용",
@@ -422,7 +422,7 @@
     },
     "fitTitle": "회로에 화면 맞추기",
     "parts": "부품",
-    "selectTitle": "선택 및 이동 ({keys})",
+    "selectTitle": "선택 및 이동({keys})",
     "select": "선택",
     "noSteps": "처음부터 모든 것이 보입니다. 부품에 단계를 지정하거나 스위치가 특정 단계에서 전환되게 하세요.",
     "hideTikz": "CircuiTikZ 숨기기",
@@ -486,19 +486,19 @@
       "other": "도선 {count}개"
     },
     "builtIn": {
-      "one": ", {count}단계로 빌드",
-      "other": ", {count}단계로 빌드"
+      "one": ", {count}단계로 표시",
+      "other": ", {count}단계로 표시"
     },
     "looseEnds": {
-      "one": "연결되지 않은 끝 {count}개 (동그라미 표시).",
-      "other": "연결되지 않은 끝 {count}개 (동그라미 표시)."
+      "one": "연결되지 않은 끝 {count}개(동그라미 표시).",
+      "other": "연결되지 않은 끝 {count}개(동그라미 표시)."
     },
     "symbols": "기호",
     "usSymbols": "미국식 기호",
     "iecSymbols": "IEC 기호",
     "showFlow": "전류와 켜진 전구 표시",
     "showReadings": "계기 측정값 표시",
-    "buildSteps": "빌드 단계",
+    "buildSteps": "단계별 표시",
     "noStepsPanel": "처음부터 모든 것이 보입니다. 부품을 선택해 단계를 지정하거나 스위치가 특정 단계에서 전환되게 하세요.",
     "fadeEarlier": "이전 단계 흐리게"
   },
@@ -507,7 +507,7 @@
       "ee": "e⁺e⁻ → μ⁺μ⁻",
       "ggf": "글루온 융합으로 생성되는 힉스",
       "compton": "콤프턴 산란",
-      "moller": "묄러 산란 (t-채널)",
+      "moller": "묄러 산란(t-채널)",
       "self": "전자 자체 에너지",
       "vacpol": "진공 편극",
       "vertex": "QED 꼭짓점 보정",
@@ -582,7 +582,7 @@
       "other": "선 끝 {count}개가 여기서 만납니다."
     },
     "awayFromLines": "선 반대쪽",
-    "withFirstLine": "첫 번째 선과 함께 ({step})",
+    "withFirstLine": "첫 번째 선과 함께({step})",
     "loopTitle": "이 꼭짓점에서 다시 자기 자신으로 돌아오는 고리, {name} 선으로 그림",
     "addLoop": "고리 추가",
     "vertexCount": {
@@ -599,8 +599,8 @@
     },
     "flowOk": "페르미온 화살표가 모든 꼭짓점에서 이어집니다.",
     "captionLines": {
-      "one": "캡션 (선 {count}개)",
-      "other": "캡션 (선 {count}개)"
+      "one": "캡션(선 {count}개)",
+      "other": "캡션(선 {count}개)"
     },
     "noStepsPanel": "처음부터 모든 선이 보입니다. 선을 선택해 단계를 지정하거나, 시간 순으로 선에 번호를 매기세요.",
     "byTimeTitle": "왼쪽에서 오른쪽으로 단계 지정",
@@ -615,7 +615,7 @@
       "fall": "공기 저항을 받으며 떨어지는 공",
       "blank": "빈 그림: 바닥 위의 물체"
     },
-    "title": "자유 물체 도형",
+    "title": "자유 물체도",
     "hintSelected": "화살표를 끌어 방향을 바꾸세요. 값이 주어진 힘은 끌면 크기도 바뀝니다. Delete를 누르면 삭제됩니다.",
     "hint": "왼쪽에서 힘을 클릭하거나(또는 해당 키를 눌러) 추가하거나, 물체에서 바깥으로 끌어 힘을 그리세요.",
     "forcesLabel": "힘",
@@ -653,13 +653,13 @@
     },
     "labelPlaceholder": "TeX, 예: F_N",
     "magnitude": "크기",
-    "magnitudeN": "크기 (뉴턴)",
+    "magnitudeN": "크기(뉴턴)",
     "mu": "마찰 계수",
     "direction": "방향",
     "measuredFrom": "기준",
     "fromHorizontal": "수평 기준",
     "fromSurface": "표면 기준",
-    "angleDeg": "각도 (도)",
+    "angleDeg": "각도(도)",
     "dir": {
       "down": "아래",
       "up": "위",
@@ -667,7 +667,7 @@
       "alongPlus": "+ 방향",
       "alongMinus": "− 방향"
     },
-    "pushes": "물체를 미는 힘 (물체 쪽으로 그림)",
+    "pushes": "물체를 미는 힘(물체 쪽으로 그림)",
     "marks": "표시",
     "components": "성분 표시",
     "turnOnAxes": "(축을 켜세요)",
@@ -690,7 +690,7 @@
       "ball": "공",
       "dot": "점"
     },
-    "mass": "질량 (kg)",
+    "mass": "질량(kg)",
     "surroundings": "주변",
     "surface": "표면",
     "surfaces": {
@@ -732,7 +732,7 @@
     "templates": {
       "half": "반가산기",
       "mux": "2대1 멀티플렉서",
-      "latch": "SR 래치 (NOR)",
+      "latch": "SR 래치(NOR)",
       "counter": "2비트 리플 카운터",
       "blank": "빈 다이어그램"
     },
@@ -788,8 +788,8 @@
     "firstHigh": "처음 하이",
     "stopsAfter": "멈추는 시점",
     "floating": {
-      "one": "아무 데도 연결되지 않은 입력 {count}개 (동그라미 표시)",
-      "other": "아무 데도 연결되지 않은 입력 {count}개 (동그라미 표시)"
+      "one": "아무 데도 연결되지 않은 입력 {count}개(동그라미 표시)",
+      "other": "아무 데도 연결되지 않은 입력 {count}개(동그라미 표시)"
     },
     "conflict": "서로 다른 출력이 구동하는 도선",
     "oscillates": "안정되지 않는 루프",
@@ -813,7 +813,7 @@
       "cassegrain": "카세그레인 망원경",
       "depth": "겉보기 깊이"
     },
-    "title": "광선 도표",
+    "title": "광선 다이어그램",
     "handle": {
       "F": "초점을 끌어 초점 거리를 바꾸세요. 렌즈나 거울 반대편으로 끌면 수렴과 발산이 바뀝니다.",
       "C": "곡률 중심을 끌어 반지름을 바꾸세요.",
@@ -931,14 +931,14 @@
     "addPart": "부품 추가",
     "addLightTitle": "빛 추가",
     "whatItDoes": "동작",
-    "diagram": "도표",
-    "clickToChange": "도표에서 부품이나 빛을 클릭해 바꾸세요.",
+    "diagram": "다이어그램",
+    "clickToChange": "다이어그램에서 부품이나 빛을 클릭해 바꾸세요.",
     "convention": "부호 규약",
     "realPositive": "실상이 양수",
     "cartesian": "데카르트",
     "surroundings": "주변 매질",
     "air": "공기",
-    "water": "물 (n = 1.333)",
+    "water": "물(n = 1.333)",
     "rayOption": {
       "arrows": "광선에 화살표",
       "virtual": "허상까지 점선 연장",
@@ -948,7 +948,7 @@
       "partial": "유리에서의 약한 반사"
     },
     "drawIt": "그리기",
-    "stepsNote": "물체의 광선(물체 선택), 광선속이나 레이저, 상(도표)에 단계를 지정하면 클릭할 때마다 도표가 만들어집니다. 캡션의 수식에는 $…$를 쓰세요.",
+    "stepsNote": "물체의 광선(물체 선택), 광선속이나 레이저, 상(다이어그램)에 단계를 지정하면 클릭할 때마다 다이어그램이 만들어집니다. 캡션의 수식에는 $…$를 쓰세요.",
     "copySvg": "SVG 복사",
     "tikzNote": "센티미터 단위의 일반 TikZ이며, arrows.meta와 decorations.markings를 씁니다.",
     "noSteps": "모든 내용이 한꺼번에 나타납니다. 단계별로 만들려면 광선에 단계를 지정하세요.",

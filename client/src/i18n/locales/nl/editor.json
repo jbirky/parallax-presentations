@@ -56,8 +56,8 @@
       "other": "De {name}-elementen in deze presentatie hebben versie {versions}, die niet meer beschikbaar is."
     },
     "newVersion": {
-      "one": "{name} {version} is uit; het element in deze presentatie heeft {versions}.",
-      "other": "{name} {version} is uit; de {count} elementen in deze presentatie hebben {versions}."
+      "one": "{name} {version} is verschenen; het element in deze presentatie heeft {versions}.",
+      "other": "{name} {version} is verschenen; de {count} elementen in deze presentatie hebben {versions}."
     },
     "use": "{version} gebruiken",
     "updateTo": "Bijwerken naar {version}",
@@ -112,7 +112,7 @@
     "readingPdf": "De PDF lezen…",
     "pdfReadFailed": "De PDF kon niet worden gelezen: {error}",
     "nothingCameBack": "er kwam niets terug",
-    "figureAdded": "Figuur toegevoegd: klik er met rechts op en kies Lagen van figuur bewerken… om de lagen te laten komen en gaan.",
+    "figureAdded": "Figuur toegevoegd: klik er met rechts op en kies Lagen van figuur bewerken… om de lagen te laten verschijnen en verdwijnen.",
     "figureFailed": "De figuur kon niet worden toegevoegd: {error}",
     "structureUploadFailed": "De structuur kon niet worden geüpload.",
     "pasteFromApp": "Druk op {keys} om uit een andere app te plakken",
@@ -157,7 +157,7 @@
       "circle": "Cirkel",
       "largeCircle": "Grote cirkel",
       "darkBlock": "Donker blok",
-      "midBlock": "Middentoon blok",
+      "midBlock": "Halfdonker blok",
       "lightBlock": "Licht blok",
       "accentBlock": "Accentblok"
     },
@@ -198,7 +198,7 @@
     "pdfPagesTitle": "Pagina's van een PDF, als afbeeldingen",
     "icon": "Pictogram",
     "iconTitle": "Kies er een onder Vorm",
-    "groupShapesAndLayout": "Vormen en opmaak",
+    "groupShapesAndLayout": "Vormen en indeling",
     "callout": "Toelichting",
     "calloutTitle": "Een genummerde markering",
     "linesAndRules": "Lijnen en scheidingen",
@@ -271,7 +271,7 @@
     "periodicTableTitle": "Wijs een element aan om de details te zien",
     "sphericalHarmonics": "Bolfuncties",
     "sphericalHarmonicsTitle": "Lobben, een gekleurde bol, een hemelkaart of de ℓ, m-tabel",
-    "qa": "Vragen"
+    "qa": "Vragenronde"
   },
   "menu": {
     "arrange": {
@@ -281,8 +281,8 @@
       "sendToBack": "Naar achtergrond"
     },
     "gridSizePx": "{size} px",
-    "citations": "Bronvermeldingen en bibliografie…",
-    "citationsCount": "Bronvermeldingen en bibliografie… ({count})",
+    "citations": "Citaties en bibliografie…",
+    "citationsCount": "Citaties en bibliografie… ({count})",
     "gitHistory": "Git-geschiedenis…",
     "browsePlugins": "Plug-ins bekijken…",
     "file": "Bestand",
@@ -316,7 +316,7 @@
     "addVerticalGuide": "Verticale hulplijn toevoegen",
     "removeAllGuides": "Alle hulplijnen verwijderen",
     "animationTimeline": "Animatietijdlijn",
-    "editorTheme": "Thema van editor",
+    "editorTheme": "Editorthema",
     "light": "Licht",
     "dark": "Donker",
     "textBox": "Tekstvak",
@@ -428,8 +428,8 @@
     "reviewTitle": "Getypte woorden en vragen goedkeuren of verbergen, op een pagina die alleen jij ziet",
     "review": "Beoordelen",
     "stop": "Stoppen",
-    "startFailed": "Live sessie starten mislukt: {error}",
-    "stopSession": "Live sessie stoppen",
+    "startFailed": "Livesessie starten mislukt: {error}",
+    "stopSession": "Livesessie stoppen",
     "livePresent": "Live presenteren",
     "phonesAnswer": "Telefoons antwoorden op {address}<code>{code}</code>"
   },
@@ -448,7 +448,7 @@
     "allSessionsTitle": "Aantekeningsessies bekijken, exporteren, hernoemen of verwijderen",
     "allSessions": "Alle sessies…",
     "pollResultsTitle": "Wat je publiek tijdens Live presenteren antwoordde, en een CSV-bestand ervan",
-    "pollResults": "Peilingsresultaten…"
+    "pollResults": "Peilingresultaten…"
   },
   "settings": {
     "transitions": {
@@ -474,7 +474,7 @@
     "referencesCount": "{count} referenties",
     "autoReferences": " — automatisch gemaakte referentiedia",
     "deckSettings": "Presentatie-instellingen",
-    "editorTheme": "Thema van editor",
+    "editorTheme": "Editorthema",
     "light": "Licht",
     "dark": "Donker",
     "theme": "Thema",
@@ -486,7 +486,7 @@
     "laserPointer": "Laseraanwijzer",
     "laserDot": "Laserpunt",
     "spotlight": "Spotlight",
-    "pressLDuringPresentation": "Druk tijdens het presenteren op L om te wisselen",
+    "pressLDuringPresentation": "Druk tijdens het presenteren op L om aan of uit te zetten",
     "slideOverviewPresentMode": "Dia-overzicht (presenteren)",
     "linear": "Lineair",
     "groupBySection": "Groeperen per sectie",
@@ -505,7 +505,7 @@
     "activeColorOverrideTitle": "Actieve kleur overschrijven",
     "system": "Systeem",
     "inactiveColor": "Inactieve kleur",
-    "citationCaptionStyle": "Stijl bronvermelding / bijschrift",
+    "citationCaptionStyle": "Stijl citatie / bijschrift",
     "bibliography": "Bibliografie",
     "editorThemeHint": "Hoe de editor er voor jou uitziet; de dia's veranderen niet",
     "addSection": "+ Sectie toevoegen",

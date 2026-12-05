@@ -2,7 +2,7 @@
   "_review": [
     "*"
   ],
-  "file_too_big_guest": "Uploads de convidado têm limite de {limit} por arquivo.",
+  "file_too_big_guest": "Envios de convidados têm limite de {limit} por arquivo.",
   "file_too_big_team": "Os arquivos têm limite de {limit} cada no plano {plan} da equipe.",
   "file_too_big_owner": "Os arquivos têm limite de {limit} cada no plano {plan} do proprietário.",
   "file_too_big_own": "Os arquivos têm limite de {limit} cada no plano {plan}.",
@@ -13,7 +13,7 @@
   "storage_full_own": "Seu armazenamento está cheio ({limit} no plano {plan}). Exclua alguns arquivos para enviar mais.",
   "storage_full_own_free": "Seu armazenamento está cheio ({limit} no plano {plan}). Exclua alguns arquivos ou faça upgrade para enviar mais.",
   "template_limit": "Você pode manter até {limit} modelos. Exclua um para salvar outro.",
-  "version_limit": "Uma apresentação pode manter até {limit} versões salvas. Exclua uma em History para salvar outra.",
+  "version_limit": "Uma apresentação pode manter até {limit} versões salvas. Exclua uma no Histórico de versões para salvar outra.",
   "guest_presentation_limit": "O modo convidado é limitado a uma apresentação.",
   "guest_expired": "Esta sessão de convidado terminou.",
   "guest_forbidden": "Crie uma conta gratuita para usar este recurso.",

@@ -172,14 +172,14 @@
   },
   "uploads": {
     "storage": "Stockage",
-    "title": "Fichiers envoyés",
+    "title": "Fichiers importés",
     "count": {
       "one": "({count} fichier)",
       "other": "({count} fichiers)"
     },
     "filter": "Filtrer par nom, type ou présentation…",
     "clear": "Effacer",
-    "none": "Aucun fichier envoyé pour l’instant.",
+    "none": "Aucun fichier importé pour l’instant.",
     "noMatch": "Aucun fichier ne correspond à votre filtre.",
     "file": "Fichier",
     "presentation": "Présentation",
@@ -277,7 +277,7 @@
     "close": "Fermer les thèmes",
     "colors": "Couleurs",
     "text": "Texte",
-    "hint": "Les couleurs de page, de texte et de titres de chaque diapositive sans arrière-plan propre. Bauhaus et Pixel apportent aussi leurs propres polices et leur propre style : survolez-en un pour voir ce qu’il ajoute. Une police choisie dans Settings › Font ou dans l’onglet Text l’emporte.",
+    "hint": "Les couleurs de page, de texte et de titres de chaque diapositive sans arrière-plan propre. Bauhaus et Pixel apportent aussi leurs propres polices et leur propre style : survolez-en un pour voir ce qu’il ajoute. Une police choisie dans Paramètres › Police ou dans l’onglet Texte l’emporte.",
     "customize": "Personnaliser les couleurs"
   }
 }

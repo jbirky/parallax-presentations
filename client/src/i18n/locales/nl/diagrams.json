@@ -226,7 +226,7 @@
       "members": "Elementen: veelvouden van 2 en 3",
       "probability": "Kans: regen en te laat komen",
       "odd": "Vier verzamelingen: de oneven gebieden",
-      "euler": "A binnen B: een Euler-diagram",
+      "euler": "A binnen B: een Eulerdiagram",
       "blank": "Leeg: drie verzamelingen"
     },
     "title": "Venndiagram",
@@ -813,7 +813,7 @@
       "cassegrain": "Cassegraintelescoop",
       "depth": "Schijnbare diepte"
     },
-    "title": "Stralendiagram",
+    "title": "Stralengang",
     "handle": {
       "F": "Sleep het brandpunt om de brandpuntsafstand te wijzigen. Sleep het voorbij de lens of spiegel om te wisselen tussen positief en negatief.",
       "C": "Sleep het krommingsmiddelpunt om de straal te wijzigen.",

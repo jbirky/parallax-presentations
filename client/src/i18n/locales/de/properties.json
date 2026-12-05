@@ -230,7 +230,7 @@
       "waterfall": "Wasserfalldiagramm bearbeiten…",
       "pie": "Kreisdiagramm bearbeiten…"
     },
-    "bySlice": "Ein Stück pro Schritt",
+    "bySlice": "Ein Segment pro Schritt",
     "byPoint": "Ein Punkt pro Schritt",
     "byBar": "Ein Balken pro Schritt",
     "byCategory": "Eine Kategorie pro Schritt",
@@ -324,7 +324,7 @@
       "turn-right": "Nach rechts",
       "lean-back": "Zurückgelehnt"
     },
-    "dragHint": "Oder doppelklick den Text auf der Folie und zieh ihn, um ihn zu kippen",
+    "dragHint": "Oder doppelklicke auf den Text auf der Folie und zieh ihn, um ihn zu kippen",
     "depth": "Tiefe",
     "turn": "Drehen",
     "lean": "Neigen",
@@ -562,7 +562,7 @@
     "appearOnClick": "Bei Klick erscheinen",
     "order": "Reihenfolge",
     "animation": "Animation",
-    "selectHint": "Wähle etwas auf der Folie aus, um es zu animieren. Wie die Folie selbst hereinkommt, steht unten."
+    "selectHint": "Wähle etwas auf der Folie aus, um es zu animieren. Wie die Folie selbst erscheint, steht unten."
   },
   "interactions": {
     "group": "Gruppe: {name}",
@@ -639,7 +639,7 @@
     "addStep": "+ Schritt",
     "stepsHint": "Schritte zählen mit den Fragmenten der Folie: Schritt 1 ist der erste Druck auf → oder den Presenter. Zurückgehen macht sie rückgängig.",
     "backface": "Umgedreht nicht sichtbar (für Wendekarten)",
-    "zoomTitle": "Einen Zustand Vergrößert hinzufügen und einen Klick, der ihn umschaltet",
+    "zoomTitle": "Einen Zustand „Vergrößert“ hinzufügen und einen Klick, der ihn umschaltet",
     "zoom": "Bei Klick hineinzoomen"
   },
   "transition": {

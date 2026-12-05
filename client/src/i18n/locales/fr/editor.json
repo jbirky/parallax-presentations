@@ -277,10 +277,10 @@
   },
   "menu": {
     "arrange": {
-      "bringToFront": "Premier plan",
+      "bringToFront": "Mettre au premier plan",
       "bringForward": "Avancer",
       "sendBackward": "Reculer",
-      "sendToBack": "Arrière-plan"
+      "sendToBack": "Mettre à l’arrière-plan"
     },
     "gridSizePx": "{size} px",
     "citations": "Citations et bibliographie…",
@@ -374,7 +374,7 @@
     "gettingStartedChecklist": "Liste de prise en main",
     "gettingStartedChecklistTitle": "Cinq étapes vers un premier exposé, au-dessus de la liste des diapositives",
     "reportAProblem": "Signaler un problème…",
-    "arrangeMenu": "Disposer"
+    "arrangeMenu": "Organiser"
   },
   "export": {
     "pptxUnread": "Ces éléments n’ont pas pu être ajoutés au fichier PowerPoint :\n\n{list}\n\nUne image hébergée sur un autre site peut refuser d’être copiée : importez-la plutôt dans la présentation.",

@@ -37,7 +37,7 @@
     "alreadyEdit": "你已经可以编辑“{title}”",
     "invitedEdit": "{name} 邀请你编辑“{title}”",
     "untitled": "未命名",
-    "canChange": "你将可以修改它并向其上传文件，它会列在你控制台的“与你共享”中。",
+    "canChange": "你将可以修改它并向其上传文件，它会列在你主页的“与你共享”中。",
     "welcomeMonth": "欢迎来到 Parallax：接受邀请，即可免费获得一个月的 Pro。",
     "welcomeDays": "欢迎来到 Parallax：接受邀请，即可免费获得 {count} 天的 Pro。",
     "opening": "正在打开…",
@@ -59,7 +59,7 @@
       "email": "查看你的邮箱地址",
       "offline_access": "保持连接，直到你在“AI 访问”中关闭它"
     },
-    "undo": "每次会话前都会保存一个版本，你可以在 History 中撤销它的改动。随时可以在 Parallax 的“AI 访问”中关闭它。",
+    "undo": "每次会话前都会保存一个版本，你可以在“版本历史”中撤销它的改动。随时可以在 Parallax 的“AI 访问”中关闭它。",
     "goingBack": "正在返回…",
     "deny": "拒绝",
     "allowing": "正在允许…",

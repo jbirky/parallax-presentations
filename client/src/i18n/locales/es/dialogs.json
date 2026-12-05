@@ -20,13 +20,13 @@
       "notUsed": "{expiry} · aún sin usar"
     },
     "steps": {
-      "claude": "<b>Claude</b> (claude.ai, Desktop): Customize › Connectors › Add › Add custom connector. Pega el enlace y elige “No sign-in”. Usa una cuenta personal: en los planes Team y Enterprise, los conectores se añaden para todos.",
+      "claude": "<b>Claude</b> (claude.ai, Desktop): Customize › Connectors › Add › Add custom connector. Pega el enlace y elige «No sign-in». Usa una cuenta personal: en los planes Team y Enterprise, los conectores se añaden para todos.",
       "claudeCode": "<b>Claude Code</b>:",
-      "chatgpt": "<b>ChatGPT</b> (web): Plugins › + › Add custom MCP server. Pega el enlace como Server URL, elige “No authentication” y créalo como plugin. En un chat, escribe @ y elígelo. En espacios de trabajo Business y Enterprise, solo los administradores pueden añadirlo.",
+      "chatgpt": "<b>ChatGPT</b> (web): Plugins › + › Add custom MCP server. Pega el enlace como Server URL, elige «No authentication» y créalo como plugin. En un chat, escribe @ y elígelo. En espacios de trabajo Business y Enterprise, solo los administradores pueden añadirlo.",
       "pasted": "Si lo pegas en un mensaje del chat, abre una página que la IA puede leer."
     },
     "title": "Enlaces para colaboradores IA",
-    "intro": "Añade un enlace como conector en Claude, ChatGPT u otra app de chat con IA, y la IA podrá leer y cambiar esta presentación. Sus cambios aparecen aquí a medida que los hace, y se guarda una versión antes de cada sesión, así que puedes deshacerlos desde el Historial. Cualquiera con un enlace puede usarlo hasta que lo revoques.",
+    "intro": "Añade un enlace como conector en Claude, ChatGPT u otra app de chat con IA, y la IA podrá leer y cambiar esta presentación. Sus cambios aparecen aquí a medida que los hace, y se guarda una versión antes de cada sesión, así que puedes deshacerlos desde el historial de versiones. Cualquiera con un enlace puede usarlo hasta que lo revoques.",
     "copyNow": "<b>{name}</b>: copia el enlace ahora. No se volverá a mostrar.",
     "linkLabel": "Enlace para colaborador IA",
     "makeAnother": "Crear otro enlace",
@@ -56,7 +56,7 @@
     "teamMember": "Esta presentación es de tu equipo. Puedes cambiarla y subirle archivos; lo que subas cuenta para el almacenamiento del equipo. Eliminarla, los enlaces para compartir y presentar en vivo quedan en manos de quien la creó y del propietario y los administradores del equipo.",
     "teamMemberBy": "Esta presentación es de tu equipo y la creó {name}. Puedes cambiarla y subirle archivos; lo que subas cuenta para el almacenamiento del equipo. Eliminarla, los enlaces para compartir y presentar en vivo quedan en manos de quien la creó y del propietario y los administradores del equipo.",
     "editor": "Puedes cambiarla y subirle archivos; lo que subas cuenta para el almacenamiento del propietario. Eliminarla, los enlaces para compartir, presentar en vivo y GitHub quedan en manos del propietario.",
-    "editorBy": "{name} es propietario de esta presentación. Puedes cambiarla y subirle archivos; lo que subas cuenta para el almacenamiento del propietario. Eliminarla, los enlaces para compartir, presentar en vivo y GitHub quedan en manos del propietario.",
+    "editorBy": "Esta presentación es de {name}. Puedes cambiarla y subirle archivos; lo que subas cuenta para el almacenamiento del propietario. Eliminarla, los enlaces para compartir, presentar en vivo y GitHub quedan en manos del propietario.",
     "you": "{name} (tú)",
     "owner": "Propietario",
     "editorRole": "Editor",

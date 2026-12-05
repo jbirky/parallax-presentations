@@ -19,12 +19,12 @@
   "errors": {
     "source": "Impossible de lire ce source : {error}",
     "files": "Impossible de lire ces fichiers : {error}",
-    "upload": "Une figure n’a pas pu être envoyée",
+    "upload": "Une figure n’a pas pu être importée",
     "generic": "Une erreur s’est produite",
     "layout": "Impossible de mettre en page les diapositives : {error}"
   },
   "busy": {
-    "uploading": "Envoi des figures ({n} sur {total})…",
+    "uploading": "Import des figures ({n} sur {total})…",
     "making": "Création de la présentation…",
     "adding": "Ajout des diapositives…",
     "readingFigures": "Lecture des figures…"

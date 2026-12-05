@@ -54,15 +54,15 @@
     "unverifiedHost": "Parallax kann nicht bestätigen, wer diese App erstellt hat: Sie schickt dich zurück zu <b>{host}</b>. Erlaube sie nur, wenn du sie gerade selbst verbunden hast.",
     "unverified": "Parallax kann nicht bestätigen, wer diese App erstellt hat. Erlaube sie nur, wenn du sie gerade selbst verbunden hast.",
     "signedInAs": "Angemeldet als <b>{who}</b>",
-    "ableTo": "Sie wird Folgendes können:",
+    "ableTo": "Die App kann dann:",
     "presentations": "Deine Präsentationen auflisten, neue erstellen und die, die du bearbeiten darfst, so ändern, wie du es kannst",
     "scopes": {
       "profile": "Deinen Namen und dein Bild sehen",
       "email": "Deine E-Mail-Adresse sehen",
       "offline_access": "Verbunden bleiben, bis du sie unter KI-Zugriff abschaltest"
     },
-    "undo": "Vor jeder Sitzung wird eine Version gespeichert, sodass du ihre Änderungen in History rückgängig machen kannst. Du kannst sie jederzeit in Parallax unter KI-Zugriff abschalten.",
-    "goingBack": "Zurück…",
+    "undo": "Vor jeder Sitzung wird eine Version gespeichert, sodass du ihre Änderungen im Versionsverlauf rückgängig machen kannst. Du kannst die App jederzeit in Parallax unter KI-Zugriff abschalten.",
+    "goingBack": "Du wirst zurückgeleitet…",
     "deny": "Ablehnen",
     "allowing": "Wird erlaubt…",
     "allow": "Erlauben"

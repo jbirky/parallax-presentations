@@ -12,7 +12,7 @@
     },
     "status": {
       "expired": "Verlopen",
-      "expires": "Verloopt {date}",
+      "expires": "Verloopt op {date}",
       "never": "Verloopt nooit",
       "used": "{expiry} · gebruikt {ago}",
       "notUsed": "{expiry} · nog niet gebruikt"
@@ -40,8 +40,8 @@
   },
   "editors": {
     "title": "Bewerkers",
-    "ownerTeam": "Iedereen die de uitnodigingslink opent terwijl hij is aangemeld, kan deze presentatie wijzigen. Hun uploads tellen mee voor de opslag van je team. Iedereen in het team kan hem al openen.",
-    "ownerSolo": "Iedereen die de uitnodigingslink opent terwijl hij is aangemeld, kan deze presentatie wijzigen. Hun uploads tellen mee voor jouw opslag. Verwijderen, deellinks, live presenteren en GitHub blijven bij jou.",
+    "ownerTeam": "Iedereen die de uitnodigingslink opent terwijl hij is ingelogd, kan deze presentatie wijzigen. Hun uploads tellen mee voor de opslag van je team. Iedereen in het team kan hem al openen.",
+    "ownerSolo": "Iedereen die de uitnodigingslink opent terwijl hij is ingelogd, kan deze presentatie wijzigen. Hun uploads tellen mee voor jouw opslag. Verwijderen, deellinks, live presenteren en GitHub blijven bij jou.",
     "rewardMonth": "Nodig een coauteur of begeleider uit die nieuw is bij Parallax: als die zich aanmeldt en meedoet, krijgen jullie allebei een gratis maand Pro.",
     "rewardDays": "Nodig een coauteur of begeleider uit die nieuw is bij Parallax: als die zich aanmeldt en meedoet, krijgen jullie allebei {count} gratis dagen Pro.",
     "inviteLink": "Uitnodigingslink",
@@ -107,7 +107,7 @@
     "pdfTitle": "De dia's met de inkt van deze sessie afdrukken of als PDF opslaan",
     "htmlTitle": "De dia's met de inkt van deze sessie downloaden als één HTML-bestand dat offline werkt",
     "exporting": "Exporteren…",
-    "deleteConfirm": "\"{name}\" en de inkt verwijderen? Dit kan niet ongedaan worden gemaakt.",
+    "deleteConfirm": "“{name}” en de inkt verwijderen? Dit kan niet ongedaan worden gemaakt.",
     "deleteTitle": "Deze sessie verwijderen",
     "deleteLabel": "{name} verwijderen"
   },
@@ -136,7 +136,7 @@
     "verified": "{email} is geverifieerd.",
     "removed": "{email} is verwijderd.",
     "education": "Studenten en docenten: voeg je schooladres toe en verifieer het voor de onderwijsprijs.",
-    "signIn": "Aanmeldadres",
+    "signIn": "Inlogadres",
     "verifiedTag": "Geverifieerd",
     "sending": "Verzenden…",
     "sendNew": "Nieuwe code sturen",

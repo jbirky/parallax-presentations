@@ -21,9 +21,9 @@
     "createTeamTitle": "Maak een team om presentaties en mappen te delen",
     "teams": "Teams",
     "forkTitle": "Een presentatie importeren uit een GitHub-repository",
-    "fork": "Fork van Git",
-    "beamerTitle": "Een presentatie maken van LaTeX Beamer-broncode",
-    "beamerTeamTitle": "Een presentatie in {team} maken van LaTeX Beamer-broncode",
+    "fork": "Fork uit Git",
+    "beamerTitle": "Een presentatie maken uit LaTeX Beamer-broncode",
+    "beamerTeamTitle": "Een presentatie in {team} maken uit LaTeX Beamer-broncode",
     "fromBeamer": "Uit Beamer",
     "newTeamTitle": "Een nieuwe presentatie in {team}",
     "newPresentation": "Nieuwe presentatie"
@@ -57,8 +57,8 @@
       "other": "Met het {plan}-abonnement blijven je {count} nieuwste presentaties bewerkbaar."
     },
     "locked": {
-      "one": "{count} oudere is alleen-lezen: je kunt hem nog openen, presenteren, delen en kopiëren.",
-      "other": "{count} oudere zijn alleen-lezen: je kunt ze nog openen, presenteren, delen en kopiëren."
+      "one": "{count} oudere presentatie is alleen-lezen: je kunt hem nog openen, presenteren, delen en kopiëren.",
+      "other": "{count} oudere presentaties zijn alleen-lezen: je kunt ze nog openen, presenteren, delen en kopiëren."
     },
     "newOne": "Een nieuwe maakt je oudste alleen-lezen.",
     "seePlans": "Abonnementen bekijken",
@@ -66,7 +66,7 @@
       "one": "Met het {plan}-abonnement blijft je nieuwste presentatie ({count}) bewerkbaar. Als je er nog een maakt, wordt {which} alleen-lezen: je kunt hem nog openen, presenteren, delen en kopiëren.",
       "other": "Met het {plan}-abonnement blijven je {count} nieuwste presentaties bewerkbaar. Als je er nog een maakt, wordt {which} alleen-lezen: je kunt hem nog openen, presenteren, delen en kopiëren."
     },
-    "quoted": "‘{title}’",
+    "quoted": "“{title}”",
     "oldest": "je oudste bewerkbare presentatie"
   },
   "sidebar": {
@@ -99,7 +99,7 @@
     "saveTeamTemplate": "Opslaan als teamsjabloon",
     "delete": "Verwijderen",
     "deleteConfirm": "Deze presentatie verwijderen? Dit kan niet ongedaan worden gemaakt.",
-    "leaveConfirm": "‘{title}’ verlaten? Je kunt hem niet meer openen, tenzij {owner} je uitnodigt.",
+    "leaveConfirm": "“{title}” verlaten? Je kunt hem niet meer openen, tenzij {owner} je uitnodigt.",
     "theOwner": "de eigenaar"
   },
   "templates": {
@@ -116,12 +116,12 @@
   "teamTemplate": {
     "prompt": "Geef het teamsjabloon een naam",
     "defaultName": "{title} (sjabloon)",
-    "saved": "‘{title}’ opgeslagen bij de sjablonen van het team. Begin een presentatie in het team om het te gebruiken.",
-    "deleteConfirm": "Het teamsjabloon ‘{title}’ verwijderen? Presentaties die ermee zijn gemaakt, blijven bewaard.",
+    "saved": "“{title}” opgeslagen bij de sjablonen van het team. Begin een presentatie in het team om het te gebruiken.",
+    "deleteConfirm": "Het teamsjabloon “{title}” verwijderen? Presentaties die ermee zijn gemaakt, blijven bewaard.",
     "title": "Het sjabloon van het team",
     "titleFrom": "Het sjabloon van het team, van {name}",
     "label": "Teamsjabloon",
-    "deleteTitle": "Het teamsjabloon ‘{title}’ verwijderen",
+    "deleteTitle": "Het teamsjabloon “{title}” verwijderen",
     "deleteLabel": "Het teamsjabloon {title} verwijderen"
   },
   "create": {
@@ -147,7 +147,7 @@
     "create": "Maken"
   },
   "fork": {
-    "title": "Fork van GitHub",
+    "title": "Fork uit GitHub",
     "intro": "Importeer een presentatie uit elke GitHub-repository die door Parallax is geëxporteerd.",
     "repoUrl": "URL van repository",
     "scanning": "Scannen...",
@@ -195,7 +195,7 @@
     "promoCode": "Heb je een promotiecode? Die kun je bij het afrekenen invoeren.",
     "resume": "Abonnement hervatten",
     "cancelRenewal": "Verlenging opzeggen",
-    "manageTitle": "Je kaart, facturen en maandelijks of jaarlijks, bij Stripe",
+    "manageTitle": "Je kaart, facturen en maandelijkse of jaarlijkse betaling, bij Stripe",
     "manage": "Facturering beheren",
     "checkoutFailed": "Kan afrekenen niet starten",
     "cancelConfirm": "Je {plan}-abonnement opzeggen? Je houdt toegang tot het einde van je factuurperiode.",
@@ -209,8 +209,8 @@
     "renameLabel": "Naam van {name} wijzigen",
     "deleteFolder": "Map verwijderen",
     "deleteLabel": "{name} verwijderen",
-    "deleteConfirm": "De map ‘{name}’ verwijderen? Wat erin staat, gaat naar {place}.",
-    "quoted": "‘{name}’",
+    "deleteConfirm": "De map “{name}” verwijderen? Wat erin staat, gaat naar {place}.",
+    "quoted": "“{name}”",
     "folderName": "Naam van map",
     "newFolder": "Nieuwe map",
     "newFolderName": "Naam van nieuwe map",
@@ -232,14 +232,14 @@
     "lapsed": "Het abonnement van dit team is beëindigd, dus de presentaties kunnen worden geopend en gepresenteerd, maar niet gewijzigd.",
     "madeBy": "Gemaakt door",
     "empty": "Nog geen teampresentaties",
-    "emptyText": "Maak er hier een, of verplaats er een van jezelf hierheen via de kaart.",
+    "emptyText": "Maak er hier een, of verplaats een van je eigen presentaties hierheen via de kaart ervan.",
     "usedOf": "{used} van {limit} gebruikt",
     "used": "{used} gebruikt",
     "viewer": " · Je bent kijker: je kunt deze presentaties openen en presenteren, maar niet wijzigen",
     "members": "Leden"
   },
   "moveDialog": {
-    "title": "‘{title}’ verplaatsen",
+    "title": "“{title}” verplaatsen",
     "to": "Naar",
     "personal": "Mijn presentaties",
     "folder": "Map",
@@ -263,7 +263,7 @@
     "close": "Thema's sluiten",
     "colors": "Kleuren",
     "text": "Tekst",
-    "hint": "De pagina-, tekst- en kopkleuren van elke dia zonder eigen achtergrond. Bauhaus en Pixel brengen ook eigen lettertypen en een eigen stijl mee: wijs er een aan om te zien wat het toevoegt. Een lettertype dat je kiest in Instellingen › Lettertype of op het tabblad Tekst gaat voor.",
+    "hint": "De pagina-, tekst- en kopkleuren van elke dia zonder eigen achtergrond. Bauhaus en Pixel brengen ook eigen lettertypen en een eigen stijl mee: wijs er een aan om te zien wat het toevoegt. Een lettertype dat je kiest in Instellingen › Lettertype of op het tabblad Tekst heeft voorrang.",
     "customize": "Kleuren aanpassen"
   }
 }

@@ -14,8 +14,8 @@
     "deletion": {
       "subject": "Dein Parallax-Konto wird gelöscht",
       "body": "Du hast die Löschung deines Parallax-Kontos beantragt. Das Konto und alles darin wird am {day} gelöscht.",
-      "keep": "Du hast es dir anders überlegt? Melde dich vorher unter {url} an und wähle Keep my account.",
-      "download": "Bis zu diesem Datum kannst du noch alles über Your data im Kontomenü herunterladen."
+      "keep": "Du hast es dir anders überlegt? Melde dich vorher unter {url} an und wähle „Mein Konto behalten“.",
+      "download": "Bis zu diesem Datum kannst du noch alles über „Deine Daten“ im Kontomenü herunterladen."
     },
     "teamInvite": {
       "invitedBy": "{name} hat dich eingeladen",
@@ -38,6 +38,6 @@
   },
   "site": {
     "tagline": "Interaktive Folien für komplexe Konzepte",
-    "description": "Parallax ist ein Folien-Editor, der in deinem Browser läuft. Setze Live-Graphen, Physik- und Schaltpläne, Gleichungen und 3D-Moleküle auf eine Folie und bewege sie, während du präsentierst. Kostenlos starten, Open Source."
+    "description": "Parallax ist ein Folien-Editor, der in deinem Browser läuft. Setze Live-Graphen, Physikdiagramme und Schaltpläne, Formeln und 3D-Moleküle auf eine Folie und bewege sie, während du präsentierst. Kostenlos starten, Open Source."
   }
 }

@@ -13,7 +13,7 @@
   "storage_full_own": "你的存储空间已满（{plan} 套餐 {limit}）。删除一些文件后才能继续上传。",
   "storage_full_own_free": "你的存储空间已满（{plan} 套餐 {limit}）。删除一些文件或升级套餐后才能继续上传。",
   "template_limit": "最多可保存 {limit} 个模板。删除一个后才能保存新的。",
-  "version_limit": "每个演示文稿最多可保存 {limit} 个版本。请在 History 中删除一个后再保存。",
+  "version_limit": "每个演示文稿最多可保存 {limit} 个版本。请在“版本历史”中删除一个后再保存。",
   "guest_presentation_limit": "访客模式仅限一个演示文稿。",
   "guest_expired": "此访客会话已结束。",
   "guest_forbidden": "创建免费账户即可使用此功能。",

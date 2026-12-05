@@ -335,7 +335,7 @@
       },
       "review": {
         "title": "Recibe preguntas y aprueba lo que se muestra",
-        "text": "Con unas Preguntas en cualquier diapositiva, los teléfonos pueden hacer preguntas y votar las de los demás desde que empieza la sesión, y la diapositiva muestra primero las más votadas. Revisar, en la barra EN VIVO, abre tu página para palabras y preguntas: escanea su código QR con tu propio teléfono, o ábrela en una pantalla que el público no vea.",
+        "text": "Con una sesión de preguntas en cualquier diapositiva, los teléfonos pueden hacer preguntas y votar las de los demás desde que empieza la sesión, y la diapositiva muestra primero las más votadas. Revisar, en la barra EN VIVO, abre tu página para palabras y preguntas: escanea su código QR con tu propio teléfono, o ábrela en una pantalla que el público no vea.",
         "pins": {
           "ask": "Una pregunta desde el teléfono de alguien, enviada en cualquier momento.",
           "waiting": "Espera hasta que la apruebes.",
@@ -442,7 +442,7 @@
   },
   "collaborators": {
     "title": "Invita colaboradores",
-    "summary": "Envía un enlace de invitación, editen la charla juntos viendo quién está dónde y quita editores cuando terminen. O dale a una app de chat con IA su propio enlace.",
+    "summary": "Envía un enlace de invitación, edita la charla con otras personas viendo quién está dónde y quita editores al terminar. O dale a una app de chat con IA su propio enlace.",
     "uses": [
       "Enlace de invitación",
       "Edición en vivo",
@@ -461,7 +461,7 @@
       },
       "invite-link": {
         "title": "Activa el enlace de invitación y envíalo",
-        "text": "Haz clic en Activar enlace de invitación, luego en Copiar, y envía el enlace por correo o chat. Cualquiera que lo abra con la sesión iniciada puede editar la charla. Lo que suban cuenta para tu almacenamiento, y borrar la charla, los enlaces para compartir, presentar en vivo y GitHub siguen siendo cosa tuya.",
+        "text": "Haz clic en Activar enlace de invitación, luego en Copiar, y envía el enlace por correo o chat. Cualquiera que lo abra con la sesión iniciada puede editar la charla. Lo que suban cuenta para tu almacenamiento, y eliminar la charla, los enlaces para compartir, presentar en vivo y GitHub siguen siendo cosa tuya.",
         "pins": {
           "link": "El enlace de invitación.",
           "copy": "Lo copia, para enviarlo.",
@@ -487,7 +487,7 @@
         }
       },
       "together": {
-        "title": "Editen al mismo tiempo",
+        "title": "Edita a la vez con otras personas",
         "text": "Todos los que editan ven los cambios de los demás en el momento, y no hay nada que guardar: Guardado, junto al título, significa que todos tienen los tuyos. El editor muestra quién está y dónde: una foto de cada persona junto al título, un punto de su color en la diapositiva en la que está y un contorno en lo que ha seleccionado.",
         "pins": {
           "avatars": "Quién más está editando. Haz clic en alguien para ir a su diapositiva.",
@@ -499,7 +499,7 @@
       },
       "people": {
         "title": "Mira quién la edita y quita a alguien",
-        "text": "Editores lista a todos los que pueden editar la charla. Cuando terminen el trabajo, quita a quienes se unieron y luego desactiva el enlace o crea uno nuevo: mientras el anterior funcione, cualquiera que lo tenga puede volver a unirse.",
+        "text": "Editores lista a todos los que pueden editar la charla. Cuando el trabajo esté terminado, quita a quienes se unieron y luego desactiva el enlace o crea uno nuevo: mientras el anterior funcione, cualquiera que lo tenga puede volver a unirse.",
         "pins": {
           "owner": "Tú, el propietario.",
           "editor": "Alguien que se unió con el enlace.",
@@ -508,7 +508,7 @@
       },
       "ai": {
         "title": "O invita a una IA",
-        "text": "Un enlace para colaborador IA permite que una app de chat con IA, como Claude o ChatGPT, lea y cambie la charla mientras hablas con ella: “ajusta la diapositiva 4”, “¿qué falta?”. Añade el enlace a la app como conector. La IA aparece como otro editor, y antes de cada sesión se guarda una versión, así que puedes deshacer sus cambios desde el Historial de versiones.",
+        "text": "Un enlace para colaborador IA permite que una app de chat con IA, como Claude o ChatGPT, lea y cambie la charla mientras hablas con ella: «ajusta la diapositiva 4», «¿qué falta?». Añade el enlace a la app como conector. La IA aparece como otro editor, y antes de cada sesión se guarda una versión, así que puedes deshacer sus cambios desde el Historial de versiones.",
         "pins": {
           "name": "El nombre con el que aparece en el editor.",
           "lasts": "Cuánto dura el enlace: 7, 30 o 90 días, o hasta que lo revoques.",

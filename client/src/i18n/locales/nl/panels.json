@@ -35,8 +35,8 @@
     "col": "Kol"
   },
   "outline": {
-    "keepOneSlide": "Een presentatie houdt minstens één dia",
-    "slideNotBlank": "Er staat iets op deze dia, dus het overzicht houdt hem. Verwijder hem bij Dia's.",
+    "keepOneSlide": "Een presentatie heeft altijd minstens één dia",
+    "slideNotBlank": "Er staat iets op deze dia, dus het overzicht laat hem staan. Verwijder hem bij Dia's.",
     "panelShows": "Linkerpaneel toont",
     "slides": "Dia's",
     "outline": "Overzicht",
@@ -54,7 +54,7 @@
     "onTime": "op tijd",
     "sectionMinutes": "{section}: {minutes} min",
     "noSection": "Geen sectie",
-    "refsHint": "Gemaakt uit de bronvermeldingen van de presentatie",
+    "refsHint": "Gemaakt uit de citaties van de presentatie",
     "references": "Referenties · {count}",
     "slideLabel": "Dia {n}: {title}",
     "noSectionName": "Geen sectie · geef een naam",
@@ -66,13 +66,13 @@
     "minutes": "{minutes} min",
     "help": "Notities hier blijven in het overzicht: ze veranderen de dia's nooit.",
     "keys": "<enter>Enter</enter> nieuwe notitie · <tab>Tab</tab> <shiftTab>⇧Tab</shiftTab> niveau ·",
-    "howToUse": "Gebruik"
+    "howToUse": "Zo werkt het"
   },
   "notes": {
-    "clickToAdd": "Klik om notities toe te voegen",
-    "resize": "Grootte van notities aanpassen",
-    "forSlide": "Notities voor dia {n}",
-    "placeholder": "Notities: alleen jij ziet ze, in de presentatieweergave"
+    "clickToAdd": "Klik om sprekersnotities toe te voegen",
+    "resize": "Grootte van sprekersnotities aanpassen",
+    "forSlide": "Sprekersnotities voor dia {n}",
+    "placeholder": "Sprekersnotities: alleen jij ziet ze, in de presentatieweergave"
   },
   "layoutPicker": {
     "typographicSystems": "Typografische systemen"
@@ -175,14 +175,14 @@
       "theme": "Kies een thema",
       "slide": "Voeg een dia toe",
       "image": "Voeg een afbeelding toe",
-      "notes": "Voeg notities toe",
+      "notes": "Voeg sprekersnotities toe",
       "present": "Presenteer"
     }
   },
   "errorBoundary": {
     "unknown": "Onbekende fout",
     "title": "Er ging iets mis",
-    "body": "Parallax kreeg een fout waarvan het niet kon herstellen. Je laatst opgeslagen wijzigingen zijn veilig; opnieuw laden helpt meestal.",
+    "body": "Parallax stuitte op een fout waarvan het zich niet kon herstellen. Je laatst opgeslagen wijzigingen zijn veilig; opnieuw laden helpt meestal.",
     "report": "Dit probleem melden",
     "reload": "Opnieuw laden"
   },
@@ -377,11 +377,11 @@
       "removed": "(verwijderd)",
       "content": "inhoud gewijzigd ({from} → {to} tekens)",
       "background": "Achtergrond gewijzigd",
-      "notes": "Notities gewijzigd",
+      "notes": "Sprekersnotities gewijzigd",
       "outlineNotes": "Overzichtsnotities gewijzigd",
       "transition": "Overgang: {from} → {to}",
       "default": "standaard",
-      "section": "Sectie: \"{from}\" → \"{to}\"",
+      "section": "Sectie: “{from}” → “{to}”",
       "oneScreen": "één scherm",
       "canvasHeight": "Canvashoogte: {from} → {to}",
       "canvasWidth": "Canvasbreedte: {from} → {to}"
@@ -442,9 +442,9 @@
       "highlight-red": "Rood markeren",
       "highlight-green": "Groen markeren",
       "highlight-blue": "Blauw markeren",
-      "highlight-current-red": "Huidige rood",
-      "highlight-current-green": "Huidige groen",
-      "highlight-current-blue": "Huidige blauw",
+      "highlight-current-red": "Huidige in rood",
+      "highlight-current-green": "Huidige in groen",
+      "highlight-current-blue": "Huidige in blauw",
       "strike": "Doorhalen",
       "semi-fade-out": "Half uitfaden"
     },

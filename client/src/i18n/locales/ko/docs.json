@@ -8,6 +8,6 @@
   "clearSearch": "검색어 지우기",
   "results": "검색 결과",
   "searching": "검색 중…",
-  "noMatch": "“{query}”와(과) 일치하는 문서가 없습니다.",
+  "noMatch": "“{query}”과(와) 일치하는 문서가 없습니다.",
   "untranslated": "이 페이지는 아직 번역되지 않아 영어로 표시됩니다."
 }

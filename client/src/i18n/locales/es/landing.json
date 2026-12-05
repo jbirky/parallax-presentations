@@ -192,7 +192,7 @@
       "data": {
         "name": "Gráficos con datos en vivo",
         "more": [
-          "Según un calendario",
+          "Con actualización programada",
           "Desde hojas de cálculo vinculadas",
           "Desde Google Sheets, importados a mano",
           "Desde Google Sheets, sincronizados a mano",
@@ -263,8 +263,8 @@
     },
     "link": {
       "name": "Una presentación, en un chat",
-      "note": "Compartir › Enlace de colaborador IA… da a una app de chat una presentación para trabajar contigo, sin token.",
-      "link": "Enlaces de colaborador IA"
+      "note": "Compartir › Enlace para colaborador IA… da a una app de chat una presentación para trabajar contigo, sin token.",
+      "link": "Enlaces para colaboradores IA"
     },
     "pluginLabel": "Plugin",
     "pluginNote": "Instala el paquete del plugin, con habilidades para crear presentaciones de Parallax.",
@@ -303,7 +303,7 @@
     },
     "pro": {
       "name": "Pro",
-      "note": "al mes, o $8 con facturación anual. Estudiantes y docentes: $5, o $4 al año",
+      "note": "al mes, o $8 con facturación anual. Estudiantes y docentes: $5, o $4 con facturación anual",
       "items": [
         "Presentaciones ilimitadas",
         "10 GB de almacenamiento",
@@ -313,7 +313,7 @@
     },
     "team": {
       "name": "Equipo",
-      "note": "por puesto al mes, desde 3 puestos, menos al año",
+      "note": "por puesto al mes, desde 3 puestos, menos con facturación anual",
       "items": [
         "Presentaciones ilimitadas",
         "Carpetas compartidas y roles",
@@ -368,7 +368,7 @@
       "name": "Datos en vivo",
       "short": "Gráficos que se actualizan desde la fuente",
       "title": "Gráficos al día con el archivo",
-      "lede": "Vincula un conjunto de datos a una consulta TAP, a un archivo CSV o JSON en la web, o a un archivo subido. Parallax lo descarga según un calendario y guarda una versión cada vez que cambia. Todos los gráficos que lo usan se actualizan, y la diapositiva indica qué tan recientes son sus datos.",
+      "lede": "Vincula un conjunto de datos a una consulta TAP, a un archivo CSV o JSON en la web, o a un archivo subido. Parallax lo descarga periódicamente y guarda una versión cada vez que cambia. Todos los gráficos que lo usan se actualizan, y la diapositiva indica qué tan recientes son sus datos.",
       "codeName": "Conjunto de datos: exoplanetas",
       "facts": [
         [
@@ -393,7 +393,7 @@
     },
     "cite": {
       "name": "Citas BibTeX",
-      "short": "Numeradas por ti, con la diapositiva de referencias",
+      "short": "Numeradas automáticamente, con la diapositiva de referencias",
       "title": "Cita desde tu archivo .bib. Los números se ordenan solos.",
       "lede": "Importa un archivo .bib o tu biblioteca de Zotero y cita desde el editor. Parallax numera las citas en el orden en que las presentas y crea la diapositiva de referencias. Si mueves una diapositiva, los números la siguen; si importas el mismo artículo dos veces, aparece una sola vez.",
       "codeKind": "Importar BibTeX",
@@ -507,7 +507,7 @@
       ]
     },
     "ai": {
-      "name": "Colaboradores de IA",
+      "name": "Colaboradores IA",
       "short": "Claude o ChatGPT editan a tu lado",
       "title": "Trae a Claude o ChatGPT a la presentación",
       "lede": "Crea un enlace para una presentación y añádelo a tu app de chat con IA. La IA lee las diapositivas, las añade y las cambia mientras miras, y aparece en el editor junto a las personas que trabajan en ella. Puede mirar sus diapositivas para revisarlas, y antes de cada sesión se guarda una versión, así que deshacer una sesión es un clic.",
@@ -520,7 +520,7 @@
       "deckTitle": "Una gráfica interactiva de JSXGraph hecha por la IA, una presentación de Parallax en vivo",
       "caption": "En vivo: mueve los controles de a y b",
       "links": [
-        "Enlaces de colaborador IA",
+        "Enlaces para colaboradores IA",
         "Agentes de IA en Claude Code",
         "Funciona con Claude, ChatGPT y otras apps que se conectan a servidores MCP"
       ]
@@ -553,7 +553,7 @@
     "present": {
       "title": "Presentar",
       "text": "Notas del orador, dibujo sobre las diapositivas y un enlace en vivo que tu público puede seguir en sus pantallas.",
-      "tool": "Vista del presentador",
+      "tool": "Vista del orador",
       "headTitle": "Presenta con tus notas, un lápiz y un enlace para la sala",
       "intro": "Present abre la presentación en su propia ventana. Pulsa <kbd>S</kbd> para la vista del orador: tus notas, un cronómetro y la siguiente diapositiva. Pulsa <kbd>D</kbd> para dibujar con un lápiz, un resaltador o un puntero láser; la tinta se queda en su diapositiva, y cada presentación guarda la suya. Present ▾ › Live Present te da un enlace: el público entra en tu diapositiva y puede volver a todo lo que ya mostraste, pero no adelantarse. Pruébalo: dibuja en la diapositiva, avanza y mira el teléfono."
     },

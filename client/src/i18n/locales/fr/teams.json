@@ -47,7 +47,7 @@
     "portalNote": "Les factures, le moyen de paiement et la résiliation se trouvent sur la page de facturation de Stripe.",
     "updatePayment": "Mettre à jour le moyen de paiement",
     "seats": "Sièges",
-    "lapsed": "Payez à nouveau l’équipe pour modifier ses présentations.",
+    "lapsed": "Réglez à nouveau l’abonnement de l’équipe pour modifier ses présentations.",
     "notStripe": "Cette équipe n’est pas payée via Stripe.",
     "pay": "Payer pour cette équipe"
   },

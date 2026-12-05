@@ -5,7 +5,7 @@
   "ui": {
     "heading": "Tutoriels",
     "intro": "Une tâche à la fois, dans le vrai éditeur, avec une capture d’écran de chaque étape. Suivez-les dans un autre onglet, ou lisez-les d’abord en entier.",
-    "more": "Vous cherchez un outil précis, ou toutes ses options ? <docs>La documentation</docs> les décrit un par un.",
+    "more": "Vous cherchez un outil précis, ou toutes ses options ? <docs>La documentation</docs> les décrit un par un.",
     "stepCount": {
       "one": "{count} étape · environ {minutes} min",
       "other": "{count} étapes · environ {minutes} min"
@@ -17,10 +17,10 @@
     "where": "Où",
     "tip": "Astuce",
     "onShot": "Sur la capture",
-    "stepN": "Étape {n} : ",
-    "alt": "L’éditeur à l’étape {n} : {title}",
+    "stepN": "Étape {n} : ",
+    "alt": "L’éditeur à l’étape {n} : {title}",
     "enlarge": "Agrandir la capture de l’étape {n}",
-    "stepTitle": "Étape {n} : {title}",
+    "stepTitle": "Étape {n} : {title}",
     "screenshot": "Capture d’écran",
     "stepOf": "Étape {n} sur {total}",
     "previous": "Étape précédente",
@@ -70,22 +70,22 @@
         "text": "Sur votre tableau de bord, cliquez sur Nouvelle présentation. Nommez l’exposé et choisissez un thème. Le thème fixe les couleurs, les polices et le style des titres de toutes les diapositives, et en changer plus tard ne défait rien de votre travail.",
         "pins": {
           "title": "Le nom de l’exposé, tel que votre tableau de bord l’affiche.",
-          "theme": "Kourou, l’un des thèmes. Faites défiler la liste pour en voir d’autres : certains sobres, d’autres avec leurs propres polices et décorations.",
+          "theme": "Kourou, l’un des thèmes. Faites défiler la liste pour en voir d’autres : certains sobres, d’autres avec leurs propres polices et décorations.",
           "create": "Ouvre le nouvel exposé dans l’éditeur."
         }
       },
       "layouts": {
         "title": "Ajouter des diapositives à partir de dispositions",
-        "text": "La flèche à côté de Nouvelle diapositive ouvre les dispositions : diapositive de titre, titre et contenu, colonnes, grand chiffre, et d’autres. Chacune a des espaces réservés qui suivent déjà votre thème. Choisissez-en une, et la diapositive s’insère après celle où vous êtes.",
+        "text": "La flèche à côté de Nouvelle diapositive ouvre les dispositions : diapositive de titre, titre et contenu, colonnes, grand chiffre, et d’autres. Chacune a des espaces réservés qui suivent déjà votre thème. Choisissez-en une, et la diapositive s’insère après celle où vous êtes.",
         "pins": {
           "arrow": "Ouvre les dispositions.",
-          "title-content": "Title and Content : un titre au-dessus d’une liste à puces, la diapositive dont sont faits la plupart des exposés.",
+          "title-content": "Title and Content : un titre au-dessus d’une liste à puces, la diapositive dont sont faits la plupart des exposés.",
           "typographic": "Plus bas, des dispositions construites sur une grille typographique."
         }
       },
       "type": {
         "title": "Tapez dans les espaces réservés, maths comprises",
-        "text": "Double-cliquez sur un espace réservé et tapez ; Entrée commence une nouvelle puce. Pour les maths, cliquez sur ∑ dans la barre d’outils de texte et tapez du LaTeX. La formule s’affiche dans la ligne, à la taille et dans la couleur du texte. Appuyez deux fois sur Échap quand vous avez fini.",
+        "text": "Double-cliquez sur un espace réservé et tapez ; Entrée commence une nouvelle puce. Pour les maths, cliquez sur ∑ dans la barre d’outils de texte et tapez du LaTeX. La formule s’affiche dans la ligne, à la taille et dans la couleur du texte. Appuyez deux fois sur Échap quand vous avez fini.",
         "pins": {
           "box": "La zone de texte dans laquelle vous tapez.",
           "sigma": "Des maths dans la ligne (∑) ou sur une ligne à part (∫), tapées en LaTeX.",
@@ -94,7 +94,7 @@
       },
       "outline": {
         "title": "Planifier les minutes dans le plan",
-        "text": "Passez le panneau de gauche sur Plan et l’exposé devient la liste de ses diapositives. Attribuez des minutes à chaque diapositive, et le plan en fait le total par rapport à la durée de l’exposé. Les notes sous une diapositive sont pour vous : elles ne la modifient jamais et n’apparaissent pas quand vous présentez.",
+        "text": "Passez le panneau de gauche sur Plan et l’exposé devient la liste de ses diapositives. Attribuez des minutes à chaque diapositive, et le plan en fait le total par rapport à la durée de l’exposé. Les notes sous une diapositive sont pour vous : elles ne la modifient jamais et n’apparaissent pas quand vous présentez.",
         "pins": {
           "tab": "Bascule entre les diapositives et le plan.",
           "length": "La durée de l’exposé. La barre se remplit à mesure que vous planifiez les minutes.",
@@ -113,7 +113,7 @@
       },
       "present": {
         "title": "Ajouter des notes de l’orateur, puis présenter",
-        "text": "Tapez ce que vous direz dans la bande sous la diapositive. La flèche à côté de Présenter propose les façons de donner l’exposé : plein écran, Mode présentateur avec vos notes, Répéter l’exposé pour chronométrer une répétition, et Présenter en direct, un lien que le public peut suivre sur ses propres écrans.",
+        "text": "Tapez ce que vous direz dans la bande sous la diapositive. La flèche à côté de Présenter propose les façons de donner l’exposé : plein écran, Mode présentateur avec vos notes, Répéter l’exposé pour chronométrer une répétition, et Présenter en direct, un lien que le public peut suivre sur ses propres écrans.",
         "pins": {
           "notes": "Les notes de l’orateur pour cette diapositive. Vous seul les voyez.",
           "presenter": "La diapositive dans une fenêtre, avec vos notes et un chronomètre.",
@@ -150,9 +150,9 @@
     "steps": {
       "import": {
         "title": "Importer votre BibTeX",
-        "text": "Ouvrez la bibliographie depuis le menu Outils. Collez des entrées BibTeX ou envoyez un fichier .bib, puis cliquez sur Importer les entrées. Les articles déjà présents dans la bibliothèque sont ignorés : importer deux fois le même fichier ne pose aucun problème.",
+        "text": "Ouvrez la bibliographie depuis le menu Outils. Collez des entrées BibTeX ou importez un fichier .bib, puis cliquez sur Importer les entrées. Les articles déjà présents dans la bibliothèque sont ignorés : importer deux fois le même fichier ne pose aucun problème.",
         "pins": {
-          "tab": "Importer BibTeX : collez des entrées, ou envoyez un fichier .bib.",
+          "tab": "Importer BibTeX : collez des entrées, ou importez un fichier .bib.",
           "paste": "Vos entrées, en BibTeX.",
           "import": "Les ajoute à la bibliothèque de cet exposé.",
           "zotero": "Ou connectez votre bibliothèque Zotero et importez depuis celle-ci."
@@ -169,23 +169,23 @@
       },
       "marker": {
         "title": "Les numéros restent dans l’ordre d’eux-mêmes",
-        "text": "Les renvois sont numérotés dans l’ordre où l’exposé les cite, diapositive par diapositive et de haut en bas. Ici, Zwicky a été cité en premier, mais Rubin vient en premier sur la diapositive : Rubin est donc [1]. Déplacez une diapositive et les numéros suivent.",
+        "text": "Les renvois sont numérotés dans l’ordre où l’exposé les cite, diapositive par diapositive et de haut en bas. Ici, Zwicky a été cité en premier, mais Rubin vient en premier sur la diapositive : Rubin est donc [1]. Déplacez une diapositive et les numéros suivent.",
         "pins": {
           "marker": "Les renvois, numérotés dans l’ordre de lecture de l’exposé."
         }
       },
       "references": {
         "title": "Une diapositive de références, faite pour vous",
-        "text": "Dès que l’exposé cite un article, une diapositive Références apparaît à la fin. Elle ne liste que les articles cités, avec des liens vers leurs DOI, et elle suit l’exposé partout. Pour la modifier, modifiez la bibliographie : la diapositive suit.",
+        "text": "Dès que l’exposé cite un article, une diapositive Références apparaît à la fin. Elle ne liste que les articles cités, avec des liens vers leurs DOI, et elle suit l’exposé partout. Pour la modifier, modifiez la bibliographie : la diapositive suit.",
         "pins": {
           "thumb": "La diapositive de références, toujours en dernier.",
           "slide": "Son aperçu, construit à partir de ce que citent les diapositives.",
-          "auto": "Faite pour vous : rien à modifier à la main."
+          "auto": "Faite pour vous : rien à modifier à la main."
         }
       },
       "style": {
         "title": "Numéros, ou auteur et année",
-        "text": "L’onglet Paramètres définit la forme des renvois, en numéros ou en auteur et année, et l’ordre des numéros : dans l’ordre où l’exposé les cite, ou alphabétique.",
+        "text": "L’onglet Paramètres définit la forme des renvois, en numéros ou en auteur et année, et l’ordre des numéros : dans l’ordre où l’exposé les cite, ou alphabétique.",
         "pins": {
           "style": "Numérotés, comme [1], ou auteur et année, comme (Rubin & Ford, 1970).",
           "order": "Numérotés dans l’ordre où l’exposé les cite, ou par ordre alphabétique du premier auteur."
@@ -217,7 +217,7 @@
       },
       "runs": {
         "title": "Voir où ça a débordé",
-        "text": "Chaque répétition est conservée avec l’exposé : le temps de chaque diapositive comparé au plan, en orange quand il dépasse et en bleu quand il est en dessous. Planifier d’après cette répétition fait des temps réalisés le nouveau plan. Vous seul voyez vos répétitions ; elles ne sont ni partagées ni publiées.",
+        "text": "Chaque répétition est conservée avec l’exposé : le temps de chaque diapositive comparé au plan, en orange quand il dépasse et en bleu quand il est en dessous. Planifier d’après cette répétition fait des temps réalisés le nouveau plan. Vous seul voyez vos répétitions ; elles ne sont ni partagées ni publiées.",
         "pins": {
           "table": "Temps prévu et temps réalisé, diapositive par diapositive.",
           "use": "Fait du temps réalisé de chaque diapositive ses minutes prévues."
@@ -233,7 +233,7 @@
       },
       "export": {
         "title": "Ou envoyer un fichier",
-        "text": "Exporter enregistre l’exposé en PDF, en fichier PowerPoint, ou en HTML qui se présente comme dans Parallax, curseurs compris. Le HTML hors ligne contient tout en lui-même : il fonctionne depuis une clé USB, sans connexion.",
+        "text": "Exporter enregistre l’exposé en PDF, en fichier PowerPoint, ou en HTML qui se présente comme dans Parallax, curseurs compris. Le HTML hors ligne contient tout en lui-même : il fonctionne depuis une clé USB, sans connexion.",
         "pins": {
           "export": "Fichier › Exporter.",
           "formats": "PDF, PowerPoint, HTML pour l’exposé ou une seule diapositive, et HTML hors ligne."
@@ -241,11 +241,11 @@
       },
       "github": {
         "title": "Ou le mettre sur GitHub",
-        "text": "Connectez un dépôt une fois pour toutes, avec un jeton GitHub. Chaque envoi est un commit contenant le HTML de l’exposé, son JSON et ses figures : vous pouvez revenir à n’importe quelle version. Activez GitHub Pages et l’exposé a sa propre adresse.",
+        "text": "Connectez un dépôt une fois pour toutes, avec un jeton GitHub. Chaque push est un commit contenant le HTML de l’exposé, son JSON et ses figures : vous pouvez revenir à n’importe quelle version. Activez GitHub Pages et l’exposé a sa propre adresse.",
         "pins": {
           "repo": "Le dépôt où vont vos exposés.",
-          "message": "Ce que change cet envoi, pour le commit.",
-          "push": "Envoie l’exposé sur GitHub."
+          "message": "Ce que change ce push, pour le commit.",
+          "push": "Pousse l’exposé vers GitHub."
         }
       }
     },
@@ -257,7 +257,7 @@
   },
   "live-polls": {
     "title": "Sonder votre public",
-    "summary": "Posez une question sur une diapositive, laissez la salle répondre sur téléphone pendant Présenter en direct, approuvez ses mots et ses questions, tracez ses réponses, lancez un jeu de marché, et gardez les résultats.",
+    "summary": "Posez une question sur une diapositive, laissez la salle répondre sur téléphone pendant une présentation en direct, approuvez ses mots et ses questions, tracez ses réponses, lancez un jeu de marché, et gardez les résultats.",
     "uses": [
       "Sondages du public",
       "Présenter en direct",
@@ -268,7 +268,7 @@
     "steps": {
       "add": {
         "title": "Ajouter un sondage",
-        "text": "Ouvrez Insérer dans la barre d’outils et, sous Interactif, choisissez Sondage du public, puis le type voulu : sondage, quiz, nombre à deviner, notation, nuage de mots, Q&R ou jeu de marché. Il s’ajoute à la diapositive où vous êtes, prêt à remplir. Une diapositive pose un seul sondage à la fois.",
+        "text": "Ouvrez Insérer dans la barre d’outils et, sous Interactif, choisissez Sondage du public, puis le type voulu : sondage, quiz, nombre à deviner, notation, nuage de mots, Q&R ou jeu de marché. Il s’ajoute à la diapositive où vous êtes, prêt à remplir. Une diapositive pose un seul sondage à la fois.",
         "pins": {
           "insert": "Tout ce qui peut encore aller sur une diapositive.",
           "poll": "Sondage du public, sous Interactif.",
@@ -287,7 +287,7 @@
       },
       "kinds": {
         "title": "Choisir comment le public répond",
-        "text": "Réponse par définit ce que demandent les téléphones : l’une de vos réponses, un nombre, une note, des mots, des questions ou un marché. Un nuage de mots accepte de courtes expressions, jusqu’à cinq par personne, et affiche plus gros les plus fréquentes. Avec l’approbation activée, aucun mot n’arrive à l’écran avant que vous l’ayez vu.",
+        "text": "Réponse par définit ce que demandent les téléphones : l’une de vos réponses, un nombre, une note, des mots, des questions ou un marché. Un nuage de mots accepte de courtes expressions, jusqu’à cinq par personne, et affiche plus gros les plus fréquentes. Avec l’approbation activée, aucun mot n’arrive à l’écran avant que vous l’ayez vu.",
         "pins": {
           "kind": "Le type de réponse.",
           "each": "Combien de mots chaque personne peut envoyer.",
@@ -297,7 +297,7 @@
       },
       "branch": {
         "title": "Laisser le public choisir la suite",
-        "text": "Créez les diapositives vers lesquelles vous pourriez aller, puis cochez Les réponses choisissent la diapositive suivante et associez une diapositive à chaque réponse. En Présenter en direct, le premier clic clôt le vote et désigne la gagnante, et le suivant va à sa diapositive. Dans un exposé partagé ou exporté, cliquer sur une réponse y mène.",
+        "text": "Créez les diapositives vers lesquelles vous pourriez aller, puis cochez Les réponses choisissent la diapositive suivante et associez une diapositive à chaque réponse. En présentation en direct, le premier clic clôt le vote et désigne la gagnante, et le suivant va à sa diapositive. Dans un exposé partagé ou exporté, cliquer sur une réponse y mène.",
         "pins": {
           "check": "Transforme les réponses en choix de diapositive.",
           "goes": "La diapositive à laquelle mène chaque réponse.",
@@ -305,8 +305,8 @@
         }
       },
       "start": {
-        "title": "Lancer Présenter en direct",
-        "text": "Les sondages recueillent des votes en Présenter en direct, sur la version hébergée de Parallax. Ouvrez le menu à côté de Présenter et choisissez Présenter en direct : l’exposé s’ouvre dans une nouvelle fenêtre à afficher sur le projecteur. La session dure jusqu’à ce que vous appuyiez sur Arrêter dans la barre rouge EN DIRECT.",
+        "title": "Lancer une présentation en direct",
+        "text": "Les sondages recueillent des votes pendant une présentation en direct, sur la version hébergée de Parallax. Ouvrez le menu à côté de Présenter et choisissez Présenter en direct : l’exposé s’ouvre dans une nouvelle fenêtre à afficher sur le projecteur. La session dure jusqu’à ce que vous appuyiez sur Arrêter dans la barre rouge EN DIRECT.",
         "pins": {
           "arrow": "Le menu à côté de Présenter.",
           "live": "Lance une session.",
@@ -326,23 +326,23 @@
       },
       "phones": {
         "title": "Votre public répond sur téléphone",
-        "text": "Les participants scannent le code ou tapent l’adresse, sans application ni compte. Le téléphone affiche la question et rien d’autre : ils touchent une réponse, ou tapent un nombre ou des mots, et peuvent la changer jusqu’à la clôture du vote. Les votes sont anonymes.",
+        "text": "Les participants scannent le code ou tapent l’adresse, sans application ni compte. Le téléphone affiche la question et rien d’autre : ils touchent une réponse, ou tapent un nombre ou des mots, et peuvent la changer jusqu’à la clôture du vote. Les votes sont anonymes.",
         "pins": {
-          "options": "Une question de quiz : un appui suffit pour répondre.",
+          "options": "Une question de quiz : un appui suffit pour répondre.",
           "sent": "Confirme que la réponse est enregistrée.",
-          "number": "Un nombre à deviner : tapez-le, puis envoyez."
+          "number": "Un nombre à deviner : tapez-le, puis envoyez."
         }
       },
       "review": {
         "title": "Recevoir des questions, et approuver ce qui s’affiche",
-        "text": "Avec un Q&R sur n’importe quelle diapositive, les téléphones peuvent poser des questions et voter pour celles des autres dès le début de la session, et la diapositive affiche d’abord les plus votées. Modérer, dans la barre EN DIRECT, ouvre votre page pour les mots et les questions : scannez son code QR avec votre propre téléphone, ou ouvrez-la sur un écran que le public ne voit pas.",
+        "text": "Avec une Q&R sur n’importe quelle diapositive, les téléphones peuvent poser des questions et voter pour celles des autres dès le début de la session, et la diapositive affiche d’abord les plus votées. Modérer, dans la barre EN DIRECT, ouvre votre page pour les mots et les questions : scannez son code QR avec votre propre téléphone, ou ouvrez-la sur un écran que le public ne voit pas.",
         "pins": {
           "ask": "Une question envoyée depuis un téléphone, à tout moment.",
           "waiting": "Elle attend votre approbation.",
-          "approve": "Sur votre page : approuvez-la, ou masquez-la.",
+          "approve": "Sur votre page : approuvez-la, ou masquez-la.",
           "answered": "Retire de la diapositive une question à laquelle vous avez répondu."
         },
-        "tip": "Toute personne qui a le lien de la page de modération peut approuver les mots et les questions : gardez-le pour vous."
+        "tip": "Toute personne qui a le lien de la page de modération peut approuver les mots et les questions : gardez-le pour vous."
       },
       "graph": {
         "title": "Tracer leurs réponses",
@@ -362,11 +362,11 @@
           "equilibrium": "Là où se rejoignent les vraies valeurs et les vrais coûts.",
           "status": "Les échanges conclus, et la part des gains possibles."
         },
-        "tip": "Dupliquez la diapositive pour un autre tour : chacun reçoit un nouveau rôle."
+        "tip": "Dupliquez la diapositive pour un autre tour : chacun reçoit un nouveau rôle."
       },
       "results": {
         "title": "Garder les résultats",
-        "text": "Résultats des sondages liste chaque session des 30 derniers jours, avec ce qui y a été répondu et demandé. Télécharger le CSV enregistre les réponses d’une session sous forme de tableur, une ligne par réponse, sans rien qui indique qui l’a donnée. Les sessions sont supprimées au bout de 30 jours : enregistrez ce que vous voulez garder.",
+        "text": "Résultats des sondages liste chaque session des 30 derniers jours, avec ce qui y a été répondu et demandé. Télécharger le CSV enregistre les réponses d’une session sous forme de tableur, une ligne par réponse, sans rien qui indique qui l’a donnée. Les sessions sont supprimées au bout de 30 jours : enregistrez ce que vous voulez garder.",
         "pins": {
           "sessions": "Chaque session en direct de cet exposé.",
           "answers": "Les réponses de la salle.",
@@ -392,9 +392,9 @@
     "steps": {
       "colors": {
         "title": "Partir d’un thème, puis changer ses couleurs",
-        "text": "Cliquez sur Thème et choisissez le thème le plus proche de ce que vous voulez ; ici, Simple. Ouvrez Personnaliser les couleurs pour changer ses couleurs de page, de texte, de titres et de liens pour cette présentation. La couleur d’accent n’apparaît nulle part d’elle-même : elle est là pour votre CSS.",
+        "text": "Cliquez sur Thème et choisissez le thème le plus proche de ce que vous voulez ; ici, Simple. Ouvrez Personnaliser les couleurs pour changer ses couleurs de page, de texte, de titres et de liens pour cette présentation. La couleur d’accent n’apparaît nulle part d’elle-même : elle est là pour votre CSS.",
         "pins": {
-          "tabs": "Couleurs, Texte et CSS : les trois niveaux de l’apparence d’une présentation.",
+          "tabs": "Couleurs, Texte et CSS : les trois niveaux de l’apparence d’une présentation.",
           "colors": "Les couleurs propres à cette présentation, par-dessus celles du thème. La flèche à côté de l’une la rétablit.",
           "accent": "L’accent, que les règles CSS utilisent avec var(--px-accent)."
         }
@@ -404,30 +404,30 @@
         "text": "L’onglet Texte fixe la taille des titres et du corps de texte de toutes les diapositives, et leurs polices. L’échantillon en haut montre le résultat sans avoir à regarder une diapositive. Le texte que vous avez dimensionné à la main garde sa propre taille.",
         "pins": {
           "specimen": "Un échantillon des titres et du corps de texte, tels qu’ils apparaîtront.",
-          "sizes": "Les tailles en pixels de diapositive : en-têtes de section, titres de diapositive, titres de colonne et corps de texte.",
+          "sizes": "Les tailles en pixels de diapositive : en-têtes de section, titres de diapositive, titres de colonne et corps de texte.",
           "fonts": "Une police pour le corps de texte et une pour les titres, et la graisse des titres."
         }
       },
       "css": {
         "title": "Écrire du CSS pour les diapositives",
-        "text": "L’onglet CSS est une feuille de style pour les diapositives de cette présentation. Elle modifie la diapositive pendant que vous tapez, et accompagne la présentation quand vous présentez, partagez ou exportez en PDF. Partir d’un exemple insère trois règles : un trait sous les titres de diapositive, des puces carrées, et les en-têtes de section sur la couleur d’accent.",
+        "text": "L’onglet CSS est une feuille de style pour les diapositives de cette présentation. Elle modifie la diapositive pendant que vous tapez, et accompagne la présentation quand vous présentez, partagez ou exportez en PDF. Partir d’un exemple insère trois règles : un trait sous les titres de diapositive, des puces carrées, et les en-têtes de section sur la couleur d’accent.",
         "pins": {
           "css": "La feuille de style de la présentation. Les règles ne s’appliquent qu’à l’intérieur des diapositives.",
-          "title": "Un titre de diapositive avec la première règle : un trait dans la couleur d’accent.",
-          "hooks": "Ce qu’une règle peut cibler : toutes les diapositives, une disposition, les zones de texte, les espaces réservés, et les couleurs de la diapositive."
+          "title": "Un titre de diapositive avec la première règle : un trait dans la couleur d’accent.",
+          "hooks": "Ce qu’une règle peut cibler : toutes les diapositives, une disposition, les zones de texte, les espaces réservés, et les couleurs de la diapositive."
         }
       },
       "section": {
         "title": "Styler une disposition",
-        "text": "Chaque diapositive porte le nom de sa disposition, si bien qu’une règle peut styler un type de diapositive. Ici, [data-layout=section-header] met les en-têtes de section sur la couleur d’accent, en blanc. La couleur de page d’une diapositive est définie sur la diapositive : une règle de fond a donc besoin de !important.",
+        "text": "Chaque diapositive porte le nom de sa disposition, si bien qu’une règle peut styler un type de diapositive. Ici, [data-layout=section-header] met les en-têtes de section sur la couleur d’accent, en blanc. La couleur de page d’une diapositive est définie sur la diapositive : une règle de fond a donc besoin de !important.",
         "pins": {
           "slide": "Un en-tête de section, stylé par la règle de sa disposition.",
-          "rule": "La règle : .px-slide[data-layout=section-header]."
+          "rule": "La règle : .px-slide[data-layout=section-header]."
         }
       },
       "save": {
         "title": "L’enregistrer comme thème",
-        "text": "Le + à côté de Mes thèmes enregistre l’apparence de la présentation, avec son thème, ses couleurs, ses polices, ses tailles et son CSS, sous un nom. Cliquez dessus dans une autre présentation pour l’y appliquer. Exporter enregistre un thème dans un fichier à partager ; Importer en ajoute un.",
+        "text": "Le + à côté de Mes thèmes enregistre l’apparence de la présentation, avec son thème, ses couleurs, ses polices, ses tailles et son CSS, sous un nom. Cliquez dessus dans une autre présentation pour l’y appliquer. Exporter enregistre un thème dans un fichier à partager ; Importer en ajoute un.",
         "pins": {
           "save": "Enregistre l’apparence de cette présentation comme thème.",
           "saved": "Votre thème, prêt pour vos autres présentations. La coche indique que cette présentation l’utilise.",
@@ -442,7 +442,7 @@
   },
   "collaborators": {
     "title": "Inviter des collaborateurs",
-    "summary": "Envoyez un lien d’invitation, modifiez l’exposé ensemble en voyant qui est où, et retirez les éditeurs quand vous avez fini. Ou donnez à une application de chat IA un lien qui lui est propre.",
+    "summary": "Envoyez un lien d’invitation, modifiez l’exposé ensemble en voyant qui est où, et retirez les éditeurs quand vous avez fini. Ou donnez à une app de chat IA un lien qui lui est propre.",
     "uses": [
       "Lien d’invitation",
       "Édition en direct",
@@ -452,16 +452,16 @@
     "steps": {
       "share-menu": {
         "title": "Ouvrir les éditeurs",
-        "text": "Partager, à côté de Présenter, offre trois façons de faire entrer quelqu’un. Un lien de partage permet à n’importe qui de parcourir l’exposé. Éditeurs est pour les personnes qui le modifieront avec vous. Un lien de collaborateur IA est pour une application de chat IA.",
+        "text": "Partager, à côté de Présenter, offre trois façons de faire entrer quelqu’un. Un lien de partage permet à n’importe qui de parcourir l’exposé. Éditeurs est pour les personnes qui le modifieront avec vous. Un lien de collaborateur IA est pour une app de chat IA.",
         "pins": {
           "share": "Partager, en haut à droite de l’éditeur.",
           "editors": "Qui modifie l’exposé, et le lien qui les invite.",
-          "ai": "Un lien pour Claude, ChatGPT ou une autre application de chat IA (la dernière étape)."
+          "ai": "Un lien pour Claude, ChatGPT ou une autre app de chat IA (la dernière étape)."
         }
       },
       "invite-link": {
         "title": "Activer le lien d’invitation, et l’envoyer",
-        "text": "Cliquez sur Activer le lien d’invitation, puis sur Copier, et envoyez le lien par e-mail ou par messagerie. Toute personne connectée qui l’ouvre peut modifier l’exposé. Ses envois comptent dans votre stockage, et la suppression de l’exposé, les liens de partage, la présentation en direct et GitHub restent entre vos mains.",
+        "text": "Cliquez sur Activer le lien d’invitation, puis sur Copier, et envoyez le lien par e-mail ou par messagerie. Toute personne connectée qui l’ouvre peut modifier l’exposé. Ses fichiers importés comptent dans votre stockage, et la suppression de l’exposé, les liens de partage, la présentation en direct et GitHub restent entre vos mains.",
         "pins": {
           "link": "Le lien d’invitation.",
           "copy": "Le copie, pour l’envoyer.",
@@ -483,23 +483,23 @@
         "pins": {
           "section": "Les présentations que d’autres les ont invités à modifier.",
           "owner": "À qui appartient l’exposé.",
-          "leave": "Quitter : ne plus le modifier, et le retirer du tableau de bord."
+          "leave": "Quitter : ne plus le modifier, et le retirer du tableau de bord."
         }
       },
       "together": {
         "title": "Modifier en même temps",
-        "text": "Chaque éditeur voit les modifications des autres à mesure qu’elles sont faites, et il n’y a rien à enregistrer : Enregistré, à côté du titre, signifie que tout le monde a les vôtres. L’éditeur montre qui est là et où : une photo par personne près du titre, un point à sa couleur sur la diapositive où elle se trouve, et un contour autour de ce qu’elle a sélectionné.",
+        "text": "Chaque éditeur voit les modifications des autres à mesure qu’elles sont faites, et il n’y a rien à enregistrer : Enregistré, à côté du titre, signifie que tout le monde a les vôtres. L’éditeur montre qui est là et où : une photo par personne près du titre, un point à sa couleur sur la diapositive où elle se trouve, et un contour autour de ce qu’elle a sélectionné.",
         "pins": {
           "avatars": "Qui d’autre modifie l’exposé. Cliquez sur quelqu’un pour aller à sa diapositive.",
           "selected": "Ce que Sam a sélectionné, entouré de la couleur de Sam.",
-          "editing": "Maya tape dans cette zone : elle reste fermée aux autres jusqu’à ce que Maya ait fini.",
+          "editing": "Maya tape dans cette zone : elle reste fermée aux autres jusqu’à ce que Maya ait fini.",
           "dot": "Claude, un collaborateur IA, au travail sur la diapositive 5."
         },
         "tip": "Annuler ne défait que vos propres modifications, jamais celles des autres."
       },
       "people": {
         "title": "Voir qui le modifie, et retirer quelqu’un",
-        "text": "Éditeurs liste toutes les personnes qui peuvent modifier l’exposé. Quand le travail est fini, retirez celles qui ont rejoint, puis désactivez le lien ou créez-en un nouveau : tant que l’ancien lien fonctionne, quiconque le possède peut revenir.",
+        "text": "Éditeurs liste toutes les personnes qui peuvent modifier l’exposé. Quand le travail est fini, retirez celles qui ont rejoint, puis désactivez le lien ou créez-en un nouveau : tant que l’ancien lien fonctionne, quiconque le possède peut revenir.",
         "pins": {
           "owner": "Vous, le propriétaire.",
           "editor": "Quelqu’un qui a rejoint par le lien.",
@@ -508,11 +508,11 @@
       },
       "ai": {
         "title": "Ou inviter une IA",
-        "text": "Un lien de collaborateur IA permet à une application de chat IA comme Claude ou ChatGPT de lire et de modifier l’exposé pendant que vous lui parlez : « resserre la diapositive 4 », « qu’est-ce qui manque ? ». Ajoutez le lien à l’application comme connecteur. L’IA apparaît comme un autre éditeur, et une version est enregistrée avant chaque session, pour que vous puissiez annuler ses modifications depuis l’historique.",
+        "text": "Un lien de collaborateur IA permet à une app de chat IA comme Claude ou ChatGPT de lire et de modifier l’exposé pendant que vous lui parlez : « resserre la diapositive 4 », « qu’est-ce qui manque ? ». Ajoutez le lien à l’app comme connecteur. L’IA apparaît comme un autre éditeur, et une version est enregistrée avant chaque session, pour que vous puissiez annuler ses modifications depuis l’historique des versions.",
         "pins": {
           "name": "Le nom sous lequel elle apparaît dans l’éditeur.",
-          "lasts": "La durée de validité du lien : 7, 30 ou 90 jours, ou jusqu’à ce que vous le révoquiez.",
-          "make": "Crée le lien. Copiez-le à ce moment-là : il ne sera plus affiché."
+          "lasts": "La durée de validité du lien : 7, 30 ou 90 jours, ou jusqu’à ce que vous le révoquiez.",
+          "make": "Crée le lien. Copiez-le à ce moment-là : il ne sera plus affiché."
         }
       }
     },
@@ -523,7 +523,7 @@
   },
   "plot-import": {
     "title": "Importer une figure matplotlib",
-    "summary": "Importez une figure enregistrée depuis matplotlib en SVG ou en PDF, faites apparaître ses calques une étape à la fois, adaptez-la à une diapositive sombre, et annotez ses données. Ou transformez-la en graphique en direct.",
+    "summary": "Importez une figure enregistrée depuis matplotlib en SVG ou en PDF, faites apparaître ses calques une étape à la fois, adaptez-la à une diapositive sombre, et annotez ses données. Ou transformez-la en graphique interactif.",
     "uses": [
       "matplotlib",
       "SVG",
@@ -535,9 +535,9 @@
     "steps": {
       "charts": {
         "title": "Ouvrir l’import de tracé",
-        "text": "Enregistrez la figure depuis matplotlib avec savefig en .svg ou en .pdf, pas en PNG : un fichier vectoriel contient encore ses données. Puis choisissez Tracé depuis SVG/PDF sous Graphiques et sélectionnez le fichier. On le trouve aussi dans Insérer › Graphiques dans la barre de menus. Vous pouvez aussi déposer le fichier sur une diapositive et choisir Modifier les calques de la figure… dans son menu contextuel.",
+        "text": "Enregistrez la figure depuis matplotlib avec savefig en .svg ou en .pdf, pas en PNG : un fichier vectoriel contient encore ses données. Puis choisissez Tracé depuis SVG/PDF sous Graphiques et sélectionnez le fichier. On le trouve aussi dans Insérer › Graphiques dans la barre de menus. Vous pouvez aussi déposer le fichier sur une diapositive et choisir Modifier les calques de la figure… dans son menu contextuel.",
         "pins": {
-          "charts": "Graphiques : graphiques, diagrammes et figures importés depuis des fichiers.",
+          "charts": "Graphiques : graphiques, diagrammes et figures importés depuis des fichiers.",
           "plot": "Lit une figure matplotlib enregistrée en SVG ou en PDF."
         }
       },
@@ -547,7 +547,7 @@
         "pins": {
           "axes": "Les axes lus, entourés sur la figure.",
           "modes": "Garder le dessin de matplotlib, ou reconstruire les données en graphique Parallax (la dernière étape).",
-          "layers": "Chaque calque : une ligne, un ensemble de points ou de barres, avec ses barres d’erreur et son entrée de légende."
+          "layers": "Chaque calque : une ligne, un ensemble de points ou de barres, avec ses barres d’erreur et son entrée de légende."
         }
       },
       "steps": {
@@ -562,17 +562,17 @@
       },
       "look": {
         "title": "L’adapter à la diapositive",
-        "text": "Sur une diapositive sombre, activez Arrière-plan transparent pour laisser voir la diapositive, et passez Axes et texte sur Sombre pour des graduations, des cadres et des libellés blancs. Les calques gardent leurs propres couleurs : cliquez sur la pastille d’un calque noir pour le dessiner en blanc. Les titres et les libellés d’axe peuvent être reformulés pour l’exposé. L’aperçu montre la figure telle qu’elle apparaîtra.",
+        "text": "Sur une diapositive sombre, activez Arrière-plan transparent pour laisser voir la diapositive, et passez Axes et texte sur Sombre pour des graduations, des cadres et des libellés blancs. Les calques gardent leurs propres couleurs : cliquez sur la pastille d’un calque noir pour le dessiner en blanc. Les titres et les libellés d’axe peuvent être reformulés pour l’exposé. L’aperçu montre la figure telle qu’elle apparaîtra.",
         "pins": {
           "clear": "Supprime le blanc derrière la figure, comme savefig(transparent=True).",
           "dark": "Texte et lignes blancs, pour une diapositive sombre.",
-          "color": "La couleur d’un calque : ses marqueurs, ses barres d’erreur et son entrée de légende. ↺ la rétablit.",
+          "color": "La couleur d’un calque : ses marqueurs, ses barres d’erreur et son entrée de légende. ↺ la rétablit.",
           "words": "Un titre ou un libellé, reformulé et redessiné dans la police de matplotlib."
         }
       },
       "annotate": {
         "title": "Montrer les données du doigt",
-        "text": "Choisissez + Flèche et cliquez sur un point de la figure : la flèche s’accroche au point de données le plus proche. Tapez son texte, puis faites-le glisser dans un endroit dégagé. Un anneau entoure un point et un cadre délimite une plage. Chaque annotation a sa propre étape, au départ après les calques.",
+        "text": "Choisissez + Flèche et cliquez sur un point de la figure : la flèche s’accroche au point de données le plus proche. Tapez son texte, puis faites-le glisser dans un endroit dégagé. Un anneau entoure un point et un cadre délimite une plage. Chaque annotation a sa propre étape, au départ après les calques.",
         "pins": {
           "arrow": "Du texte avec une flèche vers un point. Anneau et Cadre sont à côté.",
           "note": "L’annotation, attachée à son point dans les données.",
@@ -581,9 +581,9 @@
       },
       "slide": {
         "title": "Sur la diapositive, une étape à la fois",
-        "text": "La figure arrive sur la diapositive sous forme de groupe d’images, une par calque, chacune masquée jusqu’à son étape. À l’ouverture montre la diapositive telle qu’elle commence : seulement les mesures. Le fichier est enregistré avec la figure : vous pouvez renommer les calques ou changer leurs étapes, leurs couleurs et leur apparence à tout moment depuis le menu contextuel de la figure.",
+        "text": "La figure arrive sur la diapositive sous forme de groupe d’images, une par calque, chacune masquée jusqu’à son étape. À l’ouverture montre la diapositive telle qu’elle commence : seulement les mesures. Le fichier est enregistré avec la figure : vous pouvez renommer les calques ou changer leurs étapes, leurs couleurs et leur apparence à tout moment depuis le menu contextuel de la figure.",
         "pins": {
-          "figure": "La figure : ses calques empilés dans un groupe, avec les annotations en texte et en flèches.",
+          "figure": "La figure : ses calques empilés dans un groupe, avec les annotations en texte et en flèches.",
           "edit": "Rouvre la même boîte de dialogue, pour modifier les calques."
         }
       },
@@ -591,9 +591,9 @@
         "title": "Ou en faire un graphique de ses données",
         "text": "Choisissez En faire un graphique de ses données et les données des calques vont dans un jeu de données lié à l’exposé, tracé par un graphique Parallax dans le style de la présentation. Vous pouvez l’annoter, le restyler et le modifier comme n’importe quel autre graphique.",
         "pins": {
-          "mode": "Un graphique en direct au lieu du dessin de matplotlib.",
-          "fidelity": "Exact : les points et les barres là où le fichier les place. Tel que dessiné : des lignes passant par les points avec lesquels matplotlib les a tracées.",
-          "dataset": "Où vont les données : un jeu de données nommé d’après le fichier."
+          "mode": "Un graphique interactif au lieu du dessin de matplotlib.",
+          "fidelity": "Exact : les points et les barres là où le fichier les place. Tel que dessiné : des lignes passant par les points avec lesquels matplotlib les a tracées.",
+          "dataset": "Où vont les données : un jeu de données nommé d’après le fichier."
         }
       },
       "graph-slide": {

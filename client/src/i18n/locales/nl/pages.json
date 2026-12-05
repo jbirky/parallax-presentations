@@ -34,10 +34,10 @@
     "join": "Lid worden"
   },
   "invite": {
-    "alreadyEdit": "Je kunt ‘{title}’ al bewerken",
-    "invitedEdit": "{name} nodigt je uit om ‘{title}’ te bewerken",
+    "alreadyEdit": "Je kunt “{title}” al bewerken",
+    "invitedEdit": "{name} nodigt je uit om “{title}” te bewerken",
     "untitled": "Naamloos",
-    "canChange": "Je kunt de presentatie wijzigen en er bestanden naar uploaden, en ze verschijnt op je dashboard onder Gedeeld met jou.",
+    "canChange": "Je kunt de presentatie wijzigen en er bestanden naar uploaden, en hij verschijnt op je dashboard onder Gedeeld met jou.",
     "welcomeMonth": "Welkom bij Parallax: accepteer en je krijgt een maand Pro gratis.",
     "welcomeDays": "Welkom bij Parallax: accepteer en je krijgt {count} dagen Pro gratis.",
     "opening": "Openen…",
@@ -70,10 +70,10 @@
     "loadFailed": "De sjablonen konden niet worden geladen. Probeer het zo opnieuw.",
     "seeTemplates": "Sjablonen bekijken",
     "opening": "Sjabloon openen…",
-    "title": "Een presentatie beginnen met ‘{title}’",
+    "title": "Een presentatie beginnen met “{title}”",
     "copyNote": "Er komt een kopie bij je presentaties, die je zelf kunt aanpassen. Het sjabloon blijft zoals het is.",
     "making": "Je kopie maken…",
-    "make": "Maak mijn kopie"
+    "make": "Mijn kopie maken"
   },
   "guest": {
     "loading": "Laden…",

@@ -55,7 +55,7 @@
     "survey": "<b>Parallax를 함께 만들어 주세요.</b> 간단히 소개해 주세요. 선택 질문 4개이며 1분이면 됩니다.",
     "answer": "답하기",
     "teamWaiting": "감사합니다! 팀을 설정하고 있으며, 몇 초 후 여기에 열립니다.",
-    "teamSlow": "결제는 완료되었지만 팀이 아직 준비되지 않았습니다. 1분 후 새로 고쳐 보세요. 그래도 보이지 않으면 {email}로 이메일을 보내 주세요."
+    "teamSlow": "결제는 완료되었지만 팀이 아직 준비되지 않았습니다. 1분 후 새로 고쳐 보세요. 그래도 보이지 않으면 {email}(으)로 이메일을 보내 주세요."
   },
   "limit": {
     "note": {
@@ -144,7 +144,7 @@
     "transitions": {
       "none": "없음",
       "fade": "페이드",
-      "slide": "슬라이드",
+      "slide": "밀어내기",
       "convex": "볼록",
       "concave": "오목",
       "zoom": "확대/축소"
@@ -191,12 +191,12 @@
   "billing": {
     "title": "구독",
     "currentPlan": "현재 요금제",
-    "cancelsOn": "{date}에 취소됨",
-    "renewsOn": "{date}에 갱신",
+    "cancelsOn": "{date}에 취소 예정",
+    "renewsOn": "{date}에 갱신 예정",
     "usage": "사용량",
     "presentations": "프레젠테이션",
     "storage": "저장 공간",
-    "educationPrice": "교육 할인가: {domain} 주소로 {discount}이 결제 시 할인됩니다.",
+    "educationPrice": "교육 할인가: {domain} 주소로 결제 시 {discount} 할인됩니다.",
     "upgrade": "{plan}(으)로 업그레이드 — {price}",
     "yearly": "연간",
     "monthly": "월간",

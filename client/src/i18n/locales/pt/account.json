@@ -76,7 +76,7 @@
   "aiTokens": {
     "title": "Acesso para IA",
     "close": "Fechar",
-    "intro": "Agentes de IA aqui trabalham na sua conta como você: listam suas apresentações, criam novas e alteram, ao vivo, as que você pode editar. Uma versão é salva antes de cada sessão, para você poder desfazer as alterações deles em History. Para compartilhar uma única apresentação com um app de chat com IA, use o link de colaborador de IA dela.",
+    "intro": "Agentes de IA aqui trabalham na sua conta como você: listam suas apresentações, criam novas e alteram, em tempo real, as que você pode editar. Uma versão é salva antes de cada sessão, para você poder desfazer as alterações deles no Histórico de versões. Para compartilhar uma única apresentação com um app de chat com IA, use o link de colaborador de IA dela.",
     "connectedApps": "Apps conectados",
     "signInIntro": "Apps que entram no Parallax, sem token:",
     "signInClaude": "o Claude com o plugin do Parallax (adicione o marketplace <code>{repo}</code> no claude.ai ou no Claude Code), e",

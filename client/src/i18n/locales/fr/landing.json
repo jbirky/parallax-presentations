@@ -303,7 +303,7 @@
     },
     "pro": {
       "name": "Pro",
-      "note": "par mois, ou $8 en facturation annuelle. Étudiants et enseignants : $5, ou $4 à l’année",
+      "note": "par mois, ou 8 $ en facturation annuelle. Étudiants et enseignants : 5 $, ou 4 $ à l’année",
       "items": [
         "Présentations illimitées",
         "10 Go de stockage",
@@ -368,7 +368,7 @@
       "name": "Données en direct",
       "short": "Des graphiques actualisés depuis la source",
       "title": "Des graphiques à jour avec l’archive",
-      "lede": "Reliez un jeu de données à une requête TAP, à un fichier CSV ou JSON sur le web, ou à un fichier envoyé. Parallax le récupère selon un calendrier et en garde une version à chaque changement. Tous les graphiques qui l’utilisent se mettent à jour, et la diapositive indique la fraîcheur de ses données.",
+      "lede": "Reliez un jeu de données à une requête TAP, à un fichier CSV ou JSON sur le web, ou à un fichier importé. Parallax le récupère à intervalles réguliers et en garde une version à chaque changement. Tous les graphiques qui l’utilisent se mettent à jour, et la diapositive indique la fraîcheur de ses données.",
       "codeName": "Jeu de données : exoplanètes",
       "facts": [
         [
@@ -408,7 +408,7 @@
       "name": "Figures matplotlib",
       "short": "Vos graphiques, couche par couche",
       "title": "Vos figures matplotlib, couche par couche",
-      "lede": "Déposez sur une diapositive une figure enregistrée depuis matplotlib, en PDF ou en SVG. Faites un clic droit et choisissez Edit figure layers… : Parallax repère chaque série, ses barres d’erreur et son entrée de légende, dans chaque panneau, et vous choisissez à quelle étape chacune apparaît. La figure reste exactement telle que matplotlib l’a dessinée, ou devient un graphique Parallax de ses données.",
+      "lede": "Déposez sur une diapositive une figure enregistrée depuis matplotlib, en PDF ou en SVG. Faites un clic droit et choisissez Modifier les calques de la figure… : Parallax repère chaque série, ses barres d’erreur et son entrée de légende, dans chaque panneau, et vous choisissez à quelle étape chacune apparaît. La figure reste exactement telle que matplotlib l’a dessinée, ou devient un graphique Parallax de ses données.",
       "facts": [
         [
           "1. Déposer",
@@ -416,7 +416,7 @@
         ],
         [
           "2. Clic droit",
-          "Edit figure layers…"
+          "Modifier les calques de la figure…"
         ],
         [
           "3. Étapes",
@@ -490,8 +490,8 @@
       ],
       "facts": [
         [
-          "Push",
-          "Sync › GitHub…, un message de commit, Push"
+          "Pousser",
+          "Synchro › GitHub…, un message de commit, Pousser vers GitHub"
         ],
         [
           "Historique",
@@ -534,7 +534,7 @@
       "text": "Esquissez chaque diapositive avec des notes et les minutes qui lui reviennent. Les notes restent dans le plan et ne modifient jamais une diapositive.",
       "tool": "Plan",
       "headTitle": "Planifiez l’exposé avant de le construire",
-      "intro": "En haut du panneau de gauche, passez de Slides à Outline. Chaque diapositive est une ligne avec son titre, vos notes en dessous et les minutes qui lui reviennent ; le plan les additionne et les compare à la durée de l’exposé. Les notes ne sont qu’à vous : elles ne modifient jamais une diapositive et n’apparaissent pas en présentation. Essayez : changez les minutes, ou tapez une note et appuyez sur Entrée pour en ajouter une autre."
+      "intro": "En haut du panneau de gauche, passez de Diapositives à Plan. Chaque diapositive est une ligne avec son titre, vos notes en dessous et les minutes qui lui reviennent ; le plan les additionne et les compare à la durée de l’exposé. Les notes ne sont qu’à vous : elles ne modifient jamais une diapositive et n’apparaissent pas en présentation. Essayez : changez les minutes, ou tapez une note et appuyez sur Entrée pour en ajouter une autre."
     },
     "build": {
       "title": "Construire",
@@ -545,24 +545,24 @@
     },
     "rehearse": {
       "title": "Répéter",
-      "text": "Practice Talk chronomètre chaque diapositive par rapport à votre plan et montre où vous dépassez.",
-      "tool": "Practice Talk",
+      "text": "Répéter l’exposé chronomètre chaque diapositive par rapport à votre plan et montre où vous dépassez.",
+      "tool": "Répéter l’exposé",
       "headTitle": "Chronométrez chaque diapositive par rapport à votre plan",
-      "intro": "Choisissez Present ▾ › Practice Talk et votre présentation s’ouvre avec un chronomètre : le temps passé sur la diapositive comparé aux minutes prévues, celui de l’exposé comparé à sa durée, et votre avance ou votre retard sur le plan. À la fin, revoyez la répétition diapositive par diapositive, puis préparez la suivante à partir d’elle."
+      "intro": "Choisissez Présenter ▾ › Répéter l’exposé et votre présentation s’ouvre avec un chronomètre : le temps passé sur la diapositive comparé aux minutes prévues, celui de l’exposé comparé à sa durée, et votre avance ou votre retard sur le plan. À la fin, revoyez la répétition diapositive par diapositive, puis préparez la suivante à partir d’elle."
     },
     "present": {
       "title": "Présenter",
       "text": "Notes de l’orateur, dessin sur les diapositives et un lien en direct que votre public peut suivre sur ses propres écrans.",
       "tool": "Mode présentateur",
       "headTitle": "Présentez avec vos notes, un stylo et un lien pour la salle",
-      "intro": "Present ouvre la présentation dans sa propre fenêtre. Appuyez sur <kbd>S</kbd> pour le mode orateur : vos notes, un chronomètre et la diapositive suivante. Appuyez sur <kbd>D</kbd> pour dessiner avec un stylo, un surligneur ou un pointeur laser ; l’encre reste sur sa diapositive, et chaque présentation garde la sienne. Present ▾ › Live Present vous donne un lien : le public arrive sur votre diapositive et peut revoir tout ce que vous avez déjà montré, mais pas aller plus loin que vous. Essayez : dessinez sur la diapositive, puis avancez et regardez le téléphone."
+      "intro": "Présenter ouvre la présentation dans sa propre fenêtre. Appuyez sur <kbd>S</kbd> pour le mode présentateur : vos notes, un chronomètre et la diapositive suivante. Appuyez sur <kbd>D</kbd> pour dessiner avec un stylo, un surligneur ou un pointeur laser ; l’encre reste sur sa diapositive, et chaque présentation garde la sienne. Présenter ▾ › Présenter en direct vous donne un lien : le public arrive sur votre diapositive et peut revoir tout ce que vous avez déjà montré, mais pas aller plus loin que vous. Essayez : dessinez sur la diapositive, puis avancez et regardez le téléphone."
     },
     "share": {
       "title": "Partager",
       "text": "Envoyez un lien, exportez en PDF ou PowerPoint, ou poussez vers GitHub et hébergez sur GitHub Pages.",
       "tool": "Partage et publication",
       "headTitle": "Partagez-le en lien, en fichier ou en site",
-      "intro": "Un lien de partage ouvre l’exposé dans n’importe quel navigateur, sans rien installer, et se désactive quand vous le décidez. File › Export enregistre un PDF, un fichier PowerPoint ou un HTML qui fonctionne hors ligne. Sync › GitHub… pousse l’exposé vers un dépôt, chaque push devenant un commit, et GitHub Pages lui donne sa propre adresse."
+      "intro": "Un lien de partage ouvre l’exposé dans n’importe quel navigateur, sans rien installer, et se désactive quand vous le décidez. Fichier › Exporter enregistre un PDF, un fichier PowerPoint ou un HTML qui fonctionne hors ligne. Synchro › GitHub… pousse l’exposé vers un dépôt, chaque push devenant un commit, et GitHub Pages lui donne sa propre adresse."
     },
     "label": "Les étapes d’un exposé"
   },

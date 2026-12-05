@@ -8,6 +8,6 @@
   "clearSearch": "Zoekopdracht wissen",
   "results": "Zoekresultaten",
   "searching": "Zoeken…",
-  "noMatch": "Niets in de documentatie komt overeen met ‘{query}’.",
+  "noMatch": "Niets in de documentatie komt overeen met “{query}”.",
   "untranslated": "Deze pagina is nog niet vertaald en wordt daarom in het Engels getoond."
 }

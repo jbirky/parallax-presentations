@@ -14,8 +14,8 @@
     "deletion": {
       "subject": "Votre compte Parallax va être supprimé",
       "body": "Vous avez demandé la suppression de votre compte Parallax. Le compte et tout son contenu seront supprimés le {day}.",
-      "keep": "Vous avez changé d’avis ? Connectez-vous sur {url} avant cette date et choisissez Keep my account.",
-      "download": "D’ici là, vous pouvez encore tout télécharger depuis Your data dans le menu du compte."
+      "keep": "Vous avez changé d’avis ? Connectez-vous sur {url} avant cette date et choisissez Garder mon compte.",
+      "download": "D’ici là, vous pouvez encore tout télécharger depuis Vos données, dans le menu du compte."
     },
     "teamInvite": {
       "invitedBy": "{name} vous invite",

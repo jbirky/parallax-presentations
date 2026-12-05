@@ -13,7 +13,7 @@
   "storage_full_own": "Dein Speicher ist voll ({limit} im {plan}-Tarif). Lösche einige Dateien, um mehr hochzuladen.",
   "storage_full_own_free": "Dein Speicher ist voll ({limit} im {plan}-Tarif). Lösche einige Dateien oder wechsle den Tarif, um mehr hochzuladen.",
   "template_limit": "Du kannst bis zu {limit} Vorlagen behalten. Lösche eine, um eine neue zu speichern.",
-  "version_limit": "Eine Präsentation kann bis zu {limit} gespeicherte Versionen behalten. Lösche eine in History, um eine neue zu speichern.",
+  "version_limit": "Eine Präsentation kann bis zu {limit} gespeicherte Versionen behalten. Lösche eine im Versionsverlauf, um eine neue zu speichern.",
   "guest_presentation_limit": "Der Gastmodus ist auf eine Präsentation begrenzt.",
   "guest_expired": "Diese Gastsitzung ist beendet.",
   "guest_forbidden": "Erstelle ein kostenloses Konto, um diese Funktion zu nutzen.",

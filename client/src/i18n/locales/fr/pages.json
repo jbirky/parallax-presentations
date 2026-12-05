@@ -32,14 +32,14 @@
       "member": "Vous occuperez l’un des sièges de l’équipe.",
       "viewer": "Les lecteurs n’occupent pas de siège de l’équipe."
     },
-    "joining": "Inscription…",
+    "joining": "Ajout à l’équipe…",
     "join": "Rejoindre l’équipe"
   },
   "invite": {
     "alreadyEdit": "Vous pouvez déjà modifier « {title} »",
     "invitedEdit": "{name} vous invite à modifier « {title} »",
     "untitled": "Sans titre",
-    "canChange": "Vous pourrez la modifier et y envoyer des fichiers, et elle apparaîtra sur votre tableau de bord sous Partagées avec vous.",
+    "canChange": "Vous pourrez la modifier et y importer des fichiers, et elle apparaîtra sur votre tableau de bord sous Partagées avec vous.",
     "welcomeMonth": "Bienvenue sur Parallax : acceptez, et vous recevez un mois de Pro offert.",
     "welcomeDays": "Bienvenue sur Parallax : acceptez, et vous recevez {count} jours de Pro offerts.",
     "opening": "Ouverture…",
@@ -61,7 +61,7 @@
       "email": "Voir votre adresse e-mail",
       "offline_access": "Rester connectée jusqu’à ce que vous la désactiviez, sous Accès IA"
     },
-    "undo": "Une version est enregistrée avant chaque session, pour que vous puissiez annuler ses modifications depuis History. Désactivez-la à tout moment dans Parallax, sous Accès IA.",
+    "undo": "Une version est enregistrée avant chaque session, pour que vous puissiez annuler ses modifications depuis l’historique des versions. Désactivez-la à tout moment dans Parallax, sous Accès IA.",
     "goingBack": "Retour…",
     "deny": "Refuser",
     "allowing": "Autorisation…",
@@ -81,12 +81,12 @@
     "loading": "Chargement…",
     "unavailable": "Le mode invité n’est pas disponible pour le moment. Connectez-vous pour utiliser l’éditeur.",
     "signIn": "Se connecter",
-    "ended": "Cette session invité est terminée, et sa présentation et ses fichiers envoyés ont été supprimés.",
+    "ended": "Cette session invité est terminée, et sa présentation et ses fichiers importés ont été supprimés.",
     "startNew": "Démarrer une nouvelle session invité",
     "tryAgain": "Réessayer",
     "verifyFailed": "La vérification a échoué. Rechargez la page et réessayez.",
     "title": "Essayez l’éditeur en invité",
-    "intro": "Aucun compte nécessaire. Votre présentation et vos fichiers envoyés sont supprimés à la fermeture de cet onglet, ou après {hours} heures d’inactivité. Pour garder votre travail, utilisez {path} avant de partir.",
+    "intro": "Aucun compte nécessaire. Votre présentation et vos fichiers importés sont supprimés à la fermeture de cet onglet, ou après {hours} heures d’inactivité. Pour garder votre travail, utilisez {path} avant de partir.",
     "opening": "Ouverture…",
     "open": "Ouvrir l’éditeur"
   }

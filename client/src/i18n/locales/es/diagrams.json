@@ -404,7 +404,7 @@
       "select": "Haz clic en un componente o vértice para editarlo, o elige un componente para dibujar.",
       "ground": "Haz clic en un vértice o un cable para conectarlo a tierra ahí, o en un punto vacío para una tierra nueva.",
       "wire": "Arrastra entre dos puntos para un cable, con un ángulo recto. Shift lo mantiene recto; Alt dibuja fuera de la cuadrícula.",
-      "part": "Arrastra entre dos puntos para un {name}, o haz clic en un cable para convertirlo en uno."
+      "part": "Arrastra entre dos puntos para dibujar el componente ({name}), o haz clic en un cable para convertirlo en ese componente."
     },
     "part": {
       "wire": "Cable",

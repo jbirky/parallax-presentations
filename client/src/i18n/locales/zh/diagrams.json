@@ -721,7 +721,7 @@
     "axesSurface": "沿接触面",
     "scale": "比例",
     "scaleLabel": "每厘米代表的牛顿数",
-    "scaleUnit": "N / 每厘米箭头",
+    "scaleUnit": "N/厘米箭头",
     "writeValues": "在标签上标出数值",
     "showNet": "显示合力",
     "netLabel": "合力标签",
@@ -784,7 +784,7 @@
     "flipsAt": "切换于步骤",
     "flipsPlaceholder": "如 1, 3",
     "ticks": "节拍",
-    "firstHighAt": "首次为高于",
+    "firstHighAt": "首次变高于",
     "firstHigh": "首次为高",
     "stopsAfter": "停止于之后",
     "floating": {

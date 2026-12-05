@@ -14,7 +14,7 @@
     "deletion": {
       "subject": "Je Parallax-account wordt verwijderd",
       "body": "Je hebt gevraagd je Parallax-account te verwijderen. Het account en alles erin wordt verwijderd op {day}.",
-      "keep": "Bedacht? Log voor die datum in op {url} en kies Mijn account behouden.",
+      "keep": "Van gedachten veranderd? Log voor die datum in op {url} en kies Mijn account behouden.",
       "download": "Tot die datum kun je nog alles downloaden via Je gegevens in het accountmenu."
     },
     "teamInvite": {

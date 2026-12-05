@@ -57,7 +57,7 @@
       "other": "{n} antwoorden"
     },
     "average": "gemiddeld {average}",
-    "waiting": "{n} wachten op goedkeuring",
+    "waiting": "Wachtend op goedkeuring: {n}",
     "trades": {
       "one": "{n} transactie",
       "other": "{n} transacties"
@@ -68,7 +68,7 @@
     },
     "gains": "{percent}% van de mogelijke winst",
     "price": "prijs {price}",
-    "noPrice": "geen prijs: geen bod haalde een laatprijs",
+    "noPrice": "geen prijs: geen enkel bod kwam overeen met een laatprijs",
     "median": "mediaan {median}",
     "questionsLive": "Vragen verschijnen hier in Live presenteren",
     "onceApproved": "zodra je ze goedkeurt",

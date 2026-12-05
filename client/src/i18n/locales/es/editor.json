@@ -96,8 +96,8 @@
     "startedEditing": "{name} empezó a editar esto en el mismo momento",
     "openedRecordingSelf": "Tu otra pestaña abrió esto en el mismo momento, así que se detuvo la grabación de su estado",
     "openedRecording": "{name} abrió esto en el mismo momento, así que se detuvo la grabación de su estado",
-    "openedSameSelf": "Tu otra pestaña abrió esto en el mismo momento. Quien guarde último reemplaza los cambios del otro.",
-    "openedSame": "{name} abrió esto en el mismo momento. Quien guarde último reemplaza los cambios del otro."
+    "openedSameSelf": "Tu otra pestaña abrió esto en el mismo momento. El último en guardar reemplaza los cambios del otro.",
+    "openedSame": "{name} abrió esto en el mismo momento. El último en guardar reemplaza los cambios del otro."
   },
   "held": {
     "slideSelf": "Estás editando algo de esta diapositiva en otra pestaña, así que no se eliminó",
@@ -225,7 +225,7 @@
     "ratingScale": "Escala de valoración",
     "wordCloud": "Nube de palabras",
     "marketGame": "Juego de mercado",
-    "groupEmbed": "Insertar",
+    "groupEmbed": "Incrustar",
     "groupPlugins": "Plugins",
     "browsePlugins": "Explorar plugins…",
     "n2dGraph": "Gráfica 2D",

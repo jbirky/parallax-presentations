@@ -2,18 +2,18 @@
   "_review": [
     "*"
   ],
-  "file_too_big_guest": "Les fichiers envoyés en mode invité sont limités à {limit} chacun.",
+  "file_too_big_guest": "Les fichiers importés en mode invité sont limités à {limit} chacun.",
   "file_too_big_team": "Les fichiers sont limités à {limit} chacun avec l’offre {plan} de l’équipe.",
   "file_too_big_owner": "Les fichiers sont limités à {limit} chacun avec l’offre {plan} du propriétaire.",
   "file_too_big_own": "Les fichiers sont limités à {limit} chacun avec l’offre {plan}.",
   "file_too_big_own_free": "Les fichiers sont limités à {limit} chacun avec l’offre {plan}.",
-  "storage_full_guest": "L’espace invité est plein ({limit}). Supprimez des fichiers pour en envoyer d’autres.",
-  "storage_full_team": "L’espace de l’équipe est plein ({limit}). Demandez plus de places à son propriétaire ou supprimez des fichiers.",
+  "storage_full_guest": "L’espace invité est plein ({limit}). Supprimez des fichiers pour en importer d’autres.",
+  "storage_full_team": "L’espace de l’équipe est plein ({limit}). Demandez plus de sièges à son propriétaire ou supprimez des fichiers.",
   "storage_full_owner": "L’espace du propriétaire est plein ({limit} avec l’offre {plan}). Demandez-lui de libérer de la place.",
-  "storage_full_own": "Votre espace est plein ({limit} avec l’offre {plan}). Supprimez des fichiers pour en envoyer d’autres.",
-  "storage_full_own_free": "Votre espace est plein ({limit} avec l’offre {plan}). Supprimez des fichiers ou changez d’offre pour en envoyer d’autres.",
+  "storage_full_own": "Votre espace est plein ({limit} avec l’offre {plan}). Supprimez des fichiers pour en importer d’autres.",
+  "storage_full_own_free": "Votre espace est plein ({limit} avec l’offre {plan}). Supprimez des fichiers ou changez d’offre pour en importer d’autres.",
   "template_limit": "Vous pouvez garder jusqu’à {limit} modèles. Supprimez-en un pour en enregistrer un autre.",
-  "version_limit": "Une présentation peut garder jusqu’à {limit} versions enregistrées. Supprimez-en une dans History pour en enregistrer une autre.",
+  "version_limit": "Une présentation peut garder jusqu’à {limit} versions enregistrées. Supprimez-en une dans l’historique des versions pour en enregistrer une autre.",
   "guest_presentation_limit": "Le mode invité est limité à une présentation.",
   "guest_expired": "Cette session invité est terminée.",
   "guest_forbidden": "Créez un compte gratuit pour utiliser cette fonction.",
@@ -24,8 +24,8 @@
     "other": "L’offre {plan} comprend {count} jeux de données en direct, et vous les utilisez tous."
   },
   "live_none": "L’offre {plan} ne comprend pas de jeux de données en direct.",
-  "team_no_room": "{team} n’a pas assez de place ({size} ; {free} libres).",
-  "team_no_room_deck": "{team} n’a pas assez de place pour ses fichiers et données ({size} ; {free} libres).",
-  "own_no_room_deck": "Votre espace n’a pas assez de place pour ses fichiers ({size} ; {free} libres avec l’offre {plan}).",
+  "team_no_room": "{team} n’a pas assez de place ({size} ; {free} libres).",
+  "team_no_room_deck": "{team} n’a pas assez de place pour ses fichiers et données ({size} ; {free} libres).",
+  "own_no_room_deck": "Votre espace n’a pas assez de place pour ses fichiers ({size} ; {free} libres avec l’offre {plan}).",
   "bad_locale": "Cette langue n’est pas disponible."
 }

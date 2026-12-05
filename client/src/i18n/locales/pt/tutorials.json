@@ -179,7 +179,7 @@
         "text": "Assim que a palestra cita um artigo, um slide de Referências aparece no final. Ele lista só os artigos que você cita, com links para os DOIs, e vai aonde a palestra for. Para alterá-lo, altere a bibliografia: o slide acompanha.",
         "pins": {
           "thumb": "O slide de referências, sempre o último.",
-          "slide": "A prévia dele, feita a partir do que os slides citam.",
+          "slide": "A pré-visualização dele, feita a partir do que os slides citam.",
           "auto": "Feito para você, então não há nada para editar à mão."
         }
       },
@@ -360,7 +360,7 @@
           "key": "O que é cada linha.",
           "price": "O preço a que o mercado chegou.",
           "equilibrium": "Onde os valores e custos reais se encontram.",
-          "status": "As negociações feitas e a parcela dos ganhos possíveis."
+          "status": "Os negócios feitos e a parcela dos ganhos possíveis."
         },
         "tip": "Duplique o slide para outra rodada: todos recebem um novo papel."
       },
@@ -445,7 +445,7 @@
     "summary": "Envie um link de convite, editem a palestra juntos vendo quem está onde e remova editores quando terminar. Ou dê a um app de chat de IA um link só dele.",
     "uses": [
       "Link de convite",
-      "Edição ao vivo",
+      "Edição em tempo real",
       "Editores",
       "Colaboradores de IA"
     ],
@@ -508,7 +508,7 @@
       },
       "ai": {
         "title": "Ou convide uma IA",
-        "text": "Um link de colaborador de IA deixa um app de chat de IA, como o Claude ou o ChatGPT, ler e alterar a palestra enquanto você conversa com ele: “enxugue o slide 4”, “o que está faltando?”. Adicione o link ao app como conector. A IA aparece como mais um editor, e uma versão é salva antes de cada sessão, para você poder desfazer as alterações dela pelo Histórico.",
+        "text": "Um link de colaborador de IA deixa um app de chat de IA, como o Claude ou o ChatGPT, ler e alterar a palestra enquanto você conversa com ele: “enxugue o slide 4”, “o que está faltando?”. Adicione o link ao app como conector. A IA aparece como mais um editor, e uma versão é salva antes de cada sessão, para você poder desfazer as alterações dela pelo Histórico de versões.",
         "pins": {
           "name": "O nome com que ela aparece no editor.",
           "lasts": "Por quanto tempo o link funciona: 7, 30 ou 90 dias, ou até você revogá-lo.",
@@ -523,7 +523,7 @@
   },
   "plot-import": {
     "title": "Traga uma figura do matplotlib",
-    "summary": "Importe uma figura salva do matplotlib em SVG ou PDF, faça suas camadas aparecerem uma etapa por vez, ajuste-a a um slide escuro e anote seus dados. Ou transforme-a em um gráfico ao vivo.",
+    "summary": "Importe uma figura salva do matplotlib em SVG ou PDF, faça suas camadas aparecerem uma etapa por vez, ajuste-a a um slide escuro e anote seus dados. Ou transforme-a em um gráfico interativo.",
     "uses": [
       "matplotlib",
       "SVG",
@@ -562,7 +562,7 @@
       },
       "look": {
         "title": "Ajuste ao slide",
-        "text": "Em um slide escuro, ative Fundo transparente para o slide aparecer por trás, e mude Eixos e texto para Escuro para ter marcas, eixos e rótulos brancos. As camadas mantêm as próprias cores, então clique na amostra de uma camada preta para desenhá-la em branco. Títulos e rótulos dos eixos podem ser reescritos para a palestra. A prévia mostra a figura como ela vai ficar.",
+        "text": "Em um slide escuro, ative Fundo transparente para o slide aparecer por trás, e mude Eixos e texto para Escuro para ter marcas, eixos e rótulos brancos. As camadas mantêm as próprias cores, então clique na amostra de uma camada preta para desenhá-la em branco. Títulos e rótulos dos eixos podem ser reescritos para a palestra. A pré-visualização mostra a figura como ela vai ficar.",
         "pins": {
           "clear": "Deixa de fora o branco atrás da figura, como faz savefig(transparent=True).",
           "dark": "Texto e linhas brancos, para um slide escuro.",
@@ -591,7 +591,7 @@
         "title": "Ou faça um gráfico com os dados",
         "text": "Escolha Fazer um gráfico dos dados e os dados das camadas vão para um conjunto de dados vinculado à palestra, plotado por um gráfico do Parallax no visual da apresentação. Você pode apontar para ele, mudar o estilo e alterá-lo como qualquer outro gráfico.",
         "pins": {
-          "mode": "Um gráfico ao vivo em vez do desenho do matplotlib.",
+          "mode": "Um gráfico interativo em vez do desenho do matplotlib.",
           "fidelity": "Exato: pontos e barras onde o arquivo os coloca. Como desenhado: linhas pelos pontos com que o matplotlib as desenhou.",
           "dataset": "Para onde vão os dados: um conjunto de dados com o nome do arquivo."
         }

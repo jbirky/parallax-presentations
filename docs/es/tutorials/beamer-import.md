@@ -8,18 +8,18 @@ Trae a Parallax una charla de Beamer, o escribe frames en Beamer y obtén diapos
 
 ## Añadir diapositivas a una presentación
 
-1. Elige **File › Import › LaTeX Beamer…**.
-2. Escribe o pega código fuente de Beamer a la izquierda: un documento completo o solo algunos frames. Las diapositivas aparecen a la derecha mientras escribes. **Start from an example** (empezar con un ejemplo) rellena una charla corta para probar.
-3. Haz clic en un frame para dejarlo fuera, o en **Select none** (no seleccionar ninguno) y elige los que quieras.
-4. Haz clic en **Add slides** (añadir diapositivas). Se insertan después de la diapositiva en la que estás.
+1. Elige **Archivo › Importar › LaTeX Beamer…**.
+2. Escribe o pega código fuente de Beamer a la izquierda: un documento completo o solo algunos frames. Las diapositivas aparecen a la derecha mientras escribes. **Empezar con un ejemplo** rellena una charla corta para probar.
+3. Haz clic en un frame para dejarlo fuera, o en **No seleccionar nada** y elige los que quieras.
+4. Haz clic en **Añadir diapositivas**. Se insertan después de la diapositiva en la que estás.
 
 ## Empezar una presentación nueva
 
-En el panel principal, haz clic en **From Beamer**. Es la misma ventana; **Create presentation** crea una presentación con el nombre del `\title` de la charla y la forma de su `aspectratio` (cámbiala en **Size**).
+En el panel principal, haz clic en **Desde Beamer**. Es la misma ventana; **Crear presentación** crea una presentación con el nombre del `\title` de la charla y la forma de su `aspectratio` (cámbiala en **Tamaño**).
 
 ## Un proyecto completo
 
-Suelta el `.tex` principal en la ventana, o el `.zip` del proyecto tal como lo descarga Overleaf (**Menu → Download → Source**), o haz clic en **Choose files** (elegir archivos). Con él llegan:
+Suelta el `.tex` principal en la ventana, o el `.zip` del proyecto tal como lo descarga Overleaf (**Menu → Download → Source**), o haz clic en **Elegir archivos**. Con él llegan:
 
 - las figuras que nombra `\includegraphics`, buscadas como las busca LaTeX, también en las carpetas de `\graphicspath`. Las figuras en PDF se dibujan como imágenes. Se suben cuando añades las diapositivas.
 - los archivos que traen `\input` e `\include`.
@@ -52,22 +52,22 @@ El texto conserva el tamaño que tenía en el frame, y un frame con demasiado co
 
 ## Pasos
 
-En **Steps** (pasos), elige cómo se traducen `\pause` y las especificaciones de overlay como `<2->`:
+En **Pasos**, elige cómo se traducen `\pause` y las especificaciones de overlay como `<2->`:
 
-- **Build up each slide** (armar cada diapositiva): las partes aparecen un paso a la vez, como fragmentos. Un frame cuyas partes también desaparecen (`\only`, `\alt`, `<1-2>`) se convierte en una diapositiva por paso, como Beamer crea páginas.
-- **A slide per step** (una diapositiva por paso): cada frame con pasos se convierte en una diapositiva por paso.
-- **Final step only** (solo el último paso): cada frame tal como lo muestra su último paso.
+- **Construir cada diapositiva**: las partes aparecen un paso a la vez, como fragmentos. Un frame cuyas partes también desaparecen (`\only`, `\alt`, `<1-2>`) se convierte en una diapositiva por paso, como Beamer crea páginas.
+- **Una diapositiva por paso**: cada frame con pasos se convierte en una diapositiva por paso.
+- **Solo el último paso**: cada frame tal como lo muestra su último paso.
 
 ## Estilo
 
-**Light** es el de Beamer: una diapositiva blanca con títulos y viñetas en su azul, o en los colores propios del código fuente, tomados de `\setbeamercolor{structure}`. **Dark** va bien con las diapositivas oscuras de Parallax. Al añadir a una presentación, empieza con el que va bien con la diapositiva en la que estás.
+**Claro** es el de Beamer: una diapositiva blanca con títulos y viñetas en su azul, o en los colores propios del código fuente, tomados de `\setbeamercolor{structure}`. **Oscuro** va bien con las diapositivas oscuras de Parallax. Al añadir a una presentación, empieza con el que va bien con la diapositiva en la que estás.
 
 ## Qué no se conserva
 
 Todo lo que la ventana no puede traer aparece en una lista arriba de las diapositivas, con los frames donde está.
 
 - Los temas de Beamer: sus encabezados, pies y navegación. Solo se conservan sus colores.
-- `\ref` y `\eqref`, que se muestran como “?”.
+- `\ref` y `\eqref`, que se muestran como «?».
 - Las figuras EPS: conviértelas antes a PDF o PNG.
 - Los comandos de paquetes que Parallax no conoce conservan su texto y se mencionan en la lista.
 - Las figuras que no están entre los archivos se muestran como cuadros con su nombre. Suéltalas para completarlas.

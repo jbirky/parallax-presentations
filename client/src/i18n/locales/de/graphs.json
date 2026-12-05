@@ -56,7 +56,7 @@
     "allAtOnce": "Alles auf einmal",
     "byTask": "Nach Aufgabe",
     "bySection": "Nach Abschnitt",
-    "allAtOnceDesc": "Das ganze Diagramm ist zu sehen, wenn die Folie öffnet.",
+    "allAtOnceDesc": "Das ganze Diagramm ist zu sehen, wenn sich die Folie öffnet.",
     "byTaskDesc": {
       "one": "{count} Schritt: Die Balken jeder Aufgabe wachsen per Klick herein, in der geschriebenen Reihenfolge.",
       "other": "{count} Schritte: Die Balken jeder Aufgabe wachsen per Klick herein, in der geschriebenen Reihenfolge."
@@ -140,12 +140,12 @@
     "copyFailed": "Kopieren fehlgeschlagen: {message}",
     "previewHint": "→ oder Leertaste geht zum nächsten Schritt, ← zurück, Esc zurück zum Bearbeiten.",
     "pieHint": {
-      "one": "{count} Stück. Füge Zellen aus einer Tabellenkalkulation ein oder tippe sie mit Kommas.",
-      "other": "{count} Stücke. Füge Zellen aus einer Tabellenkalkulation ein oder tippe sie mit Kommas."
+      "one": "{count} Segment. Füge Zellen aus einer Tabellenkalkulation ein oder tippe sie mit Kommas.",
+      "other": "{count} Segmente. Füge Zellen aus einer Tabellenkalkulation ein oder tippe sie mit Kommas."
     },
     "pieHintFirst": {
-      "one": "{count} Stück, aus der ersten Zahlenspalte ({name}). Füge Zellen aus einer Tabellenkalkulation ein oder tippe sie mit Kommas.",
-      "other": "{count} Stücke, aus der ersten Zahlenspalte ({name}). Füge Zellen aus einer Tabellenkalkulation ein oder tippe sie mit Kommas."
+      "one": "{count} Segment, aus der ersten Zahlenspalte ({name}). Füge Zellen aus einer Tabellenkalkulation ein oder tippe sie mit Kommas.",
+      "other": "{count} Segmente, aus der ersten Zahlenspalte ({name}). Füge Zellen aus einer Tabellenkalkulation ein oder tippe sie mit Kommas."
     },
     "waterfallHint": {
       "one": "Ein Startwert und {count} Zeile danach. Füge Zellen aus einer Tabellenkalkulation ein oder tippe sie mit Kommas.",
@@ -169,7 +169,7 @@
       "other": "{count} Reihen"
     },
     "allAtOnce": "Alles auf einmal",
-    "bySlice": "Nach Stück",
+    "bySlice": "Nach Segment",
     "byBar": "Nach Balken",
     "pointByPoint": "Punkt für Punkt",
     "byCategory": "Nach Kategorie",
@@ -214,12 +214,12 @@
         "Zunahmen, Abnahmen und Summen"
       ],
       "pie": [
-        "Die Kopfzeile: der Name der Stücke, dann der Name der Werte",
-        "Ein Stück: sein Name, dann sein Wert",
+        "Die Kopfzeile: der Name der Segmente, dann der Name der Werte",
+        "Ein Segment: sein Name, dann sein Wert",
         "Anführungszeichen um einen Namen mit Komma",
         "Ein Titel darüber",
         "Wie Zahlen erscheinen: 0%, 0.0 kg, $0.00",
-        "Die Farben der Stücke, der Reihe nach"
+        "Die Farben der Segmente, der Reihe nach"
       ]
     },
     "syntaxNote": "Einstellungszeilen stehen über der Kopfzeile. Aus einer Tabellenkalkulation eingefügte Zellen sind durch Tabs getrennt, was genauso funktioniert wie Kommas.",
@@ -231,7 +231,7 @@
     "forDark": "Für dunkle Folie",
     "forLight": "Für helle Folie",
     "colorsHint": {
-      "pie": "Eine <c>{keyword}</c>-Zeile in den Daten legt eigene Farben der Stücke fest.",
+      "pie": "Eine <c>{keyword}</c>-Zeile in den Daten legt eigene Farben der Segmente fest.",
       "line": "Eine <c>{keyword}</c>-Zeile in den Daten legt eigene Farben der Linien fest.",
       "waterfall": "Eine <c>{keyword}</c>-Zeile in den Daten legt eigene Farben für Zunahmen, Abnahmen und Summen fest.",
       "bar": "Eine <c>{keyword}</c>-Zeile in den Daten legt eigene Farben der Reihen fest."
@@ -258,21 +258,21 @@
     "noValuesHint": "Nur die Linien, an der Achse abgelesen.",
     "area": "Fläche unter den Linien füllen",
     "keyLines": "Eine Legende der Linien",
-    "slices": "Stücke",
+    "slices": "Segmente",
     "labels": "Beschriftungen",
     "percent": "Prozent",
     "value": "Wert",
     "noLabels": "Keine",
-    "labelsHint": "In jedem Stück gezeigt, das breit genug dafür ist.",
+    "labelsHint": "In jedem Segment gezeigt, das breit genug dafür ist.",
     "donut": "Ein Ring, mit der Summe in der Mitte",
-    "keySlices": "Eine Legende, mit Wert und Anteil jedes Stücks",
+    "keySlices": "Eine Legende, mit Wert und Anteil jedes Segments",
     "steps": "Schritte",
     "build": "Aufbau",
-    "allAtOnceDesc": "Das ganze Diagramm ist zu sehen, wenn die Folie öffnet.",
+    "allAtOnceDesc": "Das ganze Diagramm ist zu sehen, wenn sich die Folie öffnet.",
     "stepsDesc": {
       "pie": {
-        "one": "{count} Schritt: Jedes Stück öffnet sich per Klick, in der geschriebenen Reihenfolge.",
-        "other": "{count} Schritte: Jedes Stück öffnet sich per Klick, in der geschriebenen Reihenfolge."
+        "one": "{count} Schritt: Jedes Segment öffnet sich per Klick, in der geschriebenen Reihenfolge.",
+        "other": "{count} Schritte: Jedes Segment öffnet sich per Klick, in der geschriebenen Reihenfolge."
       },
       "lineSeries": {
         "one": "{count} Schritt: Jede Linie zeichnet sich per Klick, in der geschriebenen Reihenfolge.",
@@ -580,7 +580,7 @@
     "lookWords": ", mit geänderten Texten",
     "axesRead": "Die gelesenen Achsen",
     "dragBox": "Zieh über die Abbildung, um einen Bereich einzurahmen",
-    "clickAnnotate": "Klick auf einen Punkt der Abbildung, um ihn zu annotieren",
+    "clickAnnotate": "Klick auf einen Punkt der Abbildung, um ihn zu beschriften",
     "axisRange": "{scale}, {from} bis {to}",
     "namedTicks": {
       "one": "{count} benannter Teilstrich",
@@ -616,7 +616,7 @@
     "mathPlain": "Mathe ({math}) wird als einfacher Text gezeichnet.",
     "drawnIn": "Gezeichnet in {font}.",
     "drawnInNot": "Gezeichnet in {font}, nicht {was}.",
-    "annotations": "Annotationen",
+    "annotations": "Anmerkungen",
     "clickArrow": "Klick auf einen Punkt der Abbildung: Text mit einem Pfeil dorthin",
     "clickRing": "Klick auf einen Punkt der Abbildung: ein Ring darum",
     "dragBoxStatus": "Zieh über die Abbildung, um einen Bereich einzurahmen.",
@@ -624,10 +624,10 @@
     "itsWords": "Sein Text",
     "itsWordsOptional": "Sein Text (oder keiner)",
     "noteWords": "{kind}: Text",
-    "removeNote": "Annotation entfernen",
+    "removeNote": "Anmerkung entfernen",
     "removeIt": "Entfernen",
-    "dragHint": "Zieh den Text einer Annotation über die Abbildung, um ihn zu verschieben. Auf der Folie sind es Text, Pfeile und Formen in der Gruppe der Abbildung.",
-    "notes": "Anmerkungen",
+    "dragHint": "Zieh den Text einer Anmerkung über die Abbildung, um ihn zu verschieben. Auf der Folie sind es Text, Pfeile und Formen in der Gruppe der Abbildung.",
+    "notes": "Hinweise",
     "footerReopen": "Die Abbildung bleibt an ihrem Platz auf der Folie. Eine ausgelassene Ebene wird aus ihr entfernt und lässt sich hier zurückholen.",
     "footerFigure": "Die Abbildung wird in {format}-Bilder zerlegt, in einer Gruppe gestapelt, und die Datei wird mit ihnen gespeichert, damit sich die Ebenen später ändern lassen (Rechtsklick auf die Abbildung). {panels}Der Legendeneintrag jeder Ebene erscheint und verschwindet mit ihr, und der Rahmen der Legende ist zu sehen, solange irgendein Eintrag es ist; eine ausgelassene Ebene wird samt Eintrag aus der Abbildung entfernt.",
     "footerPanels": "Jedes Panel erscheint und verschwindet als Ganzes, und eine Ebene ist nur zu sehen, solange ihr Panel es ist.",
@@ -691,7 +691,7 @@
     },
     "overlays": {
       "equilibria": "Gleichgewichte, klassifiziert",
-      "separatrices": "Separatrizen der Sattel",
+      "separatrices": "Separatrizen der Sattelpunkte",
       "nullclines": "Nullklinen (x′ = 0, y′ = 0)",
       "traceDet": "Spur-Determinanten-Ebene"
     },
@@ -723,7 +723,7 @@
     "stays": "Bleibt",
     "atStep": "Bei Schritt {n}",
     "loadingRows": "Zeilen werden geladen…",
-    "sampleAnswers": "Beispielantworten, bis die Umfrage bei Live präsentieren läuft",
+    "sampleAnswers": "Beispielantworten, bis die Umfrage beim Live-Präsentieren läuft",
     "rowsOf": "{n} von {total} Zeilen",
     "rows": "{n} Zeilen",
     "coloredBy": "Gefärbt nach {column}",
@@ -798,7 +798,7 @@
     "step": "Schrittweite",
     "any": "Beliebig",
     "speed": "Tempo",
-    "play": "Abspielen, wenn die Folie öffnet",
+    "play": "Abspielen, wenn sich die Folie öffnet",
     "hideSlider": "Blende ihn aus (das Auge), damit er nicht bei den Schiebereglern der Folie erscheint.",
     "drawAs": "Zeichnen als",
     "fieldDraw": {

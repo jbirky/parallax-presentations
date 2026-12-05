@@ -95,7 +95,7 @@
     "onlyEmail": "alleen {email}",
     "anyone": "iedereen met de link",
     "neverExpires": "verloopt nooit",
-    "expires": "verloopt {date}",
+    "expires": "verloopt op {date}",
     "revoke": "Intrekken",
     "leave": "Team verlaten",
     "leaveConfirm": "{team} verlaten? Je hebt een nieuwe uitnodiging nodig om terug te komen."

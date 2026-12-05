@@ -67,7 +67,7 @@
       "one": "Die {count} Präsentation, die du in Teams erstellt hast, bleibt bei ihrem Team und geht an den Eigentümer des Teams über.",
       "other": "Die {count} Präsentationen, die du in Teams erstellt hast, bleiben bei ihren Teams und gehen an den Eigentümer des jeweiligen Teams über."
     },
-    "linksOff": "Freigabelinks, KI-Mitarbeiter-Links und KI-Tokens werden sofort abgeschaltet. Backups laufen innerhalb eines Jahres aus.",
+    "linksOff": "Freigabelinks, KI-Mitbearbeiter-Links und KI-Tokens werden sofort abgeschaltet. Backups laufen innerhalb eines Jahres aus.",
     "typeToConfirm": "Gib <b>{email}</b> ein, um zu bestätigen",
     "emailLabel": "Deine E-Mail-Adresse",
     "confirmDelete": "Mein Konto in {days} Tagen löschen",
@@ -76,7 +76,7 @@
   "aiTokens": {
     "title": "KI-Zugriff",
     "close": "Schließen",
-    "intro": "KI-Agenten arbeiten hier in deinem Konto mit deinen Rechten: Sie listen deine Präsentationen auf, erstellen neue und ändern live die, die du bearbeiten darfst. Vor jeder Sitzung wird eine Version gespeichert, sodass du ihre Änderungen in History rückgängig machen kannst. Um eine einzelne Präsentation mit einer KI-Chat-App zu teilen, nimm stattdessen ihren KI-Mitarbeiter-Link.",
+    "intro": "KI-Agenten arbeiten hier in deinem Konto mit deinen Rechten: Sie listen deine Präsentationen auf, erstellen neue und ändern live die, die du bearbeiten darfst. Vor jeder Sitzung wird eine Version gespeichert, sodass du ihre Änderungen im Versionsverlauf rückgängig machen kannst. Um eine einzelne Präsentation mit einer KI-Chat-App zu teilen, nimm stattdessen ihren KI-Mitbearbeiter-Link.",
     "connectedApps": "Verbundene Apps",
     "signInIntro": "Apps melden sich ohne Token bei Parallax an:",
     "signInClaude": "Claude mit dem Parallax-Plugin (füge in claude.ai oder Claude Code den Marketplace <code>{repo}</code> hinzu) und",
@@ -191,8 +191,8 @@
     "close": "Schließen",
     "crashTitle": "Die App wurde mit einem Fehler beendet",
     "needTitle": "Beschreib in ein paar Worten, was schiefgelaufen ist.",
-    "sent": "Es ist Meldung #{id}. Wir lesen jede.",
-    "sentReply": "Es ist Meldung #{id}. Wir lesen jede und antworten dir eventuell per E-Mail.",
+    "sent": "Das ist Meldung #{id}. Wir lesen jede.",
+    "sentReply": "Das ist Meldung #{id}. Wir lesen jede und antworten dir eventuell per E-Mail.",
     "urgent": "Wenn es dringend ist, schreib an <link>{email}</link>.",
     "done": "Fertig",
     "errorAttached": "Der Fehler ist angehängt:",

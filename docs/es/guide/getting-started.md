@@ -13,7 +13,7 @@ Lo que lo distingue:
 - **Matemáticas y LaTeX**: matemáticas en línea en cualquier texto, bloques de LaTeX y TikZ, una paleta de ecuaciones y diapositivas a partir de un archivo de LaTeX Beamer.
 - **Figuras en vivo**: gráficas dibujadas a partir de tus datos, que pueden armarse paso a paso, y diagramas de circuitos, diagramas de Feynman, lógica, diagramas de cuerpo libre, moléculas y más.
 - **Citas**: cita desde un archivo BibTeX o desde Zotero, y la diapositiva de referencias se crea sola.
-- **Interacción**: animaciones, acciones al hacer clic y al pasar el cursor, HTML insertado y plugins.
+- **Interacción**: animaciones, acciones al hacer clic y al pasar el puntero, HTML insertado y plugins.
 - **Presentar**: notas del orador, un cronómetro para ensayar, dibujo sobre las diapositivas y exportación a HTML, PDF o PowerPoint.
 - **Trabajo en equipo**: edita con otras personas al mismo tiempo, o deja que un asistente de IA como Claude trabaje contigo en la presentación.
 
@@ -28,11 +28,11 @@ Ambos usan el mismo editor. [Planes y facturación](./billing.md) explica lo que
 
 ## Tu primera diapositiva
 
-1. En tu página de presentaciones, haz clic en **New Presentation** (nueva presentación) y elige un tema o una plantilla, o empieza en blanco.
+1. En tu página de presentaciones, haz clic en **Nueva presentación** y elige un tema o una plantilla, o empieza en blanco.
 2. Haz clic en el título de la primera diapositiva y escribe.
 3. Usa la barra de herramientas para cambiar la fuente, el tamaño o el color. Pulsa `Escape` cuando termines.
 4. Pulsa `Ctrl+M` (`⌘M` en Mac) para añadir una diapositiva después de esta.
-5. Haz clic en **Present** (presentar), arriba a la derecha, para verla como la verá tu público.
+5. Haz clic en **Presentar**, arriba a la derecha, para verla como la verá tu público.
 
 [Tu primera presentación](../tutorials/first-presentation.md) va de una presentación en blanco a un archivo exportado, paso a paso.
 

@@ -2,13 +2,13 @@
 source: d56f7f2d666d
 ---
 
-# Esbozar una charla
+# Esquematizar una charla
 
 El esquema es un lugar para planear una charla: una lista de tus diapositivas, cada una con notas debajo sobre para qué sirve y qué vas a decir. Las notas son solo tuyas y se quedan en el esquema. Nunca cambian una diapositiva y no se ven al presentar, ni siquiera en las notas del orador. Puedes escribir libremente sin mover nada en las diapositivas.
 
 ## Abrir el esquema
 
-Arriba del panel izquierdo, cambia de **Slides** (diapositivas) a **Outline** (esquema). Vuelve de la misma forma. El panel que elegiste se recuerda en este navegador.
+Arriba del panel izquierdo, cambia de **Diapositivas** a **Esquema**. Vuelve de la misma forma. El panel que elegiste se recuerda en este navegador.
 
 Al hacer clic en una línea, su diapositiva se muestra en el lienzo.
 
@@ -33,7 +33,7 @@ Una diapositiva que aún no tiene notas tiene una línea vacía debajo de su tí
 | **↑ ↓** | Se mueve entre las líneas. |
 | **Ctrl+Z** | Deshace, como en cualquier parte del editor. **Ctrl+Shift+Z** rehace. |
 
-Las diapositivas que añade el esquema están en blanco, sin cuadro de texto ni nada más, en la sección, la columna y con el fondo de la diapositiva anterior. El esquema solo elimina una diapositiva que sigue en blanco: sin nada en ella y sin notas ni notas del orador. Para eliminar cualquier otra diapositiva, usa el panel Slides.
+Las diapositivas que añade el esquema están en blanco, sin cuadro de texto ni nada más, en la sección, la columna y con el fondo de la diapositiva anterior. El esquema solo elimina una diapositiva que sigue en blanco: sin nada en ella y sin notas ni notas del orador. Para eliminar cualquier otra diapositiva, usa el panel Diapositivas.
 
 ## Planear el tiempo
 

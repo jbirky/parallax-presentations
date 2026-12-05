@@ -161,8 +161,8 @@
         "more": [
           "Jede MCP-App: Claude, ChatGPT oder dein eigener Agent",
           "Nur Copilot oder Gemini",
-          "Nur Canvas eigene KI",
-          "Nur Gammas eigene KI",
+          "Nur die eigene KI von Canva",
+          "Nur die eigene KI von Gamma",
           "Jede KI kann den LaTeX-Quelltext schreiben",
           "Jede KI kann den Code schreiben"
         ]
@@ -201,7 +201,7 @@
         ]
       },
       "interactive": {
-        "name": "Interaktive Graphen und Diagramme",
+        "name": "Interaktive Graphen und Schaubilder",
         "more": [
           "Eingebaut",
           "",
@@ -263,8 +263,8 @@
     },
     "link": {
       "name": "Eine Präsentation, in einem Chat",
-      "note": "Teilen › KI-Mitarbeiter-Link… gibt einer Chat-App eine Präsentation, an der sie mit dir arbeitet, ganz ohne Token.",
-      "link": "KI-Mitarbeiter-Links"
+      "note": "Teilen › KI-Mitbearbeiter-Link… gibt einer Chat-App eine Präsentation, an der sie mit dir arbeitet, ganz ohne Token.",
+      "link": "KI-Mitbearbeiter-Links"
     },
     "pluginLabel": "Plugin",
     "pluginNote": "Installiere das Plugin-Paket mit eigenen Skills zum Erstellen von Parallax-Präsentationen.",
@@ -298,17 +298,17 @@
         "5 bearbeitbare Präsentationen; ältere nur lesbar",
         "250 MB Speicherplatz",
         "1 Live-Datensatz, täglich aktualisiert",
-        "1 Mitarbeiter pro Präsentation"
+        "1 Mitbearbeiter pro Präsentation"
       ]
     },
     "pro": {
       "name": "Pro",
-      "note": "pro Monat, oder $8 bei jährlicher Abrechnung. Studierende und Lehrkräfte: $5, oder $4 jährlich",
+      "note": "pro Monat oder $8 bei jährlicher Abrechnung. Studierende und Lehrkräfte: $5 oder $4 jährlich",
       "items": [
         "Unbegrenzt viele Präsentationen",
         "10 GB Speicherplatz",
         "25 Live-Datensätze, stündlich aktualisiert",
-        "Unbegrenzt viele Mitarbeiter"
+        "Unbegrenzt viele Mitbearbeiter"
       ]
     },
     "team": {
@@ -319,7 +319,7 @@
         "Gemeinsame Ordner und Rollen",
         "25 GB pro Platz, gebündelt",
         "100 Live-Datensätze, gemeinsam genutzt",
-        "Unbegrenzt viele Mitarbeiter",
+        "Unbegrenzt viele Mitbearbeiter",
         "Team-Designs, Schriften, Daten und Vorlagen"
       ]
     },
@@ -408,7 +408,7 @@
       "name": "matplotlib-Abbildungen",
       "short": "Deine Plots, Ebene für Ebene",
       "title": "Deine matplotlib-Abbildungen, Ebene für Ebene",
-      "lede": "Zieh eine Abbildung, die du aus matplotlib als PDF oder SVG gespeichert hast, auf eine Folie. Klick sie mit rechts an und wähle Edit figure layers…: Parallax findet jede Datenreihe, ihre Fehlerbalken und ihren Legendeneintrag, in jedem Panel, und du wählst, in welchem Schritt jede erscheint. Die Abbildung bleibt genau so, wie matplotlib sie gezeichnet hat, oder wird zu einem Parallax-Graphen ihrer Daten.",
+      "lede": "Zieh eine Abbildung, die du aus matplotlib als PDF oder SVG gespeichert hast, auf eine Folie. Klicke sie mit der rechten Maustaste an und wähle Abbildungsebenen bearbeiten…: Parallax findet jede Datenreihe, ihre Fehlerbalken und ihren Legendeneintrag, in jedem Panel, und du wählst, in welchem Schritt jede erscheint. Die Abbildung bleibt genau so, wie matplotlib sie gezeichnet hat, oder wird zu einem Parallax-Graphen ihrer Daten.",
       "facts": [
         [
           "1. Ablegen",
@@ -416,7 +416,7 @@
         ],
         [
           "2. Rechtsklick",
-          "Edit figure layers…"
+          "Abbildungsebenen bearbeiten…"
         ],
         [
           "3. Schritte",
@@ -491,7 +491,7 @@
       "facts": [
         [
           "Push",
-          "Sync › GitHub…, eine Commit-Nachricht, Push"
+          "Sync › GitHub…, eine Commit-Nachricht, Zu GitHub pushen"
         ],
         [
           "Verlauf",
@@ -507,8 +507,8 @@
       ]
     },
     "ai": {
-      "name": "KI-Mitarbeiter",
-      "short": "Claude oder ChatGPT bearbeitet mit dir",
+      "name": "KI-Mitbearbeiter",
+      "short": "Claude oder ChatGPT arbeitet neben dir mit",
       "title": "Hol Claude oder ChatGPT in die Präsentation",
       "lede": "Erstelle einen Link für eine Präsentation und füge ihn in deine KI-Chat-App ein. Die KI liest die Folien, fügt welche hinzu und ändert sie, während du zusiehst, und erscheint im Editor neben den Leuten, die daran arbeiten. Sie kann sich ihre Folien ansehen, um sie zu prüfen, und vor jeder Sitzung wird eine Version gespeichert, sodass du eine Sitzung mit einem Klick rückgängig machst.",
       "chatLabel": "Ein Gespräch in einer KI-Chat-App",
@@ -520,7 +520,7 @@
       "deckTitle": "Ein interaktiver JSXGraph-Plot von der KI, eine Live-Präsentation in Parallax",
       "caption": "Live: Zieh die Regler für a und b",
       "links": [
-        "KI-Mitarbeiter-Links",
+        "KI-Mitbearbeiter-Links",
         "KI-Agenten in Claude Code",
         "Funktioniert mit Claude, ChatGPT und anderen Apps, die sich mit MCP-Servern verbinden"
       ]
@@ -534,7 +534,7 @@
       "text": "Gliedere jede Folie mit Notizen und den Minuten, die sie bekommt. Die Notizen bleiben in der Gliederung und ändern nie eine Folie.",
       "tool": "Gliederung",
       "headTitle": "Plane den Vortrag, bevor du ihn baust",
-      "intro": "Schalte oben im linken Bereich von Slides auf Outline um. Jede Folie ist eine Zeile mit ihrem Titel, deinen Notizen darunter und den Minuten, die sie bekommt; die Gliederung zählt sie zusammen und vergleicht sie mit der Länge des Vortrags. Die Notizen gehören nur dir: Sie ändern nie eine Folie und sind beim Präsentieren nicht zu sehen. Probier’s aus: Ändere die Minuten, oder tipp eine Notiz und drück Enter für die nächste."
+      "intro": "Schalte oben im linken Bereich von Folien auf Gliederung um. Jede Folie ist eine Zeile mit ihrem Titel, deinen Notizen darunter und den Minuten, die sie bekommt; die Gliederung zählt sie zusammen und vergleicht sie mit der Länge des Vortrags. Die Notizen gehören nur dir: Sie ändern nie eine Folie und sind beim Präsentieren nicht zu sehen. Probier’s aus: Ändere die Minuten oder tipp eine Notiz und drück Enter für die nächste."
     },
     "build": {
       "title": "Bauen",
@@ -545,24 +545,24 @@
     },
     "rehearse": {
       "title": "Proben",
-      "text": "Practice Talk misst jede Folie an deinem Plan und zeigt, wo du überziehst.",
-      "tool": "Practice Talk",
+      "text": "Vortrag üben misst jede Folie an deinem Plan und zeigt, wo du überziehst.",
+      "tool": "Vortrag üben",
       "headTitle": "Miss jede Folie an deinem Plan",
-      "intro": "Wähle Present ▾ › Practice Talk, und deine Präsentation öffnet sich mit einem Timer: die Zeit der Folie gegenüber den geplanten Minuten, die Zeit des Vortrags gegenüber seiner Länge, und ob du dem Plan voraus bist oder hinterherhängst. Am Ende siehst du den Durchlauf Folie für Folie und planst den nächsten danach."
+      "intro": "Wähle Präsentieren ▾ › Vortrag üben, und deine Präsentation öffnet sich mit einem Timer: die Zeit der Folie gegenüber den geplanten Minuten, die Zeit des Vortrags gegenüber seiner Länge, und ob du dem Plan voraus bist oder hinterherhängst. Am Ende siehst du den Durchlauf Folie für Folie und planst den nächsten danach."
     },
     "present": {
       "title": "Präsentieren",
       "text": "Sprechernotizen, Zeichnen auf Folien und ein Live-Link, dem dein Publikum auf eigenen Bildschirmen folgen kann.",
       "tool": "Referentenansicht",
       "headTitle": "Präsentiere mit deinen Notizen, einem Stift und einem Link für den Saal",
-      "intro": "Present öffnet die Präsentation in einem eigenen Fenster. Drück <kbd>S</kbd> für die Referentenansicht: deine Notizen, ein Timer und die nächste Folie. Drück <kbd>D</kbd>, um mit Stift, Textmarker oder Laserpointer zu zeichnen; die Tinte bleibt auf ihrer Folie, und jede Präsentation behält ihre eigene. Present ▾ › Live Present gibt dir einen Link: Das Publikum steigt auf deiner Folie ein und kann alles ansehen, was du schon gezeigt hast, aber nicht vorblättern. Probier’s aus: Zeichne auf die Folie, blättere weiter und schau aufs Handy."
+      "intro": "Präsentieren öffnet die Präsentation in einem eigenen Fenster. Drück <kbd>S</kbd> für die Referentenansicht: deine Notizen, ein Timer und die nächste Folie. Drück <kbd>D</kbd>, um mit Stift, Textmarker oder Laserpointer zu zeichnen; die Tinte bleibt auf ihrer Folie, und jede Präsentation behält ihre eigene. Präsentieren ▾ › Live präsentieren gibt dir einen Link: Das Publikum steigt auf deiner Folie ein und kann alles ansehen, was du schon gezeigt hast, aber nicht vorblättern. Probier’s aus: Zeichne auf die Folie, blättere weiter und schau aufs Handy."
     },
     "share": {
       "title": "Teilen",
       "text": "Schick einen Link, exportiere als PDF oder PowerPoint, oder pushe zu GitHub und hoste auf GitHub Pages.",
       "tool": "Teilen und veröffentlichen",
       "headTitle": "Teile ihn als Link, Datei oder Website",
-      "intro": "Ein Freigabelink öffnet den Vortrag in jedem Browser, ohne Installation, und wird abgeschaltet, wann du willst. File › Export speichert ein PDF, eine PowerPoint-Datei oder HTML, das offline funktioniert. Sync › GitHub… pusht den Vortrag in ein Repository, jeder Push ein Commit, und GitHub Pages gibt ihm eine eigene Adresse."
+      "intro": "Ein Freigabelink öffnet den Vortrag in jedem Browser, ohne Installation, und wird abgeschaltet, wann du willst. Datei › Exportieren speichert ein PDF, eine PowerPoint-Datei oder HTML, das offline funktioniert. Sync › GitHub… pusht den Vortrag in ein Repository, jeder Push ein Commit, und GitHub Pages gibt ihm eine eigene Adresse."
     },
     "label": "Die Schritte eines Vortrags"
   },

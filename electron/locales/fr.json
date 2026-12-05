@@ -2,7 +2,7 @@
   "_review": ["*"],
   "file": "Fichier",
   "edit": "Édition",
-  "view": "Présentation",
+  "view": "Affichage",
   "window": "Fenêtre",
   "help": "Aide",
   "about": "À propos de Parallax",
@@ -21,12 +21,12 @@
   "zoomIn": "Zoom avant",
   "zoomOut": "Zoom arrière",
   "actualSize": "Taille réelle",
-  "fullScreen": "Plein écran",
+  "fullScreen": "Plein écran (activer/désactiver)",
   "devTools": "Outils de développement",
   "minimize": "Réduire",
   "zoom": "Zoom",
   "docs": "Documentation de Parallax",
   "report": "Signaler un problème…",
   "startupError": "Erreur au démarrage",
-  "startupFailed": "Parallax n’a pas pu démarrer : {message}"
+  "startupFailed": "Parallax n’a pas pu démarrer : {message}"
 }

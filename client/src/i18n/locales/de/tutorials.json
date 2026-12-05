@@ -33,13 +33,13 @@
     "dashboard": "Dashboard",
     "toolbar": "Werkzeugleiste",
     "doubleClickPlaceholder": "Doppelklick auf einen Platzhalter",
-    "leftPanel": "Linkes Panel",
+    "leftPanel": "Linker Bereich",
     "speakerNotes": "Notizen, unter der Folie",
     "doubleClickText": "Doppelklick auf den Text",
-    "slidesPanel": "Folien-Panel",
+    "slidesPanel": "Folienbereich",
     "github": "GitHub…",
     "thePoll": "Die Umfrage",
-    "rightPanel": "Rechtes Panel",
+    "rightPanel": "Rechter Bereich",
     "aPoll": "Eine Umfrage",
     "presentingWindow": "Das Präsentationsfenster",
     "phone": "Ein Handy",
@@ -94,7 +94,7 @@
       },
       "outline": {
         "title": "Die Minuten in der Gliederung planen",
-        "text": "Schalte das linke Panel auf Gliederung, und der Vortrag wird zu einer Liste seiner Folien. Gib jeder Folie ihre Minuten, und die Gliederung rechnet sie gegen die Länge des Vortrags auf. Die Notizen unter einer Folie gehören dir: Sie ändern die Folie nie und erscheinen nicht, wenn du präsentierst.",
+        "text": "Schalte den linken Bereich auf Gliederung um, und der Vortrag wird zu einer Liste seiner Folien. Gib jeder Folie ihre Minuten, und die Gliederung rechnet sie gegen die Länge des Vortrags auf. Die Notizen unter einer Folie gehören dir: Sie ändern die Folie nie und erscheinen nicht, wenn du präsentierst.",
         "pins": {
           "tab": "Wechselt zwischen den Folien und der Gliederung.",
           "length": "Wie lang der Vortrag ist. Der Balken füllt sich, während du die Minuten planst.",
@@ -217,7 +217,7 @@
       },
       "runs": {
         "title": "Sehen, wo es zu lang wurde",
-        "text": "Jeder Durchlauf wird beim Vortrag gespeichert: die Zeit jeder Folie gegen ihren Plan, drüber in Orange und drunter in Blau. Aus diesem Lauf planen macht die Zeiten, die du gebraucht hast, zum neuen Plan. Nur du siehst deine Durchläufe; sie werden nicht geteilt oder veröffentlicht.",
+        "text": "Jeder Durchlauf wird beim Vortrag gespeichert: die Zeit jeder Folie gegen ihren Plan, zu lang in Orange und zu kurz in Blau. Aus diesem Lauf planen macht die Zeiten, die du gebraucht hast, zum neuen Plan. Nur du siehst deine Durchläufe; sie werden nicht geteilt oder veröffentlicht.",
         "pins": {
           "table": "Geplante und geübte Zeit, Folie für Folie.",
           "use": "Macht die geübte Zeit jeder Folie zu ihren geplanten Minuten."
@@ -225,7 +225,7 @@
       },
       "share": {
         "title": "Einen Link schicken",
-        "text": "Teilen aktivieren erstellt einen Link, der den Vortrag in jedem Browser öffnet, ohne etwas zu installieren. Soll jemand stattdessen mit dir bearbeiten, lade die Person unter Teilen › Bearbeiter ein.",
+        "text": "Teilen aktivieren erstellt einen Link, der den Vortrag in jedem Browser öffnet, ohne etwas zu installieren. Soll jemand ihn stattdessen mit dir bearbeiten, lade die Person unter Teilen › Bearbeiter ein.",
         "pins": {
           "link": "Der Link. Klick darauf, um ihn zu kopieren.",
           "stop": "Schaltet den Link endgültig ab. Erneutes Teilen erstellt einen neuen."
@@ -257,7 +257,7 @@
   },
   "live-polls": {
     "title": "Dein Publikum befragen",
-    "summary": "Stell eine Frage auf eine Folie, lass den Saal bei Live präsentieren auf dem Handy antworten, gib Wörter und Fragen frei, stell die Antworten grafisch dar, spiel ein Marktspiel und behalte die Ergebnisse.",
+    "summary": "Stell eine Frage auf eine Folie, lass den Saal beim Live-Präsentieren auf dem Handy antworten, gib Wörter und Fragen frei, stell die Antworten grafisch dar, spiel ein Marktspiel und behalte die Ergebnisse.",
     "uses": [
       "Publikumsumfragen",
       "Live präsentieren",
@@ -277,7 +277,7 @@
       },
       "quiz": {
         "title": "Die Frage schreiben",
-        "text": "Klick auf die Umfrage und schreib im Panel rechts ihre Frage und ihre Antworten, 2 bis 10 davon. Hak Richtig neben einer Antwort an, um die Umfrage zum Quiz zu machen, das die richtige Antwort zeigt, wann du willst.",
+        "text": "Klick auf die Umfrage und schreib im Bereich rechts ihre Frage und ihre Antworten, 2 bis 10 davon. Hak Richtig neben einer Antwort an, um die Umfrage zum Quiz zu machen, das die richtige Antwort zeigt, wann du willst.",
         "pins": {
           "question": "Die Frage.",
           "answers": "Die Antworten. Weitere fügst du darunter hinzu.",
@@ -297,7 +297,7 @@
       },
       "branch": {
         "title": "Das Publikum entscheiden lassen, wohin es geht",
-        "text": "Erstelle die Folien, zu denen du vielleicht springst, hak dann Antworten wählen die nächste Folie an und wähle für jede Antwort eine. Bei Live präsentieren beendet der erste Klick die Abstimmung und markiert den Gewinner, der nächste geht zu dessen Folie. In einem geteilten oder exportierten Vortrag führt ein Klick auf eine Antwort dorthin.",
+        "text": "Erstelle die Folien, zu denen du vielleicht springst, hak dann Antworten wählen die nächste Folie an und wähle für jede Antwort eine. Beim Live-Präsentieren beendet der erste Klick die Abstimmung und markiert den Gewinner, der nächste geht zu dessen Folie. In einem geteilten oder exportierten Vortrag führt ein Klick auf eine Antwort dorthin.",
         "pins": {
           "check": "Macht die Antworten zur Wahl einer Folie.",
           "goes": "Die Folie, zu der jede Antwort führt.",
@@ -306,7 +306,7 @@
       },
       "start": {
         "title": "Live präsentieren starten",
-        "text": "Umfragen nehmen bei Live präsentieren Stimmen an, in der gehosteten Version von Parallax. Öffne das Menü neben Präsentieren und wähle Live präsentieren: Der Vortrag öffnet sich in einem neuen Fenster für den Beamer. Die Sitzung läuft, bis du in der roten LIVE-Leiste auf Beenden drückst.",
+        "text": "Umfragen nehmen beim Live-Präsentieren Stimmen an, in der gehosteten Version von Parallax. Öffne das Menü neben Präsentieren und wähle Live präsentieren: Der Vortrag öffnet sich in einem neuen Fenster für den Beamer. Die Sitzung läuft, bis du in der roten LIVE-Leiste auf Beenden drückst.",
         "pins": {
           "arrow": "Das Menü neben Präsentieren.",
           "live": "Startet eine Sitzung.",
@@ -335,7 +335,7 @@
       },
       "review": {
         "title": "Fragen annehmen und freigeben, was erscheint",
-        "text": "Mit Fragen & Antworten auf irgendeiner Folie können Handys ab Beginn der Sitzung Fragen stellen und die der anderen hochvoten, und die Folie listet die meistgevoteten zuerst. Prüfen in der LIVE-Leiste öffnet deine Seite für Wörter und Fragen: Scanne ihren QR-Code mit deinem eigenen Handy oder öffne sie auf einem Bildschirm, den das Publikum nicht sieht.",
+        "text": "Mit Fragen & Antworten auf irgendeiner Folie können Handys ab Beginn der Sitzung Fragen stellen und für die Fragen der anderen stimmen, und die Folie listet die mit den meisten Stimmen zuerst. Prüfen in der LIVE-Leiste öffnet deine Seite für Wörter und Fragen: Scanne ihren QR-Code mit deinem eigenen Handy oder öffne sie auf einem Bildschirm, den das Publikum nicht sieht.",
         "pins": {
           "ask": "Eine Frage von einem Handy, jederzeit geschickt.",
           "waiting": "Sie wartet, bis du sie freigibst.",
@@ -355,7 +355,7 @@
       },
       "market": {
         "title": "Einen Markt spielen",
-        "text": "Ein Marktspiel macht Handys zu Käufern, jeder mit einem privaten Wert, und Verkäufern, jeder mit privaten Kosten, und jeder schickt ein Angebot. Der erste Klick bringt sie zu einem Preis zusammen, über Angebot und Nachfrage, die ihre Gebote ergeben. Der nächste enthüllt die wahren Werte und Kosten und das Gleichgewicht, das daraus folgt.",
+        "text": "Ein Marktspiel macht Handys zu Käufern, jeder mit einem privaten Wert, und Verkäufern, jeder mit privaten Kosten, und jeder gibt ein Gebot ab. Der erste Klick bringt sie zu einem Preis zusammen, über Angebot und Nachfrage, die ihre Gebote ergeben. Der nächste enthüllt die wahren Werte und Kosten und das Gleichgewicht, das daraus folgt.",
         "pins": {
           "key": "Was jede Linie ist.",
           "price": "Der Preis, den der Markt erreicht hat.",
@@ -441,18 +441,18 @@
     ]
   },
   "collaborators": {
-    "title": "Mitarbeitende einladen",
+    "title": "Mitbearbeiter einladen",
     "summary": "Schick einen Einladungslink, bearbeitet den Vortrag gemeinsam und seht, wer wo ist, und entferne Bearbeiter, wenn ihr fertig seid. Oder gib einer KI-Chat-App einen eigenen Link.",
     "uses": [
       "Einladungslink",
       "Live-Bearbeitung",
       "Bearbeiter",
-      "KI-Mitarbeiter"
+      "KI-Mitbearbeiter"
     ],
     "steps": {
       "share-menu": {
         "title": "Die Bearbeiter öffnen",
-        "text": "Teilen, neben Präsentieren, bietet drei Wege, Leute hereinzulassen. Ein Freigabelink lässt jeden den Vortrag ansehen. Bearbeiter ist für Leute, die ihn mit dir ändern. Ein KI-Mitarbeiter-Link ist für eine KI-Chat-App.",
+        "text": "Teilen, neben Präsentieren, bietet drei Wege, Leute hereinzulassen. Ein Freigabelink lässt jeden den Vortrag ansehen. Bearbeiter ist für Leute, die ihn mit dir ändern. Ein KI-Mitbearbeiter-Link ist für eine KI-Chat-App.",
         "pins": {
           "share": "Teilen, oben rechts im Editor.",
           "editors": "Wer den Vortrag bearbeitet, und der Link, der dazu einlädt.",
@@ -461,7 +461,7 @@
       },
       "invite-link": {
         "title": "Den Einladungslink einschalten und verschicken",
-        "text": "Klick auf Einladungslink einschalten, dann auf Kopieren, und schick den Link per E-Mail oder Chat. Jeder, der ihn angemeldet öffnet, kann den Vortrag bearbeiten. Ihre Uploads zählen zu deinem Speicher, und das Löschen des Vortrags, Freigabelinks, Live-Präsentieren und GitHub bleiben bei dir.",
+        "text": "Klick auf Einladungslink einschalten, dann auf Kopieren, und schick den Link per E-Mail oder Chat. Jeder, der ihn angemeldet öffnet, kann den Vortrag bearbeiten. Deren Uploads zählen zu deinem Speicher, und das Löschen des Vortrags, Freigabelinks, Live-Präsentieren und GitHub bleiben bei dir.",
         "pins": {
           "link": "Der Einladungslink.",
           "copy": "Kopiert ihn zum Verschicken.",
@@ -493,7 +493,7 @@
           "avatars": "Wer sonst noch bearbeitet. Klick auf jemanden, um zu seiner Folie zu gehen.",
           "selected": "Was Sam ausgewählt hat, umrandet in Sams Farbe.",
           "editing": "Maya tippt in diesem Feld, also bleibt es für alle anderen gesperrt, bis Maya fertig ist.",
-          "dot": "Claude, ein KI-Mitarbeiter, bei der Arbeit an Folie 5."
+          "dot": "Claude, ein KI-Mitbearbeiter, bei der Arbeit an Folie 5."
         },
         "tip": "Rückgängig nimmt nur deine eigenen Änderungen zurück, nie die von anderen."
       },
@@ -508,7 +508,7 @@
       },
       "ai": {
         "title": "Oder eine KI einladen",
-        "text": "Mit einem KI-Mitarbeiter-Link kann eine KI-Chat-App wie Claude oder ChatGPT den Vortrag lesen und ändern, während du mit ihr sprichst: „straffe Folie 4“, „was fehlt?“. Füge den Link in der App als Connector hinzu. Die KI erscheint wie ein weiterer Bearbeiter, und vor jeder Sitzung wird eine Version gespeichert, sodass du ihre Änderungen über den Verlauf rückgängig machen kannst.",
+        "text": "Mit einem KI-Mitbearbeiter-Link kann eine KI-Chat-App wie Claude oder ChatGPT den Vortrag lesen und ändern, während du mit ihr sprichst: „straffe Folie 4“, „was fehlt?“. Füge den Link in der App als Connector hinzu. Die KI erscheint wie ein weiterer Bearbeiter, und vor jeder Sitzung wird eine Version gespeichert, sodass du ihre Änderungen über den Versionsverlauf rückgängig machen kannst.",
         "pins": {
           "name": "Der Name, unter dem sie im Editor erscheint.",
           "lasts": "Wie lange der Link funktioniert: 7, 30 oder 90 Tage oder bis du ihn widerrufst.",
@@ -518,7 +518,7 @@
     },
     "docs": [
       "Gemeinsam bearbeiten",
-      "KI-Mitarbeiter"
+      "KI-Mitbearbeiter"
     ]
   },
   "plot-import": {

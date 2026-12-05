@@ -62,7 +62,7 @@
       "Indelingen",
       "LaTeX",
       "Overzicht",
-      "Presentatorweergave"
+      "Presentatieweergave"
     ],
     "steps": {
       "new-deck": {
@@ -113,7 +113,7 @@
       },
       "present": {
         "title": "Voeg sprekersnotities toe en presenteer",
-        "text": "Typ wat je gaat zeggen in de strook onder de dia. Het pijltje naast Presenteren bevat de manieren om de presentatie te geven: volledig scherm, Presentatorweergave met je notities, Oefenpresentatie om een repetitie te timen, en Live presenteren, een link die het publiek op hun eigen scherm kan volgen.",
+        "text": "Typ wat je gaat zeggen in de strook onder de dia. Het pijltje naast Presenteren bevat de manieren om de presentatie te geven: volledig scherm, Presentatieweergave met je notities, Presentatie oefenen om een repetitie te timen, en Live presenteren, een link die het publiek op het eigen scherm kan volgen.",
         "pins": {
           "notes": "Sprekersnotities voor deze dia. Alleen jij ziet ze.",
           "presenter": "De dia in het ene venster, met je notities en een timer.",
@@ -122,8 +122,8 @@
         }
       },
       "speaker-view": {
-        "title": "Geef de presentatie vanuit de Presentatorweergave",
-        "text": "De Presentatorweergave opent een venster met de dia, je notities, een timer en de dia's die nog komen. Ga door de presentatie met de pijltjestoetsen, of met Vorige en Volgende.",
+        "title": "Geef de presentatie vanuit de Presentatieweergave",
+        "text": "De Presentatieweergave opent een venster met de dia, je notities, een timer en de dia's die nog komen. Ga door de presentatie met de pijltjestoetsen, of met Vorige en Volgende.",
         "pins": {
           "notes": "Je notities bij de dia die nu te zien is.",
           "timer": "Hoe lang je al aan het woord bent, en de knoppen om verder te gaan.",
@@ -200,7 +200,7 @@
     "title": "Oefenen, dan delen",
     "summary": "Time een repetitie tegen je planning, zie welke dia's uitliepen, en stuur de presentatie dan als link, als bestand of als site op GitHub Pages.",
     "uses": [
-      "Oefenpresentatie",
+      "Presentatie oefenen",
       "Deellink",
       "Exporteren",
       "GitHub"
@@ -208,7 +208,7 @@
     "steps": {
       "practice": {
         "title": "Time een repetitie",
-        "text": "Oefenpresentatie presenteert de presentatie met een timer op elke dia, afgezet tegen de minuten die je in het overzicht hebt gepland. Spreek hem door zoals je in de zaal zou doen, pauzeer als je wordt onderbroken, en klik aan het eind op Afronden.",
+        "text": "Presentatie oefenen speelt de presentatie af met een timer op elke dia, afgezet tegen de minuten die je in het overzicht hebt gepland. Spreek de presentatie door zoals je in de zaal zou doen, pauzeer als je wordt onderbroken, en klik aan het eind op Afronden.",
         "pins": {
           "slide": "De tijd van deze dia, tegen de minuten die ervoor gepland zijn.",
           "talk": "De presentatie tot nu toe, en hoeveel je voor of achter loopt op de planning.",
@@ -268,7 +268,7 @@
     "steps": {
       "add": {
         "title": "Voeg een peiling toe",
-        "text": "Open Invoegen in de werkbalk, kies onder Interactief voor Publiekspeiling en dan het soort dat je wilt: een peiling, een quiz, een getal raden, een beoordeling, een woordwolk, een vragenronde of een marktspel. Hij komt op de dia waar je bent, klaar om in te vullen. Een dia stelt één peiling tegelijk.",
+        "text": "Open Invoegen in de werkbalk, kies onder Interactief voor Publiekspeiling en dan het soort dat je wilt: een peiling, een quiz, een getal raden, een beoordeling, een woordwolk, een vragenronde of een marktspel. Hij komt op de dia waar je bent, klaar om in te vullen. Per dia wordt één peiling tegelijk gesteld.",
         "pins": {
           "insert": "Al het andere dat op een dia kan.",
           "poll": "Publiekspeiling, onder Interactief.",
@@ -335,7 +335,7 @@
       },
       "review": {
         "title": "Beantwoord vragen, en keur goed wat er verschijnt",
-        "text": "Met een vragenronde op een willekeurige dia kunnen telefoons vragen stellen en elkaars vragen upvoten vanaf het moment dat de sessie begint, en de dia toont de meest geupvote eerst. Beoordelen, in de LIVE-balk, opent je pagina voor woorden en vragen: scan de QR-code met je eigen telefoon, of open hem op een scherm dat het publiek niet ziet.",
+        "text": "Met een vragenronde op een willekeurige dia kunnen telefoons vragen stellen en op elkaars vragen stemmen vanaf het moment dat de sessie begint, en de dia toont de vragen met de meeste stemmen bovenaan. Beoordelen, in de LIVE-balk, opent je pagina voor woorden en vragen: scan de QR-code met je eigen telefoon, of open hem op een scherm dat het publiek niet ziet.",
         "pins": {
           "ask": "Een vraag vanaf iemands telefoon, op elk moment verstuurd.",
           "waiting": "Hij wacht tot je hem goedkeurt.",
@@ -394,7 +394,7 @@
         "title": "Begin met een thema en wijzig de kleuren",
         "text": "Klik op Thema en kies het thema dat het dichtst bij je wens ligt; hier is dat Simple. Open Kleuren aanpassen om de pagina-, tekst-, kop- en linkkleur voor deze presentatie te wijzigen. De accentkleur is nergens vanzelf te zien: die is er voor je CSS.",
         "pins": {
-          "tabs": "Kleuren, Tekst en CSS: de drie lagen van de look van een presentatie.",
+          "tabs": "Kleuren, Tekst en CSS: de drie lagen van de vormgeving van een presentatie.",
           "colors": "De eigen kleuren van deze presentatie, over die van het thema. Het pijltje ernaast zet een kleur terug.",
           "accent": "Het accent, voor CSS-regels om te gebruiken als var(--px-accent)."
         }
@@ -427,9 +427,9 @@
       },
       "save": {
         "title": "Bewaar het als thema",
-        "text": "De + naast Mijn thema's bewaart de look van de presentatie, met thema, kleuren, lettertypen, groottes en CSS, onder een naam. Klik erop in een andere presentatie om hem daar te gebruiken. Exporteren bewaart een thema als bestand om te delen; Importeren haalt er een binnen.",
+        "text": "De + naast Mijn thema's bewaart de vormgeving van de presentatie, met thema, kleuren, lettertypen, groottes en CSS, onder een naam. Klik erop in een andere presentatie om hem daar te gebruiken. Exporteren bewaart een thema als bestand om te delen; Importeren haalt er een binnen.",
         "pins": {
-          "save": "Bewaart de look van deze presentatie als thema.",
+          "save": "Bewaart de vormgeving van deze presentatie als thema.",
           "saved": "Je thema, klaar voor je andere presentaties. Het vinkje toont dat deze presentatie het gebruikt.",
           "files": "Importeer een thema uit een bestand, of exporteer dat van deze presentatie."
         }
@@ -581,7 +581,7 @@
       },
       "slide": {
         "title": "Op de dia, stap voor stap",
-        "text": "De figuur komt op de dia als een groep afbeeldingen, één per laag, elk verborgen tot zijn stap. Bij openen toont de dia zoals hij begint: alleen de metingen. Het bestand wordt bij de figuur bewaard, dus je kunt lagen altijd hernoemen of hun stappen, kleuren en look wijzigen via het rechtsklikmenu van de figuur.",
+        "text": "De figuur komt op de dia als een groep afbeeldingen, één per laag, elk verborgen tot zijn stap. Bij openen toont de dia zoals hij begint: alleen de metingen. Het bestand wordt bij de figuur bewaard, dus je kunt lagen altijd hernoemen of hun stappen, kleuren en uiterlijk wijzigen via het rechtsklikmenu van de figuur.",
         "pins": {
           "figure": "De figuur: de lagen gestapeld in één groep, met de annotaties als tekst en pijlen.",
           "edit": "Opent hetzelfde venster opnieuw, om de lagen te wijzigen."
@@ -589,7 +589,7 @@
       },
       "graph": {
         "title": "Of maak een grafiek van de data",
-        "text": "Kies Grafiek van de data maken en de data van de lagen gaat naar een dataset die aan de presentatie gekoppeld is, geplot door een Parallax-grafiek in de stijl van de presentatie. Je kunt ernaar wijzen, hem een andere stijl geven en hem wijzigen zoals elke andere grafiek.",
+        "text": "Kies Een grafiek van de data maken en de data van de lagen gaat naar een dataset die aan de presentatie gekoppeld is, geplot door een Parallax-grafiek in de stijl van de presentatie. Je kunt ernaar wijzen, hem een andere stijl geven en hem wijzigen zoals elke andere grafiek.",
         "pins": {
           "mode": "Een live grafiek in plaats van de tekening van matplotlib.",
           "fidelity": "Exact: punten en staven waar het bestand ze zet. Zoals getekend: lijnen door de punten waarmee matplotlib ze tekende.",
@@ -598,7 +598,7 @@
       },
       "graph-slide": {
         "title": "Een grafiek in de stijl van de presentatie",
-        "text": "De grafiek gebruikt de lettertypen van de presentatie en de kleuren van de figuur, en de lagen komen nog steeds stap voor stap. Grafiek bewerken… wijzigt al het andere, en tijdens het presenteren kun je pannen, zoomen en over een curve bewegen om de waarden af te lezen.",
+        "text": "De grafiek gebruikt de lettertypen van de presentatie en de kleuren van de figuur, en de lagen komen nog steeds stap voor stap. Grafiek bewerken… wijzigt al het andere, en tijdens het presenteren kun je verschuiven, zoomen en een kromme aanwijzen om de waarden af te lezen.",
         "pins": {
           "graph": "Een Parallax-grafiek van de data van de figuur."
         }

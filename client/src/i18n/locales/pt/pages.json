@@ -61,7 +61,7 @@
       "email": "Ver seu endereço de e-mail",
       "offline_access": "Continuar conectado até você desativá-lo, em Acesso para IA"
     },
-    "undo": "Uma versão é salva antes de cada sessão, para você poder desfazer as alterações dele em History. Desative-o quando quiser no Parallax, em Acesso para IA.",
+    "undo": "Uma versão é salva antes de cada sessão, para você poder desfazer as alterações dele no Histórico de versões. Desative-o quando quiser no Parallax, em Acesso para IA.",
     "goingBack": "Voltando…",
     "deny": "Negar",
     "allowing": "Permitindo…",
@@ -81,12 +81,12 @@
     "loading": "Carregando…",
     "unavailable": "O modo convidado não está disponível no momento. Entre para usar o editor.",
     "signIn": "Entrar",
-    "ended": "Esta sessão de convidado terminou, e a apresentação e os uploads dela foram excluídos.",
+    "ended": "Esta sessão de convidado terminou, e a apresentação e os arquivos enviados foram excluídos.",
     "startNew": "Começar uma nova sessão de convidado",
     "tryAgain": "Tentar de novo",
     "verifyFailed": "A verificação falhou. Recarregue a página e tente de novo.",
     "title": "Experimente o editor como convidado",
-    "intro": "Não precisa de conta. Sua apresentação e seus uploads são excluídos quando você fecha esta aba, ou depois de {hours} horas sem atividade. Para guardar seu trabalho, use {path} antes de sair.",
+    "intro": "Não precisa de conta. Sua apresentação e os arquivos enviados são excluídos quando você fecha esta aba, ou depois de {hours} horas sem atividade. Para guardar seu trabalho, use {path} antes de sair.",
     "opening": "Abrindo…",
     "open": "Abrir o editor"
   }

@@ -330,7 +330,7 @@
     "rowsPathHint": "Para JSON con las filas dentro, como {example}.",
     "fromTap": "Un conjunto de datos de una consulta TAP",
     "fromUrl": "Un conjunto de datos de una URL",
-    "formIntro": "Parallax lo descarga de vez en cuando según el calendario que elijas. Cada vez que los datos cambian, guarda la nueva versión.",
+    "formIntro": "Parallax lo descarga periódicamente, con la frecuencia que elijas. Cada vez que los datos cambian, guarda la nueva versión.",
     "allowance": {
       "one": "{used} de {count} conjunto de datos en vivo usado en el plan {plan}.",
       "other": "{used} de {count} conjuntos de datos en vivo usados en el plan {plan}."

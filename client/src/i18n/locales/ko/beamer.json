@@ -22,7 +22,7 @@
     "layout": "슬라이드를 배치할 수 없습니다: {error}"
   },
   "busy": {
-    "uploading": "그림 업로드 중 ({total}개 중 {n}개)…",
+    "uploading": "그림 업로드 중({total}개 중 {n}개)…",
     "making": "프레젠테이션을 만드는 중…",
     "adding": "슬라이드를 추가하는 중…",
     "readingFigures": "그림을 읽는 중…"
@@ -51,7 +51,7 @@
     "finalOnly": "마지막 단계만",
     "size": "크기",
     "asSource": "소스와 동일",
-    "asSourceRatio": "소스와 동일 ({ratio})",
+    "asSourceRatio": "소스와 동일({ratio})",
     "selectAll": "모두 선택",
     "selectNone": "모두 선택 해제"
   },

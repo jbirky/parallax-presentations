@@ -14,8 +14,8 @@
     "deletion": {
       "subject": "Tu cuenta de Parallax se eliminará",
       "body": "Pediste eliminar tu cuenta de Parallax. La cuenta y todo lo que contiene se eliminarán el {day}.",
-      "keep": "¿Cambiaste de opinión? Inicia sesión en {url} antes de esa fecha y elige Keep my account.",
-      "download": "Hasta esa fecha, aún puedes descargarlo todo desde Your data en el menú de tu cuenta."
+      "keep": "¿Cambiaste de opinión? Inicia sesión en {url} antes de esa fecha y elige Conservar mi cuenta.",
+      "download": "Hasta esa fecha, aún puedes descargarlo todo desde Tus datos, en el menú de tu cuenta."
     },
     "teamInvite": {
       "invitedBy": "{name} te invitó",
@@ -29,7 +29,7 @@
         "viewer": "Como lector, puedes ver las presentaciones del equipo sin cambiarlas."
       },
       "until": " hasta el {day}",
-      "forWhom": "El enlace solo funciona para {email}{until}. Inicia sesión o crea una cuenta gratuita con esa dirección para aceptarla.",
+      "forWhom": "El enlace solo funciona para {email}{until}. Inicia sesión o crea una cuenta gratuita con esa dirección para aceptar la invitación.",
       "ignore": "Si no esperabas esto, puedes ignorarlo: no pasa nada a menos que abras el enlace.",
       "joinText": "Únete al equipo: {url}",
       "joinButton": "Unirte a {team}",

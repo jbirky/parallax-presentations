@@ -120,7 +120,7 @@
     "title": "Maths en ligne",
     "close": "Fermer l’éditeur de maths",
     "source": "Source LaTeX",
-    "display": "Mode display (bloc centré)",
+    "display": "Mode bloc (centré)",
     "fontSize": "Taille de police (px)"
   },
   "tabs": {
@@ -189,7 +189,7 @@
     "colors": "Couleurs",
     "forDark": "Pour fond sombre",
     "forLight": "Pour fond clair",
-    "build": "Construction",
+    "build": "Apparition",
     "allAtOnce": "Tout d’un coup"
   },
   "feynman": {
@@ -491,7 +491,7 @@
     "blur": "Flou"
   },
   "arrange": {
-    "title": "Disposition",
+    "title": "Organiser",
     "rot": "Rot.",
     "rotTitle": "Angle de rotation en degrés",
     "w": "L",

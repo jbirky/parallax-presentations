@@ -105,8 +105,8 @@
     "later": "Depois",
     "removeStep": "Remover esta etapa",
     "wrote": {
-      "one": "Escrito o início e {count} etapa.",
-      "other": "Escritos o início e {count} etapas."
+      "one": "Foram escritos o início e {count} etapa.",
+      "other": "Foram escritos o início e {count} etapas."
     },
     "buildUp": "Montar…",
     "firstStep": "Primeira etapa na etapa do slide",
@@ -492,9 +492,9 @@
     "highPlaceholder": "Muito",
     "wordsEach": "Palavras que cada pessoa pode enviar",
     "approveWords": "Aprovar palavras antes de aparecerem",
-    "reviewNote": "Na Apresentação ao vivo, <b>Moderar</b> na barra vermelha AO VIVO abre uma página que só você vê, neste computador ou no seu celular.",
+    "reviewNote": "Durante a apresentação ao vivo, <b>Moderar</b> na barra vermelha AO VIVO abre uma página que só você vê, neste computador ou no seu celular.",
     "approveQuestions": "Aprovar perguntas antes de aparecerem",
-    "qaNote": "Com uma sessão de perguntas em qualquer slide, os celulares podem enviar e votar em perguntas durante toda a Apresentação ao vivo; este slide mostra as mais votadas. Aprove-as com <b>Moderar</b> na barra vermelha AO VIVO. Só uma sessão de perguntas é usada: a primeira da apresentação.",
+    "qaNote": "Com uma sessão de perguntas em qualquer slide, os celulares podem enviar e votar em perguntas durante toda a apresentação ao vivo; este slide mostra as mais votadas. Aprove-as com <b>Moderar</b> na barra vermelha AO VIVO. Só uma sessão de perguntas é usada: a primeira da apresentação.",
     "lowestValue": "Menor valor",
     "highestValue": "Maior valor",
     "before": "Antes",
@@ -526,10 +526,10 @@
     "textSize": "Tamanho do texto",
     "firstStep": "Primeira etapa",
     "closesAt": "Fecha na etapa",
-    "liveMarket": "Na <b>Apresentação ao vivo</b> (versão na nuvem), o público responde no celular. O clique {step} fecha o mercado e mostra o preço; o clique {next} mostra os valores e custos verdadeiros. Um slide só faz a sua primeira enquete.",
-    "liveGoTo": "Na <b>Apresentação ao vivo</b> (versão na nuvem), o público responde no celular. O clique {step} fecha a votação e o clique {next} vai para o slide da resposta vencedora. Apresentado de qualquer outra forma, clicar em uma resposta vai para o slide dela. Um slide só faz a sua primeira enquete.",
-    "liveQuiz": "Na <b>Apresentação ao vivo</b> (versão na nuvem), o público responde no celular. O clique {step} fecha a votação e o clique {next} mostra a resposta. Apresentado de qualquer outra forma, o clique {step} a mostra. Um slide só faz a sua primeira enquete.",
-    "livePlain": "Na <b>Apresentação ao vivo</b> (versão na nuvem), o público responde no celular. O clique {step} fecha a votação. Apresentado de qualquer outra forma, o slide mostra a pergunta e como responder. Um slide só faz a sua primeira enquete.",
+    "liveMarket": "Com <b>Apresentar ao vivo</b> (versão na nuvem), o público responde no celular. O clique {step} fecha o mercado e mostra o preço; o clique {next} mostra os valores e custos verdadeiros. Cada slide só usa a primeira enquete que tiver.",
+    "liveGoTo": "Com <b>Apresentar ao vivo</b> (versão na nuvem), o público responde no celular. O clique {step} fecha a votação e o clique {next} vai para o slide da resposta vencedora. Apresentado de qualquer outra forma, clicar em uma resposta vai para o slide dela. Cada slide só usa a primeira enquete que tiver.",
+    "liveQuiz": "Com <b>Apresentar ao vivo</b> (versão na nuvem), o público responde no celular. O clique {step} fecha a votação e o clique {next} mostra a resposta. Apresentado de qualquer outra forma, o clique {step} a mostra. Cada slide só usa a primeira enquete que tiver.",
+    "livePlain": "Com <b>Apresentar ao vivo</b> (versão na nuvem), o público responde no celular. O clique {step} fecha a votação. Apresentado de qualquer outra forma, o slide mostra a pergunta e como responder. Cada slide só usa a primeira enquete que tiver.",
     "results": {
       "answers": {
         "one": "{count} resposta",
@@ -543,8 +543,8 @@
       },
       "noAnswers": "Nenhuma resposta.",
       "trades": {
-        "one": "{count} negociação",
-        "other": "{count} negociações"
+        "one": "{count} negócio",
+        "other": "{count} negócios"
       },
       "market": "{buyers} compradores e {sellers} vendedores · {trades}",
       "marketAt": "{buyers} compradores e {sellers} vendedores · {trades} a <b>{price}</b>",
@@ -556,7 +556,7 @@
       "withLabel": "{value} ({label})",
       "answer": "Resposta {letter}",
       "title": "Resultados das enquetes",
-      "lead": "O que seu público respondeu na Apresentação ao vivo. As sessões e suas respostas são excluídas 30 dias depois de começarem. As respostas são anônimas.",
+      "lead": "O que seu público respondeu na apresentação ao vivo. As sessões e suas respostas são excluídas 30 dias depois de começarem. As respostas são anônimas.",
       "reading": "Lendo os resultados…",
       "none": "Nenhuma sessão ao vivo desta apresentação fez uma enquete nos últimos 30 dias.",
       "sessions": "Sessões",
@@ -603,7 +603,7 @@
       "one": "{count} entrada adicionada.",
       "other": "{count} entradas adicionadas."
     },
-    "skipped": "{count} já na sua biblioteca foram ignoradas: {list}{more}.",
+    "skipped": "{count} ignoradas por já estarem na sua biblioteca: {list}{more}.",
     "skippedItem": "“{title}”",
     "skippedAs": "“{title}” (como {key})",
     "andMore": " e mais {count}",
@@ -887,7 +887,7 @@
   "tikz": {
     "loadFailed": "Não foi possível carregar o editor: {message}",
     "didntStart": "O editor não iniciou. Feche isto e tente de novo.",
-    "empty": "O diagrama está vazio. Desenhe algo, ou Cancele.",
+    "empty": "O diagrama está vazio. Desenhe algo ou clique em Cancelar.",
     "discard": "Descartar suas alterações neste diagrama?",
     "title": "Diagrama TikZ",
     "hint": "Use $$…$$ para matemática nos rótulos. Salvar coloca o diagrama no slide e mantém o código TikZ.",
@@ -931,7 +931,7 @@
     "title": "Plugins",
     "browse": "Explorar",
     "publish": "Publicar",
-    "browseIntro": "Plugins feitos por outras pessoas, cada um de um repositório do GitHub e revisado antes de ser listado. Os elementos de um plugin instalado ficam no menu Plugins. <link>Veja-os ao vivo na galeria</link>",
+    "browseIntro": "Plugins feitos por outras pessoas, cada um de um repositório do GitHub e revisado antes de ser listado. Os elementos de um plugin instalado ficam no menu Plugins. <link>Veja-os funcionando na galeria</link>",
     "search": "Pesquisar plugins",
     "noneListed": "Ainda não há plugins da comunidade listados. Publique um a partir de um repositório do GitHub.",
     "noMatch": "Nenhum plugin corresponde.",

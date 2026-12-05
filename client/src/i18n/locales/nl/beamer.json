@@ -2,7 +2,7 @@
   "_review": ["*"],
   "titleInsert": "Dia's uit LaTeX Beamer",
   "titleNew": "Nieuwe presentatie uit LaTeX Beamer",
-  "intro": "Frames worden dia's die je kunt bewerken: tekst, wiskunde, lijsten, figuren, tabellen, stappen en notities.",
+  "intro": "Frames worden dia's die je kunt bewerken: tekst, wiskunde, lijsten, figuren, tabellen, stappen en sprekersnotities.",
   "help": "Hoe Beamer wordt overgenomen",
   "close": "Sluiten",
   "defaultTitle": "Beamer-presentatie",

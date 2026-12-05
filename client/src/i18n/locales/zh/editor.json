@@ -358,7 +358,7 @@
     "textStyles": "文字样式…",
     "textStylesTitle": "每张幻灯片标题、小标题和正文的字号与字体",
     "footerAndPageNumbers": "页脚和页码…",
-    "newVerticalSection": "新建纵向分区",
+    "newVerticalSection": "新建纵向节",
     "newVerticalSectionTitle": "演示时按 ↓ 进入的一列幻灯片",
     "tools": "工具",
     "datasets": "数据集…",
@@ -413,7 +413,7 @@
   },
   "presence": {
     "alsoEditing": "同时在编辑",
-    "ai": " (AI)",
+    "ai": "（AI）",
     "onSlide": "，第 {n} 张幻灯片",
     "editing": "，正在编辑"
   },

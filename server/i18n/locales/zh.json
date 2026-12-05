@@ -14,12 +14,12 @@
     "deletion": {
       "subject": "你的 Parallax 账户将被删除",
       "body": "你已申请删除 Parallax 账户。该账户及其中的所有内容将于 {day} 删除。",
-      "keep": "改变主意了？请在此之前登录 {url}，然后选择 Keep my account。",
-      "download": "在该日期之前，你仍可通过账户菜单中的 Your data 下载全部内容。"
+      "keep": "改变主意了？请在此之前登录 {url}，然后选择“保留我的账户”。",
+      "download": "在该日期之前，你仍可通过账户菜单中的“你的数据”下载全部内容。"
     },
     "teamInvite": {
       "invitedBy": "{name} 邀请你",
-      "invited": "你收到邀请",
+      "invited": "你受邀",
       "subject": "{who}加入 Parallax 上的 {team}",
       "lead": "{who}加入 Parallax 上的 {team}。",
       "heading": "{who}加入 {team}",
@@ -38,6 +38,6 @@
   },
   "site": {
     "tagline": "为复杂概念打造的交互式幻灯片",
-    "description": "Parallax 是一款在浏览器中运行的幻灯片编辑器。在幻灯片上放置实时图表、物理和电路图、公式以及 3D 分子，并在演示时操作它们。免费开始使用，开源。"
+    "description": "Parallax 是一款在浏览器中运行的幻灯片编辑器。在幻灯片上放置可交互的图表、物理和电路图、公式以及 3D 分子，并在演示时操作它们。免费开始使用，开源。"
   }
 }

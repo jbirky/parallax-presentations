@@ -1,6 +1,6 @@
 {
   "_review": ["*"],
-  "unlimited": "Onbeperkt presentaties",
+  "unlimited": "Onbeperkt aantal presentaties",
   "editable": {
     "one": "{count} bewerkbare presentatie, oudere alleen-lezen",
     "other": "{count} bewerkbare presentaties, oudere alleen-lezen"

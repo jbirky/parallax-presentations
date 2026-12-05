@@ -15,7 +15,7 @@
     "viewer": "Betrachter"
   },
   "roleHints": {
-    "admin": "Lädt Leute ein und leitet das Team",
+    "admin": "Lädt Leute ein und verwaltet das Team",
     "member": "Belegt einen Platz",
     "viewer": "Belegt keinen Platz"
   },
@@ -57,7 +57,7 @@
     "lasts": "Gültig für",
     "days": "{count} Tage",
     "never": "Unbegrenzt",
-    "emailPlaceholder": "Ihre E-Mail, um ihnen den Link zu schicken",
+    "emailPlaceholder": "E-Mail der Person, um ihr den Link zu schicken",
     "onlyEmailPlaceholder": "Nur für diese E-Mail (freiwillig)",
     "emailLabel": "E-Mail-Adresse, an die die Einladung geht",
     "onlyEmailLabel": "Nur für diese E-Mail-Adresse",

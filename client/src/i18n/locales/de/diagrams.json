@@ -79,8 +79,8 @@
     "roundedRect": "Abgerundet",
     "circle": "Kreis",
     "diamond": "Raute",
-    "title": "Diagramm-Editor",
-    "insert": "Diagramm einfügen",
+    "title": "Schaubild-Editor",
+    "insert": "Schaubild einfügen",
     "selectMove": "Auswählen / Verschieben",
     "arrow": "Pfeil",
     "clickTarget": "Klick auf die Zielform",
@@ -392,7 +392,7 @@
     "title": "Schaltplan",
     "discardConfirm": "Deine Änderungen an dieser Schaltung verwerfen?",
     "solved": {
-      "ok": "Gelöst. Der größte Strom irgendwo ist {current}.",
+      "ok": "Gelöst. Der größte Strom beträgt {current}.",
       "empty": "Zeichne eine Schaltung, um ihren Strom zu sehen.",
       "nosource": "Füge eine Batterie oder Quelle hinzu, um den Stromfluss zu sehen.",
       "shorted": "Eine Quelle ist durch eine Leitung, einen geschlossenen Schalter oder ein Amperemeter kurzgeschlossen (hervorgehoben).",
@@ -460,8 +460,8 @@
     "autoDot": "Ein Punkt, wo sich drei oder mehr Verbindungen treffen",
     "endOfOne": "Das Ende eines Bauteils.",
     "partsMeet": {
-      "one": "{count} Bauteil trifft sich hier.",
-      "other": "{count} Bauteile treffen sich hier."
+      "one": "Hier endet {count} Bauteil.",
+      "other": "Hier treffen sich {count} Bauteile."
     },
     "at": "Bei {x}, {y} cm.",
     "voltsAt": "Bei {volts}.",
@@ -580,8 +580,8 @@
     },
     "externalLeg": "Das Ende eines äußeren Beins.",
     "endsMeet": {
-      "one": "{count} Linienende trifft sich hier.",
-      "other": "{count} Linienenden treffen sich hier."
+      "one": "Hier endet {count} Linie.",
+      "other": "Hier treffen sich {count} Linienenden."
     },
     "awayFromLines": "Abseits der Linien",
     "withFirstLine": "Mit seiner ersten Linie ({step})",
@@ -940,7 +940,7 @@
     "cartesian": "Kartesisch",
     "surroundings": "Umgebung",
     "air": "Luft",
-    "water": "Wasser (n = 1.333)",
+    "water": "Wasser (n = 1,333)",
     "rayOption": {
       "arrows": "Pfeile auf den Strahlen",
       "virtual": "Gestrichelte Linien zurück zu virtuellen Bildern",

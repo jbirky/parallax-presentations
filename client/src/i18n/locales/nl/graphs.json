@@ -133,8 +133,8 @@
       "waterfall": "Watervaldiagram",
       "pie": "Cirkeldiagram"
     },
-    "discard": "Je wijzigingen in deze grafiek verwerpen?",
-    "replaceTemplate": "Deze grafiek vervangen door het sjabloon?",
+    "discard": "Je wijzigingen in dit diagram verwerpen?",
+    "replaceTemplate": "Dit diagram vervangen door het sjabloon?",
     "copyFailed": "Kopiëren mislukt: {message}",
     "previewHint": "→ of Spatie gaat naar de volgende stap, ← gaat terug, Esc keert terug naar bewerken.",
     "pieHint": {
@@ -254,7 +254,7 @@
     "atEndsHint": "De laatste waarde van elke lijn aan het einde, met de naam als er meerdere zijn.",
     "atPointsHint": "De waarde van elk punt erboven.",
     "noValuesHint": "Alleen de lijnen, af te lezen langs de as.",
-    "area": "Arceer onder de lijnen",
+    "area": "Gebied onder de lijnen arceren",
     "keyLines": "Een legenda bij de lijnen",
     "slices": "Segmenten",
     "labels": "Labels",
@@ -266,7 +266,7 @@
     "keySlices": "Een legenda, met de waarde en het aandeel van elk segment",
     "steps": "Stappen",
     "build": "Opbouw",
-    "allAtOnceDesc": "De hele grafiek is te zien zodra de dia opent.",
+    "allAtOnceDesc": "Het hele diagram is te zien zodra de dia opent.",
     "stepsDesc": {
       "pie": {
         "one": "{count} stap: elk segment klapt open bij een klik, in de volgorde waarin ze geschreven zijn.",
@@ -294,7 +294,7 @@
       }
     },
     "fadePast": "Eerdere stappen vervagen",
-    "copyHint": "De tabel als CSV, voor een spreadsheet, of de grafiek als SVG-afbeelding."
+    "copyHint": "De tabel als CSV, voor een spreadsheet, of het diagram als SVG-afbeelding."
   },
   "live": {
     "schedule": {
@@ -381,8 +381,8 @@
       "rename": "Kolom hernoemen",
       "sort": "Sorteren",
       "group": "Groeperen en tellen",
-      "bin": "Histogrambakken",
-      "bin2d": "2D-bakken",
+      "bin": "Histogramklassen",
+      "bin2d": "2D-klassen",
       "join": "Andere dataset koppelen",
       "limit": "Eerste rijen"
     },
@@ -401,7 +401,7 @@
       "by": "op",
       "workOut": "bereken",
       "into": "in",
-      "bins": "bakken,",
+      "bins": "klassen,",
       "where": "waar",
       "theFirst": "de eerste",
       "rows": "rijen"
@@ -742,7 +742,7 @@
     "labelTitle": "Getoond bij het aanwijzen van een rij",
     "barsEnd": "Staven eindigen bij",
     "halfway": "Halverwege de volgende",
-    "barsEndTitle": "De bakgrenzen van een histogram: de kolom {column} van de stap met bakken",
+    "barsEndTitle": "De klassengrenzen van een histogram: de kolom {column} van de stap met klassen",
     "xErrors": "x-fouten",
     "xErrTitle": "± zoveel horizontaal",
     "yErrors": "y-fouten",

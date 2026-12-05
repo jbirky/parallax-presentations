@@ -26,7 +26,7 @@
       "pasted": "Collé dans un message de chat, il ouvre plutôt une page que l’IA peut lire."
     },
     "title": "Liens de collaborateur IA",
-    "intro": "Ajoutez un lien comme connecteur dans Claude, ChatGPT ou une autre app de chat IA, et l’IA pourra lire et modifier cette présentation. Ses modifications apparaissent ici au fur et à mesure, et une version est enregistrée avant chaque session : vous pouvez donc les annuler depuis l’Historique. Toute personne disposant d’un lien peut l’utiliser jusqu’à ce que vous le révoquiez.",
+    "intro": "Ajoutez un lien comme connecteur dans Claude, ChatGPT ou une autre app de chat IA, et l’IA pourra lire et modifier cette présentation. Ses modifications apparaissent ici au fur et à mesure, et une version est enregistrée avant chaque session : vous pouvez donc les annuler depuis l’historique des versions. Toute personne disposant d’un lien peut l’utiliser jusqu’à ce que vous le révoquiez.",
     "copyNow": "<b>{name}</b> : copiez le lien maintenant. Il ne sera plus affiché.",
     "linkLabel": "Lien de collaborateur IA",
     "makeAnother": "Créer un autre lien",

@@ -34,7 +34,7 @@
     "newPresentation": "Nueva presentación"
   },
   "notes": {
-    "deletion": "Tu cuenta se borrará el {date}.",
+    "deletion": "Tu cuenta se eliminará el {date}.",
     "keepAccount": "Conservar mi cuenta",
     "rewardUntil": "Tienes Pro hasta el {date}, {reason}",
     "rewardThanks": {
@@ -94,7 +94,7 @@
     "by": "Por {name}",
     "inFolder": "en {folder}",
     "lockedShared": "Supera el límite del plan de su propietario: se puede abrir y presentar, no editar",
-    "lockedOwn": "Supera el límite de tu plan: se puede abrir, presentar, compartir y copiar, no editar. Mejora tu plan o borra una presentación más reciente para editarla.",
+    "lockedOwn": "Supera el límite de tu plan: se puede abrir, presentar, compartir y copiar, no editar. Mejora tu plan o elimina una presentación más reciente para editarla.",
     "readOnly": "Solo lectura"
   },
   "deckMenu": {
@@ -105,8 +105,8 @@
     "editableCopy": "Crear una copia editable",
     "duplicate": "Duplicar",
     "saveTeamTemplate": "Guardar como plantilla del equipo",
-    "delete": "Borrar",
-    "deleteConfirm": "¿Borrar esta presentación? No se puede deshacer.",
+    "delete": "Eliminar",
+    "deleteConfirm": "¿Eliminar esta presentación? No se puede deshacer.",
     "leaveConfirm": "¿Salir de «{title}»? No podrás volver a abrirla a menos que {owner} te invite.",
     "theOwner": "su propietario"
   },
@@ -116,8 +116,8 @@
     "untitled": "Plantilla sin título",
     "edit": "Editar plantilla",
     "use": "Usar plantilla",
-    "delete": "Borrar plantilla",
-    "deleteConfirm": "¿Borrar esta plantilla?",
+    "delete": "Eliminar plantilla",
+    "deleteConfirm": "¿Eliminar esta plantilla?",
     "starterTitle": "Título de la plantilla",
     "starterText": "Edita esta plantilla"
   },
@@ -125,12 +125,12 @@
     "prompt": "Ponle nombre a la plantilla del equipo",
     "defaultName": "{title} (plantilla)",
     "saved": "«{title}» se guardó en las plantillas del equipo. Empieza una presentación en el equipo para usarla.",
-    "deleteConfirm": "¿Borrar la plantilla del equipo «{title}»? Las presentaciones creadas con ella se conservan.",
+    "deleteConfirm": "¿Eliminar la plantilla del equipo «{title}»? Las presentaciones creadas con ella se conservan.",
     "title": "La plantilla del equipo",
     "titleFrom": "La plantilla del equipo, de {name}",
     "label": "Plantilla del equipo",
-    "deleteTitle": "Borrar la plantilla del equipo «{title}»",
-    "deleteLabel": "Borrar la plantilla del equipo {title}"
+    "deleteTitle": "Eliminar la plantilla del equipo «{title}»",
+    "deleteLabel": "Eliminar la plantilla del equipo {title}"
   },
   "create": {
     "title": "Nueva presentación",
@@ -145,7 +145,7 @@
     "transition": "Transición",
     "transitions": {
       "none": "Ninguna",
-      "fade": "Fundido",
+      "fade": "Desvanecer",
       "slide": "Deslizar",
       "convex": "Convexa",
       "concave": "Cóncava",
@@ -185,9 +185,9 @@
     "presentation": "Presentación",
     "size": "Tamaño",
     "date": "Fecha",
-    "delete": "Borrar archivo",
-    "deleteConfirm": "¿Borrar este archivo? Si se usa en una presentación, la imagen o el multimedia dejará de verse.",
-    "deleteFailed": "No se pudo borrar: {message}",
+    "delete": "Eliminar archivo",
+    "deleteConfirm": "¿Eliminar este archivo? Si se usa en una presentación, la imagen o el multimedia dejará de verse.",
+    "deleteFailed": "No se pudo eliminar: {message}",
     "unknownError": "Error desconocido"
   },
   "billing": {
@@ -218,9 +218,9 @@
     "folders": "Carpetas",
     "rename": "Renombrar",
     "renameLabel": "Renombrar {name}",
-    "deleteFolder": "Borrar carpeta",
-    "deleteLabel": "Borrar {name}",
-    "deleteConfirm": "¿Borrar la carpeta «{name}»? Lo que contiene pasa a {place}.",
+    "deleteFolder": "Eliminar carpeta",
+    "deleteLabel": "Eliminar {name}",
+    "deleteConfirm": "¿Eliminar la carpeta «{name}»? Lo que contiene pasa a {place}.",
     "quoted": "«{name}»",
     "folderName": "Nombre de la carpeta",
     "newFolder": "Nueva carpeta",
@@ -277,7 +277,7 @@
     "close": "Cerrar temas",
     "colors": "Colores",
     "text": "Texto",
-    "hint": "Los colores de página, texto y títulos de cada diapositiva sin fondo propio. Bauhaus y Pixel también traen sus propias fuentes y estilo: pasa el cursor sobre uno para ver qué añade. Una fuente que elijas en Settings › Font o en la pestaña Text tiene prioridad.",
+    "hint": "Los colores de página, texto y encabezados de cada diapositiva sin fondo propio. Bauhaus y Pixel también traen sus propias fuentes y estilo: pasa el puntero sobre uno para ver qué añade. Una fuente que elijas en Ajustes › Fuente o en la pestaña Texto tiene prioridad.",
     "customize": "Personalizar colores"
   }
 }

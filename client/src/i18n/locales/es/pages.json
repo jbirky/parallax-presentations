@@ -61,7 +61,7 @@
       "email": "Ver tu dirección de correo",
       "offline_access": "Seguir conectada hasta que la desactives, en Acceso para IA"
     },
-    "undo": "Antes de cada sesión se guarda una versión, así que puedes deshacer sus cambios desde History. Desactívala cuando quieras en Parallax, en Acceso para IA.",
+    "undo": "Antes de cada sesión se guarda una versión, así que puedes deshacer sus cambios desde el historial de versiones. Desactívala cuando quieras en Parallax, en Acceso para IA.",
     "goingBack": "Volviendo…",
     "deny": "Denegar",
     "allowing": "Permitiendo…",

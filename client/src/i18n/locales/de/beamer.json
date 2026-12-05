@@ -76,8 +76,8 @@
       "other": "{count} Hinweise"
     },
     "missing": "Nicht gefunden: {list}. Zieh die Abbildungen oder die .zip des Projekts hierher; bis dahin erscheinen sie als Kästen.",
-    "unreadable": "Kann nicht angezeigt werden: {list}.",
-    "unreadableEps": "Kann nicht angezeigt werden: {list} (EPS-Abbildungen müssen zuerst in PDF oder PNG umgewandelt werden).",
+    "unreadable": "Nicht darstellbar: {list}.",
+    "unreadableEps": "Nicht darstellbar: {list} (EPS-Abbildungen müssen zuerst in PDF oder PNG umgewandelt werden).",
     "unlinked": "Zitate, deren Schlüssel in keiner angegebenen .bib stehen, erscheinen als [key]. Zieh die .bib-Datei hierher, um sie mit dem Literaturverzeichnis zu verknüpfen.",
     "crowded": {
       "one": "Frame {list} läuft auch nach dem Verkleinern noch über; prüf ihn nach dem Import.",

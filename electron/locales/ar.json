@@ -25,7 +25,7 @@
   "devTools": "أدوات المطور",
   "minimize": "تصغير النافذة",
   "zoom": "تكبير النافذة",
-  "docs": "وثائق Parallax",
+  "docs": "توثيق Parallax",
   "report": "الإبلاغ عن مشكلة…",
   "startupError": "خطأ في بدء التشغيل",
   "startupFailed": "تعذّر بدء تشغيل Parallax: {message}"

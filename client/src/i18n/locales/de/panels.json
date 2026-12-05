@@ -49,7 +49,7 @@
     "talkLength": "Vortragslänge in Minuten",
     "talkLengthHint": "Die Länge des Vortrags, die auch der Timer in der Fußzeile nutzt",
     "min": "Min.",
-    "over": "{time} drüber",
+    "over": "{time} überzogen",
     "toSpare": "{time} übrig",
     "seeRuns": "Probeläufe ansehen",
     "lastPractice": "Letzte Probe",
@@ -95,7 +95,7 @@
       "circuit": "Schaltung bearbeiten",
       "construction": "Konstruktion bearbeiten",
       "sketch": "Sketch bearbeiten",
-      "diagram": "Diagramm bearbeiten",
+      "diagram": "Schaubild bearbeiten",
       "chart": "Diagramm bearbeiten",
       "score": "Noten bearbeiten",
       "viewer": "Betrachter bearbeiten"
@@ -184,7 +184,7 @@
   "errorBoundary": {
     "unknown": "Unbekannter Fehler",
     "title": "Etwas ist kaputtgegangen",
-    "body": "Parallax ist auf einen Fehler gestoßen, von dem es sich nicht erholen konnte. Deine zuletzt gespeicherten Änderungen sind sicher; Neuladen bringt dich meist wieder in Gang.",
+    "body": "Parallax ist auf einen Fehler gestoßen, der sich nicht beheben ließ. Deine zuletzt gespeicherten Änderungen sind sicher; nach einem Neuladen geht es meist weiter.",
     "report": "Dieses Problem melden",
     "reload": "Neu laden"
   },
@@ -199,7 +199,7 @@
     "hints": {
       "accent": "Für Design-CSS: --px-accent"
     },
-    "backToTheme": "{name} zurück auf die des Designs",
+    "backToTheme": "{name}: zurück zur Farbe des Designs",
     "themesColor": "Farbe des Designs",
     "reset": "Farbe {name} zurücksetzen"
   },
@@ -469,7 +469,7 @@
     "slides": "Folie {from} → {to}",
     "replay": "Wiederholen",
     "names": {
-      "none": "Keiner",
+      "none": "Ohne",
       "fade": "Überblenden",
       "slide": "Schieben",
       "convex": "Konvex",

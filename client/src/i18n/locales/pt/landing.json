@@ -44,10 +44,10 @@
       "análise de dados"
     ],
     "end": ".",
-    "posterAlt": "O primeiro slide de uma apresentação ao vivo do Parallax",
-    "openLive": "Abrir a apresentação ao vivo",
-    "liveDeck": "Uma apresentação ao vivo do Parallax",
-    "hint": "Apresentação ao vivo: arraste um controle deslizante, depois clique e pressione →"
+    "posterAlt": "O primeiro slide de uma apresentação interativa do Parallax",
+    "openLive": "Abrir a apresentação interativa",
+    "liveDeck": "Uma apresentação interativa do Parallax",
+    "hint": "Apresentação interativa: arraste um controle deslizante, depois clique e pressione →"
   },
   "tryNoAccount": "Experimente, sem precisar de conta",
   "getStarted": "Comece grátis",
@@ -60,8 +60,8 @@
     "title": "Exemplos",
     "intro": "Cada um é uma apresentação real do Parallax. Abra, avance com as setas do teclado e arraste o que se mexer.",
     "filter": "Mostrar exemplos de",
-    "openLive": "Abrir ao vivo",
-    "cardLabel": "{title}, {field}: abrir a apresentação ao vivo",
+    "openLive": "Abrir",
+    "cardLabel": "{title}, {field}: abrir a apresentação interativa",
     "pages": "Páginas de exemplos",
     "previous": "Exemplos anteriores",
     "next": "Próximos exemplos",
@@ -70,7 +70,7 @@
   "viewer": {
     "previous": "Exemplo anterior",
     "next": "Próximo exemplo",
-    "deckTitle": "{title}, uma apresentação ao vivo do Parallax",
+    "deckTitle": "{title}, uma apresentação interativa do Parallax",
     "madeWith": "Feito com",
     "keys": "Clique no slide e pressione <k1>→</k1> para avançar e <k2>←</k2> para voltar.",
     "ownPage": "A página deste exemplo, para compartilhar",
@@ -137,10 +137,10 @@
       "collab": {
         "name": "Edição colaborativa",
         "more": [
-          "Ao vivo",
-          "Ao vivo",
-          "Ao vivo",
-          "Ao vivo",
+          "Em tempo real",
+          "Em tempo real",
+          "Em tempo real",
+          "Em tempo real",
           "Pelo Overleaf",
           ""
         ]
@@ -148,7 +148,7 @@
       "ai": {
         "name": "Colaboração com IA",
         "more": [
-          "Claude, ChatGPT e outros apps MCP criam e editam slides com você, ao vivo",
+          "Claude, ChatGPT e outros apps MCP criam e editam slides com você, em tempo real",
           "Copilot no PowerPoint, Gemini no Slides",
           "Canva AI e Magic Studio, no app",
           "Escreve e redesenha uma apresentação a partir de um prompt",
@@ -263,7 +263,7 @@
     },
     "link": {
       "name": "Uma apresentação, em um chat",
-      "note": "Share › AI collaborator link… dá a um app de chat uma apresentação para trabalhar com você, sem token.",
+      "note": "Compartilhar › Link de colaborador de IA… dá a um app de chat uma apresentação para trabalhar com você, sem token.",
       "link": "Links de colaborador de IA"
     },
     "pluginLabel": "Plugin",
@@ -313,11 +313,11 @@
     },
     "team": {
       "name": "Equipe",
-      "note": "por usuário ao mês, a partir de 3 usuários, menos no plano anual",
+      "note": "por vaga ao mês, a partir de 3 vagas, menos no plano anual",
       "items": [
         "Apresentações ilimitadas",
         "Pastas compartilhadas e funções",
-        "25 GB por usuário, compartilhados",
+        "25 GB por vaga, compartilhados",
         "100 conjuntos de dados ao vivo, compartilhados",
         "Colaboradores ilimitados",
         "Temas, fontes, dados e modelos da equipe"
@@ -332,7 +332,7 @@
       "items": [
         "Login único (SSO), captura de domínio",
         "Registro de auditoria",
-        "Notas fiscais e ordens de compra",
+        "Faturas e pedidos de compra",
         "Armazenamento e dados sob medida",
         "Contrato de suporte"
       ]
@@ -384,7 +384,7 @@
           "Os dados do dia em que você abre"
         ]
       ],
-      "deckTitle": "Exoplanetas por período orbital e massa, uma apresentação ao vivo do Parallax",
+      "deckTitle": "Exoplanetas por período orbital e massa, uma apresentação interativa do Parallax",
       "caption": "Ao vivo: a data embaixo é a dos dados de hoje",
       "links": [
         "Conjuntos de dados ao vivo",
@@ -397,8 +397,8 @@
       "title": "Cite a partir do seu arquivo .bib. Os números se ajeitam sozinhos.",
       "lede": "Importe um arquivo .bib ou sua biblioteca do Zotero e cite pelo editor. O Parallax numera as citações na ordem em que você as apresenta e monta o slide de referências. Mova um slide e os números acompanham; importe o mesmo artigo duas vezes e ele aparece uma vez só.",
       "codeKind": "Importar BibTeX",
-      "deckTitle": "Citações numeradas em um slide, uma apresentação ao vivo do Parallax",
-      "caption": "Ao vivo: clique no slide e pressione → para ver as referências",
+      "deckTitle": "Citações numeradas em um slide, uma apresentação interativa do Parallax",
+      "caption": "Interativo: clique no slide e pressione → para ver as referências",
       "links": [
         "Citações e bibliografia",
         "Abrir no editor"
@@ -408,7 +408,7 @@
       "name": "Figuras do matplotlib",
       "short": "Seus gráficos, uma camada por vez",
       "title": "Suas figuras do matplotlib, uma camada por vez",
-      "lede": "Solte em um slide uma figura salva do matplotlib, em PDF ou SVG. Clique com o botão direito e escolha Edit figure layers…: o Parallax encontra cada série, suas barras de erro e sua entrada na legenda, em todos os painéis, e você escolhe em que etapa cada uma aparece. A figura fica exatamente como o matplotlib a desenhou, ou vira um gráfico do Parallax com os dados dela.",
+      "lede": "Solte em um slide uma figura salva do matplotlib, em PDF ou SVG. Clique com o botão direito e escolha Editar camadas da figura…: o Parallax encontra cada série, suas barras de erro e sua entrada na legenda, em todos os painéis, e você escolhe em que etapa cada uma aparece. A figura fica exatamente como o matplotlib a desenhou, ou vira um gráfico do Parallax com os dados dela.",
       "facts": [
         [
           "1. Soltar",
@@ -416,15 +416,15 @@
         ],
         [
           "2. Botão direito",
-          "Edit figure layers…"
+          "Editar camadas da figura…"
         ],
         [
           "3. Etapas",
           "O modelo na 1, as medições na 2"
         ]
       ],
-      "deckTitle": "Uma figura do matplotlib que entra uma camada por vez, uma apresentação ao vivo do Parallax",
-      "caption": "Ao vivo: clique no slide e pressione → para cada camada",
+      "deckTitle": "Uma figura do matplotlib que entra uma camada por vez, uma apresentação interativa do Parallax",
+      "caption": "Interativo: clique no slide e pressione → para cada camada",
       "links": [
         "Importar uma figura do matplotlib",
         "Abrir no editor"
@@ -436,8 +436,8 @@
       "title": "Se dá para programar, dá para pôr em um slide",
       "lede": "Cole HTML, JavaScript ou um sketch de p5.js em um slide e ele roda ali, no editor e na apresentação, isolado do resto da página. Seu código pode ler os conjuntos de dados da apresentação com <code>parallax.datasets.query()</code>.",
       "codeName": "Elemento HTML: o script dele",
-      "deckTitle": "Um sketch de difusão rodando em um slide, uma apresentação ao vivo do Parallax",
-      "caption": "Ao vivo: os caminhantes são novos a cada carregamento",
+      "deckTitle": "Um sketch de difusão rodando em um slide, uma apresentação interativa do Parallax",
+      "caption": "Interativo: os caminhantes são novos a cada carregamento",
       "links": [
         "HTML incorporado e p5.js",
         "Abrir no editor"
@@ -491,7 +491,7 @@
       "facts": [
         [
           "Push",
-          "Sync › GitHub…, uma mensagem de commit, Push"
+          "Sincronizar › GitHub…, uma mensagem de commit, Enviar ao GitHub"
         ],
         [
           "Histórico",
@@ -517,8 +517,8 @@
       "you2": "Agora marque onde ela cruza o zero.",
       "editorBar": "Editor · slide 5",
       "aiName": "Claude (IA)",
-      "deckTitle": "Um gráfico interativo do JSXGraph feito pela IA, uma apresentação ao vivo do Parallax",
-      "caption": "Ao vivo: arraste os controles de a e b",
+      "deckTitle": "Um gráfico interativo do JSXGraph feito pela IA, uma apresentação interativa do Parallax",
+      "caption": "Interativo: arraste os controles de a e b",
       "links": [
         "Links de colaborador de IA",
         "Agentes de IA no Claude Code",
@@ -538,7 +538,7 @@
     },
     "build": {
       "title": "Montar",
-      "text": "Organize texto, figuras e elementos ao vivo em um editor visual. A matemática é em LaTeX; as referências vêm das suas citações.",
+      "text": "Organize texto, figuras e elementos interativos em um editor visual. A matemática é em LaTeX; as referências vêm das suas citações.",
       "tool": "Editor",
       "headTitle": "Um editor visual que fala LaTeX",
       "intro": "Coloque texto, figuras, equações, gráficos e diagramas em um slide e arraste cada um para o lugar. A matemática é digitada em LaTeX e renderizada enquanto você digita. Importe sua biblioteca do BibTeX ou do Zotero, cite a partir dela, e as citações são numeradas e o slide de referências é montado para você. Experimente: arraste as caixas, mude o LaTeX, cite um artigo."
@@ -553,9 +553,9 @@
     "present": {
       "title": "Apresentar",
       "text": "Notas do apresentador, desenho nos slides e um link ao vivo que o público pode acompanhar nas próprias telas.",
-      "tool": "Modo do apresentador",
+      "tool": "Modo apresentador",
       "headTitle": "Apresente com suas notas, uma caneta e um link para a plateia",
-      "intro": "Present abre a apresentação em uma janela própria. Pressione <kbd>S</kbd> para o modo do apresentador: suas notas, um cronômetro e o próximo slide. Pressione <kbd>D</kbd> para desenhar com uma caneta, um marca-texto ou um apontador laser; a tinta fica no slide, e cada apresentação guarda a sua. Present ▾ › Live Present gera um link: o público entra no seu slide e pode rever tudo o que você já mostrou, mas não passar à sua frente. Experimente: desenhe no slide, depois avance e olhe o celular."
+      "intro": "Present abre a apresentação em uma janela própria. Pressione <kbd>S</kbd> para o modo apresentador: suas notas, um cronômetro e o próximo slide. Pressione <kbd>D</kbd> para desenhar com uma caneta, um marca-texto ou um ponteiro laser; a tinta fica no slide, e cada apresentação guarda a sua. Present ▾ › Live Present gera um link: o público entra no seu slide e pode rever tudo o que você já mostrou, mas não passar à sua frente. Experimente: desenhe no slide, depois avance e olhe o celular."
     },
     "share": {
       "title": "Compartilhar",

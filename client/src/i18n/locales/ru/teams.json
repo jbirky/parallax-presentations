@@ -25,7 +25,7 @@
     "billed": "Оплата",
     "yearly": "Ежегодно: {price}",
     "monthly": "Ежемесячно: {price}",
-    "forSeats": "({price} за мест: {seats})"
+    "forSeats": "({price}, мест: {seats})"
   },
   "create": {
     "title": "Создать команду",

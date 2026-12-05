@@ -723,7 +723,7 @@
     "stays": "Fica",
     "atStep": "Na etapa {n}",
     "loadingRows": "Carregando as linhas…",
-    "sampleAnswers": "Respostas de exemplo, até a enquete rodar na Apresentação ao vivo",
+    "sampleAnswers": "Respostas de exemplo, até a enquete rodar na apresentação ao vivo",
     "rowsOf": "{n} de {total} linhas",
     "rows": "{n} linhas",
     "coloredBy": "Colorido por {column}",
@@ -798,7 +798,7 @@
     "step": "Passo",
     "any": "Qualquer",
     "speed": "Velocidade",
-    "play": "Tocar quando o slide abrir",
+    "play": "Reproduzir quando o slide abrir",
     "hideSlider": "Oculte-o (o olho) para deixá-lo fora dos controles deslizantes do slide.",
     "drawAs": "Desenhar como",
     "fieldDraw": {

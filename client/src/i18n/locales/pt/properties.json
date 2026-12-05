@@ -98,7 +98,7 @@
     "views": {
       "iso": "Isométrica",
       "front": "Frente",
-      "top": "Topo",
+      "top": "Superior",
       "right": "Direita"
     },
     "upAxis": "Eixo vertical",
@@ -613,8 +613,8 @@
     "deleted": "O estado foi excluído",
     "addTitle": "Adicione um estado e grave como o elemento fica nele",
     "add": "+ Estado",
-    "recording": "Gravando: mova, redimensione, gire ou mude a cor do elemento para alterar este estado. Padrão ou Esc para parar.",
-    "recordingShape": "Gravando: mova, redimensione, gire ou mude a cor do elemento, ou mude sua forma, para alterar este estado. Padrão ou Esc para parar.",
+    "recording": "Gravando: mova, redimensione, gire ou mude a cor do elemento para alterar este estado. Clique em Padrão ou pressione Esc para parar.",
+    "recordingShape": "Gravando: mova, redimensione, gire ou mude a cor do elemento, ou mude sua forma, para alterar este estado. Clique em Padrão ou pressione Esc para parar.",
     "name": "Nome do estado",
     "takes": "Leva",
     "durationLabel": "Duração em milissegundos",

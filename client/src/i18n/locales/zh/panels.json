@@ -144,7 +144,7 @@
     "applyCrop": "应用",
     "remote": {
       "youOtherTab": "你（另一个标签页）",
-      "ai": "{name} (AI)",
+      "ai": "{name}（AI）",
       "youEditing": "你正在另一个标签页中编辑",
       "editing": "{name} 正在编辑"
     },

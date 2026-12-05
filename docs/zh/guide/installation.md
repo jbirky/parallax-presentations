@@ -132,13 +132,13 @@ chmod +x Parallax-*.AppImage
 
 ### macOS
 
-打开 .dmg，把 Parallax 拖到“应用程序”文件夹。该应用尚未使用 Apple Developer ID 签名，因此首次打开时，macOS 会提示无法检查其是否包含恶意软件。点击 **Done**，然后打开 **System Settings → Privacy & Security**，向下滚动到关于 Parallax 的提示，点击 **Open Anyway**。之后即可正常打开。
+打开 .dmg，把 Parallax 拖到“应用程序”文件夹。该应用尚未使用 Apple Developer ID 签名，因此首次打开时，macOS 会提示无法检查其是否包含恶意软件。点击**完成**，然后打开**系统设置 → 隐私与安全性**，向下滚动到关于 Parallax 的提示，点击**仍要打开**。之后即可正常打开。
 
 该下载适用于搭载 Apple 芯片（M1 及更新）的 Mac。
 
 ### Windows
 
-运行安装程序。它尚未使用代码签名证书签名，因此 Windows SmartScreen 可能会提示无法识别该应用：点击 **More info**，然后点击 **Run anyway**。
+运行安装程序。它尚未使用代码签名证书签名，因此 Windows SmartScreen 可能会提示无法识别该应用：点击**更多信息**，然后点击**仍要运行**。
 
 ::: tip
 首次启动时，桌面应用会同时打开编辑器窗口和端口 3002 上的本地服务器。你也可以在浏览器中通过 `http://localhost:3002` 访问编辑器。

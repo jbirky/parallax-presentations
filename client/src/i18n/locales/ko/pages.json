@@ -13,10 +13,10 @@
     },
     "openTeam": "팀 열기",
     "invitedBy": {
-      "owner": "{name}님이 {team}에 소유자로 초대했습니다",
-      "admin": "{name}님이 {team}에 관리자로 초대했습니다",
-      "member": "{name}님이 {team}에 멤버로 초대했습니다",
-      "viewer": "{name}님이 {team}에 뷰어로 초대했습니다"
+      "owner": "{name} 님이 {team}에 소유자로 초대했습니다",
+      "admin": "{name} 님이 {team}에 관리자로 초대했습니다",
+      "member": "{name} 님이 {team}에 멤버로 초대했습니다",
+      "viewer": "{name} 님이 {team}에 뷰어로 초대했습니다"
     },
     "invited": {
       "owner": "{team}에 소유자로 초대되었습니다",
@@ -35,9 +35,9 @@
   },
   "invite": {
     "alreadyEdit": "이미 “{title}”을(를) 편집할 수 있습니다",
-    "invitedEdit": "{name}님이 “{title}” 편집에 초대했습니다",
+    "invitedEdit": "{name} 님이 “{title}” 편집에 초대했습니다",
     "untitled": "제목 없음",
-    "canChange": "프레젠테이션을 변경하고 파일을 업로드할 수 있으며, 대시보드의 '나와 공유됨'에 표시됩니다.",
+    "canChange": "프레젠테이션을 변경하고 파일을 업로드할 수 있으며, 대시보드의 “나와 공유됨”에 표시됩니다.",
     "welcomeMonth": "Parallax에 오신 것을 환영합니다. 수락하면 Pro를 한 달 무료로 사용할 수 있습니다.",
     "welcomeDays": "Parallax에 오신 것을 환영합니다. 수락하면 Pro를 {count}일 무료로 사용할 수 있습니다.",
     "opening": "여는 중…",

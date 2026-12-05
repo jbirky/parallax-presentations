@@ -14,8 +14,8 @@
     "deletion": {
       "subject": "Sua conta do Parallax será excluída",
       "body": "Você pediu para excluir sua conta do Parallax. Ela e tudo o que há nela serão excluídos em {day}.",
-      "keep": "Mudou de ideia? Entre em {url} antes dessa data e escolha Keep my account.",
-      "download": "Até essa data, você ainda pode baixar tudo em Your data, no menu da conta."
+      "keep": "Mudou de ideia? Entre em {url} antes dessa data e escolha Manter minha conta.",
+      "download": "Até essa data, você ainda pode baixar tudo em Seus dados, no menu da conta."
     },
     "teamInvite": {
       "invitedBy": "{name} convidou você",
@@ -38,6 +38,6 @@
   },
   "site": {
     "tagline": "Slides interativos para conceitos complexos",
-    "description": "Parallax é um editor de slides que roda no seu navegador. Coloque gráficos ao vivo, diagramas de física e de circuitos, equações e moléculas em 3D em um slide, e mova-os enquanto apresenta. Grátis para começar, código aberto."
+    "description": "Parallax é um editor de slides que roda no seu navegador. Coloque gráficos interativos, diagramas de física e de circuitos, equações e moléculas em 3D em um slide, e mova-os enquanto apresenta. Grátis para começar, código aberto."
   }
 }

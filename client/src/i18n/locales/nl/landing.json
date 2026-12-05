@@ -289,7 +289,7 @@
     "intro": "Maak een account aan op onze servers, of host Parallax gratis op je eigen server. Voor online presentaties en samen bewerken.",
     "free": {
       "name": "Free",
-      "note": "Om te proberen, en voor altijd",
+      "note": "Om te proberen, en om te blijven gebruiken",
       "cta": "Gratis beginnen",
       "items": [
         "5 bewerkbare presentaties; oudere alleen-lezen",
@@ -302,21 +302,21 @@
       "name": "Pro",
       "note": "per maand, of $8 bij jaarlijkse betaling. Studenten en docenten: $5, of $4 per jaar",
       "items": [
-        "Onbeperkt presentaties",
+        "Onbeperkt aantal presentaties",
         "10 GB opslag",
         "25 live datasets, elk uur bijgewerkt",
-        "Onbeperkt medewerkers"
+        "Onbeperkt aantal medewerkers"
       ]
     },
     "team": {
       "name": "Team",
       "note": "per plaats per maand, vanaf 3 plaatsen, minder bij jaarlijkse betaling",
       "items": [
-        "Onbeperkt presentaties",
+        "Onbeperkt aantal presentaties",
         "Gedeelde mappen en rollen",
         "25 GB per plaats, gedeeld",
         "100 live datasets, gedeeld",
-        "Onbeperkt medewerkers",
+        "Onbeperkt aantal medewerkers",
         "Thema's, lettertypen, gegevens en sjablonen van het team"
       ]
     },
@@ -510,8 +510,8 @@
       "lede": "Maak een link voor één presentatie en voeg die toe aan je AI-chatapp. De AI leest de dia's, voegt ze toe en wijzigt ze terwijl je meekijkt, en verschijnt in de editor naast de mensen die eraan werken. De AI kan de eigen dia's bekijken om ze te controleren, en voor elke sessie wordt een versie opgeslagen, dus een sessie ongedaan maken kost één klik.",
       "chatLabel": "Een gesprek in een AI-chatapp",
       "you1": "Voeg een dia toe met een interactieve JSXGraph-plot van y = a sin(bx), met schuifregelaars voor a en b.",
-      "bot1": "Dia 5 toegevoegd, ‘Een sinusgolf die je kunt afstemmen’, met de plot als HTML-element: een JSXGraph-bord met schuifregelaars voor a en b. Ik heb hem bekeken en de curve en de schuifregelaars passen.",
-      "you2": "Markeer nu waar hij nul snijdt.",
+      "bot1": "Dia 5 toegevoegd, “Een sinusgolf die je kunt afstemmen”, met de plot als HTML-element: een JSXGraph-bord met schuifregelaars voor a en b. Ik heb hem bekeken en de curve en de schuifregelaars passen.",
+      "you2": "Markeer nu waar hij door nul gaat.",
       "editorBar": "Editor · dia 5",
       "aiName": "Claude (AI)",
       "deckTitle": "Een interactieve JSXGraph-plot die de AI maakte, een live Parallax-presentatie",
@@ -549,7 +549,7 @@
     },
     "present": {
       "title": "Presenteren",
-      "text": "Notities, tekenen op dia's en een live link die je publiek op het eigen scherm kan volgen.",
+      "text": "Sprekersnotities, tekenen op dia's en een live link die je publiek op het eigen scherm kan volgen.",
       "tool": "Presentatieweergave",
       "headTitle": "Presenteer met je notities, een pen en een link voor de zaal",
       "intro": "Presenteren opent de presentatie in een eigen venster. Druk op <kbd>S</kbd> voor de presentatieweergave: je notities, een timer en de volgende dia. Druk op <kbd>D</kbd> om te tekenen met een pen, een markeerstift of een laseraanwijzer; de inkt blijft op de dia en elke keer dat je presenteert, heeft zijn eigen inkt. Presenteren ▾ › Live presenteren geeft je een link: het publiek komt binnen op jouw dia en kan terugkijken naar alles wat je hebt getoond, maar niet vooruitkijken. Probeer het: teken op de dia, ga dan verder en kijk naar de telefoon."

@@ -46,7 +46,7 @@
       "other": "graças a {count} pessoas que entraram pelos seus links de convite e ao seu próprio convite."
     },
     "rewardGift": "um presente de boas-vindas por entrar por um link de convite.",
-    "rewardAdds": "Cada novato que você convida acrescenta {time}.",
+    "rewardAdds": "Cada pessoa nova que você convidar acrescenta {time}.",
     "rewardMonth": "um mês",
     "rewardDays": {
       "one": "{count} dia",
@@ -61,7 +61,7 @@
   },
   "limit": {
     "note": {
-      "one": "O plano {plan} mantém editável a sua {count} apresentação mais recente.",
+      "one": "O plano {plan} mantém editável {count} apresentação, a mais recente.",
       "other": "O plano {plan} mantém editáveis as suas {count} apresentações mais recentes."
     },
     "locked": {
@@ -71,7 +71,7 @@
     "newOne": "Uma nova torna a mais antiga só leitura.",
     "seePlans": "Ver planos",
     "confirm": {
-      "one": "O plano {plan} mantém editável a sua {count} apresentação mais recente. Criar outra torna {which} só leitura: você ainda pode abri-la, apresentá-la, compartilhá-la e copiá-la.",
+      "one": "O plano {plan} mantém editável {count} apresentação, a mais recente. Criar outra torna {which} só leitura: você ainda pode abri-la, apresentá-la, compartilhá-la e copiá-la.",
       "other": "O plano {plan} mantém editáveis as suas {count} apresentações mais recentes. Criar outra torna {which} só leitura: você ainda pode abri-la, apresentá-la, compartilhá-la e copiá-la."
     },
     "quoted": "“{title}”",
@@ -202,7 +202,7 @@
     "upgrade": "Fazer upgrade para o {plan} — {price}",
     "yearly": "anual",
     "monthly": "mensal",
-    "educationHint": "Estudantes e educadores ganham {discount}: adicione o e-mail da sua instituição de ensino à sua conta (sua foto › Manage account › Email addresses), verifique-o e volte aqui.",
+    "educationHint": "Estudantes e educadores ganham {discount}: adicione o e-mail da sua instituição de ensino à sua conta (sua foto › Conta › Endereços de e-mail), verifique-o e volte aqui.",
     "promoCode": "Tem um código promocional? Você pode inseri-lo no pagamento.",
     "resume": "Retomar assinatura",
     "cancelRenewal": "Cancelar renovação",
@@ -277,7 +277,7 @@
     "close": "Fechar temas",
     "colors": "Cores",
     "text": "Texto",
-    "hint": "As cores da página, do texto e dos títulos de todo slide sem fundo próprio. Bauhaus e Pixel também trazem fontes e um visual próprios: passe o mouse sobre um para ver o que ele acrescenta. Uma fonte escolhida em Settings › Font ou na aba Text tem prioridade.",
+    "hint": "As cores da página, do texto e dos títulos de todo slide sem fundo próprio. Bauhaus e Pixel também trazem fontes e um visual próprios: passe o mouse sobre um para ver o que ele acrescenta. Uma fonte escolhida em Configurações › Fonte ou na aba Texto tem prioridade.",
     "customize": "Personalizar cores"
   }
 }

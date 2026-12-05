@@ -6,7 +6,7 @@
     "slide": "슬라이드",
     "newSlide": "새 슬라이드",
     "duplicateSlide": "슬라이드 복제",
-    "deleteSlides": "슬라이드 {count}개 삭제",
+    "deleteSlides": "슬라이드 {count}장 삭제",
     "deleteSlide": "슬라이드 삭제",
     "changeLayout": "레이아웃 변경…",
     "background": "배경…",
@@ -391,7 +391,7 @@
     "types": {
       "graph": "그래프",
       "equation": "수식",
-      "feynman": "파인만 도형",
+      "feynman": "파인만 다이어그램",
       "circuit": "회로도",
       "logic": "논리 회로도",
       "freebody": "자유 물체도",
