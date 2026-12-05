@@ -14,6 +14,7 @@ import { X } from 'lucide-react'
 import { CHART_TEMPLATES, CHART_NAMES, chartSvg, chartModel, layoutChart, parseChart, chartCsv } from '../utils/chartData'
 import { DIAGRAM_CSS, applyDiagramStep } from '../utils/diagramCore'
 import { safeSvg } from '../utils/safeHtml'
+import { useT, Trans } from '../i18n'
 
 const inputStyle = {
   padding: '5px 7px', background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4,
@@ -31,42 +32,42 @@ const WARN = '#f5a524'
 
 const SYNTAX = {
   bar: [
-    ['Plan, Servers, Storage', 'The header: the categories’ name, then a name for each series'],
-    ['Free, 0.07, 0.01', 'A category: its name, then its values'],
-    ['…, Note', 'A column of words: a note under each total'],
-    ['"Pro, yearly", …', 'Quotes around a name with a comma'],
-    ['title Cost per user', 'A title on top'],
-    ['format $0.00', 'How numbers show: 0%, 0.0 kg, $#,##0'],
-    ['colors #2B5CFF, #EE2B2B', 'The series’ colors, in order'],
-    ['max 1', 'Where the value axis ends, at least'],
+    'Plan, Servers, Storage',
+    'Free, 0.07, 0.01',
+    '…, Note',
+    '"Pro, yearly", …',
+    'title Cost per user',
+    'format $0.00',
+    'colors #2B5CFF, #EE2B2B',
+    'max 1',
   ],
   line: [
-    ['Year, Transits, Imaging', 'The header: the categories’ name, then a name for each line'],
-    ['2023, 900, 90', 'A point on each line: its category, then the values'],
-    ['2024, , 95', 'An empty cell leaves a gap in that line'],
-    ['…, Note', 'A column of words: a note under each category'],
-    ['title Papers a year', 'A title on top'],
-    ['format 0.0 h', 'How numbers show: 0%, $0.00, #,##0'],
-    ['colors #2B5CFF, #EE2B2B', 'The lines’ colors, in order'],
-    ['max 1000', 'Where the value axis ends, at least'],
+    'Year, Transits, Imaging',
+    '2023, 900, 90',
+    '2024, , 95',
+    '…, Note',
+    'title Papers a year',
+    'format 0.0 h',
+    'colors #2B5CFF, #EE2B2B',
+    'max 1000',
   ],
   waterfall: [
-    ['Item, Amount', 'The header: the bars’ name, then the values’ name'],
-    ['Award, 500000', 'The first row: where it starts, as a total'],
-    ['Salaries, -310000', 'Each row after it: a change, up or down'],
-    ['Left, =', 'A total so far, as a bar from zero'],
-    ['…, Note', 'A column of words: a note under each bar’s label'],
-    ['title A grant’s first year', 'A title on top'],
-    ['format $#,##0', 'How numbers show: 0%, 0.0 kg, $0.00'],
-    ['colors #3CCB8F, #EE2B2B, #2B5CFF', 'Increases, decreases and totals'],
+    'Item, Amount',
+    'Award, 500000',
+    'Salaries, -310000',
+    'Left, =',
+    '…, Note',
+    'title A grant’s first year',
+    'format $#,##0',
+    'colors #3CCB8F, #EE2B2B, #2B5CFF',
   ],
   pie: [
-    ['Category, Amount', 'The header: the slices’ name, then the values’ name'],
-    ['Salaries, 412000', 'A slice: its name, then its value'],
-    ['"Travel, conferences", …', 'Quotes around a name with a comma'],
-    ['title Where the grant goes', 'A title on top'],
-    ['format $#,##0', 'How numbers show: 0%, 0.0 kg, $0.00'],
-    ['colors #2B5CFF, #EE2B2B', 'The slices’ colors, in order'],
+    'Category, Amount',
+    'Salaries, 412000',
+    '"Travel, conferences", …',
+    'title Where the grant goes',
+    'format $#,##0',
+    'colors #2B5CFF, #EE2B2B',
   ],
 }
 
@@ -84,6 +85,7 @@ function Segmented({ value, onChange, options, label }) {
 }
 
 export default function ChartEditorModal({ initial, slideBg, isNew, onSave, onClose }) {
+  const t = useT()
   const [d, setD] = useState(() => chartModel(initial))
   const [shown, setShown] = useState(d) // what's drawn: the source a moment after typing stops
   const [preview, setPreview] = useState(null) // { step, animate, n }
@@ -92,14 +94,14 @@ export default function ChartEditorModal({ initial, slideBg, isNew, onSave, onCl
   const dialogRef = useRef(null), previewRef = useRef(null)
   const pie = d.kind === 'pie'
   const line = d.kind === 'line', waterfall = d.kind === 'waterfall', bars = d.kind === 'bar' || waterfall
-  const name = CHART_NAMES[d.kind]
-  const templates = CHART_TEMPLATES.filter(t => t.kind === d.kind)
+  const name = CHART_NAMES[d.kind] ? t(`graphs.chart.names.${d.kind}`) : ''
+  const templates = CHART_TEMPLATES.filter(tpl => tpl.kind === d.kind)
 
   useEffect(() => { dialogRef.current?.focus() }, [])
   useEffect(() => {
     if (d.source === shown.source) { setShown(d); return }
-    const t = setTimeout(() => setShown(d), 180)
-    return () => clearTimeout(t)
+    const timer = setTimeout(() => setShown(d), 180)
+    return () => clearTimeout(timer)
   }, [d]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const edit = changes => setD(prev => ({ ...prev, ...changes }))
@@ -132,34 +134,35 @@ export default function ChartEditorModal({ initial, slideBg, isNew, onSave, onCl
 
   const save = () => { if (!layoutChart(d).error) onSave(chartModel(d)) }
   const cancel = () => {
-    if (JSON.stringify(d) !== startJson.current && !confirm(`Discard your changes to this chart?`)) return
+    if (JSON.stringify(d) !== startJson.current && !confirm(t('graphs.chart.discard'))) return
     onClose()
   }
   const loadTemplate = key => {
-    const t = templates.find(x => x.key === key)
-    if (!t) return
-    if (d.source.trim() && d.source !== t.source && JSON.stringify(d) !== startJson.current && !confirm('Replace this chart with the template?')) return
-    const next = { ...d, ...t.settings, source: t.source }
+    const tpl = templates.find(x => x.key === key)
+    if (!tpl) return
+    if (d.source.trim() && d.source !== tpl.source && JSON.stringify(d) !== startJson.current && !confirm(t('graphs.chart.replaceTemplate'))) return
+    const next = { ...d, ...tpl.settings, source: tpl.source }
     setD(next)
     setShown(next)
   }
   const copy = async (text, what) => {
     try { await navigator.clipboard.writeText(text); setCopied(what); setTimeout(() => setCopied(''), 1500) }
-    catch (e) { alert('Couldn’t copy: ' + e.message) }
+    catch (e) { alert(t('graphs.chart.copyFailed', { message: e.message })) }
   }
 
   const nCat = err ? 0 : parsed.categories.length
   const nSeries = err ? 0 : parsed.series.length
   const hint = preview
-    ? '→ or Space goes to the next step, ← goes back, Esc returns to editing.'
+    ? t('graphs.chart.previewHint')
     : err ? '' : pie
-      ? `${nCat} ${nCat === 1 ? 'slice' : 'slices'}${nSeries > 1 ? `, from the first column of numbers (${parsed.series[0].name})` : ''}. Paste cells from a spreadsheet, or type them with commas.`
+      ? t(nSeries > 1 ? 'graphs.chart.pieHintFirst' : 'graphs.chart.pieHint', { count: nCat, name: parsed.series[0]?.name })
       : waterfall
-        ? `A start and ${nCat - 1} ${nCat === 2 ? 'row' : 'rows'} after it${nSeries > 1 ? `, from the first column of numbers (${parsed.series[0].name})` : ''}. Paste cells from a spreadsheet, or type them with commas.`
-        : `${nCat} ${nCat === 1 ? 'category' : 'categories'}, ${nSeries} ${line ? (nSeries === 1 ? 'line' : 'lines') : 'series'}. Paste cells from a spreadsheet, or type them with commas.`
-  const revealOptions = pie ? [['none', 'All at once'], ['item', 'By slice']]
-    : waterfall ? [['none', 'All at once'], ['item', 'By bar']]
-      : [['none', 'All at once'], ['item', line ? 'Point by point' : 'By category'], ...(nSeries > 1 ? [['series', line ? 'By line' : 'By series']] : [])]
+        ? t(nSeries > 1 ? 'graphs.chart.waterfallHintFirst' : 'graphs.chart.waterfallHint', { count: nCat - 1, name: parsed.series[0]?.name })
+        : t('graphs.chart.hint', { categories: t('graphs.chart.categoryCount', { count: nCat }), series: t(line ? 'graphs.chart.lineCount' : 'graphs.chart.seriesCount', { count: nSeries }) })
+  const allAtOnce = ['none', t('graphs.chart.allAtOnce')]
+  const revealOptions = pie ? [allAtOnce, ['item', t('graphs.chart.bySlice')]]
+    : waterfall ? [allAtOnce, ['item', t('graphs.chart.byBar')]]
+      : [allAtOnce, ['item', line ? t('graphs.chart.pointByPoint') : t('graphs.chart.byCategory')], ...(nSeries > 1 ? [['series', line ? t('graphs.chart.byLine') : t('graphs.chart.bySeries')]] : [])]
   const reveal = d.reveal === 'series' && nSeries < 2 ? 'none' : d.reveal
 
   return (
@@ -171,31 +174,31 @@ export default function ChartEditorModal({ initial, slideBg, isNew, onSave, onCl
           <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>{name}</span>
           <span role="status" style={{ ...smallLabel, fontSize: 12, flex: '1 1 260px', minWidth: 0 }}>{hint}</span>
           <div style={row}>
-            <select aria-label="Start from a template" value="" disabled={!!preview} onChange={e => loadTemplate(e.target.value)} style={{ ...inputStyle, width: 'auto' }}>
-              <option value="" disabled>Start from…</option>
-              {templates.map(t => <option key={t.key} value={t.key}>{t.name}</option>)}
+            <select aria-label={t('graphs.chart.templateLabel')} value="" disabled={!!preview} onChange={e => loadTemplate(e.target.value)} style={{ ...inputStyle, width: 'auto' }}>
+              <option value="" disabled>{t('graphs.chart.startFrom')}</option>
+              {templates.map(tpl => <option key={tpl.key} value={tpl.key}>{tpl.name}</option>)}
             </select>
             {preview
-              ? <button className="btn btn-primary" style={smallButton} onClick={() => setPreview(null)}>Back to editing</button>
-              : <button className="btn btn-primary" style={smallButton} onClick={() => setPreview({ step: 0, animate: false, n: 0 })} disabled={!!err}>Preview build</button>}
+              ? <button className="btn btn-primary" style={smallButton} onClick={() => setPreview(null)}>{t('graphs.chart.backToEditing')}</button>
+              : <button className="btn btn-primary" style={smallButton} onClick={() => setPreview({ step: 0, animate: false, n: 0 })} disabled={!!err}>{t('graphs.chart.previewBuild')}</button>}
           </div>
-          <a href={`/#docs/tutorials/charts/${d.kind}-charts`} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>How to use</a>
-          <button onClick={cancel} aria-label="Close" style={iconButton}><X size={18} /></button>
+          <a href={`/#docs/tutorials/charts/${d.kind}-charts`} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>{t('graphs.chart.howTo')}</a>
+          <button onClick={cancel} aria-label={t('common.close')} style={iconButton}><X size={18} /></button>
         </div>
 
         <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
           {/* The data */}
           <div style={{ width: 'min(430px, 36%)', flex: 'none', borderRight: '1px solid var(--border, #333)', display: 'flex', flexDirection: 'column', minHeight: 0, opacity: preview ? 0.5 : 1 }}>
-            <textarea value={d.source} disabled={!!preview} spellCheck={false} autoCapitalize="off" autoComplete="off" aria-label="Data" aria-invalid={!!err}
+            <textarea value={d.source} disabled={!!preview} spellCheck={false} autoCapitalize="off" autoComplete="off" aria-label={t('graphs.chart.data')} aria-invalid={!!err}
               onChange={e => edit({ source: e.target.value })}
               style={{ flex: 1, minHeight: 0, resize: 'none', border: 'none', outline: 'none', padding: '12px 14px', background: 'var(--bg-card, #1e1e2e)', color: 'var(--text-primary, #fff)', fontFamily: mono, fontSize: 12.5, lineHeight: 1.55, whiteSpace: 'pre', overflow: 'auto', tabSize: 12 }} />
             {err && <div role="alert" style={{ padding: '8px 12px', borderTop: '1px solid rgba(245,165,36,0.5)', color: WARN, fontSize: 12, lineHeight: 1.45 }}>{err}</div>}
             <details style={{ borderTop: '1px solid var(--border, #333)', padding: '8px 12px', fontSize: 12, color: 'var(--text-secondary, #ccc)' }}>
-              <summary style={{ cursor: 'pointer', ...sectionTitle }}>Syntax</summary>
+              <summary style={{ cursor: 'pointer', ...sectionTitle }}>{t('graphs.chart.syntax')}</summary>
               <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '4px 10px', marginTop: 8 }}>
-                {SYNTAX[d.kind].map(([k, t]) => [<code key={k + 'k'} style={{ fontFamily: mono, color: 'var(--text-primary, #fff)', whiteSpace: 'nowrap' }}>{k}</code>, <span key={k + 't'}>{t}</span>])}
+                {SYNTAX[d.kind].map((k, i) => [<code key={k + 'k'} style={{ fontFamily: mono, color: 'var(--text-primary, #fff)', whiteSpace: 'nowrap' }}>{k}</code>, <span key={k + 't'}>{t(`graphs.chart.syntaxRows.${d.kind}.${i}`)}</span>])}
               </div>
-              <p style={{ margin: '8px 0 0', lineHeight: 1.45 }}>Settings lines go above the header. Cells pasted from a spreadsheet are separated by tabs, which works as well as commas.</p>
+              <p style={{ margin: '8px 0 0', lineHeight: 1.45 }}>{t('graphs.chart.syntaxNote')}</p>
             </details>
           </div>
 
@@ -208,10 +211,10 @@ export default function ChartEditorModal({ initial, slideBg, isNew, onSave, onCl
             </div>
             {preview && (
               <div style={{ ...row, fontSize: 12.5, color: 'var(--text-secondary, #ccc)' }}>
-                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(-1)} disabled={preview.step <= 0} aria-label="Previous step">◀</button>
-                <span style={{ minWidth: 92, textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>Step {preview.step} of {steps}</span>
-                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(1)} disabled={preview.step >= steps} aria-label="Next step">▶</button>
-                {!steps && <span style={smallLabel}>Everything appears at once. Choose how it builds on the right.</span>}
+                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(-1)} disabled={preview.step <= 0} aria-label={t('graphs.chart.previousStep')}>◀</button>
+                <span style={{ minWidth: 92, textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>{t('graphs.chart.stepOf', { step: preview.step, steps })}</span>
+                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(1)} disabled={preview.step >= steps} aria-label={t('graphs.chart.nextStep')}>▶</button>
+                {!steps && <span style={smallLabel}>{t('graphs.chart.allAtOnceHint')}</span>}
               </div>
             )}
           </div>
@@ -219,24 +222,24 @@ export default function ChartEditorModal({ initial, slideBg, isNew, onSave, onCl
           {/* Settings */}
           <div style={{ width: 290, flex: 'none', borderLeft: '1px solid var(--border, #333)', overflowY: 'auto', padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 18, fontSize: 12, color: 'var(--text-secondary, #ccc)', opacity: preview ? 0.5 : 1, pointerEvents: preview ? 'none' : undefined }}>
             <section style={section}>
-              <div style={sectionTitle}>Colors</div>
-              <Segmented label="Colors" value={d.theme} onChange={v => edit({ theme: v })} options={[['dark', 'For a dark slide'], ['light', 'For a light slide']]} />
-              <span style={smallLabel}>A <code style={{ fontFamily: mono }}>colors</code> line in the data sets {pie ? 'the slices’' : line ? 'the lines’' : waterfall ? 'the increases’, decreases’ and totals’' : 'the series’'} own.</span>
+              <div style={sectionTitle}>{t('graphs.chart.colors')}</div>
+              <Segmented label={t('graphs.chart.colors')} value={d.theme} onChange={v => edit({ theme: v })} options={[['dark', t('graphs.chart.forDark')], ['light', t('graphs.chart.forLight')]]} />
+              <span style={smallLabel}><Trans k={`graphs.chart.colorsHint.${pie ? 'pie' : line ? 'line' : waterfall ? 'waterfall' : 'bar'}`} vars={{ keyword: 'colors' }} components={{ c: <code style={{ fontFamily: mono }} /> }} /></span>
             </section>
 
             {bars && (
               <section style={section}>
-                <div style={sectionTitle}>Bars</div>
-                <Segmented label="Direction" value={d.orient} onChange={v => edit({ orient: v })} options={[['horizontal', 'Across'], ['vertical', 'Up (columns)']]} />
-                {!waterfall && nSeries > 1 && <Segmented label="Series" value={d.mode} onChange={v => edit({ mode: v })} options={[['stacked', 'Stacked'], ['grouped', 'Side by side'], ['percent', '100%']]} />}
-                {!waterfall && nSeries > 1 && d.mode === 'percent' && <span style={smallLabel}>Each bar is a whole, its parts shown as shares of it.</span>}
+                <div style={sectionTitle}>{t('graphs.chart.bars')}</div>
+                <Segmented label={t('graphs.chart.direction')} value={d.orient} onChange={v => edit({ orient: v })} options={[['horizontal', t('graphs.chart.across')], ['vertical', t('graphs.chart.up')]]} />
+                {!waterfall && nSeries > 1 && <Segmented label={t('graphs.chart.series')} value={d.mode} onChange={v => edit({ mode: v })} options={[['stacked', t('graphs.chart.stacked')], ['grouped', t('graphs.chart.sideBySide')], ['percent', '100%']]} />}
+                {!waterfall && nSeries > 1 && d.mode === 'percent' && <span style={smallLabel}>{t('graphs.chart.percentHint')}</span>}
                 <label style={check}>
                   <input type="checkbox" checked={d.totals} onChange={e => edit({ totals: e.target.checked })} style={{ accentColor: 'var(--accent)' }} />
-                  {waterfall ? 'Each bar’s change or total, with the notes' : nSeries > 1 && d.mode === 'grouped' ? 'Each bar’s value, and the notes' : 'Totals at the ends, with the notes'}
+                  {waterfall ? t('graphs.chart.totalsWaterfall') : nSeries > 1 && d.mode === 'grouped' ? t('graphs.chart.totalsGrouped') : t('graphs.chart.totals')}
                 </label>
                 {(waterfall || nSeries > 1) && (
                   <label style={check}>
-                    <input type="checkbox" checked={d.legend} onChange={e => edit({ legend: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {waterfall ? 'A key to the colors' : 'A key to the series'}
+                    <input type="checkbox" checked={d.legend} onChange={e => edit({ legend: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {waterfall ? t('graphs.chart.keyColors') : t('graphs.chart.keySeries')}
                   </label>
                 )}
               </section>
@@ -244,15 +247,15 @@ export default function ChartEditorModal({ initial, slideBg, isNew, onSave, onCl
 
             {line && (
               <section style={section}>
-                <div style={sectionTitle}>Lines</div>
-                <Segmented label="Values" value={d.labels} onChange={v => edit({ labels: v })} options={[['end', 'At the ends'], ['points', 'At every point'], ['none', 'None']]} />
-                <span style={smallLabel}>{d.labels === 'end' ? 'Each line’s last value at its end, with its name when there are several.' : d.labels === 'points' ? 'Each point’s value above it.' : 'Just the lines, read against the axis.'}</span>
+                <div style={sectionTitle}>{t('graphs.chart.lines')}</div>
+                <Segmented label={t('graphs.chart.values')} value={d.labels} onChange={v => edit({ labels: v })} options={[['end', t('graphs.chart.atEnds')], ['points', t('graphs.chart.atPoints')], ['none', t('common.none')]]} />
+                <span style={smallLabel}>{d.labels === 'end' ? t('graphs.chart.atEndsHint') : d.labels === 'points' ? t('graphs.chart.atPointsHint') : t('graphs.chart.noValuesHint')}</span>
                 <label style={check}>
-                  <input type="checkbox" checked={d.area} onChange={e => edit({ area: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Shade under the lines
+                  <input type="checkbox" checked={d.area} onChange={e => edit({ area: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {t('graphs.chart.area')}
                 </label>
                 {nSeries > 1 && (
                   <label style={check}>
-                    <input type="checkbox" checked={d.legend} onChange={e => edit({ legend: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> A key to the lines
+                    <input type="checkbox" checked={d.legend} onChange={e => edit({ legend: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {t('graphs.chart.keyLines')}
                   </label>
                 )}
               </section>
@@ -260,46 +263,46 @@ export default function ChartEditorModal({ initial, slideBg, isNew, onSave, onCl
 
             {pie && (
               <section style={section}>
-                <div style={sectionTitle}>Slices</div>
-                <Segmented label="Labels" value={d.labels} onChange={v => edit({ labels: v })} options={[['percent', 'Percent'], ['value', 'Value'], ['none', 'No labels']]} />
-                <span style={smallLabel}>Shown inside each slice wide enough for it.</span>
+                <div style={sectionTitle}>{t('graphs.chart.slices')}</div>
+                <Segmented label={t('graphs.chart.labels')} value={d.labels} onChange={v => edit({ labels: v })} options={[['percent', t('graphs.chart.percent')], ['value', t('graphs.chart.value')], ['none', t('graphs.chart.noLabels')]]} />
+                <span style={smallLabel}>{t('graphs.chart.labelsHint')}</span>
                 <label style={check}>
-                  <input type="checkbox" checked={d.donut} onChange={e => edit({ donut: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> A donut, with the total in the middle
+                  <input type="checkbox" checked={d.donut} onChange={e => edit({ donut: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {t('graphs.chart.donut')}
                 </label>
                 <label style={check}>
-                  <input type="checkbox" checked={d.legend} onChange={e => edit({ legend: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> A key, with each slice’s value and share
+                  <input type="checkbox" checked={d.legend} onChange={e => edit({ legend: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {t('graphs.chart.keySlices')}
                 </label>
               </section>
             )}
 
             <section style={section}>
-              <div style={sectionTitle}>Steps</div>
-              <Segmented label="Build" value={reveal} onChange={v => edit({ reveal: v })} options={revealOptions} />
+              <div style={sectionTitle}>{t('graphs.chart.steps')}</div>
+              <Segmented label={t('graphs.chart.build')} value={reveal} onChange={v => edit({ reveal: v })} options={revealOptions} />
               <span style={smallLabel}>
-                {reveal === 'none' ? 'The whole chart shows when the slide opens.'
-                  : `${steps} ${steps === 1 ? 'step' : 'steps'}: ${pie ? 'each slice opens out' : line ? (reveal === 'series' ? 'each line draws itself in' : 'the lines draw on to the next point') : waterfall ? 'each bar grows in' : reveal === 'series' ? 'each series’ bars grow in' : 'each category’s bars grow in'} at a click, in the order they’re written.`}
+                {reveal === 'none' ? t('graphs.chart.allAtOnceDesc')
+                  : t(`graphs.chart.stepsDesc.${pie ? 'pie' : line ? (reveal === 'series' ? 'lineSeries' : 'linePoint') : waterfall ? 'waterfall' : reveal === 'series' ? 'barSeries' : 'barCategory'}`, { count: steps })}
               </span>
               {reveal !== 'none' && (
                 <label style={check}>
-                  <input type="checkbox" checked={d.dimPast} onChange={e => edit({ dimPast: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Fade the earlier steps
+                  <input type="checkbox" checked={d.dimPast} onChange={e => edit({ dimPast: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {t('graphs.chart.fadePast')}
                 </label>
               )}
             </section>
 
             <section style={section}>
-              <div style={sectionTitle}>Copy</div>
+              <div style={sectionTitle}>{t('common.copy')}</div>
               <div style={row}>
-                <button className="btn btn-secondary" style={smallButton} onClick={() => copy(chartCsv(d.source), 'csv')}>{copied === 'csv' ? 'Copied' : 'CSV'}</button>
-                <button className="btn btn-secondary" style={smallButton} disabled={!!err} onClick={() => copy(chartSvg({ ...d, id: 'copy' }, { standalone: true }), 'svg')}>{copied === 'svg' ? 'Copied' : 'SVG'}</button>
+                <button className="btn btn-secondary" style={smallButton} onClick={() => copy(chartCsv(d.source), 'csv')}>{copied === 'csv' ? t('common.copied') : 'CSV'}</button>
+                <button className="btn btn-secondary" style={smallButton} disabled={!!err} onClick={() => copy(chartSvg({ ...d, id: 'copy' }, { standalone: true }), 'svg')}>{copied === 'svg' ? t('common.copied') : 'SVG'}</button>
               </div>
-              <span style={smallLabel}>The table as CSV, for a spreadsheet, or the chart as an SVG picture.</span>
+              <span style={smallLabel}>{t('graphs.chart.copyHint')}</span>
             </section>
           </div>
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, padding: '10px 16px', borderTop: '1px solid var(--border, #333)' }}>
-          <button className="btn btn-secondary" onClick={cancel}>Cancel</button>
-          <button className="btn btn-primary" onClick={save} disabled={!!err}>{isNew ? 'Insert' : 'Save'}</button>
+          <button className="btn btn-secondary" onClick={cancel}>{t('common.cancel')}</button>
+          <button className="btn btn-primary" onClick={save} disabled={!!err}>{isNew ? t('common.insert') : t('common.save')}</button>
         </div>
       </div>
     </div>

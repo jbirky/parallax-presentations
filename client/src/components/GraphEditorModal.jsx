@@ -12,41 +12,43 @@ import { createMathParser } from '../utils/graphParser'
 import { graphPageHtml, graphConfig, GRAPH_COLORS, DEFAULT_VIEW, DEFAULT_VIEW_3D, DEFAULT_CAMERA, defaultGraph, defaultGraph3d, newExpressionId } from '../utils/graphPage'
 import { subscribeGraphData, graphDataVersion, linkedDatasets, pollDatasets, listGraphDatasets, datasetNamed, loadGraphData, graphDataFor, dataExtent, paddedView } from '../utils/graphData'
 import { POLL_LINES } from '../utils/pollData'
+import { useT, useI18n } from '../i18n'
 
+// Their names: graphs.graph.examples.<id> (examples3 for 3D)
 const EXAMPLES = [
-  ['Function', 'y = x^2 - 2'],
-  ['With a slider', 'y = a sin(bx)'],
-  ['Circle', 'x^2 + y^2 = 9'],
-  ['Shaded region', 'y < 0.5x + 1'],
-  ['Parametric curve', '(3cos t, 2sin t)'],
-  ['Polar curve', 'r = 2 + 2cos θ'],
-  ['Point', '(2, 3)'],
-  ['Draggable point', '(p, q)'],
-  ['Piecewise', 'y = {x < 0: -x, x^2}'],
-  ['Restricted domain', 'y = √x {0 < x < 4}'],
-  ['Define a function', 'f(x) = e^(-x^2)'],
-  ['Vector field', 'F(x, y) = (-y, x)'],
-  ['System (phase portrait)', "(x', y') = (y, -sin x - 0.3y)"],
-  ['Slope field', 'dy/dx = x - y'],
-  ['Path from a point', '(x, y)(0) = (1, 0)'],
-  ['Solution through a point', 'y(0) = 1'],
+  ['function', 'y = x^2 - 2'],
+  ['slider', 'y = a sin(bx)'],
+  ['circle', 'x^2 + y^2 = 9'],
+  ['region', 'y < 0.5x + 1'],
+  ['parametric', '(3cos t, 2sin t)'],
+  ['polar', 'r = 2 + 2cos θ'],
+  ['point', '(2, 3)'],
+  ['draggable', '(p, q)'],
+  ['piecewise', 'y = {x < 0: -x, x^2}'],
+  ['restricted', 'y = √x {0 < x < 4}'],
+  ['define', 'f(x) = e^(-x^2)'],
+  ['vectorField', 'F(x, y) = (-y, x)'],
+  ['system', "(x', y') = (y, -sin x - 0.3y)"],
+  ['slopeField', 'dy/dx = x - y'],
+  ['path', '(x, y)(0) = (1, 0)'],
+  ['solution', 'y(0) = 1'],
 ]
 
 // A 3D graph's examples; some set their parameters' ranges
 const EXAMPLES_3D = [
-  ['Surface', 'z = sin x cos y'],
-  ['Saddle', 'z = (x^2 - y^2)/10'],
-  ['Cylindrical (r, θ)', 'z = 8 - r^2/4 {r < 6}'],
-  ['Sphere', 'x^2 + y^2 + z^2 = 36'],
-  ['Cylinder', 'r = 4'],
-  ['Parametric surface (torus)', '((6 + 2cos v)cos u, (6 + 2cos v)sin u, 2sin v)', { uMin: 0, uMax: 2 * Math.PI, vMin: 0, vMax: 2 * Math.PI }],
-  ['Curve (helix)', '(5cos t, 5sin t, t/2 - 8)', { min: 0, max: 32 }],
-  ['Point', '(2, 3, 4)'],
-  ['Define a function', 'f(x, y) = e^(-(x^2 + y^2)/20) 8'],
-  ['Value in space, sliced', 'w = sin x + sin y + sin z'],
-  ['Level surfaces', 'f(x, y, z) = x^2 + y^2 - z^2', { volume: { draw: 'levels' } }],
-  ['Value in space as points', 'w = e^(-(x^2 + y^2 + z^2)/30)', { volume: { draw: 'points' } }],
-  ['Surface colored by a function', 'x^2 + y^2 + z^2 = 64', { surface: { color: 'function', colorBy: 'x y z' } }],
+  ['surface', 'z = sin x cos y'],
+  ['saddle', 'z = (x^2 - y^2)/10'],
+  ['cylindrical', 'z = 8 - r^2/4 {r < 6}'],
+  ['sphere', 'x^2 + y^2 + z^2 = 36'],
+  ['cylinder', 'r = 4'],
+  ['torus', '((6 + 2cos v)cos u, (6 + 2cos v)sin u, 2sin v)', { uMin: 0, uMax: 2 * Math.PI, vMin: 0, vMax: 2 * Math.PI }],
+  ['helix', '(5cos t, 5sin t, t/2 - 8)', { min: 0, max: 32 }],
+  ['point', '(2, 3, 4)'],
+  ['define', 'f(x, y) = e^(-(x^2 + y^2)/20) 8'],
+  ['sliced', 'w = sin x + sin y + sin z'],
+  ['levels', 'f(x, y, z) = x^2 + y^2 - z^2', { volume: { draw: 'levels' } }],
+  ['volumePoints', 'w = e^(-(x^2 + y^2 + z^2)/30)', { volume: { draw: 'points' } }],
+  ['colored', 'x^2 + y^2 + z^2 = 64', { surface: { color: 'function', colorBy: 'x y z' } }],
 ]
 const SURFACE_KINDS = ['surface', 'psurface', 'implicit3']
 // A value in space's options and their defaults (graphRuntime's VOLUME)
@@ -61,17 +63,18 @@ const FIELD_DEFAULTS = {
   slope: { draw: 'slopes', density: 'normal', length: 'equal', colorBy: 'line', shade: 'none', equilibria: false, separatrices: false, nullclines: false, traceDet: false, clicks: true },
 }
 const FIELD_KINDS = ['vector', 'system', 'slope']
-const OVERLAYS = [['equilibria', 'Equilibria, classified'], ['separatrices', 'Separatrices of saddles'], ['nullclines', 'Nullclines (x′ = 0, y′ = 0)'], ['traceDet', 'Trace–determinant plane']]
+const OVERLAYS = ['equilibria', 'separatrices', 'nullclines', 'traceDet']
 
 // What a field line was read as, under it
-function fieldNote(it, lineOf) {
+function fieldNote(it, lineOf, t) {
+  const say = (key, vars) => t(`graphs.graph.fieldNote.${key}`, vars)
   switch (it.kind) {
-    case 'vector': return it.gradOf ? `Vector field, the gradient of ${it.gradOf}` : 'Vector field'
-    case 'system': return `${it.polar ? 'Polar system' : 'System'}, with line ${lineOf(it.partner)}`
-    case 'partner': return `Part of line ${lineOf(it.partnerOf)}’s system`
-    case 'slope': return 'Slope field, dy/dx'
-    case 'solution': return `Solution of line ${lineOf(it.owner)}’s slope field`
-    case 'trajectory': return `Path along line ${lineOf(it.owner)}${it.dragX || it.dragY ? '; drag its start' : ''}`
+    case 'vector': return it.gradOf ? say('gradient', { f: it.gradOf }) : say('vector')
+    case 'system': return say(it.polar ? 'polarSystem' : 'system', { line: lineOf(it.partner) })
+    case 'partner': return say('partner', { line: lineOf(it.partnerOf) })
+    case 'slope': return say('slope')
+    case 'solution': return say('solution', { line: lineOf(it.owner) })
+    case 'trajectory': return say(it.dragX || it.dragY ? 'pathDrag' : 'path', { line: lineOf(it.owner) })
     default: return ''
   }
 }
@@ -123,33 +126,35 @@ function NumberField({ value, onCommit, width = 60, title, constant, placeholder
 
 // How a value shown as color is colored: its map and range
 function ColorScaleRow({ opts, set, constant }) {
+  const t = useT()
   return (
     <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-      <span style={{ ...smallLabel, width: 44 }}>Map</span>
+      <span style={{ ...smallLabel, width: 44 }}>{t('graphs.graph.map')}</span>
       <select value={opts.cmap || 'auto'} onChange={e => set({ cmap: e.target.value })} style={{ ...inputStyle, flex: 1, minWidth: 0 }}
-        title="Auto is blue to orange, gray at 0, when the values are both negative and positive; otherwise viridis">
-        <option value="auto">Auto</option>
+        title={t('graphs.graph.mapTitle')}>
+        <option value="auto">{t('common.auto')}</option>
         <option value="viridis">Viridis</option>
-        <option value="diverging">Blue to orange</option>
+        <option value="diverging">{t('graphs.graph.blueOrange')}</option>
       </select>
-      <NumberField value={opts.wMin} constant={constant} width={50} placeholder="auto" title="The color range’s bottom" onCommit={v => set({ wMin: v })} />
-      <span style={smallLabel}>to</span>
-      <NumberField value={opts.wMax} constant={constant} width={50} placeholder="auto" title="The color range’s top" onCommit={v => set({ wMax: v })} />
+      <NumberField value={opts.wMin} constant={constant} width={50} placeholder={t('graphs.graph.autoLower')} title={t('graphs.graph.rangeBottom')} onCommit={v => set({ wMin: v })} />
+      <span style={smallLabel}>{t('graphs.graph.to')}</span>
+      <NumberField value={opts.wMax} constant={constant} width={50} placeholder={t('graphs.graph.autoLower')} title={t('graphs.graph.rangeTop')} onCommit={v => set({ wMax: v })} />
     </div>
   )
 }
 
 const NUMERIC = new Set(['integer', 'float'])
-const MARKS = [['points', 'Points'], ['line', 'Line'], ['bars', 'Bars']]
+const MARKS = ['points', 'line', 'bars']
 
 // A select of a dataset's columns; numeric ones only for a position
 function ColumnSelect({ ds, value, onChange, numeric, none, title, width }) {
+  const t = useT()
   const columns = (ds?.columns || []).filter(c => !numeric || NUMERIC.has(c.type))
   const known = columns.some(c => c.name === value)
   return (
     <select value={value || ''} onChange={e => onChange(e.target.value || undefined)} title={title}
       style={{ ...inputStyle, width: width || undefined, flex: width ? undefined : 1, minWidth: 0 }}>
-      <option value="">{none || 'Choose…'}</option>
+      <option value="">{none || t('graphs.graph.choose')}</option>
       {value && !known && <option value={value}>{value}</option>}
       {columns.map(c => <option key={c.name} value={c.name}>{c.name}</option>)}
     </select>
@@ -159,11 +164,12 @@ function ColumnSelect({ ds, value, onChange, numeric, none, title, width }) {
 // The step a line leaves at, after the one it appears at: for a layer that
 // goes, such as raw data making way for its fit
 function LeaveSelect({ ex, onChange }) {
+  const t = useT()
   const from = ex.step || 0
   return (
-    <select value={ex.until || 0} onChange={e => onChange(+e.target.value || undefined)} aria-label="Leaves" style={{ ...inputStyle, flex: 1 }}>
-      <option value={0}>Stays</option>
-      {Array.from({ length: 12 }, (_, i) => i + 1).filter(n => n > from).map(n => <option key={n} value={n}>At step {n}</option>)}
+    <select value={ex.until || 0} onChange={e => onChange(+e.target.value || undefined)} aria-label={t('graphs.graph.leaves')} style={{ ...inputStyle, flex: 1 }}>
+      <option value={0}>{t('graphs.graph.stays')}</option>
+      {Array.from({ length: 12 }, (_, i) => i + 1).filter(n => n > from).map(n => <option key={n} value={n}>{t('graphs.graph.atStep', { n })}</option>)}
     </select>
   )
 }
@@ -174,13 +180,14 @@ const stepPatch = (ex, step) => ({ step, ...(ex.until && step && ex.until <= ste
 // A data line: the dataset whose rows it plots, and how. Under it, how many
 // rows it has, or why it has none
 function DataLine({ ex, index, datasets, polls, rows, palette, open, onUpdate, onToggleOptions, onRemove }) {
+  const { t, locale } = useI18n()
   const spec = ex.data || {}
   const ds = datasetNamed(spec.dataset)
   const set = patch => onUpdate({ data: { ...spec, ...patch } })
   // A poll's table comes with the columns that draw it; other datasets keep
   // the line's own choices
   const choose = name => {
-    const poll = polls.find(t => t.name === name)
+    const poll = polls.find(p => p.name === name)
     if (poll) onUpdate({ data: { dataset: name, ...POLL_LINES[poll.table] } })
     else set({ dataset: name })
   }
@@ -191,17 +198,18 @@ function DataLine({ ex, index, datasets, polls, rows, palette, open, onUpdate, o
       {control}
     </div>
   )
-  const status = !rows ? '' : rows.error ? rows.error : rows.loading ? 'Loading the rows…'
-    : rows.sample ? 'Sample answers, until the poll runs in Live Present'
-    : Array.isArray(rows.x) ? (rows.total > rows.x.length ? `${rows.x.length.toLocaleString()} of ${rows.total.toLocaleString()} rows` : `${rows.x.length.toLocaleString()} rows`) : ''
+  const num = n => n.toLocaleString(locale)
+  const status = !rows ? '' : rows.error ? rows.error : rows.loading ? t('graphs.graph.loadingRows')
+    : rows.sample ? t('graphs.graph.sampleAnswers')
+    : Array.isArray(rows.x) ? (rows.total > rows.x.length ? t('graphs.graph.rowsOf', { n: num(rows.x.length), total: num(rows.total) }) : t('graphs.graph.rows', { n: num(rows.x.length) })) : ''
   return (
     <div style={{ borderBottom: '1px solid var(--border, #333)', padding: '8px 10px 8px 0', display: 'flex', gap: 6 }}>
       <div style={{ width: 34, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, paddingTop: 2, color: 'var(--text-muted)', fontSize: 10 }}>
         <span>{index + 1}</span>
         {spec.colorBy
-          ? <span title={`Colored by ${spec.colorBy}`} style={{ width: 18, height: 18, borderRadius: '50%', background: 'conic-gradient(#2a78d6, #eb6834, #1baf7a, #eda100, #2a78d6)', opacity: ex.hidden ? 0.3 : 1 }} />
+          ? <span title={t('graphs.graph.coloredBy', { column: spec.colorBy })} style={{ width: 18, height: 18, borderRadius: '50%', background: 'conic-gradient(#2a78d6, #eb6834, #1baf7a, #eda100, #2a78d6)', opacity: ex.hidden ? 0.3 : 1 }} />
           : (
-            <label title="Color" style={{ width: 18, height: 18, borderRadius: '50%', background: ex.hidden ? 'transparent' : color, border: `2px solid ${color}`, cursor: 'pointer', position: 'relative' }}>
+            <label title={t('common.color')} style={{ width: 18, height: 18, borderRadius: '50%', background: ex.hidden ? 'transparent' : color, border: `2px solid ${color}`, cursor: 'pointer', position: 'relative' }}>
               <input type="color" value={color} onChange={e => onUpdate({ color: e.target.value })}
                 style={{ position: 'absolute', inset: 0, opacity: 0, width: '100%', height: '100%', cursor: 'pointer' }} />
             </label>
@@ -210,60 +218,60 @@ function DataLine({ ex, index, datasets, polls, rows, palette, open, onUpdate, o
       <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
         <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
           <Database size={13} style={{ color: 'var(--text-muted)', flex: 'none' }} />
-          <select value={spec.dataset || ''} onChange={e => choose(e.target.value)} aria-label="Dataset" style={{ ...inputStyle, flex: 1, minWidth: 0 }}>
-            {!spec.dataset && <option value="">Choose a dataset…</option>}
+          <select value={spec.dataset || ''} onChange={e => choose(e.target.value)} aria-label={t('graphs.graph.dataset')} style={{ ...inputStyle, flex: 1, minWidth: 0 }}>
+            {!spec.dataset && <option value="">{t('graphs.graph.chooseDataset')}</option>}
             {spec.dataset && !ds && <option value={spec.dataset}>{spec.dataset}</option>}
             {(datasets || []).map(d => <option key={d.id} value={d.alias || d.name}>{d.alias || d.name}</option>)}
             {polls.length > 0 && (
-              <optgroup label="Poll answers">
-                {polls.map(t => <option key={t.name} value={t.name}>{t.label}</option>)}
+              <optgroup label={t('graphs.graph.pollAnswers')}>
+                {polls.map(p => <option key={p.name} value={p.name}>{p.label}</option>)}
               </optgroup>
             )}
           </select>
-          <select value={spec.mark || 'points'} onChange={e => set({ mark: e.target.value })} aria-label="Drawn as" style={{ ...inputStyle, width: 74 }}>
-            {MARKS.map(([v, label]) => <option key={v} value={v}>{label}</option>)}
+          <select value={spec.mark || 'points'} onChange={e => set({ mark: e.target.value })} aria-label={t('graphs.graph.drawnAs')} style={{ ...inputStyle, width: 74 }}>
+            {MARKS.map(v => <option key={v} value={v}>{t(`graphs.graph.marks.${v}`)}</option>)}
           </select>
-          <button title={ex.hidden ? 'Show' : 'Hide'} onClick={() => onUpdate({ hidden: !ex.hidden })} style={iconButton}>{ex.hidden ? <EyeOff size={14} /> : <Eye size={14} />}</button>
-          <button title="Options" onClick={onToggleOptions} style={{ ...iconButton, color: open ? 'var(--accent)' : iconButton.color }}><SlidersHorizontal size={14} /></button>
-          <button title="Delete" onClick={onRemove} style={iconButton}><X size={14} /></button>
+          <button title={ex.hidden ? t('common.show') : t('common.hide')} onClick={() => onUpdate({ hidden: !ex.hidden })} style={iconButton}>{ex.hidden ? <EyeOff size={14} /> : <Eye size={14} />}</button>
+          <button title={t('graphs.graph.options')} onClick={onToggleOptions} style={{ ...iconButton, color: open ? 'var(--accent)' : iconButton.color }}><SlidersHorizontal size={14} /></button>
+          <button title={t('common.delete')} onClick={onRemove} style={iconButton}><X size={14} /></button>
         </div>
         <div style={{ display: 'flex', gap: 6, alignItems: 'center', ...smallLabel }}>
           <i style={{ fontFamily: 'serif', fontSize: 13 }}>x</i>
-          <ColumnSelect ds={ds} value={spec.x} numeric onChange={v => set({ x: v })} title="Across" />
+          <ColumnSelect ds={ds} value={spec.x} numeric onChange={v => set({ x: v })} title={t('graphs.graph.across')} />
           <i style={{ fontFamily: 'serif', fontSize: 13 }}>y</i>
-          <ColumnSelect ds={ds} value={spec.y} numeric onChange={v => set({ y: v })} title="Up" />
+          <ColumnSelect ds={ds} value={spec.y} numeric onChange={v => set({ y: v })} title={t('graphs.graph.up')} />
         </div>
         {status && <div style={{ fontSize: 11, color: rows?.error ? '#e5484d' : 'var(--text-muted, #888)' }}>{status}</div>}
         {open && (
           <div style={{ padding: 8, borderRadius: 6, background: 'var(--bg-hover, #252530)', display: 'flex', flexDirection: 'column', gap: 6 }}>
-            {row('Color by', <ColumnSelect ds={ds} value={spec.colorBy} none="One color" onChange={v => set({ colorBy: v })} title="Categories get colors; numbers a scale" />)}
-            {(spec.mark || 'points') === 'points' && row('Size by', <ColumnSelect ds={ds} value={spec.sizeBy} numeric none="One size" onChange={v => set({ sizeBy: v })} title="Bigger values, bigger points (by area)" />)}
-            {row('Label', <ColumnSelect ds={ds} value={spec.label} none="None" onChange={v => set({ label: v })} title="Shown when pointing at a row" />)}
-            {spec.mark === 'bars' && row('Bars end at', <ColumnSelect ds={ds} value={spec.x2} numeric none="Halfway to the next" onChange={v => set({ x2: v })} title="A histogram's bin ends: the bin step's _to column" />)}
-            {row('x errors', <ColumnSelect ds={ds} value={spec.xErr} numeric none="None" onChange={v => set({ xErr: v })} title="± this much across" />)}
-            {row('y errors', <ColumnSelect ds={ds} value={spec.yErr} numeric none="None" onChange={v => set({ yErr: v })} title="± this much up and down" />)}
-            {(spec.mark || 'points') === 'points' && row('Point size', (
+            {row(t('graphs.graph.colorBy'), <ColumnSelect ds={ds} value={spec.colorBy} none={t('graphs.graph.oneColor')} onChange={v => set({ colorBy: v })} title={t('graphs.graph.colorByTitle')} />)}
+            {(spec.mark || 'points') === 'points' && row(t('graphs.graph.sizeBy'), <ColumnSelect ds={ds} value={spec.sizeBy} numeric none={t('graphs.graph.oneSize')} onChange={v => set({ sizeBy: v })} title={t('graphs.graph.sizeByTitle')} />)}
+            {row(t('graphs.graph.label'), <ColumnSelect ds={ds} value={spec.label} none={t('common.none')} onChange={v => set({ label: v })} title={t('graphs.graph.labelTitle')} />)}
+            {spec.mark === 'bars' && row(t('graphs.graph.barsEnd'), <ColumnSelect ds={ds} value={spec.x2} numeric none={t('graphs.graph.halfway')} onChange={v => set({ x2: v })} title={t('graphs.graph.barsEndTitle', { column: '_to' })} />)}
+            {row(t('graphs.graph.xErrors'), <ColumnSelect ds={ds} value={spec.xErr} numeric none={t('common.none')} onChange={v => set({ xErr: v })} title={t('graphs.graph.xErrTitle')} />)}
+            {row(t('graphs.graph.yErrors'), <ColumnSelect ds={ds} value={spec.yErr} numeric none={t('common.none')} onChange={v => set({ yErr: v })} title={t('graphs.graph.yErrTitle')} />)}
+            {(spec.mark || 'points') === 'points' && row(t('graphs.graph.pointSize'), (
               <select value={spec.size || 3} onChange={e => set({ size: +e.target.value })} style={{ ...inputStyle, flex: 1 }}>
-                {[[1.5, 'Tiny'], [2, 'Small'], [3, 'Normal'], [4.5, 'Large'], [6, 'Huge']].map(([v, label]) => <option key={v} value={v}>{label}</option>)}
+                {[[1.5, 'tiny'], [2, 'small'], [3, 'normal'], [4.5, 'large'], [6, 'huge']].map(([v, id]) => <option key={v} value={v}>{t(`graphs.graph.sizes.${id}`)}</option>)}
               </select>
             ))}
-            {spec.mark === 'line' && row('Line', (
+            {spec.mark === 'line' && row(t('graphs.graph.line'), (
               <select value={ex.style || 'solid'} onChange={e => onUpdate({ style: e.target.value })} style={{ ...inputStyle, flex: 1 }}>
-                <option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option>
+                <option value="solid">{t('graphs.graph.solid')}</option><option value="dashed">{t('graphs.graph.dashed')}</option><option value="dotted">{t('graphs.graph.dotted')}</option>
               </select>
             ))}
-            {row('Opacity', (
+            {row(t('common.opacity'), (
               <select value={spec.opacity || 0.85} onChange={e => set({ opacity: +e.target.value })} style={{ ...inputStyle, flex: 1 }}>
-                {[[1, 'Solid'], [0.85, 'Normal'], [0.6, 'See-through'], [0.35, 'Faint']].map(([v, label]) => <option key={v} value={v}>{label}</option>)}
+                {[[1, 'solid'], [0.85, 'normal'], [0.6, 'seeThrough'], [0.35, 'faint']].map(([v, id]) => <option key={v} value={v}>{t(`graphs.graph.opacities.${id}`)}</option>)}
               </select>
             ))}
-            {row('Appears', (
+            {row(t('graphs.graph.appears'), (
               <select value={ex.step || 0} onChange={e => onUpdate(stepPatch(ex, +e.target.value || undefined))} style={{ ...inputStyle, flex: 1 }}>
-                <option value={0}>With the slide</option>
-                {Array.from({ length: 12 }, (_, i) => i + 1).map(n => <option key={n} value={n}>At step {n}</option>)}
+                <option value={0}>{t('graphs.graph.withSlide')}</option>
+                {Array.from({ length: 12 }, (_, i) => i + 1).map(n => <option key={n} value={n}>{t('graphs.graph.atStep', { n })}</option>)}
               </select>
             ))}
-            {row('Leaves', <LeaveSelect ex={ex} onChange={until => onUpdate({ until })} />)}
+            {row(t('graphs.graph.leaves'), <LeaveSelect ex={ex} onChange={until => onUpdate({ until })} />)}
           </div>
         )}
       </div>
@@ -272,6 +280,7 @@ function DataLine({ ex, index, datasets, polls, rows, palette, open, onUpdate, o
 }
 
 export default function GraphEditorModal({ initial, size, slideBg, stability = null, isNew, onSave, onClose }) {
+  const t = useT()
   const P = useMemo(() => createMathParser(), [])
   const constant = useConstant(P)
   const [graph, setGraph] = useState(() => ({ ...initial, view: { ...DEFAULT_VIEW, ...(initial.view || {}) } }))
@@ -485,11 +494,11 @@ export default function GraphEditorModal({ initial, size, slideBg, stability = n
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 10000, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
       onKeyDown={e => { if (e.key === 'Escape') onClose() }}>
-      <div role="dialog" aria-label="Graph editor" style={{ background: 'var(--bg-card, #1e1e2e)', borderRadius: 12, width: 'min(1240px, 96vw)', height: 'min(800px, 94vh)', display: 'flex', flexDirection: 'column', border: '1px solid var(--border, #333)', overflow: 'hidden' }}>
+      <div role="dialog" aria-label={t('graphs.graph.editor')} style={{ background: 'var(--bg-card, #1e1e2e)', borderRadius: 12, width: 'min(1240px, 96vw)', height: 'min(800px, 94vh)', display: 'flex', flexDirection: 'column', border: '1px solid var(--border, #333)', overflow: 'hidden' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 18px', borderBottom: '1px solid var(--border, #333)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>Graph</span>
-            <div role="group" aria-label="2D or 3D" style={{ display: 'inline-flex', border: '1px solid var(--border, #333)', borderRadius: 6, overflow: 'hidden' }}>
+            <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>{t('graphs.graph.title')}</span>
+            <div role="group" aria-label={t('graphs.graph.dims')} style={{ display: 'inline-flex', border: '1px solid var(--border, #333)', borderRadius: 6, overflow: 'hidden' }}>
               {[[2, '2D'], [3, '3D']].map(([d, label]) => (
                 <button key={d} type="button" aria-pressed={(graph.dims === 3 ? 3 : 2) === d} onClick={() => switchDims(d)}
                   style={{ border: 'none', padding: '3px 12px', fontSize: 12, cursor: 'pointer', background: (graph.dims === 3 ? 3 : 2) === d ? 'var(--accent)' : 'transparent', color: (graph.dims === 3 ? 3 : 2) === d ? '#fff' : 'var(--text-secondary, #ccc)' }}>
@@ -499,8 +508,8 @@ export default function GraphEditorModal({ initial, size, slideBg, stability = n
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <a href="/#docs/tutorials/graphs" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>How to use</a>
-            <button onClick={onClose} aria-label="Close" style={{ ...iconButton, fontSize: 18 }}><X size={18} /></button>
+            <a href="/#docs/tutorials/graphs" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>{t('graphs.graph.howTo')}</a>
+            <button onClick={onClose} aria-label={t('common.close')} style={{ ...iconButton, fontSize: 18 }}><X size={18} /></button>
           </div>
         </div>
 
@@ -542,7 +551,7 @@ export default function GraphEditorModal({ initial, size, slideBg, stability = n
                 const fieldOpts = isField ? { ...FIELD_DEFAULTS[it.kind], ...(ex.field || {}) } : null
                 const setField = patch => updateExpr(ex.id, { field: { ...(ex.field || {}), ...patch } })
                 const lineOf = id => expressions.findIndex(e => e.id === id) + 1
-                const note = fieldNote(it, lineOf)
+                const note = fieldNote(it, lineOf, t)
                 const slider = { ...SLIDER_DEFAULTS, ...(ex.slider || {}) }
                 const missing = (it.missing || []).filter(n => analysis.missing.includes(n))
                 return (
@@ -550,10 +559,10 @@ export default function GraphEditorModal({ initial, size, slideBg, stability = n
                     <div style={{ width: 34, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, paddingTop: 2, color: 'var(--text-muted)', fontSize: 10 }}>
                       <span>{index + 1}</span>
                       {isVolume && (
-                        <span title="Colored by its value" style={{ width: 18, height: 18, borderRadius: '50%', background: 'linear-gradient(135deg, #440154, #3b528b, #21918c, #5ec962, #fde725)', opacity: ex.hidden ? 0.3 : 1 }} />
+                        <span title={t('graphs.graph.coloredByValue')} style={{ width: 18, height: 18, borderRadius: '50%', background: 'linear-gradient(135deg, #440154, #3b528b, #21918c, #5ec962, #fde725)', opacity: ex.hidden ? 0.3 : 1 }} />
                       )}
                       {drawn && !isVolume && (
-                        <label title="Color" style={{ width: 18, height: 18, borderRadius: '50%', background: ex.hidden ? 'transparent' : (ex.color || palette[0]), border: `2px solid ${ex.color || palette[0]}`, cursor: 'pointer', position: 'relative' }}>
+                        <label title={t('common.color')} style={{ width: 18, height: 18, borderRadius: '50%', background: ex.hidden ? 'transparent' : (ex.color || palette[0]), border: `2px solid ${ex.color || palette[0]}`, cursor: 'pointer', position: 'relative' }}>
                           <input type="color" value={ex.color || palette[0]} onChange={e => updateExpr(ex.id, { color: e.target.value })}
                             style={{ position: 'absolute', inset: 0, opacity: 0, width: '100%', height: '100%', cursor: 'pointer' }} />
                         </label>
@@ -565,22 +574,22 @@ export default function GraphEditorModal({ initial, size, slideBg, stability = n
                           ref={el => { inputs.current[ex.id] = el }}
                           value={ex.text}
                           spellCheck={false}
-                          placeholder={index === expressions.length - 1 ? 'Type an expression, like y = x^2' : ''}
+                          placeholder={index === expressions.length - 1 ? t('graphs.graph.typeExpression', { example: 'y = x^2' }) : ''}
                           onChange={e => updateExpr(ex.id, { text: e.target.value })}
                           onKeyDown={e => onKeyDown(e, ex, index)}
                           style={{ ...inputStyle, flex: 1, minWidth: 0, fontSize: 14, padding: '6px 8px', fontFamily: "'Cambria Math','STIX Two Math','Times New Roman',serif", borderColor: it.kind === 'error' ? '#e5484d' : 'var(--border, #333)' }}
                         />
                         {(drawn || isSlider) && (
-                          <button title={ex.hidden ? 'Show' : 'Hide'} onClick={() => updateExpr(ex.id, { hidden: !ex.hidden })} style={iconButton}>
+                          <button title={ex.hidden ? t('common.show') : t('common.hide')} onClick={() => updateExpr(ex.id, { hidden: !ex.hidden })} style={iconButton}>
                             {ex.hidden ? <EyeOff size={14} /> : <Eye size={14} />}
                           </button>
                         )}
                         {(drawn || isSlider) && (
-                          <button title="Options" onClick={() => setOpenOptions(o => (o === ex.id ? null : ex.id))} style={{ ...iconButton, color: openOptions === ex.id ? 'var(--accent)' : iconButton.color }}>
+                          <button title={t('graphs.graph.options')} onClick={() => setOpenOptions(o => (o === ex.id ? null : ex.id))} style={{ ...iconButton, color: openOptions === ex.id ? 'var(--accent)' : iconButton.color }}>
                             <SlidersHorizontal size={14} />
                           </button>
                         )}
-                        <button title="Delete" onClick={() => removeExpression(ex.id)} style={iconButton}><X size={14} /></button>
+                        <button title={t('common.delete')} onClick={() => removeExpression(ex.id)} style={iconButton}><X size={14} /></button>
                       </div>
 
                       {it.kind === 'error' && <div style={{ fontSize: 11, color: '#e5484d', marginTop: 4 }}>{it.error}</div>}
@@ -589,22 +598,22 @@ export default function GraphEditorModal({ initial, size, slideBg, stability = n
                       {it.kind === 'value' && <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 4 }}>= {fmtNumber(it.f(P.paramValues(analysis)))}</div>}
                       {missing.length > 0 && it.kind !== 'error' && (
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 5, alignItems: 'center' }}>
-                          <span style={smallLabel}>add slider:</span>
+                          <span style={smallLabel}>{t('graphs.graph.addSlider')}</span>
                           {missing.map(n => (
                             <button key={n} onClick={() => addSliders(ex.id, [n])} style={{ ...inputStyle, padding: '1px 8px', cursor: 'pointer', fontStyle: 'italic' }}>{n}</button>
                           ))}
-                          {missing.length > 1 && <button onClick={() => addSliders(ex.id, missing)} style={{ ...inputStyle, padding: '1px 8px', cursor: 'pointer' }}>all</button>}
+                          {missing.length > 1 && <button onClick={() => addSliders(ex.id, missing)} style={{ ...inputStyle, padding: '1px 8px', cursor: 'pointer' }}>{t('graphs.graph.allSliders')}</button>}
                         </div>
                       )}
 
                       {isSlider && (
                         <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginTop: 6 }}>
-                          <NumberField value={slider.min} constant={constant} width={48} title="Least value" onCommit={v => updateExpr(ex.id, { slider: { ...slider, min: v ?? SLIDER_DEFAULTS.min } })} />
+                          <NumberField value={slider.min} constant={constant} width={48} title={t('graphs.graph.leastValue')} onCommit={v => updateExpr(ex.id, { slider: { ...slider, min: v ?? SLIDER_DEFAULTS.min } })} />
                           <input type="range" min={Math.min(slider.min, slider.max)} max={Math.max(slider.min, slider.max)} step={slider.step || 'any'}
                             value={isFinite(it.literal) ? it.literal : 0}
                             onChange={e => updateExpr(ex.id, { text: `${ex.text.split('=')[0].trim()} = ${fmtNumber(+e.target.value)}` })}
                             style={{ flex: 1, minWidth: 0, accentColor: 'var(--accent)' }} />
-                          <NumberField value={slider.max} constant={constant} width={48} title="Greatest value" onCommit={v => updateExpr(ex.id, { slider: { ...slider, max: v ?? SLIDER_DEFAULTS.max } })} />
+                          <NumberField value={slider.max} constant={constant} width={48} title={t('graphs.graph.greatestValue')} onCommit={v => updateExpr(ex.id, { slider: { ...slider, max: v ?? SLIDER_DEFAULTS.max } })} />
                         </div>
                       )}
                       {it.kind === 'psurface' && (
@@ -630,159 +639,159 @@ export default function GraphEditorModal({ initial, size, slideBg, stability = n
                         <div style={{ marginTop: 8, padding: 8, borderRadius: 6, background: 'var(--bg-hover, #252530)', display: 'flex', flexDirection: 'column', gap: 6 }}>
                           {curve && (
                             <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                              <span style={{ ...smallLabel, width: 44 }}>Line</span>
+                              <span style={{ ...smallLabel, width: 44 }}>{t('graphs.graph.line')}</span>
                               <select value={ex.style || 'solid'} onChange={e => updateExpr(ex.id, { style: e.target.value })} style={{ ...inputStyle, flex: 1 }}>
-                                <option value="solid">Solid</option>
-                                <option value="dashed">Dashed</option>
-                                <option value="dotted">Dotted</option>
+                                <option value="solid">{t('graphs.graph.solid')}</option>
+                                <option value="dashed">{t('graphs.graph.dashed')}</option>
+                                <option value="dotted">{t('graphs.graph.dotted')}</option>
                               </select>
-                              <select value={ex.width || 2.5} onChange={e => updateExpr(ex.id, { width: +e.target.value })} style={{ ...inputStyle, width: 70 }} title="Thickness">
-                                {[1.5, 2.5, 3.5, 5].map(w => <option key={w} value={w}>{w === 2.5 ? 'Normal' : w < 2.5 ? 'Thin' : w === 3.5 ? 'Thick' : 'Heavy'}</option>)}
+                              <select value={ex.width || 2.5} onChange={e => updateExpr(ex.id, { width: +e.target.value })} style={{ ...inputStyle, width: 70 }} title={t('graphs.graph.thickness')}>
+                                {[1.5, 2.5, 3.5, 5].map(w => <option key={w} value={w}>{t(`graphs.graph.widths.${w === 2.5 ? 'normal' : w < 2.5 ? 'thin' : w === 3.5 ? 'thick' : 'heavy'}`)}</option>)}
                               </select>
                             </div>
                           )}
                           {it.kind === 'region' && (
                             <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                              <span style={{ ...smallLabel, width: 44 }}>Fill</span>
+                              <span style={{ ...smallLabel, width: 44 }}>{t('graphs.graph.fill')}</span>
                               <select value={ex.fill === 'hatched' ? 'hatched' : 'solid'} onChange={e => updateExpr(ex.id, { fill: e.target.value === 'hatched' ? 'hatched' : undefined })} style={{ ...inputStyle, flex: 1 }}
-                                title="Hatched: diagonal lines over a lighter tint, which still read in grayscale">
-                                <option value="solid">Solid</option>
-                                <option value="hatched">Hatched</option>
+                                title={t('graphs.graph.hatchedTitle')}>
+                                <option value="solid">{t('graphs.graph.solid')}</option>
+                                <option value="hatched">{t('graphs.graph.hatched')}</option>
                               </select>
                             </div>
                           )}
                           {it.kind === 'curve3' && (
                             <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                              <span style={{ ...smallLabel, width: 44 }}>Color</span>
+                              <span style={{ ...smallLabel, width: 44 }}>{t('common.color')}</span>
                               <select value={surf.color === 'function' ? 'function' : 'line'} onChange={e => pickColor(e.target.value)} style={{ ...inputStyle, flex: 1 }}>
-                                <option value="line">The line’s color</option>
-                                <option value="function">By a function…</option>
+                                <option value="line">{t('graphs.graph.lineColor')}</option>
+                                <option value="function">{t('graphs.graph.byFunction')}</option>
                               </select>
                             </div>
                           )}
                           {it.kind === 'point' && (
                             <>
                               <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                                <span style={{ ...smallLabel, width: 44 }}>Label</span>
-                                <input value={ex.label || ''} onChange={e => updateExpr(ex.id, { label: e.target.value })} placeholder="None" style={{ ...inputStyle, flex: 1 }} />
+                                <span style={{ ...smallLabel, width: 44 }}>{t('graphs.graph.label')}</span>
+                                <input value={ex.label || ''} onChange={e => updateExpr(ex.id, { label: e.target.value })} placeholder={t('common.none')} style={{ ...inputStyle, flex: 1 }} />
                               </div>
                               <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, color: 'var(--text-secondary)', cursor: 'pointer' }}>
                                 <input type="checkbox" checked={!!ex.showCoords} onChange={e => updateExpr(ex.id, { showCoords: e.target.checked })} style={{ accentColor: 'var(--accent)' }} />
-                                Show its coordinates
+                                {t('graphs.graph.showCoords')}
                               </label>
-                              {(it.dragX || it.dragY) && <div style={smallLabel}>Its sliders move when it’s dragged.</div>}
+                              {(it.dragX || it.dragY) && <div style={smallLabel}>{t('graphs.graph.dragSliders')}</div>}
                             </>
                           )}
                           {isSlider && (
                             <>
                               <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                                <span style={{ ...smallLabel, width: 44 }}>Step</span>
-                                <NumberField value={slider.step} constant={constant} width={70} placeholder="Any" onCommit={v => updateExpr(ex.id, { slider: { ...slider, step: v > 0 ? v : undefined } })} />
-                                <span style={{ ...smallLabel, marginLeft: 6 }}>Speed</span>
+                                <span style={{ ...smallLabel, width: 44 }}>{t('graphs.graph.step')}</span>
+                                <NumberField value={slider.step} constant={constant} width={70} placeholder={t('graphs.graph.any')} onCommit={v => updateExpr(ex.id, { slider: { ...slider, step: v > 0 ? v : undefined } })} />
+                                <span style={{ ...smallLabel, marginLeft: 6 }}>{t('graphs.graph.speed')}</span>
                                 <select value={slider.speed || 1} onChange={e => updateExpr(ex.id, { slider: { ...slider, speed: +e.target.value } })} style={{ ...inputStyle, width: 70 }}>
                                   {[0.25, 0.5, 1, 2, 4].map(s => <option key={s} value={s}>{s}×</option>)}
                                 </select>
                               </div>
                               <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, color: 'var(--text-secondary)', cursor: 'pointer' }}>
                                 <input type="checkbox" checked={!!slider.play} onChange={e => updateExpr(ex.id, { slider: { ...slider, play: e.target.checked } })} style={{ accentColor: 'var(--accent)' }} />
-                                <Play size={11} /> Play when the slide opens
+                                <Play size={11} /> {t('graphs.graph.play')}
                               </label>
-                              <div style={smallLabel}>Hide it (the eye) to leave it off the slide’s sliders.</div>
+                              <div style={smallLabel}>{t('graphs.graph.hideSlider')}</div>
                             </>
                           )}
                           {isField && (
                             <>
                               <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                                <span style={{ ...smallLabel, width: 44 }}>Draw as</span>
+                                <span style={{ ...smallLabel, width: 44 }}>{t('graphs.graph.drawAs')}</span>
                                 <select value={fieldOpts.draw} onChange={e => setField({ draw: e.target.value })} style={{ ...inputStyle, flex: 1 }}>
-                                  {(it.kind === 'slope' ? [['slopes', 'Slope marks'], ['streamlines', 'Streamlines']] : [['streamlines', 'Streamlines'], ['arrows', 'Arrows'], ['particles', 'Particles moving'], ['none', 'Nothing']])
-                                    .map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+                                  {(it.kind === 'slope' ? ['slopes', 'streamlines'] : ['streamlines', 'arrows', 'particles', 'none'])
+                                    .map(v => <option key={v} value={v}>{t(`graphs.graph.fieldDraw.${v}`)}</option>)}
                                 </select>
-                                <select value={fieldOpts.density} onChange={e => setField({ density: e.target.value })} style={{ ...inputStyle, width: 82 }} title="How close together">
-                                  <option value="sparse">Sparse</option>
-                                  <option value="normal">Normal</option>
-                                  <option value="dense">Dense</option>
+                                <select value={fieldOpts.density} onChange={e => setField({ density: e.target.value })} style={{ ...inputStyle, width: 82 }} title={t('graphs.graph.density')}>
+                                  <option value="sparse">{t('graphs.graph.sparse')}</option>
+                                  <option value="normal">{t('graphs.graph.normal')}</option>
+                                  <option value="dense">{t('graphs.graph.dense')}</option>
                                 </select>
                               </div>
                               {it.kind !== 'slope' && (fieldOpts.draw === 'arrows' || fieldOpts.draw === 'streamlines') && (
                                 <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                                  <span style={{ ...smallLabel, width: 44 }}>Color</span>
+                                  <span style={{ ...smallLabel, width: 44 }}>{t('common.color')}</span>
                                   <select value={fieldOpts.colorBy} onChange={e => setField({ colorBy: e.target.value })} style={{ ...inputStyle, flex: 1 }}>
-                                    <option value="line">The line’s color</option>
-                                    <option value="magnitude">Fainter where weaker</option>
+                                    <option value="line">{t('graphs.graph.lineColor')}</option>
+                                    <option value="magnitude">{t('graphs.graph.fainter')}</option>
                                   </select>
                                   {fieldOpts.draw === 'arrows' && (
-                                    <select value={fieldOpts.length} onChange={e => setField({ length: e.target.value })} style={{ ...inputStyle, width: 104 }} title="Arrow length">
-                                      <option value="scaled">Length by strength</option>
-                                      <option value="equal">All one length</option>
+                                    <select value={fieldOpts.length} onChange={e => setField({ length: e.target.value })} style={{ ...inputStyle, width: 104 }} title={t('graphs.graph.arrowLength')}>
+                                      <option value="scaled">{t('graphs.graph.lengthByStrength')}</option>
+                                      <option value="equal">{t('graphs.graph.oneLength')}</option>
                                     </select>
                                   )}
                                 </div>
                               )}
                               {it.kind === 'vector' && (
                                 <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                                  <span style={{ ...smallLabel, width: 44 }}>Shade</span>
+                                  <span style={{ ...smallLabel, width: 44 }}>{t('graphs.graph.shade')}</span>
                                   <select value={fieldOpts.shade} onChange={e => setField({ shade: e.target.value })} style={{ ...inputStyle, flex: 1 }}>
-                                    <option value="none">Nothing behind it</option>
-                                    <option value="magnitude">Its strength</option>
-                                    <option value="divergence">Its divergence</option>
-                                    <option value="curl">Its curl</option>
+                                    <option value="none">{t('graphs.graph.shadeNone')}</option>
+                                    <option value="magnitude">{t('graphs.graph.shadeStrength')}</option>
+                                    <option value="divergence">{t('graphs.graph.shadeDivergence')}</option>
+                                    <option value="curl">{t('graphs.graph.shadeCurl')}</option>
                                   </select>
                                 </div>
                               )}
-                              {it.kind !== 'slope' && OVERLAYS.map(([key, label]) => (
+                              {it.kind !== 'slope' && OVERLAYS.map(key => (
                                 <div key={key} style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                                   <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, color: 'var(--text-secondary)', cursor: 'pointer', flex: 1 }}>
                                     <input type="checkbox" checked={!!fieldOpts[key]} onChange={e => setField({ [key]: e.target.checked })} style={{ accentColor: 'var(--accent)' }} />
-                                    {key === 'equilibria' && it.kind === 'vector' ? 'Zeros, classified' : label}
+                                    {key === 'equilibria' && it.kind === 'vector' ? t('graphs.graph.zeros') : t(`graphs.graph.overlays.${key}`)}
                                   </label>
                                   {fieldOpts[key] && (
-                                    <select value={(ex.field?.steps || {})[key] || 0} title="When it appears"
+                                    <select value={(ex.field?.steps || {})[key] || 0} title={t('graphs.graph.whenAppears')}
                                       onChange={e => setField({ steps: { ...(ex.field?.steps || {}), [key]: +e.target.value || undefined } })} style={{ ...inputStyle, width: 104 }}>
-                                      <option value={0}>With the line</option>
-                                      {Array.from({ length: 12 }, (_, i) => i + 1).map(n => <option key={n} value={n}>At step {n}</option>)}
+                                      <option value={0}>{t('graphs.graph.withLine')}</option>
+                                      {Array.from({ length: 12 }, (_, i) => i + 1).map(n => <option key={n} value={n}>{t('graphs.graph.atStep', { n })}</option>)}
                                     </select>
                                   )}
                                 </div>
                               ))}
                               <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, color: 'var(--text-secondary)', cursor: 'pointer' }}>
                                 <input type="checkbox" checked={!!fieldOpts.clicks} onChange={e => setField({ clicks: e.target.checked })} style={{ accentColor: 'var(--accent)' }} />
-                                {it.kind === 'slope' ? 'A click starts a solution through it' : 'A click starts a path through it'}
+                                {it.kind === 'slope' ? t('graphs.graph.clickSolution') : t('graphs.graph.clickPath')}
                               </label>
                             </>
                           )}
                           {isSurface && (
                             <>
                               <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                                <span style={{ ...smallLabel, width: 44 }}>Color</span>
+                                <span style={{ ...smallLabel, width: 44 }}>{t('common.color')}</span>
                                 <select value={surf.color} onChange={e => pickColor(e.target.value)} style={{ ...inputStyle, flex: 1 }}>
-                                  <option value="line">The line’s color</option>
-                                  <option value="height">By height (viridis)</option>
-                                  <option value="function">By a function…</option>
+                                  <option value="line">{t('graphs.graph.lineColor')}</option>
+                                  <option value="height">{t('graphs.graph.byHeight')}</option>
+                                  <option value="function">{t('graphs.graph.byFunction')}</option>
                                 </select>
-                                <select value={surf.detail} onChange={e => setSurface({ detail: e.target.value })} style={{ ...inputStyle, width: 84 }} title="How finely it's drawn">
-                                  <option value="normal">Normal</option>
-                                  <option value="fine">Fine</option>
+                                <select value={surf.detail} onChange={e => setSurface({ detail: e.target.value })} style={{ ...inputStyle, width: 84 }} title={t('graphs.graph.detail')}>
+                                  <option value="normal">{t('graphs.graph.normal')}</option>
+                                  <option value="fine">{t('graphs.graph.fine')}</option>
                                 </select>
                               </div>
                               {it.kind !== 'implicit3' && (
                                 <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, color: 'var(--text-secondary)', cursor: 'pointer' }}>
                                   <input type="checkbox" checked={surf.mesh !== false} onChange={e => setSurface({ mesh: e.target.checked })} style={{ accentColor: 'var(--accent)' }} />
-                                  Mesh lines
+                                  {t('graphs.graph.mesh')}
                                 </label>
                               )}
                               <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, color: 'var(--text-secondary)', cursor: 'pointer' }}>
                                 <input type="checkbox" checked={!!surf.contours} onChange={e => setSurface({ contours: e.target.checked })} style={{ accentColor: 'var(--accent)' }} />
-                                Contour lines (where z is a round number)
+                                {t('graphs.graph.contoursZ')}
                               </label>
                             </>
                           )}
                           {(isSurface || it.kind === 'curve3') && surf.color === 'function' && (
                             <>
                               <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                                <span style={{ ...smallLabel, width: 44 }}>By</span>
-                                <input value={surf.colorBy || ''} spellCheck={false} aria-label="Color by" placeholder={it.kind === 'curve3' ? 't' : 'x y z'} onChange={e => setSurface({ colorBy: e.target.value })}
-                                  title={it.kind === 'curve3' ? 'A function of x, y, z and t' : it.kind === 'psurface' ? 'A function of x, y, z, u and v' : 'A function of x, y and z'}
+                                <span style={{ ...smallLabel, width: 44 }}>{t('graphs.graph.by')}</span>
+                                <input value={surf.colorBy || ''} spellCheck={false} aria-label={t('graphs.graph.colorBy')} placeholder={it.kind === 'curve3' ? 't' : 'x y z'} onChange={e => setSurface({ colorBy: e.target.value })}
+                                  title={it.kind === 'curve3' ? t('graphs.graph.fnOfT') : it.kind === 'psurface' ? t('graphs.graph.fnOfUV') : t('graphs.graph.fnOfXYZ')}
                                   style={{ ...inputStyle, flex: 1, minWidth: 0, fontSize: 13, fontFamily: MATH_FONT }} />
                               </div>
                               <ColorScaleRow opts={surf} set={setSurface} constant={constant} />
@@ -791,22 +800,22 @@ export default function GraphEditorModal({ initial, size, slideBg, stability = n
                           {isVolume && (
                             <>
                               <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                                <span style={{ ...smallLabel, width: 44 }}>Draw as</span>
+                                <span style={{ ...smallLabel, width: 44 }}>{t('graphs.graph.drawAs')}</span>
                                 <select value={vol.draw} onChange={e => setVolume({ draw: e.target.value })} style={{ ...inputStyle, flex: 1 }}>
-                                  <option value="slices">Slices through it</option>
-                                  <option value="levels">Level surfaces</option>
-                                  <option value="points">Points</option>
+                                  <option value="slices">{t('graphs.graph.slices')}</option>
+                                  <option value="levels">{t('graphs.graph.levelSurfaces')}</option>
+                                  <option value="points">{t('graphs.graph.marks.points')}</option>
                                 </select>
                                 {vol.draw === 'points' ? (
-                                  <select value={vol.density} onChange={e => setVolume({ density: e.target.value })} style={{ ...inputStyle, width: 84 }} title="How close together">
-                                    <option value="sparse">Sparse</option>
-                                    <option value="normal">Normal</option>
-                                    <option value="dense">Dense</option>
+                                  <select value={vol.density} onChange={e => setVolume({ density: e.target.value })} style={{ ...inputStyle, width: 84 }} title={t('graphs.graph.density')}>
+                                    <option value="sparse">{t('graphs.graph.sparse')}</option>
+                                    <option value="normal">{t('graphs.graph.normal')}</option>
+                                    <option value="dense">{t('graphs.graph.dense')}</option>
                                   </select>
                                 ) : (
-                                  <select value={vol.detail} onChange={e => setVolume({ detail: e.target.value })} style={{ ...inputStyle, width: 84 }} title="How finely it's drawn">
-                                    <option value="normal">Normal</option>
-                                    <option value="fine">Fine</option>
+                                  <select value={vol.detail} onChange={e => setVolume({ detail: e.target.value })} style={{ ...inputStyle, width: 84 }} title={t('graphs.graph.detail')}>
+                                    <option value="normal">{t('graphs.graph.normal')}</option>
+                                    <option value="fine">{t('graphs.graph.fine')}</option>
                                   </select>
                                 )}
                               </div>
@@ -814,35 +823,35 @@ export default function GraphEditorModal({ initial, size, slideBg, stability = n
                                 <div key={k} style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                                   <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, color: 'var(--text-secondary)', cursor: 'pointer', width: 96 }}>
                                     <input type="checkbox" checked={vol.slices[k] !== false} onChange={e => setVolume({ slices: { ...vol.slices, [k]: e.target.checked } })} style={{ accentColor: 'var(--accent)' }} />
-                                    Slice at <i style={{ fontFamily: 'serif', fontSize: 13 }}>{k}</i> =
+                                    {t('graphs.graph.sliceAt')} <i style={{ fontFamily: 'serif', fontSize: 13 }}>{k}</i> =
                                   </label>
-                                  <input value={vol.at[k] ?? ''} spellCheck={false} placeholder="the middle" disabled={vol.slices[k] === false}
-                                    title="A number, or a slider to move it with" onChange={e => setVolume({ at: { ...vol.at, [k]: e.target.value } })}
+                                  <input value={vol.at[k] ?? ''} spellCheck={false} placeholder={t('graphs.graph.middle')} disabled={vol.slices[k] === false}
+                                    title={t('graphs.graph.sliceTitle')} onChange={e => setVolume({ at: { ...vol.at, [k]: e.target.value } })}
                                     style={{ ...inputStyle, flex: 1, minWidth: 0, fontSize: 13, fontFamily: MATH_FONT, opacity: vol.slices[k] === false ? 0.5 : 1 }} />
                                 </div>
                               ))}
                               {vol.draw === 'slices' && (
                                 <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, color: 'var(--text-secondary)', cursor: 'pointer' }}>
                                   <input type="checkbox" checked={!!vol.contours} onChange={e => setVolume({ contours: e.target.checked })} style={{ accentColor: 'var(--accent)' }} />
-                                  Contour lines (where the value is a round number)
+                                  {t('graphs.graph.contoursValue')}
                                 </label>
                               )}
                               {vol.draw === 'levels' && (
                                 <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                                  <span style={{ ...smallLabel, width: 44 }}>Levels</span>
-                                  <select value={vol.levels} onChange={e => setVolume({ levels: +e.target.value })} style={{ ...inputStyle, width: 60 }} title="How many, evenly spaced within the color range">
+                                  <span style={{ ...smallLabel, width: 44 }}>{t('graphs.graph.levels')}</span>
+                                  <select value={vol.levels} onChange={e => setVolume({ levels: +e.target.value })} style={{ ...inputStyle, width: 60 }} title={t('graphs.graph.levelsTitle')}>
                                     {[1, 2, 3, 4, 5, 7, 9].map(n => <option key={n} value={n}>{n}</option>)}
                                   </select>
-                                  <span style={{ ...smallLabel, marginLeft: 6 }}>Opacity</span>
+                                  <span style={{ ...smallLabel, marginLeft: 6 }}>{t('common.opacity')}</span>
                                   <select value={vol.opacity} onChange={e => setVolume({ opacity: +e.target.value })} style={{ ...inputStyle, flex: 1 }}>
-                                    {[[0.3, 'Faint'], [0.5, 'Half'], [0.75, 'Mostly'], [1, 'Solid']].map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+                                    {[[0.3, 'faint'], [0.5, 'half'], [0.75, 'mostly'], [1, 'solid']].map(([v, id]) => <option key={v} value={v}>{t(`graphs.graph.opacities.${id}`)}</option>)}
                                   </select>
                                 </div>
                               )}
                               {vol.draw === 'points' && (
-                                <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, color: 'var(--text-secondary)', cursor: 'pointer' }} title="Larger toward the top of the color range, or for blue to orange, toward either end">
+                                <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, color: 'var(--text-secondary)', cursor: 'pointer' }} title={t('graphs.graph.sizeByValueTitle')}>
                                   <input type="checkbox" checked={vol.sizeBy !== false} onChange={e => setVolume({ sizeBy: e.target.checked })} style={{ accentColor: 'var(--accent)' }} />
-                                  Size by value
+                                  {t('graphs.graph.sizeByValue')}
                                 </label>
                               )}
                               <ColorScaleRow opts={vol} set={setVolume} constant={constant} />
@@ -851,41 +860,41 @@ export default function GraphEditorModal({ initial, size, slideBg, stability = n
                           {it.kind === 'point3' && (
                             <>
                               <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                                <span style={{ ...smallLabel, width: 44 }}>Label</span>
-                                <input value={ex.label || ''} onChange={e => updateExpr(ex.id, { label: e.target.value })} placeholder="None" style={{ ...inputStyle, flex: 1 }} />
+                                <span style={{ ...smallLabel, width: 44 }}>{t('graphs.graph.label')}</span>
+                                <input value={ex.label || ''} onChange={e => updateExpr(ex.id, { label: e.target.value })} placeholder={t('common.none')} style={{ ...inputStyle, flex: 1 }} />
                               </div>
                               <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, color: 'var(--text-secondary)', cursor: 'pointer' }}>
                                 <input type="checkbox" checked={!!ex.showCoords} onChange={e => updateExpr(ex.id, { showCoords: e.target.checked })} style={{ accentColor: 'var(--accent)' }} />
-                                Show its coordinates
+                                {t('graphs.graph.showCoords')}
                               </label>
                             </>
                           )}
                           {it.kind === 'trajectory' && (
                             <>
                               <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                                <span style={{ ...smallLabel, width: 44 }}>Runs</span>
+                                <span style={{ ...smallLabel, width: 44 }}>{t('graphs.graph.runs')}</span>
                                 <select value={ex.traj?.dir || 'forward'} onChange={e => updateExpr(ex.id, { traj: { ...(ex.traj || {}), dir: e.target.value } })} style={{ ...inputStyle, flex: 1 }}>
-                                  <option value="forward">Forward in time</option>
-                                  <option value="backward">Backward in time</option>
-                                  <option value="both">Both ways</option>
+                                  <option value="forward">{t('graphs.graph.forward')}</option>
+                                  <option value="backward">{t('graphs.graph.backward')}</option>
+                                  <option value="both">{t('graphs.graph.both')}</option>
                                 </select>
                               </div>
                               <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, color: 'var(--text-secondary)', cursor: 'pointer' }}>
                                 <input type="checkbox" checked={!!ex.traj?.moving} onChange={e => updateExpr(ex.id, { traj: { ...(ex.traj || {}), moving: e.target.checked } })} style={{ accentColor: 'var(--accent)' }} />
-                                A dot rides along it while presenting
+                                {t('graphs.graph.dotRides')}
                               </label>
                             </>
                           )}
                           {drawn && (<>
                             <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                              <span style={{ ...smallLabel, width: 44 }}>Appears</span>
+                              <span style={{ ...smallLabel, width: 44 }}>{t('graphs.graph.appears')}</span>
                               <select value={ex.step || 0} onChange={e => updateExpr(ex.id, stepPatch(ex, +e.target.value || undefined))} style={{ ...inputStyle, flex: 1 }}>
-                                <option value={0}>With the slide</option>
-                                {Array.from({ length: 12 }, (_, i) => i + 1).map(n => <option key={n} value={n}>At step {n}</option>)}
+                                <option value={0}>{t('graphs.graph.withSlide')}</option>
+                                {Array.from({ length: 12 }, (_, i) => i + 1).map(n => <option key={n} value={n}>{t('graphs.graph.atStep', { n })}</option>)}
                               </select>
                             </div>
                             <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                              <span style={{ ...smallLabel, width: 44 }}>Leaves</span>
+                              <span style={{ ...smallLabel, width: 44 }}>{t('graphs.graph.leaves')}</span>
                               <LeaveSelect ex={ex} onChange={until => updateExpr(ex.id, { until })} />
                             </div>
                           </>)}
@@ -898,23 +907,23 @@ export default function GraphEditorModal({ initial, size, slideBg, stability = n
             </div>
             <div style={{ padding: 10, borderTop: '1px solid var(--border, #333)', display: 'flex', gap: 6 }}>
               <button className="btn btn-secondary" onClick={() => addExpression(expressions[expressions.length - 1]?.id)} style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 }}>
-                <Plus size={13} /> Expression
+                <Plus size={13} /> {t('graphs.graph.expression')}
               </button>
               {!dims3 && (
                 <button className="btn btn-secondary" onClick={addDataLine} disabled={!datasets?.length && !polls.length}
-                  title={datasets?.length || polls.length ? 'Plot a dataset’s rows or a poll’s answers' : 'Link a dataset to this deck (Data, at the top) or add a poll to plot'}
+                  title={datasets?.length || polls.length ? t('graphs.graph.dataTitle') : t('graphs.graph.dataOffTitle')}
                   style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 4, opacity: datasets?.length || polls.length ? 1 : 0.5 }}>
-                  <Plus size={13} /> Data
+                  <Plus size={13} /> {t('graphs.graph.data')}
                 </button>
               )}
               <select value="" onChange={e => {
-                const ex = (dims3 ? EXAMPLES_3D : EXAMPLES).find(([label]) => label === e.target.value)
+                const ex = (dims3 ? EXAMPLES_3D : EXAMPLES).find(([id]) => id === e.target.value)
                 if (ex) addExpression(expressions[expressions.length - 1]?.id, ex[1], ex[2] || {})
                 e.target.value = ''
               }}
-                style={{ ...inputStyle, flex: 1, cursor: 'pointer' }} aria-label="Add an example">
-                <option value="">Add an example…</option>
-                {(dims3 ? EXAMPLES_3D : EXAMPLES).map(([label, text]) => <option key={label} value={label}>{label}: {text}</option>)}
+                style={{ ...inputStyle, flex: 1, cursor: 'pointer' }} aria-label={t('graphs.graph.addExample')}>
+                <option value="">{t('graphs.graph.addExampleMenu')}</option>
+                {(dims3 ? EXAMPLES_3D : EXAMPLES).map(([id, text]) => <option key={id} value={id}>{t(`graphs.graph.${dims3 ? 'examples3' : 'examples'}.${id}`)}: {text}</option>)}
               </select>
             </div>
           </div>
@@ -925,7 +934,7 @@ export default function GraphEditorModal({ initial, size, slideBg, stability = n
               <div style={{ width: Math.round(elW * fitScale), height: Math.round(elH * fitScale), position: 'relative', outline: '1px solid var(--border, #333)', background: slideBg || (graph.theme === 'dark' ? '#1e1e2e' : '#ffffff') }}>
                 <iframe
                   ref={frameRef}
-                  title="Graph preview"
+                  title={t('graphs.graph.preview')}
                   sandbox="allow-scripts"
                   srcDoc={previewHtml}
                   onLoad={onPreviewLoad}
@@ -934,82 +943,82 @@ export default function GraphEditorModal({ initial, size, slideBg, stability = n
               </div>
             </div>
             <div style={{ borderTop: '1px solid var(--border, #333)', padding: '10px 16px', display: 'grid', gridTemplateColumns: 'auto 1fr', columnGap: 14, rowGap: 8, alignItems: 'center' }}>
-              <span style={smallLabel}>View</span>
+              <span style={smallLabel}>{t('graphs.graph.view')}</span>
               {dims3 ? (
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', fontSize: 12, color: 'var(--text-secondary)' }}>
                   {['x', 'y', 'z'].map(k => (
                     <span key={k} style={{ display: 'inline-flex', gap: 4, alignItems: 'center', marginRight: 6 }}>
-                      <NumberField value={view[k + 'Min'] ?? DEFAULT_VIEW_3D[k + 'Min']} constant={constant} width={50} title={`Least ${k}`} onCommit={v => v !== undefined && setView3({ [k + 'Min']: v })} />
+                      <NumberField value={view[k + 'Min'] ?? DEFAULT_VIEW_3D[k + 'Min']} constant={constant} width={50} title={t('graphs.graph.least', { axis: k })} onCommit={v => v !== undefined && setView3({ [k + 'Min']: v })} />
                       <span>≤ <i style={{ fontFamily: 'serif' }}>{k}</i> ≤</span>
-                      <NumberField value={view[k + 'Max'] ?? DEFAULT_VIEW_3D[k + 'Max']} constant={constant} width={50} title={`Greatest ${k}`} onCommit={v => v !== undefined && setView3({ [k + 'Max']: v })} />
+                      <NumberField value={view[k + 'Max'] ?? DEFAULT_VIEW_3D[k + 'Max']} constant={constant} width={50} title={t('graphs.graph.greatest', { axis: k })} onCommit={v => v !== undefined && setView3({ [k + 'Max']: v })} />
                     </span>
                   ))}
-                  <button className="btn btn-secondary" style={{ fontSize: 11, padding: '3px 8px' }} onClick={() => update({ view: { ...DEFAULT_VIEW_3D }, camera: { ...DEFAULT_CAMERA } })}>Reset</button>
-                  <span style={{ ...smallLabel, marginLeft: 4 }}>Drag the preview to turn it, scroll to zoom.</span>
+                  <button className="btn btn-secondary" style={{ fontSize: 11, padding: '3px 8px' }} onClick={() => update({ view: { ...DEFAULT_VIEW_3D }, camera: { ...DEFAULT_CAMERA } })}>{t('common.reset')}</button>
+                  <span style={{ ...smallLabel, marginLeft: 4 }}>{t('graphs.graph.dragTurn')}</span>
                 </div>
               ) : (
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', fontSize: 12, color: 'var(--text-secondary)' }}>
-                <NumberField value={view.xMin} constant={constant} width={58} title="Left edge" onCommit={v => v !== undefined && setView({ xMin: v })} />
+                <NumberField value={view.xMin} constant={constant} width={58} title={t('graphs.graph.leftEdge')} onCommit={v => v !== undefined && setView({ xMin: v })} />
                 <span>≤ <i style={{ fontFamily: 'serif' }}>x</i> ≤</span>
-                <NumberField value={view.xMax} constant={constant} width={58} title="Right edge" onCommit={v => v !== undefined && setView({ xMax: v })} />
+                <NumberField value={view.xMax} constant={constant} width={58} title={t('graphs.graph.rightEdge')} onCommit={v => v !== undefined && setView({ xMax: v })} />
                 <span style={{ width: 8 }} />
                 {equal ? (
-                  <span title="With equal scales, the height follows the width; drag the preview to move up or down" style={smallLabel}>
+                  <span title={t('graphs.graph.equalTitle')} style={smallLabel}>
                     {fmtNumber(shownY.yMin)} ≤ <i style={{ fontFamily: 'serif' }}>y</i> ≤ {fmtNumber(shownY.yMax)}
                   </span>
                 ) : (
                   <>
-                    <NumberField value={view.yMin} constant={constant} width={58} title="Bottom edge" onCommit={v => v !== undefined && setView({ yMin: v })} />
+                    <NumberField value={view.yMin} constant={constant} width={58} title={t('graphs.graph.bottomEdge')} onCommit={v => v !== undefined && setView({ yMin: v })} />
                     <span>≤ <i style={{ fontFamily: 'serif' }}>y</i> ≤</span>
-                    <NumberField value={view.yMax} constant={constant} width={58} title="Top edge" onCommit={v => v !== undefined && setView({ yMax: v })} />
+                    <NumberField value={view.yMax} constant={constant} width={58} title={t('graphs.graph.topEdge')} onCommit={v => v !== undefined && setView({ yMax: v })} />
                   </>
                 )}
                 <button className="btn btn-secondary" style={{ fontSize: 11, padding: '3px 8px', marginLeft: 6 }}
-                  onClick={() => update({ view: logAxes ? paddedView({ xMin: 1, xMax: 1000, yMin: 1, yMax: 1000 }, { xLog: graph.xScale === 'log', yLog: graph.yScale === 'log' }) : { ...DEFAULT_VIEW } })}>Reset</button>
-                {hasData && <button className="btn btn-secondary" style={{ fontSize: 11, padding: '3px 8px' }} onClick={fitToData} title="Show all the data lines’ rows">Fit to data</button>}
-                <span style={{ ...smallLabel, marginLeft: 4 }}>Drag the preview to move, scroll to zoom.</span>
+                  onClick={() => update({ view: logAxes ? paddedView({ xMin: 1, xMax: 1000, yMin: 1, yMax: 1000 }, { xLog: graph.xScale === 'log', yLog: graph.yScale === 'log' }) : { ...DEFAULT_VIEW } })}>{t('common.reset')}</button>
+                {hasData && <button className="btn btn-secondary" style={{ fontSize: 11, padding: '3px 8px' }} onClick={fitToData} title={t('graphs.graph.fitTitle')}>{t('graphs.graph.fit')}</button>}
+                <span style={{ ...smallLabel, marginLeft: 4 }}>{t('graphs.graph.dragMove')}</span>
               </div>
               )}
-              {!dims3 && <span style={smallLabel}>Scales</span>}
+              {!dims3 && <span style={smallLabel}>{t('graphs.graph.scales')}</span>}
               {!dims3 && (
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', fontSize: 12, color: 'var(--text-secondary)' }}>
                   {['x', 'y'].map(axis => (
                     <label key={axis} style={{ display: 'inline-flex', gap: 5, alignItems: 'center', marginRight: 8 }}>
                       <i style={{ fontFamily: 'serif' }}>{axis}</i>
-                      <select value={graph[axis + 'Scale'] === 'log' ? 'log' : 'linear'} onChange={e => setScale(axis, e.target.value)} style={inputStyle} aria-label={`${axis} scale`}>
-                        <option value="linear">Linear</option>
-                        <option value="log">Log</option>
+                      <select value={graph[axis + 'Scale'] === 'log' ? 'log' : 'linear'} onChange={e => setScale(axis, e.target.value)} style={inputStyle} aria-label={t('graphs.graph.axisScale', { axis })}>
+                        <option value="linear">{t('graphs.graph.linear')}</option>
+                        <option value="log">{t('graphs.graph.log')}</option>
                       </select>
                     </label>
                   ))}
-                  {logAxes && <span style={smallLabel}>A log axis shows only positive values.</span>}
+                  {logAxes && <span style={smallLabel}>{t('graphs.graph.logHint')}</span>}
                 </div>
               )}
-              <span style={smallLabel}>Show</span>
+              <span style={smallLabel}>{t('common.show')}</span>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
-                {check('grid', 'Grid')}
-                {check('axes', 'Axes')}
-                {check('axisNumbers', 'Numbers')}
-                {!dims3 && !logAxes && check('equalScale', 'Equal scales')}
-                {check('showSliders', 'Sliders on the slide')}
-                {check('lockView', dims3 ? 'Lock turning and zooming' : 'Lock panning and zooming', false)}
-                {dims3 && check('spin', 'Spin while presenting', false)}
-                {colorDims && check('colorBar', 'Color bars')}
+                {check('grid', t('graphs.graph.grid'))}
+                {check('axes', t('graphs.graph.axes'))}
+                {check('axisNumbers', t('graphs.graph.numbers'))}
+                {!dims3 && !logAxes && check('equalScale', t('graphs.graph.equalScales'))}
+                {check('showSliders', t('graphs.graph.showSliders'))}
+                {check('lockView', dims3 ? t('graphs.graph.lockTurn') : t('graphs.graph.lockPan'), false)}
+                {dims3 && check('spin', t('graphs.graph.spin'), false)}
+                {colorDims && check('colorBar', t('graphs.graph.colorBars'))}
               </div>
-              <span style={smallLabel}>Axes</span>
+              <span style={smallLabel}>{t('graphs.graph.axes')}</span>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
-                <input value={graph.xLabel || ''} onChange={e => update({ xLabel: e.target.value })} placeholder="x-axis label" style={{ ...inputStyle, width: 130 }} />
-                <input value={graph.yLabel || ''} onChange={e => update({ yLabel: e.target.value })} placeholder="y-axis label" style={{ ...inputStyle, width: 130 }} />
-                {dims3 && <input value={graph.zLabel || ''} onChange={e => update({ zLabel: e.target.value })} placeholder="z-axis label" style={{ ...inputStyle, width: 130 }} />}
-                <span style={{ ...smallLabel, marginLeft: 10 }}>Colors</span>
+                <input value={graph.xLabel || ''} onChange={e => update({ xLabel: e.target.value })} placeholder={t('graphs.graph.xLabel')} style={{ ...inputStyle, width: 130 }} />
+                <input value={graph.yLabel || ''} onChange={e => update({ yLabel: e.target.value })} placeholder={t('graphs.graph.yLabel')} style={{ ...inputStyle, width: 130 }} />
+                {dims3 && <input value={graph.zLabel || ''} onChange={e => update({ zLabel: e.target.value })} placeholder={t('graphs.graph.zLabel')} style={{ ...inputStyle, width: 130 }} />}
+                <span style={{ ...smallLabel, marginLeft: 10 }}>{t('graphs.graph.colors')}</span>
                 <select value={graph.theme || 'light'} onChange={e => update({ theme: e.target.value })} style={inputStyle}>
-                  <option value="light">For a light slide</option>
-                  <option value="dark">For a dark slide</option>
+                  <option value="light">{t('graphs.graph.forLight')}</option>
+                  <option value="dark">{t('graphs.graph.forDark')}</option>
                 </select>
                 <label style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, color: 'var(--text-secondary)', cursor: 'pointer' }}>
                   <input type="checkbox" checked={!graph.background || graph.background === 'transparent'}
                     onChange={e => update({ background: e.target.checked ? 'transparent' : (graph.theme === 'dark' ? '#1e1e2e' : '#ffffff') })} style={{ accentColor: 'var(--accent)' }} />
-                  See-through
+                  {t('graphs.graph.seeThrough')}
                 </label>
                 {graph.background && graph.background !== 'transparent' && (
                   <input type="color" value={graph.background} onChange={e => update({ background: e.target.value })}
@@ -1018,8 +1027,8 @@ export default function GraphEditorModal({ initial, size, slideBg, stability = n
               </div>
             </div>
             <div style={{ padding: '10px 16px', borderTop: '1px solid var(--border, #333)', display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-              <button className="btn btn-secondary" onClick={onClose} style={{ fontSize: 12 }}>Cancel</button>
-              <button className="btn btn-primary" onClick={() => onSave(graph)} style={{ fontSize: 12 }}>{isNew ? 'Insert' : 'Save'}</button>
+              <button className="btn btn-secondary" onClick={onClose} style={{ fontSize: 12 }}>{t('common.cancel')}</button>
+              <button className="btn btn-primary" onClick={() => onSave(graph)} style={{ fontSize: 12 }}>{isNew ? t('common.insert') : t('common.save')}</button>
             </div>
           </div>
         </div>

@@ -12,6 +12,7 @@ import { X } from 'lucide-react'
 import { TIMING_TEMPLATES, timingSvg, drawTiming, timingModel, stepsByCycle } from '../utils/timingDiagram'
 import { DIAGRAM_CSS, applyDiagramStep } from '../utils/diagramCore'
 import { safeSvg } from '../utils/safeHtml'
+import { useT, Trans } from '../i18n'
 
 const inputStyle = {
   padding: '5px 7px', background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4,
@@ -29,15 +30,15 @@ const WARN = '#f5a524'
 
 // The wave characters, as WaveDrom reads them
 const WAVE_KEYS = [
-  ['p n', 'Clock, rising or falling at the start of each cycle (P N with an arrow)'],
-  ['0 1', 'Low, high'],
-  ['l h', 'Low, high, with a sharp edge'],
-  ['x', 'Unknown'],
-  ['z', 'High impedance'],
-  ['= 2–9', 'A bus value, labelled from data; the digits choose its color'],
-  ['.', 'The same again for another cycle'],
-  ['|', 'A gap: time left out'],
-  ['u d', 'Pulled up or down'],
+  ['p n', 'clock'],
+  ['0 1', 'lowHigh'],
+  ['l h', 'sharp'],
+  ['x', 'unknown'],
+  ['z', 'impedance'],
+  ['= 2–9', 'bus'],
+  ['.', 'same'],
+  ['|', 'gap'],
+  ['u d', 'pulled'],
 ]
 
 function Segmented({ value, onChange, options, label }) {
@@ -54,6 +55,7 @@ function Segmented({ value, onChange, options, label }) {
 }
 
 export default function TimingEditorModal({ initial, slideBg, isNew, onSave, onClose }) {
+  const t = useT()
   const [d, setD] = useState(() => timingModel(initial))
   const [shown, setShown] = useState(d) // what's drawn: the source a moment after typing stops
   const [preview, setPreview] = useState(null) // { step, animate, n }
@@ -66,8 +68,8 @@ export default function TimingEditorModal({ initial, slideBg, isNew, onSave, onC
   // Drawing waits for a pause in typing; settings change it at once
   useEffect(() => {
     if (d.source === shown.source) { setShown(d); return }
-    const t = setTimeout(() => setShown(d), 180)
-    return () => clearTimeout(t)
+    const timer = setTimeout(() => setShown(d), 180)
+    return () => clearTimeout(timer)
   }, [d]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const edit = changes => setD(prev => ({ ...prev, ...changes }))
@@ -101,48 +103,48 @@ export default function TimingEditorModal({ initial, slideBg, isNew, onSave, onC
 
   const save = () => { if (!drawTiming({ ...d, id: 'editor' }).error) onSave(timingModel(d)) }
   const cancel = () => {
-    if (JSON.stringify(d) !== startJson.current && !confirm('Discard your changes to this diagram?')) return
+    if (JSON.stringify(d) !== startJson.current && !confirm(t('graphs.timing.discard'))) return
     onClose()
   }
   const loadTemplate = key => {
-    const t = TIMING_TEMPLATES.find(x => x.key === key)
-    if (!t) return
-    if (d.source.trim() && d.source !== t.source && JSON.stringify(d) !== startJson.current && !confirm('Replace this diagram with the template?')) return
-    setD(prev => ({ ...prev, source: t.source, steps: [], revealFrom: 0 }))
-    setShown(prev => ({ ...prev, source: t.source, steps: [], revealFrom: 0 }))
+    const tpl = TIMING_TEMPLATES.find(x => x.key === key)
+    if (!tpl) return
+    if (d.source.trim() && d.source !== tpl.source && JSON.stringify(d) !== startJson.current && !confirm(t('graphs.timing.replaceTemplate'))) return
+    setD(prev => ({ ...prev, source: tpl.source, steps: [], revealFrom: 0 }))
+    setShown(prev => ({ ...prev, source: tpl.source, steps: [], revealFrom: 0 }))
   }
   const copy = async (text, what) => {
     try { await navigator.clipboard.writeText(text); setCopied(what); setTimeout(() => setCopied(''), 1500) }
-    catch (e) { alert('Couldn’t copy: ' + e.message) }
+    catch (e) { alert(t('graphs.timing.copyFailed', { message: e.message })) }
   }
   const setStep = (i, changes) => edit({ steps: d.steps.map((s, j) => (j === i ? { ...s, ...changes } : s)) })
   const nextTo = () => Math.min(cycles || 1, Math.max(d.revealFrom, ...d.steps.map(s => s.to)) + 1)
 
   // Where the slide will put a step's cursor, for the steps' list
   const hint = preview
-    ? '→ or Space goes to the next step, ← goes back, Esc returns to editing.'
-    : err ? '' : draw.kind === 'reg' ? 'A register’s fields, as WaveDrom’s bit-field drawing. Steps reveal waveforms, so a register has none.'
-      : draw.kind === 'assign' ? 'Logic from assign, as WaveDrom draws it.' : `${cycles} cycles. Steps reveal the waveforms up to a cycle, with a cursor there.`
+    ? t('graphs.timing.previewHint')
+    : err ? '' : draw.kind === 'reg' ? t('graphs.timing.regHint')
+      : draw.kind === 'assign' ? t('graphs.timing.assignHint') : t('graphs.timing.cyclesHint', { count: cycles })
 
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 10000, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <style>{DIAGRAM_CSS}</style>
-      <div ref={dialogRef} role="dialog" aria-label="Timing diagram" tabIndex={-1} onKeyDown={onKeyDown}
+      <div ref={dialogRef} role="dialog" aria-label={t('graphs.timing.title')} tabIndex={-1} onKeyDown={onKeyDown}
         style={{ background: 'var(--bg-card, #1e1e2e)', borderRadius: 12, width: 'min(1360px, 96vw)', height: 'min(860px, 94vh)', display: 'flex', flexDirection: 'column', border: '1px solid var(--border, #333)', overflow: 'hidden', outline: 'none' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '10px 16px', borderBottom: '1px solid var(--border, #333)', flexWrap: 'wrap' }}>
-          <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>Timing diagram</span>
+          <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>{t('graphs.timing.title')}</span>
           <span role="status" style={{ ...smallLabel, fontSize: 12, flex: '1 1 260px', minWidth: 0 }}>{hint}</span>
           <div style={row}>
-            <select aria-label="Start from a template" value="" disabled={!!preview} onChange={e => loadTemplate(e.target.value)} style={{ ...inputStyle, width: 'auto' }}>
-              <option value="" disabled>Start from…</option>
-              {TIMING_TEMPLATES.map(t => <option key={t.key} value={t.key}>{t.name}</option>)}
+            <select aria-label={t('graphs.timing.templateLabel')} value="" disabled={!!preview} onChange={e => loadTemplate(e.target.value)} style={{ ...inputStyle, width: 'auto' }}>
+              <option value="" disabled>{t('graphs.timing.startFrom')}</option>
+              {TIMING_TEMPLATES.map(tpl => <option key={tpl.key} value={tpl.key}>{tpl.name}</option>)}
             </select>
             {preview
-              ? <button className="btn btn-primary" style={smallButton} onClick={() => setPreview(null)}>Back to editing</button>
-              : <button className="btn btn-primary" style={smallButton} onClick={() => setPreview({ step: 0, animate: false, n: 0 })} disabled={!!err}>Preview build</button>}
+              ? <button className="btn btn-primary" style={smallButton} onClick={() => setPreview(null)}>{t('graphs.timing.backToEditing')}</button>
+              : <button className="btn btn-primary" style={smallButton} onClick={() => setPreview({ step: 0, animate: false, n: 0 })} disabled={!!err}>{t('graphs.timing.previewBuild')}</button>}
           </div>
-          <a href="/#docs/tutorials/timing-diagrams" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>How to use</a>
-          <button onClick={cancel} aria-label="Close" style={iconButton}><X size={18} /></button>
+          <a href="/#docs/tutorials/timing-diagrams" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>{t('graphs.timing.howTo')}</a>
+          <button onClick={cancel} aria-label={t('common.close')} style={iconButton}><X size={18} /></button>
         </div>
 
         <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
@@ -151,16 +153,16 @@ export default function TimingEditorModal({ initial, slideBg, isNew, onSave, onC
             <textarea ref={textRef} value={d.source} disabled={!!preview} spellCheck={false} autoCapitalize="off" autoComplete="off" aria-label="WaveJSON" aria-invalid={!!err}
               onChange={e => edit({ source: e.target.value })}
               onKeyDown={e => {
-                if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); const t = e.target, a = t.selectionStart; t.setRangeText('  ', a, t.selectionEnd, 'end'); edit({ source: t.value }) }
+                if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); const el = e.target, a = el.selectionStart; el.setRangeText('  ', a, el.selectionEnd, 'end'); edit({ source: el.value }) }
               }}
               style={{ flex: 1, minHeight: 0, resize: 'none', border: 'none', outline: 'none', padding: '12px 14px', background: 'var(--bg-card, #1e1e2e)', color: 'var(--text-primary, #fff)', fontFamily: mono, fontSize: 12.5, lineHeight: 1.55, whiteSpace: 'pre', overflow: 'auto', tabSize: 2 }} />
             {err && <div role="alert" style={{ padding: '8px 12px', borderTop: '1px solid rgba(245,165,36,0.5)', color: WARN, fontSize: 12, lineHeight: 1.45 }}>{err}</div>}
             <details style={{ borderTop: '1px solid var(--border, #333)', padding: '8px 12px', fontSize: 12, color: 'var(--text-secondary, #ccc)' }}>
-              <summary style={{ cursor: 'pointer', ...sectionTitle }}>Wave characters</summary>
+              <summary style={{ cursor: 'pointer', ...sectionTitle }}>{t('graphs.timing.waveChars')}</summary>
               <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '4px 10px', marginTop: 8 }}>
-                {WAVE_KEYS.map(([k, t]) => [<code key={k + 'k'} style={{ fontFamily: mono, color: 'var(--text-primary, #fff)' }}>{k}</code>, <span key={k + 't'}>{t}</span>])}
+                {WAVE_KEYS.map(([k, id]) => [<code key={k + 'k'} style={{ fontFamily: mono, color: 'var(--text-primary, #fff)' }}>{k}</code>, <span key={k + 't'}>{t(`graphs.timing.waveRows.${id}`)}</span>])}
               </div>
-              <p style={{ margin: '8px 0 0', lineHeight: 1.45 }}>A signal is <code style={{ fontFamily: mono }}>{"{ name: 'clk', wave: 'p...' }"}</code>; <code style={{ fontFamily: mono }}>{'{}'}</code> leaves a space, and <code style={{ fontFamily: mono }}>{"['Name', …]"}</code> groups signals. node letters and edge draw arrows between events.</p>
+              <p style={{ margin: '8px 0 0', lineHeight: 1.45 }}><Trans k="graphs.timing.waveNote" vars={{ signal: "{ name: 'clk', wave: 'p...' }", space: '{}', group: "['Name', …]" }} components={{ a: <code style={{ fontFamily: mono }} />, b: <code style={{ fontFamily: mono }} />, c: <code style={{ fontFamily: mono }} /> }} /></p>
             </details>
           </div>
 
@@ -173,10 +175,10 @@ export default function TimingEditorModal({ initial, slideBg, isNew, onSave, onC
             </div>
             {preview && (
               <div style={{ ...row, fontSize: 12.5, color: 'var(--text-secondary, #ccc)' }}>
-                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(-1)} disabled={preview.step <= 0} aria-label="Previous step">◀</button>
-                <span style={{ minWidth: 92, textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>Step {preview.step} of {steps}</span>
-                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(1)} disabled={preview.step >= steps} aria-label="Next step">▶</button>
-                {!steps && <span style={smallLabel}>Everything appears at once. Add steps on the right.</span>}
+                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(-1)} disabled={preview.step <= 0} aria-label={t('graphs.timing.previousStep')}>◀</button>
+                <span style={{ minWidth: 92, textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>{t('graphs.timing.stepOf', { step: preview.step, steps })}</span>
+                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(1)} disabled={preview.step >= steps} aria-label={t('graphs.timing.nextStep')}>▶</button>
+                {!steps && <span style={smallLabel}>{t('graphs.timing.allAtOnceHint')}</span>}
               </div>
             )}
           </div>
@@ -184,65 +186,65 @@ export default function TimingEditorModal({ initial, slideBg, isNew, onSave, onC
           {/* Colors and steps */}
           <div style={{ width: 300, flex: 'none', borderLeft: '1px solid var(--border, #333)', overflowY: 'auto', padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 18, fontSize: 12, color: 'var(--text-secondary, #ccc)', opacity: preview ? 0.5 : 1, pointerEvents: preview ? 'none' : undefined }}>
             <section style={section}>
-              <div style={sectionTitle}>Colors</div>
-              <Segmented label="Colors" value={d.theme} onChange={v => edit({ theme: v })} options={[['dark', 'For a dark slide'], ['light', 'For a light slide']]} />
-              <span style={smallLabel}>WaveDrom’s dark or its usual skin.</span>
+              <div style={sectionTitle}>{t('graphs.timing.colors')}</div>
+              <Segmented label={t('graphs.timing.colors')} value={d.theme} onChange={v => edit({ theme: v })} options={[['dark', t('graphs.timing.forDark')], ['light', t('graphs.timing.forLight')]]} />
+              <span style={smallLabel}>{t('graphs.timing.colorsHint')}</span>
             </section>
 
             <section style={section}>
-              <div style={sectionTitle}>Steps</div>
+              <div style={sectionTitle}>{t('graphs.timing.steps')}</div>
               {draw.kind && draw.kind !== 'signal'
-                ? <span style={smallLabel}>Only waveforms have steps.</span>
+                ? <span style={smallLabel}>{t('graphs.timing.onlyWaveforms')}</span>
                 : <>
                   <div style={row}>
-                    <span>Before the first, show</span>
-                    <input type="number" min={0} max={cycles} step={0.5} value={d.revealFrom} aria-label="Cycles shown before the first step"
+                    <span>{t('graphs.timing.beforeFirst')}</span>
+                    <input type="number" min={0} max={cycles} step={0.5} value={d.revealFrom} aria-label={t('graphs.timing.beforeFirstLabel')}
                       onChange={e => edit({ revealFrom: Math.max(0, Number(e.target.value) || 0) })} style={numInput} />
-                    <span>cycles</span>
+                    <span>{t('graphs.timing.cyclesUnit')}</span>
                   </div>
                   {d.steps.map((s, i) => (
                     <div key={i} style={{ display: 'grid', gridTemplateColumns: 'auto 58px minmax(0, 1fr) auto', gap: 6, alignItems: 'center' }}>
-                      <span style={{ ...smallLabel, minWidth: 34 }}>{i + 1}. to</span>
-                      <input type="number" min={0} max={cycles} step={0.5} value={s.to} aria-label={`Step ${i + 1} shows up to cycle`}
+                      <span style={{ ...smallLabel, minWidth: 34 }}>{t('graphs.timing.stepTo', { n: i + 1 })}</span>
+                      <input type="number" min={0} max={cycles} step={0.5} value={s.to} aria-label={t('graphs.timing.stepToLabel', { n: i + 1 })}
                         onChange={e => setStep(i, { to: Math.max(0, Number(e.target.value) || 0) })} style={numInput} />
-                      <input value={s.caption} placeholder="Caption" aria-label={`Step ${i + 1}’s caption`} maxLength={300}
+                      <input value={s.caption} placeholder={t('graphs.timing.caption')} aria-label={t('graphs.timing.captionLabel', { n: i + 1 })} maxLength={300}
                         onChange={e => setStep(i, { caption: e.target.value })} style={inputStyle} />
-                      <button type="button" aria-label={`Remove step ${i + 1}`} title="Remove" onClick={() => edit({ steps: d.steps.filter((_, j) => j !== i) })} style={iconButton}><X size={14} /></button>
+                      <button type="button" aria-label={t('graphs.timing.removeStep', { n: i + 1 })} title={t('common.remove')} onClick={() => edit({ steps: d.steps.filter((_, j) => j !== i) })} style={iconButton}><X size={14} /></button>
                     </div>
                   ))}
                   <div style={row}>
-                    <button className="btn btn-secondary" style={smallButton} disabled={!!err || d.steps.length >= 200} onClick={() => edit({ steps: [...d.steps, { to: nextTo(), caption: '' }] })}>Add a step</button>
-                    {d.steps.length > 0 && <button className="btn btn-secondary" style={smallButton} onClick={() => edit({ steps: [] })}>Clear</button>}
+                    <button className="btn btn-secondary" style={smallButton} disabled={!!err || d.steps.length >= 200} onClick={() => edit({ steps: [...d.steps, { to: nextTo(), caption: '' }] })}>{t('graphs.timing.addStep')}</button>
+                    {d.steps.length > 0 && <button className="btn btn-secondary" style={smallButton} onClick={() => edit({ steps: [] })}>{t('graphs.timing.clear')}</button>}
                   </div>
                   <div style={row}>
                     <button className="btn btn-secondary" style={smallButton} disabled={!!err || !cycles}
                       onClick={() => edit({ steps: stepsByCycle({ ...d }, every).map(s => ({ ...s, caption: d.steps.find(x => x.to === s.to)?.caption || '' })) })}>
-                      A step every
+                      {t('graphs.timing.stepEvery')}
                     </button>
-                    <input type="number" min={0.5} max={Math.max(1, cycles)} step={0.5} value={every} aria-label="Cycles a step" onChange={e => setEvery(Math.max(0.5, Number(e.target.value) || 1))} style={numInput} />
-                    <span>{every === 1 ? 'cycle' : 'cycles'}</span>
+                    <input type="number" min={0.5} max={Math.max(1, cycles)} step={0.5} value={every} aria-label={t('graphs.timing.cyclesAStep')} onChange={e => setEvery(Math.max(0.5, Number(e.target.value) || 1))} style={numInput} />
+                    <span>{t('graphs.timing.cycleUnit', { count: every })}</span>
                   </div>
                   <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
-                    <input type="checkbox" checked={d.cursor} onChange={e => edit({ cursor: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> A cursor where the waveforms stop
+                    <input type="checkbox" checked={d.cursor} onChange={e => edit({ cursor: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {t('graphs.timing.cursor')}
                   </label>
-                  {d.steps.some(s => s.to > cycles) && cycles > 0 && <span style={{ ...smallLabel, color: WARN }}>The waveforms end at cycle {cycles}.</span>}
+                  {d.steps.some(s => s.to > cycles) && cycles > 0 && <span style={{ ...smallLabel, color: WARN }}>{t('graphs.timing.endAt', { cycles })}</span>}
                 </>}
             </section>
 
             <section style={section}>
-              <div style={sectionTitle}>Copy</div>
+              <div style={sectionTitle}>{t('common.copy')}</div>
               <div style={row}>
-                <button className="btn btn-secondary" style={smallButton} onClick={() => copy(d.source, 'json')}>{copied === 'json' ? 'Copied' : 'WaveJSON'}</button>
-                <button className="btn btn-secondary" style={smallButton} disabled={!!err} onClick={() => copy(timingSvg({ ...d, id: 'copy', steps: [] }, { standalone: true }), 'svg')}>{copied === 'svg' ? 'Copied' : 'SVG'}</button>
+                <button className="btn btn-secondary" style={smallButton} onClick={() => copy(d.source, 'json')}>{copied === 'json' ? t('common.copied') : 'WaveJSON'}</button>
+                <button className="btn btn-secondary" style={smallButton} disabled={!!err} onClick={() => copy(timingSvg({ ...d, id: 'copy', steps: [] }, { standalone: true }), 'svg')}>{copied === 'svg' ? t('common.copied') : 'SVG'}</button>
               </div>
-              <span style={smallLabel}>The WaveJSON also opens in WaveDrom’s own editor.</span>
+              <span style={smallLabel}>{t('graphs.timing.copyHint')}</span>
             </section>
           </div>
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, padding: '10px 16px', borderTop: '1px solid var(--border, #333)' }}>
-          <button className="btn btn-secondary" onClick={cancel}>Cancel</button>
-          <button className="btn btn-primary" onClick={save} disabled={!!err}>{isNew ? 'Insert' : 'Save'}</button>
+          <button className="btn btn-secondary" onClick={cancel}>{t('common.cancel')}</button>
+          <button className="btn btn-primary" onClick={save} disabled={!!err}>{isNew ? t('common.insert') : t('common.save')}</button>
         </div>
       </div>
     </div>
