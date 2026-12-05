@@ -2,12 +2,13 @@
 // Copyright (c) 2026 Jessica Birky
 
 import { useState, useRef, useCallback } from 'react'
+import { useT } from '../i18n'
 
 const SHAPE_TYPES = [
-  { id: 'rect', label: 'Rectangle', icon: '▭' },
-  { id: 'rounded', label: 'Rounded Rect', icon: '▢' },
-  { id: 'circle', label: 'Circle', icon: '○' },
-  { id: 'diamond', label: 'Diamond', icon: '◇' },
+  { id: 'rect', label: 'diagrams.shapes.rectangle', icon: '▭' },
+  { id: 'rounded', label: 'diagrams.shapes.roundedRect', icon: '▢' },
+  { id: 'circle', label: 'diagrams.shapes.circle', icon: '○' },
+  { id: 'diamond', label: 'diagrams.shapes.diamond', icon: '◇' },
 ]
 
 const COLORS = ['#6366f1', '#3b82f6', '#22c55e', '#f59e0b', '#ef4444', '#ec4899', '#8b5cf6', '#06b6d4', '#ffffff', '#94a3b8']
@@ -65,6 +66,7 @@ function renderTextSVG(s) {
 function escSvg(str) { return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }
 
 export default function DiagramModal({ onInsert, onClose, slideW = 960, slideH = 540 }) {
+  const t = useT()
   const [shapes, setShapes] = useState([])
   const [arrows, setArrows] = useState([])
   const [tool, setTool] = useState('select') // select | rect | rounded | circle | diamond | arrow
@@ -190,48 +192,48 @@ export default function DiagramModal({ onInsert, onClose, slideW = 960, slideH =
       <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, width: '90vw', maxWidth: 1100, height: '85vh', display: 'flex', flexDirection: 'column', boxShadow: '0 24px 64px rgba(0,0,0,0.6)' }}>
         {/* Header */}
         <div style={{ padding: '10px 16px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
-          <span style={{ fontWeight: 600, fontSize: 14 }}>Diagram Editor</span>
+          <span style={{ fontWeight: 600, fontSize: 14 }}>{t('diagrams.shapes.title')}</span>
           <div style={{ display: 'flex', gap: 8 }}>
-            <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={onClose}>Cancel</button>
-            <button className="btn btn-primary" style={{ fontSize: 12 }} onClick={handleInsert} disabled={shapes.length === 0}>Insert Diagram</button>
+            <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={onClose}>{t('common.cancel')}</button>
+            <button className="btn btn-primary" style={{ fontSize: 12 }} onClick={handleInsert} disabled={shapes.length === 0}>{t('diagrams.shapes.insert')}</button>
           </div>
         </div>
 
         <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
           {/* Toolbar */}
           <div style={{ width: 180, borderRight: '1px solid var(--border)', padding: '12px', display: 'flex', flexDirection: 'column', gap: 8, overflowY: 'auto', flexShrink: 0 }}>
-            <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Tools</div>
+            <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('diagrams.common.tools')}</div>
             <button onClick={() => { setTool('select'); setArrowFrom(null) }}
               style={{ padding: '6px 10px', fontSize: 12, borderRadius: 6, border: '1px solid var(--border)', cursor: 'pointer', textAlign: 'left',
                 background: tool === 'select' ? 'var(--accent)' : 'var(--bg-hover)', color: tool === 'select' ? 'white' : 'var(--text-primary)' }}>
-              Select / Move
+              {t('diagrams.shapes.selectMove')}
             </button>
             {SHAPE_TYPES.map(st => (
               <button key={st.id} onClick={() => { setTool(st.id); setArrowFrom(null) }}
                 style={{ padding: '6px 10px', fontSize: 12, borderRadius: 6, border: '1px solid var(--border)', cursor: 'pointer', textAlign: 'left', display: 'flex', alignItems: 'center', gap: 6,
                   background: tool === st.id ? 'var(--accent)' : 'var(--bg-hover)', color: tool === st.id ? 'white' : 'var(--text-primary)' }}>
-                <span style={{ fontSize: 16 }}>{st.icon}</span> {st.label}
+                <span style={{ fontSize: 16 }}>{st.icon}</span> {t(st.label)}
               </button>
             ))}
             <button onClick={() => { setTool('arrow'); setArrowFrom(null) }}
               style={{ padding: '6px 10px', fontSize: 12, borderRadius: 6, border: '1px solid var(--border)', cursor: 'pointer', textAlign: 'left', display: 'flex', alignItems: 'center', gap: 6,
                 background: tool === 'arrow' ? 'var(--accent)' : 'var(--bg-hover)', color: tool === 'arrow' ? 'white' : 'var(--text-primary)' }}>
-              <span style={{ fontSize: 14 }}>&rarr;</span> Arrow
+              <span style={{ fontSize: 14 }}>&rarr;</span> {t('diagrams.shapes.arrow')}
             </button>
 
             {tool === 'arrow' && (
               <div style={{ fontSize: 11, color: 'var(--text-muted)', padding: '4px 6px', background: 'rgba(99,102,241,0.08)', borderRadius: 4, lineHeight: 1.4 }}>
-                {arrowFrom ? 'Click the target shape' : 'Click the source shape'}
+                {arrowFrom ? t('diagrams.shapes.clickTarget') : t('diagrams.shapes.clickSource')}
               </div>
             )}
 
             <div style={{ height: 1, background: 'var(--border)', margin: '4px 0' }} />
-            <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Style</div>
+            <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('diagrams.common.style')}</div>
             <div>
-              <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 3 }}>Fill</div>
+              <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 3 }}>{t('diagrams.common.fill')}</div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
                 <button onClick={() => setFillColor('none')}
-                  style={{ width: 20, height: 20, borderRadius: 3, border: fillColor === 'none' ? '2px solid var(--accent)' : '1px solid var(--border)', background: 'repeating-linear-gradient(45deg, var(--bg-hover), var(--bg-hover) 3px, transparent 3px, transparent 6px)', cursor: 'pointer' }} title="None" />
+                  style={{ width: 20, height: 20, borderRadius: 3, border: fillColor === 'none' ? '2px solid var(--accent)' : '1px solid var(--border)', background: 'repeating-linear-gradient(45deg, var(--bg-hover), var(--bg-hover) 3px, transparent 3px, transparent 6px)', cursor: 'pointer' }} title={t('common.none')} />
                 {COLORS.map(c => (
                   <button key={c} onClick={() => setFillColor(c + '26')}
                     style={{ width: 20, height: 20, borderRadius: 3, border: fillColor.startsWith(c) ? '2px solid var(--accent)' : '1px solid var(--border)', background: c + '40', cursor: 'pointer' }} />
@@ -239,7 +241,7 @@ export default function DiagramModal({ onInsert, onClose, slideW = 960, slideH =
               </div>
             </div>
             <div>
-              <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 3 }}>Stroke</div>
+              <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 3 }}>{t('diagrams.common.stroke')}</div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
                 {COLORS.map(c => (
                   <button key={c} onClick={() => setStrokeColor(c)}
@@ -250,20 +252,20 @@ export default function DiagramModal({ onInsert, onClose, slideW = 960, slideH =
 
             {selectedShape && (<>
               <div style={{ height: 1, background: 'var(--border)', margin: '4px 0' }} />
-              <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Selected</div>
+              <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('diagrams.common.selected')}</div>
               <div>
-                <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 2 }}>Label</div>
+                <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 2 }}>{t('diagrams.common.label')}</div>
                 <input className="prop-input" value={selectedShape.text || ''} onChange={e => updateSelected({ text: e.target.value })}
-                  placeholder="Type label..." style={{ width: '100%', fontSize: 11, padding: '4px 6px', boxSizing: 'border-box' }} />
+                  placeholder={t('diagrams.shapes.labelPlaceholder')} style={{ width: '100%', fontSize: 11, padding: '4px 6px', boxSizing: 'border-box' }} />
               </div>
               <div style={{ display: 'flex', gap: 4 }}>
                 <button onClick={() => updateSelected({ fill: fillColor, stroke: strokeColor })}
                   className="btn btn-secondary" style={{ flex: 1, fontSize: 10, padding: '3px 0', justifyContent: 'center' }}>
-                  Apply colors
+                  {t('diagrams.shapes.applyColors')}
                 </button>
                 <button onClick={deleteSelected}
                   className="btn btn-danger" style={{ flex: 1, fontSize: 10, padding: '3px 0', justifyContent: 'center' }}>
-                  Delete
+                  {t('common.delete')}
                 </button>
               </div>
             </>)}

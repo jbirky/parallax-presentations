@@ -15,6 +15,7 @@ import { FORCE_KINDS, FORCE_KIND_ORDER, FORCE_COLORS, freebodyModel, solveFreebo
 import { FREEBODY_UNIT as UNIT, FREEBODY_TEMPLATES, drawFreebody, freebodySvg, freebodyTikz, maxStep, addForce, aimForce, compLabel, sig3 } from '../utils/freebodyDiagram'
 import { DIAGRAM_CSS, applyDiagramStep } from '../utils/diagramCore'
 import { texHtml } from './FeynmanView'
+import { useT } from '../i18n'
 
 const ACCENT = '#818cf8'
 const inputStyle = {
@@ -31,7 +32,6 @@ const row = { display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }
 const check = { display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }
 const chip = { fontSize: 11.5, padding: '1px 8px', borderRadius: 999, border: '1px solid var(--border, #333)', background: 'var(--bg-hover, #252530)', color: 'var(--text-primary, #fff)', cursor: 'pointer' }
 
-const stepName = n => (n === 0 ? 'From the start' : `Step ${n}`)
 const Tex = ({ tex }) => <span dangerouslySetInnerHTML={{ __html: texHtml(tex) }} />
 
 // The window of the diagram the canvas shows, in px, 5:3 like the canvas
@@ -50,13 +50,15 @@ function miniForce(kind) {
   const f = v => Math.round(v * 10) / 10
   return `<svg viewBox="0 0 30 24" width="30" height="22" style="display:block;overflow:visible"><rect x="9" y="7" width="12" height="10" rx="1" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-opacity=".5"/><path d="M15 12L${f(t[0])} ${f(t[1])}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M${f(t[0] + ux * 1.5)} ${f(t[1] + uy * 1.5)}L${f(h1[0])} ${f(h1[1])}L${f(h2[0])} ${f(h2[1])}Z" fill="currentColor"/></svg>`
 }
-function Stepper({ value, onChange, label, name = stepName, min = 0, max = 1000 }) {
+function Stepper({ value, onChange, label, name, min = 0, max = 1000 }) {
+  const t = useT()
+  const stepName = n => (n === 0 ? t('diagrams.common.fromStart') : t('diagrams.common.stepN', { n }))
   const b = { width: 28, height: 26, border: 'none', background: 'none', color: 'var(--text-primary, #fff)', cursor: 'pointer', fontSize: 15 }
   return (
     <span role="group" aria-label={label} style={{ display: 'inline-flex', alignItems: 'center', border: '1px solid var(--border, #333)', borderRadius: 6, overflow: 'hidden', background: 'var(--bg-hover, #252530)' }}>
-      <button type="button" style={b} aria-label="Earlier" onClick={() => onChange(Math.max(min, value - 1))}>−</button>
-      <output style={{ minWidth: 104, textAlign: 'center', fontSize: 12, lineHeight: '26px', borderInline: '1px solid var(--border, #333)', fontVariantNumeric: 'tabular-nums' }}>{name(value)}</output>
-      <button type="button" style={b} aria-label="Later" onClick={() => onChange(Math.min(max, value + 1))}>+</button>
+      <button type="button" style={b} aria-label={t('diagrams.common.earlier')} onClick={() => onChange(Math.max(min, value - 1))}>−</button>
+      <output style={{ minWidth: 104, textAlign: 'center', fontSize: 12, lineHeight: '26px', borderInline: '1px solid var(--border, #333)', fontVariantNumeric: 'tabular-nums' }}>{(name || stepName)(value)}</output>
+      <button type="button" style={b} aria-label={t('diagrams.common.later')} onClick={() => onChange(Math.min(max, value + 1))}>+</button>
     </span>
   )
 }
@@ -74,6 +76,7 @@ function Segmented({ value, options, onChange, label }) {
 }
 
 export default function FreebodyEditorModal({ initial, slideBg = '#1e1e2e', isNew, onSave, onClose }) {
+  const t = useT()
   const [d, setD] = useState(() => freebodyModel(initial))
   const [sel, setSel] = useState(null)
   const [frozen, setFrozen] = useState(null)
@@ -97,7 +100,7 @@ export default function FreebodyEditorModal({ initial, slideBg = '#1e1e2e', isNe
       past.current.push(before)
       if (past.current.length > 300) past.current.shift()
       future.current = []
-      setHistoryTick(t => t + 1)
+      setHistoryTick(x => x + 1)
     }
     typingKey.current = key
     dRef.current = next
@@ -118,7 +121,7 @@ export default function FreebodyEditorModal({ initial, slideBg = '#1e1e2e', isNe
     dRef.current = m
     setD(m)
     setSel(s => (m.forces.some(f => f.id === s) ? s : null))
-    setHistoryTick(t => t + 1)
+    setHistoryTick(x => x + 1)
   }, [])
   const undo = useCallback(() => { if (past.current.length) restore(past.current.pop(), future) }, [restore])
   const redo = useCallback(() => { if (future.current.length) restore(future.current.pop(), past) }, [restore])
@@ -138,7 +141,7 @@ export default function FreebodyEditorModal({ initial, slideBg = '#1e1e2e', isNe
     ev.preventDefault()
     dialogRef.current?.focus({ preventScroll: true })
     typingKey.current = null
-    const t = ev.target, hit = t.closest('[data-h], [data-f]'), body = t.closest('[data-body]')
+    const tg = ev.target, hit = tg.closest('[data-h], [data-f]'), body = tg.closest('[data-body]')
     const before = JSON.stringify(dRef.current)
     if (hit || body) {
       try { svgRef.current.setPointerCapture(ev.pointerId) } catch { /* not every pointer can be captured */ }
@@ -187,9 +190,9 @@ export default function FreebodyEditorModal({ initial, slideBg = '#1e1e2e', isNe
     setSel(null)
   }
   const loadTemplate = key => {
-    const t = FREEBODY_TEMPLATES.find(x => x.key === key)
-    if (!t) return
-    const m = freebodyModel({ ...t.build(), color: dRef.current.color, stepStart: dRef.current.stepStart, dimPast: dRef.current.dimPast })
+    const tp = FREEBODY_TEMPLATES.find(x => x.key === key)
+    if (!tp) return
+    const m = freebodyModel({ ...tp.build(), color: dRef.current.color, stepStart: dRef.current.stepStart, dimPast: dRef.current.dimPast })
     commit(m, JSON.stringify(dRef.current))
     setSel(null)
   }
@@ -241,56 +244,56 @@ export default function FreebodyEditorModal({ initial, slideBg = '#1e1e2e', isNe
   const tikz = useMemo(() => freebodyTikz(d), [d])
   const save = () => onSave(freebodyModel(d))
   const cancel = () => {
-    if (JSON.stringify(d) !== startJson.current && !confirm('Discard your changes to this diagram?')) return
+    if (JSON.stringify(d) !== startJson.current && !confirm(t('diagrams.common.discardDiagram'))) return
     onClose()
   }
   const copy = async (text, what) => {
     try { await navigator.clipboard.writeText(text); setCopied(what); setTimeout(() => setCopied(''), 1500) }
-    catch (err) { alert('Couldn’t copy: ' + err.message) }
+    catch (err) { alert(t('diagrams.common.copyFailed', { message: err.message })) }
   }
 
   const rail = useMemo(() => Object.fromEntries(FORCE_KIND_ORDER.map(k => [k, miniForce(k)])), [])
   const selected = d.forces.find(f => f.id === sel) || null
   const hint = preview
-    ? '→ or Space goes to the next step, ← goes back, Esc returns to editing.'
-    : selected ? 'Drag the arrow to turn it; for a given value the drag sets its size too. Delete removes it.'
-      : 'Click a force on the left (or press its key) to add it, or drag out from the body to draw one.'
+    ? t('diagrams.common.previewHint')
+    : selected ? t('diagrams.freebody.hintSelected')
+      : t('diagrams.freebody.hint')
 
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 10000, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <style>{DIAGRAM_CSS}</style>
-      <div ref={dialogRef} role="dialog" aria-label="Free-body diagram" tabIndex={-1} onKeyDown={onKeyDown}
+      <div ref={dialogRef} role="dialog" aria-label={t('diagrams.freebody.title')} tabIndex={-1} onKeyDown={onKeyDown}
         style={{ background: 'var(--bg-card, #1e1e2e)', borderRadius: 12, width: 'min(1320px, 96vw)', height: 'min(860px, 94vh)', display: 'flex', flexDirection: 'column', border: '1px solid var(--border, #333)', overflow: 'hidden', outline: 'none' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '10px 16px', borderBottom: '1px solid var(--border, #333)', flexWrap: 'wrap' }}>
-          <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>Free-body diagram</span>
+          <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>{t('diagrams.freebody.title')}</span>
           <span role="status" style={{ ...smallLabel, fontSize: 12, flex: '1 1 260px', minWidth: 0 }}>{hint}</span>
           <div style={row}>
-            <select aria-label="Start from a template" value="" disabled={!!preview} onChange={e => loadTemplate(e.target.value)} style={{ ...inputStyle, width: 'auto' }}>
-              <option value="" disabled>Start from…</option>
-              {FREEBODY_TEMPLATES.map(t => <option key={t.key} value={t.key}>{t.name}</option>)}
+            <select aria-label={t('diagrams.common.startFromTemplate')} value="" disabled={!!preview} onChange={e => loadTemplate(e.target.value)} style={{ ...inputStyle, width: 'auto' }}>
+              <option value="" disabled>{t('diagrams.common.startFrom')}</option>
+              {FREEBODY_TEMPLATES.map(tp => <option key={tp.key} value={tp.key}>{t(`diagrams.freebody.templates.${tp.key}`)}</option>)}
             </select>
-            <button className="btn btn-secondary" style={smallButton} disabled={!!preview || !past.current.length} onClick={undo} title="Undo (Ctrl+Z)">Undo</button>
-            <button className="btn btn-secondary" style={smallButton} disabled={!!preview || !future.current.length} onClick={redo} title="Redo (Ctrl+Shift+Z)">Redo</button>
+            <button className="btn btn-secondary" style={smallButton} disabled={!!preview || !past.current.length} onClick={undo} title={t('diagrams.common.undoKeys', { keys: 'Ctrl+Z' })}>{t('common.undo')}</button>
+            <button className="btn btn-secondary" style={smallButton} disabled={!!preview || !future.current.length} onClick={redo} title={t('diagrams.common.redoKeys', { keys: 'Ctrl+Shift+Z' })}>{t('common.redo')}</button>
             {preview
-              ? <button className="btn btn-primary" style={smallButton} onClick={() => setPreview(null)}>Back to editing</button>
-              : <button className="btn btn-primary" style={smallButton} onClick={startPreview} disabled={!d.forces.length}>Preview build</button>}
+              ? <button className="btn btn-primary" style={smallButton} onClick={() => setPreview(null)}>{t('diagrams.common.backToEditing')}</button>
+              : <button className="btn btn-primary" style={smallButton} onClick={startPreview} disabled={!d.forces.length}>{t('diagrams.common.previewBuild')}</button>}
           </div>
-          <a href="/#docs/tutorials/free-body-diagrams" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>How to use</a>
-          <button onClick={cancel} aria-label="Close" style={iconButton}><X size={18} /></button>
+          <a href="/#docs/tutorials/free-body-diagrams" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>{t('diagrams.common.howToUse')}</a>
+          <button onClick={cancel} aria-label={t('common.close')} style={iconButton}><X size={18} /></button>
         </div>
 
         <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
           {/* Forces */}
-          <div role="toolbar" aria-label="Forces" style={{ width: 140, flex: 'none', borderRight: '1px solid var(--border, #333)', padding: 10, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 5, alignContent: 'start', overflowY: 'auto', opacity: preview ? 0.4 : 1, pointerEvents: preview ? 'none' : undefined }}>
-            <div style={{ ...sectionTitle, gridColumn: '1 / -1', fontSize: 10.5, margin: '0 2px 2px' }}>Add a force</div>
+          <div role="toolbar" aria-label={t('diagrams.freebody.forcesLabel')} style={{ width: 140, flex: 'none', borderRight: '1px solid var(--border, #333)', padding: 10, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 5, alignContent: 'start', overflowY: 'auto', opacity: preview ? 0.4 : 1, pointerEvents: preview ? 'none' : undefined }}>
+            <div style={{ ...sectionTitle, gridColumn: '1 / -1', fontSize: 10.5, margin: '0 2px 2px' }}>{t('diagrams.freebody.addForce')}</div>
             {FORCE_KIND_ORDER.map(k => (
-              <button key={k} type="button" onClick={() => add(k)} title={`${FORCE_KINDS[k].name} (${FORCE_KINDS[k].key.toUpperCase()})`}
+              <button key={k} type="button" onClick={() => add(k)} title={`${t(`diagrams.freebody.forces.${k}`)} (${FORCE_KINDS[k].key.toUpperCase()})`}
                 style={{ display: 'grid', justifyItems: 'center', alignContent: 'start', gap: 3, padding: '7px 2px 6px', borderRadius: 6, fontSize: 10.5, lineHeight: 1.2, cursor: 'pointer', color: 'var(--text-primary, #fff)', textAlign: 'center', border: '1px solid transparent', background: 'none' }}>
                 <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: rail[k] }} />
-                <span>{FORCE_KINDS[k].name} <span style={{ ...smallLabel, fontSize: 9.5 }}>{FORCE_KINDS[k].key.toUpperCase()}</span></span>
+                <span>{t(`diagrams.freebody.forces.${k}`)} <span style={{ ...smallLabel, fontSize: 9.5 }}>{FORCE_KINDS[k].key.toUpperCase()}</span></span>
               </button>
             ))}
-            <p style={{ ...smallLabel, gridColumn: '1 / -1', margin: '6px 2px 0', lineHeight: 1.4 }}>Or drag out from the body to draw an applied force.</p>
+            <p style={{ ...smallLabel, gridColumn: '1 / -1', margin: '6px 2px 0', lineHeight: 1.4 }}>{t('diagrams.freebody.orDrag')}</p>
           </div>
 
           {/* The diagram */}
@@ -305,11 +308,11 @@ export default function FreebodyEditorModal({ initial, slideBg = '#1e1e2e', isNe
             </div>
             {preview && (
               <div style={{ ...row, fontSize: 12.5, color: 'var(--text-secondary, #ccc)' }}>
-                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(-1)} disabled={preview.step <= 0} aria-label="Previous step">◀</button>
-                <span style={{ minWidth: 92, textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>Step {preview.step} of {steps}</span>
-                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(1)} disabled={preview.step >= steps} aria-label="Next step">▶</button>
-                <button className="btn btn-secondary" style={smallButton} onClick={replay}>Replay</button>
-                {!steps && <span style={smallLabel}>Everything appears at once. Give forces steps to build it up.</span>}
+                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(-1)} disabled={preview.step <= 0} aria-label={t('diagrams.common.previousStep')}>◀</button>
+                <span style={{ minWidth: 92, textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>{t('diagrams.common.stepOf', { n: preview.step, total: steps })}</span>
+                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(1)} disabled={preview.step >= steps} aria-label={t('diagrams.common.nextStep')}>▶</button>
+                <button className="btn btn-secondary" style={smallButton} onClick={replay}>{t('diagrams.common.replay')}</button>
+                {!steps && <span style={smallLabel}>{t('diagrams.freebody.noSteps')}</span>}
               </div>
             )}
             {showTikz && (
@@ -327,11 +330,11 @@ export default function FreebodyEditorModal({ initial, slideBg = '#1e1e2e', isNe
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 18px', borderTop: '1px solid var(--border, #333)' }}>
-          <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => setShowTikz(v => !v)} aria-pressed={showTikz}>{showTikz ? 'Hide TikZ' : 'Show TikZ'}</button>
-          <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => copy(tikz, 'tikz')}>{copied === 'tikz' ? 'Copied' : 'Copy TikZ'}</button>
+          <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => setShowTikz(v => !v)} aria-pressed={showTikz}>{showTikz ? t('diagrams.common.hideTikz') : t('diagrams.common.showTikz')}</button>
+          <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => copy(tikz, 'tikz')}>{copied === 'tikz' ? t('common.copied') : t('diagrams.common.copyTikz')}</button>
           <span style={{ flex: 1 }} />
-          <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={cancel}>Cancel</button>
-          <button className="btn btn-primary" style={{ fontSize: 12 }} onClick={save}>{isNew ? 'Insert' : 'Save'}</button>
+          <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={cancel}>{t('common.cancel')}</button>
+          <button className="btn btn-primary" style={{ fontSize: 12 }} onClick={save}>{isNew ? t('common.insert') : t('common.save')}</button>
         </div>
       </div>
     </div>
@@ -343,26 +346,27 @@ function Note({ note }) {
   const parts = note.text.split(/\{(\d)\}/)
   return <p style={{ margin: 0, color: '#f5a524', lineHeight: 1.45 }}>{parts.map((p, i) => (i % 2 ? <Tex key={i} tex={note.labels[+p] || ''} /> : p))}</p>
 }
-const HOW = { given: 'given', solve: 'worked out', mass: <Tex tex="mg" />, mu: <Tex tex="\mu F_N" />, none: 'no value' }
+const HOW = { given: 'diagrams.freebody.how.given', solve: 'diagrams.freebody.how.solve', mass: <Tex tex="mg" />, mu: <Tex tex="\mu F_N" />, none: 'diagrams.freebody.how.none' }
 
 // What the forces add up to: each magnitude and where it came from, ΣF, a, and any warnings
 function Readout({ d, sol }) {
+  const t = useT()
   const netMag = len(sol.net), mass = readNumber(d.body.mass)
   const anyValue = d.forces.some(f => sol.mag[f.id] != null)
   let tone = 'ok', text
-  if (!d.forces.length) { tone = 'idle'; text = 'No forces yet.' }
-  else if (!anyValue) { tone = 'warn'; text = 'No force has a value yet.' }
-  else if (sol.status === 'unsolved') { tone = 'warn'; text = 'The unknowns can’t be worked out as they are.' }
-  else if (netMag < 0.01) text = <><Tex tex="\Sigma F = 0" />{d.motion === 'free' ? ': no acceleration' : ', in equilibrium'}</>
+  if (!d.forces.length) { tone = 'idle'; text = t('diagrams.freebody.noForces') }
+  else if (!anyValue) { tone = 'warn'; text = t('diagrams.freebody.noValue') }
+  else if (sol.status === 'unsolved') { tone = 'warn'; text = t('diagrams.freebody.unsolved') }
+  else if (netMag < 0.01) text = <><Tex tex="\Sigma F = 0" />{d.motion === 'free' ? t('diagrams.freebody.noAcceleration') : t('diagrams.freebody.equilibrium')}</>
   else {
     const a = sol.acc ? len(sol.acc) : null
     tone = d.motion === 'rest' ? 'warn' : 'moving'
-    text = <><Tex tex={`\\Sigma F = ${sig3(netMag)}\\,\\text{N}`} /> {netDirection(d, sol.net)}{a != null && a > 1e-6 ? <>, so <Tex tex={`a = ${sig3(a)}\\,\\text{m/s}^2`} /></> : mass == null ? '. Give it a mass to find a.' : ''}</>
+    text = <><Tex tex={`\\Sigma F = ${sig3(netMag)}\\,\\text{N}`} /> {netDirection(d, sol.net)}{a != null && a > 1e-6 ? <>{t('diagrams.freebody.so')}<Tex tex={`a = ${sig3(a)}\\,\\text{m/s}^2`} /></> : mass == null ? t('diagrams.freebody.giveMass') : ''}</>
   }
   const dot = { ok: '#22c55e', moving: ACCENT, warn: '#f5a524', idle: 'var(--text-muted, #888)' }[tone]
   return (
     <section style={section}>
-      <div style={sectionTitle}>The forces add up to</div>
+      <div style={sectionTitle}>{t('diagrams.freebody.addsUpTo')}</div>
       <div role="status" style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: '8px 10px', borderRadius: 6, border: `1px solid ${tone === 'warn' ? 'rgba(245,165,36,0.6)' : 'var(--border, #333)'}`, background: 'var(--bg-hover, #252530)', color: 'var(--text-primary, #fff)' }}>
         <span style={{ width: 8, height: 8, borderRadius: '50%', marginTop: 5, flex: 'none', background: dot }} />
         <span>{text}</span>
@@ -373,7 +377,7 @@ function Readout({ d, sol }) {
             <tr key={f.id} style={{ borderBottom: '1px solid var(--border, #333)' }}>
               <td style={{ padding: '3px 6px 3px 0', color: 'var(--text-primary, #fff)' }}><Tex tex={f.label} /></td>
               <td style={{ padding: '3px 6px', textAlign: 'right', whiteSpace: 'nowrap' }}>{sol.mag[f.id] == null ? '—' : `${sig3(Math.abs(sol.mag[f.id]))} N`}</td>
-              <td style={{ padding: '3px 0', textAlign: 'right', ...smallLabel }}>{HOW[sol.how[f.id]]}</td>
+              <td style={{ padding: '3px 0', textAlign: 'right', ...smallLabel }}>{typeof HOW[sol.how[f.id]] === 'string' ? t(HOW[sol.how[f.id]]) : HOW[sol.how[f.id]]}</td>
             </tr>
           ))}</tbody>
         </table>
@@ -384,67 +388,68 @@ function Readout({ d, sol }) {
 }
 
 function ForcePanel({ f, d, editSelected, onDelete, onDone }) {
+  const t = useT()
   const K = FORCE_KINDS[f.kind]
-  const modes = [['given', 'Given'], ['solve', 'Worked out']]
-  if (f.kind === 'weight') modes.push(['mass', 'From the mass, mg'])
-  if (f.kind === 'friction') modes.push(['mu', 'μ × the normal force'])
+  const modes = [['given', t('diagrams.freebody.mode.given')], ['solve', t('diagrams.freebody.mode.solve')]]
+  if (f.kind === 'weight') modes.push(['mass', t('diagrams.freebody.mode.mass')])
+  if (f.kind === 'friction') modes.push(['mu', t('diagrams.freebody.mode.mu')])
   const set = (patch, key) => editSelected(o => { Object.assign(o, patch) }, key)
   const pushable = d.model === 'extended' && !['weight', 'normal', 'friction'].includes(f.kind)
   return (
     <>
       <section style={section}>
-        <div style={sectionTitle}>{K.name}</div>
+        <div style={sectionTitle}>{t(`diagrams.freebody.forces.${f.kind}`)}</div>
         <label style={{ display: 'grid', gap: 4 }}>
-          <span>Label</span>
-          <input value={f.label} placeholder="TeX, like F_N" spellCheck={false} onChange={e => set({ label: e.target.value }, 'label:' + f.id)} style={texInput} />
+          <span>{t('diagrams.common.label')}</span>
+          <input value={f.label} placeholder={t('diagrams.freebody.labelPlaceholder')} spellCheck={false} onChange={e => set({ label: e.target.value }, 'label:' + f.id)} style={texInput} />
         </label>
         <div style={row}>{K.chips.map(c => <button key={c} type="button" style={chip} onClick={() => set({ label: c })}><Tex tex={c} /></button>)}</div>
       </section>
       <section style={section}>
-        <div style={sectionTitle}>Magnitude</div>
-        <select value={f.magMode} onChange={e => editSelected(o => { o.magMode = e.target.value; if (o.magMode === 'given' && !o.mag) o.mag = '10' })} style={inputStyle} aria-label="Magnitude">
-          {modes.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+        <div style={sectionTitle}>{t('diagrams.freebody.magnitude')}</div>
+        <select value={f.magMode} onChange={e => editSelected(o => { o.magMode = e.target.value; if (o.magMode === 'given' && !o.mag) o.mag = '10' })} style={inputStyle} aria-label={t('diagrams.freebody.magnitude')}>
+          {modes.map(([v, label]) => <option key={v} value={v}>{label}</option>)}
         </select>
         {f.magMode === 'given' && (
-          <div style={row}><input value={f.mag} inputMode="decimal" aria-label="Magnitude in newtons" onChange={e => set({ mag: e.target.value }, 'mag:' + f.id)} style={{ ...inputStyle, width: 90 }} /><span style={smallLabel}>N</span></div>
+          <div style={row}><input value={f.mag} inputMode="decimal" aria-label={t('diagrams.freebody.magnitudeN')} onChange={e => set({ mag: e.target.value }, 'mag:' + f.id)} style={{ ...inputStyle, width: 90 }} /><span style={smallLabel}>N</span></div>
         )}
         {f.magMode === 'mu' && (
-          <div style={row}><span style={smallLabel}>μ =</span><input value={f.mu} inputMode="decimal" aria-label="Coefficient of friction" onChange={e => set({ mu: e.target.value }, 'mu:' + f.id)} style={{ ...inputStyle, width: 70 }} /></div>
+          <div style={row}><span style={smallLabel}>μ =</span><input value={f.mu} inputMode="decimal" aria-label={t('diagrams.freebody.mu')} onChange={e => set({ mu: e.target.value }, 'mu:' + f.id)} style={{ ...inputStyle, width: 70 }} /></div>
         )}
       </section>
       <section style={section}>
-        <div style={sectionTitle}>Direction</div>
+        <div style={sectionTitle}>{t('diagrams.freebody.direction')}</div>
         <div style={row}>
-          <select value={f.dir.from} onChange={e => editSelected(o => { o.dir.from = e.target.value })} style={{ ...inputStyle, flex: '1 1 120px', width: 'auto' }} aria-label="Measured from">
-            <option value="level">From horizontal</option>
-            <option value="surface">From the surface</option>
+          <select value={f.dir.from} onChange={e => editSelected(o => { o.dir.from = e.target.value })} style={{ ...inputStyle, flex: '1 1 120px', width: 'auto' }} aria-label={t('diagrams.freebody.measuredFrom')}>
+            <option value="level">{t('diagrams.freebody.fromHorizontal')}</option>
+            <option value="surface">{t('diagrams.freebody.fromSurface')}</option>
           </select>
-          <input type="number" step={5} value={f.dir.deg} aria-label="Angle in degrees"
+          <input type="number" step={5} value={f.dir.deg} aria-label={t('diagrams.freebody.angleDeg')}
             onChange={e => { const v = Number(e.target.value); if (isFinite(v)) editSelected(o => { o.dir.deg = Math.max(-360, Math.min(360, v)) }, 'deg:' + f.id) }}
             style={{ ...inputStyle, width: 70 }} />
           <span style={smallLabel}>°</span>
         </div>
         <div style={row}>
-          {[['Down', 'level', -90], ['Up', 'level', 90], ['Off the surface', 'surface', 90], ['Along +', 'surface', 0], ['Along −', 'surface', 180]].map(([t, from, deg]) => (
-            <button key={t} type="button" style={chip} onClick={() => editSelected(o => { o.dir = { from, deg } })}>{t}</button>
+          {[['down', 'level', -90], ['up', 'level', 90], ['off', 'surface', 90], ['alongPlus', 'surface', 0], ['alongMinus', 'surface', 180]].map(([k, from, deg]) => (
+            <button key={k} type="button" style={chip} onClick={() => editSelected(o => { o.dir = { from, deg } })}>{t(`diagrams.freebody.dir.${k}`)}</button>
           ))}
-          <button type="button" style={chip} onClick={() => editSelected(o => { o.dir.deg = ((o.dir.deg + 360) % 360) - 180 })}>Reverse</button>
+          <button type="button" style={chip} onClick={() => editSelected(o => { o.dir.deg = ((o.dir.deg + 360) % 360) - 180 })}>{t('diagrams.common.reverse')}</button>
         </div>
         {pushable && (
-          <label style={check}><input type="checkbox" checked={f.push} onChange={e => set({ push: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Pushes on the body (drawn into it)</label>
+          <label style={check}><input type="checkbox" checked={f.push} onChange={e => set({ push: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {t('diagrams.freebody.pushes')}</label>
         )}
       </section>
       <section style={section}>
-        <div style={sectionTitle}>Marks</div>
+        <div style={sectionTitle}>{t('diagrams.freebody.marks')}</div>
         <label style={{ ...check, opacity: d.axes === 'none' ? 0.5 : 1 }}>
           <input type="checkbox" checked={f.comps} disabled={d.axes === 'none'} onChange={e => set({ comps: e.target.checked })} style={{ accentColor: 'var(--accent)' }} />
-          Show its components{d.axes === 'none' ? ' (turn on axes)' : ''}
+          {t('diagrams.freebody.components')}{d.axes === 'none' ? ' ' + t('diagrams.freebody.turnOnAxes') : ''}
         </label>
         {f.comps && d.axes !== 'none' && (
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
             {[0, 1].map(i => (
               <label key={i} style={{ display: 'grid', gap: 3 }}>
-                <span style={smallLabel}>Along {i ? 'y' : 'x'}</span>
+                <span style={smallLabel}>{t('diagrams.freebody.along', { axis: i ? 'y' : 'x' })}</span>
                 <input value={f.compLabels[i]} placeholder={compLabel(f.label, i ? 'y' : 'x')} spellCheck={false}
                   onChange={e => editSelected(o => { o.compLabels[i] = e.target.value }, `comp${i}:${f.id}`)} style={texInput} />
               </label>
@@ -453,125 +458,126 @@ function ForcePanel({ f, d, editSelected, onDelete, onDone }) {
         )}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 90px', gap: 6, alignItems: 'end' }}>
           <label style={{ display: 'grid', gap: 3 }}>
-            <span style={smallLabel}>Mark its angle to</span>
+            <span style={smallLabel}>{t('diagrams.freebody.markAngle')}</span>
             <select value={f.angle} onChange={e => set({ angle: e.target.value })} style={inputStyle}>
-              <option value="none">Nothing</option>
-              <option value="level">The horizontal</option>
-              <option value="vertical">The vertical</option>
-              <option value="surface">The surface</option>
-              <option value="normal">The normal</option>
+              <option value="none">{t('diagrams.freebody.angleTo.none')}</option>
+              <option value="level">{t('diagrams.freebody.angleTo.level')}</option>
+              <option value="vertical">{t('diagrams.freebody.angleTo.vertical')}</option>
+              <option value="surface">{t('diagrams.freebody.angleTo.surface')}</option>
+              <option value="normal">{t('diagrams.freebody.angleTo.normal')}</option>
             </select>
           </label>
-          {f.angle !== 'none' && <input value={f.angleLabel} aria-label="Angle label" spellCheck={false} onChange={e => set({ angleLabel: e.target.value }, 'angle:' + f.id)} style={texInput} />}
+          {f.angle !== 'none' && <input value={f.angleLabel} aria-label={t('diagrams.freebody.angleLabel')} spellCheck={false} onChange={e => set({ angleLabel: e.target.value }, 'angle:' + f.id)} style={texInput} />}
         </div>
         {['tension', 'applied', 'spring', 'custom'].includes(f.kind) && (
-          <label style={check}><input type="checkbox" checked={f.rope} onChange={e => set({ rope: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Draw its rope</label>
+          <label style={check}><input type="checkbox" checked={f.rope} onChange={e => set({ rope: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {t('diagrams.freebody.rope')}</label>
         )}
         <div style={row}>
-          <span style={smallLabel}>Color</span>
+          <span style={smallLabel}>{t('common.color')}</span>
           {[null, ...FORCE_COLORS].map(c => (
-            <button key={c || 'auto'} type="button" aria-label={c || 'The diagram’s color'} aria-pressed={f.color === c} onClick={() => set({ color: c })}
+            <button key={c || 'auto'} type="button" aria-label={c || t('diagrams.common.diagramColor')} aria-pressed={f.color === c} onClick={() => set({ color: c })}
               style={{ width: 20, height: 20, borderRadius: '50%', padding: 0, cursor: 'pointer', border: '2px solid var(--bg-card, #1e1e2e)', boxShadow: f.color === c ? '0 0 0 2px var(--accent, #6366f1)' : '0 0 0 1px var(--border, #444)', background: c || d.color }} />
           ))}
         </div>
       </section>
-      <section style={section}><div style={sectionTitle}>Appears</div><Stepper label="Step" value={f.step} onChange={n => set({ step: n })} /></section>
+      <section style={section}><div style={sectionTitle}>{t('diagrams.common.appears')}</div><Stepper label={t('diagrams.common.step')} value={f.step} onChange={n => set({ step: n })} /></section>
       <div style={row}>
-        <button className="btn btn-secondary" style={{ ...smallButton, color: '#e5484d' }} onClick={onDelete}>Delete force</button>
-        <button className="btn btn-secondary" style={smallButton} onClick={onDone}>Done</button>
+        <button className="btn btn-secondary" style={{ ...smallButton, color: '#e5484d' }} onClick={onDelete}>{t('diagrams.freebody.deleteForce')}</button>
+        <button className="btn btn-secondary" style={smallButton} onClick={onDone}>{t('common.done')}</button>
       </div>
     </>
   )
 }
 
 function DiagramPanel({ d, edit, steps, preview }) {
+  const t = useT()
   const set = (fn, key) => edit(fn, key)
   return (
     <>
       <section style={section}>
-        <div style={sectionTitle}>Body</div>
-        <Segmented label="Shape" value={d.body.shape} onChange={v => set(m => { m.body.shape = v })} options={[['box', 'Box'], ['ball', 'Ball'], ['dot', 'Point']]} />
+        <div style={sectionTitle}>{t('diagrams.freebody.body')}</div>
+        <Segmented label={t('diagrams.freebody.shape')} value={d.body.shape} onChange={v => set(m => { m.body.shape = v })} options={[['box', t('diagrams.freebody.shapes.box')], ['ball', t('diagrams.freebody.shapes.ball')], ['dot', t('diagrams.freebody.shapes.dot')]]} />
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-          <label style={{ display: 'grid', gap: 3 }}><span style={smallLabel}>Label</span>
+          <label style={{ display: 'grid', gap: 3 }}><span style={smallLabel}>{t('diagrams.common.label')}</span>
             <input value={d.body.label} spellCheck={false} onChange={e => set(m => { m.body.label = e.target.value }, 'body-label')} style={texInput} /></label>
-          <label style={{ display: 'grid', gap: 3 }}><span style={smallLabel}>Mass (kg)</span>
+          <label style={{ display: 'grid', gap: 3 }}><span style={smallLabel}>{t('diagrams.freebody.mass')}</span>
             <input value={d.body.mass} inputMode="decimal" onChange={e => set(m => { m.body.mass = e.target.value }, 'mass')} style={inputStyle} /></label>
         </div>
       </section>
       <section style={section}>
-        <div style={sectionTitle}>Surroundings</div>
-        <select value={d.surface.kind} onChange={e => set(m => { m.surface.kind = e.target.value })} style={inputStyle} aria-label="Surface">
-          <option value="none">None</option>
-          <option value="floor">Floor</option>
-          <option value="incline">Incline</option>
-          <option value="wall">Wall on the left</option>
-          <option value="ceiling">Ceiling</option>
+        <div style={sectionTitle}>{t('diagrams.freebody.surroundings')}</div>
+        <select value={d.surface.kind} onChange={e => set(m => { m.surface.kind = e.target.value })} style={inputStyle} aria-label={t('diagrams.freebody.surface')}>
+          <option value="none">{t('common.none')}</option>
+          <option value="floor">{t('diagrams.freebody.surfaces.floor')}</option>
+          <option value="incline">{t('diagrams.freebody.surfaces.incline')}</option>
+          <option value="wall">{t('diagrams.freebody.surfaces.wall')}</option>
+          <option value="ceiling">{t('diagrams.freebody.surfaces.ceiling')}</option>
         </select>
         {d.surface.kind === 'incline' && (
           <div style={row}>
-            <input type="range" min={-60} max={60} step={1} value={d.surface.angle} aria-label="Incline angle"
+            <input type="range" min={-60} max={60} step={1} value={d.surface.angle} aria-label={t('diagrams.freebody.inclineAngle')}
               onChange={e => set(m => { m.surface.angle = Number(e.target.value) }, 'incline')} style={{ flex: 1, minWidth: 0, accentColor: 'var(--accent)' }} />
             <span style={{ minWidth: 30, fontVariantNumeric: 'tabular-nums' }}>{d.surface.angle}°</span>
-            <input value={d.surface.angleLabel} aria-label="Incline angle label" spellCheck={false} onChange={e => set(m => { m.surface.angleLabel = e.target.value }, 'incline-label')} style={{ ...texInput, width: 64 }} />
+            <input value={d.surface.angleLabel} aria-label={t('diagrams.freebody.inclineAngleLabel')} spellCheck={false} onChange={e => set(m => { m.surface.angleLabel = e.target.value }, 'incline-label')} style={{ ...texInput, width: 64 }} />
           </div>
         )}
-        <label style={check}><input type="checkbox" checked={d.surface.show} onChange={e => set(m => { m.surface.show = e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Draw the surroundings and ropes</label>
+        <label style={check}><input type="checkbox" checked={d.surface.show} onChange={e => set(m => { m.surface.show = e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {t('diagrams.freebody.drawSurroundings')}</label>
       </section>
       <section style={section}>
-        <div style={sectionTitle}>Motion</div>
-        <select value={d.motion} onChange={e => set(m => { m.motion = e.target.value })} style={inputStyle} aria-label="Motion">
-          <option value="rest">At rest or steady: ΣF = 0</option>
-          <option value="slide">Sliding along the surface</option>
-          <option value="free">Free: a = ΣF / m</option>
+        <div style={sectionTitle}>{t('diagrams.freebody.motion')}</div>
+        <select value={d.motion} onChange={e => set(m => { m.motion = e.target.value })} style={inputStyle} aria-label={t('diagrams.freebody.motion')}>
+          <option value="rest">{t('diagrams.freebody.motions.rest')}</option>
+          <option value="slide">{t('diagrams.freebody.motions.slide')}</option>
+          <option value="free">{t('diagrams.freebody.motions.free')}</option>
         </select>
-        <span style={smallLabel}>{d.motion === 'rest' ? 'Forces marked worked out take whatever values balance the rest.' : d.motion === 'slide' ? 'The acceleration lies along the surface, and is worked out with up to one force.' : 'Nothing is worked out: the forces give the acceleration.'}</span>
+        <span style={smallLabel}>{d.motion === 'rest' ? t('diagrams.freebody.motionHelp.rest') : d.motion === 'slide' ? t('diagrams.freebody.motionHelp.slide') : t('diagrams.freebody.motionHelp.free')}</span>
       </section>
       <section style={section}>
-        <div style={sectionTitle}>Drawing</div>
-        <Segmented label="Forces act" value={d.model} onChange={v => set(m => { m.model = v })} options={[['particle', 'From the centre'], ['extended', 'Where they act']]} />
-        <label style={{ display: 'grid', gap: 3 }}><span style={smallLabel}>Axes</span>
+        <div style={sectionTitle}>{t('diagrams.common.drawing')}</div>
+        <Segmented label={t('diagrams.freebody.forcesAct')} value={d.model} onChange={v => set(m => { m.model = v })} options={[['particle', t('diagrams.freebody.fromCentre')], ['extended', t('diagrams.freebody.whereAct')]]} />
+        <label style={{ display: 'grid', gap: 3 }}><span style={smallLabel}>{t('diagrams.freebody.axes')}</span>
           <select value={d.axes} onChange={e => set(m => { m.axes = e.target.value })} style={inputStyle}>
-            <option value="none">None</option>
-            <option value="level">Horizontal and vertical</option>
-            <option value="surface">Along the surface</option>
+            <option value="none">{t('common.none')}</option>
+            <option value="level">{t('diagrams.freebody.axesLevel')}</option>
+            <option value="surface">{t('diagrams.freebody.axesSurface')}</option>
           </select></label>
         <div style={row}>
-          <span style={smallLabel}>Scale</span>
-          <input type="number" min={0.01} step="any" value={d.forceScale} aria-label="Newtons per centimetre"
+          <span style={smallLabel}>{t('diagrams.freebody.scale')}</span>
+          <input type="number" min={0.01} step="any" value={d.forceScale} aria-label={t('diagrams.freebody.scaleLabel')}
             onChange={e => { const v = Number(e.target.value); if (v > 0) set(m => { m.forceScale = v }, 'scale') }} style={{ ...inputStyle, width: 70 }} />
-          <span style={smallLabel}>N per cm of arrow</span>
+          <span style={smallLabel}>{t('diagrams.freebody.scaleUnit')}</span>
         </div>
-        <label style={check}><input type="checkbox" checked={d.values} onChange={e => set(m => { m.values = e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Write values on the labels</label>
-        <label style={check}><input type="checkbox" checked={d.net.show} onChange={e => set(m => { m.net.show = e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Show the net force</label>
+        <label style={check}><input type="checkbox" checked={d.values} onChange={e => set(m => { m.values = e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {t('diagrams.freebody.writeValues')}</label>
+        <label style={check}><input type="checkbox" checked={d.net.show} onChange={e => set(m => { m.net.show = e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {t('diagrams.freebody.showNet')}</label>
         {d.net.show && (
           <div style={row}>
-            <input value={d.net.label} aria-label="Net force label" spellCheck={false} onChange={e => set(m => { m.net.label = e.target.value }, 'net-label')} style={{ ...texInput, width: 110 }} />
-            <Stepper label="Net force step" value={d.net.step} onChange={n => set(m => { m.net.step = n })} />
+            <input value={d.net.label} aria-label={t('diagrams.freebody.netLabel')} spellCheck={false} onChange={e => set(m => { m.net.label = e.target.value }, 'net-label')} style={{ ...texInput, width: 110 }} />
+            <Stepper label={t('diagrams.freebody.netStep')} value={d.net.step} onChange={n => set(m => { m.net.step = n })} />
           </div>
         )}
         <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          Line color
+          {t('diagrams.common.lineColor')}
           <input type="color" value={d.color} onChange={e => set(m => { m.color = e.target.value }, 'color')}
             style={{ width: 28, height: 22, border: '1px solid var(--border, #333)', borderRadius: 4, cursor: 'pointer', padding: 0, background: 'none' }} />
         </label>
       </section>
       <section style={section}>
-        <div style={sectionTitle}>Steps</div>
+        <div style={sectionTitle}>{t('diagrams.common.steps')}</div>
         {steps > 0
           ? Array.from({ length: steps + 1 }, (_, i) => i).map(n => (
             <div key={n} style={{ display: 'grid', gridTemplateColumns: '20px minmax(0, 1fr)', gap: 6, alignItems: 'center' }}>
               <b style={{ textAlign: 'center', fontVariantNumeric: 'tabular-nums', color: preview?.step === n ? 'var(--accent, #6366f1)' : 'var(--text-muted, #888)' }}>{n}</b>
-              <input value={d.captions[n] || ''} aria-label={`Caption for step ${n}`} placeholder={`Caption for step ${n}`}
+              <input value={d.captions[n] || ''} aria-label={t('diagrams.common.captionFor', { n })} placeholder={t('diagrams.common.captionFor', { n })}
                 onChange={e => set(m => { if (e.target.value) m.captions[n] = e.target.value; else delete m.captions[n] }, 'caption:' + n)}
                 style={{ ...inputStyle, borderColor: preview?.step === n ? 'var(--accent, #6366f1)' : undefined }} />
             </div>
           ))
-          : <span style={smallLabel}>Everything appears at once. Select a force to give it a step.</span>}
+          : <span style={smallLabel}>{t('diagrams.freebody.noStepsPanel')}</span>}
         {steps > 0 && (
           <>
-            <label style={check}><input type="checkbox" checked={d.dimPast} onChange={e => set(m => { m.dimPast = e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Dim earlier steps</label>
+            <label style={check}><input type="checkbox" checked={d.dimPast} onChange={e => set(m => { m.dimPast = e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {t('diagrams.common.dimEarlier')}</label>
             <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              First step at slide step
+              {t('diagrams.common.firstStepAt')}
               <input type="number" min={1} max={1000} value={d.stepStart}
                 onChange={e => { const n = Math.round(Number(e.target.value)); if (n >= 1 && n <= 1000) set(m => { m.stepStart = n }) }}
                 style={{ ...inputStyle, width: 60 }} />

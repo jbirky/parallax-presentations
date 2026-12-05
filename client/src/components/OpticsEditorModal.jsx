@@ -13,11 +13,12 @@ import { useState, useRef, useMemo, useEffect, useLayoutEffect } from 'react'
 import DiagramEditorFrame, { ui, Segmented, PanelTabs } from './DiagramEditorFrame'
 import * as O from '../utils/opticsTrace'
 import {
-  OPTICS_TEMPLATES, PART_KINDS, SOURCE_KINDS, KIND_NAME, AXIAL, newId, sig3, texHtml,
+  OPTICS_TEMPLATES, PART_KINDS, SOURCE_KINDS, AXIAL, newId, sig3, texHtml,
   opticsModel, opticsFromTemplate, opticsSvg, opticsReadout, opticsTikz, opticsAnalysis, opticsView,
 } from '../utils/opticsDiagram'
 import { DIAGRAM_CSS, applyDiagramStep } from '../utils/diagramCore'
 import { safeSvg } from '../utils/safeHtml'
+import { useT, lowerName } from '../i18n'
 
 const ACCENT = '#818cf8'
 const clone = o => JSON.parse(JSON.stringify(o))
@@ -42,14 +43,8 @@ const ICONS = {
   beam: I('<path d="M3 6h22M3 12h22M3 18h22" stroke="#fbbf24" stroke-width="1.6"/>'),
   laser: I('<rect x="2" y="9" width="9" height="6" rx="1" fill="currentColor"/><path d="M11 12h15" stroke="#ef4444" stroke-width="2"/>'),
 }
-const HANDLE_HINT = {
-  F: 'Drag the focal point to change the focal length. Drag it past the lens or mirror to switch between converging and diverging.',
-  C: 'Drag the center of curvature to change the radius.',
-  rot: 'Drag to turn it, in steps of 5°. Hold Shift to turn it freely.',
-  aim: 'Drag to aim it, in steps of 1°. Hold Shift to aim it freely.',
-  tip: 'Drag to change the object’s height.',
-}
-const DEFAULT_HINT = 'Add parts and light from the left. Drag anything to move it; select it to change it on the right.'
+// The handles with a hint (diagrams.optics.handle.<key>)
+const HANDLE_HINT = new Set(['F', 'C', 'rot', 'aim', 'tip'])
 
 const segDist = (p, a, b) => { const e = sub(b, a), L2 = dot(e, e); const t = L2 ? Math.max(0, Math.min(1, dot(sub(p, a), e) / L2)) : 0; return len(sub(p, add(a, mul(e, t)))) }
 function hitTest(m, p, tol) {
@@ -102,6 +97,8 @@ const Check = ({ checked, onChange, children }) => (
 const Note = ({ children }) => <p style={{ ...ui.smallLabel, margin: 0, lineHeight: 1.45 }}>{children}</p>
 
 export default function OpticsEditorModal({ initial, slideBg, isNew, onSave, onClose }) {
+  const t = useT()
+  const kindName = k => t(`diagrams.optics.kind.${k}`)
   const [d, setD] = useState(() => opticsModel(initial))
   const [sel, setSel] = useState(null)
   const [tab, setTab] = useState('light')
@@ -207,7 +204,7 @@ export default function OpticsEditorModal({ initial, slideBg, isNew, onSave, onC
       const hit = h ? null : hitTest(d, w.p, 8 / w.scale)
       const hk = h?.getAttribute('data-h')
       e.currentTarget.style.cursor = h ? (hk === 'rot' || hk === 'aim' ? 'grab' : hk === 'tip' ? 'ns-resize' : 'ew-resize') : hit ? 'move' : 'default'
-      setHint(h ? HANDLE_HINT[hk] : hit ? `Drag to move the ${KIND_NAME[hit.kind].toLowerCase()}${AXIAL[hit.kind] ? ' along the axis (Shift: off it)' : ''}. Click to select it.` : null)
+      setHint(h ? (HANDLE_HINT.has(hk) ? t(`diagrams.optics.handle.${hk}`) : undefined) : hit ? t(AXIAL[hit.kind] ? 'diagrams.optics.moveAxial' : 'diagrams.optics.move', { name: lowerName(kindName(hit.kind)) }) : null)
       return
     }
     if (!dr.moved && len(sub(w.p, dr.start)) * w.scale < 3) return
@@ -260,28 +257,28 @@ export default function OpticsEditorModal({ initial, slideBg, isNew, onSave, onC
 
   const save = () => onSave(opticsModel(d))
   const cancel = () => {
-    if (JSON.stringify(d) !== startJson.current && !confirm('Discard your changes to this diagram?')) return
+    if (JSON.stringify(d) !== startJson.current && !confirm(t('diagrams.common.discardDiagram'))) return
     onClose()
   }
   const loadTemplate = key => {
-    if (JSON.stringify(d) !== startJson.current && !confirm('Replace this diagram with the template?')) return
-    const t = opticsFromTemplate(key, { dark })
-    edit(() => opticsModel({ ...t, stepStart: d.stepStart }))
+    if (JSON.stringify(d) !== startJson.current && !confirm(t('diagrams.common.replaceDiagram'))) return
+    const tp = opticsFromTemplate(key, { dark })
+    edit(() => opticsModel({ ...tp, stepStart: d.stepStart }))
     setSel(null); setPreview(null)
   }
   const copy = async (text, what) => {
     try { await navigator.clipboard.writeText(text); setCopied(what); setTimeout(() => setCopied(''), 1500) }
-    catch (e) { alert('Couldn’t copy: ' + e.message) }
+    catch (e) { alert(t('diagrams.common.copyFailed', { message: e.message })) }
   }
 
   // ---------- The side panel
   const glassSelect = x => (
     <label style={{ display: 'grid', gap: 3, flex: '1 1 140px', minWidth: 0 }}>
-      <span style={ui.smallLabel}>Material</span>
-      <select value={typeof x.glass === 'number' ? 'custom' : x.glass} style={ui.input} aria-label="Material"
+      <span style={ui.smallLabel}>{t('diagrams.optics.material')}</span>
+      <select value={typeof x.glass === 'number' ? 'custom' : x.glass} style={ui.input} aria-label={t('diagrams.optics.material')}
         onChange={e => change(x.id, { glass: e.target.value === 'custom' ? 1.5 : e.target.value })}>
-        {Object.entries(O.GLASSES).map(([k, g]) => <option key={k} value={k}>{g.name} (n = {O.indexOf(k).toFixed(3)})</option>)}
-        <option value="custom">Other index</option>
+        {Object.keys(O.GLASSES).map(k => <option key={k} value={k}>{t(`diagrams.optics.glass.${k}`)} (n = {O.indexOf(k).toFixed(3)})</option>)}
+        <option value="custom">{t('diagrams.optics.otherIndex')}</option>
       </select>
     </label>
   )
@@ -290,86 +287,86 @@ export default function OpticsEditorModal({ initial, slideBg, isNew, onSave, onC
     const set = (fields, key) => change(x.id, fields, key ? x.id + key : null)
     const row = children => <div style={{ ...ui.row, alignItems: 'end' }}>{children}</div>
     if (x.kind === 'lens') return <>
-      <Segmented label="Kind" value={x.f > 0 ? 'c' : 'd'} onChange={v => set({ f: Math.abs(x.f) * (v === 'c' ? 1 : -1) })} options={[['c', 'Converging'], ['d', 'Diverging']]} />
-      {row(<><Num label="Focal length f" value={x.f} onChange={v => set({ f: Math.abs(v) < 0.2 ? 0.2 * (Math.sign(v) || 1) : v }, 'f')} /><Num label="Half-height" value={x.aperture} min={0.2} onChange={v => set({ aperture: Math.max(0.2, v) }, 'a')} /></>)}
-      {row(<Text label="Label" value={x.label} onChange={v => set({ label: v }, 'label')} />)}
-      <Segmented label="Look" value={x.look} onChange={v => set({ look: v })} options={[['symbol', 'Symbol'], ['shape', 'Lens shape']]} />
-      <Check checked={x.marks !== false} onChange={v => set({ marks: v })}>Mark F, F′, 2F and 2F′</Check>
-      <Note>Drag the F dot to change the focal length. Past the lens, it becomes diverging.</Note>
+      <Segmented label={t('diagrams.optics.kindLabel')} value={x.f > 0 ? 'c' : 'd'} onChange={v => set({ f: Math.abs(x.f) * (v === 'c' ? 1 : -1) })} options={[['c', t('diagrams.optics.converging')], ['d', t('diagrams.optics.diverging')]]} />
+      {row(<><Num label={t('diagrams.optics.focalLength')} value={x.f} onChange={v => set({ f: Math.abs(v) < 0.2 ? 0.2 * (Math.sign(v) || 1) : v }, 'f')} /><Num label={t('diagrams.optics.halfHeight')} value={x.aperture} min={0.2} onChange={v => set({ aperture: Math.max(0.2, v) }, 'a')} /></>)}
+      {row(<Text label={t('diagrams.common.label')} value={x.label} onChange={v => set({ label: v }, 'label')} />)}
+      <Segmented label={t('diagrams.optics.look')} value={x.look} onChange={v => set({ look: v })} options={[['symbol', t('diagrams.optics.symbol')], ['shape', t('diagrams.optics.lensShape')]]} />
+      <Check checked={x.marks !== false} onChange={v => set({ marks: v })}>{t('diagrams.optics.markLens')}</Check>
+      <Note>{t('diagrams.optics.lensNote')}</Note>
     </>
     if (x.kind === 'mirror') return <>
-      <Segmented label="Kind" value={x.R > 0 ? 'cc' : 'cv'} onChange={v => set({ R: Math.abs(x.R) * (v === 'cc' ? 1 : -1) })} options={[['cc', 'Concave'], ['cv', 'Convex']]} />
-      {row(<><Num label="Radius R" value={x.R} onChange={v => set({ R: Math.abs(v) < 0.5 ? 0.5 * (Math.sign(v) || 1) : v }, 'R')} /><div style={{ flex: '1 1 80px' }}><span style={ui.smallLabel}>f = R/2</span><div style={{ padding: '5px 0' }}>{sig3(x.R / 2)}</div></div></>)}
-      {row(<><Num label="Half-height" value={x.aperture} min={0.2} onChange={v => set({ aperture: Math.max(0.2, v) }, 'a')} /><Num label="Central hole" value={x.hole || 0} min={0} onChange={v => set({ hole: Math.max(0, v) }, 'hole')} /></>)}
-      {row(<Text label="Label" value={x.label} onChange={v => set({ label: v }, 'label')} />)}
-      <Segmented label="Facing" value={Math.abs((((x.rot || 0) % 360) + 360) % 360 - 180) < 1 ? 'r' : 'l'} onChange={v => set({ rot: v === 'r' ? 180 : 0 })} options={[['l', 'Faces left'], ['r', 'Faces right']]} />
-      <Check checked={x.exact} onChange={v => set({ exact: v })}>Exact sphere, to show spherical aberration</Check>
-      <Check checked={x.marks !== false} onChange={v => set({ marks: v })}>Mark F and C</Check>
+      <Segmented label={t('diagrams.optics.kindLabel')} value={x.R > 0 ? 'cc' : 'cv'} onChange={v => set({ R: Math.abs(x.R) * (v === 'cc' ? 1 : -1) })} options={[['cc', t('diagrams.optics.concave')], ['cv', t('diagrams.optics.convex')]]} />
+      {row(<><Num label={t('diagrams.optics.radiusR')} value={x.R} onChange={v => set({ R: Math.abs(v) < 0.5 ? 0.5 * (Math.sign(v) || 1) : v }, 'R')} /><div style={{ flex: '1 1 80px' }}><span style={ui.smallLabel}>f = R/2</span><div style={{ padding: '5px 0' }}>{sig3(x.R / 2)}</div></div></>)}
+      {row(<><Num label={t('diagrams.optics.halfHeight')} value={x.aperture} min={0.2} onChange={v => set({ aperture: Math.max(0.2, v) }, 'a')} /><Num label={t('diagrams.optics.hole')} value={x.hole || 0} min={0} onChange={v => set({ hole: Math.max(0, v) }, 'hole')} /></>)}
+      {row(<Text label={t('diagrams.common.label')} value={x.label} onChange={v => set({ label: v }, 'label')} />)}
+      <Segmented label={t('diagrams.optics.facing')} value={Math.abs((((x.rot || 0) % 360) + 360) % 360 - 180) < 1 ? 'r' : 'l'} onChange={v => set({ rot: v === 'r' ? 180 : 0 })} options={[['l', t('diagrams.optics.facesLeft')], ['r', t('diagrams.optics.facesRight')]]} />
+      <Check checked={x.exact} onChange={v => set({ exact: v })}>{t('diagrams.optics.exact')}</Check>
+      <Check checked={x.marks !== false} onChange={v => set({ marks: v })}>{t('diagrams.optics.markMirror')}</Check>
     </>
-    if (x.kind === 'flatmirror') return row(<><Num label="Length" value={x.length} onChange={v => set({ length: Math.max(0.1, v) }, 'len')} /><Num label="Angle" value={x.rot} onChange={v => set({ rot: v }, 'rot')} /></>)
+    if (x.kind === 'flatmirror') return row(<><Num label={t('diagrams.optics.length')} value={x.length} onChange={v => set({ length: Math.max(0.1, v) }, 'len')} /><Num label={t('diagrams.optics.angle')} value={x.rot} onChange={v => set({ rot: v }, 'rot')} /></>)
     if (O.REFRACTOR[x.kind]) {
       const n = O.indexOf(x.glass)
       return <>
-        {x.kind === 'block' && row(<><Num label="Width" value={x.w} onChange={v => set({ w: Math.max(0.1, v) }, 'w')} /><Num label="Height" value={x.h} onChange={v => set({ h: Math.max(0.1, v) }, 'h')} /></>)}
-        {x.kind === 'prism' && row(<><Num label="Base" value={x.size} onChange={v => set({ size: Math.max(0.1, v) }, 'size')} /><Num label="Apex angle" value={x.apex} min={1} max={179} onChange={v => set({ apex: Math.max(1, Math.min(179, v)) }, 'apex')} /></>)}
-        {x.kind === 'semicircle' && row(<Num label="Radius" value={x.r} onChange={v => set({ r: Math.max(0.1, v) }, 'r')} />)}
+        {x.kind === 'block' && row(<><Num label={t('common.width')} value={x.w} onChange={v => set({ w: Math.max(0.1, v) }, 'w')} /><Num label={t('common.height')} value={x.h} onChange={v => set({ h: Math.max(0.1, v) }, 'h')} /></>)}
+        {x.kind === 'prism' && row(<><Num label={t('diagrams.optics.base')} value={x.size} onChange={v => set({ size: Math.max(0.1, v) }, 'size')} /><Num label={t('diagrams.optics.apex')} value={x.apex} min={1} max={179} onChange={v => set({ apex: Math.max(1, Math.min(179, v)) }, 'apex')} /></>)}
+        {x.kind === 'semicircle' && row(<Num label={t('diagrams.optics.radius')} value={x.r} onChange={v => set({ r: Math.max(0.1, v) }, 'r')} />)}
         {x.kind === 'glasslens' && <>
           {row(<><Num label="R₁" value={x.R1} onChange={v => set({ R1: v }, 'R1')} /><Num label="R₂" value={x.R2} onChange={v => set({ R2: v }, 'R2')} /></>)}
-          {row(<><Num label="Thickness" value={x.t} onChange={v => set({ t: Math.max(0, v) }, 't')} /><Num label="Diameter" value={x.d} onChange={v => set({ d: Math.max(0.1, v) }, 'd')} /></>)}
-          <Note>Lensmaker’s equation: f = {sig3(1 / ((n - 1) * (1 / x.R1 - 1 / x.R2 + (n - 1) * x.t / (n * x.R1 * x.R2))))} {d.unit}.</Note>
+          {row(<><Num label={t('diagrams.optics.thickness')} value={x.t} onChange={v => set({ t: Math.max(0, v) }, 't')} /><Num label={t('diagrams.optics.diameter')} value={x.d} onChange={v => set({ d: Math.max(0.1, v) }, 'd')} /></>)}
+          <Note>{t('diagrams.optics.lensmaker', { f: sig3(1 / ((n - 1) * (1 / x.R1 - 1 / x.R2 + (n - 1) * x.t / (n * x.R1 * x.R2)))), unit: d.unit })}</Note>
         </>}
         {row(<>{glassSelect(x)}{typeof x.glass === 'number' && <Num label="n" value={x.glass} min={1} width={70} onChange={v => set({ glass: Math.max(1, v) }, 'n')} />}</>)}
-        {row(<Num label={x.kind === 'interface' ? 'Angle of the boundary' : 'Angle'} value={x.rot} onChange={v => set({ rot: v }, 'rot')} />)}
-        {x.kind === 'interface' && <Note>The material fills everything on the far side of the line.</Note>}
+        {row(<Num label={x.kind === 'interface' ? t('diagrams.optics.boundaryAngle') : t('diagrams.optics.angle')} value={x.rot} onChange={v => set({ rot: v }, 'rot')} />)}
+        {x.kind === 'interface' && <Note>{t('diagrams.optics.interfaceNote')}</Note>}
       </>
     }
-    if (x.kind === 'stop') return row(<><Num label="Half-height" value={x.aperture} onChange={v => set({ aperture: Math.max(0.1, v) }, 'a')} /><Num label="Opening" value={x.opening} onChange={v => set({ opening: Math.max(0, v) }, 'o')} /></>)
-    if (x.kind === 'screen') return row(<Num label="Half-height" value={x.aperture} onChange={v => set({ aperture: Math.max(0.1, v) }, 'a')} />)
+    if (x.kind === 'stop') return row(<><Num label={t('diagrams.optics.halfHeight')} value={x.aperture} onChange={v => set({ aperture: Math.max(0.1, v) }, 'a')} /><Num label={t('diagrams.optics.opening')} value={x.opening} onChange={v => set({ opening: Math.max(0, v) }, 'o')} /></>)
+    if (x.kind === 'screen') return row(<Num label={t('diagrams.optics.halfHeight')} value={x.aperture} onChange={v => set({ aperture: Math.max(0.1, v) }, 'a')} />)
     if (x.kind === 'object') {
       const target = d.parts.find(p => p.id === x.target) || O.firstIdeal(d, [x.x, x.h])
       const kinds = target ? O.PRINCIPAL[target.kind] : []
       const ideals = d.parts.filter(p => O.IDEAL[p.kind])
       return <>
-        {row(<><Text label="Label" value={x.label} onChange={v => set({ label: v }, 'label')} /><Num label="Height" value={x.h} onChange={v => set({ h: Math.abs(v) < 0.05 ? 0.05 * (Math.sign(v) || 1) : v }, 'h')} /></>)}
-        <div style={{ ...ui.sectionTitle, display: 'flex', justifyContent: 'space-between', marginTop: 4 }}>Textbook rays{target && <span style={{ textTransform: 'none', letterSpacing: 0, fontWeight: 400 }}>for {target.label || target.id}</span>}</div>
-        {!target && <Note>Add a lens or mirror after it.</Note>}
+        {row(<><Text label={t('diagrams.common.label')} value={x.label} onChange={v => set({ label: v }, 'label')} /><Num label={t('common.height')} value={x.h} onChange={v => set({ h: Math.abs(v) < 0.05 ? 0.05 * (Math.sign(v) || 1) : v }, 'h')} /></>)}
+        <div style={{ ...ui.sectionTitle, display: 'flex', justifyContent: 'space-between', marginTop: 4 }}>{t('diagrams.optics.textbookRays')}{target && <span style={{ textTransform: 'none', letterSpacing: 0, fontWeight: 400 }}>{t('diagrams.optics.forTarget', { name: target.label || target.id })}</span>}</div>
+        {!target && <Note>{t('diagrams.optics.addAfter')}</Note>}
         {kinds.map(pk => {
           const r = x.rays.find(q => q.kind === pk.kind) || { kind: pk.kind, on: false, step: 0 }
           const setRay = fields => edit(m => { const s = m.sources.find(q => q.id === x.id); const rr = s.rays.find(q => q.kind === pk.kind); Object.assign(rr, fields) }, fields.step != null ? x.id + pk.kind : null)
           return (
             <div key={pk.kind} style={{ display: 'grid', gridTemplateColumns: '10px minmax(0, 1fr) 56px', gap: 7, alignItems: 'center' }}>
               <span style={{ width: 10, height: 10, borderRadius: '50%', background: O.RAY_COLORS[pk.kind] }} />
-              <Check checked={r.on} onChange={v => setRay({ on: v })}>{pk.name}</Check>
-              <input type="number" min={0} max={60} value={r.step || 0} title="Step" aria-label={`Step for ${pk.name}`} style={{ ...ui.input, textAlign: 'center', padding: '3px 4px' }}
+              <Check checked={r.on} onChange={v => setRay({ on: v })}>{t(`diagrams.optics.ray.${pk.kind}`)}</Check>
+              <input type="number" min={0} max={60} value={r.step || 0} title={t('diagrams.common.step')} aria-label={t('diagrams.optics.stepFor', { name: t(`diagrams.optics.ray.${pk.kind}`) })} style={{ ...ui.input, textAlign: 'center', padding: '3px 4px' }}
                 onChange={e => setRay({ step: Math.max(0, Math.min(60, Math.round(+e.target.value || 0))) })} />
             </div>
           )
         })}
-        {row(<><Num label="More rays from the tip" value={x.fan || 0} min={0} max={21} step={1} onChange={v => set({ fan: Math.max(0, Math.min(21, Math.round(v))) }, 'fan')} /><Num label="Their step" value={x.fanStep || 0} min={0} step={1} onChange={v => set({ fanStep: Math.max(0, Math.round(v)) }, 'fs')} /></>)}
+        {row(<><Num label={t('diagrams.optics.fan')} value={x.fan || 0} min={0} max={21} step={1} onChange={v => set({ fan: Math.max(0, Math.min(21, Math.round(v))) }, 'fan')} /><Num label={t('diagrams.optics.fanStep')} value={x.fanStep || 0} min={0} step={1} onChange={v => set({ fanStep: Math.max(0, Math.round(v)) }, 'fs')} /></>)}
         {ideals.length > 1 && (
-          <label style={{ display: 'grid', gap: 3 }}><span style={ui.smallLabel}>Draw textbook rays for</span>
+          <label style={{ display: 'grid', gap: 3 }}><span style={ui.smallLabel}>{t('diagrams.optics.raysFor')}</span>
             <select value={x.target || ''} style={ui.input} onChange={e => edit(m => { const s = m.sources.find(q => q.id === x.id); if (e.target.value) s.target = e.target.value; else delete s.target })}>
-              <option value="">The first lens or mirror</option>
+              <option value="">{t('diagrams.optics.firstIdeal')}</option>
               {ideals.map(p => <option key={p.id} value={p.id}>{p.label || p.id}</option>)}
             </select>
           </label>
         )}
-        <Note>Drag the arrow along the axis, or its tip to change its height.</Note>
+        <Note>{t('diagrams.optics.objectNote')}</Note>
       </>
     }
-    if (x.kind === 'point') return row(<Num label="Rays" value={x.fan} min={1} max={31} step={1} onChange={v => set({ fan: Math.max(1, Math.min(31, Math.round(v))) }, 'fan')} />)
+    if (x.kind === 'point') return row(<Num label={t('diagrams.optics.rays')} value={x.fan} min={1} max={31} step={1} onChange={v => set({ fan: Math.max(1, Math.min(31, Math.round(v))) }, 'fan')} />)
     if (x.kind === 'beam' || x.kind === 'laser') {
-      const lights = x.kind === 'beam' ? [['', 'One color'], ['white', 'White light']] : [['650', 'Red, 650 nm'], ['532', 'Green, 532 nm'], ['405', 'Violet, 405 nm']]
+      const lights = x.kind === 'beam' ? [['', t('diagrams.optics.light.one')], ['white', t('diagrams.optics.light.white')]] : [['650', t('diagrams.optics.light.red')], ['532', t('diagrams.optics.light.green')], ['405', t('diagrams.optics.light.violet')]]
       return <>
-        {row(<><Num label="Angle" value={x.angle} onChange={v => set({ angle: v }, 'ang')} />{x.kind === 'beam' && <Num label="Width" value={x.width} min={0} onChange={v => set({ width: Math.max(0, v) }, 'w')} />}</>)}
-        {x.kind === 'beam' && row(<Num label="Rays" value={x.count} min={1} max={41} step={1} onChange={v => set({ count: Math.max(1, Math.min(41, Math.round(v))) }, 'n')} />)}
-        <label style={{ display: 'grid', gap: 3 }}><span style={ui.smallLabel}>Light</span>
+        {row(<><Num label={t('diagrams.optics.angle')} value={x.angle} onChange={v => set({ angle: v }, 'ang')} />{x.kind === 'beam' && <Num label={t('common.width')} value={x.width} min={0} onChange={v => set({ width: Math.max(0, v) }, 'w')} />}</>)}
+        {x.kind === 'beam' && row(<Num label={t('diagrams.optics.rays')} value={x.count} min={1} max={41} step={1} onChange={v => set({ count: Math.max(1, Math.min(41, Math.round(v))) }, 'n')} />)}
+        <label style={{ display: 'grid', gap: 3 }}><span style={ui.smallLabel}>{t('diagrams.optics.lightLabel')}</span>
           <select value={String(x.light == null ? '' : x.light)} style={ui.input} onChange={e => set({ light: e.target.value === '' ? null : e.target.value === 'white' ? 'white' : +e.target.value })}>
             {lights.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
         </label>
-        {row(<Num label="Appears at step" value={x.step || 0} min={0} step={1} onChange={v => set({ step: Math.max(0, Math.round(v)) }, 'st')} />)}
-        <Note>Drag it to move it, and its dot to aim it.</Note>
+        {row(<Num label={t('diagrams.optics.appearsAt')} value={x.step || 0} min={0} step={1} onChange={v => set({ step: Math.max(0, Math.round(v)) }, 'st')} />)}
+        <Note>{t('diagrams.optics.beamNote')}</Note>
       </>
     }
     return null
@@ -377,7 +374,7 @@ export default function OpticsEditorModal({ initial, slideBg, isNew, onSave, onC
 
   const readoutBox = (
     <div role="status" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      {!readout.length && <Note>Add light from the left: an object, a beam or a laser.</Note>}
+      {!readout.length && <Note>{t('diagrams.optics.addLight')}</Note>}
       {readout.map((r, i) => (
         <div key={i} style={{ display: 'grid', gridTemplateColumns: '8px minmax(0, 1fr)', gap: '4px 9px', padding: '8px 10px', borderRadius: 7, border: `1px solid ${r.tone === 'warn' ? 'rgba(245,165,36,0.55)' : 'var(--border, #333)'}`, background: 'var(--bg-hover, #252530)' }}>
           <span style={{ width: 8, height: 8, borderRadius: '50%', marginTop: 5, background: r.tone === 'warn' ? ui.warn : r.tone === 'idle' ? 'var(--text-muted, #888)' : '#4ade80' }} />
@@ -397,7 +394,7 @@ export default function OpticsEditorModal({ initial, slideBg, isNew, onSave, onC
     </div>
   )
 
-  const statusHint = preview ? '→ or Space goes to the next step, ← goes back, Esc returns to editing.' : hint || DEFAULT_HINT
+  const statusHint = preview ? t('diagrams.common.previewHint') : hint || t('diagrams.optics.hint')
   const toolButton = (k, name, onClick) => (
     <button key={k} type="button" title={name} onClick={onClick}
       style={{ display: 'grid', justifyItems: 'center', gap: 2, padding: '5px 2px', borderRadius: 6, cursor: 'pointer', fontSize: 10.5, lineHeight: 1.15, color: 'var(--text-primary, #fff)', border: '1px solid transparent', background: 'none' }}>
@@ -407,91 +404,91 @@ export default function OpticsEditorModal({ initial, slideBg, isNew, onSave, onC
 
   return (
     <DiagramEditorFrame
-      title="Ray diagram" hint={statusHint} dialogRef={dialogRef} onKeyDown={onKeyDown} busy={!!preview} help="tutorials/ray-diagrams"
-      templates={OPTICS_TEMPLATES} onTemplate={loadTemplate}
+      title={t('diagrams.optics.title')} hint={statusHint} dialogRef={dialogRef} onKeyDown={onKeyDown} busy={!!preview} help="tutorials/ray-diagrams"
+      templates={OPTICS_TEMPLATES.map(tp => ({ ...tp, name: t(`diagrams.optics.templates.${tp.key}`) }))} onTemplate={loadTemplate}
       actions={<>
-        <button className="btn btn-secondary" style={ui.smallButton} disabled={!!preview || !past.current.length} onClick={undo} title="Undo (Ctrl+Z)">Undo</button>
-        <button className="btn btn-secondary" style={ui.smallButton} disabled={!!preview || !future.current.length} onClick={redo} title="Redo (Ctrl+Shift+Z)">Redo</button>
+        <button className="btn btn-secondary" style={ui.smallButton} disabled={!!preview || !past.current.length} onClick={undo} title={t('diagrams.common.undoKeys', { keys: 'Ctrl+Z' })}>{t('common.undo')}</button>
+        <button className="btn btn-secondary" style={ui.smallButton} disabled={!!preview || !future.current.length} onClick={redo} title={t('diagrams.common.redoKeys', { keys: 'Ctrl+Shift+Z' })}>{t('common.redo')}</button>
         {preview
-          ? <button className="btn btn-primary" style={ui.smallButton} onClick={() => setPreview(null)}>Back to editing</button>
-          : <button className="btn btn-primary" style={ui.smallButton} onClick={() => { setSel(null); setPreview({ step: 0, animate: false, n: 0 }) }}>Preview build</button>}
+          ? <button className="btn btn-primary" style={ui.smallButton} onClick={() => setPreview(null)}>{t('diagrams.common.backToEditing')}</button>
+          : <button className="btn btn-primary" style={ui.smallButton} onClick={() => { setSel(null); setPreview({ step: 0, animate: false, n: 0 }) }}>{t('diagrams.common.previewBuild')}</button>}
       </>}
       leftWidth={160}
-      left={<div role="toolbar" aria-label="Parts and light" style={{ padding: 8, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 3 }}>
-        <div style={{ ...ui.sectionTitle, fontSize: 10.5, margin: '0 2px 2px', gridColumn: '1 / -1' }}>Add a part</div>
-        {Object.keys(PART_KINDS).map(k => toolButton(k, PART_KINDS[k].name, () => addPart(k)))}
-        <div style={{ ...ui.sectionTitle, fontSize: 10.5, margin: '8px 2px 2px', gridColumn: '1 / -1' }}>Add light</div>
-        {Object.keys(SOURCE_KINDS).map(k => toolButton(k, SOURCE_KINDS[k].name, () => addSource(k)))}
+      left={<div role="toolbar" aria-label={t('diagrams.optics.toolbar')} style={{ padding: 8, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 3 }}>
+        <div style={{ ...ui.sectionTitle, fontSize: 10.5, margin: '0 2px 2px', gridColumn: '1 / -1' }}>{t('diagrams.optics.addPart')}</div>
+        {Object.keys(PART_KINDS).map(k => toolButton(k, t(`diagrams.optics.part.${k}`), () => addPart(k)))}
+        <div style={{ ...ui.sectionTitle, fontSize: 10.5, margin: '8px 2px 2px', gridColumn: '1 / -1' }}>{t('diagrams.optics.addLightTitle')}</div>
+        {Object.keys(SOURCE_KINDS).map(k => toolButton(k, t(`diagrams.optics.source.${k}`), () => addSource(k)))}
       </div>}
       rightWidth={320}
       right={<>
-        <PanelTabs value={tab} onChange={setTab} tabs={[['light', it ? KIND_NAME[it.kind] : 'What it does'], ['diagram', 'Diagram'], ['steps', 'Steps'], ['tikz', 'TikZ']]} />
+        <PanelTabs value={tab} onChange={setTab} tabs={[['light', it ? kindName(it.kind) : t('diagrams.optics.whatItDoes')], ['diagram', t('diagrams.optics.diagram')], ['steps', t('diagrams.common.steps')], ['tikz', 'TikZ']]} />
         <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '12px 14px 16px', display: 'flex', flexDirection: 'column', gap: 12, opacity: preview ? 0.5 : 1, pointerEvents: preview ? 'none' : undefined }}>
           {tab === 'light' && <>
             {readoutBox}
             {it && <section style={ui.section}>
-              <div style={{ ...ui.sectionTitle, display: 'flex', justifyContent: 'space-between' }}>{KIND_NAME[it.kind]}<span style={{ fontFamily: ui.mono, textTransform: 'none', letterSpacing: 0 }}>{it.id}</span></div>
+              <div style={{ ...ui.sectionTitle, display: 'flex', justifyContent: 'space-between' }}>{kindName(it.kind)}<span style={{ fontFamily: ui.mono, textTransform: 'none', letterSpacing: 0 }}>{it.id}</span></div>
               {partPanel(it)}
               <div style={ui.row}>
-                <button className="btn btn-secondary" style={{ ...ui.smallButton, color: '#f87171' }} onClick={() => remove(it.id)}>Delete</button>
-                <button className="btn btn-secondary" style={ui.smallButton} onClick={() => setSel(null)}>Done</button>
+                <button className="btn btn-secondary" style={{ ...ui.smallButton, color: '#f87171' }} onClick={() => remove(it.id)}>{t('common.delete')}</button>
+                <button className="btn btn-secondary" style={ui.smallButton} onClick={() => setSel(null)}>{t('common.done')}</button>
               </div>
             </section>}
-            {!it && <Note>Click a part or a light on the diagram to change it.</Note>}
+            {!it && <Note>{t('diagrams.optics.clickToChange')}</Note>}
           </>}
           {tab === 'diagram' && <>
             <section style={ui.section}>
-              <div style={ui.sectionTitle}>Colors</div>
-              <Segmented label="Colors" value={dark ? 'dark' : 'light'} onChange={v => edit(m => { m.color = v === 'dark' ? '#ffffff' : '#1a1a1a' })} options={[['dark', 'For a dark slide'], ['light', 'For a light slide']]} />
+              <div style={ui.sectionTitle}>{t('diagrams.common.colorsTitle')}</div>
+              <Segmented label={t('diagrams.common.colorsTitle')} value={dark ? 'dark' : 'light'} onChange={v => edit(m => { m.color = v === 'dark' ? '#ffffff' : '#1a1a1a' })} options={[['dark', t('diagrams.common.forDark')], ['light', t('diagrams.common.forLight')]]} />
             </section>
             <section style={ui.section}>
-              <div style={ui.sectionTitle}>Sign convention</div>
-              <Segmented label="Sign convention" value={d.convention} onChange={v => edit(m => { m.convention = v })} options={[['real', 'Real is positive'], ['cartesian', 'Cartesian']]} />
+              <div style={ui.sectionTitle}>{t('diagrams.optics.convention')}</div>
+              <Segmented label={t('diagrams.optics.convention')} value={d.convention} onChange={v => edit(m => { m.convention = v })} options={[['real', t('diagrams.optics.realPositive')], ['cartesian', t('diagrams.optics.cartesian')]]} />
             </section>
             <section style={ui.section}>
-              <div style={ui.sectionTitle}>Surroundings</div>
-              <select value={d.ambient === 1.333 ? '1.333' : '1'} style={ui.input} aria-label="Surroundings" onChange={e => edit(m => { m.ambient = +e.target.value })}>
-                <option value="1">Air</option><option value="1.333">Water (n = 1.333)</option>
+              <div style={ui.sectionTitle}>{t('diagrams.optics.surroundings')}</div>
+              <select value={d.ambient === 1.333 ? '1.333' : '1'} style={ui.input} aria-label={t('diagrams.optics.surroundings')} onChange={e => edit(m => { m.ambient = +e.target.value })}>
+                <option value="1">{t('diagrams.optics.air')}</option><option value="1.333">{t('diagrams.optics.water')}</option>
               </select>
             </section>
             <section style={ui.section}>
-              <div style={ui.sectionTitle}>Rays</div>
-              {[['arrows', 'Arrows on rays'], ['virtual', 'Dashed lines back to virtual images'], ['extendPlanes', 'Textbook rays reach a lens or mirror past its edge'], ['normals', 'Normals where light bends'], ['angles', 'Angles θ₁ and θ₂'], ['partial', 'Weak reflections at glass']].map(([k, l]) =>
-                <Check key={k} checked={d.rays[k]} onChange={v => edit(m => { m.rays[k] = v })}>{l}</Check>)}
+              <div style={ui.sectionTitle}>{t('diagrams.optics.rays')}</div>
+              {['arrows', 'virtual', 'extendPlanes', 'normals', 'angles', 'partial'].map(k =>
+                <Check key={k} checked={d.rays[k]} onChange={v => edit(m => { m.rays[k] = v })}>{t(`diagrams.optics.rayOption.${k}`)}</Check>)}
             </section>
             <section style={ui.section}>
-              <div style={ui.sectionTitle}>Image</div>
-              <Check checked={d.image.show} onChange={v => edit(m => { m.image.show = v })}>Draw it</Check>
+              <div style={ui.sectionTitle}>{t('common.image')}</div>
+              <Check checked={d.image.show} onChange={v => edit(m => { m.image.show = v })}>{t('diagrams.optics.drawIt')}</Check>
               <div style={{ ...ui.row, alignItems: 'end' }}>
-                <Text label="Label" value={d.image.label} onChange={v => edit(m => { m.image.label = v }, 'imglabel')} />
-                <Num label="Step" value={d.image.step || 0} min={0} step={1} onChange={v => edit(m => { m.image.step = Math.max(0, Math.round(v)) }, 'imgstep')} />
+                <Text label={t('diagrams.common.label')} value={d.image.label} onChange={v => edit(m => { m.image.label = v }, 'imglabel')} />
+                <Num label={t('diagrams.common.step')} value={d.image.step || 0} min={0} step={1} onChange={v => edit(m => { m.image.step = Math.max(0, Math.round(v)) }, 'imgstep')} />
               </div>
             </section>
           </>}
           {tab === 'steps' && <section style={ui.section}>
-            <div style={{ ...ui.sectionTitle, display: 'flex', justifyContent: 'space-between' }}>Captions<span style={{ textTransform: 'none', letterSpacing: 0, fontWeight: 400 }}>{steps} {steps === 1 ? 'step' : 'steps'}</span></div>
+            <div style={{ ...ui.sectionTitle, display: 'flex', justifyContent: 'space-between' }}>{t('diagrams.common.captions')}<span style={{ textTransform: 'none', letterSpacing: 0, fontWeight: 400 }}>{t('diagrams.common.stepCount', { count: steps })}</span></div>
             {Array.from({ length: steps + 1 }, (_, k) => (
               <div key={k} style={{ display: 'grid', gridTemplateColumns: '22px minmax(0, 1fr)', gap: 6, alignItems: 'center' }}>
                 <b style={{ textAlign: 'center', color: 'var(--text-muted, #888)' }}>{k}</b>
-                <input value={d.captions[k] || ''} maxLength={300} aria-label={`Caption for step ${k}`} placeholder={k ? `Caption for step ${k}` : 'Before any step'} style={ui.input}
+                <input value={d.captions[k] || ''} maxLength={300} aria-label={t('diagrams.common.captionFor', { n: k })} placeholder={k ? t('diagrams.common.captionFor', { n: k }) : t('diagrams.common.beforeAny')} style={ui.input}
                   onChange={e => edit(m => { if (e.target.value) m.captions[k] = e.target.value; else delete m.captions[k] }, 'cap' + k)} />
               </div>
             ))}
-            <Note>Give an object’s rays steps (select it), a beam or laser a step, and the image a step (Diagram), to build the diagram up a click at a time. Use $…$ for math in captions.</Note>
-            <Check checked={d.dimPast} onChange={v => edit(m => { m.dimPast = v })}>Dim earlier steps</Check>
+            <Note>{t('diagrams.optics.stepsNote')}</Note>
+            <Check checked={d.dimPast} onChange={v => edit(m => { m.dimPast = v })}>{t('diagrams.common.dimEarlier')}</Check>
           </section>}
           {tab === 'tikz' && <section style={ui.section}>
             <div style={ui.row}>
-              <button className="btn btn-secondary" style={ui.smallButton} onClick={() => copy(opticsTikz(el, { beamer }), 'tikz')}>{copied === 'tikz' ? 'Copied' : 'Copy TikZ'}</button>
-              <button className="btn btn-secondary" style={ui.smallButton} onClick={() => copy(opticsSvg(el, { standalone: true }), 'svg')}>{copied === 'svg' ? 'Copied' : 'Copy SVG'}</button>
-              <Check checked={beamer} onChange={setBeamer}>Beamer steps</Check>
+              <button className="btn btn-secondary" style={ui.smallButton} onClick={() => copy(opticsTikz(el, { beamer }), 'tikz')}>{copied === 'tikz' ? t('common.copied') : t('diagrams.common.copyTikz')}</button>
+              <button className="btn btn-secondary" style={ui.smallButton} onClick={() => copy(opticsSvg(el, { standalone: true }), 'svg')}>{copied === 'svg' ? t('common.copied') : t('diagrams.optics.copySvg')}</button>
+              <Check checked={beamer} onChange={setBeamer}>{t('diagrams.common.beamerSteps')}</Check>
             </div>
             <pre style={{ margin: 0, padding: 10, borderRadius: 6, background: 'var(--bg-hover, #252530)', fontFamily: ui.mono, fontSize: 11, lineHeight: 1.5, overflow: 'auto', maxHeight: 520, color: 'var(--text-primary, #fff)' }}>{opticsTikz(el, { beamer })}</pre>
-            <Note>Plain TikZ in centimeters, with arrows.meta and decorations.markings.</Note>
+            <Note>{t('diagrams.optics.tikzNote')}</Note>
           </section>}
         </div>
       </>}
-      onCancel={cancel} onSave={save} saveLabel={isNew ? 'Insert' : 'Save'}
+      onCancel={cancel} onSave={save} saveLabel={isNew ? t('common.insert') : t('common.save')}
     >
       <style>{DIAGRAM_CSS}</style>
       <div style={{ flex: 1, minHeight: 0, position: 'relative', borderRadius: 6, overflow: 'hidden', background: slideBg, boxShadow: '0 0 0 1px var(--border, #333)' }}>
@@ -503,11 +500,11 @@ export default function OpticsEditorModal({ initial, slideBg, isNew, onSave, onC
       </div>
       <div style={{ ...ui.row, fontSize: 12.5, color: 'var(--text-secondary, #ccc)' }}>
         {preview ? <>
-          <button className="btn btn-secondary" style={ui.smallButton} onClick={() => goStep(-1)} disabled={preview.step <= 0} aria-label="Previous step">◀</button>
-          <span style={{ minWidth: 92, textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>Step {preview.step} of {steps}</span>
-          <button className="btn btn-secondary" style={ui.smallButton} onClick={() => goStep(1)} disabled={preview.step >= steps} aria-label="Next step">▶</button>
-          {!steps && <span style={ui.smallLabel}>Everything appears at once. Give rays steps to build it up.</span>}
-        </> : <span style={ui.smallLabel}>Snaps to 0.5 cm and 5°. Alt places freely, Shift turns freely or lifts a lens off the axis.</span>}
+          <button className="btn btn-secondary" style={ui.smallButton} onClick={() => goStep(-1)} disabled={preview.step <= 0} aria-label={t('diagrams.common.previousStep')}>◀</button>
+          <span style={{ minWidth: 92, textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>{t('diagrams.common.stepOf', { n: preview.step, total: steps })}</span>
+          <button className="btn btn-secondary" style={ui.smallButton} onClick={() => goStep(1)} disabled={preview.step >= steps} aria-label={t('diagrams.common.nextStep')}>▶</button>
+          {!steps && <span style={ui.smallLabel}>{t('diagrams.optics.noSteps')}</span>}
+        </> : <span style={ui.smallLabel}>{t('diagrams.optics.snapNote')}</span>}
       </div>
     </DiagramEditorFrame>
   )

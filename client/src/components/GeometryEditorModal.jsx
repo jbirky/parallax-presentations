@@ -12,6 +12,7 @@
 
 import { useState, useRef, useMemo, useEffect, useLayoutEffect, useCallback } from 'react'
 import DiagramEditorFrame, { ui, Segmented, PanelTabs } from './DiagramEditorFrame'
+import { useT } from '../i18n'
 import { GEO } from '../utils/geometryEngine'
 import { GEOMETRY_TEMPLATES, GEOMETRY_CSS, geometryLabeler, geometryModel, geometryPlan, geometryTikz, geometryFromTemplate, fitView, stepsPerLine } from '../utils/geometryDiagram'
 import { texHtml } from './FeynmanView'
@@ -22,34 +23,35 @@ const katexLabel = geometryLabeler(texHtml)
 const I = body => `<svg viewBox="0 0 30 22" width="30" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">${body}</svg>`
 const dot = (x, y, f) => `<circle cx="${x}" cy="${y}" r="2.4" fill="${f || 'currentColor'}" stroke="none"/>`
 const TOOLS = [
-  { group: 'Move' },
-  { key: 'move', name: 'Move', icon: I('<path d="M9 4l12 9-6 1 3 6-3 1-3-6-4 4z" fill="currentColor" stroke="none"/>'), hint: 'Drag the blue points, or the green ones along their curves. Drag empty space to pan; scroll to zoom.' },
-  { group: 'Points' },
-  { key: 'point', name: 'Point', need: ['pt'], icon: I(dot(15, 11)), hint: 'Click to place a point. On a curve it stays on it; where two cross, it’s their crossing.' },
-  { key: 'intersect', name: 'Intersect', need: ['curve', 'curve'], icon: I('<path d="M3 18L27 4"/><circle cx="16" cy="12" r="7"/>' + dot(22, 7.5)), hint: 'Click two lines or circles, the second near the crossing you want.' },
-  { key: 'midpoint', name: 'Midpoint', cmd: 'Midpoint', need: ['pt', 'pt'], point: true, icon: I('<path d="M4 16L26 6"/>' + dot(4, 16) + dot(26, 6) + dot(15, 11, '#e3a400')), hint: 'Click two points.' },
-  { group: 'Lines' },
-  { key: 'segment', name: 'Segment', cmd: 'Segment', need: ['pt', 'pt'], icon: I('<path d="M5 17L25 5"/>' + dot(5, 17) + dot(25, 5)), hint: 'Click two points.' },
-  { key: 'line', name: 'Line', cmd: 'Line', need: ['pt', 'pt'], icon: I('<path d="M1 19L29 3"/>' + dot(9, 14.5) + dot(21, 7.5)), hint: 'Click two points.' },
-  { key: 'ray', name: 'Ray', cmd: 'Ray', need: ['pt', 'pt'], icon: I('<path d="M5 17L29 3"/>' + dot(5, 17) + dot(18, 9.5)), hint: 'Click where it starts, then a point it goes through.' },
-  { key: 'perp', name: 'Perpendicular', cmd: 'Perpendicular', need: ['line', 'pt'], icon: I('<path d="M2 17H28M15 2V20"/><path d="M15 13h4v4" stroke-width="1"/>'), hint: 'Click a line, then the point it goes through.' },
-  { key: 'para', name: 'Parallel', cmd: 'Parallel', need: ['line', 'pt'], icon: I('<path d="M2 16L28 10M2 9L28 3"/>'), hint: 'Click a line, then the point it goes through.' },
-  { key: 'pbis', name: 'Perpendicular bisector', cmd: 'PerpendicularBisector', need: ['pt', 'pt'], icon: I('<path d="M4 15H26M15 2V21"/>' + dot(4, 15) + dot(26, 15)), hint: 'Click the two points it’s halfway between.' },
-  { key: 'abis', name: 'Angle bisector', cmd: 'AngleBisector', need: ['pt', 'pt', 'pt'], icon: I('<path d="M4 19L27 19M4 19L20 3"/><path d="M4 19L28 9" stroke-dasharray="3 2"/>'), hint: 'Click a point on one arm, the vertex, then a point on the other arm.' },
-  { group: 'Circles' },
-  { key: 'circle', name: 'Circle', cmd: 'Circle', need: ['pt', 'pt'], icon: I('<circle cx="14" cy="11" r="8"/>' + dot(14, 11) + dot(22, 11)), hint: 'Click the center, then a point it passes through.' },
-  { key: 'circle3', name: 'Circle through 3', cmd: 'Circle', need: ['pt', 'pt', 'pt'], icon: I('<circle cx="15" cy="11" r="8.5"/>' + dot(7, 9) + dot(20, 4.3) + dot(19, 18.3)), hint: 'Click three points.' },
-  { group: 'Shapes and measures' },
-  { key: 'poly', name: 'Polygon', need: 'poly', icon: I('<path d="M5 18L15 3L26 15Z" fill="currentColor" fill-opacity="0.2"/>'), hint: 'Click the corners, then the first again to close it.' },
-  { key: 'angle', name: 'Angle', cmd: 'Angle', need: ['pt', 'pt', 'pt'], icon: I('<path d="M5 18H27M5 18L22 4"/><path d="M13 18a8 8 0 0 0-2-5.5"/>'), hint: 'Click a point on one arm, the vertex, then a point on the other arm.' },
-  { key: 'dist', name: 'Distance', cmd: 'Distance', need: ['pt', 'pt'], icon: I('<path d="M4 15H26M4 11V19M26 11V19"/><path d="M11 7h8" stroke-width="1"/>'), hint: 'Click two points.' },
-  { key: 'del', name: 'Delete', need: ['any'], icon: I('<path d="M7 7L23 17M23 7L7 17"/>'), hint: 'Click something to delete it, with everything made from it.' },
+  { group: 'move' },
+  { key: 'move', icon: I('<path d="M9 4l12 9-6 1 3 6-3 1-3-6-4 4z" fill="currentColor" stroke="none"/>') },
+  { group: 'points' },
+  { key: 'point', need: ['pt'], icon: I(dot(15, 11)) },
+  { key: 'intersect', need: ['curve', 'curve'], icon: I('<path d="M3 18L27 4"/><circle cx="16" cy="12" r="7"/>' + dot(22, 7.5)) },
+  { key: 'midpoint', cmd: 'Midpoint', need: ['pt', 'pt'], point: true, icon: I('<path d="M4 16L26 6"/>' + dot(4, 16) + dot(26, 6) + dot(15, 11, '#e3a400')) },
+  { group: 'lines' },
+  { key: 'segment', cmd: 'Segment', need: ['pt', 'pt'], icon: I('<path d="M5 17L25 5"/>' + dot(5, 17) + dot(25, 5)) },
+  { key: 'line', cmd: 'Line', need: ['pt', 'pt'], icon: I('<path d="M1 19L29 3"/>' + dot(9, 14.5) + dot(21, 7.5)) },
+  { key: 'ray', cmd: 'Ray', need: ['pt', 'pt'], icon: I('<path d="M5 17L29 3"/>' + dot(5, 17) + dot(18, 9.5)) },
+  { key: 'perp', cmd: 'Perpendicular', need: ['line', 'pt'], icon: I('<path d="M2 17H28M15 2V20"/><path d="M15 13h4v4" stroke-width="1"/>') },
+  { key: 'para', cmd: 'Parallel', need: ['line', 'pt'], icon: I('<path d="M2 16L28 10M2 9L28 3"/>') },
+  { key: 'pbis', cmd: 'PerpendicularBisector', need: ['pt', 'pt'], icon: I('<path d="M4 15H26M15 2V21"/>' + dot(4, 15) + dot(26, 15)) },
+  { key: 'abis', cmd: 'AngleBisector', need: ['pt', 'pt', 'pt'], icon: I('<path d="M4 19L27 19M4 19L20 3"/><path d="M4 19L28 9" stroke-dasharray="3 2"/>') },
+  { group: 'circles' },
+  { key: 'circle', cmd: 'Circle', need: ['pt', 'pt'], icon: I('<circle cx="14" cy="11" r="8"/>' + dot(14, 11) + dot(22, 11)) },
+  { key: 'circle3', cmd: 'Circle', need: ['pt', 'pt', 'pt'], icon: I('<circle cx="15" cy="11" r="8.5"/>' + dot(7, 9) + dot(20, 4.3) + dot(19, 18.3)) },
+  { group: 'shapes' },
+  { key: 'poly', need: 'poly', icon: I('<path d="M5 18L15 3L26 15Z" fill="currentColor" fill-opacity="0.2"/>') },
+  { key: 'angle', cmd: 'Angle', need: ['pt', 'pt', 'pt'], icon: I('<path d="M5 18H27M5 18L22 4"/><path d="M13 18a8 8 0 0 0-2-5.5"/>') },
+  { key: 'dist', cmd: 'Distance', need: ['pt', 'pt'], icon: I('<path d="M4 15H26M4 11V19M26 11V19"/><path d="M11 7h8" stroke-width="1"/>') },
+  { key: 'del', need: ['any'], icon: I('<path d="M7 7L23 17M23 7L7 17"/>') },
 ]
-const COLORS = [['', 'Its usual color'], ['red', 'Red'], ['blue', 'Blue'], ['green', 'Green'], ['yellow', 'Yellow'], ['purple', 'Purple']]
+const COLORS = [['', 'diagrams.common.usualColor'], ['red', 'diagrams.common.colors.red'], ['blue', 'diagrams.common.colors.blue'], ['green', 'diagrams.common.colors.green'], ['yellow', 'diagrams.common.colors.yellow'], ['purple', 'diagrams.common.colors.purple']]
 const r2 = v => Math.round(v * 100) / 100
 const copyObjs = objs => objs.map(o => ({ ...o, args: [...o.args], opts: { ...o.opts } }))
 
 export default function GeometryEditorModal({ initial, size, slideBg, isNew, onSave, onClose }) {
+  const t = useT()
   const W = size?.w || 640, H = size?.h || 400
   const start = useMemo(() => {
     const m = geometryModel({ ...initial, width: W, height: H })
@@ -163,11 +165,11 @@ export default function GeometryEditorModal({ initial, size, slideBg, isNew, onS
   }
 
   const click = m => {
-    const t = TOOLS.find(x => x.key === tool)
-    if (!t?.need) return
-    if (t.key === 'del') { const h = hits(m)[0]; if (h) remove(h.name); return }
-    if (t.key === 'point') { const p = pointAt(m, []); if (p.made.length) add(p.made); return }
-    if (t.need === 'poly') {
+    const tl = TOOLS.find(x => x.key === tool)
+    if (!tl?.need) return
+    if (tl.key === 'del') { const h = hits(m)[0]; if (h) remove(h.name); return }
+    if (tl.key === 'point') { const p = pointAt(m, []); if (p.made.length) add(p.made); return }
+    if (tl.need === 'poly') {
       const p = pointAt(m, pending.current)
       if (poly.length >= 3 && p.name === poly[0]) {
         let n = 1
@@ -180,33 +182,33 @@ export default function GeometryEditorModal({ initial, size, slideBg, isNew, onS
       if (!poly.includes(p.name)) setPoly([...poly, p.name])
       return
     }
-    const want = t.need[picks.length]
+    const want = tl.need[picks.length]
     let got = null
     if (want === 'pt') {
       const p = pointAt(m, pending.current)
-      if (picks.includes(p.name)) { setNote('Pick a different point.'); return }
+      if (picks.includes(p.name)) { setNote(t('diagrams.geometry.pickDifferent')); return }
       pending.current.push(...p.made); got = p.name
     }
     else if (want === 'line') got = hits(m).find(h => GEO.isLine(vals[h.name]))?.name
     else if (want === 'curve') got = hits(m).find(h => h.curve && !picks.includes(h.name))?.name
-    if (!got) { setNote(want === 'line' ? 'Click a line, ray or segment.' : want === 'curve' ? 'Click a line or a circle.' : ''); return }
+    if (!got) { setNote(want === 'line' ? t('diagrams.geometry.clickLine') : want === 'curve' ? t('diagrams.geometry.clickCurve') : ''); return }
     setNote('')
     const all = [...picks, got]
-    if (all.length < t.need.length) { setPicks(all); return }
+    if (all.length < tl.need.length) { setPicks(all); return }
     setPicks([])
     const made = pending.current
     pending.current = []
-    if (t.key === 'intersect') {
+    if (tl.key === 'intersect') {
       const xs = GEO.intersections(vals[all[0]], vals[all[1]])
-      if (!xs.some(Boolean)) { setNote('Those don’t cross.'); return }
+      if (!xs.some(Boolean)) { setNote(t('diagrams.geometry.noCrossing')); return }
       let k = 0, bd = Infinity
       xs.forEach((q, i) => { if (q) { const dd = Math.hypot(q.x - m.x, q.y - m.y); if (dd < bd) { bd = dd; k = i } } })
       add([{ name: nextName('point'), cmd: 'Intersect', args: [all[0], all[1], k], opts: {} }])
       return
     }
-    const args = t.key === 'perp' || t.key === 'para' ? [all[1], all[0]] : all
-    const kind = t.point ? 'point' : t.cmd === 'Angle' ? 'angle' : 'other'
-    add([...made, { name: nextName(kind, made.map(o => o.name)), cmd: t.cmd, args, opts: {} }])
+    const args = tl.key === 'perp' || tl.key === 'para' ? [all[1], all[0]] : all
+    const kind = tl.point ? 'point' : tl.cmd === 'Angle' ? 'angle' : 'other'
+    add([...made, { name: nextName(kind, made.map(o => o.name)), cmd: tl.cmd, args, opts: {} }])
   }
 
   const remove = name => {
@@ -289,13 +291,13 @@ export default function GeometryEditorModal({ initial, size, slideBg, isNew, onS
   // will make, and in a build preview, the figure at that step
   const plan = useMemo(() => geometryPlan(geometryModel({ ...d, script: '', width: W, height: H }), d.objs), [d, W, H])
   const svg = useMemo(() => {
-    const t = TOOLS.find(x => x.key === tool)
+    const tl = TOOLS.find(x => x.key === tool)
     let objs = d.objs, v = vals
     const sels = [...picks, ...poly, ...(sel ? [sel] : [])]
-    if (!preview && mouse && t?.cmd && t.need.length - 1 === picks.length && t.need[t.need.length - 1] === 'pt' && t.cmd !== 'Angle' && t.cmd !== 'Distance' && t.cmd !== 'Midpoint') {
+    if (!preview && mouse && tl?.cmd && tl.need.length - 1 === picks.length && tl.need[tl.need.length - 1] === 'pt' && tl.cmd !== 'Angle' && tl.cmd !== 'Distance' && tl.cmd !== 'Midpoint') {
       const ghost = { name: '·p', cmd: 'Point', args: [mouse.x, mouse.y], opts: { hidden: true } }
-      const args = t.key === 'perp' || t.key === 'para' ? ['·p', picks[0]] : [...picks, '·p']
-      objs = [...d.objs, ...pending.current, ghost, { name: '·g', cmd: t.cmd, args, opts: { construction: true } }]
+      const args = tl.key === 'perp' || tl.key === 'para' ? ['·p', picks[0]] : [...picks, '·p']
+      objs = [...d.objs, ...pending.current, ghost, { name: '·g', cmd: tl.cmd, args, opts: { construction: true } }]
       v = GEO.compute(objs)
     } else if (!preview && mouse && poly.length) {
       objs = [...d.objs, ...pending.current, { name: '·p', cmd: 'Point', args: [mouse.x, mouse.y], opts: { hidden: true } }, { name: '·g', cmd: 'Polygon', args: [...poly, '·p'], opts: { construction: true } }]
@@ -333,57 +335,57 @@ export default function GeometryEditorModal({ initial, size, slideBg, isNew, onS
   const model = () => ({ script: GEO.serialize(d.objs), view: d.view, theme: d.theme, axes: d.axes, grid: d.grid, steps: d.steps, start: d.start, tidy: d.tidy, captions: d.captions, stepStart: d.stepStart })
   const save = () => onSave(model())
   const cancel = () => {
-    if (JSON.stringify(d) !== startJson.current && !confirm('Discard your changes to this figure?')) return
+    if (JSON.stringify(d) !== startJson.current && !confirm(t('diagrams.geometry.discardConfirm'))) return
     onClose()
   }
   const loadTemplate = key => {
-    if (d.objs.length && !confirm('Replace this figure with the template?')) return
-    const t = geometryFromTemplate(key, { dark: d.theme === 'dark', W, H })
-    edit(m => { m.objs = GEO.parse(t.script).objs; m.view = t.view; m.steps = t.steps; m.start = null })
+    if (d.objs.length && !confirm(t('diagrams.geometry.replaceConfirm'))) return
+    const tp = geometryFromTemplate(key, { dark: d.theme === 'dark', W, H })
+    edit(m => { m.objs = GEO.parse(tp.script).objs; m.view = tp.view; m.steps = tp.steps; m.start = null })
     setPicks([]); setPoly([]); setSel(null); setPreview(null)
   }
   const copy = async (text, what) => {
     try { await navigator.clipboard.writeText(text); setCopied(what); setTimeout(() => setCopied(''), 1500) }
-    catch (e) { alert('Couldn’t copy: ' + e.message) }
+    catch (e) { alert(t('diagrams.common.copyFailed', { message: e.message })) }
   }
 
-  const t = TOOLS.find(x => x.key === tool)
+  const cur = TOOLS.find(x => x.key === tool)
   const hint = preview
-    ? '→ or Space goes to the next step, ← goes back, Esc returns to editing.'
-    : note || (t.hint + (picks.length ? `  ${picks.length} of ${t.need.length} picked; Esc starts over.` : '') + (poly.length ? `  ${poly.length} corners so far.` : ''))
+    ? t('diagrams.common.previewHint')
+    : note || (t(`diagrams.geometry.tools.${cur.key}.hint`) + (picks.length ? '  ' + t('diagrams.common.picked', { n: picks.length, total: cur.need.length }) : '') + (poly.length ? '  ' + t('diagrams.geometry.cornersSoFar', { count: poly.length }) : ''))
   const selObj = d.objs.find(o => o.name === sel)
 
   return (
     <DiagramEditorFrame
-      title="Geometry" hint={hint} dialogRef={dialogRef} onKeyDown={onKeyDown} busy={!!preview} help="tutorials/geometry-constructions"
-      templates={GEOMETRY_TEMPLATES} onTemplate={loadTemplate}
+      title={t('diagrams.geometry.title')} hint={hint} dialogRef={dialogRef} onKeyDown={onKeyDown} busy={!!preview} help="tutorials/geometry-constructions"
+      templates={GEOMETRY_TEMPLATES.map(tp => ({ ...tp, name: t(`diagrams.geometry.templates.${tp.key}`) }))} onTemplate={loadTemplate}
       actions={<>
-        <button className="btn btn-secondary" style={ui.smallButton} disabled={!!preview || !past.current.length} onClick={undo} title="Undo (Ctrl+Z)">Undo</button>
-        <button className="btn btn-secondary" style={ui.smallButton} disabled={!!preview || !future.current.length} onClick={redo} title="Redo (Ctrl+Shift+Z)">Redo</button>
-        <button className="btn btn-secondary" style={ui.smallButton} disabled={!!preview} onClick={() => edit(m => { m.view = fitView(m.objs, GEO.compute(m.objs), W, H) })} title="Frame the figure">Fit</button>
+        <button className="btn btn-secondary" style={ui.smallButton} disabled={!!preview || !past.current.length} onClick={undo} title={t('diagrams.common.undoKeys', { keys: 'Ctrl+Z' })}>{t('common.undo')}</button>
+        <button className="btn btn-secondary" style={ui.smallButton} disabled={!!preview || !future.current.length} onClick={redo} title={t('diagrams.common.redoKeys', { keys: 'Ctrl+Shift+Z' })}>{t('common.redo')}</button>
+        <button className="btn btn-secondary" style={ui.smallButton} disabled={!!preview} onClick={() => edit(m => { m.view = fitView(m.objs, GEO.compute(m.objs), W, H) })} title={t('diagrams.geometry.fitTitle')}>{t('diagrams.common.fit')}</button>
         {preview
-          ? <button className="btn btn-primary" style={ui.smallButton} onClick={() => setPreview(null)}>Back to editing</button>
-          : <button className="btn btn-primary" style={ui.smallButton} onClick={() => { setPreview({ step: 0, anim: null }); setPicks([]); setPoly([]); pending.current = [] }}>Preview build</button>}
+          ? <button className="btn btn-primary" style={ui.smallButton} onClick={() => setPreview(null)}>{t('diagrams.common.backToEditing')}</button>
+          : <button className="btn btn-primary" style={ui.smallButton} onClick={() => { setPreview({ step: 0, anim: null }); setPicks([]); setPoly([]); pending.current = [] }}>{t('diagrams.common.previewBuild')}</button>}
       </>}
       leftWidth={176}
-      left={<div role="toolbar" aria-label="Tools" style={{ padding: 8, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 3 }}>
+      left={<div role="toolbar" aria-label={t('diagrams.common.tools')} style={{ padding: 8, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 3 }}>
         {TOOLS.map((x, i) => x.group
-          ? <div key={i} style={{ ...ui.sectionTitle, fontSize: 10.5, margin: i ? '8px 2px 2px' : '0 2px 2px', gridColumn: '1 / -1' }}>{x.group}</div>
-          : <button key={x.key} type="button" title={x.hint} aria-pressed={tool === x.key}
+          ? <div key={i} style={{ ...ui.sectionTitle, fontSize: 10.5, margin: i ? '8px 2px 2px' : '0 2px 2px', gridColumn: '1 / -1' }}>{t(`diagrams.geometry.group.${x.group}`)}</div>
+          : <button key={x.key} type="button" title={t(`diagrams.geometry.tools.${x.key}.hint`)} aria-pressed={tool === x.key}
               onClick={() => { setTool(x.key); setPicks([]); setPoly([]); pending.current = []; setNote('') }}
               style={{ display: 'grid', justifyItems: 'center', gap: 2, padding: '5px 2px', borderRadius: 6, cursor: 'pointer', fontSize: 11, lineHeight: 1.15, color: tool === x.key ? '#fff' : 'var(--text-primary, #fff)', border: '1px solid transparent', background: tool === x.key ? 'var(--accent, #6366f1)' : 'none' }}>
-              <span dangerouslySetInnerHTML={{ __html: x.icon }} />{x.name}
+              <span dangerouslySetInnerHTML={{ __html: x.icon }} />{t(`diagrams.geometry.tools.${x.key}.name`)}
             </button>)}
       </div>}
       right={<>
-        <PanelTabs value={tab} onChange={setTab} tabs={[['construction', 'Construction'], ['script', 'Script'], ['steps', 'Steps'], ['style', 'Figure']]} />
+        <PanelTabs value={tab} onChange={setTab} tabs={[['construction', t('diagrams.geometry.tab.construction')], ['script', t('diagrams.geometry.tab.script')], ['steps', t('diagrams.common.steps')], ['style', t('diagrams.geometry.tab.figure')]]} />
         <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '12px 14px 16px', display: 'flex', flexDirection: 'column', gap: 14, opacity: preview ? 0.5 : 1, pointerEvents: preview ? 'none' : undefined }}>
           {tab === 'construction' && <ConstructionTab d={d} vals={vals} sel={selObj} setSel={setSel} setHover={setHover} edit={edit} remove={remove} />}
           {tab === 'script' && (
             <section style={ui.section}>
-              <textarea value={scriptText ?? GEO.serialize(d.objs)} spellCheck={false} aria-label="Construction script" onChange={e => setScriptText(e.target.value)}
+              <textarea value={scriptText ?? GEO.serialize(d.objs)} spellCheck={false} aria-label={t('diagrams.geometry.scriptLabel')} onChange={e => setScriptText(e.target.value)}
                 style={{ ...ui.input, fontFamily: ui.mono, fontSize: 12, lineHeight: 1.55, minHeight: 320, resize: 'vertical', whiteSpace: 'pre' }} />
-              {scriptErrors.map((e, i) => <div key={i} role="alert" style={{ color: ui.warn, lineHeight: 1.4 }}>Line {e.line}: {e.msg}</div>)}
+              {scriptErrors.map((e, i) => <div key={i} role="alert" style={{ color: ui.warn, lineHeight: 1.4 }}>{t('diagrams.geometry.scriptError', { line: e.line, msg: e.msg })}</div>)}
               <div style={ui.row}>
                 <button className="btn btn-primary" style={ui.smallButton} disabled={scriptText == null} onClick={() => {
                   const p = GEO.parse(scriptText)
@@ -399,37 +401,37 @@ export default function GeometryEditorModal({ initial, size, slideBg, isNew, onS
                     if (out) m.view = fitView(p.objs, v, W, H)
                   })
                   setScriptText(null)
-                }}>Apply</button>
-                {scriptText != null && <button className="btn btn-secondary" style={ui.smallButton} onClick={() => { setScriptText(null); setScriptErrors([]) }}>Discard</button>}
+                }}>{t('common.apply')}</button>
+                {scriptText != null && <button className="btn btn-secondary" style={ui.smallButton} onClick={() => { setScriptText(null); setScriptErrors([]) }}>{t('diagrams.common.discard')}</button>}
               </div>
-              <span style={ui.smallLabel}>A line a step, in GeoGebra’s command names: c = Circle(A, B), C = Intersect(c, d, 0). After a line, {'{construction}'} draws it as working, {'{hidden}'} hides it, {'{color=red}'} colors it.</span>
+              <span style={ui.smallLabel}>{t('diagrams.geometry.scriptHelp', { construction: '{construction}', hidden: '{hidden}', color: '{color=red}' })}</span>
             </section>
           )}
           {tab === 'steps' && <StepsTab d={d} plan={plan} edit={edit} />}
           {tab === 'style' && (
             <>
               <section style={ui.section}>
-                <div style={ui.sectionTitle}>Colors</div>
-                <Segmented label="Colors" value={d.theme} onChange={v => edit(m => { m.theme = v })} options={[['dark', 'For a dark slide'], ['light', 'For a light slide']]} />
+                <div style={ui.sectionTitle}>{t('diagrams.common.colorsTitle')}</div>
+                <Segmented label={t('diagrams.common.colorsTitle')} value={d.theme} onChange={v => edit(m => { m.theme = v })} options={[['dark', t('diagrams.common.forDark')], ['light', t('diagrams.common.forLight')]]} />
               </section>
               <section style={ui.section}>
-                <div style={ui.sectionTitle}>Axes and grid</div>
-                <label style={ui.check}><input type="checkbox" checked={d.axes} onChange={e => edit(m => { m.axes = e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Axes, numbered</label>
-                <label style={ui.check}><input type="checkbox" checked={d.grid} onChange={e => edit(m => { m.grid = e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> A grid, which free points snap to</label>
+                <div style={ui.sectionTitle}>{t('diagrams.geometry.axesGrid')}</div>
+                <label style={ui.check}><input type="checkbox" checked={d.axes} onChange={e => edit(m => { m.axes = e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {t('diagrams.geometry.axes')}</label>
+                <label style={ui.check}><input type="checkbox" checked={d.grid} onChange={e => edit(m => { m.grid = e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {t('diagrams.geometry.grid')}</label>
               </section>
               <section style={ui.section}>
-                <div style={ui.sectionTitle}>Copy</div>
+                <div style={ui.sectionTitle}>{t('common.copy')}</div>
                 <div style={ui.row}>
-                  <button className="btn btn-secondary" style={ui.smallButton} onClick={() => copy(geometryTikz({ ...model(), width: W, height: H }), 'tikz')}>{copied === 'tikz' ? 'Copied' : 'tkz-euclide'}</button>
-                  <button className="btn btn-secondary" style={ui.smallButton} onClick={() => copy(GEO.serialize(d.objs), 'script')}>{copied === 'script' ? 'Copied' : 'Script'}</button>
+                  <button className="btn btn-secondary" style={ui.smallButton} onClick={() => copy(geometryTikz({ ...model(), width: W, height: H }), 'tikz')}>{copied === 'tikz' ? t('common.copied') : 'tkz-euclide'}</button>
+                  <button className="btn btn-secondary" style={ui.smallButton} onClick={() => copy(GEO.serialize(d.objs), 'script')}>{copied === 'script' ? t('common.copied') : t('diagrams.geometry.tab.script')}</button>
                 </div>
-                <span style={ui.smallLabel}>tkz-euclide keeps the construction, so the figure moves in LaTeX too: \usepackage{'{tkz-euclide}'}.</span>
+                <span style={ui.smallLabel}>{t('diagrams.geometry.tikzHelp')}</span>
               </section>
             </>
           )}
         </div>
       </>}
-      onCancel={cancel} onSave={save} saveLabel={isNew ? 'Insert' : 'Save'}
+      onCancel={cancel} onSave={save} saveLabel={isNew ? t('common.insert') : t('common.save')}
     >
       <style>{GEOMETRY_CSS}</style>
       <div ref={stageRef} style={{ flex: 1, minHeight: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -441,10 +443,10 @@ export default function GeometryEditorModal({ initial, size, slideBg, isNew, onS
       </div>
       {preview && (
         <div style={{ ...ui.row, fontSize: 12.5, color: 'var(--text-secondary, #ccc)' }}>
-          <button className="btn btn-secondary" style={ui.smallButton} onClick={() => stepTo(preview.step - 1)} disabled={preview.step <= 0} aria-label="Previous step">◀</button>
-          <span style={{ minWidth: 92, textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>Step {preview.step} of {plan.to.length - 1}</span>
-          <button className="btn btn-secondary" style={ui.smallButton} onClick={() => stepTo(preview.step + 1)} disabled={preview.step >= plan.to.length - 1} aria-label="Next step">▶</button>
-          {plan.to.length < 2 && <span style={ui.smallLabel}>Everything shows at once. The Steps tab makes steps.</span>}
+          <button className="btn btn-secondary" style={ui.smallButton} onClick={() => stepTo(preview.step - 1)} disabled={preview.step <= 0} aria-label={t('diagrams.common.previousStep')}>◀</button>
+          <span style={{ minWidth: 92, textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>{t('diagrams.common.stepOf', { n: preview.step, total: plan.to.length - 1 })}</span>
+          <button className="btn btn-secondary" style={ui.smallButton} onClick={() => stepTo(preview.step + 1)} disabled={preview.step >= plan.to.length - 1} aria-label={t('diagrams.common.nextStep')}>▶</button>
+          {plan.to.length < 2 && <span style={ui.smallLabel}>{t('diagrams.common.noStepsYet')}</span>}
         </div>
       )}
     </DiagramEditorFrame>
@@ -453,6 +455,7 @@ export default function GeometryEditorModal({ initial, size, slideBg, isNew, onS
 
 // Each object, what it's made from, and the selected one's style
 function ConstructionTab({ d, vals, sel, setSel, setHover, edit, remove }) {
+  const t = useT()
   // The objects' names in italics, as in math: B and C in "the triangle ABC",
   // not the M of "Mark" (the article "a" can't be told from a name a).
   // Names are letters, digits, _ and ', none of them special in a RegExp
@@ -467,30 +470,30 @@ function ConstructionTab({ d, vals, sel, setSel, setHover, edit, remove }) {
         <section style={{ ...ui.section, padding: 10, borderRadius: 8, border: '1px solid var(--border, #333)' }}>
           <div style={{ fontWeight: 600, color: 'var(--text-primary, #fff)' }}>{italic(GEO.describe(sel))}</div>
           <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '6px 10px', alignItems: 'center' }}>
-            <span style={ui.smallLabel}>Color</span>
+            <span style={ui.smallLabel}>{t('common.color')}</span>
             <select value={sel.opts.color || ''} onChange={e => { const v = e.target.value; edit(m => { const o = m.objs.find(x => x.name === sel.name); if (v) o.opts.color = v; else delete o.opts.color }) }} style={ui.input}>
-              {COLORS.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+              {COLORS.map(([v, k]) => <option key={v} value={v}>{t(k)}</option>)}
             </select>
-            <span style={ui.smallLabel}>Label</span>
-            <input value={typeof sel.opts.label === 'string' ? sel.opts.label : ''} placeholder={GEO.isPoint(vals[sel.name]) ? GEO.labelTex(sel.name) : 'None'} maxLength={60}
+            <span style={ui.smallLabel}>{t('diagrams.common.label')}</span>
+            <input value={typeof sel.opts.label === 'string' ? sel.opts.label : ''} placeholder={GEO.isPoint(vals[sel.name]) ? GEO.labelTex(sel.name) : t('common.none')} maxLength={60}
               onChange={e => { const v = e.target.value.replace(/[,{}]/g, ''); edit(m => { const o = m.objs.find(x => x.name === sel.name); if (v) o.opts.label = v; else delete o.opts.label }, true) }}
-              style={{ ...ui.input, fontFamily: ui.mono }} title="TeX, like A' or P_1" />
+              style={{ ...ui.input, fontFamily: ui.mono }} title={t('diagrams.geometry.labelTitle')} />
           </div>
           <div style={ui.row}>
-            <label style={ui.check}><input type="checkbox" checked={!!sel.opts.construction} onChange={e => edit(m => { const o = m.objs.find(x => x.name === sel.name); if (e.target.checked) o.opts.construction = true; else delete o.opts.construction })} style={{ accentColor: 'var(--accent)' }} /> Working</label>
-            <label style={ui.check}><input type="checkbox" checked={!!sel.opts.hidden} onChange={e => edit(m => { const o = m.objs.find(x => x.name === sel.name); if (e.target.checked) o.opts.hidden = true; else delete o.opts.hidden })} style={{ accentColor: 'var(--accent)' }} /> Hidden</label>
-            <button className="btn btn-secondary" style={ui.smallButton} onClick={() => remove(sel.name)}>Delete {sel.name}</button>
+            <label style={ui.check}><input type="checkbox" checked={!!sel.opts.construction} onChange={e => edit(m => { const o = m.objs.find(x => x.name === sel.name); if (e.target.checked) o.opts.construction = true; else delete o.opts.construction })} style={{ accentColor: 'var(--accent)' }} /> {t('diagrams.geometry.working')}</label>
+            <label style={ui.check}><input type="checkbox" checked={!!sel.opts.hidden} onChange={e => edit(m => { const o = m.objs.find(x => x.name === sel.name); if (e.target.checked) o.opts.hidden = true; else delete o.opts.hidden })} style={{ accentColor: 'var(--accent)' }} /> {t('diagrams.geometry.hidden')}</label>
+            <button className="btn btn-secondary" style={ui.smallButton} onClick={() => remove(sel.name)}>{t('diagrams.common.deleteName', { name: sel.name })}</button>
           </div>
         </section>
       )}
       <section style={ui.section}>
-        <div style={ui.sectionTitle}>Construction · {d.objs.length}</div>
-        {!d.objs.length && <span style={ui.smallLabel}>Nothing yet. Pick a tool on the left, or a template at the top.</span>}
+        <div style={ui.sectionTitle}>{t('diagrams.geometry.tab.construction')} · {d.objs.length}</div>
+        {!d.objs.length && <span style={ui.smallLabel}>{t('diagrams.geometry.empty')}</span>}
         <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 1 }}>
           {d.objs.map((o, i) => (
             <li key={o.name} onClick={() => setSel(o.name)} onMouseEnter={() => setHover(o.name)} onMouseLeave={() => setHover(null)}
               style={{ display: 'grid', gridTemplateColumns: '20px minmax(0, 1fr)', gap: 6, padding: '4px 6px', borderRadius: 5, cursor: 'pointer', background: sel?.name === o.name ? 'rgba(99,102,241,0.22)' : 'none', opacity: o.opts.hidden ? 0.5 : 1 }}
-              title={vals[o.name] ? '' : 'It doesn’t exist as the figure is now'}>
+              title={vals[o.name] ? '' : t('diagrams.geometry.doesntExist')}>
               <span style={{ ...ui.smallLabel, textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{i + 1}</span>
               <span style={{ lineHeight: 1.35, fontStyle: o.opts.construction ? 'italic' : 'normal', color: o.opts.construction ? 'var(--text-muted, #888)' : undefined, textDecoration: vals[o.name] ? 'none' : 'line-through' }}>{italic(GEO.describe(o))}</span>
             </li>
@@ -503,45 +506,46 @@ function ConstructionTab({ d, vals, sel, setSel, setHover, edit, remove }) {
 
 // How the figure builds up when presented
 function StepsTab({ d, plan, edit }) {
+  const t = useT()
   const n = d.objs.length
   return (
     <>
       <section style={ui.section}>
-        <div style={ui.sectionTitle}>Steps · {plan.to.length - 1}</div>
+        <div style={ui.sectionTitle}>{t('diagrams.common.steps')} · {plan.to.length - 1}</div>
         <div style={ui.row}>
-          <button className="btn btn-secondary" style={ui.smallButton} disabled={!n} onClick={() => edit(m => { m.steps = stepsPerLine(m.objs, m.start) })}>A step a line</button>
-          <button className="btn btn-secondary" style={ui.smallButton} disabled={!d.steps.length} onClick={() => edit(m => { m.steps = [] })}>No steps</button>
+          <button className="btn btn-secondary" style={ui.smallButton} disabled={!n} onClick={() => edit(m => { m.steps = stepsPerLine(m.objs, m.start) })}>{t('diagrams.geometry.stepPerLine')}</button>
+          <button className="btn btn-secondary" style={ui.smallButton} disabled={!d.steps.length} onClick={() => edit(m => { m.steps = [] })}>{t('diagrams.common.noSteps')}</button>
         </div>
         <div style={ui.row}>
-          <span>Shown before the first:</span>
-          <input type="number" min={0} max={n} value={plan.to[0]} aria-label="Objects shown before the first step"
+          <span>{t('diagrams.geometry.shownBefore')}</span>
+          <input type="number" min={0} max={n} value={plan.to[0]} aria-label={t('diagrams.geometry.shownBeforeLabel')}
             onChange={e => { const v = Math.max(0, Math.min(n, Math.round(Number(e.target.value) || 0))); edit(m => { m.start = v }) }}
             style={{ ...ui.input, width: 56, textAlign: 'center' }} disabled={!d.steps.length} />
-          <span>{plan.to[0] === 1 ? 'object' : 'objects'}</span>
+          <span>{t('diagrams.geometry.objects', { count: plan.to[0] })}</span>
         </div>
         {d.steps.map((s, i) => {
           const shown = plan.to[i + 1]
           return (
             <div key={i} style={{ display: 'grid', gridTemplateColumns: 'auto 52px minmax(0, 1fr) auto', gap: 6, alignItems: 'center' }}>
-              <span style={{ ...ui.smallLabel, minWidth: 40 }}>{i + 1}. to</span>
-              <input type="number" min={1} max={n} value={s.to} aria-label={`Step ${i + 1} shows objects up to`}
+              <span style={{ ...ui.smallLabel, minWidth: 40 }}>{t('diagrams.geometry.stepTo', { n: i + 1 })}</span>
+              <input type="number" min={1} max={n} value={s.to} aria-label={t('diagrams.geometry.stepToLabel', { n: i + 1 })}
                 onChange={e => { const v = Math.max(0, Math.min(n, Math.round(Number(e.target.value) || 0))); edit(m => { m.steps[i].to = v }) }}
                 style={{ ...ui.input, textAlign: 'center' }} />
-              <input value={s.caption} maxLength={200} aria-label={`Step ${i + 1}’s caption`}
-                placeholder={shown > 0 ? GEO.describe(d.objs[shown - 1]) : 'Caption'}
+              <input value={s.caption} maxLength={200} aria-label={t('diagrams.common.stepCaption', { n: i + 1 })}
+                placeholder={shown > 0 ? GEO.describe(d.objs[shown - 1]) : t('diagrams.common.caption')}
                 onChange={e => { const v = e.target.value; edit(m => { m.steps[i].caption = v }, true) }} style={ui.input} />
-              <button type="button" style={ui.iconButton} aria-label={`Remove step ${i + 1}`} title="Remove, joining it to the next" onClick={() => edit(m => { m.steps.splice(i, 1) })}>✕</button>
+              <button type="button" style={ui.iconButton} aria-label={t('diagrams.common.removeStep', { n: i + 1 })} title={t('diagrams.common.removeStepTitle')} onClick={() => edit(m => { m.steps.splice(i, 1) })}>✕</button>
             </div>
           )
         })}
-        {plan.rest && <span style={ui.smallLabel}>Then a step showing the rest, to object {n}.</span>}
+        {plan.rest && <span style={ui.smallLabel}>{t('diagrams.geometry.rest', { n })}</span>}
         {d.steps.length > 0 && (
           <>
-            <label style={ui.check}><input type="checkbox" checked={d.captions} onChange={e => edit(m => { m.captions = e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Captions under the figure</label>
-            <label style={ui.check}><input type="checkbox" checked={d.tidy} onChange={e => edit(m => { m.tidy = e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> A last step that hides the working</label>
+            <label style={ui.check}><input type="checkbox" checked={d.captions} onChange={e => edit(m => { m.captions = e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {t('diagrams.common.captionsUnder')}</label>
+            <label style={ui.check}><input type="checkbox" checked={d.tidy} onChange={e => edit(m => { m.tidy = e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {t('diagrams.geometry.tidy')}</label>
           </>
         )}
-        <span style={ui.smallLabel}>A step shows the construction up to its object, drawing in what's new. An empty caption says what the step's last object is. Presented, the blue and green points can be dragged at every step.</span>
+        <span style={ui.smallLabel}>{t('diagrams.geometry.stepsHelp')}</span>
       </section>
     </>
   )
