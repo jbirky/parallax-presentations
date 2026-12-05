@@ -1,0 +1,738 @@
+{
+  "_review": [
+    "*"
+  ],
+  "easing": {
+    "smooth": "Douce",
+    "easeInOut": "Accélérer et ralentir",
+    "easeOut": "Ralentir à la fin",
+    "easeIn": "Accélérer au début",
+    "steady": "Constante",
+    "spring": "Ressort"
+  },
+  "code": {
+    "plainText": "Texte brut",
+    "edit": "Modifier le code",
+    "language": "Langage"
+  },
+  "citation": {
+    "textPlaceholder": "ex. Dupont et al. (2023)",
+    "link": "Lien (facultatif)",
+    "title": "Citation",
+    "cites": "Cite {title}",
+    "stopTitle": "Ne plus le citer, sauf si le texte le nomme",
+    "stop": "Ne plus citer",
+    "display": "Affichage",
+    "caption": "Bandeau de légende",
+    "side": "Référence latérale",
+    "align": "Aligner"
+  },
+  "copy": {
+    "failed": "Copie impossible : {message}",
+    "as": "Copier {format}",
+    "truthTable": "Copier la table de vérité",
+    "expression": "Copier l’expression"
+  },
+  "font": {
+    "useGlobal": "↺ Police globale ({font})",
+    "defaultSans": "Sans par défaut",
+    "group": {
+      "sansSerif": "Sans empattement",
+      "rounded": "Arrondies",
+      "condensed": "Condensées",
+      "serif": "Avec empattement",
+      "monospace": "Chasse fixe",
+      "display": "Titrage"
+    }
+  },
+  "element": {
+    "text": "Zone de texte",
+    "textpath": "Texte sur tracé",
+    "text3d": "Texte 3D",
+    "kinetic": "Texte animé",
+    "image": "Image",
+    "shape": "Forme",
+    "table": "Tableau",
+    "video": "Vidéo",
+    "audio": "Audio",
+    "model": "Modèle 3D",
+    "icon": "Icône",
+    "callout": "Repère",
+    "drawing": "Dessin",
+    "html": "Intégration HTML",
+    "d3": "Intégration D3",
+    "p5": "Sketch p5.js",
+    "code": "Code",
+    "latex": "LaTeX",
+    "markdown": "Markdown",
+    "equation": "Équation interactive",
+    "timeline": "Frise chronologique",
+    "graph": "Graphique",
+    "tikz": "Schéma TikZ",
+    "diagram": "Schéma",
+    "feynman": "Diagramme de Feynman",
+    "circuit": "Schéma électrique",
+    "logic": "Schéma logique",
+    "freebody": "Bilan des forces",
+    "venn": "Diagramme de Venn",
+    "timing": "Chronogramme",
+    "gantt": "Diagramme de Gantt",
+    "chart": "Diagramme",
+    "music": "Partition",
+    "imageviewer": "Visionneuse d’images",
+    "raydiagram": "Tracé de rayons",
+    "geometry": "Construction géométrique",
+    "molecule": "Molécule",
+    "periodic": "Tableau périodique",
+    "harmonics": "Harmoniques sphériques",
+    "poll": "Sondage",
+    "graph3d": "Graphique 3D",
+    "generic": "Élément"
+  },
+  "uploadFailed": "Échec de l’import : {message}",
+  "model": {
+    "wrongFile": "Les modèles 3D peuvent être des fichiers STL ou GLB.",
+    "file": "Fichier du modèle",
+    "replace": "↑ Remplacer le fichier STL / GLB",
+    "view": "Vue",
+    "views": {
+      "iso": "Isométrique",
+      "front": "Face",
+      "top": "Dessus",
+      "right": "Droite"
+    },
+    "upAxis": "Axe vertical",
+    "upAxisTitle": "Auto : Z pour STL, Y pour GLB",
+    "colorTitle": "Fichiers STL sans couleurs propres",
+    "color": "Couleur (STL)",
+    "background": "Arrière-plan",
+    "transparent": "Arrière-plan transparent",
+    "autoRotate": "Rotation automatique",
+    "edges": "Afficher les arêtes",
+    "hint": "Faites glisser pour le tourner, molette pour zoomer, glisser-droit pour le déplacer : sur le canevas une fois sélectionné, et pendant la présentation."
+  },
+  "noSlide": "Aucune diapositive sélectionnée",
+  "preview": {
+    "title": "Aperçu de la diapositive {n} dans une nouvelle fenêtre",
+    "button": "Aperçu diapositive {n}"
+  },
+  "math": {
+    "title": "Maths en ligne",
+    "close": "Fermer l’éditeur de maths",
+    "source": "Source LaTeX",
+    "display": "Mode display (bloc centré)",
+    "fontSize": "Taille de police (px)"
+  },
+  "tabs": {
+    "label": "Inspecteur",
+    "format": "Format",
+    "animate": "Animer",
+    "slide": "Diapositive"
+  },
+  "multi": {
+    "selected": {
+      "one": "{count} élément sélectionné",
+      "other": "{count} éléments sélectionnés"
+    },
+    "deleteAll": "Tout supprimer"
+  },
+  "text": {
+    "lineHeight": "Interligne",
+    "letterSpacing": "Lettres (px)",
+    "wordSpacing": "Mots (px)",
+    "fontSize": "Taille",
+    "fontFamily": "Police",
+    "weight": "Graisse",
+    "style": "Style",
+    "weights": {
+      "thin": "Fin",
+      "light": "Léger",
+      "normal": "Normal",
+      "medium": "Moyen",
+      "bold": "Gras",
+      "black": "Noir",
+      "extraBold": "Extra-gras"
+    },
+    "styles": {
+      "normal": "Normal",
+      "italic": "Italique",
+      "oblique": "Oblique"
+    },
+    "align": "Aligner",
+    "textColor": "Couleur du texte",
+    "textColorTitle": "Couleur du texte"
+  },
+  "html": {
+    "editContent": "Modifier le contenu…",
+    "editCode": "Modifier le code HTML / D3",
+    "formHint": "Ses mots et nombres forment un formulaire : double-cliquez sur l’élément pour l’ouvrir",
+    "codeHint": "Double-cliquez sur l’élément pour ouvrir l’éditeur de code",
+    "stepsTitle": "Les clics de la diapositive que son script reçoit avec parallax.onStep",
+    "steps": "Étapes"
+  },
+  "steps": {
+    "firstStep": "Première étape à l’étape de diapositive",
+    "firstView": "Première vue à l’étape de diapositive",
+    "fadeEarlier": "Estomper les étapes précédentes",
+    "dimEarlier": "Atténuer les étapes précédentes"
+  },
+  "p5": {
+    "edit": "Modifier le sketch p5.js",
+    "hint": "Double-cliquez sur l’élément pour ouvrir l’éditeur de sketch"
+  },
+  "diagram": {
+    "lines": "Traits",
+    "lineColor": "Couleur des traits et étiquettes",
+    "symbols": "Symboles",
+    "usSymbols": "Symboles US",
+    "iecSymbols": "Symboles CEI",
+    "colors": "Couleurs",
+    "forDark": "Pour fond sombre",
+    "forLight": "Pour fond clair",
+    "build": "Construction",
+    "allAtOnce": "Tout d’un coup"
+  },
+  "feynman": {
+    "edit": "Modifier le diagramme…",
+    "hint": "Le canevas montre le diagramme entier. Double-cliquez pour le modifier."
+  },
+  "circuit": {
+    "edit": "Modifier le circuit…",
+    "flow": "Montrer le courant et les lampes allumées",
+    "readings": "Afficher les mesures",
+    "hint": "Le canevas montre le circuit dans son état final ; le courant circule pendant la présentation. Double-cliquez pour le modifier."
+  },
+  "logic": {
+    "edit": "Modifier le schéma logique…",
+    "values": "Colorer les fils selon le signal",
+    "table": "Afficher la table de vérité",
+    "hint": "Le canevas montre le schéma au début de la diapositive. Double-cliquez pour le modifier."
+  },
+  "freebody": {
+    "edit": "Modifier le bilan des forces…",
+    "values": "Écrire les valeurs sur les étiquettes",
+    "hint": "Le canevas montre toutes les forces. Double-cliquez pour le modifier."
+  },
+  "timing": {
+    "edit": "Modifier le chronogramme…",
+    "hint": "Le canevas montre tous les cycles. Double-cliquez pour le modifier."
+  },
+  "gantt": {
+    "edit": "Modifier le diagramme de Gantt…",
+    "byTask": "Une tâche par étape",
+    "bySection": "Une section par étape",
+    "hint": "Le canevas montre toutes les tâches. Double-cliquez pour le modifier."
+  },
+  "chart": {
+    "edit": {
+      "bar": "Modifier le diagramme en barres…",
+      "line": "Modifier la courbe…",
+      "waterfall": "Modifier le graphique en cascade…",
+      "pie": "Modifier le camembert…"
+    },
+    "bySlice": "Un secteur par étape",
+    "byPoint": "Un point par étape",
+    "byBar": "Une barre par étape",
+    "byCategory": "Une catégorie par étape",
+    "byLine": "Une ligne par étape",
+    "bySeries": "Une série par étape",
+    "hint": "Le canevas montre le diagramme entier. Double-cliquez pour modifier ses données."
+  },
+  "music": {
+    "edit": "Modifier la partition…",
+    "noteNames": "Noms des notes",
+    "letters": "Lettres (C D E)",
+    "solfege": "Solfège (do ré mi)",
+    "byMeasure": "Une mesure par étape",
+    "byLine": "Une ligne par étape",
+    "player": "Bouton lecture en présentation",
+    "hint": "Le canevas montre la partition entière. Double-cliquez pour la modifier ou la jouer."
+  },
+  "viewer": {
+    "edit": "Modifier la visionneuse…",
+    "mode": {
+      "zoom": "Zoom",
+      "slider": "Curseur",
+      "fade": "Fondu",
+      "side": "Côte à côte"
+    },
+    "hint": "{mode}. Le canevas montre le point de départ. Double-cliquez pour la modifier.",
+    "hintSteps": {
+      "one": "{mode}, {count} vue par étapes. Le canevas montre le point de départ. Double-cliquez pour la modifier.",
+      "other": "{mode}, {count} vues par étapes. Le canevas montre le point de départ. Double-cliquez pour la modifier."
+    }
+  },
+  "ray": {
+    "edit": "Modifier le tracé de rayons…",
+    "hint": "Le canevas montre tous les rayons. Double-cliquez pour le modifier."
+  },
+  "geometry": {
+    "edit": "Modifier la géométrie…",
+    "axes": "Axes",
+    "grid": "Grille",
+    "hint": "Le canevas montre la construction entière. En présentation, chacun peut faire glisser ses points bleus et verts ; elle revient à son état enregistré quand la diapositive est réaffichée. Double-cliquez pour la modifier."
+  },
+  "venn": {
+    "edit": "Modifier le diagramme de Venn…",
+    "hint": "Le canevas montre la dernière étape. Double-cliquez pour le modifier."
+  },
+  "tikz": {
+    "edit": "Modifier le schéma TikZ"
+  },
+  "latex": {
+    "edit": "Modifier LaTeX / TikZ",
+    "hint": "Double-cliquez sur l’élément pour ouvrir l’éditeur"
+  },
+  "textpath": {
+    "content": "Contenu du texte",
+    "angle": "Angle (°)",
+    "alignment": "Alignement",
+    "offset": "Décalage (%)",
+    "anchor": {
+      "start": "Début",
+      "middle": "Milieu",
+      "end": "Fin"
+    },
+    "pathShape": "Forme du tracé",
+    "shape": {
+      "line": "Ligne",
+      "arc": "Arc",
+      "circle": "Cercle",
+      "wave": "Vague"
+    },
+    "arcHint": "L’angle règle l’ouverture de l’arc. Redimensionnez la hauteur pour ajuster l’espace vertical.",
+    "circleHint": "Le texte suit une ellipse. La largeur et la hauteur règlent l’ellipse.",
+    "showPath": "Afficher le tracé guide",
+    "pathPosition": "Position sur le tracé",
+    "side": {
+      "base": "Base",
+      "mid": "Milieu",
+      "cap": "Haut",
+      "below": "Dessous",
+      "leftEdge": "← Gauche",
+      "rightEdge": "Droite →"
+    },
+    "edgeHint": "Redimensionnez la hauteur de l’élément pour régler la longueur du tracé. Le texte suit le bord de haut → bas."
+  },
+  "text3d": {
+    "flat": "Plat",
+    "extruded": "Extrudé",
+    "angle": "Angle",
+    "preset": {
+      "front": "Face",
+      "turn-left": "Vers la gauche",
+      "turn-right": "Vers la droite",
+      "lean-back": "Incliné en arrière"
+    },
+    "dragHint": "Ou double-cliquez sur le texte dans la diapositive et faites-le glisser pour l’incliner",
+    "depth": "Profondeur",
+    "turn": "Rotation",
+    "lean": "Inclinaison",
+    "perspective": "Perspective",
+    "perspectiveHint": "Une perspective plus faible paraît plus proche et plus spectaculaire",
+    "face": "Face",
+    "sides": "Côtés",
+    "sideShade": "Ombrage des côtés : {n} %"
+  },
+  "markdown": {
+    "content": "Contenu Markdown"
+  },
+  "callout": {
+    "number": "Numéro",
+    "bgColor": "Couleur de fond"
+  },
+  "shape": {
+    "stroke": "Contour",
+    "fill": "Remplissage",
+    "transparentFill": "Remplissage transparent",
+    "transparentStroke": "Contour transparent",
+    "strokeWidth": "Épaisseur : {n}px",
+    "strokeStyle": "Style du contour",
+    "solid": "Plein",
+    "dashed": "Tirets",
+    "dotted": "Pointillé",
+    "centerX": "Centre X",
+    "centerY": "Centre Y",
+    "outerR": "R ext.",
+    "innerR": "R int.",
+    "label": "Texte",
+    "labelPlaceholder": "Texte dans la forme",
+    "textSize": "Taille du texte",
+    "reflow": "Ajuster le texte au contour de la forme"
+  },
+  "icon": {
+    "name": "Icône : {name}"
+  },
+  "roundCorners": "Coins arrondis : {n}px",
+  "image": {
+    "objectFit": "Ajustement",
+    "fit": {
+      "contain": "contenir",
+      "cover": "couvrir",
+      "fill": "remplir",
+      "none": "aucun"
+    },
+    "brightness": "Luminosité : {n} %",
+    "contrast": "Contraste : {n} %",
+    "grayscale": "Niveaux de gris : {n} %",
+    "clickToExpand": "Agrandir au clic en présentation",
+    "popup": "Texte contextuel (présentation)",
+    "popupPlaceholder": "Cliquez pour afficher ce texte…",
+    "popupPosition": "Position",
+    "popupBelow": "Dessous",
+    "popupCenter": "Centré",
+    "popupSide": "Côté",
+    "popupFontSize": "Taille de police"
+  },
+  "opacityPct": "Opacité : {n} %",
+  "cornerRadius": "Rayon des coins : {n}px",
+  "paddingPx": "Marge interne (px)",
+  "timeline": {
+    "tickSpacing": "Graduation",
+    "day": "1 jour",
+    "month": "1 mois",
+    "years": {
+      "one": "{count} an",
+      "other": "{count} ans"
+    },
+    "start": "Début",
+    "startYear": "Début (année)",
+    "end": "Fin",
+    "endYear": "Fin (année)",
+    "line": "Ligne",
+    "dots": "Points",
+    "events": "Événements",
+    "connector": "Décalage du connecteur",
+    "removeEvent": "Retirer l’événement",
+    "year": "Année",
+    "label": "Libellé",
+    "description": "Description (facultatif)",
+    "imageUrl": "URL de l’image (facultatif)",
+    "details": "Description détaillée (affichée au dépliage)",
+    "addEvent": "+ Ajouter un événement"
+  },
+  "media": {
+    "sourceUrl": "URL source",
+    "uploading": "Import…",
+    "controls": "Afficher les commandes",
+    "autoplay": "Lecture auto",
+    "loop": "En boucle",
+    "muted": "Muet"
+  },
+  "video": {
+    "urlPlaceholder": "URL de la vidéo ou import ci-dessous",
+    "upload": "↑ Importer un fichier MP4 / vidéo",
+    "poster": "URL de l’image d’aperçu",
+    "posterPlaceholder": "URL de la vignette (facultatif)",
+    "startTime": "Début (s)",
+    "endTime": "Fin (s)",
+    "endPlaceholder": "fin",
+    "speed": "Vitesse de lecture"
+  },
+  "graph": {
+    "edit": "Modifier le graphique…",
+    "sliders": "Curseurs sur la diapositive",
+    "lockView": "Bloquer déplacement et zoom",
+    "hint": "En présentation : faites glisser pour vous déplacer, molette pour zoomer, survolez une courbe pour lire ses valeurs."
+  },
+  "equation": {
+    "edit": "Modifier l’équation…",
+    "labels": "Étiquettes",
+    "labelStyle": "Style des étiquettes",
+    "callout": "Bulle",
+    "brace": "Accolade",
+    "sentence": "Phrase",
+    "whenPresenting": "En présentation",
+    "steps": "Un terme par étape",
+    "hover": "Terme sous le pointeur",
+    "both": "Les deux",
+    "firstTerm": "Premier terme à l’étape",
+    "hint": "Le canevas montre tous les termes étiquetés. Double-cliquez pour modifier les termes."
+  },
+  "audio": {
+    "urlPlaceholder": "URL de l’audio"
+  },
+  "table": {
+    "addRow": "+ Ligne",
+    "removeRow": "- Ligne",
+    "addCol": "+ Col.",
+    "removeCol": "- Col.",
+    "headerRow": "Ligne d’en-tête",
+    "headerBg": "Fond d’en-tête",
+    "border": "Bordure",
+    "editCells": "Modifier les cellules"
+  },
+  "drawing": {
+    "title": "Dessin",
+    "smooth": "Lissage auto",
+    "strokes": {
+      "one": "{count} trait",
+      "other": "{count} traits"
+    },
+    "clear": "Effacer tous les traits"
+  },
+  "plugin": {
+    "version": "Version {version}",
+    "page": "Sa page",
+    "unavailable": "Cette version n’est plus disponible.",
+    "use": "Utiliser {version} dans cette présentation",
+    "update": "Passer cette présentation à {version}"
+  },
+  "box": {
+    "title": "Cadre",
+    "fit": "Ajuster",
+    "fixed": "Taille fixe",
+    "shrink": "Réduire le texte",
+    "grow": "Agrandir le cadre",
+    "autoTitle": "Le cadre s’agrandit pour contenir son texte",
+    "shrinkTitle": "Le texte rapetisse pour tenir dans le cadre",
+    "fixedTitle": "Le cadre et son texte gardent leur taille",
+    "shadow": "Ombre portée",
+    "blur": "Flou"
+  },
+  "arrange": {
+    "title": "Disposition",
+    "rot": "Rot.",
+    "rotTitle": "Angle de rotation en degrés",
+    "w": "L",
+    "h": "H",
+    "lock": "Verrouiller l’élément",
+    "anchorTitle": "Le point de l’élément qui s’aimante à la grille et aux repères",
+    "anchor": "Point d’ancrage",
+    "anchors": {
+      "ul": "En haut à gauche",
+      "uc": "En haut au centre",
+      "ur": "En haut à droite",
+      "ml": "Au milieu à gauche",
+      "mc": "Centre",
+      "mr": "Au milieu à droite",
+      "ll": "En bas à gauche",
+      "lc": "En bas au centre",
+      "lr": "En bas à droite"
+    },
+    "pin": "Épingler au défilement",
+    "pinHint": "Reste à l’écran pendant que le reste de la diapositive défile ; il doit donc se trouver dans le premier écran.",
+    "forward": "↑ Avancer",
+    "backward": "↓ Reculer"
+  },
+  "slide": {
+    "heading": "Diapositive {n}",
+    "selectHint": "Sélectionnez quelque chose sur la diapositive pour le mettre en forme.",
+    "background": "Arrière-plan"
+  },
+  "animation": {
+    "entry": "Animation d’entrée, à l’ouverture de la diapositive",
+    "group": {
+      "fade": "Fondu",
+      "zoom": "Zoom",
+      "slide": "Glissement",
+      "flip": "Retournement",
+      "zoomScale": "Zoom / échelle",
+      "highlight": "Surlignage",
+      "other": "Autres"
+    },
+    "fadeIn": "Apparition",
+    "fadeOut": "Disparition",
+    "fadeUp": "Fondu vers le haut",
+    "fadeDown": "Fondu vers le bas",
+    "fadeLeft": "Fondu vers la gauche",
+    "fadeRight": "Fondu vers la droite",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
+    "slideUp": "Glisser vers le haut",
+    "slideDown": "Glisser vers le bas",
+    "slideLeft": "Glisser vers la gauche",
+    "slideRight": "Glisser vers la droite",
+    "flipX": "Retourner X",
+    "flipY": "Retourner Y",
+    "flipUp": "Retourner vers le haut",
+    "flipDown": "Retourner vers le bas",
+    "grow": "Agrandir",
+    "shrink": "Réduire",
+    "highlightRed": "Surligner en rouge",
+    "highlightGreen": "Surligner en vert",
+    "highlightBlue": "Surligner en bleu",
+    "currentRed": "Actuel en rouge",
+    "currentGreen": "Actuel en vert",
+    "currentBlue": "Actuel en bleu",
+    "strike": "Barrer",
+    "semiFadeOut": "Semi-estompage",
+    "delay": "Délai (ms)",
+    "duration": "Durée (ms)",
+    "appearOnClick": "Apparaît au clic",
+    "order": "Ordre",
+    "animation": "Animation",
+    "selectHint": "Sélectionnez quelque chose sur la diapositive pour l’animer. L’arrivée de la diapositive elle-même se règle ci-dessous."
+  },
+  "interactions": {
+    "group": "Groupe : {name}",
+    "toggle": "Basculer",
+    "targets": "Ce que {name} affiche ou masque",
+    "selectIt": "Le sélectionner",
+    "this": "{name} (celui-ci)",
+    "hiddenAtStart": "masqué au départ",
+    "onName": "{label} : sur {name}",
+    "stateOnName": "{label} : état sur {name}",
+    "clickName": "Cliquez sur un nom pour le sélectionner.",
+    "empty": "Il n’y a encore rien d’autre sur cette diapositive.",
+    "title": "Interactions",
+    "ownClicks": "Cet élément gère ses propres clics et survols, mais un clic ou un survol sur autre chose peut quand même l’afficher ou le masquer.",
+    "onClick": "Au clic",
+    "imageClick": "Cette image s’agrandit ou affiche son texte contextuel au clic. Désactivez ces options ci-dessus pour lui donner une autre action au clic.",
+    "nothing": "Rien",
+    "goToSlide": "Aller à la diapositive",
+    "nextSlide": "Diapositive suivante",
+    "prevSlide": "Diapositive précédente",
+    "visibility": "Afficher, masquer ou modifier des éléments",
+    "url": "Ouvrir une page web",
+    "slideToGo": "Diapositive de destination",
+    "slideDeleted": "La diapositive a été supprimée",
+    "chooseSlide": "Choisir une diapositive",
+    "nameClick": "clic",
+    "nameHover": "survol",
+    "webAddress": "Adresse web",
+    "urlHint": "Ouvre les adresses https://, http:// et mailto:.",
+    "newTab": "Ouvrir dans un nouvel onglet",
+    "hoverStyle": "Style au survol",
+    "brighten": "Éclaircir",
+    "lift": "Soulever",
+    "grow": "Agrandir",
+    "onHover": "Au survol",
+    "hoverHint": "Annulé quand le pointeur quitte l’élément et ce qu’il affiche. Sur écran tactile, un appui l’active et le désactive.",
+    "hoverHintClick": "Annulé quand le pointeur quitte l’élément et ce qu’il affiche. Sur écran tactile, un appui l’active et le désactive, sauf s’il a une action au clic.",
+    "startHidden": "Masqué jusqu’à ce qu’un clic ou un survol l’affiche",
+    "notShown": "Rien sur cette diapositive ne l’affiche pour l’instant.",
+    "wholeGroup": "S’applique à tout le groupe.",
+    "works": "Fonctionne en présentation, dans le HTML exporté et via les liens de partage."
+  },
+  "states": {
+    "title": "États",
+    "toggle": "Basculer {name}",
+    "unnamed": "État",
+    "next": "État suivant",
+    "deleted": "L’état a été supprimé",
+    "addTitle": "Ajouter un état et enregistrer l’apparence de l’élément dans cet état",
+    "add": "+ État",
+    "recording": "Enregistrement : déplacez, redimensionnez, faites pivoter ou recolorez l’élément pour modifier cet état. Par défaut ou Esc pour arrêter.",
+    "recordingShape": "Enregistrement : déplacez, redimensionnez, faites pivoter ou recolorez l’élément, ou changez sa forme, pour modifier cet état. Par défaut ou Esc pour arrêter.",
+    "name": "Nom de l’état",
+    "takes": "Durée",
+    "durationLabel": "Durée en millisecondes",
+    "easing": "Accélération",
+    "flipAcross": "Retourner horizontalement",
+    "flipOver": "Retourner verticalement",
+    "scale": "Échelle",
+    "shape": "Forme",
+    "shapeLabel": "Forme dans cet état",
+    "opacityLabel": "Opacité dans cet état",
+    "inFront": "Devant tout le reste",
+    "clear": "Effacer les changements",
+    "delete": "Supprimer l’état",
+    "chooseHint": "Choisissez un état pour enregistrer l’apparence de l’élément dans cet état. Un clic ou un survol le met dans un état (voir Au clic et Au survol).",
+    "startsAs": "Au départ",
+    "atStep": "À l’étape",
+    "step": "Étape {step}",
+    "stateAtStep": "État à l’étape {step}",
+    "removeStepTitle": "Retirer cette étape",
+    "removeStep": "Retirer l’étape {step}",
+    "addStepTitle": "Changer d’état quand la diapositive avance, avec → ou une télécommande",
+    "addStep": "+ Étape",
+    "stepsHint": "Les étapes se comptent avec les fragments de la diapositive : l’étape 1 est le premier appui sur → ou la télécommande. Revenir en arrière les annule.",
+    "backface": "Invisible une fois retourné (pour les cartes retournables)",
+    "zoomTitle": "Ajouter un état Zoomé, et un clic qui le bascule",
+    "zoom": "Zoomer au clic"
+  },
+  "transition": {
+    "title": "Transition",
+    "autoAnimate": "Animation auto depuis la diapositive précédente",
+    "autoAnimateHint": "Les éléments ayant le même ID sur des diapositives voisines se transforment d’une position à l’autre. Dupliquez une diapositive, réorganisez les éléments et activez cette option pour voir ces transitions.",
+    "durationS": "Durée (s)",
+    "easing": {
+      "ease": "Douce",
+      "easeIn": "Accélérée",
+      "easeOut": "Ralentie",
+      "easeInOut": "Accélérée-ralentie",
+      "linear": "Linéaire"
+    },
+    "slideTransition": "Transition de diapositive",
+    "type": {
+      "fade": "Fondu",
+      "slide": "Glissement",
+      "convex": "Convexe",
+      "concave": "Concave",
+      "zoom": "Zoom",
+      "differentialRotation": "Rotation différentielle"
+    },
+    "speed": "Vitesse",
+    "fast": "Rapide",
+    "slow": "Lente"
+  },
+  "footer": {
+    "title": "Pied de page",
+    "show": "Pied de page sur cette diapositive",
+    "pageNumber": "Numéro de page sur cette diapositive",
+    "sectionPlaceholder": "Nom de section (dans le pied de page)",
+    "activeSection": "Section active",
+    "noSections": "Aucune section définie. Ajoutez-en dans Style du pied de page ci-dessous.",
+    "section": "Section {n}"
+  },
+  "advanced": {
+    "title": "Avancé",
+    "hint": "Groupe de diapositives, défilement, grille de présentation, grille de mise en page et axes."
+  },
+  "slideGroup": {
+    "title": "Groupe de diapositives",
+    "position": "Diapositive {n} sur {total} du groupe ({total} diapositives partagent le numéro de page)",
+    "remove": "Retirer du groupe",
+    "ungroupAll": "Tout dissocier",
+    "hint": "Groupez avec les diapositives voisines pour partager le même numéro de page.",
+    "withPrev": "Avec la précédente",
+    "withNext": "Avec la suivante"
+  },
+  "scroll": {
+    "title": "Défilement",
+    "scroll": "Défiler",
+    "down": "↓ Vers le bas",
+    "sideways": "→ Latéral",
+    "canvasWidth": "Largeur du canevas",
+    "canvasHeight": "Hauteur du canevas",
+    "widthPx": "Largeur (px)",
+    "heightPx": "Hauteur (px)",
+    "screens": "Écrans",
+    "hintDown": "La présentation montre un écran à la fois. Faites défiler vers le bas avec la molette, le pavé tactile ou un doigt ; les flèches changent de diapositive comme d’habitude. Les exports PDF et PowerPoint donnent une page par écran.",
+    "hintAcross": "La présentation montre un écran à la fois. Faites défiler latéralement avec la molette, le pavé tactile ou un doigt ; les flèches changent de diapositive comme d’habitude. Les exports PDF et PowerPoint donnent une page par écran.",
+    "hintOff": "Rendez le canevas plus haut ou plus large que l’écran pour faire défiler cette diapositive pendant la présentation.",
+    "offCanvas": {
+      "one": "{count} élément est hors du canevas : il ne s’affiche pas.",
+      "other": "{count} éléments sont hors du canevas : ils ne s’affichent pas."
+    }
+  },
+  "presentGrid": {
+    "title": "Grille de présentation",
+    "defaultOn": "Par défaut : grille affichée (réglée dans la barre du haut)",
+    "defaultOff": "Par défaut : grille masquée (réglée dans la barre du haut)"
+  },
+  "layoutGrid": {
+    "title": "Grille de mise en page",
+    "show": "Afficher la grille",
+    "columns": "Colonnes",
+    "rows": "Lignes",
+    "gutter": "Gouttière (px)",
+    "marginX": "Marge X (px)",
+    "marginY": "Marge Y (px)",
+    "snap": "Aimanter aux colonnes/lignes",
+    "presets": "Préréglages"
+  },
+  "axisLines": {
+    "title": "Axes",
+    "vertical": "V",
+    "horizontal": "H",
+    "snap": "Aimanter",
+    "remove": "Retirer l’axe",
+    "add": "+ Ajouter un axe"
+  },
+  "customCss": {
+    "title": "CSS personnalisé",
+    "hint": "CSS appliqué à toutes les diapositives des présentations créées à partir de ce modèle, quand elles sont présentées ou exportées."
+  }
+}

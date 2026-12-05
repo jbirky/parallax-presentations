@@ -1,0 +1,482 @@
+{
+  "slidePanel": {
+    "youOtherTab": "You, in another tab",
+    "here": "Here: {names}",
+    "slide": "Slide",
+    "newSlide": "New slide",
+    "duplicateSlide": "Duplicate slide",
+    "deleteSlides": "Delete {count} slides",
+    "deleteSlide": "Delete slide",
+    "changeLayout": "Change layout…",
+    "background": "Background…",
+    "moveToStart": "Move to start",
+    "moveToEnd": "Move to end",
+    "newSlideAfter": "New slide after this one",
+    "newSlideFromLayout": "New slide from a layout",
+    "slides": "Slides",
+    "selected": "{count} selected",
+    "columnsCount": "{columns} col · {slides}",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "newSlideHere": "New slide here",
+    "newSlideAfterN": "New slide after slide {n}",
+    "refBadge": "REF",
+    "references": "References",
+    "moreRefs": "+{count} more",
+    "column": "Col {n}",
+    "moveColumnLeft": "Move column left",
+    "moveColumnRight": "Move column right",
+    "moveUpInColumn": "Move up in column",
+    "moveDownInColumn": "Move down in column",
+    "moveToPrevColumn": "Move to previous column",
+    "moveToNextColumn": "Move to next column",
+    "addColumn": "Add a new column",
+    "col": "Col"
+  },
+  "outline": {
+    "keepOneSlide": "A deck keeps at least one slide",
+    "slideNotBlank": "This slide has things on it, so the outline keeps it. Delete it in Slides.",
+    "panelShows": "Left panel shows",
+    "slides": "Slides",
+    "outline": "Outline",
+    "titleHint": "The slide’s title: change it on the slide",
+    "untitled": "Untitled slide",
+    "minutesFor": "Minutes for slide {n}",
+    "plannedOf": "min planned of",
+    "talkLength": "Talk length in minutes",
+    "talkLengthHint": "The talk’s length, which the footer timer also uses",
+    "min": "min",
+    "over": "{time} over",
+    "toSpare": "{time} to spare",
+    "seeRuns": "See the practice runs",
+    "lastPractice": "Last practice",
+    "onTime": "on time",
+    "sectionMinutes": "{section}: {minutes} min",
+    "noSection": "No section",
+    "refsHint": "Made from the deck’s citations",
+    "references": "References · {count}",
+    "slideLabel": "Slide {n}: {title}",
+    "noSectionName": "No section · name it",
+    "sectionName": "Section name",
+    "addNote": "Add a note",
+    "note": "Note",
+    "section": "Section",
+    "practicedHint": "Time on this slide in the last practice run",
+    "minutes": "{minutes} min",
+    "help": "Notes here stay in the outline: they never change the slides.",
+    "keys": "<enter>Enter</enter> new note · <tab>Tab</tab> <shiftTab>⇧Tab</shiftTab> level ·",
+    "howToUse": "How to use"
+  },
+  "notes": {
+    "clickToAdd": "Click to add speaker notes",
+    "resize": "Resize speaker notes",
+    "forSlide": "Speaker notes for slide {n}",
+    "placeholder": "Speaker notes: only you see them, in presenter mode"
+  },
+  "layoutPicker": {
+    "typographicSystems": "Typographic systems"
+  },
+  "placeholders": {
+    "title": "Click to add title",
+    "subtitle": "Click to add subtitle",
+    "body": "Click to add text"
+  },
+  "canvas": {
+    "edit": {
+      "text": "Edit text",
+      "html": "Edit HTML",
+      "code": "Edit code",
+      "latex": "Edit LaTeX",
+      "graph": "Edit graph",
+      "equation": "Edit equation",
+      "circuit": "Edit circuit",
+      "construction": "Edit construction",
+      "sketch": "Edit sketch",
+      "diagram": "Edit diagram",
+      "chart": "Edit chart",
+      "score": "Edit score",
+      "viewer": "Edit viewer"
+    },
+    "screen": "screen {n}",
+    "pinned": "PINNED",
+    "scroll": "SCROLL",
+    "morph": "MORPH",
+    "verticalGuide": "Vertical guide x={position} — drag to move, double-click to delete",
+    "horizontalGuide": "Horizontal guide y={position} — drag to move, double-click to delete",
+    "axisX": "Axis x={position} — drag to move, double-click to delete",
+    "axisY": "Axis y={position} — drag to move, double-click to delete",
+    "dropHint": "Drop an image or a figure here",
+    "element": "Element",
+    "slide": "Slide",
+    "menu": {
+      "cut": "Cut",
+      "paste": "Paste",
+      "crop": "Crop",
+      "resetCrop": "Reset crop",
+      "editFigureLayers": "Edit figure layers…",
+      "replaceImage": "Replace image…",
+      "copyUrl": "Copy URL",
+      "bringToFront": "Bring to front",
+      "bringForward": "Bring forward",
+      "sendBackward": "Send backward",
+      "sendToBack": "Send to back",
+      "group": "Group",
+      "ungroup": "Ungroup",
+      "unlock": "Unlock",
+      "lock": "Lock",
+      "selectAll": "Select all",
+      "changeLayout": "Change layout…",
+      "background": "Background…",
+      "grid": "Grid",
+      "rulers": "Rulers"
+    },
+    "frames": {
+      "graph": "Graph",
+      "html": "HTML embed",
+      "p5": "p5.js sketch",
+      "model": "3D model",
+      "molecule": "Molecule",
+      "latex": "LaTeX / TikZ"
+    },
+    "edgeModeHint": "Use Enter for new lines in edge mode",
+    "tiltHint": "Drag to tilt · turn {turn}°, lean {lean}° · {keys} when done",
+    "applyCrop": "Apply",
+    "remote": {
+      "youOtherTab": "You (other tab)",
+      "ai": "{name} (AI)",
+      "youEditing": "You’re editing in another tab",
+      "editing": "{name} is editing"
+    },
+    "badges": {
+      "slide": "Slide",
+      "next": "Next",
+      "back": "Back",
+      "web": "Web",
+      "showHide": "Show/hide",
+      "change": "Change",
+      "hover": "Hover",
+      "states": {
+        "one": "{count} state",
+        "other": "{count} states"
+      },
+      "hidden": "Hidden",
+      "group": "Group"
+    }
+  },
+  "gettingStarted": {
+    "title": "Getting started",
+    "count": "{done} of {total}",
+    "closeTitle": "Close the checklist (Help brings it back)",
+    "close": "Close the checklist",
+    "allSet": "You’re all set. Help › Search the menus finds anything else.",
+    "stepDone": "{step}, done",
+    "steps": {
+      "theme": "Pick a theme",
+      "slide": "Add a slide",
+      "image": "Add an image",
+      "notes": "Add speaker notes",
+      "present": "Present"
+    }
+  },
+  "errorBoundary": {
+    "unknown": "Unknown error",
+    "title": "Something broke",
+    "body": "Parallax hit an error it couldn’t recover from. Your last saved changes are safe; reloading usually gets you going again.",
+    "report": "Report this problem",
+    "reload": "Reload"
+  },
+  "themeColors": {
+    "labels": {
+      "background": "Page",
+      "text": "Text",
+      "heading": "Headings",
+      "link": "Links",
+      "accent": "Accent"
+    },
+    "hints": {
+      "accent": "For theme CSS: --px-accent"
+    },
+    "backToTheme": "{name} back to the theme’s",
+    "themesColor": "The theme’s color",
+    "reset": "Reset {name} color"
+  },
+  "themeCss": {
+    "intro": "A stylesheet for this deck’s slides, in the editor and when presenting. Rules apply inside slides only.",
+    "label": "Theme CSS",
+    "characters": "{length} / {max} characters",
+    "example": "Start from an example",
+    "leftOut": "Left out",
+    "line": "Line {n}: ",
+    "targets": "What a rule can target",
+    "hooks": {
+      "slide": "every slide",
+      "layout": "a slide’s layout: title, title-content, section-header, two-column…",
+      "text": "every text box",
+      "placeholder": "a layout’s title, subtitle or body",
+      "colors": "the slide’s colors",
+      "sizes": "the Text tab’s sizes"
+    }
+  },
+  "fonts": {
+    "uploadedFile": "Uploaded file",
+    "sharedBy": " · shared by {name}",
+    "share": "Share {name} with the team",
+    "removeFont": "Remove font",
+    "remove": "Remove {name}",
+    "mine": "My Fonts ({count})",
+    "noneYet": "No custom fonts added yet.",
+    "team": "Team fonts ({count})",
+    "shareHint": "Share one of your fonts with the team to use it in all the team’s presentations.",
+    "teamNone": "The team hasn’t shared any fonts yet."
+  },
+  "textStyles": {
+    "sizes": {
+      "h1Size": {
+        "label": "Heading 1",
+        "hint": "Section headers"
+      },
+      "h2Size": {
+        "label": "Heading 2",
+        "hint": "Slide titles"
+      },
+      "h3Size": {
+        "label": "Heading 3",
+        "hint": "Column headings"
+      },
+      "bodySize": {
+        "label": "Body text",
+        "hint": "Paragraphs, lists"
+      }
+    },
+    "weights": {
+      "400": "Regular",
+      "500": "Medium",
+      "600": "Semibold",
+      "700": "Bold",
+      "800": "Extra bold",
+      "900": "Black"
+    },
+    "backToDefault": "{name} back to its default size",
+    "defaultSize": "The default size",
+    "resetSize": "Reset {name} size",
+    "specimen": {
+      "h1": "Heading 1",
+      "h2": "Slide title",
+      "h3": "Heading 3",
+      "body": "Body text"
+    },
+    "intro": "The size and font of every slide’s text. Text you gave a size or font of its own keeps it.",
+    "sizesHeading": "Sizes",
+    "fontsHeading": "Fonts",
+    "bodyText": "Body text",
+    "defaultFont": "Default ({font})",
+    "headings": "Headings",
+    "sameAsBody": "Same as body text",
+    "headingWeight": "Heading weight",
+    "weightDefault": "{name} (default)",
+    "reset": "Reset sizes and heading font"
+  },
+  "background": {
+    "uploadFailed": "Upload failed: {message}",
+    "label": "Background",
+    "types": {
+      "color": "Color",
+      "gradient": "Gradient",
+      "image": "Image",
+      "none": "None"
+    },
+    "color": "Background color",
+    "gradient": "Gradient {n}",
+    "uploading": "Uploading…",
+    "uploadImage": "Upload image",
+    "cover": "Cover",
+    "contain": "Contain",
+    "stretch": "Stretch",
+    "position": "Position",
+    "none": "No background of its own: the {theme} theme’s page shows."
+  },
+  "themeLibrary": {
+    "nameForTeam": "Name this theme for the team",
+    "name": "Name this theme",
+    "useNewest": {
+      "team": "Use the newest “{name}” from the team’s library? It replaces this deck’s colors, fonts, text styles and stylesheet.",
+      "own": "Use the newest “{name}” from your library? It replaces this deck’s colors, fonts, text styles and stylesheet."
+    },
+    "confirmDelete": {
+      "team": "Delete “{name}” from the team’s library? Decks that use it keep their copy.",
+      "own": "Delete “{name}” from your library? Decks that use it keep their copy."
+    },
+    "useBy": "Use “{name}” in this deck (saved by {creator})",
+    "use": "Use “{name}” in this deck",
+    "inThisDeck": "In this deck",
+    "copyToTeamTitle": "Copy “{name}” to the team’s themes",
+    "copyToTeam": "Copy {name} to the team",
+    "exportTitle": "Export “{name}”",
+    "export": "Export {name}",
+    "deleteTitle": "Delete “{name}”",
+    "delete": "Delete {name}",
+    "mine": "My themes",
+    "saveAsTitle": "Save this deck’s look as a theme",
+    "saveAs": "Save as theme",
+    "importTitle": "Import a theme from a .json file",
+    "import": "Import theme",
+    "exportDeckTitle": "Export this deck’s look as a .json file",
+    "exportDeck": "Export this deck’s theme",
+    "changed": {
+      "team": "“{name}” has changed in the team’s library.",
+      "own": "“{name}” has changed in your library."
+    },
+    "update": "Update",
+    "saveChanges": "Save changes to “{name}”",
+    "empty": "Save this deck’s look, its colors, fonts, text styles and CSS, to use it in your other decks.",
+    "team": "Team themes",
+    "saveToTeamTitle": "Save this deck’s look to the team’s themes",
+    "saveToTeam": "Save to the team’s themes",
+    "teamHint": "Themes saved here are for everyone in the team.",
+    "teamNone": "The team hasn’t saved any themes yet."
+  },
+  "diff": {
+    "status": {
+      "added": "added",
+      "removed": "removed",
+      "modified": "modified",
+      "unchanged": "unchanged",
+      "moved": "moved",
+      "resized": "resized",
+      "content-changed": "content-changed",
+      "style-changed": "style-changed"
+    },
+    "element": "element",
+    "title": "Version Diff",
+    "summaryAdded": "+{count} added",
+    "summaryRemoved": "-{count} removed",
+    "summaryModified": "{count} modified",
+    "slide": "Slide {n}",
+    "elementsChanged": {
+      "one": "{count} element changed",
+      "other": "{count} elements changed"
+    },
+    "newSlide": "New slide",
+    "deleted": "Deleted",
+    "noSlides": "No slides to compare",
+    "wasAdded": {
+      "one": "This slide was added. It has {count} element.",
+      "other": "This slide was added. It has {count} elements."
+    },
+    "wasRemoved": {
+      "one": "This slide was removed. It had {count} element.",
+      "other": "This slide was removed. It had {count} elements."
+    },
+    "noChanges": "No changes detected on this slide.",
+    "slideProperties": "Slide properties",
+    "elementChanges": "Element changes ({count})",
+    "selectSlide": "Select a slide to view changes",
+    "changes": {
+      "none": "(none)",
+      "removed": "(removed)",
+      "content": "content changed ({from} → {to} chars)",
+      "background": "Background changed",
+      "notes": "Speaker notes changed",
+      "outlineNotes": "Outline notes changed",
+      "transition": "Transition: {from} → {to}",
+      "default": "default",
+      "section": "Section: \"{from}\" → \"{to}\"",
+      "oneScreen": "one screen",
+      "canvasHeight": "Canvas height: {from} → {to}",
+      "canvasWidth": "Canvas width: {from} → {to}"
+    }
+  },
+  "timeline": {
+    "types": {
+      "graph": "Graph",
+      "equation": "Equation",
+      "feynman": "Feynman diagram",
+      "circuit": "Circuit diagram",
+      "logic": "Logic diagram",
+      "freebody": "Free-body diagram",
+      "venn": "Venn diagram",
+      "timing": "Timing diagram",
+      "gantt": "Gantt chart",
+      "music": "Music notation",
+      "imageviewer": "Image viewer",
+      "raydiagram": "Ray diagram",
+      "geometry": "Geometry",
+      "periodic": "Periodic table",
+      "harmonics": "Spherical harmonics",
+      "audio": "Audio",
+      "table": "Table",
+      "image": "Image",
+      "html": "HTML Embed",
+      "video": "Video",
+      "text": "Text",
+      "shape": "Shape",
+      "code": "Code ({language})",
+      "model": "3D Model",
+      "molecule": "Molecule",
+      "chart": {
+        "pie": "Pie chart",
+        "line": "Line chart",
+        "waterfall": "Waterfall chart",
+        "bar": "Bar chart"
+      },
+      "pollQuestion": "Poll: {question}",
+      "poll": "Poll"
+    },
+    "animations": {
+      "fade-in": "Fade In",
+      "fade-out": "Fade Out",
+      "fade-up": "Fade Up",
+      "fade-down": "Fade Down",
+      "fade-left": "Fade Left",
+      "fade-right": "Fade Right",
+      "grow": "Grow",
+      "shrink": "Shrink",
+      "zoom-in": "Zoom In",
+      "slide-up": "Slide Up",
+      "slide-down": "Slide Down",
+      "slide-left": "Slide Left",
+      "slide-right": "Slide Right",
+      "flip-up": "Flip Up",
+      "flip-down": "Flip Down",
+      "highlight-red": "Highlight Red",
+      "highlight-green": "Highlight Green",
+      "highlight-blue": "Highlight Blue",
+      "highlight-current-red": "Current Red",
+      "highlight-current-green": "Current Green",
+      "highlight-current-blue": "Current Blue",
+      "strike": "Strike Through",
+      "semi-fade-out": "Semi Fade Out"
+    },
+    "title": "Animation Timeline",
+    "animatedCount": {
+      "one": "{count} animated element",
+      "other": "{count} animated elements"
+    },
+    "close": "Close timeline",
+    "initial": "Initial",
+    "more": "+{count} more",
+    "step": "Step {n}",
+    "state": "State",
+    "stateHint": "Changes state at this step (set under States in the Properties panel)",
+    "element": "Element",
+    "dropNewStep": "Drop here for new step"
+  },
+  "transition": {
+    "title": "Transition Preview",
+    "slides": "Slide {from} → {to}",
+    "replay": "Replay",
+    "names": {
+      "none": "None",
+      "fade": "Fade",
+      "slide": "Slide",
+      "convex": "Convex",
+      "concave": "Concave",
+      "zoom": "Zoom",
+      "differential-rotation": "Differential-rotation"
+    }
+  },
+  "thumbnail": {
+    "scrollsSideways": "Scrolls sideways",
+    "scrollsDown": "Scrolls down"
+  }
+}

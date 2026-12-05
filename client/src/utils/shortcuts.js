@@ -13,6 +13,7 @@
 // useShortcuts() redraws a component when they change.
 
 import { useSyncExternalStore } from 'react'
+import { tActive } from '../i18n'
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '')
 
@@ -62,18 +63,13 @@ export const SHORTCUTS = { ...DEFAULT_SHORTCUTS }
 const FIXED = new Set(['cut', 'copy', 'paste', 'delete', 'redoAlt'])
 export const CUSTOMIZABLE = Object.keys(DEFAULT_SHORTCUTS).filter(id => !FIXED.has(id))
 
-// Each command's name, for the sheet's customize view
-export const SHORTCUT_NAMES = {
-  undo: 'Undo', redo: 'Redo', find: 'Find and replace', newSlide: 'New slide',
-  shortcuts: 'Keyboard shortcuts', searchMenus: 'Search the menus', selectAll: 'Select all',
-  duplicate: 'Duplicate', group: 'Group', ungroup: 'Ungroup',
-  bold: 'Bold', italic: 'Italic', underline: 'Underline', strike: 'Strikethrough',
-  code: 'Inline code', link: 'Link', highlight: 'Highlight',
-  alignLeft: 'Align left', alignCenter: 'Align center', alignRight: 'Align right',
-  bulletList: 'Bullet list', orderedList: 'Numbered list',
-  heading1: 'Heading 1', heading2: 'Heading 2', heading3: 'Heading 3', paragraph: 'Normal text',
-  quote: 'Quote', codeBlock: 'Code block',
-}
+// Each command's name, for the sheet's customize view, in the language
+// showing (toolbar.shortcuts.names in the catalog)
+const NAMED = ['undo', 'redo', 'find', 'newSlide', 'shortcuts', 'searchMenus', 'selectAll', 'duplicate', 'group', 'ungroup', 'bold', 'italic', 'underline', 'strike', 'code', 'link', 'highlight', 'alignLeft', 'alignCenter', 'alignRight', 'bulletList', 'orderedList', 'heading1', 'heading2', 'heading3', 'paragraph', 'quote', 'codeBlock']
+export const SHORTCUT_NAMES = Object.defineProperties({}, Object.fromEntries(NAMED.map(id => [id, {
+  enumerable: true,
+  get: () => tActive(`toolbar.shortcuts.names.${id}`),
+}])))
 
 const STORAGE_KEY = 'parallax.shortcuts'
 const listeners = new Set()
@@ -211,55 +207,56 @@ export function matchesShortcut(e, keys) {
   return e.key === key
 }
 
-// The sheet's groups, with the keys as they are now
+// The sheet's groups, with the keys as they are now, in the language showing
+const g = key => tActive(`toolbar.shortcuts.${key}`)
 export const shortcutGroups = () => [
   {
-    name: 'Slides',
+    name: g('groups.slides'),
     items: [
-      ['New slide after this one', SHORTCUTS.newSlide],
-      ['New slide, in the slide list', 'Enter'],
-      ['Duplicate the slide, in the slide list', SHORTCUTS.duplicate],
-      ['Delete the slide, in the slide list', SHORTCUTS.delete],
-      ['Previous or next slide, in the slide list', '↑  ↓'],
+      [g('items.newSlideAfterThisOne'), SHORTCUTS.newSlide],
+      [g('items.newSlideInList'), 'Enter'],
+      [g('items.duplicateSlideInList'), SHORTCUTS.duplicate],
+      [g('items.deleteSlideInList'), SHORTCUTS.delete],
+      [g('items.prevNextSlideInList'), '↑  ↓'],
     ],
   },
   {
-    name: 'On a slide',
+    name: g('groups.onSlide'),
     items: [
-      ['Select everything on the slide', SHORTCUTS.selectAll],
-      ['Cut, copy, paste', [SHORTCUTS.cut, SHORTCUTS.copy, SHORTCUTS.paste]],
-      ['Duplicate', SHORTCUTS.duplicate],
-      ['Delete', SHORTCUTS.delete],
-      ['Move 1px', '←  ↑  →  ↓'],
-      ['Move 10px', 'Shift+arrow'],
-      ['Group, ungroup', [SHORTCUTS.group, SHORTCUTS.ungroup]],
-      ['Deselect', 'Esc'],
+      [g('items.selectEverythingOnTheSlide'), SHORTCUTS.selectAll],
+      [g('items.cutCopyPaste'), [SHORTCUTS.cut, SHORTCUTS.copy, SHORTCUTS.paste]],
+      [g('items.duplicate'), SHORTCUTS.duplicate],
+      [g('items.delete'), SHORTCUTS.delete],
+      [g('items.move1px'), '←  ↑  →  ↓'],
+      [g('items.move10px'), g('keys.shiftArrow')],
+      [g('items.groupUngroup'), [SHORTCUTS.group, SHORTCUTS.ungroup]],
+      [g('items.deselect'), 'Esc'],
     ],
   },
   {
-    name: 'Text',
+    name: g('groups.text'),
     items: [
-      ['Edit the selected text box', 'Enter, F2 or type'],
-      ['Bold, italic, underline', [SHORTCUTS.bold, SHORTCUTS.italic, SHORTCUTS.underline]],
-      ['Strikethrough', SHORTCUTS.strike],
-      ['Highlight', SHORTCUTS.highlight],
-      ['Link', SHORTCUTS.link],
-      ['Align left, center, right', [SHORTCUTS.alignLeft, SHORTCUTS.alignCenter, SHORTCUTS.alignRight]],
-      ['Bullet list, numbered list', [SHORTCUTS.bulletList, SHORTCUTS.orderedList]],
-      ['Heading 1, 2, 3', [SHORTCUTS.heading1, SHORTCUTS.heading2, SHORTCUTS.heading3]],
-      ['Normal text', SHORTCUTS.paragraph],
-      ['Inline code, code block', [SHORTCUTS.code, SHORTCUTS.codeBlock]],
-      ['Quote', SHORTCUTS.quote],
-      ['Stop editing', 'Esc'],
+      [g('items.editTheSelectedTextBox'), g('keys.enterF2Type')],
+      [g('items.boldItalicUnderline'), [SHORTCUTS.bold, SHORTCUTS.italic, SHORTCUTS.underline]],
+      [g('items.strikethrough'), SHORTCUTS.strike],
+      [g('items.highlight'), SHORTCUTS.highlight],
+      [g('items.link'), SHORTCUTS.link],
+      [g('items.alignLeftCenterRight'), [SHORTCUTS.alignLeft, SHORTCUTS.alignCenter, SHORTCUTS.alignRight]],
+      [g('items.bulletListNumberedList'), [SHORTCUTS.bulletList, SHORTCUTS.orderedList]],
+      [g('items.heading123'), [SHORTCUTS.heading1, SHORTCUTS.heading2, SHORTCUTS.heading3]],
+      [g('items.normalText'), SHORTCUTS.paragraph],
+      [g('items.inlineCodeCodeBlock'), [SHORTCUTS.code, SHORTCUTS.codeBlock]],
+      [g('items.quote'), SHORTCUTS.quote],
+      [g('items.stopEditing'), 'Esc'],
     ],
   },
   {
-    name: 'Anywhere',
+    name: g('groups.anywhere'),
     items: [
-      ['Undo, redo', [SHORTCUTS.undo, SHORTCUTS.redo]],
-      ['Find and replace', SHORTCUTS.find],
-      ['Search the menus', SHORTCUTS.searchMenus],
-      ['This list', SHORTCUTS.shortcuts],
+      [g('items.undoRedo'), [SHORTCUTS.undo, SHORTCUTS.redo]],
+      [g('items.findAndReplace'), SHORTCUTS.find],
+      [g('items.searchTheMenus'), SHORTCUTS.searchMenus],
+      [g('items.thisList'), SHORTCUTS.shortcuts],
     ],
   },
 ]

@@ -1,0 +1,738 @@
+{
+  "_review": [
+    "*"
+  ],
+  "easing": {
+    "smooth": "Suave",
+    "easeInOut": "Entrada y salida suaves",
+    "easeOut": "Salida suave",
+    "easeIn": "Entrada suave",
+    "steady": "Constante",
+    "spring": "Resorte"
+  },
+  "code": {
+    "plainText": "Texto plano",
+    "edit": "Editar código",
+    "language": "Lenguaje"
+  },
+  "citation": {
+    "textPlaceholder": "p. ej., Smith et al. (2023)",
+    "link": "Enlace (opcional)",
+    "title": "Cita",
+    "cites": "Cita {title}",
+    "stopTitle": "Deja de citarlo, salvo que el texto lo nombre",
+    "stop": "Dejar de citarlo",
+    "display": "Mostrar",
+    "caption": "Barra de pie",
+    "side": "Referencia lateral",
+    "align": "Alinear"
+  },
+  "copy": {
+    "failed": "No se pudo copiar: {message}",
+    "as": "Copiar {format}",
+    "truthTable": "Copiar tabla de verdad",
+    "expression": "Copiar expresión"
+  },
+  "font": {
+    "useGlobal": "↺ Usar global ({font})",
+    "defaultSans": "Sans predeterminada",
+    "group": {
+      "sansSerif": "Sans serif",
+      "rounded": "Redondeadas",
+      "condensed": "Condensadas",
+      "serif": "Serif",
+      "monospace": "Monoespaciadas",
+      "display": "Decorativas"
+    }
+  },
+  "element": {
+    "text": "Cuadro de texto",
+    "textpath": "Texto en trazo",
+    "text3d": "Texto 3D",
+    "kinetic": "Texto cinético",
+    "image": "Imagen",
+    "shape": "Forma",
+    "table": "Tabla",
+    "video": "Video",
+    "audio": "Audio",
+    "model": "Modelo 3D",
+    "icon": "Ícono",
+    "callout": "Marcador",
+    "drawing": "Dibujo",
+    "html": "HTML insertado",
+    "d3": "D3 insertado",
+    "p5": "Sketch de p5.js",
+    "code": "Código",
+    "latex": "LaTeX",
+    "markdown": "Markdown",
+    "equation": "Ecuación interactiva",
+    "timeline": "Línea de tiempo",
+    "graph": "Gráfica",
+    "tikz": "Diagrama TikZ",
+    "diagram": "Diagrama",
+    "feynman": "Diagrama de Feynman",
+    "circuit": "Diagrama de circuito",
+    "logic": "Diagrama lógico",
+    "freebody": "Diagrama de cuerpo libre",
+    "venn": "Diagrama de Venn",
+    "timing": "Diagrama de tiempos",
+    "gantt": "Diagrama de Gantt",
+    "chart": "Gráfico",
+    "music": "Notación musical",
+    "imageviewer": "Visor de imágenes",
+    "raydiagram": "Diagrama de rayos",
+    "geometry": "Construcción geométrica",
+    "molecule": "Molécula",
+    "periodic": "Tabla periódica",
+    "harmonics": "Armónicos esféricos",
+    "poll": "Encuesta",
+    "graph3d": "Gráfica 3D",
+    "generic": "Elemento"
+  },
+  "uploadFailed": "Falló la subida: {message}",
+  "model": {
+    "wrongFile": "Los modelos 3D pueden ser archivos STL o GLB.",
+    "file": "Archivo del modelo",
+    "replace": "↑ Reemplazar archivo STL / GLB",
+    "view": "Vista",
+    "views": {
+      "iso": "Isométrica",
+      "front": "Frente",
+      "top": "Arriba",
+      "right": "Derecha"
+    },
+    "upAxis": "Eje vertical",
+    "upAxisTitle": "Automático: Z para STL, Y para GLB",
+    "colorTitle": "Archivos STL sin colores propios",
+    "color": "Color (STL)",
+    "background": "Fondo",
+    "transparent": "Fondo transparente",
+    "autoRotate": "Girar solo",
+    "edges": "Mostrar aristas",
+    "hint": "Arrastra para girarlo, desplaza para hacer zoom, arrastra con el botón derecho para moverlo: en el lienzo una vez seleccionado, y al presentar."
+  },
+  "noSlide": "Ninguna diapositiva seleccionada",
+  "preview": {
+    "title": "Vista previa de la diapositiva {n} en una ventana nueva",
+    "button": "Vista previa {n}"
+  },
+  "math": {
+    "title": "Matemáticas en línea",
+    "close": "Cerrar el editor de matemáticas",
+    "source": "Código LaTeX",
+    "display": "Modo display (bloque centrado)",
+    "fontSize": "Tamaño de fuente (px)"
+  },
+  "tabs": {
+    "label": "Inspector",
+    "format": "Formato",
+    "animate": "Animar",
+    "slide": "Diapositiva"
+  },
+  "multi": {
+    "selected": {
+      "one": "{count} elemento seleccionado",
+      "other": "{count} elementos seleccionados"
+    },
+    "deleteAll": "Eliminar todo"
+  },
+  "text": {
+    "lineHeight": "Interlineado",
+    "letterSpacing": "Letra (px)",
+    "wordSpacing": "Palabra (px)",
+    "fontSize": "Tamaño",
+    "fontFamily": "Fuente",
+    "weight": "Grosor",
+    "style": "Estilo",
+    "weights": {
+      "thin": "Fina",
+      "light": "Ligera",
+      "normal": "Normal",
+      "medium": "Media",
+      "bold": "Negrita",
+      "black": "Black",
+      "extraBold": "Extra negrita"
+    },
+    "styles": {
+      "normal": "Normal",
+      "italic": "Cursiva",
+      "oblique": "Oblicua"
+    },
+    "align": "Alinear",
+    "textColor": "Color del texto",
+    "textColorTitle": "Color del texto"
+  },
+  "html": {
+    "editContent": "Editar contenido…",
+    "editCode": "Editar código HTML / D3",
+    "formHint": "Sus palabras y números son un formulario: haz doble clic en el elemento para abrirlo",
+    "codeHint": "Haz doble clic en el elemento para abrir el editor de código",
+    "stepsTitle": "Clics de la diapositiva que su script escucha con parallax.onStep",
+    "steps": "Pasos"
+  },
+  "steps": {
+    "firstStep": "Primer paso en el paso de la diapositiva",
+    "firstView": "Primera vista en el paso de la diapositiva",
+    "fadeEarlier": "Atenuar pasos anteriores",
+    "dimEarlier": "Oscurecer pasos anteriores"
+  },
+  "p5": {
+    "edit": "Editar sketch de p5.js",
+    "hint": "Haz doble clic en el elemento para abrir el editor del sketch"
+  },
+  "diagram": {
+    "lines": "Líneas",
+    "lineColor": "Color de líneas y etiquetas",
+    "symbols": "Símbolos",
+    "usSymbols": "Símbolos de EE. UU.",
+    "iecSymbols": "Símbolos IEC",
+    "colors": "Colores",
+    "forDark": "Para diapositiva oscura",
+    "forLight": "Para diapositiva clara",
+    "build": "Construir",
+    "allAtOnce": "Todo de una vez"
+  },
+  "feynman": {
+    "edit": "Editar diagrama…",
+    "hint": "El lienzo muestra el diagrama completo. Haz doble clic para editarlo."
+  },
+  "circuit": {
+    "edit": "Editar circuito…",
+    "flow": "Mostrar la corriente y las lámparas encendidas",
+    "readings": "Mostrar lecturas de medidores",
+    "hint": "El lienzo muestra el circuito como termina; la corriente se mueve al presentar. Haz doble clic para editarlo."
+  },
+  "logic": {
+    "edit": "Editar diagrama lógico…",
+    "values": "Colorear cables según la señal",
+    "table": "Mostrar la tabla de verdad",
+    "hint": "El lienzo muestra el diagrama como empieza la diapositiva. Haz doble clic para editarlo."
+  },
+  "freebody": {
+    "edit": "Editar diagrama de cuerpo libre…",
+    "values": "Escribir valores en las etiquetas",
+    "hint": "El lienzo muestra todas las fuerzas. Haz doble clic para editarlo."
+  },
+  "timing": {
+    "edit": "Editar diagrama de tiempos…",
+    "hint": "El lienzo muestra todos los ciclos. Haz doble clic para editarlo."
+  },
+  "gantt": {
+    "edit": "Editar diagrama de Gantt…",
+    "byTask": "Una tarea por paso",
+    "bySection": "Una sección por paso",
+    "hint": "El lienzo muestra todas las tareas. Haz doble clic para editarlo."
+  },
+  "chart": {
+    "edit": {
+      "bar": "Editar gráfico de barras…",
+      "line": "Editar gráfico de líneas…",
+      "waterfall": "Editar gráfico de cascada…",
+      "pie": "Editar gráfico circular…"
+    },
+    "bySlice": "Una porción por paso",
+    "byPoint": "Un punto por paso",
+    "byBar": "Una barra por paso",
+    "byCategory": "Una categoría por paso",
+    "byLine": "Una línea por paso",
+    "bySeries": "Una serie por paso",
+    "hint": "El lienzo muestra el gráfico completo. Haz doble clic para editar sus datos."
+  },
+  "music": {
+    "edit": "Editar partitura…",
+    "noteNames": "Nombres de notas",
+    "letters": "Letras (C D E)",
+    "solfege": "Solfeo (do re mi)",
+    "byMeasure": "Un compás por paso",
+    "byLine": "Una línea por paso",
+    "player": "Botón de reproducir al presentar",
+    "hint": "El lienzo muestra la partitura completa. Haz doble clic para editarla o reproducirla."
+  },
+  "viewer": {
+    "edit": "Editar visor de imágenes…",
+    "mode": {
+      "zoom": "Zoom",
+      "slider": "Deslizador",
+      "fade": "Fundido",
+      "side": "Lado a lado"
+    },
+    "hint": "{mode}. El lienzo muestra dónde empieza. Haz doble clic para editarlo.",
+    "hintSteps": {
+      "one": "{mode}, {count} vista en pasos. El lienzo muestra dónde empieza. Haz doble clic para editarlo.",
+      "other": "{mode}, {count} vistas en pasos. El lienzo muestra dónde empieza. Haz doble clic para editarlo."
+    }
+  },
+  "ray": {
+    "edit": "Editar diagrama de rayos…",
+    "hint": "El lienzo muestra todos los rayos. Haz doble clic para editarlo."
+  },
+  "geometry": {
+    "edit": "Editar geometría…",
+    "axes": "Ejes",
+    "grid": "Cuadrícula",
+    "hint": "El lienzo muestra la construcción completa. Al presentar, cualquiera puede arrastrar sus puntos azules y verdes; vuelve a como se guardó cuando la diapositiva se muestra de nuevo. Haz doble clic para editarla."
+  },
+  "venn": {
+    "edit": "Editar diagrama de Venn…",
+    "hint": "El lienzo muestra el último paso. Haz doble clic para editarlo."
+  },
+  "tikz": {
+    "edit": "Editar diagrama TikZ"
+  },
+  "latex": {
+    "edit": "Editar LaTeX / TikZ",
+    "hint": "Haz doble clic en el elemento para abrir el editor"
+  },
+  "textpath": {
+    "content": "Texto",
+    "angle": "Ángulo (°)",
+    "alignment": "Alineación",
+    "offset": "Desplazamiento (%)",
+    "anchor": {
+      "start": "Inicio",
+      "middle": "Centro",
+      "end": "Final"
+    },
+    "pathShape": "Forma del trazo",
+    "shape": {
+      "line": "Línea",
+      "arc": "Arco",
+      "circle": "Círculo",
+      "wave": "Onda"
+    },
+    "arcHint": "El ángulo controla la apertura del arco. Cambia el alto para ajustar el espacio vertical.",
+    "circleHint": "El texto sigue una elipse. El ancho y el alto controlan la elipse.",
+    "showPath": "Mostrar guía del trazo",
+    "pathPosition": "Posición en el trazo",
+    "side": {
+      "base": "Base",
+      "mid": "Medio",
+      "cap": "Alto",
+      "below": "Debajo",
+      "leftEdge": "← Izquierda",
+      "rightEdge": "Derecha →"
+    },
+    "edgeHint": "Cambia el alto del elemento para controlar la longitud del trazo. El texto fluye de arriba → abajo a lo largo del borde."
+  },
+  "text3d": {
+    "flat": "Plano",
+    "extruded": "Extruido",
+    "angle": "Ángulo",
+    "preset": {
+      "front": "De frente",
+      "turn-left": "Girar a la izquierda",
+      "turn-right": "Girar a la derecha",
+      "lean-back": "Inclinar atrás"
+    },
+    "dragHint": "O haz doble clic en el texto de la diapositiva y arrástralo para inclinarlo",
+    "depth": "Profundidad",
+    "turn": "Giro",
+    "lean": "Inclinación",
+    "perspective": "Perspectiva",
+    "perspectiveHint": "Una perspectiva menor se ve más cercana y dramática",
+    "face": "Cara",
+    "sides": "Lados",
+    "sideShade": "Sombreado lateral: {n}%"
+  },
+  "markdown": {
+    "content": "Contenido Markdown"
+  },
+  "callout": {
+    "number": "Número",
+    "bgColor": "Color de fondo"
+  },
+  "shape": {
+    "stroke": "Borde",
+    "fill": "Relleno",
+    "transparentFill": "Relleno transparente",
+    "transparentStroke": "Borde transparente",
+    "strokeWidth": "Grosor del borde: {n}px",
+    "strokeStyle": "Estilo del borde",
+    "solid": "Continuo",
+    "dashed": "Discontinuo",
+    "dotted": "Punteado",
+    "centerX": "Centro X",
+    "centerY": "Centro Y",
+    "outerR": "R exterior",
+    "innerR": "R interior",
+    "label": "Texto de la etiqueta",
+    "labelPlaceholder": "Texto dentro de la forma",
+    "textSize": "Tamaño del texto",
+    "reflow": "Ajustar el texto al contorno de la forma"
+  },
+  "icon": {
+    "name": "Ícono: {name}"
+  },
+  "roundCorners": "Esquinas redondeadas: {n}px",
+  "image": {
+    "objectFit": "Ajuste",
+    "fit": {
+      "contain": "contain",
+      "cover": "cover",
+      "fill": "fill",
+      "none": "none"
+    },
+    "brightness": "Brillo: {n}%",
+    "contrast": "Contraste: {n}%",
+    "grayscale": "Escala de grises: {n}%",
+    "clickToExpand": "Clic para ampliar al presentar",
+    "popup": "Texto emergente (al presentar)",
+    "popupPlaceholder": "Haz clic para mostrar este texto...",
+    "popupPosition": "Posición",
+    "popupBelow": "Debajo",
+    "popupCenter": "Centrado",
+    "popupSide": "Al lado",
+    "popupFontSize": "Tamaño de fuente"
+  },
+  "opacityPct": "Opacidad: {n}%",
+  "cornerRadius": "Radio de esquinas: {n}px",
+  "paddingPx": "Relleno interno (px)",
+  "timeline": {
+    "tickSpacing": "Intervalo de marcas",
+    "day": "1 día",
+    "month": "1 mes",
+    "years": {
+      "one": "{count} año",
+      "other": "{count} años"
+    },
+    "start": "Inicio",
+    "startYear": "Inicio (año)",
+    "end": "Fin",
+    "endYear": "Fin (año)",
+    "line": "Línea",
+    "dots": "Puntos",
+    "events": "Eventos",
+    "connector": "Desfase del conector",
+    "removeEvent": "Quitar evento",
+    "year": "Año",
+    "label": "Etiqueta",
+    "description": "Descripción (opcional)",
+    "imageUrl": "URL de imagen (opcional)",
+    "details": "Descripción detallada (se ve al expandir)",
+    "addEvent": "+ Añadir evento"
+  },
+  "media": {
+    "sourceUrl": "URL de origen",
+    "uploading": "Subiendo…",
+    "controls": "Mostrar controles",
+    "autoplay": "Reproducción automática",
+    "loop": "Repetir",
+    "muted": "Silenciado"
+  },
+  "video": {
+    "urlPlaceholder": "URL del video o súbelo abajo",
+    "upload": "↑ Subir MP4 / archivo de video",
+    "poster": "URL de la imagen de portada",
+    "posterPlaceholder": "URL de miniatura (opcional)",
+    "startTime": "Inicio (s)",
+    "endTime": "Fin (s)",
+    "endPlaceholder": "final",
+    "speed": "Velocidad"
+  },
+  "graph": {
+    "edit": "Editar gráfica…",
+    "sliders": "Controles en la diapositiva",
+    "lockView": "Bloquear desplazamiento y zoom",
+    "hint": "Al presentar: arrastra para moverte, desplaza para hacer zoom, pasa el puntero sobre una curva para leer sus valores."
+  },
+  "equation": {
+    "edit": "Editar ecuación…",
+    "labels": "Etiquetas",
+    "labelStyle": "Estilo de etiqueta",
+    "callout": "Marcador",
+    "brace": "Llave",
+    "sentence": "Frase",
+    "whenPresenting": "Al presentar",
+    "steps": "Un término por paso",
+    "hover": "Término bajo el puntero",
+    "both": "Ambos",
+    "firstTerm": "Primer término en el paso",
+    "hint": "El lienzo muestra todos los términos etiquetados. Haz doble clic para editar los términos."
+  },
+  "audio": {
+    "urlPlaceholder": "URL del audio"
+  },
+  "table": {
+    "addRow": "+ Fila",
+    "removeRow": "- Fila",
+    "addCol": "+ Col",
+    "removeCol": "- Col",
+    "headerRow": "Fila de encabezado",
+    "headerBg": "Fondo encabezado",
+    "border": "Borde",
+    "editCells": "Editar celdas"
+  },
+  "drawing": {
+    "title": "Dibujo",
+    "smooth": "Suavizado automático",
+    "strokes": {
+      "one": "{count} trazo",
+      "other": "{count} trazos"
+    },
+    "clear": "Borrar todos los trazos"
+  },
+  "plugin": {
+    "version": "Versión {version}",
+    "page": "Su página",
+    "unavailable": "Esta versión ya no está disponible.",
+    "use": "Usar {version} en esta presentación",
+    "update": "Actualizar esta presentación a {version}"
+  },
+  "box": {
+    "title": "Cuadro",
+    "fit": "Ajuste",
+    "fixed": "Tamaño fijo",
+    "shrink": "Reducir texto",
+    "grow": "Agrandar cuadro",
+    "autoTitle": "El cuadro crece para que quepa su texto",
+    "shrinkTitle": "El texto se achica para caber en el cuadro",
+    "fixedTitle": "El cuadro y su texto mantienen su tamaño",
+    "shadow": "Sombra",
+    "blur": "Desenfoque"
+  },
+  "arrange": {
+    "title": "Organizar",
+    "rot": "Rot",
+    "rotTitle": "Ángulo de rotación en grados",
+    "w": "An",
+    "h": "Al",
+    "lock": "Bloquear elemento",
+    "anchorTitle": "El punto del elemento que se ajusta a la cuadrícula y las guías",
+    "anchor": "Punto de anclaje",
+    "anchors": {
+      "ul": "Arriba a la izquierda",
+      "uc": "Arriba al centro",
+      "ur": "Arriba a la derecha",
+      "ml": "Centro a la izquierda",
+      "mc": "Centro",
+      "mr": "Centro a la derecha",
+      "ll": "Abajo a la izquierda",
+      "lc": "Abajo al centro",
+      "lr": "Abajo a la derecha"
+    },
+    "pin": "Fijar al desplazar",
+    "pinHint": "Se queda en pantalla mientras el resto de la diapositiva se desplaza, así que se ubica dentro de la primera pantalla.",
+    "forward": "↑ Adelante",
+    "backward": "↓ Atrás"
+  },
+  "slide": {
+    "heading": "Diapositiva {n}",
+    "selectHint": "Selecciona algo de la diapositiva para darle formato.",
+    "background": "Fondo"
+  },
+  "animation": {
+    "entry": "Animación de entrada, al abrirse la diapositiva",
+    "group": {
+      "fade": "Desvanecer",
+      "zoom": "Zoom",
+      "slide": "Deslizar",
+      "flip": "Voltear",
+      "zoomScale": "Zoom / Escala",
+      "highlight": "Resaltar",
+      "other": "Otras"
+    },
+    "fadeIn": "Aparecer",
+    "fadeOut": "Desaparecer",
+    "fadeUp": "Aparecer hacia arriba",
+    "fadeDown": "Aparecer hacia abajo",
+    "fadeLeft": "Aparecer a la izquierda",
+    "fadeRight": "Aparecer a la derecha",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "slideUp": "Deslizar arriba",
+    "slideDown": "Deslizar abajo",
+    "slideLeft": "Deslizar izquierda",
+    "slideRight": "Deslizar derecha",
+    "flipX": "Voltear X",
+    "flipY": "Voltear Y",
+    "flipUp": "Voltear arriba",
+    "flipDown": "Voltear abajo",
+    "grow": "Crecer",
+    "shrink": "Encoger",
+    "highlightRed": "Resaltar en rojo",
+    "highlightGreen": "Resaltar en verde",
+    "highlightBlue": "Resaltar en azul",
+    "currentRed": "Actual en rojo",
+    "currentGreen": "Actual en verde",
+    "currentBlue": "Actual en azul",
+    "strike": "Tachar",
+    "semiFadeOut": "Atenuar a medias",
+    "delay": "Retraso (ms)",
+    "duration": "Duración (ms)",
+    "appearOnClick": "Aparecer al hacer clic",
+    "order": "Orden",
+    "animation": "Animación",
+    "selectHint": "Selecciona algo de la diapositiva para animarlo. Cómo entra la diapositiva está más abajo."
+  },
+  "interactions": {
+    "group": "Grupo: {name}",
+    "toggle": "Alternar",
+    "targets": "Lo que {name} muestra u oculta",
+    "selectIt": "Seleccionarlo",
+    "this": "{name} (este)",
+    "hiddenAtStart": "oculto al inicio",
+    "onName": "{label}: al {name}",
+    "stateOnName": "{label}: estado al {name}",
+    "clickName": "Haz clic en un nombre para seleccionarlo.",
+    "empty": "Aún no hay nada más en esta diapositiva.",
+    "title": "Interacciones",
+    "ownClicks": "Este elemento recibe sus propios clics y pasos del puntero, pero un clic o paso sobre otra cosa todavía puede mostrarlo u ocultarlo.",
+    "onClick": "Al hacer clic",
+    "imageClick": "Esta imagen se amplía o muestra su texto emergente al hacer clic. Desactiva eso arriba para darle otra acción al clic.",
+    "nothing": "Nada",
+    "goToSlide": "Ir a diapositiva",
+    "nextSlide": "Diapositiva siguiente",
+    "prevSlide": "Diapositiva anterior",
+    "visibility": "Mostrar, ocultar o cambiar elementos",
+    "url": "Abrir página web",
+    "slideToGo": "Diapositiva de destino",
+    "slideDeleted": "La diapositiva se eliminó",
+    "chooseSlide": "Elige una diapositiva",
+    "nameClick": "hacer clic",
+    "nameHover": "pasar el puntero",
+    "webAddress": "Dirección web",
+    "urlHint": "Abre direcciones https://, http:// y mailto:.",
+    "newTab": "Abrir en una pestaña nueva",
+    "hoverStyle": "Estilo al pasar",
+    "brighten": "Aclarar",
+    "lift": "Elevar",
+    "grow": "Crecer",
+    "onHover": "Al pasar el puntero",
+    "hoverHint": "Se deshace cuando el puntero sale de él y de lo que muestra. En pantallas táctiles, un toque lo activa y desactiva.",
+    "hoverHintClick": "Se deshace cuando el puntero sale de él y de lo que muestra. En pantallas táctiles, un toque lo activa y desactiva, salvo que tenga una acción al hacer clic.",
+    "startHidden": "Oculto hasta que un clic o paso del puntero lo muestre",
+    "notShown": "Nada en esta diapositiva lo muestra todavía.",
+    "wholeGroup": "Se aplica a todo el grupo.",
+    "works": "Funciona al presentar, en el HTML exportado y en los enlaces para compartir."
+  },
+  "states": {
+    "title": "Estados",
+    "toggle": "Alternar {name}",
+    "unnamed": "Estado",
+    "next": "Estado siguiente",
+    "deleted": "El estado se eliminó",
+    "addTitle": "Añade un estado y graba cómo se ve el elemento en él",
+    "add": "+ Estado",
+    "recording": "Grabando: mueve, cambia de tamaño, gira o cambia el color del elemento para modificar este estado. Predeterminado o Esc lo detiene.",
+    "recordingShape": "Grabando: mueve, cambia de tamaño, gira o cambia el color del elemento, o cambia su forma, para modificar este estado. Predeterminado o Esc lo detiene.",
+    "name": "Nombre del estado",
+    "takes": "Dura",
+    "durationLabel": "Duración en milisegundos",
+    "easing": "Aceleración",
+    "flipAcross": "Voltear horizontal",
+    "flipOver": "Voltear vertical",
+    "scale": "Escala",
+    "shape": "Forma",
+    "shapeLabel": "Forma en este estado",
+    "opacityLabel": "Opacidad en este estado",
+    "inFront": "Delante de todo",
+    "clear": "Borrar cambios",
+    "delete": "Eliminar estado",
+    "chooseHint": "Elige un estado para grabar cómo se ve el elemento en él. Un clic o paso del puntero lo pone en un estado (ver Al hacer clic y Al pasar el puntero).",
+    "startsAs": "Empieza como",
+    "atStep": "En el paso",
+    "step": "Paso {step}",
+    "stateAtStep": "Estado en el paso {step}",
+    "removeStepTitle": "Quitar este paso",
+    "removeStep": "Quitar el paso {step}",
+    "addStepTitle": "Cambia de estado cuando la diapositiva avanza un paso, con → o un control remoto",
+    "addStep": "+ Paso",
+    "stepsHint": "Los pasos cuentan junto con los fragmentos de la diapositiva: el paso 1 es la primera pulsación de → o del control remoto. Retroceder los deshace.",
+    "backface": "No se ve cuando está volteado (para tarjetas giratorias)",
+    "zoomTitle": "Añade un estado Ampliado y un clic que lo alterna",
+    "zoom": "Ampliar al hacer clic"
+  },
+  "transition": {
+    "title": "Transición",
+    "autoAnimate": "Animar desde la diapositiva anterior",
+    "autoAnimateHint": "Los elementos con el mismo ID en diapositivas contiguas se transforman entre sus posiciones. Duplica una diapositiva, reorganiza los elementos y activa esto para ver transiciones de transformación.",
+    "durationS": "Duración (s)",
+    "easing": {
+      "ease": "Suave",
+      "easeIn": "Entrada suave",
+      "easeOut": "Salida suave",
+      "easeInOut": "Entrada y salida",
+      "linear": "Lineal"
+    },
+    "slideTransition": "Transición de diapositiva",
+    "type": {
+      "fade": "Desvanecer",
+      "slide": "Deslizar",
+      "convex": "Convexa",
+      "concave": "Cóncava",
+      "zoom": "Zoom",
+      "differentialRotation": "Rotación diferencial"
+    },
+    "speed": "Velocidad",
+    "fast": "Rápida",
+    "slow": "Lenta"
+  },
+  "footer": {
+    "title": "Pie de página",
+    "show": "Mostrar pie en esta diapositiva",
+    "pageNumber": "Mostrar número de página en esta diapositiva",
+    "sectionPlaceholder": "Nombre de la sección (se ve en el pie)",
+    "activeSection": "Sección activa",
+    "noSections": "No hay secciones definidas. Añádelas en Estilo del pie, abajo.",
+    "section": "Sección {n}"
+  },
+  "advanced": {
+    "title": "Avanzado",
+    "hint": "Grupo de diapositivas, desplazamiento, cuadrícula al presentar, cuadrícula de diseño y líneas de eje."
+  },
+  "slideGroup": {
+    "title": "Grupo de diapositivas",
+    "position": "Diapositiva {n} de {total} en el grupo ({total} diapositivas comparten número de página)",
+    "remove": "Quitar del grupo",
+    "ungroupAll": "Desagrupar todo",
+    "hint": "Agrupa con diapositivas contiguas para compartir el mismo número de página.",
+    "withPrev": "Con la anterior",
+    "withNext": "Con la siguiente"
+  },
+  "scroll": {
+    "title": "Desplazamiento",
+    "scroll": "Desplazar",
+    "down": "↓ Hacia abajo",
+    "sideways": "→ Lateral",
+    "canvasWidth": "Ancho del lienzo",
+    "canvasHeight": "Alto del lienzo",
+    "widthPx": "Ancho (px)",
+    "heightPx": "Alto (px)",
+    "screens": "Pantallas",
+    "hintDown": "Al presentar se ve una pantalla a la vez. Desplázate hacia abajo con la rueda del mouse, el trackpad o un dedo; las flechas cambian de diapositiva como siempre. La exportación a PDF y PowerPoint da una página por pantalla.",
+    "hintAcross": "Al presentar se ve una pantalla a la vez. Desplázate de lado con la rueda del mouse, el trackpad o un dedo; las flechas cambian de diapositiva como siempre. La exportación a PDF y PowerPoint da una página por pantalla.",
+    "hintOff": "Haz el lienzo más alto o más ancho que la pantalla para desplazarte por esta diapositiva al presentar.",
+    "offCanvas": {
+      "one": "{count} elemento está fuera del lienzo, así que no se ve.",
+      "other": "{count} elementos están fuera del lienzo, así que no se ven."
+    }
+  },
+  "presentGrid": {
+    "title": "Cuadrícula al presentar",
+    "defaultOn": "Predeterminado: cuadrícula activada (según la barra superior)",
+    "defaultOff": "Predeterminado: cuadrícula desactivada (según la barra superior)"
+  },
+  "layoutGrid": {
+    "title": "Cuadrícula de diseño",
+    "show": "Mostrar cuadrícula de diseño",
+    "columns": "Columnas",
+    "rows": "Filas",
+    "gutter": "Medianil (px)",
+    "marginX": "Margen X (px)",
+    "marginY": "Margen Y (px)",
+    "snap": "Ajustar a columnas/filas",
+    "presets": "Preajustes"
+  },
+  "axisLines": {
+    "title": "Líneas de eje",
+    "vertical": "V",
+    "horizontal": "H",
+    "snap": "Ajustar",
+    "remove": "Quitar línea de eje",
+    "add": "+ Añadir línea de eje"
+  },
+  "customCss": {
+    "title": "CSS personalizado",
+    "hint": "CSS que se aplica a todas las diapositivas de las presentaciones creadas con esta plantilla, al presentarlas o exportarlas."
+  }
+}

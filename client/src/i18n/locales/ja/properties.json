@@ -1,0 +1,738 @@
+{
+  "_review": [
+    "*"
+  ],
+  "easing": {
+    "smooth": "なめらか",
+    "easeInOut": "イーズインアウト",
+    "easeOut": "イーズアウト",
+    "easeIn": "イーズイン",
+    "steady": "一定",
+    "spring": "スプリング"
+  },
+  "code": {
+    "plainText": "プレーンテキスト",
+    "edit": "コードを編集",
+    "language": "言語"
+  },
+  "citation": {
+    "textPlaceholder": "例：Smith et al. (2023)",
+    "link": "リンク（任意）",
+    "title": "引用",
+    "cites": "引用：{title}",
+    "stopTitle": "本文で名前を挙げていない限り、引用をやめます",
+    "stop": "引用をやめる",
+    "display": "表示",
+    "caption": "キャプションバー",
+    "side": "サイド参照",
+    "align": "配置"
+  },
+  "copy": {
+    "failed": "コピーできませんでした：{message}",
+    "as": "{format} をコピー",
+    "truthTable": "真理値表をコピー",
+    "expression": "論理式をコピー"
+  },
+  "font": {
+    "useGlobal": "↺ 全体の設定を使う（{font}）",
+    "defaultSans": "デフォルトのゴシック体",
+    "group": {
+      "sansSerif": "ゴシック体",
+      "rounded": "丸ゴシック",
+      "condensed": "コンデンス",
+      "serif": "明朝体",
+      "monospace": "等幅",
+      "display": "ディスプレイ"
+    }
+  },
+  "element": {
+    "text": "テキストボックス",
+    "textpath": "パス上のテキスト",
+    "text3d": "3D テキスト",
+    "kinetic": "キネティックテキスト",
+    "image": "画像",
+    "shape": "図形",
+    "table": "表",
+    "video": "動画",
+    "audio": "音声",
+    "model": "3D モデル",
+    "icon": "アイコン",
+    "callout": "番号マーカー",
+    "drawing": "描画",
+    "html": "HTML 埋め込み",
+    "d3": "D3 埋め込み",
+    "p5": "p5.js スケッチ",
+    "code": "コード",
+    "latex": "LaTeX",
+    "markdown": "Markdown",
+    "equation": "インタラクティブ数式",
+    "timeline": "タイムライン",
+    "graph": "グラフ",
+    "tikz": "TikZ の図",
+    "diagram": "図",
+    "feynman": "ファインマン図",
+    "circuit": "回路図",
+    "logic": "論理回路図",
+    "freebody": "自由物体図",
+    "venn": "ベン図",
+    "timing": "タイミング図",
+    "gantt": "ガントチャート",
+    "chart": "チャート",
+    "music": "楽譜",
+    "imageviewer": "画像ビューアー",
+    "raydiagram": "光線図",
+    "geometry": "作図",
+    "molecule": "分子",
+    "periodic": "周期表",
+    "harmonics": "球面調和関数",
+    "poll": "アンケート",
+    "graph3d": "3D グラフ",
+    "generic": "要素"
+  },
+  "uploadFailed": "アップロードに失敗しました：{message}",
+  "model": {
+    "wrongFile": "3D モデルは STL または GLB ファイルを使えます。",
+    "file": "モデルファイル",
+    "replace": "↑ STL / GLB ファイルを置き換え",
+    "view": "視点",
+    "views": {
+      "iso": "等角",
+      "front": "正面",
+      "top": "上面",
+      "right": "右側面"
+    },
+    "upAxis": "上方向の軸",
+    "upAxisTitle": "自動：STL は Z、GLB は Y",
+    "colorTitle": "色を持たない STL ファイル用",
+    "color": "色（STL）",
+    "background": "背景",
+    "transparent": "透明な背景",
+    "autoRotate": "自動回転",
+    "edges": "辺を表示",
+    "hint": "ドラッグで回転、スクロールでズーム、右ドラッグで移動できます。選択後のキャンバス上と発表中に使えます。"
+  },
+  "noSlide": "スライドが選択されていません",
+  "preview": {
+    "title": "スライド {n} を新しいウィンドウでプレビュー",
+    "button": "スライド {n} をプレビュー"
+  },
+  "math": {
+    "title": "インライン数式",
+    "close": "数式エディターを閉じる",
+    "source": "LaTeX ソース",
+    "display": "ディスプレイ数式（中央揃えのブロック）",
+    "fontSize": "フォントサイズ（px）"
+  },
+  "tabs": {
+    "label": "インスペクター",
+    "format": "書式",
+    "animate": "アニメーション",
+    "slide": "スライド"
+  },
+  "multi": {
+    "selected": {
+      "one": "{count} 個の要素を選択中",
+      "other": "{count} 個の要素を選択中"
+    },
+    "deleteAll": "すべて削除"
+  },
+  "text": {
+    "lineHeight": "行の高さ",
+    "letterSpacing": "文字間（px）",
+    "wordSpacing": "単語間（px）",
+    "fontSize": "フォントサイズ",
+    "fontFamily": "フォント",
+    "weight": "太さ",
+    "style": "スタイル",
+    "weights": {
+      "thin": "極細",
+      "light": "細字",
+      "normal": "標準",
+      "medium": "中字",
+      "bold": "太字",
+      "black": "極太",
+      "extraBold": "特太"
+    },
+    "styles": {
+      "normal": "標準",
+      "italic": "イタリック",
+      "oblique": "斜体"
+    },
+    "align": "配置",
+    "textColor": "文字色",
+    "textColorTitle": "文字色"
+  },
+  "html": {
+    "editContent": "内容を編集…",
+    "editCode": "HTML / D3 コードを編集",
+    "formHint": "文言と数値はフォームで編集できます。要素をダブルクリックして開いてください",
+    "codeHint": "要素をダブルクリックするとコードエディターが開きます",
+    "stepsTitle": "スクリプトが parallax.onStep で受け取るスライドのクリック数",
+    "steps": "ステップ"
+  },
+  "steps": {
+    "firstStep": "最初のステップの開始位置",
+    "firstView": "最初の視点の開始位置",
+    "fadeEarlier": "前のステップを薄くする",
+    "dimEarlier": "前のステップを暗くする"
+  },
+  "p5": {
+    "edit": "p5.js スケッチを編集",
+    "hint": "要素をダブルクリックするとスケッチエディターが開きます"
+  },
+  "diagram": {
+    "lines": "線",
+    "lineColor": "線とラベルの色",
+    "symbols": "記号",
+    "usSymbols": "US 記号",
+    "iecSymbols": "IEC 記号",
+    "colors": "配色",
+    "forDark": "暗いスライド用",
+    "forLight": "明るいスライド用",
+    "build": "表示順",
+    "allAtOnce": "一度にすべて"
+  },
+  "feynman": {
+    "edit": "図を編集…",
+    "hint": "キャンバスには図全体が表示されます。ダブルクリックで編集します。"
+  },
+  "circuit": {
+    "edit": "回路を編集…",
+    "flow": "電流と点灯したランプを表示",
+    "readings": "計器の値を表示",
+    "hint": "キャンバスには最終状態の回路が表示されます。発表中は電流が流れます。ダブルクリックで編集します。"
+  },
+  "logic": {
+    "edit": "論理回路図を編集…",
+    "values": "信号で配線を色分け",
+    "table": "真理値表を表示",
+    "hint": "キャンバスにはスライド開始時の図が表示されます。ダブルクリックで編集します。"
+  },
+  "freebody": {
+    "edit": "自由物体図を編集…",
+    "values": "ラベルに値を書く",
+    "hint": "キャンバスにはすべての力が表示されます。ダブルクリックで編集します。"
+  },
+  "timing": {
+    "edit": "タイミング図を編集…",
+    "hint": "キャンバスにはすべてのサイクルが表示されます。ダブルクリックで編集します。"
+  },
+  "gantt": {
+    "edit": "ガントチャートを編集…",
+    "byTask": "1 ステップに 1 タスク",
+    "bySection": "1 ステップに 1 セクション",
+    "hint": "キャンバスにはすべてのタスクが表示されます。ダブルクリックで編集します。"
+  },
+  "chart": {
+    "edit": {
+      "bar": "棒グラフを編集…",
+      "line": "折れ線グラフを編集…",
+      "waterfall": "ウォーターフォール図を編集…",
+      "pie": "円グラフを編集…"
+    },
+    "bySlice": "1 ステップに 1 扇形",
+    "byPoint": "1 ステップに 1 点",
+    "byBar": "1 ステップに 1 本",
+    "byCategory": "1 ステップに 1 カテゴリー",
+    "byLine": "1 ステップに 1 本の線",
+    "bySeries": "1 ステップに 1 系列",
+    "hint": "キャンバスにはチャート全体が表示されます。ダブルクリックでデータを編集します。"
+  },
+  "music": {
+    "edit": "楽譜を編集…",
+    "noteNames": "音名",
+    "letters": "英語音名（C D E）",
+    "solfege": "階名（ド レ ミ）",
+    "byMeasure": "1 ステップに 1 小節",
+    "byLine": "1 ステップに 1 段",
+    "player": "発表中に再生ボタンを表示",
+    "hint": "キャンバスには楽譜全体が表示されます。ダブルクリックで編集または再生します。"
+  },
+  "viewer": {
+    "edit": "画像ビューアーを編集…",
+    "mode": {
+      "zoom": "ズーム",
+      "slider": "スライダー",
+      "fade": "フェード",
+      "side": "左右に並べる"
+    },
+    "hint": "{mode}。キャンバスには開始時の表示が出ます。ダブルクリックで編集します。",
+    "hintSteps": {
+      "one": "{mode}、ステップごとの視点 {count} 個。キャンバスには開始時の表示が出ます。ダブルクリックで編集します。",
+      "other": "{mode}、ステップごとの視点 {count} 個。キャンバスには開始時の表示が出ます。ダブルクリックで編集します。"
+    }
+  },
+  "ray": {
+    "edit": "光線図を編集…",
+    "hint": "キャンバスにはすべての光線が表示されます。ダブルクリックで編集します。"
+  },
+  "geometry": {
+    "edit": "作図を編集…",
+    "axes": "座標軸",
+    "grid": "グリッド",
+    "hint": "キャンバスには作図全体が表示されます。発表中は誰でも青と緑の点をドラッグでき、スライドを再表示すると保存時の状態に戻ります。ダブルクリックで編集します。"
+  },
+  "venn": {
+    "edit": "ベン図を編集…",
+    "hint": "キャンバスには最後のステップが表示されます。ダブルクリックで編集します。"
+  },
+  "tikz": {
+    "edit": "TikZ の図を編集"
+  },
+  "latex": {
+    "edit": "LaTeX / TikZ を編集",
+    "hint": "要素をダブルクリックするとエディターが開きます"
+  },
+  "textpath": {
+    "content": "テキスト",
+    "angle": "角度（°）",
+    "alignment": "配置",
+    "offset": "オフセット（%）",
+    "anchor": {
+      "start": "始点",
+      "middle": "中央",
+      "end": "終点"
+    },
+    "pathShape": "パスの形",
+    "shape": {
+      "line": "直線",
+      "arc": "円弧",
+      "circle": "円",
+      "wave": "波"
+    },
+    "arcHint": "角度で円弧の広がりを調整します。高さを変えると縦の余白を調整できます。",
+    "circleHint": "テキストは楕円のパスに沿います。幅と高さで楕円を調整します。",
+    "showPath": "パスのガイド線を表示",
+    "pathPosition": "パスの位置",
+    "side": {
+      "base": "下端",
+      "mid": "中央",
+      "cap": "上端",
+      "below": "下",
+      "leftEdge": "← 左辺",
+      "rightEdge": "右辺 →"
+    },
+    "edgeHint": "要素の高さでパスの長さを調整します。テキストは辺に沿って上 → 下に流れます。"
+  },
+  "text3d": {
+    "flat": "平面",
+    "extruded": "押し出し",
+    "angle": "角度",
+    "preset": {
+      "front": "正面",
+      "turn-left": "左に回す",
+      "turn-right": "右に回す",
+      "lean-back": "後ろに倒す"
+    },
+    "dragHint": "またはスライド上のテキストをダブルクリックし、ドラッグして傾けます",
+    "depth": "奥行き",
+    "turn": "回転",
+    "lean": "傾き",
+    "perspective": "遠近感",
+    "perspectiveHint": "値を小さくすると近く、より迫力のある見た目になります",
+    "face": "前面",
+    "sides": "側面",
+    "sideShade": "側面の陰影：{n}%"
+  },
+  "markdown": {
+    "content": "Markdown の内容"
+  },
+  "callout": {
+    "number": "番号",
+    "bgColor": "背景色"
+  },
+  "shape": {
+    "stroke": "線",
+    "fill": "塗り",
+    "transparentFill": "塗りなし",
+    "transparentStroke": "線なし",
+    "strokeWidth": "線の太さ：{n}px",
+    "strokeStyle": "線の種類",
+    "solid": "実線",
+    "dashed": "破線",
+    "dotted": "点線",
+    "centerX": "中心 X",
+    "centerY": "中心 Y",
+    "outerR": "外半径",
+    "innerR": "内半径",
+    "label": "ラベル",
+    "labelPlaceholder": "図形内のテキスト",
+    "textSize": "文字サイズ",
+    "reflow": "図形の境界に合わせてテキストを折り返す"
+  },
+  "icon": {
+    "name": "アイコン：{name}"
+  },
+  "roundCorners": "角の丸み：{n}px",
+  "image": {
+    "objectFit": "フィット",
+    "fit": {
+      "contain": "contain",
+      "cover": "cover",
+      "fill": "fill",
+      "none": "none"
+    },
+    "brightness": "明るさ：{n}%",
+    "contrast": "コントラスト：{n}%",
+    "grayscale": "グレースケール：{n}%",
+    "clickToExpand": "発表中にクリックで拡大",
+    "popup": "ポップアップテキスト（発表モード）",
+    "popupPlaceholder": "クリックでこのテキストを表示...",
+    "popupPosition": "位置",
+    "popupBelow": "下",
+    "popupCenter": "中央",
+    "popupSide": "横",
+    "popupFontSize": "フォントサイズ"
+  },
+  "opacityPct": "不透明度：{n}%",
+  "cornerRadius": "角の半径：{n}px",
+  "paddingPx": "余白（px）",
+  "timeline": {
+    "tickSpacing": "目盛り間隔",
+    "day": "1 日",
+    "month": "1 か月",
+    "years": {
+      "one": "{count} 年",
+      "other": "{count} 年"
+    },
+    "start": "開始",
+    "startYear": "開始（年）",
+    "end": "終了",
+    "endYear": "終了（年）",
+    "line": "線",
+    "dots": "点",
+    "events": "出来事",
+    "connector": "接続線のオフセット",
+    "removeEvent": "出来事を削除",
+    "year": "年",
+    "label": "ラベル",
+    "description": "説明（任意）",
+    "imageUrl": "画像の URL（任意）",
+    "details": "詳しい説明（展開時に表示）",
+    "addEvent": "+ 出来事を追加"
+  },
+  "media": {
+    "sourceUrl": "ソースの URL",
+    "uploading": "アップロード中…",
+    "controls": "コントロールを表示",
+    "autoplay": "自動再生",
+    "loop": "ループ",
+    "muted": "ミュート"
+  },
+  "video": {
+    "urlPlaceholder": "動画の URL、または下からアップロード",
+    "upload": "↑ MP4 / 動画ファイルをアップロード",
+    "poster": "ポスター画像の URL",
+    "posterPlaceholder": "サムネイルの URL（任意）",
+    "startTime": "開始時間（s）",
+    "endTime": "終了時間（s）",
+    "endPlaceholder": "最後",
+    "speed": "再生速度"
+  },
+  "graph": {
+    "edit": "グラフを編集…",
+    "sliders": "スライド上にスライダー",
+    "lockView": "移動とズームをロック",
+    "hint": "発表中：ドラッグで移動、スクロールでズーム、曲線にポインターを合わせると値を読めます。"
+  },
+  "equation": {
+    "edit": "数式を編集…",
+    "labels": "ラベル",
+    "labelStyle": "ラベルのスタイル",
+    "callout": "吹き出し",
+    "brace": "括弧",
+    "sentence": "文",
+    "whenPresenting": "発表中",
+    "steps": "1 ステップに 1 項",
+    "hover": "ポインター下の項",
+    "both": "両方",
+    "firstTerm": "最初の項の開始ステップ",
+    "hint": "キャンバスにはラベル付きのすべての項が表示されます。ダブルクリックで項を編集します。"
+  },
+  "audio": {
+    "urlPlaceholder": "音声の URL"
+  },
+  "table": {
+    "addRow": "+ 行",
+    "removeRow": "- 行",
+    "addCol": "+ 列",
+    "removeCol": "- 列",
+    "headerRow": "見出し行",
+    "headerBg": "見出しの背景",
+    "border": "罫線",
+    "editCells": "セルを編集"
+  },
+  "drawing": {
+    "title": "描画",
+    "smooth": "自動スムージング",
+    "strokes": {
+      "one": "{count} ストローク",
+      "other": "{count} ストローク"
+    },
+    "clear": "すべてのストロークを消去"
+  },
+  "plugin": {
+    "version": "バージョン {version}",
+    "page": "プラグインのページ",
+    "unavailable": "このバージョンはもう利用できません。",
+    "use": "このデッキで {version} を使う",
+    "update": "このデッキを {version} に更新"
+  },
+  "box": {
+    "title": "ボックス",
+    "fit": "フィット",
+    "fixed": "固定サイズ",
+    "shrink": "文字を縮小",
+    "grow": "ボックスを拡大",
+    "autoTitle": "テキストに合わせてボックスが大きくなります",
+    "shrinkTitle": "ボックスに収まるように文字が小さくなります",
+    "fixedTitle": "ボックスと文字のサイズは変わりません",
+    "shadow": "影",
+    "blur": "ぼかし"
+  },
+  "arrange": {
+    "title": "配置",
+    "rot": "回転",
+    "rotTitle": "回転角（度）",
+    "w": "幅",
+    "h": "高さ",
+    "lock": "要素をロック",
+    "anchorTitle": "グリッドとガイドに吸着する要素上の点",
+    "anchor": "基準点",
+    "anchors": {
+      "ul": "左上",
+      "uc": "中央上",
+      "ur": "右上",
+      "ml": "左中央",
+      "mc": "中央",
+      "mr": "右中央",
+      "ll": "左下",
+      "lc": "中央下",
+      "lr": "右下"
+    },
+    "pin": "スクロール中に固定",
+    "pinHint": "スライドの他の部分がスクロールしても画面に残ります。最初の画面内に置いてください。",
+    "forward": "↑ 前面へ",
+    "backward": "↓ 背面へ"
+  },
+  "slide": {
+    "heading": "スライド {n}",
+    "selectHint": "スライド上のものを選択すると書式を設定できます。",
+    "background": "背景"
+  },
+  "animation": {
+    "entry": "スライドが開いたときの登場アニメーション",
+    "group": {
+      "fade": "フェード",
+      "zoom": "ズーム",
+      "slide": "スライド",
+      "flip": "フリップ",
+      "zoomScale": "ズーム / 拡大縮小",
+      "highlight": "強調",
+      "other": "その他"
+    },
+    "fadeIn": "フェードイン",
+    "fadeOut": "フェードアウト",
+    "fadeUp": "上へフェード",
+    "fadeDown": "下へフェード",
+    "fadeLeft": "左へフェード",
+    "fadeRight": "右へフェード",
+    "zoomIn": "ズームイン",
+    "zoomOut": "ズームアウト",
+    "slideUp": "上へスライド",
+    "slideDown": "下へスライド",
+    "slideLeft": "左へスライド",
+    "slideRight": "右へスライド",
+    "flipX": "X 軸フリップ",
+    "flipY": "Y 軸フリップ",
+    "flipUp": "上へフリップ",
+    "flipDown": "下へフリップ",
+    "grow": "拡大",
+    "shrink": "縮小",
+    "highlightRed": "赤で強調",
+    "highlightGreen": "緑で強調",
+    "highlightBlue": "青で強調",
+    "currentRed": "現在のみ赤",
+    "currentGreen": "現在のみ緑",
+    "currentBlue": "現在のみ青",
+    "strike": "取り消し線",
+    "semiFadeOut": "半透明に",
+    "delay": "遅延（ms）",
+    "duration": "時間（ms）",
+    "appearOnClick": "クリックで表示",
+    "order": "順序",
+    "animation": "アニメーション",
+    "selectHint": "スライド上のものを選択するとアニメーションを設定できます。スライド自体の現れ方は下で設定します。"
+  },
+  "interactions": {
+    "group": "グループ：{name}",
+    "toggle": "切り替え",
+    "targets": "{name} が表示・非表示にするもの",
+    "selectIt": "選択する",
+    "this": "{name}（これ）",
+    "hiddenAtStart": "最初は非表示",
+    "onName": "{label}：{name} 時",
+    "stateOnName": "{label}：{name} 時の状態",
+    "clickName": "名前をクリックすると選択します。",
+    "empty": "このスライドにはまだ他に何もありません。",
+    "title": "インタラクション",
+    "ownClicks": "この要素は自身のクリックとホバーを受け取りますが、他のもののクリックやホバーで表示・非表示にすることはできます。",
+    "onClick": "クリック時",
+    "imageClick": "この画像はクリックすると拡大するか、ポップアップテキストを表示します。別のクリック動作を設定するには、上でそれらをオフにしてください。",
+    "nothing": "なし",
+    "goToSlide": "スライドへ移動",
+    "nextSlide": "次のスライド",
+    "prevSlide": "前のスライド",
+    "visibility": "要素を表示・非表示・変更",
+    "url": "ウェブページを開く",
+    "slideToGo": "移動先のスライド",
+    "slideDeleted": "スライドは削除されました",
+    "chooseSlide": "スライドを選択",
+    "nameClick": "クリック",
+    "nameHover": "ホバー",
+    "webAddress": "ウェブアドレス",
+    "urlHint": "https://、http://、mailto: のアドレスを開きます。",
+    "newTab": "新しいタブで開く",
+    "hoverStyle": "ホバー時のスタイル",
+    "brighten": "明るく",
+    "lift": "浮き上がる",
+    "grow": "拡大",
+    "onHover": "ホバー時",
+    "hoverHint": "ポインターがこれと表示したものから離れると元に戻ります。タッチスクリーンではタップでオン・オフします。",
+    "hoverHintClick": "ポインターがこれと表示したものから離れると元に戻ります。タッチスクリーンでは、クリック動作がない場合はタップでオン・オフします。",
+    "startHidden": "クリックかホバーで表示されるまで非表示",
+    "notShown": "このスライドにはまだこれを表示するものがありません。",
+    "wholeGroup": "グループ全体に適用されます。",
+    "works": "発表中、エクスポートした HTML、共有リンクで動作します。"
+  },
+  "states": {
+    "title": "状態",
+    "toggle": "{name} を切り替え",
+    "unnamed": "状態",
+    "next": "次の状態",
+    "deleted": "状態は削除されました",
+    "addTitle": "状態を追加し、その状態での要素の見た目を記録します",
+    "add": "+ 状態",
+    "recording": "記録中：要素を移動、サイズ変更、回転、色変更してこの状態を変えます。「デフォルト」か Esc で停止します。",
+    "recordingShape": "記録中：要素を移動、サイズ変更、回転、色変更、または形を変えてこの状態を変えます。「デフォルト」か Esc で停止します。",
+    "name": "状態の名前",
+    "takes": "所要時間",
+    "durationLabel": "時間（ミリ秒）",
+    "easing": "イージング",
+    "flipAcross": "左右に反転",
+    "flipOver": "上下に反転",
+    "scale": "拡大率",
+    "shape": "形",
+    "shapeLabel": "この状態での形",
+    "opacityLabel": "この状態での不透明度",
+    "inFront": "最前面に表示",
+    "clear": "変更をクリア",
+    "delete": "状態を削除",
+    "chooseHint": "状態を選ぶと、その状態での要素の見た目を記録できます。クリックやホバーで要素がその状態になります（「クリック時」と「ホバー時」を参照）。",
+    "startsAs": "開始時",
+    "atStep": "ステップ時",
+    "step": "ステップ {step}",
+    "stateAtStep": "ステップ {step} での状態",
+    "removeStepTitle": "このステップを削除",
+    "removeStep": "ステップ {step} を削除",
+    "addStepTitle": "→ キーやクリッカーでスライドのステップが進んだときに状態を変えます",
+    "addStep": "+ ステップ",
+    "stepsHint": "ステップはスライドのフラグメントと一緒に数えます。ステップ 1 は → キーかクリッカーを最初に押したときです。戻ると元に戻ります。",
+    "backface": "裏返している間は見えない（フリップカード用）",
+    "zoomTitle": "「ズーム」状態と、それを切り替えるクリックを追加します",
+    "zoom": "クリックで拡大"
+  },
+  "transition": {
+    "title": "切り替え効果",
+    "autoAnimate": "前のスライドから自動アニメーション",
+    "autoAnimateHint": "隣り合うスライドで同じ ID を持つ要素は、位置の間をモーフィングします。スライドを複製して要素を並べ替え、これを有効にするとモーフィングの切り替え効果を確認できます。",
+    "durationS": "時間（s）",
+    "easing": {
+      "ease": "イーズ",
+      "easeIn": "イーズイン",
+      "easeOut": "イーズアウト",
+      "easeInOut": "イーズインアウト",
+      "linear": "リニア"
+    },
+    "slideTransition": "スライドの切り替え効果",
+    "type": {
+      "fade": "フェード",
+      "slide": "スライド",
+      "convex": "凸面",
+      "concave": "凹面",
+      "zoom": "ズーム",
+      "differentialRotation": "差動回転"
+    },
+    "speed": "速度",
+    "fast": "速い",
+    "slow": "遅い"
+  },
+  "footer": {
+    "title": "フッター",
+    "show": "このスライドにフッターを表示",
+    "pageNumber": "このスライドにページ番号を表示",
+    "sectionPlaceholder": "セクション名（フッターに表示）",
+    "activeSection": "現在のセクション",
+    "noSections": "セクションがありません。下の「フッターのスタイル」で追加してください。",
+    "section": "セクション {n}"
+  },
+  "advanced": {
+    "title": "詳細設定",
+    "hint": "スライドグループ、スクロール、発表時のグリッド、レイアウトグリッド、軸線。"
+  },
+  "slideGroup": {
+    "title": "スライドグループ",
+    "position": "グループ内のスライド {n} / {total}（{total} 枚のスライドで同じページ番号）",
+    "remove": "グループから外す",
+    "ungroupAll": "すべてグループ解除",
+    "hint": "隣り合うスライドとグループにすると、同じページ番号になります。",
+    "withPrev": "前とグループ化",
+    "withNext": "次とグループ化"
+  },
+  "scroll": {
+    "title": "スクロール",
+    "scroll": "スクロール",
+    "down": "↓ 下",
+    "sideways": "→ 横",
+    "canvasWidth": "キャンバスの幅",
+    "canvasHeight": "キャンバスの高さ",
+    "widthPx": "幅（px）",
+    "heightPx": "高さ（px）",
+    "screens": "画面数",
+    "hintDown": "発表中は一度に 1 画面ずつ表示します。マウスホイール、トラックパッド、指で下にスクロールします。矢印キーは通常どおりスライドを切り替えます。PDF と PowerPoint へのエクスポートでは 1 画面が 1 ページになります。",
+    "hintAcross": "発表中は一度に 1 画面ずつ表示します。マウスホイール、トラックパッド、指で横にスクロールします。矢印キーは通常どおりスライドを切り替えます。PDF と PowerPoint へのエクスポートでは 1 画面が 1 ページになります。",
+    "hintOff": "キャンバスを画面より縦長または横長にすると、発表中にこのスライドをスクロールできます。",
+    "offCanvas": {
+      "one": "{count} 個の要素がキャンバスの外にあるため、表示されません。",
+      "other": "{count} 個の要素がキャンバスの外にあるため、表示されません。"
+    }
+  },
+  "presentGrid": {
+    "title": "発表時のグリッド",
+    "defaultOn": "デフォルト：グリッドあり（上部バーで切り替え）",
+    "defaultOff": "デフォルト：グリッドなし（上部バーで切り替え）"
+  },
+  "layoutGrid": {
+    "title": "レイアウトグリッド",
+    "show": "レイアウトグリッドを表示",
+    "columns": "列",
+    "rows": "行",
+    "gutter": "溝（px）",
+    "marginX": "左右の余白（px）",
+    "marginY": "上下の余白（px）",
+    "snap": "列・行に吸着",
+    "presets": "プリセット"
+  },
+  "axisLines": {
+    "title": "軸線",
+    "vertical": "縦",
+    "horizontal": "横",
+    "snap": "吸着",
+    "remove": "軸線を削除",
+    "add": "+ 軸線を追加"
+  },
+  "customCss": {
+    "title": "カスタム CSS",
+    "hint": "このテンプレートから作成したプレゼンテーションのすべてのスライドに、発表時とエクスポート時に適用される CSS です。"
+  }
+}

@@ -2,10 +2,13 @@ import { useState, useRef, useEffect } from 'react'
 import { X, Play, RotateCcw } from 'lucide-react'
 import { libUrl, localizeLibraries } from '../utils/libraries'
 import { revealTheme } from '../utils/themes'
+import { useT } from '../i18n'
 
+// Their names are panels.transition.names.<id>
 const TRANSITIONS = ['none', 'fade', 'slide', 'convex', 'concave', 'zoom', 'differential-rotation']
 
 export default function TransitionPreview({ presentation, fromIndex, onClose, slideW: slideWProp, slideH: slideHProp }) {
+  const t = useT()
   const slideW = slideWProp || presentation.slideWidth || 960
   const slideH = slideHProp || presentation.slideHeight || 540
   const [transition, setTransition] = useState(presentation.transition || 'slide')
@@ -95,18 +98,18 @@ setTimeout(()=>Reveal.next(),800);
     <div className="transition-preview-overlay" onClick={e => { if (e.target === e.currentTarget) onClose() }}>
       <div className="transition-preview-modal">
         <div className="transition-preview-header">
-          <span style={{ fontWeight: 600, fontSize: 14 }}>Transition Preview</span>
-          <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>Slide {fromIndex + 1} → {toIndex + 1}</span>
+          <span style={{ fontWeight: 600, fontSize: 14 }}>{t('panels.transition.title')}</span>
+          <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{t('panels.transition.slides', { from: fromIndex + 1, to: toIndex + 1 })}</span>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginLeft: 'auto' }}>
             <select
               value={transition}
               onChange={e => { setTransition(e.target.value); setKey(k => k + 1) }}
               style={{ background: 'var(--bg-hover)', border: '1px solid var(--border)', color: 'var(--text-primary)', padding: '4px 8px', borderRadius: 4, fontSize: 12, cursor: 'pointer' }}
             >
-              {TRANSITIONS.map(t => <option key={t} value={t}>{t.charAt(0).toUpperCase() + t.slice(1)}</option>)}
+              {TRANSITIONS.map(id => <option key={id} value={id}>{t(`panels.transition.names.${id}`)}</option>)}
             </select>
-            <button className="btn-icon" onClick={() => setKey(k => k + 1)} title="Replay"><RotateCcw size={14} /></button>
-            <button className="btn-icon" onClick={onClose} title="Close"><X size={16} /></button>
+            <button className="btn-icon" onClick={() => setKey(k => k + 1)} title={t('panels.transition.replay')}><RotateCcw size={14} /></button>
+            <button className="btn-icon" onClick={onClose} title={t('common.close')}><X size={16} /></button>
           </div>
         </div>
         <div className="transition-preview-content">
@@ -118,7 +121,7 @@ setTimeout(()=>Reveal.next(),800);
             // never this site's origin
             sandbox="allow-scripts"
             style={{ width: slideW, height: slideH, border: 'none', transform: 'scale(0.6)', transformOrigin: 'top left' }}
-            title="Transition Preview"
+            title={t('panels.transition.title')}
           />
         </div>
       </div>

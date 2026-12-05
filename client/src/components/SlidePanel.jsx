@@ -8,6 +8,7 @@ import { Plus, Copy, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Trash2, ChevronD
 import { withShortcut, matchesShortcut, SHORTCUTS, useShortcuts } from '../utils/shortcuts'
 import { subscribeSnapshots, getSnapshotVersion } from '../utils/embedSnapshots'
 import { subscribeGraphData, graphDataVersion } from '../utils/graphData'
+import { useT } from '../i18n'
 
 // Group flat slides array by column, returning sorted column data
 function buildColumns(slides) {
@@ -28,10 +29,11 @@ function buildColumns(slides) {
 
 // Who else is on a slide, when editing live: a dot in each person's color
 function PresenceDots({ people }) {
+  const t = useT()
   if (!people?.length) return null
-  const names = people.map(p => p.self ? 'You, in another tab' : p.name).join(', ')
+  const names = people.map(p => p.self ? t('panels.slidePanel.youOtherTab') : p.name).join(', ')
   return (
-    <div role="img" aria-label={`Here: ${names}`} title={names}
+    <div role="img" aria-label={t('panels.slidePanel.here', { names })} title={names}
       style={{ position: 'absolute', bottom: 4, right: 4, zIndex: 11, display: 'flex', gap: 2, pointerEvents: 'auto' }}>
       {people.slice(0, 4).map(p => (
         <span key={p.userId} style={{ width: 8, height: 8, borderRadius: '50%', background: p.color, boxShadow: '0 0 0 1.5px rgba(0,0,0,0.6)' }} />
@@ -42,6 +44,7 @@ function PresenceDots({ people }) {
 
 export default function SlidePanel({ slides, currentIndex, onSelect, selectedIds = [], onToggleSelect, onMoveMultiple, onAdd, onAddColumn, onDelete, onDuplicate, onMove, onMoveInColumn, onMoveToColumn, slideW = 960, slideH = 540, referencesSlideIndex = -1, referencesCount = 0, presence = null, globalFont = '', citationLabels = {}, viewSwitch = null, onNewSlideAfter, onDeleteMultiple, onBackground, onChangeLayout, theme = 'black', textStyles = null, themeColors = null, notice = null }) {
   useShortcuts()
+  const t = useT()
   // A graph's thumbnail waits for its data lines' rows (graphData.js)
   useSyncExternalStore(subscribeGraphData, graphDataVersion)
   const [dragOverInfo, setDragOverInfo] = useState(null) // { flatIndex, colNum }
@@ -114,19 +117,19 @@ export default function SlidePanel({ slides, currentIndex, onSelect, selectedIds
     const { index } = menu
     const many = isMultiSelect && selectedIndices.includes(index)
     return (
-      <ContextMenu x={menu.x} y={menu.y} onClose={closeMenu} label="Slide" items={[
-        onNewSlideAfter && { label: 'New slide', shortcut: SHORTCUTS.newSlide, action: () => onNewSlideAfter(index) },
-        { label: 'Duplicate slide', shortcut: SHORTCUTS.duplicate, action: () => onDuplicate(index) },
+      <ContextMenu x={menu.x} y={menu.y} onClose={closeMenu} label={t('panels.slidePanel.slide')} items={[
+        onNewSlideAfter && { label: t('panels.slidePanel.newSlide'), shortcut: SHORTCUTS.newSlide, action: () => onNewSlideAfter(index) },
+        { label: t('panels.slidePanel.duplicateSlide'), shortcut: SHORTCUTS.duplicate, action: () => onDuplicate(index) },
         many
-          ? { label: `Delete ${selectedIndices.length} slides`, shortcut: 'Delete', action: () => onDeleteMultiple?.(selectedIndices), disabled: !onDeleteMultiple || selectedIndices.length >= slides.length }
-          : { label: 'Delete slide', shortcut: 'Delete', action: () => onDelete(index), disabled: slides.length <= 1 },
+          ? { label: t('panels.slidePanel.deleteSlides', { count: selectedIndices.length }), shortcut: 'Delete', action: () => onDeleteMultiple?.(selectedIndices), disabled: !onDeleteMultiple || selectedIndices.length >= slides.length }
+          : { label: t('panels.slidePanel.deleteSlide'), shortcut: 'Delete', action: () => onDelete(index), disabled: slides.length <= 1 },
         '-',
-        onChangeLayout && { label: 'Change layout\u2026', action: () => onChangeLayout(index) },
-        onBackground && { label: 'Background\u2026', action: () => onBackground(index) },
+        onChangeLayout && { label: t('panels.slidePanel.changeLayout'), action: () => onChangeLayout(index) },
+        onBackground && { label: t('panels.slidePanel.background'), action: () => onBackground(index) },
         // Moving to the ends of a deck of columns isn't one place
         !is2D && '-',
-        !is2D && { label: 'Move to start', action: () => onMove(index, 0), disabled: index === 0 },
-        !is2D && { label: 'Move to end', action: () => onMove(index, slides.length - 1), disabled: index === slides.length - 1 },
+        !is2D && { label: t('panels.slidePanel.moveToStart'), action: () => onMove(index, 0), disabled: index === 0 },
+        !is2D && { label: t('panels.slidePanel.moveToEnd'), action: () => onMove(index, slides.length - 1), disabled: index === slides.length - 1 },
       ]} />
     )
   })()
@@ -197,11 +200,11 @@ export default function SlidePanel({ slides, currentIndex, onSelect, selectedIds
   // layout that follows its own (Ctrl+M); ▾ picks a layout
   const newSlideBar = colNum => (
     <div className="new-slide-bar">
-      <button className="add-slide-btn" onClick={() => (onNewSlideAfter ? onNewSlideAfter(currentIndex) : onAdd(colNum))} title={withShortcut('New slide after this one', SHORTCUTS.newSlide)}>
+      <button className="add-slide-btn" onClick={() => (onNewSlideAfter ? onNewSlideAfter(currentIndex) : onAdd(colNum))} title={withShortcut(t('panels.slidePanel.newSlideAfter'), SHORTCUTS.newSlide)}>
         <Plus size={14} />
-        New slide
+        {t('panels.slidePanel.newSlide')}
       </button>
-      <button className="add-slide-btn new-slide-layouts" onClick={() => onAdd(colNum)} title="New slide from a layout" aria-label="New slide from a layout">
+      <button className="add-slide-btn new-slide-layouts" onClick={() => onAdd(colNum)} title={t('panels.slidePanel.newSlideFromLayout')} aria-label={t('panels.slidePanel.newSlideFromLayout')}>
         <ChevronDown size={13} />
       </button>
     </div>
@@ -213,9 +216,9 @@ export default function SlidePanel({ slides, currentIndex, onSelect, selectedIds
       <div className="slide-panel">
         {slideMenu}
         <div className="slide-panel-header">
-          {viewSwitch || <span>Slides</span>}
+          {viewSwitch || <span>{t('panels.slidePanel.slides')}</span>}
           <span style={{ color: isMultiSelect ? 'var(--accent)' : 'var(--text-muted)', fontSize: 11 }}>
-            {isMultiSelect ? `${selectedIndices.length} selected` : slides.length}
+            {isMultiSelect ? t('panels.slidePanel.selected', { count: selectedIndices.length }) : slides.length}
           </span>
         </div>
         {notice}
@@ -270,14 +273,14 @@ export default function SlidePanel({ slides, currentIndex, onSelect, selectedIds
                   {slide.section}
                 </div>
               )}
-              <button className="slide-copy-btn" title="Duplicate slide" onClick={e => { e.stopPropagation(); onDuplicate(index) }}><Copy size={10} /></button>
+              <button className="slide-copy-btn" title={t('panels.slidePanel.duplicateSlide')} onClick={e => { e.stopPropagation(); onDuplicate(index) }}><Copy size={10} /></button>
               <div className="slide-actions">
-                <button className="slide-action-btn" title="Move up" onClick={e => { e.stopPropagation(); onMove(index, index - 1) }} disabled={index === 0}><ArrowUp size={10} /></button>
-                <button className="slide-action-btn" title="Move down" onClick={e => { e.stopPropagation(); onMove(index, index + 1) }} disabled={index === slides.length - 1}><ArrowDown size={10} /></button>
-                <button className="slide-action-btn" title="Delete" onClick={e => { e.stopPropagation(); if (slides.length > 1) onDelete(index) }} style={{ color: slides.length > 1 ? 'white' : 'rgba(255,255,255,0.3)' }}><Trash2 size={10} /></button>
+                <button className="slide-action-btn" title={t('panels.slidePanel.moveUp')} onClick={e => { e.stopPropagation(); onMove(index, index - 1) }} disabled={index === 0}><ArrowUp size={10} /></button>
+                <button className="slide-action-btn" title={t('panels.slidePanel.moveDown')} onClick={e => { e.stopPropagation(); onMove(index, index + 1) }} disabled={index === slides.length - 1}><ArrowDown size={10} /></button>
+                <button className="slide-action-btn" title={t('common.delete')} onClick={e => { e.stopPropagation(); if (slides.length > 1) onDelete(index) }} style={{ color: slides.length > 1 ? 'white' : 'rgba(255,255,255,0.3)' }}><Trash2 size={10} /></button>
               </div>
               {onNewSlideAfter && (
-                <button className="slide-gap-add" title="New slide here" aria-label={`New slide after slide ${index + 1}`}
+                <button className="slide-gap-add" title={t('panels.slidePanel.newSlideHere')} aria-label={t('panels.slidePanel.newSlideAfterN', { n: index + 1 })}
                   draggable={false} onClick={e => { e.stopPropagation(); onNewSlideAfter(index) }}>
                   <Plus size={11} />
                 </button>
@@ -292,14 +295,14 @@ export default function SlidePanel({ slides, currentIndex, onSelect, selectedIds
               style={{ opacity: 0.7, cursor: 'pointer', position: 'relative' }}
             >
               <div className="slide-thumb-number" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                <span style={{ fontSize: 9, background: 'var(--accent)', color: 'white', borderRadius: 3, padding: '0 4px', lineHeight: '14px', fontWeight: 600 }}>REF</span>
+                <span style={{ fontSize: 9, background: 'var(--accent)', color: 'white', borderRadius: 3, padding: '0 4px', lineHeight: '14px', fontWeight: 600 }}>{t('panels.slidePanel.refBadge')}</span>
               </div>
               <div style={{ width: THUMB_W, height: Math.round(THUMB_W * slideH / slideW), background: '#111122', borderRadius: 4, overflow: 'hidden', display: 'flex', flexDirection: 'column', padding: '6px 8px' }}>
-                <div style={{ fontSize: 7, fontWeight: 700, color: 'rgba(255,255,255,0.8)', marginBottom: 3 }}>References</div>
+                <div style={{ fontSize: 7, fontWeight: 700, color: 'rgba(255,255,255,0.8)', marginBottom: 3 }}>{t('panels.slidePanel.references')}</div>
                 {Array.from({ length: Math.min(referencesCount, 5) }, (_, i) => (
                   <div key={i} style={{ height: 3, background: 'rgba(255,255,255,0.15)', borderRadius: 1, marginBottom: 2, width: `${80 - i * 8}%` }} />
                 ))}
-                {referencesCount > 5 && <div style={{ fontSize: 5, color: 'rgba(255,255,255,0.3)' }}>+{referencesCount - 5} more</div>}
+                {referencesCount > 5 && <div style={{ fontSize: 5, color: 'rgba(255,255,255,0.3)' }}>{t('panels.slidePanel.moreRefs', { count: referencesCount - 5 })}</div>}
               </div>
             </div>
           )}
@@ -314,9 +317,9 @@ export default function SlidePanel({ slides, currentIndex, onSelect, selectedIds
     <div className="slide-panel" style={{ width: Math.min(columns.length * (THUMB_W + 28) + 20, 480), maxWidth: '45vw', minWidth: 200 }}>
       {slideMenu}
       <div className="slide-panel-header">
-        {viewSwitch || <span>Slides</span>}
+        {viewSwitch || <span>{t('panels.slidePanel.slides')}</span>}
         <span style={{ color: isMultiSelect ? 'var(--accent)' : 'var(--text-muted)', fontSize: 11 }}>
-          {isMultiSelect ? `${selectedIndices.length} selected` : `${columns.length} col · ${slides.length}`}
+          {isMultiSelect ? t('panels.slidePanel.selected', { count: selectedIndices.length }) : t('panels.slidePanel.columnsCount', { columns: columns.length, slides: slides.length })}
         </span>
       </div>
       {notice}
@@ -335,13 +338,13 @@ export default function SlidePanel({ slides, currentIndex, onSelect, selectedIds
             {/* Column header */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '2px 4px', marginBottom: 4, borderBottom: '1px solid var(--border)' }}>
               <span style={{ fontSize: 9, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600 }}>
-                Col {colDisplayIdx + 1}
+                {t('panels.slidePanel.column', { n: colDisplayIdx + 1 })}
               </span>
               <div style={{ display: 'flex', gap: 1 }}>
                 {colDisplayIdx > 0 && (
                   <button
                     className="slide-action-btn"
-                    title="Move column left"
+                    title={t('panels.slidePanel.moveColumnLeft')}
                     style={{ background: 'transparent', padding: 2, opacity: 0.7 }}
                     onClick={() => {
                       const prevCol = columns[colDisplayIdx - 1]
@@ -361,7 +364,7 @@ export default function SlidePanel({ slides, currentIndex, onSelect, selectedIds
                 {colDisplayIdx < columns.length - 1 && (
                   <button
                     className="slide-action-btn"
-                    title="Move column right"
+                    title={t('panels.slidePanel.moveColumnRight')}
                     style={{ background: 'transparent', padding: 2, opacity: 0.7 }}
                     onClick={() => {
                       const nextCol = columns[colDisplayIdx + 1]
@@ -408,18 +411,18 @@ export default function SlidePanel({ slides, currentIndex, onSelect, selectedIds
                       {slide.section}
                     </div>
                   )}
-                  <button className="slide-copy-btn" title="Duplicate slide" onClick={e => { e.stopPropagation(); onDuplicate(flatIndex) }}><Copy size={9} /></button>
+                  <button className="slide-copy-btn" title={t('panels.slidePanel.duplicateSlide')} onClick={e => { e.stopPropagation(); onDuplicate(flatIndex) }}><Copy size={9} /></button>
 
                   <div className="slide-actions" style={{ flexWrap: 'wrap', maxWidth: 76 }}>
-                    <button className="slide-action-btn" title="Move up in column" onClick={e => { e.stopPropagation(); onMoveInColumn(flatIndex, -1) }} disabled={rowIdx === 0}><ArrowUp size={9} /></button>
-                    <button className="slide-action-btn" title="Move down in column" onClick={e => { e.stopPropagation(); onMoveInColumn(flatIndex, 1) }} disabled={rowIdx === items.length - 1}><ArrowDown size={9} /></button>
+                    <button className="slide-action-btn" title={t('panels.slidePanel.moveUpInColumn')} onClick={e => { e.stopPropagation(); onMoveInColumn(flatIndex, -1) }} disabled={rowIdx === 0}><ArrowUp size={9} /></button>
+                    <button className="slide-action-btn" title={t('panels.slidePanel.moveDownInColumn')} onClick={e => { e.stopPropagation(); onMoveInColumn(flatIndex, 1) }} disabled={rowIdx === items.length - 1}><ArrowDown size={9} /></button>
                     {colDisplayIdx > 0 && (
-                      <button className="slide-action-btn" title="Move to previous column" onClick={e => { e.stopPropagation(); onMoveToColumn(flatIndex, columns[colDisplayIdx - 1].colNum) }}><ArrowLeft size={9} /></button>
+                      <button className="slide-action-btn" title={t('panels.slidePanel.moveToPrevColumn')} onClick={e => { e.stopPropagation(); onMoveToColumn(flatIndex, columns[colDisplayIdx - 1].colNum) }}><ArrowLeft size={9} /></button>
                     )}
                     {colDisplayIdx < columns.length - 1 && (
-                      <button className="slide-action-btn" title="Move to next column" onClick={e => { e.stopPropagation(); onMoveToColumn(flatIndex, columns[colDisplayIdx + 1].colNum) }}><ArrowRight size={9} /></button>
+                      <button className="slide-action-btn" title={t('panels.slidePanel.moveToNextColumn')} onClick={e => { e.stopPropagation(); onMoveToColumn(flatIndex, columns[colDisplayIdx + 1].colNum) }}><ArrowRight size={9} /></button>
                     )}
-                    <button className="slide-action-btn" title="Delete" onClick={e => { e.stopPropagation(); if (slides.length > 1) onDelete(flatIndex) }} style={{ color: slides.length > 1 ? 'white' : 'rgba(255,255,255,0.3)' }}><Trash2 size={9} /></button>
+                    <button className="slide-action-btn" title={t('common.delete')} onClick={e => { e.stopPropagation(); if (slides.length > 1) onDelete(flatIndex) }} style={{ color: slides.length > 1 ? 'white' : 'rgba(255,255,255,0.3)' }}><Trash2 size={9} /></button>
                   </div>
                 </div>
               ))}
@@ -432,7 +435,7 @@ export default function SlidePanel({ slides, currentIndex, onSelect, selectedIds
               onClick={() => onAdd(colNum)}
             >
               <Plus size={10} />
-              Add
+              {t('common.add')}
             </button>
           </div>
         ))}
@@ -443,10 +446,10 @@ export default function SlidePanel({ slides, currentIndex, onSelect, selectedIds
             className="add-slide-btn"
             style={{ fontSize: 10, padding: '6px 5px', width: 38, flexDirection: 'column', gap: 2 }}
             onClick={onAddColumn}
-            title="Add a new column"
+            title={t('panels.slidePanel.addColumn')}
           >
             <Plus size={10} />
-            <span style={{ writingMode: 'vertical-lr', transform: 'rotate(180deg)', fontSize: 9 }}>Col</span>
+            <span style={{ writingMode: 'vertical-lr', transform: 'rotate(180deg)', fontSize: 9 }}>{t('panels.slidePanel.col')}</span>
           </button>
         </div>
       </div>

@@ -1,0 +1,485 @@
+{
+  "_review": [
+    "*"
+  ],
+  "slidePanel": {
+    "youOtherTab": "Você, em outra aba",
+    "here": "Aqui: {names}",
+    "slide": "Slide",
+    "newSlide": "Novo slide",
+    "duplicateSlide": "Duplicar slide",
+    "deleteSlides": "Excluir {count} slides",
+    "deleteSlide": "Excluir slide",
+    "changeLayout": "Mudar layout…",
+    "background": "Fundo…",
+    "moveToStart": "Mover para o início",
+    "moveToEnd": "Mover para o fim",
+    "newSlideAfter": "Novo slide depois deste",
+    "newSlideFromLayout": "Novo slide de um layout",
+    "slides": "Slides",
+    "selected": "{count} selecionados",
+    "columnsCount": "{columns} col · {slides}",
+    "moveUp": "Mover para cima",
+    "moveDown": "Mover para baixo",
+    "newSlideHere": "Novo slide aqui",
+    "newSlideAfterN": "Novo slide depois do slide {n}",
+    "refBadge": "REF",
+    "references": "Referências",
+    "moreRefs": "+{count} mais",
+    "column": "Col {n}",
+    "moveColumnLeft": "Mover coluna para a esquerda",
+    "moveColumnRight": "Mover coluna para a direita",
+    "moveUpInColumn": "Mover para cima na coluna",
+    "moveDownInColumn": "Mover para baixo na coluna",
+    "moveToPrevColumn": "Mover para a coluna anterior",
+    "moveToNextColumn": "Mover para a próxima coluna",
+    "addColumn": "Adicionar uma nova coluna",
+    "col": "Col"
+  },
+  "outline": {
+    "keepOneSlide": "Uma apresentação mantém pelo menos um slide",
+    "slideNotBlank": "Este slide tem conteúdo, então o roteiro o mantém. Exclua-o em Slides.",
+    "panelShows": "O painel esquerdo mostra",
+    "slides": "Slides",
+    "outline": "Roteiro",
+    "titleHint": "O título do slide: altere-o no slide",
+    "untitled": "Slide sem título",
+    "minutesFor": "Minutos para o slide {n}",
+    "plannedOf": "min planejados de",
+    "talkLength": "Duração da palestra em minutos",
+    "talkLengthHint": "A duração da palestra, que o cronômetro do rodapé também usa",
+    "min": "min",
+    "over": "{time} a mais",
+    "toSpare": "{time} de folga",
+    "seeRuns": "Ver os ensaios",
+    "lastPractice": "Último ensaio",
+    "onTime": "no tempo",
+    "sectionMinutes": "{section}: {minutes} min",
+    "noSection": "Sem seção",
+    "refsHint": "Gerado a partir das citações da apresentação",
+    "references": "Referências · {count}",
+    "slideLabel": "Slide {n}: {title}",
+    "noSectionName": "Sem seção · dê um nome",
+    "sectionName": "Nome da seção",
+    "addNote": "Adicionar nota",
+    "note": "Nota",
+    "section": "Seção",
+    "practicedHint": "Tempo neste slide no último ensaio",
+    "minutes": "{minutes} min",
+    "help": "As notas aqui ficam no roteiro: nunca alteram os slides.",
+    "keys": "<enter>Enter</enter> nova nota · <tab>Tab</tab> <shiftTab>⇧Tab</shiftTab> nível ·",
+    "howToUse": "Como usar"
+  },
+  "notes": {
+    "clickToAdd": "Clique para adicionar notas do apresentador",
+    "resize": "Redimensionar as notas do apresentador",
+    "forSlide": "Notas do apresentador do slide {n}",
+    "placeholder": "Notas do apresentador: só você as vê, no modo apresentador"
+  },
+  "layoutPicker": {
+    "typographicSystems": "Sistemas tipográficos"
+  },
+  "placeholders": {
+    "title": "Clique para adicionar um título",
+    "subtitle": "Clique para adicionar um subtítulo",
+    "body": "Clique para adicionar texto"
+  },
+  "canvas": {
+    "edit": {
+      "text": "Editar texto",
+      "html": "Editar HTML",
+      "code": "Editar código",
+      "latex": "Editar LaTeX",
+      "graph": "Editar gráfico",
+      "equation": "Editar equação",
+      "circuit": "Editar circuito",
+      "construction": "Editar construção",
+      "sketch": "Editar sketch",
+      "diagram": "Editar diagrama",
+      "chart": "Editar gráfico",
+      "score": "Editar partitura",
+      "viewer": "Editar visualizador"
+    },
+    "screen": "tela {n}",
+    "pinned": "FIXO",
+    "scroll": "ROLAGEM",
+    "morph": "MORPH",
+    "verticalGuide": "Guia vertical x={position} — arraste para mover, clique duas vezes para excluir",
+    "horizontalGuide": "Guia horizontal y={position} — arraste para mover, clique duas vezes para excluir",
+    "axisX": "Eixo x={position} — arraste para mover, clique duas vezes para excluir",
+    "axisY": "Eixo y={position} — arraste para mover, clique duas vezes para excluir",
+    "dropHint": "Solte uma imagem ou figura aqui",
+    "element": "Elemento",
+    "slide": "Slide",
+    "menu": {
+      "cut": "Recortar",
+      "paste": "Colar",
+      "crop": "Cortar",
+      "resetCrop": "Desfazer corte",
+      "editFigureLayers": "Editar camadas da figura…",
+      "replaceImage": "Substituir imagem…",
+      "copyUrl": "Copiar URL",
+      "bringToFront": "Trazer para a frente",
+      "bringForward": "Avançar",
+      "sendBackward": "Recuar",
+      "sendToBack": "Enviar para trás",
+      "group": "Agrupar",
+      "ungroup": "Desagrupar",
+      "unlock": "Desbloquear",
+      "lock": "Bloquear",
+      "selectAll": "Selecionar tudo",
+      "changeLayout": "Mudar layout…",
+      "background": "Fundo…",
+      "grid": "Grade",
+      "rulers": "Réguas"
+    },
+    "frames": {
+      "graph": "Gráfico",
+      "html": "HTML incorporado",
+      "p5": "Sketch p5.js",
+      "model": "Modelo 3D",
+      "molecule": "Molécula",
+      "latex": "LaTeX / TikZ"
+    },
+    "edgeModeHint": "Use Enter para novas linhas no modo borda",
+    "tiltHint": "Arraste para inclinar · giro {turn}°, inclinação {lean}° · {keys} ao terminar",
+    "applyCrop": "Aplicar",
+    "remote": {
+      "youOtherTab": "Você (outra aba)",
+      "ai": "{name} (IA)",
+      "youEditing": "Você está editando em outra aba",
+      "editing": "{name} está editando"
+    },
+    "badges": {
+      "slide": "Slide",
+      "next": "Próximo",
+      "back": "Voltar",
+      "web": "Web",
+      "showHide": "Mostrar/ocultar",
+      "change": "Mudar",
+      "hover": "Passar",
+      "states": {
+        "one": "{count} estado",
+        "other": "{count} estados"
+      },
+      "hidden": "Oculto",
+      "group": "Grupo"
+    }
+  },
+  "gettingStarted": {
+    "title": "Primeiros passos",
+    "count": "{done} de {total}",
+    "closeTitle": "Fechar a lista (Ajuda a traz de volta)",
+    "close": "Fechar a lista",
+    "allSet": "Tudo pronto. Ajuda › Pesquisar nos menus encontra o resto.",
+    "stepDone": "{step}, concluído",
+    "steps": {
+      "theme": "Escolha um tema",
+      "slide": "Adicione um slide",
+      "image": "Adicione uma imagem",
+      "notes": "Adicione notas do apresentador",
+      "present": "Apresente"
+    }
+  },
+  "errorBoundary": {
+    "unknown": "Erro desconhecido",
+    "title": "Algo quebrou",
+    "body": "O Parallax encontrou um erro do qual não conseguiu se recuperar. Suas últimas alterações salvas estão seguras; recarregar costuma resolver.",
+    "report": "Relatar este problema",
+    "reload": "Recarregar"
+  },
+  "themeColors": {
+    "labels": {
+      "background": "Página",
+      "text": "Texto",
+      "heading": "Títulos",
+      "link": "Links",
+      "accent": "Destaque"
+    },
+    "hints": {
+      "accent": "Para o CSS do tema: --px-accent"
+    },
+    "backToTheme": "{name} de volta à cor do tema",
+    "themesColor": "A cor do tema",
+    "reset": "Redefinir a cor {name}"
+  },
+  "themeCss": {
+    "intro": "Uma folha de estilos para os slides desta apresentação, no editor e ao apresentar. As regras valem só dentro dos slides.",
+    "label": "CSS do tema",
+    "characters": "{length} / {max} caracteres",
+    "example": "Começar de um exemplo",
+    "leftOut": "Omitido",
+    "line": "Linha {n}: ",
+    "targets": "O que uma regra pode afetar",
+    "hooks": {
+      "slide": "todo slide",
+      "layout": "o layout de um slide: title, title-content, section-header, two-column…",
+      "text": "toda caixa de texto",
+      "placeholder": "o título, subtítulo ou corpo de um layout",
+      "colors": "as cores do slide",
+      "sizes": "os tamanhos da aba Texto"
+    }
+  },
+  "fonts": {
+    "uploadedFile": "Arquivo enviado",
+    "sharedBy": " · compartilhada por {name}",
+    "share": "Compartilhar {name} com a equipe",
+    "removeFont": "Remover fonte",
+    "remove": "Remover {name}",
+    "mine": "Minhas fontes ({count})",
+    "noneYet": "Nenhuma fonte personalizada adicionada ainda.",
+    "team": "Fontes da equipe ({count})",
+    "shareHint": "Compartilhe uma das suas fontes com a equipe para usá-la em todas as apresentações da equipe.",
+    "teamNone": "A equipe ainda não compartilhou nenhuma fonte."
+  },
+  "textStyles": {
+    "sizes": {
+      "h1Size": {
+        "label": "Título 1",
+        "hint": "Cabeçalhos de seção"
+      },
+      "h2Size": {
+        "label": "Título 2",
+        "hint": "Títulos dos slides"
+      },
+      "h3Size": {
+        "label": "Título 3",
+        "hint": "Títulos de colunas"
+      },
+      "bodySize": {
+        "label": "Corpo do texto",
+        "hint": "Parágrafos, listas"
+      }
+    },
+    "weights": {
+      "400": "Regular",
+      "500": "Médio",
+      "600": "Seminegrito",
+      "700": "Negrito",
+      "800": "Extranegrito",
+      "900": "Black"
+    },
+    "backToDefault": "{name} de volta ao tamanho padrão",
+    "defaultSize": "O tamanho padrão",
+    "resetSize": "Redefinir o tamanho de {name}",
+    "specimen": {
+      "h1": "Título 1",
+      "h2": "Título do slide",
+      "h3": "Título 3",
+      "body": "Corpo do texto"
+    },
+    "intro": "O tamanho e a fonte do texto de todos os slides. Um texto ao qual você deu tamanho ou fonte próprios os mantém.",
+    "sizesHeading": "Tamanhos",
+    "fontsHeading": "Fontes",
+    "bodyText": "Corpo do texto",
+    "defaultFont": "Padrão ({font})",
+    "headings": "Títulos",
+    "sameAsBody": "Igual ao corpo do texto",
+    "headingWeight": "Peso dos títulos",
+    "weightDefault": "{name} (padrão)",
+    "reset": "Redefinir tamanhos e fonte dos títulos"
+  },
+  "background": {
+    "uploadFailed": "O envio falhou: {message}",
+    "label": "Fundo",
+    "types": {
+      "color": "Cor",
+      "gradient": "Gradiente",
+      "image": "Imagem",
+      "none": "Nenhum"
+    },
+    "color": "Cor de fundo",
+    "gradient": "Gradiente {n}",
+    "uploading": "Enviando…",
+    "uploadImage": "Enviar imagem",
+    "cover": "Cobrir",
+    "contain": "Conter",
+    "stretch": "Esticar",
+    "position": "Posição",
+    "none": "Sem fundo próprio: aparece a página do tema {theme}."
+  },
+  "themeLibrary": {
+    "nameForTeam": "Dê um nome a este tema para a equipe",
+    "name": "Dê um nome a este tema",
+    "useNewest": {
+      "team": "Usar o “{name}” mais recente da biblioteca da equipe? Ele substitui as cores, fontes, estilos de texto e a folha de estilos desta apresentação.",
+      "own": "Usar o “{name}” mais recente da sua biblioteca? Ele substitui as cores, fontes, estilos de texto e a folha de estilos desta apresentação."
+    },
+    "confirmDelete": {
+      "team": "Excluir “{name}” da biblioteca da equipe? As apresentações que o usam mantêm sua cópia.",
+      "own": "Excluir “{name}” da sua biblioteca? As apresentações que o usam mantêm sua cópia."
+    },
+    "useBy": "Usar “{name}” nesta apresentação (salvo por {creator})",
+    "use": "Usar “{name}” nesta apresentação",
+    "inThisDeck": "Nesta apresentação",
+    "copyToTeamTitle": "Copiar “{name}” para os temas da equipe",
+    "copyToTeam": "Copiar {name} para a equipe",
+    "exportTitle": "Exportar “{name}”",
+    "export": "Exportar {name}",
+    "deleteTitle": "Excluir “{name}”",
+    "delete": "Excluir {name}",
+    "mine": "Meus temas",
+    "saveAsTitle": "Salvar o visual desta apresentação como tema",
+    "saveAs": "Salvar como tema",
+    "importTitle": "Importar um tema de um arquivo .json",
+    "import": "Importar tema",
+    "exportDeckTitle": "Exportar o visual desta apresentação como arquivo .json",
+    "exportDeck": "Exportar o tema desta apresentação",
+    "changed": {
+      "team": "“{name}” mudou na biblioteca da equipe.",
+      "own": "“{name}” mudou na sua biblioteca."
+    },
+    "update": "Atualizar",
+    "saveChanges": "Salvar alterações em “{name}”",
+    "empty": "Salve o visual desta apresentação, com cores, fontes, estilos de texto e CSS, para usá-lo nas suas outras apresentações.",
+    "team": "Temas da equipe",
+    "saveToTeamTitle": "Salvar o visual desta apresentação nos temas da equipe",
+    "saveToTeam": "Salvar nos temas da equipe",
+    "teamHint": "Os temas salvos aqui são para todos da equipe.",
+    "teamNone": "A equipe ainda não salvou nenhum tema."
+  },
+  "diff": {
+    "status": {
+      "added": "adicionado",
+      "removed": "removido",
+      "modified": "modificado",
+      "unchanged": "inalterado",
+      "moved": "movido",
+      "resized": "redimensionado",
+      "content-changed": "conteúdo alterado",
+      "style-changed": "estilo alterado"
+    },
+    "element": "elemento",
+    "title": "Diferenças entre versões",
+    "summaryAdded": "+{count} adicionados",
+    "summaryRemoved": "-{count} removidos",
+    "summaryModified": "{count} modificados",
+    "slide": "Slide {n}",
+    "elementsChanged": {
+      "one": "{count} elemento alterado",
+      "other": "{count} elementos alterados"
+    },
+    "newSlide": "Novo slide",
+    "deleted": "Excluído",
+    "noSlides": "Nenhum slide para comparar",
+    "wasAdded": {
+      "one": "Este slide foi adicionado. Ele tem {count} elemento.",
+      "other": "Este slide foi adicionado. Ele tem {count} elementos."
+    },
+    "wasRemoved": {
+      "one": "Este slide foi removido. Ele tinha {count} elemento.",
+      "other": "Este slide foi removido. Ele tinha {count} elementos."
+    },
+    "noChanges": "Nenhuma alteração detectada neste slide.",
+    "slideProperties": "Propriedades do slide",
+    "elementChanges": "Alterações de elementos ({count})",
+    "selectSlide": "Selecione um slide para ver as alterações",
+    "changes": {
+      "none": "(nenhum)",
+      "removed": "(removido)",
+      "content": "conteúdo alterado ({from} → {to} caracteres)",
+      "background": "Fundo alterado",
+      "notes": "Notas do apresentador alteradas",
+      "outlineNotes": "Notas do roteiro alteradas",
+      "transition": "Transição: {from} → {to}",
+      "default": "padrão",
+      "section": "Seção: \"{from}\" → \"{to}\"",
+      "oneScreen": "uma tela",
+      "canvasHeight": "Altura do canvas: {from} → {to}",
+      "canvasWidth": "Largura do canvas: {from} → {to}"
+    }
+  },
+  "timeline": {
+    "types": {
+      "graph": "Gráfico",
+      "equation": "Equação",
+      "feynman": "Diagrama de Feynman",
+      "circuit": "Diagrama de circuito",
+      "logic": "Diagrama lógico",
+      "freebody": "Diagrama de corpo livre",
+      "venn": "Diagrama de Venn",
+      "timing": "Diagrama de tempo",
+      "gantt": "Gráfico de Gantt",
+      "music": "Partitura",
+      "imageviewer": "Visualizador de imagem",
+      "raydiagram": "Diagrama de raios",
+      "geometry": "Geometria",
+      "periodic": "Tabela periódica",
+      "harmonics": "Harmônicos esféricos",
+      "audio": "Áudio",
+      "table": "Tabela",
+      "image": "Imagem",
+      "html": "HTML incorporado",
+      "video": "Vídeo",
+      "text": "Texto",
+      "shape": "Forma",
+      "code": "Código ({language})",
+      "model": "Modelo 3D",
+      "molecule": "Molécula",
+      "chart": {
+        "pie": "Gráfico de pizza",
+        "line": "Gráfico de linhas",
+        "waterfall": "Gráfico de cascata",
+        "bar": "Gráfico de barras"
+      },
+      "pollQuestion": "Enquete: {question}",
+      "poll": "Enquete"
+    },
+    "animations": {
+      "fade-in": "Surgir",
+      "fade-out": "Sumir",
+      "fade-up": "Surgir para cima",
+      "fade-down": "Surgir para baixo",
+      "fade-left": "Surgir à esquerda",
+      "fade-right": "Surgir à direita",
+      "grow": "Crescer",
+      "shrink": "Encolher",
+      "zoom-in": "Aproximar",
+      "slide-up": "Deslizar para cima",
+      "slide-down": "Deslizar para baixo",
+      "slide-left": "Deslizar à esquerda",
+      "slide-right": "Deslizar à direita",
+      "flip-up": "Virar para cima",
+      "flip-down": "Virar para baixo",
+      "highlight-red": "Destacar em vermelho",
+      "highlight-green": "Destacar em verde",
+      "highlight-blue": "Destacar em azul",
+      "highlight-current-red": "Atual em vermelho",
+      "highlight-current-green": "Atual em verde",
+      "highlight-current-blue": "Atual em azul",
+      "strike": "Riscar",
+      "semi-fade-out": "Esmaecer parcialmente"
+    },
+    "title": "Linha do tempo da animação",
+    "animatedCount": {
+      "one": "{count} elemento animado",
+      "other": "{count} elementos animados"
+    },
+    "close": "Fechar a linha do tempo",
+    "initial": "Inicial",
+    "more": "+{count} mais",
+    "step": "Etapa {n}",
+    "state": "Estado",
+    "stateHint": "Muda de estado nesta etapa (definido em Estados, no painel de propriedades)",
+    "element": "Elemento",
+    "dropNewStep": "Solte aqui para uma nova etapa"
+  },
+  "transition": {
+    "title": "Pré-visualização da transição",
+    "slides": "Slide {from} → {to}",
+    "replay": "Repetir",
+    "names": {
+      "none": "Nenhuma",
+      "fade": "Esmaecer",
+      "slide": "Deslizar",
+      "convex": "Convexa",
+      "concave": "Côncava",
+      "zoom": "Zoom",
+      "differential-rotation": "Rotação diferencial"
+    }
+  },
+  "thumbnail": {
+    "scrollsSideways": "Rola para o lado",
+    "scrollsDown": "Rola para baixo"
+  }
+}

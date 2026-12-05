@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { Search, Replace, X, ChevronUp, ChevronDown, CaseSensitive } from 'lucide-react'
+import { useT } from '../i18n'
 
 function stripHtml(html) {
   const doc = new DOMParser().parseFromString(html || '', 'text/html')
@@ -30,6 +31,7 @@ export default function FindReplaceBar({ presentation, onUpdatePresentation, cur
   const [showReplace, setShowReplace] = useState(false)
   const [currentMatchIdx, setCurrentMatchIdx] = useState(0)
   const searchRef = useRef(null)
+  const t = useT()
 
   useEffect(() => {
     searchRef.current?.focus()
@@ -120,7 +122,7 @@ export default function FindReplaceBar({ presentation, onUpdatePresentation, cur
           type="text"
           value={searchTerm}
           onChange={e => { setSearchTerm(e.target.value); setCurrentMatchIdx(0) }}
-          placeholder="Find..."
+          placeholder={t('toolbar.find.findPlaceholder')}
           className="find-input"
           onKeyDown={e => {
             if (e.key === 'Enter') { e.shiftKey ? handlePrev() : handleNext() }
@@ -128,15 +130,15 @@ export default function FindReplaceBar({ presentation, onUpdatePresentation, cur
           }}
         />
         <span className="find-count">{matches.length > 0 ? `${currentMatchIdx + 1}/${matches.length}` : '0'}</span>
-        <button className={`btn-icon find-btn ${matchCase ? 'active' : ''}`} onClick={() => setMatchCase(v => !v)} title="Match case">
+        <button className={`btn-icon find-btn ${matchCase ? 'active' : ''}`} onClick={() => setMatchCase(v => !v)} title={t('toolbar.find.matchCase')}>
           <CaseSensitive size={14} />
         </button>
-        <button className="btn-icon find-btn" onClick={handlePrev} title="Previous"><ChevronUp size={14} /></button>
-        <button className="btn-icon find-btn" onClick={handleNext} title="Next"><ChevronDown size={14} /></button>
-        <button className={`btn-icon find-btn ${showReplace ? 'active' : ''}`} onClick={() => setShowReplace(v => !v)} title="Toggle replace">
+        <button className="btn-icon find-btn" onClick={handlePrev} title={t('common.previous')}><ChevronUp size={14} /></button>
+        <button className="btn-icon find-btn" onClick={handleNext} title={t('common.next')}><ChevronDown size={14} /></button>
+        <button className={`btn-icon find-btn ${showReplace ? 'active' : ''}`} onClick={() => setShowReplace(v => !v)} title={t('toolbar.find.toggleReplace')}>
           <Replace size={14} />
         </button>
-        <button className="btn-icon find-btn" onClick={onClose} title="Close (Esc)">
+        <button className="btn-icon find-btn" onClick={onClose} title={t('toolbar.find.closeKeys', { keys: 'Esc' })}>
           <X size={14} />
         </button>
       </div>
@@ -147,12 +149,12 @@ export default function FindReplaceBar({ presentation, onUpdatePresentation, cur
             type="text"
             value={replaceTerm}
             onChange={e => setReplaceTerm(e.target.value)}
-            placeholder="Replace..."
+            placeholder={t('toolbar.find.replacePlaceholder')}
             className="find-input"
             onKeyDown={e => { if (e.key === 'Enter') handleReplace() }}
           />
-          <button className="btn btn-secondary find-action-btn" onClick={handleReplace} disabled={!matches.length}>Replace</button>
-          <button className="btn btn-secondary find-action-btn" onClick={handleReplaceAll} disabled={!matches.length}>All</button>
+          <button className="btn btn-secondary find-action-btn" onClick={handleReplace} disabled={!matches.length}>{t('toolbar.find.replace')}</button>
+          <button className="btn btn-secondary find-action-btn" onClick={handleReplaceAll} disabled={!matches.length}>{t('common.all')}</button>
         </div>
       )}
     </div>

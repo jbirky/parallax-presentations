@@ -1,0 +1,485 @@
+{
+  "_review": [
+    "*"
+  ],
+  "slidePanel": {
+    "youOtherTab": "あなた（別のタブ）",
+    "here": "ここにいる人：{names}",
+    "slide": "スライド",
+    "newSlide": "新しいスライド",
+    "duplicateSlide": "スライドを複製",
+    "deleteSlides": "{count} 枚のスライドを削除",
+    "deleteSlide": "スライドを削除",
+    "changeLayout": "レイアウトを変更…",
+    "background": "背景…",
+    "moveToStart": "先頭へ移動",
+    "moveToEnd": "末尾へ移動",
+    "newSlideAfter": "このスライドの後に新しいスライド",
+    "newSlideFromLayout": "レイアウトから新しいスライド",
+    "slides": "スライド",
+    "selected": "{count} 枚選択中",
+    "columnsCount": "{columns} 列 · {slides}",
+    "moveUp": "上へ移動",
+    "moveDown": "下へ移動",
+    "newSlideHere": "ここに新しいスライド",
+    "newSlideAfterN": "スライド {n} の後に新しいスライド",
+    "refBadge": "文献",
+    "references": "参考文献",
+    "moreRefs": "他 {count} 件",
+    "column": "列 {n}",
+    "moveColumnLeft": "列を左へ移動",
+    "moveColumnRight": "列を右へ移動",
+    "moveUpInColumn": "列内で上へ移動",
+    "moveDownInColumn": "列内で下へ移動",
+    "moveToPrevColumn": "前の列へ移動",
+    "moveToNextColumn": "次の列へ移動",
+    "addColumn": "新しい列を追加",
+    "col": "列"
+  },
+  "outline": {
+    "keepOneSlide": "デッキには少なくとも 1 枚のスライドが必要です",
+    "slideNotBlank": "このスライドには内容があるため、構成からは削除されません。「スライド」で削除してください。",
+    "panelShows": "左パネルの表示",
+    "slides": "スライド",
+    "outline": "構成",
+    "titleHint": "スライドのタイトル：スライド上で変更します",
+    "untitled": "無題のスライド",
+    "minutesFor": "スライド {n} の時間（分）",
+    "plannedOf": "分を予定 /",
+    "talkLength": "発表の長さ（分）",
+    "talkLengthHint": "発表の長さ。フッターのタイマーでも使われます",
+    "min": "分",
+    "over": "{time} 超過",
+    "toSpare": "{time} の余裕",
+    "seeRuns": "リハーサル記録を見る",
+    "lastPractice": "前回のリハーサル",
+    "onTime": "時間どおり",
+    "sectionMinutes": "{section}：{minutes} 分",
+    "noSection": "セクションなし",
+    "refsHint": "デッキの引用から作成",
+    "references": "参考文献 · {count}",
+    "slideLabel": "スライド {n}：{title}",
+    "noSectionName": "セクションなし · 名前を付ける",
+    "sectionName": "セクション名",
+    "addNote": "メモを追加",
+    "note": "メモ",
+    "section": "セクション",
+    "practicedHint": "前回のリハーサルでこのスライドにかけた時間",
+    "minutes": "{minutes} 分",
+    "help": "ここのメモは構成の中だけに残り、スライドを変えることはありません。",
+    "keys": "<enter>Enter</enter> 新しいメモ · <tab>Tab</tab> <shiftTab>⇧Tab</shiftTab> 階層 ·",
+    "howToUse": "使い方"
+  },
+  "notes": {
+    "clickToAdd": "クリックして発表者ノートを追加",
+    "resize": "発表者ノートのサイズを変更",
+    "forSlide": "スライド {n} の発表者ノート",
+    "placeholder": "発表者ノート：発表者モードであなただけに表示されます"
+  },
+  "layoutPicker": {
+    "typographicSystems": "タイポグラフィック・システム"
+  },
+  "placeholders": {
+    "title": "クリックしてタイトルを追加",
+    "subtitle": "クリックしてサブタイトルを追加",
+    "body": "クリックしてテキストを追加"
+  },
+  "canvas": {
+    "edit": {
+      "text": "テキストを編集",
+      "html": "HTML を編集",
+      "code": "コードを編集",
+      "latex": "LaTeX を編集",
+      "graph": "グラフを編集",
+      "equation": "数式を編集",
+      "circuit": "回路を編集",
+      "construction": "作図を編集",
+      "sketch": "スケッチを編集",
+      "diagram": "図を編集",
+      "chart": "チャートを編集",
+      "score": "楽譜を編集",
+      "viewer": "ビューアーを編集"
+    },
+    "screen": "画面 {n}",
+    "pinned": "固定",
+    "scroll": "スクロール",
+    "morph": "モーフ",
+    "verticalGuide": "垂直ガイド x={position} — ドラッグで移動、ダブルクリックで削除",
+    "horizontalGuide": "水平ガイド y={position} — ドラッグで移動、ダブルクリックで削除",
+    "axisX": "軸線 x={position} — ドラッグで移動、ダブルクリックで削除",
+    "axisY": "軸線 y={position} — ドラッグで移動、ダブルクリックで削除",
+    "dropHint": "画像や図をここにドロップ",
+    "element": "要素",
+    "slide": "スライド",
+    "menu": {
+      "cut": "切り取り",
+      "paste": "貼り付け",
+      "crop": "トリミング",
+      "resetCrop": "トリミングをリセット",
+      "editFigureLayers": "図のレイヤーを編集…",
+      "replaceImage": "画像を置き換え…",
+      "copyUrl": "URL をコピー",
+      "bringToFront": "最前面へ移動",
+      "bringForward": "前面へ移動",
+      "sendBackward": "背面へ移動",
+      "sendToBack": "最背面へ移動",
+      "group": "グループ化",
+      "ungroup": "グループ解除",
+      "unlock": "ロック解除",
+      "lock": "ロック",
+      "selectAll": "すべて選択",
+      "changeLayout": "レイアウトを変更…",
+      "background": "背景…",
+      "grid": "グリッド",
+      "rulers": "ルーラー"
+    },
+    "frames": {
+      "graph": "グラフ",
+      "html": "HTML 埋め込み",
+      "p5": "p5.js スケッチ",
+      "model": "3D モデル",
+      "molecule": "分子",
+      "latex": "LaTeX / TikZ"
+    },
+    "edgeModeHint": "辺モードでは Enter で改行します",
+    "tiltHint": "ドラッグで傾ける · 回転 {turn}°、傾き {lean}° · 終わったら {keys}",
+    "applyCrop": "適用",
+    "remote": {
+      "youOtherTab": "あなた（別のタブ）",
+      "ai": "{name}（AI）",
+      "youEditing": "別のタブで編集中です",
+      "editing": "{name} さんが編集中"
+    },
+    "badges": {
+      "slide": "スライド",
+      "next": "次へ",
+      "back": "戻る",
+      "web": "Web",
+      "showHide": "表示/非表示",
+      "change": "変更",
+      "hover": "ホバー",
+      "states": {
+        "one": "状態 {count} 個",
+        "other": "状態 {count} 個"
+      },
+      "hidden": "非表示",
+      "group": "グループ"
+    }
+  },
+  "gettingStarted": {
+    "title": "はじめに",
+    "count": "{done} / {total}",
+    "closeTitle": "チェックリストを閉じる（ヘルプからまた開けます）",
+    "close": "チェックリストを閉じる",
+    "allSet": "準備完了です。ほかの機能は ヘルプ › メニューを検索 で見つかります。",
+    "stepDone": "{step}：完了",
+    "steps": {
+      "theme": "テーマを選ぶ",
+      "slide": "スライドを追加",
+      "image": "画像を追加",
+      "notes": "発表者ノートを追加",
+      "present": "発表する"
+    }
+  },
+  "errorBoundary": {
+    "unknown": "不明なエラー",
+    "title": "問題が発生しました",
+    "body": "Parallax で回復できないエラーが発生しました。最後に保存した変更は失われていません。再読み込みすると、たいていは元どおり使えます。",
+    "report": "この問題を報告",
+    "reload": "再読み込み"
+  },
+  "themeColors": {
+    "labels": {
+      "background": "ページ",
+      "text": "テキスト",
+      "heading": "見出し",
+      "link": "リンク",
+      "accent": "アクセント"
+    },
+    "hints": {
+      "accent": "テーマ CSS 用：--px-accent"
+    },
+    "backToTheme": "{name} をテーマの色に戻す",
+    "themesColor": "テーマの色",
+    "reset": "{name} の色をリセット"
+  },
+  "themeCss": {
+    "intro": "このデッキのスライド用のスタイルシートです。エディターと発表中に適用されます。ルールはスライド内にのみ適用されます。",
+    "label": "テーマ CSS",
+    "characters": "{length} / {max} 文字",
+    "example": "例から始める",
+    "leftOut": "除外されたルール",
+    "line": "{n} 行目：",
+    "targets": "ルールの対象にできるもの",
+    "hooks": {
+      "slide": "すべてのスライド",
+      "layout": "スライドのレイアウト：title、title-content、section-header、two-column…",
+      "text": "すべてのテキストボックス",
+      "placeholder": "レイアウトのタイトル、サブタイトル、本文",
+      "colors": "スライドの色",
+      "sizes": "「テキスト」タブのサイズ"
+    }
+  },
+  "fonts": {
+    "uploadedFile": "アップロードしたファイル",
+    "sharedBy": " · {name} さんが共有",
+    "share": "{name} をチームと共有",
+    "removeFont": "フォントを削除",
+    "remove": "{name} を削除",
+    "mine": "マイフォント（{count}）",
+    "noneYet": "カスタムフォントはまだ追加されていません。",
+    "team": "チームのフォント（{count}）",
+    "shareHint": "自分のフォントをチームと共有すると、チームのすべてのプレゼンテーションで使えます。",
+    "teamNone": "チームはまだフォントを共有していません。"
+  },
+  "textStyles": {
+    "sizes": {
+      "h1Size": {
+        "label": "見出し 1",
+        "hint": "セクション見出し"
+      },
+      "h2Size": {
+        "label": "見出し 2",
+        "hint": "スライドのタイトル"
+      },
+      "h3Size": {
+        "label": "見出し 3",
+        "hint": "列の見出し"
+      },
+      "bodySize": {
+        "label": "本文",
+        "hint": "段落、リスト"
+      }
+    },
+    "weights": {
+      "400": "標準",
+      "500": "中字",
+      "600": "やや太字",
+      "700": "太字",
+      "800": "特太",
+      "900": "極太"
+    },
+    "backToDefault": "{name} をデフォルトのサイズに戻す",
+    "defaultSize": "デフォルトのサイズ",
+    "resetSize": "{name} のサイズをリセット",
+    "specimen": {
+      "h1": "見出し 1",
+      "h2": "スライドのタイトル",
+      "h3": "見出し 3",
+      "body": "本文"
+    },
+    "intro": "すべてのスライドのテキストのサイズとフォントです。個別にサイズやフォントを指定したテキストはそのまま残ります。",
+    "sizesHeading": "サイズ",
+    "fontsHeading": "フォント",
+    "bodyText": "本文",
+    "defaultFont": "デフォルト（{font}）",
+    "headings": "見出し",
+    "sameAsBody": "本文と同じ",
+    "headingWeight": "見出しの太さ",
+    "weightDefault": "{name}（デフォルト）",
+    "reset": "サイズと見出しのフォントをリセット"
+  },
+  "background": {
+    "uploadFailed": "アップロードに失敗しました：{message}",
+    "label": "背景",
+    "types": {
+      "color": "色",
+      "gradient": "グラデーション",
+      "image": "画像",
+      "none": "なし"
+    },
+    "color": "背景色",
+    "gradient": "グラデーション {n}",
+    "uploading": "アップロード中…",
+    "uploadImage": "画像をアップロード",
+    "cover": "全体を覆う",
+    "contain": "全体を表示",
+    "stretch": "引き伸ばす",
+    "position": "位置",
+    "none": "独自の背景はありません。{theme} テーマのページが表示されます。"
+  },
+  "themeLibrary": {
+    "nameForTeam": "チーム用のテーマ名",
+    "name": "テーマ名",
+    "useNewest": {
+      "team": "チームのライブラリにある最新の「{name}」を使いますか？このデッキの色、フォント、テキストスタイル、スタイルシートが置き換えられます。",
+      "own": "あなたのライブラリにある最新の「{name}」を使いますか？このデッキの色、フォント、テキストスタイル、スタイルシートが置き換えられます。"
+    },
+    "confirmDelete": {
+      "team": "チームのライブラリから「{name}」を削除しますか？使用中のデッキは自分のコピーを保持します。",
+      "own": "あなたのライブラリから「{name}」を削除しますか？使用中のデッキは自分のコピーを保持します。"
+    },
+    "useBy": "このデッキで「{name}」を使う（{creator} さんが保存）",
+    "use": "このデッキで「{name}」を使う",
+    "inThisDeck": "このデッキで使用中",
+    "copyToTeamTitle": "「{name}」をチームのテーマにコピー",
+    "copyToTeam": "{name} をチームにコピー",
+    "exportTitle": "「{name}」をエクスポート",
+    "export": "{name} をエクスポート",
+    "deleteTitle": "「{name}」を削除",
+    "delete": "{name} を削除",
+    "mine": "マイテーマ",
+    "saveAsTitle": "このデッキの外観をテーマとして保存",
+    "saveAs": "テーマとして保存",
+    "importTitle": ".json ファイルからテーマをインポート",
+    "import": "テーマをインポート",
+    "exportDeckTitle": "このデッキの外観を .json ファイルとしてエクスポート",
+    "exportDeck": "このデッキのテーマをエクスポート",
+    "changed": {
+      "team": "チームのライブラリで「{name}」が変更されました。",
+      "own": "あなたのライブラリで「{name}」が変更されました。"
+    },
+    "update": "更新",
+    "saveChanges": "「{name}」への変更を保存",
+    "empty": "このデッキの外観（色、フォント、テキストスタイル、CSS）を保存すると、ほかのデッキでも使えます。",
+    "team": "チームのテーマ",
+    "saveToTeamTitle": "このデッキの外観をチームのテーマに保存",
+    "saveToTeam": "チームのテーマに保存",
+    "teamHint": "ここに保存したテーマはチームの全員が使えます。",
+    "teamNone": "チームはまだテーマを保存していません。"
+  },
+  "diff": {
+    "status": {
+      "added": "追加",
+      "removed": "削除",
+      "modified": "変更",
+      "unchanged": "変更なし",
+      "moved": "移動",
+      "resized": "サイズ変更",
+      "content-changed": "内容変更",
+      "style-changed": "スタイル変更"
+    },
+    "element": "要素",
+    "title": "バージョンの差分",
+    "summaryAdded": "+{count} 追加",
+    "summaryRemoved": "-{count} 削除",
+    "summaryModified": "{count} 変更",
+    "slide": "スライド {n}",
+    "elementsChanged": {
+      "one": "{count} 個の要素が変更",
+      "other": "{count} 個の要素が変更"
+    },
+    "newSlide": "新しいスライド",
+    "deleted": "削除済み",
+    "noSlides": "比較するスライドがありません",
+    "wasAdded": {
+      "one": "このスライドは追加されました。要素は {count} 個です。",
+      "other": "このスライドは追加されました。要素は {count} 個です。"
+    },
+    "wasRemoved": {
+      "one": "このスライドは削除されました。要素は {count} 個でした。",
+      "other": "このスライドは削除されました。要素は {count} 個でした。"
+    },
+    "noChanges": "このスライドに変更はありません。",
+    "slideProperties": "スライドのプロパティ",
+    "elementChanges": "要素の変更（{count}）",
+    "selectSlide": "スライドを選択すると変更を表示します",
+    "changes": {
+      "none": "（なし）",
+      "removed": "（削除）",
+      "content": "内容を変更（{from} → {to} 文字）",
+      "background": "背景を変更",
+      "notes": "発表者ノートを変更",
+      "outlineNotes": "構成のメモを変更",
+      "transition": "切り替え効果：{from} → {to}",
+      "default": "デフォルト",
+      "section": "セクション：「{from}」→「{to}」",
+      "oneScreen": "1 画面",
+      "canvasHeight": "キャンバスの高さ：{from} → {to}",
+      "canvasWidth": "キャンバスの幅：{from} → {to}"
+    }
+  },
+  "timeline": {
+    "types": {
+      "graph": "グラフ",
+      "equation": "数式",
+      "feynman": "ファインマン図",
+      "circuit": "回路図",
+      "logic": "論理回路図",
+      "freebody": "自由物体図",
+      "venn": "ベン図",
+      "timing": "タイミング図",
+      "gantt": "ガントチャート",
+      "music": "楽譜",
+      "imageviewer": "画像ビューアー",
+      "raydiagram": "光線図",
+      "geometry": "作図",
+      "periodic": "周期表",
+      "harmonics": "球面調和関数",
+      "audio": "音声",
+      "table": "表",
+      "image": "画像",
+      "html": "HTML 埋め込み",
+      "video": "動画",
+      "text": "テキスト",
+      "shape": "図形",
+      "code": "コード（{language}）",
+      "model": "3D モデル",
+      "molecule": "分子",
+      "chart": {
+        "pie": "円グラフ",
+        "line": "折れ線グラフ",
+        "waterfall": "ウォーターフォール図",
+        "bar": "棒グラフ"
+      },
+      "pollQuestion": "アンケート：{question}",
+      "poll": "アンケート"
+    },
+    "animations": {
+      "fade-in": "フェードイン",
+      "fade-out": "フェードアウト",
+      "fade-up": "上へフェード",
+      "fade-down": "下へフェード",
+      "fade-left": "左へフェード",
+      "fade-right": "右へフェード",
+      "grow": "拡大",
+      "shrink": "縮小",
+      "zoom-in": "ズームイン",
+      "slide-up": "上へスライド",
+      "slide-down": "下へスライド",
+      "slide-left": "左へスライド",
+      "slide-right": "右へスライド",
+      "flip-up": "上へフリップ",
+      "flip-down": "下へフリップ",
+      "highlight-red": "赤で強調",
+      "highlight-green": "緑で強調",
+      "highlight-blue": "青で強調",
+      "highlight-current-red": "現在のみ赤",
+      "highlight-current-green": "現在のみ緑",
+      "highlight-current-blue": "現在のみ青",
+      "strike": "取り消し線",
+      "semi-fade-out": "半透明に"
+    },
+    "title": "アニメーションのタイムライン",
+    "animatedCount": {
+      "one": "アニメーション付きの要素 {count} 個",
+      "other": "アニメーション付きの要素 {count} 個"
+    },
+    "close": "タイムラインを閉じる",
+    "initial": "初期",
+    "more": "他 {count} 件",
+    "step": "ステップ {n}",
+    "state": "状態",
+    "stateHint": "このステップで状態が変わります（インスペクターの「状態」で設定）",
+    "element": "要素",
+    "dropNewStep": "ここにドロップして新しいステップ"
+  },
+  "transition": {
+    "title": "切り替え効果のプレビュー",
+    "slides": "スライド {from} → {to}",
+    "replay": "もう一度再生",
+    "names": {
+      "none": "なし",
+      "fade": "フェード",
+      "slide": "スライド",
+      "convex": "凸面",
+      "concave": "凹面",
+      "zoom": "ズーム",
+      "differential-rotation": "差動回転"
+    }
+  },
+  "thumbnail": {
+    "scrollsSideways": "横スクロール",
+    "scrollsDown": "縦スクロール"
+  }
+}

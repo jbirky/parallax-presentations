@@ -9,6 +9,7 @@ import { Upload } from 'lucide-react'
 import { api } from '../utils/api'
 import { pickFile } from '../utils/pickFile'
 import { ownBackground, themeOf, deckTheme, themeBackgroundStyle } from '../utils/themes'
+import { useT } from '../i18n'
 
 export const DEFAULT_BG = '#1e1e2e'
 
@@ -41,6 +42,7 @@ export function BackgroundSwatch({ background, theme, colors = null }) {
 }
 
 export default function BackgroundEditor({ slide, onUpdateSlide, theme, colors = null }) {
+  const t = useT()
   const [uploading, setUploading] = useState(false)
   // A slide without a background of its own shows the theme's (None)
   const bg = slide?.background || { type: 'none' }
@@ -55,24 +57,24 @@ export default function BackgroundEditor({ slide, onUpdateSlide, theme, colors =
   const upload = () => pickFile('image/*', async file => {
     setUploading(true)
     try { const res = await api.uploadFile(file); if (res.url) setImage(res.url) }
-    catch (err) { alert('Upload failed: ' + err.message) }
+    catch (err) { alert(t('panels.background.uploadFailed', { message: err.message })) }
     finally { setUploading(false) }
   })
 
   return (
     <div className="background-editor">
-      <div className="bg-type-tabs" role="radiogroup" aria-label="Background" style={{ marginBottom: 8 }}>
+      <div className="bg-type-tabs" role="radiogroup" aria-label={t('panels.background.label')} style={{ marginBottom: 8 }}>
         {['color', 'gradient', 'image', 'none'].map(type => (
           <button key={type} role="radio" aria-checked={bgType === type} className={`bg-type-tab ${bgType === type ? 'active' : ''}`}
             onClick={() => setType(type)}
-          >{type.charAt(0).toUpperCase() + type.slice(1)}</button>
+          >{t('panels.background.types.' + type)}</button>
         ))}
       </div>
 
       {bgType === 'color' && (
         <>
           <div style={{ display: 'flex', gap: 6, marginBottom: 8 }}>
-            <input type="color" aria-label="Background color" value={/^#[0-9a-f]{6}$/i.test(bg.color || '') ? bg.color : DEFAULT_BG} onChange={e => setColor(e.target.value)}
+            <input type="color" aria-label={t('panels.background.color')} value={/^#[0-9a-f]{6}$/i.test(bg.color || '') ? bg.color : DEFAULT_BG} onChange={e => setColor(e.target.value)}
               style={{ width: 32, height: 28, border: '1px solid var(--border)', borderRadius: 4, background: 'var(--bg-card)', cursor: 'pointer', padding: 1 }} />
             <input className="prop-input" type="text" value={bg.color || DEFAULT_BG} onChange={e => setColor(e.target.value)}
               style={{ flex: 1, fontSize: 12, padding: '4px 6px' }} />
@@ -97,7 +99,7 @@ export default function BackgroundEditor({ slide, onUpdateSlide, theme, colors =
             placeholder="linear-gradient(...)" style={{ marginBottom: 8, fontSize: 11, padding: '4px 6px' }} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
             {GRADIENT_PRESETS.map((preset, i) => (
-              <button key={i} onClick={() => setGradient(preset)} title={preset} aria-label={`Gradient ${i + 1}`}
+              <button key={i} onClick={() => setGradient(preset)} title={preset} aria-label={t('panels.background.gradient', { n: i + 1 })}
                 style={{ height: 24, borderRadius: 4, background: preset, cursor: 'pointer',
                   border: bg.gradient === preset ? '2px solid var(--accent)' : '1px solid var(--border)' }} />
             ))}
@@ -115,19 +117,19 @@ export default function BackgroundEditor({ slide, onUpdateSlide, theme, colors =
           <button className="btn btn-secondary" style={{ width: '100%', justifyContent: 'center', marginBottom: 6, fontSize: 11, padding: '4px 8px' }}
             onClick={upload} disabled={uploading}>
             <Upload size={12} />
-            {uploading ? 'Uploading…' : 'Upload image'}
+            {uploading ? t('panels.background.uploading') : t('panels.background.uploadImage')}
           </button>
           <div style={{ display: 'flex', gap: 6 }}>
             <label style={{ flex: 1 }}>
-              <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 2 }}>Size</div>
+              <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 2 }}>{t('common.size')}</div>
               <select className="prop-input" value={bg.size || 'cover'} onChange={e => update({ ...bg, size: e.target.value })} style={{ padding: '3px 4px', fontSize: 11 }}>
-                <option value="cover">Cover</option><option value="contain">Contain</option><option value="auto">Auto</option><option value="100% 100%">Stretch</option>
+                <option value="cover">{t('panels.background.cover')}</option><option value="contain">{t('panels.background.contain')}</option><option value="auto">{t('common.auto')}</option><option value="100% 100%">{t('panels.background.stretch')}</option>
               </select>
             </label>
             <label style={{ flex: 1 }}>
-              <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 2 }}>Position</div>
+              <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 2 }}>{t('panels.background.position')}</div>
               <select className="prop-input" value={bg.position || 'center'} onChange={e => update({ ...bg, position: e.target.value })} style={{ padding: '3px 4px', fontSize: 11 }}>
-                <option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="left">Left</option><option value="right">Right</option>
+                <option value="center">{t('common.center')}</option><option value="top">{t('common.top')}</option><option value="bottom">{t('common.bottom')}</option><option value="left">{t('common.left')}</option><option value="right">{t('common.right')}</option>
               </select>
             </label>
           </div>
@@ -135,7 +137,7 @@ export default function BackgroundEditor({ slide, onUpdateSlide, theme, colors =
       )}
 
       {bgType === 'none' && (
-        <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: 0 }}>No background of its own: the {themeOf(theme).label} theme’s page shows.</p>
+        <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: 0 }}>{t('panels.background.none', { theme: themeOf(theme).label })}</p>
       )}
     </div>
   )

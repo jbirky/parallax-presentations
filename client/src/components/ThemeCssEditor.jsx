@@ -7,6 +7,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { scopeThemeCss, MAX_THEME_CSS } from '../utils/scopeCss'
+import { useI18n } from '../i18n'
 
 const EXAMPLE = `/* A rule under slide titles, in the accent color */
 [data-placeholder=title] h2 {
@@ -23,16 +24,18 @@ const EXAMPLE = `/* A rule under slide titles, in the accent color */
 .px-slide[data-layout=section-header]:not([data-own-background]) :is(h1, p) { color: #fff; }
 `
 
+// [hook, what it targets: panels.themeCss.hooks.<key>]
 const HOOKS = [
-  ['.px-slide', 'every slide'],
-  ['[data-layout=…]', 'a slide’s layout: title, title-content, section-header, two-column…'],
-  ['.px-text', 'every text box'],
-  ['[data-placeholder=…]', 'a layout’s title, subtitle or body'],
-  ['--px-bg, --px-text, --px-heading, --px-link, --px-accent', 'the slide’s colors'],
-  ['--ts-body, --ts-h1 … --ts-h3', 'the Text tab’s sizes'],
+  ['.px-slide', 'slide'],
+  ['[data-layout=…]', 'layout'],
+  ['.px-text', 'text'],
+  ['[data-placeholder=…]', 'placeholder'],
+  ['--px-bg, --px-text, --px-heading, --px-link, --px-accent', 'colors'],
+  ['--ts-body, --ts-h1 … --ts-h3', 'sizes'],
 ]
 
 export default function ThemeCssEditor({ value, onChange }) {
+  const { t, locale } = useI18n()
   const [draft, setDraft] = useState(value || '')
   const typing = useRef(false)
   const timer = useRef(0)
@@ -57,9 +60,9 @@ export default function ThemeCssEditor({ value, onChange }) {
   return (
     <div className="theme-css">
       <p className="prop-hint">
-        A stylesheet for this deck’s slides, in the editor and when presenting. Rules apply inside slides only.
+        {t('panels.themeCss.intro')}
       </p>
-      <textarea className="theme-css-text" aria-label="Theme CSS" spellCheck={false} value={draft} maxLength={MAX_THEME_CSS}
+      <textarea className="theme-css-text" aria-label={t('panels.themeCss.label')} spellCheck={false} value={draft} maxLength={MAX_THEME_CSS}
         placeholder={EXAMPLE} onChange={e => change(e.target.value)} onBlur={flush}
         onKeyDown={e => {
           if (e.key !== 'Tab' || e.shiftKey) return
@@ -70,21 +73,21 @@ export default function ThemeCssEditor({ value, onChange }) {
           requestAnimationFrame(() => { e.target.selectionStart = e.target.selectionEnd = start + 2 })
         }} />
       <div className="theme-css-meta">
-        <span>{draft.length.toLocaleString()} / {MAX_THEME_CSS.toLocaleString()} characters</span>
-        {!draft.trim() && <button type="button" className="theme-css-link" onClick={() => change(EXAMPLE)}>Start from an example</button>}
+        <span>{t('panels.themeCss.characters', { length: draft.length.toLocaleString(locale), max: MAX_THEME_CSS.toLocaleString(locale) })}</span>
+        {!draft.trim() && <button type="button" className="theme-css-link" onClick={() => change(EXAMPLE)}>{t('panels.themeCss.example')}</button>}
       </div>
       {dropped.length > 0 && (
         <div className="theme-css-dropped" role="status">
-          <strong>Left out</strong>
+          <strong>{t('panels.themeCss.leftOut')}</strong>
           <ul>
-            {dropped.slice(0, 20).map((d, i) => <li key={i}>{d.line ? `Line ${d.line}: ` : ''}{d.reason}</li>)}
+            {dropped.slice(0, 20).map((d, i) => <li key={i}>{d.line ? t('panels.themeCss.line', { n: d.line }) : ''}{d.reason}</li>)}
           </ul>
         </div>
       )}
       <details className="theme-css-hooks">
-        <summary>What a rule can target</summary>
+        <summary>{t('panels.themeCss.targets')}</summary>
         <dl>
-          {HOOKS.map(([hook, what]) => <div key={hook}><dt><code>{hook}</code></dt><dd>{what}</dd></div>)}
+          {HOOKS.map(([hook, what]) => <div key={hook}><dt><code>{hook}</code></dt><dd>{t('panels.themeCss.hooks.' + what)}</dd></div>)}
         </dl>
       </details>
     </div>

@@ -1,0 +1,736 @@
+{
+  "_review": ["*"],
+  "easing": {
+    "smooth": "平滑",
+    "easeInOut": "缓入缓出",
+    "easeOut": "缓出",
+    "easeIn": "缓入",
+    "steady": "匀速",
+    "spring": "弹簧"
+  },
+  "code": {
+    "plainText": "纯文本",
+    "edit": "编辑代码",
+    "language": "语言"
+  },
+  "citation": {
+    "textPlaceholder": "如 Smith et al. (2023)",
+    "link": "链接（可选）",
+    "title": "引用",
+    "cites": "引用了 {title}",
+    "stopTitle": "停止引用，除非文字中提到了它",
+    "stop": "停止引用",
+    "display": "显示",
+    "caption": "图注栏",
+    "side": "侧边引用",
+    "align": "对齐"
+  },
+  "copy": {
+    "failed": "无法复制：{message}",
+    "as": "复制 {format}",
+    "truthTable": "复制真值表",
+    "expression": "复制表达式"
+  },
+  "font": {
+    "useGlobal": "↺ 使用全局字体（{font}）",
+    "defaultSans": "默认无衬线",
+    "group": {
+      "sansSerif": "无衬线",
+      "rounded": "圆体",
+      "condensed": "窄体",
+      "serif": "衬线",
+      "monospace": "等宽",
+      "display": "展示"
+    }
+  },
+  "element": {
+    "text": "文本框",
+    "textpath": "路径文字",
+    "text3d": "3D 文字",
+    "kinetic": "动态文字",
+    "image": "图片",
+    "shape": "形状",
+    "table": "表格",
+    "video": "视频",
+    "audio": "音频",
+    "model": "3D 模型",
+    "icon": "图标",
+    "callout": "标注",
+    "drawing": "手绘",
+    "html": "HTML 嵌入",
+    "d3": "D3 嵌入",
+    "p5": "p5.js 草图",
+    "code": "代码",
+    "latex": "LaTeX",
+    "markdown": "Markdown",
+    "equation": "交互式公式",
+    "timeline": "时间线",
+    "graph": "图表",
+    "tikz": "TikZ 示意图",
+    "diagram": "示意图",
+    "feynman": "费曼图",
+    "circuit": "电路图",
+    "logic": "逻辑图",
+    "freebody": "受力分析图",
+    "venn": "维恩图",
+    "timing": "时序图",
+    "gantt": "甘特图",
+    "chart": "统计图",
+    "music": "乐谱",
+    "imageviewer": "图片查看器",
+    "raydiagram": "光路图",
+    "geometry": "几何作图",
+    "molecule": "分子",
+    "periodic": "元素周期表",
+    "harmonics": "球谐函数",
+    "poll": "投票",
+    "graph3d": "3D 图表",
+    "generic": "元素"
+  },
+  "uploadFailed": "上传失败：{message}",
+  "model": {
+    "wrongFile": "3D 模型可以是 STL 或 GLB 文件。",
+    "file": "模型文件",
+    "replace": "↑ 替换 STL / GLB 文件",
+    "view": "视角",
+    "views": {
+      "iso": "等轴测",
+      "front": "前视",
+      "top": "俯视",
+      "right": "右视"
+    },
+    "upAxis": "向上轴",
+    "upAxisTitle": "自动：STL 为 Z，GLB 为 Y",
+    "colorTitle": "没有自带颜色的 STL 文件",
+    "color": "颜色（STL）",
+    "background": "背景",
+    "transparent": "透明背景",
+    "autoRotate": "自动旋转",
+    "edges": "显示边线",
+    "hint": "拖动旋转，滚轮缩放，右键拖动平移：选中后在画布上可用，演示时也可用。"
+  },
+  "noSlide": "未选择幻灯片",
+  "preview": {
+    "title": "在新窗口中预览第 {n} 张幻灯片",
+    "button": "预览第 {n} 张幻灯片"
+  },
+  "math": {
+    "title": "行内公式",
+    "close": "关闭公式编辑器",
+    "source": "LaTeX 源码",
+    "display": "显示模式（居中块）",
+    "fontSize": "字号 (px)"
+  },
+  "tabs": {
+    "label": "属性面板",
+    "format": "格式",
+    "animate": "动画",
+    "slide": "幻灯片"
+  },
+  "multi": {
+    "selected": {
+      "one": "已选择 {count} 个元素",
+      "other": "已选择 {count} 个元素"
+    },
+    "deleteAll": "全部删除"
+  },
+  "text": {
+    "lineHeight": "行高",
+    "letterSpacing": "字距 (px)",
+    "wordSpacing": "词距 (px)",
+    "fontSize": "字号",
+    "fontFamily": "字体",
+    "weight": "字重",
+    "style": "样式",
+    "weights": {
+      "thin": "极细",
+      "light": "细体",
+      "normal": "常规",
+      "medium": "中等",
+      "bold": "粗体",
+      "black": "特粗",
+      "extraBold": "超粗"
+    },
+    "styles": {
+      "normal": "常规",
+      "italic": "斜体",
+      "oblique": "倾斜"
+    },
+    "align": "对齐",
+    "textColor": "文字颜色",
+    "textColorTitle": "文字颜色"
+  },
+  "html": {
+    "editContent": "编辑内容…",
+    "editCode": "编辑 HTML / D3 代码",
+    "formHint": "其中的文字和数字以表单呈现：双击元素即可打开",
+    "codeHint": "双击元素打开代码编辑器",
+    "stepsTitle": "脚本通过 parallax.onStep 接收的幻灯片点击次数",
+    "steps": "步骤"
+  },
+  "steps": {
+    "firstStep": "第一步对应幻灯片步骤",
+    "firstView": "第一个视图对应幻灯片步骤",
+    "fadeEarlier": "淡化之前的步骤",
+    "dimEarlier": "调暗之前的步骤"
+  },
+  "p5": {
+    "edit": "编辑 p5.js 草图",
+    "hint": "双击元素打开草图编辑器"
+  },
+  "diagram": {
+    "lines": "线条",
+    "lineColor": "线条和标签颜色",
+    "symbols": "符号",
+    "usSymbols": "美标符号",
+    "iecSymbols": "IEC 符号",
+    "colors": "颜色",
+    "forDark": "适用于深色幻灯片",
+    "forLight": "适用于浅色幻灯片",
+    "build": "呈现方式",
+    "allAtOnce": "一次全部显示"
+  },
+  "feynman": {
+    "edit": "编辑费曼图…",
+    "hint": "画布显示整张图。双击即可编辑。"
+  },
+  "circuit": {
+    "edit": "编辑电路…",
+    "flow": "显示电流，点亮灯泡",
+    "readings": "显示仪表读数",
+    "hint": "画布显示电路的最终状态；演示时电流会流动。双击即可编辑。"
+  },
+  "logic": {
+    "edit": "编辑逻辑图…",
+    "values": "按信号为导线着色",
+    "table": "显示真值表",
+    "hint": "画布显示幻灯片开始时的电路图。双击即可编辑。"
+  },
+  "freebody": {
+    "edit": "编辑受力分析图…",
+    "values": "在标签上标出数值",
+    "hint": "画布显示所有的力。双击即可编辑。"
+  },
+  "timing": {
+    "edit": "编辑时序图…",
+    "hint": "画布显示所有周期。双击即可编辑。"
+  },
+  "gantt": {
+    "edit": "编辑甘特图…",
+    "byTask": "每步一个任务",
+    "bySection": "每步一个分组",
+    "hint": "画布显示所有任务。双击即可编辑。"
+  },
+  "chart": {
+    "edit": {
+      "bar": "编辑柱状图…",
+      "line": "编辑折线图…",
+      "waterfall": "编辑瀑布图…",
+      "pie": "编辑饼图…"
+    },
+    "bySlice": "每步一个扇区",
+    "byPoint": "每步一个点",
+    "byBar": "每步一根柱",
+    "byCategory": "每步一个类别",
+    "byLine": "每步一条线",
+    "bySeries": "每步一个系列",
+    "hint": "画布显示完整的统计图。双击即可编辑数据。"
+  },
+  "music": {
+    "edit": "编辑乐谱…",
+    "noteNames": "音名",
+    "letters": "字母（C D E）",
+    "solfege": "唱名（do re mi）",
+    "byMeasure": "每步一小节",
+    "byLine": "每步一行",
+    "player": "演示时显示播放按钮",
+    "hint": "画布显示完整乐谱。双击即可编辑或播放。"
+  },
+  "viewer": {
+    "edit": "编辑图片查看器…",
+    "mode": {
+      "zoom": "缩放",
+      "slider": "滑块",
+      "fade": "淡入淡出",
+      "side": "并排"
+    },
+    "hint": "{mode}。画布显示起始画面。双击即可编辑。",
+    "hintSteps": {
+      "one": "{mode}，{count} 个步骤视图。画布显示起始画面。双击即可编辑。",
+      "other": "{mode}，{count} 个步骤视图。画布显示起始画面。双击即可编辑。"
+    }
+  },
+  "ray": {
+    "edit": "编辑光路图…",
+    "hint": "画布显示所有光线。双击即可编辑。"
+  },
+  "geometry": {
+    "edit": "编辑几何作图…",
+    "axes": "坐标轴",
+    "grid": "网格",
+    "hint": "画布显示完整的作图。演示时任何人都可以拖动其中的蓝色和绿色点；再次显示幻灯片时会恢复为保存的样子。双击即可编辑。"
+  },
+  "venn": {
+    "edit": "编辑维恩图…",
+    "hint": "画布显示最后一步。双击即可编辑。"
+  },
+  "tikz": {
+    "edit": "编辑 TikZ 示意图"
+  },
+  "latex": {
+    "edit": "编辑 LaTeX / TikZ",
+    "hint": "双击元素打开编辑器"
+  },
+  "textpath": {
+    "content": "文字内容",
+    "angle": "角度 (°)",
+    "alignment": "对齐",
+    "offset": "偏移 (%)",
+    "anchor": {
+      "start": "起点",
+      "middle": "中间",
+      "end": "终点"
+    },
+    "pathShape": "路径形状",
+    "shape": {
+      "line": "直线",
+      "arc": "弧线",
+      "circle": "圆形",
+      "wave": "波浪"
+    },
+    "arcHint": "角度控制弧线的跨度。调整高度可改变纵向空间。",
+    "circleHint": "文字沿椭圆路径排列。宽度和高度决定椭圆形状。",
+    "showPath": "显示路径参考线",
+    "pathPosition": "路径位置",
+    "side": {
+      "base": "基线",
+      "mid": "中线",
+      "cap": "顶线",
+      "below": "下方",
+      "leftEdge": "← 左边",
+      "rightEdge": "右边 →"
+    },
+    "edgeHint": "调整元素高度以控制路径长度。文字沿边缘从上 → 下排列。"
+  },
+  "text3d": {
+    "flat": "平面",
+    "extruded": "立体",
+    "angle": "角度",
+    "preset": {
+      "front": "正面",
+      "turn-left": "向左转",
+      "turn-right": "向右转",
+      "lean-back": "后仰"
+    },
+    "dragHint": "也可以双击幻灯片上的文字并拖动来倾斜",
+    "depth": "厚度",
+    "turn": "旋转",
+    "lean": "倾斜",
+    "perspective": "透视",
+    "perspectiveHint": "透视值越小，看起来越近、越有冲击力",
+    "face": "正面",
+    "sides": "侧面",
+    "sideShade": "侧面阴影：{n}%"
+  },
+  "markdown": {
+    "content": "Markdown 内容"
+  },
+  "callout": {
+    "number": "编号",
+    "bgColor": "背景色"
+  },
+  "shape": {
+    "stroke": "描边",
+    "fill": "填充",
+    "transparentFill": "透明填充",
+    "transparentStroke": "透明描边",
+    "strokeWidth": "描边宽度：{n}px",
+    "strokeStyle": "描边样式",
+    "solid": "实线",
+    "dashed": "虚线",
+    "dotted": "点线",
+    "centerX": "中心 X",
+    "centerY": "中心 Y",
+    "outerR": "外半径",
+    "innerR": "内半径",
+    "label": "标签文字",
+    "labelPlaceholder": "形状内的文字",
+    "textSize": "文字大小",
+    "reflow": "文字按形状边界重排"
+  },
+  "icon": {
+    "name": "图标：{name}"
+  },
+  "roundCorners": "圆角：{n}px",
+  "image": {
+    "objectFit": "适应方式",
+    "fit": {
+      "contain": "contain",
+      "cover": "cover",
+      "fill": "fill",
+      "none": "none"
+    },
+    "brightness": "亮度：{n}%",
+    "contrast": "对比度：{n}%",
+    "grayscale": "灰度：{n}%",
+    "clickToExpand": "演示模式下点击放大",
+    "popup": "弹出文字（演示模式）",
+    "popupPlaceholder": "点击显示这段文字...",
+    "popupPosition": "位置",
+    "popupBelow": "下方",
+    "popupCenter": "居中",
+    "popupSide": "侧边",
+    "popupFontSize": "字号"
+  },
+  "opacityPct": "不透明度：{n}%",
+  "cornerRadius": "圆角半径：{n}px",
+  "paddingPx": "内边距 (px)",
+  "timeline": {
+    "tickSpacing": "刻度间隔",
+    "day": "1 天",
+    "month": "1 个月",
+    "years": {
+      "one": "{count} 年",
+      "other": "{count} 年"
+    },
+    "start": "开始",
+    "startYear": "开始（年）",
+    "end": "结束",
+    "endYear": "结束（年）",
+    "line": "线条",
+    "dots": "圆点",
+    "events": "事件",
+    "connector": "连接线偏移",
+    "removeEvent": "移除事件",
+    "year": "年份",
+    "label": "标签",
+    "description": "描述（可选）",
+    "imageUrl": "图片 URL（可选）",
+    "details": "详细描述（展开时显示）",
+    "addEvent": "+ 添加事件"
+  },
+  "media": {
+    "sourceUrl": "来源 URL",
+    "uploading": "正在上传…",
+    "controls": "显示控件",
+    "autoplay": "自动播放",
+    "loop": "循环",
+    "muted": "静音"
+  },
+  "video": {
+    "urlPlaceholder": "视频 URL，或在下方上传",
+    "upload": "↑ 上传 MP4 / 视频文件",
+    "poster": "封面图片 URL",
+    "posterPlaceholder": "缩略图 URL（可选）",
+    "startTime": "开始时间 (s)",
+    "endTime": "结束时间 (s)",
+    "endPlaceholder": "结尾",
+    "speed": "播放速度"
+  },
+  "graph": {
+    "edit": "编辑图表…",
+    "sliders": "在幻灯片上显示滑块",
+    "lockView": "锁定平移和缩放",
+    "hint": "演示时：拖动以移动，滚轮缩放，悬停在曲线上可读取数值。"
+  },
+  "equation": {
+    "edit": "编辑公式…",
+    "labels": "标签",
+    "labelStyle": "标签样式",
+    "callout": "标注",
+    "brace": "括号",
+    "sentence": "句子",
+    "whenPresenting": "演示时",
+    "steps": "每步一项",
+    "hover": "指针所指的项",
+    "both": "两者",
+    "firstTerm": "第一项出现于步骤",
+    "hint": "画布显示所有项及其标签。双击即可编辑各项。"
+  },
+  "audio": {
+    "urlPlaceholder": "音频 URL"
+  },
+  "table": {
+    "addRow": "+ 行",
+    "removeRow": "- 行",
+    "addCol": "+ 列",
+    "removeCol": "- 列",
+    "headerRow": "标题行",
+    "headerBg": "标题背景",
+    "border": "边框",
+    "editCells": "编辑单元格"
+  },
+  "drawing": {
+    "title": "手绘",
+    "smooth": "自动平滑",
+    "strokes": {
+      "one": "{count} 笔",
+      "other": "{count} 笔"
+    },
+    "clear": "清除所有笔画"
+  },
+  "plugin": {
+    "version": "{version} 版",
+    "page": "插件主页",
+    "unavailable": "此版本已不可用。",
+    "use": "在此演示文稿中使用 {version}",
+    "update": "将此演示文稿更新到 {version}"
+  },
+  "box": {
+    "title": "方框",
+    "fit": "适应",
+    "fixed": "固定大小",
+    "shrink": "缩小文字",
+    "grow": "扩大方框",
+    "autoTitle": "方框随文字扩大",
+    "shrinkTitle": "文字缩小以适应方框",
+    "fixedTitle": "方框和文字都保持原大小",
+    "shadow": "投影",
+    "blur": "模糊"
+  },
+  "arrange": {
+    "title": "排列",
+    "rot": "旋转",
+    "rotTitle": "旋转角度（度）",
+    "w": "宽",
+    "h": "高",
+    "lock": "锁定元素",
+    "anchorTitle": "元素上与网格和参考线对齐的点",
+    "anchor": "锚点",
+    "anchors": {
+      "ul": "左上",
+      "uc": "上中",
+      "ur": "右上",
+      "ml": "左中",
+      "mc": "中心",
+      "mr": "右中",
+      "ll": "左下",
+      "lc": "下中",
+      "lr": "右下"
+    },
+    "pin": "滚动时固定",
+    "pinHint": "幻灯片其余部分滚动时它仍停留在屏幕上，因此应放在第一屏内。",
+    "forward": "↑ 上移",
+    "backward": "↓ 下移"
+  },
+  "slide": {
+    "heading": "第 {n} 张幻灯片",
+    "selectHint": "选择幻灯片上的内容以设置格式。",
+    "background": "背景"
+  },
+  "animation": {
+    "entry": "进入动画，在幻灯片打开时播放",
+    "group": {
+      "fade": "淡化",
+      "zoom": "缩放",
+      "slide": "滑动",
+      "flip": "翻转",
+      "zoomScale": "缩放 / 比例",
+      "highlight": "突出显示",
+      "other": "其他"
+    },
+    "fadeIn": "淡入",
+    "fadeOut": "淡出",
+    "fadeUp": "向上淡入",
+    "fadeDown": "向下淡入",
+    "fadeLeft": "向左淡入",
+    "fadeRight": "向右淡入",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "slideUp": "向上滑入",
+    "slideDown": "向下滑入",
+    "slideLeft": "向左滑入",
+    "slideRight": "向右滑入",
+    "flipX": "水平翻转",
+    "flipY": "垂直翻转",
+    "flipUp": "向上翻转",
+    "flipDown": "向下翻转",
+    "grow": "变大",
+    "shrink": "变小",
+    "highlightRed": "红色突出",
+    "highlightGreen": "绿色突出",
+    "highlightBlue": "蓝色突出",
+    "currentRed": "当前项红色",
+    "currentGreen": "当前项绿色",
+    "currentBlue": "当前项蓝色",
+    "strike": "删除线",
+    "semiFadeOut": "半淡出",
+    "delay": "延迟 (ms)",
+    "duration": "时长 (ms)",
+    "appearOnClick": "点击时出现",
+    "order": "顺序",
+    "animation": "动画",
+    "selectHint": "选择幻灯片上的内容以添加动画。幻灯片本身的进入方式在下方设置。"
+  },
+  "interactions": {
+    "group": "组合：{name}",
+    "toggle": "切换",
+    "targets": "{name} 显示或隐藏的内容",
+    "selectIt": "选中它",
+    "this": "{name}（此元素）",
+    "hiddenAtStart": "初始隐藏",
+    "onName": "{label}：{name} 时",
+    "stateOnName": "{label}：{name} 时的状态",
+    "clickName": "点击名称即可选中。",
+    "empty": "这张幻灯片上还没有其他内容。",
+    "title": "交互",
+    "ownClicks": "此元素自己处理点击和悬停，但点击或悬停在其他对象上仍可以显示或隐藏它。",
+    "onClick": "点击时",
+    "imageClick": "点击这张图片会放大或显示弹出文字。在上方关闭这些选项，即可为它设置其他点击操作。",
+    "nothing": "无",
+    "goToSlide": "转到幻灯片",
+    "nextSlide": "下一张幻灯片",
+    "prevSlide": "上一张幻灯片",
+    "visibility": "显示、隐藏或改变元素",
+    "url": "打开网页",
+    "slideToGo": "要转到的幻灯片",
+    "slideDeleted": "幻灯片已删除",
+    "chooseSlide": "选择幻灯片",
+    "nameClick": "点击",
+    "nameHover": "悬停",
+    "webAddress": "网址",
+    "urlHint": "可打开 https://、http:// 和 mailto: 地址。",
+    "newTab": "在新标签页中打开",
+    "hoverStyle": "悬停样式",
+    "brighten": "变亮",
+    "lift": "浮起",
+    "grow": "变大",
+    "onHover": "悬停时",
+    "hoverHint": "指针离开它及其显示的内容后撤销。在触摸屏上点按一下即可开启或关闭。",
+    "hoverHintClick": "指针离开它及其显示的内容后撤销。在触摸屏上点按一下即可开启或关闭，除非它设置了点击操作。",
+    "startHidden": "初始隐藏，直到点击或悬停时显示",
+    "notShown": "这张幻灯片上还没有任何对象会显示它。",
+    "wholeGroup": "作用于整个组合。",
+    "works": "在演示、导出的 HTML 和分享链接中均有效。"
+  },
+  "states": {
+    "title": "状态",
+    "toggle": "切换 {name}",
+    "unnamed": "状态",
+    "next": "下一个状态",
+    "deleted": "状态已删除",
+    "addTitle": "添加一个状态，并录制元素在该状态下的样子",
+    "add": "+ 状态",
+    "recording": "正在录制：移动、调整大小、旋转或更改元素颜色即可改变此状态。点击“默认”或按 Esc 停止。",
+    "recordingShape": "正在录制：移动、调整大小、旋转、更改颜色或改变元素形状，即可改变此状态。点击“默认”或按 Esc 停止。",
+    "name": "状态名称",
+    "takes": "用时",
+    "durationLabel": "时长（毫秒）",
+    "easing": "缓动",
+    "flipAcross": "水平翻转",
+    "flipOver": "垂直翻转",
+    "scale": "缩放",
+    "shape": "形状",
+    "shapeLabel": "此状态下的形状",
+    "opacityLabel": "此状态下的不透明度",
+    "inFront": "置于最前",
+    "clear": "清除更改",
+    "delete": "删除状态",
+    "chooseHint": "选择一个状态，录制元素在其中的样子。点击或悬停会让元素进入某个状态（见“点击时”和“悬停时”）。",
+    "startsAs": "初始状态",
+    "atStep": "在步骤",
+    "step": "第 {step} 步",
+    "stateAtStep": "第 {step} 步的状态",
+    "removeStepTitle": "移除此步骤",
+    "removeStep": "移除第 {step} 步",
+    "addStepTitle": "当幻灯片前进一步时（按 → 或翻页器）改变状态",
+    "addStep": "+ 步骤",
+    "stepsHint": "步骤与幻灯片的分步内容一起计数：第 1 步是第一次按 → 或翻页器。后退会撤销它们。",
+    "backface": "翻转后不可见（用于翻转卡片）",
+    "zoomTitle": "添加一个“放大”状态，以及切换它的点击操作",
+    "zoom": "点击时放大"
+  },
+  "transition": {
+    "title": "切换效果",
+    "autoAnimate": "从上一张幻灯片自动过渡",
+    "autoAnimateHint": "相邻幻灯片上 ID 相同的元素会在两个位置之间变形过渡。复制一张幻灯片，重新排列元素，再开启此项即可看到变形过渡效果。",
+    "durationS": "时长 (s)",
+    "easing": {
+      "ease": "缓动",
+      "easeIn": "缓入",
+      "easeOut": "缓出",
+      "easeInOut": "缓入缓出",
+      "linear": "线性"
+    },
+    "slideTransition": "幻灯片切换效果",
+    "type": {
+      "fade": "淡入淡出",
+      "slide": "滑动",
+      "convex": "凸面",
+      "concave": "凹面",
+      "zoom": "缩放",
+      "differentialRotation": "较差自转"
+    },
+    "speed": "速度",
+    "fast": "快",
+    "slow": "慢"
+  },
+  "footer": {
+    "title": "页脚",
+    "show": "在此幻灯片上显示页脚",
+    "pageNumber": "在此幻灯片上显示页码",
+    "sectionPlaceholder": "节名称（显示在页脚中）",
+    "activeSection": "当前节",
+    "noSections": "尚未定义节。请在下方的“页脚样式”中添加。",
+    "section": "第 {n} 节"
+  },
+  "advanced": {
+    "title": "高级",
+    "hint": "幻灯片组、滚动、演示网格、版式网格和轴线。"
+  },
+  "slideGroup": {
+    "title": "幻灯片组",
+    "position": "组中第 {n} 张，共 {total} 张（这 {total} 张幻灯片共用一个页码）",
+    "remove": "移出组",
+    "ungroupAll": "全部取消分组",
+    "hint": "与相邻幻灯片分组，共用同一个页码。",
+    "withPrev": "与上一张分组",
+    "withNext": "与下一张分组"
+  },
+  "scroll": {
+    "title": "滚动",
+    "scroll": "滚动",
+    "down": "↓ 向下",
+    "sideways": "→ 横向",
+    "canvasWidth": "画布宽度",
+    "canvasHeight": "画布高度",
+    "widthPx": "宽度 (px)",
+    "heightPx": "高度 (px)",
+    "screens": "屏数",
+    "hintDown": "演示时每次显示一屏。用鼠标滚轮、触控板或手指向下滚动；方向键照常切换幻灯片。导出 PDF 和 PowerPoint 时每屏一页。",
+    "hintAcross": "演示时每次显示一屏。用鼠标滚轮、触控板或手指横向滚动；方向键照常切换幻灯片。导出 PDF 和 PowerPoint 时每屏一页。",
+    "hintOff": "把画布设得比屏幕更高或更宽，演示时即可在这张幻灯片中滚动。",
+    "offCanvas": {
+      "one": "有 {count} 个元素在画布外，因此不会显示。",
+      "other": "有 {count} 个元素在画布外，因此不会显示。"
+    }
+  },
+  "presentGrid": {
+    "title": "演示网格",
+    "defaultOn": "默认：显示网格（由顶栏控制）",
+    "defaultOff": "默认：隐藏网格（由顶栏控制）"
+  },
+  "layoutGrid": {
+    "title": "版式网格",
+    "show": "显示版式网格",
+    "columns": "列数",
+    "rows": "行数",
+    "gutter": "间距 (px)",
+    "marginX": "水平边距 (px)",
+    "marginY": "垂直边距 (px)",
+    "snap": "对齐到行列",
+    "presets": "预设"
+  },
+  "axisLines": {
+    "title": "轴线",
+    "vertical": "竖",
+    "horizontal": "横",
+    "snap": "吸附",
+    "remove": "移除轴线",
+    "add": "+ 添加轴线"
+  },
+  "customCss": {
+    "title": "自定义 CSS",
+    "hint": "从此模板创建的演示文稿在演示或导出时，应用于所有幻灯片的 CSS。"
+  }
+}

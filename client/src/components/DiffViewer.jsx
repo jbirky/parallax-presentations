@@ -4,6 +4,7 @@
 import { useState, useMemo } from 'react'
 import { X, Plus, Minus, ArrowRight, Move, Maximize2, Palette, Type, ChevronDown, ChevronUp } from 'lucide-react'
 import { diffPresentations } from '../utils/presentationDiff'
+import { useT } from '../i18n'
 
 const STATUS_COLORS = {
   added: '#22c55e',
@@ -25,7 +26,9 @@ const STATUS_ICONS = {
   'style-changed': Palette,
 }
 
-function StatusBadge({ status, small }) {
+// status: its color, and its words (panels.diff.status.<status>) unless label is given
+function StatusBadge({ status, label, small }) {
+  const t = useT()
   const color = STATUS_COLORS[status] || '#6b7280'
   return (
     <span style={{
@@ -34,13 +37,14 @@ function StatusBadge({ status, small }) {
       letterSpacing: 0.5, color, background: `${color}20`,
       padding: small ? '1px 6px' : '2px 8px', borderRadius: 4,
     }}>
-      {status}
+      {label ?? t(`panels.diff.status.${status}`)}
     </span>
   )
 }
 
 function ElementDiffRow({ el }) {
   const [open, setOpen] = useState(false)
+  const t = useT()
   const Icon = STATUS_ICONS[el.status] || ArrowRight
   const color = STATUS_COLORS[el.status] || '#6b7280'
 
@@ -55,7 +59,7 @@ function ElementDiffRow({ el }) {
       >
         <Icon size={13} style={{ color, flexShrink: 0 }} />
         <span style={{ color: '#c0c0d0', flex: 1 }}>
-          {el.newElement?.type || el.oldElement?.type || 'element'}
+          {el.newElement?.type || el.oldElement?.type || t('panels.diff.element')}
         </span>
         <StatusBadge status={el.status} small />
         {el.changes.length > 0 && (
@@ -74,6 +78,7 @@ function ElementDiffRow({ el }) {
 }
 
 export default function DiffViewer({ oldPresentation, newPresentation, oldLabel, newLabel, onClose }) {
+  const t = useT()
   const diff = useMemo(
     () => diffPresentations(oldPresentation, newPresentation),
     [oldPresentation, newPresentation]
@@ -102,18 +107,18 @@ export default function DiffViewer({ oldPresentation, newPresentation, oldLabel,
           flexShrink: 0,
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <h3 style={{ margin: 0, fontSize: 15, color: '#e0e0e0' }}>Version Diff</h3>
+            <h3 style={{ margin: 0, fontSize: 15, color: '#e0e0e0' }}>{t('panels.diff.title')}</h3>
             <span style={{ fontSize: 12, color: '#666' }}>{oldLabel} → {newLabel}</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            {diff.summary.added > 0 && <StatusBadge status={`+${diff.summary.added} added`} />}
-            {diff.summary.removed > 0 && <StatusBadge status={`-${diff.summary.removed} removed`} />}
+            {diff.summary.added > 0 && <StatusBadge label={t('panels.diff.summaryAdded', { count: diff.summary.added })} />}
+            {diff.summary.removed > 0 && <StatusBadge label={t('panels.diff.summaryRemoved', { count: diff.summary.removed })} />}
             {diff.summary.modified > 0 && (
               <span style={{ fontSize: 11, color: '#f59e0b', background: 'rgba(245,158,11,0.12)', padding: '2px 8px', borderRadius: 4, fontWeight: 600 }}>
-                {diff.summary.modified} modified
+                {t('panels.diff.summaryModified', { count: diff.summary.modified })}
               </span>
             )}
-            <button onClick={onClose} style={{
+            <button onClick={onClose} title={t('common.close')} aria-label={t('common.close')} style={{
               background: 'none', border: 'none', color: '#888', cursor: 'pointer', padding: 4,
             }}><X size={18} /></button>
           </div>
@@ -143,7 +148,7 @@ export default function DiffViewer({ oldPresentation, newPresentation, oldLabel,
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
                     <span style={{ fontSize: 13, color: '#d0d0e0', fontWeight: isSelected ? 600 : 400 }}>
-                      Slide {s.status === 'removed' ? s.oldIndex + 1 : s.newIndex + 1}
+                      {t('panels.diff.slide', { n: s.status === 'removed' ? s.oldIndex + 1 : s.newIndex + 1 })}
                     </span>
                     <span style={{
                       width: 8, height: 8, borderRadius: '50%', background: color, flexShrink: 0,
@@ -151,16 +156,16 @@ export default function DiffViewer({ oldPresentation, newPresentation, oldLabel,
                   </div>
                   {s.status !== 'unchanged' && (
                     <div style={{ fontSize: 11, color: color, marginTop: 2 }}>
-                      {s.status === 'modified' && `${s.elements.length} element${s.elements.length !== 1 ? 's' : ''} changed`}
-                      {s.status === 'added' && 'New slide'}
-                      {s.status === 'removed' && 'Deleted'}
+                      {s.status === 'modified' && t('panels.diff.elementsChanged', { count: s.elements.length })}
+                      {s.status === 'added' && t('panels.diff.newSlide')}
+                      {s.status === 'removed' && t('panels.diff.deleted')}
                     </div>
                   )}
                 </div>
               )
             })}
             {diff.slides.length === 0 && (
-              <div style={{ padding: 20, textAlign: 'center', color: '#666', fontSize: 13 }}>No slides to compare</div>
+              <div style={{ padding: 20, textAlign: 'center', color: '#666', fontSize: 13 }}>{t('panels.diff.noSlides')}</div>
             )}
           </div>
 
@@ -170,26 +175,26 @@ export default function DiffViewer({ oldPresentation, newPresentation, oldLabel,
               <>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
                   <h4 style={{ margin: 0, fontSize: 14, color: '#d0d0e0' }}>
-                    Slide {selected.status === 'removed' ? selected.oldIndex + 1 : selected.newIndex + 1}
+                    {t('panels.diff.slide', { n: selected.status === 'removed' ? selected.oldIndex + 1 : selected.newIndex + 1 })}
                   </h4>
                   <StatusBadge status={selected.status} />
                 </div>
 
                 {selected.status === 'added' && (
                   <div style={{ color: '#22c55e', fontSize: 13, padding: '12px 16px', background: 'rgba(34,197,94,0.08)', borderRadius: 8, border: '1px solid rgba(34,197,94,0.15)' }}>
-                    This slide was added. It has {(selected.slide.elements || []).length} element{(selected.slide.elements || []).length !== 1 ? 's' : ''}.
+                    {t('panels.diff.wasAdded', { count: (selected.slide.elements || []).length })}
                   </div>
                 )}
 
                 {selected.status === 'removed' && (
                   <div style={{ color: '#ef4444', fontSize: 13, padding: '12px 16px', background: 'rgba(239,68,68,0.08)', borderRadius: 8, border: '1px solid rgba(239,68,68,0.15)' }}>
-                    This slide was removed. It had {(selected.slide.elements || []).length} element{(selected.slide.elements || []).length !== 1 ? 's' : ''}.
+                    {t('panels.diff.wasRemoved', { count: (selected.slide.elements || []).length })}
                   </div>
                 )}
 
                 {selected.status === 'unchanged' && (
                   <div style={{ color: '#6b7280', fontSize: 13, padding: '12px 16px', background: 'rgba(107,114,128,0.08)', borderRadius: 8 }}>
-                    No changes detected on this slide.
+                    {t('panels.diff.noChanges')}
                   </div>
                 )}
 
@@ -200,7 +205,7 @@ export default function DiffViewer({ oldPresentation, newPresentation, oldLabel,
                         marginBottom: 12, padding: '10px 14px', background: 'rgba(245,158,11,0.06)',
                         borderRadius: 8, border: '1px solid rgba(245,158,11,0.12)',
                       }}>
-                        <div style={{ fontSize: 11, color: '#f59e0b', fontWeight: 600, marginBottom: 4, textTransform: 'uppercase', letterSpacing: 0.5 }}>Slide properties</div>
+                        <div style={{ fontSize: 11, color: '#f59e0b', fontWeight: 600, marginBottom: 4, textTransform: 'uppercase', letterSpacing: 0.5 }}>{t('panels.diff.slideProperties')}</div>
                         {selected.otherChanges.map((c, i) => (
                           <div key={i} style={{ fontSize: 12, color: '#d4a04a', lineHeight: 1.8 }}>{c}</div>
                         ))}
@@ -217,7 +222,7 @@ export default function DiffViewer({ oldPresentation, newPresentation, oldLabel,
                           textTransform: 'uppercase', letterSpacing: 0.5,
                           borderBottom: '1px solid rgba(255,255,255,0.06)',
                         }}>
-                          Element changes ({selected.elements.length})
+                          {t('panels.diff.elementChanges', { count: selected.elements.length })}
                         </div>
                         {selected.elements.map(el => (
                           <ElementDiffRow key={el.elementId} el={el} />
@@ -229,7 +234,7 @@ export default function DiffViewer({ oldPresentation, newPresentation, oldLabel,
               </>
             ) : (
               <div style={{ color: '#666', fontSize: 13, padding: 20, textAlign: 'center' }}>
-                Select a slide to view changes
+                {t('panels.diff.selectSlide')}
               </div>
             )}
           </div>

@@ -1,74 +1,37 @@
 import { useState, useRef, useEffect } from 'react'
 import { Play, X, GripVertical } from 'lucide-react'
 import { stateSteps } from '../utils/clickActions'
+import { tActive, useT } from '../i18n'
 
-const ANIMATION_TYPES = [
-  { value: 'fade-in', label: 'Fade In' },
-  { value: 'fade-out', label: 'Fade Out' },
-  { value: 'fade-up', label: 'Fade Up' },
-  { value: 'fade-down', label: 'Fade Down' },
-  { value: 'fade-left', label: 'Fade Left' },
-  { value: 'fade-right', label: 'Fade Right' },
-  { value: 'grow', label: 'Grow' },
-  { value: 'shrink', label: 'Shrink' },
-  { value: 'zoom-in', label: 'Zoom In' },
-  { value: 'slide-up', label: 'Slide Up' },
-  { value: 'slide-down', label: 'Slide Down' },
-  { value: 'slide-left', label: 'Slide Left' },
-  { value: 'slide-right', label: 'Slide Right' },
-  { value: 'flip-up', label: 'Flip Up' },
-  { value: 'flip-down', label: 'Flip Down' },
-  { value: 'highlight-red', label: 'Highlight Red' },
-  { value: 'highlight-green', label: 'Highlight Green' },
-  { value: 'highlight-blue', label: 'Highlight Blue' },
-  { value: 'highlight-current-red', label: 'Current Red' },
-  { value: 'highlight-current-green', label: 'Current Green' },
-  { value: 'highlight-current-blue', label: 'Current Blue' },
-  { value: 'strike', label: 'Strike Through' },
-  { value: 'semi-fade-out', label: 'Semi Fade Out' },
-]
+// The animations' names are panels.timeline.animations.<value>
+const ANIMATION_TYPES = ['fade-in', 'fade-out', 'fade-up', 'fade-down', 'fade-left', 'fade-right', 'grow', 'shrink', 'zoom-in', 'slide-up', 'slide-down', 'slide-left', 'slide-right', 'flip-up', 'flip-down', 'highlight-red', 'highlight-green', 'highlight-blue', 'highlight-current-red', 'highlight-current-green', 'highlight-current-blue', 'strike', 'semi-fade-out']
 
 const ELEMENT_COLORS = [
   '#6366f1', '#ec4899', '#14b8a6', '#f59e0b', '#8b5cf6',
   '#ef4444', '#22c55e', '#3b82f6', '#f97316', '#06b6d4',
 ]
 
+const TYPE_NAMES = new Set(['image', 'html', 'video', 'graph', 'equation', 'feynman', 'circuit', 'logic', 'freebody', 'venn', 'timing', 'gantt', 'music', 'imageviewer', 'raydiagram', 'geometry', 'periodic', 'harmonics', 'audio', 'table'])
+
 function getElementLabel(el) {
   if (el.type === 'text') {
     const doc = new DOMParser().parseFromString(el.content || '', 'text/html')
     const text = (doc.body.textContent || '').slice(0, 30)
-    return text || 'Text'
+    return text || tActive('panels.timeline.types.text')
   }
-  if (el.type === 'image') return 'Image'
-  if (el.type === 'shape') return el.shape || 'Shape'
-  if (el.type === 'code') return `Code (${el.language || 'text'})`
-  if (el.type === 'html') return 'HTML Embed'
-  if (el.type === 'video') return 'Video'
-  if (el.type === 'model') return el.name || '3D Model'
-  if (el.type === 'molecule') return el.name || 'Molecule'
-  if (el.type === 'graph') return 'Graph'
-  if (el.type === 'equation') return 'Equation'
-  if (el.type === 'feynman') return 'Feynman diagram'
-  if (el.type === 'circuit') return 'Circuit diagram'
-  if (el.type === 'logic') return 'Logic diagram'
-  if (el.type === 'freebody') return 'Free-body diagram'
-  if (el.type === 'venn') return 'Venn diagram'
-  if (el.type === 'timing') return 'Timing diagram'
-  if (el.type === 'gantt') return 'Gantt chart'
-  if (el.type === 'chart') return ({ pie: 'Pie chart', line: 'Line chart', waterfall: 'Waterfall chart' })[el.kind] || 'Bar chart'
-  if (el.type === 'music') return 'Music notation'
-  if (el.type === 'imageviewer') return 'Image viewer'
-  if (el.type === 'poll') return el.question ? `Poll: ${el.question.slice(0, 30)}` : 'Poll'
-  if (el.type === 'raydiagram') return 'Ray diagram'
-  if (el.type === 'geometry') return 'Geometry'
-  if (el.type === 'periodic') return 'Periodic table'
-  if (el.type === 'harmonics') return 'Spherical harmonics'
-  if (el.type === 'audio') return 'Audio'
-  if (el.type === 'table') return 'Table'
+  if (el.type === 'shape') return el.shape || tActive('panels.timeline.types.shape')
+  if (el.type === 'code') return tActive('panels.timeline.types.code', { language: el.language || 'text' })
+  if (el.type === 'model') return el.name || tActive('panels.timeline.types.model')
+  if (el.type === 'molecule') return el.name || tActive('panels.timeline.types.molecule')
+  if (el.type === 'chart') return tActive('panels.timeline.types.chart.' + (['pie', 'line', 'waterfall'].includes(el.kind) ? el.kind : 'bar'))
+  if (el.type === 'poll') return el.question ? tActive('panels.timeline.types.pollQuestion', { question: el.question.slice(0, 30) }) : tActive('panels.timeline.types.poll')
+  // The rest by their names, panels.timeline.types.<type>
+  if (TYPE_NAMES.has(el.type)) return tActive(`panels.timeline.types.${el.type}`)
   return el.type
 }
 
 export default function AnimationTimeline({ slide, onUpdateElement, onClose, onPreview }) {
+  const t = useT()
   const [dragItem, setDragItem] = useState(null)
 
   if (!slide) return null
@@ -108,24 +71,24 @@ export default function AnimationTimeline({ slide, onUpdateElement, onClose, onP
   return (
     <div className="animation-timeline">
       <div className="timeline-header">
-        <span style={{ fontWeight: 600, fontSize: 13 }}>Animation Timeline</span>
+        <span style={{ fontWeight: 600, fontSize: 13 }}>{t('panels.timeline.title')}</span>
         <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>
-          {fragmentElements.length} animated element{fragmentElements.length !== 1 ? 's' : ''}
+          {t('panels.timeline.animatedCount', { count: fragmentElements.length })}
         </span>
         <div style={{ marginLeft: 'auto', display: 'flex', gap: 6 }}>
           {onPreview && (
             <button className="btn btn-secondary" style={{ fontSize: 11, padding: '3px 10px' }} onClick={onPreview}>
-              <Play size={12} /> Preview
+              <Play size={12} /> {t('common.preview')}
             </button>
           )}
-          <button className="btn-icon" onClick={onClose} title="Close timeline"><X size={14} /></button>
+          <button className="btn-icon" onClick={onClose} title={t('panels.timeline.close')}><X size={14} /></button>
         </div>
       </div>
 
       <div className="timeline-body">
         {/* Initial state (non-fragment elements) */}
         <div className="timeline-step">
-          <div className="timeline-step-label">Initial</div>
+          <div className="timeline-step-label">{t('panels.timeline.initial')}</div>
           <div className="timeline-step-elements">
             {nonFragElements.slice(0, 5).map((el, i) => (
               <div key={el.id} className="timeline-element-chip" style={{ background: 'rgba(255,255,255,0.08)', opacity: 0.5 }}>
@@ -133,7 +96,7 @@ export default function AnimationTimeline({ slide, onUpdateElement, onClose, onP
               </div>
             ))}
             {nonFragElements.length > 5 && (
-              <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>+{nonFragElements.length - 5} more</span>
+              <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>{t('panels.timeline.more', { count: nonFragElements.length - 5 })}</span>
             )}
           </div>
         </div>
@@ -146,7 +109,7 @@ export default function AnimationTimeline({ slide, onUpdateElement, onClose, onP
             onDragOver={e => e.preventDefault()}
             onDrop={e => handleDrop(e, idx)}
           >
-            <div className="timeline-step-label">Step {idx}</div>
+            <div className="timeline-step-label">{t('panels.timeline.step', { n: idx })}</div>
             <div className="timeline-step-elements">
               {(groups[idx] || []).map((el, i) => (
                 <div
@@ -164,17 +127,17 @@ export default function AnimationTimeline({ slide, onUpdateElement, onClose, onP
                     className="timeline-anim-select"
                     onClick={e => e.stopPropagation()}
                   >
-                    {ANIMATION_TYPES.map(a => <option key={a.value} value={a.value}>{a.label}</option>)}
+                    {ANIMATION_TYPES.map(a => <option key={a} value={a}>{t(`panels.timeline.animations.${a}`)}</option>)}
                   </select>
                 </div>
               ))}
               {(stateChanges[idx] || []).map(([id, stateId]) => {
                 const el = slide.elements.find(e => e.id === id)
-                const name = stateId ? el?.states?.find(st => st.id === stateId)?.name || 'State' : 'Default'
+                const name = stateId ? el?.states?.find(st => st.id === stateId)?.name || t('panels.timeline.state') : t('common.default')
                 return (
-                  <div key={`st-${id}`} className="timeline-element-chip" title="Changes state at this step (set under States in the Properties panel)"
+                  <div key={`st-${id}`} className="timeline-element-chip" title={t('panels.timeline.stateHint')}
                     style={{ background: 'rgba(217,70,239,0.15)', borderColor: '#d946ef' }}>
-                    <span className="timeline-chip-label">◆ {el ? getElementLabel(el) : 'Element'} → {name}</span>
+                    <span className="timeline-chip-label">◆ {el ? getElementLabel(el) : t('panels.timeline.element')} → {name}</span>
                   </div>
                 )
               })}
@@ -189,7 +152,7 @@ export default function AnimationTimeline({ slide, onUpdateElement, onClose, onP
           onDrop={e => handleDrop(e, maxIndex + 1)}
         >
           <div className="timeline-step-label" style={{ opacity: 0.4 }}>+</div>
-          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Drop here for new step</span>
+          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>{t('panels.timeline.dropNewStep')}</span>
         </div>
       </div>
     </div>

@@ -12,18 +12,16 @@ import DeckFontOptions from './DeckFontOptions'
 import { deckFont, deckFontName } from '../utils/deckFont'
 import { themeOf, themeBackgroundStyle, deckTextFont, deckTextStyles } from '../utils/themes'
 import { textSizes, withTextStyles, cleanTextStyles, MIN_SIZE, MAX_SIZE, HEADING_WEIGHTS } from '../utils/textStyles'
+import { useT } from '../i18n'
 
-const SIZES = [
-  { key: 'h1Size', label: 'Heading 1', hint: 'Section headers' },
-  { key: 'h2Size', label: 'Heading 2', hint: 'Slide titles' },
-  { key: 'h3Size', label: 'Heading 3', hint: 'Column headings' },
-  { key: 'bodySize', label: 'Body text', hint: 'Paragraphs, lists' },
-]
+// Each size's name and hint: panels.textStyles.sizes.<key>.label and .hint
+const SIZES = ['h1Size', 'h2Size', 'h3Size', 'bodySize']
 
-const WEIGHT_NAMES = { 400: 'Regular', 500: 'Medium', 600: 'Semibold', 700: 'Bold', 800: 'Extra bold', 900: 'Black' }
+// The weights' names are panels.textStyles.weights.<weight>
 
 // A size in px: typed freely, applied once it's a size that can be used
 function SizeField({ id, value, custom, onChange, onReset, label }) {
+  const t = useT()
   const shown = String(Math.round(value))
   const [draft, setDraft] = useState(shown)
   useEffect(() => setDraft(shown), [shown])
@@ -38,7 +36,7 @@ function SizeField({ id, value, custom, onChange, onReset, label }) {
         value={draft} onChange={e => apply(e.target.value)} onBlur={() => setDraft(shown)} />
       <span className="text-style-unit">px</span>
       <button type="button" className="btn-icon" onClick={onReset} disabled={!custom}
-        title={custom ? `${label} back to its default size` : 'The default size'} aria-label={`Reset ${label} size`}
+        title={custom ? t('panels.textStyles.backToDefault', { name: label }) : t('panels.textStyles.defaultSize')} aria-label={t('panels.textStyles.resetSize', { name: label })}
         style={{ visibility: custom ? 'visible' : 'hidden' }}>
         <RotateCcw size={12} />
       </button>
@@ -48,23 +46,25 @@ function SizeField({ id, value, custom, onChange, onReset, label }) {
 
 // The styles as a small slide: each one in its size and font, in the theme's colors
 function Specimen({ theme, sizes, bodyFont, headingFont, weight }) {
-  const t = themeOf(theme)
+  const t = useT()
+  const th = themeOf(theme)
   // A third of the slide's size, so body text can be read
   const scale = 0.3
   const heading = (size, text) => (
-    <div style={{ fontSize: size * scale, fontFamily: headingFont, fontWeight: weight, color: t.heading, lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{text}</div>
+    <div style={{ fontSize: size * scale, fontFamily: headingFont, fontWeight: weight, color: th.heading, lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{text}</div>
   )
   return (
     <div className="text-style-specimen" style={{ ...themeBackgroundStyle(theme) }} aria-hidden="true">
-      {heading(sizes.h1Size, 'Heading 1')}
-      {heading(sizes.h2Size, 'Slide title')}
-      {heading(sizes.h3Size, 'Heading 3')}
-      <div style={{ fontSize: sizes.bodySize * scale, fontFamily: bodyFont, color: t.text, lineHeight: 1.4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Body text</div>
+      {heading(sizes.h1Size, t('panels.textStyles.specimen.h1'))}
+      {heading(sizes.h2Size, t('panels.textStyles.specimen.h2'))}
+      {heading(sizes.h3Size, t('panels.textStyles.specimen.h3'))}
+      <div style={{ fontSize: sizes.bodySize * scale, fontFamily: bodyFont, color: th.text, lineHeight: 1.4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t('panels.textStyles.specimen.body')}</div>
     </div>
   )
 }
 
 export default function TextStylesEditor({ textStyles, font, theme, onChange, onFont }) {
+  const t = useT()
   const clean = cleanTextStyles(textStyles) || {}
   // What's shown: the deck's own styles, or else its theme's
   const sizes = textSizes(deckTextStyles(clean, theme))
@@ -72,9 +72,9 @@ export default function TextStylesEditor({ textStyles, font, theme, onChange, on
   // The deck's font, or its theme's (utils/themes.js)
   const bodyFont = deckFont(deckTextFont(font, theme))
   // The theme's heading font and weight, until the deck has its own
-  const t = themeOf(theme)
-  const defaultWeight = t.textStyles?.headingWeight || 700
-  const themeHeadingFont = t.textStyles?.headingFont
+  const th = themeOf(theme)
+  const defaultWeight = th.textStyles?.headingWeight || 700
+  const themeHeadingFont = th.textStyles?.headingFont
   const headingFont = clean.headingFont || themeHeadingFont || bodyFont
   const weight = clean.headingWeight || defaultWeight
   const anyCustom = Object.keys(clean).length > 0
@@ -82,12 +82,12 @@ export default function TextStylesEditor({ textStyles, font, theme, onChange, on
   return (
     <div className="text-styles">
       <p className="prop-hint">
-        The size and font of every slide’s text. Text you gave a size or font of its own keeps it.
+        {t('panels.textStyles.intro')}
       </p>
       <Specimen theme={theme} sizes={sizes} bodyFont={bodyFont} headingFont={headingFont} weight={weight} />
 
-      <h4 className="text-styles-heading">Sizes</h4>
-      {SIZES.map(({ key, label, hint }) => (
+      <h4 className="text-styles-heading">{t('panels.textStyles.sizesHeading')}</h4>
+      {SIZES.map(key => [key, t('panels.textStyles.sizes.' + key + '.label'), t('panels.textStyles.sizes.' + key + '.hint')]).map(([key, label, hint]) => (
         <div key={key} className="text-style-row">
           <label htmlFor={`text-style-${key}`}>
             <span>{label}</span>
@@ -98,30 +98,30 @@ export default function TextStylesEditor({ textStyles, font, theme, onChange, on
         </div>
       ))}
 
-      <h4 className="text-styles-heading">Fonts</h4>
+      <h4 className="text-styles-heading">{t('panels.textStyles.fontsHeading')}</h4>
       <label className="text-style-field">
-        <span>Body text</span>
+        <span>{t('panels.textStyles.bodyText')}</span>
         <select className="prop-input" value={font || ''} onChange={e => onFont(e.target.value || null)}>
-          <option value="">Default ({deckFontName(deckTextFont('', theme))})</option>
+          <option value="">{t('panels.textStyles.defaultFont', { font: deckFontName(deckTextFont('', theme)) })}</option>
           <DeckFontOptions />
         </select>
       </label>
       <label className="text-style-field">
-        <span>Headings</span>
+        <span>{t('panels.textStyles.headings')}</span>
         <select className="prop-input" value={clean.headingFont || ''} onChange={e => set({ headingFont: e.target.value || null })}>
-          <option value="">{themeHeadingFont ? `Default (${deckFontName(themeHeadingFont)})` : 'Same as body text'}</option>
+          <option value="">{themeHeadingFont ? t('panels.textStyles.defaultFont', { font: deckFontName(themeHeadingFont) }) : t('panels.textStyles.sameAsBody')}</option>
           <DeckFontOptions />
         </select>
       </label>
       <label className="text-style-field">
-        <span>Heading weight</span>
+        <span>{t('panels.textStyles.headingWeight')}</span>
         <select className="prop-input" value={weight} onChange={e => set({ headingWeight: Number(e.target.value) })}>
-          {HEADING_WEIGHTS.map(w => <option key={w} value={w}>{WEIGHT_NAMES[w]}{w === defaultWeight ? ' (default)' : ''}</option>)}
+          {HEADING_WEIGHTS.map(w => <option key={w} value={w}>{w === defaultWeight ? t('panels.textStyles.weightDefault', { name: t(`panels.textStyles.weights.${w}`) }) : t(`panels.textStyles.weights.${w}`)}</option>)}
         </select>
       </label>
 
       <button type="button" className="btn btn-secondary text-styles-reset" disabled={!anyCustom} onClick={() => onChange(null)}>
-        <RotateCcw size={13} /> Reset sizes and heading font
+        <RotateCcw size={13} /> {t('panels.textStyles.reset')}
       </button>
     </div>
   )

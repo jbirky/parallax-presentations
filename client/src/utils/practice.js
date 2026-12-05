@@ -10,6 +10,7 @@
 import { generateRevealHTML, openDeckWindow, scriptValue } from './generateHTML'
 import { localizeLibraries } from './libraries'
 import { outlineLines, textOf } from './outline'
+import { tActive } from '../i18n'
 
 export const PRACTICE_MESSAGE = 'parallax-practice-run'
 // Runs kept with a deck, the newest last
@@ -24,19 +25,26 @@ export function practicePlan(deck, { referencesCount = 0 } = {}) {
   outlineLines(deck, { referencesCount }).forEach(L => {
     if (L.kind === 'slide') {
       const m = Number(deck.slides[L.index] && deck.slides[L.index].minutes)
-      slides.push({ id: L.slideId, n: L.n, title: textOf(L.html) || 'Slide ' + L.n, allotted: m > 0 ? Math.round(m * 60) : null })
-    } else if (L.kind === 'references') slides.push({ id: 'references', n: L.n, title: 'References', allotted: null })
+      slides.push({ id: L.slideId, n: L.n, title: textOf(L.html) || tActive('editor.practice.slideN', { n: L.n }), allotted: m > 0 ? Math.round(m * 60) : null })
+    } else if (L.kind === 'references') slides.push({ id: 'references', n: L.n, title: tActive('editor.practice.references'), allotted: null })
   })
   const target = Number(deck && deck.timerDuration != null ? deck.timerDuration : 20) || 0
   return { slides, target: target > 0 ? Math.round(target * 60) : null }
 }
 
-// Opens the practice window
-export function practiceInWindow(presentation, { referencesCount = 0 } = {}) {
+// The practice window's words, in the language showing (relayPractice's
+// `words`; it has the English itself)
+const PRACTICE_WORDS = ['slide', 'slideN', 'talk', 'pause', 'resume', 'finish', 'ofTime', 'onPace', 'behind', 'ahead', 'skipped',
+  'heading', 'onTime', 'over', 'toSpare', 'colSlide', 'colPlanned', 'colPractice', 'colDifference', 'colTime', 'again', 'close',
+  'saved', 'tooShort', 'notSaved']
+export const practiceWords = () => Object.fromEntries(PRACTICE_WORDS.map(k => [k, tActive(`editor.practice.window.${k}`)]))
+
+// Opens the practice window; locale: the editor's language, for the deck's own controls
+export function practiceInWindow(presentation, { referencesCount = 0, locale } = {}) {
   const plan = practicePlan(presentation, { referencesCount })
-  const config = { presentationId: presentation.id, message: PRACTICE_MESSAGE, runId: newRunId(), ...plan }
-  const deck = localizeLibraries(generateRevealHTML(presentation, { bridge: true }))
-  return openDeckWindow(deck, { title: 'Practice · ' + (presentation.title || 'Presentation'), script: '(' + relayPractice.toString() + ')(' + scriptValue(config) + ', frame)' })
+  const config = { presentationId: presentation.id, message: PRACTICE_MESSAGE, runId: newRunId(), words: practiceWords(), ...plan }
+  const deck = localizeLibraries(generateRevealHTML(presentation, { bridge: true, locale }))
+  return openDeckWindow(deck, { title: tActive('editor.practice.windowTitle', { title: presentation.title || tActive('editor.practice.untitled') }), script: '(' + relayPractice.toString() + ')(' + scriptValue(config) + ', frame)' })
 }
 
 // A run kept with the deck, replacing the one with its id; the last
@@ -101,9 +109,20 @@ export function minutesFromRun(deck, run) {
 // shows the run as a table. Injected as source text, so everything it uses
 // is inside it.
 //
-// config: { presentationId, message, runId, slides: [{ id, n, title, allotted }], target }
+// config: { presentationId, message, runId, slides: [{ id, n, title, allotted }], target, words }
+// words: what it says (practiceWords), English when not given; {n} and {time} in them are filled in
 export function relayPractice(config, frame) {
   const slides = config.slides || []
+  const words = Object.assign({
+    slide: 'Slide', slideN: 'Slide {n}', talk: 'Talk', pause: 'Pause', resume: 'Resume', finish: 'Finish',
+    ofTime: 'of {time}', onPace: 'On pace', behind: '{time} behind plan', ahead: '{time} ahead of plan', skipped: 'skipped',
+    heading: 'Practice run', onTime: 'right on time', over: '{time} over', toSpare: '{time} to spare',
+    colSlide: 'Slide', colPlanned: 'Planned', colPractice: 'Practice', colDifference: 'Difference', colTime: 'Time',
+    again: 'Practice again', close: 'Close',
+    saved: 'Saved with the deck: in the editor, Present ▾ → Practice runs.', tooShort: 'Too short to keep.',
+    notSaved: 'The editor that opened this window is closed, so this run wasn’t saved.',
+  }, config.words || {})
+  const w = (k, vars) => String(words[k]).replace(/\{(\w+)\}/g, (m, name) => (vars && name in vars ? vars[name] : m))
   const at = {}
   slides.forEach((s, i) => { at[s.id] = i })
   let runId = config.runId, started = Date.now()
@@ -183,9 +202,9 @@ export function relayPractice(config, frame) {
   const hud = document.createElement('div')
   hud.className = 'pp-hud'
   hud.setAttribute('role', 'status')
-  hud.innerHTML = '<div class="pp-col pp-this"><div class="pp-line"><span class="pp-dim pp-which">Slide</span><span class="pp-big pp-st">0:00</span><span class="pp-dim pp-alloc"></span></div><div class="pp-bar"><i></i></div></div>' +
-    '<div class="pp-col"><div class="pp-line"><span class="pp-dim">Talk</span><span class="pp-big pp-tt">0:00</span><span class="pp-dim pp-target"></span></div><div class="pp-pace"></div></div>' +
-    '<button type="button" class="pp-pause">Pause</button><button type="button" class="pp-finish">Finish</button>'
+  hud.innerHTML = '<div class="pp-col pp-this"><div class="pp-line"><span class="pp-dim pp-which">' + esc(w('slide')) + '</span><span class="pp-big pp-st">0:00</span><span class="pp-dim pp-alloc"></span></div><div class="pp-bar"><i></i></div></div>' +
+    '<div class="pp-col"><div class="pp-line"><span class="pp-dim">' + esc(w('talk')) + '</span><span class="pp-big pp-tt">0:00</span><span class="pp-dim pp-target"></span></div><div class="pp-pace"></div></div>' +
+    '<button type="button" class="pp-pause">' + esc(w('pause')) + '</button><button type="button" class="pp-finish">' + esc(w('finish')) + '</button>'
   document.body.appendChild(hud)
   const $ = sel => hud.querySelector(sel)
 
@@ -200,17 +219,17 @@ export function relayPractice(config, frame) {
     const t = totals()
     const s = current != null && at[current] != null ? slides[at[current]] : null
     const here = current != null ? t[current] || 0 : 0
-    $('.pp-which').textContent = s ? 'Slide ' + s.n : 'Slide'
+    $('.pp-which').textContent = s ? w('slideN', { n: s.n }) : w('slide')
     $('.pp-st').textContent = clock(here)
-    $('.pp-alloc').textContent = s && s.allotted ? 'of ' + clock(s.allotted) : ''
+    $('.pp-alloc').textContent = s && s.allotted ? w('ofTime', { time: clock(s.allotted) }) : ''
     $('.pp-bar i').style.width = s && s.allotted ? Math.min(100, here / s.allotted * 100) + '%' : '0'
     $('.pp-this').classList.toggle('over', !!(s && s.allotted && here > s.allotted))
     const total = Object.keys(t).reduce((a, k) => a + t[k], 0)
     $('.pp-tt').textContent = clock(total)
-    $('.pp-target').textContent = config.target ? 'of ' + clock(config.target) : ''
+    $('.pp-target').textContent = config.target ? w('ofTime', { time: clock(config.target) }) : ''
     const d = pace(t), p = $('.pp-pace')
     p.className = 'pp-pace' + (d == null || Math.abs(d) < 5 ? '' : d > 0 ? ' behind' : ' ahead')
-    p.textContent = d == null ? '' : Math.abs(d) < 5 ? 'On pace' : d > 0 ? clock(d) + ' behind plan' : clock(-d) + ' ahead of plan'
+    p.textContent = d == null ? '' : Math.abs(d) < 5 ? w('onPace') : d > 0 ? w('behind', { time: clock(d) }) : w('ahead', { time: clock(-d) })
     hud.classList.toggle('paused', paused)
   }
 
@@ -226,7 +245,7 @@ export function relayPractice(config, frame) {
   $('.pp-pause').addEventListener('click', () => {
     bank()
     paused = !paused
-    $('.pp-pause').textContent = paused ? 'Resume' : 'Pause'
+    $('.pp-pause').textContent = paused ? w('resume') : w('pause')
     draw()
     send()
     frame.focus()
@@ -248,17 +267,17 @@ export function relayPractice(config, frame) {
       const cls = diff == null ? 'none' : diff > 5 ? 'over' : diff < -5 ? 'under' : ''
       return '<tr><td class="num">' + r.n + '</td><td class="title">' + esc(r.title) + '</td>' +
         '<td class="num">' + (r.allotted ? clock(r.allotted) : '<span class="none">–</span>') + '</td>' +
-        '<td class="num">' + (r.seconds ? clock(r.seconds) : '<span class="none">skipped</span>') + '</td>' +
+        '<td class="num">' + (r.seconds ? clock(r.seconds) : '<span class="none">' + esc(w('skipped')) + '</span>') + '</td>' +
         '<td class="num ' + cls + '">' + (diff == null ? '' : clock(diff, true)) + '</td>' +
         '<td><div class="pp-b"><i class="' + (r.allotted && r.seconds > r.allotted + 5 ? 'o' : '') + '" style="width:' + (r.seconds / longest * 100) + '%"></i>' +
         (r.allotted ? '<u style="left:' + (r.allotted / longest * 100) + '%"></u>' : '') + '</div></td></tr>'
     }).join('')
     const over = config.target ? run.total - config.target : null
-    summary.innerHTML = '<div class="pp-in"><h1>Practice run</h1>' +
-      '<p class="pp-lead"><b>' + clock(run.total) + '</b>' + (config.target ? ' of ' + clock(config.target) + ' · ' + (Math.abs(over) < 5 ? 'right on time' : over > 0 ? '<span class="over">' + clock(over) + ' over</span>' : '<span class="under">' + clock(-over) + ' to spare</span>') : '') + '</p>' +
-      '<table><thead><tr><th class="num">#</th><th>Slide</th><th class="num">Planned</th><th class="num">Practice</th><th class="num">Difference</th><th>Time</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<div class="pp-acts"><button type="button" class="pp-primary pp-again">Practice again</button><button type="button" class="pp-close">Close</button>' +
-      '<span class="pp-note">' + (sent ? 'Saved with the deck: in the editor, Present ▾ → Practice runs.' : run.total < 3 ? 'Too short to keep.' : 'The editor that opened this window is closed, so this run wasn’t saved.') + '</span></div></div>'
+    summary.innerHTML = '<div class="pp-in"><h1>' + esc(w('heading')) + '</h1>' +
+      '<p class="pp-lead"><b>' + clock(run.total) + '</b>' + (config.target ? ' ' + esc(w('ofTime', { time: clock(config.target) })) + ' · ' + (Math.abs(over) < 5 ? esc(w('onTime')) : over > 0 ? '<span class="over">' + esc(w('over', { time: clock(over) })) + '</span>' : '<span class="under">' + esc(w('toSpare', { time: clock(-over) })) + '</span>') : '') + '</p>' +
+      '<table><thead><tr><th class="num">#</th><th>' + esc(w('colSlide')) + '</th><th class="num">' + esc(w('colPlanned')) + '</th><th class="num">' + esc(w('colPractice')) + '</th><th class="num">' + esc(w('colDifference')) + '</th><th>' + esc(w('colTime')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="pp-acts"><button type="button" class="pp-primary pp-again">' + esc(w('again')) + '</button><button type="button" class="pp-close">' + esc(w('close')) + '</button>' +
+      '<span class="pp-note">' + esc(sent ? w('saved') : run.total < 3 ? w('tooShort') : w('notSaved')) + '</span></div></div>'
     document.body.appendChild(summary)
     summary.querySelector('.pp-again').addEventListener('click', again)
     summary.querySelector('.pp-close').addEventListener('click', () => window.close())
@@ -271,7 +290,7 @@ export function relayPractice(config, frame) {
     paused = false
     done = false
     since = Date.now()
-    $('.pp-pause').textContent = 'Pause'
+    $('.pp-pause').textContent = w('pause')
     hud.style.display = ''
     ticker = setInterval(draw, 250)
     try { frame.contentWindow.postMessage({ type: 'parallax-deck-go', slide: 0 }, '*') } catch (e) { /* the deck stays where it is */ }

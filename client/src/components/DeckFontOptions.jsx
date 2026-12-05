@@ -5,10 +5,13 @@
 // Font (the deck's font) and the Themes panel's Text tab (body text's and
 // the headings' fonts). Their values are CSS font family lists, which is
 // what decks save.
+import { useT } from '../i18n'
+
 export default function DeckFontOptions() {
+  const t = useT()
   return (
     <>
-      <optgroup label="Sans-serif">
+      <optgroup label={t('toolbar.format.fontGroups.sansSerif')}>
         <option value="Arial, sans-serif">Arial</option>
         <option value="'Helvetica Neue', sans-serif">Helvetica</option>
         <option value="Inter, sans-serif">Inter</option>
@@ -37,7 +40,7 @@ export default function DeckFontOptions() {
         <option value="Saira, sans-serif">Saira</option>
         <option value="'Computer Modern Sans', sans-serif">Computer Modern Sans</option>
       </optgroup>
-      <optgroup label="Rounded">
+      <optgroup label={t('toolbar.format.fontGroups.rounded')}>
         <option value="Comfortaa, sans-serif">Comfortaa</option>
         <option value="Nunito, sans-serif">Nunito</option>
         <option value="'Nunito Sans', sans-serif">Nunito Sans</option>
@@ -46,12 +49,12 @@ export default function DeckFontOptions() {
         <option value="'M PLUS Rounded 1c', sans-serif">M PLUS Rounded 1c</option>
         <option value="Jura, sans-serif">Jura</option>
       </optgroup>
-      <optgroup label="Condensed">
+      <optgroup label={t('toolbar.format.fontGroups.condensed')}>
         <option value="'Barlow Condensed', sans-serif">Barlow Condensed</option>
         <option value="'Asap Condensed', sans-serif">Asap Condensed</option>
         <option value="'Roboto Condensed', sans-serif">Roboto Condensed</option>
       </optgroup>
-      <optgroup label="Serif">
+      <optgroup label={t('toolbar.format.fontGroups.serif')}>
         <option value="Georgia, serif">Georgia</option>
         <option value="'Times New Roman', serif">Times New Roman</option>
         <option value="'Playfair Display', serif">Playfair Display</option>
@@ -60,7 +63,7 @@ export default function DeckFontOptions() {
         <option value="'EB Garamond', Georgia, serif">EB Garamond</option>
         <option value="'Computer Modern Serif', serif">Computer Modern</option>
       </optgroup>
-      <optgroup label="Monospace">
+      <optgroup label={t('toolbar.format.fontGroups.monospace')}>
         <option value="'Courier New', monospace">Courier New</option>
         <option value="'Courier Prime', monospace">Courier Prime</option>
         <option value="'Martian Mono', monospace">Martian Mono</option>
@@ -73,7 +76,7 @@ export default function DeckFontOptions() {
         <option value="'B612 Mono', monospace">B612 Mono</option>
         <option value="'DM Mono', monospace">DM Mono</option>
       </optgroup>
-      <optgroup label="Display">
+      <optgroup label={t('toolbar.format.fontGroups.display')}>
         <option value="Impact, sans-serif">Impact</option>
         <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
         <option value="'Big Shoulders Display', sans-serif">Big Shoulders</option>

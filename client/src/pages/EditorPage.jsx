@@ -49,7 +49,7 @@ import DeckFontOptions from '../components/DeckFontOptions'
 import FontLists from '../components/FontLists'
 import { deckFontName } from '../utils/deckFont'
 import { slidePalette, ownBackground, themeOf, deckTheme, isLegacyBackground, newSlideBackground, deckTextFont } from '../utils/themes'
-import { changeLayout, editingHint, placeholderHint } from '../utils/placeholders'
+import { changeLayout, editingHint } from '../utils/placeholders'
 import { pickFile } from '../utils/pickFile'
 import KeyboardShortcuts from '../components/KeyboardShortcuts'
 import { openReportProblem, setReportPresentation } from '../components/ReportProblem'
@@ -159,6 +159,7 @@ import registry from '../plugins/PluginRegistry'
 import { selectionInfo } from '../utils/elementDocs'
 import PluginBrowser from '../components/PluginBrowser'
 import { libUrl, localizeLibraries } from '../utils/libraries'
+import { useI18n, tActive, Trans } from '../i18n'
 
 // A new graph's size on the slide
 const GRAPH_SIZE = { w: 560, h: 400 }
@@ -173,8 +174,8 @@ const ZENODO_ENABLED = false
 
 // Downloads the presentation as one HTML file with its libraries and uploads
 // inlined, so it works offline and anywhere
-async function downloadOfflineHTML(presentation) {
-  const offline = await generateOfflineHTML(generateRevealHTML(presentation))
+async function downloadOfflineHTML(presentation, locale) {
+  const offline = await generateOfflineHTML(generateRevealHTML(presentation, { locale }))
   const blob = new Blob([offline], { type: 'text/html' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
@@ -213,7 +214,7 @@ const textExtensions = () => [
   Link.configure({ openOnClick: false }),
   Image.configure({ inline: false }),
   // A placeholder's own hint while it's empty (utils/placeholders.js)
-  Placeholder.configure({ placeholder: () => editingHint.current || 'Click to start typing...' }),
+  Placeholder.configure({ placeholder: () => editingHint.current || tActive('editor.text.placeholder') }),
   MathNode,
   CitationNode,
   BlockStyle,
@@ -252,6 +253,7 @@ const hasPolls = (presentation, kind) => (presentation?.slides || [])
   .some(slide => (slide.elements || []).some(el => el.type === 'poll' && (!kind || el.kind === kind)))
 
 export default function EditorPage({ presentationId, isTemplate = false, onGoHome, guest = null, theme, onThemeChange }) {
+  const { t, locale } = useI18n()
   // The deck lives in a Yjs document; setPresentation works like a useState setter
   const { deck: presentation, setDeck, resetDeck, attachDeck, undo: undoDeck, redo: redoDeck, canUndo, canRedo, stopCapturing, holdStep } = useDeckDoc()
   // A viewer of a team's presentation looks through it and presents it; their
@@ -378,7 +380,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   // or its editor); if so, says who
   const heldByOther = useCallback((elementId, why = '') => {
     const peer = editorOf(peersRef.current, elementId)
-    if (peer) showNotice(editingMessage(peer) + why)
+    if (peer) showNotice(editingMessage(peer, why))
     return !!peer
   }, [showNotice])
   const [shareStatus, setShareStatus] = useState({ shared: false, token: null })
@@ -386,9 +388,9 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   // for the owner, who edits it, and the owner's AI collaborator links (cloud,
   // not for guests; a template has no editors)
   const shareItems = [
-    isCloud && !guest && !isEditor && { label: 'Share link…', icon: <Share2 size={13} />, action: async () => { const status = await api.getShareStatus(presentationId); setShareStatus(status); setShowShareModal(true) } },
-    isCloud && !guest && !isTemplate && { label: 'Editors…', icon: <Users size={13} />, action: async () => { setAccess(await api.getCollaborators(presentationId)); setShowEditorsModal(true) } },
-    isCloud && !guest && !isEditor && !isTemplate && { label: 'AI collaborator link…', icon: <Bot size={13} />, title: 'Let an AI chat app such as Claude or ChatGPT read and change this presentation', action: () => setShowAiLinks(true) },
+    isCloud && !guest && !isEditor && { label: t('editor.share.shareLink'), icon: <Share2 size={13} />, action: async () => { const status = await api.getShareStatus(presentationId); setShareStatus(status); setShowShareModal(true) } },
+    isCloud && !guest && !isTemplate && { label: t('editor.share.editors'), icon: <Users size={13} />, action: async () => { setAccess(await api.getCollaborators(presentationId)); setShowEditorsModal(true) } },
+    isCloud && !guest && !isEditor && !isTemplate && { label: t('editor.share.aiLink'), icon: <Bot size={13} />, title: t('editor.share.aiLinkTitle'), action: () => setShowAiLinks(true) },
   ].filter(Boolean)
   const [showTimeline, setShowTimeline] = useState(false)
   const [smartGuidesEnabled, setSmartGuidesEnabled] = useState(true)
@@ -648,7 +650,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
       unloadPlugin(u.pluginId)
       startPlugins().then(() => setPluginsChanged(n => n + 1))
     }
-    showNotice(`${u.name} in this deck is now version ${u.to}`)
+    showNotice(tActive('editor.plugins.updated', { name: u.name, version: u.to }))
   }, [startPlugins, showNotice])
 
   // Load GitHub + Zenodo config on mount
@@ -718,7 +720,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
     setGithubStatus(null)
     try {
       const result = await api.pushToGithub(presentationId, githubCommitMsg.trim() || undefined)
-      setGithubStatus({ type: 'success', message: 'Pushed to GitHub', url: result.url })
+      setGithubStatus({ type: 'success', message: t('editor.github.pushed'), url: result.url })
       setGithubCommitMsg('')
     } catch (err) {
       setGithubStatus({ type: 'error', message: err.message })
@@ -734,7 +736,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
       const result = await api.saveZenodoConfig(data)
       setZenodoConfig(result)
       setZenodoToken('')
-      setZenodoStatus({ type: 'success', message: 'Settings saved' })
+      setZenodoStatus({ type: 'success', message: t('editor.zenodo.settingsSaved') })
     } catch (err) {
       setZenodoStatus({ type: 'error', message: err.message })
     }
@@ -750,10 +752,9 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
         keywords: zenodoMeta.keywords.trim() ? zenodoMeta.keywords.split(',').map(k => k.trim()).filter(Boolean) : undefined,
         license: zenodoMeta.license || undefined,
       }
-      if (!meta.creators.length) throw new Error('At least one creator name is required')
+      if (!meta.creators.length) throw new Error(t('editor.zenodo.creatorRequired'))
       const result = await api.publishToZenodo(presentationId, meta)
-      const verb = result.isNewVersion ? 'New version published' : 'Published'
-      setZenodoStatus({ type: 'success', message: `${verb}! DOI: ${result.doi}`, url: result.url, doi: result.doi })
+      setZenodoStatus({ type: 'success', message: t(result.isNewVersion ? 'editor.zenodo.publishedNewVersion' : 'editor.zenodo.published', { doi: result.doi }), url: result.url, doi: result.doi })
       api.getZenodoStatus(presentationId).then(setZenodoPubStatus).catch(() => {})
     } catch (err) {
       setZenodoStatus({ type: 'error', message: err.message })
@@ -790,13 +791,13 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
     const peer = editorOf(peers, openElementId)
     if (openElementId === editingElementId) {
       stopEditingElement()
-      showNotice(`${peer.self ? 'Your other tab' : peer.name} started editing this at the same moment`)
+      showNotice(peer.self ? tActive('editor.peers.startedEditingSelf') : tActive('editor.peers.startedEditing', { name: peer.name }))
     } else if (openElementId === recording?.elementId) {
       setRecording(null)
-      showNotice(`${peer.self ? 'Your other tab' : peer.name} opened this at the same moment, so recording its state stopped`)
+      showNotice(peer.self ? tActive('editor.peers.openedRecordingSelf') : tActive('editor.peers.openedRecording', { name: peer.name }))
     } else if (warnedRef.current !== openElementId) {
       warnedRef.current = openElementId
-      showNotice(`${peer.self ? 'Your other tab' : peer.name} opened this at the same moment. Whoever saves last replaces the other's changes.`)
+      showNotice(peer.self ? tActive('editor.peers.openedSameSelf') : tActive('editor.peers.openedSame', { name: peer.name }))
     }
   }, [peers, openElementId])
 
@@ -1073,7 +1074,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   }, [])
 
   const deleteElement = useCallback((id) => {
-    if (heldByOther(id, ', so it wasn’t deleted')) return
+    if (heldByOther(id, 'notDeleted')) return
     setPresentation(prev => {
       if (!prev) return prev
       return {
@@ -1506,16 +1507,16 @@ function draw() {
     if (!made) {
       if (plotKind(file) === 'svg') {
         try { const r = await api.uploadFile(file); if (r.url) addImageElement(r.url, dropX, dropY) }
-        catch (err) { showNotice(`The image couldn’t be uploaded: ${err.message}`) }
+        catch (err) { showNotice(tActive('editor.notice.imageUploadFailed', { error: err.message })) }
         return
       }
-      showNotice('Reading the PDF…')
+      showNotice(tActive('editor.notice.readingPdf'))
       try { setPdfPages(await loadPdfPages(file)) }
-      catch (err) { showNotice(`The PDF couldn’t be read: ${err.message}`) }
+      catch (err) { showNotice(tActive('editor.notice.pdfReadFailed', { error: err.message })) }
       return
     }
     try {
-      const upload = async f => { const r = await api.uploadFile(f); if (!r?.url) throw new Error('nothing came back'); return r.url }
+      const upload = async f => { const r = await api.uploadFile(f); if (!r?.url) throw new Error(tActive('editor.notice.nothingCameBack')); return r.url }
       const kind = made.result.kind
       const src = await upload(file.type ? file : new File([file], file.name, { type: kind === 'pdf' ? 'application/pdf' : 'image/svg+xml' }))
       const name = baseName(file.name).replace(/[^\w.-]+/g, '-').slice(0, 40) || 'figure'
@@ -1530,9 +1531,9 @@ function draw() {
         return { ...prev, slides: prev.slides.map((s, i) => i === currentSlideIndexRef.current ? { ...s, elements: [...(s.elements || []), { ...el, zIndex: Math.max(1, ...(s.elements || []).map(e => e.zIndex || 0)) + 1 }] } : s) }
       })
       setSelectedElementIds([el.id])
-      showNotice('Figure added: right-click it and choose Edit figure layers… to make its layers come and go.')
+      showNotice(tActive('editor.notice.figureAdded'))
     } catch (err) {
-      showNotice(`The figure couldn’t be added: ${err.message}`)
+      showNotice(tActive('editor.notice.figureFailed', { error: err.message }))
     }
   }, [addImageElement, showNotice, slideW, slideH])
 
@@ -1905,7 +1906,7 @@ function draw() {
 
   const uploadViewerImage = useCallback(async file => {
     const result = await api.uploadFileToPresentation(presentationId, file)
-    if (!result?.url) throw new Error('nothing came back')
+    if (!result?.url) throw new Error(tActive('editor.notice.nothingCameBack'))
     return result.url
   }, [presentationId])
 
@@ -2080,7 +2081,7 @@ function draw() {
     const elementId = moleculePicker?.elementId
     const file = new File([structure.text], structure.fileName, { type: 'text/plain' })
     const result = await api.uploadFileToPresentation(presentation.id, file)
-    if (!result?.url) throw new Error('The structure couldn’t be uploaded.')
+    if (!result?.url) throw new Error(tActive('editor.notice.structureUploadFailed'))
     const fields = { src: result.url, format: structure.format, name: structure.name, source: structure.source || null, view: null }
     if (elementId) {
       updateElement(elementId, fields)
@@ -2557,7 +2558,11 @@ function draw() {
     setEditingElementId(elementId)
     editingElementIdRef.current = elementId
     setSelectedElementIds([elementId])
-    editingHint.current = element.placeholder ? placeholderHint(element) : ''
+    // The hint in the language showing, as the canvas has it (a hint of the
+    // placeholder's own, from its layout, stays as written)
+    editingHint.current = element.placeholder
+      ? (element.hint || tActive(`panels.placeholders.${['title', 'subtitle'].includes(element.placeholder) ? element.placeholder : 'body'}`))
+      : ''
     settingContent.current = true
     // With its citations' labels as the index has them now
     editor?.commands.setContent(resolveCitationsInHtml(element.content || '', citationIndex.labelByKey), false)
@@ -2696,7 +2701,7 @@ function draw() {
   const deleteSelectedElements = useCallback(() => {
     // What someone else has open stays
     const held = selectedElementIdsRef.current.find(id => editorOf(peersRef.current, id))
-    if (held) heldByOther(held, ', so it wasn’t deleted')
+    if (held) heldByOther(held, 'notDeleted')
     const ids = selectedElementIdsRef.current.filter(id => !editorOf(peersRef.current, id))
     if (!ids.length) return
     setPresentation(prev => {
@@ -2854,7 +2859,7 @@ function draw() {
     try {
       const result = await api.uploadFile(file)
       if (result.url) addImageElement(result.url)
-    } catch (err) { showNotice(`The image couldn’t be uploaded: ${err.message}`) }
+    } catch (err) { showNotice(tActive('editor.notice.imageUploadFailed', { error: err.message })) }
   }, [addImageElement, showNotice])
 
   // A paste event's clipboard: elements copied from Parallax, an image, or
@@ -2893,7 +2898,7 @@ function draw() {
       }
     } catch {
       if (clipboardRef.current) { pasteElements(clipboardRef.current); return }
-      showNotice('To paste from another app, press Ctrl+V')
+      showNotice(tActive('editor.notice.pasteFromApp', { keys: 'Ctrl+V' }))
     }
   }, [pasteElements, pasteImage, pasteText, showNotice])
 
@@ -3054,7 +3059,7 @@ function draw() {
       try {
         const result = await api.uploadFile(file)
         if (result.url) updateElement(id, { src: result.url, crop: null, imageW: null, imageH: null, imageOffsetX: null, imageOffsetY: null })
-      } catch (err) { showNotice(`The image couldn’t be uploaded: ${err.message}`) }
+      } catch (err) { showNotice(tActive('editor.notice.imageUploadFailed', { error: err.message })) }
     }
     input.click()
   }
@@ -3291,7 +3296,7 @@ function draw() {
     const fd = new FormData()
     fd.append('file', file)
     const res = await fetch(`/api/presentations/${presentationId}/import-pptx`, { method: 'POST', body: fd })
-    if (!res.ok) { const e = await res.json(); throw new Error(e.error || 'Import failed') }
+    if (!res.ok) { const e = await res.json(); throw new Error(e.error || t('editor.notice.importFailed')) }
     const { urls } = await res.json()
     const sw = presentation.slideWidth || 960
     const sh = presentation.slideHeight || 540
@@ -3344,11 +3349,11 @@ function draw() {
     const open = presentation.slides[index]?.elements?.map(el => editorOf(peersRef.current, el.id)).find(Boolean)
     if (open) {
       return showNotice(open.self
-        ? 'You’re editing something on this slide in another tab, so it wasn’t deleted'
-        : `${open.name} is editing something on this slide, so it wasn’t deleted`)
+        ? t('editor.held.slideSelf')
+        : t('editor.held.slide', { name: open.name }))
     }
     const links = countLinksTo(presentation.slides, presentation.slides[index]?.id)
-    if (links && !confirm(`${links} ${links === 1 ? 'link or button goes' : 'links or buttons go'} to this slide, and won't do anything once it's deleted. Delete it anyway?`)) return
+    if (links && !confirm(t('editor.confirm.deleteLinkedSlide', { count: links }))) return
     setPresentation(prev => ({
       ...prev,
       slides: prev.slides.filter((_, i) => i !== index)
@@ -3364,12 +3369,12 @@ function draw() {
     const open = [...doomed].flatMap(i => presentation.slides[i]?.elements || []).map(el => editorOf(peersRef.current, el.id)).find(Boolean)
     if (open) {
       return showNotice(open.self
-        ? 'You’re editing something on one of these slides in another tab, so they weren’t deleted'
-        : `${open.name} is editing something on one of these slides, so they weren’t deleted`)
+        ? t('editor.held.slidesSelf')
+        : t('editor.held.slides', { name: open.name }))
     }
     const kept = presentation.slides.filter((_, i) => !doomed.has(i))
     const links = [...doomed].reduce((n, i) => n + countLinksTo(kept, presentation.slides[i]?.id), 0)
-    if (links && !confirm(`${links} ${links === 1 ? 'link or button goes' : 'links or buttons go'} to these slides, and won't do anything once they're deleted. Delete them anyway?`)) return
+    if (links && !confirm(t('editor.confirm.deleteLinkedSlides', { count: links }))) return
     setPresentation(prev => ({ ...prev, slides: prev.slides.filter((_, i) => !doomed.has(i)) }))
     setSelectedSlideIds([])
     setCurrentSlideIndex(Math.min(Math.min(...doomed), kept.length - 1))
@@ -3448,7 +3453,7 @@ function draw() {
   if (loading) {
     return (
       <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)' }}>
-        Loading...
+        {t('editor.loading')}
       </div>
     )
   }
@@ -3456,8 +3461,8 @@ function draw() {
   if (!presentation) {
     return (
       <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)' }}>
-        Presentation not found.{' '}
-        <button className="btn btn-ghost" onClick={onGoHome}>Go back</button>
+        {t('editor.notFound')}{' '}
+        <button className="btn btn-ghost" onClick={onGoHome}>{t('editor.goBack')}</button>
       </div>
     )
   }
@@ -3467,131 +3472,131 @@ function draw() {
   // Insert menu ─────────────────────────────────────────────────────────────
   const uploadImage = () => pickFile('image/*', async file => {
     try { const result = await api.uploadFile(file); if (result.url) addImageElement(result.url) }
-    catch (err) { showNotice(`The image couldn’t be uploaded: ${err.message}`) }
+    catch (err) { showNotice(tActive('editor.notice.imageUploadFailed', { error: err.message })) }
   })
-  const imageFromUrl = () => { const url = window.prompt('Image URL:'); if (url?.trim()) addImageElement(url.trim()) }
+  const imageFromUrl = () => { const url = window.prompt(t('editor.prompt.imageUrl')); if (url?.trim()) addImageElement(url.trim()) }
   const uploadVideo = () => pickFile('video/mp4,video/webm,video/ogg,video/*', async file => {
     try { const result = await api.uploadFileToPresentation(presentation.id, file); if (result.url) addVideoElement(result.url) }
-    catch (err) { showNotice(`The video couldn’t be uploaded: ${err.message}`) }
+    catch (err) { showNotice(t('editor.notice.videoUploadFailed', { error: err.message })) }
   })
-  const videoFromUrl = () => { const url = window.prompt('Video URL:'); if (url?.trim()) addVideoElement(url.trim()) }
+  const videoFromUrl = () => { const url = window.prompt(t('editor.prompt.videoUrl')); if (url?.trim()) addVideoElement(url.trim()) }
   const uploadAudio = () => pickFile('audio/*', async file => {
     try { const result = await api.uploadFile(file); if (result.url) addAudioElement(result.url) }
-    catch (err) { showNotice(`The audio couldn’t be uploaded: ${err.message}`) }
+    catch (err) { showNotice(t('editor.notice.audioUploadFailed', { error: err.message })) }
   })
   const uploadModel = () => pickFile('.stl,.glb', async file => {
-    if (!isModelFile(file.name)) { showNotice('3D models can be STL or GLB files.'); return }
+    if (!isModelFile(file.name)) { showNotice(t('editor.notice.modelFileTypes')); return }
     try { const result = await api.uploadFileToPresentation(presentation.id, file); if (result.url) addModelElement(result.url, file.name) }
-    catch (err) { showNotice(`The model couldn’t be uploaded: ${err.message}`) }
+    catch (err) { showNotice(t('editor.notice.modelUploadFailed', { error: err.message })) }
   })
   // A matplotlib figure, kept as drawn or as a graph, its layers coming and going by step (PlotImportModal)
   const importPlot = () => pickFile('.pdf,.svg,application/pdf,image/svg+xml', file => setPlotImport({ file }))
   const importPdfPages = () => pickFile('application/pdf,.pdf', async file => {
-    showNotice('Reading the PDF…')
+    showNotice(tActive('editor.notice.readingPdf'))
     try { setPdfPages(await loadPdfPages(file)) }
-    catch (err) { showNotice(`The PDF couldn’t be read: ${err.message}`) }
+    catch (err) { showNotice(tActive('editor.notice.pdfReadFailed', { error: err.message })) }
   })
   const importPptx = () => pickFile('.pptx,.ppt,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.ms-powerpoint', async file => {
-    showNotice('Converting the PowerPoint file…')
+    showNotice(t('editor.notice.convertingPptx'))
     try { await handleImportPptx(file) }
-    catch (err) { showNotice(`The PowerPoint file couldn’t be imported: ${err.message}`) }
+    catch (err) { showNotice(t('editor.notice.pptxImportFailed', { error: err.message })) }
   })
   const glyph = (text, style) => <span style={{ fontSize: 13, lineHeight: 1, ...style }}>{text}</span>
   const ruleIcon = (w, h, color = '#fff', extra) => <span style={{ display: 'inline-block', width: w, height: h, background: color, ...extra }} />
   const pluginTypes = pluginsLoaded ? getInsertablePluginTypes() : []
   const insertGroups = [
-    { heading: 'Text', docs: 'text-typography', items: [
-      { label: 'Text path', icon: glyph('T/', { fontStyle: 'italic' }), title: 'Text along a curve', action: addTextPathElement },
-      { label: '3D text', icon: glyph('T', { fontWeight: 800, textShadow: '1px 1px 0 var(--accent), 2px 2px 0 var(--accent)' }), action: addText3dElement },
-      { label: 'Kinetic text', icon: <Type size={14} />, title: 'Words that move in, one after another', action: () => setShowKineticModal(true) },
+    { heading: t('common.text'), docs: 'text-typography', items: [
+      { label: t('editor.insert.textPath'), icon: glyph('T/', { fontStyle: 'italic' }), title: t('editor.insert.textPathTitle'), action: addTextPathElement },
+      { label: t('editor.insert.n3dText'), icon: glyph('T', { fontWeight: 800, textShadow: '1px 1px 0 var(--accent), 2px 2px 0 var(--accent)' }), action: addText3dElement },
+      { label: t('editor.insert.kineticText'), icon: <Type size={14} />, title: t('editor.insert.kineticTextTitle'), action: () => setShowKineticModal(true) },
     ] },
-    { heading: 'Math and code', docs: 'using-latex', items: [
-      { label: 'LaTeX and TikZ', icon: glyph('TeX', { fontFamily: 'serif', fontSize: 11, fontWeight: 700 }), keywords: 'math equation', action: addLatexElement },
-      { label: 'Interactive equation', icon: glyph('x²', { fontFamily: 'serif', fontStyle: 'italic', color: 'var(--accent)' }), title: 'An equation whose terms are colored and labeled one at a time', keywords: 'math', action: addEquation },
+    { heading: t('editor.insert.groupMathAndCode'), docs: 'using-latex', items: [
+      { label: t('editor.insert.latexAndTikz'), icon: glyph('TeX', { fontFamily: 'serif', fontSize: 11, fontWeight: 700 }), keywords: 'math equation', action: addLatexElement },
+      { label: t('editor.insert.interactiveEquation'), icon: glyph('x²', { fontFamily: 'serif', fontStyle: 'italic', color: 'var(--accent)' }), title: t('editor.insert.interactiveEquationTitle'), keywords: 'math', action: addEquation },
       { label: 'Markdown', icon: glyph('M↓', { fontWeight: 700 }), action: addMarkdownElement },
-      { label: 'Code', icon: <Code2 size={14} />, keywords: 'syntax highlighting', action: addCodeElement },
-      { label: 'Math grid', icon: glyph('∮'), title: 'Equations lined up in a grid', keywords: 'equations', action: () => setShowMathGridModal(true) },
+      { label: t('editor.insert.code'), icon: <Code2 size={14} />, keywords: 'syntax highlighting', action: addCodeElement },
+      { label: t('editor.insert.mathGrid'), icon: glyph('∮'), title: t('editor.insert.mathGridTitle'), keywords: 'equations', action: () => setShowMathGridModal(true) },
     ] },
-    { heading: 'Media', docs: 'media', items: [
-      { label: 'Image viewer', icon: <ScanSearch size={14} />, title: 'A picture to zoom into, or two to compare, with views to fly to at steps', keywords: 'deep zoom pan magnify compare comparison before after slider fade side by side iiif art history medicine scan radiology microscope journalism', items: [
-        { label: 'Deep zoom', action: () => addViewer('zoom') },
-        { label: 'Compare two images', action: () => addViewer('slider') },
+    { heading: t('editor.insert.groupMedia'), docs: 'media', items: [
+      { label: t('editor.insert.imageViewer'), icon: <ScanSearch size={14} />, title: t('editor.insert.imageViewerTitle'), keywords: 'deep zoom pan magnify compare comparison before after slider fade side by side iiif art history medicine scan radiology microscope journalism', items: [
+        { label: t('editor.insert.deepZoom'), action: () => addViewer('zoom') },
+        { label: t('editor.insert.compareTwoImages'), action: () => addViewer('slider') },
       ] },
-      { label: 'Upload video…', icon: <Video size={14} />, action: uploadVideo },
-      { label: 'Video from URL…', icon: <Video size={14} />, keywords: 'youtube vimeo', action: videoFromUrl },
-      { label: 'Upload audio…', icon: <Music size={14} />, keywords: 'sound', action: uploadAudio },
-      { label: '3D model…', icon: <Box size={14} />, title: 'An STL or GLB file, to turn while presenting', keywords: 'stl glb', action: uploadModel },
-      { label: 'PDF pages…', icon: <FileText size={14} />, title: 'Pages of a PDF, as images', action: importPdfPages },
-      { label: 'Icon', icon: <Star size={14} />, title: 'Pick one under Shape', action: () => askToolbar('shape') },
+      { label: t('editor.insert.uploadVideo'), icon: <Video size={14} />, action: uploadVideo },
+      { label: t('editor.insert.videoFromUrl'), icon: <Video size={14} />, keywords: 'youtube vimeo', action: videoFromUrl },
+      { label: t('editor.insert.uploadAudio'), icon: <Music size={14} />, keywords: 'sound', action: uploadAudio },
+      { label: t('editor.insert.n3dModel'), icon: <Box size={14} />, title: t('editor.insert.n3dModelTitle'), keywords: 'stl glb', action: uploadModel },
+      { label: t('editor.insert.pdfPages'), icon: <FileText size={14} />, title: t('editor.insert.pdfPagesTitle'), action: importPdfPages },
+      { label: t('editor.insert.icon'), icon: <Star size={14} />, title: t('editor.insert.iconTitle'), action: () => askToolbar('shape') },
     ] },
-    { heading: 'Shapes and layout', docs: 'shapes-drawing', items: [
-      { label: 'Callout', icon: glyph('1', { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 14, height: 14, borderRadius: '50%', background: '#ef4444', color: '#fff', fontSize: 9, fontWeight: 700 }), title: 'A numbered marker', action: addCalloutElement },
-      { label: 'Lines and rules', icon: <Minus size={14} />, keywords: 'composition circles tone blocks', items: [
-        ...[['rule-h-thin', 'Thin line', ruleIcon(14, 1)], ['rule-h-medium', 'Medium line', ruleIcon(14, 2)], ['rule-h-heavy', 'Heavy line', ruleIcon(14, 4)], ['rule-diagonal', 'Diagonal line', ruleIcon(14, 2, '#fff', { transform: 'rotate(-15deg)' })],
-          ['rule-v-thin', 'Thin vertical line', ruleIcon(1, 14)], ['rule-v-medium', 'Medium vertical line', ruleIcon(2, 14)], ['rule-v-heavy', 'Heavy vertical line', ruleIcon(4, 14)],
-          ['circle-dot', 'Dot', ruleIcon(6, 6, '#fff', { borderRadius: '50%' })], ['circle-medium', 'Circle', ruleIcon(12, 12, '#6366f1', { borderRadius: '50%' })], ['circle-large', 'Large circle', ruleIcon(14, 14, 'rgba(99,102,241,0.25)', { borderRadius: '50%' })],
-          ['tone-dark', 'Dark block', ruleIcon(14, 9, '#0a0a14', { border: '1px solid rgba(255,255,255,0.2)' })], ['tone-medium', 'Mid block', ruleIcon(14, 9, '#2d2d4e')], ['tone-light', 'Light block', ruleIcon(14, 9, 'rgba(255,255,255,0.15)')], ['tone-accent', 'Accent block', ruleIcon(14, 9, 'rgba(99,102,241,0.3)')],
-        ].map(([id, label, icon]) => ({ label, icon, action: () => addNonobjectiveElement(id) })),
+    { heading: t('editor.insert.groupShapesAndLayout'), docs: 'shapes-drawing', items: [
+      { label: t('editor.insert.callout'), icon: glyph('1', { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 14, height: 14, borderRadius: '50%', background: '#ef4444', color: '#fff', fontSize: 9, fontWeight: 700 }), title: t('editor.insert.calloutTitle'), action: addCalloutElement },
+      { label: t('editor.insert.linesAndRules'), icon: <Minus size={14} />, keywords: 'composition circles tone blocks', items: [
+        ...[['rule-h-thin', 'thinLine', ruleIcon(14, 1)], ['rule-h-medium', 'mediumLine', ruleIcon(14, 2)], ['rule-h-heavy', 'heavyLine', ruleIcon(14, 4)], ['rule-diagonal', 'diagonalLine', ruleIcon(14, 2, '#fff', { transform: 'rotate(-15deg)' })],
+          ['rule-v-thin', 'thinVertical', ruleIcon(1, 14)], ['rule-v-medium', 'mediumVertical', ruleIcon(2, 14)], ['rule-v-heavy', 'heavyVertical', ruleIcon(4, 14)],
+          ['circle-dot', 'dot', ruleIcon(6, 6, '#fff', { borderRadius: '50%' })], ['circle-medium', 'circle', ruleIcon(12, 12, '#6366f1', { borderRadius: '50%' })], ['circle-large', 'largeCircle', ruleIcon(14, 14, 'rgba(99,102,241,0.25)', { borderRadius: '50%' })],
+          ['tone-dark', 'darkBlock', ruleIcon(14, 9, '#0a0a14', { border: '1px solid rgba(255,255,255,0.2)' })], ['tone-medium', 'midBlock', ruleIcon(14, 9, '#2d2d4e')], ['tone-light', 'lightBlock', ruleIcon(14, 9, 'rgba(255,255,255,0.15)')], ['tone-accent', 'accentBlock', ruleIcon(14, 9, 'rgba(99,102,241,0.3)')],
+        ].map(([id, key, icon]) => ({ label: t(`editor.insert.rules.${key}`), icon, action: () => addNonobjectiveElement(id) })),
       ] },
-      { label: 'Modular grid', icon: <LayoutGrid size={14} />, title: 'Boxes in rows and columns', items: [
-        ['2 × 2 squares', 'rect', 2, 2, 16], ['3 × 2 rectangles', 'rect', 3, 2, 12], ['4 × 3 rectangles', 'rect', 4, 3, 8],
-        ['3 × 3 circles', 'circle', 3, 3, 12], ['4 × 2 cards', 'rounded-rect', 4, 2, 10], ['6 × 1 strip', 'rect', 6, 1, 8],
-      ].map(([label, shape, cols, rows, gap]) => ({ label, action: () => addModularGrid(shape, cols, rows, gap) })) },
-      { label: 'Draw', icon: <Pencil size={14} />, title: 'Draw freehand on the slide (Esc to stop)', keywords: 'pen freehand ink', action: () => { stopEditingElement(); setSelectedElementIds([]); setDrawTool({ color: '#ffffff', strokeWidth: 3, opacity: 1, smooth: true }) } },
+      { label: t('editor.insert.modularGrid'), icon: <LayoutGrid size={14} />, title: t('editor.insert.modularGridTitle'), items: [
+        ['squares', 'rect', 2, 2, 16], ['rectangles', 'rect', 3, 2, 12], ['rectangles', 'rect', 4, 3, 8],
+        ['circles', 'circle', 3, 3, 12], ['cards', 'rounded-rect', 4, 2, 10], ['strip', 'rect', 6, 1, 8],
+      ].map(([kind, shape, cols, rows, gap]) => ({ label: t(`editor.insert.grid.${kind}`, { cols, rows }), action: () => addModularGrid(shape, cols, rows, gap) })) },
+      { label: t('editor.insert.draw'), icon: <Pencil size={14} />, title: t('editor.insert.drawTitle'), keywords: 'pen freehand ink', action: () => { stopEditingElement(); setSelectedElementIds([]); setDrawTool({ color: '#ffffff', strokeWidth: 3, opacity: 1, smooth: true }) } },
     ] },
-    { heading: 'Interactive', docs: 'interactive-slides', items: [
-      { label: 'Tabs', icon: glyph('⎕'), title: 'Tabs that switch between panels when presenting', items: [2, 3, 4].map(n => ({ label: `${n} tabs`, action: () => addTabs(n) })) },
-      { label: 'Hotspot', icon: glyph('ⓘ'), title: 'A marker that shows a card while the pointer is over it', action: addHotspot },
-      { label: 'Flip card', icon: glyph('↻'), title: 'A card that turns over when clicked', action: () => addStatePreset(buildFlipCard, 0) },
-      { label: 'Quiz', icon: glyph('✓'), title: 'A question with answers that turn green or red when clicked', action: () => addStatePreset(buildQuiz, 1) },
-      { label: 'Audience poll', icon: <Vote size={14} />, title: 'A question the audience answers on their phones during Live Present', keywords: 'live vote survey question phones clicker quiz guess number estimate rating likert scale feedback word cloud moderate q&a questions ask upvote market game auction economics supply demand branch choose', items: [
-        { label: 'Poll', action: () => addPoll('poll') },
-        { label: 'Quiz with a correct answer', action: () => addPoll('quiz') },
-        { label: 'Number guess', action: () => addPoll('number') },
-        { label: 'Rating scale', action: () => addPoll('rating') },
-        { label: 'Word cloud', action: () => addPoll('words') },
-        { label: 'Q&A', action: () => addPoll('qa') },
-        { label: 'Market game', action: () => addPoll('market') },
+    { heading: t('editor.insert.groupInteractive'), docs: 'interactive-slides', items: [
+      { label: t('editor.insert.tabs'), icon: glyph('⎕'), title: t('editor.insert.tabsTitle'), items: [2, 3, 4].map(n => ({ label: t('editor.insert.nTabs', { count: n }), action: () => addTabs(n) })) },
+      { label: t('editor.insert.hotspot'), icon: glyph('ⓘ'), title: t('editor.insert.hotspotTitle'), action: addHotspot },
+      { label: t('editor.insert.flipCard'), icon: glyph('↻'), title: t('editor.insert.flipCardTitle'), action: () => addStatePreset(buildFlipCard, 0) },
+      { label: t('editor.insert.quiz'), icon: glyph('✓'), title: t('editor.insert.quizTitle'), action: () => addStatePreset(buildQuiz, 1) },
+      { label: t('editor.insert.audiencePoll'), icon: <Vote size={14} />, title: t('editor.insert.audiencePollTitle'), keywords: 'live vote survey question phones clicker quiz guess number estimate rating likert scale feedback word cloud moderate q&a questions ask upvote market game auction economics supply demand branch choose', items: [
+        { label: t('editor.insert.poll'), action: () => addPoll('poll') },
+        { label: t('editor.insert.quizWithACorrect'), action: () => addPoll('quiz') },
+        { label: t('editor.insert.numberGuess'), action: () => addPoll('number') },
+        { label: t('editor.insert.ratingScale'), action: () => addPoll('rating') },
+        { label: t('editor.insert.wordCloud'), action: () => addPoll('words') },
+        { label: t('editor.insert.qa'), action: () => addPoll('qa') },
+        { label: t('editor.insert.marketGame'), action: () => addPoll('market') },
       ] },
     ] },
-    { heading: 'Embed', docs: 'html-embeds', items: [
+    { heading: t('editor.insert.groupEmbed'), docs: 'html-embeds', items: [
       { label: 'HTML', icon: <FileCode size={14} />, action: addHtmlElement },
       { label: 'D3', icon: <FileCode size={14} />, keywords: 'd3.js chart', action: addD3Element },
       { label: 'p5.js', icon: <Code2 size={14} />, keywords: 'sketch processing', action: addP5Element },
       { label: 'anime.js', icon: glyph('✨'), keywords: 'animation', action: () => setShowAnimeModal(true) },
       { label: 'three.js', icon: glyph('▲'), keywords: '3d', action: () => setShowThreeModal(true) },
     ] },
-    (pluginTypes.length > 0 || (isCloud && !guest)) && { heading: 'Plugins', docs: 'plugins', items: [
+    (pluginTypes.length > 0 || (isCloud && !guest)) && { heading: t('editor.insert.groupPlugins'), docs: 'plugins', items: [
       ...pluginTypes.map(pt => ({ label: pt.label, icon: <Puzzle size={14} />, action: () => addPluginElement(pt.type) })),
-      isCloud && !guest && { label: 'Browse plugins…', icon: <Search size={14} />, action: () => setShowPluginBrowser(true) },
+      isCloud && !guest && { label: t('editor.insert.browsePlugins'), icon: <Search size={14} />, action: () => setShowPluginBrowser(true) },
     ].filter(Boolean) },
   ].filter(Boolean)
   const chartItems = [
-    { label: '2D graph', icon: <ChartSpline size={14} />, title: 'Functions, curves, regions and fields', keywords: 'plot chart function', action: addGraph },
-    { label: '3D graph', icon: <ChartSpline size={14} />, title: 'Surfaces, curves and points in 3D, to turn while presenting', keywords: 'surface plot', action: addGraph3d },
-    { label: 'Plot from SVG/PDF…', icon: <ChartSpline size={14} />, title: 'A matplotlib figure saved as PDF or SVG, kept as drawn or made a graph of its data, its layers coming and going by step', keywords: 'matplotlib import pdf svg data layers figure', action: importPlot },
-    { label: 'Bar chart', icon: <ChartBarBig size={14} />, title: 'Categories’ values as bars, stacked, side by side or as 100% shares, typed or pasted from a spreadsheet', keywords: 'bar column histogram stacked grouped percent 100% share data table csv spreadsheet', action: () => addChart('bar') },
-    { label: 'Line chart', icon: <ChartLine size={14} />, title: 'Values over categories such as years or months, a line per series, drawn on point by point', keywords: 'line trend time series over years months data table csv spreadsheet', action: () => addChart('line') },
-    { label: 'Waterfall chart', icon: <ChartColumnStacked size={14} />, title: 'A start, the changes up and down from it, and the totals they come to', keywords: 'waterfall bridge budget change increase decrease running total data table csv spreadsheet', action: () => addChart('waterfall') },
-    { label: 'Pie chart', icon: <ChartPie size={14} />, title: 'Shares of a whole as slices, or a donut with the total in the middle', keywords: 'pie donut doughnut shares percent proportion data table csv spreadsheet', action: () => addChart('pie') },
-    { label: 'Gantt chart', icon: <ChartGantt size={14} />, title: 'Tasks on a timeline, with milestones and dependencies', keywords: 'schedule timeline project plan mermaid', action: addGantt },
+    { label: t('editor.insert.n2dGraph'), icon: <ChartSpline size={14} />, title: t('editor.insert.n2dGraphTitle'), keywords: 'plot chart function', action: addGraph },
+    { label: t('editor.insert.n3dGraph'), icon: <ChartSpline size={14} />, title: t('editor.insert.n3dGraphTitle'), keywords: 'surface plot', action: addGraph3d },
+    { label: t('editor.insert.plotFromSvgPdf'), icon: <ChartSpline size={14} />, title: t('editor.insert.plotFromSvgPdfTitle'), keywords: 'matplotlib import pdf svg data layers figure', action: importPlot },
+    { label: t('editor.insert.barChart'), icon: <ChartBarBig size={14} />, title: t('editor.insert.barChartTitle'), keywords: 'bar column histogram stacked grouped percent 100% share data table csv spreadsheet', action: () => addChart('bar') },
+    { label: t('editor.insert.lineChart'), icon: <ChartLine size={14} />, title: t('editor.insert.lineChartTitle'), keywords: 'line trend time series over years months data table csv spreadsheet', action: () => addChart('line') },
+    { label: t('editor.insert.waterfallChart'), icon: <ChartColumnStacked size={14} />, title: t('editor.insert.waterfallChartTitle'), keywords: 'waterfall bridge budget change increase decrease running total data table csv spreadsheet', action: () => addChart('waterfall') },
+    { label: t('editor.insert.pieChart'), icon: <ChartPie size={14} />, title: t('editor.insert.pieChartTitle'), keywords: 'pie donut doughnut shares percent proportion data table csv spreadsheet', action: () => addChart('pie') },
+    { label: t('editor.insert.ganttChart'), icon: <ChartGantt size={14} />, title: t('editor.insert.ganttChartTitle'), keywords: 'schedule timeline project plan mermaid', action: addGantt },
   ]
   const scienceItems = [
-    { label: 'Basic diagram', icon: glyph('▦'), title: 'Boxes and arrows', keywords: 'flowchart', action: () => setShowDiagramModal(true) },
-    { label: 'TikZ diagram', icon: glyph('⬡'), keywords: 'latex', action: () => setTikzEditor({ elementId: null, state: null, dark: slideIsDark() }) },
-    { label: 'Feynman diagram', icon: <Atom size={14} />, title: 'Particle physics diagrams that build up line by line', keywords: 'particle physics', action: addFeynman },
-    { label: 'Circuit', icon: <CircuitBoard size={14} />, title: 'Circuit schematics, solved to show currents and meter readings', keywords: 'electronics circuitikz', action: addCircuit },
-    { label: 'Logic gates', icon: <Binary size={14} />, title: 'Gates, latches and flip-flops, simulated step by step', keywords: 'digital truth table', action: addLogic },
-    { label: 'Free-body diagram', icon: <ArrowDownToDot size={14} />, title: 'A body and the forces on it', keywords: 'forces physics mechanics', action: addFreebody },
-    { label: 'Venn diagram', icon: <Blend size={14} />, title: 'Sets shaded from an expression or by clicking regions', keywords: 'sets', action: addVenn },
-    { label: 'Timing diagram', icon: <Activity size={14} />, title: 'Clock, signal and bus waveforms', keywords: 'wavedrom waveform', action: addTiming },
-    { label: 'Ray diagram', icon: <Aperture size={14} />, title: 'Lenses, mirrors, prisms and glass, with every ray traced and the image found', keywords: 'optics lens mirror refraction snell prism', action: addOptics },
-    { label: 'Timeline', icon: <Clock size={14} />, title: 'Dates and events', action: addTimelineElement },
-    { label: 'Music notation', icon: <FileMusic size={14} />, title: 'Staves and notes from ABC notation, built up a measure at a time and played', keywords: 'music score notes staff melody chords abc sheet', action: addMusic },
-    { label: 'Geometry', icon: <DraftingCompass size={14} />, title: 'Ruler-and-compass constructions', keywords: 'construction geogebra', action: addGeometry },
-    { label: 'Molecule', icon: <FlaskConical size={14} />, title: 'A 3D structure from PubChem, the Protein Data Bank or a file', keywords: 'chemistry protein', action: addMolecule },
-    { label: 'Periodic table', icon: <Grid3x3 size={14} />, title: 'Point at an element to see its details', keywords: 'chemistry elements', action: addPeriodic },
-    { label: 'Spherical harmonics', icon: <Globe size={14} />, title: 'Lobes, a colored sphere, a sky map or the ℓ, m table', keywords: 'quantum orbitals', action: addHarmonics },
+    { label: t('editor.insert.basicDiagram'), icon: glyph('▦'), title: t('editor.insert.basicDiagramTitle'), keywords: 'flowchart', action: () => setShowDiagramModal(true) },
+    { label: t('editor.insert.tikzDiagram'), icon: glyph('⬡'), keywords: 'latex', action: () => setTikzEditor({ elementId: null, state: null, dark: slideIsDark() }) },
+    { label: t('editor.insert.feynmanDiagram'), icon: <Atom size={14} />, title: t('editor.insert.feynmanDiagramTitle'), keywords: 'particle physics', action: addFeynman },
+    { label: t('editor.insert.circuit'), icon: <CircuitBoard size={14} />, title: t('editor.insert.circuitTitle'), keywords: 'electronics circuitikz', action: addCircuit },
+    { label: t('editor.insert.logicGates'), icon: <Binary size={14} />, title: t('editor.insert.logicGatesTitle'), keywords: 'digital truth table', action: addLogic },
+    { label: t('editor.insert.freeBodyDiagram'), icon: <ArrowDownToDot size={14} />, title: t('editor.insert.freeBodyDiagramTitle'), keywords: 'forces physics mechanics', action: addFreebody },
+    { label: t('editor.insert.vennDiagram'), icon: <Blend size={14} />, title: t('editor.insert.vennDiagramTitle'), keywords: 'sets', action: addVenn },
+    { label: t('editor.insert.timingDiagram'), icon: <Activity size={14} />, title: t('editor.insert.timingDiagramTitle'), keywords: 'wavedrom waveform', action: addTiming },
+    { label: t('editor.insert.rayDiagram'), icon: <Aperture size={14} />, title: t('editor.insert.rayDiagramTitle'), keywords: 'optics lens mirror refraction snell prism', action: addOptics },
+    { label: t('editor.insert.timeline'), icon: <Clock size={14} />, title: t('editor.insert.timelineTitle'), action: addTimelineElement },
+    { label: t('editor.insert.musicNotation'), icon: <FileMusic size={14} />, title: t('editor.insert.musicNotationTitle'), keywords: 'music score notes staff melody chords abc sheet', action: addMusic },
+    { label: t('editor.insert.geometry'), icon: <DraftingCompass size={14} />, title: t('editor.insert.geometryTitle'), keywords: 'construction geogebra', action: addGeometry },
+    { label: t('editor.insert.molecule'), icon: <FlaskConical size={14} />, title: t('editor.insert.moleculeTitle'), keywords: 'chemistry protein', action: addMolecule },
+    { label: t('editor.insert.periodicTable'), icon: <Grid3x3 size={14} />, title: t('editor.insert.periodicTableTitle'), keywords: 'chemistry elements', action: addPeriodic },
+    { label: t('editor.insert.sphericalHarmonics'), icon: <Globe size={14} />, title: t('editor.insert.sphericalHarmonicsTitle'), keywords: 'quantum orbitals', action: addHarmonics },
   ]
   // A group's items as menu items (sub-items as a submenu)
   const asMenuItems = items => items.map(item => ({ label: item.label, title: item.title, keywords: item.keywords, ...(item.items ? { items: asMenuItems(item.items) } : { action: item.action }) }))
@@ -3632,7 +3637,7 @@ function draw() {
       if (name === 'paste') {
         navigator.clipboard?.readText?.()
           .then(text => { if (text) editor.chain().focus().insertContent(textToHtml(text)).run() })
-          .catch(() => showNotice(`To paste, press ${keyLabel('Mod+V')}`))
+          .catch(() => showNotice(t('editor.notice.pastePress', { keys: keyLabel('Mod+V') })))
         return
       }
       if (name === 'select-all') { editor.chain().focus().selectAll().run(); return }
@@ -3676,7 +3681,7 @@ function draw() {
     },
     { divider: true },
     {
-      label: 'Git History…',
+      label: t('editor.menu.gitHistory'),
       icon: <History size={13} />,
       action: async () => {
         setShowGitHistory(true)
@@ -3692,13 +3697,13 @@ function draw() {
   const pluginItems = [
     ...pluginTypes.map(pt => ({ label: pt.label, action: () => addPluginElement(pt.type) })),
     pluginTypes.length > 0 && isCloud && !guest && { divider: true },
-    isCloud && !guest && { label: 'Browse plugins…', action: () => setShowPluginBrowser(true) },
+    isCloud && !guest && { label: t('editor.menu.browsePlugins'), action: () => setShowPluginBrowser(true) },
   ].filter(Boolean)
 
   // Practice Talk: a present, for the getting-started checklist too
   const startPractice = () => {
     tickStep('present')
-    practiceInWindow(presentation, { referencesCount: hasReferencesSlide ? referencedEntries.length : 0 })
+    practiceInWindow(presentation, { referencesCount: hasReferencesSlide ? referencedEntries.length : 0, locale })
   }
 
   // A step of the getting-started checklist, done for you or shown where
@@ -3713,143 +3718,143 @@ function draw() {
   const exportPptx = async () => {
     try {
       const unread = await exportToPptx(presentation)
-      if (unread.length) alert(`These couldn’t be added to the PowerPoint file:\n\n${unread.map(s => (s.length > 120 ? `${s.slice(0, 120)}…` : s)).join('\n')}\n\nA picture on another website may not let itself be copied: upload it to the presentation instead.`)
-    } catch (err) { alert('PowerPoint export failed: ' + err.message) }
+      if (unread.length) alert(t('editor.export.pptxUnread', { list: unread.map(s => (s.length > 120 ? `${s.slice(0, 120)}…` : s)).join('\n') }))
+    } catch (err) { alert(t('editor.export.pptxFailed', { error: err.message })) }
   }
 
   // ── The menu bar (components/MenuBar.jsx) ────────────────────────────────
   const menus = [
-    { key: 'file', label: 'File', items: [
-      { label: 'Import', items: [
+    { key: 'file', label: t('editor.menu.file'), items: [
+      { label: t('editor.menu.import'), items: [
         !guest && { label: 'PowerPoint (.pptx)…', action: importPptx },
-        { label: 'PDF pages…', action: importPdfPages },
-        { label: 'Plot from a PDF or SVG figure…', title: 'A matplotlib figure, kept as drawn or made a graph of its data', action: importPlot },
+        { label: t('editor.menu.pdfPages'), action: importPdfPages },
+        { label: t('editor.menu.plotFromAPdf'), title: t('editor.menu.plotFromAPdfTitle'), action: importPlot },
         { label: 'LaTeX Beamer…', action: () => setShowBeamerModal(true) },
-        { label: 'Slides from another presentation…', action: () => setShowImportSlideModal(true) },
+        { label: t('editor.menu.slidesFromAnotherPresentation'), action: () => setShowImportSlideModal(true) },
       ] },
-      { label: 'Export', items: [
+      { label: t('editor.menu.export'), items: [
         { label: 'PDF', action: () => exportPDF(presentation) },
         { label: 'PowerPoint (.pptx)', action: exportPptx },
         { label: 'HTML', action: () => downloadHTML(presentation) },
-        { label: 'This slide as HTML', action: () => downloadSlideHTML(presentation, currentSlideIndex) },
-        { label: 'Offline HTML', title: 'One file that presents without a connection', action: () => downloadOfflineHTML(presentation) },
-        annotationSets.length > 0 && { label: 'With annotations…', action: () => setShowSessions(true) },
+        { label: t('editor.menu.thisSlideAsHtml'), action: () => downloadSlideHTML(presentation, currentSlideIndex) },
+        { label: t('editor.menu.offlineHtml'), title: t('editor.menu.offlineHtmlTitle'), action: () => downloadOfflineHTML(presentation, locale) },
+        annotationSets.length > 0 && { label: t('editor.menu.withAnnotations'), action: () => setShowSessions(true) },
       ] },
       '-',
-      { label: 'Version history…', action: openHistory },
-      { label: 'Files…', title: 'Files uploaded to this presentation', action: openFiles },
+      { label: t('editor.menu.versionHistory'), action: openHistory },
+      { label: t('editor.menu.files'), title: t('editor.menu.filesTitle'), action: openFiles },
     ] },
-    { key: 'edit', label: 'Edit', items: [
-      { label: 'Undo', shortcut: SHORTCUTS.undo, action: editing && editor ? () => editor.chain().focus().undo().run() : doUndo, disabled: !editing && !canUndo() },
-      { label: 'Redo', shortcut: SHORTCUTS.redo, action: editing && editor ? () => editor.chain().focus().redo().run() : doRedo, disabled: !editing && !canRedo() },
+    { key: 'edit', label: t('common.edit'), items: [
+      { label: t('common.undo'), shortcut: SHORTCUTS.undo, action: editing && editor ? () => editor.chain().focus().undo().run() : doUndo, disabled: !editing && !canUndo() },
+      { label: t('common.redo'), shortcut: SHORTCUTS.redo, action: editing && editor ? () => editor.chain().focus().redo().run() : doRedo, disabled: !editing && !canRedo() },
       '-',
-      { label: 'Cut', shortcut: SHORTCUTS.cut, action: () => editCommand('cut'), disabled: !editing && !anySelected },
-      { label: 'Copy', shortcut: SHORTCUTS.copy, action: () => editCommand('copy'), disabled: !editing && !anySelected },
-      { label: 'Paste', shortcut: SHORTCUTS.paste, action: () => editCommand('paste') },
-      { label: 'Duplicate', shortcut: SHORTCUTS.duplicate, action: () => editCommand('duplicate'), disabled: editing || !anySelected },
-      { label: 'Delete', shortcut: SHORTCUTS.delete, action: () => editCommand('delete'), disabled: !editing && !anySelected },
+      { label: t('editor.menu.cut'), shortcut: SHORTCUTS.cut, action: () => editCommand('cut'), disabled: !editing && !anySelected },
+      { label: t('common.copy'), shortcut: SHORTCUTS.copy, action: () => editCommand('copy'), disabled: !editing && !anySelected },
+      { label: t('editor.menu.paste'), shortcut: SHORTCUTS.paste, action: () => editCommand('paste') },
+      { label: t('common.duplicate'), shortcut: SHORTCUTS.duplicate, action: () => editCommand('duplicate'), disabled: editing || !anySelected },
+      { label: t('common.delete'), shortcut: SHORTCUTS.delete, action: () => editCommand('delete'), disabled: !editing && !anySelected },
       '-',
-      { label: 'Select all', shortcut: SHORTCUTS.selectAll, action: () => editCommand('select-all') },
+      { label: t('editor.menu.selectAll'), shortcut: SHORTCUTS.selectAll, action: () => editCommand('select-all') },
       '-',
-      { label: 'Find and replace', shortcut: SHORTCUTS.find, action: () => setShowFindReplace(true) },
+      { label: t('editor.menu.findAndReplace'), shortcut: SHORTCUTS.find, action: () => setShowFindReplace(true) },
     ] },
-    { key: 'view', label: 'View', items: [
-      { label: 'Slides', radio: true, checked: leftView === 'slides', action: () => chooseLeftView('slides') },
-      { label: 'Outline', radio: true, checked: leftView === 'outline', action: () => chooseLeftView('outline') },
+    { key: 'view', label: t('editor.menu.view'), items: [
+      { label: t('editor.menu.slides'), radio: true, checked: leftView === 'slides', action: () => chooseLeftView('slides') },
+      { label: t('editor.menu.outline'), radio: true, checked: leftView === 'outline', action: () => chooseLeftView('outline') },
       '-',
-      { label: 'Grid', checked: showGrid, action: () => setShowGrid(v => !v) },
-      { label: 'Grid size', items: [10, 20, 40, 80].map(size => ({ label: `${size} px`, radio: true, checked: gridSize === size, action: () => { setGridSize(size); setPresentation(prev => prev ? { ...prev, gridSize: size } : prev) } })) },
-      { label: 'Rulers', checked: showRulers, action: () => setShowRulers(v => !v) },
-      { label: 'Guides', items: [
-        { label: 'Smart guides', title: 'Lines that show when something lines up with the slide or another element', checked: smartGuidesEnabled, action: () => setSmartGuidesEnabled(v => !v) },
+      { label: t('editor.menu.grid'), checked: showGrid, action: () => setShowGrid(v => !v) },
+      { label: t('editor.menu.gridSize'), items: [10, 20, 40, 80].map(size => ({ label: t('editor.menu.gridSizePx', { size }), radio: true, checked: gridSize === size, action: () => { setGridSize(size); setPresentation(prev => prev ? { ...prev, gridSize: size } : prev) } })) },
+      { label: t('editor.menu.rulers'), checked: showRulers, action: () => setShowRulers(v => !v) },
+      { label: t('editor.menu.guides'), items: [
+        { label: t('editor.menu.smartGuides'), title: t('editor.menu.smartGuidesTitle'), checked: smartGuidesEnabled, action: () => setSmartGuidesEnabled(v => !v) },
         '-',
-        { label: 'Add horizontal guide', action: () => { setShowRulers(true); addGuide({ axis: 'y', position: Math.round(slideH / 2) }) } },
-        { label: 'Add vertical guide', action: () => { setShowRulers(true); addGuide({ axis: 'x', position: Math.round(slideW / 2) }) } },
-        { label: 'Remove all guides', action: clearGuides, disabled: !guides.length },
+        { label: t('editor.menu.addHorizontalGuide'), action: () => { setShowRulers(true); addGuide({ axis: 'y', position: Math.round(slideH / 2) }) } },
+        { label: t('editor.menu.addVerticalGuide'), action: () => { setShowRulers(true); addGuide({ axis: 'x', position: Math.round(slideW / 2) }) } },
+        { label: t('editor.menu.removeAllGuides'), action: clearGuides, disabled: !guides.length },
       ] },
       '-',
-      { label: 'Animation timeline', checked: showTimeline, action: () => setShowTimeline(v => !v) },
+      { label: t('editor.menu.animationTimeline'), checked: showTimeline, action: () => setShowTimeline(v => !v) },
       onThemeChange && '-',
-      onThemeChange && { label: 'Editor theme', items: [
-        { label: 'Light', radio: true, checked: theme === 'light', action: () => onThemeChange('light') },
-        { label: 'Dark', radio: true, checked: theme === 'dark', action: () => onThemeChange('dark') },
+      onThemeChange && { label: t('editor.menu.editorTheme'), items: [
+        { label: t('editor.menu.light'), radio: true, checked: theme === 'light', action: () => onThemeChange('light') },
+        { label: t('editor.menu.dark'), radio: true, checked: theme === 'dark', action: () => onThemeChange('dark') },
       ] },
     ] },
-    { key: 'insert', label: 'Insert', items: [
-      { label: 'Text box', action: addTextElement },
-      { label: 'Image', items: [
-        { label: 'Upload image…', action: uploadImage },
-        { label: 'Image from URL…', action: imageFromUrl },
+    { key: 'insert', label: t('common.insert'), items: [
+      { label: t('editor.menu.textBox'), action: addTextElement },
+      { label: t('common.image'), items: [
+        { label: t('editor.menu.uploadImage'), action: uploadImage },
+        { label: t('editor.menu.imageFromUrl'), action: imageFromUrl },
       ] },
-      { label: 'Shape…', action: () => { stopEditingElement(); setSelectedElementIds([]); askToolbar('shape') } },
-      { label: 'Table…', action: () => { stopEditingElement(); setSelectedElementIds([]); askToolbar('table') } },
+      { label: t('editor.menu.shape'), action: () => { stopEditingElement(); setSelectedElementIds([]); askToolbar('shape') } },
+      { label: t('editor.menu.table'), action: () => { stopEditingElement(); setSelectedElementIds([]); askToolbar('table') } },
       '-',
       ...insertGroups.map(group => ({ label: group.heading, items: asMenuItems(group.items) })),
       '-',
-      { label: 'Charts', items: asMenuItems(chartItems) },
-      { label: 'Diagrams', items: asMenuItems(scienceItems) },
+      { label: t('editor.menu.charts'), items: asMenuItems(chartItems) },
+      { label: t('editor.menu.diagrams'), items: asMenuItems(scienceItems) },
     ] },
-    { key: 'format', label: 'Format', items: [
-      { label: 'Text', items: [
-        { label: 'Bold', shortcut: SHORTCUTS.bold, action: markCommand('b', 'toggleBold'), disabled: !textTarget && !selectedTexts.length },
-        { label: 'Italic', shortcut: SHORTCUTS.italic, action: markCommand('i', 'toggleItalic'), disabled: !textTarget && !selectedTexts.length },
-        { label: 'Underline', shortcut: SHORTCUTS.underline, action: markCommand('u', 'toggleUnderline'), disabled: !textTarget && !selectedTexts.length },
-        { label: 'Strikethrough', shortcut: SHORTCUTS.strike, action: textCommand(c => c.toggleStrike()), disabled: !textTarget },
-        { label: 'Inline code', shortcut: SHORTCUTS.code, action: textCommand(c => c.toggleCode()), disabled: !textTarget },
+    { key: 'format', label: t('editor.menu.format'), items: [
+      { label: t('common.text'), items: [
+        { label: t('editor.menu.bold'), shortcut: SHORTCUTS.bold, action: markCommand('b', 'toggleBold'), disabled: !textTarget && !selectedTexts.length },
+        { label: t('editor.menu.italic'), shortcut: SHORTCUTS.italic, action: markCommand('i', 'toggleItalic'), disabled: !textTarget && !selectedTexts.length },
+        { label: t('editor.menu.underline'), shortcut: SHORTCUTS.underline, action: markCommand('u', 'toggleUnderline'), disabled: !textTarget && !selectedTexts.length },
+        { label: t('editor.menu.strikethrough'), shortcut: SHORTCUTS.strike, action: textCommand(c => c.toggleStrike()), disabled: !textTarget },
+        { label: t('editor.menu.inlineCode'), shortcut: SHORTCUTS.code, action: textCommand(c => c.toggleCode()), disabled: !textTarget },
       ] },
-      { label: 'Alignment', items: [
-        { label: 'Left', shortcut: SHORTCUTS.alignLeft, action: textCommand(c => c.setTextAlign('left')), disabled: !textTarget },
-        { label: 'Center', shortcut: SHORTCUTS.alignCenter, action: textCommand(c => c.setTextAlign('center')), disabled: !textTarget },
-        { label: 'Right', shortcut: SHORTCUTS.alignRight, action: textCommand(c => c.setTextAlign('right')), disabled: !textTarget },
+      { label: t('editor.menu.alignment'), items: [
+        { label: t('common.left'), shortcut: SHORTCUTS.alignLeft, action: textCommand(c => c.setTextAlign('left')), disabled: !textTarget },
+        { label: t('common.center'), shortcut: SHORTCUTS.alignCenter, action: textCommand(c => c.setTextAlign('center')), disabled: !textTarget },
+        { label: t('common.right'), shortcut: SHORTCUTS.alignRight, action: textCommand(c => c.setTextAlign('right')), disabled: !textTarget },
       ] },
-      { label: 'Lists', items: [
-        { label: 'Bulleted list', shortcut: SHORTCUTS.bulletList, action: textCommand(c => c.toggleBulletList()), disabled: !textTarget },
-        { label: 'Numbered list', shortcut: SHORTCUTS.orderedList, action: textCommand(c => c.toggleOrderedList()), disabled: !textTarget },
+      { label: t('editor.menu.lists'), items: [
+        { label: t('editor.menu.bulletedList'), shortcut: SHORTCUTS.bulletList, action: textCommand(c => c.toggleBulletList()), disabled: !textTarget },
+        { label: t('editor.menu.numberedList'), shortcut: SHORTCUTS.orderedList, action: textCommand(c => c.toggleOrderedList()), disabled: !textTarget },
       ] },
-      { label: 'Clear formatting', action: textCommand(c => c.clearNodes().unsetAllMarks()), disabled: !textTarget },
+      { label: t('editor.menu.clearFormatting'), action: textCommand(c => c.clearNodes().unsetAllMarks()), disabled: !textTarget },
       '-',
-      { label: 'Arrange', items: [
-        ['front', 'Bring to front'], ['forward', 'Bring forward'], ['backward', 'Send backward'], ['back', 'Send to back'],
-      ].map(([name, label]) => ({ label, action: () => askCanvas(name, singleEl?.id), disabled: !singleEl })) },
-      { label: 'Align and distribute', items: ALIGN_COMMANDS.map(([type, label]) => ({ label, action: () => alignElements(type), disabled: selectedEls.length < 2 })) },
-      { label: 'Group', shortcut: SHORTCUTS.group, action: () => elementCommand('group'), disabled: selectedEls.length < 2 },
-      { label: 'Ungroup', shortcut: SHORTCUTS.ungroup, action: () => elementCommand('ungroup'), disabled: !toolbarSelection.canUngroup },
+      { label: t('editor.menu.arrangeMenu'), items: [
+        ['front', 'bringToFront'], ['forward', 'bringForward'], ['backward', 'sendBackward'], ['back', 'sendToBack'],
+      ].map(([name, key]) => ({ label: t(`editor.menu.arrange.${key}`), action: () => askCanvas(name, singleEl?.id), disabled: !singleEl })) },
+      { label: t('editor.menu.alignAndDistribute'), items: ALIGN_COMMANDS.map(([type, label]) => ({ label, action: () => alignElements(type), disabled: selectedEls.length < 2 })) },
+      { label: t('editor.menu.group'), shortcut: SHORTCUTS.group, action: () => elementCommand('group'), disabled: selectedEls.length < 2 },
+      { label: t('editor.menu.ungroup'), shortcut: SHORTCUTS.ungroup, action: () => elementCommand('ungroup'), disabled: !toolbarSelection.canUngroup },
       '-',
       anySelected && selectedEls.every(el => el.locked)
-        ? { label: 'Unlock', action: () => elementCommand('unlock') }
-        : { label: 'Lock', title: 'Keep it from being moved or resized', action: () => elementCommand('lock'), disabled: !anySelected },
+        ? { label: t('editor.menu.unlock'), action: () => elementCommand('unlock') }
+        : { label: t('editor.menu.lock'), title: t('editor.menu.lockTitle'), action: () => elementCommand('lock'), disabled: !anySelected },
     ] },
-    { key: 'slide', label: 'Slide', items: [
-      { label: 'New slide', shortcut: SHORTCUTS.newSlide, action: () => addSlideAfter() },
-      { label: 'New slide from a layout…', action: () => { setPendingAddColumn(null); setShowTemplateModal(true) } },
-      { label: 'Duplicate slide', action: () => duplicateSlide(currentSlideIndex), disabled: isViewingReferences },
-      { label: 'Delete slide', action: () => deleteSlide(currentSlideIndex), disabled: isViewingReferences || presentation.slides.length <= 1 },
+    { key: 'slide', label: t('editor.menu.slide'), items: [
+      { label: t('editor.menu.newSlide'), shortcut: SHORTCUTS.newSlide, action: () => addSlideAfter() },
+      { label: t('editor.menu.newSlideFromA'), action: () => { setPendingAddColumn(null); setShowTemplateModal(true) } },
+      { label: t('editor.menu.duplicateSlide'), action: () => duplicateSlide(currentSlideIndex), disabled: isViewingReferences },
+      { label: t('editor.menu.deleteSlide'), action: () => deleteSlide(currentSlideIndex), disabled: isViewingReferences || presentation.slides.length <= 1 },
       '-',
-      { label: 'Change layout', title: 'Move this slide’s title and text into another layout', disabled: isViewingReferences, items: Object.entries(SLIDE_TEMPLATES).map(([key, layout]) => ({ label: layout.label, radio: true, checked: currentSlide?.layout === key, action: () => changeSlideLayout(currentSlideIndex, key) })) },
-      { label: 'Background…', action: () => openBackground(), disabled: isViewingReferences },
-      { label: 'Transition…', title: 'How the slide comes in, in the inspector’s Animate tab', action: () => { setShowThemes(false); setInspectorTab('animate') } },
-      { label: 'Theme…', title: 'The page, text and heading colors of the presentation', action: () => { setThemeTab('colors'); setShowThemes(true) } },
-      { label: 'Text styles…', title: 'The size and font of every slide’s titles, headings and body text', action: () => { setThemeTab('text'); setShowThemes(true) } },
-      { label: 'Footer and page numbers…', action: () => setShowDefaultSettings(true) },
+      { label: t('editor.menu.changeLayout'), title: t('editor.menu.changeLayoutTitle'), disabled: isViewingReferences, items: Object.entries(SLIDE_TEMPLATES).map(([key, layout]) => ({ label: layout.label, radio: true, checked: currentSlide?.layout === key, action: () => changeSlideLayout(currentSlideIndex, key) })) },
+      { label: t('editor.menu.background'), action: () => openBackground(), disabled: isViewingReferences },
+      { label: t('editor.menu.transition'), title: t('editor.menu.transitionTitle'), action: () => { setShowThemes(false); setInspectorTab('animate') } },
+      { label: t('editor.menu.theme'), title: t('editor.menu.themeTitle'), action: () => { setThemeTab('colors'); setShowThemes(true) } },
+      { label: t('editor.menu.textStyles'), title: t('editor.menu.textStylesTitle'), action: () => { setThemeTab('text'); setShowThemes(true) } },
+      { label: t('editor.menu.footerAndPageNumbers'), action: () => setShowDefaultSettings(true) },
       '-',
-      { label: 'New vertical section', title: 'A column of slides reached with ↓ when presenting', action: addColumn },
+      { label: t('editor.menu.newVerticalSection'), title: t('editor.menu.newVerticalSectionTitle'), action: addColumn },
     ] },
-    { key: 'tools', label: 'Tools', items: [
-      { label: `Citations and bibliography…${(presentation.bibliography || []).length ? ` (${presentation.bibliography.length})` : ''}`, action: () => setShowBibliographyModal(true) },
-      { label: 'Datasets…', action: () => setShowDatasetPanel(true) },
+    { key: 'tools', label: t('editor.menu.tools'), items: [
+      { label: (presentation.bibliography || []).length ? t('editor.menu.citationsCount', { count: presentation.bibliography.length }) : t('editor.menu.citations'), action: () => setShowBibliographyModal(true) },
+      { label: t('editor.menu.datasets'), action: () => setShowDatasetPanel(true) },
       '-',
-      !isTemplate && { label: 'Practice talk', title: 'Present with a timer on each slide, against the minutes planned in the outline', action: startPractice },
-      !isTemplate && (presentation.practiceRuns || []).length > 0 && { label: 'Practice runs…', action: () => setShowPracticeRuns(true) },
-      annotationSets.length > 0 && { label: 'Annotation sessions…', action: () => setShowSessions(true) },
+      !isTemplate && { label: t('editor.menu.practiceTalk'), title: t('editor.menu.practiceTalkTitle'), action: startPractice },
+      !isTemplate && (presentation.practiceRuns || []).length > 0 && { label: t('editor.menu.practiceRuns'), action: () => setShowPracticeRuns(true) },
+      annotationSets.length > 0 && { label: t('editor.menu.annotationSessions'), action: () => setShowSessions(true) },
     ] },
-    { key: 'help', label: 'Help', items: [
-      { label: 'Docs', action: () => { window.location.hash = '#docs' } },
-      { label: 'Keyboard shortcuts', shortcut: SHORTCUTS.shortcuts, action: () => setShowShortcuts(true) },
-      { label: 'Search the menus', shortcut: SHORTCUTS.searchMenus, action: () => setShowMenuSearch(true) },
+    { key: 'help', label: t('common.help'), items: [
+      { label: t('editor.menu.docs'), action: () => { window.location.hash = '#docs' } },
+      { label: t('editor.menu.keyboardShortcuts'), shortcut: SHORTCUTS.shortcuts, action: () => setShowShortcuts(true) },
+      { label: t('editor.menu.searchTheMenus'), shortcut: SHORTCUTS.searchMenus, action: () => setShowMenuSearch(true) },
       '-',
-      { label: 'Getting-started checklist', title: 'Five steps to a first talk, above the slide list', action: () => { chooseLeftView('slides'); reopenChecklist() } },
+      { label: t('editor.menu.gettingStartedChecklist'), title: t('editor.menu.gettingStartedChecklistTitle'), action: () => { chooseLeftView('slides'); reopenChecklist() } },
       '-',
-      { label: 'Report a problem…', action: () => openReportProblem() },
+      { label: t('editor.menu.reportAProblem'), action: () => openReportProblem() },
     ] },
   ]
 
@@ -3859,51 +3864,51 @@ function draw() {
       <div className="editor-header">
         {guest ? (
           <span
-            title={`Nothing is saved to an account. This presentation and its uploads are deleted when you close this tab, or after ${guest.idleHours} hours without activity. To keep a copy, use Export → Export Offline HTML.`}
+            title={t('editor.header.guestTitle', { hours: guest.idleHours })}
             style={{ fontSize: 11, padding: '2px 8px', borderRadius: 4, fontWeight: 600, flexShrink: 0, marginRight: 4, background: 'rgba(245,158,11,0.15)', color: '#f59e0b', cursor: 'help' }}
           >
-            Guest · deleted when you close this tab
+            {t('editor.header.guest')}
           </span>
         ) : (
           <button className="back-btn btn-ghost" onClick={onGoHome}>
             <ChevronLeft size={16} />
-            Back
+            {t('common.back')}
           </button>
         )}
         {isTemplate && (
-          <span style={{ fontSize: 11, background: '#f59e0b', color: '#000', padding: '2px 8px', borderRadius: 4, fontWeight: 600, flexShrink: 0, marginRight: 4 }}>TEMPLATE</span>
+          <span style={{ fontSize: 11, background: '#f59e0b', color: '#000', padding: '2px 8px', borderRadius: 4, fontWeight: 600, flexShrink: 0, marginRight: 4 }}>{t('editor.header.template')}</span>
         )}
         <input
           className="title-input"
           value={presentation.title || ''}
           onChange={e => setPresentation(prev => ({ ...prev, title: e.target.value }))}
-          placeholder={isTemplate ? 'Untitled Template' : 'Untitled Presentation'}
-          aria-label="Title"
+          placeholder={isTemplate ? t('editor.header.untitledTemplate') : t('editor.header.untitledPresentation')}
+          aria-label={t('common.title')}
         />
         <MenuBar menus={menus} />
         <div className="header-controls">
           {access?.role === 'viewer' && (
-            <span className="save-indicator" style={{ color: '#f59e0b' }} title="You’re a viewer of this team presentation: you can look through it and present it, but not change it">View only</span>
+            <span className="save-indicator" style={{ color: '#f59e0b' }} title={t('editor.save.viewOnlyTitle')}>{t('editor.save.viewOnly')}</span>
           )}
           {access?.role !== 'viewer' && access?.locked && (
-            <span className="save-indicator" style={{ color: '#f59e0b' }} title={access.lockedMessage || 'This presentation is read-only'}>Read-only</span>
+            <span className="save-indicator" style={{ color: '#f59e0b' }} title={access.lockedMessage || t('editor.save.readOnlyTitle')}>{t('editor.save.readOnly')}</span>
           )}
           {access?.role !== 'viewer' && !access?.locked && live?.synced && (live.status !== 'connected'
-            ? <span className="save-indicator" style={{ color: '#f59e0b' }} title="Your changes are kept in this tab and sent when the connection is back. Keep the tab open until then.">Reconnecting…</span>
-            : <span className="save-indicator" style={live.unsent ? undefined : { color: 'var(--success)' }} title="Saved as you go; everyone editing sees your changes">{live.unsent ? 'Saving…' : 'Saved'}</span>)}
-          {saveStatus === 'saving' && <span className="save-indicator">Saving...</span>}
-          {saveStatus === 'saved' && <span className="save-indicator" style={{ color: 'var(--success)' }}>Saved</span>}
+            ? <span className="save-indicator" style={{ color: '#f59e0b' }} title={t('editor.save.reconnectingTitle')}>{t('editor.save.reconnecting')}</span>
+            : <span className="save-indicator" style={live.unsent ? undefined : { color: 'var(--success)' }} title={t('editor.save.liveTitle')}>{live.unsent ? t('editor.save.savingLive') : t('editor.save.saved')}</span>)}
+          {saveStatus === 'saving' && <span className="save-indicator">{t('editor.save.saving')}</span>}
+          {saveStatus === 'saved' && <span className="save-indicator" style={{ color: 'var(--success)' }}>{t('editor.save.saved')}</span>}
           {!live && !saveStatus && lastSavedAt && (
-            <span className="save-indicator" style={{ fontSize: 10, color: 'var(--text-muted)' }} title={lastSavedAt.toLocaleString()}>
-              {lastSavedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+            <span className="save-indicator" style={{ fontSize: 10, color: 'var(--text-muted)' }} title={lastSavedAt.toLocaleString(locale)}>
+              {lastSavedAt.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}
             </span>
           )}
 
           {othersHere.length > 0 && (
-            <div className="presence-avatars" role="group" aria-label="Also editing" style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+            <div className="presence-avatars" role="group" aria-label={t('editor.presence.alsoEditing')} style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
               {othersHere.slice(0, 4).map((p, i) => {
                 const index = presentation.slides.findIndex(s => s.id === p.slide)
-                const where = `${p.name}${p.ai ? ' (AI)' : ''}${index >= 0 ? `, slide ${index + 1}` : ''}${p.editing ? ', editing' : ''}`
+                const where = `${p.name}${p.ai ? t('editor.presence.ai') : ''}${index >= 0 ? t('editor.presence.onSlide', { n: index + 1 }) : ''}${p.editing ? t('editor.presence.editing') : ''}`
                 return (
                   <button key={p.userId} title={where} aria-label={where}
                     onClick={() => { if (index >= 0) setCurrentSlideIndex(index) }}
@@ -3922,46 +3927,46 @@ function draw() {
           {liveSession && (
             <div className="live-bar">
               <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#ef4444', animation: 'pulse 1.5s infinite', flexShrink: 0 }} />
-              <span className="live-wide" style={{ color: 'var(--text-primary)', fontWeight: 600 }}>LIVE</span>
-              <button title={`Copy the link your audience follows the slides at: ${window.location.origin}${liveSession.url}`}
+              <span className="live-wide" style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{t('editor.live.badge')}</span>
+              <button title={t('editor.live.copyLinkTitle', { url: `${window.location.origin}${liveSession.url}` })}
                 onClick={() => navigator.clipboard?.writeText(`${window.location.origin}${liveSession.url}`).then(() => setLiveLinkCopied(true)).catch(() => {})}>
-                {liveLinkCopied ? 'Copied' : <>Copy<span className="live-wide"> link</span></>}
+                {liveLinkCopied ? t('common.copied') : <Trans k="editor.live.copyLink" components={{ wide: <span className="live-wide" /> }} />}
               </button>
-              <span className="live-viewers" style={{ color: 'var(--text-muted)' }}>{liveViewers} viewer{liveViewers !== 1 ? 's' : ''}</span>
+              <span className="live-viewers" style={{ color: 'var(--text-muted)' }}>{t('editor.live.viewers', { count: liveViewers })}</span>
               {liveSession.reviewToken && (hasPolls(presentation, 'words') || hasPolls(presentation, 'qa')) && (
-                <button onClick={() => setShowReviewWords(true)} title="Approve or hide typed words and questions, on a page only you see">Review</button>
+                <button onClick={() => setShowReviewWords(true)} title={t('editor.live.reviewTitle')}>{t('editor.live.review')}</button>
               )}
               <button className="live-stop" onClick={async () => { await api.stopLiveSession(presentationId, liveSession.sessionId).catch(() => {}); setLiveSession(null); setLiveViewers(0) }}>
-                Stop
+                {t('editor.live.stop')}
               </button>
             </div>
           )}
 
-          <button type="button" className="btn btn-secondary" aria-label="Deck settings"
-            title="Deck settings: font, theme, transition, size, footer and more, for the whole presentation"
+          <button type="button" className="btn btn-secondary" aria-label={t('editor.header.deckSettings')}
+            title={t('editor.header.deckSettingsTitle')}
             onClick={() => setShowDefaultSettings(true)}>
             <Settings size={14} />
-            <span className="header-btn-label">Settings</span>
+            <span className="header-btn-label">{t('common.settings')}</span>
           </button>
-          <HeaderMenu label="Plugins" icon={<Puzzle size={14} />} title="Add a plugin's element, or find more plugins" items={pluginItems} />
-          {!guest && !isEditor && <HeaderMenu label="Sync" icon={<CloudUpload size={14} />} title="GitHub and git history" items={syncItems} />}
-          <HeaderMenu label="Share" icon={<Share2 size={14} />} title="Share link and editors" items={shareItems} />
+          <HeaderMenu label={t('editor.header.plugins')} icon={<Puzzle size={14} />} title={t('editor.header.pluginsTitle')} items={pluginItems} />
+          {!guest && !isEditor && <HeaderMenu label={t('editor.header.sync')} icon={<CloudUpload size={14} />} title={t('editor.header.syncTitle')} items={syncItems} />}
+          <HeaderMenu label={t('editor.header.share')} icon={<Share2 size={14} />} title={t('editor.header.shareTitle')} items={shareItems} />
 
           <div style={{ position: 'relative' }}>
             <div style={{ display: 'flex' }}>
               <button
                 className="btn btn-primary"
                 onClick={() => presentAnnotated()}
-                title="Present"
+                title={t('editor.present.present')}
                 style={{ borderTopRightRadius: 0, borderBottomRightRadius: 0 }}
               >
                 <Play size={14} />
-                Present
+                {t('editor.present.present')}
               </button>
               <button
                 className="btn btn-primary"
                 onClick={() => setShowPresentDropdown(v => !v)}
-                title="Present options"
+                title={t('editor.present.options')}
                 style={{ borderTopLeftRadius: 0, borderBottomLeftRadius: 0, borderLeft: '1px solid rgba(255,255,255,0.2)', padding: '6px 5px' }}
               >
                 <ChevronDown size={12} />
@@ -3978,7 +3983,7 @@ function draw() {
                     onClick={() => { setShowPresentDropdown(false); presentAnnotated() }}
                   >
                     <Play size={14} />
-                    Present
+                    {t('editor.present.present')}
                   </button>
                   <button
                     style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '8px 12px', background: 'none', border: 'none', color: 'var(--text-primary)', fontSize: 13, cursor: 'pointer', textAlign: 'left' }}
@@ -3987,7 +3992,7 @@ function draw() {
                     onClick={() => { setShowPresentDropdown(false); tickStep('present'); presenterInWindow(presentation) }}
                   >
                     <Monitor size={14} />
-                    Presenter Mode
+                    {t('editor.present.presenterMode')}
                   </button>
                   {!isTemplate && (
                     <button
@@ -3995,10 +4000,10 @@ function draw() {
                       onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-hover)'}
                       onMouseLeave={e => e.currentTarget.style.background = 'none'}
                       onClick={() => { setShowPresentDropdown(false); startPractice() }}
-                      title="Present with a timer on each slide, against the minutes planned in the outline"
+                      title={t('editor.menu.practiceTalkTitle')}
                     >
                       <Timer size={14} />
-                      Practice Talk
+                      {t('editor.present.practiceTalk')}
                     </button>
                   )}
                   {!isTemplate && (presentation.practiceRuns || []).length > 0 && (
@@ -4007,27 +4012,27 @@ function draw() {
                       onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-hover)'}
                       onMouseLeave={e => e.currentTarget.style.background = 'none'}
                       onClick={() => { setShowPresentDropdown(false); setShowPracticeRuns(true) }}
-                      title="The time on each slide each time you practiced"
+                      title={t('editor.present.practiceRunsTitle')}
                     >
                       <ListChecks size={14} />
-                      Practice runs…
+                      {t('editor.menu.practiceRuns')}
                     </button>
                   )}
                   {!isTemplate && recentAnnotationSets(presentation).length > 0 && (
                     <>
                       <div style={{ height: 1, background: 'var(--border)', margin: '2px 0' }} />
-                      <div style={{ padding: '6px 12px 2px', fontSize: 11, color: 'var(--text-muted)' }}>Continue annotating</div>
+                      <div style={{ padding: '6px 12px 2px', fontSize: 11, color: 'var(--text-muted)' }}>{t('editor.present.continueAnnotating')}</div>
                       {recentAnnotationSets(presentation).map(set => (
                         <button key={set.id}
                           style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '7px 12px', background: 'none', border: 'none', color: 'var(--text-primary)', fontSize: 13, cursor: 'pointer', textAlign: 'left' }}
                           onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-hover)'}
                           onMouseLeave={e => e.currentTarget.style.background = 'none'}
                           onClick={() => { setShowPresentDropdown(false); presentAnnotated(set) }}
-                          title="Present with this session's ink, and keep adding to it"
+                          title={t('editor.present.continueSessionTitle')}
                         >
                           <Pencil size={14} />
                           <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{set.name}</span>
-                          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>{inkedSlideCount(set)} {inkedSlideCount(set) === 1 ? 'page' : 'pages'}</span>
+                          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>{t('editor.present.pages', { count: inkedSlideCount(set) })}</span>
                         </button>
                       ))}
                       <button
@@ -4035,10 +4040,10 @@ function draw() {
                         onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-hover)'}
                         onMouseLeave={e => e.currentTarget.style.background = 'none'}
                         onClick={() => { setShowPresentDropdown(false); setShowSessions(true) }}
-                        title="View, export, rename or delete annotation sessions"
+                        title={t('editor.present.allSessionsTitle')}
                       >
                         <List size={14} />
-                        All sessions…
+                        {t('editor.present.allSessions')}
                       </button>
                     </>
                   )}
@@ -4064,18 +4069,18 @@ function draw() {
                             setLiveViewers(0)
                             livePresentInWindow(presentation, sessionId, (count) => setLiveViewers(count), { qr: joinQr(`${window.location.origin}/j/${sessionId}`) })
                           } catch (e) {
-                            alert('Failed to start live session: ' + e.message)
+                            alert(t('editor.live.startFailed', { error: e.message }))
                           }
                         }}
                       >
                         <span style={{ width: 14, height: 14, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           <span style={{ width: 8, height: 8, borderRadius: '50%', background: liveSession ? '#ef4444' : '#ef4444', display: 'block', animation: liveSession ? 'none' : 'none' }} />
                         </span>
-                        {liveSession ? 'Stop Live Session' : 'Live Present'}
+                        {liveSession ? t('editor.live.stopSession') : t('editor.live.livePresent')}
                       </button>
                       {liveSession && (
                         <div style={{ padding: '2px 12px 8px', fontSize: 11.5, color: 'var(--text-muted)', userSelect: 'text' }}>
-                          Phones answer at {window.location.host}/j/<strong style={{ letterSpacing: '0.08em', textTransform: 'uppercase' }}>{liveSession.sessionId}</strong>
+                          <Trans k="editor.live.phonesAnswer" vars={{ address: `${window.location.host}/j/`, code: liveSession.sessionId }} components={{ code: <strong style={{ letterSpacing: '0.08em', textTransform: 'uppercase' }} /> }} />
                         </div>
                       )}
                       {!isTemplate && (
@@ -4084,10 +4089,10 @@ function draw() {
                           onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-hover)'}
                           onMouseLeave={e => e.currentTarget.style.background = 'none'}
                           onClick={() => { setShowPresentDropdown(false); setShowPollResults(true) }}
-                          title="What your audience answered in Live Present, and a CSV file of it"
+                          title={t('editor.present.pollResultsTitle')}
                         >
                           <Vote size={14} />
-                          Poll results…
+                          {t('editor.present.pollResults')}
                         </button>
                       )}
                     </>
@@ -4105,7 +4110,7 @@ function draw() {
           onClick={e => { if (e.target === e.currentTarget) setShowDefaultSettings(false) }}>
           <div style={{ background: 'var(--bg-primary)', border: '1px solid var(--border)', borderRadius: 12, padding: 24, width: 520, maxHeight: '80vh', overflowY: 'auto', boxShadow: '0 20px 60px rgba(0,0,0,0.5)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-              <h2 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: 'var(--text-primary)' }}>Deck settings</h2>
+              <h2 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: 'var(--text-primary)' }}>{t('editor.settings.deckSettings')}</h2>
               <button onClick={() => setShowDefaultSettings(false)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: 18, lineHeight: 1, padding: '2px 6px' }}>&times;</button>
             </div>
 
@@ -4113,54 +4118,54 @@ function draw() {
               {/* The editor's own look, kept in this browser: not the presentation's */}
               {onThemeChange && (
                 <div style={{ gridColumn: '1 / -1', borderBottom: '1px solid var(--border)', paddingBottom: 16 }}>
-                  <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>Editor theme</div>
-                  <select className="prop-input" value={theme} aria-label="Editor theme"
+                  <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>{t('editor.settings.editorTheme')}</div>
+                  <select className="prop-input" value={theme} aria-label={t('editor.settings.editorTheme')}
                     onChange={e => onThemeChange(e.target.value)}
                     style={{ width: '100%', padding: '6px 8px' }}>
-                    <option value="light">Light</option>
-                    <option value="dark">Dark</option>
+                    <option value="light">{t('editor.settings.light')}</option>
+                    <option value="dark">{t('editor.settings.dark')}</option>
                   </select>
-                  <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2 }}>How the editor looks to you; the slides don't change</div>
+                  <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2 }}>{t('editor.settings.editorThemeHint')}</div>
                 </div>
               )}
 
               {/* Font */}
               <div style={{ gridColumn: '1 / -1' }}>
-                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>Font</div>
+                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>{t('common.font')}</div>
                 <select className="prop-input" value={presentation.globalFont || ''}
                   onChange={e => setPresentation(prev => ({ ...prev, globalFont: e.target.value || null }))}
                   style={{ width: '100%', padding: '6px 8px' }}>
-                  <option value="">Default ({deckFontName(deckTextFont('', presentation.theme))})</option>
+                  <option value="">{t('editor.settings.defaultFont', { font: deckFontName(deckTextFont('', presentation.theme)) })}</option>
                   <DeckFontOptions />
                 </select>
               </div>
 
               {/* Theme */}
               <div>
-                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>Theme</div>
+                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>{t('editor.settings.theme')}</div>
                 <button type="button" className="btn btn-secondary" onClick={() => { setShowDefaultSettings(false); setShowThemes(true) }}
-                  style={{ width: '100%', justifyContent: 'space-between', padding: '6px 8px' }} aria-label={`Theme: ${themeOf(presentation.theme).label}. Change`}>
+                  style={{ width: '100%', justifyContent: 'space-between', padding: '6px 8px' }} aria-label={t('editor.settings.themeChangeAria', { theme: themeOf(presentation.theme).label })}>
                   <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                     <span aria-hidden="true" style={{ width: 14, height: 14, borderRadius: 3, border: '1px solid var(--border)', background: themeOf(presentation.theme).background }} />
                     {themeOf(presentation.theme).label}
                   </span>
-                  <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>Change…</span>
+                  <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{t('editor.settings.change')}</span>
                 </button>
               </div>
 
               {/* Transition */}
               <div>
-                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>Transition</div>
+                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>{t('editor.settings.transition')}</div>
                 <select className="prop-input" value={presentation.transition || 'slide'}
                   onChange={e => setPresentation(prev => ({ ...prev, transition: e.target.value }))}
                   style={{ width: '100%', padding: '6px 8px' }}>
-                  {TRANSITIONS.map(t => <option key={t} value={t}>{t.charAt(0).toUpperCase() + t.slice(1)}</option>)}
+                  {TRANSITIONS.map(tr => <option key={tr} value={tr}>{t(`editor.settings.transitions.${tr.replace(/-(\w)/g, (m, c) => c.toUpperCase())}`)}</option>)}
                 </select>
               </div>
 
               {/* Resolution */}
               <div>
-                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>Resolution</div>
+                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>{t('editor.settings.resolution')}</div>
                 <select className="prop-input"
                   value={(() => {
                     const w = presentation.slideWidth || 960, h = presentation.slideHeight || 540
@@ -4184,7 +4189,7 @@ function draw() {
                   <option value="960x600">16:10 (960 x 600)</option>
                   <option value="960x720">4:3 (960 x 720)</option>
                   <option value="540x960">9:16 (540 x 960)</option>
-                  <option value="custom">Custom</option>
+                  <option value="custom">{t('common.custom')}</option>
                 </select>
                 {!([ [960,540],[1280,720],[960,600],[960,720],[540,960] ].some(([w,h]) => (presentation.slideWidth||960)===w && (presentation.slideHeight||540)===h)) && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: 6 }}>
@@ -4203,36 +4208,36 @@ function draw() {
 
               {/* Grid */}
               <div>
-                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>Grid</div>
+                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>{t('editor.settings.grid')}</div>
                 <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--text-primary)', cursor: 'pointer' }}>
                   <input type="checkbox" checked={presentation.showPresentGrid || false}
                     onChange={e => setPresentation(prev => ({ ...prev, showPresentGrid: e.target.checked }))}
                     style={{ accentColor: 'var(--accent)' }} />
-                  Show grid in present mode
+                  {t('editor.settings.showGridInPresent')}
                 </label>
               </div>
 
               {/* Laser Pointer */}
               <div>
-                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>Laser Pointer</div>
+                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>{t('editor.settings.laserPointer')}</div>
                 <select className="prop-input" value={presentation.laserPointer || 'off'}
                   onChange={e => setPresentation(prev => ({ ...prev, laserPointer: e.target.value }))}
                   style={{ width: '100%', padding: '6px 8px' }}>
-                  <option value="off">Off</option>
-                  <option value="dot">Laser Dot</option>
-                  <option value="spotlight">Spotlight</option>
+                  <option value="off">{t('common.off')}</option>
+                  <option value="dot">{t('editor.settings.laserDot')}</option>
+                  <option value="spotlight">{t('editor.settings.spotlight')}</option>
                 </select>
-                <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2 }}>Press L during presentation to toggle</div>
+                <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2 }}>{t('editor.settings.pressLDuringPresentation')}</div>
               </div>
 
               {/* Overview Panel */}
               <div>
-                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>Slide Overview (present mode)</div>
+                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>{t('editor.settings.slideOverviewPresentMode')}</div>
                 <select className="prop-input" value={presentation.overviewLayout || 'linear'}
                   onChange={e => setPresentation(prev => ({ ...prev, overviewLayout: e.target.value }))}
                   style={{ width: '100%', padding: '6px 8px' }}>
-                  <option value="linear">Linear</option>
-                  <option value="sections">Group by Section</option>
+                  <option value="linear">{t('editor.settings.linear')}</option>
+                  <option value="sections">{t('editor.settings.groupBySection')}</option>
                 </select>
               </div>
               <div>
@@ -4240,30 +4245,30 @@ function draw() {
                   <input type="checkbox" checked={presentation.sectionNav || false}
                     onChange={e => setPresentation(prev => ({ ...prev, sectionNav: e.target.checked }))}
                     style={{ accentColor: 'var(--accent)' }} />
-                  2D section navigation
+                  {t('editor.settings.n2dSectionNavigation')}
                 </label>
-                <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2 }}>Arrow left/right between sections, up/down within</div>
+                <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2 }}>{t('editor.settings.arrowLeftRightBetween')}</div>
               </div>
 
               {/* Footer */}
               <div style={{ gridColumn: '1 / -1', borderTop: '1px solid var(--border)', paddingTop: 16 }}>
-                <div style={{ fontSize: 13, color: 'var(--text-primary)', marginBottom: 10, fontWeight: 600 }}>Footer &amp; Page Numbers</div>
+                <div style={{ fontSize: 13, color: 'var(--text-primary)', marginBottom: 10, fontWeight: 600 }}>{t('editor.settings.footerAndPageNumbers')}</div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px 20px' }}>
                   <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--text-primary)', cursor: 'pointer' }}>
                     <input type="checkbox" checked={presentation.showFooter || false}
                       onChange={e => setPresentation(prev => ({ ...prev, showFooter: e.target.checked }))}
                       style={{ accentColor: 'var(--accent)' }} />
-                    Show footer
+                    {t('editor.settings.showFooter')}
                   </label>
                   <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--text-primary)', cursor: 'pointer' }}>
                     <input type="checkbox" checked={presentation.showPageNumbers || false}
                       onChange={e => setPresentation(prev => ({ ...prev, showPageNumbers: e.target.checked }))}
                       style={{ accentColor: 'var(--accent)' }} />
-                    Show page numbers
+                    {t('editor.settings.showPageNumbers')}
                   </label>
                   {presentation.showPageNumbers && (
                     <div>
-                      <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>Page number format</div>
+                      <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>{t('editor.settings.pageNumberFormat')}</div>
                       <select className="prop-input" value={presentation.pageNumberFormat || 'c/t'}
                         onChange={e => setPresentation(prev => ({ ...prev, pageNumberFormat: e.target.value }))}
                         style={{ width: '100%', padding: '6px 8px' }}>
@@ -4273,20 +4278,20 @@ function draw() {
                     </div>
                   )}
                   <div>
-                    <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>Clock / Timer</div>
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>{t('editor.settings.clockTimer')}</div>
                     <select className="prop-input" value={presentation.footerTimeMode || 'none'}
                       onChange={e => setPresentation(prev => ({ ...prev, footerTimeMode: e.target.value }))}
                       style={{ width: '100%', padding: '6px 8px' }}>
-                      <option value="none">No Clock</option>
-                      <option value="clock12">Clock 12h</option>
-                      <option value="clock24">Clock 24h</option>
-                      <option value="timer-up">Timer &uarr;</option>
-                      <option value="timer-down">Timer &darr;</option>
+                      <option value="none">{t('editor.settings.noClock')}</option>
+                      <option value="clock12">{t('editor.settings.clock12h')}</option>
+                      <option value="clock24">{t('editor.settings.clock24h')}</option>
+                      <option value="timer-up">{t('editor.settings.timerUp')}</option>
+                      <option value="timer-down">{t('editor.settings.timerDown')}</option>
                     </select>
                   </div>
                   {presentation.footerTimeMode === 'timer-down' && (
                     <div>
-                      <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>Countdown (minutes)</div>
+                      <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>{t('editor.settings.countdownMinutes')}</div>
                       <input type="number" className="prop-input"
                         value={presentation.timerDuration ?? 20}
                         onChange={e => setPresentation(prev => ({ ...prev, timerDuration: Math.max(1, Number(e.target.value) || 1) }))}
@@ -4298,9 +4303,9 @@ function draw() {
                 {/* Footer Style */}
                 {(presentation.showFooter || presentation.showPageNumbers) && (
                   <div style={{ gridColumn: '1 / -1', borderTop: '1px solid var(--border)', paddingTop: 12, marginTop: 4 }}>
-                    <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 6, fontWeight: 600 }}>Footer Style</div>
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 6, fontWeight: 600 }}>{t('editor.settings.footerStyle')}</div>
                     <div style={{ display: 'flex', gap: 4, marginBottom: 10 }}>
-                      {[['basic', 'Basic'], ['sequence', 'Sequence']].map(([mode, label]) => (
+                      {[['basic', t('editor.settings.footerBasic')], ['sequence', t('editor.settings.footerSequence')]].map(([mode, label]) => (
                         <button key={mode}
                           onClick={() => setPresentation(prev => ({ ...prev, footerMode: mode }))}
                           style={{ flex: 1, padding: '5px 0', fontSize: 12, borderRadius: 4, cursor: 'pointer', border: '1px solid var(--border)', background: (presentation.footerMode || 'basic') === mode ? 'var(--accent)' : 'var(--bg-hover)', color: (presentation.footerMode || 'basic') === mode ? 'white' : 'var(--text-secondary)' }}>
@@ -4311,7 +4316,7 @@ function draw() {
 
                     {presentation.footerMode === 'sequence' && (
                       <div style={{ marginBottom: 10 }}>
-                        <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>Section Titles</div>
+                        <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>{t('editor.settings.sectionTitles')}</div>
                         {(presentation.sequenceSections || []).map((sec, i) => {
                           const secLabel = typeof sec === 'string' ? sec : (sec?.label || '')
                           const secColor = typeof sec === 'object' && sec?.color ? sec.color : ''
@@ -4324,9 +4329,9 @@ function draw() {
                             <div key={i} style={{ display: 'flex', gap: 4, marginBottom: 3, alignItems: 'center' }}>
                               <input className="prop-input" type="text" value={secLabel}
                                 onChange={e => updateSec({ label: e.target.value })}
-                                placeholder={`Section ${i + 1}`}
+                                placeholder={t('editor.settings.sectionN', { n: i + 1 })}
                                 style={{ flex: 1, fontSize: 12, padding: '4px 6px' }} />
-                              <input type="color" title="Active color override"
+                              <input type="color" title={t('editor.settings.activeColorOverrideTitle')}
                                 value={secColor || (presentation.footerColor || '#a8b4c8')}
                                 onChange={e => updateSec({ color: e.target.value })}
                                 style={{ width: 26, height: 26, padding: 1, background: 'var(--bg-card)', border: secColor ? '2px solid var(--accent)' : '1px solid var(--border)', borderRadius: 4, cursor: 'pointer', flexShrink: 0 }} />
@@ -4337,43 +4342,43 @@ function draw() {
                         })}
                         <button onClick={() => setPresentation(prev => ({ ...prev, sequenceSections: [...(prev.sequenceSections || []), { label: '', color: '' }] }))}
                           style={{ width: '100%', padding: '4px 0', fontSize: 12, background: 'var(--bg-hover)', border: '1px solid var(--border)', borderRadius: 4, cursor: 'pointer', color: 'var(--text-secondary)', marginTop: 2 }}>
-                          + Add Section
+                          {t('editor.settings.addSection')}
                         </button>
                       </div>
                     )}
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 60px 36px', gap: 8, alignItems: 'end' }}>
                       <div>
-                        <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>Font</div>
+                        <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>{t('common.font')}</div>
                         <select className="prop-input" value={presentation.footerFontFamily || '-apple-system,sans-serif'}
                           onChange={e => setPresentation(prev => ({ ...prev, footerFontFamily: e.target.value }))}
                           style={{ width: '100%', padding: '6px 8px' }}>
-                          <optgroup label="Sans-serif">
-                            <option value="-apple-system,sans-serif">System</option>
+                          <optgroup label={t('editor.settings.fontSans')}>
+                            <option value="-apple-system,sans-serif">{t('editor.settings.system')}</option>
                             <option value="Inter,sans-serif">Inter</option>
                             <option value="Roboto,sans-serif">Roboto</option>
                             <option value="'Open Sans',sans-serif">Open Sans</option>
                             <option value="'Source Sans Pro',sans-serif">Source Sans Pro</option>
                           </optgroup>
-                          <optgroup label="Serif">
+                          <optgroup label={t('editor.settings.fontSerif')}>
                             <option value="'Playfair Display',serif">Playfair Display</option>
                             <option value="Merriweather,serif">Merriweather</option>
                           </optgroup>
-                          <optgroup label="Monospace">
+                          <optgroup label={t('editor.settings.fontMono')}>
                             <option value="'Fira Code',monospace">Fira Code</option>
                             <option value="'JetBrains Mono',monospace">JetBrains Mono</option>
                           </optgroup>
                         </select>
                       </div>
                       <div>
-                        <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>Size</div>
+                        <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>{t('common.size')}</div>
                         <input className="prop-input" type="number" min="8" max="32" step="1"
                           value={presentation.footerFontSize || 14}
                           onChange={e => setPresentation(prev => ({ ...prev, footerFontSize: Math.max(8, Math.min(32, Number(e.target.value) || 14)) }))}
                           style={{ width: '100%', padding: '6px 8px' }} />
                       </div>
                       <div>
-                        <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>Color</div>
+                        <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>{t('common.color')}</div>
                         <input type="color" value={presentation.footerColor || '#a8b4c8'}
                           onChange={e => setPresentation(prev => ({ ...prev, footerColor: e.target.value }))}
                           style={{ width: 32, height: 32, padding: 2, background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 4, cursor: 'pointer' }} />
@@ -4381,7 +4386,7 @@ function draw() {
                     </div>
                     {presentation.footerMode === 'sequence' && (
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 }}>
-                        <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>Inactive color</div>
+                        <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{t('editor.settings.inactiveColor')}</div>
                         <input type="color" value={presentation.footerInactiveColor || '#404060'}
                           onChange={e => setPresentation(prev => ({ ...prev, footerInactiveColor: e.target.value }))}
                           style={{ width: 28, height: 28, padding: 2, background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 4, cursor: 'pointer' }} />
@@ -4391,33 +4396,33 @@ function draw() {
                 )}
               {/* Caption Style */}
               <div style={{ gridColumn: '1 / -1', borderTop: '1px solid var(--border)', paddingTop: 16 }}>
-                <div style={{ fontSize: 13, color: 'var(--text-primary)', marginBottom: 10, fontWeight: 600 }}>Citation / Caption Style</div>
+                <div style={{ fontSize: 13, color: 'var(--text-primary)', marginBottom: 10, fontWeight: 600 }}>{t('editor.settings.citationCaptionStyle')}</div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 60px', gap: 8, alignItems: 'end' }}>
                   <div>
-                    <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>Font</div>
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>{t('common.font')}</div>
                     <select className="prop-input" value={presentation.citationFontFamily || '-apple-system,sans-serif'}
                       onChange={e => setPresentation(prev => ({ ...prev, citationFontFamily: e.target.value }))}
                       style={{ width: '100%', padding: '6px 8px' }}>
-                      <optgroup label="Sans-serif">
-                        <option value="-apple-system,sans-serif">System</option>
+                      <optgroup label={t('editor.settings.fontSans')}>
+                        <option value="-apple-system,sans-serif">{t('editor.settings.system')}</option>
                         <option value="Inter,sans-serif">Inter</option>
                         <option value="Roboto,sans-serif">Roboto</option>
                         <option value="'Open Sans',sans-serif">Open Sans</option>
                         <option value="'Source Sans Pro',sans-serif">Source Sans Pro</option>
                       </optgroup>
-                      <optgroup label="Serif">
+                      <optgroup label={t('editor.settings.fontSerif')}>
                         <option value="'Playfair Display',serif">Playfair Display</option>
                         <option value="Merriweather,serif">Merriweather</option>
                         <option value="'Latin Modern Roman',serif">Latin Modern Roman</option>
                       </optgroup>
-                      <optgroup label="Monospace">
+                      <optgroup label={t('editor.settings.fontMono')}>
                         <option value="'Fira Code',monospace">Fira Code</option>
                         <option value="'JetBrains Mono',monospace">JetBrains Mono</option>
                       </optgroup>
                     </select>
                   </div>
                   <div>
-                    <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>Size</div>
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>{t('common.size')}</div>
                     <input className="prop-input" type="number" min="6" max="24" step="1"
                       value={presentation.citationFontSize || 10}
                       onChange={e => setPresentation(prev => ({ ...prev, citationFontSize: Math.max(6, Math.min(24, Number(e.target.value) || 10)) }))}
@@ -4430,15 +4435,15 @@ function draw() {
               <div style={{ gridColumn: '1 / -1', borderTop: '1px solid var(--border)', paddingTop: 16 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
-                    <div style={{ fontSize: 13, color: 'var(--text-primary)', fontWeight: 600 }}>Bibliography</div>
+                    <div style={{ fontSize: 13, color: 'var(--text-primary)', fontWeight: 600 }}>{t('editor.settings.bibliography')}</div>
                     <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2 }}>
-                      {(presentation.bibliography || []).length} references
-                      {(presentation.bibliography || []).length > 0 && ' — auto-generated references slide'}
+                      {t('editor.settings.referencesCount', { count: (presentation.bibliography || []).length })}
+                      {(presentation.bibliography || []).length > 0 && t('editor.settings.autoReferences')}
                     </div>
                   </div>
                   <button onClick={() => { setShowDefaultSettings(false); setShowBibliographyModal(true) }}
                     className="btn btn-secondary" style={{ fontSize: 12, padding: '6px 12px' }}>
-                    Manage Bibliography
+                    {t('editor.settings.manageBibliography')}
                   </button>
                 </div>
               </div>
@@ -4455,7 +4460,7 @@ function draw() {
           onClick={e => { if (e.target === e.currentTarget) setShowGithubModal(false) }}>
           <div style={{ background: '#1e1e2e', borderRadius: 12, padding: 24, width: 420, maxWidth: '90vw', boxShadow: '0 8px 32px rgba(0,0,0,0.3)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-              <h3 style={{ margin: 0, fontSize: 16, color: '#e0e0e0' }}>Save to GitHub</h3>
+              <h3 style={{ margin: 0, fontSize: 16, color: '#e0e0e0' }}>{t('editor.github.saveToGithub')}</h3>
               <button className="btn btn-ghost" onClick={() => setShowGithubModal(false)} style={{ padding: 4 }}>
                 <X size={16} />
               </button>
@@ -4463,16 +4468,16 @@ function draw() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div>
-                <label style={{ fontSize: 12, color: '#a0a0b0', display: 'block', marginBottom: 4 }}>Repository Owner</label>
+                <label style={{ fontSize: 12, color: '#a0a0b0', display: 'block', marginBottom: 4 }}>{t('editor.github.repositoryOwner')}</label>
                 <input
                   style={{ width: '100%', padding: '8px 12px', borderRadius: 6, border: '1px solid #3a3a4e', background: '#2a2a3e', color: '#e0e0e0', fontSize: 14, boxSizing: 'border-box' }}
                   value={githubConfig.owner}
                   onChange={e => setGithubConfig(prev => ({ ...prev, owner: e.target.value }))}
-                  placeholder="username or org"
+                  placeholder={t('editor.github.usernameOrOrg')}
                 />
               </div>
               <div>
-                <label style={{ fontSize: 12, color: '#a0a0b0', display: 'block', marginBottom: 4 }}>Repository Name</label>
+                <label style={{ fontSize: 12, color: '#a0a0b0', display: 'block', marginBottom: 4 }}>{t('editor.github.repositoryName')}</label>
                 <input
                   style={{ width: '100%', padding: '8px 12px', borderRadius: 6, border: '1px solid #3a3a4e', background: '#2a2a3e', color: '#e0e0e0', fontSize: 14, boxSizing: 'border-box' }}
                   value={githubConfig.repo}
@@ -4482,21 +4487,21 @@ function draw() {
               </div>
               <div>
                 <label style={{ fontSize: 12, color: '#a0a0b0', display: 'block', marginBottom: 4 }}>
-                  Personal Access Token {githubConfig.hasToken && <span style={{ color: '#22c55e' }}>(saved)</span>}
+                  {t('editor.github.token')} {githubConfig.hasToken && <span style={{ color: '#22c55e' }}>{t('editor.github.saved')}</span>}
                 </label>
                 <input
                   type="password"
                   style={{ width: '100%', padding: '8px 12px', borderRadius: 6, border: '1px solid #3a3a4e', background: '#2a2a3e', color: '#e0e0e0', fontSize: 14, boxSizing: 'border-box' }}
                   value={githubToken}
                   onChange={e => setGithubToken(e.target.value)}
-                  placeholder={githubConfig.hasToken ? '••••••••  (leave blank to keep)' : 'ghp_...'}
+                  placeholder={githubConfig.hasToken ? t('editor.github.tokenKeep') : 'ghp_...'}
                 />
                 <div style={{ fontSize: 11, color: '#666', marginTop: 4 }}>
-                  Generate at github.com &rarr; Settings &rarr; Developer settings &rarr; Personal access tokens &rarr; Fine-grained tokens. Required permissions: <strong style={{ color: '#888' }}>Contents</strong> (Read and write), <strong style={{ color: '#888' }}>Metadata</strong> (Read-only).
+                  <Trans k="editor.github.tokenHelp" components={{ b: <strong style={{ color: '#888' }} /> }} />
                 </div>
               </div>
               <div>
-                <label style={{ fontSize: 12, color: '#a0a0b0', display: 'block', marginBottom: 4 }}>Pages URL <span style={{ color: '#666' }}>(optional)</span></label>
+                <label style={{ fontSize: 12, color: '#a0a0b0', display: 'block', marginBottom: 4 }}>{t('editor.github.pagesUrl')} <span style={{ color: '#666' }}>{t('editor.github.optional')}</span></label>
                 <input
                   style={{ width: '100%', padding: '8px 12px', borderRadius: 6, border: '1px solid #3a3a4e', background: '#2a2a3e', color: '#e0e0e0', fontSize: 14, boxSizing: 'border-box' }}
                   value={githubConfig.pagesUrl || ''}
@@ -4510,18 +4515,18 @@ function draw() {
                 style={{ alignSelf: 'flex-start' }}
               >
                 <Settings size={14} />
-                Save Settings
+                {t('editor.github.saveSettings')}
               </button>
 
               <hr style={{ border: 'none', borderTop: '1px solid #3a3a4e', margin: '4px 0' }} />
 
               <div>
-                <label style={{ fontSize: 12, color: '#a0a0b0', display: 'block', marginBottom: 4 }}>Commit Message (optional)</label>
+                <label style={{ fontSize: 12, color: '#a0a0b0', display: 'block', marginBottom: 4 }}>{t('editor.github.commitMessageOptional')}</label>
                 <input
                   style={{ width: '100%', padding: '8px 12px', borderRadius: 6, border: '1px solid #3a3a4e', background: '#2a2a3e', color: '#e0e0e0', fontSize: 14, boxSizing: 'border-box' }}
                   value={githubCommitMsg}
                   onChange={e => setGithubCommitMsg(e.target.value)}
-                  placeholder={`${presentation?.title || 'Untitled'} ${new Date().toLocaleString()}`}
+                  placeholder={`${presentation?.title || t('editor.github.untitled')} ${new Date().toLocaleString(locale)}`}
                 />
               </div>
 
@@ -4532,7 +4537,7 @@ function draw() {
                 style={{ width: '100%', justifyContent: 'center', opacity: (githubPushing || !githubConfig.hasToken || !githubConfig.owner || !githubConfig.repo) ? 0.5 : 1 }}
               >
                 <Github size={14} />
-                {githubPushing ? 'Pushing...' : 'Push to GitHub'}
+                {githubPushing ? t('editor.github.pushing') : t('editor.github.push')}
               </button>
 
               {githubStatus && (
@@ -4546,7 +4551,7 @@ function draw() {
                   <span>{githubStatus.message}</span>
                   {githubStatus.url && (
                     <a href={githubStatus.url} target="_blank" rel="noopener noreferrer"
-                      style={{ marginLeft: 'auto', color: 'inherit', textDecoration: 'underline' }}>View</a>
+                      style={{ marginLeft: 'auto', color: 'inherit', textDecoration: 'underline' }}>{t('editor.github.view')}</a>
                   )}
                 </div>
               )}
@@ -4773,7 +4778,7 @@ function draw() {
           onClick={e => { if (e.target === e.currentTarget) setShowHistoryModal(false) }}>
           <div style={{ background: '#1e1e2e', borderRadius: 12, padding: 24, width: 480, maxWidth: '90vw', maxHeight: '70vh', boxShadow: '0 8px 32px rgba(0,0,0,0.3)', display: 'flex', flexDirection: 'column' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-              <h3 style={{ margin: 0, fontSize: 16, color: '#e0e0e0' }}>Version History</h3>
+              <h3 style={{ margin: 0, fontSize: 16, color: '#e0e0e0' }}>{t('editor.history.versionHistory')}</h3>
               <button className="btn btn-ghost" onClick={() => setShowHistoryModal(false)} style={{ padding: 4 }}><X size={16} /></button>
             </div>
 
@@ -4782,7 +4787,7 @@ function draw() {
                 style={{ flex: 1, padding: '8px 12px', borderRadius: 6, border: '1px solid #3a3a4e', background: '#2a2a3e', color: '#e0e0e0', fontSize: 13, boxSizing: 'border-box' }}
                 value={snapshotName}
                 onChange={e => setSnapshotName(e.target.value)}
-                placeholder="Snapshot name (optional)"
+                placeholder={t('editor.history.snapshotNameOptional')}
                 onKeyDown={e => {
                   if (e.key === 'Enter') {
                     api.saveSnapshot(presentationId, snapshotName || undefined).then(async () => {
@@ -4805,20 +4810,20 @@ function draw() {
                   setSnapshots(await api.getSnapshots(presentationId))
                 }}
               >
-                Save
+                {t('common.save')}
               </button>
             </div>
 
             <div style={{ flex: 1, overflow: 'auto' }}>
               {snapshots.length === 0 ? (
-                <p style={{ color: '#666', fontSize: 13, textAlign: 'center', padding: 20 }}>No snapshots yet</p>
+                <p style={{ color: '#666', fontSize: 13, textAlign: 'center', padding: 20 }}>{t('editor.history.noSnapshotsYet')}</p>
               ) : (
                 snapshots.map(snap => (
                   <div key={snap.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 10px', borderBottom: '1px solid #2a2a3e' }}>
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: 13, color: '#e0e0e0', fontWeight: 500 }}>{snap.name}</div>
                       <div style={{ fontSize: 11, color: '#888' }}>
-                        {new Date(snap.createdAt).toLocaleString()} &middot; {snap.slideCount} slide{snap.slideCount !== 1 ? 's' : ''}
+                        {new Date(snap.createdAt).toLocaleString(locale)} &middot; {t('editor.history.slides', { count: snap.slideCount })}
                       </div>
                     </div>
                     <button
@@ -4827,30 +4832,30 @@ function draw() {
                       onClick={async () => {
                         const data = await api.getSnapshotData(presentationId, snap.id)
                         setDiffOldData(data)
-                        setDiffOldLabel(snap.name || new Date(snap.createdAt).toLocaleString())
+                        setDiffOldLabel(snap.name || new Date(snap.createdAt).toLocaleString(locale))
                         setShowDiffViewer(true)
                       }}
                     >
-                      Compare
+                      {t('editor.history.compare')}
                     </button>
                     <button
                       className="btn btn-secondary"
                       style={{ fontSize: 11, padding: '3px 10px' }}
                       onClick={async () => {
-                        if (!confirm('Restore this snapshot? Current changes will be overwritten.')) return
+                        if (!confirm(t('editor.history.confirmRestore'))) return
                         const restored = await api.restoreSnapshot(presentationId, snap.id)
                         setPresentation({ ...restored, slides: (restored.slides || []).map(s => s) })
                         setShowHistoryModal(false)
                       }}
                     >
-                      Restore
+                      {t('editor.history.restore')}
                     </button>
                     {/* Only the owner can delete a version */}
                     {!isEditor && (
                       <button
                         className="btn-icon"
                         style={{ color: 'var(--danger)' }}
-                        title="Delete snapshot"
+                        title={t('editor.history.deleteSnapshotTitle')}
                         onClick={async () => {
                           await api.deleteSnapshot(presentationId, snap.id)
                           setSnapshots(await api.getSnapshots(presentationId))
@@ -4874,16 +4879,16 @@ function draw() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
               <h3 style={{ margin: 0, fontSize: 16, color: '#e0e0e0' }}>
                 <Github size={16} style={{ marginRight: 8, verticalAlign: -2 }} />
-                Git History
+                {t('editor.history.gitHistory')}
               </h3>
               <button className="btn btn-ghost" onClick={() => setShowGitHistory(false)} style={{ padding: 4 }}><X size={16} /></button>
             </div>
 
             <div style={{ flex: 1, overflow: 'auto' }}>
               {gitLoading ? (
-                <p style={{ color: '#888', fontSize: 13, textAlign: 'center', padding: 20 }}>Loading commits...</p>
+                <p style={{ color: '#888', fontSize: 13, textAlign: 'center', padding: 20 }}>{t('editor.history.loadingCommits')}</p>
               ) : gitCommits.length === 0 ? (
-                <p style={{ color: '#666', fontSize: 13, textAlign: 'center', padding: 20 }}>No commits found. Push to GitHub first.</p>
+                <p style={{ color: '#666', fontSize: 13, textAlign: 'center', padding: 20 }}>{t('editor.history.noCommitsFoundPush')}</p>
               ) : (
                 gitCommits.map((commit, i) => (
                   <div key={commit.sha} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: '10px 10px', borderBottom: '1px solid #2a2a3e' }}>
@@ -4893,7 +4898,7 @@ function draw() {
                         {commit.message.split('\n')[0]}
                       </div>
                       <div style={{ fontSize: 11, color: '#888', marginTop: 2 }}>
-                        {new Date(commit.date).toLocaleString()} &middot; {commit.author} &middot; <code style={{ fontSize: 10, color: '#666' }}>{commit.sha.slice(0, 7)}</code>
+                        {new Date(commit.date).toLocaleString(locale)} &middot; {commit.author} &middot; <code style={{ fontSize: 10, color: '#666' }}>{commit.sha.slice(0, 7)}</code>
                       </div>
                     </div>
                     <button
@@ -4906,14 +4911,14 @@ function draw() {
                         setShowDiffViewer(true)
                       }}
                     >
-                      Compare
+                      {t('editor.history.compare')}
                     </button>
                     <button
                       className="btn btn-secondary"
                       style={{ fontSize: 11, padding: '3px 10px', flexShrink: 0 }}
                       disabled={gitRestoring === commit.sha}
                       onClick={async () => {
-                        if (!confirm(`Restore from commit ${commit.sha.slice(0, 7)}? Current changes will be overwritten.`)) return
+                        if (!confirm(t('editor.history.confirmRestoreCommit', { sha: commit.sha.slice(0, 7) }))) return
                         setGitRestoring(commit.sha)
                         try {
                           // Versions on GitHub have no present-mode ink or practice runs; the presentation keeps its own
@@ -4921,11 +4926,11 @@ function draw() {
                           await api.updatePresentation(presentationId, data)
                           setPresentation(cur => ({ ...data, slides: (data.slides || []).map(s => s), ...(cur?.annotationSets && { annotationSets: cur.annotationSets }), ...(cur?.practiceRuns && { practiceRuns: cur.practiceRuns }) }))
                           setShowGitHistory(false)
-                        } catch (e) { alert('Restore failed: ' + e.message) }
+                        } catch (e) { alert(t('editor.history.restoreFailed', { error: e.message })) }
                         setGitRestoring(null)
                       }}
                     >
-                      {gitRestoring === commit.sha ? '...' : 'Restore'}
+                      {gitRestoring === commit.sha ? '...' : t('editor.history.restore')}
                     </button>
                   </div>
                 ))
@@ -4940,7 +4945,7 @@ function draw() {
           oldPresentation={diffOldData}
           newPresentation={presentation}
           oldLabel={diffOldLabel}
-          newLabel="Current"
+          newLabel={t('editor.history.current')}
           onClose={() => { setShowDiffViewer(false); setDiffOldData(null) }}
         />
       )}
@@ -4951,13 +4956,13 @@ function draw() {
           onClick={e => { if (e.target === e.currentTarget) setShowFontManager(false) }}>
           <div style={{ background: '#1e1e2e', borderRadius: 12, padding: 24, width: 480, maxWidth: '90vw', maxHeight: '80vh', boxShadow: '0 8px 32px rgba(0,0,0,0.3)', display: 'flex', flexDirection: 'column' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-              <h3 style={{ margin: 0, fontSize: 16, color: '#e0e0e0' }}>Manage Fonts</h3>
+              <h3 style={{ margin: 0, fontSize: 16, color: '#e0e0e0' }}>{t('editor.fonts.manageFonts')}</h3>
               <button className="btn btn-ghost" onClick={() => setShowFontManager(false)} style={{ padding: 4 }}><X size={16} /></button>
             </div>
 
             {/* Upload font */}
             <div style={{ marginBottom: 16, padding: '12px 14px', background: '#2a2a3e', borderRadius: 8 }}>
-              <div style={{ fontSize: 12, color: '#a0a0b0', fontWeight: 600, marginBottom: 8 }}>Upload a font file</div>
+              <div style={{ fontSize: 12, color: '#a0a0b0', fontWeight: 600, marginBottom: 8 }}>{t('editor.fonts.uploadAFontFile')}</div>
               <input
                 type="file"
                 accept=".ttf,.otf,.woff,.woff2"
@@ -4972,7 +4977,7 @@ function draw() {
                     const style = document.createElement('style')
                     style.textContent = `@font-face { font-family: '${result.familyName}'; src: url('${result.url}'); }`
                     document.head.appendChild(style)
-                  } catch (err) { alert('Upload failed: ' + err.message) }
+                  } catch (err) { alert(t('editor.fonts.uploadFailed', { error: err.message })) }
                   setFontUploading(false)
                   e.target.value = ''
                 }}
@@ -4983,13 +4988,13 @@ function draw() {
 
             {/* Add Google Font */}
             <div style={{ marginBottom: 16, padding: '12px 14px', background: '#2a2a3e', borderRadius: 8 }}>
-              <div style={{ fontSize: 12, color: '#a0a0b0', fontWeight: 600, marginBottom: 8 }}>Add from Google Fonts</div>
+              <div style={{ fontSize: 12, color: '#a0a0b0', fontWeight: 600, marginBottom: 8 }}>{t('editor.fonts.addFromGoogleFonts')}</div>
               <div style={{ display: 'flex', gap: 8 }}>
                 <input
                   style={{ flex: 1, padding: '7px 10px', borderRadius: 5, border: '1px solid #3a3a4e', background: '#1e1e2e', color: '#e0e0e0', fontSize: 13, boxSizing: 'border-box' }}
                   value={fontGoogleName}
                   onChange={e => setFontGoogleName(e.target.value)}
-                  placeholder="Font name (e.g. Lato)"
+                  placeholder={t('editor.fonts.fontNameEG')}
                   onKeyDown={async e => {
                     if (e.key !== 'Enter' || !fontGoogleName.trim()) return
                     try {
@@ -5000,7 +5005,7 @@ function draw() {
                       link.href = result.url
                       document.head.appendChild(link)
                       setFontGoogleName('')
-                    } catch (err) { alert('Failed: ' + err.message) }
+                    } catch (err) { alert(t('editor.fonts.failed', { error: err.message })) }
                   }}
                 />
                 <button
@@ -5016,14 +5021,14 @@ function draw() {
                       link.href = result.url
                       document.head.appendChild(link)
                       setFontGoogleName('')
-                    } catch (err) { alert('Failed: ' + err.message) }
+                    } catch (err) { alert(t('editor.fonts.failed', { error: err.message })) }
                   }}
                 >
-                  Add
+                  {t('common.add')}
                 </button>
               </div>
               <div style={{ fontSize: 11, color: '#666', marginTop: 4 }}>
-                Browse at <a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer" style={{ color: '#818cf8' }}>fonts.google.com</a>, then type the exact font name here.
+                <Trans k="editor.fonts.browseGoogle" components={{ link: <a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer" style={{ color: '#818cf8' }} /> }} />
               </div>
             </div>
 
@@ -5039,13 +5044,13 @@ function draw() {
           onClick={e => { if (e.target === e.currentTarget) { setShowFileBrowser(false); setFileBrowserCopied(null) } }}>
           <div style={{ background: 'var(--bg-primary, #0f0f1a)', border: '1px solid var(--border)', borderRadius: 12, width: 700, maxHeight: '80vh', display: 'flex', flexDirection: 'column', boxShadow: '0 20px 60px rgba(0,0,0,0.5)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 20px', borderBottom: '1px solid var(--border)' }}>
-              <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary)' }}>Uploaded Files</span>
+              <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary)' }}>{t('editor.files.uploadedFiles')}</span>
               <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                 {['all', 'image', 'video', 'audio'].map(f => (
                   <button key={f} onClick={() => setFileBrowserFilter(f)}
                     style={{ padding: '3px 10px', fontSize: 11, borderRadius: 4, border: '1px solid var(--border)', cursor: 'pointer',
                       background: fileBrowserFilter === f ? 'var(--accent)' : 'var(--bg-hover)', color: fileBrowserFilter === f ? '#fff' : 'var(--text-secondary)' }}>
-                    {f.charAt(0).toUpperCase() + f.slice(1)}
+                    {t(`editor.files.filter.${f}`)}
                   </button>
                 ))}
                 <button onClick={() => { setShowFileBrowser(false); setFileBrowserCopied(null) }}
@@ -5054,9 +5059,9 @@ function draw() {
             </div>
             <div style={{ flex: 1, overflowY: 'auto', padding: 12 }}>
               {fileBrowserLoading ? (
-                <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Loading...</div>
+                <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>{t('editor.loading')}</div>
               ) : fileBrowserFiles.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>No files uploaded yet</div>
+                <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>{t('editor.files.noFilesUploadedYet')}</div>
               ) : (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 10 }}>
                   {fileBrowserFiles
@@ -5076,12 +5081,12 @@ function draw() {
                       <div style={{ padding: '6px 8px' }}>
                         <div style={{ fontSize: 10, color: 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{file.name}</div>
                         <div style={{ fontSize: 9, color: 'var(--text-muted)', marginTop: 2 }}>
-                          {file.size ? `${(file.size / 1024).toFixed(0)} KB` : ''}
+                          {file.size ? t('editor.files.sizeKb', { size: new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(file.size / 1024) }) : ''}
                         </div>
                       </div>
                       {fileBrowserCopied === file.id && (
                         <div style={{ position: 'absolute', inset: 0, background: 'rgba(34,197,94,0.85)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 600, fontSize: 12 }}>
-                          URL Copied!
+                          {t('editor.files.urlCopied')}
                         </div>
                       )}
                     </div>
@@ -5090,7 +5095,7 @@ function draw() {
               )}
             </div>
             <div style={{ padding: '8px 16px', borderTop: '1px solid var(--border)', fontSize: 11, color: 'var(--text-muted)' }}>
-              Click a file to copy its URL to clipboard
+              {t('editor.files.clickAFileTo')}
             </div>
           </div>
         </div>
@@ -5113,8 +5118,8 @@ function draw() {
       {/* Past its owner's plan's limit: read-only (services/deck-locks.js on the server) */}
       {access?.locked && (
         <div className="editor-locked" role="status">
-          <span>{access.lockedMessage || 'This presentation is read-only.'}</span>
-          {access.role === 'owner' && <a href="/dashboard?plans=1">See plans</a>}
+          <span>{access.lockedMessage || t('editor.locked.message')}</span>
+          {access.role === 'owner' && <a href="/dashboard?plans=1">{t('editor.locked.seePlans')}</a>}
         </div>
       )}
 
@@ -5216,43 +5221,41 @@ function draw() {
             {!isViewingReferences && !recording && offeredUpdates.map(u => (
               <div key={u.pluginId} role="status" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 8, fontSize: 12, color: 'var(--text-secondary)' }}>
                 <span>
-                  {u.unavailable
-                    ? `This deck’s ${u.name} ${u.count === 1 ? 'element is' : 'elements are'} at version ${u.from.join(' and ')}, which isn’t available any more.`
-                    : `${u.name} ${u.to} is out; this deck’s ${u.count === 1 ? 'element is' : `${u.count} elements are`} at ${u.from.join(' and ')}.`}
+                  {t(u.unavailable ? 'editor.plugins.unavailable' : 'editor.plugins.newVersion', { name: u.name, version: u.to, count: u.count, versions: new Intl.ListFormat(locale, { type: 'conjunction' }).format(u.from.map(String)) })}
                 </span>
                 <button onClick={() => updatePlugin(u)}
                   style={{ padding: '3px 10px', borderRadius: 12, border: '1px solid var(--border)', fontSize: 12, cursor: 'pointer', background: 'var(--accent)', color: '#fff' }}>
-                  {u.unavailable ? `Use ${u.to}` : `Update to ${u.to}`}
+                  {t(u.unavailable ? 'editor.plugins.use' : 'editor.plugins.updateTo', { version: u.to })}
                 </button>
                 <button onClick={() => setDismissedUpdates(prev => new Set(prev).add(`${u.pluginId}@${u.to}`))}
                   style={{ padding: '3px 10px', borderRadius: 12, border: '1px solid var(--border)', fontSize: 12, cursor: 'pointer', background: 'none', color: 'var(--text-secondary)' }}>
-                  Not now
+                  {t('editor.plugins.notNow')}
                 </button>
               </div>
             ))}
             {!isViewingReferences && recording && (() => {
               const el = currentSlide?.elements?.find(e => e.id === recording.elementId)
-              const name = el?.states?.find(st => st.id === recording.stateId)?.name || 'State'
+              const name = el?.states?.find(st => st.id === recording.stateId)?.name || t('editor.recording.state')
               return (
                 <div role="status" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 8, fontSize: 12, color: 'var(--text-secondary)' }}>
                   <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#d946ef', flexShrink: 0 }} />
-                  <span>Recording “{name}” of {elementLabels(currentSlide.elements).get(recording.elementId)}: moving, resizing, turning or recoloring it changes this state.</span>
-                  <button onClick={() => setRecording(null)} title="Stop recording (Esc)"
+                  <span>{t('editor.recording.message', { name, element: elementLabels(currentSlide.elements).get(recording.elementId) })}</span>
+                  <button onClick={() => setRecording(null)} title={t('editor.recording.stopTitle', { keys: 'Esc' })}
                     style={{ padding: '3px 10px', borderRadius: 12, border: '1px solid var(--border)', fontSize: 12, cursor: 'pointer', background: 'var(--accent)', color: '#fff' }}>
-                    Done
+                    {t('common.done')}
                   </button>
                 </div>
               )
             })()}
             {!isViewingReferences && !recording && preview.canPreview && (() => {
               const labels = elementLabels(currentSlide.elements)
-              const modes = [['start', 'As it opens', 'The slide as it opens, before any clicks or hovers'],
-                ...preview.clickers.map(c => [c.id, labels.get(c.id), `The slide after clicking “${labels.get(c.id)}”`]),
-                ...preview.hovers.map(h => [hoverPreview(h.id), `Hover: ${labels.get(h.id)}`, `The slide while the pointer is over “${labels.get(h.id)}”`]),
-                ['all', 'Everything', 'Everything on the slide, with what starts hidden faded']]
+              const modes = [['start', t('editor.preview.start'), t('editor.preview.startTitle')],
+                ...preview.clickers.map(c => [c.id, labels.get(c.id), t('editor.preview.clickTitle', { label: labels.get(c.id) })]),
+                ...preview.hovers.map(h => [hoverPreview(h.id), t('editor.preview.hover', { label: labels.get(h.id) }), t('editor.preview.hoverTitle', { label: labels.get(h.id) })]),
+                ['all', t('editor.preview.all'), t('editor.preview.allTitle')]]
               return (
-                <div role="toolbar" aria-label="Show on the canvas" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 6, marginBottom: 8, fontSize: 12, color: 'var(--text-muted)' }}>
-                  <span>Show on canvas:</span>
+                <div role="toolbar" aria-label={t('editor.preview.toolbar')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 6, marginBottom: 8, fontSize: 12, color: 'var(--text-muted)' }}>
+                  <span>{t('editor.preview.label')}</span>
                   {modes.map(([mode, label, title]) => (
                     <button key={mode} title={title} aria-pressed={preview.mode === mode} onClick={() => setPreviewMode(mode)}
                       style={{ padding: '3px 10px', borderRadius: 12, border: '1px solid var(--border)', fontSize: 12, cursor: 'pointer', maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
@@ -5266,8 +5269,8 @@ function draw() {
             {isViewingReferences ? (
               <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-primary)' }}>
                 <div style={{ width: slideW * 0.75, height: slideH * 0.75, background: '#111122', borderRadius: 8, border: '1px solid var(--border)', overflow: 'auto', padding: '24px 32px', position: 'relative', boxShadow: '0 8px 32px rgba(0,0,0,0.4)' }}>
-                  <div style={{ position: 'absolute', top: 8, right: 10, fontSize: 10, color: 'var(--text-muted)', background: 'rgba(99,102,241,0.15)', padding: '2px 8px', borderRadius: 4, fontWeight: 600 }}>Auto-generated</div>
-                  <h2 style={{ fontSize: 22, margin: '0 0 16px', color: 'rgba(255,255,255,0.95)', fontWeight: 700 }}>References</h2>
+                  <div style={{ position: 'absolute', top: 8, right: 10, fontSize: 10, color: 'var(--text-muted)', background: 'rgba(99,102,241,0.15)', padding: '2px 8px', borderRadius: 4, fontWeight: 600 }}>{t('editor.references.autoGenerated')}</div>
+                  <h2 style={{ fontSize: 22, margin: '0 0 16px', color: 'rgba(255,255,255,0.95)', fontWeight: 700 }}>{t('editor.references.heading')}</h2>
                   <div style={{ columns: referencedEntries.length > 8 ? 2 : 1, columnGap: 24 }}>
                     {referencedEntries.map((entry, i) => {
                       const authorStr = formatAuthorLine(entry.author)
@@ -5394,7 +5397,7 @@ function draw() {
                 try {
                   const result = await api.uploadFile(file)
                   if (result.url) addImageElement(result.url, dropX, dropY)
-                } catch (err) { alert('Upload failed: ' + err.message) }
+                } catch (err) { alert(t('editor.fonts.uploadFailed', { error: err.message })) }
               }}
               onAddFigure={addDroppedFigure}
               slideW={slideW}
@@ -5428,7 +5431,7 @@ function draw() {
             if (!selectedElement?.pluginId || !selectedElement.pluginVersion) return null
             const listed = pluginCatalog.find(p => p.pluginId === selectedElement.pluginId)
             const update = pluginUpdatesAll.find(u => u.pluginId === selectedElement.pluginId && u.from.includes(selectedElement.pluginVersion))
-            return { name: listed?.name || registry.getPlugin(selectedElement.pluginId)?.manifest?.name || 'Plugin', slug: listed?.slug || null, version: selectedElement.pluginVersion, update: update || null }
+            return { name: listed?.name || registry.getPlugin(selectedElement.pluginId)?.manifest?.name || t('editor.plugins.plugin'), slug: listed?.slug || null, version: selectedElement.pluginVersion, update: update || null }
           })()}
           onUpdatePlugin={updatePlugin}
           recordingState={recording?.elementId === selectedElementId ? recording.stateId : null}
@@ -5498,13 +5501,13 @@ function draw() {
         >
           <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, width: '90vw', maxWidth: 1200, height: '82vh', display: 'flex', flexDirection: 'column', boxShadow: '0 24px 64px rgba(0,0,0,0.6)' }}>
             <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
-              <span style={{ fontWeight: 600, fontSize: 14 }}>p5.js Sketch</span>
+              <span style={{ fontWeight: 600, fontSize: 14 }}>{t('editor.code.p5Sketch')}</span>
               <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
-                Write <code style={{ background: 'var(--bg-hover)', padding: '1px 5px', borderRadius: 3 }}>setup()</code> and <code style={{ background: 'var(--bg-hover)', padding: '1px 5px', borderRadius: 3 }}>draw()</code> — canvas auto-sizes to element
+                <Trans k="editor.code.p5Hint" vars={{ setup: 'setup()', draw: 'draw()' }} components={{ code: <code style={{ background: 'var(--bg-hover)', padding: '1px 5px', borderRadius: 3 }} /> }} />
               </span>
               <div style={{ display: 'flex', gap: 8 }}>
-                <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => setP5EditorState(null)}>Cancel</button>
-                <button className="btn btn-primary" style={{ fontSize: 12 }} onClick={commitP5Edit}>Apply</button>
+                <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => setP5EditorState(null)}>{t('common.cancel')}</button>
+                <button className="btn btn-primary" style={{ fontSize: 12 }} onClick={commitP5Edit}>{t('common.apply')}</button>
               </div>
             </div>
             <div style={{ flex: 1, display: 'flex', minHeight: 0 }}>
@@ -5526,13 +5529,13 @@ function draw() {
                 }}
               />
               <div style={{ flex: 1, background: '#0a0a14', display: 'flex', flexDirection: 'column' }}>
-                <div style={{ padding: '6px 12px', fontSize: 11, color: 'var(--text-muted)', borderBottom: '1px solid var(--border)', flexShrink: 0 }}>Preview</div>
+                <div style={{ padding: '6px 12px', fontSize: 11, color: 'var(--text-muted)', borderBottom: '1px solid var(--border)', flexShrink: 0 }}>{t('common.preview')}</div>
                 <iframe
                   key={p5EditorState.content}
                   srcDoc={localizeLibraries(`<!DOCTYPE html><html><head><meta charset="utf-8"><style>*{margin:0;padding:0;box-sizing:border-box;}body{background:#111;overflow:hidden;}canvas{display:block;}</style><script src="${libUrl('p5', 'lib/p5.min.js')}"><\/script>${EMBED_DATASETS_SCRIPT}</head><body><script>${p5EditorState.content}<\/script></body></html>`)}
                   style={{ flex: 1, border: 'none', display: 'block' }}
                   sandbox="allow-scripts"
-                  title="p5.js preview"
+                  title={t('editor.code.p5Preview')}
                 />
               </div>
             </div>
@@ -5547,14 +5550,14 @@ function draw() {
         >
           <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, width: '78vw', maxWidth: 960, height: '78vh', display: 'flex', flexDirection: 'column', boxShadow: '0 24px 64px rgba(0,0,0,0.6)' }}>
             <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0, gap: 12 }}>
-              <span style={{ fontWeight: 600, fontSize: 14 }}>Code Block</span>
+              <span style={{ fontWeight: 600, fontSize: 14 }}>{t('editor.code.codeBlock')}</span>
               <select
                 value={codeEditorState.language}
                 onChange={e => setCodeEditorState(s => ({ ...s, language: e.target.value }))}
                 style={{ background: 'var(--bg-hover)', border: '1px solid var(--border)', color: '#e0e0e0', padding: '4px 8px', borderRadius: 4, fontSize: 12, cursor: 'pointer' }}
               >
                 {[
-                  { id: 'plaintext', label: 'Plain Text' },
+                  { id: 'plaintext', label: t('editor.code.plainText') },
                   { id: 'javascript', label: 'JavaScript' }, { id: 'typescript', label: 'TypeScript' },
                   { id: 'python', label: 'Python' }, { id: 'java', label: 'Java' },
                   { id: 'c', label: 'C' }, { id: 'cpp', label: 'C++' }, { id: 'csharp', label: 'C#' },
@@ -5570,9 +5573,9 @@ function draw() {
                 value={presentation.codeTheme || 'monokai'}
                 onChange={e => setPresentation(prev => ({ ...prev, codeTheme: e.target.value }))}
                 style={{ background: 'var(--bg-hover)', border: '1px solid var(--border)', color: '#e0e0e0', padding: '4px 8px', borderRadius: 4, fontSize: 12, cursor: 'pointer' }}
-                title="Code highlight theme"
+                title={t('editor.code.highlightThemeTitle')}
               >
-                <optgroup label="Dark">
+                <optgroup label={t('editor.code.dark')}>
                   <option value="monokai">Monokai</option>
                   <option value="github-dark">GitHub Dark</option>
                   <option value="atom-one-dark">Atom One Dark</option>
@@ -5581,15 +5584,15 @@ function draw() {
                   <option value="night-owl">Night Owl</option>
                   <option value="an-old-hope">An Old Hope</option>
                 </optgroup>
-                <optgroup label="Light">
+                <optgroup label={t('editor.code.light')}>
                   <option value="atom-one-light">Atom One Light</option>
                   <option value="github">GitHub Light</option>
                   <option value="vs">Visual Studio</option>
                 </optgroup>
               </select>
               <div style={{ display: 'flex', gap: 8, marginLeft: 'auto' }}>
-                <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => setCodeEditorState(null)}>Cancel</button>
-                <button className="btn btn-primary" style={{ fontSize: 12 }} onClick={commitCodeEdit}>Apply</button>
+                <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => setCodeEditorState(null)}>{t('common.cancel')}</button>
+                <button className="btn btn-primary" style={{ fontSize: 12 }} onClick={commitCodeEdit}>{t('common.apply')}</button>
               </div>
             </div>
             <textarea
@@ -5620,10 +5623,10 @@ function draw() {
           <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, width: '78vw', maxWidth: 960, height: '78vh', display: 'flex', flexDirection: 'column', boxShadow: '0 24px 64px rgba(0,0,0,0.6)' }}>
             <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0, gap: 12 }}>
               <span style={{ fontWeight: 600, fontSize: 14 }}>LaTeX / TikZ</span>
-              <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>Supports KaTeX math, LaTeX tables (LaTeX.js), and TikZ diagrams (TikZJax)</span>
+              <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{t('editor.code.latexHint')}</span>
               <div style={{ display: 'flex', gap: 8, marginLeft: 'auto' }}>
-                <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => setLatexEditorState(null)}>Cancel</button>
-                <button className="btn btn-primary" style={{ fontSize: 12 }} onClick={commitLatexEdit}>Apply</button>
+                <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => setLatexEditorState(null)}>{t('common.cancel')}</button>
+                <button className="btn btn-primary" style={{ fontSize: 12 }} onClick={commitLatexEdit}>{t('common.apply')}</button>
               </div>
             </div>
             <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
@@ -5661,7 +5664,7 @@ function draw() {
                   srcDoc={generateLatexIframeHtml(latexEditorState.content || '')}
                   style={{ width: '100%', height: '100%', border: 'none', background: 'transparent' }}
                   sandbox="allow-scripts"
-                  title="LaTeX Preview"
+                  title={t('editor.code.latexPreview')}
                 />
               </div>
             </div>
@@ -5971,14 +5974,14 @@ function draw() {
         <div role="alert" style={{ position: 'fixed', top: 56, left: '50%', transform: 'translateX(-50%)', zIndex: 9000, maxWidth: 'min(640px, calc(100vw - 32px))', display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', padding: '10px 14px', borderRadius: 8, background: '#3b2a12', border: '1px solid #b45309', color: '#fde68a', fontSize: 13, boxShadow: '0 8px 24px rgba(0,0,0,0.4)' }}>
           {saveProblem.kind === 'conflict' ? (
             <>
-              <span style={{ flex: '1 1 260px' }}>Someone else saved this presentation after you opened it, so your latest changes aren't saved.</span>
-              <button className="btn btn-secondary" onClick={loadSavedVersion}>Load their version</button>
-              <button className="btn btn-secondary" onClick={saveOverVersion} title="Your copy replaces what they saved">Keep mine</button>
+              <span style={{ flex: '1 1 260px' }}>{t('editor.save.conflict')}</span>
+              <button className="btn btn-secondary" onClick={loadSavedVersion}>{t('editor.save.loadTheirs')}</button>
+              <button className="btn btn-secondary" onClick={saveOverVersion} title={t('editor.save.keepMineTitle')}>{t('editor.save.keepMine')}</button>
             </>
           ) : (
             <>
-              <span style={{ flex: '1 1 260px' }}>This presentation was deleted, or you were removed as an editor. Your changes aren't saved.</span>
-              <button className="btn btn-secondary" onClick={onGoHome}>Back to presentations</button>
+              <span style={{ flex: '1 1 260px' }}>{t('editor.save.gone')}</span>
+              <button className="btn btn-secondary" onClick={onGoHome}>{t('editor.save.backToPresentations')}</button>
             </>
           )}
         </div>
@@ -6014,7 +6017,7 @@ function draw() {
           onClick={e => { if (e.target === e.currentTarget) setShowShareModal(false) }}>
           <div style={{ background: '#1e1e2e', borderRadius: 12, padding: 24, width: 420, maxWidth: '90vw', boxShadow: '0 8px 32px rgba(0,0,0,0.3)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-              <h3 style={{ margin: 0, fontSize: 16, color: '#e0e0e0' }}>Share Presentation</h3>
+              <h3 style={{ margin: 0, fontSize: 16, color: '#e0e0e0' }}>{t('editor.share.sharePresentation')}</h3>
               <button className="btn btn-ghost" onClick={() => setShowShareModal(false)} style={{ padding: 4 }}>
                 <X size={16} />
               </button>
@@ -6024,7 +6027,7 @@ function draw() {
               {shareStatus.shared ? (
                 <>
                   <div style={{ padding: '12px 16px', background: 'rgba(34,197,94,0.1)', borderRadius: 8, border: '1px solid rgba(34,197,94,0.2)' }}>
-                    <div style={{ fontSize: 12, color: '#22c55e', marginBottom: 6 }}>Sharing enabled</div>
+                    <div style={{ fontSize: 12, color: '#22c55e', marginBottom: 6 }}>{t('editor.share.sharingEnabled')}</div>
                     <input
                       readOnly
                       value={`${window.location.origin}/share/${shareStatus.token}`}
@@ -6034,7 +6037,7 @@ function draw() {
                         navigator.clipboard.writeText(e.target.value).catch(() => {})
                       }}
                     />
-                    <div style={{ fontSize: 11, color: '#a0a0b0', marginTop: 4 }}>Click to copy link</div>
+                    <div style={{ fontSize: 11, color: '#a0a0b0', marginTop: 4 }}>{t('editor.share.clickToCopyLink')}</div>
                   </div>
                   <button
                     className="btn btn-danger"
@@ -6044,14 +6047,14 @@ function draw() {
                       setShareStatus({ shared: false, token: null })
                     }}
                   >
-                    Disable Sharing
+                    {t('editor.share.disableSharing')}
                   </button>
-                  <div style={{ fontSize: 11, color: '#a0a0b0', marginTop: 6 }}>The link stops working for good; sharing again makes a new one.</div>
+                  <div style={{ fontSize: 11, color: '#a0a0b0', marginTop: 6 }}>{t('editor.share.disableHint')}</div>
                 </>
               ) : (
                 <>
                   <p style={{ fontSize: 13, color: '#a0a0b0' }}>
-                    Generate a public link to view this presentation without the editor.
+                    {t('editor.share.generateAPublicLink')}
                   </p>
                   <button
                     className="btn btn-primary"
@@ -6062,7 +6065,7 @@ function draw() {
                     }}
                   >
                     <Share2 size={14} />
-                    Enable Sharing
+                    {t('editor.share.enableSharing')}
                   </button>
                 </>
               )}
@@ -6082,7 +6085,7 @@ function draw() {
           onInsert={async files => {
             for (const file of files) {
               try { const result = await api.uploadFile(file); if (result.url) addImageElement(result.url) }
-              catch (err) { showNotice(`A page couldn’t be uploaded: ${err.message}`); return }
+              catch (err) { showNotice(t('editor.notice.pageUploadFailed', { error: err.message })); return }
             }
           }} />
       )}
@@ -6094,7 +6097,7 @@ function draw() {
           themeColors={presentation.themeColors || null}
           slideW={slideW}
           slideH={slideH}
-          title={layoutChangeIndex !== null ? 'Change layout' : 'New slide'}
+          title={layoutChangeIndex !== null ? t('editor.menu.changeLayout') : t('editor.menu.newSlide')}
           current={layoutChangeIndex !== null ? presentation.slides[layoutChangeIndex]?.layout ?? null : null}
           onPick={key => {
             if (layoutChangeIndex !== null) changeSlideLayout(layoutChangeIndex, key)
@@ -6108,7 +6111,7 @@ function draw() {
         <PracticeRunsModal
           runs={presentation.practiceRuns || []}
           onPractice={() => { setShowPracticeRuns(false); startPractice() }}
-          onUsePlan={run => { stopCapturing(); setPresentation(prev => minutesFromRun(prev, run)); stopCapturing(); showNotice('Planned minutes set from this run; see them in the outline') }}
+          onUsePlan={run => { stopCapturing(); setPresentation(prev => minutesFromRun(prev, run)); stopCapturing(); showNotice(t('editor.notice.plannedMinutesSet')) }}
           onDelete={id => setPresentation(prev => removePracticeRun(prev, id))}
           onClose={() => setShowPracticeRuns(false)}
         />
@@ -6120,7 +6123,7 @@ function draw() {
           onView={set => presentInWindow(inkedPresentation(presentation, set))}
           onContinue={set => { setShowSessions(false); presentAnnotated(set) }}
           onExportPdf={set => exportPDF(inkedPresentation(presentation, set))}
-          onExportHtml={set => downloadOfflineHTML(inkedPresentation(presentation, set))}
+          onExportHtml={set => downloadOfflineHTML(inkedPresentation(presentation, set), locale)}
           onRename={(id, name) => setPresentation(p => renameAnnotationSet(p, id, name))}
           onDelete={id => setPresentation(p => deleteAnnotationSet(p, id))}
           onClose={() => setShowSessions(false)}

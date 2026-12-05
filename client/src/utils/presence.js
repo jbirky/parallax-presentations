@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Jessica Birky
 
+import { tActive } from '../i18n'
+
 // Who else has a live presentation open, and what they're doing in it. Each
 // editor's tab shares its state through the live connection's awareness
 // (utils/liveDeck.js), a small state per tab that everyone connected sees,
@@ -130,6 +132,9 @@ export function shouldLetGo(peers, ownClientId, elementId) {
 }
 
 // "Alex is editing this" / "You're editing this in another tab"
-export function editingMessage(peer) {
-  return peer.self ? "You're editing this in another tab" : `${peer.name} is editing this`
+// Who has it open, as a whole sentence in the language showing; `reason`
+// ('notDeleted') adds what that stopped, in the same sentence
+export function editingMessage(peer, reason = '') {
+  const key = `editor.held.${peer.self ? 'editingSelf' : 'editing'}${reason === 'notDeleted' ? 'NotDeleted' : ''}`
+  return tActive(key, { name: peer.name })
 }

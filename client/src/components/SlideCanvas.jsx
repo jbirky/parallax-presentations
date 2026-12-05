@@ -52,7 +52,8 @@ import { snapshotKey } from '../utils/embedSnapshots'
 import { supportsClickAction } from '../utils/clickActions'
 import { shapeParts } from '../utils/shapeGeometry'
 
-const CLICK_BADGES = { slide: '↗ Slide', next: '→ Next', prev: '← Back', url: '↗ Web', visibility: '◐ Show/hide' }
+// [mark, panels.canvas.badges.<key>]
+const CLICK_BADGES = { slide: ['↗', 'slide'], next: ['→', 'next'], prev: ['←', 'back'], url: ['↗', 'web'], visibility: ['◐', 'showHide'] }
 // A click that puts elements in states, and shows or hides nothing
 const clickChangesStatesOnly = action => action.type === 'visibility' && !['show', 'hide', 'toggle'].some(k => action[k]?.length) && action.set?.length > 0
 import { libUrl, localizeLibraries } from '../utils/libraries'
@@ -68,12 +69,13 @@ import { resolveCitationsInHtml } from '../utils/citationIndex'
 import { slidePalette, deckTextStyles, paletteVars } from '../utils/themes'
 import { SLIDE_CLASS, TEXT_CLASS, FOOTER_CLASS, slideLayout, textPlaceholder, footerSectionState } from '../utils/slideHooks'
 import { deckThemeClass } from '../utils/themeCss'
-import { isEmptyPlaceholder, placeholderHint, withHint } from '../utils/placeholders'
+import { isEmptyPlaceholder, PLACEHOLDER_HINTS, withHint } from '../utils/placeholders'
 import { fitScale, applyScale } from '../utils/shrinkFit'
 import { TEXT3D_DEFAULTS, text3dHtml, text3dShadowFilter, text3dTilt } from '../utils/text3d'
 import { paintTimelineCard } from '../utils/timelineCard'
 import { DEFAULT_DECK_FONT, deckFont } from '../utils/deckFont'
 import { textStyleVars } from '../utils/textStyles'
+import { tActive, useT } from '../i18n'
 
 function highlightCode(code, language) {
   try {
@@ -270,14 +272,16 @@ ${userCode}
 }
 
 // What Edit… is called on an element that opens in an editor, or null
-const EDIT_LABELS = { html: 'Edit HTML', code: 'Edit code', latex: 'Edit LaTeX', graph: 'Edit graph', equation: 'Edit equation', circuit: 'Edit circuit', geometry: 'Edit construction', p5: 'Edit sketch', tikz: 'Edit diagram', feynman: 'Edit diagram', logic: 'Edit diagram', freebody: 'Edit diagram', venn: 'Edit diagram', timing: 'Edit diagram', gantt: 'Edit chart', chart: 'Edit chart', music: 'Edit score', imageviewer: 'Edit viewer', raydiagram: 'Edit diagram' }
+// Each type's Edit command, as panels.canvas.edit.<what> in the language showing
+const EDIT_LABELS = { html: 'html', code: 'code', latex: 'latex', graph: 'graph', equation: 'equation', circuit: 'circuit', geometry: 'construction', p5: 'sketch', tikz: 'diagram', feynman: 'diagram', logic: 'diagram', freebody: 'diagram', venn: 'diagram', timing: 'diagram', gantt: 'chart', chart: 'chart', music: 'score', imageviewer: 'viewer', raydiagram: 'diagram' }
 export function editLabelFor(type) {
-  return EDIT_LABELS[type] || null
+  return EDIT_LABELS[type] ? tActive(`panels.canvas.edit.${EDIT_LABELS[type]}`) : null
 }
 
 export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unseenIds, selectedElementIds, editingElementId, showGrid, gridSize = 40, showFooter, showPageNumbers, footerTimeMode = 'none', timerDuration = 20, pageNumberFormat, pageNumber, totalSlides, sectionName, footerFontSize = 14, footerFontFamily = '-apple-system,sans-serif', footerColor = 'rgba(255,255,255,0.65)', footerInactiveColor = 'rgba(255,255,255,0.25)', smartGuidesEnabled = true, footerMode = 'basic', sequenceSections = [], activeSection = null, showRulers = false, persistentGuides = [], onAddGuide, onRemoveGuide, onUpdateGuide, onToggleSelectElement, onStartEdit, onStopEdit, onUpdateElement, onUpdateElements, onDeleteElement, onDeleteSelectedElements, onAddImage, onOpenHtmlEditor, onOpenCodeEditor, onOpenLatexEditor, onOpenTikzEditor, onOpenGraphEditor, onOpenEquationEditor, onOpenFeynmanEditor, onOpenCircuitEditor, onOpenLogicEditor, onOpenFreebodyEditor, onOpenVennEditor, onOpenTimingEditor, onOpenGanttEditor, onOpenChartEditor, onOpenMusicEditor, onOpenViewerEditor, onOpenOpticsEditor, onOpenGeometryEditor, onOpenP5Editor, slideW = 960, slideH = 540, drawTool = null, onAddDrawingStroke, globalFont = '', onUpdateAxisLines, onAddFigure, citationFontSize = 10, citationFontFamily = '-apple-system,sans-serif', citationLabels = {}, remoteUse = null, onElementCommand, onCanvasCommand, request = null, theme = 'black', textStyles = null, themeColors = null }) {
   // The slide's colors: its background, or the theme's (utils/themes.js)
   const palette = slidePalette(slide, theme, themeColors)
+  const t = useT()
   // Graphs' fixed points and separatrices, in the theme's colors of stability
   const stability = useMemo(() => graphStability(palette), [palette.stable, palette.unstable]) // eslint-disable-line react-hooks/exhaustive-deps
   // The deck's text styles, as variables index.css reads; their text, for
@@ -1060,14 +1064,14 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
                 <div style={{
                   position: 'absolute', [sideways ? 'left' : 'right']: Math.round(4 / scale), top: Math.round(4 / scale), whiteSpace: 'nowrap',
                   color: 'rgba(165,168,255,0.85)', fontSize: Math.round(11 / scale), fontWeight: 600, letterSpacing: 0.3,
-                }}>screen {i + 2}</div>
+                }}>{t('panels.canvas.screen', { n: i + 2 })}</div>
               </div>
             ))}
             {(slide?.elements || []).filter(isPinned).map(el => (
               <div key={el.id} style={{
                 position: 'absolute', left: el.x, top: Math.max(0, el.y - Math.round(15 / scale)), whiteSpace: 'nowrap',
                 color: 'rgba(165,168,255,0.9)', fontSize: Math.round(10 / scale), fontWeight: 600, letterSpacing: 0.3,
-              }}>PINNED</div>
+              }}>{t('panels.canvas.pinned')}</div>
             ))}
           </div>
         )}
@@ -1127,7 +1131,7 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
             }}
             onMouseDown={e => { e.stopPropagation(); e.preventDefault(); draggingGuideRef.current = { index: i, axis: 'x' }; holdFrames() }}
             onDoubleClick={() => onRemoveGuide?.(i)}
-            title={`Vertical guide x=${guide.position} — drag to move, double-click to delete`}
+            title={t('panels.canvas.verticalGuide', { position: guide.position })}
             >
               <div style={{ position: 'absolute', left: 4, top: 0, width: 1, height: '100%', background: '#22d3ee', pointerEvents: 'none' }} />
               <div style={{ position: 'absolute', top: 4, left: 7, fontSize: 9, color: '#22d3ee', whiteSpace: 'nowrap', background: 'rgba(0,0,0,0.65)', padding: '1px 3px', borderRadius: 2, pointerEvents: 'none' }}>
@@ -1142,7 +1146,7 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
             }}
             onMouseDown={e => { e.stopPropagation(); e.preventDefault(); draggingGuideRef.current = { index: i, axis: 'y' }; holdFrames() }}
             onDoubleClick={() => onRemoveGuide?.(i)}
-            title={`Horizontal guide y=${guide.position} — drag to move, double-click to delete`}
+            title={t('panels.canvas.horizontalGuide', { position: guide.position })}
             >
               <div style={{ position: 'absolute', top: 4, left: 0, width: '100%', height: 1, background: '#22d3ee', pointerEvents: 'none' }} />
               <div style={{ position: 'absolute', left: 4, top: 7, fontSize: 9, color: '#22d3ee', whiteSpace: 'nowrap', background: 'rgba(0,0,0,0.65)', padding: '1px 3px', borderRadius: 2, pointerEvents: 'none' }}>
@@ -1165,7 +1169,7 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
               const updated = (slide?.axisLines || []).filter(a => a.id !== axisLine.id)
               onUpdateAxisLines?.(updated)
             }}
-            title={`Axis x=${axisLine.position} — drag to move, double-click to delete`}
+            title={t('panels.canvas.axisX', { position: axisLine.position })}
             >
               <div style={{ position: 'absolute', left: 4, top: 0, width: 1, height: '100%', background: '#f472b6', pointerEvents: 'none' }} />
               <div style={{ position: 'absolute', top: 4, left: 7, fontSize: 9, color: '#f472b6', whiteSpace: 'nowrap', background: 'rgba(0,0,0,0.65)', padding: '1px 3px', borderRadius: 2, pointerEvents: 'none' }}>
@@ -1183,7 +1187,7 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
               const updated = (slide?.axisLines || []).filter(a => a.id !== axisLine.id)
               onUpdateAxisLines?.(updated)
             }}
-            title={`Axis y=${axisLine.position} — drag to move, double-click to delete`}
+            title={t('panels.canvas.axisY', { position: axisLine.position })}
             >
               <div style={{ position: 'absolute', top: 4, left: 0, width: '100%', height: 1, background: '#f472b6', pointerEvents: 'none' }} />
               <div style={{ position: 'absolute', left: 4, top: 7, fontSize: 9, color: '#f472b6', whiteSpace: 'nowrap', background: 'rgba(0,0,0,0.65)', padding: '1px 3px', borderRadius: 2, pointerEvents: 'none' }}>
@@ -1307,7 +1311,7 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
             position: 'absolute', top: slide?.autoAnimate ? 26 : 6, right: 6 + CANVAS_W - SLIDE_W, zIndex: 999, pointerEvents: 'none',
             background: 'rgba(30, 96, 255,0.85)', color: '#fff', fontSize: Math.round(9 / scale), fontWeight: 600,
             padding: `${Math.round(2 / scale)}px ${Math.round(6 / scale)}px`, borderRadius: 3, letterSpacing: 0.3,
-          }}>SCROLL {sideways ? '→' : '↓'} {+(sideways ? CANVAS_W / SLIDE_W : CANVAS_H / SLIDE_H).toFixed(2)}&times;</div>
+          }}>{t('panels.canvas.scroll')} {sideways ? '→' : '↓'} {+(sideways ? CANVAS_W / SLIDE_W : CANVAS_H / SLIDE_H).toFixed(2)}&times;</div>
         )}
 
         {/* Auto-animate badge */}
@@ -1316,7 +1320,7 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
             position: 'absolute', top: 6, right: 6 + CANVAS_W - SLIDE_W, zIndex: 999, pointerEvents: 'none',
             background: 'rgba(30, 96, 255,0.85)', color: '#fff', fontSize: 9, fontWeight: 600,
             padding: '2px 6px', borderRadius: 3, letterSpacing: 0.3,
-          }}>MORPH</div>
+          }}>{t('panels.canvas.morph')}</div>
         )}
 
         {/* Footer overlay. On a scrolling slide it's at the foot of the first
@@ -1428,7 +1432,7 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
         {/* Drop hint */}
         {dragOver && (
           <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none', zIndex: 999, background: 'rgba(30, 96, 255,0.08)', fontSize: '16px', color: 'rgba(255,255,255,0.7)', fontFamily: 'sans-serif' }}>
-            Drop an image or a figure here
+            {t('panels.canvas.dropHint')}
           </div>
         )}
       </div>
@@ -1450,46 +1454,46 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
           width: el.imageW, height: el.imageH,
           imageW: null, imageH: null, imageOffsetX: null, imageOffsetY: null, crop: null,
         })
-        const editLabel = el.type === 'text' || el.type === 'textpath' ? 'Edit text' : editLabelFor(el.type)
+        const editLabel = el.type === 'text' || el.type === 'textpath' ? t('panels.canvas.edit.text') : editLabelFor(el.type)
         const canOpen = el.type === 'text' || el.type === 'textpath' || !!openers[el.type]
         return (
-          <ContextMenu x={contextMenu.x} y={contextMenu.y} onClose={closeMenus} label="Element" items={[
-            { label: 'Cut', shortcut: SHORTCUTS.cut, action: command('cut') },
-            { label: 'Copy', shortcut: SHORTCUTS.copy, action: command('copy') },
-            { label: 'Paste', shortcut: SHORTCUTS.paste, action: command('paste') },
-            { label: 'Duplicate', shortcut: SHORTCUTS.duplicate, action: command('duplicate') },
-            { label: 'Delete', shortcut: 'Delete', action: command('delete') },
+          <ContextMenu x={contextMenu.x} y={contextMenu.y} onClose={closeMenus} label={t('panels.canvas.element')} items={[
+            { label: t('panels.canvas.menu.cut'), shortcut: SHORTCUTS.cut, action: command('cut') },
+            { label: t('common.copy'), shortcut: SHORTCUTS.copy, action: command('copy') },
+            { label: t('panels.canvas.menu.paste'), shortcut: SHORTCUTS.paste, action: command('paste') },
+            { label: t('common.duplicate'), shortcut: SHORTCUTS.duplicate, action: command('duplicate') },
+            { label: t('common.delete'), shortcut: 'Delete', action: command('delete') },
             '-',
             canOpen && { label: editLabel, action: () => openElement(el) },
-            el.type === 'image' && { label: 'Crop', action: () => startCrop(id) },
-            el.type === 'image' && el.imageW != null && { label: 'Reset crop', action: resetCrop },
+            el.type === 'image' && { label: t('panels.canvas.menu.crop'), action: () => startCrop(id) },
+            el.type === 'image' && el.imageW != null && { label: t('panels.canvas.menu.resetCrop'), action: resetCrop },
             // (a kept figure's piece, or an annotation of it)
-            el.figure?.src && { label: 'Edit figure layers\u2026', action: command('edit-figure') },
-            el.type === 'image' && { label: 'Replace image\u2026', action: command('replace-image') },
-            (el.type === 'image' || el.type === 'video') && el.src && { label: 'Copy URL', action: copyUrl },
+            el.figure?.src && { label: t('panels.canvas.menu.editFigureLayers'), action: command('edit-figure') },
+            el.type === 'image' && { label: t('panels.canvas.menu.replaceImage'), action: command('replace-image') },
+            (el.type === 'image' || el.type === 'video') && el.src && { label: t('panels.canvas.menu.copyUrl'), action: copyUrl },
             '-',
-            { label: 'Bring to front', action: () => reorderElement(id, 'front') },
-            { label: 'Bring forward', action: () => reorderElement(id, 'forward') },
-            { label: 'Send backward', action: () => reorderElement(id, 'backward') },
-            { label: 'Send to back', action: () => reorderElement(id, 'back') },
+            { label: t('panels.canvas.menu.bringToFront'), action: () => reorderElement(id, 'front') },
+            { label: t('panels.canvas.menu.bringForward'), action: () => reorderElement(id, 'forward') },
+            { label: t('panels.canvas.menu.sendBackward'), action: () => reorderElement(id, 'backward') },
+            { label: t('panels.canvas.menu.sendToBack'), action: () => reorderElement(id, 'back') },
             '-',
-            selected.length >= 2 && { label: 'Group', shortcut: SHORTCUTS.group, action: command('group') },
-            all.some(e => e.groupId) && { label: 'Ungroup', shortcut: SHORTCUTS.ungroup, action: command('ungroup') },
+            selected.length >= 2 && { label: t('panels.canvas.menu.group'), shortcut: SHORTCUTS.group, action: command('group') },
+            all.some(e => e.groupId) && { label: t('panels.canvas.menu.ungroup'), shortcut: SHORTCUTS.ungroup, action: command('ungroup') },
             all.every(e => e.locked)
-              ? { label: 'Unlock', action: command('unlock') }
-              : { label: 'Lock', action: command('lock') },
+              ? { label: t('panels.canvas.menu.unlock'), action: command('unlock') }
+              : { label: t('panels.canvas.menu.lock'), action: command('lock') },
           ]} />
         )
       })()}
       {canvasMenu && (
-        <ContextMenu x={canvasMenu.x} y={canvasMenu.y} onClose={closeMenus} label="Slide" items={[
-          { label: 'Paste', shortcut: SHORTCUTS.paste, action: () => onCanvasCommand('paste') },
-          { label: 'Select all', shortcut: SHORTCUTS.selectAll, action: () => onCanvasCommand('select-all'), disabled: !slide?.elements?.length },
+        <ContextMenu x={canvasMenu.x} y={canvasMenu.y} onClose={closeMenus} label={t('panels.canvas.slide')} items={[
+          { label: t('panels.canvas.menu.paste'), shortcut: SHORTCUTS.paste, action: () => onCanvasCommand('paste') },
+          { label: t('panels.canvas.menu.selectAll'), shortcut: SHORTCUTS.selectAll, action: () => onCanvasCommand('select-all'), disabled: !slide?.elements?.length },
           '-',
-          { label: 'Change layout\u2026', action: () => onCanvasCommand('change-layout') },
-          { label: 'Background\u2026', action: () => onCanvasCommand('background') },
-          { label: 'Grid', checked: !!showGrid, action: () => onCanvasCommand('toggle-grid') },
-          { label: 'Rulers', checked: !!showRulers, action: () => onCanvasCommand('toggle-rulers') },
+          { label: t('panels.canvas.menu.changeLayout'), action: () => onCanvasCommand('change-layout') },
+          { label: t('panels.canvas.menu.background'), action: () => onCanvasCommand('background') },
+          { label: t('panels.canvas.menu.grid'), checked: !!showGrid, action: () => onCanvasCommand('toggle-grid') },
+          { label: t('panels.canvas.menu.rulers'), checked: !!showRulers, action: () => onCanvasCommand('toggle-rulers') },
         ]} />
       )}
     </div>
@@ -1509,6 +1513,7 @@ function CitationCaption({ element, fontSize, fontFamily }) {
 // come later than the graph: graphData.js), and built again only then or
 // when the graph or the theme's colors of stability change
 function GraphFrame({ element, scale, stability }) {
+  const t = useT()
   const dataVersion = useSyncExternalStore(subscribeGraphData, graphDataVersion)
   const srcDoc = useMemo(
     () => graphPageHtml(element, { snapshotKey: snapshotKey(element.id, graphSnapshotContent(element, stability)), showAll: true, stability }),
@@ -1520,7 +1525,7 @@ function GraphFrame({ element, scale, stability }) {
       srcDoc={srcDoc}
       style={{ width: '100%', height: '100%', border: 'none', display: 'block', pointerEvents: 'none' }}
       sandbox="allow-scripts"
-      title="Graph"
+      title={t('panels.canvas.frames.graph')}
     />
   )
 }
@@ -1528,6 +1533,7 @@ function GraphFrame({ element, scale, stability }) {
 export function CanvasElement({ element, slideText, slideStability = null, canvasScale = 1, faded, unseen, isSelected, isEditing, remote, isCropping, cropState, isTilting, isDragging, editor, onPointerDown, onClick, onDoubleClick, onContextMenu, onStopEdit, onCropHandleDown, onCommitCrop, onAutoResize, onUpdateContent, onUpdateFields, globalFont, textStylesKey = '', citationFontSize = 10, citationFontFamily = '-apple-system,sans-serif', citationLabels = {} }) {
   const contentRef = useRef(null)
   const outerRef = useRef(null)
+  const t = useT()
   const lastAutoHeightRef = useRef(null)
   const isAutoFit = element.type === 'text' && element.sizeMode === 'auto'
   const isShrink = element.type === 'text' && element.sizeMode === 'shrink'
@@ -1650,7 +1656,7 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
             letterSpacing: element.letterSpacing ? `${element.letterSpacing}px` : undefined,
             wordSpacing: element.wordSpacing ? `${element.wordSpacing}px` : undefined,
           }
-          const html = safeHtml(resolveCitationsInHtml(emptyPlaceholder ? withHint(element.content, placeholderHint(element)) : element.content, citationLabels))
+          const html = safeHtml(resolveCitationsInHtml(emptyPlaceholder ? withHint(element.content, element.hint || t(`panels.placeholders.${PLACEHOLDER_HINTS[element.placeholder] ? element.placeholder : 'body'}`)) : element.content, citationLabels))
           // Text that shrinks to fit: laid out wider, then scaled (utils/shrinkFit.js)
           if (isShrink) return (
             <div style={{ width: '100%', height: '100%', overflow: 'hidden' }}>
@@ -1761,7 +1767,7 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
             srcDoc={localizeLibraries(buildHtmlEmbed(element.content || '', element.width, element.height, snapshotKey(element.id, element.content), htmlEmbedModel(element).steps))}
             style={{ width: '100%', height: '100%', border: 'none', display: 'block', pointerEvents: isSelected ? 'auto' : 'none' }}
             sandbox="allow-scripts"
-            title="HTML embed"
+            title={t('panels.canvas.frames.html')}
           />
         )}
         {element.type === 'p5' && (
@@ -1770,7 +1776,7 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
             srcDoc={localizeLibraries(buildP5Srcdoc(element.content || '', element.width, element.height, snapshotKey(element.id, element.content)))}
             style={{ width: '100%', height: '100%', border: 'none', display: 'block', pointerEvents: isSelected ? 'auto' : 'none' }}
             sandbox="allow-scripts"
-            title="p5.js sketch"
+            title={t('panels.canvas.frames.p5')}
           />
         )}
         {element.type === 'graph' && (
@@ -1785,7 +1791,7 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
             srcDoc={localizeLibraries(modelViewerHtml(element, { snapshotKey: snapshotKey(element.id, modelSnapshotContent(element)) }))}
             style={{ width: '100%', height: '100%', border: 'none', display: 'block', pointerEvents: isSelected ? 'auto' : 'none' }}
             sandbox="allow-scripts"
-            title="3D model"
+            title={t('panels.canvas.frames.model')}
           />
         )}
         {element.type === 'molecule' && (
@@ -1797,7 +1803,7 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
             srcDoc={localizeLibraries(moleculeViewerHtml(element, { snapshotKey: snapshotKey(element.id, moleculeSnapshotContent(element)), viewKey: element.id }))}
             style={{ width: '100%', height: '100%', border: 'none', display: 'block', pointerEvents: isSelected ? 'auto' : 'none' }}
             sandbox="allow-scripts"
-            title="Molecule"
+            title={t('panels.canvas.frames.molecule')}
           />
         )}
         {element.type === 'molecule' && (element.citationText || element.citationLink) && (
@@ -2024,7 +2030,7 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
                   onClick={e => e.stopPropagation()}
                   onKeyDown={e => { if (e.key === 'Escape') { onUpdateContent?.(element.id, e.target.value); onStopEdit?.() } e.stopPropagation() }}
                   style={{ width: '90%', background: 'rgba(31,31,34,0.95)', color: '#ecebe6', border: '1px solid #1e60ff', borderRadius: 6, padding: '10px 14px', fontSize: 14, fontFamily: effectiveFont, resize: 'vertical', outline: 'none', minHeight: 48 }}
-                  placeholder="Use Enter for new lines in edge mode"
+                  placeholder={t('panels.canvas.edgeModeHint')}
                   rows={3}
                 />
               </div>
@@ -2117,7 +2123,7 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
           background: '#0ea5e9', color: 'white', fontSize: '9px', fontFamily: 'sans-serif',
           padding: '1px 5px', borderRadius: 3, userSelect: 'none', whiteSpace: 'nowrap'
         }}>
-          {[element.clickAction && (clickChangesStatesOnly(element.clickAction) ? '◆ Change' : CLICK_BADGES[element.clickAction.type] || '↗'), element.hoverAction && '◑ Hover'].filter(Boolean).join(' · ')}
+          {[element.clickAction && (clickChangesStatesOnly(element.clickAction) ? `◆ ${t('panels.canvas.badges.change')}` : CLICK_BADGES[element.clickAction.type] ? `${CLICK_BADGES[element.clickAction.type][0]} ${t(`panels.canvas.badges.${CLICK_BADGES[element.clickAction.type][1]}`)}` : '↗'), element.hoverAction && `◑ ${t('panels.canvas.badges.hover')}`].filter(Boolean).join(' · ')}
         </div>
       )}
 
@@ -2128,7 +2134,7 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
           background: '#d946ef', color: 'white', fontSize: '9px', fontFamily: 'sans-serif',
           padding: '1px 5px', borderRadius: 3, userSelect: 'none', whiteSpace: 'nowrap'
         }}>
-          ◆ {element.states.length === 1 ? '1 state' : `${element.states.length} states`}
+          ◆ {t('panels.canvas.badges.states', { count: element.states.length })}
         </div>
       )}
 
@@ -2139,7 +2145,7 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
           background: '#64748b', color: 'white', fontSize: '9px', fontFamily: 'sans-serif',
           padding: '1px 5px', borderRadius: 3, userSelect: 'none', whiteSpace: 'nowrap'
         }}>
-          Hidden
+          {t('panels.canvas.badges.hidden')}
         </div>
       )}
 
@@ -2153,7 +2159,7 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
           background: '#14b8a6', color: 'white', fontSize: '9px', fontFamily: 'sans-serif',
           padding: '1px 5px', borderRadius: 3, userSelect: 'none',
         }}>
-          Group
+          {t('panels.canvas.badges.group')}
         </div>
       )}
 
@@ -2179,7 +2185,7 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
           background: '#0891b2', color: 'white', fontSize: 11, fontFamily: 'sans-serif',
           padding: '2px 7px', borderRadius: 4, whiteSpace: 'nowrap', pointerEvents: 'none', userSelect: 'none',
         }}>
-          Drag to tilt · turn {element.rotateY ?? TEXT3D_DEFAULTS.rotateY}°, lean {element.rotateX ?? TEXT3D_DEFAULTS.rotateX}° · Esc when done
+          {t('panels.canvas.tiltHint', { turn: element.rotateY ?? TEXT3D_DEFAULTS.rotateY, lean: element.rotateX ?? TEXT3D_DEFAULTS.rotateX, keys: 'Esc' })}
         </div>
       )}
 
@@ -2206,6 +2212,7 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
 }
 
 function CropOverlay({ crop, elW, elH, onHandleDown, onCommit }) {
+  const t = useT()
   const { x, y, w, h } = crop
   // Dim regions outside crop using four absolutely positioned rects
   const dimStyle = { position: 'absolute', background: 'rgba(0,0,0,0.55)', pointerEvents: 'none' }
@@ -2274,7 +2281,7 @@ function CropOverlay({ crop, elW, elH, onHandleDown, onCommit }) {
         onMouseDown={e => e.stopPropagation()}
         onClick={onCommit}
       >
-        Apply ↵
+        {t('panels.canvas.applyCrop')} ↵
       </div>
     </div>
   )
@@ -2482,10 +2489,11 @@ function TimelineRenderer({ element }) {
 // An outline in the color of whoever else has an element selected, and a tag
 // with their names, or who's editing it
 function RemoteUse({ use }) {
+  const t = useT()
   const lead = use.editing || use.people[0]
-  const names = use.people.map(p => p.self ? 'You (other tab)' : p.ai ? `${p.name} (AI)` : p.name)
+  const names = use.people.map(p => p.self ? t('panels.canvas.remote.youOtherTab') : p.ai ? t('panels.canvas.remote.ai', { name: p.name }) : p.name)
   const label = use.editing
-    ? (use.editing.self ? 'You’re editing in another tab' : `${use.editing.name} is editing`)
+    ? (use.editing.self ? t('panels.canvas.remote.youEditing') : t('panels.canvas.remote.editing', { name: use.editing.name }))
     : names.join(', ')
   return (
     <>
@@ -2506,13 +2514,14 @@ function RemoteUse({ use }) {
 }
 
 function LatexRenderer({ element, isSelected, slideText }) {
+  const t = useT()
   const html = generateLatexIframeHtml(element.content || '', element.textColor, element.fontSize, slideText)
   return (
     <iframe
       srcDoc={localizeLibraries(html)}
       style={{ width: '100%', height: '100%', border: 'none', display: 'block', pointerEvents: isSelected ? 'auto' : 'none', background: 'transparent' }}
       sandbox="allow-scripts"
-      title="LaTeX / TikZ"
+      title={t('panels.canvas.frames.latex')}
     />
   )
 }
