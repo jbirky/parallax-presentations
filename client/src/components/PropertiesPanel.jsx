@@ -2897,7 +2897,7 @@ export default function PropertiesPanel({ slide, selectedElement, pluginInfo = n
             <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Auto-animate from previous slide</span>
           </label>
           {slide.autoAnimate && (
-            <div style={{ marginBottom: 10, padding: '6px 8px', background: 'rgba(99,102,241,0.08)', borderRadius: 6, border: '1px solid rgba(99,102,241,0.2)' }}>
+            <div style={{ marginBottom: 10, padding: '6px 8px', background: 'rgba(30,96,255,0.08)', borderRadius: 6, border: '1px solid rgba(30,96,255,0.2)' }}>
               <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 6 }}>
                 Elements with the same ID on adjacent slides will morph between positions. Duplicate a slide, rearrange elements, and enable this to see morphing transitions.
               </div>
