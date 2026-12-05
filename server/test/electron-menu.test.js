@@ -14,7 +14,7 @@ describe('the desktop menu', () => {
 
   it('is in the language picked, by its base, else English', () => {
     assert.equal(matchCode('pt-BR'), 'pt')
-    assert.equal(matchCode('ko'), 'en')
+    assert.equal(matchCode('sv'), 'en')
     assert.equal(menuTemplate('de', { platform: 'linux' })[0].label, 'Datei')
     assert.equal(menuTemplate('xx', { platform: 'linux' })[0].label, 'File')
     assert.equal(wordsFor('fr')('startupFailed', { message: 'port' }), 'Parallax n’a pas pu démarrer : port')

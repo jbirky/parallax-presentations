@@ -1,0 +1,281 @@
+{
+  "_review": ["*"],
+  "common": {
+    "untitled": "제목 없음",
+    "loading": "불러오는 중...",
+    "cancel": "취소",
+    "close": "닫기",
+    "save": "저장",
+    "slideCount": {
+      "one": "슬라이드 {count}장",
+      "other": "슬라이드 {count}장"
+    }
+  },
+  "header": {
+    "landingTitle": "랜딩 페이지",
+    "site": "사이트",
+    "supportTitle": "도움말, 문제 신고, 지원 이메일",
+    "support": "지원",
+    "adminTitle": "가입, 저장 공간, 서버 사용량",
+    "admin": "관리",
+    "lightTheme": "밝은 테마로 전환",
+    "darkTheme": "어두운 테마로 전환",
+    "teamsTitle": "내 팀, 멤버, 초대 링크",
+    "createTeamTitle": "프레젠테이션과 폴더를 공유할 팀 만들기",
+    "teams": "팀",
+    "forkTitle": "GitHub 저장소에서 프레젠테이션 가져오기",
+    "fork": "Git에서 포크",
+    "beamerTitle": "LaTeX Beamer 소스로 프레젠테이션 만들기",
+    "beamerTeamTitle": "LaTeX Beamer 소스로 {team}에 프레젠테이션 만들기",
+    "fromBeamer": "Beamer에서",
+    "newTeamTitle": "{team}의 새 프레젠테이션",
+    "newPresentation": "새 프레젠테이션"
+  },
+  "notes": {
+    "deletion": "{date}에 계정이 삭제됩니다.",
+    "keepAccount": "계정 유지",
+    "rewardUntil": "{date}까지 Pro를 사용할 수 있습니다. {reason}",
+    "rewardThanks": {
+      "one": "초대 링크로 한 명이 가입한 덕분입니다.",
+      "other": "초대 링크로 {count}명이 가입한 덕분입니다."
+    },
+    "rewardThanksWelcomed": {
+      "one": "초대 링크와 직접 보낸 초대로 한 명이 가입한 덕분입니다.",
+      "other": "초대 링크와 직접 보낸 초대로 {count}명이 가입한 덕분입니다."
+    },
+    "rewardGift": "초대 링크로 가입해 주셔서 드리는 환영 선물입니다.",
+    "rewardAdds": "초대한 신규 사용자 한 명당 {time}이 추가됩니다.",
+    "rewardMonth": "한 달",
+    "rewardDays": {
+      "one": "{count}일",
+      "other": "{count}일"
+    },
+    "gotIt": "확인",
+    "surveyLabel": "사용자 정보",
+    "survey": "<b>Parallax를 함께 만들어 주세요.</b> 간단히 소개해 주세요. 선택 질문 4개이며 1분이면 됩니다.",
+    "answer": "답하기",
+    "teamWaiting": "감사합니다! 팀을 설정하고 있으며, 몇 초 후 여기에 열립니다.",
+    "teamSlow": "결제는 완료되었지만 팀이 아직 준비되지 않았습니다. 1분 후 새로 고쳐 보세요. 그래도 보이지 않으면 {email}로 이메일을 보내 주세요."
+  },
+  "limit": {
+    "note": {
+      "one": "{plan} 요금제에서는 최신 프레젠테이션 {count}개를 편집할 수 있습니다.",
+      "other": "{plan} 요금제에서는 최신 프레젠테이션 {count}개를 편집할 수 있습니다."
+    },
+    "locked": {
+      "one": "이전 프레젠테이션 {count}개는 읽기 전용입니다. 열기, 발표, 공유, 복사는 계속할 수 있습니다.",
+      "other": "이전 프레젠테이션 {count}개는 읽기 전용입니다. 열기, 발표, 공유, 복사는 계속할 수 있습니다."
+    },
+    "newOne": "새로 만들면 가장 오래된 프레젠테이션이 읽기 전용이 됩니다.",
+    "seePlans": "요금제 보기",
+    "confirm": {
+      "one": "{plan} 요금제에서는 최신 프레젠테이션 {count}개를 편집할 수 있습니다. 하나 더 만들면 {which}이(가) 읽기 전용이 됩니다. 열기, 발표, 공유, 복사는 계속할 수 있습니다.",
+      "other": "{plan} 요금제에서는 최신 프레젠테이션 {count}개를 편집할 수 있습니다. 하나 더 만들면 {which}이(가) 읽기 전용이 됩니다. 열기, 발표, 공유, 복사는 계속할 수 있습니다."
+    },
+    "quoted": "“{title}”",
+    "oldest": "편집 가능한 가장 오래된 프레젠테이션"
+  },
+  "sidebar": {
+    "label": "프레젠테이션",
+    "myPresentations": "내 프레젠테이션",
+    "teams": "팀"
+  },
+  "decks": {
+    "heading": "내 프레젠테이션",
+    "rootName": "내 프레젠테이션",
+    "emptyText": "첫 프레젠테이션을 만들어 시작하세요",
+    "sharedWithYou": "나와 공유됨",
+    "owner": "소유자"
+  },
+  "card": {
+    "ownedBy": "소유자: {name}",
+    "by": "작성자: {name}",
+    "inFolder": "{folder} 폴더",
+    "lockedShared": "소유자 요금제의 한도를 넘었습니다. 열기와 발표는 가능하지만 편집할 수 없습니다",
+    "lockedOwn": "요금제 한도를 넘었습니다. 열기, 발표, 공유, 복사는 가능하지만 편집할 수 없습니다. 편집하려면 업그레이드하거나 더 최근 프레젠테이션을 삭제하세요.",
+    "readOnly": "읽기 전용"
+  },
+  "deckMenu": {
+    "view": "보기",
+    "edit": "편집",
+    "move": "이동",
+    "leave": "나가기",
+    "editableCopy": "편집 가능한 사본 만들기",
+    "duplicate": "복제",
+    "saveTeamTemplate": "팀 템플릿으로 저장",
+    "delete": "삭제",
+    "deleteConfirm": "이 프레젠테이션을 삭제할까요? 이 작업은 실행 취소할 수 없습니다.",
+    "leaveConfirm": "“{title}”에서 나갈까요? {owner}이(가) 다시 초대하지 않으면 열 수 없습니다.",
+    "theOwner": "소유자"
+  },
+  "templates": {
+    "heading": "내 템플릿",
+    "newTemplate": "새 템플릿",
+    "untitled": "제목 없는 템플릿",
+    "edit": "템플릿 편집",
+    "use": "템플릿 사용",
+    "delete": "템플릿 삭제",
+    "deleteConfirm": "이 템플릿을 삭제할까요?",
+    "starterTitle": "템플릿 제목",
+    "starterText": "이 템플릿 편집"
+  },
+  "teamTemplate": {
+    "prompt": "팀 템플릿 이름 입력",
+    "defaultName": "{title} (템플릿)",
+    "saved": "“{title}”을(를) 팀 템플릿에 저장했습니다. 사용하려면 팀에서 프레젠테이션을 시작하세요.",
+    "deleteConfirm": "팀 템플릿 “{title}”을(를) 삭제할까요? 이 템플릿으로 만든 프레젠테이션은 유지됩니다.",
+    "title": "팀 템플릿",
+    "titleFrom": "팀 템플릿, 작성자: {name}",
+    "label": "팀 템플릿",
+    "deleteTitle": "팀 템플릿 “{title}” 삭제",
+    "deleteLabel": "팀 템플릿 {title} 삭제"
+  },
+  "create": {
+    "title": "새 프레젠테이션",
+    "inPlace": "{name}의 새 프레젠테이션",
+    "theTeam": "팀",
+    "theFolder": "폴더",
+    "titleLabel": "제목",
+    "titlePlaceholder": "내 프레젠테이션",
+    "startFrom": "시작 방식",
+    "blank": "빈 프레젠테이션",
+    "theme": "테마",
+    "transition": "전환",
+    "transitions": {
+      "none": "없음",
+      "fade": "페이드",
+      "slide": "슬라이드",
+      "convex": "볼록",
+      "concave": "오목",
+      "zoom": "확대/축소"
+    },
+    "creating": "만드는 중...",
+    "create": "만들기"
+  },
+  "fork": {
+    "title": "GitHub에서 포크",
+    "intro": "Parallax에서 내보낸 GitHub 저장소에서 프레젠테이션을 가져옵니다.",
+    "repoUrl": "저장소 URL",
+    "scanning": "검색하는 중...",
+    "browse": "찾아보기",
+    "found": {
+      "one": "<repo>{repo}</repo>에서 프레젠테이션 {count}개를 찾았습니다",
+      "other": "<repo>{repo}</repo>에서 프레젠테이션 {count}개를 찾았습니다"
+    },
+    "forking": "포크하는 중...",
+    "fork": "포크",
+    "noneFound": "이 저장소에서 프레젠테이션을 찾지 못했습니다.",
+    "browseFailed": "저장소를 찾아보지 못했습니다",
+    "failed": "포크하지 못했습니다"
+  },
+  "uploads": {
+    "storage": "저장 공간",
+    "title": "업로드한 파일",
+    "count": {
+      "one": "(파일 {count}개)",
+      "other": "(파일 {count}개)"
+    },
+    "filter": "이름, 형식 또는 프레젠테이션으로 필터링...",
+    "clear": "지우기",
+    "none": "아직 업로드한 파일이 없습니다.",
+    "noMatch": "필터와 일치하는 파일이 없습니다.",
+    "file": "파일",
+    "presentation": "프레젠테이션",
+    "size": "크기",
+    "date": "날짜",
+    "delete": "파일 삭제",
+    "deleteConfirm": "이 파일을 삭제할까요? 프레젠테이션에서 사용 중이면 이미지나 미디어가 깨집니다.",
+    "deleteFailed": "삭제하지 못했습니다: {message}",
+    "unknownError": "알 수 없는 오류"
+  },
+  "billing": {
+    "title": "구독",
+    "currentPlan": "현재 요금제",
+    "cancelsOn": "{date}에 취소됨",
+    "renewsOn": "{date}에 갱신",
+    "usage": "사용량",
+    "presentations": "프레젠테이션",
+    "storage": "저장 공간",
+    "educationPrice": "교육 할인가: {domain} 주소로 {discount}이 결제 시 할인됩니다.",
+    "upgrade": "{plan}(으)로 업그레이드 — {price}",
+    "yearly": "연간",
+    "monthly": "월간",
+    "educationHint": "학생과 교육자는 {discount} 할인을 받을 수 있습니다. 계정에 학교 이메일을 추가하고(프로필 사진 › 계정 관리 › 이메일 주소) 인증한 뒤 여기로 돌아오세요.",
+    "promoCode": "프로모션 코드가 있나요? 결제 시 입력할 수 있습니다.",
+    "resume": "구독 재개",
+    "cancelRenewal": "갱신 취소",
+    "manageTitle": "Stripe에서 카드, 청구서, 월간/연간 결제 관리",
+    "manage": "결제 관리",
+    "checkoutFailed": "결제를 시작할 수 없습니다",
+    "cancelConfirm": "{plan} 구독을 취소할까요? 결제 기간이 끝날 때까지는 계속 사용할 수 있습니다.",
+    "cancelFailed": "취소하지 못했습니다",
+    "portalFailed": "결제 페이지를 열 수 없습니다",
+    "resumeFailed": "재개하지 못했습니다"
+  },
+  "browser": {
+    "folders": "폴더",
+    "rename": "이름 바꾸기",
+    "renameLabel": "{name} 이름 바꾸기",
+    "deleteFolder": "폴더 삭제",
+    "deleteLabel": "{name} 삭제",
+    "deleteConfirm": "“{name}” 폴더를 삭제할까요? 폴더 안의 항목은 {place}(으)로 이동합니다.",
+    "quoted": "“{name}”",
+    "folderName": "폴더 이름",
+    "newFolder": "새 폴더",
+    "newFolderName": "새 폴더 이름",
+    "showAs": "보기 방식",
+    "tiles": "타일",
+    "list": "목록",
+    "name": "이름",
+    "slides": "슬라이드",
+    "modified": "수정한 날짜",
+    "actions": "작업",
+    "newPresentation": "새 프레젠테이션",
+    "newPresentationTile": "새 프레젠테이션",
+    "items": {
+      "one": "항목 {count}개",
+      "other": "항목 {count}개"
+    },
+    "open": "{name} 열기",
+    "emptyFolder": "이 폴더는 비어 있습니다",
+    "empty": "아직 프레젠테이션이 없습니다"
+  },
+  "team": {
+    "lapsed": "이 팀의 구독이 종료되어 프레젠테이션을 열고 발표할 수는 있지만 변경할 수는 없습니다.",
+    "madeBy": "만든 사람",
+    "empty": "아직 팀 프레젠테이션이 없습니다",
+    "emptyText": "여기에서 새로 만들거나, 내 프레젠테이션 카드에서 이동해 오세요.",
+    "usedOf": "{limit} 중 {used} 사용",
+    "used": "{used} 사용",
+    "viewer": " · 뷰어입니다. 열고 발표할 수는 있지만 변경할 수는 없습니다",
+    "members": "멤버"
+  },
+  "moveDialog": {
+    "title": "“{title}” 이동",
+    "to": "위치",
+    "personal": "내 프레젠테이션",
+    "folder": "폴더",
+    "noFolder": "폴더 없음",
+    "loading": "불러오는 중…",
+    "stays": "현재 위치에 그대로 두고, 선택한 폴더에 넣습니다.",
+    "becomesYours": "내 소유가 됩니다. 팀에서 빠지며, 파일은 내 저장 공간과 요금제에 포함됩니다.",
+    "leavesTeam": "팀에서 빠집니다. 파일은 내 저장 공간과 요금제에 포함됩니다.",
+    "toTeam": "{team}의 모든 사람이 열 수 있으며, 파일은 팀 저장 공간에 포함됩니다.",
+    "theTeam": "팀",
+    "moving": "이동하는 중…",
+    "move": "이동"
+  },
+  "themes": {
+    "sampleTitle": "프레젠테이션 제목",
+    "sampleSubtitle": "부제목",
+    "label": "테마",
+    "dark": "{name}, 어둡게",
+    "light": "{name}, 밝게",
+    "panel": "테마",
+    "close": "테마 닫기",
+    "colors": "색상",
+    "text": "텍스트",
+    "hint": "자체 배경이 없는 모든 슬라이드의 페이지, 텍스트, 제목 색상입니다. Bauhaus와 Pixel은 고유한 글꼴과 스타일도 적용합니다. 마우스를 올리면 무엇이 추가되는지 볼 수 있습니다. 설정 › 글꼴이나 텍스트 탭에서 고른 글꼴이 우선합니다.",
+    "customize": "색상 사용자 지정"
+  }
+}

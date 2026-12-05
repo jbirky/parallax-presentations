@@ -14,9 +14,12 @@ import fr from './locales/fr/viewer.json'
 import ja from './locales/ja/viewer.json'
 import pt from './locales/pt/viewer.json'
 import ar from './locales/ar/viewer.json'
+import nl from './locales/nl/viewer.json'
+import ko from './locales/ko/viewer.json'
+import ru from './locales/ru/viewer.json'
 
 // Every language in index.jsx's LANGUAGES (scripts/i18n/check.js checks)
-const FILES = { en, es, zh, de, fr, ja, pt, ar }
+const FILES = { en, es, zh, de, fr, ja, pt, ar, nl, ko, ru }
 
 export const VIEWER_LANGUAGES = Object.keys(FILES)
 

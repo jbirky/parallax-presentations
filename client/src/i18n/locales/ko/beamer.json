@@ -1,0 +1,121 @@
+{
+  "_review": ["*"],
+  "titleInsert": "LaTeX Beamer에서 슬라이드 가져오기",
+  "titleNew": "LaTeX Beamer로 새 프레젠테이션",
+  "intro": "프레임이 편집 가능한 슬라이드가 됩니다. 텍스트, 수식, 목록, 그림, 표, 단계, 노트가 모두 옮겨집니다.",
+  "help": "Beamer 변환 방식",
+  "close": "닫기",
+  "defaultTitle": "Beamer 발표",
+  "thumb": {
+    "latexTable": "LaTeX 표",
+    "stepByStep": "단계별로 표시",
+    "steps": {
+      "one": "{count}단계",
+      "other": "{count}단계"
+    }
+  },
+  "errors": {
+    "source": "이 소스를 읽을 수 없습니다: {error}",
+    "files": "해당 파일을 읽을 수 없습니다: {error}",
+    "upload": "그림 하나가 업로드되지 않았습니다",
+    "generic": "문제가 발생했습니다",
+    "layout": "슬라이드를 배치할 수 없습니다: {error}"
+  },
+  "busy": {
+    "uploading": "그림 업로드 중 ({total}개 중 {n}개)…",
+    "making": "프레젠테이션을 만드는 중…",
+    "adding": "슬라이드를 추가하는 중…",
+    "readingFigures": "그림을 읽는 중…"
+  },
+  "files": {
+    "drop": "<code>.tex</code>, 프로젝트 <code>.zip</code>(Overleaf에서 다운로드한 형태), <code>.bib</code> 파일이나 그림을 여기에 끌어다 놓으세요.",
+    "figures": {
+      "one": "그림 {count}개",
+      "other": "그림 {count}개"
+    },
+    "choose": "파일 선택"
+  },
+  "source": {
+    "label": "Beamer 소스",
+    "placeholder": "Beamer 소스를 입력하거나 붙여 넣으세요. 문서 전체도, 일부 프레임만도 됩니다.",
+    "example": "예제로 시작"
+  },
+  "options": {
+    "look": "모양",
+    "light": "밝게",
+    "dark": "어둡게",
+    "steps": "단계",
+    "stepsTitle": "\\pause 및 <2-> 같은 오버레이",
+    "buildUp": "슬라이드마다 단계별 표시",
+    "slidePerStep": "단계마다 슬라이드 1장",
+    "finalOnly": "마지막 단계만",
+    "size": "크기",
+    "asSource": "소스와 동일",
+    "asSourceRatio": "소스와 동일 ({ratio})",
+    "selectAll": "모두 선택",
+    "selectNone": "모두 선택 해제"
+  },
+  "notes": {
+    "title": "참고",
+    "missingCount": {
+      "one": "찾지 못한 그림 {count}개",
+      "other": "찾지 못한 그림 {count}개"
+    },
+    "unlinkedCount": {
+      "one": "항목이 없는 인용 {count}개",
+      "other": "항목이 없는 인용 {count}개"
+    },
+    "crowdedCount": {
+      "one": "내용이 넘치는 프레임 {count}개",
+      "other": "내용이 넘치는 프레임 {count}개"
+    },
+    "warningCount": {
+      "one": "참고 사항 {count}개",
+      "other": "참고 사항 {count}개"
+    },
+    "missing": "찾지 못함: {list}. 그림이나 프로젝트 .zip을 여기에 끌어다 놓으세요. 그 전까지는 상자로 표시됩니다.",
+    "unreadable": "표시할 수 없음: {list}.",
+    "unreadableEps": "표시할 수 없음: {list} (EPS 그림은 먼저 PDF나 PNG로 변환해야 합니다).",
+    "unlinked": "제공된 .bib에 키가 없는 인용은 [key]로 표시됩니다. .bib 파일을 끌어다 놓으면 참고 문헌에 연결됩니다.",
+    "crowded": {
+      "one": "프레임 {list}은(는) 축소한 뒤에도 내용이 넘칩니다. 가져온 뒤 확인하세요.",
+      "other": "프레임 {list}은(는) 축소한 뒤에도 내용이 넘칩니다. 가져온 뒤 확인하세요."
+    },
+    "frames": {
+      "one": "(프레임 {list})",
+      "other": "(프레임 {list})"
+    }
+  },
+  "preview": {
+    "empty1": "입력하는 대로 여기에 슬라이드가 표시됩니다.",
+    "empty2": "프레임마다 슬라이드 1장이 되며, 원하면 단계마다 슬라이드 1장으로 만들 수 있습니다.",
+    "noFrames": "아직 프레임이 없습니다. 프레임은 <code>{code}</code>입니다.",
+    "titlePage": "제목 페이지",
+    "untitled": "제목 없음",
+    "slides": {
+      "one": "슬라이드 {count}장",
+      "other": "슬라이드 {count}장"
+    }
+  },
+  "footer": {
+    "frames": {
+      "one": "프레임 {count}개 중 {chosen}개",
+      "other": "프레임 {count}개 중 {chosen}개"
+    },
+    "slides": {
+      "one": "슬라이드 {count}장",
+      "other": "슬라이드 {count}장"
+    },
+    "references": {
+      "one": ".bib의 참고 문헌 {count}개",
+      "other": ".bib의 참고 문헌 {count}개"
+    },
+    "cancel": "취소",
+    "create": "프레젠테이션 만들기",
+    "addNone": "슬라이드 추가",
+    "add": {
+      "one": "슬라이드 {count}장 추가",
+      "other": "슬라이드 {count}장 추가"
+    }
+  }
+}

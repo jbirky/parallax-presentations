@@ -1,0 +1,43 @@
+{
+  "_review": ["*"],
+  "email": {
+    "signIn": {
+      "subject": "{code} is je inlogcode voor Parallax",
+      "body": "Je code om in te loggen bij Parallax is {code}.",
+      "expires": "De code werkt 10 minuten. Heb je niet geprobeerd in te loggen, dan kun je deze e-mail negeren: niemand komt binnen zonder de code."
+    },
+    "verify": {
+      "subject": "{code} is je verificatiecode voor Parallax",
+      "body": "Je code om dit adres aan je Parallax-account toe te voegen is {code}.",
+      "expires": "De code werkt {minutes} minuten. Heb je er niet om gevraagd, dan kun je deze e-mail negeren: zonder de code verandert er niets."
+    },
+    "deletion": {
+      "subject": "Je Parallax-account wordt verwijderd",
+      "body": "Je hebt gevraagd je Parallax-account te verwijderen. Het account en alles erin wordt verwijderd op {day}.",
+      "keep": "Bedacht? Log voor die datum in op {url} en kies Mijn account behouden.",
+      "download": "Tot die datum kun je nog alles downloaden via Je gegevens in het accountmenu."
+    },
+    "teamInvite": {
+      "invitedBy": "{name} nodigt je uit",
+      "invited": "Je bent uitgenodigd",
+      "subject": "{who} voor {team} op Parallax",
+      "lead": "{who} voor {team} op Parallax.",
+      "heading": "{who} voor {team}",
+      "roles": {
+        "admin": "Als beheerder kun je de presentaties van het team maken en bewerken, mensen uitnodigen en het team beheren.",
+        "member": "Als lid kun je de presentaties van het team maken en bewerken.",
+        "viewer": "Als kijker kun je de presentaties van het team bekijken zonder ze te wijzigen."
+      },
+      "until": " tot {day}",
+      "forWhom": "De link werkt alleen voor {email}{until}. Log in of maak een gratis account aan met dat adres om de uitnodiging te accepteren.",
+      "ignore": "Had je dit niet verwacht, dan kun je het negeren: er gebeurt niets tenzij je de link opent.",
+      "joinText": "Word lid van het team: {url}",
+      "joinButton": "Lid worden van {team}",
+      "orOpen": "Of open deze link:"
+    }
+  },
+  "site": {
+    "tagline": "Interactieve dia's voor complexe concepten",
+    "description": "Parallax is een dia-editor die in je browser draait. Zet live grafieken, natuurkundige diagrammen en schakelschema's, vergelijkingen en 3D-moleculen op een dia, en beweeg ze terwijl je presenteert. Gratis om te beginnen, open source."
+  }
+}

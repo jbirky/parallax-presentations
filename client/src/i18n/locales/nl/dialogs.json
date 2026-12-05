@@ -1,0 +1,174 @@
+{
+  "_review": ["*"],
+  "aiLink": {
+    "lifetime": {
+      "days": "{count} dagen",
+      "never": "Verloopt nooit"
+    },
+    "ago": {
+      "justNow": "zojuist",
+      "minutes": "{count} min geleden",
+      "hours": "{count} u geleden"
+    },
+    "status": {
+      "expired": "Verlopen",
+      "expires": "Verloopt {date}",
+      "never": "Verloopt nooit",
+      "used": "{expiry} · gebruikt {ago}",
+      "notUsed": "{expiry} · nog niet gebruikt"
+    },
+    "steps": {
+      "claude": "<b>Claude</b> (claude.ai, Desktop): Customize › Connectors › Add › Add custom connector. Plak de link en kies “No sign-in”. Gebruik een persoonlijk account: bij Team- en Enterprise-abonnementen worden connectors voor iedereen toegevoegd.",
+      "claudeCode": "<b>Claude Code</b>:",
+      "chatgpt": "<b>ChatGPT</b> (web): Plugins › + › Add custom MCP server. Plak de link als Server URL, kies “No authentication” en maak hem aan als plug-in. Typ in een chat @ en kies hem. In Business- en Enterprise-werkruimten kunnen alleen beheerders er een toevoegen.",
+      "pasted": "Plak je hem in plaats daarvan in een chatbericht, dan opent hij een pagina die de AI kan lezen."
+    },
+    "title": "Links voor AI-medewerkers",
+    "intro": "Voeg een link toe als connector in Claude, ChatGPT of een andere AI-chatapp, en de AI kan deze presentatie lezen en wijzigen. De wijzigingen verschijnen hier terwijl de AI ze maakt, en vóór elke sessie wordt een versie opgeslagen, zodat je ze via Geschiedenis ongedaan kunt maken. Iedereen met een link kan die gebruiken tot je hem intrekt.",
+    "copyNow": "<b>{name}</b>: kopieer de link nu. Hij wordt niet opnieuw getoond.",
+    "linkLabel": "Link voor AI-medewerker",
+    "makeAnother": "Nog een link maken",
+    "lasts": "Geldig",
+    "make": "Link maken",
+    "listTitle": "Links naar deze presentatie",
+    "noneYet": "Nog geen.",
+    "renewTitle": "Laat hem nog 30 dagen geldig zijn, met dezelfde link",
+    "renew": "{name} verlengen",
+    "revokeTitle": "Laat deze link niet meer werken",
+    "revoke": "{name} intrekken",
+    "revokeConfirm": "“{name}” intrekken? De AI-app die hem gebruikt, verliest meteen de toegang."
+  },
+  "editors": {
+    "title": "Bewerkers",
+    "ownerTeam": "Iedereen die de uitnodigingslink opent terwijl hij is aangemeld, kan deze presentatie wijzigen. Hun uploads tellen mee voor de opslag van je team. Iedereen in het team kan hem al openen.",
+    "ownerSolo": "Iedereen die de uitnodigingslink opent terwijl hij is aangemeld, kan deze presentatie wijzigen. Hun uploads tellen mee voor jouw opslag. Verwijderen, deellinks, live presenteren en GitHub blijven bij jou.",
+    "rewardMonth": "Nodig een coauteur of begeleider uit die nieuw is bij Parallax: als die zich aanmeldt en meedoet, krijgen jullie allebei een gratis maand Pro.",
+    "rewardDays": "Nodig een coauteur of begeleider uit die nieuw is bij Parallax: als die zich aanmeldt en meedoet, krijgen jullie allebei {count} gratis dagen Pro.",
+    "inviteLink": "Uitnodigingslink",
+    "newLinkTitle": "De link die je hebt gedeeld, werkt dan niet meer",
+    "newLink": "Nieuwe link",
+    "turnOff": "Link uitzetten",
+    "stay": "Bewerkers die al meedoen, blijven tot je ze verwijdert.",
+    "turnOn": "Uitnodigingslink aanzetten",
+    "viewer": "Deze presentatie is van je team. Als kijker kun je hem doorbladeren en presenteren, maar niet wijzigen.",
+    "teamMember": "Deze presentatie is van je team. Je kunt hem wijzigen en er bestanden naar uploaden; uploads tellen mee voor de opslag van het team. Verwijderen, deellinks en live presenteren blijven bij wie hem heeft gemaakt en bij de eigenaar en beheerders van het team.",
+    "teamMemberBy": "Deze presentatie is van je team en {name} heeft hem gemaakt. Je kunt hem wijzigen en er bestanden naar uploaden; uploads tellen mee voor de opslag van het team. Verwijderen, deellinks en live presenteren blijven bij wie hem heeft gemaakt en bij de eigenaar en beheerders van het team.",
+    "editor": "Je kunt hem wijzigen en er bestanden naar uploaden; je uploads tellen mee voor de opslag van de eigenaar. Verwijderen, deellinks, live presenteren en GitHub blijven bij de eigenaar.",
+    "editorBy": "{name} is eigenaar van deze presentatie. Je kunt hem wijzigen en er bestanden naar uploaden; je uploads tellen mee voor de opslag van de eigenaar. Verwijderen, deellinks, live presenteren en GitHub blijven bij de eigenaar.",
+    "you": "{name} (jij)",
+    "owner": "Eigenaar",
+    "editorRole": "Bewerker",
+    "remove": "{name} verwijderen",
+    "removeConfirm": "{name} verwijderen? Die kan deze presentatie dan niet meer openen.",
+    "noOneElse": "Nog niemand anders bewerkt deze presentatie.",
+    "leaveConfirm": "Deze presentatie verlaten? Je kunt hem dan niet meer openen, tenzij de eigenaar je opnieuw uitnodigt.",
+    "leave": "Presentatie verlaten"
+  },
+  "practiceRuns": {
+    "rightOnTime": "precies op tijd",
+    "over": "{time} te lang",
+    "toSpare": "{time} over",
+    "title": "Oefenrondes",
+    "lead": "De tijd die je bij elke oefenronde aan elke dia besteedde, naast de minuten die er in het overzicht voor gepland staan. Alleen jij ziet deze; ze worden niet gepubliceerd, gedeeld of in versies bewaard.",
+    "empty": "Nog geen oefenrondes.",
+    "practice": "De presentatie oefenen",
+    "runs": "Rondes",
+    "latest": "{when} · laatste",
+    "of": "van {time}",
+    "slide": "Dia",
+    "planned": "Gepland",
+    "practiceCol": "Oefening",
+    "time": "Tijd",
+    "skipped": "overgeslagen",
+    "again": "Opnieuw oefenen",
+    "planTitleReplace": "De geplande minuten van elke dia worden de tijd uit deze ronde, afgerond op een halve minuut",
+    "planTitleNew": "Elke dia krijgt de tijd uit deze ronde als geplande minuten, afgerond op een halve minuut",
+    "plan": "Plannen vanuit deze ronde",
+    "deleteTitle": "Deze ronde verwijderen"
+  },
+  "annotationSessions": {
+    "slides": {
+      "one": "{count} dia",
+      "other": "{count} dia's"
+    },
+    "boards": {
+      "one": "{count} bord",
+      "other": "{count} borden"
+    },
+    "exportFailed": "Exporteren mislukt: {message}",
+    "title": "Aantekeningsessies",
+    "lead": "De inkt van elke keer dat je met de pen presenteerde. Exports en weergaven bevatten de inkt; verder verandert niets hier de dia's.",
+    "empty": "Nog geen sessies. Presenteer, druk op {key} om te tekenen, en je inkt wordt hier bewaard.",
+    "nameLabel": "Naam van sessie",
+    "viewTitle": "Presenteren met de inkt van deze sessie, zonder de pen",
+    "view": "Bekijken",
+    "continueTitle": "Presenteren met de pen en verder aanvullen in deze sessie",
+    "continue": "Doorgaan",
+    "pdfTitle": "De dia's met de inkt van deze sessie afdrukken of als PDF opslaan",
+    "htmlTitle": "De dia's met de inkt van deze sessie downloaden als één HTML-bestand dat offline werkt",
+    "exporting": "Exporteren…",
+    "deleteConfirm": "\"{name}\" en de inkt verwijderen? Dit kan niet ongedaan worden gemaakt.",
+    "deleteTitle": "Deze sessie verwijderen",
+    "deleteLabel": "{name} verwijderen"
+  },
+  "pdfPages": {
+    "label": "PDF-pagina's kiezen om in te voegen",
+    "title": "PDF-pagina's kiezen om in te voegen",
+    "count": {
+      "one": "{count} pagina — klik om te selecteren",
+      "other": "{count} pagina's — klik om te selecteren"
+    },
+    "page": "Pagina {num}",
+    "selectAll": "Alles selecteren",
+    "insertCount": {
+      "one": "{count} pagina invoegen",
+      "other": "{count} pagina's invoegen"
+    }
+  },
+  "reviewWords": {
+    "title": "Beoordelen",
+    "body": "Keur getypte woorden en vragen goed of verberg ze op een privépagina, en markeer vragen als beantwoord. Scan de code met je telefoon, of open hem op deze computer op een scherm dat je publiek niet ziet.<b> Laat deze code niet aan je publiek zien:</b> iedereen die hem heeft, kan ze goedkeuren.",
+    "openHere": "Hier openen",
+    "copyLink": "Link kopiëren"
+  },
+  "accountEmails": {
+    "codeSent": "Er is een code onderweg naar {email}. Die werkt {minutes} minuten.",
+    "verified": "{email} is geverifieerd.",
+    "removed": "{email} is verwijderd.",
+    "education": "Studenten en docenten: voeg je schooladres toe en verifieer het voor de onderwijsprijs.",
+    "signIn": "Aanmeldadres",
+    "verifiedTag": "Geverifieerd",
+    "sending": "Verzenden…",
+    "sendNew": "Nieuwe code sturen",
+    "sendOne": "Code sturen",
+    "remove": "{email} verwijderen",
+    "codePlaceholder": "6-cijferige code",
+    "codeLabel": "Code gestuurd naar {email}",
+    "checking": "Controleren…",
+    "verify": "Verifiëren",
+    "another": "Ander e-mailadres",
+    "sendCode": "Code sturen",
+    "cantSend": "Deze server kan geen e-mail versturen, dus hier kunnen geen adressen worden toegevoegd."
+  },
+  "importSlide": {
+    "title": "Dia's importeren",
+    "deselectAll": "Niets selecteren",
+    "selectAll": "Alles selecteren",
+    "beamer": "Uit LaTeX Beamer",
+    "beamerHint": "Typ of plak frames, of sleep een .tex-bestand of de .zip van een project hierheen",
+    "loadingDecks": "Presentaties laden...",
+    "noDecks": "Geen andere presentaties gevonden",
+    "untitled": "Naamloos",
+    "slideCount": {
+      "one": "{count} dia",
+      "other": "{count} dia's"
+    },
+    "loadingSlides": "Dia's laden...",
+    "noSlides": "Geen dia's in deze presentatie",
+    "slide": "Dia {n}",
+    "import": {
+      "one": "{count} dia importeren",
+      "other": "{count} dia's importeren"
+    }
+  }
+}

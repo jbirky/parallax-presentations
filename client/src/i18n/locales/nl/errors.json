@@ -1,0 +1,29 @@
+{
+  "_review": ["*"],
+  "file_too_big_guest": "Uploads van gasten zijn beperkt tot {limit} per bestand.",
+  "file_too_big_team": "Bestanden zijn beperkt tot {limit} per stuk met het {plan}-abonnement van het team.",
+  "file_too_big_owner": "Bestanden zijn beperkt tot {limit} per stuk met het {plan}-abonnement van de eigenaar.",
+  "file_too_big_own": "Bestanden zijn beperkt tot {limit} per stuk met het {plan}-abonnement.",
+  "file_too_big_own_free": "Bestanden zijn beperkt tot {limit} per stuk met het {plan}-abonnement.",
+  "storage_full_guest": "De gastopslag is vol ({limit}). Verwijder bestanden om meer te uploaden.",
+  "storage_full_team": "De opslag van het team is vol ({limit}). Vraag de eigenaar om meer plaatsen, of verwijder bestanden.",
+  "storage_full_owner": "De opslag van de eigenaar is vol ({limit} met het {plan}-abonnement). Vraag de eigenaar ruimte vrij te maken.",
+  "storage_full_own": "Je opslag is vol ({limit} met het {plan}-abonnement). Verwijder bestanden om meer te uploaden.",
+  "storage_full_own_free": "Je opslag is vol ({limit} met het {plan}-abonnement). Verwijder bestanden of upgrade om meer te uploaden.",
+  "template_limit": "Je kunt maximaal {limit} sjablonen bewaren. Verwijder er een om een nieuwe op te slaan.",
+  "version_limit": "Een presentatie kan maximaal {limit} opgeslagen versies bewaren. Verwijder er een in Geschiedenis om een nieuwe op te slaan.",
+  "guest_presentation_limit": "De gastmodus is beperkt tot één presentatie.",
+  "guest_expired": "Deze gastsessie is beëindigd.",
+  "guest_forbidden": "Maak een gratis account aan om deze functie te gebruiken.",
+  "view_only": "Je kunt deze presentatie bekijken, maar niet wijzigen.",
+  "not_signed_in": "Niet ingelogd",
+  "live_limit": {
+    "one": "Het {plan}-abonnement heeft {count} live dataset en die gebruik je al.",
+    "other": "Het {plan}-abonnement heeft {count} live datasets en je gebruikt ze allemaal."
+  },
+  "live_none": "Het {plan}-abonnement bevat geen live datasets.",
+  "team_no_room": "{team} heeft er geen ruimte voor ({size}; {free} vrij).",
+  "team_no_room_deck": "{team} heeft geen ruimte voor de bestanden en gegevens ervan ({size}; {free} vrij).",
+  "own_no_room_deck": "Je opslag heeft geen ruimte voor de bestanden ervan ({size}; {free} vrij met het {plan}-abonnement).",
+  "bad_locale": "Die taal is niet beschikbaar."
+}

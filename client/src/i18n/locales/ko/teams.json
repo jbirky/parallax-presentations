@@ -1,0 +1,110 @@
+{
+  "_review": ["*"],
+  "title": "팀",
+  "close": "닫기",
+  "loading": "불러오는 중…",
+  "notForSale": "팀 요금제는 아직 판매하지 않습니다.",
+  "cancel": "취소",
+  "continueToPayment": "결제 계속하기",
+  "roles": {
+    "owner": "소유자",
+    "admin": "관리자",
+    "member": "멤버",
+    "viewer": "뷰어"
+  },
+  "roleHints": {
+    "admin": "사람을 초대하고 팀을 운영",
+    "member": "좌석 사용",
+    "viewer": "좌석 사용 안 함"
+  },
+  "status": {
+    "past_due": "이 팀의 최근 결제에 실패했습니다. 결제를 다시 시도하는 동안에는 모든 기능을 계속 사용할 수 있습니다.",
+    "lapsed": "이 팀의 구독이 종료되었습니다."
+  },
+  "price": {
+    "billed": "결제 주기",
+    "yearly": "연간: {price}",
+    "monthly": "월간: {price}",
+    "forSeats": "({seats}에 {price})"
+  },
+  "create": {
+    "title": "팀 만들기",
+    "intro": "팀은 프레젠테이션, 폴더, {plan} 저장 공간을 공유합니다. 소유자, 관리자, 멤버는 각각 좌석 하나를 사용하며 뷰어는 사용하지 않습니다. 결제는 Stripe 페이지에서 하며, 좌석 수는 나중에 변경할 수 있습니다.",
+    "name": "팀 이름",
+    "namePlaceholder": "외계 행성 연구실",
+    "seats": "좌석 (최소 {count}개)",
+    "opening": "결제 페이지를 여는 중…",
+    "button": "팀 만들기"
+  },
+  "billing": {
+    "title": "결제",
+    "seatsPaid": "결제한 좌석",
+    "changeSeats": "좌석 변경",
+    "manage": "결제 관리",
+    "difference": "Stripe에서 이번 결제 기간의 남은 기간에 대한 차액을 청구하거나 환불합니다.",
+    "portalNote": "청구서, 결제 수단, 취소는 Stripe 결제 페이지에서 관리합니다.",
+    "updatePayment": "결제 수단 업데이트",
+    "seats": "좌석",
+    "lapsed": "팀 프레젠테이션을 편집하려면 팀 요금을 다시 결제하세요.",
+    "notStripe": "이 팀은 Stripe로 결제되지 않습니다.",
+    "pay": "이 팀 결제하기"
+  },
+  "invite": {
+    "role": "역할",
+    "roleOption": "{role}: {hint}",
+    "lasts": "유효 기간",
+    "days": "{count}일",
+    "never": "만료 없음",
+    "emailPlaceholder": "링크를 보낼 상대방 이메일",
+    "onlyEmailPlaceholder": "이 이메일 전용 (선택 사항)",
+    "emailLabel": "초대를 보낼 이메일 주소",
+    "onlyEmailLabel": "이 이메일 주소 전용",
+    "send": "초대 보내기",
+    "make": "링크 만들기",
+    "newLink": "새 초대 링크",
+    "copy": "복사",
+    "copied": "복사됨",
+    "emailed": "{email}(으)로 초대 이메일을 보냈습니다. 이 링크는 해당 주소에서만 작동합니다. 지금 복사할 수도 있으며, 다시 표시되지 않습니다.",
+    "notEmailed": "초대 이메일을 보내지 못했습니다: {error} ",
+    "copyFor": "지금 링크를 복사해 {email}에 보내세요. 이 링크는 해당 주소에서만 작동하며 다시 표시되지 않습니다.",
+    "copyNow": "지금 복사하세요. 링크는 다시 표시되지 않습니다. 초대할 사람들에게 보내세요."
+  },
+  "detail": {
+    "allTeams": "모든 팀",
+    "teamName": "팀 이름",
+    "rename": "이름 바꾸기",
+    "seatsUsed": "좌석 {seats}개 중 {used}개 사용 중",
+    "youAre": {
+      "owner": "소유자입니다.",
+      "admin": "관리자입니다.",
+      "member": "멤버입니다.",
+      "viewer": "뷰어입니다."
+    },
+    "seatRule": "소유자, 관리자, 멤버는 각각 좌석 하나를 사용하며 뷰어는 사용하지 않습니다.",
+    "members": "멤버",
+    "you": "{name} (나)",
+    "roleOf": "{name}의 역할",
+    "handTo": "{name}에게 팀 넘기기",
+    "handConfirm": "{team}을(를) {name}에게 넘길까요? 상대방이 소유자가 되고 나는 관리자가 됩니다.",
+    "remove": "{name} 제거",
+    "removeConfirm": "{team}에서 {name}을(를) 제거할까요?",
+    "invites": "초대 링크",
+    "invitesEmail": "이메일을 입력하면 초대를 보낼 수 있으며, 그 링크는 해당 주소에서만 작동합니다. 이메일 없이 만든 링크는 만료되거나 취소할 때까지 로그인한 누구나 열어서 해당 역할로 참여할 수 있습니다.",
+    "invitesNoEmail": "로그인한 누구나 링크를 열면 만료되거나 취소할 때까지 해당 역할로 참여할 수 있습니다. 한 사람만 사용하게 하려면 링크를 이메일 주소 하나로 제한하세요.",
+    "link": "{role} 링크 …{hint}",
+    "onlyEmail": "{email} 전용",
+    "anyone": "링크가 있는 모든 사용자",
+    "neverExpires": "만료 없음",
+    "expires": "{date}에 만료",
+    "revoke": "취소",
+    "leave": "팀 나가기",
+    "leaveConfirm": "{team}에서 나갈까요? 다시 참여하려면 새 초대가 필요합니다."
+  },
+  "list": {
+    "people": {
+      "one": "{count}명",
+      "other": "{count}명"
+    },
+    "none": "소속된 팀이 없습니다. 팀에 참여하려면 팀 소유자나 관리자에게 받은 초대 링크를 여세요."
+  }
+}

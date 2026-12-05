@@ -29190,8 +29190,315 @@ var viewer_default8 = {
   }
 };
 
+// client/src/i18n/locales/nl/viewer.json
+var viewer_default9 = {
+  _review: ["*"],
+  deck: {
+    untitled: "Presentatie",
+    references: "Referenties"
+  },
+  controls: {
+    fullscreen: "Volledig scherm",
+    fullscreenTitle: "Volledig scherm (F)",
+    overview: "Overzicht",
+    overviewTitle: "Dia-overzicht (G)",
+    slides: "Dia's",
+    noSection: "(Geen sectie)"
+  },
+  frames: {
+    graph: "Grafiek",
+    model: "3D-model",
+    molecule: "Molecuul"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n} pagina (fragmenten uitgevouwen)",
+      other: "{n} pagina's (fragmenten uitgevouwen)"
+    },
+    backgroundHint: "zet {setting} aan in de afdrukinstellingen",
+    backgroundGraphics: "Achtergrondafbeeldingen",
+    print: "Afdrukken / Opslaan als PDF"
+  },
+  poll: {
+    next: "Volgende →",
+    answer: "Antwoord: {answer}",
+    answerRange: "Antwoord met een getal van {min} tot {max}",
+    answersWhenClosed: "Antwoorden verschijnen als de stemming sluit",
+    answerWords: "Antwoord met een woord of korte zin",
+    wordsWhenClosed: "Woorden verschijnen als de stemming sluit",
+    waitingForWords: "Wachten op woorden",
+    askFromPhone: "Stel tijdens Live presenteren vragen vanaf je telefoon",
+    more: "+ {n} meer",
+    questionsComing: "Vragen verschijnen hier zodra ze binnenkomen",
+    marketGame: "Een marktspel: het publiek koopt en verkoopt op de telefoon in Live presenteren",
+    orders: {
+      one: "{n} order binnen",
+      other: "{n} orders binnen"
+    },
+    buyersSellers: "{buyers} kopers · {sellers} verkopers",
+    marketHow: "Kopers bieden een prijs; verkopers vragen er een.",
+    units: "{n} eenheden",
+    demand: "Vraag (biedingen)",
+    supply: "Aanbod (laatprijzen)",
+    dashed: "Gestreept: echte waarden en kosten",
+    supplyDemand: "Vraag en aanbod",
+    priceLine: "Prijs {price}",
+    equilibrium: "Evenwicht {price}",
+    answers: {
+      one: "{n} antwoord",
+      other: "{n} antwoorden"
+    },
+    average: "gemiddeld {average}",
+    waiting: "{n} wachten op goedkeuring",
+    trades: {
+      one: "{n} transactie",
+      other: "{n} transacties"
+    },
+    tradesOf: {
+      one: "{n} transactie van {possible} mogelijke",
+      other: "{n} transacties van {possible} mogelijke"
+    },
+    gains: "{percent}% van de mogelijke winst",
+    price: "prijs {price}",
+    noPrice: "geen prijs: geen bod haalde een laatprijs",
+    median: "mediaan {median}",
+    questionsLive: "Vragen verschijnen hier in Live presenteren",
+    onceApproved: "zodra je ze goedkeurt",
+    marketOpen: "Markt {state}",
+    marketClosed: "Markt {state}",
+    ordersLive: "Orders verschijnen hier in Live presenteren",
+    votingOpen: "Stemming is {state}",
+    winnerNext: "de winnaar volgt hierna",
+    pickAll: "kies alles wat van toepassing is",
+    votingClosed: "Stemming {state}",
+    marketOpenWord: "open",
+    marketClosedWord: "gesloten",
+    votingOpenWord: "open",
+    votingClosedWord: "gesloten",
+    wordsLive: "Woorden verschijnen hier in Live presenteren",
+    ratingsLive: "Beoordelingen verschijnen hier in Live presenteren",
+    winnerSlideNext: "De dia van het winnende antwoord volgt hierna",
+    votesLive: "Stemmen verschijnen hier in Live presenteren",
+    severalAllowed: "meerdere antwoorden toegestaan",
+    fromTo: "van {min} tot {max}",
+    clickToGo: "Klik op een antwoord om naar de dia ervan te gaan",
+    answerOnPhone: "Antwoord op je telefoon: {link}",
+    scanOrGo: "Scan, of ga naar",
+    waitingForAnswers: "Wachten op antwoorden"
+  }
+};
+
+// client/src/i18n/locales/ko/viewer.json
+var viewer_default10 = {
+  _review: ["*"],
+  deck: {
+    untitled: "프레젠테이션",
+    references: "참고 문헌"
+  },
+  controls: {
+    fullscreen: "전체 화면",
+    fullscreenTitle: "전체 화면으로 보기 (F)",
+    overview: "개요 보기",
+    overviewTitle: "슬라이드 개요 (G)",
+    slides: "슬라이드",
+    noSection: "(구역 없음)"
+  },
+  frames: {
+    graph: "그래프",
+    model: "3D 모델",
+    molecule: "분자"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n}페이지 (프래그먼트 펼침)",
+      other: "{n}페이지 (프래그먼트 펼침)"
+    },
+    backgroundHint: "인쇄 설정에서 {setting}을(를) 켜세요",
+    backgroundGraphics: "배경 그래픽",
+    print: "인쇄 / PDF로 저장"
+  },
+  poll: {
+    next: "다음 →",
+    answer: "정답: {answer}",
+    answerRange: "{min}에서 {max} 사이의 숫자로 답하세요",
+    answersWhenClosed: "투표가 끝나면 답이 표시됩니다",
+    answerWords: "단어나 짧은 구로 답하세요",
+    wordsWhenClosed: "투표가 끝나면 단어가 표시됩니다",
+    waitingForWords: "단어를 기다리는 중",
+    askFromPhone: "라이브 발표 중에 휴대폰으로 질문하세요",
+    more: "+ {n}개 더",
+    questionsComing: "질문이 들어오면 여기에 표시됩니다",
+    marketGame: "시장 게임: 라이브 발표 중에 청중이 휴대폰으로 사고팝니다",
+    orders: {
+      one: "주문 {n}건 접수",
+      other: "주문 {n}건 접수"
+    },
+    buyersSellers: "구매자 {buyers}명 · 판매자 {sellers}명",
+    marketHow: "구매자는 살 가격을 제시하고, 판매자는 팔 가격을 제시합니다.",
+    units: "{n}단위",
+    demand: "수요 (매수 호가)",
+    supply: "공급 (매도 호가)",
+    dashed: "점선: 실제 가치와 비용",
+    supplyDemand: "수요와 공급",
+    priceLine: "가격 {price}",
+    equilibrium: "균형 가격 {price}",
+    answers: {
+      one: "응답 {n}개",
+      other: "응답 {n}개"
+    },
+    average: "평균 {average}",
+    waiting: "{n}개 승인 대기 중",
+    trades: {
+      one: "거래 {n}건",
+      other: "거래 {n}건"
+    },
+    tradesOf: {
+      one: "가능한 {possible}건 중 거래 {n}건",
+      other: "가능한 {possible}건 중 거래 {n}건"
+    },
+    gains: "가능한 이익의 {percent}%",
+    price: "가격 {price}",
+    noPrice: "가격 없음: 매수 호가와 맞는 매도 호가가 없음",
+    median: "중앙값 {median}",
+    questionsLive: "라이브 발표 중에 질문이 여기에 표시됩니다",
+    onceApproved: "승인하면 표시됩니다",
+    marketOpen: "시장 {state}",
+    marketClosed: "시장 {state}",
+    ordersLive: "라이브 발표 중에 주문이 여기에 표시됩니다",
+    votingOpen: "투표 {state}",
+    winnerNext: "다음에 1위가 표시됩니다",
+    pickAll: "해당하는 항목을 모두 고르세요",
+    votingClosed: "투표 {state}",
+    marketOpenWord: "열림",
+    marketClosedWord: "마감",
+    votingOpenWord: "진행 중",
+    votingClosedWord: "마감",
+    wordsLive: "라이브 발표 중에 단어가 여기에 표시됩니다",
+    ratingsLive: "라이브 발표 중에 평점이 여기에 표시됩니다",
+    winnerSlideNext: "다음에 1위 답의 슬라이드가 표시됩니다",
+    votesLive: "라이브 발표 중에 투표가 여기에 표시됩니다",
+    severalAllowed: "복수 응답 가능",
+    fromTo: "{min}~{max}",
+    clickToGo: "답을 클릭하면 해당 슬라이드로 이동합니다",
+    answerOnPhone: "휴대폰으로 답하세요: {link}",
+    scanOrGo: "스캔하거나 다음 주소로 이동하세요",
+    waitingForAnswers: "응답을 기다리는 중"
+  }
+};
+
+// client/src/i18n/locales/ru/viewer.json
+var viewer_default11 = {
+  _review: ["*"],
+  deck: {
+    untitled: "Презентация",
+    references: "Список литературы"
+  },
+  controls: {
+    fullscreen: "Во весь экран",
+    fullscreenTitle: "Во весь экран (F)",
+    overview: "Обзор",
+    overviewTitle: "Обзор слайдов (G)",
+    slides: "Слайды",
+    noSection: "(Без раздела)"
+  },
+  frames: {
+    graph: "График",
+    model: "3D-модель",
+    molecule: "Молекула"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n} страница (фрагменты развёрнуты)",
+      few: "{n} страницы (фрагменты развёрнуты)",
+      many: "{n} страниц (фрагменты развёрнуты)",
+      other: "{n} страницы (фрагменты развёрнуты)"
+    },
+    backgroundHint: "включите «{setting}» в настройках печати",
+    backgroundGraphics: "Фоновая графика",
+    print: "Печать / Сохранить как PDF"
+  },
+  poll: {
+    next: "Далее →",
+    answer: "Ответ: {answer}",
+    answerRange: "Ответьте числом от {min} до {max}",
+    answersWhenClosed: "Ответы появятся после окончания голосования",
+    answerWords: "Ответьте словом или короткой фразой",
+    wordsWhenClosed: "Слова появятся после окончания голосования",
+    waitingForWords: "Ждём слов",
+    askFromPhone: "Задавайте вопросы с телефона во время живого показа",
+    more: "+ ещё {n}",
+    questionsComing: "Вопросы появляются здесь по мере поступления",
+    marketGame: "Рыночная игра: слушатели покупают и продают с телефонов во время живого показа",
+    orders: {
+      one: "Получена {n} заявка",
+      few: "Получено {n} заявки",
+      many: "Получено {n} заявок",
+      other: "Получено {n} заявки"
+    },
+    buyersSellers: "Покупателей: {buyers} · продавцов: {sellers}",
+    marketHow: "Покупатели предлагают цену, продавцы её запрашивают.",
+    units: "{n} ед.",
+    demand: "Спрос (заявки на покупку)",
+    supply: "Предложение (заявки на продажу)",
+    dashed: "Пунктир: истинные ценности и издержки",
+    supplyDemand: "Спрос и предложение",
+    priceLine: "Цена {price}",
+    equilibrium: "Равновесие {price}",
+    answers: {
+      one: "{n} ответ",
+      few: "{n} ответа",
+      many: "{n} ответов",
+      other: "{n} ответа"
+    },
+    average: "среднее {average}",
+    waiting: "Ждут одобрения: {n}",
+    trades: {
+      one: "{n} сделка",
+      few: "{n} сделки",
+      many: "{n} сделок",
+      other: "{n} сделки"
+    },
+    tradesOf: {
+      one: "{n} сделка из {possible} возможных",
+      few: "{n} сделки из {possible} возможных",
+      many: "{n} сделок из {possible} возможных",
+      other: "{n} сделки из {possible} возможных"
+    },
+    gains: "{percent}% возможного выигрыша",
+    price: "цена {price}",
+    noPrice: "цены нет: ни одна заявка на покупку не совпала с заявкой на продажу",
+    median: "медиана {median}",
+    questionsLive: "Вопросы появятся здесь во время живого показа",
+    onceApproved: "после вашего одобрения",
+    marketOpen: "Рынок {state}",
+    marketClosed: "Рынок {state}",
+    ordersLive: "Заявки появятся здесь во время живого показа",
+    votingOpen: "Голосование {state}",
+    winnerNext: "далее покажем победителя",
+    pickAll: "выберите все подходящие",
+    votingClosed: "Голосование {state}",
+    marketOpenWord: "открыт",
+    marketClosedWord: "закрыт",
+    votingOpenWord: "открыто",
+    votingClosedWord: "закрыто",
+    wordsLive: "Слова появятся здесь во время живого показа",
+    ratingsLive: "Оценки появятся здесь во время живого показа",
+    winnerSlideNext: "Далее покажем слайд ответа-победителя",
+    votesLive: "Голоса появятся здесь во время живого показа",
+    severalAllowed: "можно выбрать несколько ответов",
+    fromTo: "от {min} до {max}",
+    clickToGo: "Нажмите на ответ, чтобы перейти к его слайду",
+    answerOnPhone: "Отвечайте с телефона: {link}",
+    scanOrGo: "Отсканируйте или перейдите по адресу",
+    waitingForAnswers: "Ждём ответов"
+  }
+};
+
 // client/src/i18n/viewer.js
-var FILES = { en: viewer_default, es: viewer_default2, zh: viewer_default3, de: viewer_default4, fr: viewer_default5, ja: viewer_default6, pt: viewer_default7, ar: viewer_default8 };
+var FILES = { en: viewer_default, es: viewer_default2, zh: viewer_default3, de: viewer_default4, fr: viewer_default5, ja: viewer_default6, pt: viewer_default7, ar: viewer_default8, nl: viewer_default9, ko: viewer_default10, ru: viewer_default11 };
 var VIEWER_LANGUAGES = Object.keys(FILES);
 function flatten(obj, prefix = "", out = {}) {
   for (const [k, v] of Object.entries(obj || {})) {

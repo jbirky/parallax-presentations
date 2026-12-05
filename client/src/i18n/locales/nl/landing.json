@@ -1,0 +1,605 @@
+{
+  "_review": ["*"],
+  "nav": {
+    "main": "Hoofdmenu",
+    "sections": "Secties",
+    "templates": "Sjablonen",
+    "plugins": "Plug-ins",
+    "tutorials": "Tutorials",
+    "install": "Installeren",
+    "docs": "Documentatie",
+    "support": "Support",
+    "signIn": "Inloggen",
+    "toDark": "Naar donker thema",
+    "toLight": "Naar licht thema"
+  },
+  "sectionLinks": {
+    "features": "Functies",
+    "examples": "Voorbeelden",
+    "compare": "Vergeleken met andere tools",
+    "workflow": "Hoe het werkt",
+    "ai": "AI-agents",
+    "start": "Aanmelden, zelf hosten of downloaden"
+  },
+  "hero": {
+    "eyebrow": "Dia's voor wetenschappelijke presentaties, colleges en technische ideeën",
+    "title": "Maak interactieve dia's over",
+    "words": [
+      "Bayesiaanse statistiek",
+      "kwantummechanica",
+      "genregulatie",
+      "niet-lineaire dynamica",
+      "gradient descent",
+      "fouriertransformaties",
+      "eiwitvouwing",
+      "softwareontwerp",
+      "menselijke biomechanica",
+      "platentektoniek",
+      "organische synthese",
+      "sterevolutie",
+      "klinische studies",
+      "data-analyse"
+    ],
+    "end": ".",
+    "posterAlt": "De eerste dia van een live Parallax-presentatie",
+    "openLive": "Open de live presentatie",
+    "liveDeck": "Een live Parallax-presentatie",
+    "hint": "Live presentatie: sleep een schuifregelaar, klik dan en druk op →"
+  },
+  "tryNoAccount": "Probeer het, zonder account",
+  "getStarted": "Gratis beginnen",
+  "features": {
+    "label": "Wat het anders maakt",
+    "title": "Dia's die werken zoals je onderzoek",
+    "intro": "Je gegevens, je referenties en je code maken deel uit van de presentatie, ze worden er niet in geplakt. Dit alles zit vandaag al in Parallax."
+  },
+  "examples": {
+    "title": "Voorbeelden",
+    "intro": "Elk voorbeeld is een echte Parallax-presentatie. Open het, loop er met de pijltjestoetsen doorheen en sleep alles wat beweegt.",
+    "filter": "Voorbeelden tonen uit",
+    "openLive": "Live openen",
+    "cardLabel": "{title}, {field}: open de live presentatie",
+    "pages": "Voorbeeldpagina's",
+    "previous": "Vorige voorbeelden",
+    "next": "Volgende voorbeelden",
+    "page": "Voorbeeldpagina {n}"
+  },
+  "viewer": {
+    "previous": "Vorig voorbeeld",
+    "next": "Volgend voorbeeld",
+    "deckTitle": "{title}, een live Parallax-presentatie",
+    "madeWith": "Gemaakt met",
+    "keys": "Klik op de dia en druk dan op <k1>→</k1> om verder te gaan en op <k2>←</k2> om terug te gaan.",
+    "ownPage": "De eigen pagina van dit voorbeeld, om te delen",
+    "openEditor": "Openen in de editor",
+    "noAccount": "Opent een kopie die je kunt wijzigen, zonder account. Die blijft bestaan tot je het tabblad sluit.",
+    "signIn": "Log in om je eigen te maken"
+  },
+  "templates": {
+    "title": "Sjablonen",
+    "intro": "Presentaties die klaarstaan om mee te beginnen. Gebruik er een en er opent een kopie in je account, die je zelf kunt aanpassen.",
+    "none": "Nog geen sjablonen. Intussen laten de voorbeelden zien wat Parallax kan.",
+    "loading": "Sjablonen laden…",
+    "filter": "Sjablonen tonen voor",
+    "preview": "Voorbeeld",
+    "cardLabel": "{title}: open het sjabloon",
+    "cardField": ", {field}",
+    "cardTheme": ", in het thema {theme}"
+  },
+  "compare": {
+    "label": "Vergeleken",
+    "title": "Vertrouwde editor, serieuze tools",
+    "intro": "Net zo makkelijk als PowerPoint, met de functies die onderzoekers en ontwikkelaars meestal zelf moeten programmeren.",
+    "feature": "Functie",
+    "tools": [
+      "Parallax",
+      "PowerPoint, Google Slides",
+      "Canva",
+      "Gamma",
+      "LaTeX Beamer",
+      "reveal.js"
+    ],
+    "all": "Alle {count} functies vergelijken",
+    "fewer": "Minder functies",
+    "formatsIntro": "Stap je over van andere software? Parallax kan importeren uit en exporteren naar allerlei formaten:",
+    "imports": "Importeert",
+    "exports": "Exporteert",
+    "importList": [
+      "PowerPoint (.pptx)",
+      "LaTeX Beamer (.tex)",
+      "PDF-pagina's",
+      "matplotlib-figuren (SVG, PDF)",
+      "BibTeX (.bib)",
+      "Gegevens (CSV, TSV, JSON)"
+    ],
+    "exportList": [
+      "PDF",
+      "PowerPoint (.pptx)",
+      "HTML",
+      "Offline HTML",
+      "GitHub Pages"
+    ],
+    "rows": {
+      "visual": {
+        "name": "Visuele editor",
+        "more": [
+          "",
+          "",
+          "",
+          "Op kaarten die het zelf opmaakt",
+          "Je schrijft broncode",
+          "Je schrijft broncode"
+        ]
+      },
+      "collab": {
+        "name": "Samen bewerken",
+        "more": [
+          "Live",
+          "Live",
+          "Live",
+          "Live",
+          "Via Overleaf",
+          ""
+        ]
+      },
+      "ai": {
+        "name": "Samenwerken met AI",
+        "more": [
+          "Claude, ChatGPT en andere MCP-apps bouwen en bewerken live dia's met je",
+          "Copilot in PowerPoint, Gemini in Slides",
+          "Canva AI en Magic Studio, in de app",
+          "Schrijft en herontwerpt een presentatie op basis van een prompt",
+          "Een AI kan de LaTeX-broncode schrijven",
+          "Een AI kan de code schrijven"
+        ]
+      },
+      "byo": {
+        "name": "Je eigen AI-model",
+        "more": [
+          "Elke MCP-app: Claude, ChatGPT of je eigen agent",
+          "Alleen Copilot of Gemini",
+          "Alleen Canva's eigen AI",
+          "Alleen Gamma's eigen AI",
+          "Elke AI kan de LaTeX-broncode schrijven",
+          "Elke AI kan de code schrijven"
+        ]
+      },
+      "latex": {
+        "name": "LaTeX-wiskunde",
+        "more": [
+          "",
+          "In de vergelijkingseditor van PowerPoint",
+          "Via een add-on",
+          "In KaTeX-wiskundeblokken",
+          "",
+          "Met de wiskunde-plug-in"
+        ]
+      },
+      "cite": {
+        "name": "Citaties uit BibTeX",
+        "more": [
+          "Uit BibTeX of Zotero",
+          "",
+          "",
+          "",
+          "",
+          "Niet ingebouwd"
+        ]
+      },
+      "data": {
+        "name": "Grafieken uit live gegevens",
+        "more": [
+          "Volgens een schema",
+          "Uit gekoppelde spreadsheets",
+          "Uit Google Sheets, handmatig geïmporteerd",
+          "Uit Google Sheets, handmatig gesynchroniseerd",
+          "Vast bij het compileren",
+          "Als je het programmeert"
+        ]
+      },
+      "interactive": {
+        "name": "Interactieve grafieken en diagrammen",
+        "more": [
+          "Ingebouwd",
+          "",
+          "",
+          "",
+          "",
+          "Als je het programmeert"
+        ]
+      },
+      "embed": {
+        "name": "HTML of JavaScript insluiten",
+        "more": [
+          "",
+          "",
+          "Insluitingen van ondersteunde sites, niet je eigen code",
+          "Sluit webpagina's in, niet je eigen code",
+          "",
+          ""
+        ]
+      },
+      "git": {
+        "name": "Git-geschiedenis",
+        "more": [
+          "Volledige GitHub-integratie, versiebeheer en publicatie",
+          "",
+          "",
+          "",
+          "Git, handmatig",
+          "Git, handmatig"
+        ]
+      },
+      "open": {
+        "name": "Open source, draait op je eigen server",
+        "more": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  },
+  "workflow": {
+    "label": "Hoe het werkt",
+    "title": "Van overzicht tot presentatie",
+    "more": "Elke stap in de echte editor, in de tutorials"
+  },
+  "ai": {
+    "label": "Met AI",
+    "title": "Bouw een presentatie met een AI-agent",
+    "intro": "Koppel Claude, ChatGPT of andere MCP-apps aan Parallax. De agent maakt samen met je een overzicht van de presentatie, bouwt de dia's terwijl je in de editor meekijkt en controleert ze een voor een. De agent draait in je eigen AI-app; Parallax geeft hem de tools en slaat eerst een versie op, zodat je zijn werk ongedaan kunt maken.",
+    "copyAddress": "het adres",
+    "mcp": {
+      "name": "De MCP-server van je account",
+      "note": "Voeg hem toe als connector en log in met je Parallax-account. Maak voor een script een AI-toegangstoken via het menu onder je avatar en stuur het mee als header.",
+      "link": "AI-toegang"
+    },
+    "link": {
+      "name": "Eén presentatie, in een chat",
+      "note": "Delen › Link voor AI-medewerker… geeft een chatapp één presentatie om samen met je aan te werken, zonder token.",
+      "link": "Links voor AI-medewerkers"
+    },
+    "pluginLabel": "Plug-in",
+    "pluginNote": "Installeer het plug-in-pakket met eigen skills voor het bouwen van Parallax-presentaties.",
+    "installPlugin": "De plug-in installeren",
+    "tutorial": "Lees de tutorial"
+  },
+  "plugin": {
+    "name": "De Parallax-plug-in",
+    "note": "Voor claude.ai, Cowork en Claude Code. Log in met je Parallax-account en Claude weet hoe een presentatie tot stand komt: eerst een overzicht met minuten, een presentatie uit een arXiv-artikel met de figuren ervan, een beoordeling van een hele presentatie.",
+    "link": "De plug-in op GitHub",
+    "copyCommands": "de opdrachten"
+  },
+  "copyLabel": "{what} kopiëren",
+  "install": {
+    "label": "Desktopapp",
+    "title": "Installeer Parallax op",
+    "titleWords": "je computer",
+    "intro": "Installeer de losse app op macOS, Windows of Linux. Gratis en open source, zonder account, om offline te bewerken.",
+    "pluginLabel": "AI-agents",
+    "pluginTitle": "Voeg Parallax toe aan",
+    "pluginIntro": "De Parallax-plug-in geeft Claude de tools om je dia's te bouwen en te controleren. Andere AI-apps koppel je op een andere manier: zie <link>AI-agents</link>."
+  },
+  "plans": {
+    "title": "Aanmelden, zelf hosten of downloaden",
+    "intro": "Maak een account aan op onze servers, of host Parallax gratis op je eigen server. Voor online presentaties en samen bewerken.",
+    "free": {
+      "name": "Free",
+      "note": "Om te proberen, en voor altijd",
+      "cta": "Gratis beginnen",
+      "items": [
+        "5 bewerkbare presentaties; oudere alleen-lezen",
+        "250 MB opslag",
+        "1 live dataset, dagelijks bijgewerkt",
+        "1 medewerker per presentatie"
+      ]
+    },
+    "pro": {
+      "name": "Pro",
+      "note": "per maand, of $8 bij jaarlijkse betaling. Studenten en docenten: $5, of $4 per jaar",
+      "items": [
+        "Onbeperkt presentaties",
+        "10 GB opslag",
+        "25 live datasets, elk uur bijgewerkt",
+        "Onbeperkt medewerkers"
+      ]
+    },
+    "team": {
+      "name": "Team",
+      "note": "per plaats per maand, vanaf 3 plaatsen, minder bij jaarlijkse betaling",
+      "items": [
+        "Onbeperkt presentaties",
+        "Gedeelde mappen en rollen",
+        "25 GB per plaats, gedeeld",
+        "100 live datasets, gedeeld",
+        "Onbeperkt medewerkers",
+        "Thema's, lettertypen, gegevens en sjablonen van het team"
+      ]
+    },
+    "institution": {
+      "name": "Institution",
+      "price": "Op maat",
+      "note": "Een jaarlicentie voor een afdeling of campus",
+      "cta": "Neem contact op",
+      "mailSubject": "Parallax voor een instelling",
+      "items": [
+        "Single sign-on, domeinkoppeling",
+        "Auditlog",
+        "Facturen en inkooporders",
+        "Opslag en gegevens op maat",
+        "Supportovereenkomst"
+      ]
+    },
+    "tryWithout": "of probeer het zonder account",
+    "selfHostLabel": "Zelf gehost · gratis en onbeperkt",
+    "selfHostNote": "Draait met Docker op je eigen server, zonder account en met je presentaties op je eigen machine.",
+    "selfHostGuide": "Handleiding voor zelf hosten",
+    "desktopLabel": "Desktopapp · gratis en open source",
+    "desktopNote": "De losse app voor macOS, Windows en Linux, zonder account, om offline te bewerken.",
+    "installApp": "De app installeren",
+    "payingQuestions": "Vragen over betalen"
+  },
+  "cta": {
+    "eyebrow": "Probeer het",
+    "title": "Dia's die",
+    "titleWords": "je perspectief veranderen",
+    "intro": "Maak je volgende presentatie in Parallax. Gratis om te beginnen, geen creditcard nodig."
+  },
+  "footer": {
+    "tagline": "Dia's die je perspectief veranderen.",
+    "beta": "Parallax is in bèta, dus functies kunnen veranderen. Laat ons weten wat er misgaat en wat je graag zou willen.",
+    "product": "Product",
+    "pricing": "Prijzen",
+    "project": "Project",
+    "license": "Licentie, AGPL-3.0",
+    "privacy": "Privacy",
+    "support": "Support",
+    "fine": "© 2026 Jess Birky. Gelicentieerd onder AGPL-3.0."
+  },
+  "showcase": {
+    "data": {
+      "name": "Live gegevens",
+      "short": "Grafieken die bijwerken vanuit de bron",
+      "title": "Grafieken die het archief bijhouden",
+      "lede": "Koppel een dataset aan een TAP-query, een CSV- of JSON-bestand op het web, of een upload. Parallax haalt de gegevens volgens een schema op en bewaart een versie telkens als ze veranderen. Elke grafiek die ze plot, wordt bijgewerkt, en de dia laat zien hoe actueel de gegevens zijn.",
+      "codeName": "Dataset: exoplanets",
+      "facts": [
+        [
+          "Bron",
+          "NASA Exoplanet Archive"
+        ],
+        [
+          "Bijwerken",
+          "Dagelijks"
+        ],
+        [
+          "Getoond",
+          "De gegevens van de dag waarop je de presentatie opent"
+        ]
+      ],
+      "deckTitle": "Exoplaneten naar omlooptijd en massa, een live Parallax-presentatie",
+      "caption": "Live: de datum onderaan hoort bij de gegevens van vandaag",
+      "links": [
+        "Live datasets",
+        "De eigen pagina van deze presentatie"
+      ]
+    },
+    "cite": {
+      "name": "BibTeX-citaties",
+      "short": "Automatisch genummerd, met een referentiedia",
+      "title": "Citeer uit je .bib-bestand. De nummering regelt zichzelf.",
+      "lede": "Importeer een .bib-bestand of je Zotero-bibliotheek en citeer vanuit de editor. Parallax nummert citaties in de volgorde waarin je ze presenteert en maakt de referentiedia. Verplaats een dia en de nummers volgen; importeer hetzelfde artikel twee keer en het wordt één keer vermeld.",
+      "codeKind": "BibTeX importeren",
+      "deckTitle": "Genummerde citaties op een dia, een live Parallax-presentatie",
+      "caption": "Live: klik op de dia en druk dan op → voor de referenties",
+      "links": [
+        "Citaties en bibliografie",
+        "Openen in de editor"
+      ]
+    },
+    "figures": {
+      "name": "matplotlib-figuren",
+      "short": "Je plots, laag voor laag",
+      "title": "Je matplotlib-figuren, laag voor laag",
+      "lede": "Zet een figuur die je vanuit matplotlib als PDF of SVG hebt opgeslagen op een dia. Klik er met de rechtermuisknop op en kies Lagen van figuur bewerken…: Parallax vindt elke reeks, de foutbalken en het legenda-item ervan, in elk paneel, en jij kiest bij welke stap elk ervan verschijnt. De figuur blijft precies zoals matplotlib hem tekende, of wordt een Parallax-grafiek van de gegevens.",
+      "facts": [
+        [
+          "1. Neerzetten",
+          "decay.svg op een dia"
+        ],
+        [
+          "2. Rechtsklikken",
+          "Lagen van figuur bewerken…"
+        ],
+        [
+          "3. Stappen",
+          "Het model bij 1, de metingen bij 2"
+        ]
+      ],
+      "deckTitle": "Een matplotlib-figuur die laag voor laag verschijnt, een live Parallax-presentatie",
+      "caption": "Live: klik op de dia en druk dan op → voor elke laag",
+      "links": [
+        "Een matplotlib-figuur importeren",
+        "Openen in de editor"
+      ]
+    },
+    "code": {
+      "name": "Je eigen code",
+      "short": "HTML, JavaScript en p5.js op een dia",
+      "title": "Als je het kunt programmeren, kan het op een dia",
+      "lede": "Plak HTML, JavaScript of een p5.js-sketch op een dia en het draait daar, in de editor en tijdens het presenteren, afgeschermd van de rest van de pagina. Je code kan de datasets van de presentatie lezen met <code>parallax.datasets.query()</code>.",
+      "codeName": "HTML-element: het script",
+      "deckTitle": "Een diffusiesketch die op een dia draait, een live Parallax-presentatie",
+      "caption": "Live: de wandelaars zijn bij elke keer laden nieuw",
+      "links": [
+        "HTML-insluitingen en p5.js",
+        "Openen in de editor"
+      ]
+    },
+    "plugins": {
+      "name": "Plug-ins",
+      "short": "Bouw een element één keer, gebruik het overal",
+      "title": "Verpak een element één keer en gebruik het in elke presentatie",
+      "lede": "Een plug-in is een GitHub-repository met een manifest en een afgeschermde pagina. Begin met het sjabloon, dat je plug-in toetst aan de regels van Parallax, tag een release en dien hem in. Na beoordeling staat hij voor iedereen in de plug-in-galerij.",
+      "codeKind": "Manifest",
+      "exoName": "Exoplanetenplot",
+      "exoNote": "Elke bekende exoplaneet naar omlooptijd en massa, uit het NASA Exoplanet Archive, met het zonnestelsel gemarkeerd.",
+      "templateName": "Plug-in-sjabloon",
+      "templateNote": "Een werkend slingerelement om mee te beginnen. <code>npm run check</code> toetst de regels van Parallax voordat je indient.",
+      "templateRepo": "GitHub-sjabloon",
+      "facts": [
+        [
+          "1. Sjabloon",
+          "Gebruik het sjabloon op GitHub"
+        ],
+        [
+          "2. Release",
+          "Tag een versie, zoals v1.0.0"
+        ],
+        [
+          "3. Indienen",
+          "Beoordeeld, dan in de galerij"
+        ]
+      ],
+      "links": [
+        "Bekijk de plug-in-galerij",
+        "Een plug-in schrijven"
+      ]
+    },
+    "git": {
+      "name": "GitHub",
+      "short": "Versiegeschiedenis en hosting met Pages",
+      "title": "Bewaar elke versie van je presentatie op GitHub",
+      "lede": "Push een presentatie naar een GitHub-repository. Elke push is een commit met een zelfstandige <code>presentation.html</code>, de <code>presentation.json</code> die je opnieuw kunt importeren, en de figuren. Zet GitHub Pages aan en elke presentatie heeft een adres dat in elke browser opent.",
+      "repoLabel": "Wat een repository bevat na twee pushes",
+      "repoBar": "Wat een push maakt",
+      "repo": [
+        "Een index van je presentaties, actueel gehouden",
+        "Dia met de rotatiecurve toevoegen",
+        "Opent in elke browser",
+        "Importeer het in Parallax",
+        "Figuren en media",
+        "Eerste versie"
+      ],
+      "facts": [
+        [
+          "Pushen",
+          "Sync › GitHub…, een commitbericht, Push"
+        ],
+        [
+          "Geschiedenis",
+          "Elke push is een commit waarnaar je terug kunt"
+        ],
+        [
+          "Hosten",
+          "you.github.io/talks/dark-matter-seminar/presentation.html"
+        ]
+      ],
+      "links": [
+        "Exporteren en GitHub"
+      ]
+    },
+    "ai": {
+      "name": "AI-medewerkers",
+      "short": "Claude of ChatGPT bewerkt naast je",
+      "title": "Haal Claude of ChatGPT in je presentatie",
+      "lede": "Maak een link voor één presentatie en voeg die toe aan je AI-chatapp. De AI leest de dia's, voegt ze toe en wijzigt ze terwijl je meekijkt, en verschijnt in de editor naast de mensen die eraan werken. De AI kan de eigen dia's bekijken om ze te controleren, en voor elke sessie wordt een versie opgeslagen, dus een sessie ongedaan maken kost één klik.",
+      "chatLabel": "Een gesprek in een AI-chatapp",
+      "you1": "Voeg een dia toe met een interactieve JSXGraph-plot van y = a sin(bx), met schuifregelaars voor a en b.",
+      "bot1": "Dia 5 toegevoegd, ‘Een sinusgolf die je kunt afstemmen’, met de plot als HTML-element: een JSXGraph-bord met schuifregelaars voor a en b. Ik heb hem bekeken en de curve en de schuifregelaars passen.",
+      "you2": "Markeer nu waar hij nul snijdt.",
+      "editorBar": "Editor · dia 5",
+      "aiName": "Claude (AI)",
+      "deckTitle": "Een interactieve JSXGraph-plot die de AI maakte, een live Parallax-presentatie",
+      "caption": "Live: sleep de schuifregelaars voor a en b",
+      "links": [
+        "Links voor AI-medewerkers",
+        "AI-agents in Claude Code",
+        "Werkt met Claude, ChatGPT en andere apps die met MCP-servers verbinden"
+      ]
+    },
+    "tabs": "Functies",
+    "new": "Nieuw"
+  },
+  "steps": {
+    "plan": {
+      "title": "Plannen",
+      "text": "Zet in een overzicht per dia je notities en het aantal minuten. De notities blijven in het overzicht en veranderen nooit een dia.",
+      "tool": "Overzicht",
+      "headTitle": "Plan de presentatie voordat je hem bouwt",
+      "intro": "Schakel boven in het linkerpaneel van Dia's naar Overzicht. Elke dia is een regel met de titel, je notities eronder en het aantal minuten; het overzicht telt ze op en zet ze af tegen de lengte van de presentatie. De notities zijn alleen voor jou: ze veranderen nooit een dia en zijn niet zichtbaar als je presenteert. Probeer het: wijzig de minuten, of typ een notitie en druk op Enter voor een volgende."
+    },
+    "build": {
+      "title": "Bouwen",
+      "text": "Plaats tekst, figuren en live elementen in een visuele editor. Wiskunde is LaTeX; referenties komen uit je citaties.",
+      "tool": "Editor",
+      "headTitle": "Een visuele editor die LaTeX spreekt",
+      "intro": "Zet tekst, figuren, vergelijkingen, grafieken en diagrammen op een dia en sleep ze op hun plek. Wiskunde typ je in LaTeX en wordt gezet terwijl je typt. Importeer je BibTeX- of Zotero-bibliotheek, citeer eruit, en de citaties worden genummerd en de referentiedia wordt voor je gemaakt. Probeer het: sleep de vakken, wijzig de LaTeX, citeer een artikel."
+    },
+    "rehearse": {
+      "title": "Oefenen",
+      "text": "Presentatie oefenen meet de tijd van elke dia tegen je planning en laat zien waar je uitloopt.",
+      "tool": "Presentatie oefenen",
+      "headTitle": "Meet elke dia tegen je planning",
+      "intro": "Kies Presenteren ▾ › Presentatie oefenen en je presentatie opent met een timer: de tijd van de dia tegen de geplande minuten, de tijd van de presentatie tegen de lengte, en of je voor of achter loopt op de planning. Rond af om de oefenronde dia voor dia te zien en plan daarmee de volgende."
+    },
+    "present": {
+      "title": "Presenteren",
+      "text": "Notities, tekenen op dia's en een live link die je publiek op het eigen scherm kan volgen.",
+      "tool": "Presentatieweergave",
+      "headTitle": "Presenteer met je notities, een pen en een link voor de zaal",
+      "intro": "Presenteren opent de presentatie in een eigen venster. Druk op <kbd>S</kbd> voor de presentatieweergave: je notities, een timer en de volgende dia. Druk op <kbd>D</kbd> om te tekenen met een pen, een markeerstift of een laseraanwijzer; de inkt blijft op de dia en elke keer dat je presenteert, heeft zijn eigen inkt. Presenteren ▾ › Live presenteren geeft je een link: het publiek komt binnen op jouw dia en kan terugkijken naar alles wat je hebt getoond, maar niet vooruitkijken. Probeer het: teken op de dia, ga dan verder en kijk naar de telefoon."
+    },
+    "share": {
+      "title": "Delen",
+      "text": "Stuur een link, exporteer naar PDF of PowerPoint, of push naar GitHub en host op GitHub Pages.",
+      "tool": "Delen en publiceren",
+      "headTitle": "Deel het als link, bestand of website",
+      "intro": "Een deellink opent de presentatie in elke browser, zonder iets te installeren, en gaat uit wanneer jij dat wilt. Bestand › Exporteren slaat een PDF, een PowerPoint-bestand of HTML op die offline werkt. Sync › GitHub… pusht de presentatie naar een repository, elke push een commit, en GitHub Pages geeft hem een eigen adres."
+    },
+    "label": "De stappen van een presentatie"
+  },
+  "installSteps": {
+    "distros": {
+      "apt": {
+        "label": "Ubuntu, Debian",
+        "note": "Ubuntu 22.04, Debian 12 en later, en Linux Mint."
+      },
+      "dnf": {
+        "label": "Fedora, RHEL",
+        "note": "dnf vraagt je bij de eerste installatie de sleutel van Parallax Packages te vertrouwen."
+      },
+      "zypper": {
+        "label": "openSUSE",
+        "note": "zypper vraagt je bij de eerste installatie de sleutel van Parallax Packages te vertrouwen."
+      },
+      "appimage": {
+        "label": "Arch, overige"
+      }
+    },
+    "copyCommands": "Opdrachten kopiëren",
+    "showFor": "Stappen tonen voor",
+    "mac": [
+      "Download <code>Parallax-…-arm64.dmg</code> van de nieuwste release op GitHub. Het is voor Macs met Apple silicon (M1 en later).",
+      "Open het en sleep Parallax naar Apps.",
+      "De app is nog niet ondertekend met een Apple Developer ID, dus de eerste keer dat je hem opent, meldt macOS dat het hem niet op malware kan controleren. Klik op <b>Gereed</b>, open <b2>Systeeminstellingen › Privacy en beveiliging</b2> en klik op <b3>Open toch</b3> bij de melding over Parallax. Daarna opent hij normaal."
+    ],
+    "downloadMac": "Downloaden voor macOS",
+    "downloadWindows": "Downloaden voor Windows",
+    "downloadAppImage": "AppImage downloaden",
+    "windows": [
+      "Download <code>Parallax.Setup.….exe</code> van de nieuwste release op GitHub.",
+      "Voer het installatieprogramma uit. Het is nog niet ondertekend met een certificaat voor codeondertekening, dus als SmartScreen meldt dat het de app niet herkent, klik je op <b>Meer informatie</b> en dan op <b2>Toch uitvoeren</b2>."
+    ],
+    "yourDistro": "Je distributie",
+    "appimage": "Hiervoor is nog geen pakket. Download <code>Parallax-…-x86_64.AppImage</code> van de nieuwste release op GitHub en voer het uit:",
+    "appimageNote": "Installeer op Arch eerst FUSE 2: <code>sudo pacman -S fuse2</code>. Op Ubuntu 24.04 en later kan de AppImage niet starten, dus gebruik daar het Ubuntu-pakket.",
+    "updates": "Zo geïnstalleerd wordt Parallax bijgewerkt samen met de rest van je systeem.",
+    "foot": "De app draait de editor op je computer, zonder account, en bewaart je presentaties daar.",
+    "guide": "De installatiehandleiding"
+  }
+}

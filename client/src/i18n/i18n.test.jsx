@@ -46,15 +46,15 @@ describe('choosing the language', () => {
   it('matches tags by their base language', () => {
     expect(matchLocale('es-MX')).toBe('es')
     expect(matchLocale('zh-Hans-CN')).toBe('zh')
-    expect(matchLocale('ko')).toBeNull()
+    expect(matchLocale('sv')).toBeNull()
     expect(matchLocale(undefined)).toBeNull()
   })
 
   it('takes the address first, then the saved choice, then the browser, then English', () => {
     expect(resolveLocale({ search: '?lang=zh', stored: 'es', languages: ['en'] })).toEqual({ locale: 'zh', fromUrl: true })
     expect(resolveLocale({ search: '?lang=xx', stored: 'es', languages: ['zh'] })).toEqual({ locale: 'es', fromUrl: false })
-    expect(resolveLocale({ search: '', stored: null, languages: ['ko-KR', 'es-AR'] })).toEqual({ locale: 'es', fromUrl: false })
-    expect(resolveLocale({ search: '', stored: null, languages: ['ko'] })).toEqual({ locale: 'en', fromUrl: false })
+    expect(resolveLocale({ search: '', stored: null, languages: ['sv-SE', 'es-AR'] })).toEqual({ locale: 'es', fromUrl: false })
+    expect(resolveLocale({ search: '', stored: null, languages: ['sv'] })).toEqual({ locale: 'en', fromUrl: false })
   })
 })
 

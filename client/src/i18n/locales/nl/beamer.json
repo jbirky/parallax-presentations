@@ -1,0 +1,121 @@
+{
+  "_review": ["*"],
+  "titleInsert": "Dia's uit LaTeX Beamer",
+  "titleNew": "Nieuwe presentatie uit LaTeX Beamer",
+  "intro": "Frames worden dia's die je kunt bewerken: tekst, wiskunde, lijsten, figuren, tabellen, stappen en notities.",
+  "help": "Hoe Beamer wordt overgenomen",
+  "close": "Sluiten",
+  "defaultTitle": "Beamer-presentatie",
+  "thumb": {
+    "latexTable": "LaTeX-tabel",
+    "stepByStep": "Stap voor stap getoond",
+    "steps": {
+      "one": "{count} stap",
+      "other": "{count} stappen"
+    }
+  },
+  "errors": {
+    "source": "Kan deze broncode niet lezen: {error}",
+    "files": "Kan die bestanden niet lezen: {error}",
+    "upload": "Een figuur is niet geüpload",
+    "generic": "Er is iets misgegaan",
+    "layout": "Kan de dia's niet opmaken: {error}"
+  },
+  "busy": {
+    "uploading": "Figuren uploaden ({n} van {total})…",
+    "making": "Presentatie maken…",
+    "adding": "Dia's toevoegen…",
+    "readingFigures": "Figuren lezen…"
+  },
+  "files": {
+    "drop": "Zet hier een <code>.tex</code>, een project-<code>.zip</code> (zoals Overleaf het downloadt), <code>.bib</code>-bestanden of figuren neer.",
+    "figures": {
+      "one": "{count} figuur",
+      "other": "{count} figuren"
+    },
+    "choose": "Bestanden kiezen"
+  },
+  "source": {
+    "label": "Beamer-broncode",
+    "placeholder": "Typ of plak Beamer-broncode: een heel document of alleen enkele frames.",
+    "example": "Begin met een voorbeeld"
+  },
+  "options": {
+    "look": "Uiterlijk",
+    "light": "Licht",
+    "dark": "Donker",
+    "steps": "Stappen",
+    "stepsTitle": "\\pause en overlays zoals <2->",
+    "buildUp": "Elke dia opbouwen",
+    "slidePerStep": "Een dia per stap",
+    "finalOnly": "Alleen laatste stap",
+    "size": "Formaat",
+    "asSource": "Zoals de bron",
+    "asSourceRatio": "Zoals de bron ({ratio})",
+    "selectAll": "Alles selecteren",
+    "selectNone": "Niets selecteren"
+  },
+  "notes": {
+    "title": "Opmerkingen",
+    "missingCount": {
+      "one": "{count} figuur niet gevonden",
+      "other": "{count} figuren niet gevonden"
+    },
+    "unlinkedCount": {
+      "one": "{count} citatie zonder vermelding",
+      "other": "{count} citaties zonder vermelding"
+    },
+    "crowdedCount": {
+      "one": "{count} overvol frame",
+      "other": "{count} overvolle frames"
+    },
+    "warningCount": {
+      "one": "{count} opmerking",
+      "other": "{count} opmerkingen"
+    },
+    "missing": "Niet gevonden: {list}. Zet de figuren hier neer, of de .zip van het project; tot dan worden ze als vakken getoond.",
+    "unreadable": "Kan niet worden getoond: {list}.",
+    "unreadableEps": "Kan niet worden getoond: {list} (EPS-figuren moeten eerst naar PDF of PNG worden omgezet).",
+    "unlinked": "Citaties waarvan de sleutels in geen enkel meegegeven .bib-bestand staan, worden als [key] getoond. Zet het .bib-bestand neer om ze aan de bibliografie te koppelen.",
+    "crowded": {
+      "one": "Frame {list} loopt na verkleinen nog steeds over; controleer het na het importeren.",
+      "other": "Frames {list} lopen na verkleinen nog steeds over; controleer ze na het importeren."
+    },
+    "frames": {
+      "one": "(frame {list})",
+      "other": "(frames {list})"
+    }
+  },
+  "preview": {
+    "empty1": "De dia's verschijnen hier terwijl je typt.",
+    "empty2": "Elk frame wordt een dia, of een dia per stap als je dat kiest.",
+    "noFrames": "Nog geen frames: frames zijn <code>{code}</code>.",
+    "titlePage": "Titelpagina",
+    "untitled": "Naamloos",
+    "slides": {
+      "one": "{count} dia",
+      "other": "{count} dia's"
+    }
+  },
+  "footer": {
+    "frames": {
+      "one": "{chosen} van {count} frame",
+      "other": "{chosen} van {count} frames"
+    },
+    "slides": {
+      "one": "{count} dia",
+      "other": "{count} dia's"
+    },
+    "references": {
+      "one": "{count} referentie in de .bib",
+      "other": "{count} referenties in de .bib"
+    },
+    "cancel": "Annuleren",
+    "create": "Presentatie maken",
+    "addNone": "Dia's toevoegen",
+    "add": {
+      "one": "{count} dia toevoegen",
+      "other": "{count} dia's toevoegen"
+    }
+  }
+}

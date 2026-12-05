@@ -43,6 +43,9 @@ export const LANGUAGES = [
   { code: 'pt', name: 'Português', beta: true },
   // Written right to left: the page's dir follows (the slides keep their own)
   { code: 'ar', name: 'العربية', beta: true, dir: 'rtl' },
+  { code: 'nl', name: 'Nederlands', beta: true },
+  { code: 'ko', name: '한국어', beta: true },
+  { code: 'ru', name: 'Русский', beta: true },
 ]
 // A language's writing direction, for the page's dir
 export const dirOf = code => LANGUAGES.find(l => l.code === code)?.dir || 'ltr'
@@ -235,6 +238,16 @@ export function I18nProvider({ children, initial }) {
     const t = (key, vars) => translate(active, key, vars)
     return { locale, t, setLocale, ready }
   }, [locale, loaded, setLocale])
+
+  // Capture builds only (scripts/tutorials/vite.capture.mjs defines
+  // VITE_CAPTURE; other builds drop this): the tutorials' screenshots switch
+  // the language in place, with no reload, by window.__parallaxLocale(code),
+  // and wait for <html data-i18n-ready="<code>">, set once its words show
+  useEffect(() => {
+    if (!import.meta.env.VITE_CAPTURE) return
+    window.__parallaxLocale = code => setLocale(code, { remember: false })
+    if (loaded === locale) document.documentElement.dataset.i18nReady = locale
+  }, [setLocale, loaded, locale])
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }

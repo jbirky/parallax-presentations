@@ -1,0 +1,13 @@
+{
+  "_review": ["*"],
+  "loadingDocs": "Documentatie laden...",
+  "loading": "Laden...",
+  "failed": "Kan de documentatie niet laden.",
+  "notFound": "# Niet gevonden\n\nDeze documentatiepagina kon niet worden geladen.",
+  "search": "Zoek in de documentatie",
+  "clearSearch": "Zoekopdracht wissen",
+  "results": "Zoekresultaten",
+  "searching": "Zoeken…",
+  "noMatch": "Niets in de documentatie komt overeen met ‘{query}’.",
+  "untranslated": "Deze pagina is nog niet vertaald en wordt daarom in het Engels getoond."
+}

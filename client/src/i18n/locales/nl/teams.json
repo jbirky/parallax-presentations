@@ -1,0 +1,110 @@
+{
+  "_review": ["*"],
+  "title": "Teams",
+  "close": "Sluiten",
+  "loading": "Laden…",
+  "notForSale": "Teams zijn nog niet te koop.",
+  "cancel": "Annuleren",
+  "continueToPayment": "Doorgaan naar betalen",
+  "roles": {
+    "owner": "Eigenaar",
+    "admin": "Beheerder",
+    "member": "Lid",
+    "viewer": "Kijker"
+  },
+  "roleHints": {
+    "admin": "Nodigt mensen uit en beheert het team",
+    "member": "Neemt een plaats in",
+    "viewer": "Neemt geen plaats in"
+  },
+  "status": {
+    "past_due": "De laatste betaling voor dit team is mislukt. Alles blijft werken terwijl de betaling opnieuw wordt geprobeerd.",
+    "lapsed": "Het abonnement van dit team is beëindigd."
+  },
+  "price": {
+    "billed": "Facturering",
+    "yearly": "Jaarlijks: {price}",
+    "monthly": "Maandelijks: {price}",
+    "forSeats": "({price} voor {seats})"
+  },
+  "create": {
+    "title": "Een team maken",
+    "intro": "Een team deelt presentaties, mappen en {plan}-opslag. De eigenaar, beheerders en leden nemen elk een plaats in; kijkers niet. Je betaalt op de pagina van Stripe en kunt het aantal plaatsen later wijzigen.",
+    "name": "Teamnaam",
+    "namePlaceholder": "Exoplanetenlab",
+    "seats": "Plaatsen (minstens {count})",
+    "opening": "Afrekenen openen…",
+    "button": "Team maken"
+  },
+  "billing": {
+    "title": "Facturering",
+    "seatsPaid": "Betaalde plaatsen",
+    "changeSeats": "Plaatsen wijzigen",
+    "manage": "Facturering beheren",
+    "difference": "Stripe rekent het verschil voor de rest van deze factuurperiode af of crediteert het.",
+    "portalNote": "Facturen, de betaalmethode en opzeggen staan op de factuurpagina van Stripe.",
+    "updatePayment": "Betaalmethode bijwerken",
+    "seats": "Plaatsen",
+    "lapsed": "Betaal opnieuw voor het team om de presentaties ervan te bewerken.",
+    "notStripe": "Dit team wordt niet via Stripe betaald.",
+    "pay": "Betalen voor dit team"
+  },
+  "invite": {
+    "role": "Rol",
+    "roleOption": "{role}: {hint}",
+    "lasts": "Geldig",
+    "days": "{count} dagen",
+    "never": "Verloopt niet",
+    "emailPlaceholder": "Hun e-mailadres, om de link te sturen",
+    "onlyEmailPlaceholder": "Alleen voor dit e-mailadres (optioneel)",
+    "emailLabel": "E-mailadres om de uitnodiging naar te sturen",
+    "onlyEmailLabel": "Alleen voor dit e-mailadres",
+    "send": "Uitnodiging sturen",
+    "make": "Link maken",
+    "newLink": "Nieuwe uitnodigingslink",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
+    "emailed": "Uitnodiging gemaild naar {email}, met deze link, die alleen voor dat adres werkt. Je kunt hem ook nu kopiëren; hij wordt niet opnieuw getoond.",
+    "notEmailed": "De uitnodiging is niet gemaild: {error} ",
+    "copyFor": "Kopieer de link nu en stuur hem naar {email}: hij werkt alleen voor dat adres en wordt niet opnieuw getoond.",
+    "copyNow": "Kopieer hem nu: de link wordt niet opnieuw getoond. Stuur hem naar de mensen die je uitnodigt."
+  },
+  "detail": {
+    "allTeams": "Alle teams",
+    "teamName": "Teamnaam",
+    "rename": "Naam wijzigen",
+    "seatsUsed": "{used} van {seats} plaatsen in gebruik.",
+    "youAre": {
+      "owner": "Je bent eigenaar.",
+      "admin": "Je bent beheerder.",
+      "member": "Je bent lid.",
+      "viewer": "Je bent kijker."
+    },
+    "seatRule": "Eigenaren, beheerders en leden nemen elk een plaats in; kijkers niet.",
+    "members": "Leden",
+    "you": "{name} (jij)",
+    "roleOf": "Rol van {name}",
+    "handTo": "Team overdragen aan {name}",
+    "handConfirm": "{team} overdragen aan {name}? Die persoon wordt eigenaar en jij wordt beheerder.",
+    "remove": "{name} verwijderen",
+    "removeConfirm": "{name} uit {team} verwijderen?",
+    "invites": "Uitnodigingslinks",
+    "invitesEmail": "Voeg iemands e-mailadres toe om een uitnodiging te sturen: de link werkt dan alleen voor dat adres. Zonder e-mailadres wordt iedereen die is ingelogd en de link opent lid met die rol, tot de link verloopt of je hem intrekt.",
+    "invitesNoEmail": "Iedereen die is ingelogd en een link opent, wordt lid met de rol van die link, tot hij verloopt of je hem intrekt. Beperk een link tot één e-mailadres om hem voor één persoon te houden.",
+    "link": "{role}-link …{hint}",
+    "onlyEmail": "alleen {email}",
+    "anyone": "iedereen met de link",
+    "neverExpires": "verloopt nooit",
+    "expires": "verloopt {date}",
+    "revoke": "Intrekken",
+    "leave": "Team verlaten",
+    "leaveConfirm": "{team} verlaten? Je hebt een nieuwe uitnodiging nodig om terug te komen."
+  },
+  "list": {
+    "people": {
+      "one": "{count} persoon",
+      "other": "{count} personen"
+    },
+    "none": "Je zit niet in een team. Open een uitnodigingslink van de eigenaar of een beheerder om lid te worden."
+  }
+}

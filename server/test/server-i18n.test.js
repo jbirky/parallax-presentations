@@ -10,7 +10,7 @@ test('serverT translates, fills placeholders and falls back to English', () => {
   assert.equal(serverT('en', 'email.signIn.subject', { code: '123456' }), '123456 is your Parallax sign-in code')
   assert.match(serverT('es', 'email.signIn.subject', { code: '123456' }), /^123456 es tu código/)
   assert.match(serverT('es-MX', 'email.signIn.body', { code: '1' }), /código/)
-  assert.equal(serverT('ko', 'email.signIn.subject', { code: '9' }), '9 is your Parallax sign-in code')
+  assert.equal(serverT('sv', 'email.signIn.subject', { code: '9' }), '9 is your Parallax sign-in code')
   assert.equal(serverT('es', 'email.nope'), 'email.nope')
 })
 
@@ -22,9 +22,9 @@ test('formatDay writes the date as the language does', () => {
 
 test('requestLocale reads the cookie, then Accept-Language', () => {
   assert.equal(requestLocale({ cookie: 'a=1; parallax_locale=zh', 'accept-language': 'es' }), 'zh')
-  assert.equal(requestLocale({ 'accept-language': 'ko;q=0.9, pt-BR;q=0.8, en;q=0.5' }), 'pt')
+  assert.equal(requestLocale({ 'accept-language': 'sv;q=0.9, pt-BR;q=0.8, en;q=0.5' }), 'pt')
   assert.equal(requestLocale(new Headers({ 'accept-language': 'fr-CA' })), 'fr')
-  assert.equal(requestLocale({ 'accept-language': 'ko' }), null)
+  assert.equal(requestLocale({ 'accept-language': 'sv' }), null)
   assert.equal(requestLocale(undefined), null)
 })
 

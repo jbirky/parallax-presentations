@@ -1,0 +1,91 @@
+{
+  "_review": ["*"],
+  "askNewLink": "링크를 보낸 사람에게 새 링크를 요청하세요.",
+  "toPresentations": "내 프레젠테이션으로 이동",
+  "openingInvitation": "초대를 여는 중…",
+  "notNow": "나중에",
+  "teamJoin": {
+    "already": {
+      "owner": "이미 {team}의 소유자입니다.",
+      "admin": "이미 {team}의 관리자입니다.",
+      "member": "이미 {team}의 멤버입니다.",
+      "viewer": "이미 {team}의 뷰어입니다."
+    },
+    "openTeam": "팀 열기",
+    "invitedBy": {
+      "owner": "{name}님이 {team}에 소유자로 초대했습니다",
+      "admin": "{name}님이 {team}에 관리자로 초대했습니다",
+      "member": "{name}님이 {team}에 멤버로 초대했습니다",
+      "viewer": "{name}님이 {team}에 뷰어로 초대했습니다"
+    },
+    "invited": {
+      "owner": "{team}에 소유자로 초대되었습니다",
+      "admin": "{team}에 관리자로 초대되었습니다",
+      "member": "{team}에 멤버로 초대되었습니다",
+      "viewer": "{team}에 뷰어로 초대되었습니다"
+    },
+    "seatsFull": "{team}의 좌석이 모두 찼습니다. 팀 소유자에게 좌석 추가를 요청한 뒤 이 링크를 다시 여세요.",
+    "roleNotes": {
+      "admin": "관리자는 사람을 초대하고 역할을 변경할 수 있습니다.",
+      "member": "팀 좌석 하나를 사용하게 됩니다.",
+      "viewer": "뷰어는 팀 좌석을 사용하지 않습니다."
+    },
+    "joining": "참여하는 중…",
+    "join": "팀 참여"
+  },
+  "invite": {
+    "alreadyEdit": "이미 “{title}”을(를) 편집할 수 있습니다",
+    "invitedEdit": "{name}님이 “{title}” 편집에 초대했습니다",
+    "untitled": "제목 없음",
+    "canChange": "프레젠테이션을 변경하고 파일을 업로드할 수 있으며, 대시보드의 '나와 공유됨'에 표시됩니다.",
+    "welcomeMonth": "Parallax에 오신 것을 환영합니다. 수락하면 Pro를 한 달 무료로 사용할 수 있습니다.",
+    "welcomeDays": "Parallax에 오신 것을 환영합니다. 수락하면 Pro를 {count}일 무료로 사용할 수 있습니다.",
+    "opening": "여는 중…",
+    "open": "프레젠테이션 열기",
+    "accept": "수락하고 열기"
+  },
+  "consent": {
+    "notHere": "이 페이지는 AI 앱이 Parallax 로그인을 요청할 때 열립니다.",
+    "anApp": "AI 앱",
+    "wants": "{name}에서 Parallax 계정을 사용하려고 합니다",
+    "from": "출처: <b>{host}</b>",
+    "unverifiedHost": "Parallax에서 이 앱을 만든 사람을 확인할 수 없습니다. 이 앱은 <b>{host}</b>(으)로 돌아갑니다. 방금 직접 연결한 경우에만 허용하세요.",
+    "unverified": "Parallax에서 이 앱을 만든 사람을 확인할 수 없습니다. 방금 직접 연결한 경우에만 허용하세요.",
+    "signedInAs": "<b>{who}</b>(으)로 로그인됨",
+    "ableTo": "이 앱이 할 수 있는 작업:",
+    "presentations": "사용자와 같은 권한으로 프레젠테이션 목록 보기, 새 프레젠테이션 만들기, 편집 가능한 프레젠테이션 변경",
+    "scopes": {
+      "profile": "이름과 사진 보기",
+      "email": "이메일 주소 보기",
+      "offline_access": "AI 액세스에서 끌 때까지 연결 유지"
+    },
+    "undo": "세션을 시작하기 전마다 버전이 저장되므로 기록에서 변경 내용을 실행 취소할 수 있습니다. Parallax의 AI 액세스에서 언제든지 끌 수 있습니다.",
+    "goingBack": "돌아가는 중…",
+    "deny": "거부",
+    "allowing": "허용하는 중…",
+    "allow": "허용"
+  },
+  "templateUse": {
+    "gone": "해당 템플릿은 더 이상 사용할 수 없습니다.",
+    "loadFailed": "템플릿을 불러오지 못했습니다. 잠시 후 다시 시도하세요.",
+    "seeTemplates": "템플릿 보기",
+    "opening": "템플릿을 여는 중…",
+    "title": "“{title}”(으)로 프레젠테이션 시작",
+    "copyNote": "사본이 내 프레젠테이션에 추가되며 자유롭게 변경할 수 있습니다. 템플릿은 그대로 유지됩니다.",
+    "making": "사본을 만드는 중…",
+    "make": "내 사본 만들기"
+  },
+  "guest": {
+    "loading": "불러오는 중…",
+    "unavailable": "지금은 게스트 모드를 사용할 수 없습니다. 편집기를 사용하려면 로그인하세요.",
+    "signIn": "로그인",
+    "ended": "이 게스트 세션이 종료되어 프레젠테이션과 업로드한 파일이 삭제되었습니다.",
+    "startNew": "새 게스트 세션 시작",
+    "tryAgain": "다시 시도",
+    "verifyFailed": "확인에 실패했습니다. 페이지를 새로 고친 뒤 다시 시도하세요.",
+    "title": "게스트로 편집기 사용해 보기",
+    "intro": "계정이 필요 없습니다. 이 탭을 닫거나 {hours}시간 동안 활동이 없으면 프레젠테이션과 업로드한 파일이 삭제됩니다. 작업을 보관하려면 떠나기 전에 {path}을(를) 사용하세요.",
+    "opening": "여는 중…",
+    "open": "편집기 열기"
+  }
+}
