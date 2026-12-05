@@ -936,7 +936,7 @@ sup[data-cite] { font-weight: 700; }
   --lp-nav-bg: rgba(255, 255, 255, 0.92);
   color-scheme: light;
 }
-.landing-page .lp-light.alt { --lp-bg: #faf9fc; --lp-raise: #ffffff; --lp-card: #ffffff; }
+.landing-page .lp-light.alt { --lp-bg: #f0f0f3; --lp-raise: #ffffff; --lp-card: #ffffff; }
 /* The Templates and Tutorials tabs are pages of their own, so they follow the theme: ink, or
    in light the alternate background, its cards white */
 [data-theme="light"] .landing-page .lp-templates, [data-theme="light"] .landing-page .lp-tutorials { --lp-bg: #faf9fc; --lp-raise: #ffffff; --lp-card: #ffffff; }
