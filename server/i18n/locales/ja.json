@@ -40,7 +40,261 @@
   },
   "site": {
     "tagline": "複雑な概念のためのインタラクティブなスライド",
-    "description": "Parallax はブラウザーで動くスライドエディターです。ライブのグラフ、物理や回路の図、数式、3D の分子をスライドに置き、発表しながら動かせます。無料で始められるオープンソースです。"
+    "description": "Parallax はブラウザーで動くスライドエディターです。ライブのグラフ、物理や回路の図、数式、3D の分子をスライドに置き、発表しながら動かせます。無料で始められるオープンソースです。",
+    "chrome": {
+      "main": "メインコンテンツ",
+      "home": "Parallax ホーム",
+      "beta": "ベータ",
+      "signIn": "ログイン",
+      "sections": "セクション",
+      "templates": "テンプレート",
+      "plugins": "プラグイン",
+      "tutorials": "チュートリアル",
+      "install": "インストール",
+      "docs": "ドキュメント",
+      "support": "サポート",
+      "allExamples": "すべての例",
+      "toDark": "ダークテーマに切り替え",
+      "toLight": "ライトテーマに切り替え",
+      "license": "© 2026 Parallax Presentations LLC. AGPL-3.0 ライセンスで提供しています。",
+      "supportLine": "サポート：",
+      "help": "ヘルプ",
+      "privacy": "プライバシー",
+      "sectionLinks": {
+        "features": "機能",
+        "examples": "例",
+        "compare": "他のツールとの比較",
+        "workflow": "使い方",
+        "ai": "AI エージェント",
+        "start": "登録、セルフホスト、またはダウンロード"
+      }
+    },
+    "example": {
+      "title": "{title} · Parallax の例",
+      "description": "{desc} Parallax のライブスライドです。",
+      "descriptionBare": "{title}：Parallax のライブスライドです。",
+      "thumbAlt": "{title} の最初のスライド",
+      "frameTitle": "{title}：Parallax のライブスライド",
+      "openEditor": "エディターで開く",
+      "openEditorNote": "アカウントなしで編集できるコピーを開きます。コピーはタブを閉じるまで残ります。",
+      "makeOwn": "Parallax で自分のスライドを作る",
+      "hint": "発表時そのままのライブスライドです。スライドをクリックしてから <kbd>→</kbd> で順に進み、<kbd>←</kbd> で戻ります。",
+      "more": "ほかの例"
+    },
+    "template": {
+      "title": "{title} · Parallax テンプレート",
+      "description": "{desc} コピーして自由にアレンジできる Parallax テンプレートです。",
+      "descriptionBare": "{title}：コピーして自由にアレンジできる Parallax テンプレートです。",
+      "label": "テンプレート",
+      "back": "← 戻る",
+      "next": "次へ →",
+      "hint": "「戻る」と「次へ」は、<kbd>←</kbd> と <kbd>→</kbd> と同じように各スライドのビルドを順にたどります。下のスライドを選ぶとそこへ移動します。",
+      "slides": "スライド",
+      "slideLabel": "スライド {n}：{title}",
+      "showSlide": "スライド {n} を表示",
+      "use": "このテンプレートを使う",
+      "copyNote": "全 {count} 枚のスライドのコピーがあなたのプレゼンテーションに追加され、自由に変更できます。テンプレート自体はそのまま残ります。",
+      "signInNote": "まだログインしていない場合は、先にログインまたは登録します。",
+      "tryGuest": "アカウントなしで試す",
+      "theme": "テーマ",
+      "themeSr": " テーマ",
+      "ownTheme": "、{base} をもとにしたこのスライド独自のテーマ",
+      "ownColors": "、独自の配色",
+      "ownSheet": "、独自のスタイルシート",
+      "textFont": "本文のフォント",
+      "headingFont": "見出しのフォント",
+      "stylesheet": "スタイルシート",
+      "contents": "含まれるもの",
+      "bySlide": "スライドごとの内容",
+      "more": "ほかのテンプレート",
+      "colors": {
+        "background": "背景",
+        "text": "テキスト",
+        "heading": "見出し",
+        "link": "リンク",
+        "accent": "アクセント"
+      },
+      "sizes": {
+        "bodySize": "本文",
+        "h1Size": "見出し 1",
+        "h2Size": "見出し 2、スライドタイトル",
+        "h3Size": "見出し 3"
+      },
+      "layouts": {
+        "title": "タイトルスライド",
+        "title-content": "タイトルとコンテンツ",
+        "two-column": "2 段組",
+        "image-text": "画像 + テキスト",
+        "section-header": "セクション見出し",
+        "three-column": "3 段組",
+        "comparison": "比較",
+        "big-number": "大きな数字",
+        "system-axial": "軸構成",
+        "system-bilateral": "左右対称",
+        "system-grid": "グリッドシステム",
+        "system-modular": "モジュール",
+        "system-transitional": "トランジション",
+        "system-radial": "放射状"
+      },
+      "kinds": {
+        "text": {
+          "one": "テキストボックス",
+          "other": "テキストボックス {count} 個"
+        },
+        "shape": {
+          "one": "図形",
+          "other": "図形 {count} 個"
+        },
+        "image": {
+          "one": "画像",
+          "other": "画像 {count} 枚"
+        },
+        "graph": {
+          "one": "グラフ",
+          "other": "グラフ {count} 個"
+        },
+        "equation": {
+          "one": "数式",
+          "other": "数式 {count} 個"
+        },
+        "code": {
+          "one": "コードブロック",
+          "other": "コードブロック {count} 個"
+        },
+        "table": {
+          "one": "表",
+          "other": "表 {count} 個"
+        },
+        "latex": {
+          "one": "LaTeX ブロック",
+          "other": "LaTeX ブロック {count} 個"
+        },
+        "tikz": {
+          "one": "TikZ 図",
+          "other": "TikZ 図 {count} 個"
+        },
+        "html": {
+          "one": "HTML 埋め込み",
+          "other": "HTML 埋め込み {count} 個"
+        },
+        "video": {
+          "one": "動画",
+          "other": "動画 {count} 本"
+        },
+        "audio": {
+          "one": "音声クリップ",
+          "other": "音声クリップ {count} 個"
+        },
+        "molecule": {
+          "one": "分子",
+          "other": "分子 {count} 個"
+        },
+        "model": {
+          "one": "3D モデル",
+          "other": "3D モデル {count} 個"
+        },
+        "feynman": {
+          "one": "Feynman 図",
+          "other": "Feynman 図 {count} 個"
+        },
+        "circuit": {
+          "one": "回路",
+          "other": "回路 {count} 個"
+        },
+        "logic": {
+          "one": "論理回路図",
+          "other": "論理回路図 {count} 個"
+        },
+        "freebody": {
+          "one": "自由体図",
+          "other": "自由体図 {count} 個"
+        },
+        "venn": {
+          "one": "Venn 図",
+          "other": "Venn 図 {count} 個"
+        },
+        "timing": {
+          "one": "タイミング図",
+          "other": "タイミング図 {count} 個"
+        },
+        "gantt": {
+          "one": "Gantt チャート",
+          "other": "Gantt チャート {count} 個"
+        },
+        "chart": {
+          "one": "チャート",
+          "other": "チャート {count} 個"
+        },
+        "music": {
+          "one": "楽譜",
+          "other": "楽譜 {count} 個"
+        },
+        "imageviewer": {
+          "one": "画像ビューアー",
+          "other": "画像ビューアー {count} 個"
+        },
+        "raydiagram": {
+          "one": "光線図",
+          "other": "光線図 {count} 個"
+        },
+        "geometry": {
+          "one": "作図",
+          "other": "作図 {count} 個"
+        },
+        "periodic": {
+          "one": "周期表",
+          "other": "周期表 {count} 個"
+        },
+        "poll": {
+          "one": "投票",
+          "other": "投票 {count} 件"
+        },
+        "harmonics": {
+          "one": "球面調和関数",
+          "other": "球面調和関数 {count} 個"
+        },
+        "timeline": {
+          "one": "タイムライン",
+          "other": "タイムライン {count} 個"
+        },
+        "text3d": {
+          "one": "3D テキスト",
+          "other": "3D テキスト {count} 個"
+        },
+        "textpath": {
+          "one": "パスに沿ったテキスト",
+          "other": "パスに沿ったテキスト {count} 個"
+        },
+        "drawing": {
+          "one": "手描き",
+          "other": "手描き {count} 個"
+        },
+        "icon": {
+          "one": "アイコン",
+          "other": "アイコン {count} 個"
+        },
+        "callout": {
+          "one": "吹き出し",
+          "other": "吹き出し {count} 個"
+        },
+        "markdown": {
+          "one": "Markdown ブロック",
+          "other": "Markdown ブロック {count} 個"
+        },
+        "p5": {
+          "one": "p5.js スケッチ",
+          "other": "p5.js スケッチ {count} 個"
+        },
+        "plugin": {
+          "one": "プラグイン",
+          "other": "プラグイン {count} 個"
+        },
+        "element": {
+          "one": "要素",
+          "other": "要素 {count} 個"
+        }
+      }
+    }
   },
   "join": {
     "title": "参加 · Parallax",

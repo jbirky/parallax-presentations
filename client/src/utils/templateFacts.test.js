@@ -42,7 +42,7 @@ describe('what a template’s page says about its deck', () => {
     expect(f.theme.note).toMatch(/Jost/)
     expect(f.fonts).toEqual({ text: 'Jost', heading: 'Jost' })
     expect(f.sizes.find(s => s.name.startsWith('Heading 2')).px).toBe(48)
-    expect(f.colors[0]).toEqual({ name: 'Background', value: '#f7f6f2' })
+    expect(f.colors[0]).toEqual({ role: 'background', name: 'Background', value: '#f7f6f2' })
     // Each color once
     expect(new Set(f.colors.map(c => c.value)).size).toBe(f.colors.length)
   })

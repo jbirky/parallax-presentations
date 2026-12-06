@@ -406,7 +406,9 @@ app.get('/examples/:slug', deckPageLimiter, async (req, res, next) => {
       example = { slug, field: row.field, title: row.title, desc: row.description, tags: row.tags, thumbnail: row.builtin && !row.ownDeck ? `/examples/thumbs/${slug}.jpg` : null }
     }
     if (!example) return next()
+    res.vary('Accept-Language').vary('Cookie')
     res.type('html').send(sitePages.examplePage({
+      ...sitePageLang(req),
       origin: siteOrigin(req), example, others: cards.filter(e => e.slug !== slug),
       guestEnabled: isGuestModeEnabled(), analytics: analyticsOn ? { websiteId: UMAMI_WEBSITE_ID } : null,
       index: SEARCH_INDEXING && example.slug !== hero, cloud: IS_CLOUD,
@@ -435,7 +437,9 @@ app.get('/templates/:slug', deckPageLimiter, async (req, res, next) => {
   try {
     const shown = await shownTemplate(req.params.slug)
     if (!shown) return next()
+    res.vary('Accept-Language').vary('Cookie')
     res.type('html').send(sitePages.templatePage({
+      ...sitePageLang(req),
       origin: siteOrigin(req), template: shown.template, facts: deckHtml.templateFacts(shown.found.deck), others: shown.others,
       guestEnabled: isGuestModeEnabled(), analytics: analyticsOn ? { websiteId: UMAMI_WEBSITE_ID } : null, index: SEARCH_INDEXING,
     }))
@@ -2870,6 +2874,14 @@ const DECK_PAGE_SANDBOX = 'sandbox allow-scripts allow-popups allow-popups-to-es
 // The language a deck page's own words (controls, polls) are in: ?lang=,
 // else the viewer's browser (services/locale.js requestLocale), else English.
 // The deck's content stays as written.
+// An example's or template's own page's language (services/site-pages.js),
+// as a deck page's viewer has it, and ?lang= to carry on its links when the
+// address chose it
+function sitePageLang(req) {
+  const asked = accountLocale.normalizeLocale(String(req.query?.lang || ''))
+  return { lang: viewerLocale(req), langQuery: asked ? `?lang=${asked}` : '' }
+}
+
 function viewerLocale(req) {
   return accountLocale.normalizeLocale(String(req.query?.lang || '')) || accountLocale.requestLocale(req.headers) || 'en'
 }

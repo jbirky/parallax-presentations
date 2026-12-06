@@ -40,7 +40,261 @@
   },
   "site": {
     "tagline": "شرائح تفاعلية للمفاهيم المعقدة",
-    "description": "Parallax محرر شرائح يعمل في متصفحك. ضع على الشريحة رسومًا بيانية مباشرة، ورسومًا تخطيطية للفيزياء والدوائر الكهربائية، ومعادلات وجزيئات ثلاثية الأبعاد، وحرّكها أثناء التقديم. مجاني للبدء، ومفتوح المصدر."
+    "description": "Parallax محرر شرائح يعمل في متصفحك. ضع على الشريحة رسومًا بيانية مباشرة، ورسومًا تخطيطية للفيزياء والدوائر الكهربائية، ومعادلات وجزيئات ثلاثية الأبعاد، وحرّكها أثناء التقديم. مجاني للبدء، ومفتوح المصدر.",
+    "chrome": {
+      "main": "الرئيسية",
+      "home": "الصفحة الرئيسية لـParallax",
+      "beta": "تجريبي",
+      "signIn": "تسجيل الدخول",
+      "sections": "الأقسام",
+      "templates": "القوالب",
+      "plugins": "الإضافات",
+      "tutorials": "الدروس",
+      "install": "التثبيت",
+      "docs": "التوثيق",
+      "support": "الدعم",
+      "allExamples": "كل الأمثلة",
+      "toDark": "التبديل إلى السمة الداكنة",
+      "toLight": "التبديل إلى السمة الفاتحة",
+      "license": "© 2026 Parallax Presentations LLC. مرخّص بموجب AGPL-3.0.",
+      "supportLine": "الدعم:",
+      "help": "المساعدة",
+      "privacy": "الخصوصية",
+      "sectionLinks": {
+        "features": "الميزات",
+        "examples": "الأمثلة",
+        "compare": "مقارنةً بالأدوات الأخرى",
+        "workflow": "كيف يعمل",
+        "ai": "وكلاء الذكاء الاصطناعي",
+        "start": "سجّل، أو استضفه بنفسك، أو نزّله"
+      }
+    },
+    "example": {
+      "title": "{title} · أمثلة Parallax",
+      "description": "{desc} عرض Parallax تفاعلي.",
+      "descriptionBare": "{title}، عرض Parallax تفاعلي.",
+      "thumbAlt": "الشريحة الأولى من {title}",
+      "frameTitle": "{title}، عرض Parallax تفاعلي",
+      "openEditor": "افتحه في المحرر",
+      "openEditorNote": "يفتح نسخة يمكنك تغييرها، من دون حساب. تبقى حتى تغلق علامة التبويب.",
+      "makeOwn": "اصنع عرضك الخاص بـParallax",
+      "hint": "عرض تفاعلي كما يُقدَّم. انقر الشريحة، ثم اضغط <kbd>→</kbd> للتقدم خطوة خطوة و<kbd>←</kbd> للرجوع.",
+      "more": "مزيد من الأمثلة"
+    },
+    "template": {
+      "title": "{title} · قوالب Parallax",
+      "description": "{desc} قالب Parallax تنسخه وتجعله خاصًا بك.",
+      "descriptionBare": "{title}، قالب Parallax تنسخه وتجعله خاصًا بك.",
+      "label": "قالب",
+      "back": "← السابق",
+      "next": "التالي →",
+      "hint": "يتنقل «السابق» و«التالي» بين خطوات كل شريحة، كما يفعل <kbd>←</kbd> و<kbd>→</kbd>. اختر شريحة أدناه للانتقال إليها.",
+      "slides": "الشرائح",
+      "slideLabel": "الشريحة {n}: {title}",
+      "showSlide": "اعرض الشريحة {n}",
+      "use": "استخدم هذا القالب",
+      "copyNote": "تُضاف نسخة من الشرائح كلها ({count}) إلى عروضك التقديمية، لتغيّرها كما تشاء. ويبقى القالب كما هو.",
+      "signInNote": "ستسجّل الدخول أو تنشئ حسابًا أولًا إن لم تكن قد فعلت.",
+      "tryGuest": "جرّبه من دون حساب",
+      "theme": "السمة",
+      "themeSr": " (سمة)",
+      "ownTheme": "، سمة خاصة بالعرض، مبنية على {base}",
+      "ownColors": "، بألوان خاصة به",
+      "ownSheet": " وورقة أنماط خاصة به",
+      "textFont": "خط النص",
+      "headingFont": "خط العناوين",
+      "stylesheet": "ورقة أنماطه",
+      "contents": "ما فيه",
+      "bySlide": "شريحة شريحة",
+      "more": "مزيد من القوالب",
+      "colors": {
+        "background": "الخلفية",
+        "text": "النص",
+        "heading": "العناوين",
+        "link": "الروابط",
+        "accent": "لون التمييز"
+      },
+      "sizes": {
+        "bodySize": "نص المتن",
+        "h1Size": "العنوان 1",
+        "h2Size": "العنوان 2، عناوين الشرائح",
+        "h3Size": "العنوان 3"
+      },
+      "layouts": {
+        "title": "شريحة عنوان",
+        "title-content": "عنوان ومحتوى",
+        "two-column": "عمودان",
+        "image-text": "صورة + نص",
+        "section-header": "رأس قسم",
+        "three-column": "ثلاثة أعمدة",
+        "comparison": "مقارنة",
+        "big-number": "رقم كبير",
+        "system-axial": "محوري",
+        "system-bilateral": "ثنائي",
+        "system-grid": "نظام شبكي",
+        "system-modular": "وحدوي",
+        "system-transitional": "انتقالي",
+        "system-radial": "شعاعي"
+      },
+      "kinds": {
+        "text": {
+          "one": "مربع نص",
+          "other": "مربعات النص: {count}"
+        },
+        "shape": {
+          "one": "شكل",
+          "other": "الأشكال: {count}"
+        },
+        "image": {
+          "one": "صورة",
+          "other": "الصور: {count}"
+        },
+        "graph": {
+          "one": "رسم بياني",
+          "other": "الرسوم البيانية: {count}"
+        },
+        "equation": {
+          "one": "معادلة",
+          "other": "المعادلات: {count}"
+        },
+        "code": {
+          "one": "كتلة شيفرة",
+          "other": "كتل الشيفرة: {count}"
+        },
+        "table": {
+          "one": "جدول",
+          "other": "الجداول: {count}"
+        },
+        "latex": {
+          "one": "كتلة LaTeX",
+          "other": "كتل LaTeX: {count}"
+        },
+        "tikz": {
+          "one": "رسم تخطيطي TikZ",
+          "other": "رسوم TikZ التخطيطية: {count}"
+        },
+        "html": {
+          "one": "تضمين HTML",
+          "other": "تضمينات HTML: {count}"
+        },
+        "video": {
+          "one": "فيديو",
+          "other": "مقاطع الفيديو: {count}"
+        },
+        "audio": {
+          "one": "مقطع صوتي",
+          "other": "المقاطع الصوتية: {count}"
+        },
+        "molecule": {
+          "one": "جزيء",
+          "other": "الجزيئات: {count}"
+        },
+        "model": {
+          "one": "نموذج ثلاثي الأبعاد",
+          "other": "النماذج ثلاثية الأبعاد: {count}"
+        },
+        "feynman": {
+          "one": "مخطط Feynman",
+          "other": "مخططات Feynman: {count}"
+        },
+        "circuit": {
+          "one": "دائرة كهربائية",
+          "other": "الدوائر الكهربائية: {count}"
+        },
+        "logic": {
+          "one": "مخطط منطقي",
+          "other": "المخططات المنطقية: {count}"
+        },
+        "freebody": {
+          "one": "مخطط الجسم الحر",
+          "other": "مخططات الجسم الحر: {count}"
+        },
+        "venn": {
+          "one": "مخطط Venn",
+          "other": "مخططات Venn: {count}"
+        },
+        "timing": {
+          "one": "مخطط توقيت",
+          "other": "مخططات التوقيت: {count}"
+        },
+        "gantt": {
+          "one": "مخطط Gantt",
+          "other": "مخططات Gantt: {count}"
+        },
+        "chart": {
+          "one": "مخطط",
+          "other": "المخططات: {count}"
+        },
+        "music": {
+          "one": "مدوّنة موسيقية",
+          "other": "المدوّنات الموسيقية: {count}"
+        },
+        "imageviewer": {
+          "one": "عارض صور",
+          "other": "عارضات الصور: {count}"
+        },
+        "raydiagram": {
+          "one": "مخطط أشعة",
+          "other": "مخططات الأشعة: {count}"
+        },
+        "geometry": {
+          "one": "إنشاء هندسي",
+          "other": "الإنشاءات الهندسية: {count}"
+        },
+        "periodic": {
+          "one": "الجدول الدوري",
+          "other": "الجداول الدورية: {count}"
+        },
+        "poll": {
+          "one": "استطلاع",
+          "other": "الاستطلاعات: {count}"
+        },
+        "harmonics": {
+          "one": "توافقية كروية",
+          "other": "التوافقيات الكروية: {count}"
+        },
+        "timeline": {
+          "one": "خط زمني",
+          "other": "الخطوط الزمنية: {count}"
+        },
+        "text3d": {
+          "one": "نص ثلاثي الأبعاد",
+          "other": "النصوص ثلاثية الأبعاد: {count}"
+        },
+        "textpath": {
+          "one": "نص على مسار",
+          "other": "النصوص على مسارات: {count}"
+        },
+        "drawing": {
+          "one": "رسم يدوي",
+          "other": "الرسوم اليدوية: {count}"
+        },
+        "icon": {
+          "one": "أيقونة",
+          "other": "الأيقونات: {count}"
+        },
+        "callout": {
+          "one": "وسيلة شرح",
+          "other": "وسائل الشرح: {count}"
+        },
+        "markdown": {
+          "one": "كتلة Markdown",
+          "other": "كتل Markdown: {count}"
+        },
+        "p5": {
+          "one": "رسم p5.js",
+          "other": "رسوم p5.js: {count}"
+        },
+        "plugin": {
+          "one": "إضافة",
+          "other": "الإضافات: {count}"
+        },
+        "element": {
+          "one": "عنصر",
+          "other": "العناصر: {count}"
+        }
+      }
+    }
   },
   "join": {
     "title": "الانضمام · Parallax",

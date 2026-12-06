@@ -20,6 +20,7 @@ const CLOUD = process.env.PARALLAX_MODE === 'cloud'
 // (client/src/i18n/index.jsx landingPathLocale), with a head in that language
 const { SUPPORTED } = require('./locale')
 const { serverT } = require('../i18n')
+const gallery = require('../i18n/gallery')
 const RTL = new Set(['ar'])
 const landingHref = code => (code === 'en' ? '/' : `/${code}/`)
 function landingLocale(path) {
@@ -29,6 +30,8 @@ function landingLocale(path) {
 }
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+// A catalog's string as HTML, escaped but for its <kbd> tags
+const kbdOnly = s => esc(s).replace(/&lt;(\/?)kbd&gt;/g, '<$1kbd>')
 
 // What a frame around a deck page lets it do. The deck page is sandboxed
 // (DECK_PAGE_SANDBOX in index.js), so its origin is opaque, and a bare
@@ -125,13 +128,13 @@ const MARK = `<svg class="wm-p" viewBox="18 18 64 64" aria-hidden="true" focusab
   + `<g transform="translate(-2 0)" fill-rule="evenodd"><path d="${MARK_P}" transform="translate(-6 0)" style="fill: var(--red)"/><path d="${MARK_P}" transform="translate(6 0)" style="fill: var(--blue)"/>`
   + `<g clip-path="url(#mark-clip)"><path d="${MARK_P}" transform="translate(6 0)" style="fill: var(--text)"/></g></g></svg>`
 // The header's toggle: a sun to go light, a moon to go dark
-const THEME_BUTTON = `<button type="button" class="theme" id="theme-toggle" aria-label="Switch to light theme" title="Switch to light theme">`
+const themeButton = toLight => `<button type="button" class="theme" id="theme-toggle" aria-label="${esc(toLight)}" title="${esc(toLight)}">`
   + `<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`
   + `<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>`
-const THEME_TOGGLE = `(function () {
+const themeToggle = (toDark, toLight) => `(function () {
       var root = document.documentElement, button = document.getElementById('theme-toggle')
       function label() {
-        var next = root.getAttribute('data-theme') === 'light' ? 'Switch to dark theme' : 'Switch to light theme'
+        var next = root.getAttribute('data-theme') === 'light' ? ${JSON.stringify(toDark).replace(/</g, '\\u003c')} : ${JSON.stringify(toLight).replace(/</g, '\\u003c')}
         button.setAttribute('aria-label', next); button.title = next
       }
       button.addEventListener('click', function () {
@@ -150,16 +153,21 @@ const THEME_TOGGLE = `(function () {
 // it out where the landing page's nav does (client/src/index.css), and
 // current is the aria-current it gets; `end` is the header's last link,
 // [href, text], a button. `styles` and `script` are the page's own, after
-// the shared ones.
-function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], main, styles = '', script = '' }) {
+// the shared ones. `lang` is the language of the page's own words (site.chrome
+// in server/i18n names the header's and footer's); the landing tabs (`key`)
+// and the default `end` are named in it.
+function sitePage({ meta, analytics, nav = [], end, main, styles = '', script = '', lang = 'en' }) {
+  const c = key => serverT(lang, `site.chrome.${key}`)
+  end = end || ['/', c('home')]
   const links = nav.map(n => {
-    if (n === SECTIONS) return sectionsMenu()
-    const { href, text, hide, current, external, icon } = Array.isArray(n) ? { href: n[0], text: n[1], hide: n[2] } : n
+    if (n === SECTIONS) return sectionsMenu(c)
+    const { href, text: given, key, hide, current, external, icon } = Array.isArray(n) ? { href: n[0], text: n[1], hide: n[2] } : n
+    const text = key ? c(key) : given
     const cls = [hide === 'wide' || hide === 'mid' ? hide : hide ? 'hide' : '', icon ? 'icon' : ''].filter(Boolean).join(' ')
     return `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}"${current ? ` aria-current="${esc(current)}"` : ''}${external ? ' target="_blank" rel="noopener noreferrer"' : ''}${icon ? ` aria-label="${esc(text)}" title="${esc(text)}">${icon}` : `>${esc(text)}`}</a>`
   })
   return `<!doctype html>
-<html lang="en">
+<html lang="${esc(lang)}"${RTL.has(lang) ? ' dir="rtl"' : ''}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -265,9 +273,9 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
   <body>
     <header>
       <div class="wrap">
-        <a class="logo" href="/" aria-label="Parallax"><span class="wm">${MARK}<span class="word"><span class="vh">P</span>arallax</span></span><span class="beta">Beta</span></a>
-        <nav aria-label="Main">
-          ${[...links, THEME_BUTTON, `<a class="btn" href="${esc(end[0])}">${esc(end[1])}</a>`].join('\n          ')}
+        <a class="logo" href="/" aria-label="Parallax"><span class="wm">${MARK}<span class="word"><span class="vh">P</span>arallax</span></span><span class="beta">${esc(c('beta'))}</span></a>
+        <nav aria-label="${esc(c('main'))}">
+          ${[...links, themeButton(c('toLight')), `<a class="btn" href="${esc(end[0])}">${esc(end[1])}</a>`].join('\n          ')}
         </nav>
       </div>
     </header>
@@ -276,11 +284,11 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
     </main>
     <footer>
       <div class="wrap">
-        <span>© 2026 Parallax Presentations LLC. Licensed under AGPL-3.0.</span>
-        <span>Support: <a href="mailto:${SUPPORT}">${SUPPORT}</a>${CLOUD ? ' · <a href="/support">Help</a> · <a href="/privacy">Privacy</a>' : ''}</span>
+        <span>${esc(c('license'))}</span>
+        <span>${esc(c('supportLine'))} <a href="mailto:${SUPPORT}">${SUPPORT}</a>${CLOUD ? ` · <a href="/support">${esc(c('help'))}</a> · <a href="/privacy">${esc(c('privacy'))}</a>` : ''}</span>
       </div>
     </footer>
-    <script>${THEME_TOGGLE}</script>${script ? `
+    <script>${themeToggle(c('toDark'), c('toLight'))}</script>${script ? `
     <script>
       ${script.trim()}
     </script>` : ''}
@@ -304,7 +312,7 @@ const SECTION_LINKS = [
   ['start', 'Sign up, self host, or download'],
 ]
 const SECTIONS = Symbol('sections')
-const sectionsMenu = () => `<details class="sections"><summary aria-label="Sections"><span class="label-text">Sections</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><div>${SECTION_LINKS.map(([id, text]) => `<a href="/#${id}">${esc(text)}</a>`).join('')}</div></details>`
+const sectionsMenu = (c = key => serverT('en', `site.chrome.${key}`)) => `<details class="sections"><summary aria-label="${esc(c('sections'))}"><span class="label-text">${esc(c('sections'))}</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><div>${SECTION_LINKS.map(([id]) => `<a href="/#${id}">${esc(c(`sectionLinks.${id}`))}</a>`).join('')}</div></details>`
 
 // The landing page's tabs, in its order (client/src/pages/LandingPage.jsx),
 // after its Sections menu; `href` is the tab of the page they head, marked
@@ -312,12 +320,12 @@ const sectionsMenu = () => `<details class="sections"><summary aria-label="Secti
 // there are a landing page, templates and a sign-in: SIGN_IN ends their header
 const LANDING_TABS = [
   SECTIONS,
-  { href: '/#templates', text: 'Templates' },
-  { href: '/plugins', text: 'Plugins', hide: 'wide' },
-  { href: '/#tutorials', text: 'Tutorials', hide: 'mid' },
-  { href: '/#install', text: 'Install', hide: 'mid' },
-  { href: '/#docs', text: 'Docs' },
-  { href: '/support', text: 'Support', hide: 'wide' },
+  { href: '/#templates', key: 'templates', text: 'Templates' },
+  { href: '/plugins', key: 'plugins', text: 'Plugins', hide: 'wide' },
+  { href: '/#tutorials', key: 'tutorials', text: 'Tutorials', hide: 'mid' },
+  { href: '/#install', key: 'install', text: 'Install', hide: 'mid' },
+  { href: '/#docs', key: 'docs', text: 'Docs' },
+  { href: '/support', key: 'support', text: 'Support', hide: 'wide' },
   { href: 'https://github.com/jbirky/parallax-presentations', text: 'GitHub', hide: 'wide', external: true, icon: GITHUB_ICON },
 ]
 const landingTabs = (href, current = 'true') => LANDING_TABS.map(n => (n !== SECTIONS && n.href === href ? { ...n, current } : n))
@@ -352,36 +360,44 @@ const MORE_STYLES = `
 // them ({ slug, field, title, desc, tags, thumbnail, background }). On the
 // hosted site (`cloud`) its header has the landing page's tabs; a
 // self-hosted server has no landing page, so a few links and one home.
-function examplePage({ origin, example: e, others, guestEnabled, analytics, index, cloud = false }) {
-  const thumbnail = e.thumbnail ? { path: e.thumbnail, width: 960, height: 540, alt: `The first slide of ${e.title}` } : SOCIAL_IMAGE
-  const description = e.desc ? `${sentence(e.desc)} A live Parallax deck.` : `${e.title}, a live Parallax deck.`
-  const meta = pageMeta({ origin, path: `/examples/${e.slug}`, title: `${e.title} · Parallax examples`, description, image: thumbnail, index })
+// `lang`: the reader's language, for the page's words and the cards'
+// (server/i18n/gallery.js); `langQuery` ('?lang=xx' when the address chose
+// it) goes on its links to the deck and other examples, to keep it.
+function examplePage({ origin, example, others, guestEnabled, analytics, index, cloud = false, lang = 'en', langQuery = '' }) {
+  const T = (key, vars) => serverT(lang, `site.example.${key}`, vars)
+  const c = key => serverT(lang, `site.chrome.${key}`)
+  const e = gallery.localizeCard(example, lang)
+  others = others.map(o => gallery.localizeCard(o, lang))
+  const q = esc(langQuery)
+  const thumbnail = e.thumbnail ? { path: e.thumbnail, width: 960, height: 540, alt: T('thumbAlt', { title: e.title }) } : SOCIAL_IMAGE
+  const description = e.desc ? T('description', { desc: sentence(e.desc) }) : T('descriptionBare', { title: e.title })
+  const meta = pageMeta({ origin, path: `/examples/${e.slug}`, title: T('title', { title: e.title }), description, image: thumbnail, index })
   const bg = b => (b?.type === 'color' && b.color) || '#1e1e2e'
-  const card = o => `<a class="card" href="/examples/${esc(o.slug)}">
+  const card = o => `<a class="card" href="/examples/${esc(o.slug)}${q}">
           <span class="thumb" style="background:${esc(bg(o.background))}">${o.thumbnail ? `<img loading="lazy" alt="" src="${esc(o.thumbnail)}" />` : `<b>${esc(o.title)}</b>`}</span>
-          ${o.field ? `<span class="label">${esc(o.field)}</span>` : ''}
+          ${o.field ? `<span class="label">${esc(o.fieldLabel)}</span>` : ''}
           <span class="name">${esc(o.title)}</span>
         </a>`
   const editor = guestEnabled
-    ? `<a class="btn primary" href="/try?example=${esc(e.slug)}" data-umami-event="example-to-editor" data-umami-event-example="${esc(e.slug)}" data-umami-event-from="page">Open in the editor</a>
-        <span class="small">Opens a copy you can change, with no account. It lasts until you close the tab.</span>`
-    : `<a class="btn primary" href="/" data-umami-event="sign-in" data-umami-event-from="example-page">Make your own with Parallax</a>`
+    ? `<a class="btn primary" href="/try?example=${esc(e.slug)}" data-umami-event="example-to-editor" data-umami-event-example="${esc(e.slug)}" data-umami-event-from="page">${esc(T('openEditor'))}</a>
+        <span class="small">${esc(T('openEditorNote'))}</span>`
+    : `<a class="btn primary" href="/" data-umami-event="sign-in" data-umami-event-from="example-page">${esc(T('makeOwn'))}</a>`
   return sitePage({
-    meta, analytics,
-    ...(cloud ? { nav: landingTabs(null), end: SIGN_IN } : { nav: [['/#examples', 'All examples', true], ['/plugins', 'Plugins', true], ['/#docs', 'Docs', true]] }),
+    meta, analytics, lang,
+    ...(cloud ? { nav: landingTabs(null), end: [SIGN_IN[0], c('signIn')] } : { nav: [['/#examples', c('allExamples'), true], ['/plugins', c('plugins'), true], ['/#docs', c('docs'), true]] }),
     styles: MORE_STYLES,
     main: `
-      ${e.field ? `<div class="label">${esc(e.field)}</div>` : ''}
+      ${e.field ? `<div class="label">${esc(e.fieldLabel)}</div>` : ''}
       <h1>${esc(e.title)}</h1>
       ${e.desc ? `<p class="lead">${esc(e.desc)}</p>` : ''}
       ${e.tags?.length ? `<div class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
-      <div class="stage"><div class="slide" id="slide"><iframe src="/examples/${esc(e.slug)}/deck" title="${esc(e.title)}, a live Parallax deck" allow="${DECK_FRAME_ALLOW}"></iframe></div></div>
-      <p class="hint">A live deck, as it’s presented. Click the slide, then press <kbd>→</kbd> to step through it and <kbd>←</kbd> to go back.</p>
+      <div class="stage"><div class="slide" id="slide"><iframe src="/examples/${esc(e.slug)}/deck${q}" title="${esc(T('frameTitle', { title: e.title }))}" allow="${DECK_FRAME_ALLOW}"></iframe></div></div>
+      <p class="hint">${kbdOnly(T('hint'))}</p>
       <div class="actions">
         ${editor}
       </div>
       ${others.length ? `<section class="more" aria-labelledby="more">
-        <h2 id="more">More examples</h2>
+        <h2 id="more">${esc(T('more'))}</h2>
         <div class="grid">
         ${others.map(card).join('\n        ')}
         </div>
@@ -402,30 +418,48 @@ const safeColor = (c, fallback = '#1e1e2e') => (/^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([
 // this template comes right after the slides.
 // `template` and `others` are as the landing page has them; `facts` is
 // client/src/utils/templateFacts.js's account of the deck.
-function templatePage({ origin, template: t, facts, others, guestEnabled, analytics, index }) {
-  const thumbnail = t.thumbnail ? { path: t.thumbnail, width: 960, height: 540, alt: `The first slide of ${t.title}` } : SOCIAL_IMAGE
-  const description = t.desc ? `${sentence(t.desc)} A Parallax template to copy and make your own.` : `${t.title}, a Parallax template to copy and make your own.`
-  const meta = pageMeta({ origin, path: `/templates/${t.slug}`, title: `${t.title} · Parallax templates`, description, image: thumbnail, index })
+// `lang` and `langQuery` as examplePage has them; the facts' names (kinds,
+// layouts, colors, sizes) come from site.template in server/i18n by their
+// keys, the English names when a fact has none.
+function templatePage({ origin, template, facts, others, guestEnabled, analytics, index, lang = 'en', langQuery = '' }) {
+  const T = (key, vars) => serverT(lang, `site.template.${key}`, vars)
+  const c = key => serverT(lang, `site.chrome.${key}`)
+  // A catalog name by key, or the English name given
+  const named = (key, fallback) => { const v = T(key); return v === `site.template.${key}` ? fallback : v }
+  const kind = ([type, n]) => {
+    const k = typeof type === 'string' && type.startsWith('plugin:') ? 'plugin' : type
+    const v = serverT(lang, `site.template.kinds.${k}.${n === 1 ? 'one' : 'other'}`, { count: n })
+    return v.startsWith('site.template.kinds.') ? serverT(lang, `site.template.kinds.element.${n === 1 ? 'one' : 'other'}`, { count: n }) : v
+  }
+  const t = gallery.localizeCard(template, lang)
+  others = others.map(o => gallery.localizeCard(o, lang))
+  const q = esc(langQuery)
+  const thumbnail = t.thumbnail ? { path: t.thumbnail, width: 960, height: 540, alt: serverT(lang, 'site.example.thumbAlt', { title: t.title }) } : SOCIAL_IMAGE
+  const description = t.desc ? T('description', { desc: sentence(t.desc) }) : T('descriptionBare', { title: t.title })
+  const meta = pageMeta({ origin, path: `/templates/${t.slug}`, title: T('title', { title: t.title }), description, image: thumbnail, index })
   const slides = facts.slides
   const slug = esc(t.slug)
   const bg = b => (b?.type === 'color' && b.color) || '#1e1e2e'
-  const card = o => `<a class="card" href="/templates/${esc(o.slug)}">
-          <span class="thumb" style="background:${esc(safeColor(bg(o.background)))}">${o.thumbnail ? `<img loading="lazy" alt="" src="${esc(o.thumbnail)}" />` : `<b>${esc(o.title)}</b>`}${o.theme ? `<i class="theme-pill">${esc(o.theme)}<span class="sr"> theme</span></i>` : ''}</span>
-          ${o.field ? `<span class="label">${esc(o.field)}</span>` : ''}
+  const card = o => `<a class="card" href="/templates/${esc(o.slug)}${q}">
+          <span class="thumb" style="background:${esc(safeColor(bg(o.background)))}">${o.thumbnail ? `<img loading="lazy" alt="" src="${esc(o.thumbnail)}" />` : `<b>${esc(o.title)}</b>`}${o.theme ? `<i class="theme-pill">${esc(o.theme)}<span class="sr">${esc(T('themeSr'))}</span></i>` : ''}</span>
+          ${o.field ? `<span class="label">${esc(o.fieldLabel)}</span>` : ''}
           <span class="name">${esc(o.title)}</span>
         </a>`
-  const thumb = (s, i) => `<button type="button" class="tp-thumb" role="listitem" data-go="${i}" aria-label="Slide ${i + 1}: ${esc(s.title)}" style="background:${esc(safeColor(s.background))};color:${esc(safeColor(s.text, '#ffffff'))}">
+  const thumb = (s, i) => `<button type="button" class="tp-thumb" role="listitem" data-go="${i}" aria-label="${esc(T('slideLabel', { n: i + 1, title: s.title }))}" style="background:${esc(safeColor(s.background))};color:${esc(safeColor(s.text, '#ffffff'))}">
             <span class="tp-ph">${esc(s.title)}</span><img alt="" hidden /><span class="tp-n">${i + 1}</span>
           </button>`
+  const layoutOf = s => (s.layoutId ? named(`layouts.${s.layoutId}`, s.layout) : s.layout)
+  const kindsOf = s => (s.kindCounts ? s.kindCounts.map(kind) : s.kinds)
   const row = (s, i) => `<li>
-            <button type="button" class="tp-jump" data-go="${i}" aria-label="Show slide ${i + 1}">${i + 1}</button>
-            <div><h3>${esc(s.title)}</h3>${s.layout || s.kinds.length ? `<p>${esc([s.layout, s.kinds.join(', ')].filter(Boolean).join(' · '))}</p>` : ''}</div>
+            <button type="button" class="tp-jump" data-go="${i}" aria-label="${esc(T('showSlide', { n: i + 1 }))}">${i + 1}</button>
+            <div><h3>${esc(s.title)}</h3>${s.layout || s.kinds.length ? `<p>${esc([layoutOf(s), kindsOf(s).join(', ')].filter(Boolean).join(' · '))}</p>` : ''}</div>
           </li>`
-  const swatch = c => `<li><i style="background:${esc(safeColor(c.value))}"></i><span>${esc(c.name)}<small>${esc(c.value)}</small></span></li>`
+  const swatch = col => `<li><i style="background:${esc(safeColor(col.value))}"></i><span>${esc(col.role ? named(`colors.${col.role}`, col.name) : col.name)}<small>${esc(col.value)}</small></span></li>`
+  const contents = facts.contentCounts ? facts.contentCounts.map(kind) : facts.contents
   const theme = facts.theme
   return sitePage({
-    meta, analytics,
-    nav: landingTabs('/#templates'), end: SIGN_IN,
+    meta, analytics, lang,
+    nav: landingTabs('/#templates'), end: [SIGN_IN[0], c('signIn')],
     styles: `
       .wrap { max-width: 1280px; }
       .tp-layout { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
@@ -475,61 +509,61 @@ function templatePage({ origin, template: t, facts, others, guestEnabled, analyt
       .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
       ${MORE_STYLES}`,
     main: `
-      <div class="label">${t.field ? `${esc(t.field)} · ` : ''}Template</div>
+      <div class="label">${t.field ? `${esc(t.fieldLabel)} · ` : ''}${esc(T('label'))}</div>
       <h1>${esc(t.title)}</h1>
       ${t.desc ? `<p class="lead">${esc(t.desc)}</p>` : ''}
       ${t.tags?.length ? `<div class="tags">${t.tags.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
       <div class="tp-layout">
         <div class="tp-main">
-          <div class="stage"><div class="slide" id="slide"><iframe id="deck" src="/examples/${slug}/deck" title="${esc(t.title)}, a live Parallax deck" allow="${DECK_FRAME_ALLOW}"></iframe></div></div>
+          <div class="stage"><div class="slide" id="slide"><iframe id="deck" src="/examples/${slug}/deck${q}" title="${esc(serverT(lang, 'site.example.frameTitle', { title: t.title }))}" allow="${DECK_FRAME_ALLOW}"></iframe></div></div>
           <div class="tp-controls">
-            <button type="button" class="btn" id="tp-prev">← Back</button>
+            <button type="button" class="btn" id="tp-prev">${esc(T('back'))}</button>
             <div class="tp-where" aria-live="polite"><span id="tp-num">1 / ${slides.length}</span><span id="tp-name">${esc(slides[0]?.title || '')}</span></div>
-            <button type="button" class="btn" id="tp-next">Next →</button>
+            <button type="button" class="btn" id="tp-next">${esc(T('next'))}</button>
           </div>
-          <p class="hint">Back and Next step through each slide’s builds, as <kbd>←</kbd> and <kbd>→</kbd> do. Pick a slide below to jump to it.</p>
-          <div class="tp-thumbs" id="tp-thumbs" role="list" aria-label="Slides">
+          <p class="hint">${kbdOnly(T('hint'))}</p>
+          <div class="tp-thumbs" id="tp-thumbs" role="list" aria-label="${esc(T('slides'))}">
           ${slides.map(thumb).join('\n          ')}
           </div>
         </div>
         <aside class="tp-side">
           <section class="tp-card tp-use">
-            <h2>Use this template</h2>
-            <p>A copy of all ${slides.length} slides goes in your presentations, yours to change. The template stays as it is.</p>
-            <a class="btn primary" href="/templates/${slug}/use" data-umami-event="template-to-account" data-umami-event-template="${slug}" data-umami-event-from="page">Use this template</a>
-            <p>You’ll sign in or sign up first if you haven’t.</p>
-            ${guestEnabled ? `<a class="tp-quiet" href="/try?example=${slug}" data-umami-event="template-to-guest" data-umami-event-template="${slug}" data-umami-event-from="page">Try it without an account</a>` : ''}
+            <h2>${esc(T('use'))}</h2>
+            <p>${esc(T('copyNote', { count: slides.length }))}</p>
+            <a class="btn primary" href="/templates/${slug}/use" data-umami-event="template-to-account" data-umami-event-template="${slug}" data-umami-event-from="page">${esc(T('use'))}</a>
+            <p>${esc(T('signInNote'))}</p>
+            ${guestEnabled ? `<a class="tp-quiet" href="/try?example=${slug}" data-umami-event="template-to-guest" data-umami-event-template="${slug}" data-umami-event-from="page">${esc(T('tryGuest'))}</a>` : ''}
           </section>
           <section class="tp-card">
-            <h2>Theme</h2>
-            <p><strong>${esc(theme.label)}</strong>${theme.named ? `, a theme of the deck’s own, on ${esc(theme.base)}` : `${theme.ownColors ? ', with colors of its own' : ''}${theme.stylesheet ? ' and a stylesheet of its own' : ''}`}</p>
+            <h2>${esc(T('theme'))}</h2>
+            <p><strong>${esc(theme.label)}</strong>${theme.named ? esc(T('ownTheme', { base: theme.base })) : `${theme.ownColors ? esc(T('ownColors')) : ''}${theme.stylesheet ? esc(T('ownSheet')) : ''}`}</p>
             ${theme.note ? `<p>${esc(theme.note)}</p>` : ''}
             <ul class="tp-swatches">
               ${facts.colors.map(swatch).join('\n              ')}
             </ul>
             <table class="tp-facts">
-              <tr><td>Text font</td><td>${esc(facts.fonts.text)}</td></tr>
-              <tr><td>Heading font</td><td>${esc(facts.fonts.heading)}</td></tr>
-              ${facts.sizes.map(s => `<tr><td>${esc(s.name)}</td><td>${s.px} px</td></tr>`).join('\n              ')}
+              <tr><td>${esc(T('textFont'))}</td><td>${esc(facts.fonts.text)}</td></tr>
+              <tr><td>${esc(T('headingFont'))}</td><td>${esc(facts.fonts.heading)}</td></tr>
+              ${facts.sizes.map(s => `<tr><td>${esc(s.key ? named(`sizes.${s.key}`, s.name) : s.name)}</td><td>${s.px} px</td></tr>`).join('\n              ')}
             </table>
-            ${theme.stylesheet ? `<details><summary>Its stylesheet</summary><pre>${esc(theme.stylesheet)}</pre></details>` : ''}
+            ${theme.stylesheet ? `<details><summary>${esc(T('stylesheet'))}</summary><pre>${esc(theme.stylesheet)}</pre></details>` : ''}
           </section>
-          ${facts.contents.length ? `<section class="tp-card">
-            <h2>What’s in it</h2>
+          ${contents.length ? `<section class="tp-card">
+            <h2>${esc(T('contents'))}</h2>
             <ul class="tp-chips">
-              ${facts.contents.map(c => `<li>${esc(c)}</li>`).join('\n              ')}
+              ${contents.map(x => `<li>${esc(x)}</li>`).join('\n              ')}
             </ul>
           </section>` : ''}
         </aside>
       </div>
       <section class="tp-slides" aria-labelledby="tp-slides-title">
-        <h2 id="tp-slides-title">Slide by slide</h2>
+        <h2 id="tp-slides-title">${esc(T('bySlide'))}</h2>
         <ol class="tp-list">
         ${slides.map(row).join('\n        ')}
         </ol>
       </section>
       ${others.length ? `<section class="more" aria-labelledby="more">
-        <h2 id="more">More templates</h2>
+        <h2 id="more">${esc(T('more'))}</h2>
         <div class="grid">
         ${others.map(card).join('\n        ')}
         </div>

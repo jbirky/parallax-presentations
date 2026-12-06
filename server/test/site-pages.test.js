@@ -114,6 +114,41 @@ describe('what link previews and search engines see', () => {
     assert.doesNotMatch(noGuest, /\/try\?example|More templates|What’s in it/)
   })
 
+  it('shows an example and a template in the reader’s language: the page, its header and footer, and the cards’ words while they match the catalog', () => {
+    const gallery = require('../i18n/gallery.json')
+    const card = slug => ({ slug, field: 'Chemistry', title: gallery.en.items[slug].title, desc: gallery.en.items[slug].desc, tags: [...gallery.en.items[slug].tags], thumbnail: null, background: null })
+    const html = examplePage({ origin, example: card('chemistry'), others: [{ ...card('circuit'), field: 'Engineering and CS' }], guestEnabled: true, analytics: null, index: false, cloud: true, lang: 'de', langQuery: '?lang=de' })
+    assert.match(html, /<html lang="de">/)
+    assert.match(html, new RegExp(`<h1>${gallery.de.items.chemistry.title}</h1>`))
+    assert.ok(html.includes(gallery.de.items.chemistry.desc))
+    assert.ok(html.includes(`<div class="label">${gallery.de.fields.Chemistry}</div>`))
+    assert.ok(html.includes(`<span>${gallery.de.items.chemistry.tags[0]}</span>`))
+    assert.match(html, /<iframe src="\/examples\/chemistry\/deck\?lang=de"/)
+    assert.match(html, /<a class="card" href="\/examples\/circuit\?lang=de">/)
+    assert.doesNotMatch(html, /Open in the editor|More examples|Sign in<|Licensed under/)
+    assert.match(html, /<kbd>→<\/kbd>/)
+    // An edited description shows as written; Arabic pages run right to left
+    const edited = examplePage({ origin, example: { ...card('chemistry'), desc: 'Edited in admin.' }, others: [], guestEnabled: true, analytics: null, index: false, lang: 'ar' })
+    assert.match(edited, /<html lang="ar" dir="rtl">/)
+    assert.match(edited, /<p class="lead">Edited in admin\.<\/p>/)
+    assert.ok(edited.includes(gallery.ar.items.chemistry.title))
+
+    const facts = {
+      theme: { id: 'bauhaus', label: 'Bauhaus', note: '', ownColors: true, stylesheet: '' },
+      colors: [{ role: 'background', name: 'Background', value: '#f7f6f2' }],
+      fonts: { text: 'Jost', heading: 'Jost' },
+      sizes: [{ key: 'bodySize', name: 'Body text', px: 26 }],
+      slides: [{ title: 'Forces', layout: 'Title Slide', layoutId: 'title', kinds: ['2 graphs'], kindCounts: [['graph', 2]], background: '#fff', text: '#000' }],
+      contents: ['2 graphs', 'Plugin'], contentCounts: [['graph', 2], ['plugin:x', 1]],
+    }
+    const tp = templatePage({ origin, template: { ...card('8-bit-talk'), field: 'Engineering and CS', theme: 'Pixel' }, facts, others: [], guestEnabled: true, analytics: null, index: false, lang: 'fr' })
+    const fr = require('../i18n/locales/fr.json').site.template
+    assert.match(tp, /<html lang="fr">/)
+    assert.ok(tp.includes(gallery.fr.items['8-bit-talk'].title))
+    for (const words of [fr.use, fr.bySlide, fr.layouts.title, fr.kinds.graph.other.replace('{count}', '2'), fr.kinds.plugin.one, fr.colors.background, fr.sizes.bodySize, fr.textFont]) assert.ok(tp.includes(words), words)
+    assert.doesNotMatch(tp, /Use this template|Slide by slide|Title Slide|2 graphs/)
+  })
+
   it('heads the hosted site’s example and template pages with the landing page’s tabs', () => {
     const tabsOf = html => {
       const nav = html.match(/<nav aria-label="Main">([\s\S]*?)<\/nav>/)[1]

@@ -37,7 +37,261 @@
   },
   "site": {
     "tagline": "Interactive slides for complex concepts",
-    "description": "Parallax is a slide editor that runs in your browser. Put live graphs, physics and circuit diagrams, equations and 3D molecules on a slide, and move them while you present. Free to start, open source."
+    "description": "Parallax is a slide editor that runs in your browser. Put live graphs, physics and circuit diagrams, equations and 3D molecules on a slide, and move them while you present. Free to start, open source.",
+    "chrome": {
+      "main": "Main",
+      "home": "Parallax home",
+      "beta": "Beta",
+      "signIn": "Sign in",
+      "sections": "Sections",
+      "templates": "Templates",
+      "plugins": "Plugins",
+      "tutorials": "Tutorials",
+      "install": "Install",
+      "docs": "Docs",
+      "support": "Support",
+      "allExamples": "All examples",
+      "toDark": "Switch to dark theme",
+      "toLight": "Switch to light theme",
+      "license": "© 2026 Parallax Presentations LLC. Licensed under AGPL-3.0.",
+      "supportLine": "Support:",
+      "help": "Help",
+      "privacy": "Privacy",
+      "sectionLinks": {
+        "features": "Features",
+        "examples": "Examples",
+        "compare": "Compared with other tools",
+        "workflow": "How it works",
+        "ai": "AI agents",
+        "start": "Sign up, self host, or download"
+      }
+    },
+    "example": {
+      "title": "{title} · Parallax examples",
+      "description": "{desc} A live Parallax deck.",
+      "descriptionBare": "{title}, a live Parallax deck.",
+      "thumbAlt": "The first slide of {title}",
+      "frameTitle": "{title}, a live Parallax deck",
+      "openEditor": "Open in the editor",
+      "openEditorNote": "Opens a copy you can change, with no account. It lasts until you close the tab.",
+      "makeOwn": "Make your own with Parallax",
+      "hint": "A live deck, as it’s presented. Click the slide, then press <kbd>→</kbd> to step through it and <kbd>←</kbd> to go back.",
+      "more": "More examples"
+    },
+    "template": {
+      "title": "{title} · Parallax templates",
+      "description": "{desc} A Parallax template to copy and make your own.",
+      "descriptionBare": "{title}, a Parallax template to copy and make your own.",
+      "label": "Template",
+      "back": "← Back",
+      "next": "Next →",
+      "hint": "Back and Next step through each slide’s builds, as <kbd>←</kbd> and <kbd>→</kbd> do. Pick a slide below to jump to it.",
+      "slides": "Slides",
+      "slideLabel": "Slide {n}: {title}",
+      "showSlide": "Show slide {n}",
+      "use": "Use this template",
+      "copyNote": "A copy of all {count} slides goes in your presentations, yours to change. The template stays as it is.",
+      "signInNote": "You’ll sign in or sign up first if you haven’t.",
+      "tryGuest": "Try it without an account",
+      "theme": "Theme",
+      "themeSr": " theme",
+      "ownTheme": ", a theme of the deck’s own, on {base}",
+      "ownColors": ", with colors of its own",
+      "ownSheet": " and a stylesheet of its own",
+      "textFont": "Text font",
+      "headingFont": "Heading font",
+      "stylesheet": "Its stylesheet",
+      "contents": "What’s in it",
+      "bySlide": "Slide by slide",
+      "more": "More templates",
+      "colors": {
+        "background": "Background",
+        "text": "Text",
+        "heading": "Headings",
+        "link": "Links",
+        "accent": "Accent"
+      },
+      "sizes": {
+        "bodySize": "Body text",
+        "h1Size": "Heading 1",
+        "h2Size": "Heading 2, slide titles",
+        "h3Size": "Heading 3"
+      },
+      "layouts": {
+        "title": "Title Slide",
+        "title-content": "Title and Content",
+        "two-column": "Two Column",
+        "image-text": "Image + Text",
+        "section-header": "Section Header",
+        "three-column": "Three Column",
+        "comparison": "Comparison",
+        "big-number": "Big Number",
+        "system-axial": "Axial",
+        "system-bilateral": "Bilateral",
+        "system-grid": "Grid System",
+        "system-modular": "Modular",
+        "system-transitional": "Transitional",
+        "system-radial": "Radial"
+      },
+      "kinds": {
+        "text": {
+          "one": "Text box",
+          "other": "{count} text boxes"
+        },
+        "shape": {
+          "one": "Shape",
+          "other": "{count} shapes"
+        },
+        "image": {
+          "one": "Image",
+          "other": "{count} images"
+        },
+        "graph": {
+          "one": "Graph",
+          "other": "{count} graphs"
+        },
+        "equation": {
+          "one": "Equation",
+          "other": "{count} equations"
+        },
+        "code": {
+          "one": "Code block",
+          "other": "{count} code blocks"
+        },
+        "table": {
+          "one": "Table",
+          "other": "{count} tables"
+        },
+        "latex": {
+          "one": "LaTeX block",
+          "other": "{count} LaTeX blocks"
+        },
+        "tikz": {
+          "one": "TikZ diagram",
+          "other": "{count} TikZ diagrams"
+        },
+        "html": {
+          "one": "HTML embed",
+          "other": "{count} HTML embeds"
+        },
+        "video": {
+          "one": "Video",
+          "other": "{count} videos"
+        },
+        "audio": {
+          "one": "Audio clip",
+          "other": "{count} audio clips"
+        },
+        "molecule": {
+          "one": "Molecule",
+          "other": "{count} molecules"
+        },
+        "model": {
+          "one": "3D model",
+          "other": "{count} 3D models"
+        },
+        "feynman": {
+          "one": "Feynman diagram",
+          "other": "{count} Feynman diagrams"
+        },
+        "circuit": {
+          "one": "Circuit",
+          "other": "{count} circuits"
+        },
+        "logic": {
+          "one": "Logic diagram",
+          "other": "{count} logic diagrams"
+        },
+        "freebody": {
+          "one": "Free-body diagram",
+          "other": "{count} free-body diagrams"
+        },
+        "venn": {
+          "one": "Venn diagram",
+          "other": "{count} Venn diagrams"
+        },
+        "timing": {
+          "one": "Timing diagram",
+          "other": "{count} timing diagrams"
+        },
+        "gantt": {
+          "one": "Gantt chart",
+          "other": "{count} Gantt charts"
+        },
+        "chart": {
+          "one": "Chart",
+          "other": "{count} charts"
+        },
+        "music": {
+          "one": "Score",
+          "other": "{count} scores"
+        },
+        "imageviewer": {
+          "one": "Image viewer",
+          "other": "{count} image viewers"
+        },
+        "raydiagram": {
+          "one": "Ray diagram",
+          "other": "{count} ray diagrams"
+        },
+        "geometry": {
+          "one": "Geometry construction",
+          "other": "{count} geometry constructions"
+        },
+        "periodic": {
+          "one": "Periodic table",
+          "other": "{count} periodic tables"
+        },
+        "poll": {
+          "one": "Poll",
+          "other": "{count} polls"
+        },
+        "harmonics": {
+          "one": "Spherical harmonic",
+          "other": "{count} spherical harmonics"
+        },
+        "timeline": {
+          "one": "Timeline",
+          "other": "{count} timelines"
+        },
+        "text3d": {
+          "one": "3D text",
+          "other": "{count} 3D text"
+        },
+        "textpath": {
+          "one": "Text on a path",
+          "other": "{count} texts on paths"
+        },
+        "drawing": {
+          "one": "Drawing",
+          "other": "{count} drawings"
+        },
+        "icon": {
+          "one": "Icon",
+          "other": "{count} icons"
+        },
+        "callout": {
+          "one": "Callout",
+          "other": "{count} callouts"
+        },
+        "markdown": {
+          "one": "Markdown block",
+          "other": "{count} Markdown blocks"
+        },
+        "p5": {
+          "one": "P5.js sketch",
+          "other": "{count} p5.js sketches"
+        },
+        "plugin": {
+          "one": "Plugin",
+          "other": "{count} plugins"
+        },
+        "element": {
+          "one": "Element",
+          "other": "{count} elements"
+        }
+      }
+    }
   },
   "join": {
     "title": "Join · Parallax",

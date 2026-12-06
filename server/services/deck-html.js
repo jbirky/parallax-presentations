@@ -54710,14 +54710,17 @@ function templateFacts(deck) {
   const textFont = deckFont(deckTextFont(deck?.globalFont, themeId));
   const css = typeof deck?.themeCss === "string" ? deck.themeCss.trim() : "";
   const named = typeof deck?.themeSource?.name === "string" ? deck.themeSource.name.trim().slice(0, 80) : "";
-  const colors = [["Background", t.background], ["Text", t.text], ["Headings", t.heading], ["Links", t.link], ["Accent", t.accent]].filter(([, value], i, all2) => value && all2.findIndex(([, v]) => v === value) === i).map(([name50, value]) => ({ name: name50, value }));
+  const colors = [["background", "Background", t.background], ["text", "Text", t.text], ["heading", "Headings", t.heading], ["link", "Links", t.link], ["accent", "Accent", t.accent]].filter(([, , value], i, all2) => value && all2.findIndex(([, , v]) => v === value) === i).map(([role, name50, value]) => ({ role, name: name50, value }));
   const slides = (Array.isArray(deck?.slides) ? deck.slides : []).map((slide, i) => {
     const palette = slidePalette(slide, themeId, deck?.themeColors);
     return {
       title: slideTitle(slide, i),
       // A blank slide's layout says nothing about it
       layout: slide?.layout !== "blank" ? SLIDE_TEMPLATES[slide?.layout]?.label || "" : "",
+      layoutId: slide?.layout !== "blank" && SLIDE_TEMPLATES[slide?.layout] ? slide.layout : "",
       kinds: kindsOf(slide?.elements).filter(([type]) => !PLAIN.has(type)).map(([type, n]) => counted(type, n)),
+      // The same as [type, count], for naming them in another language
+      kindCounts: kindsOf(slide?.elements).filter(([type]) => !PLAIN.has(type)),
       background: palette.bg || t.background,
       text: palette.text
     };
@@ -54736,13 +54739,14 @@ function templateFacts(deck) {
     colors,
     fonts: { text: fontName(textFont), heading: fontName(styles.headingFont) || fontName(textFont) },
     sizes: [
-      ["Body text", styles.bodySize ?? DEFAULT_SIZES.bodySize],
-      ["Heading 1", styles.h1Size ?? DEFAULT_SIZES.h1Size],
-      ["Heading 2, slide titles", styles.h2Size ?? DEFAULT_SIZES.h2Size],
-      ["Heading 3", styles.h3Size ?? DEFAULT_SIZES.h3Size]
-    ].map(([name50, px]) => ({ name: name50, px: Math.round(px) })),
+      ["bodySize", "Body text", styles.bodySize ?? DEFAULT_SIZES.bodySize],
+      ["h1Size", "Heading 1", styles.h1Size ?? DEFAULT_SIZES.h1Size],
+      ["h2Size", "Heading 2, slide titles", styles.h2Size ?? DEFAULT_SIZES.h2Size],
+      ["h3Size", "Heading 3", styles.h3Size ?? DEFAULT_SIZES.h3Size]
+    ].map(([key, name50, px]) => ({ key, name: name50, px: Math.round(px) })),
     slides,
-    contents: all.map(([type, n]) => counted(type, n))
+    contents: all.map(([type, n]) => counted(type, n)),
+    contentCounts: all
   };
 }
 // Annotate the CommonJS export names for ESM import in node:

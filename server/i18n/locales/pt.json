@@ -40,7 +40,261 @@
   },
   "site": {
     "tagline": "Slides interativos para conceitos complexos",
-    "description": "Parallax é um editor de slides que roda no seu navegador. Coloque gráficos interativos, diagramas de física e de circuitos, equações e moléculas em 3D em um slide, e mova-os enquanto apresenta. Grátis para começar, código aberto."
+    "description": "Parallax é um editor de slides que roda no seu navegador. Coloque gráficos interativos, diagramas de física e de circuitos, equações e moléculas em 3D em um slide, e mova-os enquanto apresenta. Grátis para começar, código aberto.",
+    "chrome": {
+      "main": "Principal",
+      "home": "Página inicial do Parallax",
+      "beta": "Beta",
+      "signIn": "Entrar",
+      "sections": "Seções",
+      "templates": "Modelos",
+      "plugins": "Plugins",
+      "tutorials": "Tutoriais",
+      "install": "Instalar",
+      "docs": "Documentação",
+      "support": "Suporte",
+      "allExamples": "Todos os exemplos",
+      "toDark": "Mudar para o tema escuro",
+      "toLight": "Mudar para o tema claro",
+      "license": "© 2026 Parallax Presentations LLC. Licenciado sob a AGPL-3.0.",
+      "supportLine": "Suporte:",
+      "help": "Ajuda",
+      "privacy": "Privacidade",
+      "sectionLinks": {
+        "features": "Recursos",
+        "examples": "Exemplos",
+        "compare": "Comparado com outras ferramentas",
+        "workflow": "Como funciona",
+        "ai": "Agentes de IA",
+        "start": "Crie uma conta, hospede você mesmo ou baixe"
+      }
+    },
+    "example": {
+      "title": "{title} · exemplos do Parallax",
+      "description": "{desc} Uma apresentação interativa do Parallax.",
+      "descriptionBare": "{title}, uma apresentação interativa do Parallax.",
+      "thumbAlt": "O primeiro slide de {title}",
+      "frameTitle": "{title}, uma apresentação interativa do Parallax",
+      "openEditor": "Abrir no editor",
+      "openEditorNote": "Abre uma cópia que você pode alterar, sem conta. Ela dura até você fechar a aba.",
+      "makeOwn": "Crie a sua com o Parallax",
+      "hint": "Uma apresentação interativa, do jeito que é apresentada. Clique no slide e pressione <kbd>→</kbd> para avançar e <kbd>←</kbd> para voltar.",
+      "more": "Mais exemplos"
+    },
+    "template": {
+      "title": "{title} · modelos do Parallax",
+      "description": "{desc} Um modelo do Parallax para copiar e deixar do seu jeito.",
+      "descriptionBare": "{title}, um modelo do Parallax para copiar e deixar do seu jeito.",
+      "label": "Modelo",
+      "back": "← Voltar",
+      "next": "Avançar →",
+      "hint": "Voltar e Avançar passam pelas etapas de montagem de cada slide, como <kbd>←</kbd> e <kbd>→</kbd>. Escolha um slide abaixo para ir direto a ele.",
+      "slides": "Slides",
+      "slideLabel": "Slide {n}: {title}",
+      "showSlide": "Mostrar o slide {n}",
+      "use": "Usar este modelo",
+      "copyNote": "Uma cópia de todos os {count} slides vai para as suas apresentações, para você alterar como quiser. O modelo continua como está.",
+      "signInNote": "Se ainda não tiver entrado, você vai entrar ou criar uma conta primeiro.",
+      "tryGuest": "Experimente sem uma conta",
+      "theme": "Tema",
+      "themeSr": " (tema)",
+      "ownTheme": ", um tema próprio da apresentação, baseado em {base}",
+      "ownColors": ", com cores próprias",
+      "ownSheet": " e uma folha de estilo própria",
+      "textFont": "Fonte do texto",
+      "headingFont": "Fonte dos títulos",
+      "stylesheet": "A folha de estilo",
+      "contents": "O que tem nele",
+      "bySlide": "Slide por slide",
+      "more": "Mais modelos",
+      "colors": {
+        "background": "Fundo",
+        "text": "Texto",
+        "heading": "Títulos",
+        "link": "Links",
+        "accent": "Destaque"
+      },
+      "sizes": {
+        "bodySize": "Texto do corpo",
+        "h1Size": "Título 1",
+        "h2Size": "Título 2, títulos dos slides",
+        "h3Size": "Título 3"
+      },
+      "layouts": {
+        "title": "Slide de título",
+        "title-content": "Título e conteúdo",
+        "two-column": "Duas colunas",
+        "image-text": "Imagem + texto",
+        "section-header": "Cabeçalho de seção",
+        "three-column": "Três colunas",
+        "comparison": "Comparação",
+        "big-number": "Número grande",
+        "system-axial": "Axial",
+        "system-bilateral": "Bilateral",
+        "system-grid": "Sistema de grade",
+        "system-modular": "Modular",
+        "system-transitional": "Transicional",
+        "system-radial": "Radial"
+      },
+      "kinds": {
+        "text": {
+          "one": "Caixa de texto",
+          "other": "{count} caixas de texto"
+        },
+        "shape": {
+          "one": "Forma",
+          "other": "{count} formas"
+        },
+        "image": {
+          "one": "Imagem",
+          "other": "{count} imagens"
+        },
+        "graph": {
+          "one": "Gráfico",
+          "other": "{count} gráficos"
+        },
+        "equation": {
+          "one": "Equação",
+          "other": "{count} equações"
+        },
+        "code": {
+          "one": "Bloco de código",
+          "other": "{count} blocos de código"
+        },
+        "table": {
+          "one": "Tabela",
+          "other": "{count} tabelas"
+        },
+        "latex": {
+          "one": "Bloco LaTeX",
+          "other": "{count} blocos LaTeX"
+        },
+        "tikz": {
+          "one": "Diagrama TikZ",
+          "other": "{count} diagramas TikZ"
+        },
+        "html": {
+          "one": "HTML incorporado",
+          "other": "{count} HTMLs incorporados"
+        },
+        "video": {
+          "one": "Vídeo",
+          "other": "{count} vídeos"
+        },
+        "audio": {
+          "one": "Clipe de áudio",
+          "other": "{count} clipes de áudio"
+        },
+        "molecule": {
+          "one": "Molécula",
+          "other": "{count} moléculas"
+        },
+        "model": {
+          "one": "Modelo 3D",
+          "other": "{count} modelos 3D"
+        },
+        "feynman": {
+          "one": "Diagrama de Feynman",
+          "other": "{count} diagramas de Feynman"
+        },
+        "circuit": {
+          "one": "Diagrama de circuito",
+          "other": "{count} diagramas de circuito"
+        },
+        "logic": {
+          "one": "Diagrama lógico",
+          "other": "{count} diagramas lógicos"
+        },
+        "freebody": {
+          "one": "Diagrama de corpo livre",
+          "other": "{count} diagramas de corpo livre"
+        },
+        "venn": {
+          "one": "Diagrama de Venn",
+          "other": "{count} diagramas de Venn"
+        },
+        "timing": {
+          "one": "Diagrama de tempo",
+          "other": "{count} diagramas de tempo"
+        },
+        "gantt": {
+          "one": "Gráfico de Gantt",
+          "other": "{count} gráficos de Gantt"
+        },
+        "chart": {
+          "one": "Gráfico",
+          "other": "{count} gráficos"
+        },
+        "music": {
+          "one": "Partitura",
+          "other": "{count} partituras"
+        },
+        "imageviewer": {
+          "one": "Visualizador de imagem",
+          "other": "{count} visualizadores de imagem"
+        },
+        "raydiagram": {
+          "one": "Diagrama de raios",
+          "other": "{count} diagramas de raios"
+        },
+        "geometry": {
+          "one": "Construção geométrica",
+          "other": "{count} construções geométricas"
+        },
+        "periodic": {
+          "one": "Tabela periódica",
+          "other": "{count} tabelas periódicas"
+        },
+        "poll": {
+          "one": "Enquete",
+          "other": "{count} enquetes"
+        },
+        "harmonics": {
+          "one": "Harmônico esférico",
+          "other": "{count} harmônicos esféricos"
+        },
+        "timeline": {
+          "one": "Linha do tempo",
+          "other": "{count} linhas do tempo"
+        },
+        "text3d": {
+          "one": "Texto 3D",
+          "other": "{count} textos 3D"
+        },
+        "textpath": {
+          "one": "Texto em curva",
+          "other": "{count} textos em curva"
+        },
+        "drawing": {
+          "one": "Desenho",
+          "other": "{count} desenhos"
+        },
+        "icon": {
+          "one": "Ícone",
+          "other": "{count} ícones"
+        },
+        "callout": {
+          "one": "Marcador",
+          "other": "{count} marcadores"
+        },
+        "markdown": {
+          "one": "Bloco Markdown",
+          "other": "{count} blocos Markdown"
+        },
+        "p5": {
+          "one": "Sketch p5.js",
+          "other": "{count} sketches p5.js"
+        },
+        "plugin": {
+          "one": "Plugin",
+          "other": "{count} plugins"
+        },
+        "element": {
+          "one": "Elemento",
+          "other": "{count} elementos"
+        }
+      }
+    }
   },
   "join": {
     "title": "Entrar · Parallax",

@@ -40,7 +40,261 @@
   },
   "site": {
     "tagline": "Interaktive Folien für komplexe Konzepte",
-    "description": "Parallax ist ein Folien-Editor, der in deinem Browser läuft. Setze Live-Graphen, Physikdiagramme und Schaltpläne, Formeln und 3D-Moleküle auf eine Folie und bewege sie, während du präsentierst. Kostenlos starten, Open Source."
+    "description": "Parallax ist ein Folien-Editor, der in deinem Browser läuft. Setze Live-Graphen, Physikdiagramme und Schaltpläne, Formeln und 3D-Moleküle auf eine Folie und bewege sie, während du präsentierst. Kostenlos starten, Open Source.",
+    "chrome": {
+      "main": "Hauptinhalt",
+      "home": "Parallax-Startseite",
+      "beta": "Beta",
+      "signIn": "Anmelden",
+      "sections": "Abschnitte",
+      "templates": "Vorlagen",
+      "plugins": "Plugins",
+      "tutorials": "Anleitungen",
+      "install": "Installieren",
+      "docs": "Doku",
+      "support": "Support",
+      "allExamples": "Alle Beispiele",
+      "toDark": "Zum dunklen Design wechseln",
+      "toLight": "Zum hellen Design wechseln",
+      "license": "© 2026 Parallax Presentations LLC. Lizenziert unter AGPL-3.0.",
+      "supportLine": "Support:",
+      "help": "Hilfe",
+      "privacy": "Datenschutz",
+      "sectionLinks": {
+        "features": "Funktionen",
+        "examples": "Beispiele",
+        "compare": "Im Vergleich mit anderen Tools",
+        "workflow": "So funktioniert’s",
+        "ai": "KI-Agenten",
+        "start": "Registrieren, selbst hosten oder herunterladen"
+      }
+    },
+    "example": {
+      "title": "{title} · Parallax-Beispiele",
+      "description": "{desc} Eine Live-Präsentation in Parallax.",
+      "descriptionBare": "{title}, eine Live-Präsentation in Parallax.",
+      "thumbAlt": "Die erste Folie von {title}",
+      "frameTitle": "{title}, eine Live-Präsentation in Parallax",
+      "openEditor": "Im Editor öffnen",
+      "openEditorNote": "Öffnet eine Kopie, die du ändern kannst, ganz ohne Konto. Sie bleibt, bis du den Tab schließt.",
+      "makeOwn": "Erstelle deine eigene mit Parallax",
+      "hint": "Eine Live-Präsentation, so wie sie vorgeführt wird. Klicke auf die Folie und drücke dann <kbd>→</kbd>, um sie Schritt für Schritt durchzugehen, und <kbd>←</kbd>, um zurückzugehen.",
+      "more": "Weitere Beispiele"
+    },
+    "template": {
+      "title": "{title} · Parallax-Vorlagen",
+      "description": "{desc} Eine Parallax-Vorlage zum Kopieren und Anpassen.",
+      "descriptionBare": "{title}, eine Parallax-Vorlage zum Kopieren und Anpassen.",
+      "label": "Vorlage",
+      "back": "← Zurück",
+      "next": "Weiter →",
+      "hint": "Zurück und Weiter gehen die Aufbauschritte jeder Folie durch, wie <kbd>←</kbd> und <kbd>→</kbd>. Wähle unten eine Folie, um direkt zu ihr zu springen.",
+      "slides": "Folien",
+      "slideLabel": "Folie {n}: {title}",
+      "showSlide": "Folie {n} anzeigen",
+      "use": "Diese Vorlage verwenden",
+      "copyNote": "Eine Kopie aller {count} Folien landet in deinen Präsentationen, und du kannst sie frei ändern. Die Vorlage selbst bleibt unverändert.",
+      "signInNote": "Falls du noch nicht angemeldet bist, meldest du dich zuerst an oder registrierst dich.",
+      "tryGuest": "Ohne Konto ausprobieren",
+      "theme": "Design",
+      "themeSr": " (Design)",
+      "ownTheme": ", ein eigenes Design der Präsentation auf Basis von {base}",
+      "ownColors": ", mit eigenen Farben",
+      "ownSheet": " und einem eigenen Stylesheet",
+      "textFont": "Schrift für Text",
+      "headingFont": "Schrift für Überschriften",
+      "stylesheet": "Das Stylesheet",
+      "contents": "Was drin ist",
+      "bySlide": "Folie für Folie",
+      "more": "Weitere Vorlagen",
+      "colors": {
+        "background": "Hintergrund",
+        "text": "Text",
+        "heading": "Überschriften",
+        "link": "Links",
+        "accent": "Akzent"
+      },
+      "sizes": {
+        "bodySize": "Fließtext",
+        "h1Size": "Überschrift 1",
+        "h2Size": "Überschrift 2, Folientitel",
+        "h3Size": "Überschrift 3"
+      },
+      "layouts": {
+        "title": "Titelfolie",
+        "title-content": "Titel und Inhalt",
+        "two-column": "Zwei Spalten",
+        "image-text": "Bild + Text",
+        "section-header": "Abschnittsüberschrift",
+        "three-column": "Drei Spalten",
+        "comparison": "Vergleich",
+        "big-number": "Große Zahl",
+        "system-axial": "Axial",
+        "system-bilateral": "Bilateral",
+        "system-grid": "Rastersystem",
+        "system-modular": "Modular",
+        "system-transitional": "Übergang",
+        "system-radial": "Radial"
+      },
+      "kinds": {
+        "text": {
+          "one": "Textfeld",
+          "other": "{count} Textfelder"
+        },
+        "shape": {
+          "one": "Form",
+          "other": "{count} Formen"
+        },
+        "image": {
+          "one": "Bild",
+          "other": "{count} Bilder"
+        },
+        "graph": {
+          "one": "Graph",
+          "other": "{count} Graphen"
+        },
+        "equation": {
+          "one": "Formel",
+          "other": "{count} Formeln"
+        },
+        "code": {
+          "one": "Codeblock",
+          "other": "{count} Codeblöcke"
+        },
+        "table": {
+          "one": "Tabelle",
+          "other": "{count} Tabellen"
+        },
+        "latex": {
+          "one": "LaTeX-Block",
+          "other": "{count} LaTeX-Blöcke"
+        },
+        "tikz": {
+          "one": "TikZ-Diagramm",
+          "other": "{count} TikZ-Diagramme"
+        },
+        "html": {
+          "one": "HTML-Einbettung",
+          "other": "{count} HTML-Einbettungen"
+        },
+        "video": {
+          "one": "Video",
+          "other": "{count} Videos"
+        },
+        "audio": {
+          "one": "Audioclip",
+          "other": "{count} Audioclips"
+        },
+        "molecule": {
+          "one": "Molekül",
+          "other": "{count} Moleküle"
+        },
+        "model": {
+          "one": "3D-Modell",
+          "other": "{count} 3D-Modelle"
+        },
+        "feynman": {
+          "one": "Feynman-Diagramm",
+          "other": "{count} Feynman-Diagramme"
+        },
+        "circuit": {
+          "one": "Schaltung",
+          "other": "{count} Schaltungen"
+        },
+        "logic": {
+          "one": "Logikdiagramm",
+          "other": "{count} Logikdiagramme"
+        },
+        "freebody": {
+          "one": "Kräftediagramm",
+          "other": "{count} Kräftediagramme"
+        },
+        "venn": {
+          "one": "Venn-Diagramm",
+          "other": "{count} Venn-Diagramme"
+        },
+        "timing": {
+          "one": "Zeitdiagramm",
+          "other": "{count} Zeitdiagramme"
+        },
+        "gantt": {
+          "one": "Gantt-Diagramm",
+          "other": "{count} Gantt-Diagramme"
+        },
+        "chart": {
+          "one": "Diagramm",
+          "other": "{count} Diagramme"
+        },
+        "music": {
+          "one": "Notensatz",
+          "other": "{count} Notensätze"
+        },
+        "imageviewer": {
+          "one": "Bildbetrachter",
+          "other": "{count} Bildbetrachter"
+        },
+        "raydiagram": {
+          "one": "Strahlendiagramm",
+          "other": "{count} Strahlendiagramme"
+        },
+        "geometry": {
+          "one": "Geometrische Konstruktion",
+          "other": "{count} geometrische Konstruktionen"
+        },
+        "periodic": {
+          "one": "Periodensystem",
+          "other": "{count} Periodensysteme"
+        },
+        "poll": {
+          "one": "Umfrage",
+          "other": "{count} Umfragen"
+        },
+        "harmonics": {
+          "one": "Kugelflächenfunktion",
+          "other": "{count} Kugelflächenfunktionen"
+        },
+        "timeline": {
+          "one": "Zeitleiste",
+          "other": "{count} Zeitleisten"
+        },
+        "text3d": {
+          "one": "3D-Text",
+          "other": "{count} 3D-Texte"
+        },
+        "textpath": {
+          "one": "Text auf einem Pfad",
+          "other": "{count} Texte auf Pfaden"
+        },
+        "drawing": {
+          "one": "Zeichnung",
+          "other": "{count} Zeichnungen"
+        },
+        "icon": {
+          "one": "Symbol",
+          "other": "{count} Symbole"
+        },
+        "callout": {
+          "one": "Hinweisfeld",
+          "other": "{count} Hinweisfelder"
+        },
+        "markdown": {
+          "one": "Markdown-Block",
+          "other": "{count} Markdown-Blöcke"
+        },
+        "p5": {
+          "one": "p5.js-Sketch",
+          "other": "{count} p5.js-Sketches"
+        },
+        "plugin": {
+          "one": "Plugin",
+          "other": "{count} Plugins"
+        },
+        "element": {
+          "one": "Element",
+          "other": "{count} Elemente"
+        }
+      }
+    }
   },
   "join": {
     "title": "Beitreten · Parallax",

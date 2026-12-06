@@ -40,7 +40,261 @@
   },
   "site": {
     "tagline": "Interactieve dia's voor complexe concepten",
-    "description": "Parallax is een dia-editor die in je browser draait. Zet live grafieken, natuurkundige diagrammen en schakelschema's, vergelijkingen en 3D-moleculen op een dia, en beweeg ze terwijl je presenteert. Gratis om te beginnen, open source."
+    "description": "Parallax is een dia-editor die in je browser draait. Zet live grafieken, natuurkundige diagrammen en schakelschema's, vergelijkingen en 3D-moleculen op een dia, en beweeg ze terwijl je presenteert. Gratis om te beginnen, open source.",
+    "chrome": {
+      "main": "Hoofdmenu",
+      "home": "Parallax-startpagina",
+      "beta": "Bèta",
+      "signIn": "Inloggen",
+      "sections": "Secties",
+      "templates": "Sjablonen",
+      "plugins": "Plug-ins",
+      "tutorials": "Tutorials",
+      "install": "Installeren",
+      "docs": "Documentatie",
+      "support": "Support",
+      "allExamples": "Alle voorbeelden",
+      "toDark": "Naar donker thema",
+      "toLight": "Naar licht thema",
+      "license": "© 2026 Parallax Presentations LLC. Gelicentieerd onder AGPL-3.0.",
+      "supportLine": "Support:",
+      "help": "Help",
+      "privacy": "Privacy",
+      "sectionLinks": {
+        "features": "Functies",
+        "examples": "Voorbeelden",
+        "compare": "Vergeleken met andere tools",
+        "workflow": "Hoe het werkt",
+        "ai": "AI-agents",
+        "start": "Aanmelden, zelf hosten of downloaden"
+      }
+    },
+    "example": {
+      "title": "{title} · Parallax-voorbeelden",
+      "description": "{desc} Een live Parallax-presentatie.",
+      "descriptionBare": "{title}, een live Parallax-presentatie.",
+      "thumbAlt": "De eerste dia van {title}",
+      "frameTitle": "{title}, een live Parallax-presentatie",
+      "openEditor": "Openen in de editor",
+      "openEditorNote": "Opent een kopie die je kunt aanpassen, zonder account. Die blijft bestaan tot je het tabblad sluit.",
+      "makeOwn": "Maak je eigen met Parallax",
+      "hint": "Een live presentatie, zoals die wordt gepresenteerd. Klik op de dia en druk op <kbd>→</kbd> om erdoorheen te stappen en op <kbd>←</kbd> om terug te gaan.",
+      "more": "Meer voorbeelden"
+    },
+    "template": {
+      "title": "{title} · Parallax-sjablonen",
+      "description": "{desc} Een Parallax-sjabloon om te kopiëren en je eigen te maken.",
+      "descriptionBare": "{title}, een Parallax-sjabloon om te kopiëren en je eigen te maken.",
+      "label": "Sjabloon",
+      "back": "← Terug",
+      "next": "Volgende →",
+      "hint": "Terug en Volgende stappen door de opbouw van elke dia, net als <kbd>←</kbd> en <kbd>→</kbd>. Kies hieronder een dia om ernaartoe te springen.",
+      "slides": "Dia's",
+      "slideLabel": "Dia {n}: {title}",
+      "showSlide": "Dia {n} tonen",
+      "use": "Dit sjabloon gebruiken",
+      "copyNote": "Een kopie van alle {count} dia's komt bij je presentaties, om naar wens aan te passen. Het sjabloon zelf blijft zoals het is.",
+      "signInNote": "Je logt eerst in of meldt je aan als je dat nog niet hebt gedaan.",
+      "tryGuest": "Probeer het zonder account",
+      "theme": "Thema",
+      "themeSr": " (thema)",
+      "ownTheme": ", een eigen thema van de presentatie, op basis van {base}",
+      "ownColors": ", met eigen kleuren",
+      "ownSheet": " en een eigen stylesheet",
+      "textFont": "Lettertype tekst",
+      "headingFont": "Lettertype koppen",
+      "stylesheet": "De stylesheet",
+      "contents": "Wat erin zit",
+      "bySlide": "Dia voor dia",
+      "more": "Meer sjablonen",
+      "colors": {
+        "background": "Achtergrond",
+        "text": "Tekst",
+        "heading": "Koppen",
+        "link": "Links",
+        "accent": "Accent"
+      },
+      "sizes": {
+        "bodySize": "Hoofdtekst",
+        "h1Size": "Kop 1",
+        "h2Size": "Kop 2, diatitels",
+        "h3Size": "Kop 3"
+      },
+      "layouts": {
+        "title": "Titeldia",
+        "title-content": "Titel en inhoud",
+        "two-column": "Twee kolommen",
+        "image-text": "Afbeelding + tekst",
+        "section-header": "Sectiekop",
+        "three-column": "Drie kolommen",
+        "comparison": "Vergelijking",
+        "big-number": "Groot getal",
+        "system-axial": "Axiaal",
+        "system-bilateral": "Bilateraal",
+        "system-grid": "Rastersysteem",
+        "system-modular": "Modulair",
+        "system-transitional": "Transitioneel",
+        "system-radial": "Radiaal"
+      },
+      "kinds": {
+        "text": {
+          "one": "Tekstvak",
+          "other": "{count} tekstvakken"
+        },
+        "shape": {
+          "one": "Vorm",
+          "other": "{count} vormen"
+        },
+        "image": {
+          "one": "Afbeelding",
+          "other": "{count} afbeeldingen"
+        },
+        "graph": {
+          "one": "Grafiek",
+          "other": "{count} grafieken"
+        },
+        "equation": {
+          "one": "Vergelijking",
+          "other": "{count} vergelijkingen"
+        },
+        "code": {
+          "one": "Codeblok",
+          "other": "{count} codeblokken"
+        },
+        "table": {
+          "one": "Tabel",
+          "other": "{count} tabellen"
+        },
+        "latex": {
+          "one": "LaTeX-blok",
+          "other": "{count} LaTeX-blokken"
+        },
+        "tikz": {
+          "one": "TikZ-diagram",
+          "other": "{count} TikZ-diagrammen"
+        },
+        "html": {
+          "one": "HTML-insluiting",
+          "other": "{count} HTML-insluitingen"
+        },
+        "video": {
+          "one": "Video",
+          "other": "{count} video's"
+        },
+        "audio": {
+          "one": "Audiofragment",
+          "other": "{count} audiofragmenten"
+        },
+        "molecule": {
+          "one": "Molecuul",
+          "other": "{count} moleculen"
+        },
+        "model": {
+          "one": "3D-model",
+          "other": "{count} 3D-modellen"
+        },
+        "feynman": {
+          "one": "Feynmandiagram",
+          "other": "{count} Feynmandiagrammen"
+        },
+        "circuit": {
+          "one": "Schakeling",
+          "other": "{count} schakelingen"
+        },
+        "logic": {
+          "one": "Logisch schema",
+          "other": "{count} logische schema's"
+        },
+        "freebody": {
+          "one": "Vrijlichaamsdiagram",
+          "other": "{count} vrijlichaamsdiagrammen"
+        },
+        "venn": {
+          "one": "Venndiagram",
+          "other": "{count} Venndiagrammen"
+        },
+        "timing": {
+          "one": "Timingdiagram",
+          "other": "{count} timingdiagrammen"
+        },
+        "gantt": {
+          "one": "Gantt-diagram",
+          "other": "{count} Gantt-diagrammen"
+        },
+        "chart": {
+          "one": "Diagram",
+          "other": "{count} diagrammen"
+        },
+        "music": {
+          "one": "Partituur",
+          "other": "{count} partituren"
+        },
+        "imageviewer": {
+          "one": "Afbeeldingsviewer",
+          "other": "{count} afbeeldingsviewers"
+        },
+        "raydiagram": {
+          "one": "Stralengang",
+          "other": "{count} stralengangen"
+        },
+        "geometry": {
+          "one": "Meetkundige constructie",
+          "other": "{count} meetkundige constructies"
+        },
+        "periodic": {
+          "one": "Periodiek systeem",
+          "other": "{count} periodieke systemen"
+        },
+        "poll": {
+          "one": "Peiling",
+          "other": "{count} peilingen"
+        },
+        "harmonics": {
+          "one": "Bolfunctie",
+          "other": "{count} bolfuncties"
+        },
+        "timeline": {
+          "one": "Tijdlijn",
+          "other": "{count} tijdlijnen"
+        },
+        "text3d": {
+          "one": "3D-tekst",
+          "other": "{count} 3D-teksten"
+        },
+        "textpath": {
+          "one": "Tekst op een pad",
+          "other": "{count} teksten op paden"
+        },
+        "drawing": {
+          "one": "Tekening",
+          "other": "{count} tekeningen"
+        },
+        "icon": {
+          "one": "Pictogram",
+          "other": "{count} pictogrammen"
+        },
+        "callout": {
+          "one": "Toelichting",
+          "other": "{count} toelichtingen"
+        },
+        "markdown": {
+          "one": "Markdown-blok",
+          "other": "{count} Markdown-blokken"
+        },
+        "p5": {
+          "one": "p5.js-schets",
+          "other": "{count} p5.js-schetsen"
+        },
+        "plugin": {
+          "one": "Plug-in",
+          "other": "{count} plug-ins"
+        },
+        "element": {
+          "one": "Element",
+          "other": "{count} elementen"
+        }
+      }
+    }
   },
   "join": {
     "title": "Deelnemen · Parallax",
