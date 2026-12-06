@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Browser tests of Parallax: presented decks in every browser and device
 // profile below (cross-platform testing, phases 1 and 2). Pushes run

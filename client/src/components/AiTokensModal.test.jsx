@@ -119,6 +119,21 @@ describe('the AI access dialog', () => {
     act(() => root.unmount())
   })
 
+  it('lists a desktop app as a computer, to sign out', async () => {
+    const laptop = { id: 'd1', name: 'Parallax for Mac on MacBook Pro', host: '', device: true, off: false, createdAt: new Date().toISOString(), lastUsedAt: null }
+    api.getAiTokens
+      .mockResolvedValueOnce({ tokens: [], apps: [laptop], server, signIn: true })
+      .mockResolvedValueOnce({ tokens: [], apps: [], server, signIn: true })
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true)
+    const { el, button } = await render()
+    expect(rows(el)[0]).toContain('Parallax for Mac on MacBook Pro')
+    expect(rows(el)[0]).toContain('Desktop app')
+    await click(button('Sign out Parallax for Mac on MacBook Pro'))
+    expect(confirm.mock.calls[0][0]).toMatch(/stops syncing at once/)
+    expect(api.revokeAiToken).toHaveBeenCalledWith('d1')
+    confirm.mockRestore()
+  })
+
   it('says nothing of apps where none can sign in', async () => {
     api.getAiTokens.mockResolvedValue({ tokens: [], apps: [], server, signIn: false })
     const { el, root } = await render()

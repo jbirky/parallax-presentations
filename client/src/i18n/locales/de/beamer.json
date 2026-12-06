@@ -1,0 +1,123 @@
+{
+  "_review": [
+    "*"
+  ],
+  "titleInsert": "Folien aus LaTeX Beamer",
+  "titleNew": "Neue Präsentation aus LaTeX Beamer",
+  "intro": "Frames werden zu Folien, die du bearbeiten kannst: Text, Mathe, Listen, Abbildungen, Tabellen, Schritte und Notizen.",
+  "help": "Wie Beamer übernommen wird",
+  "close": "Schließen",
+  "defaultTitle": "Beamer-Vortrag",
+  "thumb": {
+    "latexTable": "LaTeX-Tabelle",
+    "stepByStep": "Schritt für Schritt gezeigt",
+    "steps": {
+      "one": "{count} Schritt",
+      "other": "{count} Schritte"
+    }
+  },
+  "errors": {
+    "source": "Dieser Quelltext konnte nicht gelesen werden: {error}",
+    "files": "Diese Dateien konnten nicht gelesen werden: {error}",
+    "upload": "Eine Abbildung wurde nicht hochgeladen",
+    "generic": "Etwas ist schiefgelaufen",
+    "layout": "Die Folien konnten nicht angeordnet werden: {error}"
+  },
+  "busy": {
+    "uploading": "Abbildungen werden hochgeladen ({n} von {total})…",
+    "making": "Präsentation wird erstellt…",
+    "adding": "Folien werden hinzugefügt…",
+    "readingFigures": "Abbildungen werden gelesen…"
+  },
+  "files": {
+    "drop": "Zieh eine <code>.tex</code>-Datei, eine Projekt-<code>.zip</code> (wie Overleaf sie herunterlädt), <code>.bib</code>-Dateien oder Abbildungen hierher.",
+    "figures": {
+      "one": "{count} Abbildung",
+      "other": "{count} Abbildungen"
+    },
+    "choose": "Dateien wählen"
+  },
+  "source": {
+    "label": "Beamer-Quelltext",
+    "placeholder": "Tippe oder füge Beamer-Quelltext ein: ein ganzes Dokument oder nur einige Frames.",
+    "example": "Mit einem Beispiel beginnen"
+  },
+  "options": {
+    "look": "Aussehen",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "steps": "Schritte",
+    "stepsTitle": "\\pause und Overlays wie <2->",
+    "buildUp": "Jede Folie aufbauen",
+    "slidePerStep": "Eine Folie pro Schritt",
+    "finalOnly": "Nur letzter Schritt",
+    "size": "Größe",
+    "asSource": "Wie im Quelltext",
+    "asSourceRatio": "Wie im Quelltext ({ratio})",
+    "selectAll": "Alle auswählen",
+    "selectNone": "Keine auswählen"
+  },
+  "notes": {
+    "title": "Hinweise",
+    "missingCount": {
+      "one": "{count} Abbildung nicht gefunden",
+      "other": "{count} Abbildungen nicht gefunden"
+    },
+    "unlinkedCount": {
+      "one": "{count} Zitat ohne Eintrag",
+      "other": "{count} Zitate ohne Eintrag"
+    },
+    "crowdedCount": {
+      "one": "{count} überfüllter Frame",
+      "other": "{count} überfüllte Frames"
+    },
+    "warningCount": {
+      "one": "{count} Hinweis",
+      "other": "{count} Hinweise"
+    },
+    "missing": "Nicht gefunden: {list}. Zieh die Abbildungen oder die .zip des Projekts hierher; bis dahin erscheinen sie als Kästen.",
+    "unreadable": "Nicht darstellbar: {list}.",
+    "unreadableEps": "Nicht darstellbar: {list} (EPS-Abbildungen müssen zuerst in PDF oder PNG umgewandelt werden).",
+    "unlinked": "Zitate, deren Schlüssel in keiner angegebenen .bib stehen, erscheinen als [key]. Zieh die .bib-Datei hierher, um sie mit dem Literaturverzeichnis zu verknüpfen.",
+    "crowded": {
+      "one": "Frame {list} läuft auch nach dem Verkleinern noch über; prüf ihn nach dem Import.",
+      "other": "Frames {list} laufen auch nach dem Verkleinern noch über; prüf sie nach dem Import."
+    },
+    "frames": {
+      "one": "(Frame {list})",
+      "other": "(Frames {list})"
+    }
+  },
+  "preview": {
+    "empty1": "Die Folien erscheinen hier, während du tippst.",
+    "empty2": "Jeder Frame wird zu einer Folie oder, wenn du willst, zu einer Folie pro Schritt.",
+    "noFrames": "Noch keine Frames: Frames sind <code>{code}</code>.",
+    "titlePage": "Titelseite",
+    "untitled": "Ohne Titel",
+    "slides": {
+      "one": "{count} Folie",
+      "other": "{count} Folien"
+    }
+  },
+  "footer": {
+    "frames": {
+      "one": "{chosen} von {count} Frame",
+      "other": "{chosen} von {count} Frames"
+    },
+    "slides": {
+      "one": "{count} Folie",
+      "other": "{count} Folien"
+    },
+    "references": {
+      "one": "{count} Quelle in der .bib",
+      "other": "{count} Quellen in der .bib"
+    },
+    "cancel": "Abbrechen",
+    "create": "Präsentation erstellen",
+    "addNone": "Folien hinzufügen",
+    "add": {
+      "one": "{count} Folie hinzufügen",
+      "other": "{count} Folien hinzufügen"
+    }
+  }
+}

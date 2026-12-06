@@ -12,9 +12,9 @@ describe('formatSize', () => {
 })
 
 describe('planSummary', () => {
-  it('describes a limited plan, whose older presentations are read-only', () => {
+  it('describes a limited plan, by how many presentations it holds', () => {
     expect(planSummary({ maxPresentations: 3, storageBytes: 100 * MB, maxFileBytes: null }))
-      .toEqual(['3 editable presentations, older ones read-only', '100 MB storage'])
+      .toEqual(['Up to 3 presentations', '100 MB storage'])
   })
 
   it('describes an unlimited plan', () => {
@@ -24,7 +24,7 @@ describe('planSummary', () => {
 
   it('mentions a file size limit and uses the singular', () => {
     expect(planSummary({ maxPresentations: 1, storageBytes: 25 * MB, maxFileBytes: 10 * MB }))
-      .toEqual(['1 editable presentation, older ones read-only', '25 MB storage', 'Files up to 10 MB each'])
+      .toEqual(['Up to 1 presentation', '25 MB storage', 'Files up to 10 MB each'])
   })
 
   it('is empty before the plan loads', () => {

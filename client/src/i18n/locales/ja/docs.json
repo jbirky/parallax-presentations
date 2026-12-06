@@ -1,0 +1,16 @@
+{
+  "_review": [
+    "*"
+  ],
+  "_note": "Drafted by Claude from en.json on 2026-12-04; waiting for a native speaker's review. Empty _review once reviewed.",
+  "loadingDocs": "ドキュメントを読み込んでいます...",
+  "loading": "読み込んでいます...",
+  "failed": "ドキュメントを読み込めませんでした。",
+  "notFound": "# ページが見つかりません\n\nこのドキュメントページを読み込めませんでした。",
+  "search": "ドキュメントを検索",
+  "clearSearch": "検索をクリア",
+  "results": "検索結果",
+  "searching": "検索しています…",
+  "noMatch": "「{query}」に一致する内容はドキュメントにありません。",
+  "untranslated": "このページはまだ翻訳されていないため、英語で表示しています。"
+}

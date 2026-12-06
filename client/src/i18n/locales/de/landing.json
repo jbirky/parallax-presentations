@@ -1,0 +1,858 @@
+{
+  "_review": [
+    "*"
+  ],
+  "_note": "Drafted by Claude from en.json on 2026-12-04; waiting for a native speaker's review. Empty _review once reviewed.",
+  "nav": {
+    "main": "Hauptmenü",
+    "sections": "Bereiche",
+    "templates": "Vorlagen",
+    "plugins": "Plugins",
+    "tutorials": "Tutorials",
+    "install": "Installieren",
+    "docs": "Docs",
+    "support": "Hilfe",
+    "signIn": "Anmelden",
+    "toDark": "Zum dunklen Design wechseln",
+    "toLight": "Zum hellen Design wechseln"
+  },
+  "sectionLinks": {
+    "features": "Funktionen",
+    "examples": "Beispiele",
+    "compare": "Im Vergleich mit anderen Tools",
+    "workflow": "So funktioniert’s",
+    "ai": "KI-Agenten",
+    "start": "Registrieren, selbst hosten oder herunterladen"
+  },
+  "hero": {
+    "eyebrow": "Folien für Forschungsvorträge, Vorlesungen und technische Ideen",
+    "title": "Erstelle interaktive Folien zu",
+    "words": [
+      "Bayes-Statistik",
+      "Quantenmechanik",
+      "Genregulation",
+      "nichtlinearer Dynamik",
+      "Gradientenabstieg",
+      "Fourier-Transformationen",
+      "Proteinfaltung",
+      "Softwaredesign",
+      "Biomechanik des Menschen",
+      "Plattentektonik",
+      "organischer Synthese",
+      "Sternentwicklung",
+      "klinischen Studien",
+      "Datenanalyse"
+    ],
+    "end": ".",
+    "posterAlt": "Die erste Folie einer Live-Präsentation in Parallax",
+    "openLive": "Live-Präsentation öffnen",
+    "liveDeck": "Eine Live-Präsentation in Parallax",
+    "hint": "Live-Präsentation: Zieh an einem Schieberegler, dann klick und drück →"
+  },
+  "tryNoAccount": "Ausprobieren, ohne Konto",
+  "getStarted": "Kostenlos loslegen",
+  "features": {
+    "label": "Was es besonders macht",
+    "title": "Folien, die wie deine Forschung funktionieren",
+    "intro": "Deine Daten, deine Literatur und dein Code sind Teil des Vortrags, nicht hineinkopiert. All das gibt es heute schon in Parallax."
+  },
+  "examples": {
+    "title": "Beispiele",
+    "intro": "Jedes ist eine echte Parallax-Präsentation. Öffne sie, geh sie mit den Pfeiltasten durch und zieh an allem, was sich bewegt.",
+    "filter": "Beispiele zeigen aus",
+    "openLive": "Live öffnen",
+    "cardLabel": "{title}, {field}: Live-Präsentation öffnen",
+    "pages": "Beispielseiten",
+    "previous": "Vorherige Beispiele",
+    "next": "Nächste Beispiele",
+    "page": "Beispielseite {n}"
+  },
+  "viewer": {
+    "previous": "Vorheriges Beispiel",
+    "next": "Nächstes Beispiel",
+    "deckTitle": "{title}, eine Live-Präsentation in Parallax",
+    "madeWith": "Erstellt mit",
+    "keys": "Klick auf die Folie und drück dann <k1>→</k1>, um weiterzugehen, und <k2>←</k2>, um zurückzugehen.",
+    "ownPage": "Die eigene Seite dieses Beispiels, zum Teilen",
+    "openEditor": "Im Editor öffnen",
+    "noAccount": "Öffnet eine Kopie, die du ändern kannst, ohne Konto. Sie bleibt, bis du den Tab schließt.",
+    "signIn": "Melde dich an, um deine eigene zu erstellen"
+  },
+  "templates": {
+    "title": "Vorlagen",
+    "intro": "Fertig eingerichtete Präsentationen als Ausgangspunkt. Nimm eine, und eine Kopie öffnet sich in deinem Konto, die du frei ändern kannst.",
+    "none": "Noch keine Vorlagen. Bis dahin zeigen die Beispiele, was Parallax kann.",
+    "loading": "Vorlagen werden geladen…",
+    "filter": "Vorlagen zeigen für",
+    "preview": "Vorschau",
+    "cardLabel": "{title}: Vorlage öffnen",
+    "cardField": ", {field}",
+    "cardTheme": ", im Design {theme}"
+  },
+  "compare": {
+    "label": "Im Vergleich",
+    "title": "Vertrauter Editor, ernsthafte Werkzeuge",
+    "intro": "So einfach wie PowerPoint, mit den Funktionen, die Forschende und Entwickler sonst selbst programmieren müssen.",
+    "feature": "Funktion",
+    "tools": [
+      "Parallax",
+      "PowerPoint, Google Slides",
+      "Canva",
+      "Gamma",
+      "LaTeX Beamer",
+      "reveal.js"
+    ],
+    "all": "Alle {count} Funktionen vergleichen",
+    "fewer": "Weniger Funktionen",
+    "formatsIntro": "Du kommst von einer anderen Software? Parallax importiert und exportiert eine Reihe von Formaten:",
+    "imports": "Import",
+    "exports": "Export",
+    "importList": [
+      "PowerPoint (.pptx)",
+      "LaTeX Beamer (.tex)",
+      "PDF-Seiten",
+      "matplotlib-Abbildungen (SVG, PDF)",
+      "BibTeX (.bib)",
+      "Daten (CSV, TSV, JSON)"
+    ],
+    "exportList": [
+      "PDF",
+      "PowerPoint (.pptx)",
+      "HTML",
+      "Offline-HTML",
+      "GitHub Pages"
+    ],
+    "rows": {
+      "visual": {
+        "name": "Visueller Editor",
+        "more": [
+          "",
+          "",
+          "",
+          "Auf Karten, die es für dich anordnet",
+          "Du schreibst Quelltext",
+          "Du schreibst Quelltext"
+        ]
+      },
+      "collab": {
+        "name": "Gemeinsames Bearbeiten",
+        "more": [
+          "Live",
+          "Live",
+          "Live",
+          "Live",
+          "Über Overleaf",
+          ""
+        ]
+      },
+      "ai": {
+        "name": "Zusammenarbeit mit KI",
+        "more": [
+          "Claude, ChatGPT und andere MCP-Apps erstellen und bearbeiten Folien mit dir, live",
+          "Copilot in PowerPoint, Gemini in Slides",
+          "Canva AI und Magic Studio, in der App",
+          "Schreibt und gestaltet eine Präsentation aus einem Prompt",
+          "Eine KI kann den LaTeX-Quelltext schreiben",
+          "Eine KI kann den Code schreiben"
+        ]
+      },
+      "byo": {
+        "name": "Eigenes KI-Modell nutzen",
+        "more": [
+          "Jede MCP-App: Claude, ChatGPT oder dein eigener Agent",
+          "Nur Copilot oder Gemini",
+          "Nur die eigene KI von Canva",
+          "Nur die eigene KI von Gamma",
+          "Jede KI kann den LaTeX-Quelltext schreiben",
+          "Jede KI kann den Code schreiben"
+        ]
+      },
+      "latex": {
+        "name": "LaTeX-Mathematik",
+        "more": [
+          "",
+          "Im Formel-Editor von PowerPoint",
+          "Über eine Zusatz-App",
+          "In KaTeX-Mathe-Blöcken",
+          "",
+          "Mit seinem Mathe-Plugin"
+        ]
+      },
+      "cite": {
+        "name": "Zitate aus BibTeX",
+        "more": [
+          "Aus BibTeX oder Zotero",
+          "",
+          "",
+          "",
+          "",
+          "Nicht eingebaut"
+        ]
+      },
+      "data": {
+        "name": "Diagramme aus Live-Daten",
+        "more": [
+          "Nach Zeitplan",
+          "Aus verknüpften Tabellen",
+          "Aus Google Sheets, von Hand importiert",
+          "Aus Google Sheets, von Hand synchronisiert",
+          "Beim Kompilieren festgelegt",
+          "Wenn du es programmierst"
+        ]
+      },
+      "interactive": {
+        "name": "Interaktive Graphen und Schaubilder",
+        "more": [
+          "Eingebaut",
+          "",
+          "",
+          "",
+          "",
+          "Wenn du es programmierst"
+        ]
+      },
+      "embed": {
+        "name": "HTML oder JavaScript einbetten",
+        "more": [
+          "",
+          "",
+          "Einbettungen von unterstützten Seiten, nicht dein eigener Code",
+          "Bettet Webseiten ein, nicht deinen eigenen Code",
+          "",
+          ""
+        ]
+      },
+      "translate": {
+        "name": "Mehrsprachige Übersetzung",
+        "more": [
+          "Eine Präsentation in vielen Sprachen; Zuschauer wählen ihre",
+          "PowerPoint übersetzt markierten Text; Google Slides nicht",
+          "Übersetzt ein Design, eine Sprache nach der anderen",
+          "Übersetzt mit KI, eine Sprache nach der anderen",
+          "Eine Quelldatei pro Sprache, von Hand gepflegt",
+          "Nicht eingebaut"
+        ]
+      },
+      "git": {
+        "name": "Git-Verlauf",
+        "more": [
+          "Volle GitHub-Integration, Versionierung und Veröffentlichung",
+          "",
+          "",
+          "",
+          "Git, von Hand",
+          "Git, von Hand"
+        ]
+      },
+      "open": {
+        "name": "Open Source, läuft auf deinem Server",
+        "more": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  },
+  "workflow": {
+    "label": "So funktioniert’s",
+    "title": "Von der Gliederung zum Vortrag",
+    "more": "Jeder Schritt im echten Editor, in den Tutorials"
+  },
+  "ai": {
+    "label": "Mit KI",
+    "title": "Erstelle einen Vortrag mit einem KI-Agenten",
+    "intro": "Verbinde Claude, ChatGPT oder andere MCP-Apps mit Parallax. Der Agent gliedert den Vortrag mit dir, baut die Folien, während du im Editor zusiehst, und prüft jede einzelne. Er läuft in deiner eigenen KI-App; Parallax gibt ihm die Werkzeuge und speichert vorher eine Version, damit du seine Arbeit rückgängig machen kannst.",
+    "copyAddress": "die Adresse",
+    "mcp": {
+      "name": "Der MCP-Server deines Kontos",
+      "note": "Füge ihn als Connector hinzu und melde dich mit deinem Parallax-Konto an. Für ein Skript erstellst du im Menü unter deinem Avatar ein KI-Zugriffstoken und schickst es als Header mit.",
+      "link": "KI-Zugriff"
+    },
+    "link": {
+      "name": "Eine Präsentation, in einem Chat",
+      "note": "Teilen › KI-Mitbearbeiter-Link… gibt einer Chat-App eine Präsentation, an der sie mit dir arbeitet, ganz ohne Token.",
+      "link": "KI-Mitbearbeiter-Links"
+    },
+    "pluginLabel": "Plugin",
+    "pluginNote": "Installiere das Plugin-Paket mit eigenen Skills zum Erstellen von Parallax-Präsentationen.",
+    "installPlugin": "Plugin installieren",
+    "tutorial": "Tutorial lesen"
+  },
+  "plugin": {
+    "name": "Das Parallax-Plugin",
+    "note": "Für claude.ai, Cowork und Claude Code. Melde dich mit deinem Parallax-Konto an, und Claude weiß, wie ein Vortrag entsteht: zuerst eine Gliederung mit Minuten, ein Vortrag aus einem arXiv-Paper mit dessen Abbildungen, ein Review einer ganzen Präsentation.",
+    "link": "Das Plugin auf GitHub",
+    "copyCommands": "die Befehle"
+  },
+  "copyLabel": "{what} kopieren",
+  "install": {
+    "label": "Desktop-App",
+    "title": "Installiere Parallax auf",
+    "titleWords": "deinem Computer",
+    "intro": "Installiere die eigenständige App für macOS, Windows oder Linux. Kostenlos und Open Source, ohne Konto, zum Bearbeiten offline.",
+    "pluginLabel": "KI-Agenten",
+    "pluginTitle": "Parallax für",
+    "pluginIntro": "Das Parallax-Plugin gibt Claude die Werkzeuge, um deine Folien zu erstellen und zu prüfen. Andere KI-Apps verbinden sich anders: siehe <link>KI-Agenten</link>."
+  },
+  "plans": {
+    "title": "Registrieren, selbst hosten oder herunterladen",
+    "intro": "Registriere dich für ein Konto auf unseren Servern, oder hoste Parallax kostenlos auf deinem eigenen Server. Für Online-Präsentationen und gemeinsames Bearbeiten.",
+    "free": {
+      "name": "Free",
+      "cta": "Kostenlos starten",
+      "items": [
+        "5 Präsentationen",
+        "250 MB Speicherplatz",
+        "1 Live-Datensatz",
+        "1 Mitbearbeiter pro Präsentation",
+        "1 Übersetzung pro Präsentation"
+      ],
+      "details": [
+        "Bis zu 5 Präsentationen gleichzeitig. Lösche eine, um Platz für eine neue zu schaffen, oder wechsle zu einem Tarif mit unbegrenzt vielen Präsentationen.",
+        "Für die Bilder, Videos, Datendateien und Schriften, die du hochlädst, über alle deine Präsentationen hinweg.",
+        "Datensätze von einer URL oder einer API, täglich aktualisiert.",
+        "Lade pro Präsentation eine weitere Person ein, die gleichzeitig mit dir bearbeitet. Alle, mit denen du einen Link teilst, können sie ansehen.",
+        "Übersetze jede Präsentation in eine weitere Sprache, von Hand oder mit deinem Browser, DeepL, Google oder einer KI. Zuschauer wählen die Sprache in einem Menü."
+      ]
+    },
+    "pro": {
+      "name": "Pro",
+      "student": "Studierende und Lehrkräfte: <b>{price}</b>/Monat",
+      "items": [
+        "Unbegrenzt viele Präsentationen",
+        "10 GB Speicherplatz",
+        "25 Live-Datensätze",
+        "Unbegrenzt viele Mitbearbeiter",
+        "Unbegrenzt viele Übersetzungen"
+      ],
+      "details": [
+        "Erstelle und bearbeite so viele Präsentationen, wie du möchtest. Keine davon wird schreibgeschützt.",
+        "Für die Bilder, Videos, Datendateien und Schriften, die du hochlädst, über alle deine Präsentationen hinweg.",
+        "Bis zu 25 Datensätze von URLs oder API-Abfragen, jeder bis zu stündlich aktualisiert.",
+        "Lade pro Präsentation so viele Personen ein, wie du möchtest, die gleichzeitig mit dir bearbeiten.",
+        "Übersetze jede Präsentation in so viele Sprachen, wie du möchtest, jede mit eigenem Wortlaut und eigenen Feldgrößen."
+      ]
+    },
+    "team": {
+      "name": "Team",
+      "items": [
+        "Unbegrenzt viele Präsentationen",
+        "Gemeinsame Ordner und Rollen",
+        "25 GB pro Platz, gebündelt",
+        "100 Live-Datensätze, gemeinsam genutzt",
+        "Unbegrenzt viele Mitbearbeiter",
+        "Unbegrenzt viele Übersetzungen",
+        "Team-Designs, Schriften, Daten und Vorlagen"
+      ],
+      "details": [
+        "Jedes Mitglied erstellt und bearbeitet so viele Präsentationen, wie es möchte.",
+        "Team-Präsentationen liegen in gemeinsamen Ordnern. Jedes Mitglied ist Inhaber, Admin, Mitglied oder Betrachter, und davon hängt ab, was es ändern darf.",
+        "Der Speicherplatz wächst mit jedem Platz und wird vom ganzen Team geteilt: 3 Plätze ergeben 75 GB.",
+        "Bis zu 100 Live-Datensätze für das ganze Team, bis zu stündlich aktualisiert und in jeder Team-Präsentation nutzbar.",
+        "Lade Personen außerhalb des Teams ein, eine Präsentation mit dir zu bearbeiten, so viele, wie du möchtest.",
+        "Übersetze jede Präsentation in so viele Sprachen, wie du möchtest, jede mit eigenem Wortlaut und eigenen Feldgrößen.",
+        "Eine gemeinsame Bibliothek: Ein Design, eine Schrift, ein Datensatz oder eine Vorlage, einmal gespeichert, steht in den Präsentationen aller Mitglieder bereit."
+      ]
+    },
+    "institution": {
+      "name": "Institution",
+      "price": "Individuell",
+      "cta": "Sprich mit uns",
+      "mailSubject": "Parallax für eine Institution",
+      "items": [
+        "Single Sign-on, Domain-Erfassung",
+        "Audit-Log",
+        "Rechnungen und Bestellungen",
+        "Speicher und Daten nach Bedarf",
+        "Support-Vereinbarung"
+      ],
+      "details": [
+        "Mitglieder melden sich mit dem eigenen Login deiner Einrichtung an, und alle mit deiner E-Mail-Domain treten dem Konto deiner Einrichtung automatisch bei.",
+        "Ein Protokoll von Anmeldungen, Freigaben, Mitgliedschaften und Planänderungen, für deine IT- und Compliance-Teams.",
+        "Zahle einmal im Jahr per Rechnung, mit Bestellung, statt mit Karte.",
+        "Speicher- und Live-Datensatz-Limits, angepasst an den Bedarf deiner Abteilung oder deines Campus.",
+        "Vereinbarte Reaktionszeiten und eine feste Ansprechperson für Hilfe bei Einrichtung, Onboarding und Fragen."
+      ]
+    },
+    "tryWithout": "oder ohne Konto ausprobieren",
+    "detailsLabel": "Details",
+    "billing": { "label": "Abrechnungszeitraum", "monthly": "Monatliche Abrechnung", "yearly": "Jährliche Abrechnung" },
+    "perMonth": "/Monat",
+    "perSeat": "/Platz/Monat",
+    "selfHostLabel": "Selbst gehostet · kostenlos und unbegrenzt",
+    "selfHostNote": "Läuft mit Docker auf deinem Server, ohne Konto und mit deinen Präsentationen auf deinem eigenen Rechner.",
+    "selfHostGuide": "Anleitung zum Selbsthosten",
+    "desktopLabel": "Desktop-App · kostenlos und Open Source",
+    "desktopNote": "Die eigenständige App für macOS, Windows und Linux, ohne Konto, zum Bearbeiten offline.",
+    "installApp": "App installieren",
+    "payingQuestions": "Fragen zur Bezahlung"
+  },
+  "cta": {
+    "eyebrow": "Ausprobieren",
+    "title": "Folien, die",
+    "titleWords": "deine Sicht verändern",
+    "intro": "Mach deinen nächsten Vortrag in Parallax. Kostenlos starten, keine Karte nötig."
+  },
+  "footer": {
+    "tagline": "Folien, die deine Sicht verändern.",
+    "beta": "Parallax ist in der Beta, Funktionen können sich also ändern. Sag uns, was nicht funktioniert und was du dir als Nächstes wünschst.",
+    "product": "Produkt",
+    "pricing": "Preise",
+    "project": "Projekt",
+    "license": "Lizenz, AGPL-3.0",
+    "privacy": "Datenschutz",
+    "support": "Hilfe",
+    "fine": "© 2026 Parallax Presentations LLC. Lizenziert unter AGPL-3.0."
+  },
+  "showcase": {
+    "data": {
+      "name": "Live-Daten",
+      "short": "Diagramme, die sich aus der Quelle aktualisieren",
+      "title": "Diagramme, die mit dem Archiv Schritt halten",
+      "lede": "Verknüpfe einen Datensatz mit einer TAP-Abfrage, einer CSV- oder JSON-Datei im Web oder einem Upload. Parallax holt ihn nach Zeitplan ab und behält bei jeder Änderung eine Version. Jeder Graph, der ihn darstellt, wird aktualisiert, und die Folie zeigt, wie aktuell ihre Daten sind.",
+      "codeName": "Datensatz: exoplanets",
+      "facts": [
+        [
+          "Quelle",
+          "NASA Exoplanet Archive"
+        ],
+        [
+          "Aktualisierung",
+          "Täglich"
+        ],
+        [
+          "Angezeigt",
+          "Die Daten vom Tag, an dem du sie öffnest"
+        ]
+      ],
+      "deckTitle": "Exoplaneten nach Umlaufzeit und Masse, eine Live-Präsentation in Parallax",
+      "caption": "Live: Das Datum unten zeigt die Daten von heute",
+      "links": [
+        "Live-Datensätze",
+        "Die eigene Seite dieser Präsentation"
+      ]
+    },
+    "cite": {
+      "name": "BibTeX-Zitate",
+      "short": "Literaturverzeichnis automatisch erstellen",
+      "title": "Zitiere aus deiner .bib-Datei. Die Nummern regeln sich von selbst.",
+      "lede": "Importiere eine .bib-Datei oder deine Zotero-Bibliothek und zitiere direkt im Editor. Parallax nummeriert Zitate in der Reihenfolge, in der du sie zeigst, und erstellt die Literaturfolie. Verschiebst du eine Folie, folgen die Nummern; importierst du dasselbe Paper zweimal, steht es nur einmal in der Liste.",
+      "codeKind": "BibTeX importieren",
+      "deckTitle": "Nummerierte Zitate auf einer Folie, eine Live-Präsentation in Parallax",
+      "caption": "Live: Klick auf die Folie und drück dann → für die Literatur",
+      "links": [
+        "Zitate und Literaturverzeichnis",
+        "Im Editor öffnen"
+      ]
+    },
+    "figures": {
+      "name": "Abbildungen in Ebenen",
+      "short": "Deine Plots, Ebene für Ebene",
+      "title": "Deine matplotlib-Abbildungen, Ebene für Ebene",
+      "lede": "Zieh eine Abbildung, die du aus matplotlib als PDF oder SVG gespeichert hast, auf eine Folie. Klicke sie mit der rechten Maustaste an und wähle Abbildungsebenen bearbeiten…: Parallax findet jede Datenreihe, ihre Fehlerbalken und ihren Legendeneintrag, in jedem Panel, und du wählst, in welchem Schritt jede erscheint. Die Abbildung bleibt genau so, wie matplotlib sie gezeichnet hat, oder wird zu einem Parallax-Graphen ihrer Daten.",
+      "facts": [
+        [
+          "1. Ablegen",
+          "decay.svg auf einer Folie"
+        ],
+        [
+          "2. Rechtsklick",
+          "Abbildungsebenen bearbeiten…"
+        ],
+        [
+          "3. Schritte",
+          "Das Modell bei 1, die Messwerte bei 2"
+        ]
+      ],
+      "deckTitle": "Eine matplotlib-Abbildung, Ebene für Ebene eingeblendet, eine Live-Präsentation in Parallax",
+      "caption": "Live: Klick auf die Folie und drück dann → für jede Ebene",
+      "links": [
+        "Eine matplotlib-Abbildung importieren",
+        "Im Editor öffnen"
+      ]
+    },
+    "code": {
+      "name": "Interaktive Einbettungen",
+      "short": "Einbetten mit HTML und JavaScript",
+      "title": "Was du programmieren kannst, kann auf eine Folie",
+      "lede": "Bette eigenes HTML, JavaScript oder CSS in eine Folie ein, und es läuft live im Editor und beim Präsentieren.",
+      "codeName": "HTML-Element",
+      "deckTitle": "Eine Fourier-Reihe zum Verändern, eine Live-Präsentation in Parallax",
+      "caption": "Live: Ziehen Sie den Regler, um Terme hinzuzufügen",
+      "links": [
+        "HTML- und JS-Einbettungen",
+        "Im Editor öffnen"
+      ]
+    },
+    "plugins": {
+      "name": "Plugins",
+      "short": "Eigene Werkzeuge für eigene Fachgebiete",
+      "title": "Ein Element einmal verpacken und in jedem Vortrag nutzen",
+      "lede": "Ein Plugin ist ein GitHub-Repository mit einem Manifest und einer abgeschotteten Seite. Starte mit der Vorlage, die dein Plugin gegen die Regeln von Parallax prüft, tagge ein Release und reiche es ein. Nach der Prüfung steht es für alle in der Plugin-Galerie.",
+      "codeKind": "Manifest",
+      "exoName": "Exoplaneten-Plot",
+      "exoNote": "Alle bekannten Exoplaneten nach Umlaufzeit und Masse, aus dem NASA Exoplanet Archive, mit eingezeichnetem Sonnensystem.",
+      "templateName": "Plugin-Vorlage",
+      "templateNote": "Ein funktionierendes Pendel-Element als Ausgangspunkt. <code>npm run check</code> prüft die Regeln von Parallax, bevor du einreichst.",
+      "templateRepo": "GitHub-Vorlage",
+      "facts": [
+        [
+          "1. Vorlage",
+          "Nutze die Vorlage auf GitHub"
+        ],
+        [
+          "2. Release",
+          "Tagge eine Version, etwa v1.0.0"
+        ],
+        [
+          "3. Einreichen",
+          "Geprüft, dann in der Galerie"
+        ]
+      ],
+      "links": [
+        "Plugin-Galerie durchsuchen",
+        "Ein Plugin schreiben"
+      ]
+    },
+    "git": {
+      "name": "GitHub",
+      "short": "Versionsverlauf und Hosting mit Pages",
+      "title": "Bewahre jede Version deines Vortrags auf GitHub auf",
+      "lede": "Pushe eine Präsentation in ein GitHub-Repository. Jeder Push ist ein Commit mit einer eigenständigen <code>presentation.html</code>, der <code>presentation.json</code>, die du wieder importieren kannst, und ihren Abbildungen. Schalte GitHub Pages ein, und jeder Vortrag hat eine Adresse, die sich in jedem Browser öffnet.",
+      "graph": {
+        "label": "Der Commit-Verlauf eines Vortrags: fünf Pushes aus Parallax auf main und eine kürzere Fassung auf einem Branch für das Kolloquium",
+        "branch": "kolloquium",
+        "commits": [
+          "Erste Version",
+          "Folie mit der Rotationskurve hinzufügen",
+          "Zitat auf Folie 4 korrigieren",
+          "Eine 15-Minuten-Fassung für das Kolloquium",
+          "Andromeda-Daten hinzufügen",
+          "Folien mit der Herleitung streichen"
+        ]
+      },
+      "facts": [
+        [
+          "Push",
+          "Sync › GitHub…, eine Commit-Nachricht, Zu GitHub pushen"
+        ],
+        [
+          "Verlauf",
+          "Jeder Push ist ein Commit, zu dem du zurückkehren kannst"
+        ],
+        [
+          "Hosting",
+          "you.github.io/talks/dark-matter-seminar/presentation.html"
+        ]
+      ],
+      "links": [
+        "Export und GitHub"
+      ]
+    },
+    "translate": {
+      "name": "Übersetzungen",
+      "short": "Vor internationalem Publikum präsentieren",
+      "title": "Halten Sie denselben Vortrag in jeder Sprache",
+      "lede": "Schreiben Sie die Folien einmal und fügen Sie dann Sprachen hinzu. Jeder Text behält seine Übersetzungen neben sich, sodass Layout, Abbildungen und Umfragen eine Präsentation bleiben, und eine Änderung am Original markiert seine Übersetzungen als veraltet. Lassen Sie Entwürfe vom Übersetzer Ihres Browsers, von DeepL, Google oder Ihrer KI-App erstellen und prüfen Sie sie nebeneinander. Zuschauer wählen ihre Sprache, und ein Live-Publikum beantwortet Umfragen auf dem Handy in seiner eigenen.",
+      "langsLabel": "Folie anzeigen auf",
+      "deckTitle": "Eine Folie in sechs Sprachen, eine Live-Präsentation in Parallax",
+      "caption": "Live: Wählen Sie über der Folie eine Sprache",
+      "links": [
+        "Präsentationen übersetzen"
+      ]
+    },
+    "ai": {
+      "name": "KI-Mitbearbeiter",
+      "short": "Claude oder ChatGPT arbeitet neben dir mit",
+      "title": "Hol Claude oder ChatGPT in die Präsentation",
+      "lede": "Erstelle einen Link für eine Präsentation und füge ihn in deine KI-Chat-App ein. Die KI liest die Folien, fügt welche hinzu und ändert sie, während du zusiehst, und erscheint im Editor neben den Leuten, die daran arbeiten. Sie kann sich ihre Folien ansehen, um sie zu prüfen, und vor jeder Sitzung wird eine Version gespeichert, sodass du eine Sitzung mit einem Klick rückgängig machst.",
+      "chatLabel": "Ein Gespräch in einer KI-Chat-App",
+      "you1": "Füge eine Folie mit einem interaktiven JSXGraph-Plot von y = a sin(bx) hinzu, mit Schiebereglern für a und b.",
+      "bot1": "Folie 5 hinzugefügt, „Eine Sinuswelle zum Einstellen“, mit dem Plot als HTML-Element: ein JSXGraph-Board mit Schiebereglern für a und b. Ich habe sie mir angesehen, Kurve und Regler passen.",
+      "you2": "Markiere jetzt, wo sie die Null schneidet.",
+      "editorBar": "Editor · Folie 5",
+      "aiName": "Claude (KI)",
+      "deckTitle": "Ein interaktiver JSXGraph-Plot von der KI, eine Live-Präsentation in Parallax",
+      "caption": "Live: Zieh die Regler für a und b",
+      "links": [
+        "KI-Mitbearbeiter-Links",
+        "KI-Agenten in Claude Code",
+        "Funktioniert mit Claude, ChatGPT und anderen Apps, die sich mit MCP-Servern verbinden"
+      ]
+    },
+    "collab": {
+      "name": "Gemeinsam arbeiten",
+      "short": "Einen Vortrag zusammen bearbeiten, live",
+      "title": "Den Vortrag gemeinsam schreiben, zur selben Zeit",
+      "lede": "Schick Mitautoren einen Einladungslink und bearbeitet dieselbe Präsentation gleichzeitig. Die Änderungen aller erscheinen sofort, ohne Speichern, und der Editor zeigt, wer auf welcher Folie ist und was ausgewählt hat.",
+      "facts": [["Einladungslink", "Wer ihn angemeldet öffnet, wird Bearbeiter. Schalte ihn jederzeit ab oder ersetze ihn."], ["Live bearbeiten", "Änderungen kommen an, während sie getippt werden. Ein Feld, in dem jemand tippt, bleibt seins, bis er fertig ist."], ["Wer ist wo", "Ein Bild für jeden Bearbeiter, ein Punkt auf seiner Folie, ein Rahmen um seine Auswahl."], ["Rückgängig", "Nimmt nur deine eigenen Änderungen zurück, nie die eines Mitautors."], ["Verlauf", "Speichere unterwegs Versionen und stelle jede davon wieder her."], ["KI-Mitarbeiter", "Gib Claude oder ChatGPT einen eigenen Link, und es bearbeitet neben dir wie eine weitere Person."], ["Tarife", "Free-Präsentationen haben einen Mitautor; Pro und Team so viele du willst."]],
+      "shotAlt": "Der Parallax-Editor, in dem drei Personen und Claude einen Vortrag bearbeiten: ihre Bilder neben dem Titel, Rahmen um die Auswahl jedes Einzelnen und ein Hinweis, dass Maya Chen ein Textfeld bearbeitet",
+      "caption": "Sam, Maya und Claude an einem Vortrag, im echten Editor.",
+      "links": ["Mit anderen bearbeiten", "Das Tutorial, Schritt für Schritt"]
+    },
+    "live": {
+      "name": "Live-Links und Umfragen",
+      "short": "Dein Publikum folgt und antwortet am Handy",
+      "title": "Live präsentieren, und der Saal antwortet",
+      "lede": "Starte Live präsentieren, und dein Publikum bekommt einen Link, der deinen Folien folgt, während du weiterklickst. Jede Umfragefolie zeigt einen QR-Code und eine kurze Adresse: Die Leute antworten am Handy, ohne Konto oder App, und die Stimmen füllen die Folie, während du sprichst.",
+      "facts": [["Live-Link", "Kopiere ihn aus der LIVE-Leiste. Wer ihn öffnet, sieht die Folie, auf der du bist, auf dem eigenen Bildschirm."], ["Einer Umfrage beitreten", "Den QR-Code scannen oder die kurze Adresse mit ihrem sechsstelligen Code eintippen."], ["Umfragearten", "Multiple Choice, Quiz, Zahlen, Bewertungen, Wortwolken, Fragen mit Upvotes und ein Marktspiel."], ["Auf der Folie", "Balken, Wortwolken und Graphen füllen sich, während Antworten eintreffen. Ein Quiz zeigt seine Lösung auf deinen Klick."], ["Danach", "Die Antworten jeder Sitzung 30 Tage lang, als Tabelle oder CSV-Datei."], ["Datenschutz", "Antworten sind anonym. Bis zu 50 Handys im Free-Tarif, 500 in den bezahlten."]],
+      "phonesAlt": "Zwei Handys beantworten Umfragen: eines hat bei einer Multiple-Choice-Frage gewählt, das andere tippt einen Preis",
+      "shotAlt": "Eine Umfragefolie in Live präsentieren: Balken für jede Antwort mit Prozenten, ein QR-Code, die kurze Adresse und der Code K7M2QD, und ein LIVE-Abzeichen mit 24 Zuschauern",
+      "caption": "Eine Umfragefolie in Live präsentieren, und Handys, die antworten.",
+      "links": ["Publikumsumfragen", "Das Tutorial, Schritt für Schritt"]
+    },
+    "tabs": "Funktionen",
+    "new": "Neu",
+    "showCode": "Code anzeigen",
+    "hideCode": "Code ausblenden"
+  },
+  "steps": {
+    "plan": {
+      "title": "Planen",
+      "text": "Gliedere jede Folie mit Notizen und den Minuten, die sie bekommt. Die Notizen bleiben in der Gliederung und ändern nie eine Folie.",
+      "tool": "Gliederung",
+      "headTitle": "Plane den Vortrag, bevor du ihn baust",
+      "intro": "Schalte oben im linken Bereich von Folien auf Gliederung um. Jede Folie ist eine Zeile mit ihrem Titel, deinen Notizen darunter und den Minuten, die sie bekommt; die Gliederung zählt sie zusammen und vergleicht sie mit der Länge des Vortrags. Die Notizen gehören nur dir: Sie ändern nie eine Folie und sind beim Präsentieren nicht zu sehen. Probier’s aus: Ändere die Minuten oder tipp eine Notiz und drück Enter für die nächste."
+    },
+    "build": {
+      "title": "Bauen",
+      "text": "Ordne Text, Abbildungen und Live-Elemente in einem visuellen Editor an. Mathe ist LaTeX; Literatur kommt aus deinen Zitaten.",
+      "tool": "Editor",
+      "headTitle": "Ein visueller Editor, der LaTeX spricht",
+      "intro": "Setz Text, Abbildungen, Formeln, Graphen und Diagramme auf eine Folie und zieh sie an ihren Platz. Mathe tippst du in LaTeX, und sie wird gesetzt, während du schreibst. Importiere deine BibTeX- oder Zotero-Bibliothek, zitiere daraus, und die Zitate werden nummeriert und die Literaturfolie für dich erstellt. Probier’s aus: Zieh die Kästen, ändere das LaTeX, zitiere ein Paper."
+    },
+    "rehearse": {
+      "title": "Proben",
+      "text": "Vortrag üben misst jede Folie an deinem Plan und zeigt, wo du überziehst.",
+      "tool": "Vortrag üben",
+      "headTitle": "Miss jede Folie an deinem Plan",
+      "intro": "Wähle Präsentieren ▾ › Vortrag üben, und deine Präsentation öffnet sich mit einem Timer: die Zeit der Folie gegenüber den geplanten Minuten, die Zeit des Vortrags gegenüber seiner Länge, und ob du dem Plan voraus bist oder hinterherhängst. Mit Beenden siehst du den Durchlauf Folie für Folie, und mit Aus diesem Lauf planen planst du den nächsten danach."
+    },
+    "present": {
+      "title": "Präsentieren",
+      "text": "Sprechernotizen, Zeichnen auf Folien und ein Live-Link, dem dein Publikum auf eigenen Bildschirmen folgen kann.",
+      "tool": "Referentenansicht",
+      "headTitle": "Präsentiere mit deinen Notizen, einem Stift und einem Link für den Saal",
+      "intro": "Präsentieren öffnet die Präsentation in einem eigenen Fenster. Drück <kbd>S</kbd> für die Referentenansicht: deine Notizen, ein Timer und die nächste Folie. Drück <kbd>D</kbd>, um mit Stift, Textmarker oder Laserpointer zu zeichnen; die Tinte bleibt auf ihrer Folie, und jede Präsentation behält ihre eigene. Präsentieren ▾ › Live präsentieren gibt dir einen Link: Das Publikum steigt auf deiner Folie ein und kann alles ansehen, was du schon gezeigt hast, aber nicht vorblättern. Probier’s aus: Zeichne auf die Folie, blättere weiter und schau aufs Handy."
+    },
+    "share": {
+      "title": "Teilen",
+      "text": "Schick einen Link, exportiere als PDF oder PowerPoint, oder pushe zu GitHub und hoste auf GitHub Pages.",
+      "tool": "Teilen und veröffentlichen",
+      "headTitle": "Teile ihn als Link, Datei oder Website",
+      "intro": "Teilen › Link teilen… erstellt einen Link, der den Vortrag in jedem Browser öffnet, ohne Installation, und abgeschaltet wird, wann du willst. Datei › Exportieren speichert ein PDF, eine PowerPoint-Datei oder HTML, das offline funktioniert. Sync › GitHub… pusht den Vortrag in ein Repository, jeder Push ein Commit, und GitHub Pages gibt ihm eine eigene Adresse."
+    },
+    "label": "Die Schritte eines Vortrags"
+  },
+  "installSteps": {
+    "distros": {
+      "apt": {
+        "label": "Ubuntu, Debian",
+        "note": "Ubuntu 22.04, Debian 12 und neuer sowie Linux Mint."
+      },
+      "dnf": {
+        "label": "Fedora, RHEL",
+        "note": "dnf fragt bei der ersten Installation, ob du dem Schlüssel von Parallax Packages vertraust."
+      },
+      "zypper": {
+        "label": "openSUSE",
+        "note": "zypper fragt bei der ersten Installation, ob du dem Schlüssel von Parallax Packages vertraust."
+      },
+      "appimage": {
+        "label": "Arch, andere"
+      }
+    },
+    "copyCommands": "Befehle kopieren",
+    "showFor": "Schritte zeigen für",
+    "mac": [
+      "Lade aus dem neuesten Release auf GitHub <code>Parallax-…-arm64.dmg</code> herunter. Die Datei ist für Macs mit Apple silicon (M1 und neuer).",
+      "Öffne sie und zieh Parallax in den Ordner Programme.",
+      "Die App ist noch nicht mit einer Apple Developer ID signiert, daher meldet macOS beim ersten Öffnen, dass es sie nicht auf Malware prüfen kann. Klick auf <b>Fertig</b>, öffne <b2>Systemeinstellungen › Datenschutz & Sicherheit</b2> und klick bei der Meldung zu Parallax auf <b3>Dennoch öffnen</b3>. Danach öffnet sie sich ganz normal."
+    ],
+    "downloadMac": "Für macOS herunterladen",
+    "downloadWindows": "Für Windows herunterladen",
+    "downloadAppImage": "AppImage herunterladen",
+    "windows": [
+      "Lade aus dem neuesten Release auf GitHub <code>Parallax.Setup.….exe</code> herunter.",
+      "Führe das Installationsprogramm aus. Es ist noch nicht mit einem Code-Signing-Zertifikat signiert. Wenn SmartScreen meldet, dass es die App nicht erkennt, klick also auf <b>Weitere Informationen</b> und dann auf <b2>Trotzdem ausführen</b2>."
+    ],
+    "yourDistro": "Deine Distribution",
+    "appimage": "Für diese gibt es noch kein Paket. Lade aus dem neuesten Release auf GitHub <code>Parallax-…-x86_64.AppImage</code> herunter und starte es:",
+    "appimageNote": "Installiere unter Arch zuerst FUSE 2: <code>sudo pacman -S fuse2</code>. Unter Ubuntu 24.04 und neuer startet das AppImage nicht, nimm dort das Ubuntu-Paket.",
+    "updates": "So installiert, wird Parallax zusammen mit dem Rest deines Systems aktualisiert.",
+    "foot": "Die App führt den Editor auf deinem Computer aus, ohne Konto, und speichert deine Präsentationen dort.",
+    "guide": "Die Installationsanleitung"
+  },
+  "demos": {
+    "plan": {
+      "outlineLabel": "Die Gliederung des Vortrags",
+      "editor": "Editor",
+      "noteOn": "Notiz zu Folie {n}",
+      "keys": "<kbd>Enter</kbd> neue Notiz · <kbd2>Rücktaste</kbd2> auf einer leeren entfernt sie",
+      "hint": "Klick auf eine Zeile, und ihre Folie erscheint hier, so wie sie ist. Tipp in der Gliederung, so viel du willst: Auf der Folie verschiebt sich nichts."
+    },
+    "build": {
+      "editor": "Editor",
+      "move": "{name}: ziehen oder mit den Pfeiltasten verschieben",
+      "refsEmpty": "Zitiere ein Paper, und es erscheint hier",
+      "refsNote": "Erstellt aus dem, was die Folien zitieren, in der Reihenfolge der Zitate. Ändern sich die Zitate, ändert sich die Liste mit.",
+      "texNote": "Mit KaTeX gesetzt, während du tippst. Mathe im Fließtext schreibst du als <code>$…$</code>; TikZ-Diagramme gehen auch.",
+      "citations": "Zitate und Literatur",
+      "cite": "{name} zitieren",
+      "undo": "Letztes Zitat rückgängig machen"
+    },
+    "rehearse": {
+      "speed": "Hier mit {speed}-facher Geschwindigkeit",
+      "timer": "Probe-Timer",
+      "start": "Probe starten",
+      "kept": "Im Editor werden die Läufe mit der Präsentation gespeichert: {path}.",
+      "nextSlide": "Nächste Folie →",
+      "againHint": "Mit Nochmal üben hältst du den Vortrag noch einmal, oder du planst den nächsten Lauf nach diesem.",
+      "autoHint": "Es geht von selbst weiter, im Tempo eines Beispiellaufs. Klick auf Nächste Folie, um früher weiterzugehen.",
+      "outlineLabel": "Die Gliederung des Vortrags",
+      "totals": "{planned} geplant · {length} Vortrag",
+      "followed": "Die geplanten Minuten folgen jetzt diesem Lauf. Mit Nochmal üben probierst du den neuen Plan aus.",
+      "planHint": "Aus diesem Lauf planen setzt die Minuten jeder Folie auf ihre Zeit in diesem Lauf, auf die halbe Minute gerundet.",
+      "before": "Die geplanten Minuten jeder Folie. Nach einem Lauf steht ihre Zeit daneben, rot, wenn sie überzogen hat."
+    },
+    "present": {
+      "slideOf": "Folie {n} von {total}",
+      "draw": "Auf der Folie zeichnen",
+      "pens": {
+        "pen": "Stift",
+        "highlighter": "Textmarker",
+        "laser": "Laserpointer"
+      },
+      "clear": "Folie leeren",
+      "previous": "← Zurück",
+      "nextSlide": "Nächste Folie →",
+      "inkHint": "Die Tinte bleibt auf ihrer Folie: Geh zurück, und sie ist noch da.",
+      "speakerView": "Referentenansicht",
+      "end": "Ende des Vortrags",
+      "phone": "Live präsentieren, auf einem Handy im Publikum",
+      "live": "Live",
+      "theirPrevious": "Vorherige Folie",
+      "theirNext": "Nächste Folie",
+      "shown": "{n} / {shown} gezeigt",
+      "behind": "Die Person am Handy ist hinter dir. Sie kann zu deiner aktuellen Folie aufschließen.",
+      "ahead": "Die Person am Handy ist voraus, auf einer Folie, die du schon gezeigt hast.",
+      "same": "Auf der Folie, die du gerade zeigst. Deine Tinte bleibt in deinem Fenster."
+    },
+    "share": {
+      "ways": "Wege zum Teilen",
+      "link": "Link teilen",
+      "export": "Als Datei exportieren",
+      "github": "GitHub und Pages",
+      "formats": {
+        "pdf": "Eine Druckansicht, in der jeder Schritt zu sehen ist. Speichere sie im Druckdialog als PDF: für Handouts und fürs Archiv.",
+        "pptx": "Text, Bilder und einfache Formen bleiben in PowerPoint, Google Slides oder LibreOffice bearbeitbar. LaTeX kommt als Bild.",
+        "html": "Eine Datei, die sich in jedem Browser öffnet und wie Parallax präsentiert, mit Schiebereglern und allem. Ihre Bibliotheken lädt sie aus dem Web.",
+        "offline": "Dasselbe, mit allem darin, sodass sie ohne Verbindung präsentiert: vom USB-Stick oder vom Laptop im Konferenzraum."
+      },
+      "exportAs": "Exportieren als",
+      "linkOn": "Jeder mit dem Link kann den Vortrag im Browser ansehen, ohne den Editor.",
+      "linkOff": "Erstelle einen öffentlichen Link, um diese Präsentation ohne den Editor anzusehen. Soll jemand stattdessen mitbearbeiten, lade die Person unter Teilen › Bearbeiter ein.",
+      "commitLabel": "Commit-Nachricht",
+      "commit": "Folie mit der Rotationskurve hinzufügen",
+      "commitFallback": "Aktualisierung aus Parallax",
+      "repo": "Was das Repository enthält",
+      "readme": "Ein Verzeichnis deiner Vorträge",
+      "html": "Öffnet sich in jedem Browser",
+      "json": "Zum Importieren in Parallax",
+      "assets": "Abbildungen und Medien",
+      "notPushed": "Noch nicht gepusht",
+      "justNow": "gerade eben",
+      "pushN": "Push {n}",
+      "pages": "Mit GitHub Pages ist das die Adresse des Vortrags. Jeder Push ist ein Commit, zu dem du zurückkehren kannst.",
+      "pushHint": "Pushe, und der Ordner des Vortrags enthält das HTML, das JSON und die Abbildungen."
+    },
+    "talk": {
+      "title": "Dunkle Materie in zehn Minuten",
+      "slides": {
+        "hero": {
+          "field": "Astronomie",
+          "title": "Warum Galaxien zu schnell rotieren",
+          "text": "Nach der sichtbaren Scheibe allein müssten die äußeren Sterne langsamer werden. Das tun sie nicht: Ein dunkler Halo hält die Kurve flach."
+        },
+        "missing": {
+          "title": "Fehlende Masse, gleich zweimal",
+          "items": [
+            "Die Galaxien im Coma-Haufen bewegen sich zu schnell für ihr Licht",
+            "Die Rotationskurve von Andromeda bleibt weit über ihr Licht hinaus flach",
+            "Beides deutet auf dieselbe unsichtbare Materie"
+          ]
+        },
+        "number": {
+          "title": "Wie viel fehlt",
+          "caption": "der Materie im Universum ist dunkel"
+        },
+        "halo": {
+          "title": "Was ein Halo vorhersagt",
+          "items": [
+            "Rotationskurven, die weit draußen flach bleiben",
+            "Mehr Gravitationslinseneffekt, als das Licht erklären kann",
+            "Etwa fünfmal so viel dunkle wie gewöhnliche Materie"
+          ]
+        },
+        "next": {
+          "title": "Wie es weitergeht",
+          "items": [
+            "Direkter Nachweis in Untergrundlaboren",
+            "Suchen an Teilchenbeschleunigern",
+            "Fragen"
+          ]
+        },
+        "flat": {
+          "title": "Warum die Kurve flach bleibt",
+          "text": "Weit vom Zentrum entfernt kreisen die Sterne so schnell wie die nahe daran"
+        }
+      },
+      "figure": {
+        "halo": "Masse des dunklen Halos",
+        "scale": "Skalenlänge der Scheibe",
+        "label": "Eine Rotationskurve: Die gemessenen Bahngeschwindigkeiten bleiben weit vom Zentrum entfernt flach, wie bei der Scheibe mit dunklem Halo, nicht wie bei der sichtbaren Scheibe allein",
+        "distance": "Abstand vom Zentrum",
+        "speed": "Bahngeschwindigkeit",
+        "disk": "Nur sichtbare Scheibe",
+        "total": "Scheibe + dunkler Halo",
+        "measured": "Gemessene Geschwindigkeiten"
+      },
+      "sections": {
+        "opening": "Einstieg",
+        "evidence": "Die Belege",
+        "meaning": "Was das bedeutet"
+      },
+      "outline": {
+        "hero": [
+          "Mit dem Rätsel einsteigen: den Halo-Regler ziehen"
+        ],
+        "missing": [
+          "Zwei Hinweise, vierzig Jahre auseinander",
+          "Zwicky, 1933: die Galaxien im Coma-Haufen",
+          "Rubin und Ford, 1970: Andromeda"
+        ],
+        "number": [
+          "Der Wert von Planck: etwa 84 % der Materie ist dunkel",
+          "Sagen, was die anderen 16 % sind"
+        ],
+        "halo": [
+          "Ein Linsenbild, keine Gleichungen"
+        ],
+        "next": [
+          "Eine Minute für Fragen lassen"
+        ]
+      },
+      "notes": {
+        "hero": "Mit dem Rätsel einsteigen: Die äußeren Sterne müssten langsamer werden, und das tun sie nicht. Den Halo-Regler ziehen.",
+        "missing": "Erst Zwicky, dann Rubins Kurven. Zwei Hinweise, vierzig Jahre auseinander.",
+        "number": "Der Wert von Planck. Erst wirken lassen, dann erklären.",
+        "halo": "Ein Linsenbild reicht. Die Mathematik weglassen.",
+        "next": "Der Gruppe danken, dann Fragen nehmen."
+      }
+    }
+  }
+}

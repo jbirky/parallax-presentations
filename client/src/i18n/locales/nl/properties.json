@@ -1,0 +1,736 @@
+{
+  "_review": ["*"],
+  "easing": {
+    "smooth": "Vloeiend",
+    "easeInOut": "Langzaam in en uit",
+    "easeOut": "Langzaam uit",
+    "easeIn": "Langzaam in",
+    "steady": "Gelijkmatig",
+    "spring": "Veer"
+  },
+  "code": {
+    "plainText": "Platte tekst",
+    "edit": "Code bewerken",
+    "language": "Taal"
+  },
+  "citation": {
+    "textPlaceholder": "bijv. Smith et al. (2023)",
+    "link": "Link (optioneel)",
+    "title": "Citatie",
+    "cites": "Citeert {title}",
+    "stopTitle": "Niet meer citeren, tenzij de tekst het noemt",
+    "stop": "Niet meer citeren",
+    "display": "Weergave",
+    "caption": "Bijschriftbalk",
+    "side": "Verwijzing opzij",
+    "align": "Uitlijnen"
+  },
+  "copy": {
+    "failed": "Kopiëren mislukt: {message}",
+    "as": "{format} kopiëren",
+    "truthTable": "Waarheidstabel kopiëren",
+    "expression": "Expressie kopiëren"
+  },
+  "font": {
+    "useGlobal": "↺ Algemeen gebruiken ({font})",
+    "defaultSans": "Standaard schreefloos",
+    "group": {
+      "sansSerif": "Schreefloos",
+      "rounded": "Afgerond",
+      "condensed": "Smal",
+      "serif": "Schreef",
+      "monospace": "Monospace",
+      "display": "Display"
+    }
+  },
+  "element": {
+    "text": "Tekstvak",
+    "textpath": "Tekst op pad",
+    "text3d": "3D-tekst",
+    "kinetic": "Bewegende tekst",
+    "image": "Afbeelding",
+    "shape": "Vorm",
+    "table": "Tabel",
+    "video": "Video",
+    "audio": "Audio",
+    "model": "3D-model",
+    "icon": "Pictogram",
+    "callout": "Toelichting",
+    "drawing": "Tekening",
+    "html": "HTML-insluiting",
+    "d3": "D3-insluiting",
+    "p5": "p5.js-schets",
+    "code": "Code",
+    "latex": "LaTeX",
+    "markdown": "Markdown",
+    "equation": "Interactieve vergelijking",
+    "timeline": "Tijdlijn",
+    "graph": "Grafiek",
+    "tikz": "TikZ-diagram",
+    "diagram": "Diagram",
+    "feynman": "Feynmandiagram",
+    "circuit": "Schakelschema",
+    "logic": "Logisch schema",
+    "freebody": "Vrijlichaamsdiagram",
+    "venn": "Venndiagram",
+    "timing": "Timingdiagram",
+    "gantt": "Gantt-diagram",
+    "chart": "Diagram",
+    "music": "Muzieknotatie",
+    "imageviewer": "Afbeeldingsviewer",
+    "raydiagram": "Stralengang",
+    "geometry": "Meetkundige constructie",
+    "molecule": "Molecuul",
+    "periodic": "Periodiek systeem",
+    "harmonics": "Bolfuncties",
+    "poll": "Peiling",
+    "graph3d": "3D-grafiek",
+    "generic": "Element"
+  },
+  "uploadFailed": "Uploaden mislukt: {message}",
+  "model": {
+    "wrongFile": "3D-modellen kunnen STL- of GLB-bestanden zijn.",
+    "file": "Modelbestand",
+    "replace": "↑ STL-/GLB-bestand vervangen",
+    "view": "Aanzicht",
+    "views": {
+      "iso": "Isometrisch",
+      "front": "Voor",
+      "top": "Boven",
+      "right": "Rechts"
+    },
+    "upAxis": "Verticale as",
+    "upAxisTitle": "Auto: Z voor STL, Y voor GLB",
+    "colorTitle": "STL-bestanden zonder eigen kleuren",
+    "color": "Kleur (STL)",
+    "background": "Achtergrond",
+    "transparent": "Transparante achtergrond",
+    "autoRotate": "Vanzelf draaien",
+    "edges": "Randen tonen",
+    "hint": "Sleep om te draaien, scrol om te zoomen, sleep met rechts om te verschuiven: op het canvas zodra het geselecteerd is, en tijdens het presenteren."
+  },
+  "noSlide": "Geen dia geselecteerd",
+  "preview": {
+    "title": "Voorbeeld van dia {n} in een nieuw venster",
+    "button": "Voorbeeld dia {n}"
+  },
+  "math": {
+    "title": "Inline formule",
+    "close": "Formule-editor sluiten",
+    "source": "LaTeX-bron",
+    "display": "Losstaande formule (gecentreerd blok)",
+    "fontSize": "Tekengrootte (px)"
+  },
+  "tabs": {
+    "label": "Eigenschappen",
+    "format": "Opmaak",
+    "animate": "Animeren",
+    "slide": "Dia"
+  },
+  "multi": {
+    "selected": {
+      "one": "{count} element geselecteerd",
+      "other": "{count} elementen geselecteerd"
+    },
+    "deleteAll": "Alles verwijderen"
+  },
+  "text": {
+    "lineHeight": "Regelhoogte",
+    "letterSpacing": "Letter (px)",
+    "wordSpacing": "Woord (px)",
+    "fontSize": "Tekengrootte",
+    "fontFamily": "Lettertype",
+    "weight": "Dikte",
+    "style": "Stijl",
+    "weights": {
+      "thin": "Dun",
+      "light": "Licht",
+      "normal": "Normaal",
+      "medium": "Medium",
+      "bold": "Vet",
+      "black": "Zwart",
+      "extraBold": "Extra vet"
+    },
+    "styles": {
+      "normal": "Normaal",
+      "italic": "Cursief",
+      "oblique": "Schuin"
+    },
+    "align": "Uitlijnen",
+    "textColor": "Tekstkleur",
+    "textColorTitle": "Tekstkleur"
+  },
+  "html": {
+    "editContent": "Inhoud bewerken…",
+    "editCode": "HTML-/D3-code bewerken",
+    "formHint": "De woorden en getallen vormen een formulier: dubbelklik op het element om het te openen",
+    "codeHint": "Dubbelklik op het element om de code-editor te openen",
+    "stepsTitle": "Klikken van de dia die het script hoort via parallax.onStep",
+    "steps": "Stappen"
+  },
+  "steps": {
+    "firstStep": "Eerste stap bij diastap",
+    "firstView": "Eerste weergave bij diastap",
+    "fadeEarlier": "Eerdere stappen vervagen",
+    "dimEarlier": "Eerdere stappen dimmen"
+  },
+  "p5": {
+    "edit": "p5.js-schets bewerken",
+    "hint": "Dubbelklik op het element om de schetseditor te openen"
+  },
+  "diagram": {
+    "lines": "Lijnen",
+    "lineColor": "Kleur van lijnen en labels",
+    "symbols": "Symbolen",
+    "usSymbols": "Amerikaanse symbolen",
+    "iecSymbols": "IEC-symbolen",
+    "colors": "Kleuren",
+    "forDark": "Voor een donkere dia",
+    "forLight": "Voor een lichte dia",
+    "build": "Opbouw",
+    "allAtOnce": "Alles tegelijk"
+  },
+  "feynman": {
+    "edit": "Diagram bewerken…",
+    "hint": "Het canvas toont het hele diagram. Dubbelklik om het te bewerken."
+  },
+  "circuit": {
+    "edit": "Schakeling bewerken…",
+    "flow": "De stroom en brandende lampjes tonen",
+    "readings": "Meterstanden tonen",
+    "hint": "Het canvas toont de schakeling zoals die eindigt; de stroom beweegt tijdens het presenteren. Dubbelklik om hem te bewerken."
+  },
+  "logic": {
+    "edit": "Logisch schema bewerken…",
+    "values": "Draden kleuren naar signaal",
+    "table": "De waarheidstabel tonen",
+    "hint": "Het canvas toont het schema zoals de dia begint. Dubbelklik om het te bewerken."
+  },
+  "freebody": {
+    "edit": "Vrijlichaamsdiagram bewerken…",
+    "values": "Waarden op de labels zetten",
+    "hint": "Het canvas toont elke kracht. Dubbelklik om het te bewerken."
+  },
+  "timing": {
+    "edit": "Timingdiagram bewerken…",
+    "hint": "Het canvas toont elke cyclus. Dubbelklik om het te bewerken."
+  },
+  "gantt": {
+    "edit": "Gantt-diagram bewerken…",
+    "byTask": "Een taak per stap",
+    "bySection": "Een sectie per stap",
+    "hint": "Het canvas toont elke taak. Dubbelklik om het te bewerken."
+  },
+  "chart": {
+    "edit": {
+      "bar": "Staafdiagram bewerken…",
+      "line": "Lijndiagram bewerken…",
+      "waterfall": "Watervaldiagram bewerken…",
+      "pie": "Cirkeldiagram bewerken…"
+    },
+    "bySlice": "Een segment per stap",
+    "byPoint": "Een punt per stap",
+    "byBar": "Een staaf per stap",
+    "byCategory": "Een categorie per stap",
+    "byLine": "Een lijn per stap",
+    "bySeries": "Een reeks per stap",
+    "hint": "Het canvas toont het hele diagram. Dubbelklik om de data te bewerken."
+  },
+  "music": {
+    "edit": "Partituur bewerken…",
+    "noteNames": "Nootnamen",
+    "letters": "Letters (C D E)",
+    "solfege": "Solfège (do re mi)",
+    "byMeasure": "Een maat per stap",
+    "byLine": "Een regel per stap",
+    "player": "Afspeelknop tijdens presenteren",
+    "hint": "Het canvas toont de hele partituur. Dubbelklik om hem te bewerken of af te spelen."
+  },
+  "viewer": {
+    "edit": "Afbeeldingsviewer bewerken…",
+    "mode": {
+      "zoom": "Zoomen",
+      "slider": "Schuifregelaar",
+      "fade": "Overvloeien",
+      "side": "Naast elkaar"
+    },
+    "hint": "{mode}. Het canvas toont waar hij begint. Dubbelklik om hem te bewerken.",
+    "hintSteps": {
+      "one": "{mode}, {count} weergave bij stappen. Het canvas toont waar hij begint. Dubbelklik om hem te bewerken.",
+      "other": "{mode}, {count} weergaven bij stappen. Het canvas toont waar hij begint. Dubbelklik om hem te bewerken."
+    }
+  },
+  "ray": {
+    "edit": "Stralengang bewerken…",
+    "hint": "Het canvas toont elke straal. Dubbelklik om hem te bewerken."
+  },
+  "geometry": {
+    "edit": "Meetkunde bewerken…",
+    "axes": "Assen",
+    "grid": "Raster",
+    "hint": "Het canvas toont de hele constructie. Tijdens het presenteren kan iedereen de blauwe en groene punten verslepen; als de dia opnieuw wordt getoond, is hij weer zoals opgeslagen. Dubbelklik om hem te bewerken."
+  },
+  "venn": {
+    "edit": "Venndiagram bewerken…",
+    "hint": "Het canvas toont de laatste stap. Dubbelklik om het te bewerken."
+  },
+  "tikz": {
+    "edit": "TikZ-diagram bewerken"
+  },
+  "latex": {
+    "edit": "LaTeX / TikZ bewerken",
+    "hint": "Dubbelklik op het element om de editor te openen"
+  },
+  "textpath": {
+    "content": "Tekstinhoud",
+    "angle": "Hoek (°)",
+    "alignment": "Uitlijning",
+    "offset": "Verschuiving (%)",
+    "anchor": {
+      "start": "Begin",
+      "middle": "Midden",
+      "end": "Einde"
+    },
+    "pathShape": "Vorm van pad",
+    "shape": {
+      "line": "Lijn",
+      "arc": "Boog",
+      "circle": "Cirkel",
+      "wave": "Golf"
+    },
+    "arcHint": "De hoek bepaalt hoe ver de boog loopt. Pas de hoogte aan voor de verticale ruimte.",
+    "circleHint": "Tekst volgt een elliptisch pad. Breedte/hoogte bepalen de ellips.",
+    "showPath": "Hulplijn van pad tonen",
+    "pathPosition": "Positie op pad",
+    "side": {
+      "base": "Basis",
+      "mid": "Midden",
+      "cap": "Kap",
+      "below": "Onder",
+      "leftEdge": "← Links",
+      "rightEdge": "Rechts →"
+    },
+    "edgeHint": "Pas de hoogte van het element aan om de lengte van het pad te bepalen. Tekst loopt van boven → onder langs de rand."
+  },
+  "text3d": {
+    "flat": "Plat",
+    "extruded": "Geëxtrudeerd",
+    "angle": "Hoek",
+    "preset": {
+      "front": "Voor",
+      "turn-left": "Naar links draaien",
+      "turn-right": "Naar rechts draaien",
+      "lean-back": "Achterover hellen"
+    },
+    "dragHint": "Of dubbelklik op de tekst op de dia en sleep om hem te kantelen",
+    "depth": "Diepte",
+    "turn": "Draaien",
+    "lean": "Hellen",
+    "perspective": "Perspectief",
+    "perspectiveHint": "Een lager perspectief lijkt dichterbij en dramatischer",
+    "face": "Voorkant",
+    "sides": "Zijkanten",
+    "sideShade": "Schaduw zijkanten: {n}%"
+  },
+  "markdown": {
+    "content": "Markdown-inhoud"
+  },
+  "callout": {
+    "number": "Nummer",
+    "bgColor": "Achtergrondkleur"
+  },
+  "shape": {
+    "stroke": "Lijn",
+    "fill": "Opvulling",
+    "transparentFill": "Transparante opvulling",
+    "transparentStroke": "Transparante lijn",
+    "strokeWidth": "Lijndikte: {n}px",
+    "strokeStyle": "Lijnstijl",
+    "solid": "Doorgetrokken",
+    "dashed": "Gestreept",
+    "dotted": "Gestippeld",
+    "centerX": "Midden X",
+    "centerY": "Midden Y",
+    "outerR": "Buiten-R",
+    "innerR": "Binnen-R",
+    "label": "Labeltekst",
+    "labelPlaceholder": "Tekst in de vorm",
+    "textSize": "Tekstgrootte",
+    "reflow": "Tekst binnen de vorm laten doorlopen"
+  },
+  "icon": {
+    "name": "Pictogram: {name}"
+  },
+  "roundCorners": "Ronde hoeken: {n}px",
+  "image": {
+    "objectFit": "Passen",
+    "fit": {
+      "contain": "passend",
+      "cover": "vullen",
+      "fill": "uitrekken",
+      "none": "geen"
+    },
+    "brightness": "Helderheid: {n}%",
+    "contrast": "Contrast: {n}%",
+    "grayscale": "Grijswaarden: {n}%",
+    "clickToExpand": "Klik om te vergroten tijdens presenteren",
+    "popup": "Pop-uptekst (presenteren)",
+    "popupPlaceholder": "Klik om deze tekst te tonen...",
+    "popupPosition": "Positie",
+    "popupBelow": "Onder",
+    "popupCenter": "Gecentreerd",
+    "popupSide": "Opzij",
+    "popupFontSize": "Tekengrootte"
+  },
+  "opacityPct": "Dekking: {n}%",
+  "cornerRadius": "Hoekradius: {n}px",
+  "paddingPx": "Opvulruimte (px)",
+  "timeline": {
+    "tickSpacing": "Afstand maatstreepjes",
+    "day": "1 dag",
+    "month": "1 maand",
+    "years": {
+      "one": "{count} jaar",
+      "other": "{count} jaar"
+    },
+    "start": "Begin",
+    "startYear": "Begin (jaar)",
+    "end": "Einde",
+    "endYear": "Einde (jaar)",
+    "line": "Lijn",
+    "dots": "Punten",
+    "events": "Gebeurtenissen",
+    "connector": "Verschuiving verbindingslijn",
+    "removeEvent": "Gebeurtenis verwijderen",
+    "year": "Jaar",
+    "label": "Label",
+    "description": "Beschrijving (optioneel)",
+    "imageUrl": "URL van afbeelding (optioneel)",
+    "details": "Uitgebreide beschrijving (getoond bij uitklappen)",
+    "addEvent": "+ Gebeurtenis"
+  },
+  "media": {
+    "sourceUrl": "Bron-URL",
+    "uploading": "Uploaden…",
+    "controls": "Bediening tonen",
+    "autoplay": "Automatisch afspelen",
+    "loop": "Herhalen",
+    "muted": "Gedempt"
+  },
+  "video": {
+    "urlPlaceholder": "Video-URL, of upload hieronder",
+    "upload": "↑ MP4-/videobestand uploaden",
+    "poster": "URL van posterafbeelding",
+    "posterPlaceholder": "URL van miniatuur (optioneel)",
+    "startTime": "Begintijd (s)",
+    "endTime": "Eindtijd (s)",
+    "endPlaceholder": "einde",
+    "speed": "Afspeelsnelheid"
+  },
+  "graph": {
+    "edit": "Grafiek bewerken…",
+    "sliders": "Schuifregelaars op de dia",
+    "lockView": "Verschuiven en zoomen vergrendelen",
+    "hint": "Tijdens het presenteren: sleep om te verschuiven, scrol om te zoomen, wijs een kromme aan om de waarden te lezen."
+  },
+  "equation": {
+    "edit": "Vergelijking bewerken…",
+    "labels": "Labels",
+    "labelStyle": "Labelstijl",
+    "callout": "Toelichting",
+    "brace": "Accolade",
+    "sentence": "Zin",
+    "whenPresenting": "Tijdens presenteren",
+    "steps": "Eén term per stap",
+    "hover": "Term onder de aanwijzer",
+    "both": "Beide",
+    "firstTerm": "Eerste term bij stap",
+    "hint": "Het canvas toont elke term met label. Dubbelklik om de termen te bewerken."
+  },
+  "audio": {
+    "urlPlaceholder": "Audio-URL"
+  },
+  "table": {
+    "addRow": "+ Rij",
+    "removeRow": "- Rij",
+    "addCol": "+ Kol",
+    "removeCol": "- Kol",
+    "headerRow": "Koprij",
+    "headerBg": "Achtergrond kop",
+    "border": "Rand",
+    "editCells": "Cellen bewerken"
+  },
+  "drawing": {
+    "title": "Tekening",
+    "smooth": "Automatisch gladmaken",
+    "strokes": {
+      "one": "{count} lijn",
+      "other": "{count} lijnen"
+    },
+    "clear": "Alle lijnen wissen"
+  },
+  "plugin": {
+    "version": "Versie {version}",
+    "page": "De pagina ervan",
+    "unavailable": "Deze versie is niet meer beschikbaar.",
+    "use": "{version} in deze presentatie gebruiken",
+    "update": "Deze presentatie bijwerken naar {version}"
+  },
+  "box": {
+    "title": "Vak",
+    "fit": "Passen",
+    "fixed": "Vaste grootte",
+    "shrink": "Tekst verkleinen",
+    "grow": "Vak vergroten",
+    "autoTitle": "Het vak groeit mee met de tekst",
+    "shrinkTitle": "De tekst wordt kleiner om in het vak te passen",
+    "fixedTitle": "Het vak en de tekst houden hun grootte",
+    "shadow": "Slagschaduw",
+    "blur": "Vervaging"
+  },
+  "arrange": {
+    "title": "Schikken",
+    "rot": "Rot",
+    "rotTitle": "Rotatiehoek in graden",
+    "w": "B",
+    "h": "H",
+    "lock": "Element vergrendelen",
+    "anchorTitle": "Het punt van het element dat aan het raster en de hulplijnen vastklikt",
+    "anchor": "Ankerpunt",
+    "anchors": {
+      "ul": "Linksboven",
+      "uc": "Midden boven",
+      "ur": "Rechtsboven",
+      "ml": "Midden links",
+      "mc": "Midden",
+      "mr": "Midden rechts",
+      "ll": "Linksonder",
+      "lc": "Midden onder",
+      "lr": "Rechtsonder"
+    },
+    "pin": "Vastzetten tijdens scrollen",
+    "pinHint": "Blijft op het scherm terwijl de rest van de dia voorbij scrolt, en moet dus binnen het eerste scherm staan.",
+    "forward": "↑ Naar voren",
+    "backward": "↓ Naar achteren"
+  },
+  "slide": {
+    "heading": "Dia {n}",
+    "selectHint": "Selecteer iets op de dia om het op te maken.",
+    "background": "Achtergrond"
+  },
+  "animation": {
+    "entry": "Ingangsanimatie, als de dia opent",
+    "group": {
+      "fade": "Vervagen",
+      "zoom": "Zoomen",
+      "slide": "Schuiven",
+      "flip": "Omklappen",
+      "zoomScale": "Zoomen / schalen",
+      "highlight": "Markeren",
+      "other": "Overig"
+    },
+    "fadeIn": "Infaden",
+    "fadeOut": "Uitfaden",
+    "fadeUp": "Infaden omhoog",
+    "fadeDown": "Infaden omlaag",
+    "fadeLeft": "Infaden naar links",
+    "fadeRight": "Infaden naar rechts",
+    "zoomIn": "Inzoomen",
+    "zoomOut": "Uitzoomen",
+    "slideUp": "Schuiven omhoog",
+    "slideDown": "Schuiven omlaag",
+    "slideLeft": "Schuiven naar links",
+    "slideRight": "Schuiven naar rechts",
+    "flipX": "Omklappen X",
+    "flipY": "Omklappen Y",
+    "flipUp": "Omklappen omhoog",
+    "flipDown": "Omklappen omlaag",
+    "grow": "Groeien",
+    "shrink": "Krimpen",
+    "highlightRed": "Rood markeren",
+    "highlightGreen": "Groen markeren",
+    "highlightBlue": "Blauw markeren",
+    "currentRed": "Huidige in rood",
+    "currentGreen": "Huidige in groen",
+    "currentBlue": "Huidige in blauw",
+    "strike": "Doorhalen",
+    "semiFadeOut": "Half uitfaden",
+    "delay": "Vertraging (ms)",
+    "duration": "Duur (ms)",
+    "appearOnClick": "Verschijnen bij klikken",
+    "order": "Volgorde",
+    "animation": "Animatie",
+    "selectHint": "Selecteer iets op de dia om het te animeren. Hoe de dia zelf binnenkomt, staat hieronder."
+  },
+  "interactions": {
+    "group": "Groep: {name}",
+    "toggle": "Wisselen",
+    "targets": "Wat {name} toont of verbergt",
+    "selectIt": "Selecteren",
+    "this": "{name} (dit)",
+    "hiddenAtStart": "verborgen bij begin",
+    "onName": "{label}: bij {name}",
+    "stateOnName": "{label}: toestand bij {name}",
+    "clickName": "Klik op een naam om die te selecteren.",
+    "empty": "Er staat nog niets anders op deze dia.",
+    "title": "Interacties",
+    "ownClicks": "Dit element verwerkt zijn eigen klikken en aanwijzen, maar klikken op of aanwijzen van iets anders kan het nog steeds tonen of verbergen.",
+    "onClick": "Bij klikken",
+    "imageClick": "Deze afbeelding wordt vergroot of toont de pop-uptekst als je erop klikt. Zet die hierboven uit om er een andere klikactie aan te geven.",
+    "nothing": "Niets",
+    "goToSlide": "Naar dia gaan",
+    "nextSlide": "Volgende dia",
+    "prevSlide": "Vorige dia",
+    "visibility": "Elementen tonen, verbergen of wijzigen",
+    "url": "Webpagina openen",
+    "slideToGo": "Dia om naartoe te gaan",
+    "slideDeleted": "Dia is verwijderd",
+    "chooseSlide": "Kies een dia",
+    "nameClick": "klikken",
+    "nameHover": "aanwijzen",
+    "webAddress": "Webadres",
+    "urlHint": "Opent https://-, http://- en mailto:-adressen.",
+    "newTab": "Openen in een nieuw tabblad",
+    "hoverStyle": "Stijl bij aanwijzen",
+    "brighten": "Oplichten",
+    "lift": "Optillen",
+    "grow": "Groeien",
+    "onHover": "Bij aanwijzen",
+    "hoverHint": "Wordt ongedaan gemaakt zodra de aanwijzer het element en wat het toont verlaat. Op aanraakschermen zet een tik het aan en uit.",
+    "hoverHintClick": "Wordt ongedaan gemaakt zodra de aanwijzer het element en wat het toont verlaat. Op aanraakschermen zet een tik het aan en uit, tenzij het een klikactie heeft.",
+    "startHidden": "Verborgen tot klikken of aanwijzen het toont",
+    "notShown": "Nog niets op deze dia toont het.",
+    "wholeGroup": "Geldt voor de hele groep.",
+    "works": "Werkt tijdens het presenteren, in geëxporteerde HTML en via deellinks."
+  },
+  "states": {
+    "title": "Toestanden",
+    "toggle": "{name} wisselen",
+    "unnamed": "Toestand",
+    "next": "Volgende toestand",
+    "deleted": "Toestand is verwijderd",
+    "addTitle": "Een toestand toevoegen en opnemen hoe het element er dan uitziet",
+    "add": "+ Toestand",
+    "recording": "Opnemen: verplaats het element, wijzig de grootte, draai het of geef het een andere kleur om deze toestand te wijzigen. Standaard of Esc stopt.",
+    "recordingShape": "Opnemen: verplaats het element, wijzig de grootte, draai het, geef het een andere kleur of wijzig de vorm om deze toestand te wijzigen. Standaard of Esc stopt.",
+    "name": "Naam van toestand",
+    "takes": "Duurt",
+    "durationLabel": "Duur in milliseconden",
+    "easing": "Versnelling",
+    "flipAcross": "Spiegelen",
+    "flipOver": "Omdraaien",
+    "scale": "Schaal",
+    "shape": "Vorm",
+    "shapeLabel": "Vorm in deze toestand",
+    "opacityLabel": "Dekking in deze toestand",
+    "inFront": "Vóór al het andere",
+    "clear": "Wijzigingen wissen",
+    "delete": "Toestand verwijderen",
+    "chooseHint": "Kies een toestand om op te nemen hoe het element er dan uitziet. Klikken of aanwijzen brengt het in een toestand (zie Bij klikken en Bij aanwijzen).",
+    "startsAs": "Begint als",
+    "atStep": "Bij stap",
+    "step": "Stap {step}",
+    "stateAtStep": "Toestand bij stap {step}",
+    "removeStepTitle": "Deze stap verwijderen",
+    "removeStep": "Stap {step} verwijderen",
+    "addStepTitle": "Van toestand wisselen als de dia een stap verder gaat, met → of een presenter",
+    "addStep": "+ Stap",
+    "stepsHint": "Stappen tellen mee met de fragmenten van de dia: stap 1 is de eerste druk op → of een presenter. Teruggaan maakt ze ongedaan.",
+    "backface": "Onzichtbaar als het is omgedraaid (voor omdraaikaarten)",
+    "zoomTitle": "Een toestand Ingezoomd toevoegen, en een klik die ertussen wisselt",
+    "zoom": "Inzoomen bij klikken"
+  },
+  "transition": {
+    "title": "Overgang",
+    "autoAnimate": "Automatisch animeren vanaf vorige dia",
+    "autoAnimateHint": "Elementen met dezelfde ID op aangrenzende dia's veranderen vloeiend van positie. Dupliceer een dia, verschuif elementen en zet dit aan om morph-overgangen te zien.",
+    "durationS": "Duur (s)",
+    "easing": {
+      "ease": "Vloeiend",
+      "easeIn": "Langzaam in",
+      "easeOut": "Langzaam uit",
+      "easeInOut": "Langzaam in en uit",
+      "linear": "Lineair"
+    },
+    "slideTransition": "Dia-overgang",
+    "type": {
+      "fade": "Vervagen",
+      "slide": "Schuiven",
+      "convex": "Convex",
+      "concave": "Concaaf",
+      "zoom": "Zoomen",
+      "differentialRotation": "Differentiële rotatie"
+    },
+    "speed": "Snelheid",
+    "fast": "Snel",
+    "slow": "Langzaam"
+  },
+  "footer": {
+    "title": "Voettekst",
+    "show": "Voettekst op deze dia tonen",
+    "pageNumber": "Paginanummer op deze dia tonen",
+    "sectionPlaceholder": "Naam van sectie (getoond in voettekst)",
+    "activeSection": "Actieve sectie",
+    "noSections": "Geen secties gedefinieerd. Voeg ze hieronder toe bij Stijl voettekst.",
+    "section": "Sectie {n}"
+  },
+  "advanced": {
+    "title": "Geavanceerd",
+    "hint": "Diagroep, scrollen, presentatieraster, indelingsraster en aslijnen."
+  },
+  "slideGroup": {
+    "title": "Diagroep",
+    "position": "Dia {n} van {total} in groep ({total} dia's delen een paginanummer)",
+    "remove": "Uit groep verwijderen",
+    "ungroupAll": "Hele groep opheffen",
+    "hint": "Groepeer met aangrenzende dia's om hetzelfde paginanummer te delen.",
+    "withPrev": "Met vorige groeperen",
+    "withNext": "Met volgende groeperen"
+  },
+  "scroll": {
+    "title": "Scrollen",
+    "scroll": "Scrollen",
+    "down": "↓ Omlaag",
+    "sideways": "→ Opzij",
+    "canvasWidth": "Canvasbreedte",
+    "canvasHeight": "Canvashoogte",
+    "widthPx": "Breedte (px)",
+    "heightPx": "Hoogte (px)",
+    "screens": "Schermen",
+    "hintDown": "Tijdens het presenteren wordt één scherm tegelijk getoond. Scrol omlaag met het muiswiel, trackpad of een vinger; de pijltoetsen wisselen zoals gewoonlijk van dia. Exporteren naar PDF en PowerPoint geeft een pagina per scherm.",
+    "hintAcross": "Tijdens het presenteren wordt één scherm tegelijk getoond. Scrol opzij met het muiswiel, trackpad of een vinger; de pijltoetsen wisselen zoals gewoonlijk van dia. Exporteren naar PDF en PowerPoint geeft een pagina per scherm.",
+    "hintOff": "Maak het canvas hoger of breder dan het scherm om tijdens het presenteren door deze dia te scrollen.",
+    "offCanvas": {
+      "one": "{count} element staat buiten het canvas, dus het is niet zichtbaar.",
+      "other": "{count} elementen staan buiten het canvas, dus ze zijn niet zichtbaar."
+    }
+  },
+  "presentGrid": {
+    "title": "Presentatieraster",
+    "defaultOn": "Standaard: raster aan (via de bovenbalk)",
+    "defaultOff": "Standaard: raster uit (via de bovenbalk)"
+  },
+  "layoutGrid": {
+    "title": "Indelingsraster",
+    "show": "Indelingsraster tonen",
+    "columns": "Kolommen",
+    "rows": "Rijen",
+    "gutter": "Tussenruimte (px)",
+    "marginX": "Marge X (px)",
+    "marginY": "Marge Y (px)",
+    "snap": "Uitlijnen op kolommen/rijen",
+    "presets": "Voorinstellingen"
+  },
+  "axisLines": {
+    "title": "Aslijnen",
+    "vertical": "V",
+    "horizontal": "H",
+    "snap": "Vastklikken",
+    "remove": "Aslijn verwijderen",
+    "add": "+ Aslijn"
+  },
+  "customCss": {
+    "title": "Eigen CSS",
+    "hint": "CSS die wordt toegepast op alle dia's in presentaties die met dit sjabloon zijn gemaakt, bij presenteren of exporteren."
+  }
+}

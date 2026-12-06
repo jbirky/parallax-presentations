@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The outline: notes for planning a talk, a few lines under each slide, kept
 // apart from what's on the slides. A deck is read as lines (sections, each
@@ -19,6 +19,8 @@
 // Changes take a slide by id, so one made while someone else moves slides
 // still lands on the right slide. Each returns { deck, focus: [key, caret] },
 // or { refused: why } when it would lose something.
+
+import { tActive } from '../i18n'
 
 const TITLE_BLOCK = /^H[1-3]$/
 export const MAX_LEVEL = 2
@@ -180,8 +182,8 @@ function removeSlideAt(deck, index) {
 // with anything on it or written for it stays
 function removeBlankSlide(deck, i) {
   const s = deck.slides[i]
-  if (deck.slides.length < 2) return { refused: 'A deck keeps at least one slide' }
-  if (!isBlankSlide(s)) return { refused: 'This slide has things on it, so the outline keeps it. Delete it in Slides.' }
+  if (deck.slides.length < 2) return { refused: tActive('panels.outline.keepOneSlide') }
+  if (!isBlankSlide(s)) return { refused: tActive('panels.outline.slideNotBlank') }
   const lines = outlineLines(deck), at = lines.findIndex(L => L.kind === 'slide' && L.slideId === s.id)
   const before = lines.slice(0, at).filter(L => L.slideId !== s.id).pop()
   return { deck: removeSlideAt(deck, i), focus: before ? [before.key, 'end'] : null }

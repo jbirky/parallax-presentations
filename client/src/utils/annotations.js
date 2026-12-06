@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Present-mode annotations: the ink drawn while presenting, kept apart from
 // the slides so the deck itself stays clean. Each present session is a set in

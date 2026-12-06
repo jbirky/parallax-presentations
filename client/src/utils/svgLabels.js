@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Diagrams' math labels in Safari (and every iPhone and iPad browser, all
 // WebKit). The labels are KaTeX's HTML in an SVG's foreignObject, and WebKit

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Expressions over a dataset's rows, for computed columns and filters:
 // pl_bmasse / 317.83, log(pl_orbper), if(disc_year < 2000, "early", "late").

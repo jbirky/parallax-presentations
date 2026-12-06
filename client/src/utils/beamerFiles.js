@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The files a Beamer talk comes as, read in the browser for the Beamer
 // import (components/BeamerImportModal.jsx): a .tex, or a project's .zip as

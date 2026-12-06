@@ -234,3 +234,21 @@ describe('saving from the page around the deck', () => {
     expect(JSON.parse(localStorage.getItem(KEY)).id).toBe('set1')
   })
 })
+
+describe('the toolbar’s words', () => {
+  it('are the viewer’s language when given, English otherwise', () => {
+    present()
+    expect(document.querySelector('.pp-bar').getAttribute('aria-label')).toBe('Annotate')
+    expect(document.querySelector('.pp-bar button[aria-label="Red"]')).not.toBe(null)
+    document.querySelector('.pp-bar').remove()
+    installAnnotations({ set: { id: 's', slides: {}, boards: [] }, slideW: 960, slideH: 540, message: 'm', origin: '*', lang: 'de', words: { toolbar: 'Annotieren', pen: 'Stift', red: 'Rot', board: 'Tafel <b>' } })
+    const bar = [...document.querySelectorAll('.pp-bar')].pop()
+    expect(bar.getAttribute('aria-label')).toBe('Annotieren')
+    expect(bar.getAttribute('lang')).toBe('de')
+    expect(bar.querySelector('button[aria-label="Stift"]')).not.toBe(null)
+    expect(bar.querySelector('button[aria-label="Rot"]')).not.toBe(null)
+    // Words that aren't given stay English; words set as HTML are escaped
+    expect(bar.querySelector('button[aria-label="Highlighter"]')).not.toBe(null)
+    expect(bar.innerHTML).toContain('Tafel &lt;b&gt;')
+  })
+})

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // An equation element with interactive terms: LaTeX in which parts are
 // wrapped as \term{id}{…}, each term with a color, a label and a note.

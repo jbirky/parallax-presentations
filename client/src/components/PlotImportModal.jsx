@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Insert › Diagrams › Plot from SVG/PDF, File › Import › Plot from a PDF or
 // SVG figure: a matplotlib figure, read in the browser (utils/plotImport),
@@ -24,6 +24,7 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../utils/api'
+import { useT, lowerName } from '../i18n'
 import { refreshGraphData } from '../utils/graphData'
 import { readPlotFile, plotToGraph, defaultChoices, baseName, keepable, splitFigure, figureElements, readFigure, pieceKey, figureLayers, panelPlot, partSteps, hasBackdrop, recolorOf, fontFor,
   notesOnFigure, readNotes, placeOf, snapTo, pageOf, toData, defaultOffset, noteSize, arrowEnds, wordsBox, insetWords, IMPORT_WIDTH } from '../utils/plotImport'
@@ -33,17 +34,18 @@ const CHECKERS = 'repeating-conic-gradient(#d4d4d8 0% 25%, #ffffff 0% 50%) 50% /
 const DARK_CHECKERS = 'repeating-conic-gradient(#3f3f46 0% 25%, #18181b 0% 50%) 50% / 16px 16px'
 // What a title or label is, said in a list of them
 // What an annotation is
-const NOTE_KINDS = { arrow: 'Arrow', ring: 'Ring', box: 'Box' }
-const LABEL_KINDS = { title: 'Title', xlabel: 'x-axis label', ylabel: 'y-axis label', ylabel2: 'Right y-axis label', xlabel2: 'Top x-axis label', suptitle: 'Figure title' }
+// (their names: graphs.plotImport.noteKinds.<kind>, .labelKinds.<kind>)
+const NOTE_KINDS = ['arrow', 'ring', 'box']
+const LABEL_KINDS = ['title', 'xlabel', 'ylabel', 'ylabel2', 'xlabel2', 'suptitle']
 const STEPS = Array.from({ length: 20 }, (_, i) => i + 1)
 const fmt = v => (!isFinite(v) ? '—' : Math.abs(v) >= 1e5 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(2).replace(/-/g, '−') : String(+v.toPrecision(4)).replace(/-/g, '−'))
 
-function describe(layer) {
+function describe(layer, t) {
   const n = layer.data.x.filter(v => isFinite(v)).length
-  if (layer.kind === 'bars') return `${n} bar${n === 1 ? '' : 's'}`
-  if (layer.kind === 'line') return `Line through ${n} point${n === 1 ? '' : 's'}${layer.style && layer.style !== 'solid' ? `, ${layer.style}` : ''}`
+  if (layer.kind === 'bars') return t('graphs.plotImport.layer.bars', { count: n })
+  if (layer.kind === 'line') return layer.style && layer.style !== 'solid' ? t('graphs.plotImport.layer.lineStyled', { count: n, style: layer.style }) : t('graphs.plotImport.layer.line', { count: n })
   const errs = [layer.data.yErr && 'y', layer.data.xErr && 'x'].filter(Boolean)
-  return `${n} point${n === 1 ? '' : 's'}${errs.length ? `, with ${errs.join(' and ')} error bars` : ''}`
+  return errs.length ? t('graphs.plotImport.layer.pointsErrors', { count: n, axes: errs.join(` ${t('graphs.plotImport.layer.and')} `) }) : t('graphs.plotImport.layer.points', { count: n })
 }
 
 // A dataset name of the user's not yet taken: uploading under a taken one replaces it
@@ -56,6 +58,7 @@ async function freeName(base) {
 }
 
 export default function PlotImportModal({ file: initialFile, source, figure: figureEls, presentationId, dark, onInsert, onInsertElements, onClose }) {
+  const t = useT()
   const [file, setFile] = useState(initialFile || null)
   const [result, setResult] = useState(null) // { kind, plot, preview, text, bytes }
   const [choices, setChoices] = useState({})
@@ -86,7 +89,7 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
     fetch(source.url)
       .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.blob() })
       .then(b => { if (live) setFile(new File([b], source.name || 'figure', { type: b.type })) })
-      .catch(() => { if (live) { setError('The figure’s file couldn’t be fetched.'); setBusy('') } })
+      .catch(() => { if (live) { setError(t('graphs.plotImport.errFetch')); setBusy('') } })
     return () => { live = false }
   }, [source?.url, source?.name, initialFile])
 
@@ -118,7 +121,7 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
       setBusy('')
     }).catch(err => {
       if (!live) return
-      setError(err.message || 'The figure couldn’t be read.')
+      setError(err.message || t('graphs.plotImport.errRead'))
       setBusy('')
     })
     return () => { live = false; if (preview && preview.startsWith('blob:')) URL.revokeObjectURL(preview) }
@@ -204,7 +207,18 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
   const datasetBase = `${baseName(file?.name)}${graphPanel ? ` ${panelWord(graphPanel)}` : ''} data`
   const listed = plot ? (panels ? figureLayers(plot) : gplot.layers) : []
   const included = listed.filter(layerOn)
-  const remarks = !plot ? [] : figure ? (plot.panels ? [...(plot.fileWarnings || []), `This figure has ${plot.panels.length} panels; each comes and goes with its layers.`] : plot.warnings) : gplot.warnings
+  const remarks = !plot ? [] : figure ? (plot.panels ? [...(plot.fileWarnings || []), t('graphs.plotImport.panelsRemark', { count: plot.panels.length })] : plot.warnings) : gplot.warnings
+
+  // The insert button's words: what, with how many layers, in how many panels
+  const insertLabel = () => {
+    const what = figure ? 'Figure' : 'Graph'
+    const layers = included.length && plot ? t('graphs.plotImport.layerCount', { count: included.length }) : null
+    const inPanels = panels ? t('graphs.plotImport.panelCount', { count: panels.filter(p => panelOn(p.id)).length }) : null
+    if (layers && inPanels) return t(`graphs.plotImport.insert${what}LayersPanels`, { layers, panels: inPanels })
+    if (layers) return t(`graphs.plotImport.insert${what}Layers`, { layers })
+    if (inPanels) return t(`graphs.plotImport.insert${what}Panels`, { panels: inPanels })
+    return t(`graphs.plotImport.insert${what}`)
+  }
 
   async function insert() {
     if (!plot || !included.length) return
@@ -222,7 +236,7 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
       refreshGraphData()
       onInsert(graph, size)
     } catch (err) {
-      setError(err.message || 'The plot couldn’t be added.')
+      setError(err.message || t('graphs.plotImport.errAddPlot'))
       setBusy('')
     }
   }
@@ -237,7 +251,7 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
       const name = baseName(file?.name).replace(/[^\w.-]+/g, '-').slice(0, 40) || 'figure'
       const upload = async f => {
         const r = await api.uploadFile(f)
-        if (!r?.url) throw new Error('The figure couldn’t be uploaded.')
+        if (!r?.url) throw new Error(t('graphs.plotImport.errUpload'))
         return r.url
       }
       // A figure legend's entry or frame only while it can show: some layer
@@ -282,7 +296,7 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
       })
       onInsertElements([...elements, ...noted], previous ? { replace: previous.ids } : undefined)
     } catch (err) {
-      setError(err.message || 'The figure couldn’t be added.')
+      setError(err.message || t('graphs.plotImport.errAddFigure'))
       setBusy('')
     }
   }
@@ -301,16 +315,16 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
 
   // When something comes and goes
   const steps = (id, c, off, set = patch => setChoice(id, patch)) => (<>
-    <label style={{ display: 'flex', gap: 4, alignItems: 'center' }}>Appears
+    <label style={{ display: 'flex', gap: 4, alignItems: 'center' }}>{t('graphs.plotImport.appears')}
       <select value={c.step || 0} disabled={off} onChange={e => set({ step: +e.target.value })} style={select}>
-        <option value={0}>With the slide</option>
-        {STEPS.map(n => <option key={n} value={n}>At step {n}</option>)}
+        <option value={0}>{t('graphs.plotImport.withSlide')}</option>
+        {STEPS.map(n => <option key={n} value={n}>{t('graphs.plotImport.atStep', { n })}</option>)}
       </select>
     </label>
-    <label style={{ display: 'flex', gap: 4, alignItems: 'center' }}>Leaves
+    <label style={{ display: 'flex', gap: 4, alignItems: 'center' }}>{t('graphs.plotImport.leaves')}
       <select value={c.until || 0} disabled={off} onChange={e => set({ until: +e.target.value })} style={select}>
-        <option value={0}>Stays</option>
-        {STEPS.filter(n => n > (c.step || 0)).map(n => <option key={n} value={n}>At step {n}</option>)}
+        <option value={0}>{t('graphs.plotImport.stays')}</option>
+        {STEPS.filter(n => n > (c.step || 0)).map(n => <option key={n} value={n}>{t('graphs.plotImport.atStep', { n })}</option>)}
       </select>
     </label>
   </>)
@@ -368,10 +382,11 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
     moving.current = null
   }
   const describeNote = n => {
-    const where = n.panel && plot.panels?.length ? ` in ${choices[n.panel]?.name ?? panelById.get(n.panel)?.name ?? n.panel}` : ''
-    if (n.frac) return `On the figure${where}`
-    if (n.kind === 'box') { const to = n.to || n.at; return `${fmt(Math.min(n.at[0], to[0]))} to ${fmt(Math.max(n.at[0], to[0]))} by ${fmt(Math.min(n.at[1], to[1]))} to ${fmt(Math.max(n.at[1], to[1]))}${where}` }
-    return `At ${fmt(n.at[0])}, ${fmt(n.at[1])}${where}`
+    const panel = n.panel && plot.panels?.length ? (choices[n.panel]?.name ?? panelById.get(n.panel)?.name ?? n.panel) : null
+    const say = (key, vars) => t(`graphs.plotImport.notePlace.${key}${panel != null ? 'In' : ''}`, { ...vars, panel })
+    if (n.frac) return say('figure')
+    if (n.kind === 'box') { const to = n.to || n.at; return say('box', { x0: fmt(Math.min(n.at[0], to[0])), x1: fmt(Math.max(n.at[0], to[0])), y0: fmt(Math.min(n.at[1], to[1])), y1: fmt(Math.max(n.at[1], to[1])) }) }
+    return say('at', { x: fmt(n.at[0]), y: fmt(n.at[1]) })
   }
   // An annotation drawn over the preview, as on the slide: in the figure's
   // points, down from its top left (the SVG's); its words dragged to move them
@@ -401,8 +416,8 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
         {boxed && <rect {...boxed} fill={inkDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)'} stroke={ink} strokeWidth={Math.max(1, lw * per - 1) / per} />}
         {ends && (() => {
           const [[sx, sy], [ex, ey]] = ends.map(([x, y]) => [x, y])
-          const t = Math.atan2(ey - sy, ex - sx), hs = Math.max(lw * 3, 4 / per)
-          const head = [[ex - hs * Math.cos(t - 0.6), ey - hs * Math.sin(t - 0.6)], [ex, ey], [ex - hs * Math.cos(t + 0.6), ey - hs * Math.sin(t + 0.6)]]
+          const ang = Math.atan2(ey - sy, ex - sx), hs = Math.max(lw * 3, 4 / per)
+          const head = [[ex - hs * Math.cos(ang - 0.6), ey - hs * Math.sin(ang - 0.6)], [ex, ey], [ex - hs * Math.cos(ang + 0.6), ey - hs * Math.sin(ang + 0.6)]]
           return <><line x1={sx} y1={sy} x2={ex} y2={ey} stroke={ink} strokeWidth={lw} /><polyline points={head.map(p => p.join(',')).join(' ')} fill="none" stroke={ink} strokeWidth={lw} strokeLinecap="round" strokeLinejoin="round" /></>
         })()}
         {n.text && (
@@ -422,26 +437,26 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
     return (
       <div role="listitem" key={layer.id} style={{ border: '1px solid var(--border)', borderRadius: 8, padding: 8, display: 'grid', gap: 6, opacity: on && !hidden ? 1 : 0.55 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <input type="checkbox" checked={on} disabled={hidden} onChange={e => setChoice(layer.id, { include: e.target.checked })} aria-label={`Import ${c.name || layer.name}`} />
-          <label title="Change its color" style={{ position: 'relative', width: 16, height: 16, flex: 'none', cursor: on && !hidden ? 'pointer' : 'default' }}>
-            <input type="color" value={color} disabled={!on || hidden} onChange={e => setChoice(layer.id, { color: e.target.value })} aria-label={`Color of ${c.name || layer.name}`}
+          <input type="checkbox" checked={on} disabled={hidden} onChange={e => setChoice(layer.id, { include: e.target.checked })} aria-label={t('graphs.plotImport.importName', { name: c.name || layer.name })} />
+          <label title={t('graphs.plotImport.changeColor')} style={{ position: 'relative', width: 16, height: 16, flex: 'none', cursor: on && !hidden ? 'pointer' : 'default' }}>
+            <input type="color" value={color} disabled={!on || hidden} onChange={e => setChoice(layer.id, { color: e.target.value })} aria-label={t('graphs.plotImport.colorOf', { name: c.name || layer.name })}
               style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, padding: 0, border: 0, cursor: 'inherit' }} />
             <span aria-hidden="true" style={{ position: 'absolute', inset: 1, borderRadius: layer.kind === 'points' ? '50%' : 3, background: color, border: '1px solid rgba(0,0,0,0.2)', pointerEvents: 'none' }} />
           </label>
           {recolored && (
-            <button type="button" onClick={() => setChoice(layer.id, { color: undefined })} title={`Back to the figure’s color (${layer.color})`} aria-label={`Put back ${c.name || layer.name}’s own color`}
+            <button type="button" onClick={() => setChoice(layer.id, { color: undefined })} title={t('graphs.plotImport.backToColor', { color: layer.color })} aria-label={t('graphs.plotImport.putBackColor', { name: c.name || layer.name })}
               style={{ flex: 'none', fontSize: 12, lineHeight: 1, padding: '2px 4px', background: 'transparent', color: 'var(--text-muted)', border: '1px solid var(--border)', borderRadius: 4, cursor: 'pointer' }}>↺</button>
           )}
-          <input value={c.name ?? layer.name} onChange={e => setChoice(layer.id, { name: e.target.value })} aria-label="Layer name" maxLength={60} style={nameInput} />
+          <input value={c.name ?? layer.name} onChange={e => setChoice(layer.id, { name: e.target.value })} aria-label={t('graphs.plotImport.layerName')} maxLength={60} style={nameInput} />
           {!figure && (
-            <span title={layer.fidelity === 'exact' ? 'Where the file puts them' : 'Through the points the file draws it with; matplotlib leaves out points that don’t change the picture'}
+            <span title={layer.fidelity === 'exact' ? t('graphs.plotImport.exactTitle') : t('graphs.plotImport.asDrawnTitle')}
               style={{ fontSize: 10, padding: '2px 6px', borderRadius: 10, background: layer.fidelity === 'exact' ? 'rgba(16,185,129,0.18)' : 'rgba(234,179,8,0.18)', color: layer.fidelity === 'exact' ? '#34d399' : '#facc15', whiteSpace: 'nowrap' }}>
-              {layer.fidelity === 'exact' ? 'Exact' : 'As drawn'}
+              {layer.fidelity === 'exact' ? t('graphs.plotImport.exact') : t('graphs.plotImport.asDrawn')}
             </span>
           )}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', fontSize: 12, color: 'var(--text-secondary)' }}>
-          <span style={{ flex: '1 1 160px' }}>{describe(layer)}</span>
+          <span style={{ flex: '1 1 160px' }}>{describe(layer, t)}</span>
           {steps(layer.id, c, !on || hidden)}
         </div>
       </div>
@@ -458,16 +473,16 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
       <div key={p.id} role="group" aria-label={name} style={{ display: 'grid', gap: 6, marginLeft: p.parent ? 16 : 0 }}>
         <div data-panel={p.id} style={{ borderRadius: 8, padding: 8, display: 'grid', gap: 6, background: 'var(--bg-hover)', opacity: on && !hidden ? 1 : 0.55 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <input type="checkbox" checked={on} disabled={hidden} onChange={e => setChoice(p.id, { include: e.target.checked })} aria-label={`Import ${name}`} />
+            <input type="checkbox" checked={on} disabled={hidden} onChange={e => setChoice(p.id, { include: e.target.checked })} aria-label={t('graphs.plotImport.importName', { name })} />
             <span aria-hidden="true" style={{ fontSize: 11, fontWeight: 700, color: '#6366f1', width: 14, textAlign: 'center' }}>{panels.indexOf(p) + 1}</span>
-            <input value={name} onChange={e => setChoice(p.id, { name: e.target.value })} aria-label="Panel name" maxLength={60} style={{ ...nameInput, fontWeight: 600 }} />
+            <input value={name} onChange={e => setChoice(p.id, { name: e.target.value })} aria-label={t('graphs.plotImport.panelName')} maxLength={60} style={{ ...nameInput, fontWeight: 600 }} />
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', fontSize: 12, color: 'var(--text-secondary)' }}>
-            <span style={{ flex: '1 1 160px' }}>{p.layers.length ? `The panel, and ${p.layers.length} layer${p.layers.length === 1 ? '' : 's'}` : 'The panel'}</span>
+            <span style={{ flex: '1 1 160px' }}>{p.layers.length ? t('graphs.plotImport.panelAndLayers', { count: p.layers.length }) : t('graphs.plotImport.thePanel')}</span>
             {steps(p.id, c, !on || hidden)}
           </div>
         </div>
-        {p.layers.length > 0 && <div role="list" aria-label={`${name}: layers`} style={{ display: 'grid', gap: 6, marginLeft: 16 }}>{p.layers.map(l => layerRow(l, { hidden: !on || hidden }))}</div>}
+        {p.layers.length > 0 && <div role="list" aria-label={t('graphs.plotImport.panelLayers', { name })} style={{ display: 'grid', gap: 6, marginLeft: 16 }}>{p.layers.map(l => layerRow(l, { hidden: !on || hidden }))}</div>}
       </div>
     )
   }
@@ -477,27 +492,27 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
       onKeyDown={e => { if (e.key === 'Escape' && busy !== 'saving') onClose() }}
       onDragOver={e => e.preventDefault()}
       onDrop={e => { e.preventDefault(); if (!reopen) choose(e.dataTransfer.files?.[0]) }}>
-      <div role="dialog" aria-label={reopen ? 'Edit the figure’s layers' : 'Import a plot'} style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, width: '88vw', maxWidth: 1080, maxHeight: '88vh', display: 'flex', flexDirection: 'column', boxShadow: '0 24px 64px rgba(0,0,0,0.6)' }}>
+      <div role="dialog" aria-label={reopen ? t('graphs.plotImport.titleReopen') : t('graphs.plotImport.title')} style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, width: '88vw', maxWidth: 1080, maxHeight: '88vh', display: 'flex', flexDirection: 'column', boxShadow: '0 24px 64px rgba(0,0,0,0.6)' }}>
         <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)', flexShrink: 0 }}>
-          <div style={{ fontWeight: 600, fontSize: 14 }}>{reopen ? 'Edit the figure’s layers' : 'Import a plot'}</div>
+          <div style={{ fontWeight: 600, fontSize: 14 }}>{reopen ? t('graphs.plotImport.titleReopen') : t('graphs.plotImport.title')}</div>
           <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>
             {reopen
-              ? previous?.whole ? 'Choose the steps its layers come and go at: the figure is then cut into a piece for each, stacked where it is.' : 'Rename the layers, change their colors, choose the steps they come and go at, or put back one left out.'
-              : 'A figure saved from matplotlib as a PDF or an SVG can be kept just as it’s drawn, or made into a graph of its data; either way its layers can come and go a step at a time.'}
+              ? previous?.whole ? t('graphs.plotImport.introWhole') : t('graphs.plotImport.introReopen')
+              : t('graphs.plotImport.intro')}
           </div>
         </div>
 
         <div style={{ overflowY: 'auto', padding: 16, flex: 1, display: 'flex', gap: 16, flexWrap: 'wrap' }}>
           {!file && !busy && (
             <button type="button" onClick={() => input.current?.click()} style={{ flex: 1, minHeight: 180, border: '2px dashed var(--border)', borderRadius: 10, background: 'transparent', color: 'var(--text-secondary)', cursor: 'pointer', fontSize: 14 }}>
-              Choose a PDF or SVG figure, or drop it here
+              {t('graphs.plotImport.drop')}
             </button>
           )}
-          {busy === 'reading' && <p style={{ margin: 0, fontSize: 13, color: 'var(--text-muted)' }}>Reading {file?.name || 'the figure'}…</p>}
+          {busy === 'reading' && <p style={{ margin: 0, fontSize: 13, color: 'var(--text-muted)' }}>{file?.name ? t('graphs.plotImport.reading', { name: file.name }) : t('graphs.plotImport.readingFigure')}</p>}
           {error && !plot && (
             <div role="alert" style={{ fontSize: 13, display: 'grid', gap: 6 }}>
               <span>{error}</span>
-              {!reopen && <span style={{ color: 'var(--text-muted)' }}>Plot import reads figures saved from matplotlib as PDF or SVG; a PNG or JPEG has no data to read.</span>}
+              {!reopen && <span style={{ color: 'var(--text-muted)' }}>{t('graphs.plotImport.readHelp')}</span>}
             </div>
           )}
 
@@ -505,21 +520,21 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
             <div style={{ flex: '1 1 380px', minWidth: 280 }}>
               <div data-transparent={transparent || undefined} data-dark={inkDark || undefined} style={{ position: 'relative', background: transparent ? (inkDark ? DARK_CHECKERS : CHECKERS) : inkDark ? '#000' : '#fff', borderRadius: 6, overflow: 'hidden', border: '1px solid var(--border)' }}>
                 {result.preview
-                  ? <img src={result.preview} alt={`${file?.name || 'The figure'}, as saved`} style={{ display: 'block', width: '100%', height: 'auto', visibility: looks ? 'hidden' : 'visible' }} />
+                  ? <img src={result.preview} alt={t('graphs.plotImport.altSaved', { name: file?.name || t('graphs.plotImport.theFigure') })} style={{ display: 'block', width: '100%', height: 'auto', visibility: looks ? 'hidden' : 'visible' }} />
                   : <div style={{ aspectRatio: `${plot.size.width} / ${plot.size.height}` }} />}
                 {looks && (
-                  <div data-look role="img" aria-label={`${file?.name || 'The figure'}, as it will look${transparent ? ', with a transparent background' : ''}${inkDark ? ', for a dark slide' : ''}${recolor.size ? ', in the colors chosen' : ''}${Object.keys(relabeled).length ? ', with its words changed' : ''}`} style={{ position: 'absolute', inset: 0 }}>
+                  <div data-look role="img" aria-label={t('graphs.plotImport.altLook', { name: file?.name || t('graphs.plotImport.theFigure') }) + (transparent ? t('graphs.plotImport.lookClear') : '') + (inkDark ? t('graphs.plotImport.lookDark') : '') + (recolor.size ? t('graphs.plotImport.lookColors') : '') + (Object.keys(relabeled).length ? t('graphs.plotImport.lookWords') : '')} style={{ position: 'absolute', inset: 0 }}>
                     {looks.map((url, k) => <img key={k} src={url} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />)}
                   </div>
                 )}
                 {boxes.map(b => (
-                  <div key={b.id} title="The axes that were read" style={{ position: 'absolute', ...overlayOf(b.box), border: `2px dashed ${b.faint ? 'rgba(100,116,139,0.6)' : '#6366f1'}`, pointerEvents: 'none' }}>
+                  <div key={b.id} title={t('graphs.plotImport.axesRead')} style={{ position: 'absolute', ...overlayOf(b.box), border: `2px dashed ${b.faint ? 'rgba(100,116,139,0.6)' : '#6366f1'}`, pointerEvents: 'none' }}>
                     {b.label && <span style={{ position: 'absolute', left: 2, top: 2, fontSize: 11, fontWeight: 700, color: '#fff', background: b.faint ? 'rgba(100,116,139,0.8)' : '#6366f1', borderRadius: 3, padding: '0 4px' }}>{b.label}</span>}
                   </div>
                 ))}
                 {figure && (
                   <svg ref={sketch} data-notes viewBox={`0 0 ${plot.size.width} ${plot.size.height}`} preserveAspectRatio="none"
-                    aria-label={placing ? (placing === 'box' ? 'Drag over the figure to box a stretch of it' : 'Click a point on the figure to annotate it') : undefined}
+                    aria-label={placing ? (placing === 'box' ? t('graphs.plotImport.dragBox') : t('graphs.plotImport.clickAnnotate')) : undefined}
                     style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', overflow: 'visible', cursor: placing ? 'crosshair' : 'default', pointerEvents: placing || moving.current ? 'all' : 'none', touchAction: 'none' }}
                     onPointerDown={placeDown} onPointerMove={placeMove} onPointerUp={placeUp} onPointerCancel={placeUp}>
                     {notes.map(noteSketch)}
@@ -530,19 +545,19 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
               <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 8, display: 'grid', gap: 2 }}>
                 {!panels && ['x', 'y'].map(k => {
                   const a = gplot.axes[k]
-                  return <span key={k}><b>{k}</b>: {a.scale}, {fmt(a.range[0])} to {fmt(a.range[1])}{a.label ? ` · ${a.label}` : ''}{a.categories ? ` · ${a.categories.length} named ticks` : ''}</span>
+                  return <span key={k}><b>{k}</b>: {t('graphs.plotImport.axisRange', { scale: a.scale, from: fmt(a.range[0]), to: fmt(a.range[1]) })}{a.label ? ` · ${a.label}` : ''}{a.categories ? ` · ${t('graphs.plotImport.namedTicks', { count: a.categories.length })}` : ''}</span>
                 })}
-                {plot.producer && <span style={{ color: 'var(--text-muted)' }}>Made by {plot.producer}</span>}
+                {plot.producer && <span style={{ color: 'var(--text-muted)' }}>{t('graphs.plotImport.madeBy', { producer: plot.producer })}</span>}
               </div>
             </div>
 
             <div style={{ flex: '1 1 420px', minWidth: 300, display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {!reopen && <div role="radiogroup" aria-label="What to make of it" style={{ display: 'grid', gap: 6 }}>
+              {!reopen && <div role="radiogroup" aria-label={t('graphs.plotImport.modeLabel')} style={{ display: 'grid', gap: 6 }}>
                 {[
-                  ['figure', 'Keep the figure as it is', canKeep
-                    ? 'matplotlib’s own drawing, with each layer coming and going a step at a time.'
-                    : 'Only for a figure whose every layer could be found in the file.'],
-                  ['graph', 'Make a graph of its data', 'A Parallax graph of the data, in the deck’s look, which can be pointed at and changed.'],
+                  ['figure', t('graphs.plotImport.keepFigure'), canKeep
+                    ? t('graphs.plotImport.keepFigureNote')
+                    : t('graphs.plotImport.keepFigureOff')],
+                  ['graph', t('graphs.plotImport.makeGraph'), t('graphs.plotImport.makeGraphNote')],
                 ].map(([key, label, note]) => {
                   const off = key === 'figure' && !canKeep
                   const on = (key === 'figure') === figure
@@ -560,43 +575,43 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
               {figure && (
                 <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap', fontSize: 12 }}>
                   <label style={{ display: 'flex', gap: 6, alignItems: 'center', marginRight: 'auto', opacity: canClear ? 1 : 0.55 }}
-                    title={canClear ? 'Leave out the white behind the figure, its axes and its legend, as savefig(transparent=True) does (the legend keeps its outline)' : 'This figure has no background to leave out'}>
+                    title={canClear ? t('graphs.plotImport.clearTitle', { code: 'savefig(transparent=True)' }) : t('graphs.plotImport.noBackdrop')}>
                     <input type="checkbox" checked={transparent} disabled={!canClear} onChange={e => setClear(e.target.checked)} />
-                    Transparent background
+                    {t('graphs.plotImport.transparent')}
                   </label>
-                  <span role="group" aria-label="Axes and text" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                    <span style={{ color: 'var(--text-muted)' }}>Axes and text</span>
-                    <button type="button" className={`btn ${!forDark ? 'btn-primary' : 'btn-secondary'}`} style={{ fontSize: 12, padding: '3px 10px' }} aria-pressed={!forDark} title="Black text and lines, for a light slide" onClick={() => setForDark(false)}>Light</button>
-                    <button type="button" className={`btn ${forDark ? 'btn-primary' : 'btn-secondary'}`} style={{ fontSize: 12, padding: '3px 10px' }} aria-pressed={forDark} title="White text and lines, for a dark slide (the layers keep their colors)" onClick={() => setForDark(true)}>Dark</button>
+                  <span role="group" aria-label={t('graphs.plotImport.axesText')} style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                    <span style={{ color: 'var(--text-muted)' }}>{t('graphs.plotImport.axesText')}</span>
+                    <button type="button" className={`btn ${!forDark ? 'btn-primary' : 'btn-secondary'}`} style={{ fontSize: 12, padding: '3px 10px' }} aria-pressed={!forDark} title={t('graphs.plotImport.lightTitle')} onClick={() => setForDark(false)}>{t('graphs.plotImport.light')}</button>
+                    <button type="button" className={`btn ${forDark ? 'btn-primary' : 'btn-secondary'}`} style={{ fontSize: 12, padding: '3px 10px' }} aria-pressed={forDark} title={t('graphs.plotImport.darkTitle')} onClick={() => setForDark(true)}>{t('graphs.plotImport.dark')}</button>
                   </span>
                 </div>
               )}
               <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap', fontSize: 12 }}>
                 {!figure && graphPanel && (
                   <label style={{ display: 'flex', gap: 6, alignItems: 'center', marginRight: 'auto' }}>
-                    <span style={{ color: 'var(--text-muted)' }}>Make a graph of</span>
-                    <select aria-label="Panel to graph" value={graphPanel.id} onChange={e => pickPanel(e.target.value)} style={select}>
+                    <span style={{ color: 'var(--text-muted)' }}>{t('graphs.plotImport.graphOf')}</span>
+                    <select aria-label={t('graphs.plotImport.panelToGraph')} value={graphPanel.id} onChange={e => pickPanel(e.target.value)} style={select}>
                       {plot.panels.map((p, i) => {
-                        const why = !p.axes ? ' (its numbers can’t be read)' : !p.layers.length ? ' (nothing to graph)' : ''
+                        const why = !p.axes ? t('graphs.plotImport.whyUnreadable') : !p.layers.length ? t('graphs.plotImport.whyEmpty') : ''
                         return <option key={p.id} value={p.id} disabled={!!why}>{i + 1}. {p.name}{why}</option>
                       })}
                     </select>
                   </label>
                 )}
-                <span style={{ color: 'var(--text-muted)', marginLeft: figure ? 'auto' : undefined }}>Show the layers</span>
-                <button type="button" className={`btn ${oneByOne ? 'btn-primary' : 'btn-secondary'}`} style={{ fontSize: 12, padding: '3px 10px' }} aria-pressed={oneByOne} onClick={() => reveal(true)}>One a step</button>
-                <button type="button" className={`btn ${!oneByOne ? 'btn-primary' : 'btn-secondary'}`} style={{ fontSize: 12, padding: '3px 10px' }} aria-pressed={!oneByOne} onClick={() => reveal(false)}>All at once</button>
+                <span style={{ color: 'var(--text-muted)', marginLeft: figure ? 'auto' : undefined }}>{t('graphs.plotImport.showLayers')}</span>
+                <button type="button" className={`btn ${oneByOne ? 'btn-primary' : 'btn-secondary'}`} style={{ fontSize: 12, padding: '3px 10px' }} aria-pressed={oneByOne} onClick={() => reveal(true)}>{t('graphs.plotImport.oneAStep')}</button>
+                <button type="button" className={`btn ${!oneByOne ? 'btn-primary' : 'btn-secondary'}`} style={{ fontSize: 12, padding: '3px 10px' }} aria-pressed={!oneByOne} onClick={() => reveal(false)}>{t('graphs.plotImport.allAtOnce')}</button>
               </div>
               {panels
-                ? <div aria-label="Panels" style={{ display: 'grid', gap: 10 }}>{panels.map(panelRow)}</div>
-                : <div role="list" aria-label="Layers" style={{ display: 'grid', gap: 8 }}>{listed.map(l => layerRow(l))}</div>}
+                ? <div aria-label={t('graphs.plotImport.panels')} style={{ display: 'grid', gap: 10 }}>{panels.map(panelRow)}</div>
+                : <div role="list" aria-label={t('graphs.plotImport.layers')} style={{ display: 'grid', gap: 8 }}>{listed.map(l => layerRow(l))}</div>}
               {figure && plot.labels?.length > 0 && (
-                <div role="group" aria-label="Titles and labels" style={{ display: 'grid', gridTemplateColumns: 'max-content minmax(0, 1fr) auto', columnGap: 8, rowGap: 6, alignItems: 'center', fontSize: 12 }}>
-                  <div style={{ gridColumn: '1 / -1', fontWeight: 600, color: 'var(--text-secondary)' }}>Titles and labels</div>
+                <div role="group" aria-label={t('graphs.plotImport.labels')} style={{ display: 'grid', gridTemplateColumns: 'max-content minmax(0, 1fr) auto', columnGap: 8, rowGap: 6, alignItems: 'center', fontSize: 12 }}>
+                  <div style={{ gridColumn: '1 / -1', fontWeight: 600, color: 'var(--text-secondary)' }}>{t('graphs.plotImport.labels')}</div>
                   {plot.labels.map(l => {
                     const value = Object.hasOwn(words, l.id) ? words[l.id] : l.s
                     const changed = value !== l.s
-                    const what = LABEL_KINDS[l.kind] || 'Text'
+                    const what = LABEL_KINDS.includes(l.kind) ? t(`graphs.plotImport.labelKinds.${l.kind}`) : t('common.text')
                     const panel = l.panel ? panelById.get(l.panel) : null
                     const caption = panel ? `${choices[panel.id]?.name ?? panel.name} · ${what.toLowerCase()}` : what
                     const font = fontFor(l.font)
@@ -605,12 +620,12 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
                         <label htmlFor={`plot-label-${l.id}`} style={{ color: 'var(--text-muted)', maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={caption}>{caption}</label>
                         <input id={`plot-label-${l.id}`} value={value} onChange={e => setWords(w => ({ ...w, [l.id]: e.target.value }))} aria-label={caption} maxLength={200} style={nameInput} />
                         {changed ? (
-                          <button type="button" onClick={() => setWords(w => { const out = { ...w }; delete out[l.id]; return out })} title={`Back to “${l.s}”`} aria-label={`Put back the ${caption.toLowerCase()}’s own words`}
+                          <button type="button" onClick={() => setWords(w => { const out = { ...w }; delete out[l.id]; return out })} title={t('graphs.plotImport.backToWords', { words: l.s })} aria-label={t('graphs.plotImport.putBackWords', { what: lowerName(caption) })}
                             style={{ fontSize: 12, lineHeight: 1, padding: '2px 4px', background: 'transparent', color: 'var(--text-muted)', border: '1px solid var(--border)', borderRadius: 4, cursor: 'pointer' }}>↺</button>
                         ) : <span />}
                         {changed && (l.math || font !== l.font) && (
                           <span style={{ gridColumn: '2 / -1', fontSize: 11, color: 'var(--text-muted)', marginTop: -4 }}>
-                            {[l.math && 'Math ($…$) is drawn as plain text.', font !== l.font && `Drawn in DejaVu Sans${l.font ? `, not ${l.font}` : ''}.`].filter(Boolean).join(' ')}
+                            {[l.math && t('graphs.plotImport.mathPlain', { math: '$…$' }), font !== l.font && (l.font ? t('graphs.plotImport.drawnInNot', { font: 'DejaVu Sans', was: l.font }) : t('graphs.plotImport.drawnIn', { font: 'DejaVu Sans' }))].filter(Boolean).join(' ')}
                           </span>
                         )}
                       </Fragment>
@@ -619,26 +634,26 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
                 </div>
               )}
               {figure && (
-                <div role="group" aria-label="Annotations" style={{ display: 'grid', gap: 6 }}>
+                <div role="group" aria-label={t('graphs.plotImport.annotations')} style={{ display: 'grid', gap: 6 }}>
                   <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap', fontSize: 12 }}>
-                    <span style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: 'auto' }}>Annotations</span>
-                    {Object.entries(NOTE_KINDS).map(([kind, label]) => (
+                    <span style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: 'auto' }}>{t('graphs.plotImport.annotations')}</span>
+                    {NOTE_KINDS.map(kind => (
                       <button key={kind} type="button" className={`btn ${placing === kind ? 'btn-primary' : 'btn-secondary'}`} style={{ fontSize: 12, padding: '3px 10px' }} aria-pressed={placing === kind}
-                        title={kind === 'box' ? 'Drag over the figure to box a stretch of it' : `Click a point on the figure: ${kind === 'arrow' ? 'words with an arrow to it' : 'a ring round it'}`}
-                        onClick={() => setPlacing(p => (p === kind ? null : kind))}>+ {label}</button>
+                        title={kind === 'box' ? t('graphs.plotImport.dragBox') : kind === 'arrow' ? t('graphs.plotImport.clickArrow') : t('graphs.plotImport.clickRing')}
+                        onClick={() => setPlacing(p => (p === kind ? null : kind))}>+ {t(`graphs.plotImport.noteKinds.${kind}`)}</button>
                     ))}
                   </div>
                   {placing && (
                     <div role="status" style={{ fontSize: 12, color: 'var(--text-muted)' }}>
-                      {placing === 'box' ? 'Drag over the figure to box a stretch of it.' : 'Click a point on the figure; it snaps to the nearest data point.'}
+                      {placing === 'box' ? t('graphs.plotImport.dragBoxStatus') : t('graphs.plotImport.clickStatus')}
                     </div>
                   )}
                   {notes.map(n => (
                     <div key={n.id} data-note={n.id} style={{ border: '1px solid var(--border)', borderRadius: 8, padding: 8, display: 'grid', gap: 6 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                        <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', minWidth: 36 }}>{NOTE_KINDS[n.kind]}</span>
-                        <input value={n.text} placeholder={n.kind === 'arrow' ? 'Its words' : 'Its words (or none)'} onChange={e => setNote(n.id, { text: e.target.value })} aria-label={`${NOTE_KINDS[n.kind]}: words`} maxLength={120} style={nameInput} />
-                        <button type="button" onClick={() => setNotes(ns => ns.filter(o => o.id !== n.id))} aria-label="Remove the annotation" title="Remove it"
+                        <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', minWidth: 36 }}>{t(`graphs.plotImport.noteKinds.${n.kind}`)}</span>
+                        <input value={n.text} placeholder={n.kind === 'arrow' ? t('graphs.plotImport.itsWords') : t('graphs.plotImport.itsWordsOptional')} onChange={e => setNote(n.id, { text: e.target.value })} aria-label={t('graphs.plotImport.noteWords', { kind: t(`graphs.plotImport.noteKinds.${n.kind}`) })} maxLength={120} style={nameInput} />
+                        <button type="button" onClick={() => setNotes(ns => ns.filter(o => o.id !== n.id))} aria-label={t('graphs.plotImport.removeNote')} title={t('graphs.plotImport.removeIt')}
                           style={{ flex: 'none', fontSize: 12, lineHeight: 1, padding: '3px 6px', background: 'transparent', color: 'var(--text-muted)', border: '1px solid var(--border)', borderRadius: 4, cursor: 'pointer' }}>✕</button>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', fontSize: 12, color: 'var(--text-secondary)' }}>
@@ -647,20 +662,20 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
                       </div>
                     </div>
                   ))}
-                  {notes.length > 0 && <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>Drag an annotation’s words over the figure to move them. On the slide they’re text, arrows and shapes in the figure’s group.</div>}
+                  {notes.length > 0 && <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{t('graphs.plotImport.dragHint')}</div>}
                 </div>
               )}
               {remarks.length > 0 && (
-                <ul aria-label="Notes" style={{ margin: 0, paddingLeft: 18, fontSize: 12, color: 'var(--text-muted)', display: 'grid', gap: 3 }}>
+                <ul aria-label={t('graphs.plotImport.notes')} style={{ margin: 0, paddingLeft: 18, fontSize: 12, color: 'var(--text-muted)', display: 'grid', gap: 3 }}>
                   {remarks.map(w => <li key={w}>{w}</li>)}
                 </ul>
               )}
               <p style={{ margin: 0, fontSize: 12, color: 'var(--text-muted)' }}>
                 {reopen
-                  ? 'The figure stays where it is on the slide. A layer left out is taken out of it, and can be put back here.'
+                  ? t('graphs.plotImport.footerReopen')
                   : figure
-                  ? `The figure is cut into ${result.kind === 'pdf' ? 'PNG' : 'SVG'} images, stacked in a group, and the file is saved with them so the layers can be changed later (right-click the figure). ${panels ? 'Each panel comes and goes as a whole, and a layer shows only while its panel does. ' : ''}Each layer’s legend entry comes and goes with it, and the legend’s frame shows while any entry does; a layer left out is taken out of the figure, entry and all.`
-                  : `The data goes into a dataset, “${datasetBase}”, linked to this presentation; the figure itself isn’t uploaded.`}
+                  ? t('graphs.plotImport.footerFigure', { format: result.kind === 'pdf' ? 'PNG' : 'SVG', panels: panels ? t('graphs.plotImport.footerPanels') + ' ' : '' })
+                  : t('graphs.plotImport.footerGraph', { name: datasetBase })}
               </p>
               {error && <div role="alert" style={{ fontSize: 12, color: '#ef4444' }}>{error}</div>}
             </div>
@@ -672,15 +687,15 @@ export default function PlotImportModal({ file: initialFile, source, figure: fig
             onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; choose(f) }} />
           {reopen ? <span style={{ marginRight: 'auto' }} /> : (
             <button className="btn btn-secondary" style={{ fontSize: 12, marginRight: 'auto' }} disabled={busy === 'saving'} onClick={() => input.current?.click()}>
-              {file ? 'Choose another figure…' : 'Choose a figure…'}
+              {file ? t('graphs.plotImport.chooseAnother') : t('graphs.plotImport.choose')}
             </button>
           )}
-          <button className="btn btn-secondary" style={{ fontSize: 12 }} disabled={busy === 'saving'} onClick={onClose}>Cancel</button>
+          <button className="btn btn-secondary" style={{ fontSize: 12 }} disabled={busy === 'saving'} onClick={onClose}>{t('common.cancel')}</button>
           <button className="btn btn-primary" style={{ fontSize: 12 }} disabled={!plot || !included.length || !!busy || (reopen && !figure)} onClick={insert}>
             {busy === 'saving'
-              ? (reopen ? 'Updating the figure…' : figure ? 'Adding the figure…' : 'Adding the graph…')
-              : reopen ? 'Update figure'
-                : `Insert ${figure ? 'figure' : 'graph'}${included.length && plot ? ` with ${included.length} layer${included.length === 1 ? '' : 's'}` : ''}${panels ? ((n => ` in ${n} panel${n === 1 ? '' : 's'}`)(panels.filter(p => panelOn(p.id)).length)) : ''}`}
+              ? (reopen ? t('graphs.plotImport.updating') : figure ? t('graphs.plotImport.addingFigure') : t('graphs.plotImport.addingGraph'))
+              : reopen ? t('graphs.plotImport.update')
+                : insertLabel()}
           </button>
         </div>
       </div>

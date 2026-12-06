@@ -52,6 +52,8 @@ describe('editing a presentation with others', { skip }, () => {
     ;[owner, editor, stranger, second] = ['owner', 'editor', 'stranger', 'second'].map(t.user)
     // Each user gets a row on their first request
     for (const who of [owner, editor, stranger, second]) assert.equal((await call(who, 'GET', '/api/me')).status, 200)
+    // Two editors besides the owner, past Free's one (collaborator-limit.test.js)
+    await t.setPlan(owner, 'test')
     deck = await createDeck(owner, `Shared talk ${run}`)
   })
 
@@ -187,7 +189,7 @@ describe('editing a presentation with others', { skip }, () => {
     const editorId = await userId(editor)
     const fill = id => pool.query(
       `INSERT INTO uploads (presentation_id, user_id, filename, storage_key, content_type, size_bytes)
-       VALUES (NULL, $1, $2, $2, 'image/png', $3)`, [id, `full-${run}-${id}`, 200 * 1024 * 1024])
+       VALUES (NULL, $1, $2, $2, 'image/png', $3)`, [id, `full-${run}-${id}`, 2e12]) // past any plan's storage, the test plan's 1 TB too
     const empty = id => pool.query('DELETE FROM uploads WHERE user_id = $1', [id])
 
     await fill(ownerId)

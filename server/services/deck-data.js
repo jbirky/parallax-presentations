@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The data a deck the server builds carries (share links, live sessions,
 // Present, exports, GitHub and Zenodo): each graph's data lines' columns,

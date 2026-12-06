@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Problems people report from the app (migration 037), cloud only: POST
 // /api/reports takes one from anyone, signed in, a guest or signed out, at

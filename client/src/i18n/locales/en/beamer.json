@@ -1,0 +1,120 @@
+{
+  "titleInsert": "Slides from LaTeX Beamer",
+  "titleNew": "New presentation from LaTeX Beamer",
+  "intro": "Frames become slides you can edit: text, math, lists, figures, tables, steps and notes.",
+  "help": "How Beamer comes across",
+  "close": "Close",
+  "defaultTitle": "Beamer talk",
+  "thumb": {
+    "latexTable": "LaTeX table",
+    "stepByStep": "Shown step by step",
+    "steps": {
+      "one": "{count} step",
+      "other": "{count} steps"
+    }
+  },
+  "errors": {
+    "source": "Couldn’t read this source: {error}",
+    "files": "Couldn’t read those files: {error}",
+    "upload": "A figure didn’t upload",
+    "generic": "Something went wrong",
+    "layout": "Couldn’t lay out the slides: {error}"
+  },
+  "busy": {
+    "uploading": "Uploading figures ({n} of {total})…",
+    "making": "Making the presentation…",
+    "adding": "Adding the slides…",
+    "readingFigures": "Reading figures…"
+  },
+  "files": {
+    "drop": "Drop a <code>.tex</code>, a project <code>.zip</code> (as Overleaf downloads it), <code>.bib</code> files or figures here.",
+    "figures": {
+      "one": "{count} figure",
+      "other": "{count} figures"
+    },
+    "choose": "Choose files"
+  },
+  "source": {
+    "label": "Beamer source",
+    "placeholder": "Type or paste Beamer source: a whole document, or just some frames.",
+    "example": "Start from an example"
+  },
+  "options": {
+    "look": "Look",
+    "light": "Light",
+    "dark": "Dark",
+    "steps": "Steps",
+    "stepsTitle": "\\pause and overlays like <2->",
+    "buildUp": "Build up each slide",
+    "slidePerStep": "A slide per step",
+    "finalOnly": "Final step only",
+    "size": "Size",
+    "asSource": "As the source",
+    "asSourceRatio": "As the source ({ratio})",
+    "selectAll": "Select all",
+    "selectNone": "Select none"
+  },
+  "notes": {
+    "title": "Notes",
+    "missingCount": {
+      "one": "{count} figure not found",
+      "other": "{count} figures not found"
+    },
+    "unlinkedCount": {
+      "one": "{count} citation without an entry",
+      "other": "{count} citations without an entry"
+    },
+    "crowdedCount": {
+      "one": "{count} crowded frame",
+      "other": "{count} crowded frames"
+    },
+    "warningCount": {
+      "one": "{count} note",
+      "other": "{count} notes"
+    },
+    "missing": "Not found: {list}. Drop the figures here, or the project’s .zip; they show as boxes until then.",
+    "unreadable": "Can’t be shown: {list}.",
+    "unreadableEps": "Can’t be shown: {list} (EPS figures need converting to PDF or PNG first).",
+    "unlinked": "Citations whose keys aren’t in any .bib given show as [key]. Drop the .bib file to link them to the bibliography.",
+    "crowded": {
+      "one": "Frame {list} still overflows after shrinking; check it after importing.",
+      "other": "Frames {list} still overflow after shrinking; check them after importing."
+    },
+    "frames": {
+      "one": "(frame {list})",
+      "other": "(frames {list})"
+    }
+  },
+  "preview": {
+    "empty1": "The slides show here as you type.",
+    "empty2": "Each frame becomes a slide, or a slide per step if you choose.",
+    "noFrames": "No frames yet: frames are <code>{code}</code>.",
+    "titlePage": "Title page",
+    "untitled": "Untitled",
+    "slides": {
+      "one": "{count} slide",
+      "other": "{count} slides"
+    }
+  },
+  "footer": {
+    "frames": {
+      "one": "{chosen} of {count} frame",
+      "other": "{chosen} of {count} frames"
+    },
+    "slides": {
+      "one": "{count} slide",
+      "other": "{count} slides"
+    },
+    "references": {
+      "one": "{count} reference in the .bib",
+      "other": "{count} references in the .bib"
+    },
+    "cancel": "Cancel",
+    "create": "Create presentation",
+    "addNone": "Add slides",
+    "add": {
+      "one": "Add {count} slide",
+      "other": "Add {count} slides"
+    }
+  }
+}

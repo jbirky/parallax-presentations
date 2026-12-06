@@ -1,0 +1,156 @@
+{
+  "_review": [
+    "*"
+  ],
+  "deck": {
+    "untitled": "Présentation",
+    "references": "Références"
+  },
+  "controls": {
+    "fullscreen": "Plein écran",
+    "fullscreenTitle": "Passer en plein écran (F)",
+    "overview": "Vue d’ensemble",
+    "overviewTitle": "Vue d’ensemble des diapositives (G)",
+    "slides": "Diapositives",
+    "noSection": "(Sans section)"
+  },
+  "frames": {
+    "graph": "Graphique",
+    "model": "Modèle 3D",
+    "molecule": "Molécule"
+  },
+  "print": {
+    "pdfTitle": "{title} — PDF",
+    "pages": {
+      "one": "{n} page (fragments dépliés)",
+      "other": "{n} pages (fragments dépliés)"
+    },
+    "backgroundHint": "activez {setting} dans les paramètres d’impression",
+    "backgroundGraphics": "Graphiques d’arrière-plan",
+    "print": "Imprimer / Enregistrer en PDF"
+  },
+  "poll": {
+    "next": "Suivant →",
+    "answer": "Réponse : {answer}",
+    "answerRange": "Répondez par un nombre de {min} à {max}",
+    "answersWhenClosed": "Les réponses s’affichent à la clôture du vote",
+    "answerWords": "Répondez par un mot ou une courte phrase",
+    "wordsWhenClosed": "Les mots s’affichent à la clôture du vote",
+    "waitingForWords": "En attente de mots",
+    "askFromPhone": "Posez vos questions depuis votre téléphone pendant la présentation en direct",
+    "more": "+ {n} de plus",
+    "questionsComing": "Les questions s’affichent ici à mesure qu’elles arrivent",
+    "marketGame": "Un jeu de marché : le public achète et vend sur téléphone pendant la présentation en direct",
+    "orders": {
+      "one": "{n} ordre reçu",
+      "other": "{n} ordres reçus"
+    },
+    "buyersSellers": "{buyers} acheteurs · {sellers} vendeurs",
+    "marketHow": "Les acheteurs proposent un prix ; les vendeurs en demandent un.",
+    "units": "{n} unités",
+    "demand": "Demande (offres d’achat)",
+    "supply": "Offre (offres de vente)",
+    "dashed": "En pointillés : valeurs et coûts réels",
+    "supplyDemand": "Offre et demande",
+    "priceLine": "Prix {price}",
+    "equilibrium": "Équilibre {price}",
+    "answers": {
+      "one": "{n} réponse",
+      "other": "{n} réponses"
+    },
+    "average": "moyenne {average}",
+    "waiting": "{n} en attente d’approbation",
+    "trades": {
+      "one": "{n} échange",
+      "other": "{n} échanges"
+    },
+    "tradesOf": {
+      "one": "{n} échange sur {possible} possibles",
+      "other": "{n} échanges sur {possible} possibles"
+    },
+    "gains": "{percent} % des gains possibles",
+    "price": "prix {price}",
+    "noPrice": "pas de prix : aucune offre d’achat n’a rencontré d’offre de vente",
+    "median": "médiane {median}",
+    "questionsLive": "Les questions s’affichent ici pendant la présentation en direct",
+    "onceApproved": "une fois approuvées",
+    "marketOpen": "Marché {state}",
+    "marketClosed": "Marché {state}",
+    "ordersLive": "Les ordres s’affichent ici pendant la présentation en direct",
+    "votingOpen": "Vote {state}",
+    "winnerNext": "le gagnant s’affiche ensuite",
+    "pickAll": "cochez toutes les réponses valables",
+    "votingClosed": "Vote {state}",
+    "marketOpenWord": "ouvert",
+    "marketClosedWord": "fermé",
+    "votingOpenWord": "ouvert",
+    "votingClosedWord": "clos",
+    "wordsLive": "Les mots s’affichent ici pendant la présentation en direct",
+    "ratingsLive": "Les notes s’affichent ici pendant la présentation en direct",
+    "winnerSlideNext": "La diapositive de la réponse gagnante s’affiche ensuite",
+    "votesLive": "Les votes s’affichent ici pendant la présentation en direct",
+    "severalAllowed": "plusieurs réponses possibles",
+    "fromTo": "de {min} à {max}",
+    "clickToGo": "Cliquez sur une réponse pour aller à sa diapositive",
+    "answerOnPhone": "Répondez sur votre téléphone : {link}",
+    "scanOrGo": "Scannez, ou allez sur",
+    "waitingForAnswers": "En attente de réponses"
+  },
+  "annotate": {
+    "toolbar": "Annoter",
+    "toggle": "Annoter (D)",
+    "pen": "Stylo",
+    "highlighter": "Surligneur",
+    "eraser": "Gomme (E)",
+    "laser": "Pointeur laser",
+    "red": "Rouge",
+    "orange": "Orange",
+    "green": "Vert",
+    "blue": "Bleu",
+    "purple": "Violet",
+    "white": "Blanc",
+    "black": "Noir",
+    "thin": "Fin",
+    "medium": "Moyen",
+    "thick": "Épais",
+    "undo": "Annuler (Ctrl+Z)",
+    "clear": "Effacer la diapositive",
+    "clearConfirm": "Effacer l’encre de cette diapositive ?",
+    "newBoard": "Nouveau tableau après cette diapositive",
+    "board": "Tableau",
+    "deleteBoard": "Supprimer ce tableau",
+    "deleteBoardConfirm": "Supprimer ce tableau et son encre ?",
+    "stop": "Arrêter d’annoter (Échap)",
+    "done": "Terminé",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré",
+    "keptLocally": "Conservé sur cet appareil. L’enregistrement se fera à la prochaine ouverture de la présentation."
+  },
+  "presenter": {
+    "windowTitle": "Mode présentateur — {title}",
+    "slideOf": "Diapositive {n} / {total}",
+    "prev": "← Préc.",
+    "prevTitle": "Précédente (←)",
+    "next": "Suiv. →",
+    "nextTitle": "Suivante (→)",
+    "elapsed": "Temps écoulé depuis le début",
+    "notes": "Notes de l’orateur",
+    "noNotes": "Aucune note pour cette diapositive",
+    "upcoming": "Diapositives suivantes",
+    "presentingIn": "Présentation en {language}",
+    "showSourceNotes": "Afficher les notes en {language}",
+    "sourceNotes": "Notes en {language}"
+  },
+  "elements": {
+    "play": "Jouer",
+    "stop": "Arrêter",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
+    "showWhole": "Afficher l’image entière",
+    "fade": "Fondu entre les images"
+  },
+  "language": {
+    "choose": "Langue",
+    "machine": "Traduction automatique"
+  }
+}

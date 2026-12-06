@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Writes each project's results to e2e/results/, a file a project, for the
 // nightly's table of them (nightly-summary.mjs). Used on CI.

@@ -1,6 +1,6 @@
 #!/bin/bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Copyright (c) 2026 Jessica Birky
+# Copyright (c) 2026 Parallax Presentations LLC
 #
 # The APT and RPM repositories at pkg.parallax-presentations.com: add a
 # release's packages to a copy of them, then write and sign their indexes.

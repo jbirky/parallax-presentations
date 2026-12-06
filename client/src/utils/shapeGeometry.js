@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The geometry of shape elements, in one place: the editor's canvas
 // (ShapeRenderer) draws shapeParts, the deck generators write shapeSvgString,

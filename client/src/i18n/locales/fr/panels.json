@@ -1,0 +1,485 @@
+{
+  "_review": [
+    "*"
+  ],
+  "slidePanel": {
+    "youOtherTab": "Vous, dans un autre onglet",
+    "here": "Ici : {names}",
+    "slide": "Diapositive",
+    "newSlide": "Nouvelle diapositive",
+    "duplicateSlide": "Dupliquer la diapositive",
+    "deleteSlides": "Supprimer {count} diapositives",
+    "deleteSlide": "Supprimer la diapositive",
+    "changeLayout": "Changer de disposition…",
+    "background": "Arrière-plan…",
+    "moveToStart": "Placer au début",
+    "moveToEnd": "Placer à la fin",
+    "newSlideAfter": "Nouvelle diapositive après celle-ci",
+    "newSlideFromLayout": "Nouvelle diapositive depuis une disposition",
+    "slides": "Diapositives",
+    "selected": "{count} sélectionnées",
+    "columnsCount": "{columns} col. · {slides}",
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "newSlideHere": "Nouvelle diapositive ici",
+    "newSlideAfterN": "Nouvelle diapositive après la diapositive {n}",
+    "refBadge": "RÉF",
+    "references": "Références",
+    "moreRefs": "+{count} autres",
+    "column": "Col. {n}",
+    "moveColumnLeft": "Déplacer la colonne à gauche",
+    "moveColumnRight": "Déplacer la colonne à droite",
+    "moveUpInColumn": "Monter dans la colonne",
+    "moveDownInColumn": "Descendre dans la colonne",
+    "moveToPrevColumn": "Vers la colonne précédente",
+    "moveToNextColumn": "Vers la colonne suivante",
+    "addColumn": "Ajouter une colonne",
+    "col": "Col."
+  },
+  "outline": {
+    "keepOneSlide": "Une présentation garde au moins une diapositive",
+    "slideNotBlank": "Cette diapositive a du contenu : le plan la garde. Supprimez-la dans Diapositives.",
+    "panelShows": "Le panneau de gauche affiche",
+    "slides": "Diapositives",
+    "outline": "Plan",
+    "titleHint": "Le titre de la diapositive : modifiez-le sur la diapositive",
+    "untitled": "Diapositive sans titre",
+    "minutesFor": "Minutes pour la diapositive {n}",
+    "plannedOf": "min prévues sur",
+    "talkLength": "Durée de l’exposé en minutes",
+    "talkLengthHint": "La durée de l’exposé, utilisée aussi par le chrono du pied de page",
+    "min": "min",
+    "over": "{time} de dépassement",
+    "toSpare": "{time} de marge",
+    "seeRuns": "Voir les répétitions",
+    "lastPractice": "Dernière répétition",
+    "onTime": "dans les temps",
+    "sectionMinutes": "{section} : {minutes} min",
+    "noSection": "Aucune section",
+    "refsHint": "Créée à partir des citations de la présentation",
+    "references": "Références · {count}",
+    "slideLabel": "Diapositive {n} : {title}",
+    "noSectionName": "Aucune section · nommez-la",
+    "sectionName": "Nom de la section",
+    "addNote": "Ajouter une note",
+    "note": "Note",
+    "section": "Section",
+    "practicedHint": "Temps passé sur cette diapositive lors de la dernière répétition",
+    "minutes": "{minutes} min",
+    "help": "Les notes ici restent dans le plan : elles ne changent jamais les diapositives.",
+    "keys": "<enter>Enter</enter> nouvelle note · <tab>Tab</tab> <shiftTab>⇧Tab</shiftTab> niveau ·",
+    "howToUse": "Mode d’emploi"
+  },
+  "notes": {
+    "clickToAdd": "Cliquez pour ajouter des notes de l’orateur",
+    "resize": "Redimensionner les notes de l’orateur",
+    "forSlide": "Notes de l’orateur pour la diapositive {n}",
+    "placeholder": "Notes de l’orateur : vous seul les voyez, en mode présentateur"
+  },
+  "layoutPicker": {
+    "typographicSystems": "Systèmes typographiques"
+  },
+  "placeholders": {
+    "title": "Cliquez pour ajouter un titre",
+    "subtitle": "Cliquez pour ajouter un sous-titre",
+    "body": "Cliquez pour ajouter du texte"
+  },
+  "canvas": {
+    "edit": {
+      "text": "Modifier le texte",
+      "html": "Modifier le HTML",
+      "code": "Modifier le code",
+      "latex": "Modifier le LaTeX",
+      "graph": "Modifier le graphique",
+      "equation": "Modifier l’équation",
+      "circuit": "Modifier le circuit",
+      "construction": "Modifier la construction",
+      "sketch": "Modifier le sketch",
+      "diagram": "Modifier le schéma",
+      "chart": "Modifier le diagramme",
+      "score": "Modifier la partition",
+      "viewer": "Modifier la visionneuse"
+    },
+    "screen": "écran {n}",
+    "pinned": "ÉPINGLÉ",
+    "scroll": "DÉFILE",
+    "morph": "MORPH",
+    "verticalGuide": "Repère vertical x={position} — glisser pour déplacer, double-clic pour supprimer",
+    "horizontalGuide": "Repère horizontal y={position} — glisser pour déplacer, double-clic pour supprimer",
+    "axisX": "Axe x={position} — glisser pour déplacer, double-clic pour supprimer",
+    "axisY": "Axe y={position} — glisser pour déplacer, double-clic pour supprimer",
+    "dropHint": "Déposez une image ou une figure ici",
+    "element": "Élément",
+    "slide": "Diapositive",
+    "menu": {
+      "cut": "Couper",
+      "paste": "Coller",
+      "crop": "Rogner",
+      "resetCrop": "Annuler le rognage",
+      "editFigureLayers": "Modifier les calques de la figure…",
+      "replaceImage": "Remplacer l’image…",
+      "copyUrl": "Copier l’URL",
+      "bringToFront": "Mettre au premier plan",
+      "bringForward": "Avancer",
+      "sendBackward": "Reculer",
+      "sendToBack": "Mettre à l’arrière-plan",
+      "group": "Grouper",
+      "ungroup": "Dissocier",
+      "unlock": "Déverrouiller",
+      "lock": "Verrouiller",
+      "selectAll": "Tout sélectionner",
+      "changeLayout": "Changer de disposition…",
+      "background": "Arrière-plan…",
+      "grid": "Grille",
+      "rulers": "Règles"
+    },
+    "frames": {
+      "graph": "Graphique",
+      "html": "Intégration HTML",
+      "p5": "Sketch p5.js",
+      "model": "Modèle 3D",
+      "molecule": "Molécule",
+      "latex": "LaTeX / TikZ"
+    },
+    "edgeModeHint": "Utilisez Enter pour les retours à la ligne en mode bord",
+    "tiltHint": "Glisser pour incliner · rotation {turn}°, inclinaison {lean}° · {keys} pour terminer",
+    "applyCrop": "Appliquer",
+    "remote": {
+      "youOtherTab": "Vous (autre onglet)",
+      "ai": "{name} (IA)",
+      "youEditing": "Vous modifiez dans un autre onglet",
+      "editing": "{name} modifie"
+    },
+    "badges": {
+      "slide": "Diapo",
+      "next": "Suivante",
+      "back": "Retour",
+      "web": "Web",
+      "showHide": "Afficher/masquer",
+      "change": "Changer",
+      "hover": "Survol",
+      "states": {
+        "one": "{count} état",
+        "other": "{count} états"
+      },
+      "hidden": "Masqué",
+      "group": "Groupe"
+    }
+  },
+  "gettingStarted": {
+    "title": "Prise en main",
+    "count": "{done} sur {total}",
+    "closeTitle": "Fermer la liste (Aide la fait revenir)",
+    "close": "Fermer la liste",
+    "allSet": "Tout est prêt. Aide › Rechercher dans les menus trouve tout le reste.",
+    "stepDone": "{step}, fait",
+    "steps": {
+      "theme": "Choisir un thème",
+      "slide": "Ajouter une diapositive",
+      "image": "Ajouter une image",
+      "notes": "Ajouter des notes de l’orateur",
+      "present": "Présenter"
+    }
+  },
+  "errorBoundary": {
+    "unknown": "Erreur inconnue",
+    "title": "Quelque chose s’est cassé",
+    "body": "Parallax a rencontré une erreur dont il n’a pas pu se remettre. Vos dernières modifications enregistrées sont en sécurité ; recharger la page suffit généralement à repartir.",
+    "report": "Signaler ce problème",
+    "reload": "Recharger"
+  },
+  "themeColors": {
+    "labels": {
+      "background": "Page",
+      "text": "Texte",
+      "heading": "Titres",
+      "link": "Liens",
+      "accent": "Accent"
+    },
+    "hints": {
+      "accent": "Pour le CSS du thème : --px-accent"
+    },
+    "backToTheme": "{name} : revenir à celle du thème",
+    "themesColor": "La couleur du thème",
+    "reset": "Réinitialiser la couleur {name}"
+  },
+  "themeCss": {
+    "intro": "Une feuille de style pour les diapositives de cette présentation, dans l’éditeur et en présentation. Les règles s’appliquent seulement à l’intérieur des diapositives.",
+    "label": "CSS du thème",
+    "characters": "{length} / {max} caractères",
+    "example": "Partir d’un exemple",
+    "leftOut": "Ignoré",
+    "line": "Ligne {n} : ",
+    "targets": "Ce qu’une règle peut cibler",
+    "hooks": {
+      "slide": "chaque diapositive",
+      "layout": "la disposition d’une diapositive : title, title-content, section-header, two-column…",
+      "text": "chaque zone de texte",
+      "placeholder": "le titre, le sous-titre ou le corps d’une disposition",
+      "colors": "les couleurs de la diapositive",
+      "sizes": "les tailles de l’onglet Texte"
+    }
+  },
+  "fonts": {
+    "uploadedFile": "Fichier importé",
+    "sharedBy": " · partagée par {name}",
+    "share": "Partager {name} avec l’équipe",
+    "removeFont": "Retirer la police",
+    "remove": "Retirer {name}",
+    "mine": "Mes polices ({count})",
+    "noneYet": "Aucune police personnalisée pour l’instant.",
+    "team": "Polices de l’équipe ({count})",
+    "shareHint": "Partagez une de vos polices avec l’équipe pour l’utiliser dans toutes ses présentations.",
+    "teamNone": "L’équipe n’a encore partagé aucune police."
+  },
+  "textStyles": {
+    "sizes": {
+      "h1Size": {
+        "label": "Titre 1",
+        "hint": "Titres de section"
+      },
+      "h2Size": {
+        "label": "Titre 2",
+        "hint": "Titres de diapositive"
+      },
+      "h3Size": {
+        "label": "Titre 3",
+        "hint": "Titres de colonne"
+      },
+      "bodySize": {
+        "label": "Corps de texte",
+        "hint": "Paragraphes, listes"
+      }
+    },
+    "weights": {
+      "400": "Normal",
+      "500": "Moyen",
+      "600": "Demi-gras",
+      "700": "Gras",
+      "800": "Extra-gras",
+      "900": "Noir"
+    },
+    "backToDefault": "{name} : revenir à la taille par défaut",
+    "defaultSize": "La taille par défaut",
+    "resetSize": "Réinitialiser la taille {name}",
+    "specimen": {
+      "h1": "Titre 1",
+      "h2": "Titre de diapositive",
+      "h3": "Titre 3",
+      "body": "Corps de texte"
+    },
+    "intro": "La taille et la police du texte de chaque diapositive. Un texte auquel vous avez donné sa propre taille ou police la garde.",
+    "sizesHeading": "Tailles",
+    "fontsHeading": "Polices",
+    "bodyText": "Corps de texte",
+    "defaultFont": "Par défaut ({font})",
+    "headings": "Titres",
+    "sameAsBody": "Comme le corps de texte",
+    "headingWeight": "Graisse des titres",
+    "weightDefault": "{name} (par défaut)",
+    "reset": "Réinitialiser tailles et police des titres"
+  },
+  "background": {
+    "uploadFailed": "Échec de l’import : {message}",
+    "label": "Arrière-plan",
+    "types": {
+      "color": "Couleur",
+      "gradient": "Dégradé",
+      "image": "Image",
+      "none": "Aucun"
+    },
+    "color": "Couleur d’arrière-plan",
+    "gradient": "Dégradé {n}",
+    "uploading": "Import…",
+    "uploadImage": "Importer une image",
+    "cover": "Couvrir",
+    "contain": "Contenir",
+    "stretch": "Étirer",
+    "position": "Position",
+    "none": "Pas d’arrière-plan propre : la page du thème {theme} apparaît."
+  },
+  "themeLibrary": {
+    "nameForTeam": "Nommez ce thème pour l’équipe",
+    "name": "Nommez ce thème",
+    "useNewest": {
+      "team": "Utiliser la version la plus récente de « {name} » de la bibliothèque de l’équipe ? Elle remplace les couleurs, polices, styles de texte et la feuille de style de cette présentation.",
+      "own": "Utiliser la version la plus récente de « {name} » de votre bibliothèque ? Elle remplace les couleurs, polices, styles de texte et la feuille de style de cette présentation."
+    },
+    "confirmDelete": {
+      "team": "Supprimer « {name} » de la bibliothèque de l’équipe ? Les présentations qui l’utilisent gardent leur copie.",
+      "own": "Supprimer « {name} » de votre bibliothèque ? Les présentations qui l’utilisent gardent leur copie."
+    },
+    "useBy": "Utiliser « {name} » dans cette présentation (enregistré par {creator})",
+    "use": "Utiliser « {name} » dans cette présentation",
+    "inThisDeck": "Dans cette présentation",
+    "copyToTeamTitle": "Copier « {name} » dans les thèmes de l’équipe",
+    "copyToTeam": "Copier {name} dans l’équipe",
+    "exportTitle": "Exporter « {name} »",
+    "export": "Exporter {name}",
+    "deleteTitle": "Supprimer « {name} »",
+    "delete": "Supprimer {name}",
+    "mine": "Mes thèmes",
+    "saveAsTitle": "Enregistrer l’apparence de cette présentation comme thème",
+    "saveAs": "Enregistrer comme thème",
+    "importTitle": "Importer un thème depuis un fichier .json",
+    "import": "Importer un thème",
+    "exportDeckTitle": "Exporter l’apparence de cette présentation en fichier .json",
+    "exportDeck": "Exporter le thème de cette présentation",
+    "changed": {
+      "team": "« {name} » a changé dans la bibliothèque de l’équipe.",
+      "own": "« {name} » a changé dans votre bibliothèque."
+    },
+    "update": "Mettre à jour",
+    "saveChanges": "Enregistrer les modifications de « {name} »",
+    "empty": "Enregistrez l’apparence de cette présentation, ses couleurs, polices, styles de texte et CSS, pour l’utiliser dans vos autres présentations.",
+    "team": "Thèmes de l’équipe",
+    "saveToTeamTitle": "Enregistrer l’apparence de cette présentation dans les thèmes de l’équipe",
+    "saveToTeam": "Enregistrer dans les thèmes de l’équipe",
+    "teamHint": "Les thèmes enregistrés ici sont pour tous les membres de l’équipe.",
+    "teamNone": "L’équipe n’a encore enregistré aucun thème."
+  },
+  "diff": {
+    "status": {
+      "added": "ajouté",
+      "removed": "supprimé",
+      "modified": "modifié",
+      "unchanged": "inchangé",
+      "moved": "déplacé",
+      "resized": "redimensionné",
+      "content-changed": "contenu modifié",
+      "style-changed": "style modifié"
+    },
+    "element": "élément",
+    "title": "Différences entre versions",
+    "summaryAdded": "+{count} ajoutés",
+    "summaryRemoved": "-{count} supprimés",
+    "summaryModified": "{count} modifiés",
+    "slide": "Diapositive {n}",
+    "elementsChanged": {
+      "one": "{count} élément modifié",
+      "other": "{count} éléments modifiés"
+    },
+    "newSlide": "Nouvelle diapositive",
+    "deleted": "Supprimée",
+    "noSlides": "Aucune diapositive à comparer",
+    "wasAdded": {
+      "one": "Cette diapositive a été ajoutée. Elle contient {count} élément.",
+      "other": "Cette diapositive a été ajoutée. Elle contient {count} éléments."
+    },
+    "wasRemoved": {
+      "one": "Cette diapositive a été supprimée. Elle contenait {count} élément.",
+      "other": "Cette diapositive a été supprimée. Elle contenait {count} éléments."
+    },
+    "noChanges": "Aucun changement détecté sur cette diapositive.",
+    "slideProperties": "Propriétés de la diapositive",
+    "elementChanges": "Changements d’éléments ({count})",
+    "selectSlide": "Sélectionnez une diapositive pour voir les changements",
+    "changes": {
+      "none": "(aucun)",
+      "removed": "(supprimé)",
+      "content": "contenu modifié ({from} → {to} caractères)",
+      "background": "Arrière-plan modifié",
+      "notes": "Notes de l’orateur modifiées",
+      "outlineNotes": "Notes du plan modifiées",
+      "transition": "Transition : {from} → {to}",
+      "default": "par défaut",
+      "section": "Section : « {from} » → « {to} »",
+      "oneScreen": "un écran",
+      "canvasHeight": "Hauteur du canevas : {from} → {to}",
+      "canvasWidth": "Largeur du canevas : {from} → {to}"
+    }
+  },
+  "timeline": {
+    "types": {
+      "graph": "Graphique",
+      "equation": "Équation",
+      "feynman": "Diagramme de Feynman",
+      "circuit": "Schéma électrique",
+      "logic": "Schéma logique",
+      "freebody": "Bilan des forces",
+      "venn": "Diagramme de Venn",
+      "timing": "Chronogramme",
+      "gantt": "Diagramme de Gantt",
+      "music": "Partition",
+      "imageviewer": "Visionneuse d’images",
+      "raydiagram": "Tracé de rayons",
+      "geometry": "Géométrie",
+      "periodic": "Tableau périodique",
+      "harmonics": "Harmoniques sphériques",
+      "audio": "Audio",
+      "table": "Tableau",
+      "image": "Image",
+      "html": "Intégration HTML",
+      "video": "Vidéo",
+      "text": "Texte",
+      "shape": "Forme",
+      "code": "Code ({language})",
+      "model": "Modèle 3D",
+      "molecule": "Molécule",
+      "chart": {
+        "pie": "Camembert",
+        "line": "Courbe",
+        "waterfall": "Graphique en cascade",
+        "bar": "Diagramme en barres"
+      },
+      "pollQuestion": "Sondage : {question}",
+      "poll": "Sondage"
+    },
+    "animations": {
+      "fade-in": "Apparition",
+      "fade-out": "Disparition",
+      "fade-up": "Fondu vers le haut",
+      "fade-down": "Fondu vers le bas",
+      "fade-left": "Fondu vers la gauche",
+      "fade-right": "Fondu vers la droite",
+      "grow": "Agrandir",
+      "shrink": "Réduire",
+      "zoom-in": "Zoom avant",
+      "slide-up": "Glisser vers le haut",
+      "slide-down": "Glisser vers le bas",
+      "slide-left": "Glisser vers la gauche",
+      "slide-right": "Glisser vers la droite",
+      "flip-up": "Retourner vers le haut",
+      "flip-down": "Retourner vers le bas",
+      "highlight-red": "Surligner en rouge",
+      "highlight-green": "Surligner en vert",
+      "highlight-blue": "Surligner en bleu",
+      "highlight-current-red": "Actuel en rouge",
+      "highlight-current-green": "Actuel en vert",
+      "highlight-current-blue": "Actuel en bleu",
+      "strike": "Barrer",
+      "semi-fade-out": "Semi-estompage"
+    },
+    "title": "Chronologie des animations",
+    "animatedCount": {
+      "one": "{count} élément animé",
+      "other": "{count} éléments animés"
+    },
+    "close": "Fermer la chronologie",
+    "initial": "Initial",
+    "more": "+{count} autres",
+    "step": "Étape {n}",
+    "state": "État",
+    "stateHint": "Change d’état à cette étape (réglé sous États dans le panneau Propriétés)",
+    "element": "Élément",
+    "dropNewStep": "Déposer ici pour une nouvelle étape"
+  },
+  "transition": {
+    "title": "Aperçu de la transition",
+    "slides": "Diapositive {from} → {to}",
+    "replay": "Rejouer",
+    "names": {
+      "none": "Aucune",
+      "fade": "Fondu",
+      "slide": "Glissement",
+      "convex": "Convexe",
+      "concave": "Concave",
+      "zoom": "Zoom",
+      "differential-rotation": "Rotation différentielle"
+    }
+  },
+  "thumbnail": {
+    "scrollsSideways": "Défile latéralement",
+    "scrollsDown": "Défile vers le bas"
+  }
+}

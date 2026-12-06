@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Presentations past a plan's limit are read-only, not expired (the pricing
 // plan's "What to build", 2). A plan's maxPresentations is how many of a

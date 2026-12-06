@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // An equation element as the slide shows it: KaTeX draws the LaTeX, with
 // each \term{id}{…} in a span of its own, and this colors the terms, dims

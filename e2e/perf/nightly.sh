@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Copyright (c) 2026 Jessica Birky
+# Copyright (c) 2026 Parallax Presentations LLC
 
 # The nightly performance run (cross-platform testing, phase 4), on a machine
 # kept for timing: epyc, as GitHub's shared runners are too noisy. Measures the

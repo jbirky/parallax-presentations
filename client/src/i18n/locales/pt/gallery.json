@@ -1,0 +1,616 @@
+{
+  "_review": [
+    "*"
+  ],
+  "_note": "Drafted by Claude from en/gallery.json on 2026-12-05; waiting for a native speaker's review. Empty _review once reviewed.",
+  "fields": {
+    "Architecture": "Arquitetura",
+    "Art": "Arte",
+    "Astronomy": "Astronomia",
+    "Biology": "Biologia",
+    "Business": "Negócios",
+    "Chemistry": "Química",
+    "Design": "Design",
+    "Earth and environment": "Terra e meio ambiente",
+    "Economics": "Economia",
+    "Engineering": "Engenharia",
+    "Engineering and CS": "Engenharia e computação",
+    "Food and cooking": "Gastronomia e culinária",
+    "Games": "Jogos",
+    "History": "História",
+    "Literature": "Literatura",
+    "Mathematics": "Matemática",
+    "Medicine": "Medicina",
+    "Music": "Música",
+    "Philosophy": "Filosofia",
+    "Physics": "Física",
+    "Urban planning": "Urbanismo"
+  },
+  "items": {
+    "chemistry": {
+      "title": "Tabela periódica e cafeína",
+      "desc": "Uma tabela periódica para explorar e uma molécula de cafeína do PubChem que você pode girar e ampliar.",
+      "tags": [
+        "Tabela periódica",
+        "Molécula 3D"
+      ]
+    },
+    "circuit": {
+      "title": "Circuitos resolvidos",
+      "desc": "Um divisor de tensão e uma ponte de Wheatstone, com leituras do solucionador de corrente contínua e corrente que flui.",
+      "tags": [
+        "Circuito"
+      ]
+    },
+    "exoplanets": {
+      "title": "Todos os exoplanetas, sempre atualizados",
+      "desc": "Um conjunto de dados ao vivo do NASA Exoplanet Archive, atualizado diariamente: o período e a massa de cada planeta, descobertas por ano e os achados mais recentes.",
+      "tags": [
+        "Dados ao vivo",
+        "Gráfico com dados"
+      ]
+    },
+    "feynman": {
+      "title": "Diagramas de Feynman",
+      "desc": "Fusão de glúons em um Higgs e espalhamento Compton, desenhados um propagador de cada vez.",
+      "tags": [
+        "Diagrama de Feynman"
+      ]
+    },
+    "freebody": {
+      "title": "Forças sobre um bloco",
+      "desc": "Um bloco deslizando por uma rampa e um trenó puxado em ângulo, cada força em sua própria etapa.",
+      "tags": [
+        "Diagrama de corpo livre"
+      ]
+    },
+    "gaia": {
+      "title": "A vizinhança solar",
+      "desc": "Todas as estrelas bem medidas a até 50 parsecs, do arquivo Gaia da ESA: um diagrama HR e depois contagens que crescem com o quadrado da distância.",
+      "tags": [
+        "Dados ao vivo",
+        "Gráfico com dados"
+      ]
+    },
+    "gantt": {
+      "title": "Planejando um projeto de observação",
+      "desc": "Um ano de propostas, turnos de observação e análise em um diagrama de Gantt montado seção por seção, e depois um financiamento de três anos contado em meses.",
+      "tags": [
+        "Diagrama de Gantt"
+      ]
+    },
+    "geometry": {
+      "title": "Euclides I.1",
+      "desc": "Um triângulo equilátero com régua e compasso, e depois o teorema de Tales. Arraste os pontos.",
+      "tags": [
+        "Construção geométrica"
+      ]
+    },
+    "logic": {
+      "title": "Lógica digital",
+      "desc": "Um meio somador em que você pode clicar e depois um byte SPI como diagrama de temporização.",
+      "tags": [
+        "Diagrama lógico",
+        "Diagrama de temporização"
+      ]
+    },
+    "navier-stokes": {
+      "title": "Navier–Stokes",
+      "desc": "A equação de Navier–Stokes anotada termo a termo e depois o escoamento de Poiseuille entre placas desenhado em TikZ.",
+      "tags": [
+        "Dinâmica dos fluidos",
+        "Equação interativa",
+        "Diagrama TikZ"
+      ]
+    },
+    "optics": {
+      "title": "Lentes, espelhos e luz",
+      "desc": "Diagramas de raios traçados um raio de cada vez: uma lente e um espelho côncavo formando suas imagens, a reflexão interna total e um prisma decompondo a luz branca.",
+      "tags": [
+        "Diagrama de raios"
+      ]
+    },
+    "orbitals": {
+      "title": "Orbitais e superfícies",
+      "desc": "O harmônico esférico Y₂¹ em WebGL e depois uma superfície 3D que gira sozinha.",
+      "tags": [
+        "Harmônicos esféricos",
+        "Gráfico 3D"
+      ]
+    },
+    "rotation": {
+      "title": "Por que as galáxias giram rápido demais",
+      "desc": "Uma curva de rotação com um halo escuro que você ajusta com controles deslizantes e depois a regra de Bayes explicada termo a termo.",
+      "tags": [
+        "Gráfico com controles deslizantes",
+        "Equação interativa"
+      ]
+    },
+    "venn": {
+      "title": "Diagramas de Venn",
+      "desc": "A lei de De Morgan sombreada passo a passo e depois um problema de probabilidade.",
+      "tags": [
+        "Diagrama de Venn"
+      ]
+    },
+    "8-bit-talk": {
+      "title": "Palestra 8 bits",
+      "desc": "Sete slides no tema Pixel, em 8 bits, sobre como uma CPU soma: um título com campo de estrelas, um cabeçalho de seção de subida de nível, marcadores em seta dourada com código em VT323, painéis de comparação, uma tabela-verdade e um byte em células de bits.",
+      "tags": [
+        "Tema Pixel",
+        "Ciência da computação",
+        "Tabela",
+        "Formas"
+      ]
+    },
+    "anatomy-lecture": {
+      "title": "Aula de anatomia",
+      "desc": "Dez pranchas no tema Fabrica, com o visual de um atlas anatômico, sobre o plexo braquial: um título gravado, marcadores que funcionam como legenda, um mapa de nervos para explorar com o cursor e percorrer nível a nível, um explorador de lesões clínicas e uma tabela-resumo. Substitua pelas suas próprias estruturas.",
+      "tags": [
+        "Tema Fabrica",
+        "Aula",
+        "Mapa de nervos interativo",
+        "Correlações clínicas",
+        "Notas do apresentador"
+      ]
+    },
+    "anatomy-of-a-fugue": {
+      "title": "Anatomia de uma fuga",
+      "desc": "A Fuga em dó menor de Bach (BWV 847) desmontada no tema Stretto: o sujeito e sua resposta em notação que você pode tocar, seus contornos em um gráfico ao vivo, a exposição a três vozes, um mapa compasso a compasso de cada entrada e o final sobre o pedal.",
+      "tags": [
+        "Tema Stretto",
+        "Bach",
+        "Contraponto",
+        "Notação musical",
+        "Diagrama de Gantt",
+        "Gráficos"
+      ]
+    },
+    "architecture-design-review": {
+      "title": "Revisão de projeto arquitetônico",
+      "desc": "Onze slides no tema Parti para a revisão do estudo preliminar de uma casa em terreno inclinado: uma folha de rosto com carimbo, uma planta de situação, uma planta do pavimento de acesso e um corte como desenhos, notas-chave, etiquetas de ambientes, uma nuvem de revisão e um quadro de ambientes. Substitua pelo seu próprio projeto e desenhos.",
+      "tags": [
+        "Tema Parti",
+        "Arquitetura",
+        "Revisão de projeto",
+        "Desenhos",
+        "Ateliê"
+      ]
+    },
+    "bauhaus-lecture": {
+      "title": "Aula sobre a Bauhaus",
+      "desc": "Onze slides no tema Bauhaus, em vermelho, preto e branco: um sumário que desliza até cada parte quando você chega a ela, um diagrama do currículo e pictogramas das oficinas feitos com formas, e uma linha do tempo em anime.js que toca e pode ser percorrida.",
+      "tags": [
+        "Tema Bauhaus",
+        "Sumário animado",
+        "anime.js",
+        "Formas"
+      ]
+    },
+    "beamer-seminar-talk": {
+      "title": "Seminário em estilo Beamer",
+      "desc": "Dez quadros em estilo Beamer no tema Lemma sobre o teorema do valor intermediário: um sumário clicável, um gráfico ε–δ com notas ao passar o cursor, um quiz sobre continuidade, demonstrações reveladas linha a linha, um passo a passo da bissecção e controles deslizantes para o nível, o limite de erro e uma cúbica.",
+      "tags": [
+        "Tema Lemma",
+        "Matemática",
+        "Gráfico com controles deslizantes",
+        "Sobreposições"
+      ]
+    },
+    "bioinformatics-talk": {
+      "title": "Palestra de bioinformática",
+      "desc": "Dez slides no tema DNA sobre a leitura do gene CFTR com leituras longas: um título com dupla hélice, sequências coloridas base a base, um alinhamento da deleção F508del, um pipeline de chamada de variantes, uma tabela em estilo de periódico, um logo de sequência e um empilhamento de leituras.",
+      "tags": [
+        "Tema DNA",
+        "Genômica",
+        "Sequências",
+        "Formas"
+      ]
+    },
+    "classical-mechanics-seminar": {
+      "title": "Seminário de mecânica clássica",
+      "desc": "Dez slides no tema Cycloid, Newton contra Lagrange: a corrida da braquistócrona no título, a ação mínima sob cada título, proposições para as equações, um rodapé de seção com contas e quatro diagramas de corpo livre montados força a força, de um plano inclinado com atrito a um pêndulo.",
+      "tags": [
+        "Tema Cycloid",
+        "Ação mínima",
+        "Diagramas de corpo livre",
+        "Equações"
+      ]
+    },
+    "close-reading-of-to-autumn": {
+      "title": "Leitura atenta de “Ao Outono”",
+      "desc": "Um modelo de leitura atenta de “Ao Outono”, de Keats: cada estrofe com as palavras difíceis explicadas ao passar o cursor e camadas de som e imagem a cada clique, depois a escansão do metro, a forma e duas leituras críticas.",
+      "tags": [
+        "Incorporação HTML",
+        "Linha do tempo",
+        "Citações"
+      ]
+    },
+    "cooking-class-recipe": {
+      "title": "Receita para aula de culinária",
+      "desc": "Dez slides no tema Mise que percorrem uma receita, uma shakshuka para o dia a dia: ingredientes com caixas de seleção, um ajuste de porções que converte entre unidades métricas e americanas, passos numerados, dicas do cozinheiro em notas adesivas, uma tabela nutricional e variações. Substitua pela sua própria receita.",
+      "tags": [
+        "Tema Mise",
+        "Receitas",
+        "Culinária",
+        "Comida",
+        "Interativo"
+      ]
+    },
+    "design-review": {
+      "title": "Revisão de projeto",
+      "desc": "Nove folhas de desenho técnico no tema Mission, para a revisão de projeto de um veículo lançador: uma lista de peças ligada ao desenho, um filtro de requisitos, um diagrama de subsistemas, controles deslizantes da equação do foguete, um planejador de órbita, um console de subida e uma votação go/no-go.",
+      "tags": [
+        "Tema Mission",
+        "Engenharia",
+        "Gráfico com controles deslizantes",
+        "Interativo"
+      ]
+    },
+    "dynamical-systems-lecture": {
+      "title": "Aula de sistemas dinâmicos",
+      "desc": "Onze slides no tema Separatrix para uma primeira aula de sistemas dinâmicos: um atrator de Lorenz que se desenha, campos de direções, retratos de fase lineares e não lineares como gráficos ao vivo, a separatriz do pêndulo, um divisor noturno de Rössler, a dependência sensível, o mapa logístico e predador–presa.",
+      "tags": [
+        "Tema Separatrix",
+        "Sistemas dinâmicos",
+        "Caos",
+        "Retratos de fase",
+        "Interativo"
+      ]
+    },
+    "electricity-magnetism-lecture": {
+      "title": "Aula de eletricidade e magnetismo",
+      "desc": "Uma aula de 50 minutos para personalizar: a lei de Coulomb, linhas de campo com um controle deslizante ao vivo, uma verificação de conceito, a lei de Gauss, um circuito RC, indução e as equações de Maxwell, com espaços reservados para preencher.",
+      "tags": [
+        "Física",
+        "Aula",
+        "Gráficos",
+        "Circuitos",
+        "Equações"
+      ]
+    },
+    "falling-block-game-talk": {
+      "title": "Palestra com jogo de blocos",
+      "desc": "Três slides no tema Blockfall: um título cuja peça cai no poço quando você apresenta, um sumário em células numeradas e um quebra-cabeça de blocos para jogar ao vivo no slide, com pontuação, níveis e a próxima peça, e teclas que voltam a controlar a apresentação quando o jogo está pausado.",
+      "tags": [
+        "Tema Blockfall",
+        "Jogo",
+        "Incorporação jogável",
+        "Sumário",
+        "Três slides"
+      ]
+    },
+    "geometry-constructions-lesson": {
+      "title": "Aula de construções geométricas",
+      "desc": "Quinze slides no tema Quadrille para uma aula de ensino médio sobre régua e compasso: nove construções que se desenham um passo a cada clique, do triângulo equilátero de Euclides aos centros do triângulo e ao teorema de Tales, com quadros de teoremas, uma demonstração em duas colunas e um tíquete de saída.",
+      "tags": [
+        "Tema Quadrille",
+        "Geometria",
+        "Construções",
+        "Ensino médio",
+        "Interativo"
+      ]
+    },
+    "how-a-cell-divides": {
+      "title": "Como uma célula se divide",
+      "desc": "Onze slides no tema Cell para uma aula introdutória de biologia celular: uma célula para rotular, o potencial de membrana por Nernst e GHK, da osmose à lise, um FRAP que recupera D, o ciclo celular sob fármacos de checkpoint, um fuso que espera cada cinetocoro, curvas de crescimento e núcleos contados ao microscópio.",
+      "tags": [
+        "Tema Cell",
+        "Biologia celular",
+        "Mitose",
+        "Microscopia",
+        "Aula",
+        "Interativo"
+      ]
+    },
+    "how-a-linux-machine-works": {
+      "title": "Como funciona uma máquina Linux",
+      "desc": "Onze slides no tema Runlevel para uma aula introdutória de sistemas: um boot que se reproduz, um menu de duração da palestra, a árvore do sistema de arquivos, bits de permissão com umask, uma árvore de processos para enviar sinais, redirecionamentos idênticos aos do bash, o escalonador CFS, cgroups com um OOM kill, resolução de pacotes e uma autoavaliação.",
+      "tags": [
+        "Tema Runlevel",
+        "Sistemas operacionais",
+        "Administração de sistemas",
+        "Programação de sistemas",
+        "Interativo"
+      ]
+    },
+    "how-maps-shape-what-we-see": {
+      "title": "Como os mapas moldam o que vemos",
+      "desc": "Doze slides no tema Graticule introduzindo mapas e dados espaciais: curvas de nível para ler, um ponto em três sistemas de coordenadas, cinco projeções com as elipses de Tissot, ortodromias e loxodromias, escala, quatro formas de classificar um mapa, sombreamento de relevo, o I de Moran e IDW. Cada um é editável em um formulário.",
+      "tags": [
+        "Tema Graticule",
+        "Cartografia",
+        "SIG",
+        "Projeções cartográficas",
+        "Estatística espacial",
+        "Interativo"
+      ]
+    },
+    "inside-the-atom": {
+      "title": "Por dentro do átomo",
+      "desc": "Catorze slides no tema Valence introduzindo átomos e química básica: monte um átomo, a folha de ouro de Rutherford, orbitais preenchidos em ordem, a tabela periódica, isótopos e massa atômica, o mol, ligações e formas 3D e balanceamento de equações. Cada um usa dados reais e é editável em um formulário.",
+      "tags": [
+        "Tema Valence",
+        "Química",
+        "Estrutura atômica",
+        "Tabela periódica",
+        "Estequiometria",
+        "Interativo"
+      ]
+    },
+    "journal-club-paper": {
+      "title": "Artigo para clube de leitura",
+      "desc": "Doze slides no tema Preprint sobre temperaturas e metalicidades de anãs M a partir do APOGEE com The Cannon: um resumo, notas ao passar o cursor na equação do modelo, uma etapa de teste com controles deslizantes, as figuras do artigo em painéis alternáveis, uma tabela booktabs, um slide do Revisor 2 e referências reais.",
+      "tags": [
+        "Tema Preprint",
+        "Clube de leitura",
+        "Gráfico com controles deslizantes",
+        "Citações",
+        "Interativo"
+      ]
+    },
+    "listening-to-spacetime": {
+      "title": "Ouvindo o espaço-tempo",
+      "desc": "Doze slides no tema Inspiral introduzindo ondas gravitacionais: partículas de teste sob as duas polarizações, o que torna uma onda forte, o chirp com som, um interferômetro, sinal contra ruído, uma busca por filtro casado, dois detectores e o céu, e a velocidade da gravidade. Cada um é editável em um formulário.",
+      "tags": [
+        "Tema Inspiral",
+        "Ondas gravitacionais",
+        "Relatividade geral",
+        "Astrofísica",
+        "Colóquio",
+        "Interativo"
+      ]
+    },
+    "machine-learning-lecture": {
+      "title": "Aula de aprendizado de máquina",
+      "desc": "Onze slides no tema Holdout sobre como os modelos aprendem: gradiente descendente, regressão linear e logística, k vizinhos mais próximos, k-médias, sobreajuste, uma pequena rede neural e curvas ROC, cada um treinado ao vivo no slide com dados de exemplo com semente que você pode editar, terminando em um model card.",
+      "tags": [
+        "Tema Holdout",
+        "Aprendizado de máquina",
+        "Aula",
+        "Modelos ao vivo",
+        "Interativo"
+      ]
+    },
+    "open-source-package-talk": {
+      "title": "Palestra sobre pacote de código aberto",
+      "desc": "Dez slides no tema Upstream, inspirado na página de um repositório, sobre o pacote Python spotgp: etiquetas de tópicos e botões com contadores, títulos de README, um diff, cinco tipos de alerta, uma tabela listrada, cartões de repositório, uma linha do tempo de versões, uma execução de testes e um ano de commits reais.",
+      "tags": [
+        "Tema Upstream",
+        "Código aberto",
+        "Python",
+        "Diff"
+      ]
+    },
+    "parallax-research-talk": {
+      "title": "Palestra de pesquisa Parallax",
+      "desc": "Treze slides no tema Parallax, o visual do próprio Parallax, para uma palestra de pesquisa sobre por que as galáxias giram rápido demais: slides de título e de seção em tinta, uma curva de rotação ao vivo com controles deslizantes, uma equação que se explica, código, uma tabela e citações reais. Substitua pela sua própria pesquisa.",
+      "tags": [
+        "Tema Parallax",
+        "Palestra de pesquisa",
+        "Gráfico com controles deslizantes",
+        "Equação interativa",
+        "Citações"
+      ]
+    },
+    "particle-physics-colloquium": {
+      "title": "Colóquio de física de partículas",
+      "desc": "Onze slides no tema escuro Beamline sobre como um colisor encontra uma partícula: feixes que você pode colidir, a cadeia de aceleradores como sumário, controles deslizantes de velocidade e de ímãs, taxas de colisão ao vivo, seis assinaturas no detector, uma visualização de evento com massa invariante e um pico do Higgs que cresce com os dados.",
+      "tags": [
+        "Tema Beamline",
+        "Física de partículas",
+        "Gráfico com controles deslizantes",
+        "Citações",
+        "Interativo"
+      ]
+    },
+    "perspective-workshop": {
+      "title": "Oficina de perspectiva",
+      "desc": "Uma aula de desenho no tema Veduta: arraste o ponto de fuga e um cômodo em um ponto se redesenha, mova a linha do horizonte e uma caixa em dois pontos gira, divida e repita uma parede com diagonais, veja o escorço 1/d em um gráfico ao vivo, e depois uma breve história, erros comuns e exercícios.",
+      "tags": [
+        "Tema Veduta",
+        "Desenho",
+        "Geometria ao vivo",
+        "Gráfico",
+        "Exercícios"
+      ]
+    },
+    "planetary-science-talk": {
+      "title": "Palestra de ciência planetária",
+      "desc": "Vinte e dois slides no tema Regolith sobre como Vênus evoluiu, do núcleo ao espaço: um planeta em corte até o núcleo e uma sonda em descida que se movem quando você apresenta, a Figura 1 de Garcia et al. (2026) como um corte interativo das hipóteses do modelo, gráficos ao vivo e equações.",
+      "tags": [
+        "Tema Regolith",
+        "Ciência planetária",
+        "Vênus",
+        "Figura interativa",
+        "Gráficos com controles deslizantes",
+        "Equações"
+      ]
+    },
+    "platform-architecture-review": {
+      "title": "Revisão de arquitetura de plataforma",
+      "desc": "Uma revisão de arquitetura de uma plataforma de faturamento fictícia, no tema Fanout: um sistema que se monta à medida que uma requisição o alcança, uma visão de contexto que se abre em contêineres, uma cascata de latência, os noves do failover, escalonamento M/M/c, uma fila, custos de multilocação, taxas de consumo de SLO e um registro de decisões. Cada diagrama é editável em um formulário.",
+      "tags": [
+        "Tema Fanout",
+        "Arquitetura de software",
+        "Projeto de sistemas",
+        "Confiabilidade",
+        "SaaS",
+        "Interativo"
+      ]
+    },
+    "probability-and-statistics-lecture": {
+      "title": "Aula de probabilidade e estatística",
+      "desc": "Uma aula introdutória de dez slides no tema Quincunx: uma tábua de Galton ao vivo no título, depois lançamentos de moeda, dois dados, o teorema central do limite, π por Monte Carlo, atualização bayesiana, intervalos de confiança e um teste de hipótese. Cada um é um experimento com semente cujos textos e números são editáveis em um formulário.",
+      "tags": [
+        "probabilidade",
+        "estatística",
+        "simulação",
+        "inferência bayesiana",
+        "aula"
+      ]
+    },
+    "quantum-mechanics-lecture": {
+      "title": "Aula de mecânica quântica",
+      "desc": "Dezesseis slides no tema Eigenstate para uma primeira aula de mecânica quântica: duas fendas um fóton de cada vez, posição e momento, a equação de Schrödinger, uma partícula em uma caixa, o oscilador e os orbitais do hidrogênio, um pacote tunelando por uma barreira e a medição de um spin.",
+      "tags": [
+        "Tema Eigenstate",
+        "Mecânica quântica",
+        "Funções de onda",
+        "Tunelamento",
+        "Interativo"
+      ]
+    },
+    "race-car-engineering-talk": {
+      "title": "Palestra de engenharia de carros de corrida",
+      "desc": "Treze slides no tema Downforce sobre a engenharia de um carro de corrida: o regulamento como envelope de projeto, a downforce crescendo com o quadrado da velocidade em um gráfico ao vivo, um modelo de tempo de volta conforme o acerto da asa em dois circuitos, a unidade de potência híbrida, os pneus e sua janela, e peso e segurança.",
+      "tags": [
+        "Tema Downforce",
+        "Engenharia",
+        "Aerodinâmica",
+        "Automobilismo",
+        "Interativo"
+      ]
+    },
+    "science-case": {
+      "title": "Caso científico",
+      "desc": "Doze slides no tema Kourou, em azul-marinho e vermelho, defendendo um módulo de pouso em Encélado: um título com campo de estrelas, cartões de estatísticas que revelam suas histórias, uma linha do tempo para percorrer com cliques, um gráfico balístico com controle deslizante e um mapa do local de pouso onde você arrasta a elipse.",
+      "tags": [
+        "Tema Kourou",
+        "Ciência planetária",
+        "Gráfico com controles deslizantes",
+        "Interativo"
+      ]
+    },
+    "seed-pitch": {
+      "title": "Pitch de rodada seed",
+      "desc": "Dez abas de planilha no tema Ledger, para a rodada seed de uma empresa fictícia: cartões que viram, uma lista de preparo com seletor de dia e pontos interativos, um modelo de mercado, barras de tração, controles deslizantes de economia unitária, um mapa da concorrência arrastável e um alocador de uso dos recursos que sempre soma 100%.",
+      "tags": [
+        "Tema Ledger",
+        "Pitch de startup",
+        "Gráfico com controles deslizantes",
+        "Interativo"
+      ]
+    },
+    "software-design-talk": {
+      "title": "Palestra de design de software",
+      "desc": "Dez slides no tema Gutter sobre portas e adaptadores: a margem e a barra de status de um editor em volta de cada slide, TypeScript em elementos de código e em blocos de código com abas de arquivo, um diagrama de arquitetura feito com formas e destaques de nota, dica e aviso.",
+      "tags": [
+        "Tema Gutter",
+        "Código",
+        "Formas",
+        "Destaques"
+      ]
+    },
+    "space-science-public-talk": {
+      "title": "Palestra pública de ciência espacial",
+      "desc": "Uma palestra pública de astronomia de nove slides no tema Zenith: fotos de sondas espaciais de ponta a ponta, cada uma com crédito na legenda. Cartões com imagens levam a cada parada; Marte tem seis pontos interativos, os Pilares da Criação passam do visível ao infravermelho, uma linha do tempo em escala abre cada missão e uma galeria abre em tamanho real.",
+      "tags": [
+        "Tema Zenith",
+        "Astronomia",
+        "Palestra pública",
+        "Fotos do espaço",
+        "Interativo"
+      ]
+    },
+    "special-relativity-lecture": {
+      "title": "Aula de relatividade especial",
+      "desc": "Treze quadros Beamer no tema Turin para uma primeira aula de relatividade especial: γ, contração do comprimento e diagramas de espaço-tempo com controles deslizantes, um relógio de luz e as linhas de universo dos gêmeos para explorar, adição de velocidades, múons de raios cósmicos, quatro paradoxos para abrir com um clique e E² = (pc)² + (mc²)².",
+      "tags": [
+        "Tema Turin",
+        "Física",
+        "Gráfico com controles deslizantes",
+        "Interativo"
+      ]
+    },
+    "supply-and-demand-lecture": {
+      "title": "Aula de oferta e demanda",
+      "desc": "Dezessete slides no tema Equilibrium para uma primeira aula de oferta e demanda: gráficos ao vivo onde você arrasta o preço, desloca as curvas, adiciona um imposto e encontra a receita máxima, uma equação que se explica, um quiz de clique, um mercado em sala de aula e referências reais.",
+      "tags": [
+        "Tema Equilibrium",
+        "Economia",
+        "Aula",
+        "Gráficos com controles deslizantes",
+        "Quiz de clique",
+        "Notas do apresentador"
+      ]
+    },
+    "supply-chain-logistics-talk": {
+      "title": "Palestra de logística da cadeia de suprimentos",
+      "desc": "Catorze slides no tema Manifest para uma palestra sobre frete global: um mapa-múndi de rotas marítimas e um navio porta-contêineres que se movem quando você apresenta, um gráfico de estoque de segurança ao vivo com controles deslizantes, código, uma tabela de pontos de estrangulamento e uma citação real. Substitua pelas suas próprias rotas.",
+      "tags": [
+        "Tema Manifest",
+        "Cadeias de suprimentos",
+        "Logística",
+        "Mapa animado",
+        "Gráfico com controles deslizantes",
+        "Interativo"
+      ]
+    },
+    "the-trolley-problem": {
+      "title": "O dilema do bonde",
+      "desc": "Uma palestra de filosofia no tema Aporia: a plateia vota no caso da alavanca e a palestra segue a resposta, depois a passarela, o que 5.000 pessoas disseram em um gráfico ao vivo, os casos como tabela-verdade e a doutrina do duplo efeito como porta lógica.",
+      "tags": [
+        "Tema Aporia",
+        "Ética",
+        "Votações da plateia",
+        "Slides ramificados",
+        "Tabelas-verdade",
+        "Gráficos"
+      ]
+    },
+    "thinking-in-blocks": {
+      "title": "Pensando em blocos",
+      "desc": "Onze slides no tema Partition sobre a estrutura de matrizes, desenhadas como matrizes particionadas: C = AB entrada a entrada, produtos em blocos, uma galeria de nove estruturas, um passo a passo da LU, o complemento de Schur, imagens de baixo posto da SVD e uma transformação 2 × 2, cada um uma incorporação ao vivo editável em um formulário.",
+      "tags": [
+        "Tema Partition",
+        "Álgebra linear",
+        "Estrutura de matrizes",
+        "Diagramas de blocos",
+        "Interativo"
+      ]
+    },
+    "transit-proposal": {
+      "title": "Proposta de transporte",
+      "desc": "Onze slides no tema Transit propondo uma linha transversal para uma cidade fictícia: o rodapé é o trajeto da palestra, estações que saltam para suas partes, um seletor de linhas sobre o mapa da rede, um planejador de viagens que compara trajetos, um gráfico de frequência com controles deslizantes e avisos de serviço.",
+      "tags": [
+        "Tema Transit",
+        "Urbanismo",
+        "Planejador de viagens",
+        "Gráfico com controles deslizantes",
+        "Interativo"
+      ]
+    },
+    "unix-shell-workshop": {
+      "title": "Oficina de shell Unix",
+      "desc": "Onze slides em janelas de terminal no tema Prompt para uma oficina de shell Unix: títulos digitados em um prompt, uma barra de status do tmux, um shell simulado sobre um projeto de exemplo, um pipeline montado etapa por etapa, laços e um primeiro script, um gráfico da lei de Amdahl com controles deslizantes e um exercício.",
+      "tags": [
+        "Tema Prompt",
+        "Shell Unix",
+        "Oficina",
+        "Gráfico com controles deslizantes",
+        "Interativo"
+      ]
+    },
+    "why-a-fifth-sounds-right": {
+      "title": "Por que a quinta soa bem",
+      "desc": "Uma aula de música sobre consonância: deslize uma razão de frequências e veja duas ondas se encaixarem em um padrão, ouça-o e depois entenda o porquê na série harmônica, em uma curva de aspereza e na afinação, com partituras que se montam e tocam.",
+      "tags": [
+        "Notação musical",
+        "Controles deslizantes no gráfico",
+        "Incorporação HTML"
+      ]
+    },
+    "world-war-ii-history-lecture": {
+      "title": "Aula de história da Segunda Guerra Mundial",
+      "desc": "Onze slides sobre a Segunda Guerra Mundial no estilo de um dossiê de arquivo, contados em treze linhas do tempo: o caminho para a guerra, Europa e Pacífico em datas compartilhadas, o Holocausto, uma tabela de baixas, a ordem do pós-guerra e questões para discussão. Datas e detalhes estão nas notas do apresentador.",
+      "tags": [
+        "História",
+        "Segunda Guerra Mundial",
+        "Aula",
+        "Linhas do tempo",
+        "Notas do apresentador"
+      ]
+    }
+  }
+}

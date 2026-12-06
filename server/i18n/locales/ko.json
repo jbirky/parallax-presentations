@@ -1,0 +1,457 @@
+{
+  "_review": [
+    "*"
+  ],
+  "email": {
+    "signIn": {
+      "subject": "Parallax 로그인 코드: {code}",
+      "body": "Parallax 로그인 코드는 {code}입니다.",
+      "expires": "이 코드는 10분 동안 유효합니다. 로그인을 시도하지 않았다면 이 이메일을 무시하셔도 됩니다. 코드가 없으면 누구도 로그인할 수 없습니다."
+    },
+    "verify": {
+      "subject": "Parallax 인증 코드: {code}",
+      "body": "이 주소를 Parallax 계정에 추가하기 위한 코드는 {code}입니다.",
+      "expires": "이 코드는 {minutes}분 동안 유효합니다. 요청하지 않았다면 이 이메일을 무시하셔도 됩니다. 코드가 없으면 아무것도 변경되지 않습니다."
+    },
+    "deletion": {
+      "subject": "Parallax 계정이 삭제될 예정입니다",
+      "body": "Parallax 계정 삭제를 요청하셨습니다. 계정과 모든 내용은 {day}에 삭제됩니다.",
+      "keep": "마음이 바뀌셨나요? 그 전에 {url}에서 로그인한 뒤 “계정 유지”를 선택하세요.",
+      "download": "그날까지는 계정 메뉴의 “내 데이터”에서 모든 데이터를 다운로드할 수 있습니다."
+    },
+    "teamInvite": {
+      "invitedBy": "{name} 님이 초대했습니다",
+      "invited": "초대되었습니다",
+      "subject": "Parallax의 {team} 팀에 {who}",
+      "lead": "Parallax의 {team} 팀에 {who}.",
+      "heading": "{team} 팀에 {who}",
+      "roles": {
+        "admin": "관리자는 팀 프레젠테이션을 만들고 편집할 수 있으며, 사람을 초대하고 팀을 운영할 수 있습니다.",
+        "member": "멤버는 팀 프레젠테이션을 만들고 편집할 수 있습니다.",
+        "viewer": "뷰어는 팀 프레젠테이션을 볼 수 있지만 변경할 수는 없습니다."
+      },
+      "until": " ({day}까지 유효)",
+      "forWhom": "이 링크는 {email} 전용입니다{until}. 수락하려면 해당 주소로 로그인하거나 무료 계정을 만드세요.",
+      "ignore": "예상하지 못한 초대라면 무시하셔도 됩니다. 링크를 열지 않으면 아무 일도 일어나지 않습니다.",
+      "joinText": "팀 참여: {url}",
+      "joinButton": "{team} 참여",
+      "orOpen": "또는 이 링크를 여세요:"
+    }
+  },
+  "site": {
+    "tagline": "복잡한 개념을 위한 인터랙티브 슬라이드",
+    "description": "Parallax는 브라우저에서 실행되는 슬라이드 편집기입니다. 실시간 그래프, 물리 및 회로 다이어그램, 수식, 3D 분자를 슬라이드에 넣고 발표하면서 움직일 수 있습니다. 무료로 시작할 수 있는 오픈 소스입니다.",
+    "chrome": {
+      "main": "메인",
+      "home": "Parallax 홈",
+      "beta": "베타",
+      "signIn": "로그인",
+      "sections": "섹션",
+      "templates": "템플릿",
+      "plugins": "플러그인",
+      "tutorials": "튜토리얼",
+      "install": "설치",
+      "docs": "문서",
+      "support": "지원",
+      "allExamples": "모든 예제",
+      "toDark": "어두운 테마로 전환",
+      "toLight": "밝은 테마로 전환",
+      "license": "© 2026 Parallax Presentations LLC. AGPL-3.0 라이선스에 따라 배포됩니다.",
+      "supportLine": "지원:",
+      "help": "도움말",
+      "privacy": "개인정보 보호",
+      "sectionLinks": {
+        "features": "기능",
+        "examples": "예제",
+        "compare": "다른 도구와 비교",
+        "workflow": "작동 방식",
+        "ai": "AI 에이전트",
+        "start": "가입, 직접 호스팅 또는 다운로드"
+      }
+    },
+    "example": {
+      "title": "{title} · Parallax 예제",
+      "description": "{desc} 실제로 작동하는 Parallax 프레젠테이션입니다.",
+      "descriptionBare": "{title}: 실제로 작동하는 Parallax 프레젠테이션입니다.",
+      "thumbAlt": "{title}의 첫 번째 슬라이드",
+      "frameTitle": "{title}: 실제로 작동하는 Parallax 프레젠테이션",
+      "openEditor": "편집기에서 열기",
+      "openEditorNote": "계정 없이 수정할 수 있는 사본이 열립니다. 탭을 닫을 때까지 유지됩니다.",
+      "makeOwn": "Parallax로 직접 만들기",
+      "hint": "발표할 때와 똑같이 작동하는 프레젠테이션입니다. 슬라이드를 클릭한 다음 <kbd>→</kbd>를 눌러 한 단계씩 넘기고, <kbd>←</kbd>를 눌러 뒤로 가세요.",
+      "more": "더 많은 예제"
+    },
+    "template": {
+      "title": "{title} · Parallax 템플릿",
+      "description": "{desc} 복사해서 내 것으로 만들 수 있는 Parallax 템플릿입니다.",
+      "descriptionBare": "{title}: 복사해서 내 것으로 만들 수 있는 Parallax 템플릿입니다.",
+      "label": "템플릿",
+      "back": "← 이전",
+      "next": "다음 →",
+      "hint": "이전과 다음 버튼은 <kbd>←</kbd>, <kbd>→</kbd> 키처럼 각 슬라이드의 단계별 표시를 차례로 보여 줍니다. 아래에서 슬라이드를 고르면 그 슬라이드로 바로 이동합니다.",
+      "slides": "슬라이드",
+      "slideLabel": "슬라이드 {n}: {title}",
+      "showSlide": "슬라이드 {n} 보기",
+      "use": "이 템플릿 사용",
+      "copyNote": "슬라이드 {count}개 전체의 사본이 내 프레젠테이션에 추가되며, 자유롭게 바꿀 수 있습니다. 템플릿은 그대로 유지됩니다.",
+      "signInNote": "아직 로그인하지 않았다면 먼저 로그인하거나 가입하게 됩니다.",
+      "tryGuest": "계정 없이 사용해 보기",
+      "theme": "테마",
+      "themeSr": " 테마",
+      "ownTheme": ", {base} 기반의 이 프레젠테이션 고유 테마",
+      "ownColors": ", 고유한 색 적용",
+      "ownSheet": " 및 고유한 스타일시트",
+      "textFont": "본문 글꼴",
+      "headingFont": "제목 글꼴",
+      "stylesheet": "스타일시트",
+      "contents": "구성",
+      "bySlide": "슬라이드별 내용",
+      "more": "더 많은 템플릿",
+      "colors": {
+        "background": "배경",
+        "text": "텍스트",
+        "heading": "제목",
+        "link": "링크",
+        "accent": "강조색"
+      },
+      "sizes": {
+        "bodySize": "본문 텍스트",
+        "h1Size": "제목 1",
+        "h2Size": "제목 2, 슬라이드 제목",
+        "h3Size": "제목 3"
+      },
+      "layouts": {
+        "title": "제목 슬라이드",
+        "title-content": "제목 및 내용",
+        "two-column": "2단",
+        "image-text": "이미지 + 텍스트",
+        "section-header": "구역 머리글",
+        "three-column": "3단",
+        "comparison": "비교",
+        "big-number": "큰 숫자",
+        "system-axial": "축 구성",
+        "system-bilateral": "좌우 대칭",
+        "system-grid": "그리드 시스템",
+        "system-modular": "모듈형",
+        "system-transitional": "전환형",
+        "system-radial": "방사형"
+      },
+      "kinds": {
+        "text": {
+          "one": "텍스트 상자",
+          "other": "텍스트 상자 {count}개"
+        },
+        "shape": {
+          "one": "도형",
+          "other": "도형 {count}개"
+        },
+        "image": {
+          "one": "이미지",
+          "other": "이미지 {count}개"
+        },
+        "graph": {
+          "one": "그래프",
+          "other": "그래프 {count}개"
+        },
+        "equation": {
+          "one": "수식",
+          "other": "수식 {count}개"
+        },
+        "code": {
+          "one": "코드 블록",
+          "other": "코드 블록 {count}개"
+        },
+        "table": {
+          "one": "표",
+          "other": "표 {count}개"
+        },
+        "latex": {
+          "one": "LaTeX 블록",
+          "other": "LaTeX 블록 {count}개"
+        },
+        "tikz": {
+          "one": "TikZ 다이어그램",
+          "other": "TikZ 다이어그램 {count}개"
+        },
+        "html": {
+          "one": "HTML 임베드",
+          "other": "HTML 임베드 {count}개"
+        },
+        "video": {
+          "one": "동영상",
+          "other": "동영상 {count}개"
+        },
+        "audio": {
+          "one": "오디오 클립",
+          "other": "오디오 클립 {count}개"
+        },
+        "molecule": {
+          "one": "분자",
+          "other": "분자 {count}개"
+        },
+        "model": {
+          "one": "3D 모델",
+          "other": "3D 모델 {count}개"
+        },
+        "feynman": {
+          "one": "Feynman 다이어그램",
+          "other": "Feynman 다이어그램 {count}개"
+        },
+        "circuit": {
+          "one": "회로도",
+          "other": "회로도 {count}개"
+        },
+        "logic": {
+          "one": "논리 회로도",
+          "other": "논리 회로도 {count}개"
+        },
+        "freebody": {
+          "one": "자유 물체도",
+          "other": "자유 물체도 {count}개"
+        },
+        "venn": {
+          "one": "Venn 다이어그램",
+          "other": "Venn 다이어그램 {count}개"
+        },
+        "timing": {
+          "one": "타이밍 다이어그램",
+          "other": "타이밍 다이어그램 {count}개"
+        },
+        "gantt": {
+          "one": "Gantt 차트",
+          "other": "Gantt 차트 {count}개"
+        },
+        "chart": {
+          "one": "차트",
+          "other": "차트 {count}개"
+        },
+        "music": {
+          "one": "악보",
+          "other": "악보 {count}개"
+        },
+        "imageviewer": {
+          "one": "이미지 뷰어",
+          "other": "이미지 뷰어 {count}개"
+        },
+        "raydiagram": {
+          "one": "광선 다이어그램",
+          "other": "광선 다이어그램 {count}개"
+        },
+        "geometry": {
+          "one": "기하 작도",
+          "other": "기하 작도 {count}개"
+        },
+        "periodic": {
+          "one": "주기율표",
+          "other": "주기율표 {count}개"
+        },
+        "poll": {
+          "one": "설문",
+          "other": "설문 {count}개"
+        },
+        "harmonics": {
+          "one": "구면 조화 함수",
+          "other": "구면 조화 함수 {count}개"
+        },
+        "timeline": {
+          "one": "타임라인",
+          "other": "타임라인 {count}개"
+        },
+        "text3d": {
+          "one": "3D 텍스트",
+          "other": "3D 텍스트 {count}개"
+        },
+        "textpath": {
+          "one": "경로 위 텍스트",
+          "other": "경로 위 텍스트 {count}개"
+        },
+        "drawing": {
+          "one": "그리기",
+          "other": "그리기 {count}개"
+        },
+        "icon": {
+          "one": "아이콘",
+          "other": "아이콘 {count}개"
+        },
+        "callout": {
+          "one": "설명선",
+          "other": "설명선 {count}개"
+        },
+        "markdown": {
+          "one": "Markdown 블록",
+          "other": "Markdown 블록 {count}개"
+        },
+        "p5": {
+          "one": "p5.js 스케치",
+          "other": "p5.js 스케치 {count}개"
+        },
+        "plugin": {
+          "one": "플러그인",
+          "other": "플러그인 {count}개"
+        },
+        "element": {
+          "one": "요소",
+          "other": "요소 {count}개"
+        }
+      }
+    },
+    "plugins": {
+      "title": "플러그인 · Parallax",
+      "label": "플러그인",
+      "heading": "Parallax 플러그인",
+      "description": "Parallax 사용자들이 만든 슬라이드 요소입니다. 플롯, 시뮬레이션, 다이어그램이 있으며, 각각 GitHub 저장소에서 가져와 검토를 거친 뒤 목록에 올라갑니다.",
+      "search": "플러그인 검색",
+      "sortBy": "정렬 기준",
+      "sort": {
+        "installs": "설치 많은 순",
+        "new": "최신 순",
+        "updated": "최근 업데이트 순"
+      },
+      "category": "분류",
+      "all": "전체",
+      "none": "일치하는 플러그인이 없습니다.",
+      "empty": "아직 등록된 플러그인이 없습니다.",
+      "installs": {
+        "one": "설치 1회",
+        "other": "설치 {count}회"
+      },
+      "categories": {
+        "math": "수학",
+        "physics": "물리학",
+        "chemistry": "화학",
+        "biology": "생물학",
+        "astronomy": "천문학",
+        "data": "데이터",
+        "computer science": "컴퓨터 과학",
+        "teaching": "교육",
+        "other": "기타"
+      },
+      "publish": {
+        "title": "나만의 플러그인 만들기",
+        "intro": "플러그인은 요소가 되는 웹 페이지 하나와 그것을 설명하는 매니페스트를 담은 공개 GitHub 저장소입니다. <link>플러그인 템플릿</link>을 복사해서 시작하면 됩니다. 템플릿에는 진자를 그리는 작동 예제와 함께 빌드, 테스트, Parallax가 적용하는 규칙 검사가 들어 있습니다.",
+        "useTemplate": "템플릿 사용",
+        "fork": "포크하기",
+        "copy": "<strong>템플릿을 복사합니다.</strong> 템플릿 사용을 선택하고, 요청하면 GitHub에 로그인한 뒤, 새 저장소 이름을 <code>parallax-orbits</code>처럼 플러그인에 맞게 정합니다. 첫 푸시 때 GitHub Action이 저장소 이름에 따라 플러그인 이름을 정합니다. id는 <code>{pluginId}</code>, 이름은 Orbits가 됩니다. 포크하려면 Fork를 선택한 다음, 포크는 Action을 실행하지 않으므로 사본에서 <code>npm run setup</code>을 한 번 실행하세요. 템플릿을 사용하는 편이 더 간단하며, 플러그인이 자체 기록을 갖게 됩니다.",
+        "make": "<strong>내 것으로 만듭니다.</strong> 저장소를 클론하고 <code>src/</code>의 진자를 직접 만든 요소로 바꿉니다. Node 18 이상만 있으면 됩니다.",
+        "build": "플러그인 페이지를 dist/에 씁니다",
+        "test": "예제의 테스트와, dist/가 src/와 일치하는지 확인",
+        "check": "Parallax가 가져올 때 적용하는 규칙",
+        "try": "Parallax 밖에서 요소를 시험해 보려면 브라우저에서 <code>dist/sandbox.html</code>을 여세요. <link>플러그인 작성</link> 가이드에서 매니페스트, 페이지, 그리고 페이지가 접근할 수 있는 범위를 설명합니다.",
+        "tag": "<strong>버전 태그를 붙입니다.</strong> <code>parallax-plugin.json</code>과 <code>package.json</code>에 같은 버전을 설정하고 커밋한 뒤, 그 버전의 태그를 푸시합니다.",
+        "publish": "<strong>게시합니다.</strong> 편집기에서 플러그인 › 플러그인 둘러보기… › 게시를 열고, 저장소 주소를 붙여 넣은 뒤 태그를 고릅니다. 관리자가 버전마다 검토하며, 승인되면 이곳 목록에 올라갑니다. 이후 버전은 자동으로 찾아집니다. Parallax가 매일 밤 새 버전 태그를 확인합니다."
+      },
+      "page": {
+        "title": "{name} · Parallax 플러그인",
+        "allPlugins": "← 모든 플러그인",
+        "version": "버전 {version}",
+        "install": "Parallax에 설치",
+        "installNote": "설치하면 요소가 편집기의 플러그인 메뉴에 나타납니다.",
+        "frameTitle": "{name} 실시간 미리보기",
+        "hint": "새 요소의 기본 설정으로 새 슬라이드에서 실시간으로 표시됩니다.",
+        "noReadme": "이 플러그인에는 README가 없습니다.",
+        "details": "세부 정보",
+        "versions": "버전",
+        "noSites": "다른 사이트 없음",
+        "facts": {
+          "version": "버전",
+          "updated": "업데이트",
+          "listed": "등록",
+          "installs": "설치 수",
+          "license": "라이선스",
+          "elements": "요소",
+          "reaches": "접근 사이트",
+          "source": "소스",
+          "homepage": "홈페이지"
+        }
+      }
+    },
+    "support": {
+      "title": "도움말 및 지원 · Parallax",
+      "description": "Parallax 문서에서 답을 찾거나, 문제를 신고하거나, 지원팀에 이메일을 보내세요."
+    }
+  },
+  "join": {
+    "title": "참여 · Parallax",
+    "noscript": "질문에 답하려면 JavaScript가 필요합니다.",
+    "footer": "답변은 익명이며 30일 후 삭제됩니다.",
+    "privacy": "개인정보",
+    "language": "언어",
+    "reconnecting": "다시 연결하는 중…",
+    "joining": "참여하는 중…",
+    "noSession": "코드가 {code}인 라이브 세션이 없습니다.",
+    "badCode": "코드는 영문자와 숫자 여섯 자리입니다.",
+    "enterCode": "화면에 보이는 코드를 입력하세요",
+    "join": "참여",
+    "joinTitle": "프레젠테이션 참여",
+    "votingClosed": "투표가 <c>마감</c>되었습니다.",
+    "marketClosed": "시장이 <c>마감</c>되었습니다.",
+    "answers": "답변: {n}개.",
+    "answersMedian": "답변: {n}개, 중앙값 {median}.",
+    "answersAverage": "답변: {n}개, 평균 {average}.",
+    "loadFailed": "불러오지 못했습니다. 다시 시도하세요.",
+    "sendFailed": "보내지 못했습니다. 다시 시도하세요.",
+    "findingPart": "역할을 정하는 중…",
+    "buyer": "구매자입니다",
+    "seller": "판매자입니다",
+    "buyerValue": "한 단위는 당신에게 {amount}의 가치가 있습니다.",
+    "sellerCost": "한 단위를 만드는 데 {amount}이(가) 듭니다.",
+    "buyerAsk": "지불할 최고 가격({amount}까지)",
+    "sellerAsk": "판매할 최저 가격({amount} 이상)",
+    "makeOffer": "제안하기",
+    "setPrice": "가격 정하기",
+    "change": "변경",
+    "offerAtMost": "최대 {amount}까지 제안하세요.",
+    "askAtLeast": "최소 {amount} 이상 요구하세요.",
+    "offerIn": "제안이 접수되었습니다: {amount}. 시장이 마감될 때까지 바꿀 수 있습니다.",
+    "priceIn": "가격이 접수되었습니다: {amount}. 시장이 마감될 때까지 바꿀 수 있습니다.",
+    "noTrades": "거래 없음: 가격에 맞는 제안이 없었습니다.",
+    "priceWas": "가격은 {amount}이었습니다.",
+    "didntSend": "제안을 보내지 않았습니다.",
+    "bought": "구매해서 {amount}을(를) 벌었습니다.",
+    "sold": "판매해서 {amount}을(를) 벌었습니다.",
+    "noTrade": "이번에는 거래가 없었습니다.",
+    "fairPrice": "실제 가치와 비용이라면 가격은 {amount}입니다.",
+    "askPlaceholder": "질문하기",
+    "yourQuestion": "질문",
+    "ask": "보내기",
+    "typeQuestion": "먼저 질문을 입력하세요.",
+    "sentPending": "보냈습니다. 발표자가 승인하면 표시됩니다.",
+    "sent": "보냈습니다.",
+    "unvote": "이 질문에 한 투표 취소: {text}",
+    "upvote": "이 질문에 투표: {text}",
+    "answered": "✓ 답변됨",
+    "waitingApproval": "승인 대기 중",
+    "noQuestions": "아직 질문이 없습니다.",
+    "follow": "슬라이드 따라가기",
+    "youreIn": "참여했습니다",
+    "nextQuestion": "다음 질문이 여기에 표시됩니다.",
+    "correct": "✓ 정답",
+    "pressSend": "준비되면 답변 보내기를 누르세요.",
+    "sendAnswer": "답변 보내기",
+    "changeAnswer": "답변 바꾸기",
+    "pickAll": "해당하는 것을 모두 고르세요.",
+    "answerIn": "답변이 접수되었습니다. 투표가 마감될 때까지 바꿀 수 있습니다.",
+    "answerInValue": "답변이 접수되었습니다: {value}. 투표가 마감될 때까지 바꿀 수 있습니다.",
+    "right": "정답입니다.",
+    "notThisTime": "이번에는 아닙니다.",
+    "numberHint": "{min}부터 {max}까지의 숫자.",
+    "numberPlease": "{min}부터 {max}까지의 숫자를 입력하세요.",
+    "yourAnswer": "답변",
+    "youSaid": "{value}(이)라고 답했습니다.",
+    "answerIs": "정답은 {value}입니다.",
+    "exactly": "정확히 맞혔습니다.",
+    "offBy": "{value}(이)라고 답해 {off}만큼 차이 났습니다.",
+    "rateHint": "{min}부터 {max}까지 평가하세요.",
+    "aWord": "단어나 짧은 구절",
+    "anotherWord": "원하면 하나 더",
+    "wordN": "단어 {n}",
+    "send": "보내기",
+    "typeWord": "먼저 단어를 입력하세요.",
+    "askOne": "단어나 짧은 구절 하나를 보내세요.",
+    "askUpTo": "단어나 짧은 구절을 {n}개까지 보내세요.",
+    "sentWords": "보냈습니다: {words}. 투표가 마감될 때까지 답변을 바꿀 수 있습니다.",
+    "sending": "보내는 중…",
+    "ended": "세션이 끝났습니다",
+    "thanks": "참여해 주셔서 감사합니다."
+  }
+}

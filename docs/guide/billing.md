@@ -10,7 +10,7 @@ Paid plans aren't on sale yet: Pro and Team are marked "Coming soon" on the plan
 
 | Plan | Price | What it adds |
 |---|---|---|
-| Free | $0 | 5 editable presentations (older ones stay read-only), 250 MB of storage, 1 live dataset updated daily, 1 collaborator per deck |
+| Free | $0 | Up to 5 presentations, 250 MB of storage, 1 live dataset updated daily, 1 collaborator per deck |
 | Pro | $10 a month, or $8 a month billed yearly | Unlimited presentations, 10 GB of storage, 25 live datasets updated hourly, unlimited collaborators |
 | Pro, education price | $5 a month, or $4 a month billed yearly | The same as Pro, for students and educators (see who qualifies, below) |
 | Team | $12 a seat a month, 3 seats or more, less billed yearly | Shared folders and roles, 25 GB a seat pooled, 100 shared live datasets, team themes, fonts, data and templates |

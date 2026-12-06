@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Runs the Playwright projects named in PROJECTS (space-separated), for the
 // nightly workflow (.github/workflows/e2e-nightly.yml). A project with

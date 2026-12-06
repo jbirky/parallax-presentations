@@ -14,6 +14,9 @@
          so the page doesn't show the other one first: the hosted site's
          landing page has its own; the self-hosted app still takes the old key -->
     <script>try { var cloud = '%VITE_PARALLAX_MODE%' === 'cloud', site = cloud && (location.pathname === '/' || location.pathname === ''); var ok = function (v) { return v === 'light' || v === 'dark' ? v : null }; var t = ok(localStorage.getItem(site ? 'parallax-site-theme' : 'parallax-app-theme')); if (!t && !cloud) t = ok(localStorage.getItem('parallax-theme')) || (localStorage.getItem('editor-theme') === 'light' ? 'light' : null); if (t) document.documentElement.setAttribute('data-theme', t) } catch (e) {}</script>
+    <!-- The theme lab (public/theme-lab.js), a panel for trying the site's colors
+         and fonts: add ?themelab to a URL; it stays until closed. Never on the live site -->
+    <script>try { if (!/^(www\.)?parallax-presentations\.com$/.test(location.hostname) && (/[?&]themelab\b/.test(location.search) || localStorage.getItem('parallax-theme-lab'))) { var s = document.createElement('script'); s.src = '/theme-lab.js'; s.defer = true; document.head.appendChild(s) } } catch (e) {}</script>
   </head>
   <body>
     <div id="root"></div>

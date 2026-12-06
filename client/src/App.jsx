@@ -15,6 +15,7 @@ import PluginInstallPage from './pages/PluginInstallPage'
 import DocsPage from './components/DocsPage'
 import { chosenTheme, defaultTheme, saveTheme, themeSurface } from './utils/theme'
 import BetaBadge from './components/BetaBadge'
+import { isLandingPath } from './i18n'
 
 const isCloud = import.meta.env.VITE_PARALLAX_MODE === 'cloud'
 
@@ -57,7 +58,7 @@ function GoTo({ href }) {
 // its light/dark toggle's
 function AuthGateCloud({ children, theme, onToggleTheme }) {
   const path = window.location.pathname
-  const isLanding = path === '/' || path === ''
+  const isLanding = isLandingPath(path)
   const isSignIn = path === '/sign-in'
 
   return (

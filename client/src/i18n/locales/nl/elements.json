@@ -1,0 +1,960 @@
+{
+  "_review": ["*"],
+  "harmonics": {
+    "source": {
+      "single": "Eén",
+      "sum": "Som",
+      "cap": "Kap",
+      "sky": "Willekeurige hemel"
+    },
+    "partAuto": "De waarde: met teken als reëel, gekleurd naar fase als complex",
+    "view": {
+      "lobes": "Lobben",
+      "sphere": "Bol",
+      "sphereTitle": "De eenheidsbol gekleurd naar f",
+      "shape": "Vorm",
+      "map": "Kaart",
+      "mapTitle": "Een Mollweide- of plate-carréekaart",
+      "table": "Tabel",
+      "tableTitle": "Elke harmonische tot een ℓ"
+    },
+    "motion": {
+      "none": "Stil",
+      "spin": "Draaien",
+      "wave": "Golf",
+      "waveTitle": "Maal e^(−iωt): een complexe harmonische loopt, een reële staat stil"
+    },
+    "norm": {
+      "orthonormal": "Orthonormaal (natuurkunde)",
+      "4pi": "4π (geodesie)",
+      "schmidt": "Schmidt-semigenormaliseerd (geomagnetisme)",
+      "unnormalized": "Niet genormaliseerd"
+    },
+    "build": {
+      "m": "Elke m voor deze ℓ",
+      "l": "ℓ = 0, 1, … tot deze",
+      "band": "Bandlimieten 1, 2, 4, … (kap of hemel)",
+      "terms": "Een som, term voor term"
+    },
+    "stepDown": "{name} omlaag",
+    "stepUp": "{name} omhoog",
+    "copyFailed": "Kopiëren mislukt: {message}",
+    "err": {
+      "band": "Bandlimieten vereisen een kap of een willekeurige hemel.",
+      "terms": "Term voor term vereist een leesbare som.",
+      "one": "Dat geeft maar één afbeelding."
+    },
+    "startFrom": "Begin met",
+    "startingPoint": "Een beginpunt…",
+    "editingStep": "Stap {n} bewerken",
+    "editingStart": "Het begin bewerken",
+    "function": "Functie",
+    "atChar": "{error} (bij teken {pos})",
+    "readsAs": "Gelezen als",
+    "sumNote": "Y(ℓ,m) volgt de vorm hieronder; Y_ℓ^m is complex; Y_{ℓ,m} en namen zoals p_x, d_{xy}, d_z2 zijn reëel. Coëfficiënten kunnen i, sqrt en pi gebruiken.",
+    "form": "Vorm",
+    "complex": "Complex Yₗᵐ",
+    "real": "Reëel (orbitalen)",
+    "radius": "Straal α",
+    "seed": "Seed {seed}",
+    "newDraw": "Nieuwe trekking",
+    "show": "Tonen",
+    "viewLabel": "Weergave",
+    "amplitude": "Amplitude ε",
+    "plate": "Plate carrée",
+    "eastLeft": "Lengtegraad neemt naar links toe, zoals aan de hemel",
+    "upTo": "Tot ℓ =",
+    "eachAs": "Elk als",
+    "aSphere": "Een bol",
+    "motionLabel": "Beweging",
+    "speed": "Snelheid",
+    "nodes": "Knooplijnen (bol, vorm, kaart)",
+    "axes": "Assen",
+    "key": "Kleurenlegenda",
+    "label": "Label",
+    "formula": "Naam en formule",
+    "colors": "Kleuren",
+    "dark": "Voor een donkere dia",
+    "light": "Voor een lichte dia",
+    "conventions": "Conventies",
+    "cs": "Condon-Shortley-fase (−1)<sup>m</sup>",
+    "convNote": "θ wordt gemeten vanaf +z en φ vanaf +x. Deze veranderen de formules en het gewicht van elke term in een som; één harmonische wordt hoe dan ook passend geschaald getekend. Reële harmonischen houden de positieve lob van p_x op +x, wat de fase ook is.",
+    "normalized": ": genormaliseerd.",
+    "capNote": "{count} termen. De rimpels aan de rand zijn gibbsoscillaties: ze worden smaller als ℓ groeit, maar houden hun hoogte.",
+    "skyNote": "Gaussische a_ℓm met Cℓ ∝ ℓ^−{slope}, 2 ≤ ℓ ≤ {lmax}. Een hogere ℓ max voegt detail toe zonder te verschuiven wat er al is.",
+    "tableNoteReal": "Elke reële harmonische met ℓ ≤ {max}: {count} afbeeldingen.",
+    "tableNoteComplex": "Elke complexe harmonische met ℓ ≤ {max}: {count} afbeeldingen.",
+    "copyPython": "Python kopiëren",
+    "copyTex": "TeX kopiëren",
+    "stepAngle": "Hoek van stap {n}",
+    "startAngle": "Beginhoek",
+    "keepTitle": "Begin vanuit de hoek waarin hij nu gedraaid is",
+    "keepFirst": "Draai hem eerst op het canvas",
+    "keep": "Deze weergave houden",
+    "resetView": "Weergave herstellen",
+    "steps": "Stappen",
+    "step": "Stap {n}",
+    "startTitle": "De afbeelding als de dia opent",
+    "start": "Begin",
+    "captionPlaceholder": "Bijschrift voor deze stap",
+    "addStepTitle": "Een nieuwe stap na deze, met dezelfde afbeelding",
+    "addStep": "Stap toevoegen",
+    "earlier": "Eerder",
+    "later": "Later",
+    "removeStep": "Deze stap verwijderen",
+    "wrote": {
+      "one": "Het begin en {count} stap geschreven.",
+      "other": "Het begin en {count} stappen geschreven."
+    },
+    "buildUp": "Opbouwen…",
+    "firstStep": "Eerste stap bij diastap",
+    "dragNote": "Sleep om hem te draaien, op het canvas zodra hij geselecteerd is en tijdens het presenteren. Van stap naar stap gaat hij vloeiend over in de volgende afbeelding."
+  },
+  "periodic": {
+    "show": {
+      "all": "Het hele systeem",
+      "periods-1-4": "Perioden 1–4",
+      "main-group": "Hoofdgroepen (s- en p-blok)",
+      "periods-1-3": "Perioden 1–3, hoofdgroepen",
+      "element": "Kaart van één element"
+    },
+    "card": {
+      "gap": "In de ruimte boven de overgangsmetalen",
+      "side": "Naast het systeem"
+    },
+    "colorBy": {
+      "category": "Categorie",
+      "block": "Blok (s, p, d, f)",
+      "state": "Fase bij 298 K"
+    },
+    "tileText": {
+      "auto": "Naam (in een heatmap de waarde)",
+      "mass": "Atoommassa",
+      "valence": "Valentie-elektronen",
+      "none": "Niets"
+    },
+    "view": {
+      "boxes": "Orbitaalhokjes",
+      "shells": "Bohr-schillen",
+      "clouds": "Orbitaalwolken",
+      "none": "Niet getoond"
+    },
+    "group3": {
+      "gap": "Sc, Y, dan 57–71 en 89–103",
+      "la": "Sc, Y, La, Ac",
+      "lu": "Sc, Y, Lu, Lr (IUPAC 2021)"
+    },
+    "hl": {
+      "none": "Niets",
+      "group": "Groepen",
+      "period": "Perioden",
+      "block": "Een blok",
+      "category": "Een categorie",
+      "state": "Een fase",
+      "z": "Elementen"
+    },
+    "asAtRest": "Zoals in rust",
+    "heatMap": "Heatmap",
+    "elementPlaceholder": "Fe of 26",
+    "elementTitle": "Een symbool of een atoomnummer",
+    "blockOption": "{block}-blok",
+    "symbolsTitle": "Symbolen of atoomnummers, gescheiden door komma's",
+    "groupsTitle": "Groepen 1–18, gescheiden door komma's",
+    "periodsTitle": "Perioden 1–7, gescheiden door komma's",
+    "step": "Stap {n}",
+    "slideStep": "· diastap {n}",
+    "earlier": "Eerder",
+    "later": "Later",
+    "removeStep": "Deze stap verwijderen",
+    "highlight": "Markeren",
+    "pinTitle": "Het element dat de kaart bij deze stap toont en vasthoudt",
+    "pin": "Vastzetten",
+    "trendArrows": "Trendpijlen",
+    "colorByLabel": "Kleur op",
+    "showLabel": "Tonen",
+    "cardTitle": "De ruimte is er alleen in het hele systeem en perioden 1–4; anders komt de kaart ernaast",
+    "cardLabel": "Kaart",
+    "restTitle": "Wat de kaart toont tot iemand een vakje aanwijst, en in de PDF",
+    "rest": "Kaart in rust toont",
+    "doubleClick": "Of dubbelklik op een vakje op het canvas.",
+    "electronsAs": "Elektronen als",
+    "tilesShow": "Vakjes tonen",
+    "group3Title": "Welke elementen onder scandium en yttrium komen",
+    "group3Label": "Groep 3",
+    "colors": "Kleuren",
+    "dark": "Voor een donkere dia",
+    "light": "Voor een lichte dia",
+    "showCore": "Kernelektronen tonen",
+    "labels": "Groeps- en periodenummers",
+    "legend": "Legenda",
+    "source": "“Data: PubChem” op de kaart",
+    "highlightRest": "Markering in rust",
+    "arrowsTitle": "Pijlen langs de boven- en zijkant, in de richting waarin de eigenschap toeneemt",
+    "arrowsRest": "Trendpijlen in rust",
+    "steps": "Stappen",
+    "addStep": "Stap toevoegen",
+    "firstStep": "Eerste stap bij diastap",
+    "note": "Tijdens het presenteren toont het aanwijzen van een vakje het in de kaart en zet een klik het vast; {key} laat los. Het canvas toont het zodra het geselecteerd is."
+  },
+  "equation": {
+    "style": {
+      "callout": "Toelichting",
+      "brace": "Accolade",
+      "sentence": "Zin"
+    },
+    "anyColor": "Elke kleur",
+    "badName": "De naam van een term mag letters, cijfers, - en _ bevatten en begint met een letter: “{name}” voldoet niet.",
+    "cantWrap": "Dat deel kan geen eigen term zijn. Klik er nog eens op om meer eromheen te selecteren.",
+    "selectWords": "Selecteer eerst enkele woorden in de zin, klik dan op de term die ze beschrijven.",
+    "untitled": "Naamloze term",
+    "before": "Vooraf",
+    "allTerms": "Alle termen",
+    "title": "Interactieve vergelijking",
+    "howTo": "Zo werkt het",
+    "equation": "Vergelijking",
+    "syntax": "Termen schrijf je als <code>{syntax}</code>. Een deel van de bron selecteren selecteert het ook in de tekening.",
+    "terms": "Termen",
+    "termsCount": "Termen ({count})",
+    "noTerms": "Nog geen termen. Klik rechts op een deel van de vergelijking en klik dan op <b>Term maken</b>.",
+    "colorOf": "Kleur van {name}",
+    "stepTitle": "De stap van de dia waarbij hij gekleurd wordt",
+    "labelPlaceholder": "Label, zoals Aannemelijkheid",
+    "label": "Label",
+    "notePlaceholder": "Wat het betekent (getoond bij het label)",
+    "explanation": "Uitleg",
+    "earlier": "Eerder",
+    "moveEarlier": "Eerder zetten",
+    "later": "Later",
+    "moveLater": "Later zetten",
+    "removeTitle": "Term verwijderen (de wiskunde blijft)",
+    "removeTerm": "Term verwijderen",
+    "labels": "Labels",
+    "labelStyle": "Labelstijl",
+    "calloutHint": "Een kader om de term, met een lijn naar het label en de uitleg.",
+    "braceHint": "Een accolade onder (of boven) de term, met het label en de uitleg.",
+    "sentenceHint": "Een zin onder de vergelijking, met de zinsdelen in de kleuren van de termen die ze beschrijven.",
+    "sentencePlaceholder": "Beschrijf de vergelijking in woorden",
+    "linkTo": "Geselecteerde woorden koppelen aan:",
+    "linkSyntax": "Een gekoppeld zinsdeel schrijf je als <code>{syntax}</code>.",
+    "presenting": "Presenteren",
+    "howShown": "Hoe termen worden getoond",
+    "steps": "Eén term per stap kleuren (→ of een klik)",
+    "hover": "Een term kleuren terwijl de aanwijzer erop staat",
+    "both": "Beide",
+    "firstAt": "Eerste term bij stap",
+    "firstAtTitle": "De stap van de dia (fragmenten tellen ook mee)",
+    "showAll": "Afsluiten met een stap die alle termen kleurt",
+    "keepTinted": "Eerdere termen licht gekleurd houden",
+    "box": "Kader",
+    "boxNote": "Labels kunnen buiten het kader reiken; de stippellijn in het voorbeeld is de rand.",
+    "mode": "Modus",
+    "selectTerms": "Termen selecteren",
+    "selectHint": "Klik op een deel van de vergelijking om het te selecteren. Klik nog eens om meer eromheen te selecteren, of sleep over delen.",
+    "hoverHint": "Wijs een term aan om het aanwijzen te proberen.",
+    "termCount": {
+      "one": "{count} term. Selecteer een ander deel om er een toe te voegen, of klik op een term om hem te bewerken.",
+      "other": "{count} termen. Selecteer een ander deel om er een toe te voegen, of klik op een term om hem te bewerken."
+    },
+    "nothing": "Niets geselecteerd.",
+    "isTerm": "is een term. Bewerk hem links.",
+    "selected": "Geselecteerd",
+    "makeTerm": "Term maken",
+    "step": "Stap",
+    "palette": {
+      "cat": {
+        "greek": "Grieks",
+        "operators": "Operatoren",
+        "relations": "Relaties",
+        "arrows": "Pijlen",
+        "functions": "Functies",
+        "accents": "Accenten",
+        "structures": "Structuren",
+        "misc": "Overig"
+      },
+      "desc": {
+        "fraction": "Breuk",
+        "sqrt": "Vierkantswortel",
+        "nthRoot": "n-de machtswortel",
+        "superscript": "Superscript",
+        "subscript": "Subscript",
+        "sum": "Som",
+        "integral": "Integraal",
+        "product": "Product",
+        "parentheses": "Ronde haakjes",
+        "brackets": "Vierkante haken",
+        "braces": "Accolades",
+        "abs": "Absolute waarde",
+        "matrix": "Matrix",
+        "cases": "Gevallen",
+        "dotsCenter": "Puntjes (midden)",
+        "dotsVertical": "Puntjes (verticaal)",
+        "text": "Tekst in wiskunde"
+      },
+      "titled": "{desc}: {latex}"
+    }
+  },
+  "mathGrid": {
+    "preset": {
+      "cartesian": "Cartesisch",
+      "polar": "Polair",
+      "waveMesh": "Golfgaas",
+      "logPolar": "Log-polair",
+      "perspective": "Perspectief",
+      "gravityWell": "Zwaartekrachtput",
+      "saddle": "Zadel",
+      "spiral": "Spiraal",
+      "diamond": "Ruit",
+      "sinusoidal": "Sinusvormig"
+    },
+    "invalid": "Ongeldige expressie",
+    "noPoints": "Geen geldige punten",
+    "title": "Wiskunderaster",
+    "presets": "Voorinstellingen",
+    "min": "{v} min",
+    "max": "{v} max",
+    "lines": "{v}-lijnen",
+    "showLines": "{v}-lijnen",
+    "bg": "Achtergr.",
+    "dark": "Donker",
+    "slate": "Leisteen",
+    "white": "Wit",
+    "black": "Zwart",
+    "available": "Beschikbaar: {list}",
+    "enterValid": "Voer geldige expressies in"
+  },
+  "imageViewer": {
+    "modeNote": {
+      "zoom": "Eén afbeelding, om in te zoomen en rond te bewegen.",
+      "slider": "Allebei op dezelfde plek, met een scheidingslijn om ertussen te slepen.",
+      "fade": "De tweede verschijnt geleidelijk over de eerste.",
+      "side": "Naast elkaar, samen ingezoomd en verschoven."
+    },
+    "mode": {
+      "zoom": "Zoom",
+      "slider": "Schuifregelaar",
+      "fade": "Overvloeien",
+      "side": "Naast elkaar"
+    },
+    "loadFailed": "Die afbeelding kon niet worden geladen.",
+    "uploadFailed": "De afbeelding kon niet worden geüpload: {message}",
+    "needHttps": "Een adres begint met https://.",
+    "discard": "Je wijzigingen in deze afbeeldingsviewer verwerpen?",
+    "first": "Eerste afbeelding",
+    "second": "Tweede afbeelding",
+    "sizePx": "{w} × {h} px",
+    "sizeUnknown": "Grootte onbekend",
+    "tiles": ", IIIF, in tegels",
+    "removeSecond": "Tweede afbeelding verwijderen",
+    "replace": "Vervangen…",
+    "upload": "Uploaden…",
+    "address": "Adres van {name}",
+    "addressPlaceholder": "of een afbeeldings- of IIIF-adres",
+    "use": "Gebruiken",
+    "labelOf": "Label van {name}",
+    "labelBefore": "Label erop, zoals Vóór",
+    "labelAfter": "Label erop, zoals Na",
+    "altOf": "Alt-tekst van {name}",
+    "altPlaceholder": "Alt-tekst: wat het toont",
+    "title": "Afbeeldingsviewer",
+    "previewHint": "{next} of {space} gaat naar de volgende stap, {back} gaat terug, {esc} keert terug naar bewerken.",
+    "editHint": "Scrol om te zoomen, sleep om te verschuiven, dubbelklik om in te zoomen.",
+    "startHint": "Begin met een afbeelding: upload er een of plak het adres.",
+    "backToEditing": "Terug naar bewerken",
+    "previewSteps": "Stappen bekijken",
+    "howTo": "Zo werkt het",
+    "prevStep": "Vorige stap",
+    "nextStep": "Volgende stap",
+    "stepOf": "Stap {n} van {total}",
+    "noSteps": "Nog geen stappen. Voeg rechts weergaven toe.",
+    "compare": "Vergelijken",
+    "direction": "Richting",
+    "leftRight": "Links en rechts",
+    "topBottom": "Boven en onder",
+    "lineUp": "De tweede uitlijnen met de eerste",
+    "alignRight": "Rechts, %",
+    "alignDown": "Omlaag, %",
+    "alignSize": "Grootte, %",
+    "startsAt": "Begint bij",
+    "useView": "Deze weergave gebruiken",
+    "goThere": "Ga erheen ({zoom})",
+    "goThereTitle": "Ga erheen",
+    "views": "Weergaven bij stappen",
+    "viewsHint": "Elke klik op de dia vliegt naar de volgende weergave. Verschuif de afbeelding naar waar je hem wilt hebben (nu {zoom}) en voeg hem dan toe.",
+    "setNowTitle": "Instellen op de huidige weergave",
+    "setNow": "Weergave {n} instellen op de huidige weergave",
+    "moveUp": "Weergave {n} omhoog",
+    "moveDown": "Weergave {n} omlaag",
+    "deleteView": "Weergave {n} verwijderen",
+    "caption": "Bijschrift van weergave {n}",
+    "captionPlaceholder": "Bijschrift (optioneel)",
+    "addView": "Deze weergave toevoegen",
+    "firstAt": "Eerste bij diastap",
+    "presenting": "Presenteren",
+    "controls": "Zoomknoppen",
+    "minimap": "Een kleine kaart tijdens het inzoomen",
+    "zoomsTo": "Zoomt in tot",
+    "maxSharp": "Zo ver als het scherp is (minstens 8×)",
+    "background": "Achtergrond",
+    "backgroundColor": "Achtergrondkleur"
+  },
+  "music": {
+    "syntax": [
+      "Een titel, en wie het schreef",
+      "De maatsoort (C is vierkwartsmaat, C| alla breve)",
+      "De lengte van een gewone noot: hier een achtste",
+      "Het tempo, om af te spelen (ook Q:\"Allegro\" 1/4=120)",
+      "De toonsoort, als laatste in de kop; voeg bass, alto of tenor toe voor een sleutel",
+      "Noten vanaf de centrale C omhoog; C, is lager en c' hoger",
+      "Kruis, mol, herstellingsteken",
+      "Dubbel, half, anderhalf; A gepunteerd, dan B kort",
+      "Rusten; Z is een rust van een hele maat",
+      "Een akkoord van noten; een akkoordsymbool erboven",
+      "Een overbinding, een legatoboog, een triool",
+      "Maatstrepen, herhalingen en volta's",
+      "Staccato, accent, fermate (ook tenuto, triller)",
+      "Dynamiek, en crescendovorken (!>(! voor diminuendo)",
+      "Liedtekst, een lettergreep per noot, onder de regel erboven",
+      "Een eigen notenbalk; [V:RH] aan het begin van een regel schrijft erin"
+    ],
+    "discard": "Je wijzigingen in deze partituur verwerpen?",
+    "replaceTemplate": "Deze partituur vervangen door het sjabloon?",
+    "copyFailed": "Kopiëren mislukt: {message}",
+    "previewHint": "{next} of {space} gaat naar de volgende stap, {back} gaat terug, {esc} keert terug naar bewerken.",
+    "measures": {
+      "one": "{count} maat",
+      "other": "{count} maten"
+    },
+    "onStaves": "{measures} op {staves} notenbalken",
+    "hint": "{measures}. ABC-notatie: een melodie uit een ABC-verzameling plak je zoals hij is.",
+    "title": "Muzieknotatie",
+    "templateLabel": "Begin met een sjabloon",
+    "startFrom": "Begin met…",
+    "stop": "Stoppen",
+    "play": "Afspelen",
+    "backToEditing": "Terug naar bewerken",
+    "previewBuild": "Opbouw bekijken",
+    "howTo": "Zo werkt het",
+    "abc": "ABC-notatie",
+    "syntaxTitle": "Syntaxis",
+    "syntaxNote": "Noten die zonder spatie aan elkaar geschreven zijn, krijgen een waardestreep. Elke regel muziek is een regel van de partituur. Voorslagen worden gelezen en weggelaten.",
+    "prevStep": "Vorige stap",
+    "nextStep": "Volgende stap",
+    "stepOf": "Stap {n} van {total}",
+    "atOnce": "Alles verschijnt tegelijk. Kies rechts hoe het wordt opgebouwd.",
+    "colors": "Kleuren",
+    "dark": "Voor een donkere dia",
+    "light": "Voor een lichte dia",
+    "played": "Gespeelde noten lichten oranje op.",
+    "noteNames": "Nootnamen",
+    "justNotes": "Alleen de noten.",
+    "namesHint": "Onder elke noot, met kruis of mol, om noten te leren lezen.",
+    "steps": "Stappen",
+    "build": "Opbouw",
+    "allAtOnce": "Alles tegelijk",
+    "byMeasure": "Per maat",
+    "byLine": "Per regel",
+    "wholeScore": "De hele partituur is te zien zodra de dia opent.",
+    "stepsMeasure": {
+      "one": "{count} stap: elke maat verschijnt bij een klik, op alle notenbalken tegelijk.",
+      "other": "{count} stappen: elke maat verschijnt bij een klik, op alle notenbalken tegelijk."
+    },
+    "stepsLine": {
+      "one": "{count} stap: elke regel verschijnt bij een klik, op alle notenbalken tegelijk.",
+      "other": "{count} stappen: elke regel verschijnt bij een klik, op alle notenbalken tegelijk."
+    },
+    "dimPast": "Eerdere stappen vervagen",
+    "presenting": "Presenteren",
+    "player": "Een afspeelknop op de partituur",
+    "playerHint": "Klik erop tijdens het presenteren om de partituur in zijn tempo (Q:) te horen, waarbij elke noot oplicht als hij klinkt. Herhalingen en volta's worden gespeeld zoals geschreven.",
+    "copy": "Kopiëren",
+    "copyHint": "ABC opent in MuseScore (met de ABC-import), EasyABC en abcjs."
+  },
+  "poll": {
+    "title": "Titel",
+    "market": "Markt",
+    "question": "Vraag",
+    "answerWith": "Antwoorden met",
+    "kind": {
+      "choice": "Opties om uit te kiezen",
+      "number": "Een getal",
+      "rating": "Een beoordeling",
+      "words": "Woorden (een woordwolk)",
+      "qa": "Vragen (een vragenronde)",
+      "market": "Een marktspel"
+    },
+    "scale": "Schaal",
+    "range": "{min} tot {max}",
+    "lowEnd": "Onderkant schaal",
+    "lowPlaceholder": "Helemaal niet",
+    "highEnd": "Bovenkant schaal",
+    "highPlaceholder": "Heel erg",
+    "wordsEach": "Woorden die iedereen kan sturen",
+    "approveWords": "Woorden goedkeuren voor ze verschijnen",
+    "reviewNote": "Bij Live presenteren opent <b>Beoordelen</b> in de rode LIVE-balk een pagina die alleen jij ziet, op deze computer of je telefoon.",
+    "approveQuestions": "Vragen goedkeuren voor ze verschijnen",
+    "qaNote": "Met een vragenronde op een willekeurige dia kunnen telefoons tijdens heel Live presenteren vragen stellen en op vragen stemmen; deze dia toont de vragen met de meeste stemmen. Keur ze goed met <b>Beoordelen</b> in de rode LIVE-balk. Er wordt één vragenronde gebruikt: de eerste van de presentatie.",
+    "lowestValue": "Laagste waarde",
+    "highestValue": "Hoogste waarde",
+    "before": "Ervoor",
+    "beforeNumber": "Vóór het getal",
+    "after": "Erna",
+    "afterNumber": "Na het getal",
+    "marketNote": "Elke telefoon wordt een koper of verkoper met een eigen waarde of kosten binnen dit bereik, en stuurt de prijs waarvoor hij wil handelen. Dupliceer de dia voor nog een ronde.",
+    "lowest": "Laagste",
+    "highest": "Hoogste",
+    "correctQuiz": "Juist antwoord (maakt er een quiz van)",
+    "correctAnswer": "Juist antwoord",
+    "outside": "Het juiste antwoord valt buiten het bereik, dus het wordt niet gebruikt.",
+    "graphTitle": "Een nieuwe dia na deze, met de antwoorden gesorteerd in een grafiek",
+    "graph": "Grafiek van de antwoorden toevoegen",
+    "answers": "Antwoorden",
+    "correct": "Juist",
+    "answer": "Antwoord {letter}",
+    "removeAnswer": "Antwoord {letter} verwijderen",
+    "isCorrect": "Antwoord {letter} is juist",
+    "goesTo": "Antwoord {letter} gaat naar",
+    "nowhere": "Nergens",
+    "deletedSlide": "Een verwijderde dia",
+    "addAnswer": "Antwoord toevoegen",
+    "branching": "Antwoorden kiezen de volgende dia",
+    "multiple": "Meerdere keuzes toestaan",
+    "showVotes": "Stemmen tonen",
+    "live": "Zodra ze binnenkomen",
+    "closed": "Als het stemmen sluit",
+    "textSize": "Tekstgrootte",
+    "firstStep": "Eerste stap",
+    "closesAt": "Sluit bij stap",
+    "liveMarket": "Bij <b>Live presenteren</b> (cloudversie) antwoordt het publiek op de telefoon. Klik {step} sluit de markt en toont de prijs; klik {next} toont de echte waarden en kosten. Per dia wordt alleen de eerste peiling gesteld.",
+    "liveGoTo": "Bij <b>Live presenteren</b> (cloudversie) antwoordt het publiek op de telefoon. Klik {step} sluit het stemmen en klik {next} gaat naar de dia van het winnende antwoord. Bij elke andere manier van presenteren ga je naar de dia van een antwoord door erop te klikken. Per dia wordt alleen de eerste peiling gesteld.",
+    "liveQuiz": "Bij <b>Live presenteren</b> (cloudversie) antwoordt het publiek op de telefoon. Klik {step} sluit het stemmen en klik {next} toont het antwoord. Bij elke andere manier van presenteren toont klik {step} het. Per dia wordt alleen de eerste peiling gesteld.",
+    "livePlain": "Bij <b>Live presenteren</b> (cloudversie) antwoordt het publiek op de telefoon. Klik {step} sluit het stemmen. Bij elke andere manier van presenteren toont de dia de vraag en hoe je kunt antwoorden. Per dia wordt alleen de eerste peiling gesteld.",
+    "results": {
+      "answers": {
+        "one": "{count} antwoord",
+        "other": "{count} antwoorden"
+      },
+      "correctAnswer": "Juist antwoord",
+      "notReviewed": "niet beoordeeld",
+      "status": {
+        "answered": "beantwoord",
+        "hidden": "verborgen"
+      },
+      "noAnswers": "Geen antwoorden.",
+      "trades": {
+        "one": "{count} transactie",
+        "other": "{count} transacties"
+      },
+      "market": "{buyers} kopers en {sellers} verkopers · {trades}",
+      "marketAt": "{buyers} kopers en {sellers} verkopers · {trades} tegen <b>{price}</b>",
+      "equilibrium": "Met hun echte waarden en kosten: {trades} tegen {price}",
+      "efficiency": " · de markt haalde {percent}% van de mogelijke winst",
+      "number": "Mediaan <b>{median}</b> · gemiddelde {mean} · van {lowest} tot {highest}",
+      "numberAnswer": " · juist antwoord {answer}",
+      "rating": "Gemiddelde <b>{mean}</b> van {low} tot {high}",
+      "withLabel": "{value} ({label})",
+      "answer": "Antwoord {letter}",
+      "title": "Peilingresultaten",
+      "lead": "Wat je publiek tijdens Live presenteren antwoordde. Sessies en hun antwoorden worden 30 dagen na de start verwijderd. Antwoorden zijn anoniem.",
+      "reading": "Resultaten lezen…",
+      "none": "Geen enkele livesessie van deze presentatie heeft de afgelopen 30 dagen een peiling gesteld.",
+      "sessions": "Sessies",
+      "running": "{when} · bezig",
+      "polls": {
+        "one": "<b>{count}</b> peiling · {answers}",
+        "other": "<b>{count}</b> peilingen · {answers}"
+      },
+      "questions": {
+        "one": "{count} vraag van {people}",
+        "other": "{count} vragen van {people}"
+      },
+      "people": {
+        "one": "{count} persoon",
+        "other": "{count} personen"
+      },
+      "orders": {
+        "one": "{count} order",
+        "other": "{count} orders"
+      },
+      "downloadCsv": "CSV downloaden"
+    }
+  },
+  "bibliography": {
+    "noEntries": "Geen geldige BibTeX-items gevonden",
+    "allDuplicates": {
+      "one": "Dat item staat al in je bibliotheek (dezelfde sleutel, DOI, of titel en jaar)",
+      "other": "Alle {count} items staan al in je bibliotheek (dezelfde sleutel, DOI, of titel en jaar)"
+    },
+    "parseFailed": "BibTeX lezen mislukt: {message}",
+    "zoteroInvalid": "Opgeslagen inloggegevens ongeldig: {message}",
+    "zoteroNeed": "Voer je Zotero-gebruikers-ID en API-sleutel in",
+    "zoteroFailed": "Verbinden mislukt: {message}",
+    "searchFailed": "Zoeken mislukt: {message}",
+    "title": "Bibliografie",
+    "citedCount": "{cited} van {total} geciteerd",
+    "tab": {
+      "library": "Bibliotheek",
+      "import": "BibTeX importeren",
+      "zotero": "Zotero",
+      "settings": "Instellingen"
+    },
+    "added": {
+      "one": "{count} item toegevoegd.",
+      "other": "{count} items toegevoegd."
+    },
+    "skipped": "{count} overgeslagen die al in je bibliotheek staan: {list}{more}.",
+    "skippedItem": "“{title}”",
+    "skippedAs": "“{title}” (als {key})",
+    "andMore": ", en nog {count}",
+    "dismiss": "Sluiten",
+    "searchPlaceholder": "Zoek op titel, auteur, jaar, sleutel...",
+    "searchLabel": "Bibliotheek doorzoeken",
+    "matchCount": "{count} van {total}",
+    "duplicates": {
+      "one": "{count} duplicaat",
+      "other": "{count} duplicaten"
+    },
+    "duplicatesNote": "Hetzelfde artikel staat meer dan eens in de bibliotheek, dus het kan twee keer in de referenties komen. Verwijder de hieronder gemarkeerde kopieën.",
+    "noMatch": "Geen items gevonden voor “{query}”",
+    "empty": "Nog geen bibliografie-items",
+    "emptyHint": "Importeer een .bib-bestand of verbind met Zotero om referenties toe te voegen",
+    "cited": "Geciteerd in deze presentatie",
+    "notCited": "Nog niet geciteerd — het krijgt geen nummer en komt niet op de referentiedia",
+    "untitled": "Zonder titel",
+    "duplicateTitle": "Dezelfde DOI, of dezelfde titel en hetzelfde jaar: verwijder deze kopie zodat het artikel één keer in de referenties staat",
+    "duplicateOf": "duplicaat van {key}",
+    "citeTitle": "Citatie invoegen bij de cursor",
+    "cite": "Citeren",
+    "clearToReorder": "Wis de zoekopdracht om de volgorde te wijzigen",
+    "removeEntry": "{key} verwijderen",
+    "footer": "Alleen geciteerde items krijgen een nummer en staan op de automatisch gemaakte dia “Referenties”. De pijlen ordenen de bibliotheek zelf — de nummering volgt de <b>{order}</b>, in te stellen onder Instellingen.",
+    "orderAlphabetical": "alfabetische volgorde",
+    "orderPresentation": "volgorde in de presentatie",
+    "citationStyle": "Citatiestijl",
+    "numbered": "Genummerd — [1], [2], [3]",
+    "authorYear": "Auteur en jaar — (Smith et al., 2020)",
+    "indexOrder": "Nummervolgorde",
+    "presentation": "Volgorde in de presentatie",
+    "presentationHelp": "Genummerd in de volgorde waarin citaties voor het eerst verschijnen, dia voor dia en van boven naar beneden binnen een dia.",
+    "alphabetical": "Alfabetische volgorde",
+    "alphabeticalHelp": "Genummerd op eerste auteur, dan jaar, dan titel.",
+    "index": "Nummering · {cited} van {total} in de bibliotheek geciteerd",
+    "nothingCited": "Er is nog niets geciteerd, dus niets is genummerd en er wordt geen referentiedia gemaakt. Citeer een item vanaf het tabblad Bibliotheek om het een nummer te geven.",
+    "stale": {
+      "one": "{count} verwijzing in je dia's toont nog een oud nummer.",
+      "other": "{count} verwijzingen in je dia's tonen nog een oud nummer."
+    },
+    "unlinked": {
+      "one": "{count} verwijzing is geschreven voordat verwijzingen hun item bevatten, dus die kan de nummering niet volgen.",
+      "other": "{count} verwijzingen zijn geschreven voordat verwijzingen hun item bevatten, dus die kunnen de nummering niet volgen."
+    },
+    "renumberNote": "Presenteren en exporteren gebruiken altijd de nummering hierboven; dit herschrijft wat in de dia's is opgeslagen zodat het overeenkomt.",
+    "linkRenumber": "Verwijzingen koppelen en hernummeren",
+    "renumber": "Verwijzingen hernummeren",
+    "uploadBib": ".bib-bestand uploaden",
+    "pastePlaceholder": "Plak hier BibTeX-items...",
+    "importEntries": "Items importeren",
+    "zoteroIntro": "Verbind met je Zotero-bibliotheek. Zoek je numerieke gebruikers-ID op en maak een API-sleutel aan op <link>zotero.org/settings/keys</link>.",
+    "userId": "Gebruikers-ID",
+    "userIdHint": "(numeriek, niet de gebruikersnaam)",
+    "userIdPlaceholder": "bijv. 12345678 (van zotero.org/settings/keys)",
+    "apiKey": "API-sleutel",
+    "apiKeyPlaceholder": "Voer je Zotero-API-sleutel in",
+    "connecting": "Verbinden...",
+    "connect": "Verbinden met Zotero",
+    "zoteroSearchPlaceholder": "Zoek op titel, auteur, jaar...",
+    "allCollections": "Alle collecties",
+    "loading": "Laden...",
+    "itemsFound": {
+      "one": "{count} item gevonden",
+      "other": "{count} items gevonden"
+    },
+    "importAll": "Alle zichtbare importeren",
+    "alreadyAs": "Staat al in je bibliotheek als {key}",
+    "import": "Importeren",
+    "added2": "Toegevoegd",
+    "inLibrary": "In bibliotheek",
+    "page": "{from}–{to} van {total}",
+    "disconnect": "Zotero ontkoppelen"
+  },
+  "anime": {
+    "template": {
+      "scatterDots": {
+        "name": "Verspreide stippen",
+        "desc": "Stippen verspreiden zich vanuit het midden en vormen dan een patroon"
+      },
+      "staggerGrid": {
+        "name": "Golvend raster",
+        "desc": "Raster van vierkanten met een rimpelende, verspringende animatie"
+      },
+      "morphPath": {
+        "name": "Pad-morph",
+        "desc": "Een SVG-pad vervormt tussen twee vormen"
+      },
+      "orbit": {
+        "name": "Baan",
+        "desc": "Elementen draaien om een centraal punt"
+      },
+      "waveBars": {
+        "name": "Golfbalken",
+        "desc": "Verticale balken bewegen in een sinusgolfpatroon"
+      },
+      "particleBurst": {
+        "name": "Deeltjesexplosie",
+        "desc": "Deeltjes spatten naar buiten uiteen en vervagen"
+      },
+      "textScramble": {
+        "name": "Tekst husselen",
+        "desc": "Tekens husselen en vormen dan de tekst"
+      },
+      "breathing": {
+        "name": "Ademhaling",
+        "desc": "Concentrische ringen pulseren in een ademritme"
+      },
+      "cascadeLines": {
+        "name": "Cascadelijnen",
+        "desc": "Horizontale lijnen tekenen zich verspringend in"
+      },
+      "springGrid": {
+        "name": "Veerraster",
+        "desc": "Raster met elastische veerfysica bij aanwijzen"
+      },
+      "pendulum": {
+        "name": "Slinger",
+        "desc": "Zwaaiende slinger met spoor"
+      },
+      "fireworks": {
+        "name": "Vuurwerk",
+        "desc": "Uitbarstingen van gekleurde deeltjes zoals vuurwerk"
+      },
+      "custom": {
+        "name": "Eigen code",
+        "desc": "Schrijf je eigen anime.js-animatie vanaf nul"
+      }
+    },
+    "title": "Anime.js-animatie",
+    "preview": "Anime.js-voorbeeld",
+    "customLabel": "Eigen HTML- en anime.js-code",
+    "refresh": "Voorbeeld vernieuwen",
+    "color1": "Kleur 1",
+    "color2": "Kleur 2",
+    "count": "Aantal",
+    "duration": "Duur (s)",
+    "bg": "Achtergr.",
+    "dark": "Donker",
+    "slate": "Leisteen",
+    "black": "Zwart",
+    "white": "Wit",
+    "editAsCodeTitle": "De code van dit sjabloon naar de eigen editor kopiëren om hem handmatig te bewerken",
+    "editAsCode": "Als code bewerken"
+  },
+  "kinetic": {
+    "template": {
+      "typewriter": {
+        "name": "Typemachine",
+        "desc": "Tekens verschijnen een voor een met een knipperende cursor"
+      },
+      "wordReveal": {
+        "name": "Woord voor woord",
+        "desc": "Woorden vervagen en schuiven een voor een in"
+      },
+      "revolve": {
+        "name": "Draaien",
+        "desc": "3D-rotatie om de Y-as"
+      },
+      "wave": {
+        "name": "Golf",
+        "desc": "Letters golven in een sinusgolf"
+      },
+      "splitFlap": {
+        "name": "Klapbord",
+        "desc": "Klapeffect van een vertrekbord op een vliegveld"
+      },
+      "fadeCascade": {
+        "name": "Vervagende cascade",
+        "desc": "Letters vervagen in met oplopende vertraging"
+      },
+      "circular": {
+        "name": "Cirkelbaan",
+        "desc": "Tekst op een draaiende cirkel"
+      },
+      "glitch": {
+        "name": "Glitch",
+        "desc": "Digitale glitch met gesplitste kleurkanalen"
+      },
+      "bounce": {
+        "name": "Inspringen",
+        "desc": "Letters vallen naar binnen met veerfysica"
+      },
+      "staggerCenter": {
+        "name": "Vanuit het midden",
+        "desc": "Letters spreiden zich uit vanuit het midden"
+      },
+      "custom": {
+        "name": "Eigen code",
+        "desc": "Schrijf je eigen HTML/CSS/JS voor kinetische tekst"
+      }
+    },
+    "title": "Kinetische tekst",
+    "backToTemplate": "Terug naar sjabloon",
+    "editAsCode": "Als code bewerken",
+    "preview": "Voorbeeld kinetische tekst",
+    "customHint": "Volledige HTML/CSS/JS — schrijf je eigen animatie",
+    "refresh": "Voorbeeld vernieuwen",
+    "sizePx": "Grootte (px)",
+    "weight": "Dikte",
+    "duration": "Duur (s)",
+    "bold": "Vet",
+    "italic": "Cursief",
+    "underline": "Onderstrepen",
+    "templateLabel": "Sjabloon"
+  },
+  "three": {
+    "template": {
+      "rotatingCube": {
+        "name": "Draaiende kubus",
+        "desc": "Eenvoudige gekleurde kubus met baanbesturing"
+      },
+      "wireframeSphere": {
+        "name": "Draadmodelbol",
+        "desc": "Icosaëder als draadmodel met gloedeffect"
+      },
+      "particleCloud": {
+        "name": "Deeltjeswolk",
+        "desc": "Duizenden zwevende deeltjes"
+      },
+      "torusKnot": {
+        "name": "Torusknoop",
+        "desc": "Glanzende torusknoop met reflecties"
+      },
+      "wavePlane": {
+        "name": "Golfvlak",
+        "desc": "Geanimeerde sinusgolf die een vlak gaas vervormt"
+      },
+      "galaxy": {
+        "name": "Sterrenstelsel",
+        "desc": "Spiraalstelsel van sterdeeltjes"
+      },
+      "terrain": {
+        "name": "Terrein",
+        "desc": "Procedureel terrein met kleuring naar hoogte"
+      },
+      "instancedSpheres": {
+        "name": "Geïnstantieerde bollen",
+        "desc": "Raster van bollen met golfanimatie"
+      },
+      "custom": {
+        "name": "Eigen code",
+        "desc": "Schrijf je eigen Three.js-scène"
+      }
+    },
+    "title": "Three.js-scène",
+    "preview": "Three.js-voorbeeld",
+    "customLabel": "Eigen Three.js-code (ES-module-imports)",
+    "refresh": "Voorbeeld vernieuwen",
+    "background": "Achtergrond",
+    "transparent": "Transparant",
+    "dark": "Donker",
+    "slate": "Leisteen",
+    "black": "Zwart",
+    "navy": "Marineblauw",
+    "white": "Wit",
+    "speed": "Snelheid",
+    "descHint": "{desc} — sleep om te draaien, scrol om te zoomen",
+    "editAsCodeTitle": "Dit sjabloon naar de eigen editor kopiëren",
+    "editAsCode": "Als code bewerken"
+  },
+  "molecule": {
+    "file": "Bestand",
+    "fetching": "Ophalen…",
+    "adding": "Toevoegen…",
+    "replacing": "Vervangen…",
+    "addTitle": "Molecuul toevoegen",
+    "changeTitle": "Molecuul wijzigen",
+    "lead": "Een 3D-structuur die jij en je publiek kunnen draaien terwijl je presenteert. Hij wordt met de presentatie opgeslagen, dus voor het presenteren is geen internet nodig.",
+    "pdbPlaceholder": "PDB-ID, zoals 1UBQ",
+    "pubchemPlaceholder": "Naam of CID, zoals caffeine of 2519",
+    "pdbLabel": "PDB-ID",
+    "pubchemLabel": "Naam van de verbinding of PubChem-CID",
+    "replace": "Vervangen",
+    "try": "Probeer",
+    "pdbNote": "Eiwitten, nucleïnezuren en hun complexen van rcsb.org, getekend als cartoons met hun liganden.",
+    "pubchemNote": "Kleine moleculen van pubchem.ncbi.nlm.nih.gov, in de 3D-vorm die PubChem ervoor heeft berekend.",
+    "chooseFile": "↑ Kies een structuurbestand",
+    "formats": "PDB, mmCIF, SDF, MOL, MOL2, XYZ, PQR of GRO, tot {size}."
+  },
+  "tikz": {
+    "loadFailed": "De editor kon niet worden geladen: {message}",
+    "didntStart": "De editor is niet gestart. Sluit dit en probeer het opnieuw.",
+    "empty": "Het diagram is leeg. Teken iets, of kies Annuleren.",
+    "discard": "Je wijzigingen in dit diagram verwerpen?",
+    "title": "TikZ-diagram",
+    "hint": "Gebruik $$…$$ voor wiskunde in labels. Opslaan zet het diagram op de dia en bewaart de TikZ-code.",
+    "frame": "TikZ-diagrameditor",
+    "loading": "Editor laden…"
+  },
+  "htmlEmbed": {
+    "label": "HTML-insluiting",
+    "title": "HTML-/D3-insluiting",
+    "content": "Inhoud",
+    "code": "Code",
+    "contentHint": "De woorden en getallen die deze insluiting toont. Toepassen zet ze op de dia.",
+    "codeHint": "D3, gewone HTML of willekeurige JavaScript — wordt weergegeven in een iframe",
+    "fixInCode": "Verbeter het in de code",
+    "previewFrame": "Voorbeeld van de insluiting",
+    "contentNote": "De insluiting leest deze velden uit een JSON-blok in de code, gemarkeerd met <code>{marker}</code>. Al het andere staat op het tabblad Code.",
+    "codeLabel": "Insluitcode"
+  },
+  "embed": {
+    "badJson": "Nog geen geldige JSON: de laatste geldige waarde blijft staan",
+    "onePerLine": "Eén per regel",
+    "row": "Rij",
+    "cellLabel": "{label}, rij {n}",
+    "addCell": "+ toevoegen",
+    "moveUp": "Rij {n} omhoog",
+    "moveUpTitle": "Omhoog",
+    "moveDown": "Rij {n} omlaag",
+    "moveDownTitle": "Omlaag",
+    "removeRow": "Rij {n} verwijderen",
+    "addRow": "+ Rij toevoegen",
+    "onePerLineHint": " · één per regel",
+    "empty": "Het inhoudsblok is leeg."
+  },
+  "plugins": {
+    "status": {
+      "pending": "Wacht op beoordeling",
+      "approved": "Goedgekeurd",
+      "rejected": "Niet goedgekeurd",
+      "revoked": "Ingetrokken"
+    },
+    "title": "Plug-ins",
+    "browse": "Bladeren",
+    "publish": "Publiceren",
+    "browseIntro": "Plug-ins van andere mensen, elk uit een GitHub-repo en beoordeeld voordat ze worden vermeld. De elementen van een geïnstalleerde plug-in staan in het menu Plug-ins. <link>Bekijk ze live in de galerij</link>",
+    "search": "Plug-ins zoeken",
+    "noneListed": "Er staan nog geen communityplug-ins in de lijst. Publiceer er een uit een GitHub-repo.",
+    "noMatch": "Geen plug-ins gevonden.",
+    "installs": {
+      "one": "{count} installatie",
+      "other": "{count} installaties"
+    },
+    "installed": "Geïnstalleerd",
+    "install": "Installeren",
+    "publishIntro": "Publiceer een plug-in uit een openbare GitHub-repo. Een beheerder beoordeelt elke versie voordat anderen hem kunnen installeren. Nog nooit een plug-in gemaakt? Begin met het <link>plug-insjabloon</link>.",
+    "needs": "Wat de repo bij de tag nodig heeft",
+    "need1": "<code>parallax-plugin.json</code> in de hoofdmap, met als <code>version</code> die van de tag (tag <code>v1.2.0</code> of <code>1.2.0</code>)",
+    "need2": "De gebouwde plug-in gecommit in <code>dist/</code>: de <code>sandbox</code>-pagina, één zelfstandig HTML-bestand, in totaal hoogstens 2 MB",
+    "need3": "Een <code>id</code> zoals <code>io.github.you.plugin</code>, een <code>license</code>, en elementtypen onder <code>contributes.elementTypes</code>",
+    "need4": "Geen <code>main</code>: een communityplug-in draait alleen in zijn sandbox",
+    "need5": "Elke host waarvan hij laadt of waarnaar hij verstuurt, als <code>network:host</code> in <code>permissions</code>; andere kan hij niet bereiken",
+    "repo": "GitHub-repo",
+    "lookUp": "Opzoeken",
+    "noTags": "Deze repo heeft nog geen versietags. Tag een commit met <code>v1.0.0</code> en zoek hem opnieuw op.",
+    "version": "Versie",
+    "importing": "Importeren…",
+    "importTag": "{tag} importeren",
+    "import": "Importeren",
+    "imported": "{name} {version} geïmporteerd. Hij wacht op beoordeling.",
+    "yourImports": "Jouw imports",
+    "noneYet": "Nog geen."
+  }
+}

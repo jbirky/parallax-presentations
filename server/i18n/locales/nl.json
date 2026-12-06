@@ -1,0 +1,457 @@
+{
+  "_review": [
+    "*"
+  ],
+  "email": {
+    "signIn": {
+      "subject": "{code} is je inlogcode voor Parallax",
+      "body": "Je code om in te loggen bij Parallax is {code}.",
+      "expires": "De code werkt 10 minuten. Heb je niet geprobeerd in te loggen, dan kun je deze e-mail negeren: niemand komt binnen zonder de code."
+    },
+    "verify": {
+      "subject": "{code} is je verificatiecode voor Parallax",
+      "body": "Je code om dit adres aan je Parallax-account toe te voegen is {code}.",
+      "expires": "De code werkt {minutes} minuten. Heb je er niet om gevraagd, dan kun je deze e-mail negeren: zonder de code verandert er niets."
+    },
+    "deletion": {
+      "subject": "Je Parallax-account wordt verwijderd",
+      "body": "Je hebt gevraagd je Parallax-account te verwijderen. Het account en alles erin wordt verwijderd op {day}.",
+      "keep": "Van gedachten veranderd? Log voor die datum in op {url} en kies Mijn account behouden.",
+      "download": "Tot die datum kun je nog alles downloaden via Je gegevens in het accountmenu."
+    },
+    "teamInvite": {
+      "invitedBy": "{name} nodigt je uit",
+      "invited": "Je bent uitgenodigd",
+      "subject": "{who} voor {team} op Parallax",
+      "lead": "{who} voor {team} op Parallax.",
+      "heading": "{who} voor {team}",
+      "roles": {
+        "admin": "Als beheerder kun je de presentaties van het team maken en bewerken, mensen uitnodigen en het team beheren.",
+        "member": "Als lid kun je de presentaties van het team maken en bewerken.",
+        "viewer": "Als kijker kun je de presentaties van het team bekijken zonder ze te wijzigen."
+      },
+      "until": " tot {day}",
+      "forWhom": "De link werkt alleen voor {email}{until}. Log in of maak een gratis account aan met dat adres om de uitnodiging te accepteren.",
+      "ignore": "Had je dit niet verwacht, dan kun je het negeren: er gebeurt niets tenzij je de link opent.",
+      "joinText": "Word lid van het team: {url}",
+      "joinButton": "Lid worden van {team}",
+      "orOpen": "Of open deze link:"
+    }
+  },
+  "site": {
+    "tagline": "Interactieve dia's voor complexe concepten",
+    "description": "Parallax is een dia-editor die in je browser draait. Zet live grafieken, natuurkundige diagrammen en schakelschema's, vergelijkingen en 3D-moleculen op een dia, en beweeg ze terwijl je presenteert. Gratis om te beginnen, open source.",
+    "chrome": {
+      "main": "Hoofdmenu",
+      "home": "Parallax-startpagina",
+      "beta": "Bèta",
+      "signIn": "Inloggen",
+      "sections": "Secties",
+      "templates": "Sjablonen",
+      "plugins": "Plug-ins",
+      "tutorials": "Tutorials",
+      "install": "Installeren",
+      "docs": "Documentatie",
+      "support": "Support",
+      "allExamples": "Alle voorbeelden",
+      "toDark": "Naar donker thema",
+      "toLight": "Naar licht thema",
+      "license": "© 2026 Parallax Presentations LLC. Gelicentieerd onder AGPL-3.0.",
+      "supportLine": "Support:",
+      "help": "Help",
+      "privacy": "Privacy",
+      "sectionLinks": {
+        "features": "Functies",
+        "examples": "Voorbeelden",
+        "compare": "Vergeleken met andere tools",
+        "workflow": "Hoe het werkt",
+        "ai": "AI-agents",
+        "start": "Aanmelden, zelf hosten of downloaden"
+      }
+    },
+    "example": {
+      "title": "{title} · Parallax-voorbeelden",
+      "description": "{desc} Een live Parallax-presentatie.",
+      "descriptionBare": "{title}, een live Parallax-presentatie.",
+      "thumbAlt": "De eerste dia van {title}",
+      "frameTitle": "{title}, een live Parallax-presentatie",
+      "openEditor": "Openen in de editor",
+      "openEditorNote": "Opent een kopie die je kunt aanpassen, zonder account. Die blijft bestaan tot je het tabblad sluit.",
+      "makeOwn": "Maak je eigen met Parallax",
+      "hint": "Een live presentatie, zoals die wordt gepresenteerd. Klik op de dia en druk op <kbd>→</kbd> om erdoorheen te stappen en op <kbd>←</kbd> om terug te gaan.",
+      "more": "Meer voorbeelden"
+    },
+    "template": {
+      "title": "{title} · Parallax-sjablonen",
+      "description": "{desc} Een Parallax-sjabloon om te kopiëren en je eigen te maken.",
+      "descriptionBare": "{title}, een Parallax-sjabloon om te kopiëren en je eigen te maken.",
+      "label": "Sjabloon",
+      "back": "← Terug",
+      "next": "Volgende →",
+      "hint": "Terug en Volgende stappen door de opbouw van elke dia, net als <kbd>←</kbd> en <kbd>→</kbd>. Kies hieronder een dia om ernaartoe te springen.",
+      "slides": "Dia's",
+      "slideLabel": "Dia {n}: {title}",
+      "showSlide": "Dia {n} tonen",
+      "use": "Dit sjabloon gebruiken",
+      "copyNote": "Een kopie van alle {count} dia's komt bij je presentaties, om naar wens aan te passen. Het sjabloon zelf blijft zoals het is.",
+      "signInNote": "Je logt eerst in of meldt je aan als je dat nog niet hebt gedaan.",
+      "tryGuest": "Probeer het zonder account",
+      "theme": "Thema",
+      "themeSr": " (thema)",
+      "ownTheme": ", een eigen thema van de presentatie, op basis van {base}",
+      "ownColors": ", met eigen kleuren",
+      "ownSheet": " en een eigen stylesheet",
+      "textFont": "Lettertype tekst",
+      "headingFont": "Lettertype koppen",
+      "stylesheet": "De stylesheet",
+      "contents": "Wat erin zit",
+      "bySlide": "Dia voor dia",
+      "more": "Meer sjablonen",
+      "colors": {
+        "background": "Achtergrond",
+        "text": "Tekst",
+        "heading": "Koppen",
+        "link": "Links",
+        "accent": "Accent"
+      },
+      "sizes": {
+        "bodySize": "Hoofdtekst",
+        "h1Size": "Kop 1",
+        "h2Size": "Kop 2, diatitels",
+        "h3Size": "Kop 3"
+      },
+      "layouts": {
+        "title": "Titeldia",
+        "title-content": "Titel en inhoud",
+        "two-column": "Twee kolommen",
+        "image-text": "Afbeelding + tekst",
+        "section-header": "Sectiekop",
+        "three-column": "Drie kolommen",
+        "comparison": "Vergelijking",
+        "big-number": "Groot getal",
+        "system-axial": "Axiaal",
+        "system-bilateral": "Bilateraal",
+        "system-grid": "Rastersysteem",
+        "system-modular": "Modulair",
+        "system-transitional": "Transitioneel",
+        "system-radial": "Radiaal"
+      },
+      "kinds": {
+        "text": {
+          "one": "Tekstvak",
+          "other": "{count} tekstvakken"
+        },
+        "shape": {
+          "one": "Vorm",
+          "other": "{count} vormen"
+        },
+        "image": {
+          "one": "Afbeelding",
+          "other": "{count} afbeeldingen"
+        },
+        "graph": {
+          "one": "Grafiek",
+          "other": "{count} grafieken"
+        },
+        "equation": {
+          "one": "Vergelijking",
+          "other": "{count} vergelijkingen"
+        },
+        "code": {
+          "one": "Codeblok",
+          "other": "{count} codeblokken"
+        },
+        "table": {
+          "one": "Tabel",
+          "other": "{count} tabellen"
+        },
+        "latex": {
+          "one": "LaTeX-blok",
+          "other": "{count} LaTeX-blokken"
+        },
+        "tikz": {
+          "one": "TikZ-diagram",
+          "other": "{count} TikZ-diagrammen"
+        },
+        "html": {
+          "one": "HTML-insluiting",
+          "other": "{count} HTML-insluitingen"
+        },
+        "video": {
+          "one": "Video",
+          "other": "{count} video's"
+        },
+        "audio": {
+          "one": "Audiofragment",
+          "other": "{count} audiofragmenten"
+        },
+        "molecule": {
+          "one": "Molecuul",
+          "other": "{count} moleculen"
+        },
+        "model": {
+          "one": "3D-model",
+          "other": "{count} 3D-modellen"
+        },
+        "feynman": {
+          "one": "Feynmandiagram",
+          "other": "{count} Feynmandiagrammen"
+        },
+        "circuit": {
+          "one": "Schakeling",
+          "other": "{count} schakelingen"
+        },
+        "logic": {
+          "one": "Logisch schema",
+          "other": "{count} logische schema's"
+        },
+        "freebody": {
+          "one": "Vrijlichaamsdiagram",
+          "other": "{count} vrijlichaamsdiagrammen"
+        },
+        "venn": {
+          "one": "Venndiagram",
+          "other": "{count} Venndiagrammen"
+        },
+        "timing": {
+          "one": "Timingdiagram",
+          "other": "{count} timingdiagrammen"
+        },
+        "gantt": {
+          "one": "Gantt-diagram",
+          "other": "{count} Gantt-diagrammen"
+        },
+        "chart": {
+          "one": "Diagram",
+          "other": "{count} diagrammen"
+        },
+        "music": {
+          "one": "Partituur",
+          "other": "{count} partituren"
+        },
+        "imageviewer": {
+          "one": "Afbeeldingsviewer",
+          "other": "{count} afbeeldingsviewers"
+        },
+        "raydiagram": {
+          "one": "Stralengang",
+          "other": "{count} stralengangen"
+        },
+        "geometry": {
+          "one": "Meetkundige constructie",
+          "other": "{count} meetkundige constructies"
+        },
+        "periodic": {
+          "one": "Periodiek systeem",
+          "other": "{count} periodieke systemen"
+        },
+        "poll": {
+          "one": "Peiling",
+          "other": "{count} peilingen"
+        },
+        "harmonics": {
+          "one": "Bolfunctie",
+          "other": "{count} bolfuncties"
+        },
+        "timeline": {
+          "one": "Tijdlijn",
+          "other": "{count} tijdlijnen"
+        },
+        "text3d": {
+          "one": "3D-tekst",
+          "other": "{count} 3D-teksten"
+        },
+        "textpath": {
+          "one": "Tekst op een pad",
+          "other": "{count} teksten op paden"
+        },
+        "drawing": {
+          "one": "Tekening",
+          "other": "{count} tekeningen"
+        },
+        "icon": {
+          "one": "Pictogram",
+          "other": "{count} pictogrammen"
+        },
+        "callout": {
+          "one": "Toelichting",
+          "other": "{count} toelichtingen"
+        },
+        "markdown": {
+          "one": "Markdown-blok",
+          "other": "{count} Markdown-blokken"
+        },
+        "p5": {
+          "one": "p5.js-schets",
+          "other": "{count} p5.js-schetsen"
+        },
+        "plugin": {
+          "one": "Plug-in",
+          "other": "{count} plug-ins"
+        },
+        "element": {
+          "one": "Element",
+          "other": "{count} elementen"
+        }
+      }
+    },
+    "plugins": {
+      "title": "Plug-ins · Parallax",
+      "label": "Plug-ins",
+      "heading": "Plug-ins voor Parallax",
+      "description": "Dia-elementen gemaakt door mensen die Parallax gebruiken: grafieken, simulaties en diagrammen, elk uit een GitHub-repo en beoordeeld voordat het hier verschijnt.",
+      "search": "Plug-ins zoeken",
+      "sortBy": "Sorteren op",
+      "sort": {
+        "installs": "Meest geïnstalleerd",
+        "new": "Nieuwste",
+        "updated": "Recent bijgewerkt"
+      },
+      "category": "Categorie",
+      "all": "Alle",
+      "none": "Geen plug-ins gevonden.",
+      "empty": "Er staan nog geen plug-ins in de lijst.",
+      "installs": {
+        "one": "1 installatie",
+        "other": "{count} installaties"
+      },
+      "categories": {
+        "math": "Wiskunde",
+        "physics": "Natuurkunde",
+        "chemistry": "Scheikunde",
+        "biology": "Biologie",
+        "astronomy": "Sterrenkunde",
+        "data": "Data",
+        "computer science": "Informatica",
+        "teaching": "Onderwijs",
+        "other": "Overig"
+      },
+      "publish": {
+        "title": "Maak je eigen plug-in",
+        "intro": "Een plug-in is een openbare GitHub-repo met één webpagina, het element, en een manifest dat het beschrijft. Het <link>plug-insjabloon</link> is bedoeld om te kopiëren: het bevat een werkend voorbeeld, een slinger, met een build, tests en een controle van de regels die Parallax toepast.",
+        "useTemplate": "Sjabloon gebruiken",
+        "fork": "Forken",
+        "copy": "<strong>Kopieer het sjabloon.</strong> Kies Sjabloon gebruiken, log zo nodig in bij GitHub en geef de nieuwe repo de naam van je plug-in, zoals <code>parallax-orbits</code>. Bij de eerste push geeft een GitHub Action de plug-in de naam van de repo: de id wordt <code>{pluginId}</code> en de naam Orbits. Wil je liever forken, kies dan Fork en voer daarna één keer <code>npm run setup</code> uit in je kopie, want een fork voert de Action niet uit. Het sjabloon gebruiken is eenvoudiger: je plug-in krijgt dan een eigen geschiedenis.",
+        "make": "<strong>Maak het je eigen.</strong> Clone je repo en vervang de slinger in <code>src/</code> door je eigen element. Je hebt Node 18 of nieuwer nodig, en verder niets:",
+        "build": "schrijft de pagina van de plug-in naar dist/",
+        "test": "de tests van het voorbeeld, en of dist/ overeenkomt met src/",
+        "check": "de regels die Parallax bij het importeren toepast",
+        "try": "Om het element buiten Parallax te proberen, open je <code>dist/sandbox.html</code> in een browser. De handleiding <link>Plug-ins schrijven</link> behandelt het manifest, de pagina en wat die kan bereiken.",
+        "tag": "<strong>Tag een versie.</strong> Zet dezelfde versie in <code>parallax-plugin.json</code> en <code>package.json</code>, commit en push er een tag voor:",
+        "publish": "<strong>Publiceer hem.</strong> Open in de editor Plug-ins › Plug-ins bekijken… › Publiceren, plak het adres van je repo en kies de tag. Een beheerder beoordeelt elke versie, die na goedkeuring hier verschijnt. Latere versies worden vanzelf gevonden: Parallax zoekt elke nacht naar nieuwe versietags."
+      },
+      "page": {
+        "title": "{name} · Parallax-plug-ins",
+        "allPlugins": "← Alle plug-ins",
+        "version": "Versie {version}",
+        "install": "Installeren in Parallax",
+        "installNote": "Het element staat daarna in het menu Plug-ins van de editor.",
+        "frameTitle": "{name}, live",
+        "hint": "Live op een nieuwe dia, met de instellingen waarmee een nieuw element begint.",
+        "noReadme": "Deze plug-in heeft geen README.",
+        "details": "Details",
+        "versions": "Versies",
+        "noSites": "Geen andere sites",
+        "facts": {
+          "version": "Versie",
+          "updated": "Bijgewerkt",
+          "listed": "Vermeld",
+          "installs": "Installaties",
+          "license": "Licentie",
+          "elements": "Elementen",
+          "reaches": "Bereikt",
+          "source": "Bron",
+          "homepage": "Website"
+        }
+      }
+    },
+    "support": {
+      "title": "Help en support · Parallax",
+      "description": "Vind antwoorden in de Parallax-documentatie, meld een probleem of mail support."
+    }
+  },
+  "join": {
+    "title": "Deelnemen · Parallax",
+    "noscript": "Voor het beantwoorden van vragen is JavaScript nodig.",
+    "footer": "Antwoorden zijn anoniem en worden na 30 dagen verwijderd.",
+    "privacy": "Privacy",
+    "language": "Taal",
+    "reconnecting": "Opnieuw verbinden…",
+    "joining": "Deelnemen…",
+    "noSession": "Geen livesessie heeft de code {code}.",
+    "badCode": "Een code heeft zes letters en cijfers.",
+    "enterCode": "Voer de code op het scherm in",
+    "join": "Deelnemen",
+    "joinTitle": "Deelnemen aan een presentatie",
+    "votingClosed": "De stemming is <c>gesloten</c>.",
+    "marketClosed": "Markt <c>gesloten</c>.",
+    "answers": "Antwoorden: {n}.",
+    "answersMedian": "Antwoorden: {n}, mediaan {median}.",
+    "answersAverage": "Antwoorden: {n}, gemiddeld {average}.",
+    "loadFailed": "Laden mislukt. Probeer het opnieuw.",
+    "sendFailed": "Versturen mislukt. Probeer het opnieuw.",
+    "findingPart": "Je rol wordt bepaald…",
+    "buyer": "Je bent koper",
+    "seller": "Je bent verkoper",
+    "buyerValue": "Eén eenheid is {amount} waard voor jou.",
+    "sellerCost": "Eén eenheid maken kost je {amount}.",
+    "buyerAsk": "Het meeste dat je betaalt (tot {amount})",
+    "sellerAsk": "Het minste waarvoor je verkoopt ({amount} of meer)",
+    "makeOffer": "Bod doen",
+    "setPrice": "Prijs vaststellen",
+    "change": "Wijzigen",
+    "offerAtMost": "Bied hoogstens {amount}.",
+    "askAtLeast": "Vraag minstens {amount}.",
+    "offerIn": "Je bod is binnen: {amount}. Je kunt het wijzigen tot de markt sluit.",
+    "priceIn": "Je prijs is binnen: {amount}. Je kunt hem wijzigen tot de markt sluit.",
+    "noTrades": "Geen handel: geen bod kwam bij een prijs uit.",
+    "priceWas": "De prijs was {amount}.",
+    "didntSend": "Je hebt er geen verstuurd.",
+    "bought": "Je hebt gekocht en {amount} verdiend.",
+    "sold": "Je hebt verkocht en {amount} verdiend.",
+    "noTrade": "Deze keer geen handel voor jou.",
+    "fairPrice": "Met de echte waarden en kosten zou de prijs {amount} zijn.",
+    "askPlaceholder": "Stel een vraag",
+    "yourQuestion": "Je vraag",
+    "ask": "Vragen",
+    "typeQuestion": "Typ eerst een vraag.",
+    "sentPending": "Verstuurd. Hij verschijnt zodra de presentator hem goedkeurt.",
+    "sent": "Verstuurd.",
+    "unvote": "Je stem intrekken voor: {text}",
+    "upvote": "Stemmen op: {text}",
+    "answered": "✓ Beantwoord",
+    "waitingApproval": "Wacht op goedkeuring",
+    "noQuestions": "Nog geen vragen.",
+    "follow": "De dia’s volgen",
+    "youreIn": "Je doet mee",
+    "nextQuestion": "De volgende vraag verschijnt hier.",
+    "correct": "✓ Juist",
+    "pressSend": "Tik op Antwoord versturen als je klaar bent.",
+    "sendAnswer": "Antwoord versturen",
+    "changeAnswer": "Antwoord wijzigen",
+    "pickAll": "Kies alles wat van toepassing is.",
+    "answerIn": "Je antwoord is binnen. Je kunt het wijzigen tot de stemming sluit.",
+    "answerInValue": "Je antwoord is binnen: {value}. Je kunt het wijzigen tot de stemming sluit.",
+    "right": "Goed zo.",
+    "notThisTime": "Deze keer niet.",
+    "numberHint": "Een getal van {min} tot {max}.",
+    "numberPlease": "Een getal van {min} tot {max}, graag.",
+    "yourAnswer": "Je antwoord",
+    "youSaid": "Je zei {value}.",
+    "answerIs": "Het antwoord is {value}.",
+    "exactly": "Precies goed.",
+    "offBy": "Je zei {value}, {off} ernaast.",
+    "rateHint": "Geef een cijfer van {min} tot {max}.",
+    "aWord": "Een woord of korte zin",
+    "anotherWord": "Nog een, als je wilt",
+    "wordN": "Woord {n}",
+    "send": "Versturen",
+    "typeWord": "Typ eerst een woord.",
+    "askOne": "Stuur één woord of korte zin.",
+    "askUpTo": "Stuur tot {n} woorden of korte zinnen.",
+    "sentWords": "Verstuurd: {words}. Je kunt je antwoord wijzigen tot de stemming sluit.",
+    "sending": "Versturen…",
+    "ended": "Deze sessie is afgelopen",
+    "thanks": "Bedankt voor het meedoen."
+  }
+}

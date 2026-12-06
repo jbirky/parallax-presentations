@@ -1,0 +1,33 @@
+{
+  "_review": ["*"],
+  "unlimited": "Неограниченное число презентаций",
+  "max": {
+    "one": "До {count} презентации",
+    "few": "До {count} презентаций",
+    "many": "До {count} презентаций",
+    "other": "До {count} презентации"
+  },
+  "storage": "Хранилище {size}",
+  "filesUpTo": "Файлы до {size} каждый",
+  "percentOff": "Скидка {percent}%",
+  "amountOff": "Скидка {amount}",
+  "forMonths": {
+    "one": "{amount} на {count} месяц",
+    "few": "{amount} на {count} месяца",
+    "many": "{amount} на {count} месяцев",
+    "other": "{amount} на {count} месяца"
+  },
+  "firstTime": "{amount} в первый раз",
+  "by": {
+    "month": "помесячно",
+    "year": "за год"
+  },
+  "per": {
+    "month": "{amount} в месяц",
+    "year": "{amount} в год"
+  },
+  "perSeat": {
+    "month": "{amount} за место в месяц",
+    "year": "{amount} за место в год"
+  }
+}

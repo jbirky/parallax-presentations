@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A figure kept as it is: the pieces it's cut into (splitSvg.js, splitPdf.js)
 // as image elements stacked on the slide in one group, each layer's hidden

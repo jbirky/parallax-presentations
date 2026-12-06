@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The editor's menu bar (File, Edit, View, Insert, Format, Slide, Tools,
 // Help), as in Google Slides, and the box that searches it (Alt+/).
@@ -17,6 +17,7 @@ import { createPortal } from 'react-dom'
 import { ChevronRight, Search } from 'lucide-react'
 import { menuItems } from './ContextMenu'
 import { keyLabel } from '../utils/shortcuts'
+import { useT } from '../i18n'
 
 const isPick = item => item && item !== '-' && !item.disabled
 
@@ -87,7 +88,8 @@ function Flyout({ label, children }) {
   )
 }
 
-export default function MenuBar({ menus, label = 'Menu bar' }) {
+export default function MenuBar({ menus, label }) {
+  const t = useT()
   const list = menus.filter(Boolean)
   // The open menu's index, and the item highlighted at each level: the last
   // level's submenu is open when the level after it is there (-1: none yet)
@@ -197,7 +199,7 @@ export default function MenuBar({ menus, label = 'Menu bar' }) {
   })
 
   return (
-    <div ref={barRef} className="menu-bar" role="menubar" aria-label={label}>
+    <div ref={barRef} className="menu-bar" role="menubar" aria-label={label ?? t('toolbar.menuBar.label')}>
       {list.map((menu, i) => (
         <div key={menu.key} style={{ position: 'relative' }}>
           <button
@@ -259,6 +261,7 @@ export function MenuSearch({ menus, onClose }) {
   const commands = useMemo(() => menuCommands(menus), [menus])
   const found = searchCommands(commands, query).slice(0, 12)
   const run = c => { if (!c || c.disabled) return; onClose(); c.action() }
+  const t = useT()
 
   useEffect(() => {
     const onKey = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onClose() } }
@@ -268,7 +271,7 @@ export function MenuSearch({ menus, onClose }) {
 
   return createPortal(
     <div className="modal-overlay" onMouseDown={onClose} style={{ alignItems: 'flex-start', paddingTop: '12vh' }}>
-      <div className="menu-search" role="dialog" aria-label="Search the menus" onMouseDown={e => e.stopPropagation()}>
+      <div className="menu-search" role="dialog" aria-label={t('toolbar.menuSearch.label')} onMouseDown={e => e.stopPropagation()}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 12px', borderBottom: '1px solid var(--border)' }}>
           <Search size={15} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
           <input
@@ -280,15 +283,15 @@ export function MenuSearch({ menus, onClose }) {
               else if (e.key === 'ArrowUp') { e.preventDefault(); setAt(i => Math.max(0, i - 1)) }
               else if (e.key === 'Enter') { e.preventDefault(); run(found[at]) }
             }}
-            placeholder="Search the menus, e.g. molecule, background, export"
-            aria-label="Search the menus"
+            placeholder={t('toolbar.menuSearch.placeholder')}
+            aria-label={t('toolbar.menuSearch.label')}
             role="combobox"
             aria-expanded={found.length > 0}
             aria-controls="menu-search-results"
             style={{ flex: 1, background: 'none', border: 'none', outline: 'none', color: 'var(--text-primary)', fontSize: 14 }}
           />
         </div>
-        <div id="menu-search-results" role="listbox" aria-label="Commands" style={{ maxHeight: '50vh', overflowY: 'auto', padding: 4 }}>
+        <div id="menu-search-results" role="listbox" aria-label={t('toolbar.menuSearch.commands')} style={{ maxHeight: '50vh', overflowY: 'auto', padding: 4 }}>
           {found.map((c, i) => (
             <button key={`${c.trail.join('/')}/${c.label}`} type="button" role="option" aria-selected={i === at} disabled={c.disabled}
               className={i === at ? 'active' : undefined}
@@ -300,7 +303,7 @@ export function MenuSearch({ menus, onClose }) {
               {c.shortcut && <span className="menu-shortcut">{keyLabel(c.shortcut)}</span>}
             </button>
           ))}
-          {query.trim() && !found.length && <div style={{ padding: '10px 12px', fontSize: 13, color: 'var(--text-muted)' }}>Nothing in the menus matches “{query.trim()}”.</div>}
+          {query.trim() && !found.length && <div style={{ padding: '10px 12px', fontSize: 13, color: 'var(--text-muted)' }}>{t('toolbar.menuSearch.noMatch', { query: query.trim() })}</div>}
         </div>
       </div>
     </div>,

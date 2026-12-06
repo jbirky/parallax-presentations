@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 import { useState, useEffect, useRef } from 'react'
 import { Upload, Trash2, Link, Unlink, ChevronDown, ChevronRight, Database, Table2, X, Check, Search, RefreshCw, Globe, Telescope, Plus, Users } from 'lucide-react'
 import { api } from '../utils/api'
+import { useI18n } from '../i18n'
 import { LiveSourceForm, SourceTab, VersionsTab, TransformsTab, RowsTable, scheduleLabel, relativeTime } from './LiveDatasets'
 
 const TYPE_COLORS = {
@@ -23,15 +24,16 @@ function formatBytes(bytes) {
 }
 
 function SchemaTable({ columns }) {
+  const { t } = useI18n()
   if (!columns || !columns.length) return null
   return (
     <div style={{ overflowX: 'auto', marginTop: 8 }}>
       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11 }}>
         <thead>
           <tr style={{ borderBottom: '1px solid var(--border)' }}>
-            <th style={{ textAlign: 'left', padding: '4px 8px', color: 'var(--text-muted)', fontWeight: 500 }}>Column</th>
-            <th style={{ textAlign: 'left', padding: '4px 8px', color: 'var(--text-muted)', fontWeight: 500 }}>Type</th>
-            <th style={{ textAlign: 'left', padding: '4px 8px', color: 'var(--text-muted)', fontWeight: 500 }}>Sample</th>
+            <th style={{ textAlign: 'left', padding: '4px 8px', color: 'var(--text-muted)', fontWeight: 500 }}>{t('graphs.datasets.column')}</th>
+            <th style={{ textAlign: 'left', padding: '4px 8px', color: 'var(--text-muted)', fontWeight: 500 }}>{t('graphs.datasets.type')}</th>
+            <th style={{ textAlign: 'left', padding: '4px 8px', color: 'var(--text-muted)', fontWeight: 500 }}>{t('graphs.datasets.sample')}</th>
           </tr>
         </thead>
         <tbody>
@@ -57,6 +59,7 @@ function SchemaTable({ columns }) {
 // The first rows a deck's slides get: through the deck when the dataset is
 // linked to it, so a pinned version shows as the slides see it
 function DataPreview({ ds, presentationId, linked, pinnedVersionId }) {
+  const { t } = useI18n()
   const [data, setData] = useState(null)
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -75,9 +78,9 @@ function DataPreview({ ds, presentationId, linked, pinnedVersionId }) {
     return () => { live = false }
   }, [ds.id, ds.updatedAt, presentationId, linked, pinnedVersionId])
 
-  if (loading) return <div style={{ textAlign: 'center', padding: 16, color: 'var(--text-muted)', fontSize: 12 }}>Loading preview...</div>
+  if (loading) return <div style={{ textAlign: 'center', padding: 16, color: 'var(--text-muted)', fontSize: 12 }}>{t('graphs.datasets.loadingPreview')}</div>
   if (error) return <div style={{ padding: '8px 12px', borderRadius: 6, fontSize: 12, background: 'rgba(239,68,68,0.12)', color: '#ef4444' }}>{error}</div>
-  if (!data || !data.columns) return <div style={{ textAlign: 'center', padding: 16, color: 'var(--text-muted)', fontSize: 12 }}>No data</div>
+  if (!data || !data.columns) return <div style={{ textAlign: 'center', padding: 16, color: 'var(--text-muted)', fontSize: 12 }}>{t('graphs.datasets.noData')}</div>
   return <RowsTable columns={data.columns} total={data.totalRows} />
 }
 
@@ -93,6 +96,7 @@ const tabButton = active => ({
 const TEAM_ADDERS = ['owner', 'admin', 'member']
 
 export default function DatasetPanel({ presentationId, onClose, team = null }) {
+  const { t, locale } = useI18n()
   const [datasets, setDatasets] = useState([])
   const [linkedIds, setLinkedIds] = useState(new Set())
   const [pins, setPins] = useState({})
@@ -150,11 +154,11 @@ export default function DatasetPanel({ presentationId, onClose, team = null }) {
       const ds = await api.uploadDataset(file)
       if (presentationId) {
         const linked = await api.linkDataset(presentationId, ds.id)
-        if (linked?.movedToTeam) setTeamNote(`“${ds.name}” is the team’s now, for everyone in the team to use.`)
+        if (linked?.movedToTeam) setTeamNote(t('graphs.datasets.teamsNow', { name: ds.name }))
       }
       await refresh()
     } catch (err) {
-      setUploadError(err.message || 'Upload failed')
+      setUploadError(err.message || t('graphs.datasets.uploadFailed'))
     }
     setUploading(false)
     e.target.value = ''
@@ -167,7 +171,7 @@ export default function DatasetPanel({ presentationId, onClose, team = null }) {
       setLinkedIds(prev => new Set([...prev, datasetId]))
       if (linked?.movedToTeam) {
         const ds = datasets.find(d => d.id === datasetId)
-        setTeamNote(`“${ds?.name || 'The dataset'}” is the team’s now, for everyone in the team to use.`)
+        setTeamNote(t('graphs.datasets.teamsNow', { name: ds?.name || t('graphs.datasets.theDataset') }))
         await refresh()
       }
     } catch (err) {
@@ -176,10 +180,10 @@ export default function DatasetPanel({ presentationId, onClose, team = null }) {
   }
 
   async function handleGive(ds) {
-    if (!window.confirm(`Give “${ds.name}” to the team? Everyone in the team can then use it, and it counts against the team’s storage instead of yours.`)) return
+    if (!window.confirm(t('graphs.datasets.giveConfirm', { name: ds.name }))) return
     try {
       await api.shareDatasetWithTeam(ds.id, teamId)
-      setTeamNote(`“${ds.name}” is the team’s now, for everyone in the team to use.`)
+      setTeamNote(t('graphs.datasets.teamsNow', { name: ds.name }))
       await refresh()
       loadSources()
     } catch (err) {
@@ -215,7 +219,7 @@ export default function DatasetPanel({ presentationId, onClose, team = null }) {
     try {
       const result = await api.refreshDataset(ds.id)
       replace(result.dataset)
-      setNotes(n => ({ ...n, [ds.id]: result.outcome === 'changed' ? 'New data: saved as a new version.' : result.outcome === 'unchanged' ? 'No change since the last fetch.' : null }))
+      setNotes(n => ({ ...n, [ds.id]: result.outcome === 'changed' ? t('graphs.datasets.refreshChanged') : result.outcome === 'unchanged' ? t('graphs.datasets.refreshUnchanged') : null }))
     } catch (err) {
       setNotes(n => ({ ...n, [ds.id]: err.message }))
       await refresh()
@@ -242,7 +246,7 @@ export default function DatasetPanel({ presentationId, onClose, team = null }) {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 20px', borderBottom: '1px solid var(--border)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <Database size={16} style={{ color: 'var(--accent)' }} />
-            <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary)' }}>Datasets</span>
+            <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary)' }}>{t('graphs.datasets.title')}</span>
             <span style={{ fontSize: 11, color: 'var(--text-muted)', background: 'var(--bg-hover)', padding: '2px 8px', borderRadius: 10 }}>
               {datasets.length}
             </span>
@@ -253,7 +257,7 @@ export default function DatasetPanel({ presentationId, onClose, team = null }) {
                 <Search size={13} style={{ position: 'absolute', left: 8, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
                 <input
                   type="text"
-                  placeholder="Search datasets..."
+                  placeholder={t('graphs.datasets.search')}
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   style={{ background: 'var(--bg-hover)', border: '1px solid var(--border)', color: 'var(--text-primary)', padding: '5px 8px 5px 28px', borderRadius: 6, fontSize: 12, width: 180 }}
@@ -270,14 +274,14 @@ export default function DatasetPanel({ presentationId, onClose, team = null }) {
                   style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 14px', background: 'var(--accent)', color: '#fff', border: 'none', borderRadius: 6, fontSize: 12, cursor: 'pointer', fontWeight: 500, opacity: uploading ? 0.6 : 1 }}
                 >
                   <Plus size={13} />
-                  {uploading ? 'Uploading...' : 'Add'}
+                  {uploading ? t('graphs.datasets.uploading') : t('common.add')}
                   <ChevronDown size={12} />
                 </button>
                 {addMenu && (
                   <div role="menu" style={{ position: 'absolute', right: 0, top: 'calc(100% + 4px)', zIndex: 2, background: 'var(--bg-card, #1a1a2e)', border: '1px solid var(--border)', borderRadius: 8, padding: 4, width: 200, boxShadow: '0 8px 24px rgba(0,0,0,0.4)' }}>
-                    <button role="menuitem" style={menuItem} onClick={() => { setAddMenu(false); fileInputRef.current?.click() }}><Upload size={13} /> Upload a file</button>
-                    <button role="menuitem" style={menuItem} onClick={() => openForm('url')}><Globe size={13} /> From a URL</button>
-                    <button role="menuitem" style={menuItem} onClick={() => openForm('tap')}><Telescope size={13} /> From a TAP query</button>
+                    <button role="menuitem" style={menuItem} onClick={() => { setAddMenu(false); fileInputRef.current?.click() }}><Upload size={13} /> {t('graphs.datasets.uploadFile')}</button>
+                    <button role="menuitem" style={menuItem} onClick={() => openForm('url')}><Globe size={13} /> {t('graphs.datasets.fromUrl')}</button>
+                    <button role="menuitem" style={menuItem} onClick={() => openForm('tap')}><Telescope size={13} /> {t('graphs.datasets.fromTap')}</button>
                   </div>
                 )}
               </div>
@@ -288,11 +292,11 @@ export default function DatasetPanel({ presentationId, onClose, team = null }) {
                 style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 14px', background: 'var(--accent)', color: '#fff', border: 'none', borderRadius: 6, fontSize: 12, cursor: 'pointer', fontWeight: 500, opacity: uploading ? 0.6 : 1 }}
               >
                 <Upload size={13} />
-                {uploading ? 'Uploading...' : 'Upload'}
+                {uploading ? t('graphs.datasets.uploading') : t('common.upload')}
               </button>
             )}
             <input ref={fileInputRef} type="file" accept=".csv,.tsv,.json,.tab" onChange={handleUpload} style={{ display: 'none' }} />
-            <button onClick={onClose}
+            <button onClick={onClose} aria-label={t('common.close')}
               style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: 18, lineHeight: 1, padding: '2px 6px' }}>&times;</button>
           </div>
         </div>
@@ -302,7 +306,7 @@ export default function DatasetPanel({ presentationId, onClose, team = null }) {
           <div style={{ margin: '8px 20px 0', padding: '8px 12px', borderRadius: 6, fontSize: 12, background: 'rgba(239,68,68,0.15)', color: '#ef4444', display: 'flex', alignItems: 'center', gap: 8 }}>
             <X size={14} />
             {uploadError}
-            <button onClick={() => setUploadError(null)} style={{ marginLeft: 'auto', background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', fontSize: 14 }}>&times;</button>
+            <button onClick={() => setUploadError(null)} aria-label={t('graphs.datasets.dismiss')} style={{ marginLeft: 'auto', background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', fontSize: 14 }}>&times;</button>
           </div>
         )}
 
@@ -310,7 +314,7 @@ export default function DatasetPanel({ presentationId, onClose, team = null }) {
           <div role="status" style={{ margin: '8px 20px 0', padding: '8px 12px', borderRadius: 6, fontSize: 12, background: 'rgba(99,102,241,0.12)', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 8 }}>
             <Users size={14} />
             {teamNote}
-            <button onClick={() => setTeamNote(null)} aria-label="Dismiss" style={{ marginLeft: 'auto', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: 14 }}>&times;</button>
+            <button onClick={() => setTeamNote(null)} aria-label={t('graphs.datasets.dismiss')} style={{ marginLeft: 'auto', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: 14 }}>&times;</button>
           </div>
         )}
 
@@ -325,16 +329,16 @@ export default function DatasetPanel({ presentationId, onClose, team = null }) {
               onDone={async ds => { setAdding(null); await refresh(); loadSources(); setExpandedId(ds.id); setTab('data') }}
             />
           ) : loading ? (
-            <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Loading...</div>
+            <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>{t('common.loading')}</div>
           ) : filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: 40 }}>
               <Database size={32} style={{ color: 'var(--text-muted)', opacity: 0.3, marginBottom: 12 }} />
               <div style={{ color: 'var(--text-muted)', fontSize: 13 }}>
-                {searchQuery ? 'No datasets match your search' : 'No datasets yet'}
+                {searchQuery ? t('graphs.datasets.noMatch') : t('graphs.datasets.empty')}
               </div>
               {!searchQuery && (
                 <div style={{ color: 'var(--text-muted)', fontSize: 11, marginTop: 4 }}>
-                  {sources.enabled ? 'Upload a CSV, TSV, or JSON file, or fetch one from a URL or a TAP query' : 'Upload a CSV, TSV, or JSON file to get started'}
+                  {sources.enabled ? t('graphs.datasets.emptyHintLive') : t('graphs.datasets.emptyHint')}
                 </div>
               )}
             </div>
@@ -345,8 +349,8 @@ export default function DatasetPanel({ presentationId, onClose, team = null }) {
                 const isLinked = linkedIds.has(ds.id)
                 const isLive = ds.sourceKind && ds.sourceKind !== 'upload'
                 const note = notes[ds.id]
-                const tabs = [['columns', 'Columns'], ['data', 'Data'], ['steps', `Steps${ds.transforms?.length ? ` (${ds.transforms.length})` : ''}`],
-                  ...(isLive ? [['source', 'Source']] : []), ['versions', 'Versions']]
+                const tabs = [['columns', t('graphs.datasets.tabs.columns')], ['data', t('graphs.datasets.tabs.data')], ['steps', ds.transforms?.length ? t('graphs.datasets.tabs.stepsCount', { n: ds.transforms.length }) : t('graphs.datasets.tabs.steps')],
+                  ...(isLive ? [['source', t('graphs.datasets.tabs.source')]] : []), ['versions', t('graphs.datasets.tabs.versions')]]
 
                 return (
                   <div key={ds.id} style={{ background: 'var(--bg-hover)', borderRadius: 8, border: `1px solid ${isLinked ? 'var(--accent)' : 'var(--border)'}`, overflow: 'hidden', transition: 'border-color 0.15s' }}>
@@ -370,40 +374,40 @@ export default function DatasetPanel({ presentationId, onClose, team = null }) {
                               onKeyDown={e => { if (e.key === 'Enter') handleRename(ds.id); if (e.key === 'Escape') setRenaming(null) }}
                               style={{ background: 'var(--bg-card)', border: '1px solid var(--accent)', color: 'var(--text-primary)', padding: '2px 6px', borderRadius: 4, fontSize: 12, flex: 1 }}
                             />
-                            <button onClick={() => handleRename(ds.id)} style={{ background: 'none', border: 'none', color: '#22c55e', cursor: 'pointer' }}><Check size={14} /></button>
-                            <button onClick={() => setRenaming(null)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><X size={14} /></button>
+                            <button onClick={() => handleRename(ds.id)} aria-label={t('common.rename')} style={{ background: 'none', border: 'none', color: '#22c55e', cursor: 'pointer' }}><Check size={14} /></button>
+                            <button onClick={() => setRenaming(null)} aria-label={t('common.cancel')} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><X size={14} /></button>
                           </div>
                         ) : (
                           <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
                             <div
                               style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
                               onDoubleClick={canChange(ds) ? e => { e.stopPropagation(); setRenaming(ds.id); setRenameValue(ds.name) } : undefined}
-                              title={canChange(ds) ? 'Double-click to rename' : undefined}
+                              title={canChange(ds) ? t('graphs.datasets.doubleClickRename') : undefined}
                             >
                               {ds.name}
                             </div>
                             {ds.teamId && (
-                              <span title={ds.creatorName ? `The team’s, from ${ds.creatorName}` : 'The team’s'}
+                              <span title={ds.creatorName ? t('graphs.datasets.teamsFrom', { name: ds.creatorName }) : t('graphs.datasets.teams')}
                                 style={{ fontSize: 10, padding: '1px 6px', borderRadius: 10, background: 'rgba(99,102,241,0.15)', color: 'var(--accent)', whiteSpace: 'nowrap' }}>
-                                Team
+                                {t('graphs.datasets.team')}
                               </span>
                             )}
                             {isLive && (
                               <span style={{ fontSize: 10, padding: '1px 6px', borderRadius: 10, background: 'rgba(34,197,94,0.12)', color: '#22c55e', whiteSpace: 'nowrap' }}>
-                                Live · {scheduleLabel(ds.schedule).toLowerCase()}
+                                {t('graphs.datasets.liveBadge', { schedule: scheduleLabel(ds.schedule, { lower: true }) })}
                               </span>
                             )}
-                            {pins[ds.id] && <span style={{ fontSize: 10, padding: '1px 6px', borderRadius: 10, background: 'rgba(99,102,241,0.15)', color: 'var(--accent)', whiteSpace: 'nowrap' }}>Pinned</span>}
+                            {pins[ds.id] && <span style={{ fontSize: 10, padding: '1px 6px', borderRadius: 10, background: 'rgba(99,102,241,0.15)', color: 'var(--accent)', whiteSpace: 'nowrap' }}>{t('graphs.datasets.pinned')}</span>}
                           </div>
                         )}
                         <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2 }}>
-                          {ds.filename} &middot; {ds.rowCount?.toLocaleString()} rows &middot; {(ds.sourceColumns || ds.columns)?.length} cols &middot; {formatBytes(ds.byteSize)}
-                          {ds.transforms?.length > 0 && <> &middot; {ds.transforms.length} step{ds.transforms.length === 1 ? '' : 's'}</>}
-                          {isLive && ds.lastFetchedAt && <> &middot; fetched {relativeTime(ds.lastFetchedAt)}</>}
+                          {ds.filename} &middot; {t('graphs.datasets.rows', { n: ds.rowCount?.toLocaleString(locale) })} &middot; {t('graphs.datasets.cols', { n: (ds.sourceColumns || ds.columns)?.length })} &middot; {formatBytes(ds.byteSize)}
+                          {ds.transforms?.length > 0 && <> &middot; {t('graphs.datasets.stepCount', { count: ds.transforms.length })}</>}
+                          {isLive && ds.lastFetchedAt && <> &middot; {t('graphs.datasets.fetched', { when: relativeTime(ds.lastFetchedAt) })}</>}
                         </div>
                         {isLive && ds.lastError && (
                           <div style={{ fontSize: 11, color: '#ef4444', marginTop: 3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={ds.lastError}>
-                            Last fetch failed: {ds.lastError}
+                            {t('graphs.datasets.lastFetchFailed', { error: ds.lastError })}
                           </div>
                         )}
                         {note && <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginTop: 3 }}>{note}</div>}
@@ -415,40 +419,40 @@ export default function DatasetPanel({ presentationId, onClose, team = null }) {
                           <button
                             onClick={() => handleRefresh(ds)}
                             disabled={refreshing === ds.id}
-                            title="Fetch it now"
+                            title={t('graphs.datasets.fetchNow')}
                             style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '4px 8px', borderRadius: 4, border: '1px solid var(--border)', background: 'none', color: 'var(--text-secondary)', cursor: 'pointer', fontSize: 10, fontWeight: 500 }}
                           >
                             <RefreshCw size={11} style={refreshing === ds.id ? { animation: 'spin 1s linear infinite' } : undefined} />
-                            {refreshing === ds.id ? 'Fetching' : 'Refresh'}
+                            {refreshing === ds.id ? t('graphs.datasets.fetching') : t('graphs.datasets.refresh')}
                           </button>
                         )}
                         {canGive && !ds.teamId && (
                           <button
                             onClick={() => handleGive(ds)}
-                            title="Give it to the team, for everyone in the team to use"
+                            title={t('graphs.datasets.giveTitle')}
                             style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '4px 8px', borderRadius: 4, border: '1px solid var(--border)', background: 'none', color: 'var(--text-secondary)', cursor: 'pointer', fontSize: 10, fontWeight: 500 }}
                           >
-                            <Users size={11} /> Give to team
+                            <Users size={11} /> {t('graphs.datasets.give')}
                           </button>
                         )}
                         {presentationId && (
                           <button
                             onClick={() => isLinked ? handleUnlink(ds.id) : handleLink(ds.id)}
-                            title={isLinked ? 'Unlink from presentation' : 'Link to presentation'}
+                            title={isLinked ? t('graphs.datasets.unlinkTitle') : t('graphs.datasets.linkTitle')}
                             style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '4px 8px', borderRadius: 4, border: '1px solid var(--border)', background: isLinked ? 'var(--accent)' : 'none', color: isLinked ? '#fff' : 'var(--text-secondary)', cursor: 'pointer', fontSize: 10, fontWeight: 500 }}
                           >
-                            {isLinked ? <><Unlink size={11} /> Linked</> : <><Link size={11} /> Link</>}
+                            {isLinked ? <><Unlink size={11} /> {t('graphs.datasets.linked')}</> : <><Link size={11} /> {t('graphs.datasets.link')}</>}
                           </button>
                         )}
                         {!canChange(ds) ? null : deleteConfirm === ds.id ? (
                           <div style={{ display: 'flex', gap: 2 }}>
-                            <button onClick={() => handleDelete(ds.id)} style={{ padding: '4px 8px', borderRadius: 4, border: 'none', background: 'rgba(239,68,68,0.2)', color: '#ef4444', cursor: 'pointer', fontSize: 10, fontWeight: 500 }}>Delete</button>
-                            <button onClick={() => setDeleteConfirm(null)} style={{ padding: '4px 8px', borderRadius: 4, border: '1px solid var(--border)', background: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: 10 }}>Cancel</button>
+                            <button onClick={() => handleDelete(ds.id)} style={{ padding: '4px 8px', borderRadius: 4, border: 'none', background: 'rgba(239,68,68,0.2)', color: '#ef4444', cursor: 'pointer', fontSize: 10, fontWeight: 500 }}>{t('common.delete')}</button>
+                            <button onClick={() => setDeleteConfirm(null)} style={{ padding: '4px 8px', borderRadius: 4, border: '1px solid var(--border)', background: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: 10 }}>{t('common.cancel')}</button>
                           </div>
                         ) : (
                           <button
                             onClick={() => setDeleteConfirm(ds.id)}
-                            title="Delete dataset"
+                            title={t('graphs.datasets.deleteTitle')}
                             style={{ display: 'flex', alignItems: 'center', padding: '4px 6px', borderRadius: 4, border: '1px solid var(--border)', background: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
                           >
                             <Trash2 size={12} />
@@ -498,8 +502,8 @@ export default function DatasetPanel({ presentationId, onClose, team = null }) {
 
         {/* Footer */}
         <div style={{ padding: '8px 16px', borderTop: '1px solid var(--border)', fontSize: 11, color: 'var(--text-muted)', display: 'flex', justifyContent: 'space-between' }}>
-          <span>{teamId ? 'Datasets you link to a team presentation become the team’s' : 'Linked datasets are available to plugins via ctx.datasets.query()'}</span>
-          <span>{sources.enabled ? 'CSV, TSV, JSON, a URL or a TAP query' : 'Accepts CSV, TSV, JSON'}</span>
+          <span>{teamId ? t('graphs.datasets.footerTeam') : t('graphs.datasets.footer', { code: 'ctx.datasets.query()' })}</span>
+          <span>{sources.enabled ? t('graphs.datasets.acceptsLive') : t('graphs.datasets.accepts')}</span>
         </div>
       </div>
     </div>

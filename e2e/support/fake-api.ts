@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The app's /api, answered from decks kept in memory, so the editor saves and
 // reloads with no server (ported from scripts/tutorials/harness.py). Live

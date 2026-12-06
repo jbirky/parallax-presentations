@@ -1,0 +1,180 @@
+{
+  "aiLink": {
+    "lifetime": {
+      "days": {
+        "one": "{count} day",
+        "other": "{count} days"
+      },
+      "never": "Never expires"
+    },
+    "ago": {
+      "justNow": "just now",
+      "minutes": "{count} min ago",
+      "hours": "{count} h ago"
+    },
+    "status": {
+      "expired": "Expired",
+      "expires": "Expires {date}",
+      "never": "Never expires",
+      "used": "{expiry} · used {ago}",
+      "notUsed": "{expiry} · not used yet"
+    },
+    "steps": {
+      "claude": "<b>Claude</b> (claude.ai, Desktop): Customize › Connectors › Add › Add custom connector. Paste the link and choose “No sign-in”. Use a personal account: on Team and Enterprise plans connectors are added for everyone.",
+      "claudeCode": "<b>Claude Code</b>:",
+      "chatgpt": "<b>ChatGPT</b> (web): Plugins › + › Add custom MCP server. Paste the link as the Server URL, choose “No authentication”, and create it as a plugin. In a chat, type @ and pick it. On Business and Enterprise workspaces only admins can add one.",
+      "pasted": "Pasted into a chat message instead, it opens a page the AI can read."
+    },
+    "title": "AI collaborator links",
+    "intro": "Add a link as a connector in Claude, ChatGPT or another AI chat app, and the AI can read and change this presentation. Its changes appear here as it makes them, and a version is saved before each session, so you can undo them from History. Anyone with a link can use it until you revoke it.",
+    "copyNow": "<b>{name}</b>: copy the link now. It won't be shown again.",
+    "linkLabel": "AI collaborator link",
+    "makeAnother": "Make another link",
+    "lasts": "Lasts",
+    "make": "Make link",
+    "listTitle": "Links to this presentation",
+    "noneYet": "None yet.",
+    "renewTitle": "Make it last 30 more days, with the same link",
+    "renew": "Renew {name}",
+    "revokeTitle": "Stop this link working",
+    "revoke": "Revoke {name}",
+    "revokeConfirm": "Revoke “{name}”? The AI app using it loses access at once."
+  },
+  "editors": {
+    "title": "Editors",
+    "ownerTeam": "Anyone who opens the invite link while signed in can change this presentation. Their uploads count against your team’s storage. Everyone in the team can open it already.",
+    "ownerSolo": "Anyone who opens the invite link while signed in can change this presentation. Their uploads count against your storage. Deleting it, share links, presenting live, and GitHub stay with you.",
+    "rewardMonth": "Invite a co-author or advisor who’s new to Parallax: when they sign up and join, you both get a free month of Pro.",
+    "rewardDays": "Invite a co-author or advisor who’s new to Parallax: when they sign up and join, you both get {count} free days of Pro.",
+    "inviteLink": "Invite link",
+    "newLinkTitle": "The link you gave out stops working",
+    "newLink": "New link",
+    "turnOff": "Turn off link",
+    "stay": "Editors who have joined stay until you remove them.",
+    "turnOn": "Turn on invite link",
+    "viewer": "This presentation belongs to your team. As a viewer, you can look through it and present it, but not change it.",
+    "teamMember": "This presentation belongs to your team. You can change it and upload to it; uploads count against the team’s storage. Deleting it, share links and presenting live stay with whoever made it and the team’s owner and admins.",
+    "teamMemberBy": "This presentation belongs to your team, and {name} made it. You can change it and upload to it; uploads count against the team’s storage. Deleting it, share links and presenting live stay with whoever made it and the team’s owner and admins.",
+    "editor": "You can change it and upload to it; your uploads count against the owner's storage. Deleting it, share links, presenting live, and GitHub stay with the owner.",
+    "editorBy": "{name} owns this presentation. You can change it and upload to it; your uploads count against the owner's storage. Deleting it, share links, presenting live, and GitHub stay with the owner.",
+    "you": "{name} (you)",
+    "owner": "Owner",
+    "editorRole": "Editor",
+    "remove": "Remove {name}",
+    "removeConfirm": "Remove {name}? They won't be able to open this presentation.",
+    "noOneElse": "No one else edits this presentation yet.",
+    "full": {
+      "one": "The {plan} plan allows {count} editor besides you, and this presentation has one. Remove them to invite someone else, or upgrade.",
+      "other": "The {plan} plan allows {count} editors besides you, and this presentation has them all. Remove one to invite someone else, or upgrade."
+    },
+    "leaveConfirm": "Leave this presentation? You won't be able to open it again unless the owner invites you.",
+    "leave": "Leave presentation"
+  },
+  "practiceRuns": {
+    "rightOnTime": "right on time",
+    "over": "{time} over",
+    "toSpare": "{time} to spare",
+    "title": "Practice runs",
+    "lead": "The time spent on each slide each time you practiced, against the minutes planned for it in the outline. Only you see these; they aren’t published, shared or kept in versions.",
+    "empty": "No practice runs yet.",
+    "practice": "Practice the talk",
+    "runs": "Runs",
+    "latest": "{when} · latest",
+    "of": "of {time}",
+    "slide": "Slide",
+    "planned": "Planned",
+    "practiceCol": "Practice",
+    "time": "Time",
+    "skipped": "skipped",
+    "again": "Practice again",
+    "planTitleReplace": "Each slide’s planned minutes become its time in this run, to the half minute",
+    "planTitleNew": "Each slide gets its time in this run as its planned minutes, to the half minute",
+    "plan": "Plan from this run",
+    "deleteTitle": "Delete this run"
+  },
+  "annotationSessions": {
+    "slides": {
+      "one": "{count} slide",
+      "other": "{count} slides"
+    },
+    "boards": {
+      "one": "{count} board",
+      "other": "{count} boards"
+    },
+    "exportFailed": "Export failed: {message}",
+    "title": "Annotation sessions",
+    "lead": "The ink from each time you presented with the pen. Exports and views include the ink, and nothing else here changes the slides.",
+    "empty": "No sessions yet. Present, press {key} to draw, and your ink is kept here.",
+    "nameLabel": "Session name",
+    "viewTitle": "Present with this session's ink, without the pen",
+    "view": "View",
+    "continueTitle": "Present with the pen, and keep adding to this session",
+    "continue": "Continue",
+    "pdfTitle": "Print or save the slides with this session's ink as a PDF",
+    "htmlTitle": "Download the slides with this session's ink as one HTML file that works offline",
+    "exporting": "Exporting…",
+    "deleteConfirm": "Delete \"{name}\" and its ink? This can't be undone.",
+    "deleteTitle": "Delete this session",
+    "deleteLabel": "Delete {name}"
+  },
+  "pdfPages": {
+    "label": "Select PDF pages to insert",
+    "title": "Select PDF Pages to Insert",
+    "count": {
+      "one": "{count} page — click to select",
+      "other": "{count} pages — click to select"
+    },
+    "page": "Page {num}",
+    "selectAll": "Select All",
+    "insertCount": {
+      "one": "Insert {count} Page",
+      "other": "Insert {count} Pages"
+    }
+  },
+  "reviewWords": {
+    "title": "Review",
+    "body": "Approve or hide typed words and questions on a private page, and mark questions answered. Scan the code with your phone, or open it on this computer on a screen your audience can’t see.<b> Don’t show this code to your audience:</b> anyone with it can approve them.",
+    "openHere": "Open here",
+    "copyLink": "Copy link"
+  },
+  "accountEmails": {
+    "codeSent": "A code is on its way to {email}. It works for {minutes} minutes.",
+    "verified": "{email} is verified.",
+    "removed": "{email} is removed.",
+    "education": "Students and educators: add your school address and verify it for the education price.",
+    "signIn": "Sign-in address",
+    "verifiedTag": "Verified",
+    "sending": "Sending…",
+    "sendNew": "Send a new code",
+    "sendOne": "Send a code",
+    "remove": "Remove {email}",
+    "codePlaceholder": "6-digit code",
+    "codeLabel": "Code sent to {email}",
+    "checking": "Checking…",
+    "verify": "Verify",
+    "another": "Another email address",
+    "sendCode": "Send code",
+    "cantSend": "This server can’t send email, so addresses can’t be added here."
+  },
+  "importSlide": {
+    "title": "Import Slides",
+    "deselectAll": "Deselect All",
+    "selectAll": "Select All",
+    "beamer": "From LaTeX Beamer",
+    "beamerHint": "Type or paste frames, or drop a .tex or a project’s .zip",
+    "loadingDecks": "Loading presentations...",
+    "noDecks": "No other presentations found",
+    "untitled": "Untitled",
+    "slideCount": {
+      "one": "{count} slide",
+      "other": "{count} slides"
+    },
+    "loadingSlides": "Loading slides...",
+    "noSlides": "No slides in this presentation",
+    "slide": "Slide {n}",
+    "import": {
+      "one": "Import {count} Slide",
+      "other": "Import {count} Slides"
+    }
+  }
+}

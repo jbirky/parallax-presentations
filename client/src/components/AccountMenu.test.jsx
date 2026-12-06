@@ -13,6 +13,7 @@ vi.mock('../auth', () => ({
   useAuthActions: () => ({ signOut: auth.signOut, openAccount: auth.openAccount }),
 }))
 import AccountMenu, { initialsOf } from './AccountMenu'
+import { I18nProvider, LANGUAGES } from '../i18n'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
@@ -44,7 +45,7 @@ describe('the account menu', () => {
     await act(async () => avatar(el).click())
     expect(avatar(el).getAttribute('aria-expanded')).toBe('true')
     expect(el.querySelector('.account-menu-who').textContent).toBe('Ada Lovelaceada@test.local')
-    expect(items(el).map(b => b.textContent)).toEqual(['About you', 'Your data', 'Account', 'Sign out'])
+    expect(items(el).map(b => b.textContent)).toEqual(['About you', 'Your data', 'LanguageEnglish', 'Account', 'Sign out'])
     expect(document.activeElement).toBe(items(el)[0])
 
     await act(async () => items(el)[0].click())
@@ -69,6 +70,24 @@ describe('the account menu', () => {
     await key(menu, 'Escape')
     expect(el.querySelector('[role="menu"]')).toBeNull()
     expect(document.activeElement).toBe(avatar(el))
+  })
+
+  it('lists the languages under Language, switches on a choice and saves it to the account', async () => {
+    const onLanguage = vi.fn(() => Promise.resolve())
+    const el = document.createElement('div')
+    document.body.appendChild(el)
+    await act(async () => createRoot(el).render(<I18nProvider initial="en"><AccountMenu onLanguage={onLanguage} /></I18nProvider>))
+    await act(async () => avatar(el).click())
+    const language = items(el).find(b => b.textContent.startsWith('Language'))
+    expect(language.getAttribute('aria-expanded')).toBe('false')
+    await act(async () => language.click())
+    const radios = [...el.querySelectorAll('[role="menuitemradio"]')]
+    expect(radios.length).toBe(LANGUAGES.length)
+    expect(radios.find(r => r.getAttribute('aria-checked') === 'true').textContent).toBe('English')
+    await act(async () => radios.find(r => r.lang === 'es').click())
+    expect(onLanguage).toHaveBeenCalledWith('es')
+    expect(el.querySelector('[role="menu"]')).toBeNull()
+    await vi.waitFor(() => expect(document.documentElement.lang).toBe('es'))
   })
 
   it('opens the provider’s own account dialog, or Parallax’s, and signs out', async () => {

@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Copyright (c) 2026 Jessica Birky
+# Copyright (c) 2026 Parallax Presentations LLC
 
 # Inside the Playwright image (nightly.sh): installs, builds the editor,
 # measures the fixture decks and judges the lot. The repository is /app, and

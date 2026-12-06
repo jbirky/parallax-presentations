@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // What a presentation's card needs to draw its first slide (the client's
 // components/DeckTile.jsx): the slide, without its background (that's

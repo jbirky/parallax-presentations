@@ -1,0 +1,156 @@
+{
+  "_review": [
+    "*"
+  ],
+  "deck": {
+    "untitled": "プレゼンテーション",
+    "references": "参考文献"
+  },
+  "controls": {
+    "fullscreen": "全画面",
+    "fullscreenTitle": "全画面表示（F）",
+    "overview": "一覧",
+    "overviewTitle": "スライド一覧（G）",
+    "slides": "スライド",
+    "noSection": "（セクションなし）"
+  },
+  "frames": {
+    "graph": "グラフ",
+    "model": "3D モデル",
+    "molecule": "分子"
+  },
+  "print": {
+    "pdfTitle": "{title}：PDF",
+    "pages": {
+      "one": "{n} ページ（フラグメントを展開）",
+      "other": "{n} ページ（フラグメントを展開）"
+    },
+    "backgroundHint": "印刷設定で「{setting}」をオンにしてください",
+    "backgroundGraphics": "背景のグラフィック",
+    "print": "印刷 / PDF として保存"
+  },
+  "poll": {
+    "next": "次へ →",
+    "answer": "答え：{answer}",
+    "answerRange": "{min}～{max} の数字で回答",
+    "answersWhenClosed": "投票終了後に回答を表示",
+    "answerWords": "単語か短いフレーズで回答",
+    "wordsWhenClosed": "投票終了後に言葉を表示",
+    "waitingForWords": "言葉を待っています",
+    "askFromPhone": "ライブ発表中にスマートフォンから質問できます",
+    "more": "ほか {n} 件",
+    "questionsComing": "届いた質問がここに表示されます",
+    "marketGame": "市場ゲーム：ライブ発表中に聴衆がスマートフォンで売買します",
+    "orders": {
+      "one": "注文 {n} 件",
+      "other": "注文 {n} 件"
+    },
+    "buyersSellers": "買い手 {buyers} · 売り手 {sellers}",
+    "marketHow": "買い手は買値を、売り手は売値を提示します。",
+    "units": "{n} 単位",
+    "demand": "需要（買値）",
+    "supply": "供給（売値）",
+    "dashed": "破線：本当の価値とコスト",
+    "supplyDemand": "需要と供給",
+    "priceLine": "価格 {price}",
+    "equilibrium": "均衡価格 {price}",
+    "answers": {
+      "one": "回答 {n} 件",
+      "other": "回答 {n} 件"
+    },
+    "average": "平均 {average}",
+    "waiting": "承認待ち {n} 件",
+    "trades": {
+      "one": "取引 {n} 件",
+      "other": "取引 {n} 件"
+    },
+    "tradesOf": {
+      "one": "取引 {n} 件（可能な {possible} 件中）",
+      "other": "取引 {n} 件（可能な {possible} 件中）"
+    },
+    "gains": "可能な利益の {percent}%",
+    "price": "価格 {price}",
+    "noPrice": "価格なし：売値に届く買値がありません",
+    "median": "中央値 {median}",
+    "questionsLive": "ライブ発表中は、質問がここに表示されます",
+    "onceApproved": "承認したものから",
+    "marketOpen": "取引{state}",
+    "marketClosed": "取引{state}",
+    "ordersLive": "ライブ発表中は、注文がここに表示されます",
+    "votingOpen": "投票{state}",
+    "winnerNext": "次に勝者を表示",
+    "pickAll": "当てはまるものをすべて選択",
+    "votingClosed": "投票{state}",
+    "marketOpenWord": "受付中",
+    "marketClosedWord": "終了",
+    "votingOpenWord": "受付中",
+    "votingClosedWord": "終了",
+    "wordsLive": "ライブ発表中は、言葉がここに表示されます",
+    "ratingsLive": "ライブ発表中は、評価がここに表示されます",
+    "winnerSlideNext": "次に最多回答のスライドを表示",
+    "votesLive": "ライブ発表中は、投票がここに表示されます",
+    "severalAllowed": "複数回答可",
+    "fromTo": "{min}～{max}",
+    "clickToGo": "回答をクリックするとそのスライドへ移動",
+    "answerOnPhone": "スマートフォンで回答：{link}",
+    "scanOrGo": "スキャンするか、こちらへ",
+    "waitingForAnswers": "回答を待っています"
+  },
+  "annotate": {
+    "toolbar": "書き込み",
+    "toggle": "書き込み（D）",
+    "pen": "ペン",
+    "highlighter": "蛍光ペン",
+    "eraser": "消しゴム（E）",
+    "laser": "レーザーポインター",
+    "red": "赤",
+    "orange": "オレンジ",
+    "green": "緑",
+    "blue": "青",
+    "purple": "紫",
+    "white": "白",
+    "black": "黒",
+    "thin": "細",
+    "medium": "中",
+    "thick": "太",
+    "undo": "元に戻す（Ctrl+Z）",
+    "clear": "スライドの書き込みを消去",
+    "clearConfirm": "このスライドの書き込みを消去しますか？",
+    "newBoard": "このスライドの後に新しいボード",
+    "board": "ボード",
+    "deleteBoard": "このボードを削除",
+    "deleteBoardConfirm": "このボードと書き込みを削除しますか？",
+    "stop": "書き込みを終了（Esc）",
+    "done": "完了",
+    "saving": "保存中…",
+    "saved": "保存済み",
+    "keptLocally": "この端末に保存しました。次にプレゼンテーションを開いたときに保存されます。"
+  },
+  "presenter": {
+    "windowTitle": "発表者ビュー — {title}",
+    "slideOf": "スライド {n} / {total}",
+    "prev": "← 前へ",
+    "prevTitle": "前へ（←）",
+    "next": "次へ →",
+    "nextTitle": "次へ（→）",
+    "elapsed": "開始からの経過時間",
+    "notes": "スピーカーノート",
+    "noNotes": "このスライドにはノートがありません",
+    "upcoming": "次のスライド",
+    "presentingIn": "{language}で発表中",
+    "showSourceNotes": "{language}のノートを表示",
+    "sourceNotes": "{language}のノート"
+  },
+  "elements": {
+    "play": "再生",
+    "stop": "停止",
+    "zoomIn": "拡大",
+    "zoomOut": "縮小",
+    "showWhole": "画像全体を表示",
+    "fade": "2 枚の画像をフェードで切り替え"
+  },
+  "language": {
+    "choose": "言語",
+    "machine": "機械翻訳"
+  }
+}

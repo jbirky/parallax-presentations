@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Copyright (c) 2026 Jessica Birky
+# Copyright (c) 2026 Parallax Presentations LLC
 
 # Runs the server as the unprivileged node user, not root, so code that gets
 # control of it (through a converted upload, say) can't change the app or the

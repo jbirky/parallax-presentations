@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Written by scripts/fetch-periodic-table.js from PubChem's periodic table,
 // https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON

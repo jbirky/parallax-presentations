@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // One-off snapshots taken from embed iframes while they are live on the canvas,
 // so the slide panel can show a real thumbnail without running the embed's

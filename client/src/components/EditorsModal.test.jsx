@@ -59,6 +59,19 @@ describe('the Editors dialog', () => {
     act(() => root.unmount())
   })
 
+  it('tells the owner when the plan allows no more editors', () => {
+    const limited = { role: 'owner', you: 'u-owner', inviteToken: token, collaborators: { limit: 1, plan: 'Free' } }
+    let page = render({ access: { ...limited, people: [ownerPerson, editorPerson] } })
+    expect(page.el.querySelector('.editors-full').textContent).toBe('The Free plan allows 1 editor besides you, and this presentation has one. Remove them to invite someone else, or upgrade.')
+    act(() => page.root.unmount())
+    page = render({ access: { ...limited, people: [ownerPerson] } })
+    expect(page.el.querySelector('.editors-full')).toBe(null)
+    act(() => page.root.unmount())
+    page = render({ access: { ...limited, collaborators: { limit: null, plan: 'Pro' }, people: [ownerPerson, editorPerson] } })
+    expect(page.el.querySelector('.editors-full')).toBe(null)
+    act(() => page.root.unmount())
+  })
+
   it('lets the owner turn the link on, make a new one, and turn it off', async () => {
     const off = { role: 'owner', you: 'u-owner', inviteToken: null, people: [ownerPerson] }
     api.getCollaborators.mockResolvedValue({ ...off, inviteToken: token })

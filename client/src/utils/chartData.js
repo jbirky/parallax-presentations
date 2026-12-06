@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Chart elements (toolbar: Charts → Bar chart, Line chart, Waterfall chart,
 // Pie chart): categories and their values, typed or pasted as a table. Made

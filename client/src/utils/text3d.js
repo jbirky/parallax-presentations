@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // 3D text elements (type 'text3d'): the text on a plane turned and tilted
 // in CSS 3D under a perspective. It's flat, or extruded: copies of it

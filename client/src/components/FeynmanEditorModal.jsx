@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The Feynman diagram editor. Line styles on the left; in the middle, the
 // diagram on the slide's color; on the right, what's selected, or the whole
@@ -18,6 +18,7 @@ import {
   removeParts, mirrorDiagram, rotateDiagram, stepsByTime, applyFeynmanStep, texRuns,
 } from '../utils/feynmanDiagram'
 import { texHtml } from './FeynmanView'
+import { useT, lowerName } from '../i18n'
 
 const ACCENT = '#818cf8'
 const inputStyle = {
@@ -38,7 +39,8 @@ const isDark = hex => {
   if (!m) return true
   return 0.299 * parseInt(m[1], 16) + 0.587 * parseInt(m[2], 16) + 0.114 * parseInt(m[3], 16) < 140
 }
-const stepName = n => (n === 0 ? 'From the start' : `Step ${n}`)
+// A step's name: From the start, Step 1, …
+const stepName = (t, n) => (n === 0 ? t('diagrams.common.fromStart') : t('diagrams.common.stepN', { n }))
 
 // The window of the diagram the canvas shows, in cm, 5:3 like the canvas
 function fitView(d) {
@@ -81,8 +83,8 @@ function kindIcon(k) {
 // A chip's TeX, as text with sub- and superscripts
 function TexFace({ tex }) {
   return texRuns(tex).map((r, i) => {
-    const t = r.it ? <i>{r.t}</i> : r.t
-    return r.lvl > 0 ? <sup key={i}>{t}</sup> : r.lvl < 0 ? <sub key={i}>{t}</sub> : <span key={i}>{t}</span>
+    const face = r.it ? <i>{r.t}</i> : r.t
+    return r.lvl > 0 ? <sup key={i}>{face}</sup> : r.lvl < 0 ? <sub key={i}>{face}</sub> : <span key={i}>{face}</span>
   })
 }
 function Chips({ items, onPick }) {
@@ -99,10 +101,11 @@ function Chips({ items, onPick }) {
   )
 }
 function Swatches({ value, ink, onChange }) {
+  const t = useT()
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
       {[null, ...FEYNMAN_COLORS].map(c => (
-        <button key={c || 'ink'} type="button" aria-pressed={(value || null) === c} aria-label={c ? `Color ${c}` : 'The diagram’s color'} title={c || 'The diagram’s color'}
+        <button key={c || 'ink'} type="button" aria-pressed={(value || null) === c} aria-label={c ? t('diagrams.feynman.colorN', { color: c }) : t('diagrams.common.diagramColor')} title={c || t('diagrams.common.diagramColor')}
           onClick={() => onChange(c)}
           style={{ width: 22, height: 22, borderRadius: '50%', padding: 0, cursor: 'pointer', background: c || ink, border: '2px solid var(--bg-card, #1e1e2e)', boxShadow: `0 0 0 ${(value || null) === c ? 2 : 1}px ${(value || null) === c ? 'var(--accent, #6366f1)' : 'var(--border-light, #444)'}` }} />
       ))}
@@ -110,17 +113,19 @@ function Swatches({ value, ink, onChange }) {
   )
 }
 function Stepper({ value, onChange, label }) {
+  const t = useT()
   const b = { width: 28, height: 26, border: 'none', background: 'none', color: 'var(--text-primary, #fff)', cursor: 'pointer', fontSize: 15 }
   return (
     <span role="group" aria-label={label} style={{ display: 'inline-flex', alignItems: 'center', border: '1px solid var(--border, #333)', borderRadius: 6, overflow: 'hidden', background: 'var(--bg-hover, #252530)' }}>
-      <button type="button" style={b} aria-label="Earlier" onClick={() => onChange(Math.max(0, value - 1))}>−</button>
-      <output style={{ minWidth: 104, textAlign: 'center', fontSize: 12, lineHeight: '26px', borderInline: '1px solid var(--border, #333)', fontVariantNumeric: 'tabular-nums' }}>{stepName(value)}</output>
-      <button type="button" style={b} aria-label="Later" onClick={() => onChange(Math.min(1000, value + 1))}>+</button>
+      <button type="button" style={b} aria-label={t('diagrams.common.earlier')} onClick={() => onChange(Math.max(0, value - 1))}>−</button>
+      <output style={{ minWidth: 104, textAlign: 'center', fontSize: 12, lineHeight: '26px', borderInline: '1px solid var(--border, #333)', fontVariantNumeric: 'tabular-nums' }}>{stepName(t, value)}</output>
+      <button type="button" style={b} aria-label={t('diagrams.common.later')} onClick={() => onChange(Math.min(1000, value + 1))}>+</button>
     </span>
   )
 }
 
 export default function FeynmanEditorModal({ initial, slideBg = '#1e1e2e', isNew, onSave, onClose }) {
+  const t = useT()
   const start = useMemo(() => feynmanModel(initial), []) // eslint-disable-line react-hooks/exhaustive-deps
   const [diagram, setDiagram] = useState(() => ({ vertices: start.vertices, edges: start.edges, captions: start.captions }))
   const [settings, setSettings] = useState({ color: start.color, stepStart: start.stepStart, dimPast: start.dimPast })
@@ -318,9 +323,9 @@ export default function FeynmanEditorModal({ initial, slideBg = '#1e1e2e', isNew
     setView(fitView(diagramRef.current))
   }
   const loadTemplate = key => {
-    const t = FEYNMAN_TEMPLATES.find(x => x.key === key)
-    if (!t) return
-    const d = t.build()
+    const tp = FEYNMAN_TEMPLATES.find(x => x.key === key)
+    if (!tp) return
+    const d = tp.build()
     commit(d, JSON.stringify(diagramRef.current))
     setSel(null)
     setView(fitView(d))
@@ -364,8 +369,8 @@ export default function FeynmanEditorModal({ initial, slideBg = '#1e1e2e', isNew
     if ((ev.key === 'Delete' || ev.key === 'Backspace') && sel) { ev.preventDefault(); deleteSelected(); return }
     if (ev.key === 'Escape') { setSel(null); setTool('select'); return }
     if (k === 'v') { pickTool('select'); return }
-    const t = FEYNMAN_TOOLS.find(x => FEYNMAN_TYPES[x].key === k)
-    if (t) pickTool(t)
+    const pick = FEYNMAN_TOOLS.find(x => FEYNMAN_TYPES[x].key === k)
+    if (pick) pickTool(pick)
   }
 
   // ---------- Saving
@@ -373,63 +378,63 @@ export default function FeynmanEditorModal({ initial, slideBg = '#1e1e2e', isNew
   const tikz = useMemo(() => feynmanTikz({ ...diagram, ...settings }), [diagram, settings])
   const save = () => onSave(result())
   const cancel = () => {
-    if (JSON.stringify({ diagram, settings }) !== startJson.current && !confirm('Discard your changes to this diagram?')) return
+    if (JSON.stringify({ diagram, settings }) !== startJson.current && !confirm(t('diagrams.common.discardDiagram'))) return
     onClose()
   }
   const copyTikz = async () => {
     try { await navigator.clipboard.writeText(tikz); setCopied(true); setTimeout(() => setCopied(false), 1500) }
-    catch (err) { alert('Couldn’t copy: ' + err.message) }
+    catch (err) { alert(t('diagrams.common.copyFailed', { message: err.message })) }
   }
 
-  const rail = useMemo(() => Object.fromEntries(FEYNMAN_TOOLS.map(t => [t, miniLine(t)])), [])
+  const rail = useMemo(() => Object.fromEntries(FEYNMAN_TOOLS.map(k => [k, miniLine(k)])), [])
   const selected = findPart(diagram, sel)
   const hint = preview
-    ? '→ or Space draws the next step, ← goes back, Esc returns to editing.'
+    ? t('diagrams.feynman.previewHint')
     : tool === 'select'
-      ? (sel ? 'Drag to move. Drag a line’s round handle to bend it. Delete removes the selection.' : 'Click a line or vertex to edit it, or pick a line style to draw.')
-      : `Drag from a vertex, a line or empty space to draw a ${FEYNMAN_TYPES[tool].name.toLowerCase()} line. Click a line to restyle it. Alt draws off the grid.`
+      ? (sel ? t('diagrams.feynman.hint.selected') : t('diagrams.feynman.hint.select'))
+      : t('diagrams.feynman.hint.draw', { name: lowerName(t(`diagrams.feynman.line.${tool}`)) })
 
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 10000, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <style>{FEYNMAN_CSS}</style>
-      <div ref={dialogRef} role="dialog" aria-label="Feynman diagram" tabIndex={-1} onKeyDown={onKeyDown}
+      <div ref={dialogRef} role="dialog" aria-label={t('diagrams.feynman.title')} tabIndex={-1} onKeyDown={onKeyDown}
         style={{ background: 'var(--bg-card, #1e1e2e)', borderRadius: 12, width: 'min(1320px, 96vw)', height: 'min(860px, 94vh)', display: 'flex', flexDirection: 'column', border: '1px solid var(--border, #333)', overflow: 'hidden', outline: 'none' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '10px 16px', borderBottom: '1px solid var(--border, #333)', flexWrap: 'wrap' }}>
-          <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>Feynman diagram</span>
+          <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>{t('diagrams.feynman.title')}</span>
           <span role="status" style={{ ...smallLabel, fontSize: 12, flex: '1 1 260px', minWidth: 0 }}>{hint}</span>
           <div style={row}>
-            <select aria-label="Start from a template" value="" disabled={!!preview} onChange={e => loadTemplate(e.target.value)} style={{ ...inputStyle, width: 'auto' }}>
-              <option value="" disabled>Start from…</option>
-              {FEYNMAN_TEMPLATES.map(t => <option key={t.key} value={t.key}>{t.name}</option>)}
+            <select aria-label={t('diagrams.common.startFromTemplate')} value="" disabled={!!preview} onChange={e => loadTemplate(e.target.value)} style={{ ...inputStyle, width: 'auto' }}>
+              <option value="" disabled>{t('diagrams.common.startFrom')}</option>
+              {FEYNMAN_TEMPLATES.map(tp => <option key={tp.key} value={tp.key}>{t(`diagrams.feynman.templates.${tp.key}`)}</option>)}
             </select>
-            <button className="btn btn-secondary" style={smallButton} disabled={!!preview || !past.current.length} onClick={undo} title="Undo (Ctrl+Z)">Undo</button>
-            <button className="btn btn-secondary" style={smallButton} disabled={!!preview || !future.current.length} onClick={redo} title="Redo (Ctrl+Shift+Z)">Redo</button>
-            <button className="btn btn-secondary" style={smallButton} disabled={!!preview} onClick={() => transform(mirrorDiagram)} title="Mirror left to right, which reverses time">Mirror</button>
-            <button className="btn btn-secondary" style={smallButton} disabled={!!preview} onClick={() => transform(rotateDiagram)} title="A quarter turn, e.g. from the s-channel picture to the t-channel one">Rotate</button>
-            <button className="btn btn-secondary" style={smallButton} disabled={!!preview} onClick={() => setView(fitView(diagram))} title="Fit the view to the diagram">Fit</button>
+            <button className="btn btn-secondary" style={smallButton} disabled={!!preview || !past.current.length} onClick={undo} title={t('diagrams.common.undoKeys', { keys: 'Ctrl+Z' })}>{t('common.undo')}</button>
+            <button className="btn btn-secondary" style={smallButton} disabled={!!preview || !future.current.length} onClick={redo} title={t('diagrams.common.redoKeys', { keys: 'Ctrl+Shift+Z' })}>{t('common.redo')}</button>
+            <button className="btn btn-secondary" style={smallButton} disabled={!!preview} onClick={() => transform(mirrorDiagram)} title={t('diagrams.feynman.mirrorTitle')}>{t('diagrams.feynman.mirror')}</button>
+            <button className="btn btn-secondary" style={smallButton} disabled={!!preview} onClick={() => transform(rotateDiagram)} title={t('diagrams.feynman.rotateTitle')}>{t('diagrams.feynman.rotate')}</button>
+            <button className="btn btn-secondary" style={smallButton} disabled={!!preview} onClick={() => setView(fitView(diagram))} title={t('diagrams.feynman.fitTitle')}>{t('diagrams.common.fit')}</button>
             {preview
-              ? <button className="btn btn-primary" style={smallButton} onClick={() => setPreview(null)}>Back to editing</button>
-              : <button className="btn btn-primary" style={smallButton} onClick={startPreview} disabled={!diagram.edges.length}>Preview build</button>}
+              ? <button className="btn btn-primary" style={smallButton} onClick={() => setPreview(null)}>{t('diagrams.common.backToEditing')}</button>
+              : <button className="btn btn-primary" style={smallButton} onClick={startPreview} disabled={!diagram.edges.length}>{t('diagrams.common.previewBuild')}</button>}
           </div>
-          <a href="/#docs/tutorials/feynman-diagrams" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>How to use</a>
-          <button onClick={cancel} aria-label="Close" style={iconButton}><X size={18} /></button>
+          <a href="/#docs/tutorials/feynman-diagrams" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>{t('diagrams.common.howToUse')}</a>
+          <button onClick={cancel} aria-label={t('common.close')} style={iconButton}><X size={18} /></button>
         </div>
 
         <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
           {/* Line styles */}
-          <div role="toolbar" aria-label="Line styles" style={{ width: 140, flex: 'none', borderRight: '1px solid var(--border, #333)', padding: 10, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 5, alignContent: 'start', overflowY: 'auto', opacity: preview ? 0.4 : 1, pointerEvents: preview ? 'none' : undefined }}>
-            <button type="button" aria-pressed={tool === 'select'} onClick={() => pickTool('select')} title="Select and move (V)"
+          <div role="toolbar" aria-label={t('diagrams.feynman.lineStyles')} style={{ width: 140, flex: 'none', borderRight: '1px solid var(--border, #333)', padding: 10, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 5, alignContent: 'start', overflowY: 'auto', opacity: preview ? 0.4 : 1, pointerEvents: preview ? 'none' : undefined }}>
+            <button type="button" aria-pressed={tool === 'select'} onClick={() => pickTool('select')} title={t('diagrams.circuit.selectTitle', { keys: 'V' })}
               style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: 8, padding: '7px 9px', borderRadius: 6, fontSize: 12, cursor: 'pointer', color: 'var(--text-primary, #fff)', border: `1px solid ${tool === 'select' ? 'var(--accent, #6366f1)' : 'transparent'}`, background: tool === 'select' ? 'rgba(99,102,241,0.18)' : 'none' }}>
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 1.5v11.2l3-2.9 2 4.6 2-.9-2-4.5h4.1z" fill="currentColor" /></svg>
-              Select <span style={{ ...smallLabel, fontSize: 10 }}>V</span>
+              {t('diagrams.circuit.select')} <span style={{ ...smallLabel, fontSize: 10 }}>V</span>
             </button>
-            {FEYNMAN_TOOLS.map(t => {
-              const type = FEYNMAN_TYPES[t]
+            {FEYNMAN_TOOLS.map(k => {
+              const type = FEYNMAN_TYPES[k], name = t(`diagrams.feynman.line.${k}`)
               return (
-                <button key={t} type="button" aria-pressed={tool === t} onClick={() => pickTool(t)} title={`${type.name} line: ${type.usual}${type.key ? ` (${type.key.toUpperCase()})` : ''}`}
-                  style={{ display: 'grid', justifyItems: 'center', alignContent: 'start', gap: 3, padding: '7px 2px 6px', borderRadius: 6, fontSize: 10.5, lineHeight: 1.2, cursor: 'pointer', color: 'var(--text-primary, #fff)', textAlign: 'center', border: `1px solid ${tool === t ? 'var(--accent, #6366f1)' : 'transparent'}`, background: tool === t ? 'rgba(99,102,241,0.18)' : 'none' }}>
-                  <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: rail[t] }} />
-                  {type.name}
+                <button key={k} type="button" aria-pressed={tool === k} onClick={() => pickTool(k)} title={t('diagrams.feynman.toolTitle', { name, usual: t(`diagrams.feynman.usual.${k}`) }) + (type.key ? ` (${type.key.toUpperCase()})` : '')}
+                  style={{ display: 'grid', justifyItems: 'center', alignContent: 'start', gap: 3, padding: '7px 2px 6px', borderRadius: 6, fontSize: 10.5, lineHeight: 1.2, cursor: 'pointer', color: 'var(--text-primary, #fff)', textAlign: 'center', border: `1px solid ${tool === k ? 'var(--accent, #6366f1)' : 'transparent'}`, background: tool === k ? 'rgba(99,102,241,0.18)' : 'none' }}>
+                  <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: rail[k] }} />
+                  {name}
                 </button>
               )
             })}
@@ -447,11 +452,11 @@ export default function FeynmanEditorModal({ initial, slideBg = '#1e1e2e', isNew
             </div>
             {preview && (
               <div style={{ ...row, fontSize: 12.5, color: 'var(--text-secondary, #ccc)' }}>
-                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(-1)} disabled={preview.step <= 0} aria-label="Previous step">◀</button>
-                <span style={{ minWidth: 92, textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>Step {preview.step} of {steps}</span>
-                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(1)} disabled={preview.step >= steps} aria-label="Next step">▶</button>
-                <button className="btn btn-secondary" style={smallButton} onClick={replay}>Replay</button>
-                {!steps && <span style={smallLabel}>Every line shows from the start. Give lines steps on the right to build the diagram up.</span>}
+                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(-1)} disabled={preview.step <= 0} aria-label={t('diagrams.common.previousStep')}>◀</button>
+                <span style={{ minWidth: 92, textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>{t('diagrams.common.stepOf', { n: preview.step, total: steps })}</span>
+                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(1)} disabled={preview.step >= steps} aria-label={t('diagrams.common.nextStep')}>▶</button>
+                <button className="btn btn-secondary" style={smallButton} onClick={replay}>{t('diagrams.common.replay')}</button>
+                {!steps && <span style={smallLabel}>{t('diagrams.feynman.noSteps')}</span>}
               </div>
             )}
             {showTikz && (
@@ -475,11 +480,11 @@ export default function FeynmanEditorModal({ initial, slideBg = '#1e1e2e', isNew
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 18px', borderTop: '1px solid var(--border, #333)' }}>
-          <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => setShowTikz(v => !v)} aria-pressed={showTikz}>{showTikz ? 'Hide TikZ' : 'Show TikZ'}</button>
-          <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={copyTikz} disabled={!diagram.vertices.length}>{copied ? 'Copied' : 'Copy TikZ-Feynman'}</button>
+          <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => setShowTikz(v => !v)} aria-pressed={showTikz}>{showTikz ? t('diagrams.common.hideTikz') : t('diagrams.common.showTikz')}</button>
+          <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={copyTikz} disabled={!diagram.vertices.length}>{copied ? t('common.copied') : t('diagrams.feynman.copyTikz')}</button>
           <span style={{ flex: 1 }} />
-          <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={cancel}>Cancel</button>
-          <button className="btn btn-primary" style={{ fontSize: 12 }} onClick={save} disabled={!diagram.edges.length}>{isNew ? 'Insert' : 'Save'}</button>
+          <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={cancel}>{t('common.cancel')}</button>
+          <button className="btn btn-primary" style={{ fontSize: 12 }} onClick={save} disabled={!diagram.edges.length}>{isNew ? t('common.insert') : t('common.save')}</button>
         </div>
       </div>
     </div>
@@ -487,162 +492,165 @@ export default function FeynmanEditorModal({ initial, slideBg = '#1e1e2e', isNew
 }
 
 function LinePanel({ e, ink, editSelected, onDelete }) {
+  const t = useT()
   const type = FEYNMAN_TYPES[e.particle]
   const loop = e.from === e.to
   return (
     <>
       <section style={section}>
-        <div style={sectionTitle}>Line</div>
+        <div style={sectionTitle}>{t('diagrams.feynman.lineTitle')}</div>
         <label style={{ display: 'grid', gap: 4 }}>
-          <span>Style</span>
+          <span>{t('diagrams.common.style')}</span>
           <select value={e.particle} onChange={ev => editSelected(o => { o.particle = ev.target.value })} style={inputStyle}>
-            {FEYNMAN_TOOLS.map(t => <option key={t} value={t}>{FEYNMAN_TYPES[t].name}</option>)}
+            {FEYNMAN_TOOLS.map(k => <option key={k} value={k}>{t(`diagrams.feynman.line.${k}`)}</option>)}
           </select>
         </label>
         {!loop && (
           <div style={row}>
-            <button className="btn btn-secondary" style={smallButton} onClick={() => editSelected(o => reverseLine(o))} title="Swap its ends, which flips its arrow">Reverse</button>
-            <button className="btn btn-secondary" style={smallButton} disabled={Math.abs(e.bend || 0) < 0.02} onClick={() => editSelected(o => { o.bend = 0 })}>Straighten</button>
+            <button className="btn btn-secondary" style={smallButton} onClick={() => editSelected(o => reverseLine(o))} title={t('diagrams.feynman.swapEnds')}>{t('diagrams.common.reverse')}</button>
+            <button className="btn btn-secondary" style={smallButton} disabled={Math.abs(e.bend || 0) < 0.02} onClick={() => editSelected(o => { o.bend = 0 })}>{t('diagrams.feynman.straighten')}</button>
           </div>
         )}
       </section>
       <section style={section}>
         <label style={{ display: 'grid', gap: 4 }}>
-          <span>Label</span>
-          <input value={e.label} placeholder="TeX, like e^- or \gamma" spellCheck={false} onChange={ev => editSelected(o => { o.label = ev.target.value }, 'label:' + e.id)} style={texInput} />
+          <span>{t('diagrams.common.label')}</span>
+          <input value={e.label} placeholder={t('diagrams.feynman.labelPlaceholder')} spellCheck={false} onChange={ev => editSelected(o => { o.label = ev.target.value }, 'label:' + e.id)} style={texInput} />
         </label>
         <Chips items={type.chips} onPick={tex => editSelected(o => { o.label = tex })} />
-        <div style={row}><button className="btn btn-secondary" style={smallButton} disabled={!e.label} onClick={() => editSelected(o => { o.labelSide = -(o.labelSide || 1) })}>Move label across</button></div>
+        <div style={row}><button className="btn btn-secondary" style={smallButton} disabled={!e.label} onClick={() => editSelected(o => { o.labelSide = -(o.labelSide || 1) })}>{t('diagrams.feynman.moveLabel')}</button></div>
       </section>
       <section style={section}>
         <label style={{ display: 'grid', gap: 4 }}>
-          <span>Momentum arrow</span>
+          <span>{t('diagrams.feynman.momentum')}</span>
           <input value={e.momentum} placeholder="p, k, q, p_1 + k" spellCheck={false} onChange={ev => editSelected(o => { o.momentum = ev.target.value }, 'momentum:' + e.id)} style={texInput} />
         </label>
         <Chips items={['p', 'k', 'q', 'p_1', 'p_2', "p'"]} onPick={tex => editSelected(o => { o.momentum = tex })} />
         <div style={row}>
-          <button className="btn btn-secondary" style={smallButton} disabled={!e.momentum} onClick={() => editSelected(o => { o.momentumSide = -(o.momentumSide || -1) })}>Other side</button>
-          <button className="btn btn-secondary" style={smallButton} disabled={!e.momentum} onClick={() => editSelected(o => { o.momentumReverse = !o.momentumReverse })}>Point the other way</button>
+          <button className="btn btn-secondary" style={smallButton} disabled={!e.momentum} onClick={() => editSelected(o => { o.momentumSide = -(o.momentumSide || -1) })}>{t('diagrams.feynman.otherSide')}</button>
+          <button className="btn btn-secondary" style={smallButton} disabled={!e.momentum} onClick={() => editSelected(o => { o.momentumReverse = !o.momentumReverse })}>{t('diagrams.feynman.otherWay')}</button>
         </div>
       </section>
       <section style={section}>
-        <div style={sectionTitle}>Color</div>
+        <div style={sectionTitle}>{t('common.color')}</div>
         <Swatches value={e.color} ink={ink} onChange={c => editSelected(o => { o.color = c })} />
       </section>
       <section style={section}>
-        <div style={sectionTitle}>Appears</div>
-        <Stepper label="Step" value={e.step || 0} onChange={n => editSelected(o => { o.step = n })} />
+        <div style={sectionTitle}>{t('diagrams.common.appears')}</div>
+        <Stepper label={t('diagrams.common.step')} value={e.step || 0} onChange={n => editSelected(o => { o.step = n })} />
       </section>
-      <div><button className="btn btn-secondary" style={{ ...smallButton, color: '#e5484d' }} onClick={onDelete}>Delete line</button></div>
+      <div><button className="btn btn-secondary" style={{ ...smallButton, color: '#e5484d' }} onClick={onDelete}>{t('diagrams.feynman.deleteLine')}</button></div>
     </>
   )
 }
 
 function VertexPanel({ v, diagram, ink, steps, lastLine, editSelected, edit, onDelete, onSelect }) {
+  const t = useT()
   const deg = degrees(diagram)[v.id] || 0
   const auto = vertexStep({ ...diagram }, { ...v, step: null })
   return (
     <>
       <section style={section}>
-        <div style={sectionTitle}>Vertex</div>
+        <div style={sectionTitle}>{t('diagrams.circuit.vertex')}</div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 4 }}>
-          {VERTEX_KINDS.map(([k, name]) => (
-            <button key={k} type="button" aria-pressed={(v.kind || 'auto') === k} title={k === 'auto' ? 'A dot where three or more lines meet' : name}
+          {VERTEX_KINDS.map(([k]) => (
+            <button key={k} type="button" aria-pressed={(v.kind || 'auto') === k} title={k === 'auto' ? t('diagrams.feynman.autoDot') : t(`diagrams.feynman.vertexKind.${k}`)}
               onClick={() => editSelected(o => { o.kind = k })}
               style={{ display: 'grid', justifyItems: 'center', gap: 2, padding: '5px 2px 4px', fontSize: 10.5, borderRadius: 6, cursor: 'pointer', color: 'var(--text-primary, #fff)', border: `1px solid ${(v.kind || 'auto') === k ? 'var(--accent, #6366f1)' : 'var(--border, #333)'}`, background: (v.kind || 'auto') === k ? 'rgba(99,102,241,0.18)' : 'var(--bg-hover, #252530)' }}>
-              <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: kindIcon(k) }} />{name}
+              <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: kindIcon(k) }} />{t(`diagrams.feynman.vertexKind.${k}`)}
             </button>
           ))}
         </div>
-        <span style={smallLabel}>{deg === 1 ? 'The end of an external leg.' : `${deg} line ends meet here.`} At {Math.round(v.x * 100) / 100}, {Math.round(v.y * 100) / 100} cm.</span>
+        <span style={smallLabel}>{deg === 1 ? t('diagrams.feynman.externalLeg') : t('diagrams.feynman.endsMeet', { count: deg })} {t('diagrams.circuit.at', { x: Math.round(v.x * 100) / 100, y: Math.round(v.y * 100) / 100 })}</span>
       </section>
       <section style={section}>
         <label style={{ display: 'grid', gap: 4 }}>
-          <span>Label</span>
-          <input value={v.label} placeholder="TeX, like \mu^+" spellCheck={false} onChange={ev => editSelected(o => { o.label = ev.target.value }, 'vlabel:' + v.id)} style={texInput} />
+          <span>{t('diagrams.common.label')}</span>
+          <input value={v.label} placeholder={t('diagrams.common.texLike', { example: '\\mu^+' })} spellCheck={false} onChange={ev => editSelected(o => { o.label = ev.target.value }, 'vlabel:' + v.id)} style={texInput} />
         </label>
         <label style={{ display: 'grid', gap: 4 }}>
-          <span>Label position</span>
+          <span>{t('diagrams.circuit.labelPosition')}</span>
           <select value={v.labelAt || 'auto'} onChange={ev => editSelected(o => { o.labelAt = ev.target.value })} style={inputStyle}>
-            <option value="auto">Away from its lines</option>
-            <option value="above">Above</option>
-            <option value="below">Below</option>
-            <option value="left">Left</option>
-            <option value="right">Right</option>
+            <option value="auto">{t('diagrams.feynman.awayFromLines')}</option>
+            <option value="above">{t('diagrams.circuit.above')}</option>
+            <option value="below">{t('diagrams.circuit.below')}</option>
+            <option value="left">{t('common.left')}</option>
+            <option value="right">{t('common.right')}</option>
           </select>
         </label>
       </section>
       <section style={section}>
-        <div style={sectionTitle}>Color</div>
+        <div style={sectionTitle}>{t('common.color')}</div>
         <Swatches value={v.color} ink={ink} onChange={c => editSelected(o => { o.color = c })} />
       </section>
       <section style={section}>
         <label style={{ display: 'grid', gap: 4 }}>
-          <span>Appears</span>
+          <span>{t('diagrams.common.appears')}</span>
           <select value={v.step == null ? 'auto' : String(v.step)} onChange={ev => editSelected(o => { o.step = ev.target.value === 'auto' ? null : Number(ev.target.value) })} style={inputStyle}>
-            <option value="auto">With its first line ({stepName(auto).toLowerCase()})</option>
-            {Array.from({ length: steps + 2 }, (_, i) => <option key={i} value={String(i)}>{stepName(i)}</option>)}
+            <option value="auto">{t('diagrams.feynman.withFirstLine', { step: lowerName(stepName(t, auto)) })}</option>
+            {Array.from({ length: steps + 2 }, (_, i) => <option key={i} value={String(i)}>{stepName(t, i)}</option>)}
           </select>
         </label>
       </section>
       <div style={row}>
-        <button className="btn btn-secondary" style={smallButton} title={`A loop from this vertex back to itself, drawn as a ${FEYNMAN_TYPES[lastLine].name.toLowerCase()} line`}
-          onClick={() => { const id = edit(d => addLine(d, v.id, v.id, lastLine).id); onSelect({ kind: 'e', id }) }}>Add a loop</button>
-        <button className="btn btn-secondary" style={{ ...smallButton, color: '#e5484d' }} onClick={onDelete}>Delete vertex</button>
+        <button className="btn btn-secondary" style={smallButton} title={t('diagrams.feynman.loopTitle', { name: lowerName(t(`diagrams.feynman.line.${lastLine}`)) })}
+          onClick={() => { const id = edit(d => addLine(d, v.id, v.id, lastLine).id); onSelect({ kind: 'e', id }) }}>{t('diagrams.feynman.addLoop')}</button>
+        <button className="btn btn-secondary" style={{ ...smallButton, color: '#e5484d' }} onClick={onDelete}>{t('diagrams.circuit.deleteVertex')}</button>
       </div>
     </>
   )
 }
 
 function DiagramPanel({ diagram, settings, setSettings, warn, steps, edit, preview }) {
+  const t = useT()
   const counts = {}
   for (const e of diagram.edges) counts[e.step || 0] = (counts[e.step || 0] || 0) + 1
   return (
     <>
       <section style={section}>
-        <div style={sectionTitle}>Diagram</div>
-        <span style={smallLabel}>{diagram.vertices.length} vertices, {diagram.edges.length} lines{steps ? `, built in ${steps} step${steps === 1 ? '' : 's'}` : ''}.</span>
+        <div style={sectionTitle}>{t('diagrams.optics.diagram')}</div>
+        <span style={smallLabel}>{t('diagrams.feynman.vertexCount', { count: diagram.vertices.length })}, {t('diagrams.feynman.lineCount', { count: diagram.edges.length })}{steps ? t('diagrams.circuit.builtIn', { count: steps }) : ''}.</span>
         {diagram.edges.length > 0 && (
           <div role="status" style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: '8px 10px', borderRadius: 6, border: `1px solid ${warn.length ? 'rgba(245,165,36,0.6)' : 'var(--border, #333)'}`, background: 'var(--bg-hover, #252530)' }}>
             <span style={{ width: 8, height: 8, borderRadius: '50%', marginTop: 4, flex: 'none', background: warn.length ? '#f5a524' : '#22c55e' }} />
             <span>{warn.length
-              ? `Fermion arrows don’t flow through ${warn.length} vertex${warn.length === 1 ? '' : 'es'} (circled). Reverse a line there, or leave it for an effective vertex.`
-              : 'Fermion arrows flow through every vertex.'}</span>
+              ? t('diagrams.feynman.flowWarn', { count: warn.length })
+              : t('diagrams.feynman.flowOk')}</span>
           </div>
         )}
         <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          Line color
+          {t('diagrams.common.lineColor')}
           <input type="color" value={settings.color} onChange={e => setSettings(s => ({ ...s, color: e.target.value }))}
             style={{ width: 28, height: 22, border: '1px solid var(--border, #333)', borderRadius: 4, cursor: 'pointer', padding: 0, background: 'none' }} />
         </label>
       </section>
       <section style={section}>
-        <div style={sectionTitle}>Build steps</div>
+        <div style={sectionTitle}>{t('diagrams.circuit.buildSteps')}</div>
         {steps > 0
           ? Array.from({ length: steps }, (_, i) => i + 1).map(n => (
             <div key={n} style={{ display: 'grid', gridTemplateColumns: '20px minmax(0, 1fr)', gap: 6, alignItems: 'center' }}>
               <b style={{ textAlign: 'center', fontVariantNumeric: 'tabular-nums', color: preview?.step === n ? 'var(--accent, #6366f1)' : 'var(--text-muted, #888)' }}>{n}</b>
-              <input value={diagram.captions[n] || ''} aria-label={`Caption for step ${n}`} placeholder={`Caption (${counts[n] || 0} line${counts[n] === 1 ? '' : 's'})`}
+              <input value={diagram.captions[n] || ''} aria-label={t('diagrams.common.captionFor', { n })} placeholder={t('diagrams.feynman.captionLines', { count: counts[n] || 0 })}
                 onChange={e => edit(d => { d.captions[n] = e.target.value }, 'caption:' + n)}
                 style={{ ...inputStyle, borderColor: preview?.step === n ? 'var(--accent, #6366f1)' : undefined }} />
             </div>
           ))
-          : <span style={smallLabel}>Every line shows from the start. Select a line and give it a step, or number the lines by time.</span>}
+          : <span style={smallLabel}>{t('diagrams.feynman.noStepsPanel')}</span>}
         <div style={row}>
-          <button className="btn btn-secondary" style={smallButton} disabled={!diagram.edges.length} onClick={() => edit(stepsByTime)} title="Steps from left to right">Number by time</button>
-          <button className="btn btn-secondary" style={smallButton} disabled={!steps} onClick={() => edit(d => { for (const e of d.edges) e.step = 0; for (const v of d.vertices) v.step = null })}>Clear steps</button>
+          <button className="btn btn-secondary" style={smallButton} disabled={!diagram.edges.length} onClick={() => edit(stepsByTime)} title={t('diagrams.feynman.byTimeTitle')}>{t('diagrams.feynman.byTime')}</button>
+          <button className="btn btn-secondary" style={smallButton} disabled={!steps} onClick={() => edit(d => { for (const e of d.edges) e.step = 0; for (const v of d.vertices) v.step = null })}>{t('diagrams.common.clearSteps')}</button>
         </div>
         {steps > 0 && (
           <>
             <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              First step at slide step
+              {t('diagrams.common.firstStepAt')}
               <input type="number" min={1} max={1000} value={settings.stepStart}
                 onChange={e => { const n = Math.round(Number(e.target.value)); if (n >= 1 && n <= 1000) setSettings(s => ({ ...s, stepStart: n })) }}
                 style={{ ...inputStyle, width: 60 }} />
             </label>
             <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
               <input type="checkbox" checked={settings.dimPast} onChange={e => setSettings(s => ({ ...s, dimPast: e.target.checked }))} style={{ accentColor: 'var(--accent)' }} />
-              Fade earlier steps
+              {t('diagrams.circuit.fadeEarlier')}
             </label>
           </>
         )}

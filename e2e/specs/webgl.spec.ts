@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Spherical harmonics draw with WebGL, whose context a browser can take away
 // at any time (the GPU reset, memory short): they get another and draw again,

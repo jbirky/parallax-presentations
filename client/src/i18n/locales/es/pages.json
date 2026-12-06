@@ -1,0 +1,93 @@
+{
+  "_review": [
+    "*"
+  ],
+  "askNewLink": "Pide un enlace nuevo a la persona que te lo envió.",
+  "toPresentations": "Ir a tus presentaciones",
+  "openingInvitation": "Abriendo la invitación…",
+  "notNow": "Ahora no",
+  "teamJoin": {
+    "already": {
+      "owner": "Ya estás en {team}, con el rol de propietario.",
+      "admin": "Ya estás en {team}, con el rol de administrador.",
+      "member": "Ya estás en {team}, con el rol de miembro.",
+      "viewer": "Ya estás en {team}, con el rol de lector."
+    },
+    "openTeam": "Abrir el equipo",
+    "invitedBy": {
+      "owner": "{name} te invitó a unirte a {team} con el rol de propietario",
+      "admin": "{name} te invitó a unirte a {team} con el rol de administrador",
+      "member": "{name} te invitó a unirte a {team} con el rol de miembro",
+      "viewer": "{name} te invitó a unirte a {team} con el rol de lector"
+    },
+    "invited": {
+      "owner": "Te invitaron a unirte a {team} con el rol de propietario",
+      "admin": "Te invitaron a unirte a {team} con el rol de administrador",
+      "member": "Te invitaron a unirte a {team} con el rol de miembro",
+      "viewer": "Te invitaron a unirte a {team} con el rol de lector"
+    },
+    "seatsFull": "Todos los puestos de {team} están ocupados. Pide a su propietario que agregue un puesto y vuelve a abrir este enlace.",
+    "roleNotes": {
+      "admin": "Como administrador, podrás invitar a personas y cambiar sus roles.",
+      "member": "Ocuparás uno de los puestos del equipo.",
+      "viewer": "Los lectores no ocupan ningún puesto del equipo."
+    },
+    "joining": "Uniéndote…",
+    "join": "Unirme al equipo"
+  },
+  "invite": {
+    "alreadyEdit": "Ya puedes editar «{title}»",
+    "invitedEdit": "{name} te invitó a editar «{title}»",
+    "untitled": "Sin título",
+    "canChange": "Podrás cambiarla y subir archivos a ella, y aparecerá en tu panel en Compartidas contigo.",
+    "welcomeMonth": "Te damos la bienvenida a Parallax: acepta y recibe un mes gratis de Pro.",
+    "welcomeDays": "Te damos la bienvenida a Parallax: acepta y recibe {count} días gratis de Pro.",
+    "opening": "Abriendo…",
+    "open": "Abrir presentación",
+    "accept": "Aceptar y abrir"
+  },
+  "consent": {
+    "notHere": "Esta página se abre cuando una app de IA pide iniciar sesión en Parallax.",
+    "anApp": "Una app de IA",
+    "wants": "{name} quiere usar tu cuenta de Parallax",
+    "from": "Desde <b>{host}</b>",
+    "unverifiedHost": "Parallax no puede confirmar quién creó esta app: te devuelve a <b>{host}</b>. Permítela solo si acabas de conectarla tú.",
+    "unverified": "Parallax no puede confirmar quién creó esta app. Permítela solo si acabas de conectarla tú.",
+    "signedInAs": "Sesión iniciada como <b>{who}</b>",
+    "ableTo": "Podrá:",
+    "presentations": "Listar tus presentaciones, crear nuevas y cambiar las que puedes editar, como tú",
+    "scopes": {
+      "profile": "Ver tu nombre y tu foto",
+      "email": "Ver tu dirección de correo",
+      "offline_access": "Seguir conectada hasta que la desactives, en Acceso para IA"
+    },
+    "undo": "Antes de cada sesión se guarda una versión, así que puedes deshacer sus cambios desde el historial de versiones. Desactívala cuando quieras en Parallax, en Acceso para IA.",
+    "goingBack": "Volviendo…",
+    "deny": "Denegar",
+    "allowing": "Permitiendo…",
+    "allow": "Permitir"
+  },
+  "templateUse": {
+    "gone": "Esa plantilla ya no está disponible.",
+    "loadFailed": "No se pudieron cargar las plantillas. Inténtalo de nuevo en un momento.",
+    "seeTemplates": "Ver las plantillas",
+    "opening": "Abriendo la plantilla…",
+    "title": "Empieza una presentación a partir de «{title}»",
+    "copyNote": "Se guarda una copia en tus presentaciones, tuya para cambiar. La plantilla queda como está.",
+    "making": "Creando tu copia…",
+    "make": "Crear mi copia"
+  },
+  "guest": {
+    "loading": "Cargando…",
+    "unavailable": "El modo invitado no está disponible ahora. Inicia sesión para usar el editor.",
+    "signIn": "Iniciar sesión",
+    "ended": "Esta sesión de invitado terminó, y su presentación y sus archivos se borraron.",
+    "startNew": "Empezar una nueva sesión de invitado",
+    "tryAgain": "Intentar de nuevo",
+    "verifyFailed": "La verificación falló. Recarga la página e inténtalo de nuevo.",
+    "title": "Prueba el editor como invitado",
+    "intro": "No necesitas cuenta. Tu presentación y tus archivos se borran al cerrar esta pestaña, o tras {hours} horas sin actividad. Para conservar tu trabajo, usa {path} antes de irte.",
+    "opening": "Abriendo…",
+    "open": "Abrir el editor"
+  }
+}

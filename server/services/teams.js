@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Teams, in the cloud version (phase 1 of the team subscriptions plan): a team
 // has members in one of four roles and pays for seats; people join through
@@ -30,10 +30,13 @@ const TOKEN_PATTERN = /^[A-Za-z0-9_-]{43}$/
 
 const hashOf = token => crypto.createHash('sha256').update(token).digest('hex')
 
+// `coded`: { code, vars } for the client to say it in its language
+// (locales/<lang>/errors.json), sent beside the English message
 class TeamError extends Error {
-  constructor(status, message) {
+  constructor(status, message, coded = null) {
     super(message)
     this.status = status
+    this.coded = coded
   }
 }
 

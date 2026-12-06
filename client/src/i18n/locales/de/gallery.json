@@ -1,0 +1,616 @@
+{
+  "_review": [
+    "*"
+  ],
+  "_note": "Drafted by Claude from en/gallery.json on 2026-12-05; waiting for a native speaker's review. Empty _review once reviewed.",
+  "fields": {
+    "Architecture": "Architektur",
+    "Art": "Kunst",
+    "Astronomy": "Astronomie",
+    "Biology": "Biologie",
+    "Business": "Wirtschaft",
+    "Chemistry": "Chemie",
+    "Design": "Design",
+    "Earth and environment": "Erde und Umwelt",
+    "Economics": "Volkswirtschaft",
+    "Engineering": "Ingenieurwesen",
+    "Engineering and CS": "Ingenieurwesen und Informatik",
+    "Food and cooking": "Essen und Kochen",
+    "Games": "Spiele",
+    "History": "Geschichte",
+    "Literature": "Literatur",
+    "Mathematics": "Mathematik",
+    "Medicine": "Medizin",
+    "Music": "Musik",
+    "Philosophy": "Philosophie",
+    "Physics": "Physik",
+    "Urban planning": "Stadtplanung"
+  },
+  "items": {
+    "chemistry": {
+      "title": "Periodensystem und Koffein",
+      "desc": "Ein Periodensystem zum Erkunden und ein Koffeinmolekül aus PubChem, das du drehen und zoomen kannst.",
+      "tags": [
+        "Periodensystem",
+        "3D-Molekül"
+      ]
+    },
+    "circuit": {
+      "title": "Schaltungen, gelöst",
+      "desc": "Ein Spannungsteiler und eine Wheatstone-Brücke, mit Messwerten aus dem Gleichstromlöser und fließendem Strom.",
+      "tags": [
+        "Schaltung"
+      ]
+    },
+    "exoplanets": {
+      "title": "Alle Exoplaneten, immer aktuell",
+      "desc": "Ein Live-Datensatz aus dem NASA Exoplanet Archive, täglich aktualisiert: Umlaufzeit und Masse jedes Planeten, Entdeckungen nach Jahr und die neuesten Funde.",
+      "tags": [
+        "Live-Datensatz",
+        "Graph mit Daten"
+      ]
+    },
+    "feynman": {
+      "title": "Feynman-Diagramme",
+      "desc": "Gluonfusion zu einem Higgs und Compton-Streuung, Propagator für Propagator gezeichnet.",
+      "tags": [
+        "Feynman-Diagramm"
+      ]
+    },
+    "freebody": {
+      "title": "Kräfte auf einen Block",
+      "desc": "Ein Block, der einen Hang hinabgleitet, und ein schräg gezogener Schlitten, jede Kraft in einem eigenen Schritt.",
+      "tags": [
+        "Freikörperbild"
+      ]
+    },
+    "gaia": {
+      "title": "Die Sonnenumgebung",
+      "desc": "Jeder gut vermessene Stern im Umkreis von 50 Parsec, aus ESAs Gaia-Archiv: ein HR-Diagramm, dann Anzahlen, die mit dem Quadrat der Entfernung wachsen.",
+      "tags": [
+        "Live-Datensatz",
+        "Graph mit Daten"
+      ]
+    },
+    "gantt": {
+      "title": "Ein Beobachtungsprojekt planen",
+      "desc": "Ein Jahr mit Anträgen, Beobachtungskampagnen und Auswertung als Gantt-Diagramm, Abschnitt für Abschnitt aufgebaut, dann ein dreijähriges Förderprojekt in Monaten.",
+      "tags": [
+        "Gantt-Diagramm"
+      ]
+    },
+    "geometry": {
+      "title": "Euklid I.1",
+      "desc": "Ein gleichseitiges Dreieck mit Zirkel und Lineal, dann der Satz des Thales. Zieh die Punkte.",
+      "tags": [
+        "Geometrische Konstruktion"
+      ]
+    },
+    "logic": {
+      "title": "Digitale Logik",
+      "desc": "Ein Halbaddierer zum Anklicken, dann ein SPI-Byte als Zeitdiagramm.",
+      "tags": [
+        "Logikdiagramm",
+        "Zeitdiagramm"
+      ]
+    },
+    "navier-stokes": {
+      "title": "Navier–Stokes",
+      "desc": "Die Navier-Stokes-Gleichung Term für Term erklärt, dann eine Poiseuille-Strömung zwischen Platten, in TikZ gezeichnet.",
+      "tags": [
+        "Strömungsmechanik",
+        "Interaktive Gleichung",
+        "TikZ-Diagramm"
+      ]
+    },
+    "optics": {
+      "title": "Linsen, Spiegel und Licht",
+      "desc": "Strahlengänge, Strahl für Strahl gezeichnet: eine Linse und ein Hohlspiegel, die ihre Bilder finden, Totalreflexion und ein Prisma, das weißes Licht zerlegt.",
+      "tags": [
+        "Strahlengang"
+      ]
+    },
+    "orbitals": {
+      "title": "Orbitale und Flächen",
+      "desc": "Die Kugelflächenfunktion Y₂¹ in WebGL, dann eine 3D-Fläche, die sich von selbst dreht.",
+      "tags": [
+        "Kugelflächenfunktionen",
+        "3D-Graph"
+      ]
+    },
+    "rotation": {
+      "title": "Warum Galaxien zu schnell rotieren",
+      "desc": "Eine Rotationskurve mit einem dunklen Halo, den du mit Schiebereglern einstellst, dann die Bayes-Formel Term für Term erklärt.",
+      "tags": [
+        "Graph mit Schiebereglern",
+        "Interaktive Gleichung"
+      ]
+    },
+    "venn": {
+      "title": "Venn-Diagramme",
+      "desc": "Das De-Morgan-Gesetz Schritt für Schritt schattiert, dann eine Wahrscheinlichkeitsaufgabe.",
+      "tags": [
+        "Venn-Diagramm"
+      ]
+    },
+    "8-bit-talk": {
+      "title": "8-Bit-Vortrag",
+      "desc": "Sieben Folien im 8-Bit-Design Pixel darüber, wie eine CPU addiert: ein Sternenfeld-Titel, ein Level-up-Abschnittstitel, goldene Pfeil-Aufzählungen mit Code in VT323, Vergleichsfelder, eine Wahrheitstabelle und ein Byte aus Bitzellen.",
+      "tags": [
+        "Design Pixel",
+        "Informatik",
+        "Tabelle",
+        "Formen"
+      ]
+    },
+    "anatomy-lecture": {
+      "title": "Anatomievorlesung",
+      "desc": "Zehn Tafeln im Design Fabrica, im Stil eines anatomischen Atlas, zum Plexus brachialis: ein gestochener Titel, Aufzählungen, die sich wie eine Legende lesen, eine Nervenkarte zum Überfahren und Ebene für Ebene Durchgehen, ein Explorer für klinische Läsionen und eine Übersichtstabelle. Setz deine eigenen Strukturen ein.",
+      "tags": [
+        "Design Fabrica",
+        "Vorlesung",
+        "Interaktive Nervenkarte",
+        "Klinische Bezüge",
+        "Vortragsnotizen"
+      ]
+    },
+    "anatomy-of-a-fugue": {
+      "title": "Anatomie einer Fuge",
+      "desc": "Bachs Fuge in c-Moll (BWV 847) im Design Stretto zerlegt: Thema und Antwort als abspielbare Notation, ihre Konturen in einem Live-Graphen, die Exposition in drei Stimmen, eine taktgenaue Karte aller Einsätze und der Schluss über dem Orgelpunkt.",
+      "tags": [
+        "Design Stretto",
+        "Bach",
+        "Kontrapunkt",
+        "Notenschrift",
+        "Gantt-Diagramm",
+        "Graphen"
+      ]
+    },
+    "architecture-design-review": {
+      "title": "Architektur-Entwurfsbesprechung",
+      "desc": "Elf Folien im Design Parti für die Vorentwurfsbesprechung eines Hauses am Hang: ein Deckblatt mit Schriftfeld, ein Lageplan, ein Grundriss der Eingangsebene und ein Schnitt als Zeichnungen, Planvermerke, Raumstempel, eine Revisionswolke und ein Raumbuch. Setz dein eigenes Projekt und deine Zeichnungen ein.",
+      "tags": [
+        "Design Parti",
+        "Architektur",
+        "Entwurfsbesprechung",
+        "Zeichnungen",
+        "Atelier"
+      ]
+    },
+    "bauhaus-lecture": {
+      "title": "Bauhaus-Vorlesung",
+      "desc": "Elf Folien im rot-schwarz-weißen Design Bauhaus: eine Gliederung, die zu jedem Teil gleitet, sobald du ihn erreichst, ein Lehrplandiagramm und Werkstatt-Piktogramme aus Formen und eine anime.js-Zeitleiste, die abspielt und sich durchscrollen lässt.",
+      "tags": [
+        "Design Bauhaus",
+        "Animierte Gliederung",
+        "anime.js",
+        "Formen"
+      ]
+    },
+    "beamer-seminar-talk": {
+      "title": "Beamer-Seminarvortrag",
+      "desc": "Zehn Frames im Beamer-Stil im Design Lemma zum Zwischenwertsatz: eine klickbare Gliederung, ein ε–δ-Graph mit Hover-Notizen, ein Quiz zur Stetigkeit, Beweise, die sich Zeile für Zeile aufdecken, ein Bisektionsschritt-für-Schritt und Schieberegler für den Wert, die Fehlerschranke und eine kubische Funktion.",
+      "tags": [
+        "Design Lemma",
+        "Mathematik",
+        "Graph mit Schiebereglern",
+        "Overlays"
+      ]
+    },
+    "bioinformatics-talk": {
+      "title": "Bioinformatik-Vortrag",
+      "desc": "Zehn Folien im Design DNA zum Lesen des CFTR-Gens mit Long Reads: ein Doppelhelix-Titel, Sequenzen Base für Base eingefärbt, ein Alignment der F508del-Deletion, eine Variant-Calling-Pipeline, eine Tabelle im Journal-Stil, ein Sequenzlogo und ein Read-Pileup.",
+      "tags": [
+        "Design DNA",
+        "Genomik",
+        "Sequenzen",
+        "Formen"
+      ]
+    },
+    "classical-mechanics-seminar": {
+      "title": "Seminar zur klassischen Mechanik",
+      "desc": "Zehn Folien im Design Cycloid, Newton gegen Lagrange: das Brachistochronen-Rennen auf dem Titel, kleinste Wirkung unter jedem Titel, Propositionen für die Gleichungen, eine Fußzeile aus Perlen und vier Freikörperbilder, die Kraft für Kraft entstehen, von der schiefen Ebene mit Reibung bis zum Pendel.",
+      "tags": [
+        "Design Cycloid",
+        "Kleinste Wirkung",
+        "Freikörperbilder",
+        "Gleichungen"
+      ]
+    },
+    "close-reading-of-to-autumn": {
+      "title": "Textanalyse von „An den Herbst“",
+      "desc": "Eine beispielhafte Textanalyse von Keats’ „An den Herbst“: jede Strophe mit schwierigen Wörtern, die beim Überfahren erklärt werden, und Klang- und Bildebenen Klick für Klick, dann das Versmaß skandiert, die Form und zwei kritische Lesarten.",
+      "tags": [
+        "HTML-Einbettung",
+        "Zeitleiste",
+        "Zitate"
+      ]
+    },
+    "cooking-class-recipe": {
+      "title": "Rezept für den Kochkurs",
+      "desc": "Zehn Folien im Design Mise, die durch ein Rezept führen, eine Shakshuka für den Feierabend: Zutaten zum Abhaken, ein Portionsrechner, der zwischen metrischen und US-Einheiten umrechnet, nummerierte Schritte, Kochtipps auf Haftnotizen, eine Nährwerttabelle und Varianten. Setz dein eigenes Rezept ein.",
+      "tags": [
+        "Design Mise",
+        "Rezepte",
+        "Kochen",
+        "Essen",
+        "Interaktiv"
+      ]
+    },
+    "design-review": {
+      "title": "Entwurfsprüfung",
+      "desc": "Neun technische Zeichnungsblätter im Design Mission für die Entwurfsprüfung einer Trägerrakete: eine mit der Zeichnung verknüpfte Stückliste, ein Anforderungsfilter, ein Subsystemdiagramm, Schieberegler zur Raketengleichung, ein Bahnplaner, eine Aufstiegskonsole und eine Go/No-go-Abstimmung.",
+      "tags": [
+        "Design Mission",
+        "Ingenieurwesen",
+        "Graph mit Schiebereglern",
+        "Interaktiv"
+      ]
+    },
+    "dynamical-systems-lecture": {
+      "title": "Vorlesung zu dynamischen Systemen",
+      "desc": "Elf Folien im Design Separatrix für eine erste Vorlesung zu dynamischen Systemen: ein sich zeichnender Lorenz-Attraktor, Richtungsfelder, lineare und nichtlineare Phasenporträts als Live-Graphen, die Separatrix des Pendels, ein nächtlicher Rössler-Trenner, sensitive Abhängigkeit, die logistische Abbildung und Räuber–Beute.",
+      "tags": [
+        "Design Separatrix",
+        "Dynamische Systeme",
+        "Chaos",
+        "Phasenporträts",
+        "Interaktiv"
+      ]
+    },
+    "electricity-magnetism-lecture": {
+      "title": "Vorlesung Elektrizität und Magnetismus",
+      "desc": "Eine 50-minütige Vorlesung zum Anpassen: das Coulomb-Gesetz, Feldlinien mit Live-Schieberegler, eine Verständnisfrage, das Gauß’sche Gesetz, ein RC-Kreis, Induktion und die Maxwell-Gleichungen, mit Platzhaltern zum Ausfüllen.",
+      "tags": [
+        "Physik",
+        "Vorlesung",
+        "Graphen",
+        "Schaltungen",
+        "Gleichungen"
+      ]
+    },
+    "falling-block-game-talk": {
+      "title": "Vortrag mit Fallblock-Spiel",
+      "desc": "Drei Folien im Design Blockfall: ein Titel, dessen Stein beim Präsentieren in den Schacht fällt, eine Gliederung in nummerierten Zellen und ein Fallblock-Puzzle, das live auf der Folie spielbar ist, mit Punktestand, Levels und Vorschaufenster, und Tasten, die bei Pause wieder die Präsentation steuern.",
+      "tags": [
+        "Design Blockfall",
+        "Spiel",
+        "Spielbare Einbettung",
+        "Gliederung",
+        "Drei Folien"
+      ]
+    },
+    "geometry-constructions-lesson": {
+      "title": "Unterrichtsstunde zu geometrischen Konstruktionen",
+      "desc": "Fünfzehn Folien im Design Quadrille für eine Schulstunde zu Zirkel und Lineal: neun Konstruktionen, die sich Klick für Klick selbst zeichnen, von Euklids gleichseitigem Dreieck über die Dreieckszentren bis zum Satz des Thales, mit Satzkästen, einem zweispaltigen Beweis und einem Abschlusszettel.",
+      "tags": [
+        "Design Quadrille",
+        "Geometrie",
+        "Konstruktionen",
+        "Oberstufe",
+        "Interaktiv"
+      ]
+    },
+    "how-a-cell-divides": {
+      "title": "Wie sich eine Zelle teilt",
+      "desc": "Elf Folien im Design Cell für eine behutsame Zellbiologie-Vorlesung: eine Zelle zum Beschriften, Membranpotential nach Nernst und GHK, Osmose bis zur Lyse, FRAP, das D zurückgewinnt, der Zellzyklus unter Checkpoint-Wirkstoffen, eine Spindel, die auf jedes Kinetochor wartet, Wachstumskurven und unter dem Mikroskop gezählte Zellkerne.",
+      "tags": [
+        "Design Cell",
+        "Zellbiologie",
+        "Mitose",
+        "Mikroskopie",
+        "Vorlesung",
+        "Interaktiv"
+      ]
+    },
+    "how-a-linux-machine-works": {
+      "title": "Wie ein Linux-Rechner funktioniert",
+      "desc": "Elf Folien im Design Runlevel für eine behutsame Systemvorlesung: ein abspielbarer Bootvorgang, ein Menü für die Vortragslänge, der Dateisystembaum, Rechtebits mit umask, ein Prozessbaum zum Signalisieren, Umleitungen wie in bash, der CFS-Scheduler, cgroups mit einem OOM-Kill, Paketauflösung und ein Selbsttest.",
+      "tags": [
+        "Design Runlevel",
+        "Betriebssysteme",
+        "Systemadministration",
+        "Systemprogrammierung",
+        "Interaktiv"
+      ]
+    },
+    "how-maps-shape-what-we-see": {
+      "title": "Wie Karten prägen, was wir sehen",
+      "desc": "Zwölf Folien im Design Graticule als Einführung in Karten und Geodaten: Höhenlinien lesen, ein Punkt in drei Koordinatensystemen, fünf Projektionen mit Tissot’schen Indikatrizen, Großkreise und Loxodromen, Maßstab, vier Arten der Klassifizierung, Schummerung, Morans I und IDW. Alles lässt sich in einem Formular bearbeiten.",
+      "tags": [
+        "Design Graticule",
+        "Kartografie",
+        "GIS",
+        "Kartenprojektionen",
+        "Räumliche Statistik",
+        "Interaktiv"
+      ]
+    },
+    "inside-the-atom": {
+      "title": "Im Inneren des Atoms",
+      "desc": "Vierzehn Folien im Design Valence als Einführung in Atome und Grundlagen der Chemie: ein Atom bauen, Rutherfords Goldfolie, Orbitale der Reihe nach besetzt, das Periodensystem, Isotope und Atommasse, das Mol, Bindungen und 3D-Formen und das Ausgleichen von Gleichungen. Alles läuft mit echten Daten und lässt sich in einem Formular bearbeiten.",
+      "tags": [
+        "Design Valence",
+        "Chemie",
+        "Atombau",
+        "Periodensystem",
+        "Stöchiometrie",
+        "Interaktiv"
+      ]
+    },
+    "journal-club-paper": {
+      "title": "Paper für den Journal Club",
+      "desc": "Zwölf Folien im Design Preprint zu Temperaturen und Metallizitäten von M-Zwergen aus APOGEE mit The Cannon: ein Abstract, Hover-Notizen zur Modellgleichung, ein Testschritt mit Schiebereglern, die Abbildungen des Papers in umschaltbaren Feldern, eine booktabs-Tabelle, eine Folie für Gutachter 2 und echte Literaturangaben.",
+      "tags": [
+        "Design Preprint",
+        "Journal Club",
+        "Graph mit Schiebereglern",
+        "Zitate",
+        "Interaktiv"
+      ]
+    },
+    "listening-to-spacetime": {
+      "title": "Der Raumzeit lauschen",
+      "desc": "Zwölf Folien im Design Inspiral als Einführung in Gravitationswellen: Testteilchen unter beiden Polarisationen, was eine Welle stark macht, der Chirp mit Ton, ein Interferometer, Signal gegen Rauschen, eine Matched-Filter-Suche, zwei Detektoren und der Himmel und die Geschwindigkeit der Gravitation. Alles lässt sich in einem Formular bearbeiten.",
+      "tags": [
+        "Design Inspiral",
+        "Gravitationswellen",
+        "Allgemeine Relativitätstheorie",
+        "Astrophysik",
+        "Kolloquium",
+        "Interaktiv"
+      ]
+    },
+    "machine-learning-lecture": {
+      "title": "Vorlesung Maschinelles Lernen",
+      "desc": "Elf Folien im Design Holdout darüber, wie Modelle lernen: Gradientenabstieg, lineare und logistische Regression, k-nächste Nachbarn, k-Means, Überanpassung, ein kleines neuronales Netz und ROC-Kurven, jeweils live auf der Folie trainiert mit reproduzierbaren Spieldaten, die du bearbeiten kannst, zum Schluss eine Model Card.",
+      "tags": [
+        "Design Holdout",
+        "Maschinelles Lernen",
+        "Vorlesung",
+        "Live-Modelle",
+        "Interaktiv"
+      ]
+    },
+    "open-source-package-talk": {
+      "title": "Vortrag über ein Open-Source-Paket",
+      "desc": "Zehn Folien im Design Upstream, angelehnt an eine Repository-Seite, über das Python-Paket spotgp: Themen-Pills und Buttons mit Zählern, README-Überschriften, ein Diff, fünf Arten von Hinweisen, eine gestreifte Tabelle, Repository-Karten, eine Release-Zeitleiste, ein Testlauf und ein Jahr echter Commits.",
+      "tags": [
+        "Design Upstream",
+        "Open Source",
+        "Python",
+        "Diff"
+      ]
+    },
+    "parallax-research-talk": {
+      "title": "Parallax-Forschungsvortrag",
+      "desc": "Dreizehn Folien im Design Parallax, dem eigenen Look von Parallax, für einen Forschungsvortrag darüber, warum Galaxien zu schnell rotieren: Titel- und Abschnittsfolien in Tinte, eine Live-Rotationskurve mit Schiebereglern, eine Gleichung, die sich selbst erklärt, Code, eine Tabelle und echte Zitate. Setz deine eigene Forschung ein.",
+      "tags": [
+        "Design Parallax",
+        "Forschungsvortrag",
+        "Graph mit Schiebereglern",
+        "Interaktive Gleichung",
+        "Zitate"
+      ]
+    },
+    "particle-physics-colloquium": {
+      "title": "Teilchenphysik-Kolloquium",
+      "desc": "Elf Folien im dunklen Design Beamline darüber, wie ein Collider ein Teilchen findet: Strahlen, die du kollidieren lassen kannst, die Beschleunigerkette als Gliederung, Schieberegler für Geschwindigkeit und Magnete, Live-Kollisionsraten, sechs Detektorsignaturen, eine Ereignisanzeige mit invarianter Masse und ein Higgs-Peak, der mit den Daten wächst.",
+      "tags": [
+        "Design Beamline",
+        "Teilchenphysik",
+        "Graph mit Schiebereglern",
+        "Zitate",
+        "Interaktiv"
+      ]
+    },
+    "perspective-workshop": {
+      "title": "Perspektiv-Workshop",
+      "desc": "Ein Zeichenkurs im Design Veduta: Zieh den Fluchtpunkt, und ein Raum in Zentralperspektive zeichnet sich neu, verschieb die Augenhöhe, und eine Kiste in Zweipunktperspektive dreht sich, teile und wiederhole eine Wand mit Diagonalen, sieh die 1/d-Verkürzung in einem Live-Graphen, dann ein kurzer Geschichtsabriss, typische Fehler und Übungen.",
+      "tags": [
+        "Design Veduta",
+        "Zeichnen",
+        "Live-Geometrie",
+        "Graph",
+        "Übungen"
+      ]
+    },
+    "planetary-science-talk": {
+      "title": "Vortrag Planetenforschung",
+      "desc": "Zweiundzwanzig Folien im Design Regolith darüber, wie sich die Venus entwickelt hat, vom Kern bis ins All: ein bis zum Kern aufgeschnittener Planet und eine sinkende Sonde, die sich beim Präsentieren bewegen, Abbildung 1 aus Garcia et al. (2026) als interaktiver Querschnitt der Modellannahmen, Live-Graphen und Gleichungen.",
+      "tags": [
+        "Design Regolith",
+        "Planetenforschung",
+        "Venus",
+        "Interaktive Abbildung",
+        "Graphen mit Schiebereglern",
+        "Gleichungen"
+      ]
+    },
+    "platform-architecture-review": {
+      "title": "Plattform-Architekturbesprechung",
+      "desc": "Eine Architekturbesprechung einer fiktiven Abrechnungsplattform im Design Fanout: ein System, das sich zusammensetzt, während eine Anfrage es erreicht, eine Kontextansicht, die sich in Container öffnet, ein Latenz-Wasserfall, Failover-Neunen, M/M/c-Skalierung, eine Warteschlange, Mandantenkosten, SLO-Burn-Rates und ein Entscheidungsprotokoll. Jedes Diagramm lässt sich in einem Formular bearbeiten.",
+      "tags": [
+        "Design Fanout",
+        "Softwarearchitektur",
+        "Systemdesign",
+        "Zuverlässigkeit",
+        "SaaS",
+        "Interaktiv"
+      ]
+    },
+    "probability-and-statistics-lecture": {
+      "title": "Vorlesung Wahrscheinlichkeit und Statistik",
+      "desc": "Eine zehnfolige Einführungsvorlesung in Quincunx: ein Live-Galtonbrett auf dem Titel, dann Münzwürfe, zwei Würfel, der zentrale Grenzwertsatz, Monte-Carlo-π, Bayes’sches Aktualisieren, Konfidenzintervalle und ein Hypothesentest. Jedes ist ein reproduzierbares Experiment, dessen Texte und Zahlen sich in einem Formular bearbeiten lassen.",
+      "tags": [
+        "Wahrscheinlichkeit",
+        "Statistik",
+        "Simulation",
+        "Bayes’sche Inferenz",
+        "Vorlesung"
+      ]
+    },
+    "quantum-mechanics-lecture": {
+      "title": "Vorlesung Quantenmechanik",
+      "desc": "Sechzehn Folien im Design Eigenstate für eine erste Vorlesung zur Quantenmechanik: der Doppelspalt Photon für Photon, Ort und Impuls, die Schrödinger-Gleichung, ein Teilchen im Kasten, der Oszillator und die Orbitale des Wasserstoffs, ein Wellenpaket, das durch eine Barriere tunnelt, und die Messung eines Spins.",
+      "tags": [
+        "Design Eigenstate",
+        "Quantenmechanik",
+        "Wellenfunktionen",
+        "Tunneleffekt",
+        "Interaktiv"
+      ]
+    },
+    "race-car-engineering-talk": {
+      "title": "Vortrag Rennwagentechnik",
+      "desc": "Dreizehn Folien im Design Downforce zur Technik eines Rennwagens: das Reglement als Konstruktionsrahmen, Abtrieb, der mit dem Quadrat der Geschwindigkeit wächst, in einem Live-Graphen, ein Rundenzeitmodell für Flügeleinstellungen auf zwei Strecken, die Hybrid-Antriebseinheit, Reifen und ihr Arbeitsfenster sowie Gewicht und Sicherheit.",
+      "tags": [
+        "Design Downforce",
+        "Ingenieurwesen",
+        "Aerodynamik",
+        "Motorsport",
+        "Interaktiv"
+      ]
+    },
+    "science-case": {
+      "title": "Wissenschaftliche Begründung",
+      "desc": "Zwölf Folien im marineblau-roten Design Kourou, die für einen Enceladus-Lander werben: ein Sternenfeld-Titel, Kennzahlkarten, die ihre Geschichten aufklappen, eine Zeitleiste zum Durchklicken, ein Ballistikgraph mit Schieberegler und eine Landeplatzkarte, auf der du die Ellipse verschiebst.",
+      "tags": [
+        "Design Kourou",
+        "Planetenforschung",
+        "Graph mit Schiebereglern",
+        "Interaktiv"
+      ]
+    },
+    "seed-pitch": {
+      "title": "Seed-Pitch",
+      "desc": "Zehn Tabellenblätter im Design Ledger für die Seed-Runde eines fiktiven Unternehmens: Flip-Cards, eine Vorbereitungsliste mit Tagesauswahl und Hotspots, ein Marktmodell, Traktionsbalken, Schieberegler zur Unit Economics, eine verschiebbare Wettbewerbskarte und ein Mittelverwendungsplaner, der immer 100% ergibt.",
+      "tags": [
+        "Design Ledger",
+        "Startup-Pitch",
+        "Graph mit Schiebereglern",
+        "Interaktiv"
+      ]
+    },
+    "software-design-talk": {
+      "title": "Vortrag Softwaredesign",
+      "desc": "Zehn Folien im Design Gutter zu Ports und Adaptern: Gutter und Statusleiste eines Editors um jede Folie, TypeScript in Code-Elementen und in Codeblöcken mit Datei-Tabs, ein Architekturdiagramm aus Formen und Hinweis-, Tipp- und Warnungs-Callouts.",
+      "tags": [
+        "Design Gutter",
+        "Code",
+        "Formen",
+        "Callouts"
+      ]
+    },
+    "space-science-public-talk": {
+      "title": "Öffentlicher Vortrag Weltraumforschung",
+      "desc": "Ein öffentlicher Astronomievortrag mit neun Folien im Design Zenith: randlose Raumsondenfotos, jedes mit Bildnachweis in der Bildunterschrift. Bildkarten führen zu jeder Station; der Mars hat sechs Hotspots, die Säulen der Schöpfung wechseln per Wischblende von sichtbar zu infrarot, eine maßstäbliche Zeitleiste öffnet jede Mission, und eine Galerie öffnet sich in voller Größe.",
+      "tags": [
+        "Design Zenith",
+        "Astronomie",
+        "Öffentlicher Vortrag",
+        "Weltraumfotos",
+        "Interaktiv"
+      ]
+    },
+    "special-relativity-lecture": {
+      "title": "Vorlesung Spezielle Relativitätstheorie",
+      "desc": "Dreizehn Beamer-Frames im Design Turin für eine erste Vorlesung zur speziellen Relativitätstheorie: γ, Längenkontraktion und Raumzeitdiagramme mit Schiebereglern, eine Lichtuhr und die Weltlinien der Zwillinge zum Ausprobieren, Geschwindigkeitsaddition, Myonen aus der kosmischen Strahlung, vier Paradoxa zum Aufklappen und E² = (pc)² + (mc²)².",
+      "tags": [
+        "Design Turin",
+        "Physik",
+        "Graph mit Schiebereglern",
+        "Interaktiv"
+      ]
+    },
+    "supply-and-demand-lecture": {
+      "title": "Vorlesung Angebot und Nachfrage",
+      "desc": "Siebzehn Folien im Design Equilibrium für eine erste Vorlesung zu Angebot und Nachfrage: Live-Graphen, in denen du den Preis ziehst, die Kurven verschiebst, eine Steuer hinzufügst und den maximalen Erlös findest, eine Gleichung, die sich selbst erklärt, ein Klick-Quiz, ein Markt im Hörsaal und echte Literaturangaben.",
+      "tags": [
+        "Design Equilibrium",
+        "Volkswirtschaft",
+        "Vorlesung",
+        "Graphen mit Schiebereglern",
+        "Klick-Quiz",
+        "Vortragsnotizen"
+      ]
+    },
+    "supply-chain-logistics-talk": {
+      "title": "Vortrag Lieferketten-Logistik",
+      "desc": "Vierzehn Folien im Design Manifest für einen Vortrag über den globalen Warenverkehr: eine Weltkarte der Schifffahrtsrouten und ein Containerschiff, die sich beim Präsentieren bewegen, ein Live-Graph zum Sicherheitsbestand mit Schiebereglern, Code, eine Tabelle der Engpässe und ein echtes Zitat. Setz deine eigenen Routen ein.",
+      "tags": [
+        "Design Manifest",
+        "Lieferketten",
+        "Logistik",
+        "Animierte Karte",
+        "Graph mit Schiebereglern",
+        "Interaktiv"
+      ]
+    },
+    "the-trolley-problem": {
+      "title": "Das Trolley-Problem",
+      "desc": "Ein Philosophievortrag im Design Aporia: Das Publikum stimmt über den Weichenfall ab, und der Vortrag folgt seiner Antwort, dann die Brücke, was 5.000 Menschen sagten, als Live-Graph, die Fälle als Wahrheitstabelle und die Lehre von der Doppelwirkung als Logikgatter.",
+      "tags": [
+        "Design Aporia",
+        "Ethik",
+        "Publikumsumfragen",
+        "Verzweigte Folien",
+        "Wahrheitstabellen",
+        "Graphen"
+      ]
+    },
+    "thinking-in-blocks": {
+      "title": "In Blöcken denken",
+      "desc": "Elf Folien im Design Partition zur Matrixstruktur, gezeichnet als partitionierte Matrizen: C = AB Eintrag für Eintrag, Blockprodukte, eine Galerie mit neun Strukturen, eine schrittweise LU-Zerlegung, das Schur-Komplement, Niedrigrang-Bilder der SVD und eine 2 × 2-Abbildung, jeweils eine Live-Einbettung, die sich in einem Formular bearbeiten lässt.",
+      "tags": [
+        "Design Partition",
+        "Lineare Algebra",
+        "Matrixstruktur",
+        "Blockdiagramme",
+        "Interaktiv"
+      ]
+    },
+    "transit-proposal": {
+      "title": "ÖPNV-Vorschlag",
+      "desc": "Elf Folien im Design Transit, die eine Querlinie für eine fiktive Stadt vorschlagen: Die Fußzeile ist die Route des Vortrags, Stationen springen zu ihren Teilen, eine Linienauswahl über dem Netzplan, ein Fahrtplaner, der Verbindungen vergleicht, ein Taktgraph mit Schiebereglern und Betriebshinweise.",
+      "tags": [
+        "Design Transit",
+        "Stadtplanung",
+        "Fahrtplaner",
+        "Graph mit Schiebereglern",
+        "Interaktiv"
+      ]
+    },
+    "unix-shell-workshop": {
+      "title": "Unix-Shell-Workshop",
+      "desc": "Elf Folien im Terminalfenster-Look im Design Prompt für einen Unix-Shell-Workshop: an einem Prompt getippte Titel, eine tmux-Statusleiste, eine simulierte Shell über einem Beispielprojekt, eine Pipeline, die du Stufe für Stufe aufbaust, Schleifen und ein erstes Skript, ein Graph zum Amdahl’schen Gesetz mit Schiebereglern und eine Übung.",
+      "tags": [
+        "Design Prompt",
+        "Unix-Shell",
+        "Workshop",
+        "Graph mit Schiebereglern",
+        "Interaktiv"
+      ]
+    },
+    "why-a-fifth-sounds-right": {
+      "title": "Warum eine Quinte richtig klingt",
+      "desc": "Eine Musikvorlesung über Konsonanz: Verschieb ein Frequenzverhältnis und sieh zu, wie zwei Wellen in ein Muster einrasten, hör es dir an und sieh dann den Grund in der Obertonreihe, einer Rauigkeitskurve und der Stimmung, mit Noten, die sich aufbauen und abspielen.",
+      "tags": [
+        "Notenschrift",
+        "Graph-Schieberegler",
+        "HTML-Einbettung"
+      ]
+    },
+    "world-war-ii-history-lecture": {
+      "title": "Geschichtsvorlesung Zweiter Weltkrieg",
+      "desc": "Elf Folien zum Zweiten Weltkrieg im Stil einer Archivakte, erzählt auf dreizehn Zeitleisten: der Weg in den Krieg, Europa und der Pazifik auf gemeinsamen Daten, der Holocaust, eine Tabelle der Opfer, die Nachkriegsordnung und Diskussionsfragen. Daten und Details stehen in den Vortragsnotizen.",
+      "tags": [
+        "Geschichte",
+        "Zweiter Weltkrieg",
+        "Vorlesung",
+        "Zeitleisten",
+        "Vortragsnotizen"
+      ]
+    }
+  }
+}

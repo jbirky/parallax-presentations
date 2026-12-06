@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Signing in to the account-level MCP server (/mcp, account.js) with OAuth,
 // in the cloud version. AI chat apps such as claude.ai and ChatGPT can't
@@ -42,6 +42,9 @@ const NAME_MAX_BYTES = 64 * 1024
 const FETCH = { firstByteMs: NAME_FETCH_MS, totalMs: NAME_FETCH_MS, maxBytes: NAME_MAX_BYTES, maxRedirects: 2, politeMs: 0 }
 // Clerk's authorization server metadata, for apps that look for it here
 const SERVER_METADATA_MS = 60 * 60 * 1000
+
+// The software_id the desktop app registers with (electron/cloud-sync.js)
+const DESKTOP_SOFTWARE_ID = 'parallax-desktop'
 
 // Names apps go by when their metadata gives none, by client metadata host
 const KNOWN_APPS = { 'claude.ai': 'Claude', 'chatgpt.com': 'ChatGPT', 'chat.openai.com': 'ChatGPT' }
@@ -185,21 +188,26 @@ function createBetterAuthOAuth({ storage, getAuth, provision, origin }) {
   const openIdConfiguration = () => getAuth().api.getOpenIdConfig()
 
   // The name an app registered with: its CIMD document's client_name, or
-  // the one it gave dynamic registration
-  async function appName(clientId) {
+  // the one it gave dynamic registration; and whether it is the desktop app
+  // (it registers with software_id parallax-desktop, DESKTOP_SOFTWARE_ID),
+  // which signs in to keep an offline copy (services/sync-feed.js):
+  // { name, device }
+  async function appInfo(clientId) {
     const known = names.get(clientId)
-    if (known && known.until > Date.now()) return known.name
+    if (known && known.until > Date.now()) return known
     let name = ''
+    let device = false
     try {
-      const { rows: [client] } = await storage.query('SELECT name FROM auth_oauth_client WHERE client_id = $1', [clientId])
+      const { rows: [client] } = await storage.query('SELECT name, software_id FROM auth_oauth_client WHERE client_id = $1', [clientId])
       name = client?.name || ''
+      device = client?.software_id === DESKTOP_SOFTWARE_ID
       if (!name && /^https:\/\//.test(clientId)) name = KNOWN_APPS[new URL(clientId).host] || new URL(clientId).host
     } catch (err) {
       console.error('MCP OAuth: reading an app\'s name failed:', err.message)
     }
-    name = String(name).replace(/\s+/g, ' ').trim() || 'AI app'
-    names.set(clientId, { name, until: Date.now() + NAME_CACHE_MS })
-    return name
+    const info = { name: String(name).replace(/\s+/g, ' ').trim() || (device ? 'Parallax desktop' : 'AI app'), device }
+    names.set(clientId, { ...info, until: Date.now() + NAME_CACHE_MS })
+    return info
   }
 
   // The access token's claims, checked against Better Auth's keys (read in
@@ -232,8 +240,10 @@ function createBetterAuthOAuth({ storage, getAuth, provision, origin }) {
     // A token outlives its cache entry by no more than its own expiry
     const until = Math.min(Date.now() + TOKEN_CACHE_MS, (claims.exp || 0) * 1000)
     const user = await provision(claims.sub)
-    const app = await connectApp(storage, { userId: user.id, client: claims.azp, name: await appName(claims.azp) })
-    const found = app.off ? { off: true, name: app.name } : { id: app.id, name: app.name, scopes: app.scopes, userId: app.userId, userPlan: app.userPlan, app: true }
+    const { name, device } = await appInfo(claims.azp)
+    const app = await connectApp(storage, { userId: user.id, client: claims.azp, name, device })
+    const found = app.off ? { off: true, name: app.name, device: app.device }
+      : { id: app.id, name: app.name, scopes: app.scopes, userId: app.userId, userPlan: app.userPlan, app: true, device: app.device }
     if (tokens.size >= TOKEN_CACHE_MAX) tokens.delete(tokens.keys().next().value)
     tokens.set(key, { account: found, until })
     return found
@@ -244,4 +254,4 @@ function createBetterAuthOAuth({ storage, getAuth, provision, origin }) {
   return { enabled, issuer, resourceMetadata, challenge, authorizationServerMetadata, openIdConfiguration, account, forget }
 }
 
-module.exports = { createOAuth, createBetterAuthOAuth, frontendApi }
+module.exports = { createOAuth, createBetterAuthOAuth, frontendApi, DESKTOP_SOFTWARE_ID }

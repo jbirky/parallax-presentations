@@ -1,0 +1,457 @@
+{
+  "_review": [
+    "*"
+  ],
+  "email": {
+    "signIn": {
+      "subject": "{code} ist dein Anmeldecode für Parallax",
+      "body": "Dein Code für die Anmeldung bei Parallax lautet {code}.",
+      "expires": "Er gilt 10 Minuten. Wenn du nicht versucht hast, dich anzumelden, kannst du diese E-Mail ignorieren: Ohne den Code kommt niemand hinein."
+    },
+    "verify": {
+      "subject": "{code} ist dein Bestätigungscode für Parallax",
+      "body": "Dein Code, um diese Adresse zu deinem Parallax-Konto hinzuzufügen, lautet {code}.",
+      "expires": "Er gilt {minutes} Minuten. Wenn du ihn nicht angefordert hast, kannst du diese E-Mail ignorieren: Ohne den Code ändert sich nichts."
+    },
+    "deletion": {
+      "subject": "Dein Parallax-Konto wird gelöscht",
+      "body": "Du hast die Löschung deines Parallax-Kontos beantragt. Das Konto und alles darin wird am {day} gelöscht.",
+      "keep": "Du hast es dir anders überlegt? Melde dich vorher unter {url} an und wähle „Mein Konto behalten“.",
+      "download": "Bis zu diesem Datum kannst du noch alles über „Deine Daten“ im Kontomenü herunterladen."
+    },
+    "teamInvite": {
+      "invitedBy": "{name} hat dich eingeladen",
+      "invited": "Du bist eingeladen",
+      "subject": "{who}, {team} auf Parallax beizutreten",
+      "lead": "{who}, {team} auf Parallax beizutreten.",
+      "heading": "{who}, {team} beizutreten",
+      "roles": {
+        "admin": "Als Admin kannst du die Präsentationen des Teams erstellen und bearbeiten, Leute einladen und das Team verwalten.",
+        "member": "Als Mitglied kannst du die Präsentationen des Teams erstellen und bearbeiten.",
+        "viewer": "Als Betrachter kannst du die Präsentationen des Teams ansehen, ohne sie zu ändern."
+      },
+      "until": " bis zum {day}",
+      "forWhom": "Der Link funktioniert nur für {email}{until}. Melde dich mit dieser Adresse an oder erstelle damit ein kostenloses Konto, um die Einladung anzunehmen.",
+      "ignore": "Wenn du das nicht erwartet hast, kannst du es ignorieren: Es passiert nichts, solange du den Link nicht öffnest.",
+      "joinText": "Tritt dem Team bei: {url}",
+      "joinButton": "{team} beitreten",
+      "orOpen": "Oder öffne diesen Link:"
+    }
+  },
+  "site": {
+    "tagline": "Interaktive Folien für komplexe Konzepte",
+    "description": "Parallax ist ein Folien-Editor, der in deinem Browser läuft. Setze Live-Graphen, Physikdiagramme und Schaltpläne, Formeln und 3D-Moleküle auf eine Folie und bewege sie, während du präsentierst. Kostenlos starten, Open Source.",
+    "chrome": {
+      "main": "Hauptinhalt",
+      "home": "Parallax-Startseite",
+      "beta": "Beta",
+      "signIn": "Anmelden",
+      "sections": "Bereiche",
+      "templates": "Vorlagen",
+      "plugins": "Plugins",
+      "tutorials": "Tutorials",
+      "install": "Installieren",
+      "docs": "Docs",
+      "support": "Hilfe",
+      "allExamples": "Alle Beispiele",
+      "toDark": "Zum dunklen Design wechseln",
+      "toLight": "Zum hellen Design wechseln",
+      "license": "© 2026 Parallax Presentations LLC. Lizenziert unter AGPL-3.0.",
+      "supportLine": "Support:",
+      "help": "Hilfe",
+      "privacy": "Datenschutz",
+      "sectionLinks": {
+        "features": "Funktionen",
+        "examples": "Beispiele",
+        "compare": "Im Vergleich mit anderen Tools",
+        "workflow": "So funktioniert’s",
+        "ai": "KI-Agenten",
+        "start": "Registrieren, selbst hosten oder herunterladen"
+      }
+    },
+    "example": {
+      "title": "{title} · Parallax-Beispiele",
+      "description": "{desc} Eine Live-Präsentation in Parallax.",
+      "descriptionBare": "{title}, eine Live-Präsentation in Parallax.",
+      "thumbAlt": "Die erste Folie von {title}",
+      "frameTitle": "{title}, eine Live-Präsentation in Parallax",
+      "openEditor": "Im Editor öffnen",
+      "openEditorNote": "Öffnet eine Kopie, die du ändern kannst, ganz ohne Konto. Sie bleibt, bis du den Tab schließt.",
+      "makeOwn": "Erstelle deine eigene mit Parallax",
+      "hint": "Eine Live-Präsentation, so wie sie vorgeführt wird. Klicke auf die Folie und drücke dann <kbd>→</kbd>, um sie Schritt für Schritt durchzugehen, und <kbd>←</kbd>, um zurückzugehen.",
+      "more": "Weitere Beispiele"
+    },
+    "template": {
+      "title": "{title} · Parallax-Vorlagen",
+      "description": "{desc} Eine Parallax-Vorlage zum Kopieren und Anpassen.",
+      "descriptionBare": "{title}, eine Parallax-Vorlage zum Kopieren und Anpassen.",
+      "label": "Vorlage",
+      "back": "← Zurück",
+      "next": "Weiter →",
+      "hint": "Zurück und Weiter gehen die Aufbauschritte jeder Folie durch, wie <kbd>←</kbd> und <kbd>→</kbd>. Wähle unten eine Folie, um direkt zu ihr zu springen.",
+      "slides": "Folien",
+      "slideLabel": "Folie {n}: {title}",
+      "showSlide": "Folie {n} anzeigen",
+      "use": "Diese Vorlage verwenden",
+      "copyNote": "Eine Kopie aller {count} Folien landet in deinen Präsentationen, und du kannst sie frei ändern. Die Vorlage selbst bleibt unverändert.",
+      "signInNote": "Falls du noch nicht angemeldet bist, meldest du dich zuerst an oder registrierst dich.",
+      "tryGuest": "Ohne Konto ausprobieren",
+      "theme": "Design",
+      "themeSr": " (Design)",
+      "ownTheme": ", ein eigenes Design der Präsentation auf Basis von {base}",
+      "ownColors": ", mit eigenen Farben",
+      "ownSheet": " und einem eigenen Stylesheet",
+      "textFont": "Schrift für Text",
+      "headingFont": "Schrift für Überschriften",
+      "stylesheet": "Das Stylesheet",
+      "contents": "Was drin ist",
+      "bySlide": "Folie für Folie",
+      "more": "Weitere Vorlagen",
+      "colors": {
+        "background": "Hintergrund",
+        "text": "Text",
+        "heading": "Überschriften",
+        "link": "Links",
+        "accent": "Akzent"
+      },
+      "sizes": {
+        "bodySize": "Fließtext",
+        "h1Size": "Überschrift 1",
+        "h2Size": "Überschrift 2, Folientitel",
+        "h3Size": "Überschrift 3"
+      },
+      "layouts": {
+        "title": "Titelfolie",
+        "title-content": "Titel und Inhalt",
+        "two-column": "Zwei Spalten",
+        "image-text": "Bild + Text",
+        "section-header": "Abschnittsüberschrift",
+        "three-column": "Drei Spalten",
+        "comparison": "Vergleich",
+        "big-number": "Große Zahl",
+        "system-axial": "Axial",
+        "system-bilateral": "Bilateral",
+        "system-grid": "Rastersystem",
+        "system-modular": "Modular",
+        "system-transitional": "Übergang",
+        "system-radial": "Radial"
+      },
+      "kinds": {
+        "text": {
+          "one": "Textfeld",
+          "other": "{count} Textfelder"
+        },
+        "shape": {
+          "one": "Form",
+          "other": "{count} Formen"
+        },
+        "image": {
+          "one": "Bild",
+          "other": "{count} Bilder"
+        },
+        "graph": {
+          "one": "Graph",
+          "other": "{count} Graphen"
+        },
+        "equation": {
+          "one": "Formel",
+          "other": "{count} Formeln"
+        },
+        "code": {
+          "one": "Codeblock",
+          "other": "{count} Codeblöcke"
+        },
+        "table": {
+          "one": "Tabelle",
+          "other": "{count} Tabellen"
+        },
+        "latex": {
+          "one": "LaTeX-Block",
+          "other": "{count} LaTeX-Blöcke"
+        },
+        "tikz": {
+          "one": "TikZ-Diagramm",
+          "other": "{count} TikZ-Diagramme"
+        },
+        "html": {
+          "one": "HTML-Einbettung",
+          "other": "{count} HTML-Einbettungen"
+        },
+        "video": {
+          "one": "Video",
+          "other": "{count} Videos"
+        },
+        "audio": {
+          "one": "Audioclip",
+          "other": "{count} Audioclips"
+        },
+        "molecule": {
+          "one": "Molekül",
+          "other": "{count} Moleküle"
+        },
+        "model": {
+          "one": "3D-Modell",
+          "other": "{count} 3D-Modelle"
+        },
+        "feynman": {
+          "one": "Feynman-Diagramm",
+          "other": "{count} Feynman-Diagramme"
+        },
+        "circuit": {
+          "one": "Schaltung",
+          "other": "{count} Schaltungen"
+        },
+        "logic": {
+          "one": "Logikdiagramm",
+          "other": "{count} Logikdiagramme"
+        },
+        "freebody": {
+          "one": "Kräftediagramm",
+          "other": "{count} Kräftediagramme"
+        },
+        "venn": {
+          "one": "Venn-Diagramm",
+          "other": "{count} Venn-Diagramme"
+        },
+        "timing": {
+          "one": "Zeitdiagramm",
+          "other": "{count} Zeitdiagramme"
+        },
+        "gantt": {
+          "one": "Gantt-Diagramm",
+          "other": "{count} Gantt-Diagramme"
+        },
+        "chart": {
+          "one": "Diagramm",
+          "other": "{count} Diagramme"
+        },
+        "music": {
+          "one": "Notensatz",
+          "other": "{count} Notensätze"
+        },
+        "imageviewer": {
+          "one": "Bildbetrachter",
+          "other": "{count} Bildbetrachter"
+        },
+        "raydiagram": {
+          "one": "Strahlendiagramm",
+          "other": "{count} Strahlendiagramme"
+        },
+        "geometry": {
+          "one": "Geometrische Konstruktion",
+          "other": "{count} geometrische Konstruktionen"
+        },
+        "periodic": {
+          "one": "Periodensystem",
+          "other": "{count} Periodensysteme"
+        },
+        "poll": {
+          "one": "Umfrage",
+          "other": "{count} Umfragen"
+        },
+        "harmonics": {
+          "one": "Kugelflächenfunktion",
+          "other": "{count} Kugelflächenfunktionen"
+        },
+        "timeline": {
+          "one": "Zeitleiste",
+          "other": "{count} Zeitleisten"
+        },
+        "text3d": {
+          "one": "3D-Text",
+          "other": "{count} 3D-Texte"
+        },
+        "textpath": {
+          "one": "Text auf einem Pfad",
+          "other": "{count} Texte auf Pfaden"
+        },
+        "drawing": {
+          "one": "Zeichnung",
+          "other": "{count} Zeichnungen"
+        },
+        "icon": {
+          "one": "Symbol",
+          "other": "{count} Symbole"
+        },
+        "callout": {
+          "one": "Hinweisfeld",
+          "other": "{count} Hinweisfelder"
+        },
+        "markdown": {
+          "one": "Markdown-Block",
+          "other": "{count} Markdown-Blöcke"
+        },
+        "p5": {
+          "one": "p5.js-Sketch",
+          "other": "{count} p5.js-Sketches"
+        },
+        "plugin": {
+          "one": "Plugin",
+          "other": "{count} Plugins"
+        },
+        "element": {
+          "one": "Element",
+          "other": "{count} Elemente"
+        }
+      }
+    },
+    "plugins": {
+      "title": "Plugins · Parallax",
+      "label": "Plugins",
+      "heading": "Plugins für Parallax",
+      "description": "Folienelemente von Menschen, die Parallax nutzen: Plots, Simulationen und Diagramme, jedes aus einem GitHub-Repo und vor der Aufnahme in die Liste geprüft.",
+      "search": "Plugins durchsuchen",
+      "sortBy": "Sortieren nach",
+      "sort": {
+        "installs": "Meistinstalliert",
+        "new": "Neueste",
+        "updated": "Kürzlich aktualisiert"
+      },
+      "category": "Kategorie",
+      "all": "Alle",
+      "none": "Keine passenden Plugins.",
+      "empty": "Noch sind keine Plugins gelistet.",
+      "installs": {
+        "one": "1 Installation",
+        "other": "{count} Installationen"
+      },
+      "categories": {
+        "math": "Mathematik",
+        "physics": "Physik",
+        "chemistry": "Chemie",
+        "biology": "Biologie",
+        "astronomy": "Astronomie",
+        "data": "Daten",
+        "computer science": "Informatik",
+        "teaching": "Lehre",
+        "other": "Sonstiges"
+      },
+      "publish": {
+        "title": "Eigenes Plugin erstellen",
+        "intro": "Ein Plugin ist ein öffentliches GitHub-Repo mit einer Webseite, dem Element, und einem Manifest, das es beschreibt. Die <link>Plugin-Vorlage</link> ist zum Kopieren gedacht: Sie enthält ein funktionierendes Beispiel, ein Pendel, mit Build, Tests und einer Prüfung der Regeln, die Parallax anwendet.",
+        "useTemplate": "Vorlage verwenden",
+        "fork": "Forken",
+        "copy": "<strong>Kopiere die Vorlage.</strong> Wähle „Vorlage verwenden“, melde dich bei Bedarf bei GitHub an und benenne das neue Repo nach deinem Plugin, etwa <code>parallax-orbits</code>. Beim ersten Push benennt eine GitHub Action das Plugin nach dem Repo: Seine ID wird <code>{pluginId}</code> und sein Name Orbits. Wenn du stattdessen forken möchtest, wähle „Fork“ und führe in deiner Kopie einmal <code>npm run setup</code> aus, denn ein Fork führt die Action nicht aus. Die Vorlage zu verwenden ist einfacher: Dein Plugin bekommt eine eigene Historie.",
+        "make": "<strong>Mach es zu deinem.</strong> Klone dein Repo und ersetze das Pendel in <code>src/</code> durch dein eigenes Element. Du brauchst Node 18 oder neuer, sonst nichts:",
+        "build": "schreibt die Seite des Plugins nach dist/",
+        "test": "die Tests des Beispiels, und ob dist/ zu src/ passt",
+        "check": "die Regeln, die Parallax beim Import anwendet",
+        "try": "Um das Element außerhalb von Parallax auszuprobieren, öffne <code>dist/sandbox.html</code> im Browser. Die Anleitung <link>Plugins schreiben</link> erklärt das Manifest, die Seite und worauf sie zugreifen kann.",
+        "tag": "<strong>Versehe eine Version mit einem Tag.</strong> Trage in <code>parallax-plugin.json</code> und <code>package.json</code> dieselbe Version ein, committe und pushe einen Tag dafür:",
+        "publish": "<strong>Veröffentliche es.</strong> Öffne im Editor Plugins › Plugins durchsuchen… › Veröffentlichen, füge die Adresse deines Repos ein und wähle den Tag. Ein Admin prüft jede Version, und nach der Freigabe erscheint sie hier. Spätere Versionen werden von selbst gefunden: Parallax sucht jede Nacht nach neuen Versions-Tags."
+      },
+      "page": {
+        "title": "{name} · Parallax-Plugins",
+        "allPlugins": "← Alle Plugins",
+        "version": "Version {version}",
+        "install": "In Parallax installieren",
+        "installNote": "Sein Element findest du dann im Plugins-Menü des Editors.",
+        "frameTitle": "{name}, live",
+        "hint": "Live auf einer neuen Folie, mit den Einstellungen, mit denen ein neues Element beginnt.",
+        "noReadme": "Dieses Plugin hat keine README.",
+        "details": "Details",
+        "versions": "Versionen",
+        "noSites": "Keine anderen Websites",
+        "facts": {
+          "version": "Version",
+          "updated": "Aktualisiert",
+          "listed": "Gelistet",
+          "installs": "Installationen",
+          "license": "Lizenz",
+          "elements": "Elemente",
+          "reaches": "Greift zu auf",
+          "source": "Quellcode",
+          "homepage": "Website"
+        }
+      }
+    },
+    "support": {
+      "title": "Hilfe und Support · Parallax",
+      "description": "Finde Antworten in der Parallax-Doku, melde ein Problem oder schreib dem Support eine E-Mail."
+    }
+  },
+  "join": {
+    "title": "Beitreten · Parallax",
+    "noscript": "Zum Beantworten von Fragen wird JavaScript benötigt.",
+    "footer": "Antworten sind anonym und werden nach 30 Tagen gelöscht.",
+    "privacy": "Datenschutz",
+    "language": "Sprache",
+    "reconnecting": "Verbindung wird wiederhergestellt…",
+    "joining": "Beitritt…",
+    "noSession": "Keine Live-Sitzung hat den Code {code}.",
+    "badCode": "Ein Code hat sechs Buchstaben und Ziffern.",
+    "enterCode": "Gib den Code vom Bildschirm ein",
+    "join": "Beitreten",
+    "joinTitle": "Einer Präsentation beitreten",
+    "votingClosed": "Die Abstimmung ist <c>geschlossen</c>.",
+    "marketClosed": "Markt <c>geschlossen</c>.",
+    "answers": "Antworten: {n}.",
+    "answersMedian": "Antworten: {n}, Median {median}.",
+    "answersAverage": "Antworten: {n}, Durchschnitt {average}.",
+    "loadFailed": "Laden fehlgeschlagen. Versuch es noch einmal.",
+    "sendFailed": "Senden fehlgeschlagen. Versuch es noch einmal.",
+    "findingPart": "Deine Rolle wird bestimmt…",
+    "buyer": "Du kaufst",
+    "seller": "Du verkaufst",
+    "buyerValue": "Eine Einheit ist dir {amount} wert.",
+    "sellerCost": "Eine Einheit herzustellen kostet dich {amount}.",
+    "buyerAsk": "Das Höchste, was du zahlst (bis {amount})",
+    "sellerAsk": "Das Wenigste, wofür du verkaufst ({amount} oder mehr)",
+    "makeOffer": "Angebot machen",
+    "setPrice": "Preis festlegen",
+    "change": "Ändern",
+    "offerAtMost": "Biete höchstens {amount}.",
+    "askAtLeast": "Verlange mindestens {amount}.",
+    "offerIn": "Dein Angebot ist abgegeben: {amount}. Du kannst es ändern, bis der Markt schließt.",
+    "priceIn": "Dein Preis ist abgegeben: {amount}. Du kannst ihn ändern, bis der Markt schließt.",
+    "noTrades": "Keine Geschäfte: Kein Angebot traf auf einen Preis.",
+    "priceWas": "Der Preis war {amount}.",
+    "didntSend": "Du hast keins abgegeben.",
+    "bought": "Du hast gekauft und {amount} verdient.",
+    "sold": "Du hast verkauft und {amount} verdient.",
+    "noTrade": "Diesmal kein Geschäft für dich.",
+    "fairPrice": "Mit den wahren Werten und Kosten läge der Preis bei {amount}.",
+    "askPlaceholder": "Stell eine Frage",
+    "yourQuestion": "Deine Frage",
+    "ask": "Fragen",
+    "typeQuestion": "Schreib zuerst eine Frage.",
+    "sentPending": "Gesendet. Sie erscheint, sobald die vortragende Person sie freigibt.",
+    "sent": "Gesendet.",
+    "unvote": "Stimme zurückziehen für: {text}",
+    "upvote": "Stimmen für: {text}",
+    "answered": "✓ Beantwortet",
+    "waitingApproval": "Wartet auf Freigabe",
+    "noQuestions": "Noch keine Fragen.",
+    "follow": "Den Folien folgen",
+    "youreIn": "Du bist dabei",
+    "nextQuestion": "Die nächste Frage erscheint hier.",
+    "correct": "✓ Richtig",
+    "pressSend": "Tippe auf Antwort senden, wenn du so weit bist.",
+    "sendAnswer": "Antwort senden",
+    "changeAnswer": "Antwort ändern",
+    "pickAll": "Wähle alle zutreffenden aus.",
+    "answerIn": "Deine Antwort ist abgegeben. Du kannst sie ändern, bis die Abstimmung schließt.",
+    "answerInValue": "Deine Antwort ist abgegeben: {value}. Du kannst sie ändern, bis die Abstimmung schließt.",
+    "right": "Richtig!",
+    "notThisTime": "Diesmal nicht.",
+    "numberHint": "Eine Zahl von {min} bis {max}.",
+    "numberPlease": "Bitte eine Zahl von {min} bis {max}.",
+    "yourAnswer": "Deine Antwort",
+    "youSaid": "Du hast {value} gesagt.",
+    "answerIs": "Die Antwort ist {value}.",
+    "exactly": "Genau getroffen.",
+    "offBy": "Du hast {value} gesagt, {off} daneben.",
+    "rateHint": "Bewerte von {min} bis {max}.",
+    "aWord": "Ein Wort oder kurzer Ausdruck",
+    "anotherWord": "Noch eins, wenn du magst",
+    "wordN": "Wort {n}",
+    "send": "Senden",
+    "typeWord": "Schreib zuerst ein Wort.",
+    "askOne": "Sende ein Wort oder einen kurzen Ausdruck.",
+    "askUpTo": "Sende bis zu {n} Wörter oder kurze Ausdrücke.",
+    "sentWords": "Gesendet: {words}. Du kannst deine Antwort ändern, bis die Abstimmung schließt.",
+    "sending": "Wird gesendet…",
+    "ended": "Diese Sitzung ist beendet",
+    "thanks": "Danke fürs Mitmachen."
+  }
+}

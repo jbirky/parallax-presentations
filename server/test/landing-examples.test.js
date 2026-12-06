@@ -232,11 +232,14 @@ describe('the landing page’s examples', { skip }, () => {
     assert.equal((await t.call(someone, 'POST', `/api/landing-templates/${template.slug}/use`)).status, 404)
     await t.call(admin, 'PUT', `/api/admin/examples/${template.slug}`, { card: true })
 
-    // As many as they like: past their plan's limit the oldest become read-only
-    for (let i = 0; i < 4; i++) {
+    // A copy is one of their presentations: at their plan's limit, refused
+    const count = async () => (await t.call(someone, 'GET', '/api/me')).body.presentationCount
+    while (await count() < 3) {
       assert.equal((await t.call(someone, 'POST', `/api/landing-templates/${template.slug}/use`)).status, 201)
     }
-    assert.ok((await t.call(someone, 'GET', '/api/presentations')).body.some(p => p.locked))
+    const refused = await t.call(someone, 'POST', `/api/landing-templates/${template.slug}/use`)
+    assert.equal(refused.status, 403)
+    assert.equal(refused.body.code, 'presentation_limit')
 
     // Back to an example, without the notes; a template again, with them
     await t.call(admin, 'PUT', `/api/admin/examples/${template.slug}`, { kind: 'example' })

@@ -1,0 +1,698 @@
+{
+  "_review": [
+    "*"
+  ],
+  "ui": {
+    "heading": "Tutoriales",
+    "intro": "Una tarea a la vez, en el editor real, con una captura de pantalla de cada paso. Síguelos en otra pestaña o léelos primero de principio a fin.",
+    "more": "¿Buscas una herramienta en concreto, o todas sus opciones? <docs>La documentación</docs> las explica una por una.",
+    "stepCount": {
+      "one": "{count} paso · unos {minutes} min",
+      "other": "{count} pasos · unos {minutes} min"
+    },
+    "label": "Tutorial · {count}",
+    "back": "Todos los tutoriales",
+    "none": "Aquí no hay ningún tutorial. <link>Ver todos los tutoriales</link>.",
+    "steps": "Pasos",
+    "where": "Dónde",
+    "tip": "Consejo",
+    "onShot": "En la captura",
+    "stepN": "Paso {n}: ",
+    "alt": "El editor en el paso {n}: {title}",
+    "enlarge": "Ampliar la captura del paso {n}",
+    "stepTitle": "Paso {n}: {title}",
+    "screenshot": "Captura de pantalla",
+    "stepOf": "Paso {n} de {total}",
+    "previous": "Paso anterior",
+    "next": "Paso siguiente",
+    "close": "Cerrar",
+    "moreDocs": "Más en la documentación",
+    "nextTutorial": "Siguiente tutorial"
+  },
+  "where": {
+    "dashboard": "Panel principal",
+    "toolbar": "Barra de herramientas",
+    "doubleClickPlaceholder": "Doble clic en un marcador de posición",
+    "leftPanel": "Panel izquierdo",
+    "speakerNotes": "Notas del orador, debajo de la diapositiva",
+    "doubleClickText": "Doble clic en el texto",
+    "slidesPanel": "Panel de diapositivas",
+    "github": "GitHub…",
+    "thePoll": "La encuesta",
+    "rightPanel": "Panel derecho",
+    "aPoll": "Una encuesta",
+    "presentingWindow": "La ventana de presentación",
+    "phone": "Un teléfono",
+    "qrOrAddress": "El código QR o la dirección",
+    "liveBar": "Barra EN VIVO",
+    "numberPoll": "Una encuesta numérica",
+    "css": "CSS",
+    "sectionHeader": "Section Header",
+    "plus": "+",
+    "inviteLink": "El enlace de invitación",
+    "editor": "El editor",
+    "rightClickFigure": "Clic derecho en la figura",
+    "languageMenu": "El botón de idioma, junto a Pantalla completa"
+  },
+  "first-talk": {
+    "title": "Tu primera charla",
+    "summary": "Empieza una presentación con un tema, llena diapositivas a partir de diseños, escribe fórmulas, planifica los minutos en el esquema y presenta con tus notas a la vista.",
+    "badge": "Empieza aquí",
+    "uses": [
+      "Temas",
+      "Diseños",
+      "LaTeX",
+      "Esquema",
+      "Vista del orador"
+    ],
+    "steps": {
+      "new-deck": {
+        "title": "Empieza una presentación",
+        "text": "En tu panel principal, haz clic en Nueva presentación. Ponle nombre a la charla y elige un tema. El tema define los colores, las fuentes y los estilos de título de todas las diapositivas, y cambiarlo después no te hace rehacer nada.",
+        "pins": {
+          "title": "El nombre de la charla, tal como aparece en tu panel principal.",
+          "theme": "Kourou, uno de los temas. Desplázate por la lista para ver más: algunos sobrios, otros con fuentes y decoración propias.",
+          "create": "Abre la nueva charla en el editor."
+        }
+      },
+      "layouts": {
+        "title": "Agrega diapositivas a partir de diseños",
+        "text": "La flecha junto a Nueva diapositiva abre los diseños: diapositiva de título, título y contenido, columnas, un número grande y más. Cada uno trae marcadores de posición que ya siguen tu tema. Elige uno y la diapositiva se agrega después de la que tienes abierta.",
+        "pins": {
+          "arrow": "Abre los diseños.",
+          "title-content": "Title and Content: un título sobre una lista con viñetas, la diapositiva de la que están hechas la mayoría de las charlas.",
+          "typographic": "Más abajo, diseños construidos sobre una retícula tipográfica."
+        }
+      },
+      "type": {
+        "title": "Escribe en los marcadores, fórmulas incluidas",
+        "text": "Haz doble clic en un marcador de posición y escribe; Enter empieza una viñeta nueva. Para una fórmula, haz clic en ∑ en la barra de texto y escribe LaTeX. Se compone dentro de la línea, con el tamaño y el color del texto. Presiona Escape dos veces al terminar.",
+        "pins": {
+          "box": "El cuadro de texto en el que escribes.",
+          "sigma": "Fórmulas en la línea (∑) o en una línea aparte (∫), escritas en LaTeX.",
+          "math": "La fórmula, compuesta con KaTeX. Haz clic en ella para cambiarla."
+        }
+      },
+      "outline": {
+        "title": "Planifica los minutos en el esquema",
+        "text": "Cambia el panel izquierdo a Esquema y la charla se convierte en una lista de sus diapositivas. Asigna minutos a cada diapositiva y el esquema los suma frente a la duración de la charla. Las notas bajo una diapositiva son tuyas: nunca la cambian y no se muestran al presentar.",
+        "pins": {
+          "tab": "Cambia entre las diapositivas y el esquema.",
+          "length": "Cuánto dura la charla. La barra se llena a medida que planificas los minutos.",
+          "minutes": "Los minutos que le tocan a esta diapositiva.",
+          "note": "Una nota para ti. Enter agrega otra, y Tab la mete debajo de la anterior."
+        }
+      },
+      "theme": {
+        "title": "Cambia el tema cuando quieras",
+        "text": "Tema muestra los temas junto a tu diapositiva. Haz clic en uno y todas las diapositivas cambian con él. Personalizar colores ajusta los colores del tema, y las pestañas Texto y CSS van más allá. Guarda el resultado en Mis temas para usarlo en tu próxima charla.",
+        "pins": {
+          "button": "Abre y cierra los temas.",
+          "custom": "Los colores de página, texto y encabezados, cambiados para esta charla.",
+          "mine": "Tus propios temas, guardados desde una charla que te gusta."
+        }
+      },
+      "present": {
+        "title": "Agrega notas del orador y presenta",
+        "text": "Escribe lo que vas a decir en la franja bajo la diapositiva. La flecha junto a Presentar tiene las formas de dar la charla: pantalla completa, Vista del orador con tus notas, Ensayar charla para cronometrar un ensayo y Presentar en vivo, un enlace que el público puede seguir en sus propias pantallas.",
+        "pins": {
+          "notes": "Notas del orador para esta diapositiva. Solo tú las ves.",
+          "presenter": "La diapositiva en una ventana, con tus notas y un cronómetro.",
+          "practice": "Un ensayo, cronometrado diapositiva por diapositiva frente a los minutos que planificaste.",
+          "live": "Un enlace para la sala. Ven la diapositiva en la que estás y pueden volver atrás."
+        }
+      },
+      "speaker-view": {
+        "title": "Da la charla desde la Vista del orador",
+        "text": "La Vista del orador abre una ventana con la diapositiva, tus notas, un cronómetro y las diapositivas que siguen. Avanza por la charla con las flechas del teclado, o con Anterior y Siguiente.",
+        "pins": {
+          "notes": "Tus notas para la diapositiva que se muestra.",
+          "timer": "Cuánto tiempo llevas hablando, y los botones para avanzar.",
+          "upcoming": "Las diapositivas que vienen."
+        }
+      }
+    },
+    "docs": [
+      "Tu primera presentación",
+      "Esquematizar una charla",
+      "Texto y tipografía",
+      "Presentar y exportar"
+    ]
+  },
+  "citations": {
+    "title": "Cita tus fuentes",
+    "summary": "Trae un archivo .bib, cita artículos en tus diapositivas y deja que la numeración y la diapositiva de referencias se actualicen solas.",
+    "uses": [
+      "BibTeX",
+      "Zotero",
+      "Citas",
+      "Diapositiva de referencias"
+    ],
+    "steps": {
+      "import": {
+        "title": "Trae tu BibTeX",
+        "text": "Abre la bibliografía desde el menú Herramientas. Pega entradas BibTeX o sube un archivo .bib y haz clic en Importar entradas. Los artículos que ya están en la biblioteca se omiten, así que importar dos veces el mismo archivo no hace daño.",
+        "pins": {
+          "tab": "Importar BibTeX: pega entradas o sube un archivo .bib.",
+          "paste": "Tus entradas, en BibTeX.",
+          "import": "Las agrega a la biblioteca de esta charla.",
+          "zotero": "O conecta tu biblioteca de Zotero e importa desde ahí."
+        }
+      },
+      "library": {
+        "title": "Cita en el cursor",
+        "text": "Pon el cursor donde va la cita, abre la bibliografía y haz clic en Citar junto al artículo. La marca se inserta en el cursor como una sola pieza, que se mueve y se borra entera.",
+        "pins": {
+          "entry": "Un artículo de la biblioteca, con sus autores, año y clave BibTeX.",
+          "cite": "Pone su marca en el cursor.",
+          "count": "Cuántos artículos de la biblioteca citan las diapositivas."
+        }
+      },
+      "marker": {
+        "title": "Los números se ordenan solos",
+        "text": "Las marcas se numeran en el orden en que la charla las cita, diapositiva por diapositiva y de arriba abajo. Aquí Zwicky se citó primero, pero Rubin aparece antes en la diapositiva, así que Rubin es [1]. Mueve una diapositiva y los números la siguen.",
+        "pins": {
+          "marker": "Las marcas, numeradas según se lee la charla."
+        }
+      },
+      "references": {
+        "title": "Una diapositiva de referencias, hecha para ti",
+        "text": "En cuanto la charla cita un artículo, aparece al final una diapositiva de Referencias. Solo lista los artículos que citas, con enlaces a sus DOI, y va a donde vaya la charla. Para cambiarla, cambia la bibliografía: la diapositiva la sigue.",
+        "pins": {
+          "thumb": "La diapositiva de referencias, siempre la última.",
+          "slide": "Su vista previa, hecha a partir de lo que citan las diapositivas.",
+          "auto": "Hecha para ti, así que no hay nada que editar a mano."
+        }
+      },
+      "style": {
+        "title": "Números, o autor y año",
+        "text": "La pestaña Configuración define cómo se leen las marcas, como números o como autor y año, y el orden de los números: según la charla los cita, o alfabético.",
+        "pins": {
+          "style": "Numeradas, como [1], o autor y año, como (Rubin & Ford, 1970).",
+          "order": "Numéralas según la charla las cita, o alfabéticamente por primer autor."
+        }
+      }
+    },
+    "docs": [
+      "Citas y bibliografía"
+    ]
+  },
+  "present-share": {
+    "title": "Ensaya y comparte",
+    "summary": "Cronometra un ensayo frente a tu plan, mira qué diapositivas se alargaron y envía la charla como enlace, como archivo o como sitio en GitHub Pages.",
+    "uses": [
+      "Ensayar charla",
+      "Enlace para compartir",
+      "Exportar",
+      "GitHub"
+    ],
+    "steps": {
+      "practice": {
+        "title": "Cronometra un ensayo",
+        "text": "Ensayar charla presenta la charla con un cronómetro en cada diapositiva, frente a los minutos que planificaste en el esquema. Dila como lo harías en la sala, haz una pausa si te interrumpen y haz clic en Terminar al final.",
+        "pins": {
+          "slide": "El tiempo de esta diapositiva, frente a los minutos planificados para ella.",
+          "talk": "La charla hasta ahora, y cuánto vas adelantado o atrasado respecto al plan.",
+          "finish": "Termina el ensayo y lo guarda."
+        }
+      },
+      "runs": {
+        "title": "Mira dónde te alargaste",
+        "text": "Cada ensayo se guarda con la charla: el tiempo de cada diapositiva frente a su plan, en naranja si te pasaste y en azul si te quedaste corto. Planificar con este ensayo convierte los tiempos que tardaste en el nuevo plan. Solo tú ves tus ensayos; no se comparten ni se publican.",
+        "pins": {
+          "table": "Tiempo planificado y ensayado, diapositiva por diapositiva.",
+          "use": "Convierte el tiempo ensayado de cada diapositiva en sus minutos planificados."
+        }
+      },
+      "share": {
+        "title": "Envía un enlace",
+        "text": "Activar compartir crea un enlace que abre la charla en cualquier navegador, sin instalar nada. Si prefieres que alguien la edite contigo, invítalo en Compartir › Editores.",
+        "pins": {
+          "link": "El enlace. Haz clic para copiarlo.",
+          "stop": "Desactiva el enlace para siempre. Si vuelves a compartir, se crea uno nuevo."
+        }
+      },
+      "export": {
+        "title": "O envía un archivo",
+        "text": "Exportar guarda la charla como PDF, como archivo de PowerPoint o como HTML que se presenta igual que en Parallax, deslizadores incluidos. El HTML sin conexión lo lleva todo dentro, así que funciona desde una memoria USB sin conexión a internet.",
+        "pins": {
+          "export": "Archivo › Exportar.",
+          "formats": "PDF, PowerPoint, HTML de la charla o de una diapositiva, y HTML sin conexión."
+        }
+      },
+      "github": {
+        "title": "O súbela a GitHub",
+        "text": "Conecta un repositorio una sola vez, con un token de GitHub. Cada envío es un commit con el HTML de la charla, su JSON y sus figuras, así que puedes volver a cualquier versión. Activa GitHub Pages y la charla tendrá su propia dirección.",
+        "pins": {
+          "repo": "El repositorio al que van tus charlas.",
+          "message": "Qué cambia este envío, para el commit.",
+          "push": "Envía la charla a GitHub."
+        }
+      }
+    },
+    "docs": [
+      "Presentar y exportar",
+      "Exportar y compartir",
+      "Editar con otras personas"
+    ]
+  },
+  "live-polls": {
+    "title": "Encuesta a tu público",
+    "summary": "Pon una pregunta en una diapositiva, deja que la sala responda desde sus teléfonos durante Presentar en vivo, aprueba sus palabras y preguntas, grafica lo que dijeron, organiza un juego de mercado y guarda los resultados.",
+    "uses": [
+      "Encuestas al público",
+      "Presentar en vivo",
+      "Cuestionarios",
+      "Preguntas",
+      "Gráficas"
+    ],
+    "steps": {
+      "add": {
+        "title": "Agrega una encuesta",
+        "text": "Abre Insertar en la barra de herramientas y, en Interactivo, elige Encuesta al público y luego el tipo que quieras: una encuesta, un cuestionario, adivinar un número, una valoración, una nube de palabras, preguntas o un juego de mercado. Se agrega a la diapositiva en la que estás, lista para completar. Cada diapositiva hace una encuesta a la vez.",
+        "pins": {
+          "insert": "Todo lo demás que puede ir en una diapositiva.",
+          "poll": "Encuesta al público, en Interactivo.",
+          "kinds": "Los tipos de encuesta."
+        }
+      },
+      "quiz": {
+        "title": "Escribe la pregunta",
+        "text": "Haz clic en la encuesta y escribe su pregunta y sus respuestas, de 2 a 10, en el panel de la derecha. Marca Correcta junto a una respuesta para convertir la encuesta en un cuestionario, que muestra la respuesta correcta cuando tú decidas.",
+        "pins": {
+          "question": "La pregunta.",
+          "answers": "Las respuestas. Agrega más debajo.",
+          "correct": "Marca la respuesta correcta. Marca más de una si hay varias correctas.",
+          "votes": "Si las barras crecen mientras la gente vota, o esperan a que se cierre la votación."
+        }
+      },
+      "kinds": {
+        "title": "Elige cómo responde la gente",
+        "text": "Se responde con define lo que piden los teléfonos: una de tus respuestas, un número, una valoración, palabras, preguntas o un mercado. Una nube de palabras acepta frases cortas, hasta cinco por persona, y dibuja más grandes las más comunes. Con la aprobación activada, ninguna palabra llega a la pantalla hasta que la hayas visto.",
+        "pins": {
+          "kind": "El tipo de respuesta.",
+          "each": "Cuántas palabras puede enviar cada persona.",
+          "approve": "Retiene cada palabra hasta que la apruebes.",
+          "cloud": "La diapositiva, con palabras de ejemplo hasta que lleguen las reales."
+        }
+      },
+      "branch": {
+        "title": "Deja que el público elija adónde ir",
+        "text": "Crea las diapositivas a las que podrías ir, marca Las respuestas eligen la siguiente diapositiva y elige una para cada respuesta. En Presentar en vivo, el primer clic cierra la votación y marca la ganadora, y el siguiente va a su diapositiva. En una charla compartida o exportada, hacer clic en una respuesta lleva allí.",
+        "pins": {
+          "check": "Convierte las respuestas en opciones de diapositiva.",
+          "goes": "La diapositiva a la que lleva cada respuesta.",
+          "slide": "La encuesta, tal como la verá el público."
+        }
+      },
+      "start": {
+        "title": "Inicia Presentar en vivo",
+        "text": "Las encuestas reciben votos en Presentar en vivo, en la versión alojada de Parallax. Abre el menú junto a Presentar y elige Presentar en vivo: la charla se abre en una ventana nueva para ponerla en el proyector. La sesión dura hasta que presiones Detener en la barra roja EN VIVO.",
+        "pins": {
+          "arrow": "El menú junto a Presentar.",
+          "live": "Inicia una sesión.",
+          "results": "Lo que respondieron las sesiones anteriores (el último paso)."
+        }
+      },
+      "votes": {
+        "title": "Abre una encuesta, ciérrala, revela el resultado",
+        "text": "Ve a la diapositiva de una encuesta y la votación se abre, con un código QR, una dirección corta y un código de seis caracteres para unirse. Presiona → (o tu control remoto) para cerrar la votación y, en un cuestionario, púlsalo otra vez para mostrar la respuesta correcta. Si vuelves a una encuesta, se abre de nuevo con los votos que ya tenía.",
+        "pins": {
+          "join": "El código QR, la dirección y el código.",
+          "badge": "El código de la sesión y cuántos teléfonos están conectados.",
+          "bars": "Los votos de cada respuesta, a medida que llegan.",
+          "status": "Si la votación está abierta y cuántos han respondido."
+        },
+        "tip": "En el plan gratuito, hasta 50 teléfonos pueden votar en una sesión. Los planes de pago permiten 500."
+      },
+      "phones": {
+        "title": "Tu público responde desde sus teléfonos",
+        "text": "La gente escanea el código o escribe la dirección, sin app y sin cuenta. El teléfono muestra la pregunta de la pantalla y nada más: tocan una respuesta, o escriben un número o palabras, y pueden cambiarla hasta que se cierre la votación. Los votos son anónimos.",
+        "pins": {
+          "options": "Una pregunta de cuestionario: se responde con un toque.",
+          "sent": "Confirma que la respuesta llegó.",
+          "number": "Adivinar un número: escríbelo y envíalo."
+        }
+      },
+      "review": {
+        "title": "Recibe preguntas y aprueba lo que se muestra",
+        "text": "Con una sesión de preguntas en cualquier diapositiva, los teléfonos pueden hacer preguntas y votar las de los demás desde que empieza la sesión, y la diapositiva muestra primero las más votadas. Revisar, en la barra EN VIVO, abre tu página para palabras y preguntas: escanea su código QR con tu propio teléfono, o ábrela en una pantalla que el público no vea.",
+        "pins": {
+          "ask": "Una pregunta desde el teléfono de alguien, enviada en cualquier momento.",
+          "waiting": "Espera hasta que la apruebes.",
+          "approve": "En tu página: apruébala u ocúltala.",
+          "answered": "Quita de la diapositiva una pregunta que ya respondiste."
+        },
+        "tip": "Cualquiera con el enlace de la página de revisión puede aprobar palabras y preguntas, así que no lo compartas."
+      },
+      "graph": {
+        "title": "Grafica lo que dijeron",
+        "text": "Selecciona una encuesta numérica y elige Agregar una gráfica de las respuestas, o agrega una encuesta como + Datos en cualquier gráfica. La gráfica se llena a medida que la gente responde. Pregunta cuánto pagaría como máximo cada persona y dibujará la curva de demanda de tu propio público, lista para compararla con la de un modelo.",
+        "pins": {
+          "price": "Cada precio que alguien respondió.",
+          "curve": "La curva de demanda de la clase.",
+          "count": "Cuántos pagarían al menos ese precio."
+        }
+      },
+      "market": {
+        "title": "Organiza un mercado",
+        "text": "Un juego de mercado convierte los teléfonos en compradores, cada uno con un valor privado, y vendedores, cada uno con un costo privado, y cada uno envía una oferta. El primer clic los empareja a un único precio, sobre la oferta y la demanda que forman sus ofertas. El siguiente revela los valores y costos reales, y el equilibrio que implican.",
+        "pins": {
+          "key": "Qué es cada línea.",
+          "price": "El precio que alcanzó el mercado.",
+          "equilibrium": "Donde se cruzan los valores y costos reales.",
+          "status": "Las transacciones hechas y la parte de las ganancias posibles."
+        },
+        "tip": "Duplica la diapositiva para otra ronda: todos reciben un papel nuevo."
+      },
+      "results": {
+        "title": "Guarda los resultados",
+        "text": "Resultados de encuestas lista cada sesión de los últimos 30 días con lo que se respondió y se preguntó. Descargar CSV guarda las respuestas de una sesión como hoja de cálculo, una fila por respuesta, sin nada que diga quién la dio. Las sesiones se borran a los 30 días, así que guarda lo que quieras conservar.",
+        "pins": {
+          "sessions": "Cada sesión en vivo de esta charla.",
+          "answers": "Cómo respondió la sala.",
+          "csv": "Guarda las respuestas de la sesión como archivo."
+        }
+      }
+    },
+    "docs": [
+      "Encuestas al público",
+      "Presentar"
+    ]
+  },
+  "custom-themes": {
+    "title": "Haz tuyo un tema",
+    "summary": "Cambia los colores, las fuentes y los tamaños de texto de un tema, dale estilo a las diapositivas con tu propio CSS y guarda el resultado como tema para tu próxima charla.",
+    "uses": [
+      "Temas",
+      "Colores",
+      "Fuentes",
+      "CSS",
+      "Mis temas"
+    ],
+    "steps": {
+      "colors": {
+        "title": "Parte de un tema y cambia sus colores",
+        "text": "Haz clic en Tema y elige el que más se acerque a lo que buscas; aquí es Simple. Abre Personalizar colores para cambiar los colores de página, texto, encabezados y enlaces de esta presentación. El color de acento no aparece por sí solo: está ahí para que lo use tu CSS.",
+        "pins": {
+          "tabs": "Colores, Texto y CSS: las tres capas del aspecto de una presentación.",
+          "colors": "Los colores propios de esta presentación, sobre los del tema. La flecha junto a cada uno lo restablece.",
+          "accent": "El acento, para que las reglas CSS lo usen como var(--px-accent)."
+        }
+      },
+      "text": {
+        "title": "Define las fuentes y los tamaños",
+        "text": "La pestaña Texto define el tamaño de los encabezados y del texto de todas las diapositivas, y las fuentes en que se componen. La muestra de arriba enseña el resultado antes de que mires una diapositiva. El texto al que le diste tamaño a mano conserva el suyo.",
+        "pins": {
+          "specimen": "Una muestra de los encabezados y del texto, tal como se verán.",
+          "sizes": "Tamaños en píxeles de diapositiva: encabezados de sección, títulos de diapositiva, encabezados de columna y texto.",
+          "fonts": "Una fuente para el texto y otra para los encabezados, y el grosor de los encabezados."
+        }
+      },
+      "css": {
+        "title": "Escribe CSS para las diapositivas",
+        "text": "La pestaña CSS es una hoja de estilos para las diapositivas de esta presentación. Cambia la diapositiva mientras escribes y va con la presentación cuando presentas, compartes o exportas un PDF. Empezar desde un ejemplo agrega tres reglas: una línea bajo los títulos, viñetas cuadradas y encabezados de sección sobre el color de acento.",
+        "pins": {
+          "css": "La hoja de estilos de la presentación. Las reglas solo se aplican dentro de las diapositivas.",
+          "title": "Un título de diapositiva con la primera regla: una línea del color de acento.",
+          "hooks": "A qué puede apuntar una regla: todas las diapositivas, un diseño, cuadros de texto, marcadores de posición y los colores de la diapositiva."
+        }
+      },
+      "section": {
+        "title": "Dale estilo a un diseño",
+        "text": "Cada diapositiva lleva el nombre de su diseño, así que una regla puede dar estilo a un tipo de diapositiva. Aquí [data-layout=section-header] pone los encabezados de sección sobre el color de acento, en blanco. El color de página se define en la propia diapositiva, así que una regla de fondo necesita !important.",
+        "pins": {
+          "slide": "Un encabezado de sección, con el estilo de la regla de su diseño.",
+          "rule": "La regla: .px-slide[data-layout=section-header]."
+        }
+      },
+      "save": {
+        "title": "Guárdalo como tema",
+        "text": "El + junto a Mis temas guarda el aspecto de la presentación (su tema, colores, fuentes, tamaños y CSS) con un nombre. Haz clic en él en otra presentación para usarlo allí. Exportar guarda un tema como archivo para compartirlo; Importar trae uno.",
+        "pins": {
+          "save": "Guarda el aspecto de esta presentación como tema.",
+          "saved": "Tu tema, listo para tus otras presentaciones. La marca indica que esta presentación lo usa.",
+          "files": "Importa un tema desde un archivo, o exporta el de esta presentación."
+        }
+      }
+    },
+    "docs": [
+      "Temas",
+      "Texto y tipografía"
+    ]
+  },
+  "collaborators": {
+    "title": "Invita colaboradores",
+    "summary": "Envía un enlace de invitación, edita la charla con otras personas viendo quién está dónde y quita editores al terminar. O dale a una app de chat con IA su propio enlace.",
+    "uses": [
+      "Enlace de invitación",
+      "Edición en vivo",
+      "Editores",
+      "Colaboradores IA"
+    ],
+    "steps": {
+      "share-menu": {
+        "title": "Abre los editores",
+        "text": "Compartir, junto a Presentar, tiene tres formas de dejar entrar a otros. Un enlace para compartir permite a cualquiera ver la charla. Editores es para quienes la van a cambiar contigo. Un enlace para colaborador IA es para una app de chat con IA.",
+        "pins": {
+          "share": "Compartir, arriba a la derecha del editor.",
+          "editors": "Quién edita la charla, y el enlace que los invita.",
+          "ai": "Un enlace para Claude, ChatGPT u otra app de chat con IA (el último paso)."
+        }
+      },
+      "invite-link": {
+        "title": "Activa el enlace de invitación y envíalo",
+        "text": "Haz clic en Activar enlace de invitación, luego en Copiar, y envía el enlace por correo o chat. Cualquiera que lo abra con la sesión iniciada puede editar la charla. Lo que suban cuenta para tu almacenamiento, y eliminar la charla, los enlaces para compartir, presentar en vivo y GitHub siguen siendo cosa tuya.",
+        "pins": {
+          "link": "El enlace de invitación.",
+          "copy": "Lo copia, para enviarlo.",
+          "new": "Reemplaza el enlace, si llegó adonde no debía. El anterior deja de funcionar.",
+          "off": "Hace que el enlace deje de funcionar para gente nueva. Quienes ya se unieron se quedan."
+        }
+      },
+      "accept": {
+        "title": "Aceptan",
+        "text": "Quien abre el enlace inicia sesión si aún no lo ha hecho, y ve de quién es la charla. Aceptar y abrir lo convierte en editor y lo lleva directo al editor.",
+        "pins": {
+          "who": "Quién lo invitó, y a qué.",
+          "accept": "Lo convierte en editor y abre la charla."
+        }
+      },
+      "shared": {
+        "title": "Aparece en su panel principal",
+        "text": "Desde entonces la charla aparece en su panel principal, en Compartidas contigo, con el nombre de su propietario. Cuando termine con ella, Salir la quita.",
+        "pins": {
+          "section": "Presentaciones que otros lo invitaron a editar.",
+          "owner": "De quién es la charla.",
+          "leave": "Salir: deja de editarla y la quita del panel principal."
+        }
+      },
+      "together": {
+        "title": "Edita a la vez con otras personas",
+        "text": "Todos los que editan ven los cambios de los demás en el momento, y no hay nada que guardar: Guardado, junto al título, significa que todos tienen los tuyos. El editor muestra quién está y dónde: una foto de cada persona junto al título, un punto de su color en la diapositiva en la que está y un contorno en lo que ha seleccionado.",
+        "pins": {
+          "avatars": "Quién más está editando. Haz clic en alguien para ir a su diapositiva.",
+          "selected": "Lo que Sam tiene seleccionado, con el contorno del color de Sam.",
+          "editing": "Maya está escribiendo en este cuadro, así que queda cerrado para los demás hasta que Maya termine.",
+          "dot": "Claude, un colaborador IA, trabajando en la diapositiva 5."
+        },
+        "tip": "Deshacer solo revierte tus propios cambios, nunca los de otra persona."
+      },
+      "people": {
+        "title": "Mira quién la edita y quita a alguien",
+        "text": "Editores lista a todos los que pueden editar la charla. Cuando el trabajo esté terminado, quita a quienes se unieron y luego desactiva el enlace o crea uno nuevo: mientras el anterior funcione, cualquiera que lo tenga puede volver a unirse.",
+        "pins": {
+          "owner": "Tú, el propietario.",
+          "editor": "Alguien que se unió con el enlace.",
+          "remove": "Lo quita, para que ya no pueda abrir la charla."
+        }
+      },
+      "ai": {
+        "title": "O invita a una IA",
+        "text": "Un enlace para colaborador IA permite que una app de chat con IA, como Claude o ChatGPT, lea y cambie la charla mientras hablas con ella: «ajusta la diapositiva 4», «¿qué falta?». Agrega el enlace a la app como conector. La IA aparece como otro editor, y antes de cada sesión se guarda una versión, así que puedes deshacer sus cambios desde el Historial de versiones.",
+        "pins": {
+          "name": "El nombre con el que aparece en el editor.",
+          "lasts": "Cuánto dura el enlace: 7, 30 o 90 días, o hasta que lo revoques.",
+          "make": "Crea el enlace. Cópialo en ese momento: no se vuelve a mostrar."
+        }
+      }
+    },
+    "docs": [
+      "Editar con otras personas",
+      "Colaboradores IA"
+    ]
+  },
+  "plot-import": {
+    "title": "Trae una figura de matplotlib",
+    "summary": "Importa una figura guardada desde matplotlib como SVG o PDF, haz que sus capas aparezcan paso a paso, adáptala a una diapositiva oscura y anota sus datos. O conviértela en una gráfica en vivo.",
+    "uses": [
+      "matplotlib",
+      "SVG",
+      "PDF",
+      "Pasos",
+      "Anotaciones",
+      "Gráficas"
+    ],
+    "steps": {
+      "charts": {
+        "title": "Abre la importación de gráficas",
+        "text": "Guarda la figura desde matplotlib con savefig como .svg o .pdf, no como PNG: un archivo vectorial conserva sus datos. Luego elige Gráfica desde SVG/PDF… en Gráficos y selecciona el archivo. También está en Insertar › Gráficos en la barra de menús. O puedes soltar el archivo en una diapositiva y elegir Editar capas de la figura… en su menú de clic derecho.",
+        "pins": {
+          "charts": "Gráficos: gráficas, gráficos y figuras traídos desde archivos.",
+          "plot": "Lee una figura de matplotlib guardada como SVG o PDF."
+        }
+      },
+      "read": {
+        "title": "Mira lo que se leyó",
+        "text": "La figura se lee en tu navegador y no se sube nada hasta que la insertes. El cuadro de diálogo muestra la figura con los ejes que encontró marcados, sus escalas y rangos debajo, y las capas que encontró, nombradas según la leyenda de la figura.",
+        "pins": {
+          "axes": "Los ejes que se leyeron, marcados sobre la figura.",
+          "modes": "Conserva el dibujo propio de matplotlib, o reconstruye los datos como una gráfica de Parallax (el último paso).",
+          "layers": "Cada capa: una línea, un conjunto de puntos o barras, con sus barras de error y su entrada de leyenda."
+        }
+      },
+      "steps": {
+        "title": "Elige cuándo aparece cada capa",
+        "text": "Una capa puede aparecer con la diapositiva o en un paso posterior, a medida que avanzas por la charla con clics. Aquí primero se muestran las mediciones, luego lo que darían solo las estrellas y el gas, y después el ajuste con un halo oscuro. Si cambias el nombre de una capa, su entrada de leyenda se actualiza. Desmarca una capa para dejarla fuera.",
+        "pins": {
+          "name": "El nombre de la capa, tal como la lista el editor.",
+          "appears": "El paso en que aparece, o Con la diapositiva.",
+          "leaves": "El paso en que se va, si no debe quedarse hasta el final.",
+          "order": "Una por paso trae las capas en el orden de la leyenda. Todas de una vez las muestra juntas."
+        }
+      },
+      "look": {
+        "title": "Adáptala a la diapositiva",
+        "text": "En una diapositiva oscura, activa Fondo transparente para que se vea la diapositiva detrás, y cambia Ejes y texto a Oscuro para tener marcas, ejes y etiquetas en blanco. Las capas conservan sus propios colores, así que haz clic en la muestra de una capa negra para dibujarla en blanco. Los títulos y las etiquetas de los ejes se pueden reescribir para la charla. La vista previa muestra la figura tal como se verá.",
+        "pins": {
+          "clear": "Quita el blanco detrás de la figura, como hace savefig(transparent=True).",
+          "dark": "Texto y líneas blancos, para una diapositiva oscura.",
+          "color": "El color de una capa: sus marcadores, barras de error y entrada de leyenda. ↺ lo restablece.",
+          "words": "Un título o una etiqueta, reescrito y dibujado de nuevo con la fuente propia de matplotlib."
+        }
+      },
+      "annotate": {
+        "title": "Señala los datos",
+        "text": "Elige + Flecha y haz clic en un punto de la figura: la flecha se ajusta al punto de datos más cercano. Escribe el texto y arrástralo a un lugar despejado. Un anillo rodea un punto y un recuadro marca un rango. Cada anotación tiene su propio paso, después de las capas para empezar.",
+        "pins": {
+          "arrow": "Texto con una flecha hacia un punto. Anillo y Recuadro están al lado.",
+          "note": "La anotación, fijada a su punto en los datos.",
+          "row": "Su texto, adónde apunta y los pasos en que aparece y se va."
+        }
+      },
+      "slide": {
+        "title": "En la diapositiva, paso a paso",
+        "text": "La figura va a la diapositiva como un grupo de imágenes, una por capa, cada una oculta hasta su paso. Al abrirse muestra la diapositiva tal como empieza: solo las mediciones. El archivo se guarda con la figura, así que puedes renombrar capas o cambiar sus pasos, colores y aspecto en cualquier momento desde el menú de clic derecho de la figura.",
+        "pins": {
+          "figure": "La figura: sus capas apiladas en un grupo, con las anotaciones como texto y flechas.",
+          "edit": "Vuelve a abrir el mismo cuadro de diálogo, para cambiar las capas."
+        }
+      },
+      "graph": {
+        "title": "O haz una gráfica de sus datos",
+        "text": "Elige Hacer una gráfica de sus datos y los datos de las capas van a un conjunto de datos vinculado a la charla, graficado por una gráfica de Parallax con el aspecto de la presentación. Puedes señalarla, cambiarle el estilo y modificarla como cualquier otra gráfica.",
+        "pins": {
+          "mode": "Una gráfica en vivo en lugar del dibujo de matplotlib.",
+          "fidelity": "Exacta: puntos y barras donde los pone el archivo. Como se dibujó: líneas a través de los puntos con los que matplotlib las dibujó.",
+          "dataset": "Adónde van los datos: un conjunto de datos con el nombre del archivo."
+        }
+      },
+      "graph-slide": {
+        "title": "Una gráfica con el aspecto de la presentación",
+        "text": "La gráfica usa las fuentes de la presentación y los colores de la figura, y sus capas siguen apareciendo paso a paso. Editar gráfica… cambia todo lo demás, y al presentar puedes desplazarte, hacer zoom y pasar el puntero sobre una curva para leer sus valores.",
+        "pins": {
+          "graph": "Una gráfica de Parallax con los datos de la figura."
+        }
+      }
+    },
+    "docs": [
+      "Importar una figura de matplotlib",
+      "Agentes de IA (import_plot)"
+    ]
+  },
+  "translations": {
+    "title": "Traduce una presentación",
+    "summary": "Agrega un idioma a una charla, traduce todos los textos a la vez con DeepL, Google, tu navegador o un chat de IA, revisa los borradores y presenta en cualquiera de los dos idiomas.",
+    "uses": [
+      "Traducciones",
+      "Tabla de revisión",
+      "Traducción automática",
+      "Idioma de edición"
+    ],
+    "steps": {
+      "language": {
+        "title": "Indica en qué idioma están las diapositivas",
+        "text": "Abre Configuración, junto a Plugins, y elige en Idioma del contenido el idioma en que están escritas las diapositivas. Las traducciones parten de él. Las presentaciones nuevas ya tienen el idioma en que se muestra Parallax.",
+        "pins": {
+          "content": "El idioma en que están escritas las diapositivas: aquí, inglés.",
+          "help": "También indica a los lectores de pantalla, los buscadores y la separación silábica en qué idioma están las diapositivas.",
+          "none": "Los idiomas a los que está traducida la charla: ninguno todavía."
+        }
+      },
+      "add": {
+        "title": "Agrega un idioma",
+        "text": "Elige un idioma en Agregar un idioma. Se suma a la lista con un recuento de sus textos, todos faltantes al principio. Las diapositivas, imágenes y gráficos se comparten entre idiomas: cada traducción guarda solo sus propias palabras, y sus propios tamaños de cuadro cuando las palabras necesitan más espacio.",
+        "pins": {
+          "language": "Español, la nueva traducción.",
+          "counts": "Cuántos de sus textos están revisados, en borrador, desactualizados o faltan.",
+          "review": "Abre la tabla de revisión del español (el siguiente paso).",
+          "swap": "Hace del español el idioma propio de las diapositivas y guarda el inglés como traducción.",
+          "more": "Agrega otro idioma. En el plan Free del sitio alojado, una charla admite una traducción; Pro y Team, todas las que quieras."
+        }
+      },
+      "review": {
+        "title": "Abre la tabla de revisión",
+        "text": "La tabla de revisión enumera todos los textos de la charla en el orden de las diapositivas: títulos, cuadros de texto, notas del orador y el título de la presentación. Se abre a un lado del editor, así que la diapositiva sigue a la vista. Haz clic en una fila para mostrar su diapositiva.",
+        "pins": {
+          "filters": "Muestra solo los textos faltantes, en borrador, desactualizados o revisados, o los de una diapositiva.",
+          "source": "El texto en inglés.",
+          "box": "Escribe aquí el español. Se guarda al salir del cuadro y cuenta como revisado.",
+          "status": "Faltante: todavía sin traducir. Quien mira ve el texto en inglés en su lugar."
+        }
+      },
+      "machine": {
+        "title": "Tradúcelos todos a la vez",
+        "text": "Los botones de arriba traducen de una vez todos los textos faltantes y desactualizados, y guardan los resultados como borradores para que los leas. Las fórmulas, citas y código dentro de los cuadros de texto se mantienen tal cual.",
+        "pins": {
+          "browser": "El traductor integrado de Chrome, en tu propia computadora: no se envía nada a ningún sitio.",
+          "deepl": "DeepL o Google Translate, con una clave de tu propia cuenta en el servicio. Ambos tienen cuotas gratuitas.",
+          "chat": "Cualquier chat de IA: copia los textos con instrucciones, pégalos y luego pega la respuesta aquí.",
+          "keys": "Donde agregas una clave de DeepL o Google, guardada cifrada en el servidor."
+        }
+      },
+      "drafts": {
+        "title": "Lee los borradores",
+        "text": "Cada traducción automática llega como borrador. Lee cada una, corrígela en su cuadro si hace falta y confírmala. Un texto corregido cuenta como revisado de inmediato.",
+        "pins": {
+          "done": "Cuántos textos se tradujeron y cuáles se omitieron.",
+          "draft": "Borrador: traducido por máquina, aún sin revisar. Confirmar lo marca como revisado.",
+          "fix": "Cambia aquí la redacción si el borrador se equivocó.",
+          "all": "Marca todos los borradores como revisados a la vez."
+        },
+        "tip": "Los gráficos, diagramas y la notación musical están escritos en pequeños lenguajes propios que un traductor rompería, así que se omiten. Tradúcelos a mano en la tabla o con un chat de IA."
+      },
+      "edit": {
+        "title": "Edita las diapositivas en español",
+        "text": "Elige español en el selector Idioma de edición para ver las diapositivas como las verá quien lee en español. Cambia las palabras y ensancha un cuadro si una frase más larga necesita espacio: el español guarda sus propios tamaños y la diapositiva en inglés no se mueve. Agregar diapositivas o cambiar imágenes se hace en inglés.",
+        "pins": {
+          "switch": "El selector Idioma de edición: inglés o una de sus traducciones.",
+          "banner": "Qué idioma estás editando, con un botón para volver al inglés.",
+          "slide": "La diapositiva, en español.",
+          "status": "El estado del texto seleccionado, con Confirmar para un borrador."
+        },
+        "tip": "Si después cambias el texto en inglés, sus traducciones se marcan como desactualizadas, no se borran. Quien mira sigue viendo el español anterior hasta que lo actualices, y una nueva pasada del traductor rehace solo esos textos."
+      },
+      "present": {
+        "title": "Presenta y comparte en cualquiera de los dos idiomas",
+        "text": "Presentar, los enlaces compartidos y las exportaciones admiten un idioma. Quien mira elige el suyo en el menú junto a Pantalla completa y sigue en la misma diapositiva. Un enlace compartido se abre en el idioma de quien lo abre si la charla lo tiene; Compartir › Se abre en fija un idioma para todos.",
+        "pins": {
+          "menu": "El menú de idiomas, junto a Pantalla completa.",
+          "languages": "Los idiomas de la charla. Un idioma que solo tiene borradores aparece como Traducción automática."
+        }
+      }
+    },
+    "docs": [
+      "Traducir presentaciones"
+    ]
+  }
+}

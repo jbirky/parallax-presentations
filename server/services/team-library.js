@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A team's library (phase 4 of the team subscriptions plan): themes, fonts,
 // datasets and templates that belong to the team rather than to whoever added
@@ -213,7 +213,8 @@ async function checkTeamRoom(storage, team, { bytes = 0, live = 0 } = {}) {
   const limit = teamStorageBytes(plan, team.seats)
   const used = await teamStorageUsedBytes(storage, team.id)
   if (limit !== Infinity && used + bytes > limit) {
-    throw new TeamError(413, `${team.name} doesn't have room for it (${formatSize(bytes)}; ${formatSize(Math.max(0, limit - used))} free).`)
+    const vars = { team: team.name, size: formatSize(bytes), free: formatSize(Math.max(0, limit - used)) }
+    throw new TeamError(413, `${team.name} doesn't have room for it (${vars.size}; ${vars.free} free).`, { code: 'team_no_room', vars })
   }
   if (live && plan.liveDatasets !== undefined && (await storage.countTeamLiveDatasets(team.id)) + live > plan.liveDatasets) {
     throw new TeamError(403, `${team.name} can have up to ${plan.liveDatasets} live datasets on the ${plan.name} plan.`)

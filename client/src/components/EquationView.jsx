@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // An equation element drawn by equationRuntime: on the canvas, in thumbnails
 // and in the equation editor. `show` is what it shows: 'all' (every term

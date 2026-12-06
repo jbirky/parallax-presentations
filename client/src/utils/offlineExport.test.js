@@ -33,6 +33,12 @@ function serveVendorFiles() {
 }
 
 describe('offline HTML', () => {
+  it('keeps the deck’s language on <html>', async () => {
+    serveVendorFiles()
+    const html = await generateOfflineHTML(generateRevealHTML({ id: 'p1', title: 'T', lang: 'ja', slides: [{ id: 's1', elements: [] }] }))
+    expect(html).toContain('<html lang="ja">')
+  })
+
   it('inlines the libraries exactly as they are', async () => {
     const served = serveVendorFiles()
     const html = await generateOfflineHTML(generateRevealHTML({ id: 'p1', title: 'T', slides: [{ id: 's1', elements: [] }] }))
@@ -68,3 +74,21 @@ describe('offline HTML', () => {
     expect(broken.map(code => code.slice(0, 80))).toEqual([])
   })
 })
+
+describe('the offline file with every language', () => {
+  it('keeps each language’s page whole, shows the first asked for, and swaps on its menu’s message', async () => {
+    const { multiLanguageOfflineHTML } = await import('./offlineExport')
+    const pages = { en: '<html><body><script>var a = "</script>";</script>EN</body></html>', es: '<html><body>ES</body></html>' }
+    const html = multiLanguageOfflineHTML(pages, { start: 'es', title: 'A <b>talk</b>' })
+    expect(html).toContain('<html lang="es">')
+    expect(html).toContain('<title>A &lt;b&gt;talk&lt;/b&gt;</title>')
+    // One </script> per script of its own: none from the pages
+    expect(html.match(/<\/script>/g)).toHaveLength(2)
+    const data = /<script type="application\/json" id="pages">([\s\S]*?)<\/script>/.exec(html)[1]
+    expect(JSON.parse(data)).toEqual(pages)
+    expect(html).toContain("d.type !== 'parallax-lang'")
+    expect(() => multiLanguageOfflineHTML({})).toThrow()
+    expect(multiLanguageOfflineHTML(pages, { start: 'fr' })).toContain('<html lang="en">')
+  })
+})
+

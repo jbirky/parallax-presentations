@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The frame the diagram editors share: a full-window dialog with a header
 // (its name, a line saying what to do next, templates, actions, a link to
@@ -11,6 +11,7 @@
 // free-body, Venn and timing editors still have their own copies.
 
 import { X } from 'lucide-react'
+import { useT } from '../i18n'
 
 export const ui = {
   input: {
@@ -59,8 +60,9 @@ export function PanelTabs({ tabs, value, onChange }) {
 export default function DiagramEditorFrame({
   title, hint, templates, onTemplate, actions, help, onClose, dialogRef, onKeyDown,
   left, leftWidth = 112, right, rightWidth = 320, children, busy = false,
-  onCancel, onSave, saveLabel = 'Save', saveDisabled = false,
+  onCancel, onSave, saveLabel, saveDisabled = false,
 }) {
+  const t = useT()
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 10000, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <div ref={dialogRef} role="dialog" aria-label={title} tabIndex={-1}
@@ -71,15 +73,15 @@ export default function DiagramEditorFrame({
           <span role="status" style={{ ...ui.smallLabel, fontSize: 12, flex: '1 1 260px', minWidth: 0 }}>{hint}</span>
           <div style={ui.row}>
             {templates && (
-              <select aria-label="Start from a template" value="" disabled={busy} onChange={e => onTemplate?.(e.target.value)} style={{ ...ui.input, width: 'auto' }}>
-                <option value="" disabled>Start from…</option>
-                {templates.map(t => <option key={t.key} value={t.key}>{t.name}</option>)}
+              <select aria-label={t('diagrams.common.startFromTemplate')} value="" disabled={busy} onChange={e => onTemplate?.(e.target.value)} style={{ ...ui.input, width: 'auto' }}>
+                <option value="" disabled>{t('diagrams.common.startFrom')}</option>
+                {templates.map(tp => <option key={tp.key} value={tp.key}>{tp.name}</option>)}
               </select>
             )}
             {actions}
           </div>
-          {help && <a href={`/#docs/${help}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>How to use</a>}
-          <button onClick={onCancel || onClose} aria-label="Close" style={ui.iconButton}><X size={18} /></button>
+          {help && <a href={`/#docs/${help}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>{t('diagrams.common.howToUse')}</a>}
+          <button onClick={onCancel || onClose} aria-label={t('common.close')} style={ui.iconButton}><X size={18} /></button>
         </div>
 
         <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
@@ -97,8 +99,8 @@ export default function DiagramEditorFrame({
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, padding: '10px 16px', borderTop: '1px solid var(--border, #333)' }}>
-          <button className="btn btn-secondary" onClick={onCancel || onClose}>Cancel</button>
-          <button className="btn btn-primary" onClick={onSave} disabled={saveDisabled}>{saveLabel}</button>
+          <button className="btn btn-secondary" onClick={onCancel || onClose}>{t('common.cancel')}</button>
+          <button className="btn btn-primary" onClick={onSave} disabled={saveDisabled}>{saveLabel ?? t('common.save')}</button>
         </div>
       </div>
     </div>

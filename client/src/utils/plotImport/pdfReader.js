@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A PDF figure's first page as a drawing (drawing.js), from pdf.js's list of
 // its drawing commands. matplotlib draws each plot element as paths, and

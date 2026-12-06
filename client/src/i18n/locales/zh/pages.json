@@ -1,0 +1,91 @@
+{
+  "_review": ["*"],
+  "askNewLink": "请向发送者索取新链接。",
+  "toPresentations": "前往你的演示文稿",
+  "openingInvitation": "正在打开邀请…",
+  "notNow": "以后再说",
+  "teamJoin": {
+    "already": {
+      "owner": "你已经是 {team} 的所有者。",
+      "admin": "你已经是 {team} 的管理员。",
+      "member": "你已经是 {team} 的成员。",
+      "viewer": "你已经是 {team} 的查看者。"
+    },
+    "openTeam": "打开团队",
+    "invitedBy": {
+      "owner": "{name} 邀请你以所有者身份加入 {team}",
+      "admin": "{name} 邀请你以管理员身份加入 {team}",
+      "member": "{name} 邀请你以成员身份加入 {team}",
+      "viewer": "{name} 邀请你以查看者身份加入 {team}"
+    },
+    "invited": {
+      "owner": "你受邀以所有者身份加入 {team}",
+      "admin": "你受邀以管理员身份加入 {team}",
+      "member": "你受邀以成员身份加入 {team}",
+      "viewer": "你受邀以查看者身份加入 {team}"
+    },
+    "seatsFull": "{team} 的席位已满。请让所有者增加一个席位，然后再次打开此链接。",
+    "roleNotes": {
+      "admin": "作为管理员，你可以邀请他人并更改他们的角色。",
+      "member": "你将占用团队的一个席位。",
+      "viewer": "查看者不占用团队的席位。"
+    },
+    "joining": "正在加入…",
+    "join": "加入团队"
+  },
+  "invite": {
+    "alreadyEdit": "你已经可以编辑“{title}”",
+    "invitedEdit": "{name} 邀请你编辑“{title}”",
+    "untitled": "未命名",
+    "canChange": "你将可以修改它并向其上传文件，它会列在你主页的“与你共享”中。",
+    "welcomeMonth": "欢迎来到 Parallax：接受邀请，即可免费获得一个月的 Pro。",
+    "welcomeDays": "欢迎来到 Parallax：接受邀请，即可免费获得 {count} 天的 Pro。",
+    "opening": "正在打开…",
+    "open": "打开演示文稿",
+    "accept": "接受并打开"
+  },
+  "consent": {
+    "notHere": "当 AI 应用请求登录 Parallax 时，会打开此页面。",
+    "anApp": "一个 AI 应用",
+    "wants": "{name} 想要使用你的 Parallax 账户",
+    "from": "来自 <b>{host}</b>",
+    "unverifiedHost": "Parallax 无法确认这个应用的开发者：它会把你送回 <b>{host}</b>。仅当你刚刚亲自连接了它时才允许。",
+    "unverified": "Parallax 无法确认这个应用的开发者。仅当你刚刚亲自连接了它时才允许。",
+    "signedInAs": "已登录为 <b>{who}</b>",
+    "ableTo": "它将能够：",
+    "presentations": "以你的权限列出你的演示文稿、创建新的演示文稿，并修改你可以编辑的演示文稿",
+    "scopes": {
+      "profile": "查看你的名字和头像",
+      "email": "查看你的邮箱地址",
+      "offline_access": "保持连接，直到你在“AI 访问”中关闭它"
+    },
+    "undo": "每次会话前都会保存一个版本，你可以在“版本历史”中撤销它的改动。随时可以在 Parallax 的“AI 访问”中关闭它。",
+    "goingBack": "正在返回…",
+    "deny": "拒绝",
+    "allowing": "正在允许…",
+    "allow": "允许"
+  },
+  "templateUse": {
+    "gone": "该模板已不再可用。",
+    "loadFailed": "无法加载模板。请稍后再试。",
+    "seeTemplates": "查看模板",
+    "opening": "正在打开模板…",
+    "title": "用“{title}”新建演示文稿",
+    "copyNote": "副本会放进你的演示文稿中，由你随意修改。模板本身保持不变。",
+    "making": "正在创建你的副本…",
+    "make": "创建我的副本"
+  },
+  "guest": {
+    "loading": "正在加载…",
+    "unavailable": "访客模式目前不可用。请登录后使用编辑器。",
+    "signIn": "登录",
+    "ended": "此访客会话已结束，其演示文稿和上传的文件已被删除。",
+    "startNew": "开始新的访客会话",
+    "tryAgain": "重试",
+    "verifyFailed": "验证失败。请刷新页面后重试。",
+    "title": "以访客身份试用编辑器",
+    "intro": "无需账户。关闭此标签页，或连续 {hours} 小时无操作后，你的演示文稿和上传的文件将被删除。如需保留，请在离开前使用 {path}。",
+    "opening": "正在打开…",
+    "open": "打开编辑器"
+  }
+}

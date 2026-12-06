@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The properties panel's section for spherical harmonics: the function (one
 // harmonic, a typed sum, a polar cap or a random sky), how it's shown, its
@@ -14,6 +14,7 @@ import {
   HV, HARMONICS_TEMPLATES, applyHarmonicsTemplate, subscribeHarmonics, harmonicsVersion,
   harmonicsEditStep, setHarmonicsEditStep, harmonicsTurned, clearHarmonicsTurned,
 } from '../utils/harmonicsView'
+import { useT, Trans } from '../i18n'
 
 const label = { fontSize: 11, color: 'var(--text-muted)', marginBottom: 3 }
 const select = { padding: '4px 6px', width: '100%' }
@@ -21,12 +22,16 @@ const check = { display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer'
 const small = { fontSize: 11, padding: '3px 6px' }
 const note = { fontSize: 11, color: 'var(--text-muted)', lineHeight: 1.4 }
 
-const SOURCES = [['single', 'One'], ['sum', 'Sum'], ['cap', 'Cap'], ['sky', 'Random sky']]
-const PARTS = [['auto', 'f', 'The value: signed when real, colored by phase when complex'], ['re', 'Re f'], ['im', 'Im f'], ['abs', '|f|'], ['abs2', '|f|²']]
-const VIEWS = [['lobes', 'Lobes', 'r = |f|'], ['sphere', 'Sphere', 'The unit sphere colored by f'], ['shape', 'Shape', 'r = 1 + εf'], ['map', 'Map', 'A Mollweide or plate carrée map'], ['table', 'Table', 'Every harmonic up to an ℓ']]
-const MOTIONS = [['none', 'Still'], ['spin', 'Spin'], ['wave', 'Wave', 'Times e^(−iωt): a complex harmonic travels, a real one stands']]
-const NORMS = [['orthonormal', 'Orthonormal (physics)'], ['4pi', '4π (geodesy)'], ['schmidt', 'Schmidt semi-normalized (geomagnetism)'], ['unnormalized', 'Unnormalized']]
-const BUILDS = [['m', 'Each m for this ℓ'], ['l', 'ℓ = 0, 1, … up to this one'], ['band', 'Band limits 1, 2, 4, … (cap or sky)'], ['terms', 'A sum, one term at a time']]
+// Labels and titles that start with "elements." are catalog keys; the rest
+// (math) are shown as they are
+const K = 'elements.harmonics.'
+const SOURCES = [['single', K + 'source.single'], ['sum', K + 'source.sum'], ['cap', K + 'source.cap'], ['sky', K + 'source.sky']]
+const PARTS = [['auto', 'f', K + 'partAuto'], ['re', 'Re f'], ['im', 'Im f'], ['abs', '|f|'], ['abs2', '|f|²']]
+const VIEWS = [['lobes', K + 'view.lobes', 'r = |f|'], ['sphere', K + 'view.sphere', K + 'view.sphereTitle'], ['shape', K + 'view.shape', 'r = 1 + εf'], ['map', K + 'view.map', K + 'view.mapTitle'], ['table', K + 'view.table', K + 'view.tableTitle']]
+const MOTIONS = [['none', K + 'motion.none'], ['spin', K + 'motion.spin'], ['wave', K + 'motion.wave', K + 'motion.waveTitle']]
+const NORMS = [['orthonormal', K + 'norm.orthonormal'], ['4pi', K + 'norm.4pi'], ['schmidt', K + 'norm.schmidt'], ['unnormalized', K + 'norm.unnormalized']]
+const BUILDS = [['m', K + 'build.m'], ['l', K + 'build.l'], ['band', K + 'build.band'], ['terms', K + 'build.terms']]
+const isKey = s => typeof s === 'string' && s.startsWith('elements.')
 
 function Tex({ src, display = false, style }) {
   let html = ''
@@ -35,13 +40,15 @@ function Tex({ src, display = false, style }) {
 }
 
 function Seg({ options, value, onChange, wide = true }) {
+  const tr = useT()
+  const tx = s => (isKey(s) ? tr(s) : s)
   return (
     <div role="group" style={{ display: wide ? 'flex' : 'inline-flex', flexWrap: 'wrap', border: '1px solid var(--border)', borderRadius: 6, overflow: 'hidden' }}>
       {options.map(([v, t, title], i) => (
-        <button key={v} type="button" title={title} aria-pressed={value === v} onClick={() => onChange(v)}
+        <button key={v} type="button" title={tx(title)} aria-pressed={value === v} onClick={() => onChange(v)}
           style={{ flex: wide ? '1 1 auto' : '0 0 auto', padding: options.length > 4 ? '4px 3px' : '4px 7px', fontSize: options.length > 4 ? 11 : 11.5, border: 'none', borderLeft: i ? '1px solid var(--border)' : 'none', cursor: 'pointer',
             background: value === v ? 'var(--accent)' : 'var(--bg-tertiary, transparent)', color: value === v ? '#fff' : 'var(--text-secondary)' }}>
-          {t}
+          {tx(t)}
         </button>
       ))}
     </div>
@@ -49,11 +56,12 @@ function Seg({ options, value, onChange, wide = true }) {
 }
 
 function Stepper({ value, onChange, min, max, name }) {
+  const t = useT()
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', border: '1px solid var(--border)', borderRadius: 6, overflow: 'hidden' }}>
-      <button type="button" className="btn-icon" aria-label={`${name} down`} disabled={value <= min} onClick={() => onChange(value - 1)} style={{ width: 24, height: 24, borderRadius: 0 }}>−</button>
+      <button type="button" className="btn-icon" aria-label={t(K + 'stepDown', { name })} disabled={value <= min} onClick={() => onChange(value - 1)} style={{ width: 24, height: 24, borderRadius: 0 }}>−</button>
       <span style={{ minWidth: 30, textAlign: 'center', fontSize: 13, fontVariantNumeric: 'tabular-nums' }}>{String(value).replace('-', '−')}</span>
-      <button type="button" className="btn-icon" aria-label={`${name} up`} disabled={value >= max} onClick={() => onChange(value + 1)} style={{ width: 24, height: 24, borderRadius: 0 }}>+</button>
+      <button type="button" className="btn-icon" aria-label={t(K + 'stepUp', { name })} disabled={value >= max} onClick={() => onChange(value + 1)} style={{ width: 24, height: 24, borderRadius: 0 }}>+</button>
     </div>
   )
 }
@@ -69,6 +77,7 @@ function Slider({ name, value, min, max, step = 1, unit = '', onChange }) {
 }
 
 function CopyButton({ text, label: name }) {
+  const t = useT()
   const [copied, setCopied] = useState(false)
   async function copy() {
     try {
@@ -76,10 +85,10 @@ function CopyButton({ text, label: name }) {
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
     } catch (err) {
-      alert('Couldn’t copy: ' + err.message)
+      alert(t(K + 'copyFailed', { message: err.message }))
     }
   }
-  return <button className="btn btn-secondary" style={{ flex: 1, justifyContent: 'center', fontSize: 11, padding: '5px 8px' }} onClick={copy} disabled={!text}>{copied ? 'Copied' : name}</button>
+  return <button className="btn btn-secondary" style={{ flex: 1, justifyContent: 'center', fontSize: 11, padding: '5px 8px' }} onClick={copy} disabled={!text}>{copied ? t('common.copied') : name}</button>
 }
 
 // A typed sum, kept as typed and applied a moment after typing stops
@@ -120,7 +129,7 @@ function buildUp(kind, s) {
   if (kind === 'm') for (let m = -s.l; m <= s.l; m++) seq.push(at({ source: 'single', m, caption: '' }))
   if (kind === 'l') for (let l = 0; l <= Math.max(s.l, 1); l++) seq.push(at({ source: 'single', l, m: Math.max(-l, Math.min(l, s.m)), caption: '' }))
   if (kind === 'band') {
-    if (s.source !== 'cap' && s.source !== 'sky') return { error: 'Band limits need a cap or a random sky.' }
+    if (s.source !== 'cap' && s.source !== 'sky') return { error: K + 'err.band' }
     const top = s[s.source].lmax, first = s.source === 'sky' ? 2 : 1
     const ls = []
     for (let L = first; L < top; L *= 2) ls.push(L)
@@ -129,14 +138,15 @@ function buildUp(kind, s) {
   }
   if (kind === 'terms') {
     const p = s.source === 'sum' ? SH.parseExpr(s.expr, s.form) : null
-    if (!p || p.error) return { error: 'One term at a time needs a sum that reads.' }
+    if (!p || p.error) return { error: K + 'err.terms' }
     for (let n = 1; n <= p.terms.length; n++) seq.push(at({ source: 'sum', expr: exprOf(p.terms.slice(0, n)), caption: n === 1 ? '' : `+ ${plainName(p.terms[n - 1])}` }))
   }
-  if (seq.length < 2) return { error: 'That makes only one picture.' }
+  if (seq.length < 2) return { error: K + 'err.one' }
   return { seq: seq.slice(0, 61) }
 }
 
 export default function HarmonicsProperties({ element, onUpdateElement }) {
+  const tr = useT()
   useSyncExternalStore(subscribeHarmonics, harmonicsVersion)
   const [msg, setMsg] = useState('')
   const s = HV.normalize(element)
@@ -164,25 +174,25 @@ export default function HarmonicsProperties({ element, onUpdateElement }) {
   return (
     <div style={{ marginBottom: 10, display: 'grid', gap: 9 }}>
       <div>
-        <div style={label}>Start from</div>
+        <div style={label}>{tr(K + 'startFrom')}</div>
         <select className="prop-input" value="" style={select}
           onChange={e => {
             const t = HARMONICS_TEMPLATES.find(x => x.id === e.target.value)
             if (t) { onUpdateElement(applyHarmonicsTemplate(element, t)); go(0) }
           }}>
-          <option value="">A starting point…</option>
+          <option value="">{tr(K + 'startingPoint')}</option>
           {HARMONICS_TEMPLATES.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
         </select>
       </div>
 
       {s.steps.length > 0 && (
         <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--accent)' }}>
-          {editing ? `Editing step ${editing}` : 'Editing the start'}
+          {editing ? tr(K + 'editingStep', { n: editing }) : tr(K + 'editingStart')}
         </div>
       )}
 
       <div>
-        <div style={label}>Function</div>
+        <div style={label}>{tr(K + 'function')}</div>
         <Seg options={SOURCES} value={p.source} onChange={v => set({ source: v })} />
       </div>
       {p.source === 'single' && (
@@ -200,22 +210,22 @@ export default function HarmonicsProperties({ element, onUpdateElement }) {
         <div style={{ display: 'grid', gap: 4 }}>
           <SumInput value={p.expr} onChange={expr => set({ expr })} />
           {parsed.error
-            ? <div style={{ fontSize: 11, color: 'var(--danger, #e5484d)' }}>{parsed.error}{parsed.pos != null ? ` (at character ${parsed.pos + 1})` : ''}</div>
-            : <div style={{ display: 'flex', gap: 6, alignItems: 'baseline', fontSize: 11, color: 'var(--text-muted)' }}>Reads as <Tex src={SH.termsTex(parsed.terms)} style={{ color: 'var(--text-primary)', fontSize: 13 }} /></div>}
-          <div style={note}>Y(ℓ,m) follows the form below; Y_ℓ^m is complex; Y_{'{ℓ,m}'} and names like p_x, d_{'{xy}'}, d_z2 are real. Coefficients can use i, sqrt and pi.</div>
+            ? <div style={{ fontSize: 11, color: 'var(--danger, #e5484d)' }}>{parsed.pos != null ? tr(K + 'atChar', { error: parsed.error, pos: parsed.pos + 1 }) : parsed.error}</div>
+            : <div style={{ display: 'flex', gap: 6, alignItems: 'baseline', fontSize: 11, color: 'var(--text-muted)' }}>{tr(K + 'readsAs')} <Tex src={SH.termsTex(parsed.terms)} style={{ color: 'var(--text-primary)', fontSize: 13 }} /></div>}
+          <div style={note}>{tr(K + 'sumNote')}</div>
         </div>
       )}
       {(p.source === 'single' || p.source === 'sum') && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>Form</div>
-          <Seg wide={false} options={[['complex', 'Complex Yₗᵐ'], ['real', 'Real (orbitals)']]} value={p.form} onChange={v => set({ form: v })} />
+          <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{tr(K + 'form')}</div>
+          <Seg wide={false} options={[['complex', K + 'complex'], ['real', K + 'real']]} value={p.form} onChange={v => set({ form: v })} />
         </div>
       )}
       {p.source === 'cap' && (
         <div style={{ display: 'grid', gap: 4 }}>
           <Slider name="θ₀" value={p.cap.theta} min={0} max={180} unit="°" onChange={v => set({ cap: { ...p.cap, theta: v } })} />
           <Slider name="φ₀" value={p.cap.phi} min={-180} max={180} unit="°" onChange={v => set({ cap: { ...p.cap, phi: v } })} />
-          <Slider name="Radius α" value={p.cap.radius} min={2} max={90} unit="°" onChange={v => set({ cap: { ...p.cap, radius: v } })} />
+          <Slider name={tr(K + 'radius')} value={p.cap.radius} min={2} max={90} unit="°" onChange={v => set({ cap: { ...p.cap, radius: v } })} />
           <Slider name="ℓ max" value={p.cap.lmax} min={0} max={48} onChange={v => set({ cap: { ...p.cap, lmax: v } })} />
         </div>
       )}
@@ -224,84 +234,84 @@ export default function HarmonicsProperties({ element, onUpdateElement }) {
           <Slider name="Cℓ ∝ ℓ⁻ⁿ, n" value={p.sky.slope} min={0} max={4} step={0.5} onChange={v => set({ sky: { ...p.sky, slope: v } })} />
           <Slider name="ℓ max" value={p.sky.lmax} min={2} max={48} onChange={v => set({ sky: { ...p.sky, lmax: v } })} />
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>Seed {p.sky.seed}</div>
-            <button className="btn btn-secondary" style={small} onClick={() => set({ sky: { ...p.sky, seed: 1 + Math.floor(Math.random() * 99999) } })}>New Draw</button>
+            <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{tr(K + 'seed', { seed: p.sky.seed })}</div>
+            <button className="btn btn-secondary" style={small} onClick={() => set({ sky: { ...p.sky, seed: 1 + Math.floor(Math.random() * 99999) } })}>{tr(K + 'newDraw')}</button>
           </div>
         </div>
       )}
 
       <div>
-        <div style={label}>Show</div>
+        <div style={label}>{tr(K + 'show')}</div>
         <Seg options={PARTS} value={p.part} onChange={v => set({ part: v })} />
       </div>
       <div>
-        <div style={label}>View</div>
+        <div style={label}>{tr(K + 'viewLabel')}</div>
         <Seg options={VIEWS} value={p.view} onChange={v => set({ view: v })} />
       </div>
-      {p.view === 'shape' && <Slider name="Amplitude ε" value={p.amplitude} min={0.05} max={0.6} step={0.01} onChange={v => set({ amplitude: v })} />}
+      {p.view === 'shape' && <Slider name={tr(K + 'amplitude')} value={p.amplitude} min={0.05} max={0.6} step={0.01} onChange={v => set({ amplitude: v })} />}
       {p.view === 'map' && (
         <div style={{ display: 'grid', gap: 4 }}>
           <select className="prop-input" value={p.projection} onChange={e => set({ projection: e.target.value })} style={select}>
             <option value="mollweide">Mollweide</option>
-            <option value="plate">Plate carrée</option>
+            <option value="plate">{tr(K + 'plate')}</option>
           </select>
-          <label style={check}><input type="checkbox" checked={p.eastLeft} onChange={e => set({ eastLeft: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Longitude grows to the left, as on the sky</label>
+          <label style={check}><input type="checkbox" checked={p.eastLeft} onChange={e => set({ eastLeft: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {tr(K + 'eastLeft')}</label>
         </div>
       )}
       {p.view === 'table' && (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
           <div>
-            <div style={label}>Up to ℓ =</div>
+            <div style={label}>{tr(K + 'upTo')}</div>
             <select className="prop-input" value={p.tableMax} onChange={e => set({ tableMax: Number(e.target.value) })} style={select}>
               {[1, 2, 3, 4, 5].map(n => <option key={n} value={n}>{n}</option>)}
             </select>
           </div>
           <div>
-            <div style={label}>Each as</div>
+            <div style={label}>{tr(K + 'eachAs')}</div>
             <select className="prop-input" value={p.tableCell} onChange={e => set({ tableCell: e.target.value })} style={select}>
-              <option value="lobes">Lobes</option>
-              <option value="sphere">A sphere</option>
+              <option value="lobes">{tr(K + 'view.lobes')}</option>
+              <option value="sphere">{tr(K + 'aSphere')}</option>
             </select>
           </div>
         </div>
       )}
       <div>
-        <div style={label}>Motion</div>
+        <div style={label}>{tr(K + 'motionLabel')}</div>
         <Seg options={MOTIONS} value={p.motion} onChange={v => set({ motion: v })} />
       </div>
-      {p.motion !== 'none' && <Slider name="Speed" value={s.speed} min={0.25} max={3} step={0.25} unit="×" onChange={v => set({ speed: v })} />}
+      {p.motion !== 'none' && <Slider name={tr(K + 'speed')} value={s.speed} min={0.25} max={3} step={0.25} unit="×" onChange={v => set({ speed: v })} />}
 
       <div style={{ display: 'grid', gap: 4 }}>
-        <label style={check}><input type="checkbox" checked={p.nodes} onChange={e => set({ nodes: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Nodal lines (sphere, shape, map)</label>
-        <label style={check}><input type="checkbox" checked={p.axes} onChange={e => set({ axes: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Axes</label>
-        <label style={check}><input type="checkbox" checked={s.key} onChange={e => set({ key: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Color key</label>
+        <label style={check}><input type="checkbox" checked={p.nodes} onChange={e => set({ nodes: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {tr(K + 'nodes')}</label>
+        <label style={check}><input type="checkbox" checked={p.axes} onChange={e => set({ axes: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {tr(K + 'axes')}</label>
+        <label style={check}><input type="checkbox" checked={s.key} onChange={e => set({ key: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {tr(K + 'key')}</label>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
         <div>
-          <div style={label}>Label</div>
+          <div style={label}>{tr(K + 'label')}</div>
           <select className="prop-input" value={s.label} onChange={e => set({ label: e.target.value })} style={select}>
-            <option value="none">None</option>
-            <option value="name">Name</option>
-            <option value="formula">Name and formula</option>
+            <option value="none">{tr('common.none')}</option>
+            <option value="name">{tr('common.name')}</option>
+            <option value="formula">{tr(K + 'formula')}</option>
           </select>
         </div>
         <div>
-          <div style={label}>Colors</div>
+          <div style={label}>{tr(K + 'colors')}</div>
           <select className="prop-input" value={s.theme} onChange={e => set({ theme: e.target.value })} style={select}>
-            <option value="dark">For a dark slide</option>
-            <option value="light">For a light slide</option>
+            <option value="dark">{tr(K + 'dark')}</option>
+            <option value="light">{tr(K + 'light')}</option>
           </select>
         </div>
       </div>
 
       <details>
-        <summary style={{ fontSize: 11, color: 'var(--text-muted)', cursor: 'pointer' }}>Conventions</summary>
+        <summary style={{ fontSize: 11, color: 'var(--text-muted)', cursor: 'pointer' }}>{tr(K + 'conventions')}</summary>
         <div style={{ display: 'grid', gap: 6, marginTop: 6 }}>
-          <label style={check}><input type="checkbox" checked={s.cs} onChange={e => set({ cs: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Condon–Shortley phase (−1)<sup>m</sup></label>
+          <label style={check}><input type="checkbox" checked={s.cs} onChange={e => set({ cs: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> <Trans k={K + 'cs'} components={{ sup: <sup /> }} /></label>
           <select className="prop-input" value={s.norm} onChange={e => set({ norm: e.target.value })} style={select}>
-            {NORMS.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+            {NORMS.map(([v, t]) => <option key={v} value={v}>{tr(t)}</option>)}
           </select>
-          <div style={note}>θ is measured from +z and φ from +x. These change the formulas and the weight of each term in a sum; one harmonic is drawn scaled to fit either way. Real harmonics keep p_x’s positive lobe on +x whatever the phase.</div>
+          <div style={note}>{tr(K + 'convNote')}</div>
         </div>
       </details>
 
@@ -311,91 +321,89 @@ export default function HarmonicsProperties({ element, onUpdateElement }) {
         {cf && <div style={note}>{SH.nodes(p.l, p.m, p.form, p.part)}</div>}
         {parsed && !parsed.error && p.view !== 'table' && s.norm === 'orthonormal' && (() => {
           const n2 = parsed.terms.reduce((a, t) => a + t.c[0] * t.c[0] + t.c[1] * t.c[1], 0)
-          return <div style={note}>∫|f|² dΩ = Σ|c|² = {+n2.toPrecision(4)}{Math.abs(n2 - 1) < 1e-9 ? ': normalized.' : '.'}</div>
+          return <div style={note}>∫|f|² dΩ = Σ|c|² = {+n2.toPrecision(4)}{Math.abs(n2 - 1) < 1e-9 ? tr(K + 'normalized') : '.'}</div>
         })()}
-        {p.source === 'cap' && p.view !== 'table' && <div style={note}>{(p.cap.lmax + 1) ** 2} terms. The ripples at the edge are Gibbs ringing: they narrow as ℓ grows but keep their height.</div>}
-        {p.source === 'sky' && p.view !== 'table' && <div style={note}>Gaussian a_ℓm with Cℓ ∝ ℓ^−{p.sky.slope}, 2 ≤ ℓ ≤ {p.sky.lmax}. Raising ℓ max adds detail without moving what’s already there.</div>}
-        {p.view === 'table' && <div style={note}>Every {p.form === 'real' ? 'real' : 'complex'} harmonic with ℓ ≤ {p.tableMax}: {(p.tableMax + 1) ** 2} pictures.</div>}
+        {p.source === 'cap' && p.view !== 'table' && <div style={note}>{tr(K + 'capNote', { count: (p.cap.lmax + 1) ** 2 })}</div>}
+        {p.source === 'sky' && p.view !== 'table' && <div style={note}>{tr(K + 'skyNote', { slope: p.sky.slope, lmax: p.sky.lmax })}</div>}
+        {p.view === 'table' && <div style={note}>{tr(p.form === 'real' ? K + 'tableNoteReal' : K + 'tableNoteComplex', { max: p.tableMax, count: (p.tableMax + 1) ** 2 })}</div>}
         <div style={{ ...note, fontSize: 10.5 }}>{conventionsText(p)}</div>
         <div style={{ display: 'flex', gap: 6 }}>
-          <CopyButton text={harmonicsPython(p)} label="Copy Python" />
-          <CopyButton text={harmonicsTex(p)} label="Copy TeX" />
+          <CopyButton text={harmonicsPython(p)} label={tr(K + 'copyPython')} />
+          <CopyButton text={harmonicsTex(p)} label={tr(K + 'copyTex')} />
         </div>
       </div>
 
       {p.view !== 'map' && (
         <div>
-          <div style={label}>{editing ? `Step ${editing}’s angle` : 'Starting angle'} <span style={{ fontVariantNumeric: 'tabular-nums' }}>({Math.round(p.turn)}°, {Math.round(p.tilt)}°)</span></div>
+          <div style={label}>{editing ? tr(K + 'stepAngle', { n: editing }) : tr(K + 'startAngle')} <span style={{ fontVariantNumeric: 'tabular-nums' }}>({Math.round(p.turn)}°, {Math.round(p.tilt)}°)</span></div>
           <div style={{ display: 'flex', gap: 6 }}>
             <button className="btn btn-secondary" style={{ flex: 1, justifyContent: 'center', fontSize: 11, padding: '5px 8px', opacity: canKeep ? 1 : 0.5 }}
-              disabled={!canKeep} title={canKeep ? 'Start from the angle it’s turned to now' : 'Turn it on the canvas first'}
+              disabled={!canKeep} title={canKeep ? tr(K + 'keepTitle') : tr(K + 'keepFirst')}
               onClick={() => { set({ turn: turned.turn, tilt: turned.tilt }); clearHarmonicsTurned(id) }}>
-              Keep This View
+              {tr(K + 'keep')}
             </button>
             <button className="btn btn-secondary" style={{ flex: 1, justifyContent: 'center', fontSize: 11, padding: '5px 8px' }}
               onClick={() => { set({ turn: HV.DEFAULTS.turn, tilt: HV.DEFAULTS.tilt }); clearHarmonicsTurned(id) }}>
-              Reset View
+              {tr(K + 'resetView')}
             </button>
           </div>
         </div>
       )}
 
-      <div style={{ ...label, marginTop: 4, marginBottom: 0, fontWeight: 600, color: 'var(--text-secondary)' }}>Steps</div>
+      <div style={{ ...label, marginTop: 4, marginBottom: 0, fontWeight: 600, color: 'var(--text-secondary)' }}>{tr(K + 'steps')}</div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
         {[0, ...s.steps.map((_, i) => i + 1)].map(n => (
-          <button key={n} type="button" onClick={() => go(n)} title={n ? s.steps[n - 1].caption || `Step ${n}` : 'The picture as the slide opens'}
+          <button key={n} type="button" onClick={() => go(n)} title={n ? s.steps[n - 1].caption || tr(K + 'step', { n }) : tr(K + 'startTitle')}
             style={{ fontSize: 11, minWidth: 26, padding: '2px 8px', borderRadius: 999, cursor: 'pointer', fontVariantNumeric: 'tabular-nums',
               border: `1px solid ${n === editing ? 'var(--accent)' : 'var(--border)'}`, background: n === editing ? 'var(--accent)' : 'transparent', color: n === editing ? '#fff' : 'var(--text-secondary)' }}>
-            {n ? n : 'Start'}
+            {n ? n : tr(K + 'start')}
           </button>
         ))}
       </div>
       {editing > 0 && (
-        <input className="prop-input" value={s.steps[editing - 1].caption} placeholder="Caption for this step"
+        <input className="prop-input" value={s.steps[editing - 1].caption} placeholder={tr(K + 'captionPlaceholder')}
           onChange={e => onUpdateElement({ steps: s.steps.map((st, i) => (i === editing - 1 ? { ...st, caption: e.target.value } : st)) })}
           style={{ padding: '4px 6px' }} />
       )}
       <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
         <button className="btn btn-secondary" style={small} disabled={s.steps.length >= 60}
-          title="A new step after this one, showing the same picture"
+          title={tr(K + 'addStepTitle')}
           onClick={() => {
             const st = { ...picFields(p), ...(turned ? { turn: turned.turn, tilt: turned.tilt } : {}), caption: '' }
             const next = s.steps.slice(); next.splice(editing, 0, st)
             onUpdateElement({ steps: next }); go(editing + 1)
-          }}>Add a Step</button>
+          }}>{tr(K + 'addStep')}</button>
         {editing > 0 && <>
-          <button className="btn btn-secondary" style={small} disabled={editing === 1} title="Earlier"
+          <button className="btn btn-secondary" style={small} disabled={editing === 1} title={tr(K + 'earlier')}
             onClick={() => { const next = s.steps.slice(); next.splice(editing - 2, 0, next.splice(editing - 1, 1)[0]); onUpdateElement({ steps: next }); go(editing - 1) }}>↑</button>
-          <button className="btn btn-secondary" style={small} disabled={editing === s.steps.length} title="Later"
+          <button className="btn btn-secondary" style={small} disabled={editing === s.steps.length} title={tr(K + 'later')}
             onClick={() => { const next = s.steps.slice(); next.splice(editing, 0, next.splice(editing - 1, 1)[0]); onUpdateElement({ steps: next }); go(editing + 1) }}>↓</button>
-          <button className="btn btn-secondary" style={small} title="Remove this step"
-            onClick={() => { onUpdateElement({ steps: s.steps.filter((_, i) => i !== editing - 1) }); go(editing - 1) }}>Remove</button>
+          <button className="btn btn-secondary" style={small} title={tr(K + 'removeStep')}
+            onClick={() => { onUpdateElement({ steps: s.steps.filter((_, i) => i !== editing - 1) }); go(editing - 1) }}>{tr('common.remove')}</button>
         </>}
       </div>
       <select className="prop-input" value="" style={select}
         onChange={e => {
           const r = buildUp(e.target.value, p)
-          if (r.error) { setMsg(r.error); return }
+          if (r.error) { setMsg(tr(r.error)); return }
           const [first, ...rest] = r.seq
           onUpdateElement({ ...picFields(first), steps: rest.map(st => ({ ...picFields(st), caption: st.caption })) })
           go(0)
-          setMsg(`Wrote the start and ${rest.length} step${rest.length === 1 ? '' : 's'}.`)
+          setMsg(tr(K + 'wrote', { count: rest.length }))
         }}>
-        <option value="">Build up…</option>
-        {BUILDS.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+        <option value="">{tr(K + 'buildUp')}</option>
+        {BUILDS.map(([v, t]) => <option key={v} value={v}>{tr(t)}</option>)}
       </select>
       {msg && <div style={note}>{msg}</div>}
       {s.steps.length > 0 && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>First step at slide step</div>
+          <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{tr(K + 'firstStep')}</div>
           <input className="prop-input" type="number" min={1} max={1000} step={1} value={s.stepStart}
             onChange={e => { const n = Math.round(Number(e.target.value)); if (n >= 1 && n <= 1000) onUpdateElement({ stepStart: n }) }}
             style={{ width: 56, padding: '2px 4px', fontSize: 11 }} />
         </div>
       )}
-      <div style={note}>
-        Drag it to turn it, on the canvas once it’s selected and when presenting. Moving from step to step, it morphs into the next picture.
-      </div>
+      <div style={note}>{tr(K + 'dragNote')}</div>
     </div>
   )
 }

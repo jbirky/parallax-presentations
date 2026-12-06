@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Placeholders: a layout's text boxes that wait for their text, as in
 // PowerPoint, Keynote and Google Slides. A text element with `placeholder`

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Importing a plot: a figure saved from matplotlib as a PDF or an SVG, read
 // in the browser into its axes and layers (plotModel.js), with a picture of

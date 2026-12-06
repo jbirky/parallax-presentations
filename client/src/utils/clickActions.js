@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Click and hover actions, and slide links. In a presented deck, an element
 // with a click action goes to a slide, to the next or previous one, opens a

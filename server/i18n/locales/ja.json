@@ -1,0 +1,457 @@
+{
+  "_review": [
+    "*"
+  ],
+  "email": {
+    "signIn": {
+      "subject": "Parallax のログインコードは {code} です",
+      "body": "Parallax にログインするためのコードは {code} です。",
+      "expires": "コードの有効期限は 10 分です。ログインしようとしていない場合は、このメールを無視してください。コードがなければ誰もログインできません。"
+    },
+    "verify": {
+      "subject": "Parallax の確認コードは {code} です",
+      "body": "このメールアドレスを Parallax アカウントに追加するためのコードは {code} です。",
+      "expires": "コードの有効期限は {minutes} 分です。心当たりがない場合は、このメールを無視してください。コードがなければ何も変更されません。"
+    },
+    "deletion": {
+      "subject": "Parallax アカウントは削除される予定です",
+      "body": "Parallax アカウントの削除をご依頼いただきました。アカウントとその中のすべてのデータは {day} に削除されます。",
+      "keep": "気が変わりましたか？それまでに {url} でログインし、「アカウントを残す」を選んでください。",
+      "download": "その日までは、アカウントメニューの「あなたのデータ」からすべてのデータをダウンロードできます。"
+    },
+    "teamInvite": {
+      "invitedBy": "{name} さんからの招待",
+      "invited": "ご招待",
+      "subject": "Parallax の {team} への{who}",
+      "lead": "Parallax の {team} への{who}です。",
+      "heading": "{team} への{who}",
+      "roles": {
+        "admin": "管理者として、チームのプレゼンテーションの作成と編集、メンバーの招待、チームの管理ができます。",
+        "member": "メンバーとして、チームのプレゼンテーションの作成と編集ができます。",
+        "viewer": "閲覧者として、チームのプレゼンテーションを変更せずに見ることができます。"
+      },
+      "until": "（{day} まで）",
+      "forWhom": "このリンクは {email} でのみ使えます{until}。招待を受けるには、そのアドレスでログインするか、無料アカウントを作成してください。",
+      "ignore": "心当たりがない場合は、このメールを無視してください。リンクを開かない限り何も起こりません。",
+      "joinText": "チームに参加：{url}",
+      "joinButton": "{team} に参加",
+      "orOpen": "または次のリンクを開いてください："
+    }
+  },
+  "site": {
+    "tagline": "複雑な概念のためのインタラクティブなスライド",
+    "description": "Parallax はブラウザーで動くスライドエディターです。ライブのグラフ、物理や回路の図、数式、3D の分子をスライドに置き、発表しながら動かせます。無料で始められるオープンソースです。",
+    "chrome": {
+      "main": "メインコンテンツ",
+      "home": "Parallax ホーム",
+      "beta": "ベータ",
+      "signIn": "ログイン",
+      "sections": "セクション",
+      "templates": "テンプレート",
+      "plugins": "プラグイン",
+      "tutorials": "チュートリアル",
+      "install": "インストール",
+      "docs": "ドキュメント",
+      "support": "サポート",
+      "allExamples": "すべての例",
+      "toDark": "ダークテーマに切り替え",
+      "toLight": "ライトテーマに切り替え",
+      "license": "© 2026 Parallax Presentations LLC. AGPL-3.0 ライセンスで提供しています。",
+      "supportLine": "サポート：",
+      "help": "ヘルプ",
+      "privacy": "プライバシー",
+      "sectionLinks": {
+        "features": "機能",
+        "examples": "例",
+        "compare": "他のツールとの比較",
+        "workflow": "使い方",
+        "ai": "AI エージェント",
+        "start": "登録、セルフホスト、またはダウンロード"
+      }
+    },
+    "example": {
+      "title": "{title} · Parallax の例",
+      "description": "{desc} Parallax のライブスライドです。",
+      "descriptionBare": "{title}：Parallax のライブスライドです。",
+      "thumbAlt": "{title} の最初のスライド",
+      "frameTitle": "{title}：Parallax のライブスライド",
+      "openEditor": "エディターで開く",
+      "openEditorNote": "アカウントなしで編集できるコピーを開きます。コピーはタブを閉じるまで残ります。",
+      "makeOwn": "Parallax で自分のスライドを作る",
+      "hint": "発表時そのままのライブスライドです。スライドをクリックしてから <kbd>→</kbd> で順に進み、<kbd>←</kbd> で戻ります。",
+      "more": "ほかの例"
+    },
+    "template": {
+      "title": "{title} · Parallax テンプレート",
+      "description": "{desc} コピーして自由にアレンジできる Parallax テンプレートです。",
+      "descriptionBare": "{title}：コピーして自由にアレンジできる Parallax テンプレートです。",
+      "label": "テンプレート",
+      "back": "← 戻る",
+      "next": "次へ →",
+      "hint": "「戻る」と「次へ」は、<kbd>←</kbd> と <kbd>→</kbd> と同じように各スライドのビルドを順にたどります。下のスライドを選ぶとそこへ移動します。",
+      "slides": "スライド",
+      "slideLabel": "スライド {n}：{title}",
+      "showSlide": "スライド {n} を表示",
+      "use": "このテンプレートを使う",
+      "copyNote": "全 {count} 枚のスライドのコピーがあなたのプレゼンテーションに追加され、自由に変更できます。テンプレート自体はそのまま残ります。",
+      "signInNote": "まだログインしていない場合は、先にログインまたは登録します。",
+      "tryGuest": "アカウントなしで試す",
+      "theme": "テーマ",
+      "themeSr": " テーマ",
+      "ownTheme": "、{base} をもとにしたこのスライド独自のテーマ",
+      "ownColors": "、独自の配色",
+      "ownSheet": "、独自のスタイルシート",
+      "textFont": "本文のフォント",
+      "headingFont": "見出しのフォント",
+      "stylesheet": "スタイルシート",
+      "contents": "含まれるもの",
+      "bySlide": "スライドごとの内容",
+      "more": "ほかのテンプレート",
+      "colors": {
+        "background": "背景",
+        "text": "テキスト",
+        "heading": "見出し",
+        "link": "リンク",
+        "accent": "アクセント"
+      },
+      "sizes": {
+        "bodySize": "本文",
+        "h1Size": "見出し 1",
+        "h2Size": "見出し 2、スライドタイトル",
+        "h3Size": "見出し 3"
+      },
+      "layouts": {
+        "title": "タイトルスライド",
+        "title-content": "タイトルとコンテンツ",
+        "two-column": "2 段組",
+        "image-text": "画像 + テキスト",
+        "section-header": "セクション見出し",
+        "three-column": "3 段組",
+        "comparison": "比較",
+        "big-number": "大きな数字",
+        "system-axial": "軸構成",
+        "system-bilateral": "左右対称",
+        "system-grid": "グリッドシステム",
+        "system-modular": "モジュール",
+        "system-transitional": "トランジション",
+        "system-radial": "放射状"
+      },
+      "kinds": {
+        "text": {
+          "one": "テキストボックス",
+          "other": "テキストボックス {count} 個"
+        },
+        "shape": {
+          "one": "図形",
+          "other": "図形 {count} 個"
+        },
+        "image": {
+          "one": "画像",
+          "other": "画像 {count} 枚"
+        },
+        "graph": {
+          "one": "グラフ",
+          "other": "グラフ {count} 個"
+        },
+        "equation": {
+          "one": "数式",
+          "other": "数式 {count} 個"
+        },
+        "code": {
+          "one": "コードブロック",
+          "other": "コードブロック {count} 個"
+        },
+        "table": {
+          "one": "表",
+          "other": "表 {count} 個"
+        },
+        "latex": {
+          "one": "LaTeX ブロック",
+          "other": "LaTeX ブロック {count} 個"
+        },
+        "tikz": {
+          "one": "TikZ 図",
+          "other": "TikZ 図 {count} 個"
+        },
+        "html": {
+          "one": "HTML 埋め込み",
+          "other": "HTML 埋め込み {count} 個"
+        },
+        "video": {
+          "one": "動画",
+          "other": "動画 {count} 本"
+        },
+        "audio": {
+          "one": "音声クリップ",
+          "other": "音声クリップ {count} 個"
+        },
+        "molecule": {
+          "one": "分子",
+          "other": "分子 {count} 個"
+        },
+        "model": {
+          "one": "3D モデル",
+          "other": "3D モデル {count} 個"
+        },
+        "feynman": {
+          "one": "Feynman 図",
+          "other": "Feynman 図 {count} 個"
+        },
+        "circuit": {
+          "one": "回路",
+          "other": "回路 {count} 個"
+        },
+        "logic": {
+          "one": "論理回路図",
+          "other": "論理回路図 {count} 個"
+        },
+        "freebody": {
+          "one": "自由体図",
+          "other": "自由体図 {count} 個"
+        },
+        "venn": {
+          "one": "Venn 図",
+          "other": "Venn 図 {count} 個"
+        },
+        "timing": {
+          "one": "タイミング図",
+          "other": "タイミング図 {count} 個"
+        },
+        "gantt": {
+          "one": "Gantt チャート",
+          "other": "Gantt チャート {count} 個"
+        },
+        "chart": {
+          "one": "チャート",
+          "other": "チャート {count} 個"
+        },
+        "music": {
+          "one": "楽譜",
+          "other": "楽譜 {count} 個"
+        },
+        "imageviewer": {
+          "one": "画像ビューアー",
+          "other": "画像ビューアー {count} 個"
+        },
+        "raydiagram": {
+          "one": "光線図",
+          "other": "光線図 {count} 個"
+        },
+        "geometry": {
+          "one": "作図",
+          "other": "作図 {count} 個"
+        },
+        "periodic": {
+          "one": "周期表",
+          "other": "周期表 {count} 個"
+        },
+        "poll": {
+          "one": "投票",
+          "other": "投票 {count} 件"
+        },
+        "harmonics": {
+          "one": "球面調和関数",
+          "other": "球面調和関数 {count} 個"
+        },
+        "timeline": {
+          "one": "タイムライン",
+          "other": "タイムライン {count} 個"
+        },
+        "text3d": {
+          "one": "3D テキスト",
+          "other": "3D テキスト {count} 個"
+        },
+        "textpath": {
+          "one": "パスに沿ったテキスト",
+          "other": "パスに沿ったテキスト {count} 個"
+        },
+        "drawing": {
+          "one": "手描き",
+          "other": "手描き {count} 個"
+        },
+        "icon": {
+          "one": "アイコン",
+          "other": "アイコン {count} 個"
+        },
+        "callout": {
+          "one": "吹き出し",
+          "other": "吹き出し {count} 個"
+        },
+        "markdown": {
+          "one": "Markdown ブロック",
+          "other": "Markdown ブロック {count} 個"
+        },
+        "p5": {
+          "one": "p5.js スケッチ",
+          "other": "p5.js スケッチ {count} 個"
+        },
+        "plugin": {
+          "one": "プラグイン",
+          "other": "プラグイン {count} 個"
+        },
+        "element": {
+          "one": "要素",
+          "other": "要素 {count} 個"
+        }
+      }
+    },
+    "plugins": {
+      "title": "プラグイン · Parallax",
+      "label": "プラグイン",
+      "heading": "Parallax のプラグイン",
+      "description": "Parallax のユーザーが作ったスライド要素です。プロット、シミュレーション、図など、それぞれ GitHub リポジトリから提供され、掲載前に審査されています。",
+      "search": "プラグインを検索",
+      "sortBy": "並べ替え",
+      "sort": {
+        "installs": "インストール数順",
+        "new": "新着順",
+        "updated": "最近の更新順"
+      },
+      "category": "カテゴリー",
+      "all": "すべて",
+      "none": "一致するプラグインはありません。",
+      "empty": "掲載されているプラグインはまだありません。",
+      "installs": {
+        "one": "1 インストール",
+        "other": "{count} インストール"
+      },
+      "categories": {
+        "math": "数学",
+        "physics": "物理学",
+        "chemistry": "化学",
+        "biology": "生物学",
+        "astronomy": "天文学",
+        "data": "データ",
+        "computer science": "情報科学",
+        "teaching": "教育",
+        "other": "その他"
+      },
+      "publish": {
+        "title": "自分のプラグインを作る",
+        "intro": "プラグインは、1 つのウェブページ（要素）と、それを説明するマニフェストを収めた公開 GitHub リポジトリです。<link>プラグインテンプレート</link>はコピーして使うためのもので、動作する例として振り子が入っており、ビルド、テスト、Parallax が適用するルールのチェックが付いています。",
+        "useTemplate": "テンプレートを使う",
+        "fork": "フォークする",
+        "copy": "<strong>テンプレートをコピーします。</strong>「テンプレートを使う」を選び、求められたら GitHub にログインして、新しいリポジトリにプラグインにちなんだ名前（例：<code>parallax-orbits</code>）を付けます。最初のプッシュで GitHub Action がリポジトリ名からプラグインの名前を付け、ID は <code>{pluginId}</code>、名前は Orbits になります。代わりにフォークする場合は「Fork」を選び、フォークでは Action が実行されないため、コピーで一度 <code>npm run setup</code> を実行してください。テンプレートを使うほうが簡単で、プラグインに独自の履歴ができます。",
+        "make": "<strong>自分用に作り変えます。</strong>リポジトリをクローンし、<code>src/</code> の振り子を自分の要素に置き換えます。必要なのは Node 18 以降だけです。",
+        "build": "プラグインのページを dist/ に書き出します",
+        "test": "例のテストと、dist/ が src/ と一致しているかの確認",
+        "check": "Parallax がインポート時に適用するルール",
+        "try": "Parallax の外で要素を試すには、ブラウザーで <code>dist/sandbox.html</code> を開きます。マニフェスト、ページ、そしてページがアクセスできる範囲については、<link>プラグインの書き方</link>ガイドで説明しています。",
+        "tag": "<strong>バージョンのタグを付けます。</strong><code>parallax-plugin.json</code> と <code>package.json</code> に同じバージョンを設定してコミットし、そのタグをプッシュします。",
+        "publish": "<strong>公開します。</strong>エディターで「プラグイン › プラグインを探す… › 公開」を開き、リポジトリのアドレスを貼り付けてタグを選びます。各バージョンは管理者が審査し、承認されるとここに掲載されます。以降のバージョンは自動的に見つかります。Parallax は毎晩、新しいバージョンタグを確認します。"
+      },
+      "page": {
+        "title": "{name} · Parallax プラグイン",
+        "allPlugins": "← すべてのプラグイン",
+        "version": "バージョン {version}",
+        "install": "Parallax にインストール",
+        "installNote": "インストールすると、その要素がエディターの「プラグイン」メニューに追加されます。",
+        "frameTitle": "{name}（ライブ）",
+        "hint": "新しいスライド上でライブ表示しています。設定は新しい要素の初期値です。",
+        "noReadme": "このプラグインには README がありません。",
+        "details": "詳細",
+        "versions": "バージョン",
+        "noSites": "ほかのサイトにはアクセスしません",
+        "facts": {
+          "version": "バージョン",
+          "updated": "更新日",
+          "listed": "掲載日",
+          "installs": "インストール数",
+          "license": "ライセンス",
+          "elements": "要素",
+          "reaches": "アクセス先",
+          "source": "ソース",
+          "homepage": "ホームページ"
+        }
+      }
+    },
+    "support": {
+      "title": "ヘルプとサポート · Parallax",
+      "description": "Parallax のドキュメントで答えを探す、問題を報告する、またはサポートにメールで問い合わせることができます。"
+    }
+  },
+  "join": {
+    "title": "参加 · Parallax",
+    "noscript": "質問に答えるには JavaScript が必要です。",
+    "footer": "回答は匿名で、30 日後に削除されます。",
+    "privacy": "プライバシー",
+    "language": "言語",
+    "reconnecting": "再接続中…",
+    "joining": "参加中…",
+    "noSession": "コード {code} のライブセッションはありません。",
+    "badCode": "コードは英数字 6 文字です。",
+    "enterCode": "画面に表示されたコードを入力",
+    "join": "参加",
+    "joinTitle": "プレゼンテーションに参加",
+    "votingClosed": "投票は<c>締め切られました</c>。",
+    "marketClosed": "市場は<c>閉じました</c>。",
+    "answers": "回答数：{n}。",
+    "answersMedian": "回答数：{n}、中央値 {median}。",
+    "answersAverage": "回答数：{n}、平均 {average}。",
+    "loadFailed": "読み込めませんでした。もう一度お試しください。",
+    "sendFailed": "送信できませんでした。もう一度お試しください。",
+    "findingPart": "役割を決めています…",
+    "buyer": "あなたは買い手です",
+    "seller": "あなたは売り手です",
+    "buyerValue": "1 単位はあなたにとって {amount} の価値があります。",
+    "sellerCost": "1 単位を作るのに {amount} かかります。",
+    "buyerAsk": "支払う上限（{amount} まで）",
+    "sellerAsk": "売る下限（{amount} 以上）",
+    "makeOffer": "買い注文を出す",
+    "setPrice": "価格を決める",
+    "change": "変更",
+    "offerAtMost": "{amount} 以下で注文してください。",
+    "askAtLeast": "{amount} 以上で売りに出してください。",
+    "offerIn": "注文を受け付けました：{amount}。市場が閉じるまで変更できます。",
+    "priceIn": "価格を受け付けました：{amount}。市場が閉じるまで変更できます。",
+    "noTrades": "取引なし：価格の合う注文がありませんでした。",
+    "priceWas": "価格は {amount} でした。",
+    "didntSend": "注文を出しませんでした。",
+    "bought": "買って {amount} の利益を得ました。",
+    "sold": "売って {amount} の利益を得ました。",
+    "noTrade": "今回は取引がありませんでした。",
+    "fairPrice": "本当の価値とコストなら、価格は {amount} になります。",
+    "askPlaceholder": "質問する",
+    "yourQuestion": "あなたの質問",
+    "ask": "送信",
+    "typeQuestion": "先に質問を入力してください。",
+    "sentPending": "送信しました。発表者が承認すると表示されます。",
+    "sent": "送信しました。",
+    "unvote": "この質問への投票を取り消す：{text}",
+    "upvote": "この質問に投票：{text}",
+    "answered": "✓ 回答済み",
+    "waitingApproval": "承認待ち",
+    "noQuestions": "まだ質問はありません。",
+    "follow": "スライドを見る",
+    "youreIn": "参加しました",
+    "nextQuestion": "次の質問はここに表示されます。",
+    "correct": "✓ 正解",
+    "pressSend": "準備ができたら「回答を送信」を押してください。",
+    "sendAnswer": "回答を送信",
+    "changeAnswer": "回答を変更",
+    "pickAll": "当てはまるものをすべて選んでください。",
+    "answerIn": "回答を受け付けました。投票が締め切られるまで変更できます。",
+    "answerInValue": "回答を受け付けました：{value}。投票が締め切られるまで変更できます。",
+    "right": "正解です。",
+    "notThisTime": "今回は不正解です。",
+    "numberHint": "{min} から {max} までの数。",
+    "numberPlease": "{min} から {max} までの数を入力してください。",
+    "yourAnswer": "あなたの回答",
+    "youSaid": "あなたの回答は {value} でした。",
+    "answerIs": "答えは {value} です。",
+    "exactly": "ぴったり正解です。",
+    "offBy": "あなたの回答は {value}、差は {off} でした。",
+    "rateHint": "{min} から {max} で評価してください。",
+    "aWord": "単語または短いフレーズ",
+    "anotherWord": "よければもう 1 つ",
+    "wordN": "単語 {n}",
+    "send": "送信",
+    "typeWord": "先に単語を入力してください。",
+    "askOne": "単語か短いフレーズを 1 つ送ってください。",
+    "askUpTo": "単語か短いフレーズを {n} 個まで送ってください。",
+    "sentWords": "送信しました：{words}。投票が締め切られるまで変更できます。",
+    "sending": "送信中…",
+    "ended": "このセッションは終了しました",
+    "thanks": "ご参加ありがとうございました。"
+  }
+}

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The outline: notes for planning a talk, in the left panel in place of the
 // slides. Under each slide's title (read from the slide) are its outline
@@ -14,12 +14,14 @@ import { BookOpen } from 'lucide-react'
 import * as O from '../utils/outline'
 import { resolveCitationsInHtml } from '../utils/citationIndex'
 import { latestRun, clock } from '../utils/practice'
+import { Trans, useT } from '../i18n'
 
 // The Slides / Outline switch at the top of the left panel
 export function PanelViewSwitch({ view, onChange }) {
+  const t = useT()
   return (
-    <div className="panel-switch" role="tablist" aria-label="Left panel shows">
-      {[['slides', 'Slides'], ['outline', 'Outline']].map(([v, label]) => (
+    <div className="panel-switch" role="tablist" aria-label={t('panels.outline.panelShows')}>
+      {[['slides', t('panels.outline.slides')], ['outline', t('panels.outline.outline')]].map(([v, label]) => (
         <button key={v} type="button" role="tab" aria-selected={view === v} className={view === v ? 'on' : ''} onClick={() => onChange(v)}>{label}</button>
       ))}
     </div>
@@ -142,6 +144,7 @@ const Text = memo(function Text({ value, placeholder, label, focus, lineKey, onT
 // shortcuts, which would paste into the slide or undo twice.
 const Title = memo(function Title({ html, labels, label, focus, lineKey, onKeyDown, onFocus }) {
   const ref = useRef(null)
+  const t = useT()
   useLayoutEffect(() => {
     const el = ref.current
     if (!el) return
@@ -154,7 +157,7 @@ const Title = memo(function Title({ html, labels, label, focus, lineKey, onKeyDo
   useFocus(ref, focus, lineKey, false)
   return (
     <div ref={ref} className="ol-text ol-title" tabIndex={0} role="heading" aria-level={3} aria-label={label}
-      title="The slide’s title: change it on the slide" data-ph="Untitled slide" data-key={lineKey} data-nav=""
+      title={t('panels.outline.titleHint')} data-ph={t('panels.outline.untitled')} data-key={lineKey} data-nav=""
       onKeyDown={e => { e.stopPropagation(); onKeyDown(e, ref.current) }} onFocus={onFocus} />
   )
 })
@@ -163,9 +166,10 @@ const Title = memo(function Title({ html, labels, label, focus, lineKey, onKeyDo
 function Minutes({ value, onChange, n }) {
   const [text, setText] = useState(value == null ? '' : String(value))
   const focused = useRef(false)
+  const t = useT()
   useEffect(() => { if (!focused.current) setText(value == null ? '' : String(value)) }, [value])
   return (
-    <input className="ol-mins" type="number" min="0" step="0.5" value={text} placeholder="–" aria-label={'Minutes for slide ' + n}
+    <input className="ol-mins" type="number" min="0" step="0.5" value={text} placeholder="–" aria-label={t('panels.outline.minutesFor', { n })}
       onFocus={() => { focused.current = true }}
       onBlur={() => { focused.current = false; setText(value == null ? '' : String(value)) }}
       onChange={e => { setText(e.target.value); onChange(e.target.value === '' ? null : Number(e.target.value)) }} />
@@ -173,10 +177,11 @@ function Minutes({ value, onChange, n }) {
 }
 
 function Dots({ people }) {
+  const t = useT()
   if (!people || !people.length) return null
-  const names = people.map(p => (p.self ? 'You, in another tab' : p.name)).join(', ')
+  const names = people.map(p => (p.self ? t('panels.slidePanel.youOtherTab') : p.name)).join(', ')
   return (
-    <span className="ol-dots" role="img" aria-label={'Here: ' + names} title={names}>
+    <span className="ol-dots" role="img" aria-label={t('panels.slidePanel.here', { names })} title={names}>
       {people.slice(0, 3).map(p => <span key={p.userId} style={{ background: p.color }} />)}
     </span>
   )
@@ -191,6 +196,7 @@ export default function OutlinePanel({
   const plan = useMemo(() => O.timing(deck), [deck])
   const [focus, setFocus] = useState(null)
   const listRef = useRef(null)
+  const t = useT()
 
   // A change to the deck, from the deck as it is now; a change of shape is
   // an undo step of its own, while typing runs together
@@ -277,34 +283,34 @@ export default function OutlinePanel({
   return (
     <div className="slide-panel outline-panel">
       <div className="slide-panel-header">
-        {viewSwitch || <span>Outline</span>}
+        {viewSwitch || <span>{t('panels.outline.outline')}</span>}
         <span style={{ color: 'var(--text-muted)', fontSize: 11 }}>{deck?.slides?.length || 0}</span>
       </div>
       <div className="ol-plan">
         <div className="ol-plan-row">
-          <strong>{fmt(plan.total)}</strong> min planned of
-          <input type="number" min="0" step="1" value={plan.target} aria-label="Talk length in minutes" title="The talk’s length, which the footer timer also uses"
+          <strong>{fmt(plan.total)}</strong> {t('panels.outline.plannedOf')}
+          <input type="number" min="0" step="1" value={plan.target} aria-label={t('panels.outline.talkLength')} title={t('panels.outline.talkLengthHint')}
             onChange={e => apply(d => ({ deck: O.setTarget(d, e.target.value) }))} />
-          min
+          {t('panels.outline.min')}
           <span className={'ol-plan-status' + (plan.total > plan.target && plan.target > 0 ? ' over' : '')}>
-            {!plan.target || !plan.total ? '' : plan.total > plan.target ? fmt(plan.total - plan.target) + ' over' : fmt(plan.target - plan.total) + ' to spare'}
+            {!plan.target || !plan.total ? '' : plan.total > plan.target ? t('panels.outline.over', { time: fmt(plan.total - plan.target) }) : t('panels.outline.toSpare', { time: fmt(plan.target - plan.total) })}
           </span>
         </div>
         {last && (
-          <button type="button" className="ol-last-run" onClick={onShowRuns} title="See the practice runs">
-            Last practice <b>{clock(last.total)}</b>
-            {last.target ? <span className={last.total - last.target > 5 ? 'over' : ''}> · {Math.abs(last.total - last.target) < 5 ? 'on time' : last.total > last.target ? clock(last.total - last.target) + ' over' : clock(last.target - last.total) + ' to spare'}</span> : null}
+          <button type="button" className="ol-last-run" onClick={onShowRuns} title={t('panels.outline.seeRuns')}>
+            {t('panels.outline.lastPractice')} <b>{clock(last.total)}</b>
+            {last.target ? <span className={last.total - last.target > 5 ? 'over' : ''}> · {Math.abs(last.total - last.target) < 5 ? t('panels.outline.onTime') : last.total > last.target ? t('panels.outline.over', { time: clock(last.total - last.target) }) : t('panels.outline.toSpare', { time: clock(last.target - last.total) })}</span> : null}
           </button>
         )}
         <div className="ol-bar" aria-hidden="true">
           <div className="ol-segs">
-            {plan.sections.filter(s => s.minutes > 0).map(s => <span key={s.slideId} style={{ width: (s.minutes / span * 100) + '%' }} title={(s.label || 'No section') + ': ' + fmt(s.minutes) + ' min'} />)}
+            {plan.sections.filter(s => s.minutes > 0).map(s => <span key={s.slideId} style={{ width: (s.minutes / span * 100) + '%' }} title={t('panels.outline.sectionMinutes', { section: s.label || t('panels.outline.noSection'), minutes: fmt(s.minutes) })} />)}
           </div>
           {plan.total > plan.target && plan.target > 0 && <div className="ol-over" style={{ left: (plan.target / span * 100) + '%' }} />}
           {plan.target > 0 && <div className="ol-target" style={{ left: (plan.target / span * 100) + '%' }} />}
         </div>
       </div>
-      <div className="ol-list" ref={listRef} role="list" aria-label="Outline">
+      <div className="ol-list" ref={listRef} role="list" aria-label={t('panels.outline.outline')}>
         {lines.map(L => {
           const cur = L.index === currentIndex
           const cls = 'ol-row k-' + L.kind + (L.kind === 'note' ? ' lv' + L.level + (L.blank ? ' blank' : '') : '') + (cur ? ' cur' : '') + (L.vertical ? ' vertical' : '')
@@ -312,8 +318,8 @@ export default function OutlinePanel({
             return (
               <div key={L.key} className={cls} role="listitem">
                 <span className="ol-mark"><BookOpen size={12} /></span>
-                <button type="button" className="ol-item" title="Made from the deck’s citations" onClick={() => onSelectSlide?.(L.index)}>
-                  {'References · ' + L.count}
+                <button type="button" className="ol-item" title={t('panels.outline.refsHint')} onClick={() => onSelectSlide?.(L.index)}>
+                  {t('panels.outline.references', { count: L.count })}
                 </button>
               </div>
             )
@@ -328,11 +334,11 @@ export default function OutlinePanel({
                   : L.level ? '◦' : '•'}
               </span>
               {L.kind === 'slide'
-                ? <Title html={L.html} labels={citationLabels} label={'Slide ' + L.n + ': ' + (O.textOf(L.html) || 'Untitled slide')} focus={focus} lineKey={L.key} onKeyDown={onKeyDown} onFocus={onFocus} />
+                ? <Title html={L.html} labels={citationLabels} label={t('panels.outline.slideLabel', { n: L.n, title: O.textOf(L.html) || t('panels.outline.untitled') })} focus={focus} lineKey={L.key} onKeyDown={onKeyDown} onFocus={onFocus} />
                 : <Text
                     value={L.text}
-                    placeholder={L.kind === 'section' ? (!L.text && L.index !== lines[0]?.index ? 'No section · name it' : 'Section name') : L.blank ? 'Add a note' : 'Note'}
-                    label={L.kind === 'section' ? 'Section' : 'Note'}
+                    placeholder={L.kind === 'section' ? (!L.text && L.index !== lines[0]?.index ? t('panels.outline.noSectionName') : t('panels.outline.sectionName')) : L.blank ? t('panels.outline.addNote') : t('panels.outline.note')}
+                    label={L.kind === 'section' ? t('panels.outline.section') : t('panels.outline.note')}
                     focus={focus}
                     lineKey={L.key}
                     onText={v => typed(L, v)}
@@ -343,19 +349,19 @@ export default function OutlinePanel({
                 {L.kind === 'slide' && <Dots people={presence?.get(L.slideId)} />}
                 {L.kind === 'slide' && practiced.get(L.slideId)?.seconds > 0 && (() => {
                   const p = practiced.get(L.slideId), m = Number(deck.slides[L.index]?.minutes)
-                  return <span className={'ol-practiced' + (m > 0 && p.seconds > m * 60 + 5 ? ' over' : '')} title="Time on this slide in the last practice run">{clock(p.seconds)}</span>
+                  return <span className={'ol-practiced' + (m > 0 && p.seconds > m * 60 + 5 ? ' over' : '')} title={t('panels.outline.practicedHint')}>{clock(p.seconds)}</span>
                 })()}
                 {L.kind === 'slide' && <Minutes value={deck.slides[L.index]?.minutes} n={L.n} onChange={v => apply(d => ({ deck: O.setMinutes(d, L.slideId, v) }))} />}
-                {L.kind === 'section' && sectionMinutes.has(L.slideId) && sectionMinutes.get(L.slideId) > 0 && <span className="ol-total">{fmt(sectionMinutes.get(L.slideId))} min</span>}
+                {L.kind === 'section' && sectionMinutes.has(L.slideId) && sectionMinutes.get(L.slideId) > 0 && <span className="ol-total">{t('panels.outline.minutes', { minutes: fmt(sectionMinutes.get(L.slideId)) })}</span>}
               </span>
             </div>
           )
         })}
       </div>
       <div className="ol-help">
-        Notes here stay in the outline: they never change the slides.<br />
-        <kbd>Enter</kbd> new note · <kbd>Tab</kbd> <kbd>⇧Tab</kbd> level ·{' '}
-        <a href="/#docs/tutorials/outline" target="_blank" rel="noopener noreferrer">How to use</a>
+        {t('panels.outline.help')}<br />
+        <Trans k="panels.outline.keys" components={{ enter: <kbd />, tab: <kbd />, shiftTab: <kbd /> }} />{' '}
+        <a href="/#docs/tutorials/outline" target="_blank" rel="noopener noreferrer">{t('panels.outline.howToUse')}</a>
       </div>
     </div>
   )

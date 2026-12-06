@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The optional questions an account is asked on the dashboard: field, career
 // stage, why Parallax and how they heard of it (migration 033). A note at the

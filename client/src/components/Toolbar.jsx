@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The toolbar: one row of the basics, as in Google Slides. Undo and Redo, New
 // slide, then Text box, Image, Shape, Table, Insert (everything else, in
@@ -44,33 +44,48 @@ import {
   Palette,
 } from 'lucide-react'
 import { SHAPES } from '../utils/shapeUtils'
+import { tActive, useT, useI18n, lowerName } from '../i18n'
 
 const DOCS_BASE = '/#docs/tutorials/'
-const DocsLink = ({ page, onClose }) => (
-  <>
+const DocsLink = ({ page, onClose }) => {
+  const t = useT()
+  return (<>
     <div style={{ height: 1, background: 'var(--border)', margin: '4px 0' }} />
     <a href={`${DOCS_BASE}${page}`} target="_blank" rel="noopener noreferrer" onClick={() => onClose?.()} className="tool-menu-docs">
-      <HelpCircle size={12} /> How to use
+      <HelpCircle size={12} /> {t('toolbar.main.howToUse')}
     </a>
-  </>
-)
+  </>)
+}
 
 // What's selected, by its kind (utils/elementDocs.js selectionInfo), as a
 // button to the docs for it, in a new tab; several kinds, just how many
 export function SelectionKind({ info }) {
+  const t = useT()
+  const { locale } = useI18n()
   if (!info) return null
   const Icon = info.icon
+  // Outside English, the kind's name from the inspector's catalog (a plugin's
+  // own label stays), and several as "N elements selected"
+  if (locale !== 'en' && info.type) {
+    const key = info.name === '3D graph' ? 'properties.element.graph3d' : `properties.element.${info.type}`
+    const name = t(key) === key ? info.name : t(key)
+    info = { ...info, name, label: info.count > 1 ? t('properties.multi.selected', { count: info.count }) : name }
+  }
+  else if (locale !== 'en') info = { ...info, label: t('properties.multi.selected', { count: info.count }) }
   const body = <>{Icon && <Icon size={14} />} <span className="tl-text">{info.label}</span></>
   if (!info.href) return <span className="toolbar-selection-kind" title={info.label}>{body}</span>
   const href = info.href.startsWith('#') ? `/${info.href}` : info.href
-  const what = `How to use ${info.count > 1 ? info.label.replace(/^\d+ /, '') : info.name}`
+  const what = t('toolbar.main.howToUseKind', { kind: info.count > 1 && locale === 'en' ? info.label.replace(/^\d+ /, '') : info.name })
   return (
     <a className="btn-icon toolbar-labeled toolbar-selection-kind" href={href} target="_blank" rel="noopener noreferrer"
-      title={`${what}: opens the docs in a new tab`} aria-label={`${info.label}: ${what.toLowerCase()}, in the docs`}>
+      title={t('toolbar.main.docsNewTab', { what })} aria-label={t('toolbar.main.docsLabel', { label: info.label, what: lowerName(what) })}>
       {body}<BookOpen size={12} className="toolbar-selection-docs" />
     </a>
   )
 }
+
+// The font weights' names are toolbar.format.weights.<weight>
+const WEIGHTS = ['100', '200', '300', '400', '500', '600', '700', '800', '900']
 
 const COLOR_PALETTE = [
   '#ffffff','#e2e8f0','#94a3b8','#64748b','#334155','#1e293b','#0f172a','#000000',
@@ -83,11 +98,10 @@ const COLOR_PALETTE = [
 const ICON_NAMES = ['Star','Heart','Check','X','AlertTriangle','Info','ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Zap','Target','Award','BookOpen','Briefcase','Calendar','Camera','Cloud','Coffee','Cpu','Database','Eye','Flag','Globe','Home','Key','Layers','Lock','Mail','Map','MessageCircle','Monitor','Moon','Music','Phone','Play','Search','Settings','Shield','Sun','ThumbsUp','ThumbsDown','Trash2','TrendingUp','TrendingDown','User','Users','Wifi','Wrench','Lightbulb','Rocket','Clock','Gift','Link','Clipboard','FileText','Folder','Image','PieChart','BarChart3']
 
 
-export const ALIGN_COMMANDS = [
-  ['left', 'Align left'], ['center-h', 'Align centers'], ['right', 'Align right'],
-  ['top', 'Align top'], ['center-v', 'Align middles'], ['bottom', 'Align bottom'],
-  ['distribute-h', 'Distribute horizontally'], ['distribute-v', 'Distribute vertically'],
-]
+// [type, label]: the label is read in the language showing
+// (toolbar.align.<type>), as the menu bar's Arrange menu uses these too
+export const ALIGN_COMMANDS = ['left', 'center-h', 'right', 'top', 'center-v', 'bottom', 'distribute-h', 'distribute-v']
+  .map(type => Object.defineProperty([type], 1, { enumerable: true, get: () => tActive(`toolbar.align.${type}`) }))
 
 // A toolbar button with a dropdown under it
 function ToolMenu({ id, open, onToggle, onClose, icon, label, title, width, align = 'left', minor = false, children }) {
@@ -111,10 +125,11 @@ function ToolMenu({ id, open, onToggle, onClose, icon, label, title, width, alig
 // A rows-by-columns grid: point at the size, click to insert
 export function TablePicker({ onPick, rows = 8, cols = 10 }) {
   const [size, setSize] = useState([3, 3])
+  const t = useT()
   const [r, c] = size
   return (
     <div>
-      <div role="grid" aria-label="Table size" tabIndex={0} autoFocus
+      <div role="grid" aria-label={t('toolbar.table.size')} tabIndex={0} autoFocus
         onKeyDown={e => {
           const moves = { ArrowDown: [1, 0], ArrowUp: [-1, 0], ArrowRight: [0, 1], ArrowLeft: [0, -1] }
           if (moves[e.key]) {
@@ -136,7 +151,7 @@ export function TablePicker({ onPick, rows = 8, cols = 10 }) {
         })}
       </div>
       <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 8, textAlign: 'center' }} aria-live="polite">
-        {r} {r === 1 ? 'row' : 'rows'} × {c} {c === 1 ? 'column' : 'columns'}
+        {t('toolbar.table.rows', { count: r })} × {t('toolbar.table.columns', { count: c })}
       </div>
     </div>
   )
@@ -147,6 +162,7 @@ export function TablePicker({ onPick, rows = 8, cols = 10 }) {
 export function InsertList({ groups, onClose, searchable = false }) {
   const [query, setQuery] = useState('')
   const [expanded, setExpanded] = useState(null)
+  const t = useT()
   const words = query.toLowerCase().split(/\s+/).filter(Boolean)
   const matches = (item, heading) => words.every(w => `${heading || ''} ${item.label} ${item.keywords || ''}`.toLowerCase().includes(w))
   const shown = groups.filter(Boolean).map(group => ({
@@ -165,7 +181,7 @@ export function InsertList({ groups, onClose, searchable = false }) {
       {searchable && (
         <div className="insert-search">
           <Search size={13} aria-hidden="true" />
-          <input autoFocus value={query} onChange={e => setQuery(e.target.value)} placeholder="Search" aria-label="Search what to insert"
+          <input autoFocus value={query} onChange={e => setQuery(e.target.value)} placeholder={t('common.search')} aria-label={t('toolbar.main.searchInsert')}
             onKeyDown={e => { if (e.key === 'Enter' && first) { e.preventDefault(); first.items ? setExpanded(first.label) : run(first) } }} />
         </div>
       )}
@@ -175,7 +191,7 @@ export function InsertList({ groups, onClose, searchable = false }) {
             <div className="insert-heading">
               <span>{group.heading}</span>
               {group.docs && (
-                <a href={`${DOCS_BASE}${group.docs}`} target="_blank" rel="noopener noreferrer" onClick={onClose} title={`How to use: ${group.heading}`} aria-label={`How to use: ${group.heading}`}>
+                <a href={`${DOCS_BASE}${group.docs}`} target="_blank" rel="noopener noreferrer" onClick={onClose} title={t('toolbar.main.howToUseHeading', { heading: group.heading })} aria-label={t('toolbar.main.howToUseHeading', { heading: group.heading })}>
                   <HelpCircle size={11} />
                 </a>
               )}
@@ -204,7 +220,7 @@ export function InsertList({ groups, onClose, searchable = false }) {
           {!group.heading && group.docs && <DocsLink page={group.docs} onClose={onClose} />}
         </div>
       ))}
-      {searchable && !shown.length && <div style={{ padding: '8px 12px', fontSize: 12, color: 'var(--text-muted)' }}>Nothing matches “{query.trim()}”.</div>}
+      {searchable && !shown.length && <div style={{ padding: '8px 12px', fontSize: 12, color: 'var(--text-muted)' }}>{t('toolbar.main.nothingMatches', { query: query.trim() })}</div>}
     </div>
   )
 }
@@ -224,6 +240,7 @@ export default function Toolbar({
 }) {
   // Its tooltips show the keys as the person set them
   useShortcuts()
+  const t = useT()
   // The insert tools' dropdown that's open: 'image', 'shape', 'table',
   // 'insert', 'science', 'align' or 'background'
   const [openMenu, setOpenMenu] = useState(null)
@@ -407,7 +424,7 @@ export default function Toolbar({
 
   function handleImage() {
     if (!editor) return
-    const url = window.prompt('Enter image URL:')
+    const url = window.prompt(t('toolbar.format.imageUrlPrompt'))
     if (url) {
       editor.chain().focus().setImage({ src: url }).run()
     }
@@ -427,37 +444,37 @@ export default function Toolbar({
   const chain = () => editor.chain().focus()
   const overflowItems = editor ? {
     align: [
-      { keys: SHORTCUTS.alignLeft, label: 'Align left', icon: <AlignLeft size={14} />, on: editor.isActive({ textAlign: 'left' }), run: () => chain().setTextAlign('left').run() },
-      { keys: SHORTCUTS.alignCenter, label: 'Align center', icon: <AlignCenter size={14} />, on: editor.isActive({ textAlign: 'center' }), run: () => chain().setTextAlign('center').run() },
-      { keys: SHORTCUTS.alignRight, label: 'Align right', icon: <AlignRight size={14} />, on: editor.isActive({ textAlign: 'right' }), run: () => chain().setTextAlign('right').run() },
+      { keys: SHORTCUTS.alignLeft, label: t('toolbar.format.alignLeft'), icon: <AlignLeft size={14} />, on: editor.isActive({ textAlign: 'left' }), run: () => chain().setTextAlign('left').run() },
+      { keys: SHORTCUTS.alignCenter, label: t('toolbar.format.alignCenter'), icon: <AlignCenter size={14} />, on: editor.isActive({ textAlign: 'center' }), run: () => chain().setTextAlign('center').run() },
+      { keys: SHORTCUTS.alignRight, label: t('toolbar.format.alignRight'), icon: <AlignRight size={14} />, on: editor.isActive({ textAlign: 'right' }), run: () => chain().setTextAlign('right').run() },
     ],
     lists: [
-      { keys: SHORTCUTS.bulletList, label: 'Bullet list', icon: <List size={14} />, on: editor.isActive('bulletList'), run: () => chain().toggleBulletList().run() },
-      { keys: SHORTCUTS.orderedList, label: 'Ordered list', icon: <ListOrdered size={14} />, on: editor.isActive('orderedList'), run: () => chain().toggleOrderedList().run() },
+      { keys: SHORTCUTS.bulletList, label: t('toolbar.format.bulletList'), icon: <List size={14} />, on: editor.isActive('bulletList'), run: () => chain().toggleBulletList().run() },
+      { keys: SHORTCUTS.orderedList, label: t('toolbar.format.orderedList'), icon: <ListOrdered size={14} />, on: editor.isActive('orderedList'), run: () => chain().toggleOrderedList().run() },
     ],
     link: [
-      { keys: SHORTCUTS.link, label: 'Link…', icon: <Link size={14} />, on: inLink, run: handleLink },
-      inLink && { label: 'Remove link', icon: <Unlink size={14} />, run: () => chain().unsetLink().run() },
+      { keys: SHORTCUTS.link, label: t('toolbar.format.linkMenu'), icon: <Link size={14} />, on: inLink, run: handleLink },
+      inLink && { label: t('toolbar.format.removeLink'), icon: <Unlink size={14} />, run: () => chain().unsetLink().run() },
     ].filter(Boolean),
     math: [
-      { label: 'Inline math…', icon: <span style={{ fontFamily: 'serif', fontWeight: 700, width: 14, textAlign: 'center' }}>∑</span>, run: () => { const latex = window.prompt('LaTeX (inline):', 'E = mc^2'); if (latex) chain().insertMath(latex, false).run() } },
-      { label: 'Display math…', icon: <span style={{ fontFamily: 'serif', fontWeight: 700, width: 14, textAlign: 'center' }}>∫</span>, run: () => { const latex = window.prompt('LaTeX (display):', '\\int_0^\\infty e^{-x^2} dx = \\frac{\\sqrt{\\pi}}{2}'); if (latex) chain().insertMath(latex, true).run() } },
+      { label: t('toolbar.format.inlineMathMenu'), icon: <span style={{ fontFamily: 'serif', fontWeight: 700, width: 14, textAlign: 'center' }}>∑</span>, run: () => { const latex = window.prompt(t('toolbar.format.latexInline'), 'E = mc^2'); if (latex) chain().insertMath(latex, false).run() } },
+      { label: t('toolbar.format.displayMathMenu'), icon: <span style={{ fontFamily: 'serif', fontWeight: 700, width: 14, textAlign: 'center' }}>∫</span>, run: () => { const latex = window.prompt(t('toolbar.format.latexDisplay'), '\\int_0^\\infty e^{-x^2} dx = \\frac{\\sqrt{\\pi}}{2}'); if (latex) chain().insertMath(latex, true).run() } },
     ],
     table: [
-      { label: 'Insert table…', icon: <Table2 size={14} />, run: () => { const r = parseInt(window.prompt('Rows:', '3') || '3'); const c = parseInt(window.prompt('Cols:', '3') || '3'); if (r && c) chain().insertTable({ rows: r, cols: c, withHeaderRow: true }).run() } },
+      { label: t('toolbar.format.insertTableMenu'), icon: <Table2 size={14} />, run: () => { const r = parseInt(window.prompt(t('toolbar.format.rowsPrompt'), '3') || '3'); const c = parseInt(window.prompt(t('toolbar.format.colsPrompt'), '3') || '3'); if (r && c) chain().insertTable({ rows: r, cols: c, withHeaderRow: true }).run() } },
       ...(editor.isActive('table') ? [
-        ['Add row before', c => c.addRowBefore()], ['Add row after', c => c.addRowAfter()], ['Delete row', c => c.deleteRow()],
-        ['Add column before', c => c.addColumnBefore()], ['Add column after', c => c.addColumnAfter()], ['Delete column', c => c.deleteColumn()],
-        ['Delete table', c => c.deleteTable()],
-      ].map(([label, op]) => ({ label, icon: <span style={{ width: 14 }} />, run: () => op(chain()).run() })) : []),
+        ['addRowBefore', c => c.addRowBefore()], ['addRowAfter', c => c.addRowAfter()], ['deleteRow', c => c.deleteRow()],
+        ['addColumnBefore', c => c.addColumnBefore()], ['addColumnAfter', c => c.addColumnAfter()], ['deleteColumn', c => c.deleteColumn()],
+        ['deleteTable', c => c.deleteTable()],
+      ].map(([key, op]) => ({ label: t(`toolbar.format.table.${key}`), icon: <span style={{ width: 14 }} />, run: () => op(chain()).run() })) : []),
     ],
     headings: [
-      { keys: SHORTCUTS.heading1, label: 'Heading 1', icon: <span style={{ fontSize: 11, fontWeight: 700, width: 14 }}>H1</span>, on: editor.isActive('heading', { level: 1 }), run: () => chain().toggleHeading({ level: 1 }).run() },
-      { keys: SHORTCUTS.heading2, label: 'Heading 2', icon: <span style={{ fontSize: 11, fontWeight: 700, width: 14 }}>H2</span>, on: editor.isActive('heading', { level: 2 }), run: () => chain().toggleHeading({ level: 2 }).run() },
-      { keys: SHORTCUTS.heading3, label: 'Heading 3', icon: <span style={{ fontSize: 11, fontWeight: 700, width: 14 }}>H3</span>, on: editor.isActive('heading', { level: 3 }), run: () => chain().toggleHeading({ level: 3 }).run() },
-      { keys: SHORTCUTS.paragraph, label: 'Normal text', icon: <Type size={14} />, on: editor.isActive('paragraph') && !editor.isActive('heading'), run: () => chain().setParagraph().run() },
+      { keys: SHORTCUTS.heading1, label: t('toolbar.format.heading1'), icon: <span style={{ fontSize: 11, fontWeight: 700, width: 14 }}>H1</span>, on: editor.isActive('heading', { level: 1 }), run: () => chain().toggleHeading({ level: 1 }).run() },
+      { keys: SHORTCUTS.heading2, label: t('toolbar.format.heading2'), icon: <span style={{ fontSize: 11, fontWeight: 700, width: 14 }}>H2</span>, on: editor.isActive('heading', { level: 2 }), run: () => chain().toggleHeading({ level: 2 }).run() },
+      { keys: SHORTCUTS.heading3, label: t('toolbar.format.heading3'), icon: <span style={{ fontSize: 11, fontWeight: 700, width: 14 }}>H3</span>, on: editor.isActive('heading', { level: 3 }), run: () => chain().toggleHeading({ level: 3 }).run() },
+      { keys: SHORTCUTS.paragraph, label: t('toolbar.format.normalText'), icon: <Type size={14} />, on: editor.isActive('paragraph') && !editor.isActive('heading'), run: () => chain().setParagraph().run() },
     ],
-    clear: [{ label: 'Clear formatting', icon: <RemoveFormatting size={14} />, run: handleClearFormatting }],
+    clear: [{ label: t('toolbar.format.clearFormatting'), icon: <RemoveFormatting size={14} />, run: handleClearFormatting }],
   } : {}
 
   const menuProps = { onToggle: toggleMenu, onClose: closeMenu }
@@ -468,12 +485,12 @@ export default function Toolbar({
       style={editing && insertHeight ? { minHeight: insertHeight, boxSizing: 'border-box' } : undefined}>
       {/* Undo / Redo: the presentation's, or while editing text, the text's,
           as Ctrl+Z does */}
-      <button className="btn-icon" title={withShortcut('Undo', SHORTCUTS.undo)}
+      <button className="btn-icon" title={withShortcut(t('common.undo'), SHORTCUTS.undo)}
         onClick={textUndo ? () => editor.chain().focus().undo().run() : onUndo}
         disabled={textUndo ? !editor.can().undo() : !canUndo}>
         <Undo2 size={14} />
       </button>
-      <button className="btn-icon" title={withShortcut('Redo', SHORTCUTS.redo)}
+      <button className="btn-icon" title={withShortcut(t('common.redo'), SHORTCUTS.redo)}
         onClick={textUndo ? () => editor.chain().focus().redo().run() : onRedo}
         disabled={textUndo ? !editor.can().redo() : !canRedo}>
         <Redo2 size={14} />
@@ -481,11 +498,11 @@ export default function Toolbar({
       {/* New slide: after this one, in the layout that follows; ▾ picks the layout */}
       {onNewSlide && (
         <div className="split-button">
-          <button className="btn-icon toolbar-labeled" title={withShortcut('New slide', SHORTCUTS.newSlide)} aria-label="New slide" onClick={onNewSlide}>
-            <Plus size={14} />{!editing && <span className="tl-text">New slide</span>}
+          <button className="btn-icon toolbar-labeled" title={withShortcut(t('toolbar.main.newSlide'), SHORTCUTS.newSlide)} aria-label={t('toolbar.main.newSlide')} onClick={onNewSlide}>
+            <Plus size={14} />{!editing && <span className="tl-text">{t('toolbar.main.newSlide')}</span>}
           </button>
           {onNewSlideFromLayout && (
-            <button className="btn-icon split-arrow" title="New slide from a layout" aria-label="New slide from a layout" onClick={onNewSlideFromLayout}>
+            <button className="btn-icon split-arrow" title={t('toolbar.main.newSlideFromLayout')} aria-label={t('toolbar.main.newSlideFromLayout')} onClick={onNewSlideFromLayout}>
               <ChevronDown size={11} />
             </button>
           )}
@@ -495,19 +512,19 @@ export default function Toolbar({
 
       {/* The insert tools, out of the way while text is being edited or drawn */}
       {!editor && !drawTool && (<>
-        <button className="btn-icon toolbar-labeled" title="Text box" aria-label="Text box" onClick={onAddText}>
-          <Type size={14} /> <span className="tl-text">Text box</span>
+        <button className="btn-icon toolbar-labeled" title={t('toolbar.main.textBox')} aria-label={t('toolbar.main.textBox')} onClick={onAddText}>
+          <Type size={14} /> <span className="tl-text">{t('toolbar.main.textBox')}</span>
         </button>
 
-        <ToolMenu id="image" minor open={openMenu === 'image'} {...menuProps} icon={<Image size={14} />} label="Image">
-          <button className="tool-menu-item" onClick={pickFromMenu(onUploadImage)}><Upload size={14} /> Upload image…</button>
-          <button className="tool-menu-item" onClick={pickFromMenu(onAddImage)}><Link size={14} /> Image from URL…</button>
+        <ToolMenu id="image" minor open={openMenu === 'image'} {...menuProps} icon={<Image size={14} />} label={t('common.image')}>
+          <button className="tool-menu-item" onClick={pickFromMenu(onUploadImage)}><Upload size={14} /> {t('toolbar.main.uploadImage')}</button>
+          <button className="tool-menu-item" onClick={pickFromMenu(onAddImage)}><Link size={14} /> {t('toolbar.main.imageFromUrl')}</button>
           <DocsLink page="images" onClose={closeMenu} />
         </ToolMenu>
 
-        <ToolMenu id="shape" minor open={openMenu === 'shape'} {...menuProps} icon={<Shapes size={14} />} label="Shape" width={260}>
+        <ToolMenu id="shape" minor open={openMenu === 'shape'} {...menuProps} icon={<Shapes size={14} />} label={t('toolbar.main.shape')} width={260}>
           <div style={{ padding: '4px 6px' }}>
-            <div className="tool-menu-heading">Shapes</div>
+            <div className="tool-menu-heading">{t('toolbar.main.shapes')}</div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 4, marginBottom: 8 }}>
               {SHAPES.map(s => (
                 <button key={s.id} title={s.name} aria-label={s.name} className="shape-choice" onClick={pickFromMenu(() => onAddShape(s.id))}>
@@ -517,13 +534,13 @@ export default function Toolbar({
             </div>
             {onAddCallout && (
               <button className="tool-menu-item" style={{ padding: '6px 4px' }} onClick={pickFromMenu(onAddCallout)}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 16, height: 16, borderRadius: '50%', background: '#ef4444', color: 'white', fontSize: 10, fontWeight: 700, lineHeight: 1 }}>1</span> Callout
+                <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 16, height: 16, borderRadius: '50%', background: '#ef4444', color: 'white', fontSize: 10, fontWeight: 700, lineHeight: 1 }}>1</span> {t('toolbar.main.callout')}
               </button>
             )}
             {onAddIcon && (<>
               <div style={{ height: 1, background: 'var(--border)', margin: '6px 0' }} />
-              <div className="tool-menu-heading">Icons</div>
-              <input type="text" placeholder="Search icons..." aria-label="Search icons" value={iconSearch} onChange={e => setIconSearch(e.target.value)} style={{ width: '100%', padding: '5px 8px', background: 'var(--bg-hover)', border: '1px solid var(--border)', color: 'var(--text-primary)', borderRadius: 4, fontSize: 12, marginBottom: 6, boxSizing: 'border-box' }} />
+              <div className="tool-menu-heading">{t('toolbar.main.icons')}</div>
+              <input type="text" placeholder={t('toolbar.main.searchIconsPlaceholder')} aria-label={t('toolbar.main.searchIcons')} value={iconSearch} onChange={e => setIconSearch(e.target.value)} style={{ width: '100%', padding: '5px 8px', background: 'var(--bg-hover)', border: '1px solid var(--border)', color: 'var(--text-primary)', borderRadius: 4, fontSize: 12, marginBottom: 6, boxSizing: 'border-box' }} />
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 3, maxHeight: 140, overflow: 'auto' }}>
                 {ICON_NAMES.filter(name => !iconSearch || name.toLowerCase().includes(iconSearch.toLowerCase())).map(name => (
                   <button key={name} title={name} style={{ padding: 6, background: 'var(--bg-hover)', border: '1px solid var(--border)', borderRadius: 4, cursor: 'pointer', fontSize: 10, color: 'var(--text-primary)', textAlign: 'center' }} onClick={pickFromMenu(() => onAddIcon(name))}>{name.slice(0, 3)}</button>
@@ -535,7 +552,7 @@ export default function Toolbar({
         </ToolMenu>
 
         {onAddTable && (
-          <ToolMenu id="table" minor open={openMenu === 'table'} {...menuProps} icon={<Table2 size={14} />} label="Table" title="Table: pick its rows and columns">
+          <ToolMenu id="table" minor open={openMenu === 'table'} {...menuProps} icon={<Table2 size={14} />} label={t('toolbar.main.table')} title={t('toolbar.main.tableTitle')}>
             <div style={{ padding: 8 }}>
               <TablePicker onPick={(r, c) => { closeMenu(); onAddTable(r, c) }} />
             </div>
@@ -544,19 +561,19 @@ export default function Toolbar({
         )}
 
         {insertGroups.length > 0 && (
-          <ToolMenu id="insert" open={openMenu === 'insert'} {...menuProps} icon={<LayoutGrid size={14} />} label="Insert" title="Everything else that can go on a slide" width={250}>
+          <ToolMenu id="insert" open={openMenu === 'insert'} {...menuProps} icon={<LayoutGrid size={14} />} label={t('common.insert')} title={t('toolbar.main.insertTitle')} width={250}>
             <InsertList groups={insertGroups} onClose={closeMenu} searchable />
           </ToolMenu>
         )}
 
         {chartItems.length > 0 && (
-          <ToolMenu id="charts" open={openMenu === 'charts'} {...menuProps} icon={<ChartSpline size={14} />} label="Charts" title="Graphs, bar, line, waterfall and pie charts, plots from figures and Gantt charts" width={230}>
+          <ToolMenu id="charts" open={openMenu === 'charts'} {...menuProps} icon={<ChartSpline size={14} />} label={t('toolbar.main.charts')} title={t('toolbar.main.chartsTitle')} width={230}>
             <InsertList groups={[{ items: chartItems, docs: 'graphs' }]} onClose={closeMenu} />
           </ToolMenu>
         )}
 
         {scienceItems.length > 0 && (
-          <ToolMenu id="science" open={openMenu === 'science'} {...menuProps} icon={<FlaskConical size={14} />} label="Diagrams" title="Diagrams, molecules and more" width={230}>
+          <ToolMenu id="science" open={openMenu === 'science'} {...menuProps} icon={<FlaskConical size={14} />} label={t('toolbar.main.diagrams')} title={t('toolbar.main.diagramsTitle')} width={230}>
             <InsertList groups={[{ items: scienceItems, docs: 'diagrams' }]} onClose={closeMenu} />
           </ToolMenu>
         )}
@@ -566,37 +583,37 @@ export default function Toolbar({
         {selection && (selection.image || selection.editLabel || selection.count >= 2 || selection.canUngroup) && (<>
           <span className="toolbar-divider" />
           {selection.image && (<>
-            <button className="btn-icon toolbar-labeled" title="Crop the image" aria-label="Crop" onClick={() => onSelectionCommand?.('crop')}><Crop size={14} /> <span className="tl-text tl-minor">Crop</span></button>
-            <button className="btn-icon toolbar-labeled" title="Replace the image with another file" aria-label="Replace image" onClick={() => onSelectionCommand?.('replace-image')}><ImageUp size={14} /> <span className="tl-text tl-minor">Replace</span></button>
+            <button className="btn-icon toolbar-labeled" title={t('toolbar.main.cropTitle')} aria-label={t('toolbar.main.crop')} onClick={() => onSelectionCommand?.('crop')}><Crop size={14} /> <span className="tl-text tl-minor">{t('toolbar.main.crop')}</span></button>
+            <button className="btn-icon toolbar-labeled" title={t('toolbar.main.replaceImageTitle')} aria-label={t('toolbar.main.replaceImage')} onClick={() => onSelectionCommand?.('replace-image')}><ImageUp size={14} /> <span className="tl-text tl-minor">{t('toolbar.main.replace')}</span></button>
           </>)}
           {selection.editLabel && (
-            <button className="btn-icon toolbar-labeled" title={selection.editLabel} aria-label={selection.editLabel} onClick={() => onSelectionCommand?.('edit')}><Pencil size={14} /> <span className="tl-text tl-minor">Edit</span></button>
+            <button className="btn-icon toolbar-labeled" title={selection.editLabel} aria-label={selection.editLabel} onClick={() => onSelectionCommand?.('edit')}><Pencil size={14} /> <span className="tl-text tl-minor">{t('common.edit')}</span></button>
           )}
           {selection.count >= 2 && onAlignElements && (
-            <ToolMenu id="align" minor open={openMenu === 'align'} {...menuProps} icon={<AlignHorizontalSpaceAround size={14} />} label="Align" title={`Align or distribute the ${selection.count} selected`}>
+            <ToolMenu id="align" minor open={openMenu === 'align'} {...menuProps} icon={<AlignHorizontalSpaceAround size={14} />} label={t('toolbar.main.align')} title={t('toolbar.main.alignTitle', { count: selection.count })}>
               {ALIGN_COMMANDS.map(([type, label]) => (
                 <button key={type} className="tool-menu-item" onClick={pickFromMenu(() => onAlignElements(type))}>{label}</button>
               ))}
             </ToolMenu>
           )}
           {selection.count >= 2 && (
-            <button className="btn-icon" title={withShortcut('Group', SHORTCUTS.group)} aria-label="Group" onClick={() => onSelectionCommand?.('group')}><Group size={14} /></button>
+            <button className="btn-icon" title={withShortcut(t('toolbar.main.group'), SHORTCUTS.group)} aria-label={t('toolbar.main.group')} onClick={() => onSelectionCommand?.('group')}><Group size={14} /></button>
           )}
           {selection.canUngroup && (
-            <button className="btn-icon" title={withShortcut('Ungroup', SHORTCUTS.ungroup)} aria-label="Ungroup" onClick={() => onSelectionCommand?.('ungroup')}><Ungroup size={14} /></button>
+            <button className="btn-icon" title={withShortcut(t('toolbar.main.ungroup'), SHORTCUTS.ungroup)} aria-label={t('toolbar.main.ungroup')} onClick={() => onSelectionCommand?.('ungroup')}><Ungroup size={14} /></button>
           )}
         </>)}
 
         <span className="toolbar-divider" />
         {/* The deck's theme, in a panel beside the slide */}
         {onTheme && (
-          <button className={`btn-icon toolbar-labeled ${themesOpen ? 'active' : ''}`} title="Themes: the presentation's colors and text styles" aria-label="Theme" aria-pressed={themesOpen} onClick={onTheme}>
-            <Palette size={14} /> <span className="tl-text tl-minor">Theme</span>
+          <button className={`btn-icon toolbar-labeled ${themesOpen ? 'active' : ''}`} title={t('toolbar.main.themeTitle')} aria-label={t('toolbar.main.theme')} aria-pressed={themesOpen} onClick={onTheme}>
+            <Palette size={14} /> <span className="tl-text tl-minor">{t('toolbar.main.theme')}</span>
           </button>
         )}
         {/* The slide's background */}
         {slide && onUpdateSlide && (
-          <ToolMenu id="background" minor open={openMenu === 'background'} {...menuProps} icon={<BackgroundSwatch background={slide.background} theme={theme} colors={themeColors} />} label="Background" title="The slide's background" width={260}>
+          <ToolMenu id="background" minor open={openMenu === 'background'} {...menuProps} icon={<BackgroundSwatch background={slide.background} theme={theme} colors={themeColors} />} label={t('toolbar.main.background')} title={t('toolbar.main.backgroundTitle')} width={260}>
             <div style={{ padding: 8 }}>
               <BackgroundEditor slide={slide} onUpdateSlide={onUpdateSlide} theme={theme} colors={themeColors} />
             </div>
@@ -605,7 +622,7 @@ export default function Toolbar({
 
         {/* Hint when nothing is selected or being edited */}
         {!selection?.count && (
-          <span className="toolbar-hint"><span>Double-click a text box to edit</span></span>
+          <span className="toolbar-hint"><span>{t('toolbar.main.hint')}</span></span>
         )}
         {/* What's selected, as a button to its docs, at the right end */}
         {selectionKind && <span className="toolbar-end"><SelectionKind info={selectionKind} /></span>}
@@ -613,16 +630,16 @@ export default function Toolbar({
 
       {/* Drawing: the pen, in place of the insert tools */}
       {!editor && drawTool && (<>
-        <span style={{ fontSize: 12, color: 'var(--text-secondary)', padding: '0 6px', display: 'flex', alignItems: 'center', gap: 4 }}><Pencil size={14} /> Drawing</span>
+        <span style={{ fontSize: 12, color: 'var(--text-secondary)', padding: '0 6px', display: 'flex', alignItems: 'center', gap: 4 }}><Pencil size={14} /> {t('toolbar.draw.drawing')}</span>
         <input type="color"
-          title="Stroke color"
-          aria-label="Stroke color"
+          title={t('toolbar.draw.strokeColor')}
+          aria-label={t('toolbar.draw.strokeColor')}
           value={drawTool.color || '#ffffff'}
           onChange={e => onSetDrawTool({ ...drawTool, color: e.target.value })}
           style={{ width: 28, height: 28, padding: 2, background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 4, cursor: 'pointer' }}
         />
         <select
-          title="Stroke width"
+          title={t('toolbar.draw.strokeWidth')}
           value={drawTool.strokeWidth || 3}
           onChange={e => onSetDrawTool({ ...drawTool, strokeWidth: Number(e.target.value) })}
           style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', color: 'var(--text-primary)', padding: '2px 4px', borderRadius: 4, fontSize: 12, width: 52 }}
@@ -630,7 +647,7 @@ export default function Toolbar({
           {[1, 2, 3, 4, 6, 8, 12, 18].map(w => <option key={w} value={w}>{w}px</option>)}
         </select>
         <select
-          title="Opacity"
+          title={t('common.opacity')}
           value={drawTool.opacity ?? 1}
           onChange={e => onSetDrawTool({ ...drawTool, opacity: Number(e.target.value) })}
           style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', color: 'var(--text-primary)', padding: '2px 4px', borderRadius: 4, fontSize: 12, width: 60 }}
@@ -639,14 +656,14 @@ export default function Toolbar({
         </select>
         <button
           className={`btn-icon ${drawTool.smooth ? 'active' : ''}`}
-          title={drawTool.smooth ? 'Auto-smooth: on' : 'Auto-smooth: off'}
+          title={drawTool.smooth ? t('toolbar.draw.smoothOn') : t('toolbar.draw.smoothOff')}
           onClick={() => onSetDrawTool({ ...drawTool, smooth: !drawTool.smooth })}
           style={{ width: 'auto', padding: '0 6px', fontSize: 11 }}
         >
           ~
         </button>
-        <button className="btn btn-primary" title="Stop drawing (Esc)" onClick={() => onSetDrawTool(null)} style={{ padding: '3px 10px', fontSize: 12, marginLeft: 4 }}>
-          Done
+        <button className="btn btn-primary" title={t('toolbar.draw.stop', { keys: 'Esc' })} onClick={() => onSetDrawTool(null)} style={{ padding: '3px 10px', fontSize: 12, marginLeft: 4 }}>
+          {t('common.done')}
         </button>
       </>)}
 
@@ -659,17 +676,17 @@ export default function Toolbar({
             className="font-family-select"
             value={editor.getAttributes('textStyle').fontFamily || ''}
             onChange={e => e.target.value ? editor.chain().focus().setFontFamily(e.target.value).run() : editor.chain().focus().unsetFontFamily().run()}
-            title="Font family"
+            title={t('toolbar.format.fontFamily')}
           >
-            <option value="">Default</option>
+            <option value="">{t('common.default')}</option>
             {customFonts.length > 0 && (
-              <optgroup label="My Fonts">
+              <optgroup label={t('toolbar.format.fontGroups.mine')}>
                 {customFonts.map(f => (
                   <option key={f.id} value={`'${f.familyName}', sans-serif`}>{f.familyName}</option>
                 ))}
               </optgroup>
             )}
-            <optgroup label="Sans-serif">
+            <optgroup label={t('toolbar.format.fontGroups.sansSerif')}>
               <option value="Arial, sans-serif">Arial</option>
               <option value="'Helvetica Neue', sans-serif">Helvetica</option>
               <option value="Verdana, sans-serif">Verdana</option>
@@ -707,7 +724,7 @@ export default function Toolbar({
               <option value="'Computer Modern Sans', sans-serif">Computer Modern Sans</option>
               <option value="'Humanist 777 BT', 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif">Humanist 777</option>
             </optgroup>
-            <optgroup label="Rounded">
+            <optgroup label={t('toolbar.format.fontGroups.rounded')}>
               <option value="Comfortaa, sans-serif">Comfortaa</option>
               <option value="Nunito, sans-serif">Nunito</option>
               <option value="'Nunito Sans', sans-serif">Nunito Sans</option>
@@ -716,12 +733,12 @@ export default function Toolbar({
               <option value="'M PLUS Rounded 1c', sans-serif">M PLUS Rounded 1c</option>
               <option value="Jura, sans-serif">Jura</option>
             </optgroup>
-            <optgroup label="Condensed">
+            <optgroup label={t('toolbar.format.fontGroups.condensed')}>
               <option value="'Barlow Condensed', sans-serif">Barlow Condensed</option>
               <option value="'Asap Condensed', sans-serif">Asap Condensed</option>
               <option value="'Roboto Condensed', sans-serif">Roboto Condensed</option>
             </optgroup>
-            <optgroup label="Serif">
+            <optgroup label={t('toolbar.format.fontGroups.serif')}>
               <option value="Georgia, serif">Georgia</option>
               <option value="'Times New Roman', serif">Times New Roman</option>
               <option value="'Playfair Display', serif">Playfair Display</option>
@@ -731,7 +748,7 @@ export default function Toolbar({
               <option value="'Computer Modern Serif', serif">Computer Modern</option>
               <option value="'Latin Modern Roman', serif">Latin Modern Roman</option>
             </optgroup>
-            <optgroup label="Monospace">
+            <optgroup label={t('toolbar.format.fontGroups.monospace')}>
               <option value="'Courier New', monospace">Courier New</option>
               <option value="'Courier Prime', monospace">Courier Prime</option>
               <option value="'Martian Mono', monospace">Martian Mono</option>
@@ -742,7 +759,7 @@ export default function Toolbar({
               <option value="'Roboto Mono', monospace">Roboto Mono</option>
               <option value="'Space Mono', monospace">Space Mono</option>
             </optgroup>
-            <optgroup label="Display">
+            <optgroup label={t('toolbar.format.fontGroups.display')}>
               <option value="Impact, sans-serif">Impact</option>
               <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
               <option value="'Big Shoulders Display', sans-serif">Big Shoulders</option>
@@ -764,7 +781,7 @@ export default function Toolbar({
           {onManageFonts && (
             <button
               onClick={onManageFonts}
-              title="Manage custom fonts"
+              title={t('toolbar.format.manageFonts')}
               style={{ background: 'none', border: '1px solid var(--border)', color: 'var(--text-muted)', borderRadius: 4, padding: '3px 6px', fontSize: 11, cursor: 'pointer' }}
             >
               +
@@ -776,9 +793,9 @@ export default function Toolbar({
             style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', color: 'var(--text-primary)', padding: '3px 6px', borderRadius: 4, fontSize: 12, width: 60, cursor: 'pointer' }}
             value={editor.getAttributes('textStyle').fontSize || ''}
             onChange={e => e.target.value ? editor.chain().focus().setFontSize(e.target.value).run() : editor.chain().focus().unsetFontSize().run()}
-            title="Font size"
+            title={t('toolbar.format.fontSize')}
           >
-            <option value="">Auto</option>
+            <option value="">{t('common.auto')}</option>
             {['10px','12px','14px','16px','18px','20px','24px','28px','32px','36px','40px','48px','56px','64px','72px','96px'].map(s => (
               <option key={s} value={s}>{s.replace('px','')}</option>
             ))}
@@ -790,21 +807,21 @@ export default function Toolbar({
           <button
             className={`btn-icon ${editor.isActive('bold') ? 'active' : ''}`}
             onClick={() => editor.chain().focus().toggleBold().run()}
-            title={withShortcut('Bold', SHORTCUTS.bold)}
+            title={withShortcut(t('toolbar.format.bold'), SHORTCUTS.bold)}
           >
             <Bold size={15} />
           </button>
           <button
             className={`btn-icon ${editor.isActive('italic') ? 'active' : ''}`}
             onClick={() => editor.chain().focus().toggleItalic().run()}
-            title={withShortcut('Italic', SHORTCUTS.italic)}
+            title={withShortcut(t('toolbar.format.italic'), SHORTCUTS.italic)}
           >
             <Italic size={15} />
           </button>
           <button
             className={`btn-icon ${editor.isActive('underline') ? 'active' : ''}`}
             onClick={() => editor.chain().focus().toggleUnderline().run()}
-            title={withShortcut('Underline', SHORTCUTS.underline)}
+            title={withShortcut(t('toolbar.format.underline'), SHORTCUTS.underline)}
           >
             <Underline size={15} />
           </button>
@@ -817,7 +834,7 @@ export default function Toolbar({
               className={`btn-icon ${showColorPalette ? 'active' : ''}`}
               style={{ position: 'relative' }}
               onClick={() => setShowColorPalette(v => !v)}
-              title="Text color"
+              title={t('toolbar.format.textColor')}
             >
               <Type size={15} />
               <span className="color-indicator" style={{ background: currentColor }} />
@@ -849,7 +866,7 @@ export default function Toolbar({
                   />
                 ))}
                 <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: 6, marginTop: 4, paddingTop: 6, borderTop: '1px solid var(--border)' }}>
-                  <span style={{ fontSize: 11, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>Custom</span>
+                  <span style={{ fontSize: 11, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>{t('common.custom')}</span>
                   <div className="color-btn-wrapper" style={{ flex: 1 }}>
                     <div style={{ width: '100%', height: 22, borderRadius: 4, background: currentColor, border: '1px solid rgba(255,255,255,0.15)', cursor: 'pointer' }} />
                     <input
@@ -870,7 +887,7 @@ export default function Toolbar({
               className={`btn-icon ${showHighlightPalette ? 'active' : ''}`}
               style={{ position: 'relative' }}
               onClick={() => setShowHighlightPalette(v => !v)}
-              title="Highlight color"
+              title={t('toolbar.format.highlightColor')}
             >
               <Highlighter size={15} />
               <span className="color-indicator" style={{ background: editor.getAttributes('highlight').color || 'transparent', border: '1px solid rgba(255,255,255,0.2)' }} />
@@ -911,7 +928,7 @@ export default function Toolbar({
                   />
                 ))}
                 <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: 6, marginTop: 4, paddingTop: 6, borderTop: '1px solid var(--border)' }}>
-                  <span style={{ fontSize: 11, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>Custom</span>
+                  <span style={{ fontSize: 11, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>{t('common.custom')}</span>
                   <div className="color-btn-wrapper" style={{ flex: 1 }}>
                     <div style={{ width: '100%', height: 22, borderRadius: 4, background: currentHighlight, border: '1px solid rgba(255,255,255,0.15)', cursor: 'pointer' }} />
                     <input
@@ -923,7 +940,7 @@ export default function Toolbar({
                   </div>
                 </div>
                 <button
-                  title="Remove highlight"
+                  title={t('toolbar.format.removeHighlight')}
                   style={{
                     gridColumn: '1 / -1', padding: '4px 8px', marginTop: 4,
                     background: 'var(--bg-hover)', border: '1px solid var(--border)',
@@ -936,7 +953,7 @@ export default function Toolbar({
                     setShowHighlightPalette(false)
                   }}
                 >
-                  Remove highlight
+                  {t('toolbar.format.removeHighlight')}
                 </button>
               </div>
             )}
@@ -950,21 +967,21 @@ export default function Toolbar({
               <button
                 className={`btn-icon ${editor.isActive({ textAlign: 'left' }) ? 'active' : ''}`}
                 onClick={() => editor.chain().focus().setTextAlign('left').run()}
-                title={withShortcut('Align left', SHORTCUTS.alignLeft)}
+                title={withShortcut(t('toolbar.format.alignLeft'), SHORTCUTS.alignLeft)}
               >
                 <AlignLeft size={15} />
               </button>
               <button
                 className={`btn-icon ${editor.isActive({ textAlign: 'center' }) ? 'active' : ''}`}
                 onClick={() => editor.chain().focus().setTextAlign('center').run()}
-                title={withShortcut('Align center', SHORTCUTS.alignCenter)}
+                title={withShortcut(t('toolbar.format.alignCenter'), SHORTCUTS.alignCenter)}
               >
                 <AlignCenter size={15} />
               </button>
               <button
                 className={`btn-icon ${editor.isActive({ textAlign: 'right' }) ? 'active' : ''}`}
                 onClick={() => editor.chain().focus().setTextAlign('right').run()}
-                title={withShortcut('Align right', SHORTCUTS.alignRight)}
+                title={withShortcut(t('toolbar.format.alignRight'), SHORTCUTS.alignRight)}
               >
                 <AlignRight size={15} />
               </button>
@@ -974,14 +991,14 @@ export default function Toolbar({
               <button
                 className={`btn-icon ${editor.isActive('bulletList') ? 'active' : ''}`}
                 onClick={() => editor.chain().focus().toggleBulletList().run()}
-                title={withShortcut('Bullet list', SHORTCUTS.bulletList)}
+                title={withShortcut(t('toolbar.format.bulletList'), SHORTCUTS.bulletList)}
               >
                 <List size={15} />
               </button>
               <button
                 className={`btn-icon ${editor.isActive('orderedList') ? 'active' : ''}`}
                 onClick={() => editor.chain().focus().toggleOrderedList().run()}
-                title={withShortcut('Ordered list', SHORTCUTS.orderedList)}
+                title={withShortcut(t('toolbar.format.orderedList'), SHORTCUTS.orderedList)}
               >
                 <ListOrdered size={15} />
               </button>
@@ -992,7 +1009,7 @@ export default function Toolbar({
               <button
                 className={`btn-icon ${editor.isActive('link') ? 'active' : ''}`}
                 onClick={handleLink}
-                title={withShortcut('Add link', SHORTCUTS.link)}
+                title={withShortcut(t('toolbar.format.addLink'), SHORTCUTS.link)}
               >
                 <Link size={15} />
               </button>
@@ -1000,7 +1017,7 @@ export default function Toolbar({
                 <button
                   className="btn-icon"
                   onClick={() => editor.chain().focus().unsetLink().run()}
-                  title="Remove link"
+                  title={t('toolbar.format.removeLink')}
                 >
                   <Unlink size={15} />
                 </button>
@@ -1010,9 +1027,9 @@ export default function Toolbar({
               <span className="toolbar-divider" />
               <button
                 className="btn-icon"
-                title="Insert inline math ($…$)"
+                title={t('toolbar.format.inlineMathTitle')}
                 onClick={() => {
-                  const latex = window.prompt('LaTeX (inline):', 'E = mc^2')
+                  const latex = window.prompt(t('toolbar.format.latexInline'), 'E = mc^2')
                   if (latex) editor.chain().focus().insertMath(latex, false).run()
                 }}
                 style={{ fontFamily: 'serif', fontWeight: 'bold', fontSize: 14 }}
@@ -1021,9 +1038,9 @@ export default function Toolbar({
               </button>
               <button
                 className="btn-icon"
-                title="Insert display math ($$…$$)"
+                title={t('toolbar.format.displayMathTitle')}
                 onClick={() => {
-                  const latex = window.prompt('LaTeX (display):', '\\int_0^\\infty e^{-x^2} dx = \\frac{\\sqrt{\\pi}}{2}')
+                  const latex = window.prompt(t('toolbar.format.latexDisplay'), '\\int_0^\\infty e^{-x^2} dx = \\frac{\\sqrt{\\pi}}{2}')
                   if (latex) editor.chain().focus().insertMath(latex, true).run()
                 }}
                 style={{ fontFamily: 'serif', fontWeight: 'bold', fontSize: 14 }}
@@ -1036,7 +1053,7 @@ export default function Toolbar({
               <div style={{ position: 'relative' }}>
                 <button
                   className={`btn-icon ${editor.isActive('table') ? 'active' : ''}`}
-                  title="Table"
+                  title={t('toolbar.main.table')}
                   onClick={() => setShowTableMenu(v => !v)}
                   style={{ fontSize: 13 }}
                 >
@@ -1052,22 +1069,22 @@ export default function Toolbar({
                     onMouseLeave={() => setShowTableMenu(false)}
                   >
                     {[
-                      ['Insert Table', () => { const r=parseInt(window.prompt('Rows:','3')||'3'); const c=parseInt(window.prompt('Cols:','3')||'3'); if(r&&c) editor.chain().focus().insertTable({rows:r,cols:c,withHeaderRow:true}).run() }],
-                      ['Add Row Before', () => editor.chain().focus().addRowBefore().run()],
-                      ['Add Row After',  () => editor.chain().focus().addRowAfter().run()],
-                      ['Delete Row',     () => editor.chain().focus().deleteRow().run()],
-                      ['Add Col Before', () => editor.chain().focus().addColumnBefore().run()],
-                      ['Add Col After',  () => editor.chain().focus().addColumnAfter().run()],
-                      ['Delete Col',     () => editor.chain().focus().deleteColumn().run()],
-                      ['Delete Table',   () => editor.chain().focus().deleteTable().run()],
-                    ].map(([label, action]) => (
+                      ['insertTable', () => { const r=parseInt(window.prompt(t('toolbar.format.rowsPrompt'),'3')||'3'); const c=parseInt(window.prompt(t('toolbar.format.colsPrompt'),'3')||'3'); if(r&&c) editor.chain().focus().insertTable({rows:r,cols:c,withHeaderRow:true}).run() }],
+                      ['addRowBefore', () => editor.chain().focus().addRowBefore().run()],
+                      ['addRowAfter',  () => editor.chain().focus().addRowAfter().run()],
+                      ['deleteRow',     () => editor.chain().focus().deleteRow().run()],
+                      ['addColumnBefore', () => editor.chain().focus().addColumnBefore().run()],
+                      ['addColumnAfter',  () => editor.chain().focus().addColumnAfter().run()],
+                      ['deleteColumn',     () => editor.chain().focus().deleteColumn().run()],
+                      ['deleteTable',   () => editor.chain().focus().deleteTable().run()],
+                    ].map(([key, action]) => (
                       <button
-                        key={label}
+                        key={key}
                         style={{ padding: '6px 10px', background: 'none', border: 'none', color: 'var(--text-primary)', fontSize: 12, cursor: 'pointer', textAlign: 'left', borderRadius: 4 }}
                         onMouseEnter={e => e.target.style.background='var(--bg-hover)'}
                         onMouseLeave={e => e.target.style.background='none'}
                         onClick={() => { action(); setShowTableMenu(false) }}
-                      >{label}</button>
+                      >{t(`toolbar.format.tableMenu.${key}`)}</button>
                     ))}
                   </div>
                 )}
@@ -1079,7 +1096,7 @@ export default function Toolbar({
               <button
                 className={`btn-icon ${editor.isActive('heading', { level: 1 }) ? 'active' : ''}`}
                 onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
-                title={withShortcut('Heading 1', SHORTCUTS.heading1)}
+                title={withShortcut(t('toolbar.format.heading1'), SHORTCUTS.heading1)}
                 style={{ fontSize: 12, fontWeight: 700, width: 'auto', padding: '0 6px' }}
               >
                 H1
@@ -1087,7 +1104,7 @@ export default function Toolbar({
               <button
                 className={`btn-icon ${editor.isActive('heading', { level: 2 }) ? 'active' : ''}`}
                 onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
-                title={withShortcut('Heading 2', SHORTCUTS.heading2)}
+                title={withShortcut(t('toolbar.format.heading2'), SHORTCUTS.heading2)}
                 style={{ fontSize: 12, fontWeight: 700, width: 'auto', padding: '0 6px' }}
               >
                 H2
@@ -1095,7 +1112,7 @@ export default function Toolbar({
               <button
                 className={`btn-icon ${editor.isActive('heading', { level: 3 }) ? 'active' : ''}`}
                 onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
-                title={withShortcut('Heading 3', SHORTCUTS.heading3)}
+                title={withShortcut(t('toolbar.format.heading3'), SHORTCUTS.heading3)}
                 style={{ fontSize: 12, fontWeight: 700, width: 'auto', padding: '0 6px' }}
               >
                 H3
@@ -1103,7 +1120,7 @@ export default function Toolbar({
               <button
                 className={`btn-icon ${editor.isActive('paragraph') && !editor.isActive('heading') ? 'active' : ''}`}
                 onClick={() => editor.chain().focus().setParagraph().run()}
-                title={withShortcut('Normal text', SHORTCUTS.paragraph)}
+                title={withShortcut(t('toolbar.format.normalText'), SHORTCUTS.paragraph)}
               >
                 <Type size={15} />
               </button>
@@ -1113,7 +1130,7 @@ export default function Toolbar({
               <button
                 className="btn-icon"
                 onClick={handleClearFormatting}
-                title="Clear formatting"
+                title={t('toolbar.format.clearFormatting')}
               >
                 <RemoveFormatting size={15} />
               </button>
@@ -1125,24 +1142,24 @@ export default function Toolbar({
           <div ref={moreFormatRef} style={{ position: 'relative' }}>
             <button
               className={`btn-icon ${showMoreFormat ? 'active' : ''}`}
-              title="More formatting"
+              title={t('toolbar.format.moreFormatting')}
               aria-haspopup="menu"
               aria-expanded={showMoreFormat}
               onClick={() => setShowMoreFormat(v => !v)}
               style={{ width: 'auto', padding: '0 8px', fontSize: 12, gap: 4, display: 'flex', alignItems: 'center' }}
             >
-              More <span style={{ fontSize: 9, marginLeft: 1, opacity: 0.6 }}>&#9660;</span>
+              {t('common.more')} <span style={{ fontSize: 9, marginLeft: 1, opacity: 0.6 }}>&#9660;</span>
             </button>
             {showMoreFormat && (
               <div role="menu" style={{ position: 'absolute', top: '100%', right: 0, marginTop: 4, background: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 6, boxShadow: '0 8px 24px rgba(0,0,0,0.4)', zIndex: 1000, minWidth: 240, padding: '4px 0' }}>
                 {[
                   ...hiddenGroups.flatMap(key => overflowItems[key] || []),
                   hiddenGroups.length > 0 && '-',
-                  { label: 'Strikethrough', icon: <Strikethrough size={14} />, keys: SHORTCUTS.strike, on: editor.isActive('strike'), run: () => editor.chain().focus().toggleStrike().run() },
-                  { label: 'Inline code', icon: <Code size={14} />, keys: SHORTCUTS.code, on: editor.isActive('code'), run: () => editor.chain().focus().toggleCode().run() },
-                  { label: 'Code block', icon: <FileCode size={14} />, keys: SHORTCUTS.codeBlock, on: editor.isActive('codeBlock'), run: () => editor.chain().focus().toggleCodeBlock().run() },
-                  { label: 'Quote', icon: <Quote size={14} />, keys: SHORTCUTS.quote, on: editor.isActive('blockquote'), run: () => editor.chain().focus().toggleBlockquote().run() },
-                  !wholeBox && { label: 'Image in text', icon: <Image size={14} />, run: handleImage },
+                  { label: t('toolbar.format.strikethrough'), icon: <Strikethrough size={14} />, keys: SHORTCUTS.strike, on: editor.isActive('strike'), run: () => editor.chain().focus().toggleStrike().run() },
+                  { label: t('toolbar.format.inlineCode'), icon: <Code size={14} />, keys: SHORTCUTS.code, on: editor.isActive('code'), run: () => editor.chain().focus().toggleCode().run() },
+                  { label: t('toolbar.format.codeBlock'), icon: <FileCode size={14} />, keys: SHORTCUTS.codeBlock, on: editor.isActive('codeBlock'), run: () => editor.chain().focus().toggleCodeBlock().run() },
+                  { label: t('toolbar.format.quote'), icon: <Quote size={14} />, keys: SHORTCUTS.quote, on: editor.isActive('blockquote'), run: () => editor.chain().focus().toggleBlockquote().run() },
+                  !wholeBox && { label: t('toolbar.format.imageInText'), icon: <Image size={14} />, run: handleImage },
                 ].filter(Boolean).map((item, i) => item === '-' ? <div key={`line-${i}`} style={{ height: 1, background: 'var(--border)', margin: '4px 0' }} /> : (
                   <button
                     key={item.label}
@@ -1154,37 +1171,29 @@ export default function Toolbar({
                   >
                     {item.icon} {item.label}
                     {item.keys && <span className="menu-shortcut" style={{ marginLeft: 'auto', paddingLeft: 12, fontSize: 11, color: 'var(--text-muted)' }}>{keyLabel(item.keys)}</span>}
-                    {item.on && <Check size={13} style={{ marginLeft: item.keys ? 6 : 'auto', color: 'var(--accent-light)' }} aria-label="on" />}
+                    {item.on && <Check size={13} style={{ marginLeft: item.keys ? 6 : 'auto', color: 'var(--accent-light)' }} aria-label={t('toolbar.format.isOn')} />}
                   </button>
                 ))}
                 <div style={{ height: 1, background: 'var(--border)', margin: '4px 0' }} />
                 <label style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '6px 12px', fontSize: 13, color: 'var(--text-primary)', whiteSpace: 'nowrap' }}>
-                  Weight
+                  {t('toolbar.format.weight')}
                   <select
                     style={{ marginLeft: 'auto', background: 'var(--bg-card)', border: '1px solid var(--border)', color: 'var(--text-primary)', padding: '3px 6px', borderRadius: 4, fontSize: 12, width: 110, cursor: 'pointer' }}
                     value={editor.getAttributes('textStyle').fontWeight || ''}
                     onChange={e => e.target.value ? editor.chain().focus().setFontWeight(e.target.value).run() : editor.chain().focus().unsetFontWeight().run()}
                   >
-                    <option value="">Default</option>
-                    <option value="100">100 Thin</option>
-                    <option value="200">200 XLight</option>
-                    <option value="300">300 Light</option>
-                    <option value="400">400 Regular</option>
-                    <option value="500">500 Medium</option>
-                    <option value="600">600 SemiBold</option>
-                    <option value="700">700 Bold</option>
-                    <option value="800">800 ExtraBold</option>
-                    <option value="900">900 Black</option>
+                    <option value="">{t('common.default')}</option>
+                    {WEIGHTS.map(w => <option key={w} value={w}>{w} {t(`toolbar.format.weights.${w}`)}</option>)}
                   </select>
                 </label>
                 <label style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '6px 12px', fontSize: 13, color: 'var(--text-primary)', whiteSpace: 'nowrap' }}>
-                  Line spacing
+                  {t('toolbar.format.lineSpacing')}
                   <select
                     style={{ marginLeft: 'auto', background: 'var(--bg-card)', border: '1px solid var(--border)', color: 'var(--text-primary)', padding: '3px 6px', borderRadius: 4, fontSize: 12, width: 110, cursor: 'pointer' }}
                     value={editor.getAttributes('paragraph').lineHeight || editor.getAttributes('heading').lineHeight || ''}
                     onChange={e => e.target.value ? editor.chain().focus().setLineHeight(e.target.value).run() : editor.chain().focus().unsetLineHeight().run()}
                   >
-                    <option value="">Default</option>
+                    <option value="">{t('common.default')}</option>
                     {['0.7', '0.75', '0.8', '0.85', '0.9', '0.95', '1', '1.15', '1.25', '1.5', '1.75', '2', '2.5', '3'].map(v => (
                       <option key={v} value={v}>{v}</option>
                     ))}
@@ -1203,10 +1212,10 @@ export default function Toolbar({
           <div style={{ background: 'var(--bg-card, #1e1e2e)', borderRadius: 10, padding: '20px 24px', width: 380, maxWidth: '90vw', border: '1px solid var(--border, #333)', boxShadow: '0 8px 32px rgba(0,0,0,0.4)' }}
             onClick={e => e.stopPropagation()}>
             <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-primary, #fff)', marginBottom: 12 }}>
-              {linkModal.isEdit ? 'Edit Link' : 'Insert Link'}
+              {linkModal.isEdit ? t('toolbar.link.editTitle') : t('toolbar.link.insertTitle')}
             </div>
-            <div role="radiogroup" aria-label="Link to" style={{ display: 'flex', gap: 4, marginBottom: 12, padding: 3, borderRadius: 7, background: 'var(--bg-hover, #252530)' }}>
-              {[['web', 'Web page'], ['slide', 'Slide']].map(([mode, label]) => (
+            <div role="radiogroup" aria-label={t('toolbar.link.linkTo')} style={{ display: 'flex', gap: 4, marginBottom: 12, padding: 3, borderRadius: 7, background: 'var(--bg-hover, #252530)' }}>
+              {[['web', t('toolbar.link.webPage')], ['slide', t('toolbar.link.slide')]].map(([mode, label]) => (
                 <button key={mode} role="radio" aria-checked={linkModal.mode === mode}
                   onClick={() => setLinkModal(prev => ({ ...prev, mode }))}
                   style={{ flex: 1, padding: '5px 8px', borderRadius: 5, border: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 500,
@@ -1216,21 +1225,21 @@ export default function Toolbar({
               ))}
             </div>
             {linkModal.mode === 'slide' ? (<>
-              <div style={{ fontSize: 11, color: 'var(--text-muted, #888)', marginBottom: 4 }}>Slide</div>
+              <div style={{ fontSize: 11, color: 'var(--text-muted, #888)', marginBottom: 4 }}>{t('toolbar.link.slide')}</div>
               <select
                 value={slides.some(s => s.id && s.id === linkModal.slideId) ? linkModal.slideId : ''}
                 onChange={e => setLinkModal(prev => ({ ...prev, slideId: e.target.value }))}
                 onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); submitLink() } else if (e.key === 'Escape') setLinkModal(null) }}
-                aria-label="Slide"
+                aria-label={t('toolbar.link.slide')}
                 style={{ width: '100%', padding: '8px 10px', borderRadius: 6, border: '1px solid var(--border, #333)', background: 'var(--bg-hover, #252530)', color: 'var(--text-primary, #fff)', fontSize: 14, boxSizing: 'border-box', outline: 'none' }}
                 autoFocus
               >
-                {!slides.some(s => s.id && s.id === linkModal.slideId) && <option value="">{linkModal.slideId ? 'Slide was deleted' : 'Choose a slide'}</option>}
+                {!slides.some(s => s.id && s.id === linkModal.slideId) && <option value="">{linkModal.slideId ? t('toolbar.link.slideDeleted') : t('toolbar.link.chooseSlide')}</option>}
                 {slides.map((s, i) => s.id && <option key={s.id} value={s.id}>{slideLabel(s, i)}</option>)}
               </select>
-              <div style={{ fontSize: 11, color: 'var(--text-muted, #888)', marginTop: 6 }}>Goes to this slide when presenting, even after slides are reordered.</div>
+              <div style={{ fontSize: 11, color: 'var(--text-muted, #888)', marginTop: 6 }}>{t('toolbar.link.slideHelp')}</div>
             </>) : (<>
-            <div style={{ fontSize: 11, color: 'var(--text-muted, #888)', marginBottom: 4 }}>URL</div>
+            <div style={{ fontSize: 11, color: 'var(--text-muted, #888)', marginBottom: 4 }}>{t('toolbar.link.url')}</div>
             <input
               ref={linkInputRef}
               type="text"
@@ -1246,16 +1255,16 @@ export default function Toolbar({
               {linkModal.isEdit && (
                 <button onClick={() => { editor?.chain().focus().unsetLink().run(); setLinkModal(null) }}
                   style={{ padding: '6px 14px', borderRadius: 6, border: '1px solid var(--border, #333)', background: 'none', color: 'var(--danger, #ef4444)', cursor: 'pointer', fontSize: 12 }}>
-                  Remove Link
+                  {t('toolbar.link.remove')}
                 </button>
               )}
               <button onClick={() => setLinkModal(null)}
                 style={{ padding: '6px 14px', borderRadius: 6, border: '1px solid var(--border, #333)', background: 'none', color: 'var(--text-primary, #fff)', cursor: 'pointer', fontSize: 12 }}>
-                Cancel
+                {t('common.cancel')}
               </button>
               <button onClick={submitLink} disabled={linkModal.mode === 'slide' && !slides.some(s => s.id && s.id === linkModal.slideId)}
                 style={{ padding: '6px 14px', borderRadius: 6, border: 'none', background: 'var(--accent, #1e60ff)', color: '#fff', cursor: 'pointer', fontSize: 12, fontWeight: 600 }}>
-                {linkModal.isEdit ? 'Update' : 'Insert'}
+                {linkModal.isEdit ? t('toolbar.link.update') : t('common.insert')}
               </button>
             </div>
           </div>

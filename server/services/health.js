@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // What GET /api/health reports: whether this server is up and its database
 // answering, and, to a request from this machine (not through Cloudflare),

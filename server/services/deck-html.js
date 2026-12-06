@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Written by scripts/build-deck-html.js from client/src/utils/generateHTML.js and what it
 // imports; edit those, then run the script.
@@ -1556,8 +1556,8 @@ var require_render_assign = __commonJS({
     var { getLabelWidth } = require_font_metrics();
     var { firstChildIdx, getAttrs, leafDisplay, outDisplay, inlineDisplay, isPinOp, pinLabels } = require_tree_utils();
     var { portBoxWidth, dirInBoxWidth, dirOutBoxWidth, textWidth } = drawBoxes;
-    var grid = 32;
-    var ceilGrid = (n) => grid * Math.ceil(n / grid);
+    var grid2 = 32;
+    var ceilGrid = (n) => grid2 * Math.ceil(n / grid2);
     var BOX_PAD_X = 4;
     var MIN_BOX_W = 32;
     var MIN_PASSTHRU_PX = 48;
@@ -1670,7 +1670,7 @@ var require_render_assign = __commonJS({
         }
         const { w } = gateSize(name50, fontWidth, getAttrs(node));
         const routingSpace = drawBody.isShape(name50) ? 0 : getNumChannels(node) * 8;
-        const extra = w + routingSpace - (grid + 1 >> 1);
+        const extra = w + routingSpace - (grid2 + 1 >> 1);
         if (extra > 0) {
           const col = node[0].x;
           slacks[col] = Math.max(slacks[col] || 0, extra);
@@ -1794,7 +1794,7 @@ var require_render_assign = __commonJS({
         measureExtents(tree[i], acc, true, fontWidth);
       }
       const leftPad = ceilGrid(Math.max(0, acc.left));
-      const rightPad = ceilGrid(Math.max(0, acc.root - (grid + 1)));
+      const rightPad = ceilGrid(Math.max(0, acc.root - (grid2 + 1)));
       const svg = ["g"];
       for (let i = 0; i < ilen; i++) {
         svg.push(drawBoxes(tree[i], xmax, true, fontWidth));
@@ -5061,23 +5061,23 @@ var require_util2 = __commonJS({
     exports2.urlGenerate = urlGenerate;
     var MAX_CACHED_INPUTS = 32;
     function lruMemoize(f) {
-      var cache4 = [];
+      var cache5 = [];
       return function(input) {
-        for (var i = 0; i < cache4.length; i++) {
-          if (cache4[i].input === input) {
-            var temp = cache4[0];
-            cache4[0] = cache4[i];
-            cache4[i] = temp;
-            return cache4[0].result;
+        for (var i = 0; i < cache5.length; i++) {
+          if (cache5[i].input === input) {
+            var temp = cache5[0];
+            cache5[0] = cache5[i];
+            cache5[i] = temp;
+            return cache5[0].result;
           }
         }
         var result = f(input);
-        cache4.unshift({
+        cache5.unshift({
           input,
           result
         });
-        if (cache4.length > MAX_CACHED_INPUTS) {
-          cache4.pop();
+        if (cache5.length > MAX_CACHED_INPUTS) {
+          cache5.pop();
         }
         return result;
       };
@@ -5924,9 +5924,9 @@ function shapeOutline(el, n = 64) {
   const points = [];
   let edge = 0, walked = 0;
   for (let k = 0; k < n; k++) {
-    const at = total * k / n;
-    while (edge < dense.length - 1 && walked + lengths[edge] < at) walked += lengths[edge++];
-    const p = dense[edge], q = dense[(edge + 1) % dense.length], t = lengths[edge] ? (at - walked) / lengths[edge] : 0;
+    const at2 = total * k / n;
+    while (edge < dense.length - 1 && walked + lengths[edge] < at2) walked += lengths[edge++];
+    const p = dense[edge], q = dense[(edge + 1) % dense.length], t = lengths[edge] ? (at2 - walked) / lengths[edge] : 0;
     points.push([round(p[0] + (q[0] - p[0]) * t), round(p[1] + (q[1] - p[1]) * t)]);
   }
   return points;
@@ -6103,12 +6103,12 @@ function keyedMarkers(html) {
 }
 function replaceRanges(html, ranges, replace) {
   if (!ranges.length) return html;
-  let out = "", at = 0;
+  let out = "", at2 = 0;
   for (const r of ranges) {
-    out += html.slice(at, r.start) + replace(r);
-    at = r.end;
+    out += html.slice(at2, r.start) + replace(r);
+    at2 = r.end;
   }
-  return out + html.slice(at);
+  return out + html.slice(at2);
 }
 var ENTITIES = { "&amp;": "&", "&nbsp;": " ", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };
 function blank(length) {
@@ -6128,10 +6128,10 @@ function visibleText(html, onMarker) {
 }
 function findCitations(text, bibliography = []) {
   if (!text) return [];
-  const byKey = new Map(bibliography.map((e) => [e.key, e]));
+  const byKey2 = new Map(bibliography.map((e) => [e.key, e]));
   const hits = [];
   const visible = visibleText(text, (key, pos) => {
-    if (byKey.has(key)) hits.push({ pos, key });
+    if (byKey2.has(key)) hits.push({ pos, key });
   });
   let m;
   BARE_NUMBER_RE.lastIndex = 0;
@@ -6178,8 +6178,8 @@ function buildCitationIndex(presentation) {
   const order = presentation?.citationOrder === "alphabetical" ? "alphabetical" : "presentation";
   const style = presentation?.citationStyle || "numbered";
   const citedKeys = citedKeysInPresentationOrder(bibliography, presentation?.slides || []);
-  const byKey = new Map(bibliography.map((e) => [e.key, e]));
-  let entries = citedKeys.map((k) => byKey.get(k)).filter(Boolean);
+  const byKey2 = new Map(bibliography.map((e) => [e.key, e]));
+  let entries = citedKeys.map((k) => byKey2.get(k)).filter(Boolean);
   if (order === "alphabetical") {
     entries = [...entries].sort((a, b) => {
       const ka = alphabeticalSortKey(a), kb = alphabeticalSortKey(b);
@@ -7724,12 +7724,12 @@ function createMathParser() {
       return power();
     }
     function power() {
-      const base3 = primary();
+      const base4 = primary();
       if (isOp("^")) {
         pos++;
-        return { k: "bin", op: "^", a: base3, b: exponent() };
+        return { k: "bin", op: "^", a: base4, b: exponent() };
       }
-      return base3;
+      return base4;
     }
     function exponent() {
       if (isOp("{")) {
@@ -8196,8 +8196,8 @@ function createMathParser() {
     const extras = /* @__PURE__ */ new Map();
     if (dims3) (expressions || []).forEach((e, i) => {
       const colorBy = e.surface && e.surface.color === "function" ? String(e.surface.colorBy || "").trim() : "";
-      const at = e.volume && e.volume.at && typeof e.volume.at === "object" ? e.volume.at : null;
-      if (colorBy || at) extras.set(items[i], { colorBy, at });
+      const at2 = e.volume && e.volume.at && typeof e.volume.at === "object" ? e.volume.at : null;
+      if (colorBy || at2) extras.set(items[i], { colorBy, at: at2 });
     });
     const fns = {};
     for (const item of items) {
@@ -8372,7 +8372,7 @@ function createMathParser() {
       if (!onlyRes(vars, allowed)) fail3(what + (allowed.length ? " can use " + list(allowed) + " and sliders" : " is a number, or uses sliders"));
       return cf(st.parts[0]);
     };
-    for (const [item, { colorBy, at }] of extras) {
+    for (const [item, { colorBy, at: at2 }] of extras) {
       const kind = item.kind === "function" && item.graph === "z" ? "surface" : item.kind;
       if (colorBy && COLOR_VARS[kind]) {
         try {
@@ -8382,10 +8382,10 @@ function createMathParser() {
           item.colorError = e.message;
         }
       }
-      if (at && (item.kind === "field3" || item.kind === "function" && item.graph === "w")) {
+      if (at2 && (item.kind === "field3" || item.kind === "function" && item.graph === "w")) {
         item.at = {};
         for (const k of ["x", "y", "z"]) {
-          const text = String(at[k] == null ? "" : at[k]).trim();
+          const text = String(at2[k] == null ? "" : at2[k]).trim();
           if (!text) continue;
           try {
             item.at[k] = extra(item, text, [], "A slice’s place");
@@ -8762,8 +8762,8 @@ function graphRuntime(P2, G2, G3, config) {
   function prettyName(name50) {
     const greek = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", lambda: "λ", sigma: "σ", omega: "ω", phi: "φ", rho: "ρ", theta: "θ", mu: "μ", nu: "ν", kappa: "κ", eta: "η" };
     const i = name50.indexOf("_");
-    const base3 = i < 0 ? name50 : name50.slice(0, i);
-    return { base: greek[base3] || base3, sub: i < 0 ? "" : name50.slice(i + 1) };
+    const base4 = i < 0 ? name50 : name50.slice(0, i);
+    return { base: greek[base4] || base4, sub: i < 0 ? "" : name50.slice(i + 1) };
   }
   let X0, X1, Y0, Y1, TX0, TX1, TY0, TY1;
   let logX = false, logY = false;
@@ -8824,7 +8824,7 @@ function graphRuntime(P2, G2, G3, config) {
       }
     };
     fieldsDo(() => drawShades(fg));
-    const each2 = (kinds, fn) => {
+    const each3 = (kinds, fn) => {
       for (const it of items) {
         if (!kinds.includes(it.kind)) continue;
         try {
@@ -8835,11 +8835,11 @@ function graphRuntime(P2, G2, G3, config) {
         }
       }
     };
-    each2(["region"], (it) => drawRegion(it, E));
+    each3(["region"], (it) => drawRegion(it, E));
     fieldsDo(() => drawFieldMarks(fg, E));
     dataHits = [];
-    each2(["data"], (it) => drawData(it));
-    each2(["explicit", "function", "polar", "parametric", "implicit"], (it) => {
+    each3(["data"], (it) => drawData(it));
+    each3(["explicit", "function", "polar", "parametric", "implicit"], (it) => {
       if (it.kind === "explicit" || it.kind === "function" && it.graph) strokeRuns(explicitRuns(it.f, E, it.axis || "y"), exprOf(it));
       else if (it.kind === "polar") strokeRuns(curveRuns(it, E, "theta"), exprOf(it));
       else if (it.kind === "parametric") strokeRuns(curveRuns(it, E, "t"), exprOf(it));
@@ -8849,7 +8849,7 @@ function graphRuntime(P2, G2, G3, config) {
     axisNumbers(ticks);
     axisLabels();
     fieldsDo(() => drawDataKeys(items));
-    each2(["point"], (it) => drawPoint(it, E));
+    each3(["point"], (it) => drawPoint(it, E));
     fieldsDo(() => drawFieldPoints(fg, E));
     fieldsDo(() => drawMoving(fg));
     if (hover) drawHover();
@@ -8964,11 +8964,11 @@ function graphRuntime(P2, G2, G3, config) {
     lines.push({ mesh: R2.lines(edges), color: theme.fg, width: 1, alpha: 0.28, clip: false });
     const floor = Math.min(Math.max(0, box.zMin), box.zMax);
     if (C2.grid !== false) {
-      const grid = [];
+      const grid2 = [];
       const tx = stepOf2("x"), ty = stepOf2("y");
-      for (let x = Math.ceil(box.xMin / tx) * tx; x <= box.xMax + 1e-9; x += tx) grid.push([[x, box.yMin, floor], [x, box.yMax, floor]]);
-      for (let y = Math.ceil(box.yMin / ty) * ty; y <= box.yMax + 1e-9; y += ty) grid.push([[box.xMin, y, floor], [box.xMax, y, floor]]);
-      lines.push({ mesh: R2.lines(grid), color: theme.fg, width: 1, alpha: 0.13, clip: false });
+      for (let x = Math.ceil(box.xMin / tx) * tx; x <= box.xMax + 1e-9; x += tx) grid2.push([[x, box.yMin, floor], [x, box.yMax, floor]]);
+      for (let y = Math.ceil(box.yMin / ty) * ty; y <= box.yMax + 1e-9; y += ty) grid2.push([[box.xMin, y, floor], [box.xMax, y, floor]]);
+      lines.push({ mesh: R2.lines(grid2), color: theme.fg, width: 1, alpha: 0.13, clip: false });
     }
     if (C2.axes !== false) {
       const ox = Math.min(Math.max(0, box.xMin), box.xMax), oy = Math.min(Math.max(0, box.yMin), box.yMax);
@@ -8981,12 +8981,12 @@ function graphRuntime(P2, G2, G3, config) {
     const v = { ...VOLUME, ...e.volume || {} }, F3 = it.f, fine = v.detail === "fine";
     const bar = { title: it.name || "w" };
     if (v.draw === "levels") {
-      const n = fine ? 60 : 40, grid = G3.sample(F3, E, box, n);
-      const sc = G3.colorScale(grid, scaleOpts(v)), count = Math.max(1, Math.min(12, Math.round(+v.levels) || 5));
+      const n = fine ? 60 : 40, grid2 = G3.sample(F3, E, box, n);
+      const sc = G3.colorScale(grid2, scaleOpts(v)), count = Math.max(1, Math.min(12, Math.round(+v.levels) || 5));
       bar.marks = [];
       for (let k = 1; k <= count; k++) {
         const level2 = sc.min + (sc.max - sc.min) * k / (count + 1);
-        const mesh = G3.implicit(F3, E, box, n, level2, grid);
+        const mesh = G3.implicit(F3, E, box, n, level2, grid2);
         mesh.w = new Float32Array(mesh.pos.length / 3).fill(level2);
         surfaces.push({ mesh, mode: modeOf(sc), wRange: [sc.min, sc.max], alpha: Math.min(1, Math.max(0.1, +v.opacity || 0.5)), meshStep: [0, 0], contour: 0, lineColor: theme.fg });
         bar.marks.push(level2);
@@ -9092,11 +9092,11 @@ function graphRuntime(P2, G2, G3, config) {
       }
     }
     if (C2.axes !== false && C2.axisNumbers !== false) {
-      for (const [k, at] of [["x", (t) => [t, oy, oz]], ["y", (t) => [ox, t, oz]], ["z", (t) => [ox, oy, t]]]) {
+      for (const [k, at2] of [["x", (t) => [t, oy, oz]], ["y", (t) => [ox, t, oz]], ["z", (t) => [ox, oy, t]]]) {
         const s = G3.niceStep(box[k + "Max"] - box[k + "Min"], 5);
         for (const t of ticksBetween(box[k + "Min"], box[k + "Max"], s)) {
           if (Math.abs(t) < s * 1e-6 || t > box[k + "Max"] - s * 0.5) continue;
-          const q = camera.project(at(t)), text = tickLabel(t, s);
+          const q = camera.project(at2(t)), text = tickLabel(t, s);
           const x = q[0] + (k === "z" ? -8 : 0), y = q[1] + (k === "z" ? 0 : 10), align = k === "z" ? "right" : "center";
           if (fits(text, x, y, align, 12)) haloText(text, x, y, align, "middle", font);
         }
@@ -9271,7 +9271,7 @@ function graphRuntime(P2, G2, G3, config) {
     const toWorld = horiz ? (px) => wx(px / k) : (px) => wy(px / k);
     const toPx = horiz ? sy : sx;
     const key = horiz ? "x" : "y";
-    const at = (u) => {
+    const at2 = (u) => {
       E[key] = u;
       return f(E);
     };
@@ -9280,7 +9280,7 @@ function graphRuntime(P2, G2, G3, config) {
     let run = [], pu = 0, pv = NaN;
     for (let i = 0; i <= n; i++) {
       const u = toWorld(i);
-      const val2 = at(u);
+      const val2 = at2(u);
       if (!isFinite(val2)) {
         if (run.length) {
           runs.push(run);
@@ -9294,7 +9294,7 @@ function graphRuntime(P2, G2, G3, config) {
         const left = [], right = [];
         for (let k2 = 0; k2 < 30; k2++) {
           const m = (a + b) / 2;
-          const fm = at(m);
+          const fm = at2(m);
           if (!isFinite(fm)) {
             broken = true;
             break;
@@ -9649,13 +9649,13 @@ function graphRuntime(P2, G2, G3, config) {
     return style;
   }
   function radiusOf(spec2, d) {
-    const base3 = clamp5(num10(spec2.size, 3), 0.5, 20);
-    if (!Array.isArray(d.size)) return () => base3;
+    const base4 = clamp5(num10(spec2.size, 3), 0.5, 20);
+    if (!Array.isArray(d.size)) return () => base4;
     const ext = extent(d.size);
-    if (!ext) return () => base3;
+    if (!ext) return () => base4;
     const [lo, hi] = ext;
     const span = hi > lo ? hi - lo : 1;
-    return (i) => isNum(d.size[i]) ? 2 + 8 * Math.sqrt(Math.max(0, (d.size[i] - lo) / span)) : base3;
+    return (i) => isNum(d.size[i]) ? 2 + 8 * Math.sqrt(Math.max(0, (d.size[i] - lo) / span)) : base4;
   }
   function drawData(it) {
     const e = exprOf(it);
@@ -9705,7 +9705,7 @@ function graphRuntime(P2, G2, G3, config) {
       ctx.globalAlpha = 1;
     }
     if (mark === "bars") {
-      const base3 = logY ? H2 : clamp5(sy(0), 0, H2);
+      const base4 = logY ? H2 : clamp5(sy(0), 0, H2);
       const order = Array.from({ length: n }, (_, i) => i).filter((i) => isFinite(val(d.x[i])) && isFinite(val(d.y[i]))).sort((a, b) => d.x[a] - d.x[b]);
       ctx.globalAlpha = alpha2;
       order.forEach((i, k) => {
@@ -9727,7 +9727,7 @@ function graphRuntime(P2, G2, G3, config) {
         const l = Math.max(Math.min(left, right), -2), r = Math.min(Math.max(left, right), W3 + 2);
         if (r - l < 0.5) return;
         ctx.fillStyle = color2(i);
-        ctx.fillRect(l + 0.5, Math.min(top, base3), Math.max(0.5, r - l - 1), Math.abs(base3 - top));
+        ctx.fillRect(l + 0.5, Math.min(top, base4), Math.max(0.5, r - l - 1), Math.abs(base4 - top));
         const mid = (l + r) / 2;
         if (onCanvas(mid, top, 0)) {
           hit.xs[hit.n] = mid;
@@ -9925,8 +9925,8 @@ function graphRuntime(P2, G2, G3, config) {
   }
   function overlayShown(e, o, key) {
     if (!o[key]) return false;
-    const at = e.field && e.field.steps ? Number(e.field.steps[key]) : 0;
-    return !(at > 0) || at <= step;
+    const at2 = e.field && e.field.steps ? Number(e.field.steps[key]) : 0;
+    return !(at2 > 0) || at2 <= step;
   }
   let fieldGeo = null, fieldKey = "";
   function fieldGeometry(E) {
@@ -10360,10 +10360,10 @@ function graphRuntime(P2, G2, G3, config) {
   }
   function drawEquilibriumCard(q) {
     const x = sx(q.x), y = sy(q.y);
-    const at = (v) => fmt(Math.abs(v) < (X1 - X0) * 1e-9 ? 0 : v);
+    const at2 = (v) => fmt(Math.abs(v) < (X1 - X0) * 1e-9 ? 0 : v);
     const lines = [
       q.kind === "center" ? "Center (of the linearization)" : q.kind[0].toUpperCase() + q.kind.slice(1),
-      "(" + at(q.x) + ", " + at(q.y) + ")",
+      "(" + at2(q.x) + ", " + at2(q.y) + ")",
       "λ = " + (q.eig[0][1] ? fmt(q.eig[0][0]) + " ± " + fmt(Math.abs(q.eig[0][1])) + "i" : fmt(q.eig[0][0]) + ", " + fmt(q.eig[1][0])),
       "τ = " + fmt(q.trace) + ",  Δ = " + fmt(q.det)
     ];
@@ -10545,11 +10545,11 @@ function graphRuntime(P2, G2, G3, config) {
       });
       const label = document.createElement("span");
       const nm = prettyName(it.name);
-      const base3 = document.createElement("i");
-      base3.textContent = nm.base;
-      base3.style.fontFamily = MATH_FONT3;
-      base3.style.fontSize = "15px";
-      label.appendChild(base3);
+      const base4 = document.createElement("i");
+      base4.textContent = nm.base;
+      base4.style.fontFamily = MATH_FONT3;
+      base4.style.fontSize = "15px";
+      label.appendChild(base4);
       if (nm.sub) {
         const sub4 = document.createElement("sub");
         sub4.textContent = nm.sub;
@@ -10927,7 +10927,7 @@ function graphFields() {
   ];
   var C2 = [0, 0.2, 0.3, 0.8, 8 / 9, 1, 1];
   var E = [71 / 57600, 0, -71 / 16695, 71 / 1920, -17253 / 339200, 22 / 525, -1 / 40];
-  function dopri(f, n, t0, s0, tEnd, opts, each2) {
+  function dopri(f, n, t0, s0, tEnd, opts, each3) {
     var dir = tEnd >= t0 ? 1 : -1, t = t0, s = s0.slice(), h = (opts.h0 || 0.01) * dir;
     var k = [], tmp = new Array(n), sn = new Array(n), steps2 = 0, maxSteps = opts.maxSteps || 2e4;
     for (var i = 0; i < 7; i++) k.push(new Array(n));
@@ -10970,7 +10970,7 @@ function graphFields() {
         for (j = 0; j < n; j++) s[j] = sn[j];
         for (j = 0; j < n; j++) k[0][j] = k[6][j];
         steps2++;
-        if (each2(t, s, k[0]) === false) return "stopped";
+        if (each3(t, s, k[0]) === false) return "stopped";
         h *= fac;
       } else h *= Math.max(0.2, fac);
       if (Math.abs(h) < 1e-13 * Math.max(1, Math.abs(t))) return "stiff";
@@ -11140,7 +11140,7 @@ function graphFields() {
   function streamlines(V, W3, H2, dsep, opts) {
     opts = opts || {};
     var dtest = dsep * (opts.test || 0.5), step = Math.max(0.6, dsep / 16), cell = dsep;
-    var cols = Math.ceil(W3 / cell) + 1, rows = Math.ceil(H2 / cell) + 1, grid = new Array(cols * rows);
+    var cols = Math.ceil(W3 / cell) + 1, rows = Math.ceil(H2 / cell) + 1, grid2 = new Array(cols * rows);
     var lines = [], v = [0, 0], maxLen = opts.maxLen || 4 * (W3 + H2), budget = opts.budget || 4e5;
     function cellOf(x, y) {
       var c = Math.floor(x / cell), r = Math.floor(y / cell);
@@ -11151,7 +11151,7 @@ function graphFields() {
       var c0 = Math.floor(x / cell), r0 = Math.floor(y / cell), d2 = d * d;
       for (var r = r0 - 1; r <= r0 + 1; r++) for (var c = c0 - 1; c <= c0 + 1; c++) {
         if (c < 0 || r < 0 || c >= cols || r >= rows) continue;
-        var k = r * cols + c, lists = [grid[k], own ? own[k] : null];
+        var k = r * cols + c, lists = [grid2[k], own ? own[k] : null];
         for (var L = 0; L < 2; L++) {
           var list = lists[L];
           if (!list) continue;
@@ -11203,7 +11203,7 @@ function graphFields() {
     function add4(line, id2) {
       line.forEach(function(p) {
         var k = cellOf(p[0], p[1]);
-        if (k >= 0) (grid[k] = grid[k] || []).push([p[0], p[1], id2]);
+        if (k >= 0) (grid2[k] = grid2[k] || []).push([p[0], p[1], id2]);
       });
     }
     var queue = [], id = 0;
@@ -11300,7 +11300,7 @@ function graph3d() {
       mesh[2 * p] = a;
       mesh[2 * p + 1] = b;
     }
-    var at = function(a2, b2) {
+    var at2 = function(a2, b2) {
       E[A[0]] = a2;
       E[A[1]] = b2;
       if (axis === "z") {
@@ -11314,7 +11314,7 @@ function graph3d() {
     var edgePoint = function(p2, q) {
       var ap = pos[3 * p2 + ia], bp = pos[3 * p2 + ib], aq = pos[3 * q + ia], bq = pos[3 * q + ib], lo = 0, hi = 1, u2 = val[p2];
       for (var it = 0; it < 12; it++) {
-        var mid = (lo + hi) / 2, w = at(ap + (aq - ap) * mid, bp + (bq - bp) * mid);
+        var mid = (lo + hi) / 2, w = at2(ap + (aq - ap) * mid, bp + (bq - bp) * mid);
         if (w === w) {
           lo = mid;
           u2 = w;
@@ -11346,7 +11346,7 @@ function graph3d() {
     E.z = 0;
     E.r = 0;
     E.theta = 0;
-    return grid(pos, mesh, N3, N3, false, extra, axis === "z" ? [ia, ib] : [ia, ib]);
+    return grid2(pos, mesh, N3, N3, false, extra, axis === "z" ? [ia, ib] : [ia, ib]);
   }
   function parametric(fx, fy, fz, E, u0, u1, v0, v1, nu, nv) {
     var NU = nu + 1, NV = nv + 1, pos = new Float32Array(NU * NV * 3), mesh = new Float32Array(NU * NV * 2);
@@ -11364,9 +11364,9 @@ function graph3d() {
     }
     E.u = 0;
     E.v = 0;
-    return grid(pos, mesh, NU, NV, true);
+    return grid2(pos, mesh, NU, NV, true);
   }
-  function grid(pos, mesh, NU, NV, unused, extra, meshAxes) {
+  function grid2(pos, mesh, NU, NV, unused, extra, meshAxes) {
     var idx = [];
     var ok = function(p2) {
       return pos[3 * p2] === pos[3 * p2] && pos[3 * p2 + 1] === pos[3 * p2 + 1] && pos[3 * p2 + 2] === pos[3 * p2 + 2];
@@ -11391,14 +11391,14 @@ function graph3d() {
           if (q2[3] === void 0) more.push(q2);
         });
       });
-      var base3 = NU * NV, P2 = new Float32Array(pos.length + more.length * 3), M2 = new Float32Array(mesh.length + more.length * 2);
+      var base4 = NU * NV, P2 = new Float32Array(pos.length + more.length * 3), M2 = new Float32Array(mesh.length + more.length * 2);
       P2.set(pos);
       M2.set(mesh);
       var k = 0;
       extra.forEach(function(poly) {
         var ids = poly.map(function(q2) {
           if (q2[3] !== void 0) return q2[3];
-          var id = base3 + k++;
+          var id = base4 + k++;
           P2[3 * id] = q2[0];
           P2[3 * id + 1] = q2[1];
           P2[3 * id + 2] = q2[2];
@@ -11448,22 +11448,22 @@ function graph3d() {
     E.theta = 0;
     return vals;
   }
-  function implicit(F3, E, box, n, level2, grid2) {
+  function implicit(F3, E, box, n, level2, grid3) {
     level2 = level2 || 0;
-    var N3 = n + 1, src = grid2 || sample(F3, E, box, n);
+    var N3 = n + 1, src = grid3 || sample(F3, E, box, n);
     var vals = level2 ? src.map(function(v) {
       return v - level2;
     }) : src;
     var dx = (box.xMax - box.xMin) / n, dy = (box.yMax - box.yMin) / n, dz = (box.zMax - box.zMin) / n;
-    var at = function(i2, j2, k2) {
+    var at2 = function(i2, j2, k2) {
       return (k2 * N3 + j2) * N3 + i2;
     };
     var i, j, k;
     var grad = function(i2, j2, k2, out) {
-      var c2 = vals[at(i2, j2, k2)];
-      var gx = i2 > 0 && i2 < n ? (vals[at(i2 + 1, j2, k2)] - vals[at(i2 - 1, j2, k2)]) / (2 * dx) : i2 === 0 ? (vals[at(1, j2, k2)] - c2) / dx : (c2 - vals[at(i2 - 1, j2, k2)]) / dx;
-      var gy = j2 > 0 && j2 < n ? (vals[at(i2, j2 + 1, k2)] - vals[at(i2, j2 - 1, k2)]) / (2 * dy) : j2 === 0 ? (vals[at(i2, 1, k2)] - c2) / dy : (c2 - vals[at(i2, j2 - 1, k2)]) / dy;
-      var gz = k2 > 0 && k2 < n ? (vals[at(i2, j2, k2 + 1)] - vals[at(i2, j2, k2 - 1)]) / (2 * dz) : k2 === 0 ? (vals[at(i2, j2, 1)] - c2) / dz : (c2 - vals[at(i2, j2, k2 - 1)]) / dz;
+      var c2 = vals[at2(i2, j2, k2)];
+      var gx = i2 > 0 && i2 < n ? (vals[at2(i2 + 1, j2, k2)] - vals[at2(i2 - 1, j2, k2)]) / (2 * dx) : i2 === 0 ? (vals[at2(1, j2, k2)] - c2) / dx : (c2 - vals[at2(i2 - 1, j2, k2)]) / dx;
+      var gy = j2 > 0 && j2 < n ? (vals[at2(i2, j2 + 1, k2)] - vals[at2(i2, j2 - 1, k2)]) / (2 * dy) : j2 === 0 ? (vals[at2(i2, 1, k2)] - c2) / dy : (c2 - vals[at2(i2, j2 - 1, k2)]) / dy;
+      var gz = k2 > 0 && k2 < n ? (vals[at2(i2, j2, k2 + 1)] - vals[at2(i2, j2, k2 - 1)]) / (2 * dz) : k2 === 0 ? (vals[at2(i2, j2, 1)] - c2) / dz : (c2 - vals[at2(i2, j2, k2 - 1)]) / dz;
       out[0] = gx;
       out[1] = gy;
       out[2] = gz;
@@ -11481,7 +11481,7 @@ function graph3d() {
     for (k = 0; k < n; k++) for (j = 0; j < n; j++) for (i = 0; i < n; i++) {
       var pos0 = false, neg0 = false, bad = false;
       for (q = 0; q < 8; q++) {
-        var ii = i + (q & 1), jj = j + (q >> 1 & 1), kk = k + (q >> 2 & 1), w = vals[at(ii, jj, kk)];
+        var ii = i + (q & 1), jj = j + (q >> 1 & 1), kk = k + (q >> 2 & 1), w = vals[at2(ii, jj, kk)];
         if (w !== w) {
           bad = true;
           break;
@@ -11816,11 +11816,11 @@ function graph3d() {
       var pos = [], other = [], side = [], idx = [], w = wOf ? [] : null;
       runs.forEach(function(run) {
         for (var i = 0; i < run.length - 1; i++) {
-          var a = run[i], b = run[i + 1], base3 = pos.length / 3;
+          var a = run[i], b = run[i + 1], base4 = pos.length / 3;
           pos.push(a[0], a[1], a[2], a[0], a[1], a[2], b[0], b[1], b[2], b[0], b[1], b[2]);
           other.push(b[0], b[1], b[2], b[0], b[1], b[2], a[0], a[1], a[2], a[0], a[1], a[2]);
           side.push(1, -1, -1, 1);
-          idx.push(base3, base3 + 1, base3 + 2, base3, base3 + 2, base3 + 3);
+          idx.push(base4, base4 + 1, base4 + 2, base4, base4 + 2, base4 + 3);
           if (w) {
             var wa = wOf(a), wb = wOf(b);
             w.push(wa, wa, wb, wb);
@@ -12014,16 +12014,16 @@ function logRange(lo, hi) {
   return [0.1, 100];
 }
 function validView(v, dims3, { xLog = false, yLog = false } = {}) {
-  const base3 = dims3 ? DEFAULT_VIEW_3D : DEFAULT_VIEW;
-  const n = (k) => v && isFinite(+v[k]) ? +v[k] : base3[k];
+  const base4 = dims3 ? DEFAULT_VIEW_3D : DEFAULT_VIEW;
+  const n = (k) => v && isFinite(+v[k]) ? +v[k] : base4[k];
   let { xMin, xMax, yMin, yMax } = { xMin: n("xMin"), xMax: n("xMax"), yMin: n("yMin"), yMax: n("yMax") };
-  if (!(xMax > xMin)) ({ xMin, xMax } = base3);
-  if (!(yMax > yMin)) ({ yMin, yMax } = base3);
+  if (!(xMax > xMin)) ({ xMin, xMax } = base4);
+  if (!(yMax > yMin)) ({ yMin, yMax } = base4);
   if (xLog && !dims3) [xMin, xMax] = logRange(xMin, xMax);
   if (yLog && !dims3) [yMin, yMax] = logRange(yMin, yMax);
   if (!dims3) return { xMin, xMax, yMin, yMax };
   let { zMin, zMax } = { zMin: n("zMin"), zMax: n("zMax") };
-  if (!(zMax > zMin)) ({ zMin, zMax } = base3);
+  if (!(zMax > zMin)) ({ zMin, zMax } = base4);
   return { xMin, xMax, yMin, yMax, zMin, zMax };
 }
 function graphStability(palette) {
@@ -12129,8 +12129,8 @@ function graphSteps(el) {
   const steps2 = /* @__PURE__ */ new Set();
   for (const e of el?.expressions || []) {
     if (e?.hidden) continue;
-    const at = [e?.step, e?.until].concat(e?.field?.steps ? Object.values(e.field.steps) : []);
-    for (const v of at) {
+    const at2 = [e?.step, e?.until].concat(e?.field?.steps ? Object.values(e.field.steps) : []);
+    for (const v of at2) {
       const n = Number(v);
       if (Number.isInteger(n) && n >= 1 && n <= 1e3) steps2.add(n);
     }
@@ -12340,14 +12340,16 @@ function embedRuntime(win, init) {
   }
 }
 var RUNTIME_CODE = `(${embedRuntime.toString()})`.replace(/<\/(script)/gi, "<\\/$1");
-function embedPage(userHtml, before, { steps: steps2 = 0, inDeck = false } = {}) {
+function embedPage(userHtml, before, { steps: steps2 = 0, inDeck = false, lang = "" } = {}) {
   const init = { steps: steps2, step: inDeck ? 0 : steps2, shown: !inDeck, max: MAX_PROBLEMS };
   const script = (s) => `<script>${s}</script>`;
-  const injected = (shift2, from) => before + script(`${RUNTIME_CODE}(window,${JSON.stringify({ ...init, shift: shift2, from })});`);
+  const code2 = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(lang) ? lang : "";
+  const langScript = code2 ? script(`(function(){var h=document.documentElement;if(!h.getAttribute('lang'))h.setAttribute('lang','${code2}')})();`) : "";
+  const injected = (shift2, from) => langScript + before + script(`${RUNTIME_CODE}(window,${JSON.stringify({ ...init, shift: shift2, from })});`);
   const shift = (injected(0, 0).match(/\n/g) || []).length;
-  const at = injectionPoint(userHtml);
-  const linesBefore = (userHtml.slice(0, at).match(/\n/g) || []).length;
-  return userHtml.slice(0, at) + injected(shift, linesBefore + shift) + userHtml.slice(at);
+  const at2 = injectionPoint(userHtml);
+  const linesBefore = (userHtml.slice(0, at2).match(/\n/g) || []).length;
+  return userHtml.slice(0, at2) + injected(shift, linesBefore + shift) + userHtml.slice(at2);
 }
 function injectionPoint(userHtml) {
   for (const re of [/<head[^>]*>/i, /<html[^>]*>/i, /<!doctype[^>]*>/i]) {
@@ -12669,17 +12671,17 @@ function equationRuntime(root, cfg, katex) {
       };
       const nudge = style === "callout" ? Math.min(w * 0.45, L * 5) : 0;
       for (let i2 = 0; i2 < 6; i2++) {
-        let at = fits(i2, want) ? want : null;
-        if (at === null && nudge) {
+        let at2 = fits(i2, want) ? want : null;
+        if (at2 === null && nudge) {
           const near = [];
           row(item.side, i2).spans.forEach((sp) => near.push(sp[1] + gap, sp[0] - gap - w));
           const ok = near.filter((l) => l >= lo && l <= hi && Math.abs(l - want) <= nudge && fits(i2, l));
-          if (ok.length) at = ok.sort((a, b) => Math.abs(a - want) - Math.abs(b - want))[0];
+          if (ok.length) at2 = ok.sort((a, b) => Math.abs(a - want) - Math.abs(b - want))[0];
         }
-        if (at !== null) {
-          row(item.side, i2).spans.push([at, at + w]);
+        if (at2 !== null) {
+          row(item.side, i2).spans.push([at2, at2 + w]);
           for (let j = 0; j < i2; j++) row(item.side, j).posts.push(item.cx);
-          return { x: at, row: i2 };
+          return { x: at2, row: i2 };
         }
       }
       const i = rows[item.side].length;
@@ -12696,12 +12698,12 @@ function equationRuntime(root, cfg, katex) {
         const lab = labelFor("pxeq-label", t, s.compact, side);
         if (!lab) return;
         const w = lab.offsetWidth, h = lab.offsetHeight;
-        const at = place(item, w);
+        const at2 = place(item, w);
         const tipY = y0 + depth;
-        const top = side === "below" ? tipY + L * 0.35 + at.row * L * 1.75 : tipY - L * 0.35 - h - at.row * L * 1.75;
-        lab.style.left = at.x + "px";
+        const top = side === "below" ? tipY + L * 0.35 + at2.row * L * 1.75 : tipY - L * 0.35 - h - at2.row * L * 1.75;
+        lab.style.left = at2.x + "px";
         lab.style.top = top + "px";
-        if (at.row > 0) {
+        if (at2.row > 0) {
           const edge = side === "below" ? top - 3 : top + h + 3;
           draw1("path", { class: "pxeq-leader pxeq-tint", d: "M" + cx + "," + (tipY + 3 * dir) + " L" + cx + "," + edge }, "stroke:" + t.color);
         }
@@ -12718,12 +12720,12 @@ function equationRuntime(root, cfg, katex) {
         const card = labelFor("pxeq-card", t, s.compact, side);
         if (!card) return;
         const w = card.offsetWidth, h = card.offsetHeight;
-        const at = place(item, w);
+        const at2 = place(item, w);
         const out = s.compact ? L * 1.9 : L * 2.3;
-        const top = side === "below" ? eq.bottom + out + at.row * L * 2.4 : eq.top - out - h - at.row * L * 2.4;
-        card.style.left = at.x + "px";
+        const top = side === "below" ? eq.bottom + out + at2.row * L * 2.4 : eq.top - out - h - at2.row * L * 2.4;
+        card.style.left = at2.x + "px";
         card.style.top = top + "px";
-        const cardX = Math.max(at.x + L, Math.min(at.x + w - L, cx));
+        const cardX = Math.max(at2.x + L, Math.min(at2.x + w - L, cx));
         const cardEdge = side === "below" ? top : top + h;
         boxes.forEach((b) => {
           const ax = (b.left + b.right) / 2, ay = side === "below" ? b.bottom + padY : b.top - padY;
@@ -13053,10 +13055,10 @@ function parseLatex(src) {
       const g = group();
       return { list: g.inner, end: g.end };
     }
-    const a = base3();
+    const a = base4();
     return a ? { list: mkList([a], a.start, a.end, false), end: a.end } : null;
   }
-  function base3() {
+  function base4() {
     const tok = toks[p];
     if (tok.t === "{") {
       const g = group();
@@ -13072,7 +13074,7 @@ function parseLatex(src) {
       p++;
       return null;
     }
-    const b = tok.t === "^" || tok.t === "_" ? null : base3();
+    const b = tok.t === "^" || tok.t === "_" ? null : base4();
     if (b && !b.wrap) return b;
     const scripts = [];
     let end = b ? b.end : tok.start, any = false;
@@ -13492,22 +13494,22 @@ function texSvg(src, X, Y, fs, fill) {
   return `<text x="${n1(X)}" y="${n1(Y + fs * 0.34)}" text-anchor="middle" font-family="${esc2(MATH_FONT)}" font-size="${n1(fs)}" fill="${esc2(fill)}">${spans}</text>`;
 }
 function applyDiagramStep(root, cur, animate, dim) {
-  var parts = root.querySelectorAll(".pxfx-part"), i, p, at, best = -1;
+  var parts = root.querySelectorAll(".pxfx-part"), i, p, at2, best = -1;
   for (i = 0; i < parts.length; i++) {
     p = parts[i];
-    at = +p.getAttribute("data-fx-at") || 0;
-    p.classList.toggle("pxfx-off", at > cur);
-    p.classList.toggle("pxfx-past", !!dim && cur > 0 && at < cur);
+    at2 = +p.getAttribute("data-fx-at") || 0;
+    p.classList.toggle("pxfx-off", at2 > cur);
+    p.classList.toggle("pxfx-past", !!dim && cur > 0 && at2 < cur);
     p.classList.remove("pxfx-new");
-    if (animate && at === cur && at > 0) {
+    if (animate && at2 === cur && at2 > 0) {
       void p.getBoundingClientRect();
       p.classList.add("pxfx-new");
     }
   }
   var caps = root.querySelectorAll("[data-fx-cap]");
   for (i = 0; i < caps.length; i++) {
-    at = +caps[i].getAttribute("data-fx-cap");
-    if (at <= cur && at > best) best = at;
+    at2 = +caps[i].getAttribute("data-fx-cap");
+    if (at2 <= cur && at2 > best) best = at2;
   }
   for (i = 0; i < caps.length; i++) caps[i].classList.toggle("pxfx-off", +caps[i].getAttribute("data-fx-cap") !== best);
   var spans = root.querySelectorAll("[data-fx-in]"), r;
@@ -14538,10 +14540,10 @@ function drawCircuit(m, o = {}) {
     const faded = step != null && o.dim && step > 0 && s < step;
     return `<g${faded ? ' opacity=".34"' : ""}>${lines}${labels}</g>`;
   };
-  let grid = "";
+  let grid2 = "";
   if (o.editor && o.grid && o.view) {
     const v = o.view, gx = v.x0 * u, gy = -(v.y0 + v.h) * u;
-    grid = `<defs><pattern id="pxcx-g1" width="${u / 2}" height="${u / 2}" x="${-u / 4}" y="${-u / 4}" patternUnits="userSpaceOnUse"><circle cx="${u / 4}" cy="${u / 4}" r="1" fill="${esc4(o.mark)}" fill-opacity=".55"/></pattern><pattern id="pxcx-g2" width="${u}" height="${u}" x="${-u / 2}" y="${-u / 2}" patternUnits="userSpaceOnUse"><circle cx="${u / 2}" cy="${u / 2}" r="1.6" fill="${esc4(o.mark)}" fill-opacity=".8"/></pattern></defs><rect x="${n13(gx)}" y="${n13(gy)}" width="${n13(v.w * u)}" height="${n13(v.h * u)}" fill="url(#pxcx-g1)"/><rect x="${n13(gx)}" y="${n13(gy)}" width="${n13(v.w * u)}" height="${n13(v.h * u)}" fill="url(#pxcx-g2)"/>`;
+    grid2 = `<defs><pattern id="pxcx-g1" width="${u / 2}" height="${u / 2}" x="${-u / 4}" y="${-u / 4}" patternUnits="userSpaceOnUse"><circle cx="${u / 4}" cy="${u / 4}" r="1" fill="${esc4(o.mark)}" fill-opacity=".55"/></pattern><pattern id="pxcx-g2" width="${u}" height="${u}" x="${-u / 2}" y="${-u / 2}" patternUnits="userSpaceOnUse"><circle cx="${u / 2}" cy="${u / 2}" r="1.6" fill="${esc4(o.mark)}" fill-opacity=".8"/></pattern></defs><rect x="${n13(gx)}" y="${n13(gy)}" width="${n13(v.w * u)}" height="${n13(v.h * u)}" fill="url(#pxcx-g1)"/><rect x="${n13(gx)}" y="${n13(gy)}" width="${n13(v.w * u)}" height="${n13(v.h * u)}" fill="url(#pxcx-g2)"/>`;
   }
   const warn = new Set(o.warn || []);
   const placed = {};
@@ -14712,7 +14714,7 @@ function drawCircuit(m, o = {}) {
     grow(cx, y + h / 2, w / 2, h / 2);
   }
   if (!isFinite(box.x0)) Object.assign(box, { x0: 0, y0: 0, x1: 6 * u, y1: 3 * u });
-  return { svg: grid + under + parts + verts + over + caps, box };
+  return { svg: grid2 + under + parts + verts + over + caps, box };
 }
 function awayFrom(dirs) {
   if (!dirs.length) return [0, 1];
@@ -15079,11 +15081,11 @@ function simulateLogic(m, upto, override = null) {
       for (const [id, d] of fired) ffQ[id] = d;
       relax();
     }
-    const at = {}, wire = {};
-    for (const id of E.keys()) at[id] = netVal(find(id));
+    const at2 = {}, wire = {};
+    for (const id of E.keys()) at2[id] = netVal(find(id));
     for (const w of wires) wire[w.id] = netVal(find(w.from));
     const floating = parts.flatMap((p) => pinsOf(p).filter((x) => x.io === "in" && !drivers[find(`${p.id}.${x.name}`)]).map((x) => `${p.id}.${x.name}`));
-    states.push({ at, wire, floating, conflicts: conflicts.size, oscillates });
+    states.push({ at: at2, wire, floating, conflicts: conflicts.size, oscillates });
   }
   return states;
 }
@@ -15248,10 +15250,10 @@ function backAt(p, u, style, pyPx) {
   const { h } = gateGeometry(p, u), t = (pyPx - (Y - h)) / (2 * h);
   return X - 0.5 * u - (K.gate === "xor" ? 0.14 * u : 0) + 2 * t * (1 - t) * 0.22 * u;
 }
-function partSignals(p, u, ink2, style, at, color2) {
+function partSignals(p, u, ink2, style, at2, color2) {
   const K = LOGIC_PARTS[p.kind], X = p.x * u, Y = -p.y * u;
   const line = (x1, y1, x2, y2, c) => `<path d="M${n14(x1)} ${n14(y1)}L${n14(x2)} ${n14(y2)}" stroke="${esc5(c)}" stroke-width="${n14(LW2)}" stroke-linecap="round" fill="none"/>`;
-  const sig = (name50) => color2(at ? at[`${p.id}.${name50}`] : void 0);
+  const sig = (name50) => color2(at2 ? at2[`${p.id}.${name50}`] : void 0);
   let out = "";
   if (K.gate) {
     for (const pin of pinsOf(p).filter((x) => x.io === "in")) {
@@ -15261,14 +15263,14 @@ function partSignals(p, u, ink2, style, at, color2) {
     const front = style === "iec" ? X + 0.42 * u : K.gate === "buf" ? X + 0.3 * u : X + 0.5 * u;
     out += line(front + (K.inv ? 0.16 * u : 0), Y, X + 0.75 * u, Y, sig("out"));
   } else if (p.kind === "input" || p.kind === "clock") {
-    const v = at ? at[`${p.id}.out`] : void 0;
+    const v = at2 ? at2[`${p.id}.out`] : void 0;
     out += line(X + 0.32 * u, Y, X + 0.75 * u, Y, color2(v));
     if (p.kind === "clock") {
       const a = 0.18 * u, b = 0.12 * u;
       out += `<path d="M${n14(X - a)} ${n14(Y + b)}H${n14(X - a / 2)}V${n14(Y - b)}H${n14(X + a / 2)}V${n14(Y + b)}H${n14(X + a)}" fill="none" stroke="${esc5(v == null ? ink2 : color2(v))}" stroke-width="${n14(LW2 * 0.9)}" stroke-linejoin="round"/>`;
     } else if (v != null) out += `<text x="${n14(X)}" y="${n14(Y + 0.32 * u * 0.34)}" text-anchor="middle" font-family="${esc5(MATH_FONT)}" font-size="${n14(0.32 * u)}" font-weight="700" fill="${esc5(color2(v))}">${v}</text>`;
   } else if (p.kind === "output") {
-    const v = at ? at[`${p.id}.in`] : void 0;
+    const v = at2 ? at2[`${p.id}.in`] : void 0;
     out += line(X - 0.75 * u, Y, X - 0.27 * u, Y, color2(v));
     if (v === 1) out += `<circle cx="${n14(X)}" cy="${n14(Y)}" r="${n14(0.5 * u)}" fill="${esc5(color2(1))}" fill-opacity=".18"/><circle cx="${n14(X)}" cy="${n14(Y)}" r="${n14(0.27 * u)}" fill="${esc5(color2(1))}"/>`;
     else if (v === null) out += `<circle cx="${n14(X)}" cy="${n14(Y)}" r="${n14(0.27 * u)}" fill="none" stroke="${esc5(color2(null))}" stroke-width="${n14(LW2)}" stroke-dasharray="3 3"/>`;
@@ -15396,10 +15398,10 @@ function drawLogic(m, o = {}) {
       editor += `<circle data-n="${esc5(n.id)}" cx="${n14(n.x * u)}" cy="${n14(-n.y * u)}" r="${sel ? 7 : 5}" fill="${sel ? esc5(o.accent) : "#000"}" fill-opacity="${sel ? ".35" : "0"}"/>`;
     }
   }
-  let grid = "";
+  let grid2 = "";
   if (o.editor && o.grid && o.view) {
     const v = o.view, gx = v.x0 * u, gy = -(v.y0 + v.h) * u;
-    grid = `<defs><pattern id="pxlg-g" width="${u / 2}" height="${u / 2}" x="${-u / 4}" y="${-u / 4}" patternUnits="userSpaceOnUse"><circle cx="${u / 4}" cy="${u / 4}" r="1.1" fill="${esc5(o.mark)}" fill-opacity=".7"/></pattern></defs><rect x="${n14(gx)}" y="${n14(gy)}" width="${n14(v.w * u)}" height="${n14(v.h * u)}" fill="url(#pxlg-g)"/>`;
+    grid2 = `<defs><pattern id="pxlg-g" width="${u / 2}" height="${u / 2}" x="${-u / 4}" y="${-u / 4}" patternUnits="userSpaceOnUse"><circle cx="${u / 4}" cy="${u / 4}" r="1.1" fill="${esc5(o.mark)}" fill-opacity=".7"/></pattern></defs><rect x="${n14(gx)}" y="${n14(gy)}" width="${n14(v.w * u)}" height="${n14(v.h * u)}" fill="url(#pxlg-g)"/>`;
   }
   let caps = "";
   const capSteps = Object.keys(m.captions || {}).map(Number).sort((a, b) => a - b);
@@ -15418,7 +15420,7 @@ function drawLogic(m, o = {}) {
     grow(cx, y + h / 2, w / 2, h / 2);
   }
   if (!isFinite(box.x0)) Object.assign(box, { x0: 0, y0: 0, x1: 6 * u, y1: 3 * u });
-  return { svg: grid + `<g pointer-events="none">${layers}</g>` + bases + tableBase + editor + caps, box };
+  return { svg: grid2 + `<g pointer-events="none">${layers}</g>` + bases + tableBase + editor + caps, box };
 }
 var baseOptions2 = (m) => ({ ink: m.color, style: m.symbols, values: m.values, table: m.table, captions: true });
 function logicBox(el) {
@@ -15906,10 +15908,10 @@ function drawFreebody(m, o = {}) {
   const shown = (s) => step == null || s <= step;
   const part2 = (s, inner) => deck != null && s > 0 ? `<g class="pxfx-part" data-fx-at="${s}">${inner}</g>` : inner;
   const line = (a, b, attrs) => `<path d="M${X(a)} ${Y(a)}L${X(b)} ${Y(b)}" ${attrs}/>`;
-  function label(tex, at, dir, size, color2) {
+  function label(tex, at2, dir, size, color2) {
     const b = texBox(tex, size);
     const reach = (Math.abs(dir[0]) * b.w / 2 + Math.abs(dir[1]) * b.h / 2) / u + 0.14;
-    const c = add(at, mul(dir, reach));
+    const c = add(at2, mul(dir, reach));
     ext([c[0] - b.w / 2 / u, c[1] - b.h / 2 / u]);
     ext([c[0] + b.w / 2 / u, c[1] + b.h / 2 / u]);
     const Xc = c[0] * u, Yc = -c[1] * u;
@@ -15924,12 +15926,12 @@ function drawFreebody(m, o = {}) {
     const v = sub(h, t), L = len(v);
     if (L < 1e-6) return { shaft: "", head: "" };
     const e = mul(v, 1 / L), k = w / 2.6, hl = Math.min(0.3 * k, L * 0.6), hw2 = 0.115 * k + 0.02;
-    const base3 = sub(h, mul(e, hl * 0.82)), p = [-e[1], e[0]], back2 = sub(h, mul(e, hl));
+    const base4 = sub(h, mul(e, hl * 0.82)), p = [-e[1], e[0]], back2 = sub(h, mul(e, hl));
     const a = add(back2, mul(p, hw2)), c = sub(back2, mul(p, hw2));
     ext(h, 0.15);
     ext(t);
     return {
-      shaft: `<path${deck != null && !dash ? ' class="pxfx-reveal" pathLength="1"' : ""} d="M${X(t)} ${Y(t)}L${X(base3)} ${Y(base3)}" stroke="${esc6(color2)}" stroke-width="${n15(w * u / 46)}" stroke-linecap="round" fill="none"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`,
+      shaft: `<path${deck != null && !dash ? ' class="pxfx-reveal" pathLength="1"' : ""} d="M${X(t)} ${Y(t)}L${X(base4)} ${Y(base4)}" stroke="${esc6(color2)}" stroke-width="${n15(w * u / 46)}" stroke-linecap="round" fill="none"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`,
       head: `<path d="M${X(h)} ${Y(h)}L${X(a)} ${Y(a)}L${X(c)} ${Y(c)}Z" fill="${esc6(color2)}"/>`
     };
   }
@@ -16003,8 +16005,8 @@ function drawFreebody(m, o = {}) {
     ext([0, 0], 0.2);
   }
   if (m.body.label) {
-    const at = bodyLabelAt(m, sol);
-    mid += `<g opacity=".85">${label(m.body.label, at, [0, 0], fs * 0.85, ink2)}</g>`;
+    const at2 = bodyLabelAt(m, sol);
+    mid += `<g opacity=".85">${label(m.body.label, at2, [0, 0], fs * 0.85, ink2)}</g>`;
   }
   const [ex, ey] = axesFrame(m);
   for (const f of m.forces) {
@@ -16072,8 +16074,8 @@ function drawFreebody(m, o = {}) {
     };
     if (deck != null) caps = capSteps.map((n) => one(n, ` class="pxfx-cap" data-fx-cap="${n}"`)).join("");
     else {
-      const at = capSteps.filter((n) => n <= (step ?? 0)).pop();
-      if (at != null) caps = one(at, "");
+      const at2 = capSteps.filter((n) => n <= (step ?? 0)).pop();
+      if (at2 != null) caps = one(at2, "");
     }
     box.x0 = Math.min(box.x0, cx - w / 2);
     box.x1 = Math.max(box.x1, cx + w / 2);
@@ -16332,9 +16334,9 @@ var UNIVERSE_CHARS = ["Ω", "ξ", "ℰ", "𝒰", "ε"];
 var UNIVERSE_CMDS = { Omega: 1, xi: 1, varepsilon: 1 };
 var UNIVERSE_TEXT = { "\\Omega": "Ω", "\\xi": "ξ", "\\mathcal{E}": "ℰ", "\\mathcal{U}": "𝒰", "\\varepsilon": "ε" };
 var OP_TEXT = { or: "∪", and: "∩", diff: "∖", xor: "Δ", not: "′", comp: "′", lp: "(", rp: ")" };
-function fail(msg, at, len4) {
+function fail(msg, at2, len4) {
   const e = new Error(msg);
-  e.at = at;
+  e.at = at2;
   e.len = len4 || 1;
   e.venn = true;
   throw e;
@@ -16345,14 +16347,14 @@ function tokenize2(src, ctx) {
   const ids = ctx.ids;
   const uni = String(ctx.universe || "U");
   const uniLetter = /^[A-Za-z]$/.test(uni) && !ids.includes(uni) ? uni : null;
-  const push = (k, at, len4, v) => toks.push({ k, at, len: len4, v });
-  function letter(c, at) {
-    if (ids.includes(c)) return push("set", at, 1, ids.indexOf(c));
-    if (c === uniLetter || c === "U" && !ids.includes("U")) return push("U", at, 1);
+  const push = (k, at2, len4, v) => toks.push({ k, at: at2, len: len4, v });
+  function letter(c, at2) {
+    if (ids.includes(c)) return push("set", at2, 1, ids.indexOf(c));
+    if (c === uniLetter || c === "U" && !ids.includes("U")) return push("U", at2, 1);
     const up = c.toUpperCase(), lo = c.toLowerCase();
     const alt = c === up ? lo : up;
-    if (ids.includes(alt) && !ids.includes(c)) return push("set", at, 1, ids.indexOf(alt));
-    fail(`There's no set ${c}. The sets here are ${listNames(ids)}.`, at, 1);
+    if (ids.includes(alt) && !ids.includes(c)) return push("set", at2, 1, ids.indexOf(alt));
+    fail(`There's no set ${c}. The sets here are ${listNames(ids)}.`, at2, 1);
   }
   function readGroup(i2) {
     let depth = 0;
@@ -16380,10 +16382,10 @@ function tokenize2(src, ctx) {
         i++;
         continue;
       }
-      const name50 = m[1], at = i;
+      const name50 = m[1], at2 = i;
       i += m[0].length;
       if (name50 === " " || name50 === "\\") {
-        push("diff", at, 1);
+        push("diff", at2, 1);
         continue;
       }
       if (SKIP.has(name50)) {
@@ -16392,11 +16394,11 @@ function tokenize2(src, ctx) {
       }
       if (name50 === "{") {
         if (src.startsWith("\\}", i)) {
-          push("empty", at, i + 2 - at);
+          push("empty", at2, i + 2 - at2);
           i += 2;
           continue;
         }
-        fail("Lists of members go in the panel’s Elements box, not in the expression.", at, 2);
+        fail("Lists of members go in the panel’s Elements box, not in the expression.", at2, 2);
       }
       if (WRAP.has(name50)) {
         while (src[i] === " ") i++;
@@ -16417,37 +16419,37 @@ function tokenize2(src, ctx) {
         }
         i = next;
         if (/^\s*[UE]\s*$/.test(inner)) {
-          push("U", at, i - at);
+          push("U", at2, i - at2);
           continue;
         }
-        fail(`\\${name50}{${inner}} isn't a set here.`, at, i - at);
+        fail(`\\${name50}{${inner}} isn't a set here.`, at2, i - at2);
       }
       if (UNIVERSE_CMDS[name50]) {
-        push("U", at, i - at);
+        push("U", at2, i - at2);
         continue;
       }
       if (REL_CMDS[name50]) {
-        push("rel", at, i - at, REL_CMDS[name50]);
+        push("rel", at2, i - at2, REL_CMDS[name50]);
         continue;
       }
       if (CMDS[name50]) {
         const k = CMDS[name50];
         if (k === "not" && name50 === "complement" && toks.length && endsAtom(toks[toks.length - 1])) {
-          push("comp", at, i - at);
+          push("comp", at2, i - at2);
           continue;
         }
-        push(k, at, i - at);
+        push(k, at2, i - at2);
         continue;
       }
       if (/^[A-Za-z]$/.test(name50) && ids.includes(name50)) {
-        push("diff", at, 1);
-        push("set", at + 1, 1, ids.indexOf(name50));
+        push("diff", at2, 1);
+        push("set", at2 + 1, 1, ids.indexOf(name50));
         continue;
       }
-      fail(`\\${name50} isn't something a set expression can use.`, at, i - at);
+      fail(`\\${name50} isn't something a set expression can use.`, at2, i - at2);
     }
     if (c === "^") {
-      const at = i;
+      const at2 = i;
       i++;
       while (src[i] === " ") i++;
       let inner;
@@ -16465,10 +16467,10 @@ function tokenize2(src, ctx) {
       }
       const norm3 = inner.replace(/\\(mathrm|mathsf|text|textrm|mathit)\s*/g, "").replace(/[{}\s]/g, "");
       if (["c", "C", "\\complement", "∁", "\\prime", "'", "′", "\\mathcal{C}", "\\mathcalC"].includes(norm3)) {
-        push("comp", at, i - at);
+        push("comp", at2, i - at2);
         continue;
       }
-      fail("A superscript can only be c here, for the complement: A^c.", at, i - at);
+      fail("A superscript can only be c here, for the complement: A^c.", at2, i - at2);
     }
     if (c === "∁") {
       push(toks.length && endsAtom(toks[toks.length - 1]) ? "comp" : "not", i, 1);
@@ -16502,18 +16504,18 @@ function tokenize2(src, ctx) {
     }
     if (/[A-Za-z]/.test(c)) {
       const m = /^[A-Za-z]+/.exec(src.slice(i));
-      const run = m[0], at = i;
+      const run = m[0], at2 = i;
       i += run.length;
       if (src[i] === "_") fail("Sets are named by one letter, without subscripts. Their labels on the diagram can be anything.", i, 1);
       const w = WORDS[run.toLowerCase()];
       if (w && run.length > 1) {
-        push(w, at, run.length);
+        push(w, at2, run.length);
         continue;
       }
       if (run.length > 3 && !run.split("").every((ch) => ids.includes(ch) || ids.includes(ch.toUpperCase()))) {
-        fail(`“${run}” isn't an operation or a set. Sets are named by one letter.`, at, run.length);
+        fail(`“${run}” isn't an operation or a set. Sets are named by one letter.`, at2, run.length);
       }
-      for (let k = 0; k < run.length; k++) letter(run[k], at + k);
+      for (let k = 0; k < run.length; k++) letter(run[k], at2 + k);
       continue;
     }
     if (/[0-9]/.test(c)) fail("Numbers go in the panel’s Facts box. Expressions are made of sets.", i, 1);
@@ -17458,12 +17460,12 @@ function drawVenn(m, o = {}) {
   const a = o.a || analyzeVenn(m);
   const g = a.g, n = a.n, fr = vennFrame(m, a), box = g.box;
   const step = deck != null ? null : o.step == null ? a.maxStep : o.step;
-  const shown = (at, until) => deck != null || step >= at && (until == null || step <= until);
-  const part2 = (at, until, inner) => {
+  const shown = (at2, until) => deck != null || step >= at2 && (until == null || step <= until);
+  const part2 = (at2, until, inner) => {
     if (deck == null) return inner;
-    let s = at > 0 ? `<g class="pxvn-in">${inner}</g>` : inner;
+    let s = at2 > 0 ? `<g class="pxvn-in">${inner}</g>` : inner;
     if (until != null) s = `<g data-fx-in="0-${until}">${s}</g>`;
-    return at > 0 ? `<g class="pxfx-part" data-fx-at="${at}">${s}</g>` : s;
+    return at2 > 0 ? `<g class="pxfx-part" data-fx-at="${at2}">${s}</g>` : s;
   };
   function label(tex, cx, cy, size, color2) {
     if (o.labels === "deck" || typeof o.labels === "function") {
@@ -17541,9 +17543,9 @@ function drawVenn(m, o = {}) {
           svg += `<g opacity="0.7">${m.regions.label === "roman" ? text(regionNumber(r, n), cx, ny, nameFs, ink2, ' letter-spacing="0.5"') : label(format(regionAst(r, n), styleOf(m, "tex")), cx, ny, nameFs, ink2)}</g>`;
         }
         const vy = top + (named ? nameFs * 1.2 : 0);
-        const at = valueStep(m, n, r);
-        if (value && shown(at, null)) svg += part2(at, null, text(value, cx, vy + 0.21 * u, 0.42 * u, ink2, a.num.value[r] == null ? ' opacity="0.55"' : ""));
-        if (rows.length && shown(at, null)) svg += part2(at, null, rows.map((row, k) => label(row, cx, vy + (k + 0.5) * 0.36 * u, 0.32 * u, ink2)).join(""));
+        const at2 = valueStep(m, n, r);
+        if (value && shown(at2, null)) svg += part2(at2, null, text(value, cx, vy + 0.21 * u, 0.42 * u, ink2, a.num.value[r] == null ? ' opacity="0.55"' : ""));
+        if (rows.length && shown(at2, null)) svg += part2(at2, null, rows.map((row, k) => label(row, cx, vy + (k + 0.5) * 0.36 * u, 0.32 * u, ink2)).join(""));
       }
     }
   }
@@ -17565,8 +17567,8 @@ function drawVenn(m, o = {}) {
     };
     if (deck != null) svg += capSteps.map((k) => one(k, ` class="pxfx-cap" data-fx-cap="${k}"`)).join("");
     else {
-      const at = capSteps.filter((k) => k <= step).pop();
-      if (at != null) svg += one(at, "");
+      const at2 = capSteps.filter((k) => k <= step).pop();
+      if (at2 != null) svg += one(at2, "");
     }
     pbox.x0 = Math.min(pbox.x0, cx - w / 2);
     pbox.x1 = Math.max(pbox.x1, cx + w / 2);
@@ -17846,14 +17848,14 @@ var DEFAULTS = { "stroke-linejoin": "miter", "stroke-miterlimit": "4", "stroke-o
 function parseCss(css) {
   const rules = [];
   String(css).replace(/\/\*[\s\S]*?\*\//g, "").split("}").forEach((chunk) => {
-    const at = chunk.indexOf("{");
-    if (at < 0) return;
+    const at2 = chunk.indexOf("{");
+    if (at2 < 0) return;
     const decls = {};
-    chunk.slice(at + 1).split(";").forEach((d) => {
+    chunk.slice(at2 + 1).split(";").forEach((d) => {
       const m = /^\s*([\w-]+)\s*:\s*(.+?)\s*(?:!important)?\s*$/.exec(d);
       if (m && ATTR_PROPS.has(m[1])) decls[m[1]] = m[2];
     });
-    chunk.slice(0, at).split(",").forEach((sel) => {
+    chunk.slice(0, at2).split(",").forEach((sel) => {
       const s = sel.trim(), m = /^([a-z]+)$/i.exec(s) || /^\.([\w-]+)$/.exec(s);
       if (m) rules.push(s[0] === "." ? { cls: m[1], decls } : { tag: m[1].toLowerCase(), decls });
     });
@@ -17998,8 +18000,8 @@ function drawTiming(el, prefix = "tm") {
       if (p.kind === "signal") {
         const lanes = findAll(body, (n) => attrsOf(n)?.["data-tm"] === "lanes")[0];
         const t = /translate\(\s*([-\d.]+)[ ,]+([-\d.]+)\s*\)/.exec(attrsOf(lanes || [])?.transform || "");
-        const grid = findAll(lanes || [], (n) => attrsOf(n)?.["data-tm"] === "marks")[0] || [];
-        const lines = findAll(grid, (n) => n[0] === "line");
+        const grid2 = findAll(lanes || [], (n) => attrsOf(n)?.["data-tm"] === "marks")[0] || [];
+        const lines = findAll(grid2, (n) => n[0] === "line");
         const marks = lines.map((n) => Number(attrsOf(n).x1)).sort((x, y) => x - y);
         const hscale = Number(p.json.config?.hscale) || 1;
         let period = marks.length > 1 ? marks[1] - marks[0] : 40 * hscale;
@@ -18052,13 +18054,13 @@ function timingSvg(el, opts = {}) {
   let defs = d.defs.map(toXml).join("");
   let body = d.body;
   const steps2 = d.kind === "signal" && m.steps.length ? m.steps : null;
-  const at = opts.step != null ? Math.max(0, Math.min(m.steps.length, opts.step)) : null;
+  const at2 = opts.step != null ? Math.max(0, Math.min(m.steps.length, opts.step)) : null;
   let over = "";
-  if (steps2 && (opts.deck || at != null)) {
+  if (steps2 && (opts.deck || at2 != null)) {
     const L = d.lanes, x = (cyc) => cyc * L.period;
     const reveal = (k) => k === 0 ? m.revealFrom : steps2[k - 1].to;
     const range = (k) => k === steps2.length ? `${k}-` : `${k}-${k}`;
-    const ks = opts.deck ? steps2.map((_, i) => i + 1).concat(0) : [at];
+    const ks = opts.deck ? steps2.map((_, i) => i + 1).concat(0) : [at2];
     const clipId = `${prefix}-reveal`;
     defs += `<clipPath id="${clipId}" clipPathUnits="userSpaceOnUse">` + ks.map((k) => `<rect${opts.deck ? ` data-fx-in="${range(k)}"` : ""} x="-4" y="-10000" width="${n17(x(reveal(k)) + 4)}" height="20000"/>`).join("") + "</clipPath>";
     body = clipLanes(body, clipId);
@@ -18071,7 +18073,7 @@ function timingSvg(el, opts = {}) {
   }
   if (hasCaps && d.kind === "signal") {
     const caps = m.steps.map((s, i) => [i + 1, s.caption]).filter(([, c]) => c);
-    const shown = opts.deck ? caps : at != null ? caps.filter(([k]) => k <= at).slice(-1) : [];
+    const shown = opts.deck ? caps : at2 != null ? caps.filter(([k]) => k <= at2).slice(-1) : [];
     over += shown.map(([k, c]) => `<text class="pxfx-cap"${opts.deck ? ` data-fx-cap="${k}"` : ""} x="${n17(W3 / 2)}" y="${n17(d.h + CAPTION_H - 10)}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="${ink2}">${esc8(c)}</text>`).join("");
   }
   const inner = body.map(toXml).join("");
@@ -18213,8 +18215,8 @@ var ymd = (day) => {
 };
 function addMonths(day, n) {
   const whole = Math.floor(n), { y, m, d } = ymd(day);
-  const base3 = Math.min(d, new Date(Date.UTC(y, m - 1 + whole + 1, 0)).getUTCDate());
-  const out = dayOf(y, m + whole, base3) + (day - Math.floor(day));
+  const base4 = Math.min(d, new Date(Date.UTC(y, m - 1 + whole + 1, 0)).getUTCDate());
+  const out = dayOf(y, m + whole, base4) + (day - Math.floor(day));
   return n === whole ? out : out + (n - whole) * 30.44;
 }
 function dateReader(format2) {
@@ -18273,9 +18275,9 @@ function parseGantt(source) {
   const raw = [];
   const lines = text.split(/\r?\n/);
   for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim(), at = i + 1;
+    const line = lines[i].trim(), at2 = i + 1;
     if (!line || line.startsWith("%%") || line.startsWith("#") || line.startsWith("//")) continue;
-    const fail3 = (msg) => ({ error: `Line ${at}: ${msg}`, line: at });
+    const fail3 = (msg) => ({ error: `Line ${at2}: ${msg}`, line: at2 });
     let m;
     if (m = /^title\s+(.*)$/.exec(line)) {
       out.title = m[1].trim().slice(0, 160);
@@ -18306,7 +18308,7 @@ function parseGantt(source) {
     }
     if (m = /^(today|marker)\s+(\S+)(?:\s+(.*))?$/.exec(line)) {
       if (out.markers.length >= LIMITS2.markers) return fail3(`up to ${LIMITS2.markers} markers.`);
-      out.markers.push({ when: m[2], label: (m[3] || (m[1].toLowerCase() === "today" ? "Today" : "")).slice(0, 40), today: m[1].toLowerCase() === "today", line: at });
+      out.markers.push({ when: m[2], label: (m[3] || (m[1].toLowerCase() === "today" ? "Today" : "")).slice(0, 40), today: m[1].toLowerCase() === "today", line: at2 });
       continue;
     }
     if (m = /^section(?:\s+(.*))?$/.exec(line)) {
@@ -18321,7 +18323,7 @@ function parseGantt(source) {
         section = { name: "", index: 0 };
         out.sections.push(section);
       }
-      raw.push({ name: m[1].trim().slice(0, 120), meta: m[2].split(",").map((s) => s.trim()).filter(Boolean), section: section.index, line: at });
+      raw.push({ name: m[1].trim().slice(0, 120), meta: m[2].split(",").map((s) => s.trim()).filter(Boolean), section: section.index, line: at2 });
       continue;
     }
     return fail3(`“${line.length > 40 ? line.slice(0, 39) + "…" : line}” isn't a task (Name : start, duration), a section or a setting.`);
@@ -18455,7 +18457,7 @@ function niceStep(raw) {
 }
 function dateAxis(lo, hi, plotW) {
   const span = Math.max(1, hi - lo);
-  const top = [], bottom = [], grid = [];
+  const top = [], bottom = [], grid2 = [];
   const monthStart = (y, m) => dayOf(y, m, 1);
   let a, b;
   const months = (from, to, cb) => {
@@ -18473,7 +18475,7 @@ function dateAxis(lo, hi, plotW) {
     b = Math.ceil(hi);
     const every = niceStep(Math.max(1, (b - a) / (plotW / 26)));
     for (let d = a; d < b; d++) {
-      grid.push(d);
+      grid2.push(d);
       if ((ymd(d).d - 1) % every === 0) bottom.push({ s: d, e: d + every, text: String(ymd(d).d), tick: every > 1 });
     }
     months(a, b, (s, e, y, m) => top.push({ s, e, text: `${MONTHS[m]} ${y}` }));
@@ -18483,7 +18485,7 @@ function dateAxis(lo, hi, plotW) {
     b += (7 - (b - a) % 7) % 7;
     const every = Math.max(1, Math.ceil((b - a) / 7 / (plotW / 30)));
     for (let d = a, k = 0; d < b; d += 7, k++) {
-      grid.push(d);
+      grid2.push(d);
       if (k % every === 0) bottom.push({ s: d, e: d + 7 * every, text: String(ymd(d).d), tick: every > 1 });
     }
     months(a, b, (s, e, y, m) => top.push({ s, e, text: `${MONTHS[m]} ${y}` }));
@@ -18493,7 +18495,7 @@ function dateAxis(lo, hi, plotW) {
     b = monthStart(h.y, h.m + 1);
     const n = Math.round((b - a) / 30.44), cell = plotW / n;
     months(a, b, (s, e, y, m) => {
-      grid.push(s);
+      grid2.push(s);
       bottom.push({ s, e, text: cell >= 30 ? MONTHS[m] : cell >= 11 ? MONTHS[m][0] : "" });
     });
     years(a, b, (s, e, y) => top.push({ s, e, text: String(y) }));
@@ -18506,34 +18508,34 @@ function dateAxis(lo, hi, plotW) {
         top.push({ s, e, text: String(y) });
         for (let q = 0; q < 4; q++) {
           const qs = dayOf(y, 1 + 3 * q, 1);
-          grid.push(qs);
+          grid2.push(qs);
           bottom.push({ s: qs, e: dayOf(y, 4 + 3 * q, 1), text: `Q${q + 1}` });
         }
       });
     } else {
       const every = niceStep(Math.max(1, n / (plotW / 44)));
       years(a, b, (s, e, y) => {
-        grid.push(s);
+        grid2.push(s);
         if (y % every === 0) bottom.push({ s, e: every > 1 ? dayOf(y + every, 1, 1) : e, text: String(y), tick: every > 1 });
       });
     }
   }
-  return { lo: a, hi: b, top, bottom, grid };
+  return { lo: a, hi: b, top, bottom, grid: grid2 };
 }
 function plainAxis(lo, hi, plotW, group) {
   const a = Math.floor(lo), b = Math.max(a + 1, Math.ceil(hi));
   const n = b - a, cell = plotW / n;
   const every = cell >= 18 ? 1 : niceStep(18 / cell);
-  const bottom = [], grid = [], top = [];
+  const bottom = [], grid2 = [], top = [];
   for (let k = a; k < b; k++) {
-    grid.push(k);
+    grid2.push(k);
     if ((k + 1) % every === 0 || every === 1) bottom.push({ s: k, e: k + every, text: String(k + 1), tick: every > 1 });
   }
   if (group && group.every > 0) {
     const g = group.every;
     for (let s = Math.floor(a / g) * g, i = Math.floor(a / g) + 1; s < b; s += g, i++) top.push({ s: Math.max(a, s), e: Math.min(b, s + g), text: `${group.name} ${i}` });
   }
-  return { lo: a, hi: b, top, bottom, grid, major: group && group.every > 0 ? top.map((t) => t.s) : [] };
+  return { lo: a, hi: b, top, bottom, grid: grid2, major: group && group.every > 0 ? top.map((t) => t.s) : [] };
 }
 var W = 900;
 var PAD = 10;
@@ -18604,8 +18606,8 @@ function ganttSvg(el, opts = {}) {
   }
   const { m, p, X, axis, rows } = L;
   const prefix = idOf2(el) + (opts.deck ? "" : opts.step != null ? "s" + opts.step : "c");
-  const at = opts.deck ? null : opts.step != null ? Math.max(0, Math.min(L.steps, opts.step)) : null;
-  const shown = (r) => at == null || r.at <= at;
+  const at2 = opts.deck ? null : opts.step != null ? Math.max(0, Math.min(L.steps, opts.step)) : null;
+  const shown = (r) => at2 == null || r.at <= at2;
   const part2 = (r, inner) => opts.deck && r.at > 0 ? `<g class="pxfx-part" data-fx-at="${r.at}">${inner}</g>` : shown(r) ? inner : "";
   const text = (x, y, s, { fs = FS, fill = C2.ink, anchor = "start", weight = "normal", extra = "" } = {}) => `<text x="${n18(x)}" y="${n18(y)}" font-family="${FONT}" font-size="${fs}" font-weight="${weight}" text-anchor="${anchor}" fill="${fill}"${extra}>${esc9(s)}</text>`;
   let out = "";
@@ -19247,8 +19249,8 @@ function chartSvg(el, opts = {}) {
     const w = 520, h = 140;
     return open(w, h) + `<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="8" fill="none" stroke="${C0.warn}" stroke-dasharray="6 4"/><text x="${w / 2}" y="${h / 2 - 6}" text-anchor="middle" font-family="${esc10(FONT2)}" font-size="15" font-weight="600" fill="${C0.warn}">${CHART_NAMES[chartModel(el).kind]}</text><text x="${w / 2}" y="${h / 2 + 16}" text-anchor="middle" font-family="${esc10(FONT2)}" font-size="12" fill="${C0.ink}">${esc10(L.error.length > 76 ? L.error.slice(0, 75) + "…" : L.error)}</text></svg>`;
   }
-  const at = opts.deck ? null : opts.step != null ? Math.max(0, Math.min(L.steps, opts.step)) : null;
-  const part2 = (step, inner) => !inner ? "" : opts.deck && step > 0 ? `<g class="pxfx-part" data-fx-at="${step}">${inner}</g>` : at == null || step <= at ? inner : "";
+  const at2 = opts.deck ? null : opts.step != null ? Math.max(0, Math.min(L.steps, opts.step)) : null;
+  const part2 = (step, inner) => !inner ? "" : opts.deck && step > 0 ? `<g class="pxfx-part" data-fx-at="${step}">${inner}</g>` : at2 == null || step <= at2 ? inner : "";
   const text = (x, y, s, { fs = 13, fill = L.C.ink, anchor = "start", weight = "normal", extra = "" } = {}) => `<text x="${n19(x)}" y="${n19(y)}" font-family="${esc10(FONT2)}" font-size="${n19(fs)}" font-weight="${weight}" text-anchor="${anchor}" fill="${fill}"${extra}>${esc10(s)}</text>`;
   const body = L.kind === "pie" ? drawPie(L, part2, text, opts) : L.kind === "line" ? drawLine(L, part2, text) : L.kind === "v" ? drawVertical(L, part2, text) : drawHorizontal(L, part2, text);
   return open(L.W, L.H) + body + "</svg>";
@@ -19384,7 +19386,7 @@ function drawVertical(L, part2, text) {
 function drawLine(L, part2, text) {
   const { m, p, C: C2, X, Y } = L;
   let out = drawTitle(L, text) + drawLegend(L, part2, text) + drawValueAxis(L, text);
-  const base3 = Y(Math.max(L.axis.lo, Math.min(L.axis.hi, 0)));
+  const base4 = Y(Math.max(L.axis.lo, Math.min(L.axis.hi, 0)));
   const nCat = p.categories.length;
   const byPoint = m.reveal === "item";
   for (let i = 0; i < nCat; i++) {
@@ -19396,7 +19398,7 @@ function drawLine(L, part2, text) {
     const has3 = (i) => i >= 0 && i < nCat && !s.blank[i];
     const P2 = (i) => `${n19(X(i))} ${n19(Y(s.values[i]))}`;
     const seg = (i) => has3(i - 1) && has3(i) ? `<path class="pxch-draw" pathLength="1" d="M${P2(i - 1)}L${P2(i)}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/>` : "";
-    const quad = (i) => has3(i - 1) && has3(i) ? `<path d="M${n19(X(i - 1))} ${n19(base3)}L${P2(i - 1)}L${P2(i)}L${n19(X(i))} ${n19(base3)}Z" fill="${col}" fill-opacity="0.16"${fade}/>` : "";
+    const quad = (i) => has3(i - 1) && has3(i) ? `<path d="M${n19(X(i - 1))} ${n19(base4)}L${P2(i - 1)}L${P2(i)}L${n19(X(i))} ${n19(base4)}Z" fill="${col}" fill-opacity="0.16"${fade}/>` : "";
     const dot4 = (i) => has3(i) ? `<circle class="pxgt-pop" cx="${n19(X(i))}" cy="${n19(Y(s.values[i]))}" r="4.5" fill="${col}"/>` : "";
     const tag = (i) => has3(i) && m.labels === "points" ? text(X(i), Y(s.values[i]) - 10, formatValue(s.values[i], p.format, p.decimals), { fs: 12, fill: C2.muted, anchor: "middle", extra: fade }) : "";
     const e = L.ends.find((x) => x.k === k);
@@ -19409,7 +19411,7 @@ function drawLine(L, part2, text) {
     const flush = () => {
       if (run.length > 1) {
         d += "M" + run.map(P2).join("L");
-        area += `M${n19(X(run[0]))} ${n19(base3)}L${run.map(P2).join("L")}L${n19(X(run[run.length - 1]))} ${n19(base3)}Z`;
+        area += `M${n19(X(run[0]))} ${n19(base4)}L${run.map(P2).join("L")}L${n19(X(run[run.length - 1]))} ${n19(base4)}Z`;
       }
       run = [];
     };
@@ -19614,10 +19616,10 @@ var DECOS = {
 var DECO_ALIAS = { emphasis: "accent", ">": "accent", "invertedfermata": "fermata", "tr": "trill", "<(": "crescendo(", "<)": "crescendo)", ">(": "diminuendo(", ">)": "diminuendo)" };
 var DYNAMICS = /* @__PURE__ */ new Set(["pppp", "ppp", "pp", "p", "mp", "mf", "f", "ff", "fff", "ffff", "sfz", "sf", "fp", "sfp", "rfz"]);
 function noteValue(ticks) {
-  for (const base3 of [WHOLE * 2, WHOLE, 960, 480, 240, 120, 60, 30]) {
-    if (ticks === base3) return { base: base3, dots: 0 };
-    if (ticks === base3 * 1.5) return { base: base3, dots: 1 };
-    if (ticks === base3 * 1.75) return { base: base3, dots: 2 };
+  for (const base4 of [WHOLE * 2, WHOLE, 960, 480, 240, 120, 60, 30]) {
+    if (ticks === base4) return { base: base4, dots: 0 };
+    if (ticks === base4 * 1.5) return { base: base4, dots: 1 };
+    if (ticks === base4 * 1.75) return { base: base4, dots: 2 };
   }
   return null;
 }
@@ -19743,17 +19745,17 @@ function readAbc(source) {
       pending += body.replace(/\\\s*$/, " ");
       continue;
     }
-    const at = pending ? pendingAt : lineNo;
+    const at2 = pending ? pendingAt : lineNo;
     body = pending + body;
     pending = "";
     if (!body.trim()) continue;
     const st = state(cur);
-    const parsed = readMusicLine(body, at, cur, st, out);
+    const parsed = readMusicLine(body, at2, cur, st, out);
     if (cur.pendingChanges) {
       parsed.items.unshift(...cur.pendingChanges);
       cur.pendingChanges = null;
     }
-    lastLine = { items: parsed.items, lyrics: "", at };
+    lastLine = { items: parsed.items, lyrics: "", at: at2 };
     cur.lines.push(lastLine);
   }
   if (!inBody && !out.voices.length) fail2("There’s no music yet: after the header and K:, write notes such as C D E F | G2 G2 |");
@@ -20427,8 +20429,8 @@ function drawMusic(L, el, opts) {
   const { m, p, systems, W: W3 } = L;
   const C2 = COLORS3[m.theme];
   const ink2 = C2.ink;
-  const at = opts.deck ? null : opts.step != null ? Math.max(0, Math.min(L.steps, opts.step)) : null;
-  const shown = (s) => at == null || s <= at;
+  const at2 = opts.deck ? null : opts.step != null ? Math.max(0, Math.min(L.steps, opts.step)) : null;
+  const shown = (s) => at2 == null || s <= at2;
   const part2 = (s, inner) => !inner ? "" : opts.deck && s > 0 ? `<g class="pxfx-part" data-fx-at="${s}">${inner}</g>` : shown(s) ? inner : "";
   const text = (x, y2, s, { fs = 13, fill = ink2, anchor = "start", weight = "normal", style = "normal", family = FONT3 } = {}) => `<text x="${n110(x)}" y="${n110(y2)}" font-family="${esc11(family)}" font-size="${fs}" font-weight="${weight}"${style !== "normal" ? ` font-style="${style}"` : ""} text-anchor="${anchor}" fill="${fill}">${esc11(s)}</text>`;
   const path = (d, extra = "") => `<path d="${d}"${extra}/>`;
@@ -20469,15 +20471,15 @@ function drawMusic(L, el, opts) {
         if (!svg) return;
         byStep.set(s, (byStep.get(s) || "") + svg);
       };
-      let base3 = "";
-      for (let k = 0; k < 5; k++) base3 += `<line x1="${n110(sys.x0)}" y1="${k * SP}" x2="${n110(sys.x1)}" y2="${k * SP}" stroke="${ink2}" stroke-width="1"/>`;
+      let base4 = "";
+      for (let k = 0; k < 5; k++) base4 += `<line x1="${n110(sys.x0)}" y1="${k * SP}" x2="${n110(sys.x1)}" y2="${k * SP}" stroke="${ink2}" stroke-width="1"/>`;
       let hx = sys.x0 + SP * 0.5;
-      if (voice.clef === "treble") base3 += glyph(G_CLEF, hx, yOf(2), SP, ` fill="${ink2}"`);
+      if (voice.clef === "treble") base4 += glyph(G_CLEF, hx, yOf(2), SP, ` fill="${ink2}"`);
       else if (voice.clef === "bass") {
-        base3 += glyph(F_CLEF, hx, yOf(6), SP, ` fill="${ink2}"`);
-        base3 += `<circle cx="${n110(hx + SP * 2.9)}" cy="${n110(yOf(6) - SP * 0.5)}" r="${n110(SP * 0.17)}" fill="${ink2}"/><circle cx="${n110(hx + SP * 2.9)}" cy="${n110(yOf(6) + SP * 0.5)}" r="${n110(SP * 0.17)}" fill="${ink2}"/>`;
-      } else base3 += glyph(C_CLEF, hx, yOf(voice.clef === "tenor" ? 6 : 4), SP, ` fill="${ink2}"`);
-      if (voice.octave) base3 += text(hx + SP * 1.2, voice.octave < 0 ? yOf(-1) + SP * 2.4 : yOf(9) - SP * 1.6, "8", { fs: 10, family: SERIF, style: "italic", anchor: "middle" });
+        base4 += glyph(F_CLEF, hx, yOf(6), SP, ` fill="${ink2}"`);
+        base4 += `<circle cx="${n110(hx + SP * 2.9)}" cy="${n110(yOf(6) - SP * 0.5)}" r="${n110(SP * 0.17)}" fill="${ink2}"/><circle cx="${n110(hx + SP * 2.9)}" cy="${n110(yOf(6) + SP * 0.5)}" r="${n110(SP * 0.17)}" fill="${ink2}"/>`;
+      } else base4 += glyph(C_CLEF, hx, yOf(voice.clef === "tenor" ? 6 : 4), SP, ` fill="${ink2}"`);
+      if (voice.octave) base4 += text(hx + SP * 1.2, voice.octave < 0 ? yOf(-1) + SP * 2.4 : yOf(9) - SP * 1.6, "8", { fs: 10, family: SERIF, style: "italic", anchor: "middle" });
       if (voice.clef === "treble") ext(yOf(2) - SP * 4.6, yOf(2) + SP * 2.8);
       hx += SP * 3.7;
       const keySig = (fifths, x, cancel = 0) => {
@@ -20519,10 +20521,10 @@ function drawMusic(L, el, opts) {
         const num10 = String(mt.text || mt.num), den = String(mt.den);
         return text(cx, SP * 1.84, num10, { fs: SP * 2.85, weight: "700", family: SERIF, anchor: "middle" }) + text(cx, SP * 3.84, den, { fs: SP * 2.85, weight: "700", family: SERIF, anchor: "middle" });
       };
-      base3 += keySig(sys.key, hx);
+      base4 += keySig(sys.key, hx);
       hx += Math.abs(sys.key) ? SP * (Math.abs(sys.key) * 1 + 0.6) : 0;
-      if (sys.showMeter) base3 += meterSig(sys.meter, hx);
-      if (vi === 0 && si > 0 && sys.measures.length) base3 += text(sys.x0 + SP * 0.2, -SP * 1.2, String(sys.firstNo), { fs: 10.5, fill: C2.muted, style: "italic" });
+      if (sys.showMeter) base4 += meterSig(sys.meter, hx);
+      if (vi === 0 && si > 0 && sys.measures.length) base4 += text(sys.x0 + SP * 0.2, -SP * 1.2, String(sys.firstNo), { fs: 10.5, fill: C2.muted, style: "italic" });
       let keyNow = sys.key;
       const placed = [];
       sys.measures.forEach((mm, mi) => {
@@ -20960,7 +20962,7 @@ function drawMusic(L, el, opts) {
           ext(ey - SP * 0.3);
         });
       }
-      let body = base3;
+      let body = base4;
       for (const [s, g] of [...byStep.entries()].sort((a, b) => a[0] - b[0])) body += part2(s, g);
       staffSvgs.push({ body, top, bottom });
     });
@@ -21019,12 +21021,12 @@ function braceSvg(x, ya, yb, ink2) {
   const xl = x - w;
   return `<path d="M${n110(x)} ${n110(ya)}C${n110(xl - w * 0.2)} ${n110(ya + h * 0.12)} ${n110(x + w * 0.1)} ${n110(m - h * 0.18)} ${n110(xl)} ${n110(m)}C${n110(x + w * 0.1)} ${n110(m + h * 0.18)} ${n110(xl - w * 0.2)} ${n110(yb - h * 0.12)} ${n110(x)} ${n110(yb)}C${n110(xl + w * 0.35)} ${n110(yb - h * 0.12)} ${n110(x + w * 0.55)} ${n110(m + h * 0.16)} ${n110(xl)} ${n110(m)}C${n110(x + w * 0.55)} ${n110(m - h * 0.16)} ${n110(xl + w * 0.35)} ${n110(ya + h * 0.12)} ${n110(x)} ${n110(ya)}Z" fill="${ink2}"/>`;
 }
-function restGlyph(base3, x, ink2, glyph) {
-  if (base3 >= WHOLE * 2) return `<rect x="${n110(x - SP * 0.5)}" y="${n110(SP * 1)}" width="${n110(SP * 1)}" height="${n110(SP * 1)}" fill="${ink2}"/>`;
-  if (base3 === WHOLE) return `<rect x="${n110(x - SP * 0.6)}" y="${n110(SP * 1)}" width="${n110(SP * 1.2)}" height="${n110(SP * 0.5)}" fill="${ink2}"/>`;
-  if (base3 === 960) return `<rect x="${n110(x - SP * 0.6)}" y="${n110(SP * 1.5)}" width="${n110(SP * 1.2)}" height="${n110(SP * 0.5)}" fill="${ink2}"/>`;
-  if (base3 === 480) return glyph(QUARTER_REST, x - SP * 0.45, SP * 2, SP, ` fill="${ink2}"`);
-  const hooks = Math.round(Math.log2(240 / base3)) + 1;
+function restGlyph(base4, x, ink2, glyph) {
+  if (base4 >= WHOLE * 2) return `<rect x="${n110(x - SP * 0.5)}" y="${n110(SP * 1)}" width="${n110(SP * 1)}" height="${n110(SP * 1)}" fill="${ink2}"/>`;
+  if (base4 === WHOLE) return `<rect x="${n110(x - SP * 0.6)}" y="${n110(SP * 1)}" width="${n110(SP * 1.2)}" height="${n110(SP * 0.5)}" fill="${ink2}"/>`;
+  if (base4 === 960) return `<rect x="${n110(x - SP * 0.6)}" y="${n110(SP * 1.5)}" width="${n110(SP * 1.2)}" height="${n110(SP * 0.5)}" fill="${ink2}"/>`;
+  if (base4 === 480) return glyph(QUARTER_REST, x - SP * 0.45, SP * 2, SP, ` fill="${ink2}"`);
+  const hooks = Math.round(Math.log2(240 / base4)) + 1;
   const topY = SP * 1.5 - (hooks > 2 ? SP : 0);
   const x0 = x - SP * 0.3;
   let s = "";
@@ -21233,12 +21235,13 @@ function musicRuntime() {
 var MUSIC_CSS = "[data-mn]{transition:fill .08s}[data-mn].pxmu-on{fill:var(--pxmu-hl)}.pxmu-btn{position:absolute;top:2px;right:2px;width:30px;height:30px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;background:rgba(127,127,127,.28);color:inherit;opacity:.55;transition:opacity .15s;padding:0;z-index:2}.pxmu-btn:hover,.pxmu-btn:focus-visible{opacity:1}.pxmu-btn svg{width:13px;height:13px;fill:currentColor}";
 var PLAY_ICON = '<svg viewBox="0 0 12 12"><path d="M2.5 1.5v9l8-4.5z"/></svg>';
 var STOP_ICON = '<svg viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1"/></svg>';
-function musicDeckButton(el) {
+function musicDeckButton(el, words = {}) {
   if (!musicModel(el).player) return "";
   const sched = musicSchedule(el);
   if (!sched.events.length) return "";
   const color2 = musicModel(el).theme === "light" ? "#1d1d1f" : "#e8ecf3";
-  return `<button type="button" class="pxmu-btn" aria-label="Play" data-mu-play="${esc11(JSON.stringify(sched))}" style="color:${color2}">${PLAY_ICON}</button>`;
+  const play = words.play || "Play", stop = words.stop || "Stop";
+  return `<button type="button" class="pxmu-btn" aria-label="${esc11(play)}" data-mu-play="${esc11(JSON.stringify(sched))}" data-mu-play-label="${esc11(play)}" data-mu-stop-label="${esc11(stop)}" style="color:${color2}">${PLAY_ICON}</button>`;
 }
 var deckScript2 = null;
 function musicDeckScript() {
@@ -21250,7 +21253,7 @@ function musicDeckScript() {
       document.head.appendChild(css);
       var PLAY = ${JSON.stringify(PLAY_ICON)}, STOP = ${JSON.stringify(STOP_ICON)};
       var playingBtn = null;
-      function reset() { if (playingBtn) { playingBtn.innerHTML = PLAY; playingBtn.setAttribute('aria-label', 'Play'); playingBtn = null; } }
+      function reset() { if (playingBtn) { playingBtn.innerHTML = PLAY; playingBtn.setAttribute('aria-label', playingBtn.getAttribute('data-mu-play-label') || 'Play'); playingBtn = null; } }
       document.querySelectorAll('[data-mu-play]').forEach(function(btn) {
         if (btn.closest('[inert]')) return;
         ['pointerdown', 'mousedown', 'touchstart'].forEach(function(n) { btn.addEventListener(n, function(e) { e.stopPropagation(); }); });
@@ -21263,7 +21266,7 @@ function musicDeckScript() {
           try { sched = JSON.parse(btn.getAttribute('data-mu-play')); } catch (err) { return; }
           playingBtn = btn;
           btn.innerHTML = STOP;
-          btn.setAttribute('aria-label', 'Stop');
+          btn.setAttribute('aria-label', btn.getAttribute('data-mu-stop-label') || 'Stop');
           player.play(btn.parentNode, sched, reset);
         });
         btn.addEventListener('keydown', function(e) { e.stopPropagation(); });
@@ -21448,11 +21451,11 @@ function imageViewerRuntime() {
         layer.style.width = b.w + "px";
         layer.style.height = b.h + "px";
       });
-      var at = view.split * 100;
+      var at2 = view.split * 100;
       if (mode === "slider") {
-        panes[0].style.clipPath = sideways ? "inset(0 " + (100 - at) + "% 0 0)" : "inset(0 0 " + (100 - at) + "% 0)";
-        panes[1].style.clipPath = sideways ? "inset(0 0 0 " + at + "%)" : "inset(" + at + "% 0 0 0)";
-        if (handle) handle.style[sideways ? "left" : "top"] = at + "%";
+        panes[0].style.clipPath = sideways ? "inset(0 " + (100 - at2) + "% 0 0)" : "inset(0 0 " + (100 - at2) + "% 0)";
+        panes[1].style.clipPath = sideways ? "inset(0 0 0 " + at2 + "%)" : "inset(" + at2 + "% 0 0 0)";
+        if (handle) handle.style[sideways ? "left" : "top"] = at2 + "%";
       } else if (mode === "fade") {
         panes[1].style.opacity = view.split;
         if (label) label.style.opacity = 1 - view.split;
@@ -21623,14 +21626,15 @@ function imageViewerRuntime() {
     if (m.controls) {
       bar = make("div", ui + "right:8px;bottom:8px;display:flex;gap:4px", root);
       bar.setAttribute("data-iv-ui", "");
+      var said = m.words || {};
       var buttons = [
-        ["+", "Zoom in", function() {
+        ["+", said.zoomIn || "Zoom in", function() {
           zoomAt({ x: W3 / (mode === "side" && sideways ? 4 : 2), y: H2 / (mode === "side" && !sideways ? 4 : 2) }, 1.6);
         }],
-        [String.fromCharCode(8722), "Zoom out", function() {
+        [String.fromCharCode(8722), said.zoomOut || "Zoom out", function() {
           zoomAt({ x: W3 / (mode === "side" && sideways ? 4 : 2), y: H2 / (mode === "side" && !sideways ? 4 : 2) }, 1 / 1.6);
         }],
-        [String.fromCharCode(8634), "Show the whole picture", function() {
+        [String.fromCharCode(8634), said.showWhole || "Show the whole picture", function() {
           go({ x: 0.5, y: 0.5, zoom: 1, split: view.split }, true);
         }]
       ];
@@ -21659,7 +21663,7 @@ function imageViewerRuntime() {
       range.step = "any";
       range.tabIndex = -1;
       range.value = view.split;
-      range.setAttribute("aria-label", "Fade between the pictures");
+      range.setAttribute("aria-label", (m.words || {}).fade || "Fade between the pictures");
       on(range, "input", function() {
         stop();
         look({ x: view.x, y: view.y, zoom: view.zoom, split: +range.value });
@@ -21752,11 +21756,11 @@ function viewerMarkup(el, { step = 0, view = null, srcOf = esc12 } = {}) {
   const pct2 = (a, of) => `${roundTo5(a / of * 100)}%`;
   const layerBox = `position:absolute;left:${pct2(b.left, b.pw)};top:${pct2(b.top, b.ph)};width:${pct2(b.w, b.pw)};height:${pct2(b.h, b.ph)};`;
   const across = m.direction === "horizontal";
-  const at = roundTo5(v.split * 100);
+  const at2 = roundTo5(v.split * 100);
   const pane = (n) => {
     let box = "inset:0;";
     if (mode === "side") box = across ? `top:0;bottom:0;width:calc(50% - ${IV.GAP / 2}px);${n === 1 ? "left" : "right"}:0;` : `left:0;right:0;height:calc(50% - ${IV.GAP / 2}px);${n === 1 ? "top" : "bottom"}:0;`;
-    else if (mode === "slider") box += `clip-path:${across ? n === 1 ? `inset(0 ${roundTo5(100 - at)}% 0 0)` : `inset(0 0 0 ${at}%)` : n === 1 ? `inset(0 0 ${roundTo5(100 - at)}% 0)` : `inset(${at}% 0 0 0)`};`;
+    else if (mode === "slider") box += `clip-path:${across ? n === 1 ? `inset(0 ${roundTo5(100 - at2)}% 0 0)` : `inset(0 0 0 ${at2}%)` : n === 1 ? `inset(0 0 ${roundTo5(100 - at2)}% 0)` : `inset(${at2}% 0 0 0)`};`;
     else if (mode === "fade" && n === 2) box += `opacity:${roundTo5(v.split)};`;
     const f = n === 2 ? secondFit(m) : { x: 0, y: 0, w: 1, h: 1 };
     const img = `<img src="${srcOf(n === 1 ? m.src : m.src2)}" alt="${esc12(n === 1 ? m.alt : m.alt2)}" draggable="false" style="${NO_STYLE}display:block;position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none;">`;
@@ -21766,13 +21770,15 @@ function viewerMarkup(el, { step = 0, view = null, srcOf = esc12 } = {}) {
     const tag = text ? `<div data-iv-label="${n}" style="${TAG}${corner}padding:3px 8px;max-width:46%;font-size:14px;font-weight:600;pointer-events:none;${n === 1 && mode === "fade" ? `opacity:${roundTo5(1 - v.split)};` : ""}">${esc12(text)}</div>` : "";
     return `<div data-iv-pane="${n}" style="position:absolute;overflow:hidden;${box}">${inner}${tag}</div>`;
   };
-  const handle = mode !== "slider" ? "" : `<div data-iv-handle style="position:absolute;z-index:3;touch-action:none;${across ? `left:${at}%;top:0;bottom:0;width:32px;margin-left:-16px;cursor:ew-resize;` : `top:${at}%;left:0;right:0;height:32px;margin-top:-16px;cursor:ns-resize;`}"><div style="position:absolute;background:#fff;box-shadow:0 0 4px rgba(0,0,0,0.6);${across ? "left:15px;width:2px;top:0;bottom:0;" : "top:15px;height:2px;left:0;right:0;"}"></div><svg viewBox="0 0 32 32" width="32" height="32" style="position:absolute;${across ? "left:0;top:calc(50% - 16px);" : "top:0;left:calc(50% - 16px);transform:rotate(90deg);"}"><circle cx="16" cy="16" r="14" fill="#fff" stroke="rgba(0,0,0,0.35)"/><path d="M13 10 L7 16 L13 22 M19 10 L25 16 L19 22" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+  const handle = mode !== "slider" ? "" : `<div data-iv-handle style="position:absolute;z-index:3;touch-action:none;${across ? `left:${at2}%;top:0;bottom:0;width:32px;margin-left:-16px;cursor:ew-resize;` : `top:${at2}%;left:0;right:0;height:32px;margin-top:-16px;cursor:ns-resize;`}"><div style="position:absolute;background:#fff;box-shadow:0 0 4px rgba(0,0,0,0.6);${across ? "left:15px;width:2px;top:0;bottom:0;" : "top:15px;height:2px;left:0;right:0;"}"></div><svg viewBox="0 0 32 32" width="32" height="32" style="position:absolute;${across ? "left:0;top:calc(50% - 16px);" : "top:0;left:calc(50% - 16px);transform:rotate(90deg);"}"><circle cx="16" cy="16" r="14" fill="#fff" stroke="rgba(0,0,0,0.35)"/><path d="M13 10 L7 16 L13 22 M19 10 L25 16 L19 22" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
   const said = v.caption || "";
   const caption = m.views.some((x) => x.caption) ? `<div data-iv-caption style="position:absolute;z-index:3;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:68%;pointer-events:none;display:${said ? "block" : "none"};"><div style="${TAG}position:relative;padding:6px 12px;font-size:17px;">${esc12(said)}</div></div>` : "";
   return `<div data-iv-root style="${frame3}">${pane(1)}${mode === "zoom" ? "" : pane(2)}${handle}${caption}</div>`;
 }
-function viewerDeckAttrs(el) {
-  return ` data-iv="${cleanId(el)}" data-iv-config="${esc12(JSON.stringify(viewerConfig(viewerModel(el))))}" data-prevent-swipe`;
+function viewerDeckAttrs(el, words = null) {
+  const config = viewerConfig(viewerModel(el));
+  if (words) config.words = words;
+  return ` data-iv="${cleanId(el)}" data-iv-config="${esc12(JSON.stringify(config))}" data-prevent-swipe`;
 }
 var deckScript3 = null;
 function viewerDeckScript() {
@@ -22326,9 +22332,9 @@ function principalRay(target, T2, kind) {
 }
 function sourceRays(sc, s) {
   const rays = [];
-  const base3 = [s.x, s.y || 0];
+  const base4 = [s.x, s.y || 0];
   if (s.kind === "object" || s.kind === "point") {
-    const T2 = s.kind === "object" ? [s.x, (s.y || 0) + s.h] : base3;
+    const T2 = s.kind === "object" ? [s.x, (s.y || 0) + s.h] : base4;
     const target = sc.parts.find((p) => p.id === s.target) || firstIdeal(sc, T2);
     if (target && s.kind === "object") {
       for (const r of s.rays || []) {
@@ -22359,10 +22365,10 @@ function sourceRays(sc, s) {
     const d = uvec2(s.angle || 0), n = perp(d), count = Math.max(1, s.count || 1);
     for (let k = 0; k < count; k++) {
       const off = count === 1 ? 0 : -s.width / 2 + s.width * k / (count - 1);
-      rays.push({ p: add2(base3, mul2(n, off)), d, lam: s.light || null, color: s.color || "#fbbf24", src: { dir: d }, step: s.step || 0, source: s.id });
+      rays.push({ p: add2(base4, mul2(n, off)), d, lam: s.light || null, color: s.color || "#fbbf24", src: { dir: d }, step: s.step || 0, source: s.id });
     }
   } else if (s.kind === "laser") {
-    rays.push({ p: base3, d: uvec2(s.angle || 0), lam: s.light || null, color: s.color || (typeof s.light === "number" ? lamColor(s.light) : "#ef4444"), src: null, step: s.step || 0, source: s.id, laser: true });
+    rays.push({ p: base4, d: uvec2(s.angle || 0), lam: s.light || null, color: s.color || (typeof s.light === "number" ? lamColor(s.light) : "#ef4444"), src: null, step: s.step || 0, source: s.id, laser: true });
   }
   return rays;
 }
@@ -22833,8 +22839,8 @@ function render(m, a, o) {
   for (const s of m.sources) {
     const sel = o.sel === s.id, col = sel ? o.accent : ink2;
     if (s.kind === "object") {
-      const base3 = [s.x, s.y || 0], tip = [s.x, (s.y || 0) + s.h];
-      front += arrowShape(base3, tip, col, sw * 1.9, k);
+      const base4 = [s.x, s.y || 0], tip = [s.x, (s.y || 0) + s.h];
+      front += arrowShape(base4, tip, col, sw * 1.9, k);
       front += texSvg2(s.label || "O", s.x, -(tip[1] + Math.sign(s.h || 1) * 0.75 * k), fs, ink2);
       if (o.editor && sel) top += `<circle data-h="tip" cx="${X(tip)}" cy="${Y(tip)}" r="${n22(0.42 * k)}" fill="${esc13(o.accent)}" stroke="#fff" stroke-width="${n22(sw * 0.6)}"><title>Drag to change its height</title></circle>`;
       const im = a.tr.images[s.id];
@@ -22869,8 +22875,8 @@ function render(m, a, o) {
 function arrowShape(a, b, color2, w, k, dash) {
   const u = norm2(sub3(b, a)), L = len3(sub3(b, a));
   if (L < 1e-6) return "";
-  const h = Math.min(0.7 * k, L * 0.45), ww = 0.36 * k, base3 = sub3(b, mul3(u, h));
-  return `<path d="M${n22(a[0])} ${n22(-a[1])}L${n22(base3[0])} ${n22(-base3[1])}" stroke="${esc13(color2)}" stroke-width="${n22(w)}"${dash ? ` stroke-dasharray="${dash}"` : ""} fill="none"/><path d="M${n22(b[0])} ${n22(-b[1])}L${n22(base3[0] + perp2(u)[0] * ww)} ${n22(-(base3[1] + perp2(u)[1] * ww))}L${n22(base3[0] - perp2(u)[0] * ww)} ${n22(-(base3[1] - perp2(u)[1] * ww))}Z" fill="${dash ? "none" : esc13(color2)}" stroke="${esc13(color2)}" stroke-width="${n22(w * 0.5)}"/>`;
+  const h = Math.min(0.7 * k, L * 0.45), ww = 0.36 * k, base4 = sub3(b, mul3(u, h));
+  return `<path d="M${n22(a[0])} ${n22(-a[1])}L${n22(base4[0])} ${n22(-base4[1])}" stroke="${esc13(color2)}" stroke-width="${n22(w)}"${dash ? ` stroke-dasharray="${dash}"` : ""} fill="none"/><path d="M${n22(b[0])} ${n22(-b[1])}L${n22(base4[0] + perp2(u)[0] * ww)} ${n22(-(base4[1] + perp2(u)[1] * ww))}L${n22(base4[0] - perp2(u)[0] * ww)} ${n22(-(base4[1] - perp2(u)[1] * ww))}Z" fill="${dash ? "none" : esc13(color2)}" stroke="${esc13(color2)}" stroke-width="${n22(w * 0.5)}"/>`;
 }
 var objRays = (on, steps2) => ["parallel", "center", "focal", "C", "vertex"].map((k, i) => ({ kind: k, on: on.includes(k), step: steps2 ? steps2[k] || 0 : 0 }));
 var T = (key, name50, build) => ({ key, name: name50, build });
@@ -22982,29 +22988,29 @@ function cleanGlass(g) {
 function cleanPart(p, used) {
   const kind = p && p.kind;
   if (!kind || !KIND_NAME[kind] || SOURCE_KINDS[kind]) return null;
-  const base3 = PART_KINDS[kind] ? PART_KINDS[kind].make(0) : PART_KINDS[kind === "mirror" ? "concave" : "lens"].make(0);
-  const out = { ...base3, kind };
-  for (const [k, range] of Object.entries(PART_NUMS)) if (k in base3 || k === "x" || k === "y" || k === "rot") out[k] = num8(p[k], range, base3[k] ?? 0);
+  const base4 = PART_KINDS[kind] ? PART_KINDS[kind].make(0) : PART_KINDS[kind === "mirror" ? "concave" : "lens"].make(0);
+  const out = { ...base4, kind };
+  for (const [k, range] of Object.entries(PART_NUMS)) if (k in base4 || k === "x" || k === "y" || k === "rot") out[k] = num8(p[k], range, base4[k] ?? 0);
   if (kind === "lens" && Math.abs(out.f) < 0.2) out.f = 0.2 * (Math.sign(out.f) || 1);
   if (kind === "mirror" && Math.abs(out.R) < 0.5) out.R = 0.5 * (Math.sign(out.R) || 1);
-  if ("label" in base3 || p.label != null) out.label = str7(p.label, 40);
+  if ("label" in base4 || p.label != null) out.label = str7(p.label, 40);
   if (kind === "lens") out.look = p.look === "shape" ? "shape" : "symbol";
   if (kind === "lens" || kind === "mirror") out.marks = p.marks !== false;
   if (kind === "mirror") out.exact = !!p.exact;
-  if (REFRACTOR[kind]) out.glass = cleanGlass(p.glass ?? base3.glass);
+  if (REFRACTOR[kind]) out.glass = cleanGlass(p.glass ?? base4.glass);
   out.id = ID6.test(p.id) && !used.has(p.id) ? p.id : null;
   return out;
 }
 function cleanSource(s, used) {
   const kind = s && s.kind;
   if (!SOURCE_KINDS[kind]) return null;
-  const base3 = SOURCE_KINDS[kind].make(0);
-  const out = { ...base3 };
-  for (const [k, range] of Object.entries(SOURCE_NUMS)) if (k in base3 || k === "x" || k === "y") out[k] = num8(s[k], range, base3[k] ?? 0);
+  const base4 = SOURCE_KINDS[kind].make(0);
+  const out = { ...base4 };
+  for (const [k, range] of Object.entries(SOURCE_NUMS)) if (k in base4 || k === "x" || k === "y") out[k] = num8(s[k], range, base4[k] ?? 0);
   if (kind === "object") {
     if (Math.abs(out.h) < 0.05) out.h = 0.05 * (Math.sign(out.h) || 1);
-    out.label = str7(s.label ?? base3.label, 40);
-    const given = Array.isArray(s.rays) ? s.rays : base3.rays;
+    out.label = str7(s.label ?? base4.label, 40);
+    const given = Array.isArray(s.rays) ? s.rays : base4.rays;
     out.rays = RAY_KINDS.map((k) => {
       const r = given.find((x) => x && x.kind === k) || { on: false };
       return { kind: k, on: !!r.on, step: stepOf(r.step) };
@@ -23014,15 +23020,15 @@ function cleanSource(s, used) {
     if (s.target != null && ID6.test(s.target)) out.target = s.target;
   }
   if (kind === "point") {
-    out.fan = Math.max(1, Math.min(LIMITS5.fan, Math.round(Number(s.fan ?? base3.fan) || 1)));
+    out.fan = Math.max(1, Math.min(LIMITS5.fan, Math.round(Number(s.fan ?? base4.fan) || 1)));
     out.fanStep = stepOf(s.fanStep);
   }
   if (kind === "beam") {
-    out.count = Math.max(1, Math.min(LIMITS5.count, Math.round(Number(s.count ?? base3.count) || 1)));
+    out.count = Math.max(1, Math.min(LIMITS5.count, Math.round(Number(s.count ?? base4.count) || 1)));
     out.light = s.light === "white" ? "white" : null;
   }
   if (kind === "laser") out.light = [650, 532, 405].includes(Number(s.light)) ? Number(s.light) : num8(s.light, [380, 780], 650);
-  if (kind === "point" || kind === "beam") out.color = /^#[0-9a-f]{6}$/i.test(s.color) ? s.color : base3.color;
+  if (kind === "point" || kind === "beam") out.color = /^#[0-9a-f]{6}$/i.test(s.color) ? s.color : base4.color;
   if (kind === "beam" || kind === "laser") out.step = stepOf(s.step);
   out.id = ID6.test(s.id) && !used.has(s.id) ? s.id : null;
   return out;
@@ -23239,9 +23245,9 @@ function geometryRuntime() {
     if (isCircle(u) && isCircle(v)) return interCC(u, v);
     return [];
   }
-  function lineArg(a, at) {
-    if (isLine(a[at])) return a[at];
-    if (isPoint(a[at]) && isPoint(a[at + 1])) return { kind: "line", p: a[at], q: a[at + 1] };
+  function lineArg(a, at2) {
+    if (isLine(a[at2])) return a[at2];
+    if (isPoint(a[at2]) && isPoint(a[at2 + 1])) return { kind: "line", p: a[at2], q: a[at2 + 1] };
     return null;
   }
   function through(p, d) {
@@ -23594,10 +23600,10 @@ function geometryRuntime() {
       var glow = function(d2) {
         return '<path d="' + d2 + '" stroke="' + th.accent + '" stroke-width="' + (w + 7) + '" stroke-opacity="0.35" fill="none" stroke-linecap="round"/>';
       };
-      var nameLabel = function(at2, dx, dy) {
+      var nameLabel = function(at3, dx, dy) {
         if (!ob.opts.label || ob.opts.label === "none") return "";
         var t = ob.opts.label === true ? labelTex(ob.name) : ob.opts.label;
-        return label(t, at2.x + dx, at2.y + dy, 19, th.ink);
+        return label(t, at3.x + dx, at3.y + dy, 19, th.ink);
       };
       if (isLine(v)) {
         var seg = clipLine(S(v.p), S(v.q), v.kind, R2);
@@ -23622,8 +23628,8 @@ function geometryRuntime() {
       } else if (v.deg != null) {
         L.mark += angleMark(S(v.a), S(v.b), S(v.c), v.deg, colorOf(ob, th, th.red), th, tag, h, halo, ob);
       } else if (v.d != null) {
-        var at = distAt(S(v.p), S(v.q));
-        L.mark += "<text" + tag + ' x="' + n111(at.x) + '" y="' + n111(at.y + 5) + '" text-anchor="middle" font-family="' + SANS + '" font-size="15" fill="' + colorOf(ob, th, th.red) + '"' + halo + ">" + esc15((ob.opts.label && ob.opts.label !== true ? ob.opts.label : ob.args[0] + ob.args[1]) + " = " + v.d.toFixed(2)) + "</text>";
+        var at2 = distAt(S(v.p), S(v.q));
+        L.mark += "<text" + tag + ' x="' + n111(at2.x) + '" y="' + n111(at2.y + 5) + '" text-anchor="middle" font-family="' + SANS + '" font-size="15" fill="' + colorOf(ob, th, th.red) + '"' + halo + ">" + esc15((ob.opts.label && ob.opts.label !== true ? ob.opts.label : ob.args[0] + ob.args[1]) + " = " + v.d.toFixed(2)) + "</text>";
       } else if (isPoint(v)) {
         var sp = S(v), free = ob.cmd === "Point", glide = ob.cmd === "PointOn";
         var pc = colorOf(ob, th, free ? th.blue : glide ? th.green : th.ink);
@@ -23748,7 +23754,7 @@ function geometryRuntime() {
     opts = opts || {};
     var saved = parse51(cfg.script).objs, objs = clone2(saved), vals = compute(objs), step = 0, drag = null, anim = null;
     var plan = cfg.plan || { to: [objs.length], captions: [] };
-    var base3 = { W: cfg.W, H: cfg.H, view: cfg.view, dark: cfg.dark, axes: cfg.axes, grid: cfg.grid, label: opts.label };
+    var base4 = { W: cfg.W, H: cfg.H, view: cfg.view, dark: cfg.dark, axes: cfg.axes, grid: cfg.grid, label: opts.label };
     var draggable = objs.some(function(o) {
       return o.cmd === "Point" || o.cmd === "PointOn";
     });
@@ -23762,7 +23768,7 @@ function geometryRuntime() {
     }
     function draw() {
       var o = {}, k;
-      for (k in base3) o[k] = base3[k];
+      for (k in base4) o[k] = base4[k];
       o.upto = upto();
       o.anim = anim;
       o.tidy = plan.tidyAt != null && step >= plan.tidyAt;
@@ -23782,7 +23788,7 @@ function geometryRuntime() {
     function onDown(ev) {
       var p = point(ev);
       if (!p) return;
-      var h = hit(objs, vals, base3, p.x, p.y, upto()).filter(function(x) {
+      var h = hit(objs, vals, base4, p.x, p.y, upto()).filter(function(x) {
         return x.free;
       })[0];
       if (!h) return;
@@ -23799,7 +23805,7 @@ function geometryRuntime() {
       var p = point(ev);
       if (!p) return;
       if (!drag) {
-        var h = hit(objs, vals, base3, p.x, p.y, upto()).filter(function(x) {
+        var h = hit(objs, vals, base4, p.x, p.y, upto()).filter(function(x) {
           return x.free;
         })[0];
         root.style.cursor = h ? "grab" : "";
@@ -23809,7 +23815,7 @@ function geometryRuntime() {
       var ob = objs.filter(function(o) {
         return o.name === drag.name;
       })[0];
-      if (ob && dragTo(ob, vals, toWorld(base3, p.x, p.y), cfg.grid ? gridStep(frame3(base3).k) : 0)) {
+      if (ob && dragTo(ob, vals, toWorld(base4, p.x, p.y), cfg.grid ? gridStep(frame3(base4).k) : 0)) {
         vals = compute(objs);
         draw();
       }
@@ -23947,7 +23953,7 @@ function geometrySvg(el, opts = {}) {
   const m = geometryModel(el), p = GEO.parse(m.script);
   if (p.errors.length) return placeholder(m, `Line ${p.errors[0].line}: ${p.errors[0].msg}`, opts);
   const vals = GEO.compute(p.objs), plan = geometryPlan(m, p.objs);
-  const at = opts.step == null ? null : Math.max(0, Math.min(plan.to.length - 1, opts.step));
+  const at2 = opts.step == null ? null : Math.max(0, Math.min(plan.to.length - 1, opts.step));
   return GEO.render(p.objs, vals, {
     W: m.W,
     H: m.H,
@@ -23956,9 +23962,9 @@ function geometrySvg(el, opts = {}) {
     axes: m.axes,
     grid: m.grid,
     label: geometryLabeler(opts.labels),
-    upto: at == null ? null : plan.to[at],
-    tidy: at != null && plan.tidyAt != null && at >= plan.tidyAt,
-    caption: at == null ? "" : plan.captions[at],
+    upto: at2 == null ? null : plan.to[at2],
+    tidy: at2 != null && plan.tidyAt != null && at2 >= plan.tidyAt,
+    caption: at2 == null ? "" : plan.captions[at2],
     standalone: opts.standalone,
     hover: opts.hover,
     sel: opts.sel,
@@ -24406,8 +24412,8 @@ function periodicRuntime(ROWS) {
     }
     if (z <= 36) return { r: 4, c: z - 18 };
     if (z <= 54) return { r: 5, c: z - 36 };
-    var base3 = z <= 86 ? 55 : 87, r = z <= 86 ? 6 : 7, fr = z <= 86 ? 9 : 10;
-    i = z - base3;
+    var base4 = z <= 86 ? 55 : 87, r = z <= 86 ? 6 : 7, fr = z <= 86 ? 9 : 10;
+    i = z - base4;
     if (i < 2) return { r, c: i + 1 };
     var fi = i - 2;
     if (fi <= 14) {
@@ -24792,7 +24798,7 @@ function periodicRuntime(ROWS) {
       ["density", "Density", e.density == null ? "—" : fmtVal(PROPS.density, e.density) + " g/cm³"]
     ];
   }
-  function cardSvg(z, s, v, th, o, C2, at) {
+  function cardSvg(z, s, v, th, o, C2, at2) {
     if (!z || !EL[z]) return "";
     var e = EL[z], lk = look(z, v, s, th), prop = PROPS[v.colorBy];
     var h = '<rect width="' + C2.w + '" height="' + C2.h + '" rx="8" fill="' + th.surface + '" stroke="' + th.line + '"/>';
@@ -24825,7 +24831,7 @@ function periodicRuntime(ROWS) {
     var B = C2.mode === "wide" ? { x: 376, y: 8, w: C2.w - 384, h: C2.h - 16 } : { x: 8, y: 190, w: C2.w - 16, h: C2.h - 210 };
     if (s.orbitalView === "boxes") h += boxesSvg(z, B, s, th);
     else if (s.orbitalView === "shells") h += shellsSvg(z, B, th, o.mode === "deck" && o.animate);
-    else if (s.orbitalView === "clouds") h += cloudsSvg(z, B, th, o, C2, at);
+    else if (s.orbitalView === "clouds") h += cloudsSvg(z, B, th, o, C2, at2);
     if (o.mode === "deck" && o.pinned === z) h += text(C2.mode === "wide" ? x0 : 8, C2.h - 7, "Pinned · Esc to let go", ' font-family="' + MONO + '" font-size="9" fill="' + th.accent + '"');
     return h;
   }
@@ -25050,18 +25056,18 @@ function periodicRuntime(ROWS) {
     });
     return cells;
   }
-  function projectCell(sub4, c, a, count, each2) {
+  function projectCell(sub4, c, a, count, each3) {
     var data = samples(sub4.n, sub4.l, c.m), pts = data.pts, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(0.42), sb = Math.sin(0.42);
     var R2 = Math.min(c.w, c.h) / 2 * 0.92 / data.r90, cx = c.x + c.w / 2, cy = c.y + c.h / 2;
     var n = Math.min(count || Infinity, pts.length / 4);
     for (var i = 0; i < n * 4; i += 4) {
       var x = pts[i], y = pts[i + 1], z = pts[i + 2];
       var x1 = x * ca - y * sa, y1 = x * sa + y * ca, y2 = y1 * cb - z * sb, z2 = y1 * sb + z * cb;
-      each2(cx + x1 * R2, cy - z2 * R2, clamp5(y2 / (data.r90 || 1), -1, 1), pts[i + 3]);
+      each3(cx + x1 * R2, cy - z2 * R2, clamp5(y2 / (data.r90 || 1), -1, 1), pts[i + 3]);
     }
   }
   var STILL = [900, 520, 340, 240];
-  function cloudsSvg(z, B, th, o, C2, at) {
+  function cloudsSvg(z, B, th, o, C2, at2) {
     var ch = cloudChoice(z, o.sub), s = ch.sel;
     var h = "", x = B.x;
     ch.valence.forEach(function(v) {
@@ -25075,10 +25081,10 @@ function periodicRuntime(ROWS) {
     var cells = cloudCells(s, A.w, A.h), k = 2 * s.l + 1, sz = k >= 5 ? 1.1 : 1.3;
     var paths = {};
     cells.forEach(function(c) {
-      var base3 = c.occ ? 1 : 0.16;
+      var base4 = c.occ ? 1 : 0.16;
       projectCell(s, c, 0.6, STILL[s.l], function(px, py, depth, sign) {
-        var bucket = Math.min(3, Math.floor((depth + 1) * 2)), key = (sign > 0 ? "p" : "n") + bucket + (base3 < 1 ? "e" : "");
-        var d = paths[key] || (paths[key] = { d: [], sign, op: base3 * (0.42 - 0.22 * (bucket / 2 - 0.75)) });
+        var bucket = Math.min(3, Math.floor((depth + 1) * 2)), key = (sign > 0 ? "p" : "n") + bucket + (base4 < 1 ? "e" : "");
+        var d = paths[key] || (paths[key] = { d: [], sign, op: base4 * (0.42 - 0.22 * (bucket / 2 - 0.75)) });
         d.d.push("M" + n111(A.x + px - sz / 2) + " " + n111(A.y + py - sz / 2) + "h" + sz + "v" + sz + "h-" + sz + "z");
       });
     });
@@ -25088,7 +25094,7 @@ function periodicRuntime(ROWS) {
       h += '<path d="' + p.d.join("") + '" fill="' + (p.sign > 0 ? th.pos : th.neg) + '" fill-opacity="' + n111(p.op * 100) / 100 + '"/>';
     });
     h += "</g>";
-    h += '<rect data-pt-cloud data-n="' + s.n + '" data-l="' + s.l + '" data-e="' + s.e + '" data-x="' + n111(at.x + A.x) + '" data-y="' + n111(at.y + A.y) + '" data-w="' + n111(A.w) + '" data-h="' + n111(A.h) + '" x="' + n111(A.x) + '" y="' + n111(A.y) + '" width="' + n111(A.w) + '" height="' + n111(A.h) + '" fill="none"/>';
+    h += '<rect data-pt-cloud data-n="' + s.n + '" data-l="' + s.l + '" data-e="' + s.e + '" data-x="' + n111(at2.x + A.x) + '" data-y="' + n111(at2.y + A.y) + '" data-w="' + n111(A.w) + '" data-h="' + n111(A.h) + '" x="' + n111(A.x) + '" y="' + n111(A.y) + '" width="' + n111(A.w) + '" height="' + n111(A.h) + '" fill="none"/>';
     cells.forEach(function(c) {
       var lab = ANG[s.l][c.m].lab, occ = c.occ === 2 ? " ↑↓" : c.occ === 1 ? " ↑" : "";
       h += '<text x="' + n111(A.x + c.x + c.w / 2) + '" y="' + n111(A.y + c.y + c.h + 10) + '" text-anchor="middle" font-family="' + MONO + '" font-size="10" fill="' + (c.occ ? th.fg : th.muted) + '">' + esc15(lab[0]) + (lab[1] ? '<tspan dy="2.5" font-size="7.5">' + esc15(lab[1]) + '</tspan><tspan dy="-2.5">' + esc15(occ) + "</tspan>" : esc15(occ)) + "</text>";
@@ -25269,9 +25275,9 @@ function periodicRuntime(ROWS) {
         ctx.clearRect(0, 0, A.w, A.h);
         var a = 0.6 + (reduce ? 0 : ((now || t0) - t0) / 1e3 * 0.35);
         cells.forEach(function(c) {
-          var base3 = c.occ ? 1 : 0.16;
+          var base4 = c.occ ? 1 : 0.16;
           projectCell(sub4, c, a, 0, function(px, py, depth, sign) {
-            ctx.globalAlpha = base3 * (0.42 - 0.22 * depth);
+            ctx.globalAlpha = base4 * (0.42 - 0.22 * depth);
             ctx.fillStyle = sign > 0 ? th.pos : th.neg;
             ctx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
           });
@@ -25766,9 +25772,9 @@ function harmonicsCore() {
   function parseExpr(src, form) {
     var s = String(src || "").replace(/−/g, "-").replace(/·|×/g, "*").replace(/π/g, "pi");
     var pos = 0;
-    function err(msg, at) {
+    function err(msg, at2) {
       var e = new Error(msg);
-      e.pos = at === void 0 ? pos : at;
+      e.pos = at2 === void 0 ? pos : at2;
       throw e;
     }
     function ws() {
@@ -25805,9 +25811,9 @@ function harmonicsCore() {
       });
       return r2;
     }
-    function basis(fm, l, m, at) {
-      if (!(l >= 0 && l <= 60)) err("ℓ has to be a whole number from 0 to 60", at);
-      if (Math.abs(m) > l) err("m has to lie between −ℓ and ℓ: |" + m + "| > " + l, at);
+    function basis(fm, l, m, at2) {
+      if (!(l >= 0 && l <= 60)) err("ℓ has to be a whole number from 0 to 60", at2);
+      if (Math.abs(m) > l) err("m has to lie between −ℓ and ℓ: |" + m + "| > " + l, at2);
       var r2 = lin([0, 0]);
       r2.t[fm + ":" + l + ":" + m] = [1, 0];
       return r2;
@@ -25836,7 +25842,7 @@ function harmonicsCore() {
     }
     function primary() {
       ws();
-      var at = pos, rest = s.slice(pos), m;
+      var at2 = pos, rest = s.slice(pos), m;
       if (m = /^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(rest)) {
         pos += m[0].length;
         return lin([parseFloat(m[0]), 0]);
@@ -25844,15 +25850,15 @@ function harmonicsCore() {
       if (s[pos] === "(") {
         pos++;
         var e = expr();
-        if (peek() !== ")") err("A ( is never closed", at);
+        if (peek() !== ")") err("A ( is never closed", at2);
         pos++;
         return e;
       }
       if (m = /^(sqrt|√)\s*/.exec(rest)) {
         pos += m[0].length;
         var a = peek() === "(" ? primary() : primary();
-        if (!isConst(a) || a.c[1]) err("√ takes a plain number", at);
-        if (a.c[0] < 0) err("√ of a negative number", at);
+        if (!isConst(a) || a.c[1]) err("√ takes a plain number", at2);
+        if (a.c[0] < 0) err("√ of a negative number", at2);
         return lin([Math.sqrt(a.c[0]), 0]);
       }
       if (/^pi\b/.test(rest)) {
@@ -25873,11 +25879,11 @@ function harmonicsCore() {
         ws();
         if (s[pos] !== ")") err("Write Y(ℓ, m)");
         pos++;
-        return basis(form === "real" ? "r" : "c", l, mm, at);
+        return basis(form === "real" ? "r" : "c", l, mm, at2);
       }
       if (m = /^Y\s*_\s*\{\s*(\d+)\s*,\s*([+-]?\d+)\s*\}/.exec(rest)) {
         pos += m[0].length;
-        return basis("r", +m[1], +m[2], at);
+        return basis("r", +m[1], +m[2], at2);
       }
       if (/^Y\s*_/.test(rest)) {
         pos = s.indexOf("_", pos) + 1;
@@ -25885,7 +25891,7 @@ function harmonicsCore() {
         ws();
         if (s[pos] !== "^") err("Write Y_ℓ^m, or Y_{ℓ,m} for a real one");
         pos++;
-        return basis("c", l2, braced2(), at);
+        return basis("c", l2, braced2(), at2);
       }
       if (m = /^[spdf][A-Za-z0-9_{}^()²³\-−]*/.exec(rest)) {
         for (var n = m[0].length; n > 0; n--) {
@@ -25893,20 +25899,20 @@ function harmonicsCore() {
           if (NAME_KEYS[key] && (n === m[0].length || !/[A-Za-z0-9]/.test(m[0][n]) || m[0][n - 1] === "}")) {
             if (m[0].slice(0, n).split("(").length !== m[0].slice(0, n).split(")").length) continue;
             pos += n;
-            return basis("r", NAME_KEYS[key].l, NAME_KEYS[key].m, at);
+            return basis("r", NAME_KEYS[key].l, NAME_KEYS[key].m, at2);
           }
         }
       }
       if (pos >= s.length) err("Something is missing at the end");
-      err("“" + (/^\S+/.exec(rest) || [rest])[0].slice(0, 12) + "” isn’t a harmonic or a number", at);
+      err("“" + (/^\S+/.exec(rest) || [rest])[0].slice(0, 12) + "” isn’t a harmonic or a number", at2);
     }
     function power() {
       var a = primary();
       if (peek() === "^") {
-        var at = pos;
+        var at2 = pos;
         pos++;
         var b = unary();
-        if (!isConst(a) || !isConst(b) || a.c[1] || b.c[1]) err("Only numbers can be raised to a power", at);
+        if (!isConst(a) || !isConst(b) || a.c[1] || b.c[1]) err("Only numbers can be raised to a power", at2);
         return lin([Math.pow(a.c[0], b.c[0]), 0]);
       }
       return a;
@@ -25926,18 +25932,18 @@ function harmonicsCore() {
     function term() {
       var a = unary();
       for (; ; ) {
-        var c = peek(), at = pos;
+        var c = peek(), at2 = pos;
         if (c === "*" || c === "/") pos++;
         else if (c === void 0 || c === "+" || c === "-" || c === ")" || c === ",") return a;
         var b = unary();
         if (c === "/") {
-          if (!isConst(b)) err("Dividing by a harmonic doesn’t give a harmonic", at);
+          if (!isConst(b)) err("Dividing by a harmonic doesn’t give a harmonic", at2);
           var d = b.c[0] * b.c[0] + b.c[1] * b.c[1];
-          if (!d) err("Division by zero", at);
+          if (!d) err("Division by zero", at2);
           a = scale(a, [b.c[0] / d, -b.c[1] / d]);
         } else if (isConst(a)) a = scale(b, a.c);
         else if (isConst(b)) a = scale(a, b.c);
-        else err("A product of two harmonics isn’t a sum of harmonics of one ℓ (it needs Clebsch–Gordan coefficients)", at);
+        else err("A product of two harmonics isn’t a sum of harmonics of one ℓ (it needs Clebsch–Gordan coefficients)", at2);
       }
     }
     function expr() {
@@ -26230,7 +26236,7 @@ function harmonicsCore() {
     var t = { form: s.form === "real" ? "real" : "complex", l: s.l | 0, m: s.m | 0, c: [1, 0] };
     return { C: fromTerms([t], conv), terms: [t], tex: basisTex(t), real: t.form === "real", single: t };
   }
-  function grid(nt, np, wrap) {
+  function grid2(nt, np, wrap) {
     var th = [], ph2 = [];
     for (var i = 0; i <= nt; i++) th.push(PI * i / nt);
     for (var j = 0; j < np + (wrap ? 0 : 1); j++) ph2.push(wrap ? 2 * PI * j / np : -PI + 2 * PI * j / np);
@@ -26365,7 +26371,7 @@ function harmonicsCore() {
     closedForm,
     nodes,
     functionOf,
-    grid,
+    grid: grid2,
     indices,
     values,
     radii,
@@ -26623,29 +26629,29 @@ function harmonicsRuntime(SH2) {
   function int7(v, lo, hi, dflt) {
     return Math.round(num10(v, lo, hi, dflt));
   }
-  function clean(o, base3) {
+  function clean(o, base4) {
     var s = {};
-    s.source = pick2(o.source, SOURCES, base3.source);
-    s.l = int7(o.l, 0, 60, base3.l);
-    s.m = int7(o.m, -s.l, s.l, Math.max(-s.l, Math.min(s.l, base3.m)));
-    s.form = pick2(o.form, FORMS, base3.form);
-    s.expr = typeof o.expr === "string" ? o.expr.slice(0, 2e3) : base3.expr;
-    var c = o.cap || {}, bc = base3.cap;
+    s.source = pick2(o.source, SOURCES, base4.source);
+    s.l = int7(o.l, 0, 60, base4.l);
+    s.m = int7(o.m, -s.l, s.l, Math.max(-s.l, Math.min(s.l, base4.m)));
+    s.form = pick2(o.form, FORMS, base4.form);
+    s.expr = typeof o.expr === "string" ? o.expr.slice(0, 2e3) : base4.expr;
+    var c = o.cap || {}, bc = base4.cap;
     s.cap = { theta: num10(c.theta, 0, 180, bc.theta), phi: num10(c.phi, -180, 360, bc.phi), radius: num10(c.radius, 1, 179, bc.radius), lmax: int7(c.lmax, 0, 60, bc.lmax) };
-    var k = o.sky || {}, bk = base3.sky;
+    var k = o.sky || {}, bk = base4.sky;
     s.sky = { seed: int7(k.seed, 1, 1e9, bk.seed), slope: num10(k.slope, 0, 6, bk.slope), lmax: int7(k.lmax, 2, 60, bk.lmax) };
-    s.part = pick2(o.part, PARTS, base3.part);
-    s.view = pick2(o.view, VIEWS, base3.view);
-    s.tableMax = int7(o.tableMax, 0, 5, base3.tableMax);
-    s.tableCell = pick2(o.tableCell, ["lobes", "sphere"], base3.tableCell);
-    s.projection = pick2(o.projection, ["mollweide", "plate"], base3.projection);
-    s.eastLeft = o.eastLeft === void 0 ? base3.eastLeft : !!o.eastLeft;
-    s.amplitude = num10(o.amplitude, 0.05, 0.6, base3.amplitude);
-    s.motion = pick2(o.motion, MOTIONS, base3.motion);
-    s.turn = num10(o.turn, -720, 720, base3.turn);
-    s.tilt = num10(o.tilt, -89, 89, base3.tilt);
-    s.nodes = o.nodes === void 0 ? base3.nodes : !!o.nodes;
-    s.axes = o.axes === void 0 ? base3.axes : !!o.axes;
+    s.part = pick2(o.part, PARTS, base4.part);
+    s.view = pick2(o.view, VIEWS, base4.view);
+    s.tableMax = int7(o.tableMax, 0, 5, base4.tableMax);
+    s.tableCell = pick2(o.tableCell, ["lobes", "sphere"], base4.tableCell);
+    s.projection = pick2(o.projection, ["mollweide", "plate"], base4.projection);
+    s.eastLeft = o.eastLeft === void 0 ? base4.eastLeft : !!o.eastLeft;
+    s.amplitude = num10(o.amplitude, 0.05, 0.6, base4.amplitude);
+    s.motion = pick2(o.motion, MOTIONS, base4.motion);
+    s.turn = num10(o.turn, -720, 720, base4.turn);
+    s.tilt = num10(o.tilt, -89, 89, base4.tilt);
+    s.nodes = o.nodes === void 0 ? base4.nodes : !!o.nodes;
+    s.axes = o.axes === void 0 ? base4.axes : !!o.axes;
     return s;
   }
   function normalize(el) {
@@ -26768,7 +26774,7 @@ function harmonicsRuntime(SH2) {
       var u = Math.abs(d[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1];
       var v = [d[1] * u[2] - d[2] * u[1], d[2] * u[0] - d[0] * u[2], d[0] * u[1] - d[1] * u[0]];
       u = [v[1] * d[2] - v[2] * d[1], v[2] * d[0] - v[0] * d[2], v[0] * d[1] - v[1] * d[0]];
-      var base3 = P2.length / 3;
+      var base4 = P2.length / 3;
       for (var i = 0; i <= seg; i++) {
         var a = 2 * PI * i / seg, ca = Math.cos(a), sa = Math.sin(a);
         var nx = u[0] * ca + v[0] * sa, ny = u[1] * ca + v[1] * sa, nz = u[2] * ca + v[2] * sa;
@@ -26782,7 +26788,7 @@ function harmonicsRuntime(SH2) {
         N3.push(nx * 0.9 + d[0] * 0.4, ny * 0.9 + d[1] * 0.4, nz * 0.9 + d[2] * 0.4);
       }
       for (i = 0; i < seg; i++) {
-        var a0 = base3 + 4 * i, a1 = base3 + 4 * (i + 1);
+        var a0 = base4 + 4 * i, a1 = base4 + 4 * (i + 1);
         I.push(a0, a1, a0 + 1, a1, a1 + 1, a0 + 1, a0 + 2, a1 + 2, a0 + 3, a1 + 2, a1 + 3, a0 + 3);
       }
     }
@@ -27079,22 +27085,22 @@ function harmonicsRuntime(SH2) {
     return t.replace(/\^\{?2\}?/g, "²").replace(/\^\{?3\}?/g, "³").replace(/-/g, "−").replace(/[{}]/g, "");
   }
   function drawName(ctx, x, y, form, l, m, size, color2) {
-    var base3, sub4, sup = "";
+    var base4, sub4, sup = "";
     var orb = form === "real" ? SH2.orbitalTex(l, m) : null;
     if (orb) {
-      base3 = orb[0];
+      base4 = orb[0];
       sub4 = uni(orb.slice(2));
     } else if (form === "real") {
-      base3 = "Y";
+      base4 = "Y";
       sub4 = l + "," + String(m).replace("-", "−");
     } else {
-      base3 = "Y";
+      base4 = "Y";
       sub4 = String(l);
       sup = String(m).replace("-", "−");
     }
     var big = "italic " + size.toFixed(1) + "px " + SERIF2, small = (orb ? "italic " : "") + (size * 0.68).toFixed(1) + "px " + SERIF2;
     ctx.font = big;
-    var bw = ctx.measureText(base3).width;
+    var bw = ctx.measureText(base4).width;
     ctx.font = small;
     var sw = Math.max(ctx.measureText(sub4).width, ctx.measureText(sup).width);
     var x0 = x - (bw + sw + 1) / 2;
@@ -27102,7 +27108,7 @@ function harmonicsRuntime(SH2) {
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
     ctx.font = big;
-    ctx.fillText(base3, x0, y + size * 0.3);
+    ctx.fillText(base4, x0, y + size * 0.3);
     ctx.font = small;
     ctx.fillText(sub4, x0 + bw + 1, y + size * 0.52);
     if (sup) ctx.fillText(sup, x0 + bw + 1, y - size * 0.12);
@@ -27822,14 +27828,14 @@ function pollModel(el = {}) {
     };
   }
   if (el.kind === "words") {
-    const each2 = Math.round(Number(el.maxAnswers));
+    const each3 = Math.round(Number(el.maxAnswers));
     return {
       ...common,
       kind: "words",
       options: [],
       multiple: false,
       correct: [],
-      maxAnswers: each2 >= 1 && each2 <= MAX_WORD_ANSWERS ? each2 : 3,
+      maxAnswers: each3 >= 1 && each3 <= MAX_WORD_ANSWERS ? each3 : 3,
       moderate: el.moderate !== false
     };
   }
@@ -27949,6 +27955,16 @@ function pollStepMarkers(slide, live) {
 function pollMarkup(poll, view) {
   const esc15 = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const v = view || {};
+  const w = (k, en) => v.wording && v.wording[k] || en;
+  const pl = (k, n, one, other) => {
+    let form = n === 1 ? "one" : "other";
+    try {
+      form = new Intl.PluralRules(v.wording && v.wording._lang || "en").select(n);
+    } catch (e) {
+    }
+    return v.wording && (v.wording[k + "." + form] || v.wording[k + ".other"]) || (n === 1 ? one : other);
+  };
+  const fill = (text, parts2) => text.replace(/\{(\w+)\}/g, (all, name50) => name50 in parts2 ? parts2[name50] : all);
   const state = v.state || "static";
   const numeric = poll.kind === "number";
   const rated = poll.kind === "rating";
@@ -27995,23 +28011,23 @@ function pollMarkup(poll, view) {
     const share = counting ? Math.round(100 * (v.counts[i] || 0) / total) : 0;
     const dim = state === "revealed" && marked && !right || winner >= 0 && winner !== i ? "opacity:0.5;" : "";
     const to = poll.goTo && poll.goTo[i] ? ' data-go="' + esc15(poll.goTo[i]) + '"' : "";
-    return '<div class="pp-poll-option"' + (right ? " data-correct" : "") + (winner === i ? " data-winner" : "") + to + ' style="position:relative;display:flex;align-items:center;gap:0.6em;padding:0.3em 0.55em;border:2px solid ' + (right ? good : winner === i ? accent : line) + ";border-radius:0.45em;overflow:hidden;" + (to ? "cursor:pointer;" : "") + dim + '">' + (counting ? '<i style="position:absolute;left:0;top:0;bottom:0;width:' + share + "%;background:color-mix(in srgb, " + (right ? good : accent) + ' 30%, transparent)"></i>' : "") + '<b style="position:relative;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;border:2px solid ' + (right ? good : accent) + ';font-size:0.68em;line-height:1">' + (right ? "✓" : "ABCDEFGHIJ".charAt(i)) + '</b><span style="position:relative;flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.25">' + esc15(text) + "</span>" + (counting ? '<span class="pp-poll-share" style="position:relative;flex:none;font-weight:700;font-variant-numeric:tabular-nums">' + share + "%</span>" : "") + (to ? '<span class="pp-poll-arrow" aria-hidden="true" style="position:relative;flex:none;font-weight:700;color:' + accent + '">' + (winner === i ? "Next →" : "→") + "</span>" : "") + "</div>";
+    return '<div class="pp-poll-option"' + (right ? " data-correct" : "") + (winner === i ? " data-winner" : "") + to + ' style="position:relative;display:flex;align-items:center;gap:0.6em;padding:0.3em 0.55em;border:2px solid ' + (right ? good : winner === i ? accent : line) + ";border-radius:0.45em;overflow:hidden;" + (to ? "cursor:pointer;" : "") + dim + '">' + (counting ? '<i style="position:absolute;left:0;top:0;bottom:0;width:' + share + "%;background:color-mix(in srgb, " + (right ? good : accent) + ' 30%, transparent)"></i>' : "") + '<b style="position:relative;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;border:2px solid ' + (right ? good : accent) + ';font-size:0.68em;line-height:1">' + (right ? "✓" : "ABCDEFGHIJ".charAt(i)) + '</b><span style="position:relative;flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.25">' + esc15(text) + "</span>" + (counting ? '<span class="pp-poll-share" style="position:relative;flex:none;font-weight:700;font-variant-numeric:tabular-nums">' + share + "%</span>" : "") + (to ? '<span class="pp-poll-arrow" aria-hidden="true" style="position:relative;flex:none;font-weight:700;color:' + accent + '">' + (winner === i ? w("poll.next", "Next →") : "→") + "</span>" : "") + "</div>";
   }).join("");
   const chart = () => {
     const stats = v.stats;
     const drawn = !!stats && (shown || state === "editor");
     if (!drawn && !running && state !== "editor") {
-      const text = marked ? "Answer: " + amount(poll.answer) : "Answer with a number from " + amount(poll.min) + " to " + amount(poll.max);
+      const text = marked ? fill(w("poll.answer", "Answer: {answer}"), { answer: amount(poll.answer) }) : fill(w("poll.answerRange", "Answer with a number from {min} to {max}"), { min: amount(poll.min), max: amount(poll.max) });
       return '<div class="pp-poll-range" style="padding:0.6em 0.7em;border:2px solid ' + (marked ? good : line) + ';border-radius:0.45em;text-align:left">' + esc15(text) + "</div>";
     }
     const bins = drawn ? stats.bins : [];
     const lo = bins.length ? bins[0].from : poll.min;
     const hi = bins.length ? bins[bins.length - 1].to : poll.max;
-    const at = (n) => Math.max(0, Math.min(100, 100 * (n - lo) / (hi - lo || 1)));
+    const at2 = (n) => Math.max(0, Math.min(100, 100 * (n - lo) / (hi - lo || 1)));
     const tallest = Math.max(1, ...bins.map((b) => b.count));
-    const bars = bins.map((b) => '<i class="pp-poll-bin" data-count="' + b.count + '" style="position:absolute;bottom:0;left:calc(' + at(b.from) + "% + 1px);width:calc(" + (at(b.to) - at(b.from)) + "% - 2px);height:" + Math.round(84 * b.count / tallest) + "%;background:color-mix(in srgb, " + accent + " 60%, transparent);border-radius:0.2em 0.2em 0 0" + (v.sample ? ";opacity:0.45" : "") + '"></i>').join("");
-    const middle = !drawn ? '<span style="position:absolute;left:0;right:0;top:35%;text-align:center;font-size:0.8em;opacity:0.6">' + (poll.showResults === "closed" && state === "open" ? "Answers show when voting closes" : "") + "</span>" : "";
-    const right = marked ? at(poll.answer) : 0;
+    const bars = bins.map((b) => '<i class="pp-poll-bin" data-count="' + b.count + '" style="position:absolute;bottom:0;left:calc(' + at2(b.from) + "% + 1px);width:calc(" + (at2(b.to) - at2(b.from)) + "% - 2px);height:" + Math.round(84 * b.count / tallest) + "%;background:color-mix(in srgb, " + accent + " 60%, transparent);border-radius:0.2em 0.2em 0 0" + (v.sample ? ";opacity:0.45" : "") + '"></i>').join("");
+    const middle = !drawn ? '<span style="position:absolute;left:0;right:0;top:35%;text-align:center;font-size:0.8em;opacity:0.6">' + (poll.showResults === "closed" && state === "open" ? esc15(w("poll.answersWhenClosed", "Answers show when voting closes")) : "") + "</span>" : "";
+    const right = marked ? at2(poll.answer) : 0;
     const mark = marked ? '<span data-correct style="position:absolute;top:0;bottom:0;left:' + right + "%;border-left:3px solid " + good + '"><b style="position:absolute;top:0;' + (right > 70 ? "right:0.45em" : "left:0.3em") + ";white-space:nowrap;color:" + good + ';font-size:0.75em;line-height:1.2">✓ ' + esc15(amount(poll.answer)) + "</b></span>" : "";
     return '<div class="pp-poll-chart" style="position:relative;flex:1;min-height:3em;border-bottom:2px solid ' + line + '">' + bars + middle + mark + '</div><div class="pp-poll-axis" style="display:flex;justify-content:space-between;font-size:0.6em;line-height:1.2;opacity:0.7"><span>' + esc15(amount(poll.min)) + "</span><span>" + esc15(amount(poll.max)) + "</span></div>";
   };
@@ -28029,17 +28045,17 @@ function pollMarkup(poll, view) {
     const counts = points.map((n) => given ? given.filter((x) => x === n).length : 0);
     const tallest = Math.max(1, ...counts);
     const columns = points.map((n, i) => '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:0.2em"><div style="position:relative;flex:1;border-bottom:2px solid ' + line + '"><i class="pp-poll-bin" data-count="' + counts[i] + '" style="position:absolute;bottom:0;left:6%;width:88%;height:' + Math.round(92 * counts[i] / tallest) + "%;background:color-mix(in srgb, " + accent + " 60%, transparent);border-radius:0.2em 0.2em 0 0" + (v.sample ? ";opacity:0.45" : "") + '"></i></div><b style="font-size:0.7em;line-height:1.2;text-align:center">' + n + "</b></div>").join("");
-    return '<div class="pp-poll-chart" style="position:relative;flex:1;min-height:3.5em;display:flex;gap:0.35em">' + columns + (held ? note("Answers show when voting closes") : "") + "</div>" + ends;
+    return '<div class="pp-poll-chart" style="position:relative;flex:1;min-height:3.5em;display:flex;gap:0.35em">' + columns + (held ? note(w("poll.answersWhenClosed", "Answers show when voting closes")) : "") + "</div>" + ends;
   };
   const cloud = () => {
     const list = v.words && (shown || state === "editor") ? v.words.slice(0, 60) : [];
-    if (!list.length && !running && state !== "editor") return instead("Answer with a word or short phrase");
-    const top = Math.max(1, ...list.map((w) => w.count));
-    const sizes = list.map((w) => top === 1 ? 1.4 : 0.9 + 1.7 * (Math.sqrt(w.count) - 1) / (Math.sqrt(top) - 1));
+    if (!list.length && !running && state !== "editor") return instead(w("poll.answerWords", "Answer with a word or short phrase"));
+    const top = Math.max(1, ...list.map((w2) => w2.count));
+    const sizes = list.map((w2) => top === 1 ? 1.4 : 0.9 + 1.7 * (Math.sqrt(w2.count) - 1) / (Math.sqrt(top) - 1));
     const box = v.box || [800, 340];
     const width = box[0] - (v.join ? Math.min(box[0] * 0.3, 9.5 * size) + 1.1 * size : 0);
     const height = Math.max(3 * size, box[1] - 5 * size);
-    const area = list.reduce((sum, w, i) => sum + (w.word.length * 0.58 + 0.7) * sizes[i] * size * (1.25 * sizes[i] * size), 0);
+    const area = list.reduce((sum, w2, i) => sum + (w2.word.length * 0.58 + 0.7) * sizes[i] * size * (1.25 * sizes[i] * size), 0);
     const scale = Math.min(1, Math.sqrt(0.75 * width * height / Math.max(1, area)));
     const colors = [accent, "inherit", good, "color-mix(in srgb, " + accent + " 55%, currentColor)"];
     const mix = (text) => {
@@ -28047,26 +28063,26 @@ function pollMarkup(poll, view) {
       for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) % 100003;
       return h;
     };
-    const spans = list.map((w, i) => ({ w, em: Math.min(sizes[i] * scale, width / Math.max(1, w.word.length * 0.62 * size)), key: mix(w.word) })).sort((a, b) => a.key - b.key).map((x) => '<span class="pp-poll-word" data-count="' + x.w.count + '" style="font-size:' + Math.round(x.em * 100) / 100 + "em;font-weight:700;line-height:1.2;max-width:100%;overflow-wrap:anywhere;color:" + colors[x.key % colors.length] + (v.sample ? ";opacity:0.45" : "") + '">' + esc15(x.w.word) + "</span>").join("");
-    const empty = !list.length ? note(held ? "Words show when voting closes" : "Waiting for words") : "";
+    const spans = list.map((w2, i) => ({ w: w2, em: Math.min(sizes[i] * scale, width / Math.max(1, w2.word.length * 0.62 * size)), key: mix(w2.word) })).sort((a, b) => a.key - b.key).map((x) => '<span class="pp-poll-word" data-count="' + x.w.count + '" style="font-size:' + Math.round(x.em * 100) / 100 + "em;font-weight:700;line-height:1.2;max-width:100%;overflow-wrap:anywhere;color:" + colors[x.key % colors.length] + (v.sample ? ";opacity:0.45" : "") + '">' + esc15(x.w.word) + "</span>").join("");
+    const empty = !list.length ? note(held ? w("poll.wordsWhenClosed", "Words show when voting closes") : w("poll.waitingForWords", "Waiting for words")) : "";
     return '<div class="pp-poll-cloud" style="position:relative;flex:1;min-height:3.5em;overflow:hidden;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:baseline;column-gap:0.7em;row-gap:0.1em;text-align:center">' + spans + empty + "</div>";
   };
   const asks = () => {
     const list = v.questions || [];
-    if (!list.length && !running && state !== "editor") return instead("Ask questions from your phone during Live Present");
+    if (!list.length && !running && state !== "editor") return instead(w("poll.askFromPhone", "Ask questions from your phone during Live Present"));
     const box = v.box || [800, 340];
     const fits = Math.max(1, Math.floor((box[1] - 4.4 * size) / (2 * size)));
     const items = list.slice(0, fits).map((q) => '<li class="pp-qa-item" style="display:flex;align-items:baseline;gap:0.6em;margin:0;padding:0.2em 0.55em;border:2px solid ' + line + ";border-radius:0.45em;text-align:left" + (v.sample ? ";opacity:0.45" : "") + '"><b style="flex:none;min-width:2.4em;font-size:0.75em;color:' + accent + ';font-variant-numeric:tabular-nums">▲ ' + (q.votes || 0) + '</b><span style="flex:1;min-width:0;font-size:0.82em;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere">' + esc15(q.text) + "</span></li>").join("");
-    const more = list.length > fits ? '<div class="pp-qa-more" style="font-size:0.65em;opacity:0.7;text-align:left">+ ' + (list.length - fits) + " more</div>" : "";
-    return '<div class="pp-qa" style="position:relative;flex:1;min-height:3em;overflow:hidden;display:flex;flex-direction:column;gap:0.3em"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.3em">' + items + "</ul>" + more + (list.length ? "" : note("Questions show here as they come in")) + "</div>";
+    const more = list.length > fits ? '<div class="pp-qa-more" style="font-size:0.65em;opacity:0.7;text-align:left">' + esc15(fill(w("poll.more", "+ {n} more"), { n: list.length - fits })) + "</div>" : "";
+    return '<div class="pp-qa" style="position:relative;flex:1;min-height:3em;overflow:hidden;display:flex;flex-direction:column;gap:0.3em"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.3em">' + items + "</ul>" + more + (list.length ? "" : note(w("poll.questionsComing", "Questions show here as they come in"))) + "</div>";
   };
   const cash = (n) => (poll.prefix || "") + Number(n).toLocaleString("en-US", { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }) + (poll.suffix || "");
   const market = () => {
     const m = v.market || {};
-    if (!v.market && !running && state !== "editor") return instead("A market game: the audience buys and sells on their phones in Live Present");
+    if (!v.market && !running && state !== "editor") return instead(w("poll.marketGame", "A market game: the audience buys and sells on their phones in Live Present"));
     if (state === "open") {
       const orders = v.voters || 0;
-      return '<div class="pp-market-open" style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:left;gap:0.3em"><div style="font-size:2.2em;font-weight:800;line-height:1.1">' + orders + (orders === 1 ? " order in" : " orders in") + '</div><div style="font-size:0.8em;opacity:0.75">' + (m.buyers || 0) + " buyers · " + (m.sellers || 0) + ' sellers</div><div style="font-size:0.8em">Buyers offer a price; sellers ask one.</div></div>';
+      return '<div class="pp-market-open" style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:left;gap:0.3em"><div style="font-size:2.2em;font-weight:800;line-height:1.1">' + esc15(fill(pl("poll.orders", orders, "{n} order in", "{n} orders in"), { n: orders })) + '</div><div style="font-size:0.8em;opacity:0.75">' + esc15(fill(w("poll.buyersSellers", "{buyers} buyers · {sellers} sellers"), { buyers: m.buyers || 0, sellers: m.sellers || 0 })) + '</div><div style="font-size:0.8em">' + esc15(w("poll.marketHow", "Buyers offer a price; sellers ask one.")) + "</div></div>";
     }
     const down = (list) => (list || []).slice().sort((a, b) => b - a);
     const up = (list) => (list || []).slice().sort((a, b) => a - b);
@@ -28083,55 +28099,57 @@ function pollMarkup(poll, view) {
     const supply = "#e8590c";
     const price = typeof m.price === "number" ? m.price : null;
     const eq = revealed && typeof m.eqPrice === "number" ? m.eqPrice : null;
-    const axis = '<g stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" fill="none"><path d="M' + left + " " + top + "V" + (H2 - bottom) + "H" + (W3 - right) + '"/></g><g fill="currentColor" fill-opacity="0.7" font-size="13"><text x="' + (left - 6) + '" y="' + (y(poll.max) + 10) + '" text-anchor="end">' + esc15(amount(poll.max)) + '</text><text x="' + (left - 6) + '" y="' + y(poll.min) + '" text-anchor="end">' + esc15(amount(poll.min)) + '</text><text x="' + x(n) + '" y="' + (H2 - 8) + '" text-anchor="end">' + n + " units</text></g>";
-    const key = '<div class="pp-market-key" style="display:flex;flex-wrap:wrap;gap:1em;font-size:0.6em;line-height:1.3;text-align:left"><span style="color:' + demand + ';font-weight:700">Demand (bids)</span><span style="color:' + supply + ';font-weight:700">Supply (asks)</span>' + (revealed ? '<span style="opacity:0.75">Dashed: true values and costs</span>' : "") + "</div>";
-    return '<div class="pp-market" style="flex:1;min-height:5em;display:flex;flex-direction:column;gap:0.2em' + (v.sample ? ";opacity:0.55" : "") + '"><svg viewBox="0 0 ' + W3 + " " + H2 + '" preserveAspectRatio="xMidYMid meet" style="flex:1;min-height:0;width:100%" role="img" aria-label="Supply and demand">' + axis + step(values, demand, true) + step(costs, supply, true) + step(bids, demand) + step(asks2, supply) + level2(price, "currentColor", "Price " + cash(price || 0), !(eq > price)) + level2(eq, "#1f9d63", "Equilibrium " + cash(eq || 0), price !== null && eq > price) + "</svg>" + key + "</div>";
+    const axis = '<g stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" fill="none"><path d="M' + left + " " + top + "V" + (H2 - bottom) + "H" + (W3 - right) + '"/></g><g fill="currentColor" fill-opacity="0.7" font-size="13"><text x="' + (left - 6) + '" y="' + (y(poll.max) + 10) + '" text-anchor="end">' + esc15(amount(poll.max)) + '</text><text x="' + (left - 6) + '" y="' + y(poll.min) + '" text-anchor="end">' + esc15(amount(poll.min)) + '</text><text x="' + x(n) + '" y="' + (H2 - 8) + '" text-anchor="end">' + esc15(fill(w("poll.units", "{n} units"), { n })) + "</text></g>";
+    const key = '<div class="pp-market-key" style="display:flex;flex-wrap:wrap;gap:1em;font-size:0.6em;line-height:1.3;text-align:left"><span style="color:' + demand + ';font-weight:700">' + esc15(w("poll.demand", "Demand (bids)")) + '</span><span style="color:' + supply + ';font-weight:700">' + esc15(w("poll.supply", "Supply (asks)")) + "</span>" + (revealed ? '<span style="opacity:0.75">' + esc15(w("poll.dashed", "Dashed: true values and costs")) + "</span>" : "") + "</div>";
+    return '<div class="pp-market" style="flex:1;min-height:5em;display:flex;flex-direction:column;gap:0.2em' + (v.sample ? ";opacity:0.55" : "") + '"><svg viewBox="0 0 ' + W3 + " " + H2 + '" preserveAspectRatio="xMidYMid meet" style="flex:1;min-height:0;width:100%" role="img" aria-label="' + esc15(w("poll.supplyDemand", "Supply and demand")) + '">' + axis + step(values, demand, true) + step(costs, supply, true) + step(bids, demand) + step(asks2, supply) + level2(price, "currentColor", fill(w("poll.priceLine", "Price {price}"), { price: cash(price || 0) }), !(eq > price)) + level2(eq, "#1f9d63", fill(w("poll.equilibrium", "Equilibrium {price}"), { price: cash(eq || 0) }), price !== null && eq > price) + "</svg>" + key + "</div>";
   };
-  const answers = v.voters == null ? "" : v.voters + (v.voters === 1 ? " answer" : " answers");
-  const average = rated && shown && v.values && v.values.length ? "average " + (v.values.reduce((a, b) => a + b, 0) / v.values.length).toFixed(1) : "";
-  const waiting = (worded || asking) && v.pending ? v.pending + " waiting for approval" : "";
+  const answers = v.voters == null ? "" : fill(pl("poll.answers", v.voters, "{n} answer", "{n} answers"), { n: v.voters });
+  const average = rated && shown && v.values && v.values.length ? fill(w("poll.average", "average {average}"), { average: (v.values.reduce((a, b) => a + b, 0) / v.values.length).toFixed(1) }) : "";
+  const waiting = (worded || asking) && v.pending ? fill(w("poll.waiting", "{n} waiting for approval"), { n: v.pending }) : "";
   const trades = () => {
     const m = v.market || {};
-    const count = (n) => n + (n === 1 ? " trade" : " trades");
+    const count = (n) => fill(pl("poll.trades", n, "{n} trade", "{n} trades"), { n });
     if (state === "revealed" && typeof m.eqTrades === "number") {
-      return [count(m.trades || 0) + " of " + m.eqTrades + " possible", typeof m.efficiency === "number" ? Math.round(100 * m.efficiency) + "% of the possible gains" : ""];
+      return [fill(pl("poll.tradesOf", m.trades || 0, "{n} trade of {possible} possible", "{n} trades of {possible} possible"), { n: m.trades || 0, possible: m.eqTrades }), typeof m.efficiency === "number" ? fill(w("poll.gains", "{percent}% of the possible gains"), { percent: Math.round(100 * m.efficiency) }) : ""];
     }
-    return [typeof m.price === "number" ? "price " + cash(m.price) : "no price: no bid met an ask", count(m.trades || 0)];
+    return [typeof m.price === "number" ? fill(w("poll.price", "price {price}"), { price: cash(m.price) }) : w("poll.noPrice", "no price: no bid met an ask"), count(m.trades || 0)];
   };
-  const median = numeric && v.stats && v.stats.median !== null && shown ? "median " + amount(v.stats.median) : "";
-  const word = (name50, color2) => '<span class="pp-poll-' + name50 + '" style="color:' + color2 + '">' + name50 + "</span>";
+  const median = numeric && v.stats && v.stats.median !== null && shown ? fill(w("poll.median", "median {median}"), { median: amount(v.stats.median) }) : "";
+  const word = (name50, color2, label) => '<span class="pp-poll-' + name50 + '" style="color:' + color2 + '">' + esc15(label) + "</span>";
+  const opened = (sentence, label) => fill(esc15(sentence), { state: word("open", good, label) });
+  const closed = (sentence, label) => fill(esc15(sentence), { state: word("closed", "#e5484d", label) });
   let lead = "";
   let parts = [];
   if (asking) {
-    parts = state === "editor" ? ["Questions show here in Live Present", poll.moderate ? "once you approve them" : ""] : [waiting];
+    parts = state === "editor" ? [w("poll.questionsLive", "Questions show here in Live Present"), poll.moderate ? w("poll.onceApproved", "once you approve them") : ""] : [waiting];
   } else if (traded && state !== "static") {
-    if (state === "open") lead = "Market " + word("open", good);
+    if (state === "open") lead = opened(w("poll.marketOpen", "Market {state}"), w("poll.marketOpenWord", "open"));
     else if (state === "closed") {
-      lead = "Market " + word("closed", "#e5484d");
+      lead = closed(w("poll.marketClosed", "Market {state}"), w("poll.marketClosedWord", "closed"));
       parts = trades();
     } else if (state === "revealed") parts = trades();
-    else parts = ["Orders show here in Live Present"];
+    else parts = [w("poll.ordersLive", "Orders show here in Live Present")];
   } else if (state === "open") {
-    lead = "Voting is " + word("open", good);
-    parts = [poll.goTo ? "the winner shows next" : "", poll.multiple ? "pick all that apply" : "", answers, median, average, waiting];
+    lead = opened(w("poll.votingOpen", "Voting is {state}"), w("poll.votingOpenWord", "open"));
+    parts = [poll.goTo ? w("poll.winnerNext", "the winner shows next") : "", poll.multiple ? w("poll.pickAll", "pick all that apply") : "", answers, median, average, waiting];
   } else if (state === "closed") {
-    lead = "Voting " + word("closed", "#e5484d");
+    lead = closed(w("poll.votingClosed", "Voting {state}"), w("poll.votingClosedWord", "closed"));
     parts = [answers, median, average, waiting];
-  } else if (state === "revealed") parts = [numeric && v.join && marked ? "Answer: " + amount(poll.answer) : "", answers, median, average, waiting];
-  else if (state === "editor" && worded) parts = ["Words show here in Live Present", poll.moderate ? "once you approve them" : ""];
-  else if (state === "editor" && rated) parts = ["Ratings show here in Live Present"];
-  else if (state === "editor") parts = [poll.goTo ? "The winning answer’s slide shows next" : "Votes show here in Live Present", poll.multiple ? "several answers allowed" : "", numeric ? "from " + amount(poll.min) + " to " + amount(poll.max) : ""];
-  else if (poll.goTo && state === "static" && !v.viewerUrl) parts = ["Click an answer to go to its slide"];
+  } else if (state === "revealed") parts = [numeric && v.join && marked ? fill(w("poll.answer", "Answer: {answer}"), { answer: amount(poll.answer) }) : "", answers, median, average, waiting];
+  else if (state === "editor" && worded) parts = [w("poll.wordsLive", "Words show here in Live Present"), poll.moderate ? w("poll.onceApproved", "once you approve them") : ""];
+  else if (state === "editor" && rated) parts = [w("poll.ratingsLive", "Ratings show here in Live Present")];
+  else if (state === "editor") parts = [poll.goTo ? w("poll.winnerSlideNext", "The winning answer’s slide shows next") : w("poll.votesLive", "Votes show here in Live Present"), poll.multiple ? w("poll.severalAllowed", "several answers allowed") : "", numeric ? fill(w("poll.fromTo", "from {min} to {max}"), { min: amount(poll.min), max: amount(poll.max) }) : ""];
+  else if (poll.goTo && state === "static" && !v.viewerUrl) parts = [w("poll.clickToGo", "Click an answer to go to its slide")];
   const status = [lead].concat(parts.map(esc15)).filter(Boolean).join(" · ");
-  const link = v.viewerUrl ? 'Answer on your phone: <a href="' + esc15(v.viewerUrl) + '" target="_blank" rel="noopener" style="color:inherit">' + esc15(v.viewerUrl.replace(/^https?:\/\//, "")) + "</a>" : "";
-  const join = v.join ? '<div class="pp-poll-join" style="flex:none;width:30%;max-width:9.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.3em;text-align:center">' + (v.join.qr ? '<div style="width:100%;aspect-ratio:1;background:#fff;border-radius:0.35em;overflow:hidden">' + v.join.qr + "</div>" : "") + '<div style="font-size:0.55em;line-height:1.3;opacity:0.75;overflow-wrap:anywhere">Scan, or go to<br>' + esc15(v.join.shown) + '</div><div style="font:700 1.15em/1 ui-monospace,Menlo,monospace;letter-spacing:0.12em;text-transform:uppercase">' + esc15(v.join.code) + "</div></div>" : "";
+  const link = v.viewerUrl ? fill(esc15(w("poll.answerOnPhone", "Answer on your phone: {link}")), { link: '<a href="' + esc15(v.viewerUrl) + '" target="_blank" rel="noopener" style="color:inherit">' + esc15(v.viewerUrl.replace(/^https?:\/\//, "")) + "</a>" }) : "";
+  const join = v.join ? '<div class="pp-poll-join" style="flex:none;width:30%;max-width:9.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.3em;text-align:center">' + (v.join.qr ? '<div style="width:100%;aspect-ratio:1;background:#fff;border-radius:0.35em;overflow:hidden">' + v.join.qr + "</div>" : "") + '<div style="font-size:0.55em;line-height:1.3;opacity:0.75;overflow-wrap:anywhere">' + esc15(w("poll.scanOrGo", "Scan, or go to")) + "<br>" + esc15(v.join.shown) + '</div><div style="font:700 1.15em/1 ui-monospace,Menlo,monospace;letter-spacing:0.12em;text-transform:uppercase">' + esc15(v.join.code) + "</div></div>" : "";
   return '<div class="pp-poll" data-state="' + state + '" style="box-sizing:border-box;width:100%;height:100%;display:flex;gap:1.1em;font-size:' + size + "px;color:" + (poll.textColor || "var(--px-text, inherit)") + '"><div style="flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:0.45em"><div class="pp-poll-question" style="font-weight:800;font-size:1.28em;line-height:1.2;text-align:left;overflow-wrap:anywhere">' + esc15(poll.question) + "</div>" + (numeric ? chart() : rated ? ratings() : worded ? cloud() : asking ? asks() : traded ? market() : '<div style="display:grid;grid-template-columns:' + (poll.options.length > 5 ? "1fr 1fr" : "1fr") + ';gap:0.35em">' + rows + "</div>") + (status || link ? '<div class="pp-poll-status" style="font-size:0.62em;line-height:1.4;text-align:left;color:color-mix(in srgb, currentColor 75%, transparent)">' + [status, link].filter(Boolean).join(" · ") + "</div>" : "") + "</div>" + join + "</div>";
 }
-function pollDeckHtml(el, live) {
+function pollDeckHtml(el, live, wording) {
   const model = pollModel(el);
   const box = pollBox(el);
-  if (live?.viewer) return pollMarkup({ ...model, correct: [], answer: null, goTo: void 0 }, { state: "static", viewerUrl: live.joinUrl, box });
-  return pollMarkup(model, { ...live?.join ? { state: "open", join: live.join } : { state: "static" }, box });
+  if (live?.viewer) return pollMarkup({ ...model, correct: [], answer: null, goTo: void 0 }, { state: "static", viewerUrl: live.joinUrl, box, ...wording && { wording } });
+  return pollMarkup(model, { ...live?.join ? { state: "open", join: live.join } : { state: "static" }, box, ...wording && { wording } });
 }
 function pollRuntime(win, config, markup, stats, rows) {
   const doc = win.document;
@@ -28171,15 +28189,16 @@ function pollRuntime(win, config, markup, stats, rows) {
       pending: kind === "qa" ? asked.pending : r.pending,
       market: kind === "market" && results.has(poll.id) ? r : null,
       join: config.join,
-      box: poll.box
+      box: poll.box,
+      wording: config.words
     });
   };
   const jump = (id) => {
     const slide = id && Array.prototype.find.call(doc.querySelectorAll("section[data-slide-id]"), (s) => s.getAttribute("data-slide-id") === id);
     if (!slide) return;
     win.setTimeout(() => {
-      const at = Reveal2.getIndices(slide);
-      Reveal2.slide(at.h, at.v);
+      const at2 = Reveal2.getIndices(slide);
+      Reveal2.slide(at2.h, at2.v);
     }, 0);
   };
   doc.addEventListener("click", (e) => {
@@ -28212,7 +28231,7 @@ function pollRuntime(win, config, markup, stats, rows) {
       const row = { version: "live-" + version };
       for (const key in line.fields) row[key] = columns[line.fields[key]];
       row.total = row.x.length;
-      if (!r || !r.voters) row.note = "Waiting for answers";
+      if (!r || !r.voters) row.note = config.words && config.words["poll.waitingForAnswers"] || "Waiting for answers";
       data[line.id] = row;
     }
     return data;
@@ -28268,11 +28287,12 @@ function pollRuntime(win, config, markup, stats, rows) {
   if (Reveal2.isReady()) update();
   else Reveal2.on("ready", update);
 }
-function pollDeckScript(presentation, live, graphs = []) {
+function pollDeckScript(presentation, live, graphs = [], words) {
   if (live?.viewer) return "";
   const polls = (presentation?.slides || []).flatMap((slide) => (slide.elements || []).filter((el) => el.type === "poll")).map((el) => ({ id: pollId(el), model: pollModel(el), box: pollBox(el), ...pollSteps(el, live?.join ? "presenter" : null) })).filter((p) => live?.join || p.revealAt || p.model.goTo);
   if (!polls.length) return "";
-  const config = JSON.stringify({ join: live?.join || null, polls, ...live?.join && graphs.length && { graphs } }).replace(/</g, "\\u003c");
+  const pollWords = words && Object.fromEntries(Object.entries(words).filter(([k]) => k.startsWith("poll.") || k === "_lang"));
+  const config = JSON.stringify({ join: live?.join || null, polls, ...live?.join && graphs.length && { graphs }, ...pollWords && { words: pollWords } }).replace(/</g, "\\u003c");
   const code2 = `;(${pollRuntime.toString()})(window, ${config}, ${pollMarkup.toString()}, ${pollStats.toString()}, ${pollRows.toString()});`;
   return `
     ${code2.replace(/<\/(script)/gi, "<\\/$1")}
@@ -28353,6 +28373,1828 @@ function pollGraphs(presentation) {
   return out;
 }
 
+// client/src/i18n/locales/en/viewer.json
+var viewer_default = {
+  deck: {
+    untitled: "Presentation",
+    references: "References"
+  },
+  controls: {
+    fullscreen: "Fullscreen",
+    fullscreenTitle: "Enter fullscreen (F)",
+    overview: "Overview",
+    overviewTitle: "Slide overview (G)",
+    slides: "Slides",
+    noSection: "(No Section)"
+  },
+  frames: {
+    graph: "Graph",
+    model: "3D model",
+    molecule: "Molecule"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n} page (fragments expanded)",
+      other: "{n} pages (fragments expanded)"
+    },
+    backgroundHint: "enable {setting} in print settings",
+    backgroundGraphics: "Background graphics",
+    print: "Print / Save as PDF"
+  },
+  poll: {
+    next: "Next →",
+    answer: "Answer: {answer}",
+    answerRange: "Answer with a number from {min} to {max}",
+    answersWhenClosed: "Answers show when voting closes",
+    answerWords: "Answer with a word or short phrase",
+    wordsWhenClosed: "Words show when voting closes",
+    waitingForWords: "Waiting for words",
+    askFromPhone: "Ask questions from your phone during Live Present",
+    more: "+ {n} more",
+    questionsComing: "Questions show here as they come in",
+    marketGame: "A market game: the audience buys and sells on their phones in Live Present",
+    orders: {
+      one: "{n} order in",
+      other: "{n} orders in"
+    },
+    buyersSellers: "{buyers} buyers · {sellers} sellers",
+    marketHow: "Buyers offer a price; sellers ask one.",
+    units: "{n} units",
+    demand: "Demand (bids)",
+    supply: "Supply (asks)",
+    dashed: "Dashed: true values and costs",
+    supplyDemand: "Supply and demand",
+    priceLine: "Price {price}",
+    equilibrium: "Equilibrium {price}",
+    answers: {
+      one: "{n} answer",
+      other: "{n} answers"
+    },
+    average: "average {average}",
+    waiting: "{n} waiting for approval",
+    trades: {
+      one: "{n} trade",
+      other: "{n} trades"
+    },
+    tradesOf: {
+      one: "{n} trade of {possible} possible",
+      other: "{n} trades of {possible} possible"
+    },
+    gains: "{percent}% of the possible gains",
+    price: "price {price}",
+    noPrice: "no price: no bid met an ask",
+    median: "median {median}",
+    questionsLive: "Questions show here in Live Present",
+    onceApproved: "once you approve them",
+    marketOpen: "Market {state}",
+    marketClosed: "Market {state}",
+    ordersLive: "Orders show here in Live Present",
+    votingOpen: "Voting is {state}",
+    winnerNext: "the winner shows next",
+    pickAll: "pick all that apply",
+    votingClosed: "Voting {state}",
+    marketOpenWord: "open",
+    marketClosedWord: "closed",
+    votingOpenWord: "open",
+    votingClosedWord: "closed",
+    wordsLive: "Words show here in Live Present",
+    ratingsLive: "Ratings show here in Live Present",
+    winnerSlideNext: "The winning answer’s slide shows next",
+    votesLive: "Votes show here in Live Present",
+    severalAllowed: "several answers allowed",
+    fromTo: "from {min} to {max}",
+    clickToGo: "Click an answer to go to its slide",
+    answerOnPhone: "Answer on your phone: {link}",
+    scanOrGo: "Scan, or go to",
+    waitingForAnswers: "Waiting for answers"
+  },
+  annotate: {
+    toolbar: "Annotate",
+    toggle: "Annotate (D)",
+    pen: "Pen",
+    highlighter: "Highlighter",
+    eraser: "Eraser (E)",
+    laser: "Laser pointer",
+    red: "Red",
+    orange: "Orange",
+    green: "Green",
+    blue: "Blue",
+    purple: "Purple",
+    white: "White",
+    black: "Black",
+    thin: "Thin",
+    medium: "Medium",
+    thick: "Thick",
+    undo: "Undo (Ctrl+Z)",
+    clear: "Clear slide",
+    clearConfirm: "Clear the ink on this slide?",
+    newBoard: "New board after this slide",
+    board: "Board",
+    deleteBoard: "Delete this board",
+    deleteBoardConfirm: "Delete this board and its ink?",
+    stop: "Stop annotating (Esc)",
+    done: "Done",
+    saving: "Saving…",
+    saved: "Saved",
+    keptLocally: "Kept on this device. It saves when you next open the presentation."
+  },
+  presenter: {
+    windowTitle: "Presenter — {title}",
+    slideOf: "Slide {n} / {total}",
+    prev: "← Prev",
+    prevTitle: "Previous (←)",
+    next: "Next →",
+    nextTitle: "Next (→)",
+    elapsed: "Time since you started",
+    notes: "Speaker notes",
+    noNotes: "No notes for this slide",
+    upcoming: "Upcoming slides",
+    presentingIn: "Presenting in {language}",
+    showSourceNotes: "Show the notes in {language}",
+    sourceNotes: "Notes in {language}"
+  },
+  elements: {
+    play: "Play",
+    stop: "Stop",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
+    showWhole: "Show the whole picture",
+    fade: "Fade between the pictures"
+  },
+  language: {
+    choose: "Language",
+    machine: "Machine translated"
+  }
+};
+
+// client/src/i18n/locales/es/viewer.json
+var viewer_default2 = {
+  _review: [
+    "*"
+  ],
+  deck: {
+    untitled: "Presentación",
+    references: "Referencias"
+  },
+  controls: {
+    fullscreen: "Pantalla completa",
+    fullscreenTitle: "Pantalla completa (F)",
+    overview: "Vista general",
+    overviewTitle: "Vista general de las diapositivas (G)",
+    slides: "Diapositivas",
+    noSection: "(Sin sección)"
+  },
+  frames: {
+    graph: "Gráfica",
+    model: "Modelo 3D",
+    molecule: "Molécula"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n} página (fragmentos desplegados)",
+      other: "{n} páginas (fragmentos desplegados)"
+    },
+    backgroundHint: "activa {setting} en la configuración de impresión",
+    backgroundGraphics: "Gráficos de fondo",
+    print: "Imprimir / Guardar como PDF"
+  },
+  poll: {
+    next: "Siguiente →",
+    answer: "Respuesta: {answer}",
+    answerRange: "Responde con un número del {min} al {max}",
+    answersWhenClosed: "Las respuestas se muestran al cerrar la votación",
+    answerWords: "Responde con una palabra o una frase corta",
+    wordsWhenClosed: "Las palabras se muestran al cerrar la votación",
+    waitingForWords: "Esperando palabras",
+    askFromPhone: "Haz preguntas desde tu teléfono durante la presentación en vivo",
+    more: "+ {n} más",
+    questionsComing: "Las preguntas aparecen aquí a medida que llegan",
+    marketGame: "Un juego de mercado: el público compra y vende desde sus teléfonos en la presentación en vivo",
+    orders: {
+      one: "{n} orden recibida",
+      other: "{n} órdenes recibidas"
+    },
+    buyersSellers: "{buyers} compradores · {sellers} vendedores",
+    marketHow: "Los compradores ofrecen un precio; los vendedores piden uno.",
+    units: "{n} unidades",
+    demand: "Demanda (ofertas)",
+    supply: "Oferta (precios pedidos)",
+    dashed: "Discontinuo: valores y costos reales",
+    supplyDemand: "Oferta y demanda",
+    priceLine: "Precio {price}",
+    equilibrium: "Equilibrio {price}",
+    answers: {
+      one: "{n} respuesta",
+      other: "{n} respuestas"
+    },
+    average: "promedio {average}",
+    waiting: "{n} esperando aprobación",
+    trades: {
+      one: "{n} transacción",
+      other: "{n} transacciones"
+    },
+    tradesOf: {
+      one: "{n} transacción de {possible} posibles",
+      other: "{n} transacciones de {possible} posibles"
+    },
+    gains: "{percent} % de las ganancias posibles",
+    price: "precio {price}",
+    noPrice: "sin precio: ninguna oferta alcanzó un precio pedido",
+    median: "mediana {median}",
+    questionsLive: "Las preguntas aparecen aquí en la presentación en vivo",
+    onceApproved: "cuando las apruebes",
+    marketOpen: "El mercado está {state}",
+    marketClosed: "El mercado está {state}",
+    ordersLive: "Las órdenes aparecen aquí en la presentación en vivo",
+    votingOpen: "La votación está {state}",
+    winnerNext: "luego se muestra la ganadora",
+    pickAll: "elige todas las que correspondan",
+    votingClosed: "La votación está {state}",
+    marketOpenWord: "abierto",
+    marketClosedWord: "cerrado",
+    votingOpenWord: "abierta",
+    votingClosedWord: "cerrada",
+    wordsLive: "Las palabras aparecen aquí en la presentación en vivo",
+    ratingsLive: "Las valoraciones aparecen aquí en la presentación en vivo",
+    winnerSlideNext: "Luego se muestra la diapositiva de la respuesta ganadora",
+    votesLive: "Los votos aparecen aquí en la presentación en vivo",
+    severalAllowed: "se permiten varias respuestas",
+    fromTo: "del {min} al {max}",
+    clickToGo: "Haz clic en una respuesta para ir a su diapositiva",
+    answerOnPhone: "Responde en tu teléfono: {link}",
+    scanOrGo: "Escanea o entra en",
+    waitingForAnswers: "Esperando respuestas"
+  },
+  annotate: {
+    toolbar: "Anotar",
+    toggle: "Anotar (D)",
+    pen: "Lápiz",
+    highlighter: "Resaltador",
+    eraser: "Borrador (E)",
+    laser: "Puntero láser",
+    red: "Rojo",
+    orange: "Naranja",
+    green: "Verde",
+    blue: "Azul",
+    purple: "Morado",
+    white: "Blanco",
+    black: "Negro",
+    thin: "Fino",
+    medium: "Medio",
+    thick: "Grueso",
+    undo: "Deshacer (Ctrl+Z)",
+    clear: "Limpiar diapositiva",
+    clearConfirm: "¿Borrar la tinta de esta diapositiva?",
+    newBoard: "Pizarra nueva después de esta diapositiva",
+    board: "Pizarra",
+    deleteBoard: "Eliminar esta pizarra",
+    deleteBoardConfirm: "¿Eliminar esta pizarra y su tinta?",
+    stop: "Dejar de anotar (Esc)",
+    done: "Listo",
+    saving: "Guardando…",
+    saved: "Guardado",
+    keptLocally: "Guardado en este dispositivo. Se guardará la próxima vez que abras la presentación."
+  },
+  presenter: {
+    windowTitle: "Presentador — {title}",
+    slideOf: "Diapositiva {n} / {total}",
+    prev: "← Anterior",
+    prevTitle: "Anterior (←)",
+    next: "Siguiente →",
+    nextTitle: "Siguiente (→)",
+    elapsed: "Tiempo desde que empezaste",
+    notes: "Notas del orador",
+    noNotes: "Esta diapositiva no tiene notas",
+    upcoming: "Próximas diapositivas",
+    presentingIn: "Presentando en {language}",
+    showSourceNotes: "Mostrar las notas en {language}",
+    sourceNotes: "Notas en {language}"
+  },
+  elements: {
+    play: "Reproducir",
+    stop: "Detener",
+    zoomIn: "Acercar",
+    zoomOut: "Alejar",
+    showWhole: "Mostrar la imagen completa",
+    fade: "Fundido entre las imágenes"
+  },
+  language: {
+    choose: "Idioma",
+    machine: "Traducción automática"
+  }
+};
+
+// client/src/i18n/locales/zh/viewer.json
+var viewer_default3 = {
+  _review: [
+    "*"
+  ],
+  deck: {
+    untitled: "演示文稿",
+    references: "参考文献"
+  },
+  controls: {
+    fullscreen: "全屏",
+    fullscreenTitle: "进入全屏（F）",
+    overview: "概览",
+    overviewTitle: "幻灯片概览（G）",
+    slides: "幻灯片",
+    noSection: "（未分节）"
+  },
+  frames: {
+    graph: "图表",
+    model: "3D 模型",
+    molecule: "分子"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n} 页（分步内容已展开）",
+      other: "{n} 页（分步内容已展开）"
+    },
+    backgroundHint: "请在打印设置中启用“{setting}”",
+    backgroundGraphics: "背景图形",
+    print: "打印 / 另存为 PDF"
+  },
+  poll: {
+    next: "下一步 →",
+    answer: "答案：{answer}",
+    answerRange: "请回答 {min} 到 {max} 之间的数字",
+    answersWhenClosed: "投票结束后显示答案",
+    answerWords: "请用一个词或短语回答",
+    wordsWhenClosed: "投票结束后显示词语",
+    waitingForWords: "等待词语",
+    askFromPhone: "在实时演示期间用手机提问",
+    more: "+ 另外 {n} 条",
+    questionsComing: "收到的问题会显示在这里",
+    marketGame: "市场游戏：观众在实时演示中用手机买卖",
+    orders: {
+      one: "已收到 {n} 笔订单",
+      other: "已收到 {n} 笔订单"
+    },
+    buyersSellers: "{buyers} 位买家 · {sellers} 位卖家",
+    marketHow: "买家出价，卖家要价。",
+    units: "{n} 个单位",
+    demand: "需求（出价）",
+    supply: "供给（要价）",
+    dashed: "虚线：真实价值和成本",
+    supplyDemand: "供给与需求",
+    priceLine: "价格 {price}",
+    equilibrium: "均衡价格 {price}",
+    answers: {
+      one: "{n} 个回答",
+      other: "{n} 个回答"
+    },
+    average: "平均 {average}",
+    waiting: "{n} 条等待审核",
+    trades: {
+      one: "{n} 笔成交",
+      other: "{n} 笔成交"
+    },
+    tradesOf: {
+      one: "成交 {n} 笔，最多可能 {possible} 笔",
+      other: "成交 {n} 笔，最多可能 {possible} 笔"
+    },
+    gains: "获得可能收益的 {percent}%",
+    price: "价格 {price}",
+    noPrice: "无价格：没有出价达到要价",
+    median: "中位数 {median}",
+    questionsLive: "在实时演示中，问题会显示在这里",
+    onceApproved: "经你审核后",
+    marketOpen: "市场{state}",
+    marketClosed: "市场{state}",
+    ordersLive: "在实时演示中，订单会显示在这里",
+    votingOpen: "投票{state}",
+    winnerNext: "下一步显示胜出项",
+    pickAll: "可多选",
+    votingClosed: "投票{state}",
+    marketOpenWord: "进行中",
+    marketClosedWord: "已结束",
+    votingOpenWord: "进行中",
+    votingClosedWord: "已结束",
+    wordsLive: "在实时演示中，词语会显示在这里",
+    ratingsLive: "在实时演示中，评分会显示在这里",
+    winnerSlideNext: "接下来显示胜出答案对应的幻灯片",
+    votesLive: "在实时演示中，投票会显示在这里",
+    severalAllowed: "可选多个答案",
+    fromTo: "从 {min} 到 {max}",
+    clickToGo: "点击答案，跳转到对应的幻灯片",
+    answerOnPhone: "用手机作答：{link}",
+    scanOrGo: "扫码，或访问",
+    waitingForAnswers: "等待回答"
+  },
+  annotate: {
+    toolbar: "批注",
+    toggle: "批注（D）",
+    pen: "画笔",
+    highlighter: "荧光笔",
+    eraser: "橡皮擦（E）",
+    laser: "激光笔",
+    red: "红色",
+    orange: "橙色",
+    green: "绿色",
+    blue: "蓝色",
+    purple: "紫色",
+    white: "白色",
+    black: "黑色",
+    thin: "细",
+    medium: "中",
+    thick: "粗",
+    undo: "撤销（Ctrl+Z）",
+    clear: "清除本页笔迹",
+    clearConfirm: "清除本页的笔迹？",
+    newBoard: "在本页后新建白板",
+    board: "白板",
+    deleteBoard: "删除此白板",
+    deleteBoardConfirm: "删除此白板及其笔迹？",
+    stop: "停止批注（Esc）",
+    done: "完成",
+    saving: "正在保存…",
+    saved: "已保存",
+    keptLocally: "已保存在此设备上，下次打开演示文稿时会同步保存。"
+  },
+  presenter: {
+    windowTitle: "演讲者视图 — {title}",
+    slideOf: "第 {n} / {total} 页",
+    prev: "← 上一页",
+    prevTitle: "上一页（←）",
+    next: "下一页 →",
+    nextTitle: "下一页（→）",
+    elapsed: "已用时间",
+    notes: "演讲者备注",
+    noNotes: "本页没有备注",
+    upcoming: "后续幻灯片",
+    presentingIn: "正在以{language}演示",
+    showSourceNotes: "显示{language}备注",
+    sourceNotes: "{language}备注"
+  },
+  elements: {
+    play: "播放",
+    stop: "停止",
+    zoomIn: "放大",
+    zoomOut: "缩小",
+    showWhole: "显示整张图片",
+    fade: "在两张图片之间渐变"
+  },
+  language: {
+    choose: "语言",
+    machine: "机器翻译"
+  }
+};
+
+// client/src/i18n/locales/de/viewer.json
+var viewer_default4 = {
+  _review: [
+    "*"
+  ],
+  deck: {
+    untitled: "Präsentation",
+    references: "Literatur"
+  },
+  controls: {
+    fullscreen: "Vollbild",
+    fullscreenTitle: "Vollbild (F)",
+    overview: "Übersicht",
+    overviewTitle: "Folienübersicht (G)",
+    slides: "Folien",
+    noSection: "(Kein Abschnitt)"
+  },
+  frames: {
+    graph: "Graph",
+    model: "3D-Modell",
+    molecule: "Molekül"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n} Seite (Fragmente aufgeklappt)",
+      other: "{n} Seiten (Fragmente aufgeklappt)"
+    },
+    backgroundHint: "aktiviere {setting} in den Druckeinstellungen",
+    backgroundGraphics: "Hintergrundgrafiken",
+    print: "Drucken / Als PDF speichern"
+  },
+  poll: {
+    next: "Weiter →",
+    answer: "Antwort: {answer}",
+    answerRange: "Antworte mit einer Zahl von {min} bis {max}",
+    answersWhenClosed: "Antworten erscheinen, wenn die Abstimmung endet",
+    answerWords: "Antworte mit einem Wort oder kurzen Satz",
+    wordsWhenClosed: "Wörter erscheinen, wenn die Abstimmung endet",
+    waitingForWords: "Warte auf Wörter",
+    askFromPhone: "Stell beim Live-Präsentieren Fragen von deinem Handy aus",
+    more: "+ {n} weitere",
+    questionsComing: "Fragen erscheinen hier, sobald sie eintreffen",
+    marketGame: "Ein Marktspiel: Das Publikum kauft und verkauft beim Live-Präsentieren auf dem Handy",
+    orders: {
+      one: "{n} Order eingegangen",
+      other: "{n} Orders eingegangen"
+    },
+    buyersSellers: "{buyers} Käufer · {sellers} Verkäufer",
+    marketHow: "Käufer bieten einen Preis, Verkäufer verlangen einen.",
+    units: "{n} Einheiten",
+    demand: "Nachfrage (Kaufgebote)",
+    supply: "Angebot (Preisforderungen)",
+    dashed: "Gestrichelt: wahre Werte und Kosten",
+    supplyDemand: "Angebot und Nachfrage",
+    priceLine: "Preis {price}",
+    equilibrium: "Gleichgewicht {price}",
+    answers: {
+      one: "{n} Antwort",
+      other: "{n} Antworten"
+    },
+    average: "Mittelwert {average}",
+    waiting: "{n} warten auf Freigabe",
+    trades: {
+      one: "{n} Abschluss",
+      other: "{n} Abschlüsse"
+    },
+    tradesOf: {
+      one: "{n} Abschluss von {possible} möglichen",
+      other: "{n} Abschlüsse von {possible} möglichen"
+    },
+    gains: "{percent} % der möglichen Gewinne",
+    price: "Preis {price}",
+    noPrice: "kein Preis: kein Gebot erreichte eine Preisforderung",
+    median: "Median {median}",
+    questionsLive: "Fragen erscheinen hier beim Live-Präsentieren",
+    onceApproved: "sobald du sie freigibst",
+    marketOpen: "Markt {state}",
+    marketClosed: "Markt {state}",
+    ordersLive: "Orders erscheinen hier beim Live-Präsentieren",
+    votingOpen: "Abstimmung ist {state}",
+    winnerNext: "der Gewinner kommt als Nächstes",
+    pickAll: "wähle alle zutreffenden",
+    votingClosed: "Abstimmung {state}",
+    marketOpenWord: "offen",
+    marketClosedWord: "geschlossen",
+    votingOpenWord: "offen",
+    votingClosedWord: "geschlossen",
+    wordsLive: "Wörter erscheinen hier beim Live-Präsentieren",
+    ratingsLive: "Bewertungen erscheinen hier beim Live-Präsentieren",
+    winnerSlideNext: "Die Folie der Gewinnerantwort kommt als Nächstes",
+    votesLive: "Stimmen erscheinen hier beim Live-Präsentieren",
+    severalAllowed: "mehrere Antworten möglich",
+    fromTo: "von {min} bis {max}",
+    clickToGo: "Klick auf eine Antwort, um zu ihrer Folie zu gehen",
+    answerOnPhone: "Antworte auf deinem Handy: {link}",
+    scanOrGo: "Scanne oder öffne",
+    waitingForAnswers: "Warte auf Antworten"
+  },
+  annotate: {
+    toolbar: "Annotieren",
+    toggle: "Annotieren (D)",
+    pen: "Stift",
+    highlighter: "Textmarker",
+    eraser: "Radierer (E)",
+    laser: "Laserpointer",
+    red: "Rot",
+    orange: "Orange",
+    green: "Grün",
+    blue: "Blau",
+    purple: "Lila",
+    white: "Weiß",
+    black: "Schwarz",
+    thin: "Dünn",
+    medium: "Mittel",
+    thick: "Dick",
+    undo: "Rückgängig (Strg+Z)",
+    clear: "Folie leeren",
+    clearConfirm: "Die Tinte auf dieser Folie löschen?",
+    newBoard: "Neue Tafel nach dieser Folie",
+    board: "Tafel",
+    deleteBoard: "Diese Tafel löschen",
+    deleteBoardConfirm: "Diese Tafel samt Tinte löschen?",
+    stop: "Annotieren beenden (Esc)",
+    done: "Fertig",
+    saving: "Wird gespeichert…",
+    saved: "Gespeichert",
+    keptLocally: "Auf diesem Gerät behalten. Gespeichert wird beim nächsten Öffnen der Präsentation."
+  },
+  presenter: {
+    windowTitle: "Referentenansicht — {title}",
+    slideOf: "Folie {n} / {total}",
+    prev: "← Zurück",
+    prevTitle: "Zurück (←)",
+    next: "Weiter →",
+    nextTitle: "Weiter (→)",
+    elapsed: "Zeit seit dem Start",
+    notes: "Notizen",
+    noNotes: "Keine Notizen zu dieser Folie",
+    upcoming: "Nächste Folien",
+    presentingIn: "Präsentation auf {language}",
+    showSourceNotes: "Notizen auf {language} zeigen",
+    sourceNotes: "Notizen auf {language}"
+  },
+  elements: {
+    play: "Abspielen",
+    stop: "Stopp",
+    zoomIn: "Vergrößern",
+    zoomOut: "Verkleinern",
+    showWhole: "Ganzes Bild zeigen",
+    fade: "Zwischen den Bildern überblenden"
+  },
+  language: {
+    choose: "Sprache",
+    machine: "Maschinell übersetzt"
+  }
+};
+
+// client/src/i18n/locales/fr/viewer.json
+var viewer_default5 = {
+  _review: [
+    "*"
+  ],
+  deck: {
+    untitled: "Présentation",
+    references: "Références"
+  },
+  controls: {
+    fullscreen: "Plein écran",
+    fullscreenTitle: "Passer en plein écran (F)",
+    overview: "Vue d’ensemble",
+    overviewTitle: "Vue d’ensemble des diapositives (G)",
+    slides: "Diapositives",
+    noSection: "(Sans section)"
+  },
+  frames: {
+    graph: "Graphique",
+    model: "Modèle 3D",
+    molecule: "Molécule"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n} page (fragments dépliés)",
+      other: "{n} pages (fragments dépliés)"
+    },
+    backgroundHint: "activez {setting} dans les paramètres d’impression",
+    backgroundGraphics: "Graphiques d’arrière-plan",
+    print: "Imprimer / Enregistrer en PDF"
+  },
+  poll: {
+    next: "Suivant →",
+    answer: "Réponse : {answer}",
+    answerRange: "Répondez par un nombre de {min} à {max}",
+    answersWhenClosed: "Les réponses s’affichent à la clôture du vote",
+    answerWords: "Répondez par un mot ou une courte phrase",
+    wordsWhenClosed: "Les mots s’affichent à la clôture du vote",
+    waitingForWords: "En attente de mots",
+    askFromPhone: "Posez vos questions depuis votre téléphone pendant la présentation en direct",
+    more: "+ {n} de plus",
+    questionsComing: "Les questions s’affichent ici à mesure qu’elles arrivent",
+    marketGame: "Un jeu de marché : le public achète et vend sur téléphone pendant la présentation en direct",
+    orders: {
+      one: "{n} ordre reçu",
+      other: "{n} ordres reçus"
+    },
+    buyersSellers: "{buyers} acheteurs · {sellers} vendeurs",
+    marketHow: "Les acheteurs proposent un prix ; les vendeurs en demandent un.",
+    units: "{n} unités",
+    demand: "Demande (offres d’achat)",
+    supply: "Offre (offres de vente)",
+    dashed: "En pointillés : valeurs et coûts réels",
+    supplyDemand: "Offre et demande",
+    priceLine: "Prix {price}",
+    equilibrium: "Équilibre {price}",
+    answers: {
+      one: "{n} réponse",
+      other: "{n} réponses"
+    },
+    average: "moyenne {average}",
+    waiting: "{n} en attente d’approbation",
+    trades: {
+      one: "{n} échange",
+      other: "{n} échanges"
+    },
+    tradesOf: {
+      one: "{n} échange sur {possible} possibles",
+      other: "{n} échanges sur {possible} possibles"
+    },
+    gains: "{percent} % des gains possibles",
+    price: "prix {price}",
+    noPrice: "pas de prix : aucune offre d’achat n’a rencontré d’offre de vente",
+    median: "médiane {median}",
+    questionsLive: "Les questions s’affichent ici pendant la présentation en direct",
+    onceApproved: "une fois approuvées",
+    marketOpen: "Marché {state}",
+    marketClosed: "Marché {state}",
+    ordersLive: "Les ordres s’affichent ici pendant la présentation en direct",
+    votingOpen: "Vote {state}",
+    winnerNext: "le gagnant s’affiche ensuite",
+    pickAll: "cochez toutes les réponses valables",
+    votingClosed: "Vote {state}",
+    marketOpenWord: "ouvert",
+    marketClosedWord: "fermé",
+    votingOpenWord: "ouvert",
+    votingClosedWord: "clos",
+    wordsLive: "Les mots s’affichent ici pendant la présentation en direct",
+    ratingsLive: "Les notes s’affichent ici pendant la présentation en direct",
+    winnerSlideNext: "La diapositive de la réponse gagnante s’affiche ensuite",
+    votesLive: "Les votes s’affichent ici pendant la présentation en direct",
+    severalAllowed: "plusieurs réponses possibles",
+    fromTo: "de {min} à {max}",
+    clickToGo: "Cliquez sur une réponse pour aller à sa diapositive",
+    answerOnPhone: "Répondez sur votre téléphone : {link}",
+    scanOrGo: "Scannez, ou allez sur",
+    waitingForAnswers: "En attente de réponses"
+  },
+  annotate: {
+    toolbar: "Annoter",
+    toggle: "Annoter (D)",
+    pen: "Stylo",
+    highlighter: "Surligneur",
+    eraser: "Gomme (E)",
+    laser: "Pointeur laser",
+    red: "Rouge",
+    orange: "Orange",
+    green: "Vert",
+    blue: "Bleu",
+    purple: "Violet",
+    white: "Blanc",
+    black: "Noir",
+    thin: "Fin",
+    medium: "Moyen",
+    thick: "Épais",
+    undo: "Annuler (Ctrl+Z)",
+    clear: "Effacer la diapositive",
+    clearConfirm: "Effacer l’encre de cette diapositive ?",
+    newBoard: "Nouveau tableau après cette diapositive",
+    board: "Tableau",
+    deleteBoard: "Supprimer ce tableau",
+    deleteBoardConfirm: "Supprimer ce tableau et son encre ?",
+    stop: "Arrêter d’annoter (Échap)",
+    done: "Terminé",
+    saving: "Enregistrement…",
+    saved: "Enregistré",
+    keptLocally: "Conservé sur cet appareil. L’enregistrement se fera à la prochaine ouverture de la présentation."
+  },
+  presenter: {
+    windowTitle: "Mode présentateur — {title}",
+    slideOf: "Diapositive {n} / {total}",
+    prev: "← Préc.",
+    prevTitle: "Précédente (←)",
+    next: "Suiv. →",
+    nextTitle: "Suivante (→)",
+    elapsed: "Temps écoulé depuis le début",
+    notes: "Notes de l’orateur",
+    noNotes: "Aucune note pour cette diapositive",
+    upcoming: "Diapositives suivantes",
+    presentingIn: "Présentation en {language}",
+    showSourceNotes: "Afficher les notes en {language}",
+    sourceNotes: "Notes en {language}"
+  },
+  elements: {
+    play: "Jouer",
+    stop: "Arrêter",
+    zoomIn: "Zoom avant",
+    zoomOut: "Zoom arrière",
+    showWhole: "Afficher l’image entière",
+    fade: "Fondu entre les images"
+  },
+  language: {
+    choose: "Langue",
+    machine: "Traduction automatique"
+  }
+};
+
+// client/src/i18n/locales/ja/viewer.json
+var viewer_default6 = {
+  _review: [
+    "*"
+  ],
+  deck: {
+    untitled: "プレゼンテーション",
+    references: "参考文献"
+  },
+  controls: {
+    fullscreen: "全画面",
+    fullscreenTitle: "全画面表示（F）",
+    overview: "一覧",
+    overviewTitle: "スライド一覧（G）",
+    slides: "スライド",
+    noSection: "（セクションなし）"
+  },
+  frames: {
+    graph: "グラフ",
+    model: "3D モデル",
+    molecule: "分子"
+  },
+  print: {
+    pdfTitle: "{title}：PDF",
+    pages: {
+      one: "{n} ページ（フラグメントを展開）",
+      other: "{n} ページ（フラグメントを展開）"
+    },
+    backgroundHint: "印刷設定で「{setting}」をオンにしてください",
+    backgroundGraphics: "背景のグラフィック",
+    print: "印刷 / PDF として保存"
+  },
+  poll: {
+    next: "次へ →",
+    answer: "答え：{answer}",
+    answerRange: "{min}～{max} の数字で回答",
+    answersWhenClosed: "投票終了後に回答を表示",
+    answerWords: "単語か短いフレーズで回答",
+    wordsWhenClosed: "投票終了後に言葉を表示",
+    waitingForWords: "言葉を待っています",
+    askFromPhone: "ライブ発表中にスマートフォンから質問できます",
+    more: "ほか {n} 件",
+    questionsComing: "届いた質問がここに表示されます",
+    marketGame: "市場ゲーム：ライブ発表中に聴衆がスマートフォンで売買します",
+    orders: {
+      one: "注文 {n} 件",
+      other: "注文 {n} 件"
+    },
+    buyersSellers: "買い手 {buyers} · 売り手 {sellers}",
+    marketHow: "買い手は買値を、売り手は売値を提示します。",
+    units: "{n} 単位",
+    demand: "需要（買値）",
+    supply: "供給（売値）",
+    dashed: "破線：本当の価値とコスト",
+    supplyDemand: "需要と供給",
+    priceLine: "価格 {price}",
+    equilibrium: "均衡価格 {price}",
+    answers: {
+      one: "回答 {n} 件",
+      other: "回答 {n} 件"
+    },
+    average: "平均 {average}",
+    waiting: "承認待ち {n} 件",
+    trades: {
+      one: "取引 {n} 件",
+      other: "取引 {n} 件"
+    },
+    tradesOf: {
+      one: "取引 {n} 件（可能な {possible} 件中）",
+      other: "取引 {n} 件（可能な {possible} 件中）"
+    },
+    gains: "可能な利益の {percent}%",
+    price: "価格 {price}",
+    noPrice: "価格なし：売値に届く買値がありません",
+    median: "中央値 {median}",
+    questionsLive: "ライブ発表中は、質問がここに表示されます",
+    onceApproved: "承認したものから",
+    marketOpen: "取引{state}",
+    marketClosed: "取引{state}",
+    ordersLive: "ライブ発表中は、注文がここに表示されます",
+    votingOpen: "投票{state}",
+    winnerNext: "次に勝者を表示",
+    pickAll: "当てはまるものをすべて選択",
+    votingClosed: "投票{state}",
+    marketOpenWord: "受付中",
+    marketClosedWord: "終了",
+    votingOpenWord: "受付中",
+    votingClosedWord: "終了",
+    wordsLive: "ライブ発表中は、言葉がここに表示されます",
+    ratingsLive: "ライブ発表中は、評価がここに表示されます",
+    winnerSlideNext: "次に最多回答のスライドを表示",
+    votesLive: "ライブ発表中は、投票がここに表示されます",
+    severalAllowed: "複数回答可",
+    fromTo: "{min}～{max}",
+    clickToGo: "回答をクリックするとそのスライドへ移動",
+    answerOnPhone: "スマートフォンで回答：{link}",
+    scanOrGo: "スキャンするか、こちらへ",
+    waitingForAnswers: "回答を待っています"
+  },
+  annotate: {
+    toolbar: "書き込み",
+    toggle: "書き込み（D）",
+    pen: "ペン",
+    highlighter: "蛍光ペン",
+    eraser: "消しゴム（E）",
+    laser: "レーザーポインター",
+    red: "赤",
+    orange: "オレンジ",
+    green: "緑",
+    blue: "青",
+    purple: "紫",
+    white: "白",
+    black: "黒",
+    thin: "細",
+    medium: "中",
+    thick: "太",
+    undo: "元に戻す（Ctrl+Z）",
+    clear: "スライドの書き込みを消去",
+    clearConfirm: "このスライドの書き込みを消去しますか？",
+    newBoard: "このスライドの後に新しいボード",
+    board: "ボード",
+    deleteBoard: "このボードを削除",
+    deleteBoardConfirm: "このボードと書き込みを削除しますか？",
+    stop: "書き込みを終了（Esc）",
+    done: "完了",
+    saving: "保存中…",
+    saved: "保存済み",
+    keptLocally: "この端末に保存しました。次にプレゼンテーションを開いたときに保存されます。"
+  },
+  presenter: {
+    windowTitle: "発表者ビュー — {title}",
+    slideOf: "スライド {n} / {total}",
+    prev: "← 前へ",
+    prevTitle: "前へ（←）",
+    next: "次へ →",
+    nextTitle: "次へ（→）",
+    elapsed: "開始からの経過時間",
+    notes: "スピーカーノート",
+    noNotes: "このスライドにはノートがありません",
+    upcoming: "次のスライド",
+    presentingIn: "{language}で発表中",
+    showSourceNotes: "{language}のノートを表示",
+    sourceNotes: "{language}のノート"
+  },
+  elements: {
+    play: "再生",
+    stop: "停止",
+    zoomIn: "拡大",
+    zoomOut: "縮小",
+    showWhole: "画像全体を表示",
+    fade: "2 枚の画像をフェードで切り替え"
+  },
+  language: {
+    choose: "言語",
+    machine: "機械翻訳"
+  }
+};
+
+// client/src/i18n/locales/pt/viewer.json
+var viewer_default7 = {
+  _review: [
+    "*"
+  ],
+  deck: {
+    untitled: "Apresentação",
+    references: "Referências"
+  },
+  controls: {
+    fullscreen: "Tela cheia",
+    fullscreenTitle: "Entrar em tela cheia (F)",
+    overview: "Visão geral",
+    overviewTitle: "Visão geral dos slides (G)",
+    slides: "Slides",
+    noSection: "(Sem seção)"
+  },
+  frames: {
+    graph: "Gráfico",
+    model: "Modelo 3D",
+    molecule: "Molécula"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n} página (etapas expandidas)",
+      other: "{n} páginas (etapas expandidas)"
+    },
+    backgroundHint: "ative {setting} nas configurações de impressão",
+    backgroundGraphics: "Gráficos de fundo",
+    print: "Imprimir / Salvar como PDF"
+  },
+  poll: {
+    next: "Próximo →",
+    answer: "Resposta: {answer}",
+    answerRange: "Responda com um número de {min} a {max}",
+    answersWhenClosed: "As respostas aparecem quando a votação fecha",
+    answerWords: "Responda com uma palavra ou frase curta",
+    wordsWhenClosed: "As palavras aparecem quando a votação fecha",
+    waitingForWords: "Aguardando palavras",
+    askFromPhone: "Faça perguntas pelo celular durante a apresentação ao vivo",
+    more: "+ {n} mais",
+    questionsComing: "As perguntas aparecem aqui conforme chegam",
+    marketGame: "Um jogo de mercado: o público compra e vende pelo celular na apresentação ao vivo",
+    orders: {
+      one: "{n} ordem recebida",
+      other: "{n} ordens recebidas"
+    },
+    buyersSellers: "{buyers} compradores · {sellers} vendedores",
+    marketHow: "Compradores oferecem um preço; vendedores pedem um.",
+    units: "{n} unidades",
+    demand: "Demanda (ofertas de compra)",
+    supply: "Oferta (pedidos de venda)",
+    dashed: "Tracejado: valores e custos reais",
+    supplyDemand: "Oferta e demanda",
+    priceLine: "Preço {price}",
+    equilibrium: "Equilíbrio {price}",
+    answers: {
+      one: "{n} resposta",
+      other: "{n} respostas"
+    },
+    average: "média {average}",
+    waiting: "{n} aguardando aprovação",
+    trades: {
+      one: "{n} negócio",
+      other: "{n} negócios"
+    },
+    tradesOf: {
+      one: "{n} negócio de {possible} possíveis",
+      other: "{n} negócios de {possible} possíveis"
+    },
+    gains: "{percent}% dos ganhos possíveis",
+    price: "preço {price}",
+    noPrice: "sem preço: nenhuma oferta de compra atingiu um pedido de venda",
+    median: "mediana {median}",
+    questionsLive: "As perguntas aparecem aqui na apresentação ao vivo",
+    onceApproved: "depois que você as aprovar",
+    marketOpen: "Mercado {state}",
+    marketClosed: "Mercado {state}",
+    ordersLive: "As ordens aparecem aqui na apresentação ao vivo",
+    votingOpen: "Votação {state}",
+    winnerNext: "o vencedor aparece em seguida",
+    pickAll: "escolha todas as que se aplicam",
+    votingClosed: "Votação {state}",
+    marketOpenWord: "aberto",
+    marketClosedWord: "encerrado",
+    votingOpenWord: "aberta",
+    votingClosedWord: "encerrada",
+    wordsLive: "As palavras aparecem aqui na apresentação ao vivo",
+    ratingsLive: "As avaliações aparecem aqui na apresentação ao vivo",
+    winnerSlideNext: "O slide da resposta vencedora aparece em seguida",
+    votesLive: "Os votos aparecem aqui na apresentação ao vivo",
+    severalAllowed: "várias respostas permitidas",
+    fromTo: "de {min} a {max}",
+    clickToGo: "Clique em uma resposta para ir ao slide dela",
+    answerOnPhone: "Responda pelo celular: {link}",
+    scanOrGo: "Escaneie ou acesse",
+    waitingForAnswers: "Aguardando respostas"
+  },
+  annotate: {
+    toolbar: "Anotar",
+    toggle: "Anotar (D)",
+    pen: "Caneta",
+    highlighter: "Marca-texto",
+    eraser: "Borracha (E)",
+    laser: "Ponteiro laser",
+    red: "Vermelho",
+    orange: "Laranja",
+    green: "Verde",
+    blue: "Azul",
+    purple: "Roxo",
+    white: "Branco",
+    black: "Preto",
+    thin: "Fino",
+    medium: "Médio",
+    thick: "Grosso",
+    undo: "Desfazer (Ctrl+Z)",
+    clear: "Limpar slide",
+    clearConfirm: "Apagar a tinta deste slide?",
+    newBoard: "Novo quadro depois deste slide",
+    board: "Quadro",
+    deleteBoard: "Excluir este quadro",
+    deleteBoardConfirm: "Excluir este quadro e a tinta dele?",
+    stop: "Parar de anotar (Esc)",
+    done: "Concluir",
+    saving: "Salvando…",
+    saved: "Salvo",
+    keptLocally: "Guardado neste dispositivo. Será salvo na próxima vez que você abrir a apresentação."
+  },
+  presenter: {
+    windowTitle: "Apresentador — {title}",
+    slideOf: "Slide {n} / {total}",
+    prev: "← Anterior",
+    prevTitle: "Anterior (←)",
+    next: "Próximo →",
+    nextTitle: "Próximo (→)",
+    elapsed: "Tempo desde o início",
+    notes: "Notas do apresentador",
+    noNotes: "Este slide não tem notas",
+    upcoming: "Próximos slides",
+    presentingIn: "Apresentando em {language}",
+    showSourceNotes: "Mostrar as notas em {language}",
+    sourceNotes: "Notas em {language}"
+  },
+  elements: {
+    play: "Tocar",
+    stop: "Parar",
+    zoomIn: "Ampliar",
+    zoomOut: "Reduzir",
+    showWhole: "Mostrar a imagem inteira",
+    fade: "Transição entre as imagens"
+  },
+  language: {
+    choose: "Idioma",
+    machine: "Tradução automática"
+  }
+};
+
+// client/src/i18n/locales/ar/viewer.json
+var viewer_default8 = {
+  _review: [
+    "*"
+  ],
+  deck: {
+    untitled: "عرض تقديمي",
+    references: "المراجع"
+  },
+  controls: {
+    fullscreen: "ملء الشاشة",
+    fullscreenTitle: "ملء الشاشة (F)",
+    overview: "نظرة عامة",
+    overviewTitle: "نظرة عامة على الشرائح (G)",
+    slides: "الشرائح",
+    noSection: "(بلا قسم)"
+  },
+  frames: {
+    graph: "رسم بياني",
+    model: "نموذج ثلاثي الأبعاد",
+    molecule: "جزيء"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      zero: "{n} صفحة (مع توسيع الأجزاء)",
+      one: "صفحة واحدة (مع توسيع الأجزاء)",
+      two: "صفحتان (مع توسيع الأجزاء)",
+      few: "{n} صفحات (مع توسيع الأجزاء)",
+      many: "{n} صفحة (مع توسيع الأجزاء)",
+      other: "{n} صفحة (مع توسيع الأجزاء)"
+    },
+    backgroundHint: "فعّل {setting} في إعدادات الطباعة",
+    backgroundGraphics: "رسومات الخلفية",
+    print: "طباعة / حفظ بصيغة PDF"
+  },
+  poll: {
+    next: "التالي ←",
+    answer: "الإجابة: {answer}",
+    answerRange: "أجب برقم من {min} إلى {max}",
+    answersWhenClosed: "تظهر الإجابات عند إغلاق التصويت",
+    answerWords: "أجب بكلمة أو عبارة قصيرة",
+    wordsWhenClosed: "تظهر الكلمات عند إغلاق التصويت",
+    waitingForWords: "في انتظار الكلمات",
+    askFromPhone: "اطرح الأسئلة من هاتفك أثناء التقديم المباشر",
+    more: "+ {n} أخرى",
+    questionsComing: "تظهر الأسئلة هنا فور وصولها",
+    marketGame: "لعبة سوق: يشتري الجمهور ويبيع من هواتفهم أثناء التقديم المباشر",
+    orders: {
+      zero: "لم يصل أي أمر",
+      one: "وصل أمر واحد",
+      two: "وصل أمران",
+      few: "وصلت {n} أوامر",
+      many: "وصل {n} أمرًا",
+      other: "وصل {n} أمر"
+    },
+    buyersSellers: "المشترون: {buyers} · البائعون: {sellers}",
+    marketHow: "يعرض المشترون سعرًا للشراء، ويطلب البائعون سعرًا للبيع.",
+    units: "{n} وحدة",
+    demand: "الطلب (عروض الشراء)",
+    supply: "العرض (عروض البيع)",
+    dashed: "المتقطع: القيم والتكاليف الحقيقية",
+    supplyDemand: "العرض والطلب",
+    priceLine: "السعر {price}",
+    equilibrium: "التوازن {price}",
+    answers: {
+      zero: "لا إجابات",
+      one: "إجابة واحدة",
+      two: "إجابتان",
+      few: "{n} إجابات",
+      many: "{n} إجابة",
+      other: "{n} إجابة"
+    },
+    average: "المتوسط {average}",
+    waiting: "{n} بانتظار الموافقة",
+    trades: {
+      zero: "لا صفقات",
+      one: "صفقة واحدة",
+      two: "صفقتان",
+      few: "{n} صفقات",
+      many: "{n} صفقة",
+      other: "{n} صفقة"
+    },
+    tradesOf: {
+      zero: "لا صفقات من {possible} ممكنة",
+      one: "صفقة واحدة من {possible} ممكنة",
+      two: "صفقتان من {possible} ممكنة",
+      few: "{n} صفقات من {possible} ممكنة",
+      many: "{n} صفقة من {possible} ممكنة",
+      other: "{n} صفقة من {possible} ممكنة"
+    },
+    gains: "{percent}% من المكاسب الممكنة",
+    price: "السعر {price}",
+    noPrice: "لا سعر: لم يلتقِ أي عرض شراء بعرض بيع",
+    median: "الوسيط {median}",
+    questionsLive: "تظهر الأسئلة هنا أثناء التقديم المباشر",
+    onceApproved: "بعد أن توافق عليها",
+    marketOpen: "السوق {state}",
+    marketClosed: "السوق {state}",
+    ordersLive: "تظهر الأوامر هنا أثناء التقديم المباشر",
+    votingOpen: "التصويت {state}",
+    winnerNext: "تظهر الإجابة الفائزة تاليًا",
+    pickAll: "اختر كل ما ينطبق",
+    votingClosed: "التصويت {state}",
+    marketOpenWord: "مفتوحة",
+    marketClosedWord: "مغلقة",
+    votingOpenWord: "مفتوح",
+    votingClosedWord: "مغلق",
+    wordsLive: "تظهر الكلمات هنا أثناء التقديم المباشر",
+    ratingsLive: "تظهر التقييمات هنا أثناء التقديم المباشر",
+    winnerSlideNext: "تظهر شريحة الإجابة الفائزة تاليًا",
+    votesLive: "تظهر الأصوات هنا أثناء التقديم المباشر",
+    severalAllowed: "يُسمح بعدة إجابات",
+    fromTo: "من {min} إلى {max}",
+    clickToGo: "انقر إجابة للانتقال إلى شريحتها",
+    answerOnPhone: "أجب من هاتفك: {link}",
+    scanOrGo: "امسح الرمز، أو انتقل إلى",
+    waitingForAnswers: "في انتظار الإجابات"
+  },
+  annotate: {
+    toolbar: "التعليق",
+    toggle: "التعليق (D)",
+    pen: "القلم",
+    highlighter: "قلم التمييز",
+    eraser: "الممحاة (E)",
+    laser: "مؤشر الليزر",
+    red: "أحمر",
+    orange: "برتقالي",
+    green: "أخضر",
+    blue: "أزرق",
+    purple: "بنفسجي",
+    white: "أبيض",
+    black: "أسود",
+    thin: "رفيع",
+    medium: "متوسط",
+    thick: "سميك",
+    undo: "تراجع (Ctrl+Z)",
+    clear: "مسح الشريحة",
+    clearConfirm: "هل تريد مسح الحبر من هذه الشريحة؟",
+    newBoard: "لوح جديد بعد هذه الشريحة",
+    board: "لوح",
+    deleteBoard: "حذف هذا اللوح",
+    deleteBoardConfirm: "هل تريد حذف هذا اللوح وحبره؟",
+    stop: "إيقاف التعليق (Esc)",
+    done: "تم",
+    saving: "جارٍ الحفظ…",
+    saved: "محفوظ",
+    keptLocally: "محفوظ على هذا الجهاز. سيُحفظ عند فتح العرض التقديمي في المرة القادمة."
+  },
+  presenter: {
+    windowTitle: "عرض المقدّم — {title}",
+    slideOf: "الشريحة {n} / {total}",
+    prev: "→ السابق",
+    prevTitle: "السابق (←)",
+    next: "التالي ←",
+    nextTitle: "التالي (→)",
+    elapsed: "الوقت منذ البدء",
+    notes: "ملاحظات المتحدث",
+    noNotes: "لا توجد ملاحظات لهذه الشريحة",
+    upcoming: "الشرائح التالية",
+    presentingIn: "العرض باللغة {language}",
+    showSourceNotes: "إظهار الملاحظات باللغة {language}",
+    sourceNotes: "الملاحظات باللغة {language}"
+  },
+  elements: {
+    play: "تشغيل",
+    stop: "إيقاف",
+    zoomIn: "تكبير",
+    zoomOut: "تصغير",
+    showWhole: "عرض الصورة كاملة",
+    fade: "التلاشي بين الصورتين"
+  },
+  language: {
+    choose: "اللغة",
+    machine: "ترجمة آلية"
+  }
+};
+
+// client/src/i18n/locales/nl/viewer.json
+var viewer_default9 = {
+  _review: [
+    "*"
+  ],
+  deck: {
+    untitled: "Presentatie",
+    references: "Referenties"
+  },
+  controls: {
+    fullscreen: "Volledig scherm",
+    fullscreenTitle: "Volledig scherm (F)",
+    overview: "Overzicht",
+    overviewTitle: "Dia-overzicht (G)",
+    slides: "Dia's",
+    noSection: "(Geen sectie)"
+  },
+  frames: {
+    graph: "Grafiek",
+    model: "3D-model",
+    molecule: "Molecuul"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n} pagina (fragmenten uitgevouwen)",
+      other: "{n} pagina's (fragmenten uitgevouwen)"
+    },
+    backgroundHint: "zet {setting} aan in de afdrukinstellingen",
+    backgroundGraphics: "Achtergrondafbeeldingen",
+    print: "Afdrukken / Opslaan als PDF"
+  },
+  poll: {
+    next: "Volgende →",
+    answer: "Antwoord: {answer}",
+    answerRange: "Antwoord met een getal van {min} tot {max}",
+    answersWhenClosed: "Antwoorden verschijnen als de stemming sluit",
+    answerWords: "Antwoord met een woord of korte zin",
+    wordsWhenClosed: "Woorden verschijnen als de stemming sluit",
+    waitingForWords: "Wachten op woorden",
+    askFromPhone: "Stel tijdens Live presenteren vragen vanaf je telefoon",
+    more: "+ {n} meer",
+    questionsComing: "Vragen verschijnen hier zodra ze binnenkomen",
+    marketGame: "Een marktspel: het publiek koopt en verkoopt op de telefoon in Live presenteren",
+    orders: {
+      one: "{n} order binnen",
+      other: "{n} orders binnen"
+    },
+    buyersSellers: "{buyers} kopers · {sellers} verkopers",
+    marketHow: "Kopers bieden een prijs; verkopers vragen er een.",
+    units: "{n} eenheden",
+    demand: "Vraag (biedingen)",
+    supply: "Aanbod (laatprijzen)",
+    dashed: "Gestreept: echte waarden en kosten",
+    supplyDemand: "Vraag en aanbod",
+    priceLine: "Prijs {price}",
+    equilibrium: "Evenwicht {price}",
+    answers: {
+      one: "{n} antwoord",
+      other: "{n} antwoorden"
+    },
+    average: "gemiddeld {average}",
+    waiting: "Wachtend op goedkeuring: {n}",
+    trades: {
+      one: "{n} transactie",
+      other: "{n} transacties"
+    },
+    tradesOf: {
+      one: "{n} transactie van {possible} mogelijke",
+      other: "{n} transacties van {possible} mogelijke"
+    },
+    gains: "{percent}% van de mogelijke winst",
+    price: "prijs {price}",
+    noPrice: "geen prijs: geen enkel bod kwam overeen met een laatprijs",
+    median: "mediaan {median}",
+    questionsLive: "Vragen verschijnen hier in Live presenteren",
+    onceApproved: "zodra je ze goedkeurt",
+    marketOpen: "Markt {state}",
+    marketClosed: "Markt {state}",
+    ordersLive: "Orders verschijnen hier in Live presenteren",
+    votingOpen: "Stemming is {state}",
+    winnerNext: "de winnaar volgt hierna",
+    pickAll: "kies alles wat van toepassing is",
+    votingClosed: "Stemming {state}",
+    marketOpenWord: "open",
+    marketClosedWord: "gesloten",
+    votingOpenWord: "open",
+    votingClosedWord: "gesloten",
+    wordsLive: "Woorden verschijnen hier in Live presenteren",
+    ratingsLive: "Beoordelingen verschijnen hier in Live presenteren",
+    winnerSlideNext: "De dia van het winnende antwoord volgt hierna",
+    votesLive: "Stemmen verschijnen hier in Live presenteren",
+    severalAllowed: "meerdere antwoorden toegestaan",
+    fromTo: "van {min} tot {max}",
+    clickToGo: "Klik op een antwoord om naar de dia ervan te gaan",
+    answerOnPhone: "Antwoord op je telefoon: {link}",
+    scanOrGo: "Scan, of ga naar",
+    waitingForAnswers: "Wachten op antwoorden"
+  },
+  annotate: {
+    toolbar: "Aantekenen",
+    toggle: "Aantekenen (D)",
+    pen: "Pen",
+    highlighter: "Markeerstift",
+    eraser: "Gum (E)",
+    laser: "Laseraanwijzer",
+    red: "Rood",
+    orange: "Oranje",
+    green: "Groen",
+    blue: "Blauw",
+    purple: "Paars",
+    white: "Wit",
+    black: "Zwart",
+    thin: "Dun",
+    medium: "Middel",
+    thick: "Dik",
+    undo: "Ongedaan maken (Ctrl+Z)",
+    clear: "Dia wissen",
+    clearConfirm: "De inkt op deze dia wissen?",
+    newBoard: "Nieuw bord na deze dia",
+    board: "Bord",
+    deleteBoard: "Dit bord verwijderen",
+    deleteBoardConfirm: "Dit bord en de inkt erop verwijderen?",
+    stop: "Stoppen met aantekenen (Esc)",
+    done: "Gereed",
+    saving: "Opslaan…",
+    saved: "Opgeslagen",
+    keptLocally: "Op dit apparaat bewaard. Het wordt opgeslagen wanneer je de presentatie weer opent."
+  },
+  presenter: {
+    windowTitle: "Presentatorweergave — {title}",
+    slideOf: "Dia {n} / {total}",
+    prev: "← Vorige",
+    prevTitle: "Vorige (←)",
+    next: "Volgende →",
+    nextTitle: "Volgende (→)",
+    elapsed: "Tijd sinds de start",
+    notes: "Sprekersnotities",
+    noNotes: "Geen notities bij deze dia",
+    upcoming: "Volgende dia’s",
+    presentingIn: "Presenteren in het {language}",
+    showSourceNotes: "Notities in het {language} tonen",
+    sourceNotes: "Notities in het {language}"
+  },
+  elements: {
+    play: "Afspelen",
+    stop: "Stoppen",
+    zoomIn: "Inzoomen",
+    zoomOut: "Uitzoomen",
+    showWhole: "Hele afbeelding tonen",
+    fade: "Overvloeien tussen de afbeeldingen"
+  },
+  language: {
+    choose: "Taal",
+    machine: "Machinaal vertaald"
+  }
+};
+
+// client/src/i18n/locales/ko/viewer.json
+var viewer_default10 = {
+  _review: [
+    "*"
+  ],
+  deck: {
+    untitled: "프레젠테이션",
+    references: "참고 문헌"
+  },
+  controls: {
+    fullscreen: "전체 화면",
+    fullscreenTitle: "전체 화면으로 보기(F)",
+    overview: "전체 보기",
+    overviewTitle: "슬라이드 전체 보기(G)",
+    slides: "슬라이드",
+    noSection: "(구역 없음)"
+  },
+  frames: {
+    graph: "그래프",
+    model: "3D 모델",
+    molecule: "분자"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n}페이지(단계를 모두 펼침)",
+      other: "{n}페이지(단계를 모두 펼침)"
+    },
+    backgroundHint: "인쇄 설정에서 {setting}을(를) 켜세요",
+    backgroundGraphics: "배경 그래픽",
+    print: "인쇄 / PDF로 저장"
+  },
+  poll: {
+    next: "다음 →",
+    answer: "정답: {answer}",
+    answerRange: "{min}에서 {max} 사이의 숫자로 답하세요",
+    answersWhenClosed: "투표가 끝나면 답이 표시됩니다",
+    answerWords: "단어나 짧은 구로 답하세요",
+    wordsWhenClosed: "투표가 끝나면 단어가 표시됩니다",
+    waitingForWords: "단어를 기다리는 중",
+    askFromPhone: "실시간 발표 중에 휴대폰으로 질문하세요",
+    more: "+ {n}개 더",
+    questionsComing: "질문이 들어오면 여기에 표시됩니다",
+    marketGame: "시장 게임: 실시간 발표 중에 청중이 휴대폰으로 사고팝니다",
+    orders: {
+      one: "주문 {n}건 접수",
+      other: "주문 {n}건 접수"
+    },
+    buyersSellers: "구매자 {buyers}명 · 판매자 {sellers}명",
+    marketHow: "구매자는 살 가격을 제시하고, 판매자는 팔 가격을 제시합니다.",
+    units: "{n}단위",
+    demand: "수요(매수 호가)",
+    supply: "공급(매도 호가)",
+    dashed: "점선: 실제 가치와 비용",
+    supplyDemand: "수요와 공급",
+    priceLine: "가격 {price}",
+    equilibrium: "균형 가격 {price}",
+    answers: {
+      one: "응답 {n}개",
+      other: "응답 {n}개"
+    },
+    average: "평균 {average}",
+    waiting: "{n}개 승인 대기 중",
+    trades: {
+      one: "거래 {n}건",
+      other: "거래 {n}건"
+    },
+    tradesOf: {
+      one: "가능한 {possible}건 중 거래 {n}건",
+      other: "가능한 {possible}건 중 거래 {n}건"
+    },
+    gains: "가능한 이익의 {percent}%",
+    price: "가격 {price}",
+    noPrice: "가격 없음: 매수 호가와 맞는 매도 호가가 없음",
+    median: "중앙값 {median}",
+    questionsLive: "실시간 발표 중에 질문이 여기에 표시됩니다",
+    onceApproved: "승인하면 표시됩니다",
+    marketOpen: "시장 {state}",
+    marketClosed: "시장 {state}",
+    ordersLive: "실시간 발표 중에 주문이 여기에 표시됩니다",
+    votingOpen: "투표 {state}",
+    winnerNext: "다음에 1위가 표시됩니다",
+    pickAll: "해당하는 항목을 모두 고르세요",
+    votingClosed: "투표 {state}",
+    marketOpenWord: "열림",
+    marketClosedWord: "마감",
+    votingOpenWord: "진행 중",
+    votingClosedWord: "마감",
+    wordsLive: "실시간 발표 중에 단어가 여기에 표시됩니다",
+    ratingsLive: "실시간 발표 중에 평점이 여기에 표시됩니다",
+    winnerSlideNext: "다음에 1위 답의 슬라이드가 표시됩니다",
+    votesLive: "실시간 발표 중에 투표가 여기에 표시됩니다",
+    severalAllowed: "복수 응답 가능",
+    fromTo: "{min}~{max}",
+    clickToGo: "답을 클릭하면 해당 슬라이드로 이동합니다",
+    answerOnPhone: "휴대폰으로 답하세요: {link}",
+    scanOrGo: "스캔하거나 다음 주소로 이동하세요",
+    waitingForAnswers: "응답을 기다리는 중"
+  },
+  annotate: {
+    toolbar: "필기",
+    toggle: "필기 (D)",
+    pen: "펜",
+    highlighter: "형광펜",
+    eraser: "지우개 (E)",
+    laser: "레이저 포인터",
+    red: "빨강",
+    orange: "주황",
+    green: "초록",
+    blue: "파랑",
+    purple: "보라",
+    white: "흰색",
+    black: "검은색",
+    thin: "가늘게",
+    medium: "보통",
+    thick: "굵게",
+    undo: "실행 취소 (Ctrl+Z)",
+    clear: "슬라이드 지우기",
+    clearConfirm: "이 슬라이드의 필기를 지울까요?",
+    newBoard: "이 슬라이드 뒤에 새 보드",
+    board: "보드",
+    deleteBoard: "이 보드 삭제",
+    deleteBoardConfirm: "이 보드와 필기를 삭제할까요?",
+    stop: "필기 끝내기 (Esc)",
+    done: "완료",
+    saving: "저장 중…",
+    saved: "저장됨",
+    keptLocally: "이 기기에 보관했습니다. 다음에 프레젠테이션을 열 때 저장됩니다."
+  },
+  presenter: {
+    windowTitle: "발표자 보기 — {title}",
+    slideOf: "슬라이드 {n} / {total}",
+    prev: "← 이전",
+    prevTitle: "이전 (←)",
+    next: "다음 →",
+    nextTitle: "다음 (→)",
+    elapsed: "시작한 뒤 지난 시간",
+    notes: "발표자 노트",
+    noNotes: "이 슬라이드에는 노트가 없습니다",
+    upcoming: "다음 슬라이드",
+    presentingIn: "{language}(으)로 발표 중",
+    showSourceNotes: "{language} 노트 보기",
+    sourceNotes: "{language} 노트"
+  },
+  elements: {
+    play: "재생",
+    stop: "정지",
+    zoomIn: "확대",
+    zoomOut: "축소",
+    showWhole: "전체 그림 보기",
+    fade: "두 그림 사이 페이드"
+  },
+  language: {
+    choose: "언어",
+    machine: "기계 번역"
+  }
+};
+
+// client/src/i18n/locales/ru/viewer.json
+var viewer_default11 = {
+  _review: [
+    "*"
+  ],
+  deck: {
+    untitled: "Презентация",
+    references: "Список литературы"
+  },
+  controls: {
+    fullscreen: "Во весь экран",
+    fullscreenTitle: "Во весь экран (F)",
+    overview: "Обзор",
+    overviewTitle: "Обзор слайдов (G)",
+    slides: "Слайды",
+    noSection: "(Без раздела)"
+  },
+  frames: {
+    graph: "График",
+    model: "3D-модель",
+    molecule: "Молекула"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n} страница (фрагменты развёрнуты)",
+      few: "{n} страницы (фрагменты развёрнуты)",
+      many: "{n} страниц (фрагменты развёрнуты)",
+      other: "{n} страницы (фрагменты развёрнуты)"
+    },
+    backgroundHint: "включите «{setting}» в настройках печати",
+    backgroundGraphics: "Фоновая графика",
+    print: "Печать / Сохранить как PDF"
+  },
+  poll: {
+    next: "Далее →",
+    answer: "Ответ: {answer}",
+    answerRange: "Ответьте числом от {min} до {max}",
+    answersWhenClosed: "Ответы появятся после окончания голосования",
+    answerWords: "Ответьте словом или короткой фразой",
+    wordsWhenClosed: "Слова появятся после окончания голосования",
+    waitingForWords: "Ждём слов",
+    askFromPhone: "Задавайте вопросы с телефона во время живого показа",
+    more: "+ ещё {n}",
+    questionsComing: "Вопросы появляются здесь по мере поступления",
+    marketGame: "Рыночная игра: слушатели покупают и продают с телефонов во время живого показа",
+    orders: {
+      one: "Получена {n} заявка",
+      few: "Получено {n} заявки",
+      many: "Получено {n} заявок",
+      other: "Получено {n} заявки"
+    },
+    buyersSellers: "Покупателей: {buyers} · продавцов: {sellers}",
+    marketHow: "Покупатели предлагают цену, продавцы называют свою.",
+    units: "{n} ед.",
+    demand: "Спрос (заявки на покупку)",
+    supply: "Предложение (заявки на продажу)",
+    dashed: "Пунктир: истинные ценности и издержки",
+    supplyDemand: "Спрос и предложение",
+    priceLine: "Цена {price}",
+    equilibrium: "Равновесие {price}",
+    answers: {
+      one: "{n} ответ",
+      few: "{n} ответа",
+      many: "{n} ответов",
+      other: "{n} ответа"
+    },
+    average: "среднее {average}",
+    waiting: "Ждут одобрения: {n}",
+    trades: {
+      one: "{n} сделка",
+      few: "{n} сделки",
+      many: "{n} сделок",
+      other: "{n} сделки"
+    },
+    tradesOf: {
+      one: "{n} сделка из {possible} возможных",
+      few: "{n} сделки из {possible} возможных",
+      many: "{n} сделок из {possible} возможных",
+      other: "{n} сделки из {possible} возможных"
+    },
+    gains: "{percent}% возможного выигрыша",
+    price: "цена {price}",
+    noPrice: "цены нет: ни одна заявка на покупку не совпала с заявкой на продажу",
+    median: "медиана {median}",
+    questionsLive: "Вопросы появятся здесь во время живого показа",
+    onceApproved: "после вашего одобрения",
+    marketOpen: "Рынок {state}",
+    marketClosed: "Рынок {state}",
+    ordersLive: "Заявки появятся здесь во время живого показа",
+    votingOpen: "Голосование {state}",
+    winnerNext: "далее покажем победителя",
+    pickAll: "выберите все подходящие",
+    votingClosed: "Голосование {state}",
+    marketOpenWord: "открыт",
+    marketClosedWord: "закрыт",
+    votingOpenWord: "открыто",
+    votingClosedWord: "закрыто",
+    wordsLive: "Слова появятся здесь во время живого показа",
+    ratingsLive: "Оценки появятся здесь во время живого показа",
+    winnerSlideNext: "Далее покажем слайд ответа-победителя",
+    votesLive: "Голоса появятся здесь во время живого показа",
+    severalAllowed: "можно выбрать несколько ответов",
+    fromTo: "от {min} до {max}",
+    clickToGo: "Нажмите на ответ, чтобы перейти к его слайду",
+    answerOnPhone: "Отвечайте с телефона: {link}",
+    scanOrGo: "Отсканируйте или перейдите по адресу",
+    waitingForAnswers: "Ждём ответов"
+  },
+  annotate: {
+    toolbar: "Рисование",
+    toggle: "Рисование (D)",
+    pen: "Перо",
+    highlighter: "Маркер",
+    eraser: "Ластик (E)",
+    laser: "Лазерная указка",
+    red: "Красный",
+    orange: "Оранжевый",
+    green: "Зелёный",
+    blue: "Синий",
+    purple: "Фиолетовый",
+    white: "Белый",
+    black: "Чёрный",
+    thin: "Тонкая",
+    medium: "Средняя",
+    thick: "Толстая",
+    undo: "Отменить (Ctrl+Z)",
+    clear: "Очистить слайд",
+    clearConfirm: "Стереть рисунки на этом слайде?",
+    newBoard: "Новая доска после этого слайда",
+    board: "Доска",
+    deleteBoard: "Удалить эту доску",
+    deleteBoardConfirm: "Удалить эту доску и рисунки на ней?",
+    stop: "Закончить рисование (Esc)",
+    done: "Готово",
+    saving: "Сохранение…",
+    saved: "Сохранено",
+    keptLocally: "Сохранено на этом устройстве. Изменения сохранятся, когда вы снова откроете презентацию."
+  },
+  presenter: {
+    windowTitle: "Режим докладчика — {title}",
+    slideOf: "Слайд {n} / {total}",
+    prev: "← Назад",
+    prevTitle: "Назад (←)",
+    next: "Далее →",
+    nextTitle: "Далее (→)",
+    elapsed: "Время с начала",
+    notes: "Заметки докладчика",
+    noNotes: "К этому слайду нет заметок",
+    upcoming: "Следующие слайды",
+    presentingIn: "Показ на языке: {language}",
+    showSourceNotes: "Показать заметки на языке: {language}",
+    sourceNotes: "Заметки на языке: {language}"
+  },
+  elements: {
+    play: "Воспроизвести",
+    stop: "Стоп",
+    zoomIn: "Увеличить",
+    zoomOut: "Уменьшить",
+    showWhole: "Показать изображение целиком",
+    fade: "Плавный переход между изображениями"
+  },
+  language: {
+    choose: "Язык",
+    machine: "Машинный перевод"
+  }
+};
+
+// client/src/i18n/viewer.js
+var FILES = { en: viewer_default, es: viewer_default2, zh: viewer_default3, de: viewer_default4, fr: viewer_default5, ja: viewer_default6, pt: viewer_default7, ar: viewer_default8, nl: viewer_default9, ko: viewer_default10, ru: viewer_default11 };
+var VIEWER_LANGUAGES = Object.keys(FILES);
+function flatten(obj, prefix = "", out = {}) {
+  for (const [k, v] of Object.entries(obj || {})) {
+    if (k.startsWith("_")) continue;
+    const key = prefix ? `${prefix}.${k}` : k;
+    if (v && typeof v === "object" && !Array.isArray(v)) flatten(v, key, out);
+    else if (typeof v === "string") out[key] = v;
+  }
+  return out;
+}
+var EN = { ...flatten(viewer_default), _lang: "en" };
+var cache4 = { en: EN };
+function viewerWords(locale) {
+  const tag = typeof locale === "string" ? locale.toLowerCase() : "";
+  const code2 = FILES[tag] ? tag : FILES[tag.split(/[-_]/)[0]] ? tag.split(/[-_]/)[0] : "en";
+  if (!cache4[code2]) cache4[code2] = { ...EN, ...flatten(FILES[code2]), _lang: code2 };
+  return { ...cache4[code2] };
+}
+
+// client/src/utils/deckLang.js
+function cleanLang(tag) {
+  if (typeof tag !== "string") return null;
+  const t = tag.trim().replace(/_/g, "-");
+  if (!t || t.length > 35 || !/^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$/.test(t)) return null;
+  return t.split("-").map((part2, i) => {
+    if (i === 0) return part2.toLowerCase();
+    if (part2.length === 4 && /^[A-Za-z]+$/.test(part2)) return part2[0].toUpperCase() + part2.slice(1).toLowerCase();
+    if (part2.length === 2 && /^[A-Za-z]+$/.test(part2)) return part2.toUpperCase();
+    return part2.toLowerCase();
+  }).join("-");
+}
+var base3 = (lang) => (cleanLang(lang) || "").split("-")[0];
+var RTL_LANGS = ["ar", "he", "fa", "ur"];
+var isRtl = (lang) => RTL_LANGS.includes(base3(lang));
+function langFont(lang) {
+  const code2 = cleanLang(lang);
+  if (!code2) return null;
+  const b = base3(code2);
+  if (b === "zh") return /-(Hant|TW|HK|MO)\b/.test(code2) ? "Noto Sans TC" : "Noto Sans SC";
+  if (b === "ja") return "Noto Sans JP";
+  if (b === "ko") return "Noto Sans KR";
+  if (b === "ar" || b === "fa" || b === "ur") return "Noto Sans Arabic";
+  if (b === "he") return "Noto Sans Hebrew";
+  return null;
+}
+function langFontHref(lang) {
+  const font = langFont(lang);
+  return font ? `https://fonts.googleapis.com/css2?family=${font.replace(/ /g, "+")}:wght@400;700&display=swap` : "";
+}
+function withLangFont(stack, lang) {
+  const font = langFont(lang);
+  if (!font) return stack || "";
+  return stack ? `${stack}, '${font}'` : `'${font}', sans-serif`;
+}
+
 // client/src/utils/annotationOverlay.js
 function installAnnotations(config) {
   const NS = "http://www.w3.org/2000/svg";
@@ -28360,8 +30202,40 @@ function installAnnotations(config) {
   const set = config.set;
   set.slides = set.slides || {};
   set.boards = set.boards || [];
+  const T2 = Object.assign({
+    toolbar: "Annotate",
+    toggle: "Annotate (D)",
+    pen: "Pen",
+    highlighter: "Highlighter",
+    eraser: "Eraser (E)",
+    laser: "Laser pointer",
+    red: "Red",
+    orange: "Orange",
+    green: "Green",
+    blue: "Blue",
+    purple: "Purple",
+    white: "White",
+    black: "Black",
+    thin: "Thin",
+    medium: "Medium",
+    thick: "Thick",
+    undo: "Undo (Ctrl+Z)",
+    clear: "Clear slide",
+    clearConfirm: "Clear the ink on this slide?",
+    newBoard: "New board after this slide",
+    board: "Board",
+    deleteBoard: "Delete this board",
+    deleteBoardConfirm: "Delete this board and its ink?",
+    stop: "Stop annotating (Esc)",
+    done: "Done",
+    saving: "Saving…",
+    saved: "Saved",
+    keptLocally: "Kept on this device. It saves when you next open the presentation."
+  }, config.words || {});
   const COLORS4 = ["#ef4444", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7", "#ffffff", "#111827"];
+  const COLOR_NAMES = ["red", "orange", "green", "blue", "purple", "white", "black"];
   const SIZES = [3, 6, 12];
+  const SIZE_NAMES = ["thin", "medium", "thick"];
   const ERASE_RADIUS = 10;
   let tool = null;
   let color2 = COLORS4[0];
@@ -28487,7 +30361,7 @@ function installAnnotations(config) {
   function clearPage() {
     const section = currentPage();
     const paths = section && pathsOf(section);
-    if (!paths || !paths.length || !confirm("Clear the ink on this slide?")) return;
+    if (!paths || !paths.length || !confirm(T2.clearConfirm)) return;
     pushUndo(section, { type: "clear", paths: paths.splice(0) });
     render2(section);
     scheduleSave();
@@ -28518,7 +30392,7 @@ function installAnnotations(config) {
   function deleteBoard() {
     const section = currentPage();
     const board = boardOf(section);
-    if (!board || board.paths.length && !confirm("Delete this board and its ink?")) return;
+    if (!board || board.paths.length && !confirm(T2.deleteBoardConfirm)) return;
     set.boards = set.boards.filter((b) => b !== board);
     for (const b of set.boards) if (b.afterId === board.id) b.afterId = board.afterId;
     Reveal.prev();
@@ -28537,7 +30411,7 @@ function installAnnotations(config) {
   }
   const hasInk = () => Object.values(set.slides).some((s) => s.paths.length) || set.boards.length > 0;
   function scheduleSave() {
-    status("Saving…");
+    status(T2.saving);
     flush();
   }
   function flush() {
@@ -28549,7 +30423,7 @@ function installAnnotations(config) {
   }
   window.addEventListener("message", (e) => {
     if (e.source !== window.parent || e.data?.type !== `${config.message}:status`) return;
-    status(e.data.saved ? "Saved" : "Kept on this device. It saves when you next open the presentation.");
+    status(e.data.saved ? T2.saved : T2.keptLocally);
   });
   const shield = document.createElement("div");
   shield.className = "pp-shield";
@@ -28684,7 +30558,8 @@ function installAnnotations(config) {
   const bar = document.createElement("div");
   bar.className = "pp-bar";
   bar.setAttribute("role", "toolbar");
-  bar.setAttribute("aria-label", "Annotate");
+  bar.setAttribute("aria-label", T2.toolbar);
+  if (config.lang) bar.setAttribute("lang", config.lang);
   const button = (label, content, onClick, extra = "") => {
     const b = document.createElement("button");
     b.type = "button";
@@ -28698,18 +30573,19 @@ function installAnnotations(config) {
     });
     return b;
   };
+  const esc15 = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const sep = () => Object.assign(document.createElement("span"), { className: "pp-sep" });
   const toolButtons = {};
   const swatchButtons = [], sizeButtons = [];
-  const toggle = button("Annotate (D)", "&#9998;", () => setTool(tool ? null : "pen"), "pp-toggle");
+  const toggle = button(T2.toggle, "&#9998;", () => setTool(tool ? null : "pen"), "pp-toggle");
   bar.append(toggle);
-  for (const [name50, label, icon] of [["pen", "Pen", "&#9998;"], ["highlighter", "Highlighter", "&#9646;"], ["eraser", "Eraser (E)", "&#9003;"], ["laser", "Laser pointer", "&#9673;"]]) {
+  for (const [name50, label, icon] of [["pen", T2.pen, "&#9998;"], ["highlighter", T2.highlighter, "&#9646;"], ["eraser", T2.eraser, "&#9003;"], ["laser", T2.laser, "&#9673;"]]) {
     toolButtons[name50] = button(label, icon, () => setTool(name50));
     bar.append(toolButtons[name50]);
   }
   bar.append(sep());
-  for (const c of COLORS4) {
-    const b = button(`Color ${c}`, `<span class="pp-swatch" style="background:${c}"></span>`, () => {
+  for (const [i, c] of COLORS4.entries()) {
+    const b = button(T2[COLOR_NAMES[i]], `<span class="pp-swatch" style="background:${c}"></span>`, () => {
       color2 = c;
       if (tool !== "highlighter") setTool("pen");
       refresh();
@@ -28719,8 +30595,8 @@ function installAnnotations(config) {
     bar.append(b);
   }
   bar.append(sep());
-  for (const s of SIZES) {
-    const b = button(`Width ${s}`, `<span class="pp-dot" style="width:${s + 3}px;height:${s + 3}px"></span>`, () => {
+  for (const [i, s] of SIZES.entries()) {
+    const b = button(T2[SIZE_NAMES[i]], `<span class="pp-dot" style="width:${s + 3}px;height:${s + 3}px"></span>`, () => {
       size = s;
       refresh();
     });
@@ -28729,15 +30605,15 @@ function installAnnotations(config) {
     bar.append(b);
   }
   bar.append(sep());
-  bar.append(button("Undo (Ctrl+Z)", "&#8630;", undo));
-  bar.append(button("Clear slide", "&#128465;", clearPage));
+  bar.append(button(T2.undo, "&#8630;", undo));
+  bar.append(button(T2.clear, "&#128465;", clearPage));
   bar.append(sep());
-  bar.append(button("New board after this slide", "&#65291; Board", addBoard));
-  bar.append(button("Delete this board", "&#10005; Board", deleteBoard, "pp-board-only"));
+  bar.append(button(T2.newBoard, "&#65291; " + esc15(T2.board), addBoard));
+  bar.append(button(T2.deleteBoard, "&#10005; " + esc15(T2.board), deleteBoard, "pp-board-only"));
   const statusEl = Object.assign(document.createElement("span"), { className: "pp-status" });
   statusEl.setAttribute("aria-live", "polite");
   bar.append(statusEl);
-  bar.append(button("Stop annotating (Esc)", "Done", () => setTool(null)));
+  bar.append(button(T2.stop, esc15(T2.done), () => setTool(null)));
   for (const type of ["pointerdown", "touchstart", "mousedown"]) bar.addEventListener(type, (e) => e.stopPropagation());
   document.body.appendChild(bar);
   function status(text) {
@@ -34623,7 +36499,7 @@ ${css}
 
 // raw:client/src/themes/bauhaus.css
 var bauhaus_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Bauhaus theme's stylesheet: what it adds to its colors and its font
    (utils/themes.js). It's scoped to .deck-theme-bauhaus, a class on the
@@ -34691,7 +36567,7 @@ var bauhaus_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/pixel.css
 var pixel_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Pixel theme's stylesheet: an 8-bit look on top of its colors and
    fonts (utils/themes.js: Pixelify Sans for text, Press Start 2P for
@@ -34754,7 +36630,7 @@ var pixel_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/mission.css
 var mission_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Mission theme's stylesheet: an engineering drawing on top of its
    colors and fonts (utils/themes.js: IBM Plex Sans for text, Barlow Condensed
@@ -34833,7 +36709,7 @@ var mission_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/turin.css
 var turin_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Turin theme's stylesheet: LaTeX Beamer, after its Madrid and Warsaw
    themes, in Beamer's structure blue (#3333b3) and Computer Modern Sans
@@ -34960,7 +36836,7 @@ var turin_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/gutter.css
 var gutter_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Gutter theme's stylesheet: a code editor, for code-heavy talks. Light
    slides with an editor's gutter down the left and its status bar along the
@@ -35152,7 +37028,7 @@ var gutter_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/lemma.css
 var lemma_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Lemma theme's stylesheet: LaTeX Beamer for mathematics, in a slate
    structure color (#26426e) and Computer Modern Sans (utils/themes.js: the
@@ -35317,7 +37193,7 @@ var lemma_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/beamline.css
 var beamline_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Beamline theme's stylesheet: particle physics. A beam pipe's dark
    (#0a0e17), Cherenkov blue (#4fb4ff) and RF copper (#e08a4f); Manrope
@@ -35496,7 +37372,7 @@ var beamline_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/kourou.css
 var kourou_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Kourou theme's stylesheet: space science, after the look of an agency's
    science website. Deep navy (#003247) and signal red (#cf1d39), Titillium
@@ -35819,7 +37695,7 @@ var kourou_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/ledger.css
 var ledger_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Ledger theme's stylesheet: a spreadsheet, for pitches and anything
    with a model behind it. Gridlines, column letters and row numbers, and a
@@ -36007,7 +37883,7 @@ var ledger_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/preprint.css
 var preprint_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Preprint theme's stylesheet: slides set like a paper, in Computer
    Modern Serif on paper white (utils/themes.js: the font and the text sizes,
@@ -36214,7 +38090,7 @@ var preprint_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/transit.css
 var transit_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Transit theme's stylesheet: a transit map and its signs, in Barlow,
    a typeface after highway signs (utils/themes.js: the font and the text
@@ -36556,7 +38432,7 @@ var transit_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/trace.css
 var trace_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Trace theme's stylesheet: algorithms, drawn as a careful trace on a
    whiteboard. A dot grid, ink and a pointer indigo (#4338ca), titles in
@@ -36761,7 +38637,7 @@ var trace_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/prompt.css
 var prompt_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Prompt theme's stylesheet: a terminal window. Every slide sits in the
    window, under its title bar; titles are commands typed after the prompt,
@@ -36998,7 +38874,7 @@ var prompt_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/zenith.css
 var zenith_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Zenith theme's stylesheet: space science, photo-led, on black.
    Headings in Inter 800 with tight leading, text in Public Sans, labels in
@@ -37236,7 +39112,7 @@ var zenith_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/quincunx.css
 var quincunx_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Quincunx theme's stylesheet: probability and statistics, drawn as a
    Galton board. Glass (#f3f6f6) slides in ink (#11262e), with brass
@@ -37555,7 +39431,7 @@ var quincunx_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/partition.css
 var partition_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Partition theme's stylesheet: linear algebra, every slide drawn as a
    partitioned matrix. Paper (#f7f7f5) and ink (#16191e), cobalt (#2d55c4)
@@ -37846,7 +39722,7 @@ var partition_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/holdout.css
 var holdout_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Holdout theme's stylesheet: machine learning, on a figure page.
    Paper (#f7f8f6) and ink (#161b22): ink draws structure, and color is kept
@@ -38186,7 +40062,7 @@ var holdout_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/separatrix.css
 var separatrix_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Separatrix theme's stylesheet: dynamical systems, phase portraits in
    fading ink. Paper (#eef1ec), sheet (#f7f8f5) for panels, ink (#15242a),
@@ -38498,7 +40374,7 @@ var separatrix_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/runlevel.css
 var runlevel_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Runlevel theme's stylesheet: Linux systems, drawn as a text-mode
    configuration screen. Each slide is a pale dialog (#e3e7e8) with a hard
@@ -38875,7 +40751,7 @@ var runlevel_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/fanout.css
 var fanout_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Fanout theme's stylesheet: SaaS architecture, drawn as an
    architecture review's sheets. Ink (#18222d) on a cool canvas (#eef2f5),
@@ -39282,7 +41158,7 @@ var fanout_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/cell.css
 var cell_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Cell theme's stylesheet: cell biology on a stained slide. Slide
    glass (#faf7f5) in hematoxylin (#3b1f5e, text #2e1c45), eosin pink
@@ -39701,7 +41577,7 @@ var cell_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/graticule.css
 var graticule_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Graticule theme's stylesheet: maps and spatial data, drawn as a
    printed topographic sheet. Near-black ink (#1c2321) on a cool map white
@@ -40136,7 +42012,7 @@ var graticule_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/eigenstate.css
 var eigenstate_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Eigenstate theme's stylesheet: quantum mechanics, drawn as a
    textbook's figures of wave functions. Ink (#1d1f4f, text #22233a) on a
@@ -40538,7 +42414,7 @@ var eigenstate_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/mise.css
 var mise_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Mise theme's stylesheet: recipes and cooking, drawn as a well-used
    recipe index card. White card stock (#fdfdfb) ruled in faint blue (the
@@ -40928,7 +42804,7 @@ var mise_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/valence.css
 var valence_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Valence theme's stylesheet: introductory chemistry, on the
    hexagonal graph paper skeletal formulas are drawn on. Carbon charcoal
@@ -41373,7 +43249,7 @@ var valence_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/quadrille.css
 var quadrille_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Quadrille theme's stylesheet: high school geometry on graph paper.
    A pale blue grid (#dde9f2, every fifth line #bcd4e6) on white paper
@@ -41766,7 +43642,7 @@ var quadrille_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/inspiral.css
 var inspiral_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Inspiral theme's stylesheet: gravitational-wave astronomy. Content
    slides are a paper's data figures: ink (#101828, text #1d2433) on a cool
@@ -42231,7 +44107,7 @@ var inspiral_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/parti.css
 var parti_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Parti theme's stylesheet: architecture, drawn as a set of drawing
    sheets. Graphite (#161616, text #1f1f1e) on a pale board (#f5f5f2), a
@@ -42651,7 +44527,7 @@ var parti_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/downforce.css
 var downforce_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Downforce theme's stylesheet: race-car engineering, drawn as a
    timing screen. Dark, because the screens a pit wall and a broadcast read
@@ -43051,7 +44927,7 @@ var downforce_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/parallax.css
 var parallax_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Parallax theme's stylesheet: the look of Parallax's own site. Ink
    (#0c0c0d) on paper (#fafaf7), with the red (#ee2b2b) and blue (#1e60ff)
@@ -43424,7 +45300,7 @@ var parallax_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/parallax-dark.css
 var parallax_dark_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Parallax Dark theme's stylesheet: the Parallax theme (parallax.css)
    with the lights off. Paper (#fafaf7) on ink (#121214), with the same red
@@ -43798,7 +45674,7 @@ var parallax_dark_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/fabrica.css
 var fabrica_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Fabrica theme's stylesheet: anatomy and physiology as the plates of
    an anatomical atlas. Sepia ink (#2a1f17) on vellum (#f6f0e4), and the
@@ -44197,7 +46073,7 @@ var fabrica_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/manifest.css
 var manifest_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Manifest theme's stylesheet: international supply chains and
    logistics, as freight paperwork and a port at night. Content slides are
@@ -44754,7 +46630,7 @@ var manifest_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/regolith.css
 var regolith_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Regolith theme's stylesheet: planetary science, from the surface to
    the core. Content slides are a field geologist's plate: deep-space ink
@@ -45354,7 +47230,7 @@ var regolith_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/equilibrium.css
 var equilibrium_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Equilibrium theme's stylesheet: supply and demand, for economics.
    Content slides are a market diagram's page: ink (#13212e, text #26323d)
@@ -45901,7 +47777,7 @@ var equilibrium_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/overtone.css
 var overtone_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Overtone theme's stylesheet: music theory and acoustics. Ink
    (#171a2b, text #2f3342) on white staff paper (#faf8f3), vermilion
@@ -46462,7 +48338,7 @@ var overtone_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/sheaf.css
 var sheaf_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Sheaf theme's stylesheet: poetry and close reading, autumn and
    harvest. Dusk plum ink (#2b2130, text #3d3439) on a reading edition's
@@ -46996,7 +48872,7 @@ var sheaf_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/cycloid.css
 var cycloid_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Cycloid theme's stylesheet: classical mechanics, as engraved in a
    natural philosopher's plates. Ink (#1b2233, text #2b3241) on a
@@ -47595,7 +49471,7 @@ var cycloid_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/blockfall.css
 var blockfall_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Blockfall theme's stylesheet: a falling-block puzzle game. Slides
    are the well at night (#0f1424, text #dfe4f2, headings white) on a faint
@@ -48147,7 +50023,7 @@ var blockfall_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/veduta.css
 var veduta_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Veduta theme's stylesheet: drawing and linear perspective, as a
    draftsman's perspective plate. Sepia ink (#2e2620, text #3a322b) on
@@ -48727,7 +50603,7 @@ var veduta_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/aporia.css
 var aporia_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Aporia theme's stylesheet: philosophy and ethics, told through
    thought experiments. Ink (#1c1b1f, text #2e2d33) on pale stone
@@ -49273,7 +51149,7 @@ var aporia_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 // raw:client/src/themes/stretto.css
 var stretto_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Copyright (c) 2026 Jessica Birky */
+/* Copyright (c) 2026 Parallax Presentations LLC */
 
 /* The Stretto theme's stylesheet: counterpoint and the Baroque, voices
    that enter one after another. Ivory (#ece4d0, headings #f7f0dd) on a
@@ -50044,16 +51920,16 @@ function statesCss(slides) {
       const states = elementStates(el);
       if (!states.length) continue;
       const values = states.map(stateValues);
-      const base3 = `[data-el="${el.id}"]`;
+      const base4 = `[data-el="${el.id}"]`;
       const where = (sel) => `.reveal .slides :where(${sel})`;
       const turns = values.some((v) => v.flipX || v.flipY || v.scale != null);
       const transform = (v) => `perspective(1000px) rotateX(${v.flipY || 0}deg) rotateY(${v.flipX || 0}deg) scale(${v.scale ?? 1})`;
       const own = [turns && `transform:${transform({})}`, el.backfaceHidden === true && "backface-visibility:hidden"].filter(Boolean);
-      if (own.length) rules.push(`${where(base3)} { ${own.join("; ")}; }`);
+      if (own.length) rules.push(`${where(base4)} { ${own.join("; ")}; }`);
       const line = el.shape === "line" || el.shape === "line-arrow";
       states.forEach((st, i) => {
         const v = values[i];
-        const on = [`${base3}[data-st="${st.id}"]:not([data-hover-st])`, `${base3}[data-hover-st="${st.id}"]`];
+        const on = [`${base4}[data-st="${st.id}"]:not([data-hover-st])`, `${base4}[data-hover-st="${st.id}"]`];
         const decl = [`--st-dur:${v.duration}ms`, `--st-ease:${v.easing}`];
         for (const [key, prop] of [["x", "left"], ["y", "top"], ["width", "width"], ["height", "height"]]) {
           if (v[key] != null) decl.push(`${prop}:${v[key]}px !important`);
@@ -50445,10 +52321,10 @@ var EMBED_KEYS_SCRIPT = `
     })();
 `;
 var hasHtmlEmbeds = (presentation) => (presentation.slides || []).some((s) => (s.elements || []).some((el) => el.type === "html"));
-function buildHtmlEmbed(userHtml, embedW, embedH, withDatasets = false, steps2 = 0) {
+function buildHtmlEmbed(userHtml, embedW, embedH, withDatasets = false, steps2 = 0, lang = "") {
   const initScript = `<script>const EMBED_WIDTH=${embedW},EMBED_HEIGHT=${embedH};(function(){function fit(){document.querySelectorAll('svg').forEach(function(s){if(s._vb)return;var w=parseFloat(s.getAttribute('width')),h=parseFloat(s.getAttribute('height'));if(!s.getAttribute('viewBox')){if(!(w>0&&h>0))return;s.setAttribute('viewBox','0 0 '+w+' '+h);}s.setAttribute('width','100%');s.setAttribute('height','100%');s._vb=1;});}window.addEventListener('load',fit);setTimeout(fit,100);setTimeout(fit,400);new MutationObserver(fit).observe(document.documentElement,{childList:true,subtree:true});})();${EMBED_RESIZE_LISTENER}</script>`;
   const resetStyle = `<style>html,body{margin:0;padding:0;overflow:hidden;width:100%;height:100%;box-sizing:border-box;}canvas{display:block;}svg{display:block;}</style>`;
-  return embedPage(userHtml, initScript + resetStyle + (withDatasets ? EMBED_DATASETS_SCRIPT : ""), { steps: steps2, inDeck: true });
+  return embedPage(userHtml, initScript + resetStyle + (withDatasets ? EMBED_DATASETS_SCRIPT : ""), { steps: steps2, inDeck: true, lang });
 }
 function absoluteSrc(src) {
   if (!src) return src;
@@ -50485,6 +52361,20 @@ function citationParts(el, sideCitations) {
 function cssValue(val) {
   if (val == null) return "";
   return String(val).replace(/[<>"`;{}\\\r\n]/g, "");
+}
+function htmlLangAttr(presentation) {
+  const lang = cleanLang(presentation?.lang);
+  return lang ? ` lang="${lang}"` : "";
+}
+function langFontLink(presentation) {
+  const href = langFontHref(presentation?.lang);
+  return href ? `
+  <link rel="stylesheet" href="${href}">` : "";
+}
+var textDirAttr = (presentation) => isRtl(presentation?.lang) ? ' dir="rtl"' : "";
+function wordsUnder(words, prefix) {
+  const at2 = prefix + ".";
+  return Object.fromEntries(Object.entries(words).filter(([k]) => k.startsWith(at2)).map(([k, v]) => [k.slice(at2.length), v]));
 }
 function sanitizeCustomCSS(css) {
   if (!css || typeof css !== "string") return "";
@@ -50552,7 +52442,7 @@ function themeStyleTag(themeId, colors = null) {
 ${css.replace(/<\/style/gi, "<\\/style")}
   </style>` : "";
 }
-function referencesHtml(citations, markerColor, light = false, font = "") {
+function referencesHtml(citations, markerColor, light = false, font = "", heading = "References") {
   const ink2 = (alpha2) => light ? `rgba(0,0,0,${alpha2})` : `rgba(255,255,255,${alpha2})`;
   const items = citations.entries.map((entry) => {
     const year = entry.year || "";
@@ -50572,7 +52462,7 @@ function referencesHtml(citations, markerColor, light = false, font = "") {
     else if (webLink(entry.url)) line += ` <a href="${sanitizeUrl(webLink(entry.url).href)}" target="_blank" rel="noopener" style="color:rgba(99,102,241,0.8);font-size:0.85em">${escapeHtml(webLink(entry.url).site)}</a>`;
     return `<div style="margin-bottom:8px;line-height:1.5;font-size:14px;color:${ink2(0.85)}">${line}</div>`;
   }).join("\n          ");
-  return `<h2 style="font-size:28px;margin:0 0 20px;color:${ink2(0.95)}">References</h2>
+  return `<h2 style="font-size:28px;margin:0 0 20px;color:${ink2(0.95)}">${escapeHtml(heading)}</h2>
         <div style="columns:${citations.entries.length > 8 ? 2 : 1};column-gap:30px${font ? `;font-family:${font}` : ""}">
           ${items}
         </div>`;
@@ -50584,12 +52474,74 @@ var ADDRESS_GUARD_SCRIPT = `    ['replaceState', 'pushState'].forEach(function (
         try { write.call(window.history, state, unused, url); } catch (e) { /* the address stays as it was */ }
       };
     });`;
+function langMenuHtml(menu, words) {
+  const items = (Array.isArray(menu?.items) ? menu.items : []).filter((i) => i && typeof i.code === "string");
+  if (items.length < 2) return "";
+  const current = items.find((i) => i.code === menu.current) || items[0];
+  const globe = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg>';
+  const list = items.map((i) => {
+    const code2 = escapeHtml(i.code);
+    const href = typeof i.href === "string" && i.href ? ` href="${escapeHtml(i.href)}"` : "";
+    const machine = i.machine ? `<small lang="${escapeHtml(words._lang)}">${escapeHtml(words["language.machine"])}</small>` : "";
+    return `<a role="menuitemradio" tabindex="-1" aria-checked="${i.code === current.code}" data-lang="${code2}"${href}><span lang="${code2}">${escapeHtml(i.name || i.code)}</span>${machine}</a>`;
+  }).join("");
+  return `
+  <style>
+    #lang-menu { position:fixed; top:16px; right:16px; z-index:9999; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+    #lang-btn { display:flex; align-items:center; gap:6px; background:rgba(0,0,0,0.5); color:white; border:1px solid rgba(255,255,255,0.3); border-radius:6px; padding:6px 10px; cursor:pointer; font-size:13px; line-height:1.2; backdrop-filter:blur(4px); transition:background 0.15s; }
+    #lang-btn:hover { background:rgba(0,0,0,0.75); }
+    #lang-list { position:absolute; right:0; top:calc(100% + 6px); min-width:170px; max-height:70vh; overflow:auto; background:rgba(15,15,25,0.96); border:1px solid rgba(255,255,255,0.15); border-radius:8px; padding:4px; box-shadow:0 8px 24px rgba(0,0,0,0.45); }
+    #lang-list[hidden] { display:none; }
+    #lang-list a { display:block; padding:7px 10px; border-radius:5px; color:#fff; text-decoration:none; font-size:13px; line-height:1.3; cursor:pointer; white-space:nowrap; }
+    #lang-list a:hover { background:rgba(99,102,241,0.35); }
+    #lang-list a[aria-checked="true"] { background:rgba(99,102,241,0.6); }
+    #lang-list small { display:block; font-size:11px; color:rgba(255,255,255,0.6); }
+    :fullscreen #lang-menu, :-webkit-full-screen #lang-menu { display:none; }
+  </style>
+  <div id="lang-menu"><button id="lang-btn" type="button" tabindex="-1" aria-haspopup="menu" aria-expanded="false" title="${escapeHtml(words["language.choose"])}" aria-label="${escapeHtml(words["language.choose"])}">${globe}<span lang="${escapeHtml(current.code)}">${escapeHtml(current.name || current.code)}</span></button><div id="lang-list" role="menu" hidden>${list}</div></div>
+  <script>${LANG_MENU_SCRIPT}</script>`;
+}
+var LANG_MENU_SCRIPT = `
+    (function () {
+      var menu = document.getElementById('lang-menu');
+      var btn = document.getElementById('lang-btn');
+      var list = document.getElementById('lang-list');
+      var fs = document.getElementById('fs-btn');
+      // Beside the Fullscreen button, whatever its width in this language
+      function place() { menu.style.right = (fs && fs.offsetWidth ? fs.offsetWidth + 24 : 16) + 'px'; }
+      place();
+      window.addEventListener('resize', place);
+      function open(on) { list.hidden = !on; btn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+      // Never focused, so Space and Enter stay the deck's
+      [btn, list].forEach(function (node) { node.addEventListener('mousedown', function (e) { e.preventDefault(); }); });
+      btn.addEventListener('click', function (e) { e.stopPropagation(); open(list.hidden); btn.blur(); });
+      document.addEventListener('click', function (e) { if (!menu.contains(e.target)) open(false); });
+      // The slide showing, as reveal.js writes it after #
+      function at() {
+        var i = window.Reveal && Reveal.getIndices ? Reveal.getIndices() : null;
+        return i ? { h: i.h || 0, v: i.v || 0, hash: '#/' + (i.h || 0) + (i.v ? '/' + i.v : '') } : { h: 0, v: 0, hash: '' };
+      }
+      list.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[data-lang]') : null;
+        if (!a) return;
+        e.preventDefault();
+        open(false);
+        if (a.getAttribute('aria-checked') === 'true') return;
+        var href = a.getAttribute('href');
+        var where = at();
+        if (href) window.location.href = href + (href.indexOf('#') < 0 ? where.hash : '');
+        else if (window.parent !== window) window.parent.postMessage({ type: 'parallax-lang', lang: a.getAttribute('data-lang'), h: where.h, v: where.v }, '*');
+      });
+    })();`;
 function generateRevealHTML(presentation, opts = {}) {
+  const words = viewerWords(opts.locale || "en");
   const pollMode = opts.live?.viewer ? "viewer" : opts.live?.join ? "presenter" : null;
   const polls = pollTables(presentation);
   const slideW = Number(presentation.slideWidth) || 960;
   const slideH = Number(presentation.slideHeight) || 540;
-  const globalFont = cssValue(deckTextFont(presentation.globalFont, presentation.theme));
+  const baseFont = cssValue(deckTextFont(presentation.globalFont, presentation.theme));
+  const globalFont = baseFont ? withLangFont(baseFont, presentation.lang) : "";
+  const textDir = textDirAttr(presentation);
   const bodySize = bodySizeStyle(deckTextStyles(presentation.textStyles, presentation.theme));
   const headingCss = textStyleCss(deckTextStyles(presentation.textStyles, presentation.theme), ".reveal .slides section");
   const showFooter = presentation.showFooter || false;
@@ -50654,10 +52606,10 @@ function generateRevealHTML(presentation, opts = {}) {
         const content = resolveCitationsInHtml(el.content || "", citations.labelByKey);
         const textHook = (fragClass2 ? fragClass2.replace(/"$/, ` ${TEXT_CLASS}"`) : ` class="${TEXT_CLASS}"`) + placeholderAttr(el);
         if (el.sizeMode === "shrink") {
-          return `<div${dataId2}${textHook}${fragIdx2}${enterAttrs2}${actionAttrs2} data-fit="shrink" style="${style} color:${palette.text};${spacingStyle}"><div style="position:relative;padding:8px 12px;box-sizing:border-box;transform-origin:0 0;">${content}</div></div>`;
+          return `<div${dataId2}${textHook}${textDir}${fragIdx2}${enterAttrs2}${actionAttrs2} data-fit="shrink" style="${style} color:${palette.text};${spacingStyle}"><div style="position:relative;padding:8px 12px;box-sizing:border-box;transform-origin:0 0;">${content}</div></div>`;
         }
         const textStyle = el.sizeMode === "auto" ? `position:absolute;left:${el.x}px;top:${el.y}px;width:${el.width}px;height:auto;z-index:${el.zIndex || 1};overflow:visible;box-sizing:border-box;${shadowStyle}${rotationStyle}` : style;
-        return `<div${dataId2}${textHook}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${textStyle} padding:8px 12px; color:${palette.text};${spacingStyle}">${content}</div>`;
+        return `<div${dataId2}${textHook}${textDir}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${textStyle} padding:8px 12px; color:${palette.text};${spacingStyle}">${content}</div>`;
       }
       if (el.type === "image") {
         const src = absoluteSrc(sanitizeUrl(el.src));
@@ -50684,7 +52636,7 @@ function generateRevealHTML(presentation, opts = {}) {
       }
       if (el.type === "shape") {
         const opacityStyle = el.opacity !== void 0 && el.opacity !== 1 ? `opacity:${el.opacity};` : "";
-        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}${opacityStyle}">${shapeSvg(el)}</div>`;
+        return `<div${dataId2}${fragClass2}${el.text ? textDir : ""}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}${opacityStyle}">${shapeSvg(el)}</div>`;
       }
       if (el.type === "tikz") {
         return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}">${tikzDiagramSvg(el)}</div>`;
@@ -50723,13 +52675,13 @@ function generateRevealHTML(presentation, opts = {}) {
       }
       if (el.type === "music") {
         const fxId = String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "");
-        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} data-fx="${fxId}" data-fx-dim="${el.dimPast ? 1 : 0}" style="${style.replace("overflow:hidden;", "overflow:visible;")}">${musicSvg(el, { deck: fxId })}${musicDeckButton(el)}</div>`;
+        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} data-fx="${fxId}" data-fx-dim="${el.dimPast ? 1 : 0}" style="${style.replace("overflow:hidden;", "overflow:visible;")}">${musicSvg(el, { deck: fxId })}${musicDeckButton(el, wordsUnder(words, "elements"))}</div>`;
       }
       if (el.type === "imageviewer") {
-        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2}${viewerDeckAttrs(el)} style="${style}${globalFont ? `font-family:${globalFont};` : ""}">${viewerMarkup(el, { srcOf: (src) => absoluteSrc(sanitizeUrl(src)) })}</div>`;
+        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2}${viewerDeckAttrs(el, wordsUnder(words, "elements"))} style="${style}${globalFont ? `font-family:${globalFont};` : ""}">${viewerMarkup(el, { srcOf: (src) => absoluteSrc(sanitizeUrl(src)) })}</div>`;
       }
       if (el.type === "poll") {
-        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}${globalFont ? `font-family:${globalFont};` : ""}"><div data-poll="${pollId(el)}" style="width:100%;height:100%;">${pollDeckHtml(el, opts.live)}</div></div>`;
+        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}${globalFont ? `font-family:${globalFont};` : ""}"><div data-poll="${pollId(el)}" style="width:100%;height:100%;">${pollDeckHtml(el, opts.live, words)}</div></div>`;
       }
       if (el.type === "raydiagram") {
         const fxId = String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "");
@@ -50747,24 +52699,24 @@ function generateRevealHTML(presentation, opts = {}) {
         return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2}${harmonicsDeckAttrs(el)} style="${style}"></div>`;
       }
       if (el.type === "html") {
-        const embedHtml = buildHtmlEmbed(el.content || "", el.width, el.height, offersData, htmlEmbedModel(el).steps);
+        const embedHtml = buildHtmlEmbed(el.content || "", el.width, el.height, offersData, htmlEmbedModel(el).steps, cleanLang(presentation.lang) || "");
         const srcdoc = embedHtml.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
         return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}"><iframe srcdoc="${srcdoc}" style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" data-html-embed="${String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "")}"></iframe></div>`;
       }
       if (el.type === "graph") {
         const page = graphFrameAttrs(el, { ...deckData?.graphs ? { data: deckData.graphs[el.id] || null } : {}, rowsOver: presentedPollRows(el, polls, pollMode), stability: palette }, graphParts);
         const graphId = String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "");
-        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}"><iframe ${page} data-graph-id="${graphId}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="Graph"></iframe></div>`;
+        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}"><iframe ${page} data-graph-id="${graphId}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="${escapeHtml(words["frames.graph"])}"></iframe></div>`;
       }
       if (el.type === "model") {
         const srcdoc = modelViewerHtml(el, { src: absoluteSrc(el.src) }).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}"><iframe srcdoc="${srcdoc}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="3D model"></iframe></div>`;
+        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${style}"><iframe srcdoc="${srcdoc}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="${escapeHtml(words["frames.model"])}"></iframe></div>`;
       }
       if (el.type === "molecule") {
         const srcdoc = moleculeViewerHtml(el, { src: absoluteSrc(el.src) }).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
         const { citeCaption, capHtml, sup } = citationParts(el, sideCitations);
         const mStyle = citeCaption ? style.replace("overflow:hidden;", "overflow:visible;") : style;
-        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${mStyle}"><iframe srcdoc="${srcdoc}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="${escapeHtml(el.name || "Molecule")}"></iframe>${capHtml}${sup}</div>`;
+        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} style="${mStyle}"><iframe srcdoc="${srcdoc}" data-deck-scale style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" title="${escapeHtml(el.name || words["frames.molecule"])}"></iframe>${capHtml}${sup}</div>`;
       }
       if (el.type === "p5") {
         const p5Doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>*{margin:0;padding:0;box-sizing:border-box;}body{background:transparent;overflow:hidden;}canvas{display:block;}</style><script src="${(0, import_libraries6.libUrl)("p5", "lib/p5.min.js")}"></script><script>${EMBED_RESIZE_LISTENER}</script>${offersData ? EMBED_DATASETS_SCRIPT : ""}</head><body><script>${el.content || ""}</script></body></html>`;
@@ -51088,16 +53040,16 @@ ${sections}
     slidesHtml += `
     <section data-slide-id="references" style="padding:0;width:${slideW}px;height:${slideH}px;overflow:hidden;font-size:42px;">
       <div style="position:absolute;left:40px;top:30px;width:${slideW - 80}px;height:${slideH - 60}px;overflow:auto;z-index:1">
-        ${referencesHtml(citations, deckTheme(theme, presentation.themeColors).link, !deckTheme(theme, presentation.themeColors).dark, globalFont)}
+        ${referencesHtml(citations, deckTheme(theme, presentation.themeColors).link, !deckTheme(theme, presentation.themeColors).dark, globalFont, words["deck.references"])}
       </div>
     </section>`;
   }
   return `<!doctype html>
-<html>
+<html${htmlLangAttr(presentation)}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>${escapeHtml(presentation.title || "Presentation")}</title>
+  <title>${escapeHtml(presentation.title || words["deck.untitled"])}</title>
   <link rel="stylesheet" href="${(0, import_libraries6.libUrl)("reveal.js", "dist/reset.css")}">
   <link rel="stylesheet" href="${(0, import_libraries6.libUrl)("reveal.js", "dist/reveal.css")}">
   <link rel="stylesheet" href="${(0, import_libraries6.libUrl)("reveal.js", `dist/theme/${revealTheme(theme)}.css`)}">
@@ -51109,7 +53061,7 @@ ${sections}
   <link rel="stylesheet" href="${(0, import_libraries6.libUrl)("latex.js", "dist/fonts/cmu.css")}">
   <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/futura-pt">
   <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/bauhaus-93">
-  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/national-park">${customFontLinks(customFonts)}
+  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/national-park">${langFontLink(presentation)}${customFontLinks(customFonts)}
   <style>${customFontFaces(customFonts)}
     ${latinModernFaces().replace(/\n/g, "\n    ")}
   </style>
@@ -51118,8 +53070,10 @@ ${sections}
     /* Override reveal.js theme CSS variables to match editor */
     :root { --r-main-font-size: 42px; --r-block-margin: 0px; --r-heading-margin: 0 0 0.4em 0; --r-heading-text-transform: none; --r-heading-letter-spacing: normal; }
     /* Reset reveal.js section padding/alignment so absolute positions match the editor canvas exactly */
-    .reveal .slides section { padding: 0 !important; text-align: left !important; overflow: hidden !important; font-family: ${DEFAULT_DECK_FONT}; line-height: 1.4 !important; text-transform: none; letter-spacing: normal; }
+    .reveal .slides section { padding: 0 !important; text-align: left !important; overflow: hidden !important; font-family: ${withLangFont(DEFAULT_DECK_FONT, presentation.lang)}; line-height: 1.4 !important; text-transform: none; letter-spacing: normal; }
     .reveal .slides section > * { overflow: hidden; }
+    /* Right-to-left text boxes (deck.lang) start at the right */
+    .reveal .slides section [dir="rtl"] { text-align: start; }
     /* Headings are in the deck's font, as in the editor, not the reveal.js theme's heading font (League Gothic, Source Sans Pro, …) */
     .reveal .slides section :is(h1, h2, h3, h4, h5, h6) { font-family: inherit; }
     /* Override ALL theme element styles to match TipTap editor exactly */
@@ -51219,9 +53173,9 @@ ${offersData ? deckDatasetsScript(deckData.datasets) : ""}${hasHtmlEmbeds(presen
 ${slidesHtml}
     </div>
   </div>${graphSharedHtml(graphParts)}
-  <button id="fs-btn" title="Enter fullscreen (F)" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">&#x26F6; Fullscreen</button>
-  <button id="overview-toggle" title="Slide overview (G)">&#x25A6; Overview</button>
-  <div id="overview-panel"><div class="ov-header"><span>Slides</span><span id="ov-count"></span></div><div class="ov-body ${sanitizeAttr(presentation.overviewLayout || "linear")}" id="ov-body"></div></div>
+  <button id="fs-btn" title="${escapeHtml(words["controls.fullscreenTitle"])}" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">&#x26F6; ${escapeHtml(words["controls.fullscreen"])}</button>
+  <button id="overview-toggle" title="${escapeHtml(words["controls.overviewTitle"])}">&#x25A6; ${escapeHtml(words["controls.overview"])}</button>
+  <div id="overview-panel"><div class="ov-header"><span>${escapeHtml(words["controls.slides"])}</span><span id="ov-count"></span></div><div class="ov-body ${sanitizeAttr(presentation.overviewLayout || "linear")}" id="ov-body"></div></div>${langMenuHtml(opts.langMenu, words)}
   <div id="laser-dot"></div>
   <canvas id="spotlight-overlay"></canvas>
   <script src="${(0, import_libraries6.libUrl)("reveal.js", "dist/reveal.js")}"></script>
@@ -51437,7 +53391,7 @@ ${ADDRESS_GUARD_SCRIPT}${svgLabelsScript(slidesHtml)}
       });
       document.addEventListener('keydown', function(e) { if (e.key === 'Escape') dismissAll(); });
     })();
-${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ""}${scrollingDeck ? SCROLLING_SCRIPT : ""}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ""}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ""}${hasEquations(presentation) ? equationDeckScript() : ""}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasChart(presentation) || hasMusic(presentation) || hasOptics(presentation) ? diagramDeckScript() : ""}${hasMusic(presentation) ? musicDeckScript() : ""}${hasViewers(presentation) ? viewerDeckScript() : ""}${hasPeriodic(presentation) ? periodicDeckScript() : ""}${hasGeometry(presentation) ? geometryDeckScript() : ""}${hasHarmonics(presentation) ? harmonicsDeckScript() : ""}${pollDeckScript(presentation, opts.live, pollMode === "presenter" ? pollGraphs(presentation) : [])}${(presentation.slides || []).some((s) => (s.elements || []).some((el) => el.type === "graph" || el.type === "model" || el.type === "molecule")) ? EMBED_SCALE_SCRIPT : ""}
+${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ""}${scrollingDeck ? SCROLLING_SCRIPT : ""}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ""}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ""}${hasEquations(presentation) ? equationDeckScript() : ""}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasChart(presentation) || hasMusic(presentation) || hasOptics(presentation) ? diagramDeckScript() : ""}${hasMusic(presentation) ? musicDeckScript() : ""}${hasViewers(presentation) ? viewerDeckScript() : ""}${hasPeriodic(presentation) ? periodicDeckScript() : ""}${hasGeometry(presentation) ? geometryDeckScript() : ""}${hasHarmonics(presentation) ? harmonicsDeckScript() : ""}${pollDeckScript(presentation, opts.live, pollMode === "presenter" ? pollGraphs(presentation) : [], words)}${(presentation.slides || []).some((s) => (s.elements || []).some((el) => el.type === "graph" || el.type === "model" || el.type === "molecule")) ? EMBED_SCALE_SCRIPT : ""}
 
 ${(() => {
     const overviewLayout = presentation.overviewLayout || "linear";
@@ -51480,7 +53434,7 @@ ${(() => {
           var groups = {};
           var order = [];
           SLIDES.forEach(function(s, i) {
-            var key = s.section || '(No Section)';
+            var key = s.section || ${jsString(words["controls.noSection"])};
             if (!groups[key]) { groups[key] = []; order.push(key); }
             groups[key].push({ meta: s, idx: i, el: slideEls[i] });
           });
@@ -51692,18 +53646,21 @@ ${showTimeWidget ? `
     })();
 ` : ""}
   </script>
-${opts.annotate ? annotationScript(presentation, opts.annotate.set) : ""}
+${opts.annotate ? annotationScript(presentation, opts.annotate.set, words) : ""}
 ${opts.bridge ? DECK_BRIDGE_SCRIPT : ""}
 </body>
 </html>`;
 }
-function annotationScript(presentation, set) {
+function annotationScript(presentation, set, words = viewerWords("en")) {
   const config = {
     set,
     message: ANNOTATION_MESSAGE,
     origin: globalThis.location?.origin || "*",
     slideW: presentation.slideWidth || 960,
-    slideH: presentation.slideHeight || 540
+    slideH: presentation.slideHeight || 540,
+    // The toolbar's words, in the viewer's language
+    words: wordsUnder(words, "annotate"),
+    lang: words._lang
   };
   const json = JSON.stringify(config).replace(/</g, "\\u003c");
   return `  <script>
@@ -51723,6 +53680,9 @@ function getBackgroundAttrs(bg) {
   if (bg.type === "gradient" && bg.gradient) return ` data-background-gradient="${sanitizeAttr(bg.gradient)}"`;
   return "";
 }
+function jsString(str8) {
+  return "'" + String(str8).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\n/g, "\\n").replace(/</g, "\\u003c") + "'";
+}
 function escapeHtml(str8) {
   return String(str8).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
@@ -51738,6 +53698,12 @@ var DECK_BRIDGE_SCRIPT = `  <script>
       // A step forward or back, builds included, or a slide by its index
       if (e.data.step === 1) return Reveal.next();
       if (e.data.step === -1) return Reveal.prev();
+      // A slide by its place, as reveal.js counts (h, v), once it's ready
+      if (typeof e.data.h === 'number') {
+        var h = e.data.h, v = e.data.v || 0;
+        var go = function () { Reveal.slide(h, v); };
+        return Reveal.isReady() ? go() : Reveal.on('ready', go);
+      }
       var s = Reveal.getSlides()[e.data.slide];
       if (s) { var i = Reveal.getIndices(s); Reveal.slide(i.h, i.v); }
     });
@@ -51966,6 +53932,626 @@ function figureElements(plot, pieces, { choices = {}, meta = {}, reuse = /* @__P
   });
 }
 
+// client/src/utils/textFields.js
+var each2 = (key, kind) => ({ each: key, kind });
+var eachOf = (key, field, kind) => ({ each: key, field, kind });
+var byKey = (key, kind) => ({ byKey: key, kind });
+var grid = (key, kind) => ({ grid: key, kind });
+var at = (path, kind) => ({ path: Array.isArray(path) ? path : [path], kind });
+var TEXT_FIELDS = {
+  text: [at("content", "html")],
+  // A text path's and 3D text's words are a plain string
+  textpath: [at("content", "plain")],
+  text3d: [at("content", "plain")],
+  // Markdown is prose in a syntax that must survive translation
+  markdown: [at("content", "dsl")],
+  shape: [at("text", "plain")],
+  image: [at("alt", "plain"), at("popupText", "plain"), at("citationText", "plain")],
+  table: [grid("data", "plain")],
+  // The LaTeX is math, not prose; a term's label can be TeX, its note is plain
+  // text; a sentence links phrases to terms with [phrase](id)
+  equation: [eachOf("terms", "label", "label"), eachOf("terms", "note", "plain"), at("sentence", "dsl")],
+  timeline: [eachOf("items", "label", "plain"), eachOf("items", "description", "plain"), eachOf("items", "detailedDescription", "plain")],
+  poll: [at("question", "plain"), each2("options", "label"), at("lowLabel", "label"), at("highLabel", "label"), at("prefix", "plain"), at("suffix", "plain")],
+  // Expressions are math; a point's label is drawn as written
+  graph: [at("xLabel", "label"), at("yLabel", "label"), at("zLabel", "label"), eachOf("expressions", "label", "label")],
+  // Diagrams: labels are drawn as TeX; captions (one per step) are prose
+  circuit: [eachOf("vertices", "label", "label"), eachOf("edges", "label", "label"), byKey("captions", "plain")],
+  feynman: [eachOf("vertices", "label", "label"), eachOf("edges", "label", "label"), byKey("captions", "plain")],
+  // Pin names come from each part's kind, not the author
+  logic: [eachOf("parts", "label", "label"), byKey("captions", "plain")],
+  freebody: [at(["body", "label"], "label"), eachOf("forces", "label", "label"), at(["net", "label"], "label"), byKey("captions", "plain")],
+  // regions.label is an option (none, roman, name), not text; members are
+  // lists the diagram parses, and facts are equations
+  venn: [eachOf("sets", "label", "label"), at(["universe", "label"], "label"), byKey("captions", "plain")],
+  raydiagram: [eachOf("parts", "label", "label"), eachOf("sources", "label", "label"), at(["image", "label"], "label"), byKey("captions", "plain")],
+  imageviewer: [at("alt", "plain"), at("alt2", "plain"), at("label", "plain"), at("label2", "plain"), eachOf("views", "caption", "plain")],
+  // Their words live in their sources' syntax (series names, task names,
+  // signal names, a score's title and lyrics)
+  chart: [at("source", "dsl")],
+  gantt: [at("source", "dsl")],
+  timing: [at("source", "dsl"), eachOf("steps", "caption", "plain")],
+  music: [at("source", "dsl")],
+  geometry: [at("script", "dsl"), eachOf("steps", "caption", "plain")],
+  molecule: [at("citationText", "plain")],
+  // Code, LaTeX, TikZ and embeds are source, not prose
+  code: [],
+  latex: [],
+  tikz: [],
+  html: [],
+  p5: [],
+  // Nothing written: media, marks and pictures drawn from data
+  video: [],
+  audio: [],
+  model: [],
+  icon: [],
+  callout: [],
+  drawing: [],
+  periodic: [],
+  harmonics: []
+};
+var SLIDE_FIELDS = [at("notes", "plain"), eachOf("outlineNotes", "text", "plain"), at("section", "plain")];
+
+// client/src/utils/translations.js
+function textHash(str8) {
+  const s = String(str8 ?? "");
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(8, "0");
+}
+
+// client/src/examples/heroWords.js
+var HERO_WORDS = {
+  "en": {
+    "fields": {
+      "astronomy": "Astronomy",
+      "physics": "Physics",
+      "mathematics": "Mathematics"
+    },
+    "galaxy": {
+      "title": "Why galaxies spin too fast",
+      "text": "The visible disk alone says outer stars should slow down. They don’t: a dark halo keeps the curve flat."
+    },
+    "higgs": {
+      "title": "Gluon fusion to a Higgs",
+      "text": "How the LHC makes most of its Higgs bosons: two gluons, one from each proton, meet through a loop of top quarks.",
+      "hint": "Press {key} to draw each propagator in turn",
+      "captions": [
+        "Two gluons, one from each proton,",
+        "fuse through a loop of top quarks",
+        "and make a Higgs boson."
+      ]
+    },
+    "euclid": {
+      "title": "Euclid I.1: an equilateral triangle",
+      "text": "The first proposition of the Elements: two circles, each through the other’s center, cross at the triangle’s third corner.",
+      "hint": "Press {key} to draw each step, then drag A or B"
+    },
+    "chart": {
+      "halo": "Dark halo mass",
+      "scale": "Disk scale length",
+      "aria": "A rotation curve: measured orbital speeds stay flat far from the center, as the disk with a dark halo does, not the visible disk alone",
+      "distance": "Distance from the center",
+      "speed": "Orbital speed",
+      "disk": "Visible disk alone",
+      "total": "Disk + dark halo",
+      "measured": "Measured speeds"
+    }
+  },
+  "de": {
+    "fields": {
+      "astronomy": "Astronomie",
+      "physics": "Physik",
+      "mathematics": "Mathematik"
+    },
+    "galaxy": {
+      "title": "Warum Galaxien zu schnell rotieren",
+      "text": "Die sichtbare Scheibe allein sagt: Äußere Sterne müssten langsamer werden. Das tun sie nicht – ein Halo aus Dunkler Materie hält die Kurve flach."
+    },
+    "higgs": {
+      "title": "Gluonfusion zum Higgs",
+      "text": "So erzeugt der LHC die meisten seiner Higgs-Bosonen: Zwei Gluonen, eines aus jedem Proton, treffen sich über eine Schleife aus Top-Quarks.",
+      "hint": "Drück {key}, um die Propagatoren nacheinander zu zeichnen",
+      "captions": [
+        "Zwei Gluonen, eines aus jedem Proton,",
+        "verschmelzen über eine Top-Quark-Schleife",
+        "und erzeugen ein Higgs-Boson."
+      ]
+    },
+    "euclid": {
+      "title": "Euklid I.1: ein gleichseitiges Dreieck",
+      "text": "Der erste Satz der Elemente: Zwei Kreise, jeder durch den Mittelpunkt des anderen, schneiden sich in der dritten Ecke des Dreiecks.",
+      "hint": "Drück {key} für jeden Schritt, dann zieh A oder B"
+    },
+    "chart": {
+      "halo": "Masse des Halos aus Dunkler Materie",
+      "scale": "Skalenlänge der Scheibe",
+      "aria": "Eine Rotationskurve: Die gemessenen Bahngeschwindigkeiten bleiben weit vom Zentrum flach, wie bei der Scheibe mit Halo aus Dunkler Materie, nicht wie bei der sichtbaren Scheibe allein",
+      "distance": "Abstand vom Zentrum",
+      "speed": "Bahngeschwindigkeit",
+      "disk": "Nur sichtbare Scheibe",
+      "total": "Scheibe + Dunkle-Materie-Halo",
+      "measured": "Gemessene Geschwindigkeiten"
+    }
+  },
+  "fr": {
+    "fields": {
+      "astronomy": "Astronomie",
+      "physics": "Physique",
+      "mathematics": "Mathématiques"
+    },
+    "galaxy": {
+      "title": "Pourquoi les galaxies tournent trop vite",
+      "text": "À lui seul, le disque visible prédit que les étoiles lointaines devraient ralentir. Elles ne ralentissent pas : un halo de matière noire garde la courbe plate."
+    },
+    "higgs": {
+      "title": "La fusion de gluons en un Higgs",
+      "text": "Ainsi le LHC produit-il la plupart de ses bosons de Higgs : deux gluons, un de chaque proton, se rencontrent via une boucle de quarks top.",
+      "hint": "Appuyez sur {key} pour tracer chaque propagateur tour à tour",
+      "captions": [
+        "Deux gluons, un de chaque proton,",
+        "fusionnent via une boucle de quarks top",
+        "et produisent un boson de Higgs."
+      ]
+    },
+    "euclid": {
+      "title": "Euclide I.1 : un triangle équilatéral",
+      "text": "La première proposition des Éléments : deux cercles, chacun passant par le centre de l’autre, se coupent au troisième sommet du triangle.",
+      "hint": "Appuyez sur {key} pour tracer chaque étape, puis faites glisser A ou B"
+    },
+    "chart": {
+      "halo": "Masse du halo de matière noire",
+      "scale": "Longueur d’échelle du disque",
+      "aria": "Une courbe de rotation : les vitesses orbitales mesurées restent constantes loin du centre, comme pour le disque avec un halo de matière noire, et non pour le disque visible seul",
+      "distance": "Distance au centre",
+      "speed": "Vitesse orbitale",
+      "disk": "Disque visible seul",
+      "total": "Disque + halo de matière noire",
+      "measured": "Vitesses mesurées"
+    }
+  },
+  "es": {
+    "fields": {
+      "astronomy": "Astronomía",
+      "physics": "Física",
+      "mathematics": "Matemáticas"
+    },
+    "galaxy": {
+      "title": "Por qué las galaxias giran demasiado rápido",
+      "text": "El disco visible por sí solo dice que las estrellas exteriores deberían frenar. No lo hacen: un halo de materia oscura mantiene la curva plana."
+    },
+    "higgs": {
+      "title": "Fusión de gluones en un Higgs",
+      "text": "Así produce el LHC la mayoría de sus bosones de Higgs: dos gluones, uno de cada protón, se encuentran a través de un bucle de quarks top.",
+      "hint": "Pulsa {key} para dibujar cada propagador por turnos",
+      "captions": [
+        "Dos gluones, uno de cada protón,",
+        "se fusionan en un bucle de quarks top",
+        "y crean un bosón de Higgs."
+      ]
+    },
+    "euclid": {
+      "title": "Euclides I.1: un triángulo equilátero",
+      "text": "La primera proposición de los Elementos: dos circunferencias, cada una por el centro de la otra, se cortan en el tercer vértice del triángulo.",
+      "hint": "Pulsa {key} para dibujar cada paso y luego arrastra A o B"
+    },
+    "chart": {
+      "halo": "Masa del halo de materia oscura",
+      "scale": "Longitud de escala del disco",
+      "aria": "Una curva de rotación: las velocidades orbitales medidas se mantienen planas lejos del centro, como en el disco con un halo de materia oscura, no en el disco visible solo",
+      "distance": "Distancia al centro",
+      "speed": "Velocidad orbital",
+      "disk": "Solo el disco visible",
+      "total": "Disco + halo de materia oscura",
+      "measured": "Velocidades medidas"
+    }
+  },
+  "pt": {
+    "fields": {
+      "astronomy": "Astronomia",
+      "physics": "Física",
+      "mathematics": "Matemática"
+    },
+    "galaxy": {
+      "title": "Por que as galáxias giram rápido demais",
+      "text": "Só o disco visível diz que as estrelas mais externas deveriam desacelerar. Elas não desaceleram: um halo de matéria escura mantém a curva plana."
+    },
+    "higgs": {
+      "title": "Fusão de glúons em um Higgs",
+      "text": "É assim que o LHC produz a maioria de seus bósons de Higgs: dois glúons, um de cada próton, se encontram por um laço de quarks top.",
+      "hint": "Pressione {key} para desenhar cada propagador, um por vez",
+      "captions": [
+        "Dois glúons, um de cada próton,",
+        "se fundem por um laço de quarks top",
+        "e produzem um bóson de Higgs."
+      ]
+    },
+    "euclid": {
+      "title": "Euclides I.1: um triângulo equilátero",
+      "text": "A primeira proposição dos Elementos: duas circunferências, cada uma passando pelo centro da outra, se cruzam no terceiro vértice do triângulo.",
+      "hint": "Pressione {key} para desenhar cada passo, depois arraste A ou B"
+    },
+    "chart": {
+      "halo": "Massa do halo de matéria escura",
+      "scale": "Escala do disco",
+      "aria": "Uma curva de rotação: as velocidades orbitais medidas ficam planas longe do centro, como no disco com halo de matéria escura, e não como no disco visível sozinho",
+      "distance": "Distância ao centro",
+      "speed": "Velocidade orbital",
+      "disk": "Só o disco visível",
+      "total": "Disco + halo de matéria escura",
+      "measured": "Velocidades medidas"
+    }
+  },
+  "nl": {
+    "fields": {
+      "astronomy": "Sterrenkunde",
+      "physics": "Natuurkunde",
+      "mathematics": "Wiskunde"
+    },
+    "galaxy": {
+      "title": "Waarom sterrenstelsels te snel draaien",
+      "text": "Volgens de zichtbare schijf alleen zouden de buitenste sterren langzamer moeten gaan. Dat doen ze niet: een halo van donkere materie houdt de curve vlak."
+    },
+    "higgs": {
+      "title": "Gluonfusie tot een higgsboson",
+      "text": "Zo maakt de LHC de meeste van zijn higgsbosonen: twee gluonen, uit elk proton één, ontmoeten elkaar via een lus van topquarks.",
+      "hint": "Druk op {key} om de propagatoren een voor een te tekenen",
+      "captions": [
+        "Twee gluonen, uit elk proton één,",
+        "smelten samen via een lus van topquarks",
+        "en maken een higgsboson."
+      ]
+    },
+    "euclid": {
+      "title": "Euclides I.1: een gelijkzijdige driehoek",
+      "text": "De eerste propositie van de Elementen: twee cirkels, elk door het middelpunt van de ander, snijden elkaar in het derde hoekpunt van de driehoek.",
+      "hint": "Druk op {key} voor elke stap en sleep dan A of B"
+    },
+    "chart": {
+      "halo": "Massa van de halo van donkere materie",
+      "scale": "Schaallengte van de schijf",
+      "aria": "Een rotatiecurve: de gemeten baansnelheden blijven ver van het centrum vlak, zoals bij de schijf met een halo van donkere materie, niet zoals bij de zichtbare schijf alleen",
+      "distance": "Afstand tot het centrum",
+      "speed": "Baansnelheid",
+      "disk": "Alleen de zichtbare schijf",
+      "total": "Schijf + donkere-materiehalo",
+      "measured": "Gemeten snelheden"
+    }
+  },
+  "ru": {
+    "fields": {
+      "astronomy": "Астрономия",
+      "physics": "Физика",
+      "mathematics": "Математика"
+    },
+    "galaxy": {
+      "title": "Почему галактики вращаются слишком быстро",
+      "text": "Если учитывать только видимый диск, внешние звёзды должны двигаться медленнее. Но это не так: гало тёмной материи держит кривую ровной."
+    },
+    "higgs": {
+      "title": "Глюонное слияние в бозон Хиггса",
+      "text": "Так на БАК рождается большинство бозонов Хиггса: два глюона, по одному из каждого протона, встречаются через петлю топ-кварков.",
+      "hint": "Нажимайте {key}, чтобы рисовать пропагаторы по очереди",
+      "captions": [
+        "Два глюона, по одному из каждого протона,",
+        "сливаются через петлю топ-кварков",
+        "и рождают бозон Хиггса."
+      ]
+    },
+    "euclid": {
+      "title": "Евклид I.1: равносторонний треугольник",
+      "text": "Первое предложение «Начал»: две окружности, каждая через центр другой, пересекаются в третьей вершине треугольника.",
+      "hint": "Нажимайте {key}, чтобы рисовать каждый шаг, затем перетащите A или B"
+    },
+    "chart": {
+      "halo": "Масса гало тёмной материи",
+      "scale": "Масштаб диска",
+      "aria": "Кривая вращения: измеренные орбитальные скорости остаются постоянными вдали от центра, как у диска с гало тёмной материи, а не у одного видимого диска",
+      "distance": "Расстояние от центра",
+      "speed": "Орбитальная скорость",
+      "disk": "Только видимый диск",
+      "total": "Диск + гало тёмной материи",
+      "measured": "Измеренные скорости"
+    }
+  },
+  "ja": {
+    "fields": {
+      "astronomy": "天文学",
+      "physics": "物理学",
+      "mathematics": "数学"
+    },
+    "galaxy": {
+      "title": "銀河はなぜ速く回りすぎるのか",
+      "text": "目に見える円盤だけなら、外側の星ほど遅くなるはずです。しかし実際はそうならず、暗黒物質のハローが曲線を平らに保っています。"
+    },
+    "higgs": {
+      "title": "グルーオン融合によるヒッグス生成",
+      "text": "LHC でヒッグス粒子の大半が生まれる仕組み：陽子それぞれから来た 2 つのグルーオンが、トップクォークのループを通じて出会います。",
+      "hint": "{key} を押すとプロパゲーターを 1 本ずつ描きます",
+      "captions": [
+        "陽子それぞれから来た 2 つのグルーオンが",
+        "トップクォークのループを通じて融合し",
+        "ヒッグス粒子を生み出します。"
+      ]
+    },
+    "euclid": {
+      "title": "ユークリッド I.1：正三角形",
+      "text": "『原論』の最初の命題：互いの中心を通る 2 つの円が、三角形の 3 つ目の頂点で交わります。",
+      "hint": "{key} を押すと 1 ステップずつ描きます。その後 A や B をドラッグできます"
+    },
+    "chart": {
+      "halo": "暗黒物質ハローの質量",
+      "scale": "円盤のスケール長",
+      "aria": "回転曲線：測定された軌道速度は中心から遠くても平らなままで、目に見える円盤だけでなく暗黒物質ハローを含む円盤の予測に一致します",
+      "distance": "中心からの距離",
+      "speed": "軌道速度",
+      "disk": "目に見える円盤のみ",
+      "total": "円盤 + 暗黒物質ハロー",
+      "measured": "測定された速度"
+    }
+  },
+  "ko": {
+    "fields": {
+      "astronomy": "천문학",
+      "physics": "물리학",
+      "mathematics": "수학"
+    },
+    "galaxy": {
+      "title": "은하는 왜 너무 빨리 도는가",
+      "text": "눈에 보이는 원반만 보면 바깥쪽 별은 느려져야 합니다. 하지만 그렇지 않습니다. 암흑 물질 헤일로가 곡선을 평평하게 유지합니다."
+    },
+    "higgs": {
+      "title": "글루온 융합으로 만드는 힉스",
+      "text": "LHC가 힉스 보손 대부분을 만드는 방식: 양성자마다 하나씩 나온 두 글루온이 톱 쿼크 고리를 통해 만납니다.",
+      "hint": "{key} 키를 누르면 전파인자를 하나씩 그립니다",
+      "captions": [
+        "양성자마다 하나씩 나온 두 글루온이",
+        "톱 쿼크 고리를 통해 융합해",
+        "힉스 보손을 만듭니다."
+      ]
+    },
+    "euclid": {
+      "title": "유클리드 I.1: 정삼각형",
+      "text": "『원론』의 첫 번째 명제: 서로의 중심을 지나는 두 원이 삼각형의 세 번째 꼭짓점에서 만납니다.",
+      "hint": "{key} 키를 누르면 단계별로 그립니다. 그다음 A나 B를 끌어 보세요"
+    },
+    "chart": {
+      "halo": "암흑 물질 헤일로 질량",
+      "scale": "원반 규모 길이",
+      "aria": "회전 곡선: 측정된 궤도 속도는 중심에서 멀어져도 평평하게 유지되며, 보이는 원반만이 아니라 암흑 물질 헤일로가 있는 원반과 같습니다",
+      "distance": "중심으로부터의 거리",
+      "speed": "궤도 속도",
+      "disk": "보이는 원반만",
+      "total": "원반 + 암흑 물질 헤일로",
+      "measured": "측정된 속도"
+    }
+  },
+  "zh": {
+    "fields": {
+      "astronomy": "天文学",
+      "physics": "物理学",
+      "mathematics": "数学"
+    },
+    "galaxy": {
+      "title": "星系为何转得太快",
+      "text": "仅凭可见的星盘，外侧的恒星应该转得更慢。但事实并非如此：暗物质晕让曲线保持平坦。"
+    },
+    "higgs": {
+      "title": "胶子聚变产生希格斯玻色子",
+      "text": "LHC 产生的大多数希格斯玻色子就是这样来的：两个胶子各来自一个质子，通过顶夸克圈相遇。",
+      "hint": "按 {key} 依次画出每条传播子",
+      "captions": [
+        "两个胶子各来自一个质子，",
+        "通过顶夸克圈聚变，",
+        "产生一个希格斯玻色子。"
+      ]
+    },
+    "euclid": {
+      "title": "欧几里得 I.1：等边三角形",
+      "text": "《几何原本》的第一个命题：两个圆各自经过对方的圆心，交于三角形的第三个顶点。",
+      "hint": "按 {key} 逐步作图，然后拖动 A 或 B"
+    },
+    "chart": {
+      "halo": "暗物质晕质量",
+      "scale": "星盘标长",
+      "aria": "一条旋转曲线：测得的轨道速度在远离中心处保持平坦，与带暗物质晕的星盘一致，而不是仅有可见星盘",
+      "distance": "到中心的距离",
+      "speed": "轨道速度",
+      "disk": "仅可见星盘",
+      "total": "星盘 + 暗物质晕",
+      "measured": "测量速度"
+    }
+  },
+  "ar": {
+    "fields": {
+      "astronomy": "علم الفلك",
+      "physics": "الفيزياء",
+      "mathematics": "الرياضيات"
+    },
+    "galaxy": {
+      "title": "لماذا تدور المجرات بسرعة كبيرة؟",
+      "text": "لو اعتمدنا على القرص المرئي وحده، لتباطأت النجوم البعيدة. لكنها لا تتباطأ: هالة من المادة المظلمة تُبقي المنحنى مسطحًا."
+    },
+    "higgs": {
+      "title": "اندماج الغلوونات لإنتاج بوزون هيغز",
+      "text": "هكذا ينتج مصادم الهادرونات الكبير معظم بوزونات هيغز: يلتقي غلوونان، واحد من كل بروتون، عبر حلقة من كواركات القمة.",
+      "hint": "اضغط {key} لرسم كل ناشر بالترتيب",
+      "captions": [
+        "غلوونان، واحد من كل بروتون،",
+        "يندمجان عبر حلقة من كواركات القمة",
+        "وينتجان بوزون هيغز."
+      ]
+    },
+    "euclid": {
+      "title": "إقليدس I.1: مثلث متساوي الأضلاع",
+      "text": "القضية الأولى من «الأصول»: دائرتان، تمر كل منهما بمركز الأخرى، تتقاطعان عند الرأس الثالث للمثلث.",
+      "hint": "اضغط {key} لرسم كل خطوة، ثم اسحب A أو B"
+    },
+    "chart": {
+      "halo": "كتلة هالة المادة المظلمة",
+      "scale": "طول مقياس القرص",
+      "aria": "منحنى دوران: تبقى سرعات المدار المقيسة ثابتة بعيدًا عن المركز، كما في القرص مع هالة المادة المظلمة، لا القرص المرئي وحده",
+      "distance": "المسافة من المركز",
+      "speed": "السرعة المدارية",
+      "disk": "القرص المرئي وحده",
+      "total": "القرص + هالة المادة المظلمة",
+      "measured": "السرعات المقيسة"
+    }
+  }
+};
+
+// client/src/examples/translateWords.js
+var TRANSLATE_LANGS = ["en", "es", "fr", "de", "ja", "zh"];
+var TRANSLATE_WORDS = {
+  "en": {
+    "title": "General relativity: a universal concept",
+    "intro": "Einstein’s field equations link the shape of spacetime to the matter and energy in it: matter tells spacetime how to curve, and spacetime tells matter how to move.",
+    "terms": [
+      {
+        "label": "Curvature",
+        "note": "How spacetime curves (the Einstein tensor)"
+      },
+      {
+        "label": "Dark energy",
+        "note": "The cosmological constant times the metric"
+      },
+      {
+        "label": "Coupling",
+        "note": "How strongly matter bends spacetime: very weakly"
+      },
+      {
+        "label": "Matter and energy",
+        "note": "What is where, and how it moves (the stress–energy tensor)"
+      }
+    ],
+    "sentence": "[Spacetime’s curvature](t1) plus [dark energy](t2) equals [a tiny coupling](t3) times [the matter and energy in it](t4).",
+    "hint": "Click the slide, then press → for each term"
+  },
+  "es": {
+    "title": "Relatividad general: un concepto universal",
+    "intro": "Las ecuaciones de campo de Einstein relacionan la forma del espacio-tiempo con la materia y la energía que contiene: la materia le dice al espacio-tiempo cómo curvarse, y el espacio-tiempo le dice a la materia cómo moverse.",
+    "terms": [
+      {
+        "label": "Curvatura",
+        "note": "Cómo se curva el espacio-tiempo (el tensor de Einstein)"
+      },
+      {
+        "label": "Energía oscura",
+        "note": "La constante cosmológica por la métrica"
+      },
+      {
+        "label": "Acoplamiento",
+        "note": "Cuánto curva la materia el espacio-tiempo: muy poco"
+      },
+      {
+        "label": "Materia y energía",
+        "note": "Qué hay en cada lugar y cómo se mueve (el tensor de energía-momento)"
+      }
+    ],
+    "sentence": "[La curvatura del espacio-tiempo](t1) más [la energía oscura](t2) es igual a [un acoplamiento diminuto](t3) por [la materia y la energía que contiene](t4).",
+    "hint": "Haz clic en la diapositiva y presiona → para cada término"
+  },
+  "fr": {
+    "title": "Relativité générale : un concept universel",
+    "intro": "Les équations de champ d’Einstein relient la forme de l’espace-temps à la matière et à l’énergie qu’il contient : la matière dit à l’espace-temps comment se courber, et l’espace-temps dit à la matière comment se mouvoir.",
+    "terms": [
+      {
+        "label": "Courbure",
+        "note": "Comment l’espace-temps se courbe (le tenseur d’Einstein)"
+      },
+      {
+        "label": "Énergie noire",
+        "note": "La constante cosmologique multipliée par la métrique"
+      },
+      {
+        "label": "Couplage",
+        "note": "À quel point la matière courbe l’espace-temps : très peu"
+      },
+      {
+        "label": "Matière et énergie",
+        "note": "Ce qui se trouve où, et comment cela bouge (le tenseur énergie-impulsion)"
+      }
+    ],
+    "sentence": "[La courbure de l’espace-temps](t1) plus [l’énergie noire](t2) égale [un couplage minuscule](t3) fois [la matière et l’énergie qu’il contient](t4).",
+    "hint": "Cliquez sur la diapositive, puis appuyez sur → pour chaque terme"
+  },
+  "de": {
+    "title": "Allgemeine Relativitätstheorie: ein universelles Konzept",
+    "intro": "Einsteins Feldgleichungen verbinden die Form der Raumzeit mit der Materie und Energie darin: Die Materie sagt der Raumzeit, wie sie sich krümmen soll, und die Raumzeit sagt der Materie, wie sie sich bewegen soll.",
+    "terms": [
+      {
+        "label": "Krümmung",
+        "note": "Wie sich die Raumzeit krümmt (der Einstein-Tensor)"
+      },
+      {
+        "label": "Dunkle Energie",
+        "note": "Die kosmologische Konstante mal die Metrik"
+      },
+      {
+        "label": "Kopplung",
+        "note": "Wie stark Materie die Raumzeit krümmt: sehr schwach"
+      },
+      {
+        "label": "Materie und Energie",
+        "note": "Was wo ist und wie es sich bewegt (der Energie-Impuls-Tensor)"
+      }
+    ],
+    "sentence": "[Die Krümmung der Raumzeit](t1) plus [Dunkle Energie](t2) ist gleich [einer winzigen Kopplung](t3) mal [der Materie und Energie darin](t4).",
+    "hint": "Klicken Sie auf die Folie und drücken Sie dann → für jeden Term"
+  },
+  "ja": {
+    "title": "一般相対性理論：普遍的な概念",
+    "intro": "アインシュタイン方程式は、時空の形とその中の物質・エネルギーを結びつけます。物質は時空に曲がり方を伝え、時空は物質に動き方を伝えます。",
+    "terms": [
+      {
+        "label": "曲率",
+        "note": "時空の曲がり方（アインシュタイン・テンソル）"
+      },
+      {
+        "label": "ダークエネルギー",
+        "note": "宇宙定数と計量の積"
+      },
+      {
+        "label": "結合定数",
+        "note": "物質が時空を曲げる強さ。ごくわずか"
+      },
+      {
+        "label": "物質とエネルギー",
+        "note": "どこに何があり、どう動いているか（エネルギー・運動量テンソル）"
+      }
+    ],
+    "sentence": "[時空の曲率](t1)と[ダークエネルギー](t2)の和は、[ごく小さな結合定数](t3)と[そこにある物質とエネルギー](t4)の積に等しい。",
+    "hint": "スライドをクリックし、→ キーで項を一つずつ表示"
+  },
+  "zh": {
+    "title": "广义相对论：一个普适的概念",
+    "intro": "爱因斯坦场方程把时空的形状与其中的物质和能量联系起来：物质告诉时空如何弯曲，时空告诉物质如何运动。",
+    "terms": [
+      {
+        "label": "曲率",
+        "note": "时空如何弯曲（爱因斯坦张量）"
+      },
+      {
+        "label": "暗能量",
+        "note": "宇宙学常数乘以度规"
+      },
+      {
+        "label": "耦合常数",
+        "note": "物质使时空弯曲的强度：非常微弱"
+      },
+      {
+        "label": "物质与能量",
+        "note": "何处有什么、如何运动（能量-动量张量）"
+      }
+    ],
+    "sentence": "[时空的曲率](t1)加上[暗能量](t2)，等于[极小的耦合常数](t3)乘以[其中的物质与能量](t4)。",
+    "hint": "点击幻灯片，然后按 → 逐项显示"
+  }
+};
+
 // client/src/examples/decks.js
 var CAFFEINE_SRC = "/examples/caffeine.sdf";
 var FIGURE_LAYERS_DIR = "/examples/figure-layers/";
@@ -52061,15 +54647,15 @@ var GALAXY_FIGURE = `<link rel="stylesheet" href="https://fonts.googleapis.com/c
   #chart text { font-family: Inter, Arial, sans-serif; }
 </style>
 <div id="controls">
-  <label>Dark halo mass<input id="halo" type="range" min="0" max="100" value="62"></label>
-  <label>Disk scale length<input id="scale" type="range" min="0" max="100" value="38"></label>
+  <label><span id="w-halo">Dark halo mass</span><input id="halo" type="range" min="0" max="100" value="62"></label>
+  <label><span id="w-scale">Disk scale length</span><input id="scale" type="range" min="0" max="100" value="38"></label>
 </div>
 <svg id="chart" viewBox="0 0 600 420" role="img" aria-label="A rotation curve: measured orbital speeds stay flat far from the center, as the disk with a dark halo does, not the visible disk alone">
   <defs><clipPath id="plot"><rect x="60" y="20" width="524" height="350"/></clipPath></defs>
   <path d="M60 110.5H580M60 197H580M60 283.5H580" stroke="#d9d9d3" stroke-width="1"/>
   <path d="M60 24V370H584" fill="none" stroke="#0c0c0d" stroke-width="2"/>
-  <text x="322" y="408" text-anchor="middle" font-size="16" fill="#3d3d40">Distance from the center</text>
-  <text x="24" y="200" text-anchor="middle" font-size="16" fill="#3d3d40" transform="rotate(-90 24 200)">Orbital speed</text>
+  <text id="w-distance" x="322" y="408" text-anchor="middle" font-size="16" fill="#3d3d40">Distance from the center</text>
+  <text id="w-speed" x="24" y="200" text-anchor="middle" font-size="16" fill="#3d3d40" transform="rotate(-90 24 200)">Orbital speed</text>
   <g clip-path="url(#plot)">
     <path id="disk" fill="none" stroke="#9c9c9a" stroke-width="3" stroke-dasharray="8 8"/>
     <path id="total" fill="none" stroke="#1e60ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -52078,9 +54664,18 @@ var GALAXY_FIGURE = `<link rel="stylesheet" href="https://fonts.googleapis.com/c
   <text id="total-label" x="574" y="88" text-anchor="end" font-size="15" font-weight="600" fill="#1a56e8">Disk + dark halo</text>
   <path d="M111.6 185.1V219.7M151.3 110.5V138.6M200.9 105.1V131M250.5 88.9V117M300.2 106.2V136.4M359.7 95.4V127.8M419.2 109.4V144M478.8 97.5V134.3M548.2 111.6V150.5" stroke="#ee2b2b" stroke-width="2"/>
   <g fill="#ee2b2b"><circle cx="111.6" cy="202.4" r="6"/><circle cx="151.3" cy="124.6" r="6"/><circle cx="200.9" cy="118.1" r="6"/><circle cx="250.5" cy="102.9" r="6"/><circle cx="300.2" cy="121.3" r="6"/><circle cx="359.7" cy="111.6" r="6"/><circle cx="419.2" cy="126.7" r="6"/><circle cx="478.8" cy="115.9" r="6"/><circle cx="548.2" cy="131" r="6"/></g>
-  <g font-size="15" fill="#3d3d40"><circle cx="86" cy="44" r="6" fill="#ee2b2b"/><text x="100" y="49">Measured speeds</text></g>
+  <g font-size="15" fill="#3d3d40"><circle cx="86" cy="44" r="6" fill="#ee2b2b"/><text id="w-measured" x="100" y="49">Measured speeds</text></g>
 </svg>
 <script>
+// Its words in the deck's language, which the deck puts on this page as its lang
+;(function () {
+  var WORDS = ${JSON.stringify(Object.fromEntries(Object.entries(HERO_WORDS).filter(([c]) => c !== "en").map(([c, w]) => [c, w.chart])))}
+  var w = WORDS[(document.documentElement.getAttribute('lang') || '').toLowerCase().split('-')[0]]
+  if (!w) return
+  var ids = { 'w-halo': 'halo', 'w-scale': 'scale', 'w-distance': 'distance', 'w-speed': 'speed', 'disk-label': 'disk', 'total-label': 'total', 'w-measured': 'measured' }
+  for (var id in ids) document.getElementById(id).textContent = w[ids[id]]
+  document.getElementById('chart').setAttribute('aria-label', w.aria)
+})()
 var GM = 421948, CORE = 3
 var halo = document.getElementById('halo'), scale = document.getElementById('scale')
 var px = function (r) { return 62 + r / 26 * 516 }
@@ -52181,35 +54776,53 @@ var SHOWCASE_BIB = [
   { type: "article", key: "rubin1970", author: "Rubin, Vera C. and Ford, W. Kent, Jr.", title: "Rotation of the Andromeda Nebula from a Spectroscopic Survey of Emission Regions", journal: "The Astrophysical Journal", year: "1970", volume: "159", pages: "379", doi: "10.1086/150317" },
   { type: "article", key: "bertone2018", author: "Bertone, Gianfranco and Hooper, Dan", title: "History of dark matter", journal: "Reviews of Modern Physics", year: "2018", volume: "90", pages: "045002", doi: "10.1103/RevModPhys.90.045002" }
 ];
-var DIFFUSION_SKETCH = `<canvas id="c" width="960" height="540" style="display:block;width:100%;height:100%"></canvas>
+var FOURIER_SKETCH = `<canvas id="c" width="960" height="540"></canvas>
+<label>Terms <input id="n" type="range"
+  min="1" max="15" value="3"> <b id="k">3</b></label>
+<style>
+  body { margin: 0; background: #0f1222 }
+  canvas { display: block; width: 100%; height: 100% }
+  label { position: absolute; left: 4%; bottom: 6%;
+    color: #e8e8e4; font: 22px system-ui }
+  input { width: 220px; vertical-align: middle }
+</style>
 <script>
-// 3000 random walkers from one point: where
-// they are after 50, 400 and 2000 steps
-const ctx = c.getContext('2d'), N = 3000
-const x = new Float32Array(N)
-const y = new Float32Array(N)
-const snaps = {
-  50: '#7dd3fc', 400: '#a78bfa',
-  2000: '#fb923c',
-}
-for (let t = 1; t <= 2000; t++) {
-  for (let i = 0; i < N; i++) {
-    x[i] += Math.random() - 0.5
-    y[i] += Math.random() - 0.5
+// A square wave from circles: each odd
+// harmonic turns on the one before it.
+// Drag the slider to add terms.
+const ctx = c.getContext('2d'), wave = []
+let t = 0
+n.oninput = () => (k.textContent = n.value)
+function frame() {
+  ctx.fillStyle = '#0f1222'
+  ctx.fillRect(0, 0, 960, 540)
+  let x = 230, y = 250
+  ctx.strokeStyle = 'rgba(255,255,255,0.3)'
+  for (let i = 0; i < +n.value; i++) {
+    const m = 2 * i + 1
+    const r = 440 / (m * Math.PI)
+    ctx.beginPath()
+    ctx.arc(x, y, r, 0, 2 * Math.PI)
+    ctx.stroke()
+    x += r * Math.cos(m * t)
+    y += r * Math.sin(m * t)
   }
-  if (!snaps[t]) continue
-  ctx.fillStyle = ctx.strokeStyle = snaps[t]
-  for (let i = 0; i < N; i++) {
-    ctx.fillRect(480 + 9 * x[i],
-      290 + 9 * y[i], 2, 2)
-  }
-  const r = 9 * Math.sqrt(t / 6)
+  wave.unshift(y)
+  if (wave.length > 500) wave.pop()
   ctx.beginPath()
-  ctx.arc(480, 290, r, 0, 2 * Math.PI)
+  ctx.moveTo(x, y)
+  ctx.lineTo(430, y)
   ctx.stroke()
+  ctx.strokeStyle = '#7dd3fc'
+  ctx.lineWidth = 3
+  ctx.beginPath()
+  wave.forEach((v, i) => ctx.lineTo(430 + i, v))
+  ctx.stroke()
+  ctx.lineWidth = 1
+  t += 0.02
+  requestAnimationFrame(frame)
 }
-ctx.fillStyle = '#e8ecff'; ctx.font = '26px sans-serif'
-ctx.fillText('Diffusion: the spread grows as √t', 30, 48)
+frame()
 </script>`;
 var JSXGRAPH_PLOT = `<div id="board" style="width:100%;height:100%"></div>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsxgraph@1.11.1/distrib/jsxgraph.css">
@@ -52246,9 +54859,41 @@ var BUILDERS = {
   },
   "showcase-code"() {
     const b = builder("showcase-code");
-    return b.deck("Diffusion", true, [
-      { id: b.id(), notes: "", background: { type: "color", color: "#0f1222" }, elements: [{ id: b.id(), type: "html", x: 0, y: 0, width: W2, height: H, zIndex: 1, content: DIFFUSION_SKETCH }] }
+    return b.deck("Fourier series", true, [
+      { id: b.id(), notes: "", background: { type: "color", color: "#0f1222" }, elements: [
+        { id: b.id(), type: "html", x: 0, y: 0, width: W2, height: H, zIndex: 1, content: FOURIER_SKETCH },
+        // A small title over the sketch, at its top left, under the deck
+        // page's Overview button
+        { id: b.id(), type: "text", x: 38, y: 58, width: 600, height: 40, zIndex: 2, content: '<p style="margin: 0; font-size: 22px; line-height: 1.4; font-weight: 600; color: #e8e8e4">Fourier series of a square wave</p>' }
+      ] }
     ]);
+  },
+  "showcase-translate"() {
+    const b = builder("showcase-translate");
+    const langs = TRANSLATE_LANGS.filter((c) => c !== "en");
+    const en = TRANSLATE_WORDS.en;
+    const translated = (el, fields2) => ({ ...el, i18n: Object.fromEntries(langs.map((c) => [c, Object.fromEntries(fields2(TRANSLATE_WORDS[c]).map(([key, t, source]) => [key, { t, s: textHash(source), d: true }]))])) });
+    const html = (el, wrap) => translated({ ...el, content: wrap(en) }, (w) => [["content", wrap(w), wrap(en)]]);
+    const colors = EQUATION_COLORS.light;
+    const equation = {
+      ...defaultEquation(false),
+      latex: "\\term{t1}{G_{\\mu\\nu}} + \\term{t2}{\\Lambda g_{\\mu\\nu}} = \\term{t3}{\\frac{8\\pi G}{c^4}}\\,\\term{t4}{T_{\\mu\\nu}}",
+      terms: en.terms.map((t, i) => ({ id: `t${i + 1}`, label: t.label, note: t.note, color: colors[[0, 3, 2, 1][i]] })),
+      sentence: en.sentence
+    };
+    const fields = (w) => [
+      ...w.terms.flatMap((t, i) => [[`terms.${i}.label`, t.label, en.terms[i].label], [`terms.${i}.note`, t.note, en.terms[i].note]]),
+      ["sentence", w.sentence, en.sentence]
+    ];
+    return { ...b.deck(en.title, false, [
+      { ...b.slide(false, [
+        html(b.heading(""), (w) => '<h2 style="margin: 0; font-size: 40px; line-height: 1.25; color: #1a1a1a">' + w.title + "</h2>"),
+        html({ id: b.id(), type: "text", x: 60, y: 100, width: 840, height: 96, zIndex: 2 }, (w) => '<p style="margin: 0; font-size: 21px; line-height: 1.45; color: #2a2a35">' + w.intro + "</p>"),
+        translated(b.placed({ type: "equation", ...equation }, EQUATION_SIZE, { x: 60, y: 190, w: 840, h: 250 }), fields),
+        // Under the callouts, which reach below the equation's box
+        html({ ...b.caption("", false), y: 494, height: 32 }, (w) => '<p style="text-align: center; margin: 0; font-size: 16px; line-height: 1.4; opacity: 0.72; color: #2a2a35">' + w.hint + "</p>")
+      ]), background: { type: "image", image: "/examples/graph-paper.svg", size: "cover", position: "center" } }
+    ]), lang: "en", languages: langs };
   },
   "showcase-figure"() {
     const b = builder("showcase-figure");
@@ -52271,8 +54916,22 @@ var BUILDERS = {
   hero() {
     const b = builder("hero");
     const paper = (elements) => ({ id: b.id(), notes: "", background: { type: "color", color: "#fafaf7" }, elements });
-    const title = (...args) => ({ id: b.id(), type: "text", x: 36, y: 40, width: 341, height: 240, zIndex: 3, content: heroTitle(...args) });
-    const hint = (html) => ({ id: b.id(), type: "text", x: 36, y: 462, width: 341, height: 38, zIndex: 3, content: heroHint(html) });
+    const langs = Object.keys(HERO_WORDS).filter((c) => c !== "en");
+    const inAll = (el, entries) => ({ ...el, i18n: Object.fromEntries(langs.map((c) => [c, Object.fromEntries(entries(HERO_WORDS[c]).map(([key, t, source]) => [key, { t, s: textHash(source), d: true }]))])) });
+    const title = (field, part2) => {
+      const html = (w) => heroTitle(w.fields[field], w[part2].title, w[part2].text);
+      const content = html(HERO_WORDS.en);
+      return inAll({ id: b.id(), type: "text", x: 36, y: 40, width: 341, height: 240, zIndex: 3, content }, (w) => [["content", html(w), content]]);
+    };
+    const hint = (part2) => {
+      const html = (w) => heroHint(w[part2].hint.replace("{key}", KEY));
+      const content = html(HERO_WORDS.en);
+      return inAll({ id: b.id(), type: "text", x: 36, y: 462, width: 341, height: 38, zIndex: 3, content }, (w) => [["content", html(w), content]]);
+    };
+    const captioned = (el) => inAll(el, (w) => Object.entries(el.captions || {}).flatMap(([i, text]) => {
+      const k = HERO_WORDS.en.higgs.captions.indexOf(text);
+      return k < 0 ? [] : [[`captions.${i}`, w.higgs.captions[k], text]];
+    }));
     const right = { x: 384, y: 38, w: 538, h: 469 };
     const [ggf, ggfBox] = feynman("ggf", false);
     const higgs = {
@@ -52283,22 +54942,22 @@ var BUILDERS = {
     };
     const [euclid, euclidBox] = geometry("euclid", false);
     const triangle = { ...euclid, script: euclid.script.replace(/^t = Polygon\(A, B, C\)$/m, "$& {color=blue}") };
-    return b.deck("Parallax", false, [
+    return { ...b.deck("Parallax", false, [
       paper([
         { id: b.id(), type: "html", x: 0, y: 0, width: W2, height: H, zIndex: 1, content: GALAXY_FIGURE },
-        title("Astronomy", "Why galaxies spin too fast", "The visible disk alone says outer stars should slow down. They don’t: a dark halo keeps the curve flat.")
+        title("astronomy", "galaxy")
       ]),
       paper([
-        title("Physics", "Gluon fusion to a Higgs", "How the LHC makes most of its Higgs bosons: two gluons, one from each proton, meet through a loop of top quarks."),
-        b.placed(higgs, ggfBox, right),
-        hint("Press " + KEY + " to draw each propagator in turn")
+        title("physics", "higgs"),
+        captioned(b.placed(higgs, ggfBox, right)),
+        hint("higgs")
       ]),
       paper([
-        title("Mathematics", "Euclid I.1: an equilateral triangle", "The first proposition of the Elements: two circles, each through the other’s center, cross at the triangle’s third corner."),
+        title("mathematics", "euclid"),
         b.placed(triangle, euclidBox, right),
-        hint("Press " + KEY + " to draw each step, then drag A or B")
+        hint("euclid")
       ])
-    ]);
+    ]), lang: "en", languages: langs };
   },
   chemistry() {
     const b = builder("chemistry");
@@ -52412,12 +55071,12 @@ var BUILDERS = {
     const graph = (fields) => ({ id: b.id(), x: HR_BOX.x, y: HR_BOX.y, width: HR_BOX.w, height: HR_BOX.h, zIndex: 2, type: "graph", ...defaultGraph(true), equalScale: false, ...fields });
     const caption = (html) => ({ ...b.caption(html), y: 464, height: 32 });
     const name50 = (text, x, y) => {
-      const at = hrAt(x, y);
+      const at2 = hrAt(x, y);
       return {
         id: b.id(),
         type: "text",
-        x: Math.round(at.x),
-        y: Math.round(at.y - 18),
+        x: Math.round(at2.x),
+        y: Math.round(at2.y - 18),
         width: 180,
         height: 36,
         zIndex: 3,
@@ -52746,14 +55405,17 @@ function templateFacts(deck) {
   const textFont = deckFont(deckTextFont(deck?.globalFont, themeId));
   const css = typeof deck?.themeCss === "string" ? deck.themeCss.trim() : "";
   const named = typeof deck?.themeSource?.name === "string" ? deck.themeSource.name.trim().slice(0, 80) : "";
-  const colors = [["Background", t.background], ["Text", t.text], ["Headings", t.heading], ["Links", t.link], ["Accent", t.accent]].filter(([, value], i, all2) => value && all2.findIndex(([, v]) => v === value) === i).map(([name50, value]) => ({ name: name50, value }));
+  const colors = [["background", "Background", t.background], ["text", "Text", t.text], ["heading", "Headings", t.heading], ["link", "Links", t.link], ["accent", "Accent", t.accent]].filter(([, , value], i, all2) => value && all2.findIndex(([, , v]) => v === value) === i).map(([role, name50, value]) => ({ role, name: name50, value }));
   const slides = (Array.isArray(deck?.slides) ? deck.slides : []).map((slide, i) => {
     const palette = slidePalette(slide, themeId, deck?.themeColors);
     return {
       title: slideTitle(slide, i),
       // A blank slide's layout says nothing about it
       layout: slide?.layout !== "blank" ? SLIDE_TEMPLATES[slide?.layout]?.label || "" : "",
+      layoutId: slide?.layout !== "blank" && SLIDE_TEMPLATES[slide?.layout] ? slide.layout : "",
       kinds: kindsOf(slide?.elements).filter(([type]) => !PLAIN.has(type)).map(([type, n]) => counted(type, n)),
+      // The same as [type, count], for naming them in another language
+      kindCounts: kindsOf(slide?.elements).filter(([type]) => !PLAIN.has(type)),
       background: palette.bg || t.background,
       text: palette.text
     };
@@ -52772,13 +55434,14 @@ function templateFacts(deck) {
     colors,
     fonts: { text: fontName(textFont), heading: fontName(styles.headingFont) || fontName(textFont) },
     sizes: [
-      ["Body text", styles.bodySize ?? DEFAULT_SIZES.bodySize],
-      ["Heading 1", styles.h1Size ?? DEFAULT_SIZES.h1Size],
-      ["Heading 2, slide titles", styles.h2Size ?? DEFAULT_SIZES.h2Size],
-      ["Heading 3", styles.h3Size ?? DEFAULT_SIZES.h3Size]
-    ].map(([name50, px]) => ({ name: name50, px: Math.round(px) })),
+      ["bodySize", "Body text", styles.bodySize ?? DEFAULT_SIZES.bodySize],
+      ["h1Size", "Heading 1", styles.h1Size ?? DEFAULT_SIZES.h1Size],
+      ["h2Size", "Heading 2, slide titles", styles.h2Size ?? DEFAULT_SIZES.h2Size],
+      ["h3Size", "Heading 3", styles.h3Size ?? DEFAULT_SIZES.h3Size]
+    ].map(([key, name50, px]) => ({ key, name: name50, px: Math.round(px) })),
     slides,
-    contents: all.map(([type, n]) => counted(type, n))
+    contents: all.map(([type, n]) => counted(type, n)),
+    contentCounts: all
   };
 }
 // Annotate the CommonJS export names for ESM import in node:

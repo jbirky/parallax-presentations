@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Live editing, in the cloud version: the presentation's Yjs document (see
 // deckDoc.js) kept in step with the server's over a WebSocket, and through it

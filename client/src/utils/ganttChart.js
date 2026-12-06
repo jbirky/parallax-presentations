@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Gantt chart elements (toolbar: Science → Gantt chart): tasks on a time
 // axis, in sections, with milestones, dependencies, progress and markers

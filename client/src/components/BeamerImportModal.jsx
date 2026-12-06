@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Slides from LaTeX Beamer: source typed or pasted, or a .tex, .bib files,
 // figures or a project's .zip dropped in, read (utils/beamer.js) and laid out
@@ -18,6 +18,7 @@ import { safeHtml } from '../utils/safeHtml'
 import { shapeSvgString } from '../utils/shapeUtils'
 import { api } from '../utils/api'
 import { DEFAULT_DECK_FONT } from '../utils/deckFont'
+import { Trans, useT } from '../i18n'
 
 const THUMB_W = 216
 // The type a slide's text boxes sit in, on the canvas and in decks
@@ -98,6 +99,7 @@ function domMeasurer(fontFamily) {
 }
 
 function ThumbElement({ el, fontFamily }) {
+  const t = useT()
   const box = { position: 'absolute', left: el.x, top: el.y, width: el.width, height: el.height, zIndex: el.zIndex || 1, overflow: 'hidden', boxSizing: 'border-box' }
   if (el.type === 'text') {
     return <div className="slide-text-content" style={{ ...box, padding: '8px 12px', lineHeight: 1.5, color: 'white', fontFamily: fontFamily || undefined }} dangerouslySetInnerHTML={{ __html: safeHtml(el.content) }} />
@@ -119,12 +121,13 @@ function ThumbElement({ el, fontFamily }) {
     )
   }
   if (el.type === 'latex') {
-    return <div style={{ ...box, display: 'grid', placeItems: 'center', border: `2px dashed ${el.textColor || '#888'}`, opacity: 0.45, color: el.textColor, fontFamily: 'serif', fontSize: 40 }}>{/tikzpicture/.test(el.content) ? 'TikZ' : 'LaTeX table'}</div>
+    return <div style={{ ...box, display: 'grid', placeItems: 'center', border: `2px dashed ${el.textColor || '#888'}`, opacity: 0.45, color: el.textColor, fontFamily: 'serif', fontSize: 40 }}>{/tikzpicture/.test(el.content) ? 'TikZ' : t('beamer.thumb.latexTable')}</div>
   }
   return null
 }
 
 function Thumb({ slide, slideW, slideH, fontFamily }) {
+  const t = useT()
   const ref = useRef(null)
   useEffect(() => { if (ref.current) renderMath(ref.current) }, [slide])
   const scale = THUMB_W / slideW
@@ -135,8 +138,8 @@ function Thumb({ slide, slideW, slideH, fontFamily }) {
         {slide.elements.map(el => <ThumbElement key={el.id} el={el} fontFamily={fontFamily} />)}
       </div>
       {steps > 0 && (
-        <span title="Shown step by step" style={{ position: 'absolute', right: 4, bottom: 4, fontSize: 10, background: 'rgba(99,102,241,0.9)', color: 'white', borderRadius: 3, padding: '0 5px', lineHeight: '16px' }}>
-          {steps + 1} steps
+        <span title={t('beamer.thumb.stepByStep')} style={{ position: 'absolute', right: 4, bottom: 4, fontSize: 10, background: 'rgba(99,102,241,0.9)', color: 'white', borderRadius: 3, padding: '0 5px', lineHeight: '16px' }}>
+          {t('beamer.thumb.steps', { count: steps + 1 })}
         </span>
       )}
     </div>
@@ -165,6 +168,7 @@ const RATIOS = { '160x90': '16:9', '128x96': '4:3', '160x100': '16:10', '140x90'
 // bibliography, slideWidth, slideHeight, theme }) in mode 'new'.
 // bibliography: the deck's library, which citations join
 export default function BeamerImportModal({ mode = 'insert', slideW = 960, slideH = 540, bibliography = [], globalFont = '', dark = false, onInsert, onCreate, onClose }) {
+  const t = useT()
   const [source, setSource] = useState('')
   const [files, setFiles] = useState({ texts: new Map(), bibs: new Map(), figures: new Map() })
   const [look, setLook] = useState(dark ? 'dark' : 'light')
@@ -192,17 +196,17 @@ export default function BeamerImportModal({ mode = 'insert', slideW = 960, slide
   useEffect(() => () => { for (const f of figuresRef.current.values()) if (f.url) URL.revokeObjectURL(f.url) }, [])
 
   useEffect(() => {
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       if (!source.trim()) { setDoc(null); setError(null); return }
       try {
         setDoc(readBeamer(source, { files: files.texts }))
         setError(null)
       } catch (e) {
-        setError(`Couldn’t read this source: ${e.message}`)
+        setError(t('beamer.errors.source', { error: e.message }))
       }
     }, 250)
-    return () => clearTimeout(t)
-  }, [source, files.texts])
+    return () => clearTimeout(timer)
+  }, [source, files.texts]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Figures the source names, read from the files given as they're needed
   useEffect(() => {
@@ -294,7 +298,7 @@ export default function BeamerImportModal({ mode = 'insert', slideW = 960, slide
         if (/\\begin\{document\}/.test(text) || !source.trim()) { setSource(text); setSkipped(new Set()) }
       }
     } catch (e) {
-      setError(`Couldn’t read those files: ${e.message}`)
+      setError(t('beamer.errors.files', { error: e.message }))
     }
   }
 
@@ -307,20 +311,20 @@ export default function BeamerImportModal({ mode = 'insert', slideW = 960, slide
       const used = [...new Set(chosenSlides.flatMap(s => s.elements.filter(e => e.type === 'image' && byUrl.has(e.src)).map(e => e.src)))]
       const urls = new Map()
       for (let k = 0; k < used.length; k++) {
-        setBusy(`Uploading figures (${k + 1} of ${used.length})…`)
+        setBusy(t('beamer.busy.uploading', { n: k + 1, total: used.length }))
         const fig = byUrl.get(used[k])
         const result = await api.uploadFile(new File([fig.blob], fig.name, { type: fig.blob.type || 'image/png' }))
-        if (!result?.url) throw new Error('A figure didn’t upload')
+        if (!result?.url) throw new Error(t('beamer.errors.upload'))
         urls.set(used[k], result.url)
       }
-      setBusy(mode === 'new' ? 'Making the presentation…' : 'Adding the slides…')
+      setBusy(mode === 'new' ? t('beamer.busy.making') : t('beamer.busy.adding'))
       const slides = chosenSlides.map(s => ({ ...s, elements: s.elements.map(e => e.type === 'image' && urls.has(e.src) ? { ...e, src: urls.get(e.src) } : e) }))
       // The references these slides cite join the library
       const cited = citedKeys(slides)
       const added = references.added.filter(e => cited.has(e.key))
       if (mode === 'new') {
         await onCreate({
-          title: plainText(doc.meta.title) || 'Beamer talk',
+          title: plainText(doc.meta.title) || t('beamer.defaultTitle'),
           slides,
           bibliography: added,
           slideWidth: slideSize[0],
@@ -330,7 +334,7 @@ export default function BeamerImportModal({ mode = 'insert', slideW = 960, slide
       } else onInsert(slides, added.length ? [...bibliography, ...added] : null)
     } catch (e) {
       setBusy(null)
-      setError(e.message || 'Something went wrong')
+      setError(e.message || t('beamer.errors.generic'))
     }
   }
 
@@ -348,17 +352,17 @@ export default function BeamerImportModal({ mode = 'insert', slideW = 960, slide
 
   return (
     <div className="modal-overlay" onClick={() => !busy && onClose()}>
-      <div role="dialog" aria-label="Slides from LaTeX Beamer" onClick={e => e.stopPropagation()}
+      <div role="dialog" aria-label={t('beamer.titleInsert')} onClick={e => e.stopPropagation()}
         onDragOver={e => { e.preventDefault(); setDragging(true) }}
         onDragLeave={e => { if (e.currentTarget === e.target) setDragging(false) }}
         onDrop={e => { e.preventDefault(); setDragging(false); addFiles(e.dataTransfer.files) }}
         style={{ width: 'min(1180px, 96vw)', height: '88vh', background: 'var(--bg-card)', border: `1px solid ${dragging ? 'var(--accent)' : 'var(--border)'}`, borderRadius: 12, display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.5)' }}>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 18px', borderBottom: '1px solid var(--border)' }}>
-          <h2 style={{ margin: 0, fontSize: 17 }}>{mode === 'new' ? 'New presentation from LaTeX Beamer' : 'Slides from LaTeX Beamer'}</h2>
-          <span style={{ fontSize: 12, color: 'var(--text-muted)', flex: 1 }}>Frames become slides you can edit: text, math, lists, figures, tables, steps and notes.</span>
-          <a href="/#docs/tutorials/beamer-import" target="_blank" rel="noopener noreferrer" title="How Beamer comes across" style={{ color: 'var(--text-muted)', display: 'flex', padding: 4 }}><HelpCircle size={16} /></a>
-          <button onClick={onClose} disabled={!!busy} title="Close" style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', padding: 4 }}><X size={18} /></button>
+          <h2 style={{ margin: 0, fontSize: 17 }}>{mode === 'new' ? t('beamer.titleNew') : t('beamer.titleInsert')}</h2>
+          <span style={{ fontSize: 12, color: 'var(--text-muted)', flex: 1 }}>{t('beamer.intro')}</span>
+          <a href="/#docs/tutorials/beamer-import" target="_blank" rel="noopener noreferrer" title={t('beamer.help')} style={{ color: 'var(--text-muted)', display: 'flex', padding: 4 }}><HelpCircle size={16} /></a>
+          <button onClick={onClose} disabled={!!busy} title={t('beamer.close')} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', padding: 4 }}><X size={18} /></button>
         </div>
 
         <div style={{ flex: 1, minHeight: 0, display: 'grid', gridTemplateColumns: 'minmax(320px, 42%) 1fr' }}>
@@ -367,23 +371,23 @@ export default function BeamerImportModal({ mode = 'insert', slideW = 960, slide
             <div style={{ border: `1.5px dashed ${dragging ? 'var(--accent)' : 'var(--border)'}`, borderRadius: 8, padding: '10px 12px', display: 'flex', alignItems: 'center', gap: 10, background: dragging ? 'rgba(99,102,241,0.08)' : 'transparent' }}>
               <Upload size={16} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
               <div style={{ flex: 1, fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-                Drop a <code>.tex</code>, a project <code>.zip</code> (as Overleaf downloads it), <code>.bib</code> files or figures here.
+                <Trans k="beamer.files.drop" components={{ code: <code /> }} />
                 {fileCount > 0 && (
                   <div style={{ color: 'var(--text-muted)', marginTop: 2 }}>
-                    {[files.texts.size && `${files.texts.size} .tex`, files.bibs.size && `${files.bibs.size} .bib`, files.figures.size && `${files.figures.size} figure${files.figures.size === 1 ? '' : 's'}`].filter(Boolean).join(' · ')}
+                    {[files.texts.size && `${files.texts.size} .tex`, files.bibs.size && `${files.bibs.size} .bib`, files.figures.size && t('beamer.files.figures', { count: files.figures.size })].filter(Boolean).join(' · ')}
                   </div>
                 )}
               </div>
-              <button className="btn btn-secondary" onClick={() => fileInput.current?.click()} style={{ padding: '5px 10px', fontSize: 12, whiteSpace: 'nowrap' }}>Choose files</button>
+              <button className="btn btn-secondary" onClick={() => fileInput.current?.click()} style={{ padding: '5px 10px', fontSize: 12, whiteSpace: 'nowrap' }}>{t('beamer.files.choose')}</button>
               <input ref={fileInput} type="file" multiple accept=".tex,.ltx,.zip,.bib,.png,.jpg,.jpeg,.gif,.svg,.webp,.pdf,.eps" style={{ display: 'none' }}
                 onChange={e => { addFiles(e.target.files); e.target.value = '' }} />
             </div>
-            <textarea value={source} onChange={e => setSource(e.target.value)} spellCheck={false} aria-label="Beamer source"
-              placeholder={'Type or paste Beamer source: a whole document, or just some frames.\n\n\\begin{frame}{A title}\n  \\begin{itemize}\n    \\item First point\n    \\pause\n    \\item Second point\n  \\end{itemize}\n\\end{frame}'}
+            <textarea value={source} onChange={e => setSource(e.target.value)} spellCheck={false} aria-label={t('beamer.source.label')}
+              placeholder={t('beamer.source.placeholder') + '\n\n\\begin{frame}{A title}\n  \\begin{itemize}\n    \\item First point\n    \\pause\n    \\item Second point\n  \\end{itemize}\n\\end{frame}'}
               style={{ flex: 1, minHeight: 0, resize: 'none', background: 'var(--bg-secondary)', color: 'var(--text-primary)', border: '1px solid var(--border)', borderRadius: 8, padding: '10px 12px', fontFamily: "'Fira Code', 'JetBrains Mono', Menlo, monospace", fontSize: 12.5, lineHeight: 1.55, tabSize: 2 }} />
             {!source.trim() && (
               <button onClick={() => setSource(EXAMPLE)} style={{ alignSelf: 'flex-start', background: 'none', border: 'none', padding: 0, color: 'var(--accent)', fontSize: 12, cursor: 'pointer' }}>
-                Start from an example
+                {t('beamer.source.example')}
               </button>
             )}
           </div>
@@ -391,27 +395,27 @@ export default function BeamerImportModal({ mode = 'insert', slideW = 960, slide
           {/* The slides */}
           <div style={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 14, padding: '12px 16px', borderBottom: '1px solid var(--border)', fontSize: 12, color: 'var(--text-secondary)' }}>
-              <div role="group" aria-label="Look" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                Look
+              <div role="group" aria-label={t('beamer.options.look')} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                {t('beamer.options.look')}
                 <span style={{ display: 'inline-flex', border: '1px solid var(--border)', borderRadius: 6, overflow: 'hidden' }}>
-                  {segment('light', look, setLook, 'Light')}
-                  {segment('dark', look, setLook, 'Dark')}
+                  {segment('light', look, setLook, t('beamer.options.light'))}
+                  {segment('dark', look, setLook, t('beamer.options.dark'))}
                 </span>
               </div>
               <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                Steps
+                {t('beamer.options.steps')}
                 <select className="form-select" value={overlays} onChange={e => setOverlays(e.target.value)} style={{ width: 'auto', padding: '4px 8px', fontSize: 12 }}
-                  title="\pause and overlays like <2->">
-                  <option value="steps">Build up each slide</option>
-                  <option value="slides">A slide per step</option>
-                  <option value="none">Final step only</option>
+                  title={t('beamer.options.stepsTitle')}>
+                  <option value="steps">{t('beamer.options.buildUp')}</option>
+                  <option value="slides">{t('beamer.options.slidePerStep')}</option>
+                  <option value="none">{t('beamer.options.finalOnly')}</option>
                 </select>
               </label>
               {mode === 'new' && (
                 <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  Size
+                  {t('beamer.options.size')}
                   <select className="form-select" value={size} onChange={e => setSize(e.target.value)} style={{ width: 'auto', padding: '4px 8px', fontSize: 12 }}>
-                    <option value="source">As the source{doc ? ` (${RATIOS[`${doc.size.width}x${doc.size.height}`] || `${doc.size.width}×${doc.size.height} mm`})` : ''}</option>
+                    <option value="source">{doc ? t('beamer.options.asSourceRatio', { ratio: RATIOS[`${doc.size.width}x${doc.size.height}`] || `${doc.size.width}×${doc.size.height} mm` }) : t('beamer.options.asSource')}</option>
                     <option value="16:9">16:9</option>
                     <option value="4:3">4:3</option>
                     <option value="16:10">16:10</option>
@@ -421,44 +425,44 @@ export default function BeamerImportModal({ mode = 'insert', slideW = 960, slide
               {frames.length > 0 && (
                 <button onClick={() => setSkipped(skipped.size ? new Set() : new Set(frames.map(([n]) => n)))}
                   style={{ marginLeft: 'auto', background: 'none', border: '1px solid var(--border)', borderRadius: 4, color: 'var(--text-muted)', cursor: 'pointer', padding: '3px 8px', fontSize: 11 }}>
-                  {skipped.size ? 'Select all' : 'Select none'}
+                  {skipped.size ? t('beamer.options.selectAll') : t('beamer.options.selectNone')}
                 </button>
               )}
             </div>
 
             <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: 16 }}>
-              {(error || layout?.error) && <Notice>{error || `Couldn’t lay out the slides: ${layout.error}`}</Notice>}
+              {(error || layout?.error) && <Notice>{error || t('beamer.errors.layout', { error: layout.error })}</Notice>}
               {doc && (missing.length > 0 || unreadable.length > 0 || unlinked > 0 || crowded.length > 0 || doc.warnings.length > 0) && (
                 <details style={{ marginBottom: 14, fontSize: 12, color: 'var(--text-secondary)', background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.3)', borderRadius: 8, padding: '8px 12px' }}>
                   <summary style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}>
                     <AlertTriangle size={13} style={{ color: '#f59e0b' }} />
                     {[
-                      missing.length && `${missing.length} figure${missing.length === 1 ? '' : 's'} not found`,
-                      unlinked && `${unlinked} citation${unlinked === 1 ? '' : 's'} without an entry`,
-                      crowded.length && `${crowded.length} crowded frame${crowded.length === 1 ? '' : 's'}`,
-                      doc.warnings.length && `${doc.warnings.length} note${doc.warnings.length === 1 ? '' : 's'}`,
-                    ].filter(Boolean).join(' · ') || 'Notes'}
+                      missing.length && t('beamer.notes.missingCount', { count: missing.length }),
+                      unlinked && t('beamer.notes.unlinkedCount', { count: unlinked }),
+                      crowded.length && t('beamer.notes.crowdedCount', { count: crowded.length }),
+                      doc.warnings.length && t('beamer.notes.warningCount', { count: doc.warnings.length }),
+                    ].filter(Boolean).join(' · ') || t('beamer.notes.title')}
                   </summary>
                   <ul style={{ margin: '8px 0 2px', paddingLeft: 18, lineHeight: 1.55 }}>
-                    {missing.length > 0 && <li>Not found: {missing.join(', ')}. Drop the figures here, or the project’s .zip; they show as boxes until then.</li>}
-                    {unreadable.length > 0 && <li>Can’t be shown: {unreadable.join(', ')}{unreadable.some(p => /\.eps$/i.test(p)) ? ' (EPS figures need converting to PDF or PNG first)' : ''}.</li>}
-                    {unlinked > 0 && <li>Citations whose keys aren’t in any .bib given show as [key]. Drop the .bib file to link them to the bibliography.</li>}
-                    {crowded.length > 0 && <li>Frame{crowded.length === 1 ? '' : 's'} {crowded.join(', ')} still overflow{crowded.length === 1 ? 's' : ''} after shrinking; check {crowded.length === 1 ? 'it' : 'them'} after importing.</li>}
-                    {doc.warnings.map((w, k) => <li key={k}>{w.message}{w.frames.length ? ` (frame${w.frames.length === 1 ? '' : 's'} ${w.frames.join(', ')})` : ''}</li>)}
+                    {missing.length > 0 && <li>{t('beamer.notes.missing', { list: missing.join(', ') })}</li>}
+                    {unreadable.length > 0 && <li>{t(unreadable.some(p => /\.eps$/i.test(p)) ? 'beamer.notes.unreadableEps' : 'beamer.notes.unreadable', { list: unreadable.join(', ') })}</li>}
+                    {unlinked > 0 && <li>{t('beamer.notes.unlinked')}</li>}
+                    {crowded.length > 0 && <li>{t('beamer.notes.crowded', { count: crowded.length, list: crowded.join(', ') })}</li>}
+                    {doc.warnings.map((w, k) => <li key={k}>{w.message}{w.frames.length ? ` ${t('beamer.notes.frames', { count: w.frames.length, list: w.frames.join(', ') })}` : ''}</li>)}
                   </ul>
                 </details>
               )}
               {!doc && !error && (
                 <div style={{ height: '100%', display: 'grid', placeItems: 'center', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13, lineHeight: 1.6 }}>
-                  <div>The slides show here as you type.<br />Each frame becomes a slide, or a slide per step if you choose.</div>
+                  <div>{t('beamer.preview.empty1')}<br />{t('beamer.preview.empty2')}</div>
                 </div>
               )}
-              {doc && !frames.length && !error && !layout?.error && <div style={{ color: 'var(--text-muted)', fontSize: 13 }}>No frames yet: frames are <code>\begin{'{frame}'} … \end{'{frame}'}</code>.</div>}
+              {doc && !frames.length && !error && !layout?.error && <div style={{ color: 'var(--text-muted)', fontSize: 13 }}><Trans k="beamer.preview.noFrames" vars={{ code: '\\begin{frame} … \\end{frame}' }} components={{ code: <code /> }} /></div>}
               <div style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(${THUMB_W + 14}px, 1fr))`, gap: 12 }}>
                 {frames.map(([n, slides]) => {
                   const on = !skipped.has(n)
                   const frame = doc.frames.find(f => f.number === n)
-                  const title = plainText(frame?.title) || (frame?.blocks.some(b => b.kind === 'titlepage') ? 'Title page' : 'Untitled')
+                  const title = plainText(frame?.title) || (frame?.blocks.some(b => b.kind === 'titlepage') ? t('beamer.preview.titlePage') : t('beamer.preview.untitled'))
                   return (
                     <div key={n} onClick={() => toggle(n)} role="checkbox" aria-checked={on} tabIndex={0}
                       onKeyDown={e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(n) } }}
@@ -471,7 +475,7 @@ export default function BeamerImportModal({ mode = 'insert', slideW = 960, slide
                           {on && <Check size={11} color="white" />}
                         </span>
                         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{n}. {title}</span>
-                        {slides.length > 1 && <span style={{ marginLeft: 'auto', flexShrink: 0 }}>{slides.length} slides</span>}
+                        {slides.length > 1 && <span style={{ marginLeft: 'auto', flexShrink: 0 }}>{t('beamer.preview.slides', { count: slides.length })}</span>}
                       </div>
                     </div>
                   )
@@ -484,12 +488,17 @@ export default function BeamerImportModal({ mode = 'insert', slideW = 960, slide
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 18px', borderTop: '1px solid var(--border)' }}>
           <span style={{ flex: 1, fontSize: 12, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 6 }}>
             {busy ? <><Loader size={13} style={{ animation: 'spin 1s linear infinite' }} /> {busy}</>
-              : pendingFigures ? <><Loader size={13} style={{ animation: 'spin 1s linear infinite' }} /> Reading figures…</>
-                : frames.length ? `${chosen.length} of ${frames.length} frame${frames.length === 1 ? '' : 's'} · ${chosenSlides.length} slide${chosenSlides.length === 1 ? '' : 's'}${references.added.length ? ` · ${references.added.length} reference${references.added.length === 1 ? '' : 's'} in the .bib` : ''}` : ''}
+              : pendingFigures ? <><Loader size={13} style={{ animation: 'spin 1s linear infinite' }} /> {t('beamer.busy.readingFigures')}</>
+                : frames.length ? [
+                  t('beamer.footer.frames', { chosen: chosen.length, count: frames.length }),
+                  t('beamer.footer.slides', { count: chosenSlides.length }),
+                  references.added.length && t('beamer.footer.references', { count: references.added.length }),
+                ].filter(Boolean).join(' · ') : ''}
           </span>
-          <button className="btn btn-secondary" onClick={onClose} disabled={!!busy}>Cancel</button>
+          <button className="btn btn-secondary" onClick={onClose} disabled={!!busy}>{t('beamer.footer.cancel')}</button>
           <button className="btn btn-primary" onClick={finish} disabled={!chosenSlides.length || !!busy || pendingFigures}>
-            {mode === 'new' ? 'Create presentation' : `Add ${chosenSlides.length || ''} slide${chosenSlides.length === 1 ? '' : 's'}`.replace('  ', ' ')}
+            {mode === 'new' ? t('beamer.footer.create') : chosenSlides.length ? t('beamer.footer.add', { count: chosenSlides.length }) : t('beamer.footer.addNone')}
+
           </button>
         </div>
       </div>

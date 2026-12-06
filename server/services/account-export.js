@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // "Download everything" (cloud only): one zip of what an account holds,
 // streamed as it's built so a large account never sits in memory.

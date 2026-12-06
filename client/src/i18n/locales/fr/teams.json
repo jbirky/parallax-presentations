@@ -1,0 +1,115 @@
+{
+  "_review": [
+    "*"
+  ],
+  "title": "Équipes",
+  "close": "Fermer",
+  "loading": "Chargement…",
+  "notForSale": "Les équipes ne sont pas encore en vente.",
+  "cancel": "Annuler",
+  "continueToPayment": "Continuer vers le paiement",
+  "roles": {
+    "owner": "Propriétaire",
+    "admin": "Admin",
+    "member": "Membre",
+    "viewer": "Lecteur"
+  },
+  "roleHints": {
+    "admin": "Invite des personnes et gère l’équipe",
+    "member": "Occupe un siège",
+    "viewer": "N’occupe pas de siège"
+  },
+  "status": {
+    "past_due": "Le dernier paiement de cette équipe a échoué. Tout fonctionne encore pendant les nouvelles tentatives.",
+    "lapsed": "L’abonnement de cette équipe a pris fin."
+  },
+  "price": {
+    "billed": "Facturation",
+    "yearly": "Annuelle : {price}",
+    "monthly": "Mensuelle : {price}",
+    "forSeats": "({price} pour {seats})"
+  },
+  "create": {
+    "title": "Créer une équipe",
+    "intro": "Une équipe partage des présentations, des dossiers et le stockage {plan}. Son propriétaire, ses admins et ses membres occupent chacun un siège ; les lecteurs, non. Vous paierez sur la page de Stripe, et pourrez modifier le nombre de sièges plus tard.",
+    "name": "Nom de l’équipe",
+    "namePlaceholder": "Labo exoplanètes",
+    "seats": "Sièges (au moins {count})",
+    "opening": "Ouverture du paiement…",
+    "button": "Créer une équipe"
+  },
+  "billing": {
+    "title": "Facturation",
+    "seatsPaid": "Sièges payés",
+    "changeSeats": "Modifier les sièges",
+    "manage": "Gérer la facturation",
+    "difference": "Stripe facture ou crédite la différence pour le reste de cette période de facturation.",
+    "portalNote": "Les factures, le moyen de paiement et la résiliation se trouvent sur la page de facturation de Stripe.",
+    "updatePayment": "Mettre à jour le moyen de paiement",
+    "seats": "Sièges",
+    "lapsed": "Réglez à nouveau l’abonnement de l’équipe pour modifier ses présentations.",
+    "notStripe": "Cette équipe n’est pas payée via Stripe.",
+    "pay": "Payer pour cette équipe"
+  },
+  "invite": {
+    "role": "Rôle",
+    "roleOption": "{role} : {hint}",
+    "lasts": "Durée",
+    "days": {
+      "one": "{count} jour",
+      "other": "{count} jours"
+    },
+    "never": "Sans expiration",
+    "emailPlaceholder": "Son adresse e-mail, pour lui envoyer le lien",
+    "onlyEmailPlaceholder": "Uniquement pour cette adresse e-mail (facultatif)",
+    "emailLabel": "Adresse e-mail à laquelle envoyer l’invitation",
+    "onlyEmailLabel": "Uniquement pour cette adresse e-mail",
+    "send": "Envoyer l’invitation",
+    "make": "Créer le lien",
+    "newLink": "Nouveau lien d’invitation",
+    "copy": "Copier",
+    "copied": "Copié",
+    "emailed": "Invitation envoyée à {email}, avec ce lien, qui ne fonctionne que pour cette adresse. Vous pouvez aussi le copier maintenant ; il ne sera plus affiché.",
+    "notEmailed": "L’invitation n’a pas été envoyée par e-mail : {error} ",
+    "copyFor": "Copiez le lien maintenant et envoyez-le à {email} : il ne fonctionne que pour cette adresse et ne sera plus affiché.",
+    "copyNow": "Copiez-le maintenant : le lien ne sera plus affiché. Envoyez-le aux personnes que vous invitez."
+  },
+  "detail": {
+    "allTeams": "Toutes les équipes",
+    "teamName": "Nom de l’équipe",
+    "rename": "Renommer",
+    "seatsUsed": "{used} sièges occupés sur {seats}.",
+    "youAre": {
+      "owner": "Vous êtes propriétaire.",
+      "admin": "Vous êtes admin.",
+      "member": "Vous êtes membre.",
+      "viewer": "Vous êtes lecteur."
+    },
+    "seatRule": "Les propriétaires, admins et membres occupent chacun un siège ; les lecteurs, non.",
+    "members": "Membres",
+    "you": "{name} (vous)",
+    "roleOf": "Rôle de {name}",
+    "handTo": "Céder l’équipe à {name}",
+    "handConfirm": "Céder {team} à {name} ? Cette personne en devient propriétaire, et vous devenez admin.",
+    "remove": "Retirer {name}",
+    "removeConfirm": "Retirer {name} de {team} ?",
+    "invites": "Liens d’invitation",
+    "invitesEmail": "Ajoutez l’adresse e-mail d’une personne pour lui envoyer une invitation : son lien ne fonctionne que pour cette adresse. Sans adresse, toute personne connectée qui ouvre le lien rejoint l’équipe avec son rôle, jusqu’à son expiration ou sa révocation.",
+    "invitesNoEmail": "Toute personne connectée qui ouvre un lien rejoint l’équipe avec son rôle, jusqu’à son expiration ou sa révocation. Limitez un lien à une adresse e-mail pour le réserver à une seule personne.",
+    "link": "Lien {role} …{hint}",
+    "onlyEmail": "uniquement {email}",
+    "anyone": "toute personne qui l’a",
+    "neverExpires": "n’expire jamais",
+    "expires": "expire le {date}",
+    "revoke": "Révoquer",
+    "leave": "Quitter l’équipe",
+    "leaveConfirm": "Quitter {team} ? Il vous faudra une nouvelle invitation pour revenir."
+  },
+  "list": {
+    "people": {
+      "one": "{count} personne",
+      "other": "{count} personnes"
+    },
+    "none": "Vous ne faites partie d’aucune équipe. Pour en rejoindre une, ouvrez un lien d’invitation envoyé par son propriétaire ou un admin."
+  }
+}

@@ -1,0 +1,483 @@
+{
+  "_review": ["*"],
+  "slidePanel": {
+    "youOtherTab": "나(다른 탭)",
+    "here": "여기: {names}",
+    "slide": "슬라이드",
+    "newSlide": "새 슬라이드",
+    "duplicateSlide": "슬라이드 복제",
+    "deleteSlides": "슬라이드 {count}장 삭제",
+    "deleteSlide": "슬라이드 삭제",
+    "changeLayout": "레이아웃 변경…",
+    "background": "배경…",
+    "moveToStart": "맨 앞으로 이동",
+    "moveToEnd": "맨 뒤로 이동",
+    "newSlideAfter": "이 슬라이드 뒤에 새 슬라이드",
+    "newSlideFromLayout": "레이아웃으로 새 슬라이드",
+    "slides": "슬라이드",
+    "selected": "{count}개 선택됨",
+    "columnsCount": "{columns}열 · {slides}",
+    "moveUp": "위로 이동",
+    "moveDown": "아래로 이동",
+    "newSlideHere": "여기에 새 슬라이드",
+    "newSlideAfterN": "슬라이드 {n} 뒤에 새 슬라이드",
+    "refBadge": "참고",
+    "references": "참고 문헌",
+    "moreRefs": "+{count}개 더",
+    "column": "{n}열",
+    "moveColumnLeft": "열을 왼쪽으로 이동",
+    "moveColumnRight": "열을 오른쪽으로 이동",
+    "moveUpInColumn": "열에서 위로 이동",
+    "moveDownInColumn": "열에서 아래로 이동",
+    "moveToPrevColumn": "이전 열로 이동",
+    "moveToNextColumn": "다음 열로 이동",
+    "addColumn": "새 열 추가",
+    "col": "열"
+  },
+  "outline": {
+    "keepOneSlide": "프레젠테이션에는 슬라이드가 하나 이상 있어야 합니다",
+    "slideNotBlank": "이 슬라이드에는 내용이 있어 개요에서 지울 수 없습니다. 슬라이드 패널에서 삭제하세요.",
+    "panelShows": "왼쪽 패널 표시",
+    "slides": "슬라이드",
+    "outline": "개요",
+    "titleHint": "슬라이드 제목: 슬라이드에서 바꾸세요",
+    "untitled": "제목 없는 슬라이드",
+    "minutesFor": "슬라이드 {n}의 시간(분)",
+    "plannedOf": "분 계획 /",
+    "talkLength": "발표 시간(분)",
+    "talkLengthHint": "발표 길이. 바닥글 타이머에도 사용됩니다",
+    "min": "분",
+    "over": "{time} 초과",
+    "toSpare": "{time} 남음",
+    "seeRuns": "연습 기록 보기",
+    "lastPractice": "최근 연습",
+    "onTime": "시간 맞음",
+    "sectionMinutes": "{section}: {minutes}분",
+    "noSection": "구역 없음",
+    "refsHint": "프레젠테이션의 인용에서 생성됨",
+    "references": "참고 문헌 · {count}",
+    "slideLabel": "슬라이드 {n}: {title}",
+    "noSectionName": "구역 없음 · 이름 지정",
+    "sectionName": "구역 이름",
+    "addNote": "메모 추가",
+    "note": "메모",
+    "section": "구역",
+    "practicedHint": "최근 연습에서 이 슬라이드에 쓴 시간",
+    "minutes": "{minutes}분",
+    "help": "여기 메모는 개요에만 남으며 슬라이드를 바꾸지 않습니다.",
+    "keys": "<enter>Enter</enter> 새 메모 · <tab>Tab</tab> <shiftTab>⇧Tab</shiftTab> 수준 ·",
+    "howToUse": "사용 방법"
+  },
+  "notes": {
+    "clickToAdd": "클릭하여 발표자 노트 추가",
+    "resize": "발표자 노트 크기 조정",
+    "forSlide": "슬라이드 {n}의 발표자 노트",
+    "placeholder": "발표자 노트: 발표자 보기에서 나만 볼 수 있습니다"
+  },
+  "layoutPicker": {
+    "typographicSystems": "타이포그래피 시스템"
+  },
+  "placeholders": {
+    "title": "클릭하여 제목 추가",
+    "subtitle": "클릭하여 부제목 추가",
+    "body": "클릭하여 텍스트 추가"
+  },
+  "canvas": {
+    "edit": {
+      "text": "텍스트 편집",
+      "html": "HTML 편집",
+      "code": "코드 편집",
+      "latex": "LaTeX 편집",
+      "graph": "그래프 편집",
+      "equation": "수식 편집",
+      "circuit": "회로 편집",
+      "construction": "작도 편집",
+      "sketch": "스케치 편집",
+      "diagram": "다이어그램 편집",
+      "chart": "차트 편집",
+      "score": "악보 편집",
+      "viewer": "뷰어 편집"
+    },
+    "screen": "화면 {n}",
+    "pinned": "고정",
+    "scroll": "스크롤",
+    "morph": "모핑",
+    "verticalGuide": "세로 안내선 x={position} — 끌어서 이동, 두 번 클릭하여 삭제",
+    "horizontalGuide": "가로 안내선 y={position} — 끌어서 이동, 두 번 클릭하여 삭제",
+    "axisX": "축 x={position} — 끌어서 이동, 두 번 클릭하여 삭제",
+    "axisY": "축 y={position} — 끌어서 이동, 두 번 클릭하여 삭제",
+    "dropHint": "이미지나 그림을 여기에 끌어다 놓으세요",
+    "element": "요소",
+    "slide": "슬라이드",
+    "menu": {
+      "cut": "잘라내기",
+      "paste": "붙여넣기",
+      "crop": "자르기",
+      "resetCrop": "자르기 초기화",
+      "editFigureLayers": "그림 레이어 편집…",
+      "replaceImage": "이미지 바꾸기…",
+      "copyUrl": "URL 복사",
+      "bringToFront": "맨 앞으로 가져오기",
+      "bringForward": "앞으로 가져오기",
+      "sendBackward": "뒤로 보내기",
+      "sendToBack": "맨 뒤로 보내기",
+      "group": "그룹화",
+      "ungroup": "그룹 해제",
+      "unlock": "잠금 해제",
+      "lock": "잠금",
+      "selectAll": "모두 선택",
+      "changeLayout": "레이아웃 변경…",
+      "background": "배경…",
+      "grid": "격자",
+      "rulers": "눈금자"
+    },
+    "frames": {
+      "graph": "그래프",
+      "html": "HTML 임베드",
+      "p5": "p5.js 스케치",
+      "model": "3D 모델",
+      "molecule": "분자",
+      "latex": "LaTeX / TikZ"
+    },
+    "edgeModeHint": "가장자리 모드에서는 Enter로 줄을 바꾸세요",
+    "tiltHint": "끌어서 기울이기 · 회전 {turn}°, 기울기 {lean}° · 끝나면 {keys}",
+    "applyCrop": "적용",
+    "remote": {
+      "youOtherTab": "나(다른 탭)",
+      "ai": "{name}(AI)",
+      "youEditing": "다른 탭에서 편집 중입니다",
+      "editing": "{name} 님이 편집 중"
+    },
+    "badges": {
+      "slide": "슬라이드",
+      "next": "다음",
+      "back": "뒤로",
+      "web": "웹",
+      "showHide": "표시/숨기기",
+      "change": "변경",
+      "hover": "호버",
+      "states": {
+        "one": "상태 {count}개",
+        "other": "상태 {count}개"
+      },
+      "hidden": "숨김",
+      "group": "그룹"
+    }
+  },
+  "gettingStarted": {
+    "title": "시작하기",
+    "count": "{done}/{total}",
+    "closeTitle": "체크리스트 닫기(도움말에서 다시 열 수 있음)",
+    "close": "체크리스트 닫기",
+    "allSet": "준비가 끝났습니다. 그 밖의 기능은 도움말 › 메뉴 검색에서 찾을 수 있습니다.",
+    "stepDone": "{step}, 완료",
+    "steps": {
+      "theme": "테마 선택",
+      "slide": "슬라이드 추가",
+      "image": "이미지 추가",
+      "notes": "발표자 노트 추가",
+      "present": "발표"
+    }
+  },
+  "errorBoundary": {
+    "unknown": "알 수 없는 오류",
+    "title": "문제가 발생했습니다",
+    "body": "Parallax에 복구할 수 없는 오류가 발생했습니다. 마지막으로 저장한 변경 사항은 안전하며, 대개 새로 고치면 다시 작업할 수 있습니다.",
+    "report": "이 문제 신고",
+    "reload": "새로 고침"
+  },
+  "themeColors": {
+    "labels": {
+      "background": "페이지",
+      "text": "텍스트",
+      "heading": "제목",
+      "link": "링크",
+      "accent": "강조색"
+    },
+    "hints": {
+      "accent": "테마 CSS용: --px-accent"
+    },
+    "backToTheme": "{name}을(를) 테마 색으로 되돌리기",
+    "themesColor": "테마 색",
+    "reset": "{name} 색 초기화"
+  },
+  "themeCss": {
+    "intro": "편집기와 발표에서 이 프레젠테이션의 슬라이드에 적용되는 스타일시트입니다. 규칙은 슬라이드 안에서만 적용됩니다.",
+    "label": "테마 CSS",
+    "characters": "{length} / {max}자",
+    "example": "예제로 시작",
+    "leftOut": "제외됨",
+    "line": "{n}행: ",
+    "targets": "규칙이 대상으로 삼을 수 있는 것",
+    "hooks": {
+      "slide": "모든 슬라이드",
+      "layout": "슬라이드 레이아웃: title, title-content, section-header, two-column…",
+      "text": "모든 텍스트 상자",
+      "placeholder": "레이아웃의 제목, 부제목 또는 본문",
+      "colors": "슬라이드의 색",
+      "sizes": "텍스트 탭의 크기"
+    }
+  },
+  "fonts": {
+    "uploadedFile": "업로드한 파일",
+    "sharedBy": " · {name} 님이 공유",
+    "share": "{name}을(를) 팀과 공유",
+    "removeFont": "글꼴 제거",
+    "remove": "{name} 제거",
+    "mine": "내 글꼴({count})",
+    "noneYet": "아직 추가한 사용자 글꼴이 없습니다.",
+    "team": "팀 글꼴({count})",
+    "shareHint": "내 글꼴을 팀과 공유하면 팀의 모든 프레젠테이션에서 쓸 수 있습니다.",
+    "teamNone": "팀에서 아직 공유한 글꼴이 없습니다."
+  },
+  "textStyles": {
+    "sizes": {
+      "h1Size": {
+        "label": "제목 1",
+        "hint": "구역 머리글"
+      },
+      "h2Size": {
+        "label": "제목 2",
+        "hint": "슬라이드 제목"
+      },
+      "h3Size": {
+        "label": "제목 3",
+        "hint": "열 제목"
+      },
+      "bodySize": {
+        "label": "본문",
+        "hint": "단락, 목록"
+      }
+    },
+    "weights": {
+      "400": "보통",
+      "500": "중간",
+      "600": "약간 굵게",
+      "700": "굵게",
+      "800": "아주 굵게",
+      "900": "가장 굵게"
+    },
+    "backToDefault": "{name}을(를) 기본 크기로 되돌리기",
+    "defaultSize": "기본 크기",
+    "resetSize": "{name} 크기 초기화",
+    "specimen": {
+      "h1": "제목 1",
+      "h2": "슬라이드 제목",
+      "h3": "제목 3",
+      "body": "본문"
+    },
+    "intro": "모든 슬라이드 텍스트의 크기와 글꼴입니다. 따로 크기나 글꼴을 지정한 텍스트는 그대로 유지됩니다.",
+    "sizesHeading": "크기",
+    "fontsHeading": "글꼴",
+    "bodyText": "본문",
+    "defaultFont": "기본값({font})",
+    "headings": "제목",
+    "sameAsBody": "본문과 같게",
+    "headingWeight": "제목 굵기",
+    "weightDefault": "{name}(기본값)",
+    "reset": "크기와 제목 글꼴 초기화"
+  },
+  "background": {
+    "uploadFailed": "업로드 실패: {message}",
+    "label": "배경",
+    "types": {
+      "color": "색상",
+      "gradient": "그라데이션",
+      "image": "이미지",
+      "none": "없음"
+    },
+    "color": "배경색",
+    "gradient": "그라데이션 {n}",
+    "uploading": "업로드 중…",
+    "uploadImage": "이미지 업로드",
+    "cover": "채우기",
+    "contain": "맞추기",
+    "stretch": "늘이기",
+    "position": "위치",
+    "none": "자체 배경 없음: {theme} 테마의 페이지가 표시됩니다."
+  },
+  "themeLibrary": {
+    "nameForTeam": "팀에 공유할 테마 이름",
+    "name": "테마 이름",
+    "useNewest": {
+      "team": "팀 라이브러리의 최신 “{name}”을(를) 사용할까요? 이 프레젠테이션의 색, 글꼴, 텍스트 스타일, 스타일시트가 바뀝니다.",
+      "own": "내 라이브러리의 최신 “{name}”을(를) 사용할까요? 이 프레젠테이션의 색, 글꼴, 텍스트 스타일, 스타일시트가 바뀝니다."
+    },
+    "confirmDelete": {
+      "team": "팀 라이브러리에서 “{name}”을(를) 삭제할까요? 이 테마를 쓰는 프레젠테이션은 사본을 유지합니다.",
+      "own": "내 라이브러리에서 “{name}”을(를) 삭제할까요? 이 테마를 쓰는 프레젠테이션은 사본을 유지합니다."
+    },
+    "useBy": "이 프레젠테이션에 “{name}” 사용({creator} 님이 저장)",
+    "use": "이 프레젠테이션에 “{name}” 사용",
+    "inThisDeck": "이 프레젠테이션에 사용 중",
+    "copyToTeamTitle": "“{name}”을(를) 팀 테마로 복사",
+    "copyToTeam": "{name}을(를) 팀에 복사",
+    "exportTitle": "“{name}” 내보내기",
+    "export": "{name} 내보내기",
+    "deleteTitle": "“{name}” 삭제",
+    "delete": "{name} 삭제",
+    "mine": "내 테마",
+    "saveAsTitle": "이 프레젠테이션의 디자인을 테마로 저장",
+    "saveAs": "테마로 저장",
+    "importTitle": "JSON 파일에서 테마 가져오기",
+    "import": "테마 가져오기",
+    "exportDeckTitle": "이 프레젠테이션의 디자인을 JSON 파일로 내보내기",
+    "exportDeck": "이 프레젠테이션의 테마 내보내기",
+    "changed": {
+      "team": "팀 라이브러리에서 “{name}”이(가) 변경되었습니다.",
+      "own": "내 라이브러리에서 “{name}”이(가) 변경되었습니다."
+    },
+    "update": "업데이트",
+    "saveChanges": "“{name}”에 변경 사항 저장",
+    "empty": "이 프레젠테이션의 디자인(색, 글꼴, 텍스트 스타일, CSS)을 저장해 다른 프레젠테이션에서 사용하세요.",
+    "team": "팀 테마",
+    "saveToTeamTitle": "이 프레젠테이션의 디자인을 팀 테마로 저장",
+    "saveToTeam": "팀 테마로 저장",
+    "teamHint": "여기에 저장한 테마는 팀원 모두가 쓸 수 있습니다.",
+    "teamNone": "팀에서 아직 저장한 테마가 없습니다."
+  },
+  "diff": {
+    "status": {
+      "added": "추가됨",
+      "removed": "제거됨",
+      "modified": "수정됨",
+      "unchanged": "변경 없음",
+      "moved": "이동됨",
+      "resized": "크기 변경됨",
+      "content-changed": "내용 변경됨",
+      "style-changed": "스타일 변경됨"
+    },
+    "element": "요소",
+    "title": "버전 비교",
+    "summaryAdded": "+{count}개 추가",
+    "summaryRemoved": "-{count}개 제거",
+    "summaryModified": "{count}개 수정",
+    "slide": "슬라이드 {n}",
+    "elementsChanged": {
+      "one": "요소 {count}개 변경됨",
+      "other": "요소 {count}개 변경됨"
+    },
+    "newSlide": "새 슬라이드",
+    "deleted": "삭제됨",
+    "noSlides": "비교할 슬라이드가 없습니다",
+    "wasAdded": {
+      "one": "추가된 슬라이드입니다. 요소가 {count}개 있습니다.",
+      "other": "추가된 슬라이드입니다. 요소가 {count}개 있습니다."
+    },
+    "wasRemoved": {
+      "one": "제거된 슬라이드입니다. 요소가 {count}개 있었습니다.",
+      "other": "제거된 슬라이드입니다. 요소가 {count}개 있었습니다."
+    },
+    "noChanges": "이 슬라이드에서 변경 사항이 없습니다.",
+    "slideProperties": "슬라이드 속성",
+    "elementChanges": "요소 변경({count})",
+    "selectSlide": "변경 사항을 보려면 슬라이드를 선택하세요",
+    "changes": {
+      "none": "(없음)",
+      "removed": "(제거됨)",
+      "content": "내용 변경됨({from} → {to}자)",
+      "background": "배경 변경됨",
+      "notes": "발표자 노트 변경됨",
+      "outlineNotes": "개요 메모 변경됨",
+      "transition": "전환: {from} → {to}",
+      "default": "기본값",
+      "section": "구역: \"{from}\" → \"{to}\"",
+      "oneScreen": "한 화면",
+      "canvasHeight": "캔버스 높이: {from} → {to}",
+      "canvasWidth": "캔버스 너비: {from} → {to}"
+    }
+  },
+  "timeline": {
+    "types": {
+      "graph": "그래프",
+      "equation": "수식",
+      "feynman": "파인만 다이어그램",
+      "circuit": "회로도",
+      "logic": "논리 회로도",
+      "freebody": "자유 물체도",
+      "venn": "벤 다이어그램",
+      "timing": "타이밍 다이어그램",
+      "gantt": "간트 차트",
+      "music": "악보",
+      "imageviewer": "이미지 뷰어",
+      "raydiagram": "광선 다이어그램",
+      "geometry": "기하",
+      "periodic": "주기율표",
+      "harmonics": "구면 조화 함수",
+      "audio": "오디오",
+      "table": "표",
+      "image": "이미지",
+      "html": "HTML 임베드",
+      "video": "동영상",
+      "text": "텍스트",
+      "shape": "도형",
+      "code": "코드({language})",
+      "model": "3D 모델",
+      "molecule": "분자",
+      "chart": {
+        "pie": "원형 차트",
+        "line": "꺾은선형 차트",
+        "waterfall": "폭포 차트",
+        "bar": "막대형 차트"
+      },
+      "pollQuestion": "설문: {question}",
+      "poll": "설문"
+    },
+    "animations": {
+      "fade-in": "페이드 인",
+      "fade-out": "페이드 아웃",
+      "fade-up": "위로 페이드",
+      "fade-down": "아래로 페이드",
+      "fade-left": "왼쪽으로 페이드",
+      "fade-right": "오른쪽으로 페이드",
+      "grow": "확대",
+      "shrink": "축소",
+      "zoom-in": "줌 인",
+      "slide-up": "위로 밀기",
+      "slide-down": "아래로 밀기",
+      "slide-left": "왼쪽으로 밀기",
+      "slide-right": "오른쪽으로 밀기",
+      "flip-up": "위로 뒤집기",
+      "flip-down": "아래로 뒤집기",
+      "highlight-red": "빨간색 강조",
+      "highlight-green": "초록색 강조",
+      "highlight-blue": "파란색 강조",
+      "highlight-current-red": "현재 항목 빨간색",
+      "highlight-current-green": "현재 항목 초록색",
+      "highlight-current-blue": "현재 항목 파란색",
+      "strike": "취소선",
+      "semi-fade-out": "반투명하게"
+    },
+    "title": "애니메이션 타임라인",
+    "animatedCount": {
+      "one": "애니메이션 요소 {count}개",
+      "other": "애니메이션 요소 {count}개"
+    },
+    "close": "타임라인 닫기",
+    "initial": "처음",
+    "more": "+{count}개 더",
+    "step": "{n}단계",
+    "state": "상태",
+    "stateHint": "이 단계에서 상태가 바뀝니다(속성 패널의 상태에서 설정)",
+    "element": "요소",
+    "dropNewStep": "여기에 놓으면 새 단계"
+  },
+  "transition": {
+    "title": "전환 미리 보기",
+    "slides": "슬라이드 {from} → {to}",
+    "replay": "다시 재생",
+    "names": {
+      "none": "없음",
+      "fade": "페이드",
+      "slide": "밀어내기",
+      "convex": "볼록",
+      "concave": "오목",
+      "zoom": "확대/축소",
+      "differential-rotation": "차등 회전"
+    }
+  },
+  "thumbnail": {
+    "scrollsSideways": "가로 스크롤",
+    "scrollsDown": "세로 스크롤"
+  }
+}

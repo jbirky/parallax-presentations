@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // How a presented deck's speed and memory are measured (cross-platform
 // testing, phase 4). Everything is taken from outside the deck: nothing is

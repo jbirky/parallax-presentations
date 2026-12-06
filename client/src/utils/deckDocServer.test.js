@@ -52,4 +52,40 @@ describe('the server’s copy of the deck model', () => {
     expect(merged.slides[0].elements[0].x).toBe(50)
     expect(server.readDeck(serverDoc)).toEqual(merged)
   })
+
+  it('carries translations and added languages both ways, and merges two people translating different elements', () => {
+    const translated = {
+      ...deck,
+      lang: 'en',
+      languages: ['es', 'fr'],
+      i18n: { es: { title: { t: 'Charla', s: '0b9c4f2e' } } },
+      slides: [
+        { ...deck.slides[0], i18n: { es: { notes: { t: 'hola', s: '12345678', d: true } } },
+          elements: [{ ...deck.slides[0].elements[0], i18n: { es: { content: { t: '<p>b</p>', s: 'aaaaaaaa' }, _box: { width: 200 } } } }, deck.slides[0].elements[1]] },
+        deck.slides[1],
+      ],
+    }
+    const doc = new Y.Doc()
+    client.loadDeck(doc, translated)
+    const serverDoc = new ServerY.Doc()
+    ServerY.applyUpdate(serverDoc, Y.encodeStateAsUpdate(doc))
+    expect(server.readDeck(serverDoc)).toEqual(translated)
+
+    // the server (an AI's edit) translates e2 while the editor translates e1 into French
+    const current = server.readDeck(serverDoc)
+    const e2 = { ...current.slides[0].elements[1], i18n: { es: { text: { t: 'x', s: 'bbbbbbbb' } } } }
+    server.writeDeck(serverDoc, current, { ...current, slides: [{ ...current.slides[0], elements: [current.slides[0].elements[0], e2] }, current.slides[1]] })
+    const mine = client.readDeck(doc)
+    const e1 = mine.slides[0].elements[0]
+    const e1fr = { ...e1, i18n: { ...e1.i18n, fr: { content: { t: '<p>c</p>', s: 'aaaaaaaa' } } } }
+    client.writeDeck(doc, mine, { ...mine, slides: [{ ...mine.slides[0], elements: [e1fr, mine.slides[0].elements[1]] }, mine.slides[1]] })
+
+    Y.applyUpdate(doc, ServerY.encodeStateAsUpdate(serverDoc, Y.encodeStateVector(doc)))
+    ServerY.applyUpdate(serverDoc, Y.encodeStateAsUpdate(doc, ServerY.encodeStateVector(serverDoc)))
+    const merged = client.readDeck(doc)
+    expect(merged.slides[0].elements[0].i18n).toEqual({ es: translated.slides[0].elements[0].i18n.es, fr: { content: { t: '<p>c</p>', s: 'aaaaaaaa' } } })
+    expect(merged.slides[0].elements[1].i18n.es.text.t).toBe('x')
+    expect(merged.languages).toEqual(['es', 'fr'])
+    expect(server.readDeck(serverDoc)).toEqual(merged)
+  })
 })

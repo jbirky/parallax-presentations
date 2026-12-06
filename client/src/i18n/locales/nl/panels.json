@@ -1,0 +1,483 @@
+{
+  "_review": ["*"],
+  "slidePanel": {
+    "youOtherTab": "Jij, in een ander tabblad",
+    "here": "Hier: {names}",
+    "slide": "Dia",
+    "newSlide": "Nieuwe dia",
+    "duplicateSlide": "Dia dupliceren",
+    "deleteSlides": "{count} dia's verwijderen",
+    "deleteSlide": "Dia verwijderen",
+    "changeLayout": "Indeling wijzigen…",
+    "background": "Achtergrond…",
+    "moveToStart": "Naar het begin",
+    "moveToEnd": "Naar het einde",
+    "newSlideAfter": "Nieuwe dia na deze",
+    "newSlideFromLayout": "Nieuwe dia met een indeling",
+    "slides": "Dia's",
+    "selected": "{count} geselecteerd",
+    "columnsCount": "{columns} kol · {slides}",
+    "moveUp": "Omhoog",
+    "moveDown": "Omlaag",
+    "newSlideHere": "Nieuwe dia hier",
+    "newSlideAfterN": "Nieuwe dia na dia {n}",
+    "refBadge": "REF",
+    "references": "Referenties",
+    "moreRefs": "+{count} meer",
+    "column": "Kol {n}",
+    "moveColumnLeft": "Kolom naar links",
+    "moveColumnRight": "Kolom naar rechts",
+    "moveUpInColumn": "Omhoog in kolom",
+    "moveDownInColumn": "Omlaag in kolom",
+    "moveToPrevColumn": "Naar vorige kolom",
+    "moveToNextColumn": "Naar volgende kolom",
+    "addColumn": "Nieuwe kolom toevoegen",
+    "col": "Kol"
+  },
+  "outline": {
+    "keepOneSlide": "Een presentatie heeft altijd minstens één dia",
+    "slideNotBlank": "Er staat iets op deze dia, dus het overzicht laat hem staan. Verwijder hem bij Dia's.",
+    "panelShows": "Linkerpaneel toont",
+    "slides": "Dia's",
+    "outline": "Overzicht",
+    "titleHint": "De titel van de dia: wijzig hem op de dia",
+    "untitled": "Naamloze dia",
+    "minutesFor": "Minuten voor dia {n}",
+    "plannedOf": "min gepland van",
+    "talkLength": "Duur van de presentatie in minuten",
+    "talkLengthHint": "De duur van de presentatie, die ook de timer in de voettekst gebruikt",
+    "min": "min",
+    "over": "{time} te lang",
+    "toSpare": "{time} over",
+    "seeRuns": "Oefenrondes bekijken",
+    "lastPractice": "Laatste oefening",
+    "onTime": "op tijd",
+    "sectionMinutes": "{section}: {minutes} min",
+    "noSection": "Geen sectie",
+    "refsHint": "Gemaakt uit de citaties van de presentatie",
+    "references": "Referenties · {count}",
+    "slideLabel": "Dia {n}: {title}",
+    "noSectionName": "Geen sectie · geef een naam",
+    "sectionName": "Naam van sectie",
+    "addNote": "Notitie toevoegen",
+    "note": "Notitie",
+    "section": "Sectie",
+    "practicedHint": "Tijd op deze dia in de laatste oefenronde",
+    "minutes": "{minutes} min",
+    "help": "Notities hier blijven in het overzicht: ze veranderen de dia's nooit.",
+    "keys": "<enter>Enter</enter> nieuwe notitie · <tab>Tab</tab> <shiftTab>⇧Tab</shiftTab> niveau ·",
+    "howToUse": "Zo werkt het"
+  },
+  "notes": {
+    "clickToAdd": "Klik om sprekersnotities toe te voegen",
+    "resize": "Grootte van sprekersnotities aanpassen",
+    "forSlide": "Sprekersnotities voor dia {n}",
+    "placeholder": "Sprekersnotities: alleen jij ziet ze, in de presentatieweergave"
+  },
+  "layoutPicker": {
+    "typographicSystems": "Typografische systemen"
+  },
+  "placeholders": {
+    "title": "Klik om titel toe te voegen",
+    "subtitle": "Klik om ondertitel toe te voegen",
+    "body": "Klik om tekst toe te voegen"
+  },
+  "canvas": {
+    "edit": {
+      "text": "Tekst bewerken",
+      "html": "HTML bewerken",
+      "code": "Code bewerken",
+      "latex": "LaTeX bewerken",
+      "graph": "Grafiek bewerken",
+      "equation": "Vergelijking bewerken",
+      "circuit": "Schakeling bewerken",
+      "construction": "Constructie bewerken",
+      "sketch": "Schets bewerken",
+      "diagram": "Diagram bewerken",
+      "chart": "Diagram bewerken",
+      "score": "Partituur bewerken",
+      "viewer": "Viewer bewerken"
+    },
+    "screen": "scherm {n}",
+    "pinned": "VAST",
+    "scroll": "SCROLL",
+    "morph": "MORPH",
+    "verticalGuide": "Verticale hulplijn x={position} — sleep om te verplaatsen, dubbelklik om te verwijderen",
+    "horizontalGuide": "Horizontale hulplijn y={position} — sleep om te verplaatsen, dubbelklik om te verwijderen",
+    "axisX": "As x={position} — sleep om te verplaatsen, dubbelklik om te verwijderen",
+    "axisY": "As y={position} — sleep om te verplaatsen, dubbelklik om te verwijderen",
+    "dropHint": "Sleep een afbeelding of figuur hierheen",
+    "element": "Element",
+    "slide": "Dia",
+    "menu": {
+      "cut": "Knippen",
+      "paste": "Plakken",
+      "crop": "Bijsnijden",
+      "resetCrop": "Bijsnijden herstellen",
+      "editFigureLayers": "Lagen van figuur bewerken…",
+      "replaceImage": "Afbeelding vervangen…",
+      "copyUrl": "URL kopiëren",
+      "bringToFront": "Naar voorgrond",
+      "bringForward": "Naar voren",
+      "sendBackward": "Naar achteren",
+      "sendToBack": "Naar achtergrond",
+      "group": "Groeperen",
+      "ungroup": "Groep opheffen",
+      "unlock": "Ontgrendelen",
+      "lock": "Vergrendelen",
+      "selectAll": "Alles selecteren",
+      "changeLayout": "Indeling wijzigen…",
+      "background": "Achtergrond…",
+      "grid": "Raster",
+      "rulers": "Linialen"
+    },
+    "frames": {
+      "graph": "Grafiek",
+      "html": "HTML-insluiting",
+      "p5": "p5.js-schets",
+      "model": "3D-model",
+      "molecule": "Molecuul",
+      "latex": "LaTeX / TikZ"
+    },
+    "edgeModeHint": "Gebruik Enter voor nieuwe regels in randmodus",
+    "tiltHint": "Sleep om te kantelen · draaien {turn}°, hellen {lean}° · {keys} als je klaar bent",
+    "applyCrop": "Toepassen",
+    "remote": {
+      "youOtherTab": "Jij (ander tabblad)",
+      "ai": "{name} (AI)",
+      "youEditing": "Je bewerkt in een ander tabblad",
+      "editing": "{name} is aan het bewerken"
+    },
+    "badges": {
+      "slide": "Dia",
+      "next": "Volgende",
+      "back": "Terug",
+      "web": "Web",
+      "showHide": "Tonen/verbergen",
+      "change": "Wijzigen",
+      "hover": "Aanwijzen",
+      "states": {
+        "one": "{count} toestand",
+        "other": "{count} toestanden"
+      },
+      "hidden": "Verborgen",
+      "group": "Groep"
+    }
+  },
+  "gettingStarted": {
+    "title": "Aan de slag",
+    "count": "{done} van {total}",
+    "closeTitle": "De checklist sluiten (via Help komt hij terug)",
+    "close": "De checklist sluiten",
+    "allSet": "Je bent klaar. Help › In de menu's zoeken vindt al het andere.",
+    "stepDone": "{step}, gedaan",
+    "steps": {
+      "theme": "Kies een thema",
+      "slide": "Voeg een dia toe",
+      "image": "Voeg een afbeelding toe",
+      "notes": "Voeg sprekersnotities toe",
+      "present": "Presenteer"
+    }
+  },
+  "errorBoundary": {
+    "unknown": "Onbekende fout",
+    "title": "Er ging iets mis",
+    "body": "Parallax stuitte op een fout waarvan het zich niet kon herstellen. Je laatst opgeslagen wijzigingen zijn veilig; opnieuw laden helpt meestal.",
+    "report": "Dit probleem melden",
+    "reload": "Opnieuw laden"
+  },
+  "themeColors": {
+    "labels": {
+      "background": "Pagina",
+      "text": "Tekst",
+      "heading": "Koppen",
+      "link": "Links",
+      "accent": "Accent"
+    },
+    "hints": {
+      "accent": "Voor thema-CSS: --px-accent"
+    },
+    "backToTheme": "{name} terug naar die van het thema",
+    "themesColor": "De kleur van het thema",
+    "reset": "Kleur {name} herstellen"
+  },
+  "themeCss": {
+    "intro": "Een stylesheet voor de dia's van deze presentatie, in de editor en bij het presenteren. Regels gelden alleen binnen dia's.",
+    "label": "Thema-CSS",
+    "characters": "{length} / {max} tekens",
+    "example": "Beginnen met een voorbeeld",
+    "leftOut": "Weggelaten",
+    "line": "Regel {n}: ",
+    "targets": "Waar een regel op kan richten",
+    "hooks": {
+      "slide": "elke dia",
+      "layout": "de indeling van een dia: title, title-content, section-header, two-column…",
+      "text": "elk tekstvak",
+      "placeholder": "de titel, ondertitel of hoofdtekst van een indeling",
+      "colors": "de kleuren van de dia",
+      "sizes": "de groottes van het tabblad Tekst"
+    }
+  },
+  "fonts": {
+    "uploadedFile": "Geüpload bestand",
+    "sharedBy": " · gedeeld door {name}",
+    "share": "{name} delen met het team",
+    "removeFont": "Lettertype verwijderen",
+    "remove": "{name} verwijderen",
+    "mine": "Mijn lettertypen ({count})",
+    "noneYet": "Nog geen eigen lettertypen toegevoegd.",
+    "team": "Teamlettertypen ({count})",
+    "shareHint": "Deel een van je lettertypen met het team om het in alle presentaties van het team te gebruiken.",
+    "teamNone": "Het team heeft nog geen lettertypen gedeeld."
+  },
+  "textStyles": {
+    "sizes": {
+      "h1Size": {
+        "label": "Kop 1",
+        "hint": "Sectiekoppen"
+      },
+      "h2Size": {
+        "label": "Kop 2",
+        "hint": "Diatitels"
+      },
+      "h3Size": {
+        "label": "Kop 3",
+        "hint": "Kolomkoppen"
+      },
+      "bodySize": {
+        "label": "Hoofdtekst",
+        "hint": "Alinea's, lijsten"
+      }
+    },
+    "weights": {
+      "400": "Normaal",
+      "500": "Medium",
+      "600": "Halfvet",
+      "700": "Vet",
+      "800": "Extra vet",
+      "900": "Zwart"
+    },
+    "backToDefault": "{name} terug naar de standaardgrootte",
+    "defaultSize": "De standaardgrootte",
+    "resetSize": "Grootte van {name} herstellen",
+    "specimen": {
+      "h1": "Kop 1",
+      "h2": "Diatitel",
+      "h3": "Kop 3",
+      "body": "Hoofdtekst"
+    },
+    "intro": "De grootte en het lettertype van de tekst op elke dia. Tekst die je een eigen grootte of lettertype hebt gegeven, houdt die.",
+    "sizesHeading": "Groottes",
+    "fontsHeading": "Lettertypen",
+    "bodyText": "Hoofdtekst",
+    "defaultFont": "Standaard ({font})",
+    "headings": "Koppen",
+    "sameAsBody": "Zelfde als hoofdtekst",
+    "headingWeight": "Dikte van koppen",
+    "weightDefault": "{name} (standaard)",
+    "reset": "Groottes en koplettertype herstellen"
+  },
+  "background": {
+    "uploadFailed": "Uploaden mislukt: {message}",
+    "label": "Achtergrond",
+    "types": {
+      "color": "Kleur",
+      "gradient": "Verloop",
+      "image": "Afbeelding",
+      "none": "Geen"
+    },
+    "color": "Achtergrondkleur",
+    "gradient": "Verloop {n}",
+    "uploading": "Uploaden…",
+    "uploadImage": "Afbeelding uploaden",
+    "cover": "Vullen",
+    "contain": "Passend",
+    "stretch": "Uitrekken",
+    "position": "Positie",
+    "none": "Geen eigen achtergrond: de pagina van het thema {theme} is zichtbaar."
+  },
+  "themeLibrary": {
+    "nameForTeam": "Geef dit thema een naam voor het team",
+    "name": "Geef dit thema een naam",
+    "useNewest": {
+      "team": "De nieuwste “{name}” uit de bibliotheek van het team gebruiken? Die vervangt de kleuren, lettertypen, tekststijlen en stylesheet van deze presentatie.",
+      "own": "De nieuwste “{name}” uit je bibliotheek gebruiken? Die vervangt de kleuren, lettertypen, tekststijlen en stylesheet van deze presentatie."
+    },
+    "confirmDelete": {
+      "team": "“{name}” uit de bibliotheek van het team verwijderen? Presentaties die het gebruiken, houden hun kopie.",
+      "own": "“{name}” uit je bibliotheek verwijderen? Presentaties die het gebruiken, houden hun kopie."
+    },
+    "useBy": "“{name}” in deze presentatie gebruiken (opgeslagen door {creator})",
+    "use": "“{name}” in deze presentatie gebruiken",
+    "inThisDeck": "In deze presentatie",
+    "copyToTeamTitle": "“{name}” naar de thema's van het team kopiëren",
+    "copyToTeam": "{name} naar het team kopiëren",
+    "exportTitle": "“{name}” exporteren",
+    "export": "{name} exporteren",
+    "deleteTitle": "“{name}” verwijderen",
+    "delete": "{name} verwijderen",
+    "mine": "Mijn thema's",
+    "saveAsTitle": "De vormgeving van deze presentatie als thema opslaan",
+    "saveAs": "Opslaan als thema",
+    "importTitle": "Een thema importeren uit een .json-bestand",
+    "import": "Thema importeren",
+    "exportDeckTitle": "De vormgeving van deze presentatie als .json-bestand exporteren",
+    "exportDeck": "Thema van deze presentatie exporteren",
+    "changed": {
+      "team": "“{name}” is gewijzigd in de bibliotheek van het team.",
+      "own": "“{name}” is gewijzigd in je bibliotheek."
+    },
+    "update": "Bijwerken",
+    "saveChanges": "Wijzigingen in “{name}” opslaan",
+    "empty": "Sla de vormgeving van deze presentatie op, met kleuren, lettertypen, tekststijlen en CSS, om die in je andere presentaties te gebruiken.",
+    "team": "Teamthema's",
+    "saveToTeamTitle": "De vormgeving van deze presentatie opslaan bij de thema's van het team",
+    "saveToTeam": "Opslaan bij teamthema's",
+    "teamHint": "Thema's die hier zijn opgeslagen, zijn voor iedereen in het team.",
+    "teamNone": "Het team heeft nog geen thema's opgeslagen."
+  },
+  "diff": {
+    "status": {
+      "added": "toegevoegd",
+      "removed": "verwijderd",
+      "modified": "gewijzigd",
+      "unchanged": "ongewijzigd",
+      "moved": "verplaatst",
+      "resized": "grootte gewijzigd",
+      "content-changed": "inhoud gewijzigd",
+      "style-changed": "stijl gewijzigd"
+    },
+    "element": "element",
+    "title": "Versieverschillen",
+    "summaryAdded": "+{count} toegevoegd",
+    "summaryRemoved": "-{count} verwijderd",
+    "summaryModified": "{count} gewijzigd",
+    "slide": "Dia {n}",
+    "elementsChanged": {
+      "one": "{count} element gewijzigd",
+      "other": "{count} elementen gewijzigd"
+    },
+    "newSlide": "Nieuwe dia",
+    "deleted": "Verwijderd",
+    "noSlides": "Geen dia's om te vergelijken",
+    "wasAdded": {
+      "one": "Deze dia is toegevoegd. Hij heeft {count} element.",
+      "other": "Deze dia is toegevoegd. Hij heeft {count} elementen."
+    },
+    "wasRemoved": {
+      "one": "Deze dia is verwijderd. Hij had {count} element.",
+      "other": "Deze dia is verwijderd. Hij had {count} elementen."
+    },
+    "noChanges": "Geen wijzigingen gevonden op deze dia.",
+    "slideProperties": "Dia-eigenschappen",
+    "elementChanges": "Wijzigingen in elementen ({count})",
+    "selectSlide": "Selecteer een dia om de wijzigingen te zien",
+    "changes": {
+      "none": "(geen)",
+      "removed": "(verwijderd)",
+      "content": "inhoud gewijzigd ({from} → {to} tekens)",
+      "background": "Achtergrond gewijzigd",
+      "notes": "Sprekersnotities gewijzigd",
+      "outlineNotes": "Overzichtsnotities gewijzigd",
+      "transition": "Overgang: {from} → {to}",
+      "default": "standaard",
+      "section": "Sectie: “{from}” → “{to}”",
+      "oneScreen": "één scherm",
+      "canvasHeight": "Canvashoogte: {from} → {to}",
+      "canvasWidth": "Canvasbreedte: {from} → {to}"
+    }
+  },
+  "timeline": {
+    "types": {
+      "graph": "Grafiek",
+      "equation": "Vergelijking",
+      "feynman": "Feynmandiagram",
+      "circuit": "Schakelschema",
+      "logic": "Logisch schema",
+      "freebody": "Vrijlichaamsdiagram",
+      "venn": "Venndiagram",
+      "timing": "Timingdiagram",
+      "gantt": "Gantt-diagram",
+      "music": "Muzieknotatie",
+      "imageviewer": "Afbeeldingsviewer",
+      "raydiagram": "Stralengang",
+      "geometry": "Meetkunde",
+      "periodic": "Periodiek systeem",
+      "harmonics": "Bolfuncties",
+      "audio": "Audio",
+      "table": "Tabel",
+      "image": "Afbeelding",
+      "html": "HTML-insluiting",
+      "video": "Video",
+      "text": "Tekst",
+      "shape": "Vorm",
+      "code": "Code ({language})",
+      "model": "3D-model",
+      "molecule": "Molecuul",
+      "chart": {
+        "pie": "Cirkeldiagram",
+        "line": "Lijndiagram",
+        "waterfall": "Watervaldiagram",
+        "bar": "Staafdiagram"
+      },
+      "pollQuestion": "Peiling: {question}",
+      "poll": "Peiling"
+    },
+    "animations": {
+      "fade-in": "Infaden",
+      "fade-out": "Uitfaden",
+      "fade-up": "Infaden omhoog",
+      "fade-down": "Infaden omlaag",
+      "fade-left": "Infaden naar links",
+      "fade-right": "Infaden naar rechts",
+      "grow": "Groeien",
+      "shrink": "Krimpen",
+      "zoom-in": "Inzoomen",
+      "slide-up": "Schuiven omhoog",
+      "slide-down": "Schuiven omlaag",
+      "slide-left": "Schuiven naar links",
+      "slide-right": "Schuiven naar rechts",
+      "flip-up": "Omklappen omhoog",
+      "flip-down": "Omklappen omlaag",
+      "highlight-red": "Rood markeren",
+      "highlight-green": "Groen markeren",
+      "highlight-blue": "Blauw markeren",
+      "highlight-current-red": "Huidige in rood",
+      "highlight-current-green": "Huidige in groen",
+      "highlight-current-blue": "Huidige in blauw",
+      "strike": "Doorhalen",
+      "semi-fade-out": "Half uitfaden"
+    },
+    "title": "Animatietijdlijn",
+    "animatedCount": {
+      "one": "{count} geanimeerd element",
+      "other": "{count} geanimeerde elementen"
+    },
+    "close": "Tijdlijn sluiten",
+    "initial": "Begin",
+    "more": "+{count} meer",
+    "step": "Stap {n}",
+    "state": "Toestand",
+    "stateHint": "Wisselt bij deze stap van toestand (in te stellen onder Toestanden in het paneel Eigenschappen)",
+    "element": "Element",
+    "dropNewStep": "Sleep hierheen voor een nieuwe stap"
+  },
+  "transition": {
+    "title": "Voorbeeld van overgang",
+    "slides": "Dia {from} → {to}",
+    "replay": "Opnieuw afspelen",
+    "names": {
+      "none": "Geen",
+      "fade": "Vervagen",
+      "slide": "Schuiven",
+      "convex": "Convex",
+      "concave": "Concaaf",
+      "zoom": "Zoomen",
+      "differential-rotation": "Differentiële rotatie"
+    }
+  },
+  "thumbnail": {
+    "scrollsSideways": "Scrolt opzij",
+    "scrollsDown": "Scrolt omlaag"
+  }
+}

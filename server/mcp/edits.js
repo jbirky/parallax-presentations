@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The changes an AI collaborator can make to its presentation (server/mcp).
 // Each operation takes the deck as plain JSON, changes it in place, and
@@ -23,6 +23,7 @@ const { toHtml, MarkdownError, MAX_MARKDOWN } = require('./markdown')
 const shared = require('./shared')
 const guides = require('./guides')
 const { EditError, fail, num, str, color, oneOf, object: objectValue, only } = require('./checks')
+const translate = require('./translate')
 
 
 const TRANSITIONS = ['none', 'fade', 'slide', 'convex', 'concave', 'zoom', 'differential-rotation']
@@ -439,7 +440,70 @@ const OPS = {
     if (transition !== undefined) { deck.transition = transition; done.push(`transition to ${transition}`) }
     const minutes = num(input.talkMinutes, 'talkMinutes', 1, 600)
     if (minutes !== undefined) { deck.timerDuration = minutes; done.push(`talk length to ${minutes} minutes`) }
-    if (!done.length) fail('update_deck needs at least one of title, theme, font, textStyles, themeColors, themeCss, transition or talkMinutes.')
+    // The language its content is written in (client/src/utils/deckLang.js)
+    if (input.lang !== undefined) {
+      if (input.lang === null || input.lang === '') {
+        delete deck.lang
+        done.push('language to not set')
+      } else {
+        const lang = shared.cleanLang(input.lang)
+        if (!lang) fail('lang must be a BCP 47 language code, such as "en", "es", "pt-BR" or "zh-Hant", or "" for none.')
+        deck.lang = lang
+        done.push(`language to ${lang}`)
+      }
+    }
+    // The languages it's translated into (utils/translations.js): the list
+    // given, so a language left out is removed, with its translations
+    if (input.languages !== undefined) {
+      if (!Array.isArray(input.languages)) fail('languages must be a list of language codes, such as ["es", "fr"]; [] for none.')
+      if (input.languages.length > 30) fail('A presentation can be translated into up to 30 languages.')
+      const own = shared.cleanLang(deck.lang)
+      const wanted = []
+      for (const tag of input.languages) {
+        const code = shared.cleanLang(tag)
+        if (!code) fail(`${JSON.stringify(tag)} isn't a BCP 47 language code: give codes such as "es", "pt-BR" or "zh-Hant".`)
+        if (code === own) fail(`${code} is the language the presentation is written in: languages lists the ones it is translated into.`)
+        if (!wanted.includes(code)) wanted.push(code)
+      }
+      const had = shared.deckLanguages(deck)
+      const pinned = deck.shareLang
+      let next = deck
+      const removed = had.filter(code => !wanted.includes(code))
+      for (const code of removed) next = shared.removeLanguage(next, code)
+      const addedLangs = wanted.filter(code => !had.includes(code))
+      for (const code of addedLangs) next = shared.addLanguage(next, code)
+      if (next !== deck) {
+        for (const k of Object.keys(deck)) if (!(k in next)) delete deck[k]
+        Object.assign(deck, next)
+      }
+      if (addedLangs.length) done.push(`languages: added ${addedLangs.join(', ')}`)
+      if (removed.length) done.push(`languages: removed ${removed.join(', ')}, with their translations`)
+      if (!addedLangs.length && !removed.length) done.push(`languages: unchanged (${wanted.length ? wanted.join(', ') : 'none'})`)
+      if (pinned && !deck.shareLang && input.shareLang === undefined) done.push(`links open in the viewer's language (they opened in ${pinned})`)
+    }
+    // The language its links open in (deck.shareLang, the share dialog's
+    // "Opens in"): its own language or a translation, after lang and
+    // languages above; '' or null for the viewer's language
+    if (input.shareLang !== undefined) {
+      if (input.shareLang === null || input.shareLang === '') {
+        delete deck.shareLang
+        done.push("links open in the viewer's language")
+      } else {
+        const code = shared.cleanLang(input.shareLang)
+        if (!code) fail('shareLang must be a BCP 47 language code, such as "en" or "es", or "" for the viewer\'s language.')
+        const own = shared.cleanLang(deck.lang)
+        const langs = shared.deckLanguages(deck)
+        if (code !== own && !langs.includes(code)) fail(`The presentation doesn't read in ${code}: shareLang takes ${[own, ...langs].filter(Boolean).join(' or ') || 'one of its languages, and it has none set'}.`)
+        deck.shareLang = code
+        done.push(`links to open in ${code}`)
+      }
+    } else if (deck.shareLang && !shared.pinnedLang(deck)) {
+      // A pin the change above left pointing at no language of the deck's
+      // (lang changed to it, or away from it)
+      done.push(`links open in the viewer's language (they opened in ${deck.shareLang})`)
+      delete deck.shareLang
+    }
+    if (!done.length) fail('update_deck needs at least one of title, theme, font, textStyles, themeColors, themeCss, transition, talkMinutes, lang, languages or shareLang.')
     ctx.deckChanged = true
     return `Changed the presentation's ${done.join(', ')}.`
   },
@@ -638,6 +702,11 @@ const OPS = {
     return lines.join('\n')
   },
 
+  // Only through set_translations (server/mcp/index.js, translate.js): many
+  // translations into one language, as one edit. Not one of apply_edits' ops.
+  set_translations(deck, input, ctx) {
+    return translate.setTranslationsOp(deck, input, ctx)
+  },
   update_outline(deck, input, ctx) {
     const { slide, number } = slideAt(deck, input.slide)
     const done = []
@@ -669,7 +738,8 @@ const OPS = {
 const FIELDS = {
   add_image: ['slide', 'src', 'alt', 'fit', 'size', 'x', 'y', 'width', 'height'],
   set_theme_source: ['id', 'name', 'version'],
-  update_deck: ['title', 'theme', 'font', 'textStyles', 'themeColors', 'themeCss', 'transition', 'talkMinutes'],
+  set_translations: ['lang', 'items', 'draft'],
+  update_deck: ['title', 'theme', 'font', 'textStyles', 'themeColors', 'themeCss', 'transition', 'talkMinutes', 'lang', 'languages', 'shareLang'],
   add_slide: ['layout', 'after', 'title', 'subtitle', 'body', 'notes', 'minutes'],
   update_slide: ['slide', 'layout', 'title', 'subtitle', 'body', 'notes', 'minutes', 'background'],
   move_slide: ['slide', 'after'],
@@ -686,16 +756,18 @@ const DESTRUCTIVE = new Set(['delete_slide', 'delete_element'])
 // { lines, slideId, elementIds }: what each did, and the slide changed last
 // with the elements changed on it, for the AI's place in the avatars.
 // Ops only the server's own tools make (add_image, after storing the
-// picture; set_theme_source, after save_theme), never apply_edits
-const INTERNAL_OPS = new Set(['add_image', 'set_theme_source'])
+// picture; set_theme_source, after save_theme; set_translations), never
+// apply_edits. held: the elements people are editing (id → user), which
+// set_translations leaves alone.
+const INTERNAL_OPS = new Set(['add_image', 'set_theme_source', 'set_translations'])
 
-function runEdits(deck, edits, { datasets = null, internal = false, deckId = null } = {}) {
+function runEdits(deck, edits, { datasets = null, internal = false, deckId = null, held = null } = {}) {
   if (!Array.isArray(edits) || !edits.length) fail('Give at least one edit.')
   if (edits.length > MAX_EDITS) fail(`Give at most ${MAX_EDITS} edits at once.`)
   let slideId = null
   let elementIds = []
   const ctx = {
-    datasets, deckId,
+    datasets, deckId, held,
     notes: [],
     touch(slide, elements) {
       if (slide.id !== slideId) elementIds = []
@@ -796,6 +868,9 @@ const SCHEMAS = {
     },
     transition: { type: 'string', enum: TRANSITIONS, description: 'How slides change when presenting' },
     talkMinutes: number('How long the talk is meant to run, in minutes', 1, 600),
+    languages: { type: 'array', maxItems: 30, items: { type: 'string', minLength: 2, maxLength: 35 }, description: 'The languages the presentation is translated into, as BCP 47 codes (["es", "fr"]), replacing the list: a code not there yet is added, with no translations until set_translations writes some, and a language left out is removed, DELETING every translation into it. [] removes them all. Not the language it is written in (lang).' },
+    shareLang: { anyOf: [{ type: 'string', maxLength: 35 }, { type: 'null' }], description: 'The language its share and live links open in: the language it is written in (lang) or one of its translations (languages), as a BCP 47 code; "" or null for each viewer\'s own language (the default). Viewers can still switch from the page\'s language menu, and ?lang= on a link wins.' },
+    lang: { anyOf: [{ type: 'string', maxLength: 35 }, { type: 'null' }], description: 'The language the slides are written in, as a BCP 47 code ("en", "es", "pt-BR", "zh-Hant"); "" or null for not set. Presented pages carry it for screen readers, search, hyphenation and fonts (Chinese, Japanese, Korean, Arabic and Hebrew get a font for their script), right-to-left languages run right to left in text boxes, and translations start from it. It names the language the content is in: it translates nothing.' },
   }),
   add_slide: object({
     layout: { type: 'string', enum: LAYOUTS, description: `Its layout; title-content if left out. Placeholders: ${LAYOUT_LIST}` },

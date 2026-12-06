@@ -1,0 +1,29 @@
+{
+  "_review": ["*"],
+  "unlimited": "프레젠테이션 무제한",
+  "max": {
+    "one": "프레젠테이션 최대 {count}개",
+    "other": "프레젠테이션 최대 {count}개"
+  },
+  "storage": "저장 공간 {size}",
+  "filesUpTo": "파일당 최대 {size}",
+  "percentOff": "{percent}% 할인",
+  "amountOff": "{amount} 할인",
+  "forMonths": {
+    "one": "{count}개월간 {amount}",
+    "other": "{count}개월간 {amount}"
+  },
+  "firstTime": "첫 결제 {amount}",
+  "by": {
+    "month": "월간 결제",
+    "year": "연간 결제"
+  },
+  "per": {
+    "month": "월 {amount}",
+    "year": "연 {amount}"
+  },
+  "perSeat": {
+    "month": "좌석당 월 {amount}",
+    "year": "좌석당 연 {amount}"
+  }
+}

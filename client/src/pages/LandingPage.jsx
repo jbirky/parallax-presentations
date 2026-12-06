@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The landing page, for visitors who aren't signed in: what Parallax is, a
 // live deck, what sets it apart (components/landing/FeatureShowcase.jsx), the
@@ -26,53 +26,49 @@ import DocsPage from '../components/DocsPage'
 import BetaBadge from '../components/BetaBadge'
 import Mark, { Wordmark } from '../components/ParallaxMark'
 import usePointerDepth from '../utils/usePointerDepth'
+import { localizeCard, fieldName } from '../utils/galleryText'
 import SlideFrame from '../components/landing/SlideFrame'
 import FeatureShowcase, { FEATURES } from '../components/landing/FeatureShowcase'
 import WorkflowSteps from '../components/landing/StepDemos'
 import InstallSteps from '../components/landing/InstallSteps'
 import { TutorialList, TutorialPage } from '../components/landing/Tutorials'
 import { api } from '../utils/api'
+import { useT, useI18n, Trans } from '../i18n'
+import LanguagePicker from '../components/LanguagePicker'
 import { startAnalytics, track } from '../utils/analytics'
 import { EXAMPLES as BUILT_IN, EXAMPLE_FIELDS, HERO_EXAMPLE } from '../examples/catalog'
 
 const GITHUB = 'https://github.com/jbirky/parallax-presentations'
 const SUPPORT = 'support@parallax-presentations.com'
 
-// Parallax beside the tools people already use: [feature, Parallax,
-// PowerPoint and Google Slides, Canva, Gamma, Beamer, reveal.js], each cell [mark, words]
-// with mark y (yes), p (partly) or n (no)
+// Parallax beside the tools people already use: each row's marks for
+// Parallax, PowerPoint and Google Slides, Canva, Gamma, Beamer and reveal.js,
+// y (yes), p (partly) or n (no). Its name, the tools' names and each cell's
+// longer answer are the catalog's (landing.compare in i18n/locales)
 const COMPARISON = [
-  ['Visual editor', ['y', 'Yes'], ['y', 'Yes'], ['y', 'Yes'], ['y', 'Yes, on cards it lays out for you'], ['n', 'No, you write source'], ['n', 'No, you write source']],
-  ['Collaborative editing', ['y', 'Yes, live'], ['y', 'Yes, live'], ['y', 'Yes, live'], ['y', 'Yes, live'], ['p', 'Through Overleaf'], ['n', 'No']],
-  ['AI collaboration', ['y', 'Claude, ChatGPT and other MCP apps build and edit slides with you, live'], ['y', 'Copilot in PowerPoint, Gemini in Slides'], ['y', 'Canva AI and Magic Studio, in the app'], ['y', 'Writes and redesigns a deck from a prompt'], ['p', 'An AI can write the LaTeX source'], ['p', 'An AI can write the code']],
-  ['Bring your own AI model', ['y', 'Any MCP app: Claude, ChatGPT, or your own agent'], ['n', 'Copilot or Gemini only'], ['n', 'Canva’s own AI only'], ['n', 'Gamma’s own AI only'], ['p', 'Any AI can write the LaTeX source'], ['p', 'Any AI can write the code']],
-  ['LaTeX math', ['y', 'Yes'], ['p', 'Partly, in PowerPoint’s equation editor'], ['p', 'Through an add-on app'], ['y', 'Yes, in KaTeX math blocks'], ['y', 'Yes'], ['y', 'Yes, with its math plugin']],
-  ['Citations from BibTeX', ['y', 'From BibTeX or Zotero'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['y', 'Yes'], ['n', 'Not built in']],
-  ['Charts from live data', ['y', 'Yes, on a schedule'], ['p', 'Partly, from linked spreadsheets'], ['p', 'From Google Sheets, imported by hand'], ['p', 'From Google Sheets, synced by hand'], ['n', 'No, fixed when compiled'], ['p', 'If you code it']],
-  ['Interactive graphs and diagrams', ['y', 'Built in'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['p', 'If you code it']],
-  ['Embed HTML or JavaScript', ['y', 'Yes'], ['n', 'No'], ['p', 'Embeds from supported sites, not your own code'], ['p', 'Embeds web pages, not your own code'], ['n', 'No'], ['y', 'Yes']],
-  ['Git history', ['y', 'Full GitHub integration, tracking, and publishing'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['p', 'Git, by hand'], ['p', 'Git, by hand']],
-  ['Open source, runs on your server', ['y', 'Yes'], ['n', 'No'], ['n', 'No'], ['n', 'No'], ['y', 'Yes'], ['y', 'Yes']],
+  ['visual', 'yyyynn'],
+  ['collab', 'yyyypn'],
+  ['ai', 'yyyypp'],
+  ['byo', 'ynnnpp'],
+  ['latex', 'yppyyy'],
+  ['cite', 'ynnnyn'],
+  ['data', 'ypppnp'],
+  ['interactive', 'ynnnnp'],
+  ['embed', 'ynppny'],
+  ['translate', 'ypppnn'],
+  ['git', 'ynnnpp'],
+  ['open', 'ynnnyy'],
 ]
 // The rows shown until the table is opened up: what sets Parallax apart most
-const COMPARE_FIRST = ['Visual editor', 'LaTeX math', 'Citations from BibTeX', 'Charts from live data', 'Interactive graphs and diagrams', 'Open source, runs on your server']
-const COMPARED = ['Parallax', 'PowerPoint, Google Slides', 'Canva', 'Gamma', 'LaTeX Beamer', 'reveal.js']
-const MARK_WORDS = { y: 'Yes', n: 'No', p: 'Partly' }
-// What Parallax reads and writes, under the comparison
-const FORMATS = [
-  ['Imports', ['PowerPoint (.pptx)', 'LaTeX Beamer (.tex)', 'PDF pages', 'matplotlib figures (SVG, PDF)', 'BibTeX (.bib)', 'Data (CSV, TSV, JSON)']],
-  ['Exports', ['PDF', 'PowerPoint (.pptx)', 'HTML', 'Offline HTML', 'GitHub Pages']],
-]
+const COMPARE_FIRST = ['visual', 'latex', 'cite', 'data', 'interactive', 'translate', 'open']
+const MARK_WORDS = { y: 'common.yes', n: 'common.no', p: 'common.partly' }
 
 // A comparison cell: Yes, No or Partly, and when there's more to say, an info
 // mark that shows it on hover or focus (a tap, on a phone)
-function CompareAnswer({ mark, words }) {
-  const short = MARK_WORDS[mark]
-  // The longer answer, without the short one it starts with ("Yes, and from Zotero")
-  const rest = String(words || '').replace(new RegExp(`^${short}(,\\s*|$)`), '')
-  const more = rest ? rest.charAt(0).toUpperCase() + rest.slice(1) : null
+function CompareAnswer({ mark, more }) {
+  const t = useT()
   return (<>
-    {short}
+    {t(MARK_WORDS[mark])}
     {more && (
       <span className="lp-info" tabIndex={0} role="note" aria-label={more}>
         <Info size={14} aria-hidden="true" />
@@ -86,19 +82,13 @@ function CompareAnswer({ mark, words }) {
 const HOME_SECTIONS = ['top', 'features', 'examples', 'compare', 'workflow', 'practice', 'ai', 'start']
 
 // The top bar's Sections menu: the home tab's sections, in page order
-const SECTION_LINKS = [
-  ['features', 'Features'],
-  ['examples', 'Examples'],
-  ['compare', 'Compared with other tools'],
-  ['workflow', 'How it works'],
-  ['ai', 'AI agents'],
-  ['start', 'Sign up, self host, or download'],
-]
+const SECTION_LINKS = ['features', 'examples', 'compare', 'workflow', 'ai', 'start']
 
 // A menu button listing the home sections; choosing one scrolls to it (from
 // another tab too). Opens on click, or the down arrow; the arrows move
 // between items, and Escape, Tab or a click elsewhere closes it.
 function SectionsMenu({ onGo }) {
+  const t = useT()
   const [open, setOpen] = useState(false)
   const wrap = useRef(null)
   const button = useRef(null)
@@ -134,17 +124,17 @@ function SectionsMenu({ onGo }) {
   return (
     <div className="lp-menu" ref={wrap}>
       {/* On a phone, an icon alone, so the bar keeps its Sign in */}
-      <button type="button" ref={button} aria-haspopup="menu" aria-expanded={open} aria-controls="lp-sections-menu" aria-label="Sections"
+      <button type="button" ref={button} aria-haspopup="menu" aria-expanded={open} aria-controls="lp-sections-menu" aria-label={t('landing.nav.sections')}
         onClick={() => setOpen(o => !o)} onKeyDown={onButtonKey}>
-        <span className="lp-menu-label">Sections</span><ChevronDown className="lp-menu-chevron" size={14} aria-hidden="true" />
+        <span className="lp-menu-label">{t('landing.nav.sections')}</span><ChevronDown className="lp-menu-chevron" size={14} aria-hidden="true" />
         <Menu className="lp-menu-icon" size={20} aria-hidden="true" />
       </button>
       {open && (
-        <div className="lp-menu-list" id="lp-sections-menu" role="menu" aria-label="Sections" onKeyDown={onMenuKey}>
-          {SECTION_LINKS.map(([id, label]) => (
+        <div className="lp-menu-list" id="lp-sections-menu" role="menu" aria-label={t('landing.nav.sections')} onKeyDown={onMenuKey}>
+          {SECTION_LINKS.map(id => (
             <button key={id} type="button" role="menuitem" tabIndex={-1}
               onClick={() => { setOpen(false); onGo(id) }}>
-              {label}
+              {t(`landing.sectionLinks.${id}`)}
             </button>
           ))}
         </div>
@@ -169,59 +159,65 @@ const placeholderBg = bg => (bg?.type === 'color' && bg.color) || (bg?.type === 
 // both together). An item marked `soon` isn't built yet and says so; a plan
 // marked `soon` can't be bought yet, so its button says so and does nothing.
 // Pro is the lead card, in ink.
+// Their words are the catalog's, landing.plans.<id> (name, cta, items, and
+// details: what each item means, behind its info button); `soonItems` are
+// the items, by place, not built yet. `price` is a month's,
+// billed monthly and billed yearly (the toggle above the cards), and `unit`
+// what it's for (landing.plans.perMonth or perSeat); `student`, the price
+// a month for students and educators (landing.plans.<id>.student).
 const PLANS = [
-  {
-    id: 'free', name: 'Free', price: '$0', note: 'For trying it, and for good', cta: 'Start free',
-    items: [['5 editable presentations; older ones read-only'], ['250 MB of storage'], ['1 live dataset, updated daily'], ['1 collaborator per deck']],
-  },
-  {
-    id: 'pro', name: 'Pro', price: '$10', lead: true, cta: 'Coming soon', soon: true,
-    note: 'a month, or $8 billed yearly. Students and educators: $5, or $4 yearly',
-    items: [['Unlimited presentations'], ['10 GB of storage'], ['25 live datasets, updated hourly'], ['Unlimited collaborators']],
-  },
-  {
-    id: 'team', name: 'Team', price: '$12', note: 'a seat a month, 3 seats or more, less yearly', cta: 'Coming soon', soon: true,
-    items: [['Unlimited presentations'], ['Shared folders and roles'], ['25 GB a seat, pooled'], ['100 live datasets, shared'], ['Unlimited collaborators'], ['Team themes, fonts, data and templates']],
-  },
-  {
-    id: 'institution', name: 'Institution', price: 'Custom', note: 'An annual department or campus license', cta: 'Talk to us',
-    href: `mailto:${SUPPORT}?subject=${encodeURIComponent('Parallax for an institution')}`,
-    items: [['Single sign-on, domain capture', 'soon'], ['Audit log', 'soon'], ['Invoices and purchase orders'], ['Custom storage and data'], ['Support agreement']],
-  },
+  { id: 'free', price: { month: '$0', year: '$0' } },
+  { id: 'pro', price: { month: '$10', year: '$8' }, student: { month: '$5', year: '$4' }, unit: 'perMonth', lead: true, soon: true },
+  { id: 'team', price: { month: '$12', year: '$10' }, unit: 'perSeat', soon: true },
+  { id: 'institution', mail: true },
 ]
+
+// A plan card's item with an info button that shows what it means: on
+// hover, on focus, or tapped (Escape or leaving closes it)
+function PlanItem({ text, detail, soon, id }) {
+  const t = useT()
+  const [open, setOpen] = useState(false)
+  return (
+    <li className={open ? 'open' : undefined} onMouseLeave={() => setOpen(false)}>
+      <span>
+        {text}
+        {soon && <> <span className="lp-soon">{t('common.comingSoon')}</span></>}
+        {detail && (
+          <button type="button" className="lp-plan-info" aria-label={t('landing.plans.detailsLabel')} aria-describedby={id} aria-expanded={open}
+            onClick={() => setOpen(o => !o)} onBlur={() => setOpen(false)} onKeyDown={e => { if (e.key === 'Escape') setOpen(false) }}>
+            <Info size={14} aria-hidden="true" />
+          </button>
+        )}
+      </span>
+      {detail && <span className="lp-plan-tip" role="tooltip" id={id}>{detail}</span>}
+    </li>
+  )
+}
 
 // Questions about paying are on the support page (server/content/support.md)
 const PAYING_QUESTIONS = '/support#questions-about-paying'
 
 // The plugin for Claude (github.com/jbirky/parallax-agent), on the Install tab
+// Its name, note and link words are the catalog's, landing.plugin
 const AGENT_PLUGIN = {
-  id: 'plugin', label: 'Claude', name: 'The Parallax plugin',
-  note: 'For claude.ai, Cowork and Claude Code. Sign in with your Parallax account, and Claude knows how a talk comes together: an outline with minutes first, a talk from an arXiv paper with its figures, a review of a whole deck.',
+  id: 'plugin', label: 'Claude',
   code: '/plugin marketplace add jbirky/parallax-agent\n/plugin install parallax@parallax-agent\n/parallax:from-paper 2305.16790 12',
-  link: ['The plugin on GitHub', 'https://github.com/jbirky/parallax-agent'],
+  href: 'https://github.com/jbirky/parallax-agent',
 }
 
 // The other ways to connect an AI agent (#ai): what each reaches, what to
 // type (given the site's address, as the hosted site and dev differ) and
 // where to read more. The tutorial is docs/tutorials/ai-agents.md.
+// Their name, note and link words: landing.ai.<id>
 const AGENT_WAYS = [
-  {
-    id: 'mcp', name: 'Your account’s MCP server',
-    note: 'Add it as a connector and sign in with your Parallax account. For a script, make an AI access token from your avatar menu and send it as a header.',
-    code: site => `${site}/mcp`,
-    link: ['AI access', '#docs/tutorials/ai-access'],
-  },
-  {
-    id: 'link', name: 'One presentation, in a chat',
-    note: 'Share › AI collaborator link… gives a chat app one presentation to work on with you, with no token.',
-    code: site => `${site}/mcp/plx_…`,
-    link: ['AI collaborator links', '#docs/tutorials/ai-collaborators'],
-  },
+  { id: 'mcp', code: site => `${site}/mcp`, href: '#docs/tutorials/ai-access' },
+  { id: 'link', code: site => `${site}/mcp/plx_…`, href: '#docs/tutorials/ai-collaborators' },
 ]
 const AGENTS_TUTORIAL = '#docs/tutorials/ai-agents'
 
 // A command or address to paste, wrapping rather than clipped, with a copy button
 function CopyCode({ text, label }) {
+  const t = useT()
   const [copied, setCopied] = useState(false)
   const copy = async () => {
     try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1600) } catch { /* the text is shown to select */ }
@@ -229,7 +225,7 @@ function CopyCode({ text, label }) {
   return (
     <div className="lp-copycode">
       <pre><code>{text}</code></pre>
-      <button type="button" onClick={copy} aria-label={copied ? 'Copied' : `Copy ${label}`} title={copied ? 'Copied' : 'Copy'}>
+      <button type="button" onClick={copy} aria-label={copied ? t('common.copied') : t('landing.copyLabel', { what: label })} title={copied ? t('common.copied') : t('common.copy')}>
         {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
       </button>
     </div>
@@ -273,7 +269,10 @@ export const HERO_WORDS = [
   'human biomechanics', 'plate tectonics', 'organic synthesis', 'stellar evolution',
   'clinical trials', 'data analytics',
 ]
-export function RotatingWord({ words = HERO_WORDS, every = 2400 }) {
+export function RotatingWord({ words: given, every = 2400 }) {
+  const t = useT()
+  const fromCatalog = t('landing.hero.words')
+  const words = given || (Array.isArray(fromCatalog) ? fromCatalog : HERO_WORDS)
   const [at, setAt] = useState({ i: 0, prev: null })
   const [width, setWidth] = useState(null)
   const cur = useRef(null)
@@ -306,6 +305,9 @@ export function RotatingWord({ words = HERO_WORDS, every = 2400 }) {
 
 // An example, live, with what it shows and a way into the editor
 function ExampleViewer({ examples, at, onMove, onClose, guestEnabled, onSignIn }) {
+  const t = useT()
+  // Its deck in the page's language, when it's translated into it
+  const { locale } = useI18n()
   const ref = useRef(null)
   const example = at === null ? null : examples[at]
   useEffect(() => {
@@ -326,32 +328,32 @@ function ExampleViewer({ examples, at, onMove, onClose, guestEnabled, onSignIn }
       {example && (<>
         <div className="lp-viewer-head">
           <div className="lp-viewer-name">
-            <div className="lp-label">{example.field}</div>
+            <div className="lp-label">{example.fieldLabel || example.field}</div>
             <h3 id="lp-viewer-title">{example.title}</h3>
           </div>
           <div className="lp-viewer-nav">
-            <button type="button" className="lp-icon" aria-label="Previous example" onClick={() => onMove(-1)}><ChevronLeft size={18} /></button>
-            <button type="button" className="lp-icon" aria-label="Next example" onClick={() => onMove(1)}><ChevronRight size={18} /></button>
-            <button type="button" className="lp-icon" aria-label="Close" onClick={onClose}><X size={18} /></button>
+            <button type="button" className="lp-icon" aria-label={t('landing.viewer.previous')} onClick={() => onMove(-1)}><ChevronLeft size={18} /></button>
+            <button type="button" className="lp-icon" aria-label={t('landing.viewer.next')} onClick={() => onMove(1)}><ChevronRight size={18} /></button>
+            <button type="button" className="lp-icon" aria-label={t('common.close')} onClick={onClose}><X size={18} /></button>
           </div>
         </div>
         <div className="lp-viewer-body">
-          <div className="lp-viewer-deck"><SlideFrame key={example.slug} src={`/examples/${example.slug}/deck`} title={`${example.title}, a live Parallax deck`} /></div>
+          <div className="lp-viewer-deck"><SlideFrame key={example.slug} src={`/examples/${example.slug}/deck?lang=${locale}`} title={t('landing.viewer.deckTitle', { title: example.title })} /></div>
           <div className="lp-viewer-side">
             <p className="lp-viewer-desc">{example.desc}</p>
             {example.tags.length > 0 && (
               <div>
-                <div className="lp-label">Made with</div>
+                <div className="lp-label">{t('landing.viewer.madeWith')}</div>
                 <div className="lp-tags">{example.tags.map(t => <span key={t}>{t}</span>)}</div>
               </div>
             )}
-            <p className="lp-keys">Click the slide, then press <kbd>→</kbd> to step through it and <kbd>←</kbd> to go back.</p>
-            <a className="lp-quiet" href={`/examples/${example.slug}`}>This example’s own page, to share</a>
+            <p className="lp-keys"><Trans k="landing.viewer.keys" components={{ k1: <kbd />, k2: <kbd /> }} /></p>
+            <a className="lp-quiet" href={`/examples/${example.slug}`}>{t('landing.viewer.ownPage')}</a>
             {guestEnabled ? (<>
-              <a className="lp-btn primary" href={`/try?example=${example.slug}`} onClick={() => track('example-to-editor', { example: example.slug })}>Open in the editor</a>
-              <p className="lp-small">Opens a copy you can change, with no account. It lasts until you close the tab.</p>
+              <a className="lp-btn primary" href={`/try?example=${example.slug}`} onClick={() => track('example-to-editor', { example: example.slug })}>{t('landing.viewer.openEditor')}</a>
+              <p className="lp-small">{t('landing.viewer.noAccount')}</p>
             </>) : (
-              <button type="button" className="lp-btn primary" onClick={() => { track('sign-in', { from: 'example' }); onSignIn() }}>Sign in to make your own</button>
+              <button type="button" className="lp-btn primary" onClick={() => { track('sign-in', { from: 'example' }); onSignIn() }}>{t('landing.viewer.signIn')}</button>
             )}
           </div>
         </div>
@@ -361,7 +363,11 @@ function ExampleViewer({ examples, at, onMove, onClose, guestEnabled, onSignIn }
 }
 
 export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme }) {
+  const t = useT()
+  const { locale } = useI18n()
   const [tab, setTab] = useState('home')
+  // The plans' prices billed monthly or yearly
+  const [billing, setBilling] = useState('month')
   const [docsPage, setDocsPage] = useState(null)
   // The tutorial open at #tutorials/<slug>; null for the list
   const [tutorial, setTutorial] = useState(null)
@@ -442,7 +448,13 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
     document.getElementById(scrollTo.id)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
   }, [scrollTo, tab, catalog])
 
-  const examples = catalog?.examples || []
+  const compared = t('landing.compare.tools')
+  // The hero title's last word kept with the rotating subject on its line
+  const heroWords = t('landing.hero.title')
+  const cut = heroWords.lastIndexOf(' ')
+  const heroTitle = cut > 0 ? <>{heroWords.slice(0, cut)}&nbsp;{heroWords.slice(cut + 1)}</> : heroWords
+  // The cards' words in the reader's language (utils/galleryText.js)
+  const examples = (catalog?.examples || []).map(e => localizeCard(e, t))
   // The hero's deck isn't one of the examples; its first slide is kept beside theirs
   // (the deck itself if the picture won't load)
   const heroExample = catalog?.hero && !posterFailed ? { slug: catalog.hero, thumbnail: examples.find(e => e.slug === catalog.hero)?.thumbnail || `/examples/thumbs/${catalog.hero}.jpg` } : null
@@ -450,11 +462,11 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
   const examplePages = Math.max(1, Math.ceil(shown.length / EXAMPLES_PER_PAGE))
   const pageAt = Math.min(examplePage, examplePages - 1)
   const pageFirst = pageAt * EXAMPLES_PER_PAGE
-  const templates = catalog?.templates || []
+  const templates = (catalog?.templates || []).map(e => localizeCard(e, t))
   const templatesShown = templateField === 'All' ? templates : templates.filter(e => e.field === templateField)
   const tryIt = from => guestEnabled
-    ? <a className="lp-btn primary" href="/try" onClick={() => track('try', { from })}>Try it, no account needed <ArrowRight size={16} /></a>
-    : <button type="button" className="lp-btn primary" onClick={() => { track('sign-in', { from }); onSignIn() }}>Get started free <ArrowRight size={16} /></button>
+    ? <a className="lp-btn primary" href="/try" onClick={() => track('try', { from })}>{t('landing.tryNoAccount')} <ArrowRight size={16} /></a>
+    : <button type="button" className="lp-btn primary" onClick={() => { track('sign-in', { from }); onSignIn() }}>{t('landing.getStarted')} <ArrowRight size={16} /></button>
 
   const copySupport = async () => {
     track('support', { how: 'copy' })
@@ -463,28 +475,29 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
 
   return (
     <div className="landing-page">
-      <nav className="lp-nav" aria-label="Main">
+      <nav className="lp-nav" aria-label={t('landing.nav.main')}>
         <div className="lp-wrap lp-nav-row">
           <button type="button" className="lp-logo" aria-label="Parallax" onClick={() => goTo('top')}><Wordmark id="nav" wordClass="lp-word" /><BetaBadge /></button>
           <div className="lp-links">
             <SectionsMenu onGo={id => { track('section', { id, from: 'nav' }); goTo(id) }} />
             {(templates.length > 0 || tab === 'templates') && (
-              <button type="button" className={tab === 'templates' ? 'on' : ''} aria-current={tab === 'templates' ? 'page' : undefined} onClick={() => { track('templates', { from: 'nav' }); switchTab('templates') }}>Templates</button>
+              <button type="button" className={tab === 'templates' ? 'on' : ''} aria-current={tab === 'templates' ? 'page' : undefined} onClick={() => { track('templates', { from: 'nav' }); switchTab('templates') }}>{t('landing.nav.templates')}</button>
             )}
-            <a className="lp-wide" href="/plugins" onClick={() => track('plugins', { from: 'nav' })}>Plugins</a>
-            <button type="button" className={tab === 'tutorials' ? 'lp-mid on' : 'lp-mid'} aria-current={tab === 'tutorials' ? 'page' : undefined} onClick={() => { track('tutorials', { from: 'nav' }); switchTab('tutorials') }}>Tutorials</button>
-            <button type="button" className={tab === 'install' ? 'lp-mid on' : 'lp-mid'} aria-current={tab === 'install' ? 'page' : undefined} onClick={() => { track('install', { from: 'nav' }); switchTab('install') }}>Install</button>
-            <button type="button" className={tab === 'docs' ? 'on' : ''} aria-current={tab === 'docs' ? 'page' : undefined} onClick={() => { track('docs', { from: 'nav' }); switchTab('docs') }}>Docs</button>
-            <a className="lp-wide" href="/support" onClick={() => track('support', { how: 'nav' })}>Support</a>
+            <a className="lp-wide" href="/plugins" onClick={() => track('plugins', { from: 'nav' })}>{t('landing.nav.plugins')}</a>
+            <button type="button" className={tab === 'tutorials' ? 'lp-mid on' : 'lp-mid'} aria-current={tab === 'tutorials' ? 'page' : undefined} onClick={() => { track('tutorials', { from: 'nav' }); switchTab('tutorials') }}>{t('landing.nav.tutorials')}</button>
+            <button type="button" className={tab === 'install' ? 'lp-mid on' : 'lp-mid'} aria-current={tab === 'install' ? 'page' : undefined} onClick={() => { track('install', { from: 'nav' }); switchTab('install') }}>{t('landing.nav.install')}</button>
+            <button type="button" className={tab === 'docs' ? 'on' : ''} aria-current={tab === 'docs' ? 'page' : undefined} onClick={() => { track('docs', { from: 'nav' }); switchTab('docs') }}>{t('landing.nav.docs')}</button>
+            <a className="lp-wide" href="/support" onClick={() => track('support', { how: 'nav' })}>{t('landing.nav.support')}</a>
             <a className="lp-wide lp-icon-link" href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" onClick={() => track('github', { from: 'nav' })}><Github size={18} aria-hidden="true" /></a>
             {onToggleTheme && (
-              <button type="button" className="lp-theme" aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-                title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+              <button type="button" className="lp-theme" aria-label={theme === 'light' ? t('landing.nav.toDark') : t('landing.nav.toLight')}
+                title={theme === 'light' ? t('landing.nav.toDark') : t('landing.nav.toLight')}
                 onClick={() => { track('theme', { to: theme === 'light' ? 'dark' : 'light' }); onToggleTheme() }}>
                 {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
               </button>
             )}
-            <button type="button" className="lp-signin" onClick={() => { track('sign-in', { from: 'nav' }); onSignIn() }}>Sign in</button>
+            <LanguagePicker className="lp-lang" from="nav" />
+            <button type="button" className="lp-signin" onClick={() => { track('sign-in', { from: 'nav' }); onSignIn() }}>{t('landing.nav.signIn')}</button>
           </div>
         </div>
       </nav>
@@ -502,23 +515,23 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
           <section className="lp-band lp-light lp-install-page" id="install" aria-labelledby="lp-install">
             <div className="lp-wrap">
               <div className="lp-head lp-head-line">
-                <div className="lp-label">Desktop app</div>
-                <h2 id="lp-install">Install Parallax on <ParallaxWords>your computer</ParallaxWords></h2>
-                <p>Install the standalone app on macOS, Windows, or Linux. Free and open source, with no account, for offline editing.</p>
+                <div className="lp-label">{t('landing.install.label')}</div>
+                <h2 id="lp-install">{t('landing.install.title')} <ParallaxWords>{t('landing.install.titleWords')}</ParallaxWords></h2>
+                <p>{t('landing.install.intro')}</p>
               </div>
               <InstallSteps />
               <div className="lp-head lp-head-line lp-install-plugin">
-                <div className="lp-label">AI agents</div>
-                <h2 id="lp-install-plugin">Add Parallax to <ParallaxWords>Claude</ParallaxWords></h2>
-                <p>The Parallax plugin gives Claude the tools to build and check your slides. Other AI apps connect another way: see <button type="button" className="lp-quiet" onClick={() => { track('section', { id: 'ai', from: 'install' }); goTo('ai') }}>AI agents</button>.</p>
+                <div className="lp-label">{t('landing.install.pluginLabel')}</div>
+                <h2 id="lp-install-plugin">{t('landing.install.pluginTitle')} <ParallaxWords>Claude</ParallaxWords></h2>
+                <p><Trans k="landing.install.pluginIntro" components={{ link: <button type="button" className="lp-quiet" onClick={() => { track('section', { id: 'ai', from: 'install' }); goTo('ai') }} /> }} /></p>
               </div>
               <div className="lp-agent lead lp-agent-solo">
                 <div className="lp-label">{AGENT_PLUGIN.label}</div>
-                <h3>{AGENT_PLUGIN.name}</h3>
-                <p>{AGENT_PLUGIN.note}</p>
-                <CopyCode text={AGENT_PLUGIN.code} label="the commands" />
-                <a className="lp-quiet" href={AGENT_PLUGIN.link[1]} target="_blank" rel="noopener noreferrer"
-                  onClick={() => track('ai-agents', { from: 'plugin' })}>{AGENT_PLUGIN.link[0]}</a>
+                <h3>{t('landing.plugin.name')}</h3>
+                <p>{t('landing.plugin.note')}</p>
+                <CopyCode text={AGENT_PLUGIN.code} label={t('landing.plugin.copyCommands')} />
+                <a className="lp-quiet" href={AGENT_PLUGIN.href} target="_blank" rel="noopener noreferrer"
+                  onClick={() => track('ai-agents', { from: 'plugin' })}>{t('landing.plugin.link')}</a>
               </div>
             </div>
           </section>
@@ -526,31 +539,31 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
           <section className="lp-band lp-templates" id="templates" aria-labelledby="lp-templates">
             <div className="lp-wrap">
               <div className="lp-head">
-                <h2 id="lp-templates">Templates</h2>
-                <p>Decks set up to start from. Use one, and a copy opens in your account, yours to change.</p>
+                <h2 id="lp-templates">{t('landing.templates.title')}</h2>
+                <p>{t('landing.templates.intro')}</p>
               </div>
               {templates.length === 0 ? (
-                <p className="lp-empty">{catalog ? 'No templates yet. In the meantime, the examples show what Parallax can do.' : 'Loading the templates…'}</p>
+                <p className="lp-empty">{catalog ? t('landing.templates.none') : t('landing.templates.loading')}</p>
               ) : (<>
                 {fieldsOf(templates).length > 1 && (
-                  <div className="lp-filters" role="group" aria-label="Show templates for">
+                  <div className="lp-filters" role="group" aria-label={t('landing.templates.filter')}>
                     {['All', ...fieldsOf(templates)].map(f => (
                       <button key={f} type="button" aria-pressed={templateField === f} onClick={() => { track('template-filter', { field: f }); setTemplateField(f) }}>
-                        {f}<span>{f === 'All' ? templates.length : templates.filter(e => e.field === f).length}</span>
+                        {f === 'All' ? t('common.all') : fieldName(f, t)}<span>{f === 'All' ? templates.length : templates.filter(e => e.field === f).length}</span>
                       </button>
                     ))}
                   </div>
                 )}
                 <div className="lp-grid">
                   {templatesShown.map(e => (
-                    <a key={e.slug} className="lp-card" href={`/templates/${e.slug}`} aria-label={`${e.title}${e.field ? `, ${e.field}` : ''}${e.theme ? `, in the ${e.theme} theme` : ''}: open the template`}
+                    <a key={e.slug} className="lp-card" href={`/templates/${e.slug}`} aria-label={t('landing.templates.cardLabel', { title: `${e.title}${e.field ? t('landing.templates.cardField', { field: e.fieldLabel }) : ''}${e.theme ? t('landing.templates.cardTheme', { theme: e.theme }) : ''}` })}
                       onClick={() => track('open-template', { template: e.slug, from: 'card' })}>
                       <div className="lp-thumb" style={e.thumbnail ? undefined : { background: placeholderBg(e.background) }}>
                         {e.thumbnail ? <img loading="lazy" alt="" src={e.thumbnail} /> : <strong className="lp-thumb-title">{e.title}</strong>}
-                        <span>{e.theme || 'Preview'}</span>
+                        <span>{e.theme || t('landing.templates.preview')}</span>
                       </div>
                       <div className="lp-card-body">
-                        {e.field && <div className="lp-label">{e.field}</div>}
+                        {e.field && <div className="lp-label">{e.fieldLabel}</div>}
                         <h3>{e.title}</h3>
                         <p>{e.desc}</p>
                         <div className="lp-tags">{e.tags.map(t => <span key={t}>{t}</span>)}</div>
@@ -564,28 +577,28 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
         ) : (<>
           <header className="lp-hero lp-wrap" id="top">
             <div className="lp-hero-text">
-              <div className="lp-eyebrow">Slides for research talks, lectures, and technical ideas</div>
-              <h1>Create interactive slides&nbsp;for<br /><ParallaxWords><RotatingWord />.</ParallaxWords></h1>
+              <div className="lp-eyebrow">{t('landing.hero.eyebrow')}</div>
+              <h1>{heroTitle}<br /><ParallaxWords><RotatingWord />{t('landing.hero.end')}</ParallaxWords></h1>
             </div>
             <div className="lp-stage">
               <div className="lp-frame">
                 {narrow && heroExample
                   ? <a className="lp-hero-poster" href={`/examples/${heroExample.slug}`} onClick={() => track('open-example', { example: heroExample.slug, from: 'hero' })}>
-                      <img alt="The first slide of a live Parallax deck" src={heroExample.thumbnail} onError={() => setPosterFailed(true)} />
-                      <span className="lp-btn primary">Open the live deck <ArrowRight size={16} /></span>
+                      <img alt={t('landing.hero.posterAlt')} src={heroExample.thumbnail} onError={() => setPosterFailed(true)} />
+                      <span className="lp-btn primary">{t('landing.hero.openLive')} <ArrowRight size={16} /></span>
                     </a>
-                  : catalog?.hero ? <SlideFrame src={`/examples/${catalog.hero}/deck`} title="A live Parallax deck" /> : <div className="lp-slide" />}
+                  : catalog?.hero ? <SlideFrame src={`/examples/${catalog.hero}/deck?lang=${locale}`} title={t('landing.hero.liveDeck')} /> : <div className="lp-slide" />}
               </div>
-              {!(narrow && heroExample) && <div className="lp-hint"><i aria-hidden="true" />Live deck: drag a slider, then click and press →</div>}
+              {!(narrow && heroExample) && <div className="lp-hint"><i aria-hidden="true" />{t('landing.hero.hint')}</div>}
             </div>
           </header>
 
           <section className="lp-band lp-light" id="features" aria-labelledby="lp-features">
             <div className="lp-wrap">
               <div className="lp-head lp-head-line">
-                <div className="lp-label">What sets it apart</div>
-                <h2 id="lp-features">Slides that work like your research</h2>
-                <p>Your data, your references and your code are part of the talk, not pasted into it. Each of these is in Parallax today.</p>
+                <div className="lp-label">{t('landing.features.label')}</div>
+                <h2 id="lp-features">{t('landing.features.title')}</h2>
+                <p>{t('landing.features.intro')}</p>
               </div>
               <FeatureShowcase feature={feature} onFeature={setFeature} guestEnabled={guestEnabled} />
             </div>
@@ -594,19 +607,19 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
           <section className="lp-band lp-light alt" id="examples" aria-labelledby="lp-examples">
             <div className="lp-wrap">
               <div className="lp-head">
-                <h2 id="lp-examples" className="lp-label">Examples</h2>
-                <p>Each one is a real Parallax deck. Open it, step through it with the arrow keys, and drag whatever moves.</p>
+                <h2 id="lp-examples" className="lp-label">{t('landing.examples.title')}</h2>
+                <p>{t('landing.examples.intro')}</p>
               </div>
-              <div className="lp-filters" role="group" aria-label="Show examples from">
+              <div className="lp-filters" role="group" aria-label={t('landing.examples.filter')}>
                 {['All', ...fieldsOf(examples)].map(f => (
                   <button key={f} type="button" aria-pressed={field === f} onClick={() => { track('filter', { field: f }); setField(f); setExamplePage(0) }}>
-                    {f}<span>{f === 'All' ? examples.length : examples.filter(e => e.field === f).length}</span>
+                    {f === 'All' ? t('common.all') : fieldName(f, t)}<span>{f === 'All' ? examples.length : examples.filter(e => e.field === f).length}</span>
                   </button>
                 ))}
               </div>
               <div className="lp-grid lp-grid-3" ref={exampleGrid}>
                 {shown.slice(pageFirst, pageFirst + EXAMPLES_PER_PAGE).map((e, k) => { const i = pageFirst + k; return (
-                  <a key={e.slug} href={`/examples/${e.slug}`} className="lp-card" aria-label={`${e.title}, ${e.field}: open the live deck`} onClick={ev => {
+                  <a key={e.slug} href={`/examples/${e.slug}`} className="lp-card" aria-label={t('landing.examples.cardLabel', { title: e.title, field: e.fieldLabel })} onClick={ev => {
                     // A link to the example's page, for new tabs and search engines; a click opens it here
                     if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return
                     ev.preventDefault()
@@ -615,10 +628,10 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                   }}>
                     <div className="lp-thumb" style={e.thumbnail ? undefined : { background: placeholderBg(e.background) }}>
                       {e.thumbnail ? <img loading="lazy" alt="" src={e.thumbnail} /> : <strong className="lp-thumb-title">{e.title}</strong>}
-                      <span>Open live</span>
+                      <span>{t('landing.examples.openLive')}</span>
                     </div>
                     <div className="lp-card-body">
-                      {e.field && <div className="lp-label">{e.field}</div>}
+                      {e.field && <div className="lp-label">{e.fieldLabel}</div>}
                       <h3>{e.title}</h3>
                       <p>{e.desc}</p>
                       <div className="lp-tags">{e.tags.map(t => <span key={t}>{t}</span>)}</div>
@@ -627,12 +640,12 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                 ) })}
               </div>
               {examplePages > 1 && (
-                <nav className="lp-pager" aria-label="Example pages">
-                  <button type="button" aria-label="Previous examples" disabled={pageAt === 0} onClick={() => turnExamplePage(pageAt - 1)}>‹</button>
+                <nav className="lp-pager" aria-label={t('landing.examples.pages')}>
+                  <button type="button" aria-label={t('landing.examples.previous')} disabled={pageAt === 0} onClick={() => turnExamplePage(pageAt - 1)}>‹</button>
                   {Array.from({ length: examplePages }, (_, n) => (
-                    <button key={n} type="button" aria-label={`Examples page ${n + 1}`} aria-current={n === pageAt ? 'page' : undefined} onClick={() => { track('example-page', { page: n + 1 }); turnExamplePage(n) }}>{n + 1}</button>
+                    <button key={n} type="button" aria-label={t('landing.examples.page', { n: n + 1 })} aria-current={n === pageAt ? 'page' : undefined} onClick={() => { track('example-page', { page: n + 1 }); turnExamplePage(n) }}>{n + 1}</button>
                   ))}
-                  <button type="button" aria-label="Next examples" disabled={pageAt === examplePages - 1} onClick={() => turnExamplePage(pageAt + 1)}>›</button>
+                  <button type="button" aria-label={t('landing.examples.next')} disabled={pageAt === examplePages - 1} onClick={() => turnExamplePage(pageAt + 1)}>›</button>
                 </nav>
               )}
             </div>
@@ -641,29 +654,29 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
           <section className="lp-band" id="compare" aria-labelledby="lp-compare">
             <div className="lp-wrap">
               <div className="lp-head lp-head-wide">
-                <div className="lp-label">Compared</div>
-                <h2 id="lp-compare">Familiar editor, serious tools</h2>
-                <p>As easy to use as PowerPoint, with the features researchers and developers usually have to code themselves.</p>
+                <div className="lp-label">{t('landing.compare.label')}</div>
+                <h2 id="lp-compare">{t('landing.compare.title')}</h2>
+                <p>{t('landing.compare.intro')}</p>
               </div>
               <div className="lp-compare">
                 <table>
-                  <thead><tr><th scope="col"><span className="lp-label">Feature</span></th>{COMPARED.map((t, i) => <th scope="col" key={t} className={i === 0 ? 'us' : undefined}>{t}</th>)}</tr></thead>
-                  <tbody>{COMPARISON.filter(([name]) => compareAll || COMPARE_FIRST.includes(name)).map(([name, ...cells]) => (
-                    <tr key={name}><th scope="row">{name}</th>{cells.map(([mark, words], i) => <td key={i} className={`${mark}${i === 0 ? ' us' : ''}`}><span className="lp-compare-tool">{COMPARED[i]}</span><span className="lp-compare-answer"><CompareAnswer mark={mark} words={words} /></span></td>)}</tr>
-                  ))}</tbody>
+                  <thead><tr><th scope="col"><span className="lp-label">{t('landing.compare.feature')}</span></th>{compared.map((name, i) => <th scope="col" key={name} className={i === 0 ? 'us' : undefined}>{name}</th>)}</tr></thead>
+                  <tbody>{COMPARISON.filter(([id]) => compareAll || COMPARE_FIRST.includes(id)).map(([id, marks]) => { const more = t(`landing.compare.rows.${id}.more`); return (
+                    <tr key={id}><th scope="row">{t(`landing.compare.rows.${id}.name`)}</th>{[...marks].map((mark, i) => <td key={i} className={`${mark}${i === 0 ? ' us' : ''}`}><span className="lp-compare-tool">{compared[i]}</span><span className="lp-compare-answer"><CompareAnswer mark={mark} more={Array.isArray(more) ? more[i] : ''} /></span></td>)}</tr>
+                  ) })}</tbody>
                 </table>
               </div>
               {COMPARISON.length > COMPARE_FIRST.length && (
                 <button type="button" className="lp-quiet lp-compare-more" aria-expanded={compareAll} onClick={() => { track('compare-all', { open: !compareAll }); setCompareAll(o => !o) }}>
-                  {compareAll ? 'Fewer features' : `Compare all ${COMPARISON.length} features`}
+                  {compareAll ? t('landing.compare.fewer') : t('landing.compare.all', { count: COMPARISON.length })}
                 </button>
               )}
-              <p className="lp-formats-intro">Converting from other software? Parallax can import and export from a variety of formats:</p>
+              <p className="lp-formats-intro">{t('landing.compare.formatsIntro')}</p>
               <dl className="lp-formats">
-                {FORMATS.map(([what, list]) => (
+                {[[t('landing.compare.imports'), t('landing.compare.importList')], [t('landing.compare.exports'), t('landing.compare.exportList')]].map(([what, list]) => (
                   <div key={what}>
                     <dt className="lp-label">{what}</dt>
-                    <dd><ul>{list.map(f => <li key={f}>{f}</li>)}</ul></dd>
+                    <dd><ul>{(Array.isArray(list) ? list : []).map(f => <li key={f}>{f}</li>)}</ul></dd>
                   </div>
                 ))}
               </dl>
@@ -673,12 +686,12 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
           <section className="lp-band lp-light" id="workflow" aria-labelledby="lp-workflow">
             <div className="lp-wrap">
               <div className="lp-head">
-                <div className="lp-label">How it works</div>
-                <h2 id="lp-workflow">From outline to talk</h2>
+                <div className="lp-label">{t('landing.workflow.label')}</div>
+                <h2 id="lp-workflow">{t('landing.workflow.title')}</h2>
               </div>
               <WorkflowSteps step={step} onStep={setStep} />
               <p className="lp-workflow-more">
-                <button type="button" className="lp-quiet" onClick={() => { track('tutorials', { from: 'workflow' }); switchTab('tutorials') }}>Each step in the real editor, in the tutorials</button>
+                <button type="button" className="lp-quiet" onClick={() => { track('tutorials', { from: 'workflow' }); switchTab('tutorials') }}>{t('landing.workflow.more')}</button>
               </p>
             </div>
           </section>
@@ -686,29 +699,29 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
           <section className="lp-band lp-agents-band" id="ai" aria-labelledby="lp-ai">
             <div className="lp-wrap">
               <div className="lp-head lp-head-wide">
-                <div className="lp-label">With AI</div>
-                <h2 id="lp-ai">Build a talk with an AI agent</h2>
-                <p>Connect Claude, ChatGPT, or any MCP apps to Parallax. The agent outlines the talk with you, builds the slides while you watch in the editor, and checks each one. It runs in your own AI app; Parallax gives it the tools, and saves a version first so you can undo its work.</p>
+                <div className="lp-label">{t('landing.ai.label')}</div>
+                <h2 id="lp-ai">{t('landing.ai.title')}</h2>
+                <p>{t('landing.ai.intro')}</p>
               </div>
               <div className="lp-agents">
                 {AGENT_WAYS.map(way => (
                   <div key={way.id} className="lp-agent">
-                    <h3>{way.name}</h3>
-                    <p>{way.note}</p>
-                    <CopyCode text={way.code(window.location.origin)} label="the address" />
-                    <a className="lp-quiet" href={way.link[1]} {...(way.link[1].startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      onClick={() => track('ai-agents', { from: way.id })}>{way.link[0]}</a>
+                    <h3>{t(`landing.ai.${way.id}.name`)}</h3>
+                    <p>{t(`landing.ai.${way.id}.note`)}</p>
+                    <CopyCode text={way.code(window.location.origin)} label={t('landing.ai.copyAddress')} />
+                    <a className="lp-quiet" href={way.href} {...(way.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      onClick={() => track('ai-agents', { from: way.id })}>{t(`landing.ai.${way.id}.link`)}</a>
                   </div>
                 ))}
               </div>
               <div className="lp-agents-more">
                 <div>
-                  <div className="lp-label">Plugin</div>
-                  <p>Install the plugin package with custom skills for building Parallax presentations.</p>
+                  <div className="lp-label">{t('landing.ai.pluginLabel')}</div>
+                  <p>{t('landing.ai.pluginNote')}</p>
                 </div>
                 <div className="lp-agents-ctas">
-                  <button type="button" className="lp-btn ghost" onClick={() => { track('install', { from: 'ai' }); switchTab('install') }}>Install the plugin</button>
-                  <a className="lp-btn primary" href={AGENTS_TUTORIAL} onClick={() => track('ai-agents', { from: 'tutorial' })}>Read the tutorial <ArrowRight size={16} /></a>
+                  <button type="button" className="lp-btn ghost" onClick={() => { track('install', { from: 'ai' }); switchTab('install') }}>{t('landing.ai.installPlugin')}</button>
+                  <a className="lp-btn primary" href={AGENTS_TUTORIAL} onClick={() => track('ai-agents', { from: 'tutorial' })}>{t('landing.ai.tutorial')} <ArrowRight size={16} /></a>
                 </div>
               </div>
             </div>
@@ -717,43 +730,55 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
           <section className="lp-band lp-light alt" id="start" aria-labelledby="lp-start">
             <div className="lp-wrap">
               <div className="lp-head">
-                <h2 id="lp-start">Sign up, self host, or download</h2>
-                <p>Sign up for an account on our servers, or host it on your own server for free. For online presentations and collaborative editing.</p>
+                <h2 id="lp-start">{t('landing.plans.title')}</h2>
+                <p>{t('landing.plans.intro')}</p>
               </div>
-              <div className="lp-plans">
-                {PLANS.map(plan => (
-                  <div key={plan.id} className={plan.lead ? 'lp-plan lead' : 'lp-plan'}>
-                    <h3>{plan.name}</h3>
-                    <div className="lp-price">{plan.price}</div>
-                    <p className="lp-price-note">{plan.note}</p>
-                    <ul>{plan.items.map(([text, soon]) => <li key={text}><span>{text}{soon && <> <span className="lp-soon">Coming soon</span></>}</span></li>)}</ul>
-                    <div className="lp-plan-row">
-                      {plan.href
-                        ? <a className="lp-btn ghost" href={plan.href} onClick={() => track('contact', { from: `plan-${plan.id}` })}>{plan.cta}</a>
-                        : plan.soon
-                        ? <span className="lp-plan-soon">{plan.cta}</span>
-                        : <button type="button" className={plan.lead ? 'lp-btn primary' : 'lp-btn ghost'} onClick={() => { track('sign-in', { from: `plan-${plan.id}` }); onSignIn() }}>{plan.cta}</button>}
-                      {plan.id === 'free' && guestEnabled && <a className="lp-quiet" href="/try" onClick={() => track('try', { from: 'plans' })}>or try it without an account</a>}
-                    </div>
-                  </div>
+              <div className="lp-billing" role="radiogroup" aria-label={t('landing.plans.billing.label')}>
+                {['month', 'year'].map(period => (
+                  <button key={period} type="button" role="radio" aria-checked={billing === period} onClick={() => setBilling(period)}>
+                    {t(period === 'month' ? 'landing.plans.billing.monthly' : 'landing.plans.billing.yearly')}
+                  </button>
                 ))}
               </div>
-              <div className="lp-selfhost">
-                <div>
-                  <div className="lp-label">Self-hosted · free and unlimited</div>
-                  <p>Runs on your server with Docker, with no account needed and your decks on your own machine.</p>
-                </div>
-                <a className="lp-btn primary" href="#docs/guide/installation" onClick={() => track('self-hosting-guide')}>Self-hosting guide</a>
+              <div className="lp-plans">
+                {PLANS.map(plan => { const k = `landing.plans.${plan.id}`, items = t(`${k}.items`), details = t(`${k}.details`), cta = plan.soon ? t('common.comingSoon') : t(`${k}.cta`); return (
+                  <div key={plan.id} className={plan.lead ? 'lp-plan lead' : 'lp-plan'}>
+                    <h3>{t(`${k}.name`)}</h3>
+                    <div className="lp-price-row">
+                      <span className="lp-price">{plan.price ? plan.price[billing] : t(`${k}.price`)}</span>
+                      {plan.unit && <span className="lp-price-unit">{t(`landing.plans.${plan.unit}`)}</span>}
+                    </div>
+                    {plan.student && <p className="lp-price-student"><Trans k={`${k}.student`} vars={{ price: plan.student[billing] }} components={{ b: <strong /> }} /></p>}
+                    <ul>{(Array.isArray(items) ? items : []).map((text, i) => (
+                      <PlanItem key={text} text={text} id={`lp-plan-${plan.id}-${i}`} soon={plan.soonItems?.includes(i)} detail={Array.isArray(details) ? details[i] : null} />
+                    ))}</ul>
+                    <div className="lp-plan-row">
+                      {plan.mail
+                        ? <a className="lp-btn ghost" href={`mailto:${SUPPORT}?subject=${encodeURIComponent(t(`${k}.mailSubject`))}`} onClick={() => track('contact', { from: `plan-${plan.id}` })}>{cta}</a>
+                        : plan.soon
+                        ? <span className="lp-plan-soon">{cta}</span>
+                        : <button type="button" className={plan.lead ? 'lp-btn primary' : 'lp-btn ghost'} onClick={() => { track('sign-in', { from: `plan-${plan.id}` }); onSignIn() }}>{cta}</button>}
+                      {plan.id === 'free' && guestEnabled && <a className="lp-quiet" href="/try" onClick={() => track('try', { from: 'plans' })}>{t('landing.plans.tryWithout')}</a>}
+                    </div>
+                  </div>
+                ) })}
               </div>
               <div className="lp-selfhost">
                 <div>
-                  <div className="lp-label">Desktop app · free and open source</div>
-                  <p>The standalone app for macOS, Windows and Linux, with no account needed, for editing offline.</p>
+                  <div className="lp-label">{t('landing.plans.selfHostLabel')}</div>
+                  <p>{t('landing.plans.selfHostNote')}</p>
                 </div>
-                <button type="button" className="lp-btn primary" onClick={() => { track('install', { from: 'plans' }); switchTab('install') }}>Install the app</button>
+                <a className="lp-btn primary" href="#docs/guide/installation" onClick={() => track('self-hosting-guide')}>{t('landing.plans.selfHostGuide')}</a>
+              </div>
+              <div className="lp-selfhost">
+                <div>
+                  <div className="lp-label">{t('landing.plans.desktopLabel')}</div>
+                  <p>{t('landing.plans.desktopNote')}</p>
+                </div>
+                <button type="button" className="lp-btn primary" onClick={() => { track('install', { from: 'plans' }); switchTab('install') }}>{t('landing.plans.installApp')}</button>
               </div>
               <div className="lp-faq">
-                <a className="lp-quiet" href={PAYING_QUESTIONS} onClick={() => track('support', { how: 'paying-questions' })}>Questions about paying <ArrowRight size={14} /></a>
+                <a className="lp-quiet" href={PAYING_QUESTIONS} onClick={() => track('support', { how: 'paying-questions' })}>{t('landing.plans.payingQuestions')} <ArrowRight size={14} /></a>
               </div>
             </div>
           </section>
@@ -761,12 +786,12 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
           <section className="lp-band lp-cta" aria-labelledby="lp-cta">
             <div className="lp-wrap lp-cta-row">
               <div className="lp-cta-text">
-                <div className="lp-eyebrow">Try it</div>
-                <h2 id="lp-cta">Slides that change <ParallaxWords>your perspective</ParallaxWords></h2>
-                <p>Make your next talk in Parallax. Free to start, no card needed.</p>
+                <div className="lp-eyebrow">{t('landing.cta.eyebrow')}</div>
+                <h2 id="lp-cta">{t('landing.cta.title')} <ParallaxWords>{t('landing.cta.titleWords')}</ParallaxWords></h2>
+                <p>{t('landing.cta.intro')}</p>
                 <div className="lp-ctas">
                   {tryIt('cta')}
-                  {guestEnabled && <button type="button" className="lp-btn ghost" onClick={() => { track('sign-in', { from: 'cta' }); onSignIn() }}>Sign in</button>}
+                  {guestEnabled && <button type="button" className="lp-btn ghost" onClick={() => { track('sign-in', { from: 'cta' }); onSignIn() }}>{t('landing.nav.signIn')}</button>}
                 </div>
               </div>
               <Mark id="cta" className="lp-cta-mark" moving />
@@ -778,29 +803,32 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
               <div className="lp-footer-cols">
                 <div>
                   <button type="button" className="lp-logo" aria-label="Parallax" onClick={() => goTo('top')}><Wordmark id="footer" wordClass="lp-word" /><BetaBadge /></button>
-                  <p className="lp-tagline">Slides that change your perspective.</p>
-                  <p>Parallax is in beta, so features may change. Tell us what breaks and what you’d like next.</p>
+                  <p className="lp-tagline">{t('landing.footer.tagline')}</p>
+                  <p>{t('landing.footer.beta')}</p>
                 </div>
                 {/* The site's pages, those the nav leaves out too */}
-                <div><h4>Product</h4><ul>
-                  {templates.length > 0 && <li><button type="button" onClick={() => { track('templates', { from: 'footer' }); switchTab('templates') }}>Templates</button></li>}
-                  <li><a href="/plugins" onClick={() => track('plugins', { from: 'footer' })}>Plugins</a></li>
-                  <li><button type="button" onClick={() => { track('tutorials', { from: 'footer' }); switchTab('tutorials') }}>Tutorials</button></li>
-                  <li><button type="button" onClick={() => { track('install', { from: 'footer' }); switchTab('install') }}>Install</button></li>
-                  <li><button type="button" onClick={() => { track('docs', { from: 'footer' }); switchTab('docs') }}>Docs</button></li>
-                  <li><button type="button" onClick={() => { track('section', { id: 'start', from: 'footer' }); goTo('start') }}>Pricing</button></li>
-                  <li><a href="/support" onClick={() => track('support', { how: 'footer' })}>Support</a></li>
+                <div><h4>{t('landing.footer.product')}</h4><ul>
+                  {templates.length > 0 && <li><button type="button" onClick={() => { track('templates', { from: 'footer' }); switchTab('templates') }}>{t('landing.nav.templates')}</button></li>}
+                  <li><a href="/plugins" onClick={() => track('plugins', { from: 'footer' })}>{t('landing.nav.plugins')}</a></li>
+                  <li><button type="button" onClick={() => { track('tutorials', { from: 'footer' }); switchTab('tutorials') }}>{t('landing.nav.tutorials')}</button></li>
+                  <li><button type="button" onClick={() => { track('install', { from: 'footer' }); switchTab('install') }}>{t('landing.nav.install')}</button></li>
+                  <li><button type="button" onClick={() => { track('docs', { from: 'footer' }); switchTab('docs') }}>{t('landing.nav.docs')}</button></li>
+                  <li><button type="button" onClick={() => { track('section', { id: 'start', from: 'footer' }); goTo('start') }}>{t('landing.footer.pricing')}</button></li>
+                  <li><a href="/support" onClick={() => track('support', { how: 'footer' })}>{t('landing.nav.support')}</a></li>
                 </ul></div>
-                <div><h4>Project</h4><ul>
+                <div><h4>{t('landing.footer.project')}</h4><ul>
                   <li><a href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => track('github', { from: 'footer' })}>GitHub</a></li>
-                  <li><a href={`${GITHUB}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">License, AGPL-3.0</a></li>
-                  <li><a href="/privacy">Privacy</a></li>
+                  <li><a href={`${GITHUB}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">{t('landing.footer.license')}</a></li>
+                  <li><a href="/privacy">{t('landing.footer.privacy')}</a></li>
                 </ul></div>
-                <div><h4>Support</h4>
-                  <div className="lp-support"><a href={`mailto:${SUPPORT}`} onClick={() => track('support', { how: 'email' })}>{SUPPORT}</a><button type="button" onClick={copySupport}>{copied ? 'Copied' : 'Copy'}</button></div>
+                <div><h4>{t('landing.footer.support')}</h4>
+                  <div className="lp-support"><a href={`mailto:${SUPPORT}`} onClick={() => track('support', { how: 'email' })}>{SUPPORT}</a><button type="button" onClick={copySupport}>{copied ? t('common.copied') : t('common.copy')}</button></div>
                 </div>
               </div>
-              <div className="lp-fine">© 2026 Jess Birky. Licensed under AGPL-3.0.</div>
+              <div className="lp-fine-row">
+                <div className="lp-fine">{t('landing.footer.fine')}</div>
+                <LanguagePicker className="lp-lang" from="footer" up />
+              </div>
             </div>
           </footer>
         </>)}

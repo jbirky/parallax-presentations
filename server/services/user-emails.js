@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // More email addresses on an account (migration 049), above all a school
 // address for the education price (services/education.js): add one, get a
@@ -120,13 +120,11 @@ async function removeEmail(storage, userId, input) {
   if (!rowCount) throw new UserEmailError(404, 'No such address')
 }
 
-// The message with the code
-function codeEmail({ code, minutes }) {
-  return {
-    subject: `${code} is your Parallax verification code`,
-    text: `Your code to add this address to your Parallax account is ${code}.\n\n`
-      + `It works for ${minutes} minutes. If you didn't ask for it, you can ignore this email: nothing changes without the code.\n`,
-  }
+// The message with the code, in the account's language (English if none)
+function codeEmail({ code, minutes, locale = 'en' }) {
+  const { serverT } = require('../i18n')
+  const t = key => serverT(locale, `email.verify.${key}`, { code, minutes })
+  return { subject: t('subject'), text: `${t('body')}\n\n${t('expires')}\n` }
 }
 
 module.exports = {

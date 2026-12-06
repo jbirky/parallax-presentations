@@ -1,0 +1,962 @@
+{
+  "_review": [
+    "*"
+  ],
+  "harmonics": {
+    "source": {
+      "single": "Eine",
+      "sum": "Summe",
+      "cap": "Kappe",
+      "sky": "Zufälliger Himmel"
+    },
+    "partAuto": "Der Wert: mit Vorzeichen, wenn reell, nach Phase gefärbt, wenn komplex",
+    "view": {
+      "lobes": "Keulen",
+      "sphere": "Kugel",
+      "sphereTitle": "Die Einheitskugel, gefärbt nach f",
+      "shape": "Form",
+      "map": "Karte",
+      "mapTitle": "Eine Karte in Mollweide- oder Plattkarten-Projektion",
+      "table": "Tabelle",
+      "tableTitle": "Jede Kugelflächenfunktion bis zu einem ℓ"
+    },
+    "motion": {
+      "none": "Still",
+      "spin": "Rotation",
+      "wave": "Welle",
+      "waveTitle": "Mal e^(−iωt): eine komplexe Kugelflächenfunktion läuft, eine reelle steht"
+    },
+    "norm": {
+      "orthonormal": "Orthonormiert (Physik)",
+      "4pi": "4π (Geodäsie)",
+      "schmidt": "Schmidt-seminormiert (Geomagnetismus)",
+      "unnormalized": "Nicht normiert"
+    },
+    "build": {
+      "m": "Jedes m für dieses ℓ",
+      "l": "ℓ = 0, 1, … bis zu diesem",
+      "band": "Bandgrenzen 1, 2, 4, … (Kappe oder Himmel)",
+      "terms": "Eine Summe, ein Term nach dem anderen"
+    },
+    "stepDown": "{name} runter",
+    "stepUp": "{name} hoch",
+    "copyFailed": "Kopieren fehlgeschlagen: {message}",
+    "err": {
+      "band": "Bandgrenzen brauchen eine Kappe oder einen zufälligen Himmel.",
+      "terms": "Ein Term nach dem anderen braucht eine lesbare Summe.",
+      "one": "Das ergibt nur ein Bild."
+    },
+    "startFrom": "Beginnen mit",
+    "startingPoint": "Ein Ausgangspunkt…",
+    "editingStep": "Schritt {n} wird bearbeitet",
+    "editingStart": "Der Anfang wird bearbeitet",
+    "function": "Funktion",
+    "atChar": "{error} (bei Zeichen {pos})",
+    "readsAs": "Gelesen als",
+    "sumNote": "Y(ℓ,m) folgt der Form unten; Y_ℓ^m ist komplex; Y_{ℓ,m} und Namen wie p_x, d_{xy}, d_z2 sind reell. Koeffizienten können i, sqrt und pi verwenden.",
+    "form": "Form",
+    "complex": "Komplex Yₗᵐ",
+    "real": "Reell (Orbitale)",
+    "radius": "Radius α",
+    "seed": "Seed {seed}",
+    "newDraw": "Neu ziehen",
+    "show": "Zeigen",
+    "viewLabel": "Ansicht",
+    "amplitude": "Amplitude ε",
+    "plate": "Plattkarte",
+    "eastLeft": "Die Länge wächst nach links, wie am Himmel",
+    "upTo": "Bis ℓ =",
+    "eachAs": "Jede als",
+    "aSphere": "Eine Kugel",
+    "motionLabel": "Bewegung",
+    "speed": "Tempo",
+    "nodes": "Knotenlinien (Kugel, Form, Karte)",
+    "axes": "Achsen",
+    "key": "Farblegende",
+    "label": "Beschriftung",
+    "formula": "Name und Formel",
+    "colors": "Farben",
+    "dark": "Für dunkle Folie",
+    "light": "Für helle Folie",
+    "conventions": "Konventionen",
+    "cs": "Condon-Shortley-Phase (−1)<sup>m</sup>",
+    "convNote": "θ wird von +z und φ von +x gemessen. Diese ändern die Formeln und das Gewicht jedes Terms in einer Summe; eine einzelne Kugelflächenfunktion wird in jedem Fall passend skaliert gezeichnet. Reelle Kugelflächenfunktionen behalten die positive Keule von p_x auf +x, unabhängig von der Phase.",
+    "normalized": ": normiert.",
+    "capNote": "{count} Terme. Die Wellen am Rand sind das Gibbs-Phänomen: Sie werden mit wachsendem ℓ schmaler, behalten aber ihre Höhe.",
+    "skyNote": "Gaußsche a_ℓm mit Cℓ ∝ ℓ^−{slope}, 2 ≤ ℓ ≤ {lmax}. Ein höheres ℓ max fügt Details hinzu, ohne das Vorhandene zu verschieben.",
+    "tableNoteReal": "Jede reelle Kugelflächenfunktion mit ℓ ≤ {max}: {count} Bilder.",
+    "tableNoteComplex": "Jede komplexe Kugelflächenfunktion mit ℓ ≤ {max}: {count} Bilder.",
+    "copyPython": "Python kopieren",
+    "copyTex": "TeX kopieren",
+    "stepAngle": "Winkel von Schritt {n}",
+    "startAngle": "Startwinkel",
+    "keepTitle": "Mit dem Winkel beginnen, auf den es gerade gedreht ist",
+    "keepFirst": "Dreh es zuerst auf der Arbeitsfläche",
+    "keep": "Diese Ansicht behalten",
+    "resetView": "Ansicht zurücksetzen",
+    "steps": "Schritte",
+    "step": "Schritt {n}",
+    "startTitle": "Das Bild beim Öffnen der Folie",
+    "start": "Anfang",
+    "captionPlaceholder": "Beschriftung für diesen Schritt",
+    "addStepTitle": "Ein neuer Schritt nach diesem, mit demselben Bild",
+    "addStep": "Schritt hinzufügen",
+    "earlier": "Früher",
+    "later": "Später",
+    "removeStep": "Diesen Schritt entfernen",
+    "wrote": {
+      "one": "Anfang und {count} Schritt geschrieben.",
+      "other": "Anfang und {count} Schritte geschrieben."
+    },
+    "buildUp": "Aufbauen…",
+    "firstStep": "Erster Schritt bei Folienschritt",
+    "dragNote": "Zieh es, um es zu drehen, auf der Arbeitsfläche, sobald es ausgewählt ist, und beim Präsentieren. Von Schritt zu Schritt geht es fließend ins nächste Bild über."
+  },
+  "periodic": {
+    "show": {
+      "all": "Das ganze Periodensystem",
+      "periods-1-4": "Perioden 1–4",
+      "main-group": "Hauptgruppen (s- und p-Block)",
+      "periods-1-3": "Perioden 1–3, Hauptgruppen",
+      "element": "Karte eines Elements"
+    },
+    "card": {
+      "gap": "In der Lücke über den Übergangsmetallen",
+      "side": "Neben dem Periodensystem"
+    },
+    "colorBy": {
+      "category": "Kategorie",
+      "block": "Block (s, p, d, f)",
+      "state": "Aggregatzustand bei 298 K"
+    },
+    "tileText": {
+      "auto": "Name (bei einer Heatmap der Wert)",
+      "mass": "Atommasse",
+      "valence": "Valenzelektronen",
+      "none": "Nichts"
+    },
+    "view": {
+      "boxes": "Kästchenschreibweise",
+      "shells": "Bohrsche Schalen",
+      "clouds": "Orbitalwolken",
+      "none": "Nicht gezeigt"
+    },
+    "group3": {
+      "gap": "Sc, Y, dann 57–71 und 89–103",
+      "la": "Sc, Y, La, Ac",
+      "lu": "Sc, Y, Lu, Lr (IUPAC 2021)"
+    },
+    "hl": {
+      "none": "Nichts",
+      "group": "Gruppen",
+      "period": "Perioden",
+      "block": "Ein Block",
+      "category": "Eine Kategorie",
+      "state": "Ein Aggregatzustand",
+      "z": "Elemente"
+    },
+    "asAtRest": "Wie im Ruhezustand",
+    "heatMap": "Heatmap",
+    "elementPlaceholder": "Fe oder 26",
+    "elementTitle": "Ein Symbol oder eine Ordnungszahl",
+    "blockOption": "{block}-Block",
+    "symbolsTitle": "Symbole oder Ordnungszahlen, durch Kommas getrennt",
+    "groupsTitle": "Gruppen 1–18, durch Kommas getrennt",
+    "periodsTitle": "Perioden 1–7, durch Kommas getrennt",
+    "step": "Schritt {n}",
+    "slideStep": "· Folienschritt {n}",
+    "earlier": "Früher",
+    "later": "Später",
+    "removeStep": "Diesen Schritt entfernen",
+    "highlight": "Hervorheben",
+    "pinTitle": "Das Element, das die Karte in diesem Schritt zeigt und festhält",
+    "pin": "Fixieren",
+    "trendArrows": "Trendpfeile",
+    "colorByLabel": "Farbe nach",
+    "showLabel": "Zeigen",
+    "cardTitle": "Die Lücke gibt es nur im ganzen Periodensystem und in den Perioden 1–4; sonst steht die Karte daneben",
+    "cardLabel": "Karte",
+    "restTitle": "Was die Karte zeigt, bis jemand auf eine Kachel zeigt, und im PDF",
+    "rest": "Karte zeigt im Ruhezustand",
+    "doubleClick": "Oder doppelklicke auf eine Kachel auf der Arbeitsfläche.",
+    "electronsAs": "Elektronen als",
+    "tilesShow": "Kacheln zeigen",
+    "group3Title": "Welche Elemente unter Scandium und Yttrium stehen",
+    "group3Label": "Gruppe 3",
+    "colors": "Farben",
+    "dark": "Für dunkle Folie",
+    "light": "Für helle Folie",
+    "showCore": "Rumpfelektronen zeigen",
+    "labels": "Gruppen- und Periodennummern",
+    "legend": "Legende",
+    "source": "„Daten: PubChem“ auf der Karte",
+    "highlightRest": "Hervorhebung im Ruhezustand",
+    "arrowsTitle": "Pfeile oben und an der Seite, in der Richtung, in der die Eigenschaft wächst",
+    "arrowsRest": "Trendpfeile im Ruhezustand",
+    "steps": "Schritte",
+    "addStep": "Schritt hinzufügen",
+    "firstStep": "Erster Schritt bei Folienschritt",
+    "note": "Beim Präsentieren zeigt das Zeigen auf eine Kachel sie in der Karte, ein Klick fixiert sie; {key} löst sie. Die Arbeitsfläche zeigt es, sobald es ausgewählt ist."
+  },
+  "equation": {
+    "style": {
+      "callout": "Hinweis",
+      "brace": "Klammer",
+      "sentence": "Satz"
+    },
+    "anyColor": "Beliebige Farbe",
+    "badName": "Der Name eines Terms kann Buchstaben, Ziffern, - und _ enthalten und beginnt mit einem Buchstaben: „{name}“ tut das nicht.",
+    "cantWrap": "Dieser Teil kann allein kein Term sein. Klick ihn erneut an, um mehr drumherum auszuwählen.",
+    "selectWords": "Wähle zuerst einige Wörter im Satz aus, dann klick den Term an, den sie beschreiben.",
+    "untitled": "Term ohne Titel",
+    "before": "Vorher",
+    "allTerms": "Alle Terme",
+    "title": "Interaktive Formel",
+    "howTo": "Anleitung",
+    "equation": "Formel",
+    "syntax": "Terme werden als <code>{syntax}</code> geschrieben. Wer einen Teil des Quelltexts auswählt, wählt ihn auch in der Zeichnung aus.",
+    "terms": "Terme",
+    "termsCount": "Terme ({count})",
+    "noTerms": "Noch keine Terme. Klick rechts einen Teil der Formel an, dann klick auf <b>Term erstellen</b>.",
+    "colorOf": "Farbe von {name}",
+    "stepTitle": "Der Schritt der Folie, bei dem er gefärbt wird",
+    "labelPlaceholder": "Beschriftung, etwa Likelihood",
+    "label": "Beschriftung",
+    "notePlaceholder": "Was er bedeutet (mit der Beschriftung gezeigt)",
+    "explanation": "Erklärung",
+    "earlier": "Früher",
+    "moveEarlier": "Nach vorne",
+    "later": "Später",
+    "moveLater": "Nach hinten",
+    "removeTitle": "Term entfernen (die Mathe bleibt)",
+    "removeTerm": "Term entfernen",
+    "labels": "Beschriftungen",
+    "labelStyle": "Beschriftungsstil",
+    "calloutHint": "Ein Kasten um den Term, mit einer Linie zu Beschriftung und Erklärung.",
+    "braceHint": "Eine Klammer unter (oder über) dem Term, mit Beschriftung und Erklärung.",
+    "sentenceHint": "Ein Satz unter der Formel, seine Satzteile in den Farben der Terme, die sie beschreiben.",
+    "sentencePlaceholder": "Beschreib die Formel in Worten",
+    "linkTo": "Ausgewählte Wörter verknüpfen mit:",
+    "linkSyntax": "Ein verknüpfter Satzteil wird <code>{syntax}</code> geschrieben.",
+    "presenting": "Präsentieren",
+    "howShown": "Wie Terme gezeigt werden",
+    "steps": "Ein Term pro Schritt färben (→ oder Klick)",
+    "hover": "Einen Term färben, solange der Zeiger darüber ist",
+    "both": "Beides",
+    "firstAt": "Erster Term bei Schritt",
+    "firstAtTitle": "Der Schritt der Folie (ihre Fragmente zählen mit)",
+    "showAll": "Mit einem Schritt enden, der alle Terme färbt",
+    "keepTinted": "Frühere Terme leicht gefärbt lassen",
+    "box": "Kasten",
+    "boxNote": "Beschriftungen können über den Kasten hinausreichen; die gestrichelte Linie in der Vorschau ist sein Rand.",
+    "mode": "Modus",
+    "selectTerms": "Terme auswählen",
+    "selectHint": "Klick einen Teil der Formel an, um ihn auszuwählen. Klick erneut, um mehr drumherum auszuwählen, oder zieh über Teile.",
+    "hoverHint": "Zeig auf einen Term, um den Hover auszuprobieren.",
+    "termCount": {
+      "one": "{count} Term. Wähle einen weiteren Teil, um einen hinzuzufügen, oder klick einen Term an, um ihn zu bearbeiten.",
+      "other": "{count} Terme. Wähle einen weiteren Teil, um einen hinzuzufügen, oder klick einen Term an, um ihn zu bearbeiten."
+    },
+    "nothing": "Nichts ausgewählt.",
+    "isTerm": "ist ein Term. Bearbeite ihn links.",
+    "selected": "Ausgewählt",
+    "makeTerm": "Term erstellen",
+    "step": "Schritt",
+    "palette": {
+      "cat": {
+        "greek": "Griechisch",
+        "operators": "Operatoren",
+        "relations": "Relationen",
+        "arrows": "Pfeile",
+        "functions": "Funktionen",
+        "accents": "Akzente",
+        "structures": "Strukturen",
+        "misc": "Sonstiges"
+      },
+      "desc": {
+        "fraction": "Bruch",
+        "sqrt": "Quadratwurzel",
+        "nthRoot": "n-te Wurzel",
+        "superscript": "Hochgestellt",
+        "subscript": "Tiefgestellt",
+        "sum": "Summe",
+        "integral": "Integral",
+        "product": "Produkt",
+        "parentheses": "Runde Klammern",
+        "brackets": "Eckige Klammern",
+        "braces": "Geschweifte Klammern",
+        "abs": "Betrag",
+        "matrix": "Matrix",
+        "cases": "Fallunterscheidung",
+        "dotsCenter": "Punkte (Mitte)",
+        "dotsVertical": "Punkte (vertikal)",
+        "text": "Text in Mathe"
+      },
+      "titled": "{desc}: {latex}"
+    }
+  },
+  "mathGrid": {
+    "preset": {
+      "cartesian": "Kartesisch",
+      "polar": "Polar",
+      "waveMesh": "Wellennetz",
+      "logPolar": "Log-polar",
+      "perspective": "Perspektive",
+      "gravityWell": "Potentialtopf",
+      "saddle": "Sattel",
+      "spiral": "Spirale",
+      "diamond": "Raute",
+      "sinusoidal": "Sinusförmig"
+    },
+    "invalid": "Ungültiger Ausdruck",
+    "noPoints": "Keine gültigen Punkte",
+    "title": "Formelraster",
+    "presets": "Vorgaben",
+    "min": "{v} min",
+    "max": "{v} max",
+    "lines": "{v}-Linien",
+    "showLines": "{v}-Linien",
+    "bg": "Hintergrund",
+    "dark": "Dunkel",
+    "slate": "Schiefer",
+    "white": "Weiß",
+    "black": "Schwarz",
+    "available": "Verfügbar: {list}",
+    "enterValid": "Gib gültige Ausdrücke ein"
+  },
+  "imageViewer": {
+    "modeNote": {
+      "zoom": "Ein Bild zum Hineinzoomen und Umherbewegen.",
+      "slider": "Beide an derselben Stelle, mit einem Trenner zum Ziehen dazwischen.",
+      "fade": "Das zweite blendet über das erste ein.",
+      "side": "Nebeneinander, gemeinsam gezoomt und bewegt."
+    },
+    "mode": {
+      "zoom": "Zoom",
+      "slider": "Schieberegler",
+      "fade": "Überblenden",
+      "side": "Nebeneinander"
+    },
+    "loadFailed": "Dieses Bild konnte nicht geladen werden.",
+    "uploadFailed": "Das Bild konnte nicht hochgeladen werden: {message}",
+    "needHttps": "Eine Adresse beginnt mit https://.",
+    "discard": "Deine Änderungen an diesem Bildbetrachter verwerfen?",
+    "first": "Erstes Bild",
+    "second": "Zweites Bild",
+    "sizePx": "{w} × {h} px",
+    "sizeUnknown": "Größe unbekannt",
+    "tiles": ", IIIF, in Kacheln",
+    "removeSecond": "Zweites Bild entfernen",
+    "replace": "Ersetzen…",
+    "upload": "Hochladen…",
+    "address": "Adresse von {name}",
+    "addressPlaceholder": "oder eine Bild- oder IIIF-Adresse",
+    "use": "Verwenden",
+    "labelOf": "Beschriftung von {name}",
+    "labelBefore": "Beschriftung darauf, etwa Vorher",
+    "labelAfter": "Beschriftung darauf, etwa Nachher",
+    "altOf": "Alternativtext von {name}",
+    "altPlaceholder": "Alternativtext: was es zeigt",
+    "title": "Bildbetrachter",
+    "previewHint": "{next} oder {space} geht zum nächsten Schritt, {back} zurück, {esc} zurück zum Bearbeiten.",
+    "editHint": "Scrollen zum Zoomen, ziehen zum Verschieben, Doppelklick zum Hineinzoomen.",
+    "startHint": "Beginne mit einem Bild: Lade eines hoch oder füge seine Adresse ein.",
+    "backToEditing": "Zurück zum Bearbeiten",
+    "previewSteps": "Schritte-Vorschau",
+    "howTo": "Anleitung",
+    "prevStep": "Vorheriger Schritt",
+    "nextStep": "Nächster Schritt",
+    "stepOf": "Schritt {n} von {total}",
+    "noSteps": "Noch keine Schritte. Füge rechts Ansichten hinzu.",
+    "compare": "Vergleichen",
+    "direction": "Richtung",
+    "leftRight": "Links und rechts",
+    "topBottom": "Oben und unten",
+    "lineUp": "Zweites am ersten ausrichten",
+    "alignRight": "Rechts, %",
+    "alignDown": "Unten, %",
+    "alignSize": "Größe, %",
+    "startsAt": "Beginnt bei",
+    "useView": "Diese Ansicht verwenden",
+    "goThere": "Dorthin ({zoom})",
+    "goThereTitle": "Dorthin",
+    "views": "Ansichten in Schritten",
+    "viewsHint": "Jeder Klick auf der Folie fliegt zur nächsten Ansicht. Bring das Bild an die gewünschte Stelle (jetzt {zoom}), dann füge sie hinzu.",
+    "setNowTitle": "Auf die aktuelle Ansicht setzen",
+    "setNow": "Ansicht {n} auf die aktuelle Ansicht setzen",
+    "moveUp": "Ansicht {n} nach oben",
+    "moveDown": "Ansicht {n} nach unten",
+    "deleteView": "Ansicht {n} löschen",
+    "caption": "Beschriftung von Ansicht {n}",
+    "captionPlaceholder": "Beschriftung (optional)",
+    "addView": "Diese Ansicht hinzufügen",
+    "firstAt": "Erste bei Folienschritt",
+    "presenting": "Präsentieren",
+    "controls": "Zoom-Buttons",
+    "minimap": "Eine kleine Karte beim Hineinzoomen",
+    "zoomsTo": "Zoomt hinein bis",
+    "maxSharp": "So weit es scharf ist (mindestens 8×)",
+    "background": "Hintergrund",
+    "backgroundColor": "Hintergrundfarbe"
+  },
+  "music": {
+    "syntax": [
+      "Ein Titel und wer ihn geschrieben hat",
+      "Die Taktart (C ist 4/4, C| alla breve)",
+      "Die Länge einer einfachen Note: hier eine Achtel",
+      "Das Tempo, zum Abspielen (auch Q:\"Allegro\" 1/4=120)",
+      "Die Tonart, zuletzt im Kopf; bass, alto oder tenor ergänzen für einen Schlüssel",
+      "Noten ab dem mittleren C aufwärts; C, ist tiefer und c' höher",
+      "Kreuz, B, Auflösungszeichen",
+      "Doppelt, halb, anderthalb; A punktiert, dann B kurz",
+      "Pausen; Z pausiert den ganzen Takt",
+      "Ein Akkord aus Noten; ein Akkordsymbol darüber",
+      "Ein Haltebogen, ein Bindebogen, eine Triole",
+      "Taktstriche, Wiederholungen und Volten",
+      "Staccato, Akzent, Fermate (auch Tenuto, Triller)",
+      "Dynamik und Crescendo-Gabeln (!>(! für Diminuendo)",
+      "Liedtext, eine Silbe pro Note, unter der Zeile darüber",
+      "Ein eigenes Notensystem; [V:RH] am Zeilenanfang schreibt hinein"
+    ],
+    "discard": "Deine Änderungen an diesen Noten verwerfen?",
+    "replaceTemplate": "Diese Noten durch die Vorlage ersetzen?",
+    "copyFailed": "Kopieren fehlgeschlagen: {message}",
+    "previewHint": "{next} oder {space} geht zum nächsten Schritt, {back} zurück, {esc} zurück zum Bearbeiten.",
+    "measures": {
+      "one": "{count} Takt",
+      "other": "{count} Takte"
+    },
+    "onStaves": "{measures} auf {staves} Notensystemen",
+    "hint": "{measures}. ABC-Notation: Ein Stück aus einer ABC-Sammlung lässt sich unverändert einfügen.",
+    "title": "Notensatz",
+    "templateLabel": "Mit einer Vorlage beginnen",
+    "startFrom": "Beginnen mit…",
+    "stop": "Stopp",
+    "play": "Abspielen",
+    "backToEditing": "Zurück zum Bearbeiten",
+    "previewBuild": "Aufbau-Vorschau",
+    "howTo": "Anleitung",
+    "abc": "ABC-Notation",
+    "syntaxTitle": "Syntax",
+    "syntaxNote": "Ohne Leerzeichen zusammengeschriebene Noten werden mit Balken verbunden. Jede Musikzeile ist eine Zeile der Partitur. Vorschlagsnoten werden gelesen und weggelassen.",
+    "prevStep": "Vorheriger Schritt",
+    "nextStep": "Nächster Schritt",
+    "stepOf": "Schritt {n} von {total}",
+    "atOnce": "Alles erscheint auf einmal. Wähle rechts, wie es sich aufbaut.",
+    "colors": "Farben",
+    "dark": "Für dunkle Folie",
+    "light": "Für helle Folie",
+    "played": "Gespielte Noten leuchten orange auf.",
+    "noteNames": "Notennamen",
+    "justNotes": "Nur die Noten.",
+    "namesHint": "Unter jeder Note, mit Kreuz oder B, zum Notenlesenlernen.",
+    "steps": "Schritte",
+    "build": "Aufbau",
+    "allAtOnce": "Alles auf einmal",
+    "byMeasure": "Nach Takt",
+    "byLine": "Nach Zeile",
+    "wholeScore": "Die ganze Partitur ist zu sehen, wenn sich die Folie öffnet.",
+    "stepsMeasure": {
+      "one": "{count} Schritt: Jeder Takt erscheint per Klick, in allen Notensystemen zugleich.",
+      "other": "{count} Schritte: Jeder Takt erscheint per Klick, in allen Notensystemen zugleich."
+    },
+    "stepsLine": {
+      "one": "{count} Schritt: Jede Zeile erscheint per Klick, in allen Notensystemen zugleich.",
+      "other": "{count} Schritte: Jede Zeile erscheint per Klick, in allen Notensystemen zugleich."
+    },
+    "dimPast": "Frühere Schritte verblassen",
+    "presenting": "Präsentieren",
+    "player": "Ein Abspielknopf an der Partitur",
+    "playerHint": "Klick ihn beim Präsentieren an, um die Partitur in ihrem Tempo (Q:) zu hören, wobei jede gespielte Note aufleuchtet. Wiederholungen und Volten werden wie notiert gespielt.",
+    "copy": "Kopieren",
+    "copyHint": "ABC öffnet sich in MuseScore (mit seinem ABC-Import), EasyABC und abcjs."
+  },
+  "poll": {
+    "title": "Titel",
+    "market": "Markt",
+    "question": "Frage",
+    "answerWith": "Antworten mit",
+    "kind": {
+      "choice": "Optionen zur Auswahl",
+      "number": "Einer Zahl",
+      "rating": "Einer Bewertung",
+      "words": "Wörtern (eine Wortwolke)",
+      "qa": "Fragen (Fragen & Antworten)",
+      "market": "Einem Marktspiel"
+    },
+    "scale": "Skala",
+    "range": "{min} bis {max}",
+    "lowEnd": "Unteres Ende",
+    "lowPlaceholder": "Gar nicht",
+    "highEnd": "Oberes Ende",
+    "highPlaceholder": "Sehr",
+    "wordsEach": "Wörter, die jede Person senden kann",
+    "approveWords": "Wörter vor dem Anzeigen freigeben",
+    "reviewNote": "Beim Live-Präsentieren öffnet <b>Prüfen</b> in der roten LIVE-Leiste eine Seite, die nur du siehst, auf diesem Computer oder deinem Handy.",
+    "approveQuestions": "Fragen vor dem Anzeigen freigeben",
+    "qaNote": "Mit Fragen & Antworten auf irgendeiner Folie können Handys während des Live-Präsentierens jederzeit Fragen stellen und für Fragen stimmen; diese Folie zeigt die mit den meisten Stimmen. Gib sie mit <b>Prüfen</b> in der roten LIVE-Leiste frei. Es gilt nur eine Fragerunde: die erste der Präsentation.",
+    "lowestValue": "Kleinster Wert",
+    "highestValue": "Größter Wert",
+    "before": "Davor",
+    "beforeNumber": "Vor der Zahl",
+    "after": "Danach",
+    "afterNumber": "Nach der Zahl",
+    "marketNote": "Jedes Handy wird Käufer oder Verkäufer mit einem privaten Wert bzw. privaten Kosten in diesem Bereich und sendet den Preis, zu dem es handelt. Für eine weitere Runde dupliziere die Folie.",
+    "lowest": "Niedrigster",
+    "highest": "Höchster",
+    "correctQuiz": "Richtige Antwort (macht es zum Quiz)",
+    "correctAnswer": "Richtige Antwort",
+    "outside": "Die richtige Antwort liegt außerhalb des Bereichs und wird daher nicht verwendet.",
+    "graphTitle": "Eine neue Folie nach dieser, mit den Antworten sortiert in einem Graphen",
+    "graph": "Graph der Antworten hinzufügen",
+    "answers": "Antworten",
+    "correct": "Richtig",
+    "answer": "Antwort {letter}",
+    "removeAnswer": "Antwort {letter} entfernen",
+    "isCorrect": "Antwort {letter} ist richtig",
+    "goesTo": "Antwort {letter} führt zu",
+    "nowhere": "Nirgendwohin",
+    "deletedSlide": "Eine gelöschte Folie",
+    "addAnswer": "Antwort hinzufügen",
+    "branching": "Antworten wählen die nächste Folie",
+    "multiple": "Mehrfachauswahl erlauben",
+    "showVotes": "Stimmen zeigen",
+    "live": "Sobald sie eingehen",
+    "closed": "Wenn die Abstimmung endet",
+    "textSize": "Textgröße",
+    "firstStep": "Erster Schritt",
+    "closesAt": "Endet bei Schritt",
+    "liveMarket": "Beim <b>Live-Präsentieren</b> (Cloud-Version) antwortet das Publikum auf dem Handy. Klick {step} schließt den Markt und zeigt den Preis; Klick {next} zeigt die wahren Werte und Kosten. Eine Folie stellt nur ihre erste Umfrage.",
+    "liveGoTo": "Beim <b>Live-Präsentieren</b> (Cloud-Version) antwortet das Publikum auf dem Handy. Klick {step} beendet die Abstimmung und Klick {next} geht zur Folie der Gewinnerantwort. Auf jede andere Weise präsentiert, führt ein Klick auf eine Antwort zu ihrer Folie. Eine Folie stellt nur ihre erste Umfrage.",
+    "liveQuiz": "Beim <b>Live-Präsentieren</b> (Cloud-Version) antwortet das Publikum auf dem Handy. Klick {step} beendet die Abstimmung und Klick {next} zeigt die Antwort. Auf jede andere Weise präsentiert, zeigt Klick {step} sie. Eine Folie stellt nur ihre erste Umfrage.",
+    "livePlain": "Beim <b>Live-Präsentieren</b> (Cloud-Version) antwortet das Publikum auf dem Handy. Klick {step} beendet die Abstimmung. Auf jede andere Weise präsentiert, zeigt die Folie die Frage und wie man antwortet. Eine Folie stellt nur ihre erste Umfrage.",
+    "results": {
+      "answers": {
+        "one": "{count} Antwort",
+        "other": "{count} Antworten"
+      },
+      "correctAnswer": "Richtige Antwort",
+      "notReviewed": "nicht geprüft",
+      "status": {
+        "answered": "beantwortet",
+        "hidden": "ausgeblendet"
+      },
+      "noAnswers": "Keine Antworten.",
+      "trades": {
+        "one": "{count} Abschluss",
+        "other": "{count} Abschlüsse"
+      },
+      "market": "{buyers} Käufer und {sellers} Verkäufer · {trades}",
+      "marketAt": "{buyers} Käufer und {sellers} Verkäufer · {trades} zu <b>{price}</b>",
+      "equilibrium": "Mit ihren wahren Werten und Kosten: {trades} zu {price}",
+      "efficiency": " · der Markt erzielte {percent} % der möglichen Gewinne",
+      "number": "Median <b>{median}</b> · Mittelwert {mean} · von {lowest} bis {highest}",
+      "numberAnswer": " · richtige Antwort {answer}",
+      "rating": "Mittelwert <b>{mean}</b> von {low} bis {high}",
+      "withLabel": "{value} ({label})",
+      "answer": "Antwort {letter}",
+      "title": "Umfrageergebnisse",
+      "lead": "Was dein Publikum beim Live-Präsentieren geantwortet hat. Sitzungen und ihre Antworten werden 30 Tage nach ihrem Beginn gelöscht. Antworten sind anonym.",
+      "reading": "Ergebnisse werden gelesen…",
+      "none": "In den letzten 30 Tagen hat keine Live-Sitzung dieser Präsentation eine Umfrage gestellt.",
+      "sessions": "Sitzungen",
+      "running": "{when} · läuft",
+      "polls": {
+        "one": "<b>{count}</b> Umfrage · {answers}",
+        "other": "<b>{count}</b> Umfragen · {answers}"
+      },
+      "questions": {
+        "one": "{count} Frage von {people}",
+        "other": "{count} Fragen von {people}"
+      },
+      "people": {
+        "one": "{count} Person",
+        "other": "{count} Personen"
+      },
+      "orders": {
+        "one": "{count} Order",
+        "other": "{count} Orders"
+      },
+      "downloadCsv": "CSV herunterladen"
+    }
+  },
+  "bibliography": {
+    "noEntries": "Keine gültigen BibTeX-Einträge gefunden",
+    "allDuplicates": {
+      "one": "Dieser Eintrag ist schon in deiner Bibliothek (gleicher Schlüssel, DOI oder Titel und Jahr)",
+      "other": "Alle {count} Einträge sind schon in deiner Bibliothek (gleicher Schlüssel, DOI oder Titel und Jahr)"
+    },
+    "parseFailed": "BibTeX konnte nicht gelesen werden: {message}",
+    "zoteroInvalid": "Gespeicherte Zugangsdaten ungültig: {message}",
+    "zoteroNeed": "Gib deine Zotero-User-ID und deinen API-Schlüssel ein",
+    "zoteroFailed": "Verbindung fehlgeschlagen: {message}",
+    "searchFailed": "Suche fehlgeschlagen: {message}",
+    "title": "Literatur",
+    "citedCount": "{cited} von {total} zitiert",
+    "tab": {
+      "library": "Bibliothek",
+      "import": "BibTeX importieren",
+      "zotero": "Zotero",
+      "settings": "Einstellungen"
+    },
+    "added": {
+      "one": "{count} Eintrag hinzugefügt.",
+      "other": "{count} Einträge hinzugefügt."
+    },
+    "skipped": "{count} übersprungen, schon in deiner Bibliothek: {list}{more}.",
+    "skippedItem": "„{title}“",
+    "skippedAs": "„{title}“ (als {key})",
+    "andMore": " und {count} weitere",
+    "dismiss": "Schließen",
+    "searchPlaceholder": "Titel, Autor, Jahr, Schlüssel suchen...",
+    "searchLabel": "Bibliothek durchsuchen",
+    "matchCount": "{count} von {total}",
+    "duplicates": {
+      "one": "{count} Duplikat",
+      "other": "{count} Duplikate"
+    },
+    "duplicatesNote": "Dasselbe Paper ist mehrmals in der Bibliothek und kann daher doppelt in der Literatur erscheinen. Entferne die unten markierten Kopien.",
+    "noMatch": "Keine Einträge passen zu „{query}“",
+    "empty": "Noch keine Literatureinträge",
+    "emptyHint": "Importiere eine .bib-Datei oder verbinde Zotero, um Quellen hinzuzufügen",
+    "cited": "In dieser Präsentation zitiert",
+    "notCited": "Noch nicht zitiert — bekommt keine Nummer und erscheint nicht auf der Literaturfolie",
+    "untitled": "Ohne Titel",
+    "duplicateTitle": "Gleiche DOI oder gleicher Titel und Jahr: Entferne diese Kopie, damit das Paper einmal in der Literatur steht",
+    "duplicateOf": "Duplikat von {key}",
+    "citeTitle": "Zitat an der Cursorposition einfügen",
+    "cite": "Zitieren",
+    "clearToReorder": "Leere die Suche, um umzusortieren",
+    "removeEntry": "{key} entfernen",
+    "footer": "Nur zitierte Einträge werden nummeriert und auf der automatisch erstellten Folie „Literatur“ aufgeführt. Die Pfeile ordnen die Bibliothek selbst — die Nummerierung folgt der <b>{order}</b>, festgelegt unter Einstellungen.",
+    "orderAlphabetical": "alphabetischen Reihenfolge",
+    "orderPresentation": "Reihenfolge in der Präsentation",
+    "citationStyle": "Zitierstil",
+    "numbered": "Nummeriert — [1], [2], [3]",
+    "authorYear": "Autor & Jahr — (Smith et al., 2020)",
+    "indexOrder": "Reihenfolge der Nummern",
+    "presentation": "Reihenfolge in der Präsentation",
+    "presentationHelp": "Nummeriert in der Reihenfolge des ersten Zitats, Folie für Folie und innerhalb einer Folie von oben nach unten.",
+    "alphabetical": "Alphabetische Reihenfolge",
+    "alphabeticalHelp": "Nummeriert nach Erstautor, dann Jahr, dann Titel.",
+    "index": "Verzeichnis · {cited} von {total} in der Bibliothek zitiert",
+    "nothingCited": "Noch ist nichts zitiert, daher ist nichts nummeriert und es wird keine Literaturfolie erstellt. Zitiere einen Eintrag aus dem Tab Bibliothek, um ihm eine Nummer zu geben.",
+    "stale": {
+      "one": "{count} Marker in deinen Folien zeigt noch eine ältere Nummer.",
+      "other": "{count} Marker in deinen Folien zeigen noch eine ältere Nummer."
+    },
+    "unlinked": {
+      "one": "{count} Marker wurde geschrieben, bevor Marker ihren Eintrag mitführten, und kann daher dem Verzeichnis nicht folgen.",
+      "other": "{count} Marker wurden geschrieben, bevor Marker ihren Eintrag mitführten, und können daher dem Verzeichnis nicht folgen."
+    },
+    "renumberNote": "Präsentieren und Exportieren nutzen immer das Verzeichnis oben; dies schreibt das in den Folien Gespeicherte passend um.",
+    "linkRenumber": "Marker verknüpfen und neu nummerieren",
+    "renumber": "Marker neu nummerieren",
+    "uploadBib": ".bib-Datei hochladen",
+    "pastePlaceholder": "BibTeX-Einträge hier einfügen...",
+    "importEntries": "Einträge importieren",
+    "zoteroIntro": "Verbinde deine Zotero-Bibliothek. Unter <link>zotero.org/settings/keys</link> findest du deine numerische User-ID und kannst einen API-Schlüssel erstellen.",
+    "userId": "User-ID",
+    "userIdHint": "(numerisch, nicht der Benutzername)",
+    "userIdPlaceholder": "z. B. 12345678 (von zotero.org/settings/keys)",
+    "apiKey": "API-Schlüssel",
+    "apiKeyPlaceholder": "Gib deinen Zotero-API-Schlüssel ein",
+    "connecting": "Wird verbunden...",
+    "connect": "Mit Zotero verbinden",
+    "zoteroSearchPlaceholder": "Titel, Autor, Jahr suchen...",
+    "allCollections": "Alle Sammlungen",
+    "loading": "Wird geladen...",
+    "itemsFound": {
+      "one": "{count} Eintrag gefunden",
+      "other": "{count} Einträge gefunden"
+    },
+    "importAll": "Alle sichtbaren importieren",
+    "alreadyAs": "Schon in deiner Bibliothek als {key}",
+    "import": "Importieren",
+    "added2": "Hinzugefügt",
+    "inLibrary": "In der Bibliothek",
+    "page": "{from}–{to} von {total}",
+    "disconnect": "Zotero trennen"
+  },
+  "anime": {
+    "template": {
+      "scatterDots": {
+        "name": "Streupunkte",
+        "desc": "Punkte streuen von der Mitte aus und formen dann ein Muster"
+      },
+      "staggerGrid": {
+        "name": "Versetztes Raster",
+        "desc": "Raster aus Quadraten mit wellenartig versetzter Animation"
+      },
+      "morphPath": {
+        "name": "Pfad-Morph",
+        "desc": "Ein SVG-Pfad verwandelt sich zwischen zwei Formen"
+      },
+      "orbit": {
+        "name": "Orbit",
+        "desc": "Elemente kreisen um einen Mittelpunkt"
+      },
+      "waveBars": {
+        "name": "Wellenbalken",
+        "desc": "Senkrechte Balken bewegen sich in einer Sinuswelle"
+      },
+      "particleBurst": {
+        "name": "Partikelexplosion",
+        "desc": "Partikel explodieren nach außen und verblassen"
+      },
+      "textScramble": {
+        "name": "Textwirbel",
+        "desc": "Zeichen wirbeln durcheinander und werden dann zu Text"
+      },
+      "breathing": {
+        "name": "Atmen",
+        "desc": "Konzentrische Ringe pulsieren im Atemrhythmus"
+      },
+      "cascadeLines": {
+        "name": "Linienkaskade",
+        "desc": "Waagerechte Linien zeichnen sich zeitversetzt"
+      },
+      "springGrid": {
+        "name": "Federraster",
+        "desc": "Raster mit elastischer Federphysik beim Hover"
+      },
+      "pendulum": {
+        "name": "Pendel",
+        "desc": "Schwingendes Pendel mit Spur"
+      },
+      "fireworks": {
+        "name": "Feuerwerk",
+        "desc": "Ausbrüche bunter Partikel wie ein Feuerwerk"
+      },
+      "custom": {
+        "name": "Eigener Code",
+        "desc": "Schreib deine eigene anime.js-Animation von Grund auf"
+      }
+    },
+    "title": "Anime.js-Animation",
+    "preview": "Anime.js-Vorschau",
+    "customLabel": "Eigener HTML- + anime.js-Code",
+    "refresh": "Vorschau aktualisieren",
+    "color1": "Farbe 1",
+    "color2": "Farbe 2",
+    "count": "Anzahl",
+    "duration": "Dauer (s)",
+    "bg": "Hintergrund",
+    "dark": "Dunkel",
+    "slate": "Schiefer",
+    "black": "Schwarz",
+    "white": "Weiß",
+    "editAsCodeTitle": "Den Code dieser Vorlage zum manuellen Bearbeiten in den eigenen Editor kopieren",
+    "editAsCode": "Als Code bearbeiten"
+  },
+  "kinetic": {
+    "template": {
+      "typewriter": {
+        "name": "Schreibmaschine",
+        "desc": "Zeichen erscheinen einzeln mit blinkendem Cursor"
+      },
+      "wordReveal": {
+        "name": "Wort für Wort",
+        "desc": "Wörter blenden nacheinander ein und gleiten herein"
+      },
+      "revolve": {
+        "name": "Drehen",
+        "desc": "3D-Drehung um die Y-Achse"
+      },
+      "wave": {
+        "name": "Welle",
+        "desc": "Buchstaben wogen in einer Sinuswelle"
+      },
+      "splitFlap": {
+        "name": "Fallblatt",
+        "desc": "Klapp-Effekt wie an einer Abflugtafel"
+      },
+      "fadeCascade": {
+        "name": "Einblendkaskade",
+        "desc": "Buchstaben blenden kaskadenartig verzögert ein"
+      },
+      "circular": {
+        "name": "Kreisbahn",
+        "desc": "Text auf einem rotierenden Kreis"
+      },
+      "glitch": {
+        "name": "Glitch",
+        "desc": "Digitaler Glitch mit getrennten Farbkanälen"
+      },
+      "bounce": {
+        "name": "Hereinspringen",
+        "desc": "Buchstaben fallen mit Federphysik herein"
+      },
+      "staggerCenter": {
+        "name": "Aus der Mitte",
+        "desc": "Buchstaben breiten sich von der Mitte aus"
+      },
+      "custom": {
+        "name": "Eigener Code",
+        "desc": "Schreib dein eigenes HTML/CSS/JS für kinetischen Text"
+      }
+    },
+    "title": "Kinetischer Text",
+    "backToTemplate": "Zurück zur Vorlage",
+    "editAsCode": "Als Code bearbeiten",
+    "preview": "Vorschau des kinetischen Texts",
+    "customHint": "Volles HTML/CSS/JS — schreib deine eigene Animation",
+    "refresh": "Vorschau aktualisieren",
+    "sizePx": "Größe (px)",
+    "weight": "Stärke",
+    "duration": "Dauer (s)",
+    "bold": "Fett",
+    "italic": "Kursiv",
+    "underline": "Unterstrichen",
+    "templateLabel": "Vorlage"
+  },
+  "three": {
+    "template": {
+      "rotatingCube": {
+        "name": "Rotierender Würfel",
+        "desc": "Einfacher farbiger Würfel mit Orbit-Steuerung"
+      },
+      "wireframeSphere": {
+        "name": "Drahtgitterkugel",
+        "desc": "Ikosaeder-Drahtgitter mit Leuchteffekt"
+      },
+      "particleCloud": {
+        "name": "Partikelwolke",
+        "desc": "Tausende schwebende Partikel"
+      },
+      "torusKnot": {
+        "name": "Torusknoten",
+        "desc": "Glänzender Torusknoten mit Reflexionen"
+      },
+      "wavePlane": {
+        "name": "Wellenfläche",
+        "desc": "Animierte Sinuswelle, die ein Flächennetz verformt"
+      },
+      "galaxy": {
+        "name": "Galaxie",
+        "desc": "Spiralgalaxie aus Sternpartikeln"
+      },
+      "terrain": {
+        "name": "Gelände",
+        "desc": "Prozedurales Gelände mit Färbung nach Höhe"
+      },
+      "instancedSpheres": {
+        "name": "Instanzierte Kugeln",
+        "desc": "Raster aus Kugeln mit Wellenanimation"
+      },
+      "custom": {
+        "name": "Eigener Code",
+        "desc": "Schreib deine eigene Three.js-Szene"
+      }
+    },
+    "title": "Three.js-Szene",
+    "preview": "Three.js-Vorschau",
+    "customLabel": "Eigener Three.js-Code (ES-Modul-Importe)",
+    "refresh": "Vorschau aktualisieren",
+    "background": "Hintergrund",
+    "transparent": "Transparent",
+    "dark": "Dunkel",
+    "slate": "Schiefer",
+    "black": "Schwarz",
+    "navy": "Marineblau",
+    "white": "Weiß",
+    "speed": "Tempo",
+    "descHint": "{desc} — ziehen zum Kreisen, scrollen zum Zoomen",
+    "editAsCodeTitle": "Diese Vorlage in den eigenen Editor kopieren",
+    "editAsCode": "Als Code bearbeiten"
+  },
+  "molecule": {
+    "file": "Datei",
+    "fetching": "Wird abgerufen…",
+    "adding": "Wird hinzugefügt…",
+    "replacing": "Wird ersetzt…",
+    "addTitle": "Molekül hinzufügen",
+    "changeTitle": "Molekül ändern",
+    "lead": "Eine 3D-Struktur, die du und dein Publikum beim Präsentieren drehen könnt. Sie wird mit der Präsentation gespeichert, daher braucht das Präsentieren kein Internet.",
+    "pdbPlaceholder": "PDB-ID, etwa 1UBQ",
+    "pubchemPlaceholder": "Name oder CID, etwa caffeine oder 2519",
+    "pdbLabel": "PDB-ID",
+    "pubchemLabel": "Verbindungsname oder PubChem-CID",
+    "replace": "Ersetzen",
+    "try": "Probier",
+    "pdbNote": "Proteine, Nukleinsäuren und ihre Komplexe von rcsb.org, als Cartoon mit ihren Liganden gezeichnet.",
+    "pubchemNote": "Kleine Moleküle von pubchem.ncbi.nlm.nih.gov, in der 3D-Form, die PubChem für sie berechnet hat.",
+    "chooseFile": "↑ Strukturdatei wählen",
+    "formats": "PDB, mmCIF, SDF, MOL, MOL2, XYZ, PQR oder GRO, bis zu {size}."
+  },
+  "tikz": {
+    "loadFailed": "Der Editor konnte nicht geladen werden: {message}",
+    "didntStart": "Der Editor ist nicht gestartet. Schließ dies und versuch es erneut.",
+    "empty": "Das Diagramm ist leer. Zeichne etwas, oder brich ab.",
+    "discard": "Deine Änderungen an diesem Diagramm verwerfen?",
+    "title": "TikZ-Diagramm",
+    "hint": "Nutze $$…$$ für Mathe in Beschriftungen. Speichern setzt das Diagramm auf die Folie und behält seinen TikZ-Code.",
+    "frame": "TikZ-Diagramm-Editor",
+    "loading": "Editor wird geladen…"
+  },
+  "htmlEmbed": {
+    "label": "HTML-Einbettung",
+    "title": "HTML-/D3-Einbettung",
+    "content": "Inhalt",
+    "code": "Code",
+    "contentHint": "Die Wörter und Zahlen, die diese Einbettung zeigt. Anwenden setzt sie auf die Folie.",
+    "codeHint": "D3, einfaches HTML oder beliebiges JavaScript — wird in einem iframe gerendert",
+    "fixInCode": "Im Code korrigieren",
+    "previewFrame": "Vorschau der Einbettung",
+    "contentNote": "Die Einbettung liest diese Felder aus einem JSON-Block in ihrem Code, markiert mit <code>{marker}</code>. Alles andere findest du im Tab Code.",
+    "codeLabel": "Einbettungscode"
+  },
+  "embed": {
+    "badJson": "Noch kein gültiges JSON: Der letzte gültige Wert bleibt erhalten",
+    "onePerLine": "Eins pro Zeile",
+    "row": "Zeile",
+    "cellLabel": "{label}, Zeile {n}",
+    "addCell": "+ hinzufügen",
+    "moveUp": "Zeile {n} nach oben",
+    "moveUpTitle": "Nach oben",
+    "moveDown": "Zeile {n} nach unten",
+    "moveDownTitle": "Nach unten",
+    "removeRow": "Zeile {n} entfernen",
+    "addRow": "+ Zeile",
+    "onePerLineHint": " · eins pro Zeile",
+    "empty": "Der Inhaltsblock ist leer."
+  },
+  "plugins": {
+    "status": {
+      "pending": "Wartet auf Prüfung",
+      "approved": "Freigegeben",
+      "rejected": "Nicht freigegeben",
+      "revoked": "Zurückgezogen"
+    },
+    "title": "Plugins",
+    "browse": "Durchsuchen",
+    "publish": "Veröffentlichen",
+    "browseIntro": "Plugins von anderen Leuten, jedes aus einem GitHub-Repo und geprüft, bevor es aufgeführt wird. Die Elemente eines installierten Plugins findest du im Menü Plugins. <link>Live in der Galerie ansehen</link>",
+    "search": "Plugins durchsuchen",
+    "noneListed": "Noch keine Community-Plugins gelistet. Veröffentliche eines aus einem GitHub-Repo.",
+    "noMatch": "Keine Plugins passen.",
+    "installs": {
+      "one": "{count} Installation",
+      "other": "{count} Installationen"
+    },
+    "installed": "Installiert",
+    "install": "Installieren",
+    "publishIntro": "Veröffentliche ein Plugin aus einem öffentlichen GitHub-Repo. Ein Admin prüft jede Version, bevor andere sie installieren können. Neu bei Plugins? Beginne mit der <link>Plugin-Vorlage</link>.",
+    "needs": "Was das Repo beim Tag braucht",
+    "need1": "<code>parallax-plugin.json</code> im Wurzelverzeichnis, seine <code>version</code> die des Tags (Tag <code>v1.2.0</code> oder <code>1.2.0</code>)",
+    "need2": "Das gebaute Plugin in <code>dist/</code> committet: seine <code>sandbox</code>-Seite, eine eigenständige HTML-Datei, insgesamt höchstens 2 MB",
+    "need3": "Eine <code>id</code> wie <code>io.github.you.plugin</code>, eine <code>license</code> und Elementtypen unter <code>contributes.elementTypes</code>",
+    "need4": "Kein <code>main</code>: Ein Community-Plugin läuft nur in seiner Sandbox",
+    "need5": "Jeder Host, von dem es lädt oder an den es sendet, als <code>network:host</code> in <code>permissions</code>; andere kann es nicht erreichen",
+    "repo": "GitHub-Repo",
+    "lookUp": "Nachschlagen",
+    "noTags": "Dieses Repo hat noch keine Versions-Tags. Tagge einen Commit <code>v1.0.0</code> und schlag es erneut nach.",
+    "version": "Version",
+    "importing": "Wird importiert…",
+    "importTag": "{tag} importieren",
+    "import": "Importieren",
+    "imported": "{name} {version} importiert. Es wartet auf Prüfung.",
+    "yourImports": "Deine Importe",
+    "noneYet": "Noch keine."
+  }
+}

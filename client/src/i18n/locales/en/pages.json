@@ -1,0 +1,90 @@
+{
+  "askNewLink": "Ask the person who sent it for a new link.",
+  "toPresentations": "Go to your presentations",
+  "openingInvitation": "Opening the invitation…",
+  "notNow": "Not now",
+  "teamJoin": {
+    "already": {
+      "owner": "You’re already in {team}, as an owner.",
+      "admin": "You’re already in {team}, as an admin.",
+      "member": "You’re already in {team}, as a member.",
+      "viewer": "You’re already in {team}, as a viewer."
+    },
+    "openTeam": "Open the team",
+    "invitedBy": {
+      "owner": "{name} invited you to join {team} as an owner",
+      "admin": "{name} invited you to join {team} as an admin",
+      "member": "{name} invited you to join {team} as a member",
+      "viewer": "{name} invited you to join {team} as a viewer"
+    },
+    "invited": {
+      "owner": "You’re invited to join {team} as an owner",
+      "admin": "You’re invited to join {team} as an admin",
+      "member": "You’re invited to join {team} as a member",
+      "viewer": "You’re invited to join {team} as a viewer"
+    },
+    "seatsFull": "Every seat in {team} is taken. Ask its owner to add a seat, then open this link again.",
+    "roleNotes": {
+      "admin": "As an admin, you’ll be able to invite people and change their roles.",
+      "member": "You’ll take one of the team’s seats.",
+      "viewer": "Viewers don’t take one of the team’s seats."
+    },
+    "joining": "Joining…",
+    "join": "Join the team"
+  },
+  "invite": {
+    "alreadyEdit": "You can already edit “{title}”",
+    "invitedEdit": "{name} invited you to edit “{title}”",
+    "untitled": "Untitled",
+    "canChange": "You'll be able to change it and upload to it, and it will be listed on your dashboard under Shared with you.",
+    "welcomeMonth": "Welcome to Parallax: accept, and you get a free month of Pro.",
+    "welcomeDays": "Welcome to Parallax: accept, and you get {count} free days of Pro.",
+    "opening": "Opening…",
+    "open": "Open presentation",
+    "accept": "Accept and open"
+  },
+  "consent": {
+    "notHere": "This page opens when an AI app asks to sign in to Parallax.",
+    "anApp": "An AI app",
+    "wants": "{name} wants to use your Parallax account",
+    "from": "From <b>{host}</b>",
+    "unverifiedHost": "Parallax can’t confirm who made this app: it sends you back to <b>{host}</b>. Allow it only if you just connected it yourself.",
+    "unverified": "Parallax can’t confirm who made this app. Allow it only if you just connected it yourself.",
+    "signedInAs": "Signed in as <b>{who}</b>",
+    "ableTo": "It will be able to:",
+    "presentations": "List your presentations, make new ones, and change the ones you can edit, as you can",
+    "scopes": {
+      "profile": "See your name and picture",
+      "email": "See your email address",
+      "offline_access": "Stay connected until you turn it off, under AI access"
+    },
+    "undo": "A version is saved before each session, so you can undo its changes from History. Turn it off any time in Parallax, under AI access.",
+    "goingBack": "Going back…",
+    "deny": "Deny",
+    "allowing": "Allowing…",
+    "allow": "Allow"
+  },
+  "templateUse": {
+    "gone": "That template isn’t available any more.",
+    "loadFailed": "The templates couldn’t be loaded. Try again in a moment.",
+    "seeTemplates": "See the templates",
+    "opening": "Opening the template…",
+    "title": "Start a presentation from “{title}”",
+    "copyNote": "A copy goes in your presentations, yours to change. The template stays as it is.",
+    "making": "Making your copy…",
+    "make": "Make my copy"
+  },
+  "guest": {
+    "loading": "Loading…",
+    "unavailable": "Guest mode isn't available right now. Sign in to use the editor.",
+    "signIn": "Sign in",
+    "ended": "This guest session has ended, and its presentation and uploads were deleted.",
+    "startNew": "Start a new guest session",
+    "tryAgain": "Try again",
+    "verifyFailed": "Verification failed. Please reload the page and try again.",
+    "title": "Try the editor as a guest",
+    "intro": "No account needed. Your presentation and uploads are deleted when you close this tab, or after {hours} hours without activity. To keep your work, use {path} before you leave.",
+    "opening": "Opening…",
+    "open": "Open the editor"
+  }
+}

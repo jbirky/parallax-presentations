@@ -1,0 +1,115 @@
+{
+  "_review": [
+    "*"
+  ],
+  "title": "Equipes",
+  "close": "Fechar",
+  "loading": "Carregando…",
+  "notForSale": "As equipes ainda não estão à venda.",
+  "cancel": "Cancelar",
+  "continueToPayment": "Continuar para o pagamento",
+  "roles": {
+    "owner": "Proprietário",
+    "admin": "Administrador",
+    "member": "Membro",
+    "viewer": "Leitor"
+  },
+  "roleHints": {
+    "admin": "Convida pessoas e administra a equipe",
+    "member": "Ocupa uma vaga",
+    "viewer": "Não ocupa vaga"
+  },
+  "status": {
+    "past_due": "O último pagamento desta equipe falhou. Tudo continua funcionando enquanto ele é tentado de novo.",
+    "lapsed": "A assinatura desta equipe terminou."
+  },
+  "price": {
+    "billed": "Cobrança",
+    "yearly": "Anual: {price}",
+    "monthly": "Mensal: {price}",
+    "forSeats": "({price} por {seats})"
+  },
+  "create": {
+    "title": "Criar uma equipe",
+    "intro": "Uma equipe compartilha apresentações, pastas e o armazenamento do plano {plan}. O proprietário, os administradores e os membros ocupam uma vaga cada; os leitores, não. Você paga na página do Stripe e pode mudar as vagas depois.",
+    "name": "Nome da equipe",
+    "namePlaceholder": "Laboratório de exoplanetas",
+    "seats": "Vagas (pelo menos {count})",
+    "opening": "Abrindo o pagamento…",
+    "button": "Criar uma equipe"
+  },
+  "billing": {
+    "title": "Cobrança",
+    "seatsPaid": "Vagas pagas",
+    "changeSeats": "Mudar vagas",
+    "manage": "Gerenciar cobrança",
+    "difference": "O Stripe cobra ou credita a diferença pelo resto deste período de cobrança.",
+    "portalNote": "Faturas, a forma de pagamento e o cancelamento ficam na página de cobrança do Stripe.",
+    "updatePayment": "Atualizar a forma de pagamento",
+    "seats": "Vagas",
+    "lapsed": "Pague pela equipe de novo para editar as apresentações dela.",
+    "notStripe": "Esta equipe não é paga pelo Stripe.",
+    "pay": "Pagar por esta equipe"
+  },
+  "invite": {
+    "role": "Função",
+    "roleOption": "{role}: {hint}",
+    "lasts": "Validade",
+    "days": {
+      "one": "{count} dia",
+      "other": "{count} dias"
+    },
+    "never": "Sem validade",
+    "emailPlaceholder": "O e-mail da pessoa, para enviar o link",
+    "onlyEmailPlaceholder": "Só para este e-mail (opcional)",
+    "emailLabel": "Endereço de e-mail para onde enviar o convite",
+    "onlyEmailLabel": "Só para este endereço de e-mail",
+    "send": "Enviar convite",
+    "make": "Gerar link",
+    "newLink": "Novo link de convite",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "emailed": "Convite enviado para {email}, com este link, que só funciona para esse endereço. Você também pode copiá-lo agora; ele não será mostrado de novo.",
+    "notEmailed": "O convite não foi enviado por e-mail: {error} ",
+    "copyFor": "Copie o link agora e envie para {email}: ele só funciona para esse endereço e não será mostrado de novo.",
+    "copyNow": "Copie agora: o link não será mostrado de novo. Envie para as pessoas que você está convidando."
+  },
+  "detail": {
+    "allTeams": "Todas as equipes",
+    "teamName": "Nome da equipe",
+    "rename": "Renomear",
+    "seatsUsed": "{used} de {seats} vagas ocupadas.",
+    "youAre": {
+      "owner": "Você é proprietário.",
+      "admin": "Você é administrador.",
+      "member": "Você é membro.",
+      "viewer": "Você é leitor."
+    },
+    "seatRule": "Proprietários, administradores e membros ocupam uma vaga cada; leitores, não.",
+    "members": "Membros",
+    "you": "{name} (você)",
+    "roleOf": "Função de {name}",
+    "handTo": "Passar a equipe para {name}",
+    "handConfirm": "Passar {team} para {name}? Essa pessoa vira proprietária, e você vira administrador.",
+    "remove": "Remover {name}",
+    "removeConfirm": "Remover {name} de {team}?",
+    "invites": "Links de convite",
+    "invitesEmail": "Adicione o e-mail de alguém para enviar um convite: o link dele só funciona para esse endereço. Sem e-mail, qualquer pessoa conectada que abrir o link entra com a função dele, até ele expirar ou você revogá-lo.",
+    "invitesNoEmail": "Qualquer pessoa conectada que abrir um link entra com a função dele, até ele expirar ou você revogá-lo. Limite um link a um endereço de e-mail para reservá-lo a uma pessoa.",
+    "link": "Link de {role} …{hint}",
+    "onlyEmail": "só {email}",
+    "anyone": "qualquer pessoa com o link",
+    "neverExpires": "não expira",
+    "expires": "expira em {date}",
+    "revoke": "Revogar",
+    "leave": "Sair da equipe",
+    "leaveConfirm": "Sair de {team}? Você vai precisar de um novo convite para voltar."
+  },
+  "list": {
+    "people": {
+      "one": "{count} pessoa",
+      "other": "{count} pessoas"
+    },
+    "none": "Você não está em nenhuma equipe. Para entrar em uma, abra um link de convite do proprietário ou de um administrador."
+  }
+}

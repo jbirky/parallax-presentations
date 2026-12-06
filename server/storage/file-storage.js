@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 const path = require('path')
 const { tileFields } = require('./deck-tile')
@@ -309,6 +309,23 @@ class FileStorage extends StorageInterface {
     const updated = { ...existing, ...config }
     const toStore = { ...updated, token: encrypt(updated.token || '') }
     await fs.writeJson(this.githubConfigFile, toStore, { spaces: 2 })
+    return updated
+  }
+
+  // Translation services' keys (services/translation-services.js)
+  async getTranslationConfig() {
+    const file = path.join(this.dataDir, 'translation-config.json')
+    if (!fs.existsSync(file)) return { deepl: '', google: '' }
+    const config = await fs.readJson(file)
+    return { deepl: decrypt(config.deepl || ''), google: decrypt(config.google || '') }
+  }
+  async setTranslationConfig(config) {
+    const existing = await this.getTranslationConfig()
+    const updated = {
+      deepl: config.deepl !== undefined ? config.deepl : existing.deepl,
+      google: config.google !== undefined ? config.google : existing.google,
+    }
+    await fs.writeJson(path.join(this.dataDir, 'translation-config.json'), { deepl: encrypt(updated.deepl), google: encrypt(updated.google) }, { spaces: 2 })
     return updated
   }
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // What a read of a dataset gets: a version (the current one, or one it
 // names), with the dataset's transforms run on it unless it asks for the

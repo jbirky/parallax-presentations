@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A team's decks and folders (phase 2 of the team subscriptions plan), and
 // moving decks between people's own folders and teams. A team deck belongs to
@@ -161,7 +161,8 @@ async function moveDeck(storage, deckId, userId, userPlan, { teamId = null, fold
       carried = await teamLibrary.ownDatasetsOfDeck(storage, deckId, access.ownerId)
       const bytes = await deckBytes(storage, deckId) + carried.bytes
       if (limit !== null && used + bytes > limit) {
-        throw new TeamError(413, `${team.name} doesn't have room for its files and data (${formatSize(bytes)}; ${formatSize(Math.max(0, limit - used))} free).`)
+        const vars = { team: team.name, size: formatSize(bytes), free: formatSize(Math.max(0, limit - used)) }
+        throw new TeamError(413, `${team.name} doesn't have room for its files and data (${vars.size}; ${vars.free} free).`, { code: 'team_no_room_deck', vars })
       }
       if (carried.live) await teamLibrary.checkTeamRoom(storage, team, { live: carried.live })
     }
@@ -183,7 +184,8 @@ async function moveDeck(storage, deckId, userId, userPlan, { teamId = null, fold
     const bytes = await deckBytes(storage, deckId)
     const used = await storageUsedBytes(storage, userId)
     if (used + bytes > plan.storageBytes) {
-      throw new TeamError(413, `Your storage doesn't have room for its files (${formatSize(bytes)}; ${formatSize(Math.max(0, plan.storageBytes - used))} free on the ${plan.name} plan).`)
+      const vars = { size: formatSize(bytes), free: formatSize(Math.max(0, plan.storageBytes - used)), plan: plan.name }
+      throw new TeamError(413, `Your storage doesn't have room for its files (${vars.size}; ${vars.free} free on the ${plan.name} plan).`, { code: 'own_no_room_deck', vars })
     }
   }
   await storage.query(

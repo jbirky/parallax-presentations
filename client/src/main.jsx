@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client'
 import { AuthProvider, authProvider, useSession } from './auth'
 import App from './App.jsx'
 import ErrorBoundary from './components/ErrorBoundary'
+import { I18nProvider } from './i18n'
 import { ReportProblemHost } from './components/ReportProblem'
 import './index.css'
 // The themes' stylesheets, scoped to their slides (utils/themeCss.js)
@@ -88,6 +89,6 @@ function Root() {
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <Root />
+    <I18nProvider><Root /></I18nProvider>
   </React.StrictMode>,
 )

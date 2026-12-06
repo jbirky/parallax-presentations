@@ -1,0 +1,457 @@
+{
+  "_review": [
+    "*"
+  ],
+  "email": {
+    "signIn": {
+      "subject": "{code} 是你的 Parallax 登录验证码",
+      "body": "你登录 Parallax 的验证码是 {code}。",
+      "expires": "验证码 10 分钟内有效。如果你没有尝试登录，可以忽略这封邮件：没有验证码，任何人都无法登录。"
+    },
+    "verify": {
+      "subject": "{code} 是你的 Parallax 验证码",
+      "body": "将此邮箱地址添加到你的 Parallax 账户的验证码是 {code}。",
+      "expires": "验证码 {minutes} 分钟内有效。如果你没有申请，可以忽略这封邮件：没有验证码，什么都不会改变。"
+    },
+    "deletion": {
+      "subject": "你的 Parallax 账户将被删除",
+      "body": "你已申请删除 Parallax 账户。该账户及其中的所有内容将于 {day} 删除。",
+      "keep": "改变主意了？请在此之前登录 {url}，然后选择“保留我的账户”。",
+      "download": "在该日期之前，你仍可通过账户菜单中的“你的数据”下载全部内容。"
+    },
+    "teamInvite": {
+      "invitedBy": "{name} 邀请你",
+      "invited": "你受邀",
+      "subject": "{who}加入 Parallax 上的 {team}",
+      "lead": "{who}加入 Parallax 上的 {team}。",
+      "heading": "{who}加入 {team}",
+      "roles": {
+        "admin": "作为管理员，你可以创建和编辑团队的演示文稿、邀请成员并管理团队。",
+        "member": "作为成员，你可以创建和编辑团队的演示文稿。",
+        "viewer": "作为查看者，你可以查看团队的演示文稿，但不能修改。"
+      },
+      "until": "，有效期至 {day}",
+      "forWhom": "此链接仅适用于 {email}{until}。请使用该邮箱地址登录或免费注册账户以接受邀请。",
+      "ignore": "如果你没有预料到这封邮件，可以忽略它：除非你打开链接，否则什么都不会发生。",
+      "joinText": "加入团队：{url}",
+      "joinButton": "加入 {team}",
+      "orOpen": "或打开此链接："
+    }
+  },
+  "site": {
+    "tagline": "为复杂概念打造的交互式幻灯片",
+    "description": "Parallax 是一款在浏览器中运行的幻灯片编辑器。在幻灯片上放置可交互的图表、物理和电路图、公式以及 3D 分子，并在演示时操作它们。免费开始使用，开源。",
+    "chrome": {
+      "main": "主菜单",
+      "home": "Parallax 首页",
+      "beta": "测试版",
+      "signIn": "登录",
+      "sections": "页面分区",
+      "templates": "模板",
+      "plugins": "插件",
+      "tutorials": "教程",
+      "install": "安装",
+      "docs": "文档",
+      "support": "帮助",
+      "allExamples": "所有示例",
+      "toDark": "切换到深色主题",
+      "toLight": "切换到浅色主题",
+      "license": "© 2026 Parallax Presentations LLC。基于 AGPL-3.0 许可发布。",
+      "supportLine": "支持：",
+      "help": "帮助",
+      "privacy": "隐私",
+      "sectionLinks": {
+        "features": "功能",
+        "examples": "示例",
+        "compare": "与其他工具对比",
+        "workflow": "使用方式",
+        "ai": "AI 智能体",
+        "start": "注册、自行部署或下载"
+      }
+    },
+    "example": {
+      "title": "{title} · Parallax 示例",
+      "description": "{desc} 一份可交互的 Parallax 演示文稿。",
+      "descriptionBare": "{title}，一份可交互的 Parallax 演示文稿。",
+      "thumbAlt": "{title} 的第一张幻灯片",
+      "frameTitle": "{title}，一份可交互的 Parallax 演示文稿",
+      "openEditor": "在编辑器中打开",
+      "openEditorNote": "打开一份你可以修改的副本，无需账户。关闭标签页前一直有效。",
+      "makeOwn": "用 Parallax 制作你自己的演示文稿",
+      "hint": "可交互的演示文稿，与演示时一模一样。点击幻灯片，然后按 <kbd>→</kbd> 逐步播放，按 <kbd>←</kbd> 返回。",
+      "more": "更多示例"
+    },
+    "template": {
+      "title": "{title} · Parallax 模板",
+      "description": "{desc} 一份可复制并改成你自己作品的 Parallax 模板。",
+      "descriptionBare": "{title}，一份可复制并改成你自己作品的 Parallax 模板。",
+      "label": "模板",
+      "back": "← 上一步",
+      "next": "下一步 →",
+      "hint": "“上一步”和“下一步”逐个播放每张幻灯片的动画步骤，与 <kbd>←</kbd> 和 <kbd>→</kbd> 相同。在下方选择一张幻灯片即可跳转。",
+      "slides": "幻灯片",
+      "slideLabel": "幻灯片 {n}：{title}",
+      "showSlide": "显示幻灯片 {n}",
+      "use": "使用此模板",
+      "copyNote": "全部 {count} 张幻灯片的副本会放入你的演示文稿，可以随意修改。模板本身保持不变。",
+      "signInNote": "如果你还没有登录，需要先登录或注册。",
+      "tryGuest": "无需账户试用",
+      "theme": "主题",
+      "themeSr": " 主题",
+      "ownTheme": "，一个此演示文稿专属的主题，基于 {base}",
+      "ownColors": "，带有专属配色",
+      "ownSheet": "和专属样式表",
+      "textFont": "正文字体",
+      "headingFont": "标题字体",
+      "stylesheet": "样式表",
+      "contents": "包含内容",
+      "bySlide": "逐张幻灯片",
+      "more": "更多模板",
+      "colors": {
+        "background": "背景",
+        "text": "文字",
+        "heading": "标题",
+        "link": "链接",
+        "accent": "强调色"
+      },
+      "sizes": {
+        "bodySize": "正文",
+        "h1Size": "一级标题",
+        "h2Size": "二级标题、幻灯片标题",
+        "h3Size": "三级标题"
+      },
+      "layouts": {
+        "title": "标题页",
+        "title-content": "标题和内容",
+        "two-column": "两栏",
+        "image-text": "图片 + 文字",
+        "section-header": "节标题",
+        "three-column": "三栏",
+        "comparison": "对比",
+        "big-number": "大数字",
+        "system-axial": "轴线式",
+        "system-bilateral": "对称式",
+        "system-grid": "网格系统",
+        "system-modular": "模块式",
+        "system-transitional": "过渡式",
+        "system-radial": "放射式"
+      },
+      "kinds": {
+        "text": {
+          "one": "文本框",
+          "other": "{count} 个文本框"
+        },
+        "shape": {
+          "one": "形状",
+          "other": "{count} 个形状"
+        },
+        "image": {
+          "one": "图片",
+          "other": "{count} 张图片"
+        },
+        "graph": {
+          "one": "图表",
+          "other": "{count} 个图表"
+        },
+        "equation": {
+          "one": "公式",
+          "other": "{count} 个公式"
+        },
+        "code": {
+          "one": "代码块",
+          "other": "{count} 个代码块"
+        },
+        "table": {
+          "one": "表格",
+          "other": "{count} 个表格"
+        },
+        "latex": {
+          "one": "LaTeX 块",
+          "other": "{count} 个 LaTeX 块"
+        },
+        "tikz": {
+          "one": "TikZ 示意图",
+          "other": "{count} 个 TikZ 示意图"
+        },
+        "html": {
+          "one": "HTML 嵌入",
+          "other": "{count} 个 HTML 嵌入"
+        },
+        "video": {
+          "one": "视频",
+          "other": "{count} 个视频"
+        },
+        "audio": {
+          "one": "音频片段",
+          "other": "{count} 个音频片段"
+        },
+        "molecule": {
+          "one": "分子",
+          "other": "{count} 个分子"
+        },
+        "model": {
+          "one": "3D 模型",
+          "other": "{count} 个 3D 模型"
+        },
+        "feynman": {
+          "one": "Feynman 图",
+          "other": "{count} 个 Feynman 图"
+        },
+        "circuit": {
+          "one": "电路图",
+          "other": "{count} 个电路图"
+        },
+        "logic": {
+          "one": "逻辑图",
+          "other": "{count} 个逻辑图"
+        },
+        "freebody": {
+          "one": "受力分析图",
+          "other": "{count} 个受力分析图"
+        },
+        "venn": {
+          "one": "Venn 图",
+          "other": "{count} 个 Venn 图"
+        },
+        "timing": {
+          "one": "时序图",
+          "other": "{count} 个时序图"
+        },
+        "gantt": {
+          "one": "Gantt 图",
+          "other": "{count} 个 Gantt 图"
+        },
+        "chart": {
+          "one": "统计图",
+          "other": "{count} 个统计图"
+        },
+        "music": {
+          "one": "乐谱",
+          "other": "{count} 份乐谱"
+        },
+        "imageviewer": {
+          "one": "图片查看器",
+          "other": "{count} 个图片查看器"
+        },
+        "raydiagram": {
+          "one": "光路图",
+          "other": "{count} 个光路图"
+        },
+        "geometry": {
+          "one": "几何作图",
+          "other": "{count} 个几何作图"
+        },
+        "periodic": {
+          "one": "元素周期表",
+          "other": "{count} 张元素周期表"
+        },
+        "poll": {
+          "one": "投票",
+          "other": "{count} 个投票"
+        },
+        "harmonics": {
+          "one": "球谐函数",
+          "other": "{count} 个球谐函数"
+        },
+        "timeline": {
+          "one": "时间线",
+          "other": "{count} 条时间线"
+        },
+        "text3d": {
+          "one": "3D 文字",
+          "other": "{count} 处 3D 文字"
+        },
+        "textpath": {
+          "one": "路径文字",
+          "other": "{count} 处路径文字"
+        },
+        "drawing": {
+          "one": "手绘",
+          "other": "{count} 幅手绘"
+        },
+        "icon": {
+          "one": "图标",
+          "other": "{count} 个图标"
+        },
+        "callout": {
+          "one": "标注",
+          "other": "{count} 个标注"
+        },
+        "markdown": {
+          "one": "Markdown 块",
+          "other": "{count} 个 Markdown 块"
+        },
+        "p5": {
+          "one": "p5.js 草图",
+          "other": "{count} 个 p5.js 草图"
+        },
+        "plugin": {
+          "one": "插件",
+          "other": "{count} 个插件"
+        },
+        "element": {
+          "one": "元素",
+          "other": "{count} 个元素"
+        }
+      }
+    },
+    "plugins": {
+      "title": "插件 · Parallax",
+      "label": "插件",
+      "heading": "Parallax 插件",
+      "description": "由 Parallax 用户制作的幻灯片元素：图表、模拟和示意图，每个都来自一个 GitHub 仓库，经过审核后才会上架。",
+      "search": "搜索插件",
+      "sortBy": "排序方式",
+      "sort": {
+        "installs": "安装最多",
+        "new": "最新",
+        "updated": "最近更新"
+      },
+      "category": "分类",
+      "all": "全部",
+      "none": "没有匹配的插件。",
+      "empty": "还没有上架的插件。",
+      "installs": {
+        "one": "1 次安装",
+        "other": "{count} 次安装"
+      },
+      "categories": {
+        "math": "数学",
+        "physics": "物理",
+        "chemistry": "化学",
+        "biology": "生物",
+        "astronomy": "天文",
+        "data": "数据",
+        "computer science": "计算机科学",
+        "teaching": "教学",
+        "other": "其他"
+      },
+      "publish": {
+        "title": "制作你自己的插件",
+        "intro": "插件是一个公开的 GitHub 仓库，其中包含一个网页（即元素本身）和一份描述它的清单文件。<link>插件模板</link>可以直接复制：它带有一个可运行的示例（一个单摆），以及构建脚本、测试和对 Parallax 规则的检查。",
+        "useTemplate": "使用模板",
+        "fork": "复刻",
+        "copy": "<strong>复制模板。</strong>选择“使用模板”，按提示登录 GitHub，并用你的插件名为新仓库命名，例如 <code>parallax-orbits</code>。首次推送时，一个 GitHub Action 会按仓库名为插件命名：它的 ID 变为 <code>{pluginId}</code>，名称变为 Orbits。如果想改用复刻，选择“复刻”，然后在你的副本中运行一次 <code>npm run setup</code>，因为复刻不会运行该 Action。使用模板更简单：你的插件会拥有独立的提交历史。",
+        "make": "<strong>改成你自己的。</strong>克隆你的仓库，把 <code>src/</code> 中的单摆换成你自己的元素。只需要 Node 18 或更高版本，别无其他：",
+        "build": "把插件页面写入 dist/",
+        "test": "运行示例的测试，并检查 dist/ 与 src/ 一致",
+        "check": "Parallax 在导入时应用的规则",
+        "try": "要在 Parallax 之外试用元素，在浏览器中打开 <code>dist/sandbox.html</code>。<link>编写插件</link>指南介绍了清单文件、页面以及它能访问的内容。",
+        "tag": "<strong>标记版本。</strong>在 <code>parallax-plugin.json</code> 和 <code>package.json</code> 中设置相同的版本号，提交，然后为它推送一个标签：",
+        "publish": "<strong>发布。</strong>在编辑器中打开 插件 › 浏览插件… › 发布，粘贴仓库地址并选择标签。管理员会审核每个版本，通过后即在此上架。之后的版本会被自动发现：Parallax 每晚都会查找新的版本标签。"
+      },
+      "page": {
+        "title": "{name} · Parallax 插件",
+        "allPlugins": "← 全部插件",
+        "version": "版本 {version}",
+        "install": "安装到 Parallax",
+        "installNote": "安装后，它的元素会出现在编辑器的“插件”菜单中。",
+        "frameTitle": "{name}，实时演示",
+        "hint": "在一张新幻灯片上实时运行，使用新元素的初始设置。",
+        "noReadme": "此插件没有 README。",
+        "details": "详情",
+        "versions": "版本",
+        "noSites": "不访问其他网站",
+        "facts": {
+          "version": "版本",
+          "updated": "更新时间",
+          "listed": "上架时间",
+          "installs": "安装次数",
+          "license": "许可证",
+          "elements": "元素",
+          "reaches": "访问",
+          "source": "源代码",
+          "homepage": "主页"
+        }
+      }
+    },
+    "support": {
+      "title": "帮助与支持 · Parallax",
+      "description": "在 Parallax 文档中查找答案、报告问题，或发送邮件联系支持。"
+    }
+  },
+  "join": {
+    "title": "加入 · Parallax",
+    "noscript": "回答问题需要 JavaScript。",
+    "footer": "回答是匿名的，30 天后删除。",
+    "privacy": "隐私",
+    "language": "语言",
+    "reconnecting": "正在重新连接…",
+    "joining": "正在加入…",
+    "noSession": "没有代码为 {code} 的直播会话。",
+    "badCode": "代码由六位字母和数字组成。",
+    "enterCode": "输入屏幕上的代码",
+    "join": "加入",
+    "joinTitle": "加入演示",
+    "votingClosed": "投票已<c>结束</c>。",
+    "marketClosed": "市场已<c>关闭</c>。",
+    "answers": "回答：{n}。",
+    "answersMedian": "回答：{n}，中位数 {median}。",
+    "answersAverage": "回答：{n}，平均 {average}。",
+    "loadFailed": "加载失败，请重试。",
+    "sendFailed": "发送失败，请重试。",
+    "findingPart": "正在分配你的角色…",
+    "buyer": "你是买家",
+    "seller": "你是卖家",
+    "buyerValue": "一件商品对你值 {amount}。",
+    "sellerCost": "生产一件商品要花你 {amount}。",
+    "buyerAsk": "你愿意付的最高价（不超过 {amount}）",
+    "sellerAsk": "你愿意卖的最低价（{amount} 或更高）",
+    "makeOffer": "出价",
+    "setPrice": "定价",
+    "change": "修改",
+    "offerAtMost": "出价不能超过 {amount}。",
+    "askAtLeast": "要价不能低于 {amount}。",
+    "offerIn": "你的出价已提交：{amount}。市场关闭前可以修改。",
+    "priceIn": "你的要价已提交：{amount}。市场关闭前可以修改。",
+    "noTrades": "没有成交：没有出价与价格相遇。",
+    "priceWas": "成交价是 {amount}。",
+    "didntSend": "你没有提交。",
+    "bought": "你买入了，赚了 {amount}。",
+    "sold": "你卖出了，赚了 {amount}。",
+    "noTrade": "这次你没有成交。",
+    "fairPrice": "按真实价值和成本，价格应为 {amount}。",
+    "askPlaceholder": "提个问题",
+    "yourQuestion": "你的问题",
+    "ask": "提问",
+    "typeQuestion": "请先输入问题。",
+    "sentPending": "已发送。演讲者批准后才会显示。",
+    "sent": "已发送。",
+    "unvote": "撤回你对此的投票：{text}",
+    "upvote": "投票支持：{text}",
+    "answered": "✓ 已回答",
+    "waitingApproval": "等待批准",
+    "noQuestions": "还没有问题。",
+    "follow": "跟随幻灯片",
+    "youreIn": "你已加入",
+    "nextQuestion": "下一个问题会显示在这里。",
+    "correct": "✓ 正确",
+    "pressSend": "准备好后点“发送答案”。",
+    "sendAnswer": "发送答案",
+    "changeAnswer": "修改答案",
+    "pickAll": "选择所有适用的选项。",
+    "answerIn": "你的答案已提交。投票结束前可以修改。",
+    "answerInValue": "你的答案已提交：{value}。投票结束前可以修改。",
+    "right": "你答对了。",
+    "notThisTime": "这次没答对。",
+    "numberHint": "{min} 到 {max} 之间的数字。",
+    "numberPlease": "请输入 {min} 到 {max} 之间的数字。",
+    "yourAnswer": "你的答案",
+    "youSaid": "你的回答是 {value}。",
+    "answerIs": "答案是 {value}。",
+    "exactly": "完全正确。",
+    "offBy": "你的回答是 {value}，相差 {off}。",
+    "rateHint": "从 {min} 到 {max} 打分。",
+    "aWord": "一个词或短语",
+    "anotherWord": "再写一个（可选）",
+    "wordN": "第 {n} 个词",
+    "send": "发送",
+    "typeWord": "请先输入一个词。",
+    "askOne": "发送一个词或短语。",
+    "askUpTo": "最多发送 {n} 个词或短语。",
+    "sentWords": "已发送：{words}。投票结束前可以修改。",
+    "sending": "正在发送…",
+    "ended": "本次会话已结束",
+    "thanks": "感谢参与。"
+  }
+}

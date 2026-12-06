@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Words drawn as matplotlib draws them, for a kept figure's title or axis
 // label when it's changed (splitSvg.js, splitPdf.js): the outlines of their

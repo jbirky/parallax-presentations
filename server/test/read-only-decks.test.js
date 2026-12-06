@@ -1,5 +1,7 @@
 // Presentations past a plan's limit are read-only instead of expiring
-// (services/deck-locks.js): the Free plan's owner edits their newest three,
+// (services/deck-locks.js). The Free plan refuses a presentation past its
+// limit, so an owner gets past it by leaving a plan without one (here the
+// tests' own plan, helpers.js): then they edit their newest three,
 // and the older ones can still be opened, copied and deleted, but not changed,
 // by them or anyone they edit with, here or live. Needs TEST_DATABASE_URL, as
 // collaboration.test.js describes; skipped without it (and the live part
@@ -27,7 +29,9 @@ describe('presentations past a plan\'s limit', { skip }, () => {
     ;[siteAdmin, owner, editor] = ['lock-admin', 'lock-owner', 'lock-editor'].map(t.user)
     process.env.ADMIN_USER_IDS = siteAdmin
     for (const who of [siteAdmin, owner, editor]) await call(who, 'GET', '/api/me')
-    // Four on the Free plan (three editable), made a moment apart
+    // Four on a plan without a limit, made a moment apart, then back on
+    // Free, which keeps three editable
+    await t.setPlan(owner, 'test')
     for (const title of ['First', 'Second', 'Third', 'Fourth']) {
       const res = await call(owner, 'POST', '/api/presentations', { title })
       assert.equal(res.status, 201, JSON.stringify(res.body))
@@ -35,6 +39,7 @@ describe('presentations past a plan\'s limit', { skip }, () => {
       decks.push(res.body.id)
       await new Promise(resolve => setTimeout(resolve, 15))
     }
+    await t.setPlan(owner, 'free')
   })
 
   after(async () => {
@@ -67,9 +72,14 @@ describe('presentations past a plan\'s limit', { skip }, () => {
     assert.equal(shared.ownerPlan, undefined)
   })
 
-  it('lets the owner copy one, which pushes another past the limit, and delete one', async () => {
+  it('refuses a copy past the limit; a copy made on another plan pushes another past it', async () => {
+    const refused = await call(owner, 'POST', `/api/presentations/${decks[0]}/duplicate`)
+    assert.equal(refused.status, 403)
+    assert.equal(refused.body.code, 'presentation_limit')
+    await t.setPlan(owner, 'test')
     const copy = await call(owner, 'POST', `/api/presentations/${decks[0]}/duplicate`)
     assert.equal(copy.status, 201, JSON.stringify(copy.body))
+    await t.setPlan(owner, 'free')
     assert.equal((await save(owner, copy.body.id, 'Copy, edited')).status, 200)
     assert.deepEqual(await lockedIn(owner), ['First', 'Second'])
     // Deleting a newer one makes the next one editable again

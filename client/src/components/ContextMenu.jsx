@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A right-click menu: on an element, the empty slide, or a slide in the slide
 // list. Items are { label, action, shortcut, disabled, checked }, '-' for a

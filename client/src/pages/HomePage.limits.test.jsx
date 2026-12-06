@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
-// The dashboard at a plan's limit: presentations past it are read-only, not
-// expired; a new one asks before making the oldest editable one read-only;
+// The dashboard at a plan's limit: no new presentation is made, and those
+// past it (after a downgrade) are read-only, not expired;
 // and the plans show the education price to a verified school email.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { act } from 'react'
@@ -68,24 +68,21 @@ describe('the dashboard at a plan\'s limit', () => {
     const titles = [...first.querySelectorAll('.card-actions button')].map(b => b.title)
     expect(titles).toContain('View')
     expect(titles).toContain('Make an editable copy')
-    expect(page.el.textContent).toContain('The Free plan keeps your 3 newest presentations editable. 1 older one is read-only')
+    expect(page.el.textContent).toContain('The Free plan holds 3 presentations. Delete one to make another. 1 older one is read-only')
     expect(page.el.textContent).not.toMatch(/expire/i)
     act(() => page.root.unmount())
   })
 
-  it('still makes new ones, after saying which one becomes read-only', async () => {
-    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
+  it('makes no new one, saying why', async () => {
+    const alert = vi.spyOn(window, 'alert').mockImplementation(() => {})
     const page = await render()
     const make = [...page.el.querySelectorAll('.home-header button')].find(b => b.textContent.includes('New Presentation'))
     expect(make.disabled).toBe(false)
     await act(async () => make.click())
     await act(async () => page.el.querySelector('.modal form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })))
-    expect(confirm.mock.calls[0][0]).toContain('Making another makes “Second talk” read-only')
+    expect(alert.mock.calls[0][0]).toBe('The Free plan holds 3 presentations. Delete one to make another.')
     expect(api.createPresentation).not.toHaveBeenCalled()
-    confirm.mockReturnValue(true)
-    await act(async () => page.el.querySelector('.modal form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })))
-    expect(api.createPresentation).toHaveBeenCalled()
-    confirm.mockRestore()
+    alert.mockRestore()
     act(() => page.root.unmount())
   })
 
@@ -95,7 +92,7 @@ describe('the dashboard at a plan\'s limit', () => {
     expect(page.el.textContent).toContain('Education price: 50% off for your uw.edu address, taken off at checkout.')
     const upgrades = [...page.el.querySelectorAll('button')].map(b => b.textContent).filter(t => t.startsWith('Upgrade to Pro'))
     expect(upgrades).toEqual(['Upgrade to Pro — $5 a month', 'Upgrade to Pro — $48 a year'])
-    expect(page.el.textContent).toContain('3 editable presentations, older ones read-only')
+    expect(page.el.textContent).toContain('Up to 3 presentations')
     act(() => page.root.unmount())
   })
 

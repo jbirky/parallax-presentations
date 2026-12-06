@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A live session's join address as a QR code, which polls show on the screen
 // (pollElement.js): an SVG, black on white with its quiet border.

@@ -1,0 +1,156 @@
+{
+  "_review": [
+    "*"
+  ],
+  "deck": {
+    "untitled": "프레젠테이션",
+    "references": "참고 문헌"
+  },
+  "controls": {
+    "fullscreen": "전체 화면",
+    "fullscreenTitle": "전체 화면으로 보기(F)",
+    "overview": "전체 보기",
+    "overviewTitle": "슬라이드 전체 보기(G)",
+    "slides": "슬라이드",
+    "noSection": "(구역 없음)"
+  },
+  "frames": {
+    "graph": "그래프",
+    "model": "3D 모델",
+    "molecule": "분자"
+  },
+  "print": {
+    "pdfTitle": "{title} — PDF",
+    "pages": {
+      "one": "{n}페이지(단계를 모두 펼침)",
+      "other": "{n}페이지(단계를 모두 펼침)"
+    },
+    "backgroundHint": "인쇄 설정에서 {setting}을(를) 켜세요",
+    "backgroundGraphics": "배경 그래픽",
+    "print": "인쇄 / PDF로 저장"
+  },
+  "poll": {
+    "next": "다음 →",
+    "answer": "정답: {answer}",
+    "answerRange": "{min}에서 {max} 사이의 숫자로 답하세요",
+    "answersWhenClosed": "투표가 끝나면 답이 표시됩니다",
+    "answerWords": "단어나 짧은 구로 답하세요",
+    "wordsWhenClosed": "투표가 끝나면 단어가 표시됩니다",
+    "waitingForWords": "단어를 기다리는 중",
+    "askFromPhone": "실시간 발표 중에 휴대폰으로 질문하세요",
+    "more": "+ {n}개 더",
+    "questionsComing": "질문이 들어오면 여기에 표시됩니다",
+    "marketGame": "시장 게임: 실시간 발표 중에 청중이 휴대폰으로 사고팝니다",
+    "orders": {
+      "one": "주문 {n}건 접수",
+      "other": "주문 {n}건 접수"
+    },
+    "buyersSellers": "구매자 {buyers}명 · 판매자 {sellers}명",
+    "marketHow": "구매자는 살 가격을 제시하고, 판매자는 팔 가격을 제시합니다.",
+    "units": "{n}단위",
+    "demand": "수요(매수 호가)",
+    "supply": "공급(매도 호가)",
+    "dashed": "점선: 실제 가치와 비용",
+    "supplyDemand": "수요와 공급",
+    "priceLine": "가격 {price}",
+    "equilibrium": "균형 가격 {price}",
+    "answers": {
+      "one": "응답 {n}개",
+      "other": "응답 {n}개"
+    },
+    "average": "평균 {average}",
+    "waiting": "{n}개 승인 대기 중",
+    "trades": {
+      "one": "거래 {n}건",
+      "other": "거래 {n}건"
+    },
+    "tradesOf": {
+      "one": "가능한 {possible}건 중 거래 {n}건",
+      "other": "가능한 {possible}건 중 거래 {n}건"
+    },
+    "gains": "가능한 이익의 {percent}%",
+    "price": "가격 {price}",
+    "noPrice": "가격 없음: 매수 호가와 맞는 매도 호가가 없음",
+    "median": "중앙값 {median}",
+    "questionsLive": "실시간 발표 중에 질문이 여기에 표시됩니다",
+    "onceApproved": "승인하면 표시됩니다",
+    "marketOpen": "시장 {state}",
+    "marketClosed": "시장 {state}",
+    "ordersLive": "실시간 발표 중에 주문이 여기에 표시됩니다",
+    "votingOpen": "투표 {state}",
+    "winnerNext": "다음에 1위가 표시됩니다",
+    "pickAll": "해당하는 항목을 모두 고르세요",
+    "votingClosed": "투표 {state}",
+    "marketOpenWord": "열림",
+    "marketClosedWord": "마감",
+    "votingOpenWord": "진행 중",
+    "votingClosedWord": "마감",
+    "wordsLive": "실시간 발표 중에 단어가 여기에 표시됩니다",
+    "ratingsLive": "실시간 발표 중에 평점이 여기에 표시됩니다",
+    "winnerSlideNext": "다음에 1위 답의 슬라이드가 표시됩니다",
+    "votesLive": "실시간 발표 중에 투표가 여기에 표시됩니다",
+    "severalAllowed": "복수 응답 가능",
+    "fromTo": "{min}~{max}",
+    "clickToGo": "답을 클릭하면 해당 슬라이드로 이동합니다",
+    "answerOnPhone": "휴대폰으로 답하세요: {link}",
+    "scanOrGo": "스캔하거나 다음 주소로 이동하세요",
+    "waitingForAnswers": "응답을 기다리는 중"
+  },
+  "annotate": {
+    "toolbar": "필기",
+    "toggle": "필기 (D)",
+    "pen": "펜",
+    "highlighter": "형광펜",
+    "eraser": "지우개 (E)",
+    "laser": "레이저 포인터",
+    "red": "빨강",
+    "orange": "주황",
+    "green": "초록",
+    "blue": "파랑",
+    "purple": "보라",
+    "white": "흰색",
+    "black": "검은색",
+    "thin": "가늘게",
+    "medium": "보통",
+    "thick": "굵게",
+    "undo": "실행 취소 (Ctrl+Z)",
+    "clear": "슬라이드 지우기",
+    "clearConfirm": "이 슬라이드의 필기를 지울까요?",
+    "newBoard": "이 슬라이드 뒤에 새 보드",
+    "board": "보드",
+    "deleteBoard": "이 보드 삭제",
+    "deleteBoardConfirm": "이 보드와 필기를 삭제할까요?",
+    "stop": "필기 끝내기 (Esc)",
+    "done": "완료",
+    "saving": "저장 중…",
+    "saved": "저장됨",
+    "keptLocally": "이 기기에 보관했습니다. 다음에 프레젠테이션을 열 때 저장됩니다."
+  },
+  "presenter": {
+    "windowTitle": "발표자 보기 — {title}",
+    "slideOf": "슬라이드 {n} / {total}",
+    "prev": "← 이전",
+    "prevTitle": "이전 (←)",
+    "next": "다음 →",
+    "nextTitle": "다음 (→)",
+    "elapsed": "시작한 뒤 지난 시간",
+    "notes": "발표자 노트",
+    "noNotes": "이 슬라이드에는 노트가 없습니다",
+    "upcoming": "다음 슬라이드",
+    "presentingIn": "{language}(으)로 발표 중",
+    "showSourceNotes": "{language} 노트 보기",
+    "sourceNotes": "{language} 노트"
+  },
+  "elements": {
+    "play": "재생",
+    "stop": "정지",
+    "zoomIn": "확대",
+    "zoomOut": "축소",
+    "showWhole": "전체 그림 보기",
+    "fade": "두 그림 사이 페이드"
+  },
+  "language": {
+    "choose": "언어",
+    "machine": "기계 번역"
+  }
+}

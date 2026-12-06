@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The optional questions an account is asked from a note at the top of the
 // dashboard, until they've answered one, and from "About you" in the account
@@ -10,6 +10,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { api } from '../utils/api'
+import { useI18n } from '../i18n'
 
 // The answers as the server keeps them, from the form's state
 function toBody(questions, picked, other) {
@@ -46,6 +47,14 @@ function fromAnswers(questions, answers) {
 // firstTime: opened from the dashboard's note, before they've answered,
 // rather than from the account menu to change their answers
 export default function SignupSurvey({ firstTime = false, onClose }) {
+  const { t, locale } = useI18n()
+  // The questions and choices come from the server, in English; another
+  // language says them from its catalog by id, or in English if it lacks one
+  const say = (key, english) => {
+    if (locale === 'en') return english
+    const words = t(key)
+    return words === key ? english : words
+  }
   const [questions, setQuestions] = useState(null)
   const [picked, setPicked] = useState({})
   const [other, setOther] = useState({})
@@ -104,45 +113,45 @@ export default function SignupSurvey({ firstTime = false, onClose }) {
     <div className="modal-overlay" onClick={pass}>
       <div className="modal signup-survey" role="dialog" aria-modal="true" aria-labelledby="signup-survey-title" ref={dialog} onClick={e => e.stopPropagation()}>
         <div className="signup-survey-head">
-          <h2 id="signup-survey-title">{firstTime ? 'Tell us about you' : 'About you'}</h2>
-          <button type="button" className="btn-icon" onClick={pass} aria-label="Close"><X size={16} /></button>
+          <h2 id="signup-survey-title">{firstTime ? t('account.survey.titleFirst') : t('account.survey.title')}</h2>
+          <button type="button" className="btn-icon" onClick={pass} aria-label={t('account.survey.close')}><X size={16} /></button>
         </div>
         <p className="signup-survey-intro">
           {firstTime
-            ? 'A few optional questions, to help us build what you need. Answer any, all or none.'
-            : 'Your answers help us build what you need. Every question is optional.'}
+            ? t('account.survey.introFirst')
+            : t('account.survey.intro')}
         </p>
         {error && <p className="signup-survey-error" role="alert">{error}</p>}
         {!questions ? (
-          !error && <p className="signup-survey-intro">Loading…</p>
+          !error && <p className="signup-survey-intro">{t('account.survey.loading')}</p>
         ) : (
           <form onSubmit={save}>
             {questions.map(q => (
               <fieldset key={q.id} className="signup-survey-question">
-                <legend>{q.label}{q.kind === 'many' && <span className="signup-survey-hint"> Pick any.</span>}</legend>
+                <legend>{say(`account.survey.questions.${q.id}`, q.label)}{q.kind === 'many' && <span className="signup-survey-hint"> {t('account.survey.pickAny')}</span>}</legend>
                 <div className="signup-survey-choices">
                   {q.choices.map(([id, label]) => (
                     <label key={id} className={isPicked(q, id) ? 'picked' : undefined}>
                       <input type={q.kind === 'many' ? 'checkbox' : 'radio'} name={q.id} value={id} checked={isPicked(q, id)}
                         onChange={e => choose(q, id, e.target.checked)} />
-                      {label}
+                      {say(`account.survey.choices.${q.id}.${id}`, label)}
                     </label>
                   ))}
                 </div>
                 {isPicked(q, 'other') && (
                   <input className="form-input signup-survey-other" value={other[q.id] || ''} maxLength={200}
                     onChange={e => setOther(o => ({ ...o, [q.id]: e.target.value }))}
-                    placeholder="Tell us more (optional)" aria-label={`${q.label} Something else`} />
+                    placeholder={t('account.survey.otherPlaceholder')} aria-label={t('account.survey.otherLabel', { question: say(`account.survey.questions.${q.id}`, q.label) })} />
                 )}
               </fieldset>
             ))}
             <label className="signup-survey-news">
               <input type="checkbox" checked={news} onChange={e => setNews(e.target.checked)} />
-              <span>Email me news and offers from Parallax: a few times a year, and you can unsubscribe from any of them.</span>
+              <span>{t('account.survey.news')}</span>
             </label>
             <div className="signup-survey-actions">
-              <button type="button" className="btn btn-secondary" onClick={pass} disabled={busy}>{firstTime ? 'Not now' : 'Cancel'}</button>
-              <button type="submit" className="btn btn-primary" disabled={busy || (!answeredAny && !news)} title={answeredAny || news ? undefined : 'Pick at least one answer'}>{busy ? 'Saving…' : 'Save'}</button>
+              <button type="button" className="btn btn-secondary" onClick={pass} disabled={busy}>{firstTime ? t('account.survey.notNow') : t('account.survey.cancel')}</button>
+              <button type="submit" className="btn btn-primary" disabled={busy || (!answeredAny && !news)} title={answeredAny || news ? undefined : t('account.survey.pickOne')}>{busy ? t('account.survey.saving') : t('account.survey.save')}</button>
             </div>
           </form>
         )}

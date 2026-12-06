@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // /admin › Reports: the problems people reported from the app
 // (server/services/issue-reports.js), newest first, filtered by status. Each

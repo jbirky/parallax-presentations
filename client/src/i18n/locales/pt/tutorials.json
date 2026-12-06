@@ -1,0 +1,698 @@
+{
+  "_review": [
+    "*"
+  ],
+  "ui": {
+    "heading": "Tutoriais",
+    "intro": "Uma tarefa por vez, no editor de verdade, com uma captura de tela de cada etapa. Acompanhe em outra aba ou leia tudo primeiro.",
+    "more": "Procurando uma ferramenta específica, ou todas as opções dela? <docs>A documentação</docs> cobre cada uma.",
+    "stepCount": {
+      "one": "{count} etapa · cerca de {minutes} min",
+      "other": "{count} etapas · cerca de {minutes} min"
+    },
+    "label": "Tutorial · {count}",
+    "back": "Todos os tutoriais",
+    "none": "Não há nenhum tutorial aqui. <link>Veja todos os tutoriais</link>.",
+    "steps": "Etapas",
+    "where": "Onde",
+    "tip": "Dica",
+    "onShot": "Na captura de tela",
+    "stepN": "Etapa {n}: ",
+    "alt": "O editor na etapa {n}: {title}",
+    "enlarge": "Ampliar a captura de tela da etapa {n}",
+    "stepTitle": "Etapa {n}: {title}",
+    "screenshot": "Captura de tela",
+    "stepOf": "Etapa {n} de {total}",
+    "previous": "Etapa anterior",
+    "next": "Próxima etapa",
+    "close": "Fechar",
+    "moreDocs": "Mais na documentação",
+    "nextTutorial": "Próximo tutorial"
+  },
+  "where": {
+    "dashboard": "Painel inicial",
+    "toolbar": "Barra de ferramentas",
+    "doubleClickPlaceholder": "Clique duas vezes em um espaço reservado",
+    "leftPanel": "Painel esquerdo",
+    "speakerNotes": "Notas do apresentador, abaixo do slide",
+    "doubleClickText": "Clique duas vezes no texto",
+    "slidesPanel": "Painel de slides",
+    "github": "GitHub…",
+    "thePoll": "A enquete",
+    "rightPanel": "Painel direito",
+    "aPoll": "Uma enquete",
+    "presentingWindow": "A janela da apresentação",
+    "phone": "Um celular",
+    "qrOrAddress": "O QR code ou o endereço",
+    "liveBar": "Barra AO VIVO",
+    "numberPoll": "Uma enquete numérica",
+    "css": "CSS",
+    "sectionHeader": "Section Header",
+    "plus": "+",
+    "inviteLink": "O link de convite",
+    "editor": "O editor",
+    "rightClickFigure": "Clique com o botão direito na figura",
+    "languageMenu": "O botão de idioma, ao lado de Tela cheia"
+  },
+  "first-talk": {
+    "title": "Sua primeira palestra",
+    "summary": "Comece uma apresentação em um tema, preencha slides a partir de layouts, escreva matemática, planeje os minutos no roteiro e apresente com suas notas à sua frente.",
+    "badge": "Comece aqui",
+    "uses": [
+      "Temas",
+      "Layouts",
+      "LaTeX",
+      "Roteiro",
+      "Modo apresentador"
+    ],
+    "steps": {
+      "new-deck": {
+        "title": "Comece uma apresentação",
+        "text": "No seu painel inicial, clique em Nova apresentação. Dê um nome à palestra e escolha um tema. O tema define as cores, as fontes e os estilos de título de todos os slides, e trocá-lo depois não desfaz nada do seu trabalho.",
+        "pins": {
+          "title": "O nome da palestra, como aparece no seu painel inicial.",
+          "theme": "Kourou, um dos temas. Role a lista para ver mais: alguns simples, outros com fontes e decoração próprias.",
+          "create": "Abre a nova palestra no editor."
+        }
+      },
+      "layouts": {
+        "title": "Adicione slides a partir de layouts",
+        "text": "A seta ao lado de Novo slide abre os layouts: slide de título, título e conteúdo, colunas, um número grande e mais. Cada um tem espaços reservados que já seguem o seu tema. Escolha um, e o slide entra depois daquele em que você está.",
+        "pins": {
+          "arrow": "Abre os layouts.",
+          "title-content": "Title and Content: um título sobre uma lista com marcadores, o slide de que a maioria das palestras é feita.",
+          "typographic": "Mais abaixo, layouts construídos sobre uma grade tipográfica."
+        }
+      },
+      "type": {
+        "title": "Digite nos espaços reservados, matemática incluída",
+        "text": "Clique duas vezes em um espaço reservado e digite; Enter começa um novo marcador. Para matemática, clique em ∑ na barra de texto e digite LaTeX. Ela é composta na própria linha, no tamanho e na cor do texto. Pressione Escape duas vezes quando terminar.",
+        "pins": {
+          "box": "A caixa de texto em que você está digitando.",
+          "sigma": "Matemática na linha (∑) ou em uma linha própria (∫), digitada em LaTeX.",
+          "math": "A matemática, composta com KaTeX. Clique nela para alterá-la."
+        }
+      },
+      "outline": {
+        "title": "Planeje os minutos no roteiro",
+        "text": "Mude o painel esquerdo para Roteiro e a palestra vira uma lista dos seus slides. Dê a cada slide seus minutos, e o roteiro os soma e compara com a duração da palestra. As notas sob um slide são suas: nunca alteram o slide e não aparecem quando você apresenta.",
+        "pins": {
+          "tab": "Alterna entre os slides e o roteiro.",
+          "length": "A duração da palestra. A barra enche conforme você planeja os minutos.",
+          "minutes": "Os minutos que este slide recebe.",
+          "note": "Uma nota para você mesmo. Enter adiciona outra, e Tab a encaixa sob a de cima."
+        }
+      },
+      "theme": {
+        "title": "Troque o tema quando quiser",
+        "text": "Tema lista os temas ao lado do seu slide. Clique em um e todos os slides mudam junto. Personalizar cores ajusta as cores do próprio tema, e as abas Texto e CSS vão além. Salve o resultado em Meus temas para usá-lo na sua próxima palestra.",
+        "pins": {
+          "button": "Abre e fecha os temas.",
+          "custom": "As cores da página, do texto e dos títulos, alteradas para esta palestra.",
+          "mine": "Seus próprios temas, salvos de uma palestra de que você gosta."
+        }
+      },
+      "present": {
+        "title": "Adicione notas do apresentador e apresente",
+        "text": "Digite o que vai dizer na faixa abaixo do slide. A seta ao lado de Apresentar traz as formas de dar a palestra: tela cheia, Modo apresentador com suas notas, Ensaiar palestra para cronometrar um ensaio, e Apresentar ao vivo, um link que o público pode acompanhar nas próprias telas.",
+        "pins": {
+          "notes": "Notas do apresentador para este slide. Só você as vê.",
+          "presenter": "O slide em uma janela, com suas notas e um cronômetro.",
+          "practice": "Um ensaio, cronometrado slide a slide contra os minutos que você planejou.",
+          "live": "Um link para a plateia. Ela vê o slide em que você está e pode voltar aos anteriores."
+        }
+      },
+      "speaker-view": {
+        "title": "Dê a palestra pelo Modo apresentador",
+        "text": "O Modo apresentador abre uma janela com o slide, suas notas, um cronômetro e os próximos slides. Avance pela palestra com as setas do teclado, ou com Anterior e Próximo.",
+        "pins": {
+          "notes": "Suas notas para o slide que está na tela.",
+          "timer": "Há quanto tempo você está falando, e os botões para avançar.",
+          "upcoming": "Os próximos slides."
+        }
+      }
+    },
+    "docs": [
+      "Sua primeira apresentação",
+      "Fazer o roteiro de uma palestra",
+      "Texto e tipografia",
+      "Apresentar e exportar"
+    ]
+  },
+  "citations": {
+    "title": "Cite suas fontes",
+    "summary": "Traga um arquivo .bib, cite artigos nos seus slides e deixe a numeração e o slide de referências acompanharem você.",
+    "uses": [
+      "BibTeX",
+      "Zotero",
+      "Citações",
+      "Slide de referências"
+    ],
+    "steps": {
+      "import": {
+        "title": "Traga seu BibTeX",
+        "text": "Abra a bibliografia pelo menu Ferramentas. Cole entradas BibTeX ou envie um arquivo .bib e clique em Importar entradas. Artigos que já estão na biblioteca são ignorados, então importar o mesmo arquivo duas vezes não causa problema.",
+        "pins": {
+          "tab": "Importar BibTeX: cole entradas ou envie um arquivo .bib.",
+          "paste": "Suas entradas, em BibTeX.",
+          "import": "Adiciona-as à biblioteca desta palestra.",
+          "zotero": "Ou conecte sua biblioteca do Zotero e importe dela."
+        }
+      },
+      "library": {
+        "title": "Cite no cursor",
+        "text": "Coloque o cursor onde vai a citação, abra a bibliografia e clique em Citar ao lado do artigo. O marcador entra no cursor, como uma peça única que se move e é apagada inteira.",
+        "pins": {
+          "entry": "Um artigo da biblioteca, com autores, ano e chave BibTeX.",
+          "cite": "Coloca o marcador dele no cursor.",
+          "count": "Quantos artigos da biblioteca os slides citam."
+        }
+      },
+      "marker": {
+        "title": "Os números se mantêm em ordem sozinhos",
+        "text": "Os marcadores são numerados na ordem em que a palestra os cita, slide a slide e de cima para baixo. Aqui Zwicky foi citado primeiro, mas Rubin vem antes no slide, então Rubin é [1]. Mova um slide e os números acompanham.",
+        "pins": {
+          "marker": "Os marcadores, numerados na ordem de leitura da palestra."
+        }
+      },
+      "references": {
+        "title": "Um slide de referências, feito para você",
+        "text": "Assim que a palestra cita um artigo, um slide de Referências aparece no final. Ele lista só os artigos que você cita, com links para os DOIs, e vai aonde a palestra for. Para alterá-lo, altere a bibliografia: o slide acompanha.",
+        "pins": {
+          "thumb": "O slide de referências, sempre o último.",
+          "slide": "A pré-visualização dele, feita a partir do que os slides citam.",
+          "auto": "Feito para você, então não há nada para editar à mão."
+        }
+      },
+      "style": {
+        "title": "Números, ou autor e ano",
+        "text": "A aba Configurações define como os marcadores aparecem, como números ou como autor e ano, e a ordem dos números: na ordem em que a palestra os cita, ou alfabética.",
+        "pins": {
+          "style": "Numerados, como [1], ou autor e ano, como (Rubin & Ford, 1970).",
+          "order": "Numere-os na ordem em que a palestra os cita, ou em ordem alfabética pelo primeiro autor."
+        }
+      }
+    },
+    "docs": [
+      "Citações e bibliografia"
+    ]
+  },
+  "present-share": {
+    "title": "Ensaie e compartilhe",
+    "summary": "Cronometre um ensaio contra o seu plano, veja quais slides passaram do tempo e envie a palestra como link, arquivo ou site no GitHub Pages.",
+    "uses": [
+      "Ensaiar palestra",
+      "Link de compartilhamento",
+      "Exportar",
+      "GitHub"
+    ],
+    "steps": {
+      "practice": {
+        "title": "Cronometre um ensaio",
+        "text": "Ensaiar palestra apresenta a palestra com um cronômetro em cada slide, comparado com os minutos que você planejou no roteiro. Fale como falaria na sala, pause se for interrompido e clique em Terminar no final.",
+        "pins": {
+          "slide": "O tempo deste slide, contra os minutos planejados para ele.",
+          "talk": "A palestra até aqui, e quanto você está adiantado ou atrasado em relação ao plano.",
+          "finish": "Encerra o ensaio e o guarda."
+        }
+      },
+      "runs": {
+        "title": "Veja onde passou do tempo",
+        "text": "Cada ensaio fica guardado com a palestra: o tempo de cada slide contra o plano, acima em laranja e abaixo em azul. Planejar a partir deste ensaio transforma os tempos que você levou no novo plano. Só você vê seus ensaios; eles não são compartilhados nem publicados.",
+        "pins": {
+          "table": "Tempo planejado e ensaiado, slide a slide.",
+          "use": "Transforma o tempo ensaiado de cada slide nos minutos planejados."
+        }
+      },
+      "share": {
+        "title": "Envie um link",
+        "text": "Ativar compartilhamento cria um link que abre a palestra em qualquer navegador, sem instalar nada. Para que alguém edite com você, convide a pessoa em Compartilhar › Editores.",
+        "pins": {
+          "link": "O link. Clique para copiá-lo.",
+          "stop": "Desativa o link de vez. Compartilhar de novo cria um novo."
+        }
+      },
+      "export": {
+        "title": "Ou envie um arquivo",
+        "text": "Exportar salva a palestra como PDF, arquivo do PowerPoint ou HTML que apresenta como o Parallax, com controles deslizantes e tudo. O HTML offline leva tudo dentro dele, então roda de um pendrive sem conexão.",
+        "pins": {
+          "export": "Arquivo › Exportar.",
+          "formats": "PDF, PowerPoint, HTML da palestra ou de um slide, e HTML offline."
+        }
+      },
+      "github": {
+        "title": "Ou coloque no GitHub",
+        "text": "Conecte um repositório uma vez, com um token do GitHub. Cada envio é um commit com o HTML da palestra, o JSON e as figuras, então qualquer versão fica disponível para voltar. Ative o GitHub Pages e a palestra ganha um endereço próprio.",
+        "pins": {
+          "repo": "O repositório para onde vão suas palestras.",
+          "message": "O que este envio muda, para o commit.",
+          "push": "Envia a palestra para o GitHub."
+        }
+      }
+    },
+    "docs": [
+      "Apresentar e exportar",
+      "Exportar e compartilhar",
+      "Editar com outras pessoas"
+    ]
+  },
+  "live-polls": {
+    "title": "Faça enquetes com o público",
+    "summary": "Coloque uma pergunta em um slide, deixe a plateia responder pelo celular durante a apresentação ao vivo, aprove palavras e perguntas, faça um gráfico das respostas, rode um jogo de mercado e guarde os resultados.",
+    "uses": [
+      "Enquetes",
+      "Apresentar ao vivo",
+      "Quizzes",
+      "Perguntas",
+      "Gráficos"
+    ],
+    "steps": {
+      "add": {
+        "title": "Adicione uma enquete",
+        "text": "Abra Inserir na barra de ferramentas e, em Interativos, escolha Enquete e depois o tipo que quiser: enquete, quiz, palpite numérico, avaliação, nuvem de palavras, perguntas ou jogo de mercado. Ela entra no slide em que você está, pronta para preencher. Cada slide faz uma enquete por vez.",
+        "pins": {
+          "insert": "Tudo o mais que pode ir em um slide.",
+          "poll": "Enquete, em Interativos.",
+          "kinds": "Os tipos de enquete."
+        }
+      },
+      "quiz": {
+        "title": "Escreva a pergunta",
+        "text": "Clique na enquete e escreva a pergunta e as respostas, de 2 a 10, no painel à direita. Marque Certa ao lado de uma resposta para transformar a enquete em quiz, que mostra o que estava certo quando você quiser.",
+        "pins": {
+          "question": "A pergunta.",
+          "answers": "As respostas. Adicione mais abaixo delas.",
+          "correct": "Marca a resposta certa. Marque mais de uma se houver mais de uma certa.",
+          "votes": "Se as barras crescem enquanto as pessoas votam, ou esperam até a votação fechar."
+        }
+      },
+      "kinds": {
+        "title": "Escolha como as pessoas respondem",
+        "text": "Responder com define o que os celulares pedem: uma das suas respostas, um número, uma avaliação, palavras, perguntas ou um mercado. Uma nuvem de palavras aceita frases curtas, até cinco por pessoa, e desenha maiores as mais comuns. Com a aprovação ativada, nenhuma palavra chega à tela antes de você vê-la.",
+        "pins": {
+          "kind": "O tipo de resposta.",
+          "each": "Quantas palavras cada pessoa pode enviar.",
+          "approve": "Segura cada palavra até você aprová-la.",
+          "cloud": "O slide, com palavras de exemplo até chegarem as de verdade."
+        }
+      },
+      "branch": {
+        "title": "Deixe o público escolher para onde ir",
+        "text": "Crie os slides para onde você pode ir, marque As respostas escolhem o próximo slide e escolha um para cada resposta. Em Apresentar ao vivo, o primeiro clique fecha a votação e marca a vencedora, e o seguinte vai para o slide dela. Em uma palestra compartilhada ou exportada, clicar em uma resposta leva até lá.",
+        "pins": {
+          "check": "Transforma as respostas em escolhas de slide.",
+          "goes": "O slide a que cada resposta leva.",
+          "slide": "A enquete, como o público vai vê-la."
+        }
+      },
+      "start": {
+        "title": "Comece a apresentação ao vivo",
+        "text": "As enquetes recebem votos em Apresentar ao vivo, na versão hospedada do Parallax. Abra o menu ao lado de Apresentar e escolha Apresentar ao vivo: a palestra abre em uma nova janela para pôr no projetor. A sessão continua até você pressionar Parar na barra vermelha AO VIVO.",
+        "pins": {
+          "arrow": "O menu ao lado de Apresentar.",
+          "live": "Inicia uma sessão.",
+          "results": "O que as sessões anteriores responderam (a última etapa)."
+        }
+      },
+      "votes": {
+        "title": "Abra uma enquete, feche-a, revele-a",
+        "text": "Vá para o slide de uma enquete e a votação abre, com um QR code, um endereço curto e um código de seis caracteres para entrar. Pressione → (ou seu passador de slides) para fechar a votação e, em um quiz, pressione de novo para mostrar a resposta certa. Voltar a uma enquete a abre de novo, com os votos que ela já tem.",
+        "pins": {
+          "join": "O QR code, o endereço e o código.",
+          "badge": "O código da sessão e quantos celulares estão conectados.",
+          "bars": "Os votos em cada resposta, conforme chegam.",
+          "status": "Se a votação está aberta e quantos já responderam."
+        },
+        "tip": "No plano gratuito, até 50 celulares podem votar em uma sessão. Os planos pagos permitem 500."
+      },
+      "phones": {
+        "title": "Seu público responde pelo celular",
+        "text": "As pessoas escaneiam o código ou digitam o endereço, sem app e sem conta. O celular mostra a pergunta na tela e nada mais: elas tocam em uma resposta, ou digitam um número ou palavras, e podem mudar até a votação fechar. Os votos são anônimos.",
+        "pins": {
+          "options": "Uma pergunta de quiz: um toque responde.",
+          "sent": "Avisa que a resposta foi enviada.",
+          "number": "Um palpite numérico: digite e envie."
+        }
+      },
+      "review": {
+        "title": "Receba perguntas e aprove o que aparece",
+        "text": "Com Perguntas em qualquer slide, os celulares podem fazer perguntas e votar nas dos outros desde o início da sessão, e o slide lista primeiro as mais votadas. Moderar, na barra AO VIVO, abre sua página de palavras e perguntas: escaneie o QR code dela com seu próprio celular, ou abra-a em uma tela que o público não vê.",
+        "pins": {
+          "ask": "Uma pergunta do celular de alguém, enviada a qualquer momento.",
+          "waiting": "Ela espera até você aprová-la.",
+          "approve": "Na sua página: aprove ou oculte.",
+          "answered": "Tira do slide uma pergunta que você já respondeu."
+        },
+        "tip": "Qualquer pessoa com o link da página de moderação pode aprovar palavras e perguntas, então guarde-o só para você."
+      },
+      "graph": {
+        "title": "Faça um gráfico das respostas",
+        "text": "Selecione uma enquete numérica e escolha Adicionar um gráfico das respostas, ou adicione uma enquete como + Dados em qualquer gráfico. O gráfico se preenche conforme as pessoas respondem. Pergunte o máximo que cada um pagaria, e ele desenha a curva de demanda do seu próprio público, pronta para comparar com a de um modelo.",
+        "pins": {
+          "price": "Cada preço que alguém respondeu.",
+          "curve": "A curva de demanda da turma.",
+          "count": "Quantos pagariam pelo menos esse valor."
+        }
+      },
+      "market": {
+        "title": "Rode um mercado",
+        "text": "Um jogo de mercado transforma os celulares em compradores, cada um com um valor privado, e vendedores, cada um com um custo privado, e cada um envia uma oferta. O primeiro clique os casa a um único preço, sobre a oferta e a demanda que as ofertas formam. O seguinte revela os valores e custos reais, e o equilíbrio que eles implicam.",
+        "pins": {
+          "key": "O que é cada linha.",
+          "price": "O preço a que o mercado chegou.",
+          "equilibrium": "Onde os valores e custos reais se encontram.",
+          "status": "Os negócios feitos e a parcela dos ganhos possíveis."
+        },
+        "tip": "Duplique o slide para outra rodada: todos recebem um novo papel."
+      },
+      "results": {
+        "title": "Guarde os resultados",
+        "text": "Resultados das enquetes lista cada sessão dos últimos 30 dias com o que foi respondido e perguntado. Baixar CSV salva as respostas de uma sessão como planilha, uma linha por resposta, sem nada que diga quem as deu. As sessões são excluídas após 30 dias, então salve o que quiser guardar.",
+        "pins": {
+          "sessions": "Cada sessão ao vivo desta palestra.",
+          "answers": "Como a plateia respondeu.",
+          "csv": "Salva as respostas da sessão em um arquivo."
+        }
+      }
+    },
+    "docs": [
+      "Enquetes",
+      "Apresentar"
+    ]
+  },
+  "custom-themes": {
+    "title": "Deixe um tema com a sua cara",
+    "summary": "Mude as cores, as fontes e os tamanhos de texto de um tema, estilize os slides com seu próprio CSS e salve o resultado como tema para a próxima palestra.",
+    "uses": [
+      "Temas",
+      "Cores",
+      "Fontes",
+      "CSS",
+      "Meus temas"
+    ],
+    "steps": {
+      "colors": {
+        "title": "Parta de um tema e mude as cores",
+        "text": "Clique em Tema e escolha o tema mais próximo do que você quer; aqui é o Simple. Abra Personalizar cores para mudar as cores da página, do texto, dos títulos e dos links nesta apresentação. A cor de destaque não aparece sozinha em lugar nenhum: ela existe para o seu CSS usar.",
+        "pins": {
+          "tabs": "Cores, Texto e CSS: as três camadas do visual de uma apresentação.",
+          "colors": "As cores desta apresentação, por cima das do tema. A seta ao lado de uma a restaura.",
+          "accent": "A cor de destaque, para regras CSS usarem como var(--px-accent)."
+        }
+      },
+      "text": {
+        "title": "Defina as fontes e os tamanhos",
+        "text": "A aba Texto define o tamanho dos títulos e do corpo do texto de todos os slides, e as fontes usadas. A amostra no topo mostra o resultado antes de você olhar um slide. Texto que você dimensionou à mão mantém o próprio tamanho.",
+        "pins": {
+          "specimen": "Uma amostra dos títulos e do corpo do texto, como vão ficar.",
+          "sizes": "Tamanhos em pixels do slide: cabeçalhos de seção, títulos dos slides, títulos de colunas e corpo do texto.",
+          "fonts": "Uma fonte para o corpo do texto e outra para os títulos, e o peso dos títulos."
+        }
+      },
+      "css": {
+        "title": "Escreva CSS para os slides",
+        "text": "A aba CSS é uma folha de estilos para os slides desta apresentação. Ela muda o slide enquanto você digita, e vai junto quando você apresenta, compartilha ou exporta um PDF. Começar de um exemplo insere três regras: uma linha sob os títulos dos slides, marcadores quadrados e cabeçalhos de seção na cor de destaque.",
+        "pins": {
+          "css": "A folha de estilos da apresentação. As regras valem só dentro dos slides.",
+          "title": "Um título de slide com a primeira regra: uma linha na cor de destaque.",
+          "hooks": "O que uma regra pode atingir: todos os slides, um layout, caixas de texto, espaços reservados e as cores do slide."
+        }
+      },
+      "section": {
+        "title": "Estilize um layout",
+        "text": "Todo slide carrega o nome do seu layout, então uma regra pode estilizar um tipo de slide. Aqui [data-layout=section-header] coloca os cabeçalhos de seção na cor de destaque, em branco. A cor da página de um slide é definida no próprio slide, então uma regra de fundo precisa de !important.",
+        "pins": {
+          "slide": "Um cabeçalho de seção, estilizado pela regra do seu layout.",
+          "rule": "A regra: .px-slide[data-layout=section-header]."
+        }
+      },
+      "save": {
+        "title": "Salve como tema",
+        "text": "O + ao lado de Meus temas salva o visual da apresentação, com tema, cores, fontes, tamanhos e CSS, sob um nome. Clique nele em outra apresentação para usá-lo lá. Exportar salva um tema como arquivo para compartilhar; Importar traz um.",
+        "pins": {
+          "save": "Salva o visual desta apresentação como tema.",
+          "saved": "Seu tema, pronto para suas outras apresentações. O visto mostra que esta apresentação o usa.",
+          "files": "Importe um tema de um arquivo, ou exporte o desta apresentação."
+        }
+      }
+    },
+    "docs": [
+      "Temas",
+      "Texto e tipografia"
+    ]
+  },
+  "collaborators": {
+    "title": "Convide colaboradores",
+    "summary": "Envie um link de convite, editem a palestra juntos vendo quem está onde e remova editores quando terminar. Ou dê a um app de chat de IA um link só dele.",
+    "uses": [
+      "Link de convite",
+      "Edição em tempo real",
+      "Editores",
+      "Colaboradores de IA"
+    ],
+    "steps": {
+      "share-menu": {
+        "title": "Abra os editores",
+        "text": "Compartilhar, ao lado de Apresentar, tem três formas de dar acesso. Um link de compartilhamento deixa qualquer pessoa ver a palestra. Editores é para quem vai alterá-la com você. Um link de colaborador de IA é para um app de chat de IA.",
+        "pins": {
+          "share": "Compartilhar, no canto superior direito do editor.",
+          "editors": "Quem edita a palestra, e o link que convida essas pessoas.",
+          "ai": "Um link para o Claude, o ChatGPT ou outro app de chat de IA (a última etapa)."
+        }
+      },
+      "invite-link": {
+        "title": "Ative o link de convite e envie",
+        "text": "Clique em Ativar link de convite, depois em Copiar, e envie o link por e-mail ou chat. Qualquer pessoa que o abrir com a sessão iniciada pode editar a palestra. Os envios dela contam no seu armazenamento, e excluir a palestra, links de compartilhamento, apresentar ao vivo e o GitHub continuam com você.",
+        "pins": {
+          "link": "O link de convite.",
+          "copy": "Copia o link, para enviar.",
+          "new": "Substitui o link, caso ele tenha ido para onde não devia. O antigo para de funcionar.",
+          "off": "Faz o link parar de funcionar para quem é novo. Quem já entrou continua."
+        }
+      },
+      "accept": {
+        "title": "A pessoa aceita",
+        "text": "Quem abre o link entra na conta, se ainda não tiver entrado, e vê de quem é a palestra. Aceitar e abrir torna a pessoa editora e a leva direto para o editor.",
+        "pins": {
+          "who": "Quem convidou, e para quê.",
+          "accept": "Torna a pessoa editora e abre a palestra."
+        }
+      },
+      "shared": {
+        "title": "Ela aparece no painel inicial da pessoa",
+        "text": "Daí em diante a palestra fica no painel inicial da pessoa, em Compartilhadas com você, com o nome do proprietário. Quando ela terminar, Sair tira a palestra de lá.",
+        "pins": {
+          "section": "Apresentações que outras pessoas a convidaram para editar.",
+          "owner": "De quem é a palestra.",
+          "leave": "Sair: parar de editá-la e tirá-la do painel inicial."
+        }
+      },
+      "together": {
+        "title": "Editem ao mesmo tempo",
+        "text": "Todos que editam veem as alterações dos outros enquanto são feitas, e não há nada para salvar: Salvo, ao lado do título, significa que todos já têm as suas. O editor mostra quem está aqui e onde: uma foto de cada pessoa junto ao título, um ponto na cor dela no slide em que ela está e um contorno no que ela selecionou.",
+        "pins": {
+          "avatars": "Quem mais está editando. Clique em alguém para ir ao slide dessa pessoa.",
+          "selected": "O que Sam selecionou, contornado na cor de Sam.",
+          "editing": "Maya está digitando nesta caixa, então ela fica fechada para todos os outros até Maya terminar.",
+          "dot": "Claude, um colaborador de IA, trabalhando no slide 5."
+        },
+        "tip": "Desfazer desfaz só as suas próprias alterações, nunca as dos outros."
+      },
+      "people": {
+        "title": "Veja quem edita e remova alguém",
+        "text": "Editores lista todos que podem editar a palestra. Quando o trabalho terminar, remova as pessoas que entraram e depois desative o link ou crie um novo: enquanto o link antigo funcionar, qualquer pessoa com ele pode entrar de novo.",
+        "pins": {
+          "owner": "Você, o proprietário.",
+          "editor": "Alguém que entrou pelo link.",
+          "remove": "Remove a pessoa, para que ela não possa mais abrir a palestra."
+        }
+      },
+      "ai": {
+        "title": "Ou convide uma IA",
+        "text": "Um link de colaborador de IA deixa um app de chat de IA, como o Claude ou o ChatGPT, ler e alterar a palestra enquanto você conversa com ele: “enxugue o slide 4”, “o que está faltando?”. Adicione o link ao app como conector. A IA aparece como mais um editor, e uma versão é salva antes de cada sessão, para você poder desfazer as alterações dela pelo Histórico de versões.",
+        "pins": {
+          "name": "O nome com que ela aparece no editor.",
+          "lasts": "Por quanto tempo o link funciona: 7, 30 ou 90 dias, ou até você revogá-lo.",
+          "make": "Cria o link. Copie-o na hora: ele não é mostrado de novo."
+        }
+      }
+    },
+    "docs": [
+      "Editar com outras pessoas",
+      "Colaboradores de IA"
+    ]
+  },
+  "plot-import": {
+    "title": "Traga uma figura do matplotlib",
+    "summary": "Importe uma figura salva do matplotlib em SVG ou PDF, faça suas camadas aparecerem uma etapa por vez, ajuste-a a um slide escuro e anote seus dados. Ou transforme-a em um gráfico interativo.",
+    "uses": [
+      "matplotlib",
+      "SVG",
+      "PDF",
+      "Etapas",
+      "Anotações",
+      "Gráficos"
+    ],
+    "steps": {
+      "charts": {
+        "title": "Abra a importação de gráficos",
+        "text": "Salve a figura no matplotlib com savefig como .svg ou .pdf, não PNG: um arquivo vetorial ainda guarda os dados. Depois escolha Gráfico de SVG/PDF em Gráficos e selecione o arquivo. Ele também fica em Inserir › Gráficos na barra de menus. Você também pode soltar o arquivo em um slide e escolher Editar camadas da figura… no menu do botão direito.",
+        "pins": {
+          "charts": "Gráficos: gráficos, diagramas e figuras trazidos de arquivos.",
+          "plot": "Lê uma figura do matplotlib salva em SVG ou PDF."
+        }
+      },
+      "read": {
+        "title": "Veja o que foi lido",
+        "text": "A figura é lida no seu navegador, e nada é enviado até você inseri-la. A caixa de diálogo mostra a figura com os eixos encontrados contornados, suas escalas e intervalos abaixo dela, e as camadas encontradas, nomeadas a partir da legenda da figura.",
+        "pins": {
+          "axes": "Os eixos que foram lidos, contornados na figura.",
+          "modes": "Manter o desenho do próprio matplotlib, ou reconstruir os dados como um gráfico do Parallax (a última etapa).",
+          "layers": "Cada camada: uma linha, um conjunto de pontos ou barras, com suas barras de erro e entrada na legenda."
+        }
+      },
+      "steps": {
+        "title": "Escolha quando cada camada aparece",
+        "text": "Uma camada pode aparecer com o slide, ou em uma etapa posterior enquanto você avança pela palestra. Aqui as medições aparecem primeiro, depois o que estrelas e gás sozinhos dariam, depois o ajuste com um halo escuro. Renomeie uma camada e a entrada dela na legenda acompanha. Desmarque uma camada para deixá-la de fora.",
+        "pins": {
+          "name": "O nome da camada, como o editor a lista.",
+          "appears": "A etapa em que ela aparece, ou Com o slide.",
+          "leaves": "A etapa em que ela sai, se não deve ficar até o fim.",
+          "order": "Uma por etapa traz as camadas na ordem da legenda. Todas de uma vez mostra todas juntas."
+        }
+      },
+      "look": {
+        "title": "Ajuste ao slide",
+        "text": "Em um slide escuro, ative Fundo transparente para o slide aparecer por trás, e mude Eixos e texto para Escuro para ter marcas, eixos e rótulos brancos. As camadas mantêm as próprias cores, então clique na amostra de uma camada preta para desenhá-la em branco. Títulos e rótulos dos eixos podem ser reescritos para a palestra. A pré-visualização mostra a figura como ela vai ficar.",
+        "pins": {
+          "clear": "Deixa de fora o branco atrás da figura, como faz savefig(transparent=True).",
+          "dark": "Texto e linhas brancos, para um slide escuro.",
+          "color": "A cor de uma camada: marcadores, barras de erro e entrada na legenda. ↺ a restaura.",
+          "words": "Um título ou rótulo, reescrito e desenhado de novo na fonte do próprio matplotlib."
+        }
+      },
+      "annotate": {
+        "title": "Aponte para os dados",
+        "text": "Escolha + Seta e clique em um ponto da figura: a seta se prende ao ponto de dados mais próximo. Digite o texto e arraste-o para um lugar livre. Um anel circunda um ponto e uma caixa marca um intervalo. Cada anotação ganha uma etapa própria, para começar depois das camadas.",
+        "pins": {
+          "arrow": "Texto com uma seta até um ponto. Anel e Caixa ficam ao lado.",
+          "note": "A anotação, presa ao seu ponto nos dados.",
+          "row": "O texto, para onde ela aponta e as etapas em que entra e sai."
+        }
+      },
+      "slide": {
+        "title": "No slide, uma etapa por vez",
+        "text": "A figura vai para o slide como um grupo de imagens, uma por camada, cada uma oculta até a sua etapa. Ao abrir mostra o slide como ele começa: só as medições. O arquivo é salvo com a figura, então você pode renomear camadas ou mudar suas etapas, cores e visual a qualquer momento pelo menu do botão direito da figura.",
+        "pins": {
+          "figure": "A figura: suas camadas empilhadas em um grupo, com as anotações como texto e setas.",
+          "edit": "Abre a mesma caixa de diálogo de novo, para alterar as camadas."
+        }
+      },
+      "graph": {
+        "title": "Ou faça um gráfico com os dados",
+        "text": "Escolha Fazer um gráfico dos dados e os dados das camadas vão para um conjunto de dados vinculado à palestra, plotado por um gráfico do Parallax no visual da apresentação. Você pode apontar para ele, mudar o estilo e alterá-lo como qualquer outro gráfico.",
+        "pins": {
+          "mode": "Um gráfico interativo em vez do desenho do matplotlib.",
+          "fidelity": "Exato: pontos e barras onde o arquivo os coloca. Como desenhado: linhas pelos pontos com que o matplotlib as desenhou.",
+          "dataset": "Para onde vão os dados: um conjunto de dados com o nome do arquivo."
+        }
+      },
+      "graph-slide": {
+        "title": "Um gráfico no visual da apresentação",
+        "text": "O gráfico usa as fontes da apresentação e as cores da figura, e suas camadas continuam entrando uma etapa por vez. Editar gráfico… muda todo o resto, e ao apresentar você pode mover, aproximar e passar o mouse sobre uma curva para ler seus valores.",
+        "pins": {
+          "graph": "Um gráfico do Parallax com os dados da figura."
+        }
+      }
+    },
+    "docs": [
+      "Importar uma figura do matplotlib",
+      "Agentes de IA (import_plot)"
+    ]
+  },
+  "translations": {
+    "title": "Traduza uma apresentação",
+    "summary": "Adicione um idioma a uma palestra, traduza todos os textos de uma vez com DeepL, Google, seu navegador ou um chat de IA, revise os rascunhos e apresente em qualquer um dos idiomas.",
+    "uses": [
+      "Traduções",
+      "Tabela de revisão",
+      "Tradução automática",
+      "Idioma de edição"
+    ],
+    "steps": {
+      "language": {
+        "title": "Diga em que idioma estão os slides",
+        "text": "Abra Configurações, ao lado de Plugins, e escolha em Idioma do conteúdo o idioma em que os slides estão escritos. As traduções partem dele. Apresentações novas já vêm com o idioma em que o Parallax está sendo exibido.",
+        "pins": {
+          "content": "O idioma em que os slides estão escritos: aqui, inglês.",
+          "help": "Ele também informa a leitores de tela, buscadores e à hifenização em que idioma estão os slides.",
+          "none": "Os idiomas para os quais a palestra está traduzida: nenhum ainda."
+        }
+      },
+      "add": {
+        "title": "Adicione um idioma",
+        "text": "Escolha um idioma em Adicionar um idioma. Ele entra na lista com a contagem dos seus textos, todos faltando no início. Os slides, imagens e gráficos são compartilhados entre os idiomas: cada tradução guarda só as próprias palavras, e os próprios tamanhos de caixa quando as palavras precisam de mais espaço.",
+        "pins": {
+          "language": "Espanhol, a nova tradução.",
+          "counts": "Quantos dos seus textos estão revisados, em rascunho, desatualizados ou faltando.",
+          "review": "Abre a tabela de revisão do espanhol (o próximo passo).",
+          "swap": "Torna o espanhol o idioma próprio dos slides, mantendo o inglês como tradução.",
+          "more": "Adicione outro idioma. No plano Free do site hospedado, uma palestra tem uma tradução; Pro e Team, quantas você quiser."
+        }
+      },
+      "review": {
+        "title": "Abra a tabela de revisão",
+        "text": "A tabela de revisão lista todos os textos da palestra na ordem dos slides: títulos, caixas de texto, notas do apresentador e o título da apresentação. Ela abre ao lado do editor, então o slide continua à vista. Clique em uma linha para mostrar o slide dela.",
+        "pins": {
+          "filters": "Mostre só os textos faltando, em rascunho, desatualizados ou revisados, ou os de um slide.",
+          "source": "O texto em inglês.",
+          "box": "Digite o espanhol aqui. Ele é salvo quando você sai da caixa e conta como revisado.",
+          "status": "Faltando: ainda não traduzido. Quem assiste vê o texto em inglês no lugar."
+        }
+      },
+      "machine": {
+        "title": "Traduza todos de uma vez",
+        "text": "Os botões no topo traduzem de uma só vez todos os textos faltando e desatualizados, e salvam os resultados como rascunhos para você ler. Fórmulas, citações e código dentro das caixas de texto ficam exatamente como estão.",
+        "pins": {
+          "browser": "O tradutor embutido do Chrome, no seu próprio computador: nada é enviado a lugar nenhum.",
+          "deepl": "DeepL ou Google Tradutor, com uma chave da sua própria conta no serviço. Os dois têm cotas gratuitas.",
+          "chat": "Qualquer chat de IA: copie os textos com instruções, cole lá e depois cole a resposta aqui.",
+          "keys": "Onde você adiciona uma chave do DeepL ou do Google, guardada criptografada no servidor."
+        }
+      },
+      "drafts": {
+        "title": "Leia os rascunhos",
+        "text": "Toda tradução automática chega como rascunho. Leia cada uma, corrija na caixa se precisar e confirme. Um texto corrigido já conta como revisado.",
+        "pins": {
+          "done": "Quantos textos foram traduzidos, e quais foram pulados.",
+          "draft": "Rascunho: traduzido por máquina, ainda não revisado. Confirmar marca como revisado.",
+          "fix": "Mude a redação aqui se o rascunho errou.",
+          "all": "Marca todos os rascunhos como revisados de uma vez."
+        },
+        "tip": "Gráficos, diagramas e notação musical são escritos em pequenas linguagens próprias, que um tradutor quebraria, então são pulados. Traduza esses à mão na tabela ou com um chat de IA."
+      },
+      "edit": {
+        "title": "Edite os slides em espanhol",
+        "text": "Escolha espanhol no seletor Idioma de edição para ver os slides como quem lê em espanhol vai ver. Mude as palavras e alargue uma caixa se uma frase mais longa precisar de espaço: o espanhol guarda os próprios tamanhos, e o slide em inglês não se mexe. Adicionar slides ou trocar imagens é feito em inglês.",
+        "pins": {
+          "switch": "O seletor Idioma de edição: inglês ou uma das traduções.",
+          "banner": "Qual idioma você está editando, com um caminho de volta ao inglês.",
+          "slide": "O slide, em espanhol.",
+          "status": "O status do texto selecionado, com Confirmar para um rascunho."
+        },
+        "tip": "Se depois você mudar o texto em inglês, as traduções dele são marcadas como desatualizadas, não apagadas. Quem assiste continua vendo o espanhol antigo até você atualizar, e uma nova rodada do tradutor refaz só esses."
+      },
+      "present": {
+        "title": "Apresente e compartilhe em qualquer um dos idiomas",
+        "text": "Apresentar, links compartilhados e exportações aceitam um idioma. Quem assiste escolhe o seu no menu ao lado de Tela cheia e continua no mesmo slide. Um link compartilhado abre no idioma de quem o abre, se a palestra tiver esse idioma; Compartilhar › Abre em define um idioma para todos.",
+        "pins": {
+          "menu": "O menu de idiomas, ao lado de Tela cheia.",
+          "languages": "Os idiomas da palestra. Um idioma só com rascunhos aparece como Tradução automática."
+        }
+      }
+    },
+    "docs": [
+      "Traduzir apresentações"
+    ]
+  }
+}

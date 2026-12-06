@@ -1,15 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The site's legal and help pages, written in Markdown in server/content and
 // drawn in the shell the site's own pages share (site-pages.js): /privacy, the
 // privacy policy of the hosted service, and /support, where to find help. Cloud only, since a self-hosted copy isn't
 // ours to make promises for (server/index.js). Each page is read and drawn
-// once, when it's first asked for.
+// once, when it's first asked for. /support comes in the reader's language
+// (server/content/support.<lang>.md, its title in server/i18n's site.support);
+// the privacy policy is in English only.
 
 const fs = require('fs')
 const path = require('path')
 const { sitePage, pageMeta, landingTabs, SIGN_IN } = require('./site-pages')
+const { serverT } = require('../i18n')
 
 const PAGES = {
   privacy: {
@@ -21,6 +24,7 @@ const PAGES = {
     file: 'support.md',
     title: 'Help and support',
     description: 'Find answers in the Parallax docs, report a problem, or email support.',
+    translated: true,
   },
 }
 
@@ -46,30 +50,42 @@ const STYLES = `
 
 const drawn = new Map()
 
+// A page's file in `lang`, or in English
+function fileOf(name, lang) {
+  const dir = path.join(__dirname, '..', 'content')
+  const own = PAGES[name].translated && lang !== 'en' && /^[a-z]{2}$/.test(lang) ? path.join(dir, PAGES[name].file.replace(/\.md$/, `.${lang}.md`)) : null
+  return own && fs.existsSync(own) ? { file: own, lang } : { file: path.join(dir, PAGES[name].file), lang: 'en' }
+}
+
 // A page's HTML, from its Markdown: ours, so not sanitized
-async function bodyOf(name) {
-  if (drawn.has(name)) return drawn.get(name)
+async function bodyOf(name, lang = 'en') {
+  const key = `${name}|${lang}`
+  if (drawn.has(key)) return drawn.get(key)
   const { Marked } = await import('marked')
-  const markdown = fs.readFileSync(path.join(__dirname, '..', 'content', PAGES[name].file), 'utf8')
+  const markdown = fs.readFileSync(fileOf(name, lang).file, 'utf8')
   const html = new Marked({ gfm: true })
     .parse(markdown)
     // Addresses in the text become links
     .replace(/(^|[\s(>])([\w.+-]+@parallax-presentations\.com)(?![^<]*<\/a>)/g, '$1<a href="mailto:$2">$2</a>')
-  drawn.set(name, html)
+  drawn.set(key, html)
   return html
 }
 
 // The whole page for /<name>, or null for a page there isn't
-async function legalPage(name, { origin, analytics, index }) {
+// (`lang`, the reader's language, for a page that's translated into it)
+async function legalPage(name, { origin, analytics, index, lang = 'en' }) {
   const page = PAGES[name]
   if (!page) return null
+  lang = fileOf(name, lang).lang
+  const title = lang === 'en' ? `${page.title} · Parallax` : serverT(lang, `site.${name}.title`)
+  const description = lang === 'en' ? page.description : serverT(lang, `site.${name}.description`)
   return sitePage({
-    meta: pageMeta({ origin, path: `/${name}`, title: `${page.title} · Parallax`, description: page.description, index }),
-    analytics,
+    meta: pageMeta({ origin, path: `/${name}`, title, description, index }),
+    analytics, lang,
     nav: landingTabs(`/${name}`),
-    end: SIGN_IN,
+    end: [SIGN_IN[0], serverT(lang, 'site.chrome.signIn')],
     styles: STYLES,
-    main: `<article class="legal">${await bodyOf(name)}</article>`,
+    main: `<article class="legal">${await bodyOf(name, lang)}</article>`,
   })
 }
 

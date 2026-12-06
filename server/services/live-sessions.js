@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Live presenting, in the cloud version: sessions and their polls. A session
 // has a six-character code, which its audience uses without signing in, to

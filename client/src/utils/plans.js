@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
+
+import { tActive, intlLocale } from '../i18n'
 
 // Wording for a plan's limits, as the server gives them: maxPresentations is
-// how many of their own presentations someone can edit (their newest; older
-// ones are read-only), null for no limit; maxFileBytes null for no limit
+// how many of their own presentations someone can have, null for no limit;
+// maxFileBytes null for no limit
 // beyond the server's own.
 
 export function formatSize(bytes) {
@@ -12,17 +14,17 @@ export function formatSize(bytes) {
   return `${Math.round(bytes / (1024 * 1024))} MB`
 }
 
-// One line per limit, e.g. ['3 editable presentations, older ones read-only', '100 MB storage']
+// One line per limit, e.g. ['Up to 5 presentations', '250 MB storage']
 export function planSummary(limits) {
   if (!limits) return []
   const { maxPresentations, storageBytes, maxFileBytes } = limits
   const lines = [
     maxPresentations == null
-      ? 'Unlimited presentations'
-      : `${maxPresentations} editable presentation${maxPresentations === 1 ? '' : 's'}, older ones read-only`,
-    `${formatSize(storageBytes)} storage`,
+      ? tActive('plans.unlimited')
+      : tActive('plans.max', { count: maxPresentations }),
+    tActive('plans.storage', { size: formatSize(storageBytes) }),
   ]
-  if (maxFileBytes) lines.push(`Files up to ${formatSize(maxFileBytes)} each`)
+  if (maxFileBytes) lines.push(tActive('plans.filesUpTo', { size: formatSize(maxFileBytes) }))
   return lines
 }
 
@@ -39,10 +41,10 @@ export function discountedPrice(price, discount) {
 export function discountText(discount) {
   if (!discount) return ''
   const amount = discount.percentOff != null
-    ? `${discount.percentOff}% off`
-    : `${((discount.amountOffCents || 0) / 100).toLocaleString('en-US', { style: 'currency', currency: String(discount.currency || 'usd').toUpperCase() })} off`
-  if (discount.duration === 'repeating' && discount.durationMonths) return `${amount} for ${discount.durationMonths} months`
-  if (discount.duration === 'once') return `${amount} the first time`
+    ? tActive('plans.percentOff', { percent: discount.percentOff })
+    : tActive('plans.amountOff', { amount: ((discount.amountOffCents || 0) / 100).toLocaleString(intlLocale(), { style: 'currency', currency: String(discount.currency || 'usd').toUpperCase() }) })
+  if (discount.duration === 'repeating' && discount.durationMonths) return tActive('plans.forMonths', { amount, count: discount.durationMonths })
+  if (discount.duration === 'once') return tActive('plans.firstTime', { amount })
   return amount
 }
 
@@ -51,10 +53,10 @@ export function discountText(discount) {
 // { amountCents, currency, interval }; without an amount, just how often.
 export function priceText({ amountCents, currency = 'usd', interval }, { perSeat = false, seats = null } = {}) {
   const per = interval === 'year' ? 'year' : 'month'
-  if (amountCents === null || amountCents === undefined) return `by the ${per}`
+  if (amountCents === null || amountCents === undefined) return tActive(`plans.by.${per}`)
   const cents = seats ? amountCents * seats : amountCents
-  const amount = (cents / 100).toLocaleString('en-US', {
+  const amount = (cents / 100).toLocaleString(intlLocale(), {
     style: 'currency', currency: String(currency).toUpperCase(), minimumFractionDigits: cents % 100 ? 2 : 0,
   })
-  return `${amount}${perSeat && !seats ? ' a seat' : ''} a ${per}`
+  return tActive(`plans.${perSeat && !seats ? 'perSeat' : 'per'}.${per}`, { amount })
 }

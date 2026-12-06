@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Reads a graph's expressions the way people type them into Desmos:
 // multiplication without a sign (2x, 3(x+1), ab), functions with or without

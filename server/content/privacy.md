@@ -1,8 +1,8 @@
 # Privacy policy
 
-_Last updated November 29, 2026_
+_Last updated December 6, 2026_
 
-Parallax is a presentation editor for science and teaching, run by Jess Birky. This policy says what the hosted service at parallax-presentations.com collects, why, who else handles it, and what you can do about it. It covers the website and editor, the MCP server that AI apps connect to, and the Parallax plugin for Claude.
+Parallax is a presentation editor for science and teaching, run by Parallax Presentations LLC. This policy says what the hosted service at parallax-presentations.com collects, why, who else handles it, and what you can do about it. It covers the website and editor, the MCP server that AI apps connect to, and the Parallax plugin for Claude.
 
 If you run Parallax yourself, on your own server or as the desktop app, your presentations stay where you run it, and this policy doesn't apply to them.
 
@@ -12,7 +12,7 @@ If you run Parallax yourself, on your own server or as the desktop app, your pre
 
 ### Your account
 
-- **From signing in**, through Clerk: your email address, name, profile picture and the way you sign in. Clerk handles passwords and sign-in codes; we never see them.
+- **From signing in**: your email address, name, profile picture and the way you sign in. If you sign in with Google or GitHub, that service tells us your email address, name and picture; we never see your password there. If you sign in with a code sent to your email, the code is stored only as a hash and expires after 10 minutes. Parallax has no passwords of its own.
 - **Sign-up questions**: your field, career stage, why you're trying Parallax and how you heard of it. They're optional, and you can skip them.
 - **Your plan**, and once paid plans start, whether you've paid. Card details go to Stripe and never reach us.
 
@@ -21,8 +21,9 @@ If you run Parallax yourself, on your own server or as the desktop app, your pre
 - Your presentations, the versions saved of them (History), and your folders.
 - Files you upload (pictures, video, PDFs, data), datasets, fonts and saved themes.
 - Teams you make or join, and the invitations you send, with the invitee's email address.
-- Services you connect: the tokens you give us for GitHub, Zotero or Zenodo, and the settings of live datasets (a source's request header is stored encrypted).
+- Services you connect: the tokens you give us for GitHub, Zotero or Zenodo, the keys you give us for DeepL or Google Translate (stored encrypted), and the settings of live datasets (a source's request header is stored encrypted).
 - AI access: your AI access tokens (stored only as a hash), AI collaborator links, the AI apps you sign in from, and which presentations each one changed and when.
+- Desktop apps you sign in from to keep an offline copy of your presentations, listed in your account so you can sign them out.
 
 ### How you use Parallax
 
@@ -59,13 +60,15 @@ We use these services to run Parallax. Each gets only what its job needs.
 
 | Service | What for | What it handles |
 |---|---|---|
-| Clerk | Signing in and accounts | Your email, name, profile picture and sign-in sessions |
-| Cloudflare | The network in front of the site, file storage (R2), and guest mode's bot check (Turnstile) | Every request to the site, and the files you upload |
+| Cloudflare | The network in front of the site, file storage (R2), and the bot check (Turnstile) for guest mode and email sign-in codes | Every request to the site, and the files you upload |
 | Amazon Web Services | The server Parallax runs on (Lightsail, Oregon) | What the app handles |
 | Neon | The database, on Amazon Web Services | Accounts, presentations and settings |
+| Google and GitHub | Signing in, if you choose one of them | Your email address, name and picture, which they send us when you sign in |
 | Stripe | Payments, once paid plans start | Billing details |
-| Resend | Email the site sends, such as team invitations, and news email if you said yes | The recipient's address and the message; for news email, your address and name in its contact list, deleted with your account |
-| Google Fonts | The fonts on the site's own pages | Your IP address and browser, when a page loads its fonts |
+| Resend | Email the site sends, such as sign-in codes and team invitations, and news email if you said yes | The recipient's address and the message; for news email, your address and name in its contact list, deleted with your account |
+| Google Fonts | Fonts in the site, the editor and presentations, including shared links, the presenting view and HTML exports | Your IP address and browser, when a page or a presentation loads its fonts, also for people who view a shared presentation without an account |
+
+When you translate a presentation with DeepL or Google Translate under your own key, the texts you translate are sent to that service under your account with it, and its own terms apply. Nothing is sent to either unless you add a key and press its button.
 
 We don't share personal information with anyone else, except when the law requires it, to protect people or the service, or if Parallax changes hands, in which case we'd tell you first.
 
@@ -77,7 +80,7 @@ We don't share personal information with anyone else, except when the law requir
 
 ## Cookies
 
-Clerk uses cookies to keep you signed in, and Cloudflare may set one to tell people from bots. We use no advertising or tracking cookies. The editor keeps some preferences, such as light or dark, in your browser's local storage.
+We use one cookie to keep you signed in, and Cloudflare may set one to tell people from bots. We use no advertising or tracking cookies. The editor keeps some preferences, such as light or dark, in your browser's local storage.
 
 ## Where your data is kept, and for how long
 
@@ -111,4 +114,4 @@ When we change this policy, we'll post the new version here with a new date. Bef
 
 ## Contact
 
-Jess Birky, support@parallax-presentations.com
+Parallax Presentations LLC, support@parallax-presentations.com

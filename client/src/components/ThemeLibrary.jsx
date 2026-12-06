@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The Themes panel's My themes: the themes this person saved (/api/themes,
 // utils/customTheme.js). Clicking one applies it to the deck, which keeps a
@@ -17,6 +17,7 @@ import { api } from '../utils/api'
 import { deckTheme } from '../utils/themes'
 import { deckFont } from '../utils/deckFont'
 import { themeDocFromDeck, themeDiffers, themeFileText, readThemeFile, themeFileName } from '../utils/customTheme'
+import { useT } from '../i18n'
 
 // A theme's colors and fonts, small
 function Chip({ doc }) {
@@ -44,6 +45,7 @@ function download(name, text) {
 }
 
 export default function ThemeLibrary({ deck, onApply, onSource, team = null }) {
+  const tr = useT()
   const [themes, setThemes] = useState(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -65,7 +67,8 @@ export default function ThemeLibrary({ deck, onApply, onSource, team = null }) {
   const saved = source && themes?.find(t => t.id === source.id)
   const newer = saved && saved.version > (source.version || 0)
   const changed = saved && !newer && canChange(saved) && themeDiffers(deck, saved)
-  const where = saved?.teamId ? 'the team’s library' : 'your library'
+  // In the team's library, or this person's (the .team and .own words)
+  const where = saved?.teamId ? 'team' : 'own'
 
   const act = async work => {
     setBusy(true)
@@ -75,7 +78,7 @@ export default function ThemeLibrary({ deck, onApply, onSource, team = null }) {
   const replace = theme => setThemes(list => [...(list || []).filter(t => t.id !== theme.id), theme].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })))
 
   const saveAs = (toTeam = false) => {
-    const name = window.prompt(toTeam ? 'Name this theme for the team' : 'Name this theme', source?.name ? `${source.name} copy` : `${deck?.title || 'My'} theme`)
+    const name = window.prompt(toTeam ? tr('panels.themeLibrary.nameForTeam') : tr('panels.themeLibrary.name'), source?.name ? `${source.name} copy` : `${deck?.title || 'My'} theme`)
     if (!name || !name.trim()) return
     act(async () => {
       const doc = themeDocFromDeck(deck, name)
@@ -91,11 +94,11 @@ export default function ThemeLibrary({ deck, onApply, onSource, team = null }) {
     onSource({ id: theme.id, name: theme.name, version: theme.version })
   })
   const update = () => {
-    if (!window.confirm(`Use the newest “${saved.name}” from ${where}? It replaces this deck’s colors, fonts, text styles and stylesheet.`)) return
+    if (!window.confirm(tr(`panels.themeLibrary.useNewest.${where}`, { name: saved.name }))) return
     onApply(saved, saved)
   }
   const remove = theme => {
-    if (!window.confirm(`Delete “${theme.name}” from ${theme.teamId ? 'the team’s library' : 'your library'}? Decks that use it keep their copy.`)) return
+    if (!window.confirm(tr(`panels.themeLibrary.confirmDelete.${theme.teamId ? 'team' : 'own'}`, { name: theme.name }))) return
     act(async () => {
       if (theme.teamId) await api.deleteTeamTheme(theme.teamId, theme.id)
       else await api.deleteTheme(theme.id)
@@ -118,64 +121,64 @@ export default function ThemeLibrary({ deck, onApply, onSource, team = null }) {
     return (
       <li key={theme.id} className={current ? 'current' : undefined}>
         <button type="button" className="theme-lib-apply" onClick={() => onApply(theme, theme)} disabled={busy}
-          title={theme.creatorName ? `Use “${theme.name}” in this deck (saved by ${theme.creatorName})` : `Use “${theme.name}” in this deck`} aria-current={current || undefined}>
+          title={theme.creatorName ? tr('panels.themeLibrary.useBy', { name: theme.name, creator: theme.creatorName }) : tr('panels.themeLibrary.use', { name: theme.name })} aria-current={current || undefined}>
           <Chip doc={theme} />
           <span className="theme-lib-name">{theme.name}</span>
-          {current && <Check size={12} aria-label="In this deck" />}
+          {current && <Check size={12} aria-label={tr('panels.themeLibrary.inThisDeck')} />}
         </button>
         {canAdd && !theme.teamId && (
-          <button type="button" className="btn-icon" onClick={() => copyToTeam(theme)} disabled={busy} title={`Copy “${theme.name}” to the team’s themes`} aria-label={`Copy ${theme.name} to the team`}><Users size={12} /></button>
+          <button type="button" className="btn-icon" onClick={() => copyToTeam(theme)} disabled={busy} title={tr('panels.themeLibrary.copyToTeamTitle', { name: theme.name })} aria-label={tr('panels.themeLibrary.copyToTeam', { name: theme.name })}><Users size={12} /></button>
         )}
-        <button type="button" className="btn-icon" onClick={() => download(themeFileName(theme.name), themeFileText(theme))} title={`Export “${theme.name}”`} aria-label={`Export ${theme.name}`}><Download size={12} /></button>
+        <button type="button" className="btn-icon" onClick={() => download(themeFileName(theme.name), themeFileText(theme))} title={tr('panels.themeLibrary.exportTitle', { name: theme.name })} aria-label={tr('panels.themeLibrary.export', { name: theme.name })}><Download size={12} /></button>
         {canChange(theme) && (
-          <button type="button" className="btn-icon" onClick={() => remove(theme)} disabled={busy} title={`Delete “${theme.name}”`} aria-label={`Delete ${theme.name}`}><Trash2 size={12} /></button>
+          <button type="button" className="btn-icon" onClick={() => remove(theme)} disabled={busy} title={tr('panels.themeLibrary.deleteTitle', { name: theme.name })} aria-label={tr('panels.themeLibrary.delete', { name: theme.name })}><Trash2 size={12} /></button>
         )}
       </li>
     )
   }
   return (
-    <section className="theme-lib" aria-label="My themes">
+    <section className="theme-lib" aria-label={tr('panels.themeLibrary.mine')}>
       <div className="theme-lib-head">
-        <h4 className="text-styles-heading" style={{ margin: 0 }}>My themes</h4>
+        <h4 className="text-styles-heading" style={{ margin: 0 }}>{tr('panels.themeLibrary.mine')}</h4>
         <div className="theme-lib-actions">
-          <button type="button" className="btn-icon" onClick={() => saveAs()} disabled={busy} title="Save this deck’s look as a theme" aria-label="Save as theme"><Plus size={14} /></button>
-          <button type="button" className="btn-icon" onClick={() => fileRef.current?.click()} disabled={busy} title="Import a theme from a .json file" aria-label="Import theme"><Upload size={13} /></button>
+          <button type="button" className="btn-icon" onClick={() => saveAs()} disabled={busy} title={tr('panels.themeLibrary.saveAsTitle')} aria-label={tr('panels.themeLibrary.saveAs')}><Plus size={14} /></button>
+          <button type="button" className="btn-icon" onClick={() => fileRef.current?.click()} disabled={busy} title={tr('panels.themeLibrary.importTitle')} aria-label={tr('panels.themeLibrary.import')}><Upload size={13} /></button>
           <button type="button" className="btn-icon" onClick={() => download(themeFileName(source?.name || deck?.title), themeFileText(themeDocFromDeck(deck, source?.name || `${deck?.title || 'Deck'} theme`)))}
-            title="Export this deck’s look as a .json file" aria-label="Export this deck’s theme"><Download size={13} /></button>
+            title={tr('panels.themeLibrary.exportDeckTitle')} aria-label={tr('panels.themeLibrary.exportDeck')}><Download size={13} /></button>
           <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) importFile(f) }} />
         </div>
       </div>
       {newer && (
         <div className="theme-lib-notice" role="status">
-          <span>“{saved.name}” has changed in {where}.</span>
-          <button type="button" className="theme-css-link" onClick={update}><RefreshCw size={11} /> Update</button>
+          <span>{tr(`panels.themeLibrary.changed.${where}`, { name: saved.name })}</span>
+          <button type="button" className="theme-css-link" onClick={update}><RefreshCw size={11} /> {tr('panels.themeLibrary.update')}</button>
         </div>
       )}
       {changed && (
         <button type="button" className="btn btn-secondary theme-lib-save" onClick={saveChanges} disabled={busy}>
-          <Save size={12} /> Save changes to “{saved.name}”
+          <Save size={12} /> {tr('panels.themeLibrary.saveChanges', { name: saved.name })}
         </button>
       )}
       {error && <p className="theme-lib-error" role="alert">{error}</p>}
       {themes === null ? (
-        <p className="prop-hint">Loading…</p>
+        <p className="prop-hint">{tr('common.loading')}</p>
       ) : mine.length === 0 ? (
-        <p className="prop-hint">Save this deck’s look, its colors, fonts, text styles and CSS, to use it in your other decks.</p>
+        <p className="prop-hint">{tr('panels.themeLibrary.empty')}</p>
       ) : (
         <ul className="theme-lib-list">{mine.map(row)}</ul>
       )}
       {teamId && themes !== null && (
         <>
           <div className="theme-lib-head theme-lib-team-head">
-            <h4 className="text-styles-heading" style={{ margin: 0 }}>Team themes</h4>
+            <h4 className="text-styles-heading" style={{ margin: 0 }}>{tr('panels.themeLibrary.team')}</h4>
             {canAdd && (
               <div className="theme-lib-actions">
-                <button type="button" className="btn-icon" onClick={() => saveAs(true)} disabled={busy} title="Save this deck’s look to the team’s themes" aria-label="Save to the team’s themes"><Plus size={14} /></button>
+                <button type="button" className="btn-icon" onClick={() => saveAs(true)} disabled={busy} title={tr('panels.themeLibrary.saveToTeamTitle')} aria-label={tr('panels.themeLibrary.saveToTeam')}><Plus size={14} /></button>
               </div>
             )}
           </div>
           {teams.length === 0 ? (
-            <p className="prop-hint">{canAdd ? 'Themes saved here are for everyone in the team.' : 'The team hasn’t saved any themes yet.'}</p>
+            <p className="prop-hint">{canAdd ? tr('panels.themeLibrary.teamHint') : tr('panels.themeLibrary.teamNone')}</p>
           ) : (
             <ul className="theme-lib-list">{teams.map(row)}</ul>
           )}

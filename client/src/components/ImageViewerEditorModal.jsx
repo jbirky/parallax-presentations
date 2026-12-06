@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The image viewer's editor. On the left, its pictures, uploaded or from an
 // address (a IIIF one comes in tiles); in the middle, the viewer as it will
@@ -11,6 +11,7 @@ import { X, ArrowUp, ArrowDown, Trash2, Crosshair, Upload } from 'lucide-react'
 import { viewerModel, viewerMarkup, viewerConfig, viewerMode, viewerBox, iiifBase, loadIiif, IV, VIEWER_MODES, MAX_VIEWS } from '../utils/imageViewer'
 import { pickFile } from '../utils/pickFile'
 import { safeHtml } from '../utils/safeHtml'
+import { useI18n, tActive } from '../i18n'
 
 const inputStyle = {
   padding: '5px 7px', background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4,
@@ -25,12 +26,7 @@ const row = { display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }
 const side = { flex: 'none', overflowY: 'auto', padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 18, fontSize: 12, color: 'var(--text-secondary, #ccc)' }
 const WARN = '#f5a524'
 
-const MODE_NOTES = {
-  zoom: 'One picture, to zoom into and move around.',
-  slider: 'Both in the same place, with a divider to drag between them.',
-  fade: 'The second fades in over the first.',
-  side: 'Next to each other, zoomed and moved together.',
-}
+const I = 'elements.imageViewer.'
 
 function Segmented({ value, onChange, options, label }) {
   return (
@@ -57,13 +53,14 @@ function Check({ checked, onChange, children }) {
 const measure = src => new Promise((resolve, reject) => {
   const img = new Image()
   img.onload = () => resolve({ w: img.naturalWidth || null, h: img.naturalHeight || null })
-  img.onerror = () => reject(new Error('That picture couldn’t be loaded.'))
+  img.onerror = () => reject(new Error(tActive(I + 'loadFailed')))
   img.src = src
 })
 
 const zoomText = v => `${v.zoom >= 10 ? Math.round(v.zoom) : +v.zoom.toFixed(1)}×`
 
 export default function ImageViewerEditorModal({ initial, box, slideBg, isNew, onUpload, onSave, onClose }) {
+  const { t, locale } = useI18n()
   const [d, setD] = useState(() => viewerModel(initial))
   const [view, setView] = useState(d.start)
   const [busy, setBusy] = useState(0) // the picture being fetched, 1 or 2
@@ -142,14 +139,14 @@ export default function ImageViewerEditorModal({ initial, box, slideBg, isNew, o
   }
   const upload = n => pickFile('image/*', file => fetchPicture(n, async () => {
     let src
-    try { src = await onUpload(file) } catch (err) { throw new Error(`The image couldn’t be uploaded: ${err.message}`, { cause: err }) }
+    try { src = await onUpload(file) } catch (err) { throw new Error(t(I + 'uploadFailed', { message: err.message }), { cause: err }) }
     const { w, h } = await measure(src)
     return { src, naturalW: w, naturalH: h }
   }))
   const fromAddress = n => {
     const url = addresses[n].trim()
     if (!url) return
-    if (!/^https?:\/\//i.test(url)) { setProblem('An address starts with https://.'); return }
+    if (!/^https?:\/\//i.test(url)) { setProblem(t(I + 'needHttps')); return }
     fetchPicture(n, async () => {
       const base = iiifBase(url)
       const p = base ? await loadIiif(base) : null
@@ -185,36 +182,36 @@ export default function ImageViewerEditorModal({ initial, box, slideBg, isNew, o
     }
   }
   const cancel = () => {
-    if (JSON.stringify(d) !== startJson.current && !confirm('Discard your changes to this image viewer?')) return
+    if (JSON.stringify(d) !== startJson.current && !confirm(t(I + 'discard'))) return
     onClose()
   }
 
   const picture = n => {
     const k = n === 1 ? '' : '2', src = d[`src${k}`], w = d[`naturalW${k}`], h = d[`naturalH${k}`]
-    const name = n === 1 ? 'First picture' : 'Second picture'
+    const name = n === 1 ? t(I + 'first') : t(I + 'second')
     return (
       <section style={section} aria-label={name}>
         <div style={sectionTitle}>{name}</div>
         {src && (
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <img src={src} alt="" style={{ width: 72, height: 54, objectFit: 'contain', background: 'var(--bg-hover, #252530)', borderRadius: 4, flex: 'none' }} />
-            <span style={{ ...smallLabel, flex: 1 }}>{w && h ? `${w.toLocaleString('en-US')} × ${h.toLocaleString('en-US')} px` : 'Size unknown'}{d[`tiles${k}`] ? ', IIIF, in tiles' : ''}</span>
+            <span style={{ ...smallLabel, flex: 1 }}>{w && h ? t(I + 'sizePx', { w: w.toLocaleString(locale), h: h.toLocaleString(locale) }) : t(I + 'sizeUnknown')}{d[`tiles${k}`] ? t(I + 'tiles') : ''}</span>
             {n === 2 && (
-              <button type="button" style={iconButton} aria-label="Remove the second picture" title="Remove"
+              <button type="button" style={iconButton} aria-label={t(I + 'removeSecond')} title={t('common.remove')}
                 onClick={() => { edit({ src2: '', alt2: '', label2: '', naturalW2: null, naturalH2: null, tiles2: null, mode: 'zoom', align: null }) }}><Trash2 size={14} /></button>
             )}
           </div>
         )}
         <button className="btn btn-secondary" style={{ ...smallButton, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6 }} disabled={!!busy} onClick={() => upload(n)}>
-          <Upload size={13} /> {busy === n ? 'Loading…' : src ? 'Replace…' : 'Upload…'}
+          <Upload size={13} /> {busy === n ? t('common.loading') : src ? t(I + 'replace') : t(I + 'upload')}
         </button>
         <form style={{ display: 'flex', gap: 6 }} onSubmit={e => { e.preventDefault(); fromAddress(n) }}>
-          <input aria-label={`${name}’s address`} placeholder="or an image or IIIF address" value={addresses[n]} onChange={e => setAddresses(prev => ({ ...prev, [n]: e.target.value }))} style={inputStyle} />
-          <button className="btn btn-secondary" style={smallButton} disabled={!!busy || !addresses[n].trim()}>Use</button>
+          <input aria-label={t(I + 'address', { name })} placeholder={t(I + 'addressPlaceholder')} value={addresses[n]} onChange={e => setAddresses(prev => ({ ...prev, [n]: e.target.value }))} style={inputStyle} />
+          <button className="btn btn-secondary" style={smallButton} disabled={!!busy || !addresses[n].trim()}>{t(I + 'use')}</button>
         </form>
         {src && <>
-          <input aria-label={`${name}’s label`} placeholder={n === 1 ? 'Label on it, such as Before' : 'Label on it, such as After'} maxLength={120} value={d[`label${k}`]} onChange={e => edit({ [`label${k}`]: e.target.value })} style={inputStyle} />
-          <textarea aria-label={`${name}’s alt text`} placeholder="Alt text: what it shows" rows={2} maxLength={1000} value={d[`alt${k}`]} onChange={e => edit({ [`alt${k}`]: e.target.value })} style={{ ...inputStyle, resize: 'vertical', fontFamily: 'inherit' }} />
+          <input aria-label={t(I + 'labelOf', { name })} placeholder={n === 1 ? t(I + 'labelBefore') : t(I + 'labelAfter')} maxLength={120} value={d[`label${k}`]} onChange={e => edit({ [`label${k}`]: e.target.value })} style={inputStyle} />
+          <textarea aria-label={t(I + 'altOf', { name })} placeholder={t(I + 'altPlaceholder')} rows={2} maxLength={1000} value={d[`alt${k}`]} onChange={e => edit({ [`alt${k}`]: e.target.value })} style={{ ...inputStyle, resize: 'vertical', fontFamily: 'inherit' }} />
         </>}
       </section>
     )
@@ -223,18 +220,18 @@ export default function ImageViewerEditorModal({ initial, box, slideBg, isNew, o
 
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 10000, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div ref={dialogRef} role="dialog" aria-label="Image viewer" tabIndex={-1} onKeyDown={onKeyDown}
+      <div ref={dialogRef} role="dialog" aria-label={t(I + 'title')} tabIndex={-1} onKeyDown={onKeyDown}
         style={{ background: 'var(--bg-card, #1e1e2e)', borderRadius: 12, width: 'min(1360px, 96vw)', height: 'min(860px, 94vh)', display: 'flex', flexDirection: 'column', border: '1px solid var(--border, #333)', overflow: 'hidden', outline: 'none' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '10px 16px', borderBottom: '1px solid var(--border, #333)', flexWrap: 'wrap' }}>
-          <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>Image viewer</span>
+          <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>{t(I + 'title')}</span>
           <span role="status" style={{ ...smallLabel, fontSize: 12, flex: '1 1 260px', minWidth: 0, ...(problem && { color: WARN }) }}>
-            {problem || (preview !== null ? '→ or Space goes to the next step, ← goes back, Esc returns to editing.' : d.src ? 'Scroll to zoom, drag to move, double-click to zoom in.' : 'Start with a picture: upload one, or paste its address.')}
+            {problem || (preview !== null ? t(I + 'previewHint', { next: '→', space: 'Space', back: '←', esc: 'Esc' }) : d.src ? t(I + 'editHint') : t(I + 'startHint'))}
           </span>
           {preview !== null
-            ? <button className="btn btn-primary" style={smallButton} onClick={endPreview}>Back to editing</button>
-            : <button className="btn btn-primary" style={smallButton} onClick={startPreview} disabled={!d.src}>Preview steps</button>}
-          <a href="/#docs/tutorials/image-viewer" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>How to use</a>
-          <button onClick={cancel} aria-label="Close" style={iconButton}><X size={18} /></button>
+            ? <button className="btn btn-primary" style={smallButton} onClick={endPreview}>{t(I + 'backToEditing')}</button>
+            : <button className="btn btn-primary" style={smallButton} onClick={startPreview} disabled={!d.src}>{t(I + 'previewSteps')}</button>}
+          <a href="/#docs/tutorials/image-viewer" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>{t(I + 'howTo')}</a>
+          <button onClick={cancel} aria-label={t('common.close')} style={iconButton}><X size={18} /></button>
         </div>
 
         <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
@@ -249,10 +246,10 @@ export default function ImageViewerEditorModal({ initial, box, slideBg, isNew, o
             </div>
             {preview !== null && (
               <div style={{ ...row, fontSize: 12.5, color: 'var(--text-secondary, #ccc)' }}>
-                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(-1)} disabled={preview <= 0} aria-label="Previous step">◀</button>
-                <span style={{ minWidth: 92, textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>Step {preview} of {views.length}</span>
-                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(1)} disabled={preview >= views.length} aria-label="Next step">▶</button>
-                {!views.length && <span style={smallLabel}>No steps yet. Add views on the right.</span>}
+                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(-1)} disabled={preview <= 0} aria-label={t(I + 'prevStep')}>◀</button>
+                <span style={{ minWidth: 92, textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>{t(I + 'stepOf', { n: preview, total: views.length })}</span>
+                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(1)} disabled={preview >= views.length} aria-label={t(I + 'nextStep')}>▶</button>
+                {!views.length && <span style={smallLabel}>{t(I + 'noSteps')}</span>}
               </div>
             )}
           </div>
@@ -260,17 +257,17 @@ export default function ImageViewerEditorModal({ initial, box, slideBg, isNew, o
           <div style={{ ...side, width: 290, borderLeft: '1px solid var(--border, #333)', ...off }}>
             {d.src2 && (
               <section style={section}>
-                <div style={sectionTitle}>Compare</div>
-                <Segmented label="Compare" value={d.mode} onChange={setMode} options={VIEWER_MODES} />
-                <span style={smallLabel}>{MODE_NOTES[d.mode]}</span>
+                <div style={sectionTitle}>{t(I + 'compare')}</div>
+                <Segmented label={t(I + 'compare')} value={d.mode} onChange={setMode} options={VIEWER_MODES.map(([v]) => [v, t(I + 'mode.' + v)])} />
+                <span style={smallLabel}>{t(I + 'modeNote.' + d.mode)}</span>
                 {(mode === 'slider' || mode === 'side') && (
-                  <Segmented label="Direction" value={d.direction} onChange={v => edit({ direction: v })} options={[['horizontal', 'Left and right'], ['vertical', 'Top and bottom']]} />
+                  <Segmented label={t(I + 'direction')} value={d.direction} onChange={v => edit({ direction: v })} options={[['horizontal', t(I + 'leftRight')], ['vertical', t(I + 'topBottom')]]} />
                 )}
                 {two && (
                   <details>
-                    <summary style={{ cursor: 'pointer' }}>Line the second up with the first</summary>
+                    <summary style={{ cursor: 'pointer' }}>{t(I + 'lineUp')}</summary>
                     <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '6px 8px', alignItems: 'center', marginTop: 8 }}>
-                      {[['x', 'Right, %', 100, -100, 100, 0.1], ['y', 'Down, %', 100, -100, 100, 0.1], ['scale', 'Size, %', 100, 10, 1000, 0.1]].map(([k, text, f, min, max, step]) => [
+                      {[['x', t(I + 'alignRight'), 100, -100, 100, 0.1], ['y', t(I + 'alignDown'), 100, -100, 100, 0.1], ['scale', t(I + 'alignSize'), 100, 10, 1000, 0.1]].map(([k, text, f, min, max, step]) => [
                         <label key={k} htmlFor={`iv-align-${k}`}>{text}</label>,
                         <input key={`${k}i`} id={`iv-align-${k}`} type="number" min={min} max={max} step={step} value={+(d.align[k] * f).toFixed(2)}
                           onChange={e => { if (e.target.value !== '') edit({ align: { ...d.align, [k]: Number(e.target.value) / f } }) }} style={inputStyle} />,
@@ -282,57 +279,57 @@ export default function ImageViewerEditorModal({ initial, box, slideBg, isNew, o
             )}
 
             <section style={section}>
-              <div style={sectionTitle}>Starts at</div>
+              <div style={sectionTitle}>{t(I + 'startsAt')}</div>
               <div style={row}>
-                <button className="btn btn-secondary" style={smallButton} disabled={!d.src} onClick={() => edit({ start: here() })}>Use this view</button>
-                <button className="btn btn-secondary" style={smallButton} disabled={!d.src} onClick={() => show(0, true)}>Go there ({zoomText(start)})</button>
+                <button className="btn btn-secondary" style={smallButton} disabled={!d.src} onClick={() => edit({ start: here() })}>{t(I + 'useView')}</button>
+                <button className="btn btn-secondary" style={smallButton} disabled={!d.src} onClick={() => show(0, true)}>{t(I + 'goThere', { zoom: zoomText(start) })}</button>
               </div>
             </section>
 
             <section style={section}>
-              <div style={sectionTitle}>Views at steps</div>
-              <span style={smallLabel}>Each click of the slide flies to the next view. Move the picture where you want it ({zoomText(view)} now), then add it.</span>
+              <div style={sectionTitle}>{t(I + 'views')}</div>
+              <span style={smallLabel}>{t(I + 'viewsHint', { zoom: zoomText(view) })}</span>
               {views.map((v, i) => (
                 <div key={i} style={{ border: '1px solid var(--border, #333)', borderRadius: 6, padding: 7, display: 'flex', flexDirection: 'column', gap: 5 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                    <button type="button" onClick={() => show(i + 1, true)} title="Go there" style={{ all: 'unset', cursor: 'pointer', flex: 1, fontWeight: 600, color: 'var(--text-primary, #fff)' }}>{i + 1}. {zoomText(v)}</button>
-                    <button type="button" style={iconButton} title="Set to the view now" aria-label={`Set view ${i + 1} to the view now`} onClick={() => setViews(views.map((x, j) => (j === i ? { ...here(), caption: x.caption } : x)))}><Crosshair size={14} /></button>
-                    <button type="button" style={iconButton} disabled={!i} aria-label={`Move view ${i + 1} up`} onClick={() => move(i, -1)}><ArrowUp size={14} /></button>
-                    <button type="button" style={iconButton} disabled={i === views.length - 1} aria-label={`Move view ${i + 1} down`} onClick={() => move(i, 1)}><ArrowDown size={14} /></button>
-                    <button type="button" style={iconButton} aria-label={`Delete view ${i + 1}`} onClick={() => setViews(views.filter((_, j) => j !== i))}><Trash2 size={14} /></button>
+                    <button type="button" onClick={() => show(i + 1, true)} title={t(I + 'goThereTitle')} style={{ all: 'unset', cursor: 'pointer', flex: 1, fontWeight: 600, color: 'var(--text-primary, #fff)' }}>{i + 1}. {zoomText(v)}</button>
+                    <button type="button" style={iconButton} title={t(I + 'setNowTitle')} aria-label={t(I + 'setNow', { n: i + 1 })} onClick={() => setViews(views.map((x, j) => (j === i ? { ...here(), caption: x.caption } : x)))}><Crosshair size={14} /></button>
+                    <button type="button" style={iconButton} disabled={!i} aria-label={t(I + 'moveUp', { n: i + 1 })} onClick={() => move(i, -1)}><ArrowUp size={14} /></button>
+                    <button type="button" style={iconButton} disabled={i === views.length - 1} aria-label={t(I + 'moveDown', { n: i + 1 })} onClick={() => move(i, 1)}><ArrowDown size={14} /></button>
+                    <button type="button" style={iconButton} aria-label={t(I + 'deleteView', { n: i + 1 })} onClick={() => setViews(views.filter((_, j) => j !== i))}><Trash2 size={14} /></button>
                   </div>
-                  <input aria-label={`View ${i + 1}’s caption`} placeholder="Caption (optional)" maxLength={400} value={v.caption} onChange={e => setViews(views.map((x, j) => (j === i ? { ...x, caption: e.target.value } : x)))} style={inputStyle} />
+                  <input aria-label={t(I + 'caption', { n: i + 1 })} placeholder={t(I + 'captionPlaceholder')} maxLength={400} value={v.caption} onChange={e => setViews(views.map((x, j) => (j === i ? { ...x, caption: e.target.value } : x)))} style={inputStyle} />
                 </div>
               ))}
-              <button className="btn btn-secondary" style={smallButton} disabled={!d.src || views.length >= MAX_VIEWS} onClick={() => setViews([...views, { ...here(), caption: '' }])}>Add this view</button>
+              <button className="btn btn-secondary" style={smallButton} disabled={!d.src || views.length >= MAX_VIEWS} onClick={() => setViews([...views, { ...here(), caption: '' }])}>{t(I + 'addView')}</button>
               {views.length > 0 && (
-                <label style={{ ...row, ...smallLabel }}>First at slide step
+                <label style={{ ...row, ...smallLabel }}>{t(I + 'firstAt')}
                   <input type="number" min={1} max={1000} value={stepStart} onChange={e => { if (e.target.value !== '') edit({ stepStart: e.target.value }) }} style={{ ...inputStyle, width: 60 }} />
                 </label>
               )}
             </section>
 
             <section style={section}>
-              <div style={sectionTitle}>Presenting</div>
-              <Check checked={d.controls} onChange={v => edit({ controls: v })}>Zoom buttons</Check>
-              <Check checked={d.minimap} onChange={v => edit({ minimap: v })}>A small map while zoomed in</Check>
-              <label style={{ ...row }}>Zooms in to
+              <div style={sectionTitle}>{t(I + 'presenting')}</div>
+              <Check checked={d.controls} onChange={v => edit({ controls: v })}>{t(I + 'controls')}</Check>
+              <Check checked={d.minimap} onChange={v => edit({ minimap: v })}>{t(I + 'minimap')}</Check>
+              <label style={{ ...row }}>{t(I + 'zoomsTo')}
                 <select value={d.maxZoom ?? ''} onChange={e => edit({ maxZoom: e.target.value || null })} style={{ ...inputStyle, width: 'auto' }}>
-                  <option value="">As far as it’s sharp (8× at least)</option>
+                  <option value="">{t(I + 'maxSharp')}</option>
                   {[...new Set([2, 4, 8, 16, 32, 64, d.maxZoom].filter(Boolean))].sort((a, b) => a - b).map(z => <option key={z} value={z}>{z}×</option>)}
                 </select>
               </label>
               <div style={row}>
-                <Check checked={d.background !== 'transparent'} onChange={v => edit({ background: v ? '#000000' : 'transparent' })}>Background</Check>
-                {d.background !== 'transparent' && <input type="color" aria-label="Background color" value={/^#[0-9a-f]{6}$/i.test(d.background) ? d.background : '#000000'} onChange={e => edit({ background: e.target.value })} />}
+                <Check checked={d.background !== 'transparent'} onChange={v => edit({ background: v ? '#000000' : 'transparent' })}>{t(I + 'background')}</Check>
+                {d.background !== 'transparent' && <input type="color" aria-label={t(I + 'backgroundColor')} value={/^#[0-9a-f]{6}$/i.test(d.background) ? d.background : '#000000'} onChange={e => edit({ background: e.target.value })} />}
               </div>
             </section>
           </div>
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, padding: '10px 16px', borderTop: '1px solid var(--border, #333)' }}>
-          <button className="btn btn-secondary" onClick={cancel}>Cancel</button>
-          <button className="btn btn-primary" onClick={() => onSave(viewerModel(d))} disabled={!d.src || !!busy}>{isNew ? 'Insert' : 'Save'}</button>
+          <button className="btn btn-secondary" onClick={cancel}>{t('common.cancel')}</button>
+          <button className="btn btn-primary" onClick={() => onSave(viewerModel(d))} disabled={!d.src || !!busy}>{isNew ? t('common.insert') : t('common.save')}</button>
         </div>
       </div>
     </div>

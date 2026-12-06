@@ -1,0 +1,483 @@
+{
+  "_review": ["*"],
+  "slidePanel": {
+    "youOtherTab": "你（另一个标签页）",
+    "here": "在此：{names}",
+    "slide": "幻灯片",
+    "newSlide": "新建幻灯片",
+    "duplicateSlide": "复制幻灯片",
+    "deleteSlides": "删除 {count} 张幻灯片",
+    "deleteSlide": "删除幻灯片",
+    "changeLayout": "更改版式…",
+    "background": "背景…",
+    "moveToStart": "移到开头",
+    "moveToEnd": "移到末尾",
+    "newSlideAfter": "在此后新建幻灯片",
+    "newSlideFromLayout": "从版式新建幻灯片",
+    "slides": "幻灯片",
+    "selected": "已选 {count} 张",
+    "columnsCount": "{columns} 列 · {slides}",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "newSlideHere": "在此新建幻灯片",
+    "newSlideAfterN": "在第 {n} 张幻灯片后新建",
+    "refBadge": "参考",
+    "references": "参考文献",
+    "moreRefs": "还有 {count} 条",
+    "column": "第 {n} 列",
+    "moveColumnLeft": "列左移",
+    "moveColumnRight": "列右移",
+    "moveUpInColumn": "在列中上移",
+    "moveDownInColumn": "在列中下移",
+    "moveToPrevColumn": "移到上一列",
+    "moveToNextColumn": "移到下一列",
+    "addColumn": "添加新列",
+    "col": "列"
+  },
+  "outline": {
+    "keepOneSlide": "演示文稿至少要保留一张幻灯片",
+    "slideNotBlank": "这张幻灯片上有内容，因此提纲会保留它。请在“幻灯片”中删除。",
+    "panelShows": "左侧面板显示",
+    "slides": "幻灯片",
+    "outline": "提纲",
+    "titleHint": "幻灯片的标题：请在幻灯片上修改",
+    "untitled": "未命名幻灯片",
+    "minutesFor": "第 {n} 张幻灯片的分钟数",
+    "plannedOf": "分钟已计划，总时长",
+    "talkLength": "报告时长（分钟）",
+    "talkLengthHint": "报告的时长，页脚计时器也会使用",
+    "min": "分钟",
+    "over": "超时 {time}",
+    "toSpare": "剩余 {time}",
+    "seeRuns": "查看排练记录",
+    "lastPractice": "上次排练",
+    "onTime": "准时",
+    "sectionMinutes": "{section}：{minutes} 分钟",
+    "noSection": "无节",
+    "refsHint": "根据演示文稿中的引用生成",
+    "references": "参考文献 · {count}",
+    "slideLabel": "第 {n} 张幻灯片：{title}",
+    "noSectionName": "无节 · 为其命名",
+    "sectionName": "节名称",
+    "addNote": "添加备注",
+    "note": "备注",
+    "section": "节",
+    "practicedHint": "上次排练时这张幻灯片的用时",
+    "minutes": "{minutes} 分钟",
+    "help": "这里的备注只留在提纲中：不会改变幻灯片。",
+    "keys": "<enter>Enter</enter> 新备注 · <tab>Tab</tab> <shiftTab>⇧Tab</shiftTab> 层级 ·",
+    "howToUse": "使用方法"
+  },
+  "notes": {
+    "clickToAdd": "点击添加演讲者备注",
+    "resize": "调整演讲者备注大小",
+    "forSlide": "第 {n} 张幻灯片的演讲者备注",
+    "placeholder": "演讲者备注：只有你能在演讲者模式中看到"
+  },
+  "layoutPicker": {
+    "typographicSystems": "排版系统"
+  },
+  "placeholders": {
+    "title": "点击添加标题",
+    "subtitle": "点击添加副标题",
+    "body": "点击添加文本"
+  },
+  "canvas": {
+    "edit": {
+      "text": "编辑文本",
+      "html": "编辑 HTML",
+      "code": "编辑代码",
+      "latex": "编辑 LaTeX",
+      "graph": "编辑图表",
+      "equation": "编辑公式",
+      "circuit": "编辑电路",
+      "construction": "编辑作图",
+      "sketch": "编辑草图",
+      "diagram": "编辑示意图",
+      "chart": "编辑统计图",
+      "score": "编辑乐谱",
+      "viewer": "编辑查看器"
+    },
+    "screen": "第 {n} 屏",
+    "pinned": "已固定",
+    "scroll": "滚动",
+    "morph": "变形",
+    "verticalGuide": "垂直参考线 x={position} — 拖动可移动，双击可删除",
+    "horizontalGuide": "水平参考线 y={position} — 拖动可移动，双击可删除",
+    "axisX": "轴线 x={position} — 拖动可移动，双击可删除",
+    "axisY": "轴线 y={position} — 拖动可移动，双击可删除",
+    "dropHint": "将图片或图形拖放到这里",
+    "element": "元素",
+    "slide": "幻灯片",
+    "menu": {
+      "cut": "剪切",
+      "paste": "粘贴",
+      "crop": "裁剪",
+      "resetCrop": "重置裁剪",
+      "editFigureLayers": "编辑图形图层…",
+      "replaceImage": "替换图片…",
+      "copyUrl": "复制 URL",
+      "bringToFront": "置于顶层",
+      "bringForward": "上移一层",
+      "sendBackward": "下移一层",
+      "sendToBack": "置于底层",
+      "group": "组合",
+      "ungroup": "取消组合",
+      "unlock": "解锁",
+      "lock": "锁定",
+      "selectAll": "全选",
+      "changeLayout": "更改版式…",
+      "background": "背景…",
+      "grid": "网格",
+      "rulers": "标尺"
+    },
+    "frames": {
+      "graph": "图表",
+      "html": "HTML 嵌入",
+      "p5": "p5.js 草图",
+      "model": "3D 模型",
+      "molecule": "分子",
+      "latex": "LaTeX / TikZ"
+    },
+    "edgeModeHint": "在边缘模式下按 Enter 换行",
+    "tiltHint": "拖动以倾斜 · 旋转 {turn}°，倾斜 {lean}° · 完成后按 {keys}",
+    "applyCrop": "应用",
+    "remote": {
+      "youOtherTab": "你（另一个标签页）",
+      "ai": "{name}（AI）",
+      "youEditing": "你正在另一个标签页中编辑",
+      "editing": "{name} 正在编辑"
+    },
+    "badges": {
+      "slide": "幻灯片",
+      "next": "下一张",
+      "back": "返回",
+      "web": "网页",
+      "showHide": "显示/隐藏",
+      "change": "改变",
+      "hover": "悬停",
+      "states": {
+        "one": "{count} 个状态",
+        "other": "{count} 个状态"
+      },
+      "hidden": "隐藏",
+      "group": "组合"
+    }
+  },
+  "gettingStarted": {
+    "title": "入门",
+    "count": "{done} / {total}",
+    "closeTitle": "关闭清单（可从“帮助”中重新打开）",
+    "close": "关闭清单",
+    "allSet": "一切就绪。帮助 › 搜索菜单 可以找到其他任何功能。",
+    "stepDone": "{step}，已完成",
+    "steps": {
+      "theme": "选择主题",
+      "slide": "添加幻灯片",
+      "image": "添加图片",
+      "notes": "添加演讲者备注",
+      "present": "演示"
+    }
+  },
+  "errorBoundary": {
+    "unknown": "未知错误",
+    "title": "出错了",
+    "body": "Parallax 遇到了无法恢复的错误。你最近保存的修改是安全的；重新加载通常就能继续使用。",
+    "report": "报告此问题",
+    "reload": "重新加载"
+  },
+  "themeColors": {
+    "labels": {
+      "background": "页面",
+      "text": "文字",
+      "heading": "标题",
+      "link": "链接",
+      "accent": "强调色"
+    },
+    "hints": {
+      "accent": "用于主题 CSS：--px-accent"
+    },
+    "backToTheme": "将{name}恢复为主题颜色",
+    "themesColor": "主题的颜色",
+    "reset": "重置{name}颜色"
+  },
+  "themeCss": {
+    "intro": "这份演示文稿幻灯片的样式表，在编辑器和演示时均生效。规则只作用于幻灯片内部。",
+    "label": "主题 CSS",
+    "characters": "{length} / {max} 个字符",
+    "example": "从示例开始",
+    "leftOut": "已忽略",
+    "line": "第 {n} 行：",
+    "targets": "规则可以作用的对象",
+    "hooks": {
+      "slide": "每张幻灯片",
+      "layout": "幻灯片的版式：title、title-content、section-header、two-column…",
+      "text": "每个文本框",
+      "placeholder": "版式的标题、副标题或正文",
+      "colors": "幻灯片的颜色",
+      "sizes": "“文字”选项卡中的字号"
+    }
+  },
+  "fonts": {
+    "uploadedFile": "已上传的文件",
+    "sharedBy": " · 由 {name} 共享",
+    "share": "与团队共享 {name}",
+    "removeFont": "移除字体",
+    "remove": "移除 {name}",
+    "mine": "我的字体（{count}）",
+    "noneYet": "还没有添加自定义字体。",
+    "team": "团队字体（{count}）",
+    "shareHint": "与团队共享你的字体，即可在团队的所有演示文稿中使用。",
+    "teamNone": "团队还没有共享任何字体。"
+  },
+  "textStyles": {
+    "sizes": {
+      "h1Size": {
+        "label": "标题 1",
+        "hint": "节标题"
+      },
+      "h2Size": {
+        "label": "标题 2",
+        "hint": "幻灯片标题"
+      },
+      "h3Size": {
+        "label": "标题 3",
+        "hint": "栏标题"
+      },
+      "bodySize": {
+        "label": "正文",
+        "hint": "段落、列表"
+      }
+    },
+    "weights": {
+      "400": "常规",
+      "500": "中等",
+      "600": "半粗",
+      "700": "粗体",
+      "800": "超粗",
+      "900": "特粗"
+    },
+    "backToDefault": "将{name}恢复为默认字号",
+    "defaultSize": "默认字号",
+    "resetSize": "重置{name}字号",
+    "specimen": {
+      "h1": "标题 1",
+      "h2": "幻灯片标题",
+      "h3": "标题 3",
+      "body": "正文"
+    },
+    "intro": "每张幻灯片文字的字号和字体。单独设置过字号或字体的文字保持不变。",
+    "sizesHeading": "字号",
+    "fontsHeading": "字体",
+    "bodyText": "正文",
+    "defaultFont": "默认（{font}）",
+    "headings": "标题",
+    "sameAsBody": "与正文相同",
+    "headingWeight": "标题字重",
+    "weightDefault": "{name}（默认）",
+    "reset": "重置字号和标题字体"
+  },
+  "background": {
+    "uploadFailed": "上传失败：{message}",
+    "label": "背景",
+    "types": {
+      "color": "颜色",
+      "gradient": "渐变",
+      "image": "图片",
+      "none": "无"
+    },
+    "color": "背景颜色",
+    "gradient": "渐变 {n}",
+    "uploading": "正在上传…",
+    "uploadImage": "上传图片",
+    "cover": "覆盖",
+    "contain": "适应",
+    "stretch": "拉伸",
+    "position": "位置",
+    "none": "没有自己的背景：显示 {theme} 主题的页面。"
+  },
+  "themeLibrary": {
+    "nameForTeam": "为团队的这个主题命名",
+    "name": "为这个主题命名",
+    "useNewest": {
+      "team": "使用团队主题库中最新的“{name}”？它会替换这份演示文稿的颜色、字体、文字样式和样式表。",
+      "own": "使用你主题库中最新的“{name}”？它会替换这份演示文稿的颜色、字体、文字样式和样式表。"
+    },
+    "confirmDelete": {
+      "team": "从团队主题库中删除“{name}”？使用它的演示文稿会保留各自的副本。",
+      "own": "从你的主题库中删除“{name}”？使用它的演示文稿会保留各自的副本。"
+    },
+    "useBy": "在这份演示文稿中使用“{name}”（由 {creator} 保存）",
+    "use": "在这份演示文稿中使用“{name}”",
+    "inThisDeck": "在这份演示文稿中",
+    "copyToTeamTitle": "将“{name}”复制到团队主题",
+    "copyToTeam": "将 {name} 复制到团队",
+    "exportTitle": "导出“{name}”",
+    "export": "导出 {name}",
+    "deleteTitle": "删除“{name}”",
+    "delete": "删除 {name}",
+    "mine": "我的主题",
+    "saveAsTitle": "将这份演示文稿的外观保存为主题",
+    "saveAs": "保存为主题",
+    "importTitle": "从 .json 文件导入主题",
+    "import": "导入主题",
+    "exportDeckTitle": "将这份演示文稿的外观导出为 .json 文件",
+    "exportDeck": "导出此演示文稿的主题",
+    "changed": {
+      "team": "团队主题库中的“{name}”已更改。",
+      "own": "你主题库中的“{name}”已更改。"
+    },
+    "update": "更新",
+    "saveChanges": "保存对“{name}”的更改",
+    "empty": "保存这份演示文稿的外观（颜色、字体、文字样式和 CSS），以便在其他演示文稿中使用。",
+    "team": "团队主题",
+    "saveToTeamTitle": "将这份演示文稿的外观保存到团队主题",
+    "saveToTeam": "保存到团队主题",
+    "teamHint": "保存在这里的主题供团队中的所有人使用。",
+    "teamNone": "团队还没有保存任何主题。"
+  },
+  "diff": {
+    "status": {
+      "added": "已添加",
+      "removed": "已移除",
+      "modified": "已修改",
+      "unchanged": "未更改",
+      "moved": "已移动",
+      "resized": "已调整大小",
+      "content-changed": "内容已更改",
+      "style-changed": "样式已更改"
+    },
+    "element": "元素",
+    "title": "版本差异",
+    "summaryAdded": "+{count} 已添加",
+    "summaryRemoved": "-{count} 已移除",
+    "summaryModified": "{count} 已修改",
+    "slide": "第 {n} 张幻灯片",
+    "elementsChanged": {
+      "one": "{count} 个元素有更改",
+      "other": "{count} 个元素有更改"
+    },
+    "newSlide": "新幻灯片",
+    "deleted": "已删除",
+    "noSlides": "没有可比较的幻灯片",
+    "wasAdded": {
+      "one": "这张幻灯片是新添加的，包含 {count} 个元素。",
+      "other": "这张幻灯片是新添加的，包含 {count} 个元素。"
+    },
+    "wasRemoved": {
+      "one": "这张幻灯片已被移除，原包含 {count} 个元素。",
+      "other": "这张幻灯片已被移除，原包含 {count} 个元素。"
+    },
+    "noChanges": "这张幻灯片没有检测到更改。",
+    "slideProperties": "幻灯片属性",
+    "elementChanges": "元素更改（{count}）",
+    "selectSlide": "选择一张幻灯片以查看更改",
+    "changes": {
+      "none": "（无）",
+      "removed": "（已移除）",
+      "content": "内容已更改（{from} → {to} 个字符）",
+      "background": "背景已更改",
+      "notes": "演讲者备注已更改",
+      "outlineNotes": "提纲备注已更改",
+      "transition": "切换效果：{from} → {to}",
+      "default": "默认",
+      "section": "节：“{from}” → “{to}”",
+      "oneScreen": "一屏",
+      "canvasHeight": "画布高度：{from} → {to}",
+      "canvasWidth": "画布宽度：{from} → {to}"
+    }
+  },
+  "timeline": {
+    "types": {
+      "graph": "图表",
+      "equation": "公式",
+      "feynman": "费曼图",
+      "circuit": "电路图",
+      "logic": "逻辑图",
+      "freebody": "受力分析图",
+      "venn": "维恩图",
+      "timing": "时序图",
+      "gantt": "甘特图",
+      "music": "乐谱",
+      "imageviewer": "图片查看器",
+      "raydiagram": "光路图",
+      "geometry": "几何",
+      "periodic": "元素周期表",
+      "harmonics": "球谐函数",
+      "audio": "音频",
+      "table": "表格",
+      "image": "图片",
+      "html": "HTML 嵌入",
+      "video": "视频",
+      "text": "文本",
+      "shape": "形状",
+      "code": "代码（{language}）",
+      "model": "3D 模型",
+      "molecule": "分子",
+      "chart": {
+        "pie": "饼图",
+        "line": "折线图",
+        "waterfall": "瀑布图",
+        "bar": "柱状图"
+      },
+      "pollQuestion": "投票：{question}",
+      "poll": "投票"
+    },
+    "animations": {
+      "fade-in": "淡入",
+      "fade-out": "淡出",
+      "fade-up": "向上淡入",
+      "fade-down": "向下淡入",
+      "fade-left": "向左淡入",
+      "fade-right": "向右淡入",
+      "grow": "变大",
+      "shrink": "变小",
+      "zoom-in": "放大",
+      "slide-up": "向上滑入",
+      "slide-down": "向下滑入",
+      "slide-left": "向左滑入",
+      "slide-right": "向右滑入",
+      "flip-up": "向上翻转",
+      "flip-down": "向下翻转",
+      "highlight-red": "红色突出",
+      "highlight-green": "绿色突出",
+      "highlight-blue": "蓝色突出",
+      "highlight-current-red": "当前项红色",
+      "highlight-current-green": "当前项绿色",
+      "highlight-current-blue": "当前项蓝色",
+      "strike": "删除线",
+      "semi-fade-out": "半淡出"
+    },
+    "title": "动画时间轴",
+    "animatedCount": {
+      "one": "{count} 个动画元素",
+      "other": "{count} 个动画元素"
+    },
+    "close": "关闭时间轴",
+    "initial": "初始",
+    "more": "还有 {count} 个",
+    "step": "第 {n} 步",
+    "state": "状态",
+    "stateHint": "在此步骤改变状态（在属性面板的“状态”中设置）",
+    "element": "元素",
+    "dropNewStep": "拖放到此处新建步骤"
+  },
+  "transition": {
+    "title": "切换效果预览",
+    "slides": "幻灯片 {from} → {to}",
+    "replay": "重播",
+    "names": {
+      "none": "无",
+      "fade": "淡入淡出",
+      "slide": "滑动",
+      "convex": "凸面",
+      "concave": "凹面",
+      "zoom": "缩放",
+      "differential-rotation": "较差自转"
+    }
+  },
+  "thumbnail": {
+    "scrollsSideways": "横向滚动",
+    "scrollsDown": "向下滚动"
+  }
+}

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The Themes panel's Customize: the deck's own colors over its theme's
 // (deck.themeColors, utils/themes.js): its page, text, headings, links and
@@ -8,9 +8,10 @@
 
 import { RotateCcw } from 'lucide-react'
 import { deckTheme, cleanThemeColors, parseColor, THEME_COLOR_KEYS } from '../utils/themes'
+import { useT, lowerName } from '../i18n'
 
-const LABELS = { background: 'Page', text: 'Text', heading: 'Headings', link: 'Links', accent: 'Accent' }
-const HINTS = { accent: 'For theme CSS: --px-accent' }
+// Each color's name is panels.themeColors.labels.<key>; a hint, .hints.<key>
+const HINTS = { accent: true }
 
 // A color as #rrggbb, for a color input
 export function hexColor(value) {
@@ -19,6 +20,7 @@ export function hexColor(value) {
 }
 
 export default function ThemeColorsEditor({ theme, colors, onChange }) {
+  const t = useT()
   const own = cleanThemeColors(colors) || {}
   const shown = deckTheme(theme, own)
   const set = (key, value) => {
@@ -32,14 +34,14 @@ export default function ThemeColorsEditor({ theme, colors, onChange }) {
       {THEME_COLOR_KEYS.map(key => (
         <div key={key} className="text-style-row">
           <label htmlFor={`theme-color-${key}`}>
-            <span>{LABELS[key]}</span>
-            {HINTS[key] && <span className="text-style-hint">{HINTS[key]}</span>}
+            <span>{t('panels.themeColors.labels.' + key)}</span>
+            {HINTS[key] && <span className="text-style-hint">{t('panels.themeColors.hints.' + key)}</span>}
           </label>
           <div className="text-style-size">
             <input id={`theme-color-${key}`} type="color" className="theme-color-input" value={hexColor(shown[key])}
               onChange={e => set(key, e.target.value)} />
             <button type="button" className="btn-icon" onClick={() => set(key, null)} disabled={!own[key]}
-              title={own[key] ? `${LABELS[key]} back to the theme’s` : 'The theme’s color'} aria-label={`Reset ${LABELS[key].toLowerCase()} color`}
+              title={own[key] ? t('panels.themeColors.backToTheme', { name: t('panels.themeColors.labels.' + key) }) : t('panels.themeColors.themesColor')} aria-label={t('panels.themeColors.reset', { name: lowerName(t('panels.themeColors.labels.' + key)) })}
               style={{ visibility: own[key] ? 'visible' : 'hidden' }}>
               <RotateCcw size={12} />
             </button>

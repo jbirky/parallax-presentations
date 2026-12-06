@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Editing a presentation with others, in the cloud version. Its owner turns on
 // an invite link, and each signed-in person who opens it becomes an editor.
@@ -17,6 +17,7 @@ const { tileColumns, tileRow } = require('../storage/deck-tile')
 const { IS_CLOUD } = require('../middleware/auth')
 const { refuseUpload } = require('../middleware/upload-quota')
 const deckLocks = require('./deck-locks')
+const { planFor } = require('./plans')
 
 // Deck roles, weakest first: a viewer opens and presents; an editor also
 // changes it; an owner also deletes it, shares it, presents it live and
@@ -190,17 +191,33 @@ async function describeInvite(storage, token, userId) {
   return rows[0] || null
 }
 
+// How many people besides its owner can edit a presentation on this plan
+// (its team's, or its owner's), or null for no limit
+function collaboratorLimit(planId, { cloud = IS_CLOUD } = {}) {
+  if (!cloud) return null
+  const n = planFor(planId).maxCollaborators
+  return Number.isInteger(n) ? n : null
+}
+
 // Makes userId an editor of the presentation the token is for: { id, title,
 // role, added }, or null when no presentation has the token. The owner stays
-// owner. added: whether userId wasn't an editor already.
-async function acceptInvite(storage, token, userId) {
+// owner. added: whether userId wasn't an editor already. When the plan has
+// all the editors it allows, { id, title, full: { limit, plan } } instead;
+// editors who joined before stay.
+async function acceptInvite(storage, token, userId, opts) {
   const { rows } = await storage.query(
-    'SELECT id, title, user_id FROM presentations WHERE invite_token = $1 AND is_template = false',
-    [token]
+    `SELECT p.id, p.title, p.user_id, CASE WHEN p.team_id IS NULL THEN u.plan ELSE t.plan END AS plan,
+            EXISTS (SELECT 1 FROM presentation_collaborators c WHERE c.presentation_id = p.id AND c.user_id = $2) AS joined,
+            (SELECT COUNT(*)::int FROM presentation_collaborators c WHERE c.presentation_id = p.id) AS editors
+       FROM presentations p LEFT JOIN users u ON u.id = p.user_id LEFT JOIN teams t ON t.id = p.team_id
+      WHERE p.invite_token = $1 AND p.is_template = false`,
+    [token, userId]
   )
   if (!rows.length) return null
-  const { id, title, user_id: ownerId } = rows[0]
+  const { id, title, user_id: ownerId, plan, joined, editors } = rows[0]
   if (ownerId === userId) return { id, title, role: 'owner', added: false }
+  const limit = collaboratorLimit(plan, opts)
+  if (!joined && limit !== null && editors >= limit) return { id, title, full: { limit, plan: planFor(plan).name } }
   const { rowCount } = await storage.query(
     'INSERT INTO presentation_collaborators (presentation_id, user_id) VALUES ($1, $2) ON CONFLICT DO NOTHING',
     [id, userId]
@@ -244,6 +261,6 @@ async function listSharedPresentations(storage, userId) {
 
 module.exports = {
   DECK_ROLES, teamDeckRole, presentationAccess, deckAccess, canEdit, canCopy, ownerOnly,
-  listCollaborators, emailHint, getInviteToken, setInviteToken, describeInvite, acceptInvite, removeCollaborator,
+  listCollaborators, emailHint, getInviteToken, setInviteToken, describeInvite, acceptInvite, removeCollaborator, collaboratorLimit,
   listSharedPresentations,
 }

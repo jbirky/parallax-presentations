@@ -99,3 +99,13 @@ describe('making a template or saving a version', () => {
     expect(await api.saveSnapshot('p1')).toEqual({ id: 's1' })
   })
 })
+
+describe('making a presentation', () => {
+  it('makes it in the interface language, unless the deck says otherwise', async () => {
+    answer = () => ({ status: 201, body: { id: 'p2' } })
+    await api.createPresentation({ title: 'Talk' })
+    await api.createPresentation({ title: 'Imported', lang: 'fr' })
+    await api.useTemplate('slug')
+    expect(sent.map(r => r.body.lang)).toEqual(['en', 'fr', 'en'])
+  })
+})

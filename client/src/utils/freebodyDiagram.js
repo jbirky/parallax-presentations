@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Free-body diagram elements, made in FreebodyEditorModal (toolbar: Diagrams →
 // Free-Body Diagram). freebodySolve.js has the model and works out its forces;

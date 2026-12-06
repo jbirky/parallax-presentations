@@ -1,0 +1,121 @@
+{
+  "_review": ["*"],
+  "titleInsert": "从 LaTeX Beamer 导入幻灯片",
+  "titleNew": "从 LaTeX Beamer 新建演示文稿",
+  "intro": "每个 frame 都会变成可编辑的幻灯片：文字、公式、列表、图片、表格、分步和备注。",
+  "help": "Beamer 的转换效果",
+  "close": "关闭",
+  "defaultTitle": "Beamer 报告",
+  "thumb": {
+    "latexTable": "LaTeX 表格",
+    "stepByStep": "分步显示",
+    "steps": {
+      "one": "{count} 步",
+      "other": "{count} 步"
+    }
+  },
+  "errors": {
+    "source": "无法读取此源码：{error}",
+    "files": "无法读取这些文件：{error}",
+    "upload": "有一张图片未能上传",
+    "generic": "出了点问题",
+    "layout": "无法排布幻灯片：{error}"
+  },
+  "busy": {
+    "uploading": "正在上传图片（第 {n} 张，共 {total} 张）…",
+    "making": "正在创建演示文稿…",
+    "adding": "正在添加幻灯片…",
+    "readingFigures": "正在读取图片…"
+  },
+  "files": {
+    "drop": "把 <code>.tex</code> 文件、项目 <code>.zip</code>（即 Overleaf 下载的格式）、<code>.bib</code> 文件或图片拖到这里。",
+    "figures": {
+      "one": "{count} 张图片",
+      "other": "{count} 张图片"
+    },
+    "choose": "选择文件"
+  },
+  "source": {
+    "label": "Beamer 源码",
+    "placeholder": "输入或粘贴 Beamer 源码：可以是整个文档，也可以只是几个 frame。",
+    "example": "从示例开始"
+  },
+  "options": {
+    "look": "外观",
+    "light": "浅色",
+    "dark": "深色",
+    "steps": "分步",
+    "stepsTitle": "\\pause 以及 <2-> 之类的叠加",
+    "buildUp": "每张幻灯片逐步呈现",
+    "slidePerStep": "每步一张幻灯片",
+    "finalOnly": "只保留最后一步",
+    "size": "尺寸",
+    "asSource": "与源码一致",
+    "asSourceRatio": "与源码一致（{ratio}）",
+    "selectAll": "全选",
+    "selectNone": "全不选"
+  },
+  "notes": {
+    "title": "提示",
+    "missingCount": {
+      "one": "{count} 张图片未找到",
+      "other": "{count} 张图片未找到"
+    },
+    "unlinkedCount": {
+      "one": "{count} 条引用没有对应条目",
+      "other": "{count} 条引用没有对应条目"
+    },
+    "crowdedCount": {
+      "one": "{count} 个 frame 内容过多",
+      "other": "{count} 个 frame 内容过多"
+    },
+    "warningCount": {
+      "one": "{count} 条提示",
+      "other": "{count} 条提示"
+    },
+    "missing": "未找到：{list}。把这些图片或项目的 .zip 拖到这里；在此之前它们显示为方框。",
+    "unreadable": "无法显示：{list}。",
+    "unreadableEps": "无法显示：{list}（EPS 图片需要先转换为 PDF 或 PNG）。",
+    "unlinked": "键不在任何已提供的 .bib 中的引用显示为 [key]。把 .bib 文件拖到这里，即可将它们链接到参考文献。",
+    "crowded": {
+      "one": "frame {list} 缩小后仍然溢出；导入后请检查。",
+      "other": "frame {list} 缩小后仍然溢出；导入后请检查。"
+    },
+    "frames": {
+      "one": "（frame {list}）",
+      "other": "（frame {list}）"
+    }
+  },
+  "preview": {
+    "empty1": "输入时，幻灯片会显示在这里。",
+    "empty2": "每个 frame 变成一张幻灯片；如果你选择，也可以每步一张。",
+    "noFrames": "还没有 frame：frame 写作 <code>{code}</code>。",
+    "titlePage": "标题页",
+    "untitled": "未命名",
+    "slides": {
+      "one": "{count} 张幻灯片",
+      "other": "{count} 张幻灯片"
+    }
+  },
+  "footer": {
+    "frames": {
+      "one": "已选 {chosen} 个 frame，共 {count} 个",
+      "other": "已选 {chosen} 个 frame，共 {count} 个"
+    },
+    "slides": {
+      "one": "{count} 张幻灯片",
+      "other": "{count} 张幻灯片"
+    },
+    "references": {
+      "one": ".bib 中有 {count} 条参考文献",
+      "other": ".bib 中有 {count} 条参考文献"
+    },
+    "cancel": "取消",
+    "create": "创建演示文稿",
+    "addNone": "添加幻灯片",
+    "add": {
+      "one": "添加 {count} 张幻灯片",
+      "other": "添加 {count} 张幻灯片"
+    }
+  }
+}

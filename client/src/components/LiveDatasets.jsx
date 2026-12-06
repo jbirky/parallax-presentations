@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The dataset panel's parts for live datasets and transforms: the form that
 // makes a dataset from a URL or a TAP query, a live dataset's source and
@@ -8,11 +8,13 @@
 import { useState, useEffect, useRef } from 'react'
 import { Play, Save, RotateCcw, Pin, PinOff, Plus, Trash2, ArrowUp, ArrowDown } from 'lucide-react'
 import { api } from '../utils/api'
+import { useI18n, tActive, intlLocale } from '../i18n'
 
-const SCHEDULE_LABELS = { hourly: 'Hourly', daily: 'Daily', weekly: 'Weekly', manual: 'By hand' }
+const SCHEDULES = ['hourly', 'daily', 'weekly', 'manual']
 
-export function scheduleLabel(schedule) {
-  return SCHEDULE_LABELS[schedule] || schedule
+// lower: as it reads mid-sentence ("Live · daily")
+export function scheduleLabel(schedule, { lower = false } = {}) {
+  return SCHEDULES.includes(schedule) ? tActive(`graphs.live.${lower ? 'scheduleLower' : 'schedule'}.${schedule}`) : schedule
 }
 
 // "3 hours ago", "in 2 days"
@@ -24,11 +26,10 @@ export function relativeTime(value, now = Date.now()) {
   for (const [unit, ms] of units) {
     if (abs >= ms) {
       const n = Math.round(abs / ms)
-      const words = `${n} ${unit}${n === 1 ? '' : 's'}`
-      return diff < 0 ? `${words} ago` : `in ${words}`
+      return new Intl.RelativeTimeFormat(intlLocale(), { numeric: 'always' }).format(diff < 0 ? -n : n, unit)
     }
   }
-  return diff < 0 ? 'just now' : 'in a moment'
+  return tActive(diff < 0 ? 'graphs.live.justNow' : 'graphs.live.inAMoment')
 }
 
 const label = { fontSize: 11, fontWeight: 500, color: 'var(--text-muted)', marginBottom: 4, display: 'block' }
@@ -58,13 +59,14 @@ function Field({ title, hint, children }) {
 
 // Rows as a table: an array of objects, or a data route's columns
 export function RowsTable({ rows, columns, total }) {
+  const { t, locale } = useI18n()
   const names = columns ? Object.keys(columns) : rows?.length ? Object.keys(rows[0]) : []
   const count = columns ? (columns[names[0]]?.length || 0) : rows?.length || 0
   const cell = i => c => {
     const v = columns ? columns[c][i] : rows[i][c]
     return v == null ? '' : String(v)
   }
-  if (!names.length) return <div style={{ padding: 12, color: 'var(--text-muted)', fontSize: 12 }}>No rows</div>
+  if (!names.length) return <div style={{ padding: 12, color: 'var(--text-muted)', fontSize: 12 }}>{t('graphs.live.noRows')}</div>
   return (
     <div style={{ overflowX: 'auto', marginTop: 6 }}>
       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11 }}>
@@ -87,7 +89,7 @@ export function RowsTable({ rows, columns, total }) {
       </table>
       {total > count && (
         <div style={{ fontSize: 10, color: 'var(--text-muted)', padding: '4px 8px', textAlign: 'right' }}>
-          Showing {count} of {total.toLocaleString()} rows
+          {t('graphs.live.showing', { count, total: total.toLocaleString(locale) })}
         </div>
       )}
     </div>
@@ -103,25 +105,26 @@ function emptySource(kind, presets) {
 }
 
 function SourceFields({ kind, source, onChange, presets }) {
+  const { t } = useI18n()
   const set = patch => onChange({ ...source, ...patch })
   if (kind === 'tap') {
     const preset = presets?.find(p => p.url === source.service)
     return (
       <>
-        <Field title="TAP service" hint="Any TAP service works; these are filled in for you.">
+        <Field title={t('graphs.live.tapService')} hint={t('graphs.live.tapServiceHint')}>
           <div style={{ display: 'flex', gap: 6 }}>
             <select value={preset ? preset.url : ''} onChange={e => set({ service: e.target.value })} style={{ ...input, width: 220, flex: 'none' }}>
               {(presets || []).map(p => <option key={p.id} value={p.url}>{p.name}</option>)}
-              <option value="">Another service…</option>
+              <option value="">{t('graphs.live.anotherService')}</option>
             </select>
             <input value={source.service} onChange={e => set({ service: e.target.value })} placeholder="https://example.org/tap" style={mono} />
           </div>
         </Field>
-        <Field title="ADQL query" hint="Runs on the service each time the dataset refreshes.">
+        <Field title={t('graphs.live.adql')} hint={t('graphs.live.adqlHint')}>
           <textarea value={source.query} onChange={e => set({ query: e.target.value })} rows={5}
             placeholder={'select pl_name, pl_orbper, pl_bmasse\nfrom pscomppars\nwhere pl_orbper is not null'} style={{ ...mono, resize: 'vertical' }} />
         </Field>
-        <Field title="Most rows" hint="Leave blank for up to 1,000,000.">
+        <Field title={t('graphs.live.maxRows')} hint={t('graphs.live.maxRowsHint', { n: (1000000).toLocaleString(intlLocale()) })}>
           <input value={source.maxRows ?? ''} onChange={e => set({ maxRows: e.target.value })} inputMode="numeric" style={{ ...input, width: 160 }} />
         </Field>
       </>
@@ -129,20 +132,20 @@ function SourceFields({ kind, source, onChange, presets }) {
   }
   return (
     <>
-      <Field title="Address of the data" hint="A CSV, TSV or JSON file. A Google Sheet works through its published CSV link.">
+      <Field title={t('graphs.live.url')} hint={t('graphs.live.urlHint')}>
         <input value={source.url} onChange={e => set({ url: e.target.value })} placeholder="https://example.org/data.csv" style={mono} />
       </Field>
       <div style={{ display: 'flex', gap: 10 }}>
-        <Field title="Format">
+        <Field title={t('graphs.live.format')}>
           <select value={source.format} onChange={e => set({ format: e.target.value })} style={{ ...input, width: 140 }}>
-            <option value="auto">Work it out</option>
+            <option value="auto">{t('graphs.live.formatAuto')}</option>
             <option value="csv">CSV</option>
             <option value="tsv">TSV</option>
             <option value="json">JSON</option>
           </select>
         </Field>
         <div style={{ flex: 1 }}>
-          <Field title="Where the rows are (JSON)" hint="For JSON with its rows inside, such as data.items.">
+          <Field title={t('graphs.live.rowsPath')} hint={t('graphs.live.rowsPathHint', { example: 'data.items' })}>
             <input value={source.rowsPath || ''} onChange={e => set({ rowsPath: e.target.value })} placeholder="data.items" style={mono} />
           </Field>
         </div>
@@ -153,6 +156,7 @@ function SourceFields({ kind, source, onChange, presets }) {
 
 // The form for a new live dataset, in place of the panel's list
 export function LiveSourceForm({ kind, sources, presentationId, onDone, onCancel }) {
+  const { t, locale } = useI18n()
   const [source, setSource] = useState(() => emptySource(kind, sources.presets))
   const [name, setName] = useState('')
   const [schedule, setSchedule] = useState(sources.schedules.includes('daily') ? 'daily' : sources.schedules[0])
@@ -192,30 +196,30 @@ export function LiveSourceForm({ kind, sources, presentationId, onDone, onCancel
   return (
     <div style={{ padding: '12px 16px' }}>
       <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 4 }}>
-        {kind === 'tap' ? 'A dataset from a TAP query' : 'A dataset from a URL'}
+        {kind === 'tap' ? t('graphs.live.fromTap') : t('graphs.live.fromUrl')}
       </div>
       <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 12 }}>
-        Parallax fetches it now and again on the schedule you choose. Each time the data changes, it keeps the new version.
+        {t('graphs.live.formIntro')}
       </div>
       {allowance && (
         <div style={{ ...noteBox, marginBottom: 12 }}>
           {allowance.limit
-            ? `${allowance.used} of ${allowance.limit} live dataset${allowance.limit === 1 ? '' : 's'} used on the ${allowance.plan} plan.`
-            : `The ${allowance.plan} plan doesn’t include live datasets.`}
+            ? t('graphs.live.allowance', { count: allowance.limit, used: allowance.used, plan: allowance.plan })
+            : t('graphs.live.allowanceNone', { plan: allowance.plan })}
         </div>
       )}
 
       <SourceFields kind={kind} source={source} onChange={s => { setSource(s); setTested(null) }} presets={sources.presets} />
 
-      <Field title="Header for the source (optional)" hint="For sources that need a key: Name: value, such as X-API-Key: abc123. Stored encrypted and never shown again.">
+      <Field title={t('graphs.live.headerOptional')} hint={t('graphs.live.headerHint', { example: 'X-API-Key: abc123' })}>
         <input type="password" value={secret} onChange={e => setSecret(e.target.value)} autoComplete="off" placeholder="X-API-Key: …" style={mono} />
       </Field>
 
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 12 }}>
         <button onClick={test} disabled={!ready || !!busy} style={{ ...button, opacity: !ready || busy ? 0.6 : 1 }}>
-          <Play size={12} /> {busy === 'test' ? 'Fetching…' : 'Test'}
+          <Play size={12} /> {busy === 'test' ? t('graphs.live.fetching') : t('graphs.live.test')}
         </button>
-        {tested && <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{tested.rowCount.toLocaleString()} rows, {tested.columns.length} columns</span>}
+        {tested && <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{t('graphs.live.rowsColumns', { rows: tested.rowCount.toLocaleString(locale), columns: tested.columns.length })}</span>}
       </div>
 
       {error && <div style={{ ...errorBox, marginBottom: 12 }}>{error}</div>}
@@ -223,27 +227,27 @@ export function LiveSourceForm({ kind, sources, presentationId, onDone, onCancel
 
       <div style={{ display: 'flex', gap: 10 }}>
         <div style={{ flex: 1 }}>
-          <Field title="Name" hint="What plugins call it: ctx.datasets.query(&quot;name&quot;).">
+          <Field title={t('common.name')} hint={t('graphs.live.nameHint', { code: 'ctx.datasets.query("name")' })}>
             <input value={name} onChange={e => setName(e.target.value)} placeholder="exoplanets" style={mono} />
           </Field>
         </div>
-        <Field title="Refresh">
+        <Field title={t('graphs.live.refresh')}>
           <select value={schedule} onChange={e => setSchedule(e.target.value)} style={{ ...input, width: 130 }}>
             {sources.schedules.map(s => <option key={s} value={s}>{scheduleLabel(s)}</option>)}
           </select>
         </Field>
-        <Field title="Key column" hint="Optional: rows that only change order aren’t a new version.">
+        <Field title={t('graphs.live.keyColumn')} hint={t('graphs.live.keyColumnHint')}>
           <select value={keyColumn} onChange={e => setKeyColumn(e.target.value)} disabled={!tested} style={{ ...input, width: 170 }}>
-            <option value="">None</option>
+            <option value="">{t('common.none')}</option>
             {(tested?.columns || []).map(c => <option key={c.name} value={c.name}>{c.name}</option>)}
           </select>
         </Field>
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-        <button onClick={onCancel} style={button}>Cancel</button>
+        <button onClick={onCancel} style={button}>{t('common.cancel')}</button>
         <button onClick={save} disabled={!ready || !name.trim() || !!busy || full} style={{ ...primary, opacity: !ready || !name.trim() || busy || full ? 0.6 : 1 }}>
-          <Save size={12} /> {busy === 'save' ? 'Fetching and saving…' : 'Save dataset'}
+          <Save size={12} /> {busy === 'save' ? t('graphs.live.fetchingSaving') : t('graphs.live.saveDataset')}
         </button>
       </div>
     </div>
@@ -253,6 +257,7 @@ export function LiveSourceForm({ kind, sources, presentationId, onDone, onCancel
 // --- A live dataset's source, changed in place ---
 
 export function SourceTab({ ds, sources, onChanged }) {
+  const { t } = useI18n()
   const [source, setSource] = useState(() => ({ ...emptySource(ds.sourceKind, sources?.presets), ...ds.source }))
   const [schedule, setSchedule] = useState(ds.schedule)
   const [secret, setSecret] = useState('')
@@ -267,7 +272,7 @@ export function SourceTab({ ds, sources, onChanged }) {
       if (secret) changes.secret = secret
       const { dataset, refresh } = await api.updateDatasetSource(ds.id, changes)
       setSecret('')
-      setMessage(refresh?.outcome === 'failed' ? { error: refresh.error } : { note: refresh ? 'Saved, and fetched again.' : 'Saved.' })
+      setMessage(refresh?.outcome === 'failed' ? { error: refresh.error } : { note: refresh ? t('graphs.live.savedFetched') : t('graphs.live.savedDot') })
       onChanged(dataset)
     } catch (err) { setMessage({ error: err.message }) }
     setBusy(false)
@@ -277,27 +282,27 @@ export function SourceTab({ ds, sources, onChanged }) {
     <div>
       <SourceFields kind={ds.sourceKind} source={source} onChange={setSource} presets={sources?.presets} />
       <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
-        <Field title="Refresh">
+        <Field title={t('graphs.live.refresh')}>
           <select value={schedule} onChange={e => setSchedule(e.target.value)} style={{ ...input, width: 130 }}>
             {[...new Set([...schedules, ds.schedule])].map(s => <option key={s} value={s}>{scheduleLabel(s)}</option>)}
           </select>
         </Field>
         <div style={{ flex: 1 }}>
-          <Field title={ds.hasSecret ? 'Header for the source (one is saved)' : 'Header for the source (optional)'} hint={ds.hasSecret ? 'Type a new one to replace it.' : 'Name: value, such as X-API-Key: abc123.'}>
+          <Field title={ds.hasSecret ? t('graphs.live.headerSaved') : t('graphs.live.headerOptional')} hint={ds.hasSecret ? t('graphs.live.headerReplace') : t('graphs.live.headerFormat', { example: 'X-API-Key: abc123' })}>
             <input type="password" value={secret} onChange={e => setSecret(e.target.value)} autoComplete="off" placeholder={ds.hasSecret ? '••••••••' : 'X-API-Key: …'} style={mono} />
           </Field>
         </div>
       </div>
       <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 10 }}>
-        {ds.lastFetchedAt && <>Fetched {relativeTime(ds.lastFetchedAt)}. </>}
-        {ds.nextFetchAt ? <>Next fetch {relativeTime(ds.nextFetchAt)}.</> : ds.schedule === 'manual' ? 'Refreshes when you press Refresh.' : 'Paused: press Refresh to try again.'}
-        {ds.schedule !== 'manual' && <> Only datasets a deck uses refresh on their own.</>}
+        {ds.lastFetchedAt && <>{t('graphs.live.fetchedAt', { when: relativeTime(ds.lastFetchedAt) })} </>}
+        {ds.nextFetchAt ? <>{t('graphs.live.nextFetch', { when: relativeTime(ds.nextFetchAt) })}</> : ds.schedule === 'manual' ? t('graphs.live.manualHint') : t('graphs.live.pausedHint')}
+        {ds.schedule !== 'manual' && <> {t('graphs.live.onlyUsed')}</>}
       </div>
       {message?.error && <div style={{ ...errorBox, marginBottom: 10 }}>{message.error}</div>}
       {message?.note && <div style={{ ...noteBox, marginBottom: 10 }}>{message.note}</div>}
       <div style={{ display: 'flex', gap: 8 }}>
-        <button onClick={() => save()} disabled={busy} style={{ ...primary, opacity: busy ? 0.6 : 1 }}><Save size={12} /> {busy ? 'Saving…' : 'Save changes'}</button>
-        {ds.hasSecret && <button onClick={() => save({ secret: '' })} disabled={busy} style={button}>Remove the header</button>}
+        <button onClick={() => save()} disabled={busy} style={{ ...primary, opacity: busy ? 0.6 : 1 }}><Save size={12} /> {busy ? t('graphs.live.saving') : t('graphs.live.saveChanges')}</button>
+        {ds.hasSecret && <button onClick={() => save({ secret: '' })} disabled={busy} style={button}>{t('graphs.live.removeHeader')}</button>}
       </div>
     </div>
   )
@@ -313,6 +318,7 @@ function formatBytes(bytes) {
 }
 
 export function VersionsTab({ ds, presentationId, linked, pinnedVersionId, onPinned }) {
+  const { t, locale } = useI18n()
   const [versions, setVersions] = useState(null)
   const [fetches, setFetches] = useState([])
   const [error, setError] = useState(null)
@@ -333,21 +339,21 @@ export function VersionsTab({ ds, presentationId, linked, pinnedVersionId, onPin
   }
 
   if (error) return <div style={errorBox}>{error}</div>
-  if (!versions) return <div style={{ padding: 12, color: 'var(--text-muted)', fontSize: 12 }}>Loading…</div>
+  if (!versions) return <div style={{ padding: 12, color: 'var(--text-muted)', fontSize: 12 }}>{t('common.loading')}</div>
   const canPin = presentationId && linked
   return (
     <div>
       {pinnedVersionId && (
         <div style={{ ...noteBox, marginBottom: 8 }}>
-          This deck holds the dataset at its pinned version, whatever later fetches bring. Unpin it to follow the newest again.
+          {t('graphs.live.pinnedNote')}
         </div>
       )}
       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11 }}>
         <thead>
           <tr style={{ borderBottom: '1px solid var(--border)', color: 'var(--text-muted)' }}>
-            <th style={{ textAlign: 'left', padding: '4px 8px', fontWeight: 500 }}>Saved</th>
-            <th style={{ textAlign: 'right', padding: '4px 8px', fontWeight: 500 }}>Rows</th>
-            <th style={{ textAlign: 'right', padding: '4px 8px', fontWeight: 500 }}>Size</th>
+            <th style={{ textAlign: 'left', padding: '4px 8px', fontWeight: 500 }}>{t('graphs.live.savedCol')}</th>
+            <th style={{ textAlign: 'right', padding: '4px 8px', fontWeight: 500 }}>{t('graphs.live.rowsCol')}</th>
+            <th style={{ textAlign: 'right', padding: '4px 8px', fontWeight: 500 }}>{t('common.size')}</th>
             <th style={{ padding: '4px 8px' }} />
           </tr>
         </thead>
@@ -356,34 +362,34 @@ export function VersionsTab({ ds, presentationId, linked, pinnedVersionId, onPin
             const pinnedHere = v.id === pinnedVersionId
             return (
               <tr key={v.id} style={{ borderBottom: '1px solid var(--border-light, rgba(255,255,255,0.05))' }}>
-                <td style={{ padding: '4px 8px', color: 'var(--text-primary)' }} title={new Date(v.createdAt).toLocaleString()}>
+                <td style={{ padding: '4px 8px', color: 'var(--text-primary)' }} title={new Date(v.createdAt).toLocaleString(locale)}>
                   {relativeTime(v.createdAt)}
-                  {v.current && <span style={{ marginLeft: 6, fontSize: 10, color: '#22c55e' }}>current</span>}
-                  {pinnedHere && <span style={{ marginLeft: 6, fontSize: 10, color: 'var(--accent)' }}>pinned for this deck</span>}
-                  {!pinnedHere && v.pinnedBy?.length > 0 && <span style={{ marginLeft: 6, fontSize: 10, color: 'var(--text-muted)' }}>pinned by {v.pinnedBy.length} deck{v.pinnedBy.length === 1 ? '' : 's'}</span>}
+                  {v.current && <span style={{ marginLeft: 6, fontSize: 10, color: '#22c55e' }}>{t('graphs.live.current')}</span>}
+                  {pinnedHere && <span style={{ marginLeft: 6, fontSize: 10, color: 'var(--accent)' }}>{t('graphs.live.pinnedHere')}</span>}
+                  {!pinnedHere && v.pinnedBy?.length > 0 && <span style={{ marginLeft: 6, fontSize: 10, color: 'var(--text-muted)' }}>{t('graphs.live.pinnedBy', { count: v.pinnedBy.length })}</span>}
                 </td>
-                <td style={{ padding: '4px 8px', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{v.rowCount?.toLocaleString()}</td>
+                <td style={{ padding: '4px 8px', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{v.rowCount?.toLocaleString(locale)}</td>
                 <td style={{ padding: '4px 8px', textAlign: 'right', color: 'var(--text-muted)' }}>{formatBytes(v.byteSize)}</td>
                 <td style={{ padding: '4px 8px', textAlign: 'right' }}>
                   {canPin && (pinnedHere
-                    ? <button onClick={() => pin(null)} style={small}><PinOff size={11} /> Unpin</button>
-                    : <button onClick={() => pin(v.id)} style={small}><Pin size={11} /> Pin for this deck</button>)}
+                    ? <button onClick={() => pin(null)} style={small}><PinOff size={11} /> {t('graphs.live.unpin')}</button>
+                    : <button onClick={() => pin(v.id)} style={small}><Pin size={11} /> {t('graphs.live.pin')}</button>)}
                 </td>
               </tr>
             )
           })}
         </tbody>
       </table>
-      {!canPin && versions.length > 1 && <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 6 }}>Link the dataset to this deck to pin a version for it.</div>}
+      {!canPin && versions.length > 1 && <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 6 }}>{t('graphs.live.linkToPin')}</div>}
 
       {fetches.length > 0 && (
         <>
-          <div style={{ ...label, marginTop: 14 }}>Recent fetches</div>
+          <div style={{ ...label, marginTop: 14 }}>{t('graphs.live.recentFetches')}</div>
           {fetches.slice(0, 10).map((f, i) => (
             <div key={i} style={{ display: 'flex', gap: 8, fontSize: 11, padding: '3px 0', color: 'var(--text-secondary)' }}>
-              <span style={{ width: 110, flex: 'none', color: 'var(--text-muted)' }} title={new Date(f.startedAt).toLocaleString()}>{relativeTime(f.startedAt)}</span>
+              <span style={{ width: 110, flex: 'none', color: 'var(--text-muted)' }} title={new Date(f.startedAt).toLocaleString(locale)}>{relativeTime(f.startedAt)}</span>
               <span style={{ width: 80, flex: 'none', color: f.outcome === 'failed' ? '#ef4444' : f.outcome === 'changed' ? '#22c55e' : 'var(--text-muted)' }}>
-                {f.outcome === 'changed' ? 'New version' : f.outcome === 'unchanged' ? 'No change' : 'Failed'}
+                {f.outcome === 'changed' ? t('graphs.live.newVersion') : f.outcome === 'unchanged' ? t('graphs.live.noChange') : t('graphs.live.failed')}
               </span>
               <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={f.error || ''}>
                 {f.error || (f.bytes != null ? formatBytes(f.bytes) : '')}
@@ -398,12 +404,8 @@ export function VersionsTab({ ds, presentationId, linked, pinnedVersionId, onPin
 
 // --- Transforms ---
 
-const STEP_KINDS = [
-  ['filter', 'Keep rows'], ['compute', 'Add a column'], ['select', 'Keep columns'], ['rename', 'Rename a column'],
-  ['sort', 'Sort'], ['group', 'Group and count'], ['bin', 'Histogram bins'], ['bin2d', '2D bins'],
-  ['join', 'Join another dataset'], ['limit', 'First rows'],
-]
-const STEP_LABELS = Object.fromEntries(STEP_KINDS)
+// Their names are graphs.live.stepKinds.<op>
+const STEP_KINDS = ['filter', 'compute', 'select', 'rename', 'sort', 'group', 'bin', 'bin2d', 'join', 'limit']
 
 function newStep(op) {
   switch (op) {
@@ -442,14 +444,15 @@ function textAggregates(text) {
 }
 
 function StepFields({ step, onChange, columns, datasets }) {
+  const { t } = useI18n()
   const set = patch => onChange({ ...step, ...patch })
-  const col = (key, placeholder = 'column') => (
+  const col = (key, placeholder = t('graphs.live.ph.column')) => (
     <input value={step[key] || ''} onChange={e => set({ [key]: e.target.value })} list="transform-columns" placeholder={placeholder} style={{ ...mono, width: 150 }} />
   )
   const num = (key, w = 70) => <input value={step[key] ?? ''} onChange={e => set({ [key]: e.target.value === '' ? '' : Number(e.target.value) })} inputMode="numeric" style={{ ...input, width: w }} />
   const scale = key => (
     <select value={step[key]} onChange={e => set({ [key]: e.target.value })} style={{ ...input, width: 90 }}>
-      <option value="linear">even</option><option value="log">log</option>
+      <option value="linear">{t('graphs.live.scaleEven')}</option><option value="log">{t('graphs.live.scaleLog')}</option>
     </select>
   )
   const words = text => <span style={{ fontSize: 11, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>{text}</span>
@@ -458,33 +461,33 @@ function StepFields({ step, onChange, columns, datasets }) {
     case 'filter':
       return row(<input value={step.expr || ''} onChange={e => set({ expr: e.target.value })} placeholder="pl_bmasse > 10 and disc_year >= 2000" style={{ ...mono, flex: 1, minWidth: 240 }} />)
     case 'compute':
-      return row(<>{col('name', 'new column')}{words('=')}<input value={step.expr || ''} onChange={e => set({ expr: e.target.value })} placeholder="pl_bmasse / 317.83" style={{ ...mono, flex: 1, minWidth: 200 }} /></>)
+      return row(<>{col('name', t('graphs.live.ph.newColumn'))}{words('=')}<input value={step.expr || ''} onChange={e => set({ expr: e.target.value })} placeholder="pl_bmasse / 317.83" style={{ ...mono, flex: 1, minWidth: 200 }} /></>)
     case 'select':
       return row(<input value={listText(step.columns)} onChange={e => set({ columns: textList(e.target.value) })} placeholder="pl_name, pl_orbper, pl_bmasse" style={{ ...mono, flex: 1 }} />)
     case 'rename':
-      return row(<>{col('from')}{words('to')}<input value={step.to || ''} onChange={e => set({ to: e.target.value })} placeholder="new name" style={{ ...mono, width: 150 }} /></>)
+      return row(<>{col('from')}{words(t('graphs.live.w.to'))}<input value={step.to || ''} onChange={e => set({ to: e.target.value })} placeholder={t('graphs.live.ph.newName')} style={{ ...mono, width: 150 }} /></>)
     case 'sort':
-      return row(<>{col('column')}<select value={step.direction} onChange={e => set({ direction: e.target.value })} style={{ ...input, width: 120 }}><option value="asc">low to high</option><option value="desc">high to low</option></select></>)
+      return row(<>{col('column')}<select value={step.direction} onChange={e => set({ direction: e.target.value })} style={{ ...input, width: 120 }}><option value="asc">{t('graphs.live.asc')}</option><option value="desc">{t('graphs.live.desc')}</option></select></>)
     case 'group':
-      return row(<>{words('by')}<input value={listText(step.by)} onChange={e => set({ by: textList(e.target.value) })} list="transform-columns" placeholder="discoverymethod" style={{ ...mono, width: 170 }} />
-        {words('work out')}<input defaultValue={aggregatesText(step.aggregates)} onChange={e => set({ aggregates: textAggregates(e.target.value) })} placeholder="count, mean(pl_bmasse)" style={{ ...mono, flex: 1, minWidth: 180 }} /></>)
+      return row(<>{words(t('graphs.live.w.by'))}<input value={listText(step.by)} onChange={e => set({ by: textList(e.target.value) })} list="transform-columns" placeholder="discoverymethod" style={{ ...mono, width: 170 }} />
+        {words(t('graphs.live.w.workOut'))}<input defaultValue={aggregatesText(step.aggregates)} onChange={e => set({ aggregates: textAggregates(e.target.value) })} placeholder="count, mean(pl_bmasse)" style={{ ...mono, flex: 1, minWidth: 180 }} /></>)
     case 'bin':
-      return row(<>{col('column')}{words('into')}{num('bins')}{words('bins,')}{scale('scale')}</>)
+      return row(<>{col('column')}{words(t('graphs.live.w.into'))}{num('bins')}{words(t('graphs.live.w.bins'))}{scale('scale')}</>)
     case 'bin2d':
-      return row(<>{col('x', 'x column')}{num('xBins', 60)}{scale('xScale')}{words('by')}{col('y', 'y column')}{num('yBins', 60)}{scale('yScale')}</>)
+      return row(<>{col('x', t('graphs.live.ph.xColumn'))}{num('xBins', 60)}{scale('xScale')}{words(t('graphs.live.w.byAxis'))}{col('y', t('graphs.live.ph.yColumn'))}{num('yBins', 60)}{scale('yScale')}</>)
     case 'join':
       return row(<>
         <select value={step.dataset} onChange={e => set({ dataset: e.target.value })} style={{ ...input, width: 150 }}>
-          <option value="">dataset…</option>
+          <option value="">{t('graphs.live.ph.dataset')}</option>
           {datasets.map(d => <option key={d} value={d}>{d}</option>)}
         </select>
-        {words('where')}{col('leftOn', 'this column')}{words('=')}<input value={step.rightOn || ''} onChange={e => set({ rightOn: e.target.value })} placeholder="its column" style={{ ...mono, width: 130 }} />
+        {words(t('graphs.live.w.where'))}{col('leftOn', t('graphs.live.ph.thisColumn'))}{words('=')}<input value={step.rightOn || ''} onChange={e => set({ rightOn: e.target.value })} placeholder={t('graphs.live.ph.itsColumn')} style={{ ...mono, width: 130 }} />
         <select value={step.how} onChange={e => set({ how: e.target.value })} style={{ ...input, width: 150 }}>
-          <option value="left">keep every row</option><option value="inner">only matches</option>
+          <option value="left">{t('graphs.live.joinLeft')}</option><option value="inner">{t('graphs.live.joinInner')}</option>
         </select>
       </>)
     case 'limit':
-      return row(<>{words('the first')}{num('count', 90)}{words('rows')}</>)
+      return row(<>{words(t('graphs.live.w.theFirst'))}{num('count', 90)}{words(t('graphs.live.w.rows'))}</>)
     default:
       return null
   }
@@ -496,6 +499,7 @@ function cleanSteps(steps) {
 }
 
 export function TransformsTab({ ds, datasets, onSaved }) {
+  const { t, locale } = useI18n()
   const [steps, setSteps] = useState(() => ds.transforms || [])
   const [preview, setPreview] = useState(null)
   const [error, setError] = useState(null)
@@ -541,36 +545,36 @@ export function TransformsTab({ ds, datasets, onSaved }) {
   return (
     <div>
       <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 8 }}>
-        Steps run in order on every read, so they follow each refresh. Expressions use Graph’s functions (log is base 10, ln is natural); write * between column names, and put names with spaces in `backticks`.
+        {t('graphs.live.stepsIntro')}
       </div>
       <datalist id="transform-columns">{columnNames.map(c => <option key={c} value={c} />)}</datalist>
-      {steps.length === 0 && <div style={{ fontSize: 12, color: 'var(--text-muted)', padding: '6px 0' }}>No steps: slides get the data as it comes.</div>}
+      {steps.length === 0 && <div style={{ fontSize: 12, color: 'var(--text-muted)', padding: '6px 0' }}>{t('graphs.live.noSteps')}</div>}
       {steps.map((step, i) => (
         <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '6px 0', borderBottom: '1px solid var(--border-light, rgba(255,255,255,0.05))' }}>
           <span style={{ width: 18, fontSize: 11, color: 'var(--text-muted)', textAlign: 'right', flex: 'none' }}>{i + 1}</span>
-          <span style={{ width: 130, fontSize: 12, color: 'var(--text-primary)', flex: 'none' }}>{STEP_LABELS[step.op] || step.op}</span>
+          <span style={{ width: 130, fontSize: 12, color: 'var(--text-primary)', flex: 'none' }}>{STEP_KINDS.includes(step.op) ? t(`graphs.live.stepKinds.${step.op}`) : step.op}</span>
           <StepFields step={step} onChange={s => update(i, s)} columns={columnNames} datasets={datasets.filter(d => d !== ds.name)} />
           <div style={{ display: 'flex', gap: 2, flex: 'none' }}>
-            <button title="Move up" disabled={i === 0} onClick={() => move(i, -1)} style={{ ...small, padding: '3px 5px', opacity: i === 0 ? 0.4 : 1 }}><ArrowUp size={11} /></button>
-            <button title="Move down" disabled={i === steps.length - 1} onClick={() => move(i, 1)} style={{ ...small, padding: '3px 5px', opacity: i === steps.length - 1 ? 0.4 : 1 }}><ArrowDown size={11} /></button>
-            <button title="Remove step" onClick={() => change(steps.filter((_, k) => k !== i))} style={{ ...small, padding: '3px 5px' }}><Trash2 size={11} /></button>
+            <button title={t('graphs.live.moveUp')} disabled={i === 0} onClick={() => move(i, -1)} style={{ ...small, padding: '3px 5px', opacity: i === 0 ? 0.4 : 1 }}><ArrowUp size={11} /></button>
+            <button title={t('graphs.live.moveDown')} disabled={i === steps.length - 1} onClick={() => move(i, 1)} style={{ ...small, padding: '3px 5px', opacity: i === steps.length - 1 ? 0.4 : 1 }}><ArrowDown size={11} /></button>
+            <button title={t('graphs.live.removeStep')} onClick={() => change(steps.filter((_, k) => k !== i))} style={{ ...small, padding: '3px 5px' }}><Trash2 size={11} /></button>
           </div>
         </div>
       ))}
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', margin: '10px 0' }}>
         <Plus size={12} style={{ color: 'var(--text-muted)' }} />
-        <select value="" onChange={e => e.target.value && change([...steps, newStep(e.target.value)])} style={{ ...input, width: 200 }} aria-label="Add a step">
-          <option value="">Add a step…</option>
-          {STEP_KINDS.map(([op, text]) => <option key={op} value={op}>{text}</option>)}
+        <select value="" onChange={e => e.target.value && change([...steps, newStep(e.target.value)])} style={{ ...input, width: 200 }} aria-label={t('graphs.live.addStep')}>
+          <option value="">{t('graphs.live.addStepMenu')}</option>
+          {STEP_KINDS.map(op => <option key={op} value={op}>{t(`graphs.live.stepKinds.${op}`)}</option>)}
         </select>
         <div style={{ flex: 1 }} />
-        {!saved && <button onClick={() => change(ds.transforms || [])} style={button}><RotateCcw size={12} /> Undo changes</button>}
-        <button onClick={save} disabled={busy || saved} style={{ ...primary, opacity: busy || saved ? 0.6 : 1 }}><Save size={12} /> {busy ? 'Saving…' : saved ? 'Saved' : 'Save steps'}</button>
+        {!saved && <button onClick={() => change(ds.transforms || [])} style={button}><RotateCcw size={12} /> {t('graphs.live.undoChanges')}</button>}
+        <button onClick={save} disabled={busy || saved} style={{ ...primary, opacity: busy || saved ? 0.6 : 1 }}><Save size={12} /> {busy ? t('graphs.live.saving') : saved ? t('graphs.live.saved') : t('graphs.live.saveSteps')}</button>
       </div>
       {error && <div style={{ ...errorBox, marginBottom: 8 }}>{error}</div>}
       {preview && !error && (
         <>
-          <div style={label}>What slides get: {preview.rowCount.toLocaleString()} rows, {preview.columns.length} columns</div>
+          <div style={label}>{t('graphs.live.whatSlidesGet', { rows: preview.rowCount.toLocaleString(locale), columns: preview.columns.length })}</div>
           <RowsTable rows={preview.rows} total={preview.rowCount} />
         </>
       )}

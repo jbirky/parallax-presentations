@@ -31,10 +31,10 @@ const button = text => [...el.querySelectorAll('button')].find(b => b.textConten
 describe('the landing page', () => {
   it('opens with a live deck, no buttons above it, and a way in without an account below', async () => {
     await mount()
-    expect(el.querySelector('.lp-hero iframe').getAttribute('src')).toBe('/examples/hero/deck')
+    expect(el.querySelector('.lp-hero iframe').getAttribute('src')).toBe('/examples/hero/deck?lang=en')
     expect(el.querySelector('.lp-hero .lp-ctas')).toBeNull()
     expect(el.querySelector('.lp-cta .lp-ctas a').getAttribute('href')).toBe('/try')
-    expect(el.querySelector('.lp-fine').textContent).toContain('Jess Birky')
+    expect(el.querySelector('.lp-fine').textContent).toContain('Parallax Presentations LLC')
     expect(el.querySelector('.lp-support a').getAttribute('href')).toBe('mailto:support@parallax-presentations.com')
   })
 
@@ -50,7 +50,7 @@ describe('the landing page', () => {
       expect(el.querySelector('.lp-hint')).toBeNull()
       // If the picture won't load, the deck after all
       await act(async () => poster.querySelector('img').dispatchEvent(new Event('error')))
-      expect(el.querySelector('.lp-hero iframe').getAttribute('src')).toBe('/examples/hero/deck')
+      expect(el.querySelector('.lp-hero iframe').getAttribute('src')).toBe('/examples/hero/deck?lang=en')
     } finally { window.matchMedia = before }
   })
 
@@ -134,7 +134,7 @@ describe('the landing page', () => {
     await mount()
     await act(async () => el.querySelectorAll('.lp-card')[1].click())
     const viewer = el.querySelector('.lp-viewer')
-    expect(viewer.querySelector('iframe').getAttribute('src')).toBe(`/examples/${EXAMPLES[1].slug}/deck`)
+    expect(viewer.querySelector('iframe').getAttribute('src')).toBe(`/examples/${EXAMPLES[1].slug}/deck?lang=en`)
     expect([...viewer.querySelectorAll('a')].some(a => a.getAttribute('href') === `/examples/${EXAMPLES[1].slug}`)).toBe(true)
     expect(viewer.querySelector('a.lp-btn').getAttribute('href')).toBe(`/try?example=${EXAMPLES[1].slug}`)
     await act(async () => viewer.querySelector('[aria-label="Next example"]').click())
@@ -169,7 +169,7 @@ describe('the landing page', () => {
     }
     try {
       await mount()
-      expect(el.querySelector('.lp-hero iframe').getAttribute('src')).toBe('/examples/my-talk/deck')
+      expect(el.querySelector('.lp-hero iframe').getAttribute('src')).toBe('/examples/my-talk/deck?lang=en')
       expect(cards()).toEqual(['Cell division', 'Venn diagrams'])
       expect([...el.querySelectorAll('.lp-filters button')].map(b => b.firstChild.textContent)).toEqual(['All', 'Mathematics', 'Biology'])
       const thumb = el.querySelector('.lp-card .lp-thumb')
@@ -338,8 +338,8 @@ describe('what sets Parallax apart', () => {
     await mount()
     // The hero has no feature chips; the showcase's tabs open each one
     expect(el.querySelector('.lp-hero .lp-chips')).toBeNull()
-    expect(selected()).toMatch(/^Live data/)
-    expect(showcaseDecks()).toEqual(['/examples/exoplanets/deck'])
+    expect(selected()).toMatch(/^Interactive embeds/)
+    expect(showcaseDecks()).toEqual(['/examples/showcase-code/deck'])
     await act(async () => tabs().find(t => t.textContent.startsWith('BibTeX citations')).click())
     expect(track).toHaveBeenLastCalledWith('feature', { feature: 'cite' })
     expect(selected()).toMatch(/^BibTeX citations/)
@@ -351,23 +351,83 @@ describe('what sets Parallax apart', () => {
 
   it('moves between features with the arrow keys', async () => {
     await mount()
+    expect(tabs().map(t => t.querySelector('b').firstChild.textContent)).toEqual(['Interactive embeds', 'Live data', 'Layered figures', 'Work collaboratively', 'AI collaborators', 'Live links and polls', 'GitHub', 'Plugins', 'BibTeX citations', 'Translations'])
     await act(async () => tabs()[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })))
-    expect(selected()).toMatch(/^BibTeX citations/)
-    await act(async () => tabs()[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true })))
+    expect(selected()).toMatch(/^Live data/)
+    await act(async () => tabs()[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })))
+    await act(async () => tabs()[2].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })))
+    expect(selected()).toMatch(/^Work collaboratively/)
+    await act(async () => tabs()[3].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })))
     expect(selected()).toMatch(/^AI collaborators/)
     // The JSXGraph plot an AI made, live
     expect(showcaseDecks()).toEqual(['/examples/showcase-ai/deck'])
     expect(el.querySelector('.lp-chat').textContent).toContain('JSXGraph')
+    await act(async () => tabs()[4].dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true })))
+    expect(selected()).toMatch(/^Translations/)
     await act(async () => tabs().at(-1).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })))
-    expect(selected()).toMatch(/^Live data/)
+    expect(selected()).toMatch(/^Interactive embeds/)
+  })
+
+  it('shows editing together and Live Present in screenshots of the real editor', async () => {
+    await mount()
+    const open = async name => act(async () => tabs().find(t => t.textContent.startsWith(name)).click())
+    const shots = () => [...el.querySelectorAll('.lp-feature .lp-proof-shot img')].map(i => i.getAttribute('src'))
+    await open('Work collaboratively')
+    expect(selected()).toMatch(/^Work collaboratively/)
+    expect(shots()).toEqual(['/landing/collab.webp'])
+    expect(el.querySelector('.lp-feature a[href="#tutorials/collaborators"]')).toBeTruthy()
+    await open('Live links and polls')
+    expect(shots()).toEqual(['/tutorials/live-polls/phones.webp', '/tutorials/live-polls/votes.webp'])
+    expect(el.querySelector('.lp-feature').textContent).toContain('QR code')
+    expect(el.querySelector('.lp-feature a[href="#docs/tutorials/live-polls"]')).toBeTruthy()
+  })
+
+  it('keeps the live data’s query behind Show code', async () => {
+    await mount()
+    await act(async () => tabs().find(t => t.textContent.startsWith('Live data')).click())
+    expect(showcaseDecks()).toEqual(['/examples/exoplanets/deck'])
+    expect(el.querySelector('.lp-feature pre')).toBeNull()
+    await act(async () => el.querySelector('.lp-code-toggle').click())
+    expect(el.querySelector('#lp-code-data pre').textContent).toContain('from   pscomppars')
+    expect(el.querySelector('#lp-code-data').textContent).toContain('NASA Exoplanet Archive')
+  })
+
+  it('opens on the interactive sketch, its code hidden until asked for', async () => {
+    await mount()
+    expect(selected()).toMatch(/^Interactive embeds/)
+    const toggle = () => el.querySelector('.lp-code-toggle')
+    expect(toggle().textContent).toBe('Show code')
+    expect(toggle().getAttribute('aria-expanded')).toBe('false')
+    expect(el.querySelector('.lp-feature pre')).toBeNull()
+    await act(async () => toggle().click())
+    expect(toggle().textContent).toBe('Hide code')
+    expect(el.querySelector('#lp-code-code pre').textContent).toContain('requestAnimationFrame(frame)')
+    expect(showcaseDecks()).toEqual(['/examples/showcase-code/deck'])
+    await act(async () => toggle().click())
+    expect(el.querySelector('.lp-feature pre')).toBeNull()
+  })
+
+  it('shows one slide in six languages, switched from over the deck', async () => {
+    await mount()
+    await act(async () => tabs().find(t => t.textContent.startsWith('Translations')).click())
+    expect(showcaseDecks()).toEqual(['/examples/showcase-translate/deck?lang=en'])
+    const langs = () => [...el.querySelectorAll('.lp-langs button')]
+    expect(langs().map(b => b.textContent)).toEqual(['English', 'Español', 'Français', 'Deutsch', '日本語', '中文'])
+    await act(async () => langs()[4].click())
+    expect(showcaseDecks()).toEqual(['/examples/showcase-translate/deck?lang=ja'])
+    expect(langs()[4].getAttribute('aria-pressed')).toBe('true')
+    expect(el.querySelector('.lp-review')).toBeNull()
   })
 
   it('shows a matplotlib figure brought in a layer at a time', async () => {
     await mount()
-    await act(async () => tabs().find(t => t.textContent.startsWith('matplotlib figures')).click())
+    await act(async () => tabs().find(t => t.textContent.startsWith('Layered figures')).click())
     expect(showcaseDecks()).toEqual(['/examples/showcase-figure/deck'])
-    expect(el.querySelector('.lp-feature').textContent).toContain('Edit figure layers…')
-    expect(el.querySelector('.lp-feature').textContent).toContain("fig.savefig('decay.svg')")
+    // The script and the steps behind Show code
+    expect(el.querySelector('.lp-feature pre')).toBeNull()
+    await act(async () => el.querySelector('.lp-code-toggle').click())
+    expect(el.querySelector('#lp-code-figures').textContent).toContain('Edit figure layers…')
+    expect(el.querySelector('#lp-code-figures').textContent).toContain("fig.savefig('decay.svg', transparent=True)")
   })
 
   it('never promises a DOI, while publishing to Zenodo is turned off', async () => {
@@ -385,10 +445,33 @@ describe('what sets Parallax apart', () => {
     const plans = [...el.querySelectorAll('.lp-plan')]
     expect(plans.map(p => p.querySelector('h3').textContent)).toEqual(['Free', 'Pro', 'Team', 'Institution'])
     expect(plans.map(p => p.querySelector('.lp-price').textContent)).toEqual(['$0', '$10', '$12', 'Custom'])
+    expect(plans.map(p => p.querySelector('.lp-price-unit')?.textContent ?? null)).toEqual([null, '/month', '/seat/month', null])
+    expect(el.querySelector('.lp-price-note')).toBe(null)
+    expect(plans.map(p => p.querySelector('.lp-price-student')?.textContent ?? null)).toEqual([null, 'Students and educators: $5/month', null, null])
+    // Billed yearly, a month costs less
+    const [monthly, yearly] = el.querySelectorAll('.lp-billing [role=radio]')
+    expect([monthly.textContent, monthly.getAttribute('aria-checked'), yearly.textContent]).toEqual(['Billed monthly', 'true', 'Billed yearly'])
+    await act(async () => yearly.click())
+    expect(yearly.getAttribute('aria-checked')).toBe('true')
+    expect(plans.map(p => p.querySelector('.lp-price').textContent)).toEqual(['$0', '$8', '$10', 'Custom'])
+    expect(plans[1].querySelector('.lp-price-student').textContent).toBe('Students and educators: $4/month')
+    await act(async () => monthly.click())
     expect(plans[1].classList.contains('lead')).toBe(true)
-    const soon = plans.map(p => [...p.querySelectorAll('li')].filter(li => li.querySelector('.lp-soon')).map(li => li.textContent.replace('Coming soon', '').trim()))
-    expect(soon).toEqual([[], [], [], ['Single sign-on, domain capture', 'Audit log']])
-    const items = plans.map(p => [...p.querySelectorAll('li')].map(li => li.textContent.replace('Coming soon', '').trim()))
+    expect(el.querySelectorAll('.lp-plan .lp-soon')).toHaveLength(0)
+    const items = plans.map(p => [...p.querySelectorAll('li')].map(li => li.querySelector('span').textContent.trim()))
+    expect(items[0][0]).toBe('5 presentations')
+    // Each item has an info button, described by what it means
+    for (const li of el.querySelectorAll('.lp-plan li')) {
+      const info = li.querySelector('button.lp-plan-info')
+      expect(info.getAttribute('aria-label')).toBe('Details')
+      expect(document.getElementById(info.getAttribute('aria-describedby')).textContent.length).toBeGreaterThan(20)
+    }
+    const info = plans[0].querySelector('button.lp-plan-info')
+    await act(async () => info.click())
+    expect(info.getAttribute('aria-expanded')).toBe('true')
+    expect(info.closest('li').classList.contains('open')).toBe(true)
+    await act(async () => info.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
+    expect(info.getAttribute('aria-expanded')).toBe('false')
     expect(items[0]).toContain('1 collaborator per deck')
     expect(items[1]).toContain('Unlimited collaborators')
     expect(items[2]).toEqual(expect.arrayContaining(['Unlimited presentations', 'Unlimited collaborators']))
@@ -458,13 +541,13 @@ describe('what sets Parallax apart', () => {
     expect([...bib.querySelectorAll('td .lp-compare-answer')].map(a => a.firstChild.textContent)).toEqual(['Yes', 'No', 'No', 'No', 'Yes', 'No'])
     expect(bib.querySelector('td.us .lp-info').getAttribute('aria-label')).toBe('From BibTeX or Zotero')
     expect(bib.querySelectorAll('td')[1].querySelector('.lp-info')).toBeNull()
-    // Six rows at first, then all of them
+    // Seven rows at first, then all of them
     const rows = () => [...el.querySelectorAll('.lp-compare tbody tr th')].map(th => th.textContent)
-    expect(rows()).toEqual(['Visual editor', 'LaTeX math', 'Citations from BibTeX', 'Charts from live data', 'Interactive graphs and diagrams', 'Open source, runs on your server'])
+    expect(rows()).toEqual(['Visual editor', 'LaTeX math', 'Citations from BibTeX', 'Charts from live data', 'Interactive graphs and diagrams', 'Multilingual translation support', 'Open source, runs on your server'])
     const more = el.querySelector('.lp-compare-more')
-    expect(more.textContent).toBe('Compare all 11 features')
+    expect(more.textContent).toBe('Compare all 12 features')
     await act(async () => more.click())
-    expect(rows()).toHaveLength(11)
+    expect(rows()).toHaveLength(12)
     expect(more.getAttribute('aria-expanded')).toBe('true')
     expect(more.textContent).toBe('Fewer features')
     // What it imports and exports, under the table rather than a row of it

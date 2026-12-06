@@ -1,10 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 import { useState, useMemo } from 'react'
 import { Bold, Italic, Underline, Code2 } from 'lucide-react'
 import { localizeLibraries } from '../utils/libraries'
 import { latinModernFaces } from '../utils/latinModern'
+import { useT } from '../i18n'
+
+// Each template's name and description: elements.kinetic.template.<id in camelCase>
+const K = 'elements.kinetic.'
+const tplKey = id => K + 'template.' + id.replace(/-(\w)/g, (_, c) => c.toUpperCase())
 
 const FONTS = [
   "'Barlow', sans-serif",
@@ -273,6 +278,7 @@ function computeElementSize(templateId, params, slideW, slideH, isCustomCode) {
 }
 
 export default function KineticTextModal({ onInsert, onClose, slideW = 960, slideH = 540 }) {
+  const tr = useT()
   const [selected, setSelected] = useState('typewriter')
   const [customCode, setCustomCode] = useState(DEFAULT_CUSTOM)
   const [isEditingCode, setIsEditingCode] = useState(false)
@@ -323,15 +329,15 @@ export default function KineticTextModal({ onInsert, onClose, slideW = 960, slid
 
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 20px', borderBottom: '1px solid var(--border, #333)' }}>
-          <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>Kinetic Text</span>
+          <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>{tr(K + 'title')}</span>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             {!isCustomTemplate && (
-              <button onClick={handleEditAsCode} title={isEditingCode ? 'Back to template' : 'Edit as code'}
+              <button onClick={handleEditAsCode} title={isEditingCode ? tr(K + 'backToTemplate') : tr(K + 'editAsCode')}
                 style={{ display: 'flex', alignItems: 'center', gap: 4, background: isEditingCode ? 'rgba(99,102,241,0.15)' : 'none', border: '1px solid var(--border, #333)', borderRadius: 4, padding: '3px 8px', color: isEditingCode ? 'var(--accent, #6366f1)' : 'var(--text-muted, #888)', cursor: 'pointer', fontSize: 11 }}>
-                <Code2 size={12} /> {isEditingCode ? 'Template' : 'Edit as code'}
+                <Code2 size={12} /> {isEditingCode ? tr(K + 'templateLabel') : tr(K + 'editAsCode')}
               </button>
             )}
-            <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--text-muted, #888)', cursor: 'pointer', fontSize: 18, lineHeight: 1 }}>✕</button>
+            <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--text-muted, #888)', cursor: 'pointer', fontSize: 18, lineHeight: 1 }} aria-label={tr('common.close')}>✕</button>
           </div>
         </div>
 
@@ -341,13 +347,13 @@ export default function KineticTextModal({ onInsert, onClose, slideW = 960, slid
           <div style={{ width: 240, borderRight: '1px solid var(--border, #333)', overflowY: 'auto', padding: 12 }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
               {TEMPLATES.map(t => (
-                <button key={t.id} onClick={() => { setSelected(t.id); setIsEditingCode(false); if (t.id === 'custom') update('customCode', customCode) }} title={t.desc}
+                <button key={t.id} onClick={() => { setSelected(t.id); setIsEditingCode(false); if (t.id === 'custom') update('customCode', customCode) }} title={tr(tplKey(t.id) + '.desc')}
                   style={{
                     padding: '10px 6px', borderRadius: 6, border: selected === t.id ? '2px solid var(--accent, #6366f1)' : '1px solid var(--border, #333)',
                     background: selected === t.id ? 'rgba(99,102,241,0.12)' : 'var(--bg-hover, #252530)',
                     color: t.id === 'custom' ? 'var(--accent, #6366f1)' : 'var(--text-primary, #fff)', cursor: 'pointer', fontSize: 10, fontWeight: 600, textAlign: 'center', lineHeight: 1.3,
                   }}>
-                  {t.name}
+                  {tr(tplKey(t.id) + '.name')}
                 </button>
               ))}
             </div>
@@ -363,7 +369,7 @@ export default function KineticTextModal({ onInsert, onClose, slideW = 960, slid
                 srcDoc={localizeLibraries(previewHtml)}
                 style={{ width: slideW * 0.55, height: slideH * 0.55, border: '1px solid #333', borderRadius: 6, background: '#000' }}
                 sandbox="allow-scripts"
-                title="Kinetic text preview"
+                title={tr(K + 'preview')}
               />
             </div>
 
@@ -380,56 +386,56 @@ export default function KineticTextModal({ onInsert, onClose, slideW = 960, slid
                   style={{ flex: 1, minHeight: 180, padding: '10px 14px', background: '#1f1f22', border: 'none', color: '#ecebe6', fontFamily: "'Fira Code', 'JetBrains Mono', monospace", fontSize: 12, lineHeight: 1.5, resize: 'none', outline: 'none' }}
                 />
                 <div style={{ padding: '6px 14px', borderTop: '1px solid var(--border, #333)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: 10, color: 'var(--text-muted, #888)' }}>Full HTML/CSS/JS — write your own animation</span>
+                  <span style={{ fontSize: 10, color: 'var(--text-muted, #888)' }}>{tr(K + 'customHint')}</span>
                   <button onClick={() => { setCustomCode(previewHtml); update('customCode', previewHtml) }}
                     style={{ fontSize: 10, padding: '2px 8px', background: 'none', border: '1px solid var(--border, #333)', borderRadius: 4, color: 'var(--text-muted, #888)', cursor: 'pointer' }}>
-                    Refresh Preview
+                    {tr(K + 'refresh')}
                   </button>
                 </div>
               </div>
             ) : (
               <div style={{ padding: '12px 16px', borderTop: '1px solid var(--border, #333)', overflowY: 'auto', maxHeight: 220 }}>
                 <div style={{ marginBottom: 8 }}>
-                  <div style={{ fontSize: 11, color: 'var(--text-muted, #888)', marginBottom: 3 }}>Text</div>
+                  <div style={{ fontSize: 11, color: 'var(--text-muted, #888)', marginBottom: 3 }}>{tr('common.text')}</div>
                   <input type="text" value={params.text} onChange={e => update('text', e.target.value)}
                     style={{ width: '100%', padding: '6px 8px', background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4, color: 'var(--text-primary, #fff)', fontSize: 13 }} />
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr 1fr', gap: 8, marginBottom: 8 }}>
                   <div>
-                    <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>Font</div>
+                    <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>{tr('common.font')}</div>
                     <select value={params.fontFamily} onChange={e => update('fontFamily', e.target.value)}
                       style={{ width: '100%', padding: '4px', background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4, color: 'var(--text-primary, #fff)', fontSize: 10 }}>
                       {FONTS.map(f => <option key={f} value={f}>{f.split("'")[1] || f}</option>)}
                     </select>
                   </div>
                   <div>
-                    <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>Size (px)</div>
+                    <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>{tr(K + 'sizePx')}</div>
                     <input type="number" min={12} max={200} value={params.fontSize} onChange={e => update('fontSize', Number(e.target.value) || 48)}
                       style={{ width: '100%', padding: '4px', background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4, color: 'var(--text-primary, #fff)', fontSize: 11 }} />
                   </div>
                   <div>
-                    <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>Weight</div>
+                    <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>{tr(K + 'weight')}</div>
                     <select value={params.fontWeight} onChange={e => update('fontWeight', Number(e.target.value))}
                       style={{ width: '100%', padding: '4px', background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4, color: 'var(--text-primary, #fff)', fontSize: 10 }}>
                       {WEIGHTS.map(w => <option key={w} value={w}>{w}</option>)}
                     </select>
                   </div>
                   <div>
-                    <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>Duration (s)</div>
+                    <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>{tr(K + 'duration')}</div>
                     <input type="number" min={0.3} max={10} step={0.1} value={params.duration} onChange={e => update('duration', Number(e.target.value) || 2)}
                       style={{ width: '100%', padding: '4px', background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4, color: 'var(--text-primary, #fff)', fontSize: 11 }} />
                   </div>
                   <div>
-                    <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>Color</div>
+                    <div style={{ fontSize: 10, color: 'var(--text-muted, #888)', marginBottom: 2 }}>{tr('common.color')}</div>
                     <input type="color" value={params.color} onChange={e => update('color', e.target.value)}
                       style={{ width: '100%', height: 26, border: '1px solid var(--border, #333)', borderRadius: 4, cursor: 'pointer', background: 'var(--bg-hover, #252530)' }} />
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: 4, marginBottom: 8 }}>
                   {[
-                    { key: 'bold', Icon: Bold, label: 'Bold' },
-                    { key: 'italic', Icon: Italic, label: 'Italic' },
-                    { key: 'underline', Icon: Underline, label: 'Underline' },
+                    { key: 'bold', Icon: Bold, label: tr(K + 'bold') },
+                    { key: 'italic', Icon: Italic, label: tr(K + 'italic') },
+                    { key: 'underline', Icon: Underline, label: tr(K + 'underline') },
                   ].map(({ key, Icon, label }) => (
                     <button key={key} onClick={() => update(key, !params[key])} title={label}
                       style={{
@@ -443,7 +449,7 @@ export default function KineticTextModal({ onInsert, onClose, slideW = 960, slid
                   ))}
                 </div>
                 <div style={{ fontSize: 11, color: 'var(--text-muted, #888)' }}>
-                  {TEMPLATES.find(t => t.id === selected)?.desc}
+                  {tr(tplKey(selected) + '.desc')}
                 </div>
               </div>
             )}
@@ -452,11 +458,11 @@ export default function KineticTextModal({ onInsert, onClose, slideW = 960, slid
             <div style={{ padding: '10px 16px', borderTop: '1px solid var(--border, #333)', display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
               <button onClick={onClose}
                 style={{ padding: '6px 16px', borderRadius: 6, border: '1px solid var(--border, #333)', background: 'transparent', color: 'var(--text-primary, #fff)', cursor: 'pointer', fontSize: 12 }}>
-                Cancel
+                {tr('common.cancel')}
               </button>
               <button onClick={handleInsert}
                 style={{ padding: '6px 16px', borderRadius: 6, border: 'none', background: 'var(--accent, #6366f1)', color: '#fff', cursor: 'pointer', fontSize: 12, fontWeight: 600 }}>
-                Insert
+                {tr('common.insert')}
               </button>
             </div>
           </div>

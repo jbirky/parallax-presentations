@@ -6,7 +6,8 @@ import { createRoot } from 'react-dom/client'
 vi.mock('../../utils/analytics', () => ({ track: vi.fn() }))
 import { PlanDemo, BuildDemo, PresentDemo, ShareDemo } from './StepDemos'
 import { MiniSlide } from './TalkSlide'
-import { TALK } from './PracticeDemo'
+import PracticeDemo, { TALK } from './PracticeDemo'
+import { I18nProvider, pseudo, translate } from '../../i18n'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
@@ -156,5 +157,29 @@ describe('the sample talk’s slides', () => {
     expect(list.querySelectorAll('li')).toHaveLength(3)
     expect(number.className).toContain('number')
     expect(number.querySelector('h4').textContent).toBe('84%')
+  })
+})
+
+describe('in another language', () => {
+  // The pseudo-language (every English string accented and bracketed) shows
+  // what follows the language: the editor's own words and the demos' alike
+  const until = async ok => { for (let i = 0; i < 50 && !ok(); i++) await act(async () => new Promise(r => setTimeout(r, 20))) }
+  const en = (k, v) => translate('en', k, v)
+
+  it('draws the windows and the sample talk in it', async () => {
+    await mount(<I18nProvider initial="en-xa"><PlanDemo /><PresentDemo /><ShareDemo /><PracticeDemo /></I18nProvider>)
+    const head = () => el.querySelector('.lp-sd-ol-head b').textContent
+    await until(() => head() !== 'Outline')
+    expect(head()).toBe(pseudo(en('panels.outline.outline')))
+    expect([...el.querySelectorAll('.lp-sd-ol-list .slide .t')].map(b => b.textContent)).toEqual(TALK.map(s => pseudo(s.title)))
+    expect(el.querySelector('.lp-sd-ol-list .note').value).toBe(pseudo(en('landing.demos.talk.outline.hero')[0]))
+    expect(el.querySelector('.lp-sd-foot kbd').textContent).toBe('Éñţéŕ')
+    expect(el.querySelector('.lp-sd-notes').textContent).toBe(pseudo(en('landing.demos.talk.notes.hero')))
+    expect(button(pseudo(en('landing.demos.present.pens.laser')))).toBeTruthy()
+    expect(button(pseudo(en('editor.share.enableSharing')))).toBeTruthy()
+    expect(el.querySelector('.lp-hs-controls').textContent).toContain(pseudo(en('landing.demos.talk.figure.halo')))
+    expect(el.querySelector('.lp-pr-chrome span').textContent).toBe(`${pseudo(en('landing.demos.plan.editor'))} · ${pseudo(en('landing.demos.talk.title'))}`)
+    // Literal things stay as they are
+    expect(el.querySelector('.lp-sd-url').textContent).toBe('parallax-presentations.com/live/3f9c…')
   })
 })

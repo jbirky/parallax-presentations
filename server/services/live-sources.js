@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Where a live dataset comes from: a URL that serves CSV, TSV or JSON, or a
 // TAP service and an ADQL query. Each kind checks its settings, says what to

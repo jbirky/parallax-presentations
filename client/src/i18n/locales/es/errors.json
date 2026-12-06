@@ -1,0 +1,43 @@
+{
+  "_review": [
+    "*"
+  ],
+  "file_too_big_guest": "Las subidas de invitado tienen un límite de {limit} por archivo.",
+  "file_too_big_team": "Los archivos tienen un límite de {limit} cada uno en el plan {plan} del equipo.",
+  "file_too_big_owner": "Los archivos tienen un límite de {limit} cada uno en el plan {plan} del propietario.",
+  "file_too_big_own": "Los archivos tienen un límite de {limit} cada uno en el plan {plan}.",
+  "file_too_big_own_free": "Los archivos tienen un límite de {limit} cada uno en el plan {plan}.",
+  "storage_full_guest": "El almacenamiento de invitado está lleno ({limit}). Elimina algunos archivos para subir más.",
+  "storage_full_team": "El almacenamiento del equipo está lleno ({limit}). Pide a su propietario más puestos o elimina algunos archivos.",
+  "storage_full_owner": "El almacenamiento del propietario está lleno ({limit} en el plan {plan}). Pídele que libere espacio.",
+  "storage_full_own": "Tu almacenamiento está lleno ({limit} en el plan {plan}). Elimina algunos archivos para subir más.",
+  "storage_full_own_free": "Tu almacenamiento está lleno ({limit} en el plan {plan}). Elimina algunos archivos o mejora tu plan para subir más.",
+  "template_limit": "Puedes guardar hasta {limit} plantillas. Elimina una para guardar otra.",
+  "version_limit": "Una presentación puede guardar hasta {limit} versiones. Elimina una en el historial de versiones para guardar otra.",
+  "guest_presentation_limit": "El modo invitado se limita a una presentación.",
+  "presentation_limit": {
+    "one": "El plan {plan} incluye {count} presentación. Elimina una para crear otra.",
+    "other": "El plan {plan} incluye {count} presentaciones. Elimina una para crear otra."
+  },
+  "collaborator_limit": {
+    "one": "Esta presentación está en el plan {plan}, que permite {count} colaborador además del propietario, y ya lo tiene. Pide al propietario que libere un lugar o cambie de plan.",
+    "other": "Esta presentación está en el plan {plan}, que permite {count} colaboradores además del propietario, y ya los tiene todos. Pide al propietario que libere un lugar o cambie de plan."
+  },
+  "guest_expired": "Esta sesión de invitado ha terminado.",
+  "guest_forbidden": "Crea una cuenta gratuita para usar esta función.",
+  "view_only": "Puedes ver esta presentación, pero no cambiarla.",
+  "not_signed_in": "No has iniciado sesión",
+  "live_limit": {
+    "one": "El plan {plan} incluye {count} conjunto de datos en vivo, y ya lo estás usando.",
+    "other": "El plan {plan} incluye {count} conjuntos de datos en vivo, y ya los estás usando todos."
+  },
+  "live_none": "El plan {plan} no incluye conjuntos de datos en vivo.",
+  "team_no_room": "{team} no tiene espacio para esto ({size}; {free} libres).",
+  "team_no_room_deck": "{team} no tiene espacio para sus archivos y datos ({size}; {free} libres).",
+  "own_no_room_deck": "Tu almacenamiento no tiene espacio para sus archivos ({size}; {free} libres en el plan {plan}).",
+  "bad_locale": "Ese idioma no está disponible.",
+  "translation_limit": {
+    "one": "Esta presentación está en el plan {plan}, que permite traducir una presentación a {count} idioma. Con Pro y Team puedes traducir a todos los idiomas que quieras. Elimina un idioma para añadir otro.",
+    "other": "Esta presentación está en el plan {plan}, que permite traducir una presentación a {count} idiomas. Con Pro y Team puedes traducir a todos los idiomas que quieras. Elimina un idioma para añadir otro."
+  }
+}

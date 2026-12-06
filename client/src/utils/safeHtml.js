@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A deck's HTML (text boxes, markdown, shapes, TikZ diagrams), for showing in
 // the editor. A deck can come from someone else: forked from GitHub,

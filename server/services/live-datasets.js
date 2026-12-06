@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Live datasets: fetched from their source when made, then on a schedule.
 // A fetch whose data changed is kept as a new version and made current; an

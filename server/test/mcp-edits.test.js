@@ -108,6 +108,46 @@ describe("an AI collaborator's edits", () => {
     assert.deepEqual(d.annotationSets, [{ id: 'ink' }])
   })
 
+  it("set the language the deck's content is in, check it, and clear it", () => {
+    const d = deck()
+    const { lines } = runEdits(d, [{ op: 'update_deck', lang: 'pt_br' }])
+    assert.equal(d.lang, 'pt-BR')
+    assert.match(lines.join('\n'), /language to pt-BR/)
+    assert.match(format.deckOutline(d), /language pt-BR/)
+    runEdits(d, [{ op: 'update_deck', lang: 'zh-hant' }])
+    assert.equal(d.lang, 'zh-Hant')
+    fails([{ op: 'update_deck', lang: 'not a language' }], /BCP 47/)
+    fails([{ op: 'update_deck', lang: 'e' }], /BCP 47/)
+    runEdits(d, [{ op: 'update_deck', lang: '' }])
+    assert.equal('lang' in d, false)
+    assert.match(format.deckOutline(d), /language not set/)
+  })
+
+  it("keep the deck's, slides' and elements' translations, and get_deck lists them", () => {
+    const d = deck()
+    const { textHash } = require('../mcp/shared')
+    d.lang = 'en'
+    d.languages = ['es', 'fr']
+    d.i18n = { es: { title: { t: 'Charla', s: textHash('Talk') } } }
+    d.slides[1].i18n = { es: { notes: { t: 'notas', s: 'ffffffff' } } }
+    d.slides[1].elements[0].i18n = { es: { content: { t: '<h2>Título viejo</h2>', s: textHash('<h2>Old title</h2>') }, _box: { width: 900 } } }
+    d.slides[1].elements[1].i18n = { es: { text: { t: 'caja', s: textHash('box') } } }
+    runEdits(d, [
+      { op: 'update_element', slide: 2, element: 'h2', text: '## New title', x: 50 },
+      { op: 'update_element', slide: 2, element: 'b2', text: 'box', fill: '#444444' },
+      { op: 'update_slide', slide: 2, notes: 'Some notes' },
+      { op: 'update_deck', title: 'Talk' },
+      { op: 'add_slide', layout: 'title', title: 'More' },
+    ])
+    assert.deepEqual(d.languages, ['es', 'fr'])
+    assert.equal(d.i18n.es.title.t, 'Charla')
+    assert.equal(d.slides[1].i18n.es.notes.t, 'notas')
+    assert.equal(d.slides[1].elements[0].i18n.es._box.width, 900)
+    assert.equal(d.slides[1].elements[1].i18n.es.text.t, 'caja')
+    // The title box's source changed, the box's didn't, and nothing is in French yet
+    assert.match(format.deckOutline(d), /language en · translations es \(\d+ missing, 2 stale\), fr \(\d+ missing\)/)
+  })
+
   it("set the deck's text styles field by field, and put them back", () => {
     const d = deck()
     const { lines } = runEdits(d, [{ op: 'update_deck', textStyles: { h2Size: 48, bodySize: '30', headingFont: "'Computer Modern Serif', serif", headingWeight: 600 } }])

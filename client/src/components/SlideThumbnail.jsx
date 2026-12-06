@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A slide, small: as the editor's filmstrip (SlidePanel) and the dashboard's
 // cards (DeckTile) show it. The slide is laid out at its own size and scaled
@@ -41,6 +41,7 @@ import PeriodicView from './PeriodicView'
 import HarmonicsView from './HarmonicsView'
 import { DEFAULT_DECK_FONT } from '../utils/deckFont'
 import { textStyleVars } from '../utils/textStyles'
+import { useT } from '../i18n'
 
 // The editor's filmstrip width
 export const THUMB_W = 150
@@ -71,6 +72,7 @@ function ThumbText({ el, globalFont, textStylesKey = '', citationLabels }) {
 // width: the thumbnail's, in pixels; radius: its corners'. quiet: embeds
 // without a still are a plain tile, without the label saying what they are
 export default function SlideThumbnail({ slide, slideW, slideH, globalFont, citationLabels, theme, textStyles, themeColors, width = THUMB_W, radius = 3, quiet = false }) {
+  const t = useT()
   const scale = width / slideW
   const palette = slidePalette(slide, theme, themeColors)
   // The deck's text styles (utils/textStyles.js)
@@ -213,7 +215,7 @@ export default function SlideThumbnail({ slide, slideW, slideH, globalFont, cita
         }
       </div>
       {(canvasH > slideH || canvasW > slideW) && (
-        <div title={canvasW > slideW ? 'Scrolls sideways' : 'Scrolls down'} style={{
+        <div title={canvasW > slideW ? t('panels.thumbnail.scrollsSideways') : t('panels.thumbnail.scrollsDown')} style={{
           position: 'absolute', bottom: 2, right: 2, pointerEvents: 'none',
           background: 'rgba(99,102,241,0.85)', color: '#fff', fontSize: 8, fontWeight: 600,
           padding: '1px 4px', borderRadius: 2, letterSpacing: 0.2,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // What an HTML embed's page knows of the deck around it, and what the deck
 // hears back from it.
@@ -139,11 +139,15 @@ const RUNTIME_CODE = `(${embedRuntime.toString()})`.replace(/<\/(script)/gi, '<\
 // The embed's page: its own HTML with `before` (the scripts and styles every
 // embed gets) and the runtime injected first thing. opts: { steps, inDeck }.
 // In a deck the embed waits to be told where it is; elsewhere it is shown at
-// its last step
-export function embedPage(userHtml, before, { steps = 0, inDeck = false } = {}) {
+// its last step. `lang`: the deck's language as the slide shows it (a
+// translation's, when it's shown in one), on the page's <html> unless its
+// own HTML names one, so an embed can choose its words by it
+export function embedPage(userHtml, before, { steps = 0, inDeck = false, lang = '' } = {}) {
   const init = { steps, step: inDeck ? 0 : steps, shown: !inDeck, max: MAX_PROBLEMS }
   const script = s => `<script>${s}<\/script>`
-  const injected = (shift, from) => before + script(`${RUNTIME_CODE}(window,${JSON.stringify({ ...init, shift, from })});`)
+  const code = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(lang) ? lang : ''
+  const langScript = code ? script(`(function(){var h=document.documentElement;if(!h.getAttribute('lang'))h.setAttribute('lang','${code}')})();`) : ''
+  const injected = (shift, from) => langScript + before + script(`${RUNTIME_CODE}(window,${JSON.stringify({ ...init, shift, from })});`)
   // The lines the injection adds (numbers add none), so errors name the
   // content's own lines: the content's line n past the injection point is
   // the page's line n + shift

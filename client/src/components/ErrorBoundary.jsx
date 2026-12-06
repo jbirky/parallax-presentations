@@ -4,6 +4,7 @@
 
 import { Component } from 'react'
 import { openReportProblem } from './ReportProblem'
+import { tActive } from '../i18n'
 
 export default class ErrorBoundary extends Component {
   constructor(props) {
@@ -22,7 +23,7 @@ export default class ErrorBoundary extends Component {
 
   crash() {
     const { error, componentStack } = this.state
-    return { message: String(error?.message || error || 'Unknown error'), stack: error?.stack || '', componentStack }
+    return { message: String(error?.message || error || tActive('panels.errorBoundary.unknown')), stack: error?.stack || '', componentStack }
   }
 
   render() {
@@ -33,14 +34,14 @@ export default class ErrorBoundary extends Component {
         background: 'var(--bg-primary, #0f0f1a)', color: 'var(--text-primary, #f0f0f0)',
       }}>
         <div style={{ maxWidth: 480, textAlign: 'center' }}>
-          <h1 style={{ fontSize: 22, margin: '0 0 10px' }}>Something broke</h1>
+          <h1 style={{ fontSize: 22, margin: '0 0 10px' }}>{tActive('panels.errorBoundary.title')}</h1>
           <p style={{ color: 'var(--text-secondary, #bbb)', fontSize: 14, lineHeight: 1.5, margin: '0 0 6px' }}>
-            Parallax hit an error it couldn’t recover from. Your last saved changes are safe; reloading usually gets you going again.
+            {tActive('panels.errorBoundary.body')}
           </p>
           <p style={{ color: 'var(--text-muted, #888)', fontSize: 12, margin: '0 0 20px', wordBreak: 'break-word' }}><code>{this.crash().message}</code></p>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button className="btn btn-primary" onClick={() => openReportProblem({ crash: this.crash() })}>Report this problem</button>
-            <button className="btn btn-secondary" onClick={() => globalThis.location.reload()}>Reload</button>
+            <button className="btn btn-primary" onClick={() => openReportProblem({ crash: this.crash() })}>{tActive('panels.errorBoundary.report')}</button>
+            <button className="btn btn-secondary" onClick={() => globalThis.location.reload()}>{tActive('panels.errorBoundary.reload')}</button>
           </div>
         </div>
       </div>

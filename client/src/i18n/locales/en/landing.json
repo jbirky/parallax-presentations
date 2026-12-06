@@ -1,0 +1,854 @@
+{
+  "nav": {
+    "main": "Main",
+    "sections": "Sections",
+    "templates": "Templates",
+    "plugins": "Plugins",
+    "tutorials": "Tutorials",
+    "install": "Install",
+    "docs": "Docs",
+    "support": "Support",
+    "signIn": "Sign in",
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme"
+  },
+  "sectionLinks": {
+    "features": "Features",
+    "examples": "Examples",
+    "compare": "Compared with other tools",
+    "workflow": "How it works",
+    "ai": "AI agents",
+    "start": "Sign up, self host, or download"
+  },
+  "hero": {
+    "eyebrow": "Slides for research talks, lectures, and technical ideas",
+    "title": "Create interactive slides for",
+    "words": [
+      "Bayesian statistics",
+      "quantum mechanics",
+      "gene regulation",
+      "nonlinear dynamics",
+      "gradient descent",
+      "Fourier transforms",
+      "protein folding",
+      "software design",
+      "human biomechanics",
+      "plate tectonics",
+      "organic synthesis",
+      "stellar evolution",
+      "clinical trials",
+      "data analytics"
+    ],
+    "end": ".",
+    "posterAlt": "The first slide of a live Parallax deck",
+    "openLive": "Open the live deck",
+    "liveDeck": "A live Parallax deck",
+    "hint": "Live deck: drag a slider, then click and press →"
+  },
+  "tryNoAccount": "Try it, no account needed",
+  "getStarted": "Get started free",
+  "features": {
+    "label": "What sets it apart",
+    "title": "Slides that work like your research",
+    "intro": "Your data, your references and your code are part of the talk, not pasted into it. Each of these is in Parallax today."
+  },
+  "examples": {
+    "title": "Examples",
+    "intro": "Each one is a real Parallax deck. Open it, step through it with the arrow keys, and drag whatever moves.",
+    "filter": "Show examples from",
+    "openLive": "Open live",
+    "cardLabel": "{title}, {field}: open the live deck",
+    "pages": "Example pages",
+    "previous": "Previous examples",
+    "next": "Next examples",
+    "page": "Examples page {n}"
+  },
+  "viewer": {
+    "previous": "Previous example",
+    "next": "Next example",
+    "deckTitle": "{title}, a live Parallax deck",
+    "madeWith": "Made with",
+    "keys": "Click the slide, then press <k1>→</k1> to step through it and <k2>←</k2> to go back.",
+    "ownPage": "This example’s own page, to share",
+    "openEditor": "Open in the editor",
+    "noAccount": "Opens a copy you can change, with no account. It lasts until you close the tab.",
+    "signIn": "Sign in to make your own"
+  },
+  "templates": {
+    "title": "Templates",
+    "intro": "Decks set up to start from. Use one, and a copy opens in your account, yours to change.",
+    "none": "No templates yet. In the meantime, the examples show what Parallax can do.",
+    "loading": "Loading the templates…",
+    "filter": "Show templates for",
+    "preview": "Preview",
+    "cardLabel": "{title}: open the template",
+    "cardField": ", {field}",
+    "cardTheme": ", in the {theme} theme"
+  },
+  "compare": {
+    "label": "Compared",
+    "title": "Familiar editor, serious tools",
+    "intro": "As easy to use as PowerPoint, with the features researchers and developers usually have to code themselves.",
+    "feature": "Feature",
+    "tools": [
+      "Parallax",
+      "PowerPoint, Google Slides",
+      "Canva",
+      "Gamma",
+      "LaTeX Beamer",
+      "reveal.js"
+    ],
+    "all": "Compare all {count} features",
+    "fewer": "Fewer features",
+    "formatsIntro": "Converting from other software? Parallax can import and export from a variety of formats:",
+    "imports": "Imports",
+    "exports": "Exports",
+    "importList": [
+      "PowerPoint (.pptx)",
+      "LaTeX Beamer (.tex)",
+      "PDF pages",
+      "matplotlib figures (SVG, PDF)",
+      "BibTeX (.bib)",
+      "Data (CSV, TSV, JSON)"
+    ],
+    "exportList": [
+      "PDF",
+      "PowerPoint (.pptx)",
+      "HTML",
+      "Offline HTML",
+      "GitHub Pages"
+    ],
+    "rows": {
+      "visual": {
+        "name": "Visual editor",
+        "more": [
+          "",
+          "",
+          "",
+          "On cards it lays out for you",
+          "You write source",
+          "You write source"
+        ]
+      },
+      "collab": {
+        "name": "Collaborative editing",
+        "more": [
+          "Live",
+          "Live",
+          "Live",
+          "Live",
+          "Through Overleaf",
+          ""
+        ]
+      },
+      "ai": {
+        "name": "AI collaboration",
+        "more": [
+          "Claude, ChatGPT and other MCP apps build and edit slides with you, live",
+          "Copilot in PowerPoint, Gemini in Slides",
+          "Canva AI and Magic Studio, in the app",
+          "Writes and redesigns a deck from a prompt",
+          "An AI can write the LaTeX source",
+          "An AI can write the code"
+        ]
+      },
+      "byo": {
+        "name": "Bring your own AI model",
+        "more": [
+          "Any MCP app: Claude, ChatGPT, or your own agent",
+          "Copilot or Gemini only",
+          "Canva’s own AI only",
+          "Gamma’s own AI only",
+          "Any AI can write the LaTeX source",
+          "Any AI can write the code"
+        ]
+      },
+      "latex": {
+        "name": "LaTeX math",
+        "more": [
+          "",
+          "In PowerPoint’s equation editor",
+          "Through an add-on app",
+          "In KaTeX math blocks",
+          "",
+          "With its math plugin"
+        ]
+      },
+      "cite": {
+        "name": "Citations from BibTeX",
+        "more": [
+          "From BibTeX or Zotero",
+          "",
+          "",
+          "",
+          "",
+          "Not built in"
+        ]
+      },
+      "data": {
+        "name": "Charts from live data",
+        "more": [
+          "On a schedule",
+          "From linked spreadsheets",
+          "From Google Sheets, imported by hand",
+          "From Google Sheets, synced by hand",
+          "Fixed when compiled",
+          "If you code it"
+        ]
+      },
+      "interactive": {
+        "name": "Interactive graphs and diagrams",
+        "more": [
+          "Built in",
+          "",
+          "",
+          "",
+          "",
+          "If you code it"
+        ]
+      },
+      "embed": {
+        "name": "Embed HTML or JavaScript",
+        "more": [
+          "",
+          "",
+          "Embeds from supported sites, not your own code",
+          "Embeds web pages, not your own code",
+          "",
+          ""
+        ]
+      },
+      "translate": {
+        "name": "Multilingual translation support",
+        "more": [
+          "One presentation in many languages; viewers pick theirs",
+          "PowerPoint translates selected text; Google Slides doesn’t",
+          "Translates a design, one language at a time",
+          "Translates with AI, one language at a time",
+          "One source file per language, kept by hand",
+          "Not built in"
+        ]
+      },
+      "git": {
+        "name": "Git history",
+        "more": [
+          "Full GitHub integration, tracking, and publishing",
+          "",
+          "",
+          "",
+          "Git, by hand",
+          "Git, by hand"
+        ]
+      },
+      "open": {
+        "name": "Open source, runs on your server",
+        "more": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  },
+  "workflow": {
+    "label": "How it works",
+    "title": "From outline to talk",
+    "more": "Each step in the real editor, in the tutorials"
+  },
+  "ai": {
+    "label": "With AI",
+    "title": "Build a talk with an AI agent",
+    "intro": "Connect Claude, ChatGPT, or any MCP apps to Parallax. The agent outlines the talk with you, builds the slides while you watch in the editor, and checks each one. It runs in your own AI app; Parallax gives it the tools, and saves a version first so you can undo its work.",
+    "copyAddress": "the address",
+    "mcp": {
+      "name": "Your account’s MCP server",
+      "note": "Add it as a connector and sign in with your Parallax account. For a script, make an AI access token from your avatar menu and send it as a header.",
+      "link": "AI access"
+    },
+    "link": {
+      "name": "One presentation, in a chat",
+      "note": "Share › AI collaborator link… gives a chat app one presentation to work on with you, with no token.",
+      "link": "AI collaborator links"
+    },
+    "pluginLabel": "Plugin",
+    "pluginNote": "Install the plugin package with custom skills for building Parallax presentations.",
+    "installPlugin": "Install the plugin",
+    "tutorial": "Read the tutorial"
+  },
+  "plugin": {
+    "name": "The Parallax plugin",
+    "note": "For claude.ai, Cowork and Claude Code. Sign in with your Parallax account, and Claude knows how a talk comes together: an outline with minutes first, a talk from an arXiv paper with its figures, a review of a whole deck.",
+    "link": "The plugin on GitHub",
+    "copyCommands": "the commands"
+  },
+  "copyLabel": "Copy {what}",
+  "install": {
+    "label": "Desktop app",
+    "title": "Install Parallax on",
+    "titleWords": "your computer",
+    "intro": "Install the standalone app on macOS, Windows, or Linux. Free and open source, with no account, for offline editing.",
+    "pluginLabel": "AI agents",
+    "pluginTitle": "Add Parallax to",
+    "pluginIntro": "The Parallax plugin gives Claude the tools to build and check your slides. Other AI apps connect another way: see <link>AI agents</link>."
+  },
+  "plans": {
+    "title": "Sign up, self host, or download",
+    "intro": "Sign up for an account on our servers, or host it on your own server for free. For online presentations and collaborative editing.",
+    "free": {
+      "name": "Free",
+      "cta": "Start free",
+      "items": [
+        "5 presentations",
+        "250 MB of storage",
+        "1 live dataset",
+        "1 collaborator per deck",
+        "1 translation per deck"
+      ],
+      "details": [
+        "Keep up to 5 presentations at a time. Delete one to make room for another, or upgrade for unlimited presentations.",
+        "For the pictures, videos, data files and fonts you upload, across all your presentations.",
+        "Datasets fetched from a URL or an API, refreshed daily.",
+        "Invite one other person to edit each presentation with you, at the same time. Anyone you share a link with can view it.",
+        "Translate each presentation into one other language, by hand or with your browser, DeepL, Google or an AI. Viewers choose the language from a menu."
+      ]
+    },
+    "pro": {
+      "name": "Pro",
+      "student": "Students and educators: <b>{price}</b>/month",
+      "items": [
+        "Unlimited presentations",
+        "10 GB of storage",
+        "25 live datasets",
+        "Unlimited collaborators",
+        "Unlimited translations"
+      ],
+      "details": [
+        "Make and edit as many presentations as you like. None of them become read-only.",
+        "For the pictures, videos, data files and fonts you upload, across all your presentations.",
+        "Up to 25 datasets fetched from URLs or API queries, each refreshed as often as every hour.",
+        "Invite as many people as you like to edit each presentation with you, at the same time.",
+        "Translate each presentation into as many languages as you like, each with its own wording and box sizes."
+      ]
+    },
+    "team": {
+      "name": "Team",
+      "items": [
+        "Unlimited presentations",
+        "Shared folders and roles",
+        "25 GB a seat, pooled",
+        "100 live datasets, shared",
+        "Unlimited collaborators",
+        "Unlimited translations",
+        "Team themes, fonts, data and templates"
+      ],
+      "details": [
+        "Every member makes and edits as many presentations as they like.",
+        "Team presentations sit in shared folders. Each member is an owner, admin, member or viewer, which decides what they can change.",
+        "Storage grows with every seat and is shared by the whole team: 3 seats give 75 GB.",
+        "Up to 100 live datasets for the whole team, refreshed as often as hourly, usable in any team presentation.",
+        "Invite people outside the team to edit a presentation with you, as many as you like.",
+        "Translate each presentation into as many languages as you like, each with its own wording and box sizes.",
+        "A shared library: a theme, font, dataset or template saved once is ready in every member’s presentations."
+      ]
+    },
+    "institution": {
+      "name": "Institution",
+      "price": "Custom",
+      "cta": "Talk to us",
+      "mailSubject": "Parallax for an institution",
+      "items": [
+        "Single sign-on, domain capture",
+        "Audit log",
+        "Invoices and purchase orders",
+        "Custom storage and data",
+        "Support agreement"
+      ],
+      "details": [
+        "Members sign in with your institution’s own login, and everyone with your email domain joins your institution’s account automatically.",
+        "A record of sign-ins, sharing, membership and plan changes, for your IT and compliance teams.",
+        "Pay once a year by invoice, with a purchase order, instead of a card.",
+        "Storage and live dataset limits set to what your department or campus needs.",
+        "Agreed response times and a named contact for help with setup, onboarding and questions."
+      ]
+    },
+    "tryWithout": "or try it without an account",
+    "detailsLabel": "Details",
+    "billing": { "label": "Billing period", "monthly": "Billed monthly", "yearly": "Billed yearly" },
+    "perMonth": "/month",
+    "perSeat": "/seat/month",
+    "selfHostLabel": "Self-hosted · free and unlimited",
+    "selfHostNote": "Runs on your server with Docker, with no account needed and your decks on your own machine.",
+    "selfHostGuide": "Self-hosting guide",
+    "desktopLabel": "Desktop app · free and open source",
+    "desktopNote": "The standalone app for macOS, Windows and Linux, with no account needed, for editing offline.",
+    "installApp": "Install the app",
+    "payingQuestions": "Questions about paying"
+  },
+  "cta": {
+    "eyebrow": "Try it",
+    "title": "Slides that change",
+    "titleWords": "your perspective",
+    "intro": "Make your next talk in Parallax. Free to start, no card needed."
+  },
+  "footer": {
+    "tagline": "Slides that change your perspective.",
+    "beta": "Parallax is in beta, so features may change. Tell us what breaks and what you’d like next.",
+    "product": "Product",
+    "pricing": "Pricing",
+    "project": "Project",
+    "license": "License, AGPL-3.0",
+    "privacy": "Privacy",
+    "support": "Support",
+    "fine": "© 2026 Parallax Presentations LLC. Licensed under AGPL-3.0."
+  },
+  "showcase": {
+    "data": {
+      "name": "Live data",
+      "short": "Charts that refresh from the source",
+      "title": "Charts that keep up with the archive",
+      "lede": "Link a dataset to a TAP query, a CSV or JSON file on the web, or an upload. Parallax fetches it on a schedule and keeps a version each time it changes. Every graph that plots it updates, and the slide says how fresh its data is.",
+      "codeName": "Dataset: exoplanets",
+      "facts": [
+        [
+          "Source",
+          "NASA Exoplanet Archive"
+        ],
+        [
+          "Refresh",
+          "Daily"
+        ],
+        [
+          "Shown",
+          "The data as of the day you open it"
+        ]
+      ],
+      "deckTitle": "Exoplanets by orbital period and mass, a live Parallax deck",
+      "caption": "Live: the date at the bottom is today's data",
+      "links": [
+        "Live datasets",
+        "This deck’s own page"
+      ]
+    },
+    "cite": {
+      "name": "BibTeX citations",
+      "short": "Autogenerate references",
+      "title": "Cite from your .bib file. The numbers take care of themselves.",
+      "lede": "Import a .bib file or your Zotero library, and cite from the editor. Parallax numbers citations in the order you present them and builds the references slide. Move a slide and the numbers follow; import the same paper twice and it’s listed once.",
+      "codeKind": "Import BibTeX",
+      "deckTitle": "Citations numbered on a slide, a live Parallax deck",
+      "caption": "Live: click the slide, then press → for the references",
+      "links": [
+        "Citations and bibliography",
+        "Open it in the editor"
+      ]
+    },
+    "figures": {
+      "name": "Layered figures",
+      "short": "Your plots, a layer at a time",
+      "title": "Your matplotlib figures, a layer at a time",
+      "lede": "Drop a figure you saved from matplotlib, as a PDF or an SVG, on a slide. Right-click it and choose Edit figure layers…: Parallax finds each series, its error bars and its legend entry, in every panel, and you choose the step each one comes in at. The figure stays exactly as matplotlib drew it, or becomes a Parallax graph of its data.",
+      "facts": [
+        [
+          "1. Drop",
+          "decay.svg on a slide"
+        ],
+        [
+          "2. Right-click",
+          "Edit figure layers…"
+        ],
+        [
+          "3. Steps",
+          "The model at 1, the measurements at 2"
+        ]
+      ],
+      "deckTitle": "A matplotlib figure brought in a layer at a time, a live Parallax deck",
+      "caption": "Live: click the slide, then press → for each layer",
+      "links": [
+        "Importing a matplotlib figure",
+        "Open it in the editor"
+      ]
+    },
+    "code": {
+      "name": "Interactive embeds",
+      "short": "Embed with HTML and JavaScript",
+      "title": "If you can code it, it can go on a slide",
+      "lede": "Embed custom HTML, JavaScript, or CSS scripts into a slide and it runs live in the editor and when you present.",
+      "codeName": "HTML element",
+      "deckTitle": "A Fourier series you can change, a live Parallax deck",
+      "caption": "Live: drag the slider to add terms",
+      "links": [
+        "HTML and JS embeds",
+        "Open it in the editor"
+      ]
+    },
+    "plugins": {
+      "name": "Plugins",
+      "short": "Custom tools for custom domains",
+      "title": "Package an element once, and use it in every talk",
+      "lede": "A plugin is a GitHub repository with a manifest and a sandboxed page. Start from the template, which checks your plugin against Parallax’s rules, tag a release, and submit it. Once it’s reviewed, it’s in the plugin gallery for everyone.",
+      "codeKind": "Manifest",
+      "exoName": "Exoplanet plot",
+      "exoNote": "Every known exoplanet by orbital period and mass, from the NASA Exoplanet Archive, with the Solar System marked.",
+      "templateName": "Plugin template",
+      "templateNote": "A working pendulum element to start from. <code>npm run check</code> runs Parallax’s rules before you submit.",
+      "templateRepo": "GitHub template",
+      "facts": [
+        [
+          "1. Template",
+          "Use the template on GitHub"
+        ],
+        [
+          "2. Release",
+          "Tag a version, such as v1.0.0"
+        ],
+        [
+          "3. Submit",
+          "Reviewed, then in the gallery"
+        ]
+      ],
+      "links": [
+        "Browse the plugin gallery",
+        "Writing a plugin"
+      ]
+    },
+    "git": {
+      "name": "GitHub",
+      "short": "Version history and Pages hosting",
+      "title": "Keep every version of your talk on GitHub",
+      "lede": "Push a presentation to a GitHub repository. Each push is a commit with a self-contained <code>presentation.html</code>, the <code>presentation.json</code> you can import again, and its figures. Turn on GitHub Pages and every talk has an address that opens in any browser.",
+      "graph": {
+        "label": "A talk’s commit history: five pushes on main from Parallax, and a shorter cut on a colloquium branch",
+        "branch": "colloquium",
+        "commits": [
+          "First version",
+          "Add the rotation curve slide",
+          "Fix the citation on slide 4",
+          "A 15-minute cut for the colloquium",
+          "Add the Andromeda data",
+          "Drop the derivation slides"
+        ]
+      },
+      "facts": [
+        [
+          "Push",
+          "Sync › GitHub…, a commit message, Push"
+        ],
+        [
+          "History",
+          "Every push is a commit you can go back to"
+        ],
+        [
+          "Host",
+          "you.github.io/talks/dark-matter-seminar/presentation.html"
+        ]
+      ],
+      "links": [
+        "Export and GitHub"
+      ]
+    },
+    "translate": {
+      "name": "Translations",
+      "short": "Present to international audiences",
+      "title": "Give the same talk in any language",
+      "lede": "Write the slides once, then add languages. Each text keeps its translations beside it, so the layout, figures and polls stay one presentation, and changing the source marks its translations out of date. Draft them with your browser’s translator, DeepL, Google or your AI app, and review them side by side. Viewers pick their language, and a live audience answers polls on their phones in theirs.",
+      "langsLabel": "Show the slide in",
+      "deckTitle": "A slide in six languages, a live Parallax deck",
+      "caption": "Live: choose a language above the slide",
+      "links": [
+        "Translating presentations"
+      ]
+    },
+    "ai": {
+      "name": "AI collaborators",
+      "short": "Claude or ChatGPT edits beside you",
+      "title": "Bring Claude or ChatGPT into the deck",
+      "lede": "Make a link for one presentation and add it to your AI chat app. The AI reads the slides, adds and changes them while you watch, and appears in the editor beside the people working on it. It can look at its slides to check them, and a version is saved before each session, so undoing a session takes one click.",
+      "chatLabel": "A conversation in an AI chat app",
+      "you1": "Add a slide with an interactive JSXGraph plot of y = a sin(bx), with sliders for a and b.",
+      "bot1": "Added slide 5, “A sine wave you can tune”, with the plot as an HTML element: a JSXGraph board with sliders for a and b. I looked at it, and the curve and the sliders fit.",
+      "you2": "Now mark where it crosses zero.",
+      "editorBar": "Editor · slide 5",
+      "aiName": "Claude (AI)",
+      "deckTitle": "An interactive JSXGraph plot the AI made, a live Parallax deck",
+      "caption": "Live: drag the sliders for a and b",
+      "links": [
+        "AI collaborator links",
+        "AI agents in Claude Code",
+        "Works with Claude, ChatGPT and other apps that connect to MCP servers"
+      ]
+    },
+    "collab": {
+      "name": "Work collaboratively",
+      "short": "Edit one talk together, live",
+      "title": "Write the talk together, at the same time",
+      "lede": "Send co-authors an invite link and edit the same presentation at once. Everyone’s changes appear as they’re made, with nothing to save, and the editor shows who’s on which slide and what they’ve selected.",
+      "facts": [["Invite link", "Anyone who opens it while signed in becomes an editor. Turn it off or replace it at any time."], ["Live editing", "Changes arrive as they’re typed. A box someone is typing in stays theirs until they finish."], ["Who’s where", "A picture for each editor, a dot on the slide they’re on, an outline on what they’ve selected."], ["Undo", "Takes back only your own changes, never a co-author’s."], ["History", "Save versions as you go, and restore any of them."], ["AI collaborators", "Give Claude or ChatGPT a link of its own, and it edits beside you like another person."], ["Plans", "Free presentations take one co-author; Pro and Team as many as you like."]],
+      "shotAlt": "The Parallax editor with three people and Claude editing one talk: their pictures by the title, outlines on what each has selected, and a note that Maya Chen is editing a text box",
+      "caption": "Sam, Maya and Claude at work on one talk, in the real editor.",
+      "links": ["Editing with others", "The tutorial, step by step"]
+    },
+    "live": {
+      "name": "Live links and polls",
+      "short": "Your audience follows and answers on their phones",
+      "title": "Present live, and let the room answer",
+      "lede": "Start Live Present and your audience gets a link that follows your slides as you move through them. Each poll slide shows a QR code and a short address: people answer on their phones, with no account or app, and the votes fill the slide while you talk.",
+      "facts": [["Live link", "Copy it from the LIVE bar. Anyone who opens it sees the slide you’re on, on their own screen."], ["Joining a poll", "Scan the QR code, or type the short address and its six-character code."], ["Kinds of poll", "Multiple choice, quizzes, numbers, ratings, word clouds, Q&A with upvotes, and a market game."], ["On the slide", "Bars, word clouds and graphs fill in as answers arrive. A quiz shows its answer at your click."], ["Afterward", "Each session’s answers for 30 days, as a table or a CSV file."], ["Privacy", "Answers are anonymous. Up to 50 phones on Free, 500 on paid plans."]],
+      "phonesAlt": "Two phones answering polls: one has picked an answer to a multiple-choice question, the other is typing a price",
+      "shotAlt": "A poll slide during Live Present: bars for each answer with their percentages, a QR code, the short address and the code K7M2QD, and a LIVE badge counting 24 viewers",
+      "caption": "A poll slide in Live Present, and phones answering it.",
+      "links": ["Audience polls", "The tutorial, step by step"]
+    },
+    "tabs": "Features",
+    "new": "New",
+    "showCode": "Show code",
+    "hideCode": "Hide code"
+  },
+  "steps": {
+    "plan": {
+      "title": "Plan",
+      "text": "Outline each slide with notes and the minutes it gets. The notes stay in the outline and never change a slide.",
+      "tool": "Outline",
+      "headTitle": "Plan the talk before you build it",
+      "intro": "At the top of the left panel, switch from Slides to Outline. Each slide is a line with its title, your notes under it, and the minutes it gets; the outline adds them up against the talk’s length. The notes are yours alone: they never change a slide, and they don’t show when you present. Try it: change the minutes, or type a note and press Enter for another."
+    },
+    "build": {
+      "title": "Build",
+      "text": "Lay out text, figures and live elements in a visual editor. Math is LaTeX; references come from your citations.",
+      "tool": "Editor",
+      "headTitle": "A visual editor that speaks LaTeX",
+      "intro": "Put text, figures, equations, graphs and diagrams on a slide and drag them where they go. Math is typed in LaTeX and set as you type. Import your BibTeX or Zotero library, cite from it, and the citations are numbered and the references slide is made for you. Try it: drag the boxes, change the LaTeX, cite a paper."
+    },
+    "rehearse": {
+      "title": "Rehearse",
+      "text": "Practice Talk times every slide against your plan and shows where you run long.",
+      "tool": "Practice Talk",
+      "headTitle": "Time every slide against your plan",
+      "intro": "Choose Present ▾ › Practice Talk and your deck opens with a timer: the slide’s time against the minutes you planned for it, the talk’s time against its length, and whether you’re ahead of or behind the plan. Finish to see the run slide by slide, then plan the next one from it."
+    },
+    "present": {
+      "title": "Present",
+      "text": "Speaker notes, drawing on slides, and a live link your audience can follow on their own screens.",
+      "tool": "Speaker view",
+      "headTitle": "Present with your notes, a pen, and a link for the room",
+      "intro": "Present opens the deck in its own window. Press <kbd>S</kbd> for the speaker view: your notes, a timer and the next slide. Press <kbd>D</kbd> to draw with a pen, a highlighter or a laser pointer; the ink stays on its slide, and each time you present keeps its own. Present ▾ › Live Present gives you a link: the audience joins on your slide and can look back at anything you’ve shown, but not ahead of you. Try it: draw on the slide, then move on and watch the phone."
+    },
+    "share": {
+      "title": "Share",
+      "text": "Send a link, export PDF or PowerPoint, or push to GitHub and host it on GitHub Pages.",
+      "tool": "Share and publish",
+      "headTitle": "Share it as a link, a file, or a site",
+      "intro": "A share link opens the talk in any browser, with nothing to install, and turns off when you say. File › Export saves a PDF, a PowerPoint file or HTML that works offline. Sync › GitHub… pushes the talk to a repository, every push a commit, and GitHub Pages gives it an address of its own."
+    },
+    "label": "The steps of a talk"
+  },
+  "installSteps": {
+    "distros": {
+      "apt": {
+        "label": "Ubuntu, Debian",
+        "note": "Ubuntu 22.04, Debian 12 and later, and Linux Mint."
+      },
+      "dnf": {
+        "label": "Fedora, RHEL",
+        "note": "dnf asks you to trust the Parallax Packages key on the first install."
+      },
+      "zypper": {
+        "label": "openSUSE",
+        "note": "zypper asks you to trust the Parallax Packages key on the first install."
+      },
+      "appimage": {
+        "label": "Arch, others"
+      }
+    },
+    "copyCommands": "Copy the commands",
+    "showFor": "Show the steps for",
+    "mac": [
+      "From the latest release on GitHub, download <code>Parallax-…-arm64.dmg</code>. It’s for Macs with Apple silicon (M1 and later).",
+      "Open it, and drag Parallax to Applications.",
+      "The app isn’t signed with an Apple Developer ID yet, so the first time you open it, macOS says it can’t check it for malware. Click <b>Done</b>, open <b2>System Settings › Privacy & Security</b2>, and click <b3>Open Anyway</b3> by the message about Parallax. After that it opens normally."
+    ],
+    "downloadMac": "Download for macOS",
+    "downloadWindows": "Download for Windows",
+    "downloadAppImage": "Download the AppImage",
+    "windows": [
+      "From the latest release on GitHub, download <code>Parallax.Setup.….exe</code>.",
+      "Run the installer. It isn’t signed with a code-signing certificate yet, so if SmartScreen says it doesn’t recognize the app, click <b>More info</b>, then <b2>Run anyway</b2>."
+    ],
+    "yourDistro": "Your distribution",
+    "appimage": "There’s no package for these yet. From the latest release on GitHub, download <code>Parallax-…-x86_64.AppImage</code>, then run it:",
+    "appimageNote": "On Arch, install FUSE 2 first: <code>sudo pacman -S fuse2</code>. On Ubuntu 24.04 and later the AppImage can’t start, so use the Ubuntu package.",
+    "updates": "Installed this way, Parallax updates along with the rest of your system.",
+    "foot": "The app runs the editor on your computer, with no account, and keeps your decks there.",
+    "guide": "The installation guide"
+  },
+  "demos": {
+    "plan": {
+      "outlineLabel": "The talk’s outline",
+      "editor": "Editor",
+      "noteOn": "Note on slide {n}",
+      "keys": "<kbd>Enter</kbd> new note · <kbd2>Backspace</kbd2> on an empty one removes it",
+      "hint": "Click a line and its slide shows here, as it is. Type all you like in the outline: nothing on the slide moves."
+    },
+    "build": {
+      "editor": "Editor",
+      "move": "{name}: drag it, or move it with the arrow keys",
+      "refsEmpty": "Cite a paper and it’s listed here",
+      "refsNote": "Made from what the slides cite, in the order they cite it. It changes as they do.",
+      "texNote": "Set with KaTeX as you type. Inline math in text is <code>$…$</code>; TikZ diagrams work too.",
+      "citations": "Citations and bibliography",
+      "cite": "Cite {name}",
+      "undo": "Undo the last citation"
+    },
+    "rehearse": {
+      "speed": "Here at {speed}× speed",
+      "timer": "Practice timer",
+      "start": "Start practicing",
+      "kept": "In the editor, runs are kept with the deck: {path}.",
+      "nextSlide": "Next slide →",
+      "againHint": "Practice again to run the talk once more, or plan the next run from this one.",
+      "autoHint": "It moves on by itself, at the pace of a sample run. Click Next slide to go on sooner.",
+      "outlineLabel": "The talk’s outline",
+      "totals": "{planned} planned · {length} talk",
+      "followed": "Planned minutes now follow it. Practice again to try the new plan.",
+      "planHint": "Plan from this run sets each slide’s minutes to its time, to the half minute.",
+      "before": "Each slide’s planned minutes. After a run, its time shows beside them, red when it ran over."
+    },
+    "present": {
+      "slideOf": "Slide {n} of {total}",
+      "draw": "Draw on the slide",
+      "pens": {
+        "pen": "Pen",
+        "highlighter": "Highlighter",
+        "laser": "Laser pointer"
+      },
+      "clear": "Clear slide",
+      "previous": "← Previous",
+      "nextSlide": "Next slide →",
+      "inkHint": "Ink stays on its slide: go back and it’s still there.",
+      "speakerView": "Speaker view",
+      "end": "End of the talk",
+      "phone": "Live Present, on someone’s phone",
+      "live": "Live",
+      "theirPrevious": "Their previous slide",
+      "theirNext": "Their next slide",
+      "shown": "{n} / {shown} shown",
+      "behind": "They’re behind you. They can catch up to the slide you’re on.",
+      "ahead": "They’re ahead of you, on a slide you’ve already shown.",
+      "same": "On the slide you’re showing. Your ink stays in your window."
+    },
+    "share": {
+      "ways": "Ways to share",
+      "link": "Share link",
+      "export": "Export a file",
+      "github": "GitHub and Pages",
+      "formats": {
+        "pdf": "A print view with every step shown. Save it as a PDF from the print dialog: for handouts, and for the archive.",
+        "pptx": "Text, images and basic shapes stay editable in PowerPoint, Google Slides or LibreOffice. LaTeX comes as images.",
+        "html": "One file that opens in any browser and presents as Parallax does, sliders and all. Its libraries load from the web.",
+        "offline": "The same, with everything inside it, so it presents with no connection: from a USB stick, or a conference room’s laptop."
+      },
+      "exportAs": "Export as",
+      "linkOn": "Anyone with the link can view the talk in a browser, without the editor.",
+      "linkOff": "Make a public link to view this presentation without the editor. To let someone edit instead, invite them under Share › Editors.",
+      "commitLabel": "Commit message",
+      "commit": "Add the rotation curve slide",
+      "commitFallback": "Update from Parallax",
+      "repo": "What the repository holds",
+      "readme": "An index of your talks",
+      "html": "Opens in any browser",
+      "json": "Import it into Parallax",
+      "assets": "Figures and media",
+      "notPushed": "Not pushed yet",
+      "justNow": "just now",
+      "pushN": "push {n}",
+      "pages": "With GitHub Pages on, that’s the talk’s address. Every push is a commit you can go back to.",
+      "pushHint": "Push, and the talk’s folder holds the HTML, the JSON and its figures."
+    },
+    "talk": {
+      "title": "Dark matter in ten minutes",
+      "slides": {
+        "hero": {
+          "field": "Astronomy",
+          "title": "Why galaxies spin too fast",
+          "text": "The visible disk alone says outer stars should slow down. They don’t: a dark halo keeps the curve flat."
+        },
+        "missing": {
+          "title": "Missing mass, twice",
+          "items": [
+            "Coma’s galaxies move too fast for their light",
+            "Andromeda’s rotation curve stays flat far past its light",
+            "Both point to the same unseen matter"
+          ]
+        },
+        "number": {
+          "title": "How much is missing",
+          "caption": "of the matter in the universe is dark"
+        },
+        "halo": {
+          "title": "What a halo predicts",
+          "items": [
+            "Rotation curves that stay flat far out",
+            "More lensing than the light can explain",
+            "About five times as much dark matter as ordinary matter"
+          ]
+        },
+        "next": {
+          "title": "What’s next",
+          "items": [
+            "Direct detection underground",
+            "Searches at colliders",
+            "Questions"
+          ]
+        },
+        "flat": {
+          "title": "Why the curve stays flat",
+          "text": "Far from the center, stars orbit as fast as those near it"
+        }
+      },
+      "figure": {
+        "halo": "Dark halo mass",
+        "scale": "Disk scale length",
+        "label": "A rotation curve: measured orbital speeds stay flat far from the center, as the disk with a dark halo does, not the visible disk alone",
+        "distance": "Distance from the center",
+        "speed": "Orbital speed",
+        "disk": "Visible disk alone",
+        "total": "Disk + dark halo",
+        "measured": "Measured speeds"
+      },
+      "sections": {
+        "opening": "Opening",
+        "evidence": "The evidence",
+        "meaning": "What it means"
+      },
+      "outline": {
+        "hero": [
+          "Open on the puzzle: drag the halo slider"
+        ],
+        "missing": [
+          "Two clues, forty years apart",
+          "Zwicky, 1933: Coma’s galaxies",
+          "Rubin and Ford, 1970: Andromeda"
+        ],
+        "number": [
+          "Planck’s number: about 84% of matter is dark",
+          "Say what the other 16% is"
+        ],
+        "halo": [
+          "One lensing picture, no equations"
+        ],
+        "next": [
+          "Leave a minute for questions"
+        ]
+      },
+      "notes": {
+        "hero": "Open on the puzzle: the outer stars should slow down, and they don’t. Drag the halo slider.",
+        "missing": "Zwicky first, then Rubin’s curves. Two clues, forty years apart.",
+        "number": "Planck’s number. Let it sit before explaining it.",
+        "halo": "One lensing picture is enough. Skip the math.",
+        "next": "Thank the group, then take questions."
+      }
+    }
+  }
+}

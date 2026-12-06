@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { ChevronRight, Search, X } from 'lucide-react'
+import { useI18n } from '../i18n'
 
 // A heading's id, made as VitePress makes it, so #docs/<page>/<id> here and
 // <page>.html#<id> on the docs site go to the same heading: its text without
@@ -165,7 +166,6 @@ function renderMarkdown(md, page) {
 }
 
 const DOC_LINK = /^[a-z0-9_-]+\/[a-z0-9_-]+$/i
-const NOT_FOUND = '# Not Found\n\nThis documentation page could not be loaded.'
 
 // Where a retired page went (docs/nav.json's redirects), so old links still
 // land somewhere: 'features/latex' is 'tutorials/using-latex'
@@ -199,8 +199,15 @@ function useDocsSearch(query) {
   return results
 }
 
+// ?lang= for a language other than English, which the docs routes take:
+// the sidebar's names in it, and a page in it where one is translated
+const langQuery = (locale, joiner = '?') => (locale && locale !== 'en' ? `${joiner}lang=${locale}` : '')
+
 export default function DocsPage({ initialPage }) {
+  const { locale, t } = useI18n()
   const [sidebar, setSidebar] = useState(null)
+  // The page showing is English, though another language was asked for
+  const [fallback, setFallback] = useState(false)
   // initialPage may name a heading too (tutorials/media/audio), to scroll to
   const target = docsTarget(initialPage)
   const [activePage, setActivePage] = useState(target.page || 'guide/getting-started')
@@ -212,8 +219,8 @@ export default function DocsPage({ initialPage }) {
   const results = useDocsSearch(query)
 
   useEffect(() => {
-    fetch('/api/docs/sidebar').then(r => r.json()).then(setSidebar).catch(() => {})
-  }, [])
+    fetch(`/api/docs/sidebar${langQuery(locale)}`).then(r => r.json()).then(setSidebar).catch(() => {})
+  }, [locale])
 
   useEffect(() => {
     const { page, heading: h } = docsTarget(initialPage)
@@ -234,12 +241,16 @@ export default function DocsPage({ initialPage }) {
     // Only docs pages, which the docs route sends as text: a link from the
     // URL like #docs/../presentations would fetch another API route, and
     // its JSON (deck titles and all) would go into the page as HTML
-    if (!DOC_LINK.test(link)) { setContent(renderMarkdown(NOT_FOUND)); setLoading(false); return }
-    fetch(`/api/docs/${link}`)
-      .then(r => r.ok && (r.headers.get('content-type') || '').startsWith('text/plain') ? r.text() : NOT_FOUND)
+    if (!DOC_LINK.test(link)) { setContent(renderMarkdown(t('docs.notFound'))); setFallback(false); setLoading(false); return }
+    fetch(`/api/docs/${link}${langQuery(locale)}`)
+      .then(r => {
+        const ok = r.ok && (r.headers.get('content-type') || '').startsWith('text/plain')
+        setFallback(ok && locale !== 'en' && (r.headers.get('content-language') || 'en') !== locale)
+        return ok ? r.text() : t('docs.notFound')
+      })
       .then(md => { setContent(renderMarkdown(md, link)); setLoading(false) })
-      .catch(() => { setContent('<p>Failed to load documentation.</p>'); setLoading(false) })
-  }, [])
+      .catch(() => { setContent(`<p>${t('docs.failed')}</p>`); setLoading(false) })
+  }, [locale, t])
 
   // Once the page list is in, as its redirects may move the page
   useEffect(() => {
@@ -286,25 +297,25 @@ export default function DocsPage({ initialPage }) {
       .catch(() => {})
   }
 
-  if (!sidebar) return <div style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)' }}>Loading docs...</div>
+  if (!sidebar) return <div style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)' }}>{t('docs.loadingDocs')}</div>
 
   return (
     <div className="docs-layout">
       <aside className="docs-sidebar">
         <div className="docs-search">
           <Search size={13} aria-hidden="true" />
-          <input type="search" value={query} placeholder="Search the docs" aria-label="Search the docs"
+          <input type="search" value={query} placeholder={t('docs.search')} aria-label={t('docs.search')}
             onChange={e => setQuery(e.target.value)}
             onKeyDown={e => {
               if (e.key === 'Escape' && query) { e.preventDefault(); e.stopPropagation(); setQuery('') }
               if (e.key === 'Enter' && results?.length) openResult(results[0])
             }} />
-          {query && <button type="button" className="docs-search-clear" aria-label="Clear the search" onClick={() => setQuery('')}><X size={12} /></button>}
+          {query && <button type="button" className="docs-search-clear" aria-label={t('docs.clearSearch')} onClick={() => setQuery('')}><X size={12} /></button>}
         </div>
         {query.trim() ? (
-          <div className="docs-search-results" role="region" aria-label="Search results" aria-live="polite">
-            {results === null && <p className="docs-search-note">Searching…</p>}
-            {results?.length === 0 && <p className="docs-search-note">Nothing in the docs matches “{query.trim()}”.</p>}
+          <div className="docs-search-results" role="region" aria-label={t('docs.results')} aria-live="polite">
+            {results === null && <p className="docs-search-note">{t('docs.searching')}</p>}
+            {results?.length === 0 && <p className="docs-search-note">{t('docs.noMatch', { query: query.trim() })}</p>}
             {results?.map(r => (
               <button key={`${r.link}#${r.heading || ''}`} type="button" className="docs-search-result" onClick={() => openResult(r)}>
                 <span className="docs-search-title">{markWords(r.title, query)}{r.heading && <> › {markWords(r.heading, query)}</>}</span>
@@ -333,8 +344,11 @@ export default function DocsPage({ initialPage }) {
       </aside>
       <main className="docs-content" ref={contentRef} onClick={copyLink}>
         {loading
-          ? <div style={{ color: 'var(--text-muted)', padding: 40 }}>Loading...</div>
-          : <div className="docs-markdown" dangerouslySetInnerHTML={{ __html: content }} />
+          ? <div style={{ color: 'var(--text-muted)', padding: 40 }}>{t('docs.loading')}</div>
+          : <>
+            {fallback && <p className="docs-fallback" role="note">{t('docs.untranslated')}</p>}
+            <div className="docs-markdown" dangerouslySetInnerHTML={{ __html: content }} />
+          </>
         }
       </main>
     </div>

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The example decks (catalog.js), built from each element's own templates and
 // defaults, so they show what the editor makes today. The exoplanet and
@@ -20,9 +20,12 @@ import { geometryFromTemplate, GEOMETRY_SIZE } from '../utils/geometryDiagram'
 import { defaultPeriodic, periodicBox } from '../utils/periodicTable'
 import { defaultHarmonics } from '../utils/harmonicsView'
 import { MOLECULE_DEFAULTS } from '../utils/moleculeViewer'
-import { defaultEquation, EQUATION_SIZE } from '../utils/equationTerms'
+import { defaultEquation, EQUATION_SIZE, EQUATION_COLORS } from '../utils/equationTerms'
 import { defaultGraph, defaultGraph3d, GRAPH_COLORS } from '../utils/graphPage'
 import { figureElements } from '../utils/plotImport/toFigure'
+import { textHash } from '../utils/translations.js'
+import { HERO_WORDS } from './heroWords'
+import { TRANSLATE_WORDS, TRANSLATE_LANGS } from './translateWords'
 
 // The structure file the chemistry deck's molecule loads, from client/public
 export const CAFFEINE_SRC = '/examples/caffeine.sdf'
@@ -125,15 +128,15 @@ const GALAXY_FIGURE = `<link rel="stylesheet" href="https://fonts.googleapis.com
   #chart text { font-family: Inter, Arial, sans-serif; }
 </style>
 <div id="controls">
-  <label>Dark halo mass<input id="halo" type="range" min="0" max="100" value="62"></label>
-  <label>Disk scale length<input id="scale" type="range" min="0" max="100" value="38"></label>
+  <label><span id="w-halo">Dark halo mass</span><input id="halo" type="range" min="0" max="100" value="62"></label>
+  <label><span id="w-scale">Disk scale length</span><input id="scale" type="range" min="0" max="100" value="38"></label>
 </div>
 <svg id="chart" viewBox="0 0 600 420" role="img" aria-label="A rotation curve: measured orbital speeds stay flat far from the center, as the disk with a dark halo does, not the visible disk alone">
   <defs><clipPath id="plot"><rect x="60" y="20" width="524" height="350"/></clipPath></defs>
   <path d="M60 110.5H580M60 197H580M60 283.5H580" stroke="#d9d9d3" stroke-width="1"/>
   <path d="M60 24V370H584" fill="none" stroke="#0c0c0d" stroke-width="2"/>
-  <text x="322" y="408" text-anchor="middle" font-size="16" fill="#3d3d40">Distance from the center</text>
-  <text x="24" y="200" text-anchor="middle" font-size="16" fill="#3d3d40" transform="rotate(-90 24 200)">Orbital speed</text>
+  <text id="w-distance" x="322" y="408" text-anchor="middle" font-size="16" fill="#3d3d40">Distance from the center</text>
+  <text id="w-speed" x="24" y="200" text-anchor="middle" font-size="16" fill="#3d3d40" transform="rotate(-90 24 200)">Orbital speed</text>
   <g clip-path="url(#plot)">
     <path id="disk" fill="none" stroke="#9c9c9a" stroke-width="3" stroke-dasharray="8 8"/>
     <path id="total" fill="none" stroke="#1e60ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -142,9 +145,18 @@ const GALAXY_FIGURE = `<link rel="stylesheet" href="https://fonts.googleapis.com
   <text id="total-label" x="574" y="88" text-anchor="end" font-size="15" font-weight="600" fill="#1a56e8">Disk + dark halo</text>
   <path d="M111.6 185.1V219.7M151.3 110.5V138.6M200.9 105.1V131M250.5 88.9V117M300.2 106.2V136.4M359.7 95.4V127.8M419.2 109.4V144M478.8 97.5V134.3M548.2 111.6V150.5" stroke="#ee2b2b" stroke-width="2"/>
   <g fill="#ee2b2b"><circle cx="111.6" cy="202.4" r="6"/><circle cx="151.3" cy="124.6" r="6"/><circle cx="200.9" cy="118.1" r="6"/><circle cx="250.5" cy="102.9" r="6"/><circle cx="300.2" cy="121.3" r="6"/><circle cx="359.7" cy="111.6" r="6"/><circle cx="419.2" cy="126.7" r="6"/><circle cx="478.8" cy="115.9" r="6"/><circle cx="548.2" cy="131" r="6"/></g>
-  <g font-size="15" fill="#3d3d40"><circle cx="86" cy="44" r="6" fill="#ee2b2b"/><text x="100" y="49">Measured speeds</text></g>
+  <g font-size="15" fill="#3d3d40"><circle cx="86" cy="44" r="6" fill="#ee2b2b"/><text id="w-measured" x="100" y="49">Measured speeds</text></g>
 </svg>
 <script>
+// Its words in the deck's language, which the deck puts on this page as its lang
+;(function () {
+  var WORDS = ${JSON.stringify(Object.fromEntries(Object.entries(HERO_WORDS).filter(([c]) => c !== 'en').map(([c, w]) => [c, w.chart])))}
+  var w = WORDS[(document.documentElement.getAttribute('lang') || '').toLowerCase().split('-')[0]]
+  if (!w) return
+  var ids = { 'w-halo': 'halo', 'w-scale': 'scale', 'w-distance': 'distance', 'w-speed': 'speed', 'disk-label': 'disk', 'total-label': 'total', 'w-measured': 'measured' }
+  for (var id in ids) document.getElementById(id).textContent = w[ids[id]]
+  document.getElementById('chart').setAttribute('aria-label', w.aria)
+})()
 var GM = 421948, CORE = 3
 var halo = document.getElementById('halo'), scale = document.getElementById('scale')
 var px = function (r) { return 62 + r / 26 * 516 }
@@ -256,35 +268,56 @@ const SHOWCASE_BIB = [
   { type: 'article', key: 'rubin1970', author: 'Rubin, Vera C. and Ford, W. Kent, Jr.', title: 'Rotation of the Andromeda Nebula from a Spectroscopic Survey of Emission Regions', journal: 'The Astrophysical Journal', year: '1970', volume: '159', pages: '379', doi: '10.1086/150317' },
   { type: 'article', key: 'bertone2018', author: 'Bertone, Gianfranco and Hooper, Dan', title: 'History of dark matter', journal: 'Reviews of Modern Physics', year: '2018', volume: '90', pages: '045002', doi: '10.1103/RevModPhys.90.045002' },
 ]
-export const DIFFUSION_SKETCH = `<canvas id="c" width="960" height="540" style="display:block;width:100%;height:100%"></canvas>
+// The Interactive embeds showcase (FeatureShowcase.jsx shows it as SKETCH):
+// a square wave's Fourier series drawn by circles on circles, with a slider
+// on the slide for how many terms
+export const FOURIER_SKETCH = `<canvas id="c" width="960" height="540"></canvas>
+<label>Terms <input id="n" type="range"
+  min="1" max="15" value="3"> <b id="k">3</b></label>
+<style>
+  body { margin: 0; background: #0f1222 }
+  canvas { display: block; width: 100%; height: 100% }
+  label { position: absolute; left: 4%; bottom: 6%;
+    color: #e8e8e4; font: 22px system-ui }
+  input { width: 220px; vertical-align: middle }
+</style>
 <script>
-// 3000 random walkers from one point: where
-// they are after 50, 400 and 2000 steps
-const ctx = c.getContext('2d'), N = 3000
-const x = new Float32Array(N)
-const y = new Float32Array(N)
-const snaps = {
-  50: '#7dd3fc', 400: '#a78bfa',
-  2000: '#fb923c',
-}
-for (let t = 1; t <= 2000; t++) {
-  for (let i = 0; i < N; i++) {
-    x[i] += Math.random() - 0.5
-    y[i] += Math.random() - 0.5
+// A square wave from circles: each odd
+// harmonic turns on the one before it.
+// Drag the slider to add terms.
+const ctx = c.getContext('2d'), wave = []
+let t = 0
+n.oninput = () => (k.textContent = n.value)
+function frame() {
+  ctx.fillStyle = '#0f1222'
+  ctx.fillRect(0, 0, 960, 540)
+  let x = 230, y = 250
+  ctx.strokeStyle = 'rgba(255,255,255,0.3)'
+  for (let i = 0; i < +n.value; i++) {
+    const m = 2 * i + 1
+    const r = 440 / (m * Math.PI)
+    ctx.beginPath()
+    ctx.arc(x, y, r, 0, 2 * Math.PI)
+    ctx.stroke()
+    x += r * Math.cos(m * t)
+    y += r * Math.sin(m * t)
   }
-  if (!snaps[t]) continue
-  ctx.fillStyle = ctx.strokeStyle = snaps[t]
-  for (let i = 0; i < N; i++) {
-    ctx.fillRect(480 + 9 * x[i],
-      290 + 9 * y[i], 2, 2)
-  }
-  const r = 9 * Math.sqrt(t / 6)
+  wave.unshift(y)
+  if (wave.length > 500) wave.pop()
   ctx.beginPath()
-  ctx.arc(480, 290, r, 0, 2 * Math.PI)
+  ctx.moveTo(x, y)
+  ctx.lineTo(430, y)
   ctx.stroke()
+  ctx.strokeStyle = '#7dd3fc'
+  ctx.lineWidth = 3
+  ctx.beginPath()
+  wave.forEach((v, i) => ctx.lineTo(430 + i, v))
+  ctx.stroke()
+  ctx.lineWidth = 1
+  t += 0.02
+  requestAnimationFrame(frame)
 }
-ctx.fillStyle = '#e8ecff'; ctx.font = '26px sans-serif'
-ctx.fillText('Diffusion: the spread grows as √t', 30, 48)
+frame()
 </script>`
 
 // What an AI collaborator writes when asked for an interactive JSXGraph plot,
@@ -328,9 +361,48 @@ const BUILDERS = {
   },
   'showcase-code'() {
     const b = builder('showcase-code')
-    return b.deck('Diffusion', true, [
-      { id: b.id(), notes: '', background: { type: 'color', color: '#0f1222' }, elements: [{ id: b.id(), type: 'html', x: 0, y: 0, width: W, height: H, zIndex: 1, content: DIFFUSION_SKETCH }] },
+    return b.deck('Fourier series', true, [
+      { id: b.id(), notes: '', background: { type: 'color', color: '#0f1222' }, elements: [
+        { id: b.id(), type: 'html', x: 0, y: 0, width: W, height: H, zIndex: 1, content: FOURIER_SKETCH },
+        // A small title over the sketch, at its top left, under the deck
+        // page's Overview button
+        { id: b.id(), type: 'text', x: 38, y: 58, width: 600, height: 40, zIndex: 2, content: '<p style="margin: 0; font-size: 22px; line-height: 1.4; font-weight: 600; color: #e8e8e4">Fourier series of a square wave</p>' },
+      ] },
     ])
+  },
+  'showcase-translate'() {
+    const b = builder('showcase-translate')
+    // English written, its other languages as drafts made from it
+    // (utils/translations.js; translateWords.js has the words): the heading,
+    // the introduction, the hint, and the equation's term labels, notes and sentence
+    const langs = TRANSLATE_LANGS.filter(c => c !== 'en')
+    const en = TRANSLATE_WORDS.en
+    const translated = (el, fields) => ({ ...el, i18n: Object.fromEntries(langs.map(c => [c, Object.fromEntries(fields(TRANSLATE_WORDS[c]).map(([key, t, source]) => [key, { t, s: textHash(source), d: true }]))])) })
+    const html = (el, wrap) => translated({ ...el, content: wrap(en) }, w => [['content', wrap(w), wrap(en)]])
+    // The field equations, a term per part, in the light slide's colors:
+    // curvature blue, dark energy purple, the coupling green, matter orange
+    const colors = EQUATION_COLORS.light
+    const equation = {
+      ...defaultEquation(false),
+      latex: '\\term{t1}{G_{\\mu\\nu}} + \\term{t2}{\\Lambda g_{\\mu\\nu}} = \\term{t3}{\\frac{8\\pi G}{c^4}}\\,\\term{t4}{T_{\\mu\\nu}}',
+      terms: en.terms.map((t, i) => ({ id: `t${i + 1}`, label: t.label, note: t.note, color: colors[[0, 3, 2, 1][i]] })),
+      sentence: en.sentence,
+    }
+    const fields = w => [
+      ...w.terms.flatMap((t, i) => [[`terms.${i}.label`, t.label, en.terms[i].label], [`terms.${i}.note`, t.note, en.terms[i].note]]),
+      ['sentence', w.sentence, en.sentence],
+    ]
+    // Graph paper (client/public/examples/graph-paper.svg), as the landing
+    // page's hero has it: an image, since a slide's gradient can't tile
+    return { ...b.deck(en.title, false, [
+      { ...b.slide(false, [
+        html(b.heading(''), w => '<h2 style="margin: 0; font-size: 40px; line-height: 1.25; color: #1a1a1a">' + w.title + '</h2>'),
+        html({ id: b.id(), type: 'text', x: 60, y: 100, width: 840, height: 96, zIndex: 2 }, w => '<p style="margin: 0; font-size: 21px; line-height: 1.45; color: #2a2a35">' + w.intro + '</p>'),
+        translated(b.placed({ type: 'equation', ...equation }, EQUATION_SIZE, { x: 60, y: 190, w: 840, h: 250 }), fields),
+        // Under the callouts, which reach below the equation's box
+        html({ ...b.caption('', false), y: 494, height: 32 }, w => '<p style="text-align: center; margin: 0; font-size: 16px; line-height: 1.4; opacity: 0.72; color: #2a2a35">' + w.hint + '</p>'),
+      ]), background: { type: 'image', image: '/examples/graph-paper.svg', size: 'cover', position: 'center' } },
+    ]), lang: 'en', languages: langs }
   },
   'showcase-figure'() {
     const b = builder('showcase-figure')
@@ -351,8 +423,25 @@ const BUILDERS = {
   hero() {
     const b = builder('hero')
     const paper = elements => ({ id: b.id(), notes: '', background: { type: 'color', color: '#fafaf7' }, elements })
-    const title = (...args) => ({ id: b.id(), type: 'text', x: 36, y: 40, width: 341, height: 240, zIndex: 3, content: heroTitle(...args) })
-    const hint = html => ({ id: b.id(), type: 'text', x: 36, y: 462, width: 341, height: 38, zIndex: 3, content: heroHint(html) })
+    // Each text in English, with its other languages as drafts made from it
+    // (utils/translations.js; heroWords.js has the words)
+    const langs = Object.keys(HERO_WORDS).filter(c => c !== 'en')
+    const inAll = (el, entries) => ({ ...el, i18n: Object.fromEntries(langs.map(c => [c, Object.fromEntries(entries(HERO_WORDS[c]).map(([key, t, source]) => [key, { t, s: textHash(source), d: true }]))])) })
+    const title = (field, part) => {
+      const html = w => heroTitle(w.fields[field], w[part].title, w[part].text)
+      const content = html(HERO_WORDS.en)
+      return inAll({ id: b.id(), type: 'text', x: 36, y: 40, width: 341, height: 240, zIndex: 3, content }, w => [['content', html(w), content]])
+    }
+    const hint = part => {
+      const html = w => heroHint(w[part].hint.replace('{key}', KEY))
+      const content = html(HERO_WORDS.en)
+      return inAll({ id: b.id(), type: 'text', x: 36, y: 462, width: 341, height: 38, zIndex: 3, content }, w => [['content', html(w), content]])
+    }
+    // The diagram's captions that are the English words' (by place there)
+    const captioned = el => inAll(el, w => Object.entries(el.captions || {}).flatMap(([i, text]) => {
+      const k = HERO_WORDS.en.higgs.captions.indexOf(text)
+      return k < 0 ? [] : [[`captions.${i}`, w.higgs.captions[k], text]]
+    }))
     // The diagrams in the right column, where slide 1 has its chart
     const right = { x: 384, y: 38, w: 538, h: 469 }
     // The gluons and the top loop in ink, the vertices blue, the Higgs red
@@ -366,22 +455,22 @@ const BUILDERS = {
     // red already); the script's colors are by name, since # starts a comment
     const [euclid, euclidBox] = geometry('euclid', false)
     const triangle = { ...euclid, script: euclid.script.replace(/^t = Polygon\(A, B, C\)$/m, '$& {color=blue}') }
-    return b.deck('Parallax', false, [
+    return { ...b.deck('Parallax', false, [
       paper([
         { id: b.id(), type: 'html', x: 0, y: 0, width: W, height: H, zIndex: 1, content: GALAXY_FIGURE },
-        title('Astronomy', 'Why galaxies spin too fast', 'The visible disk alone says outer stars should slow down. They don’t: a dark halo keeps the curve flat.'),
+        title('astronomy', 'galaxy'),
       ]),
       paper([
-        title('Physics', 'Gluon fusion to a Higgs', 'How the LHC makes most of its Higgs bosons: two gluons, one from each proton, meet through a loop of top quarks.'),
-        b.placed(higgs, ggfBox, right),
-        hint('Press ' + KEY + ' to draw each propagator in turn'),
+        title('physics', 'higgs'),
+        captioned(b.placed(higgs, ggfBox, right)),
+        hint('higgs'),
       ]),
       paper([
-        title('Mathematics', 'Euclid I.1: an equilateral triangle', 'The first proposition of the Elements: two circles, each through the other’s center, cross at the triangle’s third corner.'),
+        title('mathematics', 'euclid'),
         b.placed(triangle, euclidBox, right),
-        hint('Press ' + KEY + ' to draw each step, then drag A or B'),
+        hint('euclid'),
       ]),
-    ])
+    ]), lang: 'en', languages: langs }
   },
   chemistry() {
     const b = builder('chemistry')

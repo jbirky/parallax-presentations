@@ -227,11 +227,13 @@ describe('AI access tokens', { skip }, () => {
     const tools = (await rpc(secret, 'tools/list')).body.result.tools
     const names = tools.map(x => x.name)
     assert.deepEqual(names.slice(0, 4), ['list_decks', 'create_deck', 'list_templates', 'list_themes'])
-    for (const name of ['get_deck', 'get_slide', 'render_slide', 'render_deck', 'check_deck', 'show_deck', 'add_slide', 'apply_edits', 'get_element_guide', 'list_datasets', 'request_upload', 'add_image', 'add_dataset']) assert.ok(names.includes(name), name)
+    for (const name of ['get_deck', 'get_slide', 'render_slide', 'render_deck', 'check_deck', 'show_deck', 'add_slide', 'apply_edits', 'get_element_guide', 'list_datasets', 'request_upload', 'add_image', 'add_dataset', 'list_languages', 'get_translatable', 'set_translations']) assert.ok(names.includes(name), name)
     assert.ok(!names.includes('deck_preview'))
     const byName = Object.fromEntries(tools.map(x => [x.name, x]))
     assert.deepEqual(byName.get_slide.inputSchema.required, ['deck', 'slide'])
     assert.deepEqual(byName.get_deck.inputSchema.required, ['deck'])
+    assert.deepEqual(byName.set_translations.inputSchema.required, ['deck', 'lang', 'items'])
+    assert.deepEqual(byName.get_translatable.inputSchema.required, ['deck', 'lang'])
     assert.equal(byName.get_element_guide.inputSchema.properties.deck, undefined)
     assert.equal(byName.show_deck._meta, undefined)
     assert.equal(byName.delete_slide.annotations.destructiveHint, true)
@@ -321,12 +323,12 @@ describe('AI access tokens', { skip }, () => {
     assert.match(toolText(unknown), /There's no template "no-such-template"/)
     assert.equal((await callTool(secret, 'create_deck', { title: 'X', template: 'a', theme: 'black' })).body.result.isError, true)
 
-    // The Free plan keeps three editable: a fourth would lock the oldest
+    // The Free plan holds three: a fourth is refused
     await createDeck(me, 'Two')
     await createDeck(me, 'Three')
     const refused = await callTool(secret, 'create_deck', { title: 'Four' })
     assert.equal(refused.body.result.isError, true)
-    assert.match(toolText(refused), /has 3 presentations, and the Free plan keeps the 3 newest editable/)
+    assert.match(toolText(refused), /has 3 presentations, and the Free plan holds 3\. Ask them to delete one or upgrade first/)
   })
 
   it('lists the themes and the templates', async () => {

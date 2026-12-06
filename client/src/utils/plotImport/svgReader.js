@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // An SVG figure as a drawing (drawing.js), with y going up as in a PDF.
 // matplotlib names each plot element's group (axes_1, xtick_2, line2d_3,

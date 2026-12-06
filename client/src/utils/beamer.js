@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // LaTeX Beamer, read into frames: each frame's title and its content as
 // blocks (paragraphs, lists, math, figures, tables, columns, Beamer's blocks,

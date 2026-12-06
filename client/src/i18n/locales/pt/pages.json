@@ -1,0 +1,93 @@
+{
+  "_review": [
+    "*"
+  ],
+  "askNewLink": "Peça um novo link a quem o enviou.",
+  "toPresentations": "Ir para suas apresentações",
+  "openingInvitation": "Abrindo o convite…",
+  "notNow": "Agora não",
+  "teamJoin": {
+    "already": {
+      "owner": "Você já está em {team}, como proprietário.",
+      "admin": "Você já está em {team}, como administrador.",
+      "member": "Você já está em {team}, como membro.",
+      "viewer": "Você já está em {team}, como leitor."
+    },
+    "openTeam": "Abrir a equipe",
+    "invitedBy": {
+      "owner": "{name} convidou você para entrar em {team} como proprietário",
+      "admin": "{name} convidou você para entrar em {team} como administrador",
+      "member": "{name} convidou você para entrar em {team} como membro",
+      "viewer": "{name} convidou você para entrar em {team} como leitor"
+    },
+    "invited": {
+      "owner": "Você foi convidado para entrar em {team} como proprietário",
+      "admin": "Você foi convidado para entrar em {team} como administrador",
+      "member": "Você foi convidado para entrar em {team} como membro",
+      "viewer": "Você foi convidado para entrar em {team} como leitor"
+    },
+    "seatsFull": "Todas as vagas de {team} estão ocupadas. Peça ao proprietário que adicione uma vaga e abra este link de novo.",
+    "roleNotes": {
+      "admin": "Como administrador, você poderá convidar pessoas e mudar as funções delas.",
+      "member": "Você vai ocupar uma das vagas da equipe.",
+      "viewer": "Leitores não ocupam vagas da equipe."
+    },
+    "joining": "Entrando…",
+    "join": "Entrar na equipe"
+  },
+  "invite": {
+    "alreadyEdit": "Você já pode editar “{title}”",
+    "invitedEdit": "{name} convidou você para editar “{title}”",
+    "untitled": "Sem título",
+    "canChange": "Você poderá alterá-la e enviar arquivos para ela, e ela aparecerá no seu painel em Compartilhadas com você.",
+    "welcomeMonth": "Boas-vindas ao Parallax: aceite e ganhe um mês grátis do Pro.",
+    "welcomeDays": "Boas-vindas ao Parallax: aceite e ganhe {count} dias grátis do Pro.",
+    "opening": "Abrindo…",
+    "open": "Abrir apresentação",
+    "accept": "Aceitar e abrir"
+  },
+  "consent": {
+    "notHere": "Esta página abre quando um app de IA pede para entrar no Parallax.",
+    "anApp": "Um app de IA",
+    "wants": "{name} quer usar sua conta do Parallax",
+    "from": "De <b>{host}</b>",
+    "unverifiedHost": "O Parallax não consegue confirmar quem criou este app: ele leva você de volta para <b>{host}</b>. Permita só se você mesmo acabou de conectá-lo.",
+    "unverified": "O Parallax não consegue confirmar quem criou este app. Permita só se você mesmo acabou de conectá-lo.",
+    "signedInAs": "Conectado como <b>{who}</b>",
+    "ableTo": "Ele poderá:",
+    "presentations": "Listar suas apresentações, criar novas e alterar as que você pode editar, como você",
+    "scopes": {
+      "profile": "Ver seu nome e sua foto",
+      "email": "Ver seu endereço de e-mail",
+      "offline_access": "Continuar conectado até você desativá-lo, em Acesso para IA"
+    },
+    "undo": "Uma versão é salva antes de cada sessão, para você poder desfazer as alterações dele no Histórico de versões. Desative-o quando quiser no Parallax, em Acesso para IA.",
+    "goingBack": "Voltando…",
+    "deny": "Negar",
+    "allowing": "Permitindo…",
+    "allow": "Permitir"
+  },
+  "templateUse": {
+    "gone": "Esse modelo não está mais disponível.",
+    "loadFailed": "Não foi possível carregar os modelos. Tente de novo daqui a pouco.",
+    "seeTemplates": "Ver os modelos",
+    "opening": "Abrindo o modelo…",
+    "title": "Começar uma apresentação a partir de “{title}”",
+    "copyNote": "Uma cópia vai para as suas apresentações, para você alterar. O modelo fica como está.",
+    "making": "Criando sua cópia…",
+    "make": "Criar minha cópia"
+  },
+  "guest": {
+    "loading": "Carregando…",
+    "unavailable": "O modo convidado não está disponível no momento. Entre para usar o editor.",
+    "signIn": "Entrar",
+    "ended": "Esta sessão de convidado terminou, e a apresentação e os arquivos enviados foram excluídos.",
+    "startNew": "Começar uma nova sessão de convidado",
+    "tryAgain": "Tentar de novo",
+    "verifyFailed": "A verificação falhou. Recarregue a página e tente de novo.",
+    "title": "Experimente o editor como convidado",
+    "intro": "Não precisa de conta. Sua apresentação e os arquivos enviados são excluídos quando você fecha esta aba, ou depois de {hours} horas sem atividade. Para guardar seu trabalho, use {path} antes de sair.",
+    "opening": "Abrindo…",
+    "open": "Abrir o editor"
+  }
+}

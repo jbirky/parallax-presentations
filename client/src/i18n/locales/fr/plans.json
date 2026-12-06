@@ -1,0 +1,31 @@
+{
+  "_review": [
+    "*"
+  ],
+  "unlimited": "Présentations illimitées",
+  "max": {
+    "one": "Jusqu’à {count} présentation",
+    "other": "Jusqu’à {count} présentations"
+  },
+  "storage": "{size} de stockage",
+  "filesUpTo": "Fichiers jusqu’à {size} chacun",
+  "percentOff": "{percent} % de réduction",
+  "amountOff": "{amount} de réduction",
+  "forMonths": {
+    "one": "{amount} pendant {count} mois",
+    "other": "{amount} pendant {count} mois"
+  },
+  "firstTime": "{amount} la première fois",
+  "by": {
+    "month": "au mois",
+    "year": "à l’année"
+  },
+  "per": {
+    "month": "{amount} par mois",
+    "year": "{amount} par an"
+  },
+  "perSeat": {
+    "month": "{amount} par siège et par mois",
+    "year": "{amount} par siège et par an"
+  }
+}

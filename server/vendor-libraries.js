@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Libraries that presentations and embeds load in the browser, served from
 // this app at /vendor/<package>@<version>/<file> so presenting works without

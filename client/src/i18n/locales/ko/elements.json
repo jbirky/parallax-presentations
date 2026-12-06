@@ -1,0 +1,960 @@
+{
+  "_review": ["*"],
+  "harmonics": {
+    "source": {
+      "single": "단일",
+      "sum": "합",
+      "cap": "캡",
+      "sky": "무작위 하늘"
+    },
+    "partAuto": "값: 실수이면 부호로, 복소수이면 위상으로 색칠",
+    "view": {
+      "lobes": "로브",
+      "sphere": "구",
+      "sphereTitle": "f로 색칠한 단위 구",
+      "shape": "모양",
+      "map": "지도",
+      "mapTitle": "몰바이데 또는 정거 원통 도법 지도",
+      "table": "표",
+      "tableTitle": "주어진 ℓ까지의 모든 조화 함수"
+    },
+    "motion": {
+      "none": "정지",
+      "spin": "회전",
+      "wave": "파동",
+      "waveTitle": "e^(−iωt)를 곱함: 복소 조화 함수는 진행하고, 실수 조화 함수는 정지파가 됩니다"
+    },
+    "norm": {
+      "orthonormal": "정규 직교(물리학)",
+      "4pi": "4π (측지학)",
+      "schmidt": "슈미트 준정규화(지구 자기학)",
+      "unnormalized": "정규화하지 않음"
+    },
+    "build": {
+      "m": "이 ℓ의 각 m",
+      "l": "ℓ = 0, 1, … 이 값까지",
+      "band": "대역 한계 1, 2, 4, … (캡 또는 하늘)",
+      "terms": "합, 한 번에 한 항씩"
+    },
+    "stepDown": "{name} 내리기",
+    "stepUp": "{name} 올리기",
+    "copyFailed": "복사하지 못했습니다: {message}",
+    "err": {
+      "band": "대역 한계에는 캡이나 무작위 하늘이 필요합니다.",
+      "terms": "한 번에 한 항씩 하려면 해석할 수 있는 합이 필요합니다.",
+      "one": "그러면 그림이 하나뿐입니다."
+    },
+    "startFrom": "시작점",
+    "startingPoint": "시작점…",
+    "editingStep": "{n}단계 편집 중",
+    "editingStart": "시작 편집 중",
+    "function": "함수",
+    "atChar": "{error} ({pos}번째 문자)",
+    "readsAs": "해석",
+    "sumNote": "Y(ℓ,m)는 아래 형식을 따릅니다. Y_ℓ^m은 복소수이고, Y_{ℓ,m}과 p_x, d_{xy}, d_z2 같은 이름은 실수입니다. 계수에는 i, sqrt, pi를 쓸 수 있습니다.",
+    "form": "형식",
+    "complex": "복소 Yₗᵐ",
+    "real": "실수(오비탈)",
+    "radius": "반지름 α",
+    "seed": "시드 {seed}",
+    "newDraw": "새로 뽑기",
+    "show": "표시",
+    "viewLabel": "보기",
+    "amplitude": "진폭 ε",
+    "plate": "정거 원통 도법",
+    "eastLeft": "하늘에서처럼 경도가 왼쪽으로 증가",
+    "upTo": "최대 ℓ =",
+    "eachAs": "각각",
+    "aSphere": "구",
+    "motionLabel": "움직임",
+    "speed": "속도",
+    "nodes": "마디선(구, 모양, 지도)",
+    "axes": "축",
+    "key": "색 범례",
+    "label": "레이블",
+    "formula": "이름과 공식",
+    "colors": "색상",
+    "dark": "어두운 슬라이드용",
+    "light": "밝은 슬라이드용",
+    "conventions": "규약",
+    "cs": "콘던–쇼틀리 위상(−1)<sup>m</sup>",
+    "convNote": "θ는 +z에서, φ는 +x에서 잽니다. 이 설정은 공식과 합에서 각 항의 가중치를 바꿉니다. 조화 함수 하나만 그릴 때는 어느 쪽이든 크기에 맞춰 그립니다. 실수 조화 함수는 위상과 관계없이 p_x의 양의 로브를 +x에 둡니다.",
+    "normalized": ": 정규화됨.",
+    "capNote": "{count}개 항. 가장자리의 물결은 깁스 현상입니다. ℓ이 커지면 폭은 좁아지지만 높이는 그대로입니다.",
+    "skyNote": "Cℓ ∝ ℓ^−{slope}인 가우스 a_ℓm, 2 ≤ ℓ ≤ {lmax}. ℓ 최댓값을 올리면 이미 있는 것은 그대로 두고 세부만 더해집니다.",
+    "tableNoteReal": "ℓ ≤ {max}인 모든 실수 조화 함수: 그림 {count}개.",
+    "tableNoteComplex": "ℓ ≤ {max}인 모든 복소 조화 함수: 그림 {count}개.",
+    "copyPython": "Python 복사",
+    "copyTex": "TeX 복사",
+    "stepAngle": "{n}단계의 각도",
+    "startAngle": "시작 각도",
+    "keepTitle": "지금 돌려 놓은 각도에서 시작",
+    "keepFirst": "먼저 캔버스에서 돌려 보세요",
+    "keep": "이 보기 유지",
+    "resetView": "보기 초기화",
+    "steps": "단계",
+    "step": "{n}단계",
+    "startTitle": "슬라이드가 열릴 때의 그림",
+    "start": "시작",
+    "captionPlaceholder": "이 단계의 캡션",
+    "addStepTitle": "같은 그림을 보여 주는 새 단계를 이 단계 뒤에 추가",
+    "addStep": "단계 추가",
+    "earlier": "앞으로",
+    "later": "뒤로",
+    "removeStep": "이 단계 제거",
+    "wrote": {
+      "one": "시작과 {count}단계를 작성했습니다.",
+      "other": "시작과 {count}단계를 작성했습니다."
+    },
+    "buildUp": "단계별로 만들기…",
+    "firstStep": "첫 단계를 시작할 슬라이드 단계",
+    "dragNote": "선택한 뒤 캔버스에서, 그리고 발표 중에 끌어서 돌릴 수 있습니다. 단계를 넘길 때마다 다음 그림으로 자연스럽게 바뀝니다."
+  },
+  "periodic": {
+    "show": {
+      "all": "주기율표 전체",
+      "periods-1-4": "1–4주기",
+      "main-group": "주족(s 및 p 구역)",
+      "periods-1-3": "1–3주기, 주족",
+      "element": "한 원소의 카드"
+    },
+    "card": {
+      "gap": "전이 금속 위의 빈 공간에",
+      "side": "표 옆에"
+    },
+    "colorBy": {
+      "category": "분류",
+      "block": "구역(s, p, d, f)",
+      "state": "298 K에서의 상태"
+    },
+    "tileText": {
+      "auto": "이름(히트맵에서는 값)",
+      "mass": "원자량",
+      "valence": "원자가 전자",
+      "none": "없음"
+    },
+    "view": {
+      "boxes": "오비탈 상자",
+      "shells": "보어 껍질",
+      "clouds": "오비탈 구름",
+      "none": "표시 안 함"
+    },
+    "group3": {
+      "gap": "Sc, Y, 그다음 57–71과 89–103",
+      "la": "Sc, Y, La, Ac",
+      "lu": "Sc, Y, Lu, Lr (IUPAC 2021)"
+    },
+    "hl": {
+      "none": "없음",
+      "group": "족",
+      "period": "주기",
+      "block": "구역",
+      "category": "분류",
+      "state": "상태",
+      "z": "원소"
+    },
+    "asAtRest": "기본 상태와 같게",
+    "heatMap": "히트맵",
+    "elementPlaceholder": "Fe 또는 26",
+    "elementTitle": "원소 기호 또는 원자 번호",
+    "blockOption": "{block} 구역",
+    "symbolsTitle": "원소 기호 또는 원자 번호, 쉼표로 구분",
+    "groupsTitle": "1–18족, 쉼표로 구분",
+    "periodsTitle": "1–7주기, 쉼표로 구분",
+    "step": "{n}단계",
+    "slideStep": "· 슬라이드 {n}단계",
+    "earlier": "앞으로",
+    "later": "뒤로",
+    "removeStep": "이 단계 제거",
+    "highlight": "강조",
+    "pinTitle": "이 단계에서 카드가 보여 주고 고정하는 원소",
+    "pin": "고정",
+    "trendArrows": "경향 화살표",
+    "colorByLabel": "색상 기준",
+    "showLabel": "표시",
+    "cardTitle": "빈 공간은 전체 표와 1–4주기에만 있으며, 그 밖에는 카드가 표 옆에 놓입니다",
+    "cardLabel": "카드",
+    "restTitle": "누군가 칸을 가리키기 전까지, 그리고 PDF에서 카드가 보여 주는 내용",
+    "rest": "기본 상태의 카드 내용",
+    "doubleClick": "또는 캔버스에서 칸을 두 번 클릭하세요.",
+    "electronsAs": "전자 표시",
+    "tilesShow": "칸에 표시",
+    "group3Title": "스칸듐과 이트륨 아래에 둘 원소",
+    "group3Label": "3족",
+    "colors": "색상",
+    "dark": "어두운 슬라이드용",
+    "light": "밝은 슬라이드용",
+    "showCore": "내부 전자 표시",
+    "labels": "족과 주기 번호",
+    "legend": "범례",
+    "source": "카드에 “Data: PubChem” 표시",
+    "highlightRest": "기본 상태의 강조",
+    "arrowsTitle": "성질이 커지는 방향으로 위쪽과 옆쪽에 화살표",
+    "arrowsRest": "기본 상태의 경향 화살표",
+    "steps": "단계",
+    "addStep": "단계 추가",
+    "firstStep": "첫 단계를 시작할 슬라이드 단계",
+    "note": "발표 중에 칸을 가리키면 카드에 표시되고, 클릭하면 고정됩니다. {key}를 누르면 해제됩니다. 캔버스에서는 선택하면 표시됩니다."
+  },
+  "equation": {
+    "style": {
+      "callout": "설명선",
+      "brace": "중괄호",
+      "sentence": "문장"
+    },
+    "anyColor": "아무 색",
+    "badName": "항 이름에는 문자, 숫자, -, _를 쓸 수 있고 문자로 시작해야 합니다. \"{name}\"은(는) 그렇지 않습니다.",
+    "cantWrap": "그 부분만으로는 항이 될 수 없습니다. 다시 클릭해 주변을 더 선택하세요.",
+    "selectWords": "먼저 문장에서 단어를 선택한 다음, 그 단어가 설명하는 항을 클릭하세요.",
+    "untitled": "제목 없는 항",
+    "before": "이전",
+    "allTerms": "모든 항",
+    "title": "대화형 수식",
+    "howTo": "사용 방법",
+    "equation": "수식",
+    "syntax": "항은 <code>{syntax}</code>로 씁니다. 소스의 일부를 선택하면 그림에서도 선택됩니다.",
+    "terms": "항",
+    "termsCount": "항({count})",
+    "noTerms": "아직 항이 없습니다. 오른쪽에서 수식의 일부를 클릭한 다음 <b>항 만들기</b>를 클릭하세요.",
+    "colorOf": "{name}의 색",
+    "stepTitle": "색이 칠해지는 슬라이드 단계",
+    "labelPlaceholder": "레이블, 예: 가능도",
+    "label": "레이블",
+    "notePlaceholder": "의미(레이블과 함께 표시)",
+    "explanation": "설명",
+    "earlier": "앞으로",
+    "moveEarlier": "앞으로 이동",
+    "later": "뒤로",
+    "moveLater": "뒤로 이동",
+    "removeTitle": "항 제거(수식은 유지)",
+    "removeTerm": "항 제거",
+    "labels": "레이블",
+    "labelStyle": "레이블 스타일",
+    "calloutHint": "항을 둘러싼 상자와, 레이블 및 설명으로 이어지는 선.",
+    "braceHint": "항 아래(또는 위)의 중괄호와 레이블 및 설명.",
+    "sentenceHint": "수식 아래의 문장으로, 각 구절이 설명하는 항의 색으로 칠해집니다.",
+    "sentencePlaceholder": "수식을 말로 설명하세요",
+    "linkTo": "선택한 단어를 연결할 항:",
+    "linkSyntax": "연결된 구절은 <code>{syntax}</code>로 씁니다.",
+    "presenting": "발표",
+    "howShown": "항 표시 방식",
+    "steps": "단계마다 항 하나씩 색칠(→ 또는 클릭)",
+    "hover": "포인터를 올리면 항 색칠",
+    "both": "둘 다",
+    "firstAt": "첫 항의 단계",
+    "firstAtTitle": "슬라이드의 단계(다른 단계별 항목도 셉니다)",
+    "showAll": "마지막에 모든 항을 색칠하는 단계",
+    "keepTinted": "이전 항을 옅게 색칠한 채로 유지",
+    "box": "상자",
+    "boxNote": "레이블은 상자 밖으로 나갈 수 있습니다. 미리 보기의 점선이 상자 가장자리입니다.",
+    "mode": "모드",
+    "selectTerms": "항 선택",
+    "selectHint": "수식의 일부를 클릭해 선택하세요. 다시 클릭하면 주변이 더 선택되고, 여러 부분을 가로질러 끌 수도 있습니다.",
+    "hoverHint": "항을 가리켜 호버를 시험해 보세요.",
+    "termCount": {
+      "one": "항 {count}개. 다른 부분을 선택해 추가하거나, 항을 클릭해 편집하세요.",
+      "other": "항 {count}개. 다른 부분을 선택해 추가하거나, 항을 클릭해 편집하세요."
+    },
+    "nothing": "선택된 항목 없음.",
+    "isTerm": "은(는) 항입니다. 왼쪽에서 편집하세요.",
+    "selected": "선택됨",
+    "makeTerm": "항 만들기",
+    "step": "단계",
+    "palette": {
+      "cat": {
+        "greek": "그리스 문자",
+        "operators": "연산자",
+        "relations": "관계",
+        "arrows": "화살표",
+        "functions": "함수",
+        "accents": "악센트",
+        "structures": "구조",
+        "misc": "기타"
+      },
+      "desc": {
+        "fraction": "분수",
+        "sqrt": "제곱근",
+        "nthRoot": "n제곱근",
+        "superscript": "위 첨자",
+        "subscript": "아래 첨자",
+        "sum": "합",
+        "integral": "적분",
+        "product": "곱",
+        "parentheses": "소괄호",
+        "brackets": "대괄호",
+        "braces": "중괄호",
+        "abs": "절댓값",
+        "matrix": "행렬",
+        "cases": "경우",
+        "dotsCenter": "점(가운데)",
+        "dotsVertical": "점(세로)",
+        "text": "수식 안 텍스트"
+      },
+      "titled": "{desc}: {latex}"
+    }
+  },
+  "mathGrid": {
+    "preset": {
+      "cartesian": "직교 좌표",
+      "polar": "극좌표",
+      "waveMesh": "파동 메시",
+      "logPolar": "로그 극좌표",
+      "perspective": "원근",
+      "gravityWell": "중력 우물",
+      "saddle": "안장",
+      "spiral": "나선",
+      "diamond": "마름모",
+      "sinusoidal": "사인파"
+    },
+    "invalid": "잘못된 식",
+    "noPoints": "유효한 점 없음",
+    "title": "수식 격자",
+    "presets": "사전 설정",
+    "min": "{v} 최솟값",
+    "max": "{v} 최댓값",
+    "lines": "{v} 선 수",
+    "showLines": "{v} 선",
+    "bg": "배경",
+    "dark": "어둡게",
+    "slate": "슬레이트",
+    "white": "흰색",
+    "black": "검은색",
+    "available": "사용 가능: {list}",
+    "enterValid": "올바른 식을 입력하세요"
+  },
+  "imageViewer": {
+    "modeNote": {
+      "zoom": "그림 하나를 확대하고 이리저리 움직입니다.",
+      "slider": "두 그림을 같은 자리에 두고, 사이의 구분선을 끌어 비교합니다.",
+      "fade": "두 번째 그림이 첫 번째 그림 위로 서서히 나타납니다.",
+      "side": "나란히 두고, 함께 확대하고 움직입니다."
+    },
+    "mode": {
+      "zoom": "확대",
+      "slider": "슬라이더",
+      "fade": "페이드",
+      "side": "나란히"
+    },
+    "loadFailed": "그림을 불러오지 못했습니다.",
+    "uploadFailed": "이미지를 업로드하지 못했습니다: {message}",
+    "needHttps": "주소는 https://로 시작해야 합니다.",
+    "discard": "이 이미지 뷰어의 변경 내용을 취소할까요?",
+    "first": "첫 번째 그림",
+    "second": "두 번째 그림",
+    "sizePx": "{w} × {h} px",
+    "sizeUnknown": "크기 알 수 없음",
+    "tiles": ", IIIF, 타일",
+    "removeSecond": "두 번째 그림 제거",
+    "replace": "바꾸기…",
+    "upload": "업로드…",
+    "address": "{name} 주소",
+    "addressPlaceholder": "또는 이미지나 IIIF 주소",
+    "use": "사용",
+    "labelOf": "{name} 레이블",
+    "labelBefore": "그림 위 레이블, 예: 이전",
+    "labelAfter": "그림 위 레이블, 예: 이후",
+    "altOf": "{name} 대체 텍스트",
+    "altPlaceholder": "대체 텍스트: 무엇을 보여 주는지",
+    "title": "이미지 뷰어",
+    "previewHint": "{next} 또는 {space}는 다음 단계로, {back}은(는) 이전 단계로 가고, {esc}는 편집으로 돌아갑니다.",
+    "editHint": "스크롤해 확대/축소하고, 끌어서 이동하고, 두 번 클릭해 확대하세요.",
+    "startHint": "그림으로 시작하세요: 업로드하거나 주소를 붙여 넣으세요.",
+    "backToEditing": "편집으로 돌아가기",
+    "previewSteps": "단계 미리 보기",
+    "howTo": "사용 방법",
+    "prevStep": "이전 단계",
+    "nextStep": "다음 단계",
+    "stepOf": "{total}단계 중 {n}단계",
+    "noSteps": "아직 단계가 없습니다. 오른쪽에서 보기를 추가하세요.",
+    "compare": "비교",
+    "direction": "방향",
+    "leftRight": "왼쪽과 오른쪽",
+    "topBottom": "위와 아래",
+    "lineUp": "두 번째 그림을 첫 번째에 맞추기",
+    "alignRight": "오른쪽, %",
+    "alignDown": "아래쪽, %",
+    "alignSize": "크기, %",
+    "startsAt": "시작 위치",
+    "useView": "이 보기 사용",
+    "goThere": "이동({zoom})",
+    "goThereTitle": "이동",
+    "views": "단계별 보기",
+    "viewsHint": "슬라이드를 클릭할 때마다 다음 보기로 이동합니다. 그림을 원하는 곳으로 옮긴 다음(현재 {zoom}) 추가하세요.",
+    "setNowTitle": "현재 보기로 설정",
+    "setNow": "보기 {n}을(를) 현재 보기로 설정",
+    "moveUp": "보기 {n} 위로 이동",
+    "moveDown": "보기 {n} 아래로 이동",
+    "deleteView": "보기 {n} 삭제",
+    "caption": "보기 {n}의 캡션",
+    "captionPlaceholder": "캡션(선택 사항)",
+    "addView": "이 보기 추가",
+    "firstAt": "첫 보기의 슬라이드 단계",
+    "presenting": "발표",
+    "controls": "확대/축소 버튼",
+    "minimap": "확대 중 작은 지도",
+    "zoomsTo": "최대 확대",
+    "maxSharp": "선명한 한도까지(최소 8×)",
+    "background": "배경",
+    "backgroundColor": "배경색"
+  },
+  "music": {
+    "syntax": [
+      "제목과 작곡가",
+      "박자(C는 4/4박자, C|는 2/2박자)",
+      "기본 음표의 길이: 여기서는 8분음표",
+      "연주 빠르기 (Q:\"Allegro\" 1/4=120도 가능)",
+      "조성, 헤더의 맨 끝에 씀. 음자리표는 bass, alto, tenor를 덧붙임",
+      "가운데 도부터 위로 쓰는 음. C,는 더 낮고 c'는 더 높음",
+      "샵, 플랫, 제자리표",
+      "두 배, 절반, 1.5배. A는 점음표, B는 짧게",
+      "쉼표. Z는 마디 전체를 쉼",
+      "음을 묶은 화음. 위쪽에 코드 기호",
+      "붙임줄, 이음줄, 셋잇단음표",
+      "마디줄, 도돌이표, 엔딩",
+      "스타카토, 악센트, 페르마타(테누토, 트릴도 가능)",
+      "셈여림과 크레셴도 기호(디미누엔도는 !>(!)",
+      "가사, 음표마다 한 음절, 위 줄 아래에",
+      "별도의 보표. 줄 앞에 [V:RH]를 쓰면 그 보표에 씀"
+    ],
+    "discard": "이 악보의 변경 내용을 취소할까요?",
+    "replaceTemplate": "이 악보를 템플릿으로 바꿀까요?",
+    "copyFailed": "복사하지 못했습니다: {message}",
+    "previewHint": "{next} 또는 {space}는 다음 단계로, {back}은(는) 이전 단계로 가고, {esc}는 편집으로 돌아갑니다.",
+    "measures": {
+      "one": "{count}마디",
+      "other": "{count}마디"
+    },
+    "onStaves": "보표 {staves}개에 {measures}",
+    "hint": "{measures}. ABC 표기법이라 ABC 모음집의 곡을 그대로 붙여 넣을 수 있습니다.",
+    "title": "악보",
+    "templateLabel": "템플릿에서 시작",
+    "startFrom": "시작 템플릿…",
+    "stop": "정지",
+    "play": "재생",
+    "backToEditing": "편집으로 돌아가기",
+    "previewBuild": "단계 미리 보기",
+    "howTo": "사용 방법",
+    "abc": "ABC 표기법",
+    "syntaxTitle": "구문",
+    "syntaxNote": "공백 없이 붙여 쓴 음표는 빔으로 묶입니다. 음악의 각 줄이 악보의 한 줄이 됩니다. 꾸밈음은 읽지만 생략됩니다.",
+    "prevStep": "이전 단계",
+    "nextStep": "다음 단계",
+    "stepOf": "{total}단계 중 {n}단계",
+    "atOnce": "모든 내용이 한꺼번에 나타납니다. 나타나는 방식은 오른쪽에서 고르세요.",
+    "colors": "색상",
+    "dark": "어두운 슬라이드용",
+    "light": "밝은 슬라이드용",
+    "played": "연주되는 음표는 주황색으로 밝아집니다.",
+    "noteNames": "음 이름",
+    "justNotes": "음표만 표시.",
+    "namesHint": "악보 읽기를 가르칠 때 쓰도록, 각 음표 아래에 샵이나 플랫을 포함한 음 이름을 표시합니다.",
+    "steps": "단계",
+    "build": "단계별 표시",
+    "allAtOnce": "한꺼번에",
+    "byMeasure": "마디별",
+    "byLine": "줄별",
+    "wholeScore": "슬라이드가 열리면 악보 전체가 보입니다.",
+    "stepsMeasure": {
+      "one": "{count}단계: 클릭할 때마다 모든 보표에서 한 마디씩 나타납니다.",
+      "other": "{count}단계: 클릭할 때마다 모든 보표에서 한 마디씩 나타납니다."
+    },
+    "stepsLine": {
+      "one": "{count}단계: 클릭할 때마다 모든 보표에서 한 줄씩 나타납니다.",
+      "other": "{count}단계: 클릭할 때마다 모든 보표에서 한 줄씩 나타납니다."
+    },
+    "dimPast": "이전 단계 흐리게",
+    "presenting": "발표",
+    "player": "악보에 재생 버튼",
+    "playerHint": "발표 중에 클릭하면 악보를 지정된 빠르기(Q:)로 들을 수 있으며, 연주되는 음표마다 불이 들어옵니다. 도돌이표와 엔딩은 쓰인 대로 연주됩니다.",
+    "copy": "복사",
+    "copyHint": "ABC는 MuseScore(ABC 가져오기 사용), EasyABC, abcjs에서 열 수 있습니다."
+  },
+  "poll": {
+    "title": "제목",
+    "market": "시장",
+    "question": "질문",
+    "answerWith": "응답 방식",
+    "kind": {
+      "choice": "고를 수 있는 선택지",
+      "number": "숫자",
+      "rating": "평점",
+      "words": "단어(워드 클라우드)",
+      "qa": "질문(Q&A)",
+      "market": "시장 게임"
+    },
+    "scale": "척도",
+    "range": "{min}~{max}",
+    "lowEnd": "낮은 쪽",
+    "lowPlaceholder": "전혀 아님",
+    "highEnd": "높은 쪽",
+    "highPlaceholder": "매우 그러함",
+    "wordsEach": "한 사람이 보낼 수 있는 단어 수",
+    "approveWords": "표시하기 전에 단어 승인",
+    "reviewNote": "실시간 발표 중 빨간 LIVE 막대의 <b>검토</b>를 누르면 나만 보는 페이지가 이 컴퓨터나 휴대폰에서 열립니다.",
+    "approveQuestions": "표시하기 전에 질문 승인",
+    "qaNote": "어느 슬라이드에든 Q&A가 있으면 실시간 발표 내내 휴대폰으로 질문하고 추천할 수 있으며, 이 슬라이드에는 추천을 가장 많이 받은 질문이 표시됩니다. 빨간 LIVE 막대의 <b>검토</b>에서 승인하세요. Q&A는 프레젠테이션의 첫 번째 것 하나만 사용됩니다.",
+    "lowestValue": "최솟값",
+    "highestValue": "최댓값",
+    "before": "앞",
+    "beforeNumber": "숫자 앞",
+    "after": "뒤",
+    "afterNumber": "숫자 뒤",
+    "marketNote": "각 휴대폰은 이 범위 안의 비공개 가치나 비용을 가진 구매자 또는 판매자가 되어, 거래할 가격을 보냅니다. 다음 라운드를 하려면 슬라이드를 복제하세요.",
+    "lowest": "최저",
+    "highest": "최고",
+    "correctQuiz": "정답(퀴즈로 만들기)",
+    "correctAnswer": "정답",
+    "outside": "정답이 범위를 벗어나서 사용되지 않습니다.",
+    "graphTitle": "이 슬라이드 뒤에 응답을 정렬한 그래프가 있는 새 슬라이드",
+    "graph": "응답 그래프 추가",
+    "answers": "응답",
+    "correct": "정답",
+    "answer": "응답 {letter}",
+    "removeAnswer": "응답 {letter} 제거",
+    "isCorrect": "응답 {letter}이(가) 정답입니다",
+    "goesTo": "응답 {letter}의 이동 위치",
+    "nowhere": "이동 안 함",
+    "deletedSlide": "삭제된 슬라이드",
+    "addAnswer": "응답 추가",
+    "branching": "응답에 따라 다음 슬라이드 선택",
+    "multiple": "여러 개 고를 수 있게",
+    "showVotes": "투표 표시",
+    "live": "들어오는 대로",
+    "closed": "투표가 마감되면",
+    "textSize": "텍스트 크기",
+    "firstStep": "첫 단계",
+    "closesAt": "마감 단계",
+    "liveMarket": "<b>실시간 발표</b>(클라우드 버전)에서는 청중이 휴대폰으로 응답합니다. {step}번째 클릭으로 시장이 마감되고 가격이 표시되며, {next}번째 클릭으로 실제 가치와 비용이 표시됩니다. 슬라이드에서는 첫 번째 설문만 진행됩니다.",
+    "liveGoTo": "<b>실시간 발표</b>(클라우드 버전)에서는 청중이 휴대폰으로 응답합니다. {step}번째 클릭으로 투표가 마감되고, {next}번째 클릭으로 가장 많이 뽑힌 응답의 슬라이드로 이동합니다. 다른 방식으로 발표할 때는 응답을 클릭하면 해당 슬라이드로 이동합니다. 슬라이드에서는 첫 번째 설문만 진행됩니다.",
+    "liveQuiz": "<b>실시간 발표</b>(클라우드 버전)에서는 청중이 휴대폰으로 응답합니다. {step}번째 클릭으로 투표가 마감되고, {next}번째 클릭으로 정답이 표시됩니다. 다른 방식으로 발표할 때는 {step}번째 클릭으로 정답이 표시됩니다. 슬라이드에서는 첫 번째 설문만 진행됩니다.",
+    "livePlain": "<b>실시간 발표</b>(클라우드 버전)에서는 청중이 휴대폰으로 응답합니다. {step}번째 클릭으로 투표가 마감됩니다. 다른 방식으로 발표할 때는 슬라이드에 질문과 응답 방법이 표시됩니다. 슬라이드에서는 첫 번째 설문만 진행됩니다.",
+    "results": {
+      "answers": {
+        "one": "응답 {count}개",
+        "other": "응답 {count}개"
+      },
+      "correctAnswer": "정답",
+      "notReviewed": "검토 안 됨",
+      "status": {
+        "answered": "답변함",
+        "hidden": "숨김"
+      },
+      "noAnswers": "응답이 없습니다.",
+      "trades": {
+        "one": "거래 {count}건",
+        "other": "거래 {count}건"
+      },
+      "market": "구매자 {buyers}명, 판매자 {sellers}명 · {trades}",
+      "marketAt": "구매자 {buyers}명, 판매자 {sellers}명 · <b>{price}</b>에 {trades}",
+      "equilibrium": "실제 가치와 비용 기준: {price}에 {trades}",
+      "efficiency": " · 시장이 가능한 이익의 {percent}%를 실현했습니다",
+      "number": "중앙값 <b>{median}</b> · 평균 {mean} · {lowest}~{highest}",
+      "numberAnswer": " · 정답 {answer}",
+      "rating": "평균 <b>{mean}</b> ({low}~{high})",
+      "withLabel": "{value} ({label})",
+      "answer": "응답 {letter}",
+      "title": "설문 결과",
+      "lead": "실시간 발표에서 청중이 응답한 내용입니다. 세션과 응답은 시작 후 30일이 지나면 삭제됩니다. 응답은 익명입니다.",
+      "reading": "결과 읽는 중…",
+      "none": "지난 30일 동안 이 프레젠테이션의 실시간 세션에서 진행된 설문이 없습니다.",
+      "sessions": "세션",
+      "running": "{when} · 진행 중",
+      "polls": {
+        "one": "설문 <b>{count}</b>개 · {answers}",
+        "other": "설문 <b>{count}</b>개 · {answers}"
+      },
+      "questions": {
+        "one": "{people}의 질문 {count}개",
+        "other": "{people}의 질문 {count}개"
+      },
+      "people": {
+        "one": "{count}명",
+        "other": "{count}명"
+      },
+      "orders": {
+        "one": "주문 {count}건",
+        "other": "주문 {count}건"
+      },
+      "downloadCsv": "CSV 다운로드"
+    }
+  },
+  "bibliography": {
+    "noEntries": "유효한 BibTeX 항목이 없습니다",
+    "allDuplicates": {
+      "one": "그 항목은 이미 라이브러리에 있습니다(같은 키, DOI, 또는 제목과 연도)",
+      "other": "항목 {count}개가 모두 이미 라이브러리에 있습니다(같은 키, DOI, 또는 제목과 연도)"
+    },
+    "parseFailed": "BibTeX를 해석하지 못했습니다: {message}",
+    "zoteroInvalid": "저장된 자격 증명이 잘못되었습니다: {message}",
+    "zoteroNeed": "Zotero 사용자 ID와 API 키를 입력하세요",
+    "zoteroFailed": "연결하지 못했습니다: {message}",
+    "searchFailed": "검색하지 못했습니다: {message}",
+    "title": "참고 문헌",
+    "citedCount": "{total}개 중 {cited}개 인용됨",
+    "tab": {
+      "library": "라이브러리",
+      "import": "BibTeX 가져오기",
+      "zotero": "Zotero",
+      "settings": "설정"
+    },
+    "added": {
+      "one": "항목 {count}개를 추가했습니다.",
+      "other": "항목 {count}개를 추가했습니다."
+    },
+    "skipped": "이미 라이브러리에 있는 {count}개를 건너뛰었습니다: {list}{more}.",
+    "skippedItem": "“{title}”",
+    "skippedAs": "“{title}” ({key}(으)로)",
+    "andMore": " 외 {count}개",
+    "dismiss": "닫기",
+    "searchPlaceholder": "제목, 저자, 연도, 키 검색...",
+    "searchLabel": "라이브러리 검색",
+    "matchCount": "{total}개 중 {count}개",
+    "duplicates": {
+      "one": "중복 {count}개",
+      "other": "중복 {count}개"
+    },
+    "duplicatesNote": "같은 논문이 라이브러리에 두 번 이상 있어서 참고 문헌에 두 번 나올 수 있습니다. 아래에 표시된 사본을 제거하세요.",
+    "noMatch": "“{query}”과(와) 일치하는 항목이 없습니다",
+    "empty": "아직 참고 문헌 항목이 없습니다",
+    "emptyHint": "참고 문헌을 추가하려면 .bib 파일을 가져오거나 Zotero에 연결하세요",
+    "cited": "이 프레젠테이션에서 인용됨",
+    "notCited": "아직 인용되지 않음 — 번호가 없고 참고 문헌 슬라이드에 나오지 않습니다",
+    "untitled": "제목 없음",
+    "duplicateTitle": "DOI가 같거나 제목과 연도가 같습니다. 이 사본을 제거해 참고 문헌에 논문이 한 번만 나오게 하세요",
+    "duplicateOf": "{key}의 중복",
+    "citeTitle": "커서 위치에 인용 삽입",
+    "cite": "인용",
+    "clearToReorder": "순서를 바꾸려면 검색을 지우세요",
+    "removeEntry": "{key} 제거",
+    "footer": "인용된 항목만 번호가 매겨지고 자동으로 만들어지는 “참고 문헌” 슬라이드에 나옵니다. 화살표는 라이브러리 자체의 순서를 정합니다 — 번호는 설정에서 정한 <b>{order}</b>을(를) 따릅니다.",
+    "orderAlphabetical": "알파벳순",
+    "orderPresentation": "발표 순서",
+    "citationStyle": "인용 스타일",
+    "numbered": "번호 — [1], [2], [3]",
+    "authorYear": "저자와 연도 — (Smith et al., 2020)",
+    "indexOrder": "번호 순서",
+    "presentation": "발표 순서",
+    "presentationHelp": "인용이 처음 나오는 순서대로, 슬라이드별로, 슬라이드 안에서는 위에서 아래로 번호를 매깁니다.",
+    "alphabetical": "알파벳순",
+    "alphabeticalHelp": "제1저자, 연도, 제목 순으로 번호를 매깁니다.",
+    "index": "번호 · 라이브러리 {total}개 중 {cited}개 인용됨",
+    "nothingCited": "아직 인용된 것이 없어서 번호가 매겨진 항목도, 참고 문헌 슬라이드도 없습니다. 라이브러리 탭에서 항목을 인용하면 번호가 붙습니다.",
+    "stale": {
+      "one": "슬라이드의 표시 {count}개가 아직 이전 번호를 보여 줍니다.",
+      "other": "슬라이드의 표시 {count}개가 아직 이전 번호를 보여 줍니다."
+    },
+    "unlinked": {
+      "one": "표시 {count}개는 표시가 항목 정보를 담기 전에 작성되어 번호를 따라갈 수 없습니다.",
+      "other": "표시 {count}개는 표시가 항목 정보를 담기 전에 작성되어 번호를 따라갈 수 없습니다."
+    },
+    "renumberNote": "발표와 내보내기는 항상 위의 번호를 사용합니다. 이 작업은 슬라이드에 저장된 내용을 그에 맞게 다시 씁니다.",
+    "linkRenumber": "표시 연결 및 번호 다시 매기기",
+    "renumber": "표시 번호 다시 매기기",
+    "uploadBib": ".bib 파일 업로드",
+    "pastePlaceholder": "여기에 BibTeX 항목을 붙여 넣으세요...",
+    "importEntries": "항목 가져오기",
+    "zoteroIntro": "Zotero 라이브러리에 연결하세요. <link>zotero.org/settings/keys</link>에서 숫자로 된 사용자 ID를 확인하고 API 키를 만드세요.",
+    "userId": "사용자 ID",
+    "userIdHint": "(사용자 이름이 아닌 숫자)",
+    "userIdPlaceholder": "예: 12345678 (zotero.org/settings/keys에서 확인)",
+    "apiKey": "API 키",
+    "apiKeyPlaceholder": "Zotero API 키를 입력하세요",
+    "connecting": "연결 중...",
+    "connect": "Zotero에 연결",
+    "zoteroSearchPlaceholder": "제목, 저자, 연도 검색...",
+    "allCollections": "모든 컬렉션",
+    "loading": "불러오는 중...",
+    "itemsFound": {
+      "one": "항목 {count}개 찾음",
+      "other": "항목 {count}개 찾음"
+    },
+    "importAll": "보이는 항목 모두 가져오기",
+    "alreadyAs": "이미 라이브러리에 {key}(으)로 있습니다",
+    "import": "가져오기",
+    "added2": "추가됨",
+    "inLibrary": "라이브러리에 있음",
+    "page": "{total}개 중 {from}–{to}",
+    "disconnect": "Zotero 연결 해제"
+  },
+  "anime": {
+    "template": {
+      "scatterDots": {
+        "name": "흩어지는 점",
+        "desc": "점들이 가운데에서 흩어졌다가 다시 무늬를 이룹니다"
+      },
+      "staggerGrid": {
+        "name": "시차 격자",
+        "desc": "사각형 격자에 물결처럼 시차를 둔 애니메이션"
+      },
+      "morphPath": {
+        "name": "경로 모핑",
+        "desc": "SVG 경로가 두 모양 사이에서 변형됩니다"
+      },
+      "orbit": {
+        "name": "궤도",
+        "desc": "요소들이 중심점 주위를 돕니다"
+      },
+      "waveBars": {
+        "name": "파동 막대",
+        "desc": "세로 막대가 사인파 모양으로 움직입니다"
+      },
+      "particleBurst": {
+        "name": "입자 폭발",
+        "desc": "입자가 바깥으로 터져 나가며 사라집니다"
+      },
+      "textScramble": {
+        "name": "텍스트 뒤섞기",
+        "desc": "문자가 뒤섞였다가 텍스트로 정리됩니다"
+      },
+      "breathing": {
+        "name": "호흡",
+        "desc": "동심원이 숨 쉬듯 맥동합니다"
+      },
+      "cascadeLines": {
+        "name": "연속 선",
+        "desc": "가로선이 시차를 두고 그려집니다"
+      },
+      "springGrid": {
+        "name": "스프링 격자",
+        "desc": "마우스를 올리면 탄성 스프링처럼 움직이는 격자"
+      },
+      "pendulum": {
+        "name": "진자",
+        "desc": "궤적을 남기며 흔들리는 진자"
+      },
+      "fireworks": {
+        "name": "불꽃놀이",
+        "desc": "불꽃놀이처럼 터지는 색색의 입자"
+      },
+      "custom": {
+        "name": "사용자 지정 코드",
+        "desc": "anime.js 애니메이션을 처음부터 직접 작성"
+      }
+    },
+    "title": "Anime.js 애니메이션",
+    "preview": "Anime.js 미리 보기",
+    "customLabel": "사용자 지정 HTML + anime.js 코드",
+    "refresh": "미리 보기 새로 고침",
+    "color1": "색 1",
+    "color2": "색 2",
+    "count": "개수",
+    "duration": "지속 시간(s)",
+    "bg": "배경",
+    "dark": "어둡게",
+    "slate": "슬레이트",
+    "black": "검은색",
+    "white": "흰색",
+    "editAsCodeTitle": "이 템플릿의 코드를 사용자 지정 편집기에 복사해 직접 편집",
+    "editAsCode": "코드로 편집"
+  },
+  "kinetic": {
+    "template": {
+      "typewriter": {
+        "name": "타자기",
+        "desc": "깜박이는 커서와 함께 문자가 하나씩 나타납니다"
+      },
+      "wordReveal": {
+        "name": "단어 나타내기",
+        "desc": "단어가 하나씩 서서히 미끄러져 들어옵니다"
+      },
+      "revolve": {
+        "name": "회전",
+        "desc": "Y축을 중심으로 3D 회전"
+      },
+      "wave": {
+        "name": "물결",
+        "desc": "글자가 사인파처럼 출렁입니다"
+      },
+      "splitFlap": {
+        "name": "플랩 보드",
+        "desc": "공항 출발 안내판처럼 넘어가는 효과"
+      },
+      "fadeCascade": {
+        "name": "연속 페이드",
+        "desc": "글자가 차례로 지연되며 서서히 나타납니다"
+      },
+      "circular": {
+        "name": "원형 궤도",
+        "desc": "회전하는 원 위에 배치된 텍스트"
+      },
+      "glitch": {
+        "name": "글리치",
+        "desc": "색 채널이 갈라지는 디지털 글리치"
+      },
+      "bounce": {
+        "name": "튀어 들어오기",
+        "desc": "글자가 스프링처럼 떨어져 들어옵니다"
+      },
+      "staggerCenter": {
+        "name": "가운데서 퍼지기",
+        "desc": "글자가 가운데에서 바깥으로 퍼집니다"
+      },
+      "custom": {
+        "name": "사용자 지정 코드",
+        "desc": "키네틱 텍스트 HTML/CSS/JS를 직접 작성"
+      }
+    },
+    "title": "키네틱 텍스트",
+    "backToTemplate": "템플릿으로 돌아가기",
+    "editAsCode": "코드로 편집",
+    "preview": "키네틱 텍스트 미리 보기",
+    "customHint": "전체 HTML/CSS/JS — 애니메이션을 직접 작성하세요",
+    "refresh": "미리 보기 새로 고침",
+    "sizePx": "크기(px)",
+    "weight": "굵기",
+    "duration": "지속 시간(s)",
+    "bold": "굵게",
+    "italic": "기울임꼴",
+    "underline": "밑줄",
+    "templateLabel": "템플릿"
+  },
+  "three": {
+    "template": {
+      "rotatingCube": {
+        "name": "회전하는 정육면체",
+        "desc": "궤도 조작이 가능한 단순한 색 정육면체"
+      },
+      "wireframeSphere": {
+        "name": "와이어프레임 구",
+        "desc": "빛나는 효과가 있는 정이십면체 와이어프레임"
+      },
+      "particleCloud": {
+        "name": "입자 구름",
+        "desc": "떠다니는 수천 개의 입자"
+      },
+      "torusKnot": {
+        "name": "토러스 매듭",
+        "desc": "반사가 있는 반짝이는 토러스 매듭"
+      },
+      "wavePlane": {
+        "name": "파동 평면",
+        "desc": "평면 메시를 변형하는 사인파 애니메이션"
+      },
+      "galaxy": {
+        "name": "은하",
+        "desc": "별 입자로 이루어진 나선 은하"
+      },
+      "terrain": {
+        "name": "지형",
+        "desc": "높이에 따라 색칠한 절차적 지형"
+      },
+      "instancedSpheres": {
+        "name": "인스턴스 구",
+        "desc": "파동 애니메이션이 있는 구 격자"
+      },
+      "custom": {
+        "name": "사용자 지정 코드",
+        "desc": "Three.js 장면을 직접 작성"
+      }
+    },
+    "title": "Three.js 장면",
+    "preview": "Three.js 미리 보기",
+    "customLabel": "사용자 지정 Three.js 코드(ES 모듈 import)",
+    "refresh": "미리 보기 새로 고침",
+    "background": "배경",
+    "transparent": "투명",
+    "dark": "어둡게",
+    "slate": "슬레이트",
+    "black": "검은색",
+    "navy": "남색",
+    "white": "흰색",
+    "speed": "속도",
+    "descHint": "{desc} — 끌어서 회전, 스크롤해 확대/축소",
+    "editAsCodeTitle": "이 템플릿을 사용자 지정 편집기에 복사",
+    "editAsCode": "코드로 편집"
+  },
+  "molecule": {
+    "file": "파일",
+    "fetching": "가져오는 중…",
+    "adding": "추가하는 중…",
+    "replacing": "바꾸는 중…",
+    "addTitle": "분자 추가",
+    "changeTitle": "분자 바꾸기",
+    "lead": "발표하는 동안 나와 청중이 돌려 볼 수 있는 3D 구조입니다. 프레젠테이션과 함께 저장되므로 발표할 때 인터넷이 필요 없습니다.",
+    "pdbPlaceholder": "PDB ID, 예: 1UBQ",
+    "pubchemPlaceholder": "이름 또는 CID, 예: caffeine 또는 2519",
+    "pdbLabel": "PDB ID",
+    "pubchemLabel": "화합물 이름 또는 PubChem CID",
+    "replace": "바꾸기",
+    "try": "예시",
+    "pdbNote": "rcsb.org의 단백질, 핵산 및 그 복합체를 리간드와 함께 카툰 모델로 그립니다.",
+    "pubchemNote": "pubchem.ncbi.nlm.nih.gov의 저분자를 PubChem이 계산한 3D 구조로 보여 줍니다.",
+    "chooseFile": "↑ 구조 파일 선택",
+    "formats": "PDB, mmCIF, SDF, MOL, MOL2, XYZ, PQR 또는 GRO, 최대 {size}."
+  },
+  "tikz": {
+    "loadFailed": "편집기를 불러오지 못했습니다: {message}",
+    "didntStart": "편집기가 시작되지 않았습니다. 닫고 다시 시도하세요.",
+    "empty": "다이어그램이 비어 있습니다. 무언가를 그리거나 취소하세요.",
+    "discard": "이 다이어그램의 변경 내용을 취소할까요?",
+    "title": "TikZ 다이어그램",
+    "hint": "레이블의 수식에는 $$…$$를 쓰세요. 저장하면 다이어그램이 슬라이드에 들어가고 TikZ 코드도 보관됩니다.",
+    "frame": "TikZ 다이어그램 편집기",
+    "loading": "편집기 불러오는 중…"
+  },
+  "htmlEmbed": {
+    "label": "HTML 임베드",
+    "title": "HTML / D3 임베드",
+    "content": "콘텐츠",
+    "code": "코드",
+    "contentHint": "이 임베드가 보여 주는 문구와 숫자입니다. 적용을 누르면 슬라이드에 반영됩니다.",
+    "codeHint": "D3, 일반 HTML 또는 모든 JavaScript — iframe에서 렌더링됩니다",
+    "fixInCode": "코드에서 고치세요",
+    "previewFrame": "임베드 미리 보기",
+    "contentNote": "임베드는 코드 안의 <code>{marker}</code>로 표시된 JSON 블록에서 이 필드를 읽습니다. 그 밖의 내용은 코드 탭에 있습니다.",
+    "codeLabel": "임베드 코드"
+  },
+  "embed": {
+    "badJson": "아직 올바른 JSON이 아닙니다: 마지막으로 올바른 값을 유지합니다",
+    "onePerLine": "한 줄에 하나씩",
+    "row": "행",
+    "cellLabel": "{label}, {n}행",
+    "addCell": "+ 추가",
+    "moveUp": "{n}행 위로 이동",
+    "moveUpTitle": "위로 이동",
+    "moveDown": "{n}행 아래로 이동",
+    "moveDownTitle": "아래로 이동",
+    "removeRow": "{n}행 제거",
+    "addRow": "+ 행 추가",
+    "onePerLineHint": " · 한 줄에 하나씩",
+    "empty": "콘텐츠 블록이 비어 있습니다."
+  },
+  "plugins": {
+    "status": {
+      "pending": "검토 대기 중",
+      "approved": "승인됨",
+      "rejected": "승인 안 됨",
+      "revoked": "철회됨"
+    },
+    "title": "플러그인",
+    "browse": "둘러보기",
+    "publish": "게시",
+    "browseIntro": "다른 사람들이 만든 플러그인으로, 각각 GitHub 저장소에서 가져와 검토를 거친 뒤 목록에 오릅니다. 설치한 플러그인의 요소는 플러그인 메뉴에 있습니다. <link>갤러리에서 실제로 확인하기</link>",
+    "search": "플러그인 검색",
+    "noneListed": "아직 등록된 커뮤니티 플러그인이 없습니다. GitHub 저장소에서 게시해 보세요.",
+    "noMatch": "일치하는 플러그인이 없습니다.",
+    "installs": {
+      "one": "설치 {count}회",
+      "other": "설치 {count}회"
+    },
+    "installed": "설치됨",
+    "install": "설치",
+    "publishIntro": "공개 GitHub 저장소에서 플러그인을 게시하세요. 다른 사람이 설치하기 전에 관리자가 버전마다 검토합니다. 플러그인이 처음이라면 <link>플러그인 템플릿</link>에서 시작하세요.",
+    "needs": "태그 시점에 저장소에 필요한 것",
+    "need1": "루트의 <code>parallax-plugin.json</code>, 그 <code>version</code>이 태그와 일치(태그 <code>v1.2.0</code> 또는 <code>1.2.0</code>)",
+    "need2": "<code>dist/</code>에 커밋된 빌드된 플러그인: <code>sandbox</code> 페이지는 독립된 HTML 파일 하나이며, 전체 최대 2 MB",
+    "need3": "<code>io.github.you.plugin</code> 같은 <code>id</code>, <code>license</code>, 그리고 <code>contributes.elementTypes</code> 아래의 요소 유형",
+    "need4": "<code>main</code> 없음: 커뮤니티 플러그인은 샌드박스 안에서만 실행됩니다",
+    "need5": "불러오거나 보내는 호스트마다 <code>permissions</code>에 <code>network:host</code>로 명시. 그 밖의 호스트에는 접근할 수 없습니다",
+    "repo": "GitHub 저장소",
+    "lookUp": "조회",
+    "noTags": "이 저장소에는 아직 버전 태그가 없습니다. 커밋에 <code>v1.0.0</code> 태그를 붙이고 다시 조회하세요.",
+    "version": "버전",
+    "importing": "가져오는 중…",
+    "importTag": "{tag} 가져오기",
+    "import": "가져오기",
+    "imported": "{name} {version}을(를) 가져왔습니다. 검토를 기다리는 중입니다.",
+    "yourImports": "내가 가져온 항목",
+    "noneYet": "아직 없습니다."
+  }
+}

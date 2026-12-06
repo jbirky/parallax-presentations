@@ -1,0 +1,28 @@
+{
+  "unlimited": "Unlimited presentations",
+  "max": {
+    "one": "Up to {count} presentation",
+    "other": "Up to {count} presentations"
+  },
+  "storage": "{size} storage",
+  "filesUpTo": "Files up to {size} each",
+  "percentOff": "{percent}% off",
+  "amountOff": "{amount} off",
+  "forMonths": {
+    "one": "{amount} for {count} month",
+    "other": "{amount} for {count} months"
+  },
+  "firstTime": "{amount} the first time",
+  "by": {
+    "month": "by the month",
+    "year": "by the year"
+  },
+  "per": {
+    "month": "{amount} a month",
+    "year": "{amount} a year"
+  },
+  "perSeat": {
+    "month": "{amount} a seat a month",
+    "year": "{amount} a seat a year"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "_review": [
+    "*"
+  ],
+  "unlimited": "プレゼンテーション無制限",
+  "max": {
+    "one": "最大 {count} 件のプレゼンテーション",
+    "other": "最大 {count} 件のプレゼンテーション"
+  },
+  "storage": "ストレージ {size}",
+  "filesUpTo": "ファイルは 1 つあたり {size} まで",
+  "percentOff": "{percent}% オフ",
+  "amountOff": "{amount} オフ",
+  "forMonths": {
+    "one": "{count} か月間 {amount}",
+    "other": "{count} か月間 {amount}"
+  },
+  "firstTime": "初回 {amount}",
+  "by": {
+    "month": "月払い",
+    "year": "年払い"
+  },
+  "per": {
+    "month": "月額 {amount}",
+    "year": "年額 {amount}"
+  },
+  "perSeat": {
+    "month": "1 シートあたり月額 {amount}",
+    "year": "1 シートあたり年額 {amount}"
+  }
+}

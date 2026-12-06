@@ -1,0 +1,115 @@
+{
+  "_review": [
+    "*"
+  ],
+  "title": "Teams",
+  "close": "Schließen",
+  "loading": "Wird geladen…",
+  "notForSale": "Teams sind noch nicht erhältlich.",
+  "cancel": "Abbrechen",
+  "continueToPayment": "Weiter zur Zahlung",
+  "roles": {
+    "owner": "Eigentümer",
+    "admin": "Admin",
+    "member": "Mitglied",
+    "viewer": "Betrachter"
+  },
+  "roleHints": {
+    "admin": "Lädt Leute ein und verwaltet das Team",
+    "member": "Belegt einen Platz",
+    "viewer": "Belegt keinen Platz"
+  },
+  "status": {
+    "past_due": "Die letzte Zahlung für dieses Team ist fehlgeschlagen. Alles funktioniert weiter, während sie erneut versucht wird.",
+    "lapsed": "Das Abonnement dieses Teams ist beendet."
+  },
+  "price": {
+    "billed": "Abrechnung",
+    "yearly": "Jährlich: {price}",
+    "monthly": "Monatlich: {price}",
+    "forSeats": "({price} für {seats})"
+  },
+  "create": {
+    "title": "Team erstellen",
+    "intro": "Ein Team teilt Präsentationen, Ordner und {plan}-Speicher. Eigentümer, Admins und Mitglieder belegen je einen Platz, Betrachter nicht. Du bezahlst auf der Seite von Stripe und kannst die Plätze später ändern.",
+    "name": "Name des Teams",
+    "namePlaceholder": "Exoplaneten-Labor",
+    "seats": "Plätze (mindestens {count})",
+    "opening": "Bezahlvorgang wird geöffnet…",
+    "button": "Team erstellen"
+  },
+  "billing": {
+    "title": "Abrechnung",
+    "seatsPaid": "Bezahlte Plätze",
+    "changeSeats": "Plätze ändern",
+    "manage": "Abrechnung verwalten",
+    "difference": "Stripe berechnet oder erstattet die Differenz für den Rest dieses Abrechnungszeitraums.",
+    "portalNote": "Rechnungen, Zahlungsmethode und Kündigung findest du auf der Abrechnungsseite von Stripe.",
+    "updatePayment": "Zahlungsmethode aktualisieren",
+    "seats": "Plätze",
+    "lapsed": "Bezahle das Team wieder, um seine Präsentationen zu bearbeiten.",
+    "notStripe": "Dieses Team wird nicht über Stripe bezahlt.",
+    "pay": "Für dieses Team bezahlen"
+  },
+  "invite": {
+    "role": "Rolle",
+    "roleOption": "{role}: {hint}",
+    "lasts": "Gültig für",
+    "days": {
+      "one": "{count} Tag",
+      "other": "{count} Tage"
+    },
+    "never": "Unbegrenzt",
+    "emailPlaceholder": "E-Mail der Person, um ihr den Link zu schicken",
+    "onlyEmailPlaceholder": "Nur für diese E-Mail (freiwillig)",
+    "emailLabel": "E-Mail-Adresse, an die die Einladung geht",
+    "onlyEmailLabel": "Nur für diese E-Mail-Adresse",
+    "send": "Einladung senden",
+    "make": "Link erstellen",
+    "newLink": "Neuer Einladungslink",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "emailed": "Einladung an {email} gesendet, mit diesem Link, der nur für diese Adresse funktioniert. Du kannst ihn auch jetzt kopieren; er wird nicht noch einmal angezeigt.",
+    "notEmailed": "Die Einladung wurde nicht per E-Mail gesendet: {error} ",
+    "copyFor": "Kopiere den Link jetzt und schick ihn an {email}: Er funktioniert nur für diese Adresse und wird nicht noch einmal angezeigt.",
+    "copyNow": "Kopiere ihn jetzt: Der Link wird nicht noch einmal angezeigt. Schick ihn an die Leute, die du einlädst."
+  },
+  "detail": {
+    "allTeams": "Alle Teams",
+    "teamName": "Name des Teams",
+    "rename": "Umbenennen",
+    "seatsUsed": "{used} von {seats} Plätzen belegt.",
+    "youAre": {
+      "owner": "Du bist Eigentümer.",
+      "admin": "Du bist Admin.",
+      "member": "Du bist Mitglied.",
+      "viewer": "Du bist Betrachter."
+    },
+    "seatRule": "Eigentümer, Admins und Mitglieder belegen je einen Platz, Betrachter nicht.",
+    "members": "Mitglieder",
+    "you": "{name} (du)",
+    "roleOf": "Rolle von {name}",
+    "handTo": "Das Team an {name} übergeben",
+    "handConfirm": "{team} an {name} übergeben? Die Person wird Eigentümer, und du wirst Admin.",
+    "remove": "{name} entfernen",
+    "removeConfirm": "{name} aus {team} entfernen?",
+    "invites": "Einladungslinks",
+    "invitesEmail": "Gib die E-Mail-Adresse einer Person ein, um ihr eine Einladung zu schicken: Der Link funktioniert dann nur für diese Adresse. Ohne E-Mail tritt jede angemeldete Person, die den Link öffnet, in seiner Rolle bei, bis er abläuft oder du ihn widerrufst.",
+    "invitesNoEmail": "Jede angemeldete Person, die einen Link öffnet, tritt in seiner Rolle bei, bis er abläuft oder du ihn widerrufst. Beschränke einen Link auf eine E-Mail-Adresse, damit er nur für eine Person gilt.",
+    "link": "{role}-Link …{hint}",
+    "onlyEmail": "nur {email}",
+    "anyone": "alle, die ihn haben",
+    "neverExpires": "läuft nie ab",
+    "expires": "läuft am {date} ab",
+    "revoke": "Widerrufen",
+    "leave": "Team verlassen",
+    "leaveConfirm": "{team} verlassen? Um zurückzukommen, brauchst du eine neue Einladung."
+  },
+  "list": {
+    "people": {
+      "one": "{count} Person",
+      "other": "{count} Personen"
+    },
+    "none": "Du bist in keinem Team. Um einem beizutreten, öffne einen Einladungslink von seinem Eigentümer oder einem Admin."
+  }
+}

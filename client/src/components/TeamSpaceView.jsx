@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 import { useCallback, useEffect, useState } from 'react'
 import { Users } from 'lucide-react'
 import { api } from '../utils/api'
 import { formatSize } from '../utils/plans'
 import DeckBrowser from './DeckBrowser'
+import { useT } from '../i18n'
 
 const small = { padding: '5px 10px', fontSize: 12 }
 
@@ -16,6 +17,7 @@ const small = { padding: '5px 10px', fontSize: 12 }
 // onNew(folderId) starts a new presentation there; onManage opens the team's
 // members. A change to reloadKey loads the team again.
 export default function TeamSpaceView({ team, folder, onFolder, view = 'tiles', onView, renderCard, renderActions, renderThumb, onOpenDeck, onNew, onManage, reloadKey = 0 }) {
+  const t = useT()
   const [space, setSpace] = useState(null)
   const [error, setError] = useState('')
 
@@ -37,7 +39,7 @@ export default function TeamSpaceView({ team, folder, onFolder, view = 'tiles', 
   if (!space) {
     return error
       ? <p role="alert" style={{ color: 'var(--danger)', fontSize: 13 }}>{error}</p>
-      : <div style={{ color: 'var(--text-muted)', textAlign: 'center', padding: 40 }}>Loading...</div>
+      : <div style={{ color: 'var(--text-muted)', textAlign: 'center', padding: 40 }}>{t('home.common.loading')}</div>
   }
 
   const { canCreate, role, status } = space.team
@@ -47,7 +49,7 @@ export default function TeamSpaceView({ team, folder, onFolder, view = 'tiles', 
     <div>
       {status === 'lapsed' && (
         <p role="status" style={{ fontSize: 13, color: 'var(--text-secondary)', margin: '0 0 12px' }}>
-          This team’s subscription has ended, so its presentations can be opened and presented but not changed.
+          {t('home.team.lapsed')}
         </p>
       )}
       <DeckBrowser
@@ -65,15 +67,17 @@ export default function TeamSpaceView({ team, folder, onFolder, view = 'tiles', 
         renderThumb={renderThumb}
         onOpenDeck={onOpenDeck}
         onNew={canCreate ? onNew : null}
-        ownerColumn={{ label: 'Made by', value: p => p.creatorName || '' }}
-        emptyTitle="No team presentations yet"
-        emptyText={canCreate ? 'Make one here, or move one of yours in from its card.' : null}
+        ownerColumn={{ label: t('home.team.madeBy'), value: p => p.creatorName || '' }}
+        emptyTitle={t('home.team.empty')}
+        emptyText={canCreate ? t('home.team.emptyText') : null}
         headerExtra={<>
           <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
-            {formatSize(space.storage.used)}{space.storage.limit ? ` of ${formatSize(space.storage.limit)}` : ''} used
-            {role === 'viewer' && ' · You’re a viewer: you can open and present these, but not change them'}
+            {space.storage.limit
+              ? t('home.team.usedOf', { used: formatSize(space.storage.used), limit: formatSize(space.storage.limit) })
+              : t('home.team.used', { used: formatSize(space.storage.used) })}
+            {role === 'viewer' && t('home.team.viewer')}
           </span>
-          {onManage && <button type="button" className="btn btn-ghost" onClick={onManage} style={small}><Users size={13} /> Members</button>}
+          {onManage && <button type="button" className="btn btn-ghost" onClick={onManage} style={small}><Users size={13} /> {t('home.team.members')}</button>}
         </>}
       />
     </div>

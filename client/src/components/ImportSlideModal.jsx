@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 import { slidePalette } from '../utils/themes'
 import { isEmptyPlaceholder } from '../utils/placeholders'
@@ -10,6 +10,7 @@ import { shapeSvgString } from '../utils/shapeUtils'
 import { safeHtml } from '../utils/safeHtml'
 import { pointsToPath } from '../utils/drawingUtils'
 import { DEFAULT_DECK_FONT } from '../utils/deckFont'
+import { useI18n } from '../i18n'
 
 const THUMB_W = 160
 
@@ -83,6 +84,7 @@ function MiniThumbnail({ slide, slideW = 960, slideH = 540, theme }) {
 
 // onBeamer: opens the Beamer import instead (BeamerImportModal)
 export default function ImportSlideModal({ currentPresentationId, onImport, onBeamer, onClose }) {
+  const { t, locale } = useI18n()
   const [presentations, setPresentations] = useState([])
   const [loading, setLoading] = useState(true)
   const [selectedPresentation, setSelectedPresentation] = useState(null)
@@ -147,12 +149,12 @@ export default function ImportSlideModal({ currentPresentationId, onImport, onBe
             </button>
           )}
           <h2 style={{ margin: 0 }}>
-            {selectedPresentation ? selectedPresentation.title : 'Import Slides'}
+            {selectedPresentation ? selectedPresentation.title : t('dialogs.importSlide.title')}
           </h2>
           {selectedPresentation && !loadingSlides && slides.length > 0 && (
             <button onClick={selectAll}
               style={{ marginLeft: 'auto', background: 'none', border: '1px solid var(--border)', borderRadius: 4, color: 'var(--text-muted)', cursor: 'pointer', padding: '3px 8px', fontSize: 11 }}>
-              {selected.size === slides.length ? 'Deselect All' : 'Select All'}
+              {selected.size === slides.length ? t('dialogs.importSlide.deselectAll') : t('dialogs.importSlide.selectAll')}
             </button>
           )}
         </div>
@@ -166,17 +168,17 @@ export default function ImportSlideModal({ currentPresentationId, onImport, onBe
             >
               <FileCode size={18} style={{ color: 'var(--accent)', flexShrink: 0 }} />
               <div>
-                <div style={{ fontSize: 13, color: 'var(--text-primary)', fontWeight: 500 }}>From LaTeX Beamer</div>
-                <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2 }}>Type or paste frames, or drop a .tex or a project’s .zip</div>
+                <div style={{ fontSize: 13, color: 'var(--text-primary)', fontWeight: 500 }}>{t('dialogs.importSlide.beamer')}</div>
+                <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2 }}>{t('dialogs.importSlide.beamerHint')}</div>
               </div>
               <ArrowLeft size={14} style={{ transform: 'rotate(180deg)', color: 'var(--text-muted)', marginLeft: 'auto' }} />
             </button>
           )}
           {!selectedPresentation ? (
             loading ? (
-              <div style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 40 }}>Loading presentations...</div>
+              <div style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 40 }}>{t('dialogs.importSlide.loadingDecks')}</div>
             ) : presentations.length === 0 ? (
-              <div style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 40 }}>No other presentations found</div>
+              <div style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 40 }}>{t('dialogs.importSlide.noDecks')}</div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                 {presentations.map(pres => (
@@ -186,10 +188,10 @@ export default function ImportSlideModal({ currentPresentationId, onImport, onBe
                     onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.background = 'var(--bg-card)' }}
                   >
                     <div>
-                      <div style={{ fontSize: 13, color: '#e0e0e0', fontWeight: 500 }}>{pres.title || 'Untitled'}</div>
+                      <div style={{ fontSize: 13, color: '#e0e0e0', fontWeight: 500 }}>{pres.title || t('dialogs.importSlide.untitled')}</div>
                       <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2 }}>
-                        {pres.slideCount} slide{pres.slideCount !== 1 ? 's' : ''}
-                        {pres.updatedAt && <> · {new Date(pres.updatedAt).toLocaleDateString()}</>}
+                        {t('dialogs.importSlide.slideCount', { count: pres.slideCount })}
+                        {pres.updatedAt && <> · {new Date(pres.updatedAt).toLocaleDateString(locale)}</>}
                       </div>
                     </div>
                     <ArrowLeft size={14} style={{ transform: 'rotate(180deg)', color: 'var(--text-muted)' }} />
@@ -198,9 +200,9 @@ export default function ImportSlideModal({ currentPresentationId, onImport, onBe
               </div>
             )
           ) : loadingSlides ? (
-            <div style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 40 }}>Loading slides...</div>
+            <div style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 40 }}>{t('dialogs.importSlide.loadingSlides')}</div>
           ) : slides.length === 0 ? (
-            <div style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 40 }}>No slides in this presentation</div>
+            <div style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 40 }}>{t('dialogs.importSlide.noSlides')}</div>
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 10 }}>
               {slides.map((slide, index) => {
@@ -221,7 +223,7 @@ export default function ImportSlideModal({ currentPresentationId, onImport, onBe
                     )}
                     <MiniThumbnail slide={slide} slideW={slideW} slideH={slideH} theme={sourceTheme} />
                     <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 4, textAlign: 'center' }}>
-                      Slide {index + 1}
+                      {t('dialogs.importSlide.slide', { n: index + 1 })}
                     </div>
                   </div>
                 )
@@ -231,11 +233,11 @@ export default function ImportSlideModal({ currentPresentationId, onImport, onBe
         </div>
 
         <div className="modal-footer" style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 16, paddingTop: 12, borderTop: '1px solid var(--border)' }}>
-          <button className="btn btn-secondary" onClick={onClose}>Cancel</button>
+          <button className="btn btn-secondary" onClick={onClose}>{t('common.cancel')}</button>
           {selectedPresentation && selected.size > 0 && (
             <button className="btn btn-primary" onClick={handleImport}
               style={{ background: 'var(--accent)', color: 'white', border: 'none', borderRadius: 6, padding: '6px 16px', cursor: 'pointer', fontWeight: 500 }}>
-              Import {selected.size} Slide{selected.size !== 1 ? 's' : ''}
+              {t('dialogs.importSlide.import', { count: selected.size })}
             </button>
           )}
         </div>

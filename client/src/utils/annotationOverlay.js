@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The drawing layer of the editor's Present window: a pen toolbar, ink kept in
 // an SVG inside each slide (in slide coordinates, so it scales and moves with
@@ -9,8 +9,10 @@
 // must use nothing from outside its own body. The data it edits is described
 // in utils/annotations.js.
 //
-// config: { set, slideW, slideH, message, origin }: origin is the editor's,
-// which the page around the deck has (relayAnnotations)
+// config: { set, slideW, slideH, message, origin, words }: origin is the
+// editor's, which the page around the deck has (relayAnnotations); words, what
+// the toolbar says in the viewer's language (viewer.json's annotate.*),
+// English for any not given
 
 export function installAnnotations(config) {
   const NS = 'http://www.w3.org/2000/svg'
@@ -18,8 +20,18 @@ export function installAnnotations(config) {
   const set = config.set
   set.slides = set.slides || {}
   set.boards = set.boards || []
+  const T = Object.assign({
+    toolbar: 'Annotate', toggle: 'Annotate (D)', pen: 'Pen', highlighter: 'Highlighter', eraser: 'Eraser (E)', laser: 'Laser pointer',
+    red: 'Red', orange: 'Orange', green: 'Green', blue: 'Blue', purple: 'Purple', white: 'White', black: 'Black',
+    thin: 'Thin', medium: 'Medium', thick: 'Thick', undo: 'Undo (Ctrl+Z)', clear: 'Clear slide', clearConfirm: 'Clear the ink on this slide?',
+    newBoard: 'New board after this slide', board: 'Board', deleteBoard: 'Delete this board', deleteBoardConfirm: 'Delete this board and its ink?',
+    stop: 'Stop annotating (Esc)', done: 'Done', saving: 'Saving…', saved: 'Saved',
+    keptLocally: 'Kept on this device. It saves when you next open the presentation.',
+  }, config.words || {})
   const COLORS = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#ffffff', '#111827']
+  const COLOR_NAMES = ['red', 'orange', 'green', 'blue', 'purple', 'white', 'black']
   const SIZES = [3, 6, 12]
+  const SIZE_NAMES = ['thin', 'medium', 'thick']
   const ERASE_RADIUS = 10
 
   let tool = null // 'pen' | 'highlighter' | 'eraser' | 'laser' | null
@@ -152,7 +164,7 @@ export function installAnnotations(config) {
   function clearPage() {
     const section = currentPage()
     const paths = section && pathsOf(section)
-    if (!paths || !paths.length || !confirm('Clear the ink on this slide?')) return
+    if (!paths || !paths.length || !confirm(T.clearConfirm)) return
     pushUndo(section, { type: 'clear', paths: paths.splice(0) })
     render(section)
     scheduleSave()
@@ -185,7 +197,7 @@ export function installAnnotations(config) {
   function deleteBoard() {
     const section = currentPage()
     const board = boardOf(section)
-    if (!board || (board.paths.length && !confirm('Delete this board and its ink?'))) return
+    if (!board || (board.paths.length && !confirm(T.deleteBoardConfirm))) return
     set.boards = set.boards.filter(b => b !== board)
     for (const b of set.boards) if (b.afterId === board.id) b.afterId = board.afterId
     Reveal.prev()
@@ -209,7 +221,7 @@ export function installAnnotations(config) {
   // copy on this device and sends it on (relayAnnotations), and says how that went
   const hasInk = () => Object.values(set.slides).some(s => s.paths.length) || set.boards.length > 0
   function scheduleSave() {
-    status('Saving…')
+    status(T.saving)
     flush()
   }
   function flush() {
@@ -222,7 +234,7 @@ export function installAnnotations(config) {
   }
   window.addEventListener('message', e => {
     if (e.source !== window.parent || e.data?.type !== `${config.message}:status`) return
-    status(e.data.saved ? 'Saved' : 'Kept on this device. It saves when you next open the presentation.')
+    status(e.data.saved ? T.saved : T.keptLocally)
   })
 
   // ── Input ────────────────────────────────────────────────────────────────
@@ -359,7 +371,9 @@ export function installAnnotations(config) {
   const bar = document.createElement('div')
   bar.className = 'pp-bar'
   bar.setAttribute('role', 'toolbar')
-  bar.setAttribute('aria-label', 'Annotate')
+  bar.setAttribute('aria-label', T.toolbar)
+  // In the viewer's language, which may not be the slides'
+  if (config.lang) bar.setAttribute('lang', config.lang)
   const button = (label, content, onClick, extra = '') => {
     const b = document.createElement('button')
     b.type = 'button'
@@ -370,40 +384,42 @@ export function installAnnotations(config) {
     b.addEventListener('click', e => { e.stopPropagation(); onClick(b) })
     return b
   }
+  // Words set as HTML (a button's content)
+  const esc = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   const sep = () => Object.assign(document.createElement('span'), { className: 'pp-sep' })
   const toolButtons = {}
   const swatchButtons = [], sizeButtons = []
 
-  const toggle = button('Annotate (D)', '&#9998;', () => setTool(tool ? null : 'pen'), 'pp-toggle')
+  const toggle = button(T.toggle, '&#9998;', () => setTool(tool ? null : 'pen'), 'pp-toggle')
   bar.append(toggle)
-  for (const [name, label, icon] of [['pen', 'Pen', '&#9998;'], ['highlighter', 'Highlighter', '&#9646;'], ['eraser', 'Eraser (E)', '&#9003;'], ['laser', 'Laser pointer', '&#9673;']]) {
+  for (const [name, label, icon] of [['pen', T.pen, '&#9998;'], ['highlighter', T.highlighter, '&#9646;'], ['eraser', T.eraser, '&#9003;'], ['laser', T.laser, '&#9673;']]) {
     toolButtons[name] = button(label, icon, () => setTool(name))
     bar.append(toolButtons[name])
   }
   bar.append(sep())
-  for (const c of COLORS) {
-    const b = button(`Color ${c}`, `<span class="pp-swatch" style="background:${c}"></span>`, () => { color = c; if (tool !== 'highlighter') setTool('pen'); refresh() })
+  for (const [i, c] of COLORS.entries()) {
+    const b = button(T[COLOR_NAMES[i]], `<span class="pp-swatch" style="background:${c}"></span>`, () => { color = c; if (tool !== 'highlighter') setTool('pen'); refresh() })
     b.dataset.color = c
     swatchButtons.push(b)
     bar.append(b)
   }
   bar.append(sep())
-  for (const s of SIZES) {
-    const b = button(`Width ${s}`, `<span class="pp-dot" style="width:${s + 3}px;height:${s + 3}px"></span>`, () => { size = s; refresh() })
+  for (const [i, s] of SIZES.entries()) {
+    const b = button(T[SIZE_NAMES[i]], `<span class="pp-dot" style="width:${s + 3}px;height:${s + 3}px"></span>`, () => { size = s; refresh() })
     b.dataset.size = s
     sizeButtons.push(b)
     bar.append(b)
   }
   bar.append(sep())
-  bar.append(button('Undo (Ctrl+Z)', '&#8630;', undo))
-  bar.append(button('Clear slide', '&#128465;', clearPage))
+  bar.append(button(T.undo, '&#8630;', undo))
+  bar.append(button(T.clear, '&#128465;', clearPage))
   bar.append(sep())
-  bar.append(button('New board after this slide', '&#65291; Board', addBoard))
-  bar.append(button('Delete this board', '&#10005; Board', deleteBoard, 'pp-board-only'))
+  bar.append(button(T.newBoard, '&#65291; ' + esc(T.board), addBoard))
+  bar.append(button(T.deleteBoard, '&#10005; ' + esc(T.board), deleteBoard, 'pp-board-only'))
   const statusEl = Object.assign(document.createElement('span'), { className: 'pp-status' })
   statusEl.setAttribute('aria-live', 'polite')
   bar.append(statusEl)
-  bar.append(button('Stop annotating (Esc)', 'Done', () => setTool(null)))
+  bar.append(button(T.stop, esc(T.done), () => setTool(null)))
   // Clicks on the toolbar aren't strokes or slide changes
   for (const type of ['pointerdown', 'touchstart', 'mousedown']) bar.addEventListener(type, e => e.stopPropagation())
   document.body.appendChild(bar)

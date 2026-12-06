@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Promotions, for /admin › Plans › Promotions:
 // - Plans given for a set time: users.plan and users.plan_expires_at (the

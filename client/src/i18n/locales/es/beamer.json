@@ -1,0 +1,123 @@
+{
+  "_review": [
+    "*"
+  ],
+  "titleInsert": "Diapositivas desde LaTeX Beamer",
+  "titleNew": "Nueva presentación desde LaTeX Beamer",
+  "intro": "Los frames se convierten en diapositivas editables: texto, matemáticas, listas, figuras, tablas, pasos y notas.",
+  "help": "Cómo se importa Beamer",
+  "close": "Cerrar",
+  "defaultTitle": "Charla de Beamer",
+  "thumb": {
+    "latexTable": "Tabla de LaTeX",
+    "stepByStep": "Se muestra paso a paso",
+    "steps": {
+      "one": "{count} paso",
+      "other": "{count} pasos"
+    }
+  },
+  "errors": {
+    "source": "No se pudo leer este código: {error}",
+    "files": "No se pudieron leer esos archivos: {error}",
+    "upload": "Una figura no se subió",
+    "generic": "Algo salió mal",
+    "layout": "No se pudieron maquetar las diapositivas: {error}"
+  },
+  "busy": {
+    "uploading": "Subiendo figuras ({n} de {total})…",
+    "making": "Creando la presentación…",
+    "adding": "Agregando las diapositivas…",
+    "readingFigures": "Leyendo las figuras…"
+  },
+  "files": {
+    "drop": "Suelta aquí un <code>.tex</code>, el <code>.zip</code> de un proyecto (tal como lo descarga Overleaf), archivos <code>.bib</code> o figuras.",
+    "figures": {
+      "one": "{count} figura",
+      "other": "{count} figuras"
+    },
+    "choose": "Elegir archivos"
+  },
+  "source": {
+    "label": "Código Beamer",
+    "placeholder": "Escribe o pega código Beamer: un documento entero o solo algunos frames.",
+    "example": "Empezar con un ejemplo"
+  },
+  "options": {
+    "look": "Aspecto",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "steps": "Pasos",
+    "stepsTitle": "\\pause y overlays como <2->",
+    "buildUp": "Construir cada diapositiva",
+    "slidePerStep": "Una diapositiva por paso",
+    "finalOnly": "Solo el último paso",
+    "size": "Tamaño",
+    "asSource": "Como el original",
+    "asSourceRatio": "Como el original ({ratio})",
+    "selectAll": "Seleccionar todo",
+    "selectNone": "No seleccionar nada"
+  },
+  "notes": {
+    "title": "Notas",
+    "missingCount": {
+      "one": "{count} figura no encontrada",
+      "other": "{count} figuras no encontradas"
+    },
+    "unlinkedCount": {
+      "one": "{count} cita sin entrada",
+      "other": "{count} citas sin entrada"
+    },
+    "crowdedCount": {
+      "one": "{count} frame saturado",
+      "other": "{count} frames saturados"
+    },
+    "warningCount": {
+      "one": "{count} nota",
+      "other": "{count} notas"
+    },
+    "missing": "No encontradas: {list}. Suelta aquí las figuras o el .zip del proyecto; hasta entonces se muestran como recuadros.",
+    "unreadable": "No se pueden mostrar: {list}.",
+    "unreadableEps": "No se pueden mostrar: {list} (las figuras EPS deben convertirse primero a PDF o PNG).",
+    "unlinked": "Las citas cuyas claves no están en ningún .bib aparecen como [key]. Suelta el archivo .bib para vincularlas a la bibliografía.",
+    "crowded": {
+      "one": "El frame {list} aún se desborda después de reducirlo; revísalo tras importar.",
+      "other": "Los frames {list} aún se desbordan después de reducirlos; revísalos tras importar."
+    },
+    "frames": {
+      "one": "(frame {list})",
+      "other": "(frames {list})"
+    }
+  },
+  "preview": {
+    "empty1": "Las diapositivas aparecen aquí mientras escribes.",
+    "empty2": "Cada frame se convierte en una diapositiva, o en una por paso si lo eliges.",
+    "noFrames": "Aún no hay frames: los frames son <code>{code}</code>.",
+    "titlePage": "Portada",
+    "untitled": "Sin título",
+    "slides": {
+      "one": "{count} diapositiva",
+      "other": "{count} diapositivas"
+    }
+  },
+  "footer": {
+    "frames": {
+      "one": "{chosen} de {count} frame",
+      "other": "{chosen} de {count} frames"
+    },
+    "slides": {
+      "one": "{count} diapositiva",
+      "other": "{count} diapositivas"
+    },
+    "references": {
+      "one": "{count} referencia en el .bib",
+      "other": "{count} referencias en el .bib"
+    },
+    "cancel": "Cancelar",
+    "create": "Crear presentación",
+    "addNone": "Agregar diapositivas",
+    "add": {
+      "one": "Agregar {count} diapositiva",
+      "other": "Agregar {count} diapositivas"
+    }
+  }
+}

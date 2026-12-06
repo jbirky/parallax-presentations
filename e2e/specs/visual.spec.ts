@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Visual regression: a screenshot of every fixture slide, with animations
 // off and the fonts loaded. Baselines live in e2e/__screenshots__/<project>/

@@ -1,0 +1,91 @@
+{
+  "_review": ["*"],
+  "askNewLink": "Vraag de afzender om een nieuwe link.",
+  "toPresentations": "Naar je presentaties",
+  "openingInvitation": "Uitnodiging openen…",
+  "notNow": "Niet nu",
+  "teamJoin": {
+    "already": {
+      "owner": "Je zit al in {team}, als eigenaar.",
+      "admin": "Je zit al in {team}, als beheerder.",
+      "member": "Je zit al in {team}, als lid.",
+      "viewer": "Je zit al in {team}, als kijker."
+    },
+    "openTeam": "Team openen",
+    "invitedBy": {
+      "owner": "{name} nodigt je uit voor {team} als eigenaar",
+      "admin": "{name} nodigt je uit voor {team} als beheerder",
+      "member": "{name} nodigt je uit voor {team} als lid",
+      "viewer": "{name} nodigt je uit voor {team} als kijker"
+    },
+    "invited": {
+      "owner": "Je bent uitgenodigd voor {team} als eigenaar",
+      "admin": "Je bent uitgenodigd voor {team} als beheerder",
+      "member": "Je bent uitgenodigd voor {team} als lid",
+      "viewer": "Je bent uitgenodigd voor {team} als kijker"
+    },
+    "seatsFull": "Alle plaatsen in {team} zijn bezet. Vraag de eigenaar een plaats toe te voegen en open deze link dan opnieuw.",
+    "roleNotes": {
+      "admin": "Als beheerder kun je mensen uitnodigen en hun rollen wijzigen.",
+      "member": "Je neemt een van de plaatsen van het team in.",
+      "viewer": "Kijkers nemen geen plaats van het team in."
+    },
+    "joining": "Deelnemen…",
+    "join": "Lid worden"
+  },
+  "invite": {
+    "alreadyEdit": "Je kunt “{title}” al bewerken",
+    "invitedEdit": "{name} nodigt je uit om “{title}” te bewerken",
+    "untitled": "Naamloos",
+    "canChange": "Je kunt de presentatie wijzigen en er bestanden naar uploaden, en hij verschijnt op je dashboard onder Gedeeld met jou.",
+    "welcomeMonth": "Welkom bij Parallax: accepteer en je krijgt een maand Pro gratis.",
+    "welcomeDays": "Welkom bij Parallax: accepteer en je krijgt {count} dagen Pro gratis.",
+    "opening": "Openen…",
+    "open": "Presentatie openen",
+    "accept": "Accepteren en openen"
+  },
+  "consent": {
+    "notHere": "Deze pagina opent wanneer een AI-app vraagt om in te loggen bij Parallax.",
+    "anApp": "Een AI-app",
+    "wants": "{name} wil je Parallax-account gebruiken",
+    "from": "Van <b>{host}</b>",
+    "unverifiedHost": "Parallax kan niet bevestigen wie deze app heeft gemaakt: hij stuurt je terug naar <b>{host}</b>. Sta hem alleen toe als je hem zojuist zelf hebt gekoppeld.",
+    "unverified": "Parallax kan niet bevestigen wie deze app heeft gemaakt. Sta hem alleen toe als je hem zojuist zelf hebt gekoppeld.",
+    "signedInAs": "Ingelogd als <b>{who}</b>",
+    "ableTo": "De app kan dan:",
+    "presentations": "Je presentaties weergeven, nieuwe maken en de presentaties die je kunt bewerken wijzigen, net als jij",
+    "scopes": {
+      "profile": "Je naam en foto zien",
+      "email": "Je e-mailadres zien",
+      "offline_access": "Gekoppeld blijven tot je dit uitzet, onder AI-toegang"
+    },
+    "undo": "Voor elke sessie wordt een versie opgeslagen, zodat je de wijzigingen ongedaan kunt maken via Geschiedenis. Zet het op elk moment uit in Parallax, onder AI-toegang.",
+    "goingBack": "Teruggaan…",
+    "deny": "Weigeren",
+    "allowing": "Toestaan…",
+    "allow": "Toestaan"
+  },
+  "templateUse": {
+    "gone": "Dat sjabloon is niet meer beschikbaar.",
+    "loadFailed": "De sjablonen konden niet worden geladen. Probeer het zo opnieuw.",
+    "seeTemplates": "Sjablonen bekijken",
+    "opening": "Sjabloon openen…",
+    "title": "Een presentatie beginnen met “{title}”",
+    "copyNote": "Er komt een kopie bij je presentaties, die je zelf kunt aanpassen. Het sjabloon blijft zoals het is.",
+    "making": "Je kopie maken…",
+    "make": "Mijn kopie maken"
+  },
+  "guest": {
+    "loading": "Laden…",
+    "unavailable": "De gastmodus is nu niet beschikbaar. Log in om de editor te gebruiken.",
+    "signIn": "Inloggen",
+    "ended": "Deze gastsessie is beëindigd en de presentatie en uploads zijn verwijderd.",
+    "startNew": "Nieuwe gastsessie starten",
+    "tryAgain": "Opnieuw proberen",
+    "verifyFailed": "Verificatie mislukt. Laad de pagina opnieuw en probeer het nog eens.",
+    "title": "Probeer de editor als gast",
+    "intro": "Geen account nodig. Je presentatie en uploads worden verwijderd wanneer je dit tabblad sluit, of na {hours} uur zonder activiteit. Gebruik {path} voordat je weggaat om je werk te bewaren.",
+    "opening": "Openen…",
+    "open": "Editor openen"
+  }
+}

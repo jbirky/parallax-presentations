@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Slides as JPEGs, drawn in a headless Chromium. The Docker image has
 // Alpine's chromium-headless-shell; PARALLAX_CHROMIUM points elsewhere. One

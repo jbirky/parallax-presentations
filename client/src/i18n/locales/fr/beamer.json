@@ -1,0 +1,123 @@
+{
+  "_review": [
+    "*"
+  ],
+  "titleInsert": "Diapositives depuis LaTeX Beamer",
+  "titleNew": "Nouvelle présentation depuis LaTeX Beamer",
+  "intro": "Les frames deviennent des diapositives modifiables : texte, maths, listes, figures, tableaux, étapes et notes.",
+  "help": "Comment Beamer est converti",
+  "close": "Fermer",
+  "defaultTitle": "Exposé Beamer",
+  "thumb": {
+    "latexTable": "Tableau LaTeX",
+    "stepByStep": "Affiché étape par étape",
+    "steps": {
+      "one": "{count} étape",
+      "other": "{count} étapes"
+    }
+  },
+  "errors": {
+    "source": "Impossible de lire ce source : {error}",
+    "files": "Impossible de lire ces fichiers : {error}",
+    "upload": "Une figure n’a pas pu être importée",
+    "generic": "Une erreur s’est produite",
+    "layout": "Impossible de mettre en page les diapositives : {error}"
+  },
+  "busy": {
+    "uploading": "Import des figures ({n} sur {total})…",
+    "making": "Création de la présentation…",
+    "adding": "Ajout des diapositives…",
+    "readingFigures": "Lecture des figures…"
+  },
+  "files": {
+    "drop": "Déposez ici un <code>.tex</code>, un <code>.zip</code> de projet (tel qu’Overleaf le télécharge), des fichiers <code>.bib</code> ou des figures.",
+    "figures": {
+      "one": "{count} figure",
+      "other": "{count} figures"
+    },
+    "choose": "Choisir des fichiers"
+  },
+  "source": {
+    "label": "Source Beamer",
+    "placeholder": "Saisissez ou collez un source Beamer : un document entier, ou seulement quelques frames.",
+    "example": "Partir d’un exemple"
+  },
+  "options": {
+    "look": "Apparence",
+    "light": "Clair",
+    "dark": "Sombre",
+    "steps": "Étapes",
+    "stepsTitle": "\\pause et les overlays comme <2->",
+    "buildUp": "Construire chaque diapositive",
+    "slidePerStep": "Une diapositive par étape",
+    "finalOnly": "Dernière étape seulement",
+    "size": "Format",
+    "asSource": "Comme le source",
+    "asSourceRatio": "Comme le source ({ratio})",
+    "selectAll": "Tout sélectionner",
+    "selectNone": "Tout désélectionner"
+  },
+  "notes": {
+    "title": "Notes",
+    "missingCount": {
+      "one": "{count} figure introuvable",
+      "other": "{count} figures introuvables"
+    },
+    "unlinkedCount": {
+      "one": "{count} citation sans entrée",
+      "other": "{count} citations sans entrée"
+    },
+    "crowdedCount": {
+      "one": "{count} frame surchargée",
+      "other": "{count} frames surchargées"
+    },
+    "warningCount": {
+      "one": "{count} remarque",
+      "other": "{count} remarques"
+    },
+    "missing": "Introuvables : {list}. Déposez les figures ici, ou le .zip du projet ; d’ici là, elles apparaissent sous forme de cadres.",
+    "unreadable": "Impossible à afficher : {list}.",
+    "unreadableEps": "Impossible à afficher : {list} (les figures EPS doivent d’abord être converties en PDF ou PNG).",
+    "unlinked": "Les citations dont les clés ne figurent dans aucun .bib fourni s’affichent sous la forme [key]. Déposez le fichier .bib pour les relier à la bibliographie.",
+    "crowded": {
+      "one": "La frame {list} déborde encore après réduction ; vérifiez-la après l’import.",
+      "other": "Les frames {list} débordent encore après réduction ; vérifiez-les après l’import."
+    },
+    "frames": {
+      "one": "(frame {list})",
+      "other": "(frames {list})"
+    }
+  },
+  "preview": {
+    "empty1": "Les diapositives s’affichent ici pendant que vous tapez.",
+    "empty2": "Chaque frame devient une diapositive, ou une diapositive par étape si vous le choisissez.",
+    "noFrames": "Pas encore de frames : les frames s’écrivent <code>{code}</code>.",
+    "titlePage": "Page de titre",
+    "untitled": "Sans titre",
+    "slides": {
+      "one": "{count} diapositive",
+      "other": "{count} diapositives"
+    }
+  },
+  "footer": {
+    "frames": {
+      "one": "{chosen} frame sur {count}",
+      "other": "{chosen} frames sur {count}"
+    },
+    "slides": {
+      "one": "{count} diapositive",
+      "other": "{count} diapositives"
+    },
+    "references": {
+      "one": "{count} référence dans le .bib",
+      "other": "{count} références dans le .bib"
+    },
+    "cancel": "Annuler",
+    "create": "Créer la présentation",
+    "addNone": "Ajouter des diapositives",
+    "add": {
+      "one": "Ajouter {count} diapositive",
+      "other": "Ajouter {count} diapositives"
+    }
+  }
+}

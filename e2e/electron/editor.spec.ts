@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The desktop app's own round trip: a presentation made, kept and found
 // again after a relaunch; presented in a window of its own; and downloaded
@@ -48,7 +48,10 @@ test('presents in a window of its own, and keys change slides', async ({ app, wi
   const deck = shown.frameLocator('iframe').first()
   await expect(deck.locator('.reveal .slides section[data-slide-id]')).toHaveCount(3, { timeout: 20_000 })
   const past = () => deck.locator('.reveal .slides > section.past').count()
+  // A key at a time, each once the slide has moved: on Windows a second key
+  // sent straight after the first was lost while the deck took the first
   await deck.locator('body').press('ArrowRight')
+  await expect.poll(past).toBe(1)
   await deck.locator('body').press('ArrowRight')
   await expect.poll(past).toBe(2)
 })

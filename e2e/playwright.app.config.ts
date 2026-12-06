@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Browser tests of the app itself (cross-platform testing, phase 3): the
 // editor with a faked API, and share links, live sessions and co-editing

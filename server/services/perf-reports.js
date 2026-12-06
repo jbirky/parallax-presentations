@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The nightly performance run's reports (e2e/perf/report.mjs --summary),
 // which nightly.sh sends with PERF_REPORT_TOKEN, for /admin's Performance

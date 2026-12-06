@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Speaker notes, in a strip under the slide as in PowerPoint, Keynote and
 // Google Slides. Without notes it's one line to click; with them, drag its
@@ -7,6 +7,7 @@
 // Its height is kept in this browser.
 
 import { useState, useRef, useEffect } from 'react'
+import { useT } from '../i18n'
 
 const HEIGHT_KEY = 'parallax-notes-height'
 const MIN = 56
@@ -18,6 +19,7 @@ function storedHeight() {
 }
 
 export default function NotesStrip({ notes = '', onChange, slideNumber, focusRequest = 0 }) {
+  const t = useT()
   const [height, setHeight] = useState(storedHeight)
   const [writing, setWriting] = useState(false)
   const textRef = useRef(null)
@@ -51,7 +53,7 @@ export default function NotesStrip({ notes = '', onChange, slideNumber, focusReq
   if (!open) {
     return (
       <button type="button" className="notes-strip notes-strip-empty" onClick={() => setWriting(true)}>
-        Click to add speaker notes
+        {t('panels.notes.clickToAdd')}
       </button>
     )
   }
@@ -62,7 +64,7 @@ export default function NotesStrip({ notes = '', onChange, slideNumber, focusReq
         className="notes-strip-resize"
         role="separator"
         aria-orientation="horizontal"
-        aria-label="Resize speaker notes"
+        aria-label={t('panels.notes.resize')}
         aria-valuenow={height}
         aria-valuemin={MIN}
         aria-valuemax={maxHeight()}
@@ -76,12 +78,12 @@ export default function NotesStrip({ notes = '', onChange, slideNumber, focusReq
       <textarea
         ref={textRef}
         className="notes-strip-text"
-        aria-label={`Speaker notes for slide ${slideNumber}`}
+        aria-label={t('panels.notes.forSlide', { n: slideNumber })}
         value={notes}
         onChange={e => onChange(e.target.value)}
         onFocus={() => setWriting(true)}
         onBlur={() => setWriting(false)}
-        placeholder="Speaker notes: only you see them, in presenter mode"
+        placeholder={t('panels.notes.placeholder')}
         spellCheck
       />
     </div>

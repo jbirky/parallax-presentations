@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The deck viewer: an MCP App (io.modelcontextprotocol/ui, the 2026-01-26
 // MCP Apps spec) that shows an AI collaborator link's presentation in the

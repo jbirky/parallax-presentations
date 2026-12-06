@@ -25,6 +25,9 @@ jobs:
         working-directory: client
         run: npx vitest run
 
+      - name: Check the language catalogs
+        run: node scripts/i18n/check.js
+
       - name: Syntax check server
         run: node --check server/index.js
 

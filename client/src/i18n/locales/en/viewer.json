@@ -1,0 +1,153 @@
+{
+  "deck": {
+    "untitled": "Presentation",
+    "references": "References"
+  },
+  "controls": {
+    "fullscreen": "Fullscreen",
+    "fullscreenTitle": "Enter fullscreen (F)",
+    "overview": "Overview",
+    "overviewTitle": "Slide overview (G)",
+    "slides": "Slides",
+    "noSection": "(No Section)"
+  },
+  "frames": {
+    "graph": "Graph",
+    "model": "3D model",
+    "molecule": "Molecule"
+  },
+  "print": {
+    "pdfTitle": "{title} — PDF",
+    "pages": {
+      "one": "{n} page (fragments expanded)",
+      "other": "{n} pages (fragments expanded)"
+    },
+    "backgroundHint": "enable {setting} in print settings",
+    "backgroundGraphics": "Background graphics",
+    "print": "Print / Save as PDF"
+  },
+  "poll": {
+    "next": "Next →",
+    "answer": "Answer: {answer}",
+    "answerRange": "Answer with a number from {min} to {max}",
+    "answersWhenClosed": "Answers show when voting closes",
+    "answerWords": "Answer with a word or short phrase",
+    "wordsWhenClosed": "Words show when voting closes",
+    "waitingForWords": "Waiting for words",
+    "askFromPhone": "Ask questions from your phone during Live Present",
+    "more": "+ {n} more",
+    "questionsComing": "Questions show here as they come in",
+    "marketGame": "A market game: the audience buys and sells on their phones in Live Present",
+    "orders": {
+      "one": "{n} order in",
+      "other": "{n} orders in"
+    },
+    "buyersSellers": "{buyers} buyers · {sellers} sellers",
+    "marketHow": "Buyers offer a price; sellers ask one.",
+    "units": "{n} units",
+    "demand": "Demand (bids)",
+    "supply": "Supply (asks)",
+    "dashed": "Dashed: true values and costs",
+    "supplyDemand": "Supply and demand",
+    "priceLine": "Price {price}",
+    "equilibrium": "Equilibrium {price}",
+    "answers": {
+      "one": "{n} answer",
+      "other": "{n} answers"
+    },
+    "average": "average {average}",
+    "waiting": "{n} waiting for approval",
+    "trades": {
+      "one": "{n} trade",
+      "other": "{n} trades"
+    },
+    "tradesOf": {
+      "one": "{n} trade of {possible} possible",
+      "other": "{n} trades of {possible} possible"
+    },
+    "gains": "{percent}% of the possible gains",
+    "price": "price {price}",
+    "noPrice": "no price: no bid met an ask",
+    "median": "median {median}",
+    "questionsLive": "Questions show here in Live Present",
+    "onceApproved": "once you approve them",
+    "marketOpen": "Market {state}",
+    "marketClosed": "Market {state}",
+    "ordersLive": "Orders show here in Live Present",
+    "votingOpen": "Voting is {state}",
+    "winnerNext": "the winner shows next",
+    "pickAll": "pick all that apply",
+    "votingClosed": "Voting {state}",
+    "marketOpenWord": "open",
+    "marketClosedWord": "closed",
+    "votingOpenWord": "open",
+    "votingClosedWord": "closed",
+    "wordsLive": "Words show here in Live Present",
+    "ratingsLive": "Ratings show here in Live Present",
+    "winnerSlideNext": "The winning answer’s slide shows next",
+    "votesLive": "Votes show here in Live Present",
+    "severalAllowed": "several answers allowed",
+    "fromTo": "from {min} to {max}",
+    "clickToGo": "Click an answer to go to its slide",
+    "answerOnPhone": "Answer on your phone: {link}",
+    "scanOrGo": "Scan, or go to",
+    "waitingForAnswers": "Waiting for answers"
+  },
+  "annotate": {
+    "toolbar": "Annotate",
+    "toggle": "Annotate (D)",
+    "pen": "Pen",
+    "highlighter": "Highlighter",
+    "eraser": "Eraser (E)",
+    "laser": "Laser pointer",
+    "red": "Red",
+    "orange": "Orange",
+    "green": "Green",
+    "blue": "Blue",
+    "purple": "Purple",
+    "white": "White",
+    "black": "Black",
+    "thin": "Thin",
+    "medium": "Medium",
+    "thick": "Thick",
+    "undo": "Undo (Ctrl+Z)",
+    "clear": "Clear slide",
+    "clearConfirm": "Clear the ink on this slide?",
+    "newBoard": "New board after this slide",
+    "board": "Board",
+    "deleteBoard": "Delete this board",
+    "deleteBoardConfirm": "Delete this board and its ink?",
+    "stop": "Stop annotating (Esc)",
+    "done": "Done",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "keptLocally": "Kept on this device. It saves when you next open the presentation."
+  },
+  "presenter": {
+    "windowTitle": "Presenter — {title}",
+    "slideOf": "Slide {n} / {total}",
+    "prev": "← Prev",
+    "prevTitle": "Previous (←)",
+    "next": "Next →",
+    "nextTitle": "Next (→)",
+    "elapsed": "Time since you started",
+    "notes": "Speaker notes",
+    "noNotes": "No notes for this slide",
+    "upcoming": "Upcoming slides",
+    "presentingIn": "Presenting in {language}",
+    "showSourceNotes": "Show the notes in {language}",
+    "sourceNotes": "Notes in {language}"
+  },
+  "elements": {
+    "play": "Play",
+    "stop": "Stop",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "showWhole": "Show the whole picture",
+    "fade": "Fade between the pictures"
+  },
+  "language": {
+    "choose": "Language",
+    "machine": "Machine translated"
+  }
+}

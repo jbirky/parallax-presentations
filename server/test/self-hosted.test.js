@@ -70,6 +70,16 @@ describe('the self-hosted version', () => {
     assert.ok((await call('GET', '/api/presentations')).body.some(p => p.id === id))
   })
 
+  it('gives a new presentation the language it was made in, else English', async () => {
+    const sent = (await call('POST', '/api/presentations', { title: 'Charla', lang: 'es-mx' })).body
+    assert.equal(sent.lang, 'es-MX')
+    assert.equal((await call('POST', '/api/presentations', { title: 'Talk' })).body.lang, 'en')
+    assert.equal((await call('POST', '/api/presentations', { title: 'Odd', lang: '<b>' })).body.lang, 'en')
+    // A copy keeps its original's
+    const copy = (await call('POST', `/api/presentations/${sent.id}/duplicate`)).body
+    assert.equal(copy.lang, 'es-MX')
+  })
+
   it('lists no custom fonts, as there is no database to keep them in', async () => {
     const fonts = await call('GET', '/api/fonts')
     assert.equal(fonts.status, 200)
@@ -354,6 +364,37 @@ describe('the self-hosted version', () => {
       ['POST', '/api/admin/teams', { name: 'Lab', ownerEmail: 'a@b.c' }],
     ]) {
       assert.equal((await call(method, url, body)).status, 404, `${method} ${url}`)
+    }
+  })
+
+  it('keeps a translation service key, checked first and never sent back, and translates with it', async () => {
+    const realFetch = globalThis.fetch
+    const sent = []
+    // DeepL's answers; everything else (this test's own calls) goes through
+    globalThis.fetch = async (url, init) => {
+      if (!String(url).includes('deepl.com')) return realFetch(url, init)
+      sent.push({ url: String(url), auth: init.headers.Authorization, body: init.body ? JSON.parse(init.body) : null })
+      if (init.headers.Authorization !== 'DeepL-Auth-Key good:fx') return new Response('{}', { status: 403 })
+      if (String(url).endsWith('/usage')) return Response.json({ character_count: 0 })
+      return Response.json({ translations: JSON.parse(init.body).text.map(t => ({ text: `[es] ${t}` })) })
+    }
+    try {
+      assert.deepEqual((await call('GET', '/api/translate/config')).body, { deepl: false, google: false })
+      assert.equal((await call('POST', '/api/translate', { provider: 'deepl', source: 'en', target: 'es', texts: ['Hi'] })).status, 400)
+      const bad = await call('PUT', '/api/translate/config/deepl', { key: 'bad' })
+      assert.equal(bad.status, 400)
+      assert.match(bad.body.error, /refused the key/)
+      assert.equal((await call('PUT', '/api/translate/config/bing', { key: 'x' })).status, 404)
+      assert.deepEqual((await call('PUT', '/api/translate/config/deepl', { key: ' good:fx ' })).body, { deepl: true, google: false })
+      assert.deepEqual((await call('GET', '/api/translate/config')).body, { deepl: true, google: false })
+      const out = await call('POST', '/api/translate', { provider: 'deepl', source: 'en', target: 'es', texts: ['Star', ''] })
+      assert.deepEqual(out.body, { texts: ['[es] Star', ''] })
+      assert.deepEqual(sent.at(-1).body, { text: ['Star'], source_lang: 'EN', target_lang: 'ES' })
+      // Stored encrypted when there's a key to encrypt with; never in a reply
+      assert.ok(!JSON.stringify(out.body).includes('good:fx'))
+      assert.deepEqual((await call('PUT', '/api/translate/config/deepl', { key: '' })).body, { deepl: false, google: false })
+    } finally {
+      globalThis.fetch = realFetch
     }
   })
 })

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Cloudflare Turnstile, the bot check before a guest session starts
 // (GuestPage) and before a sign-in code is emailed (auth/SignInPage)

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Geometry construction elements (toolbar: Diagrams → Geometry), made in
 // GeometryEditorModal and worked out by geometryEngine.js. The element keeps

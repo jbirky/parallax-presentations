@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The form for an HTML embed's content block (utils/embedContent.js): words
 // as text boxes, numbers as number boxes, lists one item per line, and lists
@@ -7,6 +7,9 @@
 
 import { useEffect, useState } from 'react'
 import { blankRow, fieldKind, fieldLabel, listToText, tableColumns, textToList } from '../utils/embedContent'
+import { useT } from '../i18n'
+
+const E = 'elements.embed.'
 
 const input = { width: '100%', minWidth: 0, boxSizing: 'border-box', fontSize: 12, padding: '4px 6px' }
 // Text areas grow with their words where the browser can (field-sizing)
@@ -28,6 +31,7 @@ function NumberInput({ value, onChange, label }) {
 
 // Anything the form has no box for, as JSON, taken once it parses
 function JsonInput({ value, onChange, label }) {
+  const tr = useT()
   const [text, setText] = useState(() => JSON.stringify(value, null, 2))
   const [bad, setBad] = useState(false)
   useEffect(() => {
@@ -46,18 +50,19 @@ function JsonInput({ value, onChange, label }) {
           setText(e.target.value)
           try { onChange(JSON.parse(e.target.value)); setBad(false) } catch { setBad(true) }
         }} />
-      {bad && <div style={{ ...muted, color: 'var(--danger)' }}>Not valid JSON yet: the last valid value is kept</div>}
+      {bad && <div style={{ ...muted, color: 'var(--danger)' }}>{tr(E + 'badJson')}</div>}
     </>
   )
 }
 
 // A list of words or numbers, one per line
 function ListInput({ value, onChange, label }) {
+  const tr = useT()
   const [text, setText] = useState(() => listToText(value))
   useEffect(() => { setText(t => (JSON.stringify(textToList(t, value)) === JSON.stringify(value) ? t : listToText(value))) }, [value])
   return (
     <textarea className="prop-input" aria-label={label} value={text} rows={Math.max(2, Math.min(6, (value || []).length + 1))} style={area}
-      placeholder="One per line"
+      placeholder={tr(E + 'onePerLine')}
       onChange={e => { setText(e.target.value); onChange(textToList(e.target.value, value)) }} />
   )
 }
@@ -110,6 +115,7 @@ function columnSize(rows, k, choices) {
 
 // Rows of records: a column per key, and buttons to add, move and remove rows
 function TableField({ rows, onChange, label, labels, choices }) {
+  const tr = useT()
   const cols = tableColumns(rows)
   const sizes = cols.map(k => columnSize(rows, k, choices))
   const total = sizes.reduce((a, c) => a + c.weight, 0) || 1
@@ -126,7 +132,7 @@ function TableField({ rows, onChange, label, labels, choices }) {
         <thead>
           <tr>
             {cols.map(k => <th key={k} style={{ ...muted, fontWeight: 600, textAlign: 'left', padding: '0 4px 4px', verticalAlign: 'bottom', overflowWrap: 'break-word' }}>{fieldLabel(k, labels)}</th>)}
-            <th aria-label="Row" />
+            <th aria-label={tr(E + 'row')} />
           </tr>
         </thead>
         <tbody>
@@ -135,27 +141,28 @@ function TableField({ rows, onChange, label, labels, choices }) {
               {cols.map(k => (
                 <td key={k} style={{ padding: 4 }}>
                   {k in row
-                    ? <Field value={row[k]} onChange={v => setCell(i, k, v)} label={`${fieldLabel(k, labels)}, row ${i + 1}`} fieldKey={k} labels={labels} choices={choices} compact />
-                    : <button type="button" style={iconBtn} onClick={() => setCell(i, k, '')}>+ add</button>}
+                    ? <Field value={row[k]} onChange={v => setCell(i, k, v)} label={tr(E + 'cellLabel', { label: fieldLabel(k, labels), n: i + 1 })} fieldKey={k} labels={labels} choices={choices} compact />
+                    : <button type="button" style={iconBtn} onClick={() => setCell(i, k, '')}>{tr(E + 'addCell')}</button>}
                 </td>
               ))}
               <td style={{ padding: 4, whiteSpace: 'nowrap' }}>
-                <button type="button" style={iconBtn} disabled={i === 0} onClick={() => move(i, -1)} aria-label={`Move row ${i + 1} up`} title="Move up">↑</button>{' '}
-                <button type="button" style={iconBtn} disabled={i === rows.length - 1} onClick={() => move(i, 1)} aria-label={`Move row ${i + 1} down`} title="Move down">↓</button>{' '}
-                <button type="button" style={iconBtn} onClick={() => onChange(rows.filter((_, j) => j !== i))} aria-label={`Remove row ${i + 1}`} title="Remove">×</button>
+                <button type="button" style={iconBtn} disabled={i === 0} onClick={() => move(i, -1)} aria-label={tr(E + 'moveUp', { n: i + 1 })} title={tr(E + 'moveUpTitle')}>↑</button>{' '}
+                <button type="button" style={iconBtn} disabled={i === rows.length - 1} onClick={() => move(i, 1)} aria-label={tr(E + 'moveDown', { n: i + 1 })} title={tr(E + 'moveDownTitle')}>↓</button>{' '}
+                <button type="button" style={iconBtn} onClick={() => onChange(rows.filter((_, j) => j !== i))} aria-label={tr(E + 'removeRow', { n: i + 1 })} title={tr('common.remove')}>×</button>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
       <button type="button" className="btn btn-secondary" style={{ fontSize: 11, padding: '3px 10px', marginTop: 4 }}
-        onClick={() => onChange([...rows, blankRow(rows, choices)])}>+ Add row</button>
+        onClick={() => onChange([...rows, blankRow(rows, choices)])}>{tr(E + 'addRow')}</button>
     </div>
   )
 }
 
 // Named fields, one under another; keys starting with $ are the form's settings
 function Group({ data, onChange, labels, choices, nested = false }) {
+  const tr = useT()
   const keys = Object.keys(data).filter(k => !k.startsWith('$'))
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: nested ? 8 : 14, ...(nested ? { borderLeft: '2px solid var(--border)', paddingLeft: 10 } : {}) }}>
@@ -165,7 +172,7 @@ function Group({ data, onChange, labels, choices, nested = false }) {
         return (
           <div key={k}>
             <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-              {label}{kind === 'list' && <span style={{ ...muted, fontWeight: 400 }}> · one per line</span>}
+              {label}{kind === 'list' && <span style={{ ...muted, fontWeight: 400 }}>{tr(E + 'onePerLineHint')}</span>}
             </div>
             <Field value={data[k]} onChange={v => onChange({ ...data, [k]: v })} label={label} fieldKey={k} labels={labels} choices={choices} />
           </div>
@@ -176,8 +183,9 @@ function Group({ data, onChange, labels, choices, nested = false }) {
 }
 
 export default function EmbedContentForm({ data, onChange }) {
+  const tr = useT()
   const labels = data.$labels && typeof data.$labels === 'object' ? data.$labels : null
   const choices = data.$choices && typeof data.$choices === 'object' ? data.$choices : null
-  if (!Object.keys(data).some(k => !k.startsWith('$'))) return <p style={muted}>The content block is empty.</p>
+  if (!Object.keys(data).some(k => !k.startsWith('$'))) return <p style={muted}>{tr(E + 'empty')}</p>
   return <Group data={data} onChange={onChange} labels={labels} choices={choices} />
 }

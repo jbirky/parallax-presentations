@@ -1,0 +1,37 @@
+{
+  "_review": ["*"],
+  "unlimited": "عروض تقديمية غير محدودة",
+  "max": {
+    "zero": "لا عروض تقديمية",
+    "one": "عرض تقديمي واحد كحد أقصى",
+    "two": "عرضان تقديميان كحد أقصى",
+    "few": "حتى {count} عروض تقديمية",
+    "many": "حتى {count} عرضًا تقديميًا",
+    "other": "حتى {count} عرضًا تقديميًا"
+  },
+  "storage": "مساحة تخزين {size}",
+  "filesUpTo": "ملفات حتى {size} لكل منها",
+  "percentOff": "خصم {percent}%",
+  "amountOff": "خصم {amount}",
+  "forMonths": {
+    "zero": "{amount} لمدة {count} شهر",
+    "one": "{amount} لمدة شهر واحد",
+    "two": "{amount} لمدة شهرين",
+    "few": "{amount} لمدة {count} أشهر",
+    "many": "{amount} لمدة {count} شهرًا",
+    "other": "{amount} لمدة {count} شهر"
+  },
+  "firstTime": "{amount} في المرة الأولى",
+  "by": {
+    "month": "شهريًا",
+    "year": "سنويًا"
+  },
+  "per": {
+    "month": "{amount} شهريًا",
+    "year": "{amount} سنويًا"
+  },
+  "perSeat": {
+    "month": "{amount} للمقعد شهريًا",
+    "year": "{amount} للمقعد سنويًا"
+  }
+}

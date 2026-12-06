@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Storage limits for uploads, checked from Content-Length before multer writes
 // the file to disk. Guests are checked in guestAuth; signed-in users on a plan
@@ -54,18 +54,21 @@ function teamStorageBytes(plan, seats) {
   return plan.storageBytes ? plan.storageBytes * Math.max(1, seats || 1) : Infinity
 }
 
-// Returns { status, error } when the upload can't be taken, or null.
-// `messages` words the refusals: { fileTooBig(limit), storageFull(limit) }.
+// Returns { status, error, code, vars } when the upload can't be taken, or
+// null. `messages` words the refusals in English: { scope, fileTooBig(limit),
+// storageFull(limit) }; code is file_too_big_<scope> or storage_full_<scope>,
+// with vars { limit, plan }, for the client to say in its language
+// (client/src/i18n/locales/<lang>/errors.json).
 // The file goes on userId's storage, the uploader's own unless given; `used`
 // counts the bytes it goes on, when that's a team's.
 async function checkUpload(storage, req, { maxFileBytes, storageBytes }, messages, userId = req.userId, used = () => storageUsedBytes(storage, userId)) {
   const length = Number(req.get('content-length'))
   if (!length) return { status: 411, error: 'Upload size is required' }
   if (maxFileBytes && length > maxFileBytes + MULTIPART_OVERHEAD) {
-    return { status: 413, error: messages.fileTooBig(formatSize(maxFileBytes)) }
+    return { status: 413, error: messages.fileTooBig(formatSize(maxFileBytes)), code: `file_too_big_${messages.scope}`, vars: { limit: formatSize(maxFileBytes), plan: messages.plan } }
   }
   if (storageBytes && storageBytes !== Infinity && await used() + length > storageBytes + MULTIPART_OVERHEAD) {
-    return { status: 413, error: messages.storageFull(formatSize(storageBytes)) }
+    return { status: 413, error: messages.storageFull(formatSize(storageBytes)), code: `storage_full_${messages.scope}`, vars: { limit: formatSize(storageBytes), plan: messages.plan } }
   }
   return null
 }
@@ -73,8 +76,8 @@ async function checkUpload(storage, req, { maxFileBytes, storageBytes }, message
 // Browsers often report a network error instead of the response if the server
 // answers and closes the connection while an upload is still being sent, so
 // read the rest of the body first.
-function refuseUpload(req, res, { status, error, code }) {
-  const send = () => { if (!res.headersSent) res.status(status).json(code ? { error, code } : { error }) }
+function refuseUpload(req, res, { status, error, code, vars }) {
+  const send = () => { if (!res.headersSent) res.status(status).json(code ? { error, code, ...(vars ? { vars } : {}) } : { error }) }
   const length = Number(req.get('content-length'))
   if (!length || length > DRAIN_LIMIT) {
     res.set('Connection', 'close')
@@ -97,6 +100,7 @@ function uploadQuota(storage) {
       const plan = planFor(req.deck.ownerPlan)
       const limits = { maxFileBytes: plan.maxFileBytes, storageBytes: teamStorageBytes(plan, req.deck.seats) }
       const messages = {
+        scope: 'team', plan: plan.name,
         fileTooBig: limit => `Files are limited to ${limit} each on the team's ${plan.name} plan.`,
         storageFull: limit => `The team's storage is full (${limit}). Ask its owner for more seats, or delete some files.`,
       }
@@ -111,9 +115,11 @@ function uploadQuota(storage) {
     const forOwner = req.deck && req.deck.role !== 'owner'
     const plan = planFor(forOwner ? req.deck.ownerPlan : req.userPlan)
     const messages = forOwner ? {
+      scope: 'owner', plan: plan.name,
       fileTooBig: limit => `Files are limited to ${limit} each on the owner's ${plan.name} plan.`,
       storageFull: limit => `The owner's storage is full (${limit} on the ${plan.name} plan). Ask them to free some space.`,
     } : {
+      scope: plan.id === 'free' ? 'own_free' : 'own', plan: plan.name,
       fileTooBig: limit => `Files are limited to ${limit} each on the ${plan.name} plan.`,
       storageFull: limit => plan.id === 'free'
         ? `Your storage is full (${limit} on the ${plan.name} plan). Delete some files or upgrade to upload more.`

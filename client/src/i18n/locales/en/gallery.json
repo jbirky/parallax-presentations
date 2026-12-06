@@ -1,0 +1,612 @@
+{
+  "fields": {
+    "Architecture": "Architecture",
+    "Art": "Art",
+    "Astronomy": "Astronomy",
+    "Biology": "Biology",
+    "Business": "Business",
+    "Chemistry": "Chemistry",
+    "Design": "Design",
+    "Earth and environment": "Earth and environment",
+    "Economics": "Economics",
+    "Engineering": "Engineering",
+    "Engineering and CS": "Engineering and CS",
+    "Food and cooking": "Food and cooking",
+    "Games": "Games",
+    "History": "History",
+    "Literature": "Literature",
+    "Mathematics": "Mathematics",
+    "Medicine": "Medicine",
+    "Music": "Music",
+    "Philosophy": "Philosophy",
+    "Physics": "Physics",
+    "Urban planning": "Urban planning"
+  },
+  "items": {
+    "chemistry": {
+      "title": "Periodic table and caffeine",
+      "desc": "A periodic table to explore, and a caffeine molecule from PubChem that you can turn and zoom.",
+      "tags": [
+        "Periodic table",
+        "3D molecule"
+      ]
+    },
+    "circuit": {
+      "title": "Circuits, solved",
+      "desc": "A voltage divider and a Wheatstone bridge, with readings from the DC solver and current that flows.",
+      "tags": [
+        "Circuit"
+      ]
+    },
+    "exoplanets": {
+      "title": "Every exoplanet, kept current",
+      "desc": "A live dataset from the NASA Exoplanet Archive, refreshed daily: each planet’s period and mass, discoveries by year, and the newest finds.",
+      "tags": [
+        "Live dataset",
+        "Graph with data"
+      ]
+    },
+    "feynman": {
+      "title": "Feynman diagrams",
+      "desc": "Gluon fusion to a Higgs and Compton scattering, drawn one propagator at a time.",
+      "tags": [
+        "Feynman diagram"
+      ]
+    },
+    "freebody": {
+      "title": "Forces on a block",
+      "desc": "A block sliding down a slope and a sled pulled at an angle, each force on its own step.",
+      "tags": [
+        "Free-body diagram"
+      ]
+    },
+    "gaia": {
+      "title": "The solar neighborhood",
+      "desc": "Every well-measured star within 50 parsecs, from ESA’s Gaia archive: an HR diagram, then counts that grow as distance squared.",
+      "tags": [
+        "Live dataset",
+        "Graph with data"
+      ]
+    },
+    "gantt": {
+      "title": "Planning an observing project",
+      "desc": "A year of proposals, observing runs and analysis as a Gantt chart built a section at a time, then a three-year grant counted in months.",
+      "tags": [
+        "Gantt chart"
+      ]
+    },
+    "geometry": {
+      "title": "Euclid I.1",
+      "desc": "An equilateral triangle by compass and straightedge, then Thales’ theorem. Drag the points.",
+      "tags": [
+        "Geometry construction"
+      ]
+    },
+    "logic": {
+      "title": "Digital logic",
+      "desc": "A half adder you can click, then an SPI byte as a timing diagram.",
+      "tags": [
+        "Logic diagram",
+        "Timing diagram"
+      ]
+    },
+    "navier-stokes": {
+      "title": "Navier–Stokes",
+      "desc": "The Navier–Stokes equation annotated term by term, then Poiseuille flow between plates drawn in TikZ.",
+      "tags": [
+        "Fluid dynamics",
+        "Interactive equation",
+        "TikZ diagram"
+      ]
+    },
+    "optics": {
+      "title": "Lenses, mirrors and light",
+      "desc": "Ray diagrams traced a ray at a time: a lens and a concave mirror finding their images, total internal reflection, and a prism splitting white light.",
+      "tags": [
+        "Ray diagram"
+      ]
+    },
+    "orbitals": {
+      "title": "Orbitals and surfaces",
+      "desc": "The spherical harmonic Y₂¹ in WebGL, then a 3D surface that turns on its own.",
+      "tags": [
+        "Spherical harmonics",
+        "3D graph"
+      ]
+    },
+    "rotation": {
+      "title": "Why galaxies spin too fast",
+      "desc": "A rotation curve with a dark halo you tune with sliders, then Bayes’ rule explained term by term.",
+      "tags": [
+        "Graph with sliders",
+        "Interactive equation"
+      ]
+    },
+    "venn": {
+      "title": "Venn diagrams",
+      "desc": "De Morgan’s law shaded in step by step, then a probability problem.",
+      "tags": [
+        "Venn diagram"
+      ]
+    },
+    "8-bit-talk": {
+      "title": "8-bit talk",
+      "desc": "Seven slides in the 8-bit Pixel theme, on how a CPU adds: a starfield title, a level-up section header, gold arrow bullets with code in VT323, comparison panels, a truth table and a byte of bit cells.",
+      "tags": [
+        "Pixel theme",
+        "Computer science",
+        "Table",
+        "Shapes"
+      ]
+    },
+    "anatomy-lecture": {
+      "title": "Anatomy lecture",
+      "desc": "Ten plates in the Fabrica theme, an anatomical atlas’s look, on the brachial plexus: an engraved title, bullets that read as a key, a nerve map to hover and tour level by level, a clinical-lesion explorer and a summary table. Swap in your own structures.",
+      "tags": [
+        "Fabrica theme",
+        "Lecture",
+        "Interactive nerve map",
+        "Clinical correlations",
+        "Speaker notes"
+      ]
+    },
+    "anatomy-of-a-fugue": {
+      "title": "Anatomy of a fugue",
+      "desc": "Bach's Fugue in C minor (BWV 847) taken apart in the Stretto theme: the subject and its answer as notation you can play, their outlines on a live graph, the exposition in three voices, a bar-by-bar map of every entry, and the ending over its pedal.",
+      "tags": [
+        "Stretto theme",
+        "Bach",
+        "Counterpoint",
+        "Music notation",
+        "Gantt chart",
+        "Graphs"
+      ]
+    },
+    "architecture-design-review": {
+      "title": "Architecture design review",
+      "desc": "Eleven slides in the Parti theme for a schematic design review of a house on a slope: a cover sheet with a title block, a site plan, an entry-level plan and a section as drawings, keynotes, room tags, a revision cloud and a room schedule. Swap in your own project and drawings.",
+      "tags": [
+        "Parti theme",
+        "Architecture",
+        "Design review",
+        "Drawings",
+        "Studio"
+      ]
+    },
+    "bauhaus-lecture": {
+      "title": "Bauhaus lecture",
+      "desc": "Eleven slides in the red, black and white Bauhaus theme: an outline that slides to each part as you reach it, a curriculum diagram and workshop pictograms built from shapes, and an anime.js timeline that plays and scrubs.",
+      "tags": [
+        "Bauhaus theme",
+        "Animated outline",
+        "anime.js",
+        "Shapes"
+      ]
+    },
+    "beamer-seminar-talk": {
+      "title": "Beamer seminar talk",
+      "desc": "Ten Beamer-style frames in the Lemma theme on the Intermediate Value Theorem: a clickable outline, an ε–δ graph with hover notes, a continuity quiz, proofs that uncover line by line, a bisection stepper, and sliders for the level, the error bound and a cubic.",
+      "tags": [
+        "Lemma theme",
+        "Mathematics",
+        "Graph with sliders",
+        "Overlays"
+      ]
+    },
+    "bioinformatics-talk": {
+      "title": "Bioinformatics talk",
+      "desc": "Ten slides in the DNA theme on reading the CFTR gene with long reads: a double helix title, sequences colored base by base, an alignment of the F508del deletion, a variant-calling pipeline, a journal-style table, a sequence logo and a read pileup.",
+      "tags": [
+        "DNA theme",
+        "Genomics",
+        "Sequences",
+        "Shapes"
+      ]
+    },
+    "classical-mechanics-seminar": {
+      "title": "Classical mechanics seminar",
+      "desc": "Ten slides in the Cycloid theme, Newton against Lagrange: the brachistochrone race on the title, least action under every title, propositions for the equations, a section footer of beads, and four free-body diagrams that build force by force, from an incline with friction to a pendulum.",
+      "tags": [
+        "Cycloid theme",
+        "Least action",
+        "Free-body diagrams",
+        "Equations"
+      ]
+    },
+    "close-reading-of-to-autumn": {
+      "title": "Close reading of “To Autumn”",
+      "desc": "A model close reading of Keats’s “To Autumn”: each stanza with its hard words glossed on hover and layers of sound and imagery a click at a time, then the meter scanned, the form, and two critical readings.",
+      "tags": [
+        "HTML embed",
+        "Timeline",
+        "Citations"
+      ]
+    },
+    "cooking-class-recipe": {
+      "title": "Cooking class recipe",
+      "desc": "Ten slides in the Mise theme that walk through one recipe, a weeknight shakshuka: tick-box ingredients, a serving scaler that converts between metric and US units, numbered steps, cook’s notes on sticky notes, a nutrition panel and variations. Swap in your own recipe.",
+      "tags": [
+        "Mise theme",
+        "Recipes",
+        "Cooking",
+        "Food",
+        "Interactive"
+      ]
+    },
+    "design-review": {
+      "title": "Design review",
+      "desc": "Nine engineering-drawing sheets in the Mission theme, for a launch vehicle’s design review: a parts list tied to the drawing, a requirements filter, a subsystem diagram, rocket-equation sliders, an orbit planner, an ascent console and a go/no-go poll.",
+      "tags": [
+        "Mission theme",
+        "Engineering",
+        "Graph with sliders",
+        "Interactive"
+      ]
+    },
+    "dynamical-systems-lecture": {
+      "title": "Dynamical systems lecture",
+      "desc": "Eleven slides in the Separatrix theme for a first lecture on dynamical systems: a drawing Lorenz attractor, slope fields, linear and nonlinear phase portraits as live graphs, the pendulum’s separatrix, a Rössler night divider, sensitive dependence, the logistic map and predator–prey.",
+      "tags": [
+        "Separatrix theme",
+        "Dynamical systems",
+        "Chaos",
+        "Phase portraits",
+        "Interactive"
+      ]
+    },
+    "electricity-magnetism-lecture": {
+      "title": "Electricity & Magnetism lecture",
+      "desc": "A 50-minute lecture to make your own: Coulomb’s law, field lines with a live slider, a concept check, Gauss’s law, an RC circuit, induction and Maxwell’s equations, with placeholders to fill in.",
+      "tags": [
+        "Physics",
+        "Lecture",
+        "Graphs",
+        "Circuits",
+        "Equations"
+      ]
+    },
+    "falling-block-game-talk": {
+      "title": "Falling-block game talk",
+      "desc": "Three slides in the Blockfall theme: a title whose piece drops into the well when you present, an outline in numbered cells, and a falling-block puzzle to play live on the slide, with a score, levels and a next box, and keys that go back to the deck when it's paused.",
+      "tags": [
+        "Blockfall theme",
+        "Game",
+        "Playable embed",
+        "Outline",
+        "Three slides"
+      ]
+    },
+    "geometry-constructions-lesson": {
+      "title": "Geometry constructions lesson",
+      "desc": "Fifteen slides in the Quadrille theme for a high school lesson on compass and straightedge: nine constructions that draw themselves a step a click, from Euclid’s equilateral triangle through triangle centers to Thales’ theorem, with theorem boxes, a two-column proof and an exit ticket.",
+      "tags": [
+        "Quadrille theme",
+        "Geometry",
+        "Constructions",
+        "High school",
+        "Interactive"
+      ]
+    },
+    "how-a-cell-divides": {
+      "title": "How a cell divides",
+      "desc": "Eleven slides in the Cell theme for a gentle cell-biology lecture: a cell to label, membrane potential from Nernst and GHK, osmosis to lysis, FRAP that recovers D, the cell cycle under checkpoint drugs, a spindle that waits for every kinetochore, growth curves and nuclei counted under a microscope.",
+      "tags": [
+        "Cell theme",
+        "Cell biology",
+        "Mitosis",
+        "Microscopy",
+        "Lecture",
+        "Interactive"
+      ]
+    },
+    "how-a-linux-machine-works": {
+      "title": "How a Linux machine works",
+      "desc": "Eleven slides in the Runlevel theme for a gentle systems lecture: a boot that plays, a talk-length menu, the filesystem tree, permission bits with umask, a process tree to signal, redirections that match bash, the CFS scheduler, cgroups with an OOM kill, package resolution and a self-check.",
+      "tags": [
+        "Runlevel theme",
+        "Operating systems",
+        "System administration",
+        "Systems programming",
+        "Interactive"
+      ]
+    },
+    "how-maps-shape-what-we-see": {
+      "title": "How maps shape what we see",
+      "desc": "Twelve slides in the Graticule theme introducing maps and spatial data: contours to read, one point in three coordinate systems, five projections with Tissot’s circles, great circles and rhumb lines, scale, four ways to class a map, hillshade, Moran’s I and IDW. Each edits in a form.",
+      "tags": [
+        "Graticule theme",
+        "Cartography",
+        "GIS",
+        "Map projections",
+        "Spatial statistics",
+        "Interactive"
+      ]
+    },
+    "inside-the-atom": {
+      "title": "Inside the atom",
+      "desc": "Fourteen slides in the Valence theme introducing atoms and basic chemistry: build an atom, Rutherford’s gold foil, orbitals filled in order, the periodic table, isotopes and atomic mass, the mole, bonds and 3D shapes, and balancing equations. Each runs on real data and edits in a form.",
+      "tags": [
+        "Valence theme",
+        "Chemistry",
+        "Atomic structure",
+        "Periodic table",
+        "Stoichiometry",
+        "Interactive"
+      ]
+    },
+    "journal-club-paper": {
+      "title": "Journal club paper",
+      "desc": "Twelve slides in the Preprint theme on M-dwarf temperatures and metallicities from APOGEE with The Cannon: an abstract, hover notes on the model’s equation, a test step with sliders, the paper’s figures in panels that switch, a booktabs table, a Reviewer 2 slide and real references.",
+      "tags": [
+        "Preprint theme",
+        "Journal club",
+        "Graph with sliders",
+        "Citations",
+        "Interactive"
+      ]
+    },
+    "listening-to-spacetime": {
+      "title": "Listening to spacetime",
+      "desc": "Twelve slides in the Inspiral theme introducing gravitational waves: test particles under both polarizations, what makes a wave strong, the chirp with sound, an interferometer, signal against noise, a matched-filter search, two detectors and the sky, and the speed of gravity. Each edits in a form.",
+      "tags": [
+        "Inspiral theme",
+        "Gravitational waves",
+        "General relativity",
+        "Astrophysics",
+        "Colloquium",
+        "Interactive"
+      ]
+    },
+    "machine-learning-lecture": {
+      "title": "Machine learning lecture",
+      "desc": "Eleven slides in the Holdout theme on how models learn: gradient descent, linear and logistic regression, k-nearest neighbors, k-means, overfitting, a small neural network and ROC curves, each trained live on the slide from seeded toy data you can edit, ending on a model card.",
+      "tags": [
+        "Holdout theme",
+        "Machine learning",
+        "Lecture",
+        "Live models",
+        "Interactive"
+      ]
+    },
+    "open-source-package-talk": {
+      "title": "Open-source package talk",
+      "desc": "Ten slides in the Upstream theme, after a repository page, on the spotgp Python package: topic pills and buttons with counters, README headings, a diff, five kinds of alert, a striped table, repository cards, a releases timeline, a test run and a year of real commits.",
+      "tags": [
+        "Upstream theme",
+        "Open source",
+        "Python",
+        "Diff"
+      ]
+    },
+    "parallax-research-talk": {
+      "title": "Parallax research talk",
+      "desc": "Thirteen slides in the Parallax theme, Parallax’s own look, for a research talk on why galaxies spin too fast: ink title and section slides, a live rotation curve with sliders, an equation that explains itself, code, a table and real citations. Swap in your own research.",
+      "tags": [
+        "Parallax theme",
+        "Research talk",
+        "Graph with sliders",
+        "Interactive equation",
+        "Citations"
+      ]
+    },
+    "particle-physics-colloquium": {
+      "title": "Particle physics colloquium",
+      "desc": "Eleven slides in the dark Beamline theme on how a collider finds a particle: beams you can collide, the accelerator chain as the outline, speed and magnet sliders, live collision rates, six detector signatures, an event display with invariant mass, and a Higgs bump that grows with data.",
+      "tags": [
+        "Beamline theme",
+        "Particle physics",
+        "Graph with sliders",
+        "Citations",
+        "Interactive"
+      ]
+    },
+    "perspective-workshop": {
+      "title": "Perspective workshop",
+      "desc": "A drawing class in the Veduta theme: drag the vanishing point and a one-point room redraws, move the eye level and a two-point box turns, halve and repeat a wall with diagonals, see 1/d foreshortening on a live graph, then a short history, common mistakes and exercises.",
+      "tags": [
+        "Veduta theme",
+        "Drawing",
+        "Live geometry",
+        "Graph",
+        "Exercises"
+      ]
+    },
+    "planetary-science-talk": {
+      "title": "Planetary science talk",
+      "desc": "Twenty-two slides in the Regolith theme on how Venus evolved, from its core to space: a planet cut away to its core and a descending probe that move when you present, Figure 1 of Garcia et al. (2026) as an interactive cross-section of model assumptions, live graphs and equations.",
+      "tags": [
+        "Regolith theme",
+        "Planetary science",
+        "Venus",
+        "Interactive figure",
+        "Graphs with sliders",
+        "Equations"
+      ]
+    },
+    "platform-architecture-review": {
+      "title": "Platform architecture review",
+      "desc": "An architecture review of a fictional billing platform, in Fanout: a system that assembles as a request reaches it, a context view that opens into containers, a latency waterfall, failover nines, M/M/c scaling, a queue, tenancy costs, SLO burn rates and a decision log. Each diagram edits in a form.",
+      "tags": [
+        "Fanout theme",
+        "Software architecture",
+        "System design",
+        "Reliability",
+        "SaaS",
+        "Interactive"
+      ]
+    },
+    "probability-and-statistics-lecture": {
+      "title": "Probability and statistics lecture",
+      "desc": "A ten-slide intro lecture in Quincunx: a live Galton board on the title, then coin flips, two dice, the central limit theorem, Monte Carlo π, Bayesian updating, confidence intervals and a hypothesis test. Each is a seeded experiment whose words and numbers edit in a form.",
+      "tags": [
+        "probability",
+        "statistics",
+        "simulation",
+        "Bayesian inference",
+        "lecture"
+      ]
+    },
+    "quantum-mechanics-lecture": {
+      "title": "Quantum mechanics lecture",
+      "desc": "Sixteen slides in the Eigenstate theme for a first lecture on quantum mechanics: two slits one photon at a time, position and momentum, the Schrödinger equation, a particle in a box, the oscillator and hydrogen’s orbitals, a packet tunneling through a barrier, and measuring a spin.",
+      "tags": [
+        "Eigenstate theme",
+        "Quantum mechanics",
+        "Wave functions",
+        "Tunneling",
+        "Interactive"
+      ]
+    },
+    "race-car-engineering-talk": {
+      "title": "Race-car engineering talk",
+      "desc": "Thirteen slides in the Downforce theme on the engineering of a race car: the rules as the design envelope, downforce growing with speed squared on a live graph, a wing-setup lap-time model on two circuits, the hybrid power unit, tires and their window, and weight and safety.",
+      "tags": [
+        "Downforce theme",
+        "Engineering",
+        "Aerodynamics",
+        "Motorsport",
+        "Interactive"
+      ]
+    },
+    "science-case": {
+      "title": "Science case",
+      "desc": "Twelve slides in the navy-and-red Kourou theme, making the case for an Enceladus lander: a starfield title, stat cards that open their stories, a timeline you click through, a ballistics graph with a slider and a landing-site map where you drag the ellipse.",
+      "tags": [
+        "Kourou theme",
+        "Planetary science",
+        "Graph with sliders",
+        "Interactive"
+      ]
+    },
+    "seed-pitch": {
+      "title": "Seed pitch",
+      "desc": "Ten spreadsheet tabs in the Ledger theme, for a fictional company’s seed round: flip cards, a prep list with a day picker and hotspots, a market model, traction bars, unit-economics sliders, a draggable competition map and a use-of-funds allocator that always adds to 100%.",
+      "tags": [
+        "Ledger theme",
+        "Startup pitch",
+        "Graph with sliders",
+        "Interactive"
+      ]
+    },
+    "software-design-talk": {
+      "title": "Software design talk",
+      "desc": "Ten slides in the Gutter theme on ports and adapters: an editor’s gutter and status bar around every slide, TypeScript in code elements and in code blocks with file tabs, an architecture diagram built from shapes, and note, tip and warning callouts.",
+      "tags": [
+        "Gutter theme",
+        "Code",
+        "Shapes",
+        "Callouts"
+      ]
+    },
+    "space-science-public-talk": {
+      "title": "Space science public talk",
+      "desc": "A nine-slide public astronomy talk in the Zenith theme: spacecraft photos edge to edge, each credited in a caption. Picture cards link to each stop; Mars has six hotspots, the Pillars of Creation wipe from visible to infrared, a scaled timeline opens each mission, and a gallery opens full size.",
+      "tags": [
+        "Zenith theme",
+        "Astronomy",
+        "Public talk",
+        "Space photos",
+        "Interactive"
+      ]
+    },
+    "special-relativity-lecture": {
+      "title": "Special relativity lecture",
+      "desc": "Thirteen Beamer frames in the Turin theme for a first lecture on special relativity: γ, length contraction and spacetime diagrams with sliders, a light clock and the twins’ worldlines to play with, velocity addition, cosmic-ray muons, four paradoxes to click open, and E² = (pc)² + (mc²)².",
+      "tags": [
+        "Turin theme",
+        "Physics",
+        "Graph with sliders",
+        "Interactive"
+      ]
+    },
+    "supply-and-demand-lecture": {
+      "title": "Supply and demand lecture",
+      "desc": "Seventeen slides in the Equilibrium theme for a first lecture on supply and demand: live graphs where you drag the price, shift the curves, add a tax and find peak revenue, an equation that explains itself, a click quiz, a classroom market and real references.",
+      "tags": [
+        "Equilibrium theme",
+        "Economics",
+        "Lecture",
+        "Graphs with sliders",
+        "Click quiz",
+        "Speaker notes"
+      ]
+    },
+    "supply-chain-logistics-talk": {
+      "title": "Supply chain logistics talk",
+      "desc": "Fourteen slides in the Manifest theme for a talk on global freight: a world map of shipping lanes and a container ship that move when you present, a live safety-stock graph with sliders, code, a chokepoint table and a real citation. Swap in your own routes.",
+      "tags": [
+        "Manifest theme",
+        "Supply chains",
+        "Logistics",
+        "Animated map",
+        "Graph with sliders",
+        "Interactive"
+      ]
+    },
+    "the-trolley-problem": {
+      "title": "The trolley problem",
+      "desc": "A philosophy talk in the Aporia theme: the room votes on the switch case and the talk follows its answer, then the footbridge, what 5,000 people said as a live graph, the cases as a truth table, and the doctrine of double effect as a logic gate.",
+      "tags": [
+        "Aporia theme",
+        "Ethics",
+        "Audience polls",
+        "Branching slides",
+        "Truth tables",
+        "Graphs"
+      ]
+    },
+    "thinking-in-blocks": {
+      "title": "Thinking in blocks",
+      "desc": "Eleven slides in the Partition theme on matrix structure, drawn as partitioned matrices: C = AB entry by entry, block products, a gallery of nine structures, an LU stepper, the Schur complement, SVD low-rank pictures and a 2 × 2 map, each a live embed edited in a form.",
+      "tags": [
+        "Partition theme",
+        "Linear algebra",
+        "Matrix structure",
+        "Block diagrams",
+        "Interactive"
+      ]
+    },
+    "transit-proposal": {
+      "title": "Transit proposal",
+      "desc": "Eleven slides in the Transit theme proposing a crosstown line for a fictional city: the footer is the talk’s route, stations that jump to their parts, a line picker over the network map, a journey planner that compares trips, a frequency graph with sliders and service notices.",
+      "tags": [
+        "Transit theme",
+        "Urban planning",
+        "Journey planner",
+        "Graph with sliders",
+        "Interactive"
+      ]
+    },
+    "unix-shell-workshop": {
+      "title": "Unix shell workshop",
+      "desc": "Eleven terminal-window slides in the Prompt theme for a Unix shell workshop: titles typed at a prompt, a tmux status bar, a pretend shell over a sample project, a pipeline you build stage by stage, loops and a first script, an Amdahl’s law graph with sliders and an exercise.",
+      "tags": [
+        "Prompt theme",
+        "Unix shell",
+        "Workshop",
+        "Graph with sliders",
+        "Interactive"
+      ]
+    },
+    "why-a-fifth-sounds-right": {
+      "title": "Why a fifth sounds right",
+      "desc": "A music lecture on consonance: slide a frequency ratio and watch two waves lock into a pattern, hear it, then see why in the harmonic series, a roughness curve and tuning, with scores that build up and play.",
+      "tags": [
+        "Music notation",
+        "Graph sliders",
+        "HTML embed"
+      ]
+    },
+    "world-war-ii-history-lecture": {
+      "title": "World War II history lecture",
+      "desc": "Eleven slides on World War II in the style of an archive file, told on thirteen timelines: the road to war, Europe and the Pacific on shared dates, the Holocaust, a casualty table, the postwar order and discussion questions. Dates and details are in the speaker notes.",
+      "tags": [
+        "History",
+        "World War II",
+        "Lecture",
+        "Timelines",
+        "Speaker notes"
+      ]
+    }
+  }
+}

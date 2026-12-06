@@ -1,0 +1,12 @@
+{
+  "loadingDocs": "Loading docs...",
+  "loading": "Loading...",
+  "failed": "Failed to load documentation.",
+  "notFound": "# Not Found\n\nThis documentation page could not be loaded.",
+  "search": "Search the docs",
+  "clearSearch": "Clear the search",
+  "results": "Search results",
+  "searching": "Searching…",
+  "noMatch": "Nothing in the docs matches “{query}”.",
+  "untranslated": "This page isn’t translated yet, so it’s shown in English."
+}

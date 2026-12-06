@@ -1,0 +1,735 @@
+{
+  "easing": {
+    "smooth": "Smooth",
+    "easeInOut": "Ease in and out",
+    "easeOut": "Ease out",
+    "easeIn": "Ease in",
+    "steady": "Steady",
+    "spring": "Spring"
+  },
+  "code": {
+    "plainText": "Plain Text",
+    "edit": "Edit Code",
+    "language": "Language"
+  },
+  "citation": {
+    "textPlaceholder": "e.g. Smith et al. (2023)",
+    "link": "Link (optional)",
+    "title": "Citation",
+    "cites": "Cites {title}",
+    "stopTitle": "Stop citing it, unless the text names it",
+    "stop": "Stop citing it",
+    "display": "Display",
+    "caption": "Caption bar",
+    "side": "Side reference",
+    "align": "Align"
+  },
+  "copy": {
+    "failed": "Couldn’t copy: {message}",
+    "as": "Copy {format}",
+    "truthTable": "Copy truth table",
+    "expression": "Copy expression"
+  },
+  "font": {
+    "useGlobal": "↺ Use Global ({font})",
+    "defaultSans": "Default Sans",
+    "group": {
+      "sansSerif": "Sans-serif",
+      "rounded": "Rounded",
+      "condensed": "Condensed",
+      "serif": "Serif",
+      "monospace": "Monospace",
+      "display": "Display"
+    }
+  },
+  "element": {
+    "text": "Text box",
+    "textpath": "Text path",
+    "text3d": "3D text",
+    "kinetic": "Kinetic text",
+    "image": "Image",
+    "shape": "Shape",
+    "table": "Table",
+    "video": "Video",
+    "audio": "Audio",
+    "model": "3D model",
+    "icon": "Icon",
+    "callout": "Callout",
+    "drawing": "Drawing",
+    "html": "HTML embed",
+    "d3": "D3 embed",
+    "p5": "p5.js sketch",
+    "code": "Code",
+    "latex": "LaTeX",
+    "markdown": "Markdown",
+    "equation": "Interactive equation",
+    "timeline": "Timeline",
+    "graph": "Graph",
+    "tikz": "TikZ diagram",
+    "diagram": "Diagram",
+    "feynman": "Feynman diagram",
+    "circuit": "Circuit diagram",
+    "logic": "Logic diagram",
+    "freebody": "Free-body diagram",
+    "venn": "Venn diagram",
+    "timing": "Timing diagram",
+    "gantt": "Gantt chart",
+    "chart": "Chart",
+    "music": "Music notation",
+    "imageviewer": "Image viewer",
+    "raydiagram": "Ray diagram",
+    "geometry": "Geometry construction",
+    "molecule": "Molecule",
+    "periodic": "Periodic table",
+    "harmonics": "Spherical harmonics",
+    "poll": "Poll",
+    "graph3d": "3D graph",
+    "generic": "Element"
+  },
+  "uploadFailed": "Upload failed: {message}",
+  "model": {
+    "wrongFile": "3D models can be STL or GLB files.",
+    "file": "Model File",
+    "replace": "↑ Replace STL / GLB File",
+    "view": "View",
+    "views": {
+      "iso": "Isometric",
+      "front": "Front",
+      "top": "Top",
+      "right": "Right"
+    },
+    "upAxis": "Up Axis",
+    "upAxisTitle": "Auto: Z for STL, Y for GLB",
+    "colorTitle": "STL files without colors of their own",
+    "color": "Color (STL)",
+    "background": "Background",
+    "transparent": "Transparent background",
+    "autoRotate": "Rotate on its own",
+    "edges": "Show edges",
+    "hint": "Drag to turn it, scroll to zoom, right-drag to pan: on the canvas once it's selected, and when presenting."
+  },
+  "noSlide": "No slide selected",
+  "preview": {
+    "title": "Preview slide {n} in a new window",
+    "button": "Preview Slide {n}"
+  },
+  "math": {
+    "title": "Inline Math",
+    "close": "Close math editor",
+    "source": "LaTeX source",
+    "display": "Display mode (centered block)",
+    "fontSize": "Font size (px)"
+  },
+  "tabs": {
+    "label": "Inspector",
+    "format": "Format",
+    "animate": "Animate",
+    "slide": "Slide"
+  },
+  "multi": {
+    "selected": {
+      "one": "{count} element selected",
+      "other": "{count} elements selected"
+    },
+    "deleteAll": "Delete All"
+  },
+  "text": {
+    "lineHeight": "Line Height",
+    "letterSpacing": "Letter (px)",
+    "wordSpacing": "Word (px)",
+    "fontSize": "Font Size",
+    "fontFamily": "Font Family",
+    "weight": "Weight",
+    "style": "Style",
+    "weights": {
+      "thin": "Thin",
+      "light": "Light",
+      "normal": "Normal",
+      "medium": "Medium",
+      "bold": "Bold",
+      "black": "Black",
+      "extraBold": "Extra Bold"
+    },
+    "styles": {
+      "normal": "Normal",
+      "italic": "Italic",
+      "oblique": "Oblique"
+    },
+    "align": "Align",
+    "textColor": "Text Color",
+    "textColorTitle": "Text color"
+  },
+  "html": {
+    "editContent": "Edit Content…",
+    "editCode": "Edit HTML / D3 Code",
+    "formHint": "Its words and numbers are a form: double-click the element to open it",
+    "codeHint": "Double-click element to open code editor",
+    "stepsTitle": "Clicks of the slide its script hears with parallax.onStep",
+    "steps": "Steps"
+  },
+  "steps": {
+    "firstStep": "First step at slide step",
+    "firstView": "First view at slide step",
+    "fadeEarlier": "Fade earlier steps",
+    "dimEarlier": "Dim earlier steps"
+  },
+  "p5": {
+    "edit": "Edit p5.js Sketch",
+    "hint": "Double-click element to open sketch editor"
+  },
+  "diagram": {
+    "lines": "Lines",
+    "lineColor": "Line and label color",
+    "symbols": "Symbols",
+    "usSymbols": "US symbols",
+    "iecSymbols": "IEC symbols",
+    "colors": "Colors",
+    "forDark": "For a dark slide",
+    "forLight": "For a light slide",
+    "build": "Build",
+    "allAtOnce": "All at once"
+  },
+  "feynman": {
+    "edit": "Edit Diagram…",
+    "hint": "The canvas shows the whole diagram. Double-click to edit it."
+  },
+  "circuit": {
+    "edit": "Edit Circuit…",
+    "flow": "Show the current, and lamps lit",
+    "readings": "Show meter readings",
+    "hint": "The canvas shows the circuit as it ends; the current moves when presenting. Double-click to edit it."
+  },
+  "logic": {
+    "edit": "Edit Logic Diagram…",
+    "values": "Color wires by signal",
+    "table": "Show the truth table",
+    "hint": "The canvas shows the diagram as the slide starts. Double-click to edit it."
+  },
+  "freebody": {
+    "edit": "Edit Free-Body Diagram…",
+    "values": "Write values on the labels",
+    "hint": "The canvas shows every force. Double-click to edit it."
+  },
+  "timing": {
+    "edit": "Edit Timing Diagram…",
+    "hint": "The canvas shows every cycle. Double-click to edit it."
+  },
+  "gantt": {
+    "edit": "Edit Gantt Chart…",
+    "byTask": "A task a step",
+    "bySection": "A section a step",
+    "hint": "The canvas shows every task. Double-click to edit it."
+  },
+  "chart": {
+    "edit": {
+      "bar": "Edit Bar Chart…",
+      "line": "Edit Line Chart…",
+      "waterfall": "Edit Waterfall Chart…",
+      "pie": "Edit Pie Chart…"
+    },
+    "bySlice": "A slice a step",
+    "byPoint": "A point a step",
+    "byBar": "A bar a step",
+    "byCategory": "A category a step",
+    "byLine": "A line a step",
+    "bySeries": "A series a step",
+    "hint": "The canvas shows the whole chart. Double-click to edit its data."
+  },
+  "music": {
+    "edit": "Edit Score…",
+    "noteNames": "Note names",
+    "letters": "Letters (C D E)",
+    "solfege": "Solfège (do re mi)",
+    "byMeasure": "A measure a step",
+    "byLine": "A line a step",
+    "player": "Play button when presenting",
+    "hint": "The canvas shows the whole score. Double-click to edit or play it."
+  },
+  "viewer": {
+    "edit": "Edit Image Viewer…",
+    "mode": {
+      "zoom": "Zoom",
+      "slider": "Slider",
+      "fade": "Fade",
+      "side": "Side by side"
+    },
+    "hint": "{mode}. The canvas shows where it starts. Double-click to edit it.",
+    "hintSteps": {
+      "one": "{mode}, {count} view at steps. The canvas shows where it starts. Double-click to edit it.",
+      "other": "{mode}, {count} views at steps. The canvas shows where it starts. Double-click to edit it."
+    }
+  },
+  "ray": {
+    "edit": "Edit Ray Diagram…",
+    "hint": "The canvas shows every ray. Double-click to edit it."
+  },
+  "geometry": {
+    "edit": "Edit Geometry…",
+    "axes": "Axes",
+    "grid": "Grid",
+    "hint": "The canvas shows the whole construction. Presented, anyone can drag its blue and green points; it's back as saved when the slide is shown again. Double-click to edit it."
+  },
+  "venn": {
+    "edit": "Edit Venn Diagram…",
+    "hint": "The canvas shows the last step. Double-click to edit it."
+  },
+  "tikz": {
+    "edit": "Edit TikZ diagram"
+  },
+  "latex": {
+    "edit": "Edit LaTeX / TikZ",
+    "hint": "Double-click element to open editor"
+  },
+  "textpath": {
+    "content": "Text Content",
+    "angle": "Angle (°)",
+    "alignment": "Alignment",
+    "offset": "Offset (%)",
+    "anchor": {
+      "start": "Start",
+      "middle": "Middle",
+      "end": "End"
+    },
+    "pathShape": "Path Shape",
+    "shape": {
+      "line": "Line",
+      "arc": "Arc",
+      "circle": "Circle",
+      "wave": "Wave"
+    },
+    "arcHint": "Angle controls arc sweep. Resize height to adjust vertical space.",
+    "circleHint": "Text follows an elliptical path. Width/height control the ellipse.",
+    "showPath": "Show path guide line",
+    "pathPosition": "Path Position",
+    "side": {
+      "base": "Base",
+      "mid": "Mid",
+      "cap": "Cap",
+      "below": "Below",
+      "leftEdge": "← Left",
+      "rightEdge": "Right →"
+    },
+    "edgeHint": "Resize element height to control path length. Text flows top → bottom along the edge."
+  },
+  "text3d": {
+    "flat": "Flat",
+    "extruded": "Extruded",
+    "angle": "Angle",
+    "preset": {
+      "front": "Front",
+      "turn-left": "Turn left",
+      "turn-right": "Turn right",
+      "lean-back": "Lean back"
+    },
+    "dragHint": "Or double-click the text on the slide and drag it to tilt",
+    "depth": "Depth",
+    "turn": "Turn",
+    "lean": "Lean",
+    "perspective": "Perspective",
+    "perspectiveHint": "A lower perspective looks closer and more dramatic",
+    "face": "Face",
+    "sides": "Sides",
+    "sideShade": "Side shading: {n}%"
+  },
+  "markdown": {
+    "content": "Markdown Content"
+  },
+  "callout": {
+    "number": "Number",
+    "bgColor": "BG Color"
+  },
+  "shape": {
+    "stroke": "Stroke",
+    "fill": "Fill",
+    "transparentFill": "Transparent fill",
+    "transparentStroke": "Transparent stroke",
+    "strokeWidth": "Stroke Width: {n}px",
+    "strokeStyle": "Stroke Style",
+    "solid": "Solid",
+    "dashed": "Dashed",
+    "dotted": "Dotted",
+    "centerX": "Center X",
+    "centerY": "Center Y",
+    "outerR": "Outer R",
+    "innerR": "Inner R",
+    "label": "Label Text",
+    "labelPlaceholder": "Text inside shape",
+    "textSize": "Text Size",
+    "reflow": "Reflow text to shape boundary"
+  },
+  "icon": {
+    "name": "Icon: {name}"
+  },
+  "roundCorners": "Round Corners: {n}px",
+  "image": {
+    "objectFit": "Object Fit",
+    "fit": {
+      "contain": "contain",
+      "cover": "cover",
+      "fill": "fill",
+      "none": "none"
+    },
+    "brightness": "Brightness: {n}%",
+    "contrast": "Contrast: {n}%",
+    "grayscale": "Grayscale: {n}%",
+    "clickToExpand": "Click to expand in present mode",
+    "popup": "Pop-up text (present mode)",
+    "popupPlaceholder": "Click to show this text...",
+    "popupPosition": "Position",
+    "popupBelow": "Below",
+    "popupCenter": "Centered",
+    "popupSide": "Side",
+    "popupFontSize": "Font size"
+  },
+  "opacityPct": "Opacity: {n}%",
+  "cornerRadius": "Corner Radius: {n}px",
+  "paddingPx": "Padding (px)",
+  "timeline": {
+    "tickSpacing": "Tick Spacing",
+    "day": "1 Day",
+    "month": "1 Month",
+    "years": {
+      "one": "{count} Year",
+      "other": "{count} Years"
+    },
+    "start": "Start",
+    "startYear": "Start (year)",
+    "end": "End",
+    "endYear": "End (year)",
+    "line": "Line",
+    "dots": "Dots",
+    "events": "Events",
+    "connector": "Connector offset",
+    "removeEvent": "Remove event",
+    "year": "Year",
+    "label": "Label",
+    "description": "Description (optional)",
+    "imageUrl": "Image URL (optional)",
+    "details": "Detailed description (shown on expand)",
+    "addEvent": "+ Add Event"
+  },
+  "media": {
+    "sourceUrl": "Source URL",
+    "uploading": "Uploading…",
+    "controls": "Show controls",
+    "autoplay": "Autoplay",
+    "loop": "Loop",
+    "muted": "Muted"
+  },
+  "video": {
+    "urlPlaceholder": "Video URL or upload below",
+    "upload": "↑ Upload MP4 / Video File",
+    "poster": "Poster Image URL",
+    "posterPlaceholder": "Thumbnail URL (optional)",
+    "startTime": "Start Time (s)",
+    "endTime": "End Time (s)",
+    "endPlaceholder": "end",
+    "speed": "Playback Speed"
+  },
+  "graph": {
+    "edit": "Edit Graph…",
+    "sliders": "Sliders on the slide",
+    "lockView": "Lock panning and zooming",
+    "hint": "When presenting: drag to move around, scroll to zoom, hover a curve to read its values."
+  },
+  "equation": {
+    "edit": "Edit Equation…",
+    "labels": "Labels",
+    "labelStyle": "Label style",
+    "callout": "Callout",
+    "brace": "Brace",
+    "sentence": "Sentence",
+    "whenPresenting": "When presenting",
+    "steps": "One term per step",
+    "hover": "Term under the pointer",
+    "both": "Both",
+    "firstTerm": "First term at step",
+    "hint": "The canvas shows every term labeled. Double-click to edit the terms."
+  },
+  "audio": {
+    "urlPlaceholder": "Audio URL"
+  },
+  "table": {
+    "addRow": "+ Row",
+    "removeRow": "- Row",
+    "addCol": "+ Col",
+    "removeCol": "- Col",
+    "headerRow": "Header row",
+    "headerBg": "Header BG",
+    "border": "Border",
+    "editCells": "Edit Cells"
+  },
+  "drawing": {
+    "title": "Drawing",
+    "smooth": "Auto-smooth",
+    "strokes": {
+      "one": "{count} stroke",
+      "other": "{count} strokes"
+    },
+    "clear": "Clear all strokes"
+  },
+  "plugin": {
+    "version": "Version {version}",
+    "page": "Its page",
+    "unavailable": "This version isn’t available any more.",
+    "use": "Use {version} in this deck",
+    "update": "Update this deck to {version}"
+  },
+  "box": {
+    "title": "Box",
+    "fit": "Fit",
+    "fixed": "Fixed size",
+    "shrink": "Shrink text",
+    "grow": "Grow box",
+    "autoTitle": "The box grows to fit its text",
+    "shrinkTitle": "The text gets smaller to fit the box",
+    "fixedTitle": "The box and its text keep their size",
+    "shadow": "Drop Shadow",
+    "blur": "Blur"
+  },
+  "arrange": {
+    "title": "Arrange",
+    "rot": "Rot",
+    "rotTitle": "Rotation angle in degrees",
+    "w": "W",
+    "h": "H",
+    "lock": "Lock element",
+    "anchorTitle": "The point of the element that snaps to the grid and guides",
+    "anchor": "Anchor point",
+    "anchors": {
+      "ul": "Upper Left",
+      "uc": "Upper Center",
+      "ur": "Upper Right",
+      "ml": "Middle Left",
+      "mc": "Center",
+      "mr": "Middle Right",
+      "ll": "Lower Left",
+      "lc": "Lower Center",
+      "lr": "Lower Right"
+    },
+    "pin": "Pin while scrolling",
+    "pinHint": "Stays on the screen while the rest of the slide scrolls past, so it sits within the first screen.",
+    "forward": "↑ Forward",
+    "backward": "↓ Backward"
+  },
+  "slide": {
+    "heading": "Slide {n}",
+    "selectHint": "Select something on the slide to format it.",
+    "background": "Background"
+  },
+  "animation": {
+    "entry": "Entry animation, as the slide opens",
+    "group": {
+      "fade": "Fade",
+      "zoom": "Zoom",
+      "slide": "Slide",
+      "flip": "Flip",
+      "zoomScale": "Zoom / Scale",
+      "highlight": "Highlight",
+      "other": "Other"
+    },
+    "fadeIn": "Fade In",
+    "fadeOut": "Fade Out",
+    "fadeUp": "Fade Up",
+    "fadeDown": "Fade Down",
+    "fadeLeft": "Fade Left",
+    "fadeRight": "Fade Right",
+    "zoomIn": "Zoom In",
+    "zoomOut": "Zoom Out",
+    "slideUp": "Slide Up",
+    "slideDown": "Slide Down",
+    "slideLeft": "Slide Left",
+    "slideRight": "Slide Right",
+    "flipX": "Flip X",
+    "flipY": "Flip Y",
+    "flipUp": "Flip Up",
+    "flipDown": "Flip Down",
+    "grow": "Grow",
+    "shrink": "Shrink",
+    "highlightRed": "Highlight Red",
+    "highlightGreen": "Highlight Green",
+    "highlightBlue": "Highlight Blue",
+    "currentRed": "Current Red",
+    "currentGreen": "Current Green",
+    "currentBlue": "Current Blue",
+    "strike": "Strike Through",
+    "semiFadeOut": "Semi Fade Out",
+    "delay": "Delay (ms)",
+    "duration": "Duration (ms)",
+    "appearOnClick": "Appear on click",
+    "order": "Order",
+    "animation": "Animation",
+    "selectHint": "Select something on the slide to animate it. How the slide itself comes in is below."
+  },
+  "interactions": {
+    "group": "Group: {name}",
+    "toggle": "Toggle",
+    "targets": "What {name} shows or hides",
+    "selectIt": "Select it",
+    "this": "{name} (this)",
+    "hiddenAtStart": "hidden at start",
+    "onName": "{label}: on {name}",
+    "stateOnName": "{label}: state on {name}",
+    "clickName": "Click a name to select it.",
+    "empty": "Nothing else is on this slide yet.",
+    "title": "Interactions",
+    "ownClicks": "This element takes its own clicks and hovers, but a click or hover on something else can still show or hide it.",
+    "onClick": "On click",
+    "imageClick": "This image expands or shows its pop-up text when clicked. Turn those off above to give it another click action.",
+    "nothing": "Nothing",
+    "goToSlide": "Go to slide",
+    "nextSlide": "Next slide",
+    "prevSlide": "Previous slide",
+    "visibility": "Show, hide or change elements",
+    "url": "Open web page",
+    "slideToGo": "Slide to go to",
+    "slideDeleted": "Slide was deleted",
+    "chooseSlide": "Choose a slide",
+    "nameClick": "click",
+    "nameHover": "hover",
+    "webAddress": "Web address",
+    "urlHint": "Opens https://, http:// and mailto: addresses.",
+    "newTab": "Open in a new tab",
+    "hoverStyle": "Hover style",
+    "brighten": "Brighten",
+    "lift": "Lift",
+    "grow": "Grow",
+    "onHover": "On hover",
+    "hoverHint": "Undone when the pointer moves off it and what it shows. On touch screens a tap turns it on and off.",
+    "hoverHintClick": "Undone when the pointer moves off it and what it shows. On touch screens a tap turns it on and off, unless it has a click action.",
+    "startHidden": "Hidden until a click or hover shows it",
+    "notShown": "Nothing on this slide shows it yet.",
+    "wholeGroup": "Applies to the whole group.",
+    "works": "Works when presenting, in exported HTML and on share links."
+  },
+  "states": {
+    "title": "States",
+    "toggle": "Toggle {name}",
+    "unnamed": "State",
+    "next": "Next state",
+    "deleted": "State was deleted",
+    "addTitle": "Add a state and record how the element looks in it",
+    "add": "+ State",
+    "recording": "Recording: move, resize, turn or recolor the element to change this state. Default or Esc stops.",
+    "recordingShape": "Recording: move, resize, turn or recolor the element, or change its shape, to change this state. Default or Esc stops.",
+    "name": "State name",
+    "takes": "Takes",
+    "durationLabel": "Duration in milliseconds",
+    "easing": "Easing",
+    "flipAcross": "Flip across",
+    "flipOver": "Flip over",
+    "scale": "Scale",
+    "shape": "Shape",
+    "shapeLabel": "Shape in this state",
+    "opacityLabel": "Opacity in this state",
+    "inFront": "In front of everything",
+    "clear": "Clear changes",
+    "delete": "Delete state",
+    "chooseHint": "Choose a state to record how the element looks in it. A click or hover puts it in a state (see On click and On hover).",
+    "startsAs": "Starts as",
+    "atStep": "At step",
+    "step": "Step {step}",
+    "stateAtStep": "State at step {step}",
+    "removeStepTitle": "Remove this step",
+    "removeStep": "Remove step {step}",
+    "addStepTitle": "Change state when the slide steps on, with → or a clicker",
+    "addStep": "+ Step",
+    "stepsHint": "Steps count with the slide's fragments: step 1 is the first press of → or a clicker. Going back undoes them.",
+    "backface": "Can't be seen while turned over (for flip cards)",
+    "zoomTitle": "Add a Zoomed state, and a click that toggles it",
+    "zoom": "Zoom in when clicked"
+  },
+  "transition": {
+    "title": "Transition",
+    "autoAnimate": "Auto-animate from previous slide",
+    "autoAnimateHint": "Elements with the same ID on adjacent slides will morph between positions. Duplicate a slide, rearrange elements, and enable this to see morphing transitions.",
+    "durationS": "Duration (s)",
+    "easing": {
+      "ease": "Ease",
+      "easeIn": "Ease In",
+      "easeOut": "Ease Out",
+      "easeInOut": "Ease In-Out",
+      "linear": "Linear"
+    },
+    "slideTransition": "Slide transition",
+    "type": {
+      "fade": "Fade",
+      "slide": "Slide",
+      "convex": "Convex",
+      "concave": "Concave",
+      "zoom": "Zoom",
+      "differentialRotation": "Differential Rotation"
+    },
+    "speed": "Speed",
+    "fast": "Fast",
+    "slow": "Slow"
+  },
+  "footer": {
+    "title": "Footer",
+    "show": "Show footer on this slide",
+    "pageNumber": "Show page number on this slide",
+    "sectionPlaceholder": "Section name (shown in footer)",
+    "activeSection": "Active Section",
+    "noSections": "No sections defined. Add them in Footer Style below.",
+    "section": "Section {n}"
+  },
+  "advanced": {
+    "title": "Advanced",
+    "hint": "Slide group, scrolling, present grid, layout grid and axis lines."
+  },
+  "slideGroup": {
+    "title": "Slide Group",
+    "position": "Slide {n} of {total} in group ({total} slides share page number)",
+    "remove": "Remove from group",
+    "ungroupAll": "Ungroup all",
+    "hint": "Group with adjacent slides to share the same page number.",
+    "withPrev": "Group with prev",
+    "withNext": "Group with next"
+  },
+  "scroll": {
+    "title": "Scrolling",
+    "scroll": "Scroll",
+    "down": "↓ Down",
+    "sideways": "→ Sideways",
+    "canvasWidth": "Canvas width",
+    "canvasHeight": "Canvas height",
+    "widthPx": "Width (px)",
+    "heightPx": "Height (px)",
+    "screens": "Screens",
+    "hintDown": "Presenting shows one screen at a time. Scroll down with the mouse wheel, trackpad or a finger; the arrow keys change slides as usual. PDF and PowerPoint export give a page per screen.",
+    "hintAcross": "Presenting shows one screen at a time. Scroll across with the mouse wheel, trackpad or a finger; the arrow keys change slides as usual. PDF and PowerPoint export give a page per screen.",
+    "hintOff": "Make the canvas taller or wider than the screen to scroll through this slide while presenting.",
+    "offCanvas": {
+      "one": "{count} element is off the canvas, so it doesn’t show.",
+      "other": "{count} elements are off the canvas, so they don’t show."
+    }
+  },
+  "presentGrid": {
+    "title": "Present Grid",
+    "defaultOn": "Default: grid on (controlled by top bar)",
+    "defaultOff": "Default: grid off (controlled by top bar)"
+  },
+  "layoutGrid": {
+    "title": "Layout Grid",
+    "show": "Show layout grid",
+    "columns": "Columns",
+    "rows": "Rows",
+    "gutter": "Gutter (px)",
+    "marginX": "Margin X (px)",
+    "marginY": "Margin Y (px)",
+    "snap": "Snap to columns/rows",
+    "presets": "Presets"
+  },
+  "axisLines": {
+    "title": "Axis Lines",
+    "vertical": "V",
+    "horizontal": "H",
+    "snap": "Snap",
+    "remove": "Remove axis line",
+    "add": "+ Add Axis Line"
+  },
+  "customCss": {
+    "title": "Custom CSS",
+    "hint": "CSS applied to all slides in presentations created from this template, when they're presented or exported."
+  }
+}

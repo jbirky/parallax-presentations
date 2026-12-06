@@ -1,23 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 import { useEffect, useState } from 'react'
 import { api } from '../utils/api'
 import BetaBadge from '../components/BetaBadge'
-import { ROLE_LABELS } from '../components/TeamsModal'
-
-const ROLE_NOTES = {
-  admin: 'As an admin, you’ll be able to invite people and change their roles.',
-  member: 'You’ll take one of the team’s seats.',
-  viewer: 'Viewers don’t take one of the team’s seats.',
-}
-
-const withArticle = role => `${['owner', 'admin'].includes(role) ? 'an' : 'a'} ${ROLE_LABELS[role].toLowerCase()}`
+import { useT } from '../i18n'
 
 // /teams/join/<token>: someone was sent a team's invite link. Says which team
 // and in what role and, once they accept, takes them to the dashboard with
 // the team open.
 export default function TeamJoinPage({ token }) {
+  const t = useT()
   const [invite, setInvite] = useState(null)
   const [error, setError] = useState('')
   const [joining, setJoining] = useState(false)
@@ -48,36 +41,39 @@ export default function TeamJoinPage({ token }) {
         {error ? (
           <>
             <p role="alert" style={{ margin: 0, fontSize: 14 }}>{error}</p>
-            <p style={{ margin: 0, fontSize: 13, color: 'var(--text-muted, #888)' }}>Ask the person who sent it for a new link.</p>
-            <a className="btn btn-secondary" href="/dashboard" style={{ justifyContent: 'center', textDecoration: 'none' }}>Go to your presentations</a>
+            <p style={{ margin: 0, fontSize: 13, color: 'var(--text-muted, #888)' }}>{t('pages.askNewLink')}</p>
+            <a className="btn btn-secondary" href="/dashboard" style={{ justifyContent: 'center', textDecoration: 'none' }}>{t('pages.toPresentations')}</a>
           </>
         ) : !invite ? (
-          <p style={{ margin: 0, fontSize: 14, color: 'var(--text-muted, #888)' }}>Opening the invitation…</p>
+          <p style={{ margin: 0, fontSize: 14, color: 'var(--text-muted, #888)' }}>{t('pages.openingInvitation')}</p>
         ) : invite.joined ? (
           <>
             <h1 style={{ margin: 0, fontSize: 18, fontWeight: 600, lineHeight: 1.4 }}>
-              You’re already in {invite.teamName}, as {withArticle(invite.yourRole)}.
+              {t(`pages.teamJoin.already.${invite.yourRole}`, { team: invite.teamName })}
             </h1>
-            <button className="btn btn-primary" onClick={() => toTeam(invite.teamId)} style={{ justifyContent: 'center' }}>Open the team</button>
+            <button className="btn btn-primary" onClick={() => toTeam(invite.teamId)} style={{ justifyContent: 'center' }}>{t('pages.teamJoin.openTeam')}</button>
           </>
         ) : (
           <>
             <h1 style={{ margin: 0, fontSize: 18, fontWeight: 600, lineHeight: 1.4 }}>
-              {invite.invitedBy ? `${invite.invitedBy} invited you` : 'You’re invited'} to join {invite.teamName} as {withArticle(invite.role)}
+              {invite.invitedBy
+                ? t(`pages.teamJoin.invitedBy.${invite.role}`, { name: invite.invitedBy, team: invite.teamName })
+                : t(`pages.teamJoin.invited.${invite.role}`, { team: invite.teamName })}
             </h1>
             {blocked ? (
               <p role="alert" style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>
-                {invite.wrongEmail || `Every seat in ${invite.teamName} is taken. Ask its owner to add a seat, then open this link again.`}
+                {invite.wrongEmail || t('pages.teamJoin.seatsFull', { team: invite.teamName })}
               </p>
             ) : (
-              <p style={{ margin: 0, fontSize: 13, color: 'var(--text-muted, #888)', lineHeight: 1.5 }}>{ROLE_NOTES[invite.role]}</p>
+              <p style={{ margin: 0, fontSize: 13, color: 'var(--text-muted, #888)', lineHeight: 1.5 }}>{t(`pages.teamJoin.roleNotes.${invite.role}`)}</p>
             )}
             {!blocked && (
               <button className="btn btn-primary" onClick={join} disabled={joining} style={{ justifyContent: 'center' }}>
-                {joining ? 'Joining…' : 'Join the team'}
+                {joining ? t('pages.teamJoin.joining') : t('pages.teamJoin.join')}
               </button>
             )}
-            <a className="btn btn-ghost" href="/dashboard" style={{ justifyContent: 'center', textDecoration: 'none' }}>Not now</a>
+            <a className="btn btn-ghost" href="/dashboard" style={{ justifyContent: 'center', textDecoration: 'none' }}>{t('pages.notNow')}</a>
+
           </>
         )}
       </div>

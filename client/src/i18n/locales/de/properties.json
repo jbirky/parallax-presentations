@@ -1,0 +1,738 @@
+{
+  "_review": [
+    "*"
+  ],
+  "easing": {
+    "smooth": "Weich",
+    "easeInOut": "Ein- und ausfedern",
+    "easeOut": "Ausfedern",
+    "easeIn": "Einfedern",
+    "steady": "Gleichmäßig",
+    "spring": "Federnd"
+  },
+  "code": {
+    "plainText": "Nur Text",
+    "edit": "Code bearbeiten",
+    "language": "Sprache"
+  },
+  "citation": {
+    "textPlaceholder": "z. B. Müller et al. (2023)",
+    "link": "Link (optional)",
+    "title": "Zitat",
+    "cites": "Zitiert {title}",
+    "stopTitle": "Nicht mehr zitieren, außer der Text nennt es",
+    "stop": "Nicht mehr zitieren",
+    "display": "Anzeige",
+    "caption": "Quellenleiste",
+    "side": "Seitliche Angabe",
+    "align": "Ausrichtung"
+  },
+  "copy": {
+    "failed": "Kopieren fehlgeschlagen: {message}",
+    "as": "{format} kopieren",
+    "truthTable": "Wahrheitstabelle kopieren",
+    "expression": "Ausdruck kopieren"
+  },
+  "font": {
+    "useGlobal": "↺ Global verwenden ({font})",
+    "defaultSans": "Standard-Sans",
+    "group": {
+      "sansSerif": "Serifenlos",
+      "rounded": "Abgerundet",
+      "condensed": "Schmal",
+      "serif": "Serif",
+      "monospace": "Monospace",
+      "display": "Display"
+    }
+  },
+  "element": {
+    "text": "Textfeld",
+    "textpath": "Textpfad",
+    "text3d": "3D-Text",
+    "kinetic": "Kinetischer Text",
+    "image": "Bild",
+    "shape": "Form",
+    "table": "Tabelle",
+    "video": "Video",
+    "audio": "Audio",
+    "model": "3D-Modell",
+    "icon": "Symbol",
+    "callout": "Markierung",
+    "drawing": "Zeichnung",
+    "html": "HTML-Einbettung",
+    "d3": "D3-Einbettung",
+    "p5": "p5.js-Sketch",
+    "code": "Code",
+    "latex": "LaTeX",
+    "markdown": "Markdown",
+    "equation": "Interaktive Formel",
+    "timeline": "Zeitleiste",
+    "graph": "Graph",
+    "tikz": "TikZ-Diagramm",
+    "diagram": "Diagramm",
+    "feynman": "Feynman-Diagramm",
+    "circuit": "Schaltplan",
+    "logic": "Logikschaltung",
+    "freebody": "Freikörperbild",
+    "venn": "Venn-Diagramm",
+    "timing": "Zeitdiagramm",
+    "gantt": "Gantt-Diagramm",
+    "chart": "Diagramm",
+    "music": "Notensatz",
+    "imageviewer": "Bildbetrachter",
+    "raydiagram": "Strahlengang",
+    "geometry": "Geometrische Konstruktion",
+    "molecule": "Molekül",
+    "periodic": "Periodensystem",
+    "harmonics": "Kugelflächenfunktionen",
+    "poll": "Umfrage",
+    "graph3d": "3D-Graph",
+    "generic": "Element"
+  },
+  "uploadFailed": "Hochladen fehlgeschlagen: {message}",
+  "model": {
+    "wrongFile": "3D-Modelle können STL- oder GLB-Dateien sein.",
+    "file": "Modelldatei",
+    "replace": "↑ STL-/GLB-Datei ersetzen",
+    "view": "Ansicht",
+    "views": {
+      "iso": "Isometrisch",
+      "front": "Vorne",
+      "top": "Oben",
+      "right": "Rechts"
+    },
+    "upAxis": "Hochachse",
+    "upAxisTitle": "Automatisch: Z für STL, Y für GLB",
+    "colorTitle": "STL-Dateien ohne eigene Farben",
+    "color": "Farbe (STL)",
+    "background": "Hintergrund",
+    "transparent": "Transparenter Hintergrund",
+    "autoRotate": "Von selbst drehen",
+    "edges": "Kanten zeigen",
+    "hint": "Ziehen zum Drehen, Scrollen zum Zoomen, mit Rechtsklick ziehen zum Verschieben: auf der Arbeitsfläche, sobald es ausgewählt ist, und beim Präsentieren."
+  },
+  "noSlide": "Keine Folie ausgewählt",
+  "preview": {
+    "title": "Vorschau von Folie {n} in einem neuen Fenster",
+    "button": "Vorschau Folie {n}"
+  },
+  "math": {
+    "title": "Inline-Mathe",
+    "close": "Mathe-Editor schließen",
+    "source": "LaTeX-Quelltext",
+    "display": "Abgesetzt (zentrierter Block)",
+    "fontSize": "Schriftgröße (px)"
+  },
+  "tabs": {
+    "label": "Inspektor",
+    "format": "Format",
+    "animate": "Animation",
+    "slide": "Folie"
+  },
+  "multi": {
+    "selected": {
+      "one": "{count} Element ausgewählt",
+      "other": "{count} Elemente ausgewählt"
+    },
+    "deleteAll": "Alle löschen"
+  },
+  "text": {
+    "lineHeight": "Zeilenhöhe",
+    "letterSpacing": "Zeichen (px)",
+    "wordSpacing": "Wort (px)",
+    "fontSize": "Schriftgröße",
+    "fontFamily": "Schriftart",
+    "weight": "Stärke",
+    "style": "Stil",
+    "weights": {
+      "thin": "Dünn",
+      "light": "Leicht",
+      "normal": "Normal",
+      "medium": "Mittel",
+      "bold": "Fett",
+      "black": "Black",
+      "extraBold": "Extrafett"
+    },
+    "styles": {
+      "normal": "Normal",
+      "italic": "Kursiv",
+      "oblique": "Schräg"
+    },
+    "align": "Ausrichtung",
+    "textColor": "Textfarbe",
+    "textColorTitle": "Textfarbe"
+  },
+  "html": {
+    "editContent": "Inhalt bearbeiten…",
+    "editCode": "HTML-/D3-Code bearbeiten",
+    "formHint": "Seine Wörter und Zahlen sind ein Formular: Doppelklick auf das Element öffnet es",
+    "codeHint": "Doppelklick auf das Element öffnet den Code-Editor",
+    "stepsTitle": "Klicks der Folie, die sein Skript mit parallax.onStep hört",
+    "steps": "Schritte"
+  },
+  "steps": {
+    "firstStep": "Erster Schritt bei Folienschritt",
+    "firstView": "Erste Ansicht bei Folienschritt",
+    "fadeEarlier": "Frühere Schritte verblassen",
+    "dimEarlier": "Frühere Schritte abdunkeln"
+  },
+  "p5": {
+    "edit": "p5.js-Sketch bearbeiten",
+    "hint": "Doppelklick auf das Element öffnet den Sketch-Editor"
+  },
+  "diagram": {
+    "lines": "Linien",
+    "lineColor": "Linien- und Beschriftungsfarbe",
+    "symbols": "Symbole",
+    "usSymbols": "US-Symbole",
+    "iecSymbols": "IEC-Symbole",
+    "colors": "Farben",
+    "forDark": "Für dunkle Folie",
+    "forLight": "Für helle Folie",
+    "build": "Aufbau",
+    "allAtOnce": "Alles auf einmal"
+  },
+  "feynman": {
+    "edit": "Diagramm bearbeiten…",
+    "hint": "Die Arbeitsfläche zeigt das ganze Diagramm. Doppelklick zum Bearbeiten."
+  },
+  "circuit": {
+    "edit": "Schaltung bearbeiten…",
+    "flow": "Strom zeigen und Lampen leuchten lassen",
+    "readings": "Messwerte zeigen",
+    "hint": "Die Arbeitsfläche zeigt die Schaltung im Endzustand; beim Präsentieren fließt der Strom. Doppelklick zum Bearbeiten."
+  },
+  "logic": {
+    "edit": "Logikschaltung bearbeiten…",
+    "values": "Leitungen nach Signal färben",
+    "table": "Wahrheitstabelle zeigen",
+    "hint": "Die Arbeitsfläche zeigt das Diagramm, wie die Folie beginnt. Doppelklick zum Bearbeiten."
+  },
+  "freebody": {
+    "edit": "Freikörperbild bearbeiten…",
+    "values": "Werte an die Beschriftungen schreiben",
+    "hint": "Die Arbeitsfläche zeigt jede Kraft. Doppelklick zum Bearbeiten."
+  },
+  "timing": {
+    "edit": "Zeitdiagramm bearbeiten…",
+    "hint": "Die Arbeitsfläche zeigt jeden Zyklus. Doppelklick zum Bearbeiten."
+  },
+  "gantt": {
+    "edit": "Gantt-Diagramm bearbeiten…",
+    "byTask": "Eine Aufgabe pro Schritt",
+    "bySection": "Ein Abschnitt pro Schritt",
+    "hint": "Die Arbeitsfläche zeigt jede Aufgabe. Doppelklick zum Bearbeiten."
+  },
+  "chart": {
+    "edit": {
+      "bar": "Balkendiagramm bearbeiten…",
+      "line": "Liniendiagramm bearbeiten…",
+      "waterfall": "Wasserfalldiagramm bearbeiten…",
+      "pie": "Kreisdiagramm bearbeiten…"
+    },
+    "bySlice": "Ein Segment pro Schritt",
+    "byPoint": "Ein Punkt pro Schritt",
+    "byBar": "Ein Balken pro Schritt",
+    "byCategory": "Eine Kategorie pro Schritt",
+    "byLine": "Eine Linie pro Schritt",
+    "bySeries": "Eine Reihe pro Schritt",
+    "hint": "Die Arbeitsfläche zeigt das ganze Diagramm. Doppelklick, um seine Daten zu bearbeiten."
+  },
+  "music": {
+    "edit": "Noten bearbeiten…",
+    "noteNames": "Notennamen",
+    "letters": "Buchstaben (C D E)",
+    "solfege": "Solmisation (do re mi)",
+    "byMeasure": "Ein Takt pro Schritt",
+    "byLine": "Eine Zeile pro Schritt",
+    "player": "Abspielknopf beim Präsentieren",
+    "hint": "Die Arbeitsfläche zeigt die ganze Partitur. Doppelklick zum Bearbeiten oder Abspielen."
+  },
+  "viewer": {
+    "edit": "Bildbetrachter bearbeiten…",
+    "mode": {
+      "zoom": "Zoom",
+      "slider": "Schieberegler",
+      "fade": "Überblenden",
+      "side": "Nebeneinander"
+    },
+    "hint": "{mode}. Die Arbeitsfläche zeigt den Startpunkt. Doppelklick zum Bearbeiten.",
+    "hintSteps": {
+      "one": "{mode}, {count} Ansicht in Schritten. Die Arbeitsfläche zeigt den Startpunkt. Doppelklick zum Bearbeiten.",
+      "other": "{mode}, {count} Ansichten in Schritten. Die Arbeitsfläche zeigt den Startpunkt. Doppelklick zum Bearbeiten."
+    }
+  },
+  "ray": {
+    "edit": "Strahlengang bearbeiten…",
+    "hint": "Die Arbeitsfläche zeigt jeden Strahl. Doppelklick zum Bearbeiten."
+  },
+  "geometry": {
+    "edit": "Geometrie bearbeiten…",
+    "axes": "Achsen",
+    "grid": "Raster",
+    "hint": "Die Arbeitsfläche zeigt die ganze Konstruktion. Beim Präsentieren kann jeder ihre blauen und grünen Punkte ziehen; wird die Folie erneut gezeigt, ist sie wieder wie gespeichert. Doppelklick zum Bearbeiten."
+  },
+  "venn": {
+    "edit": "Venn-Diagramm bearbeiten…",
+    "hint": "Die Arbeitsfläche zeigt den letzten Schritt. Doppelklick zum Bearbeiten."
+  },
+  "tikz": {
+    "edit": "TikZ-Diagramm bearbeiten"
+  },
+  "latex": {
+    "edit": "LaTeX / TikZ bearbeiten",
+    "hint": "Doppelklick auf das Element öffnet den Editor"
+  },
+  "textpath": {
+    "content": "Textinhalt",
+    "angle": "Winkel (°)",
+    "alignment": "Ausrichtung",
+    "offset": "Versatz (%)",
+    "anchor": {
+      "start": "Anfang",
+      "middle": "Mitte",
+      "end": "Ende"
+    },
+    "pathShape": "Pfadform",
+    "shape": {
+      "line": "Linie",
+      "arc": "Bogen",
+      "circle": "Kreis",
+      "wave": "Welle"
+    },
+    "arcHint": "Der Winkel steuert die Bogenweite. Ändere die Höhe, um den vertikalen Raum anzupassen.",
+    "circleHint": "Der Text folgt einer Ellipse. Breite/Höhe steuern die Ellipse.",
+    "showPath": "Pfad-Hilfslinie zeigen",
+    "pathPosition": "Pfadposition",
+    "side": {
+      "base": "Grundlinie",
+      "mid": "Mitte",
+      "cap": "Oberlänge",
+      "below": "Darunter",
+      "leftEdge": "← Links",
+      "rightEdge": "Rechts →"
+    },
+    "edgeHint": "Ändere die Höhe des Elements, um die Pfadlänge zu steuern. Der Text läuft oben → unten entlang der Kante."
+  },
+  "text3d": {
+    "flat": "Flach",
+    "extruded": "Extrudiert",
+    "angle": "Winkel",
+    "preset": {
+      "front": "Vorne",
+      "turn-left": "Nach links",
+      "turn-right": "Nach rechts",
+      "lean-back": "Zurückgelehnt"
+    },
+    "dragHint": "Oder doppelklicke auf den Text auf der Folie und zieh ihn, um ihn zu kippen",
+    "depth": "Tiefe",
+    "turn": "Drehen",
+    "lean": "Neigen",
+    "perspective": "Perspektive",
+    "perspectiveHint": "Eine geringere Perspektive wirkt näher und dramatischer",
+    "face": "Vorderseite",
+    "sides": "Seiten",
+    "sideShade": "Seitenschattierung: {n}%"
+  },
+  "markdown": {
+    "content": "Markdown-Inhalt"
+  },
+  "callout": {
+    "number": "Nummer",
+    "bgColor": "Hintergrund"
+  },
+  "shape": {
+    "stroke": "Kontur",
+    "fill": "Füllung",
+    "transparentFill": "Transparente Füllung",
+    "transparentStroke": "Transparente Kontur",
+    "strokeWidth": "Konturstärke: {n}px",
+    "strokeStyle": "Konturstil",
+    "solid": "Durchgezogen",
+    "dashed": "Gestrichelt",
+    "dotted": "Gepunktet",
+    "centerX": "Mitte X",
+    "centerY": "Mitte Y",
+    "outerR": "Äußerer R",
+    "innerR": "Innerer R",
+    "label": "Beschriftung",
+    "labelPlaceholder": "Text in der Form",
+    "textSize": "Textgröße",
+    "reflow": "Text an die Form anpassen"
+  },
+  "icon": {
+    "name": "Symbol: {name}"
+  },
+  "roundCorners": "Runde Ecken: {n}px",
+  "image": {
+    "objectFit": "Einpassen",
+    "fit": {
+      "contain": "einpassen",
+      "cover": "füllen",
+      "fill": "strecken",
+      "none": "keine"
+    },
+    "brightness": "Helligkeit: {n}%",
+    "contrast": "Kontrast: {n}%",
+    "grayscale": "Graustufen: {n}%",
+    "clickToExpand": "Beim Präsentieren per Klick vergrößern",
+    "popup": "Pop-up-Text (Präsentieren)",
+    "popupPlaceholder": "Klicken, um diesen Text zu zeigen...",
+    "popupPosition": "Position",
+    "popupBelow": "Darunter",
+    "popupCenter": "Zentriert",
+    "popupSide": "Seitlich",
+    "popupFontSize": "Schriftgröße"
+  },
+  "opacityPct": "Deckkraft: {n}%",
+  "cornerRadius": "Eckenradius: {n}px",
+  "paddingPx": "Innenabstand (px)",
+  "timeline": {
+    "tickSpacing": "Teilstrichabstand",
+    "day": "1 Tag",
+    "month": "1 Monat",
+    "years": {
+      "one": "{count} Jahr",
+      "other": "{count} Jahre"
+    },
+    "start": "Beginn",
+    "startYear": "Beginn (Jahr)",
+    "end": "Ende",
+    "endYear": "Ende (Jahr)",
+    "line": "Linie",
+    "dots": "Punkte",
+    "events": "Ereignisse",
+    "connector": "Versatz der Verbinder",
+    "removeEvent": "Ereignis entfernen",
+    "year": "Jahr",
+    "label": "Beschriftung",
+    "description": "Beschreibung (optional)",
+    "imageUrl": "Bild-URL (optional)",
+    "details": "Ausführliche Beschreibung (beim Aufklappen)",
+    "addEvent": "+ Ereignis"
+  },
+  "media": {
+    "sourceUrl": "Quell-URL",
+    "uploading": "Wird hochgeladen…",
+    "controls": "Steuerelemente zeigen",
+    "autoplay": "Autoplay",
+    "loop": "Schleife",
+    "muted": "Stumm"
+  },
+  "video": {
+    "urlPlaceholder": "Video-URL oder unten hochladen",
+    "upload": "↑ MP4-/Videodatei hochladen",
+    "poster": "Vorschaubild-URL",
+    "posterPlaceholder": "Thumbnail-URL (optional)",
+    "startTime": "Startzeit (s)",
+    "endTime": "Endzeit (s)",
+    "endPlaceholder": "Ende",
+    "speed": "Wiedergabetempo"
+  },
+  "graph": {
+    "edit": "Graph bearbeiten…",
+    "sliders": "Schieberegler auf der Folie",
+    "lockView": "Verschieben und Zoomen sperren",
+    "hint": "Beim Präsentieren: ziehen zum Bewegen, scrollen zum Zoomen, über eine Kurve fahren, um ihre Werte abzulesen."
+  },
+  "equation": {
+    "edit": "Formel bearbeiten…",
+    "labels": "Beschriftungen",
+    "labelStyle": "Beschriftungsstil",
+    "callout": "Hinweis",
+    "brace": "Klammer",
+    "sentence": "Satz",
+    "whenPresenting": "Beim Präsentieren",
+    "steps": "Ein Term pro Schritt",
+    "hover": "Term unter dem Zeiger",
+    "both": "Beides",
+    "firstTerm": "Erster Term bei Schritt",
+    "hint": "Die Arbeitsfläche zeigt jeden Term beschriftet. Doppelklick, um die Terme zu bearbeiten."
+  },
+  "audio": {
+    "urlPlaceholder": "Audio-URL"
+  },
+  "table": {
+    "addRow": "+ Zeile",
+    "removeRow": "- Zeile",
+    "addCol": "+ Spalte",
+    "removeCol": "- Spalte",
+    "headerRow": "Kopfzeile",
+    "headerBg": "Kopf-Hintergrund",
+    "border": "Rahmen",
+    "editCells": "Zellen bearbeiten"
+  },
+  "drawing": {
+    "title": "Zeichnung",
+    "smooth": "Automatisch glätten",
+    "strokes": {
+      "one": "{count} Strich",
+      "other": "{count} Striche"
+    },
+    "clear": "Alle Striche löschen"
+  },
+  "plugin": {
+    "version": "Version {version}",
+    "page": "Seine Seite",
+    "unavailable": "Diese Version ist nicht mehr verfügbar.",
+    "use": "{version} in dieser Präsentation verwenden",
+    "update": "Diese Präsentation auf {version} aktualisieren"
+  },
+  "box": {
+    "title": "Kasten",
+    "fit": "Anpassen",
+    "fixed": "Feste Größe",
+    "shrink": "Text verkleinern",
+    "grow": "Kasten vergrößern",
+    "autoTitle": "Der Kasten wächst mit seinem Text",
+    "shrinkTitle": "Der Text wird kleiner, damit er in den Kasten passt",
+    "fixedTitle": "Kasten und Text behalten ihre Größe",
+    "shadow": "Schlagschatten",
+    "blur": "Unschärfe"
+  },
+  "arrange": {
+    "title": "Anordnen",
+    "rot": "Dreh.",
+    "rotTitle": "Drehwinkel in Grad",
+    "w": "B",
+    "h": "H",
+    "lock": "Element sperren",
+    "anchorTitle": "Der Punkt des Elements, der am Raster und an Hilfslinien einrastet",
+    "anchor": "Ankerpunkt",
+    "anchors": {
+      "ul": "Oben links",
+      "uc": "Oben Mitte",
+      "ur": "Oben rechts",
+      "ml": "Mitte links",
+      "mc": "Mitte",
+      "mr": "Mitte rechts",
+      "ll": "Unten links",
+      "lc": "Unten Mitte",
+      "lr": "Unten rechts"
+    },
+    "pin": "Beim Scrollen fixieren",
+    "pinHint": "Bleibt auf dem Bildschirm, während der Rest der Folie vorbeiscrollt, liegt also im ersten Bildschirm.",
+    "forward": "↑ Nach vorn",
+    "backward": "↓ Nach hinten"
+  },
+  "slide": {
+    "heading": "Folie {n}",
+    "selectHint": "Wähle etwas auf der Folie aus, um es zu formatieren.",
+    "background": "Hintergrund"
+  },
+  "animation": {
+    "entry": "Eingangsanimation beim Öffnen der Folie",
+    "group": {
+      "fade": "Einblenden",
+      "zoom": "Zoom",
+      "slide": "Schieben",
+      "flip": "Drehen",
+      "zoomScale": "Zoom / Skalieren",
+      "highlight": "Hervorheben",
+      "other": "Sonstige"
+    },
+    "fadeIn": "Einblenden",
+    "fadeOut": "Ausblenden",
+    "fadeUp": "Einblenden nach oben",
+    "fadeDown": "Einblenden nach unten",
+    "fadeLeft": "Einblenden nach links",
+    "fadeRight": "Einblenden nach rechts",
+    "zoomIn": "Hineinzoomen",
+    "zoomOut": "Herauszoomen",
+    "slideUp": "Nach oben schieben",
+    "slideDown": "Nach unten schieben",
+    "slideLeft": "Nach links schieben",
+    "slideRight": "Nach rechts schieben",
+    "flipX": "Drehen X",
+    "flipY": "Drehen Y",
+    "flipUp": "Nach oben drehen",
+    "flipDown": "Nach unten drehen",
+    "grow": "Wachsen",
+    "shrink": "Schrumpfen",
+    "highlightRed": "Rot hervorheben",
+    "highlightGreen": "Grün hervorheben",
+    "highlightBlue": "Blau hervorheben",
+    "currentRed": "Aktuell rot",
+    "currentGreen": "Aktuell grün",
+    "currentBlue": "Aktuell blau",
+    "strike": "Durchstreichen",
+    "semiFadeOut": "Halb ausblenden",
+    "delay": "Verzögerung (ms)",
+    "duration": "Dauer (ms)",
+    "appearOnClick": "Bei Klick erscheinen",
+    "order": "Reihenfolge",
+    "animation": "Animation",
+    "selectHint": "Wähle etwas auf der Folie aus, um es zu animieren. Wie die Folie selbst erscheint, steht unten."
+  },
+  "interactions": {
+    "group": "Gruppe: {name}",
+    "toggle": "Umschalten",
+    "targets": "Was {name} zeigt oder ausblendet",
+    "selectIt": "Auswählen",
+    "this": "{name} (dieses)",
+    "hiddenAtStart": "anfangs verborgen",
+    "onName": "{label}: bei {name}",
+    "stateOnName": "{label}: Zustand bei {name}",
+    "clickName": "Klick auf einen Namen, um ihn auszuwählen.",
+    "empty": "Noch nichts anderes auf dieser Folie.",
+    "title": "Interaktionen",
+    "ownClicks": "Dieses Element verarbeitet seine eigenen Klicks und Hover, aber ein Klick oder Hover auf etwas anderes kann es trotzdem zeigen oder ausblenden.",
+    "onClick": "Bei Klick",
+    "imageClick": "Dieses Bild vergrößert sich oder zeigt seinen Pop-up-Text, wenn es angeklickt wird. Schalte das oben aus, um ihm eine andere Klickaktion zu geben.",
+    "nothing": "Nichts",
+    "goToSlide": "Zu Folie springen",
+    "nextSlide": "Nächste Folie",
+    "prevSlide": "Vorherige Folie",
+    "visibility": "Elemente zeigen, ausblenden oder ändern",
+    "url": "Webseite öffnen",
+    "slideToGo": "Zielfolie",
+    "slideDeleted": "Folie wurde gelöscht",
+    "chooseSlide": "Folie wählen",
+    "nameClick": "Klick",
+    "nameHover": "Hover",
+    "webAddress": "Webadresse",
+    "urlHint": "Öffnet https://-, http://- und mailto:-Adressen.",
+    "newTab": "In neuem Tab öffnen",
+    "hoverStyle": "Hover-Stil",
+    "brighten": "Aufhellen",
+    "lift": "Anheben",
+    "grow": "Vergrößern",
+    "onHover": "Bei Hover",
+    "hoverHint": "Wird rückgängig gemacht, wenn der Zeiger es und das Gezeigte verlässt. Auf Touchscreens schaltet ein Tippen es an und aus.",
+    "hoverHintClick": "Wird rückgängig gemacht, wenn der Zeiger es und das Gezeigte verlässt. Auf Touchscreens schaltet ein Tippen es an und aus, außer es hat eine Klickaktion.",
+    "startHidden": "Verborgen, bis ein Klick oder Hover es zeigt",
+    "notShown": "Noch nichts auf dieser Folie zeigt es.",
+    "wholeGroup": "Gilt für die ganze Gruppe.",
+    "works": "Funktioniert beim Präsentieren, in exportiertem HTML und über Teilen-Links."
+  },
+  "states": {
+    "title": "Zustände",
+    "toggle": "{name} umschalten",
+    "unnamed": "Zustand",
+    "next": "Nächster Zustand",
+    "deleted": "Zustand wurde gelöscht",
+    "addTitle": "Einen Zustand hinzufügen und aufnehmen, wie das Element darin aussieht",
+    "add": "+ Zustand",
+    "recording": "Aufnahme: Verschiebe, skaliere, drehe oder färbe das Element um, um diesen Zustand zu ändern. Standard oder Esc beendet.",
+    "recordingShape": "Aufnahme: Verschiebe, skaliere, drehe oder färbe das Element um oder ändere seine Form, um diesen Zustand zu ändern. Standard oder Esc beendet.",
+    "name": "Name des Zustands",
+    "takes": "Dauer",
+    "durationLabel": "Dauer in Millisekunden",
+    "easing": "Beschleunigung",
+    "flipAcross": "Quer drehen",
+    "flipOver": "Umdrehen",
+    "scale": "Skalierung",
+    "shape": "Form",
+    "shapeLabel": "Form in diesem Zustand",
+    "opacityLabel": "Deckkraft in diesem Zustand",
+    "inFront": "Vor allem anderen",
+    "clear": "Änderungen löschen",
+    "delete": "Zustand löschen",
+    "chooseHint": "Wähle einen Zustand, um aufzunehmen, wie das Element darin aussieht. Ein Klick oder Hover versetzt es in einen Zustand (siehe Bei Klick und Bei Hover).",
+    "startsAs": "Beginnt als",
+    "atStep": "Bei Schritt",
+    "step": "Schritt {step}",
+    "stateAtStep": "Zustand bei Schritt {step}",
+    "removeStepTitle": "Diesen Schritt entfernen",
+    "removeStep": "Schritt {step} entfernen",
+    "addStepTitle": "Zustand ändern, wenn die Folie weiterschaltet, mit → oder einem Presenter",
+    "addStep": "+ Schritt",
+    "stepsHint": "Schritte zählen mit den Fragmenten der Folie: Schritt 1 ist der erste Druck auf → oder den Presenter. Zurückgehen macht sie rückgängig.",
+    "backface": "Umgedreht nicht sichtbar (für Wendekarten)",
+    "zoomTitle": "Einen Zustand „Vergrößert“ hinzufügen und einen Klick, der ihn umschaltet",
+    "zoom": "Bei Klick hineinzoomen"
+  },
+  "transition": {
+    "title": "Übergang",
+    "autoAnimate": "Auto-Animation von vorheriger Folie",
+    "autoAnimateHint": "Elemente mit derselben ID auf benachbarten Folien gleiten zwischen ihren Positionen. Dupliziere eine Folie, ordne die Elemente neu an und aktiviere dies, um fließende Übergänge zu sehen.",
+    "durationS": "Dauer (s)",
+    "easing": {
+      "ease": "Weich",
+      "easeIn": "Einfedern",
+      "easeOut": "Ausfedern",
+      "easeInOut": "Ein- und ausfedern",
+      "linear": "Linear"
+    },
+    "slideTransition": "Folienübergang",
+    "type": {
+      "fade": "Überblenden",
+      "slide": "Schieben",
+      "convex": "Konvex",
+      "concave": "Konkav",
+      "zoom": "Zoom",
+      "differentialRotation": "Differentielle Rotation"
+    },
+    "speed": "Tempo",
+    "fast": "Schnell",
+    "slow": "Langsam"
+  },
+  "footer": {
+    "title": "Fußzeile",
+    "show": "Fußzeile auf dieser Folie zeigen",
+    "pageNumber": "Seitenzahl auf dieser Folie zeigen",
+    "sectionPlaceholder": "Abschnittsname (in der Fußzeile)",
+    "activeSection": "Aktiver Abschnitt",
+    "noSections": "Keine Abschnitte festgelegt. Füge sie unten unter Fußzeilenstil hinzu.",
+    "section": "Abschnitt {n}"
+  },
+  "advanced": {
+    "title": "Erweitert",
+    "hint": "Foliengruppe, Scrollen, Raster beim Präsentieren, Layoutraster und Achslinien."
+  },
+  "slideGroup": {
+    "title": "Foliengruppe",
+    "position": "Folie {n} von {total} in der Gruppe ({total} Folien teilen sich eine Seitenzahl)",
+    "remove": "Aus Gruppe entfernen",
+    "ungroupAll": "Alle lösen",
+    "hint": "Mit benachbarten Folien gruppieren, um dieselbe Seitenzahl zu teilen.",
+    "withPrev": "Mit vorheriger",
+    "withNext": "Mit nächster"
+  },
+  "scroll": {
+    "title": "Scrollen",
+    "scroll": "Scrollen",
+    "down": "↓ Nach unten",
+    "sideways": "→ Seitwärts",
+    "canvasWidth": "Breite der Fläche",
+    "canvasHeight": "Höhe der Fläche",
+    "widthPx": "Breite (px)",
+    "heightPx": "Höhe (px)",
+    "screens": "Bildschirme",
+    "hintDown": "Beim Präsentieren wird ein Bildschirm nach dem anderen gezeigt. Scroll mit Mausrad, Trackpad oder Finger nach unten; die Pfeiltasten wechseln wie gewohnt die Folien. PDF- und PowerPoint-Export ergeben eine Seite pro Bildschirm.",
+    "hintAcross": "Beim Präsentieren wird ein Bildschirm nach dem anderen gezeigt. Scroll mit Mausrad, Trackpad oder Finger seitwärts; die Pfeiltasten wechseln wie gewohnt die Folien. PDF- und PowerPoint-Export ergeben eine Seite pro Bildschirm.",
+    "hintOff": "Mach die Fläche höher oder breiter als den Bildschirm, um beim Präsentieren durch diese Folie zu scrollen.",
+    "offCanvas": {
+      "one": "{count} Element liegt außerhalb der Fläche und wird daher nicht gezeigt.",
+      "other": "{count} Elemente liegen außerhalb der Fläche und werden daher nicht gezeigt."
+    }
+  },
+  "presentGrid": {
+    "title": "Raster beim Präsentieren",
+    "defaultOn": "Standard: Raster an (über die obere Leiste)",
+    "defaultOff": "Standard: Raster aus (über die obere Leiste)"
+  },
+  "layoutGrid": {
+    "title": "Layoutraster",
+    "show": "Layoutraster zeigen",
+    "columns": "Spalten",
+    "rows": "Zeilen",
+    "gutter": "Abstand (px)",
+    "marginX": "Rand X (px)",
+    "marginY": "Rand Y (px)",
+    "snap": "An Spalten/Zeilen einrasten",
+    "presets": "Vorgaben"
+  },
+  "axisLines": {
+    "title": "Achslinien",
+    "vertical": "V",
+    "horizontal": "H",
+    "snap": "Einrasten",
+    "remove": "Achslinie entfernen",
+    "add": "+ Achslinie"
+  },
+  "customCss": {
+    "title": "Eigenes CSS",
+    "hint": "CSS, das beim Präsentieren oder Exportieren auf alle Folien von Präsentationen angewendet wird, die aus dieser Vorlage erstellt wurden."
+  }
+}

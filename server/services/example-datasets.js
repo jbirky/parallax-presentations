@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The datasets the landing page's example decks plot
 // (client/src/examples/datasets.js, through deck-html.js). The server

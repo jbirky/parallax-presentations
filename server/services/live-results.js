@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A live session's answers as a CSV file, for its presenter: a row an answer,
 // with its question, sorted within each question so none says who gave it or

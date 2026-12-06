@@ -1,16 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 import { useState } from 'react'
 import { Plus, Presentation, Folder, FolderPlus, Pencil, Trash2, LayoutGrid, List, ChevronRight, ArrowUp, ArrowDown } from 'lucide-react'
 import { folderTrail, foldersIn, isWithin } from '../utils/folders'
+import { useI18n } from '../i18n'
 
 // What's being dragged, in dataTransfer: { kind: 'deck' | 'folder', id }
 const DRAG_TYPE = 'application/x-parallax-item'
 const small = { padding: '5px 10px', fontSize: 12 }
 
-function formatDate(iso) {
-  return iso ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''
+function formatDate(iso, locale) {
+  return iso ? new Date(iso).toLocaleDateString(locale, { month: 'short', day: 'numeric', year: 'numeric' }) : ''
 }
 
 const dragged = e => {
@@ -20,14 +21,15 @@ const carriesItem = e => [...(e.dataTransfer?.types || [])].includes(DRAG_TYPE)
 
 // Asks for a folder's name in place
 function FolderName({ initial = '', label, onSave, onCancel }) {
+  const { t } = useI18n()
   const [name, setName] = useState(initial)
   return (
     <form style={{ display: 'flex', gap: 6, alignItems: 'center' }} onClick={e => e.stopPropagation()}
       onSubmit={e => { e.preventDefault(); if (name.trim()) onSave(name.trim()) }}>
       <input className="form-input" autoFocus value={name} onChange={e => setName(e.target.value)} maxLength={60} aria-label={label}
         onKeyDown={e => { if (e.key === 'Escape') onCancel() }} style={{ width: 180, fontSize: 13, padding: '5px 10px' }} />
-      <button className="btn btn-primary" type="submit" disabled={!name.trim()} style={small}>Save</button>
-      <button className="btn btn-ghost" type="button" onClick={onCancel} style={small}>Cancel</button>
+      <button className="btn btn-primary" type="submit" disabled={!name.trim()} style={small}>{t('home.common.save')}</button>
+      <button className="btn btn-ghost" type="button" onClick={onCancel} style={small}>{t('home.common.cancel')}</button>
     </form>
   )
 }
@@ -57,8 +59,11 @@ export default function DeckBrowser({
   view = 'tiles', onView, canEditFolders = false, canDeleteFolders = false, canMoveDeck = () => false,
   onCreateFolder, onUpdateFolder, onDeleteFolder, onMoveDeck,
   renderTile, renderActions, renderThumb, onOpenDeck, onNew, ownerColumn, headerExtra,
-  emptyTitle = 'No presentations yet', emptyText, flat = false,
+  emptyTitle: emptyTitleProp, emptyText, flat = false,
 }) {
+  const { t, locale } = useI18n()
+  const emptyTitle = emptyTitleProp ?? t('home.browser.empty')
+  const untitled = t('home.common.untitled')
   const [naming, setNaming] = useState(null) // 'new', or a folder's id being renamed
   const [dropAt, setDropAt] = useState(undefined) // the folder (null: top level) something is held over
   const [error, setError] = useState('')
@@ -71,7 +76,7 @@ export default function DeckBrowser({
   const subfolders = flat ? [] : foldersIn(folders, here)
   const shownDecks = (flat ? decks : decks.filter(d => (d.folderId || null) === here)).slice().sort((a, b) => {
     const order = sort.by === 'name'
-      ? (a.title || 'Untitled').localeCompare(b.title || 'Untitled', undefined, { sensitivity: 'base' })
+      ? (a.title || untitled).localeCompare(b.title || untitled, undefined, { sensitivity: 'base' })
       : sort.by === 'slides' ? (a.slideCount || 0) - (b.slideCount || 0)
         : String(a.updatedAt || '').localeCompare(String(b.updatedAt || ''))
     return sort.desc ? -order : order
@@ -123,16 +128,16 @@ export default function DeckBrowser({
   const folderButtons = f => (
     <>
       {canEditFolders && (
-        <button type="button" className="btn-icon" title="Rename" aria-label={`Rename ${f.name}`} disabled={busy}
+        <button type="button" className="btn-icon" title={t('home.browser.rename')} aria-label={t('home.browser.renameLabel', { name: f.name })} disabled={busy}
           onClick={e => { e.stopPropagation(); setNaming(f.id) }}>
           <Pencil size={13} />
         </button>
       )}
       {canDeleteFolders && (
-        <button type="button" className="btn-icon" title="Delete folder" aria-label={`Delete ${f.name}`} disabled={busy} style={{ color: 'var(--danger)' }}
+        <button type="button" className="btn-icon" title={t('home.browser.deleteFolder')} aria-label={t('home.browser.deleteLabel', { name: f.name })} disabled={busy} style={{ color: 'var(--danger)' }}
           onClick={e => {
             e.stopPropagation()
-            if (!confirm(`Delete the folder “${f.name}”? What’s in it moves up to ${current ? `“${current.name}”` : rootName}.`)) return
+            if (!confirm(t('home.browser.deleteConfirm', { name: f.name, place: current ? t('home.browser.quoted', { name: current.name }) : rootName }))) return
             act(() => onDeleteFolder(f.id))
           }}>
           <Trash2 size={13} />
@@ -141,7 +146,7 @@ export default function DeckBrowser({
     </>
   )
   const renameField = f => (
-    <FolderName initial={f.name} label="Folder's name" onCancel={() => setNaming(null)}
+    <FolderName initial={f.name} label={t('home.browser.folderName')} onCancel={() => setNaming(null)}
       onSave={name => act(async () => { await onUpdateFolder(f.id, { name }); setNaming(null) })} />
   )
 
@@ -158,7 +163,7 @@ export default function DeckBrowser({
   return (
     <div className="deck-browser">
       <div className="deck-browser-bar">
-        <nav aria-label="Folders" className={`deck-crumbs${flat ? ' flat' : ''}`}>
+        <nav aria-label={t('home.browser.folders')} className={`deck-crumbs${flat ? ' flat' : ''}`}>
           {flat ? <h2 style={{ margin: 0 }}>{rootName}</h2> : (
             <>
               <button type="button" className={`deck-crumb${!current ? ' current' : ''}${dropClass(null)}`} aria-current={!current ? 'page' : undefined}
@@ -177,20 +182,20 @@ export default function DeckBrowser({
           {headerExtra}
           {!flat && canEditFolders && naming !== 'new' && (
             <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => setNaming('new')} style={small}>
-              <FolderPlus size={14} /> New folder
+              <FolderPlus size={14} /> {t('home.browser.newFolder')}
             </button>
           )}
           {onView && (
-            <div role="group" aria-label="Show as" className="view-switch">
-              <button type="button" aria-pressed={view === 'tiles'} title="Tiles" aria-label="Tiles" onClick={() => onView('tiles')}><LayoutGrid size={15} /></button>
-              <button type="button" aria-pressed={view === 'list'} title="List" aria-label="List" onClick={() => onView('list')}><List size={15} /></button>
+            <div role="group" aria-label={t('home.browser.showAs')} className="view-switch">
+              <button type="button" aria-pressed={view === 'tiles'} title={t('home.browser.tiles')} aria-label={t('home.browser.tiles')} onClick={() => onView('tiles')}><LayoutGrid size={15} /></button>
+              <button type="button" aria-pressed={view === 'list'} title={t('home.browser.list')} aria-label={t('home.browser.list')} onClick={() => onView('list')}><List size={15} /></button>
             </div>
           )}
         </div>
       </div>
       {naming === 'new' && (
         <div style={{ marginBottom: 12 }}>
-          <FolderName label="New folder's name" onCancel={() => setNaming(null)}
+          <FolderName label={t('home.browser.newFolderName')} onCancel={() => setNaming(null)}
             onSave={name => act(async () => { await onCreateFolder(name, here); setNaming(null) })} />
         </div>
       )}
@@ -201,18 +206,18 @@ export default function DeckBrowser({
           <table className="deck-list">
             <thead>
               <tr>
-                {sortHeader('name', 'Name')}
+                {sortHeader('name', t('home.browser.name'))}
                 {ownerColumn && <th style={{ textAlign: 'left' }}>{ownerColumn.label}</th>}
-                {sortHeader('slides', 'Slides', { width: 80 })}
-                {sortHeader('updated', 'Modified', { width: 130 })}
-                <th style={{ width: 1 }}><span className="sr-only">Actions</span></th>
+                {sortHeader('slides', t('home.browser.slides'), { width: 80 })}
+                {sortHeader('updated', t('home.browser.modified'), { width: 130 })}
+                <th style={{ width: 1 }}><span className="sr-only">{t('home.browser.actions')}</span></th>
               </tr>
             </thead>
             <tbody>
               {onNew && (
                 <tr className="deck-row deck-row-new" onClick={() => onNew(here)}>
                   <td colSpan={ownerColumn ? 5 : 4}>
-                    <span className="deck-row-name"><span className="deck-row-thumb deck-row-icon"><Plus size={15} /></span>New presentation</span>
+                    <span className="deck-row-name"><span className="deck-row-thumb deck-row-icon"><Plus size={15} /></span>{t('home.browser.newPresentation')}</span>
                   </td>
                 </tr>
               )}
@@ -225,7 +230,7 @@ export default function DeckBrowser({
                     )}
                   </td>
                   {ownerColumn && <td />}
-                  <td className="deck-row-muted">{countIn(f.id)} {countIn(f.id) === 1 ? 'item' : 'items'}</td>
+                  <td className="deck-row-muted">{t('home.browser.items', { count: countIn(f.id) })}</td>
                   <td />
                   <td className="deck-row-actions">{folderButtons(f)}</td>
                 </tr>
@@ -235,12 +240,12 @@ export default function DeckBrowser({
                   <td>
                     <span className="deck-row-name">
                       {renderThumb ? renderThumb(d) : <span className="deck-row-thumb deck-row-icon"><Presentation size={15} /></span>}
-                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{d.title || 'Untitled'}</span>
+                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{d.title || untitled}</span>
                     </span>
                   </td>
                   {ownerColumn && <td className="deck-row-muted">{ownerColumn.value(d)}</td>}
                   <td className="deck-row-muted">{d.slideCount}</td>
-                  <td className="deck-row-muted">{formatDate(d.updatedAt)}</td>
+                  <td className="deck-row-muted">{formatDate(d.updatedAt, locale)}</td>
                   <td className="deck-row-actions" onClick={e => e.stopPropagation()}>{renderActions?.(d)}</td>
                 </tr>
               ))}
@@ -253,7 +258,7 @@ export default function DeckBrowser({
           {subfolders.length > 0 && (
             <div className="folders-grid">
               {subfolders.map(f => (
-                <div key={f.id} className={`folder-tile${dropClass(f.id)}`} role="button" tabIndex={0} aria-label={`Open ${f.name}`}
+                <div key={f.id} className={`folder-tile${dropClass(f.id)}`} role="button" tabIndex={0} aria-label={t('home.browser.open', { name: f.name })}
                   onClick={() => naming !== f.id && onOpenFolder(f.id)}
                   onKeyDown={e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); onOpenFolder(f.id) } }}
                   {...dragProps('folder', f.id, canEditFolders)} {...dropProps(f.id)}>
@@ -262,7 +267,7 @@ export default function DeckBrowser({
                       <Folder size={18} style={{ color: 'var(--accent)', flexShrink: 0 }} />
                       <span className="folder-tile-name">{f.name}</span>
                       <span className="folder-tile-actions">{folderButtons(f)}</span>
-                      <span className="folder-tile-count" title={`${countIn(f.id)} ${countIn(f.id) === 1 ? 'item' : 'items'}`}>{countIn(f.id)}</span>
+                      <span className="folder-tile-count" title={t('home.browser.items', { count: countIn(f.id) })}>{countIn(f.id)}</span>
                     </>
                   )}
                 </div>
@@ -273,13 +278,13 @@ export default function DeckBrowser({
             {onNew && (
               <div className="new-card" onClick={() => onNew(here)}>
                 <Plus size={32} />
-                <span>New Presentation</span>
+                <span>{t('home.browser.newPresentationTile')}</span>
               </div>
             )}
             {empty ? (
               <div className="empty-state">
                 <Presentation size={48} />
-                <p style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{current ? 'This folder is empty' : emptyTitle}</p>
+                <p style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{current ? t('home.browser.emptyFolder') : emptyTitle}</p>
                 {emptyText && <p style={{ fontSize: 14 }}>{emptyText}</p>}
               </div>
             ) : shownDecks.map(d => (

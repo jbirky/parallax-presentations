@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // AI collaborator links (cloud only, the owner's): a link to this
 // presentation that an AI chat app (Claude, ChatGPT, …) adds as a connector,
@@ -10,22 +10,23 @@
 import { useEffect, useState } from 'react'
 import { X, Copy, Bot, RefreshCw, Trash2 } from 'lucide-react'
 import { api } from '../utils/api'
+import { useT, Trans, tActive, intlLocale } from '../i18n'
 
 const muted = { fontSize: 12, color: '#a0a0b0', margin: 0, lineHeight: 1.5 }
 const inputStyle = { flex: 1, minWidth: 0, padding: '8px 12px', borderRadius: 6, border: '1px solid #3a3a4e', background: '#2a2a3e', color: '#e0e0e0', fontSize: 13, boxSizing: 'border-box' }
-const LIFETIMES = [[7, '7 days'], [30, '30 days'], [90, '90 days'], [null, 'Never expires']]
+const LIFETIMES = [7, 30, 90, null]
 
-const dateOf = iso => new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+const dateOf = iso => new Date(iso).toLocaleDateString(intlLocale(), { month: 'short', day: 'numeric', year: 'numeric' })
 export function ago(iso) {
   const minutes = Math.round((Date.now() - new Date(iso)) / 60000)
-  if (minutes < 2) return 'just now'
-  if (minutes < 60) return `${minutes} min ago`
-  if (minutes < 48 * 60) return `${Math.round(minutes / 60)} h ago`
+  if (minutes < 2) return tActive('dialogs.aiLink.ago.justNow')
+  if (minutes < 60) return tActive('dialogs.aiLink.ago.minutes', { count: minutes })
+  if (minutes < 48 * 60) return tActive('dialogs.aiLink.ago.hours', { count: Math.round(minutes / 60) })
   return dateOf(iso)
 }
 export function linkStatus(link) {
-  const expiry = link.expired ? 'Expired' : link.expiresAt ? `Expires ${dateOf(link.expiresAt)}` : 'Never expires'
-  return `${expiry} · ${link.lastUsedAt ? `used ${ago(link.lastUsedAt)}` : 'not used yet'}`
+  const expiry = link.expired ? tActive('dialogs.aiLink.status.expired') : link.expiresAt ? tActive('dialogs.aiLink.status.expires', { date: dateOf(link.expiresAt) }) : tActive('dialogs.aiLink.status.never')
+  return link.lastUsedAt ? tActive('dialogs.aiLink.status.used', { expiry, ago: ago(link.lastUsedAt) }) : tActive('dialogs.aiLink.status.notUsed', { expiry })
 }
 
 // Where the link goes in each app
@@ -33,15 +34,16 @@ export function ConnectSteps({ url }) {
   const step = { margin: '0 0 8px', fontSize: 12, color: '#c8c8d4', lineHeight: 1.5 }
   return (
     <div>
-      <p style={step}><strong>Claude</strong> (claude.ai, Desktop): Customize › Connectors › Add › Add custom connector. Paste the link and choose “No sign-in”. Use a personal account: on Team and Enterprise plans connectors are added for everyone.</p>
-      <p style={step}><strong>Claude Code</strong>: <code style={{ fontSize: 11, wordBreak: 'break-all' }}>claude mcp add --transport http parallax {url}</code></p>
-      <p style={step}><strong>ChatGPT</strong> (web): Plugins › + › Add custom MCP server. Paste the link as the Server URL, choose “No authentication”, and create it as a plugin. In a chat, type @ and pick it. On Business and Enterprise workspaces only admins can add one.</p>
-      <p style={{ ...step, marginBottom: 0 }}>Pasted into a chat message instead, it opens a page the AI can read.</p>
+      <p style={step}><Trans k="dialogs.aiLink.steps.claude" components={{ b: <strong /> }} /></p>
+      <p style={step}><Trans k="dialogs.aiLink.steps.claudeCode" components={{ b: <strong /> }} /> <code style={{ fontSize: 11, wordBreak: 'break-all' }}>claude mcp add --transport http parallax {url}</code></p>
+      <p style={step}><Trans k="dialogs.aiLink.steps.chatgpt" components={{ b: <strong /> }} /></p>
+      <p style={{ ...step, marginBottom: 0 }}><Trans k="dialogs.aiLink.steps.pasted" /></p>
     </div>
   )
 }
 
 export default function AiLinkModal({ presentationId, onClose }) {
+  const t = useT()
   const [links, setLinks] = useState(null)
   const [name, setName] = useState('Claude')
   const [days, setDays] = useState(30)
@@ -77,46 +79,42 @@ export default function AiLinkModal({ presentationId, onClose }) {
       onKeyDown={e => { if (e.key === 'Escape') onClose() }}>
       <div role="dialog" aria-labelledby="ai-links-title" style={{ background: '#1e1e2e', borderRadius: 12, padding: 24, width: 480, maxWidth: '92vw', maxHeight: '88vh', overflowY: 'auto', boxShadow: '0 8px 32px rgba(0,0,0,0.3)', display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h3 id="ai-links-title" style={{ margin: 0, fontSize: 16, color: '#e0e0e0', display: 'flex', alignItems: 'center', gap: 8 }}><Bot size={16} /> AI collaborator links</h3>
-          <button className="btn btn-ghost" onClick={onClose} style={{ padding: 4 }} aria-label="Close"><X size={16} /></button>
+          <h3 id="ai-links-title" style={{ margin: 0, fontSize: 16, color: '#e0e0e0', display: 'flex', alignItems: 'center', gap: 8 }}><Bot size={16} /> {t('dialogs.aiLink.title')}</h3>
+          <button className="btn btn-ghost" onClick={onClose} style={{ padding: 4 }} aria-label={t('common.close')}><X size={16} /></button>
         </div>
-        <p style={muted}>
-          Add a link as a connector in Claude, ChatGPT or another AI chat app, and the AI can read and change this presentation.
-          Its changes appear here as it makes them, and a version is saved before each session, so you can undo them from History.
-          Anyone with a link can use it until you revoke it.
-        </p>
+        <p style={muted}>{t('dialogs.aiLink.intro')}</p>
 
         {made ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: 14, borderRadius: 8, background: 'rgba(99,102,241,0.1)', border: '1px solid rgba(99,102,241,0.3)' }}>
-            <p style={{ ...muted, color: '#e0e0e0' }}><strong>{made.name}</strong>: copy the link now. It won&apos;t be shown again.</p>
+            <p style={{ ...muted, color: '#e0e0e0' }}><Trans k="dialogs.aiLink.copyNow" vars={{ name: made.name }} components={{ b: <strong /> }} /></p>
             <div style={{ display: 'flex', gap: 8 }}>
-              <input readOnly value={made.url} style={inputStyle} onFocus={e => e.target.select()} aria-label="AI collaborator link" />
-              <button className="btn btn-secondary" onClick={copy} style={{ flexShrink: 0 }}><Copy size={13} /> {copied ? 'Copied' : 'Copy'}</button>
+              <input readOnly value={made.url} style={inputStyle} onFocus={e => e.target.select()} aria-label={t('dialogs.aiLink.linkLabel')} />
+              <button className="btn btn-secondary" onClick={copy} style={{ flexShrink: 0 }}><Copy size={13} /> {copied ? t('common.copied') : t('common.copy')}</button>
             </div>
             <ConnectSteps url={made.url} />
-            <button className="btn btn-ghost" style={{ alignSelf: 'flex-start', fontSize: 12 }} onClick={() => setMade(null)}>Make another link</button>
+            <button className="btn btn-ghost" style={{ alignSelf: 'flex-start', fontSize: 12 }} onClick={() => setMade(null)}>{t('dialogs.aiLink.makeAnother')}</button>
           </div>
         ) : (
           <div style={{ display: 'flex', gap: 8, alignItems: 'flex-end', flexWrap: 'wrap' }}>
             <label style={{ flex: '1 1 160px', display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: '#a0a0b0' }}>
-              Name
+              {t('common.name')}
               <input value={name} maxLength={40} onChange={e => setName(e.target.value)} style={inputStyle} placeholder="Claude"
                 onKeyDown={e => { if (e.key === 'Enter' && name.trim() && !busy) make() }} />
             </label>
             <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: '#a0a0b0' }}>
-              Lasts
+              {t('dialogs.aiLink.lasts')}
               <select className="prop-input" value={days === null ? 'never' : String(days)} onChange={e => setDays(e.target.value === 'never' ? null : Number(e.target.value))}
                 style={{ padding: '7px 8px' }}>
-                {LIFETIMES.map(([d, label]) => <option key={label} value={d === null ? 'never' : String(d)}>{label}</option>)}
+                {LIFETIMES.map(d => <option key={String(d)} value={d === null ? 'never' : String(d)}>{d === null ? t('dialogs.aiLink.lifetime.never') : t('dialogs.aiLink.lifetime.days', { count: d })}</option>)}
               </select>
             </label>
-            <button className="btn btn-primary" disabled={busy || !name.trim()} onClick={make}>Make link</button>
+            <button className="btn btn-primary" disabled={busy || !name.trim()} onClick={make}>{t('dialogs.aiLink.make')}</button>
           </div>
         )}
 
         <div>
-          <div style={{ fontSize: 12, color: '#a0a0b0', fontWeight: 600, marginBottom: 6 }}>Links to this presentation</div>
-          {links === null ? <p style={muted}>Loading…</p> : !links.length ? <p style={muted}>None yet.</p> : (
+          <div style={{ fontSize: 12, color: '#a0a0b0', fontWeight: 600, marginBottom: 6 }}>{t('dialogs.aiLink.listTitle')}</div>
+          {links === null ? <p style={muted}>{t('common.loading')}</p> : !links.length ? <p style={muted}>{t('dialogs.aiLink.noneYet')}</p> : (
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
               {links.map(link => (
                 <li key={link.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '6px 0' }}>
@@ -128,14 +126,14 @@ export default function AiLinkModal({ presentationId, onClose }) {
                     <div style={{ fontSize: 11, color: link.expired ? '#f59e0b' : '#a0a0b0' }}>{linkStatus(link)}</div>
                   </div>
                   {(link.expired || link.expiresAt) && (
-                    <button className="btn btn-ghost" disabled={busy} title="Make it last 30 more days, with the same link" aria-label={`Renew ${link.name}`} style={{ padding: 4 }}
+                    <button className="btn btn-ghost" disabled={busy} title={t('dialogs.aiLink.renewTitle')} aria-label={t('dialogs.aiLink.renew', { name: link.name })} style={{ padding: 4 }}
                       onClick={() => act(async () => { await api.renewAiLink(presentationId, link.id, 30); await load() })}>
                       <RefreshCw size={14} />
                     </button>
                   )}
-                  <button className="btn btn-ghost" disabled={busy} title="Stop this link working" aria-label={`Revoke ${link.name}`} style={{ padding: 4, color: 'var(--danger)' }}
+                  <button className="btn btn-ghost" disabled={busy} title={t('dialogs.aiLink.revokeTitle')} aria-label={t('dialogs.aiLink.revoke', { name: link.name })} style={{ padding: 4, color: 'var(--danger)' }}
                     onClick={() => {
-                      if (!confirm(`Revoke “${link.name}”? The AI app using it loses access at once.`)) return
+                      if (!confirm(t('dialogs.aiLink.revokeConfirm', { name: link.name }))) return
                       act(async () => {
                         await api.revokeAiLink(presentationId, link.id)
                         if (made?.id === link.id) setMade(null)

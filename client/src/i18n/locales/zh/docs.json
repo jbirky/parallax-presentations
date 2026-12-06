@@ -1,0 +1,16 @@
+{
+  "_review": [
+    "*"
+  ],
+  "_note": "Simplified Chinese, drafted by Claude from en.json on 2026-12-04; waiting for a native speaker's review. Empty _review once reviewed.",
+  "loadingDocs": "正在加载文档...",
+  "loading": "正在加载...",
+  "failed": "无法加载文档。",
+  "notFound": "# 未找到\n\n无法加载此文档页面。",
+  "search": "搜索文档",
+  "clearSearch": "清除搜索",
+  "results": "搜索结果",
+  "searching": "正在搜索…",
+  "noMatch": "文档中没有与“{query}”匹配的内容。",
+  "untranslated": "此页面尚未翻译，因此以英文显示。"
+}

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The app as the hosted site builds it (cloud mode), with Clerk replaced by a
 // signed-in stub (clerk-stub.jsx) and live editing's connection by one with
@@ -24,5 +24,10 @@ export default mergeConfig(base, {
       '@clerk/clerk-react': path.join(here, 'clerk-stub.jsx'),
       '@hocuspocus/provider': path.join(here, 'live-stub.js'),
     },
+  },
+  // Turns on the i18n provider's window.__parallaxLocale, for capture.py
+  // --lang to switch the editor's language between a step's shots
+  define: {
+    'import.meta.env.VITE_CAPTURE': JSON.stringify('1'),
   },
 })

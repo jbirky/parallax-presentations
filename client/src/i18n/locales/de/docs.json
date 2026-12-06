@@ -1,0 +1,16 @@
+{
+  "_review": [
+    "*"
+  ],
+  "_note": "Drafted by Claude from en.json on 2026-12-04; waiting for a native speaker's review. Empty _review once reviewed.",
+  "loadingDocs": "Docs werden geladen…",
+  "loading": "Wird geladen…",
+  "failed": "Die Dokumentation konnte nicht geladen werden.",
+  "notFound": "# Nicht gefunden\n\nDiese Seite der Dokumentation konnte nicht geladen werden.",
+  "search": "Docs durchsuchen",
+  "clearSearch": "Suche löschen",
+  "results": "Suchergebnisse",
+  "searching": "Suche läuft…",
+  "noMatch": "Nichts in den Docs passt zu „{query}“.",
+  "untranslated": "Diese Seite ist noch nicht übersetzt und wird daher auf Englisch angezeigt."
+}

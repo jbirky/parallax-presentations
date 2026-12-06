@@ -1,0 +1,485 @@
+{
+  "_review": [
+    "*"
+  ],
+  "slidePanel": {
+    "youOtherTab": "Du, in einem anderen Tab",
+    "here": "Hier: {names}",
+    "slide": "Folie",
+    "newSlide": "Neue Folie",
+    "duplicateSlide": "Folie duplizieren",
+    "deleteSlides": "{count} Folien löschen",
+    "deleteSlide": "Folie löschen",
+    "changeLayout": "Layout ändern…",
+    "background": "Hintergrund…",
+    "moveToStart": "An den Anfang",
+    "moveToEnd": "Ans Ende",
+    "newSlideAfter": "Neue Folie nach dieser",
+    "newSlideFromLayout": "Neue Folie aus Layout",
+    "slides": "Folien",
+    "selected": "{count} ausgewählt",
+    "columnsCount": "{columns} Sp. · {slides}",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten",
+    "newSlideHere": "Neue Folie hier",
+    "newSlideAfterN": "Neue Folie nach Folie {n}",
+    "refBadge": "LIT",
+    "references": "Literatur",
+    "moreRefs": "+{count} weitere",
+    "column": "Sp. {n}",
+    "moveColumnLeft": "Spalte nach links",
+    "moveColumnRight": "Spalte nach rechts",
+    "moveUpInColumn": "In der Spalte nach oben",
+    "moveDownInColumn": "In der Spalte nach unten",
+    "moveToPrevColumn": "In die vorherige Spalte",
+    "moveToNextColumn": "In die nächste Spalte",
+    "addColumn": "Neue Spalte hinzufügen",
+    "col": "Sp."
+  },
+  "outline": {
+    "keepOneSlide": "Eine Präsentation behält mindestens eine Folie",
+    "slideNotBlank": "Auf dieser Folie ist etwas, daher behält die Gliederung sie. Lösche sie unter Folien.",
+    "panelShows": "Linker Bereich zeigt",
+    "slides": "Folien",
+    "outline": "Gliederung",
+    "titleHint": "Der Titel der Folie: Ändere ihn auf der Folie",
+    "untitled": "Folie ohne Titel",
+    "minutesFor": "Minuten für Folie {n}",
+    "plannedOf": "Min. geplant von",
+    "talkLength": "Vortragslänge in Minuten",
+    "talkLengthHint": "Die Länge des Vortrags, die auch der Timer in der Fußzeile nutzt",
+    "min": "Min.",
+    "over": "{time} überzogen",
+    "toSpare": "{time} übrig",
+    "seeRuns": "Probeläufe ansehen",
+    "lastPractice": "Letzte Probe",
+    "onTime": "in der Zeit",
+    "sectionMinutes": "{section}: {minutes} Min.",
+    "noSection": "Kein Abschnitt",
+    "refsHint": "Aus den Zitaten der Präsentation erstellt",
+    "references": "Literatur · {count}",
+    "slideLabel": "Folie {n}: {title}",
+    "noSectionName": "Kein Abschnitt · benennen",
+    "sectionName": "Name des Abschnitts",
+    "addNote": "Notiz hinzufügen",
+    "note": "Notiz",
+    "section": "Abschnitt",
+    "practicedHint": "Zeit auf dieser Folie beim letzten Probelauf",
+    "minutes": "{minutes} Min.",
+    "help": "Notizen hier bleiben in der Gliederung: Sie ändern nie die Folien.",
+    "keys": "<enter>Enter</enter> neue Notiz · <tab>Tab</tab> <shiftTab>⇧Tab</shiftTab> Ebene ·",
+    "howToUse": "Anleitung"
+  },
+  "notes": {
+    "clickToAdd": "Klicken, um Notizen hinzuzufügen",
+    "resize": "Größe der Notizen ändern",
+    "forSlide": "Notizen zu Folie {n}",
+    "placeholder": "Notizen: Nur du siehst sie, in der Referentenansicht"
+  },
+  "layoutPicker": {
+    "typographicSystems": "Typografische Systeme"
+  },
+  "placeholders": {
+    "title": "Klicken, um Titel hinzuzufügen",
+    "subtitle": "Klicken, um Untertitel hinzuzufügen",
+    "body": "Klicken, um Text hinzuzufügen"
+  },
+  "canvas": {
+    "edit": {
+      "text": "Text bearbeiten",
+      "html": "HTML bearbeiten",
+      "code": "Code bearbeiten",
+      "latex": "LaTeX bearbeiten",
+      "graph": "Graph bearbeiten",
+      "equation": "Formel bearbeiten",
+      "circuit": "Schaltung bearbeiten",
+      "construction": "Konstruktion bearbeiten",
+      "sketch": "Sketch bearbeiten",
+      "diagram": "Schaubild bearbeiten",
+      "chart": "Diagramm bearbeiten",
+      "score": "Noten bearbeiten",
+      "viewer": "Betrachter bearbeiten"
+    },
+    "screen": "Bildschirm {n}",
+    "pinned": "FIXIERT",
+    "scroll": "SCROLLEN",
+    "morph": "MORPH",
+    "verticalGuide": "Senkrechte Hilfslinie x={position} — ziehen zum Verschieben, Doppelklick zum Löschen",
+    "horizontalGuide": "Waagerechte Hilfslinie y={position} — ziehen zum Verschieben, Doppelklick zum Löschen",
+    "axisX": "Achse x={position} — ziehen zum Verschieben, Doppelklick zum Löschen",
+    "axisY": "Achse y={position} — ziehen zum Verschieben, Doppelklick zum Löschen",
+    "dropHint": "Leg ein Bild oder eine Abbildung hier ab",
+    "element": "Element",
+    "slide": "Folie",
+    "menu": {
+      "cut": "Ausschneiden",
+      "paste": "Einfügen",
+      "crop": "Zuschneiden",
+      "resetCrop": "Zuschnitt zurücksetzen",
+      "editFigureLayers": "Abbildungsebenen bearbeiten…",
+      "replaceImage": "Bild ersetzen…",
+      "copyUrl": "URL kopieren",
+      "bringToFront": "In den Vordergrund",
+      "bringForward": "Eine Ebene nach vorn",
+      "sendBackward": "Eine Ebene nach hinten",
+      "sendToBack": "In den Hintergrund",
+      "group": "Gruppieren",
+      "ungroup": "Gruppierung aufheben",
+      "unlock": "Entsperren",
+      "lock": "Sperren",
+      "selectAll": "Alles auswählen",
+      "changeLayout": "Layout ändern…",
+      "background": "Hintergrund…",
+      "grid": "Raster",
+      "rulers": "Lineale"
+    },
+    "frames": {
+      "graph": "Graph",
+      "html": "HTML-Einbettung",
+      "p5": "p5.js-Sketch",
+      "model": "3D-Modell",
+      "molecule": "Molekül",
+      "latex": "LaTeX / TikZ"
+    },
+    "edgeModeHint": "Im Kantenmodus Enter für neue Zeilen verwenden",
+    "tiltHint": "Ziehen zum Kippen · Drehung {turn}°, Neigung {lean}° · {keys} zum Abschließen",
+    "applyCrop": "Anwenden",
+    "remote": {
+      "youOtherTab": "Du (anderer Tab)",
+      "ai": "{name} (KI)",
+      "youEditing": "Du bearbeitest in einem anderen Tab",
+      "editing": "{name} bearbeitet"
+    },
+    "badges": {
+      "slide": "Folie",
+      "next": "Weiter",
+      "back": "Zurück",
+      "web": "Web",
+      "showHide": "Zeigen/Ausbl.",
+      "change": "Ändern",
+      "hover": "Hover",
+      "states": {
+        "one": "{count} Zustand",
+        "other": "{count} Zustände"
+      },
+      "hidden": "Verborgen",
+      "group": "Gruppe"
+    }
+  },
+  "gettingStarted": {
+    "title": "Erste Schritte",
+    "count": "{done} von {total}",
+    "closeTitle": "Checkliste schließen (über Hilfe kommt sie zurück)",
+    "close": "Checkliste schließen",
+    "allSet": "Alles bereit. Hilfe › Menüs durchsuchen findet alles Weitere.",
+    "stepDone": "{step}, erledigt",
+    "steps": {
+      "theme": "Design wählen",
+      "slide": "Folie hinzufügen",
+      "image": "Bild hinzufügen",
+      "notes": "Notizen hinzufügen",
+      "present": "Präsentieren"
+    }
+  },
+  "errorBoundary": {
+    "unknown": "Unbekannter Fehler",
+    "title": "Etwas ist kaputtgegangen",
+    "body": "Parallax ist auf einen Fehler gestoßen, der sich nicht beheben ließ. Deine zuletzt gespeicherten Änderungen sind sicher; nach einem Neuladen geht es meist weiter.",
+    "report": "Dieses Problem melden",
+    "reload": "Neu laden"
+  },
+  "themeColors": {
+    "labels": {
+      "background": "Seite",
+      "text": "Text",
+      "heading": "Überschriften",
+      "link": "Links",
+      "accent": "Akzent"
+    },
+    "hints": {
+      "accent": "Für Design-CSS: --px-accent"
+    },
+    "backToTheme": "{name}: zurück zur Farbe des Designs",
+    "themesColor": "Farbe des Designs",
+    "reset": "Farbe {name} zurücksetzen"
+  },
+  "themeCss": {
+    "intro": "Ein Stylesheet für die Folien dieser Präsentation, im Editor und beim Präsentieren. Regeln gelten nur innerhalb der Folien.",
+    "label": "Design-CSS",
+    "characters": "{length} / {max} Zeichen",
+    "example": "Mit einem Beispiel beginnen",
+    "leftOut": "Ausgelassen",
+    "line": "Zeile {n}: ",
+    "targets": "Was eine Regel ansprechen kann",
+    "hooks": {
+      "slide": "jede Folie",
+      "layout": "das Layout einer Folie: title, title-content, section-header, two-column…",
+      "text": "jedes Textfeld",
+      "placeholder": "Titel, Untertitel oder Textkörper eines Layouts",
+      "colors": "die Farben der Folie",
+      "sizes": "die Größen aus dem Text-Tab"
+    }
+  },
+  "fonts": {
+    "uploadedFile": "Hochgeladene Datei",
+    "sharedBy": " · geteilt von {name}",
+    "share": "{name} mit dem Team teilen",
+    "removeFont": "Schrift entfernen",
+    "remove": "{name} entfernen",
+    "mine": "Meine Schriften ({count})",
+    "noneYet": "Noch keine eigenen Schriften hinzugefügt.",
+    "team": "Team-Schriften ({count})",
+    "shareHint": "Teile eine deiner Schriften mit dem Team, um sie in allen Präsentationen des Teams zu verwenden.",
+    "teamNone": "Das Team hat noch keine Schriften geteilt."
+  },
+  "textStyles": {
+    "sizes": {
+      "h1Size": {
+        "label": "Überschrift 1",
+        "hint": "Abschnittsüberschriften"
+      },
+      "h2Size": {
+        "label": "Überschrift 2",
+        "hint": "Folientitel"
+      },
+      "h3Size": {
+        "label": "Überschrift 3",
+        "hint": "Spaltenüberschriften"
+      },
+      "bodySize": {
+        "label": "Fließtext",
+        "hint": "Absätze, Listen"
+      }
+    },
+    "weights": {
+      "400": "Normal",
+      "500": "Mittel",
+      "600": "Halbfett",
+      "700": "Fett",
+      "800": "Extrafett",
+      "900": "Black"
+    },
+    "backToDefault": "{name} zurück auf Standardgröße",
+    "defaultSize": "Standardgröße",
+    "resetSize": "Größe von {name} zurücksetzen",
+    "specimen": {
+      "h1": "Überschrift 1",
+      "h2": "Folientitel",
+      "h3": "Überschrift 3",
+      "body": "Fließtext"
+    },
+    "intro": "Größe und Schrift des Texts jeder Folie. Text, dem du eine eigene Größe oder Schrift gegeben hast, behält sie.",
+    "sizesHeading": "Größen",
+    "fontsHeading": "Schriften",
+    "bodyText": "Fließtext",
+    "defaultFont": "Standard ({font})",
+    "headings": "Überschriften",
+    "sameAsBody": "Wie Fließtext",
+    "headingWeight": "Stärke der Überschriften",
+    "weightDefault": "{name} (Standard)",
+    "reset": "Größen und Überschriftenschrift zurücksetzen"
+  },
+  "background": {
+    "uploadFailed": "Hochladen fehlgeschlagen: {message}",
+    "label": "Hintergrund",
+    "types": {
+      "color": "Farbe",
+      "gradient": "Verlauf",
+      "image": "Bild",
+      "none": "Keiner"
+    },
+    "color": "Hintergrundfarbe",
+    "gradient": "Verlauf {n}",
+    "uploading": "Wird hochgeladen…",
+    "uploadImage": "Bild hochladen",
+    "cover": "Füllen",
+    "contain": "Einpassen",
+    "stretch": "Strecken",
+    "position": "Position",
+    "none": "Kein eigener Hintergrund: Die Seite des Designs {theme} ist zu sehen."
+  },
+  "themeLibrary": {
+    "nameForTeam": "Gib diesem Design einen Namen für das Team",
+    "name": "Gib diesem Design einen Namen",
+    "useNewest": {
+      "team": "Das neueste „{name}“ aus der Bibliothek des Teams verwenden? Es ersetzt Farben, Schriften, Textstile und Stylesheet dieser Präsentation.",
+      "own": "Das neueste „{name}“ aus deiner Bibliothek verwenden? Es ersetzt Farben, Schriften, Textstile und Stylesheet dieser Präsentation."
+    },
+    "confirmDelete": {
+      "team": "„{name}“ aus der Bibliothek des Teams löschen? Präsentationen, die es verwenden, behalten ihre Kopie.",
+      "own": "„{name}“ aus deiner Bibliothek löschen? Präsentationen, die es verwenden, behalten ihre Kopie."
+    },
+    "useBy": "„{name}“ in dieser Präsentation verwenden (gespeichert von {creator})",
+    "use": "„{name}“ in dieser Präsentation verwenden",
+    "inThisDeck": "In dieser Präsentation",
+    "copyToTeamTitle": "„{name}“ in die Designs des Teams kopieren",
+    "copyToTeam": "{name} ins Team kopieren",
+    "exportTitle": "„{name}“ exportieren",
+    "export": "{name} exportieren",
+    "deleteTitle": "„{name}“ löschen",
+    "delete": "{name} löschen",
+    "mine": "Meine Designs",
+    "saveAsTitle": "Den Look dieser Präsentation als Design speichern",
+    "saveAs": "Als Design speichern",
+    "importTitle": "Ein Design aus einer .json-Datei importieren",
+    "import": "Design importieren",
+    "exportDeckTitle": "Den Look dieser Präsentation als .json-Datei exportieren",
+    "exportDeck": "Design dieser Präsentation exportieren",
+    "changed": {
+      "team": "„{name}“ wurde in der Bibliothek des Teams geändert.",
+      "own": "„{name}“ wurde in deiner Bibliothek geändert."
+    },
+    "update": "Aktualisieren",
+    "saveChanges": "Änderungen an „{name}“ speichern",
+    "empty": "Speichere den Look dieser Präsentation, ihre Farben, Schriften, Textstile und ihr CSS, um ihn in deinen anderen Präsentationen zu verwenden.",
+    "team": "Team-Designs",
+    "saveToTeamTitle": "Den Look dieser Präsentation in den Designs des Teams speichern",
+    "saveToTeam": "In den Team-Designs speichern",
+    "teamHint": "Hier gespeicherte Designs sind für alle im Team.",
+    "teamNone": "Das Team hat noch keine Designs gespeichert."
+  },
+  "diff": {
+    "status": {
+      "added": "hinzugefügt",
+      "removed": "entfernt",
+      "modified": "geändert",
+      "unchanged": "unverändert",
+      "moved": "verschoben",
+      "resized": "Größe geändert",
+      "content-changed": "Inhalt geändert",
+      "style-changed": "Stil geändert"
+    },
+    "element": "Element",
+    "title": "Versionsvergleich",
+    "summaryAdded": "+{count} hinzugefügt",
+    "summaryRemoved": "-{count} entfernt",
+    "summaryModified": "{count} geändert",
+    "slide": "Folie {n}",
+    "elementsChanged": {
+      "one": "{count} Element geändert",
+      "other": "{count} Elemente geändert"
+    },
+    "newSlide": "Neue Folie",
+    "deleted": "Gelöscht",
+    "noSlides": "Keine Folien zum Vergleichen",
+    "wasAdded": {
+      "one": "Diese Folie wurde hinzugefügt. Sie hat {count} Element.",
+      "other": "Diese Folie wurde hinzugefügt. Sie hat {count} Elemente."
+    },
+    "wasRemoved": {
+      "one": "Diese Folie wurde entfernt. Sie hatte {count} Element.",
+      "other": "Diese Folie wurde entfernt. Sie hatte {count} Elemente."
+    },
+    "noChanges": "Keine Änderungen auf dieser Folie gefunden.",
+    "slideProperties": "Folieneigenschaften",
+    "elementChanges": "Elementänderungen ({count})",
+    "selectSlide": "Wähle eine Folie, um die Änderungen zu sehen",
+    "changes": {
+      "none": "(keine)",
+      "removed": "(entfernt)",
+      "content": "Inhalt geändert ({from} → {to} Zeichen)",
+      "background": "Hintergrund geändert",
+      "notes": "Notizen geändert",
+      "outlineNotes": "Gliederungsnotizen geändert",
+      "transition": "Übergang: {from} → {to}",
+      "default": "Standard",
+      "section": "Abschnitt: „{from}“ → „{to}“",
+      "oneScreen": "ein Bildschirm",
+      "canvasHeight": "Höhe der Fläche: {from} → {to}",
+      "canvasWidth": "Breite der Fläche: {from} → {to}"
+    }
+  },
+  "timeline": {
+    "types": {
+      "graph": "Graph",
+      "equation": "Formel",
+      "feynman": "Feynman-Diagramm",
+      "circuit": "Schaltplan",
+      "logic": "Logikschaltung",
+      "freebody": "Freikörperbild",
+      "venn": "Venn-Diagramm",
+      "timing": "Zeitdiagramm",
+      "gantt": "Gantt-Diagramm",
+      "music": "Notensatz",
+      "imageviewer": "Bildbetrachter",
+      "raydiagram": "Strahlengang",
+      "geometry": "Geometrie",
+      "periodic": "Periodensystem",
+      "harmonics": "Kugelflächenfunktionen",
+      "audio": "Audio",
+      "table": "Tabelle",
+      "image": "Bild",
+      "html": "HTML-Einbettung",
+      "video": "Video",
+      "text": "Text",
+      "shape": "Form",
+      "code": "Code ({language})",
+      "model": "3D-Modell",
+      "molecule": "Molekül",
+      "chart": {
+        "pie": "Kreisdiagramm",
+        "line": "Liniendiagramm",
+        "waterfall": "Wasserfalldiagramm",
+        "bar": "Balkendiagramm"
+      },
+      "pollQuestion": "Umfrage: {question}",
+      "poll": "Umfrage"
+    },
+    "animations": {
+      "fade-in": "Einblenden",
+      "fade-out": "Ausblenden",
+      "fade-up": "Einblenden nach oben",
+      "fade-down": "Einblenden nach unten",
+      "fade-left": "Einblenden nach links",
+      "fade-right": "Einblenden nach rechts",
+      "grow": "Wachsen",
+      "shrink": "Schrumpfen",
+      "zoom-in": "Hineinzoomen",
+      "slide-up": "Nach oben schieben",
+      "slide-down": "Nach unten schieben",
+      "slide-left": "Nach links schieben",
+      "slide-right": "Nach rechts schieben",
+      "flip-up": "Nach oben drehen",
+      "flip-down": "Nach unten drehen",
+      "highlight-red": "Rot hervorheben",
+      "highlight-green": "Grün hervorheben",
+      "highlight-blue": "Blau hervorheben",
+      "highlight-current-red": "Aktuell rot",
+      "highlight-current-green": "Aktuell grün",
+      "highlight-current-blue": "Aktuell blau",
+      "strike": "Durchstreichen",
+      "semi-fade-out": "Halb ausblenden"
+    },
+    "title": "Animations-Zeitleiste",
+    "animatedCount": {
+      "one": "{count} animiertes Element",
+      "other": "{count} animierte Elemente"
+    },
+    "close": "Zeitleiste schließen",
+    "initial": "Anfang",
+    "more": "+{count} weitere",
+    "step": "Schritt {n}",
+    "state": "Zustand",
+    "stateHint": "Ändert bei diesem Schritt den Zustand (festgelegt unter Zustände im Eigenschaften-Bereich)",
+    "element": "Element",
+    "dropNewStep": "Hier ablegen für neuen Schritt"
+  },
+  "transition": {
+    "title": "Übergangsvorschau",
+    "slides": "Folie {from} → {to}",
+    "replay": "Wiederholen",
+    "names": {
+      "none": "Ohne",
+      "fade": "Überblenden",
+      "slide": "Schieben",
+      "convex": "Konvex",
+      "concave": "Konkav",
+      "zoom": "Zoom",
+      "differential-rotation": "Differentielle Rotation"
+    }
+  },
+  "thumbnail": {
+    "scrollsSideways": "Scrollt seitwärts",
+    "scrollsDown": "Scrollt nach unten"
+  }
+}

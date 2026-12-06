@@ -48,7 +48,7 @@ const SOURCES = {
   'client/src/utils/opticsDiagram.js': ['OPTICS_FIELDS', 'OPTICS_TEMPLATES', 'opticsModel', 'opticsFromTemplate', 'opticsBox', 'opticsReadout', 'opticsStepCount'],
   'client/src/utils/ganttChart.js': ['GANTT_FIELDS', 'GANTT_TEMPLATES', 'parseGantt', 'ganttModel', 'ganttBox', 'ganttStepCount'],
   'client/src/utils/chartData.js': ['CHART_FIELDS', 'CHART_TEMPLATES', 'parseChart', 'chartModel', 'chartBox', 'chartStepCount', 'layoutChart'],
-  'client/src/utils/musicNotation.js': ['MUSIC_FIELDS', 'MUSIC_TEMPLATES', 'musicModel', 'musicBox', 'musicStepCount', 'musicProblem', 'layoutMusic'],
+  'client/src/utils/musicNotation.js': ['MUSIC_FIELDS', 'MUSIC_TEMPLATES', 'parseMusic', 'musicModel', 'musicBox', 'musicStepCount', 'musicProblem', 'layoutMusic'],
   'client/src/utils/imageViewer.js': ['VIEWER_FIELDS', 'VIEWER_MODES', 'viewerModel', 'viewerBox', 'MAX_VIEWS'],
   'client/src/utils/geometryDiagram.js': ['GEOMETRY_FIELDS', 'GEOMETRY_SIZE', 'GEOMETRY_TEMPLATES', 'geometryModel', 'geometryFromTemplate', 'fitView', 'stepsPerLine'],
   'client/src/utils/geometryEngine.js': ['GEO'],
@@ -62,6 +62,12 @@ const SOURCES = {
   'client/src/utils/plotImport/pdfReader.js': ['readPdfDrawing'],
   'client/src/utils/plotImport/plotModel.js': ['plotFromDrawing', 'PlotError', 'panelPlot', 'panelNamed'],
   'client/src/utils/plotImport/toGraph.js': ['plotToGraph', 'defaultChoices', 'IMPORT_WIDTH'],
+  'client/src/utils/textFields.js': ['TEXT_FIELDS', 'textFields', 'getAtPath', 'setAtPath', 'setTextField', 'slideTextFields', 'deckTextFields'],
+  'client/src/utils/deckLang.js': ['cleanLang', 'isRtl', 'langFont'],
+  'client/src/utils/translations.js': ['textHash', 'pathKey', 'deckLanguages', 'localizeDeck', 'translationSegments', 'translationStatus',
+    'setTranslation', 'confirmTranslation', 'setTranslationBox', 'addLanguage', 'removeLanguage', 'pickDeckLang', 'requestLanguages',
+    'swapSourceLanguage', 'segmentRef', 'pinnedLang', 'nativeLanguageName', 'machineOnly', 'deckLanguageMenu'],
+  'client/src/utils/translationChecks.js': ['TranslationCheckError', 'mathCount', 'citeKeys', 'carryBlockStyles', 'dslShape', 'checkedHtml', 'checkedDsl', 'checkedTranslation'],
 }
 
 // WaveDrom's renderer, as client/vite.config.js names it (timing diagrams)
@@ -73,7 +79,7 @@ const aliases = {
 }
 
 const HEADER = `// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Written by scripts/build-mcp-shared.js from ${Object.keys(SOURCES).join(', ')}
 // and what they import; edit those, then run the script.

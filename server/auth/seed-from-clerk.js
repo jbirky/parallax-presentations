@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Moves accounts from Clerk to Better Auth ahead of the switch, so the first
 // Better Auth sign-in lands in the same Parallax account: by the Google or

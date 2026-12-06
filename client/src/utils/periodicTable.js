@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Periodic table elements (toolbar: Diagrams → Periodic Table), on PubChem's
 // data (periodicData.js, written by scripts/fetch-periodic-table.js).

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 const express = require('express')
 const cors = require('cors')
@@ -67,6 +67,8 @@ const pluginImport = require('./services/plugin-import')
 const pluginTagCheck = require('./services/plugin-tag-check')
 const { renewSlideIds } = require('./services/click-actions')
 const deckHtml = require('./services/deck-html')
+// A deck's translations (client/src/utils/translations.js)
+const { localizeDeck, pickDeckLang, requestLanguages, deckLanguages, cleanLang, deckLanguageMenu } = require('./mcp/shared')
 const { deckDataFor } = require('./services/deck-data')
 const { createLiveSessions, qaOf, LiveError } = require('./services/live-sessions')
 const joinPage = require('./services/join-page')
@@ -82,6 +84,9 @@ const {
 const DATA_DIR = process.env.SLIDES_DATA_DIR || path.join(__dirname, 'data')
 const UPLOADS_BASE = process.env.SLIDES_UPLOADS_DIR || path.join(__dirname, 'uploads')
 const UPLOADS_DIR = UPLOADS_BASE
+// The desktop app's offline copy of a Parallax account, when it keeps one
+// (electron/cloud-sync.js); never in the cloud version
+const CLOUD_DIR = !IS_CLOUD && process.env.SLIDES_CLOUD_DIR ? path.resolve(process.env.SLIDES_CLOUD_DIR) : null
 
 // The file in the uploads folder that a deck's /uploads/<relativePath> names,
 // or null for one that leads out of it (/uploads/../../proc/self/environ):
@@ -271,6 +276,10 @@ if (isR2Enabled()) {
   app.use('/uploads', express.static(UPLOADS_DIR, {
     setHeaders(res, filePath) { setUploadHeaders(res, filePath) }
   }))
+  // The desktop app's offline copy of a Parallax account
+  // (services/cloud-mirror.js): its presentations' files, for paths this
+  // app's own presentations don't have
+  if (CLOUD_DIR) app.use('/uploads', require('./services/cloud-mirror').uploadsFallback(CLOUD_DIR, setUploadHeaders))
 }
 
 // ---- Docs API (public, before auth) ----
@@ -280,10 +289,21 @@ const DOCS_DIR = path.join(__dirname, '..', 'docs')
 
 // The docs' page list, in groups, and where retired pages went: docs/nav.json,
 // which the docs site's sidebar (docs/.vitepress/config.js) reads too
+// ?lang= names a language: the names in it, from docs/<lang>/labels.json
+// (English where it has none). Translated pages live at docs/<lang>/<page>.md.
+const docsLang = req => { const l = accountLocale.normalizeLocale(String(req.query.lang || '')); return l && l !== 'en' ? l : null }
 app.get('/api/docs/sidebar', (req, res) => {
   const navFile = path.join(DOCS_DIR, 'nav.json')
   if (!fs.existsSync(navFile)) return res.json({ groups: [], redirects: {} })
-  res.json(JSON.parse(fs.readFileSync(navFile, 'utf8')))
+  const nav = JSON.parse(fs.readFileSync(navFile, 'utf8'))
+  const lang = docsLang(req)
+  const labelsFile = lang && path.join(DOCS_DIR, lang, 'labels.json')
+  if (labelsFile && fs.existsSync(labelsFile)) {
+    const labels = JSON.parse(fs.readFileSync(labelsFile, 'utf8'))
+    const name = text => labels[text] || text
+    nav.groups = (nav.groups || []).map(g => ({ ...g, text: name(g.text), items: (g.items || []).map(i => ({ ...i, text: name(i.text) })) }))
+  }
+  res.json(nav)
 })
 
 // Searching the docs, for the Docs tab's search box (services/docs-search.js)
@@ -303,7 +323,13 @@ app.get('/api/docs/:section/:page', (req, res) => {
   const safe = (s) => s.replace(/[^a-z0-9_-]/gi, '')
   const filePath = path.join(DOCS_DIR, safe(section), safe(page) + '.md')
   if (!fs.existsSync(filePath)) return res.status(404).json({ error: 'Doc not found' })
-  res.type('text/plain').send(fs.readFileSync(filePath, 'utf8'))
+  // The page in the language asked for, if it's translated; Content-Language
+  // says which the page is, so the Docs tab can say when it's English
+  const lang = docsLang(req)
+  const translated = lang && path.join(DOCS_DIR, lang, safe(section), safe(page) + '.md')
+  const found = translated && fs.existsSync(translated)
+  res.set('Content-Language', found ? lang : 'en')
+  res.type('text/plain').send(fs.readFileSync(found ? translated : filePath, 'utf8').replace(/^---\n[\s\S]*?\n---\n+/, ''))
 })
 
 const docsPublic = path.join(DOCS_DIR, 'public')
@@ -359,12 +385,17 @@ app.get('/examples/:slug/deck', deckPageLimiter, async (req, res, next) => {
     const found = EXAMPLE_SLUG.test(slug) && await examples.getExampleDeck(storage, slug)
     if (!found) return next()
     const version = await exampleDeckVersion(found)
-    let page = exampleHtml.get(slug)
+    const locale = viewerLocale(req)
+    // Its content in the viewer's language, when it's translated into it
+    const lang = contentLang(req, found.deck)
+    const cacheKey = `${slug}|${locale}|${lang || ''}`
+    let page = exampleHtml.get(cacheKey)
     if (!page || page.version !== version) {
       const deckData = await exampleData.exampleDeckData(found.deck, { localDir: DATA_DIR, pluginSandbox: await pluginSandboxes(found.deck) })
       // A template's own page moves its deck (the deck's bridge)
-      page = { version, html: localizeLibraries(await generateRevealHTML(found.deck, { notes: false, deckData, bridge: true })) }
-      exampleHtml.set(slug, page)
+      page = { version, html: localizeLibraries(await generateRevealHTML(localizeDeck(found.deck, lang), { notes: false, deckData, bridge: true, locale, // The landing page's hero has the page's own language picker
+        langMenu: slug === deckHtml.HERO_EXAMPLE ? undefined : langMenu(found.deck, lang, `/examples/${slug}/deck`) })) }
+      exampleHtml.set(cacheKey, page)
     }
     sendDeckPage(res, page.html)
   } catch (err) {
@@ -383,7 +414,9 @@ app.get('/examples/:slug', deckPageLimiter, async (req, res, next) => {
       example = { slug, field: row.field, title: row.title, desc: row.description, tags: row.tags, thumbnail: row.builtin && !row.ownDeck ? `/examples/thumbs/${slug}.jpg` : null }
     }
     if (!example) return next()
+    res.vary('Accept-Language').vary('Cookie')
     res.type('html').send(sitePages.examplePage({
+      ...sitePageLang(req),
       origin: siteOrigin(req), example, others: cards.filter(e => e.slug !== slug),
       guestEnabled: isGuestModeEnabled(), analytics: analyticsOn ? { websiteId: UMAMI_WEBSITE_ID } : null,
       index: SEARCH_INDEXING && example.slug !== hero, cloud: IS_CLOUD,
@@ -412,7 +445,9 @@ app.get('/templates/:slug', deckPageLimiter, async (req, res, next) => {
   try {
     const shown = await shownTemplate(req.params.slug)
     if (!shown) return next()
+    res.vary('Accept-Language').vary('Cookie')
     res.type('html').send(sitePages.templatePage({
+      ...sitePageLang(req),
       origin: siteOrigin(req), template: shown.template, facts: deckHtml.templateFacts(shown.found.deck), others: shown.others,
       guestEnabled: isGuestModeEnabled(), analytics: analyticsOn ? { websiteId: UMAMI_WEBSITE_ID } : null, index: SEARCH_INDEXING,
     }))
@@ -456,11 +491,13 @@ const pageAnalytics = () => (analyticsOn ? { websiteId: UMAMI_WEBSITE_ID } : nul
 // /privacy and /support: the hosted service's privacy policy, and where to
 // find help (services/legal-pages.js, from server/content/*.md). Cloud only.
 const legalPages = require('./services/legal-pages')
+const translationServices = require('./services/translation-services')
 for (const name of legalPages.LEGAL_PAGES) {
   app.get(`/${name}`, deckPageLimiter, async (req, res, next) => {
     if (!IS_CLOUD) return next()
     try {
-      res.type('html').send(await legalPages.legalPage(name, { origin: siteOrigin(req), analytics: pageAnalytics(), index: SEARCH_INDEXING }))
+      res.vary('Accept-Language').vary('Cookie')
+      res.type('html').send(await legalPages.legalPage(name, { origin: siteOrigin(req), analytics: pageAnalytics(), index: SEARCH_INDEXING, lang: sitePageLang(req).lang }))
     } catch (err) {
       next(err)
     }
@@ -470,7 +507,8 @@ app.get('/plugins', deckPageLimiter, async (req, res, next) => {
   if (!IS_CLOUD) return next()
   try {
     const plugins = await communityPlugins.galleryPlugins(storage)
-    res.type('html').send(pluginPages.galleryPage({ origin: siteOrigin(req), plugins, analytics: pageAnalytics(), index: SEARCH_INDEXING }))
+    res.vary('Accept-Language').vary('Cookie')
+    res.type('html').send(pluginPages.galleryPage({ origin: siteOrigin(req), plugins, analytics: pageAnalytics(), index: SEARCH_INDEXING, ...sitePageLang(req) }))
   } catch (err) {
     next(err)
   }
@@ -480,7 +518,8 @@ app.get('/plugins/:slug', deckPageLimiter, async (req, res, next) => {
   try {
     const plugin = await communityPlugins.galleryPlugin(storage, req.params.slug)
     if (!plugin) return next()
-    res.type('html').send(await pluginPages.pluginPage({ origin: siteOrigin(req), plugin, analytics: pageAnalytics(), index: SEARCH_INDEXING }))
+    res.vary('Accept-Language').vary('Cookie')
+    res.type('html').send(await pluginPages.pluginPage({ origin: siteOrigin(req), plugin, analytics: pageAnalytics(), index: SEARCH_INDEXING, ...sitePageLang(req) }))
   } catch (err) {
     next(err)
   }
@@ -949,9 +988,32 @@ app.post('/api/perf/reports', async (req, res) => {
   }
 })
 
+// The desktop app's offline copy (services/sync-feed.js), with the access
+// token it signed in with rather than a session: before the sign-in check
+if (IS_CLOUD && storage.query) {
+  const { createSyncRoutes } = require('./services/sync-feed')
+  app.use('/api/sync', createSyncRoutes({
+    storage,
+    getOAuth: () => mcpOAuth,
+    presentationAccess: collaboration.presentationAccess,
+    deckData,
+    pluginSandboxes,
+    openFile: async row => {
+      if (isR2Enabled() && !String(row.storageKey).startsWith('local:')) {
+        const { body, contentLength } = await streamFromR2(row.storageKey)
+        return { stream: body, size: contentLength }
+      }
+      const file = uploadsFile(row.filename)
+      return file && fs.existsSync(file) ? { stream: fs.createReadStream(file), size: fs.statSync(file).size } : null
+    },
+    localFile: uploadsFile,
+    limiter: apiLimiter,
+  }))
+}
+
 // Protect all /api routes in cloud mode, but for a live session's feed and
 // votes, which its audience uses without signing in
-const LIVE_AUDIENCE = /^\/live\/[^/]+\/(stream|status|vote|market|ask|upvote|review)$/
+const LIVE_AUDIENCE = /^\/live\/[^/]+\/(stream|status|texts|vote|market|ask|upvote|review)$/
 app.use('/api', (req, res, next) => (LIVE_AUDIENCE.test(req.path) ? next() : requireUser(req, res, next)))
 // A live session's requests have limits of their own: a whole room's phones
 // may share one address
@@ -966,22 +1028,23 @@ const MAX_TEMPLATES = 20
 const MAX_VERSIONS = 50
 
 // Whether `sql` (with `params`) counts fewer than `limit`; else answers 403
-async function belowLimit(res, sql, params, limit, message) {
+async function belowLimit(res, sql, params, limit, message, code) {
   if (!storage.query) return true
   const { rows } = await storage.query(sql, params)
   if (rows[0].count < limit) return true
-  res.status(403).json({ error: 'limit_reached', message, limit, current: rows[0].count })
+  res.status(403).json({ error: 'limit_reached', message, code, vars: { limit }, limit, current: rows[0].count })
   return false
 }
 const belowTemplateLimit = (req, res) => belowLimit(res,
   'SELECT COUNT(*)::int AS count FROM presentations WHERE user_id = $1 AND is_template = true', [req.userId],
-  MAX_TEMPLATES, `You can keep up to ${MAX_TEMPLATES} templates. Delete one to save another.`)
+  MAX_TEMPLATES, `You can keep up to ${MAX_TEMPLATES} templates. Delete one to save another.`, 'template_limit')
 
-// A plan's presentation limit is how many of them can be edited: past it,
-// the oldest become read-only (services/deck-locks.js), so making another is
-// never refused. Guest mode alone still holds one presentation.
+// A plan's presentation limit is how many of their own they can have: at
+// it, making another is refused. An account already past it (after leaving
+// Pro, say) keeps them all, its newest editable and the rest read-only
+// (services/deck-locks.js).
 async function checkPresentationQuota(req, res) {
-  if (!IS_CLOUD || !req.userId || !req.isGuest) return true
+  if (!IS_CLOUD || !req.userId) return true
   const limits = planFor(req.userPlan)
   if (limits.maxPresentations === Infinity) return true
   const { rows } = await storage.query(
@@ -989,15 +1052,22 @@ async function checkPresentationQuota(req, res) {
     [req.userId]
   )
   if (rows[0].count >= limits.maxPresentations) {
+    const n = limits.maxPresentations
     res.status(403).json({
       error: 'presentation_limit_reached',
-      message: 'Guest mode is limited to one presentation.',
-      limit: limits.maxPresentations, current: rows[0].count,
+      ...(req.isGuest
+        ? { message: 'Guest mode is limited to one presentation.', code: 'guest_presentation_limit' }
+        : { message: `The ${limits.name} plan holds ${n} presentation${n === 1 ? '' : 's'}. Delete one to make another.`, code: 'presentation_limit', vars: { plan: limits.name, count: n } }),
+      limit: n, current: rows[0].count,
     })
     return false
   }
   return true
 }
+
+const accountLocale = require('./services/locale')
+const { translationLimit, translationLimitProblem } = require('./services/translation-limit')
+const { serverT, formatDay } = require('./i18n')
 
 // GET /api/me — returns user plan and usage
 app.get('/api/me', async (req, res) => {
@@ -1015,7 +1085,8 @@ app.get('/api/me', async (req, res) => {
       presentationCount: rows[0].count,
       storageUsed: await storageUsedBytes(storage, req.userId),
       limits: {
-        // How many of their own presentations they can edit; older ones are read-only
+        // How many of their own presentations they can have (past it, after
+        // a downgrade, the newest stay editable and older ones read-only)
         maxPresentations: limits.maxPresentations === Infinity ? null : limits.maxPresentations,
         storageBytes: limits.storageBytes,
         maxFileBytes: limits.maxFileBytes,
@@ -1031,6 +1102,8 @@ app.get('/api/me', async (req, res) => {
       // Pro earned by bringing people in through invite links: { days,
       // planExpiresAt, joined }, or null (services/invite-rewards.js)
       inviteRewards: req.isGuest ? null : await inviteRewards.rewardSummary(storage, req.userId),
+      // The language they read Parallax in, or null if never chosen (services/locale.js)
+      locale: req.isGuest || !storage.query ? null : await accountLocale.getLocale(storage, req.userId),
     })
   } catch (err) { res.status(500).json({ error: safeErrorMessage(err) }) }
 })
@@ -1088,6 +1161,14 @@ app.post('/api/me/export', accountRoute(async (req, res) => {
   res.json({ url: `/api/account-export/${ticket}` })
 }))
 
+// The language they read Parallax in (services/locale.js): PUT { locale }
+// with a supported code; answers { locale }
+app.put('/api/me/locale', accountRoute(async (req, res) => {
+  const locale = await accountLocale.setLocale(storage, req.userId, req.body?.locale)
+  if (!locale) return res.status(400).json({ error: `Say locale: one of ${accountLocale.SUPPORTED.join(', ')}`, code: 'bad_locale' })
+  res.json({ locale })
+}))
+
 // News and offers by email (services/marketing.js): GET { optedIn, at };
 // PUT { optedIn } says yes or no
 app.get('/api/me/email-preferences', accountRoute(async (req, res) => {
@@ -1116,7 +1197,7 @@ app.get('/api/me/emails', userEmailRoute(async (req, res) => {
 app.post('/api/me/emails', authLimiter, userEmailRoute(async (req, res) => {
   if (!emailService.isEnabled()) return res.status(503).json({ error: 'This server can’t send email, so addresses can’t be verified here' })
   const sent = await userEmails.startVerification(storage, req.userId, req.body?.email, {
-    send: ({ to, code, minutes }) => emailService.send({ to, ...userEmails.codeEmail({ code, minutes }), replyTo: 'support@parallax-presentations.com' }),
+    send: async ({ to, code, minutes }) => emailService.send({ to, ...userEmails.codeEmail({ code, minutes, locale: await accountLocale.getLocale(storage, req.userId) || 'en' }), replyTo: 'support@parallax-presentations.com' }),
   })
   res.status(201).json(sent)
 }))
@@ -1139,13 +1220,16 @@ app.post('/api/me/deletion', accountRoute(async (req, res) => {
   // Asking to delete the account stops news email at once
   await marketing.setChoice(storage, req.userId, false).catch(err => console.error('Marketing opt-out failed:', err.message))
   if (emailService.isEnabled()) {
-    const day = new Date(summary.scheduledAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+    // In the account's language (server/i18n), English if none
+    const locale = await accountLocale.getLocale(storage, req.userId) || 'en'
+    const t = (key, vars) => serverT(locale, `email.deletion.${key}`, vars)
+    const day = formatDay(locale, summary.scheduledAt)
     emailService.send({
       to: summary.email,
-      subject: 'Your Parallax account will be deleted',
-      text: `You asked to delete your Parallax account. It and everything in it will be deleted on ${day}.\n\n`
-        + `Changed your mind? Sign in at ${req.headers.origin || 'https://parallax-presentations.com'}/dashboard before then and choose Keep my account.\n\n`
-        + 'You can still download everything from Your data in the account menu until that date.\n',
+      subject: t('subject'),
+      text: `${t('body', { day })}\n\n`
+        + `${t('keep', { url: `${req.headers.origin || 'https://parallax-presentations.com'}/dashboard` })}\n\n`
+        + `${t('download')}\n`,
       replyTo: 'support@parallax-presentations.com',
       idempotencyKey: `account-deletion-${req.userId}-${summary.scheduledAt}`,
     }).catch(err => console.error('Deletion email failed:', err.message))
@@ -1594,6 +1678,19 @@ function blankPresentation({ title, theme, transition } = {}) {
   }
 }
 
+// A new presentation's language (deck.lang, the language its content is
+// written in): the one the client sent (the author's interface language),
+// else the account's interface language, else English
+async function newDeckLang(req, sent) {
+  const code = require('./mcp/shared').cleanLang(sent)
+  if (code) return code
+  if (req.userId && !req.isGuest) {
+    const chosen = await accountLocale.getLocale(storage, req.userId)
+    if (chosen) return chosen
+  }
+  return 'en'
+}
+
 // POST /api/presentations - create new (optionally from template)
 // With { teamId, folderId? }, it's made in that team (cloud only), for its
 // owner, admins and members; team decks don't count toward a personal plan.
@@ -1617,7 +1714,7 @@ app.post('/api/presentations', async (req, res) => {
       if (err instanceof teams.TeamError || err instanceof folders.FolderError) return res.status(err.status).json({ error: err.message })
       throw err
     }
-    const { title, theme, transition, templateId, slides: providedSlides, ...extraFields } = body
+    const { title, theme, transition, templateId, slides: providedSlides, lang: sentLang, ...extraFields } = body
     const now = new Date().toISOString()
     let presentation
 
@@ -1661,7 +1758,11 @@ app.post('/api/presentations', async (req, res) => {
       }
     }
 
+    // A copy keeps the language its content is written in, which its
+    // translations (deck.languages) are from; a new deck's is the person's
+    const ownLang = presentation && !cleanLang(sentLang) ? cleanLang(presentation.lang) : null
     if (!presentation) presentation = blankPresentation({ title, theme, transition })
+    presentation.lang = ownLang || await newDeckLang(req, sentLang)
 
     const created = await storage.createPresentation(presentation, req.userId)
     if (team) {
@@ -1877,6 +1978,13 @@ app.get('/api/presentations/:id', requireValidId(), deckAccess(), async (req, re
 // from is refused (409) when someone has saved a newer one since.
 app.put('/api/presentations/:id', requireValidId(), deckAccess(), canEdit, async (req, res) => {
   try {
+    // Past its plan's translation limit, no language is added (services/translation-limit.js)
+    const limit = translationLimit(req.deck.ownerPlan)
+    if (limit !== null && req.body && Array.isArray(req.body.languages) && req.body.languages.length > limit) {
+      const before = await storage.getPresentation(req.params.id, req.deck.ownerId)
+      const problem = before && translationLimitProblem(req.deck.ownerPlan, before, { ...before, ...req.body })
+      if (problem) return res.status(403).json({ error: problem.code, ...problem, limit })
+    }
     const updated = await storage.updatePresentation(req.params.id, req.body, req.deck.ownerId, { baseVersion: req.body?.version })
     if (!updated) return res.status(404).json({ error: 'Not found' })
     if (updated.conflict) {
@@ -2061,7 +2169,8 @@ app.post('/api/datasets/live', liveOn, sourceFetchLimiter, async (req, res) => {
     if (plan && await storage.countLiveDatasets(req.userId) >= plan.liveDatasets) {
       const n = plan.liveDatasets
       return res.status(403).json({
-        code: 'live_limit',
+        code: n ? 'live_limit' : 'live_none',
+        vars: { plan: plan.name, count: n },
         error: n
           ? `The ${plan.name} plan has ${n} live dataset${n === 1 ? '' : 's'}, and you’re using ${n === 1 ? 'it' : 'all of them'}.`
           : `The ${plan.name} plan doesn’t include live datasets.`,
@@ -2165,7 +2274,7 @@ app.get('/api/datasets', async (req, res) => {
     if (!isValidUUID(teamId)) return res.status(400).json({ error: 'Invalid id' })
     res.json([...own, ...await teamLibrary.listDatasets(storage, teamId, req.userId)])
   } catch (err) {
-    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message })
+    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message, ...err.coded })
     res.status(500).json({ error: safeErrorMessage(err) })
   }
 })
@@ -2178,7 +2287,7 @@ app.post('/api/datasets/:id/team', requireValidId(), async (req, res) => {
     if (!isValidUUID(req.body?.teamId)) return res.status(400).json({ error: 'Invalid id' })
     res.json(await teamLibrary.shareDataset(storage, req.params.id, req.userId, req.body.teamId))
   } catch (err) {
-    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message })
+    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message, ...err.coded })
     res.status(500).json({ error: safeErrorMessage(err) })
   }
 })
@@ -2296,7 +2405,7 @@ app.post('/api/presentations/:pid/datasets', requireValidId('pid'), deckAccess('
     await storage.linkDatasetToPresentation(pid, datasetId, alias)
     res.json({ success: true, movedToTeam })
   } catch (err) {
-    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message })
+    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message, ...err.coded })
     res.status(500).json({ error: safeErrorMessage(err) })
   }
 })
@@ -2390,7 +2499,7 @@ app.post('/api/landing-templates/:slug/use', uploadLimiter, async (req, res) => 
     const template = EXAMPLE_SLUG.test(req.params.slug) && await examples.templateToUse(storage, req.params.slug)
     if (!template) return res.status(404).json({ error: 'That template isn’t available any more' })
     if (!(await checkPresentationQuota(req, res))) return
-    const created = await storage.createPresentation({ ...template.deck, id: uuidv4(), title: template.title }, req.userId, null)
+    const created = await storage.createPresentation({ ...template.deck, id: uuidv4(), title: template.title, lang: await newDeckLang(req, req.body?.lang) }, req.userId, null)
     try {
       const plan = planOf(req)
       await exampleData.copyExampleDatasets(storage, template.deck, {
@@ -2425,7 +2534,7 @@ app.get('/api/fonts', async (req, res) => {
     if (!isValidUUID(teamId)) return res.status(400).json({ error: 'Invalid id' })
     res.json([...own, ...await teamLibrary.listFonts(storage, teamId, req.userId)])
   } catch (err) {
-    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message })
+    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message, ...err.coded })
     res.status(500).json({ error: safeErrorMessage(err) })
   }
 })
@@ -2587,7 +2696,7 @@ app.get('/api/themes', async (req, res) => {
     if (!isValidUUID(teamId)) return res.status(400).json({ error: 'Invalid id' })
     res.json([...own, ...await teamLibrary.listThemes(storage, teamId, req.userId)])
   } catch (err) {
-    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message })
+    if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message, ...err.coded })
     res.status(500).json({ error: safeErrorMessage(err) })
   }
 })
@@ -2792,7 +2901,8 @@ app.get('/api/presentations/:id/export', requireValidId(), deckAccess(), async (
   try {
     const presentation = await storage.getPresentation(req.params.id, req.deck.ownerId)
     if (!presentation) return res.status(404).json({ error: 'Not found' })
-    const html = await generateRevealHTML(presentation, { deckData: await deckData(presentation, req.deck.ownerId) })
+    // ?lang= exports one of its translations; else it's as written
+    const html = await generateRevealHTML(deckInLang(presentation, req.query.lang), { deckData: await deckData(presentation, req.deck.ownerId) })
     const filename = `${(presentation.title || 'presentation').replace(/[^a-z0-9]/gi, '_')}.html`
     res.setHeader('Content-Type', 'text/html')
     res.setHeader('Content-Disposition', `attachment; filename="${filename}"`)
@@ -2807,10 +2917,106 @@ app.get('/api/presentations/:id/export', requireValidId(), deckAccess(), async (
 // null: it can't read this site's cookies or storage, or use the API as
 // whoever opened it. Links and web page actions open outside the sandbox.
 const DECK_PAGE_SANDBOX = 'sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-modals allow-downloads allow-pointer-lock'
+// The language a deck page's own words (controls, polls) are in: ?lang=,
+// else the viewer's browser (services/locale.js requestLocale), else English.
+// The deck's content stays as written.
+// An example's or template's own page's language (services/site-pages.js),
+// as a deck page's viewer has it, and ?lang= to carry on its links when the
+// address chose it
+function sitePageLang(req) {
+  const asked = accountLocale.normalizeLocale(String(req.query?.lang || ''))
+  return { lang: viewerLocale(req), langQuery: asked ? `?lang=${asked}` : '' }
+}
+
+function viewerLocale(req) {
+  return accountLocale.normalizeLocale(String(req.query?.lang || '')) || accountLocale.requestLocale(req.headers) || 'en'
+}
+
+// The language a deck page shows its content in (deck.lang and its
+// translations, deck.languages): ?lang= when the deck has it, else the one the
+// viewer last picked from its language menu (rememberLang), else the one its
+// author pinned its links to (deck.shareLang), else the viewer's languages
+// (?lang=, the parallax_locale cookie, Accept-Language) matched to the deck's
+// by primary subtag, else the deck's own
+function contentLang(req, deck) {
+  return pickDeckLang(deck, { explicit: req.query?.lang, remembered: rememberedLang(req, deck), preferred: requestLanguages(req.query, req.headers) })
+}
+
+// A deck's polls' words, by poll id (pollElement.js pollId): what a phone
+// shows of each
+const POLL_TEXT_FIELDS = ['question', 'lowLabel', 'highLabel', 'prefix', 'suffix']
+function pollTexts(deck) {
+  const out = {}
+  for (const slide of deck?.slides || []) {
+    for (const el of slide?.elements || []) {
+      if (el?.type !== 'poll') continue
+      const id = String(el.id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64)
+      if (!id) continue
+      const texts = {}
+      for (const key of POLL_TEXT_FIELDS) if (typeof el[key] === 'string' && el[key]) texts[key] = el[key].slice(0, 500)
+      if (Array.isArray(el.options)) texts.options = el.options.map(o => String(o ?? '').slice(0, 200))
+      out[id] = texts
+    }
+  }
+  return out
+}
+
+// A viewer's pick from a translated deck's language menu, kept in a cookie
+// for that deck (share page, live session, its polls on a phone): the menu's
+// links carry ?lang=, and the pages they open remember it
+const deckLangCookie = deck => `parallax_deck_lang_${String(deck?.id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64)}`
+function rememberedLang(req, deck) {
+  if (!deck?.id || !deckLanguages(deck).length) return null
+  const name = deckLangCookie(deck)
+  const m = new RegExp(`(?:^|;\\s*)${name}=([A-Za-z0-9-]{2,35})`).exec(String(req.headers?.cookie || ''))
+  return m ? m[1] : null
+}
+function rememberLang(req, res, deck, lang) {
+  const asked = cleanLang(req.query?.lang)
+  if (!deck?.id || !asked || asked !== lang) return
+  res.append('Set-Cookie', `${deckLangCookie(deck)}=${encodeURIComponent(lang)}; Path=/; Max-Age=31536000; SameSite=Lax${PUBLIC_ORIGIN.startsWith('https:') ? '; Secure' : ''}`)
+}
+
+// A translated deck page's language menu (generateHTML.js langMenuHtml): each
+// language a link to `url` with ?lang=; undefined for a deck with none
+function langMenu(deck, current, url) {
+  const items = deckLanguageMenu(deck, code => `${url}?lang=${encodeURIComponent(code)}`)
+  return items.length > 1 ? { current, items } : undefined
+}
+
+// An explicit language only (exports): the deck in `lang` when it's one of
+// its translations, else as written
+const deckInLang = (deck, lang) => (typeof lang === 'string' && lang ? localizeDeck(deck, lang) : deck)
+
+// <link rel="alternate" hreflang> for each language a translated deck reads
+// in, its own first, at `url` with ?lang=; '' for a deck with no translations
+function hreflangLinks(deck, url) {
+  const langs = deckLanguages(deck)
+  if (!langs.length) return ''
+  const own = cleanLang(deck.lang)
+  return [...(own ? [own] : []), ...langs]
+    .map(lang => `<link rel="alternate" hreflang="${escapeHtml(lang)}" href="${escapeHtml(`${url}?lang=${encodeURIComponent(lang)}`)}">`).join('')
+}
+const withHeadLinks = (html, links) => (links ? html.replace('</head>', `${links}</head>`) : html)
+
 function sendDeckPage(res, html) {
   res.setHeader('Content-Type', 'text/html')
+  res.setHeader('Vary', 'Accept-Language, Cookie')
   res.setHeader('Content-Security-Policy', DECK_PAGE_SANDBOX)
   res.send(html)
+}
+
+// The desktop app's offline copy (services/cloud-mirror.js): its state and
+// controls, and its presentations' pages, built here from what it holds
+if (CLOUD_DIR) {
+  const { createCloudMirrorRoutes } = require('./services/cloud-mirror')
+  const localPlugin = createSandboxLookup([userPluginsDir, bundledPluginsDir])
+  app.use('/api/cloud', createCloudMirrorRoutes({
+    dir: CLOUD_DIR,
+    render: async (deck, { deckData, pluginSandbox }, req) => localizeLibraries(await deckHtml.generateRevealHTML(deckInLang(deck, req.query.lang), { deckData, pluginSandbox, locale: viewerLocale(req) })),
+    sendDeckPage,
+    localPlugin: el => localPlugin(el.pluginId),
+  }))
 }
 
 // GET /api/presentations/:id/present - serve in browser
@@ -2818,7 +3024,7 @@ app.get('/api/presentations/:id/present', requireValidId(), deckAccess(), async 
   try {
     const presentation = await storage.getPresentation(req.params.id, req.deck.ownerId)
     if (!presentation) return res.status(404).json({ error: 'Not found' })
-    sendDeckPage(res, localizeLibraries(await generateRevealHTML(presentation, { deckData: await deckData(presentation, req.deck.ownerId) })))
+    sendDeckPage(res, localizeLibraries(await generateRevealHTML(deckInLang(presentation, req.query.lang), { deckData: await deckData(presentation, req.deck.ownerId), locale: viewerLocale(req) })))
   } catch (err) {
     res.status(500).json({ error: safeErrorMessage(err) })
   }
@@ -2890,6 +3096,11 @@ app.get('/api/presentations/:id/collaborators', requireValidId(), deckAccess(), 
     res.json({
       role: req.deck.role, you: req.userId, people, inviteToken, teamId: req.deck.teamId || null, teamRole: req.deck.teamRole || null,
       locked, lockedMessage: locked ? deckLocks.lockedMessage(req.deck.ownerPlan, { own: req.deck.ownerId === req.userId }) : null,
+      // How many languages it can be translated into on its plan, or null
+      // for no limit (services/translation-limit.js)
+      translations: { limit: translationLimit(req.deck.ownerPlan), plan: planFor(req.deck.ownerPlan).name },
+      // How many people besides its owner can join it as editors, or null
+      collaborators: { limit: collaboration.collaboratorLimit(req.deck.ownerPlan), plan: planFor(req.deck.ownerPlan).name },
       // Days of Pro its owner gets for each newcomer who joins through the
       // invite link (services/invite-rewards.js); 0 when there's no reward
       inviteRewardDays: req.deck.ownerId === req.userId && !req.deck.teamId ? inviteRewards.rewardDays() : 0,
@@ -2953,6 +3164,14 @@ app.post('/api/invites/:token/accept', requireValidId('token'), async (req, res)
   try {
     const joined = await collaboration.acceptInvite(storage, req.params.token, req.userId)
     if (!joined) return res.status(404).json({ error: 'This invite link has been turned off or replaced.' })
+    // Its plan allows no more editors (services/collaboration.js)
+    if (joined.full) {
+      const { limit, plan } = joined.full
+      return res.status(403).json({
+        error: 'collaborator_limit', code: 'collaborator_limit', vars: { plan, count: limit },
+        message: `This presentation is on the ${plan} plan, which allows ${limit} editor${limit === 1 ? '' : 's'} besides its owner, and it has ${limit === 1 ? 'one' : 'them all'}. Ask its owner to remove someone or upgrade.`,
+      })
+    }
     const { added, ...rest } = joined
     // Someone new to Parallax, brought in by the link, earns its owner Pro
     if (added && !req.isGuest) {
@@ -3167,6 +3386,8 @@ async function emailTeamInvite(req, { token, invite }) {
     const message = teamInviteEmail({
       teamName: found.teamName, invitedBy: found.invitedBy, role: invite.role, email: invite.email,
       expiresAt: invite.expiresAt, url: `${origin}/teams/join/${token}`, origin,
+      // The invitee's language if they have an account, else the inviter's
+      locale: await accountLocale.localeForEmail(storage, invite.email) || await accountLocale.getLocale(storage, req.userId) || 'en',
     })
     await emailService.send({ to: invite.email, ...message, replyTo: 'support@parallax-presentations.com', idempotencyKey: `team-invite-${invite.id}` })
     return { emailed: true }
@@ -3332,7 +3553,7 @@ function adminTeamRoute(handler) {
     try {
       await handler(req, res)
     } catch (err) {
-      if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message })
+      if (err instanceof teams.TeamError) return res.status(err.status).json({ error: err.message, ...err.coded })
       console.error('Admin team error:', err.message)
       res.status(500).json({ error: safeErrorMessage(err) })
     }
@@ -3391,10 +3612,12 @@ const mcpPlugins = {
 }
 
 async function mcpCreateDeck({ userId, userPlan, title, theme, template }) {
-  if (!template) return storage.createPresentation(blankPresentation({ title, theme }), userId)
+  // In the account's interface language, else English
+  const lang = (await accountLocale.getLocale(storage, userId)) || 'en'
+  if (!template) return storage.createPresentation({ ...blankPresentation({ title, theme }), lang }, userId)
   const found = EXAMPLE_SLUG.test(template) && await examples.templateToUse(storage, template)
   if (!found) return null
-  const created = await storage.createPresentation({ ...found.deck, id: uuidv4(), title: title || found.title }, userId, null)
+  const created = await storage.createPresentation({ ...found.deck, id: uuidv4(), title: title || found.title, lang }, userId, null)
   try {
     await exampleData.copyExampleDatasets(storage, found.deck, {
       userId, presentationId: created.id, localDir: DATA_DIR,
@@ -3640,7 +3863,13 @@ app.get('/share/:token', deckPageLimiter, requireValidId('token'), async (req, r
     if (!presentation) return res.status(404).send('Presentation not found or sharing disabled')
 
     const ownerId = await storage.getPresentationOwner(presentation.id)
-    sendDeckPage(res, localizeLibraries(await generateRevealHTML(presentation, { notes: false, deckData: await deckData(presentation, ownerId) })))
+    // Its content in the viewer's language when it's translated into it; the
+    // page's own words in theirs either way
+    const lang = contentLang(req, presentation)
+    const shown = localizeDeck(presentation, lang)
+    rememberLang(req, res, presentation, lang)
+    const html = localizeLibraries(await generateRevealHTML(shown, { notes: false, deckData: await deckData(presentation, ownerId), locale: viewerLocale(req), langMenu: langMenu(presentation, lang, `/share/${req.params.token}`) }))
+    sendDeckPage(res, withHeadLinks(html, hreflangLinks(presentation, `${siteOrigin(req)}/share/${req.params.token}`)))
   } catch (err) {
     res.status(500).json({ error: safeErrorMessage(err) })
   }
@@ -3730,6 +3959,19 @@ app.get('/api/live/:sessionId/status', audienceRoute((req, res, session) => {
   res.json({ viewers: session.viewers.size, currentSlide: session.currentSlide })
 }))
 
+// GET /api/live/:sessionId/texts — a translated deck's polls in the phone's
+// language (contentLang), by poll id, for the phone's page to show in place of
+// the presenter's (services/join-page.js): { lang, polls: { id: { question,
+// options, lowLabel, highLabel, prefix, suffix } } }, no polls for a deck
+// that isn't translated
+app.get('/api/live/:sessionId/texts', audienceRoute(async (req, res, session) => {
+  res.set('Cache-Control', 'no-store')
+  const presentation = await storage.getPresentation(session.presentationId, session.ownerId)
+  if (!presentation || !deckLanguages(presentation).length) return res.json({ lang: null, polls: {} })
+  const lang = contentLang(req, presentation)
+  res.json({ lang, polls: pollTexts(localizeDeck(presentation, lang)) })
+}))
+
 // POST /api/live/:sessionId/vote — { poll, voter, choices }, or { poll, voter,
 // value } for a number poll, rating or market order, or { poll, voter, words }:
 // a phone's answer. Each passes on the phone's network, which can add only so
@@ -3778,7 +4020,8 @@ app.get(['/m', '/m/:code'], deckPageLimiter, (req, res) => {
 // GET /j and /j/:code — the page a phone answers polls on
 app.get(['/j', '/j/:code'], deckPageLimiter, (req, res) => {
   res.set('Cache-Control', 'public, max-age=300')
-  res.type('html').send(joinPage())
+  res.set('Vary', 'Accept-Language, Cookie')
+  res.type('html').send(joinPage(viewerLocale(req)))
 })
 
 // GET /live/:sessionId — serve viewer page (public, no auth)
@@ -3793,7 +4036,10 @@ app.get('/live/:id', deckPageLimiter, async (req, res) => {
     // The audience's copy shows each poll with a link to answer it, never its
     // correct answers
     const live = { viewer: true, joinUrl: `${PUBLIC_ORIGIN}/j/${session.code}`, code: session.code }
-    const baseHtml = localizeLibraries(await generateRevealHTML(presentation, { notes: false, deckData: await deckData(presentation, ownerId), live }))
+    const lang = contentLang(req, presentation)
+    const shown = localizeDeck(presentation, lang)
+    rememberLang(req, res, presentation, lang)
+    const baseHtml = localizeLibraries(await generateRevealHTML(shown, { notes: false, deckData: await deckData(presentation, ownerId), live, locale: viewerLocale(req), langMenu: langMenu(presentation, lang, `/live/${session.code}`) }))
     const liveScript = `
     <script>
     // ── Live session viewer ──────────────────────────────────
@@ -3895,7 +4141,7 @@ app.get('/live/:id', deckPageLimiter, async (req, res) => {
 app.post('/api/presentations/:id/snapshot', requireValidId(), deckAccess(), canEdit, async (req, res) => {
   try {
     if (!await belowLimit(res, 'SELECT COUNT(*)::int AS count FROM snapshots WHERE presentation_id = $1', [req.params.id],
-      MAX_VERSIONS, `A presentation can keep up to ${MAX_VERSIONS} saved versions. Delete one in History to save another.`)) return
+      MAX_VERSIONS, `A presentation can keep up to ${MAX_VERSIONS} saved versions. Delete one in History to save another.`, 'version_limit')) return
     const result = await storage.createSnapshot(req.params.id, req.body.name, req.deck.ownerId)
     if (!result) return res.status(404).json({ error: 'Not found' })
     res.json(result)
@@ -4014,6 +4260,51 @@ app.get('/api/zotero/proxy/*', async (req, res) => {
       .set('Total-Results', zRes.headers.get('total-results') || '0')
       .json(data)
   } catch (err) {
+    res.status(500).json({ error: safeErrorMessage(err) })
+  }
+})
+
+// --- Translation services ---
+// The person's own DeepL or Google Cloud Translation key, for the review
+// panel's "Translate with DeepL" and "Translate with Google"
+// (services/translation-services.js): the keys stay here, and the panel sends
+// plain-text pieces to translate
+
+// GET /api/translate/config - which services have a key: { deepl, google }
+app.get('/api/translate/config', async (req, res) => {
+  try {
+    const config = await storage.getTranslationConfig(req.userId)
+    res.json({ deepl: !!config.deepl, google: !!config.google })
+  } catch (err) { res.status(500).json({ error: safeErrorMessage(err) }) }
+})
+
+// PUT /api/translate/config/:provider { key } - a key, checked with the
+// service before it's kept; '' removes it
+app.put('/api/translate/config/:provider', async (req, res) => {
+  try {
+    const { provider } = req.params
+    if (!translationServices.PROVIDERS.includes(provider)) return res.status(404).json({ error: 'No such translation service' })
+    const key = typeof req.body?.key === 'string' ? req.body.key.trim() : null
+    if (key === null || key.length > 200 || /\s/.test(key)) return res.status(400).json({ error: 'key must be the key as the service gives it, or "" to remove it' })
+    if (key) {
+      const problem = await translationServices.checkKey(provider, key)
+      if (problem) return res.status(400).json({ error: problem })
+    }
+    const updated = await storage.setTranslationConfig({ [provider]: key }, req.userId)
+    res.json({ deepl: !!updated.deepl, google: !!updated.google })
+  } catch (err) { res.status(500).json({ error: safeErrorMessage(err) }) }
+})
+
+// POST /api/translate { provider, source, target, texts } - plain texts
+// translated with the person's key: { texts }, in order
+app.post('/api/translate', async (req, res) => {
+  try {
+    const { provider, source, target, texts } = req.body || {}
+    const config = await storage.getTranslationConfig(req.userId)
+    const key = translationServices.PROVIDERS.includes(provider) ? config[provider] : ''
+    res.json({ texts: await translationServices.translateTexts({ provider, key, texts, source, target }) })
+  } catch (err) {
+    if (err instanceof translationServices.TranslationServiceError) return res.status(err.status).json({ error: err.message })
     res.status(500).json({ error: safeErrorMessage(err) })
   }
 })
@@ -4170,8 +4461,10 @@ app.post('/api/presentations/:id/zenodo/publish', requireValidId(), async (req, 
       }
     }
 
-    // 2. Prepare export: rewrite asset paths for self-contained HTML
-    const exportPres = JSON.parse(JSON.stringify(presentation))
+    // 2. Prepare export: rewrite asset paths for self-contained HTML. The
+    // page is in one of its translations with { lang }, else as written;
+    // presentation.json keeps every translation
+    const exportPres = JSON.parse(JSON.stringify(deckInLang(presentation, req.body?.lang)))
     const uploadPaths = new Set()
     const collectUploads = (str) => { for (const m of str.matchAll(/\/uploads\/[^\s"'<>)]+/g)) uploadPaths.add(m[0]) }
     for (const slide of presentation.slides || []) {
@@ -4198,7 +4491,7 @@ app.post('/api/presentations/:id/zenodo/publish', requireValidId(), async (req, 
 
     const userFonts = await deckFonts(req.userId, req.params.id)
 
-    let htmlContent = await generateRevealHTML(exportPres, { customFonts: userFonts, deckData: await deckData(presentation, req.userId) })
+    let htmlContent = await generateRevealHTML(exportPres, { customFonts: userFonts, deckData: await deckData(presentation, req.userId), locale: viewerLocale(req) })
     const jsonContent = JSON.stringify(presentation, null, 2)
 
     // 2b. Inject citation slide with pre-reserved DOI
@@ -4368,8 +4661,10 @@ app.post('/api/presentations/:id/github/push', async (req, res) => {
       if (slide.background?.image?.startsWith('/uploads/')) uploadPaths.add(slide.background.image)
     }
 
-    // Rewrite /uploads/path to ./assets/filename for self-contained HTML
-    const exportPres = JSON.parse(JSON.stringify(presentation))
+    // Rewrite /uploads/path to ./assets/filename for self-contained HTML. The
+    // page is in one of its translations with { lang }, else as written;
+    // presentation.json keeps every translation
+    const exportPres = JSON.parse(JSON.stringify(deckInLang(presentation, req.body?.lang)))
     const assetName = (p) => path.basename(p)
     const rewriteUploads = (str) => str.replace(/\/uploads\/[^\s"'<>)]+/g, m => `./assets/${assetName(m)}`)
     for (const slide of exportPres.slides || []) {
@@ -4950,6 +5245,8 @@ if (process.env.NODE_ENV === 'production') {
       res.type('html').send(sitePages.appHtml(indexTemplate, { origin: siteOrigin(req), path: req.path, index: SEARCH_INDEXING }))
     }
     app.get(['/', '/index.html'], sendApp)
+    // A language's landing page without its slash goes to the one with it
+    app.get(/^\/[a-z]{2}$/, (req, res, next) => (sitePages.landingLocale(`${req.path}/`) ? res.redirect(301, `${req.path}/`) : next()))
     app.use(express.static(clientDist, { index: false }))
     app.get('*', sendApp)
   }

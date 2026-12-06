@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The page a phone answers a live session's polls on (/j, /j/<code>): small,
 // the same for every session, and with no account. It follows the session's
@@ -9,8 +9,12 @@
 // session with a Q&A takes questions and upvotes all along.
 
 // The page's script, run as source text: it uses nothing from outside itself
-function joinClient(win) {
+function joinClient(win, WORDS, LANG) {
   const doc = win.document
+  // The page's words, in the phone's language (server/i18n/locales, join)
+  const words = WORDS || {}
+  const t = (key, vars) => String(words[key] || key).replace(/\{(\w+)\}/g, (all, name) => (vars && name in vars ? String(vars[name]) : all))
+  const lang = LANG || 'en'
   const main = doc.getElementById('main')
   const note = doc.getElementById('note')
   const code = (win.location.pathname.split('/')[2] || '').toLowerCase()
@@ -22,7 +26,7 @@ function joinClient(win) {
   let source = null
   let ended = false
   let held = null     // what the note said before the feed was lost
-  const LOST = 'Reconnecting…'
+  const LOST = t('reconnecting')
 
   const el = (tag, text, className) => {
     const node = doc.createElement(tag)
@@ -32,11 +36,14 @@ function joinClient(win) {
   }
   const show = (...nodes) => { main.textContent = ''; nodes.forEach(n => n && main.appendChild(n)) }
   const say = (text, kind) => { note.textContent = text || ''; note.className = kind || '' }
-  // "Voting is closed", with "closed" in red, and what follows
-  const sayClosed = rest => {
+  // A sentence with its <c>…</c> in red ("Voting is closed"), and what follows
+  const sayMarked = (text, rest) => {
     say('')
-    note.append('Voting is ', el('span', 'closed', 'closed'), '.' + rest)
+    const m = /^([\s\S]*)<c>([\s\S]*)<\/c>([\s\S]*)$/.exec(text)
+    if (m) note.append(m[1], el('span', m[2], 'closed'), m[3] + rest)
+    else note.append(text + rest)
   }
+  const sayClosed = rest => sayMarked(t('votingClosed'), rest)
   const store = {
     get(key) { try { return win.localStorage.getItem(key) } catch (e) { return null } },
     set(key, value) { try { win.localStorage.setItem(key, value) } catch (e) { /* private browsing */ } },
@@ -51,28 +58,27 @@ function joinClient(win) {
   const kindOf = p => p.kind || 'choice'
   const takes = p => (kindOf(p) === 'choice' ? p.options.join('\n') : kindOf(p) === 'words' ? 'w' : kindOf(p).charAt(0) + p.min + '_' + p.max)
   const voteKey = () => 'pp-vote:' + code + ':' + poll.id + ':' + (kindOf(poll) === 'choice' ? poll.options.length : takes(poll))
-  const answered = n => n + (n === 1 ? ' answer' : ' answers')
-  const amount = n => (poll.prefix || '') + Number(n).toLocaleString('en-US', { maximumFractionDigits: 6 }) + (poll.suffix || '')
+  const amount = n => (poll.prefix || '') + Number(n).toLocaleString(lang, { maximumFractionDigits: 6 }) + (poll.suffix || '')
 
   function codeForm(message) {
     const form = el('form')
-    const label = el('label', 'Enter the code on the screen')
+    const label = el('label', t('enterCode'))
     label.htmlFor = 'code'
     const input = el('input')
     Object.assign(input, { id: 'code', name: 'code', maxLength: 6, required: true, autocomplete: 'off', autocapitalize: 'none', spellcheck: false })
-    const button = el('button', 'Join', 'primary')
+    const button = el('button', t('join'), 'primary')
     form.append(label, input, button)
     form.addEventListener('submit', e => {
       e.preventDefault()
       const value = input.value.trim().toLowerCase()
       if (value) win.location.assign('/j/' + encodeURIComponent(value))
     })
-    show(el('h1', 'Join a presentation'), form)
+    show(el('h1', t('joinTitle')), form)
     say(message, message ? 'bad' : '')
   }
 
   // Money as it's read: cents in full ($7.30), whole amounts without ($7)
-  const cash = n => (poll.prefix || '') + Number(n).toLocaleString('en-US', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }) + (poll.suffix || '')
+  const cash = n => (poll.prefix || '') + Number(n).toLocaleString(lang, { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }) + (poll.suffix || '')
   // This phone's part in the market showing: { role, value, order, … }, as
   // the server says for its state, or why it has none
   let part = null
@@ -85,7 +91,7 @@ function joinClient(win) {
       body: JSON.stringify({ poll: asked.id, voter: voter }),
     }).then(res => res.json().catch(() => ({})).then(reply => {
       if (!poll || poll.id !== asked.id || poll.state !== asked.state) return
-      if (res.ok) { part = reply; refused = ''; sent = reply.order } else { part = null; refused = reply.error || 'That didn’t load. Try again.' }
+      if (res.ok) { part = reply; refused = ''; sent = reply.order } else { part = null; refused = reply.error || t('loadFailed') }
       render()
     })).catch(() => { if (poll && poll.id === asked.id) win.setTimeout(loadPart, 3000) })
   }
@@ -93,17 +99,17 @@ function joinClient(win) {
   function renderMarket() {
     const open = poll.state === 'open'
     if (!part) {
-      show(el('h1', poll.question), el('p', refused || 'Finding your part…', 'hint'))
+      show(el('h1', poll.question), el('p', refused || t('findingPart'), 'hint'))
       return say('')
     }
     const buying = part.role === 'buyer'
     const card = el('div', undefined, 'part ' + part.role)
-    card.append(el('p', buying ? 'You’re a buyer' : 'You’re a seller', 'who'),
-      el('p', buying ? 'One unit is worth ' + cash(part.value) + ' to you.' : 'One unit costs you ' + cash(part.value) + ' to make.'))
+    card.append(el('p', t(buying ? 'buyer' : 'seller'), 'who'),
+      el('p', t(buying ? 'buyerValue' : 'sellerCost', { amount: cash(part.value) })))
     let form = null
     if (open) {
       form = el('form')
-      const ask = el('label', buying ? 'The most you’ll pay (up to ' + cash(part.value) + ')' : 'The least you’ll sell for (' + cash(part.value) + ' or more)')
+      const ask = el('label', t(buying ? 'buyerAsk' : 'sellerAsk', { amount: cash(part.value) }))
       ask.htmlFor = 'order'
       const row = el('div', undefined, 'amount')
       const input = el('input')
@@ -113,26 +119,25 @@ function joinClient(win) {
       if (poll.prefix) row.append(el('span', poll.prefix, 'unit'))
       row.append(input)
       if (poll.suffix) row.append(el('span', poll.suffix, 'unit'))
-      form.append(ask, row, el('button', sent === null ? (buying ? 'Make offer' : 'Set price') : 'Change', 'primary'))
+      form.append(ask, row, el('button', t(sent === null ? (buying ? 'makeOffer' : 'setPrice') : 'change'), 'primary'))
       form.noValidate = true
       form.addEventListener('submit', e => {
         e.preventDefault()
         const typed = String(input.value).trim()
         const value = Number(typed)
         if (!typed || !isFinite(value) || value < Number(input.min) || value > Number(input.max)) {
-          return say(buying ? 'Offer at most ' + cash(part.value) + '.' : 'Ask at least ' + cash(part.value) + '.', 'bad')
+          return say(t(buying ? 'offerAtMost' : 'askAtLeast', { amount: cash(part.value) }), 'bad')
         }
         vote({ value: value })
       })
     }
     show(el('h1', poll.question), card, form)
-    if (open) return say(sent !== null ? (buying ? 'Your offer is in: ' : 'Your price is in: ') + cash(sent) + '. You can change it until the market closes.' : '', 'good')
-    note.textContent = ''
+    if (open) return say(sent !== null ? t(buying ? 'offerIn' : 'priceIn', { amount: cash(sent) }) : '', 'good')
+    const price = part.price === null || part.price === undefined ? t('noTrades') : t('priceWas', { amount: cash(part.price) })
+    const mine = sent === null ? t('didntSend') : part.traded ? t(buying ? 'bought' : 'sold', { amount: cash(part.profit) }) : t('noTrade')
+    const fair = poll.eqPrice === undefined || poll.eqPrice === null ? '' : ' ' + t('fairPrice', { amount: cash(poll.eqPrice) })
+    sayMarked(t('marketClosed'), ' ' + price + ' ' + mine + fair)
     note.className = part.traded ? 'good' : ''
-    const price = part.price === null || part.price === undefined ? 'No trades: no offer met a price. ' : 'The price was ' + cash(part.price) + '. '
-    const mine = sent === null ? 'You didn’t send one.' : part.traded ? (buying ? 'You bought, ' : 'You sold, ') + 'earning ' + cash(part.profit) + '.' : 'No trade for you this time.'
-    const fair = poll.eqPrice === undefined || poll.eqPrice === null ? '' : ' With true values and costs, the price would be ' + cash(poll.eqPrice) + '.'
-    note.append('Market ', el('span', 'closed', 'closed'), '. ' + price + mine + fair)
   }
 
   // The session's questions: asked and upvoted all along
@@ -151,7 +156,7 @@ function joinClient(win) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(Object.assign({ voter: voter }, body)),
     }).then(res => res.json().catch(() => ({})).then(reply => {
-      if (!res.ok) throw new Error(reply.error || 'That didn’t send. Try again.')
+      if (!res.ok) throw new Error(reply.error || t('sendFailed'))
       return reply
     }))
   }
@@ -161,19 +166,19 @@ function joinClient(win) {
     upvoted = kept('pp-up')
     const form = el('form', undefined, 'ask')
     const input = el('textarea')
-    Object.assign(input, { id: 'question', maxLength: 280, rows: 2, placeholder: 'Ask a question' })
-    input.setAttribute('aria-label', 'Your question')
-    const button = el('button', 'Ask', 'primary')
+    Object.assign(input, { id: 'question', maxLength: 280, rows: 2, placeholder: t('askPlaceholder') })
+    input.setAttribute('aria-label', t('yourQuestion'))
+    const button = el('button', t('ask'), 'primary')
     form.append(input, button)
     form.addEventListener('submit', e => {
       e.preventDefault()
       const text = input.value.trim()
-      if (!text) return qaSay('Type a question first.', 'bad')
+      if (!text) return qaSay(t('typeQuestion'), 'bad')
       button.disabled = true
       send('/ask', { text: text }).then(reply => {
         input.value = ''
         if (reply.status === 'pending') { mine.push({ id: reply.id, text: text }); keep('pp-asked', mine) }
-        qaSay(reply.status === 'pending' ? 'Sent. It shows once the presenter approves it.' : 'Sent.', 'good')
+        qaSay(t(reply.status === 'pending' ? 'sentPending' : 'sent'), 'good')
         renderQa()
       }).catch(err => qaSay(err.message, 'bad')).then(() => { button.disabled = false })
     })
@@ -227,25 +232,25 @@ function joinClient(win) {
       row.up.className = 'up' + (on ? ' mine' : '')
       row.up.disabled = !!q.answered
       row.up.setAttribute('aria-pressed', on ? 'true' : 'false')
-      row.up.setAttribute('aria-label', (on ? 'Take back your vote for: ' : 'Vote for: ') + q.text)
+      row.up.setAttribute('aria-label', t(on ? 'unvote' : 'upvote', { text: q.text }))
       row.text.textContent = q.text
-      if (q.answered) row.text.append(el('span', ' ✓ Answered', 'tag'))
+      if (q.answered) row.text.append(el('span', ' ' + t('answered'), 'tag'))
       return row.item
     })
     mine.forEach(q => {
       const item = el('li', undefined, 'waiting')
-      item.append(el('span', q.text, 'text'), el('small', 'Waiting for approval'))
+      item.append(el('span', q.text, 'text'), el('small', t('waitingApproval')))
       items.push(item)
     })
-    if (!items.length) items.push(el('li', 'No questions yet.', 'empty'))
+    if (!items.length) items.push(el('li', t('noQuestions'), 'empty'))
     items.forEach((item, i) => { if (qaList.children[i] !== item) qaList.insertBefore(item, qaList.children[i] || null) })
     while (qaList.children.length > items.length) qaList.removeChild(qaList.lastChild)
   }
 
   function waiting() {
-    const link = el('a', 'Follow the slides')
-    link.href = '/live/' + encodeURIComponent(code)
-    show(el('h1', 'You’re in'), el('p', 'The next question will show here.'), link)
+    const link = el('a', t('follow'))
+    link.href = '/live/' + encodeURIComponent(code) + win.location.search
+    show(el('h1', t('youreIn')), el('p', t('nextQuestion')), link)
     say('')
   }
 
@@ -273,13 +278,13 @@ function joinClient(win) {
       }
       if (poll.correct && poll.correct.indexOf(i) >= 0) {
         button.classList.add('correct')
-        button.append(el('span', '✓ Correct', 'tag'))
+        button.append(el('span', t('correct'), 'tag'))
       }
       button.addEventListener('click', () => {
         if (poll.multiple) {
           picked = mine ? picked.filter(n => n !== i) : picked.concat(i)
           render()
-          say(picked.length ? 'Press Send answer when you’re ready.' : '')
+          say(picked.length ? t('pressSend') : '')
         } else {
           picked = [i]
           render()
@@ -290,24 +295,24 @@ function joinClient(win) {
     })
     let submit = null
     if (open && poll.multiple) {
-      submit = el('button', 'Send answer', 'primary')
+      submit = el('button', t('sendAnswer'), 'primary')
       submit.type = 'button'
       submit.disabled = !picked.length
       submit.addEventListener('click', () => vote())
     }
-    const hint = open && poll.multiple ? el('p', 'Pick all that apply.', 'hint') : null
+    const hint = open && poll.multiple ? el('p', t('pickAll'), 'hint') : null
     show(el('h1', poll.question), hint, list, submit)
-    if (open) return say(sent ? 'Your answer is in. You can change it until voting closes.' : '', 'good')
+    if (open) return say(sent ? t('answerIn') : '', 'good')
     if (poll.correct && sent) {
       const right = sent.length === poll.correct.length && sent.every(i => poll.correct.indexOf(i) >= 0)
-      return say(right ? 'You got it right.' : 'Not this time.', right ? 'good' : 'bad')
+      return say(t(right ? 'right' : 'notThisTime'), right ? 'good' : 'bad')
     }
-    sayClosed(poll.counts ? ' ' + poll.voters + (poll.voters === 1 ? ' answer.' : ' answers.') : '')
+    sayClosed(poll.counts ? ' ' + t('answers', { n: poll.voters }) : '')
   }
 
   function renderNumber() {
     const open = poll.state === 'open'
-    const range = 'A number from ' + amount(poll.min) + ' to ' + amount(poll.max)
+    const range = { min: amount(poll.min), max: amount(poll.max) }
     let form = null
     if (open) {
       form = el('form')
@@ -315,30 +320,30 @@ function joinClient(win) {
       const input = el('input')
       Object.assign(input, { id: 'answer', type: 'number', step: 'any', min: poll.min, max: poll.max, required: true, inputMode: 'decimal', autocomplete: 'off' })
       input.value = draft !== null ? draft : sent !== null ? sent : ''
-      input.setAttribute('aria-label', 'Your answer')
+      input.setAttribute('aria-label', t('yourAnswer'))
       input.addEventListener('input', () => { draft = input.value })
       if (poll.prefix) row.append(el('span', poll.prefix, 'unit'))
       row.append(input)
       if (poll.suffix) row.append(el('span', poll.suffix, 'unit'))
-      form.append(row, el('button', sent === null ? 'Send answer' : 'Change answer', 'primary'))
+      form.append(row, el('button', t(sent === null ? 'sendAnswer' : 'changeAnswer'), 'primary'))
       form.noValidate = true
       form.addEventListener('submit', e => {
         e.preventDefault()
         const typed = String(input.value).trim()
         const value = Number(typed)
-        if (!typed || !isFinite(value) || value < poll.min || value > poll.max) return say(range + ', please.', 'bad')
+        if (!typed || !isFinite(value) || value < poll.min || value > poll.max) return say(t('numberPlease', range), 'bad')
         vote({ value: value })
       })
     }
-    show(el('h1', poll.question), el('p', range + '.', 'hint'), form)
-    if (open) return say(sent !== null ? 'Your answer is in: ' + amount(sent) + '. You can change it until voting closes.' : '', 'good')
-    const mine = sent !== null ? ' You said ' + amount(sent) + '.' : ''
+    show(el('h1', poll.question), el('p', t('numberHint', range), 'hint'), form)
+    if (open) return say(sent !== null ? t('answerInValue', { value: amount(sent) }) : '', 'good')
+    const mine = sent !== null ? ' ' + t('youSaid', { value: amount(sent) }) : ''
     if (poll.answer !== undefined) {
       const off = sent !== null ? Math.round(Math.abs(sent - poll.answer) * 1e6) / 1e6 : null
-      const how = off === null ? '' : off === 0 ? ' You got it exactly.' : ' You said ' + amount(sent) + ', off by ' + amount(off) + '.'
-      return say('The answer is ' + amount(poll.answer) + '.' + how, off === 0 ? 'good' : '')
+      const how = off === null ? '' : ' ' + (off === 0 ? t('exactly') : t('offBy', { value: amount(sent), off: amount(off) }))
+      return say(t('answerIs', { value: amount(poll.answer) }) + how, off === 0 ? 'good' : '')
     }
-    const count = poll.voters === undefined ? '' : ' ' + answered(poll.voters) + (poll.median === null || poll.median === undefined ? '.' : ', median ' + amount(poll.median) + '.')
+    const count = poll.voters === undefined ? '' : ' ' + (poll.median === null || poll.median === undefined ? t('answers', { n: poll.voters }) : t('answersMedian', { n: poll.voters, median: amount(poll.median) }))
     sayClosed(count + mine)
   }
 
@@ -358,10 +363,10 @@ function joinClient(win) {
       ends = el('div', undefined, 'ends')
       ends.append(el('span', poll.lowLabel), el('span', poll.highLabel))
     }
-    show(el('h1', poll.question), el('p', 'Rate from ' + poll.min + ' to ' + poll.max + '.', 'hint'), row, ends)
-    if (open) return say(sent !== null ? 'Your answer is in: ' + sent + '. You can change it until voting closes.' : '', 'good')
-    const average = poll.mean === undefined || poll.mean === null ? '' : ', average ' + poll.mean.toFixed(1)
-    sayClosed((poll.voters === undefined ? '' : ' ' + answered(poll.voters) + average + '.') + (sent !== null ? ' You said ' + sent + '.' : ''))
+    show(el('h1', poll.question), el('p', t('rateHint', { min: poll.min, max: poll.max }), 'hint'), row, ends)
+    if (open) return say(sent !== null ? t('answerInValue', { value: sent }) : '', 'good')
+    const count = poll.voters === undefined ? '' : ' ' + (poll.mean === undefined || poll.mean === null ? t('answers', { n: poll.voters }) : t('answersAverage', { n: poll.voters, average: poll.mean.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }))
+    sayClosed(count + (sent !== null ? ' ' + t('youSaid', { value: sent }) : ''))
   }
 
   function renderWords() {
@@ -372,18 +377,18 @@ function joinClient(win) {
       const inputs = []
       for (let i = 0; i < poll.maxAnswers; i++) {
         const input = el('input')
-        Object.assign(input, { type: 'text', maxLength: 40, autocomplete: 'off', placeholder: i ? 'Another, if you like' : 'A word or short phrase' })
-        input.setAttribute('aria-label', 'Word ' + (i + 1))
+        Object.assign(input, { type: 'text', maxLength: 40, autocomplete: 'off', placeholder: t(i ? 'anotherWord' : 'aWord') })
+        input.setAttribute('aria-label', t('wordN', { n: i + 1 }))
         input.value = (draft || sent || [])[i] || ''
         input.addEventListener('input', () => { draft = inputs.map(x => x.value) })
         inputs.push(input)
         form.append(input)
       }
-      form.append(el('button', sent ? 'Change answer' : 'Send', 'primary'))
+      form.append(el('button', t(sent ? 'changeAnswer' : 'send'), 'primary'))
       form.addEventListener('submit', e => {
         e.preventDefault()
         const words = inputs.map(x => x.value.trim()).filter(Boolean)
-        if (!words.length) return say('Type a word first.', 'bad')
+        if (!words.length) return say(t('typeWord'), 'bad')
         vote({ words: words })
       })
     }
@@ -393,10 +398,10 @@ function joinClient(win) {
       cloud = el('ul', undefined, 'cloud')
       poll.words.forEach(w => cloud.append(el('li', w.word + (w.count > 1 ? ' ×' + w.count : ''))))
     }
-    const ask = poll.maxAnswers === 1 ? 'Send one word or short phrase.' : 'Send up to ' + poll.maxAnswers + ' words or short phrases.'
+    const ask = poll.maxAnswers === 1 ? t('askOne') : t('askUpTo', { n: poll.maxAnswers })
     show(el('h1', poll.question), el('p', ask, 'hint'), form, cloud)
-    if (open) return say(sent ? 'Sent: ' + sent.join(', ') + '. You can change your answer until voting closes.' : '', 'good')
-    sayClosed((poll.voters === undefined ? '' : ' ' + answered(poll.voters) + '.') + (sent ? ' You said ' + sent.join(', ') + '.' : ''))
+    if (open) return say(sent ? t('sentWords', { words: sent.join(', ') }) : '', 'good')
+    sayClosed((poll.voters === undefined ? '' : ' ' + t('answers', { n: poll.voters })) + (sent ? ' ' + t('youSaid', { value: sent.join(', ') }) : ''))
   }
 
   // Sends this phone's answer: { value } for a number or rating, { words }, or
@@ -404,13 +409,13 @@ function joinClient(win) {
   function vote(answer) {
     const asked = poll
     const body = answer || { choices: picked.slice() }
-    say('Sending…')
+    say(t('sending'))
     win.fetch('/api/live/' + encodeURIComponent(code) + '/vote', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(Object.assign({ poll: asked.id, voter: voter }, body)),
     }).then(res => res.json().catch(() => ({})).then(reply => {
-      if (!res.ok) throw new Error(reply.error || 'That didn’t send. Try again.')
+      if (!res.ok) throw new Error(reply.error || t('sendFailed'))
       if (!poll || poll.id !== asked.id) return
       draft = null
       if (kindOf(asked) === 'choice') { sent = reply.choices; picked = sent.slice() } else sent = kindOf(asked) === 'words' ? reply.words : reply.value
@@ -424,11 +429,39 @@ function joinClient(win) {
     })
   }
 
+  // A translated deck's polls in this phone's language: the deck's words for
+  // each poll, by its id ({ question, options, lowLabel, … }), as
+  // /api/live/<code>/texts gives them. Only what's shown changes: votes still
+  // name options by their place, and the poll as sent decides what's kept.
+  let texts = {}
+  const textsAsked = {}
+  function loadTexts(id) {
+    textsAsked[id || ''] = true
+    return win.fetch('/api/live/' + encodeURIComponent(code) + '/texts' + win.location.search)
+      .then(res => (res.ok ? res.json() : {}))
+      .then(reply => { texts = (reply && reply.polls) || {} })
+      .catch(() => {})
+  }
+  function localized(p) {
+    const own = p && texts[p.id]
+    if (!own) return p
+    const out = Object.assign({}, p)
+    ;['question', 'lowLabel', 'highLabel', 'prefix', 'suffix'].forEach(key => { if (typeof own[key] === 'string' && own[key]) out[key] = own[key] })
+    if (Array.isArray(p.options) && Array.isArray(own.options) && own.options.length === p.options.length) out.options = own.options.map((text, i) => text || p.options[i])
+    return out
+  }
+
+  let raw = null      // the poll as the feed sent it
+  let latest = null   // the last the feed sent, while its texts load
   function take(next) {
+    latest = next
+    // A poll the texts don't know yet (the deck changed): asked for once more
+    if (next && !texts[next.id] && !textsAsked[next.id]) return loadTexts(next.id).then(() => { if (latest === next) take(next) })
     // The same again (a step on the presenter's screen) leaves what's typed
-    if (next && poll && JSON.stringify(next) === JSON.stringify(poll)) return
-    const changed = !next || !poll || next.id !== poll.id || next.kind !== poll.kind || takes(next) !== takes(poll)
-    poll = next
+    if (next && raw && JSON.stringify(next) === JSON.stringify(raw)) return
+    const changed = !next || !raw || next.id !== raw.id || next.kind !== raw.kind || takes(next) !== takes(raw)
+    raw = next
+    poll = localized(next)
     if (poll && changed) {
       try { sent = JSON.parse(store.get(voteKey())) } catch (e) { sent = null }
       // As kept for this kind of answer (a market's is the server's to say)
@@ -455,7 +488,7 @@ function joinClient(win) {
         source.close()
         qa = null
         renderQa()
-        show(el('h1', 'This session has ended'), el('p', 'Thanks for taking part.'))
+        show(el('h1', t('ended')), el('p', t('thanks')))
         say('')
       }
     }
@@ -474,15 +507,15 @@ function joinClient(win) {
       // A refused feed is closed for good: find out why, and try again
       if (source.readyState !== 2) return
       win.fetch('/api/live/' + encodeURIComponent(code) + '/status').then(res => {
-        if (res.status === 404) return codeForm('No live session has the code ' + code.toUpperCase() + '.')
+        if (res.status === 404) return codeForm(t('noSession', { code: code.toUpperCase() }))
         win.setTimeout(connect, 5000)
       }).catch(() => win.setTimeout(connect, 5000))
     }
   }
 
   if (!code) codeForm('')
-  else if (!/^[a-z0-9]{6}$/.test(code)) codeForm('A code has six letters and numbers.')
-  else { show(el('h1', 'Joining…')); connect() }
+  else if (!/^[a-z0-9]{6}$/.test(code)) codeForm(t('badCode'))
+  else { show(el('h1', t('joining'))); loadTexts().then(connect) }
 }
 
 const STYLES = `
@@ -553,25 +586,37 @@ const STYLES = `
   footer { margin-top: auto; font-size: 13px; color: var(--muted); }
 `
 
-function joinPage() {
+const { serverWords } = require('../i18n')
+const { normalizeLocale } = require('./locale')
+
+const escapeHtml = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+// A value written into the page's script: no "</script>" can end it early
+const scriptValue = value => JSON.stringify(value).replace(/</g, '\\u003c')
+
+// locale: the phone's language ('es'; English by default), for the page's
+// own words. The polls are the deck's, in the language the texts give.
+function joinPage(locale) {
+  const lang = normalizeLocale(String(locale || '')) || 'en'
+  const words = serverWords(lang, 'join')
+  const dir = lang === 'ar' ? ' dir="rtl"' : ''
   return `<!doctype html>
-<html lang="en">
+<html lang="${escapeHtml(lang)}"${dir}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Join · Parallax</title>
+<title>${escapeHtml(words.title)}</title>
 <style>${STYLES}</style>
 </head>
 <body>
 <div class="wrap">
 <header>Parallax</header>
-<main id="main"><noscript>Answering questions needs JavaScript.</noscript></main>
+<main id="main"><noscript>${escapeHtml(words.noscript)}</noscript></main>
 <p id="note" role="status" aria-live="polite"></p>
 <section id="qa" hidden></section>
-<footer>Answers are anonymous and deleted after 30 days. <a href="/privacy">Privacy</a></footer>
+<footer>${escapeHtml(words.footer)} <a href="/privacy">${escapeHtml(words.privacy)}</a></footer>
 </div>
-<script>(${joinClient.toString()})(window)</script>
+<script>(${joinClient.toString()})(window, ${scriptValue(words)}, ${scriptValue(lang)})</script>
 </body>
 </html>`
 }

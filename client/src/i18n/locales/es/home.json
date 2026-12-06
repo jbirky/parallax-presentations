@@ -1,0 +1,305 @@
+{
+  "_review": [
+    "*"
+  ],
+  "common": {
+    "untitled": "Sin título",
+    "loading": "Cargando...",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "save": "Guardar",
+    "slideCount": {
+      "one": "{count} diapositiva",
+      "other": "{count} diapositivas"
+    }
+  },
+  "header": {
+    "landingTitle": "Página de inicio",
+    "site": "Sitio",
+    "supportTitle": "Ayuda, reportar un problema y el correo de soporte",
+    "support": "Ayuda",
+    "adminTitle": "Registros, almacenamiento y uso del servidor",
+    "admin": "Admin",
+    "lightTheme": "Cambiar al tema claro",
+    "darkTheme": "Cambiar al tema oscuro",
+    "teamsTitle": "Tus equipos, sus miembros y enlaces de invitación",
+    "createTeamTitle": "Crea un equipo para compartir presentaciones y carpetas",
+    "teams": "Equipos",
+    "forkTitle": "Importa una presentación desde un repositorio de GitHub",
+    "fork": "Fork desde Git",
+    "beamerTitle": "Crea una presentación a partir de código LaTeX Beamer",
+    "beamerTeamTitle": "Crea una presentación en {team} a partir de código LaTeX Beamer",
+    "fromBeamer": "Desde Beamer",
+    "newTeamTitle": "Una nueva presentación en {team}",
+    "newPresentation": "Nueva presentación"
+  },
+  "notes": {
+    "deletion": "Tu cuenta se eliminará el {date}.",
+    "keepAccount": "Conservar mi cuenta",
+    "rewardUntil": "Tienes Pro hasta el {date}, {reason}",
+    "rewardThanks": {
+      "one": "gracias a una persona que se unió con tus enlaces de invitación.",
+      "other": "gracias a {count} personas que se unieron con tus enlaces de invitación."
+    },
+    "rewardThanksWelcomed": {
+      "one": "gracias a una persona que se unió con tus enlaces de invitación y a tu propia invitación.",
+      "other": "gracias a {count} personas que se unieron con tus enlaces de invitación y a tu propia invitación."
+    },
+    "rewardGift": "un regalo de bienvenida por unirte con un enlace de invitación.",
+    "rewardAdds": "Cada persona nueva que invitas suma {time}.",
+    "rewardMonth": "un mes",
+    "rewardDays": {
+      "one": "{count} día",
+      "other": "{count} días"
+    },
+    "gotIt": "Entendido",
+    "surveyLabel": "Sobre ti",
+    "survey": "<b>Ayuda a dar forma a Parallax.</b> Cuéntanos un poco sobre ti: cuatro preguntas opcionales, menos de un minuto.",
+    "answer": "Responder",
+    "teamWaiting": "¡Gracias! Tu equipo se está preparando y se abrirá aquí en unos segundos.",
+    "teamSlow": "Tu pago se realizó, pero el equipo aún no aparece. Recarga en un minuto; si sigue sin aparecer, escribe a {email}."
+  },
+  "limit": {
+    "note": {
+      "one": "El plan {plan} incluye {count} presentación. Elimina una para crear otra.",
+      "other": "El plan {plan} incluye {count} presentaciones. Elimina una para crear otra."
+    },
+    "locked": {
+      "one": "{count} anterior es de solo lectura: aún puedes abrirla, presentarla, compartirla y copiarla.",
+      "other": "{count} anteriores son de solo lectura: aún puedes abrirlas, presentarlas, compartirlas y copiarlas."
+    },
+    "seePlans": "Ver planes"
+  },
+  "sidebar": {
+    "label": "Presentaciones",
+    "myPresentations": "Mis presentaciones",
+    "teams": "Equipos"
+  },
+  "decks": {
+    "heading": "Mis presentaciones",
+    "rootName": "Mis presentaciones",
+    "emptyText": "Crea tu primera presentación para empezar",
+    "sharedWithYou": "Compartidas contigo",
+    "owner": "Propietario"
+  },
+  "card": {
+    "ownedBy": "De {name}",
+    "by": "Por {name}",
+    "inFolder": "en {folder}",
+    "lockedShared": "Supera el límite del plan de su propietario: se puede abrir y presentar, no editar",
+    "lockedOwn": "Supera el límite de tu plan: se puede abrir, presentar, compartir y copiar, no editar. Mejora tu plan o elimina una presentación más reciente para editarla.",
+    "readOnly": "Solo lectura"
+  },
+  "deckMenu": {
+    "view": "Ver",
+    "edit": "Editar",
+    "move": "Mover",
+    "leave": "Salir",
+    "editableCopy": "Crear una copia editable",
+    "duplicate": "Duplicar",
+    "saveTeamTemplate": "Guardar como plantilla del equipo",
+    "delete": "Eliminar",
+    "deleteConfirm": "¿Eliminar esta presentación? No se puede deshacer.",
+    "leaveConfirm": "¿Salir de «{title}»? No podrás volver a abrirla a menos que {owner} te invite.",
+    "theOwner": "su propietario"
+  },
+  "templates": {
+    "heading": "Mis plantillas",
+    "newTemplate": "Nueva plantilla",
+    "untitled": "Plantilla sin título",
+    "edit": "Editar plantilla",
+    "use": "Usar plantilla",
+    "delete": "Eliminar plantilla",
+    "deleteConfirm": "¿Eliminar esta plantilla?",
+    "starterTitle": "Título de la plantilla",
+    "starterText": "Edita esta plantilla"
+  },
+  "teamTemplate": {
+    "prompt": "Ponle nombre a la plantilla del equipo",
+    "defaultName": "{title} (plantilla)",
+    "saved": "«{title}» se guardó en las plantillas del equipo. Empieza una presentación en el equipo para usarla.",
+    "deleteConfirm": "¿Eliminar la plantilla del equipo «{title}»? Las presentaciones creadas con ella se conservan.",
+    "title": "La plantilla del equipo",
+    "titleFrom": "La plantilla del equipo, de {name}",
+    "label": "Plantilla del equipo",
+    "deleteTitle": "Eliminar la plantilla del equipo «{title}»",
+    "deleteLabel": "Eliminar la plantilla del equipo {title}"
+  },
+  "create": {
+    "title": "Nueva presentación",
+    "inPlace": "Nueva presentación en {name}",
+    "theTeam": "el equipo",
+    "theFolder": "la carpeta",
+    "titleLabel": "Título",
+    "titlePlaceholder": "Mi presentación",
+    "startFrom": "Empezar desde",
+    "blank": "En blanco",
+    "theme": "Tema",
+    "transition": "Transición",
+    "transitions": {
+      "none": "Ninguna",
+      "fade": "Desvanecer",
+      "slide": "Deslizar",
+      "convex": "Convexa",
+      "concave": "Cóncava",
+      "zoom": "Zoom"
+    },
+    "creating": "Creando...",
+    "create": "Crear"
+  },
+  "fork": {
+    "title": "Fork desde GitHub",
+    "intro": "Importa una presentación desde cualquier repositorio de GitHub exportado por Parallax.",
+    "repoUrl": "URL del repositorio",
+    "scanning": "Buscando...",
+    "browse": "Explorar",
+    "found": {
+      "one": "Se encontró {count} presentación en <repo>{repo}</repo>",
+      "other": "Se encontraron {count} presentaciones en <repo>{repo}</repo>"
+    },
+    "forking": "Haciendo fork...",
+    "fork": "Fork",
+    "noneFound": "No se encontraron presentaciones en este repositorio.",
+    "browseFailed": "No se pudo explorar el repositorio",
+    "failed": "No se pudo hacer el fork"
+  },
+  "uploads": {
+    "storage": "Almacenamiento",
+    "title": "Archivos subidos",
+    "count": {
+      "one": "({count} archivo)",
+      "other": "({count} archivos)"
+    },
+    "filter": "Filtrar por nombre, tipo o presentación...",
+    "clear": "Borrar filtro",
+    "none": "Aún no hay archivos subidos.",
+    "noMatch": "Ningún archivo coincide con el filtro.",
+    "file": "Archivo",
+    "presentation": "Presentación",
+    "size": "Tamaño",
+    "date": "Fecha",
+    "delete": "Eliminar archivo",
+    "deleteConfirm": "¿Eliminar este archivo? Si se usa en una presentación, la imagen o el multimedia dejará de verse.",
+    "deleteFailed": "No se pudo eliminar: {message}",
+    "unknownError": "Error desconocido"
+  },
+  "billing": {
+    "title": "Suscripción",
+    "currentPlan": "Plan actual",
+    "cancelsOn": "Se cancela el {date}",
+    "renewsOn": "Se renueva el {date}",
+    "usage": "Uso",
+    "presentations": "Presentaciones",
+    "storage": "Almacenamiento",
+    "educationPrice": "Precio educativo: {discount} por tu dirección de {domain}, descontado al pagar.",
+    "upgrade": "Mejorar a {plan}: {price}",
+    "yearly": "anual",
+    "monthly": "mensual",
+    "educationHint": "Estudiantes y docentes tienen {discount}: agrega el correo de tu institución a tu cuenta (tu foto › Cuenta › Direcciones de correo), verifícalo y vuelve aquí.",
+    "promoCode": "¿Tienes un código promocional? Puedes ingresarlo al pagar.",
+    "resume": "Reanudar la suscripción",
+    "cancelRenewal": "Cancelar la renovación",
+    "manageTitle": "Tu tarjeta, tus facturas y el pago mensual o anual, en Stripe",
+    "manage": "Administrar la facturación",
+    "checkoutFailed": "No se pudo iniciar el pago",
+    "cancelConfirm": "¿Cancelar tu suscripción {plan}? Conservarás el acceso hasta el final del período de facturación.",
+    "cancelFailed": "No se pudo cancelar",
+    "portalFailed": "No se pudo abrir la facturación",
+    "resumeFailed": "No se pudo reanudar"
+  },
+  "browser": {
+    "folders": "Carpetas",
+    "rename": "Renombrar",
+    "renameLabel": "Renombrar {name}",
+    "deleteFolder": "Eliminar carpeta",
+    "deleteLabel": "Eliminar {name}",
+    "deleteConfirm": "¿Eliminar la carpeta «{name}»? Lo que contiene pasa a {place}.",
+    "quoted": "«{name}»",
+    "folderName": "Nombre de la carpeta",
+    "newFolder": "Nueva carpeta",
+    "newFolderName": "Nombre de la nueva carpeta",
+    "showAs": "Mostrar como",
+    "tiles": "Mosaico",
+    "list": "Lista",
+    "name": "Nombre",
+    "slides": "Diapositivas",
+    "modified": "Modificada",
+    "actions": "Acciones",
+    "newPresentation": "Nueva presentación",
+    "newPresentationTile": "Nueva presentación",
+    "items": {
+      "one": "{count} elemento",
+      "other": "{count} elementos"
+    },
+    "open": "Abrir {name}",
+    "emptyFolder": "Esta carpeta está vacía",
+    "empty": "Aún no hay presentaciones"
+  },
+  "team": {
+    "lapsed": "La suscripción de este equipo terminó, así que sus presentaciones se pueden abrir y presentar, pero no cambiar.",
+    "madeBy": "Creada por",
+    "empty": "Aún no hay presentaciones del equipo",
+    "emptyText": "Crea una aquí, o mueve una de las tuyas desde su tarjeta.",
+    "usedOf": "{used} de {limit} usados",
+    "used": "{used} usados",
+    "viewer": " · Tienes rol de lector: puedes abrirlas y presentarlas, pero no cambiarlas",
+    "members": "Miembros"
+  },
+  "moveDialog": {
+    "title": "Mover «{title}»",
+    "to": "A",
+    "personal": "Mis presentaciones",
+    "folder": "Carpeta",
+    "noFolder": "Fuera de carpetas",
+    "loading": "Cargando…",
+    "stays": "Se queda donde está, en la carpeta que elijas.",
+    "becomesYours": "Pasa a ser tuya: sale del equipo y sus archivos cuentan para tu almacenamiento y tu plan.",
+    "leavesTeam": "Sale del equipo. Sus archivos cuentan para tu almacenamiento y tu plan.",
+    "toTeam": "Todos en {team} podrán abrirla, y sus archivos contarán para el almacenamiento del equipo.",
+    "theTeam": "el equipo",
+    "moving": "Moviendo…",
+    "move": "Mover"
+  },
+  "themes": {
+    "sampleTitle": "Título de la presentación",
+    "sampleSubtitle": "Subtítulo",
+    "label": "Tema",
+    "dark": "{name}, oscuro",
+    "light": "{name}, claro",
+    "panel": "Temas",
+    "close": "Cerrar temas",
+    "colors": "Colores",
+    "text": "Texto",
+    "hint": "Los colores de página, texto y encabezados de cada diapositiva sin fondo propio. Bauhaus y Pixel también traen sus propias fuentes y estilo: pasa el puntero sobre uno para ver qué agrega. Una fuente que elijas en Configuración › Fuente o en la pestaña Texto tiene prioridad.",
+    "customize": "Personalizar colores"
+  },
+  "cloud": {
+    "heading": "De tu cuenta de Parallax",
+    "intro": "Inicia sesión para guardar una copia de tus presentaciones de Parallax en este equipo y presentarlas sin conexión. La copia es de solo lectura.",
+    "signIn": "Iniciar sesión en Parallax",
+    "waiting": "Termina de iniciar sesión en el navegador…",
+    "signedInAs": "Sesión iniciada como {email}",
+    "synced": "Sincronizado {time}",
+    "neverSynced": "Aún sin sincronizar",
+    "syncing": "Sincronizando…",
+    "syncingCount": "Sincronizando {done} de {total}…",
+    "offline": "Sin conexión: la copia de {time}",
+    "offlineNever": "Sin conexión: aún no hay nada copiado",
+    "signedOutBySite": "Se cerró la sesión de este equipo desde la configuración de tu cuenta. La copia de abajo es de {time}; vuelve a iniciar sesión para mantenerla al día.",
+    "problem": "La sincronización falló: {message}",
+    "syncNow": "Sincronizar ahora",
+    "signOut": "Cerrar sesión",
+    "signOutConfirm": "¿Cerrar la sesión de Parallax en este equipo? La copia se borra de este equipo; tus presentaciones siguen en tu cuenta.",
+    "empty": "Aún no hay presentaciones que copiar.",
+    "present": "Presentar",
+    "presentLabel": "Presentar {title}",
+    "shared": "Compartida",
+    "filesMissing": "Faltan algunos archivos",
+    "status": {
+      "synced": "Sincronizado",
+      "syncing": "Sincronizando",
+      "offline": "Sin conexión",
+      "signedOut": "Sesión cerrada"
+    }
+  }
+}

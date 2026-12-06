@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A geometry construction on the canvas and in thumbnails: all of it, as
 // saved, at the element's shape, with labels drawn by KaTeX.

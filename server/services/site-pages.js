@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // What the site tells link previews and search engines: the tags in each
 // page's head (title, description, preview image, canonical address), a page
@@ -16,7 +16,25 @@ const SUPPORT = 'support@parallax-presentations.com'
 // The hosted site has a privacy policy (/privacy, legal-pages.js); a self-hosted copy doesn't
 const CLOUD = process.env.PARALLAX_MODE === 'cloud'
 
+// The landing page in each language: English at /, the others at /<code>/
+// (client/src/i18n/index.jsx landingPathLocale), with a head in that language
+const { SUPPORTED } = require('./locale')
+const { serverT } = require('../i18n')
+const gallery = require('../i18n/gallery')
+const RTL = new Set(['ar'])
+const landingHref = code => (code === 'en' ? '/' : `/${code}/`)
+function landingLocale(path) {
+  if (path === '/') return 'en'
+  const m = /^\/([a-z]{2})\/$/.exec(path || '')
+  return m && m[1] !== 'en' && SUPPORTED.includes(m[1]) ? m[1] : null
+}
+
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+// A catalog's string as HTML, escaped but for its <kbd> tags
+const kbdOnly = s => esc(s).replace(/&lt;(\/?)kbd&gt;/g, '<$1kbd>')
+// A catalog's string as HTML, escaped but for its <strong>, <code> and <kbd>
+// tags, and its <link> as an <a> opened by `link` (attributes already escaped)
+const richText = (s, link = '<a>') => esc(s).replace(/&lt;(\/?)(strong|code|kbd)&gt;/g, '<$1$2>').replace(/&lt;link&gt;/g, link).replace(/&lt;\/link&gt;/g, '</a>')
 
 // What a frame around a deck page lets it do. The deck page is sandboxed
 // (DECK_PAGE_SANDBOX in index.js), so its origin is opaque, and a bare
@@ -58,14 +76,21 @@ function pageMeta({ origin, path, title, description, image = SOCIAL_IMAGE, inde
 // The app's HTML with its head tags for `path`: the landing page's at /, and
 // a plain title, kept out of search engines, everywhere else in the app
 function appHtml(template, { origin, path, index }) {
-  const landing = path === '/'
-  const meta = pageMeta({
-    origin, path: landing ? '/' : path,
-    title: landing ? `Parallax · ${TAGLINE}` : 'Parallax',
-    description: DESCRIPTION,
+  const lang = landingLocale(path)
+  const landing = !!lang
+  let meta = pageMeta({
+    origin, path,
+    title: landing ? `Parallax · ${serverT(lang, 'site.tagline')}` : 'Parallax',
+    description: landing ? serverT(lang, 'site.description') : DESCRIPTION,
     index: landing && index,
   })
-  return template.replace(/<!-- meta -->[\s\S]*?<!-- \/meta -->/, `<!-- meta -->\n    ${meta}\n    <!-- /meta -->`)
+  // Each language's landing page names the others, for search engines
+  if (landing) {
+    meta += '\n    ' + [...SUPPORTED.map(c => `<link rel="alternate" hreflang="${c}" href="${esc(origin + landingHref(c))}" />`),
+      `<link rel="alternate" hreflang="x-default" href="${esc(origin)}/" />`].join('\n    ')
+  }
+  const html = template.replace(/<!-- meta -->[\s\S]*?<!-- \/meta -->/, `<!-- meta -->\n    ${meta}\n    <!-- /meta -->`)
+  return lang && lang !== 'en' ? html.replace(/<html lang="en"/, `<html lang="${lang}"${RTL.has(lang) ? ' dir="rtl"' : ''}`) : html
 }
 
 function robotsTxt({ origin, index }) {
@@ -83,7 +108,7 @@ function robotsTxt({ origin, index }) {
 // The landing page, each example shown as a card, and the plugin gallery
 // with each listed plugin's page (plugins: their slugs; none, no gallery)
 function sitemapXml({ origin, examples, templates = [], plugins = [] }) {
-  const urls = [`${origin}/`, ...examples.map(e => `${origin}/examples/${e.slug}`), ...templates.map(e => `${origin}/templates/${e.slug}`),
+  const urls = [`${origin}/`, ...SUPPORTED.filter(c => c !== 'en').map(c => `${origin}/${c}/`), ...examples.map(e => `${origin}/examples/${e.slug}`), ...templates.map(e => `${origin}/templates/${e.slug}`),
     ...(plugins.length ? [`${origin}/plugins`, ...plugins.map(slug => `${origin}/plugins/${slug}`)] : [])]
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`
 }
@@ -93,6 +118,9 @@ function sitemapXml({ origin, examples, templates = [], plugins = [] }) {
 // the editor's (utils/theme.js, the 'site' surface). Dark unless light was
 // chosen. Set before the page draws, so it doesn't show the other one first.
 const THEME_EARLY = "try { var t = localStorage.getItem('parallax-site-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t) } catch (e) {}"
+// The theme lab (client/public/theme-lab.js), a panel for trying colors and
+// fonts, when ?themelab is in the URL or was last time; never on the live site
+const THEME_LAB = "try { if (!/^(www\\.)?parallax-presentations\\.com$/.test(location.hostname) && (/[?&]themelab\\b/.test(location.search) || localStorage.getItem('parallax-theme-lab'))) { var s = document.createElement('script'); s.src = '/theme-lab.js'; s.defer = true; document.head.appendChild(s) } } catch (e) {}"
 // The mark, as on the landing page: the P as each eye sees it, red and
 // blue, and where they overlap in the page's ink
 const MARK_P = 'M26 18H56A22 22 0 0 1 56 62H42V82H26ZM42 32H55A8 8 0 0 1 55 48H42Z'
@@ -100,16 +128,16 @@ const MARK_P = 'M26 18H56A22 22 0 0 1 56 62H42V82H26ZM42 32H55A8 8 0 0 1 55 48H4
 // capital's height (0.69em of Archivo) on the baseline it reads as the first
 // letter (as client/src/components/ParallaxMark.jsx Wordmark has it)
 const MARK = `<svg class="wm-p" viewBox="18 18 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="mark-clip"><path d="${MARK_P}" transform="translate(-6 0)" clip-rule="evenodd"/></clipPath></defs>`
-  + `<g transform="translate(-2 0)" fill-rule="evenodd"><path d="${MARK_P}" transform="translate(-6 0)" fill="#ee2b2b"/><path d="${MARK_P}" transform="translate(6 0)" fill="#1e60ff"/>`
+  + `<g transform="translate(-2 0)" fill-rule="evenodd"><path d="${MARK_P}" transform="translate(-6 0)" style="fill: var(--red)"/><path d="${MARK_P}" transform="translate(6 0)" style="fill: var(--blue)"/>`
   + `<g clip-path="url(#mark-clip)"><path d="${MARK_P}" transform="translate(6 0)" style="fill: var(--text)"/></g></g></svg>`
 // The header's toggle: a sun to go light, a moon to go dark
-const THEME_BUTTON = `<button type="button" class="theme" id="theme-toggle" aria-label="Switch to light theme" title="Switch to light theme">`
+const themeButton = toLight => `<button type="button" class="theme" id="theme-toggle" aria-label="${esc(toLight)}" title="${esc(toLight)}">`
   + `<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`
   + `<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>`
-const THEME_TOGGLE = `(function () {
+const themeToggle = (toDark, toLight) => `(function () {
       var root = document.documentElement, button = document.getElementById('theme-toggle')
       function label() {
-        var next = root.getAttribute('data-theme') === 'light' ? 'Switch to dark theme' : 'Switch to light theme'
+        var next = root.getAttribute('data-theme') === 'light' ? ${JSON.stringify(toDark).replace(/</g, '\\u003c')} : ${JSON.stringify(toLight).replace(/</g, '\\u003c')}
         button.setAttribute('aria-label', next); button.title = next
       }
       button.addEventListener('click', function () {
@@ -128,41 +156,54 @@ const THEME_TOGGLE = `(function () {
 // it out where the landing page's nav does (client/src/index.css), and
 // current is the aria-current it gets; `end` is the header's last link,
 // [href, text], a button. `styles` and `script` are the page's own, after
-// the shared ones.
-function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], main, styles = '', script = '' }) {
+// the shared ones. `lang` is the language of the page's own words (site.chrome
+// in server/i18n names the header's and footer's); the landing tabs (`key`)
+// and the default `end` are named in it.
+function sitePage({ meta, analytics, nav = [], end, main, styles = '', script = '', lang = 'en' }) {
+  const c = key => serverT(lang, `site.chrome.${key}`)
+  end = end || ['/', c('home')]
   const links = nav.map(n => {
-    if (n === SECTIONS) return sectionsMenu()
-    const { href, text, hide, current, external, icon } = Array.isArray(n) ? { href: n[0], text: n[1], hide: n[2] } : n
+    if (n === SECTIONS) return sectionsMenu(c)
+    const { href, text: given, key, hide, current, external, icon } = Array.isArray(n) ? { href: n[0], text: n[1], hide: n[2] } : n
+    const text = key ? c(key) : given
     const cls = [hide === 'wide' || hide === 'mid' ? hide : hide ? 'hide' : '', icon ? 'icon' : ''].filter(Boolean).join(' ')
     return `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}"${current ? ` aria-current="${esc(current)}"` : ''}${external ? ' target="_blank" rel="noopener noreferrer"' : ''}${icon ? ` aria-label="${esc(text)}" title="${esc(text)}">${icon}` : `>${esc(text)}`}</a>`
   })
   return `<!doctype html>
-<html lang="en">
+<html lang="${esc(lang)}"${RTL.has(lang) ? ' dir="rtl"' : ''}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     ${meta}
     <script>${THEME_EARLY}</script>
+    <script>${THEME_LAB}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" />
     ${analytics ? `<script defer src="/stats/script.js" data-website-id="${esc(analytics.websiteId)}" data-do-not-track="true"></script>` : ''}
     <style>
       /* As the landing page has it (client/src/index.css, Landing Page): ink,
          or paper when light is chosen; the red and blue of 3D glasses as
-         offset shadows; Archivo headings over Inter; square corners. Ink and
+         offset shadows; IBM Plex Sans headings over Inter; square corners. Ink and
          paper are a soft charcoal and a warm gray-white, not black and white */
-      :root { color-scheme: dark; --ink: #1f1f22; --paper: #ecebe6; --bg: var(--ink); --raise: #28282c; --card: #2e2e32; --line: rgba(236, 235, 230, 0.16); --chip-line: rgba(236, 235, 230, 0.25); --edge: rgba(236, 235, 230, 0.45); --text: var(--paper); --muted: #b6b6b1; --faint: #9a9a96; --tag: #ff8a80; --soft: #8db0ff; --accent: #1e60ff; --nav-bg: rgba(31, 31, 34, 0.92); --chip: transparent; --ring: rgba(236, 235, 230, 0.2);
-        --red: #ee2b2b; --blue: #1e60ff; --stereo: 10px;
+      :root {
+        /* The brand tokens, as client/src/index.css has them (the theme lab, ?themelab, overrides them) */
+        --px-ink: #1f1f22; --px-paper: #ecebe6; --px-white: #ffffff; --px-red: #ee2b2b; --px-blue: #1e60ff;
+        --px-blue-soft: #8db0ff; --px-blue-deep: #1650d8; --px-tag: #ff8a80; --px-tag-deep: #b81b1b;
+        --px-ink-2: #28282c; --px-ink-3: #2e2e32; --px-ink-text: #b6b6b1; --px-ink-faint: #9a9a96;
+        --px-paper-1: #faf9fc; --px-paper-3: #efeef3; --px-paper-text: #434347; --px-paper-faint: #5e5e62;
+        --px-font-display: 'IBM Plex Sans'; --px-font-ui: Inter; --px-font-mono: 'JetBrains Mono'; --px-stereo: 10px; }
+      :root { color-scheme: dark; --ink: var(--px-ink); --paper: var(--px-paper); --bg: var(--ink); --raise: var(--px-ink-2); --card: var(--px-ink-3); --line: color-mix(in srgb, var(--px-paper) 16%, transparent); --chip-line: color-mix(in srgb, var(--px-paper) 25%, transparent); --edge: color-mix(in srgb, var(--px-paper) 45%, transparent); --text: var(--paper); --muted: var(--px-ink-text); --faint: var(--px-ink-faint); --tag: var(--px-tag); --soft: var(--px-blue-soft); --accent: var(--px-blue); --nav-bg: color-mix(in srgb, var(--px-ink) 92%, transparent); --chip: transparent; --ring: color-mix(in srgb, var(--px-paper) 20%, transparent);
+        --red: var(--px-red); --blue: var(--px-blue); --stereo: var(--px-stereo); --ui: var(--px-font-ui), -apple-system, 'Segoe UI', sans-serif;
         --frame-shadow: calc(-1 * var(--stereo)) 0 0 var(--red), var(--stereo) 0 0 var(--blue);
         --small-shadow: calc(-0.5 * var(--stereo)) 0 0 var(--red), calc(0.5 * var(--stereo)) 0 0 var(--blue);
         --stage-shadow: var(--frame-shadow);
-        --display: Archivo, Inter, -apple-system, 'Segoe UI', sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace; }
-      :root[data-theme="light"] { color-scheme: light; --bg: #ffffff; --raise: #faf9fc; --card: #faf9fc; --line: #efeef3; --chip-line: rgba(31, 31, 34, 0.25); --edge: var(--ink); --text: var(--ink); --muted: #434347; --faint: #5e5e62; --tag: #b81b1b; --soft: #1650d8; --nav-bg: rgba(255, 255, 255, 0.92); --ring: rgba(31, 31, 34, 0.18); }
-      @media (max-width: 600px) { :root { --stereo: 6px; } }
+        --display: var(--px-font-display), var(--px-font-ui), -apple-system, 'Segoe UI', sans-serif; --mono: var(--px-font-mono), ui-monospace, monospace; }
+      :root[data-theme="light"] { color-scheme: light; --bg: var(--px-white); --raise: var(--px-paper-1); --card: var(--px-paper-1); --line: var(--px-paper-3); --chip-line: color-mix(in srgb, var(--px-ink) 25%, transparent); --edge: var(--ink); --text: var(--ink); --muted: var(--px-paper-text); --faint: var(--px-paper-faint); --tag: var(--px-tag-deep); --soft: var(--px-blue-deep); --nav-bg: color-mix(in srgb, var(--px-white) 92%, transparent); --ring: color-mix(in srgb, var(--px-ink) 18%, transparent); }
+      @media (max-width: 600px) { :root { --stereo: calc(0.6 * var(--px-stereo)); } }
       @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
       * { box-sizing: border-box; }
-      body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--ui); -webkit-font-smoothing: antialiased; }
       a { color: inherit; }
       :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
       .wrap { max-width: 1040px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); }
@@ -172,7 +213,7 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
       .logo .wm { display: inline-flex; align-items: baseline; font: 800 28px/1 var(--display); letter-spacing: -0.035em; }
       .logo .wm-p { display: block; flex: none; width: 0.69em; height: 0.69em; margin-right: 0.05em; }
       .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-      .beta { padding: 3px 6px; font: 700 10px/1.2 Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bg); background: var(--text); }
+      .beta { padding: 3px 6px; font: 700 10px/1.2 var(--ui); letter-spacing: 0.1em; text-transform: uppercase; color: var(--bg); background: var(--text); }
       nav { display: flex; align-items: center; gap: 2px; }
       nav a { padding: 12px 10px; color: var(--text); font-size: 14.5px; font-weight: 500; text-decoration: none; text-underline-offset: 7px; text-decoration-thickness: 2px; white-space: nowrap; }
       nav a:hover { text-decoration: underline; text-decoration-color: var(--edge); }
@@ -190,7 +231,7 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
       .theme svg { width: 17px; height: 17px; }
       :root[data-theme="light"] .theme .sun, :root:not([data-theme="light"]) .theme .moon { display: none; }
       main { padding-block: clamp(40px, 7vw, 72px) 96px; }
-      .label { font: 600 12px/1.4 Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tag); }
+      .label { font: 600 12px/1.4 var(--ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tag); }
       /* The page's eyebrow, after the mark's three bars */
       main > .label, .phead .label { display: flex; align-items: center; gap: 14px; font-size: 13px; letter-spacing: 0.15em; color: var(--text); }
       main > .label::before, .phead .label::before { content: ''; flex: none; width: 32px; height: 10px; background: linear-gradient(90deg, var(--red) 0 7px, var(--text) 7px 25px, var(--blue) 25px); }
@@ -234,9 +275,9 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
   <body>
     <header>
       <div class="wrap">
-        <a class="logo" href="/" aria-label="Parallax"><span class="wm">${MARK}<span class="word"><span class="vh">P</span>arallax</span></span><span class="beta">Beta</span></a>
-        <nav aria-label="Main">
-          ${[...links, THEME_BUTTON, `<a class="btn" href="${esc(end[0])}">${esc(end[1])}</a>`].join('\n          ')}
+        <a class="logo" href="/" aria-label="Parallax"><span class="wm">${MARK}<span class="word"><span class="vh">P</span>arallax</span></span><span class="beta">${esc(c('beta'))}</span></a>
+        <nav aria-label="${esc(c('main'))}">
+          ${[...links, themeButton(c('toLight')), `<a class="btn" href="${esc(end[0])}">${esc(end[1])}</a>`].join('\n          ')}
         </nav>
       </div>
     </header>
@@ -245,11 +286,11 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
     </main>
     <footer>
       <div class="wrap">
-        <span>© 2026 Jess Birky. Licensed under AGPL-3.0.</span>
-        <span>Support: <a href="mailto:${SUPPORT}">${SUPPORT}</a>${CLOUD ? ' · <a href="/support">Help</a> · <a href="/privacy">Privacy</a>' : ''}</span>
+        <span>${esc(c('license'))}</span>
+        <span>${esc(c('supportLine'))} <a href="mailto:${SUPPORT}">${SUPPORT}</a>${CLOUD ? ` · <a href="/support">${esc(c('help'))}</a> · <a href="/privacy">${esc(c('privacy'))}</a>` : ''}</span>
       </div>
     </footer>
-    <script>${THEME_TOGGLE}</script>${script ? `
+    <script>${themeToggle(c('toDark'), c('toLight'))}</script>${script ? `
     <script>
       ${script.trim()}
     </script>` : ''}
@@ -273,7 +314,7 @@ const SECTION_LINKS = [
   ['start', 'Sign up, self host, or download'],
 ]
 const SECTIONS = Symbol('sections')
-const sectionsMenu = () => `<details class="sections"><summary aria-label="Sections"><span class="label-text">Sections</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><div>${SECTION_LINKS.map(([id, text]) => `<a href="/#${id}">${esc(text)}</a>`).join('')}</div></details>`
+const sectionsMenu = (c = key => serverT('en', `site.chrome.${key}`)) => `<details class="sections"><summary aria-label="${esc(c('sections'))}"><span class="label-text">${esc(c('sections'))}</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><div>${SECTION_LINKS.map(([id]) => `<a href="/#${id}">${esc(c(`sectionLinks.${id}`))}</a>`).join('')}</div></details>`
 
 // The landing page's tabs, in its order (client/src/pages/LandingPage.jsx),
 // after its Sections menu; `href` is the tab of the page they head, marked
@@ -281,12 +322,12 @@ const sectionsMenu = () => `<details class="sections"><summary aria-label="Secti
 // there are a landing page, templates and a sign-in: SIGN_IN ends their header
 const LANDING_TABS = [
   SECTIONS,
-  { href: '/#templates', text: 'Templates' },
-  { href: '/plugins', text: 'Plugins', hide: 'wide' },
-  { href: '/#tutorials', text: 'Tutorials', hide: 'mid' },
-  { href: '/#install', text: 'Install', hide: 'mid' },
-  { href: '/#docs', text: 'Docs' },
-  { href: '/support', text: 'Support', hide: 'wide' },
+  { href: '/#templates', key: 'templates', text: 'Templates' },
+  { href: '/plugins', key: 'plugins', text: 'Plugins', hide: 'wide' },
+  { href: '/#tutorials', key: 'tutorials', text: 'Tutorials', hide: 'mid' },
+  { href: '/#install', key: 'install', text: 'Install', hide: 'mid' },
+  { href: '/#docs', key: 'docs', text: 'Docs' },
+  { href: '/support', key: 'support', text: 'Support', hide: 'wide' },
   { href: 'https://github.com/jbirky/parallax-presentations', text: 'GitHub', hide: 'wide', external: true, icon: GITHUB_ICON },
 ]
 const landingTabs = (href, current = 'true') => LANDING_TABS.map(n => (n !== SECTIONS && n.href === href ? { ...n, current } : n))
@@ -321,36 +362,44 @@ const MORE_STYLES = `
 // them ({ slug, field, title, desc, tags, thumbnail, background }). On the
 // hosted site (`cloud`) its header has the landing page's tabs; a
 // self-hosted server has no landing page, so a few links and one home.
-function examplePage({ origin, example: e, others, guestEnabled, analytics, index, cloud = false }) {
-  const thumbnail = e.thumbnail ? { path: e.thumbnail, width: 960, height: 540, alt: `The first slide of ${e.title}` } : SOCIAL_IMAGE
-  const description = e.desc ? `${sentence(e.desc)} A live Parallax deck.` : `${e.title}, a live Parallax deck.`
-  const meta = pageMeta({ origin, path: `/examples/${e.slug}`, title: `${e.title} · Parallax examples`, description, image: thumbnail, index })
+// `lang`: the reader's language, for the page's words and the cards'
+// (server/i18n/gallery.js); `langQuery` ('?lang=xx' when the address chose
+// it) goes on its links to the deck and other examples, to keep it.
+function examplePage({ origin, example, others, guestEnabled, analytics, index, cloud = false, lang = 'en', langQuery = '' }) {
+  const T = (key, vars) => serverT(lang, `site.example.${key}`, vars)
+  const c = key => serverT(lang, `site.chrome.${key}`)
+  const e = gallery.localizeCard(example, lang)
+  others = others.map(o => gallery.localizeCard(o, lang))
+  const q = esc(langQuery)
+  const thumbnail = e.thumbnail ? { path: e.thumbnail, width: 960, height: 540, alt: T('thumbAlt', { title: e.title }) } : SOCIAL_IMAGE
+  const description = e.desc ? T('description', { desc: sentence(e.desc) }) : T('descriptionBare', { title: e.title })
+  const meta = pageMeta({ origin, path: `/examples/${e.slug}`, title: T('title', { title: e.title }), description, image: thumbnail, index })
   const bg = b => (b?.type === 'color' && b.color) || '#1e1e2e'
-  const card = o => `<a class="card" href="/examples/${esc(o.slug)}">
+  const card = o => `<a class="card" href="/examples/${esc(o.slug)}${q}">
           <span class="thumb" style="background:${esc(bg(o.background))}">${o.thumbnail ? `<img loading="lazy" alt="" src="${esc(o.thumbnail)}" />` : `<b>${esc(o.title)}</b>`}</span>
-          ${o.field ? `<span class="label">${esc(o.field)}</span>` : ''}
+          ${o.field ? `<span class="label">${esc(o.fieldLabel)}</span>` : ''}
           <span class="name">${esc(o.title)}</span>
         </a>`
   const editor = guestEnabled
-    ? `<a class="btn primary" href="/try?example=${esc(e.slug)}" data-umami-event="example-to-editor" data-umami-event-example="${esc(e.slug)}" data-umami-event-from="page">Open in the editor</a>
-        <span class="small">Opens a copy you can change, with no account. It lasts until you close the tab.</span>`
-    : `<a class="btn primary" href="/" data-umami-event="sign-in" data-umami-event-from="example-page">Make your own with Parallax</a>`
+    ? `<a class="btn primary" href="/try?example=${esc(e.slug)}" data-umami-event="example-to-editor" data-umami-event-example="${esc(e.slug)}" data-umami-event-from="page">${esc(T('openEditor'))}</a>
+        <span class="small">${esc(T('openEditorNote'))}</span>`
+    : `<a class="btn primary" href="/" data-umami-event="sign-in" data-umami-event-from="example-page">${esc(T('makeOwn'))}</a>`
   return sitePage({
-    meta, analytics,
-    ...(cloud ? { nav: landingTabs(null), end: SIGN_IN } : { nav: [['/#examples', 'All examples', true], ['/plugins', 'Plugins', true], ['/#docs', 'Docs', true]] }),
+    meta, analytics, lang,
+    ...(cloud ? { nav: landingTabs(null), end: [SIGN_IN[0], c('signIn')] } : { nav: [['/#examples', c('allExamples'), true], ['/plugins', c('plugins'), true], ['/#docs', c('docs'), true]] }),
     styles: MORE_STYLES,
     main: `
-      ${e.field ? `<div class="label">${esc(e.field)}</div>` : ''}
+      ${e.field ? `<div class="label">${esc(e.fieldLabel)}</div>` : ''}
       <h1>${esc(e.title)}</h1>
       ${e.desc ? `<p class="lead">${esc(e.desc)}</p>` : ''}
       ${e.tags?.length ? `<div class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
-      <div class="stage"><div class="slide" id="slide"><iframe src="/examples/${esc(e.slug)}/deck" title="${esc(e.title)}, a live Parallax deck" allow="${DECK_FRAME_ALLOW}"></iframe></div></div>
-      <p class="hint">A live deck, as it’s presented. Click the slide, then press <kbd>→</kbd> to step through it and <kbd>←</kbd> to go back.</p>
+      <div class="stage"><div class="slide" id="slide"><iframe src="/examples/${esc(e.slug)}/deck${q}" title="${esc(T('frameTitle', { title: e.title }))}" allow="${DECK_FRAME_ALLOW}"></iframe></div></div>
+      <p class="hint">${kbdOnly(T('hint'))}</p>
       <div class="actions">
         ${editor}
       </div>
       ${others.length ? `<section class="more" aria-labelledby="more">
-        <h2 id="more">More examples</h2>
+        <h2 id="more">${esc(T('more'))}</h2>
         <div class="grid">
         ${others.map(card).join('\n        ')}
         </div>
@@ -371,30 +420,48 @@ const safeColor = (c, fallback = '#1e1e2e') => (/^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([
 // this template comes right after the slides.
 // `template` and `others` are as the landing page has them; `facts` is
 // client/src/utils/templateFacts.js's account of the deck.
-function templatePage({ origin, template: t, facts, others, guestEnabled, analytics, index }) {
-  const thumbnail = t.thumbnail ? { path: t.thumbnail, width: 960, height: 540, alt: `The first slide of ${t.title}` } : SOCIAL_IMAGE
-  const description = t.desc ? `${sentence(t.desc)} A Parallax template to copy and make your own.` : `${t.title}, a Parallax template to copy and make your own.`
-  const meta = pageMeta({ origin, path: `/templates/${t.slug}`, title: `${t.title} · Parallax templates`, description, image: thumbnail, index })
+// `lang` and `langQuery` as examplePage has them; the facts' names (kinds,
+// layouts, colors, sizes) come from site.template in server/i18n by their
+// keys, the English names when a fact has none.
+function templatePage({ origin, template, facts, others, guestEnabled, analytics, index, lang = 'en', langQuery = '' }) {
+  const T = (key, vars) => serverT(lang, `site.template.${key}`, vars)
+  const c = key => serverT(lang, `site.chrome.${key}`)
+  // A catalog name by key, or the English name given
+  const named = (key, fallback) => { const v = T(key); return v === `site.template.${key}` ? fallback : v }
+  const kind = ([type, n]) => {
+    const k = typeof type === 'string' && type.startsWith('plugin:') ? 'plugin' : type
+    const v = serverT(lang, `site.template.kinds.${k}.${n === 1 ? 'one' : 'other'}`, { count: n })
+    return v.startsWith('site.template.kinds.') ? serverT(lang, `site.template.kinds.element.${n === 1 ? 'one' : 'other'}`, { count: n }) : v
+  }
+  const t = gallery.localizeCard(template, lang)
+  others = others.map(o => gallery.localizeCard(o, lang))
+  const q = esc(langQuery)
+  const thumbnail = t.thumbnail ? { path: t.thumbnail, width: 960, height: 540, alt: serverT(lang, 'site.example.thumbAlt', { title: t.title }) } : SOCIAL_IMAGE
+  const description = t.desc ? T('description', { desc: sentence(t.desc) }) : T('descriptionBare', { title: t.title })
+  const meta = pageMeta({ origin, path: `/templates/${t.slug}`, title: T('title', { title: t.title }), description, image: thumbnail, index })
   const slides = facts.slides
   const slug = esc(t.slug)
   const bg = b => (b?.type === 'color' && b.color) || '#1e1e2e'
-  const card = o => `<a class="card" href="/templates/${esc(o.slug)}">
-          <span class="thumb" style="background:${esc(safeColor(bg(o.background)))}">${o.thumbnail ? `<img loading="lazy" alt="" src="${esc(o.thumbnail)}" />` : `<b>${esc(o.title)}</b>`}${o.theme ? `<i class="theme-pill">${esc(o.theme)}<span class="sr"> theme</span></i>` : ''}</span>
-          ${o.field ? `<span class="label">${esc(o.field)}</span>` : ''}
+  const card = o => `<a class="card" href="/templates/${esc(o.slug)}${q}">
+          <span class="thumb" style="background:${esc(safeColor(bg(o.background)))}">${o.thumbnail ? `<img loading="lazy" alt="" src="${esc(o.thumbnail)}" />` : `<b>${esc(o.title)}</b>`}${o.theme ? `<i class="theme-pill">${esc(o.theme)}<span class="sr">${esc(T('themeSr'))}</span></i>` : ''}</span>
+          ${o.field ? `<span class="label">${esc(o.fieldLabel)}</span>` : ''}
           <span class="name">${esc(o.title)}</span>
         </a>`
-  const thumb = (s, i) => `<button type="button" class="tp-thumb" role="listitem" data-go="${i}" aria-label="Slide ${i + 1}: ${esc(s.title)}" style="background:${esc(safeColor(s.background))};color:${esc(safeColor(s.text, '#ffffff'))}">
+  const thumb = (s, i) => `<button type="button" class="tp-thumb" role="listitem" data-go="${i}" aria-label="${esc(T('slideLabel', { n: i + 1, title: s.title }))}" style="background:${esc(safeColor(s.background))};color:${esc(safeColor(s.text, '#ffffff'))}">
             <span class="tp-ph">${esc(s.title)}</span><img alt="" hidden /><span class="tp-n">${i + 1}</span>
           </button>`
+  const layoutOf = s => (s.layoutId ? named(`layouts.${s.layoutId}`, s.layout) : s.layout)
+  const kindsOf = s => (s.kindCounts ? s.kindCounts.map(kind) : s.kinds)
   const row = (s, i) => `<li>
-            <button type="button" class="tp-jump" data-go="${i}" aria-label="Show slide ${i + 1}">${i + 1}</button>
-            <div><h3>${esc(s.title)}</h3>${s.layout || s.kinds.length ? `<p>${esc([s.layout, s.kinds.join(', ')].filter(Boolean).join(' · '))}</p>` : ''}</div>
+            <button type="button" class="tp-jump" data-go="${i}" aria-label="${esc(T('showSlide', { n: i + 1 }))}">${i + 1}</button>
+            <div><h3>${esc(s.title)}</h3>${s.layout || s.kinds.length ? `<p>${esc([layoutOf(s), kindsOf(s).join(', ')].filter(Boolean).join(' · '))}</p>` : ''}</div>
           </li>`
-  const swatch = c => `<li><i style="background:${esc(safeColor(c.value))}"></i><span>${esc(c.name)}<small>${esc(c.value)}</small></span></li>`
+  const swatch = col => `<li><i style="background:${esc(safeColor(col.value))}"></i><span>${esc(col.role ? named(`colors.${col.role}`, col.name) : col.name)}<small>${esc(col.value)}</small></span></li>`
+  const contents = facts.contentCounts ? facts.contentCounts.map(kind) : facts.contents
   const theme = facts.theme
   return sitePage({
-    meta, analytics,
-    nav: landingTabs('/#templates'), end: SIGN_IN,
+    meta, analytics, lang,
+    nav: landingTabs('/#templates'), end: [SIGN_IN[0], c('signIn')],
     styles: `
       .wrap { max-width: 1280px; }
       .tp-layout { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
@@ -405,14 +472,14 @@ function templatePage({ origin, template: t, facts, others, guestEnabled, analyt
       .tp-controls .btn { min-height: 40px; padding: 0 14px; font-size: 14px; background: transparent; cursor: pointer; font-family: inherit; }
       .tp-controls .btn:disabled { opacity: 0.45; cursor: default; }
       .tp-where { flex: 1; min-width: 160px; font-weight: 600; }
-      .tp-where span:first-child { font: 500 13px 'JetBrains Mono', ui-monospace, monospace; color: var(--faint); margin-right: 8px; }
+      .tp-where span:first-child { font: 500 13px var(--mono); color: var(--faint); margin-right: 8px; }
       .hint { margin: 0; }
       .tp-thumbs { display: grid; grid-auto-flow: column; grid-auto-columns: 152px; gap: 10px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: thin; }
       .tp-thumb { position: relative; width: 152px; height: 85.5px; padding: 0; border: 2px solid var(--line); overflow: hidden; cursor: pointer; font: inherit; }
       .tp-thumb[aria-current="true"] { border-color: var(--blue); box-shadow: var(--small-shadow); }
       .tp-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
       .tp-ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; font-size: 11px; font-weight: 600; line-height: 1.25; text-align: center; overflow: hidden; }
-      .tp-n { position: absolute; right: 4px; bottom: 4px; z-index: 1; font: 600 10px/16px 'JetBrains Mono', ui-monospace, monospace; color: var(--paper); background: rgba(31, 31, 34, 0.85); padding: 0 5px; }
+      .tp-n { position: absolute; right: 4px; bottom: 4px; z-index: 1; font: 600 10px/16px var(--mono); color: var(--paper); background: rgba(31, 31, 34, 0.85); padding: 0 5px; }
       .tp-slides { margin-top: 56px; }
       .tp-slides h2 { margin: 0 0 20px; font: 800 clamp(26px, 3vw, 34px)/1.1 var(--display); letter-spacing: -0.02em; }
       .tp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
@@ -432,7 +499,7 @@ function templatePage({ origin, template: t, facts, others, guestEnabled, analyt
       .tp-swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
       .tp-swatches li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: center; font-size: 13.5px; line-height: 1.25; }
       .tp-swatches i { width: 22px; height: 22px; box-shadow: inset 0 0 0 1px var(--ring); }
-      .tp-swatches small { display: block; font: 11px 'JetBrains Mono', ui-monospace, monospace; color: var(--faint); }
+      .tp-swatches small { display: block; font: 11px var(--mono); color: var(--faint); }
       .tp-facts { width: 100%; border-collapse: collapse; font-size: 13.5px; }
       .tp-facts td { padding: 5px 0; border-top: 1px solid var(--line); }
       .tp-facts td:last-child { text-align: right; color: var(--muted); }
@@ -440,65 +507,65 @@ function templatePage({ origin, template: t, facts, others, guestEnabled, analyt
       .tp-chips li { font-size: 12px; line-height: 1.4; color: var(--muted); border: 1px solid var(--line); padding: 3px 8px; }
       .tp-card details summary { cursor: pointer; font-size: 14px; font-weight: 600; }
       .tp-card pre { max-height: 260px; overflow: auto; margin: 8px 0 0; padding: 10px; background: var(--bg); border: 1px solid var(--line); font: 11.5px/1.5 var(--mono); white-space: pre; }
-      .theme-pill { position: absolute; right: 8px; bottom: 8px; padding: 5px 9px; font: normal 600 11.5px/1 Inter, sans-serif; color: var(--ink); background: var(--paper); box-shadow: 0 0 0 1px rgba(31, 31, 34, 0.2); }
+      .theme-pill { position: absolute; right: 8px; bottom: 8px; padding: 5px 9px; font: normal 600 11.5px/1 var(--ui); color: var(--ink); background: var(--paper); box-shadow: 0 0 0 1px rgba(31, 31, 34, 0.2); }
       .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
       ${MORE_STYLES}`,
     main: `
-      <div class="label">${t.field ? `${esc(t.field)} · ` : ''}Template</div>
+      <div class="label">${t.field ? `${esc(t.fieldLabel)} · ` : ''}${esc(T('label'))}</div>
       <h1>${esc(t.title)}</h1>
       ${t.desc ? `<p class="lead">${esc(t.desc)}</p>` : ''}
       ${t.tags?.length ? `<div class="tags">${t.tags.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
       <div class="tp-layout">
         <div class="tp-main">
-          <div class="stage"><div class="slide" id="slide"><iframe id="deck" src="/examples/${slug}/deck" title="${esc(t.title)}, a live Parallax deck" allow="${DECK_FRAME_ALLOW}"></iframe></div></div>
+          <div class="stage"><div class="slide" id="slide"><iframe id="deck" src="/examples/${slug}/deck${q}" title="${esc(serverT(lang, 'site.example.frameTitle', { title: t.title }))}" allow="${DECK_FRAME_ALLOW}"></iframe></div></div>
           <div class="tp-controls">
-            <button type="button" class="btn" id="tp-prev">← Back</button>
+            <button type="button" class="btn" id="tp-prev">${esc(T('back'))}</button>
             <div class="tp-where" aria-live="polite"><span id="tp-num">1 / ${slides.length}</span><span id="tp-name">${esc(slides[0]?.title || '')}</span></div>
-            <button type="button" class="btn" id="tp-next">Next →</button>
+            <button type="button" class="btn" id="tp-next">${esc(T('next'))}</button>
           </div>
-          <p class="hint">Back and Next step through each slide’s builds, as <kbd>←</kbd> and <kbd>→</kbd> do. Pick a slide below to jump to it.</p>
-          <div class="tp-thumbs" id="tp-thumbs" role="list" aria-label="Slides">
+          <p class="hint">${kbdOnly(T('hint'))}</p>
+          <div class="tp-thumbs" id="tp-thumbs" role="list" aria-label="${esc(T('slides'))}">
           ${slides.map(thumb).join('\n          ')}
           </div>
         </div>
         <aside class="tp-side">
           <section class="tp-card tp-use">
-            <h2>Use this template</h2>
-            <p>A copy of all ${slides.length} slides goes in your presentations, yours to change. The template stays as it is.</p>
-            <a class="btn primary" href="/templates/${slug}/use" data-umami-event="template-to-account" data-umami-event-template="${slug}" data-umami-event-from="page">Use this template</a>
-            <p>You’ll sign in or sign up first if you haven’t.</p>
-            ${guestEnabled ? `<a class="tp-quiet" href="/try?example=${slug}" data-umami-event="template-to-guest" data-umami-event-template="${slug}" data-umami-event-from="page">Try it without an account</a>` : ''}
+            <h2>${esc(T('use'))}</h2>
+            <p>${esc(T('copyNote', { count: slides.length }))}</p>
+            <a class="btn primary" href="/templates/${slug}/use" data-umami-event="template-to-account" data-umami-event-template="${slug}" data-umami-event-from="page">${esc(T('use'))}</a>
+            <p>${esc(T('signInNote'))}</p>
+            ${guestEnabled ? `<a class="tp-quiet" href="/try?example=${slug}" data-umami-event="template-to-guest" data-umami-event-template="${slug}" data-umami-event-from="page">${esc(T('tryGuest'))}</a>` : ''}
           </section>
           <section class="tp-card">
-            <h2>Theme</h2>
-            <p><strong>${esc(theme.label)}</strong>${theme.named ? `, a theme of the deck’s own, on ${esc(theme.base)}` : `${theme.ownColors ? ', with colors of its own' : ''}${theme.stylesheet ? ' and a stylesheet of its own' : ''}`}</p>
+            <h2>${esc(T('theme'))}</h2>
+            <p><strong>${esc(theme.label)}</strong>${theme.named ? esc(T('ownTheme', { base: theme.base })) : `${theme.ownColors ? esc(T('ownColors')) : ''}${theme.stylesheet ? esc(T('ownSheet')) : ''}`}</p>
             ${theme.note ? `<p>${esc(theme.note)}</p>` : ''}
             <ul class="tp-swatches">
               ${facts.colors.map(swatch).join('\n              ')}
             </ul>
             <table class="tp-facts">
-              <tr><td>Text font</td><td>${esc(facts.fonts.text)}</td></tr>
-              <tr><td>Heading font</td><td>${esc(facts.fonts.heading)}</td></tr>
-              ${facts.sizes.map(s => `<tr><td>${esc(s.name)}</td><td>${s.px} px</td></tr>`).join('\n              ')}
+              <tr><td>${esc(T('textFont'))}</td><td>${esc(facts.fonts.text)}</td></tr>
+              <tr><td>${esc(T('headingFont'))}</td><td>${esc(facts.fonts.heading)}</td></tr>
+              ${facts.sizes.map(s => `<tr><td>${esc(s.key ? named(`sizes.${s.key}`, s.name) : s.name)}</td><td>${s.px} px</td></tr>`).join('\n              ')}
             </table>
-            ${theme.stylesheet ? `<details><summary>Its stylesheet</summary><pre>${esc(theme.stylesheet)}</pre></details>` : ''}
+            ${theme.stylesheet ? `<details><summary>${esc(T('stylesheet'))}</summary><pre>${esc(theme.stylesheet)}</pre></details>` : ''}
           </section>
-          ${facts.contents.length ? `<section class="tp-card">
-            <h2>What’s in it</h2>
+          ${contents.length ? `<section class="tp-card">
+            <h2>${esc(T('contents'))}</h2>
             <ul class="tp-chips">
-              ${facts.contents.map(c => `<li>${esc(c)}</li>`).join('\n              ')}
+              ${contents.map(x => `<li>${esc(x)}</li>`).join('\n              ')}
             </ul>
           </section>` : ''}
         </aside>
       </div>
       <section class="tp-slides" aria-labelledby="tp-slides-title">
-        <h2 id="tp-slides-title">Slide by slide</h2>
+        <h2 id="tp-slides-title">${esc(T('bySlide'))}</h2>
         <ol class="tp-list">
         ${slides.map(row).join('\n        ')}
         </ol>
       </section>
       ${others.length ? `<section class="more" aria-labelledby="more">
-        <h2 id="more">More templates</h2>
+        <h2 id="more">${esc(T('more'))}</h2>
         <div class="grid">
         ${others.map(card).join('\n        ')}
         </div>
@@ -555,4 +622,4 @@ function templatePage({ origin, template: t, facts, others, guestEnabled, analyt
   })
 }
 
-module.exports = { pageMeta, appHtml, robotsTxt, sitemapXml, examplePage, templatePage, sitePage, fitScript, esc, landingTabs, SIGN_IN, DESCRIPTION, TAGLINE, SOCIAL_IMAGE }
+module.exports = { richText, landingLocale, pageMeta, appHtml, robotsTxt, sitemapXml, examplePage, templatePage, sitePage, fitScript, esc, landingTabs, SIGN_IN, DESCRIPTION, TAGLINE, SOCIAL_IMAGE }

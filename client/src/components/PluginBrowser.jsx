@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The editor's Plugins dialog (cloud). Browse lists the community plugins an
 // admin approved, to install into the Insert menu. Publish imports a tag of
@@ -10,18 +10,23 @@
 import { useState, useEffect, useMemo } from 'react'
 import { X, Search, Star, Check, Github } from 'lucide-react'
 import { api } from '../utils/api'
+import { useT, Trans } from '../i18n'
 
 const muted = { fontSize: 12, color: '#a0a0b0', margin: 0, lineHeight: 1.5 }
 const inputStyle = { flex: 1, minWidth: 0, padding: '8px 12px', borderRadius: 6, border: '1px solid #3a3a4e', background: '#2a2a3e', color: '#e0e0e0', fontSize: 13, boxSizing: 'border-box' }
 const chip = { fontSize: 11, padding: '1px 8px', borderRadius: 999, background: '#2a2a3e', color: '#b0b0c0', whiteSpace: 'nowrap' }
 const errorBox = { fontSize: 12, color: '#f0a0a0', background: 'rgba(240,80,80,0.08)', border: '1px solid rgba(240,80,80,0.25)', borderRadius: 6, padding: '8px 10px', margin: 0 }
 
+// English, for the admin's review panel; this dialog says elements.plugins.status.*
 export const STATUS_LABELS = { pending: 'Waiting for review', approved: 'Approved', rejected: 'Not approved', revoked: 'Withdrawn' }
 const STATUS_COLORS = { pending: '#e0c070', approved: '#80d0a0', rejected: '#f0a0a0', revoked: '#f0a0a0' }
 
+const P = 'elements.plugins.'
+const code = { code: <code /> }
 const repoUrl = p => `https://github.com/${p.repo.owner}/${p.repo.name}`
 
 export default function PluginBrowser({ onClose, onInstalled, onUninstalled, initialTab = 'browse' }) {
+  const t = useT()
   const [tab, setTab] = useState(initialTab)
   const tabButton = (id, label) => (
     <button className={`btn ${tab === id ? 'btn-secondary' : 'btn-ghost'}`} aria-pressed={tab === id} onClick={() => setTab(id)} style={{ padding: '4px 12px', fontSize: 13 }}>
@@ -33,12 +38,12 @@ export default function PluginBrowser({ onClose, onInstalled, onUninstalled, ini
       onClick={e => { if (e.target === e.currentTarget) onClose() }}>
       <div role="dialog" aria-labelledby="plugins-title" style={{ background: '#1e1e2e', borderRadius: 12, padding: 24, width: 600, maxWidth: '90vw', maxHeight: '85vh', boxSizing: 'border-box', boxShadow: '0 8px 32px rgba(0,0,0,0.3)', display: 'flex', flexDirection: 'column', gap: 14 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h3 id="plugins-title" style={{ margin: 0, fontSize: 16, color: '#e0e0e0' }}>Plugins</h3>
-          <button className="btn btn-ghost" onClick={onClose} style={{ padding: 4 }} aria-label="Close"><X size={16} /></button>
+          <h3 id="plugins-title" style={{ margin: 0, fontSize: 16, color: '#e0e0e0' }}>{t(P + 'title')}</h3>
+          <button className="btn btn-ghost" onClick={onClose} style={{ padding: 4 }} aria-label={t('common.close')}><X size={16} /></button>
         </div>
         <div style={{ display: 'flex', gap: 6 }}>
-          {tabButton('browse', 'Browse')}
-          {tabButton('publish', 'Publish')}
+          {tabButton('browse', t(P + 'browse'))}
+          {tabButton('publish', t(P + 'publish'))}
         </div>
         <div style={{ overflowY: 'auto', minHeight: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
           {tab === 'browse' ? <Browse onInstalled={onInstalled} onUninstalled={onUninstalled} /> : <Publish />}
@@ -49,6 +54,7 @@ export default function PluginBrowser({ onClose, onInstalled, onUninstalled, ini
 }
 
 function Browse({ onInstalled, onUninstalled }) {
+  const t = useT()
   const [plugins, setPlugins] = useState(null)
   const [installed, setInstalled] = useState(() => new Set())
   const [query, setQuery] = useState('')
@@ -91,22 +97,21 @@ function Browse({ onInstalled, onUninstalled }) {
     setBusy(null)
   }
 
-  if (plugins === null) return <p style={muted}>Loading…</p>
+  if (plugins === null) return <p style={muted}>{t('common.loading')}</p>
   return (
     <>
       <p style={muted}>
-        Plugins made by other people, each from a GitHub repo and reviewed before it’s listed. An installed plugin’s elements are in the Plugins menu.{' '}
-        <a href="/plugins" target="_blank" rel="noopener noreferrer" style={{ color: '#a5b4fc' }}>See them live in the gallery</a>
+        <Trans k={P + 'browseIntro'} components={{ link: <a href="/plugins" target="_blank" rel="noopener noreferrer" style={{ color: '#a5b4fc' }} /> }} />
       </p>
       {plugins.length > 0 && (
         <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <Search size={14} color="#a0a0b0" />
-          <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search plugins" aria-label="Search plugins" style={inputStyle} />
+          <input value={query} onChange={e => setQuery(e.target.value)} placeholder={t(P + 'search')} aria-label={t(P + 'search')} style={inputStyle} />
         </label>
       )}
       {error && <p role="alert" style={errorBox}>{error}</p>}
-      {!plugins.length && !error && <p style={muted}>No community plugins are listed yet. Publish one from a GitHub repo.</p>}
-      {plugins.length > 0 && !shown.length && <p style={muted}>No plugins match.</p>}
+      {!plugins.length && !error && <p style={muted}>{t(P + 'noneListed')}</p>}
+      {plugins.length > 0 && !shown.length && <p style={muted}>{t(P + 'noMatch')}</p>}
       {shown.map(p => {
         const isInstalled = installed.has(p.slug)
         return (
@@ -121,12 +126,12 @@ function Browse({ onInstalled, onUninstalled }) {
                 <a href={repoUrl(p)} target="_blank" rel="noopener noreferrer" style={{ color: '#a0a0b0', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                   <Github size={12} /> {p.repo.owner}/{p.repo.name}
                 </a>
-                <span>{p.downloads === 1 ? '1 install' : `${p.downloads || 0} installs`}</span>
+                <span>{t(P + 'installs', { count: p.downloads || 0 })}</span>
                 {(p.manifest?.categories || []).map(c => <span key={c} style={chip}>{c}</span>)}
               </div>
             </div>
             <button className={`btn ${isInstalled ? 'btn-ghost' : 'btn-primary'}`} disabled={busy === p.slug} onClick={() => toggle(p)} style={{ flexShrink: 0, fontSize: 12, padding: '4px 12px' }}>
-              {isInstalled ? <><Check size={13} /> Installed</> : 'Install'}
+              {isInstalled ? <><Check size={13} /> {t(P + 'installed')}</> : t(P + 'install')}
             </button>
           </div>
         )
@@ -149,6 +154,7 @@ function Problems({ error }) {
 }
 
 function Publish() {
+  const t = useT()
   const [url, setUrl] = useState('')
   const [repo, setRepo] = useState(null)
   const [tag, setTag] = useState('')
@@ -197,22 +203,17 @@ function Publish() {
   return (
     <>
       <p style={muted}>
-        Publish a plugin from a public GitHub repo. An admin reviews each version before other people can install it.{' '}
-        New to plugins? Start from the <a href="https://github.com/jbirky/parallax-plugin-template" target="_blank" rel="noopener noreferrer" style={{ color: '#a5b4fc' }}>plugin template</a>.
+        <Trans k={P + 'publishIntro'} components={{ link: <a href="https://github.com/jbirky/parallax-plugin-template" target="_blank" rel="noopener noreferrer" style={{ color: '#a5b4fc' }} /> }} />
       </p>
       <details style={{ fontSize: 12, color: '#a0a0b0' }}>
-        <summary style={{ cursor: 'pointer' }}>What the repo needs at the tag</summary>
+        <summary style={{ cursor: 'pointer' }}>{t(P + 'needs')}</summary>
         <ul style={{ margin: '6px 0 0', paddingLeft: 18, lineHeight: 1.6 }}>
-          <li><code>parallax-plugin.json</code> at the root, its <code>version</code> the tag’s (tag <code>v1.2.0</code> or <code>1.2.0</code>)</li>
-          <li>The built plugin committed in <code>dist/</code>: its <code>sandbox</code> page, one self-contained HTML file, at most 2 MB in all</li>
-          <li>An <code>id</code> such as <code>io.github.you.plugin</code>, a <code>license</code>, and element types under <code>contributes.elementTypes</code></li>
-          <li>No <code>main</code>: a community plugin runs only in its sandbox</li>
-          <li>Each host it loads from or sends to, as <code>network:host</code> in <code>permissions</code>; it can reach no others</li>
+          {[1, 2, 3, 4, 5].map(n => <li key={n}><Trans k={P + 'need' + n} components={code} /></li>)}
         </ul>
       </details>
       <form onSubmit={lookup} style={{ display: 'flex', gap: 8 }}>
-        <input value={url} onChange={e => setUrl(e.target.value)} placeholder="https://github.com/you/your-plugin" aria-label="GitHub repo" style={inputStyle} required />
-        <button className="btn btn-secondary" type="submit" disabled={busy || !url.trim()} style={{ flexShrink: 0 }}>Look up</button>
+        <input value={url} onChange={e => setUrl(e.target.value)} placeholder="https://github.com/you/your-plugin" aria-label={t(P + 'repo')} style={inputStyle} required />
+        <button className="btn btn-secondary" type="submit" disabled={busy || !url.trim()} style={{ flexShrink: 0 }}>{t(P + 'lookUp')}</button>
       </form>
       {lookupError && <Problems error={lookupError} />}
       {repo && (
@@ -223,34 +224,34 @@ function Publish() {
           </div>
           {repo.description && <p style={muted}>{repo.description}</p>}
           {!repo.tags.length ? (
-            <p style={muted}>This repo has no version tags yet. Tag a commit <code>v1.0.0</code> and look it up again.</p>
+            <p style={muted}><Trans k={P + 'noTags'} components={code} /></p>
           ) : (
             <>
-              <div role="radiogroup" aria-label="Version" style={{ display: 'grid', gap: 4 }}>
-                {repo.tags.map(t => (
-                  <label key={t.name} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: t.status ? '#808090' : '#e0e0e0' }}>
-                    <input type="radio" name="plugin-tag" value={t.name} checked={tag === t.name} disabled={!!t.status} onChange={() => setTag(t.name)} />
-                    {t.name}
-                    {t.status && <span style={{ ...chip, color: STATUS_COLORS[t.status] }}>{STATUS_LABELS[t.status]}</span>}
+              <div role="radiogroup" aria-label={t(P + 'version')} style={{ display: 'grid', gap: 4 }}>
+                {repo.tags.map(tg => (
+                  <label key={tg.name} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: tg.status ? '#808090' : '#e0e0e0' }}>
+                    <input type="radio" name="plugin-tag" value={tg.name} checked={tag === tg.name} disabled={!!tg.status} onChange={() => setTag(tg.name)} />
+                    {tg.name}
+                    {tg.status && <span style={{ ...chip, color: STATUS_COLORS[tg.status] }}>{t(P + 'status.' + tg.status)}</span>}
                   </label>
                 ))}
               </div>
               <div>
-                <button className="btn btn-primary" disabled={busy || !tag} onClick={importTag}>{busy ? 'Importing…' : tag ? `Import ${tag}` : 'Import'}</button>
+                <button className="btn btn-primary" disabled={busy || !tag} onClick={importTag}>{busy ? t(P + 'importing') : tag ? t(P + 'importTag', { tag }) : t(P + 'import')}</button>
               </div>
               {importError && <Problems error={importError} />}
             </>
           )}
         </div>
       )}
-      {imported && <p role="status" style={{ ...muted, color: '#80d0a0' }}>Imported {imported.manifest?.name} {imported.version}. It’s waiting for review.</p>}
+      {imported && <p role="status" style={{ ...muted, color: '#80d0a0' }}>{t(P + 'imported', { name: imported.manifest?.name, version: imported.version })}</p>}
       <div style={{ display: 'grid', gap: 6 }}>
-        <h4 style={{ margin: '4px 0 0', fontSize: 13, color: '#e0e0e0' }}>Your imports</h4>
-        {mine === null ? <p style={muted}>Loading…</p> : !mine.length ? <p style={muted}>None yet.</p> : mine.map(v => (
+        <h4 style={{ margin: '4px 0 0', fontSize: 13, color: '#e0e0e0' }}>{t(P + 'yourImports')}</h4>
+        {mine === null ? <p style={muted}>{t('common.loading')}</p> : !mine.length ? <p style={muted}>{t(P + 'noneYet')}</p> : mine.map(v => (
           <div key={v.id} style={{ display: 'grid', gap: 2, fontSize: 13, color: '#e0e0e0' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <span>{v.manifest?.name || v.pluginId} {v.version}</span>
-              <span style={{ ...chip, color: STATUS_COLORS[v.status] }}>{STATUS_LABELS[v.status] || v.status}</span>
+              <span style={{ ...chip, color: STATUS_COLORS[v.status] }}>{STATUS_LABELS[v.status] ? t(P + 'status.' + v.status) : v.status}</span>
             </div>
             {v.reviewNote && <p style={muted}>{v.reviewNote}</p>}
           </div>

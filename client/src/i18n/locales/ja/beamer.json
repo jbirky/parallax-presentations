@@ -1,0 +1,123 @@
+{
+  "_review": [
+    "*"
+  ],
+  "titleInsert": "LaTeX Beamer からスライドを追加",
+  "titleNew": "LaTeX Beamer から新しいプレゼンテーション",
+  "intro": "フレームが編集できるスライドになります。テキスト、数式、リスト、図、表、ステップ、ノートも変換されます。",
+  "help": "Beamer の変換について",
+  "close": "閉じる",
+  "defaultTitle": "Beamer の発表",
+  "thumb": {
+    "latexTable": "LaTeX の表",
+    "stepByStep": "ステップごとに表示",
+    "steps": {
+      "one": "{count} ステップ",
+      "other": "{count} ステップ"
+    }
+  },
+  "errors": {
+    "source": "このソースを読み込めませんでした：{error}",
+    "files": "これらのファイルを読み込めませんでした：{error}",
+    "upload": "図をアップロードできませんでした",
+    "generic": "問題が発生しました",
+    "layout": "スライドをレイアウトできませんでした：{error}"
+  },
+  "busy": {
+    "uploading": "図をアップロードしています（{total} 件中 {n} 件）…",
+    "making": "プレゼンテーションを作成しています…",
+    "adding": "スライドを追加しています…",
+    "readingFigures": "図を読み込んでいます…"
+  },
+  "files": {
+    "drop": "<code>.tex</code>、プロジェクトの <code>.zip</code>（Overleaf でダウンロードしたもの）、<code>.bib</code> ファイル、図をここにドロップしてください。",
+    "figures": {
+      "one": "図 {count} 件",
+      "other": "図 {count} 件"
+    },
+    "choose": "ファイルを選択"
+  },
+  "source": {
+    "label": "Beamer のソース",
+    "placeholder": "Beamer のソースを入力するか貼り付けてください。文書全体でも、一部のフレームだけでもかまいません。",
+    "example": "例から始める"
+  },
+  "options": {
+    "look": "外観",
+    "light": "ライト",
+    "dark": "ダーク",
+    "steps": "ステップ",
+    "stepsTitle": "\\pause や <2-> のようなオーバーレイ",
+    "buildUp": "各スライドを順に表示",
+    "slidePerStep": "ステップごとに 1 枚",
+    "finalOnly": "最後のステップのみ",
+    "size": "サイズ",
+    "asSource": "ソースと同じ",
+    "asSourceRatio": "ソースと同じ（{ratio}）",
+    "selectAll": "すべて選択",
+    "selectNone": "選択を解除"
+  },
+  "notes": {
+    "title": "注意",
+    "missingCount": {
+      "one": "見つからない図 {count} 件",
+      "other": "見つからない図 {count} 件"
+    },
+    "unlinkedCount": {
+      "one": "文献項目のない引用 {count} 件",
+      "other": "文献項目のない引用 {count} 件"
+    },
+    "crowdedCount": {
+      "one": "詰まったフレーム {count} 件",
+      "other": "詰まったフレーム {count} 件"
+    },
+    "warningCount": {
+      "one": "注意 {count} 件",
+      "other": "注意 {count} 件"
+    },
+    "missing": "見つかりません：{list}。図またはプロジェクトの .zip をここにドロップしてください。それまでは枠として表示されます。",
+    "unreadable": "表示できません：{list}。",
+    "unreadableEps": "表示できません：{list}（EPS の図は先に PDF か PNG に変換する必要があります）。",
+    "unlinked": "キーがどの .bib にもない引用は [key] と表示されます。.bib ファイルをドロップすると参考文献にリンクされます。",
+    "crowded": {
+      "one": "フレーム {list} は縮小してもまだはみ出しています。インポート後に確認してください。",
+      "other": "フレーム {list} は縮小してもまだはみ出しています。インポート後に確認してください。"
+    },
+    "frames": {
+      "one": "（フレーム {list}）",
+      "other": "（フレーム {list}）"
+    }
+  },
+  "preview": {
+    "empty1": "入力に合わせて、ここにスライドが表示されます。",
+    "empty2": "各フレームが 1 枚のスライドになります。選べばステップごとに 1 枚にもできます。",
+    "noFrames": "フレームがまだありません。フレームは <code>{code}</code> です。",
+    "titlePage": "タイトルページ",
+    "untitled": "無題",
+    "slides": {
+      "one": "スライド {count} 枚",
+      "other": "スライド {count} 枚"
+    }
+  },
+  "footer": {
+    "frames": {
+      "one": "{count} フレーム中 {chosen}",
+      "other": "{count} フレーム中 {chosen}"
+    },
+    "slides": {
+      "one": "スライド {count} 枚",
+      "other": "スライド {count} 枚"
+    },
+    "references": {
+      "one": ".bib 内の文献 {count} 件",
+      "other": ".bib 内の文献 {count} 件"
+    },
+    "cancel": "キャンセル",
+    "create": "プレゼンテーションを作成",
+    "addNone": "スライドを追加",
+    "add": {
+      "one": "スライドを {count} 枚追加",
+      "other": "スライドを {count} 枚追加"
+    }
+  }
+}

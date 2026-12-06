@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The dashboard's account menu, whoever signs people in (auth/): the
 // avatar, then who is signed in, the dashboard's own items, Account and
@@ -7,11 +7,15 @@
 // Better Auth, onOpenAccount (AccountModal).
 //
 // A menu button (aria-haspopup): arrows, Home and End move between items,
-// Escape closes it and puts focus back on the avatar.
+// Escape closes it and puts focus back on the avatar. Language opens the
+// languages in place, each in its own name; choosing one switches at once
+// and saves it to the account (onLanguage).
 
 import { useEffect, useRef, useState } from 'react'
-import { LogOut, UserCircle } from 'lucide-react'
+import { Check, ChevronDown, ChevronRight, Languages, LogOut, UserCircle } from 'lucide-react'
 import { useAuthActions, useSession } from '../auth'
+import { LANGUAGES, useI18n } from '../i18n'
+import { track } from '../utils/analytics'
 
 export function initialsOf(user) {
   const from = (user?.name || user?.email || '?').trim()
@@ -26,23 +30,28 @@ export function Avatar({ user }) {
 }
 
 // items: [{ label, icon, onClick }], shown between who is signed in and Account
-export default function AccountMenu({ items = [], onOpenAccount }) {
+export default function AccountMenu({ items = [], onOpenAccount, onLanguage }) {
   const { user } = useSession()
   const { signOut, openAccount } = useAuthActions()
+  const { locale, setLocale, t } = useI18n()
   const [open, setOpen] = useState(false)
+  const [languages, setLanguages] = useState(false)
+  const current = LANGUAGES.find(l => l.code === locale) || LANGUAGES.find(l => l.code === 'en')
   const buttonRef = useRef(null)
   const menuRef = useRef(null)
 
   const entries = [
     ...items,
     { separator: true },
-    { label: 'Account', icon: <UserCircle size={14} />, onClick: () => (openAccount ? openAccount() : onOpenAccount?.()) },
-    { label: 'Sign out', icon: <LogOut size={14} />, onClick: () => signOut() },
+    { id: 'language', label: t('account.menu.language'), icon: <Languages size={14} />, keepOpen: true, onClick: () => setLanguages(v => !v) },
+    { label: t('account.menu.account'), icon: <UserCircle size={14} />, onClick: () => (openAccount ? openAccount() : onOpenAccount?.()) },
+    { label: t('account.menu.signOut'), icon: <LogOut size={14} />, onClick: () => signOut() },
   ]
 
-  const buttons = () => [...(menuRef.current?.querySelectorAll('[role="menuitem"]') || [])]
+  const buttons = () => [...(menuRef.current?.querySelectorAll('[role="menuitem"], [role="menuitemradio"]') || [])]
   const close = (refocus = true) => {
     setOpen(false)
+    setLanguages(false)
     if (refocus) buttonRef.current?.focus()
   }
 
@@ -70,20 +79,28 @@ export default function AccountMenu({ items = [], onOpenAccount }) {
   }
 
   const choose = entry => {
-    close(false)
+    if (!entry.keepOpen) close(false)
     entry.onClick?.()
+  }
+
+  const pickLanguage = code => {
+    close(false)
+    if (code === locale) return
+    track('language', { to: code, from: 'account' })
+    setLocale(code)
+    onLanguage?.(code)?.catch?.(() => {})
   }
 
   return (
     <div className="account-menu">
       <button ref={buttonRef} type="button" className="account-avatar" aria-haspopup="menu" aria-expanded={open}
-        aria-label={user?.name ? `Account menu for ${user.name}` : 'Account menu'}
+        aria-label={user?.name ? t('account.menu.forName', { name: user.name }) : t('account.menu.label')}
         onClick={() => setOpen(o => !o)}
         onKeyDown={e => { if (e.key === 'ArrowDown' && !open) { e.preventDefault(); setOpen(true) } }}>
         <Avatar user={user} />
       </button>
       {open && (
-        <div ref={menuRef} className="menu-dropdown" role="menu" aria-label="Account" onKeyDown={onMenuKey}>
+        <div ref={menuRef} className="menu-dropdown" role="menu" aria-label={t('account.menu.account')} onKeyDown={onMenuKey}>
           {user && (
             <div className="account-menu-who" role="presentation">
               {user.name && <strong>{user.name}</strong>}
@@ -94,13 +111,37 @@ export default function AccountMenu({ items = [], onOpenAccount }) {
           {entries.map((entry, i) => entry.separator
             ? <div key={`sep-${i}`} className="menu-separator" role="separator" />
             : (
-              <div key={entry.label} className="menu-row" role="none">
-                <button type="button" role="menuitem" tabIndex={-1} onClick={() => choose(entry)}>
-                  <span className="menu-label" style={{ gap: 10 }}>
-                    <span style={{ display: 'inline-flex', width: 16, justifyContent: 'center' }}>{entry.icon}</span>
-                    {entry.label}
-                  </span>
-                </button>
+              <div key={entry.id || entry.label} role="none">
+                <div className="menu-row" role="none">
+                  <button type="button" role="menuitem" tabIndex={-1} onClick={() => choose(entry)}
+                    {...(entry.id === 'language' ? { 'aria-haspopup': 'true', 'aria-expanded': languages } : {})}>
+                    <span className="menu-label" style={{ gap: 10 }}>
+                      <span style={{ display: 'inline-flex', width: 16, justifyContent: 'center' }}>{entry.icon}</span>
+                      {entry.label}
+                    </span>
+                    {entry.id === 'language' && (
+                      <span className="account-menu-lang" lang={current.code}>
+                        {current.name}
+                        {languages ? <ChevronDown size={12} aria-hidden="true" /> : <ChevronRight size={12} aria-hidden="true" />}
+                      </span>
+                    )}
+                  </button>
+                </div>
+                {entry.id === 'language' && languages && (
+                  <div role="group" aria-label={t('account.menu.language')} className="account-menu-langs">
+                    {LANGUAGES.map(l => (
+                      <div key={l.code} className="menu-row" role="none">
+                        <button type="button" role="menuitemradio" aria-checked={l.code === locale} tabIndex={-1} lang={l.code} onClick={() => pickLanguage(l.code)}>
+                          <span className="menu-label" style={{ gap: 10 }}>
+                            <span style={{ display: 'inline-flex', width: 16, justifyContent: 'center' }}>{l.code === locale && <Check size={13} aria-hidden="true" />}</span>
+                            {l.name}
+                            {l.beta && <span className="lang-picker-beta">{t('common.beta')}</span>}
+                          </span>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
         </div>

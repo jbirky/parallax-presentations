@@ -1,5 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
+
+import { tActive } from '../i18n'
+
+// The changes' words, in the language showing (panels.diff.changes.*);
+// property names stay as they are
+const d = (key, vars) => tActive(`panels.diff.changes.${key}`, vars)
 
 const POSITION_EPSILON = 0.5
 
@@ -26,9 +32,9 @@ function describeChanges(oldEl, newEl) {
     if (oldEl[k] !== undefined && newEl[k] !== undefined && oldEl[k] !== newEl[k]) {
       changes.push(`${k}: ${oldEl[k]} → ${newEl[k]}`)
     } else if (oldEl[k] === undefined && newEl[k] !== undefined) {
-      changes.push(`${k}: (none) → ${newEl[k]}`)
+      changes.push(`${k}: ${d('none')} → ${newEl[k]}`)
     } else if (oldEl[k] !== undefined && newEl[k] === undefined) {
-      changes.push(`${k}: ${oldEl[k]} → (removed)`)
+      changes.push(`${k}: ${oldEl[k]} → ${d('removed')}`)
     }
   }
   for (const k of contentKeys) {
@@ -36,9 +42,9 @@ function describeChanges(oldEl, newEl) {
       if (k === 'content') {
         const oldLen = (oldEl[k] || '').length
         const newLen = (newEl[k] || '').length
-        changes.push(`content changed (${oldLen} → ${newLen} chars)`)
+        changes.push(d('content', { from: oldLen, to: newLen }))
       } else {
-        changes.push(`${k}: ${oldEl[k] || '(none)'} → ${newEl[k] || '(none)'}`)
+        changes.push(`${k}: ${oldEl[k] || d('none')} → ${newEl[k] || d('none')}`)
       }
     }
   }
@@ -90,27 +96,27 @@ function diffElements(oldElements, newElements) {
 function diffSlideOtherChanges(oldSlide, newSlide) {
   const changes = []
   if (JSON.stringify(oldSlide.background) !== JSON.stringify(newSlide.background)) {
-    changes.push('Background changed')
+    changes.push(d('background'))
   }
   if ((oldSlide.notes || '') !== (newSlide.notes || '')) {
-    changes.push('Speaker notes changed')
+    changes.push(d('notes'))
   }
   if (JSON.stringify(oldSlide.outlineNotes || []) !== JSON.stringify(newSlide.outlineNotes || [])) {
-    changes.push('Outline notes changed')
+    changes.push(d('outlineNotes'))
   }
   if ((oldSlide.transition || '') !== (newSlide.transition || '')) {
-    changes.push(`Transition: ${oldSlide.transition || 'default'} → ${newSlide.transition || 'default'}`)
+    changes.push(d('transition', { from: oldSlide.transition || d('default'), to: newSlide.transition || d('default') }))
   }
   if ((oldSlide.section || '') !== (newSlide.section || '')) {
-    changes.push(`Section: "${oldSlide.section || ''}" → "${newSlide.section || ''}"`)
+    changes.push(d('section', { from: oldSlide.section || '', to: newSlide.section || '' }))
   }
   if ((oldSlide.scrollHeight || 0) !== (newSlide.scrollHeight || 0)) {
-    const label = h => (h ? `${h}px` : 'one screen')
-    changes.push(`Canvas height: ${label(oldSlide.scrollHeight)} → ${label(newSlide.scrollHeight)}`)
+    const label = h => (h ? `${h}px` : d('oneScreen'))
+    changes.push(d('canvasHeight', { from: label(oldSlide.scrollHeight), to: label(newSlide.scrollHeight) }))
   }
   if ((oldSlide.scrollWidth || 0) !== (newSlide.scrollWidth || 0)) {
-    const label = w => (w ? `${w}px` : 'one screen')
-    changes.push(`Canvas width: ${label(oldSlide.scrollWidth)} → ${label(newSlide.scrollWidth)}`)
+    const label = w => (w ? `${w}px` : d('oneScreen'))
+    changes.push(d('canvasWidth', { from: label(oldSlide.scrollWidth), to: label(newSlide.scrollWidth) }))
   }
   return changes
 }

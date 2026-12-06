@@ -1,23 +1,32 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The landing page's showcase of what sets Parallax apart: a list of
 // features beside one panel at a time, each a claim and something that shows
-// it. Live data, citations, figures, code and the AI's slide play live decks (the
-// exoplanet example and the showcase decks, client/src/examples/decks.js);
-// only the panel showing has its deck.
+// it. Live data, citations, figures, code, translations and the AI's slide play
+// live decks (the exoplanet example and the showcase decks,
+// client/src/examples/decks.js); only the panel showing has its deck.
 
+import { useState } from 'react'
 import { track } from '../../utils/analytics'
 import SlideFrame from './SlideFrame'
+import GitGraph from './GitGraph'
+import { useShots } from './Tutorials'
+import { useT, Trans, activeLocale, useI18n } from '../../i18n'
+import { TRANSLATE_LANGS } from '../../examples/translateWords'
 
+// Their names and short lines: landing.showcase.<key>.name and .short
 export const FEATURES = [
-  { key: 'data', name: 'Live data', short: 'Charts that refresh from the source' },
-  { key: 'cite', name: 'BibTeX citations', short: 'Numbered for you, references slide built' },
-  { key: 'figures', name: 'matplotlib figures', short: 'Your plots, a layer at a time', isNew: true },
-  { key: 'code', name: 'Your own code', short: 'HTML, JavaScript and p5.js on a slide' },
-  { key: 'plugins', name: 'Plugins', short: 'Build an element once, use it everywhere' },
-  { key: 'git', name: 'GitHub', short: 'Version history and Pages hosting' },
-  { key: 'ai', name: 'AI collaborators', short: 'Claude or ChatGPT edits beside you', isNew: true },
+  { key: 'code' },
+  { key: 'data' },
+  { key: 'figures', isNew: true },
+  { key: 'collab' },
+  { key: 'ai', isNew: true },
+  { key: 'live', isNew: true },
+  { key: 'git' },
+  { key: 'plugins' },
+  { key: 'cite' },
+  { key: 'translate', isNew: true },
 ]
 
 const EXOPLANET_QUERY = `select pl_name, pl_orbper, pl_bmasse,
@@ -35,7 +44,7 @@ ax.plot(tm, 2 * np.exp(-tm / 3),
 ax.set_xlabel('time (s)')
 ax.set_ylabel('signal (V)')
 ax.legend()
-fig.savefig('decay.svg')  # or .pdf`
+fig.savefig('decay.svg', transparent=True)`
 
 const BIB_ENTRY = `@article{rubin1970,
   author  = {Rubin, Vera C. and
@@ -49,32 +58,55 @@ const BIB_ENTRY = `@article{rubin1970,
   pages   = {379}
 }`
 
-// The showcase deck's script (decks.js DIFFUSION_SKETCH), as its panel shows it
-export const SKETCH = `// 3000 random walkers from one point: where
-// they are after 50, 400 and 2000 steps
-const ctx = c.getContext('2d'), N = 3000
-const x = new Float32Array(N)
-const y = new Float32Array(N)
-const snaps = {
-  50: '#7dd3fc', 400: '#a78bfa',
-  2000: '#fb923c',
-}
-for (let t = 1; t <= 2000; t++) {
-  for (let i = 0; i < N; i++) {
-    x[i] += Math.random() - 0.5
-    y[i] += Math.random() - 0.5
+// The showcase deck's HTML element (decks.js FOURIER_SKETCH), as its panel shows it
+export const SKETCH = `<canvas id="c" width="960" height="540"></canvas>
+<label>Terms <input id="n" type="range"
+  min="1" max="15" value="3"> <b id="k">3</b></label>
+<style>
+  body { margin: 0; background: #0f1222 }
+  canvas { display: block; width: 100%; height: 100% }
+  label { position: absolute; left: 4%; bottom: 6%;
+    color: #e8e8e4; font: 22px system-ui }
+  input { width: 220px; vertical-align: middle }
+</style>
+<script>
+// A square wave from circles: each odd
+// harmonic turns on the one before it.
+// Drag the slider to add terms.
+const ctx = c.getContext('2d'), wave = []
+let t = 0
+n.oninput = () => (k.textContent = n.value)
+function frame() {
+  ctx.fillStyle = '#0f1222'
+  ctx.fillRect(0, 0, 960, 540)
+  let x = 230, y = 250
+  ctx.strokeStyle = 'rgba(255,255,255,0.3)'
+  for (let i = 0; i < +n.value; i++) {
+    const m = 2 * i + 1
+    const r = 440 / (m * Math.PI)
+    ctx.beginPath()
+    ctx.arc(x, y, r, 0, 2 * Math.PI)
+    ctx.stroke()
+    x += r * Math.cos(m * t)
+    y += r * Math.sin(m * t)
   }
-  if (!snaps[t]) continue
-  ctx.fillStyle = ctx.strokeStyle = snaps[t]
-  for (let i = 0; i < N; i++) {
-    ctx.fillRect(480 + 9 * x[i],
-      290 + 9 * y[i], 2, 2)
-  }
-  const r = 9 * Math.sqrt(t / 6)
+  wave.unshift(y)
+  if (wave.length > 500) wave.pop()
   ctx.beginPath()
-  ctx.arc(480, 290, r, 0, 2 * Math.PI)
+  ctx.moveTo(x, y)
+  ctx.lineTo(430, y)
   ctx.stroke()
-}`
+  ctx.strokeStyle = '#7dd3fc'
+  ctx.lineWidth = 3
+  ctx.beginPath()
+  wave.forEach((v, i) => ctx.lineTo(430 + i, v))
+  ctx.stroke()
+  ctx.lineWidth = 1
+  t += 0.02
+  requestAnimationFrame(frame)
+}
+frame()
+</script>`
 
 const MANIFEST = `{
   "id": "io.github.you.orbits",
@@ -91,10 +123,50 @@ const MANIFEST = `{
   }
 }`
 
-function Deck({ slug, title, caption }) {
+// The translations panel's languages, each in its own name
+const ENDONYMS = { en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', ja: '日本語', zh: '中文' }
+// The translations panel: the deck, which a row of languages over it switches
+// between (the deck page's ?lang=)
+function TranslatePanel({ k }) {
+  const [lang, setLang] = useState(() => (TRANSLATE_LANGS.includes(activeLocale()) ? activeLocale() : 'en'))
+  return (<>
+    <h3>{k('title')}</h3>
+    <p className="lp-lede">{k('lede')}</p>
+    <div className="lp-proof-side lp-translate">
+      <div className="lp-langs" role="group" aria-label={k('langsLabel')}>
+        {TRANSLATE_LANGS.map(code => (
+          <button key={code} type="button" lang={code} aria-pressed={lang === code} onClick={() => { track('feature-lang', { lang: code }); setLang(code) }}>{ENDONYMS[code]}</button>
+        ))}
+      </div>
+      <Deck slug="showcase-translate" query={`?lang=${lang}`} title={k('deckTitle')} caption={k('caption')} />
+    </div>
+    <Links words={k('links')} links={[['#docs/tutorials/translating']]} />
+  </>)
+}
+
+// A deck with its code (side) beside it, hidden until asked for: the
+// Live data, Interactive embeds and Layered figures panels
+function ShowCode({ feature, side, children }) {
+  const t = useT()
+  const [shown, setShown] = useState(false)
+  const id = `lp-code-${feature}`
+  return (
+    <div className={shown ? 'lp-proof' : 'lp-proof-side lp-translate'}>
+      {shown && <div className="lp-proof-side lp-code-side" id={id}>{side}</div>}
+      <div className="lp-proof-side">
+        <div><button type="button" className="lp-code-toggle" aria-expanded={shown} aria-controls={id} onClick={() => { track('feature-code', { feature, shown: !shown }); setShown(!shown) }}>{t(shown ? 'landing.showcase.hideCode' : 'landing.showcase.showCode')}</button></div>
+        {children}
+      </div>
+    </div>
+  )
+}
+
+// The repository a push makes: each entry, and whether it sits inside the talk's folder
+// query: the deck page's own (the translations panel's ?lang=)
+function Deck({ slug, title, caption, query = '' }) {
   return (
     <figure className="lp-proof-deck">
-      <div className="lp-frame"><SlideFrame src={`/examples/${slug}/deck`} title={title} /></div>
+      <div className="lp-frame"><SlideFrame src={`/examples/${slug}/deck${query}`} title={title} /></div>
       <figcaption>{caption}</figcaption>
     </figure>
   )
@@ -109,14 +181,41 @@ function Code({ name, kind, children }) {
   )
 }
 
-function Facts({ rows }) {
-  return <dl className="lp-facts-list">{rows.map(([k, v, live]) => <div key={k}><dt>{k}</dt><dd className={live ? 'live' : undefined}>{v}</dd></div>)}</dl>
+// A screenshot of the real editor from a tutorial (the Tutorials tab's,
+// client/public/tutorials), in the language showing when it was taken in it
+function Shot({ slug, name, alt, caption }) {
+  const shot = useShots()(slug, name)
+  return <Picture src={shot.src} w={shot.meta?.w} h={shot.meta?.h} alt={alt} caption={caption} />
 }
 
-function Links({ links }) {
+// A picture of the editor taken for the landing page alone (capture.py
+// landing): client/public/landing/[<lang>/]<name>.webp, in every language
+const LANDING_LANGS = ['ar', 'de', 'es', 'fr', 'ja', 'ko', 'nl', 'pt', 'ru', 'zh']
+function LandingShot({ name, w, h, alt, caption }) {
+  const { locale: lang } = useI18n()
+  const src = LANDING_LANGS.includes(lang) ? `/landing/${lang}/${name}.webp` : `/landing/${name}.webp`
+  return <Picture src={src} w={w} h={h} alt={alt} caption={caption} />
+}
+
+function Picture({ src, w, h, alt, caption }) {
+  return (
+    <figure className="lp-proof-deck lp-proof-shot">
+      <img src={src} width={w} height={h} alt={alt} loading="lazy" decoding="async" />
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  )
+}
+
+// rows: [term, words] from the catalog; live: the places of rows that are live
+function Facts({ rows, live = [] }) {
+  return <dl className="lp-facts-list">{(Array.isArray(rows) ? rows : []).map(([k, v], i) => <div key={k}><dt>{k}</dt><dd className={live.includes(i) ? 'live' : undefined}>{v}</dd></div>)}</dl>
+}
+
+// links: [href, quiet] by place; words: their text, from the catalog
+function Links({ links, words }) {
   return (
     <div className="lp-panel-links">
-      {links.map(([text, href, quiet]) => quiet
+      {links.map(([href, quiet], i) => [words?.[i] ?? href, href, quiet]).map(([text, href, quiet]) => quiet
         ? <span key={text}>{text}</span>
         : <a key={text} href={href} onClick={() => track('feature-link', { href })}>{text} →</a>)}
     </div>
@@ -124,116 +223,123 @@ function Links({ links }) {
 }
 
 function Panel({ feature, guestEnabled }) {
+  const t = useT()
+  const k = key => t(`landing.showcase.${feature}.${key}`)
+  const code = { code: <code /> }
   switch (feature) {
     case 'data': return (<>
-      <h3>Charts that keep up with the archive</h3>
-      <p className="lp-lede">Link a dataset to a TAP query, a CSV or JSON file on the web, or an upload. Parallax fetches it on a schedule and keeps a version each time it changes. Every graph that plots it updates, and the slide says how fresh its data is.</p>
-      <div className="lp-proof">
-        <div className="lp-proof-side">
-          <Code name="Dataset: exoplanets" kind="TAP">{EXOPLANET_QUERY}</Code>
-          <Facts rows={[['Source', 'NASA Exoplanet Archive'], ['Refresh', 'Daily'], ['Shown', 'The data as of the day you open it', true]]} />
-        </div>
-        <Deck slug="exoplanets" title="Exoplanets by orbital period and mass, a live Parallax deck" caption="Live: the date at the bottom is today's data" />
-      </div>
-      <Links links={[['Live datasets', '#docs/tutorials/live-datasets'], ['This deck’s own page', '/examples/exoplanets']]} />
+      <h3>{k('title')}</h3>
+      <p className="lp-lede">{k('lede')}</p>
+      <ShowCode feature="data" side={<><Code name={k('codeName')} kind="TAP">{EXOPLANET_QUERY}</Code><Facts rows={k('facts')} live={[2]} /></>}>
+        <Deck slug="exoplanets" title={k('deckTitle')} caption={k('caption')} />
+      </ShowCode>
+      <Links words={k('links')} links={[['#docs/tutorials/live-datasets'], ['/examples/exoplanets']]} />
     </>)
     case 'cite': return (<>
-      <h3>Cite from your .bib file. The numbers take care of themselves.</h3>
-      <p className="lp-lede">Import a .bib file or your Zotero library, and cite from the editor. Parallax numbers citations in the order you present them and builds the references slide. Move a slide and the numbers follow; import the same paper twice and it’s listed once.</p>
+      <h3>{k('title')}</h3>
+      <p className="lp-lede">{k('lede')}</p>
       <div className="lp-proof">
-        <div className="lp-proof-side"><Code name="references.bib" kind="Import BibTeX">{BIB_ENTRY}</Code></div>
-        <Deck slug="showcase-cite" title="Citations numbered on a slide, a live Parallax deck" caption="Live: click the slide, then press → for the references" />
+        <div className="lp-proof-side"><Code name="references.bib" kind={k('codeKind')}>{BIB_ENTRY}</Code></div>
+        <Deck slug="showcase-cite" title={k('deckTitle')} caption={k('caption')} />
       </div>
-      <Links links={[['Citations and bibliography', '#docs/tutorials/citations'], ...(guestEnabled ? [['Open it in the editor', '/try?example=showcase-cite']] : [])]} />
+      <Links words={k('links')} links={[['#docs/tutorials/citations'], ...(guestEnabled ? [['/try?example=showcase-cite']] : [])]} />
     </>)
     case 'figures': return (<>
-      <h3>Your matplotlib figures, a layer at a time</h3>
-      <p className="lp-lede">Drop a figure you saved from matplotlib, as a PDF or an SVG, on a slide. Right-click it and choose Edit figure layers…: Parallax finds each series, its error bars and its legend entry, in every panel, and you choose the step each one comes in at. The figure stays exactly as matplotlib drew it, or becomes a Parallax graph of its data.</p>
-      <div className="lp-proof">
-        <div className="lp-proof-side">
-          <Code name="decay.py" kind="matplotlib">{DECAY_SCRIPT}</Code>
-          <Facts rows={[['1. Drop', 'decay.svg on a slide'], ['2. Right-click', 'Edit figure layers…'], ['3. Steps', 'The model at 1, the measurements at 2']]} />
-        </div>
-        <Deck slug="showcase-figure" title="A matplotlib figure brought in a layer at a time, a live Parallax deck" caption="Live: click the slide, then press → for each layer" />
-      </div>
-      <Links links={[['Importing a matplotlib figure', '#docs/tutorials/graphs'], ...(guestEnabled ? [['Open it in the editor', '/try?example=showcase-figure']] : [])]} />
+      <h3>{k('title')}</h3>
+      <p className="lp-lede">{k('lede')}</p>
+      <ShowCode feature="figures" side={<><Code name="decay.py" kind="matplotlib">{DECAY_SCRIPT}</Code><Facts rows={k('facts')} /></>}>
+        <Deck slug="showcase-figure" title={k('deckTitle')} caption={k('caption')} />
+      </ShowCode>
+      <Links words={k('links')} links={[['#docs/tutorials/graphs'], ...(guestEnabled ? [['/try?example=showcase-figure']] : [])]} />
     </>)
     case 'code': return (<>
-      <h3>If you can code it, it can go on a slide</h3>
-      <p className="lp-lede">Paste HTML, JavaScript or a p5.js sketch onto a slide and it runs there, in the editor and when you present, kept apart from the rest of the page. Your code can read the deck’s datasets with <code>parallax.datasets.query()</code>.</p>
-      <div className="lp-proof">
-        <div className="lp-proof-side"><Code name="HTML element: its script" kind="JavaScript">{SKETCH}</Code></div>
-        <Deck slug="showcase-code" title="A diffusion sketch running on a slide, a live Parallax deck" caption="Live: the walkers are new each time it loads" />
-      </div>
-      <Links links={[['HTML embeds and p5.js', '#docs/tutorials/html-embeds'], ...(guestEnabled ? [['Open it in the editor', '/try?example=showcase-code']] : [])]} />
+      <h3>{k('title')}</h3>
+      <p className="lp-lede"><Trans k="landing.showcase.code.lede" components={code} /></p>
+      <ShowCode feature="code" side={<Code name={k('codeName')} kind="HTML · JavaScript">{SKETCH}</Code>}>
+        <Deck slug="showcase-code" title={k('deckTitle')} caption={k('caption')} />
+      </ShowCode>
+      <Links words={k('links')} links={[['#docs/tutorials/html-embeds'], ...(guestEnabled ? [['/try?example=showcase-code']] : [])]} />
     </>)
     case 'plugins': return (<>
-      <h3>Package an element once, and use it in every talk</h3>
-      <p className="lp-lede">A plugin is a GitHub repository with a manifest and a sandboxed page. Start from the template, which checks your plugin against Parallax’s rules, tag a release, and submit it. Once it’s reviewed, it’s in the plugin gallery for everyone.</p>
+      <h3>{k('title')}</h3>
+      <p className="lp-lede">{k('lede')}</p>
       <div className="lp-proof">
-        <div className="lp-proof-side"><Code name="parallax-plugin.json" kind="Manifest">{MANIFEST}</Code></div>
+        <div className="lp-proof-side"><Code name="parallax-plugin.json" kind={k('codeKind')}>{MANIFEST}</Code></div>
         <div className="lp-proof-side">
           <div className="lp-plugin">
             <div aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="3" /><ellipse cx="12" cy="12" rx="10" ry="4.5" /></svg></div>
-            <div><h4>Exoplanet plot</h4><p>Every known exoplanet by orbital period and mass, from the NASA Exoplanet Archive, with the Solar System marked.</p><small>jbirky/parallax-exoplanets · v1.0.0</small></div>
+            <div><h4>{k('exoName')}</h4><p>{k('exoNote')}</p><small>jbirky/parallax-exoplanets · v1.0.0</small></div>
           </div>
           <div className="lp-plugin">
             <div aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 3v7" /><circle cx="12" cy="15" r="4" /><path d="M5 3h14" /></svg></div>
-            <div><h4>Plugin template</h4><p>A working pendulum element to start from. <code>npm run check</code> runs Parallax’s rules before you submit.</p><small>jbirky/parallax-plugin-template · GitHub template</small></div>
+            <div><h4>{k('templateName')}</h4><p><Trans k="landing.showcase.plugins.templateNote" components={code} /></p><small>jbirky/parallax-plugin-template · {k('templateRepo')}</small></div>
           </div>
-          <Facts rows={[['1. Template', 'Use the template on GitHub'], ['2. Release', 'Tag a version, such as v1.0.0'], ['3. Submit', 'Reviewed, then in the gallery']]} />
+          <Facts rows={k('facts')} />
         </div>
       </div>
-      <Links links={[['Browse the plugin gallery', '/plugins'], ['Writing a plugin', '#docs/tutorials/writing-plugins']]} />
+      <Links words={k('links')} links={[['/plugins'], ['#docs/tutorials/writing-plugins']]} />
     </>)
     case 'git': return (<>
-      <h3>Keep every version of your talk on GitHub</h3>
-      <p className="lp-lede">Push a presentation to a GitHub repository. Each push is a commit with a self-contained <code>presentation.html</code>, the <code>presentation.json</code> you can import again, and its figures. Turn on GitHub Pages and every talk has an address that opens in any browser.</p>
-      <div className="lp-proof">
-        <div className="lp-repo" aria-label="What a repository holds after two pushes">
-          <div className="lp-repo-bar"><span>you/talks</span><span>What a push makes</span></div>
-          <ul>
-            <li>README.md<span>An index of your talks, kept up to date</span></li>
-            <li>dark-matter-seminar/<span>Add the rotation curve slide</span></li>
-            <li className="in">presentation.html<span>Opens in any browser</span></li>
-            <li className="in">presentation.json<span>Import it into Parallax</span></li>
-            <li className="in">assets/<span>Figures and media</span></li>
-            <li>rc-filters-lecture/<span>First version</span></li>
-          </ul>
-        </div>
+      <h3>{k('title')}</h3>
+      <p className="lp-lede"><Trans k="landing.showcase.git.lede" components={code} /></p>
+      <div className="lp-proof git">
+        <GitGraph words={{ label: k('graph.label'), branch: k('graph.branch'), commits: k('graph.commits') }} />
         <div className="lp-proof-side">
-          <Facts rows={[['Push', 'Sync › GitHub…, a commit message, Push'], ['History', 'Every push is a commit you can go back to'], ['Host', 'you.github.io/talks/dark-matter-seminar/presentation.html']]} />
+          <Facts rows={k('facts')} />
         </div>
       </div>
-      <Links links={[['Export and GitHub', '#docs/tutorials/export-sharing']]} />
+      <Links words={k('links')} links={[['#docs/tutorials/export-sharing']]} />
     </>)
-    case 'ai': return (<>
-      <h3>Bring Claude or ChatGPT into the deck</h3>
-      <p className="lp-lede">Make a link for one presentation and add it to your AI chat app. The AI reads the slides, adds and changes them while you watch, and appears in the editor beside the people working on it. It can look at its slides to check them, and a version is saved before each session, so undoing a session takes one click.</p>
+    case 'collab': return (<>
+      <h3>{k('title')}</h3>
+      <p className="lp-lede">{k('lede')}</p>
       <div className="lp-proof">
-        <div className="lp-chat" aria-label="A conversation in an AI chat app">
-          <div className="you">Add a slide with an interactive JSXGraph plot of y = a sin(bx), with sliders for a and b.</div>
-          <div className="bot">Added slide 5, “A sine wave you can tune”, with the plot as an HTML element: a JSXGraph board with sliders for a and b. I looked at it, and the curve and the sliders fit.<small>add_slide · get_element_guide · add_element · render_slide</small></div>
-          <div className="you">Now mark where it crosses zero.</div>
+        <div className="lp-proof-side"><Facts rows={k('facts')} /></div>
+        <LandingShot name="collab" w={1190} h={770} alt={k('shotAlt')} caption={k('caption')} />
+      </div>
+      <Links words={k('links')} links={[['#docs/tutorials/editing-with-others'], ['#tutorials/collaborators']]} />
+    </>)
+    case 'live': return (<>
+      <h3>{k('title')}</h3>
+      <p className="lp-lede">{k('lede')}</p>
+      <div className="lp-proof">
+        <div className="lp-proof-side">
+          <Shot slug="live-polls" name="phones" alt={k('phonesAlt')} />
+          <Facts rows={k('facts')} />
+        </div>
+        <Shot slug="live-polls" name="votes" alt={k('shotAlt')} caption={k('caption')} />
+      </div>
+      <Links words={k('links')} links={[['#docs/tutorials/live-polls'], ['#tutorials/live-polls']]} />
+    </>)
+    case 'translate': return <TranslatePanel k={k} />
+    case 'ai': return (<>
+      <h3>{k('title')}</h3>
+      <p className="lp-lede">{k('lede')}</p>
+      <div className="lp-proof">
+        <div className="lp-chat" aria-label={k('chatLabel')}>
+          <div className="you">{k('you1')}</div>
+          <div className="bot">{k('bot1')}<small>add_slide · get_element_guide · add_element · render_slide</small></div>
+          <div className="you">{k('you2')}</div>
         </div>
         <figure className="lp-mock-editor">
-          <div className="lp-mock-top"><span>Editor · slide 5</span><span className="lp-avatars"><i className="me">JB</i><i className="ai" title="Claude (AI)">AI</i></span></div>
+          <div className="lp-mock-top"><span>{k('editorBar')}</span><span className="lp-avatars"><i className="me">JB</i><i className="ai" title={k('aiName')}>AI</i></span></div>
           <div className="lp-mock-canvas">
             <div className="lp-mock-slide">
-              <SlideFrame src="/examples/showcase-ai/deck" title="An interactive JSXGraph plot the AI made, a live Parallax deck" />
-              <div className="lp-mock-held"><span>Claude (AI)</span></div>
+              <SlideFrame src="/examples/showcase-ai/deck" title={k('deckTitle')} />
+              <div className="lp-mock-held"><span>{k('aiName')}</span></div>
             </div>
           </div>
-          <figcaption>Live: drag the sliders for a and b</figcaption>
+          <figcaption>{k('caption')}</figcaption>
         </figure>
       </div>
-      <Links links={[['AI collaborator links', '#docs/tutorials/ai-collaborators'], ['AI agents in Claude Code', '#docs/tutorials/ai-agents'], ['Works with Claude, ChatGPT and other apps that connect to MCP servers', null, true]]} />
+      <Links words={k('links')} links={[['#docs/tutorials/ai-collaborators'], ['#docs/tutorials/ai-agents'], [null, true]]} />
     </>)
     default: return null
   }
 }
 
 export default function FeatureShowcase({ feature, onFeature, guestEnabled }) {
+  const t = useT()
   const keyNav = (e, i) => {
     const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]
     let to = null
@@ -248,18 +354,18 @@ export default function FeatureShowcase({ feature, onFeature, guestEnabled }) {
   const current = FEATURES.find(f => f.key === feature) || FEATURES[0]
   return (
     <div className="lp-show">
-      <div className="lp-show-tabs" role="tablist" aria-label="Features" aria-orientation="vertical">
+      <div className="lp-show-tabs" role="tablist" aria-label={t('landing.showcase.tabs')} aria-orientation="vertical">
         {FEATURES.map((f, i) => (
           <button key={f.key} type="button" role="tab" id={`lp-tab-${f.key}`} aria-controls="lp-feature-panel" aria-selected={f.key === current.key}
             tabIndex={f.key === current.key ? 0 : -1} onKeyDown={e => keyNav(e, i)}
             onClick={() => { track('feature', { feature: f.key }); onFeature(f.key) }}>
-            <b>{f.name}{f.isNew && <span className="lp-new">New</span>}</b>
-            <small>{f.short}</small>
+            <b>{t(`landing.showcase.${f.key}.name`)}{f.isNew && <span className="lp-new">{t('landing.showcase.new')}</span>}</b>
+            <small>{t(`landing.showcase.${f.key}.short`)}</small>
           </button>
         ))}
       </div>
       <article className="lp-feature" role="tabpanel" id="lp-feature-panel" aria-labelledby={`lp-tab-${current.key}`} key={current.key}>
-        <div className="lp-label">{current.name}</div>
+        <div className="lp-label">{t(`landing.showcase.${current.key}.name`)}</div>
         <Panel feature={current.key} guestEnabled={guestEnabled} />
       </article>
     </div>

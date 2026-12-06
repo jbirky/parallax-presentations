@@ -1,0 +1,736 @@
+{
+  "_review": ["*"],
+  "easing": {
+    "smooth": "부드럽게",
+    "easeInOut": "가속 후 감속",
+    "easeOut": "감속",
+    "easeIn": "가속",
+    "steady": "일정하게",
+    "spring": "스프링"
+  },
+  "code": {
+    "plainText": "일반 텍스트",
+    "edit": "코드 편집",
+    "language": "언어"
+  },
+  "citation": {
+    "textPlaceholder": "예: Smith et al. (2023)",
+    "link": "링크(선택 사항)",
+    "title": "인용",
+    "cites": "인용: {title}",
+    "stopTitle": "본문에서 이름을 언급하지 않는 한 인용 중지",
+    "stop": "인용 중지",
+    "display": "표시",
+    "caption": "캡션 막대",
+    "side": "측면 참조",
+    "align": "맞춤"
+  },
+  "copy": {
+    "failed": "복사할 수 없습니다: {message}",
+    "as": "{format} 복사",
+    "truthTable": "진리표 복사",
+    "expression": "식 복사"
+  },
+  "font": {
+    "useGlobal": "↺ 전체 설정 사용({font})",
+    "defaultSans": "기본 산세리프",
+    "group": {
+      "sansSerif": "산세리프",
+      "rounded": "라운드",
+      "condensed": "좁은 글꼴",
+      "serif": "세리프",
+      "monospace": "고정폭",
+      "display": "디스플레이"
+    }
+  },
+  "element": {
+    "text": "텍스트 상자",
+    "textpath": "텍스트 경로",
+    "text3d": "3D 텍스트",
+    "kinetic": "키네틱 텍스트",
+    "image": "이미지",
+    "shape": "도형",
+    "table": "표",
+    "video": "동영상",
+    "audio": "오디오",
+    "model": "3D 모델",
+    "icon": "아이콘",
+    "callout": "설명선",
+    "drawing": "그리기",
+    "html": "HTML 임베드",
+    "d3": "D3 임베드",
+    "p5": "p5.js 스케치",
+    "code": "코드",
+    "latex": "LaTeX",
+    "markdown": "Markdown",
+    "equation": "대화형 수식",
+    "timeline": "타임라인",
+    "graph": "그래프",
+    "tikz": "TikZ 다이어그램",
+    "diagram": "다이어그램",
+    "feynman": "파인만 다이어그램",
+    "circuit": "회로도",
+    "logic": "논리 회로도",
+    "freebody": "자유 물체도",
+    "venn": "벤 다이어그램",
+    "timing": "타이밍 다이어그램",
+    "gantt": "간트 차트",
+    "chart": "차트",
+    "music": "악보",
+    "imageviewer": "이미지 뷰어",
+    "raydiagram": "광선 다이어그램",
+    "geometry": "기하 작도",
+    "molecule": "분자",
+    "periodic": "주기율표",
+    "harmonics": "구면 조화 함수",
+    "poll": "설문",
+    "graph3d": "3D 그래프",
+    "generic": "요소"
+  },
+  "uploadFailed": "업로드 실패: {message}",
+  "model": {
+    "wrongFile": "3D 모델은 STL 또는 GLB 파일이어야 합니다.",
+    "file": "모델 파일",
+    "replace": "↑ STL / GLB 파일 바꾸기",
+    "view": "보기",
+    "views": {
+      "iso": "등각",
+      "front": "정면",
+      "top": "위",
+      "right": "오른쪽"
+    },
+    "upAxis": "위쪽 축",
+    "upAxisTitle": "자동: STL은 Z, GLB는 Y",
+    "colorTitle": "자체 색이 없는 STL 파일용",
+    "color": "색상(STL)",
+    "background": "배경",
+    "transparent": "투명 배경",
+    "autoRotate": "자동 회전",
+    "edges": "모서리 표시",
+    "hint": "끌어서 돌리고, 스크롤로 확대/축소하고, 오른쪽 버튼으로 끌어 이동합니다. 캔버스에서 선택했을 때와 발표 중에 가능합니다."
+  },
+  "noSlide": "선택한 슬라이드 없음",
+  "preview": {
+    "title": "새 창에서 슬라이드 {n} 미리 보기",
+    "button": "슬라이드 {n} 미리 보기"
+  },
+  "math": {
+    "title": "인라인 수식",
+    "close": "수식 편집기 닫기",
+    "source": "LaTeX 소스",
+    "display": "디스플레이 모드(가운데 블록)",
+    "fontSize": "글꼴 크기(px)"
+  },
+  "tabs": {
+    "label": "속성",
+    "format": "서식",
+    "animate": "애니메이션",
+    "slide": "슬라이드"
+  },
+  "multi": {
+    "selected": {
+      "one": "요소 {count}개 선택됨",
+      "other": "요소 {count}개 선택됨"
+    },
+    "deleteAll": "모두 삭제"
+  },
+  "text": {
+    "lineHeight": "줄 높이",
+    "letterSpacing": "자간(px)",
+    "wordSpacing": "단어 간격(px)",
+    "fontSize": "글꼴 크기",
+    "fontFamily": "글꼴",
+    "weight": "굵기",
+    "style": "스타일",
+    "weights": {
+      "thin": "얇게",
+      "light": "가늘게",
+      "normal": "보통",
+      "medium": "중간",
+      "bold": "굵게",
+      "black": "가장 굵게",
+      "extraBold": "아주 굵게"
+    },
+    "styles": {
+      "normal": "보통",
+      "italic": "기울임꼴",
+      "oblique": "사체"
+    },
+    "align": "맞춤",
+    "textColor": "텍스트 색",
+    "textColorTitle": "텍스트 색"
+  },
+  "html": {
+    "editContent": "내용 편집…",
+    "editCode": "HTML / D3 코드 편집",
+    "formHint": "글자와 숫자는 양식으로 편집합니다. 요소를 두 번 클릭해 여세요",
+    "codeHint": "요소를 두 번 클릭하면 코드 편집기가 열립니다",
+    "stepsTitle": "스크립트가 parallax.onStep으로 받는 슬라이드 클릭 수",
+    "steps": "단계"
+  },
+  "steps": {
+    "firstStep": "첫 단계를 시작할 슬라이드 단계",
+    "firstView": "첫 보기를 시작할 슬라이드 단계",
+    "fadeEarlier": "이전 단계 흐리게",
+    "dimEarlier": "이전 단계 어둡게"
+  },
+  "p5": {
+    "edit": "p5.js 스케치 편집",
+    "hint": "요소를 두 번 클릭하면 스케치 편집기가 열립니다"
+  },
+  "diagram": {
+    "lines": "선",
+    "lineColor": "선 및 레이블 색",
+    "symbols": "기호",
+    "usSymbols": "미국식 기호",
+    "iecSymbols": "IEC 기호",
+    "colors": "색상",
+    "forDark": "어두운 슬라이드용",
+    "forLight": "밝은 슬라이드용",
+    "build": "단계별 표시",
+    "allAtOnce": "한꺼번에"
+  },
+  "feynman": {
+    "edit": "다이어그램 편집…",
+    "hint": "캔버스에 전체 다이어그램이 표시됩니다. 두 번 클릭해 편집하세요."
+  },
+  "circuit": {
+    "edit": "회로 편집…",
+    "flow": "전류 표시 및 전구 켜기",
+    "readings": "계기 값 표시",
+    "hint": "캔버스에는 최종 상태의 회로가 표시되며, 발표 중에 전류가 흐릅니다. 두 번 클릭해 편집하세요."
+  },
+  "logic": {
+    "edit": "논리 회로도 편집…",
+    "values": "신호에 따라 전선 색칠",
+    "table": "진리표 표시",
+    "hint": "캔버스에는 슬라이드 시작 시점의 회로도가 표시됩니다. 두 번 클릭해 편집하세요."
+  },
+  "freebody": {
+    "edit": "자유 물체도 편집…",
+    "values": "레이블에 값 표시",
+    "hint": "캔버스에 모든 힘이 표시됩니다. 두 번 클릭해 편집하세요."
+  },
+  "timing": {
+    "edit": "타이밍 다이어그램 편집…",
+    "hint": "캔버스에 모든 주기가 표시됩니다. 두 번 클릭해 편집하세요."
+  },
+  "gantt": {
+    "edit": "간트 차트 편집…",
+    "byTask": "단계마다 작업 하나",
+    "bySection": "단계마다 섹션 하나",
+    "hint": "캔버스에 모든 작업이 표시됩니다. 두 번 클릭해 편집하세요."
+  },
+  "chart": {
+    "edit": {
+      "bar": "막대형 차트 편집…",
+      "line": "꺾은선형 차트 편집…",
+      "waterfall": "폭포 차트 편집…",
+      "pie": "원형 차트 편집…"
+    },
+    "bySlice": "단계마다 조각 하나",
+    "byPoint": "단계마다 점 하나",
+    "byBar": "단계마다 막대 하나",
+    "byCategory": "단계마다 범주 하나",
+    "byLine": "단계마다 선 하나",
+    "bySeries": "단계마다 계열 하나",
+    "hint": "캔버스에 전체 차트가 표시됩니다. 두 번 클릭해 데이터를 편집하세요."
+  },
+  "music": {
+    "edit": "악보 편집…",
+    "noteNames": "음 이름",
+    "letters": "알파벳(C D E)",
+    "solfege": "계이름(도 레 미)",
+    "byMeasure": "단계마다 한 마디",
+    "byLine": "단계마다 한 줄",
+    "player": "발표 중 재생 버튼",
+    "hint": "캔버스에 전체 악보가 표시됩니다. 두 번 클릭해 편집하거나 재생하세요."
+  },
+  "viewer": {
+    "edit": "이미지 뷰어 편집…",
+    "mode": {
+      "zoom": "확대/축소",
+      "slider": "슬라이더",
+      "fade": "페이드",
+      "side": "나란히"
+    },
+    "hint": "{mode}. 캔버스에는 시작 위치가 표시됩니다. 두 번 클릭해 편집하세요.",
+    "hintSteps": {
+      "one": "{mode}, 단계별 보기 {count}개. 캔버스에는 시작 위치가 표시됩니다. 두 번 클릭해 편집하세요.",
+      "other": "{mode}, 단계별 보기 {count}개. 캔버스에는 시작 위치가 표시됩니다. 두 번 클릭해 편집하세요."
+    }
+  },
+  "ray": {
+    "edit": "광선 다이어그램 편집…",
+    "hint": "캔버스에 모든 광선이 표시됩니다. 두 번 클릭해 편집하세요."
+  },
+  "geometry": {
+    "edit": "기하 편집…",
+    "axes": "축",
+    "grid": "격자",
+    "hint": "캔버스에 전체 작도가 표시됩니다. 발표 중에는 누구나 파란색과 초록색 점을 끌 수 있으며, 슬라이드를 다시 보여 주면 저장된 상태로 돌아갑니다. 두 번 클릭해 편집하세요."
+  },
+  "venn": {
+    "edit": "벤 다이어그램 편집…",
+    "hint": "캔버스에 마지막 단계가 표시됩니다. 두 번 클릭해 편집하세요."
+  },
+  "tikz": {
+    "edit": "TikZ 다이어그램 편집"
+  },
+  "latex": {
+    "edit": "LaTeX / TikZ 편집",
+    "hint": "요소를 두 번 클릭하면 편집기가 열립니다"
+  },
+  "textpath": {
+    "content": "텍스트 내용",
+    "angle": "각도(°)",
+    "alignment": "맞춤",
+    "offset": "오프셋(%)",
+    "anchor": {
+      "start": "시작",
+      "middle": "가운데",
+      "end": "끝"
+    },
+    "pathShape": "경로 모양",
+    "shape": {
+      "line": "직선",
+      "arc": "호",
+      "circle": "원",
+      "wave": "물결"
+    },
+    "arcHint": "각도로 호의 범위를 조절합니다. 높이를 조정해 세로 공간을 맞추세요.",
+    "circleHint": "텍스트가 타원 경로를 따릅니다. 너비/높이로 타원을 조절합니다.",
+    "showPath": "경로 안내선 표시",
+    "pathPosition": "경로 위치",
+    "side": {
+      "base": "기준선",
+      "mid": "중간",
+      "cap": "윗선",
+      "below": "아래",
+      "leftEdge": "← 왼쪽",
+      "rightEdge": "오른쪽 →"
+    },
+    "edgeHint": "요소 높이를 조정해 경로 길이를 조절합니다. 텍스트는 가장자리를 따라 위 → 아래로 흐릅니다."
+  },
+  "text3d": {
+    "flat": "평면",
+    "extruded": "돌출",
+    "angle": "각도",
+    "preset": {
+      "front": "정면",
+      "turn-left": "왼쪽으로 회전",
+      "turn-right": "오른쪽으로 회전",
+      "lean-back": "뒤로 기울이기"
+    },
+    "dragHint": "또는 슬라이드의 텍스트를 두 번 클릭하고 끌어서 기울이세요",
+    "depth": "깊이",
+    "turn": "회전",
+    "lean": "기울기",
+    "perspective": "원근",
+    "perspectiveHint": "원근 값이 낮을수록 더 가깝고 극적으로 보입니다",
+    "face": "앞면",
+    "sides": "옆면",
+    "sideShade": "옆면 음영: {n}%"
+  },
+  "markdown": {
+    "content": "Markdown 내용"
+  },
+  "callout": {
+    "number": "번호",
+    "bgColor": "배경색"
+  },
+  "shape": {
+    "stroke": "윤곽선",
+    "fill": "채우기",
+    "transparentFill": "투명 채우기",
+    "transparentStroke": "투명 윤곽선",
+    "strokeWidth": "윤곽선 두께: {n}px",
+    "strokeStyle": "윤곽선 스타일",
+    "solid": "실선",
+    "dashed": "파선",
+    "dotted": "점선",
+    "centerX": "중심 X",
+    "centerY": "중심 Y",
+    "outerR": "바깥 반지름",
+    "innerR": "안쪽 반지름",
+    "label": "레이블 텍스트",
+    "labelPlaceholder": "도형 안의 텍스트",
+    "textSize": "텍스트 크기",
+    "reflow": "도형 경계에 맞춰 텍스트 흐름 조정"
+  },
+  "icon": {
+    "name": "아이콘: {name}"
+  },
+  "roundCorners": "모서리 둥글게: {n}px",
+  "image": {
+    "objectFit": "맞춤 방식",
+    "fit": {
+      "contain": "맞추기",
+      "cover": "채우기",
+      "fill": "늘이기",
+      "none": "없음"
+    },
+    "brightness": "밝기: {n}%",
+    "contrast": "대비: {n}%",
+    "grayscale": "회색조: {n}%",
+    "clickToExpand": "발표 모드에서 클릭하여 확대",
+    "popup": "팝업 텍스트(발표 모드)",
+    "popupPlaceholder": "클릭하면 이 텍스트 표시...",
+    "popupPosition": "위치",
+    "popupBelow": "아래",
+    "popupCenter": "가운데",
+    "popupSide": "옆",
+    "popupFontSize": "글꼴 크기"
+  },
+  "opacityPct": "불투명도: {n}%",
+  "cornerRadius": "모서리 반경: {n}px",
+  "paddingPx": "안쪽 여백(px)",
+  "timeline": {
+    "tickSpacing": "눈금 간격",
+    "day": "1일",
+    "month": "1개월",
+    "years": {
+      "one": "{count}년",
+      "other": "{count}년"
+    },
+    "start": "시작",
+    "startYear": "시작(연도)",
+    "end": "끝",
+    "endYear": "끝(연도)",
+    "line": "선",
+    "dots": "점",
+    "events": "사건",
+    "connector": "연결선 오프셋",
+    "removeEvent": "사건 제거",
+    "year": "연도",
+    "label": "레이블",
+    "description": "설명(선택 사항)",
+    "imageUrl": "이미지 URL(선택 사항)",
+    "details": "자세한 설명(펼치면 표시)",
+    "addEvent": "+ 사건 추가"
+  },
+  "media": {
+    "sourceUrl": "소스 URL",
+    "uploading": "업로드 중…",
+    "controls": "컨트롤 표시",
+    "autoplay": "자동 재생",
+    "loop": "반복",
+    "muted": "음소거"
+  },
+  "video": {
+    "urlPlaceholder": "동영상 URL 또는 아래에서 업로드",
+    "upload": "↑ MP4 / 동영상 파일 업로드",
+    "poster": "포스터 이미지 URL",
+    "posterPlaceholder": "썸네일 URL(선택 사항)",
+    "startTime": "시작 시간(s)",
+    "endTime": "종료 시간(s)",
+    "endPlaceholder": "끝",
+    "speed": "재생 속도"
+  },
+  "graph": {
+    "edit": "그래프 편집…",
+    "sliders": "슬라이드에 슬라이더 표시",
+    "lockView": "이동 및 확대/축소 잠금",
+    "hint": "발표 중: 끌어서 이동하고, 스크롤로 확대/축소하고, 곡선에 포인터를 올려 값을 읽으세요."
+  },
+  "equation": {
+    "edit": "수식 편집…",
+    "labels": "레이블",
+    "labelStyle": "레이블 스타일",
+    "callout": "설명선",
+    "brace": "중괄호",
+    "sentence": "문장",
+    "whenPresenting": "발표할 때",
+    "steps": "단계마다 항 하나",
+    "hover": "포인터 아래의 항",
+    "both": "둘 다",
+    "firstTerm": "첫 항을 표시할 단계",
+    "hint": "캔버스에 모든 항이 레이블과 함께 표시됩니다. 두 번 클릭해 항을 편집하세요."
+  },
+  "audio": {
+    "urlPlaceholder": "오디오 URL"
+  },
+  "table": {
+    "addRow": "+ 행",
+    "removeRow": "- 행",
+    "addCol": "+ 열",
+    "removeCol": "- 열",
+    "headerRow": "머리글 행",
+    "headerBg": "머리글 배경",
+    "border": "테두리",
+    "editCells": "셀 편집"
+  },
+  "drawing": {
+    "title": "그리기",
+    "smooth": "자동 매끄럽게",
+    "strokes": {
+      "one": "획 {count}개",
+      "other": "획 {count}개"
+    },
+    "clear": "모든 획 지우기"
+  },
+  "plugin": {
+    "version": "버전 {version}",
+    "page": "플러그인 페이지",
+    "unavailable": "이 버전은 더 이상 제공되지 않습니다.",
+    "use": "이 프레젠테이션에 {version} 사용",
+    "update": "이 프레젠테이션을 {version}(으)로 업데이트"
+  },
+  "box": {
+    "title": "상자",
+    "fit": "맞춤",
+    "fixed": "고정 크기",
+    "shrink": "텍스트 축소",
+    "grow": "상자 확장",
+    "autoTitle": "텍스트에 맞춰 상자가 커집니다",
+    "shrinkTitle": "상자에 맞춰 텍스트가 작아집니다",
+    "fixedTitle": "상자와 텍스트 크기가 유지됩니다",
+    "shadow": "그림자",
+    "blur": "흐림"
+  },
+  "arrange": {
+    "title": "정렬",
+    "rot": "회전",
+    "rotTitle": "회전 각도(도)",
+    "w": "W",
+    "h": "H",
+    "lock": "요소 잠금",
+    "anchorTitle": "격자와 안내선에 맞춰지는 요소의 기준점",
+    "anchor": "기준점",
+    "anchors": {
+      "ul": "왼쪽 위",
+      "uc": "가운데 위",
+      "ur": "오른쪽 위",
+      "ml": "왼쪽 중간",
+      "mc": "가운데",
+      "mr": "오른쪽 중간",
+      "ll": "왼쪽 아래",
+      "lc": "가운데 아래",
+      "lr": "오른쪽 아래"
+    },
+    "pin": "스크롤 중 고정",
+    "pinHint": "슬라이드의 나머지가 스크롤되어도 화면에 남아 있으므로 첫 화면 안에 놓입니다.",
+    "forward": "↑ 앞으로",
+    "backward": "↓ 뒤로"
+  },
+  "slide": {
+    "heading": "슬라이드 {n}",
+    "selectHint": "서식을 지정하려면 슬라이드에서 항목을 선택하세요.",
+    "background": "배경"
+  },
+  "animation": {
+    "entry": "나타내기 애니메이션(슬라이드가 열릴 때)",
+    "group": {
+      "fade": "페이드",
+      "zoom": "확대/축소",
+      "slide": "밀기",
+      "flip": "뒤집기",
+      "zoomScale": "확대/축소 / 크기",
+      "highlight": "강조",
+      "other": "기타"
+    },
+    "fadeIn": "페이드 인",
+    "fadeOut": "페이드 아웃",
+    "fadeUp": "위로 페이드",
+    "fadeDown": "아래로 페이드",
+    "fadeLeft": "왼쪽으로 페이드",
+    "fadeRight": "오른쪽으로 페이드",
+    "zoomIn": "줌 인",
+    "zoomOut": "줌 아웃",
+    "slideUp": "위로 밀기",
+    "slideDown": "아래로 밀기",
+    "slideLeft": "왼쪽으로 밀기",
+    "slideRight": "오른쪽으로 밀기",
+    "flipX": "X축 뒤집기",
+    "flipY": "Y축 뒤집기",
+    "flipUp": "위로 뒤집기",
+    "flipDown": "아래로 뒤집기",
+    "grow": "확대",
+    "shrink": "축소",
+    "highlightRed": "빨간색 강조",
+    "highlightGreen": "초록색 강조",
+    "highlightBlue": "파란색 강조",
+    "currentRed": "현재 항목 빨간색",
+    "currentGreen": "현재 항목 초록색",
+    "currentBlue": "현재 항목 파란색",
+    "strike": "취소선",
+    "semiFadeOut": "반투명하게",
+    "delay": "지연(ms)",
+    "duration": "재생 시간(ms)",
+    "appearOnClick": "클릭하면 나타나기",
+    "order": "순서",
+    "animation": "애니메이션",
+    "selectHint": "애니메이션을 적용하려면 슬라이드에서 항목을 선택하세요. 슬라이드 자체의 전환은 아래에 있습니다."
+  },
+  "interactions": {
+    "group": "그룹: {name}",
+    "toggle": "전환",
+    "targets": "{name}이(가) 표시하거나 숨기는 항목",
+    "selectIt": "선택",
+    "this": "{name}(이 항목)",
+    "hiddenAtStart": "처음에 숨김",
+    "onName": "{label}: {name} 시",
+    "stateOnName": "{label}: {name} 시 상태",
+    "clickName": "이름을 클릭하면 선택됩니다.",
+    "empty": "이 슬라이드에는 아직 다른 항목이 없습니다.",
+    "title": "상호 작용",
+    "ownClicks": "이 요소는 자체적으로 클릭과 호버를 받지만, 다른 항목을 클릭하거나 호버해서 표시하거나 숨길 수는 있습니다.",
+    "onClick": "클릭 시",
+    "imageClick": "이 이미지는 클릭하면 확대되거나 팝업 텍스트를 표시합니다. 다른 클릭 동작을 지정하려면 위에서 해당 옵션을 끄세요.",
+    "nothing": "없음",
+    "goToSlide": "슬라이드로 이동",
+    "nextSlide": "다음 슬라이드",
+    "prevSlide": "이전 슬라이드",
+    "visibility": "요소 표시, 숨기기 또는 변경",
+    "url": "웹 페이지 열기",
+    "slideToGo": "이동할 슬라이드",
+    "slideDeleted": "슬라이드가 삭제됨",
+    "chooseSlide": "슬라이드 선택",
+    "nameClick": "클릭",
+    "nameHover": "호버",
+    "webAddress": "웹 주소",
+    "urlHint": "https://, http://, mailto: 주소를 엽니다.",
+    "newTab": "새 탭에서 열기",
+    "hoverStyle": "호버 스타일",
+    "brighten": "밝게",
+    "lift": "들어 올리기",
+    "grow": "확대",
+    "onHover": "호버 시",
+    "hoverHint": "포인터가 이 요소와 표시된 항목에서 벗어나면 원래대로 돌아갑니다. 터치스크린에서는 탭으로 켜고 끕니다.",
+    "hoverHintClick": "포인터가 이 요소와 표시된 항목에서 벗어나면 원래대로 돌아갑니다. 터치스크린에서는 탭으로 켜고 끕니다(클릭 동작이 있으면 제외).",
+    "startHidden": "클릭이나 호버로 표시될 때까지 숨김",
+    "notShown": "아직 이 슬라이드에서 이 항목을 표시하는 것이 없습니다.",
+    "wholeGroup": "그룹 전체에 적용됩니다.",
+    "works": "발표 중, 내보낸 HTML, 공유 링크에서 작동합니다."
+  },
+  "states": {
+    "title": "상태",
+    "toggle": "{name} 전환",
+    "unnamed": "상태",
+    "next": "다음 상태",
+    "deleted": "상태가 삭제됨",
+    "addTitle": "상태를 추가하고 그 상태에서 요소의 모습을 기록",
+    "add": "+ 상태",
+    "recording": "기록 중: 요소를 이동, 크기 조정, 회전하거나 색을 바꾸면 이 상태가 변경됩니다. 기본값 또는 Esc로 중지합니다.",
+    "recordingShape": "기록 중: 요소를 이동, 크기 조정, 회전하거나 색이나 모양을 바꾸면 이 상태가 변경됩니다. 기본값 또는 Esc로 중지합니다.",
+    "name": "상태 이름",
+    "takes": "소요 시간",
+    "durationLabel": "재생 시간(밀리초)",
+    "easing": "가감속",
+    "flipAcross": "가로로 뒤집기",
+    "flipOver": "세로로 뒤집기",
+    "scale": "배율",
+    "shape": "모양",
+    "shapeLabel": "이 상태의 모양",
+    "opacityLabel": "이 상태의 불투명도",
+    "inFront": "모든 항목 앞에",
+    "clear": "변경 사항 지우기",
+    "delete": "상태 삭제",
+    "chooseHint": "상태를 선택해 그 상태에서 요소의 모습을 기록하세요. 클릭이나 호버로 상태가 바뀝니다(클릭 시, 호버 시 참고).",
+    "startsAs": "시작 상태",
+    "atStep": "단계",
+    "step": "{step}단계",
+    "stateAtStep": "{step}단계의 상태",
+    "removeStepTitle": "이 단계 제거",
+    "removeStep": "{step}단계 제거",
+    "addStepTitle": "→ 키나 클리커로 슬라이드 단계가 진행될 때 상태 변경",
+    "addStep": "+ 단계",
+    "stepsHint": "단계는 슬라이드의 다른 단계별 항목과 함께 셉니다. 1단계는 → 키나 클리커를 처음 누를 때입니다. 뒤로 가면 취소됩니다.",
+    "backface": "뒤집혀 있는 동안 보이지 않음(플립 카드용)",
+    "zoomTitle": "확대 상태와 이를 전환하는 클릭 동작 추가",
+    "zoom": "클릭하면 확대"
+  },
+  "transition": {
+    "title": "전환",
+    "autoAnimate": "이전 슬라이드에서 자동 애니메이션",
+    "autoAnimateHint": "인접한 슬라이드에서 ID가 같은 요소는 위치 사이를 모핑합니다. 슬라이드를 복제하고 요소를 재배치한 뒤 이 옵션을 켜면 모핑 전환을 볼 수 있습니다.",
+    "durationS": "재생 시간(s)",
+    "easing": {
+      "ease": "기본",
+      "easeIn": "가속",
+      "easeOut": "감속",
+      "easeInOut": "가속 후 감속",
+      "linear": "일정하게"
+    },
+    "slideTransition": "슬라이드 전환",
+    "type": {
+      "fade": "페이드",
+      "slide": "밀어내기",
+      "convex": "볼록",
+      "concave": "오목",
+      "zoom": "확대/축소",
+      "differentialRotation": "차등 회전"
+    },
+    "speed": "속도",
+    "fast": "빠르게",
+    "slow": "느리게"
+  },
+  "footer": {
+    "title": "바닥글",
+    "show": "이 슬라이드에 바닥글 표시",
+    "pageNumber": "이 슬라이드에 페이지 번호 표시",
+    "sectionPlaceholder": "구역 이름(바닥글에 표시)",
+    "activeSection": "현재 구역",
+    "noSections": "정의된 구역이 없습니다. 아래 바닥글 스타일에서 추가하세요.",
+    "section": "구역 {n}"
+  },
+  "advanced": {
+    "title": "고급",
+    "hint": "슬라이드 그룹, 스크롤, 발표 격자, 레이아웃 격자, 축선."
+  },
+  "slideGroup": {
+    "title": "슬라이드 그룹",
+    "position": "그룹의 슬라이드 {n}/{total}(슬라이드 {total}장이 페이지 번호를 공유)",
+    "remove": "그룹에서 제거",
+    "ungroupAll": "모두 그룹 해제",
+    "hint": "인접한 슬라이드와 묶어 같은 페이지 번호를 공유합니다.",
+    "withPrev": "이전과 묶기",
+    "withNext": "다음과 묶기"
+  },
+  "scroll": {
+    "title": "스크롤",
+    "scroll": "스크롤",
+    "down": "↓ 아래로",
+    "sideways": "→ 옆으로",
+    "canvasWidth": "캔버스 너비",
+    "canvasHeight": "캔버스 높이",
+    "widthPx": "너비(px)",
+    "heightPx": "높이(px)",
+    "screens": "화면",
+    "hintDown": "발표할 때는 한 번에 한 화면씩 표시됩니다. 마우스 휠, 트랙패드, 손가락으로 아래로 스크롤하세요. 화살표 키는 평소처럼 슬라이드를 바꿉니다. PDF와 PowerPoint로 내보내면 화면마다 한 페이지가 됩니다.",
+    "hintAcross": "발표할 때는 한 번에 한 화면씩 표시됩니다. 마우스 휠, 트랙패드, 손가락으로 옆으로 스크롤하세요. 화살표 키는 평소처럼 슬라이드를 바꿉니다. PDF와 PowerPoint로 내보내면 화면마다 한 페이지가 됩니다.",
+    "hintOff": "발표 중에 이 슬라이드를 스크롤하려면 캔버스를 화면보다 높거나 넓게 만드세요.",
+    "offCanvas": {
+      "one": "요소 {count}개가 캔버스 밖에 있어 표시되지 않습니다.",
+      "other": "요소 {count}개가 캔버스 밖에 있어 표시되지 않습니다."
+    }
+  },
+  "presentGrid": {
+    "title": "발표 격자",
+    "defaultOn": "기본값: 격자 켬(상단 막대에서 제어)",
+    "defaultOff": "기본값: 격자 끔(상단 막대에서 제어)"
+  },
+  "layoutGrid": {
+    "title": "레이아웃 격자",
+    "show": "레이아웃 격자 표시",
+    "columns": "열",
+    "rows": "행",
+    "gutter": "간격(px)",
+    "marginX": "여백 X(px)",
+    "marginY": "여백 Y(px)",
+    "snap": "열/행에 맞추기",
+    "presets": "사전 설정"
+  },
+  "axisLines": {
+    "title": "축선",
+    "vertical": "세로",
+    "horizontal": "가로",
+    "snap": "맞추기",
+    "remove": "축선 제거",
+    "add": "+ 축선 추가"
+  },
+  "customCss": {
+    "title": "사용자 지정 CSS",
+    "hint": "이 템플릿으로 만든 프레젠테이션의 모든 슬라이드에 발표하거나 내보낼 때 적용되는 CSS입니다."
+  }
+}

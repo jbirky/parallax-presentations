@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // How an uploaded file is served from this site. Its type comes from its
 // extension, never from the uploader: a browser's multipart Content-Type is

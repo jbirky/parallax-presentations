@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The Gantt chart editor. On the left, the tasks in Mermaid's gantt syntax,
 // with what's wrong under it and a summary of the syntax below that; in the
@@ -12,6 +12,7 @@ import { X } from 'lucide-react'
 import { GANTT_TEMPLATES, ganttSvg, ganttModel, layoutGantt, ganttMermaid } from '../utils/ganttChart'
 import { DIAGRAM_CSS, applyDiagramStep } from '../utils/diagramCore'
 import { safeSvg } from '../utils/safeHtml'
+import { useT, Trans } from '../i18n'
 
 const inputStyle = {
   padding: '5px 7px', background: 'var(--bg-hover, #252530)', border: '1px solid var(--border, #333)', borderRadius: 4,
@@ -28,17 +29,17 @@ const WARN = '#f5a524'
 
 // The syntax, briefly
 const SYNTAX = [
-  ['section Name', 'Starts a group of tasks'],
-  ['Task : 2027-01-04, 3w', 'A start and a duration (d, w, mo, y)'],
-  ['Task : a1, 2027-01-04, 2027-02-01', 'An id, a start and an end'],
-  ['Task : after a1, 2w', 'Starts when a1 ends (an arrow joins them)'],
-  ['Task : 2w', 'Starts when the task above ends'],
-  ['done, active, crit', 'Tags before the rest: finished, under way, critical'],
-  ['milestone, m1, after a1, 0d', 'A diamond'],
-  ['…, 40%', 'Progress, at the end'],
-  ['today 2027-03-15', 'A marker line (or marker date Label)'],
-  ['dateFormat number', 'Plain units: Task : 0, 6 (from 0, for 6)'],
-  ['units Month · group 12 Year', 'Names the units and groups them'],
+  ['section Name', 'section'],
+  ['Task : 2027-01-04, 3w', 'duration'],
+  ['Task : a1, 2027-01-04, 2027-02-01', 'startEnd'],
+  ['Task : after a1, 2w', 'after'],
+  ['Task : 2w', 'afterAbove'],
+  ['done, active, crit', 'tags'],
+  ['milestone, m1, after a1, 0d', 'milestone'],
+  ['…, 40%', 'progress'],
+  ['today 2027-03-15', 'marker'],
+  ['dateFormat number', 'number'],
+  ['units Month · group 12 Year', 'units'],
 ]
 
 function Segmented({ value, onChange, options, label }) {
@@ -55,6 +56,7 @@ function Segmented({ value, onChange, options, label }) {
 }
 
 export default function GanttEditorModal({ initial, slideBg, isNew, onSave, onClose }) {
+  const t = useT()
   const [d, setD] = useState(() => ganttModel(initial))
   const [shown, setShown] = useState(d) // what's drawn: the source a moment after typing stops
   const [preview, setPreview] = useState(null) // { step, animate, n }
@@ -65,8 +67,8 @@ export default function GanttEditorModal({ initial, slideBg, isNew, onSave, onCl
   useEffect(() => { dialogRef.current?.focus() }, [])
   useEffect(() => {
     if (d.source === shown.source) { setShown(d); return }
-    const t = setTimeout(() => setShown(d), 180)
-    return () => clearTimeout(t)
+    const timer = setTimeout(() => setShown(d), 180)
+    return () => clearTimeout(timer)
   }, [d]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const edit = changes => setD(prev => ({ ...prev, ...changes }))
@@ -98,63 +100,64 @@ export default function GanttEditorModal({ initial, slideBg, isNew, onSave, onCl
 
   const save = () => { if (!layoutGantt(d).error) onSave(ganttModel(d)) }
   const cancel = () => {
-    if (JSON.stringify(d) !== startJson.current && !confirm('Discard your changes to this chart?')) return
+    if (JSON.stringify(d) !== startJson.current && !confirm(t('graphs.gantt.discard'))) return
     onClose()
   }
   const loadTemplate = key => {
-    const t = GANTT_TEMPLATES.find(x => x.key === key)
-    if (!t) return
-    if (d.source.trim() && d.source !== t.source && JSON.stringify(d) !== startJson.current && !confirm('Replace this chart with the template?')) return
-    setD(prev => ({ ...prev, source: t.source }))
-    setShown(prev => ({ ...prev, source: t.source }))
+    const tpl = GANTT_TEMPLATES.find(x => x.key === key)
+    if (!tpl) return
+    if (d.source.trim() && d.source !== tpl.source && JSON.stringify(d) !== startJson.current && !confirm(t('graphs.gantt.replaceTemplate'))) return
+    setD(prev => ({ ...prev, source: tpl.source }))
+    setShown(prev => ({ ...prev, source: tpl.source }))
   }
   const copy = async (text, what) => {
     try { await navigator.clipboard.writeText(text); setCopied(what); setTimeout(() => setCopied(''), 1500) }
-    catch (e) { alert('Couldn’t copy: ' + e.message) }
+    catch (e) { alert(t('graphs.gantt.copyFailed', { message: e.message })) }
   }
 
   const tasks = err ? 0 : layout.p.tasks.length
+  const sections = err ? 0 : layout.p.sections.filter(s => s.name).length
   const hint = preview
-    ? '→ or Space goes to the next step, ← goes back, Esc returns to editing.'
-    : err ? '' : `${tasks} ${tasks === 1 ? 'task' : 'tasks'}${layout.p.sections.filter(s => s.name).length ? ` in ${layout.p.sections.filter(s => s.name).length} sections` : ''}. Mermaid’s gantt syntax: a chart from Markdown pastes in as it is.`
+    ? t('graphs.gantt.previewHint')
+    : err ? '' : (sections ? t('graphs.gantt.summarySections', { count: tasks, sections }) : t('graphs.gantt.summary', { count: tasks }))
 
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 10000, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <style>{DIAGRAM_CSS}</style>
-      <div ref={dialogRef} role="dialog" aria-label="Gantt chart" tabIndex={-1} onKeyDown={onKeyDown}
+      <div ref={dialogRef} role="dialog" aria-label={t('graphs.gantt.title')} tabIndex={-1} onKeyDown={onKeyDown}
         style={{ background: 'var(--bg-card, #1e1e2e)', borderRadius: 12, width: 'min(1360px, 96vw)', height: 'min(860px, 94vh)', display: 'flex', flexDirection: 'column', border: '1px solid var(--border, #333)', overflow: 'hidden', outline: 'none' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '10px 16px', borderBottom: '1px solid var(--border, #333)', flexWrap: 'wrap' }}>
-          <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>Gantt chart</span>
+          <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary, #fff)' }}>{t('graphs.gantt.title')}</span>
           <span role="status" style={{ ...smallLabel, fontSize: 12, flex: '1 1 260px', minWidth: 0 }}>{hint}</span>
           <div style={row}>
-            <select aria-label="Start from a template" value="" disabled={!!preview} onChange={e => loadTemplate(e.target.value)} style={{ ...inputStyle, width: 'auto' }}>
-              <option value="" disabled>Start from…</option>
-              {GANTT_TEMPLATES.map(t => <option key={t.key} value={t.key}>{t.name}</option>)}
+            <select aria-label={t('graphs.gantt.templateLabel')} value="" disabled={!!preview} onChange={e => loadTemplate(e.target.value)} style={{ ...inputStyle, width: 'auto' }}>
+              <option value="" disabled>{t('graphs.gantt.startFrom')}</option>
+              {GANTT_TEMPLATES.map(tpl => <option key={tpl.key} value={tpl.key}>{tpl.name}</option>)}
             </select>
             {preview
-              ? <button className="btn btn-primary" style={smallButton} onClick={() => setPreview(null)}>Back to editing</button>
-              : <button className="btn btn-primary" style={smallButton} onClick={() => setPreview({ step: 0, animate: false, n: 0 })} disabled={!!err}>Preview build</button>}
+              ? <button className="btn btn-primary" style={smallButton} onClick={() => setPreview(null)}>{t('graphs.gantt.backToEditing')}</button>
+              : <button className="btn btn-primary" style={smallButton} onClick={() => setPreview({ step: 0, animate: false, n: 0 })} disabled={!!err}>{t('graphs.gantt.previewBuild')}</button>}
           </div>
-          <a href="/#docs/tutorials/gantt-charts" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>How to use</a>
-          <button onClick={cancel} aria-label="Close" style={iconButton}><X size={18} /></button>
+          <a href="/#docs/tutorials/gantt-charts" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'var(--text-muted, #888)' }}>{t('graphs.gantt.howTo')}</a>
+          <button onClick={cancel} aria-label={t('common.close')} style={iconButton}><X size={18} /></button>
         </div>
 
         <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
           {/* The source */}
           <div style={{ width: 'min(430px, 36%)', flex: 'none', borderRight: '1px solid var(--border, #333)', display: 'flex', flexDirection: 'column', minHeight: 0, opacity: preview ? 0.5 : 1 }}>
-            <textarea value={d.source} disabled={!!preview} spellCheck={false} autoCapitalize="off" autoComplete="off" aria-label="Tasks" aria-invalid={!!err}
+            <textarea value={d.source} disabled={!!preview} spellCheck={false} autoCapitalize="off" autoComplete="off" aria-label={t('graphs.gantt.tasks')} aria-invalid={!!err}
               onChange={e => edit({ source: e.target.value })}
               onKeyDown={e => {
-                if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); const t = e.target, a = t.selectionStart; t.setRangeText('  ', a, t.selectionEnd, 'end'); edit({ source: t.value }) }
+                if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); const el = e.target, a = el.selectionStart; el.setRangeText('  ', a, el.selectionEnd, 'end'); edit({ source: el.value }) }
               }}
               style={{ flex: 1, minHeight: 0, resize: 'none', border: 'none', outline: 'none', padding: '12px 14px', background: 'var(--bg-card, #1e1e2e)', color: 'var(--text-primary, #fff)', fontFamily: mono, fontSize: 12.5, lineHeight: 1.55, whiteSpace: 'pre', overflow: 'auto', tabSize: 2 }} />
             {err && <div role="alert" style={{ padding: '8px 12px', borderTop: '1px solid rgba(245,165,36,0.5)', color: WARN, fontSize: 12, lineHeight: 1.45 }}>{err}</div>}
             <details style={{ borderTop: '1px solid var(--border, #333)', padding: '8px 12px', fontSize: 12, color: 'var(--text-secondary, #ccc)' }}>
-              <summary style={{ cursor: 'pointer', ...sectionTitle }}>Syntax</summary>
+              <summary style={{ cursor: 'pointer', ...sectionTitle }}>{t('graphs.gantt.syntax')}</summary>
               <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '4px 10px', marginTop: 8 }}>
-                {SYNTAX.map(([k, t]) => [<code key={k + 'k'} style={{ fontFamily: mono, color: 'var(--text-primary, #fff)', whiteSpace: 'nowrap' }}>{k}</code>, <span key={k + 't'}>{t}</span>])}
+                {SYNTAX.map(([k, id]) => [<code key={k + 'k'} style={{ fontFamily: mono, color: 'var(--text-primary, #fff)', whiteSpace: 'nowrap' }}>{k}</code>, <span key={k + 't'}>{t(`graphs.gantt.syntaxRows.${id}`)}</span>])}
               </div>
-              <p style={{ margin: '8px 0 0', lineHeight: 1.45 }}>Ends that are dates are exclusive, as in Mermaid; write <code style={{ fontFamily: mono }}>inclusiveEndDates</code> to count the last day. <code style={{ fontFamily: mono }}>title</code> puts a title on top.</p>
+              <p style={{ margin: '8px 0 0', lineHeight: 1.45 }}><Trans k="graphs.gantt.syntaxNote" vars={{ inclusive: 'inclusiveEndDates', title: 'title' }} components={{ c: <code style={{ fontFamily: mono }} />, d: <code style={{ fontFamily: mono }} /> }} /></p>
             </details>
           </div>
 
@@ -167,10 +170,10 @@ export default function GanttEditorModal({ initial, slideBg, isNew, onSave, onCl
             </div>
             {preview && (
               <div style={{ ...row, fontSize: 12.5, color: 'var(--text-secondary, #ccc)' }}>
-                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(-1)} disabled={preview.step <= 0} aria-label="Previous step">◀</button>
-                <span style={{ minWidth: 92, textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>Step {preview.step} of {steps}</span>
-                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(1)} disabled={preview.step >= steps} aria-label="Next step">▶</button>
-                {!steps && <span style={smallLabel}>Everything appears at once. Choose how it builds on the right.</span>}
+                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(-1)} disabled={preview.step <= 0} aria-label={t('graphs.gantt.previousStep')}>◀</button>
+                <span style={{ minWidth: 92, textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>{t('graphs.gantt.stepOf', { step: preview.step, steps })}</span>
+                <button className="btn btn-secondary" style={smallButton} onClick={() => goStep(1)} disabled={preview.step >= steps} aria-label={t('graphs.gantt.nextStep')}>▶</button>
+                {!steps && <span style={smallLabel}>{t('graphs.gantt.allAtOnceHint')}</span>}
               </div>
             )}
           </div>
@@ -178,48 +181,48 @@ export default function GanttEditorModal({ initial, slideBg, isNew, onSave, onCl
           {/* Settings */}
           <div style={{ width: 290, flex: 'none', borderLeft: '1px solid var(--border, #333)', overflowY: 'auto', padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 18, fontSize: 12, color: 'var(--text-secondary, #ccc)', opacity: preview ? 0.5 : 1, pointerEvents: preview ? 'none' : undefined }}>
             <section style={section}>
-              <div style={sectionTitle}>Colors</div>
-              <Segmented label="Colors" value={d.theme} onChange={v => edit({ theme: v })} options={[['dark', 'For a dark slide'], ['light', 'For a light slide']]} />
-              <span style={smallLabel}>Each section has a color; critical tasks are red.</span>
+              <div style={sectionTitle}>{t('graphs.gantt.colors')}</div>
+              <Segmented label={t('graphs.gantt.colors')} value={d.theme} onChange={v => edit({ theme: v })} options={[['dark', t('graphs.gantt.forDark')], ['light', t('graphs.gantt.forLight')]]} />
+              <span style={smallLabel}>{t('graphs.gantt.colorsHint')}</span>
             </section>
 
             <section style={section}>
-              <div style={sectionTitle}>Task names</div>
-              <Segmented label="Task names" value={d.labels} onChange={v => edit({ labels: v })} options={[['left', 'In a column'], ['bar', 'On the bars']]} />
-              <span style={smallLabel}>{d.labels === 'left' ? 'A column of names at the left, a row each.' : 'Inside a bar when it fits, else just after it.'}</span>
+              <div style={sectionTitle}>{t('graphs.gantt.taskNames')}</div>
+              <Segmented label={t('graphs.gantt.taskNames')} value={d.labels} onChange={v => edit({ labels: v })} options={[['left', t('graphs.gantt.inColumn')], ['bar', t('graphs.gantt.onBars')]]} />
+              <span style={smallLabel}>{d.labels === 'left' ? t('graphs.gantt.inColumnHint') : t('graphs.gantt.onBarsHint')}</span>
               <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
-                <input type="checkbox" checked={d.arrows} onChange={e => edit({ arrows: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Arrows from each task to those after it
+                <input type="checkbox" checked={d.arrows} onChange={e => edit({ arrows: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {t('graphs.gantt.arrows')}
               </label>
             </section>
 
             <section style={section}>
-              <div style={sectionTitle}>Steps</div>
-              <Segmented label="Build" value={d.reveal} onChange={v => edit({ reveal: v })} options={[['none', 'All at once'], ['task', 'By task'], ['section', 'By section']]} />
+              <div style={sectionTitle}>{t('graphs.gantt.steps')}</div>
+              <Segmented label={t('graphs.gantt.build')} value={d.reveal} onChange={v => edit({ reveal: v })} options={[['none', t('graphs.gantt.allAtOnce')], ['task', t('graphs.gantt.byTask')], ['section', t('graphs.gantt.bySection')]]} />
               <span style={smallLabel}>
-                {d.reveal === 'none' ? 'The whole chart shows when the slide opens.'
-                  : `${steps} ${steps === 1 ? 'step' : 'steps'}: each ${d.reveal === 'task' ? 'task' : 'section'}’s bars grow in at a click, in the order they’re written.`}
+                {d.reveal === 'none' ? t('graphs.gantt.allAtOnceDesc')
+                  : t(d.reveal === 'task' ? 'graphs.gantt.byTaskDesc' : 'graphs.gantt.bySectionDesc', { count: steps })}
               </span>
               {d.reveal !== 'none' && (
                 <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
-                  <input type="checkbox" checked={d.dimPast} onChange={e => edit({ dimPast: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> Fade the earlier steps
+                  <input type="checkbox" checked={d.dimPast} onChange={e => edit({ dimPast: e.target.checked })} style={{ accentColor: 'var(--accent)' }} /> {t('graphs.gantt.fadePast')}
                 </label>
               )}
             </section>
 
             <section style={section}>
-              <div style={sectionTitle}>Copy</div>
+              <div style={sectionTitle}>{t('common.copy')}</div>
               <div style={row}>
-                <button className="btn btn-secondary" style={smallButton} onClick={() => copy(ganttMermaid(d.source), 'mermaid')}>{copied === 'mermaid' ? 'Copied' : 'Mermaid'}</button>
-                <button className="btn btn-secondary" style={smallButton} disabled={!!err} onClick={() => copy(ganttSvg({ ...d, id: 'copy' }, { standalone: true }), 'svg')}>{copied === 'svg' ? 'Copied' : 'SVG'}</button>
+                <button className="btn btn-secondary" style={smallButton} onClick={() => copy(ganttMermaid(d.source), 'mermaid')}>{copied === 'mermaid' ? t('common.copied') : 'Mermaid'}</button>
+                <button className="btn btn-secondary" style={smallButton} disabled={!!err} onClick={() => copy(ganttSvg({ ...d, id: 'copy' }, { standalone: true }), 'svg')}>{copied === 'svg' ? t('common.copied') : 'SVG'}</button>
               </div>
-              <span style={smallLabel}>For a Mermaid block in Markdown (GitHub, Obsidian), without the markers, progress and units Mermaid doesn’t read.</span>
+              <span style={smallLabel}>{t('graphs.gantt.copyHint')}</span>
             </section>
           </div>
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, padding: '10px 16px', borderTop: '1px solid var(--border, #333)' }}>
-          <button className="btn btn-secondary" onClick={cancel}>Cancel</button>
-          <button className="btn btn-primary" onClick={save} disabled={!!err}>{isNew ? 'Insert' : 'Save'}</button>
+          <button className="btn btn-secondary" onClick={cancel}>{t('common.cancel')}</button>
+          <button className="btn btn-primary" onClick={save} disabled={!!err}>{isNew ? t('common.insert') : t('common.save')}</button>
         </div>
       </div>
     </div>

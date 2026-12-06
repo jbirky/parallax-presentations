@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Venn diagram elements, made in VennEditorModal (toolbar: Diagrams → Venn
 // Diagram). An element holds up to four sets, the shapes they're drawn as,

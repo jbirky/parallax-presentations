@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Copyright (c) 2026 Jessica Birky
+# Copyright (c) 2026 Parallax Presentations LLC
 
 """Each tutorial's steps, done in the editor, with the shots it shows.
 
@@ -1244,6 +1244,202 @@ def plot_import(s):
     ])
 
 
+# ── Translate a presentation ───────────────────────────────────────────────
+
+# The sample talk in Spanish, as a translation service would send it back
+SPANISH = {
+    TALK: 'La materia oscura en diez minutos',
+    'Start with the puzzle. Ask who has seen a rotation curve.': 'Empieza por el enigma. Pregunta quién ha visto una curva de rotación.',
+    'Journal club · November 2026': 'Club de lectura · noviembre de 2026',
+    'Galaxies spin too fast': 'Las galaxias giran demasiado rápido',
+    'Outer stars orbit as fast as inner ones': 'Las estrellas exteriores orbitan tan rápido como las interiores',
+    'Two clues, forty years apart': 'Dos pistas, con cuarenta años de diferencia',
+    'Zwicky, 1933: the Coma cluster': 'Zwicky, 1933: el cúmulo de Coma',
+    'How much of the matter is dark?': '¿Cuánta materia es oscura?',
+    'About 84%, from the cosmic microwave background': 'Alrededor del 84 %, según el fondo cósmico de microondas',
+    'Lensing sees it too': 'Las lentes gravitacionales también la ven',
+    'Mass bends light whether it shines or not': 'La masa curva la luz, brille o no',
+    'Questions': 'Preguntas',
+    'Thank you': 'Gracias',
+}
+
+
+def deck_settings(page):
+    page.get_by_role('button', name='Deck settings').click()
+    page.get_by_role('heading', name='Deck settings').wait_for()
+    page.wait_for_timeout(400)
+
+
+def translations(s):
+    page, h = s.page, s.h
+    build_talk(page)
+    # A DeepL key saved under Translation services, and DeepL's answers
+    h.extra['/api/translate/config'] = {'deepl': True, 'google': False}
+    h.extra['/api/translate'] = lambda method, body: {'texts': [SPANISH.get(t.strip(), t) for t in body['texts']]}
+
+    # The language the slides are written in
+    settings = page.get_by_role('button', name='Deck settings')
+    deck_settings(page)
+    dialog = page.get_by_role('heading', name='Deck settings').locator('xpath=../..')
+    content = page.locator('#deck-lang')
+    content.select_option('en')
+    page.wait_for_timeout(300)
+    content.scroll_into_view_if_needed()
+    s.shot('language', clip=[page.get_by_text('Resolution', exact=True).first, page.get_by_text('Each translation keeps its own words', exact=False)], pad=16, pins=[
+        ('content', content),
+        ('help', page.get_by_text('Marks the language the slides are written in', exact=False)),
+        ('none', page.get_by_text('No translations yet.', exact=True)),
+    ])
+
+    # Add Spanish
+    page.locator('#deck-add-lang').select_option('es')
+    page.wait_for_timeout(500)
+    row = page.get_by_role('button', name='Review', exact=True).locator('xpath=../..')
+    s.shot('add', clip=[page.get_by_text('Translations', exact=True).first, page.get_by_text('Each translation keeps its own words', exact=False)], pad=16, pins=[
+        ('language', row),
+        ('counts', page.locator('.translation-counts')),
+        ('review', page.get_by_role('button', name='Review', exact=True)),
+        ('swap', page.get_by_role('button', name='Make this the source language')),
+        ('more', page.locator('#deck-add-lang')),
+    ])
+
+    # The review table, at the side of the editor
+    page.get_by_role('button', name='Review', exact=True).click()
+    panel = page.locator('.translation-review')
+    panel.wait_for()
+    page.wait_for_timeout(600)
+    s.shot('review', clip=panel, pins=[
+        ('filters', [panel.get_by_label('Status', exact=True), panel.get_by_label('Slide', exact=True)]),
+        ('source', panel.locator('.translation-source').nth(4)),
+        ('box', panel.locator('tbody tr').nth(4).locator('td').nth(3)),
+        ('status', panel.locator('tbody tr').nth(4).locator('td').last),
+    ])
+
+    # Translate every missing text at once
+    deepl = panel.get_by_role('button', name='Translate with DeepL')
+    first = panel.locator('tbody tr').nth(1)
+    s.shot('machine', clip=[panel.get_by_role('heading').first, first], pad=8, pins=[
+        ('browser', panel.get_by_role('button', name='Translate with your browser')),
+        ('deepl', deepl),
+        ('chat', [panel.get_by_role('button', name='Copy for an AI chat'), panel.get_by_role('button', name='Paste translations')]),
+        ('keys', panel.get_by_role('button', name='Translation services')),
+    ])
+    deepl.click()
+    panel.get_by_text('Translated as drafts', exact=False).wait_for(timeout=15000)
+    page.wait_for_timeout(600)
+    s.shot('drafts', clip=panel, pins=[
+        ('done', panel.locator('.translation-notice')),
+        ('draft', panel.locator('tbody tr').nth(4).locator('td').last),
+        ('fix', panel.locator('tbody tr').nth(4).locator('td').nth(3)),
+        ('all', panel.get_by_role('button', name=re.compile(r'^Confirm all drafts'))),
+    ])
+    panel.get_by_role('button', name='Close').click()
+    page.wait_for_timeout(400)
+
+    # Edit the slides in Spanish
+    switch = page.get_by_label('Editing language')
+    switch.select_option('es')
+    page.wait_for_timeout(800)
+    go_slide(page, 2)
+    on_slide(page, 'Las galaxias giran demasiado rápido').click()
+    page.wait_for_timeout(500)
+    banner = page.locator('.translation-banner')
+    s.shot('edit', clip=(0, 0, 1190, 770), pins=[
+        ('switch', switch),
+        ('banner', banner.locator('div').first),
+        ('slide', on_slide(page, 'Las galaxias giran demasiado rápido')),
+        ('status', banner.locator('.translation-badges')),
+    ])
+    banner.get_by_role('button', name='Confirm').click()
+    page.wait_for_timeout(300)
+    page.keyboard.press('Escape')
+
+    # Present it, in either language
+    with page.expect_popup() as popped:
+        page.get_by_role('button', name='Present', exact=True).first.click()
+    win = popped.value
+    win.wait_for_load_state()
+    win.wait_for_timeout(2500)
+    s.page = win
+    deck = win.frame_locator('iframe').first
+    deck.locator('#lang-btn').click()
+    win.wait_for_timeout(400)
+    s.shot('present', pins=[
+        ('menu', deck.locator('#lang-btn')),
+        ('languages', deck.locator('#lang-list')),
+    ])
+    win.close()
+    s.page = page
+
+
+# ── The landing page's Work collaboratively tab ───────────────────────────
+
+DESIGN_TALK = 'Mill Creek footbridge'
+
+
+def design_deck():
+    """A team's engineering design review, in the Parti theme."""
+    def text(el_id, html, x, y, w, h, **more):
+        return {'id': el_id, 'type': 'text', 'x': x, 'y': y, 'width': w, 'height': h, 'zIndex': 1, 'content': html, **more}
+
+    def title(i, words):
+        return text(f'title{i}', f'<h2>{words}</h2>', 40, 28, 880, 96, placeholder='title', sizeMode='shrink')
+
+    def slide(i, *elements, layout='title-content'):
+        return {'id': f's{i}', 'layout': layout, 'notes': '', 'elements': list(elements)}
+
+    specs = {'id': 'specs', 'type': 'table', 'x': 500, 'y': 150, 'width': 420, 'height': 300, 'zIndex': 2, 'headerRow': True,
+             'fontSize': 20, 'cellPadding': 10, 'data': [
+                 ['', 'Target', 'Ours'],
+                 ['Span', '24 m', '24 m'],
+                 ['Live load', '4 kPa', '5 kPa'],
+                 ['Midspan deflection', '< 40 mm', '31 mm'],
+                 ['First mode', '> 3 Hz', '3.8 Hz'],
+                 ['Steel', '< 20 t', '17.6 t'],
+             ]}
+    return {
+        'title': DESIGN_TALK, 'theme': 'parti', 'transition': 'slide', 'slideWidth': 960, 'slideHeight': 540,
+        'slides': [
+            slide(1, text('title1', '<h1>Mill Creek footbridge</h1>', 60, 170, 840, 120, placeholder='title', sizeMode='shrink'),
+                  text('sub1', '<p>Capstone design review · Team 4</p>', 60, 300, 840, 60, placeholder='subtitle', sizeMode='shrink'),
+                  layout='title'),
+            slide(2, title(2, 'Our team’s design'),
+                  text('body2', '<ul><li>A Warren truss of steel tubes, 24 m between the abutments</li>'
+                                '<li>Bolted gusset plates, so it goes up in three pieces</li>'
+                                '<li>A timber deck on steel cross beams</li></ul>', 40, 150, 430, 330, placeholder='body'),
+                  specs),
+            slide(3, title(3, 'Load testing the scale model'),
+                  text('body3', '<p>A 1:10 model under sandbags, measured at midspan</p>', 40, 150, 880, 330, placeholder='body')),
+            slide(4, title(4, 'Cost and schedule'),
+                  text('body4', '<p>$182,000 and eleven weeks on site</p>', 40, 150, 880, 330, placeholder='body')),
+        ],
+    }
+
+
+def landing(s):
+    """Not a tutorial: the picture beside the landing page's Work collaboratively tab."""
+    page, h = s.page, s.h
+    deck_id = '8e4b2d17-3c6a-4f95-b0e1-6d2a9c7f4b58'
+    deck = {**design_deck(), 'id': deck_id, 'createdAt': '2026-11-20T14:00:00Z', 'updatedAt': '2026-11-20T15:05:00Z'}
+    h.decks[deck_id] = deck
+    h.extra[f'/api/presentations/{deck_id}/collaborators'] = {
+        'role': 'owner', 'you': ME['id'], 'people': [OWNER, SAM, MAYA], 'inviteToken': INVITE,
+        'teamId': None, 'teamRole': None, 'locked': False, 'lockedMessage': None}
+    h.extra[f'/api/presentations/{deck_id}/ai-links'] = {'links': []}
+    page.context.add_init_script("try { localStorage.setItem('tutorial-live', '1') } catch {}")
+    h.open_editor(page, deck_id)
+    page.wait_for_function('() => typeof window.__tutorialPeers === "function"')
+    page.evaluate('peers => window.__tutorialPeers(peers)', [
+        {'clientId': 101, 'state': {'user': SAM['id'], 'slide': 's2', 'selected': ['title2'], 'editing': None}},
+        {'clientId': 102, 'state': {'user': MAYA['id'], 'slide': 's2', 'selected': ['body2'], 'editing': 'body2'}},
+        {'clientId': 103, 'state': {'ai': {'link': 'link-claude', 'name': 'Claude'}, 'slide': 's3', 'selected': ['title3']}},
+    ])
+    go_slide(page, 2)
+    page.locator('body').click(position={'x': 1300, 'y': 160})
+    page.wait_for_timeout(800)
+    s.picture('collab', clip=(0, 0, 1190, 770))
+
+
 TUTORIALS = {
     'first-talk': first_talk,
     'citations': citations,
@@ -1252,4 +1448,7 @@ TUTORIALS = {
     'custom-themes': custom_themes,
     'collaborators': collaborators,
     'plot-import': plot_import,
+    'translations': translations,
+    # Not shown in the Tutorials tab: capture.py landing
+    'landing': landing,
 }

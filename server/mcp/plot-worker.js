@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // The worker thread plots.js reads a figure in: { kind: 'svg' | 'pdf',
 // bytes, pdfjs: { lib, worker } } in, { plot } or { error, plotError } out.

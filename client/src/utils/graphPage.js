@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A graph element: expressions typed as in Desmos, drawn in an iframe by
 // graphRuntime with the parser from graphParser. The page carries both as

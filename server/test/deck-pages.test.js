@@ -86,6 +86,56 @@ describe('pages built from a deck', { skip }, () => {
     await t.call(owner, 'POST', `/api/presentations/${deck}/live/stop`, { sessionId })
   })
 
+  it("shows a share link's content in the viewer's language when the deck is translated into it", async () => {
+    const { textHash } = require('../mcp/shared')
+    const src = '<p>Good morning</p>'
+    const translated = await t.createDeck(owner, 'Morning', {
+      lang: 'en', languages: ['es', 'pt-BR'],
+      i18n: { es: { title: { t: 'Mañana', s: textHash('Morning') } } },
+      slides: [{ id: 's1', elements: [{ id: 'e1', type: 'text', x: 0, y: 0, width: 300, height: 40, content: src,
+        i18n: { es: { content: { t: '<p>Buenos días</p>', s: textHash(src) } }, 'pt-BR': { content: { t: '<p>Bom dia</p>', s: textHash(src) } } } }] }],
+    })
+    const { token } = (await t.call(owner, 'POST', `/api/presentations/${translated}/share`)).body
+    const page = async (query = '', headers = {}) => {
+      const res = await fetch(`${t.base}/share/${token}${query}`, { headers })
+      assertSandboxed(res)
+      assert.match(res.headers.get('vary') || '', /Accept-Language/)
+      return res.text()
+    }
+    const es = await page('?lang=es')
+    assert.match(es, /Buenos días/)
+    assert.doesNotMatch(es, /Good morning/)
+    assert.match(es, /<html[^>]* lang="es"/)
+    // the viewer's language: Accept-Language, then the cookie over it; pt finds pt-BR
+    assert.match(await page('', { 'Accept-Language': 'fr;q=0.9, es-MX;q=0.8' }), /Buenos días/)
+    assert.match(await page('', { 'Accept-Language': 'es', Cookie: 'parallax_locale=pt' }), /Bom dia/)
+    // a language it doesn't have: as written
+    const de = await page('?lang=de', { 'Accept-Language': 'de' })
+    assert.match(de, /Good morning/)
+    assert.match(de, /<html[^>]* lang="en"/)
+    // ?lang= of the deck's own language wins over the browser's
+    assert.match(await page('?lang=en', { 'Accept-Language': 'es' }), /Good morning/)
+    // each language it reads in, its own first
+    const links = [...es.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => [m[1], m[2]])
+    assert.deepEqual(links.map(l => l[0]), ['en', 'es', 'pt-BR'])
+    assert.ok(links[2][1].endsWith(`/share/${token}?lang=pt-BR`))
+    // a deck with no translations has none
+    const { token: plain } = (await t.call(owner, 'POST', `/api/presentations/${deck}/share`)).body
+    assert.doesNotMatch(await (await fetch(`${t.base}/share/${plain}`)).text(), /hreflang/)
+
+    // the live audience's copy, and an export, too
+    const { sessionId } = (await t.call(owner, 'POST', `/api/presentations/${translated}/live/start`)).body
+    assert.match(await (await fetch(`${t.base}/live/${sessionId}?lang=es`)).text(), /Buenos días/)
+    assert.match(await (await fetch(`${t.base}/live/${sessionId}`, { headers: { 'Accept-Language': 'pt-PT' } })).text(), /Bom dia/)
+    assert.match(await (await fetch(`${t.base}/live/${sessionId}`)).text(), /Good morning/)
+    await t.call(owner, 'POST', `/api/presentations/${translated}/live/stop`, { sessionId })
+    const exported = await fetch(`${t.base}/api/presentations/${translated}/export?lang=es`, { headers: { 'X-Test-User': owner } })
+    assert.match(await exported.text(), /Buenos días/)
+    // an export follows only an explicit language
+    const asWritten = await fetch(`${t.base}/api/presentations/${translated}/export`, { headers: { 'X-Test-User': owner, 'Accept-Language': 'es' } })
+    assert.match(await asWritten.text(), /Good morning/)
+  })
+
   it('lets any page load uploads, without credentials, and keeps the API to this site', async () => {
     const boundary = `----parallax${crypto.randomBytes(8).toString('hex')}`
     const png = Buffer.from('89504e470d0a1a0a0000000d4948445200000001000000010806000000'

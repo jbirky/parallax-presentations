@@ -13,24 +13,44 @@
 /* National Park */
 @import url('https://fonts.cdnfonts.com/css/national-park');
 :root {
-  /* Dark: the landing page's palette, its soft ink (#1f1f22) and paper
-     (#ecebe6), with charcoal panels a step lighter each */
-  --bg-primary: #1f1f22;
-  --bg-secondary: #252528;
-  --bg-panel: #29292c;
-  --bg-card: #2e2e32;
-  --bg-hover: #353539;
-  --bg-active: #3e3e43;
-  --border: #38383c;
-  --border-light: #48484d;
-  --text-primary: #ecebe6;
-  --text-secondary: #b6b6b1;
-  --text-muted: #9a9a96;
+  /* Brand tokens: the site's ink and paper, the red and blue of 3D glasses,
+     the gray steps between them, and the fonts. The blocks below (the app's
+     dark tokens, the dashboard, the landing page) are built from these, and
+     server/services/site-pages.js repeats them for the pages it builds. The
+     theme lab (public/theme-lab.js: add ?themelab to a URL) overrides them. */
+  --px-ink: #1f1f22; --px-paper: #ecebe6; --px-white: #ffffff;
+  --px-red: #ee2b2b; --px-blue: #1e60ff;
+  --px-blue-hover: #3b74ff; --px-blue-soft: #8db0ff; --px-blue-deep: #1650d8;
+  --px-tag: #ff8a80; --px-tag-deep: #b81b1b;
+  /* Ink steps (dark surfaces), lightest last; their lines and text */
+  --px-ink-1: #252528; --px-ink-2: #28282c; --px-ink-3: #2e2e32; --px-ink-4: #353539; --px-ink-5: #3e3e43;
+  --px-ink-line: #38383c; --px-ink-line-2: #48484d; --px-ink-text: #b6b6b1; --px-ink-faint: #9a9a96;
+  /* Paper steps (light surfaces), cool off-whites, darkest last; their lines and text */
+  --px-paper-1: #faf9fc; --px-paper-2: #f0f0f3; --px-paper-3: #efeef3; --px-paper-4: #e6e5ec;
+  --px-paper-line: #dddce3; --px-paper-line-2: #c4c3cc; --px-paper-text: #434347; --px-paper-faint: #5e5e62;
+  /* Display (headings, the wordmark), body (landing page), UI (dashboard, site pages), mono.
+     IBM Plex Sans goes up to 700, so the 800 headings ask for draws as its bold */
+  --px-font-display: 'IBM Plex Sans'; --px-font-body: 'IBM Plex Sans'; --px-font-ui: 'Inter'; --px-font-mono: 'JetBrains Mono';
+  --px-stereo: 10px;
+
+  /* Dark: the landing page's palette, its soft ink and paper, with charcoal
+     panels a step lighter each */
+  --bg-primary: var(--px-ink);
+  --bg-secondary: var(--px-ink-1);
+  --bg-panel: var(--px-ink-2);
+  --bg-card: var(--px-ink-3);
+  --bg-hover: var(--px-ink-4);
+  --bg-active: var(--px-ink-5);
+  --border: var(--px-ink-line);
+  --border-light: var(--px-ink-line-2);
+  --text-primary: var(--px-paper);
+  --text-secondary: var(--px-ink-text);
+  --text-muted: var(--px-ink-faint);
   /* The highlight colors are the dashboard's: Parallax blue, and its wash */
-  --accent: #1e60ff;
-  --accent-hover: #3b74ff;
-  --accent-light: #8db0ff;
-  --accent-wash: rgba(30, 96, 255, 0.16);
+  --accent: var(--px-blue);
+  --accent-hover: var(--px-blue-hover);
+  --accent-light: var(--px-blue-soft);
+  --accent-wash: color-mix(in srgb, var(--px-blue) 16%, transparent);
   --danger: #ef4444;
   --danger-hover: #dc2626;
   --success: #22c55e;
@@ -49,10 +69,10 @@
   --text-primary: #1e2033;
   --text-secondary: #4a5068;
   --text-muted: #8892a8;
-  --accent: #1e60ff;
-  --accent-hover: #1650d8;
-  --accent-light: #1650d8;
-  --accent-wash: rgba(30, 96, 255, 0.12);
+  --accent: var(--px-blue);
+  --accent-hover: var(--px-blue-deep);
+  --accent-light: var(--px-blue-deep);
+  --accent-wash: color-mix(in srgb, var(--px-blue) 12%, transparent);
   --danger: #ef4444;
   --danger-hover: #dc2626;
   --success: #16a34a;
@@ -118,7 +138,7 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 /* The wordmark (components/ParallaxMark.jsx Wordmark): the mark as the P of
    "Parallax", a capital's height (0.69em of Archivo) on the baseline, then
    "arallax". Its size is the font size. */
-.px-wordmark { display: inline-flex; align-items: baseline; white-space: nowrap; font-family: 'Archivo', 'Inter', sans-serif; font-weight: 800; line-height: 1; letter-spacing: -0.035em; }
+.px-wordmark { display: inline-flex; align-items: baseline; white-space: nowrap; font-family: var(--px-font-display), var(--px-font-ui), sans-serif; font-weight: 800; line-height: 1; letter-spacing: -0.035em; }
 .px-wordmark-p { display: block; flex: none; width: 0.69em; height: 0.69em; margin-right: 0.05em; }
 .deck-browser-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; }
 .deck-browser-bar h2 { margin: 0; }
@@ -127,6 +147,8 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 .deck-crumb { background: none; border: 1px solid transparent; border-radius: 6px; padding: 3px 8px; font-size: 16px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .deck-crumb:hover { background: var(--bg-hover); color: var(--text-primary); }
 .deck-crumb.current { color: var(--text-primary); }
+/* The root crumb is a fixed label ("My presentations"), longer in some languages: only folder names cut short */
+.deck-crumb:first-child { max-width: 420px; }
 .drop-target, .deck-crumb.drop-target, .deck-row.drop-target td { background: rgba(30, 96, 255, 0.16) !important; outline: 2px dashed var(--accent); outline-offset: -2px; }
 .view-switch { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
 .view-switch button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 28px; background: none; border: none; color: var(--text-muted); cursor: pointer; }
@@ -165,32 +187,32 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 
 /* The dashboard in the landing page's style (Landing Page, below): ink, or
    paper when light is chosen; the red and blue of 3D glasses as offset
-   shadows; Archivo headings over Inter; square corners. Its own values for
+   shadows; IBM Plex Sans headings over Inter; square corners. Its own values for
    the app's tokens, so the editor keeps the app's, and the dialogs it opens
    (inside .home-page) take them too. The admin page (.admin-page) shares them. */
 .home-page, .admin-page, .signin-page {
-  /* The landing page's soft ink (#1f1f22) and paper (#ecebe6), not black and white */
-  --bg-primary: #1f1f22; --bg-secondary: #252528; --bg-panel: #28282c; --bg-card: #2e2e32;
-  --bg-hover: #353539; --bg-active: #3e3e43; --border: rgba(236, 235, 230, 0.16); --border-light: rgba(236, 235, 230, 0.45);
-  --text-primary: #ecebe6; --text-secondary: #b6b6b1; --text-muted: #9a9a96;
-  --accent: #1e60ff; --accent-hover: #3b74ff; --accent-light: #8db0ff; --accent-wash: rgba(30, 96, 255, 0.16);
-  --hp-red: #ee2b2b; --hp-blue: #1e60ff; --hp-tag: #ff8a80; --hp-edge: rgba(236, 235, 230, 0.45);
-  --hp-stereo: 10px;
+  /* The landing page's soft ink and paper, not black and white */
+  --bg-primary: var(--px-ink); --bg-secondary: var(--px-ink-1); --bg-panel: var(--px-ink-2); --bg-card: var(--px-ink-3);
+  --bg-hover: var(--px-ink-4); --bg-active: var(--px-ink-5); --border: color-mix(in srgb, var(--px-paper) 16%, transparent); --border-light: color-mix(in srgb, var(--px-paper) 45%, transparent);
+  --text-primary: var(--px-paper); --text-secondary: var(--px-ink-text); --text-muted: var(--px-ink-faint);
+  --accent: var(--px-blue); --accent-hover: var(--px-blue-hover); --accent-light: var(--px-blue-soft); --accent-wash: color-mix(in srgb, var(--px-blue) 16%, transparent);
+  --hp-red: var(--px-red); --hp-blue: var(--px-blue); --hp-tag: var(--px-tag); --hp-edge: color-mix(in srgb, var(--px-paper) 45%, transparent);
+  --hp-stereo: var(--px-stereo);
   --hp-shadow: calc(-1 * var(--hp-stereo)) 0 0 var(--hp-red), var(--hp-stereo) 0 0 var(--hp-blue);
   --hp-small-shadow: calc(-0.5 * var(--hp-stereo)) 0 0 var(--hp-red), calc(0.5 * var(--hp-stereo)) 0 0 var(--hp-blue);
-  --hp-display: 'Archivo', 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  --hp-display: var(--px-font-display), var(--px-font-ui), -apple-system, 'Segoe UI', sans-serif;
   color-scheme: dark;
   color: var(--text-primary);
-  font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--px-font-ui), -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 [data-theme="light"] .home-page, [data-theme="light"] .admin-page, [data-theme="light"] .signin-page {
   /* A white page with cool off-white (#faf9fc) panels and cards */
-  --bg-primary: #ffffff; --bg-secondary: #faf9fc; --bg-panel: #faf9fc; --bg-card: #faf9fc;
-  --bg-hover: #efeef3; --bg-active: #e6e5ec; --border: #dddce3; --border-light: #c4c3cc;
-  --text-primary: #1f1f22; --text-secondary: #434347; --text-muted: #5e5e62;
-  --accent-hover: #1650d8; --accent-light: #1650d8; --accent-wash: rgba(30, 96, 255, 0.12);
-  --hp-tag: #b81b1b; --hp-edge: #1f1f22;
+  --bg-primary: var(--px-white); --bg-secondary: var(--px-paper-1); --bg-panel: var(--px-paper-1); --bg-card: var(--px-paper-1);
+  --bg-hover: var(--px-paper-3); --bg-active: var(--px-paper-4); --border: var(--px-paper-line); --border-light: var(--px-paper-line-2);
+  --text-primary: var(--px-ink); --text-secondary: var(--px-paper-text); --text-muted: var(--px-paper-faint);
+  --accent-hover: var(--px-blue-deep); --accent-light: var(--px-blue-deep); --accent-wash: color-mix(in srgb, var(--px-blue) 12%, transparent);
+  --hp-tag: var(--px-tag-deep); --hp-edge: var(--px-ink);
   color-scheme: light;
 }
 .home-page :focus-visible, .admin-page :focus-visible, .signin-page :focus-visible { outline: 3px solid var(--hp-blue); outline-offset: 2px; }
@@ -205,7 +227,7 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 .home-page .home-logo svg { display: block; flex: none; }
 .home-page .home-logo span { color: inherit; }
 .home-page .home-logo .px-wordmark { font-size: 26px; font-family: var(--hp-display); }
-.home-page .home-logo .beta-badge { margin: 0; padding: 3px 6px; vertical-align: baseline; font: 700 10.5px/1.2 'Inter', sans-serif; letter-spacing: 0.1em; color: var(--bg-primary); background: var(--text-primary); border: 0; border-radius: 0; }
+.home-page .home-logo .beta-badge { margin: 0; padding: 3px 6px; vertical-align: baseline; font: 700 10.5px/1.2 var(--px-font-ui), sans-serif; letter-spacing: 0.1em; color: var(--bg-primary); background: var(--text-primary); border: 0; border-radius: 0; }
 .home-link { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; font-size: 12px; font-weight: 500; color: var(--text-secondary); text-decoration: none; border: 1px solid var(--border); transition: color 0.15s, border-color 0.15s; }
 .home-link:hover { color: var(--text-primary); border-color: var(--text-primary); }
 /* Buttons: hovered, the two eyes' copies of the main one move apart */
@@ -234,6 +256,25 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
   background-position: 0 var(--hp-grid-y, 0px);
 }
 .home-page .presentations-grid { grid-template-columns: repeat(auto-fill, 260px); grid-auto-rows: 260px; gap: 20px; }
+/* The desktop app's copy of a Parallax account (CloudSection.jsx) */
+.cloud-section { margin-top: 40px; }
+.cloud-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cloud-head h2 { margin: 0; }
+.cloud-status { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-muted); }
+.cloud-status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.cloud-status-synced { color: #16a34a; }
+.cloud-status-syncing { color: var(--accent); }
+.cloud-status-offline { color: #d97706; }
+.cloud-actions { margin-left: auto; display: flex; gap: 8px; }
+.cloud-actions .btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.cloud-line { margin: 8px 0 0; font-size: 13px; color: var(--text-secondary); max-width: 70ch; }
+.cloud-problem { margin: 8px 0 0; font-size: 13px; color: var(--danger); }
+.cloud-decks { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--border); }
+.cloud-decks li { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: 1px solid var(--border); }
+.cloud-deck-name { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cloud-deck-title { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cloud-deck-facts { font-size: 12px; color: var(--text-muted); }
+.cloud-decks .btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; text-decoration: none; }
 .home-page .presentations-grid .new-card { min-height: 0; }
 /* Headings 40px tall, 40px above a section and 20px over its tiles */
 .home-page .home-content .home-main h2 { line-height: 40px; margin-bottom: 20px; }
@@ -295,11 +336,11 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 .admin-header-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 12px; color: var(--text-muted); }
 .admin-header-tools .btn { padding: 7px 12px; white-space: nowrap; text-decoration: none; }
 .admin-intro { display: grid; gap: 10px; padding-top: clamp(28px, 4vw, 48px); }
-.admin-eyebrow { display: flex; align-items: center; gap: 14px; font: 600 12px/1.4 'Inter', sans-serif; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); }
+.admin-eyebrow { display: flex; align-items: center; gap: 14px; font: 600 12px/1.4 var(--px-font-ui), sans-serif; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); }
 .admin-eyebrow::before { content: ''; flex: none; width: 32px; height: 10px; background: linear-gradient(90deg, var(--hp-red) 0 7px, var(--text-primary) 7px 25px, var(--hp-blue) 25px); }
 .admin-intro h1 { margin: 0; font: 600 clamp(38px, 5vw, 64px)/1 var(--hp-display); letter-spacing: -0.025em; color: var(--text-primary); }
 .admin-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: thin; }
-.admin-tab { position: relative; flex: none; padding: 10px 14px 12px; font: 600 14px/1.2 'Inter', sans-serif; color: var(--text-muted); white-space: nowrap; background: none; border: 0; cursor: pointer; transition: color 0.15s; }
+.admin-tab { position: relative; flex: none; padding: 10px 14px 12px; font: 600 14px/1.2 var(--px-font-ui), sans-serif; color: var(--text-muted); white-space: nowrap; background: none; border: 0; cursor: pointer; transition: color 0.15s; }
 .admin-tab:hover { color: var(--text-primary); }
 .admin-tab[aria-selected="true"] { color: var(--text-primary); }
 .admin-tab[aria-selected="true"]::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 0; height: 3px; background: var(--text-primary); box-shadow: var(--hp-small-shadow); }
@@ -543,7 +584,7 @@ a.toolbar-selection-kind { color: var(--text-primary); }
 a.toolbar-selection-kind .toolbar-selection-docs { color: var(--text-muted); margin-left: 2px; }
 a.toolbar-selection-kind:hover .toolbar-selection-docs { color: var(--accent); }
 .toolbar-hint { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; color: var(--text-muted); }
-.toolbar-hint > span { padding-left: 8px; }
+.toolbar-hint > span { padding-inline-start: 8px; }
 /* A narrow toolbar (components/Toolbar.jsx) keeps its buttons' icons and
    drops their words */
 .toolbar-measuring > * { flex-shrink: 0 !important; }
@@ -926,27 +967,27 @@ sup[data-cite] { font-weight: 700; }
 
 /* ── Landing Page ────────────────────────────────────────── */
 /* Ink and paper bands, the red and blue of 3D glasses as offset "stereo"
-   shadows, Archivo headings over Roboto, and square corners. The page is ink
+   shadows, IBM Plex Sans throughout, and square corners. The page is ink
    unless light is chosen (the nav's toggle, or the dashboard's:
    utils/theme.js); the light bands (.lp-light) and the dark panels (the
    showcase, Practice Talk, the lead plan) stay as they are in either. The
    Templates tab, a page of its own, follows the theme. */
 .landing-page {
   /* The app's tokens, for the docs that open in place of the page */
-  --bg-primary: #1f1f22; --bg-secondary: #252528; --bg-panel: #29292c; --bg-card: #2e2e32;
-  --bg-hover: #353539; --bg-active: #3e3e43; --border: #38383c; --border-light: #48484d;
-  --text-primary: #ecebe6; --text-secondary: #b6b6b1; --text-muted: #9a9a96;
-  --accent: #1e60ff; --accent-light: #8db0ff;
+  --bg-primary: var(--px-ink); --bg-secondary: var(--px-ink-1); --bg-panel: var(--px-ink-2); --bg-card: var(--px-ink-3);
+  --bg-hover: var(--px-ink-4); --bg-active: var(--px-ink-5); --border: var(--px-ink-line); --border-light: var(--px-ink-line-2);
+  --text-primary: var(--px-paper); --text-secondary: var(--px-ink-text); --text-muted: var(--px-ink-faint);
+  --accent: var(--px-blue); --accent-light: var(--px-blue-soft);
   /* The palette, and how far apart the two eyes see. Ink and paper are a
      soft charcoal and a warm gray-white (13.8:1), not black and white. */
-  --lp-ink: #1f1f22; --lp-paper: #ecebe6; --lp-red: #ee2b2b; --lp-blue: #1e60ff;
-  --lp-stereo: 10px;
+  --lp-ink: var(--px-ink); --lp-paper: var(--px-paper); --lp-red: var(--px-red); --lp-blue: var(--px-blue);
+  --lp-stereo: var(--px-stereo);
   --lp-frame-shadow: calc(-1 * var(--lp-stereo)) 0 0 var(--lp-red), var(--lp-stereo) 0 0 var(--lp-blue);
   --lp-small-shadow: calc(-0.5 * var(--lp-stereo)) 0 0 var(--lp-red), calc(0.5 * var(--lp-stereo)) 0 0 var(--lp-blue);
   --lp-fringe: calc(-0.3 * var(--lp-stereo)) 0 var(--lp-red), calc(0.3 * var(--lp-stereo)) 0 var(--lp-blue);
-  --lp-display: 'Archivo', 'Roboto', -apple-system, 'Segoe UI', sans-serif;
-  --lp-sans: 'Roboto', -apple-system, 'Segoe UI', sans-serif;
-  --lp-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --lp-display: var(--px-font-display), var(--px-font-body), -apple-system, 'Segoe UI', sans-serif;
+  --lp-sans: var(--px-font-body), -apple-system, 'Segoe UI', sans-serif;
+  --lp-mono: var(--px-font-mono), ui-monospace, Menlo, monospace;
   height: 100%; display: flex; flex-direction: column;
   background: var(--lp-bg); color: var(--lp-text);
   font-family: var(--lp-sans); font-size: 16px; line-height: 1.6;
@@ -955,35 +996,35 @@ sup[data-cite] { font-weight: 700; }
 /* Ink: the page, and the panels that stay dark */
 .landing-page, .landing-page .lp-feature, .landing-page .lp-practice, .landing-page .lp-stepdemo, .landing-page .lp-plan.lead, .landing-page .lp-install-panel, .landing-page .lp-agent-solo,
 .landing-page .lp-steps > button.on, .landing-page .lp-show-tabs [aria-selected="true"] {
-  --lp-bg: var(--lp-ink); --lp-raise: #28282c; --lp-card: #2e2e32;
-  --lp-line: rgba(236, 235, 230, 0.16); --lp-edge: rgba(236, 235, 230, 0.45);
-  --lp-text: #b6b6b1; --lp-strong: var(--lp-paper); --lp-faint: #9a9a96;
+  --lp-bg: var(--lp-ink); --lp-raise: var(--px-ink-2); --lp-card: var(--px-ink-3);
+  --lp-line: color-mix(in srgb, var(--px-paper) 16%, transparent); --lp-edge: color-mix(in srgb, var(--px-paper) 45%, transparent);
+  --lp-text: var(--px-ink-text); --lp-strong: var(--lp-paper); --lp-faint: var(--px-ink-faint);
   /* Labels; links; "partly" in the comparison; ahead of plan; over it */
-  --lp-tag: #ff8a80; --lp-link: #8db0ff; --lp-partly: #8db0ff; --lp-ok: #8db0ff; --lp-warn: #ff8a80;
-  --lp-nav-bg: rgba(31, 31, 34, 0.92);
+  --lp-tag: var(--px-tag); --lp-link: var(--px-blue-soft); --lp-partly: var(--px-blue-soft); --lp-ok: var(--px-blue-soft); --lp-warn: var(--px-tag);
+  --lp-nav-bg: color-mix(in srgb, var(--px-ink) 92%, transparent);
   color-scheme: dark;
 }
 /* Paper: the light bands, and the whole page when light is chosen */
 [data-theme="light"] .landing-page, .landing-page .lp-light {
-  --lp-bg: #ffffff; --lp-raise: #faf9fc; --lp-card: #faf9fc;
-  --lp-line: #efeef3; --lp-edge: var(--lp-ink);
-  --lp-text: #434347; --lp-strong: var(--lp-ink); --lp-faint: #5e5e62;
-  --lp-tag: #b81b1b; --lp-link: #1650d8; --lp-partly: #1e60ff; --lp-ok: #1650d8; --lp-warn: #b81b1b;
-  --lp-nav-bg: rgba(255, 255, 255, 0.92);
+  --lp-bg: var(--px-white); --lp-raise: var(--px-paper-1); --lp-card: var(--px-paper-1);
+  --lp-line: var(--px-paper-3); --lp-edge: var(--lp-ink);
+  --lp-text: var(--px-paper-text); --lp-strong: var(--lp-ink); --lp-faint: var(--px-paper-faint);
+  --lp-tag: var(--px-tag-deep); --lp-link: var(--px-blue-deep); --lp-partly: var(--px-blue); --lp-ok: var(--px-blue-deep); --lp-warn: var(--px-tag-deep);
+  --lp-nav-bg: color-mix(in srgb, var(--px-white) 92%, transparent);
   color-scheme: light;
 }
-.landing-page .lp-light.alt { --lp-bg: #f0f0f3; --lp-raise: #ffffff; --lp-card: #ffffff; }
+.landing-page .lp-light.alt { --lp-bg: var(--px-paper-2); --lp-raise: var(--px-white); --lp-card: var(--px-white); }
 /* The Templates and Tutorials tabs are pages of their own, so they follow the theme: ink, or
    in light the alternate background, its cards white */
-[data-theme="light"] .landing-page .lp-templates, [data-theme="light"] .landing-page .lp-tutorials { --lp-bg: #faf9fc; --lp-raise: #ffffff; --lp-card: #ffffff; }
+[data-theme="light"] .landing-page .lp-templates, [data-theme="light"] .landing-page .lp-tutorials { --lp-bg: var(--px-paper-1); --lp-raise: var(--px-white); --lp-card: var(--px-white); }
 [data-theme="light"] .landing-page {
-  --bg-primary: #ecebe6; --bg-secondary: #f5f4f0; --bg-panel: #e6e5df; --bg-card: #f5f4f0;
+  --bg-primary: var(--px-paper); --bg-secondary: #f5f4f0; --bg-panel: #e6e5df; --bg-card: #f5f4f0;
   --bg-hover: #e2e1db; --bg-active: #d7d6cf; --border: #cfcec7; --border-light: #bcbbb4;
-  --text-primary: #1f1f22; --text-secondary: #434347; --text-muted: #5e5e62;
-  --accent: #1650d8; --accent-light: #1650d8;
+  --text-primary: var(--px-ink); --text-secondary: var(--px-paper-text); --text-muted: var(--px-paper-faint);
+  --accent: var(--px-blue-deep); --accent-light: var(--px-blue-deep);
 }
-@media (max-width: 600px) { .landing-page { --lp-stereo: 6px; } }
-.landing-scroll { flex: 1; overflow-y: auto; scroll-behavior: smooth; }
+@media (max-width: 600px) { .landing-page { --lp-stereo: calc(0.6 * var(--px-stereo)); } }
+.landing-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { .landing-scroll { scroll-behavior: auto; } .landing-page * { transition: none !important; } }
 .landing-page :focus-visible { outline: 3px solid var(--lp-blue); outline-offset: 3px; }
 .landing-page h1, .landing-page h2, .landing-page h3 { text-wrap: balance; font-family: var(--lp-display); font-weight: 600; }
@@ -1041,11 +1082,55 @@ sup[data-cite] { font-weight: 700; }
   .lp-links > .lp-signin { margin-left: 2px; padding-inline: 10px; }
 }
 @media (max-width: 370px) { .lp-links > button, .lp-links > a, .lp-menu > button { padding-inline: 5px; } .lp-links > .lp-signin { padding-inline: 8px; } }
+/* The language menu (components/LanguagePicker.jsx): in the nav, a globe
+   and the language's name (the globe alone on narrower screens, and none on
+   a phone, where the footer's serves); at the foot of the page, opening up */
+/* The account menu's Language row: the language showing, at the right; the
+   languages open beneath it, indented */
+.account-menu-lang { margin-left: auto; padding-left: 16px; display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); font-size: 12px; }
+.account-menu .menu-row button[aria-haspopup] { display: flex; width: 100%; align-items: center; }
+.account-menu-langs .menu-label { padding-left: 12px; }
+
+.lang-picker { position: relative; }
+.lang-picker > button { display: inline-flex; align-items: center; gap: 6px; padding: 12px 10px; color: var(--lp-strong); font-size: 14.5px; font-weight: 500; white-space: nowrap; }
+.lang-picker > button:hover .lang-picker-name { text-decoration: underline; text-decoration-color: var(--lp-edge); text-underline-offset: 7px; text-decoration-thickness: 2px; }
+.lang-picker-chevron { transition: transform 0.15s; }
+.lang-picker > button[aria-expanded="true"] .lang-picker-chevron { transform: rotate(180deg); }
+.lang-picker-list { position: absolute; top: calc(100% + 2px); right: 0; z-index: 110; min-width: 180px; display: flex; flex-direction: column; padding: 6px; background: var(--lp-bg); border: 1px solid var(--lp-line); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28); }
+.lang-picker.up .lang-picker-list { top: auto; bottom: calc(100% + 2px); }
+.lang-picker-list > button { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; text-align: left; color: var(--lp-strong); font-size: 14.5px; white-space: nowrap; }
+.lang-picker-list > button[aria-checked="true"] { font-weight: 700; }
+.lang-picker-list > button:hover, .lang-picker-list > button:focus-visible { background: var(--lp-line); outline: none; }
+.lang-picker-beta { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--lp-faint); }
+@media (max-width: 1100px) { .lp-nav .lang-picker-name, .lp-nav .lang-picker-chevron { display: none; } .lp-nav .lang-picker > button { padding-inline: 8px; } }
+@media (max-width: 520px) { .lp-nav .lang-picker { display: none; } }
+.lp-fine-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--lp-line); }
+.lp-fine-row .lp-fine { margin: 0; padding: 0; border: 0; }
+.lp-fine-row .lang-picker > button { padding-inline: 0; font-size: 13px; color: var(--lp-faint); }
 /* The smallest phones: the mark alone (the button's label still says Parallax) */
 @media (max-width: 400px) { .lp-nav .lp-word { display: none; } .lp-nav .px-wordmark-p { width: 24px; height: 24px; margin: 0; } }
 
 /* Hero */
 .lp-hero { padding-block: clamp(40px, 5vw, 64px) clamp(72px, 9vw, 104px); scroll-margin-top: 80px; }
+/* A faint grid behind the hero and its deck, the dashboard's paper (20px
+   lines, a stronger one every 100px), across the page's whole width and
+   fading out toward the next band */
+.lp-hero { position: relative; isolation: isolate;
+  --lp-grid-minor: rgba(236, 235, 230, 0.035); --lp-grid-major: rgba(236, 235, 230, 0.07); }
+[data-theme="light"] .lp-hero { --lp-grid-minor: rgba(31, 31, 34, 0.04); --lp-grid-major: rgba(31, 31, 34, 0.08); }
+.lp-hero::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw);
+  background-image:
+    linear-gradient(var(--lp-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lp-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--lp-grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lp-grid-minor) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  background-position: center top;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
 /* The first line, "Create interactive slides for", is about 13em wide; the
    second, the swapped subject (RotatingWord), at most about 10em */
 .lp-hero h1 { margin-top: 24px; max-width: none; font-size: clamp(36px, 4.9vw, 70px); line-height: 0.98; letter-spacing: -0.025em; color: var(--lp-strong); }
@@ -1255,15 +1340,18 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-feature code, .lp-practice code { font: 0.9em var(--lp-mono); color: var(--lp-strong); }
 .lp-proof { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 16px; align-items: start; }
 .lp-proof-side { display: grid; gap: 12px; min-width: 0; }
+/* The GitHub panel: the commit graph wider than the facts beside it */
+.lp-proof.git { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); }
 .lp-proof-deck { margin: 0; min-width: 0; }
 .lp-proof-deck .lp-frame { box-shadow: none; outline: 1px solid var(--lp-line); }
 .lp-proof-deck figcaption { margin-top: 10px; font-size: 13px; color: var(--lp-faint); }
+.lp-proof-shot img { display: block; width: 100%; height: auto; outline: 1px solid var(--lp-line); background: var(--lp-raise); }
 .lp-code { min-width: 0; }
 .lp-code-name { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font: 600 11.5px var(--lp-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--lp-faint); }
 .lp-code pre { margin: 0; padding: 14px; overflow-x: auto; background: #000; border: 1px solid var(--lp-line); font: 11.5px/1.6 var(--lp-mono); color: #dcdcd6; white-space: pre; }
 .lp-facts-list { display: grid; gap: 6px; margin: 0; padding: 12px 14px; background: var(--lp-raise); border: 1px solid var(--lp-line); font-size: 13.5px; }
 .lp-facts-list div { display: flex; gap: 10px; flex-wrap: wrap; }
-.lp-facts-list dt { min-width: 92px; font: 600 11.5px/1.7 var(--lp-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--lp-faint); }
+.lp-facts-list dt { min-width: 92px; font: 600 11.5px/1.7 var(--lp-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--lp-strong); }
 .lp-facts-list dd { margin: 0; color: var(--lp-text); min-width: 0; overflow-wrap: anywhere; }
 .lp-facts-list dd.live { color: var(--lp-ok); }
 .lp-panel-links { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; font-size: 14px; }
@@ -1275,13 +1363,25 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-plugin h4 { font: 700 16px var(--lp-display); color: var(--lp-strong); }
 .lp-plugin p { font-size: 13.5px; color: var(--lp-text); }
 .lp-plugin small { display: block; margin-top: 4px; font: 500 11.5px var(--lp-mono); color: var(--lp-faint); }
-.lp-repo { min-width: 0; overflow: hidden; background: #000; border: 1px solid var(--lp-line); font: 13px/1.5 var(--lp-mono); }
 .lp-repo-bar { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 9px 12px; border-bottom: 1px solid var(--lp-line); color: var(--lp-text); }
 .lp-repo-bar span:last-child { color: var(--lp-faint); font-size: 11.5px; }
-.lp-repo ul { list-style: none; padding: 6px 0; }
-.lp-repo li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 12px; color: #dcdcd6; }
-.lp-repo li span { color: var(--lp-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lp-repo li.in { padding-left: 30px; }
+/* The GitHub panel's commit graph (GitGraph.jsx): commits arrive oldest first, their lines drawn upward */
+.lp-git { min-width: 0; overflow: hidden; background: #000; border: 1px solid var(--lp-line); font: 13px/1.5 var(--lp-mono); }
+.lp-git-log { list-style: none; margin: 0; padding: 8px 0; }
+.lp-git-log li { display: grid; grid-template-columns: 42px auto minmax(0, 1fr) auto; align-items: center; gap: 10px; height: 30px; padding: 0 12px 0 6px; color: #dcdcd6; opacity: 0; transform: translateY(-6px); transition: opacity 0.45s ease, transform 0.45s ease; }
+.lp-git-log li.on { opacity: 1; transform: none; }
+.lp-git-log svg { display: block; overflow: visible; }
+.lp-git-edge { fill: none; stroke: var(--lp-link); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: -1; transition: stroke-dashoffset 0.6s ease; }
+.lp-git-edge.on { stroke-dashoffset: 0; }
+.lp-git-edge.branch { stroke: var(--lp-red); }
+.lp-git-dot { fill: var(--lp-link); stroke: #000; stroke-width: 2; }
+.lp-git-dot.branch { fill: var(--lp-red); }
+.lp-git-sha { color: var(--px-tag, #d9a400); font-size: 12px; }
+.lp-git-msg { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lp-git-ref { display: inline-block; margin-inline-end: 8px; padding: 0 6px; border: 1px solid var(--lp-link); color: var(--lp-link); font-size: 11px; line-height: 18px; }
+.lp-git-ref.branch { border-color: var(--lp-red); color: var(--lp-red); }
+.lp-git-date { color: var(--lp-faint); font-size: 12px; }
+@media (max-width: 520px) { .lp-git-sha, .lp-git-date { display: none; } .lp-git-log li { grid-template-columns: 42px minmax(0, 1fr); } }
 .lp-chat { display: grid; gap: 8px; align-content: start; }
 .lp-chat > div { max-width: 92%; padding: 10px 12px; font-size: 14px; }
 .lp-chat .you { justify-self: end; color: #fff; background: var(--lp-blue); }
@@ -1296,6 +1396,17 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-mock-editor figcaption { padding: 0 12px 10px; font-size: 13px; color: var(--lp-faint); }
 .lp-mock-canvas { padding: 12px; }
 .lp-mock-slide { position: relative; overflow: hidden; }
+/* The translations panel: the languages over the deck, the deck as wide as
+   the panel leaves it, up to a size that keeps the lede beside it in view */
+.lp-translate { max-width: 860px; }
+/* Code beside a deck (ShowCode), as tall as the slide, scrolling past that */
+.lp-code-side pre { max-height: 460px; overflow: auto; }
+.lp-code-toggle { min-height: 32px; padding: 0 12px; font: 600 13.5px/1 var(--lp-sans); color: var(--lp-strong); background: transparent; border: 1px solid var(--lp-edge); cursor: pointer; }
+.lp-code-toggle:hover { background: color-mix(in srgb, var(--lp-strong) 8%, transparent); }
+.lp-langs { display: flex; flex-wrap: wrap; gap: 6px; }
+.lp-langs button { min-height: 32px; padding: 0 10px; font: 500 13.5px/1 var(--lp-sans); color: var(--lp-text); background: transparent; border: 1px solid var(--lp-line); cursor: pointer; }
+.lp-langs button:hover { border-color: var(--lp-edge); color: var(--lp-strong); }
+.lp-langs button[aria-pressed="true"] { color: var(--lp-bg); background: var(--lp-strong); border-color: var(--lp-strong); }
 /* Around the element the AI just added (the showcase-ai deck's HTML element, 60, 110, 840 × 400 on 960 × 540) */
 .lp-mock-held { position: absolute; left: 6.25%; top: 20.37%; width: 87.5%; height: 74.07%; border: 2px dashed var(--lp-tag); pointer-events: none; }
 .lp-mock-held span { position: absolute; top: -21px; left: -2px; padding: 2px 6px; font: 600 11px var(--lp-sans); color: #fff; background: #c81e1e; white-space: nowrap; }
@@ -1304,7 +1415,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
   .lp-show-tabs { position: static; grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; }
   .lp-show-tabs button { min-height: 52px; border-bottom: 0; }
   .lp-show-tabs small { display: none; }
-  .lp-proof { grid-template-columns: 1fr; }
+  .lp-proof, .lp-proof.git { grid-template-columns: 1fr; }
 }
 
 /* Comparison: marks for yes, partly and no, beside the words that say it */
@@ -1393,7 +1504,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
    mark's three bars, blue square bullets */
 .lp-mini { position: absolute; inset: 0; padding: 6.5cqw 7cqw; display: grid; align-content: start; gap: 2.6cqw; background: #fafaf7; color: #2e2e31; font-family: Inter, Arial, sans-serif; }
 .lp-mini h4 { font: 800 4.6cqw/1.04 Archivo, Arial, sans-serif; letter-spacing: -0.03em; color: #0c0c0d; }
-.lp-mini h4::before { content: ""; display: block; width: 3.33cqw; height: 1.04cqw; margin-bottom: 1.46cqw; background: linear-gradient(90deg, #ee2b2b 0 22%, #0c0c0d 22% 78%, #1e60ff 78%); }
+.lp-mini h4::before { content: ""; display: block; width: 3.33cqw; height: 1.04cqw; margin-bottom: 1.46cqw; background: linear-gradient(90deg, var(--px-red) 0 22%, #0c0c0d 22% 78%, var(--px-blue) 78%); }
 .lp-mini ul { list-style: none; padding-left: 3.2cqw; display: grid; gap: 1.6cqw; font-size: 2.9cqw; line-height: 1.35; }
 .lp-mini li { position: relative; }
 .lp-mini li::before { content: ""; position: absolute; left: -0.9em; top: 0.48em; width: 0.32em; height: 0.32em; background: #1e60ff; }
@@ -1401,7 +1512,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-mini.refs li::before { content: none; }
 /* The Big Number: Archivo at its heaviest, in stereo, its unit in gray */
 .lp-mini.number { align-content: center; justify-items: center; gap: 1.8cqw; text-align: center; }
-.lp-mini.number h4 { font-size: 17cqw; line-height: 1; letter-spacing: -0.045em; text-shadow: -0.035em 0 #ee2b2b, 0.035em 0 #1e60ff; font-variant-numeric: lining-nums tabular-nums; }
+.lp-mini.number h4 { font-size: 17cqw; line-height: 1; letter-spacing: -0.045em; text-shadow: -0.035em 0 var(--px-red), 0.035em 0 var(--px-blue); font-variant-numeric: lining-nums tabular-nums; }
 .lp-mini.number h4::before { content: none; }
 .lp-mini.number h4 em { margin-left: 0.1em; font-size: 0.4em; font-style: normal; font-weight: 700; letter-spacing: -0.01em; color: #66666a; text-shadow: none; }
 .lp-mini.number p { max-width: 70%; font-size: 3.2cqw; line-height: 1.3; }
@@ -1411,7 +1522,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-mini.hero { display: block; padding: 0; }
 .lp-hs-text { position: absolute; left: 5cqw; top: 5.4cqw; width: 33cqw; }
 .lp-hs-field { display: flex; align-items: center; gap: 1.04cqw; font: 600 1.09cqw/1.3 Inter, Arial, sans-serif; letter-spacing: 0.177cqw; text-transform: uppercase; color: #0c0c0d; }
-.lp-hs-field::before { content: ""; flex: none; width: 2.71cqw; height: 0.83cqw; background: linear-gradient(90deg, #ee2b2b 0 23%, #0c0c0d 23% 77%, #1e60ff 77%); }
+.lp-hs-field::before { content: ""; flex: none; width: 2.71cqw; height: 0.83cqw; background: linear-gradient(90deg, var(--px-red) 0 23%, #0c0c0d 23% 77%, var(--px-blue) 77%); }
 .lp-mini.hero h4 { margin-top: 1.77cqw; font-size: 3.6cqw; line-height: 1.02; letter-spacing: -0.12cqw; }
 .lp-mini.hero h4::before { content: none; }
 .lp-hs-lede { margin-top: 1.77cqw; font-size: 1.35cqw; line-height: 1.45; color: #3d3d40; }
@@ -1602,16 +1713,30 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-sd-commits > div b { min-width: 64px; font: 600 11.5px var(--lp-mono); color: var(--lp-ok); }
 
 /* Plans */
-.lp-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px; margin-top: 48px; }
+.lp-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px; margin-top: 24px; }
 .lp-plan { display: flex; flex-direction: column; gap: 12px; padding: 28px; background: var(--lp-card); color: var(--lp-text); border-top: 4px solid var(--lp-strong); }
 .lp-plan.lead { background: var(--lp-bg); border-top-color: var(--lp-bg); box-shadow: var(--lp-frame-shadow); }
 .lp-plan > h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; color: var(--lp-strong); }
 .lp-price { font: 700 48px/1 var(--lp-display); letter-spacing: -0.025em; color: var(--lp-strong); }
 .lp-plan.lead .lp-price { text-shadow: var(--lp-fringe); }
-.lp-price-note { font-size: 14px; line-height: 1.45; color: var(--lp-text); }
+.lp-price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.lp-price-unit { font-size: 15px; color: var(--lp-text); }
+.lp-price-student { margin-top: -4px; font-size: 14px; color: var(--lp-text); }
+.lp-billing { display: inline-flex; margin-top: 32px; border: 1px solid var(--lp-edge); }
+.lp-billing button { padding: 9px 18px; font: 600 14px/1 inherit; font-family: inherit; color: var(--lp-text); background: transparent; border: 0; cursor: pointer; }
+.lp-billing button + button { border-inline-start: 1px solid var(--lp-edge); }
+.lp-billing button[aria-checked="true"] { background: var(--lp-strong); color: var(--lp-card); }
+.lp-billing button:focus-visible { outline: 2px solid var(--lp-blue); outline-offset: 2px; }
 .lp-plan ul { list-style: none; display: grid; gap: 8px; margin-top: 6px; font-size: 15px; line-height: 1.45; }
 .lp-plan li { display: flex; align-items: baseline; gap: 10px; }
 .lp-plan li::before { content: ''; flex: none; width: 8px; height: 8px; background: var(--lp-blue); transform: translateY(-1px); }
+.lp-plan li { position: relative; }
+.lp-plan-info { display: inline-flex; vertical-align: -2px; margin-inline-start: 6px; padding: 2px; border: 0; background: none; color: var(--lp-faint); cursor: pointer; border-radius: 50%; }
+.lp-plan-info:hover, .lp-plan-info[aria-expanded="true"] { color: var(--lp-strong); }
+.lp-plan-info:focus-visible { outline: 2px solid var(--lp-blue); outline-offset: 1px; }
+.lp-plan-tip { display: none; position: absolute; z-index: 5; top: calc(100% + 6px); inset-inline: 18px 0; padding: 10px 12px; font-size: 13px; line-height: 1.5;
+  background: var(--lp-bg); color: var(--lp-text); border: 1px solid var(--lp-edge); box-shadow: 0 8px 24px rgb(0 0 0 / 0.18); }
+.lp-plan li:has(.lp-plan-info:hover) .lp-plan-tip, .lp-plan li:has(.lp-plan-info:focus-visible) .lp-plan-tip, .lp-plan li.open .lp-plan-tip { display: block; }
 .lp-soon { display: inline-block; margin-left: 2px; padding: 0 6px; font: 600 10.5px/1.6 var(--lp-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lp-tag); border: 1px solid currentColor; vertical-align: 1px; white-space: nowrap; }
 .lp-selfhost + .lp-selfhost { margin-top: 16px; }
 .lp-selfhost, .lp-agents-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: 32px; padding: 28px 32px; border: 2px solid var(--lp-strong); }
@@ -1733,6 +1858,8 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .docs-search-clear:hover { color: var(--text-primary); }
 .docs-search-results { display: flex; flex-direction: column; }
 .docs-search-note { margin: 0; padding: 4px 20px; font-size: 13px; color: var(--text-muted); }
+/* A page shown in English because it isn't translated into the language chosen */
+.docs-fallback { margin: 0 0 20px; padding: 10px 14px; font-size: 13.5px; color: var(--text-muted); border-left: 3px solid var(--border); background: var(--bg-secondary, transparent); }
 .docs-search-result { display: flex; flex-direction: column; gap: 3px; width: 100%; padding: 8px 20px; text-align: left; background: none; border: none; cursor: pointer; }
 .docs-search-result:hover, .docs-search-result:focus-visible { background: rgba(255,255,255,0.04); outline: none; }
 .docs-search-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
@@ -1979,7 +2106,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .signin-title { font-family: var(--hp-display); font-size: 36px; font-weight: 700; color: var(--text-primary); margin: 0; cursor: pointer; }
 .signin-message { color: var(--text-secondary); margin-top: 8px; font-size: 15px; }
 .signin-box { width: min(360px, 100%); display: flex; flex-direction: column; gap: 12px; padding: 28px 24px; background: var(--bg-card); border: 1px solid var(--hp-edge); box-shadow: var(--hp-small-shadow); }
-.signin-provider { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 11px 16px; font: 600 15px/1.2 'Inter', sans-serif; color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border-light); cursor: pointer; }
+.signin-provider { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 11px 16px; font: 600 15px/1.2 var(--px-font-ui), sans-serif; color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border-light); cursor: pointer; }
 .signin-provider:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--text-secondary); }
 .signin-provider:disabled { cursor: default; opacity: 0.7; }
 .signin-error { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--hp-tag); }
@@ -1991,12 +2118,12 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .signin-or { display: flex; align-items: center; gap: 10px; margin: 4px 0; color: var(--text-muted); font-size: 12px; }
 .signin-or::before, .signin-or::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 .signin-email { display: flex; flex-direction: column; gap: 10px; }
-.signin-input { width: 100%; padding: 11px 12px; font: 15px/1.2 'Inter', sans-serif; color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border-light); }
+.signin-input { width: 100%; padding: 11px 12px; font: 15px/1.2 var(--px-font-ui), sans-serif; color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border-light); }
 .signin-input:focus { outline: none; border-color: var(--accent); }
 
 /* The dashboard's account menu (components/AccountMenu.jsx) */
 .account-menu { position: relative; }
-.account-avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; overflow: hidden; border: none; cursor: pointer; background: var(--accent); color: #fff; font: 600 13px/1 'Inter', sans-serif; }
+.account-avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; overflow: hidden; border: none; cursor: pointer; background: var(--accent); color: #fff; font: 600 13px/1 var(--px-font-ui), sans-serif; }
 .account-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .account-menu .menu-dropdown { position: absolute; right: 0; top: calc(100% + 6px); min-width: 240px; }
 .account-menu-who { padding: 8px 10px 6px; font-size: 12px; color: var(--text-secondary); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 280px; }
@@ -2008,3 +2135,18 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .account-providers li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); background: var(--bg-primary); font-size: 13px; }
 .account-providers li > span { flex: 1; }
 .account-providers button:disabled { opacity: 0.5; cursor: default; }
+
+/* Right-to-left languages (Arabic): the page's chrome mirrors, but a slide is
+   the author's, laid out left to right in pixels, so the canvas, its rulers,
+   thumbnails and previews keep left to right; fields take the direction of
+   what is typed in them (code, LaTeX and URLs stay left to right) */
+[dir="rtl"] .canvas-area,
+[dir="rtl"] .slide-thumb,
+[dir="rtl"] .slide-canvas,
+[dir="rtl"] .reveal,
+[dir="rtl"] pre,
+[dir="rtl"] code,
+[dir="rtl"] .cm-editor,
+[dir="rtl"] .px-wordmark { direction: ltr; }
+[dir="rtl"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[dir="rtl"] textarea { unicode-bidi: plaintext; }

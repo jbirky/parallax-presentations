@@ -1,26 +1,98 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { Search, Replace, X, ChevronUp, ChevronDown, CaseSensitive } from 'lucide-react'
+import { useT } from '../i18n'
+import { textFields, getAtPath, setTextField } from '../utils/textFields'
+
+// What Find and Replace searches: every element's prose (utils/textFields.js),
+// as plain strings, short labels and text boxes' HTML (only its visible text);
+// and code blocks' code, as it always has. DSL sources (Markdown, charts,
+// scores) are left alone, so a replacement can't break their syntax.
+const SEARCHED = new Set(['plain', 'label', 'html'])
+
+export function searchFields(el) {
+  const out = textFields(el).filter(f => SEARCHED.has(f.kind))
+  if (el?.type === 'code' && typeof el.content === 'string' && el.content) out.push({ path: ['content'], kind: 'plain', value: el.content })
+  return out
+}
 
 function stripHtml(html) {
   const doc = new DOMParser().parseFromString(html || '', 'text/html')
   return doc.body.textContent || ''
 }
 
-function replaceInHtml(html, searchTerm, replaceTerm, matchCase) {
-  const flags = matchCase ? 'g' : 'gi'
-  const escaped = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const regex = new RegExp(escaped, flags)
-  // Parse HTML, walk text nodes, replace
+const termRegex = (term, matchCase, global) =>
+  new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), (global ? 'g' : '') + (matchCase ? '' : 'i'))
+
+// `text` with the occurrence of `term` numbered `nth` (or every one, for
+// nth null) replaced
+function replaceText(text, term, replacement, matchCase, nth) {
+  let i = -1
+  return text.replace(termRegex(term, matchCase, true), m => (nth == null || ++i === nth ? replacement : m))
+}
+
+// The same in HTML's text nodes, counting occurrences across them in order
+function replaceInHtml(html, term, replacement, matchCase, nth) {
   const doc = new DOMParser().parseFromString(html || '', 'text/html')
-  function walkTextNodes(node) {
+  let seen = 0
+  function walk(node) {
     if (node.nodeType === 3) {
-      node.textContent = node.textContent.replace(regex, replaceTerm)
+      const text = node.textContent
+      const count = (text.match(termRegex(term, matchCase, true)) || []).length
+      if (nth == null) node.textContent = replaceText(text, term, replacement, matchCase, null)
+      else if (nth >= seen && nth < seen + count) node.textContent = replaceText(text, term, replacement, matchCase, nth - seen)
+      seen += count
     } else {
-      node.childNodes.forEach(walkTextNodes)
+      node.childNodes.forEach(walk)
     }
   }
-  walkTextNodes(doc.body)
+  walk(doc.body)
   return doc.body.innerHTML
+}
+
+// Every occurrence of `term`: { slideIndex, elementId, elementType, path, kind, nth, pos }
+export function findMatches(presentation, term, matchCase) {
+  const matches = []
+  if (!term || !presentation) return matches
+  const needle = matchCase ? term : term.toLowerCase()
+  ;(presentation.slides || []).forEach((slide, si) => {
+    (slide.elements || []).forEach(el => {
+      for (const f of searchFields(el)) {
+        const text = f.kind === 'html' ? stripHtml(f.value) : f.value
+        const compare = matchCase ? text : text.toLowerCase()
+        let pos = 0, nth = 0
+        while ((pos = compare.indexOf(needle, pos)) !== -1) {
+          matches.push({ slideIndex: si, elementId: el.id, elementType: el.type, path: f.path, kind: f.kind, nth: nth++, pos })
+          pos += needle.length
+        }
+      }
+    })
+  })
+  return matches
+}
+
+function replaceField(el, field, term, replacement, matchCase, nth) {
+  const value = getAtPath(el, field.path)
+  if (typeof value !== 'string') return el
+  const next = field.kind === 'html'
+    ? replaceInHtml(value, term, replacement, matchCase, nth)
+    : replaceText(value, term, replacement, matchCase, nth)
+  return next === value ? el : setTextField(el, field.path, next)
+}
+
+// The slides with one match replaced
+export function replaceMatch(presentation, match, term, replacement, matchCase) {
+  return presentation.slides.map((slide, si) => si !== match.slideIndex ? slide : {
+    ...slide,
+    elements: (slide.elements || []).map(el => el.id !== match.elementId ? el : replaceField(el, match, term, replacement, matchCase, match.nth)),
+  })
+}
+
+// The slides with every match replaced
+export function replaceAll(presentation, term, replacement, matchCase) {
+  return presentation.slides.map(slide => ({
+    ...slide,
+    elements: (slide.elements || []).map(el => searchFields(el).reduce((acc, f) => replaceField(acc, f, term, replacement, matchCase, null), el)),
+  }))
 }
 
 export default function FindReplaceBar({ presentation, onUpdatePresentation, currentSlideIndex, onNavigateToSlide, onClose }) {
@@ -30,29 +102,13 @@ export default function FindReplaceBar({ presentation, onUpdatePresentation, cur
   const [showReplace, setShowReplace] = useState(false)
   const [currentMatchIdx, setCurrentMatchIdx] = useState(0)
   const searchRef = useRef(null)
+  const t = useT()
 
   useEffect(() => {
     searchRef.current?.focus()
   }, [])
 
-  const matches = []
-  if (searchTerm && presentation) {
-    const term = matchCase ? searchTerm : searchTerm.toLowerCase()
-    presentation.slides.forEach((slide, si) => {
-      (slide.elements || []).forEach(el => {
-        let text = ''
-        if (el.type === 'text') text = stripHtml(el.content)
-        else if (el.type === 'code' || el.type === 'text3d') text = el.content || ''
-        else if (el.type === 'shape' && el.text) text = el.text
-        const compare = matchCase ? text : text.toLowerCase()
-        let pos = 0
-        while ((pos = compare.indexOf(term, pos)) !== -1) {
-          matches.push({ slideIndex: si, elementId: el.id, elementType: el.type, pos })
-          pos += term.length
-        }
-      })
-    })
-  }
+  const matches = findMatches(presentation, searchTerm, matchCase)
 
   const navigateToMatch = useCallback((idx) => {
     if (matches.length === 0) return
@@ -68,47 +124,12 @@ export default function FindReplaceBar({ presentation, onUpdatePresentation, cur
     if (!matches.length || !replaceTerm) return
     const match = matches[currentMatchIdx]
     if (!match) return
-    const newSlides = presentation.slides.map((slide, si) => {
-      if (si !== match.slideIndex) return slide
-      return {
-        ...slide,
-        elements: slide.elements.map(el => {
-          if (el.id !== match.elementId) return el
-          if (el.type === 'text') {
-            return { ...el, content: replaceInHtml(el.content, searchTerm, replaceTerm, matchCase) }
-          }
-          if (el.type === 'code' || el.type === 'text3d') {
-            const flags = matchCase ? '' : 'i'
-            const escaped = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-            return { ...el, content: (el.content || '').replace(new RegExp(escaped, flags), replaceTerm) }
-          }
-          if (el.type === 'shape') {
-            const flags = matchCase ? '' : 'i'
-            const escaped = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-            return { ...el, text: (el.text || '').replace(new RegExp(escaped, flags), replaceTerm) }
-          }
-          return el
-        })
-      }
-    })
-    onUpdatePresentation({ slides: newSlides })
+    onUpdatePresentation({ slides: replaceMatch(presentation, match, searchTerm, replaceTerm, matchCase) })
   }
 
   const handleReplaceAll = () => {
     if (!matches.length || !replaceTerm) return
-    const flags = matchCase ? 'g' : 'gi'
-    const escaped = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    const regex = new RegExp(escaped, flags)
-    const newSlides = presentation.slides.map(slide => ({
-      ...slide,
-      elements: (slide.elements || []).map(el => {
-        if (el.type === 'text') return { ...el, content: replaceInHtml(el.content, searchTerm, replaceTerm, matchCase) }
-        if (el.type === 'code' || el.type === 'text3d') return { ...el, content: (el.content || '').replace(regex, replaceTerm) }
-        if (el.type === 'shape' && el.text) return { ...el, text: el.text.replace(regex, replaceTerm) }
-        return el
-      })
-    }))
-    onUpdatePresentation({ slides: newSlides })
+    onUpdatePresentation({ slides: replaceAll(presentation, searchTerm, replaceTerm, matchCase) })
   }
 
   return (
@@ -120,7 +141,7 @@ export default function FindReplaceBar({ presentation, onUpdatePresentation, cur
           type="text"
           value={searchTerm}
           onChange={e => { setSearchTerm(e.target.value); setCurrentMatchIdx(0) }}
-          placeholder="Find..."
+          placeholder={t('toolbar.find.findPlaceholder')}
           className="find-input"
           onKeyDown={e => {
             if (e.key === 'Enter') { e.shiftKey ? handlePrev() : handleNext() }
@@ -128,15 +149,15 @@ export default function FindReplaceBar({ presentation, onUpdatePresentation, cur
           }}
         />
         <span className="find-count">{matches.length > 0 ? `${currentMatchIdx + 1}/${matches.length}` : '0'}</span>
-        <button className={`btn-icon find-btn ${matchCase ? 'active' : ''}`} onClick={() => setMatchCase(v => !v)} title="Match case">
+        <button className={`btn-icon find-btn ${matchCase ? 'active' : ''}`} onClick={() => setMatchCase(v => !v)} title={t('toolbar.find.matchCase')}>
           <CaseSensitive size={14} />
         </button>
-        <button className="btn-icon find-btn" onClick={handlePrev} title="Previous"><ChevronUp size={14} /></button>
-        <button className="btn-icon find-btn" onClick={handleNext} title="Next"><ChevronDown size={14} /></button>
-        <button className={`btn-icon find-btn ${showReplace ? 'active' : ''}`} onClick={() => setShowReplace(v => !v)} title="Toggle replace">
+        <button className="btn-icon find-btn" onClick={handlePrev} title={t('common.previous')}><ChevronUp size={14} /></button>
+        <button className="btn-icon find-btn" onClick={handleNext} title={t('common.next')}><ChevronDown size={14} /></button>
+        <button className={`btn-icon find-btn ${showReplace ? 'active' : ''}`} onClick={() => setShowReplace(v => !v)} title={t('toolbar.find.toggleReplace')}>
           <Replace size={14} />
         </button>
-        <button className="btn-icon find-btn" onClick={onClose} title="Close (Esc)">
+        <button className="btn-icon find-btn" onClick={onClose} title={t('toolbar.find.closeKeys', { keys: 'Esc' })}>
           <X size={14} />
         </button>
       </div>
@@ -147,12 +168,12 @@ export default function FindReplaceBar({ presentation, onUpdatePresentation, cur
             type="text"
             value={replaceTerm}
             onChange={e => setReplaceTerm(e.target.value)}
-            placeholder="Replace..."
+            placeholder={t('toolbar.find.replacePlaceholder')}
             className="find-input"
             onKeyDown={e => { if (e.key === 'Enter') handleReplace() }}
           />
-          <button className="btn btn-secondary find-action-btn" onClick={handleReplace} disabled={!matches.length}>Replace</button>
-          <button className="btn btn-secondary find-action-btn" onClick={handleReplaceAll} disabled={!matches.length}>All</button>
+          <button className="btn btn-secondary find-action-btn" onClick={handleReplace} disabled={!matches.length}>{t('toolbar.find.replace')}</button>
+          <button className="btn btn-secondary find-action-btn" onClick={handleReplaceAll} disabled={!matches.length}>{t('common.all')}</button>
         </div>
       )}
     </div>

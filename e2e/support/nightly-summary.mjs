@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Prints the nightly's results as a Markdown table, a row for each browser or
 // device on each OS, from the files results-reporter.ts wrote. The workflow

@@ -1,0 +1,156 @@
+{
+  "_review": [
+    "*"
+  ],
+  "deck": {
+    "untitled": "演示文稿",
+    "references": "参考文献"
+  },
+  "controls": {
+    "fullscreen": "全屏",
+    "fullscreenTitle": "进入全屏（F）",
+    "overview": "概览",
+    "overviewTitle": "幻灯片概览（G）",
+    "slides": "幻灯片",
+    "noSection": "（未分节）"
+  },
+  "frames": {
+    "graph": "图表",
+    "model": "3D 模型",
+    "molecule": "分子"
+  },
+  "print": {
+    "pdfTitle": "{title} — PDF",
+    "pages": {
+      "one": "{n} 页（分步内容已展开）",
+      "other": "{n} 页（分步内容已展开）"
+    },
+    "backgroundHint": "请在打印设置中启用“{setting}”",
+    "backgroundGraphics": "背景图形",
+    "print": "打印 / 另存为 PDF"
+  },
+  "poll": {
+    "next": "下一步 →",
+    "answer": "答案：{answer}",
+    "answerRange": "请回答 {min} 到 {max} 之间的数字",
+    "answersWhenClosed": "投票结束后显示答案",
+    "answerWords": "请用一个词或短语回答",
+    "wordsWhenClosed": "投票结束后显示词语",
+    "waitingForWords": "等待词语",
+    "askFromPhone": "在实时演示期间用手机提问",
+    "more": "+ 另外 {n} 条",
+    "questionsComing": "收到的问题会显示在这里",
+    "marketGame": "市场游戏：观众在实时演示中用手机买卖",
+    "orders": {
+      "one": "已收到 {n} 笔订单",
+      "other": "已收到 {n} 笔订单"
+    },
+    "buyersSellers": "{buyers} 位买家 · {sellers} 位卖家",
+    "marketHow": "买家出价，卖家要价。",
+    "units": "{n} 个单位",
+    "demand": "需求（出价）",
+    "supply": "供给（要价）",
+    "dashed": "虚线：真实价值和成本",
+    "supplyDemand": "供给与需求",
+    "priceLine": "价格 {price}",
+    "equilibrium": "均衡价格 {price}",
+    "answers": {
+      "one": "{n} 个回答",
+      "other": "{n} 个回答"
+    },
+    "average": "平均 {average}",
+    "waiting": "{n} 条等待审核",
+    "trades": {
+      "one": "{n} 笔成交",
+      "other": "{n} 笔成交"
+    },
+    "tradesOf": {
+      "one": "成交 {n} 笔，最多可能 {possible} 笔",
+      "other": "成交 {n} 笔，最多可能 {possible} 笔"
+    },
+    "gains": "获得可能收益的 {percent}%",
+    "price": "价格 {price}",
+    "noPrice": "无价格：没有出价达到要价",
+    "median": "中位数 {median}",
+    "questionsLive": "在实时演示中，问题会显示在这里",
+    "onceApproved": "经你审核后",
+    "marketOpen": "市场{state}",
+    "marketClosed": "市场{state}",
+    "ordersLive": "在实时演示中，订单会显示在这里",
+    "votingOpen": "投票{state}",
+    "winnerNext": "下一步显示胜出项",
+    "pickAll": "可多选",
+    "votingClosed": "投票{state}",
+    "marketOpenWord": "进行中",
+    "marketClosedWord": "已结束",
+    "votingOpenWord": "进行中",
+    "votingClosedWord": "已结束",
+    "wordsLive": "在实时演示中，词语会显示在这里",
+    "ratingsLive": "在实时演示中，评分会显示在这里",
+    "winnerSlideNext": "接下来显示胜出答案对应的幻灯片",
+    "votesLive": "在实时演示中，投票会显示在这里",
+    "severalAllowed": "可选多个答案",
+    "fromTo": "从 {min} 到 {max}",
+    "clickToGo": "点击答案，跳转到对应的幻灯片",
+    "answerOnPhone": "用手机作答：{link}",
+    "scanOrGo": "扫码，或访问",
+    "waitingForAnswers": "等待回答"
+  },
+  "annotate": {
+    "toolbar": "批注",
+    "toggle": "批注（D）",
+    "pen": "画笔",
+    "highlighter": "荧光笔",
+    "eraser": "橡皮擦（E）",
+    "laser": "激光笔",
+    "red": "红色",
+    "orange": "橙色",
+    "green": "绿色",
+    "blue": "蓝色",
+    "purple": "紫色",
+    "white": "白色",
+    "black": "黑色",
+    "thin": "细",
+    "medium": "中",
+    "thick": "粗",
+    "undo": "撤销（Ctrl+Z）",
+    "clear": "清除本页笔迹",
+    "clearConfirm": "清除本页的笔迹？",
+    "newBoard": "在本页后新建白板",
+    "board": "白板",
+    "deleteBoard": "删除此白板",
+    "deleteBoardConfirm": "删除此白板及其笔迹？",
+    "stop": "停止批注（Esc）",
+    "done": "完成",
+    "saving": "正在保存…",
+    "saved": "已保存",
+    "keptLocally": "已保存在此设备上，下次打开演示文稿时会同步保存。"
+  },
+  "presenter": {
+    "windowTitle": "演讲者视图 — {title}",
+    "slideOf": "第 {n} / {total} 页",
+    "prev": "← 上一页",
+    "prevTitle": "上一页（←）",
+    "next": "下一页 →",
+    "nextTitle": "下一页（→）",
+    "elapsed": "已用时间",
+    "notes": "演讲者备注",
+    "noNotes": "本页没有备注",
+    "upcoming": "后续幻灯片",
+    "presentingIn": "正在以{language}演示",
+    "showSourceNotes": "显示{language}备注",
+    "sourceNotes": "{language}备注"
+  },
+  "elements": {
+    "play": "播放",
+    "stop": "停止",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "showWhole": "显示整张图片",
+    "fade": "在两张图片之间渐变"
+  },
+  "language": {
+    "choose": "语言",
+    "machine": "机器翻译"
+  }
+}

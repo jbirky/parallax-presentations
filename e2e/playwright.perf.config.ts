@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Speed and memory of the fixture decks (cross-platform testing, phase 4).
 // Timing is only comparable on one machine left alone, so these run nightly on

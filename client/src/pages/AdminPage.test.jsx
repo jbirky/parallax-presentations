@@ -187,12 +187,21 @@ describe('plan editor', () => {
     expect(toPlanForm({ ...free, liveDatasets: 1, minRefresh: 'daily' })).toMatchObject({ liveDatasets: '1', minRefresh: 'daily' })
     expect(fromPlanForm({ ...form, liveDatasets: '25', minRefresh: 'hourly' })).toMatchObject({ liveDatasets: 25, minRefresh: 'hourly' })
     expect(fromPlanForm({ ...form, liveDatasets: '' })).toMatchObject({ liveDatasets: 0 })
+    // Translations: languages per presentation, blank for unlimited
+    expect(toPlanForm({ ...free, maxTranslations: 1 })).toMatchObject({ maxTranslations: '1' })
+    expect(toPlanForm({ ...pro, maxTranslations: null })).toMatchObject({ maxTranslations: '' })
+    expect(fromPlanForm({ ...form, maxTranslations: '3' })).toMatchObject({ maxTranslations: 3 })
+    expect(fromPlanForm({ ...form, maxTranslations: '' })).toMatchObject({ maxTranslations: null })
+    expect(toPlanForm({ ...free, maxCollaborators: 1 })).toMatchObject({ maxCollaborators: '1' })
+    expect(fromPlanForm({ ...form, maxCollaborators: '' })).toMatchObject({ maxCollaborators: null })
+    expect(fromPlanForm({ ...form, maxCollaborators: '4' })).toMatchObject({ maxCollaborators: 4 })
+    expect(planEditEffects({ ...free, maxTranslations: null }, { ...free, maxTranslations: 1 }, 2).join(' ')).toMatch(/more than 1 language keep them/)
   })
 
   it('warns about what a save does to accounts on the plan', () => {
     expect(planEditEffects(free, { ...free, storageBytes: 50 * MB, maxPresentations: 2 }, 1)).toEqual([
       'Accounts on it storing more than 50 MB can’t upload until they free space.',
-      'Accounts on it with more than 2 presentations can edit only their 2 newest; older ones become read-only.',
+      'Accounts on it with more than 2 presentations can’t make more, and can edit only their 2 newest; older ones become read-only.',
     ])
     expect(planEditEffects(pro, { ...pro, stripePriceId: 'price_new123' }, 0)[0]).toContain('Existing subscribers stay on the old price')
     expect(planEditEffects(free, { ...free, name: 'Starter' }, 9)).toEqual([])

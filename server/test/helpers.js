@@ -15,6 +15,13 @@ const DB = process.env.TEST_DATABASE_URL
 const DB_UNVERIFIED = DB && (DB.includes('sslmode=') ? DB : DB + (DB.includes('?') ? '&' : '?') + 'sslmode=no-verify')
 const serverDir = path.join(__dirname, '..')
 
+// The test plan's limits: none (startCloudServer's setPlan)
+const TEST_PLAN = {
+  id: 'test', name: 'Test (no limits)', storageBytes: 1e12, maxPresentations: Infinity, maxFileBytes: null,
+  stripePriceId: null, priceLabel: null, public: false, sortOrder: 99, liveDatasets: 1000, minRefresh: 'hourly',
+  perSeat: false, minSeats: null, maxTranslations: null, maxCollaborators: null, prices: [],
+}
+
 function stub(moduleName, exports) {
   const file = require.resolve(moduleName, { paths: [serverDir] })
   require.cache[file] = { id: file, filename: file, loaded: true, exports, children: [], paths: [] }
@@ -120,12 +127,43 @@ async function startCloudServer({ env = {}, port = 0 } = {}) {
     assert.equal((await call(who, 'POST', `/api/invites/${inviteToken}/accept`)).status, 200)
   }
 
+  // A plan with no limits, "test", for tests whose people would otherwise
+  // run into the Free plan's (presentations, editors, translations, live
+  // datasets) though the limits aren't what they test. It exists only in the
+  // test database (a row, kept through an admin's plan edits reloading the
+  // table) and in this server's plans. Tests of the limits stay on Free.
+  await pool.query(
+    `INSERT INTO plans (id, name, storage_bytes, max_presentations, public, sort_order, live_datasets, min_refresh, max_translations, max_collaborators)
+     VALUES ('test', 'Test (no limits)', $1, NULL, FALSE, 99, 1000, 'hourly', NULL, NULL)
+     ON CONFLICT (id) DO NOTHING`, [TEST_PLAN.storageBytes])
+  const plans = require('../services/plans')
+  plans.PLAN_LIMITS.test = { ...plans.planFor('pro'), ...TEST_PLAN }
+
+  // Puts `who` on `plan` ('test', 'free', 'pro'…) the way an admin does, so
+  // their next request reads it (the server caches each account's plan).
+  // Makes the account first if it isn't there yet. Not for AUTH_PROVIDER=
+  // better-auth servers, whose users aren't X-Test-User names.
+  async function setPlan(who, plan) {
+    const admin = `plan-admin-${run}`
+    await call(admin, 'GET', '/api/me')
+    await call(who, 'GET', '/api/me')
+    const before = process.env.ADMIN_USER_IDS
+    process.env.ADMIN_USER_IDS = [before, await userId(admin)].filter(Boolean).join(',')
+    try {
+      const res = await call(admin, 'POST', `/api/admin/users/${await userId(who)}/plan`, { plan })
+      assert.equal(res.status, 200, `${who} onto ${plan}: ${JSON.stringify(res.body)}`)
+    } finally {
+      if (before === undefined) delete process.env.ADMIN_USER_IDS
+      else process.env.ADMIN_USER_IDS = before
+    }
+  }
+
   async function stop() {
     server.close()
     await pool.end()
   }
 
-  return { base, server, pool, run, user: name => `${name}-${run}`, call, userId, createDeck, invite, stop, clerkOptions, clerkEmails }
+  return { base, server, pool, run, user: name => `${name}-${run}`, call, userId, createDeck, invite, setPlan, stop, clerkOptions, clerkEmails }
 }
 
 // Waits until check() is truthy, or fails after `ms`

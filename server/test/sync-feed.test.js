@@ -1,0 +1,197 @@
+// The desktop app's offline copy (services/sync-feed.js): it signs in as an
+// OAuth app of its own (software_id parallax-desktop, a loopback redirect on
+// any port), then reads the manifest, presentations and their files with
+// that access token. Against the Postgres in TEST_DATABASE_URL, with Better
+// Auth as the provider; needs Node 22.
+
+const { describe, it, before, after } = require('node:test')
+const assert = require('node:assert/strict')
+const crypto = require('crypto')
+const fs = require('fs')
+const path = require('path')
+const { DB, startCloudServer, BETTER_AUTH_TEST_SECRET } = require('./helpers')
+const { uploadRefs } = require('../services/sync-feed')
+
+const nodeMajor = Number(process.versions.node.split('.')[0])
+const skip = !DB ? 'TEST_DATABASE_URL is not set' : nodeMajor < 22 ? 'Better Auth needs Node 22' : false
+
+const ORIGIN = 'https://parallax-presentations.com'
+const b64u = buf => Buffer.from(buf).toString('base64url')
+const PNG = Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63f8cfc0f01f0005000201a5e2b6e30000000049454e44ae426082', 'hex')
+
+describe('which files a deck points at', () => {
+  it('finds /uploads paths anywhere in the deck, and nothing that leads out', () => {
+    const deck = {
+      slides: [{ elements: [
+        { type: 'image', src: '/uploads/abc/pic.png' },
+        { type: 'text', content: '<img src="/uploads/abc/two.jpg">' },
+        { type: 'html', content: 'fetch("/uploads/../../etc/passwd")' },
+      ] }],
+      themeCss: '@font-face { src: url(/uploads/fonts/Plex.woff2) }',
+    }
+    assert.deepEqual([...uploadRefs(deck)].sort(), ['abc/pic.png', 'abc/two.jpg', 'fonts/Plex.woff2'])
+  })
+})
+
+describe('the desktop app’s offline copy', { skip }, () => {
+  let t, ctx
+  before(async () => {
+    t = await startCloudServer({ env: { AUTH_PROVIDER: 'better-auth', BETTER_AUTH_SECRET: BETTER_AUTH_TEST_SECRET } })
+    ctx = await require('../auth').getAuth().$context
+  })
+  after(async () => { await t?.stop() })
+
+  const local = url => url.replace(ORIGIN, t.base)
+  async function signedIn(name) {
+    const user = await ctx.test.saveUser(ctx.test.createUser({ email: `${t.user(name)}@test.local`, name, emailVerified: true }))
+    const { headers } = await ctx.test.login({ userId: user.id })
+    const cookie = headers.get('cookie')
+    const { token } = await (await fetch(`${t.base}/api/session-token`, { headers: { cookie } })).json()
+    return { user, cookie, api: token }
+  }
+  async function call(token, method, url, body) {
+    const res = await fetch(t.base + url, {
+      method, headers: { authorization: `Bearer ${token}`, ...(body !== undefined && { 'content-type': 'application/json' }) },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
+    const text = await res.text()
+    let json = null
+    try { json = JSON.parse(text) } catch {}
+    return { status: res.status, body: json, text, headers: res.headers }
+  }
+
+  // The desktop app's sign-in (electron/cloud-sync.js): register as a native
+  // app, then PKCE through the browser, on a port of its own
+  async function signInDevice(person, { software = 'parallax-desktop', name = 'Parallax for Linux on test-box' } = {}) {
+    const reg = await fetch(`${t.base}/api/auth/oauth2/register`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        client_name: name, ...(software && { software_id: software }), application_type: 'native',
+        redirect_uris: ['http://127.0.0.1/callback'], grant_types: ['authorization_code', 'refresh_token'],
+        response_types: ['code'], token_endpoint_auth_method: 'none',
+      }),
+    })
+    const client = await reg.json()
+    assert.equal(reg.status, 201, JSON.stringify(client))
+    const redirect = 'http://127.0.0.1:53127/callback'
+    const verifier = b64u(crypto.randomBytes(32))
+    const url = new URL(`${t.base}/api/auth/oauth2/authorize`)
+    Object.entries({
+      response_type: 'code', client_id: client.client_id, redirect_uri: redirect, scope: 'openid profile email offline_access',
+      state: 's', code_challenge: b64u(crypto.createHash('sha256').update(verifier).digest()), code_challenge_method: 'S256', resource: `${ORIGIN}/mcp`,
+    }).forEach(([k, v]) => url.searchParams.set(k, v))
+    const res = await fetch(url, { redirect: 'manual', headers: { accept: 'text/html', 'sec-fetch-mode': 'navigate', cookie: person.cookie } })
+    const to = res.status === 302 ? res.headers.get('location') : (await res.json().catch(() => ({}))).url
+    assert.ok(to, `authorize answered ${res.status}`)
+    const toConsent = new URL(to, ORIGIN)
+    assert.equal(toConsent.pathname, '/oauth/consent')
+    const agreed = await (await fetch(`${t.base}/api/auth/oauth2/consent`, {
+      method: 'POST', headers: { cookie: person.cookie, origin: ORIGIN, 'content-type': 'application/json' },
+      body: JSON.stringify({ accept: true, oauth_query: toConsent.search.slice(1) }),
+    })).json()
+    const code = new URL(agreed.url).searchParams.get('code')
+    const tokens = await (await fetch(local(`${ORIGIN}/api/auth/oauth2/token`), {
+      method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ grant_type: 'authorization_code', code, redirect_uri: redirect, client_id: client.client_id, code_verifier: verifier, resource: `${ORIGIN}/mcp` }),
+    })).json()
+    assert.ok(tokens.access_token, JSON.stringify(tokens))
+    assert.ok(tokens.refresh_token)
+    return { client, ...tokens }
+  }
+
+  let ada, bea, device, own, shared, theirs, file
+  it('signs the desktop app in from the browser and lists it as a computer', async () => {
+    ada = await signedIn('ada')
+    bea = await signedIn('bea')
+    device = await signInDevice(ada)
+    // It reads nothing until it asks, so ask once: it becomes a device row
+    assert.equal((await call(device.access_token, 'GET', '/api/sync/manifest')).status, 200)
+    const { body } = await call(ada.api, 'GET', '/api/me/ai-tokens')
+    const row = body.apps.find(a => a.name === 'Parallax for Linux on test-box')
+    assert.equal(row.device, true)
+    assert.equal(row.host, '')
+  })
+
+  it('lists what the copy holds: own decks and those shared with the person, not others', async () => {
+    own = (await call(ada.api, 'POST', '/api/presentations', { title: 'Own talk' })).body.id
+    theirs = (await call(bea.api, 'POST', '/api/presentations', { title: 'Bea alone' })).body.id
+    shared = (await call(bea.api, 'POST', '/api/presentations', { title: 'Bea shares' })).body.id
+    const { inviteToken } = (await call(bea.api, 'POST', `/api/presentations/${shared}/invite`)).body
+    assert.equal((await call(ada.api, 'POST', `/api/invites/${inviteToken}/accept`)).status, 200)
+
+    const res = await call(device.access_token, 'GET', '/api/sync/manifest')
+    assert.equal(res.status, 200)
+    assert.equal(res.body.account.email, `${t.user('ada')}@test.local`)
+    const byId = Object.fromEntries(res.body.decks.map(d => [d.id, d]))
+    assert.equal(byId[own].role, 'owner')
+    assert.equal(byId[shared].role, 'editor')
+    assert.equal(byId[theirs], undefined)
+    assert.match(byId[own].stamp, /^[0-9a-f]{24}$/)
+
+    // Unchanged: 304 with the same ETag
+    const again = await fetch(`${t.base}/api/sync/manifest`, { headers: { authorization: `Bearer ${device.access_token}`, 'if-none-match': res.headers.get('etag') } })
+    assert.equal(again.status, 304)
+  })
+
+  it('gives a deck with the files it points at, and only those files', async () => {
+    const userId = (await t.pool.query('SELECT id FROM users WHERE auth_id = $1', [ada.user.id])).rows[0].id
+    file = `${own}/pic.png`
+    fs.mkdirSync(path.join(process.env.SLIDES_UPLOADS_DIR, own), { recursive: true })
+    fs.writeFileSync(path.join(process.env.SLIDES_UPLOADS_DIR, file), PNG)
+    const sha = crypto.createHash('sha256').update(PNG).digest('hex')
+    await t.pool.query(
+      'INSERT INTO uploads (presentation_id, user_id, filename, storage_key, content_type, size_bytes, file_hash) VALUES ($1, $2, $3, $4, $5, $6, $7)',
+      [own, userId, file, `local:${file}`, 'image/png', PNG.length, sha])
+    // A file of Bea's the deck doesn't point at
+    await t.pool.query(
+      'INSERT INTO uploads (presentation_id, user_id, filename, storage_key, content_type, size_bytes) VALUES ($1, NULL, $2, $3, $4, $5)',
+      [theirs, `${theirs}/secret.png`, `local:${theirs}/secret.png`, 'image/png', 4])
+    const deck = (await call(ada.api, 'GET', `/api/presentations/${own}`)).body
+    const before = (await call(device.access_token, 'GET', '/api/sync/manifest')).body.decks.find(d => d.id === own).stamp
+    const saved = await call(ada.api, 'PUT', `/api/presentations/${own}`, {
+      ...deck, slides: [{ id: 's1', elements: [{ id: 'e1', type: 'image', x: 0, y: 0, width: 100, height: 100, src: `/uploads/${file}` }] }],
+    })
+    assert.equal(saved.status, 200, saved.text)
+    const after = (await call(device.access_token, 'GET', '/api/sync/manifest')).body.decks.find(d => d.id === own).stamp
+    assert.notEqual(after, before)
+
+    const got = await call(device.access_token, 'GET', `/api/sync/decks/${own}`)
+    assert.equal(got.status, 200, got.text)
+    assert.equal(got.body.role, 'owner')
+    assert.equal(got.body.deck.slides[0].elements[0].src, `/uploads/${file}`)
+    assert.deepEqual(got.body.files, [{ name: file, sha256: sha, size: PNG.length }])
+
+    const bytes = await fetch(`${t.base}/api/sync/decks/${own}/files/${file}`, { headers: { authorization: `Bearer ${device.access_token}` } })
+    assert.equal(bytes.status, 200)
+    assert.deepEqual(Buffer.from(await bytes.arrayBuffer()), PNG)
+    // Not a file the deck doesn't point at, nor another person's deck
+    assert.equal((await call(device.access_token, 'GET', `/api/sync/decks/${own}/files/${theirs}/secret.png`)).status, 404)
+    assert.equal((await call(device.access_token, 'GET', `/api/sync/decks/${theirs}`)).status, 404)
+    assert.equal((await call(device.access_token, 'GET', `/api/sync/decks/${shared}`)).status, 200)
+  })
+
+  it('keeps the desktop app’s sign-in to the copy, and other sign-ins out of it', async () => {
+    // Not /mcp
+    const mcp = await fetch(`${t.base}/mcp`, {
+      method: 'POST', headers: { authorization: `Bearer ${device.access_token}`, 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 't', version: '1' } } }),
+    })
+    assert.equal(mcp.status, 403)
+    // An AI app's sign-in doesn't read the copy, nor a session's token
+    const agent = await signInDevice(ada, { software: null, name: 'Some agent' })
+    assert.equal((await call(agent.access_token, 'GET', '/api/sync/manifest')).status, 403)
+    assert.equal((await call(ada.api, 'GET', '/api/sync/manifest')).status, 401)
+    assert.equal((await call('nonsense', 'GET', '/api/sync/manifest')).status, 401)
+  })
+
+  it('stops a device signed out in account settings, and stops listing it', async () => {
+    const { body } = await call(ada.api, 'GET', '/api/me/ai-tokens')
+    const row = body.apps.find(a => a.device)
+    assert.equal((await call(ada.api, 'DELETE', `/api/me/ai-tokens/${row.id}`)).status, 200)
+    const res = await call(device.access_token, 'GET', '/api/sync/manifest')
+    assert.equal(res.status, 401)
+    assert.equal(res.body.signedOut, true)
+    const listed = (await call(ada.api, 'GET', '/api/me/ai-tokens')).body.apps
+    assert.equal(listed.some(a => a.device), false)
+  })
+})

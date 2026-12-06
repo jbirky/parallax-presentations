@@ -1,0 +1,29 @@
+{
+  "_review": ["*"],
+  "unlimited": "Onbeperkt aantal presentaties",
+  "max": {
+    "one": "Tot {count} presentatie",
+    "other": "Tot {count} presentaties"
+  },
+  "storage": "{size} opslag",
+  "filesUpTo": "Bestanden tot {size} per stuk",
+  "percentOff": "{percent}% korting",
+  "amountOff": "{amount} korting",
+  "forMonths": {
+    "one": "{amount} gedurende {count} maand",
+    "other": "{amount} gedurende {count} maanden"
+  },
+  "firstTime": "{amount} de eerste keer",
+  "by": {
+    "month": "per maand",
+    "year": "per jaar"
+  },
+  "per": {
+    "month": "{amount} per maand",
+    "year": "{amount} per jaar"
+  },
+  "perSeat": {
+    "month": "{amount} per plaats per maand",
+    "year": "{amount} per plaats per jaar"
+  }
+}

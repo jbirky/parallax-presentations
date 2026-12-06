@@ -1,3 +1,8 @@
+import { apiErrorText, activeLocale, PSEUDO } from '../i18n'
+
+// A new presentation's language (deck.lang): the author's interface language
+const newDeckLang = () => { const l = activeLocale(); return l && l !== PSEUDO ? l : 'en' }
+
 let _getToken = async () => null
 export function setTokenGetter(fn) { _getToken = fn }
 // The signed-in user's session token, for live editing's WebSocket
@@ -64,7 +69,8 @@ async function datasetChecked(r, fallback) {
 async function checked(r, fallback) {
   const b = await safeJson(r)
   if (r.status === 409) throw Object.assign(new Error(b.message || 'Someone else saved this presentation'), { code: 'conflict', version: b.version })
-  if (!r.ok) throw Object.assign(new Error(b.message || b.error || fallback), { status: r.status })
+  // In the language showing when the server sent a code it has words for
+  if (!r.ok) throw Object.assign(new Error(apiErrorText(b) || b.message || b.error || fallback), { status: r.status, code: b.code })
   return b
 }
 
@@ -109,10 +115,11 @@ async function themeReply(r) {
 export const api = {
   getPresentations: () => authFetch(`${BASE}/presentations`).then(safeJson),
   getPresentation: (id) => authFetch(`${BASE}/presentations/${id}`).then(safeJson).then(deck => noteVersion(id, deck)),
+  // In the author's interface language unless `data` says otherwise
   createPresentation: (data) => authFetch(`${BASE}/presentations`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
+    body: JSON.stringify({ lang: newDeckLang(), ...data })
   }).then(async r => { const b = await safeJson(r); if (!r.ok) throw new Error(b.message || b.error || 'Create failed'); return b }),
   updatePresentation: savePresentation,
   // After a refused save, to save over the version that's there now
@@ -127,10 +134,11 @@ export const api = {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data)
   }).then(safeJson),
-  pushToGithub: (id, message) => authFetch(`${BASE}/presentations/${id}/github/push`, {
+  // lang: one of the deck's translations for the page pushed, else as written
+  pushToGithub: (id, message, lang) => authFetch(`${BASE}/presentations/${id}/github/push`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message }),
+    body: JSON.stringify(lang ? { message, lang } : { message }),
   }).then(async r => {
     const body = await safeJson(r)
     if (!r.ok) throw new Error(body.error || 'Push failed')
@@ -158,6 +166,10 @@ export const api = {
   }).then(safeJson),
 
   // Zotero
+  // Translation services under the person's own key (translation-services.js)
+  getTranslateConfig: () => authFetch(`${BASE}/translate/config`).then(adminJson('Failed')),
+  setTranslateKey: (provider, key) => authFetch(`${BASE}/translate/config/${encodeURIComponent(provider)}`, jsonBody('PUT', { key })).then(adminJson('Failed')),
+  translateTexts: ({ provider, source, target, texts }) => authFetch(`${BASE}/translate`, jsonBody('POST', { provider, source, target, texts })).then(adminJson('Translation failed')).then(b => b.texts),
   getZoteroConfig: () => authFetch(`${BASE}/zotero/config`).then(safeJson),
   saveZoteroConfig: (data) => authFetch(`${BASE}/zotero/config`, {
     method: 'POST',
@@ -368,8 +380,17 @@ export const api = {
   getPresentationUploads: (presentationId) => authFetch(`${BASE}/presentations/${presentationId}/uploads`).then(safeJson),
   deleteUpload: (id) => authFetch(`${BASE}/uploads/${id}`, { method: 'DELETE' }).then(async r => { const b = await safeJson(r); if (!r.ok) throw new Error(b.error || 'Delete failed'); return b }),
 
+  // The desktop app's offline copy of a Parallax account
+  // (server/services/cloud-mirror.js): null where there's none
+  getCloud: () => authFetch(`${BASE}/cloud`).then(r => (r.status === 404 ? null : checked(r, 'Could not read the offline copy'))),
+  signInCloud: () => authFetch(`${BASE}/cloud/sign-in`, { method: 'POST' }).then(r => checked(r, 'Could not sign in')),
+  syncCloud: () => authFetch(`${BASE}/cloud/sync`, { method: 'POST' }).then(r => checked(r, 'Could not sync')),
+  signOutCloud: () => authFetch(`${BASE}/cloud/sign-out`, { method: 'POST' }).then(r => checked(r, 'Could not sign out')),
+
   // User / plan
   getMe: () => authFetch(`${BASE}/me`).then(safeJson),
+  // The language the account reads Parallax in (i18n/index.jsx useAccountLocale)
+  setAccountLocale: locale => authFetch(`${BASE}/me/locale`, jsonBody('PUT', { locale })).then(r => checked(r, 'Could not save the language')),
   // Your data: a link that downloads everything as a zip, and deleting the
   // account after its grace period (server/services/account-*.js)
   startAccountExport: () => authFetch(`${BASE}/me/export`, { method: 'POST' }).then(r => checked(r, 'Could not start the download')),
@@ -520,7 +541,7 @@ export const api = {
   // The landing page's examples: { hero, examples }, or null
   getLandingExamples: () => _fetch(`${BASE}/examples`).then(r => (r.ok ? r.json() : null)),
   // A presentation of one's own from a landing page template: { id, title }
-  useTemplate: (slug) => authFetch(`${BASE}/landing-templates/${encodeURIComponent(slug)}/use`, { method: 'POST' }).then(r => checked(r, 'Could not make your copy')),
+  useTemplate: (slug) => authFetch(`${BASE}/landing-templates/${encodeURIComponent(slug)}/use`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: newDeckLang() }) }).then(r => checked(r, 'Could not make your copy')),
   // One of the landing page's example decks, or null
   getExample: (slug) => _fetch(`${BASE}/examples/${encodeURIComponent(slug)}`).then(r => (r.ok ? r.json() : null)),
   // Copies of the datasets an example deck plots, linked to presentation pid

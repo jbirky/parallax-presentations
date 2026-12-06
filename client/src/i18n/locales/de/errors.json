@@ -1,0 +1,43 @@
+{
+  "_review": [
+    "*"
+  ],
+  "file_too_big_guest": "Gast-Uploads sind auf {limit} pro Datei begrenzt.",
+  "file_too_big_team": "Dateien sind im {plan}-Tarif des Teams auf je {limit} begrenzt.",
+  "file_too_big_owner": "Dateien sind im {plan}-Tarif des Eigentümers auf je {limit} begrenzt.",
+  "file_too_big_own": "Dateien sind im {plan}-Tarif auf je {limit} begrenzt.",
+  "file_too_big_own_free": "Dateien sind im {plan}-Tarif auf je {limit} begrenzt.",
+  "storage_full_guest": "Der Gastspeicher ist voll ({limit}). Lösche einige Dateien, um mehr hochzuladen.",
+  "storage_full_team": "Der Speicher des Teams ist voll ({limit}). Bitte den Eigentümer um mehr Plätze oder lösche einige Dateien.",
+  "storage_full_owner": "Der Speicher des Eigentümers ist voll ({limit} im {plan}-Tarif). Bitte ihn, Platz zu schaffen.",
+  "storage_full_own": "Dein Speicher ist voll ({limit} im {plan}-Tarif). Lösche einige Dateien, um mehr hochzuladen.",
+  "storage_full_own_free": "Dein Speicher ist voll ({limit} im {plan}-Tarif). Lösche einige Dateien oder wechsle den Tarif, um mehr hochzuladen.",
+  "template_limit": "Du kannst bis zu {limit} Vorlagen behalten. Lösche eine, um eine neue zu speichern.",
+  "version_limit": "Eine Präsentation kann bis zu {limit} gespeicherte Versionen behalten. Lösche eine im Versionsverlauf, um eine neue zu speichern.",
+  "guest_presentation_limit": "Der Gastmodus ist auf eine Präsentation begrenzt.",
+  "presentation_limit": {
+    "one": "Der Tarif {plan} umfasst {count} Präsentation. Lösche eine, um eine neue zu erstellen.",
+    "other": "Der Tarif {plan} umfasst {count} Präsentationen. Lösche eine, um eine neue zu erstellen."
+  },
+  "collaborator_limit": {
+    "one": "Diese Präsentation ist im Tarif {plan}, der außer dem Inhaber {count} Mitbearbeiter erlaubt, und sie hat schon einen. Bitte den Inhaber, Platz zu schaffen oder den Tarif zu wechseln.",
+    "other": "Diese Präsentation ist im Tarif {plan}, der außer dem Inhaber {count} Mitbearbeiter erlaubt, und sie hat schon alle. Bitte den Inhaber, Platz zu schaffen oder den Tarif zu wechseln."
+  },
+  "guest_expired": "Diese Gastsitzung ist beendet.",
+  "guest_forbidden": "Erstelle ein kostenloses Konto, um diese Funktion zu nutzen.",
+  "view_only": "Du kannst diese Präsentation ansehen, aber nicht ändern.",
+  "not_signed_in": "Nicht angemeldet",
+  "live_limit": {
+    "one": "Der {plan}-Tarif enthält {count} Live-Datensatz, und du nutzt ihn bereits.",
+    "other": "Der {plan}-Tarif enthält {count} Live-Datensätze, und du nutzt alle."
+  },
+  "live_none": "Der {plan}-Tarif enthält keine Live-Datensätze.",
+  "team_no_room": "{team} hat dafür keinen Platz ({size}; {free} frei).",
+  "team_no_room_deck": "{team} hat keinen Platz für die Dateien und Daten ({size}; {free} frei).",
+  "own_no_room_deck": "Dein Speicher hat keinen Platz für die Dateien ({size}; {free} frei im {plan}-Tarif).",
+  "bad_locale": "Diese Sprache ist nicht verfügbar.",
+  "translation_limit": {
+    "one": "Diese Präsentation ist im Tarif {plan}, mit dem sich eine Präsentation in {count} Sprache übersetzen lässt. Mit Pro und Team übersetzt du in beliebig viele Sprachen. Entferne eine Sprache, um eine andere hinzuzufügen.",
+    "other": "Diese Präsentation ist im Tarif {plan}, mit dem sich eine Präsentation in {count} Sprachen übersetzen lässt. Mit Pro und Team übersetzt du in beliebig viele Sprachen. Entferne eine Sprache, um eine andere hinzuzufügen."
+  }
+}

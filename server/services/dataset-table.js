@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // A dataset in memory is a table: its column names in order, and an array of
 // values for each, all `length` long. Nothing here reads or writes storage,

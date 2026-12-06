@@ -1,0 +1,156 @@
+{
+  "_review": [
+    "*"
+  ],
+  "deck": {
+    "untitled": "Presentatie",
+    "references": "Referenties"
+  },
+  "controls": {
+    "fullscreen": "Volledig scherm",
+    "fullscreenTitle": "Volledig scherm (F)",
+    "overview": "Overzicht",
+    "overviewTitle": "Dia-overzicht (G)",
+    "slides": "Dia's",
+    "noSection": "(Geen sectie)"
+  },
+  "frames": {
+    "graph": "Grafiek",
+    "model": "3D-model",
+    "molecule": "Molecuul"
+  },
+  "print": {
+    "pdfTitle": "{title} — PDF",
+    "pages": {
+      "one": "{n} pagina (fragmenten uitgevouwen)",
+      "other": "{n} pagina's (fragmenten uitgevouwen)"
+    },
+    "backgroundHint": "zet {setting} aan in de afdrukinstellingen",
+    "backgroundGraphics": "Achtergrondafbeeldingen",
+    "print": "Afdrukken / Opslaan als PDF"
+  },
+  "poll": {
+    "next": "Volgende →",
+    "answer": "Antwoord: {answer}",
+    "answerRange": "Antwoord met een getal van {min} tot {max}",
+    "answersWhenClosed": "Antwoorden verschijnen als de stemming sluit",
+    "answerWords": "Antwoord met een woord of korte zin",
+    "wordsWhenClosed": "Woorden verschijnen als de stemming sluit",
+    "waitingForWords": "Wachten op woorden",
+    "askFromPhone": "Stel tijdens Live presenteren vragen vanaf je telefoon",
+    "more": "+ {n} meer",
+    "questionsComing": "Vragen verschijnen hier zodra ze binnenkomen",
+    "marketGame": "Een marktspel: het publiek koopt en verkoopt op de telefoon in Live presenteren",
+    "orders": {
+      "one": "{n} order binnen",
+      "other": "{n} orders binnen"
+    },
+    "buyersSellers": "{buyers} kopers · {sellers} verkopers",
+    "marketHow": "Kopers bieden een prijs; verkopers vragen er een.",
+    "units": "{n} eenheden",
+    "demand": "Vraag (biedingen)",
+    "supply": "Aanbod (laatprijzen)",
+    "dashed": "Gestreept: echte waarden en kosten",
+    "supplyDemand": "Vraag en aanbod",
+    "priceLine": "Prijs {price}",
+    "equilibrium": "Evenwicht {price}",
+    "answers": {
+      "one": "{n} antwoord",
+      "other": "{n} antwoorden"
+    },
+    "average": "gemiddeld {average}",
+    "waiting": "Wachtend op goedkeuring: {n}",
+    "trades": {
+      "one": "{n} transactie",
+      "other": "{n} transacties"
+    },
+    "tradesOf": {
+      "one": "{n} transactie van {possible} mogelijke",
+      "other": "{n} transacties van {possible} mogelijke"
+    },
+    "gains": "{percent}% van de mogelijke winst",
+    "price": "prijs {price}",
+    "noPrice": "geen prijs: geen enkel bod kwam overeen met een laatprijs",
+    "median": "mediaan {median}",
+    "questionsLive": "Vragen verschijnen hier in Live presenteren",
+    "onceApproved": "zodra je ze goedkeurt",
+    "marketOpen": "Markt {state}",
+    "marketClosed": "Markt {state}",
+    "ordersLive": "Orders verschijnen hier in Live presenteren",
+    "votingOpen": "Stemming is {state}",
+    "winnerNext": "de winnaar volgt hierna",
+    "pickAll": "kies alles wat van toepassing is",
+    "votingClosed": "Stemming {state}",
+    "marketOpenWord": "open",
+    "marketClosedWord": "gesloten",
+    "votingOpenWord": "open",
+    "votingClosedWord": "gesloten",
+    "wordsLive": "Woorden verschijnen hier in Live presenteren",
+    "ratingsLive": "Beoordelingen verschijnen hier in Live presenteren",
+    "winnerSlideNext": "De dia van het winnende antwoord volgt hierna",
+    "votesLive": "Stemmen verschijnen hier in Live presenteren",
+    "severalAllowed": "meerdere antwoorden toegestaan",
+    "fromTo": "van {min} tot {max}",
+    "clickToGo": "Klik op een antwoord om naar de dia ervan te gaan",
+    "answerOnPhone": "Antwoord op je telefoon: {link}",
+    "scanOrGo": "Scan, of ga naar",
+    "waitingForAnswers": "Wachten op antwoorden"
+  },
+  "annotate": {
+    "toolbar": "Aantekenen",
+    "toggle": "Aantekenen (D)",
+    "pen": "Pen",
+    "highlighter": "Markeerstift",
+    "eraser": "Gum (E)",
+    "laser": "Laseraanwijzer",
+    "red": "Rood",
+    "orange": "Oranje",
+    "green": "Groen",
+    "blue": "Blauw",
+    "purple": "Paars",
+    "white": "Wit",
+    "black": "Zwart",
+    "thin": "Dun",
+    "medium": "Middel",
+    "thick": "Dik",
+    "undo": "Ongedaan maken (Ctrl+Z)",
+    "clear": "Dia wissen",
+    "clearConfirm": "De inkt op deze dia wissen?",
+    "newBoard": "Nieuw bord na deze dia",
+    "board": "Bord",
+    "deleteBoard": "Dit bord verwijderen",
+    "deleteBoardConfirm": "Dit bord en de inkt erop verwijderen?",
+    "stop": "Stoppen met aantekenen (Esc)",
+    "done": "Gereed",
+    "saving": "Opslaan…",
+    "saved": "Opgeslagen",
+    "keptLocally": "Op dit apparaat bewaard. Het wordt opgeslagen wanneer je de presentatie weer opent."
+  },
+  "presenter": {
+    "windowTitle": "Presentatorweergave — {title}",
+    "slideOf": "Dia {n} / {total}",
+    "prev": "← Vorige",
+    "prevTitle": "Vorige (←)",
+    "next": "Volgende →",
+    "nextTitle": "Volgende (→)",
+    "elapsed": "Tijd sinds de start",
+    "notes": "Sprekersnotities",
+    "noNotes": "Geen notities bij deze dia",
+    "upcoming": "Volgende dia’s",
+    "presentingIn": "Presenteren in het {language}",
+    "showSourceNotes": "Notities in het {language} tonen",
+    "sourceNotes": "Notities in het {language}"
+  },
+  "elements": {
+    "play": "Afspelen",
+    "stop": "Stoppen",
+    "zoomIn": "Inzoomen",
+    "zoomOut": "Uitzoomen",
+    "showWhole": "Hele afbeelding tonen",
+    "fade": "Overvloeien tussen de afbeeldingen"
+  },
+  "language": {
+    "choose": "Taal",
+    "machine": "Machinaal vertaald"
+  }
+}

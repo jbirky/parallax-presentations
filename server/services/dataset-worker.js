@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (c) 2026 Jessica Birky
+// Copyright (c) 2026 Parallax Presentations LLC
 
 // Makes an upload or a fetched response ready to store, off the server's
 // main thread: a large one parsed there would hold up every other request.

@@ -1,0 +1,698 @@
+{
+  "_review": [
+    "*"
+  ],
+  "ui": {
+    "heading": "Tutorials",
+    "intro": "Eén taak tegelijk, in de echte editor, met een screenshot van elke stap. Volg mee in een ander tabblad, of lees ze eerst door.",
+    "more": "Zoek je één hulpmiddel, of alle opties ervan? <docs>De documentatie</docs> behandelt ze allemaal.",
+    "stepCount": {
+      "one": "{count} stap · ongeveer {minutes} min",
+      "other": "{count} stappen · ongeveer {minutes} min"
+    },
+    "label": "Tutorial · {count}",
+    "back": "Alle tutorials",
+    "none": "Hier staat geen tutorial. <link>Bekijk alle tutorials</link>.",
+    "steps": "Stappen",
+    "where": "Waar",
+    "tip": "Tip",
+    "onShot": "Op de screenshot",
+    "stepN": "Stap {n}: ",
+    "alt": "De editor bij stap {n}: {title}",
+    "enlarge": "Screenshot van stap {n} vergroten",
+    "stepTitle": "Stap {n}: {title}",
+    "screenshot": "Screenshot",
+    "stepOf": "Stap {n} van {total}",
+    "previous": "Vorige stap",
+    "next": "Volgende stap",
+    "close": "Sluiten",
+    "moreDocs": "Meer in de documentatie",
+    "nextTutorial": "Volgende tutorial"
+  },
+  "where": {
+    "dashboard": "Dashboard",
+    "toolbar": "Werkbalk",
+    "doubleClickPlaceholder": "Dubbelklik op een tijdelijke aanduiding",
+    "leftPanel": "Linkerpaneel",
+    "speakerNotes": "Sprekersnotities, onder de dia",
+    "doubleClickText": "Dubbelklik op de tekst",
+    "slidesPanel": "Diapaneel",
+    "github": "GitHub…",
+    "thePoll": "De peiling",
+    "rightPanel": "Rechterpaneel",
+    "aPoll": "Een peiling",
+    "presentingWindow": "Het presentatievenster",
+    "phone": "Een telefoon",
+    "qrOrAddress": "De QR-code of het adres",
+    "liveBar": "LIVE-balk",
+    "numberPoll": "Een getallenpeiling",
+    "css": "CSS",
+    "sectionHeader": "Section Header",
+    "plus": "+",
+    "inviteLink": "De uitnodigingslink",
+    "editor": "De editor",
+    "rightClickFigure": "Klik met rechts op de figuur",
+    "languageMenu": "De taalknop, naast Volledig scherm"
+  },
+  "first-talk": {
+    "title": "Je eerste presentatie",
+    "summary": "Begin een presentatie in een thema, vul dia's vanuit indelingen, schrijf wiskunde, plan de minuten in het overzicht en presenteer met je notities voor je neus.",
+    "badge": "Begin hier",
+    "uses": [
+      "Thema's",
+      "Indelingen",
+      "LaTeX",
+      "Overzicht",
+      "Presentatieweergave"
+    ],
+    "steps": {
+      "new-deck": {
+        "title": "Begin een presentatie",
+        "text": "Klik op je dashboard op Nieuwe presentatie. Geef de presentatie een naam en kies een thema. Het thema bepaalt de kleuren, lettertypen en titelstijlen van elke dia, en als je het later wijzigt, gaat er niets van je werk verloren.",
+        "pins": {
+          "title": "De naam van de presentatie, zoals je dashboard die toont.",
+          "theme": "Kourou, een van de thema's. Scrol door de lijst voor meer: sommige sober, andere met eigen lettertypen en versiering.",
+          "create": "Opent de nieuwe presentatie in de editor."
+        }
+      },
+      "layouts": {
+        "title": "Voeg dia's toe vanuit indelingen",
+        "text": "Het pijltje naast Nieuwe dia opent de indelingen: een titeldia, titel en inhoud, kolommen, een groot getal en meer. Elke indeling heeft tijdelijke aanduidingen die je thema al volgen. Kies er een, en de dia komt na de dia waar je op staat.",
+        "pins": {
+          "arrow": "Opent de indelingen.",
+          "title-content": "Title and Content: een titel boven een opsomming, de dia waar de meeste presentaties uit bestaan.",
+          "typographic": "Verderop: indelingen op een typografisch raster."
+        }
+      },
+      "type": {
+        "title": "Typ in de tijdelijke aanduidingen, wiskunde inbegrepen",
+        "text": "Dubbelklik op een tijdelijke aanduiding en typ; Enter begint een nieuw opsommingsteken. Voor wiskunde klik je op ∑ in de tekstwerkbalk en typ je LaTeX. Het wordt direct in de regel gezet, in de grootte en kleur van de tekst zelf. Druk twee keer op Escape als je klaar bent.",
+        "pins": {
+          "box": "Het tekstvak waarin je typt.",
+          "sigma": "Wiskunde in de regel (∑) of op een eigen regel (∫), getypt als LaTeX.",
+          "math": "De wiskunde, gezet met KaTeX. Klik erop om hem te wijzigen."
+        }
+      },
+      "outline": {
+        "title": "Plan de minuten in het overzicht",
+        "text": "Zet het linkerpaneel op Overzicht en de presentatie wordt een lijst van haar dia's. Geef elke dia zijn minuten, en het overzicht telt ze op tegen de lengte van de presentatie. De notities onder een dia zijn van jou: ze veranderen de dia nooit en zijn niet te zien als je presenteert.",
+        "pins": {
+          "tab": "Wisselt tussen de dia's en het overzicht.",
+          "length": "Hoe lang de presentatie duurt. De balk loopt vol terwijl je de minuten plant.",
+          "minutes": "De minuten voor deze dia.",
+          "note": "Een notitie voor jezelf. Enter voegt er nog een toe, en Tab zet hem onder de notitie erboven."
+        }
+      },
+      "theme": {
+        "title": "Wissel van thema wanneer je wilt",
+        "text": "Thema toont de thema's naast je dia. Klik er een aan en elke dia verandert mee. Kleuren aanpassen past de eigen kleuren van het thema aan, en de tabbladen Tekst en CSS gaan verder. Bewaar het resultaat onder Mijn thema's om het in je volgende presentatie te gebruiken.",
+        "pins": {
+          "button": "Opent en sluit de thema's.",
+          "custom": "De pagina-, tekst- en kopkleuren, aangepast voor deze presentatie.",
+          "mine": "Je eigen thema's, bewaard uit een presentatie die je goed vindt."
+        }
+      },
+      "present": {
+        "title": "Voeg sprekersnotities toe en presenteer",
+        "text": "Typ wat je gaat zeggen in de strook onder de dia. Het pijltje naast Presenteren bevat de manieren om de presentatie te geven: volledig scherm, Presentatieweergave met je notities, Presentatie oefenen om een repetitie te timen, en Live presenteren, een link die het publiek op het eigen scherm kan volgen.",
+        "pins": {
+          "notes": "Sprekersnotities voor deze dia. Alleen jij ziet ze.",
+          "presenter": "De dia in het ene venster, met je notities en een timer.",
+          "practice": "Een repetitie, per dia getimed tegen de minuten die je hebt gepland.",
+          "live": "Een link voor de zaal. Ze zien de dia waar je bent, en kunnen terugbladeren."
+        }
+      },
+      "speaker-view": {
+        "title": "Geef de presentatie vanuit de Presentatieweergave",
+        "text": "De Presentatieweergave opent een venster met de dia, je notities, een timer en de dia's die nog komen. Ga door de presentatie met de pijltjestoetsen, of met Vorige en Volgende.",
+        "pins": {
+          "notes": "Je notities bij de dia die nu te zien is.",
+          "timer": "Hoe lang je al aan het woord bent, en de knoppen om verder te gaan.",
+          "upcoming": "De dia's die hierna komen."
+        }
+      }
+    },
+    "docs": [
+      "Je eerste presentatie",
+      "Een presentatie opzetten",
+      "Tekst en typografie",
+      "Presenteren en exporteren"
+    ]
+  },
+  "citations": {
+    "title": "Vermeld je bronnen",
+    "summary": "Haal een .bib-bestand binnen, citeer artikelen op je dia's, en laat de nummering en de referentiedia met je meelopen.",
+    "uses": [
+      "BibTeX",
+      "Zotero",
+      "Citaties",
+      "Referentiedia"
+    ],
+    "steps": {
+      "import": {
+        "title": "Haal je BibTeX binnen",
+        "text": "Open de bibliografie via het menu Extra. Plak BibTeX-items of upload een .bib-bestand, en klik op Items importeren. Artikelen die al in de bibliotheek staan, worden overgeslagen, dus hetzelfde bestand twee keer importeren kan geen kwaad.",
+        "pins": {
+          "tab": "BibTeX importeren: plak items, of upload een .bib-bestand.",
+          "paste": "Je items, als BibTeX.",
+          "import": "Voegt ze toe aan de bibliotheek van deze presentatie.",
+          "zotero": "Of koppel je Zotero-bibliotheek en importeer daaruit."
+        }
+      },
+      "library": {
+        "title": "Citeer bij de cursor",
+        "text": "Zet de cursor waar de citatie moet komen, open de bibliografie en klik op Citeren naast het artikel. De markering komt bij de cursor, als één geheel dat in zijn geheel verplaatst en verwijderd wordt.",
+        "pins": {
+          "entry": "Een artikel in de bibliotheek, met auteurs, jaar en BibTeX-sleutel.",
+          "cite": "Zet de markering ervan bij de cursor.",
+          "count": "Hoeveel artikelen uit de bibliotheek de dia's citeren."
+        }
+      },
+      "marker": {
+        "title": "De nummers houden zichzelf op volgorde",
+        "text": "Markeringen worden genummerd in de volgorde waarin de presentatie ze citeert, dia na dia en van boven naar beneden. Hier werd Zwicky eerst geciteerd, maar Rubin staat eerder op de dia, dus Rubin is [1]. Verplaats een dia en de nummers volgen.",
+        "pins": {
+          "marker": "De markeringen, genummerd zoals de presentatie leest."
+        }
+      },
+      "references": {
+        "title": "Een referentiedia, voor je gemaakt",
+        "text": "Zodra de presentatie een artikel citeert, verschijnt aan het eind een dia Referenties. Die toont alleen de artikelen die je citeert, met links naar hun DOI's, en gaat overal mee waar de presentatie heen gaat. Wil je hem wijzigen, wijzig dan de bibliografie: de dia volgt.",
+        "pins": {
+          "thumb": "De referentiedia, altijd als laatste.",
+          "slide": "Het voorbeeld ervan, gemaakt uit wat de dia's citeren.",
+          "auto": "Voor je gemaakt, dus er valt niets met de hand te bewerken."
+        }
+      },
+      "style": {
+        "title": "Nummers, of auteur en jaar",
+        "text": "Het tabblad Instellingen bepaalt hoe de markeringen eruitzien, als nummers of als auteur en jaar, en de volgorde van de nummers: zoals de presentatie ze citeert, of alfabetisch.",
+        "pins": {
+          "style": "Genummerd, als [1], of auteur en jaar, als (Rubin & Ford, 1970).",
+          "order": "Nummer ze zoals de presentatie ze citeert, of alfabetisch op eerste auteur."
+        }
+      }
+    },
+    "docs": [
+      "Citaties en bibliografie"
+    ]
+  },
+  "present-share": {
+    "title": "Oefenen, dan delen",
+    "summary": "Time een repetitie tegen je planning, zie welke dia's uitliepen, en stuur de presentatie dan als link, als bestand of als site op GitHub Pages.",
+    "uses": [
+      "Presentatie oefenen",
+      "Deellink",
+      "Exporteren",
+      "GitHub"
+    ],
+    "steps": {
+      "practice": {
+        "title": "Time een repetitie",
+        "text": "Presentatie oefenen speelt de presentatie af met een timer op elke dia, afgezet tegen de minuten die je in het overzicht hebt gepland. Spreek de presentatie door zoals je in de zaal zou doen, pauzeer als je wordt onderbroken, en klik aan het eind op Afronden.",
+        "pins": {
+          "slide": "De tijd van deze dia, tegen de minuten die ervoor gepland zijn.",
+          "talk": "De presentatie tot nu toe, en hoeveel je voor of achter loopt op de planning.",
+          "finish": "Beëindigt de ronde en bewaart hem."
+        }
+      },
+      "runs": {
+        "title": "Zie waar het uitliep",
+        "text": "Elke ronde wordt bij de presentatie bewaard: de tijd van elke dia tegen de planning, te lang in oranje en te kort in blauw. Plannen vanuit deze ronde maakt van de tijden die je nodig had de nieuwe planning. Alleen jij ziet je rondes; ze worden niet gedeeld of gepubliceerd.",
+        "pins": {
+          "table": "Geplande en geoefende tijd, dia voor dia.",
+          "use": "Maakt van de geoefende tijd van elke dia de geplande minuten."
+        }
+      },
+      "share": {
+        "title": "Stuur een link",
+        "text": "Delen inschakelen maakt een link die de presentatie opent in elke browser, zonder iets te installeren. Wil je dat iemand hem samen met je bewerkt, nodig diegene dan uit onder Delen › Bewerkers.",
+        "pins": {
+          "link": "De link. Klik erop om hem te kopiëren.",
+          "stop": "Schakelt de link definitief uit. Opnieuw delen maakt een nieuwe."
+        }
+      },
+      "export": {
+        "title": "Of stuur een bestand",
+        "text": "Exporteren bewaart de presentatie als PDF, als PowerPoint-bestand, of als HTML die presenteert zoals Parallax dat doet, schuifregelaars en al. Offline HTML bevat alles in zichzelf, dus het draait vanaf een USB-stick zonder verbinding.",
+        "pins": {
+          "export": "Bestand › Exporteren.",
+          "formats": "PDF, PowerPoint, HTML voor de presentatie of één dia, en offline HTML."
+        }
+      },
+      "github": {
+        "title": "Of zet hem op GitHub",
+        "text": "Koppel één keer een repository, met een token van GitHub. Elke push is een commit met de HTML van de presentatie, de JSON en de figuren, zodat je naar elke versie terug kunt. Zet GitHub Pages aan en de presentatie krijgt een eigen adres.",
+        "pins": {
+          "repo": "De repository waar je presentaties heen gaan.",
+          "message": "Wat deze push verandert, voor de commit.",
+          "push": "Stuurt de presentatie naar GitHub."
+        }
+      }
+    },
+    "docs": [
+      "Presenteren en exporteren",
+      "Exporteren en delen",
+      "Samen bewerken"
+    ]
+  },
+  "live-polls": {
+    "title": "Peil je publiek",
+    "summary": "Zet een vraag op een dia, laat de zaal tijdens Live presenteren antwoorden op hun telefoon, keur hun woorden en vragen goed, plot wat ze zeiden, speel een marktspel en bewaar de resultaten.",
+    "uses": [
+      "Publiekspeilingen",
+      "Live presenteren",
+      "Quizzen",
+      "Vragenronde",
+      "Grafieken"
+    ],
+    "steps": {
+      "add": {
+        "title": "Voeg een peiling toe",
+        "text": "Open Invoegen in de werkbalk, kies onder Interactief voor Publiekspeiling en dan het soort dat je wilt: een peiling, een quiz, een getal raden, een beoordeling, een woordwolk, een vragenronde of een marktspel. Hij komt op de dia waar je bent, klaar om in te vullen. Per dia wordt één peiling tegelijk gesteld.",
+        "pins": {
+          "insert": "Al het andere dat op een dia kan.",
+          "poll": "Publiekspeiling, onder Interactief.",
+          "kinds": "De soorten peilingen."
+        }
+      },
+      "quiz": {
+        "title": "Schrijf de vraag",
+        "text": "Klik op de peiling en schrijf de vraag en de antwoorden, 2 tot 10, in het paneel rechts. Vink Juist aan naast een antwoord om van de peiling een quiz te maken, die laat zien wat goed was wanneer jij dat kiest.",
+        "pins": {
+          "question": "De vraag.",
+          "answers": "De antwoorden. Voeg er hieronder meer toe.",
+          "correct": "Markeert het juiste antwoord. Vink er meer aan als er meer goed zijn.",
+          "votes": "Of de balken groeien terwijl mensen stemmen, of wachten tot het stemmen sluit."
+        }
+      },
+      "kinds": {
+        "title": "Kies hoe mensen antwoorden",
+        "text": "Antwoorden met bepaalt waar de telefoons om vragen: een van je antwoorden, een getal, een beoordeling, woorden, vragen of een markt. Een woordwolk neemt korte zinnetjes aan, tot vijf per persoon, en toont de veelvoorkomende groter. Met goedkeuring aan komt er geen woord op het scherm voordat jij het hebt gezien.",
+        "pins": {
+          "kind": "Het soort antwoord.",
+          "each": "Hoeveel woorden iedereen kan sturen.",
+          "approve": "Houdt elk woord vast tot je het goedkeurt.",
+          "cloud": "De dia, met voorbeeldwoorden tot de echte binnenkomen."
+        }
+      },
+      "branch": {
+        "title": "Laat het publiek kiezen waar het heen gaat",
+        "text": "Maak de dia's waar je misschien heen gaat, vink dan Antwoorden kiezen de volgende dia aan en kies er een voor elk antwoord. Bij Live presenteren sluit de eerste klik het stemmen en markeert de winnaar, en de volgende gaat naar diens dia. In een gedeelde of geëxporteerde presentatie ga je erheen door op een antwoord te klikken.",
+        "pins": {
+          "check": "Maakt van de antwoorden een keuze uit dia's.",
+          "goes": "De dia waar elk antwoord heen leidt.",
+          "slide": "De peiling, zoals het publiek hem ziet."
+        }
+      },
+      "start": {
+        "title": "Start Live presenteren",
+        "text": "Peilingen nemen stemmen aan bij Live presenteren, in de gehoste versie van Parallax. Open het menu naast Presenteren en kies Live presenteren: de presentatie opent in een nieuw venster voor op de projector. De sessie loopt tot je op Stoppen drukt in de rode LIVE-balk.",
+        "pins": {
+          "arrow": "Het menu naast Presenteren.",
+          "live": "Start een sessie.",
+          "results": "Wat eerdere sessies antwoordden (de laatste stap)."
+        }
+      },
+      "votes": {
+        "title": "Open een peiling, sluit hem, onthul hem",
+        "text": "Ga naar de dia van een peiling en het stemmen opent, met een QR-code, een kort adres en een code van zes tekens om mee te doen. Druk op → (of je clicker) om het stemmen te sluiten, en bij een quiz nog een keer om het juiste antwoord te tonen. Ga je terug naar een peiling, dan opent hij weer, met de stemmen die er al waren.",
+        "pins": {
+          "join": "De QR-code, het adres en de code.",
+          "badge": "De code van de sessie, en hoeveel telefoons er verbonden zijn.",
+          "bars": "De stemmen per antwoord, terwijl ze binnenkomen.",
+          "status": "Of het stemmen open is, en hoeveel mensen hebben geantwoord."
+        },
+        "tip": "Met het gratis abonnement kunnen tot 50 telefoons per sessie stemmen. Betaalde abonnementen staan er 500 toe."
+      },
+      "phones": {
+        "title": "Je publiek antwoordt op de telefoon",
+        "text": "Mensen scannen de code of typen het adres, zonder app en zonder account. De telefoon toont de vraag op het scherm en verder niets: ze tikken een antwoord aan, of typen een getal of woorden, en kunnen het wijzigen tot het stemmen sluit. Stemmen zijn anoniem.",
+        "pins": {
+          "options": "Een quizvraag: één tik beantwoordt hem.",
+          "sent": "Meldt dat het antwoord binnen is.",
+          "number": "Een getal raden: typ het in en verstuur."
+        }
+      },
+      "review": {
+        "title": "Beantwoord vragen, en keur goed wat er verschijnt",
+        "text": "Met een vragenronde op een willekeurige dia kunnen telefoons vragen stellen en op elkaars vragen stemmen vanaf het moment dat de sessie begint, en de dia toont de vragen met de meeste stemmen bovenaan. Beoordelen, in de LIVE-balk, opent je pagina voor woorden en vragen: scan de QR-code met je eigen telefoon, of open hem op een scherm dat het publiek niet ziet.",
+        "pins": {
+          "ask": "Een vraag vanaf iemands telefoon, op elk moment verstuurd.",
+          "waiting": "Hij wacht tot je hem goedkeurt.",
+          "approve": "Op je pagina: keur hem goed, of verberg hem.",
+          "answered": "Haalt een vraag die je hebt beantwoord van de dia."
+        },
+        "tip": "Iedereen met de link naar de beoordelingspagina kan woorden en vragen goedkeuren, dus houd hem voor jezelf."
+      },
+      "graph": {
+        "title": "Plot wat ze zeiden",
+        "text": "Selecteer een getallenpeiling en kies Grafiek van de antwoorden toevoegen, of voeg in een grafiek een peiling toe als + Data. De grafiek vult zich terwijl mensen antwoorden. Vraag wat iedereen hooguit zou betalen, en hij tekent de eigen vraagcurve van je publiek, klaar om te vergelijken met die van een model.",
+        "pins": {
+          "price": "Elke prijs die iemand antwoordde.",
+          "curve": "De vraagcurve van de groep.",
+          "count": "Hoeveel mensen minstens zoveel zouden betalen."
+        }
+      },
+      "market": {
+        "title": "Speel een markt",
+        "text": "Een marktspel maakt van telefoons kopers, elk met een geheime waarde, en verkopers, elk met geheime kosten, en iedereen doet een bod. De eerste klik brengt ze samen bij één prijs, boven het aanbod en de vraag die hun biedingen vormen. De volgende onthult de echte waarden en kosten, en het evenwicht dat daaruit volgt.",
+        "pins": {
+          "key": "Wat elke lijn is.",
+          "price": "De prijs die de markt bereikte.",
+          "equilibrium": "Waar de echte waarden en kosten elkaar snijden.",
+          "status": "De gesloten transacties, en het aandeel van de mogelijke winst."
+        },
+        "tip": "Dupliceer de dia voor nog een ronde: iedereen krijgt een nieuwe rol."
+      },
+      "results": {
+        "title": "Bewaar de resultaten",
+        "text": "Peilingresultaten toont elke sessie van de afgelopen 30 dagen met wat er werd geantwoord en gevraagd. CSV downloaden bewaart de antwoorden van een sessie als spreadsheet, een rij per antwoord, zonder iets dat zegt wie ze gaf. Sessies worden na 30 dagen verwijderd, dus bewaar wat je wilt houden.",
+        "pins": {
+          "sessions": "Elke livesessie van deze presentatie.",
+          "answers": "Hoe de zaal antwoordde.",
+          "csv": "Bewaart de antwoorden van de sessie als bestand."
+        }
+      }
+    },
+    "docs": [
+      "Publiekspeilingen",
+      "Presenteren"
+    ]
+  },
+  "custom-themes": {
+    "title": "Maak een thema van jezelf",
+    "summary": "Wijzig de kleuren, lettertypen en tekstgroottes van een thema, geef de dia's stijl met je eigen CSS, en bewaar het resultaat als thema voor je volgende presentatie.",
+    "uses": [
+      "Thema's",
+      "Kleuren",
+      "Lettertypen",
+      "CSS",
+      "Mijn thema's"
+    ],
+    "steps": {
+      "colors": {
+        "title": "Begin met een thema en wijzig de kleuren",
+        "text": "Klik op Thema en kies het thema dat het dichtst bij je wens ligt; hier is dat Simple. Open Kleuren aanpassen om de pagina-, tekst-, kop- en linkkleur voor deze presentatie te wijzigen. De accentkleur is nergens vanzelf te zien: die is er voor je CSS.",
+        "pins": {
+          "tabs": "Kleuren, Tekst en CSS: de drie lagen van de vormgeving van een presentatie.",
+          "colors": "De eigen kleuren van deze presentatie, over die van het thema. Het pijltje ernaast zet een kleur terug.",
+          "accent": "Het accent, voor CSS-regels om te gebruiken als var(--px-accent)."
+        }
+      },
+      "text": {
+        "title": "Stel de lettertypen en groottes in",
+        "text": "Het tabblad Tekst bepaalt de grootte van de koppen en de hoofdtekst op elke dia, en de lettertypen waarin ze staan. Het voorbeeld bovenaan toont het resultaat voordat je naar een dia kijkt. Tekst waarvan je de grootte met de hand hebt ingesteld, houdt die grootte.",
+        "pins": {
+          "specimen": "Een voorbeeld van de koppen en hoofdtekst, zoals ze eruit zullen zien.",
+          "sizes": "Groottes in diapixels: sectiekoppen, diatitels, kolomkoppen en hoofdtekst.",
+          "fonts": "Een lettertype voor de hoofdtekst en een voor koppen, en hoe vet koppen zijn."
+        }
+      },
+      "css": {
+        "title": "Schrijf CSS voor de dia's",
+        "text": "Het tabblad CSS is een stylesheet voor de dia's van deze presentatie. Het verandert de dia terwijl je typt, en gaat mee met de presentatie als je presenteert, deelt of een PDF exporteert. Beginnen met een voorbeeld zet er drie regels in: een lijn onder diatitels, vierkante opsommingstekens, en sectiekoppen op de accentkleur.",
+        "pins": {
+          "css": "De stylesheet van de presentatie. Regels gelden alleen binnen dia's.",
+          "title": "Een diatitel met de eerste regel: een lijn in de accentkleur.",
+          "hooks": "Waar een regel op kan richten: elke dia, één indeling, tekstvakken, tijdelijke aanduidingen en de kleuren van de dia."
+        }
+      },
+      "section": {
+        "title": "Geef één indeling stijl",
+        "text": "Elke dia draagt de naam van zijn indeling, zodat een regel één soort dia kan opmaken. Hier zet [data-layout=section-header] sectiekoppen op de accentkleur, in wit. De paginakleur van een dia staat op de dia zelf, dus een achtergrondregel heeft !important nodig.",
+        "pins": {
+          "slide": "Een sectiekop, opgemaakt door de regel voor zijn indeling.",
+          "rule": "De regel: .px-slide[data-layout=section-header]."
+        }
+      },
+      "save": {
+        "title": "Bewaar het als thema",
+        "text": "De + naast Mijn thema's bewaart de vormgeving van de presentatie, met thema, kleuren, lettertypen, groottes en CSS, onder een naam. Klik erop in een andere presentatie om hem daar te gebruiken. Exporteren bewaart een thema als bestand om te delen; Importeren haalt er een binnen.",
+        "pins": {
+          "save": "Bewaart de vormgeving van deze presentatie als thema.",
+          "saved": "Je thema, klaar voor je andere presentaties. Het vinkje toont dat deze presentatie het gebruikt.",
+          "files": "Importeer een thema uit een bestand, of exporteer dat van deze presentatie."
+        }
+      }
+    },
+    "docs": [
+      "Thema's",
+      "Tekst en typografie"
+    ]
+  },
+  "collaborators": {
+    "title": "Nodig medewerkers uit",
+    "summary": "Stuur een uitnodigingslink, bewerk de presentatie samen terwijl je ziet wie waar is, en verwijder bewerkers als je klaar bent. Of geef een AI-chatapp een eigen link.",
+    "uses": [
+      "Uitnodigingslink",
+      "Live bewerken",
+      "Bewerkers",
+      "AI-medewerkers"
+    ],
+    "steps": {
+      "share-menu": {
+        "title": "Open de bewerkers",
+        "text": "Delen, naast Presenteren, heeft drie manieren om mensen toegang te geven. Met een deellink kan iedereen de presentatie bekijken. Bewerkers is voor mensen die hem samen met je gaan wijzigen. Een Link voor AI-medewerker is voor een AI-chatapp.",
+        "pins": {
+          "share": "Delen, rechtsboven in de editor.",
+          "editors": "Wie de presentatie bewerkt, en de link die hen uitnodigt.",
+          "ai": "Een link voor Claude, ChatGPT of een andere AI-chatapp (de laatste stap)."
+        }
+      },
+      "invite-link": {
+        "title": "Zet de uitnodigingslink aan en verstuur hem",
+        "text": "Klik op Uitnodigingslink aanzetten en dan op Kopiëren, en stuur de link per e-mail of chat. Iedereen die hem opent terwijl hij is ingelogd, kan de presentatie bewerken. Hun uploads tellen mee voor jouw opslag, en het verwijderen van de presentatie, deellinks, live presenteren en GitHub blijven bij jou.",
+        "pins": {
+          "link": "De uitnodigingslink.",
+          "copy": "Kopieert hem, om te versturen.",
+          "new": "Vervangt de link, als hij ergens terecht is gekomen waar hij niet hoort. De oude werkt dan niet meer.",
+          "off": "De link werkt niet meer voor nieuwe mensen. Wie al meedoet, blijft."
+        }
+      },
+      "accept": {
+        "title": "Zij accepteren",
+        "text": "Wie de link opent, logt in als dat nog niet zo was, en ziet van wie de presentatie is. Accepteren en openen maakt diegene bewerker en gaat meteen naar de editor.",
+        "pins": {
+          "who": "Wie hen uitnodigde, en waarvoor.",
+          "accept": "Maakt hen bewerker en opent de presentatie."
+        }
+      },
+      "shared": {
+        "title": "Het staat op hun dashboard",
+        "text": "Vanaf dan staat de presentatie op hun dashboard, onder Gedeeld met jou, met de naam van de eigenaar. Zijn ze klaar, dan haalt Verlaten hem weg.",
+        "pins": {
+          "section": "Presentaties die anderen hen hebben uitgenodigd te bewerken.",
+          "owner": "Van wie de presentatie is.",
+          "leave": "Verlaten: stop met bewerken en haal hem van het dashboard."
+        }
+      },
+      "together": {
+        "title": "Bewerk tegelijk",
+        "text": "Iedereen die bewerkt, ziet de wijzigingen van de anderen terwijl ze gemaakt worden, en er valt niets op te slaan: Opgeslagen, naast de titel, betekent dat iedereen jouw wijzigingen heeft. De editor toont wie er is en waar: een foto per persoon bij de titel, een stip in hun kleur op de dia waar ze zijn, en een omlijning om wat ze geselecteerd hebben.",
+        "pins": {
+          "avatars": "Wie er verder bewerkt. Klik op iemand om naar diens dia te gaan.",
+          "selected": "Wat Sam geselecteerd heeft, omlijnd in Sams kleur.",
+          "editing": "Maya typt in dit vak, dus het blijft dicht voor alle anderen tot Maya klaar is.",
+          "dot": "Claude, een AI-medewerker, aan het werk op dia 5."
+        },
+        "tip": "Ongedaan maken draait alleen je eigen wijzigingen terug, nooit die van een ander."
+      },
+      "people": {
+        "title": "Zie wie hem bewerkt, en verwijder iemand",
+        "text": "Bewerkers toont iedereen die de presentatie kan bewerken. Is het werk klaar, verwijder dan de mensen die meededen en zet de link uit of maak een nieuwe: zolang de oude link werkt, kan iedereen die hem heeft opnieuw meedoen.",
+        "pins": {
+          "owner": "Jij, de eigenaar.",
+          "editor": "Iemand die via de link meedeed.",
+          "remove": "Verwijdert diegene, zodat die de presentatie niet meer kan openen."
+        }
+      },
+      "ai": {
+        "title": "Of nodig een AI uit",
+        "text": "Met een Link voor AI-medewerker kan een AI-chatapp zoals Claude of ChatGPT de presentatie lezen en wijzigen terwijl je ermee praat: “maak dia 4 strakker”, “wat ontbreekt er?”. Voeg de link als connector toe aan de app. De AI verschijnt als een extra bewerker, en voor elke sessie wordt een versie bewaard, zodat je de wijzigingen ervan ongedaan kunt maken via Geschiedenis.",
+        "pins": {
+          "name": "De naam waaronder hij in de editor verschijnt.",
+          "lasts": "Hoe lang de link werkt: 7, 30 of 90 dagen, of tot je hem intrekt.",
+          "make": "Maakt de link. Kopieer hem meteen: hij wordt niet nog eens getoond."
+        }
+      }
+    },
+    "docs": [
+      "Samen bewerken",
+      "AI-medewerkers"
+    ]
+  },
+  "plot-import": {
+    "title": "Haal een matplotlib-figuur binnen",
+    "summary": "Importeer een figuur die je uit matplotlib als SVG of PDF hebt bewaard, laat de lagen stap voor stap verschijnen, pas hem aan een donkere dia aan en annoteer de data. Of maak er een live grafiek van.",
+    "uses": [
+      "matplotlib",
+      "SVG",
+      "PDF",
+      "Stappen",
+      "Annotaties",
+      "Grafieken"
+    ],
+    "steps": {
+      "charts": {
+        "title": "Open de plotimport",
+        "text": "Bewaar de figuur in matplotlib met savefig als .svg of .pdf, niet als PNG: een vectorbestand bevat de data nog. Kies dan Plot uit SVG/PDF onder Grafieken en kies het bestand. Je vindt het ook onder Invoegen › Grafieken in de menubalk. Je kunt het bestand ook op een dia laten vallen en Lagen van figuur bewerken… kiezen in het rechtsklikmenu.",
+        "pins": {
+          "charts": "Grafieken: grafieken, diagrammen en figuren uit bestanden.",
+          "plot": "Leest een matplotlib-figuur die als SVG of PDF is bewaard."
+        }
+      },
+      "read": {
+        "title": "Zie wat er is ingelezen",
+        "text": "De figuur wordt in je browser gelezen, en er wordt niets geüpload tot je hem invoegt. Het venster toont de figuur met de gevonden assen omlijnd, hun schalen en bereiken eronder, en de gevonden lagen, genoemd naar de legenda van de figuur.",
+        "pins": {
+          "axes": "De ingelezen assen, omlijnd op de figuur.",
+          "modes": "Houd de eigen tekening van matplotlib, of bouw de data opnieuw op als Parallax-grafiek (de laatste stap).",
+          "layers": "Elke laag: een lijn, een reeks punten of staven, met foutbalken en legenda-item."
+        }
+      },
+      "steps": {
+        "title": "Kies wanneer elke laag verschijnt",
+        "text": "Een laag kan met de dia verschijnen, of bij een latere stap terwijl je door de presentatie klikt. Hier komen eerst de metingen, dan wat sterren en gas alleen zouden geven, en dan de fit met een donkere halo. Hernoem een laag en het legenda-item loopt mee. Vink een laag uit om hem weg te laten.",
+        "pins": {
+          "name": "De naam van de laag, zoals de editor hem toont.",
+          "appears": "De stap waarop hij verschijnt, of Met de dia.",
+          "leaves": "De stap waarop hij verdwijnt, als hij niet tot het eind moet blijven.",
+          "order": "Eén per stap brengt de lagen in de volgorde van de legenda. Alles tegelijk toont ze samen."
+        }
+      },
+      "look": {
+        "title": "Pas hem aan de dia aan",
+        "text": "Zet op een donkere dia Transparante achtergrond aan zodat de dia erdoorheen schijnt, en zet Assen en tekst op Donker voor witte maatstreepjes, assen en labels. Lagen houden hun eigen kleuren, dus klik op het kleurvakje van een zwarte laag om hem in wit te tekenen. Titels en aslabels kun je voor de presentatie herformuleren. Het voorbeeld toont de figuur zoals hij eruit zal zien.",
+        "pins": {
+          "clear": "Laat het wit achter de figuur weg, zoals savefig(transparent=True) doet.",
+          "dark": "Witte tekst en lijnen, voor een donkere dia.",
+          "color": "De kleur van een laag: markeringen, foutbalken en legenda-item. ↺ zet hem terug.",
+          "words": "Een titel of label, anders verwoord en opnieuw getekend in het eigen lettertype van matplotlib."
+        }
+      },
+      "annotate": {
+        "title": "Wijs naar de data",
+        "text": "Kies + Pijl en klik op een punt in de figuur: de pijl springt naar het dichtstbijzijnde datapunt. Typ de tekst en sleep die naar een vrije plek. Een ring omcirkelt een punt en een kader markeert een bereik. Elke annotatie krijgt een eigen stap, om te beginnen na de lagen.",
+        "pins": {
+          "arrow": "Tekst met een pijl naar een punt. Ring en Kader staan ernaast.",
+          "note": "De annotatie, vastgezet op haar punt in de data.",
+          "row": "De tekst, waar hij naar wijst, en de stappen waarop hij komt en gaat."
+        }
+      },
+      "slide": {
+        "title": "Op de dia, stap voor stap",
+        "text": "De figuur komt op de dia als een groep afbeeldingen, één per laag, elk verborgen tot zijn stap. Bij openen toont de dia zoals hij begint: alleen de metingen. Het bestand wordt bij de figuur bewaard, dus je kunt lagen altijd hernoemen of hun stappen, kleuren en uiterlijk wijzigen via het rechtsklikmenu van de figuur.",
+        "pins": {
+          "figure": "De figuur: de lagen gestapeld in één groep, met de annotaties als tekst en pijlen.",
+          "edit": "Opent hetzelfde venster opnieuw, om de lagen te wijzigen."
+        }
+      },
+      "graph": {
+        "title": "Of maak een grafiek van de data",
+        "text": "Kies Een grafiek van de data maken en de data van de lagen gaat naar een dataset die aan de presentatie gekoppeld is, geplot door een Parallax-grafiek in de stijl van de presentatie. Je kunt ernaar wijzen, hem een andere stijl geven en hem wijzigen zoals elke andere grafiek.",
+        "pins": {
+          "mode": "Een live grafiek in plaats van de tekening van matplotlib.",
+          "fidelity": "Exact: punten en staven waar het bestand ze zet. Zoals getekend: lijnen door de punten waarmee matplotlib ze tekende.",
+          "dataset": "Waar de data heen gaat: een dataset met de naam van het bestand."
+        }
+      },
+      "graph-slide": {
+        "title": "Een grafiek in de stijl van de presentatie",
+        "text": "De grafiek gebruikt de lettertypen van de presentatie en de kleuren van de figuur, en de lagen komen nog steeds stap voor stap. Grafiek bewerken… wijzigt al het andere, en tijdens het presenteren kun je verschuiven, zoomen en een kromme aanwijzen om de waarden af te lezen.",
+        "pins": {
+          "graph": "Een Parallax-grafiek van de data van de figuur."
+        }
+      }
+    },
+    "docs": [
+      "Een matplotlib-figuur importeren",
+      "AI-agents (import_plot)"
+    ]
+  },
+  "translations": {
+    "title": "Een presentatie vertalen",
+    "summary": "Voeg een taal toe aan een praatje, vertaal alle teksten in één keer met DeepL, Google, je browser of een AI-chat, kijk de concepten na en presenteer in beide talen.",
+    "uses": [
+      "Vertalingen",
+      "Nakijktabel",
+      "Machinevertaling",
+      "Bewerkingstaal"
+    ],
+    "steps": {
+      "language": {
+        "title": "Geef aan in welke taal de dia’s zijn",
+        "text": "Open Instellingen, naast Plug-ins, en kies onder Taal van de inhoud de taal waarin de dia’s geschreven zijn. Vertalingen gaan daarvan uit. Nieuwe presentaties hebben al de taal waarin Parallax wordt getoond.",
+        "pins": {
+          "content": "De taal waarin de dia’s geschreven zijn: hier Engels.",
+          "help": "Ze vertelt ook schermlezers, zoekmachines en de woordafbreking in welke taal de dia’s zijn.",
+          "none": "De talen waarin het praatje vertaald is: nog geen."
+        }
+      },
+      "add": {
+        "title": "Voeg een taal toe",
+        "text": "Kies een taal onder Taal toevoegen. Die komt in de lijst met een telling van haar teksten, eerst allemaal ontbrekend. De dia’s, afbeeldingen en grafieken blijven gedeeld tussen talen: elke vertaling heeft alleen haar eigen woorden, en eigen vakgroottes als de woorden meer ruimte nodig hebben.",
+        "pins": {
+          "language": "Spaans, de nieuwe vertaling.",
+          "counts": "Hoeveel van haar teksten nagekeken, concept, verouderd of ontbrekend zijn.",
+          "review": "Opent de nakijktabel voor Spaans (de volgende stap).",
+          "swap": "Maakt Spaans de eigen taal van de dia’s, en houdt het Engels als vertaling.",
+          "more": "Nog een taal toevoegen. Met het Free-abonnement van de gehoste site heeft een praatje één vertaling; Pro en Team zoveel je wilt."
+        }
+      },
+      "review": {
+        "title": "Open de nakijktabel",
+        "text": "De nakijktabel toont elke tekst van het praatje in dia-volgorde: titels, tekstvakken, sprekersnotities en de titel van de presentatie. Ze opent naast de editor, zodat de dia in beeld blijft. Klik op een rij om haar dia te tonen.",
+        "pins": {
+          "filters": "Toon alleen ontbrekende, concept-, verouderde of nagekeken teksten, of die van één dia.",
+          "source": "De Engelse tekst.",
+          "box": "Typ hier het Spaans. Het wordt bewaard als je het vak verlaat, en telt als nagekeken.",
+          "status": "Ontbrekend: nog niet vertaald. Kijkers zien op die plek de Engelse tekst."
+        }
+      },
+      "machine": {
+        "title": "Vertaal ze allemaal in één keer",
+        "text": "De knoppen bovenaan vertalen alle ontbrekende en verouderde teksten in één keer, en bewaren de resultaten als concepten om te lezen. Formules, citaten en code in tekstvakken blijven precies zoals ze zijn.",
+        "pins": {
+          "browser": "De ingebouwde vertaler van Chrome, op je eigen computer: er wordt niets verstuurd.",
+          "deepl": "DeepL of Google Translate, met een sleutel van je eigen account bij de dienst. Beide hebben gratis tegoed.",
+          "chat": "Elke AI-chat: kopieer de teksten met instructies, plak ze erin en plak het antwoord hier terug.",
+          "keys": "Waar je een DeepL- of Google-sleutel toevoegt, versleuteld bewaard op de server."
+        }
+      },
+      "drafts": {
+        "title": "Lees de concepten",
+        "text": "Elke machinevertaling komt binnen als concept. Lees ze, verbeter ze zo nodig in hun vak en bevestig ze. Een verbeterde tekst telt meteen als nagekeken.",
+        "pins": {
+          "done": "Hoeveel teksten vertaald zijn, en welke overgeslagen.",
+          "draft": "Concept: machinaal vertaald, nog niet nagekeken. Bevestigen markeert het als nagekeken.",
+          "fix": "Pas hier de formulering aan als het concept er naast zat.",
+          "all": "Markeert alle concepten in één keer als nagekeken."
+        },
+        "tip": "Grafieken, diagrammen en muzieknotatie zijn geschreven in eigen kleine talen die een vertaler zou breken, dus worden ze overgeslagen. Vertaal die met de hand in de tabel, of met een AI-chat."
+      },
+      "edit": {
+        "title": "Bewerk de dia’s in het Spaans",
+        "text": "Kies Spaans in de schakelaar Bewerkingstaal om de dia’s te zien zoals Spaanse lezers ze zien. Verander de woorden, en maak een vak breder als een langere zin ruimte nodig heeft: Spaans houdt eigen groottes, en de Engelse dia verschuift niet. Dia’s toevoegen of afbeeldingen wijzigen doe je in het Engels.",
+        "pins": {
+          "switch": "De schakelaar Bewerkingstaal: Engels of een van de vertalingen.",
+          "banner": "Welke taal je bewerkt, met een weg terug naar het Engels.",
+          "slide": "De dia, in het Spaans.",
+          "status": "De status van de geselecteerde tekst, met Bevestigen voor een concept."
+        },
+        "tip": "Verander je later de Engelse tekst, dan worden de vertalingen als verouderd gemarkeerd, niet verwijderd. Kijkers zien het oude Spaans tot je het bijwerkt, en een nieuwe vertaalronde doet alleen die opnieuw."
+      },
+      "present": {
+        "title": "Presenteer en deel in beide talen",
+        "text": "Presenteren, gedeelde links en exports nemen allemaal een taal. Kijkers kiezen de hunne in het menu naast Volledig scherm, en blijven op dezelfde dia. Een gedeelde link opent in de taal van de kijker als het praatje die heeft; Delen › Opent in kiest één taal voor iedereen.",
+        "pins": {
+          "menu": "Het taalmenu, naast Volledig scherm.",
+          "languages": "De talen van het praatje. Een taal met alleen concepten is gemarkeerd als Machinaal vertaald."
+        }
+      }
+    },
+    "docs": [
+      "Presentaties vertalen"
+    ]
+  }
+}
