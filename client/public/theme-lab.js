@@ -73,12 +73,20 @@
   }
 
   // ── State ─────────────────────────────────────────────────
-  var cs = getComputedStyle(root)
+  // The defaults are what the stylesheets say, read once they've loaded
+  // (readDefaults), with the lab's own values taken off <html> for a moment
   var defaults = {}
-  COLORS.concat(FONTS).concat([['--px-stereo']]).forEach(function (r) {
-    var v = cs.getPropertyValue(r[0]).trim()
-    if (v) defaults[r[0]] = /^--px-font/.test(r[0]) ? v.replace(/^['"]|['"]$/g, '') : v
-  })
+  var ALL = COLORS.concat(FONTS).concat([['--px-stereo']])
+  function readDefaults() {
+    var mine = ALL.map(function (r) { var v = root.style.getPropertyValue(r[0]); root.style.removeProperty(r[0]); return v })
+    var cs = getComputedStyle(root)
+    ALL.forEach(function (r, i) {
+      var v = cs.getPropertyValue(r[0]).trim()
+      if (v) defaults[r[0]] = /^--px-font/.test(r[0]) ? v.replace(/^['"]|['"]$/g, '') : v
+      if (mine[i]) root.style.setProperty(r[0], mine[i])
+    })
+    return '--px-ink' in defaults
+  }
   var has = function (k) { return k in defaults }
   var fits = {}
   function fitSteps() {
@@ -87,7 +95,6 @@
     INK_STEPS.forEach(function (r) { var c = hexToRgb(defaults[r[0]]); if (c) fits[r[0]] = { from: 'ink', to: 'paper', f: fit(c, ink, paper) } })
     PAPER_STEPS.forEach(function (r) { var c = hexToRgb(defaults[r[0]]); if (c) fits[r[0]] = { from: 'white', to: 'ink', f: fit(c, white, ink) } })
   }
-  fitSteps()
 
   var saved = {}
   try { saved = JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {} } catch (e) {}
@@ -108,7 +115,8 @@
     document.head.appendChild(link)
   }
   function apply() {
-    Object.keys(defaults).forEach(function (k) {
+    ALL.forEach(function (r) {
+      var k = r[0]
       if (k in state.values) {
         var v = state.values[k]
         if (/^--px-font/.test(k)) { loadFont(v); v = fontStack(v) }
@@ -332,11 +340,17 @@
     return s
   }
 
-  // Remember it's open, so later pages (and the site pages) load it too
+  // Remember it's open, so later pages (and the site pages) load it too.
+  // The saved values go on at once; the panel waits for the stylesheets
   save()
   apply()
-  function start() { document.body.appendChild(host); refresh() }
-  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start)
+  var tries = 0
+  function start() {
+    if (!readDefaults() && ++tries < 50) { setTimeout(start, 100); return }
+    fitSteps()
+    document.body.appendChild(host); refresh()
+  }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start)
   // The app's own theme toggle changes data-theme: keep the Dark/Light buttons in step
   new MutationObserver(function () { if (state.open && host.isConnected) refresh() }).observe(root, { attributes: true, attributeFilter: ['data-theme'] })
 })()
