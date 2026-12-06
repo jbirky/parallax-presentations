@@ -28,8 +28,8 @@
   /* Paper steps (light surfaces), cool off-whites, darkest last; their lines and text */
   --px-paper-1: #faf9fc; --px-paper-2: #f0f0f3; --px-paper-3: #efeef3; --px-paper-4: #e6e5ec;
   --px-paper-line: #dddce3; --px-paper-line-2: #c4c3cc; --px-paper-text: #434347; --px-paper-faint: #5e5e62;
-  /* Display (headings, the wordmark: Computer Modern Serif, from the CMU import above), body (landing page), UI (dashboard, site pages), mono */
-  --px-font-display: 'Computer Modern Serif'; --px-font-body: 'Roboto'; --px-font-ui: 'Inter'; --px-font-mono: 'JetBrains Mono';
+  /* Display (headings, the wordmark: Computer Modern Sans, from the CMU import above), body (landing page), UI (dashboard, site pages), mono */
+  --px-font-display: 'Computer Modern Sans'; --px-font-body: 'Roboto'; --px-font-ui: 'Inter'; --px-font-mono: 'JetBrains Mono';
   --px-stereo: 10px;
 
   /* Dark: the landing page's palette, its soft ink and paper, with charcoal

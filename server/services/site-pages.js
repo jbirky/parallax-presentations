@@ -169,7 +169,7 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/font/Serif/cmun-serif.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/font/Sans/cmun-sans.css" />
     ${analytics ? `<script defer src="/stats/script.js" data-website-id="${esc(analytics.websiteId)}" data-do-not-track="true"></script>` : ''}
     <style>
       /* As the landing page has it (client/src/index.css, Landing Page): ink,
@@ -182,7 +182,7 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
         --px-blue-soft: #8db0ff; --px-blue-deep: #1650d8; --px-tag: #ff8a80; --px-tag-deep: #b81b1b;
         --px-ink-2: #28282c; --px-ink-3: #2e2e32; --px-ink-text: #b6b6b1; --px-ink-faint: #9a9a96;
         --px-paper-1: #faf9fc; --px-paper-3: #efeef3; --px-paper-text: #434347; --px-paper-faint: #5e5e62;
-        --px-font-display: 'Computer Modern Serif'; --px-font-ui: Inter; --px-font-mono: 'JetBrains Mono'; --px-stereo: 10px; }
+        --px-font-display: 'Computer Modern Sans'; --px-font-ui: Inter; --px-font-mono: 'JetBrains Mono'; --px-stereo: 10px; }
       :root { color-scheme: dark; --ink: var(--px-ink); --paper: var(--px-paper); --bg: var(--ink); --raise: var(--px-ink-2); --card: var(--px-ink-3); --line: color-mix(in srgb, var(--px-paper) 16%, transparent); --chip-line: color-mix(in srgb, var(--px-paper) 25%, transparent); --edge: color-mix(in srgb, var(--px-paper) 45%, transparent); --text: var(--paper); --muted: var(--px-ink-text); --faint: var(--px-ink-faint); --tag: var(--px-tag); --soft: var(--px-blue-soft); --accent: var(--px-blue); --nav-bg: color-mix(in srgb, var(--px-ink) 92%, transparent); --chip: transparent; --ring: color-mix(in srgb, var(--px-paper) 20%, transparent);
         --red: var(--px-red); --blue: var(--px-blue); --stereo: var(--px-stereo); --ui: var(--px-font-ui), -apple-system, 'Segoe UI', sans-serif;
         --frame-shadow: calc(-1 * var(--stereo)) 0 0 var(--red), var(--stereo) 0 0 var(--blue);
