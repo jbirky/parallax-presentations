@@ -147,7 +147,7 @@ const GALAXY_FIGURE = `<link rel="stylesheet" href="https://fonts.googleapis.com
   <g font-size="15" fill="#3d3d40"><circle cx="86" cy="44" r="6" fill="#ee2b2b"/><text id="w-measured" x="100" y="49">Measured speeds</text></g>
 </svg>
 <script>
-// Its words in the deck's language, which the deck puts on this page's <html>
+// Its words in the deck's language, which the deck puts on this page as its lang
 ;(function () {
   var WORDS = ${JSON.stringify(Object.fromEntries(Object.entries(HERO_WORDS).filter(([c]) => c !== 'en').map(([c, w]) => [c, w.chart])))}
   var w = WORDS[(document.documentElement.getAttribute('lang') || '').toLowerCase().split('-')[0]]
