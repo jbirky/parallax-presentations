@@ -166,6 +166,10 @@ export const api = {
   }).then(safeJson),
 
   // Zotero
+  // Translation services under the person's own key (translation-services.js)
+  getTranslateConfig: () => authFetch(`${BASE}/translate/config`).then(adminJson('Failed')),
+  setTranslateKey: (provider, key) => authFetch(`${BASE}/translate/config/${encodeURIComponent(provider)}`, jsonBody('PUT', { key })).then(adminJson('Failed')),
+  translateTexts: ({ provider, source, target, texts }) => authFetch(`${BASE}/translate`, jsonBody('POST', { provider, source, target, texts })).then(adminJson('Translation failed')).then(b => b.texts),
   getZoteroConfig: () => authFetch(`${BASE}/zotero/config`).then(safeJson),
   saveZoteroConfig: (data) => authFetch(`${BASE}/zotero/config`, {
     method: 'POST',

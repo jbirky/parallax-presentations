@@ -8,18 +8,34 @@
 // click on a row shows its slide in that language. And two ways to get
 // translations without an AI app connected: the browser's own translator
 // (browserTranslate.js), and a prompt to copy into any AI chat, whose reply
-// is pasted back (translationPack.js). What those write are drafts.
+// is pasted back (translationPack.js). With `services` (the editor's, when
+// signed in): DeepL and Google under the person's own keys
+// (serviceTranslate.js), and "Ask Claude to translate" when an AI app is
+// connected, which opens claude.ai with the request written. What those
+// write are drafts.
 //
 // A panel at the editor's right, so the slide stays in view. `deck` is the
 // deck itself; `onChange` takes an updater of it.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { X, Check, Languages, Copy, ClipboardPaste } from 'lucide-react'
+import { X, Check, Languages, Copy, ClipboardPaste, KeyRound, Sparkles } from 'lucide-react'
 import { useI18n } from '../i18n'
 import { cleanLang } from '../utils/deckLang'
 import { translationSegments, translationStatus, setTranslation, confirmTranslation, segmentRef } from '../utils/translations'
 import { segmentIdOf, segmentElement, translationPack, checkTranslation, matchPastedTranslations, applyDrafts, cleanPastedHtml } from '../utils/translationPack'
 import { hasBrowserTranslator, translatorAvailability, createTranslator, translateSegments } from '../utils/browserTranslate'
+import { translateSegmentsWithService } from '../utils/serviceTranslate'
 import { languageName } from './DeckLanguageSelect'
+
+const PROVIDERS = [
+  { id: 'deepl', name: 'DeepL', keyUrl: 'https://www.deepl.com/your-account/keys' },
+  { id: 'google', name: 'Google', keyUrl: 'https://console.cloud.google.com/apis/credentials' },
+]
+
+// What "Ask Claude to translate" opens: a new claude.ai chat with the
+// request typed in
+export function askClaudeUrl(prompt) {
+  return `https://claude.ai/new?q=${encodeURIComponent(prompt)}`
+}
 
 const STATUSES = ['missing', 'draft', 'stale', 'current']
 const STATUS_COLORS = { missing: '#9ca3af', draft: '#f59e0b', stale: '#ef4444', current: '#22c55e' }
@@ -114,7 +130,54 @@ function TranslationCell({ seg, label, onCommit }) {
   )
 }
 
-export default function TranslationReview({ deck, lang, onChange, onJump, onClose }) {
+// The keys for translation services: one row per service, the key itself
+// never shown again once saved
+function ServiceKeys({ services, keys, onSaved, t }) {
+  const [drafts, setDrafts] = useState({})
+  const [busy, setBusy] = useState(null)
+  const [errors, setErrors] = useState({})
+  const save = async (id, key) => {
+    setBusy(id)
+    setErrors(e => ({ ...e, [id]: null }))
+    try {
+      onSaved(await services.setKey(id, key))
+      setDrafts(d => ({ ...d, [id]: '' }))
+    } catch (err) {
+      setErrors(e => ({ ...e, [id]: err?.message || String(err) }))
+    } finally {
+      setBusy(null)
+    }
+  }
+  return (
+    <div className="translation-services" style={{ padding: '8px 14px', display: 'flex', flexDirection: 'column', gap: 6, borderBottom: '1px solid var(--border)' }}>
+      <div style={muted}>{t('translate.review.services.help')}</div>
+      {PROVIDERS.map(p => (
+        <div key={p.id} data-provider={p.id} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
+          <span style={{ fontSize: 12, fontWeight: 600, minWidth: 56 }}>{p.name}</span>
+          {keys[p.id] ? (
+            <>
+              <span style={muted}>{t('translate.review.services.saved')}</span>
+              <button type="button" style={pill} disabled={busy === p.id} onClick={() => save(p.id, '')}>{t('translate.review.services.remove')}</button>
+            </>
+          ) : (
+            <>
+              <input type="password" className="prop-input" autoComplete="off" aria-label={t('translate.review.services.keyLabel', { name: p.name })}
+                placeholder={t('translate.review.services.keyLabel', { name: p.name })} value={drafts[p.id] || ''}
+                onChange={e => setDrafts(d => ({ ...d, [p.id]: e.target.value }))} style={{ flex: '1 1 160px', padding: '3px 6px', fontSize: 12 }} />
+              <button type="button" style={pill} disabled={busy === p.id || !(drafts[p.id] || '').trim()} onClick={() => save(p.id, drafts[p.id].trim())}>
+                {busy === p.id ? t('translate.review.services.checking') : t('translate.review.services.save')}
+              </button>
+              <a href={p.keyUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12 }}>{t('translate.review.services.getKey')}</a>
+            </>
+          )}
+          {errors[p.id] && <span role="alert" style={{ fontSize: 11, color: 'var(--danger, #ef4444)', flexBasis: '100%' }}>{errors[p.id]}</span>}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export default function TranslationReview({ deck, deckId, lang, onChange, onJump, onClose, services = null }) {
   const { t, locale } = useI18n()
   const source = cleanLang(deck.lang)
   const name = code => languageName(code, locale)
@@ -128,6 +191,18 @@ export default function TranslationReview({ deck, lang, onChange, onJump, onClos
   const [availability, setAvailability] = useState(hasBrowserTranslator() ? 'checking' : 'none')
   const [progress, setProgress] = useState(null)
   const stopRef = useRef(false)
+  // Translation services: which have keys, and whether an AI app is connected
+  const [keys, setKeys] = useState({ deepl: false, google: false })
+  const [aiConnected, setAiConnected] = useState(false)
+  const [showKeys, setShowKeys] = useState(false)
+
+  useEffect(() => {
+    if (!services) return
+    let gone = false
+    services.getConfig?.().then(k => { if (!gone && k) setKeys({ deepl: !!k.deepl, google: !!k.google }) }).catch(() => {})
+    services.aiConnected?.().then(on => { if (!gone) setAiConnected(!!on) }).catch(() => {})
+    return () => { gone = true }
+  }, [services])
 
   useEffect(() => {
     if (!hasBrowserTranslator()) return
@@ -167,22 +242,55 @@ export default function TranslationReview({ deck, lang, onChange, onJump, onClos
         shouldStop: () => stopRef.current,
       })
       translator.destroy?.()
-      let applied = { written: 0, refused: [] }
-      onChange(prev => {
-        applied = applyDrafts(prev, lang, results)
-        return applied.deck
-      })
-      const lines = [t('translate.review.browser.done', { written: applied.written })]
-      if (skipped) lines.push(t('translate.review.browser.skippedDsl', { count: skipped }))
-      const problems = [...failed, ...applied.refused]
-      if (problems.length) lines.push(t('translate.review.browser.failed', { count: problems.length }))
-      setNotice({ text: lines.join(' '), refused: problems.map(p => ({ id: idOf(p.seg), reason: p.reason })) })
+      report({ results, skipped, failed })
       setAvailability('available')
     } catch (err) {
       setNotice({ text: err?.message || String(err), error: true })
     } finally {
       setProgress(null)
     }
+  }
+
+  // What a machine translation wrote, said in the notice
+  const report = ({ results, skipped, failed, error }) => {
+    let applied = { written: 0, refused: [] }
+    if (results.length) {
+      onChange(prev => {
+        applied = applyDrafts(prev, lang, results)
+        return applied.deck
+      })
+    }
+    const lines = [t('translate.review.browser.done', { written: applied.written })]
+    if (skipped) lines.push(t('translate.review.browser.skippedDsl', { count: skipped }))
+    const problems = [...failed, ...applied.refused]
+    if (problems.length) lines.push(t('translate.review.browser.failed', { count: problems.length }))
+    if (error) lines.push(t('translate.review.services.stopped', { reason: error }))
+    setNotice({ text: lines.join(' '), error: !!error, refused: problems.filter(p => !error || p.reason !== error).map(p => ({ id: idOf(p.seg), reason: p.reason })) })
+  }
+
+  // ── DeepL and Google, under the person's own key ──
+  const translateWithService = async provider => {
+    if (!toTranslate.length) { setNotice({ text: t('translate.review.browser.nothing') }); return }
+    stopRef.current = false
+    setNotice(null)
+    setProgress({ downloading: null, done: 0, total: toTranslate.filter(s => s.kind !== 'dsl').length })
+    try {
+      report(await translateSegmentsWithService(toTranslate, texts => services.translate({ provider, source, target: lang, texts }), {
+        onEach: (done, total) => setProgress(p => ({ ...p, done, total })),
+        shouldStop: () => stopRef.current,
+      }))
+    } catch (err) {
+      setNotice({ text: err?.message || String(err), error: true })
+    } finally {
+      setProgress(null)
+    }
+  }
+
+  // ── Claude, through the person's connected AI app ──
+  const askClaude = () => {
+    const prompt = t('translate.review.claude.prompt', { title: deck.title || deckId, id: deckId, source: name(source), lang: name(lang), code: lang })
+    window.open(askClaudeUrl(prompt), '_blank', 'noopener')
+    setNotice({ text: t('translate.review.claude.opened') })
   }
 
   // ── An AI chat ──
@@ -234,24 +342,40 @@ export default function TranslationReview({ deck, lang, onChange, onJump, onClos
       </div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, padding: '8px 14px', borderBottom: '1px solid var(--border)' }}>
+        {aiConnected && deckId && (
+          <button type="button" style={pill} onClick={askClaude} title={t('translate.review.claude.title')}>
+            <Sparkles size={12} aria-hidden /> {t('translate.review.claude.button')}
+          </button>
+        )}
+        {PROVIDERS.filter(p => keys[p.id]).map(p => (
+          <button key={p.id} type="button" style={pill} disabled={!!progress} onClick={() => translateWithService(p.id)} title={t('translate.review.services.title', { name: p.name })}>
+            <Languages size={12} aria-hidden /> {t('translate.review.services.button', { name: p.name })}
+          </button>
+        ))}
         {availability !== 'none' && availability !== 'unavailable' && (
-          <>
-            <button type="button" style={pill} disabled={!!progress || availability === 'checking'} onClick={translateInBrowser} title={t('translate.review.browser.title')}>
-              <Languages size={12} aria-hidden /> {t('translate.review.browser.button')}
-            </button>
-            <label style={{ ...muted, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              <input type="checkbox" checked={includeStale} onChange={e => setIncludeStale(e.target.checked)} /> {t('translate.review.browser.includeStale')}
-            </label>
-          </>
+          <button type="button" style={pill} disabled={!!progress || availability === 'checking'} onClick={translateInBrowser} title={t('translate.review.browser.title')}>
+            <Languages size={12} aria-hidden /> {t('translate.review.browser.button')}
+          </button>
+        )}
+        {(keys.deepl || keys.google || (availability !== 'none' && availability !== 'unavailable')) && (
+          <label style={{ ...muted, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+            <input type="checkbox" checked={includeStale} onChange={e => setIncludeStale(e.target.checked)} /> {t('translate.review.browser.includeStale')}
+          </label>
         )}
         <button type="button" style={pill} onClick={copyPack} title={t('translate.review.ai.copyTitle')}><Copy size={12} aria-hidden /> {t('translate.review.ai.copy')}</button>
         <button type="button" style={pill} aria-expanded={pasting} onClick={() => setPasting(v => !v)}><ClipboardPaste size={12} aria-hidden /> {t('translate.review.ai.paste')}</button>
+        {services && (
+          <button type="button" style={pill} aria-expanded={showKeys} onClick={() => setShowKeys(v => !v)} title={t('translate.review.services.keysTitle')}>
+            <KeyRound size={12} aria-hidden /> {t('translate.review.services.keys')}
+          </button>
+        )}
         {counts.draft > 0 && (
           <button type="button" style={{ ...pill, marginLeft: 'auto', background: 'var(--accent)', color: '#fff', border: 'none' }} onClick={confirmAllDrafts}>
             <Check size={12} aria-hidden /> {t('translate.review.confirmAll', { count: counts.draft })}
           </button>
         )}
       </div>
+      {showKeys && services && <ServiceKeys services={services} keys={keys} t={t} onSaved={k => setKeys({ deepl: !!k?.deepl, google: !!k?.google })} />}
       {(availability === 'none' || availability === 'unavailable') && (
         <div className="translator-note" style={{ ...muted, padding: '6px 14px 0' }}>
           {availability === 'none' ? t('translate.review.browser.unavailable') : t('translate.review.browser.unsupported', { source: name(source), lang: name(lang) })}

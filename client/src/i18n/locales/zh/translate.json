@@ -88,6 +88,26 @@
       "cancel": "取消",
       "result": "已添加为草稿：{written} 条。",
       "refused": "被拒绝（{count}）："
+    },
+    "services": {
+      "keys": "翻译服务",
+      "keysTitle": "添加你自己的 DeepL 或 Google 密钥，用该服务翻译",
+      "help": "你自己的密钥，加密保存在服务器上，只用于你的翻译。你翻译的文本会发送给该服务。DeepL API Free 每月可免费翻译 50 万个字符。",
+      "keyLabel": "{name} API 密钥",
+      "save": "保存",
+      "checking": "正在检查…",
+      "remove": "移除",
+      "saved": "密钥已保存",
+      "getKey": "获取密钥",
+      "button": "用 {name} 翻译",
+      "title": "用你自己的密钥通过 {name} 翻译缺少的文本。结果是待审阅的草稿。",
+      "stopped": "已停止：{reason}"
+    },
+    "claude": {
+      "button": "请 Claude 翻译",
+      "title": "打开 claude.ai 并写好请求，让 Claude 通过你已连接的 Parallax 应用翻译这份演示文稿",
+      "prompt": "请用 Parallax 连接器把我的 Parallax 演示文稿“{title}”（id {id}）从{source}翻译成{lang}：对 {code} 调用 get_translatable，翻译每段文本，公式、引用和 Markdown 保持原样，然后用 set_translations 保存。之后用 lang {code} 运行 check_deck，并修正溢出的文本。",
+      "opened": "已在新标签页中打开 claude.ai。Claude 保存的翻译会作为草稿显示在这里。"
     }
   },
   "types": { "timeline": "时间线", "markdown": "Markdown", "textpath": "路径文字", "text3d": "3D 文字", "chart": "图表" }

@@ -21,7 +21,7 @@ If you run Parallax yourself, on your own server or as the desktop app, your pre
 - Your presentations, the versions saved of them (History), and your folders.
 - Files you upload (pictures, video, PDFs, data), datasets, fonts and saved themes.
 - Teams you make or join, and the invitations you send, with the invitee's email address.
-- Services you connect: the tokens you give us for GitHub, Zotero or Zenodo, and the settings of live datasets (a source's request header is stored encrypted).
+- Services you connect: the tokens you give us for GitHub, Zotero or Zenodo, the keys you give us for DeepL or Google Translate (stored encrypted), and the settings of live datasets (a source's request header is stored encrypted).
 - AI access: your AI access tokens (stored only as a hash), AI collaborator links, the AI apps you sign in from, and which presentations each one changed and when.
 
 ### How you use Parallax
@@ -66,6 +66,8 @@ We use these services to run Parallax. Each gets only what its job needs.
 | Stripe | Payments, once paid plans start | Billing details |
 | Resend | Email the site sends, such as team invitations, and news email if you said yes | The recipient's address and the message; for news email, your address and name in its contact list, deleted with your account |
 | Google Fonts | The fonts on the site's own pages | Your IP address and browser, when a page loads its fonts |
+
+When you translate a presentation with DeepL or Google Translate under your own key, the texts you translate are sent to that service under your account with it, and its own terms apply. Nothing is sent to either unless you add a key and press its button.
 
 We don't share personal information with anyone else, except when the law requires it, to protect people or the service, or if Parallax changes hands, in which case we'd tell you first.
 

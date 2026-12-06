@@ -522,6 +522,31 @@ class PgStorage extends StorageInterface {
     return updated
   }
 
+  // --- Translation services (services/translation-services.js) ---
+
+  async getTranslationConfig(userId) {
+    if (!userId) return { deepl: '', google: '' }
+    const { rows } = await this.query('SELECT deepl_key, google_key FROM translation_configs WHERE user_id = $1', [userId])
+    if (!rows.length) return { deepl: '', google: '' }
+    return { deepl: decrypt(rows[0].deepl_key || ''), google: decrypt(rows[0].google_key || '') }
+  }
+
+  // config: { deepl?, google? }; a key left out stays, '' removes it
+  async setTranslationConfig(config, userId) {
+    if (!userId) return { deepl: '', google: '' }
+    const existing = await this.getTranslationConfig(userId)
+    const updated = {
+      deepl: config.deepl !== undefined ? config.deepl : existing.deepl,
+      google: config.google !== undefined ? config.google : existing.google,
+    }
+    await this.query(
+      `INSERT INTO translation_configs (user_id, deepl_key, google_key) VALUES ($1, $2, $3)
+       ON CONFLICT (user_id) DO UPDATE SET deepl_key = $2, google_key = $3`,
+      [userId, encrypt(updated.deepl), encrypt(updated.google)]
+    )
+    return updated
+  }
+
   // --- Plugins ---
 
   _scanBundledPlugins() {

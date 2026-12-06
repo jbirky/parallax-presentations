@@ -92,6 +92,26 @@
       "cancel": "Cancel",
       "result": "Translations added as drafts: {written}.",
       "refused": "Refused ({count}):"
+    },
+    "services": {
+      "keys": "Translation services",
+      "keysTitle": "Add your own DeepL or Google key to translate with that service",
+      "help": "Your own key, kept encrypted on the server and used only for your translations. The texts you translate are sent to that service. DeepL API Free translates 500,000 characters a month at no cost.",
+      "keyLabel": "{name} API key",
+      "save": "Save",
+      "checking": "Checking…",
+      "remove": "Remove",
+      "saved": "Key saved",
+      "getKey": "Get a key",
+      "button": "Translate with {name}",
+      "title": "Translate the missing texts with {name}, under your own key. The results are drafts to review.",
+      "stopped": "Stopped: {reason}"
+    },
+    "claude": {
+      "button": "Ask Claude to translate",
+      "title": "Opens claude.ai with the request written, for Claude to translate this deck through your connected Parallax app",
+      "prompt": "Translate my Parallax presentation “{title}” (id {id}) from {source} into {lang} with the Parallax connector: call get_translatable for {code}, translate every text, keeping math, citations and Markdown as they are, and save them with set_translations. Then run check_deck with lang {code} and fix any text that overflows.",
+      "opened": "Opened claude.ai in a new tab. Its translations appear here as drafts as Claude saves them."
     }
   },
   "types": {

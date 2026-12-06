@@ -88,6 +88,26 @@
       "cancel": "취소",
       "result": "초안으로 추가됨: {written}개.",
       "refused": "거부됨 ({count}):"
+    },
+    "services": {
+      "keys": "번역 서비스",
+      "keysTitle": "직접 받은 DeepL 또는 Google 키를 추가해 그 서비스로 번역합니다",
+      "help": "직접 받은 키로, 서버에 암호화되어 저장되며 내 번역에만 쓰입니다. 번역하는 텍스트는 해당 서비스로 전송됩니다. DeepL API Free는 매달 50만 자를 무료로 번역합니다.",
+      "keyLabel": "{name} API 키",
+      "save": "저장",
+      "checking": "확인 중…",
+      "remove": "삭제",
+      "saved": "키 저장됨",
+      "getKey": "키 받기",
+      "button": "{name}(으)로 번역",
+      "title": "빠진 텍스트를 내 키로 {name}을(를) 사용해 번역합니다. 결과는 검토할 초안입니다.",
+      "stopped": "중지됨: {reason}"
+    },
+    "claude": {
+      "button": "Claude에게 번역 요청",
+      "title": "요청을 적어 둔 채로 claude.ai를 열어, 연결된 Parallax 앱을 통해 Claude가 이 덱을 번역하게 합니다",
+      "prompt": "Parallax 커넥터로 내 Parallax 프레젠테이션 “{title}”(id {id})을 {source}에서 {lang}(으)로 번역해 줘. {code}에 대해 get_translatable을 호출하고, 수식·인용·Markdown은 그대로 두고 모든 텍스트를 번역한 뒤 set_translations로 저장해 줘. 그다음 lang {code}로 check_deck을 실행하고 넘치는 텍스트를 고쳐 줘.",
+      "opened": "새 탭에서 claude.ai를 열었습니다. Claude가 저장한 번역은 여기에 초안으로 나타납니다."
     }
   },
   "types": { "timeline": "타임라인", "markdown": "Markdown", "textpath": "경로 위 텍스트", "text3d": "3D 텍스트", "chart": "차트" }

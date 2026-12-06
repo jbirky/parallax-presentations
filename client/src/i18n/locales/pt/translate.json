@@ -88,6 +88,26 @@
       "cancel": "Cancelar",
       "result": "Traduções adicionadas como rascunhos: {written}.",
       "refused": "Recusadas ({count}):"
+    },
+    "services": {
+      "keys": "Serviços de tradução",
+      "keysTitle": "Adicione sua própria chave da DeepL ou do Google para traduzir com esse serviço",
+      "help": "Sua própria chave, guardada criptografada no servidor e usada só para suas traduções. Os textos que você traduz são enviados a esse serviço. O DeepL API Free traduz 500.000 caracteres por mês sem custo.",
+      "keyLabel": "Chave de API do {name}",
+      "save": "Salvar",
+      "checking": "Verificando…",
+      "remove": "Remover",
+      "saved": "Chave salva",
+      "getKey": "Obter uma chave",
+      "button": "Traduzir com {name}",
+      "title": "Traduz os textos que faltam com {name}, usando sua própria chave. Os resultados são rascunhos para revisar.",
+      "stopped": "Interrompido: {reason}"
+    },
+    "claude": {
+      "button": "Pedir ao Claude para traduzir",
+      "title": "Abre o claude.ai com o pedido escrito, para o Claude traduzir esta apresentação pelo seu app Parallax conectado",
+      "prompt": "Traduza minha apresentação do Parallax “{title}” (id {id}) de {source} para {lang} com o conector do Parallax: chame get_translatable para {code}, traduza cada texto mantendo fórmulas, citações e Markdown como estão, e salve-os com set_translations. Depois rode check_deck com lang {code} e corrija qualquer texto que transborde.",
+      "opened": "O claude.ai abriu em uma nova aba. As traduções aparecem aqui como rascunhos à medida que o Claude as salva."
     }
   },
   "types": { "timeline": "Linha do tempo", "markdown": "Markdown", "textpath": "Texto em um caminho", "text3d": "Texto 3D", "chart": "Gráfico" }

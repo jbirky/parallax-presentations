@@ -88,6 +88,26 @@
       "cancel": "Annuler",
       "result": "Traductions ajoutées en brouillon : {written}.",
       "refused": "Refusées ({count}) :"
+    },
+    "services": {
+      "keys": "Services de traduction",
+      "keysTitle": "Ajoutez votre propre clé DeepL ou Google pour traduire avec ce service",
+      "help": "Votre propre clé, conservée chiffrée sur le serveur et utilisée uniquement pour vos traductions. Les textes que vous traduisez sont envoyés à ce service. DeepL API Free traduit gratuitement 500 000 caractères par mois.",
+      "keyLabel": "Clé API {name}",
+      "save": "Enregistrer",
+      "checking": "Vérification…",
+      "remove": "Supprimer",
+      "saved": "Clé enregistrée",
+      "getKey": "Obtenir une clé",
+      "button": "Traduire avec {name}",
+      "title": "Traduit les textes manquants avec {name}, avec votre propre clé. Les résultats sont des brouillons à relire.",
+      "stopped": "Arrêté : {reason}"
+    },
+    "claude": {
+      "button": "Demander à Claude de traduire",
+      "title": "Ouvre claude.ai avec la demande rédigée, pour que Claude traduise cette présentation via votre app Parallax connectée",
+      "prompt": "Traduis ma présentation Parallax « {title} » (id {id}) du {source} vers le {lang} avec le connecteur Parallax : appelle get_translatable pour {code}, traduis chaque texte en gardant les formules, les citations et le Markdown tels quels, et enregistre-les avec set_translations. Puis lance check_deck avec lang {code} et corrige tout texte qui déborde.",
+      "opened": "claude.ai s’est ouvert dans un nouvel onglet. Ses traductions apparaissent ici comme brouillons à mesure que Claude les enregistre."
     }
   },
   "types": { "timeline": "Frise chronologique", "markdown": "Markdown", "textpath": "Texte sur un tracé", "text3d": "Texte 3D", "chart": "Graphique" }

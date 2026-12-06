@@ -88,6 +88,26 @@
       "cancel": "إلغاء",
       "result": "أُضيفت كمسودات: {written}.",
       "refused": "مرفوضة ({count}):"
+    },
+    "services": {
+      "keys": "خدمات الترجمة",
+      "keysTitle": "أضف مفتاحك الخاص من DeepL أو Google للترجمة بتلك الخدمة",
+      "help": "مفتاحك الخاص، محفوظ مشفّرًا على الخادم ولا يُستخدم إلا لترجماتك. تُرسل النصوص التي تترجمها إلى تلك الخدمة. يترجم DeepL API Free مجانًا 500,000 حرف شهريًا.",
+      "keyLabel": "مفتاح API لـ {name}",
+      "save": "حفظ",
+      "checking": "جارٍ التحقق…",
+      "remove": "إزالة",
+      "saved": "تم حفظ المفتاح",
+      "getKey": "الحصول على مفتاح",
+      "button": "ترجمة باستخدام {name}",
+      "title": "يترجم النصوص الناقصة باستخدام {name} بمفتاحك الخاص. النتائج مسودات للمراجعة.",
+      "stopped": "توقف: {reason}"
+    },
+    "claude": {
+      "button": "اطلب من Claude الترجمة",
+      "title": "يفتح claude.ai والطلب مكتوب، ليترجم Claude هذا العرض عبر تطبيق Parallax المتصل",
+      "prompt": "ترجم عرضي التقديمي في Parallax «{title}» (المعرّف {id}) من {source} إلى {lang} باستخدام موصل Parallax: استدعِ get_translatable للغة {code}، وترجم كل نص مع إبقاء المعادلات والاستشهادات وMarkdown كما هي، واحفظها باستخدام set_translations. ثم شغّل check_deck مع lang {code} وأصلح أي نص يفيض.",
+      "opened": "فُتح claude.ai في علامة تبويب جديدة. تظهر ترجماته هنا كمسودات حين يحفظها Claude."
     }
   },
   "types": { "timeline": "خط زمني", "markdown": "Markdown", "textpath": "نص على مسار", "text3d": "نص ثلاثي الأبعاد", "chart": "مخطط" }

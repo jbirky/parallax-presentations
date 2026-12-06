@@ -36,21 +36,34 @@ export async function createTranslator(sourceLanguage, targetLanguage, onProgres
 // Not translated inside a text box: math, citations and code
 const KEEP = '[data-math-latex], [data-cite], code, pre'
 
-// A text box's HTML translated by `translate` (text → Promise<text>), text
-// node by text node, each keeping the spaces around it
-export async function translateHtml(html, translate) {
+// A text box's HTML as the pieces to translate: its text nodes, without the
+// spaces around them, never math, citations or code. rebuild(translated)
+// puts translations of `pieces`, in order, back into the HTML.
+export function htmlPieces(html) {
   const doc = new DOMParser().parseFromString(`<body>${html}</body>`, 'text/html')
   const walker = doc.createTreeWalker(doc.body, 4 /* NodeFilter.SHOW_TEXT */)
   const nodes = []
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     if (!n.nodeValue.trim() || n.parentElement?.closest(KEEP)) continue
-    nodes.push(n)
-  }
-  for (const n of nodes) {
     const [, lead, core, trail] = /^(\s*)([\s\S]*?)(\s*)$/.exec(n.nodeValue)
-    n.nodeValue = lead + (await translate(core)) + trail
+    nodes.push({ n, lead, core, trail })
   }
-  return doc.body.innerHTML
+  return {
+    pieces: nodes.map(x => x.core),
+    rebuild(translated) {
+      nodes.forEach((x, i) => { x.n.nodeValue = x.lead + (translated[i] ?? x.core) + x.trail })
+      return doc.body.innerHTML
+    },
+  }
+}
+
+// A text box's HTML translated by `translate` (text → Promise<text>), text
+// node by text node, each keeping the spaces around it
+export async function translateHtml(html, translate) {
+  const { pieces, rebuild } = htmlPieces(html)
+  const out = []
+  for (const piece of pieces) out.push(await translate(piece))
+  return rebuild(out)
 }
 
 // `segs` translated by `translator` (a Translator): { results: [{ seg,

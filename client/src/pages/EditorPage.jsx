@@ -3529,6 +3529,16 @@ function draw() {
   // ── Translations ──
   // The review table of one language, open beside the slide
   const [reviewLang, setReviewLang] = useState(null)
+  // The review panel's translation services: the person's own DeepL and
+  // Google keys, and whether an AI app of theirs is connected (Ask Claude)
+  const translationServices = useMemo(() => (guest || isTemplate ? null : {
+    getConfig: api.getTranslateConfig,
+    setKey: api.setTranslateKey,
+    translate: api.translateTexts,
+    aiConnected: isCloud
+      ? () => api.getAiTokens().then(r => (r.apps || []).some(a => !a.off) || (r.tokens || []).length > 0).catch(() => false)
+      : null,
+  }), [guest, isTemplate])
   const openTranslationReview = lang => setReviewLang(deckLanguages(sourceDeck).includes(lang) ? lang : null)
   // Seeing and editing the slides in another language: what's being typed
   // stops, as its text is the other language's
@@ -5101,7 +5111,7 @@ function draw() {
       )}
 
       {reviewLang && deckLanguages(sourceDeck).includes(reviewLang) && (
-        <TranslationReview deck={sourceDeck} lang={reviewLang} onChange={setSourceDeck}
+        <TranslationReview deck={sourceDeck} deckId={presentationId} lang={reviewLang} onChange={setSourceDeck} services={translationServices}
           onJump={(slideId, elementId) => jumpToTranslation(reviewLang, slideId, elementId)}
           onClose={() => setReviewLang(null)} />
       )}

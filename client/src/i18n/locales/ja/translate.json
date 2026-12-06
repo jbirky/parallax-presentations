@@ -88,6 +88,26 @@
       "cancel": "キャンセル",
       "result": "下書きとして追加：{written} 件。",
       "refused": "却下（{count}）："
+    },
+    "services": {
+      "keys": "翻訳サービス",
+      "keysTitle": "自分の DeepL または Google のキーを追加して、そのサービスで翻訳します",
+      "help": "あなた自身のキーです。サーバーに暗号化して保存され、あなたの翻訳にのみ使われます。翻訳するテキストはそのサービスに送信されます。DeepL API Free は月 50 万文字まで無料で翻訳できます。",
+      "keyLabel": "{name} の API キー",
+      "save": "保存",
+      "checking": "確認中…",
+      "remove": "削除",
+      "saved": "キーを保存済み",
+      "getKey": "キーを取得",
+      "button": "{name} で翻訳",
+      "title": "未翻訳のテキストを自分のキーで {name} により翻訳します。結果は確認用の下書きです。",
+      "stopped": "停止しました: {reason}"
+    },
+    "claude": {
+      "button": "Claude に翻訳を依頼",
+      "title": "依頼文を入力した状態で claude.ai を開き、接続済みの Parallax アプリを通じて Claude にこのデッキを翻訳してもらいます",
+      "prompt": "Parallax コネクタを使って、私の Parallax プレゼンテーション「{title}」(id {id}) を {source} から {lang} に翻訳してください。{code} について get_translatable を呼び出し、数式・引用・Markdown はそのままにしてすべてのテキストを翻訳し、set_translations で保存してください。その後 lang {code} で check_deck を実行し、はみ出すテキストを直してください。",
+      "opened": "新しいタブで claude.ai を開きました。Claude が保存した翻訳は、ここに下書きとして表示されます。"
     }
   },
   "types": { "timeline": "タイムライン", "markdown": "Markdown", "textpath": "パス上のテキスト", "text3d": "3D テキスト", "chart": "グラフ" }

@@ -479,6 +479,7 @@ const pageAnalytics = () => (analyticsOn ? { websiteId: UMAMI_WEBSITE_ID } : nul
 // /privacy and /support: the hosted service's privacy policy, and where to
 // find help (services/legal-pages.js, from server/content/*.md). Cloud only.
 const legalPages = require('./services/legal-pages')
+const translationServices = require('./services/translation-services')
 for (const name of legalPages.LEGAL_PAGES) {
   app.get(`/${name}`, deckPageLimiter, async (req, res, next) => {
     if (!IS_CLOUD) return next()
@@ -4175,6 +4176,51 @@ app.get('/api/zotero/proxy/*', async (req, res) => {
       .set('Total-Results', zRes.headers.get('total-results') || '0')
       .json(data)
   } catch (err) {
+    res.status(500).json({ error: safeErrorMessage(err) })
+  }
+})
+
+// --- Translation services ---
+// The person's own DeepL or Google Cloud Translation key, for the review
+// panel's "Translate with DeepL" and "Translate with Google"
+// (services/translation-services.js): the keys stay here, and the panel sends
+// plain-text pieces to translate
+
+// GET /api/translate/config - which services have a key: { deepl, google }
+app.get('/api/translate/config', async (req, res) => {
+  try {
+    const config = await storage.getTranslationConfig(req.userId)
+    res.json({ deepl: !!config.deepl, google: !!config.google })
+  } catch (err) { res.status(500).json({ error: safeErrorMessage(err) }) }
+})
+
+// PUT /api/translate/config/:provider { key } - a key, checked with the
+// service before it's kept; '' removes it
+app.put('/api/translate/config/:provider', async (req, res) => {
+  try {
+    const { provider } = req.params
+    if (!translationServices.PROVIDERS.includes(provider)) return res.status(404).json({ error: 'No such translation service' })
+    const key = typeof req.body?.key === 'string' ? req.body.key.trim() : null
+    if (key === null || key.length > 200 || /\s/.test(key)) return res.status(400).json({ error: 'key must be the key as the service gives it, or "" to remove it' })
+    if (key) {
+      const problem = await translationServices.checkKey(provider, key)
+      if (problem) return res.status(400).json({ error: problem })
+    }
+    const updated = await storage.setTranslationConfig({ [provider]: key }, req.userId)
+    res.json({ deepl: !!updated.deepl, google: !!updated.google })
+  } catch (err) { res.status(500).json({ error: safeErrorMessage(err) }) }
+})
+
+// POST /api/translate { provider, source, target, texts } - plain texts
+// translated with the person's key: { texts }, in order
+app.post('/api/translate', async (req, res) => {
+  try {
+    const { provider, source, target, texts } = req.body || {}
+    const config = await storage.getTranslationConfig(req.userId)
+    const key = translationServices.PROVIDERS.includes(provider) ? config[provider] : ''
+    res.json({ texts: await translationServices.translateTexts({ provider, key, texts, source, target }) })
+  } catch (err) {
+    if (err instanceof translationServices.TranslationServiceError) return res.status(err.status).json({ error: err.message })
     res.status(500).json({ error: safeErrorMessage(err) })
   }
 })

@@ -88,6 +88,26 @@
       "cancel": "Annuleren",
       "result": "Als concepten toegevoegd: {written}.",
       "refused": "Geweigerd ({count}):"
+    },
+    "services": {
+      "keys": "Vertaaldiensten",
+      "keysTitle": "Voeg je eigen DeepL- of Google-sleutel toe om met die dienst te vertalen",
+      "help": "Je eigen sleutel, versleuteld op de server bewaard en alleen voor jouw vertalingen gebruikt. De teksten die je vertaalt worden naar die dienst gestuurd. DeepL API Free vertaalt gratis 500.000 tekens per maand.",
+      "keyLabel": "{name}-API-sleutel",
+      "save": "Opslaan",
+      "checking": "Controleren…",
+      "remove": "Verwijderen",
+      "saved": "Sleutel opgeslagen",
+      "getKey": "Sleutel aanvragen",
+      "button": "Vertalen met {name}",
+      "title": "Vertaalt de ontbrekende teksten met {name}, met je eigen sleutel. De resultaten zijn concepten om na te kijken.",
+      "stopped": "Gestopt: {reason}"
+    },
+    "claude": {
+      "button": "Claude laten vertalen",
+      "title": "Opent claude.ai met het verzoek al ingevuld, zodat Claude deze presentatie vertaalt via je gekoppelde Parallax-app",
+      "prompt": "Vertaal mijn Parallax-presentatie ‘{title}’ (id {id}) van {source} naar {lang} met de Parallax-connector: roep get_translatable aan voor {code}, vertaal elke tekst en laat formules, citaten en Markdown zoals ze zijn, en sla ze op met set_translations. Voer daarna check_deck uit met lang {code} en verbeter teksten die overlopen.",
+      "opened": "claude.ai is geopend in een nieuw tabblad. De vertalingen verschijnen hier als concepten zodra Claude ze opslaat."
     }
   },
   "types": { "timeline": "Tijdlijn", "markdown": "Markdown", "textpath": "Tekst op een pad", "text3d": "3D-tekst", "chart": "Grafiek" }
