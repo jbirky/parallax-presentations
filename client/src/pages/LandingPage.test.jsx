@@ -375,8 +375,6 @@ describe('what sets Parallax apart', () => {
     await open('Work collaboratively')
     expect(selected()).toMatch(/^Work collaboratively/)
     expect(shots()).toEqual(['/landing/collab.webp'])
-    // The terms beside it in the text's own color
-    expect(el.querySelector('.lp-feature .lp-facts-list.bright dt').textContent).toBe('Invite link')
     expect(el.querySelector('.lp-feature a[href="#tutorials/collaborators"]')).toBeTruthy()
     await open('Live links and polls')
     expect(shots()).toEqual(['/tutorials/live-polls/phones.webp', '/tutorials/live-polls/votes.webp'])

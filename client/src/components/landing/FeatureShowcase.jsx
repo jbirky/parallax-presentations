@@ -207,9 +207,8 @@ function Picture({ src, w, h, alt, caption }) {
 }
 
 // rows: [term, words] from the catalog; live: the places of rows that are live
-// bright: the terms in the text's own color rather than faint
-function Facts({ rows, live = [], bright = false }) {
-  return <dl className={`lp-facts-list${bright ? ' bright' : ''}`}>{(Array.isArray(rows) ? rows : []).map(([k, v], i) => <div key={k}><dt>{k}</dt><dd className={live.includes(i) ? 'live' : undefined}>{v}</dd></div>)}</dl>
+function Facts({ rows, live = [] }) {
+  return <dl className="lp-facts-list">{(Array.isArray(rows) ? rows : []).map(([k, v], i) => <div key={k}><dt>{k}</dt><dd className={live.includes(i) ? 'live' : undefined}>{v}</dd></div>)}</dl>
 }
 
 // links: [href, quiet] by place; words: their text, from the catalog
@@ -295,7 +294,7 @@ function Panel({ feature, guestEnabled }) {
       <h3>{k('title')}</h3>
       <p className="lp-lede">{k('lede')}</p>
       <div className="lp-proof">
-        <div className="lp-proof-side"><Facts rows={k('facts')} bright /></div>
+        <div className="lp-proof-side"><Facts rows={k('facts')} /></div>
         <LandingShot name="collab" w={1190} h={770} alt={k('shotAlt')} caption={k('caption')} />
       </div>
       <Links words={k('links')} links={[['#docs/tutorials/editing-with-others'], ['#tutorials/collaborators']]} />
