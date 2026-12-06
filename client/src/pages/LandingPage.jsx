@@ -159,16 +159,39 @@ const placeholderBg = bg => (bg?.type === 'color' && bg.color) || (bg?.type === 
 // both together). An item marked `soon` isn't built yet and says so; a plan
 // marked `soon` can't be bought yet, so its button says so and does nothing.
 // Pro is the lead card, in ink.
-// Their words are the catalog's, landing.plans.<id> (name, cta, items);
-// `soonItems` are the items, by place, not built yet. `price` is a month's,
+// Their words are the catalog's, landing.plans.<id> (name, cta, items, and
+// details: what each item means, behind its info button); `soonItems` are
+// the items, by place, not built yet. `price` is a month's,
 // billed monthly and billed yearly (the toggle above the cards), and `unit`
 // what it's for (landing.plans.perMonth or perSeat).
 const PLANS = [
   { id: 'free', price: { month: '$0', year: '$0' } },
   { id: 'pro', price: { month: '$10', year: '$8' }, unit: 'perMonth', lead: true, soon: true },
   { id: 'team', price: { month: '$12', year: '$10' }, unit: 'perSeat', soon: true },
-  { id: 'institution', mail: true, soonItems: [0, 1] },
+  { id: 'institution', mail: true },
 ]
+
+// A plan card's item with an info button that shows what it means: on
+// hover, on focus, or tapped (Escape or leaving closes it)
+function PlanItem({ text, detail, soon, id }) {
+  const t = useT()
+  const [open, setOpen] = useState(false)
+  return (
+    <li className={open ? 'open' : undefined} onMouseLeave={() => setOpen(false)}>
+      <span>
+        {text}
+        {soon && <> <span className="lp-soon">{t('common.comingSoon')}</span></>}
+        {detail && (
+          <button type="button" className="lp-info" aria-label={t('landing.plans.detailsLabel')} aria-describedby={id} aria-expanded={open}
+            onClick={() => setOpen(o => !o)} onBlur={() => setOpen(false)} onKeyDown={e => { if (e.key === 'Escape') setOpen(false) }}>
+            <Info size={14} aria-hidden="true" />
+          </button>
+        )}
+      </span>
+      {detail && <span className="lp-tip" role="tooltip" id={id}>{detail}</span>}
+    </li>
+  )
+}
 
 // Questions about paying are on the support page (server/content/support.md)
 const PAYING_QUESTIONS = '/support#questions-about-paying'
@@ -717,14 +740,16 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                 ))}
               </div>
               <div className="lp-plans">
-                {PLANS.map(plan => { const k = `landing.plans.${plan.id}`, items = t(`${k}.items`), cta = plan.soon ? t('common.comingSoon') : t(`${k}.cta`); return (
+                {PLANS.map(plan => { const k = `landing.plans.${plan.id}`, items = t(`${k}.items`), details = t(`${k}.details`), cta = plan.soon ? t('common.comingSoon') : t(`${k}.cta`); return (
                   <div key={plan.id} className={plan.lead ? 'lp-plan lead' : 'lp-plan'}>
                     <h3>{t(`${k}.name`)}</h3>
                     <div className="lp-price-row">
                       <span className="lp-price">{plan.price ? plan.price[billing] : t(`${k}.price`)}</span>
                       {plan.unit && <span className="lp-price-unit">{t(`landing.plans.${plan.unit}`)}</span>}
                     </div>
-                    <ul>{(Array.isArray(items) ? items : []).map((text, i) => <li key={text}><span>{text}{plan.soonItems?.includes(i) && <> <span className="lp-soon">{t('common.comingSoon')}</span></>}</span></li>)}</ul>
+                    <ul>{(Array.isArray(items) ? items : []).map((text, i) => (
+                      <PlanItem key={text} text={text} id={`lp-plan-${plan.id}-${i}`} soon={plan.soonItems?.includes(i)} detail={Array.isArray(details) ? details[i] : null} />
+                    ))}</ul>
                     <div className="lp-plan-row">
                       {plan.mail
                         ? <a className="lp-btn ghost" href={`mailto:${SUPPORT}?subject=${encodeURIComponent(t(`${k}.mailSubject`))}`} onClick={() => track('contact', { from: `plan-${plan.id}` })}>{cta}</a>

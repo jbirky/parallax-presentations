@@ -305,11 +305,18 @@
       "name": "Gratuit",
       "cta": "Commencer gratuitement",
       "items": [
-        "5 présentations modifiables ; les plus anciennes en lecture seule",
+        "5 présentations modifiables",
         "250 Mo de stockage",
         "1 jeu de données en direct, mis à jour chaque jour",
         "1 collaborateur par présentation",
         "1 traduction par présentation"
+      ],
+      "details": [
+        "Créez autant de présentations que vous le souhaitez. Vos 5 plus récentes sont modifiables ; les plus anciennes peuvent toujours être présentées, partagées et exportées, et redeviennent modifiables quand vous supprimez des plus récentes ou passez à une offre supérieure.",
+        "Pour les images, vidéos, fichiers de données et polices que vous importez, sur l’ensemble de vos présentations.",
+        "Un jeu de données récupéré depuis une URL ou une requête TAP, par exemple une archive d’exoplanètes, et actualisé régulièrement, pour que les graphiques construits à partir de lui restent à jour. Avec Free, il est actualisé une fois par jour.",
+        "Invitez une autre personne à modifier chaque présentation avec vous, en même temps. Toute personne avec qui vous partagez un lien peut la consulter.",
+        "Traduisez chaque présentation dans une autre langue, à la main ou avec votre navigateur, DeepL, Google ou une IA. Les spectateurs choisissent la langue dans un menu."
       ]
     },
     "pro": {
@@ -320,6 +327,13 @@
         "25 jeux de données en direct, mis à jour toutes les heures",
         "Collaborateurs illimités",
         "Traductions illimitées"
+      ],
+      "details": [
+        "Créez et modifiez autant de présentations que vous le souhaitez. Aucune ne passe en lecture seule.",
+        "Pour les images, vidéos, fichiers de données et polices que vous importez, sur l’ensemble de vos présentations.",
+        "Jusqu’à 25 jeux de données récupérés depuis des URL ou des requêtes TAP, chacun actualisé jusqu’à toutes les heures.",
+        "Invitez autant de personnes que vous le souhaitez à modifier chaque présentation avec vous, en même temps.",
+        "Traduisez chaque présentation dans autant de langues que vous le souhaitez, chacune avec sa propre formulation et ses propres tailles de blocs."
       ]
     },
     "team": {
@@ -332,6 +346,15 @@
         "Collaborateurs illimités",
         "Traductions illimitées",
         "Thèmes, polices, données et modèles d’équipe"
+      ],
+      "details": [
+        "Chaque membre crée et modifie autant de présentations qu’il le souhaite.",
+        "Les présentations de l’équipe sont rangées dans des dossiers partagés. Chaque membre est propriétaire, administrateur, membre ou lecteur, ce qui détermine ce qu’il peut modifier.",
+        "Le stockage augmente avec chaque siège et est partagé par toute l’équipe : 3 sièges donnent 75 Go.",
+        "Jusqu’à 100 jeux de données en direct pour toute l’équipe, actualisés jusqu’à toutes les heures, utilisables dans n’importe quelle présentation de l’équipe.",
+        "Invitez des personnes extérieures à l’équipe à modifier une présentation avec vous, autant que vous le souhaitez.",
+        "Traduisez chaque présentation dans autant de langues que vous le souhaitez, chacune avec sa propre formulation et ses propres tailles de blocs.",
+        "Une bibliothèque partagée : un thème, une police, un jeu de données ou un modèle enregistré une fois est prêt dans les présentations de chaque membre."
       ]
     },
     "institution": {
@@ -345,9 +368,17 @@
         "Factures et bons de commande",
         "Stockage et données sur mesure",
         "Contrat d’assistance"
+      ],
+      "details": [
+        "Les membres se connectent avec l’identifiant de votre établissement, et toute personne ayant le domaine e-mail de votre établissement rejoint automatiquement son compte.",
+        "Un historique des connexions, partages, adhésions et changements d’offre, pour vos équipes informatique et conformité.",
+        "Payez une fois par an sur facture, avec un bon de commande, plutôt que par carte.",
+        "Des limites de stockage et de jeux de données en direct adaptées aux besoins de votre département ou de votre campus.",
+        "Des délais de réponse convenus et un interlocuteur dédié pour vous aider dans la configuration, la prise en main et vos questions."
       ]
     },
     "tryWithout": "ou essayez-le sans compte",
+    "detailsLabel": "Détails",
     "billing": { "label": "Période de facturation", "monthly": "Facturation mensuelle", "yearly": "Facturation annuelle" },
     "perMonth": "/mois",
     "perSeat": "/siège/mois",

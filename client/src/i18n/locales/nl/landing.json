@@ -302,11 +302,18 @@
       "name": "Free",
       "cta": "Gratis beginnen",
       "items": [
-        "5 bewerkbare presentaties; oudere alleen-lezen",
+        "5 bewerkbare presentaties",
         "250 MB opslag",
         "1 live dataset, dagelijks bijgewerkt",
         "1 medewerker per presentatie",
         "1 vertaling per presentatie"
+      ],
+      "details": [
+        "Maak zoveel presentaties als je wilt. Je 5 nieuwste kun je bewerken; oudere kun je nog steeds presenteren, delen en exporteren, en weer bewerken nadat je nieuwere verwijdert of upgradet.",
+        "Voor de afbeeldingen, video’s, databestanden en lettertypen die je uploadt, over al je presentaties samen.",
+        "Een dataset die wordt opgehaald van een URL of via een TAP-query, zoals een exoplanetenarchief, en volgens een schema wordt ververst, zodat de grafieken die erop gebouwd zijn actueel blijven. Bij Free wordt hij één keer per dag ververst.",
+        "Nodig per presentatie één andere persoon uit om tegelijk met je te bewerken. Iedereen met wie je een link deelt, kan hem bekijken.",
+        "Vertaal elke presentatie in één andere taal, met de hand of met je browser, DeepL, Google of een AI. Kijkers kiezen de taal in een menu."
       ]
     },
     "pro": {
@@ -317,6 +324,13 @@
         "25 live datasets, elk uur bijgewerkt",
         "Onbeperkt aantal medewerkers",
         "Onbeperkt aantal vertalingen"
+      ],
+      "details": [
+        "Maak en bewerk zoveel presentaties als je wilt. Geen enkele wordt alleen-lezen.",
+        "Voor de afbeeldingen, video’s, databestanden en lettertypen die je uploadt, over al je presentaties samen.",
+        "Tot 25 datasets van URL’s of TAP-query’s, elk tot ieder uur ververst.",
+        "Nodig per presentatie zoveel mensen uit als je wilt om tegelijk met je te bewerken.",
+        "Vertaal elke presentatie in zoveel talen als je wilt, elk met eigen formuleringen en eigen vakgroottes."
       ]
     },
     "team": {
@@ -329,6 +343,15 @@
         "Onbeperkt aantal medewerkers",
         "Onbeperkt aantal vertalingen",
         "Thema's, lettertypen, gegevens en sjablonen van het team"
+      ],
+      "details": [
+        "Elk lid maakt en bewerkt zoveel presentaties als het wil.",
+        "Teampresentaties staan in gedeelde mappen. Elk lid is eigenaar, beheerder, lid of kijker, en dat bepaalt wat het kan wijzigen.",
+        "De opslag groeit met elke plaats en wordt door het hele team gedeeld: 3 plaatsen geven 75 GB.",
+        "Tot 100 live datasets voor het hele team, tot ieder uur ververst, te gebruiken in elke teampresentatie.",
+        "Nodig mensen van buiten het team uit om een presentatie met je te bewerken, zoveel als je wilt.",
+        "Vertaal elke presentatie in zoveel talen als je wilt, elk met eigen formuleringen en eigen vakgroottes.",
+        "Een gedeelde bibliotheek: een thema, lettertype, dataset of sjabloon die één keer is opgeslagen, staat klaar in de presentaties van elk lid."
       ]
     },
     "institution": {
@@ -342,9 +365,17 @@
         "Facturen en inkooporders",
         "Opslag en gegevens op maat",
         "Supportovereenkomst"
+      ],
+      "details": [
+        "Leden melden zich aan met de eigen login van je instelling, en iedereen met het e-maildomein van je instelling komt automatisch in het account van je instelling.",
+        "Een overzicht van aanmeldingen, delen, lidmaatschap en planwijzigingen, voor je IT- en complianceteams.",
+        "Betaal één keer per jaar op factuur, met een inkooporder, in plaats van met een kaart.",
+        "Limieten voor opslag en live datasets afgestemd op wat je afdeling of campus nodig heeft.",
+        "Afgesproken reactietijden en een vaste contactpersoon voor hulp bij inrichting, onboarding en vragen."
       ]
     },
     "tryWithout": "of probeer het zonder account",
+    "detailsLabel": "Details",
     "billing": { "label": "Factuurperiode", "monthly": "Maandelijks gefactureerd", "yearly": "Jaarlijks gefactureerd" },
     "perMonth": "/maand",
     "perSeat": "/plek/maand",

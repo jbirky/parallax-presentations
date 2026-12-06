@@ -301,11 +301,18 @@
       "name": "Free",
       "cta": "Start free",
       "items": [
-        "5 editable presentations; older ones read-only",
+        "5 editable presentations",
         "250 MB of storage",
         "1 live dataset, updated daily",
         "1 collaborator per deck",
         "1 translation per deck"
+      ],
+      "details": [
+        "Make as many presentations as you like. Your 5 newest can be edited; older ones can still be presented, shared and exported, and can be edited again after you delete newer ones or upgrade.",
+        "For the pictures, videos, data files and fonts you upload, across all your presentations.",
+        "A dataset fetched from a URL or a TAP query, such as an exoplanet archive, and refreshed on a schedule, so the graphs built from it stay current. On Free it refreshes once a day.",
+        "Invite one other person to edit each presentation with you, at the same time. Anyone you share a link with can view it.",
+        "Translate each presentation into one other language, by hand or with your browser, DeepL, Google or an AI. Viewers choose the language from a menu."
       ]
     },
     "pro": {
@@ -316,6 +323,13 @@
         "25 live datasets, updated hourly",
         "Unlimited collaborators",
         "Unlimited translations"
+      ],
+      "details": [
+        "Make and edit as many presentations as you like. None of them become read-only.",
+        "For the pictures, videos, data files and fonts you upload, across all your presentations.",
+        "Up to 25 datasets fetched from URLs or TAP queries, each refreshed as often as every hour.",
+        "Invite as many people as you like to edit each presentation with you, at the same time.",
+        "Translate each presentation into as many languages as you like, each with its own wording and box sizes."
       ]
     },
     "team": {
@@ -328,6 +342,15 @@
         "Unlimited collaborators",
         "Unlimited translations",
         "Team themes, fonts, data and templates"
+      ],
+      "details": [
+        "Every member makes and edits as many presentations as they like.",
+        "Team presentations sit in shared folders. Each member is an owner, admin, member or viewer, which decides what they can change.",
+        "Storage grows with every seat and is shared by the whole team: 3 seats give 75 GB.",
+        "Up to 100 live datasets for the whole team, refreshed as often as hourly, usable in any team presentation.",
+        "Invite people outside the team to edit a presentation with you, as many as you like.",
+        "Translate each presentation into as many languages as you like, each with its own wording and box sizes.",
+        "A shared library: a theme, font, dataset or template saved once is ready in every member’s presentations."
       ]
     },
     "institution": {
@@ -341,9 +364,17 @@
         "Invoices and purchase orders",
         "Custom storage and data",
         "Support agreement"
+      ],
+      "details": [
+        "Members sign in with your institution’s own login, and everyone with your email domain joins your institution’s account automatically.",
+        "A record of sign-ins, sharing, membership and plan changes, for your IT and compliance teams.",
+        "Pay once a year by invoice, with a purchase order, instead of a card.",
+        "Storage and live dataset limits set to what your department or campus needs.",
+        "Agreed response times and a named contact for help with setup, onboarding and questions."
       ]
     },
     "tryWithout": "or try it without an account",
+    "detailsLabel": "Details",
     "billing": { "label": "Billing period", "monthly": "Billed monthly", "yearly": "Billed yearly" },
     "perMonth": "/month",
     "perSeat": "/seat/month",

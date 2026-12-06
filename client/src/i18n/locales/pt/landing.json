@@ -305,11 +305,18 @@
       "name": "Grátis",
       "cta": "Comece grátis",
       "items": [
-        "5 apresentações editáveis; as mais antigas, só leitura",
+        "5 apresentações editáveis",
         "250 MB de armazenamento",
         "1 conjunto de dados ao vivo, atualizado diariamente",
         "1 colaborador por apresentação",
         "1 tradução por apresentação"
+      ],
+      "details": [
+        "Crie quantas apresentações quiser. As suas 5 mais recentes podem ser editadas; as mais antigas ainda podem ser apresentadas, compartilhadas e exportadas, e voltam a ser editáveis quando você exclui outras mais recentes ou faz upgrade.",
+        "Para as imagens, vídeos, arquivos de dados e fontes que você envia, em todas as suas apresentações.",
+        "Um conjunto de dados obtido de uma URL ou de uma consulta TAP, como um arquivo de exoplanetas, e atualizado periodicamente, para que os gráficos criados a partir dele continuem atuais. No Free, ele é atualizado uma vez por dia.",
+        "Convide outra pessoa para editar cada apresentação com você, ao mesmo tempo. Qualquer pessoa com quem você compartilhar um link pode visualizá-la.",
+        "Traduza cada apresentação para outro idioma, à mão ou com o seu navegador, DeepL, Google ou uma IA. Os espectadores escolhem o idioma em um menu."
       ]
     },
     "pro": {
@@ -320,6 +327,13 @@
         "25 conjuntos de dados ao vivo, atualizados a cada hora",
         "Colaboradores ilimitados",
         "Traduções ilimitadas"
+      ],
+      "details": [
+        "Crie e edite quantas apresentações quiser. Nenhuma delas fica somente leitura.",
+        "Para as imagens, vídeos, arquivos de dados e fontes que você envia, em todas as suas apresentações.",
+        "Até 25 conjuntos de dados obtidos de URLs ou consultas TAP, cada um atualizado até de hora em hora.",
+        "Convide quantas pessoas quiser para editar cada apresentação com você, ao mesmo tempo.",
+        "Traduza cada apresentação para quantos idiomas quiser, cada um com o seu próprio texto e os seus próprios tamanhos de caixa."
       ]
     },
     "team": {
@@ -332,6 +346,15 @@
         "Colaboradores ilimitados",
         "Traduções ilimitadas",
         "Temas, fontes, dados e modelos da equipe"
+      ],
+      "details": [
+        "Cada membro cria e edita quantas apresentações quiser.",
+        "As apresentações da equipe ficam em pastas compartilhadas. Cada membro é proprietário, administrador, membro ou leitor, o que define o que pode alterar.",
+        "O armazenamento cresce a cada vaga e é compartilhado por toda a equipe: 3 vagas dão 75 GB.",
+        "Até 100 conjuntos de dados ao vivo para toda a equipe, atualizados até de hora em hora, utilizáveis em qualquer apresentação da equipe.",
+        "Convide pessoas de fora da equipe para editar uma apresentação com você, quantas quiser.",
+        "Traduza cada apresentação para quantos idiomas quiser, cada um com o seu próprio texto e os seus próprios tamanhos de caixa.",
+        "Uma biblioteca compartilhada: um tema, fonte, conjunto de dados ou modelo salvo uma vez fica pronto nas apresentações de todos os membros."
       ]
     },
     "institution": {
@@ -345,9 +368,17 @@
         "Faturas e pedidos de compra",
         "Armazenamento e dados sob medida",
         "Contrato de suporte"
+      ],
+      "details": [
+        "Os membros entram com o login próprio da sua instituição, e todos com o domínio de e-mail da sua instituição entram automaticamente na conta dela.",
+        "Um registro de logins, compartilhamentos, associações e mudanças de plano, para as suas equipes de TI e de conformidade.",
+        "Pague uma vez por ano por fatura, com pedido de compra, em vez de cartão.",
+        "Limites de armazenamento e de conjuntos de dados ao vivo definidos conforme a necessidade do seu departamento ou campus.",
+        "Prazos de resposta acordados e um contato designado para ajudar com configuração, integração e dúvidas."
       ]
     },
     "tryWithout": "ou experimente sem conta",
+    "detailsLabel": "Detalhes",
     "billing": { "label": "Período de cobrança", "monthly": "Cobrança mensal", "yearly": "Cobrança anual" },
     "perMonth": "/mês",
     "perSeat": "/assento/mês",

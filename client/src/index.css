@@ -1709,6 +1709,13 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-plan ul { list-style: none; display: grid; gap: 8px; margin-top: 6px; font-size: 15px; line-height: 1.45; }
 .lp-plan li { display: flex; align-items: baseline; gap: 10px; }
 .lp-plan li::before { content: ''; flex: none; width: 8px; height: 8px; background: var(--lp-blue); transform: translateY(-1px); }
+.lp-plan li { position: relative; }
+.lp-info { display: inline-flex; vertical-align: -2px; margin-inline-start: 6px; padding: 2px; border: 0; background: none; color: var(--lp-faint); cursor: pointer; border-radius: 50%; }
+.lp-info:hover, .lp-info[aria-expanded="true"] { color: var(--lp-strong); }
+.lp-info:focus-visible { outline: 2px solid var(--lp-blue); outline-offset: 1px; }
+.lp-tip { display: none; position: absolute; z-index: 5; top: calc(100% + 6px); inset-inline: 18px 0; padding: 10px 12px; font-size: 13px; line-height: 1.5;
+  background: var(--lp-bg); color: var(--lp-text); border: 1px solid var(--lp-edge); box-shadow: 0 8px 24px rgb(0 0 0 / 0.18); }
+.lp-plan li:has(.lp-info:hover) .lp-tip, .lp-plan li:has(.lp-info:focus-visible) .lp-tip, .lp-plan li.open .lp-tip { display: block; }
 .lp-soon { display: inline-block; margin-left: 2px; padding: 0 6px; font: 600 10.5px/1.6 var(--lp-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lp-tag); border: 1px solid currentColor; vertical-align: 1px; white-space: nowrap; }
 .lp-selfhost + .lp-selfhost { margin-top: 16px; }
 .lp-selfhost, .lp-agents-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: 32px; padding: 28px 32px; border: 2px solid var(--lp-strong); }

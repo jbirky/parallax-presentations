@@ -305,11 +305,18 @@
       "name": "Free",
       "cta": "Kostenlos starten",
       "items": [
-        "5 bearbeitbare Präsentationen; ältere nur lesbar",
+        "5 bearbeitbare Präsentationen",
         "250 MB Speicherplatz",
         "1 Live-Datensatz, täglich aktualisiert",
         "1 Mitbearbeiter pro Präsentation",
         "1 Übersetzung pro Präsentation"
+      ],
+      "details": [
+        "Erstelle so viele Präsentationen, wie du möchtest. Deine 5 neuesten sind bearbeitbar; ältere kannst du weiterhin vorführen, teilen und exportieren, und du kannst sie wieder bearbeiten, wenn du neuere löschst oder upgradest.",
+        "Für die Bilder, Videos, Datendateien und Schriften, die du hochlädst, über alle deine Präsentationen hinweg.",
+        "Ein Datensatz, der von einer URL oder per TAP-Abfrage geladen wird, etwa aus einem Exoplaneten-Archiv, und regelmäßig aktualisiert wird, damit die daraus erstellten Diagramme aktuell bleiben. Bei Free wird er einmal täglich aktualisiert.",
+        "Lade pro Präsentation eine weitere Person ein, die gleichzeitig mit dir bearbeitet. Alle, mit denen du einen Link teilst, können sie ansehen.",
+        "Übersetze jede Präsentation in eine weitere Sprache, von Hand oder mit deinem Browser, DeepL, Google oder einer KI. Zuschauer wählen die Sprache in einem Menü."
       ]
     },
     "pro": {
@@ -320,6 +327,13 @@
         "25 Live-Datensätze, stündlich aktualisiert",
         "Unbegrenzt viele Mitbearbeiter",
         "Unbegrenzt viele Übersetzungen"
+      ],
+      "details": [
+        "Erstelle und bearbeite so viele Präsentationen, wie du möchtest. Keine davon wird schreibgeschützt.",
+        "Für die Bilder, Videos, Datendateien und Schriften, die du hochlädst, über alle deine Präsentationen hinweg.",
+        "Bis zu 25 Datensätze von URLs oder TAP-Abfragen, jeder bis zu stündlich aktualisiert.",
+        "Lade pro Präsentation so viele Personen ein, wie du möchtest, die gleichzeitig mit dir bearbeiten.",
+        "Übersetze jede Präsentation in so viele Sprachen, wie du möchtest, jede mit eigenem Wortlaut und eigenen Feldgrößen."
       ]
     },
     "team": {
@@ -332,6 +346,15 @@
         "Unbegrenzt viele Mitbearbeiter",
         "Unbegrenzt viele Übersetzungen",
         "Team-Designs, Schriften, Daten und Vorlagen"
+      ],
+      "details": [
+        "Jedes Mitglied erstellt und bearbeitet so viele Präsentationen, wie es möchte.",
+        "Team-Präsentationen liegen in gemeinsamen Ordnern. Jedes Mitglied ist Inhaber, Admin, Mitglied oder Betrachter, und davon hängt ab, was es ändern darf.",
+        "Der Speicherplatz wächst mit jedem Platz und wird vom ganzen Team geteilt: 3 Plätze ergeben 75 GB.",
+        "Bis zu 100 Live-Datensätze für das ganze Team, bis zu stündlich aktualisiert und in jeder Team-Präsentation nutzbar.",
+        "Lade Personen außerhalb des Teams ein, eine Präsentation mit dir zu bearbeiten, so viele, wie du möchtest.",
+        "Übersetze jede Präsentation in so viele Sprachen, wie du möchtest, jede mit eigenem Wortlaut und eigenen Feldgrößen.",
+        "Eine gemeinsame Bibliothek: Ein Design, eine Schrift, ein Datensatz oder eine Vorlage, einmal gespeichert, steht in den Präsentationen aller Mitglieder bereit."
       ]
     },
     "institution": {
@@ -345,9 +368,17 @@
         "Rechnungen und Bestellungen",
         "Speicher und Daten nach Bedarf",
         "Support-Vereinbarung"
+      ],
+      "details": [
+        "Mitglieder melden sich mit dem eigenen Login deiner Einrichtung an, und alle mit deiner E-Mail-Domain treten dem Konto deiner Einrichtung automatisch bei.",
+        "Ein Protokoll von Anmeldungen, Freigaben, Mitgliedschaften und Planänderungen, für deine IT- und Compliance-Teams.",
+        "Zahle einmal im Jahr per Rechnung, mit Bestellung, statt mit Karte.",
+        "Speicher- und Live-Datensatz-Limits, angepasst an den Bedarf deiner Abteilung oder deines Campus.",
+        "Vereinbarte Reaktionszeiten und eine feste Ansprechperson für Hilfe bei Einrichtung, Onboarding und Fragen."
       ]
     },
     "tryWithout": "oder ohne Konto ausprobieren",
+    "detailsLabel": "Details",
     "billing": { "label": "Abrechnungszeitraum", "monthly": "Monatliche Abrechnung", "yearly": "Jährliche Abrechnung" },
     "perMonth": "/Monat",
     "perSeat": "/Platz/Monat",

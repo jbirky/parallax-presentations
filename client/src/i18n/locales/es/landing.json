@@ -305,11 +305,18 @@
       "name": "Gratis",
       "cta": "Empieza gratis",
       "items": [
-        "5 presentaciones editables; las anteriores, solo lectura",
+        "5 presentaciones editables",
         "250 MB de almacenamiento",
         "1 conjunto de datos en vivo, actualizado a diario",
         "1 colaborador por presentación",
         "1 traducción por presentación"
+      ],
+      "details": [
+        "Crea tantas presentaciones como quieras. Tus 5 más recientes se pueden editar; las más antiguas se pueden seguir presentando, compartiendo y exportando, y vuelven a ser editables cuando eliminas otras más recientes o mejoras tu plan.",
+        "Para las imágenes, videos, archivos de datos y fuentes que subes, en todas tus presentaciones.",
+        "Un conjunto de datos obtenido de una URL o de una consulta TAP, como un archivo de exoplanetas, y actualizado periódicamente, para que los gráficos creados con él se mantengan al día. En Free se actualiza una vez al día.",
+        "Invita a otra persona a editar cada presentación contigo, al mismo tiempo. Cualquiera con quien compartas un enlace puede verla.",
+        "Traduce cada presentación a otro idioma, a mano o con tu navegador, DeepL, Google o una IA. Los espectadores eligen el idioma en un menú."
       ]
     },
     "pro": {
@@ -320,6 +327,13 @@
         "25 conjuntos de datos en vivo, actualizados cada hora",
         "Colaboradores ilimitados",
         "Traducciones ilimitadas"
+      ],
+      "details": [
+        "Crea y edita tantas presentaciones como quieras. Ninguna pasa a ser de solo lectura.",
+        "Para las imágenes, videos, archivos de datos y fuentes que subes, en todas tus presentaciones.",
+        "Hasta 25 conjuntos de datos obtenidos de URL o consultas TAP, cada uno actualizado hasta una vez por hora.",
+        "Invita a tantas personas como quieras a editar cada presentación contigo, al mismo tiempo.",
+        "Traduce cada presentación a tantos idiomas como quieras, cada uno con su propia redacción y sus propios tamaños de cuadro."
       ]
     },
     "team": {
@@ -332,6 +346,15 @@
         "Colaboradores ilimitados",
         "Traducciones ilimitadas",
         "Temas, fuentes, datos y plantillas del equipo"
+      ],
+      "details": [
+        "Cada miembro crea y edita tantas presentaciones como quiera.",
+        "Las presentaciones del equipo están en carpetas compartidas. Cada miembro es propietario, administrador, miembro o lector, lo que determina qué puede cambiar.",
+        "El almacenamiento crece con cada puesto y lo comparte todo el equipo: 3 puestos dan 75 GB.",
+        "Hasta 100 conjuntos de datos en vivo para todo el equipo, actualizados hasta una vez por hora, utilizables en cualquier presentación del equipo.",
+        "Invita a personas de fuera del equipo a editar una presentación contigo, tantas como quieras.",
+        "Traduce cada presentación a tantos idiomas como quieras, cada uno con su propia redacción y sus propios tamaños de cuadro.",
+        "Una biblioteca compartida: un tema, una fuente, un conjunto de datos o una plantilla que se guarda una vez queda listo en las presentaciones de todos los miembros."
       ]
     },
     "institution": {
@@ -345,9 +368,17 @@
         "Facturas y órdenes de compra",
         "Almacenamiento y datos a medida",
         "Acuerdo de soporte"
+      ],
+      "details": [
+        "Los miembros inician sesión con el acceso propio de tu institución, y todas las personas con tu dominio de correo se unen automáticamente a la cuenta de tu institución.",
+        "Un registro de inicios de sesión, uso compartido, membresía y cambios de plan, para tus equipos de TI y de cumplimiento normativo.",
+        "Paga una vez al año mediante factura, con una orden de compra, en lugar de con tarjeta.",
+        "Límites de almacenamiento y de conjuntos de datos en vivo ajustados a lo que necesita tu departamento o campus.",
+        "Tiempos de respuesta acordados y un contacto asignado para ayudarte con la configuración, la incorporación y las preguntas."
       ]
     },
     "tryWithout": "o pruébalo sin cuenta",
+    "detailsLabel": "Detalles",
     "billing": { "label": "Periodo de facturación", "monthly": "Facturación mensual", "yearly": "Facturación anual" },
     "perMonth": "/mes",
     "perSeat": "/puesto/mes",
