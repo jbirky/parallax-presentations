@@ -80,13 +80,10 @@ describe('a team\'s decks and folders', { skip }, () => {
     const mine = (await call(member, 'GET', '/api/presentations')).body
     assert.ok(!mine.some(p => p.id === deck))
     assert.equal((await call(member, 'GET', '/api/me')).body.presentationCount, 0)
-    // A free plan keeps three of their own editable; team decks are never held to it
-    for (const n of [1, 2, 3]) {
-      await createDeck(member, `Own ${n}`)
-      await new Promise(resolve => setTimeout(resolve, 15))
-    }
-    assert.equal((await call(member, 'POST', '/api/presentations', { title: 'Fourth own' })).status, 201)
-    assert.deepEqual((await call(member, 'GET', '/api/presentations')).body.filter(p => p.locked).map(p => p.title), ['Own 1'])
+    // The Free plan holds three of their own; team decks are never held to it
+    for (const n of [1, 2, 3]) await createDeck(member, `Own ${n}`)
+    assert.equal((await call(member, 'POST', '/api/presentations', { title: 'Fourth own' })).status, 403)
+    assert.equal((await call(member, 'GET', '/api/me')).body.presentationCount, 3)
     assert.equal((await call(member, 'POST', '/api/presentations', { title: 'Another team deck', teamId: team })).status, 201)
     assert.ok(!(await space(member)).presentations.some(p => p.locked))
 

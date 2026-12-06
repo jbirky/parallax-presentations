@@ -654,14 +654,16 @@ describe('AI collaborator links', { skip }, () => {
 
   it('reads but doesn\'t change a deck past its owner\'s plan\'s limit', async () => {
     const owner = t.user('owner10')
-    await call(owner, 'GET', '/api/me')
+    // Four decks on a plan without a limit, then back on Free, which holds
+    // three: the oldest is read-only
+    await t.setPlan(owner, 'test')
     const oldest = await createDeck(owner, 'Oldest', { slides: SLIDES })
     const secret = secretOf((await makeLink(owner, oldest)).body.url)
-    // The Free plan keeps three editable: three newer ones make it read-only
     for (const title of ['Newer', 'Newer still', 'Newest']) {
       await new Promise(resolve => setTimeout(resolve, 15))
       await createDeck(owner, title)
     }
+    await t.setPlan(owner, 'free')
     const read = await callTool(secret, 'get_deck')
     assert.equal(read.body.result.isError, undefined, toolText(read))
     const refused = await callTool(secret, 'update_deck', { title: 'Renamed' })

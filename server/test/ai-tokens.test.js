@@ -323,12 +323,12 @@ describe('AI access tokens', { skip }, () => {
     assert.match(toolText(unknown), /There's no template "no-such-template"/)
     assert.equal((await callTool(secret, 'create_deck', { title: 'X', template: 'a', theme: 'black' })).body.result.isError, true)
 
-    // The Free plan keeps three editable: a fourth would lock the oldest
+    // The Free plan holds three: a fourth is refused
     await createDeck(me, 'Two')
     await createDeck(me, 'Three')
     const refused = await callTool(secret, 'create_deck', { title: 'Four' })
     assert.equal(refused.body.result.isError, true)
-    assert.match(toolText(refused), /has 3 presentations, and the Free plan keeps the 3 newest editable/)
+    assert.match(toolText(refused), /has 3 presentations, and the Free plan holds 3\. Ask them to delete one or upgrade first/)
   })
 
   it('lists the themes and the templates', async () => {
