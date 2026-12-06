@@ -502,13 +502,13 @@ describe('what sets Parallax apart', () => {
     expect([...bib.querySelectorAll('td .lp-compare-answer')].map(a => a.firstChild.textContent)).toEqual(['Yes', 'No', 'No', 'No', 'Yes', 'No'])
     expect(bib.querySelector('td.us .lp-info').getAttribute('aria-label')).toBe('From BibTeX or Zotero')
     expect(bib.querySelectorAll('td')[1].querySelector('.lp-info')).toBeNull()
-    // Six rows at first, then all of them
+    // Seven rows at first, then all of them
     const rows = () => [...el.querySelectorAll('.lp-compare tbody tr th')].map(th => th.textContent)
-    expect(rows()).toEqual(['Visual editor', 'LaTeX math', 'Citations from BibTeX', 'Charts from live data', 'Interactive graphs and diagrams', 'Open source, runs on your server'])
+    expect(rows()).toEqual(['Visual editor', 'LaTeX math', 'Citations from BibTeX', 'Charts from live data', 'Interactive graphs and diagrams', 'Multilingual translation support', 'Open source, runs on your server'])
     const more = el.querySelector('.lp-compare-more')
-    expect(more.textContent).toBe('Compare all 11 features')
+    expect(more.textContent).toBe('Compare all 12 features')
     await act(async () => more.click())
-    expect(rows()).toHaveLength(11)
+    expect(rows()).toHaveLength(12)
     expect(more.getAttribute('aria-expanded')).toBe('true')
     expect(more.textContent).toBe('Fewer features')
     // What it imports and exports, under the table rather than a row of it

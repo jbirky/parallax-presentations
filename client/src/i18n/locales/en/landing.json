@@ -218,6 +218,17 @@
           ""
         ]
       },
+      "translate": {
+        "name": "Multilingual translation support",
+        "more": [
+          "One presentation in many languages; viewers pick theirs",
+          "PowerPoint translates selected text; Google Slides doesn’t",
+          "Translates a design, one language at a time",
+          "Translates with AI, one language at a time",
+          "One source file per language, kept by hand",
+          "Not built in"
+        ]
+      },
       "git": {
         "name": "Git history",
         "more": [

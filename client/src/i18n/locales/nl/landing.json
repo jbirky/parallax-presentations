@@ -219,6 +219,17 @@
           ""
         ]
       },
+      "translate": {
+        "name": "Meertalige vertaling",
+        "more": [
+          "Eén presentatie in veel talen; kijkers kiezen hun eigen taal",
+          "PowerPoint vertaalt geselecteerde tekst; Google Slides niet",
+          "Vertaalt een ontwerp, één taal tegelijk",
+          "Vertaalt met AI, één taal tegelijk",
+          "Eén bronbestand per taal, met de hand bijgehouden",
+          "Niet ingebouwd"
+        ]
+      },
       "git": {
         "name": "Git-geschiedenis",
         "more": [

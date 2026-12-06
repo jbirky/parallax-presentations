@@ -55,11 +55,12 @@ const COMPARISON = [
   ['data', 'ypppnp'],
   ['interactive', 'ynnnnp'],
   ['embed', 'ynppny'],
+  ['translate', 'ypppnn'],
   ['git', 'ynnnpp'],
   ['open', 'ynnnyy'],
 ]
 // The rows shown until the table is opened up: what sets Parallax apart most
-const COMPARE_FIRST = ['visual', 'latex', 'cite', 'data', 'interactive', 'open']
+const COMPARE_FIRST = ['visual', 'latex', 'cite', 'data', 'interactive', 'translate', 'open']
 const MARK_WORDS = { y: 'common.yes', n: 'common.no', p: 'common.partly' }
 
 // A comparison cell: Yes, No or Partly, and when there's more to say, an info

@@ -222,6 +222,17 @@
           ""
         ]
       },
+      "translate": {
+        "name": "Traducción a varios idiomas",
+        "more": [
+          "Una presentación en muchos idiomas; cada persona elige el suyo",
+          "PowerPoint traduce el texto seleccionado; Google Slides no",
+          "Traduce un diseño, un idioma a la vez",
+          "Traduce con IA, un idioma a la vez",
+          "Un archivo fuente por idioma, mantenido a mano",
+          "No viene incluido"
+        ]
+      },
       "git": {
         "name": "Historial en Git",
         "more": [
