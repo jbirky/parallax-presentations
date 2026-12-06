@@ -362,6 +362,18 @@ describe('what sets Parallax apart', () => {
     expect(selected()).toMatch(/^Live data/)
   })
 
+  it('shows one slide in six languages, switched from over the deck', async () => {
+    await mount()
+    await act(async () => tabs().find(t => t.textContent.startsWith('Translations')).click())
+    expect(showcaseDecks()).toEqual(['/examples/showcase-translate/deck?lang=en'])
+    const langs = () => [...el.querySelectorAll('.lp-langs button')]
+    expect(langs().map(b => b.textContent)).toEqual(['English', 'Español', 'Français', 'Deutsch', '日本語', '中文'])
+    await act(async () => langs()[4].click())
+    expect(showcaseDecks()).toEqual(['/examples/showcase-translate/deck?lang=ja'])
+    expect(langs()[4].getAttribute('aria-pressed')).toBe('true')
+    expect([...el.querySelectorAll('.lp-review b')].map(b => b.textContent)).toEqual(['Current', 'Draft', 'Out of date'])
+  })
+
   it('shows a matplotlib figure brought in a layer at a time', async () => {
     await mount()
     await act(async () => tabs().find(t => t.textContent.startsWith('matplotlib figures')).click())

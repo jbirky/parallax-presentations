@@ -505,6 +505,43 @@
         "Exporteren en GitHub"
       ]
     },
+    "translate": {
+      "name": "Vertalingen",
+      "short": "Eén presentatie in de taal van je publiek",
+      "title": "Geef dezelfde presentatie in elke taal",
+      "lede": "Schrijf de dia’s één keer en voeg dan talen toe. Elke tekst houdt zijn vertalingen naast zich, zodat de opmaak, figuren en peilingen één presentatie blijven, en een wijziging in de brontekst markeert de vertalingen als verouderd. Laat concepten maken door de vertaler van je browser, DeepL, Google of je AI-app, en controleer ze naast elkaar. Kijkers kiezen hun taal, en een live publiek beantwoordt peilingen op de telefoon in de eigen taal.",
+      "reviewLabel": "De controletabel van de editor voor een Spaanse vertaling",
+      "reviewTitle": "Vertalingen controleren",
+      "status": {
+        "current": "Actueel",
+        "draft": "Concept",
+        "stale": "Verouderd"
+      },
+      "facts": [
+        [
+          "Concepten",
+          "Je browser, DeepL of Google met je eigen sleutel, of je AI-app"
+        ],
+        [
+          "Kijkers",
+          "Kiezen een taal naast Volledig scherm; Parallax onthoudt die"
+        ],
+        [
+          "Live",
+          "Telefoons tonen de taal van het publiek"
+        ],
+        [
+          "Exporteren",
+          "Eén taal, of een offline bestand met alle talen"
+        ]
+      ],
+      "langsLabel": "Dia tonen in",
+      "deckTitle": "Eén dia in zes talen, een live Parallax-presentatie",
+      "caption": "Live: kies een taal boven de dia",
+      "links": [
+        "Presentaties vertalen"
+      ]
+    },
     "ai": {
       "name": "AI-medewerkers",
       "short": "Claude of ChatGPT bewerkt naast je",

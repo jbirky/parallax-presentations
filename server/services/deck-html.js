@@ -54403,6 +54403,65 @@ var HERO_WORDS = {
   }
 };
 
+// client/src/examples/translateWords.js
+var TRANSLATE_LANGS = ["en", "es", "fr", "de", "ja", "zh"];
+var TRANSLATE_WORDS = {
+  en: {
+    title: "Why is the night sky dark?",
+    points: [
+      "In an endless, unchanging universe, every line of sight would end on a star.",
+      "But the universe has an age: light from the most distant stars hasn’t reached us yet.",
+      "And it expands, stretching distant light out of the visible."
+    ],
+    hint: "One slide, six languages: the layout stays, the words change"
+  },
+  es: {
+    title: "¿Por qué es oscuro el cielo de noche?",
+    points: [
+      "En un universo infinito e inmutable, cada línea de visión terminaría en una estrella.",
+      "Pero el universo tiene una edad: la luz de las estrellas más lejanas todavía no nos ha llegado.",
+      "Y se expande, lo que estira la luz lejana fuera del rango visible."
+    ],
+    hint: "Una diapositiva, seis idiomas: el diseño se mantiene, cambian las palabras"
+  },
+  fr: {
+    title: "Pourquoi le ciel nocturne est-il noir ?",
+    points: [
+      "Dans un univers infini et immuable, chaque ligne de visée finirait sur une étoile.",
+      "Mais l’univers a un âge : la lumière des étoiles les plus lointaines ne nous est pas encore parvenue.",
+      "Et il est en expansion, ce qui étire la lumière lointaine hors du visible."
+    ],
+    hint: "Une diapositive, six langues : la mise en page reste, les mots changent"
+  },
+  de: {
+    title: "Warum ist der Nachthimmel dunkel?",
+    points: [
+      "In einem unendlichen, unveränderlichen Universum endete jede Sichtlinie auf einem Stern.",
+      "Aber das Universum hat ein Alter: Das Licht der fernsten Sterne hat uns noch nicht erreicht.",
+      "Und es dehnt sich aus und streckt fernes Licht über das Sichtbare hinaus."
+    ],
+    hint: "Eine Folie, sechs Sprachen: Das Layout bleibt, die Wörter wechseln"
+  },
+  ja: {
+    title: "なぜ夜空は暗いのか？",
+    points: [
+      "無限で変化しない宇宙なら、どの視線の先にも必ず星があるはずです。",
+      "しかし宇宙には年齢があり、最も遠い星の光はまだ地球に届いていません。",
+      "さらに宇宙は膨張していて、遠くの光は引き伸ばされ、目に見える範囲の外へ移ります。"
+    ],
+    hint: "1枚のスライドを6つの言語で。レイアウトはそのまま、言葉だけが変わります"
+  },
+  zh: {
+    title: "夜空为什么是黑的？",
+    points: [
+      "在一个无限且永恒不变的宇宙中，每条视线最终都会落在一颗恒星上。",
+      "但宇宙有年龄：最遥远恒星的光还没有到达我们这里。",
+      "而且宇宙在膨胀，把远处的光拉伸到可见光范围之外。"
+    ],
+    hint: "一张幻灯片，六种语言：版式不变，文字随之切换"
+  }
+};
+
 // client/src/examples/decks.js
 var CAFFEINE_SRC = "/examples/caffeine.sdf";
 var FIGURE_LAYERS_DIR = "/examples/figure-layers/";
@@ -54695,6 +54754,22 @@ var BUILDERS = {
     return b.deck("Diffusion", true, [
       { id: b.id(), notes: "", background: { type: "color", color: "#0f1222" }, elements: [{ id: b.id(), type: "html", x: 0, y: 0, width: W2, height: H, zIndex: 1, content: DIFFUSION_SKETCH }] }
     ]);
+  },
+  "showcase-translate"() {
+    const b = builder("showcase-translate");
+    const langs = TRANSLATE_LANGS.filter((c) => c !== "en");
+    const text = (el, html) => {
+      const content = html(TRANSLATE_WORDS.en);
+      return { ...el, content, i18n: Object.fromEntries(langs.map((c) => [c, { content: { t: html(TRANSLATE_WORDS[c]), s: textHash(content), d: true } }])) };
+    };
+    const point = (s) => '<li><p style="font-size: 28px; line-height: 1.4">' + s + "</p></li>";
+    return { ...b.deck("Why is the night sky dark?", false, [
+      b.slide(false, [
+        text(b.heading(""), (w) => '<h2 style="margin: 0; font-size: 40px; line-height: 1.25; color: #1a1a1a">' + w.title + "</h2>"),
+        text({ id: b.id(), type: "text", x: 60, y: 120, width: 840, height: 330, zIndex: 2 }, (w) => '<ul style="color: #1a1a1a">' + w.points.map(point).join("") + "</ul>"),
+        text(b.caption("", false), (w) => '<p style="text-align: center; margin: 0; font-size: 18px; line-height: 1.4; opacity: 0.72; color: #2a2a35">' + w.hint + "</p>")
+      ])
+    ]), lang: "en", languages: langs };
   },
   "showcase-figure"() {
     const b = builder("showcase-figure");

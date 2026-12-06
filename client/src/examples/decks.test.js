@@ -3,6 +3,7 @@ import { describe, it, expect } from 'vitest'
 import fs from 'fs'
 import path from 'path'
 import { createRequire } from 'module'
+import { textHash } from '../utils/translations.js'
 import { exampleDeck, EXAMPLE_SLUGS, SHOWCASE_SLUGS, CAFFEINE_SRC, JSXGRAPH_PLOT } from './decks'
 import { SKETCH } from '../components/landing/FeatureShowcase'
 import { EXAMPLES, EXAMPLE_FIELDS, HERO_EXAMPLE } from './catalog'
@@ -79,7 +80,7 @@ describe('the example decks', () => {
   })
 
   it('has the decks the landing page’s showcase plays, the code as its panel shows it', () => {
-    expect(SHOWCASE_SLUGS).toEqual(['showcase-ai', 'showcase-cite', 'showcase-code', 'showcase-figure'])
+    expect(SHOWCASE_SLUGS).toEqual(['showcase-ai', 'showcase-cite', 'showcase-code', 'showcase-translate', 'showcase-figure'])
     // The decay figure kept as matplotlib drew it: its pieces in drawing
     // order, the model's at step 1 and the measurements' at step 2, its file
     // there to edit its layers again
@@ -105,6 +106,18 @@ describe('the example decks', () => {
     expect(exampleDeck('showcase-ai').slides[0].elements.find(e => e.type === 'html').content).toBe(JSXGRAPH_PLOT)
     const { devDependencies } = createRequire(import.meta.url)('../../../package.json')
     expect(JSXGRAPH_PLOT).toContain(`cdn.jsdelivr.net/npm/jsxgraph@${devDependencies.jsxgraph}/`)
+  })
+
+  it('has the translations showcase in six languages, each text a draft made from the English', () => {
+    const deck = exampleDeck('showcase-translate')
+    expect(deck.lang).toBe('en')
+    expect(deck.languages).toEqual(['es', 'fr', 'de', 'ja', 'zh'])
+    const texts = deck.slides[0].elements.filter(e => e.type === 'text')
+    expect(texts).toHaveLength(3)
+    for (const el of texts) {
+      for (const lang of deck.languages) expect(el.i18n[lang].content).toMatchObject({ s: textHash(el.content), d: true })
+    }
+    expect(texts[0].i18n.ja.content.t).toContain('なぜ夜空は暗いのか')
   })
 
   it('makes a fresh deck each time, and nothing for a name it doesn’t have', () => {

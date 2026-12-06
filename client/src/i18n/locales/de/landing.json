@@ -508,6 +508,43 @@
         "Export und GitHub"
       ]
     },
+    "translate": {
+      "name": "Übersetzungen",
+      "short": "Ein Vortrag in der Sprache Ihres Publikums",
+      "title": "Halten Sie denselben Vortrag in jeder Sprache",
+      "lede": "Schreiben Sie die Folien einmal und fügen Sie dann Sprachen hinzu. Jeder Text behält seine Übersetzungen neben sich, sodass Layout, Abbildungen und Umfragen eine Präsentation bleiben, und eine Änderung am Original markiert seine Übersetzungen als veraltet. Lassen Sie Entwürfe vom Übersetzer Ihres Browsers, von DeepL, Google oder Ihrer KI-App erstellen und prüfen Sie sie nebeneinander. Zuschauer wählen ihre Sprache, und ein Live-Publikum beantwortet Umfragen auf dem Handy in seiner eigenen.",
+      "reviewLabel": "Die Prüftabelle des Editors für eine spanische Übersetzung",
+      "reviewTitle": "Übersetzungen prüfen",
+      "status": {
+        "current": "Aktuell",
+        "draft": "Entwurf",
+        "stale": "Veraltet"
+      },
+      "facts": [
+        [
+          "Entwürfe",
+          "Ihr Browser, DeepL oder Google mit eigenem Schlüssel oder Ihre KI-App"
+        ],
+        [
+          "Zuschauer",
+          "Wählen eine Sprache neben Vollbild; Parallax merkt sie sich"
+        ],
+        [
+          "Live",
+          "Handys zeigen die Sprache des Publikums"
+        ],
+        [
+          "Exporte",
+          "Eine Sprache oder eine Offline-Datei mit allen"
+        ]
+      ],
+      "langsLabel": "Folie anzeigen auf",
+      "deckTitle": "Eine Folie in sechs Sprachen, eine Live-Präsentation in Parallax",
+      "caption": "Live: Wählen Sie über der Folie eine Sprache",
+      "links": [
+        "Präsentationen übersetzen"
+      ]
+    },
     "ai": {
       "name": "KI-Mitbearbeiter",
       "short": "Claude oder ChatGPT arbeitet neben dir mit",

@@ -508,6 +508,43 @@
         "Exportar y GitHub"
       ]
     },
+    "translate": {
+      "name": "Traducciones",
+      "short": "Una charla en el idioma de tu público",
+      "title": "Da la misma charla en cualquier idioma",
+      "lede": "Escribe las diapositivas una vez y luego agrega idiomas. Cada texto guarda sus traducciones a su lado, así que el diseño, las figuras y las encuestas siguen siendo una sola presentación, y al cambiar el original sus traducciones quedan marcadas como desactualizadas. Haz borradores con el traductor de tu navegador, DeepL, Google o tu app de IA, y revísalos lado a lado. Quienes la ven eligen su idioma, y el público en vivo responde las encuestas en su celular en el suyo.",
+      "reviewLabel": "La tabla de revisión del editor para una traducción al español",
+      "reviewTitle": "Revisar traducciones",
+      "status": {
+        "current": "Al día",
+        "draft": "Borrador",
+        "stale": "Desactualizada"
+      },
+      "facts": [
+        [
+          "Borradores",
+          "Tu navegador, DeepL o Google con tu propia clave, o tu app de IA"
+        ],
+        [
+          "Espectadores",
+          "Eligen un idioma junto a Pantalla completa; Parallax lo recuerda"
+        ],
+        [
+          "En vivo",
+          "Los celulares muestran el idioma de cada persona del público"
+        ],
+        [
+          "Exportar",
+          "Un idioma, o un archivo sin conexión con todos"
+        ]
+      ],
+      "langsLabel": "Mostrar la diapositiva en",
+      "deckTitle": "Una diapositiva en seis idiomas, una presentación de Parallax en vivo",
+      "caption": "En vivo: elige un idioma arriba de la diapositiva",
+      "links": [
+        "Traducir presentaciones"
+      ]
+    },
     "ai": {
       "name": "Colaboradores IA",
       "short": "Claude o ChatGPT editan a tu lado",

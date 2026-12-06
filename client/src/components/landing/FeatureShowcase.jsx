@@ -3,14 +3,16 @@
 
 // The landing page's showcase of what sets Parallax apart: a list of
 // features beside one panel at a time, each a claim and something that shows
-// it. Live data, citations, figures, code and the AI's slide play live decks (the
-// exoplanet example and the showcase decks, client/src/examples/decks.js);
-// only the panel showing has its deck.
+// it. Live data, citations, figures, code, translations and the AI's slide play
+// live decks (the exoplanet example and the showcase decks,
+// client/src/examples/decks.js); only the panel showing has its deck.
 
+import { useState } from 'react'
 import { track } from '../../utils/analytics'
 import SlideFrame from './SlideFrame'
 import GitGraph from './GitGraph'
-import { useT, Trans } from '../../i18n'
+import { useT, Trans, activeLocale } from '../../i18n'
+import { TRANSLATE_LANGS } from '../../examples/translateWords'
 
 // Their names and short lines: landing.showcase.<key>.name and .short
 export const FEATURES = [
@@ -20,6 +22,7 @@ export const FEATURES = [
   { key: 'code' },
   { key: 'plugins' },
   { key: 'git' },
+  { key: 'translate', isNew: true },
   { key: 'ai', isNew: true },
 ]
 
@@ -94,11 +97,52 @@ const MANIFEST = `{
   }
 }`
 
+// The translations panel's languages, each in its own name
+const ENDONYMS = { en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', ja: '日本語', zh: '中文' }
+// A few rows of the editor's review table for Spanish: the source, its
+// translation, and the status (landing.showcase.translate.status)
+const REVIEW_ROWS = [
+  ['Why is the night sky dark?', '¿Por qué es oscuro el cielo de noche?', 'current'],
+  ['But the universe has an age: light from…', 'Pero el universo tiene una edad: la luz de…', 'draft'],
+  ['And it expands, stretching distant light…', 'Y se expande, lo que estira la luz lejana…', 'stale'],
+]
+
+// The translations panel: the review table beside the deck, which a row of
+// languages over it switches between (the deck page's ?lang=)
+function TranslatePanel({ k, t }) {
+  const [lang, setLang] = useState(() => (TRANSLATE_LANGS.includes(activeLocale()) ? activeLocale() : 'en'))
+  return (<>
+    <h3>{k('title')}</h3>
+    <p className="lp-lede">{k('lede')}</p>
+    <div className="lp-proof">
+      <div className="lp-proof-side">
+        <div className="lp-review" aria-label={k('reviewLabel')}>
+          <div className="lp-review-head"><span>{k('reviewTitle')}</span><span>English → Español</span></div>
+          <ul>{REVIEW_ROWS.map(([from, to, status]) => (
+            <li key={status}><span lang="en">{from}</span><span lang="es">{to}</span><b className={status}>{t(`landing.showcase.translate.status.${status}`)}</b></li>
+          ))}</ul>
+        </div>
+        <Facts rows={k('facts')} />
+      </div>
+      <div className="lp-proof-side">
+        <div className="lp-langs" role="group" aria-label={k('langsLabel')}>
+          {TRANSLATE_LANGS.map(code => (
+            <button key={code} type="button" lang={code} aria-pressed={lang === code} onClick={() => { track('feature-lang', { lang: code }); setLang(code) }}>{ENDONYMS[code]}</button>
+          ))}
+        </div>
+        <Deck slug="showcase-translate" query={`?lang=${lang}`} title={k('deckTitle')} caption={k('caption')} />
+      </div>
+    </div>
+    <Links words={k('links')} links={[['#docs/tutorials/translating']]} />
+  </>)
+}
+
 // The repository a push makes: each entry, and whether it sits inside the talk's folder
-function Deck({ slug, title, caption }) {
+// query: the deck page's own (the translations panel's ?lang=)
+function Deck({ slug, title, caption, query = '' }) {
   return (
     <figure className="lp-proof-deck">
-      <div className="lp-frame"><SlideFrame src={`/examples/${slug}/deck`} title={title} /></div>
+      <div className="lp-frame"><SlideFrame src={`/examples/${slug}/deck${query}`} title={title} /></div>
       <figcaption>{caption}</figcaption>
     </figure>
   )
@@ -206,6 +250,7 @@ function Panel({ feature, guestEnabled }) {
       </div>
       <Links words={k('links')} links={[['#docs/tutorials/export-sharing']]} />
     </>)
+    case 'translate': return <TranslatePanel k={k} t={t} />
     case 'ai': return (<>
       <h3>{k('title')}</h3>
       <p className="lp-lede">{k('lede')}</p>

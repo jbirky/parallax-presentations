@@ -508,6 +508,43 @@
         "Exportação e GitHub"
       ]
     },
+    "translate": {
+      "name": "Traduções",
+      "short": "Uma palestra no idioma do seu público",
+      "title": "Faça a mesma palestra em qualquer idioma",
+      "lede": "Escreva os slides uma vez e depois adicione idiomas. Cada texto guarda suas traduções ao lado, então o layout, as figuras e as enquetes continuam sendo uma só apresentação, e mudar o original marca as traduções como desatualizadas. Faça rascunhos com o tradutor do seu navegador, DeepL, Google ou seu app de IA, e revise-os lado a lado. Quem assiste escolhe o idioma, e o público ao vivo responde às enquetes no celular no seu próprio idioma.",
+      "reviewLabel": "A tabela de revisão do editor para uma tradução em espanhol",
+      "reviewTitle": "Revisar traduções",
+      "status": {
+        "current": "Atual",
+        "draft": "Rascunho",
+        "stale": "Desatualizada"
+      },
+      "facts": [
+        [
+          "Rascunhos",
+          "Seu navegador, DeepL ou Google com sua própria chave, ou seu app de IA"
+        ],
+        [
+          "Espectadores",
+          "Escolhem um idioma ao lado de Tela cheia; o Parallax se lembra"
+        ],
+        [
+          "Ao vivo",
+          "Os celulares mostram o idioma de cada pessoa"
+        ],
+        [
+          "Exportar",
+          "Um idioma, ou um arquivo offline com todos"
+        ]
+      ],
+      "langsLabel": "Mostrar o slide em",
+      "deckTitle": "Um slide em seis idiomas, uma apresentação do Parallax ao vivo",
+      "caption": "Ao vivo: escolha um idioma acima do slide",
+      "links": [
+        "Traduzir apresentações"
+      ]
+    },
     "ai": {
       "name": "Colaboradores de IA",
       "short": "Claude ou ChatGPT editam ao seu lado",

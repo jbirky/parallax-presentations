@@ -25,6 +25,7 @@ import { defaultGraph, defaultGraph3d, GRAPH_COLORS } from '../utils/graphPage'
 import { figureElements } from '../utils/plotImport/toFigure'
 import { textHash } from '../utils/translations.js'
 import { HERO_WORDS } from './heroWords'
+import { TRANSLATE_WORDS, TRANSLATE_LANGS } from './translateWords'
 
 // The structure file the chemistry deck's molecule loads, from client/public
 export const CAFFEINE_SRC = '/examples/caffeine.sdf'
@@ -342,6 +343,24 @@ const BUILDERS = {
     return b.deck('Diffusion', true, [
       { id: b.id(), notes: '', background: { type: 'color', color: '#0f1222' }, elements: [{ id: b.id(), type: 'html', x: 0, y: 0, width: W, height: H, zIndex: 1, content: DIFFUSION_SKETCH }] },
     ])
+  },
+  'showcase-translate'() {
+    const b = builder('showcase-translate')
+    // English written, its other languages as drafts made from it
+    // (utils/translations.js; translateWords.js has the words)
+    const langs = TRANSLATE_LANGS.filter(c => c !== 'en')
+    const text = (el, html) => {
+      const content = html(TRANSLATE_WORDS.en)
+      return { ...el, content, i18n: Object.fromEntries(langs.map(c => [c, { content: { t: html(TRANSLATE_WORDS[c]), s: textHash(content), d: true } }])) }
+    }
+    const point = s => '<li><p style="font-size: 28px; line-height: 1.4">' + s + '</p></li>'
+    return { ...b.deck('Why is the night sky dark?', false, [
+      b.slide(false, [
+        text(b.heading(''), w => '<h2 style="margin: 0; font-size: 40px; line-height: 1.25; color: #1a1a1a">' + w.title + '</h2>'),
+        text({ id: b.id(), type: 'text', x: 60, y: 120, width: 840, height: 330, zIndex: 2 }, w => '<ul style="color: #1a1a1a">' + w.points.map(point).join('') + '</ul>'),
+        text(b.caption('', false), w => '<p style="text-align: center; margin: 0; font-size: 18px; line-height: 1.4; opacity: 0.72; color: #2a2a35">' + w.hint + '</p>'),
+      ]),
+    ]), lang: 'en', languages: langs }
   },
   'showcase-figure'() {
     const b = builder('showcase-figure')
