@@ -444,11 +444,11 @@ describe('what sets Parallax apart', () => {
     expect(items[0][0]).toBe('5 editable presentations')
     // Each item has an info button, described by what it means
     for (const li of el.querySelectorAll('.lp-plan li')) {
-      const info = li.querySelector('button.lp-info')
+      const info = li.querySelector('button.lp-plan-info')
       expect(info.getAttribute('aria-label')).toBe('Details')
       expect(document.getElementById(info.getAttribute('aria-describedby')).textContent.length).toBeGreaterThan(20)
     }
-    const info = plans[0].querySelector('button.lp-info')
+    const info = plans[0].querySelector('button.lp-plan-info')
     await act(async () => info.click())
     expect(info.getAttribute('aria-expanded')).toBe('true')
     expect(info.closest('li').classList.contains('open')).toBe(true)

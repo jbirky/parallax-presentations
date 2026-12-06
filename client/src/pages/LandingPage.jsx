@@ -182,13 +182,13 @@ function PlanItem({ text, detail, soon, id }) {
         {text}
         {soon && <> <span className="lp-soon">{t('common.comingSoon')}</span></>}
         {detail && (
-          <button type="button" className="lp-info" aria-label={t('landing.plans.detailsLabel')} aria-describedby={id} aria-expanded={open}
+          <button type="button" className="lp-plan-info" aria-label={t('landing.plans.detailsLabel')} aria-describedby={id} aria-expanded={open}
             onClick={() => setOpen(o => !o)} onBlur={() => setOpen(false)} onKeyDown={e => { if (e.key === 'Escape') setOpen(false) }}>
             <Info size={14} aria-hidden="true" />
           </button>
         )}
       </span>
-      {detail && <span className="lp-tip" role="tooltip" id={id}>{detail}</span>}
+      {detail && <span className="lp-plan-tip" role="tooltip" id={id}>{detail}</span>}
     </li>
   )
 }
