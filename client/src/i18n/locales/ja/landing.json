@@ -435,7 +435,7 @@
       "short": "HTML と JavaScript で埋め込み",
       "title": "コードで書けるものは、スライドに載せられる",
       "lede": "HTML、JavaScript、p5.js のスケッチをスライドに貼り付ければ、エディターでも発表中でもそのまま動き、ページのほかの部分からは切り離されます。コードからは <code>parallax.datasets.query()</code> でプレゼンテーションのデータセットを読み込めます。",
-      "codeName": "HTML 要素：そのスクリプト",
+      "codeName": "HTML 要素",
       "showCode": "コードを表示",
       "hideCode": "コードを隠す",
       "deckTitle": "変えて試せるフーリエ級数、Parallax のライブプレゼンテーション",

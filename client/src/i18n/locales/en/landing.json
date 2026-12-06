@@ -431,7 +431,7 @@
       "short": "Embed with HTML and JavaScript",
       "title": "If you can code it, it can go on a slide",
       "lede": "Paste HTML, JavaScript or a p5.js sketch onto a slide and it runs there, in the editor and when you present, kept apart from the rest of the page. Your code can read the deck’s datasets with <code>parallax.datasets.query()</code>.",
-      "codeName": "HTML element: its script",
+      "codeName": "HTML element",
       "showCode": "Show code",
       "hideCode": "Hide code",
       "deckTitle": "A Fourier series you can change, a live Parallax deck",

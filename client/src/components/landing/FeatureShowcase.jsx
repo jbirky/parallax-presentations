@@ -148,7 +148,7 @@ function CodePanel({ k, guestEnabled }) {
     <h3>{k('title')}</h3>
     <p className="lp-lede"><Trans k="landing.showcase.code.lede" components={{ code: <code /> }} /></p>
     <div className={shown ? 'lp-proof' : 'lp-proof-side lp-translate'}>
-      {shown && <div className="lp-proof-side" id="lp-embed-code"><Code name={k('codeName')} kind="HTML">{SKETCH}</Code></div>}
+      {shown && <div className="lp-proof-side" id="lp-embed-code"><Code name={k('codeName')} kind="HTML · JavaScript">{SKETCH}</Code></div>}
       <div className="lp-proof-side">
         <div><button type="button" className="lp-code-toggle" aria-expanded={shown} aria-controls="lp-embed-code" onClick={() => { track('feature-code', { shown: !shown }); setShown(!shown) }}>{shown ? k('hideCode') : k('showCode')}</button></div>
         <Deck slug="showcase-code" title={k('deckTitle')} caption={k('caption')} />
