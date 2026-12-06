@@ -286,6 +286,8 @@ export function removeLanguage(deck, lang) {
   let out = strip(deck)
   const langs = Array.isArray(deck.languages) ? deck.languages : null
   if (langs && langs.some(l => cleanLang(l) === code)) out = { ...out, languages: langs.filter(l => cleanLang(l) !== code) }
+  // Links pinned to it open in the viewer's language again (deck.shareLang)
+  if (cleanLang(deck.shareLang) === code) { out = { ...out }; delete out.shareLang }
   if (Array.isArray(deck.slides)) {
     let changed = false
     const slides = deck.slides.map(slide => {

@@ -466,6 +466,7 @@ const OPS = {
         if (!wanted.includes(code)) wanted.push(code)
       }
       const had = shared.deckLanguages(deck)
+      const pinned = deck.shareLang
       let next = deck
       const removed = had.filter(code => !wanted.includes(code))
       for (const code of removed) next = shared.removeLanguage(next, code)
@@ -478,8 +479,31 @@ const OPS = {
       if (addedLangs.length) done.push(`languages: added ${addedLangs.join(', ')}`)
       if (removed.length) done.push(`languages: removed ${removed.join(', ')}, with their translations`)
       if (!addedLangs.length && !removed.length) done.push(`languages: unchanged (${wanted.length ? wanted.join(', ') : 'none'})`)
+      if (pinned && !deck.shareLang && input.shareLang === undefined) done.push(`links open in the viewer's language (they opened in ${pinned})`)
     }
-    if (!done.length) fail('update_deck needs at least one of title, theme, font, textStyles, themeColors, themeCss, transition, talkMinutes, lang or languages.')
+    // The language its links open in (deck.shareLang, the share dialog's
+    // "Opens in"): its own language or a translation, after lang and
+    // languages above; '' or null for the viewer's language
+    if (input.shareLang !== undefined) {
+      if (input.shareLang === null || input.shareLang === '') {
+        delete deck.shareLang
+        done.push("links open in the viewer's language")
+      } else {
+        const code = shared.cleanLang(input.shareLang)
+        if (!code) fail('shareLang must be a BCP 47 language code, such as "en" or "es", or "" for the viewer\'s language.')
+        const own = shared.cleanLang(deck.lang)
+        const langs = shared.deckLanguages(deck)
+        if (code !== own && !langs.includes(code)) fail(`The presentation doesn't read in ${code}: shareLang takes ${[own, ...langs].filter(Boolean).join(' or ') || 'one of its languages, and it has none set'}.`)
+        deck.shareLang = code
+        done.push(`links to open in ${code}`)
+      }
+    } else if (deck.shareLang && !shared.pinnedLang(deck)) {
+      // A pin the change above left pointing at no language of the deck's
+      // (lang changed to it, or away from it)
+      done.push(`links open in the viewer's language (they opened in ${deck.shareLang})`)
+      delete deck.shareLang
+    }
+    if (!done.length) fail('update_deck needs at least one of title, theme, font, textStyles, themeColors, themeCss, transition, talkMinutes, lang, languages or shareLang.')
     ctx.deckChanged = true
     return `Changed the presentation's ${done.join(', ')}.`
   },
@@ -715,7 +739,7 @@ const FIELDS = {
   add_image: ['slide', 'src', 'alt', 'fit', 'size', 'x', 'y', 'width', 'height'],
   set_theme_source: ['id', 'name', 'version'],
   set_translations: ['lang', 'items', 'draft'],
-  update_deck: ['title', 'theme', 'font', 'textStyles', 'themeColors', 'themeCss', 'transition', 'talkMinutes', 'lang', 'languages'],
+  update_deck: ['title', 'theme', 'font', 'textStyles', 'themeColors', 'themeCss', 'transition', 'talkMinutes', 'lang', 'languages', 'shareLang'],
   add_slide: ['layout', 'after', 'title', 'subtitle', 'body', 'notes', 'minutes'],
   update_slide: ['slide', 'layout', 'title', 'subtitle', 'body', 'notes', 'minutes', 'background'],
   move_slide: ['slide', 'after'],
@@ -845,6 +869,7 @@ const SCHEMAS = {
     transition: { type: 'string', enum: TRANSITIONS, description: 'How slides change when presenting' },
     talkMinutes: number('How long the talk is meant to run, in minutes', 1, 600),
     languages: { type: 'array', maxItems: 30, items: { type: 'string', minLength: 2, maxLength: 35 }, description: 'The languages the presentation is translated into, as BCP 47 codes (["es", "fr"]), replacing the list: a code not there yet is added, with no translations until set_translations writes some, and a language left out is removed, DELETING every translation into it. [] removes them all. Not the language it is written in (lang).' },
+    shareLang: { anyOf: [{ type: 'string', maxLength: 35 }, { type: 'null' }], description: 'The language its share and live links open in: the language it is written in (lang) or one of its translations (languages), as a BCP 47 code; "" or null for each viewer\'s own language (the default). Viewers can still switch from the page\'s language menu, and ?lang= on a link wins.' },
     lang: { anyOf: [{ type: 'string', maxLength: 35 }, { type: 'null' }], description: 'The language the slides are written in, as a BCP 47 code ("en", "es", "pt-BR", "zh-Hant"); "" or null for not set. Presented pages carry it for screen readers, search, hyphenation and fonts (Chinese, Japanese, Korean, Arabic and Hebrew get a font for their script), right-to-left languages run right to left in text boxes, and translations start from it. It names the language the content is in: it translates nothing.' },
   }),
   add_slide: object({

@@ -9,6 +9,7 @@ const { runEdits, EditError } = require('../mcp/edits')
 const translate = require('../mcp/translate')
 const review = require('../mcp/review')
 const shared = require('../mcp/shared')
+const format = require('../mcp/format')
 
 const CHART = 'Year\tSales\tCost\n2020\t1\t2\n2021\t3\t4'
 const deck = () => ({
@@ -202,6 +203,30 @@ describe("update_deck's languages", () => {
     assert.equal(d.i18n, undefined)
     assert.throws(() => runEdits(d, [{ op: 'update_deck', languages: ['en'] }]), /en is the language the presentation is written in/)
     assert.throws(() => runEdits(d, [{ op: 'update_deck', languages: ['??'] }]), /isn't a BCP 47/)
+  })
+})
+
+describe("update_deck's shareLang", () => {
+  it('pins links to its own language or a translation, and unpins them', () => {
+    const d = deck()
+    assert.throws(() => runEdits(d, [{ op: 'update_deck', shareLang: 'es' }]), /doesn't read in es: shareLang takes en/)
+    // A language added in the same change can be pinned
+    assert.match(runEdits(d, [{ op: 'update_deck', languages: ['es'], shareLang: 'es' }]).lines[0], /languages: added es, links to open in es/)
+    assert.equal(d.shareLang, 'es')
+    assert.match(format.deckOutline(d), /links open in es/)
+    assert.match(runEdits(d, [{ op: 'update_deck', shareLang: 'en' }]).lines[0], /links to open in en/)
+    assert.match(runEdits(d, [{ op: 'update_deck', shareLang: '' }]).lines[0], /links open in the viewer's language/)
+    assert.equal(d.shareLang, undefined)
+    assert.throws(() => runEdits(d, [{ op: 'update_deck', shareLang: '??' }]), /BCP 47/)
+  })
+
+  it('unpins links when the language they opened in is removed', () => {
+    const d = deck()
+    runEdits(d, [{ op: 'update_deck', languages: ['es', 'fr'], shareLang: 'fr' }])
+    assert.match(runEdits(d, [{ op: 'update_deck', languages: ['es'] }]).lines[0], /removed fr[\s\S]*links open in the viewer's language/)
+    assert.equal(d.shareLang, undefined)
+    assert.equal(shared.removeLanguage({ lang: 'en', languages: ['es'], shareLang: 'es' }, 'es').shareLang, undefined)
+    assert.equal(shared.removeLanguage({ lang: 'en', languages: ['es', 'fr'], shareLang: 'fr' }, 'es').shareLang, 'fr')
   })
 })
 

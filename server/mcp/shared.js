@@ -31678,6 +31678,10 @@ function removeLanguage(deck, lang) {
   let out = strip(deck);
   const langs = Array.isArray(deck.languages) ? deck.languages : null;
   if (langs && langs.some((l) => cleanLang(l) === code2)) out = { ...out, languages: langs.filter((l) => cleanLang(l) !== code2) };
+  if (cleanLang(deck.shareLang) === code2) {
+    out = { ...out };
+    delete out.shareLang;
+  }
   if (Array.isArray(deck.slides)) {
     let changed = false;
     const slides = deck.slides.map((slide) => {

@@ -296,6 +296,11 @@ describe('segmentRef', () => {
 })
 
 describe('the viewer’s language menu', () => {
+  it('unpins links when the language they opened in is removed', () => {
+    expect(removeLanguage({ lang: 'en', languages: ['es'], shareLang: 'es' }, 'es')).toEqual({ lang: 'en', languages: [] })
+    expect(removeLanguage({ lang: 'en', languages: ['es', 'fr'], shareLang: 'fr' }, 'es').shareLang).toBe('fr')
+  })
+
   it('pins links to the deck’s own language or a translation, else to nothing', () => {
     expect(pinnedLang({ lang: 'en', languages: ['es'], shareLang: 'es' })).toBe('es')
     expect(pinnedLang({ lang: 'en', languages: ['es'], shareLang: 'en' })).toBe('en')

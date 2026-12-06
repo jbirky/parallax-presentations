@@ -393,6 +393,7 @@ function deckFacts(deck) {
     // The language its content is written in (update_deck's lang)
     deck.lang ? `language ${deck.lang}` : 'language not set',
     translationsFacts(deck),
+    shared.pinnedLang(deck) && `links open in ${shared.pinnedLang(deck)}`,
   ].filter(Boolean).join(' · ')
 }
 
