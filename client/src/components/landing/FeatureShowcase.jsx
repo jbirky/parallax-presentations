@@ -9,6 +9,7 @@
 
 import { track } from '../../utils/analytics'
 import SlideFrame from './SlideFrame'
+import GitGraph from './GitGraph'
 import { useT, Trans } from '../../i18n'
 
 // Their names and short lines: landing.showcase.<key>.name and .short
@@ -94,8 +95,6 @@ const MANIFEST = `{
 }`
 
 // The repository a push makes: each entry, and whether it sits inside the talk's folder
-const REPO = [['README.md'], ['dark-matter-seminar/'], ['presentation.html', true], ['presentation.json', true], ['assets/', true], ['rc-filters-lecture/']]
-
 function Deck({ slug, title, caption }) {
   return (
     <figure className="lp-proof-deck">
@@ -200,12 +199,7 @@ function Panel({ feature, guestEnabled }) {
       <h3>{k('title')}</h3>
       <p className="lp-lede"><Trans k="landing.showcase.git.lede" components={code} /></p>
       <div className="lp-proof">
-        <div className="lp-repo" aria-label={k('repoLabel')}>
-          <div className="lp-repo-bar"><span>you/talks</span><span>{k('repoBar')}</span></div>
-          <ul>
-            {REPO.map(([name, inside], i) => <li key={name} className={inside ? 'in' : undefined}>{name}<span>{k('repo')[i]}</span></li>)}
-          </ul>
-        </div>
+        <GitGraph words={{ label: k('graph.label'), branch: k('graph.branch'), commits: k('graph.commits') }} />
         <div className="lp-proof-side">
           <Facts rows={k('facts')} />
         </div>

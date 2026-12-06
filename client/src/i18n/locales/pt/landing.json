@@ -478,16 +478,18 @@
       "short": "Histórico de versões e hospedagem no Pages",
       "title": "Guarde todas as versões da sua palestra no GitHub",
       "lede": "Envie uma apresentação para um repositório do GitHub. Cada push é um commit com um <code>presentation.html</code> autônomo, o <code>presentation.json</code> que você pode importar de novo e as figuras. Ative o GitHub Pages e cada palestra ganha um endereço que abre em qualquer navegador.",
-      "repoLabel": "O que um repositório contém depois de dois pushes",
-      "repoBar": "O que um push cria",
-      "repo": [
-        "Um índice das suas palestras, sempre atualizado",
-        "Adiciona o slide da curva de rotação",
-        "Abre em qualquer navegador",
-        "Importe no Parallax",
-        "Figuras e mídia",
-        "Primeira versão"
-      ],
+      "graph": {
+        "label": "O histórico de commits de uma palestra: cinco pushes do Parallax na main e uma versão mais curta em um branch para o colóquio",
+        "branch": "coloquio",
+        "commits": [
+          "Primeira versão",
+          "Adiciona o slide da curva de rotação",
+          "Corrige a citação do slide 4",
+          "Uma versão de 15 minutos para o colóquio",
+          "Adiciona os dados de Andrômeda",
+          "Remove os slides da dedução"
+        ]
+      },
       "facts": [
         [
           "Push",

@@ -478,16 +478,18 @@
       "short": "Historique des versions et hébergement sur Pages",
       "title": "Gardez chaque version de votre exposé sur GitHub",
       "lede": "Poussez une présentation vers un dépôt GitHub. Chaque push est un commit contenant un <code>presentation.html</code> autonome, le <code>presentation.json</code> que vous pouvez réimporter, et ses figures. Activez GitHub Pages et chaque exposé a une adresse qui s’ouvre dans n’importe quel navigateur.",
-      "repoLabel": "Le contenu d’un dépôt après deux push",
-      "repoBar": "Ce que crée un push",
-      "repo": [
-        "Un index de vos exposés, tenu à jour",
-        "Ajoute la diapositive de la courbe de rotation",
-        "S’ouvre dans n’importe quel navigateur",
-        "À réimporter dans Parallax",
-        "Figures et médias",
-        "Première version"
-      ],
+      "graph": {
+        "label": "L’historique des commits d’un exposé : cinq pushes depuis Parallax sur main, et une version courte sur une branche pour le colloque",
+        "branch": "colloque",
+        "commits": [
+          "Première version",
+          "Ajoute la diapositive de la courbe de rotation",
+          "Corrige la citation de la diapositive 4",
+          "Une version de 15 minutes pour le colloque",
+          "Ajoute les données d’Andromède",
+          "Supprime les diapositives de la démonstration"
+        ]
+      },
       "facts": [
         [
           "Pousser",

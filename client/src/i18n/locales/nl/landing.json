@@ -475,16 +475,18 @@
       "short": "Versiegeschiedenis en hosting met Pages",
       "title": "Bewaar elke versie van je presentatie op GitHub",
       "lede": "Push een presentatie naar een GitHub-repository. Elke push is een commit met een zelfstandige <code>presentation.html</code>, de <code>presentation.json</code> die je opnieuw kunt importeren, en de figuren. Zet GitHub Pages aan en elke presentatie heeft een adres dat in elke browser opent.",
-      "repoLabel": "Wat een repository bevat na twee pushes",
-      "repoBar": "Wat een push maakt",
-      "repo": [
-        "Een index van je presentaties, actueel gehouden",
-        "Dia met de rotatiecurve toevoegen",
-        "Opent in elke browser",
-        "Importeer het in Parallax",
-        "Figuren en media",
-        "Eerste versie"
-      ],
+      "graph": {
+        "label": "De commitgeschiedenis van een praatje: vijf pushes vanuit Parallax op main en een kortere versie op een branch voor het colloquium",
+        "branch": "colloquium",
+        "commits": [
+          "Eerste versie",
+          "Dia met de rotatiecurve toevoegen",
+          "Verbeter de bronvermelding op dia 4",
+          "Een versie van 15 minuten voor het colloquium",
+          "Voeg de Andromeda-gegevens toe",
+          "Schrap de dia’s met de afleiding"
+        ]
+      },
       "facts": [
         [
           "Pushen",

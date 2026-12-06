@@ -474,16 +474,18 @@
       "short": "Version history and Pages hosting",
       "title": "Keep every version of your talk on GitHub",
       "lede": "Push a presentation to a GitHub repository. Each push is a commit with a self-contained <code>presentation.html</code>, the <code>presentation.json</code> you can import again, and its figures. Turn on GitHub Pages and every talk has an address that opens in any browser.",
-      "repoLabel": "What a repository holds after two pushes",
-      "repoBar": "What a push makes",
-      "repo": [
-        "An index of your talks, kept up to date",
-        "Add the rotation curve slide",
-        "Opens in any browser",
-        "Import it into Parallax",
-        "Figures and media",
-        "First version"
-      ],
+      "graph": {
+        "label": "A talk’s commit history: five pushes on main from Parallax, and a shorter cut on a colloquium branch",
+        "branch": "colloquium",
+        "commits": [
+          "First version",
+          "Add the rotation curve slide",
+          "Fix the citation on slide 4",
+          "A 15-minute cut for the colloquium",
+          "Add the Andromeda data",
+          "Drop the derivation slides"
+        ]
+      },
       "facts": [
         [
           "Push",

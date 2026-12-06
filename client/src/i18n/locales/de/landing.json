@@ -478,16 +478,18 @@
       "short": "Versionsverlauf und Hosting mit Pages",
       "title": "Bewahre jede Version deines Vortrags auf GitHub auf",
       "lede": "Pushe eine Präsentation in ein GitHub-Repository. Jeder Push ist ein Commit mit einer eigenständigen <code>presentation.html</code>, der <code>presentation.json</code>, die du wieder importieren kannst, und ihren Abbildungen. Schalte GitHub Pages ein, und jeder Vortrag hat eine Adresse, die sich in jedem Browser öffnet.",
-      "repoLabel": "Was ein Repository nach zwei Pushes enthält",
-      "repoBar": "Was ein Push erzeugt",
-      "repo": [
-        "Ein Verzeichnis deiner Vorträge, immer aktuell",
-        "Folie mit der Rotationskurve hinzufügen",
-        "Öffnet sich in jedem Browser",
-        "In Parallax importieren",
-        "Abbildungen und Medien",
-        "Erste Version"
-      ],
+      "graph": {
+        "label": "Der Commit-Verlauf eines Vortrags: fünf Pushes aus Parallax auf main und eine kürzere Fassung auf einem Branch für das Kolloquium",
+        "branch": "kolloquium",
+        "commits": [
+          "Erste Version",
+          "Folie mit der Rotationskurve hinzufügen",
+          "Zitat auf Folie 4 korrigieren",
+          "Eine 15-Minuten-Fassung für das Kolloquium",
+          "Andromeda-Daten hinzufügen",
+          "Folien mit der Herleitung streichen"
+        ]
+      },
       "facts": [
         [
           "Push",

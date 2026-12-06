@@ -478,16 +478,18 @@
       "short": "Historial de versiones y alojamiento en Pages",
       "title": "Guarda cada versión de tu charla en GitHub",
       "lede": "Sube una presentación a un repositorio de GitHub. Cada envío es un commit con un <code>presentation.html</code> autónomo, el <code>presentation.json</code> que puedes volver a importar y sus figuras. Activa GitHub Pages y cada charla tendrá una dirección que se abre en cualquier navegador.",
-      "repoLabel": "Lo que contiene un repositorio tras dos envíos",
-      "repoBar": "Lo que crea un envío",
-      "repo": [
-        "Un índice de tus charlas, siempre al día",
-        "Agrega la diapositiva de la curva de rotación",
-        "Se abre en cualquier navegador",
-        "Impórtalo en Parallax",
-        "Figuras y multimedia",
-        "Primera versión"
-      ],
+      "graph": {
+        "label": "El historial de commits de una charla: cinco pushes desde Parallax en main y una versión más corta en una rama para el coloquio",
+        "branch": "coloquio",
+        "commits": [
+          "Primera versión",
+          "Agrega la diapositiva de la curva de rotación",
+          "Corrige la cita de la diapositiva 4",
+          "Una versión de 15 minutos para el coloquio",
+          "Agrega los datos de Andrómeda",
+          "Quita las diapositivas de la deducción"
+        ]
+      },
       "facts": [
         [
           "Enviar",
