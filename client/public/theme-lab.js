@@ -37,7 +37,7 @@
     ['--px-font-ui', 'UI (dashboard, site pages)'], ['--px-font-mono', 'Mono'],
   ]
   var COLORS = BRAND.concat(INK_STEPS, PAPER_STEPS)
-  var FONT_IDEAS = ['Archivo', 'Inter', 'Roboto', 'JetBrains Mono', 'Space Grotesk', 'IBM Plex Sans', 'IBM Plex Mono', 'Manrope',
+  var FONT_IDEAS = ['Computer Modern Serif', 'Computer Modern Sans', 'Computer Modern Bright', 'Computer Modern Concrete', 'Computer Modern Typewriter', 'Archivo', 'Inter', 'Roboto', 'JetBrains Mono', 'Space Grotesk', 'IBM Plex Sans', 'IBM Plex Mono', 'Manrope',
     'Figtree', 'Geist', 'Geist Mono', 'Bricolage Grotesque', 'Fraunces', 'Newsreader', 'Source Serif 4', 'Instrument Serif',
     'Instrument Sans', 'DM Sans', 'DM Mono', 'Public Sans', 'Libre Franklin', 'Work Sans', 'Sora', 'Outfit', 'Lexend',
     'Schibsted Grotesk', 'Hanken Grotesk', 'Onest', 'Unbounded', 'Syne', 'Big Shoulders Display', 'Barlow', 'Barlow Condensed',
@@ -207,6 +207,24 @@
     row.appendChild(el('button', { class: 'x', title: 'Back to the default', text: '×', on: { click: function () { set(k, null) } } }))
     return row
   }
+  // Whether a family can be drawn: a web font the page loaded, or one installed
+  // here (its text measures differently from two fallbacks). Otherwise the
+  // browser quietly uses the next font in the stack
+  var fontFound = {}
+  function checkFont(name) {
+    if (name in fontFound) return
+    fontFound[name] = null
+    var q = '"' + name.replace(/"/g, '') + '"'
+    var local = function () {
+      var c = document.createElement('canvas').getContext('2d'), t = 'mmmmmmmmmlli1WQ@#'
+      return ['monospace', 'serif'].some(function (f) { c.font = '40px ' + f; var w = c.measureText(t).width; c.font = '40px ' + q + ', ' + f; return c.measureText(t).width !== w })
+    }
+    var done = function (ok) { fontFound[name] = ok; refresh() }
+    // Give the Google Fonts request a moment, then ask
+    setTimeout(function () {
+      document.fonts.load('400 40px ' + q).then(function (faces) { done(faces.length > 0 || local()) }, function () { done(local()) })
+    }, 1200)
+  }
   function fontRow(r) {
     var k = r[0]
     if (!has(k)) return null
@@ -214,6 +232,12 @@
     row.appendChild(el('label', { text: r[1] }))
     row.appendChild(el('input', { type: 'text', value: value(k), list: 'ptl-fonts', spellcheck: 'false', on: { change: function (e) { set(k, e.target.value.trim().replace(/^['"]|['"]$/g, '')) } } }))
     row.appendChild(el('button', { class: 'x', title: 'Back to the default', text: '×', on: { click: function () { set(k, null) } } }))
+    var name = value(k)
+    checkFont(name)
+    if (fontFound[name] === false) {
+      var wrap = el('div', {}, [row, el('p', { class: 'note bad', style: 'margin:2px 0 0', text: '"' + name + '" isn\'t on Google Fonts, loaded by the page, or installed here: the next font in the stack shows instead.' })])
+      return wrap
+    }
     return row
   }
   function section(title, rows, open, extra) {
