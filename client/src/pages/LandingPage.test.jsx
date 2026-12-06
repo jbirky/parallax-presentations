@@ -366,6 +366,16 @@ describe('what sets Parallax apart', () => {
     expect(selected()).toMatch(/^Interactive embeds/)
   })
 
+  it('keeps the live data’s query behind Show code', async () => {
+    await mount()
+    await act(async () => tabs().find(t => t.textContent.startsWith('Live data')).click())
+    expect(showcaseDecks()).toEqual(['/examples/exoplanets/deck'])
+    expect(el.querySelector('.lp-feature pre')).toBeNull()
+    await act(async () => el.querySelector('.lp-code-toggle').click())
+    expect(el.querySelector('#lp-code-data pre').textContent).toContain('from   pscomppars')
+    expect(el.querySelector('#lp-code-data').textContent).toContain('NASA Exoplanet Archive')
+  })
+
   it('opens on the interactive sketch, its code hidden until asked for', async () => {
     await mount()
     expect(selected()).toMatch(/^Interactive embeds/)

@@ -142,7 +142,7 @@ function TranslatePanel({ k }) {
 }
 
 // A deck with its code (side) beside it, hidden until asked for: the
-// Interactive embeds and Layered figures panels
+// Live data, Interactive embeds and Layered figures panels
 function ShowCode({ feature, side, children }) {
   const t = useT()
   const [shown, setShown] = useState(false)
@@ -202,13 +202,9 @@ function Panel({ feature, guestEnabled }) {
     case 'data': return (<>
       <h3>{k('title')}</h3>
       <p className="lp-lede">{k('lede')}</p>
-      <div className="lp-proof">
-        <div className="lp-proof-side">
-          <Code name={k('codeName')} kind="TAP">{EXOPLANET_QUERY}</Code>
-          <Facts rows={k('facts')} live={[2]} />
-        </div>
+      <ShowCode feature="data" side={<><Code name={k('codeName')} kind="TAP">{EXOPLANET_QUERY}</Code><Facts rows={k('facts')} live={[2]} /></>}>
         <Deck slug="exoplanets" title={k('deckTitle')} caption={k('caption')} />
-      </div>
+      </ShowCode>
       <Links words={k('links')} links={[['#docs/tutorials/live-datasets'], ['/examples/exoplanets']]} />
     </>)
     case 'cite': return (<>
