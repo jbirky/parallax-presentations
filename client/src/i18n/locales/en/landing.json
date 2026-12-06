@@ -317,6 +317,7 @@
     },
     "pro": {
       "name": "Pro",
+      "student": "Students and educators: {price}/month",
       "items": [
         "Unlimited presentations",
         "10 GB of storage",

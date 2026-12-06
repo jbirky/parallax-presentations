@@ -163,10 +163,11 @@ const placeholderBg = bg => (bg?.type === 'color' && bg.color) || (bg?.type === 
 // details: what each item means, behind its info button); `soonItems` are
 // the items, by place, not built yet. `price` is a month's,
 // billed monthly and billed yearly (the toggle above the cards), and `unit`
-// what it's for (landing.plans.perMonth or perSeat).
+// what it's for (landing.plans.perMonth or perSeat); `student`, the price
+// a month for students and educators (landing.plans.<id>.student).
 const PLANS = [
   { id: 'free', price: { month: '$0', year: '$0' } },
-  { id: 'pro', price: { month: '$10', year: '$8' }, unit: 'perMonth', lead: true, soon: true },
+  { id: 'pro', price: { month: '$10', year: '$8' }, student: { month: '$5', year: '$4' }, unit: 'perMonth', lead: true, soon: true },
   { id: 'team', price: { month: '$12', year: '$10' }, unit: 'perSeat', soon: true },
   { id: 'institution', mail: true },
 ]
@@ -747,6 +748,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                       <span className="lp-price">{plan.price ? plan.price[billing] : t(`${k}.price`)}</span>
                       {plan.unit && <span className="lp-price-unit">{t(`landing.plans.${plan.unit}`)}</span>}
                     </div>
+                    {plan.student && <p className="lp-price-student">{t(`${k}.student`, { price: plan.student[billing] })}</p>}
                     <ul>{(Array.isArray(items) ? items : []).map((text, i) => (
                       <PlanItem key={text} text={text} id={`lp-plan-${plan.id}-${i}`} soon={plan.soonItems?.includes(i)} detail={Array.isArray(details) ? details[i] : null} />
                     ))}</ul>

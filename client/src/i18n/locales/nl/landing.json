@@ -318,6 +318,7 @@
     },
     "pro": {
       "name": "Pro",
+      "student": "Studenten en docenten: {price}/maand",
       "items": [
         "Onbeperkt aantal presentaties",
         "10 GB opslag",

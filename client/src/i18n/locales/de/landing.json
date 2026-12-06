@@ -321,6 +321,7 @@
     },
     "pro": {
       "name": "Pro",
+      "student": "Studierende und Lehrkräfte: {price}/Monat",
       "items": [
         "Unbegrenzt viele Präsentationen",
         "10 GB Speicherplatz",

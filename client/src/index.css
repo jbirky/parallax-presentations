@@ -1701,6 +1701,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-plan.lead .lp-price { text-shadow: var(--lp-fringe); }
 .lp-price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
 .lp-price-unit { font-size: 15px; color: var(--lp-text); }
+.lp-price-student { margin-top: -4px; font-size: 14px; color: var(--lp-text); }
 .lp-billing { display: inline-flex; margin-top: 32px; border: 1px solid var(--lp-edge); }
 .lp-billing button { padding: 9px 18px; font: 600 14px/1 inherit; font-family: inherit; color: var(--lp-text); background: transparent; border: 0; cursor: pointer; }
 .lp-billing button + button { border-inline-start: 1px solid var(--lp-edge); }
