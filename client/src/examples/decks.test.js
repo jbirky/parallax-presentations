@@ -98,7 +98,7 @@ describe('the example decks', () => {
     const code = exampleDeck('showcase-code').slides[0].elements[0]
     expect(code.type).toBe('html')
     expect(code.content).toContain(SKETCH)
-    expect(exampleDeck('showcase-code').slides[0].elements[1].content).toContain('Fourier transform of a square wave')
+    expect(exampleDeck('showcase-code').slides[0].elements[1].content).toContain('Fourier series of a square wave')
     // The AI's slide: the HTML its guide shows an AI collaborator, with
     // JSXGraph at the version Parallax bundles, so it loads from Parallax
     const guide = createRequire(import.meta.url)('../../../server/mcp/guides.js').guideText('html')

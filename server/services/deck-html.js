@@ -54864,7 +54864,7 @@ var BUILDERS = {
         { id: b.id(), type: "html", x: 0, y: 0, width: W2, height: H, zIndex: 1, content: FOURIER_SKETCH },
         // A small title over the sketch, at its top left, under the deck
         // page's Overview button
-        { id: b.id(), type: "text", x: 38, y: 58, width: 600, height: 40, zIndex: 2, content: '<p style="margin: 0; font-size: 22px; line-height: 1.4; font-weight: 600; color: #e8e8e4">Fourier transform of a square wave</p>' }
+        { id: b.id(), type: "text", x: 38, y: 58, width: 600, height: 40, zIndex: 2, content: '<p style="margin: 0; font-size: 22px; line-height: 1.4; font-weight: 600; color: #e8e8e4">Fourier series of a square wave</p>' }
       ] }
     ]);
   },
