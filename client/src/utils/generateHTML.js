@@ -108,10 +108,10 @@ const hasHtmlEmbeds = presentation => (presentation.slides || []).some(s => (s.e
 
 // withDatasets: the page gets parallax.datasets, which the deck answers.
 // steps: how many of the slide's clicks it takes (utils/embedRuntime.js)
-function buildHtmlEmbed(userHtml, embedW, embedH, withDatasets = false, steps = 0) {
+function buildHtmlEmbed(userHtml, embedW, embedH, withDatasets = false, steps = 0, lang = '') {
   const initScript = `<script>const EMBED_WIDTH=${embedW},EMBED_HEIGHT=${embedH};(function(){function fit(){document.querySelectorAll('svg').forEach(function(s){if(s._vb)return;var w=parseFloat(s.getAttribute('width')),h=parseFloat(s.getAttribute('height'));if(!s.getAttribute('viewBox')){if(!(w>0&&h>0))return;s.setAttribute('viewBox','0 0 '+w+' '+h);}s.setAttribute('width','100%');s.setAttribute('height','100%');s._vb=1;});}window.addEventListener('load',fit);setTimeout(fit,100);setTimeout(fit,400);new MutationObserver(fit).observe(document.documentElement,{childList:true,subtree:true});})();${EMBED_RESIZE_LISTENER}<\/script>`
   const resetStyle = `<style>html,body{margin:0;padding:0;overflow:hidden;width:100%;height:100%;box-sizing:border-box;}canvas{display:block;}svg{display:block;}<\/style>`
-  return embedPage(userHtml, initScript + resetStyle + (withDatasets ? EMBED_DATASETS_SCRIPT : ''), { steps, inDeck: true })
+  return embedPage(userHtml, initScript + resetStyle + (withDatasets ? EMBED_DATASETS_SCRIPT : ''), { steps, inDeck: true, lang })
 }
 
 // Uploads' URLs made absolute in the browser, where decks open in windows of
@@ -644,7 +644,7 @@ export function generateRevealHTML(presentation, opts = {}) {
           return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs}${harmonicsDeckAttrs(el)} style="${style}"></div>`
         }
         if (el.type === 'html') {
-          const embedHtml = buildHtmlEmbed(el.content || '', el.width, el.height, offersData, htmlEmbedModel(el).steps)
+          const embedHtml = buildHtmlEmbed(el.content || '', el.width, el.height, offersData, htmlEmbedModel(el).steps, cleanLang(presentation.lang) || '')
           const srcdoc = embedHtml.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
           // data-html-embed: the element, for its steps and what it reports (utils/embedRuntime.js)
           return `<div${dataId}${fragClass}${fragIdx}${enterAttrs}${actionAttrs} style="${style}"><iframe srcdoc="${srcdoc}" style="width:100%;height:100%;border:none;background:transparent;display:block;" scrolling="no" data-html-embed="${String(el.id || '').replace(/[^A-Za-z0-9_-]/g, '')}"></iframe></div>`

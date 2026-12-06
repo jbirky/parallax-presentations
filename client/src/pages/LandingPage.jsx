@@ -33,7 +33,7 @@ import WorkflowSteps from '../components/landing/StepDemos'
 import InstallSteps from '../components/landing/InstallSteps'
 import { TutorialList, TutorialPage } from '../components/landing/Tutorials'
 import { api } from '../utils/api'
-import { useT, Trans } from '../i18n'
+import { useT, useI18n, Trans } from '../i18n'
 import LanguagePicker from '../components/LanguagePicker'
 import { startAnalytics, track } from '../utils/analytics'
 import { EXAMPLES as BUILT_IN, EXAMPLE_FIELDS, HERO_EXAMPLE } from '../examples/catalog'
@@ -279,6 +279,8 @@ export function RotatingWord({ words: given, every = 2400 }) {
 // An example, live, with what it shows and a way into the editor
 function ExampleViewer({ examples, at, onMove, onClose, guestEnabled, onSignIn }) {
   const t = useT()
+  // Its deck in the page's language, when it's translated into it
+  const { locale } = useI18n()
   const ref = useRef(null)
   const example = at === null ? null : examples[at]
   useEffect(() => {
@@ -309,7 +311,7 @@ function ExampleViewer({ examples, at, onMove, onClose, guestEnabled, onSignIn }
           </div>
         </div>
         <div className="lp-viewer-body">
-          <div className="lp-viewer-deck"><SlideFrame key={example.slug} src={`/examples/${example.slug}/deck`} title={t('landing.viewer.deckTitle', { title: example.title })} /></div>
+          <div className="lp-viewer-deck"><SlideFrame key={example.slug} src={`/examples/${example.slug}/deck?lang=${locale}`} title={t('landing.viewer.deckTitle', { title: example.title })} /></div>
           <div className="lp-viewer-side">
             <p className="lp-viewer-desc">{example.desc}</p>
             {example.tags.length > 0 && (
@@ -335,6 +337,7 @@ function ExampleViewer({ examples, at, onMove, onClose, guestEnabled, onSignIn }
 
 export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme }) {
   const t = useT()
+  const { locale } = useI18n()
   const [tab, setTab] = useState('home')
   const [docsPage, setDocsPage] = useState(null)
   // The tutorial open at #tutorials/<slug>; null for the list
@@ -555,7 +558,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                       <img alt={t('landing.hero.posterAlt')} src={heroExample.thumbnail} onError={() => setPosterFailed(true)} />
                       <span className="lp-btn primary">{t('landing.hero.openLive')} <ArrowRight size={16} /></span>
                     </a>
-                  : catalog?.hero ? <SlideFrame src={`/examples/${catalog.hero}/deck`} title={t('landing.hero.liveDeck')} /> : <div className="lp-slide" />}
+                  : catalog?.hero ? <SlideFrame src={`/examples/${catalog.hero}/deck?lang=${locale}`} title={t('landing.hero.liveDeck')} /> : <div className="lp-slide" />}
               </div>
               {!(narrow && heroExample) && <div className="lp-hint"><i aria-hidden="true" />{t('landing.hero.hint')}</div>}
             </div>

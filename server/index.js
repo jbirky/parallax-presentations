@@ -386,7 +386,8 @@ app.get('/examples/:slug/deck', deckPageLimiter, async (req, res, next) => {
     if (!page || page.version !== version) {
       const deckData = await exampleData.exampleDeckData(found.deck, { localDir: DATA_DIR, pluginSandbox: await pluginSandboxes(found.deck) })
       // A template's own page moves its deck (the deck's bridge)
-      page = { version, html: localizeLibraries(await generateRevealHTML(localizeDeck(found.deck, lang), { notes: false, deckData, bridge: true, locale, langMenu: langMenu(found.deck, lang, `/examples/${slug}/deck`) })) }
+      page = { version, html: localizeLibraries(await generateRevealHTML(localizeDeck(found.deck, lang), { notes: false, deckData, bridge: true, locale, // The landing page's hero has the page's own language picker
+        langMenu: slug === deckHtml.HERO_EXAMPLE ? undefined : langMenu(found.deck, lang, `/examples/${slug}/deck`) })) }
       exampleHtml.set(cacheKey, page)
     }
     sendDeckPage(res, page.html)
