@@ -436,8 +436,6 @@
       "title": "只要能写成代码，就能放上幻灯片",
       "lede": "把 HTML、JavaScript 或 p5.js 草图粘贴到幻灯片上，它就会在那里运行，无论是在编辑器中还是演示时，并与页面的其余部分隔离。你的代码可以通过 <code>parallax.datasets.query()</code> 读取演示文稿的数据集。",
       "codeName": "HTML 元素",
-      "showCode": "显示代码",
-      "hideCode": "隐藏代码",
       "deckTitle": "可以调整的傅里叶级数，实时 Parallax 演示文稿",
       "caption": "实时：拖动滑块增加项数",
       "links": [
@@ -542,7 +540,9 @@
       ]
     },
     "tabs": "功能",
-    "new": "新"
+    "new": "新",
+    "showCode": "显示代码",
+    "hideCode": "隐藏代码"
   },
   "steps": {
     "plan": {

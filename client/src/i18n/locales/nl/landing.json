@@ -433,8 +433,6 @@
       "title": "Als je het kunt programmeren, kan het op een dia",
       "lede": "Plak HTML, JavaScript of een p5.js-sketch op een dia en het draait daar, in de editor en tijdens het presenteren, afgeschermd van de rest van de pagina. Je code kan de datasets van de presentatie lezen met <code>parallax.datasets.query()</code>.",
       "codeName": "HTML-element",
-      "showCode": "Code tonen",
-      "hideCode": "Code verbergen",
       "deckTitle": "Een fourierreeks die je kunt aanpassen, een live Parallax-presentatie",
       "caption": "Live: sleep de schuifregelaar om termen toe te voegen",
       "links": [
@@ -539,7 +537,9 @@
       ]
     },
     "tabs": "Functies",
-    "new": "Nieuw"
+    "new": "Nieuw",
+    "showCode": "Code tonen",
+    "hideCode": "Code verbergen"
   },
   "steps": {
     "plan": {

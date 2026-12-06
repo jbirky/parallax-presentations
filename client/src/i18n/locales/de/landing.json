@@ -436,8 +436,6 @@
       "title": "Was du programmieren kannst, kann auf eine Folie",
       "lede": "Füge HTML, JavaScript oder einen p5.js-Sketch in eine Folie ein, und er läuft dort, im Editor und beim Präsentieren, abgeschottet vom Rest der Seite. Dein Code kann die Datensätze der Präsentation mit <code>parallax.datasets.query()</code> lesen.",
       "codeName": "HTML-Element",
-      "showCode": "Code anzeigen",
-      "hideCode": "Code ausblenden",
       "deckTitle": "Eine Fourier-Reihe zum Verändern, eine Live-Präsentation in Parallax",
       "caption": "Live: Ziehen Sie den Regler, um Terme hinzuzufügen",
       "links": [
@@ -542,7 +540,9 @@
       ]
     },
     "tabs": "Funktionen",
-    "new": "Neu"
+    "new": "Neu",
+    "showCode": "Code anzeigen",
+    "hideCode": "Code ausblenden"
   },
   "steps": {
     "plan": {

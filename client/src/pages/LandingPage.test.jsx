@@ -375,7 +375,7 @@ describe('what sets Parallax apart', () => {
     expect(el.querySelector('.lp-feature pre')).toBeNull()
     await act(async () => toggle().click())
     expect(toggle().textContent).toBe('Hide code')
-    expect(el.querySelector('#lp-embed-code pre').textContent).toContain('requestAnimationFrame(frame)')
+    expect(el.querySelector('#lp-code-code pre').textContent).toContain('requestAnimationFrame(frame)')
     expect(showcaseDecks()).toEqual(['/examples/showcase-code/deck'])
     await act(async () => toggle().click())
     expect(el.querySelector('.lp-feature pre')).toBeNull()
@@ -397,8 +397,11 @@ describe('what sets Parallax apart', () => {
     await mount()
     await act(async () => tabs().find(t => t.textContent.startsWith('Layered figures')).click())
     expect(showcaseDecks()).toEqual(['/examples/showcase-figure/deck'])
-    expect(el.querySelector('.lp-feature').textContent).toContain('Edit figure layers…')
-    expect(el.querySelector('.lp-feature').textContent).toContain("fig.savefig('decay.svg')")
+    // The script and the steps behind Show code
+    expect(el.querySelector('.lp-feature pre')).toBeNull()
+    await act(async () => el.querySelector('.lp-code-toggle').click())
+    expect(el.querySelector('#lp-code-figures').textContent).toContain('Edit figure layers…')
+    expect(el.querySelector('#lp-code-figures').textContent).toContain("fig.savefig('decay.svg', transparent=True)")
   })
 
   it('never promises a DOI, while publishing to Zenodo is turned off', async () => {

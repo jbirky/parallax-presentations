@@ -41,7 +41,7 @@ ax.plot(tm, 2 * np.exp(-tm / 3),
 ax.set_xlabel('time (s)')
 ax.set_ylabel('signal (V)')
 ax.legend()
-fig.savefig('decay.svg')  # or .pdf`
+fig.savefig('decay.svg', transparent=True)`
 
 const BIB_ENTRY = `@article{rubin1970,
   author  = {Rubin, Vera C. and
@@ -141,21 +141,21 @@ function TranslatePanel({ k }) {
   </>)
 }
 
-// The embeds panel: the live sketch, its code hidden until asked for
-function CodePanel({ k, guestEnabled }) {
+// A deck with its code (side) beside it, hidden until asked for: the
+// Interactive embeds and Layered figures panels
+function ShowCode({ feature, side, children }) {
+  const t = useT()
   const [shown, setShown] = useState(false)
-  return (<>
-    <h3>{k('title')}</h3>
-    <p className="lp-lede"><Trans k="landing.showcase.code.lede" components={{ code: <code /> }} /></p>
+  const id = `lp-code-${feature}`
+  return (
     <div className={shown ? 'lp-proof' : 'lp-proof-side lp-translate'}>
-      {shown && <div className="lp-proof-side" id="lp-embed-code"><Code name={k('codeName')} kind="HTML · JavaScript">{SKETCH}</Code></div>}
+      {shown && <div className="lp-proof-side lp-code-side" id={id}>{side}</div>}
       <div className="lp-proof-side">
-        <div><button type="button" className="lp-code-toggle" aria-expanded={shown} aria-controls="lp-embed-code" onClick={() => { track('feature-code', { shown: !shown }); setShown(!shown) }}>{shown ? k('hideCode') : k('showCode')}</button></div>
-        <Deck slug="showcase-code" title={k('deckTitle')} caption={k('caption')} />
+        <div><button type="button" className="lp-code-toggle" aria-expanded={shown} aria-controls={id} onClick={() => { track('feature-code', { feature, shown: !shown }); setShown(!shown) }}>{t(shown ? 'landing.showcase.hideCode' : 'landing.showcase.showCode')}</button></div>
+        {children}
       </div>
     </div>
-    <Links words={k('links')} links={[['#docs/tutorials/html-embeds'], ...(guestEnabled ? [['/try?example=showcase-code']] : [])]} />
-  </>)
+  )
 }
 
 // The repository a push makes: each entry, and whether it sits inside the talk's folder
@@ -223,16 +223,19 @@ function Panel({ feature, guestEnabled }) {
     case 'figures': return (<>
       <h3>{k('title')}</h3>
       <p className="lp-lede">{k('lede')}</p>
-      <div className="lp-proof">
-        <div className="lp-proof-side">
-          <Code name="decay.py" kind="matplotlib">{DECAY_SCRIPT}</Code>
-          <Facts rows={k('facts')} />
-        </div>
+      <ShowCode feature="figures" side={<><Code name="decay.py" kind="matplotlib">{DECAY_SCRIPT}</Code><Facts rows={k('facts')} /></>}>
         <Deck slug="showcase-figure" title={k('deckTitle')} caption={k('caption')} />
-      </div>
+      </ShowCode>
       <Links words={k('links')} links={[['#docs/tutorials/graphs'], ...(guestEnabled ? [['/try?example=showcase-figure']] : [])]} />
     </>)
-    case 'code': return <CodePanel k={k} guestEnabled={guestEnabled} />
+    case 'code': return (<>
+      <h3>{k('title')}</h3>
+      <p className="lp-lede"><Trans k="landing.showcase.code.lede" components={code} /></p>
+      <ShowCode feature="code" side={<Code name={k('codeName')} kind="HTML · JavaScript">{SKETCH}</Code>}>
+        <Deck slug="showcase-code" title={k('deckTitle')} caption={k('caption')} />
+      </ShowCode>
+      <Links words={k('links')} links={[['#docs/tutorials/html-embeds'], ...(guestEnabled ? [['/try?example=showcase-code']] : [])]} />
+    </>)
     case 'plugins': return (<>
       <h3>{k('title')}</h3>
       <p className="lp-lede">{k('lede')}</p>
