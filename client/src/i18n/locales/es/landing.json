@@ -479,7 +479,7 @@
       "name": "Contenido interactivo",
       "short": "Inserta con HTML y JavaScript",
       "title": "Si lo puedes programar, puede ir en una diapositiva",
-      "lede": "Pega HTML, JavaScript o un sketch de p5.js en una diapositiva y se ejecuta ahí, en el editor y al presentar, aislado del resto de la página. Tu código puede leer los conjuntos de datos de la presentación con <code>parallax.datasets.query()</code>.",
+      "lede": "Inserta tu propio HTML, JavaScript o CSS en una diapositiva y se ejecuta en vivo en el editor y al presentar.",
       "codeName": "Elemento HTML",
       "deckTitle": "Una serie de Fourier que puedes cambiar, una presentación de Parallax en vivo",
       "caption": "En vivo: arrastra el control para agregar términos",

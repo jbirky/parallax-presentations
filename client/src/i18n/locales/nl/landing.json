@@ -476,7 +476,7 @@
       "name": "Interactieve inbeddingen",
       "short": "Insluiten met HTML en JavaScript",
       "title": "Als je het kunt programmeren, kan het op een dia",
-      "lede": "Plak HTML, JavaScript of een p5.js-sketch op een dia en het draait daar, in de editor en tijdens het presenteren, afgeschermd van de rest van de pagina. Je code kan de datasets van de presentatie lezen met <code>parallax.datasets.query()</code>.",
+      "lede": "Sluit je eigen HTML, JavaScript of CSS in op een dia en het draait live in de editor en tijdens het presenteren.",
       "codeName": "HTML-element",
       "deckTitle": "Een fourierreeks die je kunt aanpassen, een live Parallax-presentatie",
       "caption": "Live: sleep de schuifregelaar om termen toe te voegen",
