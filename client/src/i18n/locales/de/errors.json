@@ -19,6 +19,10 @@
     "one": "Der Tarif {plan} umfasst {count} Präsentation. Lösche eine, um eine neue zu erstellen.",
     "other": "Der Tarif {plan} umfasst {count} Präsentationen. Lösche eine, um eine neue zu erstellen."
   },
+  "collaborator_limit": {
+    "one": "Diese Präsentation ist im Tarif {plan}, der außer dem Inhaber {count} Mitbearbeiter erlaubt, und sie hat schon einen. Bitte den Inhaber, Platz zu schaffen oder den Tarif zu wechseln.",
+    "other": "Diese Präsentation ist im Tarif {plan}, der außer dem Inhaber {count} Mitbearbeiter erlaubt, und sie hat schon alle. Bitte den Inhaber, Platz zu schaffen oder den Tarif zu wechseln."
+  },
   "guest_expired": "Diese Gastsitzung ist beendet.",
   "guest_forbidden": "Erstelle ein kostenloses Konto, um diese Funktion zu nutzen.",
   "view_only": "Du kannst diese Präsentation ansehen, aber nicht ändern.",

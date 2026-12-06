@@ -63,6 +63,10 @@
     "remove": "Remove {name}",
     "removeConfirm": "Remove {name}? They won't be able to open this presentation.",
     "noOneElse": "No one else edits this presentation yet.",
+    "full": {
+      "one": "The {plan} plan allows {count} editor besides you, and this presentation has one. Remove them to invite someone else, or upgrade.",
+      "other": "The {plan} plan allows {count} editors besides you, and this presentation has them all. Remove one to invite someone else, or upgrade."
+    },
     "leaveConfirm": "Leave this presentation? You won't be able to open it again unless the owner invites you.",
     "leave": "Leave presentation"
   },

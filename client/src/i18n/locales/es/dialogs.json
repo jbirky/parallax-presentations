@@ -66,6 +66,10 @@
     "remove": "Quitar a {name}",
     "removeConfirm": "¿Quitar a {name}? Ya no podrá abrir esta presentación.",
     "noOneElse": "Nadie más edita esta presentación todavía.",
+    "full": {
+      "one": "El plan {plan} permite {count} colaborador además de ti, y esta presentación ya lo tiene. Quítalo para invitar a otra persona o cambia de plan.",
+      "other": "El plan {plan} permite {count} colaboradores además de ti, y esta presentación ya los tiene todos. Quita uno para invitar a otra persona o cambia de plan."
+    },
     "leaveConfirm": "¿Salir de esta presentación? No podrás volver a abrirla a menos que el propietario te invite.",
     "leave": "Salir de la presentación"
   },

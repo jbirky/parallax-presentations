@@ -17,6 +17,10 @@
     "one": "Het {plan}-abonnement heeft ruimte voor {count} presentatie. Verwijder er een om een nieuwe te maken.",
     "other": "Het {plan}-abonnement heeft ruimte voor {count} presentaties. Verwijder er een om een nieuwe te maken."
   },
+  "collaborator_limit": {
+    "one": "Deze presentatie valt onder het {plan}-abonnement, dat naast de eigenaar {count} medewerker toestaat, en die is er al. Vraag de eigenaar om plaats te maken of over te stappen.",
+    "other": "Deze presentatie valt onder het {plan}-abonnement, dat naast de eigenaar {count} medewerkers toestaat, en die zijn er al allemaal. Vraag de eigenaar om plaats te maken of over te stappen."
+  },
   "guest_expired": "Deze gastsessie is beëindigd.",
   "guest_forbidden": "Maak een gratis account aan om deze functie te gebruiken.",
   "view_only": "Je kunt deze presentatie bekijken, maar niet wijzigen.",

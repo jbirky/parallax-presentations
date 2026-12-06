@@ -19,6 +19,10 @@
     "one": "O plano {plan} inclui {count} apresentação. Exclua uma para criar outra.",
     "other": "O plano {plan} inclui {count} apresentações. Exclua uma para criar outra."
   },
+  "collaborator_limit": {
+    "one": "Esta apresentação está no plano {plan}, que permite {count} colaborador além do proprietário, e já tem um. Peça ao proprietário que libere uma vaga ou mude de plano.",
+    "other": "Esta apresentação está no plano {plan}, que permite {count} colaboradores além do proprietário, e já tem todos. Peça ao proprietário que libere uma vaga ou mude de plano."
+  },
   "guest_expired": "Esta sessão de convidado terminou.",
   "guest_forbidden": "Crie uma conta gratuita para usar este recurso.",
   "view_only": "Você pode ver esta apresentação, mas não alterá-la.",

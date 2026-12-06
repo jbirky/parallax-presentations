@@ -66,6 +66,10 @@
     "remove": "{name} entfernen",
     "removeConfirm": "{name} entfernen? Diese Person kann die Präsentation dann nicht mehr öffnen.",
     "noOneElse": "Noch bearbeitet niemand sonst diese Präsentation.",
+    "full": {
+      "one": "Der Tarif {plan} erlaubt außer dir {count} Mitbearbeiter, und diese Präsentation hat einen. Entferne ihn, um jemand anderen einzuladen, oder wechsle den Tarif.",
+      "other": "Der Tarif {plan} erlaubt außer dir {count} Mitbearbeiter, und diese Präsentation hat alle. Entferne einen, um jemand anderen einzuladen, oder wechsle den Tarif."
+    },
     "leaveConfirm": "Diese Präsentation verlassen? Du kannst sie erst wieder öffnen, wenn der Eigentümer dich einlädt.",
     "leave": "Präsentation verlassen"
   },

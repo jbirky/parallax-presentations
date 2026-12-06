@@ -19,6 +19,10 @@
     "one": "L’offre {plan} comprend {count} présentation. Supprimez-en une pour en créer une autre.",
     "other": "L’offre {plan} comprend {count} présentations. Supprimez-en une pour en créer une autre."
   },
+  "collaborator_limit": {
+    "one": "Cette présentation relève de l’offre {plan}, qui permet {count} collaborateur en plus du propriétaire, et elle en a déjà un. Demandez au propriétaire de libérer une place ou de changer d’offre.",
+    "other": "Cette présentation relève de l’offre {plan}, qui permet {count} collaborateurs en plus du propriétaire, et elle les a déjà tous. Demandez au propriétaire de libérer une place ou de changer d’offre."
+  },
   "guest_expired": "Cette session invité est terminée.",
   "guest_forbidden": "Créez un compte gratuit pour utiliser cette fonction.",
   "view_only": "Vous pouvez voir cette présentation, mais pas la modifier.",

@@ -117,6 +117,10 @@ export default function EditorsModal({ presentationId, access, onChange, onClose
           ))}
         </ul>
         {owner && access.people.length === 1 && <p style={muted}>{t('dialogs.editors.noOneElse')}</p>}
+        {/* Its plan allows no more editors: the invite link takes no one new */}
+        {owner && Number.isInteger(access.collaborators?.limit) && access.people.filter(p => p.role !== 'owner').length >= access.collaborators.limit && (
+          <p className="editors-full" style={{ ...muted, color: 'var(--text-secondary)' }}>{t('dialogs.editors.full', { count: access.collaborators.limit, plan: access.collaborators.plan })}</p>
+        )}
 
         {!owner && !throughTeam && (
           <button className="btn btn-danger" disabled={busy} style={{ justifyContent: 'center' }}

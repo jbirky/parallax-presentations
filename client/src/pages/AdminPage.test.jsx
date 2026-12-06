@@ -192,6 +192,9 @@ describe('plan editor', () => {
     expect(toPlanForm({ ...pro, maxTranslations: null })).toMatchObject({ maxTranslations: '' })
     expect(fromPlanForm({ ...form, maxTranslations: '3' })).toMatchObject({ maxTranslations: 3 })
     expect(fromPlanForm({ ...form, maxTranslations: '' })).toMatchObject({ maxTranslations: null })
+    expect(toPlanForm({ ...free, maxCollaborators: 1 })).toMatchObject({ maxCollaborators: '1' })
+    expect(fromPlanForm({ ...form, maxCollaborators: '' })).toMatchObject({ maxCollaborators: null })
+    expect(fromPlanForm({ ...form, maxCollaborators: '4' })).toMatchObject({ maxCollaborators: 4 })
     expect(planEditEffects({ ...free, maxTranslations: null }, { ...free, maxTranslations: 1 }, 2).join(' ')).toMatch(/more than 1 language keep them/)
   })
 

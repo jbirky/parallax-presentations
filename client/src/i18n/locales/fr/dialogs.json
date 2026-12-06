@@ -66,6 +66,10 @@
     "remove": "Retirer {name}",
     "removeConfirm": "Retirer {name} ? Cette personne ne pourra plus ouvrir cette présentation.",
     "noOneElse": "Personne d’autre ne modifie encore cette présentation.",
+    "full": {
+      "one": "L’offre {plan} permet {count} collaborateur en plus de vous, et cette présentation en a déjà un. Retirez-le pour inviter quelqu’un d’autre, ou changez d’offre.",
+      "other": "L’offre {plan} permet {count} collaborateurs en plus de vous, et cette présentation les a tous. Retirez-en un pour inviter quelqu’un d’autre, ou changez d’offre."
+    },
     "leaveConfirm": "Quitter cette présentation ? Vous ne pourrez plus l’ouvrir, sauf si le propriétaire vous invite à nouveau.",
     "leave": "Quitter la présentation"
   },

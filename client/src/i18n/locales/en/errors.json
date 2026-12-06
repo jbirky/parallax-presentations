@@ -16,6 +16,10 @@
     "one": "The {plan} plan holds {count} presentation. Delete one to make another.",
     "other": "The {plan} plan holds {count} presentations. Delete one to make another."
   },
+  "collaborator_limit": {
+    "one": "This presentation is on the {plan} plan, which allows {count} editor besides its owner, and it has one already. Ask its owner to make room or upgrade.",
+    "other": "This presentation is on the {plan} plan, which allows {count} editors besides its owner, and it has them all already. Ask its owner to make room or upgrade."
+  },
   "guest_expired": "This guest session has ended.",
   "guest_forbidden": "Create a free account to use this feature.",
   "view_only": "You can view this presentation but not change it.",

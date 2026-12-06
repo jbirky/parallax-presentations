@@ -17,12 +17,13 @@ const UPLOAD_CAP_BYTES = 500 * MB // multer's limit in index.js
 const INTERVALS = ['month', 'year']
 
 // maxTranslations: how many languages each presentation can be translated
-// into; none (no limit) when left out
+// into; maxCollaborators: how many people besides its owner can edit each
+// presentation; none (no limit) when left out
 const BUILT_IN = [
-  { id: 'free', name: 'Free', storageBytes: 100 * MB, maxPresentations: 3, maxFileBytes: null, stripePriceId: null, priceLabel: 'Free', public: true, sortOrder: 0, liveDatasets: 1, minRefresh: 'daily', perSeat: false, minSeats: null, maxTranslations: 1 },
+  { id: 'free', name: 'Free', storageBytes: 100 * MB, maxPresentations: 3, maxFileBytes: null, stripePriceId: null, priceLabel: 'Free', public: true, sortOrder: 0, liveDatasets: 1, minRefresh: 'daily', perSeat: false, minSeats: null, maxTranslations: 1, maxCollaborators: 1 },
   { id: 'pro', name: 'Pro', storageBytes: 5 * GB, maxPresentations: Infinity, maxFileBytes: null, stripePriceId: 'price_1TVnpZF9LOeD1Xd0coGVd0fI', priceLabel: '$5/mo', public: true, sortOrder: 1, liveDatasets: 25, minRefresh: 'hourly', perSeat: false, minSeats: null },
   { id: 'team', name: 'Team', storageBytes: 25 * GB, maxPresentations: Infinity, maxFileBytes: null, stripePriceId: null, priceLabel: null, public: false, sortOrder: 2, liveDatasets: 100, minRefresh: 'hourly', perSeat: true, minSeats: 3 },
-  { id: 'guest', name: 'Guest', storageBytes: 25 * MB, maxPresentations: 1, maxFileBytes: 10 * MB, stripePriceId: null, priceLabel: null, public: false, sortOrder: 3, liveDatasets: 0, minRefresh: 'weekly', perSeat: false, minSeats: null, maxTranslations: 1 },
+  { id: 'guest', name: 'Guest', storageBytes: 25 * MB, maxPresentations: 1, maxFileBytes: 10 * MB, stripePriceId: null, priceLabel: null, public: false, sortOrder: 3, liveDatasets: 0, minRefresh: 'weekly', perSeat: false, minSeats: null, maxTranslations: 1, maxCollaborators: 1 },
 ].map(p => withPrices(p, []))
 
 // The plan with its prices: [{ priceId, interval, amountCents, currency }],
@@ -69,6 +70,9 @@ function fromRow(r) {
     // (services/translation-limit.js), null for no limit; before migration
     // 054, the built-in plan's
     maxTranslations: r.max_translations !== undefined ? r.max_translations : BUILT_IN.find(p => p.id === r.id)?.maxTranslations ?? null,
+    // How many people besides its owner can edit each presentation, null for
+    // no limit; before migration 055, the built-in plan's
+    maxCollaborators: r.max_collaborators !== undefined ? r.max_collaborators : BUILT_IN.find(p => p.id === r.id)?.maxCollaborators ?? null,
   }
 }
 
@@ -184,6 +188,7 @@ function validatePlan(id, input) {
     perSeat: input.perSeat === undefined ? current?.perSeat ?? false : !!input.perSeat,
     minSeats: input.minSeats === undefined ? current?.minSeats ?? null : optionalInt(input.minSeats, 'Fewest seats', 1, 1000),
     maxTranslations: input.maxTranslations === undefined ? current?.maxTranslations ?? null : optionalInt(input.maxTranslations, 'Translations', 0, 1000),
+    maxCollaborators: input.maxCollaborators === undefined ? current?.maxCollaborators ?? null : optionalInt(input.maxCollaborators, 'Collaborators', 0, 10000),
   }
 }
 
@@ -204,10 +209,10 @@ async function createPlan(storage, input) {
   try {
     await storage.query(
       `INSERT INTO plans (id, name, storage_bytes, max_presentations, expiration_days, max_file_bytes, stripe_price_id, price_label, public, sort_order,
-                          live_datasets, min_refresh, per_seat, min_seats, max_translations)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)`,
+                          live_datasets, min_refresh, per_seat, min_seats, max_translations, max_collaborators)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)`,
       [id, p.name, p.storageBytes, p.maxPresentations, null, p.maxFileBytes, p.stripePriceId, p.priceLabel, p.public, p.sortOrder,
-        p.liveDatasets, p.minRefresh, p.perSeat, p.minSeats, p.maxTranslations]
+        p.liveDatasets, p.minRefresh, p.perSeat, p.minSeats, p.maxTranslations, p.maxCollaborators]
     )
   } catch (err) { throw friendlyWriteError(err) }
   await loadPlans(storage)
@@ -224,10 +229,10 @@ async function updatePlan(storage, id, input) {
     ({ rowCount } = await storage.query(`
       UPDATE plans SET name = $2, storage_bytes = $3, max_presentations = $4, expiration_days = NULL,
              max_file_bytes = $5, stripe_price_id = $6, price_label = $7, public = $8, sort_order = $9,
-             live_datasets = $10, min_refresh = $11, per_seat = $12, min_seats = $13, max_translations = $14, updated_at = NOW()
+             live_datasets = $10, min_refresh = $11, per_seat = $12, min_seats = $13, max_translations = $14, max_collaborators = $15, updated_at = NOW()
        WHERE id = $1`,
       [id, p.name, p.storageBytes, p.maxPresentations, p.maxFileBytes, p.stripePriceId, p.priceLabel, p.public, p.sortOrder,
-        p.liveDatasets, p.minRefresh, p.perSeat, p.minSeats, p.maxTranslations]
+        p.liveDatasets, p.minRefresh, p.perSeat, p.minSeats, p.maxTranslations, p.maxCollaborators]
     ))
   } catch (err) { throw friendlyWriteError(err) }
   if (!rowCount) throw new PlanError('No such plan.', 404)

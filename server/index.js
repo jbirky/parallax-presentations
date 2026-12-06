@@ -3056,6 +3056,8 @@ app.get('/api/presentations/:id/collaborators', requireValidId(), deckAccess(), 
       // How many languages it can be translated into on its plan, or null
       // for no limit (services/translation-limit.js)
       translations: { limit: translationLimit(req.deck.ownerPlan), plan: planFor(req.deck.ownerPlan).name },
+      // How many people besides its owner can join it as editors, or null
+      collaborators: { limit: collaboration.collaboratorLimit(req.deck.ownerPlan), plan: planFor(req.deck.ownerPlan).name },
       // Days of Pro its owner gets for each newcomer who joins through the
       // invite link (services/invite-rewards.js); 0 when there's no reward
       inviteRewardDays: req.deck.ownerId === req.userId && !req.deck.teamId ? inviteRewards.rewardDays() : 0,
@@ -3119,6 +3121,14 @@ app.post('/api/invites/:token/accept', requireValidId('token'), async (req, res)
   try {
     const joined = await collaboration.acceptInvite(storage, req.params.token, req.userId)
     if (!joined) return res.status(404).json({ error: 'This invite link has been turned off or replaced.' })
+    // Its plan allows no more editors (services/collaboration.js)
+    if (joined.full) {
+      const { limit, plan } = joined.full
+      return res.status(403).json({
+        error: 'collaborator_limit', code: 'collaborator_limit', vars: { plan, count: limit },
+        message: `This presentation is on the ${plan} plan, which allows ${limit} editor${limit === 1 ? '' : 's'} besides its owner, and it has ${limit === 1 ? 'one' : 'them all'}. Ask its owner to remove someone or upgrade.`,
+      })
+    }
     const { added, ...rest } = joined
     // Someone new to Parallax, brought in by the link, earns its owner Pro
     if (added && !req.isGuest) {

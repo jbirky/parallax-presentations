@@ -188,7 +188,7 @@ function PlanPicker({ user, plans, onChanged }) {
 
 const EMPTY_PLAN = {
   id: '', name: '', storageBytes: GB, maxPresentations: null, maxFileBytes: null,
-  stripePriceId: null, priceLabel: null, public: false, sortOrder: 10, liveDatasets: 0, minRefresh: 'daily', maxTranslations: null,
+  stripePriceId: null, priceLabel: null, public: false, sortOrder: 10, liveDatasets: 0, minRefresh: 'daily', maxTranslations: null, maxCollaborators: null,
 }
 
 // A plan as form fields: sizes in MB or GB, blanks for no limit
@@ -210,6 +210,7 @@ export function toPlanForm(plan) {
     perSeat: !!plan.perSeat,
     minSeats: plan.minSeats == null ? '' : String(plan.minSeats),
     maxTranslations: plan.maxTranslations == null ? '' : String(plan.maxTranslations),
+    maxCollaborators: plan.maxCollaborators == null ? '' : String(plan.maxCollaborators),
   }
 }
 
@@ -231,6 +232,7 @@ export function fromPlanForm(form) {
     perSeat: !!form.perSeat,
     minSeats: form.perSeat && String(form.minSeats ?? '').trim() !== '' ? Number(form.minSeats) : null,
     maxTranslations: String(form.maxTranslations ?? '').trim() === '' ? null : Number(form.maxTranslations),
+    maxCollaborators: String(form.maxCollaborators ?? '').trim() === '' ? null : Number(form.maxCollaborators),
   }
 }
 
@@ -242,6 +244,9 @@ export function planEditEffects(old, next, accounts) {
   }
   if (accounts && next.maxPresentations != null && (old.maxPresentations == null || next.maxPresentations < old.maxPresentations)) {
     effects.push(`Accounts on it with more than ${next.maxPresentations} presentations can’t make more, and can edit only their ${next.maxPresentations} newest; older ones become read-only.`)
+  }
+  if (accounts && next.maxCollaborators != null && (old.maxCollaborators == null || next.maxCollaborators < old.maxCollaborators)) {
+    effects.push(`Presentations on it with more than ${next.maxCollaborators} editor${next.maxCollaborators === 1 ? '' : 's'} keep them, but can’t take another.`)
   }
   if (accounts && next.maxTranslations != null && (old.maxTranslations == null || next.maxTranslations < old.maxTranslations)) {
     effects.push(`Presentations on it translated into more than ${next.maxTranslations} language${next.maxTranslations === 1 ? '' : 's'} keep them, but can’t add another.`)
@@ -316,6 +321,9 @@ function PlanForm({ plan, isNew, accounts, onDone }) {
         </Field>
         <Field label="Live datasets" hint="fetched from a URL or TAP query">
           <input style={fieldInput} type="number" min="0" step="1" value={form.liveDatasets} onChange={set('liveDatasets')} />
+        </Field>
+        <Field label="Collaborators" hint="editors per presentation besides its owner. Blank: unlimited">
+          <input style={fieldInput} type="number" min="0" max="10000" step="1" value={form.maxCollaborators} onChange={set('maxCollaborators')} />
         </Field>
         <Field label="Translations" hint="languages per presentation. Blank: unlimited">
           <input style={fieldInput} type="number" min="0" max="1000" step="1" value={form.maxTranslations} onChange={set('maxTranslations')} />
@@ -452,6 +460,7 @@ function PlanCard({ plan, accounts, onChanged }) {
         <>
           <div style={{ fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.6 }}>
             {planSummary(plan).map(line => <div key={line}>{line}</div>)}
+            <div>{plan.maxCollaborators == null ? 'Unlimited collaborators' : `${plan.maxCollaborators} collaborator${plan.maxCollaborators === 1 ? '' : 's'} per presentation`}</div>
             <div>{plan.maxTranslations == null ? 'Unlimited translations' : `Translations into ${plan.maxTranslations} language${plan.maxTranslations === 1 ? '' : 's'} per presentation`}</div>
           </div>
           {plan.perSeat && <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Sold to teams by the seat{plan.minSeats > 1 ? `, at least ${plan.minSeats}` : ''}</div>}

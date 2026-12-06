@@ -64,6 +64,10 @@
     "remove": "{name} verwijderen",
     "removeConfirm": "{name} verwijderen? Die kan deze presentatie dan niet meer openen.",
     "noOneElse": "Nog niemand anders bewerkt deze presentatie.",
+    "full": {
+      "one": "Het {plan}-abonnement staat naast jou {count} medewerker toe, en deze presentatie heeft er een. Verwijder die om iemand anders uit te nodigen, of stap over.",
+      "other": "Het {plan}-abonnement staat naast jou {count} medewerkers toe, en deze presentatie heeft ze allemaal. Verwijder er een om iemand anders uit te nodigen, of stap over."
+    },
     "leaveConfirm": "Deze presentatie verlaten? Je kunt hem dan niet meer openen, tenzij de eigenaar je opnieuw uitnodigt.",
     "leave": "Presentatie verlaten"
   },
