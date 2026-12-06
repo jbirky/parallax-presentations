@@ -66,7 +66,7 @@ We use these services to run Parallax. Each gets only what its job needs.
 | Google and GitHub | Signing in, if you choose one of them | Your email address, name and picture, which they send us when you sign in |
 | Stripe | Payments, once paid plans start | Billing details |
 | Resend | Email the site sends, such as sign-in codes and team invitations, and news email if you said yes | The recipient's address and the message; for news email, your address and name in its contact list, deleted with your account |
-| Google Fonts | The fonts on the site's own pages | Your IP address and browser, when a page loads its fonts |
+| Google Fonts | Fonts in the site, the editor and presentations, including shared links, the presenting view and HTML exports | Your IP address and browser, when a page or a presentation loads its fonts, also for people who view a shared presentation without an account |
 
 When you translate a presentation with DeepL or Google Translate under your own key, the texts you translate are sent to that service under your account with it, and its own terms apply. Nothing is sent to either unless you add a key and press its button.
 
