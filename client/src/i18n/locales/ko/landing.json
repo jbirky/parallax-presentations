@@ -402,7 +402,7 @@
       ]
     },
     "figures": {
-      "name": "matplotlib 그림",
+      "name": "레이어로 보는 그림",
       "short": "내 플롯을 레이어별로",
       "title": "matplotlib 그림을 레이어별로",
       "lede": "matplotlib에서 PDF나 SVG로 저장한 그림을 슬라이드에 끌어다 놓으세요. 마우스 오른쪽 버튼으로 클릭하고 그림 레이어 편집…을 선택하면 Parallax가 모든 패널에서 각 계열과 오차 막대, 범례 항목을 찾아 주며, 각각이 나타날 단계를 고를 수 있습니다. 그림은 matplotlib이 그린 그대로 유지되거나, 데이터를 담은 Parallax 그래프로 바뀝니다.",

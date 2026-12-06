@@ -402,7 +402,7 @@
       ]
     },
     "figures": {
-      "name": "matplotlib-figuren",
+      "name": "Figuren in lagen",
       "short": "Je plots, laag voor laag",
       "title": "Je matplotlib-figuren, laag voor laag",
       "lede": "Zet een figuur die je vanuit matplotlib als PDF of SVG hebt opgeslagen op een dia. Klik er met de rechtermuisknop op en kies Lagen van figuur bewerken…: Parallax vindt elke reeks, de foutbalken en het legenda-item ervan, in elk paneel, en jij kiest bij welke stap elk ervan verschijnt. De figuur blijft precies zoals matplotlib hem tekende, of wordt een Parallax-grafiek van de gegevens.",

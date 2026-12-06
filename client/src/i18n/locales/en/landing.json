@@ -401,7 +401,7 @@
       ]
     },
     "figures": {
-      "name": "matplotlib figures",
+      "name": "Layered figures",
       "short": "Your plots, a layer at a time",
       "title": "Your matplotlib figures, a layer at a time",
       "lede": "Drop a figure you saved from matplotlib, as a PDF or an SVG, on a slide. Right-click it and choose Edit figure layers…: Parallax finds each series, its error bars and its legend entry, in every panel, and you choose the step each one comes in at. The figure stays exactly as matplotlib drew it, or becomes a Parallax graph of its data.",

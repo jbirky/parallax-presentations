@@ -405,7 +405,7 @@
       ]
     },
     "figures": {
-      "name": "Figuras de matplotlib",
+      "name": "Figuras por capas",
       "short": "Tus gráficas, capa por capa",
       "title": "Tus figuras de matplotlib, capa por capa",
       "lede": "Suelta en una diapositiva una figura que guardaste desde matplotlib, en PDF o SVG. Haz clic derecho y elige Editar capas de la figura…: Parallax encuentra cada serie, sus barras de error y su entrada en la leyenda, en cada panel, y tú eliges en qué paso aparece cada una. La figura queda tal como la dibujó matplotlib, o se convierte en una gráfica de Parallax con sus datos.",

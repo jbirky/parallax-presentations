@@ -405,7 +405,7 @@
       ]
     },
     "figures": {
-      "name": "matplotlib-Abbildungen",
+      "name": "Abbildungen in Ebenen",
       "short": "Deine Plots, Ebene für Ebene",
       "title": "Deine matplotlib-Abbildungen, Ebene für Ebene",
       "lede": "Zieh eine Abbildung, die du aus matplotlib als PDF oder SVG gespeichert hast, auf eine Folie. Klicke sie mit der rechten Maustaste an und wähle Abbildungsebenen bearbeiten…: Parallax findet jede Datenreihe, ihre Fehlerbalken und ihren Legendeneintrag, in jedem Panel, und du wählst, in welchem Schritt jede erscheint. Die Abbildung bleibt genau so, wie matplotlib sie gezeichnet hat, oder wird zu einem Parallax-Graphen ihrer Daten.",

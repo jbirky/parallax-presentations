@@ -405,7 +405,7 @@
       ]
     },
     "figures": {
-      "name": "Figures matplotlib",
+      "name": "Figures en couches",
       "short": "Vos graphiques, couche par couche",
       "title": "Vos figures matplotlib, couche par couche",
       "lede": "Déposez sur une diapositive une figure enregistrée depuis matplotlib, en PDF ou en SVG. Faites un clic droit et choisissez Modifier les calques de la figure… : Parallax repère chaque série, ses barres d’erreur et son entrée de légende, dans chaque panneau, et vous choisissez à quelle étape chacune apparaît. La figure reste exactement telle que matplotlib l’a dessinée, ou devient un graphique Parallax de ses données.",

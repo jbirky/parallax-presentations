@@ -405,7 +405,7 @@
       ]
     },
     "figures": {
-      "name": "matplotlib 图形",
+      "name": "分层图形",
       "short": "你的图表，一层一层呈现",
       "title": "你的 matplotlib 图形，一层一层呈现",
       "lede": "把用 matplotlib 保存的 PDF 或 SVG 图形拖到幻灯片上。右键点击并选择“编辑图形图层…”：Parallax 会找出每个面板中的每条数据序列、误差棒和图例条目，由你决定每一项在第几步出现。图形可以完全保持 matplotlib 绘制的样子，也可以变成基于其数据的 Parallax 图表。",

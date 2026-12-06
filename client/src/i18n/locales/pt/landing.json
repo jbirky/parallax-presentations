@@ -405,7 +405,7 @@
       ]
     },
     "figures": {
-      "name": "Figuras do matplotlib",
+      "name": "Figuras em camadas",
       "short": "Seus gráficos, uma camada por vez",
       "title": "Suas figuras do matplotlib, uma camada por vez",
       "lede": "Solte em um slide uma figura salva do matplotlib, em PDF ou SVG. Clique com o botão direito e escolha Editar camadas da figura…: o Parallax encontra cada série, suas barras de erro e sua entrada na legenda, em todos os painéis, e você escolhe em que etapa cada uma aparece. A figura fica exatamente como o matplotlib a desenhou, ou vira um gráfico do Parallax com os dados dela.",

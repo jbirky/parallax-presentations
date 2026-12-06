@@ -376,7 +376,7 @@ describe('what sets Parallax apart', () => {
 
   it('shows a matplotlib figure brought in a layer at a time', async () => {
     await mount()
-    await act(async () => tabs().find(t => t.textContent.startsWith('matplotlib figures')).click())
+    await act(async () => tabs().find(t => t.textContent.startsWith('Layered figures')).click())
     expect(showcaseDecks()).toEqual(['/examples/showcase-figure/deck'])
     expect(el.querySelector('.lp-feature').textContent).toContain('Edit figure layers…')
     expect(el.querySelector('.lp-feature').textContent).toContain("fig.savefig('decay.svg')")
