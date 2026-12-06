@@ -431,7 +431,7 @@
       ]
     },
     "code": {
-      "name": "Dein eigener Code",
+      "name": "Interaktive Einbettungen",
       "short": "Einbetten mit HTML und JavaScript",
       "title": "Was du programmieren kannst, kann auf eine Folie",
       "lede": "Füge HTML, JavaScript oder einen p5.js-Sketch in eine Folie ein, und er läuft dort, im Editor und beim Präsentieren, abgeschottet vom Rest der Seite. Dein Code kann die Datensätze der Präsentation mit <code>parallax.datasets.query()</code> lesen.",

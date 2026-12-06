@@ -16,14 +16,14 @@ import { TRANSLATE_LANGS } from '../../examples/translateWords'
 
 // Their names and short lines: landing.showcase.<key>.name and .short
 export const FEATURES = [
-  { key: 'data' },
-  { key: 'cite' },
-  { key: 'figures', isNew: true },
   { key: 'code' },
-  { key: 'plugins' },
-  { key: 'git' },
-  { key: 'translate', isNew: true },
+  { key: 'data' },
+  { key: 'figures', isNew: true },
   { key: 'ai', isNew: true },
+  { key: 'git' },
+  { key: 'plugins' },
+  { key: 'cite' },
+  { key: 'translate', isNew: true },
 ]
 
 const EXOPLANET_QUERY = `select pl_name, pl_orbper, pl_bmasse,

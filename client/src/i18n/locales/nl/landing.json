@@ -428,7 +428,7 @@
       ]
     },
     "code": {
-      "name": "Je eigen code",
+      "name": "Interactieve inbeddingen",
       "short": "Insluiten met HTML en JavaScript",
       "title": "Als je het kunt programmeren, kan het op een dia",
       "lede": "Plak HTML, JavaScript of een p5.js-sketch op een dia en het draait daar, in de editor en tijdens het presenteren, afgeschermd van de rest van de pagina. Je code kan de datasets van de presentatie lezen met <code>parallax.datasets.query()</code>.",

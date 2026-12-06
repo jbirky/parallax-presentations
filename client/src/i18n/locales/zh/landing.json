@@ -431,7 +431,7 @@
       ]
     },
     "code": {
-      "name": "你自己的代码",
+      "name": "交互式嵌入",
       "short": "用 HTML 和 JavaScript 嵌入",
       "title": "只要能写成代码，就能放上幻灯片",
       "lede": "把 HTML、JavaScript 或 p5.js 草图粘贴到幻灯片上，它就会在那里运行，无论是在编辑器中还是演示时，并与页面的其余部分隔离。你的代码可以通过 <code>parallax.datasets.query()</code> 读取演示文稿的数据集。",

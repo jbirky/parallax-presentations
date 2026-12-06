@@ -427,7 +427,7 @@
       ]
     },
     "code": {
-      "name": "Your own code",
+      "name": "Interactive embeds",
       "short": "Embed with HTML and JavaScript",
       "title": "If you can code it, it can go on a slide",
       "lede": "Paste HTML, JavaScript or a p5.js sketch onto a slide and it runs there, in the editor and when you present, kept apart from the rest of the page. Your code can read the deck’s datasets with <code>parallax.datasets.query()</code>.",

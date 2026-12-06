@@ -431,7 +431,7 @@
       ]
     },
     "code": {
-      "name": "Votre propre code",
+      "name": "Contenus interactifs",
       "short": "Intégrez avec HTML et JavaScript",
       "title": "Si vous pouvez le programmer, il a sa place sur une diapositive",
       "lede": "Collez du HTML, du JavaScript ou un sketch p5.js sur une diapositive : il s’y exécute, dans l’éditeur comme en présentation, isolé du reste de la page. Votre code peut lire les jeux de données de la présentation avec <code>parallax.datasets.query()</code>.",

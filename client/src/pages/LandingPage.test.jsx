@@ -338,8 +338,8 @@ describe('what sets Parallax apart', () => {
     await mount()
     // The hero has no feature chips; the showcase's tabs open each one
     expect(el.querySelector('.lp-hero .lp-chips')).toBeNull()
-    expect(selected()).toMatch(/^Live data/)
-    expect(showcaseDecks()).toEqual(['/examples/exoplanets/deck'])
+    expect(selected()).toMatch(/^Interactive embeds/)
+    expect(showcaseDecks()).toEqual(['/examples/showcase-code/deck'])
     await act(async () => tabs().find(t => t.textContent.startsWith('BibTeX citations')).click())
     expect(track).toHaveBeenLastCalledWith('feature', { feature: 'cite' })
     expect(selected()).toMatch(/^BibTeX citations/)
@@ -351,15 +351,19 @@ describe('what sets Parallax apart', () => {
 
   it('moves between features with the arrow keys', async () => {
     await mount()
+    expect(tabs().map(t => t.querySelector('b').firstChild.textContent)).toEqual(['Interactive embeds', 'Live data', 'Layered figures', 'AI collaborators', 'GitHub', 'Plugins', 'BibTeX citations', 'Translations'])
     await act(async () => tabs()[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })))
-    expect(selected()).toMatch(/^BibTeX citations/)
-    await act(async () => tabs()[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true })))
+    expect(selected()).toMatch(/^Live data/)
+    await act(async () => tabs()[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })))
+    await act(async () => tabs()[2].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })))
     expect(selected()).toMatch(/^AI collaborators/)
     // The JSXGraph plot an AI made, live
     expect(showcaseDecks()).toEqual(['/examples/showcase-ai/deck'])
     expect(el.querySelector('.lp-chat').textContent).toContain('JSXGraph')
+    await act(async () => tabs()[3].dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true })))
+    expect(selected()).toMatch(/^Translations/)
     await act(async () => tabs().at(-1).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })))
-    expect(selected()).toMatch(/^Live data/)
+    expect(selected()).toMatch(/^Interactive embeds/)
   })
 
   it('shows one slide in six languages, switched from over the deck', async () => {
