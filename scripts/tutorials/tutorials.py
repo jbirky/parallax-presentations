@@ -1372,6 +1372,74 @@ def translations(s):
     s.page = page
 
 
+# ── The landing page's Work collaboratively tab ───────────────────────────
+
+DESIGN_TALK = 'Mill Creek footbridge'
+
+
+def design_deck():
+    """A team's engineering design review, in the Parti theme."""
+    def text(el_id, html, x, y, w, h, **more):
+        return {'id': el_id, 'type': 'text', 'x': x, 'y': y, 'width': w, 'height': h, 'zIndex': 1, 'content': html, **more}
+
+    def title(i, words):
+        return text(f'title{i}', f'<h2>{words}</h2>', 40, 28, 880, 96, placeholder='title', sizeMode='shrink')
+
+    def slide(i, *elements, layout='title-content'):
+        return {'id': f's{i}', 'layout': layout, 'notes': '', 'elements': list(elements)}
+
+    specs = {'id': 'specs', 'type': 'table', 'x': 500, 'y': 150, 'width': 420, 'height': 300, 'zIndex': 2, 'headerRow': True,
+             'fontSize': 20, 'cellPadding': 10, 'data': [
+                 ['', 'Target', 'Ours'],
+                 ['Span', '24 m', '24 m'],
+                 ['Live load', '4 kPa', '5 kPa'],
+                 ['Midspan deflection', '< 40 mm', '31 mm'],
+                 ['First mode', '> 3 Hz', '3.8 Hz'],
+                 ['Steel', '< 20 t', '17.6 t'],
+             ]}
+    return {
+        'title': DESIGN_TALK, 'theme': 'parti', 'transition': 'slide', 'slideWidth': 960, 'slideHeight': 540,
+        'slides': [
+            slide(1, text('title1', '<h1>Mill Creek footbridge</h1>', 60, 170, 840, 120, placeholder='title', sizeMode='shrink'),
+                  text('sub1', '<p>Capstone design review · Team 4</p>', 60, 300, 840, 60, placeholder='subtitle', sizeMode='shrink'),
+                  layout='title'),
+            slide(2, title(2, 'Our team’s design'),
+                  text('body2', '<ul><li>A Warren truss of steel tubes, 24 m between the abutments</li>'
+                                '<li>Bolted gusset plates, so it goes up in three pieces</li>'
+                                '<li>A timber deck on steel cross beams</li></ul>', 40, 150, 430, 330, placeholder='body'),
+                  specs),
+            slide(3, title(3, 'Load testing the scale model'),
+                  text('body3', '<p>A 1:10 model under sandbags, measured at midspan</p>', 40, 150, 880, 330, placeholder='body')),
+            slide(4, title(4, 'Cost and schedule'),
+                  text('body4', '<p>$182,000 and eleven weeks on site</p>', 40, 150, 880, 330, placeholder='body')),
+        ],
+    }
+
+
+def landing(s):
+    """Not a tutorial: the picture beside the landing page's Work collaboratively tab."""
+    page, h = s.page, s.h
+    deck_id = '8e4b2d17-3c6a-4f95-b0e1-6d2a9c7f4b58'
+    deck = {**design_deck(), 'id': deck_id, 'createdAt': '2026-11-20T14:00:00Z', 'updatedAt': '2026-11-20T15:05:00Z'}
+    h.decks[deck_id] = deck
+    h.extra[f'/api/presentations/{deck_id}/collaborators'] = {
+        'role': 'owner', 'you': ME['id'], 'people': [OWNER, SAM, MAYA], 'inviteToken': INVITE,
+        'teamId': None, 'teamRole': None, 'locked': False, 'lockedMessage': None}
+    h.extra[f'/api/presentations/{deck_id}/ai-links'] = {'links': []}
+    page.context.add_init_script("try { localStorage.setItem('tutorial-live', '1') } catch {}")
+    h.open_editor(page, deck_id)
+    page.wait_for_function('() => typeof window.__tutorialPeers === "function"')
+    page.evaluate('peers => window.__tutorialPeers(peers)', [
+        {'clientId': 101, 'state': {'user': SAM['id'], 'slide': 's2', 'selected': ['title2'], 'editing': None}},
+        {'clientId': 102, 'state': {'user': MAYA['id'], 'slide': 's2', 'selected': ['body2'], 'editing': 'body2'}},
+        {'clientId': 103, 'state': {'ai': {'link': 'link-claude', 'name': 'Claude'}, 'slide': 's3', 'selected': ['title3']}},
+    ])
+    go_slide(page, 2)
+    page.locator('body').click(position={'x': 1300, 'y': 160})
+    page.wait_for_timeout(800)
+    s.picture('collab', clip=(0, 0, 1190, 770))
+
+
 TUTORIALS = {
     'first-talk': first_talk,
     'citations': citations,
@@ -1381,4 +1449,6 @@ TUTORIALS = {
     'collaborators': collaborators,
     'plot-import': plot_import,
     'translations': translations,
+    # Not shown in the Tutorials tab: capture.py landing
+    'landing': landing,
 }

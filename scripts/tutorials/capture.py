@@ -54,6 +54,8 @@ import tutorials
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUT = ROOT / 'client' / 'public' / 'tutorials'
+# Pictures of the editor for the landing page, kept out of the tutorials' manifest
+LANDING = ROOT / 'client' / 'public' / 'landing'
 MANIFEST = ROOT / 'client' / 'src' / 'tutorials' / 'shots.json'
 LOCALES = ROOT / 'client' / 'src' / 'i18n' / 'locales'
 # Right to left, as LANGUAGES in client/src/i18n/index.jsx marks them
@@ -188,14 +190,19 @@ class Shooter:
         self.langs = list(langs)
         self.missed = []
 
-    def shot(self, name, clip=None, pins=(), pad=0, min_width=0):
+    def picture(self, name, clip=None):
+        """Saves the page (or clip) as client/public/landing/[<lang>/]<name>.webp, in each language asked
+        for, with no pins and no entry in the tutorials' manifest."""
+        self.shot(name, clip, landing=True)
+
+    def shot(self, name, clip=None, pins=(), pad=0, min_width=0, landing=False):
         """Saves the page (or the box round clip, padded) as <tutorial>/<name>.webp, with pins: [(id, target)],
         in each language asked for."""
         page = self.page
         page.wait_for_timeout(250)
         settle(page, 'en')
         if 'en' in self.langs:
-            self.take(name, clip, pins, pad, min_width, 'en')
+            self.take(name, clip, pins, pad, min_width, 'en', landing)
         others = [lang for lang in self.langs if lang != 'en']
         if not others:
             return
@@ -208,7 +215,7 @@ class Shooter:
         for lang in others:
             try:
                 set_language(page, lang)
-                self.take(name, held_clip, held_pins, pad, min_width, lang)
+                self.take(name, held_clip, held_pins, pad, min_width, lang, landing)
             except Exception as e:
                 self.miss(lang, name, e)
             finally:
@@ -221,7 +228,7 @@ class Shooter:
         self.missed.append((lang, f'{self.tutorial}/{name}', str(why).splitlines()[0][:160]))
         print(f'  {lang}/{self.tutorial}/{name}  not taken: {str(why).splitlines()[0][:160]}')
 
-    def take(self, name, clip, pins, pad, min_width, lang):
+    def take(self, name, clip, pins, pad, min_width, lang, landing=False):
         page = self.page
         vw, vh = page.viewport_size['width'], page.viewport_size['height']
         if clip is None:
@@ -238,9 +245,12 @@ class Shooter:
             w, h = min(w, vw - x), min(h, vh - y)
         x, y, w, h = round(x), round(y), round(w), round(h)
         png = page.screenshot(clip={'x': x, 'y': y, 'width': w, 'height': h}, animations='disabled', caret='hide')
-        out = out_dir(lang) / self.tutorial / f'{name}.webp'
+        out = (LANDING if lang == 'en' else LANDING / lang) / f'{name}.webp' if landing else out_dir(lang) / self.tutorial / f'{name}.webp'
         out.parent.mkdir(parents=True, exist_ok=True)
         Image.open(io.BytesIO(png)).convert('RGB').save(out, 'WEBP', quality=86, method=6)
+        if landing:
+            print(f'  {out.relative_to(ROOT)}  {w}x{h}  {out.stat().st_size // 1024} KB')
+            return
         placed = {}
         for pin_id, target in pins:
             px, py, pw, ph = box_of(page, target)

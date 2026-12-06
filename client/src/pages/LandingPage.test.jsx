@@ -351,28 +351,32 @@ describe('what sets Parallax apart', () => {
 
   it('moves between features with the arrow keys', async () => {
     await mount()
-    expect(tabs().map(t => t.querySelector('b').firstChild.textContent)).toEqual(['Interactive embeds', 'Live data', 'Layered figures', 'AI collaborators', 'Work collaboratively', 'Live links and polls', 'GitHub', 'Plugins', 'BibTeX citations', 'Translations'])
+    expect(tabs().map(t => t.querySelector('b').firstChild.textContent)).toEqual(['Interactive embeds', 'Live data', 'Layered figures', 'Work collaboratively', 'AI collaborators', 'Live links and polls', 'GitHub', 'Plugins', 'BibTeX citations', 'Translations'])
     await act(async () => tabs()[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })))
     expect(selected()).toMatch(/^Live data/)
     await act(async () => tabs()[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })))
     await act(async () => tabs()[2].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })))
+    expect(selected()).toMatch(/^Work collaboratively/)
+    await act(async () => tabs()[3].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })))
     expect(selected()).toMatch(/^AI collaborators/)
     // The JSXGraph plot an AI made, live
     expect(showcaseDecks()).toEqual(['/examples/showcase-ai/deck'])
     expect(el.querySelector('.lp-chat').textContent).toContain('JSXGraph')
-    await act(async () => tabs()[3].dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true })))
+    await act(async () => tabs()[4].dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true })))
     expect(selected()).toMatch(/^Translations/)
     await act(async () => tabs().at(-1).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })))
     expect(selected()).toMatch(/^Interactive embeds/)
   })
 
-  it('shows editing together and Live Present in screenshots from the tutorials', async () => {
+  it('shows editing together and Live Present in screenshots of the real editor', async () => {
     await mount()
     const open = async name => act(async () => tabs().find(t => t.textContent.startsWith(name)).click())
     const shots = () => [...el.querySelectorAll('.lp-feature .lp-proof-shot img')].map(i => i.getAttribute('src'))
     await open('Work collaboratively')
     expect(selected()).toMatch(/^Work collaboratively/)
-    expect(shots()).toEqual(['/tutorials/collaborators/together.webp'])
+    expect(shots()).toEqual(['/landing/collab.webp'])
+    // The terms beside it in the text's own color
+    expect(el.querySelector('.lp-feature .lp-facts-list.bright dt').textContent).toBe('Invite link')
     expect(el.querySelector('.lp-feature a[href="#tutorials/collaborators"]')).toBeTruthy()
     await open('Live links and polls')
     expect(shots()).toEqual(['/tutorials/live-polls/phones.webp', '/tutorials/live-polls/votes.webp'])

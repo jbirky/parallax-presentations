@@ -1354,6 +1354,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-facts-list dt { min-width: 92px; font: 600 11.5px/1.7 var(--lp-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--lp-faint); }
 .lp-facts-list dd { margin: 0; color: var(--lp-text); min-width: 0; overflow-wrap: anywhere; }
 .lp-facts-list dd.live { color: var(--lp-ok); }
+.lp-facts-list.bright dt { color: var(--lp-strong); }
 .lp-panel-links { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; font-size: 14px; }
 .lp-panel-links a { color: var(--lp-link); font-weight: 600; text-decoration: none; }
 .lp-panel-links a:hover { text-decoration: underline; }

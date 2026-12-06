@@ -12,7 +12,7 @@ import { track } from '../../utils/analytics'
 import SlideFrame from './SlideFrame'
 import GitGraph from './GitGraph'
 import { useShots } from './Tutorials'
-import { useT, Trans, activeLocale } from '../../i18n'
+import { useT, Trans, activeLocale, useI18n } from '../../i18n'
 import { TRANSLATE_LANGS } from '../../examples/translateWords'
 
 // Their names and short lines: landing.showcase.<key>.name and .short
@@ -20,8 +20,8 @@ export const FEATURES = [
   { key: 'code' },
   { key: 'data' },
   { key: 'figures', isNew: true },
+  { key: 'collab' },
   { key: 'ai', isNew: true },
-  { key: 'collab', isNew: true },
   { key: 'live', isNew: true },
   { key: 'git' },
   { key: 'plugins' },
@@ -185,17 +185,31 @@ function Code({ name, kind, children }) {
 // client/public/tutorials), in the language showing when it was taken in it
 function Shot({ slug, name, alt, caption }) {
   const shot = useShots()(slug, name)
+  return <Picture src={shot.src} w={shot.meta?.w} h={shot.meta?.h} alt={alt} caption={caption} />
+}
+
+// A picture of the editor taken for the landing page alone (capture.py
+// landing): client/public/landing/[<lang>/]<name>.webp, in every language
+const LANDING_LANGS = ['ar', 'de', 'es', 'fr', 'ja', 'ko', 'nl', 'pt', 'ru', 'zh']
+function LandingShot({ name, w, h, alt, caption }) {
+  const { locale: lang } = useI18n()
+  const src = LANDING_LANGS.includes(lang) ? `/landing/${lang}/${name}.webp` : `/landing/${name}.webp`
+  return <Picture src={src} w={w} h={h} alt={alt} caption={caption} />
+}
+
+function Picture({ src, w, h, alt, caption }) {
   return (
     <figure className="lp-proof-deck lp-proof-shot">
-      <img src={shot.src} width={shot.meta?.w} height={shot.meta?.h} alt={alt} loading="lazy" decoding="async" />
+      <img src={src} width={w} height={h} alt={alt} loading="lazy" decoding="async" />
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   )
 }
 
 // rows: [term, words] from the catalog; live: the places of rows that are live
-function Facts({ rows, live = [] }) {
-  return <dl className="lp-facts-list">{(Array.isArray(rows) ? rows : []).map(([k, v], i) => <div key={k}><dt>{k}</dt><dd className={live.includes(i) ? 'live' : undefined}>{v}</dd></div>)}</dl>
+// bright: the terms in the text's own color rather than faint
+function Facts({ rows, live = [], bright = false }) {
+  return <dl className={`lp-facts-list${bright ? ' bright' : ''}`}>{(Array.isArray(rows) ? rows : []).map(([k, v], i) => <div key={k}><dt>{k}</dt><dd className={live.includes(i) ? 'live' : undefined}>{v}</dd></div>)}</dl>
 }
 
 // links: [href, quiet] by place; words: their text, from the catalog
@@ -281,8 +295,8 @@ function Panel({ feature, guestEnabled }) {
       <h3>{k('title')}</h3>
       <p className="lp-lede">{k('lede')}</p>
       <div className="lp-proof">
-        <div className="lp-proof-side"><Facts rows={k('facts')} /></div>
-        <Shot slug="collaborators" name="together" alt={k('shotAlt')} caption={k('caption')} />
+        <div className="lp-proof-side"><Facts rows={k('facts')} bright /></div>
+        <LandingShot name="collab" w={1190} h={770} alt={k('shotAlt')} caption={k('caption')} />
       </div>
       <Links words={k('links')} links={[['#docs/tutorials/editing-with-others'], ['#tutorials/collaborators']]} />
     </>)
