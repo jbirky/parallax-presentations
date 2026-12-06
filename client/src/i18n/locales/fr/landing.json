@@ -321,7 +321,7 @@
     },
     "pro": {
       "name": "Pro",
-      "student": "Étudiants et enseignants : {price}/mois",
+      "student": "Étudiants et enseignants : <b>{price}</b>/mois",
       "items": [
         "Présentations illimitées",
         "10 Go de stockage",

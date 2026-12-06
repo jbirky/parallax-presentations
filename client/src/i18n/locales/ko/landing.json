@@ -318,7 +318,7 @@
     },
     "pro": {
       "name": "Pro",
-      "student": "학생 및 교육자: {price}/월",
+      "student": "학생 및 교육자: <b>{price}</b>/월",
       "items": [
         "프레젠테이션 무제한",
         "저장 공간 10 GB",

@@ -748,7 +748,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                       <span className="lp-price">{plan.price ? plan.price[billing] : t(`${k}.price`)}</span>
                       {plan.unit && <span className="lp-price-unit">{t(`landing.plans.${plan.unit}`)}</span>}
                     </div>
-                    {plan.student && <p className="lp-price-student">{t(`${k}.student`, { price: plan.student[billing] })}</p>}
+                    {plan.student && <p className="lp-price-student"><Trans k={`${k}.student`} vars={{ price: plan.student[billing] }} components={{ b: <strong /> }} /></p>}
                     <ul>{(Array.isArray(items) ? items : []).map((text, i) => (
                       <PlanItem key={text} text={text} id={`lp-plan-${plan.id}-${i}`} soon={plan.soonItems?.includes(i)} detail={Array.isArray(details) ? details[i] : null} />
                     ))}</ul>
