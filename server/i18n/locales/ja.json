@@ -294,6 +294,80 @@
           "other": "要素 {count} 個"
         }
       }
+    },
+    "plugins": {
+      "title": "プラグイン · Parallax",
+      "label": "プラグイン",
+      "heading": "Parallax のプラグイン",
+      "description": "Parallax のユーザーが作ったスライド要素です。プロット、シミュレーション、図など、それぞれ GitHub リポジトリから提供され、掲載前に審査されています。",
+      "search": "プラグインを検索",
+      "sortBy": "並べ替え",
+      "sort": {
+        "installs": "インストール数順",
+        "new": "新着順",
+        "updated": "最近の更新順"
+      },
+      "category": "カテゴリー",
+      "all": "すべて",
+      "none": "一致するプラグインはありません。",
+      "empty": "掲載されているプラグインはまだありません。",
+      "installs": {
+        "one": "1 インストール",
+        "other": "{count} インストール"
+      },
+      "categories": {
+        "math": "数学",
+        "physics": "物理学",
+        "chemistry": "化学",
+        "biology": "生物学",
+        "astronomy": "天文学",
+        "data": "データ",
+        "computer science": "情報科学",
+        "teaching": "教育",
+        "other": "その他"
+      },
+      "publish": {
+        "title": "自分のプラグインを作る",
+        "intro": "プラグインは、1 つのウェブページ（要素）と、それを説明するマニフェストを収めた公開 GitHub リポジトリです。<link>プラグインテンプレート</link>はコピーして使うためのもので、動作する例として振り子が入っており、ビルド、テスト、Parallax が適用するルールのチェックが付いています。",
+        "useTemplate": "テンプレートを使う",
+        "fork": "フォークする",
+        "copy": "<strong>テンプレートをコピーします。</strong>「テンプレートを使う」を選び、求められたら GitHub にログインして、新しいリポジトリにプラグインにちなんだ名前（例：<code>parallax-orbits</code>）を付けます。最初のプッシュで GitHub Action がリポジトリ名からプラグインの名前を付け、ID は <code>{pluginId}</code>、名前は Orbits になります。代わりにフォークする場合は「Fork」を選び、フォークでは Action が実行されないため、コピーで一度 <code>npm run setup</code> を実行してください。テンプレートを使うほうが簡単で、プラグインに独自の履歴ができます。",
+        "make": "<strong>自分用に作り変えます。</strong>リポジトリをクローンし、<code>src/</code> の振り子を自分の要素に置き換えます。必要なのは Node 18 以降だけです。",
+        "build": "プラグインのページを dist/ に書き出します",
+        "test": "例のテストと、dist/ が src/ と一致しているかの確認",
+        "check": "Parallax がインポート時に適用するルール",
+        "try": "Parallax の外で要素を試すには、ブラウザーで <code>dist/sandbox.html</code> を開きます。マニフェスト、ページ、そしてページがアクセスできる範囲については、<link>プラグインの書き方</link>ガイドで説明しています。",
+        "tag": "<strong>バージョンのタグを付けます。</strong><code>parallax-plugin.json</code> と <code>package.json</code> に同じバージョンを設定してコミットし、そのタグをプッシュします。",
+        "publish": "<strong>公開します。</strong>エディターで「プラグイン › プラグインを探す… › 公開」を開き、リポジトリのアドレスを貼り付けてタグを選びます。各バージョンは管理者が審査し、承認されるとここに掲載されます。以降のバージョンは自動的に見つかります。Parallax は毎晩、新しいバージョンタグを確認します。"
+      },
+      "page": {
+        "title": "{name} · Parallax プラグイン",
+        "allPlugins": "← すべてのプラグイン",
+        "version": "バージョン {version}",
+        "install": "Parallax にインストール",
+        "installNote": "インストールすると、その要素がエディターの「プラグイン」メニューに追加されます。",
+        "frameTitle": "{name}（ライブ）",
+        "hint": "新しいスライド上でライブ表示しています。設定は新しい要素の初期値です。",
+        "noReadme": "このプラグインには README がありません。",
+        "details": "詳細",
+        "versions": "バージョン",
+        "noSites": "ほかのサイトにはアクセスしません",
+        "facts": {
+          "version": "バージョン",
+          "updated": "更新日",
+          "listed": "掲載日",
+          "installs": "インストール数",
+          "license": "ライセンス",
+          "elements": "要素",
+          "reaches": "アクセス先",
+          "source": "ソース",
+          "homepage": "ホームページ"
+        }
+      }
+    },
+    "support": {
+      "title": "ヘルプとサポート · Parallax",
+      "description": "Parallax のドキュメントで答えを探す、問題を報告する、またはサポートにメールで問い合わせることができます。"
     }
   },
   "join": {

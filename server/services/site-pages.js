@@ -32,6 +32,9 @@ function landingLocale(path) {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 // A catalog's string as HTML, escaped but for its <kbd> tags
 const kbdOnly = s => esc(s).replace(/&lt;(\/?)kbd&gt;/g, '<$1kbd>')
+// A catalog's string as HTML, escaped but for its <strong>, <code> and <kbd>
+// tags, and its <link> as an <a> opened by `link` (attributes already escaped)
+const richText = (s, link = '<a>') => esc(s).replace(/&lt;(\/?)(strong|code|kbd)&gt;/g, '<$1$2>').replace(/&lt;link&gt;/g, link).replace(/&lt;\/link&gt;/g, '</a>')
 
 // What a frame around a deck page lets it do. The deck page is sandboxed
 // (DECK_PAGE_SANDBOX in index.js), so its origin is opaque, and a bare
@@ -620,4 +623,4 @@ function templatePage({ origin, template, facts, others, guestEnabled, analytics
   })
 }
 
-module.exports = { landingLocale, pageMeta, appHtml, robotsTxt, sitemapXml, examplePage, templatePage, sitePage, fitScript, esc, landingTabs, SIGN_IN, DESCRIPTION, TAGLINE, SOCIAL_IMAGE }
+module.exports = { richText, landingLocale, pageMeta, appHtml, robotsTxt, sitemapXml, examplePage, templatePage, sitePage, fitScript, esc, landingTabs, SIGN_IN, DESCRIPTION, TAGLINE, SOCIAL_IMAGE }

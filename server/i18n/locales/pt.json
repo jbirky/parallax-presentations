@@ -51,8 +51,8 @@
       "plugins": "Plugins",
       "tutorials": "Tutoriais",
       "install": "Instalar",
-      "docs": "Documentação",
-      "support": "Suporte",
+      "docs": "Docs",
+      "support": "Ajuda",
       "allExamples": "Todos os exemplos",
       "toDark": "Mudar para o tema escuro",
       "toLight": "Mudar para o tema claro",
@@ -294,6 +294,80 @@
           "other": "{count} elementos"
         }
       }
+    },
+    "plugins": {
+      "title": "Plugins · Parallax",
+      "label": "Plugins",
+      "heading": "Plugins para o Parallax",
+      "description": "Elementos de slide feitos por quem usa o Parallax: gráficos, simulações e diagramas, cada um vindo de um repositório no GitHub e revisado antes de entrar na lista.",
+      "search": "Pesquisar plugins",
+      "sortBy": "Ordenar por",
+      "sort": {
+        "installs": "Mais instalados",
+        "new": "Mais recentes",
+        "updated": "Atualizados recentemente"
+      },
+      "category": "Categoria",
+      "all": "Todas",
+      "none": "Nenhum plugin corresponde.",
+      "empty": "Ainda não há plugins na lista.",
+      "installs": {
+        "one": "1 instalação",
+        "other": "{count} instalações"
+      },
+      "categories": {
+        "math": "Matemática",
+        "physics": "Física",
+        "chemistry": "Química",
+        "biology": "Biologia",
+        "astronomy": "Astronomia",
+        "data": "Dados",
+        "computer science": "Ciência da computação",
+        "teaching": "Ensino",
+        "other": "Outros"
+      },
+      "publish": {
+        "title": "Crie seu próprio plugin",
+        "intro": "Um plugin é um repositório público no GitHub com uma página web, o elemento, e um manifesto que o descreve. O <link>modelo de plugin</link> está aí para ser copiado: tem um exemplo que funciona, um pêndulo, com build, testes e uma verificação das regras que o Parallax aplica.",
+        "useTemplate": "Usar o modelo",
+        "fork": "Fazer um fork",
+        "copy": "<strong>Copie o modelo.</strong> Escolha Usar o modelo, entre no GitHub se for pedido e dê ao novo repositório o nome do seu plugin, como <code>parallax-orbits</code>. No primeiro push, uma GitHub Action dá ao plugin o nome do repositório: o id dele passa a ser <code>{pluginId}</code>, e o nome, Orbits. Para fazer um fork em vez disso, escolha Fork e depois rode <code>npm run setup</code> uma vez na sua cópia, já que um fork não roda a Action. Usar o modelo é mais simples: seu plugin ganha um histórico próprio.",
+        "make": "<strong>Deixe do seu jeito.</strong> Clone seu repositório e troque o pêndulo em <code>src/</code> pelo seu próprio elemento. Só precisa do Node 18 ou mais recente:",
+        "build": "grava a página do plugin em dist/",
+        "test": "os testes do exemplo, e dist/ conferido com src/",
+        "check": "as regras que o Parallax aplica ao importar",
+        "try": "Para testar o elemento fora do Parallax, abra <code>dist/sandbox.html</code> em um navegador. O guia <link>Como escrever plugins</link> explica o manifesto, a página e o que ela pode acessar.",
+        "tag": "<strong>Marque uma versão.</strong> Defina a mesma versão em <code>parallax-plugin.json</code> e <code>package.json</code>, faça o commit e envie uma tag para ela:",
+        "publish": "<strong>Publique.</strong> No editor, abra Plugins › Explorar plugins… › Publicar, cole o endereço do seu repositório e escolha a tag. Um administrador revisa cada versão, e ela aparece aqui quando é aprovada. As versões seguintes são encontradas sozinhas: o Parallax procura novas tags de versão toda noite."
+      },
+      "page": {
+        "title": "{name} · plugins do Parallax",
+        "allPlugins": "← Todos os plugins",
+        "version": "Versão {version}",
+        "install": "Instalar no Parallax",
+        "installNote": "O elemento passa a ficar no menu Plugins do editor.",
+        "frameTitle": "{name}, ao vivo",
+        "hint": "Ao vivo em um slide novo, com as configurações com que um elemento novo começa.",
+        "noReadme": "Este plugin não tem README.",
+        "details": "Detalhes",
+        "versions": "Versões",
+        "noSites": "Nenhum outro site",
+        "facts": {
+          "version": "Versão",
+          "updated": "Atualizado",
+          "listed": "Na lista desde",
+          "installs": "Instalações",
+          "license": "Licença",
+          "elements": "Elementos",
+          "reaches": "Acessa",
+          "source": "Código-fonte",
+          "homepage": "Página inicial"
+        }
+      }
+    },
+    "support": {
+      "title": "Ajuda e suporte · Parallax",
+      "description": "Encontre respostas na documentação do Parallax, relate um problema ou mande um e-mail para o suporte."
     }
   },
   "join": {

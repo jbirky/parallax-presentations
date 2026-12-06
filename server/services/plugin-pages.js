@@ -9,7 +9,8 @@
 // have written: its raw HTML shows as text, links keep only web, mail and
 // in-page addresses, and images come only from GitHub's own hosts.
 
-const { sitePage, pageMeta, fitScript, esc, SOCIAL_IMAGE, landingTabs, SIGN_IN } = require('./site-pages')
+const { sitePage, pageMeta, fitScript, esc, richText, SOCIAL_IMAGE, landingTabs, SIGN_IN } = require('./site-pages')
+const { serverT } = require('../i18n')
 
 const CATEGORY_LABELS = {
   math: 'Math', physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology', astronomy: 'Astronomy',
@@ -20,10 +21,19 @@ const TEMPLATE_URL = 'https://github.com/jbirky/parallax-plugin-template'
 // Where a README's images may come from
 const IMAGE_HOSTS = ['raw.githubusercontent.com', 'github.com', 'user-images.githubusercontent.com', 'private-user-images.githubusercontent.com', 'camo.githubusercontent.com', 'avatars.githubusercontent.com']
 
-const formatDate = iso => (iso ? new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }) : '')
+// The pages' words in `lang` (site.plugins in server/i18n): plugins' own
+// names, descriptions and READMEs are their authors', as written
+const words = lang => {
+  const T = (key, vars) => serverT(lang, `site.plugins.${key}`, vars)
+  const count = n => Number(n || 0).toLocaleString(lang === 'en' ? 'en-US' : lang)
+  return {
+    T, count,
+    date: iso => (iso ? new Date(iso).toLocaleDateString(lang === 'en' ? 'en-US' : lang, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }) : ''),
+    installs: n => (Number(n) === 1 ? T('installs.one') : T('installs.other', { count: count(n) })),
+    category: c => (Object.prototype.hasOwnProperty.call(CATEGORY_LABELS, c) ? T(`categories.${c}`) : c),
+  }
+}
 const isoDate = iso => (iso ? new Date(iso).toISOString() : '')
-const count = n => Number(n || 0).toLocaleString('en-US')
-const installs = n => (Number(n) === 1 ? '1 install' : `${count(n)} installs`)
 const repoUrl = p => `https://github.com/${encodeURIComponent(p.repoOwner)}/${encodeURIComponent(p.repoName)}`
 const avatarUrl = owner => `https://github.com/${encodeURIComponent(owner)}.png?size=64`
 const pathUrl = file => String(file).split('/').map(encodeURIComponent).join('/')
@@ -156,70 +166,77 @@ const GALLERY_SCRIPT = `(function () {
         }
       })()`
 
-function galleryCard(p) {
+function galleryCard(p, w, q = '') {
   const m = p.manifest || {}
-  const search = [p.name, p.description, p.repoOwner, p.repoName, ...(m.keywords || []), ...(m.categories || []).map(c => CATEGORY_LABELS[c] || c)].join(' ').toLowerCase()
-  return `<a class="pcard" href="/plugins/${esc(p.slug)}" data-search="${esc(search)}" data-cats="${esc((m.categories || []).join(','))}" data-installs="${Number(p.installs) || 0}" data-new="${esc(isoDate(p.listedAt))}" data-updated="${esc(isoDate(p.updatedAt))}">
+  // Searchable by category in English and in the page's language
+  const search = [p.name, p.description, p.repoOwner, p.repoName, ...(m.keywords || []), ...(m.categories || []).flatMap(c => [CATEGORY_LABELS[c] || c, w.category(c)])].join(' ').toLowerCase()
+  return `<a class="pcard" href="/plugins/${esc(p.slug)}${q}" data-search="${esc(search)}" data-cats="${esc((m.categories || []).join(','))}" data-installs="${Number(p.installs) || 0}" data-new="${esc(isoDate(p.listedAt))}" data-updated="${esc(isoDate(p.updatedAt))}">
           ${iconHtml(p, 52)}
           <span class="pbody">
             <span class="pname">${esc(p.name)}<span class="ver">${esc(p.version)}</span></span>
             <span class="pdesc">${esc(p.description)}</span>
-            <span class="pmeta"><span><img src="${esc(avatarUrl(p.repoOwner))}" alt="" loading="lazy" />${esc(p.repoOwner)}</span><span>${installs(p.installs)}</span>${(m.categories || []).map(c => `<span>${esc(CATEGORY_LABELS[c] || c)}</span>`).join('')}</span>
+            <span class="pmeta"><span><img src="${esc(avatarUrl(p.repoOwner))}" alt="" loading="lazy" />${esc(p.repoOwner)}</span><span>${esc(w.installs(p.installs))}</span>${(m.categories || []).map(c => `<span>${esc(w.category(c))}</span>`).join('')}</span>
           </span>
         </a>`
 }
 
 // /plugins: every listed plugin, to search, filter by category and sort
-function galleryPage({ origin, plugins, analytics, index }) {
-  const description = 'Slide elements made by people who use Parallax: plots, simulations and diagrams, each from a GitHub repo and reviewed before it’s listed.'
-  const meta = pageMeta({ origin, path: '/plugins', title: 'Plugins · Parallax', description, index })
+// `lang`: the page's language; `langQuery` ('?lang=xx' when the address
+// chose it) goes on its links to plugins' pages
+function galleryPage({ origin, plugins, analytics, index, lang = 'en', langQuery = '' }) {
+  const w = words(lang)
+  const { T } = w
+  const q = esc(langQuery)
+  const description = T('description')
+  const meta = pageMeta({ origin, path: '/plugins', title: T('title'), description, index })
   const categories = [...new Set(plugins.flatMap(p => p.manifest?.categories || []))].sort((a, b) => Object.keys(CATEGORY_LABELS).indexOf(a) - Object.keys(CATEGORY_LABELS).indexOf(b))
   const list = plugins.length ? `
       <div class="toolbar" role="search">
-        <input type="search" id="q" placeholder="Search plugins" aria-label="Search plugins" />
-        <select id="sort" aria-label="Sort by">
-          <option value="installs">Most installed</option>
-          <option value="new">Newest</option>
-          <option value="updated">Recently updated</option>
+        <input type="search" id="q" placeholder="${esc(T('search'))}" aria-label="${esc(T('search'))}" />
+        <select id="sort" aria-label="${esc(T('sortBy'))}">
+          <option value="installs">${esc(T('sort.installs'))}</option>
+          <option value="new">${esc(T('sort.new'))}</option>
+          <option value="updated">${esc(T('sort.updated'))}</option>
         </select>
       </div>
-      ${categories.length > 1 ? `<div class="chips" id="cats" role="group" aria-label="Category">
-        <button type="button" data-cat="" aria-pressed="true">All</button>
-        ${categories.map(c => `<button type="button" data-cat="${esc(c)}" aria-pressed="false">${esc(CATEGORY_LABELS[c] || c)}</button>`).join('\n        ')}
+      ${categories.length > 1 ? `<div class="chips" id="cats" role="group" aria-label="${esc(T('category'))}">
+        <button type="button" data-cat="" aria-pressed="true">${esc(T('all'))}</button>
+        ${categories.map(c => `<button type="button" data-cat="${esc(c)}" aria-pressed="false">${esc(w.category(c))}</button>`).join('\n        ')}
       </div>` : ''}
       <div class="plugins" id="list">
-        ${plugins.map(galleryCard).join('\n        ')}
+        ${plugins.map(p => galleryCard(p, w, q)).join('\n        ')}
       </div>
-      <p class="empty" id="none" hidden>No plugins match.</p>` : `
-      <p class="empty">No plugins are listed yet.</p>`
+      <p class="empty" id="none" hidden>${esc(T('none'))}</p>` : `
+      <p class="empty">${esc(T('empty'))}</p>`
+  const P = (key, vars) => T(`publish.${key}`, vars)
   return sitePage({
-    meta, analytics, nav: landingTabs('/plugins', 'page'), end: SIGN_IN,
+    meta, analytics, lang, nav: landingTabs('/plugins', 'page'), end: [SIGN_IN[0], serverT(lang, 'site.chrome.signIn')],
     styles: GALLERY_STYLES,
     main: `
-      <div class="label">Plugins</div>
-      <h1>Plugins for Parallax</h1>
+      <div class="label">${esc(T('label'))}</div>
+      <h1>${esc(T('heading'))}</h1>
       <p class="lead">${esc(description)}</p>
       ${list}
       <section class="publish" id="publish" aria-labelledby="publish-title">
-        <h2 id="publish-title">Make your own plugin</h2>
-        <p>A plugin is a public GitHub repo holding one web page, the element, and a manifest that describes it. The <a href="${TEMPLATE_URL}" rel="noopener" target="_blank">plugin template</a> is one to copy: it has a working example, a pendulum, with a build, tests and a check of the rules Parallax applies.</p>
+        <h2 id="publish-title">${esc(P('title'))}</h2>
+        <p>${richText(P('intro'), `<a href="${TEMPLATE_URL}" rel="noopener" target="_blank">`)}</p>
         <div class="actions">
-          <a class="btn primary" href="${TEMPLATE_URL}/generate" rel="noopener" target="_blank" data-umami-event="plugin-template" data-umami-event-how="template">Use the template</a>
-          <a class="btn" href="${TEMPLATE_URL}/fork" rel="noopener" target="_blank" data-umami-event="plugin-template" data-umami-event-how="fork">Fork it</a>
+          <a class="btn primary" href="${TEMPLATE_URL}/generate" rel="noopener" target="_blank" data-umami-event="plugin-template" data-umami-event-how="template">${esc(P('useTemplate'))}</a>
+          <a class="btn" href="${TEMPLATE_URL}/fork" rel="noopener" target="_blank" data-umami-event="plugin-template" data-umami-event-how="fork">${esc(P('fork'))}</a>
         </div>
         <ol>
-          <li><strong>Copy the template.</strong> Choose Use the template, sign in to GitHub if asked, and name the new repo after your plugin, such as <code>parallax-orbits</code>. On its first push, a GitHub Action names the plugin after the repo: its id becomes <code>io.github.&lt;you&gt;.orbits</code>, and its name Orbits. To fork it instead, choose Fork, then run <code>npm run setup</code> in your copy once, since a fork doesn’t run the Action. Using the template is simpler: your plugin gets a history of its own.</li>
-          <li><strong>Make it yours.</strong> Clone your repo and replace the pendulum in <code>src/</code> with your own element. It needs Node 18 or later, and nothing else:
+          <li>${richText(P('copy', { pluginId: 'io.github.<you>.orbits' }))}</li>
+          <li>${richText(P('make'))}
             <pre><code>git clone https://github.com/&lt;you&gt;/parallax-orbits
 cd parallax-orbits
-npm run build    # writes the plugin’s page into dist/
-npm test         # the example’s tests, and dist/ matching src/
-npm run check    # the rules Parallax applies on import</code></pre>
-            To try the element outside Parallax, open <code>dist/sandbox.html</code> in a browser. The <a href="/#docs/tutorials/writing-plugins">Writing Plugins</a> guide covers the manifest, the page and what it can reach.</li>
-          <li><strong>Tag a version.</strong> Set the same version in <code>parallax-plugin.json</code> and <code>package.json</code>, commit, and push a tag for it:
+npm run build    # ${esc(P('build'))}
+npm test         # ${esc(P('test'))}
+npm run check    # ${esc(P('check'))}</code></pre>
+            ${richText(P('try'), '<a href="/#docs/tutorials/writing-plugins">')}</li>
+          <li>${richText(P('tag'))}
             <pre><code>git tag v0.1.0
 git push origin v0.1.0</code></pre></li>
-          <li><strong>Publish it.</strong> In the editor, open Plugins › Browse plugins… › Publish, paste your repo’s address and pick the tag. An admin reviews each version, and it’s listed here once approved. Later versions are found by themselves: Parallax looks for new version tags each night.</li>
+          <li>${richText(P('publish'))}</li>
         </ol>
       </section>`,
     script: plugins.length ? GALLERY_SCRIPT : '',
@@ -270,52 +287,54 @@ const PLUGIN_STYLES = `
   .readme .noimg { color: var(--faint); }`
 
 // /plugins/<slug>: a listed plugin, live, with its README and its facts
-async function pluginPage({ origin, plugin: p, analytics, index }) {
+async function pluginPage({ origin, plugin: p, analytics, index, lang = 'en', langQuery = '' }) {
+  const w = words(lang)
+  const T = (key, vars) => w.T(`page.${key}`, vars)
   const m = p.manifest || {}
   const types = m.contributes?.elementTypes || []
   const size = types[0]?.defaultSize || { width: 640, height: 420 }
   const hosts = (m.permissions || []).filter(x => x.startsWith('network:')).map(x => x.slice('network:'.length))
   const newest = p.versions.find(v => v.version === p.version) || p.versions[0]
   const readme = p.readme && newest ? await renderReadme(p.readme, { owner: p.repoOwner, repo: p.repoName, commit: newest.commitSha }) : ''
-  const meta = pageMeta({ origin, path: `/plugins/${p.slug}`, title: `${p.name} · Parallax plugins`, description: p.description, image: SOCIAL_IMAGE, index })
+  const meta = pageMeta({ origin, path: `/plugins/${p.slug}`, title: T('title', { name: p.name }), description: p.description, image: SOCIAL_IMAGE, index })
   const facts = [
-    ['Version', esc(p.version)],
-    ['Updated', esc(formatDate(newest?.approvedAt || p.updatedAt))],
-    ['Listed', esc(formatDate(p.listedAt))],
-    ['Installs', count(p.installs)],
-    ['License', esc(m.license || '')],
-    ['Elements', types.map(t => esc(t.label || t.type)).join(', ')],
-    ['Reaches', hosts.length ? hosts.map(esc).join(', ') : 'No other sites'],
-    ['Source', `<a href="${esc(repoUrl(p))}" rel="noopener" target="_blank">github.com/${esc(p.repoOwner)}/${esc(p.repoName)}</a>`],
-    ...(m.homepage && m.homepage.replace(/\/+$/, '').toLowerCase() !== repoUrl(p).toLowerCase() ? [['Homepage', `<a href="${esc(m.homepage)}" rel="nofollow noopener" target="_blank">${esc(m.homepage.replace(/^https:\/\//, ''))}</a>`]] : []),
+    [T('facts.version'), esc(p.version)],
+    [T('facts.updated'), esc(w.date(newest?.approvedAt || p.updatedAt))],
+    [T('facts.listed'), esc(w.date(p.listedAt))],
+    [T('facts.installs'), esc(w.count(p.installs))],
+    [T('facts.license'), esc(m.license || '')],
+    [T('facts.elements'), types.map(t => esc(t.label || t.type)).join(', ')],
+    [T('facts.reaches'), hosts.length ? hosts.map(esc).join(', ') : esc(T('noSites'))],
+    [T('facts.source'), `<a href="${esc(repoUrl(p))}" rel="noopener" target="_blank">github.com/${esc(p.repoOwner)}/${esc(p.repoName)}</a>`],
+    ...(m.homepage && m.homepage.replace(/\/+$/, '').toLowerCase() !== repoUrl(p).toLowerCase() ? [[T('facts.homepage'), `<a href="${esc(m.homepage)}" rel="nofollow noopener" target="_blank">${esc(m.homepage.replace(/^https:\/\//, ''))}</a>`]] : []),
   ]
   return sitePage({
-    meta, analytics, nav: landingTabs('/plugins', 'true'), end: SIGN_IN,
+    meta, analytics, lang, nav: landingTabs('/plugins', 'true'), end: [SIGN_IN[0], serverT(lang, 'site.chrome.signIn')],
     styles: PLUGIN_STYLES,
     main: `
-      <a class="back" href="/plugins">← All plugins</a>
+      <a class="back" href="/plugins${esc(langQuery)}">${esc(T('allPlugins'))}</a>
       <div class="phead">
         ${iconHtml(p, 84)}
         <div>
-          ${(m.categories || []).length ? `<div class="label">${m.categories.map(c => esc(CATEGORY_LABELS[c] || c)).join(' · ')}</div>` : ''}
+          ${(m.categories || []).length ? `<div class="label">${m.categories.map(c => esc(w.category(c))).join(' · ')}</div>` : ''}
           <h1>${esc(p.name)}</h1>
           <p class="lead">${esc(p.description)}</p>
-          <p class="byline"><span><img src="${esc(avatarUrl(p.repoOwner))}" alt="" /><a href="https://github.com/${esc(encodeURIComponent(p.repoOwner))}" rel="noopener" target="_blank">${esc(p.repoOwner)}</a></span><span>Version ${esc(p.version)}</span><span>${installs(p.installs)}</span></p>
+          <p class="byline"><span><img src="${esc(avatarUrl(p.repoOwner))}" alt="" /><a href="https://github.com/${esc(encodeURIComponent(p.repoOwner))}" rel="noopener" target="_blank">${esc(p.repoOwner)}</a></span><span>${esc(T('version', { version: p.version }))}</span><span>${esc(w.installs(p.installs))}</span></p>
         </div>
       </div>
       <div class="actions">
-        <a class="btn primary" href="/plugins/${esc(p.slug)}/install" data-umami-event="plugin-install" data-umami-event-plugin="${esc(p.slug)}">Install in Parallax</a>
-        <span class="small">Its element is then in the editor’s Plugins menu.</span>
+        <a class="btn primary" href="/plugins/${esc(p.slug)}/install" data-umami-event="plugin-install" data-umami-event-plugin="${esc(p.slug)}">${esc(T('install'))}</a>
+        <span class="small">${esc(T('installNote'))}</span>
       </div>
-      <div class="stage plugin"><div class="slide" id="slide" style="aspect-ratio: ${Number(size.width)} / ${Number(size.height)}"><iframe src="/plugins/${esc(p.slug)}/preview" sandbox="allow-scripts" title="${esc(p.name)}, live" style="width: ${Number(size.width)}px; height: ${Number(size.height)}px"></iframe></div></div>
-      <p class="hint">Live on a new slide, with the settings a new element starts with.</p>
+      <div class="stage plugin"><div class="slide" id="slide" style="aspect-ratio: ${Number(size.width)} / ${Number(size.height)}"><iframe src="/plugins/${esc(p.slug)}/preview" sandbox="allow-scripts" title="${esc(T('frameTitle', { name: p.name }))}" style="width: ${Number(size.width)}px; height: ${Number(size.height)}px"></iframe></div></div>
+      <p class="hint">${esc(T('hint'))}</p>
       <div class="cols">
-        <article class="readme">${readme || '<p class="hint">This plugin has no README.</p>'}</article>
+        <article class="readme">${readme || `<p class="hint">${esc(T('noReadme'))}</p>`}</article>
         <aside class="facts">
-          <h2>Details</h2>
+          <h2>${esc(T('details'))}</h2>
           <dl>${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
-          <h2>Versions</h2>
-          <ul>${p.versions.map(v => `<li><a href="${esc(repoUrl(p))}/tree/${esc(v.commitSha)}" rel="noopener" target="_blank">${esc(v.tag)}</a> <span class="when">${esc(formatDate(v.approvedAt))}</span></li>`).join('')}</ul>
+          <h2>${esc(T('versions'))}</h2>
+          <ul>${p.versions.map(v => `<li><a href="${esc(repoUrl(p))}/tree/${esc(v.commitSha)}" rel="noopener" target="_blank">${esc(v.tag)}</a> <span class="when">${esc(w.date(v.approvedAt))}</span></li>`).join('')}</ul>
         </aside>
       </div>`,
     script: fitScript(Number(size.width)),

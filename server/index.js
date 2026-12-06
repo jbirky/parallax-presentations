@@ -488,7 +488,8 @@ for (const name of legalPages.LEGAL_PAGES) {
   app.get(`/${name}`, deckPageLimiter, async (req, res, next) => {
     if (!IS_CLOUD) return next()
     try {
-      res.type('html').send(await legalPages.legalPage(name, { origin: siteOrigin(req), analytics: pageAnalytics(), index: SEARCH_INDEXING }))
+      res.vary('Accept-Language').vary('Cookie')
+      res.type('html').send(await legalPages.legalPage(name, { origin: siteOrigin(req), analytics: pageAnalytics(), index: SEARCH_INDEXING, lang: sitePageLang(req).lang }))
     } catch (err) {
       next(err)
     }
@@ -498,7 +499,8 @@ app.get('/plugins', deckPageLimiter, async (req, res, next) => {
   if (!IS_CLOUD) return next()
   try {
     const plugins = await communityPlugins.galleryPlugins(storage)
-    res.type('html').send(pluginPages.galleryPage({ origin: siteOrigin(req), plugins, analytics: pageAnalytics(), index: SEARCH_INDEXING }))
+    res.vary('Accept-Language').vary('Cookie')
+    res.type('html').send(pluginPages.galleryPage({ origin: siteOrigin(req), plugins, analytics: pageAnalytics(), index: SEARCH_INDEXING, ...sitePageLang(req) }))
   } catch (err) {
     next(err)
   }
@@ -508,7 +510,8 @@ app.get('/plugins/:slug', deckPageLimiter, async (req, res, next) => {
   try {
     const plugin = await communityPlugins.galleryPlugin(storage, req.params.slug)
     if (!plugin) return next()
-    res.type('html').send(await pluginPages.pluginPage({ origin: siteOrigin(req), plugin, analytics: pageAnalytics(), index: SEARCH_INDEXING }))
+    res.vary('Accept-Language').vary('Cookie')
+    res.type('html').send(await pluginPages.pluginPage({ origin: siteOrigin(req), plugin, analytics: pageAnalytics(), index: SEARCH_INDEXING, ...sitePageLang(req) }))
   } catch (err) {
     next(err)
   }

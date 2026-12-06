@@ -294,6 +294,80 @@
           "other": "요소 {count}개"
         }
       }
+    },
+    "plugins": {
+      "title": "플러그인 · Parallax",
+      "label": "플러그인",
+      "heading": "Parallax 플러그인",
+      "description": "Parallax 사용자들이 만든 슬라이드 요소입니다. 플롯, 시뮬레이션, 다이어그램이 있으며, 각각 GitHub 저장소에서 가져와 검토를 거친 뒤 목록에 올라갑니다.",
+      "search": "플러그인 검색",
+      "sortBy": "정렬 기준",
+      "sort": {
+        "installs": "설치 많은 순",
+        "new": "최신 순",
+        "updated": "최근 업데이트 순"
+      },
+      "category": "분류",
+      "all": "전체",
+      "none": "일치하는 플러그인이 없습니다.",
+      "empty": "아직 등록된 플러그인이 없습니다.",
+      "installs": {
+        "one": "설치 1회",
+        "other": "설치 {count}회"
+      },
+      "categories": {
+        "math": "수학",
+        "physics": "물리학",
+        "chemistry": "화학",
+        "biology": "생물학",
+        "astronomy": "천문학",
+        "data": "데이터",
+        "computer science": "컴퓨터 과학",
+        "teaching": "교육",
+        "other": "기타"
+      },
+      "publish": {
+        "title": "나만의 플러그인 만들기",
+        "intro": "플러그인은 요소가 되는 웹 페이지 하나와 그것을 설명하는 매니페스트를 담은 공개 GitHub 저장소입니다. <link>플러그인 템플릿</link>을 복사해서 시작하면 됩니다. 템플릿에는 진자를 그리는 작동 예제와 함께 빌드, 테스트, Parallax가 적용하는 규칙 검사가 들어 있습니다.",
+        "useTemplate": "템플릿 사용",
+        "fork": "포크하기",
+        "copy": "<strong>템플릿을 복사합니다.</strong> 템플릿 사용을 선택하고, 요청하면 GitHub에 로그인한 뒤, 새 저장소 이름을 <code>parallax-orbits</code>처럼 플러그인에 맞게 정합니다. 첫 푸시 때 GitHub Action이 저장소 이름에 따라 플러그인 이름을 정합니다. id는 <code>{pluginId}</code>, 이름은 Orbits가 됩니다. 포크하려면 Fork를 선택한 다음, 포크는 Action을 실행하지 않으므로 사본에서 <code>npm run setup</code>을 한 번 실행하세요. 템플릿을 사용하는 편이 더 간단하며, 플러그인이 자체 기록을 갖게 됩니다.",
+        "make": "<strong>내 것으로 만듭니다.</strong> 저장소를 클론하고 <code>src/</code>의 진자를 직접 만든 요소로 바꿉니다. Node 18 이상만 있으면 됩니다.",
+        "build": "플러그인 페이지를 dist/에 씁니다",
+        "test": "예제의 테스트와, dist/가 src/와 일치하는지 확인",
+        "check": "Parallax가 가져올 때 적용하는 규칙",
+        "try": "Parallax 밖에서 요소를 시험해 보려면 브라우저에서 <code>dist/sandbox.html</code>을 여세요. <link>플러그인 작성</link> 가이드에서 매니페스트, 페이지, 그리고 페이지가 접근할 수 있는 범위를 설명합니다.",
+        "tag": "<strong>버전 태그를 붙입니다.</strong> <code>parallax-plugin.json</code>과 <code>package.json</code>에 같은 버전을 설정하고 커밋한 뒤, 그 버전의 태그를 푸시합니다.",
+        "publish": "<strong>게시합니다.</strong> 편집기에서 플러그인 › 플러그인 둘러보기… › 게시를 열고, 저장소 주소를 붙여 넣은 뒤 태그를 고릅니다. 관리자가 버전마다 검토하며, 승인되면 이곳 목록에 올라갑니다. 이후 버전은 자동으로 찾아집니다. Parallax가 매일 밤 새 버전 태그를 확인합니다."
+      },
+      "page": {
+        "title": "{name} · Parallax 플러그인",
+        "allPlugins": "← 모든 플러그인",
+        "version": "버전 {version}",
+        "install": "Parallax에 설치",
+        "installNote": "설치하면 요소가 편집기의 플러그인 메뉴에 나타납니다.",
+        "frameTitle": "{name} 실시간 미리보기",
+        "hint": "새 요소의 기본 설정으로 새 슬라이드에서 실시간으로 표시됩니다.",
+        "noReadme": "이 플러그인에는 README가 없습니다.",
+        "details": "세부 정보",
+        "versions": "버전",
+        "noSites": "다른 사이트 없음",
+        "facts": {
+          "version": "버전",
+          "updated": "업데이트",
+          "listed": "등록",
+          "installs": "설치 수",
+          "license": "라이선스",
+          "elements": "요소",
+          "reaches": "접근 사이트",
+          "source": "소스",
+          "homepage": "홈페이지"
+        }
+      }
+    },
+    "support": {
+      "title": "도움말 및 지원 · Parallax",
+      "description": "Parallax 문서에서 답을 찾거나, 문제를 신고하거나, 지원팀에 이메일을 보내세요."
     }
   },
   "join": {

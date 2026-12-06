@@ -55,4 +55,20 @@ describe('the support page', () => {
   it('is linked from the footer of the hosted site’s own pages', () => {
     assert.match(sitePage({ meta: '', main: '' }), /<a href="\/support">Help<\/a>/)
   })
+
+  it('shows the support page in the reader’s language when it’s translated, and the privacy policy in English', async () => {
+    const fs = require('node:fs')
+    const path = require('node:path')
+    const de = await legalPage('support', { origin, lang: 'de' })
+    assert.match(de, /<html lang="de">/)
+    assert.ok(de.includes(require('../i18n/locales/de.json').site.support.title))
+    const md = fs.readFileSync(path.join(__dirname, '../content/support.de.md'), 'utf8')
+    assert.ok(de.includes(md.match(/^# (.+)$/m)[1]))
+    assert.doesNotMatch(de, /<h1>Help and support<\/h1>/)
+    const privacy = await legalPage('privacy', { origin, lang: 'de' })
+    assert.match(privacy, /<html lang="en">/)
+    // A language without a translation gets the English page
+    assert.match(await legalPage('support', { origin, lang: 'xx' }), /<h1>Help and support<\/h1>/)
+  })
 })
+

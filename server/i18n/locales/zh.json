@@ -46,13 +46,13 @@
       "home": "Parallax 首页",
       "beta": "测试版",
       "signIn": "登录",
-      "sections": "版块",
+      "sections": "页面分区",
       "templates": "模板",
       "plugins": "插件",
       "tutorials": "教程",
       "install": "安装",
       "docs": "文档",
-      "support": "支持",
+      "support": "帮助",
       "allExamples": "所有示例",
       "toDark": "切换到深色主题",
       "toLight": "切换到浅色主题",
@@ -294,6 +294,80 @@
           "other": "{count} 个元素"
         }
       }
+    },
+    "plugins": {
+      "title": "插件 · Parallax",
+      "label": "插件",
+      "heading": "Parallax 插件",
+      "description": "由 Parallax 用户制作的幻灯片元素：图表、模拟和示意图，每个都来自一个 GitHub 仓库，经过审核后才会上架。",
+      "search": "搜索插件",
+      "sortBy": "排序方式",
+      "sort": {
+        "installs": "安装最多",
+        "new": "最新",
+        "updated": "最近更新"
+      },
+      "category": "分类",
+      "all": "全部",
+      "none": "没有匹配的插件。",
+      "empty": "还没有上架的插件。",
+      "installs": {
+        "one": "1 次安装",
+        "other": "{count} 次安装"
+      },
+      "categories": {
+        "math": "数学",
+        "physics": "物理",
+        "chemistry": "化学",
+        "biology": "生物",
+        "astronomy": "天文",
+        "data": "数据",
+        "computer science": "计算机科学",
+        "teaching": "教学",
+        "other": "其他"
+      },
+      "publish": {
+        "title": "制作你自己的插件",
+        "intro": "插件是一个公开的 GitHub 仓库，其中包含一个网页（即元素本身）和一份描述它的清单文件。<link>插件模板</link>可以直接复制：它带有一个可运行的示例（一个单摆），以及构建脚本、测试和对 Parallax 规则的检查。",
+        "useTemplate": "使用模板",
+        "fork": "复刻",
+        "copy": "<strong>复制模板。</strong>选择“使用模板”，按提示登录 GitHub，并用你的插件名为新仓库命名，例如 <code>parallax-orbits</code>。首次推送时，一个 GitHub Action 会按仓库名为插件命名：它的 ID 变为 <code>{pluginId}</code>，名称变为 Orbits。如果想改用复刻，选择“复刻”，然后在你的副本中运行一次 <code>npm run setup</code>，因为复刻不会运行该 Action。使用模板更简单：你的插件会拥有独立的提交历史。",
+        "make": "<strong>改成你自己的。</strong>克隆你的仓库，把 <code>src/</code> 中的单摆换成你自己的元素。只需要 Node 18 或更高版本，别无其他：",
+        "build": "把插件页面写入 dist/",
+        "test": "运行示例的测试，并检查 dist/ 与 src/ 一致",
+        "check": "Parallax 在导入时应用的规则",
+        "try": "要在 Parallax 之外试用元素，在浏览器中打开 <code>dist/sandbox.html</code>。<link>编写插件</link>指南介绍了清单文件、页面以及它能访问的内容。",
+        "tag": "<strong>标记版本。</strong>在 <code>parallax-plugin.json</code> 和 <code>package.json</code> 中设置相同的版本号，提交，然后为它推送一个标签：",
+        "publish": "<strong>发布。</strong>在编辑器中打开 插件 › 浏览插件… › 发布，粘贴仓库地址并选择标签。管理员会审核每个版本，通过后即在此上架。之后的版本会被自动发现：Parallax 每晚都会查找新的版本标签。"
+      },
+      "page": {
+        "title": "{name} · Parallax 插件",
+        "allPlugins": "← 全部插件",
+        "version": "版本 {version}",
+        "install": "安装到 Parallax",
+        "installNote": "安装后，它的元素会出现在编辑器的“插件”菜单中。",
+        "frameTitle": "{name}，实时演示",
+        "hint": "在一张新幻灯片上实时运行，使用新元素的初始设置。",
+        "noReadme": "此插件没有 README。",
+        "details": "详情",
+        "versions": "版本",
+        "noSites": "不访问其他网站",
+        "facts": {
+          "version": "版本",
+          "updated": "更新时间",
+          "listed": "上架时间",
+          "installs": "安装次数",
+          "license": "许可证",
+          "elements": "元素",
+          "reaches": "访问",
+          "source": "源代码",
+          "homepage": "主页"
+        }
+      }
+    },
+    "support": {
+      "title": "帮助与支持 · Parallax",
+      "description": "在 Parallax 文档中查找答案、报告问题，或发送邮件联系支持。"
     }
   },
   "join": {

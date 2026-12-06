@@ -291,6 +291,80 @@
           "other": "{count} elements"
         }
       }
+    },
+    "plugins": {
+      "title": "Plugins · Parallax",
+      "label": "Plugins",
+      "heading": "Plugins for Parallax",
+      "description": "Slide elements made by people who use Parallax: plots, simulations and diagrams, each from a GitHub repo and reviewed before it’s listed.",
+      "search": "Search plugins",
+      "sortBy": "Sort by",
+      "sort": {
+        "installs": "Most installed",
+        "new": "Newest",
+        "updated": "Recently updated"
+      },
+      "category": "Category",
+      "all": "All",
+      "none": "No plugins match.",
+      "empty": "No plugins are listed yet.",
+      "installs": {
+        "one": "1 install",
+        "other": "{count} installs"
+      },
+      "categories": {
+        "math": "Math",
+        "physics": "Physics",
+        "chemistry": "Chemistry",
+        "biology": "Biology",
+        "astronomy": "Astronomy",
+        "data": "Data",
+        "computer science": "Computer science",
+        "teaching": "Teaching",
+        "other": "Other"
+      },
+      "publish": {
+        "title": "Make your own plugin",
+        "intro": "A plugin is a public GitHub repo holding one web page, the element, and a manifest that describes it. The <link>plugin template</link> is one to copy: it has a working example, a pendulum, with a build, tests and a check of the rules Parallax applies.",
+        "useTemplate": "Use the template",
+        "fork": "Fork it",
+        "copy": "<strong>Copy the template.</strong> Choose Use the template, sign in to GitHub if asked, and name the new repo after your plugin, such as <code>parallax-orbits</code>. On its first push, a GitHub Action names the plugin after the repo: its id becomes <code>{pluginId}</code>, and its name Orbits. To fork it instead, choose Fork, then run <code>npm run setup</code> in your copy once, since a fork doesn’t run the Action. Using the template is simpler: your plugin gets a history of its own.",
+        "make": "<strong>Make it yours.</strong> Clone your repo and replace the pendulum in <code>src/</code> with your own element. It needs Node 18 or later, and nothing else:",
+        "build": "writes the plugin’s page into dist/",
+        "test": "the example’s tests, and dist/ matching src/",
+        "check": "the rules Parallax applies on import",
+        "try": "To try the element outside Parallax, open <code>dist/sandbox.html</code> in a browser. The <link>Writing Plugins</link> guide covers the manifest, the page and what it can reach.",
+        "tag": "<strong>Tag a version.</strong> Set the same version in <code>parallax-plugin.json</code> and <code>package.json</code>, commit, and push a tag for it:",
+        "publish": "<strong>Publish it.</strong> In the editor, open Plugins › Browse plugins… › Publish, paste your repo’s address and pick the tag. An admin reviews each version, and it’s listed here once approved. Later versions are found by themselves: Parallax looks for new version tags each night."
+      },
+      "page": {
+        "title": "{name} · Parallax plugins",
+        "allPlugins": "← All plugins",
+        "version": "Version {version}",
+        "install": "Install in Parallax",
+        "installNote": "Its element is then in the editor’s Plugins menu.",
+        "frameTitle": "{name}, live",
+        "hint": "Live on a new slide, with the settings a new element starts with.",
+        "noReadme": "This plugin has no README.",
+        "details": "Details",
+        "versions": "Versions",
+        "noSites": "No other sites",
+        "facts": {
+          "version": "Version",
+          "updated": "Updated",
+          "listed": "Listed",
+          "installs": "Installs",
+          "license": "License",
+          "elements": "Elements",
+          "reaches": "Reaches",
+          "source": "Source",
+          "homepage": "Homepage"
+        }
+      }
+    },
+    "support": {
+      "title": "Help and support · Parallax",
+      "description": "Find answers in the Parallax docs, report a problem, or email support."
     }
   },
   "join": {

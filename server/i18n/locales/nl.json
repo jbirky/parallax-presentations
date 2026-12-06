@@ -294,6 +294,80 @@
           "other": "{count} elementen"
         }
       }
+    },
+    "plugins": {
+      "title": "Plug-ins · Parallax",
+      "label": "Plug-ins",
+      "heading": "Plug-ins voor Parallax",
+      "description": "Dia-elementen gemaakt door mensen die Parallax gebruiken: grafieken, simulaties en diagrammen, elk uit een GitHub-repo en beoordeeld voordat het hier verschijnt.",
+      "search": "Plug-ins zoeken",
+      "sortBy": "Sorteren op",
+      "sort": {
+        "installs": "Meest geïnstalleerd",
+        "new": "Nieuwste",
+        "updated": "Recent bijgewerkt"
+      },
+      "category": "Categorie",
+      "all": "Alle",
+      "none": "Geen plug-ins gevonden.",
+      "empty": "Er staan nog geen plug-ins in de lijst.",
+      "installs": {
+        "one": "1 installatie",
+        "other": "{count} installaties"
+      },
+      "categories": {
+        "math": "Wiskunde",
+        "physics": "Natuurkunde",
+        "chemistry": "Scheikunde",
+        "biology": "Biologie",
+        "astronomy": "Sterrenkunde",
+        "data": "Data",
+        "computer science": "Informatica",
+        "teaching": "Onderwijs",
+        "other": "Overig"
+      },
+      "publish": {
+        "title": "Maak je eigen plug-in",
+        "intro": "Een plug-in is een openbare GitHub-repo met één webpagina, het element, en een manifest dat het beschrijft. Het <link>plug-insjabloon</link> is bedoeld om te kopiëren: het bevat een werkend voorbeeld, een slinger, met een build, tests en een controle van de regels die Parallax toepast.",
+        "useTemplate": "Sjabloon gebruiken",
+        "fork": "Forken",
+        "copy": "<strong>Kopieer het sjabloon.</strong> Kies Sjabloon gebruiken, log zo nodig in bij GitHub en geef de nieuwe repo de naam van je plug-in, zoals <code>parallax-orbits</code>. Bij de eerste push geeft een GitHub Action de plug-in de naam van de repo: de id wordt <code>{pluginId}</code> en de naam Orbits. Wil je liever forken, kies dan Fork en voer daarna één keer <code>npm run setup</code> uit in je kopie, want een fork voert de Action niet uit. Het sjabloon gebruiken is eenvoudiger: je plug-in krijgt dan een eigen geschiedenis.",
+        "make": "<strong>Maak het je eigen.</strong> Clone je repo en vervang de slinger in <code>src/</code> door je eigen element. Je hebt Node 18 of nieuwer nodig, en verder niets:",
+        "build": "schrijft de pagina van de plug-in naar dist/",
+        "test": "de tests van het voorbeeld, en of dist/ overeenkomt met src/",
+        "check": "de regels die Parallax bij het importeren toepast",
+        "try": "Om het element buiten Parallax te proberen, open je <code>dist/sandbox.html</code> in een browser. De handleiding <link>Plug-ins schrijven</link> behandelt het manifest, de pagina en wat die kan bereiken.",
+        "tag": "<strong>Tag een versie.</strong> Zet dezelfde versie in <code>parallax-plugin.json</code> en <code>package.json</code>, commit en push er een tag voor:",
+        "publish": "<strong>Publiceer hem.</strong> Open in de editor Plug-ins › Plug-ins bekijken… › Publiceren, plak het adres van je repo en kies de tag. Een beheerder beoordeelt elke versie, die na goedkeuring hier verschijnt. Latere versies worden vanzelf gevonden: Parallax zoekt elke nacht naar nieuwe versietags."
+      },
+      "page": {
+        "title": "{name} · Parallax-plug-ins",
+        "allPlugins": "← Alle plug-ins",
+        "version": "Versie {version}",
+        "install": "Installeren in Parallax",
+        "installNote": "Het element staat daarna in het menu Plug-ins van de editor.",
+        "frameTitle": "{name}, live",
+        "hint": "Live op een nieuwe dia, met de instellingen waarmee een nieuw element begint.",
+        "noReadme": "Deze plug-in heeft geen README.",
+        "details": "Details",
+        "versions": "Versies",
+        "noSites": "Geen andere sites",
+        "facts": {
+          "version": "Versie",
+          "updated": "Bijgewerkt",
+          "listed": "Vermeld",
+          "installs": "Installaties",
+          "license": "Licentie",
+          "elements": "Elementen",
+          "reaches": "Bereikt",
+          "source": "Bron",
+          "homepage": "Website"
+        }
+      }
+    },
+    "support": {
+      "title": "Help en support · Parallax",
+      "description": "Vind antwoorden in de Parallax-documentatie, meld een probleem of mail support."
     }
   },
   "join": {

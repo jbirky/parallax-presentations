@@ -131,4 +131,20 @@ describe('the sitemap', () => {
     assert.deepEqual(urls(sitemapXml({ origin, examples: [], plugins: ['someone--lorenz'] })), [`${origin}/`, ...LANDINGS, `${origin}/plugins`, `${origin}/plugins/someone--lorenz`])
     assert.deepEqual(urls(sitemapXml({ origin, examples: [] })), [`${origin}/`, ...LANDINGS])
   })
+
+  it('comes in the reader’s language: the pages’ words, categories, counts and dates, but the plugin’s own words as written', async () => {
+    const es = require('../i18n/locales/es.json').site.plugins
+    const g = galleryPage({ origin, plugins: [lorenz, ising], analytics: null, index: false, lang: 'es', langQuery: '?lang=es' })
+    assert.match(g, /<html lang="es">/)
+    for (const words of [es.heading, es.search, es.sort.installs, es.publish.title, es.categories.physics, es.installs.one]) assert.ok(g.includes(words), words)
+    assert.ok(g.includes('<code>io.github.&lt;you&gt;.orbits</code>'))
+    assert.match(g, /href="\/plugins\/else--ising\?lang=es"/)
+    assert.ok(g.includes(lorenz.description))
+    assert.doesNotMatch(g, /Plugins for Parallax|Make your own plugin|Most installed/)
+    const page = await pluginPage({ origin, plugin: { ...lorenz, readme: null, versions: [{ version: '1.1.0', tag: 'v1.1.0', commitSha: commit, approvedAt: '2026-10-07T12:00:00Z' }] }, analytics: null, index: false, lang: 'es', langQuery: '?lang=es' })
+    for (const words of [es.page.install, es.page.details, es.page.facts.license, es.page.allPlugins]) assert.ok(page.includes(words), words)
+    assert.match(page, /<a class="back" href="\/plugins\?lang=es">/)
+    assert.doesNotMatch(page, /Install in Parallax|<h2>Details<\/h2>/)
+  })
 })
+

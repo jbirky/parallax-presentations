@@ -46,13 +46,13 @@
       "home": "Parallax-Startseite",
       "beta": "Beta",
       "signIn": "Anmelden",
-      "sections": "Abschnitte",
+      "sections": "Bereiche",
       "templates": "Vorlagen",
       "plugins": "Plugins",
-      "tutorials": "Anleitungen",
+      "tutorials": "Tutorials",
       "install": "Installieren",
-      "docs": "Doku",
-      "support": "Support",
+      "docs": "Docs",
+      "support": "Hilfe",
       "allExamples": "Alle Beispiele",
       "toDark": "Zum dunklen Design wechseln",
       "toLight": "Zum hellen Design wechseln",
@@ -294,6 +294,80 @@
           "other": "{count} Elemente"
         }
       }
+    },
+    "plugins": {
+      "title": "Plugins · Parallax",
+      "label": "Plugins",
+      "heading": "Plugins für Parallax",
+      "description": "Folienelemente von Menschen, die Parallax nutzen: Plots, Simulationen und Diagramme, jedes aus einem GitHub-Repo und vor der Aufnahme in die Liste geprüft.",
+      "search": "Plugins durchsuchen",
+      "sortBy": "Sortieren nach",
+      "sort": {
+        "installs": "Meistinstalliert",
+        "new": "Neueste",
+        "updated": "Kürzlich aktualisiert"
+      },
+      "category": "Kategorie",
+      "all": "Alle",
+      "none": "Keine passenden Plugins.",
+      "empty": "Noch sind keine Plugins gelistet.",
+      "installs": {
+        "one": "1 Installation",
+        "other": "{count} Installationen"
+      },
+      "categories": {
+        "math": "Mathematik",
+        "physics": "Physik",
+        "chemistry": "Chemie",
+        "biology": "Biologie",
+        "astronomy": "Astronomie",
+        "data": "Daten",
+        "computer science": "Informatik",
+        "teaching": "Lehre",
+        "other": "Sonstiges"
+      },
+      "publish": {
+        "title": "Eigenes Plugin erstellen",
+        "intro": "Ein Plugin ist ein öffentliches GitHub-Repo mit einer Webseite, dem Element, und einem Manifest, das es beschreibt. Die <link>Plugin-Vorlage</link> ist zum Kopieren gedacht: Sie enthält ein funktionierendes Beispiel, ein Pendel, mit Build, Tests und einer Prüfung der Regeln, die Parallax anwendet.",
+        "useTemplate": "Vorlage verwenden",
+        "fork": "Forken",
+        "copy": "<strong>Kopiere die Vorlage.</strong> Wähle „Vorlage verwenden“, melde dich bei Bedarf bei GitHub an und benenne das neue Repo nach deinem Plugin, etwa <code>parallax-orbits</code>. Beim ersten Push benennt eine GitHub Action das Plugin nach dem Repo: Seine ID wird <code>{pluginId}</code> und sein Name Orbits. Wenn du stattdessen forken möchtest, wähle „Fork“ und führe in deiner Kopie einmal <code>npm run setup</code> aus, denn ein Fork führt die Action nicht aus. Die Vorlage zu verwenden ist einfacher: Dein Plugin bekommt eine eigene Historie.",
+        "make": "<strong>Mach es zu deinem.</strong> Klone dein Repo und ersetze das Pendel in <code>src/</code> durch dein eigenes Element. Du brauchst Node 18 oder neuer, sonst nichts:",
+        "build": "schreibt die Seite des Plugins nach dist/",
+        "test": "die Tests des Beispiels, und ob dist/ zu src/ passt",
+        "check": "die Regeln, die Parallax beim Import anwendet",
+        "try": "Um das Element außerhalb von Parallax auszuprobieren, öffne <code>dist/sandbox.html</code> im Browser. Die Anleitung <link>Plugins schreiben</link> erklärt das Manifest, die Seite und worauf sie zugreifen kann.",
+        "tag": "<strong>Versehe eine Version mit einem Tag.</strong> Trage in <code>parallax-plugin.json</code> und <code>package.json</code> dieselbe Version ein, committe und pushe einen Tag dafür:",
+        "publish": "<strong>Veröffentliche es.</strong> Öffne im Editor Plugins › Plugins durchsuchen… › Veröffentlichen, füge die Adresse deines Repos ein und wähle den Tag. Ein Admin prüft jede Version, und nach der Freigabe erscheint sie hier. Spätere Versionen werden von selbst gefunden: Parallax sucht jede Nacht nach neuen Versions-Tags."
+      },
+      "page": {
+        "title": "{name} · Parallax-Plugins",
+        "allPlugins": "← Alle Plugins",
+        "version": "Version {version}",
+        "install": "In Parallax installieren",
+        "installNote": "Sein Element findest du dann im Plugins-Menü des Editors.",
+        "frameTitle": "{name}, live",
+        "hint": "Live auf einer neuen Folie, mit den Einstellungen, mit denen ein neues Element beginnt.",
+        "noReadme": "Dieses Plugin hat keine README.",
+        "details": "Details",
+        "versions": "Versionen",
+        "noSites": "Keine anderen Websites",
+        "facts": {
+          "version": "Version",
+          "updated": "Aktualisiert",
+          "listed": "Gelistet",
+          "installs": "Installationen",
+          "license": "Lizenz",
+          "elements": "Elemente",
+          "reaches": "Greift zu auf",
+          "source": "Quellcode",
+          "homepage": "Website"
+        }
+      }
+    },
+    "support": {
+      "title": "Hilfe und Support · Parallax",
+      "description": "Finde Antworten in der Parallax-Doku, melde ein Problem oder schreib dem Support eine E-Mail."
     }
   },
   "join": {
