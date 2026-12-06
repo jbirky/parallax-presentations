@@ -130,6 +130,21 @@ export const TUTORIALS = [
     ],
     docs: ['tutorials/graphs', 'tutorials/ai-agents'],
   },
+  {
+    slug: 'translations',
+    minutes: 6,
+    cover: 'present',
+    steps: [
+      { shot: 'language', where: ['common.settings', 'editor.settings.contentLanguage'], pins: ['content', 'help', 'none'] },
+      { shot: 'add', where: ['common.settings', 'translate.languages.heading', 'translate.languages.add'], pins: ['language', 'counts', 'review', 'swap', 'more'] },
+      { shot: 'review', where: ['translate.languages.heading', 'translate.languages.review'], pins: ['filters', 'source', 'box', 'status'] },
+      { shot: 'machine', where: ['translate.switch.review'], pins: ['browser', 'deepl', 'chat', 'keys'] },
+      { shot: 'drafts', where: ['translate.switch.review'], pins: ['done', 'draft', 'fix', 'all'], tip: true },
+      { shot: 'edit', where: ['translate.switch.label'], pins: ['switch', 'banner', 'slide', 'status'], tip: true },
+      { shot: 'present', where: ['editor.present.present ▾', 'tutorials.where.languageMenu'], pins: ['menu', 'languages'] },
+    ],
+    docs: ['tutorials/translating'],
+  },
 ];
 
 export const tutorialBySlug = slug => TUTORIALS.find(t => t.slug === slug) || null

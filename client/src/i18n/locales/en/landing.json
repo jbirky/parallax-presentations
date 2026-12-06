@@ -580,6 +580,27 @@
         "Works with Claude, ChatGPT and other apps that connect to MCP servers"
       ]
     },
+    "collab": {
+      "name": "Work collaboratively",
+      "short": "Edit one talk together, live",
+      "title": "Write the talk together, at the same time",
+      "lede": "Send co-authors an invite link and edit the same presentation at once. Everyone’s changes appear as they’re made, with nothing to save, and the editor shows who’s on which slide and what they’ve selected.",
+      "facts": [["Invite link", "Anyone who opens it while signed in becomes an editor. Turn it off or replace it at any time."], ["Live editing", "Changes arrive as they’re typed. A box someone is typing in stays theirs until they finish."], ["Who’s where", "A picture for each editor, a dot on the slide they’re on, an outline on what they’ve selected."], ["Undo", "Takes back only your own changes, never a co-author’s."], ["History", "Save versions as you go, and restore any of them."], ["AI collaborators", "Give Claude or ChatGPT a link of its own, and it edits beside you like another person."], ["Plans", "Free presentations take one co-author; Pro and Team as many as you like."]],
+      "shotAlt": "The Parallax editor with three people and Claude editing one talk: their pictures by the title, outlines on what each has selected, and a note that Maya Chen is editing a text box",
+      "caption": "Sam, Maya and Claude at work on one talk, in the real editor.",
+      "links": ["Editing with others", "The tutorial, step by step"]
+    },
+    "live": {
+      "name": "Live links and polls",
+      "short": "Your audience follows and answers on their phones",
+      "title": "Present live, and let the room answer",
+      "lede": "Start Live Present and your audience gets a link that follows your slides as you move through them. Each poll slide shows a QR code and a short address: people answer on their phones, with no account or app, and the votes fill the slide while you talk.",
+      "facts": [["Live link", "Copy it from the LIVE bar. Anyone who opens it sees the slide you’re on, on their own screen."], ["Joining a poll", "Scan the QR code, or type the short address and its six-character code."], ["Kinds of poll", "Multiple choice, quizzes, numbers, ratings, word clouds, Q&A with upvotes, and a market game."], ["On the slide", "Bars, word clouds and graphs fill in as answers arrive. A quiz shows its answer at your click."], ["Afterward", "Each session’s answers for 30 days, as a table or a CSV file."], ["Privacy", "Answers are anonymous. Up to 50 phones on Free, 500 on paid plans."]],
+      "phonesAlt": "Two phones answering polls: one has picked an answer to a multiple-choice question, the other is typing a price",
+      "shotAlt": "A poll slide during Live Present: bars for each answer with their percentages, a QR code, the short address and the code K7M2QD, and a LIVE badge counting 24 viewers",
+      "caption": "A poll slide in Live Present, and phones answering it.",
+      "links": ["Audience polls", "The tutorial, step by step"]
+    },
     "tabs": "Features",
     "new": "New",
     "showCode": "Show code",

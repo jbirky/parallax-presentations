@@ -11,6 +11,7 @@ import { useState } from 'react'
 import { track } from '../../utils/analytics'
 import SlideFrame from './SlideFrame'
 import GitGraph from './GitGraph'
+import { useShots } from './Tutorials'
 import { useT, Trans, activeLocale } from '../../i18n'
 import { TRANSLATE_LANGS } from '../../examples/translateWords'
 
@@ -20,6 +21,8 @@ export const FEATURES = [
   { key: 'data' },
   { key: 'figures', isNew: true },
   { key: 'ai', isNew: true },
+  { key: 'collab', isNew: true },
+  { key: 'live', isNew: true },
   { key: 'git' },
   { key: 'plugins' },
   { key: 'cite' },
@@ -178,6 +181,18 @@ function Code({ name, kind, children }) {
   )
 }
 
+// A screenshot of the real editor from a tutorial (the Tutorials tab's,
+// client/public/tutorials), in the language showing when it was taken in it
+function Shot({ slug, name, alt, caption }) {
+  const shot = useShots()(slug, name)
+  return (
+    <figure className="lp-proof-deck lp-proof-shot">
+      <img src={shot.src} width={shot.meta?.w} height={shot.meta?.h} alt={alt} loading="lazy" decoding="async" />
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  )
+}
+
 // rows: [term, words] from the catalog; live: the places of rows that are live
 function Facts({ rows, live = [] }) {
   return <dl className="lp-facts-list">{(Array.isArray(rows) ? rows : []).map(([k, v], i) => <div key={k}><dt>{k}</dt><dd className={live.includes(i) ? 'live' : undefined}>{v}</dd></div>)}</dl>
@@ -261,6 +276,27 @@ function Panel({ feature, guestEnabled }) {
         </div>
       </div>
       <Links words={k('links')} links={[['#docs/tutorials/export-sharing']]} />
+    </>)
+    case 'collab': return (<>
+      <h3>{k('title')}</h3>
+      <p className="lp-lede">{k('lede')}</p>
+      <div className="lp-proof">
+        <div className="lp-proof-side"><Facts rows={k('facts')} /></div>
+        <Shot slug="collaborators" name="together" alt={k('shotAlt')} caption={k('caption')} />
+      </div>
+      <Links words={k('links')} links={[['#docs/tutorials/editing-with-others'], ['#tutorials/collaborators']]} />
+    </>)
+    case 'live': return (<>
+      <h3>{k('title')}</h3>
+      <p className="lp-lede">{k('lede')}</p>
+      <div className="lp-proof">
+        <div className="lp-proof-side">
+          <Shot slug="live-polls" name="phones" alt={k('phonesAlt')} />
+          <Facts rows={k('facts')} />
+        </div>
+        <Shot slug="live-polls" name="votes" alt={k('shotAlt')} caption={k('caption')} />
+      </div>
+      <Links words={k('links')} links={[['#docs/tutorials/live-polls'], ['#tutorials/live-polls']]} />
     </>)
     case 'translate': return <TranslatePanel k={k} />
     case 'ai': return (<>

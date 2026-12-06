@@ -351,7 +351,7 @@ describe('what sets Parallax apart', () => {
 
   it('moves between features with the arrow keys', async () => {
     await mount()
-    expect(tabs().map(t => t.querySelector('b').firstChild.textContent)).toEqual(['Interactive embeds', 'Live data', 'Layered figures', 'AI collaborators', 'GitHub', 'Plugins', 'BibTeX citations', 'Translations'])
+    expect(tabs().map(t => t.querySelector('b').firstChild.textContent)).toEqual(['Interactive embeds', 'Live data', 'Layered figures', 'AI collaborators', 'Work collaboratively', 'Live links and polls', 'GitHub', 'Plugins', 'BibTeX citations', 'Translations'])
     await act(async () => tabs()[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })))
     expect(selected()).toMatch(/^Live data/)
     await act(async () => tabs()[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })))
@@ -364,6 +364,20 @@ describe('what sets Parallax apart', () => {
     expect(selected()).toMatch(/^Translations/)
     await act(async () => tabs().at(-1).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })))
     expect(selected()).toMatch(/^Interactive embeds/)
+  })
+
+  it('shows editing together and Live Present in screenshots from the tutorials', async () => {
+    await mount()
+    const open = async name => act(async () => tabs().find(t => t.textContent.startsWith(name)).click())
+    const shots = () => [...el.querySelectorAll('.lp-feature .lp-proof-shot img')].map(i => i.getAttribute('src'))
+    await open('Work collaboratively')
+    expect(selected()).toMatch(/^Work collaboratively/)
+    expect(shots()).toEqual(['/tutorials/collaborators/together.webp'])
+    expect(el.querySelector('.lp-feature a[href="#tutorials/collaborators"]')).toBeTruthy()
+    await open('Live links and polls')
+    expect(shots()).toEqual(['/tutorials/live-polls/phones.webp', '/tutorials/live-polls/votes.webp'])
+    expect(el.querySelector('.lp-feature').textContent).toContain('QR code')
+    expect(el.querySelector('.lp-feature a[href="#docs/tutorials/live-polls"]')).toBeTruthy()
   })
 
   it('keeps the live data’s query behind Show code', async () => {

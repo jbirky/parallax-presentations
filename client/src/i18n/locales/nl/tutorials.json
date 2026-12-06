@@ -51,7 +51,8 @@
     "plus": "+",
     "inviteLink": "De uitnodigingslink",
     "editor": "De editor",
-    "rightClickFigure": "Klik met rechts op de figuur"
+    "rightClickFigure": "Klik met rechts op de figuur",
+    "languageMenu": "De taalknop, naast Volledig scherm"
   },
   "first-talk": {
     "title": "Je eerste presentatie",
@@ -607,6 +608,91 @@
     "docs": [
       "Een matplotlib-figuur importeren",
       "AI-agents (import_plot)"
+    ]
+  },
+  "translations": {
+    "title": "Een presentatie vertalen",
+    "summary": "Voeg een taal toe aan een praatje, vertaal alle teksten in één keer met DeepL, Google, je browser of een AI-chat, kijk de concepten na en presenteer in beide talen.",
+    "uses": [
+      "Vertalingen",
+      "Nakijktabel",
+      "Machinevertaling",
+      "Bewerkingstaal"
+    ],
+    "steps": {
+      "language": {
+        "title": "Geef aan in welke taal de dia’s zijn",
+        "text": "Open Instellingen, naast Plug-ins, en kies onder Taal van de inhoud de taal waarin de dia’s geschreven zijn. Vertalingen gaan daarvan uit. Nieuwe presentaties hebben al de taal waarin Parallax wordt getoond.",
+        "pins": {
+          "content": "De taal waarin de dia’s geschreven zijn: hier Engels.",
+          "help": "Ze vertelt ook schermlezers, zoekmachines en de woordafbreking in welke taal de dia’s zijn.",
+          "none": "De talen waarin het praatje vertaald is: nog geen."
+        }
+      },
+      "add": {
+        "title": "Voeg een taal toe",
+        "text": "Kies een taal onder Taal toevoegen. Die komt in de lijst met een telling van haar teksten, eerst allemaal ontbrekend. De dia’s, afbeeldingen en grafieken blijven gedeeld tussen talen: elke vertaling heeft alleen haar eigen woorden, en eigen vakgroottes als de woorden meer ruimte nodig hebben.",
+        "pins": {
+          "language": "Spaans, de nieuwe vertaling.",
+          "counts": "Hoeveel van haar teksten nagekeken, concept, verouderd of ontbrekend zijn.",
+          "review": "Opent de nakijktabel voor Spaans (de volgende stap).",
+          "swap": "Maakt Spaans de eigen taal van de dia’s, en houdt het Engels als vertaling.",
+          "more": "Nog een taal toevoegen. Met het Free-abonnement van de gehoste site heeft een praatje één vertaling; Pro en Team zoveel je wilt."
+        }
+      },
+      "review": {
+        "title": "Open de nakijktabel",
+        "text": "De nakijktabel toont elke tekst van het praatje in dia-volgorde: titels, tekstvakken, sprekersnotities en de titel van de presentatie. Ze opent naast de editor, zodat de dia in beeld blijft. Klik op een rij om haar dia te tonen.",
+        "pins": {
+          "filters": "Toon alleen ontbrekende, concept-, verouderde of nagekeken teksten, of die van één dia.",
+          "source": "De Engelse tekst.",
+          "box": "Typ hier het Spaans. Het wordt bewaard als je het vak verlaat, en telt als nagekeken.",
+          "status": "Ontbrekend: nog niet vertaald. Kijkers zien op die plek de Engelse tekst."
+        }
+      },
+      "machine": {
+        "title": "Vertaal ze allemaal in één keer",
+        "text": "De knoppen bovenaan vertalen alle ontbrekende en verouderde teksten in één keer, en bewaren de resultaten als concepten om te lezen. Formules, citaten en code in tekstvakken blijven precies zoals ze zijn.",
+        "pins": {
+          "browser": "De ingebouwde vertaler van Chrome, op je eigen computer: er wordt niets verstuurd.",
+          "deepl": "DeepL of Google Translate, met een sleutel van je eigen account bij de dienst. Beide hebben gratis tegoed.",
+          "chat": "Elke AI-chat: kopieer de teksten met instructies, plak ze erin en plak het antwoord hier terug.",
+          "keys": "Waar je een DeepL- of Google-sleutel toevoegt, versleuteld bewaard op de server."
+        }
+      },
+      "drafts": {
+        "title": "Lees de concepten",
+        "text": "Elke machinevertaling komt binnen als concept. Lees ze, verbeter ze zo nodig in hun vak en bevestig ze. Een verbeterde tekst telt meteen als nagekeken.",
+        "pins": {
+          "done": "Hoeveel teksten vertaald zijn, en welke overgeslagen.",
+          "draft": "Concept: machinaal vertaald, nog niet nagekeken. Bevestigen markeert het als nagekeken.",
+          "fix": "Pas hier de formulering aan als het concept er naast zat.",
+          "all": "Markeert alle concepten in één keer als nagekeken."
+        },
+        "tip": "Grafieken, diagrammen en muzieknotatie zijn geschreven in eigen kleine talen die een vertaler zou breken, dus worden ze overgeslagen. Vertaal die met de hand in de tabel, of met een AI-chat."
+      },
+      "edit": {
+        "title": "Bewerk de dia’s in het Spaans",
+        "text": "Kies Spaans in de schakelaar Bewerkingstaal om de dia’s te zien zoals Spaanse lezers ze zien. Verander de woorden, en maak een vak breder als een langere zin ruimte nodig heeft: Spaans houdt eigen groottes, en de Engelse dia verschuift niet. Dia’s toevoegen of afbeeldingen wijzigen doe je in het Engels.",
+        "pins": {
+          "switch": "De schakelaar Bewerkingstaal: Engels of een van de vertalingen.",
+          "banner": "Welke taal je bewerkt, met een weg terug naar het Engels.",
+          "slide": "De dia, in het Spaans.",
+          "status": "De status van de geselecteerde tekst, met Bevestigen voor een concept."
+        },
+        "tip": "Verander je later de Engelse tekst, dan worden de vertalingen als verouderd gemarkeerd, niet verwijderd. Kijkers zien het oude Spaans tot je het bijwerkt, en een nieuwe vertaalronde doet alleen die opnieuw."
+      },
+      "present": {
+        "title": "Presenteer en deel in beide talen",
+        "text": "Presenteren, gedeelde links en exports nemen allemaal een taal. Kijkers kiezen de hunne in het menu naast Volledig scherm, en blijven op dezelfde dia. Een gedeelde link opent in de taal van de kijker als het praatje die heeft; Delen › Opent in kiest één taal voor iedereen.",
+        "pins": {
+          "menu": "Het taalmenu, naast Volledig scherm.",
+          "languages": "De talen van het praatje. Een taal met alleen concepten is gemarkeerd als Machinaal vertaald."
+        }
+      }
+    },
+    "docs": [
+      "Presentaties vertalen"
     ]
   }
 }

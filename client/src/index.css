@@ -1345,6 +1345,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-proof-deck { margin: 0; min-width: 0; }
 .lp-proof-deck .lp-frame { box-shadow: none; outline: 1px solid var(--lp-line); }
 .lp-proof-deck figcaption { margin-top: 10px; font-size: 13px; color: var(--lp-faint); }
+.lp-proof-shot img { display: block; width: 100%; height: auto; outline: 1px solid var(--lp-line); background: var(--lp-raise); }
 .lp-code { min-width: 0; }
 .lp-code-name { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font: 600 11.5px var(--lp-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--lp-faint); }
 .lp-code pre { margin: 0; padding: 14px; overflow-x: auto; background: #000; border: 1px solid var(--lp-line); font: 11.5px/1.6 var(--lp-mono); color: #dcdcd6; white-space: pre; }

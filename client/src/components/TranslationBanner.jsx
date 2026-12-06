@@ -25,7 +25,7 @@ export default function TranslationBanner({ lang, source, segments = [], onSwitc
   const toConfirm = [...draft, ...stale]
   return (
     <div className="translation-banner" role="status" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, marginBottom: 8, fontSize: 12 }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 8, padding: '4px 12px', borderRadius: 14, background: 'rgba(99,102,241,0.14)', color: 'var(--text-primary)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 8, padding: '4px 12px', borderRadius: 14, background: 'color-mix(in srgb, var(--accent) 14%, var(--bg-card))', border: '1px solid var(--border)', color: 'var(--text-primary)' }}>
         <span>{t('translate.banner.editing', { lang: name(lang), source: sourceName })}</span>
         <button type="button" style={pill} onClick={onSwitchToSource}>{t('translate.banner.switchBack', { source: sourceName })}</button>
         <button type="button" style={pill} onClick={onReview}>{t('translate.switch.review')}</button>

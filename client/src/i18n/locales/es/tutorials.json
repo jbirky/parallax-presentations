@@ -51,7 +51,8 @@
     "plus": "+",
     "inviteLink": "El enlace de invitación",
     "editor": "El editor",
-    "rightClickFigure": "Clic derecho en la figura"
+    "rightClickFigure": "Clic derecho en la figura",
+    "languageMenu": "El botón de idioma, junto a Pantalla completa"
   },
   "first-talk": {
     "title": "Tu primera charla",
@@ -607,6 +608,91 @@
     "docs": [
       "Importar una figura de matplotlib",
       "Agentes de IA (import_plot)"
+    ]
+  },
+  "translations": {
+    "title": "Traduce una presentación",
+    "summary": "Agrega un idioma a una charla, traduce todos los textos a la vez con DeepL, Google, tu navegador o un chat de IA, revisa los borradores y presenta en cualquiera de los dos idiomas.",
+    "uses": [
+      "Traducciones",
+      "Tabla de revisión",
+      "Traducción automática",
+      "Idioma de edición"
+    ],
+    "steps": {
+      "language": {
+        "title": "Indica en qué idioma están las diapositivas",
+        "text": "Abre Configuración, junto a Plugins, y elige en Idioma del contenido el idioma en que están escritas las diapositivas. Las traducciones parten de él. Las presentaciones nuevas ya tienen el idioma en que se muestra Parallax.",
+        "pins": {
+          "content": "El idioma en que están escritas las diapositivas: aquí, inglés.",
+          "help": "También indica a los lectores de pantalla, los buscadores y la separación silábica en qué idioma están las diapositivas.",
+          "none": "Los idiomas a los que está traducida la charla: ninguno todavía."
+        }
+      },
+      "add": {
+        "title": "Agrega un idioma",
+        "text": "Elige un idioma en Agregar un idioma. Se suma a la lista con un recuento de sus textos, todos faltantes al principio. Las diapositivas, imágenes y gráficos se comparten entre idiomas: cada traducción guarda solo sus propias palabras, y sus propios tamaños de cuadro cuando las palabras necesitan más espacio.",
+        "pins": {
+          "language": "Español, la nueva traducción.",
+          "counts": "Cuántos de sus textos están revisados, en borrador, desactualizados o faltan.",
+          "review": "Abre la tabla de revisión del español (el siguiente paso).",
+          "swap": "Hace del español el idioma propio de las diapositivas y guarda el inglés como traducción.",
+          "more": "Agrega otro idioma. En el plan Free del sitio alojado, una charla admite una traducción; Pro y Team, todas las que quieras."
+        }
+      },
+      "review": {
+        "title": "Abre la tabla de revisión",
+        "text": "La tabla de revisión enumera todos los textos de la charla en el orden de las diapositivas: títulos, cuadros de texto, notas del orador y el título de la presentación. Se abre a un lado del editor, así que la diapositiva sigue a la vista. Haz clic en una fila para mostrar su diapositiva.",
+        "pins": {
+          "filters": "Muestra solo los textos faltantes, en borrador, desactualizados o revisados, o los de una diapositiva.",
+          "source": "El texto en inglés.",
+          "box": "Escribe aquí el español. Se guarda al salir del cuadro y cuenta como revisado.",
+          "status": "Faltante: todavía sin traducir. Quien mira ve el texto en inglés en su lugar."
+        }
+      },
+      "machine": {
+        "title": "Tradúcelos todos a la vez",
+        "text": "Los botones de arriba traducen de una vez todos los textos faltantes y desactualizados, y guardan los resultados como borradores para que los leas. Las fórmulas, citas y código dentro de los cuadros de texto se mantienen tal cual.",
+        "pins": {
+          "browser": "El traductor integrado de Chrome, en tu propia computadora: no se envía nada a ningún sitio.",
+          "deepl": "DeepL o Google Translate, con una clave de tu propia cuenta en el servicio. Ambos tienen cuotas gratuitas.",
+          "chat": "Cualquier chat de IA: copia los textos con instrucciones, pégalos y luego pega la respuesta aquí.",
+          "keys": "Donde agregas una clave de DeepL o Google, guardada cifrada en el servidor."
+        }
+      },
+      "drafts": {
+        "title": "Lee los borradores",
+        "text": "Cada traducción automática llega como borrador. Lee cada una, corrígela en su cuadro si hace falta y confírmala. Un texto corregido cuenta como revisado de inmediato.",
+        "pins": {
+          "done": "Cuántos textos se tradujeron y cuáles se omitieron.",
+          "draft": "Borrador: traducido por máquina, aún sin revisar. Confirmar lo marca como revisado.",
+          "fix": "Cambia aquí la redacción si el borrador se equivocó.",
+          "all": "Marca todos los borradores como revisados a la vez."
+        },
+        "tip": "Los gráficos, diagramas y la notación musical están escritos en pequeños lenguajes propios que un traductor rompería, así que se omiten. Tradúcelos a mano en la tabla o con un chat de IA."
+      },
+      "edit": {
+        "title": "Edita las diapositivas en español",
+        "text": "Elige español en el selector Idioma de edición para ver las diapositivas como las verá quien lee en español. Cambia las palabras y ensancha un cuadro si una frase más larga necesita espacio: el español guarda sus propios tamaños y la diapositiva en inglés no se mueve. Agregar diapositivas o cambiar imágenes se hace en inglés.",
+        "pins": {
+          "switch": "El selector Idioma de edición: inglés o una de sus traducciones.",
+          "banner": "Qué idioma estás editando, con un botón para volver al inglés.",
+          "slide": "La diapositiva, en español.",
+          "status": "El estado del texto seleccionado, con Confirmar para un borrador."
+        },
+        "tip": "Si después cambias el texto en inglés, sus traducciones se marcan como desactualizadas, no se borran. Quien mira sigue viendo el español anterior hasta que lo actualices, y una nueva pasada del traductor rehace solo esos textos."
+      },
+      "present": {
+        "title": "Presenta y comparte en cualquiera de los dos idiomas",
+        "text": "Presentar, los enlaces compartidos y las exportaciones admiten un idioma. Quien mira elige el suyo en el menú junto a Pantalla completa y sigue en la misma diapositiva. Un enlace compartido se abre en el idioma de quien lo abre si la charla lo tiene; Compartir › Se abre en fija un idioma para todos.",
+        "pins": {
+          "menu": "El menú de idiomas, junto a Pantalla completa.",
+          "languages": "Los idiomas de la charla. Un idioma que solo tiene borradores aparece como Traducción automática."
+        }
+      }
+    },
+    "docs": [
+      "Traducir presentaciones"
     ]
   }
 }

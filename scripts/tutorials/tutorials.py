@@ -1244,6 +1244,134 @@ def plot_import(s):
     ])
 
 
+# ── Translate a presentation ───────────────────────────────────────────────
+
+# The sample talk in Spanish, as a translation service would send it back
+SPANISH = {
+    TALK: 'La materia oscura en diez minutos',
+    'Start with the puzzle. Ask who has seen a rotation curve.': 'Empieza por el enigma. Pregunta quién ha visto una curva de rotación.',
+    'Journal club · November 2026': 'Club de lectura · noviembre de 2026',
+    'Galaxies spin too fast': 'Las galaxias giran demasiado rápido',
+    'Outer stars orbit as fast as inner ones': 'Las estrellas exteriores orbitan tan rápido como las interiores',
+    'Two clues, forty years apart': 'Dos pistas, con cuarenta años de diferencia',
+    'Zwicky, 1933: the Coma cluster': 'Zwicky, 1933: el cúmulo de Coma',
+    'How much of the matter is dark?': '¿Cuánta materia es oscura?',
+    'About 84%, from the cosmic microwave background': 'Alrededor del 84 %, según el fondo cósmico de microondas',
+    'Lensing sees it too': 'Las lentes gravitacionales también la ven',
+    'Mass bends light whether it shines or not': 'La masa curva la luz, brille o no',
+    'Questions': 'Preguntas',
+    'Thank you': 'Gracias',
+}
+
+
+def deck_settings(page):
+    page.get_by_role('button', name='Deck settings').click()
+    page.get_by_role('heading', name='Deck settings').wait_for()
+    page.wait_for_timeout(400)
+
+
+def translations(s):
+    page, h = s.page, s.h
+    build_talk(page)
+    # A DeepL key saved under Translation services, and DeepL's answers
+    h.extra['/api/translate/config'] = {'deepl': True, 'google': False}
+    h.extra['/api/translate'] = lambda method, body: {'texts': [SPANISH.get(t.strip(), t) for t in body['texts']]}
+
+    # The language the slides are written in
+    settings = page.get_by_role('button', name='Deck settings')
+    deck_settings(page)
+    dialog = page.get_by_role('heading', name='Deck settings').locator('xpath=../..')
+    content = page.locator('#deck-lang')
+    content.select_option('en')
+    page.wait_for_timeout(300)
+    content.scroll_into_view_if_needed()
+    s.shot('language', clip=[page.get_by_text('Resolution', exact=True).first, page.get_by_text('Each translation keeps its own words', exact=False)], pad=16, pins=[
+        ('content', content),
+        ('help', page.get_by_text('Marks the language the slides are written in', exact=False)),
+        ('none', page.get_by_text('No translations yet.', exact=True)),
+    ])
+
+    # Add Spanish
+    page.locator('#deck-add-lang').select_option('es')
+    page.wait_for_timeout(500)
+    row = page.get_by_role('button', name='Review', exact=True).locator('xpath=../..')
+    s.shot('add', clip=[page.get_by_text('Translations', exact=True).first, page.get_by_text('Each translation keeps its own words', exact=False)], pad=16, pins=[
+        ('language', row),
+        ('counts', page.locator('.translation-counts')),
+        ('review', page.get_by_role('button', name='Review', exact=True)),
+        ('swap', page.get_by_role('button', name='Make this the source language')),
+        ('more', page.locator('#deck-add-lang')),
+    ])
+
+    # The review table, at the side of the editor
+    page.get_by_role('button', name='Review', exact=True).click()
+    panel = page.locator('.translation-review')
+    panel.wait_for()
+    page.wait_for_timeout(600)
+    s.shot('review', clip=panel, pins=[
+        ('filters', [panel.get_by_label('Status', exact=True), panel.get_by_label('Slide', exact=True)]),
+        ('source', panel.locator('.translation-source').nth(4)),
+        ('box', panel.locator('tbody tr').nth(4).locator('td').nth(3)),
+        ('status', panel.locator('tbody tr').nth(4).locator('td').last),
+    ])
+
+    # Translate every missing text at once
+    deepl = panel.get_by_role('button', name='Translate with DeepL')
+    first = panel.locator('tbody tr').nth(1)
+    s.shot('machine', clip=[panel.get_by_role('heading').first, first], pad=8, pins=[
+        ('browser', panel.get_by_role('button', name='Translate with your browser')),
+        ('deepl', deepl),
+        ('chat', [panel.get_by_role('button', name='Copy for an AI chat'), panel.get_by_role('button', name='Paste translations')]),
+        ('keys', panel.get_by_role('button', name='Translation services')),
+    ])
+    deepl.click()
+    panel.get_by_text('Translated as drafts', exact=False).wait_for(timeout=15000)
+    page.wait_for_timeout(600)
+    s.shot('drafts', clip=panel, pins=[
+        ('done', panel.locator('.translation-notice')),
+        ('draft', panel.locator('tbody tr').nth(4).locator('td').last),
+        ('fix', panel.locator('tbody tr').nth(4).locator('td').nth(3)),
+        ('all', panel.get_by_role('button', name=re.compile(r'^Confirm all drafts'))),
+    ])
+    panel.get_by_role('button', name='Close').click()
+    page.wait_for_timeout(400)
+
+    # Edit the slides in Spanish
+    switch = page.get_by_label('Editing language')
+    switch.select_option('es')
+    page.wait_for_timeout(800)
+    go_slide(page, 2)
+    on_slide(page, 'Las galaxias giran demasiado rápido').click()
+    page.wait_for_timeout(500)
+    banner = page.locator('.translation-banner')
+    s.shot('edit', clip=(0, 0, 1190, 770), pins=[
+        ('switch', switch),
+        ('banner', banner.locator('div').first),
+        ('slide', on_slide(page, 'Las galaxias giran demasiado rápido')),
+        ('status', banner.locator('.translation-badges')),
+    ])
+    banner.get_by_role('button', name='Confirm').click()
+    page.wait_for_timeout(300)
+    page.keyboard.press('Escape')
+
+    # Present it, in either language
+    with page.expect_popup() as popped:
+        page.get_by_role('button', name='Present', exact=True).first.click()
+    win = popped.value
+    win.wait_for_load_state()
+    win.wait_for_timeout(2500)
+    s.page = win
+    deck = win.frame_locator('iframe').first
+    deck.locator('#lang-btn').click()
+    win.wait_for_timeout(400)
+    s.shot('present', pins=[
+        ('menu', deck.locator('#lang-btn')),
+        ('languages', deck.locator('#lang-list')),
+    ])
+    win.close()
+    s.page = page
+
+
 TUTORIALS = {
     'first-talk': first_talk,
     'citations': citations,
@@ -1252,4 +1380,5 @@ TUTORIALS = {
     'custom-themes': custom_themes,
     'collaborators': collaborators,
     'plot-import': plot_import,
+    'translations': translations,
 }

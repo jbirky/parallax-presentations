@@ -48,7 +48,8 @@
     "plus": "+",
     "inviteLink": "The invite link",
     "editor": "The editor",
-    "rightClickFigure": "Right-click the figure"
+    "rightClickFigure": "Right-click the figure",
+    "languageMenu": "The language button, beside Fullscreen"
   },
   "first-talk": {
     "title": "Your first talk",
@@ -604,6 +605,91 @@
     "docs": [
       "Importing a matplotlib figure",
       "AI agents (import_plot)"
+    ]
+  },
+  "translations": {
+    "title": "Translate a presentation",
+    "summary": "Add a language to a talk, translate every text at once with DeepL, Google, your browser or an AI chat, review the drafts, and present in either language.",
+    "uses": [
+      "Translations",
+      "Review table",
+      "Machine translation",
+      "Editing language"
+    ],
+    "steps": {
+      "language": {
+        "title": "Say which language the slides are in",
+        "text": "Open Settings, beside Plugins, and choose the language the slides are written in under Language of the content. Translations start from it. New presentations already have the language Parallax is showing in.",
+        "pins": {
+          "content": "The language the slides are written in: here, English.",
+          "help": "It also tells screen readers, search engines and hyphenation which language the slides are in.",
+          "none": "The languages the talk is translated into: none yet."
+        }
+      },
+      "add": {
+        "title": "Add a language",
+        "text": "Choose a language under Add a language. It joins the list with a count of its texts, all missing at first. The slides, pictures and graphs stay shared between languages: each translation holds only its own words, and its own box sizes when the words need more room.",
+        "pins": {
+          "language": "Spanish, the new translation.",
+          "counts": "How many of its texts are reviewed, drafts, out of date or missing.",
+          "review": "Opens the review table for Spanish (the next step).",
+          "swap": "Makes Spanish the slides’ own language, keeping the English as a translation.",
+          "more": "Add another language. On the hosted site’s Free plan, a talk takes one translation; Pro and Team take as many as you like."
+        }
+      },
+      "review": {
+        "title": "Open the review table",
+        "text": "The review table lists every text in the talk, in slide order: titles, text boxes, speaker notes and the presentation’s title. It opens at the side of the editor, so the slide stays in view. Click a row to show its slide.",
+        "pins": {
+          "filters": "Show only the missing, drafts, out-of-date or reviewed texts, or one slide’s.",
+          "source": "The English text.",
+          "box": "Type the Spanish here. It’s saved when you leave the box, and counts as reviewed.",
+          "status": "Missing: not translated yet. Viewers see the English text in its place."
+        }
+      },
+      "machine": {
+        "title": "Translate them all at once",
+        "text": "The buttons at the top translate every missing and out-of-date text in one go, and save the results as drafts for you to read. Math, citations and code inside text boxes are kept exactly as they are.",
+        "pins": {
+          "browser": "Chrome’s built-in translator, on your own computer: nothing is sent anywhere.",
+          "deepl": "DeepL or Google Translate, with a key from your own account with the service. Both have free allowances.",
+          "chat": "Any AI chat: copy the texts with instructions, paste them in, then paste the reply back.",
+          "keys": "Where you add a DeepL or Google key, kept encrypted on the server."
+        }
+      },
+      "drafts": {
+        "title": "Read the drafts",
+        "text": "Every machine translation arrives as a draft. Read each one, fix it in its box if it needs fixing, and confirm it. A fixed text counts as reviewed straight away.",
+        "pins": {
+          "done": "How many texts were translated, and any that were skipped.",
+          "draft": "Draft: machine translated, not reviewed yet. Confirm marks it reviewed.",
+          "fix": "Change the wording here if the draft got it wrong.",
+          "all": "Marks every draft reviewed at once."
+        },
+        "tip": "Charts, diagrams and music notation are written in small languages of their own, which a translator would break, so they’re skipped. Translate those in the table by hand, or with an AI chat."
+      },
+      "edit": {
+        "title": "Edit the slides in Spanish",
+        "text": "Choose Spanish on the Editing language switch to see the slides as Spanish readers will. Change the words, and widen a box if a longer sentence needs room: Spanish keeps its own sizes, and the English slide doesn’t move. Adding slides or changing pictures is done in English.",
+        "pins": {
+          "switch": "The Editing language switch: English, or one of its translations.",
+          "banner": "Which language you’re editing, with a way back to English.",
+          "slide": "The slide, in Spanish.",
+          "status": "The selected text’s status, with Confirm for a draft."
+        },
+        "tip": "When you change the English text later, its translations are marked out of date, not deleted. Viewers keep seeing the old Spanish until you update it, and a translator run redoes only those."
+      },
+      "present": {
+        "title": "Present and share in either language",
+        "text": "Present, shared links and exports all take a language. Viewers pick theirs from the menu beside Fullscreen, and stay on the same slide. A shared link opens in the viewer’s own language when the talk has it; Share › Opens in sets one language for everyone.",
+        "pins": {
+          "menu": "The language menu, beside Fullscreen.",
+          "languages": "The talk’s languages. A language with only drafts is marked Machine translated."
+        }
+      }
+    },
+    "docs": [
+      "Translating presentations"
     ]
   }
 }

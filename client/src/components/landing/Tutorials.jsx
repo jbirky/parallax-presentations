@@ -25,7 +25,7 @@ const loadedShots = {}
 
 // shot(slug, name) → { src, meta }: the shot in the language showing when
 // it was taken in it, else the English one
-function useShots() {
+export function useShots() {
   const { locale } = useI18n()
   const path = `../../tutorials/shots.${locale}.json`
   const [local, setLocal] = useState(() => loadedShots[locale] ? { locale, shots: loadedShots[locale] } : null)

@@ -584,6 +584,27 @@
         "Funktioniert mit Claude, ChatGPT und anderen Apps, die sich mit MCP-Servern verbinden"
       ]
     },
+    "collab": {
+      "name": "Gemeinsam arbeiten",
+      "short": "Einen Vortrag zusammen bearbeiten, live",
+      "title": "Den Vortrag gemeinsam schreiben, zur selben Zeit",
+      "lede": "Schick Mitautoren einen Einladungslink und bearbeitet dieselbe Präsentation gleichzeitig. Die Änderungen aller erscheinen sofort, ohne Speichern, und der Editor zeigt, wer auf welcher Folie ist und was ausgewählt hat.",
+      "facts": [["Einladungslink", "Wer ihn angemeldet öffnet, wird Bearbeiter. Schalte ihn jederzeit ab oder ersetze ihn."], ["Live bearbeiten", "Änderungen kommen an, während sie getippt werden. Ein Feld, in dem jemand tippt, bleibt seins, bis er fertig ist."], ["Wer ist wo", "Ein Bild für jeden Bearbeiter, ein Punkt auf seiner Folie, ein Rahmen um seine Auswahl."], ["Rückgängig", "Nimmt nur deine eigenen Änderungen zurück, nie die eines Mitautors."], ["Verlauf", "Speichere unterwegs Versionen und stelle jede davon wieder her."], ["KI-Mitarbeiter", "Gib Claude oder ChatGPT einen eigenen Link, und es bearbeitet neben dir wie eine weitere Person."], ["Tarife", "Free-Präsentationen haben einen Mitautor; Pro und Team so viele du willst."]],
+      "shotAlt": "Der Parallax-Editor, in dem drei Personen und Claude einen Vortrag bearbeiten: ihre Bilder neben dem Titel, Rahmen um die Auswahl jedes Einzelnen und ein Hinweis, dass Maya Chen ein Textfeld bearbeitet",
+      "caption": "Sam, Maya und Claude an einem Vortrag, im echten Editor.",
+      "links": ["Mit anderen bearbeiten", "Das Tutorial, Schritt für Schritt"]
+    },
+    "live": {
+      "name": "Live-Links und Umfragen",
+      "short": "Dein Publikum folgt und antwortet am Handy",
+      "title": "Live präsentieren, und der Saal antwortet",
+      "lede": "Starte Live präsentieren, und dein Publikum bekommt einen Link, der deinen Folien folgt, während du weiterklickst. Jede Umfragefolie zeigt einen QR-Code und eine kurze Adresse: Die Leute antworten am Handy, ohne Konto oder App, und die Stimmen füllen die Folie, während du sprichst.",
+      "facts": [["Live-Link", "Kopiere ihn aus der LIVE-Leiste. Wer ihn öffnet, sieht die Folie, auf der du bist, auf dem eigenen Bildschirm."], ["Einer Umfrage beitreten", "Den QR-Code scannen oder die kurze Adresse mit ihrem sechsstelligen Code eintippen."], ["Umfragearten", "Multiple Choice, Quiz, Zahlen, Bewertungen, Wortwolken, Fragen mit Upvotes und ein Marktspiel."], ["Auf der Folie", "Balken, Wortwolken und Graphen füllen sich, während Antworten eintreffen. Ein Quiz zeigt seine Lösung auf deinen Klick."], ["Danach", "Die Antworten jeder Sitzung 30 Tage lang, als Tabelle oder CSV-Datei."], ["Datenschutz", "Antworten sind anonym. Bis zu 50 Handys im Free-Tarif, 500 in den bezahlten."]],
+      "phonesAlt": "Zwei Handys beantworten Umfragen: eines hat bei einer Multiple-Choice-Frage gewählt, das andere tippt einen Preis",
+      "shotAlt": "Eine Umfragefolie in Live präsentieren: Balken für jede Antwort mit Prozenten, ein QR-Code, die kurze Adresse und der Code K7M2QD, und ein LIVE-Abzeichen mit 24 Zuschauern",
+      "caption": "Eine Umfragefolie in Live präsentieren, und Handys, die antworten.",
+      "links": ["Publikumsumfragen", "Das Tutorial, Schritt für Schritt"]
+    },
     "tabs": "Funktionen",
     "new": "Neu",
     "showCode": "Code anzeigen",

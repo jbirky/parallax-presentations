@@ -584,6 +584,27 @@
         "Funciona con Claude, ChatGPT y otras apps que se conectan a servidores MCP"
       ]
     },
+    "collab": {
+      "name": "Trabaja en colaboración",
+      "short": "Editen juntos una charla, en vivo",
+      "title": "Escriban la charla juntos, al mismo tiempo",
+      "lede": "Envía a tus coautores un enlace de invitación y editen la misma presentación a la vez. Los cambios de todos aparecen en el momento, sin nada que guardar, y el editor muestra quién está en cada diapositiva y qué ha seleccionado.",
+      "facts": [["Enlace de invitación", "Quien lo abra con su sesión iniciada pasa a ser editor. Desactívalo o cámbialo cuando quieras."], ["Edición en vivo", "Los cambios llegan mientras se escriben. Un cuadro en el que alguien escribe sigue siendo suyo hasta que termina."], ["Quién está dónde", "Una foto de cada editor, un punto en su diapositiva y un contorno en lo que ha seleccionado."], ["Deshacer", "Revierte solo tus propios cambios, nunca los de un coautor."], ["Historial", "Guarda versiones sobre la marcha y restaura cualquiera."], ["Colaboradores IA", "Dale a Claude o ChatGPT un enlace propio y editará a tu lado como una persona más."], ["Planes", "Las presentaciones Free admiten un coautor; Pro y Team, todos los que quieras."]],
+      "shotAlt": "El editor de Parallax con tres personas y Claude editando una charla: sus fotos junto al título, contornos en lo que cada uno ha seleccionado y un aviso de que Maya Chen está editando un cuadro de texto",
+      "caption": "Sam, Maya y Claude trabajando en una charla, en el editor real.",
+      "links": ["Editar con otras personas", "El tutorial, paso a paso"]
+    },
+    "live": {
+      "name": "Enlaces en vivo y encuestas",
+      "short": "Tu público sigue y responde en su teléfono",
+      "title": "Presenta en vivo y deja que la sala responda",
+      "lede": "Inicia Presentar en vivo y tu público recibe un enlace que sigue tus diapositivas a medida que avanzas. Cada diapositiva de encuesta muestra un código QR y una dirección corta: la gente responde en su teléfono, sin cuenta ni aplicación, y los votos llenan la diapositiva mientras hablas.",
+      "facts": [["Enlace en vivo", "Cópialo desde la barra EN VIVO. Quien lo abra ve la diapositiva en la que estás, en su propia pantalla."], ["Unirse a una encuesta", "Escanea el código QR, o escribe la dirección corta y su código de seis caracteres."], ["Tipos de encuesta", "Opción múltiple, cuestionarios, números, valoraciones, nubes de palabras, preguntas con votos y un juego de mercado."], ["En la diapositiva", "Las barras, nubes de palabras y gráficos se llenan a medida que llegan respuestas. Un cuestionario muestra su respuesta cuando haces clic."], ["Después", "Las respuestas de cada sesión durante 30 días, en una tabla o un archivo CSV."], ["Privacidad", "Las respuestas son anónimas. Hasta 50 teléfonos en Free, 500 en los planes de pago."]],
+      "phonesAlt": "Dos teléfonos respondiendo encuestas: uno ha elegido una respuesta de opción múltiple y el otro está escribiendo un precio",
+      "shotAlt": "Una diapositiva de encuesta en Presentar en vivo: barras para cada respuesta con sus porcentajes, un código QR, la dirección corta y el código K7M2QD, y una insignia EN VIVO con 24 espectadores",
+      "caption": "Una diapositiva de encuesta en Presentar en vivo y teléfonos respondiéndola.",
+      "links": ["Encuestas al público", "El tutorial, paso a paso"]
+    },
     "tabs": "Funciones",
     "new": "Nuevo",
     "showCode": "Mostrar código",

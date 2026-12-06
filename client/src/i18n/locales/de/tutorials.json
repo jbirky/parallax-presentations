@@ -51,7 +51,8 @@
     "plus": "+",
     "inviteLink": "Der Einladungslink",
     "editor": "Der Editor",
-    "rightClickFigure": "Rechtsklick auf die Abbildung"
+    "rightClickFigure": "Rechtsklick auf die Abbildung",
+    "languageMenu": "Die Sprachschaltfläche, neben Vollbild"
   },
   "first-talk": {
     "title": "Dein erster Vortrag",
@@ -607,6 +608,91 @@
     "docs": [
       "Eine matplotlib-Abbildung importieren",
       "KI-Agenten (import_plot)"
+    ]
+  },
+  "translations": {
+    "title": "Eine Präsentation übersetzen",
+    "summary": "Füge einem Vortrag eine Sprache hinzu, übersetze alle Texte auf einmal mit DeepL, Google, deinem Browser oder einem KI-Chat, prüfe die Entwürfe und präsentiere in beiden Sprachen.",
+    "uses": [
+      "Übersetzungen",
+      "Prüftabelle",
+      "Maschinelle Übersetzung",
+      "Bearbeitungssprache"
+    ],
+    "steps": {
+      "language": {
+        "title": "Gib an, in welcher Sprache die Folien sind",
+        "text": "Öffne Einstellungen, neben Plugins, und wähle unter Sprache des Inhalts die Sprache, in der die Folien geschrieben sind. Übersetzungen gehen von ihr aus. Neue Präsentationen haben schon die Sprache, in der Parallax gerade angezeigt wird.",
+        "pins": {
+          "content": "Die Sprache, in der die Folien geschrieben sind: hier Englisch.",
+          "help": "Sie sagt auch Screenreadern, Suchmaschinen und der Silbentrennung, in welcher Sprache die Folien sind.",
+          "none": "Die Sprachen, in die der Vortrag übersetzt ist: noch keine."
+        }
+      },
+      "add": {
+        "title": "Eine Sprache hinzufügen",
+        "text": "Wähle unter Sprache hinzufügen eine Sprache. Sie erscheint in der Liste mit der Zahl ihrer Texte, anfangs alle fehlend. Folien, Bilder und Graphen bleiben allen Sprachen gemeinsam: Jede Übersetzung hat nur ihre eigenen Wörter und, wenn die Wörter mehr Platz brauchen, eigene Boxgrößen.",
+        "pins": {
+          "language": "Spanisch, die neue Übersetzung.",
+          "counts": "Wie viele ihrer Texte geprüft, Entwürfe, veraltet oder fehlend sind.",
+          "review": "Öffnet die Prüftabelle für Spanisch (der nächste Schritt).",
+          "swap": "Macht Spanisch zur eigenen Sprache der Folien und behält das Englische als Übersetzung.",
+          "more": "Eine weitere Sprache hinzufügen. Im Free-Tarif der gehosteten Seite hat ein Vortrag eine Übersetzung; Pro und Team so viele du willst."
+        }
+      },
+      "review": {
+        "title": "Die Prüftabelle öffnen",
+        "text": "Die Prüftabelle listet jeden Text des Vortrags in Folienreihenfolge auf: Titel, Textfelder, Sprechernotizen und den Titel der Präsentation. Sie öffnet sich neben dem Editor, sodass die Folie sichtbar bleibt. Klicke eine Zeile an, um ihre Folie zu zeigen.",
+        "pins": {
+          "filters": "Nur fehlende, Entwürfe, veraltete oder geprüfte Texte zeigen, oder die einer Folie.",
+          "source": "Der englische Text.",
+          "box": "Tippe hier das Spanische. Es wird beim Verlassen des Felds gespeichert und gilt als geprüft.",
+          "status": "Fehlend: noch nicht übersetzt. Zuschauer sehen an seiner Stelle den englischen Text."
+        }
+      },
+      "machine": {
+        "title": "Alle auf einmal übersetzen",
+        "text": "Die Schaltflächen oben übersetzen alle fehlenden und veralteten Texte in einem Zug und speichern die Ergebnisse als Entwürfe zum Lesen. Formeln, Zitate und Code in Textfeldern bleiben genau, wie sie sind.",
+        "pins": {
+          "browser": "Der eingebaute Übersetzer von Chrome, auf deinem eigenen Computer: Nichts wird verschickt.",
+          "deepl": "DeepL oder Google Translate, mit einem Schlüssel aus deinem eigenen Konto beim Dienst. Beide haben kostenlose Kontingente.",
+          "chat": "Jeder KI-Chat: Kopiere die Texte mit Anweisungen, füge sie dort ein und füge die Antwort hier wieder ein.",
+          "keys": "Hier fügst du einen DeepL- oder Google-Schlüssel hinzu, verschlüsselt auf dem Server gespeichert."
+        }
+      },
+      "drafts": {
+        "title": "Die Entwürfe lesen",
+        "text": "Jede maschinelle Übersetzung kommt als Entwurf an. Lies jede, korrigiere sie bei Bedarf in ihrem Feld und bestätige sie. Ein korrigierter Text gilt sofort als geprüft.",
+        "pins": {
+          "done": "Wie viele Texte übersetzt wurden, und welche übersprungen wurden.",
+          "draft": "Entwurf: maschinell übersetzt, noch nicht geprüft. Bestätigen markiert ihn als geprüft.",
+          "fix": "Ändere hier den Wortlaut, wenn der Entwurf danebenliegt.",
+          "all": "Markiert alle Entwürfe auf einmal als geprüft."
+        },
+        "tip": "Diagramme, Schaubilder und Notensatz sind in eigenen kleinen Sprachen geschrieben, die ein Übersetzer zerstören würde, deshalb werden sie übersprungen. Übersetze sie in der Tabelle von Hand oder mit einem KI-Chat."
+      },
+      "edit": {
+        "title": "Die Folien auf Spanisch bearbeiten",
+        "text": "Wähle Spanisch im Schalter Bearbeitungssprache, um die Folien so zu sehen, wie spanische Leser sie sehen. Ändere die Wörter und verbreitere ein Feld, wenn ein längerer Satz Platz braucht: Spanisch behält eigene Größen, und die englische Folie bewegt sich nicht. Folien hinzufügen oder Bilder ändern geschieht auf Englisch.",
+        "pins": {
+          "switch": "Der Schalter Bearbeitungssprache: Englisch oder eine seiner Übersetzungen.",
+          "banner": "Welche Sprache du bearbeitest, mit einem Weg zurück zum Englischen.",
+          "slide": "Die Folie, auf Spanisch.",
+          "status": "Der Status des ausgewählten Texts, mit Bestätigen für einen Entwurf."
+        },
+        "tip": "Änderst du später den englischen Text, werden seine Übersetzungen als veraltet markiert, nicht gelöscht. Zuschauer sehen das alte Spanisch, bis du es aktualisierst, und ein neuer Übersetzerlauf macht nur diese Texte neu."
+      },
+      "present": {
+        "title": "In beiden Sprachen präsentieren und teilen",
+        "text": "Präsentieren, geteilte Links und Exporte nehmen alle eine Sprache an. Zuschauer wählen ihre im Menü neben Vollbild und bleiben auf derselben Folie. Ein geteilter Link öffnet sich in der Sprache des Zuschauers, wenn der Vortrag sie hat; Teilen › Öffnet auf legt eine Sprache für alle fest.",
+        "pins": {
+          "menu": "Das Sprachmenü, neben Vollbild.",
+          "languages": "Die Sprachen des Vortrags. Eine Sprache mit nur Entwürfen ist als Maschinell übersetzt markiert."
+        }
+      }
+    },
+    "docs": [
+      "Präsentationen übersetzen"
     ]
   }
 }

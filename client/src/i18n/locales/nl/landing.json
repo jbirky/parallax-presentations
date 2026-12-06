@@ -581,6 +581,27 @@
         "Werkt met Claude, ChatGPT en andere apps die met MCP-servers verbinden"
       ]
     },
+    "collab": {
+      "name": "Samenwerken",
+      "short": "Samen één praatje bewerken, live",
+      "title": "Schrijf het praatje samen, tegelijk",
+      "lede": "Stuur medeauteurs een uitnodigingslink en bewerk dezelfde presentatie tegelijk. Ieders wijzigingen verschijnen meteen, zonder op te slaan, en de editor laat zien wie op welke dia zit en wat diegene geselecteerd heeft.",
+      "facts": [["Uitnodigingslink", "Wie hem ingelogd opent, wordt bewerker. Zet hem uit of vervang hem wanneer je wilt."], ["Live bewerken", "Wijzigingen komen binnen terwijl ze getypt worden. Een vak waarin iemand typt, blijft van diegene tot die klaar is."], ["Wie zit waar", "Een foto voor elke bewerker, een stip op hun dia, een kader om hun selectie."], ["Ongedaan maken", "Draait alleen je eigen wijzigingen terug, nooit die van een medeauteur."], ["Geschiedenis", "Bewaar onderweg versies, en zet er elk van terug."], ["AI-medewerkers", "Geef Claude of ChatGPT een eigen link, en het bewerkt naast je als nog iemand."], ["Abonnementen", "Free-presentaties hebben één medeauteur; Pro en Team zoveel je wilt."]],
+      "shotAlt": "De Parallax-editor met drie mensen en Claude aan één praatje: hun foto’s bij de titel, kaders om wat elk geselecteerd heeft, en een melding dat Maya Chen een tekstvak bewerkt",
+      "caption": "Sam, Maya en Claude aan het werk aan één praatje, in de echte editor.",
+      "links": ["Bewerken met anderen", "De tutorial, stap voor stap"]
+    },
+    "live": {
+      "name": "Live links en peilingen",
+      "short": "Je publiek volgt en antwoordt op hun telefoon",
+      "title": "Presenteer live, en laat de zaal antwoorden",
+      "lede": "Start Live presenteren en je publiek krijgt een link die je dia’s volgt terwijl je verdergaat. Elke peilingdia toont een QR-code en een kort adres: mensen antwoorden op hun telefoon, zonder account of app, en de stemmen vullen de dia terwijl je praat.",
+      "facts": [["Live link", "Kopieer hem uit de LIVE-balk. Wie hem opent, ziet de dia waar je bent, op het eigen scherm."], ["Meedoen met een peiling", "Scan de QR-code, of typ het korte adres met de code van zes tekens."], ["Soorten peilingen", "Meerkeuze, quizzen, getallen, beoordelingen, woordwolken, vragen met upvotes, en een marktspel."], ["Op de dia", "Balken, woordwolken en grafieken vullen zich terwijl antwoorden binnenkomen. Een quiz toont het antwoord bij jouw klik."], ["Achteraf", "De antwoorden van elke sessie 30 dagen lang, als tabel of als CSV-bestand."], ["Privacy", "Antwoorden zijn anoniem. Tot 50 telefoons met Free, 500 met betaalde abonnementen."]],
+      "phonesAlt": "Twee telefoons die peilingen beantwoorden: de ene heeft een meerkeuzeantwoord gekozen, de andere typt een prijs",
+      "shotAlt": "Een peilingdia tijdens Live presenteren: balken voor elk antwoord met percentages, een QR-code, het korte adres en de code K7M2QD, en een LIVE-badge met 24 kijkers",
+      "caption": "Een peilingdia in Live presenteren, en telefoons die antwoorden.",
+      "links": ["Publiekspeilingen", "De tutorial, stap voor stap"]
+    },
     "tabs": "Functies",
     "new": "Nieuw",
     "showCode": "Code tonen",

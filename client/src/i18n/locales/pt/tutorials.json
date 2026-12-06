@@ -51,7 +51,8 @@
     "plus": "+",
     "inviteLink": "O link de convite",
     "editor": "O editor",
-    "rightClickFigure": "Clique com o botão direito na figura"
+    "rightClickFigure": "Clique com o botão direito na figura",
+    "languageMenu": "O botão de idioma, ao lado de Tela cheia"
   },
   "first-talk": {
     "title": "Sua primeira palestra",
@@ -607,6 +608,91 @@
     "docs": [
       "Importar uma figura do matplotlib",
       "Agentes de IA (import_plot)"
+    ]
+  },
+  "translations": {
+    "title": "Traduza uma apresentação",
+    "summary": "Adicione um idioma a uma palestra, traduza todos os textos de uma vez com DeepL, Google, seu navegador ou um chat de IA, revise os rascunhos e apresente em qualquer um dos idiomas.",
+    "uses": [
+      "Traduções",
+      "Tabela de revisão",
+      "Tradução automática",
+      "Idioma de edição"
+    ],
+    "steps": {
+      "language": {
+        "title": "Diga em que idioma estão os slides",
+        "text": "Abra Configurações, ao lado de Plugins, e escolha em Idioma do conteúdo o idioma em que os slides estão escritos. As traduções partem dele. Apresentações novas já vêm com o idioma em que o Parallax está sendo exibido.",
+        "pins": {
+          "content": "O idioma em que os slides estão escritos: aqui, inglês.",
+          "help": "Ele também informa a leitores de tela, buscadores e à hifenização em que idioma estão os slides.",
+          "none": "Os idiomas para os quais a palestra está traduzida: nenhum ainda."
+        }
+      },
+      "add": {
+        "title": "Adicione um idioma",
+        "text": "Escolha um idioma em Adicionar um idioma. Ele entra na lista com a contagem dos seus textos, todos faltando no início. Os slides, imagens e gráficos são compartilhados entre os idiomas: cada tradução guarda só as próprias palavras, e os próprios tamanhos de caixa quando as palavras precisam de mais espaço.",
+        "pins": {
+          "language": "Espanhol, a nova tradução.",
+          "counts": "Quantos dos seus textos estão revisados, em rascunho, desatualizados ou faltando.",
+          "review": "Abre a tabela de revisão do espanhol (o próximo passo).",
+          "swap": "Torna o espanhol o idioma próprio dos slides, mantendo o inglês como tradução.",
+          "more": "Adicione outro idioma. No plano Free do site hospedado, uma palestra tem uma tradução; Pro e Team, quantas você quiser."
+        }
+      },
+      "review": {
+        "title": "Abra a tabela de revisão",
+        "text": "A tabela de revisão lista todos os textos da palestra na ordem dos slides: títulos, caixas de texto, notas do apresentador e o título da apresentação. Ela abre ao lado do editor, então o slide continua à vista. Clique em uma linha para mostrar o slide dela.",
+        "pins": {
+          "filters": "Mostre só os textos faltando, em rascunho, desatualizados ou revisados, ou os de um slide.",
+          "source": "O texto em inglês.",
+          "box": "Digite o espanhol aqui. Ele é salvo quando você sai da caixa e conta como revisado.",
+          "status": "Faltando: ainda não traduzido. Quem assiste vê o texto em inglês no lugar."
+        }
+      },
+      "machine": {
+        "title": "Traduza todos de uma vez",
+        "text": "Os botões no topo traduzem de uma só vez todos os textos faltando e desatualizados, e salvam os resultados como rascunhos para você ler. Fórmulas, citações e código dentro das caixas de texto ficam exatamente como estão.",
+        "pins": {
+          "browser": "O tradutor embutido do Chrome, no seu próprio computador: nada é enviado a lugar nenhum.",
+          "deepl": "DeepL ou Google Tradutor, com uma chave da sua própria conta no serviço. Os dois têm cotas gratuitas.",
+          "chat": "Qualquer chat de IA: copie os textos com instruções, cole lá e depois cole a resposta aqui.",
+          "keys": "Onde você adiciona uma chave do DeepL ou do Google, guardada criptografada no servidor."
+        }
+      },
+      "drafts": {
+        "title": "Leia os rascunhos",
+        "text": "Toda tradução automática chega como rascunho. Leia cada uma, corrija na caixa se precisar e confirme. Um texto corrigido já conta como revisado.",
+        "pins": {
+          "done": "Quantos textos foram traduzidos, e quais foram pulados.",
+          "draft": "Rascunho: traduzido por máquina, ainda não revisado. Confirmar marca como revisado.",
+          "fix": "Mude a redação aqui se o rascunho errou.",
+          "all": "Marca todos os rascunhos como revisados de uma vez."
+        },
+        "tip": "Gráficos, diagramas e notação musical são escritos em pequenas linguagens próprias, que um tradutor quebraria, então são pulados. Traduza esses à mão na tabela ou com um chat de IA."
+      },
+      "edit": {
+        "title": "Edite os slides em espanhol",
+        "text": "Escolha espanhol no seletor Idioma de edição para ver os slides como quem lê em espanhol vai ver. Mude as palavras e alargue uma caixa se uma frase mais longa precisar de espaço: o espanhol guarda os próprios tamanhos, e o slide em inglês não se mexe. Adicionar slides ou trocar imagens é feito em inglês.",
+        "pins": {
+          "switch": "O seletor Idioma de edição: inglês ou uma das traduções.",
+          "banner": "Qual idioma você está editando, com um caminho de volta ao inglês.",
+          "slide": "O slide, em espanhol.",
+          "status": "O status do texto selecionado, com Confirmar para um rascunho."
+        },
+        "tip": "Se depois você mudar o texto em inglês, as traduções dele são marcadas como desatualizadas, não apagadas. Quem assiste continua vendo o espanhol antigo até você atualizar, e uma nova rodada do tradutor refaz só esses."
+      },
+      "present": {
+        "title": "Apresente e compartilhe em qualquer um dos idiomas",
+        "text": "Apresentar, links compartilhados e exportações aceitam um idioma. Quem assiste escolhe o seu no menu ao lado de Tela cheia e continua no mesmo slide. Um link compartilhado abre no idioma de quem o abre, se a palestra tiver esse idioma; Compartilhar › Abre em define um idioma para todos.",
+        "pins": {
+          "menu": "O menu de idiomas, ao lado de Tela cheia.",
+          "languages": "Os idiomas da palestra. Um idioma só com rascunhos aparece como Tradução automática."
+        }
+      }
+    },
+    "docs": [
+      "Traduzir apresentações"
     ]
   }
 }

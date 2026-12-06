@@ -584,6 +584,27 @@
         "Funciona com Claude, ChatGPT e outros apps que se conectam a servidores MCP"
       ]
     },
+    "collab": {
+      "name": "Trabalhe em conjunto",
+      "short": "Editem uma palestra juntos, ao vivo",
+      "title": "Escrevam a palestra juntos, ao mesmo tempo",
+      "lede": "Envie um link de convite aos coautores e editem a mesma apresentação ao mesmo tempo. As mudanças de todos aparecem na hora, sem nada para salvar, e o editor mostra quem está em cada slide e o que selecionou.",
+      "facts": [["Link de convite", "Quem abrir com a sessão iniciada vira editor. Desative ou troque o link quando quiser."], ["Edição ao vivo", "As mudanças chegam enquanto são digitadas. Uma caixa em que alguém está digitando fica com essa pessoa até ela terminar."], ["Quem está onde", "Uma foto de cada editor, um ponto no slide em que está e um contorno no que selecionou."], ["Desfazer", "Desfaz só as suas próprias mudanças, nunca as de um coautor."], ["Histórico", "Salve versões pelo caminho e restaure qualquer uma."], ["Colaboradores de IA", "Dê ao Claude ou ao ChatGPT um link próprio, e ele edita ao seu lado como mais uma pessoa."], ["Planos", "Apresentações Free aceitam um coautor; Pro e Team, quantos você quiser."]],
+      "shotAlt": "O editor do Parallax com três pessoas e o Claude editando uma palestra: as fotos delas junto ao título, contornos no que cada uma selecionou e um aviso de que Maya Chen está editando uma caixa de texto",
+      "caption": "Sam, Maya e Claude trabalhando numa palestra, no editor de verdade.",
+      "links": ["Editar com outras pessoas", "O tutorial, passo a passo"]
+    },
+    "live": {
+      "name": "Links ao vivo e enquetes",
+      "short": "Seu público acompanha e responde no celular",
+      "title": "Apresente ao vivo e deixe a sala responder",
+      "lede": "Comece Apresentar ao vivo e seu público recebe um link que acompanha seus slides conforme você avança. Cada slide de enquete mostra um QR code e um endereço curto: as pessoas respondem no celular, sem conta nem aplicativo, e os votos preenchem o slide enquanto você fala.",
+      "facts": [["Link ao vivo", "Copie na barra AO VIVO. Quem abrir vê o slide em que você está, na própria tela."], ["Entrar numa enquete", "Escaneie o QR code, ou digite o endereço curto e o código de seis caracteres."], ["Tipos de enquete", "Múltipla escolha, quizzes, números, avaliações, nuvens de palavras, perguntas com votos e um jogo de mercado."], ["No slide", "Barras, nuvens de palavras e gráficos se preenchem conforme as respostas chegam. Um quiz mostra a resposta no seu clique."], ["Depois", "As respostas de cada sessão por 30 dias, numa tabela ou num arquivo CSV."], ["Privacidade", "As respostas são anônimas. Até 50 celulares no Free, 500 nos planos pagos."]],
+      "phonesAlt": "Dois celulares respondendo enquetes: um escolheu uma resposta de múltipla escolha, o outro está digitando um preço",
+      "shotAlt": "Um slide de enquete em Apresentar ao vivo: barras para cada resposta com as porcentagens, um QR code, o endereço curto e o código K7M2QD, e um selo AO VIVO com 24 espectadores",
+      "caption": "Um slide de enquete em Apresentar ao vivo, e celulares respondendo.",
+      "links": ["Enquetes com o público", "O tutorial, passo a passo"]
+    },
     "tabs": "Recursos",
     "new": "Novo",
     "showCode": "Mostrar código",

@@ -51,7 +51,8 @@
     "plus": "+",
     "inviteLink": "Le lien d’invitation",
     "editor": "L’éditeur",
-    "rightClickFigure": "Clic droit sur la figure"
+    "rightClickFigure": "Clic droit sur la figure",
+    "languageMenu": "Le bouton de langue, à côté de Plein écran"
   },
   "first-talk": {
     "title": "Votre premier exposé",
@@ -607,6 +608,91 @@
     "docs": [
       "Importer une figure matplotlib",
       "Agents IA (import_plot)"
+    ]
+  },
+  "translations": {
+    "title": "Traduire une présentation",
+    "summary": "Ajoutez une langue à un exposé, traduisez tous les textes d’un coup avec DeepL, Google, votre navigateur ou un chat d’IA, relisez les brouillons et présentez dans l’une ou l’autre langue.",
+    "uses": [
+      "Traductions",
+      "Tableau de relecture",
+      "Traduction automatique",
+      "Langue d’édition"
+    ],
+    "steps": {
+      "language": {
+        "title": "Indiquez la langue des diapositives",
+        "text": "Ouvrez Paramètres, à côté de Plugins, et choisissez sous Langue du contenu la langue dans laquelle les diapositives sont écrites. Les traductions partent d’elle. Les nouvelles présentations ont déjà la langue dans laquelle Parallax s’affiche.",
+        "pins": {
+          "content": "La langue des diapositives : ici, l’anglais.",
+          "help": "Elle indique aussi aux lecteurs d’écran, aux moteurs de recherche et à la césure la langue des diapositives.",
+          "none": "Les langues dans lesquelles l’exposé est traduit : aucune pour l’instant."
+        }
+      },
+      "add": {
+        "title": "Ajoutez une langue",
+        "text": "Choisissez une langue sous Ajouter une langue. Elle rejoint la liste avec le décompte de ses textes, tous manquants au départ. Les diapositives, images et graphiques restent communs à toutes les langues : chaque traduction ne garde que ses propres mots, et ses propres tailles de zones quand les mots demandent plus de place.",
+        "pins": {
+          "language": "L’espagnol, la nouvelle traduction.",
+          "counts": "Combien de ses textes sont relus, en brouillon, périmés ou manquants.",
+          "review": "Ouvre le tableau de relecture de l’espagnol (l’étape suivante).",
+          "swap": "Fait de l’espagnol la langue propre des diapositives, en gardant l’anglais comme traduction.",
+          "more": "Ajouter une autre langue. Avec l’offre Free du site hébergé, un exposé a une traduction ; Pro et Team autant que vous voulez."
+        }
+      },
+      "review": {
+        "title": "Ouvrez le tableau de relecture",
+        "text": "Le tableau de relecture liste tous les textes de l’exposé dans l’ordre des diapositives : titres, zones de texte, notes de l’orateur et titre de la présentation. Il s’ouvre à côté de l’éditeur, la diapositive reste donc visible. Cliquez sur une ligne pour afficher sa diapositive.",
+        "pins": {
+          "filters": "N’afficher que les textes manquants, en brouillon, périmés ou relus, ou ceux d’une diapositive.",
+          "source": "Le texte anglais.",
+          "box": "Tapez l’espagnol ici. Il est enregistré quand vous quittez la zone, et compte comme relu.",
+          "status": "Manquant : pas encore traduit. Le public voit le texte anglais à sa place."
+        }
+      },
+      "machine": {
+        "title": "Traduisez-les tous d’un coup",
+        "text": "Les boutons du haut traduisent d’un seul coup tous les textes manquants et périmés, et enregistrent les résultats comme brouillons à relire. Les formules, citations et le code dans les zones de texte restent exactement tels quels.",
+        "pins": {
+          "browser": "Le traducteur intégré de Chrome, sur votre propre ordinateur : rien n’est envoyé nulle part.",
+          "deepl": "DeepL ou Google Traduction, avec une clé de votre propre compte chez le service. Les deux ont des quotas gratuits.",
+          "chat": "N’importe quel chat d’IA : copiez les textes avec les consignes, collez-les, puis recollez la réponse ici.",
+          "keys": "Là où vous ajoutez une clé DeepL ou Google, conservée chiffrée sur le serveur."
+        }
+      },
+      "drafts": {
+        "title": "Relisez les brouillons",
+        "text": "Chaque traduction automatique arrive en brouillon. Relisez-les, corrigez-les dans leur zone si besoin, et confirmez-les. Un texte corrigé compte aussitôt comme relu.",
+        "pins": {
+          "done": "Combien de textes ont été traduits, et ceux qui ont été ignorés.",
+          "draft": "Brouillon : traduit automatiquement, pas encore relu. Confirmer le marque comme relu.",
+          "fix": "Modifiez la formulation ici si le brouillon s’est trompé.",
+          "all": "Marque tous les brouillons comme relus d’un coup."
+        },
+        "tip": "Les graphiques, diagrammes et partitions sont écrits dans de petits langages à eux, qu’un traducteur casserait : ils sont donc ignorés. Traduisez-les à la main dans le tableau, ou avec un chat d’IA."
+      },
+      "edit": {
+        "title": "Modifiez les diapositives en espagnol",
+        "text": "Choisissez l’espagnol dans le sélecteur Langue d’édition pour voir les diapositives comme les verront les lecteurs hispanophones. Changez les mots, et élargissez une zone si une phrase plus longue manque de place : l’espagnol garde ses propres tailles, et la diapositive anglaise ne bouge pas. Ajouter des diapositives ou changer des images se fait en anglais.",
+        "pins": {
+          "switch": "Le sélecteur Langue d’édition : l’anglais ou l’une de ses traductions.",
+          "banner": "La langue que vous modifiez, avec un retour vers l’anglais.",
+          "slide": "La diapositive, en espagnol.",
+          "status": "Le statut du texte sélectionné, avec Confirmer pour un brouillon."
+        },
+        "tip": "Si vous modifiez plus tard le texte anglais, ses traductions sont marquées périmées, pas supprimées. Le public voit l’ancien espagnol jusqu’à votre mise à jour, et une nouvelle passe du traducteur ne refait que ceux-là."
+      },
+      "present": {
+        "title": "Présentez et partagez dans l’une ou l’autre langue",
+        "text": "Présenter, les liens de partage et les exports prennent tous une langue. Le public choisit la sienne dans le menu à côté de Plein écran, et reste sur la même diapositive. Un lien partagé s’ouvre dans la langue du lecteur quand l’exposé l’a ; Partager › S’ouvre en fixe une langue pour tous.",
+        "pins": {
+          "menu": "Le menu des langues, à côté de Plein écran.",
+          "languages": "Les langues de l’exposé. Une langue qui n’a que des brouillons est marquée Traduction automatique."
+        }
+      }
+    },
+    "docs": [
+      "Traduire des présentations"
     ]
   }
 }

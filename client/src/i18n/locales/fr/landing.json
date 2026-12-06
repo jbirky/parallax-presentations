@@ -584,6 +584,27 @@
         "Fonctionne avec Claude, ChatGPT et les autres apps qui se connectent aux serveurs MCP"
       ]
     },
+    "collab": {
+      "name": "Travailler à plusieurs",
+      "short": "Modifier un exposé ensemble, en direct",
+      "title": "Écrivez l’exposé ensemble, en même temps",
+      "lede": "Envoyez un lien d’invitation à vos coauteurs et modifiez la même présentation en même temps. Les changements de chacun apparaissent aussitôt, sans rien à enregistrer, et l’éditeur montre qui est sur quelle diapositive et ce qu’il a sélectionné.",
+      "facts": [["Lien d’invitation", "Quiconque l’ouvre en étant connecté devient éditeur. Désactivez-le ou remplacez-le à tout moment."], ["Édition en direct", "Les changements arrivent pendant la frappe. Une zone où quelqu’un écrit reste la sienne jusqu’à ce qu’il ait fini."], ["Qui est où", "Une photo pour chaque éditeur, un point sur sa diapositive, un contour sur sa sélection."], ["Annuler", "N’annule que vos propres changements, jamais ceux d’un coauteur."], ["Historique", "Enregistrez des versions au fil de l’eau, et restaurez n’importe laquelle."], ["Collaborateurs IA", "Donnez à Claude ou ChatGPT un lien à lui, et il modifie à vos côtés comme une personne de plus."], ["Offres", "Les présentations Free acceptent un coauteur ; Pro et Team autant que vous voulez."]],
+      "shotAlt": "L’éditeur Parallax avec trois personnes et Claude sur un même exposé : leurs photos près du titre, des contours sur la sélection de chacun et un avis indiquant que Maya Chen modifie une zone de texte",
+      "caption": "Sam, Maya et Claude au travail sur un exposé, dans le vrai éditeur.",
+      "links": ["Modifier à plusieurs", "Le tutoriel, étape par étape"]
+    },
+    "live": {
+      "name": "Liens en direct et sondages",
+      "short": "Votre public suit et répond sur son téléphone",
+      "title": "Présentez en direct, et laissez la salle répondre",
+      "lede": "Lancez Présenter en direct et votre public reçoit un lien qui suit vos diapositives à mesure que vous avancez. Chaque diapositive de sondage affiche un code QR et une adresse courte : chacun répond sur son téléphone, sans compte ni application, et les votes remplissent la diapositive pendant que vous parlez.",
+      "facts": [["Lien en direct", "Copiez-le depuis la barre EN DIRECT. Qui l’ouvre voit la diapositive où vous en êtes, sur son propre écran."], ["Rejoindre un sondage", "Scanner le code QR, ou taper l’adresse courte et son code de six caractères."], ["Types de sondage", "Choix multiples, quiz, nombres, notes, nuages de mots, questions avec votes, et un jeu de marché."], ["Sur la diapositive", "Barres, nuages de mots et graphiques se remplissent à mesure que les réponses arrivent. Un quiz montre sa réponse à votre clic."], ["Après", "Les réponses de chaque session pendant 30 jours, en tableau ou en fichier CSV."], ["Confidentialité", "Les réponses sont anonymes. Jusqu’à 50 téléphones avec Free, 500 avec les offres payantes."]],
+      "phonesAlt": "Deux téléphones répondent à des sondages : l’un a choisi une réponse à un QCM, l’autre tape un prix",
+      "shotAlt": "Une diapositive de sondage en Présenter en direct : des barres pour chaque réponse avec leurs pourcentages, un code QR, l’adresse courte et le code K7M2QD, et un badge EN DIRECT comptant 24 spectateurs",
+      "caption": "Une diapositive de sondage en Présenter en direct, et des téléphones qui y répondent.",
+      "links": ["Sondages du public", "Le tutoriel, étape par étape"]
+    },
     "tabs": "Fonctionnalités",
     "new": "Nouveau",
     "showCode": "Afficher le code",
