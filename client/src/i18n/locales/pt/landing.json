@@ -436,8 +436,10 @@
       "title": "Se dá para programar, dá para pôr em um slide",
       "lede": "Cole HTML, JavaScript ou um sketch de p5.js em um slide e ele roda ali, no editor e na apresentação, isolado do resto da página. Seu código pode ler os conjuntos de dados da apresentação com <code>parallax.datasets.query()</code>.",
       "codeName": "Elemento HTML: o script dele",
-      "deckTitle": "Um sketch de difusão rodando em um slide, uma apresentação interativa do Parallax",
-      "caption": "Interativo: os caminhantes são novos a cada carregamento",
+      "showCode": "Mostrar código",
+      "hideCode": "Ocultar código",
+      "deckTitle": "Uma série de Fourier que você pode mudar, uma apresentação do Parallax ao vivo",
+      "caption": "Ao vivo: arraste o controle para adicionar termos",
       "links": [
         "HTML incorporado e p5.js",
         "Abrir no editor"

@@ -55,32 +55,55 @@ const BIB_ENTRY = `@article{rubin1970,
   pages   = {379}
 }`
 
-// The showcase deck's script (decks.js DIFFUSION_SKETCH), as its panel shows it
-export const SKETCH = `// 3000 random walkers from one point: where
-// they are after 50, 400 and 2000 steps
-const ctx = c.getContext('2d'), N = 3000
-const x = new Float32Array(N)
-const y = new Float32Array(N)
-const snaps = {
-  50: '#7dd3fc', 400: '#a78bfa',
-  2000: '#fb923c',
-}
-for (let t = 1; t <= 2000; t++) {
-  for (let i = 0; i < N; i++) {
-    x[i] += Math.random() - 0.5
-    y[i] += Math.random() - 0.5
+// The showcase deck's HTML element (decks.js FOURIER_SKETCH), as its panel shows it
+export const SKETCH = `<canvas id="c" width="960" height="540"></canvas>
+<label>Terms <input id="n" type="range"
+  min="1" max="15" value="3"> <b id="k">3</b></label>
+<style>
+  body { margin: 0; background: #0f1222 }
+  canvas { display: block; width: 100%; height: 100% }
+  label { position: absolute; left: 4%; bottom: 6%;
+    color: #e8e8e4; font: 22px system-ui }
+  input { width: 220px; vertical-align: middle }
+</style>
+<script>
+// A square wave from circles: each odd
+// harmonic turns on the one before it.
+// Drag the slider to add terms.
+const ctx = c.getContext('2d'), wave = []
+let t = 0
+n.oninput = () => (k.textContent = n.value)
+function frame() {
+  ctx.fillStyle = '#0f1222'
+  ctx.fillRect(0, 0, 960, 540)
+  let x = 230, y = 250
+  ctx.strokeStyle = 'rgba(255,255,255,0.3)'
+  for (let i = 0; i < +n.value; i++) {
+    const m = 2 * i + 1
+    const r = 440 / (m * Math.PI)
+    ctx.beginPath()
+    ctx.arc(x, y, r, 0, 2 * Math.PI)
+    ctx.stroke()
+    x += r * Math.cos(m * t)
+    y += r * Math.sin(m * t)
   }
-  if (!snaps[t]) continue
-  ctx.fillStyle = ctx.strokeStyle = snaps[t]
-  for (let i = 0; i < N; i++) {
-    ctx.fillRect(480 + 9 * x[i],
-      290 + 9 * y[i], 2, 2)
-  }
-  const r = 9 * Math.sqrt(t / 6)
+  wave.unshift(y)
+  if (wave.length > 500) wave.pop()
   ctx.beginPath()
-  ctx.arc(480, 290, r, 0, 2 * Math.PI)
+  ctx.moveTo(x, y)
+  ctx.lineTo(430, y)
   ctx.stroke()
-}`
+  ctx.strokeStyle = '#7dd3fc'
+  ctx.lineWidth = 3
+  ctx.beginPath()
+  wave.forEach((v, i) => ctx.lineTo(430 + i, v))
+  ctx.stroke()
+  ctx.lineWidth = 1
+  t += 0.02
+  requestAnimationFrame(frame)
+}
+frame()
+</script>`
 
 const MANIFEST = `{
   "id": "io.github.you.orbits",
@@ -115,6 +138,23 @@ function TranslatePanel({ k }) {
       <Deck slug="showcase-translate" query={`?lang=${lang}`} title={k('deckTitle')} caption={k('caption')} />
     </div>
     <Links words={k('links')} links={[['#docs/tutorials/translating']]} />
+  </>)
+}
+
+// The embeds panel: the live sketch, its code hidden until asked for
+function CodePanel({ k, guestEnabled }) {
+  const [shown, setShown] = useState(false)
+  return (<>
+    <h3>{k('title')}</h3>
+    <p className="lp-lede"><Trans k="landing.showcase.code.lede" components={{ code: <code /> }} /></p>
+    <div className={shown ? 'lp-proof' : 'lp-proof-side lp-translate'}>
+      {shown && <div className="lp-proof-side" id="lp-embed-code"><Code name={k('codeName')} kind="HTML">{SKETCH}</Code></div>}
+      <div className="lp-proof-side">
+        <div><button type="button" className="lp-code-toggle" aria-expanded={shown} aria-controls="lp-embed-code" onClick={() => { track('feature-code', { shown: !shown }); setShown(!shown) }}>{shown ? k('hideCode') : k('showCode')}</button></div>
+        <Deck slug="showcase-code" title={k('deckTitle')} caption={k('caption')} />
+      </div>
+    </div>
+    <Links words={k('links')} links={[['#docs/tutorials/html-embeds'], ...(guestEnabled ? [['/try?example=showcase-code']] : [])]} />
   </>)
 }
 
@@ -192,15 +232,7 @@ function Panel({ feature, guestEnabled }) {
       </div>
       <Links words={k('links')} links={[['#docs/tutorials/graphs'], ...(guestEnabled ? [['/try?example=showcase-figure']] : [])]} />
     </>)
-    case 'code': return (<>
-      <h3>{k('title')}</h3>
-      <p className="lp-lede"><Trans k="landing.showcase.code.lede" components={code} /></p>
-      <div className="lp-proof">
-        <div className="lp-proof-side"><Code name={k('codeName')} kind="JavaScript">{SKETCH}</Code></div>
-        <Deck slug="showcase-code" title={k('deckTitle')} caption={k('caption')} />
-      </div>
-      <Links words={k('links')} links={[['#docs/tutorials/html-embeds'], ...(guestEnabled ? [['/try?example=showcase-code']] : [])]} />
-    </>)
+    case 'code': return <CodePanel k={k} guestEnabled={guestEnabled} />
     case 'plugins': return (<>
       <h3>{k('title')}</h3>
       <p className="lp-lede">{k('lede')}</p>

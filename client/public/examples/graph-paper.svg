@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <!-- Graph paper for the translations showcase slide (examples/decks.js): faint lines every 24 px, stronger ones every 120 px, on the light slides' paper -->
+  <defs>
+    <pattern id="minor" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1f1f22" stroke-opacity="0.06" stroke-width="1"/></pattern>
+    <pattern id="major" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#1f1f22" stroke-opacity="0.12" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="960" height="540" fill="#fbfaf7"/>
+  <rect width="960" height="540" fill="url(#minor)"/>
+  <rect width="960" height="540" fill="url(#major)"/>
+</svg>

@@ -433,8 +433,10 @@
       "title": "코딩할 수 있다면 슬라이드에 넣을 수 있습니다",
       "lede": "HTML, JavaScript 또는 p5.js 스케치를 슬라이드에 붙여 넣으면 편집기와 발표 중에 그 자리에서 실행되며, 페이지의 나머지 부분과는 분리됩니다. 코드에서 <code>parallax.datasets.query()</code>로 프레젠테이션의 데이터 세트를 읽을 수 있습니다.",
       "codeName": "HTML 요소: 스크립트",
-      "deckTitle": "슬라이드에서 실행되는 확산 스케치, Parallax 라이브 데모",
-      "caption": "라이브 데모: 불러올 때마다 새로운 입자가 움직입니다",
+      "showCode": "코드 보기",
+      "hideCode": "코드 숨기기",
+      "deckTitle": "직접 바꿔 볼 수 있는 푸리에 급수, 라이브 Parallax 프레젠테이션",
+      "caption": "라이브: 슬라이더를 끌어 항을 추가하세요",
       "links": [
         "HTML 삽입과 p5.js",
         "편집기에서 열기"

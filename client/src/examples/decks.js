@@ -268,35 +268,56 @@ const SHOWCASE_BIB = [
   { type: 'article', key: 'rubin1970', author: 'Rubin, Vera C. and Ford, W. Kent, Jr.', title: 'Rotation of the Andromeda Nebula from a Spectroscopic Survey of Emission Regions', journal: 'The Astrophysical Journal', year: '1970', volume: '159', pages: '379', doi: '10.1086/150317' },
   { type: 'article', key: 'bertone2018', author: 'Bertone, Gianfranco and Hooper, Dan', title: 'History of dark matter', journal: 'Reviews of Modern Physics', year: '2018', volume: '90', pages: '045002', doi: '10.1103/RevModPhys.90.045002' },
 ]
-export const DIFFUSION_SKETCH = `<canvas id="c" width="960" height="540" style="display:block;width:100%;height:100%"></canvas>
+// The Interactive embeds showcase (FeatureShowcase.jsx shows it as SKETCH):
+// a square wave's Fourier series drawn by circles on circles, with a slider
+// on the slide for how many terms
+export const FOURIER_SKETCH = `<canvas id="c" width="960" height="540"></canvas>
+<label>Terms <input id="n" type="range"
+  min="1" max="15" value="3"> <b id="k">3</b></label>
+<style>
+  body { margin: 0; background: #0f1222 }
+  canvas { display: block; width: 100%; height: 100% }
+  label { position: absolute; left: 4%; bottom: 6%;
+    color: #e8e8e4; font: 22px system-ui }
+  input { width: 220px; vertical-align: middle }
+</style>
 <script>
-// 3000 random walkers from one point: where
-// they are after 50, 400 and 2000 steps
-const ctx = c.getContext('2d'), N = 3000
-const x = new Float32Array(N)
-const y = new Float32Array(N)
-const snaps = {
-  50: '#7dd3fc', 400: '#a78bfa',
-  2000: '#fb923c',
-}
-for (let t = 1; t <= 2000; t++) {
-  for (let i = 0; i < N; i++) {
-    x[i] += Math.random() - 0.5
-    y[i] += Math.random() - 0.5
+// A square wave from circles: each odd
+// harmonic turns on the one before it.
+// Drag the slider to add terms.
+const ctx = c.getContext('2d'), wave = []
+let t = 0
+n.oninput = () => (k.textContent = n.value)
+function frame() {
+  ctx.fillStyle = '#0f1222'
+  ctx.fillRect(0, 0, 960, 540)
+  let x = 230, y = 250
+  ctx.strokeStyle = 'rgba(255,255,255,0.3)'
+  for (let i = 0; i < +n.value; i++) {
+    const m = 2 * i + 1
+    const r = 440 / (m * Math.PI)
+    ctx.beginPath()
+    ctx.arc(x, y, r, 0, 2 * Math.PI)
+    ctx.stroke()
+    x += r * Math.cos(m * t)
+    y += r * Math.sin(m * t)
   }
-  if (!snaps[t]) continue
-  ctx.fillStyle = ctx.strokeStyle = snaps[t]
-  for (let i = 0; i < N; i++) {
-    ctx.fillRect(480 + 9 * x[i],
-      290 + 9 * y[i], 2, 2)
-  }
-  const r = 9 * Math.sqrt(t / 6)
+  wave.unshift(y)
+  if (wave.length > 500) wave.pop()
   ctx.beginPath()
-  ctx.arc(480, 290, r, 0, 2 * Math.PI)
+  ctx.moveTo(x, y)
+  ctx.lineTo(430, y)
   ctx.stroke()
+  ctx.strokeStyle = '#7dd3fc'
+  ctx.lineWidth = 3
+  ctx.beginPath()
+  wave.forEach((v, i) => ctx.lineTo(430 + i, v))
+  ctx.stroke()
+  ctx.lineWidth = 1
+  t += 0.02
+  requestAnimationFrame(frame)
 }
-ctx.fillStyle = '#e8ecff'; ctx.font = '26px sans-serif'
-ctx.fillText('Diffusion: the spread grows as √t', 30, 48)
+frame()
 </script>`
 
 // What an AI collaborator writes when asked for an interactive JSXGraph plot,
@@ -340,8 +361,8 @@ const BUILDERS = {
   },
   'showcase-code'() {
     const b = builder('showcase-code')
-    return b.deck('Diffusion', true, [
-      { id: b.id(), notes: '', background: { type: 'color', color: '#0f1222' }, elements: [{ id: b.id(), type: 'html', x: 0, y: 0, width: W, height: H, zIndex: 1, content: DIFFUSION_SKETCH }] },
+    return b.deck('Fourier series', true, [
+      { id: b.id(), notes: '', background: { type: 'color', color: '#0f1222' }, elements: [{ id: b.id(), type: 'html', x: 0, y: 0, width: W, height: H, zIndex: 1, content: FOURIER_SKETCH }] },
     ])
   },
   'showcase-translate'() {
@@ -366,17 +387,16 @@ const BUILDERS = {
       ...w.terms.flatMap((t, i) => [[`terms.${i}.label`, t.label, en.terms[i].label], [`terms.${i}.note`, t.note, en.terms[i].note]]),
       ['sentence', w.sentence, en.sentence],
     ]
-    // Graph paper, as the landing page's hero has it: faint lines every 24 px,
-    // stronger ones every 120 px, on the light slides' paper
-    const line = (dir, alpha, size) => `linear-gradient(${dir}, rgba(31, 31, 34, ${alpha}) 1px, transparent 1px) 0 0 / ${size}px ${size}px`
-    const grid = [line('to right', 0.09, 120), line('to bottom', 0.09, 120), line('to right', 0.045, 24), line('to bottom', 0.045, 24), '#fbfaf7'].join(', ')
+    // Graph paper (client/public/examples/graph-paper.svg), as the landing
+    // page's hero has it: an image, since a slide's gradient can't tile
     return { ...b.deck(en.title, false, [
       { ...b.slide(false, [
         html(b.heading(''), w => '<h2 style="margin: 0; font-size: 40px; line-height: 1.25; color: #1a1a1a">' + w.title + '</h2>'),
         html({ id: b.id(), type: 'text', x: 60, y: 100, width: 840, height: 96, zIndex: 2 }, w => '<p style="margin: 0; font-size: 21px; line-height: 1.45; color: #2a2a35">' + w.intro + '</p>'),
-        translated(b.placed({ type: 'equation', ...equation }, EQUATION_SIZE, { x: 60, y: 200, w: 840, h: 262 }), fields),
-        html(b.caption('', false), w => '<p style="text-align: center; margin: 0; font-size: 18px; line-height: 1.4; opacity: 0.72; color: #2a2a35">' + w.hint + '</p>'),
-      ]), background: { type: 'gradient', gradient: grid } },
+        translated(b.placed({ type: 'equation', ...equation }, EQUATION_SIZE, { x: 60, y: 190, w: 840, h: 250 }), fields),
+        // Under the callouts, which reach below the equation's box
+        html({ ...b.caption('', false), y: 494, height: 32 }, w => '<p style="text-align: center; margin: 0; font-size: 16px; line-height: 1.4; opacity: 0.72; color: #2a2a35">' + w.hint + '</p>'),
+      ]), background: { type: 'image', image: '/examples/graph-paper.svg', size: 'cover', position: 'center' } },
     ]), lang: 'en', languages: langs }
   },
   'showcase-figure'() {

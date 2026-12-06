@@ -433,8 +433,10 @@
       "title": "Als je het kunt programmeren, kan het op een dia",
       "lede": "Plak HTML, JavaScript of een p5.js-sketch op een dia en het draait daar, in de editor en tijdens het presenteren, afgeschermd van de rest van de pagina. Je code kan de datasets van de presentatie lezen met <code>parallax.datasets.query()</code>.",
       "codeName": "HTML-element: het script",
-      "deckTitle": "Een diffusiesketch die op een dia draait, een live Parallax-presentatie",
-      "caption": "Live: de wandelaars zijn bij elke keer laden nieuw",
+      "showCode": "Code tonen",
+      "hideCode": "Code verbergen",
+      "deckTitle": "Een fourierreeks die je kunt aanpassen, een live Parallax-presentatie",
+      "caption": "Live: sleep de schuifregelaar om termen toe te voegen",
       "links": [
         "HTML-insluitingen en p5.js",
         "Openen in de editor"

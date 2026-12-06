@@ -1379,6 +1379,8 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 /* The translations panel: the languages over the deck, the deck as wide as
    the panel leaves it, up to a size that keeps the lede beside it in view */
 .lp-translate { max-width: 860px; }
+.lp-code-toggle { min-height: 32px; padding: 0 12px; font: 600 13.5px/1 var(--lp-sans); color: var(--lp-strong); background: transparent; border: 1px solid var(--lp-edge); cursor: pointer; }
+.lp-code-toggle:hover { background: color-mix(in srgb, var(--lp-strong) 8%, transparent); }
 .lp-langs { display: flex; flex-wrap: wrap; gap: 6px; }
 .lp-langs button { min-height: 32px; padding: 0 10px; font: 500 13.5px/1 var(--lp-sans); color: var(--lp-text); background: transparent; border: 1px solid var(--lp-line); cursor: pointer; }
 .lp-langs button:hover { border-color: var(--lp-edge); color: var(--lp-strong); }

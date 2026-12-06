@@ -366,6 +366,21 @@ describe('what sets Parallax apart', () => {
     expect(selected()).toMatch(/^Interactive embeds/)
   })
 
+  it('opens on the interactive sketch, its code hidden until asked for', async () => {
+    await mount()
+    expect(selected()).toMatch(/^Interactive embeds/)
+    const toggle = () => el.querySelector('.lp-code-toggle')
+    expect(toggle().textContent).toBe('Show code')
+    expect(toggle().getAttribute('aria-expanded')).toBe('false')
+    expect(el.querySelector('.lp-feature pre')).toBeNull()
+    await act(async () => toggle().click())
+    expect(toggle().textContent).toBe('Hide code')
+    expect(el.querySelector('#lp-embed-code pre').textContent).toContain('requestAnimationFrame(frame)')
+    expect(showcaseDecks()).toEqual(['/examples/showcase-code/deck'])
+    await act(async () => toggle().click())
+    expect(el.querySelector('.lp-feature pre')).toBeNull()
+  })
+
   it('shows one slide in six languages, switched from over the deck', async () => {
     await mount()
     await act(async () => tabs().find(t => t.textContent.startsWith('Translations')).click())
