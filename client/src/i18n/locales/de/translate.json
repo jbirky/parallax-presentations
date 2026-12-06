@@ -15,7 +15,11 @@
     "remove": "Entfernen",
     "removeTitle": "{lang} und seine Übersetzungen entfernen",
     "confirmRemove": "{lang} entfernen? Die Übersetzungen ({count}) und Feldgrößen werden gelöscht.",
-    "sourceIsTranslation": "Die Folien sind bereits ins {lang} übersetzt. Um sie auf {lang} zu schreiben, nutze unter Übersetzungen „Zur Ausgangssprache machen“, damit die Übersetzungen nicht verloren gehen."
+    "sourceIsTranslation": "Die Folien sind bereits ins {lang} übersetzt. Um sie auf {lang} zu schreiben, nutze unter Übersetzungen „Zur Ausgangssprache machen“, damit die Übersetzungen nicht verloren gehen.",
+    "limit": {
+      "one": "Diese Präsentation ist im Tarif {plan}, mit dem sich eine Präsentation in {count} Sprache übersetzen lässt. Mit Pro und Team übersetzt du in beliebig viele Sprachen.",
+      "other": "Diese Präsentation ist im Tarif {plan}, mit dem sich eine Präsentation in {count} Sprachen übersetzen lässt. Mit Pro und Team übersetzt du in beliebig viele Sprachen."
+    }
   },
   "switch": {
     "label": "Bearbeitungssprache",

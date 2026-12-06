@@ -14,7 +14,11 @@
     "remove": "Remove",
     "removeTitle": "Remove {lang} and its translations",
     "confirmRemove": "Remove {lang}? Its translations ({count}) and its box sizes are deleted.",
-    "sourceIsTranslation": "The slides are already translated into {lang}. To write them in {lang}, use “Make this the source language” under Translations, so its translations aren’t lost."
+    "sourceIsTranslation": "The slides are already translated into {lang}. To write them in {lang}, use “Make this the source language” under Translations, so its translations aren’t lost.",
+    "limit": {
+      "one": "This presentation is on the {plan} plan, which translates a presentation into {count} language. Pro and Team translate into as many as you like.",
+      "other": "This presentation is on the {plan} plan, which translates a presentation into {count} languages. Pro and Team translate into as many as you like."
+    }
   },
   "switch": {
     "label": "Editing language",

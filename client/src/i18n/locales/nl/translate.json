@@ -15,7 +15,11 @@
     "remove": "Verwijderen",
     "removeTitle": "{lang} en de vertalingen verwijderen",
     "confirmRemove": "{lang} verwijderen? De vertalingen ({count}) en vakgroottes worden gewist.",
-    "sourceIsTranslation": "De dia’s zijn al vertaald in het {lang}. Gebruik onder Vertalingen „Maak dit de brontaal” om ze in het {lang} te schrijven, zodat de vertalingen niet verloren gaan."
+    "sourceIsTranslation": "De dia’s zijn al vertaald in het {lang}. Gebruik onder Vertalingen „Maak dit de brontaal” om ze in het {lang} te schrijven, zodat de vertalingen niet verloren gaan.",
+    "limit": {
+      "one": "Deze presentatie valt onder het {plan}-abonnement, waarmee je een presentatie in {count} taal kunt vertalen. Met Pro en Team vertaal je in zoveel talen als je wilt.",
+      "other": "Deze presentatie valt onder het {plan}-abonnement, waarmee je een presentatie in {count} talen kunt vertalen. Met Pro en Team vertaal je in zoveel talen als je wilt."
+    }
   },
   "switch": {
     "label": "Bewerkingstaal",

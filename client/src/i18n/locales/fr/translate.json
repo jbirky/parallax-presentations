@@ -15,7 +15,11 @@
     "remove": "Supprimer",
     "removeTitle": "Supprimer le {lang} et ses traductions",
     "confirmRemove": "Supprimer le {lang} ? Ses traductions ({count}) et ses tailles de zone seront effacées.",
-    "sourceIsTranslation": "Les diapositives sont déjà traduites en {lang}. Pour les écrire en {lang}, utilisez « En faire la langue source » sous Traductions, afin de ne pas perdre ses traductions."
+    "sourceIsTranslation": "Les diapositives sont déjà traduites en {lang}. Pour les écrire en {lang}, utilisez « En faire la langue source » sous Traductions, afin de ne pas perdre ses traductions.",
+    "limit": {
+      "one": "Cette présentation relève de l’offre {plan}, qui permet de traduire une présentation en {count} langue. Avec Pro et Team, traduisez en autant de langues que vous le souhaitez.",
+      "other": "Cette présentation relève de l’offre {plan}, qui permet de traduire une présentation en {count} langues. Avec Pro et Team, traduisez en autant de langues que vous le souhaitez."
+    }
   },
   "switch": {
     "label": "Langue d’édition",

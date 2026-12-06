@@ -27,5 +27,9 @@
   "team_no_room": "{team} 没有足够的空间（{size}；剩余 {free}）。",
   "team_no_room_deck": "{team} 没有足够的空间存放其文件和数据（{size}；剩余 {free}）。",
   "own_no_room_deck": "你的存储空间不足以存放其文件（{size}；{plan} 套餐剩余 {free}）。",
-  "bad_locale": "该语言不可用。"
+  "bad_locale": "该语言不可用。",
+  "translation_limit": {
+    "one": "此演示文稿使用 {plan} 方案，每份演示文稿可翻译成 {count} 种语言。Pro 和 Team 方案不限语言数量。请先删除一种语言，再添加其他语言。",
+    "other": "此演示文稿使用 {plan} 方案，每份演示文稿可翻译成 {count} 种语言。Pro 和 Team 方案不限语言数量。请先删除一种语言，再添加其他语言。"
+  }
 }

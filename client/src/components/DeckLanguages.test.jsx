@@ -19,11 +19,11 @@ const deck = () => ({
   ] }],
 })
 
-let root, el, current, onReview, onSwapped
+let root, el, current, onReview, onSwapped, plan
 function Harness({ initial }) {
   const [d, setD] = useState(initial)
   current = d
-  return <DeckLanguages deck={d} onChange={u => setD(prev => u(prev))} onReview={onReview} onSwapped={onSwapped} />
+  return <DeckLanguages deck={d} onChange={u => setD(prev => u(prev))} onReview={onReview} onSwapped={onSwapped} {...plan} />
 }
 async function open(initial = deck()) {
   el = document.createElement('div')
@@ -33,7 +33,7 @@ async function open(initial = deck()) {
 }
 const button = label => [...el.querySelectorAll('button')].find(b => b.textContent === label)
 
-beforeEach(() => { onReview = vi.fn(); onSwapped = vi.fn() })
+beforeEach(() => { onReview = vi.fn(); onSwapped = vi.fn(); plan = {} })
 afterEach(() => { act(() => root.unmount()); el.remove(); vi.unstubAllGlobals() })
 
 describe('Translations in deck settings', () => {
@@ -79,6 +79,19 @@ describe('Translations in deck settings', () => {
     await open()
     await act(async () => button('Review').click())
     expect(onReview).toHaveBeenCalledWith('es')
+  })
+
+  it('adds no language past its plan’s limit, and says so, but keeps the ones it has', async () => {
+    plan = { limit: 1, planName: 'Free' }
+    await open()
+    expect(el.querySelector('#deck-add-lang').disabled).toBe(true)
+    expect(el.querySelector('.translation-limit').textContent).toBe('This presentation is on the Free plan, which translates a presentation into 1 language. Pro and Team translate into as many as you like.')
+    expect(button('Review')).toBeTruthy()
+    plan = { limit: 2, planName: 'Free' }
+    act(() => root.unmount()); el.remove()
+    await open()
+    expect(el.querySelector('#deck-add-lang').disabled).toBe(false)
+    expect(el.querySelector('.translation-limit')).toBe(null)
   })
 
   it('needs a language of the content first', async () => {

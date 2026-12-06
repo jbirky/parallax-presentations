@@ -27,5 +27,9 @@
   "team_no_room": "{team} no tiene espacio para esto ({size}; {free} libres).",
   "team_no_room_deck": "{team} no tiene espacio para sus archivos y datos ({size}; {free} libres).",
   "own_no_room_deck": "Tu almacenamiento no tiene espacio para sus archivos ({size}; {free} libres en el plan {plan}).",
-  "bad_locale": "Ese idioma no está disponible."
+  "bad_locale": "Ese idioma no está disponible.",
+  "translation_limit": {
+    "one": "Esta presentación está en el plan {plan}, que permite traducir una presentación a {count} idioma. Con Pro y Team puedes traducir a todos los idiomas que quieras. Elimina un idioma para añadir otro.",
+    "other": "Esta presentación está en el plan {plan}, que permite traducir una presentación a {count} idiomas. Con Pro y Team puedes traducir a todos los idiomas que quieras. Elimina un idioma para añadir otro."
+  }
 }

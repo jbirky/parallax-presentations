@@ -18,6 +18,8 @@ New presentations get the language Parallax is showing in when you make them. Th
 1. In **Settings**, find **Translations** and choose a language under **Add a language**.
 2. The language appears in the list with counts of its texts: current, drafts, out of date and missing.
 
+On the hosted site's Free plan, a presentation can be translated into one language. Pro and Team translate into as many as you like. A presentation that already has more languages keeps them, but no more can be added on Free. Self-hosted Parallax and the desktop app have no limit.
+
 Each language in the list has three actions:
 
 | Action | What it does |

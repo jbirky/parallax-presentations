@@ -309,7 +309,8 @@
         "5 présentations modifiables ; les plus anciennes en lecture seule",
         "250 Mo de stockage",
         "1 jeu de données en direct, mis à jour chaque jour",
-        "1 collaborateur par présentation"
+        "1 collaborateur par présentation",
+        "1 traduction par présentation"
       ]
     },
     "pro": {
@@ -319,7 +320,8 @@
         "Présentations illimitées",
         "10 Go de stockage",
         "25 jeux de données en direct, mis à jour toutes les heures",
-        "Collaborateurs illimités"
+        "Collaborateurs illimités",
+        "Traductions illimitées"
       ]
     },
     "team": {
@@ -331,6 +333,7 @@
         "25 Go par siège, mutualisés",
         "100 jeux de données en direct, partagés",
         "Collaborateurs illimités",
+        "Traductions illimitées",
         "Thèmes, polices, données et modèles d’équipe"
       ]
     },

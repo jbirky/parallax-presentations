@@ -15,7 +15,11 @@
     "remove": "Remover",
     "removeTitle": "Remover {lang} e suas traduções",
     "confirmRemove": "Remover {lang}? Suas traduções ({count}) e seus tamanhos de caixa serão excluídos.",
-    "sourceIsTranslation": "Os slides já estão traduzidos para {lang}. Para escrevê-los em {lang}, use “Tornar este o idioma de origem” em Traduções, para não perder suas traduções."
+    "sourceIsTranslation": "Os slides já estão traduzidos para {lang}. Para escrevê-los em {lang}, use “Tornar este o idioma de origem” em Traduções, para não perder suas traduções.",
+    "limit": {
+      "one": "Esta apresentação está no plano {plan}, que permite traduzir uma apresentação para {count} idioma. Com Pro e Team, você traduz para quantos idiomas quiser.",
+      "other": "Esta apresentação está no plano {plan}, que permite traduzir uma apresentação para {count} idiomas. Com Pro e Team, você traduz para quantos idiomas quiser."
+    }
   },
   "switch": {
     "label": "Idioma de edição",

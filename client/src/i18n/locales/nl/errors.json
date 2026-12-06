@@ -25,5 +25,9 @@
   "team_no_room": "{team} heeft er geen ruimte voor ({size}; {free} vrij).",
   "team_no_room_deck": "{team} heeft geen ruimte voor de bestanden en gegevens ervan ({size}; {free} vrij).",
   "own_no_room_deck": "Je opslag heeft geen ruimte voor de bestanden ervan ({size}; {free} vrij met het {plan}-abonnement).",
-  "bad_locale": "Die taal is niet beschikbaar."
+  "bad_locale": "Die taal is niet beschikbaar.",
+  "translation_limit": {
+    "one": "Deze presentatie valt onder het {plan}-abonnement, waarmee je een presentatie in {count} taal kunt vertalen. Met Pro en Team vertaal je in zoveel talen als je wilt. Verwijder een taal om een andere toe te voegen.",
+    "other": "Deze presentatie valt onder het {plan}-abonnement, waarmee je een presentatie in {count} talen kunt vertalen. Met Pro en Team vertaal je in zoveel talen als je wilt. Verwijder een taal om een andere toe te voegen."
+  }
 }

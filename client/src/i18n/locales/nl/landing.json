@@ -306,7 +306,8 @@
         "5 bewerkbare presentaties; oudere alleen-lezen",
         "250 MB opslag",
         "1 live dataset, dagelijks bijgewerkt",
-        "1 medewerker per presentatie"
+        "1 medewerker per presentatie",
+        "1 vertaling per presentatie"
       ]
     },
     "pro": {
@@ -316,7 +317,8 @@
         "Onbeperkt aantal presentaties",
         "10 GB opslag",
         "25 live datasets, elk uur bijgewerkt",
-        "Onbeperkt aantal medewerkers"
+        "Onbeperkt aantal medewerkers",
+        "Onbeperkt aantal vertalingen"
       ]
     },
     "team": {
@@ -328,6 +330,7 @@
         "25 GB per plaats, gedeeld",
         "100 live datasets, gedeeld",
         "Onbeperkt aantal medewerkers",
+        "Onbeperkt aantal vertalingen",
         "Thema's, lettertypen, gegevens en sjablonen van het team"
       ]
     },

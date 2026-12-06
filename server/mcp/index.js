@@ -27,6 +27,7 @@
 const { McpServer, createMcpHandler, fromJsonSchema } = require('@modelcontextprotocol/server')
 const { findLink, findLinkById } = require('../services/ai-links')
 const deckLocks = require('../services/deck-locks')
+const { addedLanguages, deckPlan, translationLimitProblem } = require('../services/translation-limit')
 const { deepEqual } = require('../services/deck-doc')
 const format = require('./format')
 const markdown = require('./markdown')
@@ -673,7 +674,13 @@ function createMcpRoute({ storage, origin, collab, deckPage, sandbox = 'sandbox 
     if (!collab) return failure('Editing through a link needs live editing, which this server doesn\'t have.')
     const datasets = (await storage.getPresentationDatasets(link.deckId).catch(() => null))?.map(d => ({ name: d.alias || d.name, columns: d.columns || [] })) ?? null
     try {
-      runEdits(structuredClone(current), edits, { datasets, internal, deckId: link.deckId })
+      const next = structuredClone(current)
+      runEdits(next, edits, { datasets, internal, deckId: link.deckId })
+      // Past its plan's translation limit, no language is added
+      if (addedLanguages(current, next).length) {
+        const problem = translationLimitProblem(await deckPlan(storage, link.deckId), current, next)
+        if (problem) return failure(problem.message)
+      }
     } catch (err) {
       if (err instanceof EditError) return failure(err.message)
       throw err

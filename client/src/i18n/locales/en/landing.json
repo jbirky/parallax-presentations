@@ -305,7 +305,8 @@
         "5 editable presentations; older ones read-only",
         "250 MB of storage",
         "1 live dataset, updated daily",
-        "1 collaborator per deck"
+        "1 collaborator per deck",
+        "1 translation per deck"
       ]
     },
     "pro": {
@@ -315,7 +316,8 @@
         "Unlimited presentations",
         "10 GB of storage",
         "25 live datasets, updated hourly",
-        "Unlimited collaborators"
+        "Unlimited collaborators",
+        "Unlimited translations"
       ]
     },
     "team": {
@@ -327,6 +329,7 @@
         "25 GB a seat, pooled",
         "100 live datasets, shared",
         "Unlimited collaborators",
+        "Unlimited translations",
         "Team themes, fonts, data and templates"
       ]
     },

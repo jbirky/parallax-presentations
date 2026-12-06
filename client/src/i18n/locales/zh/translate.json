@@ -15,7 +15,11 @@
     "remove": "移除",
     "removeTitle": "移除{lang}及其翻译",
     "confirmRemove": "移除{lang}？其翻译（{count} 条）和文本框大小将被删除。",
-    "sourceIsTranslation": "幻灯片已有{lang}翻译。如要用{lang}编写，请在“翻译”下使用“设为源语言”，以免丢失其翻译。"
+    "sourceIsTranslation": "幻灯片已有{lang}翻译。如要用{lang}编写，请在“翻译”下使用“设为源语言”，以免丢失其翻译。",
+    "limit": {
+      "one": "此演示文稿使用 {plan} 方案，每份演示文稿可翻译成 {count} 种语言。Pro 和 Team 方案不限语言数量。",
+      "other": "此演示文稿使用 {plan} 方案，每份演示文稿可翻译成 {count} 种语言。Pro 和 Team 方案不限语言数量。"
+    }
   },
   "switch": {
     "label": "编辑语言",

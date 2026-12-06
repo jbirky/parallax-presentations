@@ -16,11 +16,13 @@ const UPLOAD_CAP_BYTES = 500 * MB // multer's limit in index.js
 // How often a price charges, in the order they're offered
 const INTERVALS = ['month', 'year']
 
+// maxTranslations: how many languages each presentation can be translated
+// into; none (no limit) when left out
 const BUILT_IN = [
-  { id: 'free', name: 'Free', storageBytes: 100 * MB, maxPresentations: 3, maxFileBytes: null, stripePriceId: null, priceLabel: 'Free', public: true, sortOrder: 0, liveDatasets: 1, minRefresh: 'daily', perSeat: false, minSeats: null },
+  { id: 'free', name: 'Free', storageBytes: 100 * MB, maxPresentations: 3, maxFileBytes: null, stripePriceId: null, priceLabel: 'Free', public: true, sortOrder: 0, liveDatasets: 1, minRefresh: 'daily', perSeat: false, minSeats: null, maxTranslations: 1 },
   { id: 'pro', name: 'Pro', storageBytes: 5 * GB, maxPresentations: Infinity, maxFileBytes: null, stripePriceId: 'price_1TVnpZF9LOeD1Xd0coGVd0fI', priceLabel: '$5/mo', public: true, sortOrder: 1, liveDatasets: 25, minRefresh: 'hourly', perSeat: false, minSeats: null },
   { id: 'team', name: 'Team', storageBytes: 25 * GB, maxPresentations: Infinity, maxFileBytes: null, stripePriceId: null, priceLabel: null, public: false, sortOrder: 2, liveDatasets: 100, minRefresh: 'hourly', perSeat: true, minSeats: 3 },
-  { id: 'guest', name: 'Guest', storageBytes: 25 * MB, maxPresentations: 1, maxFileBytes: 10 * MB, stripePriceId: null, priceLabel: null, public: false, sortOrder: 3, liveDatasets: 0, minRefresh: 'weekly', perSeat: false, minSeats: null },
+  { id: 'guest', name: 'Guest', storageBytes: 25 * MB, maxPresentations: 1, maxFileBytes: 10 * MB, stripePriceId: null, priceLabel: null, public: false, sortOrder: 3, liveDatasets: 0, minRefresh: 'weekly', perSeat: false, minSeats: null, maxTranslations: 1 },
 ].map(p => withPrices(p, []))
 
 // The plan with its prices: [{ priceId, interval, amountCents, currency }],
@@ -63,6 +65,10 @@ function fromRow(r) {
     // Sold by the seat, to teams (migration 030): before it, the built-in plan's
     perSeat: r.per_seat ?? BUILT_IN.find(p => p.id === r.id)?.perSeat ?? false,
     minSeats: r.min_seats ?? (r.per_seat === undefined ? BUILT_IN.find(p => p.id === r.id)?.minSeats ?? null : null),
+    // How many languages each presentation can be translated into
+    // (services/translation-limit.js): the built-in plan's, set here rather
+    // than in the table, and no limit for the rest
+    maxTranslations: BUILT_IN.find(p => p.id === r.id)?.maxTranslations ?? null,
   }
 }
 

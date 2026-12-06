@@ -4373,6 +4373,7 @@ function draw() {
                 }} />
               {/* The languages it's translated into */}
               <DeckLanguages deck={sourceDeck} onChange={setSourceDeck}
+                limit={access?.translations?.limit ?? null} planName={access?.translations?.plan || ''}
                 onReview={lang => { setShowDefaultSettings(false); openTranslationReview(lang) }}
                 onSwapped={() => setEditLang(null)} />
 

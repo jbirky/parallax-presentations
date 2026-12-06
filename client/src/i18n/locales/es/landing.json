@@ -309,7 +309,8 @@
         "5 presentaciones editables; las anteriores, solo lectura",
         "250 MB de almacenamiento",
         "1 conjunto de datos en vivo, actualizado a diario",
-        "1 colaborador por presentación"
+        "1 colaborador por presentación",
+        "1 traducción por presentación"
       ]
     },
     "pro": {
@@ -319,7 +320,8 @@
         "Presentaciones ilimitadas",
         "10 GB de almacenamiento",
         "25 conjuntos de datos en vivo, actualizados cada hora",
-        "Colaboradores ilimitados"
+        "Colaboradores ilimitados",
+        "Traducciones ilimitadas"
       ]
     },
     "team": {
@@ -331,6 +333,7 @@
         "25 GB por puesto, en común",
         "100 conjuntos de datos en vivo, compartidos",
         "Colaboradores ilimitados",
+        "Traducciones ilimitadas",
         "Temas, fuentes, datos y plantillas del equipo"
       ]
     },

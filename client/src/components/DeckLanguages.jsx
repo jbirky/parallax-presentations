@@ -7,6 +7,9 @@
 // source language" (translations.js's swapSourceLanguage) and Remove; and
 // Add a language. `onChange` takes an updater of the deck itself (not of a
 // translation's view), `onReview(lang)` opens the review table.
+// `limit` is how many languages its plan translates it into (null for no
+// limit; server/services/translation-limit.js), named by `planName`: at it,
+// no language can be added.
 import { useMemo, useState } from 'react'
 import { useI18n } from '../i18n'
 import { cleanLang } from '../utils/deckLang'
@@ -16,13 +19,14 @@ import { languageOptions, languageName } from './DeckLanguageSelect'
 const muted = { fontSize: 11, color: 'var(--text-muted)' }
 const small = { padding: '3px 8px', fontSize: 12, borderRadius: 4, border: '1px solid var(--border)', background: 'var(--bg-card)', color: 'var(--text-secondary)', cursor: 'pointer' }
 
-export default function DeckLanguages({ deck, onChange, onReview, onSwapped }) {
+export default function DeckLanguages({ deck, onChange, onReview, onSwapped, limit = null, planName = '' }) {
   const { t, locale } = useI18n()
   const [adding, setAdding] = useState('')
   const source = cleanLang(deck.lang)
   const langs = deckLanguages(deck)
   const name = code => languageName(code, locale)
   const options = useMemo(() => languageOptions(locale, null).filter(o => o.code !== source && !langs.includes(o.code)), [locale, source, langs.join()])
+  const full = Number.isInteger(limit) && langs.length >= limit
   const counts = useMemo(() => Object.fromEntries(langs.map(l => [l, translationStatus(deck, l)])), [deck, langs.join()])
 
   const add = code => {
@@ -70,11 +74,12 @@ export default function DeckLanguages({ deck, onChange, onReview, onSwapped }) {
         </ul>
       )}
       <label htmlFor="deck-add-lang" style={{ ...muted, display: 'block', marginTop: 6, marginBottom: 2 }}>{t('translate.languages.add')}</label>
-      <select id="deck-add-lang" className="prop-input" value={adding} disabled={!source}
+      <select id="deck-add-lang" className="prop-input" value={adding} disabled={!source || full}
         onChange={e => add(e.target.value)} style={{ width: '100%', padding: '6px 8px' }}>
         <option value="">{t('translate.languages.addPlaceholder')}</option>
         {options.map(o => <option key={o.code} value={o.code}>{o.name}</option>)}
       </select>
+      {full && <div className="translation-limit" style={{ ...muted, marginTop: 2, color: 'var(--text-secondary)' }}>{t('translate.languages.limit', { count: limit, plan: planName })}</div>}
       <div style={{ ...muted, marginTop: 2 }}>{t('translate.languages.help')}</div>
     </div>
   )

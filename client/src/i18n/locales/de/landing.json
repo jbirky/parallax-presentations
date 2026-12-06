@@ -309,7 +309,8 @@
         "5 bearbeitbare Präsentationen; ältere nur lesbar",
         "250 MB Speicherplatz",
         "1 Live-Datensatz, täglich aktualisiert",
-        "1 Mitbearbeiter pro Präsentation"
+        "1 Mitbearbeiter pro Präsentation",
+        "1 Übersetzung pro Präsentation"
       ]
     },
     "pro": {
@@ -319,7 +320,8 @@
         "Unbegrenzt viele Präsentationen",
         "10 GB Speicherplatz",
         "25 Live-Datensätze, stündlich aktualisiert",
-        "Unbegrenzt viele Mitbearbeiter"
+        "Unbegrenzt viele Mitbearbeiter",
+        "Unbegrenzt viele Übersetzungen"
       ]
     },
     "team": {
@@ -331,6 +333,7 @@
         "25 GB pro Platz, gebündelt",
         "100 Live-Datensätze, gemeinsam genutzt",
         "Unbegrenzt viele Mitbearbeiter",
+        "Unbegrenzt viele Übersetzungen",
         "Team-Designs, Schriften, Daten und Vorlagen"
       ]
     },

@@ -1033,6 +1033,7 @@ async function checkPresentationQuota(req, res) {
 }
 
 const accountLocale = require('./services/locale')
+const { translationLimit, translationLimitProblem } = require('./services/translation-limit')
 const { serverT, formatDay } = require('./i18n')
 
 // GET /api/me — returns user plan and usage
@@ -1943,6 +1944,13 @@ app.get('/api/presentations/:id', requireValidId(), deckAccess(), async (req, re
 // from is refused (409) when someone has saved a newer one since.
 app.put('/api/presentations/:id', requireValidId(), deckAccess(), canEdit, async (req, res) => {
   try {
+    // Past its plan's translation limit, no language is added (services/translation-limit.js)
+    const limit = translationLimit(req.deck.ownerPlan)
+    if (limit !== null && req.body && Array.isArray(req.body.languages) && req.body.languages.length > limit) {
+      const before = await storage.getPresentation(req.params.id, req.deck.ownerId)
+      const problem = before && translationLimitProblem(req.deck.ownerPlan, before, { ...before, ...req.body })
+      if (problem) return res.status(403).json({ error: problem.code, ...problem, limit })
+    }
     const updated = await storage.updatePresentation(req.params.id, req.body, req.deck.ownerId, { baseVersion: req.body?.version })
     if (!updated) return res.status(404).json({ error: 'Not found' })
     if (updated.conflict) {
@@ -3041,6 +3049,9 @@ app.get('/api/presentations/:id/collaborators', requireValidId(), deckAccess(), 
     res.json({
       role: req.deck.role, you: req.userId, people, inviteToken, teamId: req.deck.teamId || null, teamRole: req.deck.teamRole || null,
       locked, lockedMessage: locked ? deckLocks.lockedMessage(req.deck.ownerPlan, { own: req.deck.ownerId === req.userId }) : null,
+      // How many languages it can be translated into on its plan, or null
+      // for no limit (services/translation-limit.js)
+      translations: { limit: translationLimit(req.deck.ownerPlan), plan: planFor(req.deck.ownerPlan).name },
       // Days of Pro its owner gets for each newcomer who joins through the
       // invite link (services/invite-rewards.js); 0 when there's no reward
       inviteRewardDays: req.deck.ownerId === req.userId && !req.deck.teamId ? inviteRewards.rewardDays() : 0,
