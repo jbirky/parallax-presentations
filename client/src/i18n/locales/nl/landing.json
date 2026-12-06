@@ -390,7 +390,7 @@
     },
     "cite": {
       "name": "BibTeX-citaties",
-      "short": "Automatisch genummerd, met een referentiedia",
+      "short": "Genereer referenties automatisch",
       "title": "Citeer uit je .bib-bestand. De nummering regelt zichzelf.",
       "lede": "Importeer een .bib-bestand of je Zotero-bibliotheek en citeer vanuit de editor. Parallax nummert citaties in de volgorde waarin je ze presenteert en maakt de referentiedia. Verplaats een dia en de nummers volgen; importeer hetzelfde artikel twee keer en het wordt één keer vermeld.",
       "codeKind": "BibTeX importeren",
@@ -429,7 +429,7 @@
     },
     "code": {
       "name": "Je eigen code",
-      "short": "HTML, JavaScript en p5.js op een dia",
+      "short": "Insluiten met HTML en JavaScript",
       "title": "Als je het kunt programmeren, kan het op een dia",
       "lede": "Plak HTML, JavaScript of een p5.js-sketch op een dia en het draait daar, in de editor en tijdens het presenteren, afgeschermd van de rest van de pagina. Je code kan de datasets van de presentatie lezen met <code>parallax.datasets.query()</code>.",
       "codeName": "HTML-element: het script",
@@ -442,7 +442,7 @@
     },
     "plugins": {
       "name": "Plug-ins",
-      "short": "Bouw een element één keer, gebruik het overal",
+      "short": "Eigen hulpmiddelen voor je eigen vakgebied",
       "title": "Verpak een element één keer en gebruik het in elke presentatie",
       "lede": "Een plug-in is een GitHub-repository met een manifest en een afgeschermde pagina. Begin met het sjabloon, dat je plug-in toetst aan de regels van Parallax, tag een release en dien hem in. Na beoordeling staat hij voor iedereen in de plug-in-galerij.",
       "codeKind": "Manifest",
@@ -507,7 +507,7 @@
     },
     "translate": {
       "name": "Vertalingen",
-      "short": "Eén presentatie in de taal van je publiek",
+      "short": "Presenteer voor een internationaal publiek",
       "title": "Geef dezelfde presentatie in elke taal",
       "lede": "Schrijf de dia’s één keer en voeg dan talen toe. Elke tekst houdt zijn vertalingen naast zich, zodat de opmaak, figuren en peilingen één presentatie blijven, en een wijziging in de brontekst markeert de vertalingen als verouderd. Laat concepten maken door de vertaler van je browser, DeepL, Google of je AI-app, en controleer ze naast elkaar. Kijkers kiezen hun taal, en een live publiek beantwoordt peilingen op de telefoon in de eigen taal.",
       "reviewLabel": "De controletabel van de editor voor een Spaanse vertaling",

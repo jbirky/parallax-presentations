@@ -389,7 +389,7 @@
     },
     "cite": {
       "name": "BibTeX citations",
-      "short": "Numbered for you, references slide built",
+      "short": "Autogenerate references",
       "title": "Cite from your .bib file. The numbers take care of themselves.",
       "lede": "Import a .bib file or your Zotero library, and cite from the editor. Parallax numbers citations in the order you present them and builds the references slide. Move a slide and the numbers follow; import the same paper twice and it’s listed once.",
       "codeKind": "Import BibTeX",
@@ -428,7 +428,7 @@
     },
     "code": {
       "name": "Your own code",
-      "short": "HTML, JavaScript and p5.js on a slide",
+      "short": "Embed with HTML and JavaScript",
       "title": "If you can code it, it can go on a slide",
       "lede": "Paste HTML, JavaScript or a p5.js sketch onto a slide and it runs there, in the editor and when you present, kept apart from the rest of the page. Your code can read the deck’s datasets with <code>parallax.datasets.query()</code>.",
       "codeName": "HTML element: its script",
@@ -441,7 +441,7 @@
     },
     "plugins": {
       "name": "Plugins",
-      "short": "Build an element once, use it everywhere",
+      "short": "Custom tools for custom domains",
       "title": "Package an element once, and use it in every talk",
       "lede": "A plugin is a GitHub repository with a manifest and a sandboxed page. Start from the template, which checks your plugin against Parallax’s rules, tag a release, and submit it. Once it’s reviewed, it’s in the plugin gallery for everyone.",
       "codeKind": "Manifest",
@@ -506,7 +506,7 @@
     },
     "translate": {
       "name": "Translations",
-      "short": "One talk in your audience’s language",
+      "short": "Present to international audiences",
       "title": "Give the same talk in any language",
       "lede": "Write the slides once, then add languages. Each text keeps its translations beside it, so the layout, figures and polls stay one presentation, and changing the source marks its translations out of date. Draft them with your browser’s translator, DeepL, Google or your AI app, and review them side by side. Viewers pick their language, and a live audience answers polls on their phones in theirs.",
       "reviewLabel": "The editor’s review table for a Spanish translation",

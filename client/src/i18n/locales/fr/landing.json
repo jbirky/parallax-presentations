@@ -393,7 +393,7 @@
     },
     "cite": {
       "name": "Citations BibTeX",
-      "short": "Numérotées pour vous, diapositive de références incluse",
+      "short": "Générez les références automatiquement",
       "title": "Citez depuis votre fichier .bib. La numérotation se fait toute seule.",
       "lede": "Importez un fichier .bib ou votre bibliothèque Zotero, et citez depuis l’éditeur. Parallax numérote les citations dans l’ordre où vous les présentez et crée la diapositive de références. Déplacez une diapositive et les numéros suivent ; importez deux fois le même article et il n’apparaît qu’une fois.",
       "codeKind": "Importer du BibTeX",
@@ -432,7 +432,7 @@
     },
     "code": {
       "name": "Votre propre code",
-      "short": "HTML, JavaScript et p5.js sur une diapositive",
+      "short": "Intégrez avec HTML et JavaScript",
       "title": "Si vous pouvez le programmer, il a sa place sur une diapositive",
       "lede": "Collez du HTML, du JavaScript ou un sketch p5.js sur une diapositive : il s’y exécute, dans l’éditeur comme en présentation, isolé du reste de la page. Votre code peut lire les jeux de données de la présentation avec <code>parallax.datasets.query()</code>.",
       "codeName": "Élément HTML : son script",
@@ -445,7 +445,7 @@
     },
     "plugins": {
       "name": "Plugins",
-      "short": "Créez un élément une fois, utilisez-le partout",
+      "short": "Des outils sur mesure pour chaque domaine",
       "title": "Empaquetez un élément une fois, et utilisez-le dans tous vos exposés",
       "lede": "Un plugin est un dépôt GitHub avec un manifeste et une page isolée. Partez du modèle, qui vérifie votre plugin selon les règles de Parallax, publiez une version et soumettez-le. Une fois relu, il rejoint la galerie de plugins, pour tout le monde.",
       "codeKind": "Manifeste",
@@ -510,7 +510,7 @@
     },
     "translate": {
       "name": "Traductions",
-      "short": "Une présentation dans la langue de votre public",
+      "short": "Présentez devant un public international",
       "title": "Donnez la même présentation dans toutes les langues",
       "lede": "Écrivez les diapositives une fois, puis ajoutez des langues. Chaque texte garde ses traductions à côté de lui : la mise en page, les figures et les sondages restent une seule présentation, et modifier l’original signale ses traductions comme obsolètes. Faites des brouillons avec le traducteur de votre navigateur, DeepL, Google ou votre application d’IA, puis relisez-les côte à côte. Chaque spectateur choisit sa langue, et un public en direct répond aux sondages sur son téléphone dans la sienne.",
       "reviewLabel": "Le tableau de relecture de l’éditeur pour une traduction en espagnol",

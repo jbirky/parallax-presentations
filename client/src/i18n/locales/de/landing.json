@@ -393,7 +393,7 @@
     },
     "cite": {
       "name": "BibTeX-Zitate",
-      "short": "Für dich nummeriert, Literaturfolie inklusive",
+      "short": "Literaturverzeichnis automatisch erstellen",
       "title": "Zitiere aus deiner .bib-Datei. Die Nummern regeln sich von selbst.",
       "lede": "Importiere eine .bib-Datei oder deine Zotero-Bibliothek und zitiere direkt im Editor. Parallax nummeriert Zitate in der Reihenfolge, in der du sie zeigst, und erstellt die Literaturfolie. Verschiebst du eine Folie, folgen die Nummern; importierst du dasselbe Paper zweimal, steht es nur einmal in der Liste.",
       "codeKind": "BibTeX importieren",
@@ -432,7 +432,7 @@
     },
     "code": {
       "name": "Dein eigener Code",
-      "short": "HTML, JavaScript und p5.js auf einer Folie",
+      "short": "Einbetten mit HTML und JavaScript",
       "title": "Was du programmieren kannst, kann auf eine Folie",
       "lede": "Füge HTML, JavaScript oder einen p5.js-Sketch in eine Folie ein, und er läuft dort, im Editor und beim Präsentieren, abgeschottet vom Rest der Seite. Dein Code kann die Datensätze der Präsentation mit <code>parallax.datasets.query()</code> lesen.",
       "codeName": "HTML-Element: sein Skript",
@@ -445,7 +445,7 @@
     },
     "plugins": {
       "name": "Plugins",
-      "short": "Ein Element einmal bauen, überall nutzen",
+      "short": "Eigene Werkzeuge für eigene Fachgebiete",
       "title": "Ein Element einmal verpacken und in jedem Vortrag nutzen",
       "lede": "Ein Plugin ist ein GitHub-Repository mit einem Manifest und einer abgeschotteten Seite. Starte mit der Vorlage, die dein Plugin gegen die Regeln von Parallax prüft, tagge ein Release und reiche es ein. Nach der Prüfung steht es für alle in der Plugin-Galerie.",
       "codeKind": "Manifest",
@@ -510,7 +510,7 @@
     },
     "translate": {
       "name": "Übersetzungen",
-      "short": "Ein Vortrag in der Sprache Ihres Publikums",
+      "short": "Vor internationalem Publikum präsentieren",
       "title": "Halten Sie denselben Vortrag in jeder Sprache",
       "lede": "Schreiben Sie die Folien einmal und fügen Sie dann Sprachen hinzu. Jeder Text behält seine Übersetzungen neben sich, sodass Layout, Abbildungen und Umfragen eine Präsentation bleiben, und eine Änderung am Original markiert seine Übersetzungen als veraltet. Lassen Sie Entwürfe vom Übersetzer Ihres Browsers, von DeepL, Google oder Ihrer KI-App erstellen und prüfen Sie sie nebeneinander. Zuschauer wählen ihre Sprache, und ein Live-Publikum beantwortet Umfragen auf dem Handy in seiner eigenen.",
       "reviewLabel": "Die Prüftabelle des Editors für eine spanische Übersetzung",

@@ -393,7 +393,7 @@
     },
     "cite": {
       "name": "Citas BibTeX",
-      "short": "Numeradas automáticamente, con la diapositiva de referencias",
+      "short": "Genera las referencias automáticamente",
       "title": "Cita desde tu archivo .bib. Los números se ordenan solos.",
       "lede": "Importa un archivo .bib o tu biblioteca de Zotero y cita desde el editor. Parallax numera las citas en el orden en que las presentas y crea la diapositiva de referencias. Si mueves una diapositiva, los números la siguen; si importas el mismo artículo dos veces, aparece una sola vez.",
       "codeKind": "Importar BibTeX",
@@ -432,7 +432,7 @@
     },
     "code": {
       "name": "Tu propio código",
-      "short": "HTML, JavaScript y p5.js en una diapositiva",
+      "short": "Inserta con HTML y JavaScript",
       "title": "Si lo puedes programar, puede ir en una diapositiva",
       "lede": "Pega HTML, JavaScript o un sketch de p5.js en una diapositiva y se ejecuta ahí, en el editor y al presentar, aislado del resto de la página. Tu código puede leer los conjuntos de datos de la presentación con <code>parallax.datasets.query()</code>.",
       "codeName": "Elemento HTML: su script",
@@ -445,7 +445,7 @@
     },
     "plugins": {
       "name": "Plugins",
-      "short": "Crea un elemento una vez y úsalo en todas partes",
+      "short": "Herramientas a medida para cada campo",
       "title": "Empaqueta un elemento una vez y úsalo en cada charla",
       "lede": "Un plugin es un repositorio de GitHub con un manifiesto y una página aislada. Parte de la plantilla, que revisa tu plugin según las reglas de Parallax, publica una versión y envíalo. Una vez revisado, queda en la galería de plugins para todos.",
       "codeKind": "Manifiesto",
@@ -510,7 +510,7 @@
     },
     "translate": {
       "name": "Traducciones",
-      "short": "Una charla en el idioma de tu público",
+      "short": "Presenta ante públicos internacionales",
       "title": "Da la misma charla en cualquier idioma",
       "lede": "Escribe las diapositivas una vez y luego agrega idiomas. Cada texto guarda sus traducciones a su lado, así que el diseño, las figuras y las encuestas siguen siendo una sola presentación, y al cambiar el original sus traducciones quedan marcadas como desactualizadas. Haz borradores con el traductor de tu navegador, DeepL, Google o tu app de IA, y revísalos lado a lado. Quienes la ven eligen su idioma, y el público en vivo responde las encuestas en su celular en el suyo.",
       "reviewLabel": "La tabla de revisión del editor para una traducción al español",
