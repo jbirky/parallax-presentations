@@ -66,9 +66,9 @@ function fromRow(r) {
     perSeat: r.per_seat ?? BUILT_IN.find(p => p.id === r.id)?.perSeat ?? false,
     minSeats: r.min_seats ?? (r.per_seat === undefined ? BUILT_IN.find(p => p.id === r.id)?.minSeats ?? null : null),
     // How many languages each presentation can be translated into
-    // (services/translation-limit.js): the built-in plan's, set here rather
-    // than in the table, and no limit for the rest
-    maxTranslations: BUILT_IN.find(p => p.id === r.id)?.maxTranslations ?? null,
+    // (services/translation-limit.js), null for no limit; before migration
+    // 054, the built-in plan's
+    maxTranslations: r.max_translations !== undefined ? r.max_translations : BUILT_IN.find(p => p.id === r.id)?.maxTranslations ?? null,
   }
 }
 
@@ -183,6 +183,7 @@ function validatePlan(id, input) {
     minRefresh,
     perSeat: input.perSeat === undefined ? current?.perSeat ?? false : !!input.perSeat,
     minSeats: input.minSeats === undefined ? current?.minSeats ?? null : optionalInt(input.minSeats, 'Fewest seats', 1, 1000),
+    maxTranslations: input.maxTranslations === undefined ? current?.maxTranslations ?? null : optionalInt(input.maxTranslations, 'Translations', 0, 1000),
   }
 }
 
@@ -203,10 +204,10 @@ async function createPlan(storage, input) {
   try {
     await storage.query(
       `INSERT INTO plans (id, name, storage_bytes, max_presentations, expiration_days, max_file_bytes, stripe_price_id, price_label, public, sort_order,
-                          live_datasets, min_refresh, per_seat, min_seats)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)`,
+                          live_datasets, min_refresh, per_seat, min_seats, max_translations)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)`,
       [id, p.name, p.storageBytes, p.maxPresentations, null, p.maxFileBytes, p.stripePriceId, p.priceLabel, p.public, p.sortOrder,
-        p.liveDatasets, p.minRefresh, p.perSeat, p.minSeats]
+        p.liveDatasets, p.minRefresh, p.perSeat, p.minSeats, p.maxTranslations]
     )
   } catch (err) { throw friendlyWriteError(err) }
   await loadPlans(storage)
@@ -223,10 +224,10 @@ async function updatePlan(storage, id, input) {
     ({ rowCount } = await storage.query(`
       UPDATE plans SET name = $2, storage_bytes = $3, max_presentations = $4, expiration_days = NULL,
              max_file_bytes = $5, stripe_price_id = $6, price_label = $7, public = $8, sort_order = $9,
-             live_datasets = $10, min_refresh = $11, per_seat = $12, min_seats = $13, updated_at = NOW()
+             live_datasets = $10, min_refresh = $11, per_seat = $12, min_seats = $13, max_translations = $14, updated_at = NOW()
        WHERE id = $1`,
       [id, p.name, p.storageBytes, p.maxPresentations, p.maxFileBytes, p.stripePriceId, p.priceLabel, p.public, p.sortOrder,
-        p.liveDatasets, p.minRefresh, p.perSeat, p.minSeats]
+        p.liveDatasets, p.minRefresh, p.perSeat, p.minSeats, p.maxTranslations]
     ))
   } catch (err) { throw friendlyWriteError(err) }
   if (!rowCount) throw new PlanError('No such plan.', 404)

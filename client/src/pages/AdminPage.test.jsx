@@ -187,6 +187,12 @@ describe('plan editor', () => {
     expect(toPlanForm({ ...free, liveDatasets: 1, minRefresh: 'daily' })).toMatchObject({ liveDatasets: '1', minRefresh: 'daily' })
     expect(fromPlanForm({ ...form, liveDatasets: '25', minRefresh: 'hourly' })).toMatchObject({ liveDatasets: 25, minRefresh: 'hourly' })
     expect(fromPlanForm({ ...form, liveDatasets: '' })).toMatchObject({ liveDatasets: 0 })
+    // Translations: languages per presentation, blank for unlimited
+    expect(toPlanForm({ ...free, maxTranslations: 1 })).toMatchObject({ maxTranslations: '1' })
+    expect(toPlanForm({ ...pro, maxTranslations: null })).toMatchObject({ maxTranslations: '' })
+    expect(fromPlanForm({ ...form, maxTranslations: '3' })).toMatchObject({ maxTranslations: 3 })
+    expect(fromPlanForm({ ...form, maxTranslations: '' })).toMatchObject({ maxTranslations: null })
+    expect(planEditEffects({ ...free, maxTranslations: null }, { ...free, maxTranslations: 1 }, 2).join(' ')).toMatch(/more than 1 language keep them/)
   })
 
   it('warns about what a save does to accounts on the plan', () => {
