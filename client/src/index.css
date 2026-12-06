@@ -1320,6 +1320,8 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-feature code, .lp-practice code { font: 0.9em var(--lp-mono); color: var(--lp-strong); }
 .lp-proof { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 16px; align-items: start; }
 .lp-proof-side { display: grid; gap: 12px; min-width: 0; }
+/* The GitHub panel: the commit graph wider than the facts beside it */
+.lp-proof.git { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); }
 .lp-proof-deck { margin: 0; min-width: 0; }
 .lp-proof-deck .lp-frame { box-shadow: none; outline: 1px solid var(--lp-line); }
 .lp-proof-deck figcaption { margin-top: 10px; font-size: 13px; color: var(--lp-faint); }
@@ -1381,7 +1383,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
   .lp-show-tabs { position: static; grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; }
   .lp-show-tabs button { min-height: 52px; border-bottom: 0; }
   .lp-show-tabs small { display: none; }
-  .lp-proof { grid-template-columns: 1fr; }
+  .lp-proof, .lp-proof.git { grid-template-columns: 1fr; }
 }
 
 /* Comparison: marks for yes, partly and no, beside the words that say it */

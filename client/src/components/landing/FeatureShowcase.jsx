@@ -198,7 +198,7 @@ function Panel({ feature, guestEnabled }) {
     case 'git': return (<>
       <h3>{k('title')}</h3>
       <p className="lp-lede"><Trans k="landing.showcase.git.lede" components={code} /></p>
-      <div className="lp-proof">
+      <div className="lp-proof git">
         <GitGraph words={{ label: k('graph.label'), branch: k('graph.branch'), commits: k('graph.commits') }} />
         <div className="lp-proof-side">
           <Facts rows={k('facts')} />
