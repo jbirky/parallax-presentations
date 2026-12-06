@@ -117,9 +117,9 @@ function TranslatePanel({ k, t }) {
     <div className="lp-proof">
       <div className="lp-proof-side">
         <div className="lp-review" aria-label={k('reviewLabel')}>
-          <div className="lp-review-head"><span>{k('reviewTitle')}</span><span>English → Español</span></div>
+          <div className="lp-review-head"><span>{k('reviewTitle')}</span><span dir="ltr">English → Español</span></div>
           <ul>{REVIEW_ROWS.map(([from, to, status]) => (
-            <li key={status}><span lang="en">{from}</span><span lang="es">{to}</span><b className={status}>{t(`landing.showcase.translate.status.${status}`)}</b></li>
+            <li key={status}><span lang="en" dir="ltr">{from}</span><span lang="es" dir="ltr">{to}</span><b className={status}>{t(`landing.showcase.translate.status.${status}`)}</b></li>
           ))}</ul>
         </div>
         <Facts rows={k('facts')} />
