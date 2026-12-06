@@ -353,12 +353,13 @@ const BUILDERS = {
     const en = TRANSLATE_WORDS.en
     const translated = (el, fields) => ({ ...el, i18n: Object.fromEntries(langs.map(c => [c, Object.fromEntries(fields(TRANSLATE_WORDS[c]).map(([key, t, source]) => [key, { t, s: textHash(source), d: true }]))])) })
     const html = (el, wrap) => translated({ ...el, content: wrap(en) }, w => [['content', wrap(w), wrap(en)]])
-    // The field equations, a term per part, in the light slide's colors
+    // The field equations, a term per part, in the light slide's colors:
+    // curvature blue, dark energy purple, the coupling green, matter orange
     const colors = EQUATION_COLORS.light
     const equation = {
       ...defaultEquation(false),
       latex: '\\term{t1}{G_{\\mu\\nu}} + \\term{t2}{\\Lambda g_{\\mu\\nu}} = \\term{t3}{\\frac{8\\pi G}{c^4}}\\,\\term{t4}{T_{\\mu\\nu}}',
-      terms: en.terms.map((t, i) => ({ id: `t${i + 1}`, label: t.label, note: t.note, color: colors[[0, 3, 4, 1][i]] })),
+      terms: en.terms.map((t, i) => ({ id: `t${i + 1}`, label: t.label, note: t.note, color: colors[[0, 3, 2, 1][i]] })),
       sentence: en.sentence,
     }
     const fields = w => [
