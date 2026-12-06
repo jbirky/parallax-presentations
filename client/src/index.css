@@ -28,8 +28,8 @@
   /* Paper steps (light surfaces), cool off-whites, darkest last; their lines and text */
   --px-paper-1: #faf9fc; --px-paper-2: #f0f0f3; --px-paper-3: #efeef3; --px-paper-4: #e6e5ec;
   --px-paper-line: #dddce3; --px-paper-line-2: #c4c3cc; --px-paper-text: #434347; --px-paper-faint: #5e5e62;
-  /* Display (headings, the wordmark), body (landing page), UI (dashboard, site pages), mono */
-  --px-font-display: 'Archivo'; --px-font-body: 'Roboto'; --px-font-ui: 'Inter'; --px-font-mono: 'JetBrains Mono';
+  /* Display (headings, the wordmark: Computer Modern Serif, from the CMU import above), body (landing page), UI (dashboard, site pages), mono */
+  --px-font-display: 'Computer Modern Serif'; --px-font-body: 'Roboto'; --px-font-ui: 'Inter'; --px-font-mono: 'JetBrains Mono';
   --px-stereo: 10px;
 
   /* Dark: the landing page's palette, its soft ink and paper, with charcoal
@@ -186,7 +186,7 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 
 /* The dashboard in the landing page's style (Landing Page, below): ink, or
    paper when light is chosen; the red and blue of 3D glasses as offset
-   shadows; Archivo headings over Inter; square corners. Its own values for
+   shadows; Computer Modern headings over Inter; square corners. Its own values for
    the app's tokens, so the editor keeps the app's, and the dialogs it opens
    (inside .home-page) take them too. The admin page (.admin-page) shares them. */
 .home-page, .admin-page, .signin-page {
@@ -947,7 +947,7 @@ sup[data-cite] { font-weight: 700; }
 
 /* ── Landing Page ────────────────────────────────────────── */
 /* Ink and paper bands, the red and blue of 3D glasses as offset "stereo"
-   shadows, Archivo headings over Roboto, and square corners. The page is ink
+   shadows, Computer Modern headings over Roboto, and square corners. The page is ink
    unless light is chosen (the nav's toggle, or the dashboard's:
    utils/theme.js); the light bands (.lp-light) and the dark panels (the
    showcase, Practice Talk, the lead plan) stay as they are in either. The
