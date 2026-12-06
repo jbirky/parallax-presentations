@@ -21,7 +21,7 @@ describe('the privacy policy page', () => {
     for (const heading of ['What we collect', 'How we use it', 'AI apps and agents', 'Who else handles your data', 'Cookies', 'Your choices and rights', 'Contact']) {
       assert.match(page, new RegExp(`<h2>${heading}</h2>`), heading)
     }
-    assert.match(page, /<table>[\s\S]*<td>Clerk<\/td>[\s\S]*<\/table>/)
+    assert.match(page, /<table>[\s\S]*<td>Cloudflare<\/td>[\s\S]*<\/table>/)
     assert.match(page, /<a href="mailto:support@parallax-presentations\.com">support@parallax-presentations\.com<\/a>/)
     assert.equal(await legalPage('terms', { origin }), null)
   })
