@@ -307,14 +307,14 @@
       "items": [
         "5 presentaciones",
         "250 MB de almacenamiento",
-        "1 conjunto de datos en vivo, actualizado a diario",
+        "1 conjunto de datos en vivo",
         "1 colaborador por presentación",
         "1 traducción por presentación"
       ],
       "details": [
         "Hasta 5 presentaciones a la vez. Elimina una para hacer sitio a otra, o cambia a un plan con presentaciones ilimitadas.",
         "Para las imágenes, videos, archivos de datos y fuentes que subes, en todas tus presentaciones.",
-        "Un conjunto de datos obtenido de una URL o de una consulta TAP, como un archivo de exoplanetas, y actualizado periódicamente, para que los gráficos creados con él se mantengan al día. En Free se actualiza una vez al día.",
+        "Conjuntos de datos obtenidos de una URL o una API, actualizados a diario.",
         "Invita a otra persona a editar cada presentación contigo, al mismo tiempo. Cualquiera con quien compartas un enlace puede verla.",
         "Traduce cada presentación a otro idioma, a mano o con tu navegador, DeepL, Google o una IA. Los espectadores eligen el idioma en un menú."
       ]
@@ -324,14 +324,14 @@
       "items": [
         "Presentaciones ilimitadas",
         "10 GB de almacenamiento",
-        "25 conjuntos de datos en vivo, actualizados cada hora",
+        "25 conjuntos de datos en vivo",
         "Colaboradores ilimitados",
         "Traducciones ilimitadas"
       ],
       "details": [
         "Crea y edita tantas presentaciones como quieras. Ninguna pasa a ser de solo lectura.",
         "Para las imágenes, videos, archivos de datos y fuentes que subes, en todas tus presentaciones.",
-        "Hasta 25 conjuntos de datos obtenidos de URL o consultas TAP, cada uno actualizado hasta una vez por hora.",
+        "Hasta 25 conjuntos de datos obtenidos de URL o consultas a API, cada uno actualizado hasta una vez por hora.",
         "Invita a tantas personas como quieras a editar cada presentación contigo, al mismo tiempo.",
         "Traduce cada presentación a tantos idiomas como quieras, cada uno con su propia redacción y sus propios tamaños de cuadro."
       ]

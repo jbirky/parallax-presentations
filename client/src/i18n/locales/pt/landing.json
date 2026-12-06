@@ -307,14 +307,14 @@
       "items": [
         "5 apresentações",
         "250 MB de armazenamento",
-        "1 conjunto de dados ao vivo, atualizado diariamente",
+        "1 conjunto de dados ao vivo",
         "1 colaborador por apresentação",
         "1 tradução por apresentação"
       ],
       "details": [
         "Até 5 apresentações ao mesmo tempo. Exclua uma para abrir espaço para outra ou mude para um plano com apresentações ilimitadas.",
         "Para as imagens, vídeos, arquivos de dados e fontes que você envia, em todas as suas apresentações.",
-        "Um conjunto de dados obtido de uma URL ou de uma consulta TAP, como um arquivo de exoplanetas, e atualizado periodicamente, para que os gráficos criados a partir dele continuem atuais. No Free, ele é atualizado uma vez por dia.",
+        "Conjuntos de dados obtidos de uma URL ou de uma API, atualizados diariamente.",
         "Convide outra pessoa para editar cada apresentação com você, ao mesmo tempo. Qualquer pessoa com quem você compartilhar um link pode visualizá-la.",
         "Traduza cada apresentação para outro idioma, à mão ou com o seu navegador, DeepL, Google ou uma IA. Os espectadores escolhem o idioma em um menu."
       ]
@@ -324,14 +324,14 @@
       "items": [
         "Apresentações ilimitadas",
         "10 GB de armazenamento",
-        "25 conjuntos de dados ao vivo, atualizados a cada hora",
+        "25 conjuntos de dados ao vivo",
         "Colaboradores ilimitados",
         "Traduções ilimitadas"
       ],
       "details": [
         "Crie e edite quantas apresentações quiser. Nenhuma delas fica somente leitura.",
         "Para as imagens, vídeos, arquivos de dados e fontes que você envia, em todas as suas apresentações.",
-        "Até 25 conjuntos de dados obtidos de URLs ou consultas TAP, cada um atualizado até de hora em hora.",
+        "Até 25 conjuntos de dados obtidos de URLs ou consultas a APIs, cada um atualizado até de hora em hora.",
         "Convide quantas pessoas quiser para editar cada apresentação com você, ao mesmo tempo.",
         "Traduza cada apresentação para quantos idiomas quiser, cada um com o seu próprio texto e os seus próprios tamanhos de caixa."
       ]

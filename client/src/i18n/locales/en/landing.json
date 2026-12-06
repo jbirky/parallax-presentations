@@ -303,14 +303,14 @@
       "items": [
         "5 presentations",
         "250 MB of storage",
-        "1 live dataset, updated daily",
+        "1 live dataset",
         "1 collaborator per deck",
         "1 translation per deck"
       ],
       "details": [
         "Keep up to 5 presentations at a time. Delete one to make room for another, or upgrade for unlimited presentations.",
         "For the pictures, videos, data files and fonts you upload, across all your presentations.",
-        "A dataset fetched from a URL or a TAP query, such as an exoplanet archive, and refreshed on a schedule, so the graphs built from it stay current. On Free it refreshes once a day.",
+        "Datasets fetched from a URL or an API, refreshed daily.",
         "Invite one other person to edit each presentation with you, at the same time. Anyone you share a link with can view it.",
         "Translate each presentation into one other language, by hand or with your browser, DeepL, Google or an AI. Viewers choose the language from a menu."
       ]
@@ -320,14 +320,14 @@
       "items": [
         "Unlimited presentations",
         "10 GB of storage",
-        "25 live datasets, updated hourly",
+        "25 live datasets",
         "Unlimited collaborators",
         "Unlimited translations"
       ],
       "details": [
         "Make and edit as many presentations as you like. None of them become read-only.",
         "For the pictures, videos, data files and fonts you upload, across all your presentations.",
-        "Up to 25 datasets fetched from URLs or TAP queries, each refreshed as often as every hour.",
+        "Up to 25 datasets fetched from URLs or API queries, each refreshed as often as every hour.",
         "Invite as many people as you like to edit each presentation with you, at the same time.",
         "Translate each presentation into as many languages as you like, each with its own wording and box sizes."
       ]

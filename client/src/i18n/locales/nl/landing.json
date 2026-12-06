@@ -304,14 +304,14 @@
       "items": [
         "5 presentaties",
         "250 MB opslag",
-        "1 live dataset, dagelijks bijgewerkt",
+        "1 live dataset",
         "1 medewerker per presentatie",
         "1 vertaling per presentatie"
       ],
       "details": [
         "Tot 5 presentaties tegelijk. Verwijder er een om ruimte te maken voor een nieuwe, of stap over op een abonnement met onbeperkt veel presentaties.",
         "Voor de afbeeldingen, video’s, databestanden en lettertypen die je uploadt, over al je presentaties samen.",
-        "Een dataset die wordt opgehaald van een URL of via een TAP-query, zoals een exoplanetenarchief, en volgens een schema wordt ververst, zodat de grafieken die erop gebouwd zijn actueel blijven. Bij Free wordt hij één keer per dag ververst.",
+        "Datasets opgehaald van een URL of een API, dagelijks ververst.",
         "Nodig per presentatie één andere persoon uit om tegelijk met je te bewerken. Iedereen met wie je een link deelt, kan hem bekijken.",
         "Vertaal elke presentatie in één andere taal, met de hand of met je browser, DeepL, Google of een AI. Kijkers kiezen de taal in een menu."
       ]
@@ -321,14 +321,14 @@
       "items": [
         "Onbeperkt aantal presentaties",
         "10 GB opslag",
-        "25 live datasets, elk uur bijgewerkt",
+        "25 live datasets",
         "Onbeperkt aantal medewerkers",
         "Onbeperkt aantal vertalingen"
       ],
       "details": [
         "Maak en bewerk zoveel presentaties als je wilt. Geen enkele wordt alleen-lezen.",
         "Voor de afbeeldingen, video’s, databestanden en lettertypen die je uploadt, over al je presentaties samen.",
-        "Tot 25 datasets van URL’s of TAP-query’s, elk tot ieder uur ververst.",
+        "Tot 25 datasets van URL’s of API-query’s, elk tot ieder uur ververst.",
         "Nodig per presentatie zoveel mensen uit als je wilt om tegelijk met je te bewerken.",
         "Vertaal elke presentatie in zoveel talen als je wilt, elk met eigen formuleringen en eigen vakgroottes."
       ]
