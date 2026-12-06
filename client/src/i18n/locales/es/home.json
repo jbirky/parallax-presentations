@@ -272,5 +272,34 @@
     "text": "Texto",
     "hint": "Los colores de página, texto y encabezados de cada diapositiva sin fondo propio. Bauhaus y Pixel también traen sus propias fuentes y estilo: pasa el puntero sobre uno para ver qué agrega. Una fuente que elijas en Configuración › Fuente o en la pestaña Texto tiene prioridad.",
     "customize": "Personalizar colores"
+  },
+  "cloud": {
+    "heading": "De tu cuenta de Parallax",
+    "intro": "Inicia sesión para guardar una copia de tus presentaciones de Parallax en este equipo y presentarlas sin conexión. La copia es de solo lectura.",
+    "signIn": "Iniciar sesión en Parallax",
+    "waiting": "Termina de iniciar sesión en el navegador…",
+    "signedInAs": "Sesión iniciada como {email}",
+    "synced": "Sincronizado {time}",
+    "neverSynced": "Aún sin sincronizar",
+    "syncing": "Sincronizando…",
+    "syncingCount": "Sincronizando {done} de {total}…",
+    "offline": "Sin conexión: la copia de {time}",
+    "offlineNever": "Sin conexión: aún no hay nada copiado",
+    "signedOutBySite": "Se cerró la sesión de este equipo desde la configuración de tu cuenta. La copia de abajo es de {time}; vuelve a iniciar sesión para mantenerla al día.",
+    "problem": "La sincronización falló: {message}",
+    "syncNow": "Sincronizar ahora",
+    "signOut": "Cerrar sesión",
+    "signOutConfirm": "¿Cerrar la sesión de Parallax en este equipo? La copia se borra de este equipo; tus presentaciones siguen en tu cuenta.",
+    "empty": "Aún no hay presentaciones que copiar.",
+    "present": "Presentar",
+    "presentLabel": "Presentar {title}",
+    "shared": "Compartida",
+    "filesMissing": "Faltan algunos archivos",
+    "status": {
+      "synced": "Sincronizado",
+      "syncing": "Sincronizando",
+      "offline": "Sin conexión",
+      "signedOut": "Sesión cerrada"
+    }
   }
 }

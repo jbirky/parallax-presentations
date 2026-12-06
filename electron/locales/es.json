@@ -28,5 +28,10 @@
   "docs": "Documentación de Parallax",
   "report": "Reportar un problema…",
   "startupError": "Error al iniciar",
-  "startupFailed": "Parallax no pudo iniciarse: {message}"
+  "startupFailed": "Parallax no pudo iniciarse: {message}",
+  "signIn": "Iniciar sesión en Parallax…",
+  "syncNow": "Sincronizar ahora",
+  "signOut": "Cerrar sesión de Parallax",
+  "signedInPage": "Has iniciado sesión en Parallax. Puedes cerrar esta pestaña y volver a la aplicación.",
+  "signInFailedPage": "No se pudo iniciar sesión en Parallax. Cierra esta pestaña y vuelve a intentarlo desde la aplicación."
 }

@@ -28,5 +28,10 @@
   "docs": "Parallax-Dokumentation",
   "report": "Problem melden…",
   "startupError": "Startfehler",
-  "startupFailed": "Parallax konnte nicht starten: {message}"
+  "startupFailed": "Parallax konnte nicht starten: {message}",
+  "signIn": "Bei Parallax anmelden…",
+  "syncNow": "Jetzt synchronisieren",
+  "signOut": "Von Parallax abmelden",
+  "signedInPage": "Bei Parallax angemeldet. Du kannst diesen Tab schließen und zur App zurückkehren.",
+  "signInFailedPage": "Die Anmeldung bei Parallax hat nicht geklappt. Schließe diesen Tab und versuche es in der App erneut."
 }

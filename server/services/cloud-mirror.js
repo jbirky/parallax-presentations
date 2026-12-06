@@ -1,0 +1,140 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Parallax Presentations LLC
+
+// The desktop app's offline copy of a Parallax account, as the app's own
+// server shows it (self-hosted mode, when SLIDES_CLOUD_DIR names the copy's
+// folder). electron/cloud-sync.js keeps the folder in step with the site and
+// hands its controls over with setBridge; this reads the folder, so a
+// presentation in it opens and presents with no network.
+//
+//   GET  /api/cloud                     signed in or not, the last sync, and the
+//                                       presentations the copy holds
+//   POST /api/cloud/sign-in             opens the browser to sign in (answers at
+//                                       once; GET /api/cloud says how it went)
+//   POST /api/cloud/sign-out            signs out and removes the copy
+//   POST /api/cloud/sync                syncs now
+//   GET  /api/cloud/decks/:id/present   the presentation's page, built here
+//   /uploads/<path>                     a file the copy holds, for a path no
+//                                       local presentation has (uploadsFallback)
+
+const fs = require('fs')
+const path = require('path')
+const express = require('express')
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const SHA256 = /^[0-9a-f]{64}$/
+
+// The app's controls: { status(), signIn(), signOut(), sync() }, from
+// electron/cloud-sync.js; none outside the desktop app
+let bridge = null
+function setBridge(b) { bridge = b }
+
+const readJson = file => { try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return null } }
+
+// The copy's state: what the app says, else what its folder last recorded
+function stateOf(dir) {
+  if (bridge) return bridge.status()
+  const s = readJson(path.join(dir, 'state.json')) || {}
+  return { signedIn: !!s.signedIn, account: s.account || null, lastSync: s.lastSync || null, offline: !!s.offline, problem: s.problem || null, syncing: false }
+}
+// The folder of the account whose copy it is, or null
+function accountDir(dir) {
+  const id = stateOf(dir).account?.id || (readJson(path.join(dir, 'state.json')) || {}).account?.id
+  return id && UUID.test(id) ? path.join(dir, id) : null
+}
+
+// The presentations the copy holds, the most recently changed first
+function listDecks(dir) {
+  const root = accountDir(dir)
+  if (!root) return []
+  const decksDir = path.join(root, 'decks')
+  let ids = []
+  try { ids = fs.readdirSync(decksDir).filter(id => UUID.test(id)) } catch { return [] }
+  return ids.map(id => readJson(path.join(decksDir, id, 'meta.json')))
+    .filter(m => m && UUID.test(m.id))
+    .map(m => ({ id: m.id, title: m.title, role: m.role, updatedAt: m.updatedAt, slideCount: m.slideCount || 0, filesMissing: (m.notKept || []).length }))
+    .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
+}
+
+// A presentation in the copy: { deck, deckData, plugins }, or null
+function readDeck(dir, id) {
+  const root = accountDir(dir)
+  if (!root || !UUID.test(id)) return null
+  const here = path.join(root, 'decks', id)
+  if (!fs.existsSync(path.join(here, 'meta.json'))) return null
+  const deck = readJson(path.join(here, 'deck.json'))
+  if (!deck) return null
+  const data = readJson(path.join(here, 'data.json')) || {}
+  return { deck, deckData: data.deckData || undefined, plugins: data.plugins || {} }
+}
+
+// The file the copy holds for an /uploads path, or null
+function uploadFile(dir, urlPath) {
+  const root = accountDir(dir)
+  if (!root) return null
+  const index = readJson(path.join(root, 'files.json')) || {}
+  const sha = Object.prototype.hasOwnProperty.call(index, urlPath) ? index[urlPath] : null
+  if (!sha || !SHA256.test(sha)) return null
+  const file = path.join(root, 'blobs', sha)
+  return fs.existsSync(file) ? file : null
+}
+
+// dir: the copy's folder; render(deck, { deckData, pluginSandbox }, req):
+// the page's HTML, as index.js builds a deck's page; sendDeckPage(res, html);
+// localPlugin(el): a plugin's page from this app's folders
+function createCloudMirrorRoutes({ dir, render, sendDeckPage, localPlugin = () => null }) {
+  const router = express.Router()
+
+  router.get('/', (req, res) => {
+    res.set('Cache-Control', 'no-store')
+    res.json({ ...stateOf(dir), controls: !!bridge, decks: listDecks(dir) })
+  })
+
+  const control = action => async (req, res) => {
+    if (!bridge) return res.status(404).json({ error: 'Not found' })
+    try {
+      if (action === 'signOut') return res.json(await bridge.signOut())
+      // These run on, and the dashboard follows them through GET /api/cloud
+      bridge[action]().catch(err => console.error(`Offline copy: ${action} failed:`, err.message))
+      res.status(202).json(bridge.status())
+    } catch (err) {
+      res.status(500).json({ error: err.message })
+    }
+  }
+  router.post('/sign-in', control('signIn'))
+  router.post('/sign-out', control('signOut'))
+  router.post('/sync', control('sync'))
+
+  router.get('/decks/:id/present', async (req, res) => {
+    const held = readDeck(dir, req.params.id)
+    if (!held) return res.status(404).json({ error: 'Not found' })
+    try {
+      const pluginSandbox = el => {
+        if (!el?.pluginId) return null
+        const key = `${el.pluginId}@${el.pluginVersion || ''}`
+        return Object.prototype.hasOwnProperty.call(held.plugins, key) ? held.plugins[key] : localPlugin(el)
+      }
+      sendDeckPage(res, await render(held.deck, { deckData: held.deckData, pluginSandbox }, req))
+    } catch (err) {
+      console.error('Offline copy: building a page failed:', err.message)
+      res.status(500).json({ error: 'The presentation couldn’t be built' })
+    }
+  })
+
+  return router
+}
+
+// For /uploads, after this app's own files: a file the copy holds
+function uploadsFallback(dir, setHeaders) {
+  return (req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next()
+    let urlPath
+    try { urlPath = decodeURIComponent(req.path.replace(/^\//, '')) } catch { return next() }
+    const file = uploadFile(dir, urlPath)
+    if (!file) return next()
+    setHeaders?.(res, urlPath)
+    res.sendFile(file, { headers: { 'Cache-Control': 'no-cache' } })
+  }
+}
+
+module.exports = { createCloudMirrorRoutes, uploadsFallback, setBridge, listDecks, readDeck, uploadFile }

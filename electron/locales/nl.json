@@ -28,5 +28,10 @@
   "docs": "Parallax-documentatie",
   "report": "Meld een probleem…",
   "startupError": "Opstartfout",
-  "startupFailed": "Parallax kon niet starten: {message}"
+  "startupFailed": "Parallax kon niet starten: {message}",
+  "signIn": "Aanmelden bij Parallax…",
+  "syncNow": "Nu synchroniseren",
+  "signOut": "Afmelden bij Parallax",
+  "signedInPage": "Aangemeld bij Parallax. Je kunt dit tabblad sluiten en teruggaan naar de app.",
+  "signInFailedPage": "Aanmelden bij Parallax is niet gelukt. Sluit dit tabblad en probeer het opnieuw vanuit de app."
 }

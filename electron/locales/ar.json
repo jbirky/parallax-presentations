@@ -28,5 +28,10 @@
   "docs": "توثيق Parallax",
   "report": "الإبلاغ عن مشكلة…",
   "startupError": "خطأ في بدء التشغيل",
-  "startupFailed": "تعذّر بدء تشغيل Parallax: {message}"
+  "startupFailed": "تعذّر بدء تشغيل Parallax: {message}",
+  "signIn": "تسجيل الدخول إلى Parallax…",
+  "syncNow": "المزامنة الآن",
+  "signOut": "تسجيل الخروج من Parallax",
+  "signedInPage": "سجّلت الدخول إلى Parallax. يمكنك إغلاق هذا التبويب والعودة إلى التطبيق.",
+  "signInFailedPage": "تعذّر تسجيل الدخول إلى Parallax. أغلق هذا التبويب وحاول مرة أخرى من التطبيق."
 }

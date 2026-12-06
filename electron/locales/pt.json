@@ -28,5 +28,10 @@
   "docs": "Documentação do Parallax",
   "report": "Relatar um problema…",
   "startupError": "Erro ao iniciar",
-  "startupFailed": "O Parallax não pôde iniciar: {message}"
+  "startupFailed": "O Parallax não pôde iniciar: {message}",
+  "signIn": "Entrar no Parallax…",
+  "syncNow": "Sincronizar agora",
+  "signOut": "Sair do Parallax",
+  "signedInPage": "Você entrou no Parallax. Pode fechar esta aba e voltar ao aplicativo.",
+  "signInFailedPage": "Não foi possível entrar no Parallax. Feche esta aba e tente de novo pelo aplicativo."
 }

@@ -28,5 +28,10 @@
   "docs": "Documentation de Parallax",
   "report": "Signaler un problème…",
   "startupError": "Erreur au démarrage",
-  "startupFailed": "Parallax n’a pas pu démarrer : {message}"
+  "startupFailed": "Parallax n’a pas pu démarrer : {message}",
+  "signIn": "Se connecter à Parallax…",
+  "syncNow": "Synchroniser maintenant",
+  "signOut": "Se déconnecter de Parallax",
+  "signedInPage": "Vous êtes connecté à Parallax. Vous pouvez fermer cet onglet et revenir à l’application.",
+  "signInFailedPage": "La connexion à Parallax a échoué. Fermez cet onglet et réessayez depuis l’application."
 }

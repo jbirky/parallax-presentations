@@ -256,6 +256,25 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
   background-position: 0 var(--hp-grid-y, 0px);
 }
 .home-page .presentations-grid { grid-template-columns: repeat(auto-fill, 260px); grid-auto-rows: 260px; gap: 20px; }
+/* The desktop app's copy of a Parallax account (CloudSection.jsx) */
+.cloud-section { margin-top: 40px; }
+.cloud-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cloud-head h2 { margin: 0; }
+.cloud-status { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-muted); }
+.cloud-status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.cloud-status-synced { color: #16a34a; }
+.cloud-status-syncing { color: var(--accent); }
+.cloud-status-offline { color: #d97706; }
+.cloud-actions { margin-left: auto; display: flex; gap: 8px; }
+.cloud-actions .btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.cloud-line { margin: 8px 0 0; font-size: 13px; color: var(--text-secondary); max-width: 70ch; }
+.cloud-problem { margin: 8px 0 0; font-size: 13px; color: var(--danger); }
+.cloud-decks { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--border); }
+.cloud-decks li { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: 1px solid var(--border); }
+.cloud-deck-name { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cloud-deck-title { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cloud-deck-facts { font-size: 12px; color: var(--text-muted); }
+.cloud-decks .btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; text-decoration: none; }
 .home-page .presentations-grid .new-card { min-height: 0; }
 /* Headings 40px tall, 40px above a section and 20px over its tiles */
 .home-page .home-content .home-main h2 { line-height: 40px; margin-bottom: 20px; }

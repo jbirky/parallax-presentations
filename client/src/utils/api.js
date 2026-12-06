@@ -380,6 +380,13 @@ export const api = {
   getPresentationUploads: (presentationId) => authFetch(`${BASE}/presentations/${presentationId}/uploads`).then(safeJson),
   deleteUpload: (id) => authFetch(`${BASE}/uploads/${id}`, { method: 'DELETE' }).then(async r => { const b = await safeJson(r); if (!r.ok) throw new Error(b.error || 'Delete failed'); return b }),
 
+  // The desktop app's offline copy of a Parallax account
+  // (server/services/cloud-mirror.js): null where there's none
+  getCloud: () => authFetch(`${BASE}/cloud`).then(r => (r.status === 404 ? null : checked(r, 'Could not read the offline copy'))),
+  signInCloud: () => authFetch(`${BASE}/cloud/sign-in`, { method: 'POST' }).then(r => checked(r, 'Could not sign in')),
+  syncCloud: () => authFetch(`${BASE}/cloud/sync`, { method: 'POST' }).then(r => checked(r, 'Could not sync')),
+  signOutCloud: () => authFetch(`${BASE}/cloud/sign-out`, { method: 'POST' }).then(r => checked(r, 'Could not sign out')),
+
   // User / plan
   getMe: () => authFetch(`${BASE}/me`).then(safeJson),
   // The language the account reads Parallax in (i18n/index.jsx useAccountLocale)

@@ -28,5 +28,10 @@
   "docs": "Parallax ドキュメント",
   "report": "問題を報告…",
   "startupError": "起動エラー",
-  "startupFailed": "Parallax を起動できませんでした：{message}"
+  "startupFailed": "Parallax を起動できませんでした：{message}",
+  "signIn": "Parallax にサインイン…",
+  "syncNow": "今すぐ同期",
+  "signOut": "Parallax からサインアウト",
+  "signedInPage": "Parallax にサインインしました。このタブを閉じてアプリに戻ってください。",
+  "signInFailedPage": "Parallax にサインインできませんでした。このタブを閉じて、アプリからもう一度お試しください。"
 }

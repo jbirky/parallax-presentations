@@ -28,6 +28,8 @@ const LIFETIMES = [30, 90, 365]
 const DEFAULT_DAYS = 90
 const MAX_TOKENS = 10 // per person, not counting revoked or expired ones
 const NAME_MAX = 40
+// A desktop app's name says which computer: "Parallax for Mac on MacBook Pro"
+const DEVICE_NAME_MAX = 80
 // A token's last use is written at most this often
 const TOUCH_MS = 60 * 1000
 
@@ -80,30 +82,38 @@ const clientHost = client => {
 
 // The apps a person connected by signing in (server/mcp/oauth.js), the most
 // recently used first, those they turned off too: { id, name, host,
-// createdAt, lastUsedAt, off }
+// createdAt, lastUsedAt, off, device }. A desktop app signed out (device)
+// is left out: it signs in again as a new app, so its old row only records
+// that it was.
 async function listApps(storage, userId) {
   const { rows } = await storage.query(
-    `SELECT id, name, oauth_client AS client, created_at AS "createdAt", last_used_at AS "lastUsedAt", revoked_at IS NOT NULL AS off
+    `SELECT id, name, oauth_client AS client, created_at AS "createdAt", last_used_at AS "lastUsedAt", revoked_at IS NOT NULL AS off,
+            kind = 'device' AS device
        FROM ai_tokens WHERE user_id = $1 AND oauth_client IS NOT NULL
+        AND (kind IS DISTINCT FROM 'device' OR revoked_at IS NULL)
       ORDER BY COALESCE(last_used_at, created_at) DESC`,
     [userId]
   )
-  return rows.map(({ client, ...app }) => ({ ...app, host: clientHost(client) }))
+  return rows.map(({ client, device, ...app }) => ({ ...app, device: !!device, host: device ? '' : clientHost(client) }))
 }
 
 // The app an OAuth client is for one person, made the first time it signs
-// in: { id, name, scopes, userId, userPlan, off }. An app reads and writes,
-// since Clerk's scopes can't say which; the person limits it by turning it
-// off. Notes when it was used.
-async function connectApp(storage, { userId, client, name }) {
+// in: { id, name, scopes, userId, userPlan, off, device }. An app reads and
+// writes, since Clerk's scopes can't say which; the person limits it by
+// turning it off. A desktop app (device) only reads, through /api/sync.
+// Notes when it was used.
+async function connectApp(storage, { userId, client, name, device = false }) {
+  const fallback = device ? 'Parallax desktop' : 'AI app'
   const { rows: [app] } = await storage.query(
-    `INSERT INTO ai_tokens (id, user_id, name, scopes, oauth_client, last_used_at)
-     VALUES ($1, $2, $3, $4, $5, NOW())
+    `INSERT INTO ai_tokens (id, user_id, name, scopes, oauth_client, last_used_at, kind)
+     VALUES ($1, $2, $3, $4, $5, NOW(), $6)
      ON CONFLICT (user_id, oauth_client) WHERE oauth_client IS NOT NULL
        DO UPDATE SET last_used_at = NOW()
-     RETURNING id, name, scopes, user_id AS "userId", revoked_at IS NOT NULL AS off`,
-    [crypto.randomUUID(), userId, String(name || 'AI app').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX) || 'AI app', DEFAULT_SCOPES, String(client).slice(0, 500)]
+     RETURNING id, name, scopes, user_id AS "userId", revoked_at IS NOT NULL AS off, kind = 'device' AS device`,
+    [crypto.randomUUID(), userId, String(name || fallback).replace(/\s+/g, ' ').trim().slice(0, device ? DEVICE_NAME_MAX : NAME_MAX) || fallback,
+      device ? ['decks:read'] : DEFAULT_SCOPES, String(client).slice(0, 500), device ? 'device' : null]
   )
+  app.device = !!app.device
   const { rows: [user] } = await storage.query('SELECT plan FROM users WHERE id = $1', [userId])
   return { ...app, userPlan: user?.plan }
 }

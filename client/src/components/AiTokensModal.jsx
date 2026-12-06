@@ -12,7 +12,7 @@
 // menu, AI access.
 
 import { useEffect, useState } from 'react'
-import { X, Copy, Bot, Trash2, Power } from 'lucide-react'
+import { X, Copy, Bot, Trash2, Power, Laptop } from 'lucide-react'
 import { api } from '../utils/api'
 import { linkStatus, ago } from './AiLinkModal'
 import { useT, Trans } from '../i18n'
@@ -102,10 +102,10 @@ export default function AiTokensModal({ onClose }) {
               <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
                 {apps.map(app => (
                   <li key={app.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '6px 0', opacity: app.off ? 0.6 : 1 }}>
-                    <span aria-hidden style={{ width: 28, height: 28, borderRadius: '50%', background: 'rgba(99,102,241,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Bot size={14} /></span>
+                    <span aria-hidden style={{ width: 28, height: 28, borderRadius: '50%', background: 'rgba(99,102,241,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{app.device ? <Laptop size={14} /> : <Bot size={14} />}</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 13, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        {app.name} {app.host && <span style={{ ...muted, fontSize: 11 }}>{app.host}</span>}
+                        {app.name} {app.device ? <span style={{ ...muted, fontSize: 11 }}>{t('account.aiTokens.device')}</span> : app.host && <span style={{ ...muted, fontSize: 11 }}>{app.host}</span>}
                       </div>
                       <div style={{ fontSize: 11, opacity: 0.7 }}>{app.off ? t('account.aiTokens.turnedOff') : app.lastUsedAt ? t('account.aiTokens.signedInUsed', { ago: ago(app.lastUsedAt) }) : t('account.aiTokens.signedIn')}</div>
                     </div>
@@ -115,9 +115,12 @@ export default function AiTokensModal({ onClose }) {
                         {t('account.aiTokens.allowAgain')}
                       </button>
                     ) : (
-                      <button className="btn btn-ghost" disabled={busy} title={t('account.aiTokens.turnOffTitle')} aria-label={t('account.aiTokens.turnOffLabel', { name: app.name })} style={{ padding: 4, color: 'var(--danger)' }}
+                      // A desktop app is signed out rather than turned off: it signs in anew
+                      <button className="btn btn-ghost" disabled={busy} style={{ padding: 4, color: 'var(--danger)' }}
+                        title={t(app.device ? 'account.aiTokens.signOutDeviceTitle' : 'account.aiTokens.turnOffTitle')}
+                        aria-label={t(app.device ? 'account.aiTokens.signOutDeviceLabel' : 'account.aiTokens.turnOffLabel', { name: app.name })}
                         onClick={() => {
-                          if (!confirm(t('account.aiTokens.turnOffConfirm', { name: app.name }))) return
+                          if (!confirm(t(app.device ? 'account.aiTokens.signOutDeviceConfirm' : 'account.aiTokens.turnOffConfirm', { name: app.name }))) return
                           act(async () => { await api.revokeAiToken(app.id); await load() })
                         }}>
                         <Power size={14} />

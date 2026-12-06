@@ -28,5 +28,10 @@
   "docs": "Parallax 문서",
   "report": "문제 신고…",
   "startupError": "시작 오류",
-  "startupFailed": "Parallax를 시작할 수 없습니다: {message}"
+  "startupFailed": "Parallax를 시작할 수 없습니다: {message}",
+  "signIn": "Parallax에 로그인…",
+  "syncNow": "지금 동기화",
+  "signOut": "Parallax에서 로그아웃",
+  "signedInPage": "Parallax에 로그인했습니다. 이 탭을 닫고 앱으로 돌아가세요.",
+  "signInFailedPage": "Parallax에 로그인하지 못했습니다. 이 탭을 닫고 앱에서 다시 시도하세요."
 }

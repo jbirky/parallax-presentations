@@ -258,5 +258,34 @@
     "text": "文字",
     "hint": "所有没有自身背景的幻灯片的页面、文字和标题颜色。Bauhaus 和 Pixel 还自带字体和独特风格：将鼠标悬停在上面即可看到它们增加了什么。你在“演示文稿设置 › 字体”或“文字”选项卡中选择的字体优先。",
     "customize": "自定义颜色"
+  },
+  "cloud": {
+    "heading": "来自你的 Parallax 账户",
+    "intro": "登录后可在这台电脑上保留 Parallax 演示文稿的副本，无需网络即可放映。副本为只读。",
+    "signIn": "登录 Parallax",
+    "waiting": "请在浏览器中完成登录…",
+    "signedInAs": "已登录为 {email}",
+    "synced": "已于 {time} 同步",
+    "neverSynced": "尚未同步",
+    "syncing": "正在同步…",
+    "syncingCount": "正在同步 {done}/{total}…",
+    "offline": "离线：{time} 的副本",
+    "offlineNever": "离线：尚未复制任何内容",
+    "signedOutBySite": "这台电脑已在账户设置中退出登录。下面的副本来自 {time}；重新登录即可保持更新。",
+    "problem": "同步失败：{message}",
+    "syncNow": "立即同步",
+    "signOut": "退出登录",
+    "signOutConfirm": "要在这台电脑上退出 Parallax 吗？副本将从这台电脑删除；你的演示文稿仍保留在账户中。",
+    "empty": "还没有可复制的演示文稿。",
+    "present": "放映",
+    "presentLabel": "放映 {title}",
+    "shared": "共享",
+    "filesMissing": "缺少部分文件",
+    "status": {
+      "synced": "已同步",
+      "syncing": "正在同步",
+      "offline": "离线",
+      "signedOut": "未登录"
+    }
   }
 }

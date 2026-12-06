@@ -27,5 +27,10 @@
   "docs": "Parallax Docs",
   "report": "Report a Problem…",
   "startupError": "Startup Error",
-  "startupFailed": "Parallax couldn’t start: {message}"
+  "startupFailed": "Parallax couldn’t start: {message}",
+  "signIn": "Sign In to Parallax…",
+  "syncNow": "Sync Now",
+  "signOut": "Sign Out of Parallax",
+  "signedInPage": "Signed in to Parallax. You can close this tab and go back to the app.",
+  "signInFailedPage": "Parallax didn’t sign in. Close this tab and try again from the app."
 }

@@ -400,6 +400,11 @@ function createAccountRoute({ storage, tools, deckTools, origin, createDeck, plu
       const account = !secret ? null
         : secret.startsWith('plx_pat_') || !signsIn ? await findToken(storage, secret)
           : await oauth.account(secret, origin(req))
+      // The desktop app's sign-in keeps an offline copy (/api/sync), and
+      // does nothing here
+      if (account?.device) {
+        return res.status(403).json({ error: 'This sign-in is the Parallax desktop app’s, for its offline copy. Connect an AI app or send an AI access token instead.' })
+      }
       if (account?.off) {
         return res.status(403).json({ error: `${account.name} was turned off in Parallax, under AI access. Allow it again there to use it.` })
       }

@@ -258,5 +258,34 @@
     "text": "Tekst",
     "hint": "De pagina-, tekst- en kopkleuren van elke dia zonder eigen achtergrond. Bauhaus en Pixel brengen ook eigen lettertypen en een eigen stijl mee: wijs er een aan om te zien wat het toevoegt. Een lettertype dat je kiest in Instellingen › Lettertype of op het tabblad Tekst heeft voorrang.",
     "customize": "Kleuren aanpassen"
+  },
+  "cloud": {
+    "heading": "Uit je Parallax-account",
+    "intro": "Meld je aan om een kopie van je Parallax-presentaties op deze computer te bewaren, zodat je ze zonder netwerk kunt presenteren. De kopie is alleen-lezen.",
+    "signIn": "Aanmelden bij Parallax",
+    "waiting": "Rond het aanmelden af in je browser…",
+    "signedInAs": "Aangemeld als {email}",
+    "synced": "Gesynchroniseerd {time}",
+    "neverSynced": "Nog niet gesynchroniseerd",
+    "syncing": "Synchroniseren…",
+    "syncingCount": "{done} van {total} synchroniseren…",
+    "offline": "Offline: de kopie van {time}",
+    "offlineNever": "Offline: nog niets gekopieerd",
+    "signedOutBySite": "Deze computer is afgemeld in je accountinstellingen. De kopie hieronder is van {time}; meld je opnieuw aan om hem bij te werken.",
+    "problem": "Synchroniseren mislukt: {message}",
+    "syncNow": "Nu synchroniseren",
+    "signOut": "Afmelden",
+    "signOutConfirm": "Afmelden bij Parallax op deze computer? De kopie wordt van deze computer verwijderd; je presentaties blijven in je account.",
+    "empty": "Nog geen presentaties om te kopiëren.",
+    "present": "Presenteren",
+    "presentLabel": "{title} presenteren",
+    "shared": "Gedeeld",
+    "filesMissing": "Er ontbreken bestanden",
+    "status": {
+      "synced": "Gesynchroniseerd",
+      "syncing": "Synchroniseren",
+      "offline": "Offline",
+      "signedOut": "Afgemeld"
+    }
   }
 }

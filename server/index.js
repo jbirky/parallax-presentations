@@ -84,6 +84,9 @@ const {
 const DATA_DIR = process.env.SLIDES_DATA_DIR || path.join(__dirname, 'data')
 const UPLOADS_BASE = process.env.SLIDES_UPLOADS_DIR || path.join(__dirname, 'uploads')
 const UPLOADS_DIR = UPLOADS_BASE
+// The desktop app's offline copy of a Parallax account, when it keeps one
+// (electron/cloud-sync.js); never in the cloud version
+const CLOUD_DIR = !IS_CLOUD && process.env.SLIDES_CLOUD_DIR ? path.resolve(process.env.SLIDES_CLOUD_DIR) : null
 
 // The file in the uploads folder that a deck's /uploads/<relativePath> names,
 // or null for one that leads out of it (/uploads/../../proc/self/environ):
@@ -273,6 +276,10 @@ if (isR2Enabled()) {
   app.use('/uploads', express.static(UPLOADS_DIR, {
     setHeaders(res, filePath) { setUploadHeaders(res, filePath) }
   }))
+  // The desktop app's offline copy of a Parallax account
+  // (services/cloud-mirror.js): its presentations' files, for paths this
+  // app's own presentations don't have
+  if (CLOUD_DIR) app.use('/uploads', require('./services/cloud-mirror').uploadsFallback(CLOUD_DIR, setUploadHeaders))
 }
 
 // ---- Docs API (public, before auth) ----
@@ -980,6 +987,29 @@ app.post('/api/perf/reports', async (req, res) => {
     res.status(500).json({ error: safeErrorMessage(err) })
   }
 })
+
+// The desktop app's offline copy (services/sync-feed.js), with the access
+// token it signed in with rather than a session: before the sign-in check
+if (IS_CLOUD && storage.query) {
+  const { createSyncRoutes } = require('./services/sync-feed')
+  app.use('/api/sync', createSyncRoutes({
+    storage,
+    getOAuth: () => mcpOAuth,
+    presentationAccess: collaboration.presentationAccess,
+    deckData,
+    pluginSandboxes,
+    openFile: async row => {
+      if (isR2Enabled() && !String(row.storageKey).startsWith('local:')) {
+        const { body, contentLength } = await streamFromR2(row.storageKey)
+        return { stream: body, size: contentLength }
+      }
+      const file = uploadsFile(row.filename)
+      return file && fs.existsSync(file) ? { stream: fs.createReadStream(file), size: fs.statSync(file).size } : null
+    },
+    localFile: uploadsFile,
+    limiter: apiLimiter,
+  }))
+}
 
 // Protect all /api routes in cloud mode, but for a live session's feed and
 // votes, which its audience uses without signing in
@@ -2974,6 +3004,19 @@ function sendDeckPage(res, html) {
   res.setHeader('Vary', 'Accept-Language, Cookie')
   res.setHeader('Content-Security-Policy', DECK_PAGE_SANDBOX)
   res.send(html)
+}
+
+// The desktop app's offline copy (services/cloud-mirror.js): its state and
+// controls, and its presentations' pages, built here from what it holds
+if (CLOUD_DIR) {
+  const { createCloudMirrorRoutes } = require('./services/cloud-mirror')
+  const localPlugin = createSandboxLookup([userPluginsDir, bundledPluginsDir])
+  app.use('/api/cloud', createCloudMirrorRoutes({
+    dir: CLOUD_DIR,
+    render: async (deck, { deckData, pluginSandbox }, req) => localizeLibraries(await deckHtml.generateRevealHTML(deckInLang(deck, req.query.lang), { deckData, pluginSandbox, locale: viewerLocale(req) })),
+    sendDeckPage,
+    localPlugin: el => localPlugin(el.pluginId),
+  }))
 }
 
 // GET /api/presentations/:id/present - serve in browser

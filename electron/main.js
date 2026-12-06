@@ -1,5 +1,6 @@
-const { app, BrowserWindow, Menu, shell, dialog, session } = require('electron')
+const { app, BrowserWindow, Menu, shell, dialog, session, safeStorage, powerMonitor } = require('electron')
 const { menuTemplate, wordsFor } = require('./menu')
+const { createCloudSync } = require('./cloud-sync')
 const path = require('path')
 const net = require('net')
 
@@ -19,6 +20,11 @@ app.setPath('userData', ownData && path.isAbsolute(ownData) ? ownData : path.joi
 let mainWindow
 let serverInstance
 let activePort
+// The offline copy of a Parallax account (cloud-sync.js), once the server runs
+let cloud = null
+// The site it copies: Parallax's, or PARALLAX_CLOUD_URL's (an https address,
+// such as a test site)
+const CLOUD_ORIGIN = /^https:\/\/[^/\s]+$/.test(process.env.PARALLAX_CLOUD_URL || '') ? process.env.PARALLAX_CLOUD_URL : 'https://parallax-presentations.com'
 
 function getResourcePath(...parts) {
   if (app.isPackaged) {
@@ -56,6 +62,7 @@ async function startBackend() {
 
   process.env.SLIDES_DATA_DIR = dataDir
   process.env.SLIDES_UPLOADS_DIR = uploadsDir
+  process.env.SLIDES_CLOUD_DIR = path.join(userData, 'cloud')
   process.env.NODE_ENV = 'production'
   process.env.PORT = String(activePort)
 
@@ -65,6 +72,37 @@ async function startBackend() {
 
   console.log(`Backend started on port ${activePort}`)
   console.log(`Data: ${dataDir}`)
+  startCloud()
+}
+
+// The offline copy: the server's dashboard shows it and its controls
+// (server/services/cloud-mirror.js); the File menu has them too
+function startCloud() {
+  let signedIn = null
+  cloud = createCloudSync({
+    dir: process.env.SLIDES_CLOUD_DIR,
+    origin: CLOUD_ORIGIN,
+    secrets: {
+      available: () => safeStorage.isEncryptionAvailable(),
+      encrypt: text => safeStorage.encryptString(text),
+      decrypt: buf => safeStorage.decryptString(buf),
+    },
+    openBrowser: url => shell.openExternal(url),
+    onChange: status => {
+      if (status.signedIn !== signedIn) {
+        // Back to the app once the browser has signed it in
+        if (signedIn === false && status.signedIn && mainWindow) { if (mainWindow.isMinimized()) mainWindow.restore(); mainWindow.focus() }
+        signedIn = status.signedIn
+        setMenu(menuLocale, { force: true })
+      }
+    },
+  })
+  const words = () => { const t = wordsFor(menuLocale || app.getLocale()); return { signedIn: t('signedInPage'), failed: t('signInFailedPage') } }
+  const signIn = cloud.signIn
+  cloud.signIn = () => signIn(words())
+  require(getResourcePath('server', 'services', 'cloud-mirror.js')).setBridge(cloud)
+  powerMonitor.on('resume', () => cloud.sync().catch(() => {}))
+  cloud.start().catch(err => console.error('Offline copy failed to start:', err.message))
 }
 
 function createWindow() {
@@ -112,11 +150,17 @@ app.on('web-contents-created', (event, contents) => {
 // The menu in the app's language: the one picked in Parallax (its
 // parallax_locale cookie), else the system's; rebuilt when a pick changes it
 let menuLocale = null
-function setMenu(code) {
+function setMenu(code, { force = false } = {}) {
   const locale = code || app.getLocale()
-  if (locale === menuLocale) return
+  if (locale === menuLocale && !force) return
   menuLocale = locale
   Menu.setApplicationMenu(Menu.buildFromTemplate(menuTemplate(locale, {
+    cloud: cloud && {
+      signedIn: cloud.status().signedIn,
+      signIn: () => cloud.signIn().catch(err => dialog.showErrorBox('Parallax', err.message)),
+      syncNow: () => cloud.sync().catch(() => {}),
+      signOut: () => cloud.signOut().catch(() => {}),
+    },
     // In a window of its own, so an open editor keeps its place
     openDocs: () => {
       const docs = new BrowserWindow({ width: 1100, height: 800, title: 'Parallax', icon: path.join(__dirname, 'icon.png'), webPreferences: { nodeIntegration: false, contextIsolation: true } })
@@ -163,6 +207,7 @@ app.on('window-all-closed', () => {
 })
 
 app.on('before-quit', () => {
+  cloud?.stop()
   if (serverInstance) {
     serverInstance.close()
   }

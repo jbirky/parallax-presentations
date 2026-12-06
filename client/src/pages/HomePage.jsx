@@ -25,6 +25,7 @@ import DeckBrowser from '../components/DeckBrowser'
 import MoveDeckModal, { teamsToAddTo } from '../components/MoveDeckModal'
 import DeckTile, { tileSlide } from '../components/DeckTile'
 import SignupSurvey from '../components/SignupSurvey'
+import CloudSection from '../components/CloudSection'
 import { applyCitationNumbering } from '../utils/citationIndex'
 const isCloud = import.meta.env.VITE_PARALLAX_MODE === 'cloud'
 
@@ -862,6 +863,9 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
               ownerColumn={{ label: t('home.decks.owner'), value: pres => pres.ownerName || '' }} />
           </div>
         )}
+
+        {/* The desktop app's copy of a Parallax account, to present offline */}
+        {!isCloud && <CloudSection />}
 
         {/* My Templates Section */}
         <h2 style={{ marginTop: 40 }}>{t('home.templates.heading')}</h2>

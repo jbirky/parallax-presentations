@@ -272,5 +272,34 @@
     "text": "Text",
     "hint": "Die Seiten-, Text- und Überschriftenfarben jeder Folie ohne eigenen Hintergrund. Bauhaus und Pixel bringen außerdem eigene Schriften und einen eigenen Look mit: Fahr mit der Maus über eines, um zu sehen, was es hinzufügt. Eine Schrift, die du unter Einstellungen › Schrift oder im Tab „Text“ wählst, hat Vorrang.",
     "customize": "Farben anpassen"
+  },
+  "cloud": {
+    "heading": "Aus deinem Parallax-Konto",
+    "intro": "Melde dich an, um eine Kopie deiner Parallax-Präsentationen auf diesem Computer zu behalten und sie ohne Netz zu präsentieren. Die Kopie ist schreibgeschützt.",
+    "signIn": "Bei Parallax anmelden",
+    "waiting": "Schließe die Anmeldung im Browser ab…",
+    "signedInAs": "Angemeldet als {email}",
+    "synced": "Synchronisiert {time}",
+    "neverSynced": "Noch nicht synchronisiert",
+    "syncing": "Wird synchronisiert…",
+    "syncingCount": "{done} von {total} werden synchronisiert…",
+    "offline": "Offline: die Kopie vom {time}",
+    "offlineNever": "Offline: noch nichts kopiert",
+    "signedOutBySite": "Dieser Computer wurde in deinen Kontoeinstellungen abgemeldet. Die Kopie unten ist vom {time}; melde dich erneut an, um sie aktuell zu halten.",
+    "problem": "Synchronisieren fehlgeschlagen: {message}",
+    "syncNow": "Jetzt synchronisieren",
+    "signOut": "Abmelden",
+    "signOutConfirm": "Auf diesem Computer von Parallax abmelden? Die Kopie wird von diesem Computer entfernt; deine Präsentationen bleiben in deinem Konto.",
+    "empty": "Noch keine Präsentationen zum Kopieren.",
+    "present": "Präsentieren",
+    "presentLabel": "{title} präsentieren",
+    "shared": "Geteilt",
+    "filesMissing": "Einige Dateien fehlen",
+    "status": {
+      "synced": "Synchronisiert",
+      "syncing": "Wird synchronisiert",
+      "offline": "Offline",
+      "signedOut": "Abgemeldet"
+    }
   }
 }

@@ -257,5 +257,34 @@
     "text": "Text",
     "hint": "The page, text and heading colors of every slide without a background of its own. Bauhaus and Pixel also bring fonts and a look of their own: hover over one to see what it adds. A font you pick in Settings › Font or the Text tab wins.",
     "customize": "Customize colors"
+  },
+  "cloud": {
+    "heading": "From your Parallax account",
+    "intro": "Sign in to keep a copy of your Parallax presentations on this computer, so you can present them with no network. The copy is read-only.",
+    "signIn": "Sign in to Parallax",
+    "waiting": "Finish signing in in your browser…",
+    "signedInAs": "Signed in as {email}",
+    "synced": "Synced {time}",
+    "neverSynced": "Not synced yet",
+    "syncing": "Syncing…",
+    "syncingCount": "Syncing {done} of {total}…",
+    "offline": "Offline: the copy from {time}",
+    "offlineNever": "Offline: nothing copied yet",
+    "signedOutBySite": "This computer was signed out in your account settings. The copy below is from {time}; sign in again to keep it up to date.",
+    "problem": "Sync failed: {message}",
+    "syncNow": "Sync now",
+    "signOut": "Sign out",
+    "signOutConfirm": "Sign out of Parallax on this computer? The copy is removed from this computer; your presentations stay in your account.",
+    "empty": "No presentations to copy yet.",
+    "present": "Present",
+    "presentLabel": "Present {title}",
+    "shared": "Shared",
+    "filesMissing": "Some files missing",
+    "status": {
+      "synced": "Synced",
+      "syncing": "Syncing",
+      "offline": "Offline",
+      "signedOut": "Signed out"
+    }
   }
 }

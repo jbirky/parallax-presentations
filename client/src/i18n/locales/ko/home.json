@@ -270,5 +270,34 @@
     "text": "텍스트",
     "hint": "자체 배경이 없는 모든 슬라이드의 페이지, 텍스트, 제목 색상입니다. Bauhaus와 Pixel은 고유한 글꼴과 스타일도 적용합니다. 마우스를 올리면 무엇이 추가되는지 볼 수 있습니다. 설정 › 글꼴이나 텍스트 탭에서 고른 글꼴이 우선합니다.",
     "customize": "색상 사용자 지정"
+  },
+  "cloud": {
+    "heading": "내 Parallax 계정에서",
+    "intro": "로그인하면 Parallax 프레젠테이션의 사본을 이 컴퓨터에 보관해 네트워크 없이 발표할 수 있습니다. 사본은 읽기 전용입니다.",
+    "signIn": "Parallax에 로그인",
+    "waiting": "브라우저에서 로그인을 마치세요…",
+    "signedInAs": "{email}(으)로 로그인됨",
+    "synced": "{time}에 동기화됨",
+    "neverSynced": "아직 동기화하지 않음",
+    "syncing": "동기화 중…",
+    "syncingCount": "동기화 중 ({done}/{total})…",
+    "offline": "오프라인: {time}의 사본",
+    "offlineNever": "오프라인: 아직 복사된 것이 없음",
+    "signedOutBySite": "계정 설정에서 이 컴퓨터가 로그아웃되었습니다. 아래 사본은 {time} 기준입니다. 최신 상태로 유지하려면 다시 로그인하세요.",
+    "problem": "동기화 실패: {message}",
+    "syncNow": "지금 동기화",
+    "signOut": "로그아웃",
+    "signOutConfirm": "이 컴퓨터에서 Parallax에서 로그아웃할까요? 사본은 이 컴퓨터에서 삭제되며 프레젠테이션은 계정에 남습니다.",
+    "empty": "아직 복사할 프레젠테이션이 없습니다.",
+    "present": "발표",
+    "presentLabel": "{title} 발표",
+    "shared": "공유됨",
+    "filesMissing": "일부 파일 없음",
+    "status": {
+      "synced": "동기화됨",
+      "syncing": "동기화 중",
+      "offline": "오프라인",
+      "signedOut": "로그아웃됨"
+    }
   }
 }

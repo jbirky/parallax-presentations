@@ -272,5 +272,34 @@
     "text": "Texto",
     "hint": "As cores da página, do texto e dos títulos de todo slide sem fundo próprio. Bauhaus e Pixel também trazem fontes e um visual próprios: passe o mouse sobre um para ver o que ele acrescenta. Uma fonte escolhida em Configurações › Fonte ou na aba Texto tem prioridade.",
     "customize": "Personalizar cores"
+  },
+  "cloud": {
+    "heading": "Da sua conta Parallax",
+    "intro": "Entre para manter uma cópia das suas apresentações Parallax neste computador e apresentá-las sem rede. A cópia é somente leitura.",
+    "signIn": "Entrar no Parallax",
+    "waiting": "Termine de entrar no navegador…",
+    "signedInAs": "Conectado como {email}",
+    "synced": "Sincronizado {time}",
+    "neverSynced": "Ainda não sincronizado",
+    "syncing": "Sincronizando…",
+    "syncingCount": "Sincronizando {done} de {total}…",
+    "offline": "Offline: a cópia de {time}",
+    "offlineNever": "Offline: nada copiado ainda",
+    "signedOutBySite": "Este computador foi desconectado nas configurações da sua conta. A cópia abaixo é de {time}; entre de novo para mantê-la atualizada.",
+    "problem": "A sincronização falhou: {message}",
+    "syncNow": "Sincronizar agora",
+    "signOut": "Sair",
+    "signOutConfirm": "Sair do Parallax neste computador? A cópia é removida deste computador; suas apresentações continuam na sua conta.",
+    "empty": "Ainda não há apresentações para copiar.",
+    "present": "Apresentar",
+    "presentLabel": "Apresentar {title}",
+    "shared": "Compartilhada",
+    "filesMissing": "Faltam alguns arquivos",
+    "status": {
+      "synced": "Sincronizado",
+      "syncing": "Sincronizando",
+      "offline": "Offline",
+      "signedOut": "Desconectado"
+    }
   }
 }

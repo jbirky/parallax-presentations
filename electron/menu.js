@@ -29,8 +29,10 @@ function wordsFor(code) {
 }
 
 // The menu's template for a platform; docsUrl opens in the app, issuesUrl
-// in the browser (the caller passes how)
-function menuTemplate(code, { platform = process.platform, openDocs, reportProblem } = {}) {
+// in the browser (the caller passes how). cloud: the offline copy of a
+// Parallax account (cloud-sync.js), { signedIn, signIn, syncNow, signOut },
+// whose items go in the File menu
+function menuTemplate(code, { platform = process.platform, openDocs, reportProblem, cloud } = {}) {
   const t = wordsFor(code)
   const mac = platform === 'darwin'
   return [
@@ -46,7 +48,18 @@ function menuTemplate(code, { platform = process.platform, openDocs, reportProbl
         { role: 'quit', label: t('quit') },
       ],
     }] : []),
-    { label: t('file'), submenu: [mac ? { role: 'close', label: t('close') } : { role: 'quit', label: t('quit') }] },
+    {
+      label: t('file'),
+      submenu: [
+        ...(cloud ? [
+          ...(cloud.signedIn
+            ? [{ label: t('syncNow'), click: () => cloud.syncNow?.() }, { label: t('signOut'), click: () => cloud.signOut?.() }]
+            : [{ label: t('signIn'), click: () => cloud.signIn?.() }]),
+          { type: 'separator' },
+        ] : []),
+        mac ? { role: 'close', label: t('close') } : { role: 'quit', label: t('quit') },
+      ],
+    },
     {
       label: t('edit'),
       submenu: [

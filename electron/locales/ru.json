@@ -28,5 +28,10 @@
   "docs": "Документация Parallax",
   "report": "Сообщить о проблеме…",
   "startupError": "Ошибка запуска",
-  "startupFailed": "Не удалось запустить Parallax: {message}"
+  "startupFailed": "Не удалось запустить Parallax: {message}",
+  "signIn": "Войти в Parallax…",
+  "syncNow": "Синхронизировать сейчас",
+  "signOut": "Выйти из Parallax",
+  "signedInPage": "Вы вошли в Parallax. Эту вкладку можно закрыть и вернуться в приложение.",
+  "signInFailedPage": "Не удалось войти в Parallax. Закройте эту вкладку и попробуйте снова из приложения."
 }

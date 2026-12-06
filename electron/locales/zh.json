@@ -28,5 +28,10 @@
   "docs": "Parallax 文档",
   "report": "报告问题…",
   "startupError": "启动错误",
-  "startupFailed": "Parallax 无法启动：{message}"
+  "startupFailed": "Parallax 无法启动：{message}",
+  "signIn": "登录 Parallax…",
+  "syncNow": "立即同步",
+  "signOut": "退出 Parallax 登录",
+  "signedInPage": "已登录 Parallax。可以关闭此标签页并返回应用。",
+  "signInFailedPage": "未能登录 Parallax。请关闭此标签页，然后在应用中重试。"
 }

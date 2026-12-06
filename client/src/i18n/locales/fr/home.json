@@ -272,5 +272,34 @@
     "text": "Texte",
     "hint": "Les couleurs de page, de texte et de titres de chaque diapositive sans arrière-plan propre. Bauhaus et Pixel apportent aussi leurs propres polices et leur propre style : survolez-en un pour voir ce qu’il ajoute. Une police choisie dans Paramètres › Police ou dans l’onglet Texte l’emporte.",
     "customize": "Personnaliser les couleurs"
+  },
+  "cloud": {
+    "heading": "Depuis votre compte Parallax",
+    "intro": "Connectez-vous pour garder une copie de vos présentations Parallax sur cet ordinateur et les présenter sans réseau. La copie est en lecture seule.",
+    "signIn": "Se connecter à Parallax",
+    "waiting": "Terminez la connexion dans votre navigateur…",
+    "signedInAs": "Connecté en tant que {email}",
+    "synced": "Synchronisé {time}",
+    "neverSynced": "Pas encore synchronisé",
+    "syncing": "Synchronisation…",
+    "syncingCount": "Synchronisation {done} sur {total}…",
+    "offline": "Hors ligne : la copie du {time}",
+    "offlineNever": "Hors ligne : rien n’a encore été copié",
+    "signedOutBySite": "Cet ordinateur a été déconnecté depuis les paramètres de votre compte. La copie ci-dessous date du {time} ; reconnectez-vous pour la tenir à jour.",
+    "problem": "La synchronisation a échoué : {message}",
+    "syncNow": "Synchroniser maintenant",
+    "signOut": "Se déconnecter",
+    "signOutConfirm": "Se déconnecter de Parallax sur cet ordinateur ? La copie est supprimée de cet ordinateur ; vos présentations restent dans votre compte.",
+    "empty": "Aucune présentation à copier pour l’instant.",
+    "present": "Présenter",
+    "presentLabel": "Présenter {title}",
+    "shared": "Partagée",
+    "filesMissing": "Fichiers manquants",
+    "status": {
+      "synced": "Synchronisé",
+      "syncing": "Synchronisation",
+      "offline": "Hors ligne",
+      "signedOut": "Déconnecté"
+    }
   }
 }
