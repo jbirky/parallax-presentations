@@ -299,7 +299,6 @@
     "intro": "Sign up for an account on our servers, or host it on your own server for free. For online presentations and collaborative editing.",
     "free": {
       "name": "Free",
-      "note": "For trying it, and for good",
       "cta": "Start free",
       "items": [
         "5 editable presentations; older ones read-only",
@@ -311,7 +310,6 @@
     },
     "pro": {
       "name": "Pro",
-      "note": "a month, or $8 billed yearly. Students and educators: $5, or $4 yearly",
       "items": [
         "Unlimited presentations",
         "10 GB of storage",
@@ -322,7 +320,6 @@
     },
     "team": {
       "name": "Team",
-      "note": "a seat a month, 3 seats or more, less yearly",
       "items": [
         "Unlimited presentations",
         "Shared folders and roles",
@@ -336,7 +333,6 @@
     "institution": {
       "name": "Institution",
       "price": "Custom",
-      "note": "An annual department or campus license",
       "cta": "Talk to us",
       "mailSubject": "Parallax for an institution",
       "items": [
@@ -348,6 +344,9 @@
       ]
     },
     "tryWithout": "or try it without an account",
+    "billing": { "label": "Billing period", "monthly": "Billed monthly", "yearly": "Billed yearly" },
+    "perMonth": "/month",
+    "perSeat": "/seat/month",
     "selfHostLabel": "Self-hosted · free and unlimited",
     "selfHostNote": "Runs on your server with Docker, with no account needed and your decks on your own machine.",
     "selfHostGuide": "Self-hosting guide",

@@ -303,7 +303,6 @@
     "intro": "Crie uma conta nos nossos servidores ou hospede de graça no seu próprio servidor. Para apresentações online e edição colaborativa.",
     "free": {
       "name": "Grátis",
-      "note": "Para experimentar, e para sempre",
       "cta": "Comece grátis",
       "items": [
         "5 apresentações editáveis; as mais antigas, só leitura",
@@ -315,7 +314,6 @@
     },
     "pro": {
       "name": "Pro",
-      "note": "por mês, ou $8 com cobrança anual. Estudantes e educadores: $5, ou $4 no plano anual",
       "items": [
         "Apresentações ilimitadas",
         "10 GB de armazenamento",
@@ -326,7 +324,6 @@
     },
     "team": {
       "name": "Equipe",
-      "note": "por vaga ao mês, a partir de 3 vagas, menos no plano anual",
       "items": [
         "Apresentações ilimitadas",
         "Pastas compartilhadas e funções",
@@ -340,7 +337,6 @@
     "institution": {
       "name": "Instituição",
       "price": "Sob medida",
-      "note": "Uma licença anual para um departamento ou campus",
       "cta": "Fale conosco",
       "mailSubject": "Parallax para uma instituição",
       "items": [
@@ -352,6 +348,9 @@
       ]
     },
     "tryWithout": "ou experimente sem conta",
+    "billing": { "label": "Período de cobrança", "monthly": "Cobrança mensal", "yearly": "Cobrança anual" },
+    "perMonth": "/mês",
+    "perSeat": "/assento/mês",
     "selfHostLabel": "Auto-hospedado · grátis e ilimitado",
     "selfHostNote": "Roda no seu servidor com Docker, sem precisar de conta e com suas apresentações na sua própria máquina.",
     "selfHostGuide": "Guia de auto-hospedagem",

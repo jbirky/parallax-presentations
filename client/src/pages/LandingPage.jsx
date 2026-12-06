@@ -159,12 +159,14 @@ const placeholderBg = bg => (bg?.type === 'color' && bg.color) || (bg?.type === 
 // both together). An item marked `soon` isn't built yet and says so; a plan
 // marked `soon` can't be bought yet, so its button says so and does nothing.
 // Pro is the lead card, in ink.
-// Their words are the catalog's, landing.plans.<id> (name, note, cta, items);
-// `soonItems` are the items, by place, not built yet.
+// Their words are the catalog's, landing.plans.<id> (name, cta, items);
+// `soonItems` are the items, by place, not built yet. `price` is a month's,
+// billed monthly and billed yearly (the toggle above the cards), and `unit`
+// what it's for (landing.plans.perMonth or perSeat).
 const PLANS = [
-  { id: 'free', price: '$0' },
-  { id: 'pro', price: '$10', lead: true, soon: true },
-  { id: 'team', price: '$12', soon: true },
+  { id: 'free', price: { month: '$0', year: '$0' } },
+  { id: 'pro', price: { month: '$10', year: '$8' }, unit: 'perMonth', lead: true, soon: true },
+  { id: 'team', price: { month: '$12', year: '$10' }, unit: 'perSeat', soon: true },
   { id: 'institution', mail: true, soonItems: [0, 1] },
 ]
 
@@ -340,6 +342,8 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
   const t = useT()
   const { locale } = useI18n()
   const [tab, setTab] = useState('home')
+  // The plans' prices billed monthly or yearly
+  const [billing, setBilling] = useState('month')
   const [docsPage, setDocsPage] = useState(null)
   // The tutorial open at #tutorials/<slug>; null for the list
   const [tutorial, setTutorial] = useState(null)
@@ -705,12 +709,21 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                 <h2 id="lp-start">{t('landing.plans.title')}</h2>
                 <p>{t('landing.plans.intro')}</p>
               </div>
+              <div className="lp-billing" role="radiogroup" aria-label={t('landing.plans.billing.label')}>
+                {['month', 'year'].map(period => (
+                  <button key={period} type="button" role="radio" aria-checked={billing === period} onClick={() => setBilling(period)}>
+                    {t(period === 'month' ? 'landing.plans.billing.monthly' : 'landing.plans.billing.yearly')}
+                  </button>
+                ))}
+              </div>
               <div className="lp-plans">
                 {PLANS.map(plan => { const k = `landing.plans.${plan.id}`, items = t(`${k}.items`), cta = plan.soon ? t('common.comingSoon') : t(`${k}.cta`); return (
                   <div key={plan.id} className={plan.lead ? 'lp-plan lead' : 'lp-plan'}>
                     <h3>{t(`${k}.name`)}</h3>
-                    <div className="lp-price">{plan.price || t(`${k}.price`)}</div>
-                    <p className="lp-price-note">{t(`${k}.note`)}</p>
+                    <div className="lp-price-row">
+                      <span className="lp-price">{plan.price ? plan.price[billing] : t(`${k}.price`)}</span>
+                      {plan.unit && <span className="lp-price-unit">{t(`landing.plans.${plan.unit}`)}</span>}
+                    </div>
                     <ul>{(Array.isArray(items) ? items : []).map((text, i) => <li key={text}><span>{text}{plan.soonItems?.includes(i) && <> <span className="lp-soon">{t('common.comingSoon')}</span></>}</span></li>)}</ul>
                     <div className="lp-plan-row">
                       {plan.mail

@@ -1693,13 +1693,19 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-sd-commits > div b { min-width: 64px; font: 600 11.5px var(--lp-mono); color: var(--lp-ok); }
 
 /* Plans */
-.lp-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px; margin-top: 48px; }
+.lp-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px; margin-top: 24px; }
 .lp-plan { display: flex; flex-direction: column; gap: 12px; padding: 28px; background: var(--lp-card); color: var(--lp-text); border-top: 4px solid var(--lp-strong); }
 .lp-plan.lead { background: var(--lp-bg); border-top-color: var(--lp-bg); box-shadow: var(--lp-frame-shadow); }
 .lp-plan > h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; color: var(--lp-strong); }
 .lp-price { font: 700 48px/1 var(--lp-display); letter-spacing: -0.025em; color: var(--lp-strong); }
 .lp-plan.lead .lp-price { text-shadow: var(--lp-fringe); }
-.lp-price-note { font-size: 14px; line-height: 1.45; color: var(--lp-text); }
+.lp-price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.lp-price-unit { font-size: 15px; color: var(--lp-text); }
+.lp-billing { display: inline-flex; margin-top: 32px; border: 1px solid var(--lp-edge); }
+.lp-billing button { padding: 9px 18px; font: 600 14px/1 inherit; font-family: inherit; color: var(--lp-text); background: transparent; border: 0; cursor: pointer; }
+.lp-billing button + button { border-inline-start: 1px solid var(--lp-edge); }
+.lp-billing button[aria-checked="true"] { background: var(--lp-strong); color: var(--lp-card); }
+.lp-billing button:focus-visible { outline: 2px solid var(--lp-blue); outline-offset: 2px; }
 .lp-plan ul { list-style: none; display: grid; gap: 8px; margin-top: 6px; font-size: 15px; line-height: 1.45; }
 .lp-plan li { display: flex; align-items: baseline; gap: 10px; }
 .lp-plan li::before { content: ''; flex: none; width: 8px; height: 8px; background: var(--lp-blue); transform: translateY(-1px); }

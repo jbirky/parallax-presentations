@@ -303,7 +303,6 @@
     "intro": "Créez un compte sur nos serveurs, ou hébergez Parallax gratuitement sur votre propre serveur. Pour les présentations en ligne et l’édition collaborative.",
     "free": {
       "name": "Gratuit",
-      "note": "Pour l’essayer, et pour de bon",
       "cta": "Commencer gratuitement",
       "items": [
         "5 présentations modifiables ; les plus anciennes en lecture seule",
@@ -315,7 +314,6 @@
     },
     "pro": {
       "name": "Pro",
-      "note": "par mois, ou 8 $ en facturation annuelle. Étudiants et enseignants : 5 $, ou 4 $ à l’année",
       "items": [
         "Présentations illimitées",
         "10 Go de stockage",
@@ -326,7 +324,6 @@
     },
     "team": {
       "name": "Équipe",
-      "note": "par siège et par mois, à partir de 3 sièges, moins cher à l’année",
       "items": [
         "Présentations illimitées",
         "Dossiers partagés et rôles",
@@ -340,7 +337,6 @@
     "institution": {
       "name": "Établissement",
       "price": "Sur mesure",
-      "note": "Une licence annuelle pour un département ou un campus",
       "cta": "Contactez-nous",
       "mailSubject": "Parallax pour un établissement",
       "items": [
@@ -352,6 +348,9 @@
       ]
     },
     "tryWithout": "ou essayez-le sans compte",
+    "billing": { "label": "Période de facturation", "monthly": "Facturation mensuelle", "yearly": "Facturation annuelle" },
+    "perMonth": "/mois",
+    "perSeat": "/siège/mois",
     "selfHostLabel": "Auto-hébergé · gratuit et illimité",
     "selfHostNote": "Fonctionne sur votre serveur avec Docker, sans compte, avec vos présentations sur votre propre machine.",
     "selfHostGuide": "Guide d’auto-hébergement",

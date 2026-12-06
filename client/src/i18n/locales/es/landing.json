@@ -303,7 +303,6 @@
     "intro": "Crea una cuenta en nuestros servidores o alójalo gratis en tu propio servidor. Para presentaciones en línea y edición colaborativa.",
     "free": {
       "name": "Gratis",
-      "note": "Para probarlo, y para siempre",
       "cta": "Empieza gratis",
       "items": [
         "5 presentaciones editables; las anteriores, solo lectura",
@@ -315,7 +314,6 @@
     },
     "pro": {
       "name": "Pro",
-      "note": "al mes, o $8 con facturación anual. Estudiantes y docentes: $5, o $4 con facturación anual",
       "items": [
         "Presentaciones ilimitadas",
         "10 GB de almacenamiento",
@@ -326,7 +324,6 @@
     },
     "team": {
       "name": "Equipo",
-      "note": "por puesto al mes, desde 3 puestos, menos con facturación anual",
       "items": [
         "Presentaciones ilimitadas",
         "Carpetas compartidas y roles",
@@ -340,7 +337,6 @@
     "institution": {
       "name": "Institución",
       "price": "A medida",
-      "note": "Una licencia anual para un departamento o un campus",
       "cta": "Hablemos",
       "mailSubject": "Parallax para una institución",
       "items": [
@@ -352,6 +348,9 @@
       ]
     },
     "tryWithout": "o pruébalo sin cuenta",
+    "billing": { "label": "Periodo de facturación", "monthly": "Facturación mensual", "yearly": "Facturación anual" },
+    "perMonth": "/mes",
+    "perSeat": "/puesto/mes",
     "selfHostLabel": "Autoalojado · gratis e ilimitado",
     "selfHostNote": "Funciona en tu servidor con Docker, sin cuenta y con tus presentaciones en tu propia máquina.",
     "selfHostGuide": "Guía de autoalojamiento",

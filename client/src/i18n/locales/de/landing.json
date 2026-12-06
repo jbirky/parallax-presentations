@@ -303,7 +303,6 @@
     "intro": "Registriere dich für ein Konto auf unseren Servern, oder hoste Parallax kostenlos auf deinem eigenen Server. Für Online-Präsentationen und gemeinsames Bearbeiten.",
     "free": {
       "name": "Free",
-      "note": "Zum Ausprobieren und für immer",
       "cta": "Kostenlos starten",
       "items": [
         "5 bearbeitbare Präsentationen; ältere nur lesbar",
@@ -315,7 +314,6 @@
     },
     "pro": {
       "name": "Pro",
-      "note": "pro Monat oder $8 bei jährlicher Abrechnung. Studierende und Lehrkräfte: $5 oder $4 jährlich",
       "items": [
         "Unbegrenzt viele Präsentationen",
         "10 GB Speicherplatz",
@@ -326,7 +324,6 @@
     },
     "team": {
       "name": "Team",
-      "note": "pro Platz und Monat, ab 3 Plätzen, jährlich günstiger",
       "items": [
         "Unbegrenzt viele Präsentationen",
         "Gemeinsame Ordner und Rollen",
@@ -340,7 +337,6 @@
     "institution": {
       "name": "Institution",
       "price": "Individuell",
-      "note": "Eine Jahreslizenz für Fachbereich oder Campus",
       "cta": "Sprich mit uns",
       "mailSubject": "Parallax für eine Institution",
       "items": [
@@ -352,6 +348,9 @@
       ]
     },
     "tryWithout": "oder ohne Konto ausprobieren",
+    "billing": { "label": "Abrechnungszeitraum", "monthly": "Monatliche Abrechnung", "yearly": "Jährliche Abrechnung" },
+    "perMonth": "/Monat",
+    "perSeat": "/Platz/Monat",
     "selfHostLabel": "Selbst gehostet · kostenlos und unbegrenzt",
     "selfHostNote": "Läuft mit Docker auf deinem Server, ohne Konto und mit deinen Präsentationen auf deinem eigenen Rechner.",
     "selfHostGuide": "Anleitung zum Selbsthosten",

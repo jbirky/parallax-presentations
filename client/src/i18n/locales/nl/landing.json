@@ -300,7 +300,6 @@
     "intro": "Maak een account aan op onze servers, of host Parallax gratis op je eigen server. Voor online presentaties en samen bewerken.",
     "free": {
       "name": "Free",
-      "note": "Om te proberen, en om te blijven gebruiken",
       "cta": "Gratis beginnen",
       "items": [
         "5 bewerkbare presentaties; oudere alleen-lezen",
@@ -312,7 +311,6 @@
     },
     "pro": {
       "name": "Pro",
-      "note": "per maand, of $8 bij jaarlijkse betaling. Studenten en docenten: $5, of $4 per jaar",
       "items": [
         "Onbeperkt aantal presentaties",
         "10 GB opslag",
@@ -323,7 +321,6 @@
     },
     "team": {
       "name": "Team",
-      "note": "per plaats per maand, vanaf 3 plaatsen, minder bij jaarlijkse betaling",
       "items": [
         "Onbeperkt aantal presentaties",
         "Gedeelde mappen en rollen",
@@ -337,7 +334,6 @@
     "institution": {
       "name": "Institution",
       "price": "Op maat",
-      "note": "Een jaarlicentie voor een afdeling of campus",
       "cta": "Neem contact op",
       "mailSubject": "Parallax voor een instelling",
       "items": [
@@ -349,6 +345,9 @@
       ]
     },
     "tryWithout": "of probeer het zonder account",
+    "billing": { "label": "Factuurperiode", "monthly": "Maandelijks gefactureerd", "yearly": "Jaarlijks gefactureerd" },
+    "perMonth": "/maand",
+    "perSeat": "/plek/maand",
     "selfHostLabel": "Zelf gehost · gratis en onbeperkt",
     "selfHostNote": "Draait met Docker op je eigen server, zonder account en met je presentaties op je eigen machine.",
     "selfHostGuide": "Handleiding voor zelf hosten",

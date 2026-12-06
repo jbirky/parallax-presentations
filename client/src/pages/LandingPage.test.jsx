@@ -429,6 +429,15 @@ describe('what sets Parallax apart', () => {
     const plans = [...el.querySelectorAll('.lp-plan')]
     expect(plans.map(p => p.querySelector('h3').textContent)).toEqual(['Free', 'Pro', 'Team', 'Institution'])
     expect(plans.map(p => p.querySelector('.lp-price').textContent)).toEqual(['$0', '$10', '$12', 'Custom'])
+    expect(plans.map(p => p.querySelector('.lp-price-unit')?.textContent ?? null)).toEqual([null, '/month', '/seat/month', null])
+    expect(el.querySelector('.lp-price-note')).toBe(null)
+    // Billed yearly, a month costs less
+    const [monthly, yearly] = el.querySelectorAll('.lp-billing [role=radio]')
+    expect([monthly.textContent, monthly.getAttribute('aria-checked'), yearly.textContent]).toEqual(['Billed monthly', 'true', 'Billed yearly'])
+    await act(async () => yearly.click())
+    expect(yearly.getAttribute('aria-checked')).toBe('true')
+    expect(plans.map(p => p.querySelector('.lp-price').textContent)).toEqual(['$0', '$8', '$10', 'Custom'])
+    await act(async () => monthly.click())
     expect(plans[1].classList.contains('lead')).toBe(true)
     const soon = plans.map(p => [...p.querySelectorAll('li')].filter(li => li.querySelector('.lp-soon')).map(li => li.textContent.replace('Coming soon', '').trim()))
     expect(soon).toEqual([[], [], [], ['Single sign-on, domain capture', 'Audit log']])
