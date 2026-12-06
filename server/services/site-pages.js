@@ -112,6 +112,9 @@ function sitemapXml({ origin, examples, templates = [], plugins = [] }) {
 // the editor's (utils/theme.js, the 'site' surface). Dark unless light was
 // chosen. Set before the page draws, so it doesn't show the other one first.
 const THEME_EARLY = "try { var t = localStorage.getItem('parallax-site-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t) } catch (e) {}"
+// The theme lab (client/public/theme-lab.js), a panel for trying colors and
+// fonts, when ?themelab is in the URL or was last time; never on the live site
+const THEME_LAB = "try { if (!/^(www\\.)?parallax-presentations\\.com$/.test(location.hostname) && (/[?&]themelab\\b/.test(location.search) || localStorage.getItem('parallax-theme-lab'))) { var s = document.createElement('script'); s.src = '/theme-lab.js'; s.defer = true; document.head.appendChild(s) } } catch (e) {}"
 // The mark, as on the landing page: the P as each eye sees it, red and
 // blue, and where they overlap in the page's ink
 const MARK_P = 'M26 18H56A22 22 0 0 1 56 62H42V82H26ZM42 32H55A8 8 0 0 1 55 48H42Z'
@@ -119,7 +122,7 @@ const MARK_P = 'M26 18H56A22 22 0 0 1 56 62H42V82H26ZM42 32H55A8 8 0 0 1 55 48H4
 // capital's height (0.69em of Archivo) on the baseline it reads as the first
 // letter (as client/src/components/ParallaxMark.jsx Wordmark has it)
 const MARK = `<svg class="wm-p" viewBox="18 18 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="mark-clip"><path d="${MARK_P}" transform="translate(-6 0)" clip-rule="evenodd"/></clipPath></defs>`
-  + `<g transform="translate(-2 0)" fill-rule="evenodd"><path d="${MARK_P}" transform="translate(-6 0)" fill="#ee2b2b"/><path d="${MARK_P}" transform="translate(6 0)" fill="#1e60ff"/>`
+  + `<g transform="translate(-2 0)" fill-rule="evenodd"><path d="${MARK_P}" transform="translate(-6 0)" style="fill: var(--red)"/><path d="${MARK_P}" transform="translate(6 0)" style="fill: var(--blue)"/>`
   + `<g clip-path="url(#mark-clip)"><path d="${MARK_P}" transform="translate(6 0)" style="fill: var(--text)"/></g></g></svg>`
 // The header's toggle: a sun to go light, a moon to go dark
 const THEME_BUTTON = `<button type="button" class="theme" id="theme-toggle" aria-label="Switch to light theme" title="Switch to light theme">`
@@ -162,6 +165,7 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     ${meta}
     <script>${THEME_EARLY}</script>
+    <script>${THEME_LAB}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" />
@@ -171,17 +175,24 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
          or paper when light is chosen; the red and blue of 3D glasses as
          offset shadows; Archivo headings over Inter; square corners. Ink and
          paper are a soft charcoal and a warm gray-white, not black and white */
-      :root { color-scheme: dark; --ink: #1f1f22; --paper: #ecebe6; --bg: var(--ink); --raise: #28282c; --card: #2e2e32; --line: rgba(236, 235, 230, 0.16); --chip-line: rgba(236, 235, 230, 0.25); --edge: rgba(236, 235, 230, 0.45); --text: var(--paper); --muted: #b6b6b1; --faint: #9a9a96; --tag: #ff8a80; --soft: #8db0ff; --accent: #1e60ff; --nav-bg: rgba(31, 31, 34, 0.92); --chip: transparent; --ring: rgba(236, 235, 230, 0.2);
-        --red: #ee2b2b; --blue: #1e60ff; --stereo: 10px;
+      :root {
+        /* The brand tokens, as client/src/index.css has them (the theme lab, ?themelab, overrides them) */
+        --px-ink: #1f1f22; --px-paper: #ecebe6; --px-white: #ffffff; --px-red: #ee2b2b; --px-blue: #1e60ff;
+        --px-blue-soft: #8db0ff; --px-blue-deep: #1650d8; --px-tag: #ff8a80; --px-tag-deep: #b81b1b;
+        --px-ink-2: #28282c; --px-ink-3: #2e2e32; --px-ink-text: #b6b6b1; --px-ink-faint: #9a9a96;
+        --px-paper-1: #faf9fc; --px-paper-3: #efeef3; --px-paper-text: #434347; --px-paper-faint: #5e5e62;
+        --px-font-display: Archivo; --px-font-ui: Inter; --px-font-mono: 'JetBrains Mono'; --px-stereo: 10px; }
+      :root { color-scheme: dark; --ink: var(--px-ink); --paper: var(--px-paper); --bg: var(--ink); --raise: var(--px-ink-2); --card: var(--px-ink-3); --line: color-mix(in srgb, var(--px-paper) 16%, transparent); --chip-line: color-mix(in srgb, var(--px-paper) 25%, transparent); --edge: color-mix(in srgb, var(--px-paper) 45%, transparent); --text: var(--paper); --muted: var(--px-ink-text); --faint: var(--px-ink-faint); --tag: var(--px-tag); --soft: var(--px-blue-soft); --accent: var(--px-blue); --nav-bg: color-mix(in srgb, var(--px-ink) 92%, transparent); --chip: transparent; --ring: color-mix(in srgb, var(--px-paper) 20%, transparent);
+        --red: var(--px-red); --blue: var(--px-blue); --stereo: var(--px-stereo); --ui: var(--px-font-ui), -apple-system, 'Segoe UI', sans-serif;
         --frame-shadow: calc(-1 * var(--stereo)) 0 0 var(--red), var(--stereo) 0 0 var(--blue);
         --small-shadow: calc(-0.5 * var(--stereo)) 0 0 var(--red), calc(0.5 * var(--stereo)) 0 0 var(--blue);
         --stage-shadow: var(--frame-shadow);
-        --display: Archivo, Inter, -apple-system, 'Segoe UI', sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace; }
-      :root[data-theme="light"] { color-scheme: light; --bg: #ffffff; --raise: #faf9fc; --card: #faf9fc; --line: #efeef3; --chip-line: rgba(31, 31, 34, 0.25); --edge: var(--ink); --text: var(--ink); --muted: #434347; --faint: #5e5e62; --tag: #b81b1b; --soft: #1650d8; --nav-bg: rgba(255, 255, 255, 0.92); --ring: rgba(31, 31, 34, 0.18); }
-      @media (max-width: 600px) { :root { --stereo: 6px; } }
+        --display: var(--px-font-display), var(--px-font-ui), -apple-system, 'Segoe UI', sans-serif; --mono: var(--px-font-mono), ui-monospace, monospace; }
+      :root[data-theme="light"] { color-scheme: light; --bg: var(--px-white); --raise: var(--px-paper-1); --card: var(--px-paper-1); --line: var(--px-paper-3); --chip-line: color-mix(in srgb, var(--px-ink) 25%, transparent); --edge: var(--ink); --text: var(--ink); --muted: var(--px-paper-text); --faint: var(--px-paper-faint); --tag: var(--px-tag-deep); --soft: var(--px-blue-deep); --nav-bg: color-mix(in srgb, var(--px-white) 92%, transparent); --ring: color-mix(in srgb, var(--px-ink) 18%, transparent); }
+      @media (max-width: 600px) { :root { --stereo: calc(0.6 * var(--px-stereo)); } }
       @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
       * { box-sizing: border-box; }
-      body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--ui); -webkit-font-smoothing: antialiased; }
       a { color: inherit; }
       :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
       .wrap { max-width: 1040px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); }
@@ -191,7 +202,7 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
       .logo .wm { display: inline-flex; align-items: baseline; font: 800 28px/1 var(--display); letter-spacing: -0.035em; }
       .logo .wm-p { display: block; flex: none; width: 0.69em; height: 0.69em; margin-right: 0.05em; }
       .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-      .beta { padding: 3px 6px; font: 700 10px/1.2 Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bg); background: var(--text); }
+      .beta { padding: 3px 6px; font: 700 10px/1.2 var(--ui); letter-spacing: 0.1em; text-transform: uppercase; color: var(--bg); background: var(--text); }
       nav { display: flex; align-items: center; gap: 2px; }
       nav a { padding: 12px 10px; color: var(--text); font-size: 14.5px; font-weight: 500; text-decoration: none; text-underline-offset: 7px; text-decoration-thickness: 2px; white-space: nowrap; }
       nav a:hover { text-decoration: underline; text-decoration-color: var(--edge); }
@@ -209,7 +220,7 @@ function sitePage({ meta, analytics, nav = [], end = ['/', 'Parallax home'], mai
       .theme svg { width: 17px; height: 17px; }
       :root[data-theme="light"] .theme .sun, :root:not([data-theme="light"]) .theme .moon { display: none; }
       main { padding-block: clamp(40px, 7vw, 72px) 96px; }
-      .label { font: 600 12px/1.4 Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tag); }
+      .label { font: 600 12px/1.4 var(--ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tag); }
       /* The page's eyebrow, after the mark's three bars */
       main > .label, .phead .label { display: flex; align-items: center; gap: 14px; font-size: 13px; letter-spacing: 0.15em; color: var(--text); }
       main > .label::before, .phead .label::before { content: ''; flex: none; width: 32px; height: 10px; background: linear-gradient(90deg, var(--red) 0 7px, var(--text) 7px 25px, var(--blue) 25px); }
@@ -424,14 +435,14 @@ function templatePage({ origin, template: t, facts, others, guestEnabled, analyt
       .tp-controls .btn { min-height: 40px; padding: 0 14px; font-size: 14px; background: transparent; cursor: pointer; font-family: inherit; }
       .tp-controls .btn:disabled { opacity: 0.45; cursor: default; }
       .tp-where { flex: 1; min-width: 160px; font-weight: 600; }
-      .tp-where span:first-child { font: 500 13px 'JetBrains Mono', ui-monospace, monospace; color: var(--faint); margin-right: 8px; }
+      .tp-where span:first-child { font: 500 13px var(--mono); color: var(--faint); margin-right: 8px; }
       .hint { margin: 0; }
       .tp-thumbs { display: grid; grid-auto-flow: column; grid-auto-columns: 152px; gap: 10px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: thin; }
       .tp-thumb { position: relative; width: 152px; height: 85.5px; padding: 0; border: 2px solid var(--line); overflow: hidden; cursor: pointer; font: inherit; }
       .tp-thumb[aria-current="true"] { border-color: var(--blue); box-shadow: var(--small-shadow); }
       .tp-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
       .tp-ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; font-size: 11px; font-weight: 600; line-height: 1.25; text-align: center; overflow: hidden; }
-      .tp-n { position: absolute; right: 4px; bottom: 4px; z-index: 1; font: 600 10px/16px 'JetBrains Mono', ui-monospace, monospace; color: var(--paper); background: rgba(31, 31, 34, 0.85); padding: 0 5px; }
+      .tp-n { position: absolute; right: 4px; bottom: 4px; z-index: 1; font: 600 10px/16px var(--mono); color: var(--paper); background: rgba(31, 31, 34, 0.85); padding: 0 5px; }
       .tp-slides { margin-top: 56px; }
       .tp-slides h2 { margin: 0 0 20px; font: 800 clamp(26px, 3vw, 34px)/1.1 var(--display); letter-spacing: -0.02em; }
       .tp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
@@ -451,7 +462,7 @@ function templatePage({ origin, template: t, facts, others, guestEnabled, analyt
       .tp-swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
       .tp-swatches li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: center; font-size: 13.5px; line-height: 1.25; }
       .tp-swatches i { width: 22px; height: 22px; box-shadow: inset 0 0 0 1px var(--ring); }
-      .tp-swatches small { display: block; font: 11px 'JetBrains Mono', ui-monospace, monospace; color: var(--faint); }
+      .tp-swatches small { display: block; font: 11px var(--mono); color: var(--faint); }
       .tp-facts { width: 100%; border-collapse: collapse; font-size: 13.5px; }
       .tp-facts td { padding: 5px 0; border-top: 1px solid var(--line); }
       .tp-facts td:last-child { text-align: right; color: var(--muted); }
@@ -459,7 +470,7 @@ function templatePage({ origin, template: t, facts, others, guestEnabled, analyt
       .tp-chips li { font-size: 12px; line-height: 1.4; color: var(--muted); border: 1px solid var(--line); padding: 3px 8px; }
       .tp-card details summary { cursor: pointer; font-size: 14px; font-weight: 600; }
       .tp-card pre { max-height: 260px; overflow: auto; margin: 8px 0 0; padding: 10px; background: var(--bg); border: 1px solid var(--line); font: 11.5px/1.5 var(--mono); white-space: pre; }
-      .theme-pill { position: absolute; right: 8px; bottom: 8px; padding: 5px 9px; font: normal 600 11.5px/1 Inter, sans-serif; color: var(--ink); background: var(--paper); box-shadow: 0 0 0 1px rgba(31, 31, 34, 0.2); }
+      .theme-pill { position: absolute; right: 8px; bottom: 8px; padding: 5px 9px; font: normal 600 11.5px/1 var(--ui); color: var(--ink); background: var(--paper); box-shadow: 0 0 0 1px rgba(31, 31, 34, 0.2); }
       .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
       ${MORE_STYLES}`,
     main: `

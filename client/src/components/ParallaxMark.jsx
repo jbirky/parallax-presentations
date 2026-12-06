@@ -37,8 +37,8 @@ export default function ParallaxMark({ id, size, className = 'lp-mark', ink = 'v
     <svg ref={ref} className={className} width={size} height={size} viewBox={letter ? '18 18 64 64' : '14 14 72 72'} aria-hidden="true" focusable="false">
       <defs><clipPath id={`lp-mark-${id}`}><path data-eye="red" d={P_PATH} transform={`translate(${RED} 0)`} clipRule="evenodd" /></clipPath></defs>
       <g transform="translate(-2 0)" fillRule="evenodd">
-        <path data-eye="red" d={P_PATH} transform={`translate(${RED} 0)`} fill="#ee2b2b" />
-        <path data-eye="blue" d={P_PATH} transform={`translate(${BLUE} 0)`} fill="#1e60ff" />
+        <path data-eye="red" d={P_PATH} transform={`translate(${RED} 0)`} style={{ fill: 'var(--px-red, #ee2b2b)' }} />
+        <path data-eye="blue" d={P_PATH} transform={`translate(${BLUE} 0)`} style={{ fill: 'var(--px-blue, #1e60ff)' }} />
         <g clipPath={`url(#lp-mark-${id})`}><path data-eye="blue" d={P_PATH} transform={`translate(${BLUE} 0)`} style={{ fill: ink }} /></g>
       </g>
     </svg>

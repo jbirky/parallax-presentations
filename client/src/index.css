@@ -13,24 +13,43 @@
 /* National Park */
 @import url('https://fonts.cdnfonts.com/css/national-park');
 :root {
-  /* Dark: the landing page's palette, its soft ink (#1f1f22) and paper
-     (#ecebe6), with charcoal panels a step lighter each */
-  --bg-primary: #1f1f22;
-  --bg-secondary: #252528;
-  --bg-panel: #29292c;
-  --bg-card: #2e2e32;
-  --bg-hover: #353539;
-  --bg-active: #3e3e43;
-  --border: #38383c;
-  --border-light: #48484d;
-  --text-primary: #ecebe6;
-  --text-secondary: #b6b6b1;
-  --text-muted: #9a9a96;
+  /* Brand tokens: the site's ink and paper, the red and blue of 3D glasses,
+     the gray steps between them, and the fonts. The blocks below (the app's
+     dark tokens, the dashboard, the landing page) are built from these, and
+     server/services/site-pages.js repeats them for the pages it builds. The
+     theme lab (public/theme-lab.js: add ?themelab to a URL) overrides them. */
+  --px-ink: #1f1f22; --px-paper: #ecebe6; --px-white: #ffffff;
+  --px-red: #ee2b2b; --px-blue: #1e60ff;
+  --px-blue-hover: #3b74ff; --px-blue-soft: #8db0ff; --px-blue-deep: #1650d8;
+  --px-tag: #ff8a80; --px-tag-deep: #b81b1b;
+  /* Ink steps (dark surfaces), lightest last; their lines and text */
+  --px-ink-1: #252528; --px-ink-2: #28282c; --px-ink-3: #2e2e32; --px-ink-4: #353539; --px-ink-5: #3e3e43;
+  --px-ink-line: #38383c; --px-ink-line-2: #48484d; --px-ink-text: #b6b6b1; --px-ink-faint: #9a9a96;
+  /* Paper steps (light surfaces), cool off-whites, darkest last; their lines and text */
+  --px-paper-1: #faf9fc; --px-paper-2: #f0f0f3; --px-paper-3: #efeef3; --px-paper-4: #e6e5ec;
+  --px-paper-line: #dddce3; --px-paper-line-2: #c4c3cc; --px-paper-text: #434347; --px-paper-faint: #5e5e62;
+  /* Display (headings, the wordmark), body (landing page), UI (dashboard, site pages), mono */
+  --px-font-display: 'Archivo'; --px-font-body: 'Roboto'; --px-font-ui: 'Inter'; --px-font-mono: 'JetBrains Mono';
+  --px-stereo: 10px;
+
+  /* Dark: the landing page's palette, its soft ink and paper, with charcoal
+     panels a step lighter each */
+  --bg-primary: var(--px-ink);
+  --bg-secondary: var(--px-ink-1);
+  --bg-panel: var(--px-ink-2);
+  --bg-card: var(--px-ink-3);
+  --bg-hover: var(--px-ink-4);
+  --bg-active: var(--px-ink-5);
+  --border: var(--px-ink-line);
+  --border-light: var(--px-ink-line-2);
+  --text-primary: var(--px-paper);
+  --text-secondary: var(--px-ink-text);
+  --text-muted: var(--px-ink-faint);
   /* The highlight colors are the dashboard's: Parallax blue, and its wash */
-  --accent: #1e60ff;
-  --accent-hover: #3b74ff;
-  --accent-light: #8db0ff;
-  --accent-wash: rgba(30, 96, 255, 0.16);
+  --accent: var(--px-blue);
+  --accent-hover: var(--px-blue-hover);
+  --accent-light: var(--px-blue-soft);
+  --accent-wash: color-mix(in srgb, var(--px-blue) 16%, transparent);
   --danger: #ef4444;
   --danger-hover: #dc2626;
   --success: #22c55e;
@@ -49,10 +68,10 @@
   --text-primary: #1e2033;
   --text-secondary: #4a5068;
   --text-muted: #8892a8;
-  --accent: #1e60ff;
-  --accent-hover: #1650d8;
-  --accent-light: #1650d8;
-  --accent-wash: rgba(30, 96, 255, 0.12);
+  --accent: var(--px-blue);
+  --accent-hover: var(--px-blue-deep);
+  --accent-light: var(--px-blue-deep);
+  --accent-wash: color-mix(in srgb, var(--px-blue) 12%, transparent);
   --danger: #ef4444;
   --danger-hover: #dc2626;
   --success: #16a34a;
@@ -118,7 +137,7 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 /* The wordmark (components/ParallaxMark.jsx Wordmark): the mark as the P of
    "Parallax", a capital's height (0.69em of Archivo) on the baseline, then
    "arallax". Its size is the font size. */
-.px-wordmark { display: inline-flex; align-items: baseline; white-space: nowrap; font-family: 'Archivo', 'Inter', sans-serif; font-weight: 800; line-height: 1; letter-spacing: -0.035em; }
+.px-wordmark { display: inline-flex; align-items: baseline; white-space: nowrap; font-family: var(--px-font-display), var(--px-font-ui), sans-serif; font-weight: 800; line-height: 1; letter-spacing: -0.035em; }
 .px-wordmark-p { display: block; flex: none; width: 0.69em; height: 0.69em; margin-right: 0.05em; }
 .deck-browser-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; }
 .deck-browser-bar h2 { margin: 0; }
@@ -171,28 +190,28 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
    the app's tokens, so the editor keeps the app's, and the dialogs it opens
    (inside .home-page) take them too. The admin page (.admin-page) shares them. */
 .home-page, .admin-page, .signin-page {
-  /* The landing page's soft ink (#1f1f22) and paper (#ecebe6), not black and white */
-  --bg-primary: #1f1f22; --bg-secondary: #252528; --bg-panel: #28282c; --bg-card: #2e2e32;
-  --bg-hover: #353539; --bg-active: #3e3e43; --border: rgba(236, 235, 230, 0.16); --border-light: rgba(236, 235, 230, 0.45);
-  --text-primary: #ecebe6; --text-secondary: #b6b6b1; --text-muted: #9a9a96;
-  --accent: #1e60ff; --accent-hover: #3b74ff; --accent-light: #8db0ff; --accent-wash: rgba(30, 96, 255, 0.16);
-  --hp-red: #ee2b2b; --hp-blue: #1e60ff; --hp-tag: #ff8a80; --hp-edge: rgba(236, 235, 230, 0.45);
-  --hp-stereo: 10px;
+  /* The landing page's soft ink and paper, not black and white */
+  --bg-primary: var(--px-ink); --bg-secondary: var(--px-ink-1); --bg-panel: var(--px-ink-2); --bg-card: var(--px-ink-3);
+  --bg-hover: var(--px-ink-4); --bg-active: var(--px-ink-5); --border: color-mix(in srgb, var(--px-paper) 16%, transparent); --border-light: color-mix(in srgb, var(--px-paper) 45%, transparent);
+  --text-primary: var(--px-paper); --text-secondary: var(--px-ink-text); --text-muted: var(--px-ink-faint);
+  --accent: var(--px-blue); --accent-hover: var(--px-blue-hover); --accent-light: var(--px-blue-soft); --accent-wash: color-mix(in srgb, var(--px-blue) 16%, transparent);
+  --hp-red: var(--px-red); --hp-blue: var(--px-blue); --hp-tag: var(--px-tag); --hp-edge: color-mix(in srgb, var(--px-paper) 45%, transparent);
+  --hp-stereo: var(--px-stereo);
   --hp-shadow: calc(-1 * var(--hp-stereo)) 0 0 var(--hp-red), var(--hp-stereo) 0 0 var(--hp-blue);
   --hp-small-shadow: calc(-0.5 * var(--hp-stereo)) 0 0 var(--hp-red), calc(0.5 * var(--hp-stereo)) 0 0 var(--hp-blue);
-  --hp-display: 'Archivo', 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  --hp-display: var(--px-font-display), var(--px-font-ui), -apple-system, 'Segoe UI', sans-serif;
   color-scheme: dark;
   color: var(--text-primary);
-  font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--px-font-ui), -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 [data-theme="light"] .home-page, [data-theme="light"] .admin-page, [data-theme="light"] .signin-page {
   /* A white page with cool off-white (#faf9fc) panels and cards */
-  --bg-primary: #ffffff; --bg-secondary: #faf9fc; --bg-panel: #faf9fc; --bg-card: #faf9fc;
-  --bg-hover: #efeef3; --bg-active: #e6e5ec; --border: #dddce3; --border-light: #c4c3cc;
-  --text-primary: #1f1f22; --text-secondary: #434347; --text-muted: #5e5e62;
-  --accent-hover: #1650d8; --accent-light: #1650d8; --accent-wash: rgba(30, 96, 255, 0.12);
-  --hp-tag: #b81b1b; --hp-edge: #1f1f22;
+  --bg-primary: var(--px-white); --bg-secondary: var(--px-paper-1); --bg-panel: var(--px-paper-1); --bg-card: var(--px-paper-1);
+  --bg-hover: var(--px-paper-3); --bg-active: var(--px-paper-4); --border: var(--px-paper-line); --border-light: var(--px-paper-line-2);
+  --text-primary: var(--px-ink); --text-secondary: var(--px-paper-text); --text-muted: var(--px-paper-faint);
+  --accent-hover: var(--px-blue-deep); --accent-light: var(--px-blue-deep); --accent-wash: color-mix(in srgb, var(--px-blue) 12%, transparent);
+  --hp-tag: var(--px-tag-deep); --hp-edge: var(--px-ink);
   color-scheme: light;
 }
 .home-page :focus-visible, .admin-page :focus-visible, .signin-page :focus-visible { outline: 3px solid var(--hp-blue); outline-offset: 2px; }
@@ -207,7 +226,7 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 .home-page .home-logo svg { display: block; flex: none; }
 .home-page .home-logo span { color: inherit; }
 .home-page .home-logo .px-wordmark { font-size: 26px; font-family: var(--hp-display); }
-.home-page .home-logo .beta-badge { margin: 0; padding: 3px 6px; vertical-align: baseline; font: 700 10.5px/1.2 'Inter', sans-serif; letter-spacing: 0.1em; color: var(--bg-primary); background: var(--text-primary); border: 0; border-radius: 0; }
+.home-page .home-logo .beta-badge { margin: 0; padding: 3px 6px; vertical-align: baseline; font: 700 10.5px/1.2 var(--px-font-ui), sans-serif; letter-spacing: 0.1em; color: var(--bg-primary); background: var(--text-primary); border: 0; border-radius: 0; }
 .home-link { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; font-size: 12px; font-weight: 500; color: var(--text-secondary); text-decoration: none; border: 1px solid var(--border); transition: color 0.15s, border-color 0.15s; }
 .home-link:hover { color: var(--text-primary); border-color: var(--text-primary); }
 /* Buttons: hovered, the two eyes' copies of the main one move apart */
@@ -297,11 +316,11 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 .admin-header-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 12px; color: var(--text-muted); }
 .admin-header-tools .btn { padding: 7px 12px; white-space: nowrap; text-decoration: none; }
 .admin-intro { display: grid; gap: 10px; padding-top: clamp(28px, 4vw, 48px); }
-.admin-eyebrow { display: flex; align-items: center; gap: 14px; font: 600 12px/1.4 'Inter', sans-serif; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); }
+.admin-eyebrow { display: flex; align-items: center; gap: 14px; font: 600 12px/1.4 var(--px-font-ui), sans-serif; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); }
 .admin-eyebrow::before { content: ''; flex: none; width: 32px; height: 10px; background: linear-gradient(90deg, var(--hp-red) 0 7px, var(--text-primary) 7px 25px, var(--hp-blue) 25px); }
 .admin-intro h1 { margin: 0; font: 600 clamp(38px, 5vw, 64px)/1 var(--hp-display); letter-spacing: -0.025em; color: var(--text-primary); }
 .admin-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: thin; }
-.admin-tab { position: relative; flex: none; padding: 10px 14px 12px; font: 600 14px/1.2 'Inter', sans-serif; color: var(--text-muted); white-space: nowrap; background: none; border: 0; cursor: pointer; transition: color 0.15s; }
+.admin-tab { position: relative; flex: none; padding: 10px 14px 12px; font: 600 14px/1.2 var(--px-font-ui), sans-serif; color: var(--text-muted); white-space: nowrap; background: none; border: 0; cursor: pointer; transition: color 0.15s; }
 .admin-tab:hover { color: var(--text-primary); }
 .admin-tab[aria-selected="true"] { color: var(--text-primary); }
 .admin-tab[aria-selected="true"]::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 0; height: 3px; background: var(--text-primary); box-shadow: var(--hp-small-shadow); }
@@ -935,20 +954,20 @@ sup[data-cite] { font-weight: 700; }
    Templates tab, a page of its own, follows the theme. */
 .landing-page {
   /* The app's tokens, for the docs that open in place of the page */
-  --bg-primary: #1f1f22; --bg-secondary: #252528; --bg-panel: #29292c; --bg-card: #2e2e32;
-  --bg-hover: #353539; --bg-active: #3e3e43; --border: #38383c; --border-light: #48484d;
-  --text-primary: #ecebe6; --text-secondary: #b6b6b1; --text-muted: #9a9a96;
-  --accent: #1e60ff; --accent-light: #8db0ff;
+  --bg-primary: var(--px-ink); --bg-secondary: var(--px-ink-1); --bg-panel: var(--px-ink-2); --bg-card: var(--px-ink-3);
+  --bg-hover: var(--px-ink-4); --bg-active: var(--px-ink-5); --border: var(--px-ink-line); --border-light: var(--px-ink-line-2);
+  --text-primary: var(--px-paper); --text-secondary: var(--px-ink-text); --text-muted: var(--px-ink-faint);
+  --accent: var(--px-blue); --accent-light: var(--px-blue-soft);
   /* The palette, and how far apart the two eyes see. Ink and paper are a
      soft charcoal and a warm gray-white (13.8:1), not black and white. */
-  --lp-ink: #1f1f22; --lp-paper: #ecebe6; --lp-red: #ee2b2b; --lp-blue: #1e60ff;
-  --lp-stereo: 10px;
+  --lp-ink: var(--px-ink); --lp-paper: var(--px-paper); --lp-red: var(--px-red); --lp-blue: var(--px-blue);
+  --lp-stereo: var(--px-stereo);
   --lp-frame-shadow: calc(-1 * var(--lp-stereo)) 0 0 var(--lp-red), var(--lp-stereo) 0 0 var(--lp-blue);
   --lp-small-shadow: calc(-0.5 * var(--lp-stereo)) 0 0 var(--lp-red), calc(0.5 * var(--lp-stereo)) 0 0 var(--lp-blue);
   --lp-fringe: calc(-0.3 * var(--lp-stereo)) 0 var(--lp-red), calc(0.3 * var(--lp-stereo)) 0 var(--lp-blue);
-  --lp-display: 'Archivo', 'Roboto', -apple-system, 'Segoe UI', sans-serif;
-  --lp-sans: 'Roboto', -apple-system, 'Segoe UI', sans-serif;
-  --lp-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --lp-display: var(--px-font-display), var(--px-font-body), -apple-system, 'Segoe UI', sans-serif;
+  --lp-sans: var(--px-font-body), -apple-system, 'Segoe UI', sans-serif;
+  --lp-mono: var(--px-font-mono), ui-monospace, Menlo, monospace;
   height: 100%; display: flex; flex-direction: column;
   background: var(--lp-bg); color: var(--lp-text);
   font-family: var(--lp-sans); font-size: 16px; line-height: 1.6;
@@ -957,34 +976,34 @@ sup[data-cite] { font-weight: 700; }
 /* Ink: the page, and the panels that stay dark */
 .landing-page, .landing-page .lp-feature, .landing-page .lp-practice, .landing-page .lp-stepdemo, .landing-page .lp-plan.lead, .landing-page .lp-install-panel, .landing-page .lp-agent-solo,
 .landing-page .lp-steps > button.on, .landing-page .lp-show-tabs [aria-selected="true"] {
-  --lp-bg: var(--lp-ink); --lp-raise: #28282c; --lp-card: #2e2e32;
-  --lp-line: rgba(236, 235, 230, 0.16); --lp-edge: rgba(236, 235, 230, 0.45);
-  --lp-text: #b6b6b1; --lp-strong: var(--lp-paper); --lp-faint: #9a9a96;
+  --lp-bg: var(--lp-ink); --lp-raise: var(--px-ink-2); --lp-card: var(--px-ink-3);
+  --lp-line: color-mix(in srgb, var(--px-paper) 16%, transparent); --lp-edge: color-mix(in srgb, var(--px-paper) 45%, transparent);
+  --lp-text: var(--px-ink-text); --lp-strong: var(--lp-paper); --lp-faint: var(--px-ink-faint);
   /* Labels; links; "partly" in the comparison; ahead of plan; over it */
-  --lp-tag: #ff8a80; --lp-link: #8db0ff; --lp-partly: #8db0ff; --lp-ok: #8db0ff; --lp-warn: #ff8a80;
-  --lp-nav-bg: rgba(31, 31, 34, 0.92);
+  --lp-tag: var(--px-tag); --lp-link: var(--px-blue-soft); --lp-partly: var(--px-blue-soft); --lp-ok: var(--px-blue-soft); --lp-warn: var(--px-tag);
+  --lp-nav-bg: color-mix(in srgb, var(--px-ink) 92%, transparent);
   color-scheme: dark;
 }
 /* Paper: the light bands, and the whole page when light is chosen */
 [data-theme="light"] .landing-page, .landing-page .lp-light {
-  --lp-bg: #ffffff; --lp-raise: #faf9fc; --lp-card: #faf9fc;
-  --lp-line: #efeef3; --lp-edge: var(--lp-ink);
-  --lp-text: #434347; --lp-strong: var(--lp-ink); --lp-faint: #5e5e62;
-  --lp-tag: #b81b1b; --lp-link: #1650d8; --lp-partly: #1e60ff; --lp-ok: #1650d8; --lp-warn: #b81b1b;
-  --lp-nav-bg: rgba(255, 255, 255, 0.92);
+  --lp-bg: var(--px-white); --lp-raise: var(--px-paper-1); --lp-card: var(--px-paper-1);
+  --lp-line: var(--px-paper-3); --lp-edge: var(--lp-ink);
+  --lp-text: var(--px-paper-text); --lp-strong: var(--lp-ink); --lp-faint: var(--px-paper-faint);
+  --lp-tag: var(--px-tag-deep); --lp-link: var(--px-blue-deep); --lp-partly: var(--px-blue); --lp-ok: var(--px-blue-deep); --lp-warn: var(--px-tag-deep);
+  --lp-nav-bg: color-mix(in srgb, var(--px-white) 92%, transparent);
   color-scheme: light;
 }
-.landing-page .lp-light.alt { --lp-bg: #f0f0f3; --lp-raise: #ffffff; --lp-card: #ffffff; }
+.landing-page .lp-light.alt { --lp-bg: var(--px-paper-2); --lp-raise: var(--px-white); --lp-card: var(--px-white); }
 /* The Templates and Tutorials tabs are pages of their own, so they follow the theme: ink, or
    in light the alternate background, its cards white */
-[data-theme="light"] .landing-page .lp-templates, [data-theme="light"] .landing-page .lp-tutorials { --lp-bg: #faf9fc; --lp-raise: #ffffff; --lp-card: #ffffff; }
+[data-theme="light"] .landing-page .lp-templates, [data-theme="light"] .landing-page .lp-tutorials { --lp-bg: var(--px-paper-1); --lp-raise: var(--px-white); --lp-card: var(--px-white); }
 [data-theme="light"] .landing-page {
-  --bg-primary: #ecebe6; --bg-secondary: #f5f4f0; --bg-panel: #e6e5df; --bg-card: #f5f4f0;
+  --bg-primary: var(--px-paper); --bg-secondary: #f5f4f0; --bg-panel: #e6e5df; --bg-card: #f5f4f0;
   --bg-hover: #e2e1db; --bg-active: #d7d6cf; --border: #cfcec7; --border-light: #bcbbb4;
-  --text-primary: #1f1f22; --text-secondary: #434347; --text-muted: #5e5e62;
-  --accent: #1650d8; --accent-light: #1650d8;
+  --text-primary: var(--px-ink); --text-secondary: var(--px-paper-text); --text-muted: var(--px-paper-faint);
+  --accent: var(--px-blue-deep); --accent-light: var(--px-blue-deep);
 }
-@media (max-width: 600px) { .landing-page { --lp-stereo: 6px; } }
+@media (max-width: 600px) { .landing-page { --lp-stereo: calc(0.6 * var(--px-stereo)); } }
 .landing-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { .landing-scroll { scroll-behavior: auto; } .landing-page * { transition: none !important; } }
 .landing-page :focus-visible { outline: 3px solid var(--lp-blue); outline-offset: 3px; }
@@ -1439,7 +1458,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
    mark's three bars, blue square bullets */
 .lp-mini { position: absolute; inset: 0; padding: 6.5cqw 7cqw; display: grid; align-content: start; gap: 2.6cqw; background: #fafaf7; color: #2e2e31; font-family: Inter, Arial, sans-serif; }
 .lp-mini h4 { font: 800 4.6cqw/1.04 Archivo, Arial, sans-serif; letter-spacing: -0.03em; color: #0c0c0d; }
-.lp-mini h4::before { content: ""; display: block; width: 3.33cqw; height: 1.04cqw; margin-bottom: 1.46cqw; background: linear-gradient(90deg, #ee2b2b 0 22%, #0c0c0d 22% 78%, #1e60ff 78%); }
+.lp-mini h4::before { content: ""; display: block; width: 3.33cqw; height: 1.04cqw; margin-bottom: 1.46cqw; background: linear-gradient(90deg, var(--px-red) 0 22%, #0c0c0d 22% 78%, var(--px-blue) 78%); }
 .lp-mini ul { list-style: none; padding-left: 3.2cqw; display: grid; gap: 1.6cqw; font-size: 2.9cqw; line-height: 1.35; }
 .lp-mini li { position: relative; }
 .lp-mini li::before { content: ""; position: absolute; left: -0.9em; top: 0.48em; width: 0.32em; height: 0.32em; background: #1e60ff; }
@@ -1447,7 +1466,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-mini.refs li::before { content: none; }
 /* The Big Number: Archivo at its heaviest, in stereo, its unit in gray */
 .lp-mini.number { align-content: center; justify-items: center; gap: 1.8cqw; text-align: center; }
-.lp-mini.number h4 { font-size: 17cqw; line-height: 1; letter-spacing: -0.045em; text-shadow: -0.035em 0 #ee2b2b, 0.035em 0 #1e60ff; font-variant-numeric: lining-nums tabular-nums; }
+.lp-mini.number h4 { font-size: 17cqw; line-height: 1; letter-spacing: -0.045em; text-shadow: -0.035em 0 var(--px-red), 0.035em 0 var(--px-blue); font-variant-numeric: lining-nums tabular-nums; }
 .lp-mini.number h4::before { content: none; }
 .lp-mini.number h4 em { margin-left: 0.1em; font-size: 0.4em; font-style: normal; font-weight: 700; letter-spacing: -0.01em; color: #66666a; text-shadow: none; }
 .lp-mini.number p { max-width: 70%; font-size: 3.2cqw; line-height: 1.3; }
@@ -1457,7 +1476,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-mini.hero { display: block; padding: 0; }
 .lp-hs-text { position: absolute; left: 5cqw; top: 5.4cqw; width: 33cqw; }
 .lp-hs-field { display: flex; align-items: center; gap: 1.04cqw; font: 600 1.09cqw/1.3 Inter, Arial, sans-serif; letter-spacing: 0.177cqw; text-transform: uppercase; color: #0c0c0d; }
-.lp-hs-field::before { content: ""; flex: none; width: 2.71cqw; height: 0.83cqw; background: linear-gradient(90deg, #ee2b2b 0 23%, #0c0c0d 23% 77%, #1e60ff 77%); }
+.lp-hs-field::before { content: ""; flex: none; width: 2.71cqw; height: 0.83cqw; background: linear-gradient(90deg, var(--px-red) 0 23%, #0c0c0d 23% 77%, var(--px-blue) 77%); }
 .lp-mini.hero h4 { margin-top: 1.77cqw; font-size: 3.6cqw; line-height: 1.02; letter-spacing: -0.12cqw; }
 .lp-mini.hero h4::before { content: none; }
 .lp-hs-lede { margin-top: 1.77cqw; font-size: 1.35cqw; line-height: 1.45; color: #3d3d40; }
@@ -2027,7 +2046,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .signin-title { font-family: var(--hp-display); font-size: 36px; font-weight: 700; color: var(--text-primary); margin: 0; cursor: pointer; }
 .signin-message { color: var(--text-secondary); margin-top: 8px; font-size: 15px; }
 .signin-box { width: min(360px, 100%); display: flex; flex-direction: column; gap: 12px; padding: 28px 24px; background: var(--bg-card); border: 1px solid var(--hp-edge); box-shadow: var(--hp-small-shadow); }
-.signin-provider { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 11px 16px; font: 600 15px/1.2 'Inter', sans-serif; color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border-light); cursor: pointer; }
+.signin-provider { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 11px 16px; font: 600 15px/1.2 var(--px-font-ui), sans-serif; color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border-light); cursor: pointer; }
 .signin-provider:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--text-secondary); }
 .signin-provider:disabled { cursor: default; opacity: 0.7; }
 .signin-error { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--hp-tag); }
@@ -2039,12 +2058,12 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .signin-or { display: flex; align-items: center; gap: 10px; margin: 4px 0; color: var(--text-muted); font-size: 12px; }
 .signin-or::before, .signin-or::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 .signin-email { display: flex; flex-direction: column; gap: 10px; }
-.signin-input { width: 100%; padding: 11px 12px; font: 15px/1.2 'Inter', sans-serif; color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border-light); }
+.signin-input { width: 100%; padding: 11px 12px; font: 15px/1.2 var(--px-font-ui), sans-serif; color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border-light); }
 .signin-input:focus { outline: none; border-color: var(--accent); }
 
 /* The dashboard's account menu (components/AccountMenu.jsx) */
 .account-menu { position: relative; }
-.account-avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; overflow: hidden; border: none; cursor: pointer; background: var(--accent); color: #fff; font: 600 13px/1 'Inter', sans-serif; }
+.account-avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; overflow: hidden; border: none; cursor: pointer; background: var(--accent); color: #fff; font: 600 13px/1 var(--px-font-ui), sans-serif; }
 .account-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .account-menu .menu-dropdown { position: absolute; right: 0; top: calc(100% + 6px); min-width: 240px; }
 .account-menu-who { padding: 8px 10px 6px; font-size: 12px; color: var(--text-secondary); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 280px; }
