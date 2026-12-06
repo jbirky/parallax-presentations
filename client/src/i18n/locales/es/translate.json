@@ -38,6 +38,8 @@
   },
   "review": {
     "title": "Revisar la traducción al {lang}",
+    "howTo": "Cómo se usa",
+    "howToTitle": "Abre la guía para traducir una presentación",
     "close": "Cerrar",
     "filterStatus": "Estado",
     "filterSlide": "Diapositiva",
@@ -65,8 +67,7 @@
     "count": "{shown} de {total} textos",
     "browser": {
       "button": "Traducir con tu navegador",
-      "title": "Traduce los textos faltantes en esta computadora con el traductor integrado de tu navegador. Los resultados son borradores para revisar.",
-      "includeStale": "También los desactualizados",
+      "title": "Traduce en este ordenador los textos que faltan y los desactualizados con el traductor integrado de tu navegador. Los resultados son borradores para revisar.",
       "unavailable": "Tu navegador no tiene un traductor integrado (Chrome sí lo tiene), así que aquí no se ofrece “Traducir con tu navegador”.",
       "unsupported": "Tu navegador no puede traducir del {source} al {lang}.",
       "downloading": "Descargando el traductor al {lang}: {percent}%",
@@ -100,7 +101,7 @@
       "saved": "Clave guardada",
       "getKey": "Obtener una clave",
       "button": "Traducir con {name}",
-      "title": "Traduce los textos que faltan con {name}, con tu propia clave. Los resultados son borradores para revisar.",
+      "title": "Traduce los textos que faltan y los desactualizados con {name}, con tu propia clave. Los resultados son borradores para revisar.",
       "stopped": "Detenido: {reason}"
     },
     "claude": {

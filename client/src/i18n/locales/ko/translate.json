@@ -38,6 +38,8 @@
   },
   "review": {
     "title": "{lang} 번역 검토",
+    "howTo": "사용 방법",
+    "howToTitle": "프레젠테이션 번역 안내서를 엽니다",
     "close": "닫기",
     "filterStatus": "상태",
     "filterSlide": "슬라이드",
@@ -65,8 +67,7 @@
     "count": "{total}개 중 {shown}개",
     "browser": {
       "button": "브라우저로 번역",
-      "title": "이 컴퓨터에서 브라우저 내장 번역기로 없는 문구를 번역합니다. 결과는 검토할 초안입니다.",
-      "includeStale": "오래된 문구도 포함",
+      "title": "빠진 텍스트와 오래된 텍스트를 이 컴퓨터에서 브라우저에 내장된 번역기로 번역합니다. 결과는 검토할 초안입니다.",
       "unavailable": "브라우저에 내장 번역기가 없어(Chrome에는 있음) 여기서는 “브라우저로 번역”을 제공하지 않습니다.",
       "unsupported": "브라우저가 {source}에서 {lang}(으)로 번역할 수 없습니다.",
       "downloading": "{lang} 번역기 다운로드 중: {percent}%",
@@ -100,7 +101,7 @@
       "saved": "키 저장됨",
       "getKey": "키 받기",
       "button": "{name}(으)로 번역",
-      "title": "빠진 텍스트를 내 키로 {name}을(를) 사용해 번역합니다. 결과는 검토할 초안입니다.",
+      "title": "빠진 텍스트와 오래된 텍스트를 내 키로 {name}을(를) 사용해 번역합니다. 결과는 검토할 초안입니다.",
       "stopped": "중지됨: {reason}"
     },
     "claude": {

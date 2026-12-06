@@ -38,6 +38,8 @@
   },
   "review": {
     "title": "Übersetzung ins {lang} prüfen",
+    "howTo": "Anleitung",
+    "howToTitle": "Öffnet die Anleitung zum Übersetzen einer Präsentation",
     "close": "Schließen",
     "filterStatus": "Status",
     "filterSlide": "Folie",
@@ -65,8 +67,7 @@
     "count": "{shown} von {total} Texten",
     "browser": {
       "button": "Mit dem Browser übersetzen",
-      "title": "Übersetzt die fehlenden Texte auf diesem Computer mit dem eingebauten Übersetzer deines Browsers. Die Ergebnisse sind Entwürfe zum Prüfen.",
-      "includeStale": "Auch veraltete Texte",
+      "title": "Übersetzt fehlende und veraltete Texte auf diesem Computer mit dem integrierten Übersetzer Ihres Browsers. Die Ergebnisse sind Entwürfe zum Prüfen.",
       "unavailable": "Dein Browser hat keinen eingebauten Übersetzer (Chrome hat einen), daher wird „Mit dem Browser übersetzen“ hier nicht angeboten.",
       "unsupported": "Dein Browser kann nicht von {source} nach {lang} übersetzen.",
       "downloading": "Übersetzer für {lang} wird geladen: {percent} %",
@@ -100,7 +101,7 @@
       "saved": "Schlüssel gespeichert",
       "getKey": "Schlüssel holen",
       "button": "Mit {name} übersetzen",
-      "title": "Übersetzt die fehlenden Texte mit {name}, mit Ihrem eigenen Schlüssel. Die Ergebnisse sind Entwürfe zum Prüfen.",
+      "title": "Übersetzt fehlende und veraltete Texte mit {name}, mit Ihrem eigenen Schlüssel. Die Ergebnisse sind Entwürfe zum Prüfen.",
       "stopped": "Angehalten: {reason}"
     },
     "claude": {

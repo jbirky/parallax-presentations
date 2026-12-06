@@ -38,6 +38,8 @@
   },
   "review": {
     "title": "审阅{lang}翻译",
+    "howTo": "使用说明",
+    "howToTitle": "打开翻译演示文稿的指南",
     "close": "关闭",
     "filterStatus": "状态",
     "filterSlide": "幻灯片",
@@ -65,8 +67,7 @@
     "count": "{shown} / {total} 条文字",
     "browser": {
       "button": "用浏览器翻译",
-      "title": "在这台电脑上用浏览器内置的翻译器翻译缺失的文字。结果是待审阅的草稿。",
-      "includeStale": "也翻译已过时的文字",
+      "title": "在这台电脑上用浏览器内置的翻译器翻译缺少的和过时的文本。结果是待审阅的草稿。",
       "unavailable": "你的浏览器没有内置翻译器（Chrome 有），因此这里不提供“用浏览器翻译”。",
       "unsupported": "你的浏览器无法从{source}翻译成{lang}。",
       "downloading": "正在下载{lang}翻译器：{percent}%",
@@ -100,7 +101,7 @@
       "saved": "密钥已保存",
       "getKey": "获取密钥",
       "button": "用 {name} 翻译",
-      "title": "用你自己的密钥通过 {name} 翻译缺少的文本。结果是待审阅的草稿。",
+      "title": "用你自己的密钥通过 {name} 翻译缺少的和过时的文本。结果是待审阅的草稿。",
       "stopped": "已停止：{reason}"
     },
     "claude": {

@@ -38,6 +38,8 @@
   },
   "review": {
     "title": "De vertaling in het {lang} nakijken",
+    "howTo": "Hoe werkt het",
+    "howToTitle": "Opent de handleiding voor het vertalen van een presentatie",
     "close": "Sluiten",
     "filterStatus": "Status",
     "filterSlide": "Dia",
@@ -65,8 +67,7 @@
     "count": "{shown} van {total} teksten",
     "browser": {
       "button": "Vertalen met je browser",
-      "title": "Vertaalt de ontbrekende teksten op deze computer met de ingebouwde vertaler van je browser. De resultaten zijn concepten om na te kijken.",
-      "includeStale": "Ook verouderde teksten",
+      "title": "Vertaalt ontbrekende en verouderde teksten op deze computer met de ingebouwde vertaler van je browser. De resultaten zijn concepten om na te kijken.",
       "unavailable": "Je browser heeft geen ingebouwde vertaler (Chrome wel), dus „Vertalen met je browser” wordt hier niet aangeboden.",
       "unsupported": "Je browser kan niet vertalen van het {source} naar het {lang}.",
       "downloading": "Vertaler voor het {lang} downloaden: {percent}%",
@@ -100,7 +101,7 @@
       "saved": "Sleutel opgeslagen",
       "getKey": "Sleutel aanvragen",
       "button": "Vertalen met {name}",
-      "title": "Vertaalt de ontbrekende teksten met {name}, met je eigen sleutel. De resultaten zijn concepten om na te kijken.",
+      "title": "Vertaalt ontbrekende en verouderde teksten met {name}, met je eigen sleutel. De resultaten zijn concepten om na te kijken.",
       "stopped": "Gestopt: {reason}"
     },
     "claude": {

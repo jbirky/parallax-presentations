@@ -6,7 +6,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import TranslationReview from './TranslationReview'
+import TranslationReview, { askClaudeUrl } from './TranslationReview'
 import { textHash, translationSegments, translationStatus } from '../utils/translations'
 import { translateHtml } from '../utils/browserTranslate'
 
@@ -122,7 +122,7 @@ describe('translating with the browser', () => {
     expect(el.querySelector('.translator-note').textContent).toMatch(/no built-in translator/)
   })
 
-  it('translates missing texts as drafts with a mocked Translator, keeping math and tags, skipping little languages', async () => {
+  it('translates missing and out-of-date texts as drafts with a mocked Translator, keeping math and tags, skipping little languages', async () => {
     const translate = vi.fn(async text => `[${text}]`)
     const create = vi.fn(async ({ monitor }) => {
       const target = new EventTarget()
@@ -135,13 +135,14 @@ describe('translating with the browser', () => {
     expect(el.querySelector('.translator-note')).toBeNull()
     await act(async () => button('Translate with your browser').click())
     expect(create).toHaveBeenCalledWith(expect.objectContaining({ sourceLanguage: 'en', targetLanguage: 'es' }))
-    // Missing: title, notes, options and the chart's source (skipped)
+    // Missing and out of date: title, notes, the box, options and the chart's source (skipped)
     expect(status('title')).toMatchObject({ status: 'draft', translation: '[Stars]' })
     expect(status('notes')).toMatchObject({ status: 'draft', translation: '[Say hello]' })
     expect(status('options.1').translation).toBe('[Blue]')
     expect(status('source').status).toBe('missing')
-    expect(status('text').status).toBe('stale')
-    expect(el.querySelector('.translation-notice').textContent).toMatch(/Translated as drafts: 4\. Skipped.*1 texts in charts/)
+    expect(status('text')).toMatchObject({ status: 'draft', translation: '[Box]' })
+    expect(el.querySelector('.translation-notice').textContent).toMatch(/Translated as drafts: 5\. Skipped.*1 texts in charts/)
+    expect(el.textContent).not.toContain('Out-of-date texts too')
   })
 
   it('translates a text box’s text nodes only', async () => {
@@ -194,7 +195,7 @@ describe('translation services', () => {
     expect(button('Ask Claude to translate')).toBeUndefined()
   })
 
-  it('translates the missing texts with DeepL in one request, as drafts, skipping a chart’s source', async () => {
+  it('translates the missing and out-of-date texts with DeepL in one request, as drafts, skipping a chart’s source', async () => {
     const svc = services()
     await open(deck(), { services: svc, deckId: 'd1' })
     expect(button('Translate with Google')).toBeUndefined()
@@ -202,10 +203,10 @@ describe('translation services', () => {
     expect(svc.translate).toHaveBeenCalledTimes(1)
     const { provider, source, target, texts } = svc.translate.mock.calls[0][0]
     expect({ provider, source, target }).toEqual({ provider: 'deepl', source: 'en', target: 'es' })
-    expect(texts).toEqual(['Stars', 'Say hello', 'Red', 'Blue'])
+    expect(texts).toEqual(['Stars', 'Say hello', 'Box', 'Red', 'Blue'])
     expect(status('title')).toMatchObject({ status: 'draft', translation: 'ES Stars' })
     expect(status('notes')).toMatchObject({ status: 'draft', translation: 'ES Say hello' })
-    expect(el.querySelector('.translation-notice').textContent).toMatch(/Translated as drafts: 4\..*Skipped.*: 1 texts/)
+    expect(el.querySelector('.translation-notice').textContent).toMatch(/Translated as drafts: 5\..*Skipped.*: 1 texts/)
   })
 
   it('keeps what was translated when the service stops, and says why', async () => {
@@ -252,20 +253,21 @@ describe('translation services', () => {
     expect(deepl.querySelector('[role=alert]').textContent).toBe('DeepL refused the key.')
   })
 
-  it('offers Ask Claude only with an AI app connected, opening claude.ai with the request written', async () => {
-    const opened = vi.fn()
-    vi.stubGlobal('open', opened)
-    await open(deck(), { services: services(), deckId: 'd1' })
+  it('hides Ask Claude for now, even with an AI app connected, and does not ask whether one is', async () => {
+    const aiConnected = vi.fn(async () => true)
+    await open(deck(), { services: services({ aiConnected }), deckId: 'd1' })
     expect(button('Ask Claude to translate')).toBeUndefined()
-    act(() => root.unmount()); el.remove()
-    await open(deck(), { services: services({ aiConnected: vi.fn(async () => true) }), deckId: 'd1' })
-    await act(async () => button('Ask Claude to translate').click())
-    const url = new URL(opened.mock.calls[0][0])
+    expect(aiConnected).not.toHaveBeenCalled()
+    const url = new URL(askClaudeUrl('Translate “Stars”'))
     expect(url.origin + url.pathname).toBe('https://claude.ai/new')
-    const prompt = url.searchParams.get('q')
-    expect(prompt).toContain('“Stars” (id d1)')
-    expect(prompt).toContain('get_translatable for es')
-    expect(prompt).toContain('set_translations')
-    expect(el.querySelector('.translation-notice').textContent).toMatch(/Opened claude\.ai/)
+    expect(url.searchParams.get('q')).toBe('Translate “Stars”')
+  })
+
+  it('links How to use to the docs page on translating, in a new tab', async () => {
+    await open()
+    const link = el.querySelector('a.translation-howto')
+    expect(link.textContent.trim()).toBe('How to use')
+    expect(link.getAttribute('href')).toBe('/#docs/tutorials/translating')
+    expect(link.getAttribute('target')).toBe('_blank')
   })
 })

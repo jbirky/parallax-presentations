@@ -17,7 +17,7 @@
 // A panel at the editor's right, so the slide stays in view. `deck` is the
 // deck itself; `onChange` takes an updater of it.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { X, Check, Languages, Copy, ClipboardPaste, KeyRound, Sparkles } from 'lucide-react'
+import { X, Check, Languages, Copy, ClipboardPaste, KeyRound, Sparkles, HelpCircle } from 'lucide-react'
 import { useI18n } from '../i18n'
 import { cleanLang } from '../utils/deckLang'
 import { translationSegments, translationStatus, setTranslation, confirmTranslation, segmentRef } from '../utils/translations'
@@ -30,6 +30,13 @@ const PROVIDERS = [
   { id: 'deepl', name: 'DeepL', keyUrl: 'https://www.deepl.com/your-account/keys' },
   { id: 'google', name: 'Google', keyUrl: 'https://console.cloud.google.com/apis/credentials' },
 ]
+
+// "Ask Claude to translate" is hidden for now; the code stays for when it's
+// brought back
+export const ASK_CLAUDE_ENABLED = false
+
+// The docs page on translating a presentation, for "How to use"
+export const TRANSLATION_DOCS = '/#docs/tutorials/translating'
 
 // What "Ask Claude to translate" opens: a new claude.ai chat with the
 // request typed in
@@ -187,7 +194,6 @@ export default function TranslationReview({ deck, deckId, lang, onChange, onJump
   const [pasting, setPasting] = useState(false)
   const [pasteText, setPasteText] = useState('')
   const [copyFallback, setCopyFallback] = useState('')
-  const [includeStale, setIncludeStale] = useState(false)
   const [availability, setAvailability] = useState(hasBrowserTranslator() ? 'checking' : 'none')
   const [progress, setProgress] = useState(null)
   const stopRef = useRef(false)
@@ -200,7 +206,7 @@ export default function TranslationReview({ deck, deckId, lang, onChange, onJump
     if (!services) return
     let gone = false
     services.getConfig?.().then(k => { if (!gone && k) setKeys({ deepl: !!k.deepl, google: !!k.google }) }).catch(() => {})
-    services.aiConnected?.().then(on => { if (!gone) setAiConnected(!!on) }).catch(() => {})
+    if (ASK_CLAUDE_ENABLED) services.aiConnected?.().then(on => { if (!gone) setAiConnected(!!on) }).catch(() => {})
     return () => { gone = true }
   }, [services])
 
@@ -228,7 +234,8 @@ export default function TranslationReview({ deck, deckId, lang, onChange, onJump
   const confirmAllDrafts = () => onChange(prev => translationSegments(prev, lang).filter(s => s.status === 'draft').reduce((d, s) => confirmTranslation(d, segmentRef(s), lang), prev))
 
   // ── The browser's translator ──
-  const toTranslate = segs.filter(s => s.status === 'missing' || (includeStale && s.status === 'stale'))
+  // Missing and out of date: an out-of-date translation is replaced by a new draft
+  const toTranslate = segs.filter(s => s.status === 'missing' || s.status === 'stale')
   const translateInBrowser = async () => {
     if (!toTranslate.length) { setNotice({ text: t('translate.review.browser.nothing') }); return }
     stopRef.current = false
@@ -337,12 +344,14 @@ export default function TranslationReview({ deck, deckId, lang, onChange, onJump
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', borderBottom: '1px solid var(--border)' }}>
         <Languages size={16} aria-hidden />
         <h2 id="translation-review-title" style={{ margin: 0, fontSize: 15, flex: 1 }}>{t('translate.review.title', { lang: name(lang) })}</h2>
+        <a href={TRANSLATION_DOCS} target="_blank" rel="noopener noreferrer" className="translation-howto" title={t('translate.review.howToTitle')}
+          style={{ ...pill, textDecoration: 'none' }}><HelpCircle size={12} aria-hidden /> {t('translate.review.howTo')}</a>
         <span style={muted}>{t('translate.languages.counts', { current: counts.current, draft: counts.draft, stale: counts.stale, missing: counts.missing })}</span>
         <button type="button" className="btn btn-ghost" onClick={onClose} style={{ padding: 4 }} aria-label={t('translate.review.close')}><X size={16} /></button>
       </div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, padding: '8px 14px', borderBottom: '1px solid var(--border)' }}>
-        {aiConnected && deckId && (
+        {ASK_CLAUDE_ENABLED && aiConnected && deckId && (
           <button type="button" style={pill} onClick={askClaude} title={t('translate.review.claude.title')}>
             <Sparkles size={12} aria-hidden /> {t('translate.review.claude.button')}
           </button>
@@ -356,11 +365,6 @@ export default function TranslationReview({ deck, deckId, lang, onChange, onJump
           <button type="button" style={pill} disabled={!!progress || availability === 'checking'} onClick={translateInBrowser} title={t('translate.review.browser.title')}>
             <Languages size={12} aria-hidden /> {t('translate.review.browser.button')}
           </button>
-        )}
-        {(keys.deepl || keys.google || (availability !== 'none' && availability !== 'unavailable')) && (
-          <label style={{ ...muted, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-            <input type="checkbox" checked={includeStale} onChange={e => setIncludeStale(e.target.checked)} /> {t('translate.review.browser.includeStale')}
-          </label>
         )}
         <button type="button" style={pill} onClick={copyPack} title={t('translate.review.ai.copyTitle')}><Copy size={12} aria-hidden /> {t('translate.review.ai.copy')}</button>
         <button type="button" style={pill} aria-expanded={pasting} onClick={() => setPasting(v => !v)}><ClipboardPaste size={12} aria-hidden /> {t('translate.review.ai.paste')}</button>

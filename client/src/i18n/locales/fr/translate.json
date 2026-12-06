@@ -38,6 +38,8 @@
   },
   "review": {
     "title": "Relire la traduction en {lang}",
+    "howTo": "Mode d’emploi",
+    "howToTitle": "Ouvre le guide pour traduire une présentation",
     "close": "Fermer",
     "filterStatus": "État",
     "filterSlide": "Diapositive",
@@ -65,8 +67,7 @@
     "count": "{shown} sur {total} textes",
     "browser": {
       "button": "Traduire avec votre navigateur",
-      "title": "Traduit les textes manquants sur cet ordinateur avec le traducteur intégré de votre navigateur. Les résultats sont des brouillons à relire.",
-      "includeStale": "Aussi les textes obsolètes",
+      "title": "Traduit sur cet ordinateur les textes manquants et obsolètes avec le traducteur intégré de votre navigateur. Les résultats sont des brouillons à relire.",
       "unavailable": "Votre navigateur n’a pas de traducteur intégré (Chrome en a un) : « Traduire avec votre navigateur » n’est donc pas proposé ici.",
       "unsupported": "Votre navigateur ne sait pas traduire du {source} vers le {lang}.",
       "downloading": "Téléchargement du traducteur {lang} : {percent} %",
@@ -100,7 +101,7 @@
       "saved": "Clé enregistrée",
       "getKey": "Obtenir une clé",
       "button": "Traduire avec {name}",
-      "title": "Traduit les textes manquants avec {name}, avec votre propre clé. Les résultats sont des brouillons à relire.",
+      "title": "Traduit les textes manquants et obsolètes avec {name}, avec votre propre clé. Les résultats sont des brouillons à relire.",
       "stopped": "Arrêté : {reason}"
     },
     "claude": {

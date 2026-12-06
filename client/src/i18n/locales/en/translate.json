@@ -37,6 +37,8 @@
   },
   "review": {
     "title": "Review the {lang} translation",
+    "howTo": "How to use",
+    "howToTitle": "Open the guide to translating a presentation",
     "close": "Close",
     "filterStatus": "Status",
     "filterSlide": "Slide",
@@ -69,8 +71,7 @@
     "count": "{shown} of {total} texts",
     "browser": {
       "button": "Translate with your browser",
-      "title": "Translate the missing texts on this computer with your browser’s built-in translator. The results are drafts to review.",
-      "includeStale": "Out-of-date texts too",
+      "title": "Translate the missing and out-of-date texts on this computer with your browser’s built-in translator. The results are drafts to review.",
       "unavailable": "Your browser has no built-in translator (Chrome has one), so “Translate with your browser” isn’t offered here.",
       "unsupported": "Your browser can’t translate from {source} into {lang}.",
       "downloading": "Downloading the {lang} translator: {percent}%",
@@ -104,7 +105,7 @@
       "saved": "Key saved",
       "getKey": "Get a key",
       "button": "Translate with {name}",
-      "title": "Translate the missing texts with {name}, under your own key. The results are drafts to review.",
+      "title": "Translate the missing and out-of-date texts with {name}, under your own key. The results are drafts to review.",
       "stopped": "Stopped: {reason}"
     },
     "claude": {

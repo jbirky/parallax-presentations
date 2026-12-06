@@ -38,6 +38,8 @@
   },
   "review": {
     "title": "Revisar a tradução para {lang}",
+    "howTo": "Como usar",
+    "howToTitle": "Abre o guia para traduzir uma apresentação",
     "close": "Fechar",
     "filterStatus": "Status",
     "filterSlide": "Slide",
@@ -65,8 +67,7 @@
     "count": "{shown} de {total} textos",
     "browser": {
       "button": "Traduzir com seu navegador",
-      "title": "Traduz os textos que faltam neste computador com o tradutor integrado do seu navegador. Os resultados são rascunhos para revisar.",
-      "includeStale": "Também os desatualizados",
+      "title": "Traduz neste computador os textos que faltam e os desatualizados com o tradutor integrado do seu navegador. Os resultados são rascunhos para revisar.",
       "unavailable": "Seu navegador não tem um tradutor integrado (o Chrome tem), então “Traduzir com seu navegador” não é oferecido aqui.",
       "unsupported": "Seu navegador não consegue traduzir de {source} para {lang}.",
       "downloading": "Baixando o tradutor para {lang}: {percent}%",
@@ -100,7 +101,7 @@
       "saved": "Chave salva",
       "getKey": "Obter uma chave",
       "button": "Traduzir com {name}",
-      "title": "Traduz os textos que faltam com {name}, usando sua própria chave. Os resultados são rascunhos para revisar.",
+      "title": "Traduz os textos que faltam e os desatualizados com {name}, usando sua própria chave. Os resultados são rascunhos para revisar.",
       "stopped": "Interrompido: {reason}"
     },
     "claude": {
