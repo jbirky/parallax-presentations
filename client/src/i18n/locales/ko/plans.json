@@ -1,9 +1,9 @@
 {
   "_review": ["*"],
   "unlimited": "프레젠테이션 무제한",
-  "editable": {
-    "one": "편집 가능한 프레젠테이션 {count}개, 이전 항목은 읽기 전용",
-    "other": "편집 가능한 프레젠테이션 {count}개, 이전 항목은 읽기 전용"
+  "max": {
+    "one": "프레젠테이션 최대 {count}개",
+    "other": "프레젠테이션 최대 {count}개"
   },
   "storage": "저장 공간 {size}",
   "filesUpTo": "파일당 최대 {size}",

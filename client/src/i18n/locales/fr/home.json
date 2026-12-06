@@ -61,21 +61,14 @@
   },
   "limit": {
     "note": {
-      "one": "L’offre {plan} garde modifiable votre présentation la plus récente ({count}).",
-      "other": "L’offre {plan} garde modifiables vos {count} présentations les plus récentes."
+      "one": "L’offre {plan} comprend {count} présentation. Supprimez-en une pour en créer une autre.",
+      "other": "L’offre {plan} comprend {count} présentations. Supprimez-en une pour en créer une autre."
     },
     "locked": {
       "one": "{count} plus ancienne est en lecture seule : vous pouvez toujours l’ouvrir, la présenter, la partager et la copier.",
       "other": "{count} plus anciennes sont en lecture seule : vous pouvez toujours les ouvrir, les présenter, les partager et les copier."
     },
-    "newOne": "En créer une nouvelle passe la plus ancienne en lecture seule.",
-    "seePlans": "Voir les offres",
-    "confirm": {
-      "one": "L’offre {plan} garde modifiable votre présentation la plus récente ({count}). En créer une autre passe {which} en lecture seule : vous pourrez toujours l’ouvrir, la présenter, la partager et la copier.",
-      "other": "L’offre {plan} garde modifiables vos {count} présentations les plus récentes. En créer une autre passe {which} en lecture seule : vous pourrez toujours l’ouvrir, la présenter, la partager et la copier."
-    },
-    "quoted": "« {title} »",
-    "oldest": "votre plus ancienne présentation modifiable"
+    "seePlans": "Voir les offres"
   },
   "sidebar": {
     "label": "Présentations",

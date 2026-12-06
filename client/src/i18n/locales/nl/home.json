@@ -53,21 +53,14 @@
   },
   "limit": {
     "note": {
-      "one": "Met het {plan}-abonnement blijft je nieuwste presentatie ({count}) bewerkbaar.",
-      "other": "Met het {plan}-abonnement blijven je {count} nieuwste presentaties bewerkbaar."
+      "one": "Het {plan}-abonnement heeft ruimte voor {count} presentatie. Verwijder er een om een nieuwe te maken.",
+      "other": "Het {plan}-abonnement heeft ruimte voor {count} presentaties. Verwijder er een om een nieuwe te maken."
     },
     "locked": {
       "one": "{count} oudere presentatie is alleen-lezen: je kunt hem nog openen, presenteren, delen en kopiëren.",
       "other": "{count} oudere presentaties zijn alleen-lezen: je kunt ze nog openen, presenteren, delen en kopiëren."
     },
-    "newOne": "Een nieuwe maakt je oudste alleen-lezen.",
-    "seePlans": "Abonnementen bekijken",
-    "confirm": {
-      "one": "Met het {plan}-abonnement blijft je nieuwste presentatie ({count}) bewerkbaar. Als je er nog een maakt, wordt {which} alleen-lezen: je kunt hem nog openen, presenteren, delen en kopiëren.",
-      "other": "Met het {plan}-abonnement blijven je {count} nieuwste presentaties bewerkbaar. Als je er nog een maakt, wordt {which} alleen-lezen: je kunt hem nog openen, presenteren, delen en kopiëren."
-    },
-    "quoted": "“{title}”",
-    "oldest": "je oudste bewerkbare presentatie"
+    "seePlans": "Abonnementen bekijken"
   },
   "sidebar": {
     "label": "Presentaties",

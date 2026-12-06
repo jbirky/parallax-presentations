@@ -3,9 +3,9 @@
     "*"
   ],
   "unlimited": "Presentaciones ilimitadas",
-  "editable": {
-    "one": "{count} presentación editable, las anteriores de solo lectura",
-    "other": "{count} presentaciones editables, las anteriores de solo lectura"
+  "max": {
+    "one": "Hasta {count} presentación",
+    "other": "Hasta {count} presentaciones"
   },
   "storage": "{size} de almacenamiento",
   "filesUpTo": "Archivos de hasta {size} cada uno",

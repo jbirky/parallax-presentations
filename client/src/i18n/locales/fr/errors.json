@@ -15,6 +15,10 @@
   "template_limit": "Vous pouvez garder jusqu’à {limit} modèles. Supprimez-en un pour en enregistrer un autre.",
   "version_limit": "Une présentation peut garder jusqu’à {limit} versions enregistrées. Supprimez-en une dans l’historique des versions pour en enregistrer une autre.",
   "guest_presentation_limit": "Le mode invité est limité à une présentation.",
+  "presentation_limit": {
+    "one": "L’offre {plan} comprend {count} présentation. Supprimez-en une pour en créer une autre.",
+    "other": "L’offre {plan} comprend {count} présentations. Supprimez-en une pour en créer une autre."
+  },
   "guest_expired": "Cette session invité est terminée.",
   "guest_forbidden": "Créez un compte gratuit pour utiliser cette fonction.",
   "view_only": "Vous pouvez voir cette présentation, mais pas la modifier.",

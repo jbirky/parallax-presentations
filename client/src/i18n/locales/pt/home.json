@@ -61,21 +61,14 @@
   },
   "limit": {
     "note": {
-      "one": "O plano {plan} mantém editável {count} apresentação, a mais recente.",
-      "other": "O plano {plan} mantém editáveis as suas {count} apresentações mais recentes."
+      "one": "O plano {plan} inclui {count} apresentação. Exclua uma para criar outra.",
+      "other": "O plano {plan} inclui {count} apresentações. Exclua uma para criar outra."
     },
     "locked": {
       "one": "{count} mais antiga é só leitura: você ainda pode abri-la, apresentá-la, compartilhá-la e copiá-la.",
       "other": "{count} mais antigas são só leitura: você ainda pode abri-las, apresentá-las, compartilhá-las e copiá-las."
     },
-    "newOne": "Uma nova torna a mais antiga só leitura.",
-    "seePlans": "Ver planos",
-    "confirm": {
-      "one": "O plano {plan} mantém editável {count} apresentação, a mais recente. Criar outra torna {which} só leitura: você ainda pode abri-la, apresentá-la, compartilhá-la e copiá-la.",
-      "other": "O plano {plan} mantém editáveis as suas {count} apresentações mais recentes. Criar outra torna {which} só leitura: você ainda pode abri-la, apresentá-la, compartilhá-la e copiá-la."
-    },
-    "quoted": "“{title}”",
-    "oldest": "a sua apresentação editável mais antiga"
+    "seePlans": "Ver planos"
   },
   "sidebar": {
     "label": "Apresentações",

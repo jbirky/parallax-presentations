@@ -236,7 +236,7 @@ function createAccountRoute({ storage, tools, deckTools, origin, createDeck, plu
               [account.userId])
             if (count >= limit) {
               const plan = planFor(account.userPlan)
-              return failure(`The person has ${plural(count, 'presentation')}, and the ${plan.name} plan keeps the ${limit} newest editable: a new one would make the oldest read-only. Ask them to delete one or upgrade first, or work in one of their presentations (list_decks).`)
+              return failure(`The person has ${plural(count, 'presentation')}, and the ${plan.name} plan holds ${limit}. Ask them to delete one or upgrade first, or work in one of their presentations (list_decks).`)
             }
           }
           const created = await createDeck({ userId: account.userId, userPlan: account.userPlan, title: title.trim(), theme, template })

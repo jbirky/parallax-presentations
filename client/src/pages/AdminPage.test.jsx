@@ -198,7 +198,7 @@ describe('plan editor', () => {
   it('warns about what a save does to accounts on the plan', () => {
     expect(planEditEffects(free, { ...free, storageBytes: 50 * MB, maxPresentations: 2 }, 1)).toEqual([
       'Accounts on it storing more than 50 MB can’t upload until they free space.',
-      'Accounts on it with more than 2 presentations can edit only their 2 newest; older ones become read-only.',
+      'Accounts on it with more than 2 presentations can’t make more, and can edit only their 2 newest; older ones become read-only.',
     ])
     expect(planEditEffects(pro, { ...pro, stripePriceId: 'price_new123' }, 0)[0]).toContain('Existing subscribers stay on the old price')
     expect(planEditEffects(free, { ...free, name: 'Starter' }, 9)).toEqual([])

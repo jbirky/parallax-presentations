@@ -15,6 +15,10 @@
   "template_limit": "最多可保存 {limit} 个模板。删除一个后才能保存新的。",
   "version_limit": "每个演示文稿最多可保存 {limit} 个版本。请在“版本历史”中删除一个后再保存。",
   "guest_presentation_limit": "访客模式仅限一个演示文稿。",
+  "presentation_limit": {
+    "one": "{plan} 方案最多可保留 {count} 份演示文稿。删除一份后才能新建。",
+    "other": "{plan} 方案最多可保留 {count} 份演示文稿。删除一份后才能新建。"
+  },
   "guest_expired": "此访客会话已结束。",
   "guest_forbidden": "创建免费账户即可使用此功能。",
   "view_only": "你可以查看此演示文稿，但不能修改。",

@@ -15,6 +15,10 @@
   "template_limit": "Du kannst bis zu {limit} Vorlagen behalten. Lösche eine, um eine neue zu speichern.",
   "version_limit": "Eine Präsentation kann bis zu {limit} gespeicherte Versionen behalten. Lösche eine im Versionsverlauf, um eine neue zu speichern.",
   "guest_presentation_limit": "Der Gastmodus ist auf eine Präsentation begrenzt.",
+  "presentation_limit": {
+    "one": "Der Tarif {plan} umfasst {count} Präsentation. Lösche eine, um eine neue zu erstellen.",
+    "other": "Der Tarif {plan} umfasst {count} Präsentationen. Lösche eine, um eine neue zu erstellen."
+  },
   "guest_expired": "Diese Gastsitzung ist beendet.",
   "guest_forbidden": "Erstelle ein kostenloses Konto, um diese Funktion zu nutzen.",
   "view_only": "Du kannst diese Präsentation ansehen, aber nicht ändern.",

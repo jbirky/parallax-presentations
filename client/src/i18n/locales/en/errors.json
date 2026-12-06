@@ -12,6 +12,10 @@
   "template_limit": "You can keep up to {limit} templates. Delete one to save another.",
   "version_limit": "A presentation can keep up to {limit} saved versions. Delete one in History to save another.",
   "guest_presentation_limit": "Guest mode is limited to one presentation.",
+  "presentation_limit": {
+    "one": "The {plan} plan holds {count} presentation. Delete one to make another.",
+    "other": "The {plan} plan holds {count} presentations. Delete one to make another."
+  },
   "guest_expired": "This guest session has ended.",
   "guest_forbidden": "Create a free account to use this feature.",
   "view_only": "You can view this presentation but not change it.",

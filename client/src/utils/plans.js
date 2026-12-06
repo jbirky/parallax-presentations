@@ -4,8 +4,8 @@
 import { tActive, intlLocale } from '../i18n'
 
 // Wording for a plan's limits, as the server gives them: maxPresentations is
-// how many of their own presentations someone can edit (their newest; older
-// ones are read-only), null for no limit; maxFileBytes null for no limit
+// how many of their own presentations someone can have, null for no limit;
+// maxFileBytes null for no limit
 // beyond the server's own.
 
 export function formatSize(bytes) {
@@ -14,14 +14,14 @@ export function formatSize(bytes) {
   return `${Math.round(bytes / (1024 * 1024))} MB`
 }
 
-// One line per limit, e.g. ['3 editable presentations, older ones read-only', '100 MB storage']
+// One line per limit, e.g. ['Up to 5 presentations', '250 MB storage']
 export function planSummary(limits) {
   if (!limits) return []
   const { maxPresentations, storageBytes, maxFileBytes } = limits
   const lines = [
     maxPresentations == null
       ? tActive('plans.unlimited')
-      : tActive('plans.editable', { count: maxPresentations }),
+      : tActive('plans.max', { count: maxPresentations }),
     tActive('plans.storage', { size: formatSize(storageBytes) }),
   ]
   if (maxFileBytes) lines.push(tActive('plans.filesUpTo', { size: formatSize(maxFileBytes) }))

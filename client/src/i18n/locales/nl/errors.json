@@ -13,6 +13,10 @@
   "template_limit": "Je kunt maximaal {limit} sjablonen bewaren. Verwijder er een om een nieuwe op te slaan.",
   "version_limit": "Een presentatie kan maximaal {limit} opgeslagen versies bewaren. Verwijder er een in Geschiedenis om een nieuwe op te slaan.",
   "guest_presentation_limit": "De gastmodus is beperkt tot één presentatie.",
+  "presentation_limit": {
+    "one": "Het {plan}-abonnement heeft ruimte voor {count} presentatie. Verwijder er een om een nieuwe te maken.",
+    "other": "Het {plan}-abonnement heeft ruimte voor {count} presentaties. Verwijder er een om een nieuwe te maken."
+  },
   "guest_expired": "Deze gastsessie is beëindigd.",
   "guest_forbidden": "Maak een gratis account aan om deze functie te gebruiken.",
   "view_only": "Je kunt deze presentatie bekijken, maar niet wijzigen.",

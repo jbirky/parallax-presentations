@@ -3,9 +3,9 @@
     "*"
   ],
   "unlimited": "Unbegrenzt viele Präsentationen",
-  "editable": {
-    "one": "{count} bearbeitbare Präsentation, ältere nur lesbar",
-    "other": "{count} bearbeitbare Präsentationen, ältere nur lesbar"
+  "max": {
+    "one": "Bis zu {count} Präsentation",
+    "other": "Bis zu {count} Präsentationen"
   },
   "storage": "{size} Speicherplatz",
   "filesUpTo": "Dateien bis {size} pro Datei",

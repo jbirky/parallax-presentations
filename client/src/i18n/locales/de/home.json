@@ -61,21 +61,14 @@
   },
   "limit": {
     "note": {
-      "one": "Im {plan}-Tarif bleibt deine neueste Präsentation ({count}) bearbeitbar.",
-      "other": "Im {plan}-Tarif bleiben deine {count} neuesten Präsentationen bearbeitbar."
+      "one": "Der Tarif {plan} umfasst {count} Präsentation. Lösche eine, um eine neue zu erstellen.",
+      "other": "Der Tarif {plan} umfasst {count} Präsentationen. Lösche eine, um eine neue zu erstellen."
     },
     "locked": {
       "one": "{count} ältere ist nur lesbar: Du kannst sie weiterhin öffnen, präsentieren, teilen und kopieren.",
       "other": "{count} ältere sind nur lesbar: Du kannst sie weiterhin öffnen, präsentieren, teilen und kopieren."
     },
-    "newOne": "Eine neue macht deine älteste nur lesbar.",
-    "seePlans": "Tarife ansehen",
-    "confirm": {
-      "one": "Im {plan}-Tarif bleibt deine neueste Präsentation ({count}) bearbeitbar. Eine weitere macht {which} nur lesbar: Du kannst sie weiterhin öffnen, präsentieren, teilen und kopieren.",
-      "other": "Im {plan}-Tarif bleiben deine {count} neuesten Präsentationen bearbeitbar. Eine weitere macht {which} nur lesbar: Du kannst sie weiterhin öffnen, präsentieren, teilen und kopieren."
-    },
-    "quoted": "„{title}“",
-    "oldest": "deine älteste bearbeitbare Präsentation"
+    "seePlans": "Tarife ansehen"
   },
   "sidebar": {
     "label": "Präsentationen",

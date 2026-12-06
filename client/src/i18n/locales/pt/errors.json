@@ -15,6 +15,10 @@
   "template_limit": "Você pode manter até {limit} modelos. Exclua um para salvar outro.",
   "version_limit": "Uma apresentação pode manter até {limit} versões salvas. Exclua uma no Histórico de versões para salvar outra.",
   "guest_presentation_limit": "O modo convidado é limitado a uma apresentação.",
+  "presentation_limit": {
+    "one": "O plano {plan} inclui {count} apresentação. Exclua uma para criar outra.",
+    "other": "O plano {plan} inclui {count} apresentações. Exclua uma para criar outra."
+  },
   "guest_expired": "Esta sessão de convidado terminou.",
   "guest_forbidden": "Crie uma conta gratuita para usar este recurso.",
   "view_only": "Você pode ver esta apresentação, mas não alterá-la.",

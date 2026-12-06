@@ -52,21 +52,14 @@
   },
   "limit": {
     "note": {
-      "one": "The {plan} plan keeps your {count} newest presentation editable.",
-      "other": "The {plan} plan keeps your {count} newest presentations editable."
+      "one": "The {plan} plan holds {count} presentation. Delete one to make another.",
+      "other": "The {plan} plan holds {count} presentations. Delete one to make another."
     },
     "locked": {
       "one": "{count} older one is read-only: you can still open, present, share and copy it.",
       "other": "{count} older ones are read-only: you can still open, present, share and copy them."
     },
-    "newOne": "A new one makes your oldest read-only.",
-    "seePlans": "See plans",
-    "confirm": {
-      "one": "The {plan} plan keeps your {count} newest presentation editable. Making another makes {which} read-only: you can still open, present, share and copy it.",
-      "other": "The {plan} plan keeps your {count} newest presentations editable. Making another makes {which} read-only: you can still open, present, share and copy it."
-    },
-    "quoted": "“{title}”",
-    "oldest": "your oldest editable presentation"
+    "seePlans": "See plans"
   },
   "sidebar": {
     "label": "Presentations",

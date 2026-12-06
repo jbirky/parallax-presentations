@@ -15,6 +15,10 @@
   "template_limit": "Puedes guardar hasta {limit} plantillas. Elimina una para guardar otra.",
   "version_limit": "Una presentación puede guardar hasta {limit} versiones. Elimina una en el historial de versiones para guardar otra.",
   "guest_presentation_limit": "El modo invitado se limita a una presentación.",
+  "presentation_limit": {
+    "one": "El plan {plan} incluye {count} presentación. Elimina una para crear otra.",
+    "other": "El plan {plan} incluye {count} presentaciones. Elimina una para crear otra."
+  },
   "guest_expired": "Esta sesión de invitado ha terminado.",
   "guest_forbidden": "Crea una cuenta gratuita para usar esta función.",
   "view_only": "Puedes ver esta presentación, pero no cambiarla.",

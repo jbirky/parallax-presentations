@@ -193,22 +193,18 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
     try { window.localStorage.setItem('parallax.deckView', next) } catch {}
   }
 
-  // At their plan's limit, a new presentation of their own makes their oldest
-  // editable one read-only (the server's services/deck-locks.js)
+  // At their plan's limit, no new presentation of their own is made (the
+  // server refuses it too); past it, after a downgrade, the older ones are
+  // read-only (services/deck-locks.js)
   const atLimit = isCloud && planInfo && planInfo.limits?.maxPresentations != null
     && planInfo.presentationCount >= planInfo.limits.maxPresentations
   const lockedCount = presentations.filter(p => p.locked && !p.teamId && p.role !== 'editor').length
 
-  // Asks before a new presentation of their own makes an older one read-only
+  // At the limit, says so instead of making a presentation of their own
   function confirmNewOwnDeck() {
     if (!atLimit) return true
-    const n = planInfo.limits.maxPresentations
-    const editable = presentations
-      .filter(p => !p.teamId && p.role !== 'editor' && !p.locked)
-      .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
-    const next = editable[n - 1]
-    const which = next ? t('home.limit.quoted', { title: next.title || untitled }) : t('home.limit.oldest')
-    return window.confirm(t('home.limit.confirm', { count: n, plan: planInfo.planName, which }))
+    window.alert(t('home.limit.note', { count: planInfo.limits.maxPresentations, plan: planInfo.planName }))
+    return false
   }
 
   const [showForkModal, setShowForkModal] = useState(false)
@@ -829,7 +825,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
         {atLimit && (
           <div className="home-note">
             {t('home.limit.note', { plan: planInfo.planName, count: planInfo.limits.maxPresentations })}
-            {' '}{lockedCount > 0 ? t('home.limit.locked', { count: lockedCount }) : t('home.limit.newOne')}
+            {lockedCount > 0 && <>{' '}{t('home.limit.locked', { count: lockedCount })}</>}
             {planInfo.billing && (
               <button className="btn btn-primary home-note-btn" onClick={openBillingModal}>
                 {t('home.limit.seePlans')}

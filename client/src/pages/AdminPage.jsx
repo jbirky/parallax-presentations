@@ -241,7 +241,7 @@ export function planEditEffects(old, next, accounts) {
     effects.push(`Accounts on it storing more than ${formatSize(next.storageBytes)} can’t upload until they free space.`)
   }
   if (accounts && next.maxPresentations != null && (old.maxPresentations == null || next.maxPresentations < old.maxPresentations)) {
-    effects.push(`Accounts on it with more than ${next.maxPresentations} presentations can edit only their ${next.maxPresentations} newest; older ones become read-only.`)
+    effects.push(`Accounts on it with more than ${next.maxPresentations} presentations can’t make more, and can edit only their ${next.maxPresentations} newest; older ones become read-only.`)
   }
   if (accounts && next.maxTranslations != null && (old.maxTranslations == null || next.maxTranslations < old.maxTranslations)) {
     effects.push(`Presentations on it translated into more than ${next.maxTranslations} language${next.maxTranslations === 1 ? '' : 's'} keep them, but can’t add another.`)
@@ -308,7 +308,7 @@ function PlanForm({ plan, isNew, accounts, onDone }) {
             </select>
           </div>
         </Field>
-        <Field label="Editable presentations" hint="their newest; older ones read-only. Blank: unlimited">
+        <Field label="Presentations" hint="most they can have; past it, older ones read-only. Blank: unlimited">
           <input style={fieldInput} type="number" min="1" step="1" value={form.maxPresentations} onChange={set('maxPresentations')} />
         </Field>
         <Field label="Largest file (MB)" hint="blank: 500">

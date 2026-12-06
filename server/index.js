@@ -1009,11 +1009,12 @@ const belowTemplateLimit = (req, res) => belowLimit(res,
   'SELECT COUNT(*)::int AS count FROM presentations WHERE user_id = $1 AND is_template = true', [req.userId],
   MAX_TEMPLATES, `You can keep up to ${MAX_TEMPLATES} templates. Delete one to save another.`, 'template_limit')
 
-// A plan's presentation limit is how many of them can be edited: past it,
-// the oldest become read-only (services/deck-locks.js), so making another is
-// never refused. Guest mode alone still holds one presentation.
+// A plan's presentation limit is how many of their own they can have: at
+// it, making another is refused. An account already past it (after leaving
+// Pro, say) keeps them all, its newest editable and the rest read-only
+// (services/deck-locks.js).
 async function checkPresentationQuota(req, res) {
-  if (!IS_CLOUD || !req.userId || !req.isGuest) return true
+  if (!IS_CLOUD || !req.userId) return true
   const limits = planFor(req.userPlan)
   if (limits.maxPresentations === Infinity) return true
   const { rows } = await storage.query(
@@ -1021,11 +1022,13 @@ async function checkPresentationQuota(req, res) {
     [req.userId]
   )
   if (rows[0].count >= limits.maxPresentations) {
+    const n = limits.maxPresentations
     res.status(403).json({
       error: 'presentation_limit_reached',
-      message: 'Guest mode is limited to one presentation.',
-      code: 'guest_presentation_limit',
-      limit: limits.maxPresentations, current: rows[0].count,
+      ...(req.isGuest
+        ? { message: 'Guest mode is limited to one presentation.', code: 'guest_presentation_limit' }
+        : { message: `The ${limits.name} plan holds ${n} presentation${n === 1 ? '' : 's'}. Delete one to make another.`, code: 'presentation_limit', vars: { plan: limits.name, count: n } }),
+      limit: n, current: rows[0].count,
     })
     return false
   }
@@ -1052,7 +1055,8 @@ app.get('/api/me', async (req, res) => {
       presentationCount: rows[0].count,
       storageUsed: await storageUsedBytes(storage, req.userId),
       limits: {
-        // How many of their own presentations they can edit; older ones are read-only
+        // How many of their own presentations they can have (past it, after
+        // a downgrade, the newest stay editable and older ones read-only)
         maxPresentations: limits.maxPresentations === Infinity ? null : limits.maxPresentations,
         storageBytes: limits.storageBytes,
         maxFileBytes: limits.maxFileBytes,

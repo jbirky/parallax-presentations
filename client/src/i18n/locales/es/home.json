@@ -61,21 +61,14 @@
   },
   "limit": {
     "note": {
-      "one": "El plan {plan} mantiene editable tu presentación más reciente ({count}).",
-      "other": "El plan {plan} mantiene editables tus {count} presentaciones más recientes."
+      "one": "El plan {plan} incluye {count} presentación. Elimina una para crear otra.",
+      "other": "El plan {plan} incluye {count} presentaciones. Elimina una para crear otra."
     },
     "locked": {
       "one": "{count} anterior es de solo lectura: aún puedes abrirla, presentarla, compartirla y copiarla.",
       "other": "{count} anteriores son de solo lectura: aún puedes abrirlas, presentarlas, compartirlas y copiarlas."
     },
-    "newOne": "Una nueva hace que la más antigua pase a solo lectura.",
-    "seePlans": "Ver planes",
-    "confirm": {
-      "one": "El plan {plan} mantiene editable tu presentación más reciente ({count}). Crear otra hará que {which} pase a solo lectura: aún podrás abrirla, presentarla, compartirla y copiarla.",
-      "other": "El plan {plan} mantiene editables tus {count} presentaciones más recientes. Crear otra hará que {which} pase a solo lectura: aún podrás abrirla, presentarla, compartirla y copiarla."
-    },
-    "quoted": "«{title}»",
-    "oldest": "tu presentación editable más antigua"
+    "seePlans": "Ver planes"
   },
   "sidebar": {
     "label": "Presentaciones",

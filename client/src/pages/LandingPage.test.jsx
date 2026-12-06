@@ -441,7 +441,7 @@ describe('what sets Parallax apart', () => {
     expect(plans[1].classList.contains('lead')).toBe(true)
     expect(el.querySelectorAll('.lp-plan .lp-soon')).toHaveLength(0)
     const items = plans.map(p => [...p.querySelectorAll('li')].map(li => li.querySelector('span').textContent.trim()))
-    expect(items[0][0]).toBe('5 editable presentations')
+    expect(items[0][0]).toBe('5 presentations')
     // Each item has an info button, described by what it means
     for (const li of el.querySelectorAll('.lp-plan li')) {
       const info = li.querySelector('button.lp-plan-info')

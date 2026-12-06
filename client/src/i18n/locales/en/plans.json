@@ -1,8 +1,8 @@
 {
   "unlimited": "Unlimited presentations",
-  "editable": {
-    "one": "{count} editable presentation, older ones read-only",
-    "other": "{count} editable presentations, older ones read-only"
+  "max": {
+    "one": "Up to {count} presentation",
+    "other": "Up to {count} presentations"
   },
   "storage": "{size} storage",
   "filesUpTo": "Files up to {size} each",

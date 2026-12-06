@@ -1,9 +1,9 @@
 {
   "_review": ["*"],
   "unlimited": "Onbeperkt aantal presentaties",
-  "editable": {
-    "one": "{count} bewerkbare presentatie, oudere alleen-lezen",
-    "other": "{count} bewerkbare presentaties, oudere alleen-lezen"
+  "max": {
+    "one": "Tot {count} presentatie",
+    "other": "Tot {count} presentaties"
   },
   "storage": "{size} opslag",
   "filesUpTo": "Bestanden tot {size} per stuk",

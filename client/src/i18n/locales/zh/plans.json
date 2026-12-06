@@ -1,9 +1,9 @@
 {
   "_review": ["*"],
   "unlimited": "演示文稿数量不限",
-  "editable": {
-    "one": "{count} 份可编辑的演示文稿，更早的为只读",
-    "other": "{count} 份可编辑的演示文稿，更早的为只读"
+  "max": {
+    "one": "最多 {count} 份演示文稿",
+    "other": "最多 {count} 份演示文稿"
   },
   "storage": "{size} 存储空间",
   "filesUpTo": "单个文件最大 {size}",
