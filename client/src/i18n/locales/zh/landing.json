@@ -484,7 +484,7 @@
       "deckTitle": "可以调整的傅里叶级数，实时 Parallax 演示文稿",
       "caption": "实时：拖动滑块增加项数",
       "links": [
-        "HTML 嵌入和 p5.js",
+        "HTML 和 JS 嵌入",
         "在编辑器中打开"
       ]
     },

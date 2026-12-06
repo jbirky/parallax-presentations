@@ -484,7 +484,7 @@
       "deckTitle": "Eine Fourier-Reihe zum Verändern, eine Live-Präsentation in Parallax",
       "caption": "Live: Ziehen Sie den Regler, um Terme hinzuzufügen",
       "links": [
-        "HTML-Einbettungen und p5.js",
+        "HTML- und JS-Einbettungen",
         "Im Editor öffnen"
       ]
     },

@@ -480,7 +480,7 @@
       "deckTitle": "A Fourier series you can change, a live Parallax deck",
       "caption": "Live: drag the slider to add terms",
       "links": [
-        "HTML embeds and p5.js",
+        "HTML and JS embeds",
         "Open it in the editor"
       ]
     },

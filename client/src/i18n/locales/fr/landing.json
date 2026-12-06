@@ -484,7 +484,7 @@
       "deckTitle": "Une série de Fourier à modifier, une présentation Parallax en direct",
       "caption": "En direct : faites glisser le curseur pour ajouter des termes",
       "links": [
-        "Intégrations HTML et p5.js",
+        "Intégrations HTML et JS",
         "L’ouvrir dans l’éditeur"
       ]
     },
