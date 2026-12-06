@@ -54408,6 +54408,7 @@ var TRANSLATE_LANGS = ["en", "es", "fr", "de", "ja", "zh"];
 var TRANSLATE_WORDS = {
   "en": {
     "title": "General relativity: a universal concept",
+    "intro": "Einstein’s field equations link the shape of spacetime to the matter and energy in it: matter tells spacetime how to curve, and spacetime tells matter how to move.",
     "terms": [
       {
         "label": "Curvature",
@@ -54431,6 +54432,7 @@ var TRANSLATE_WORDS = {
   },
   "es": {
     "title": "Relatividad general: un concepto universal",
+    "intro": "Las ecuaciones de campo de Einstein relacionan la forma del espacio-tiempo con la materia y la energía que contiene: la materia le dice al espacio-tiempo cómo curvarse, y el espacio-tiempo le dice a la materia cómo moverse.",
     "terms": [
       {
         "label": "Curvatura",
@@ -54454,6 +54456,7 @@ var TRANSLATE_WORDS = {
   },
   "fr": {
     "title": "Relativité générale : un concept universel",
+    "intro": "Les équations de champ d’Einstein relient la forme de l’espace-temps à la matière et à l’énergie qu’il contient : la matière dit à l’espace-temps comment se courber, et l’espace-temps dit à la matière comment se mouvoir.",
     "terms": [
       {
         "label": "Courbure",
@@ -54477,6 +54480,7 @@ var TRANSLATE_WORDS = {
   },
   "de": {
     "title": "Allgemeine Relativitätstheorie: ein universelles Konzept",
+    "intro": "Einsteins Feldgleichungen verbinden die Form der Raumzeit mit der Materie und Energie darin: Die Materie sagt der Raumzeit, wie sie sich krümmen soll, und die Raumzeit sagt der Materie, wie sie sich bewegen soll.",
     "terms": [
       {
         "label": "Krümmung",
@@ -54500,6 +54504,7 @@ var TRANSLATE_WORDS = {
   },
   "ja": {
     "title": "一般相対性理論：普遍的な概念",
+    "intro": "アインシュタイン方程式は、時空の形とその中の物質・エネルギーを結びつけます。物質は時空に曲がり方を伝え、時空は物質に動き方を伝えます。",
     "terms": [
       {
         "label": "曲率",
@@ -54523,6 +54528,7 @@ var TRANSLATE_WORDS = {
   },
   "zh": {
     "title": "广义相对论：一个普适的概念",
+    "intro": "爱因斯坦场方程把时空的形状与其中的物质和能量联系起来：物质告诉时空如何弯曲，时空告诉物质如何运动。",
     "terms": [
       {
         "label": "曲率",
@@ -54856,12 +54862,15 @@ var BUILDERS = {
       ...w.terms.flatMap((t, i) => [[`terms.${i}.label`, t.label, en.terms[i].label], [`terms.${i}.note`, t.note, en.terms[i].note]]),
       ["sentence", w.sentence, en.sentence]
     ];
+    const line = (dir, alpha2, size) => `linear-gradient(${dir}, rgba(31, 31, 34, ${alpha2}) 1px, transparent 1px) 0 0 / ${size}px ${size}px`;
+    const grid2 = [line("to right", 0.09, 120), line("to bottom", 0.09, 120), line("to right", 0.045, 24), line("to bottom", 0.045, 24), "#fbfaf7"].join(", ");
     return { ...b.deck(en.title, false, [
-      b.slide(false, [
+      { ...b.slide(false, [
         html(b.heading(""), (w) => '<h2 style="margin: 0; font-size: 40px; line-height: 1.25; color: #1a1a1a">' + w.title + "</h2>"),
-        translated(b.placed({ type: "equation", ...equation }, EQUATION_SIZE), fields),
+        html({ id: b.id(), type: "text", x: 60, y: 100, width: 840, height: 96, zIndex: 2 }, (w) => '<p style="margin: 0; font-size: 21px; line-height: 1.45; color: #2a2a35">' + w.intro + "</p>"),
+        translated(b.placed({ type: "equation", ...equation }, EQUATION_SIZE, { x: 60, y: 200, w: 840, h: 262 }), fields),
         html(b.caption("", false), (w) => '<p style="text-align: center; margin: 0; font-size: 18px; line-height: 1.4; opacity: 0.72; color: #2a2a35">' + w.hint + "</p>")
-      ])
+      ]), background: { type: "gradient", gradient: grid2 } }
     ]), lang: "en", languages: langs };
   },
   "showcase-figure"() {

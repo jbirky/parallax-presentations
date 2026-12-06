@@ -348,7 +348,7 @@ const BUILDERS = {
     const b = builder('showcase-translate')
     // English written, its other languages as drafts made from it
     // (utils/translations.js; translateWords.js has the words): the heading,
-    // the hint, and the equation's term labels, notes and sentence
+    // the introduction, the hint, and the equation's term labels, notes and sentence
     const langs = TRANSLATE_LANGS.filter(c => c !== 'en')
     const en = TRANSLATE_WORDS.en
     const translated = (el, fields) => ({ ...el, i18n: Object.fromEntries(langs.map(c => [c, Object.fromEntries(fields(TRANSLATE_WORDS[c]).map(([key, t, source]) => [key, { t, s: textHash(source), d: true }]))])) })
@@ -366,12 +366,17 @@ const BUILDERS = {
       ...w.terms.flatMap((t, i) => [[`terms.${i}.label`, t.label, en.terms[i].label], [`terms.${i}.note`, t.note, en.terms[i].note]]),
       ['sentence', w.sentence, en.sentence],
     ]
+    // Graph paper, as the landing page's hero has it: faint lines every 24 px,
+    // stronger ones every 120 px, on the light slides' paper
+    const line = (dir, alpha, size) => `linear-gradient(${dir}, rgba(31, 31, 34, ${alpha}) 1px, transparent 1px) 0 0 / ${size}px ${size}px`
+    const grid = [line('to right', 0.09, 120), line('to bottom', 0.09, 120), line('to right', 0.045, 24), line('to bottom', 0.045, 24), '#fbfaf7'].join(', ')
     return { ...b.deck(en.title, false, [
-      b.slide(false, [
+      { ...b.slide(false, [
         html(b.heading(''), w => '<h2 style="margin: 0; font-size: 40px; line-height: 1.25; color: #1a1a1a">' + w.title + '</h2>'),
-        translated(b.placed({ type: 'equation', ...equation }, EQUATION_SIZE), fields),
+        html({ id: b.id(), type: 'text', x: 60, y: 100, width: 840, height: 96, zIndex: 2 }, w => '<p style="margin: 0; font-size: 21px; line-height: 1.45; color: #2a2a35">' + w.intro + '</p>'),
+        translated(b.placed({ type: 'equation', ...equation }, EQUATION_SIZE, { x: 60, y: 200, w: 840, h: 262 }), fields),
         html(b.caption('', false), w => '<p style="text-align: center; margin: 0; font-size: 18px; line-height: 1.4; opacity: 0.72; color: #2a2a35">' + w.hint + '</p>'),
-      ]),
+      ]), background: { type: 'gradient', gradient: grid } },
     ]), lang: 'en', languages: langs }
   },
   'showcase-figure'() {

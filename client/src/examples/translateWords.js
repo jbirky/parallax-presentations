@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Parallax Presentations LLC
 
 // The translations showcase deck's words (decks.js showcase-translate): its
-// heading, the Einstein field equations' four terms (label and note), the
+// heading, the sentence introducing the Einstein field equations, their four terms (label and note), the
 // sentence that reads the equation, and the hint under it, in English (the
 // source) and the languages the landing page's Translations panel switches
 // between. Drafted by Claude on 2026-12-06; they wait for a native speaker's
@@ -13,6 +13,7 @@ export const TRANSLATE_LANGS = ['en', 'es', 'fr', 'de', 'ja', 'zh']
 export const TRANSLATE_WORDS = {
   "en": {
     "title": "General relativity: a universal concept",
+    "intro": "Einstein’s field equations link the shape of spacetime to the matter and energy in it: matter tells spacetime how to curve, and spacetime tells matter how to move.",
     "terms": [
       {
         "label": "Curvature",
@@ -36,6 +37,7 @@ export const TRANSLATE_WORDS = {
   },
   "es": {
     "title": "Relatividad general: un concepto universal",
+    "intro": "Las ecuaciones de campo de Einstein relacionan la forma del espacio-tiempo con la materia y la energía que contiene: la materia le dice al espacio-tiempo cómo curvarse, y el espacio-tiempo le dice a la materia cómo moverse.",
     "terms": [
       {
         "label": "Curvatura",
@@ -59,6 +61,7 @@ export const TRANSLATE_WORDS = {
   },
   "fr": {
     "title": "Relativité générale : un concept universel",
+    "intro": "Les équations de champ d’Einstein relient la forme de l’espace-temps à la matière et à l’énergie qu’il contient : la matière dit à l’espace-temps comment se courber, et l’espace-temps dit à la matière comment se mouvoir.",
     "terms": [
       {
         "label": "Courbure",
@@ -82,6 +85,7 @@ export const TRANSLATE_WORDS = {
   },
   "de": {
     "title": "Allgemeine Relativitätstheorie: ein universelles Konzept",
+    "intro": "Einsteins Feldgleichungen verbinden die Form der Raumzeit mit der Materie und Energie darin: Die Materie sagt der Raumzeit, wie sie sich krümmen soll, und die Raumzeit sagt der Materie, wie sie sich bewegen soll.",
     "terms": [
       {
         "label": "Krümmung",
@@ -105,6 +109,7 @@ export const TRANSLATE_WORDS = {
   },
   "ja": {
     "title": "一般相対性理論：普遍的な概念",
+    "intro": "アインシュタイン方程式は、時空の形とその中の物質・エネルギーを結びつけます。物質は時空に曲がり方を伝え、時空は物質に動き方を伝えます。",
     "terms": [
       {
         "label": "曲率",
@@ -128,6 +133,7 @@ export const TRANSLATE_WORDS = {
   },
   "zh": {
     "title": "广义相对论：一个普适的概念",
+    "intro": "爱因斯坦场方程把时空的形状与其中的物质和能量联系起来：物质告诉时空如何弯曲，时空告诉物质如何运动。",
     "terms": [
       {
         "label": "曲率",

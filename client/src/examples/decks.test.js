@@ -112,11 +112,12 @@ describe('the example decks', () => {
     const deck = exampleDeck('showcase-translate')
     expect(deck.lang).toBe('en')
     expect(deck.languages).toEqual(['es', 'fr', 'de', 'ja', 'zh'])
-    const [title, equation, hint] = deck.slides[0].elements
+    const [title, intro, equation, hint] = deck.slides[0].elements
+    expect(intro.content).toContain('Einstein’s field equations link')
     expect(title.content).toContain('General relativity: a universal concept')
     expect(equation.type).toBe('equation')
     expect(equation.terms.map(t => t.label)).toEqual(['Curvature', 'Dark energy', 'Coupling', 'Matter and energy'])
-    for (const el of [title, hint]) {
+    for (const el of [title, intro, hint]) {
       for (const lang of deck.languages) expect(el.i18n[lang].content).toMatchObject({ s: textHash(el.content), d: true })
     }
     for (const lang of deck.languages) {
