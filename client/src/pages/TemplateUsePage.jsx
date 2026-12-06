@@ -6,6 +6,7 @@ import { api } from '../utils/api'
 import { track } from '../utils/analytics'
 import BetaBadge from '../components/BetaBadge'
 import { useT } from '../i18n'
+import { localizeCard } from '../utils/galleryText'
 
 // /templates/<slug>/use: Use this template, from the landing page's Templates
 // tab, once signed in. Says which template it is and, when asked, makes a
@@ -40,6 +41,8 @@ export default function TemplateUsePage({ slug, onOpen }) {
     }
   }
 
+  // Its words in the reader's language, as on the landing page's card
+  const card = template && localizeCard(template, t)
   const toDashboard = () => { window.location.href = '/dashboard' }
   const muted = { margin: 0, fontSize: 13, color: 'var(--text-muted, #888)', lineHeight: 1.5 }
 
@@ -60,8 +63,8 @@ export default function TemplateUsePage({ slug, onOpen }) {
             {template.thumbnail && (
               <img src={template.thumbnail} alt="" style={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: 8, border: '1px solid var(--border, #2a2a3e)' }} />
             )}
-            <h1 style={{ margin: 0, fontSize: 18, fontWeight: 600, lineHeight: 1.4 }}>{t('pages.templateUse.title', { title: template.title })}</h1>
-            {template.desc && <p style={muted}>{template.desc}</p>}
+            <h1 style={{ margin: 0, fontSize: 18, fontWeight: 600, lineHeight: 1.4 }}>{t('pages.templateUse.title', { title: card.title })}</h1>
+            {card.desc && <p style={muted}>{card.desc}</p>}
             <p style={muted}>{t('pages.templateUse.copyNote')}</p>
             <button className="btn btn-primary" onClick={make} disabled={making} style={{ justifyContent: 'center' }}>
               {making ? t('pages.templateUse.making') : t('pages.templateUse.make')}

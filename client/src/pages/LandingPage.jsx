@@ -26,6 +26,7 @@ import DocsPage from '../components/DocsPage'
 import BetaBadge from '../components/BetaBadge'
 import Mark, { Wordmark } from '../components/ParallaxMark'
 import usePointerDepth from '../utils/usePointerDepth'
+import { localizeCard, fieldName } from '../utils/galleryText'
 import SlideFrame from '../components/landing/SlideFrame'
 import FeatureShowcase, { FEATURES } from '../components/landing/FeatureShowcase'
 import WorkflowSteps from '../components/landing/StepDemos'
@@ -298,7 +299,7 @@ function ExampleViewer({ examples, at, onMove, onClose, guestEnabled, onSignIn }
       {example && (<>
         <div className="lp-viewer-head">
           <div className="lp-viewer-name">
-            <div className="lp-label">{example.field}</div>
+            <div className="lp-label">{example.fieldLabel || example.field}</div>
             <h3 id="lp-viewer-title">{example.title}</h3>
           </div>
           <div className="lp-viewer-nav">
@@ -420,7 +421,8 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
   const heroWords = t('landing.hero.title')
   const cut = heroWords.lastIndexOf(' ')
   const heroTitle = cut > 0 ? <>{heroWords.slice(0, cut)}&nbsp;{heroWords.slice(cut + 1)}</> : heroWords
-  const examples = catalog?.examples || []
+  // The cards' words in the reader's language (utils/galleryText.js)
+  const examples = (catalog?.examples || []).map(e => localizeCard(e, t))
   // The hero's deck isn't one of the examples; its first slide is kept beside theirs
   // (the deck itself if the picture won't load)
   const heroExample = catalog?.hero && !posterFailed ? { slug: catalog.hero, thumbnail: examples.find(e => e.slug === catalog.hero)?.thumbnail || `/examples/thumbs/${catalog.hero}.jpg` } : null
@@ -428,7 +430,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
   const examplePages = Math.max(1, Math.ceil(shown.length / EXAMPLES_PER_PAGE))
   const pageAt = Math.min(examplePage, examplePages - 1)
   const pageFirst = pageAt * EXAMPLES_PER_PAGE
-  const templates = catalog?.templates || []
+  const templates = (catalog?.templates || []).map(e => localizeCard(e, t))
   const templatesShown = templateField === 'All' ? templates : templates.filter(e => e.field === templateField)
   const tryIt = from => guestEnabled
     ? <a className="lp-btn primary" href="/try" onClick={() => track('try', { from })}>{t('landing.tryNoAccount')} <ArrowRight size={16} /></a>
@@ -515,21 +517,21 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                   <div className="lp-filters" role="group" aria-label={t('landing.templates.filter')}>
                     {['All', ...fieldsOf(templates)].map(f => (
                       <button key={f} type="button" aria-pressed={templateField === f} onClick={() => { track('template-filter', { field: f }); setTemplateField(f) }}>
-                        {f === 'All' ? t('common.all') : f}<span>{f === 'All' ? templates.length : templates.filter(e => e.field === f).length}</span>
+                        {f === 'All' ? t('common.all') : fieldName(f, t)}<span>{f === 'All' ? templates.length : templates.filter(e => e.field === f).length}</span>
                       </button>
                     ))}
                   </div>
                 )}
                 <div className="lp-grid">
                   {templatesShown.map(e => (
-                    <a key={e.slug} className="lp-card" href={`/templates/${e.slug}`} aria-label={t('landing.templates.cardLabel', { title: `${e.title}${e.field ? t('landing.templates.cardField', { field: e.field }) : ''}${e.theme ? t('landing.templates.cardTheme', { theme: e.theme }) : ''}` })}
+                    <a key={e.slug} className="lp-card" href={`/templates/${e.slug}`} aria-label={t('landing.templates.cardLabel', { title: `${e.title}${e.field ? t('landing.templates.cardField', { field: e.fieldLabel }) : ''}${e.theme ? t('landing.templates.cardTheme', { theme: e.theme }) : ''}` })}
                       onClick={() => track('open-template', { template: e.slug, from: 'card' })}>
                       <div className="lp-thumb" style={e.thumbnail ? undefined : { background: placeholderBg(e.background) }}>
                         {e.thumbnail ? <img loading="lazy" alt="" src={e.thumbnail} /> : <strong className="lp-thumb-title">{e.title}</strong>}
                         <span>{e.theme || t('landing.templates.preview')}</span>
                       </div>
                       <div className="lp-card-body">
-                        {e.field && <div className="lp-label">{e.field}</div>}
+                        {e.field && <div className="lp-label">{e.fieldLabel}</div>}
                         <h3>{e.title}</h3>
                         <p>{e.desc}</p>
                         <div className="lp-tags">{e.tags.map(t => <span key={t}>{t}</span>)}</div>
@@ -579,13 +581,13 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
               <div className="lp-filters" role="group" aria-label={t('landing.examples.filter')}>
                 {['All', ...fieldsOf(examples)].map(f => (
                   <button key={f} type="button" aria-pressed={field === f} onClick={() => { track('filter', { field: f }); setField(f); setExamplePage(0) }}>
-                    {f === 'All' ? t('common.all') : f}<span>{f === 'All' ? examples.length : examples.filter(e => e.field === f).length}</span>
+                    {f === 'All' ? t('common.all') : fieldName(f, t)}<span>{f === 'All' ? examples.length : examples.filter(e => e.field === f).length}</span>
                   </button>
                 ))}
               </div>
               <div className="lp-grid lp-grid-3" ref={exampleGrid}>
                 {shown.slice(pageFirst, pageFirst + EXAMPLES_PER_PAGE).map((e, k) => { const i = pageFirst + k; return (
-                  <a key={e.slug} href={`/examples/${e.slug}`} className="lp-card" aria-label={t('landing.examples.cardLabel', { title: e.title, field: e.field })} onClick={ev => {
+                  <a key={e.slug} href={`/examples/${e.slug}`} className="lp-card" aria-label={t('landing.examples.cardLabel', { title: e.title, field: e.fieldLabel })} onClick={ev => {
                     // A link to the example's page, for new tabs and search engines; a click opens it here
                     if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return
                     ev.preventDefault()
@@ -597,7 +599,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                       <span>{t('landing.examples.openLive')}</span>
                     </div>
                     <div className="lp-card-body">
-                      {e.field && <div className="lp-label">{e.field}</div>}
+                      {e.field && <div className="lp-label">{e.fieldLabel}</div>}
                       <h3>{e.title}</h3>
                       <p>{e.desc}</p>
                       <div className="lp-tags">{e.tags.map(t => <span key={t}>{t}</span>)}</div>

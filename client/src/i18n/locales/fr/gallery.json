@@ -1,0 +1,616 @@
+{
+  "_review": [
+    "*"
+  ],
+  "_note": "Drafted by Claude from en/gallery.json on 2026-12-05; waiting for a native speaker's review. Empty _review once reviewed.",
+  "fields": {
+    "Architecture": "Architecture",
+    "Art": "Art",
+    "Astronomy": "Astronomie",
+    "Biology": "Biologie",
+    "Business": "Entreprise",
+    "Chemistry": "Chimie",
+    "Design": "Design",
+    "Earth and environment": "Terre et environnement",
+    "Economics": "Économie",
+    "Engineering": "Ingénierie",
+    "Engineering and CS": "Ingénierie et informatique",
+    "Food and cooking": "Cuisine et alimentation",
+    "Games": "Jeux",
+    "History": "Histoire",
+    "Literature": "Littérature",
+    "Mathematics": "Mathématiques",
+    "Medicine": "Médecine",
+    "Music": "Musique",
+    "Philosophy": "Philosophie",
+    "Physics": "Physique",
+    "Urban planning": "Urbanisme"
+  },
+  "items": {
+    "chemistry": {
+      "title": "Tableau périodique et caféine",
+      "desc": "Un tableau périodique à explorer, et une molécule de caféine issue de PubChem à faire pivoter et à zoomer.",
+      "tags": [
+        "Tableau périodique",
+        "Molécule 3D"
+      ]
+    },
+    "circuit": {
+      "title": "Circuits résolus",
+      "desc": "Un pont diviseur de tension et un pont de Wheatstone, avec les mesures du solveur en courant continu et un courant qui circule.",
+      "tags": [
+        "Circuit"
+      ]
+    },
+    "exoplanets": {
+      "title": "Toutes les exoplanètes, toujours à jour",
+      "desc": "Un jeu de données en direct issu du NASA Exoplanet Archive, actualisé chaque jour : période et masse de chaque planète, découvertes par année et dernières trouvailles.",
+      "tags": [
+        "Données en direct",
+        "Graphique de données"
+      ]
+    },
+    "feynman": {
+      "title": "Diagrammes de Feynman",
+      "desc": "Fusion de gluons en Higgs et diffusion Compton, tracées un propagateur à la fois.",
+      "tags": [
+        "Diagramme de Feynman"
+      ]
+    },
+    "freebody": {
+      "title": "Forces sur un bloc",
+      "desc": "Un bloc qui glisse sur une pente et une luge tirée en biais, chaque force sur sa propre étape.",
+      "tags": [
+        "Diagramme des forces"
+      ]
+    },
+    "gaia": {
+      "title": "Le voisinage solaire",
+      "desc": "Toutes les étoiles bien mesurées à moins de 50 parsecs, tirées de l’archive Gaia de l’ESA : un diagramme HR, puis des effectifs qui croissent comme le carré de la distance.",
+      "tags": [
+        "Données en direct",
+        "Graphique de données"
+      ]
+    },
+    "gantt": {
+      "title": "Planifier un projet d’observation",
+      "desc": "Une année de propositions, de campagnes d’observation et d’analyse en diagramme de Gantt construit section par section, puis une subvention de trois ans comptée en mois.",
+      "tags": [
+        "Diagramme de Gantt"
+      ]
+    },
+    "geometry": {
+      "title": "Euclide I.1",
+      "desc": "Un triangle équilatéral à la règle et au compas, puis le théorème de Thalès. Faites glisser les points.",
+      "tags": [
+        "Construction géométrique"
+      ]
+    },
+    "logic": {
+      "title": "Logique numérique",
+      "desc": "Un demi-additionneur sur lequel cliquer, puis un octet SPI en chronogramme.",
+      "tags": [
+        "Schéma logique",
+        "Chronogramme"
+      ]
+    },
+    "navier-stokes": {
+      "title": "Navier–Stokes",
+      "desc": "L’équation de Navier–Stokes annotée terme à terme, puis l’écoulement de Poiseuille entre deux plaques, dessiné en TikZ.",
+      "tags": [
+        "Mécanique des fluides",
+        "Équation interactive",
+        "Schéma TikZ"
+      ]
+    },
+    "optics": {
+      "title": "Lentilles, miroirs et lumière",
+      "desc": "Des tracés de rayons, un rayon à la fois : une lentille et un miroir concave qui forment leurs images, la réflexion totale interne et un prisme qui décompose la lumière blanche.",
+      "tags": [
+        "Tracé de rayons"
+      ]
+    },
+    "orbitals": {
+      "title": "Orbitales et surfaces",
+      "desc": "L’harmonique sphérique Y₂¹ en WebGL, puis une surface 3D qui tourne d’elle-même.",
+      "tags": [
+        "Harmoniques sphériques",
+        "Graphique 3D"
+      ]
+    },
+    "rotation": {
+      "title": "Pourquoi les galaxies tournent trop vite",
+      "desc": "Une courbe de rotation avec un halo sombre à régler par curseurs, puis la règle de Bayes expliquée terme à terme.",
+      "tags": [
+        "Graphique à curseurs",
+        "Équation interactive"
+      ]
+    },
+    "venn": {
+      "title": "Diagrammes de Venn",
+      "desc": "La loi de De Morgan hachurée pas à pas, puis un problème de probabilités.",
+      "tags": [
+        "Diagramme de Venn"
+      ]
+    },
+    "8-bit-talk": {
+      "title": "Exposé 8 bits",
+      "desc": "Sept diapositives dans le thème 8 bits Pixel, sur la façon dont un processeur additionne : un titre sur fond étoilé, un intertitre « niveau supérieur », des puces en flèches dorées avec du code en VT323, des panneaux comparatifs, une table de vérité et un octet en cases de bits.",
+      "tags": [
+        "Thème Pixel",
+        "Informatique",
+        "Tableau",
+        "Formes"
+      ]
+    },
+    "anatomy-lecture": {
+      "title": "Cours d’anatomie",
+      "desc": "Dix planches dans le thème Fabrica, à l’allure d’un atlas anatomique, sur le plexus brachial : un titre gravé, des puces qui se lisent comme une légende, une carte des nerfs à survoler et à parcourir niveau par niveau, un explorateur de lésions cliniques et un tableau récapitulatif. Remplacez-les par vos propres structures.",
+      "tags": [
+        "Thème Fabrica",
+        "Cours",
+        "Carte des nerfs interactive",
+        "Corrélations cliniques",
+        "Notes de l’orateur"
+      ]
+    },
+    "anatomy-of-a-fugue": {
+      "title": "Anatomie d’une fugue",
+      "desc": "La Fugue en ut mineur de Bach (BWV 847) décortiquée dans le thème Stretto : le sujet et sa réponse en partition jouable, leurs contours sur un graphique en direct, l’exposition à trois voix, une carte mesure par mesure de chaque entrée, et la conclusion sur sa pédale.",
+      "tags": [
+        "Thème Stretto",
+        "Bach",
+        "Contrepoint",
+        "Notation musicale",
+        "Diagramme de Gantt",
+        "Graphiques"
+      ]
+    },
+    "architecture-design-review": {
+      "title": "Revue de projet d’architecture",
+      "desc": "Onze diapositives dans le thème Parti pour la revue d’esquisse d’une maison en pente : une page de garde avec cartouche, un plan de masse, un plan du niveau d’entrée et une coupe en dessins, des annotations, des étiquettes de pièces, un nuage de révision et un tableau des pièces. Remplacez-les par votre projet et vos dessins.",
+      "tags": [
+        "Thème Parti",
+        "Architecture",
+        "Revue de projet",
+        "Dessins",
+        "Atelier"
+      ]
+    },
+    "bauhaus-lecture": {
+      "title": "Cours sur le Bauhaus",
+      "desc": "Onze diapositives dans le thème Bauhaus rouge, noir et blanc : un plan qui glisse vers chaque partie quand vous l’atteignez, un schéma du cursus et des pictogrammes d’ateliers faits de formes, et une frise anime.js à lire et à parcourir.",
+      "tags": [
+        "Thème Bauhaus",
+        "Plan animé",
+        "anime.js",
+        "Formes"
+      ]
+    },
+    "beamer-seminar-talk": {
+      "title": "Séminaire façon Beamer",
+      "desc": "Dix cadres façon Beamer dans le thème Lemma sur le théorème des valeurs intermédiaires : un plan cliquable, un graphique ε–δ avec notes au survol, un quiz sur la continuité, des démonstrations dévoilées ligne par ligne, une dichotomie pas à pas et des curseurs pour le niveau, la borne d’erreur et une cubique.",
+      "tags": [
+        "Thème Lemma",
+        "Mathématiques",
+        "Graphique à curseurs",
+        "Superpositions"
+      ]
+    },
+    "bioinformatics-talk": {
+      "title": "Exposé de bio-informatique",
+      "desc": "Dix diapositives dans le thème DNA sur la lecture du gène CFTR en lectures longues : un titre en double hélice, des séquences colorées base par base, un alignement de la délétion F508del, une chaîne d’appel de variants, un tableau façon revue, un logo de séquence et un empilement de lectures.",
+      "tags": [
+        "Thème DNA",
+        "Génomique",
+        "Séquences",
+        "Formes"
+      ]
+    },
+    "classical-mechanics-seminar": {
+      "title": "Séminaire de mécanique classique",
+      "desc": "Dix diapositives dans le thème Cycloid, Newton contre Lagrange : la course de la brachistochrone en titre, la moindre action sous chaque titre, des propositions pour les équations, un pied de section en perles, et quatre diagrammes des forces construits force par force, du plan incliné avec frottement au pendule.",
+      "tags": [
+        "Thème Cycloid",
+        "Moindre action",
+        "Diagrammes des forces",
+        "Équations"
+      ]
+    },
+    "close-reading-of-to-autumn": {
+      "title": "Explication de texte de « À l’automne »",
+      "desc": "Une explication de texte modèle de « À l’automne » de Keats : chaque strophe avec ses mots difficiles glosés au survol et des couches de sons et d’images, un clic à la fois, puis la scansion du mètre, la forme et deux lectures critiques.",
+      "tags": [
+        "Intégration HTML",
+        "Frise chronologique",
+        "Citations"
+      ]
+    },
+    "cooking-class-recipe": {
+      "title": "Recette de cours de cuisine",
+      "desc": "Dix diapositives dans le thème Mise qui détaillent une recette, une chakchouka de semaine : des ingrédients à cocher, un ajusteur de portions qui convertit entre unités métriques et américaines, des étapes numérotées, des astuces du chef sur post-it, un tableau nutritionnel et des variantes. Remplacez-la par votre propre recette.",
+      "tags": [
+        "Thème Mise",
+        "Recettes",
+        "Cuisine",
+        "Alimentation",
+        "Interactif"
+      ]
+    },
+    "design-review": {
+      "title": "Revue de conception",
+      "desc": "Neuf planches de dessin technique dans le thème Mission, pour la revue de conception d’un lanceur : une nomenclature liée au dessin, un filtre d’exigences, un schéma des sous-systèmes, des curseurs pour l’équation de la fusée, un planificateur d’orbite, une console d’ascension et un vote go/no-go.",
+      "tags": [
+        "Thème Mission",
+        "Ingénierie",
+        "Graphique à curseurs",
+        "Interactif"
+      ]
+    },
+    "dynamical-systems-lecture": {
+      "title": "Cours sur les systèmes dynamiques",
+      "desc": "Onze diapositives dans le thème Separatrix pour un premier cours sur les systèmes dynamiques : un attracteur de Lorenz qui se dessine, des champs de pentes, des portraits de phase linéaires et non linéaires en graphiques en direct, la séparatrice du pendule, un intercalaire nocturne de Rössler, la sensibilité aux conditions initiales, l’application logistique et le modèle proie–prédateur.",
+      "tags": [
+        "Thème Separatrix",
+        "Systèmes dynamiques",
+        "Chaos",
+        "Portraits de phase",
+        "Interactif"
+      ]
+    },
+    "electricity-magnetism-lecture": {
+      "title": "Cours d’électricité et magnétisme",
+      "desc": "Un cours de 50 minutes à personnaliser : la loi de Coulomb, des lignes de champ avec un curseur en direct, une question de compréhension, le théorème de Gauss, un circuit RC, l’induction et les équations de Maxwell, avec des emplacements à remplir.",
+      "tags": [
+        "Physique",
+        "Cours",
+        "Graphiques",
+        "Circuits",
+        "Équations"
+      ]
+    },
+    "falling-block-game-talk": {
+      "title": "Exposé jeu de blocs",
+      "desc": "Trois diapositives dans le thème Blockfall : un titre dont la pièce tombe dans le puits quand vous présentez, un plan en cases numérotées, et un jeu de blocs qui tombent à jouer en direct sur la diapositive, avec score, niveaux et pièce suivante, et des touches qui reviennent à la présentation quand le jeu est en pause.",
+      "tags": [
+        "Thème Blockfall",
+        "Jeu",
+        "Intégration jouable",
+        "Plan",
+        "Trois diapositives"
+      ]
+    },
+    "geometry-constructions-lesson": {
+      "title": "Leçon de constructions géométriques",
+      "desc": "Quinze diapositives dans le thème Quadrille pour une leçon de lycée à la règle et au compas : neuf constructions qui se tracent d’elles-mêmes, une étape par clic, du triangle équilatéral d’Euclide aux centres du triangle jusqu’au théorème de Thalès, avec des encadrés de théorèmes, une démonstration en deux colonnes et un ticket de sortie.",
+      "tags": [
+        "Thème Quadrille",
+        "Géométrie",
+        "Constructions",
+        "Lycée",
+        "Interactif"
+      ]
+    },
+    "how-a-cell-divides": {
+      "title": "Comment une cellule se divise",
+      "desc": "Onze diapositives dans le thème Cell pour un cours accessible de biologie cellulaire : une cellule à légender, le potentiel de membrane selon Nernst et GHK, de l’osmose à la lyse, un FRAP qui retrouve D, le cycle cellulaire sous inhibiteurs de points de contrôle, un fuseau qui attend chaque kinétochore, des courbes de croissance et des noyaux comptés au microscope.",
+      "tags": [
+        "Thème Cell",
+        "Biologie cellulaire",
+        "Mitose",
+        "Microscopie",
+        "Cours",
+        "Interactif"
+      ]
+    },
+    "how-a-linux-machine-works": {
+      "title": "Comment fonctionne une machine Linux",
+      "desc": "Onze diapositives dans le thème Runlevel pour un cours de systèmes accessible : un démarrage qui se déroule, un menu selon la durée de l’exposé, l’arborescence des fichiers, les bits de permission avec umask, un arbre de processus à qui envoyer des signaux, des redirections fidèles à bash, l’ordonnanceur CFS, les cgroups avec un OOM kill, la résolution de paquets et une auto-évaluation.",
+      "tags": [
+        "Thème Runlevel",
+        "Systèmes d’exploitation",
+        "Administration système",
+        "Programmation système",
+        "Interactif"
+      ]
+    },
+    "how-maps-shape-what-we-see": {
+      "title": "Comment les cartes façonnent notre regard",
+      "desc": "Douze diapositives dans le thème Graticule pour découvrir les cartes et les données spatiales : des courbes de niveau à lire, un point dans trois systèmes de coordonnées, cinq projections avec les indicatrices de Tissot, orthodromies et loxodromies, l’échelle, quatre façons de discrétiser une carte, l’ombrage du relief, l’indice de Moran et l’IDW. Chacune se modifie dans un formulaire.",
+      "tags": [
+        "Thème Graticule",
+        "Cartographie",
+        "SIG",
+        "Projections cartographiques",
+        "Statistique spatiale",
+        "Interactif"
+      ]
+    },
+    "inside-the-atom": {
+      "title": "Au cœur de l’atome",
+      "desc": "Quatorze diapositives dans le thème Valence pour découvrir les atomes et les bases de la chimie : construire un atome, la feuille d’or de Rutherford, le remplissage des orbitales, le tableau périodique, les isotopes et la masse atomique, la mole, les liaisons et les formes en 3D, et l’équilibrage des équations. Chacune s’appuie sur des données réelles et se modifie dans un formulaire.",
+      "tags": [
+        "Thème Valence",
+        "Chimie",
+        "Structure atomique",
+        "Tableau périodique",
+        "Stœchiométrie",
+        "Interactif"
+      ]
+    },
+    "journal-club-paper": {
+      "title": "Article de journal club",
+      "desc": "Douze diapositives dans le thème Preprint sur les températures et métallicités des naines M d’APOGEE avec The Cannon : un résumé, des notes au survol sur l’équation du modèle, une étape de test à curseurs, les figures de l’article dans des panneaux qui alternent, un tableau booktabs, une diapositive « Reviewer 2 » et de vraies références.",
+      "tags": [
+        "Thème Preprint",
+        "Journal club",
+        "Graphique à curseurs",
+        "Citations",
+        "Interactif"
+      ]
+    },
+    "listening-to-spacetime": {
+      "title": "À l’écoute de l’espace-temps",
+      "desc": "Douze diapositives dans le thème Inspiral pour découvrir les ondes gravitationnelles : des particules tests sous les deux polarisations, ce qui rend une onde intense, le chirp en son, un interféromètre, le signal face au bruit, une recherche par filtrage adapté, deux détecteurs et le ciel, et la vitesse de la gravitation. Chacune se modifie dans un formulaire.",
+      "tags": [
+        "Thème Inspiral",
+        "Ondes gravitationnelles",
+        "Relativité générale",
+        "Astrophysique",
+        "Colloque",
+        "Interactif"
+      ]
+    },
+    "machine-learning-lecture": {
+      "title": "Cours d’apprentissage automatique",
+      "desc": "Onze diapositives dans le thème Holdout sur la façon dont les modèles apprennent : descente de gradient, régression linéaire et logistique, k plus proches voisins, k-moyennes, surapprentissage, un petit réseau de neurones et courbes ROC, chacun entraîné en direct sur la diapositive à partir de données jouets à graine modifiables, pour finir sur une fiche de modèle.",
+      "tags": [
+        "Thème Holdout",
+        "Apprentissage automatique",
+        "Cours",
+        "Modèles en direct",
+        "Interactif"
+      ]
+    },
+    "open-source-package-talk": {
+      "title": "Exposé sur un paquet open source",
+      "desc": "Dix diapositives dans le thème Upstream, inspiré d’une page de dépôt, sur le paquet Python spotgp : des pastilles de sujets et des boutons à compteurs, des titres de README, un diff, cinq types d’alertes, un tableau rayé, des cartes de dépôts, une frise des versions, une exécution de tests et une année de vrais commits.",
+      "tags": [
+        "Thème Upstream",
+        "Open source",
+        "Python",
+        "Diff"
+      ]
+    },
+    "parallax-research-talk": {
+      "title": "Exposé de recherche Parallax",
+      "desc": "Treize diapositives dans le thème Parallax, l’allure propre à Parallax, pour un exposé de recherche sur la vitesse de rotation excessive des galaxies : diapositives de titre et de section à l’encre, une courbe de rotation en direct avec curseurs, une équation qui s’explique d’elle-même, du code, un tableau et de vraies citations. Remplacez-les par vos propres recherches.",
+      "tags": [
+        "Thème Parallax",
+        "Exposé de recherche",
+        "Graphique à curseurs",
+        "Équation interactive",
+        "Citations"
+      ]
+    },
+    "particle-physics-colloquium": {
+      "title": "Colloque de physique des particules",
+      "desc": "Onze diapositives dans le thème sombre Beamline sur la façon dont un collisionneur découvre une particule : des faisceaux à faire entrer en collision, la chaîne d’accélérateurs en guise de plan, des curseurs de vitesse et d’aimants, des taux de collision en direct, six signatures de détecteur, un affichage d’événement avec masse invariante, et une bosse du Higgs qui grandit avec les données.",
+      "tags": [
+        "Thème Beamline",
+        "Physique des particules",
+        "Graphique à curseurs",
+        "Citations",
+        "Interactif"
+      ]
+    },
+    "perspective-workshop": {
+      "title": "Atelier de perspective",
+      "desc": "Un cours de dessin dans le thème Veduta : déplacez le point de fuite et une pièce en perspective centrale se redessine, bougez la ligne d’horizon et une boîte à deux points de fuite pivote, divisez et répétez un mur avec des diagonales, observez le raccourci en 1/d sur un graphique en direct, puis un bref historique, les erreurs courantes et des exercices.",
+      "tags": [
+        "Thème Veduta",
+        "Dessin",
+        "Géométrie en direct",
+        "Graphique",
+        "Exercices"
+      ]
+    },
+    "planetary-science-talk": {
+      "title": "Exposé de planétologie",
+      "desc": "Vingt-deux diapositives dans le thème Regolith sur l’évolution de Vénus, de son noyau à l’espace : une planète en coupe jusqu’au noyau et une sonde en descente qui bougent quand vous présentez, la figure 1 de Garcia et al. (2026) en coupe interactive des hypothèses du modèle, des graphiques en direct et des équations.",
+      "tags": [
+        "Thème Regolith",
+        "Planétologie",
+        "Vénus",
+        "Figure interactive",
+        "Graphiques à curseurs",
+        "Équations"
+      ]
+    },
+    "platform-architecture-review": {
+      "title": "Revue d’architecture de plateforme",
+      "desc": "La revue d’architecture d’une plateforme de facturation fictive, dans le thème Fanout : un système qui s’assemble au passage d’une requête, une vue de contexte qui s’ouvre sur les conteneurs, une cascade de latence, les « neuf » de basculement, un dimensionnement M/M/c, une file d’attente, les coûts multi-locataires, les taux de consommation des SLO et un journal des décisions. Chaque schéma se modifie dans un formulaire.",
+      "tags": [
+        "Thème Fanout",
+        "Architecture logicielle",
+        "Conception de systèmes",
+        "Fiabilité",
+        "SaaS",
+        "Interactif"
+      ]
+    },
+    "probability-and-statistics-lecture": {
+      "title": "Cours de probabilités et statistique",
+      "desc": "Un cours d’introduction en dix diapositives dans le thème Quincunx : une planche de Galton en direct sur le titre, puis des lancers de pièce, deux dés, le théorème central limite, π par Monte-Carlo, la mise à jour bayésienne, les intervalles de confiance et un test d’hypothèse. Chacun est une expérience à graine dont les textes et les chiffres se modifient dans un formulaire.",
+      "tags": [
+        "probabilités",
+        "statistique",
+        "simulation",
+        "inférence bayésienne",
+        "cours"
+      ]
+    },
+    "quantum-mechanics-lecture": {
+      "title": "Cours de mécanique quantique",
+      "desc": "Seize diapositives dans le thème Eigenstate pour un premier cours de mécanique quantique : les fentes de Young un photon à la fois, position et impulsion, l’équation de Schrödinger, la particule dans une boîte, l’oscillateur et les orbitales de l’hydrogène, un paquet d’ondes qui traverse une barrière par effet tunnel, et la mesure d’un spin.",
+      "tags": [
+        "Thème Eigenstate",
+        "Mécanique quantique",
+        "Fonctions d’onde",
+        "Effet tunnel",
+        "Interactif"
+      ]
+    },
+    "race-car-engineering-talk": {
+      "title": "Exposé d’ingénierie automobile de course",
+      "desc": "Treize diapositives dans le thème Downforce sur l’ingénierie d’une voiture de course : le règlement comme enveloppe de conception, l’appui qui croît avec le carré de la vitesse sur un graphique en direct, un modèle de temps au tour selon le réglage d’aileron sur deux circuits, le groupe propulseur hybride, les pneus et leur fenêtre, le poids et la sécurité.",
+      "tags": [
+        "Thème Downforce",
+        "Ingénierie",
+        "Aérodynamique",
+        "Sport automobile",
+        "Interactif"
+      ]
+    },
+    "science-case": {
+      "title": "Argumentaire scientifique",
+      "desc": "Douze diapositives dans le thème Kourou bleu marine et rouge, plaidant pour un atterrisseur sur Encelade : un titre sur fond étoilé, des cartes de chiffres clés qui dévoilent leur histoire, une frise à parcourir au clic, un graphique balistique avec curseur et une carte des sites d’atterrissage où faire glisser l’ellipse.",
+      "tags": [
+        "Thème Kourou",
+        "Planétologie",
+        "Graphique à curseurs",
+        "Interactif"
+      ]
+    },
+    "seed-pitch": {
+      "title": "Pitch d’amorçage",
+      "desc": "Dix onglets de tableur dans le thème Ledger, pour la levée d’amorçage d’une entreprise fictive : des cartes à retourner, une liste de préparation avec sélecteur de jour et zones cliquables, un modèle de marché, des barres de traction, des curseurs d’économie unitaire, une carte concurrentielle déplaçable et un répartiteur de fonds dont le total fait toujours 100 %.",
+      "tags": [
+        "Thème Ledger",
+        "Pitch de startup",
+        "Graphique à curseurs",
+        "Interactif"
+      ]
+    },
+    "software-design-talk": {
+      "title": "Exposé de conception logicielle",
+      "desc": "Dix diapositives dans le thème Gutter sur l’architecture ports et adaptateurs : la gouttière et la barre d’état d’un éditeur autour de chaque diapositive, du TypeScript dans des éléments de code et dans des blocs de code à onglets de fichiers, un schéma d’architecture fait de formes, et des encadrés note, astuce et avertissement.",
+      "tags": [
+        "Thème Gutter",
+        "Code",
+        "Formes",
+        "Encadrés"
+      ]
+    },
+    "space-science-public-talk": {
+      "title": "Conférence grand public sur l’espace",
+      "desc": "Une conférence d’astronomie grand public en neuf diapositives dans le thème Zenith : des photos de sondes bord à bord, chacune créditée en légende. Des cartes illustrées mènent à chaque étape ; Mars a six zones cliquables, les Piliers de la création basculent du visible à l’infrarouge, une frise à l’échelle ouvre chaque mission et une galerie s’affiche en plein écran.",
+      "tags": [
+        "Thème Zenith",
+        "Astronomie",
+        "Conférence grand public",
+        "Photos spatiales",
+        "Interactif"
+      ]
+    },
+    "special-relativity-lecture": {
+      "title": "Cours de relativité restreinte",
+      "desc": "Treize cadres Beamer dans le thème Turin pour un premier cours de relativité restreinte : γ, la contraction des longueurs et des diagrammes d’espace-temps à curseurs, une horloge de lumière et les lignes d’univers des jumeaux à manipuler, l’addition des vitesses, les muons cosmiques, quatre paradoxes à déplier, et E² = (pc)² + (mc²)².",
+      "tags": [
+        "Thème Turin",
+        "Physique",
+        "Graphique à curseurs",
+        "Interactif"
+      ]
+    },
+    "supply-and-demand-lecture": {
+      "title": "Cours sur l’offre et la demande",
+      "desc": "Dix-sept diapositives dans le thème Equilibrium pour un premier cours sur l’offre et la demande : des graphiques en direct où vous faites glisser le prix, déplacez les courbes, ajoutez une taxe et trouvez la recette maximale, une équation qui s’explique d’elle-même, un quiz au clic, un marché en classe et de vraies références.",
+      "tags": [
+        "Thème Equilibrium",
+        "Économie",
+        "Cours",
+        "Graphiques à curseurs",
+        "Quiz au clic",
+        "Notes de l’orateur"
+      ]
+    },
+    "supply-chain-logistics-talk": {
+      "title": "Exposé sur la logistique des chaînes d’approvisionnement",
+      "desc": "Quatorze diapositives dans le thème Manifest pour un exposé sur le fret mondial : une carte du monde des routes maritimes et un porte-conteneurs qui bougent quand vous présentez, un graphique de stock de sécurité en direct avec curseurs, du code, un tableau des points de passage stratégiques et une vraie citation. Remplacez-les par vos propres routes.",
+      "tags": [
+        "Thème Manifest",
+        "Chaînes d’approvisionnement",
+        "Logistique",
+        "Carte animée",
+        "Graphique à curseurs",
+        "Interactif"
+      ]
+    },
+    "the-trolley-problem": {
+      "title": "Le dilemme du tramway",
+      "desc": "Un exposé de philosophie dans le thème Aporia : la salle vote sur le cas de l’aiguillage et l’exposé suit sa réponse, puis la passerelle, ce qu’ont répondu 5 000 personnes en graphique en direct, les cas en table de vérité, et la doctrine du double effet en porte logique.",
+      "tags": [
+        "Thème Aporia",
+        "Éthique",
+        "Votes du public",
+        "Diapositives à embranchements",
+        "Tables de vérité",
+        "Graphiques"
+      ]
+    },
+    "thinking-in-blocks": {
+      "title": "Penser par blocs",
+      "desc": "Onze diapositives dans le thème Partition sur la structure des matrices, dessinées en matrices par blocs : C = AB coefficient par coefficient, produits par blocs, une galerie de neuf structures, une LU pas à pas, le complément de Schur, des images de rang faible par SVD et une application 2 × 2, chacune une intégration en direct modifiable dans un formulaire.",
+      "tags": [
+        "Thème Partition",
+        "Algèbre linéaire",
+        "Structure des matrices",
+        "Schémas par blocs",
+        "Interactif"
+      ]
+    },
+    "transit-proposal": {
+      "title": "Projet de transport en commun",
+      "desc": "Onze diapositives dans le thème Transit proposant une ligne transversale pour une ville fictive : le pied de page est l’itinéraire de l’exposé, des stations qui mènent à leurs parties, un sélecteur de ligne sur le plan du réseau, un calculateur d’itinéraire qui compare les trajets, un graphique de fréquence à curseurs et des avis de service.",
+      "tags": [
+        "Thème Transit",
+        "Urbanisme",
+        "Calculateur d’itinéraire",
+        "Graphique à curseurs",
+        "Interactif"
+      ]
+    },
+    "unix-shell-workshop": {
+      "title": "Atelier shell Unix",
+      "desc": "Onze diapositives en fenêtres de terminal dans le thème Prompt pour un atelier shell Unix : des titres tapés à l’invite, une barre d’état tmux, un shell simulé sur un projet d’exemple, un pipeline construit étape par étape, des boucles et un premier script, un graphique de la loi d’Amdahl à curseurs et un exercice.",
+      "tags": [
+        "Thème Prompt",
+        "Shell Unix",
+        "Atelier",
+        "Graphique à curseurs",
+        "Interactif"
+      ]
+    },
+    "why-a-fifth-sounds-right": {
+      "title": "Pourquoi la quinte sonne juste",
+      "desc": "Un cours de musique sur la consonance : faites varier un rapport de fréquences et voyez deux ondes se caler sur un motif, écoutez-le, puis comprenez pourquoi avec la série harmonique, une courbe de rugosité et le tempérament, avec des partitions qui se construisent et se jouent.",
+      "tags": [
+        "Notation musicale",
+        "Graphique à curseurs",
+        "Intégration HTML"
+      ]
+    },
+    "world-war-ii-history-lecture": {
+      "title": "Cours d’histoire sur la Seconde Guerre mondiale",
+      "desc": "Onze diapositives sur la Seconde Guerre mondiale à la manière d’un dossier d’archives, racontées sur treize frises : le chemin vers la guerre, l’Europe et le Pacifique sur des dates communes, la Shoah, un tableau des pertes, l’ordre d’après-guerre et des questions de discussion. Les dates et les détails sont dans les notes de l’orateur.",
+      "tags": [
+        "Histoire",
+        "Seconde Guerre mondiale",
+        "Cours",
+        "Frises chronologiques",
+        "Notes de l’orateur"
+      ]
+    }
+  }
+}

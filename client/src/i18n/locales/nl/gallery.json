@@ -1,0 +1,616 @@
+{
+  "_review": [
+    "*"
+  ],
+  "_note": "Drafted by Claude from en/gallery.json on 2026-12-05; waiting for a native speaker's review. Empty _review once reviewed.",
+  "fields": {
+    "Architecture": "Architectuur",
+    "Art": "Kunst",
+    "Astronomy": "Sterrenkunde",
+    "Biology": "Biologie",
+    "Business": "Bedrijfsleven",
+    "Chemistry": "Scheikunde",
+    "Design": "Ontwerp",
+    "Earth and environment": "Aarde en milieu",
+    "Economics": "Economie",
+    "Engineering": "Techniek",
+    "Engineering and CS": "Techniek en informatica",
+    "Food and cooking": "Eten en koken",
+    "Games": "Games",
+    "History": "Geschiedenis",
+    "Literature": "Literatuur",
+    "Mathematics": "Wiskunde",
+    "Medicine": "Geneeskunde",
+    "Music": "Muziek",
+    "Philosophy": "Filosofie",
+    "Physics": "Natuurkunde",
+    "Urban planning": "Stedenbouw"
+  },
+  "items": {
+    "chemistry": {
+      "title": "Periodiek systeem en cafeïne",
+      "desc": "Een periodiek systeem om te verkennen, en een cafeïnemolecuul uit PubChem dat je kunt draaien en waarop je kunt inzoomen.",
+      "tags": [
+        "Periodiek systeem",
+        "3D-molecuul"
+      ]
+    },
+    "circuit": {
+      "title": "Schakelingen, opgelost",
+      "desc": "Een spanningsdeler en een brug van Wheatstone, met meetwaarden uit de DC-solver en stroom die zichtbaar vloeit.",
+      "tags": [
+        "Schakeling"
+      ]
+    },
+    "exoplanets": {
+      "title": "Alle exoplaneten, altijd actueel",
+      "desc": "Een live dataset uit het NASA Exoplanet Archive, dagelijks bijgewerkt: de periode en massa van elke planeet, ontdekkingen per jaar en de nieuwste vondsten.",
+      "tags": [
+        "Live dataset",
+        "Grafiek met data"
+      ]
+    },
+    "feynman": {
+      "title": "Feynmandiagrammen",
+      "desc": "Gluonfusie tot een higgsdeeltje en comptonverstrooiing, getekend propagator voor propagator.",
+      "tags": [
+        "Feynmandiagram"
+      ]
+    },
+    "freebody": {
+      "title": "Krachten op een blok",
+      "desc": "Een blok dat van een helling glijdt en een slee die schuin wordt voortgetrokken, met elke kracht in een eigen stap.",
+      "tags": [
+        "Vrijlichaamsdiagram"
+      ]
+    },
+    "gaia": {
+      "title": "De zonsomgeving",
+      "desc": "Elke goed gemeten ster binnen 50 parsec, uit het Gaia-archief van ESA: een HR-diagram en daarna aantallen die groeien met het kwadraat van de afstand.",
+      "tags": [
+        "Live dataset",
+        "Grafiek met data"
+      ]
+    },
+    "gantt": {
+      "title": "Een waarneemproject plannen",
+      "desc": "Een jaar aan aanvragen, waarneemruns en analyse als ganttdiagram, deel voor deel opgebouwd, en daarna een driejarige subsidie in maanden.",
+      "tags": [
+        "Ganttdiagram"
+      ]
+    },
+    "geometry": {
+      "title": "Euclides I.1",
+      "desc": "Een gelijkzijdige driehoek met passer en liniaal, daarna de stelling van Thales. Versleep de punten.",
+      "tags": [
+        "Meetkundige constructie"
+      ]
+    },
+    "logic": {
+      "title": "Digitale logica",
+      "desc": "Een halve opteller om op te klikken, daarna een SPI-byte als timingdiagram.",
+      "tags": [
+        "Logisch schema",
+        "Timingdiagram"
+      ]
+    },
+    "navier-stokes": {
+      "title": "Navier–Stokes",
+      "desc": "De navier-stokesvergelijking term voor term toegelicht, daarna poiseuillestroming tussen twee platen, getekend in TikZ.",
+      "tags": [
+        "Stromingsleer",
+        "Interactieve vergelijking",
+        "TikZ-diagram"
+      ]
+    },
+    "optics": {
+      "title": "Lenzen, spiegels en licht",
+      "desc": "Stralengangen straal voor straal getekend: een lens en een holle spiegel die hun beeld vinden, totale interne reflectie en een prisma dat wit licht splitst.",
+      "tags": [
+        "Stralendiagram"
+      ]
+    },
+    "orbitals": {
+      "title": "Orbitalen en oppervlakken",
+      "desc": "De bolfunctie Y₂¹ in WebGL, daarna een 3D-oppervlak dat vanzelf draait.",
+      "tags": [
+        "Bolfuncties",
+        "3D-grafiek"
+      ]
+    },
+    "rotation": {
+      "title": "Waarom sterrenstelsels te snel draaien",
+      "desc": "Een rotatiecurve met een donkere halo die je met schuifregelaars instelt, daarna de regel van Bayes term voor term uitgelegd.",
+      "tags": [
+        "Grafiek met schuifregelaars",
+        "Interactieve vergelijking"
+      ]
+    },
+    "venn": {
+      "title": "Venndiagrammen",
+      "desc": "De wetten van De Morgan stap voor stap ingekleurd, daarna een kansvraagstuk.",
+      "tags": [
+        "Venndiagram"
+      ]
+    },
+    "8-bit-talk": {
+      "title": "8-bit-presentatie",
+      "desc": "Zeven dia’s in het 8-bit thema Pixel, over hoe een CPU optelt: een titel met sterrenveld, een level-up-sectiekop, gouden pijlbullets met code in VT323, vergelijkingspanelen, een waarheidstabel en een byte aan bitcellen.",
+      "tags": [
+        "Thema Pixel",
+        "Informatica",
+        "Tabel",
+        "Vormen"
+      ]
+    },
+    "anatomy-lecture": {
+      "title": "Anatomiecollege",
+      "desc": "Tien platen in het thema Fabrica, met de uitstraling van een anatomische atlas, over de plexus brachialis: een gegraveerde titel, bullets die lezen als een legenda, een zenuwkaart om over te hoveren en niveau voor niveau te doorlopen, een verkenner van klinische letsels en een overzichtstabel. Vervang ze door je eigen structuren.",
+      "tags": [
+        "Thema Fabrica",
+        "College",
+        "Interactieve zenuwkaart",
+        "Klinische correlaties",
+        "Sprekersnotities"
+      ]
+    },
+    "anatomy-of-a-fugue": {
+      "title": "Anatomie van een fuga",
+      "desc": "Bachs Fuga in c-klein (BWV 847) ontleed in het thema Stretto: het thema en zijn antwoord als afspeelbare notatie, hun contouren in een live grafiek, de expositie in drie stemmen, een maat-voor-maatkaart van elke inzet en het slot boven het orgelpunt.",
+      "tags": [
+        "Thema Stretto",
+        "Bach",
+        "Contrapunt",
+        "Muzieknotatie",
+        "Ganttdiagram",
+        "Grafieken"
+      ]
+    },
+    "architecture-design-review": {
+      "title": "Architectonische ontwerpreview",
+      "desc": "Elf dia’s in het thema Parti voor een schetsontwerpreview van een huis op een helling: een voorblad met titelhoek, een situatietekening, een plattegrond van de entreeverdieping en een doorsnede als tekeningen, toelichtingen, ruimtelabels, een revisiewolk en een ruimtestaat. Vervang ze door je eigen project en tekeningen.",
+      "tags": [
+        "Thema Parti",
+        "Architectuur",
+        "Ontwerpreview",
+        "Tekeningen",
+        "Studio"
+      ]
+    },
+    "bauhaus-lecture": {
+      "title": "Bauhauscollege",
+      "desc": "Elf dia’s in het rood-zwart-witte thema Bauhaus: een inhoudsopgave die naar elk deel schuift zodra je het bereikt, een curriculumdiagram en werkplaatspictogrammen opgebouwd uit vormen, en een anime.js-tijdlijn die afspeelt en waar je doorheen kunt scrollen.",
+      "tags": [
+        "Thema Bauhaus",
+        "Geanimeerde inhoudsopgave",
+        "anime.js",
+        "Vormen"
+      ]
+    },
+    "beamer-seminar-talk": {
+      "title": "Beamer-seminarpresentatie",
+      "desc": "Tien frames in Beamer-stijl in het thema Lemma over de tussenwaardestelling: een klikbare inhoudsopgave, een ε–δ-grafiek met hovernotities, een quiz over continuïteit, bewijzen die regel voor regel verschijnen, een stapsgewijze bisectie en schuifregelaars voor het niveau, de foutgrens en een derdegraadsfunctie.",
+      "tags": [
+        "Thema Lemma",
+        "Wiskunde",
+        "Grafiek met schuifregelaars",
+        "Overlays"
+      ]
+    },
+    "bioinformatics-talk": {
+      "title": "Bio-informaticapresentatie",
+      "desc": "Tien dia’s in het thema DNA over het lezen van het CFTR-gen met long reads: een titel met dubbele helix, sequenties die base voor base gekleurd zijn, een alignment van de F508del-deletie, een pipeline voor variant calling, een tabel in tijdschriftstijl, een sequentielogo en een read-pileup.",
+      "tags": [
+        "Thema DNA",
+        "Genomica",
+        "Sequenties",
+        "Vormen"
+      ]
+    },
+    "classical-mechanics-seminar": {
+      "title": "Seminar klassieke mechanica",
+      "desc": "Tien dia’s in het thema Cycloid, Newton tegenover Lagrange: de brachistochroonrace op de titel, minimale werking onder elke titel, proposities voor de vergelijkingen, een sectievoettekst van kralen en vier vrijlichaamsdiagrammen die kracht voor kracht opbouwen, van een hellend vlak met wrijving tot een slinger.",
+      "tags": [
+        "Thema Cycloid",
+        "Minimale werking",
+        "Vrijlichaamsdiagrammen",
+        "Vergelijkingen"
+      ]
+    },
+    "close-reading-of-to-autumn": {
+      "title": "Close reading van „Aan de herfst”",
+      "desc": "Een voorbeeld-close-reading van Keats’ „Aan de herfst”: elke strofe met moeilijke woorden toegelicht bij hoveren en lagen van klank en beeldspraak klik voor klik, daarna de metrische scansie, de vorm en twee kritische lezingen.",
+      "tags": [
+        "HTML-embed",
+        "Tijdlijn",
+        "Bronvermeldingen"
+      ]
+    },
+    "cooking-class-recipe": {
+      "title": "Recept voor een kookles",
+      "desc": "Tien dia’s in het thema Mise die één recept doorlopen, een doordeweekse shakshuka: ingrediënten om af te vinken, een portieschaler die omrekent tussen metrische en Amerikaanse eenheden, genummerde stappen, kooktips op plakbriefjes, een voedingswaardetabel en variaties. Vervang het door je eigen recept.",
+      "tags": [
+        "Thema Mise",
+        "Recepten",
+        "Koken",
+        "Eten",
+        "Interactief"
+      ]
+    },
+    "design-review": {
+      "title": "Ontwerpreview",
+      "desc": "Negen technische tekenbladen in het thema Mission, voor de ontwerpreview van een draagraket: een stuklijst gekoppeld aan de tekening, een filter op eisen, een subsysteemdiagram, schuifregelaars voor de raketvergelijking, een baanplanner, een lanceerconsole en een go/no-go-peiling.",
+      "tags": [
+        "Thema Mission",
+        "Techniek",
+        "Grafiek met schuifregelaars",
+        "Interactief"
+      ]
+    },
+    "dynamical-systems-lecture": {
+      "title": "College dynamische systemen",
+      "desc": "Elf dia’s in het thema Separatrix voor een eerste college over dynamische systemen: een lorenzattractor die zichzelf tekent, richtingsvelden, lineaire en niet-lineaire faseportretten als live grafieken, de separatrix van de slinger, een nachtelijke rösslerscheidingsdia, gevoelige afhankelijkheid, de logistieke afbeelding en roofdier-prooimodellen.",
+      "tags": [
+        "Thema Separatrix",
+        "Dynamische systemen",
+        "Chaos",
+        "Faseportretten",
+        "Interactief"
+      ]
+    },
+    "electricity-magnetism-lecture": {
+      "title": "College elektriciteit en magnetisme",
+      "desc": "Een college van 50 minuten om zelf af te maken: de wet van Coulomb, veldlijnen met een live schuifregelaar, een conceptvraag, de wet van Gauss, een RC-schakeling, inductie en de vergelijkingen van Maxwell, met placeholders om in te vullen.",
+      "tags": [
+        "Natuurkunde",
+        "College",
+        "Grafieken",
+        "Schakelingen",
+        "Vergelijkingen"
+      ]
+    },
+    "falling-block-game-talk": {
+      "title": "Presentatie met vallende blokken",
+      "desc": "Drie dia’s in het thema Blockfall: een titel waarvan het blok in de put valt zodra je presenteert, een inhoudsopgave in genummerde cellen en een puzzel met vallende blokken om live op de dia te spelen, met score, levels en een vak voor het volgende blok, en toetsen die terug naar de presentatie gaan als het spel gepauzeerd is.",
+      "tags": [
+        "Thema Blockfall",
+        "Spel",
+        "Speelbare embed",
+        "Inhoudsopgave",
+        "Drie dia’s"
+      ]
+    },
+    "geometry-constructions-lesson": {
+      "title": "Les meetkundige constructies",
+      "desc": "Vijftien dia’s in het thema Quadrille voor een les op de middelbare school over passer en liniaal: negen constructies die zichzelf klik voor klik tekenen, van Euclides’ gelijkzijdige driehoek via de centra van een driehoek tot de stelling van Thales, met stellingkaders, een bewijs in twee kolommen en een exit ticket.",
+      "tags": [
+        "Thema Quadrille",
+        "Meetkunde",
+        "Constructies",
+        "Middelbare school",
+        "Interactief"
+      ]
+    },
+    "how-a-cell-divides": {
+      "title": "Hoe een cel zich deelt",
+      "desc": "Elf dia’s in het thema Cell voor een toegankelijk college celbiologie: een cel om te benoemen, membraanpotentiaal volgens Nernst en GHK, van osmose tot lysis, FRAP die D terugvindt, de celcyclus onder checkpointremmers, een spoelfiguur die op elk kinetochoor wacht, groeicurven en kernen geteld onder een microscoop.",
+      "tags": [
+        "Thema Cell",
+        "Celbiologie",
+        "Mitose",
+        "Microscopie",
+        "College",
+        "Interactief"
+      ]
+    },
+    "how-a-linux-machine-works": {
+      "title": "Hoe een Linux-machine werkt",
+      "desc": "Elf dia’s in het thema Runlevel voor een toegankelijk college over systemen: een opstartproces dat afspeelt, een menu voor de lengte van de presentatie, de mappenstructuur, permissiebits met umask, een procesboom om signalen naar te sturen, redirecties die werken zoals in bash, de CFS-scheduler, cgroups met een OOM-kill, pakketresolutie en een zelftoets.",
+      "tags": [
+        "Thema Runlevel",
+        "Besturingssystemen",
+        "Systeembeheer",
+        "Systeemprogrammering",
+        "Interactief"
+      ]
+    },
+    "how-maps-shape-what-we-see": {
+      "title": "Hoe kaarten bepalen wat we zien",
+      "desc": "Twaalf dia’s in het thema Graticule als inleiding op kaarten en ruimtelijke data: hoogtelijnen om te lezen, één punt in drie coördinatenstelsels, vijf projecties met de indicatrix van Tissot, grootcirkels en loxodromen, schaal, vier manieren om een kaart in te delen in klassen, reliëfschaduw, Morans I en IDW. Alles is te bewerken in een formulier.",
+      "tags": [
+        "Thema Graticule",
+        "Cartografie",
+        "GIS",
+        "Kaartprojecties",
+        "Ruimtelijke statistiek",
+        "Interactief"
+      ]
+    },
+    "inside-the-atom": {
+      "title": "In het atoom",
+      "desc": "Veertien dia’s in het thema Valence als inleiding op atomen en basisscheikunde: bouw een atoom, het goudfoliexperiment van Rutherford, orbitalen op volgorde gevuld, het periodiek systeem, isotopen en atoommassa, de mol, bindingen en 3D-vormen, en reactievergelijkingen kloppend maken. Alles draait op echte data en is te bewerken in een formulier.",
+      "tags": [
+        "Thema Valence",
+        "Scheikunde",
+        "Atoombouw",
+        "Periodiek systeem",
+        "Stoichiometrie",
+        "Interactief"
+      ]
+    },
+    "journal-club-paper": {
+      "title": "Artikel voor de journal club",
+      "desc": "Twaalf dia’s in het thema Preprint over temperaturen en metalliciteiten van M-dwergen uit APOGEE met The Cannon: een abstract, hovernotities bij de vergelijking van het model, een teststap met schuifregelaars, de figuren uit het artikel in wisselende panelen, een booktabs-tabel, een dia voor Reviewer 2 en echte referenties.",
+      "tags": [
+        "Thema Preprint",
+        "Journal club",
+        "Grafiek met schuifregelaars",
+        "Bronvermeldingen",
+        "Interactief"
+      ]
+    },
+    "listening-to-spacetime": {
+      "title": "Luisteren naar de ruimtetijd",
+      "desc": "Twaalf dia’s in het thema Inspiral als inleiding op zwaartekrachtgolven: testdeeltjes onder beide polarisaties, wat een golf sterk maakt, de chirp met geluid, een interferometer, signaal tegenover ruis, een zoektocht met matched filtering, twee detectoren en de hemel, en de snelheid van de zwaartekracht. Alles is te bewerken in een formulier.",
+      "tags": [
+        "Thema Inspiral",
+        "Zwaartekrachtgolven",
+        "Algemene relativiteitstheorie",
+        "Astrofysica",
+        "Colloquium",
+        "Interactief"
+      ]
+    },
+    "machine-learning-lecture": {
+      "title": "College machine learning",
+      "desc": "Elf dia’s in het thema Holdout over hoe modellen leren: gradient descent, lineaire en logistische regressie, k-nearest neighbors, k-means, overfitting, een klein neuraal netwerk en ROC-curven, elk live getraind op de dia met geseede speelgoeddata die je kunt aanpassen, afgesloten met een model card.",
+      "tags": [
+        "Thema Holdout",
+        "Machine learning",
+        "College",
+        "Live modellen",
+        "Interactief"
+      ]
+    },
+    "open-source-package-talk": {
+      "title": "Presentatie over een open-sourcepakket",
+      "desc": "Tien dia’s in het thema Upstream, naar het voorbeeld van een repositorypagina, over het Python-pakket spotgp: topiclabels en knoppen met tellers, README-koppen, een diff, vijf soorten meldingen, een gestreepte tabel, repositorykaarten, een tijdlijn van releases, een testrun en een jaar aan echte commits.",
+      "tags": [
+        "Thema Upstream",
+        "Open source",
+        "Python",
+        "Diff"
+      ]
+    },
+    "parallax-research-talk": {
+      "title": "Parallax-onderzoekspresentatie",
+      "desc": "Dertien dia’s in het thema Parallax, de eigen stijl van Parallax, voor een onderzoekspresentatie over waarom sterrenstelsels te snel draaien: titel- en sectiedia’s in inkt, een live rotatiecurve met schuifregelaars, een vergelijking die zichzelf uitlegt, code, een tabel en echte bronvermeldingen. Vervang ze door je eigen onderzoek.",
+      "tags": [
+        "Thema Parallax",
+        "Onderzoekspresentatie",
+        "Grafiek met schuifregelaars",
+        "Interactieve vergelijking",
+        "Bronvermeldingen"
+      ]
+    },
+    "particle-physics-colloquium": {
+      "title": "Colloquium deeltjesfysica",
+      "desc": "Elf dia’s in het donkere thema Beamline over hoe een deeltjesversneller een deeltje vindt: bundels die je kunt laten botsen, de versnellerketen als inhoudsopgave, schuifregelaars voor snelheid en magneten, live botsingsfrequenties, zes detectorsignaturen, een eventdisplay met invariante massa en een higgspiek die groeit met de data.",
+      "tags": [
+        "Thema Beamline",
+        "Deeltjesfysica",
+        "Grafiek met schuifregelaars",
+        "Bronvermeldingen",
+        "Interactief"
+      ]
+    },
+    "perspective-workshop": {
+      "title": "Workshop perspectief",
+      "desc": "Een tekenles in het thema Veduta: versleep het verdwijnpunt en een kamer in eenpuntsperspectief wordt opnieuw getekend, verplaats de ooghoogte en een doos in tweepuntsperspectief draait, halveer en herhaal een muur met diagonalen, zie 1/d-verkorting in een live grafiek, en daarna een korte geschiedenis, veelgemaakte fouten en oefeningen.",
+      "tags": [
+        "Thema Veduta",
+        "Tekenen",
+        "Live meetkunde",
+        "Grafiek",
+        "Oefeningen"
+      ]
+    },
+    "planetary-science-talk": {
+      "title": "Presentatie planetologie",
+      "desc": "Tweeëntwintig dia’s in het thema Regolith over de evolutie van Venus, van de kern tot de ruimte: een opengewerkte planeet tot aan de kern en een dalende sonde die bewegen zodra je presenteert, figuur 1 uit Garcia et al. (2026) als interactieve doorsnede van modelaannames, live grafieken en vergelijkingen.",
+      "tags": [
+        "Thema Regolith",
+        "Planetologie",
+        "Venus",
+        "Interactieve figuur",
+        "Grafieken met schuifregelaars",
+        "Vergelijkingen"
+      ]
+    },
+    "platform-architecture-review": {
+      "title": "Review van een platformarchitectuur",
+      "desc": "Een architectuurreview van een fictief factureringsplatform, in Fanout: een systeem dat zich opbouwt naarmate een request het bereikt, een contextweergave die openklapt in containers, een latency-waterval, failover-negens, M/M/c-schaling, een wachtrij, kosten per tenant, SLO-burnrates en een besluitenlog. Elk diagram is te bewerken in een formulier.",
+      "tags": [
+        "Thema Fanout",
+        "Softwarearchitectuur",
+        "Systeemontwerp",
+        "Betrouwbaarheid",
+        "SaaS",
+        "Interactief"
+      ]
+    },
+    "probability-and-statistics-lecture": {
+      "title": "College kansrekening en statistiek",
+      "desc": "Een inleidend college van tien dia’s in Quincunx: een live bord van Galton op de titel, daarna muntworpen, twee dobbelstenen, de centrale limietstelling, π via Monte Carlo, bayesiaans bijwerken, betrouwbaarheidsintervallen en een hypothesetoets. Elk is een geseed experiment waarvan woorden en getallen te bewerken zijn in een formulier.",
+      "tags": [
+        "kansrekening",
+        "statistiek",
+        "simulatie",
+        "bayesiaanse inferentie",
+        "college"
+      ]
+    },
+    "quantum-mechanics-lecture": {
+      "title": "College kwantummechanica",
+      "desc": "Zestien dia’s in het thema Eigenstate voor een eerste college kwantummechanica: twee spleten, één foton tegelijk, plaats en impuls, de schrödingervergelijking, een deeltje in een doos, de oscillator en de orbitalen van waterstof, een golfpakket dat door een barrière tunnelt, en het meten van een spin.",
+      "tags": [
+        "Thema Eigenstate",
+        "Kwantummechanica",
+        "Golffuncties",
+        "Tunneling",
+        "Interactief"
+      ]
+    },
+    "race-car-engineering-talk": {
+      "title": "Presentatie over raceauto-techniek",
+      "desc": "Dertien dia’s in het thema Downforce over de techniek van een raceauto: het reglement als ontwerpkader, downforce die groeit met het kwadraat van de snelheid in een live grafiek, een rondetijdmodel voor vleugelafstellingen op twee circuits, de hybride krachtbron, banden en hun werkvenster, en gewicht en veiligheid.",
+      "tags": [
+        "Thema Downforce",
+        "Techniek",
+        "Aerodynamica",
+        "Autosport",
+        "Interactief"
+      ]
+    },
+    "science-case": {
+      "title": "Wetenschappelijke onderbouwing",
+      "desc": "Twaalf dia’s in het marineblauw-rode thema Kourou, die pleiten voor een lander op Enceladus: een titel met sterrenveld, statistiekkaarten die hun verhaal openen, een tijdlijn om doorheen te klikken, een ballistische grafiek met schuifregelaar en een kaart van landingsplaatsen waarop je de ellips versleept.",
+      "tags": [
+        "Thema Kourou",
+        "Planetologie",
+        "Grafiek met schuifregelaars",
+        "Interactief"
+      ]
+    },
+    "seed-pitch": {
+      "title": "Seed-pitch",
+      "desc": "Tien spreadsheettabbladen in het thema Ledger, voor de seedronde van een fictief bedrijf: flipkaarten, een voorbereidingslijst met dagkiezer en hotspots, een marktmodel, tractiebalken, schuifregelaars voor unit economics, een versleepbare concurrentiekaart en een verdeler van middelen die altijd optelt tot 100%.",
+      "tags": [
+        "Thema Ledger",
+        "Startup-pitch",
+        "Grafiek met schuifregelaars",
+        "Interactief"
+      ]
+    },
+    "software-design-talk": {
+      "title": "Presentatie over softwareontwerp",
+      "desc": "Tien dia’s in het thema Gutter over ports and adapters: de gutter en statusbalk van een editor rond elke dia, TypeScript in code-elementen en in codeblokken met bestandstabs, een architectuurdiagram opgebouwd uit vormen, en callouts voor notities, tips en waarschuwingen.",
+      "tags": [
+        "Thema Gutter",
+        "Code",
+        "Vormen",
+        "Callouts"
+      ]
+    },
+    "space-science-public-talk": {
+      "title": "Publiekslezing ruimtewetenschap",
+      "desc": "Een publiekslezing sterrenkunde van negen dia’s in het thema Zenith: ruimtevaartfoto’s van rand tot rand, elk met bronvermelding in een bijschrift. Fotokaarten linken naar elke halte; Mars heeft zes hotspots, de Pilaren der Schepping vegen van zichtbaar licht naar infrarood, een tijdlijn op schaal opent elke missie en een galerij opent op volledige grootte.",
+      "tags": [
+        "Thema Zenith",
+        "Sterrenkunde",
+        "Publiekslezing",
+        "Ruimtefoto’s",
+        "Interactief"
+      ]
+    },
+    "special-relativity-lecture": {
+      "title": "College speciale relativiteitstheorie",
+      "desc": "Dertien Beamer-frames in het thema Turin voor een eerste college speciale relativiteitstheorie: γ, lengtecontractie en ruimtetijddiagrammen met schuifregelaars, een lichtklok en de wereldlijnen van de tweeling om mee te spelen, snelheidsoptelling, muonen uit kosmische straling, vier paradoxen om open te klikken, en E² = (pc)² + (mc²)².",
+      "tags": [
+        "Thema Turin",
+        "Natuurkunde",
+        "Grafiek met schuifregelaars",
+        "Interactief"
+      ]
+    },
+    "supply-and-demand-lecture": {
+      "title": "College vraag en aanbod",
+      "desc": "Zeventien dia’s in het thema Equilibrium voor een eerste college over vraag en aanbod: live grafieken waarin je de prijs versleept, de curven verschuift, een belasting toevoegt en de maximale opbrengst vindt, een vergelijking die zichzelf uitlegt, een klikquiz, een klassikale markt en echte referenties.",
+      "tags": [
+        "Thema Equilibrium",
+        "Economie",
+        "College",
+        "Grafieken met schuifregelaars",
+        "Klikquiz",
+        "Sprekersnotities"
+      ]
+    },
+    "supply-chain-logistics-talk": {
+      "title": "Presentatie over supply chain en logistiek",
+      "desc": "Veertien dia’s in het thema Manifest voor een presentatie over wereldwijd vrachtvervoer: een wereldkaart met scheepvaartroutes en een containerschip die bewegen zodra je presenteert, een live grafiek van veiligheidsvoorraad met schuifregelaars, code, een tabel van knelpunten en een echte bronvermelding. Vervang ze door je eigen routes.",
+      "tags": [
+        "Thema Manifest",
+        "Toeleveringsketens",
+        "Logistiek",
+        "Geanimeerde kaart",
+        "Grafiek met schuifregelaars",
+        "Interactief"
+      ]
+    },
+    "the-trolley-problem": {
+      "title": "Het trolleyprobleem",
+      "desc": "Een filosofiepresentatie in het thema Aporia: de zaal stemt over het wisselgeval en de presentatie volgt het antwoord, daarna de voetgangersbrug, wat 5.000 mensen zeiden als live grafiek, de gevallen als waarheidstabel en de leer van het dubbele effect als logische poort.",
+      "tags": [
+        "Thema Aporia",
+        "Ethiek",
+        "Publieksstemmingen",
+        "Vertakkende dia’s",
+        "Waarheidstabellen",
+        "Grafieken"
+      ]
+    },
+    "thinking-in-blocks": {
+      "title": "Denken in blokken",
+      "desc": "Elf dia’s in het thema Partition over matrixstructuur, getekend als gepartitioneerde matrices: C = AB element voor element, blokproducten, een galerij van negen structuren, een stapsgewijze LU-ontbinding, het Schur-complement, low-rank-beelden met SVD en een 2 × 2-afbeelding, elk een live embed die je in een formulier bewerkt.",
+      "tags": [
+        "Thema Partition",
+        "Lineaire algebra",
+        "Matrixstructuur",
+        "Blokdiagrammen",
+        "Interactief"
+      ]
+    },
+    "transit-proposal": {
+      "title": "Voorstel voor openbaar vervoer",
+      "desc": "Elf dia’s in het thema Transit die een dwarslijn voorstellen voor een fictieve stad: de voettekst is de route van de presentatie, met haltes die naar hun deel springen, een lijnkiezer boven de netkaart, een reisplanner die ritten vergelijkt, een frequentiegrafiek met schuifregelaars en reizigersberichten.",
+      "tags": [
+        "Thema Transit",
+        "Stedenbouw",
+        "Reisplanner",
+        "Grafiek met schuifregelaars",
+        "Interactief"
+      ]
+    },
+    "unix-shell-workshop": {
+      "title": "Workshop Unix-shell",
+      "desc": "Elf dia’s als terminalvenster in het thema Prompt voor een workshop over de Unix-shell: titels getypt achter een prompt, een tmux-statusbalk, een nagebootste shell op een voorbeeldproject, een pipeline die je stap voor stap opbouwt, lussen en een eerste script, een grafiek van de wet van Amdahl met schuifregelaars en een oefening.",
+      "tags": [
+        "Thema Prompt",
+        "Unix-shell",
+        "Workshop",
+        "Grafiek met schuifregelaars",
+        "Interactief"
+      ]
+    },
+    "why-a-fifth-sounds-right": {
+      "title": "Waarom een kwint goed klinkt",
+      "desc": "Een muziekcollege over consonantie: verschuif een frequentieverhouding en zie twee golven in een patroon vallen, hoor het, en ontdek waarom in de boventoonreeks, een ruwheidscurve en stemming, met partituren die zich opbouwen en afspelen.",
+      "tags": [
+        "Muzieknotatie",
+        "Grafiekschuifregelaars",
+        "HTML-embed"
+      ]
+    },
+    "world-war-ii-history-lecture": {
+      "title": "Geschiedeniscollege Tweede Wereldoorlog",
+      "desc": "Elf dia’s over de Tweede Wereldoorlog in de stijl van een archiefdossier, verteld op dertien tijdlijnen: de aanloop naar de oorlog, Europa en de Stille Oceaan op gedeelde data, de Holocaust, een tabel met slachtoffers, de naoorlogse orde en discussievragen. Data en details staan in de sprekersnotities.",
+      "tags": [
+        "Geschiedenis",
+        "Tweede Wereldoorlog",
+        "College",
+        "Tijdlijnen",
+        "Sprekersnotities"
+      ]
+    }
+  }
+}
