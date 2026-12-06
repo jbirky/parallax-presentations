@@ -513,31 +513,6 @@
       "short": "Présentez devant un public international",
       "title": "Donnez la même présentation dans toutes les langues",
       "lede": "Écrivez les diapositives une fois, puis ajoutez des langues. Chaque texte garde ses traductions à côté de lui : la mise en page, les figures et les sondages restent une seule présentation, et modifier l’original signale ses traductions comme obsolètes. Faites des brouillons avec le traducteur de votre navigateur, DeepL, Google ou votre application d’IA, puis relisez-les côte à côte. Chaque spectateur choisit sa langue, et un public en direct répond aux sondages sur son téléphone dans la sienne.",
-      "reviewLabel": "Le tableau de relecture de l’éditeur pour une traduction en espagnol",
-      "reviewTitle": "Relire les traductions",
-      "status": {
-        "current": "À jour",
-        "draft": "Brouillon",
-        "stale": "Obsolète"
-      },
-      "facts": [
-        [
-          "Brouillons",
-          "Votre navigateur, DeepL ou Google avec votre propre clé, ou votre application d’IA"
-        ],
-        [
-          "Spectateurs",
-          "Choisissent une langue à côté de Plein écran ; Parallax s’en souvient"
-        ],
-        [
-          "En direct",
-          "Les téléphones affichent la langue de chacun"
-        ],
-        [
-          "Exports",
-          "Une langue, ou un fichier hors ligne avec toutes"
-        ]
-      ],
       "langsLabel": "Afficher la diapositive en",
       "deckTitle": "Une diapositive en six langues, une présentation Parallax en direct",
       "caption": "En direct : choisissez une langue au-dessus de la diapositive",

@@ -20,7 +20,7 @@ import { geometryFromTemplate, GEOMETRY_SIZE } from '../utils/geometryDiagram'
 import { defaultPeriodic, periodicBox } from '../utils/periodicTable'
 import { defaultHarmonics } from '../utils/harmonicsView'
 import { MOLECULE_DEFAULTS } from '../utils/moleculeViewer'
-import { defaultEquation, EQUATION_SIZE } from '../utils/equationTerms'
+import { defaultEquation, EQUATION_SIZE, EQUATION_COLORS } from '../utils/equationTerms'
 import { defaultGraph, defaultGraph3d, GRAPH_COLORS } from '../utils/graphPage'
 import { figureElements } from '../utils/plotImport/toFigure'
 import { textHash } from '../utils/translations.js'
@@ -347,18 +347,29 @@ const BUILDERS = {
   'showcase-translate'() {
     const b = builder('showcase-translate')
     // English written, its other languages as drafts made from it
-    // (utils/translations.js; translateWords.js has the words)
+    // (utils/translations.js; translateWords.js has the words): the heading,
+    // the hint, and the equation's term labels, notes and sentence
     const langs = TRANSLATE_LANGS.filter(c => c !== 'en')
-    const text = (el, html) => {
-      const content = html(TRANSLATE_WORDS.en)
-      return { ...el, content, i18n: Object.fromEntries(langs.map(c => [c, { content: { t: html(TRANSLATE_WORDS[c]), s: textHash(content), d: true } }])) }
+    const en = TRANSLATE_WORDS.en
+    const translated = (el, fields) => ({ ...el, i18n: Object.fromEntries(langs.map(c => [c, Object.fromEntries(fields(TRANSLATE_WORDS[c]).map(([key, t, source]) => [key, { t, s: textHash(source), d: true }]))])) })
+    const html = (el, wrap) => translated({ ...el, content: wrap(en) }, w => [['content', wrap(w), wrap(en)]])
+    // The field equations, a term per part, in the light slide's colors
+    const colors = EQUATION_COLORS.light
+    const equation = {
+      ...defaultEquation(false),
+      latex: '\\term{t1}{G_{\\mu\\nu}} + \\term{t2}{\\Lambda g_{\\mu\\nu}} = \\term{t3}{\\frac{8\\pi G}{c^4}}\\,\\term{t4}{T_{\\mu\\nu}}',
+      terms: en.terms.map((t, i) => ({ id: `t${i + 1}`, label: t.label, note: t.note, color: colors[[0, 3, 4, 1][i]] })),
+      sentence: en.sentence,
     }
-    const point = s => '<li><p style="font-size: 28px; line-height: 1.4">' + s + '</p></li>'
-    return { ...b.deck('Why is the night sky dark?', false, [
+    const fields = w => [
+      ...w.terms.flatMap((t, i) => [[`terms.${i}.label`, t.label, en.terms[i].label], [`terms.${i}.note`, t.note, en.terms[i].note]]),
+      ['sentence', w.sentence, en.sentence],
+    ]
+    return { ...b.deck(en.title, false, [
       b.slide(false, [
-        text(b.heading(''), w => '<h2 style="margin: 0; font-size: 40px; line-height: 1.25; color: #1a1a1a">' + w.title + '</h2>'),
-        text({ id: b.id(), type: 'text', x: 60, y: 120, width: 840, height: 330, zIndex: 2 }, w => '<ul style="color: #1a1a1a">' + w.points.map(point).join('') + '</ul>'),
-        text(b.caption('', false), w => '<p style="text-align: center; margin: 0; font-size: 18px; line-height: 1.4; opacity: 0.72; color: #2a2a35">' + w.hint + '</p>'),
+        html(b.heading(''), w => '<h2 style="margin: 0; font-size: 40px; line-height: 1.25; color: #1a1a1a">' + w.title + '</h2>'),
+        translated(b.placed({ type: 'equation', ...equation }, EQUATION_SIZE), fields),
+        html(b.caption('', false), w => '<p style="text-align: center; margin: 0; font-size: 18px; line-height: 1.4; opacity: 0.72; color: #2a2a35">' + w.hint + '</p>'),
       ]),
     ]), lang: 'en', languages: langs }
   },

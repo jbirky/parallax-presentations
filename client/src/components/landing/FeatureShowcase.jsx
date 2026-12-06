@@ -99,39 +99,20 @@ const MANIFEST = `{
 
 // The translations panel's languages, each in its own name
 const ENDONYMS = { en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', ja: '日本語', zh: '中文' }
-// A few rows of the editor's review table for Spanish: the source, its
-// translation, and the status (landing.showcase.translate.status)
-const REVIEW_ROWS = [
-  ['Why is the night sky dark?', '¿Por qué es oscuro el cielo de noche?', 'current'],
-  ['But the universe has an age: light from…', 'Pero el universo tiene una edad: la luz de…', 'draft'],
-  ['And it expands, stretching distant light…', 'Y se expande, lo que estira la luz lejana…', 'stale'],
-]
-
-// The translations panel: the review table beside the deck, which a row of
-// languages over it switches between (the deck page's ?lang=)
-function TranslatePanel({ k, t }) {
+// The translations panel: the deck, which a row of languages over it switches
+// between (the deck page's ?lang=)
+function TranslatePanel({ k }) {
   const [lang, setLang] = useState(() => (TRANSLATE_LANGS.includes(activeLocale()) ? activeLocale() : 'en'))
   return (<>
     <h3>{k('title')}</h3>
     <p className="lp-lede">{k('lede')}</p>
-    <div className="lp-proof">
-      <div className="lp-proof-side">
-        <div className="lp-review" aria-label={k('reviewLabel')}>
-          <div className="lp-review-head"><span>{k('reviewTitle')}</span><span dir="ltr">English → Español</span></div>
-          <ul>{REVIEW_ROWS.map(([from, to, status]) => (
-            <li key={status}><span lang="en" dir="ltr">{from}</span><span lang="es" dir="ltr">{to}</span><b className={status}>{t(`landing.showcase.translate.status.${status}`)}</b></li>
-          ))}</ul>
-        </div>
-        <Facts rows={k('facts')} />
+    <div className="lp-proof-side lp-translate">
+      <div className="lp-langs" role="group" aria-label={k('langsLabel')}>
+        {TRANSLATE_LANGS.map(code => (
+          <button key={code} type="button" lang={code} aria-pressed={lang === code} onClick={() => { track('feature-lang', { lang: code }); setLang(code) }}>{ENDONYMS[code]}</button>
+        ))}
       </div>
-      <div className="lp-proof-side">
-        <div className="lp-langs" role="group" aria-label={k('langsLabel')}>
-          {TRANSLATE_LANGS.map(code => (
-            <button key={code} type="button" lang={code} aria-pressed={lang === code} onClick={() => { track('feature-lang', { lang: code }); setLang(code) }}>{ENDONYMS[code]}</button>
-          ))}
-        </div>
-        <Deck slug="showcase-translate" query={`?lang=${lang}`} title={k('deckTitle')} caption={k('caption')} />
-      </div>
+      <Deck slug="showcase-translate" query={`?lang=${lang}`} title={k('deckTitle')} caption={k('caption')} />
     </div>
     <Links words={k('links')} links={[['#docs/tutorials/translating']]} />
   </>)
@@ -250,7 +231,7 @@ function Panel({ feature, guestEnabled }) {
       </div>
       <Links words={k('links')} links={[['#docs/tutorials/export-sharing']]} />
     </>)
-    case 'translate': return <TranslatePanel k={k} t={t} />
+    case 'translate': return <TranslatePanel k={k} />
     case 'ai': return (<>
       <h3>{k('title')}</h3>
       <p className="lp-lede">{k('lede')}</p>

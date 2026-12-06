@@ -108,16 +108,27 @@ describe('the example decks', () => {
     expect(JSXGRAPH_PLOT).toContain(`cdn.jsdelivr.net/npm/jsxgraph@${devDependencies.jsxgraph}/`)
   })
 
-  it('has the translations showcase in six languages, each text a draft made from the English', () => {
+  it('has the translations showcase in six languages: the field equations, every text a draft made from the English', () => {
     const deck = exampleDeck('showcase-translate')
     expect(deck.lang).toBe('en')
     expect(deck.languages).toEqual(['es', 'fr', 'de', 'ja', 'zh'])
-    const texts = deck.slides[0].elements.filter(e => e.type === 'text')
-    expect(texts).toHaveLength(3)
-    for (const el of texts) {
+    const [title, equation, hint] = deck.slides[0].elements
+    expect(title.content).toContain('General relativity: a universal concept')
+    expect(equation.type).toBe('equation')
+    expect(equation.terms.map(t => t.label)).toEqual(['Curvature', 'Dark energy', 'Coupling', 'Matter and energy'])
+    for (const el of [title, hint]) {
       for (const lang of deck.languages) expect(el.i18n[lang].content).toMatchObject({ s: textHash(el.content), d: true })
     }
-    expect(texts[0].i18n.ja.content.t).toContain('なぜ夜空は暗いのか')
+    for (const lang of deck.languages) {
+      equation.terms.forEach((t, i) => {
+        expect(equation.i18n[lang][`terms.${i}.label`]).toMatchObject({ s: textHash(t.label), d: true })
+        expect(equation.i18n[lang][`terms.${i}.note`]).toMatchObject({ s: textHash(t.note), d: true })
+      })
+      expect(equation.i18n[lang].sentence).toMatchObject({ s: textHash(equation.sentence), d: true })
+      // The sentence's links to the terms survive translation
+      expect(equation.i18n[lang].sentence.t.match(/\]\(t\d\)/g)).toHaveLength(4)
+    }
+    expect(equation.i18n.ja['terms.0.label'].t).toBe('曲率')
   })
 
   it('makes a fresh deck each time, and nothing for a name it doesn’t have', () => {

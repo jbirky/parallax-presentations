@@ -509,31 +509,6 @@
       "short": "Present to international audiences",
       "title": "Give the same talk in any language",
       "lede": "Write the slides once, then add languages. Each text keeps its translations beside it, so the layout, figures and polls stay one presentation, and changing the source marks its translations out of date. Draft them with your browser’s translator, DeepL, Google or your AI app, and review them side by side. Viewers pick their language, and a live audience answers polls on their phones in theirs.",
-      "reviewLabel": "The editor’s review table for a Spanish translation",
-      "reviewTitle": "Review translations",
-      "status": {
-        "current": "Current",
-        "draft": "Draft",
-        "stale": "Out of date"
-      },
-      "facts": [
-        [
-          "Drafts",
-          "Your browser, DeepL or Google with your own key, or your AI app"
-        ],
-        [
-          "Viewers",
-          "Pick a language beside Fullscreen; Parallax remembers it"
-        ],
-        [
-          "Live",
-          "Phones show the audience’s own language"
-        ],
-        [
-          "Exports",
-          "One language, or an offline file with all of them"
-        ]
-      ],
       "langsLabel": "Show the slide in",
       "deckTitle": "A slide in six languages, a live Parallax deck",
       "caption": "Live: choose a language above the slide",

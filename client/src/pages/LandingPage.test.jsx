@@ -375,7 +375,7 @@ describe('what sets Parallax apart', () => {
     await act(async () => langs()[4].click())
     expect(showcaseDecks()).toEqual(['/examples/showcase-translate/deck?lang=ja'])
     expect(langs()[4].getAttribute('aria-pressed')).toBe('true')
-    expect([...el.querySelectorAll('.lp-review b')].map(b => b.textContent)).toEqual(['Current', 'Draft', 'Out of date'])
+    expect(el.querySelector('.lp-review')).toBeNull()
   })
 
   it('shows a matplotlib figure brought in a layer at a time', async () => {

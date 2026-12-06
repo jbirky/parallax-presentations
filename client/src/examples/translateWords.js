@@ -2,66 +2,151 @@
 // Copyright (c) 2026 Parallax Presentations LLC
 
 // The translations showcase deck's words (decks.js showcase-translate): its
-// heading, three points and the hint under them, in English (the source) and
-// the languages the landing page's Translations panel switches between.
-// Drafted by Claude on 2026-12-06; they wait for a native speaker's review,
-// so the deck keeps them as drafts.
+// heading, the Einstein field equations' four terms (label and note), the
+// sentence that reads the equation, and the hint under it, in English (the
+// source) and the languages the landing page's Translations panel switches
+// between. Drafted by Claude on 2026-12-06; they wait for a native speaker's
+// review, so the deck keeps them as drafts.
 
 export const TRANSLATE_LANGS = ['en', 'es', 'fr', 'de', 'ja', 'zh']
 
 export const TRANSLATE_WORDS = {
-  en: {
-    title: 'Why is the night sky dark?',
-    points: [
-      'In an endless, unchanging universe, every line of sight would end on a star.',
-      'But the universe has an age: light from the most distant stars hasn’t reached us yet.',
-      'And it expands, stretching distant light out of the visible.',
+  "en": {
+    "title": "General relativity: a universal concept",
+    "terms": [
+      {
+        "label": "Curvature",
+        "note": "How spacetime curves (the Einstein tensor)"
+      },
+      {
+        "label": "Dark energy",
+        "note": "The cosmological constant times the metric"
+      },
+      {
+        "label": "Coupling",
+        "note": "How strongly matter bends spacetime: very weakly"
+      },
+      {
+        "label": "Matter and energy",
+        "note": "What is where, and how it moves (the stress–energy tensor)"
+      }
     ],
-    hint: 'One slide, six languages: the layout stays, the words change',
+    "sentence": "[Spacetime’s curvature](t1) plus [dark energy](t2) equals [a tiny coupling](t3) times [the matter and energy in it](t4).",
+    "hint": "Click the slide, then press → for each term"
   },
-  es: {
-    title: '¿Por qué es oscuro el cielo de noche?',
-    points: [
-      'En un universo infinito e inmutable, cada línea de visión terminaría en una estrella.',
-      'Pero el universo tiene una edad: la luz de las estrellas más lejanas todavía no nos ha llegado.',
-      'Y se expande, lo que estira la luz lejana fuera del rango visible.',
+  "es": {
+    "title": "Relatividad general: un concepto universal",
+    "terms": [
+      {
+        "label": "Curvatura",
+        "note": "Cómo se curva el espacio-tiempo (el tensor de Einstein)"
+      },
+      {
+        "label": "Energía oscura",
+        "note": "La constante cosmológica por la métrica"
+      },
+      {
+        "label": "Acoplamiento",
+        "note": "Cuánto curva la materia el espacio-tiempo: muy poco"
+      },
+      {
+        "label": "Materia y energía",
+        "note": "Qué hay en cada lugar y cómo se mueve (el tensor de energía-momento)"
+      }
     ],
-    hint: 'Una diapositiva, seis idiomas: el diseño se mantiene, cambian las palabras',
+    "sentence": "[La curvatura del espacio-tiempo](t1) más [la energía oscura](t2) es igual a [un acoplamiento diminuto](t3) por [la materia y la energía que contiene](t4).",
+    "hint": "Haz clic en la diapositiva y presiona → para cada término"
   },
-  fr: {
-    title: 'Pourquoi le ciel nocturne est-il noir ?',
-    points: [
-      'Dans un univers infini et immuable, chaque ligne de visée finirait sur une étoile.',
-      'Mais l’univers a un âge : la lumière des étoiles les plus lointaines ne nous est pas encore parvenue.',
-      'Et il est en expansion, ce qui étire la lumière lointaine hors du visible.',
+  "fr": {
+    "title": "Relativité générale : un concept universel",
+    "terms": [
+      {
+        "label": "Courbure",
+        "note": "Comment l’espace-temps se courbe (le tenseur d’Einstein)"
+      },
+      {
+        "label": "Énergie noire",
+        "note": "La constante cosmologique multipliée par la métrique"
+      },
+      {
+        "label": "Couplage",
+        "note": "À quel point la matière courbe l’espace-temps : très peu"
+      },
+      {
+        "label": "Matière et énergie",
+        "note": "Ce qui se trouve où, et comment cela bouge (le tenseur énergie-impulsion)"
+      }
     ],
-    hint: 'Une diapositive, six langues : la mise en page reste, les mots changent',
+    "sentence": "[La courbure de l’espace-temps](t1) plus [l’énergie noire](t2) égale [un couplage minuscule](t3) fois [la matière et l’énergie qu’il contient](t4).",
+    "hint": "Cliquez sur la diapositive, puis appuyez sur → pour chaque terme"
   },
-  de: {
-    title: 'Warum ist der Nachthimmel dunkel?',
-    points: [
-      'In einem unendlichen, unveränderlichen Universum endete jede Sichtlinie auf einem Stern.',
-      'Aber das Universum hat ein Alter: Das Licht der fernsten Sterne hat uns noch nicht erreicht.',
-      'Und es dehnt sich aus und streckt fernes Licht über das Sichtbare hinaus.',
+  "de": {
+    "title": "Allgemeine Relativitätstheorie: ein universelles Konzept",
+    "terms": [
+      {
+        "label": "Krümmung",
+        "note": "Wie sich die Raumzeit krümmt (der Einstein-Tensor)"
+      },
+      {
+        "label": "Dunkle Energie",
+        "note": "Die kosmologische Konstante mal die Metrik"
+      },
+      {
+        "label": "Kopplung",
+        "note": "Wie stark Materie die Raumzeit krümmt: sehr schwach"
+      },
+      {
+        "label": "Materie und Energie",
+        "note": "Was wo ist und wie es sich bewegt (der Energie-Impuls-Tensor)"
+      }
     ],
-    hint: 'Eine Folie, sechs Sprachen: Das Layout bleibt, die Wörter wechseln',
+    "sentence": "[Die Krümmung der Raumzeit](t1) plus [Dunkle Energie](t2) ist gleich [einer winzigen Kopplung](t3) mal [der Materie und Energie darin](t4).",
+    "hint": "Klicken Sie auf die Folie und drücken Sie dann → für jeden Term"
   },
-  ja: {
-    title: 'なぜ夜空は暗いのか？',
-    points: [
-      '無限で変化しない宇宙なら、どの視線の先にも必ず星があるはずです。',
-      'しかし宇宙には年齢があり、最も遠い星の光はまだ地球に届いていません。',
-      'さらに宇宙は膨張していて、遠くの光は引き伸ばされ、目に見える範囲の外へ移ります。',
+  "ja": {
+    "title": "一般相対性理論：普遍的な概念",
+    "terms": [
+      {
+        "label": "曲率",
+        "note": "時空の曲がり方（アインシュタイン・テンソル）"
+      },
+      {
+        "label": "ダークエネルギー",
+        "note": "宇宙定数と計量の積"
+      },
+      {
+        "label": "結合定数",
+        "note": "物質が時空を曲げる強さ。ごくわずか"
+      },
+      {
+        "label": "物質とエネルギー",
+        "note": "どこに何があり、どう動いているか（エネルギー・運動量テンソル）"
+      }
     ],
-    hint: '1枚のスライドを6つの言語で。レイアウトはそのまま、言葉だけが変わります',
+    "sentence": "[時空の曲率](t1)と[ダークエネルギー](t2)の和は、[ごく小さな結合定数](t3)と[そこにある物質とエネルギー](t4)の積に等しい。",
+    "hint": "スライドをクリックし、→ キーで項を一つずつ表示"
   },
-  zh: {
-    title: '夜空为什么是黑的？',
-    points: [
-      '在一个无限且永恒不变的宇宙中，每条视线最终都会落在一颗恒星上。',
-      '但宇宙有年龄：最遥远恒星的光还没有到达我们这里。',
-      '而且宇宙在膨胀，把远处的光拉伸到可见光范围之外。',
+  "zh": {
+    "title": "广义相对论：一个普适的概念",
+    "terms": [
+      {
+        "label": "曲率",
+        "note": "时空如何弯曲（爱因斯坦张量）"
+      },
+      {
+        "label": "暗能量",
+        "note": "宇宙学常数乘以度规"
+      },
+      {
+        "label": "耦合常数",
+        "note": "物质使时空弯曲的强度：非常微弱"
+      },
+      {
+        "label": "物质与能量",
+        "note": "何处有什么、如何运动（能量-动量张量）"
+      }
     ],
-    hint: '一张幻灯片，六种语言：版式不变，文字随之切换',
-  },
+    "sentence": "[时空的曲率](t1)加上[暗能量](t2)，等于[极小的耦合常数](t3)乘以[其中的物质与能量](t4)。",
+    "hint": "点击幻灯片，然后按 → 逐项显示"
+  }
 }
