@@ -11,7 +11,7 @@
 // Graticule, Eigenstate, Mise, Valence, Quadrille, Inspiral, Parti, Downforce,
 // Parallax, Parallax Dark, Fabrica, Manifest, Regolith, Equilibrium, Overtone, Sheaf, Cycloid,
 // Blockfall, Veduta, Aporia,
-// Stretto), which
+// Stretto, Datum), which
 // name the reveal.js theme they're drawn on (`reveal`). A theme is its colors;
 // Parallax's own can also have a font (`font`), which a deck's text is set in
 // until Settings › Font picks one (deckTextFont), text styles (`textStyles`,
@@ -82,6 +82,7 @@ const THEME_LIST = [
   { id: 'veduta', label: 'Veduta', background: '#f3ede1', text: '#3a322b', heading: '#231d19', link: '#2c5d7c', accent: '#b4432a', dark: false, reveal: 'white', font: "'Alegreya Sans', sans-serif", textStyles: { bodySize: 27, h1Size: 70, h2Size: 48, h3Size: 32, headingFont: "'Cormorant Garamond', Georgia, serif", headingWeight: 600 }, note: 'Drawing and linear perspective, as a draftsman’s plate: a tiled floor drawn out from the vanishing point, its rows measured by the diagonal, red chalk on laid paper' },
   { id: 'aporia', label: 'Aporia', background: '#efede7', text: '#2e2d33', heading: '#1c1b1f', link: '#2b5f8a', accent: '#c0392b', dark: false, reveal: 'white', font: "'Public Sans', sans-serif", textStyles: { bodySize: 26, h1Size: 66, h2Size: 44, h3Size: 30, headingFont: "'Newsreader', Georgia, serif", headingWeight: 600 }, note: 'Philosophy and ethics, in thought experiments: the trolley problem drawn on the title slide, a switch at night for sections, a fork under titles, premises and a therefore for arguments, truth tables, a balance for the Big Number' },
   { id: 'stretto', label: 'Stretto', background: '#1b2e25', text: '#ece4d0', heading: '#f7f0dd', link: '#9fcbe6', accent: '#e2b85a', dark: true, reveal: 'black', font: "'Jost', sans-serif", textStyles: { bodySize: 26, h1Size: 70, h2Size: 46, h3Size: 30, headingFont: "'EB Garamond', Georgia, serif", headingWeight: 600 }, note: 'Counterpoint and the Baroque, gold leaf on a harpsichord lid: a fugue’s exposition as a piano roll on the title slide, its map of entries for sections, the subject under titles, a voice’s ink for each bullet' },
+  { id: 'datum', label: 'Datum', background: '#f2f4f3', text: '#2c3640', heading: '#18212b', link: '#1f5aa6', accent: '#c63a2c', dark: false, reveal: 'white', font: "'Barlow', sans-serif", textStyles: { bodySize: 26, h1Size: 66, h2Size: 44, h3Size: 30, headingFont: "'Barlow Condensed', sans-serif", headingWeight: 600 }, note: 'Engineering design and CAD, a drawing sheet on drafting film: a wireframe gear in a CAD viewport on the title slide, its three orthographic views for sections, a dimension under titles, datum-triangle bullets, balloon numbers, a bill-of-materials table, a title-block footer' },
 ]
 
 const THEMES = Object.fromEntries(THEME_LIST.map(t => [t.id, t]))

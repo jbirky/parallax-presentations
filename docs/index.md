@@ -24,7 +24,7 @@ features:
     details: Graphs from your data that build up step by step, and circuits, Feynman diagrams, molecules and more.
     link: /tutorials/graphs
   - title: Themes
-    details: 53 built-in themes, your own colors and CSS, and themes you save to reuse.
+    details: 54 built-in themes, your own colors and CSS, and themes you save to reuse.
     link: /tutorials/themes
   - title: Presenting and export
     details: Speaker notes, a practice timer, drawing on slides, and export to HTML, offline HTML, PDF or PowerPoint.

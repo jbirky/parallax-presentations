@@ -3,8 +3,8 @@ import { THEME_LIST, themeOf, revealTheme, deckTextFont, deckTextStyles, slidePa
 
 describe('themes', () => {
   it('has reveal’s eleven and Parallax’s own, light and dark', () => {
-    expect(THEME_LIST.map(t => t.id)).toEqual(['black', 'white', 'league', 'beige', 'sky', 'night', 'serif', 'simple', 'solarized', 'moon', 'dracula', 'bauhaus', 'pixel', 'mission', 'turin', 'gutter', 'lemma', 'beamline', 'kourou', 'ledger', 'preprint', 'transit', 'trace', 'prompt', 'zenith', 'quincunx', 'partition', 'holdout', 'separatrix', 'runlevel', 'fanout', 'cell', 'graticule', 'eigenstate', 'mise', 'valence', 'quadrille', 'inspiral', 'parti', 'downforce', 'parallax', 'parallax-dark', 'fabrica', 'manifest', 'regolith', 'equilibrium', 'overtone', 'sheaf', 'cycloid', 'blockfall', 'veduta', 'aporia', 'stretto'])
-    expect(THEME_LIST.filter(t => !t.dark).map(t => t.id)).toEqual(['white', 'beige', 'sky', 'serif', 'simple', 'solarized', 'bauhaus', 'mission', 'turin', 'gutter', 'lemma', 'kourou', 'ledger', 'preprint', 'transit', 'trace', 'quincunx', 'partition', 'holdout', 'separatrix', 'runlevel', 'fanout', 'cell', 'graticule', 'eigenstate', 'mise', 'valence', 'quadrille', 'inspiral', 'parti', 'parallax', 'fabrica', 'manifest', 'regolith', 'equilibrium', 'overtone', 'sheaf', 'cycloid', 'veduta', 'aporia'])
+    expect(THEME_LIST.map(t => t.id)).toEqual(['black', 'white', 'league', 'beige', 'sky', 'night', 'serif', 'simple', 'solarized', 'moon', 'dracula', 'bauhaus', 'pixel', 'mission', 'turin', 'gutter', 'lemma', 'beamline', 'kourou', 'ledger', 'preprint', 'transit', 'trace', 'prompt', 'zenith', 'quincunx', 'partition', 'holdout', 'separatrix', 'runlevel', 'fanout', 'cell', 'graticule', 'eigenstate', 'mise', 'valence', 'quadrille', 'inspiral', 'parti', 'downforce', 'parallax', 'parallax-dark', 'fabrica', 'manifest', 'regolith', 'equilibrium', 'overtone', 'sheaf', 'cycloid', 'blockfall', 'veduta', 'aporia', 'stretto', 'datum'])
+    expect(THEME_LIST.filter(t => !t.dark).map(t => t.id)).toEqual(['white', 'beige', 'sky', 'serif', 'simple', 'solarized', 'bauhaus', 'mission', 'turin', 'gutter', 'lemma', 'kourou', 'ledger', 'preprint', 'transit', 'trace', 'quincunx', 'partition', 'holdout', 'separatrix', 'runlevel', 'fanout', 'cell', 'graticule', 'eigenstate', 'mise', 'valence', 'quadrille', 'inspiral', 'parti', 'parallax', 'fabrica', 'manifest', 'regolith', 'equilibrium', 'overtone', 'sheaf', 'cycloid', 'veduta', 'aporia', 'datum'])
     expect(themeOf('nope').id).toBe('black')
     expect(themeBackgroundStyle('sky').background).toMatch(/^radial-gradient/)
     expect(cssText({ backgroundColor: '#fff' })).toBe('background-color:#fff;')
@@ -150,6 +150,9 @@ describe('themes', () => {
     expect(deckTextFont('', 'stretto')).toBe("'Jost', sans-serif")
     expect(deckTextStyles(null, 'stretto')).toMatchObject({ headingFont: "'EB Garamond', Georgia, serif", headingWeight: 600, h2Size: 46 })
     expect(slidePalette({}, 'stretto')).toMatchObject({ text: '#ece4d0', heading: '#f7f0dd', link: '#9fcbe6', accent: '#e2b85a', dark: true })
+    expect(deckTextFont('', 'datum')).toBe("'Barlow', sans-serif")
+    expect(deckTextStyles(null, 'datum')).toMatchObject({ headingFont: "'Barlow Condensed', sans-serif", headingWeight: 600, h2Size: 44 })
+    expect(slidePalette({}, 'datum')).toMatchObject({ text: '#2c3640', heading: '#18212b', link: '#1f5aa6', accent: '#c63a2c', dark: false })
     // Colors of stability: Separatrix's, kept on a light background of a slide's own, and no other theme's
     expect(slidePalette({}, 'separatrix')).toMatchObject({ stable: '#1d5fa8', unstable: '#cf4f1b' })
     expect(slidePalette({ background: { type: 'color', color: '#f0f0e8' } }, 'separatrix')).toMatchObject({ stable: '#1d5fa8', unstable: '#cf4f1b' })
