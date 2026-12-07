@@ -26,3 +26,7 @@ docs/.vitepress/cache/
 *.tar
 *.rar
 *.7z
+
+# Python
+__pycache__/
+*.pyc
