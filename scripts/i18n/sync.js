@@ -24,6 +24,10 @@
 //   --only=de,fr                          some languages only (sources.json
 //                                         isn't updated, so the rest stay pending)
 //   --if-key                              without an API key, say so and exit 0
+//   --all-docs                            also every docs page a language lacks,
+//                                         or whose English changed since its translation
+//   --parallel=N                          requests at once (6)
+//   --pages=guide/billing.md,...          some docs pages only (with --only, for a trial)
 //
 // The key: ANTHROPIC_API_KEY in the environment, or that line of the repo's
 // .env (nothing else in it is read).
@@ -37,13 +41,15 @@ const root = path.join(__dirname, '..', '..')
 const rel = p => path.relative(root, p)
 const SOURCES = path.join(__dirname, 'sources.json')
 const MODEL = 'claude-opus-5-5'
-const PARALLEL = 6
 const BATCH = 120
 
 const args = process.argv.slice(2)
 const dryRun = args.includes('--dry-run')
 const init = args.includes('--init')
 const only = (args.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean)
+const allDocs = args.includes('--all-docs')
+const pagesOnly = (args.find(a => a.startsWith('--pages=')) || '').slice(8).split(',').filter(Boolean)
+const PARALLEL = Number((args.find(a => a.startsWith('--parallel=')) || '').slice(11)) || 6
 
 // The languages, as client/src/i18n/index.jsx lists them
 const indexSrc = fs.readFileSync(path.join(root, 'client/src/i18n/index.jsx'), 'utf8')
@@ -96,7 +102,7 @@ function catalogSets() {
 
 const DOCS = path.join(root, 'docs')
 const navJson = () => readJson(path.join(DOCS, 'nav.json'))
-const docPages = () => navJson().groups.flatMap(g => g.items.map(i => `${i.link}.md`)).filter(p => fs.existsSync(path.join(DOCS, p)))
+const docPages = () => navJson().groups.flatMap(g => g.items.map(i => `${i.link}.md`)).filter(p => fs.existsSync(path.join(DOCS, p)) && (!pagesOnly.length || pagesOnly.includes(p)))
 const navTexts = () => [...new Set(navJson().groups.flatMap(g => [g.text, ...g.items.map(i => i.text)]))]
 
 const CONTENT = path.join(root, 'server/content')
@@ -133,8 +139,14 @@ function pending(synced) {
   }
   for (const p of docPages()) {
     const h = hash(fs.readFileSync(path.join(DOCS, p)))
-    if (synced.docs[p] === h) continue
-    for (const code of LANGS) work.docs.push({ page: p, code, hash: h })
+    if (synced.docs[p] !== h) { for (const code of LANGS) work.docs.push({ page: p, code, hash: h }); continue }
+    if (!allDocs) continue
+    // The backlog: a language without the page, or with one made from older English
+    for (const code of LANGS) {
+      const own = path.join(DOCS, code, p)
+      const stamp = fs.existsSync(own) && /^---\nsource: ([0-9a-f]{12})\n/.exec(read(own))?.[1]
+      if (stamp !== h) work.docs.push({ page: p, code, hash: h })
+    }
   }
   for (const f of contentFiles()) {
     const h = hash(fs.readFileSync(path.join(CONTENT, f)))
@@ -151,10 +163,19 @@ function pending(synced) {
 let client
 function apiKey() {
   if (process.env.ANTHROPIC_API_KEY) return process.env.ANTHROPIC_API_KEY
-  const env = path.join(root, '.env')
-  if (!fs.existsSync(env)) return null
-  const m = /^ANTHROPIC_API_KEY=["']?([^"'\s]+)["']?\s*$/m.exec(read(env))
-  return m ? m[1] : null
+  // This checkout's .env, or, in a git worktree, the main checkout's
+  const roots = [root]
+  try {
+    const common = require('node:child_process').execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { cwd: root, encoding: 'utf8' }).trim()
+    roots.push(path.dirname(common))
+  } catch {}
+  for (const dir of roots) {
+    const env = path.join(dir, '.env')
+    if (!fs.existsSync(env)) continue
+    const m = /^ANTHROPIC_API_KEY=["']?([^"'\s]+)["']?\s*$/m.exec(read(env))
+    if (m) return m[1]
+  }
+  return null
 }
 
 const RULES = `You translate the user interface and documentation of Parallax, a presentation editor for science and teaching, from English.
@@ -168,7 +189,7 @@ const styleOf = code => `Translate into ${NAMES[code] || code} (${code}).${STYLE
 async function ask({ system, user, schema, label }) {
   const params = {
     model: MODEL,
-    max_tokens: 64000,
+    max_tokens: 128000,
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
     output_config: { effort: 'medium', ...(schema ? { format: { type: 'json_schema', schema } } : {}) },
@@ -333,7 +354,9 @@ async function ensureDocsLanguage(code) {
   const index = path.join(dir, 'index.md')
   if (!fs.existsSync(index)) {
     const markdown = read(path.join(DOCS, 'index.md'))
-    fs.writeFileSync(index, await translatePage({ code, markdown, kind: 'VitePress home page', label: `docs ${code} index.md` }))
+    const text = await translatePage({ code, markdown, kind: 'VitePress home page', label: `docs ${code} index.md` })
+    // Its links go to the pages in its own language, as es/ and zh/ do
+    fs.writeFileSync(index, text.replace(/^(\s*-?\s*link: )\/(?!\/)/gm, `$1/${code}/`))
   }
 }
 
@@ -375,7 +398,7 @@ async function main() {
     return
   }
   if (!keyCount && !work.docs.length && !work.content.length) {
-    if (!only.length) fs.writeFileSync(SOURCES, JSON.stringify(currentSources(), null, 1) + '\n')
+    if (!only.length && !pagesOnly.length) fs.writeFileSync(SOURCES, JSON.stringify(currentSources(), null, 1) + '\n')
     console.log('Translations are up to date.')
     return
   }
@@ -412,7 +435,7 @@ async function main() {
   })
 
   // Record what's synced: everything that went through, nothing that didn't
-  if (!only.length) {
+  if (!only.length && !pagesOnly.length) {
     const now = currentSources()
     const next = JSON.parse(JSON.stringify(synced))
     // A key that failed in any language keeps its old hash, so it stays pending
