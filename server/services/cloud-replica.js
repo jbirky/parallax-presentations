@@ -137,7 +137,14 @@ function createLog(file) {
 
 // decksDir(): the folder of the account's presentations, or null when no one
 // is signed in. WebSocket: the client the sync connects with (ws, in Node).
-function createReplicas({ decksDir, WebSocket = globalThis.WebSocket, log = console }) {
+function createReplicas({ decksDir, WebSocket: BaseWebSocket = globalThis.WebSocket, log = console }) {
+  // A socket closed while it's still connecting (a deck closed while
+  // offline) reports an error after the provider has stopped listening; in
+  // Node that would be an uncaught exception, so each socket keeps a
+  // listener of its own
+  const WebSocket = BaseWebSocket && typeof BaseWebSocket.prototype?.on === 'function'
+    ? class extends BaseWebSocket { constructor(...args) { super(...args); this.on('error', () => {}) } }
+    : BaseWebSocket
   // Open documents: id → { doc, log, refs, origins, state }
   const open = new Map()
 
@@ -229,6 +236,9 @@ function createReplicas({ decksDir, WebSocket = globalThis.WebSocket, log = cons
   async function sync(ids, { url, token, timeoutMs = SYNC_MS }) {
     const { HocuspocusProvider, HocuspocusProviderWebsocket } = require('@hocuspocus/provider')
     const results = {}
+    // Open in the editor: already in step as it changes (connect)
+    for (const id of ids) if (connected.has(id)) results[id] = 'synced'
+    ids = ids.filter(id => !connected.has(id))
     if (!ids.length) return results
     const socket = new HocuspocusProviderWebsocket({ url, WebSocketPolyfill: WebSocket, maxAttempts: 1, messageReconnectTimeout: timeoutMs })
     try {
@@ -252,6 +262,19 @@ function createReplicas({ decksDir, WebSocket = globalThis.WebSocket, log = cons
     return results
   }
 
+  // Sends the site the edits made here since it last confirmed (what it
+  // lacks, all the same if it has some already), as an update it confirms.
+  // The provider's own answer to the site's first message isn't confirmed,
+  // so it can't be waited on.
+  function pushEdits(provider, replica, doc) {
+    if (!replica.state.editedSince) return
+    const confirmed = replica.state.confirmed ? Buffer.from(replica.state.confirmed, 'base64') : undefined
+    let diff
+    try { diff = Y.encodeStateAsUpdate(doc, confirmed) } catch { diff = Y.encodeStateAsUpdate(doc) }
+    if (diff.byteLength > 2) provider.documentUpdateHandler(diff, PUSH)
+  }
+  const confirm = (id, doc) => saveState(id, { confirmed: b64(Y.encodeStateVector(doc)), syncedAt: new Date().toISOString(), editedSince: null })
+
   async function syncOne(id, { HocuspocusProvider, socket, token, timeoutMs }) {
     const held = acquire(id)
     const replica = open.get(id)
@@ -266,22 +289,13 @@ function createReplicas({ decksDir, WebSocket = globalThis.WebSocket, log = cons
           err ? reject(err) : resolve()
         }
         const timer = setTimeout(() => done(new Error('The site took too long to answer')), timeoutMs)
-        // Once the site has sent its side: the edits made here since the
-        // site last confirmed (what it lacks, all the same if it has some
-        // already), sent as an update it confirms. The provider's own
-        // answer to the site's first message isn't confirmed, so it can't
-        // be waited on.
+        // Once the site has sent its side, the edits made here go
         let pushed = false
         const check = () => {
           if (!provider?.isSynced) return
           if (!pushed) {
             pushed = true
-            if (replica.state.editedSince) {
-              const confirmed = replica.state.confirmed ? Buffer.from(replica.state.confirmed, 'base64') : undefined
-              let diff
-              try { diff = Y.encodeStateAsUpdate(held.doc, confirmed) } catch { diff = Y.encodeStateAsUpdate(held.doc) }
-              if (diff.byteLength > 2) provider.documentUpdateHandler(diff, PUSH)
-            }
+            pushEdits(provider, replica, held.doc)
           }
           if (!provider.hasUnsyncedChanges) done()
         }
@@ -300,7 +314,7 @@ function createReplicas({ decksDir, WebSocket = globalThis.WebSocket, log = cons
         replica.origins.add(provider)
         provider.attach()
       })
-      saveState(id, { confirmed: b64(Y.encodeStateVector(held.doc)), syncedAt: new Date().toISOString(), editedSince: null })
+      confirm(id, held.doc)
     } finally {
       if (provider) {
         replica.origins.delete(provider)
@@ -310,8 +324,52 @@ function createReplicas({ decksDir, WebSocket = globalThis.WebSocket, log = cons
     }
   }
 
+  // Keeps presentation `id` connected to the site while it's open in the
+  // editor, so edits go both ways as they're made, and on each reconnect
+  // after a spell offline. url, token() as for sync; onRefused() when the
+  // site won't let it in. Returns close().
+  const connected = new Map()
+  function connect(id, { url, token, onRefused = () => {} }) {
+    if (connected.has(id)) return connected.get(id)
+    const { HocuspocusProvider, HocuspocusProviderWebsocket } = require('@hocuspocus/provider')
+    const held = acquire(id)
+    const replica = open.get(id)
+    // Nothing comes from the site while no one else edits, so the socket
+    // waits long before it decides the connection is lost
+    const socket = new HocuspocusProviderWebsocket({ url, WebSocketPolyfill: WebSocket, messageReconnectTimeout: 10 * 60 * 1000, maxDelay: 60 * 1000 })
+    let closed = false
+    const settle = () => { if (!closed && provider.isSynced && !provider.hasUnsyncedChanges) confirm(id, held.doc) }
+    const provider = new HocuspocusProvider({
+      websocketProvider: socket,
+      name: id,
+      document: held.doc,
+      token,
+      awareness: null,
+      // Synced again after each reconnect: the edits made meanwhile go
+      onSynced: ({ state }) => { if (state) { pushEdits(provider, replica, held.doc); settle() } },
+      onUnsyncedChanges: settle,
+      onAuthenticationFailed: () => onRefused(),
+    })
+    replica.origins.add(provider)
+    provider.attach()
+    const close = () => {
+      if (closed) return
+      closed = true
+      connected.delete(id)
+      replica.origins.delete(provider)
+      provider.destroy()
+      socket.destroy()
+      held.release()
+    }
+    connected.set(id, close)
+    return close
+  }
+  const isConnected = id => connected.has(id)
+  const disconnect = id => { connected.get(id)?.() }
+
   // Closes every open document (signing out, quitting)
   function closeAll() {
+    for (const close of [...connected.values()]) close()
     for (const replica of open.values()) {
       replica.log.close()
       replica.doc.destroy()
@@ -319,7 +377,7 @@ function createReplicas({ decksDir, WebSocket = globalThis.WebSocket, log = cons
     open.clear()
   }
 
-  return { acquire, deck, exists, editedSince, remove, sync, closeAll }
+  return { acquire, deck, exists, editedSince, remove, sync, connect, isConnected, disconnect, closeAll }
 }
 
 module.exports = { createReplicas, createLog, Refused, LOG, STATE }

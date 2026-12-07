@@ -275,7 +275,7 @@
   },
   "cloud": {
     "heading": "Da sua conta Parallax",
-    "intro": "Entre para manter uma cópia das suas apresentações Parallax neste computador e apresentá-las sem rede. A cópia é somente leitura.",
+    "intro": "Entre para manter uma cópia das suas apresentações do Parallax neste computador e poder apresentá-las e editá-las sem rede. As alterações feitas aqui chegam à sua conta na próxima vez que você estiver online.",
     "signIn": "Entrar no Parallax",
     "waiting": "Termine de entrar no navegador…",
     "signedInAs": "Conectado como {email}",
@@ -293,13 +293,21 @@
     "empty": "Ainda não há apresentações para copiar.",
     "present": "Apresentar",
     "presentLabel": "Apresentar {title}",
+    "edit": "Editar",
+    "editLabel": "Editar {title}",
     "shared": "Compartilhada",
     "filesMissing": "Faltam alguns arquivos",
+    "unsent": "Alterações ainda não sincronizadas",
+    "refused": "Não está mais na sua conta",
     "status": {
       "synced": "Sincronizado",
       "syncing": "Sincronizando",
       "offline": "Offline",
       "signedOut": "Desconectado"
+    },
+    "signOutConfirmUnsent": {
+      "one": "{count} apresentação tem alterações feitas neste computador que ainda não chegaram à sua conta. Sair mesmo assim? Essas alterações serão perdidas.",
+      "other": "{count} apresentações têm alterações feitas neste computador que ainda não chegaram à sua conta. Sair mesmo assim? Essas alterações serão perdidas."
     }
   }
 }

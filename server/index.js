@@ -130,6 +130,27 @@ const storageQuota = uploadQuota(storage)
 // Owner or editor of the presentation in the route's :id (or another param)
 const deckAccess = (param = 'id') => deckAccessFor(storage, param)
 
+// The desktop app's copies of cloud presentations (services/cloud-mirror.js):
+// opened and saved under their own ids, as this app's own presentations are,
+// when its own storage doesn't have the id, and edited live over /collab
+// from their replicas (services/local-collab.js), with or without a network
+let localCollab = null
+if (CLOUD_DIR) {
+  const mirror = require('./services/cloud-mirror')
+  const ownGet = storage.getPresentation.bind(storage)
+  const ownUpdate = storage.updatePresentation.bind(storage)
+  storage.getPresentation = async (id, ...rest) => (await ownGet(id, ...rest)) || mirror.replicaPresentation(CLOUD_DIR, id)
+  storage.updatePresentation = async (id, data, ...rest) =>
+    (await ownGet(id)) ? ownUpdate(id, data, ...rest) : mirror.saveReplicaPresentation(CLOUD_DIR, id, data)
+  const { createLocalCollab } = require('./services/local-collab')
+  localCollab = createLocalCollab({
+    replicas: mirror.replicas,
+    deckInfo: id => mirror.deckInfo(CLOUD_DIR, id),
+    onOpen: mirror.openLive,
+    onClose: mirror.closeLive,
+  })
+}
+
 // Live editing over a WebSocket at /collab (cloud only; services/collab.js).
 // Hocuspocus needs Node 22, which the desktop app's server may not have, so
 // it's loaded only here. Reading a presentation stores its live edits first,
@@ -5301,9 +5322,11 @@ async function startServer(port) {
   })
 }
 
-// Serves live editing's WebSocket on an HTTP server, in the cloud version
+// Serves live editing's WebSocket on an HTTP server: in the cloud version,
+// and in the desktop app for its copies of cloud presentations
 function attachLiveEditing(server) {
   collab?.attach(server)
+  localCollab?.attach(server)
 }
 
 // Periodic cleanup. (Presentations no longer expire: past a plan's limit

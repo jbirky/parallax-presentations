@@ -275,7 +275,7 @@
   },
   "cloud": {
     "heading": "Aus deinem Parallax-Konto",
-    "intro": "Melde dich an, um eine Kopie deiner Parallax-Präsentationen auf diesem Computer zu behalten und sie ohne Netz zu präsentieren. Die Kopie ist schreibgeschützt.",
+    "intro": "Melde dich an, um eine Kopie deiner Parallax-Präsentationen auf diesem Computer zu behalten, damit du sie ohne Netzwerk präsentieren und bearbeiten kannst. Änderungen, die du hier machst, gelangen in dein Konto, sobald du wieder online bist.",
     "signIn": "Bei Parallax anmelden",
     "waiting": "Schließe die Anmeldung im Browser ab…",
     "signedInAs": "Angemeldet als {email}",
@@ -293,13 +293,21 @@
     "empty": "Noch keine Präsentationen zum Kopieren.",
     "present": "Präsentieren",
     "presentLabel": "{title} präsentieren",
+    "edit": "Bearbeiten",
+    "editLabel": "{title} bearbeiten",
     "shared": "Geteilt",
     "filesMissing": "Einige Dateien fehlen",
+    "unsent": "Änderungen noch nicht synchronisiert",
+    "refused": "Nicht mehr in deinem Konto",
     "status": {
       "synced": "Synchronisiert",
       "syncing": "Wird synchronisiert",
       "offline": "Offline",
       "signedOut": "Abgemeldet"
+    },
+    "signOutConfirmUnsent": {
+      "one": "{count} Präsentation hat Änderungen auf diesem Computer, die noch nicht in deinem Konto angekommen sind. Trotzdem abmelden? Diese Änderungen gehen verloren.",
+      "other": "{count} Präsentationen haben Änderungen auf diesem Computer, die noch nicht in deinem Konto angekommen sind. Trotzdem abmelden? Diese Änderungen gehen verloren."
     }
   }
 }

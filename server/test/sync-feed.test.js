@@ -245,6 +245,43 @@ describe('the desktop app’s offline copy', { skip }, () => {
     fs.rmSync(dir, { recursive: true, force: true })
   })
 
+  it('keeps a deck open in the desktop editor connected, sending edits both ways as they happen', async () => {
+    const os = require('os')
+    const WebSocket = require('ws')
+    const { createReplicas } = require('../services/cloud-replica')
+    const { readDeck, writeDeck } = require('../services/deck-doc')
+    const { until } = require('./helpers')
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'parallax-replica-'))
+    const url = `${t.base.replace(/^http/, 'ws')}/collab`
+    const replicas = createReplicas({ decksDir: () => dir, WebSocket })
+    const rename = (doc, title) => doc.transact(() => { const prev = readDeck(doc); writeDeck(doc, prev, { ...prev, title }) })
+    const siteTitle = async () => (await call(ada.api, 'GET', `/api/presentations/${shared}`)).body.title
+    assert.deepEqual(await replicas.sync([shared], { url, token: device.access_token }), { [shared]: 'synced' })
+
+    // Edited offline, then opened in the editor: connecting sends it
+    const held = replicas.acquire(shared)
+    rename(held.doc, 'Offline, then opened')
+    const close = replicas.connect(shared, { url, token: () => device.access_token })
+    assert.equal(replicas.isConnected(shared), true)
+    await until(async () => (await siteTitle()) === 'Offline, then opened', 'the offline edit on the site')
+    await until(() => replicas.editedSince(shared) === null, 'the edit to be confirmed')
+
+    // While open: an edit here reaches the site, and the site's reaches here
+    rename(held.doc, 'Typed in the desktop editor')
+    await until(async () => (await siteTitle()) === 'Typed in the desktop editor', 'the live edit on the site')
+    const onSite = (await call(bea.api, 'GET', `/api/presentations/${shared}`)).body
+    assert.equal((await call(bea.api, 'PUT', `/api/presentations/${shared}`, { ...onSite, slides: [...onSite.slides, { id: 'from-bea', elements: [] }] })).status, 200)
+    await until(() => readDeck(held.doc).slides.some(s => s.id === 'from-bea'), 'Bea’s slide in the replica')
+
+    // A background sync leaves an open deck to its connection
+    assert.deepEqual(await replicas.sync([shared], { url, token: device.access_token }), { [shared]: 'synced' })
+    close()
+    held.release()
+    assert.equal(replicas.isConnected(shared), false)
+    replicas.closeAll()
+    fs.rmSync(dir, { recursive: true, force: true })
+  })
+
   it('stops a device signed out in account settings, and stops listing it', async () => {
     const { body } = await call(ada.api, 'GET', '/api/me/ai-tokens')
     const row = body.apps.find(a => a.device)

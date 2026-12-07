@@ -277,6 +277,10 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
   // settings), forgets the sign-in and the registration, and removes the copy
   async function signOut() {
     await load()
+    // Changes made here that haven't reached the site: one last try first
+    const root = accountDir()
+    const held = root ? (await fsp.readdir(path.join(root, 'decks')).catch(() => [])) : []
+    if (state.signedIn && held.some(unsentEdits)) await sync().catch(() => {})
     try {
       const token = await accessToken()
       await request(`${origin}/api/sync/sign-out`, { method: 'POST', headers: { authorization: `Bearer ${token}` } })
@@ -444,6 +448,31 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
     if (Object.values(results).every(r => r === 'failed')) throw new Offline(`Can't reach ${new URL(origin).host}`)
   }
 
+  // A deck open in the desktop editor (server/services/local-collab.js) stays
+  // connected to the site until it's closed, so edits go both ways as
+  // they're made, and as soon as the network is back. A refusal is noted as
+  // a sync's is.
+  function openLive(id) {
+    if (!replicas || !UUID.test(id) || !state?.signedIn) return
+    replicas.connect(id, {
+      url: collabUrl,
+      // The site turns away an empty token: signed out, it refuses
+      token: () => accessToken().catch(() => ''),
+      onRefused: async () => {
+        const root = accountDir()
+        if (!root) return
+        const metaPath = path.join(root, 'decks', id, 'meta.json')
+        const meta = await readJson(metaPath)
+        if (meta && !meta.refused) await writeAtomic(metaPath, JSON.stringify({ ...meta, refused: true }, null, 2))
+      },
+    })
+  }
+  function closeLive(id) {
+    replicas?.disconnect(id)
+    // A last sync of what's left to send, if the connection didn't manage it
+    if (unsentEdits(id) && state?.signedIn) sync().catch(() => {})
+  }
+
   // One sync at a time; a problem is kept in the state for the dashboard
   function sync() {
     if (running) return running
@@ -490,7 +519,7 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
   }
   function stop() { clearTimeout(timer) }
 
-  return { start, stop, signIn, signOut, sync, status, load, replicas }
+  return { start, stop, signIn, signOut, sync, status, load, replicas, openLive, closeLive }
 }
 
 module.exports = { createCloudSync, deviceName, safeUploadPath, SOFTWARE_ID }

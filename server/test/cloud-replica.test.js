@@ -76,6 +76,34 @@ describe('a replica’s update log', () => {
     assert.ok(createReplicas({ decksDir: () => dir }).editedSince(ID))
   })
 
+  it('closes a deck while its connection is still being made, without an uncaught error', async () => {
+    const net = require('net')
+    const WebSocket = require('ws')
+    // Takes the connection and never answers, as a network going down can
+    const silent = net.createServer(() => {})
+    await new Promise(resolve => silent.listen(0, '127.0.0.1', resolve))
+    const uncaught = []
+    const onUncaught = err => uncaught.push(err)
+    process.on('uncaughtException', onUncaught)
+    try {
+      const dir = tmpDir()
+      const replicas = createReplicas({ decksDir: () => dir, WebSocket })
+      const close = replicas.connect(ID, { url: `ws://127.0.0.1:${silent.address().port}/collab`, token: () => 't' })
+      await new Promise(resolve => setTimeout(resolve, 50))
+      close()
+      // And a site that refuses the connection outright
+      const closeRefused = replicas.connect(ID, { url: 'ws://127.0.0.1:1/collab', token: () => 't' })
+      await new Promise(resolve => setTimeout(resolve, 200))
+      closeRefused()
+      await new Promise(resolve => setTimeout(resolve, 200))
+      assert.deepEqual(uncaught.map(e => e.message), [])
+      assert.equal(replicas.isConnected(ID), false)
+    } finally {
+      process.off('uncaughtException', onUncaught)
+      silent.close()
+    }
+  })
+
   it('refuses a name that isn’t a presentation’s id', () => {
     const replicas = createReplicas({ decksDir: () => tmpDir() })
     assert.throws(() => replicas.acquire('../escape'))

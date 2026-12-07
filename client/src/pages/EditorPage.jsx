@@ -669,7 +669,10 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
         ...data,
         slides: (data.slides || []).map(migrateSlide)
       }
-      if (liveEligible) openLive(migrated)
+      // The desktop app's copy of a cloud presentation (cloudCopy) is edited
+      // live too, over the app's own /collab, from the copy on this computer
+      // (server/services/local-collab.js)
+      if (liveEligible || data.cloudCopy) openLive(migrated)
       else openSaved(migrated)
     }).catch(err => {
       console.error('Failed to load presentation', err)

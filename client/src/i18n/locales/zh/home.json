@@ -261,7 +261,7 @@
   },
   "cloud": {
     "heading": "来自你的 Parallax 账户",
-    "intro": "登录后可在这台电脑上保留 Parallax 演示文稿的副本，无需网络即可放映。副本为只读。",
+    "intro": "登录后即可在这台电脑上保留 Parallax 演示文稿的副本，无需联网也能放映和编辑。在这里所做的更改会在你下次联网时同步到账户。",
     "signIn": "登录 Parallax",
     "waiting": "请在浏览器中完成登录…",
     "signedInAs": "已登录为 {email}",
@@ -279,13 +279,21 @@
     "empty": "还没有可复制的演示文稿。",
     "present": "放映",
     "presentLabel": "放映 {title}",
+    "edit": "编辑",
+    "editLabel": "编辑 {title}",
     "shared": "共享",
     "filesMissing": "缺少部分文件",
+    "unsent": "更改尚未同步",
+    "refused": "已不在你的账户中",
     "status": {
       "synced": "已同步",
       "syncing": "正在同步",
       "offline": "离线",
       "signedOut": "未登录"
+    },
+    "signOutConfirmUnsent": {
+      "one": "有 {count} 个演示文稿在这台电脑上的更改尚未同步到你的账户。仍要退出登录吗？这些更改将会丢失。",
+      "other": "有 {count} 个演示文稿在这台电脑上的更改尚未同步到你的账户。仍要退出登录吗？这些更改将会丢失。"
     }
   }
 }

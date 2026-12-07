@@ -275,7 +275,7 @@
   },
   "cloud": {
     "heading": "De tu cuenta de Parallax",
-    "intro": "Inicia sesión para guardar una copia de tus presentaciones de Parallax en este equipo y presentarlas sin conexión. La copia es de solo lectura.",
+    "intro": "Inicia sesión para guardar una copia de tus presentaciones de Parallax en este equipo y poder presentarlas y editarlas sin conexión. Los cambios que hagas aquí llegarán a tu cuenta la próxima vez que te conectes.",
     "signIn": "Iniciar sesión en Parallax",
     "waiting": "Termina de iniciar sesión en el navegador…",
     "signedInAs": "Sesión iniciada como {email}",
@@ -293,13 +293,21 @@
     "empty": "Aún no hay presentaciones que copiar.",
     "present": "Presentar",
     "presentLabel": "Presentar {title}",
+    "edit": "Editar",
+    "editLabel": "Editar {title}",
     "shared": "Compartida",
     "filesMissing": "Faltan algunos archivos",
+    "unsent": "Cambios aún sin sincronizar",
+    "refused": "Ya no está en tu cuenta",
     "status": {
       "synced": "Sincronizado",
       "syncing": "Sincronizando",
       "offline": "Sin conexión",
       "signedOut": "Sesión cerrada"
+    },
+    "signOutConfirmUnsent": {
+      "one": "{count} presentación tiene cambios hechos en este equipo que aún no llegaron a tu cuenta. ¿Cerrar sesión de todos modos? Esos cambios se perderán.",
+      "other": "{count} presentaciones tienen cambios hechos en este equipo que aún no llegaron a tu cuenta. ¿Cerrar sesión de todos modos? Esos cambios se perderán."
     }
   }
 }

@@ -17,9 +17,11 @@
 //   /uploads/<path>                     a file the copy holds, for a path no
 //                                       local presentation has (uploadsFallback)
 
+const crypto = require('crypto')
 const fs = require('fs')
 const path = require('path')
 const express = require('express')
+const { META_KEYS, withIds, writeDeck, readDeck: readDocDeck } = require('./deck-doc')
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const SHA256 = /^[0-9a-f]{64}$/
@@ -50,9 +52,19 @@ function listDecks(dir) {
   const decksDir = path.join(root, 'decks')
   let ids = []
   try { ids = fs.readdirSync(decksDir).filter(id => UUID.test(id)) } catch { return [] }
+  const replicas = replicasOf()
+  const has = id => { try { return !!replicas?.exists(id) } catch { return false } }
+  const unsent = id => { try { return !!replicas?.editedSince(id) } catch { return false } }
   return ids.map(id => readJson(path.join(decksDir, id, 'meta.json')))
     .filter(m => m && UUID.test(m.id))
-    .map(m => ({ id: m.id, title: m.title, role: m.role, updatedAt: m.updatedAt, slideCount: m.slideCount || 0, filesMissing: (m.notKept || []).length }))
+    .map(m => ({
+      id: m.id, title: m.title, role: m.role, updatedAt: m.updatedAt, slideCount: m.slideCount || 0, filesMissing: (m.notKept || []).length,
+      // Level 2: whether it opens in the editor here, and has changes made
+      // here that haven't reached the account yet
+      editable: has(m.id) && !m.refused && (m.role === 'owner' || m.role === 'editor'),
+      refused: !!m.refused,
+      unsent: unsent(m.id),
+    }))
     .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
 }
 
@@ -128,6 +140,60 @@ function createCloudMirrorRoutes({ dir, render, sendDeckPage, localPlugin = () =
   return router
 }
 
+// --- Editing a copy (level 2) ---
+// The app's server opens a presentation the copy holds as it opens its own,
+// under the same id (index.js reads and saves through these when its own
+// storage doesn't have the id), and edits it live over services/local-collab.js.
+
+const NOT_SAVED = new Set([...META_KEYS, 'cloudCopy'])
+
+// What the copy says of presentation `id`: { title, role, refused,
+// updatedAt }, or null when it doesn't hold it
+function deckInfo(dir, id) {
+  const root = accountDir(dir)
+  if (!root || !UUID.test(id)) return null
+  const meta = readJson(path.join(root, 'decks', id, 'meta.json'))
+  return meta ? { title: meta.title, role: meta.role, refused: !!meta.refused, updatedAt: meta.updatedAt } : null
+}
+
+const replicasOf = () => bridge?.replicas || null
+// The editor has opened a presentation the copy holds, or closed it: the
+// app keeps it connected to the site meanwhile (electron/cloud-sync.js)
+const openLive = id => bridge?.openLive?.(id)
+const closeLive = id => bridge?.closeLive?.(id)
+
+// A presentation the copy holds, as the editor opens one, read from its
+// replica: with cloudCopy { role, refused }, which tells the editor to edit
+// it live here. Null when the copy doesn't hold it, or has no replica of it
+// yet (it hasn't synced since level 2).
+function replicaPresentation(dir, id) {
+  const info = deckInfo(dir, id)
+  const replicas = replicasOf()
+  if (!info || !replicas?.exists(id)) return null
+  const deck = replicas.deck(id)
+  if (!deck) return null
+  return { ...deck, id, title: deck.title || info.title, createdAt: info.updatedAt, updatedAt: info.updatedAt, cloudCopy: { role: info.role, refused: info.refused } }
+}
+
+// Saves a presentation the copy holds (a save from the editor before it
+// connected live, a restored version) into its replica, field by field as a
+// save always does. Returns the presentation, or null.
+function saveReplicaPresentation(dir, id, data) {
+  const info = deckInfo(dir, id)
+  const replicas = replicasOf()
+  if (!info || info.refused || !replicas?.exists(id)) return null
+  const held = replicas.acquire(id)
+  try {
+    const current = readDocDeck(held.doc)
+    const next = { ...current }
+    for (const [key, value] of Object.entries(data || {})) if (!NOT_SAVED.has(key)) next[key] = value
+    writeDeck(held.doc, current, withIds(next, () => crypto.randomUUID()))
+  } finally {
+    held.release()
+  }
+  return replicaPresentation(dir, id)
+}
+
 // For /uploads, after this app's own files: a file the copy holds
 function uploadsFallback(dir, setHeaders) {
   return (req, res, next) => {
@@ -141,4 +207,4 @@ function uploadsFallback(dir, setHeaders) {
   }
 }
 
-module.exports = { createCloudMirrorRoutes, uploadsFallback, setBridge, listDecks, readDeck, uploadFile }
+module.exports = { createCloudMirrorRoutes, uploadsFallback, setBridge, listDecks, readDeck, uploadFile, deckInfo, replicaPresentation, saveReplicaPresentation, replicas: replicasOf, openLive, closeLive }
