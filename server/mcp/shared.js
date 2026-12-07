@@ -17316,7 +17316,7 @@ function neuralNetRuntime() {
         var R2 = maxRow - minRow + 1, best = Infinity;
         lineH = cols[0].lanes * LANE + 46;
         for (var n = R2; n >= 2; n--) {
-          var score = Math.abs(Math.log(n * ROW2 / (Math.ceil(R2 / n) * lineH) / (16 / 9)));
+          var score = Math.abs(Math.log(n * ROW2 / (Math.ceil(R2 / n) * lineH) / (o.aspect || 16 / 9)));
           if (score < best - 0.02) {
             best = score;
             per = n;
@@ -17701,7 +17701,12 @@ function neuralNetRuntime() {
     function drawNeurons(M, G2, o) {
       var th = theme(o.dark), layers = neuronLayers(M, G2), st = o.state || {};
       if (!layers) return null;
-      var X = 150, R2 = 9, parts = [], over = [], cols = [], b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+      var R2 = 9, parts = [], over = [], cols = [], b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+      var tallest = Math.max.apply(null, layers.map(function(L2) {
+        return L2.n <= 9 ? L2.n : 9;
+      }));
+      var gap = o.aspect > 3 ? 21 : 28;
+      var X = o.aspect && layers.length > 1 ? Math.max(90, Math.min(520, (o.aspect * ((tallest - 1) * gap + 2 * R2 + 68) - 116) / (layers.length - 1))) : 150;
       var grow = function(x0, y0, x1, y1) {
         b.x0 = Math.min(b.x0, x0);
         b.y0 = Math.min(b.y0, y0);
@@ -17709,7 +17714,7 @@ function neuralNetRuntime() {
         b.y1 = Math.max(b.y1, y1);
       };
       layers.forEach(function(L2, li) {
-        var show = L2.n <= 9 ? L2.n : 8, ys = [], gap = 28, top = -((show - 1) * gap + (L2.n > 9 ? gap : 0)) / 2;
+        var show = L2.n <= 9 ? L2.n : 8, ys = [], top = -((show - 1) * gap + (L2.n > 9 ? gap : 0)) / 2;
         for (var i = 0; i < show; i++) ys.push(top + (i + (L2.n > 9 && i >= 4 ? 1 : 0)) * gap);
         cols.push({ x: li * X, ys, more: L2.n > 9 ? top + 4 * gap : null });
       });
@@ -17772,7 +17777,10 @@ function neuralNetRuntime() {
         var dn = G2.map[n.id];
         rows.push({ key: dn ? dn.key : "n" + n.id, depth: n.groups.length, name: n.label, shape: n.out, params: n.params * M.mult(n), err: !!n.err });
       });
-      var RH = 21, W1 = 300, W2 = 130, W3 = 110, y = 0, h = "";
+      var longest = Math.max.apply(null, [5].concat(rows.map(function(r) {
+        return r.depth * 14 + r.name.length * 6.6;
+      })));
+      var RH = 19, W1 = Math.max(110, Math.min(300, Math.ceil(longest + 24))), W2 = 130, W3 = 110, y = 0, h = "";
       h += '<text x="0" y="14" font-family="' + SANS + '" font-size="11" font-weight="700" fill="' + th.muted + '" letter-spacing="0.5">LAYER</text><text x="' + W1 + '" y="14" font-family="' + SANS + '" font-size="11" font-weight="700" fill="' + th.muted + '">OUTPUT</text><text x="' + (W1 + W2 + W3) + '" y="14" text-anchor="end" font-family="' + SANS + '" font-size="11" font-weight="700" fill="' + th.muted + '">PARAMETERS</text>';
       y = 22;
       h += '<line x1="0" x2="' + (W1 + W2 + W3) + '" y1="' + y + '" y2="' + y + '" stroke="' + th.faint + '"/>';
@@ -19469,10 +19477,14 @@ function neuralNetRuntime() {
   function escX(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-  function netDrawing(m, ctx, state) {
+  function aspectOf(model, opts) {
+    var a = opts && opts.aspect || model && model.aspect || (model && model.width > 0 && model.height > 0 ? model.width / model.height : 0);
+    return a > 0.2 && a < 12 ? Math.round(a * 100) / 100 : 0;
+  }
+  function netDrawing(m, ctx, state, aspect) {
     var dark = m.theme !== "light", M = ctx.M, G2 = ctx.G;
     if (!M.nodes.length) return { svg: msgSvg("Write a layer a line, starting with an input: input 1x28x28", dark), w: 480, h: 120, empty: true };
-    var o = { dir: m.flow, shapes: m.shapes, dark, closed: ctx.closed, state: state && state.mode !== "none" ? { mode: state.mode, k: state.k } : {} }, out;
+    var o = { dir: m.flow, shapes: m.shapes, dark, closed: ctx.closed, aspect: aspect || 0, state: state && state.mode !== "none" ? { mode: state.mode, k: state.k } : {} }, out;
     if (m.view === "blocks") out = NN.drawBlocks(M, G2, o);
     else if (m.view === "tensors") out = NN.drawTensors(M, G2, o);
     else if (m.view === "neurons") out = NN.drawNeurons(M, G2, o);
@@ -19493,7 +19505,7 @@ function neuralNetRuntime() {
   }
   function still(model, opts) {
     opts = opts || {};
-    var m = clean2(model), state = opts.step == null ? { mode: "none", k: 0, open: m.open, zoom: m.zoom } : stateAt(m, opts.step);
+    var m = clean2(model), aspect = aspectOf(model, opts), state = opts.step == null ? { mode: "none", k: 0, open: m.open, zoom: m.zoom } : stateAt(m, opts.step);
     var ctx = context(m, state.open), dark = m.theme !== "light";
     var frames = state.zoom ? resolve2(contextAll(m), state.zoom).frames : [];
     var svg;
@@ -19504,7 +19516,7 @@ function neuralNetRuntime() {
         return t.label;
       }).join(SEP) + "  ·  illustrative values";
       svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W2.toFixed(1) + " " + (H + band).toFixed(1) + '" preserveAspectRatio="xMidYMid meet"><text x="0" y="' + (fs * 1.2).toFixed(1) + '" font-family="' + SANS_UI + '" font-size="' + fs.toFixed(1) + '" fill="' + (dark ? "#9aa4b6" : "#5b6576") + '">' + escX(trail) + "</text>" + inner.replace("<svg ", '<svg x="0" y="' + band.toFixed(1) + '" width="' + W2.toFixed(1) + '" height="' + H.toFixed(1) + '" ') + "</svg>";
-    } else svg = netDrawing(m, ctx, state).svg;
+    } else svg = netDrawing(m, ctx, state, aspect).svg;
     svg = own(svg).replace("<svg ", '<svg style="width:100%;height:100%;display:block;overflow:visible" ');
     if (opts.standalone) {
       var v = viewBoxOf(svg);
@@ -19647,7 +19659,7 @@ function neuralNetRuntime() {
   }
   function attach(root, model, opts) {
     opts = opts || {};
-    var doc = root.ownerDocument, m = clean2(model), step = opts.step || 0;
+    var doc = root.ownerDocument, m = clean2(model), aspect = aspectOf(model, opts), step = opts.step || 0;
     ensureCss(doc);
     var V = { open: null, frames: [], mode: "none", k: 0, hover: null, touched: false };
     root.innerHTML = '<div class="pxnn"><div class="pxnn-trail"></div><div class="pxnn-canvas"></div></div>';
@@ -19690,7 +19702,7 @@ function neuralNetRuntime() {
         });
         trail.innerHTML = html + '<span class="note">Illustrative values</span>';
       } else {
-        canvas.innerHTML = own(netDrawing(m, ctxNow(), { mode: V.mode, k: V.k }).svg);
+        canvas.innerHTML = own(netDrawing(m, ctxNow(), { mode: V.mode, k: V.k }, aspect).svg);
         trail.innerHTML = "";
       }
       if (float) {
@@ -19856,6 +19868,7 @@ function neuralNetRuntime() {
       setModel: function(next, keepPlace) {
         var path = keepPlace && V.frames.length ? pathOf2(contextAll(m), V.frames) : null;
         m = clean2(next);
+        aspect = aspectOf(next, opts) || aspect;
         setState(stateAt(m, step));
         if (keepPlace) V.frames = path ? resolve2(contextAll(m), path).frames : [];
         draw();

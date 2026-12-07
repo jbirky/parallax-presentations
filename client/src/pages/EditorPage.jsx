@@ -2116,7 +2116,7 @@ function draw() {
     if (!element || element.type !== 'neuralnet' || heldByOther(elementId)) return
     const diagram = {}
     for (const key of NEURALNET_FIELDS) if (element[key] !== undefined) diagram[key] = element[key]
-    setNeuralNetEditor({ elementId, diagram, slideBg: slideBackdrop() })
+    setNeuralNetEditor({ elementId, diagram, slideBg: slideBackdrop(), aspect: element.width > 0 && element.height > 0 ? element.width / element.height : undefined })
   }, [presentation, slideBackdrop])
 
   const saveNeuralNet = useCallback((diagram) => {
@@ -2124,9 +2124,8 @@ function draw() {
     const box = neuralNetBox(diagram)
     if (elementId) {
       const element = presentation?.slides[currentSlideIndexRef.current]?.elements?.find(el => el.id === elementId)
-      // Keep its width; its height follows the diagram's new shape
-      const w = element?.width || Math.round(box.w)
-      updateElement(elementId, { ...diagram, height: Math.max(20, Math.round(w * box.h / box.w)) })
+      // Keep its box: the drawing is laid out to fill it
+      updateElement(elementId, element?.width && element?.height ? diagram : { ...diagram, width: Math.round(box.w), height: Math.round(box.h) })
     } else {
       const fit = Math.min(1, (slideW * 0.9) / box.w, (slideH * 0.82) / box.h)
       const w = Math.round(box.w * fit), h = Math.round(box.h * fit)
@@ -6149,6 +6148,7 @@ function draw() {
         <NeuralNetEditorModal
           initial={neuralNetEditor.diagram}
           slideBg={neuralNetEditor.slideBg}
+          aspect={neuralNetEditor.aspect}
           isNew={!neuralNetEditor.elementId}
           onSave={saveNeuralNet}
           onClose={() => setNeuralNetEditor(null)}

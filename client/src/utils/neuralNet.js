@@ -88,8 +88,8 @@ const escAttr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').re
 // script makes live (cards on hover, clicks that zoom in, its steps)
 export function neuralNetDeckHtml(el) {
   const id = String(el.id || '').replace(/[^A-Za-z0-9_-]/g, '')
-  const m = neuralNetModel(el)
-  return { id, attrs: ` data-nn="${id}" data-nn-config="${escAttr(JSON.stringify(m))}"`, svg: neuralNetSvg(m, { step: 0 }) }
+  const m = neuralNetModel(el), aspect = el.width > 0 && el.height > 0 ? Math.round(el.width / el.height * 100) / 100 : undefined
+  return { id, attrs: ` data-nn="${id}" data-nn-config="${escAttr(JSON.stringify({ ...m, aspect }))}"`, svg: neuralNetSvg(m, { step: 0, aspect }) }
 }
 
 // In a deck with neural networks: the engine, once, which makes each one live

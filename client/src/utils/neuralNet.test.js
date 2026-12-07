@@ -56,6 +56,27 @@ describe('the element', () => {
     }
   })
 
+  it('lays itself out to fill its box', () => {
+    const vb = svg => /viewBox="([^"]+)"/.exec(svg)[1].split(/\s+/).map(Number)
+    const fill = (e, W, H) => { const [, , w, h] = vb(neuralNetSvg({ ...e, width: W, height: H })), k = Math.min(W / w, H / h); return (w * k * h * k) / (W * H) }
+    // A short chain stays on one line in a wide box, and wraps in a squarer one
+    const chain = { spec: 'input 784\nlinear 128\nrelu\nlinear 64\nrelu\nlinear 10', view: 'blocks', flow: 'right' }
+    const [, , w0, h0] = vb(neuralNetSvg({ ...chain, width: 900, height: 170 }))
+    expect(w0 / h0).toBeGreaterThan(5)
+    const [, , w1, h1] = vb(neuralNetSvg({ ...chain, width: 300, height: 300 }))
+    expect(w1 / h1).toBeLessThan(2)
+    // Neurons spread to a wide box and close up in a narrow one
+    const mlp = { spec: 'input 4\nlinear 6\nrelu\nlinear 3', view: 'neurons' }
+    expect(fill(mlp, 900, 170)).toBeGreaterThan(0.8)
+    expect(fill(mlp, 400, 380)).toBeGreaterThan(0.8)
+    // The table's name column is as wide as its names
+    expect(vb(neuralNetSvg(el('lenet', { view: 'table' })))[2]).toBeLessThan(450)
+    // A deck draws it to its box, and its script keeps to it
+    const d = neuralNetDeckHtml({ ...el('lenet'), ...chain, width: 900, height: 170 })
+    expect(d.attrs).toContain('&quot;aspect&quot;:5.29')
+    expect(vb(d.svg)[2] / vb(d.svg)[3]).toBeGreaterThan(4)
+  })
+
   it('gives each drawing its own arrowheads', () => {
     const a = neuralNetSvg(el('lenet', { view: 'blocks' })), b = neuralNetSvg(el('lenet', { view: 'blocks', theme: 'light' }))
     const id = s => /id="(nn-arrow-[a-z0-9]+)"/.exec(s)[1]

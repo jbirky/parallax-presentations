@@ -36,7 +36,7 @@ const PANEL_CSS = `
 .nn-panel-card .bar i { display: block; height: 100%; background: var(--accent, #6366f1) }
 `
 
-export default function NeuralNetEditorModal({ initial, slideBg, isNew, onSave, onClose }) {
+export default function NeuralNetEditorModal({ initial, slideBg, aspect, isNew, onSave, onClose }) {
   const t = useT()
   const R = NN_RT()
   const [d, setD] = useState(() => neuralNetModel(initial))
@@ -89,7 +89,7 @@ export default function NeuralNetEditorModal({ initial, slideBg, isNew, onSave, 
   }
   useLayoutEffect(() => {
     if (!canvasRef.current) return
-    api.current = R.attach(canvasRef.current, restModel, { editor: true, keys: true, card: cardRef.current, onChange: info => onChange.current?.(info) })
+    api.current = R.attach(canvasRef.current, restModel, { editor: true, keys: true, aspect, card: cardRef.current, onChange: info => onChange.current?.(info) })
     return () => { api.current?.destroy(); api.current = null }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
