@@ -1420,9 +1420,9 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 
 /* Comparison: a matrix of features (down, in bracketed groups) and tools
    (across, named at an angle), a square a cell for yes, partly or no */
-.lp-mx { --cell: 52px; --bk: 40px; border-collapse: separate; border-spacing: 6px; margin: 0 0 0 -6px; }
-.lp-mx-wrap { margin-top: 28px; overflow-x: auto; overscroll-behavior-x: contain; padding-right: 90px; }
-.lp-mx-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 36px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--lp-text); }
+.lp-mx { --cell: 36px; --bk: 36px; border-collapse: separate; border-spacing: 4px; margin: 0 0 0 -4px; }
+.lp-mx-wrap { margin-top: 12px; overflow-x: auto; overscroll-behavior-x: contain; padding-right: 90px; }
+.lp-mx-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin: 28px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--lp-text); }
 .lp-mx-legend li { display: flex; align-items: center; gap: 8px; }
 .lp-mx-legend .lp-mx-hint { flex-basis: 100%; color: var(--lp-faint); font-size: 14px; }
 .lp-mx-sw { flex: none; width: 18px; height: 18px; border-radius: 3px; }
@@ -1431,23 +1431,23 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-mx-sw.n, .lp-mx-sq.n { background: color-mix(in srgb, var(--lp-faint) 28%, var(--lp-bg)); }
 .lp-mx th { font-weight: 600; text-align: left; color: var(--lp-strong); }
 /* The tools' names, at 45 degrees from the middle of their column */
-.lp-mx thead th { position: relative; height: 120px; padding: 0; white-space: nowrap; font-size: 14px; line-height: 1.25; }
+.lp-mx thead th { position: relative; height: 104px; padding: 0; white-space: nowrap; font-size: 14px; line-height: 1.25; }
 .lp-mx thead th > span { position: absolute; left: 50%; bottom: 4px; transform-origin: 0 100%; transform: rotate(-45deg); }
 .lp-mx thead th.us > span { font: 800 15px/1.25 var(--lp-display); }
 /* Wider than the page, the squares scroll sideways under the groups and the
    features' names, which stay put */
 .lp-mx thead th:first-child { position: sticky; inset-inline-start: 0; z-index: 4; background: var(--lp-bg); }
 .lp-mx tbody th, .lp-mx tfoot th { position: sticky; inset-inline-start: 0; z-index: 3; background: var(--lp-bg); }
-.lp-mx-row { inset-inline-start: calc(var(--bk) + 6px) !important; max-width: 230px; padding: 0 10px 0 0; font-size: 15px; line-height: 1.3; vertical-align: middle; box-shadow: -6px 0 0 var(--lp-bg); }
+.lp-mx-row { inset-inline-start: calc(var(--bk) + 4px) !important; padding: 0 14px 0 0; white-space: nowrap; font-size: 14px; line-height: 1.2; vertical-align: middle; box-shadow: -4px 0 0 var(--lp-bg); }
 /* A group's bracket, its name up the side */
 .lp-mx-grp { width: var(--bk); min-width: var(--bk); padding: 0; }
 .lp-mx-bk { position: absolute; top: 3px; bottom: 3px; right: 2px; width: 9px; border: 2px solid var(--lp-faint); border-right: 0; border-radius: 6px 0 0 6px; }
-.lp-mx-bk span { position: absolute; right: 15px; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; white-space: nowrap; font-size: 13px; font-weight: 600; line-height: 1; color: var(--lp-text); }
-.lp-mx-gap td { height: 12px; padding: 0; }
+.lp-mx-bk span { position: absolute; right: 14px; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; white-space: nowrap; font-size: 12px; font-weight: 600; line-height: 1; color: var(--lp-text); }
+.lp-mx-gap td { height: 6px; padding: 0; }
 .lp-mx td[data-r] { width: var(--cell); min-width: var(--cell); padding: 0; vertical-align: middle; cursor: default; outline: none; }
 .lp-mx-sq { position: relative; display: block; width: var(--cell); height: var(--cell); border-radius: 5px; transition: transform 0.12s; }
 /* A dot for a cell with more to say */
-.lp-mx td.has .lp-mx-sq::after { content: ''; position: absolute; top: 6px; right: 6px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+.lp-mx td.has .lp-mx-sq::after { content: ''; position: absolute; top: 5px; right: 5px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: 0.6; }
 .lp-mx-sq.y { color: #fff; }
 .lp-mx-sq.p { color: var(--lp-partly); }
 .lp-mx-sq.n { color: var(--lp-faint); }
@@ -1455,24 +1455,24 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-mx td[data-r]:hover .lp-mx-sq.p, .lp-mx td[data-r]:focus-visible .lp-mx-sq.p, .lp-mx td.on .lp-mx-sq.p { box-shadow: inset 0 0 0 2px var(--lp-partly), 0 0 0 2px var(--lp-strong); }
 .lp-mx td[data-r]:focus-visible .lp-mx-sq { outline: 2px solid var(--lp-blue); outline-offset: 3px; }
 /* Each tool's count of yes and partly, under its column */
-.lp-mx tfoot th, .lp-mx tfoot td { padding-top: 8px; font-size: 14px; font-weight: 500; color: var(--lp-faint); text-align: center; }
+.lp-mx tfoot th, .lp-mx tfoot td { padding-top: 6px; font-size: 14px; font-weight: 500; color: var(--lp-faint); text-align: center; }
 .lp-mx tfoot th { text-align: left; }
-.lp-mx tfoot b { display: block; font-size: 17px; line-height: 1.2; color: var(--lp-strong); }
+.lp-mx tfoot b { display: block; font-size: 16px; line-height: 1.2; color: var(--lp-strong); }
 .lp-mx-tip { position: fixed; z-index: 30; max-width: 280px; padding: 10px 12px; font: 400 14px/1.4 var(--lp-sans); color: var(--lp-bg); background: var(--lp-strong); border-radius: 6px; box-shadow: var(--lp-small-shadow); pointer-events: none; }
 .lp-mx-tip-h { display: flex; align-items: center; gap: 7px; font-weight: 600; }
 .lp-mx-tip-h .lp-mx-sw { width: 12px; height: 12px; }
 .lp-mx-tip-f { font-size: 13px; opacity: 0.75; }
 .lp-mx-tip-m { margin-top: 6px; }
 @media (max-width: 980px) {
-  .lp-mx { --cell: 35px; }
-  .lp-mx thead th { height: 110px; font-size: 13px; }
+  .lp-mx { --cell: 30px; }
+  .lp-mx thead th { height: 96px; font-size: 13px; }
   .lp-mx-wrap { padding-right: 70px; }
-  .lp-mx-row { max-width: 180px; font-size: 14px; }
+  .lp-mx-row { max-width: 200px; white-space: normal; font-size: 13.5px; }
 }
 @media (max-width: 640px) {
-  .lp-mx { --cell: 32px; --bk: 30px; border-spacing: 4px; margin-left: -4px; }
-  .lp-mx-row { max-width: none; padding-right: 6px; font-size: 13px; line-height: 1.2; }
-  .lp-mx-bk span { right: 13px; font-size: 12px; }
+  .lp-mx { --cell: 28px; --bk: 28px; border-spacing: 3px; margin-left: -3px; }
+  .lp-mx-row { inset-inline-start: calc(var(--bk) + 3px) !important; max-width: none; padding-right: 6px; font-size: 13px; line-height: 1.15; }
+  .lp-mx-bk span { right: 12px; font-size: 11.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .lp-mx-sq { transition: none; } }
 /* What Parallax imports and exports, under the comparison: a row of formats each */
