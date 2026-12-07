@@ -287,7 +287,7 @@ function sitePage({ meta, analytics, nav = [], end, main, styles = '', script = 
     <footer>
       <div class="wrap">
         <span>${esc(c('license'))}</span>
-        <span>${esc(c('supportLine'))} <a href="mailto:${SUPPORT}">${SUPPORT}</a>${CLOUD ? ` · <a href="/support">${esc(c('help'))}</a> · <a href="/privacy">${esc(c('privacy'))}</a>` : ''}</span>
+        <span>${esc(c('supportLine'))} <a href="mailto:${SUPPORT}">${SUPPORT}</a>${CLOUD ? ` · <a href="/support">${esc(c('help'))}</a> · <a href="/privacy">${esc(c('privacy'))}</a> · <a href="/security">${esc(c('security'))}</a>` : ''}</span>
       </div>
     </footer>
     <script>${themeToggle(c('toDark'), c('toLight'))}</script>${script ? `

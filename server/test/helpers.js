@@ -41,6 +41,8 @@ async function startCloudServer({ env = {}, port = 0 } = {}) {
     // Joining through an invite link doesn't earn the owner Pro, so owners
     // stay on Free; invite-rewards.test.js turns it on
     PARALLAX_INVITE_REWARD_DAYS: '0',
+    // Cloud mode won't start without it (index.js)
+    PARALLAX_ENCRYPTION_KEY: '0'.repeat(64),
     ...env,
   })
   delete process.env.PARALLAX_STORAGE

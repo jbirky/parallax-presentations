@@ -352,6 +352,11 @@ describe('the self-hosted version', () => {
     assert.doesNotMatch(await res.text(), /<h1>Privacy policy<\/h1>/)
   })
 
+  it('has no security page or security.txt of the hosted site’s', async () => {
+    assert.doesNotMatch(await (await fetch(`${base}/security`)).text(), /<h1>Security<\/h1>/)
+    assert.doesNotMatch(await (await fetch(`${base}/.well-known/security.txt`)).text(), /^Contact: /m)
+  })
+
   it('has no teams', async () => {
     const token = 'A'.repeat(43)
     for (const [method, url, body] of [

@@ -20,6 +20,12 @@ const createStorage = require('./storage')
 const storage = createStorage()
 const { authStack, requireUser, isAdmin, IS_CLOUD, AUTH_PROVIDER, PLAN_LIMITS } = require('./middleware/auth')
 const { vendorFiles } = require('./middleware/vendor')
+// The hosted service stores people's GitHub, Zotero and Zenodo tokens,
+// translation keys and live datasets' secrets encrypted, so it won't start
+// without the key
+if (IS_CLOUD && !require('./utils/crypto').hasEncryptionKey()) {
+  throw new Error('PARALLAX_ENCRYPTION_KEY must be 64 hex characters in cloud mode (openssl rand -hex 32)')
+}
 const { isR2Enabled, streamFromR2, putBufferToR2, deleteFromR2, deleteManyFromR2 } = require('./services/r2')
 const { handleUpload: r2Upload, deletePresentationAndFiles } = require('./services/upload-service')
 const { setUploadHeaders } = require('./utils/upload-headers')
@@ -488,8 +494,9 @@ app.get('/templates/:slug/slides/:key/:n.jpg', (req, res, next) => {
 const pluginPages = require('./services/plugin-pages')
 const GALLERY_SLUG = /^[a-z0-9][a-z0-9_-]{0,63}$/
 const pageAnalytics = () => (analyticsOn ? { websiteId: UMAMI_WEBSITE_ID } : null)
-// /privacy and /support: the hosted service's privacy policy, and where to
-// find help (services/legal-pages.js, from server/content/*.md). Cloud only.
+// /privacy, /security and /support: the hosted service's privacy policy, how
+// it protects data (with /.well-known/security.txt), and where to find help
+// (services/legal-pages.js, from server/content/*.md). Cloud only.
 const legalPages = require('./services/legal-pages')
 const translationServices = require('./services/translation-services')
 for (const name of legalPages.LEGAL_PAGES) {
@@ -503,6 +510,10 @@ for (const name of legalPages.LEGAL_PAGES) {
     }
   })
 }
+app.get('/.well-known/security.txt', deckPageLimiter, (req, res, next) => {
+  if (!IS_CLOUD) return next()
+  res.type('text/plain').send(legalPages.securityTxt({ origin: siteOrigin(req) }))
+})
 app.get('/plugins', deckPageLimiter, async (req, res, next) => {
   if (!IS_CLOUD) return next()
   try {

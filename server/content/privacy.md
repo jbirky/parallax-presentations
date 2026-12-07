@@ -94,7 +94,14 @@ Your data is kept in the United States. If you use Parallax from elsewhere, it's
 
 ## Security
 
-The site is served over HTTPS only. AI access tokens and links are stored as hashes, the secrets of live datasets are encrypted, and backups are encrypted with a key kept off our servers. Only Parallax's operator can reach the servers and the database. No system is perfectly secure: if a breach affects your data, we'll tell you.
+- The site is served over HTTPS only.
+- The database and file storage are encrypted at rest with AES-256.
+- The tokens and keys you give us for GitHub, Zotero, Zenodo, DeepL, Google Translate and live datasets are also encrypted by Parallax, with a key kept apart from the database.
+- AI access tokens and links are stored only as hashes.
+- Backups are encrypted with a key kept off our servers.
+- Only Parallax's operator can reach the servers and the database.
+
+Presentations aren't end-to-end encrypted: the server reads them to draw, share and sync them. The [security page](/security) has the details, what they do and don't protect against, and how to report a vulnerability. No system is perfectly secure: if a breach affects your data, we'll tell you.
 
 ## Your choices and rights
 

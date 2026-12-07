@@ -3,7 +3,8 @@
 
 // The site's legal and help pages, written in Markdown in server/content and
 // drawn in the shell the site's own pages share (site-pages.js): /privacy, the
-// privacy policy of the hosted service, and /support, where to find help. Cloud only, since a self-hosted copy isn't
+// privacy policy of the hosted service, /security, how it protects data, and
+// /support, where to find help. Cloud only, since a self-hosted copy isn't
 // ours to make promises for (server/index.js). Each page is read and drawn
 // once, when it's first asked for. /support comes in the reader's language
 // (server/content/support.<lang>.md, its title in server/i18n's site.support);
@@ -25,6 +26,11 @@ const PAGES = {
     title: 'Help and support',
     description: 'Find answers in the Parallax docs, report a problem, or email support.',
     translated: true,
+  },
+  security: {
+    file: 'security.md',
+    title: 'Security',
+    description: 'Where Parallax keeps your presentations, what is encrypted, and how to report a vulnerability.',
   },
 }
 
@@ -89,4 +95,20 @@ async function legalPage(name, { origin, analytics, index, lang = 'en' }) {
   })
 }
 
-module.exports = { legalPage, LEGAL_PAGES: Object.keys(PAGES) }
+// /.well-known/security.txt (RFC 9116): where to report a vulnerability. It
+// expires 180 days after it's asked for, so it never goes stale, and points
+// at the security page for the rest
+function securityTxt({ origin, now = new Date() }) {
+  const expires = new Date(now.getTime() + 180 * 864e5)
+  expires.setUTCHours(0, 0, 0, 0)
+  return [
+    'Contact: mailto:support@parallax-presentations.com',
+    `Expires: ${expires.toISOString().replace('.000Z', 'Z')}`,
+    `Policy: ${origin}/security`,
+    'Preferred-Languages: en',
+    `Canonical: ${origin}/.well-known/security.txt`,
+    '',
+  ].join('\n')
+}
+
+module.exports = { legalPage, securityTxt, LEGAL_PAGES: Object.keys(PAGES) }

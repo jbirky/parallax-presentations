@@ -820,6 +820,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                   <li><a href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => track('github', { from: 'footer' })}>GitHub</a></li>
                   <li><a href={`${GITHUB}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">{t('landing.footer.license')}</a></li>
                   <li><a href="/privacy">{t('landing.footer.privacy')}</a></li>
+                  <li><a href="/security">{t('landing.footer.security')}</a></li>
                 </ul></div>
                 <div><h4>{t('landing.footer.support')}</h4>
                   <div className="lp-support"><a href={`mailto:${SUPPORT}`} onClick={() => track('support', { how: 'email' })}>{SUPPORT}</a><button type="button" onClick={copySupport}>{copied ? t('common.copied') : t('common.copy')}</button></div>
