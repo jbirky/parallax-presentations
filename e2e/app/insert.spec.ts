@@ -94,6 +94,7 @@ const SIMPLE: [name: string, expected: Record<string, unknown>, dialog?: 'dialog
   ['Diagrams › Venn diagram', { type: 'venn' }, 'dialog'],
   ['Diagrams › Timing diagram', { type: 'timing' }, 'dialog'],
   ['Diagrams › Ray diagram', { type: 'raydiagram' }, 'dialog'],
+  ['Diagrams › Neural network', { type: 'neuralnet' }, 'dialog'],
   ['Diagrams › Timeline', { type: 'timeline' }],
   ['Diagrams › Music notation', { type: 'music' }, 'dialog'],
   ['Diagrams › Geometry', { type: 'geometry' }, 'dialog'],
