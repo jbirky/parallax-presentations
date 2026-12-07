@@ -93,17 +93,7 @@
     "label": "Comparaison",
     "title": "Un éditeur familier, des outils sérieux",
     "intro": "Aussi simple que PowerPoint, avec les fonctionnalités que chercheurs et développeurs doivent d’habitude programmer eux-mêmes.",
-    "feature": "Fonctionnalité",
-    "tools": [
-      "Parallax",
-      "PowerPoint, Google Slides",
-      "Canva",
-      "Gamma",
-      "LaTeX Beamer",
-      "reveal.js"
-    ],
-    "all": "Comparer les {count} fonctionnalités",
-    "fewer": "Moins de fonctionnalités",
+    "tools": ["Parallax","PowerPoint","Google Slides","Keynote","Canva","Gamma","Beautiful.ai","Prezi","Pitch","Slides.com","LaTeX Beamer","reveal.js"],
     "formatsIntro": "Vous venez d’un autre logiciel ? Parallax importe et exporte de nombreux formats :",
     "imports": "Importe",
     "exports": "Exporte",
@@ -125,136 +115,73 @@
     "rows": {
       "visual": {
         "name": "Éditeur visuel",
-        "more": [
-          "",
-          "",
-          "",
-          "Sur des cartes qu’il met en page pour vous",
-          "Vous écrivez le code source",
-          "Vous écrivez le code source"
-        ]
+        "more": ["","","","","","Sur des cartes mises en page pour vous","Des diapositives intelligentes qui se mettent en page seules","Sur une toile zoomable","","Un éditeur visuel basé sur reveal.js","Vous écrivez le code source","Vous écrivez le code source"]
       },
       "collab": {
         "name": "Édition collaborative",
-        "more": [
-          "En direct",
-          "En direct",
-          "En direct",
-          "En direct",
-          "Via Overleaf",
-          ""
-        ]
+        "more": ["En direct","En direct","En direct","En direct, via iCloud","En direct","En direct","Espace de travail d’équipe partagé","En direct","En direct","Les offres d’équipe partagent les présentations à modifier","Via Overleaf",""]
       },
       "ai": {
         "name": "Collaboration avec l’IA",
-        "more": [
-          "Claude, ChatGPT et d’autres apps MCP créent et modifient les diapositives avec vous, en direct",
-          "Copilot dans PowerPoint, Gemini dans Slides",
-          "Canva AI et Magic Studio, dans l’app",
-          "Rédige et remanie une présentation à partir d’une consigne",
-          "Une IA peut écrire le source LaTeX",
-          "Une IA peut écrire le code"
-        ]
+        "more": ["Claude, ChatGPT et d’autres applications MCP créent et modifient les diapositives avec vous, en direct","Copilot","Gemini","Outils d’écriture Apple Intelligence, pas de création de présentations","Canva AI et Magic Studio, dans l’application","Rédige et refait une présentation à partir d’un prompt","DesignerBot crée un brouillon de présentation à partir d’un prompt","Prezi AI crée un brouillon de présentation à partir d’un prompt","Génère une présentation à partir d’un prompt","Aucune fonctionnalité d’IA","Une IA peut écrire le source LaTeX","Une IA peut écrire le code"]
       },
       "byo": {
         "name": "Votre propre modèle d’IA",
-        "more": [
-          "Toute app MCP : Claude, ChatGPT ou votre propre agent",
-          "Copilot ou Gemini uniquement",
-          "Uniquement l’IA de Canva",
-          "Uniquement l’IA de Gamma",
-          "N’importe quelle IA peut écrire le source LaTeX",
-          "N’importe quelle IA peut écrire le code"
-        ]
+        "more": ["N’importe quelle application MCP : Claude, ChatGPT ou votre propre agent","Copilot uniquement","Gemini uniquement","Modèles d’Apple uniquement","IA de Canva uniquement","IA de Gamma uniquement","IA de Beautiful.ai uniquement","IA de Prezi uniquement","IA de Pitch uniquement","","N’importe quelle IA peut écrire le source LaTeX","N’importe quelle IA peut écrire le code"]
       },
       "latex": {
         "name": "Maths en LaTeX",
-        "more": [
-          "",
-          "Dans l’éditeur d’équations de PowerPoint",
-          "Via une app complémentaire",
-          "Dans des blocs KaTeX",
-          "",
-          "Avec son plugin de maths"
-        ]
+        "more": ["","Dans l’éditeur d’équations, qui accepte le LaTeX","Via des modules complémentaires","Équations LaTeX et MathML intégrées","Via une application complémentaire","Dans des blocs mathématiques KaTeX","","","","Blocs mathématiques intégrés","","Avec son plugin de maths"]
       },
       "cite": {
         "name": "Citations depuis BibTeX",
-        "more": [
-          "Depuis BibTeX ou Zotero",
-          "",
-          "",
-          "",
-          "",
-          "Non intégré"
-        ]
+        "more": ["Depuis BibTeX ou Zotero","","","","","","","","","","","Non intégré"]
       },
       "data": {
         "name": "Graphiques à partir de données en direct",
-        "more": [
-          "Selon un calendrier",
-          "Depuis des feuilles de calcul liées",
-          "Depuis Google Sheets, importées à la main",
-          "Depuis Google Sheets, synchronisées à la main",
-          "Figés à la compilation",
-          "Si vous le programmez"
-        ]
+        "more": ["Selon un calendrier","Depuis des classeurs Excel liés","Depuis des Google Sheets liés, actualisés à la main","Saisies dans le graphique","Depuis Google Sheets, importées à la main","Depuis Google Sheets, synchronisées à la main","Importées depuis des tableurs","Via des graphiques Infogram","Synchronisées depuis Google Sheets et d’autres sources connectées","Saisies ou collées","Figées à la compilation","Si vous le programmez"]
       },
       "interactive": {
         "name": "Graphiques et schémas interactifs",
-        "more": [
-          "Intégrés",
-          "",
-          "",
-          "",
-          "",
-          "Si vous le programmez"
-        ]
+        "more": ["Intégré","","","","","","","","","Si vous le programmez, en mode développeur","","Si vous le programmez"]
       },
       "embed": {
         "name": "Intégrer du HTML ou du JavaScript",
-        "more": [
-          "",
-          "",
-          "Intègre des contenus de sites pris en charge, pas votre propre code",
-          "Intègre des pages web, pas votre propre code",
-          "",
-          ""
-        ]
+        "more": ["","","","","Intègre du contenu de sites pris en charge, pas votre propre code","Intègre des pages web, pas votre propre code","Intègre du contenu de sites pris en charge","Intègre du contenu de sites pris en charge","Intègre du contenu de sites pris en charge","Iframes, et votre propre HTML en mode développeur","",""]
       },
       "translate": {
         "name": "Traduction multilingue",
-        "more": [
-          "Une présentation en plusieurs langues ; chacun choisit la sienne",
-          "PowerPoint traduit le texte sélectionné ; Google Slides non",
-          "Traduit un design, une langue à la fois",
-          "Traduit avec l’IA, une langue à la fois",
-          "Un fichier source par langue, tenu à la main",
-          "Pas intégré"
-        ]
+        "more": ["Une seule présentation en plusieurs langues ; chacun choisit la sienne","Traduit le texte sélectionné","Non intégré","Traduit le texte sélectionné, sur les versions récentes de macOS","Traduit un design, une langue à la fois","Traduit avec l’IA, une langue à la fois","","","","","Un fichier source par langue, tenu à jour à la main","Non intégré"]
       },
       "git": {
         "name": "Historique Git",
-        "more": [
-          "Intégration complète à GitHub : suivi et publication",
-          "",
-          "",
-          "",
-          "Git, à la main",
-          "Git, à la main"
-        ]
+        "more": ["Intégration GitHub complète, suivi et publication","","","","","","","","","","Git, à la main","Git, à la main"]
       },
       "open": {
         "name": "Open source, sur votre serveur",
-        "more": [
-          "",
-          "",
-          "",
-          "",
-          "",
-          ""
-        ]
+        "more": ["","","","","","","","","","Basé sur reveal.js, open source ; le service hébergé ne l’est pas","",""]
+      },
+      "plugins": {
+        "name": "Plugins personnalisés",
+        "more": ["Des plugins communautaires ajoutent des types d’éléments, depuis GitHub","Compléments Office","Modules Workspace et Apps Script","","Applications créées avec le SDK Canva Apps","","","","Intégrations, mais pas d’API de plugins","CSS et JavaScript personnalisés en mode développeur, pas de plugins","Packages LaTeX","Son API de plugins"]
+      },
+      "platforms": {
+        "name": "Fonctionne sur Mac, Windows et Linux",
+        "more": ["Dans le navigateur, et applications de bureau pour les trois","Applications Mac et Windows ; Linux uniquement sur le web","Dans le navigateur, sur tout système","Mac, iPad et iPhone ; ailleurs uniquement via iCloud sur le web","Dans le navigateur ; applications de bureau pour Mac et Windows","Dans le navigateur","Dans le navigateur","Dans le navigateur ; applications de bureau pour Mac et Windows","Dans le navigateur ; applications de bureau pour Mac et Windows","Dans le navigateur","Toute installation TeX","Tout navigateur"]
+      },
+      "offline": {
+        "name": "Fonctionne hors ligne",
+        "more": ["L’application de bureau garde une copie en lecture seule pour présenter ; export HTML hors ligne ; la modification nécessite une connexion","Les applications de bureau","Dans Chrome, avec le mode hors ligne activé","","Limité : designs ouverts avant de passer hors ligne","Exporter en PDF ou PowerPoint pour présenter","Exporter en PDF ou PowerPoint pour présenter","Présenter depuis l’application de bureau","Limité, dans l’application de bureau","Exporter en HTML hors ligne pour présenter","",""]
       }
+    },
+    "tally": "Oui, + en partie",
+    "hint": "Survolez ou touchez une case pour voir la réponse complète. Un point signale les cases qui en disent plus.",
+    "groups": {
+      "editing": "Édition",
+      "ai": "IA",
+      "research": "Contenu de recherche",
+      "extending": "Extensions",
+      "ownership": "Propriété et accès"
     }
   },
   "workflow": {

@@ -61,7 +61,7 @@ describe('choosing the language', () => {
 describe('translate', () => {
   it('fills placeholders, keeps lists, and falls back to English and then the key', async () => {
     await loadCatalog('es')
-    expect(translate('en', 'landing.compare.all', { count: 11 })).toBe('Compare all 11 features')
+    expect(translate('en', 'landing.examples.page', { n: 2 })).toBe('Examples page 2')
     expect(translate('es', 'landing.nav.docs')).toBe(flatten(es)['landing.nav.docs'])
     expect(translate('es', 'no.such.key')).toBe('no.such.key')
     expect(translate('en', 'landing.hero.words')).toEqual(en.landing.hero.words)

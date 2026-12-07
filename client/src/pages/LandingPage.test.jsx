@@ -531,25 +531,34 @@ describe('what sets Parallax apart', () => {
     expect(product.querySelector('a').getAttribute('href')).toBe('/plugins')
   })
 
-  it('compares Parallax with the tools people use', async () => {
+  it('compares Parallax with the tools people use, as a matrix', async () => {
     await mount()
-    const heads = [...el.querySelectorAll('.lp-compare thead th')].map(th => th.textContent)
-    expect(heads.slice(1)).toEqual(['Parallax', 'PowerPoint, Google Slides', 'Canva', 'Gamma', 'LaTeX Beamer', 'reveal.js'])
-    const bib = [...el.querySelectorAll('.lp-compare tbody tr')].find(tr => tr.textContent.startsWith('Citations from BibTeX'))
-    expect([...bib.querySelectorAll('td')].map(td => td.className)).toEqual(['y us', 'n', 'n', 'n', 'y', 'n'])
-    // Yes, No or Partly, with the longer answer behind an info mark
-    expect([...bib.querySelectorAll('td .lp-compare-answer')].map(a => a.firstChild.textContent)).toEqual(['Yes', 'No', 'No', 'No', 'Yes', 'No'])
-    expect(bib.querySelector('td.us .lp-info').getAttribute('aria-label')).toBe('From BibTeX or Zotero')
-    expect(bib.querySelectorAll('td')[1].querySelector('.lp-info')).toBeNull()
-    // Seven rows at first, then all of them
-    const rows = () => [...el.querySelectorAll('.lp-compare tbody tr th')].map(th => th.textContent)
-    expect(rows()).toEqual(['Visual editor', 'LaTeX math', 'Citations from BibTeX', 'Charts from live data', 'Interactive graphs and diagrams', 'Multilingual translation support', 'Open source, runs on your server'])
-    const more = el.querySelector('.lp-compare-more')
-    expect(more.textContent).toBe('Compare all 12 features')
-    await act(async () => more.click())
-    expect(rows()).toHaveLength(12)
-    expect(more.getAttribute('aria-expanded')).toBe('true')
-    expect(more.textContent).toBe('Fewer features')
+    const heads = [...el.querySelectorAll('.lp-mx thead th')].map(th => th.textContent)
+    expect(heads.slice(1)).toEqual(['Parallax', 'PowerPoint', 'Google Slides', 'Keynote', 'Canva', 'Gamma', 'Beautiful.ai', 'Prezi', 'Pitch', 'Slides.com', 'LaTeX Beamer', 'reveal.js'])
+    // Every feature at once, in bracketed groups
+    expect([...el.querySelectorAll('.lp-mx-grp')].map(th => th.textContent)).toEqual(['Editing', 'AI', 'Research content', 'Extending', 'Ownership and access'])
+    expect(el.querySelectorAll('.lp-mx-row')).toHaveLength(15)
+    expect(el.querySelector('.lp-mx-grp').getAttribute('rowspan')).toBe('3')
+    // A square a cell, its answer in its label, a dot for a longer one
+    const bib = [...el.querySelectorAll('.lp-mx tbody tr')].find(tr => tr.querySelector('.lp-mx-row')?.textContent === 'Citations from BibTeX')
+    const cells = [...bib.querySelectorAll('td[data-r]')]
+    expect(cells.map(td => td.dataset.mark).join('')).toBe('ynnnnnnnnnyn')
+    expect(cells[0].getAttribute('aria-label')).toBe('Parallax, Citations from BibTeX: Yes. From BibTeX or Zotero')
+    expect(cells[0].className).toBe('has')
+    expect(cells[1].getAttribute('aria-label')).toBe('PowerPoint, Citations from BibTeX: No')
+    // Hovering a cell shows its answer; a tap keeps it until a tap elsewhere
+    expect(document.querySelector('.lp-mx-tip')).toBeNull()
+    await act(async () => cells[0].dispatchEvent(new MouseEvent('mouseover', { bubbles: true })))
+    expect(document.querySelector('.lp-mx-tip').textContent).toBe('YesParallax · Citations from BibTeXFrom BibTeX or Zotero')
+    await act(async () => cells[0].dispatchEvent(new MouseEvent('mouseout', { bubbles: true })))
+    expect(document.querySelector('.lp-mx-tip')).toBeNull()
+    await act(async () => cells[1].click())
+    expect(cells[1].className).toBe('on')
+    expect(document.querySelector('.lp-mx-tip').textContent).toBe('NoPowerPoint · Citations from BibTeX')
+    await act(async () => document.body.click())
+    expect(document.querySelector('.lp-mx-tip')).toBeNull()
+    // Each tool's count of yes and partly
+    expect(el.querySelector('.lp-mx tfoot td').textContent).toBe('14+1')
     // What it imports and exports, under the table rather than a row of it
     expect(el.querySelector('#compare tbody').textContent).not.toMatch(/Export to PowerPoint/)
     expect([...el.querySelectorAll('.lp-formats dt')].map(dt => dt.textContent)).toEqual(['Imports', 'Exports'])
