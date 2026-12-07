@@ -601,5 +601,36 @@
     "p5Sketch": "Sketch p5.js",
     "codeBlock": "Bloco de código",
     "latexHint": "Suporta matemática KaTeX, tabelas LaTeX (LaTeX.js) e diagramas TikZ (TikZJax)"
+  },
+  "conflicts": {
+    "title": {
+      "one": "{count} conflito com o site",
+      "other": "{count} conflitos com o site"
+    },
+    "intro": "Estes itens foram alterados tanto offline quanto no site. A mesclagem manteve um dos lados; escolha qual manter.",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "goTo": "Ir para o slide",
+    "presentation": "Apresentação",
+    "slide": "Slide {n}",
+    "slideGone": "Um slide que não existe mais",
+    "offline": "Offline",
+    "offlineOn": "Offline em {device}",
+    "online": "No site",
+    "kept": "mantido agora",
+    "empty": "(vazio)",
+    "keepOffline": "Manter o offline",
+    "keepOnline": "Manter o do site",
+    "deletedOnline": "Excluído no site, mas alterado offline.",
+    "deletedOffline": "Excluído offline, mas alterado no site.",
+    "restore": "Restaurar",
+    "leaveDeleted": "Deixar excluído",
+    "field": {
+      "text": "Texto",
+      "notes": "Notas do apresentador",
+      "title": "Título",
+      "position": "Posição",
+      "size": "Tamanho"
+    }
   }
 }

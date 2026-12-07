@@ -245,6 +245,72 @@ describe('the desktop app’s offline copy', { skip }, () => {
     fs.rmSync(dir, { recursive: true, force: true })
   })
 
+  it('keeps what lost when the same field changed offline and on the site, for whoever opens the deck next', async () => {
+    const os = require('os')
+    const WebSocket = require('ws')
+    const Y = require('yjs')
+    const { createReplicas } = require('../services/cloud-replica')
+    const { readDeck, writeDeck } = require('../services/deck-doc')
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'parallax-replica-'))
+    const url = `${t.base.replace(/^http/, 'ws')}/collab`
+    const token = device.access_token
+    const replicas = createReplicas({ decksDir: () => dir, WebSocket, deviceName: 'Test laptop' })
+    const edit = (id, change) => { const held = replicas.acquire(id); held.doc.transact(() => { const prev = readDeck(held.doc); writeDeck(held.doc, prev, change(prev)) }); held.release() }
+    assert.deepEqual(await replicas.sync([own], { url, token }), { [own]: 'synced' })
+    const imageId = replicas.deck(own).slides[0].elements[0].id
+
+    // Offline: the title, and the picture moved
+    edit(own, d => ({ ...d, title: 'Offline title', slides: d.slides.map((sl, i) => i ? sl : { ...sl, elements: sl.elements.map(el => ({ ...el, x: 321 })) }) }))
+    // On the site: the title too, and the picture deleted
+    const onSite = (await call(ada.api, 'GET', `/api/presentations/${own}`)).body
+    const put = await call(ada.api, 'PUT', `/api/presentations/${own}`, { ...onSite, title: 'Site title', slides: onSite.slides.map((sl, i) => i ? sl : { ...sl, elements: [] }) })
+    assert.equal(put.status, 200, put.text)
+
+    assert.deepEqual(await replicas.sync([own], { url, token }), { [own]: 'synced' })
+    const held = replicas.acquire(own)
+    const conflicts = held.doc.getMap('conflicts').toJSON()
+    held.release()
+    assert.deepEqual(Object.keys(conflicts).sort(), ['deck', `element:${imageId}:deleted`])
+    const title = conflicts.deck.fields.title
+    assert.equal(title.offline, 'Offline title')
+    assert.equal(title.online, 'Site title')
+    assert.equal(title.kept, replicas.deck(own).title === 'Offline title' ? 'offline' : 'online')
+    assert.equal(conflicts.deck.device, 'Test laptop')
+    const gone = conflicts[`element:${imageId}:deleted`]
+    assert.equal(gone.deleted.by, 'online')
+    assert.equal(gone.deleted.item.x, 321)
+    assert.equal(gone.deleted.index, 0)
+    assert.equal(gone.slideId, 's1')
+    // Not in the deck's JSON
+    assert.equal(replicas.deck(own).conflicts, undefined)
+    assert.equal((await call(ada.api, 'GET', `/api/presentations/${own}`)).body.conflicts, undefined)
+
+    // On the site's document too: another computer's first sync has them
+    const other = fs.mkdtempSync(path.join(os.tmpdir(), 'parallax-replica-'))
+    const elsewhere = createReplicas({ decksDir: () => other, WebSocket })
+    assert.deepEqual(await elsewhere.sync([own], { url, token }), { [own]: 'synced' })
+    const there = elsewhere.acquire(own)
+    assert.deepEqual(Object.keys(there.doc.getMap('conflicts').toJSON()).sort(), ['deck', `element:${imageId}:deleted`])
+    there.release()
+
+    // Edits that don't clash: no conflict
+    edit(own, d => ({ ...d, footer: 'Offline footer' }))
+    const site2 = (await call(ada.api, 'GET', `/api/presentations/${own}`)).body
+    await call(ada.api, 'PUT', `/api/presentations/${own}`, { ...site2, subtitle: 'Site subtitle' })
+    const clear = replicas.acquire(own)
+    clear.doc.transact(() => clear.doc.getMap('conflicts').clear())
+    clear.release()
+    assert.deepEqual(await replicas.sync([own], { url, token }), { [own]: 'synced' })
+    const after = replicas.acquire(own)
+    assert.deepEqual(after.doc.getMap('conflicts').toJSON(), {})
+    after.release()
+    void Y
+    replicas.closeAll()
+    elsewhere.closeAll()
+    fs.rmSync(dir, { recursive: true, force: true })
+    fs.rmSync(other, { recursive: true, force: true })
+  })
+
   it('keeps a deck open in the desktop editor connected, sending edits both ways as they happen', async () => {
     const os = require('os')
     const WebSocket = require('ws')
@@ -279,6 +345,74 @@ describe('the desktop app’s offline copy', { skip }, () => {
     held.release()
     assert.equal(replicas.isConnected(shared), false)
     replicas.closeAll()
+    fs.rmSync(dir, { recursive: true, force: true })
+  })
+
+  it('notes conflicts with edits made while a deck open in the editor was offline', async () => {
+    const os = require('os')
+    const net = require('net')
+    const WebSocket = require('ws')
+    const { createReplicas } = require('../services/cloud-replica')
+    const { readDeck, writeDeck } = require('../services/deck-doc')
+    const { until } = require('./helpers')
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'parallax-replica-'))
+    const replicas = createReplicas({ decksDir: () => dir, WebSocket, deviceName: 'Test laptop' })
+    const rename = (doc, title) => doc.transact(() => { const prev = readDeck(doc); writeDeck(doc, prev, { ...prev, title }) })
+    const siteDeck = async () => (await call(bea.api, 'GET', `/api/presentations/${shared}`)).body
+
+    // The network, as a proxy that can be cut and restored on one port
+    const target = new URL(t.base)
+    const links = new Set()
+    let proxy = null
+    let port = 0
+    const up = () => new Promise(resolve => {
+      proxy = net.createServer(client => {
+        const server = net.connect(Number(target.port), target.hostname)
+        client.pipe(server).pipe(client)
+        const pair = { client, server }
+        links.add(pair)
+        const end = () => { client.destroy(); server.destroy(); links.delete(pair) }
+        client.on('error', end).on('close', end)
+        server.on('error', end).on('close', end)
+      })
+      proxy.listen(port, '127.0.0.1', () => { port = proxy.address().port; resolve() })
+    })
+    const down = () => new Promise(resolve => {
+      for (const { client, server } of links) { client.destroy(); server.destroy() }
+      links.clear()
+      proxy.close(() => resolve())
+    })
+    await up()
+    const url = `ws://127.0.0.1:${port}/collab`
+
+    assert.deepEqual(await replicas.sync([shared], { url, token: device.access_token }), { [shared]: 'synced' })
+    const held = replicas.acquire(shared)
+    const close = replicas.connect(shared, { url, token: () => device.access_token })
+    rename(held.doc, 'Live before the train')
+    await until(async () => (await siteDeck()).title === 'Live before the train', 'the live edit on the site')
+    await until(() => replicas.editedSince(shared) === null, 'the edit to be confirmed')
+
+    // Offline: the title changed here, and on the site by Bea
+    await down()
+    await new Promise(r => setTimeout(r, 200))
+    rename(held.doc, 'Changed on the train')
+    const onSite = await siteDeck()
+    assert.equal((await call(bea.api, 'PUT', `/api/presentations/${shared}`, { ...onSite, title: 'Changed in the office' })).status, 200)
+
+    // Back: merged, with the conflict noted on both sides
+    await up()
+    const conflict = await until(() => held.doc.getMap('conflicts').get('deck'), 'the conflict', 15000)
+    assert.equal(conflict.fields.title.offline, 'Changed on the train')
+    assert.equal(conflict.fields.title.online, 'Changed in the office')
+    await until(() => replicas.editedSince(shared) === null, 'the edits to be confirmed', 15000)
+    const merged = readDeck(held.doc).title
+    assert.equal((await siteDeck()).title, merged)
+    assert.equal(conflict.fields.title.kept, merged === 'Changed on the train' ? 'offline' : 'online')
+
+    close()
+    held.release()
+    replicas.closeAll()
+    await down()
     fs.rmSync(dir, { recursive: true, force: true })
   })
 

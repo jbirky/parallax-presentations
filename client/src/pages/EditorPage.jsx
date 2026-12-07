@@ -19,6 +19,8 @@ import TableCell from '@tiptap/extension-table-cell'
 import { ChevronLeft, Vote, Pencil, List, ChevronDown, Play, Timer, ListChecks, Github, Settings, Check, X, Search, Share2, CloudUpload, Bot, Video, Music, Clock, History, Monitor, FileText, Users, Type, Box, Code2, Star, Minus, LayoutGrid, Puzzle, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend, Activity, ChartGantt, ChartBarBig, ChartPie, ChartLine, ChartColumnStacked, FileMusic, Aperture, BrainCircuit, ScanSearch, DraftingCompass, FlaskConical, Grid3x3, Globe, FileCode } from 'lucide-react'
 import { api, getAuthToken } from '../utils/api'
 import { connectLive } from '../utils/liveDeck'
+import ConflictPanel from '../components/ConflictPanel'
+import { resolveConflict } from '../utils/deckConflicts'
 import { peersFrom, distinctPeople, peopleBySlide, elementsInUse, editorOf, shouldLetGo, editingMessage } from '../utils/presence'
 import { SLIDE_TEMPLATES, layoutElements } from '../utils/slideLayouts'
 import DiffViewer from '../components/DiffViewer'
@@ -444,6 +446,8 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   // or null when edits are saved by autosave instead
   const liveEligible = isCloud && !guest && !isTemplate
   const [live, setLive] = useState(null)
+  // The live document, for the conflicts offline edits left (ConflictPanel)
+  const [liveDoc, setLiveDoc] = useState(null)
   const liveRef = useRef(null)
   // Everyone's tab's state, from live editing's awareness (utils/presence.js)
   const [awarenessStates, setAwarenessStates] = useState(() => new Map())
@@ -639,6 +643,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
           arrived = true
           clearTimeout(giveUp)
           const deck = attachDeck(doc, saved)
+          setLiveDoc(doc)
           const { awareness } = connection
           const onAwareness = () => setAwarenessStates(new Map(awareness.getStates()))
           awareness.on('change', onAwareness)
@@ -6222,6 +6227,19 @@ function draw() {
             </>
           )}
         </div>
+      )}
+
+      {liveDoc && (
+        <ConflictPanel
+          doc={liveDoc}
+          deck={sourceDeck}
+          readOnly={viewOnlyRef.current}
+          onChoose={(entry, choice) => {
+            setSourceDeck(prev => resolveConflict(prev, entry, choice))
+            liveDoc.getMap('conflicts').delete(entry.id)
+          }}
+          onGoToSlide={index => setCurrentSlideIndex(index)}
+        />
       )}
 
       {notice && (

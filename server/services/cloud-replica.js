@@ -11,6 +11,17 @@
 //   <account>/decks/<id>/doc.yupdates   every update, appended as it happens
 //   <account>/decks/<id>/replica.json   what the site last confirmed it holds,
 //                                       and since when there are edits it lacks
+//   <account>/decks/<id>/base.yupdate   the document as it was before the
+//                                       first edit the site lacks (hasBase in
+//                                       replica.json says it's current)
+//
+// Conflicts: when the site's side of a sync arrives while there are edits
+// it lacks, the fields both sides changed are found (services/deck-conflicts.js)
+// by comparing the base, the document before the site's side, the base with
+// the site's side, and the merge. They go into the document's conflicts map,
+// which syncs with the rest. While a deck is open in the editor and
+// connected, edits go as they're made, as between two people editing at
+// once, and no base is kept.
 //
 // The log is a run of records, each a 4-byte length (little-endian) and a
 // Yjs update. An update counts as saved once it's written and fsynced, so a
@@ -25,17 +36,23 @@ const fs = require('fs')
 const path = require('path')
 const Y = require('yjs')
 const { readDeck } = require('./deck-doc')
+const { findConflicts } = require('./deck-conflicts')
 
 const LOG = 'doc.yupdates'
 const STATE = 'replica.json'
+const BASE = 'base.yupdate'
 const COMPACT_BYTES = 1024 * 1024
 const COMPACT_ENTRIES = 500
 const MAX_RECORD_BYTES = 64 * 1024 * 1024
 const SYNC_MS = 60 * 1000
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
-// The origin of the push of edits made here (sync)
-const PUSH = Symbol('replica push')
+// The origins of updates passed between a replica and the site's side of a
+// sync (createStage)
+const FROM_SITE = Symbol('from the site')
+const FROM_REPLICA = Symbol('from the replica')
+// The origin of conflicts noted after a sync: an edit made here, sent to the site
+const CONFLICTS = Symbol('replica conflicts')
 
 // The site refused this presentation: deleted, unshared, or the device was
 // signed out
@@ -137,7 +154,7 @@ function createLog(file) {
 
 // decksDir(): the folder of the account's presentations, or null when no one
 // is signed in. WebSocket: the client the sync connects with (ws, in Node).
-function createReplicas({ decksDir, WebSocket: BaseWebSocket = globalThis.WebSocket, log = console }) {
+function createReplicas({ decksDir, WebSocket: BaseWebSocket = globalThis.WebSocket, log = console, deviceName = null }) {
   // A socket closed while it's still connecting (a deck closed while
   // offline) reports an error after the provider has stopped listening; in
   // Node that would be an uncaught exception, so each socket keeps a
@@ -154,13 +171,87 @@ function createReplicas({ decksDir, WebSocket: BaseWebSocket = globalThis.WebSoc
     return path.join(root, id)
   }
   const statePath = id => path.join(folderOf(id), STATE)
+  const basePath = id => path.join(folderOf(id), BASE)
+
+  // Keeps the document as it is now as the base the next conflicts are
+  // found against
+  function keepBase(id, doc) {
+    try {
+      writeAtomic(basePath(id), Y.encodeStateAsUpdate(doc))
+      saveState(id, { hasBase: true })
+    } catch (err) {
+      log.warn?.(`Offline copy: keeping ${id}'s base failed: ${err.message}`)
+    }
+  }
+  function readBase(id) {
+    if (!stateOf(id).hasBase) return null
+    try { return fs.readFileSync(basePath(id)) } catch { return null }
+  }
+
+  // The document a sync gives the site: its side, apart from the replica
+  // until the site's side has arrived, so that what the site changed and
+  // what changed here can be told apart. It starts as the base when there
+  // are edits the site lacks (or as the replica). join() then merges the two,
+  // notes the conflicts, and keeps them in step: what the replica holds goes
+  // to the site, and what the site sends to the replica. part() (offline)
+  // stops that, leaving the site's side as the base of the next join.
+  function createStage(id, replica, doc) {
+    const stage = new Y.Doc()
+    const baseBytes = replica.state.editedSince ? readBase(id) : null
+    Y.applyUpdate(stage, baseBytes || Y.encodeStateAsUpdate(doc))
+    let base = baseBytes ? readDeck(stage) : null
+    let linked = false
+    const toReplica = (update, origin) => { if (origin !== FROM_REPLICA) Y.applyUpdate(doc, update, FROM_SITE) }
+    const toStage = (update, origin) => { if (origin !== FROM_SITE) Y.applyUpdate(stage, update, FROM_REPLICA) }
+    function join() {
+      if (linked) return
+      // Edited since the stage was made (while connecting): the base kept then
+      if (!base && replica.state.editedSince) {
+        const bytes = readBase(id)
+        if (bytes) {
+          const then = new Y.Doc()
+          Y.applyUpdate(then, bytes)
+          base = readDeck(then)
+          then.destroy()
+        }
+      }
+      const offline = base && readDeck(doc)
+      Y.applyUpdate(doc, Y.encodeStateAsUpdate(stage, Y.encodeStateVector(doc)), FROM_SITE)
+      if (base) {
+        try {
+          const found = findConflicts({ base, offline, online: readDeck(stage), merged: readDeck(doc) }, { device: deviceName })
+          const ids = Object.keys(found)
+          if (ids.length) {
+            const map = doc.getMap('conflicts')
+            doc.transact(() => { for (const key of ids) map.set(key, found[key]) }, CONFLICTS)
+          }
+        } catch (err) {
+          log.warn?.(`Offline copy: finding ${id}'s conflicts failed: ${err.message}`)
+        }
+      }
+      // What the site lacks goes, as edits the provider sends and confirms
+      Y.applyUpdate(stage, Y.encodeStateAsUpdate(doc, Y.encodeStateVector(stage)), FROM_REPLICA)
+      stage.on('update', toReplica)
+      doc.on('update', toStage)
+      linked = true
+      base = null
+    }
+    function part() {
+      if (!linked) return
+      stage.off('update', toReplica)
+      doc.off('update', toStage)
+      linked = false
+      base = readDeck(stage)
+    }
+    return { doc: stage, join, part, isLinked: () => linked, destroy: () => { part(); stage.destroy() } }
+  }
 
   // A replica that exists on disk: it has been filled by a sync
   function exists(id) {
     try { return fs.existsSync(statePath(id)) } catch { return false }
   }
 
-  // { confirmed (base64 state vector), syncedAt, editedSince }
+  // { confirmed (base64 state vector), syncedAt, editedSince, hasBase }
   const stateOf = id => (open.get(id)?.state) || readJson(statePath(id)) || {}
   function saveState(id, change) {
     const replica = open.get(id)
@@ -184,7 +275,12 @@ function createReplicas({ decksDir, WebSocket: BaseWebSocket = globalThis.WebSoc
       const doc = new Y.Doc()
       const updates = createLog(path.join(folder, LOG))
       updates.load(doc)
-      replica = { doc, log: updates, refs: 0, origins: new Set(), state: readJson(path.join(folder, STATE)) || {} }
+      replica = { doc, log: updates, refs: 0, origins: new Set([FROM_SITE]), live: false, state: readJson(path.join(folder, STATE)) || {} }
+      // Before the first edit made here since the site last confirmed (and
+      // not as it happens live): the document as it was, to find conflicts
+      doc.on('beforeTransaction', tr => {
+        if (!replica.origins.has(tr.origin) && !replica.live && !replica.state.hasBase) keepBase(id, doc)
+      })
       doc.on('update', (update, origin) => {
         replica.log.append(update)
         if (replica.log.needsCompacting()) replica.log.compact(doc)
@@ -226,6 +322,7 @@ function createReplicas({ decksDir, WebSocket: BaseWebSocket = globalThis.WebSoc
     if (open.has(id)) return false
     fs.rmSync(path.join(folderOf(id), LOG), { force: true })
     fs.rmSync(statePath(id), { force: true })
+    fs.rmSync(basePath(id), { force: true })
     return true
   }
 
@@ -262,22 +359,12 @@ function createReplicas({ decksDir, WebSocket: BaseWebSocket = globalThis.WebSoc
     return results
   }
 
-  // Sends the site the edits made here since it last confirmed (what it
-  // lacks, all the same if it has some already), as an update it confirms.
-  // The provider's own answer to the site's first message isn't confirmed,
-  // so it can't be waited on.
-  function pushEdits(provider, replica, doc) {
-    if (!replica.state.editedSince) return
-    const confirmed = replica.state.confirmed ? Buffer.from(replica.state.confirmed, 'base64') : undefined
-    let diff
-    try { diff = Y.encodeStateAsUpdate(doc, confirmed) } catch { diff = Y.encodeStateAsUpdate(doc) }
-    if (diff.byteLength > 2) provider.documentUpdateHandler(diff, PUSH)
-  }
-  const confirm = (id, doc) => saveState(id, { confirmed: b64(Y.encodeStateVector(doc)), syncedAt: new Date().toISOString(), editedSince: null })
+  const confirm = (id, doc) => saveState(id, { confirmed: b64(Y.encodeStateVector(doc)), syncedAt: new Date().toISOString(), editedSince: null, hasBase: false })
 
   async function syncOne(id, { HocuspocusProvider, socket, token, timeoutMs }) {
     const held = acquire(id)
     const replica = open.get(id)
+    const stage = createStage(id, replica, held.doc)
     let provider
     try {
       await new Promise((resolve, reject) => {
@@ -289,20 +376,16 @@ function createReplicas({ decksDir, WebSocket: BaseWebSocket = globalThis.WebSoc
           err ? reject(err) : resolve()
         }
         const timer = setTimeout(() => done(new Error('The site took too long to answer')), timeoutMs)
-        // Once the site has sent its side, the edits made here go
-        let pushed = false
+        // Once the site has sent its side, the edits made here join it and go
         const check = () => {
           if (!provider?.isSynced) return
-          if (!pushed) {
-            pushed = true
-            pushEdits(provider, replica, held.doc)
-          }
+          stage.join()
           if (!provider.hasUnsyncedChanges) done()
         }
         provider = new HocuspocusProvider({
           websocketProvider: socket,
           name: id,
-          document: held.doc,
+          document: stage.doc,
           token,
           awareness: null,
           onSynced: check,
@@ -310,16 +393,12 @@ function createReplicas({ decksDir, WebSocket: BaseWebSocket = globalThis.WebSoc
           onAuthenticationFailed: () => done(new Refused('Refused')),
           onClose: () => done(new Error('The connection closed')),
         })
-        // Updates the site sends arrive with the provider as their origin
-        replica.origins.add(provider)
         provider.attach()
       })
       confirm(id, held.doc)
     } finally {
-      if (provider) {
-        replica.origins.delete(provider)
-        provider.destroy()
-      }
+      provider?.destroy()
+      stage.destroy()
       held.release()
     }
   }
@@ -338,27 +417,44 @@ function createReplicas({ decksDir, WebSocket: BaseWebSocket = globalThis.WebSoc
     // waits long before it decides the connection is lost
     const socket = new HocuspocusProviderWebsocket({ url, WebSocketPolyfill: WebSocket, messageReconnectTimeout: 10 * 60 * 1000, maxDelay: 60 * 1000 })
     let closed = false
-    const settle = () => { if (!closed && provider.isSynced && !provider.hasUnsyncedChanges) confirm(id, held.doc) }
+    const stage = createStage(id, replica, held.doc)
+    const settle = () => { if (!closed && stage.isLinked() && provider.isSynced && !provider.hasUnsyncedChanges) confirm(id, held.doc) }
+    // Offline: edits made from now on wait, and are compared with what the
+    // site last had when it's back
+    const wentOffline = () => {
+      if (closed || !stage.isLinked()) return
+      replica.live = false
+      stage.part()
+      if (!replica.state.hasBase) keepBase(id, stage.doc)
+    }
     const provider = new HocuspocusProvider({
       websocketProvider: socket,
       name: id,
-      document: held.doc,
+      document: stage.doc,
       token,
       awareness: null,
-      // Synced again after each reconnect: the edits made meanwhile go
-      onSynced: ({ state }) => { if (state) { pushEdits(provider, replica, held.doc); settle() } },
+      // Synced again after each reconnect: the edits made meanwhile join
+      // the site's, conflicts noted, and go
+      onSynced: ({ state }) => {
+        if (!state || closed) return
+        stage.join()
+        replica.live = true
+        settle()
+      },
       onUnsyncedChanges: settle,
+      onDisconnect: wentOffline,
+      onClose: wentOffline,
       onAuthenticationFailed: () => onRefused(),
     })
-    replica.origins.add(provider)
     provider.attach()
     const close = () => {
       if (closed) return
       closed = true
+      replica.live = false
       connected.delete(id)
-      replica.origins.delete(provider)
       provider.destroy()
       socket.destroy()
+      stage.destroy()
       held.release()
     }
     connected.set(id, close)
@@ -380,4 +476,4 @@ function createReplicas({ decksDir, WebSocket: BaseWebSocket = globalThis.WebSoc
   return { acquire, deck, exists, editedSince, remove, sync, connect, isConnected, disconnect, closeAll }
 }
 
-module.exports = { createReplicas, createLog, Refused, LOG, STATE }
+module.exports = { createReplicas, createLog, Refused, LOG, STATE, BASE }

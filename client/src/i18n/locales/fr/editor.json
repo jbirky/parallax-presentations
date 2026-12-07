@@ -601,5 +601,36 @@
     "p5Sketch": "Sketch p5.js",
     "codeBlock": "Bloc de code",
     "latexHint": "Prend en charge les maths KaTeX, les tableaux LaTeX (LaTeX.js) et les schémas TikZ (TikZJax)"
+  },
+  "conflicts": {
+    "title": {
+      "one": "{count} conflit avec le site",
+      "other": "{count} conflits avec le site"
+    },
+    "intro": "Ces éléments ont été modifiés à la fois hors ligne et sur le site. La fusion a gardé une seule version ; choisissez celle à conserver.",
+    "show": "Afficher",
+    "hide": "Masquer",
+    "goTo": "Aller à la diapositive",
+    "presentation": "Présentation",
+    "slide": "Diapositive {n}",
+    "slideGone": "Une diapositive qui n’existe plus",
+    "offline": "Hors ligne",
+    "offlineOn": "Hors ligne sur {device}",
+    "online": "Sur le site",
+    "kept": "conservée pour l’instant",
+    "empty": "(vide)",
+    "keepOffline": "Garder la version hors ligne",
+    "keepOnline": "Garder celle du site",
+    "deletedOnline": "Supprimé sur le site, mais modifié hors ligne.",
+    "deletedOffline": "Supprimé hors ligne, mais modifié sur le site.",
+    "restore": "Le rétablir",
+    "leaveDeleted": "Le laisser supprimé",
+    "field": {
+      "text": "Texte",
+      "notes": "Notes de l’orateur",
+      "title": "Titre",
+      "position": "Position",
+      "size": "Taille"
+    }
   }
 }

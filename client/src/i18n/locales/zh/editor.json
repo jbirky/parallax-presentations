@@ -601,5 +601,36 @@
     "p5Sketch": "p5.js 草图",
     "codeBlock": "代码块",
     "latexHint": "支持 KaTeX 数学公式、LaTeX 表格（LaTeX.js）和 TikZ 示意图（TikZJax）"
+  },
+  "conflicts": {
+    "title": {
+      "one": "与网站存在 {count} 处冲突",
+      "other": "与网站存在 {count} 处冲突"
+    },
+    "intro": "这些内容在离线时和网站上都被修改过。合并时保留了其中一方；请选择要保留的版本。",
+    "show": "显示",
+    "hide": "隐藏",
+    "goTo": "转到幻灯片",
+    "presentation": "演示文稿",
+    "slide": "第 {n} 张幻灯片",
+    "slideGone": "已不存在的幻灯片",
+    "offline": "离线",
+    "offlineOn": "在 {device} 上离线修改",
+    "online": "网站上",
+    "kept": "当前保留",
+    "empty": "（空）",
+    "keepOffline": "保留离线版本",
+    "keepOnline": "保留网站版本",
+    "deletedOnline": "已在网站上删除，但离线时有修改。",
+    "deletedOffline": "已在离线时删除，但网站上有修改。",
+    "restore": "恢复",
+    "leaveDeleted": "保持删除",
+    "field": {
+      "text": "文本",
+      "notes": "演讲者备注",
+      "title": "标题",
+      "position": "位置",
+      "size": "大小"
+    }
   }
 }

@@ -601,5 +601,36 @@
     "p5Sketch": "p5.js-schets",
     "codeBlock": "Codeblok",
     "latexHint": "Ondersteunt KaTeX-wiskunde, LaTeX-tabellen (LaTeX.js) en TikZ-diagrammen (TikZJax)"
+  },
+  "conflicts": {
+    "title": {
+      "one": "{count} conflict met de site",
+      "other": "{count} conflicten met de site"
+    },
+    "intro": "Deze zijn zowel offline als op de site gewijzigd. Bij het samenvoegen is één kant behouden; kies welke je wilt houden.",
+    "show": "Tonen",
+    "hide": "Verbergen",
+    "goTo": "Naar dia",
+    "presentation": "Presentatie",
+    "slide": "Dia {n}",
+    "slideGone": "Een dia die er niet meer is",
+    "offline": "Offline",
+    "offlineOn": "Offline op {device}",
+    "online": "Op de site",
+    "kept": "nu behouden",
+    "empty": "(leeg)",
+    "keepOffline": "Offline behouden",
+    "keepOnline": "Die van de site behouden",
+    "deletedOnline": "Verwijderd op de site, maar offline gewijzigd.",
+    "deletedOffline": "Offline verwijderd, maar op de site gewijzigd.",
+    "restore": "Terugzetten",
+    "leaveDeleted": "Verwijderd laten",
+    "field": {
+      "text": "Tekst",
+      "notes": "Sprekersnotities",
+      "title": "Titel",
+      "position": "Positie",
+      "size": "Grootte"
+    }
   }
 }

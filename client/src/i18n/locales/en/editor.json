@@ -401,6 +401,28 @@
     "share": "Share",
     "shareTitle": "Share link and editors"
   },
+  "conflicts": {
+    "title": { "one": "{count} conflict with the site", "other": "{count} conflicts with the site" },
+    "intro": "These were changed both offline and on the site. The merge kept one side; choose which to keep.",
+    "show": "Show",
+    "hide": "Hide",
+    "goTo": "Go to slide",
+    "presentation": "Presentation",
+    "slide": "Slide {n}",
+    "slideGone": "A slide no longer here",
+    "offline": "Offline",
+    "offlineOn": "Offline on {device}",
+    "online": "On the site",
+    "kept": "kept now",
+    "empty": "(empty)",
+    "keepOffline": "Keep offline",
+    "keepOnline": "Keep the site’s",
+    "deletedOnline": "Deleted on the site, but changed offline.",
+    "deletedOffline": "Deleted offline, but changed on the site.",
+    "restore": "Put it back",
+    "leaveDeleted": "Leave it deleted",
+    "field": { "text": "Text", "notes": "Speaker notes", "title": "Title", "position": "Position", "size": "Size" }
+  },
   "save": {
     "viewOnlyTitle": "You’re a viewer of this team presentation: you can look through it and present it, but not change it",
     "viewOnly": "View only",

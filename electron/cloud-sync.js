@@ -109,7 +109,7 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
   const statePath = path.join(dir, 'state.json')
   const accountDir = () => (state?.account?.id && UUID.test(state.account.id) ? path.join(dir, state.account.id) : null)
   // Each deck's Yjs document (level 2), or null
-  const replicas = createReplicas ? createReplicas({ decksDir: () => { const root = accountDir(); return root && path.join(root, 'decks') }, log }) : null
+  const replicas = createReplicas ? createReplicas({ decksDir: () => { const root = accountDir(); return root && path.join(root, 'decks') }, log, deviceName: name }) : null
   const collabUrl = `${origin.replace(/^http/, 'ws')}/collab`
   const unsentEdits = id => { try { return !!replicas?.editedSince(id) } catch { return false } }
 
