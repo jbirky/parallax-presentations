@@ -22,6 +22,16 @@ extraResources:
     to: server/
   - from: client/dist/
     to: client/dist/
+  # The docs pages the Help menu and the editor's ? open (/api/docs/*, read
+  # from ../docs beside the server), in every language; not the docs site's
+  # own build or its packages
+  - from: docs/
+    to: docs/
+    filter:
+      - "**/*.md"
+      - "**/nav.json"
+      - "**/labels.json"
+      - "public/**/*"
 
 mac:
   category: public.app-category.productivity
