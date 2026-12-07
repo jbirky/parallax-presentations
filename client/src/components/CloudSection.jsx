@@ -99,6 +99,7 @@ export default function CloudSection({ onEdit = null }) {
                   {d.filesMissing > 0 && <> · {t('home.cloud.filesMissing')}</>}
                   {d.unsent && <> · {t('home.cloud.unsent')}</>}
                   {d.refused && <> · {t('home.cloud.refused')}</>}
+                  {d.filesNotSent > 0 && <> · {t(String(d.filesNotSentWhy || '').startsWith('storage_full') ? 'home.cloud.filesNotSentFull' : 'home.cloud.filesNotSent', { count: d.filesNotSent })}</>}
                 </span>
               </div>
               {onEdit && d.editable && (

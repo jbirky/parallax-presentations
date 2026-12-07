@@ -294,6 +294,14 @@
     "signOutConfirmUnsent": {
       "one": "有 {count} 个演示文稿在这台电脑上的更改尚未同步到你的账户。仍要退出登录吗？这些更改将会丢失。",
       "other": "有 {count} 个演示文稿在这台电脑上的更改尚未同步到你的账户。仍要退出登录吗？这些更改将会丢失。"
+    },
+    "filesNotSent": {
+      "one": "{count} 个文件尚未上传",
+      "other": "{count} 个文件尚未上传"
+    },
+    "filesNotSentFull": {
+      "one": "{count} 个文件未上传：存储空间已满",
+      "other": "{count} 个文件未上传：存储空间已满"
     }
   }
 }

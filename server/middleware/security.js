@@ -326,6 +326,7 @@ function safeErrorMessage(err) {
 }
 
 module.exports = {
+  ALLOWED_UPLOAD_EXTENSIONS,
   corsConfig,
   helmetConfig,
   clientIpKey,

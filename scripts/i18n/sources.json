@@ -3791,6 +3791,8 @@
    "cloud.filesMissing": "b23afe7df662",
    "cloud.unsent": "0a80cf10c4d8",
    "cloud.refused": "e5af86db2f91",
+   "cloud.filesNotSent.other": "dfc6611c157c",
+   "cloud.filesNotSentFull.other": "452634bd6598",
    "cloud.status.synced": "452a9c566cfa",
    "cloud.status.syncing": "2371628b3e5a",
    "cloud.status.offline": "cff17bc0d0c9",

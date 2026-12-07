@@ -308,6 +308,14 @@
     "signOutConfirmUnsent": {
       "one": "{count} presentación tiene cambios hechos en este equipo que aún no llegaron a tu cuenta. ¿Cerrar sesión de todos modos? Esos cambios se perderán.",
       "other": "{count} presentaciones tienen cambios hechos en este equipo que aún no llegaron a tu cuenta. ¿Cerrar sesión de todos modos? Esos cambios se perderán."
+    },
+    "filesNotSent": {
+      "one": "{count} archivo aún sin subir",
+      "other": "{count} archivos aún sin subir"
+    },
+    "filesNotSentFull": {
+      "one": "{count} archivo sin subir: almacenamiento lleno",
+      "other": "{count} archivos sin subir: almacenamiento lleno"
     }
   }
 }

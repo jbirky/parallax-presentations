@@ -308,6 +308,14 @@
     "signOutConfirmUnsent": {
       "one": "{count} présentation contient des modifications faites sur cet ordinateur qui n’ont pas encore été envoyées à votre compte. Se déconnecter quand même ? Ces modifications seront perdues.",
       "other": "{count} présentations contiennent des modifications faites sur cet ordinateur qui n’ont pas encore été envoyées à votre compte. Se déconnecter quand même ? Ces modifications seront perdues."
+    },
+    "filesNotSent": {
+      "one": "{count} fichier pas encore importé",
+      "other": "{count} fichiers pas encore importés"
+    },
+    "filesNotSentFull": {
+      "one": "{count} fichier non importé : stockage plein",
+      "other": "{count} fichiers non importés : stockage plein"
     }
   }
 }

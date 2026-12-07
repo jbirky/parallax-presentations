@@ -105,6 +105,14 @@ describe('the offline copy on the desktop dashboard', () => {
     expect(items[2].querySelector('button[aria-label^="Edit"]')).toBeNull()
   })
 
+  it('says which copies have files the site hasn’t taken, and why when storage is full', async () => {
+    api.getCloud.mockResolvedValue({ ...signedIn, decks: [{ ...DECK, filesNotSent: 2, filesNotSentWhy: 'storage_full_own_free' }, { ...SHARED, filesNotSent: 1, filesNotSentWhy: 'http_500' }] })
+    const { el } = await render()
+    const items = [...el.querySelectorAll('li')]
+    expect(items[0].textContent).toContain('2 files not uploaded: storage full')
+    expect(items[1].textContent).toContain('1 file not uploaded yet')
+  })
+
   it('shows no Edit button where nothing can open the editor', async () => {
     api.getCloud.mockResolvedValue({ ...signedIn, decks: [{ ...DECK, editable: true }] })
     const { el } = await render()

@@ -15,6 +15,9 @@
 //                                          plugin elements' pages, and the
 //                                          files it points at
 //   GET /api/sync/decks/:id/files/<path>   one of those files
+//   PUT  /api/sync/uploads/:deck/:name     a file added to a deck on the
+//                                          computer (level 2), under the name
+//                                          the app gave it
 //   POST /api/sync/sign-out                the app signing out
 //
 // The copy holds the presentations a person owns (not a team's) and those
@@ -24,6 +27,8 @@
 // in account settings gets 401 with signedOut, and stops.
 
 const crypto = require('crypto')
+const os = require('os')
+const path = require('path')
 const express = require('express')
 const { revokeToken: revokeDevice } = require('./ai-tokens')
 const fs = require('fs')
@@ -76,7 +81,11 @@ async function manifest(storage, userId) {
 // deckData(deck, ownerId) and pluginSandboxes(deck): index.js's, as a deck
 // page is built; openFile(row): { stream, size } for an uploads row, or null;
 // localFile(path): an /uploads path on this server's disk, or null.
-function createSyncRoutes({ storage, getOAuth, presentationAccess, deckData, pluginSandboxes, openFile, localFile, limiter }) {
+// For files added on the computer (PUT /uploads): quota, the upload quota
+// middleware (middleware/upload-quota.js); allowedExtensions; and keep(file,
+// { name, key, contentType }): stores a checked file under its name (R2 and
+// an uploads row, or this server's disk).
+function createSyncRoutes({ storage, getOAuth, presentationAccess, deckData, pluginSandboxes, openFile, localFile, limiter, quota = null, allowedExtensions = null, keep = null }) {
   const router = express.Router()
   if (limiter) router.use(limiter)
   router.use((req, res, next) => { res.set('Cache-Control', 'no-store'); next() })
@@ -192,6 +201,73 @@ function createSyncRoutes({ storage, getOAuth, presentationAccess, deckData, plu
         return fs.createReadStream(onDisk).pipe(res)
       }
       res.status(404).json({ error: 'Not found' })
+    } catch (err) {
+      next(err)
+    }
+  })
+
+  // A file added to a deck on the computer (a picture put on a slide
+  // offline), under the name the app gave it: <deck>/<uuid><ext>, as names
+  // are given here, so the deck needs no change. Sent before the deck's edits
+  // that point at it. The file's SHA-256 comes in X-Content-SHA256 and is
+  // checked. Sending it again is fine: the same file under its name is 200.
+  // 409 when the name holds another file; 413 past the plan's limits, as any
+  // upload.
+  router.put('/uploads/:deck/:name', async (req, res, next) => {
+    const drain = (status, body) => {
+      if (res.headersSent) return
+      res.set('Connection', 'close')
+      res.status(status).json(body)
+      req.resume()
+    }
+    try {
+      const { deck: deckId, name: file } = req.params
+      const ext = path.extname(file).toLowerCase()
+      if (!/^[0-9a-f-]{36}$/i.test(deckId) || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.[a-z0-9]{1,10}$/i.test(file)) {
+        return drain(400, { error: 'Not a name this app gives a file' })
+      }
+      if (!keep || (allowedExtensions && !allowedExtensions.has(ext))) return drain(400, { error: `File type not allowed: ${ext}` })
+      const sha = String(req.get('x-content-sha256') || '').toLowerCase()
+      if (!/^[0-9a-f]{64}$/.test(sha)) return drain(400, { error: 'X-Content-SHA256 is required' })
+      const access = await presentationAccess(storage, deckId, req.device.userId)
+      if (!access) return drain(404, { error: 'Not found' })
+      if (access.role === 'viewer' || access.locked) return drain(403, { error: 'This presentation can’t be changed' })
+
+      // Already here: the same file is done; another under the name is not
+      const name = `${deckId}/${file}`
+      const { rows: [row] } = await storage.query('SELECT file_hash AS sha256 FROM uploads WHERE filename = $1 LIMIT 1', [name])
+      const onDisk = !row && localFile(name)
+      const diskSha = onDisk && fs.existsSync(onDisk) ? crypto.createHash('sha256').update(fs.readFileSync(onDisk)).digest('hex') : null
+      const held = row ? row.sha256 : diskSha
+      if (row || diskSha) {
+        return held === sha ? drain(200, { url: `/uploads/${name}`, existed: true }) : drain(409, { error: 'Another file has this name' })
+      }
+
+      // The plan's limits, as for an upload from the editor
+      req.userId = req.device.userId
+      req.userPlan = req.device.userPlan
+      req.deck = { id: deckId, ...access }
+      const store = async () => {
+        const tmp = path.join(os.tmpdir(), `parallax-sync-${crypto.randomBytes(8).toString('hex')}${ext}`)
+        const hash = crypto.createHash('sha256')
+        const out = fs.createWriteStream(tmp)
+        try {
+          await new Promise((resolve, reject) => {
+            req.on('data', chunk => { hash.update(chunk); if (!out.write(chunk)) { req.pause(); out.once('drain', () => req.resume()) } })
+            req.on('end', resolve)
+            req.on('error', reject)
+            out.on('error', reject)
+          })
+          await new Promise((resolve, reject) => out.end(err => (err ? reject(err) : resolve())))
+          if (hash.digest('hex') !== sha) return res.status(400).json({ error: 'The file doesn’t match its SHA-256' })
+          await keep(tmp, { name, deckId, ownerId: access.ownerId, sha256: sha })
+          res.status(201).json({ url: `/uploads/${name}` })
+        } finally {
+          fs.rmSync(tmp, { force: true })
+        }
+      }
+      if (!quota) return store().catch(next)
+      quota(req, res, err => (err ? next(err) : store().catch(next)))
     } catch (err) {
       next(err)
     }

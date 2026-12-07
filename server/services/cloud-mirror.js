@@ -53,6 +53,15 @@ function listDecks(dir) {
   let ids = []
   try { ids = fs.readdirSync(decksDir).filter(id => UUID.test(id)) } catch { return [] }
   const replicas = replicasOf()
+  // Files added here that the site refused (storage full, say): per deck,
+  // how many, and the reason of the first
+  const refusedFiles = {}
+  for (const [name, entry] of Object.entries(readJson(path.join(root, 'uploads.json')) || {})) {
+    if (entry?.status !== 'refused') continue
+    const deckId = name.split('/')[0]
+    const r = refusedFiles[deckId] || (refusedFiles[deckId] = { count: 0, code: entry.code || null })
+    r.count++
+  }
   const has = id => { try { return !!replicas?.exists(id) } catch { return false } }
   const unsent = id => { try { return !!replicas?.editedSince(id) } catch { return false } }
   return ids.map(id => readJson(path.join(decksDir, id, 'meta.json')))
@@ -64,6 +73,8 @@ function listDecks(dir) {
       editable: has(m.id) && !m.refused && (m.role === 'owner' || m.role === 'editor'),
       refused: !!m.refused,
       unsent: unsent(m.id),
+      filesNotSent: refusedFiles[m.id]?.count || 0,
+      filesNotSentWhy: refusedFiles[m.id]?.code || null,
     }))
     .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
 }
@@ -160,6 +171,8 @@ const replicasOf = () => bridge?.replicas || null
 // The editor has opened a presentation the copy holds, or closed it: the
 // app keeps it connected to the site meanwhile (electron/cloud-sync.js)
 const openLive = id => bridge?.openLive?.(id)
+// A file was added to a presentation the copy holds: the app sends it on
+const uploaded = (id, file) => bridge?.uploaded?.(id, file)
 const closeLive = id => bridge?.closeLive?.(id)
 
 // A presentation the copy holds, as the editor opens one, read from its
@@ -207,4 +220,4 @@ function uploadsFallback(dir, setHeaders) {
   }
 }
 
-module.exports = { createCloudMirrorRoutes, uploadsFallback, setBridge, listDecks, readDeck, uploadFile, deckInfo, replicaPresentation, saveReplicaPresentation, replicas: replicasOf, openLive, closeLive }
+module.exports = { createCloudMirrorRoutes, uploadsFallback, setBridge, listDecks, readDeck, uploadFile, deckInfo, replicaPresentation, saveReplicaPresentation, replicas: replicasOf, openLive, closeLive, uploaded }

@@ -308,6 +308,14 @@
     "signOutConfirmUnsent": {
       "one": "{count} apresentação tem alterações feitas neste computador que ainda não chegaram à sua conta. Sair mesmo assim? Essas alterações serão perdidas.",
       "other": "{count} apresentações têm alterações feitas neste computador que ainda não chegaram à sua conta. Sair mesmo assim? Essas alterações serão perdidas."
+    },
+    "filesNotSent": {
+      "one": "{count} arquivo ainda não enviado",
+      "other": "{count} arquivos ainda não enviados"
+    },
+    "filesNotSentFull": {
+      "one": "{count} arquivo não enviado: armazenamento cheio",
+      "other": "{count} arquivos não enviados: armazenamento cheio"
     }
   }
 }

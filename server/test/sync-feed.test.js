@@ -282,6 +282,50 @@ describe('the desktop app’s offline copy', { skip }, () => {
     fs.rmSync(dir, { recursive: true, force: true })
   })
 
+  it('takes a file added to a deck on the computer, under the name the app gave it', async () => {
+    const put = (deckId, file, bytes, sha = crypto.createHash('sha256').update(bytes).digest('hex')) => fetch(`${t.base}/api/sync/uploads/${deckId}/${file}`, {
+      method: 'PUT', body: bytes,
+      headers: { authorization: `Bearer ${device.access_token}`, 'content-type': 'application/octet-stream', 'x-content-sha256': sha },
+    })
+    const name = `${crypto.randomUUID()}.png`
+    const sha = crypto.createHash('sha256').update(PNG).digest('hex')
+
+    // Checked against its SHA-256
+    assert.equal((await put(own, name, PNG, 'a'.repeat(64))).status, 400)
+    const res = await put(own, name, PNG)
+    assert.equal(res.status, 201, await res.clone().text())
+    assert.deepEqual(await res.json(), { url: `/uploads/${own}/${name}` })
+    const { rows: [row] } = await t.pool.query('SELECT presentation_id, file_hash, size_bytes, content_type FROM uploads WHERE filename = $1', [`${own}/${name}`])
+    assert.equal(row.presentation_id, own)
+    assert.equal(row.file_hash, sha)
+    assert.equal(Number(row.size_bytes), PNG.length)
+    assert.equal(row.content_type, 'image/png')
+    // Served as any upload is
+    const served = await fetch(`${t.base}/uploads/${own}/${name}`)
+    assert.equal(served.status, 200)
+    assert.deepEqual(Buffer.from(await served.arrayBuffer()), PNG)
+
+    // Sent again (the answer was lost): fine. Another file under the name: no
+    assert.equal((await put(own, name, PNG)).status, 200)
+    assert.equal((await put(own, name, Buffer.from('other bytes'))).status, 409)
+
+    // Only names this app gives, types any upload may have, decks the person edits
+    assert.equal((await put(own, 'pic.png', PNG)).status, 400)
+    assert.equal((await put(own, `${crypto.randomUUID()}.exe`, PNG)).status, 400)
+    assert.equal((await put(theirs, `${crypto.randomUUID()}.png`, PNG)).status, 404)
+    assert.equal((await put(shared, `${crypto.randomUUID()}.png`, PNG)).status, 201)
+
+    // Past the plan's storage: refused as any upload, saying why
+    const userId = (await t.pool.query('SELECT id FROM users WHERE auth_id = $1', [ada.user.id])).rows[0].id
+    const { rows: [big] } = await t.pool.query(
+      `INSERT INTO uploads (presentation_id, user_id, filename, storage_key, content_type, size_bytes) VALUES ($1, $2, $3, $4, 'image/png', $5) RETURNING id`,
+      [own, userId, `${own}/huge.png`, `local:${own}/huge.png`, 10 ** 13])
+    const full = await put(own, `${crypto.randomUUID()}.png`, PNG)
+    assert.equal(full.status, 413)
+    assert.match((await full.json()).code, /^storage_full/)
+    await t.pool.query('DELETE FROM uploads WHERE id = $1', [big.id])
+  })
+
   it('stops a device signed out in account settings, and stops listing it', async () => {
     const { body } = await call(ada.api, 'GET', '/api/me/ai-tokens')
     const row = body.apps.find(a => a.device)

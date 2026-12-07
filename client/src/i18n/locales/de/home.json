@@ -308,6 +308,14 @@
     "signOutConfirmUnsent": {
       "one": "{count} Präsentation hat Änderungen auf diesem Computer, die noch nicht in deinem Konto angekommen sind. Trotzdem abmelden? Diese Änderungen gehen verloren.",
       "other": "{count} Präsentationen haben Änderungen auf diesem Computer, die noch nicht in deinem Konto angekommen sind. Trotzdem abmelden? Diese Änderungen gehen verloren."
+    },
+    "filesNotSent": {
+      "one": "{count} Datei noch nicht hochgeladen",
+      "other": "{count} Dateien noch nicht hochgeladen"
+    },
+    "filesNotSentFull": {
+      "one": "{count} Datei nicht hochgeladen: Speicher voll",
+      "other": "{count} Dateien nicht hochgeladen: Speicher voll"
     }
   }
 }

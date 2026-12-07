@@ -26,9 +26,9 @@ const { vendorFiles } = require('./middleware/vendor')
 if (IS_CLOUD && !require('./utils/crypto').hasEncryptionKey()) {
   throw new Error('PARALLAX_ENCRYPTION_KEY must be 64 hex characters in cloud mode (openssl rand -hex 32)')
 }
-const { isR2Enabled, streamFromR2, putBufferToR2, deleteFromR2, deleteManyFromR2 } = require('./services/r2')
+const { isR2Enabled, streamFromR2, putBufferToR2, deleteFromR2, deleteManyFromR2, uploadToR2 } = require('./services/r2')
 const { handleUpload: r2Upload, deletePresentationAndFiles } = require('./services/upload-service')
-const { setUploadHeaders } = require('./utils/upload-headers')
+const { setUploadHeaders, uploadContentType } = require('./utils/upload-headers')
 const { localizeLibraries } = require('./services/libraries')
 const {
   GUEST_IDLE_HOURS, isGuestModeEnabled, verifyTurnstile, guestSessionsMayExist,
@@ -83,7 +83,7 @@ const { resultsCsv } = require('./services/live-results')
 const {
   corsConfig, helmetConfig, clientIpKey, apiLimiter, uploadLimiter, sourceFetchLimiter, pluginImportLimiter, authLimiter, deckPageLimiter, mcpLinkLimiter, mcpMissLimiter, mcpTokenLimiter, statsLimiter, localOnly, listenHost,
   presenterLimiter, liveAudienceLimiter, liveVoteLimiter,
-  requireValidId, requireValidSlug, requireValidSHA, validateUpload, isValidUUID,
+  requireValidId, requireValidSlug, requireValidSHA, validateUpload, isValidUUID, ALLOWED_UPLOAD_EXTENSIONS,
   safeErrorMessage, PUBLIC_ORIGIN,
 } = require('./middleware/security')
 
@@ -1052,6 +1052,27 @@ if (IS_CLOUD && storage.query) {
     },
     localFile: uploadsFile,
     limiter: apiLimiter,
+    // Files added to a deck on the computer (level 2), under the names the
+    // app gave them, with the plan's limits of any upload
+    quota: storageQuota,
+    allowedExtensions: ALLOWED_UPLOAD_EXTENSIONS,
+    keep: async (tmp, { name, deckId, ownerId, sha256 }) => {
+      const contentType = uploadContentType(name)
+      let storageKey = `local:${name}`
+      let size = fs.statSync(tmp).size
+      if (isR2Enabled()) {
+        storageKey = `${ownerId}/${name}`
+        ;({ size } = await uploadToR2(tmp, storageKey, contentType))
+      } else {
+        const dest = uploadsFile(name)
+        if (!dest) throw new Error('Not a file name')
+        fs.ensureDirSync(path.dirname(dest))
+        fs.copySync(tmp, dest)
+      }
+      await storage.query(
+        'INSERT INTO uploads (id, presentation_id, user_id, filename, storage_key, content_type, size_bytes, file_hash) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)',
+        [uuidv4(), deckId, ownerId, name, storageKey, contentType, size, sha256])
+    },
   }))
 }
 
@@ -2863,6 +2884,8 @@ app.post('/api/presentations/:id/upload', requireValidId(), deckAccess(), canEdi
       })
       return res.json(result)
     }
+    // A copy of a cloud presentation (the desktop app): the app sends the file on
+    if (CLOUD_DIR && pres.cloudCopy) require('./services/cloud-mirror').uploaded(req.params.id, path.basename(filePath))
     res.json({ url: `/uploads/${req.params.id}/${path.basename(filePath)}` })
   } catch (err) {
     res.status(500).json({ error: safeErrorMessage(err) })

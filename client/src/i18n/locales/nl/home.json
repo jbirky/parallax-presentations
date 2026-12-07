@@ -294,6 +294,14 @@
     "signOutConfirmUnsent": {
       "one": "{count} presentatie heeft wijzigingen op deze computer die nog niet in je account staan. Toch afmelden? Die wijzigingen gaan verloren.",
       "other": "{count} presentaties hebben wijzigingen op deze computer die nog niet in je account staan. Toch afmelden? Die wijzigingen gaan verloren."
+    },
+    "filesNotSent": {
+      "one": "{count} bestand nog niet geüpload",
+      "other": "{count} bestanden nog niet geüpload"
+    },
+    "filesNotSentFull": {
+      "one": "{count} bestand niet geüpload: opslag vol",
+      "other": "{count} bestanden niet geüpload: opslag vol"
     }
   }
 }

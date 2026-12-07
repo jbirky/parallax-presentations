@@ -285,6 +285,8 @@
     "filesMissing": "Some files missing",
     "unsent": "Changes not yet synced",
     "refused": "No longer in your account",
+    "filesNotSent": { "one": "{count} file not uploaded yet", "other": "{count} files not uploaded yet" },
+    "filesNotSentFull": { "one": "{count} file not uploaded: storage full", "other": "{count} files not uploaded: storage full" },
     "status": {
       "synced": "Synced",
       "syncing": "Syncing",
