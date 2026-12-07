@@ -175,7 +175,7 @@
       }
     },
     "tally": "Oui, + en partie",
-    "hint": "Survolez ou touchez une case pour voir la réponse complète. Un point signale les cases qui en disent plus.",
+    "hint": "Survolez une case, ou touchez-la, pour voir la réponse complète.",
     "groups": {
       "editing": "Édition",
       "ai": "IA",

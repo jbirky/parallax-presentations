@@ -175,7 +175,7 @@
       }
     },
     "tally": "Ja, + teilweise",
-    "hint": "Fahr mit der Maus über ein Feld oder tipp darauf, um die vollständige Antwort zu sehen. Ein Punkt markiert Felder mit weiteren Details.",
+    "hint": "Fahr mit der Maus über ein Feld oder tipp darauf, um die vollständige Antwort zu sehen.",
     "groups": {
       "editing": "Bearbeiten",
       "ai": "KI",

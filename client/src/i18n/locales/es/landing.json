@@ -175,7 +175,7 @@
       }
     },
     "tally": "Sí, + en parte",
-    "hint": "Pasa el cursor sobre un cuadro, o tócalo, para ver la respuesta completa. Un punto marca los cuadros que tienen más información.",
+    "hint": "Pasa el cursor sobre un cuadrado, o tócalo, para ver la respuesta completa.",
     "groups": {
       "editing": "Edición",
       "ai": "IA",

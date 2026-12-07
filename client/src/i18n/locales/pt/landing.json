@@ -175,7 +175,7 @@
       }
     },
     "tally": "Sim, + em parte",
-    "hint": "Passe o mouse sobre um quadrado, ou toque nele, para ver a resposta completa. Um ponto marca os quadrados com mais detalhes.",
+    "hint": "Passe o mouse sobre um quadrado, ou toque nele, para ver a resposta completa.",
     "groups": {
       "editing": "Edição",
       "ai": "IA",

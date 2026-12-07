@@ -1425,7 +1425,7 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-mx-wrap { margin-top: 12px; overflow-x: auto; overscroll-behavior-x: contain; padding-right: 44px; }
 .lp-mx-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin: 28px 0 0; padding: 0; list-style: none; font-size: 16px; color: var(--lp-text); }
 .lp-mx-legend li { display: flex; align-items: center; gap: 8px; }
-.lp-mx-legend .lp-mx-hint { flex-basis: 100%; color: var(--lp-faint); font-size: 15px; }
+.lp-mx-legend .lp-mx-hint { margin-inline-start: 6px; color: var(--lp-faint); font-size: 15px; }
 .lp-mx-sw { flex: none; width: 18px; height: 18px; border-radius: 3px; }
 .lp-mx-sw.y, .lp-mx-sq.y { background: var(--lp-blue); }
 .lp-mx-sw.p, .lp-mx-sq.p { background: repeating-linear-gradient(135deg, var(--lp-partly) 0 3px, color-mix(in srgb, var(--lp-partly) 22%, var(--lp-bg)) 3px 7px); box-shadow: inset 0 0 0 2px var(--lp-partly); }

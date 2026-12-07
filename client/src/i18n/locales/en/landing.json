@@ -379,7 +379,7 @@
       }
     },
     "tally": "Yes, + partly",
-    "hint": "Hover over a square, or tap it, for the full answer. A dot marks the squares that have more to say.",
+    "hint": "Hover over a square, or tap it, for the full answer.",
     "groups": {
       "editing": "Editing",
       "ai": "AI",

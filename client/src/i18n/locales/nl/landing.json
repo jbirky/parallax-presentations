@@ -172,7 +172,7 @@
       }
     },
     "tally": "Ja, + gedeeltelijk",
-    "hint": "Beweeg over een vakje of tik erop voor het volledige antwoord. Een stip markeert de vakjes met meer uitleg.",
+    "hint": "Beweeg over een vakje of tik erop voor het volledige antwoord.",
     "groups": {
       "editing": "Bewerken",
       "ai": "AI",
