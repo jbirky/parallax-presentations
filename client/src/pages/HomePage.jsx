@@ -697,9 +697,11 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
       <div className="home-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <h1 className="home-logo"><Wordmark id="home" ink="var(--text-primary)" /><BetaBadge /></h1>
-          <a href="/" target="_blank" rel="noopener noreferrer" title={t('home.header.landingTitle')} className="home-link">
-            <ExternalLink size={12} /> {t('home.header.site')}
-          </a>
+          {isCloud && (
+            <a href="/" target="_blank" rel="noopener noreferrer" title={t('home.header.landingTitle')} className="home-link">
+              <ExternalLink size={12} /> {t('home.header.site')}
+            </a>
+          )}
           {isCloud && (
             <a href="/support" target="_blank" rel="noopener noreferrer" title={t('home.header.supportTitle')} className="home-link">
               <LifeBuoy size={12} /> {t('home.header.support')}
