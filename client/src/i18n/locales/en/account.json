@@ -218,5 +218,25 @@
     "sending": "Sending…",
     "send": "Send report",
     "openGithub": "Open on GitHub"
+  },
+  "agreements": {
+    "titleNew": "Before you start",
+    "titleUpdated": "We’ve updated our terms",
+    "introNew": "Please read and agree to these to use Parallax.",
+    "introUpdated": "Please read what changed and agree to continue using Parallax.",
+    "updatedOn": "Updated {date}",
+    "read": "Read",
+    "agree": "I have read and agree to these",
+    "continue": "Continue",
+    "saving": "Saving…",
+    "signOut": "Sign out",
+    "decline": "Don’t agree? Sign out, or write to support@parallax-presentations.com to close your account.",
+    "changed": "One of these changed while you were reading. Please read the new version.",
+    "docs": {
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy"
+    },
+    "download": "Download everything",
+    "declineUpdated": "Don’t agree? Download everything you have here, then sign out, or write to support@parallax-presentations.com to close your account."
   }
 }

@@ -13,6 +13,7 @@ import InvitePage from './pages/InvitePage'
 import TeamJoinPage from './pages/TeamJoinPage'
 import PluginInstallPage from './pages/PluginInstallPage'
 import DocsPage from './components/DocsPage'
+import AgreementGate from './components/AgreementGate'
 import { chosenTheme, defaultTheme, saveTheme, themeSurface } from './utils/theme'
 import BetaBadge from './components/BetaBadge'
 import { isLandingPath } from './i18n'
@@ -76,7 +77,8 @@ function AuthGateCloud({ children, theme, onToggleTheme }) {
       ) : (
         <>
           <SignedOut><SignInPage /></SignedOut>
-          <SignedIn>{children}</SignedIn>
+          {/* The terms and privacy policy, agreed to before anything else */}
+          <SignedIn><AgreementGate>{children}</AgreementGate></SignedIn>
         </>
       )}
     </>

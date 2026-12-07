@@ -221,5 +221,25 @@
     "sending": "正在发送…",
     "send": "发送报告",
     "openGithub": "在 GitHub 上打开"
+  },
+  "agreements": {
+    "titleNew": "开始之前",
+    "titleUpdated": "我们更新了条款",
+    "introNew": "请阅读并同意以下内容，以使用 Parallax。",
+    "introUpdated": "请阅读变更内容并表示同意，以继续使用 Parallax。",
+    "updatedOn": "更新于 {date}",
+    "read": "阅读",
+    "agree": "我已阅读并同意以上内容",
+    "continue": "继续",
+    "saving": "正在保存…",
+    "signOut": "退出登录",
+    "decline": "不同意？请退出登录，或发送邮件至 support@parallax-presentations.com 注销你的账户。",
+    "changed": "你阅读期间，其中一项内容有了变更。请阅读新版本。",
+    "docs": {
+      "terms": "服务条款",
+      "privacy": "隐私政策"
+    },
+    "download": "下载全部内容",
+    "declineUpdated": "不同意？请先下载你在这里的全部内容，然后退出登录，或发送邮件至 support@parallax-presentations.com 注销你的账户。"
   }
 }

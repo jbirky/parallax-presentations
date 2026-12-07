@@ -2068,6 +2068,22 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .edu-domain-list li { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 2px 4px 2px 10px; border: 1px solid var(--border); border-radius: 12px; }
 .edu-domain-note { color: var(--text-muted); }
 
+/* Agreeing to the terms and privacy policy before anything else (components/AgreementGate.jsx) */
+.agreement-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--bg-primary); }
+.modal.agreement-dialog { max-width: 480px; width: 100%; }
+.agreement-dialog h2 { margin: 0; }
+.agreement-intro { font-size: 13px; color: var(--text-secondary); margin: 6px 0 14px; }
+.agreement-docs { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.agreement-docs li { display: flex; align-items: baseline; gap: 10px; font-size: 14px; }
+.agreement-docs a { color: var(--accent); font-weight: 600; }
+.agreement-date { font-size: 12px; color: var(--text-muted); }
+.agreement-check { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; cursor: pointer; margin-bottom: 14px; }
+.agreement-check input { margin-top: 2px; }
+.agreement-error { font-size: 12px; color: #ef4444; }
+.agreement-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.agreement-decline { font-size: 12px; color: var(--text-muted); margin: 14px 0 0; }
+.agreement-link { background: none; border: none; padding: 0; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; }
+
 /* The optional sign-up questions (components/SignupSurvey.jsx) */
 .modal.signup-survey { max-width: 620px; max-height: calc(100vh - 48px); overflow-y: auto; }
 .signup-survey-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

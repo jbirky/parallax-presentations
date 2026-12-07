@@ -221,5 +221,25 @@
     "sending": "Enviando…",
     "send": "Enviar reporte",
     "openGithub": "Abrir en GitHub"
+  },
+  "agreements": {
+    "titleNew": "Antes de empezar",
+    "titleUpdated": "Actualizamos nuestros términos",
+    "introNew": "Lee y acepta estos documentos para usar Parallax.",
+    "introUpdated": "Lee lo que cambió y acéptalo para seguir usando Parallax.",
+    "updatedOn": "Actualizado el {date}",
+    "read": "Leer",
+    "agree": "Los leí y los acepto",
+    "continue": "Continuar",
+    "saving": "Guardando…",
+    "signOut": "Cerrar sesión",
+    "decline": "¿No estás de acuerdo? Cierra sesión o escribe a support@parallax-presentations.com para cerrar tu cuenta.",
+    "changed": "Uno de estos documentos cambió mientras lo leías. Lee la nueva versión.",
+    "docs": {
+      "terms": "Términos del servicio",
+      "privacy": "Política de privacidad"
+    },
+    "download": "Descargar todo",
+    "declineUpdated": "¿No estás de acuerdo? Descarga todo lo que tienes aquí y luego cierra sesión, o escribe a support@parallax-presentations.com para cerrar tu cuenta."
   }
 }

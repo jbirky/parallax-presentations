@@ -15,7 +15,16 @@ const path = require('path')
 const { sitePage, pageMeta, landingTabs, SIGN_IN } = require('./site-pages')
 const { serverT } = require('../i18n')
 
+// A page whose file isn't written yet (optional) answers 404 until it is:
+// the terms of service, for now (services/agreements.js asks people to agree
+// to it once it has a version)
 const PAGES = {
+  terms: {
+    file: 'terms.md',
+    title: 'Terms of service',
+    description: 'The terms for using Parallax, the hosted service at parallax-presentations.com.',
+    optional: true,
+  },
   privacy: {
     file: 'privacy.md',
     title: 'Privacy policy',
@@ -82,6 +91,7 @@ async function bodyOf(name, lang = 'en') {
 async function legalPage(name, { origin, analytics, index, lang = 'en' }) {
   const page = PAGES[name]
   if (!page) return null
+  if (page.optional && !fs.existsSync(fileOf(name, 'en').file)) return null
   lang = fileOf(name, lang).lang
   const title = lang === 'en' ? `${page.title} · Parallax` : serverT(lang, `site.${name}.title`)
   const description = lang === 'en' ? page.description : serverT(lang, `site.${name}.description`)

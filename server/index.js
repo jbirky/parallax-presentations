@@ -537,7 +537,10 @@ for (const name of legalPages.LEGAL_PAGES) {
     if (!IS_CLOUD) return next()
     try {
       res.vary('Accept-Language').vary('Cookie')
-      res.type('html').send(await legalPages.legalPage(name, { origin: siteOrigin(req), analytics: pageAnalytics(), index: SEARCH_INDEXING, lang: sitePageLang(req).lang }))
+      const page = await legalPages.legalPage(name, { origin: siteOrigin(req), analytics: pageAnalytics(), index: SEARCH_INDEXING, lang: sitePageLang(req).lang })
+      // A page not written yet (the terms of service, for now)
+      if (!page) return next()
+      res.type('html').send(page)
     } catch (err) {
       next(err)
     }
@@ -1172,6 +1175,30 @@ app.get('/api/me', async (req, res) => {
     })
   } catch (err) { res.status(500).json({ error: safeErrorMessage(err) }) }
 })
+
+// --- The terms and policies an account agrees to (cloud only, signed-in
+// accounts; services/agreements.js). GET /api/me/agreements: { pending }, the
+// documents still to agree to; POST { versions: { <document>: <version> } }
+// agrees to them (409 if one changed meanwhile). The app asks before
+// anything else (client/src/components/AgreementGate.jsx).
+const agreements = require('./services/agreements')
+function agreementRoute(handler) {
+  return async (req, res) => {
+    if (!IS_CLOUD || !storage.query || req.isGuest || !req.userId) return res.status(404).json({ error: 'Not found' })
+    try {
+      await handler(req, res)
+    } catch (err) {
+      if (err instanceof agreements.AgreementError) return res.status(err.status).json({ error: err.message, code: err.code })
+      res.status(500).json({ error: safeErrorMessage(err) })
+    }
+  }
+}
+app.get('/api/me/agreements', agreementRoute(async (req, res) => {
+  res.json({ pending: await agreements.pending(storage, req.userId) })
+}))
+app.post('/api/me/agreements', agreementRoute(async (req, res) => {
+  res.json({ pending: await agreements.accept(storage, req.userId, req.body?.versions) })
+}))
 
 // --- The sign-up questions (cloud only, signed-in accounts; services/signup-survey.js) ---
 // GET /api/me/survey: { questions, answers }; PUT saves answers (every
