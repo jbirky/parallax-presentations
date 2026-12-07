@@ -18,7 +18,7 @@ export const COMPARISON = [
   ['ai', [['ai', 'yyypyyyyynpp'], ['byo', 'ynnnnnnnnnpp']]],
   ['research', [['latex', 'yppypynnnyyy'], ['data', 'yppnppppynnp'], ['cite', 'ynnnnnnnnnyn'], ['interactive', 'ynnnnnnnnpnp']]],
   ['extending', [['plugins', 'yyynynnnnpyy'], ['embed', 'ynnnpppppyny']]],
-  ['ownership', [['platforms', 'ypypyyyyyyyy'], ['offline', 'pyyypnnpppyy'], ['git', 'ynnnnnnnnnpp'], ['open', 'ynnnnnnnnnyy']]],
+  ['ownership', [['platforms', 'ypypyyyyyyyy'], ['offline', 'yyyypnnpppyy'], ['git', 'ynnnnnnnnnpp'], ['open', 'ynnnnnnnnnyy']]],
 ]
 const ROWS = COMPARISON.flatMap(([, rows]) => rows)
 const WORDS = { y: 'common.yes', p: 'common.partly', n: 'common.no' }

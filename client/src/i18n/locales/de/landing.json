@@ -171,7 +171,7 @@
       },
       "offline": {
         "name": "Funktioniert offline",
-        "more": ["Die Desktop-App behält eine schreibgeschützte Kopie zum Präsentieren; Offline-HTML-Export; Bearbeiten braucht eine Verbindung","Die Desktop-Apps","In Chrome, mit aktiviertem Offlinemodus","","Eingeschränkt: Designs, die vor dem Offlinegehen geöffnet wurden","Zum Präsentieren als PDF oder PowerPoint exportieren","Zum Präsentieren als PDF oder PowerPoint exportieren","Aus der Desktop-App präsentieren","Eingeschränkt, in der Desktop-App","Zum Präsentieren als Offline-HTML exportieren","",""]
+        "more": ["Die Desktop-App speichert eine Kopie deiner Präsentationen, damit du offline präsentieren und bearbeiten kannst, und synchronisiert deine Änderungen, sobald du wieder online bist; Offline-HTML-Export","Die Desktop-Apps","In Chrome, mit aktiviertem Offlinemodus","","Eingeschränkt: Designs, die vor dem Offlinegehen geöffnet wurden","Zum Präsentieren als PDF oder PowerPoint exportieren","Zum Präsentieren als PDF oder PowerPoint exportieren","Aus der Desktop-App präsentieren","Eingeschränkt, in der Desktop-App","Zum Präsentieren als Offline-HTML exportieren","",""]
       }
     },
     "tally": "Ja, + teilweise",

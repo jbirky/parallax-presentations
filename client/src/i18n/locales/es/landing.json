@@ -171,7 +171,7 @@
       },
       "offline": {
         "name": "Funciona sin conexión",
-        "more": ["La app de escritorio guarda una copia de solo lectura para presentar; exportación a HTML sin conexión; editar requiere conexión","Las apps de escritorio","En Chrome, con el modo sin conexión activado","","Limitado: diseños abiertos antes de quedarte sin conexión","Exporta a PDF o PowerPoint para presentar","Exporta a PDF o PowerPoint para presentar","Presenta desde la app de escritorio","Limitado, en la app de escritorio","Exporta a HTML sin conexión para presentar","",""]
+        "more": ["La app de escritorio guarda una copia de tus presentaciones para presentar y editar sin conexión, y sincroniza tus cambios cuando vuelves a conectarte; exportación a HTML sin conexión","Las apps de escritorio","En Chrome, con el modo sin conexión activado","","Limitado: diseños abiertos antes de quedarse sin conexión","Exporta a PDF o PowerPoint para presentar","Exporta a PDF o PowerPoint para presentar","Presenta desde la app de escritorio","Limitado, en la app de escritorio","Exporta a HTML sin conexión para presentar","",""]
       }
     },
     "tally": "Sí, + en parte",

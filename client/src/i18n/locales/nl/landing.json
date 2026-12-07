@@ -168,7 +168,7 @@
       },
       "offline": {
         "name": "Werkt offline",
-        "more": ["De desktop-app bewaart een alleen-lezen kopie om mee te presenteren; offline HTML-export; bewerken vereist een verbinding","De desktop-apps","In Chrome, met de offlinemodus ingeschakeld","","Beperkt: ontwerpen die geopend waren voordat je offline ging","Exporteer naar PDF of PowerPoint om te presenteren","Exporteer naar PDF of PowerPoint om te presenteren","Presenteer vanuit de desktop-app","Beperkt, in de desktop-app","Exporteer naar offline HTML om te presenteren","",""]
+        "more": ["De desktop-app bewaart een kopie van je presentaties om offline te presenteren en te bewerken, en synchroniseert je wijzigingen zodra je weer online bent; offline HTML-export","De desktop-apps","In Chrome, met de offlinemodus ingeschakeld","","Beperkt: ontwerpen die zijn geopend voordat je offline ging","Exporteren naar PDF of PowerPoint om te presenteren","Exporteren naar PDF of PowerPoint om te presenteren","Presenteren vanuit de desktop-app","Beperkt, in de desktop-app","Exporteren naar offline HTML om te presenteren","",""]
       }
     },
     "tally": "Ja, + gedeeltelijk",

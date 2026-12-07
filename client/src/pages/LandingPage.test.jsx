@@ -558,7 +558,7 @@ describe('what sets Parallax apart', () => {
     await act(async () => document.body.click())
     expect(document.querySelector('.lp-mx-tip')).toBeNull()
     // Each tool's count of yes and partly
-    expect(el.querySelector('.lp-mx tfoot td').textContent).toBe('14+1')
+    expect(el.querySelector('.lp-mx tfoot td').textContent).toBe('15+0')
     // What it imports and exports, under the table rather than a row of it
     expect(el.querySelector('#compare tbody').textContent).not.toMatch(/Export to PowerPoint/)
     expect([...el.querySelectorAll('.lp-formats dt')].map(dt => dt.textContent)).toEqual(['Imports', 'Exports'])

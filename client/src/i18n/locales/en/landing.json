@@ -329,7 +329,7 @@
       "offline": {
         "name": "Works offline",
         "more": [
-          "The desktop app keeps a read-only copy to present from; offline HTML export; editing needs a connection",
+          "The desktop app keeps a copy of your presentations to present and edit offline, and syncs your changes when you’re back online; offline HTML export",
           "The desktop apps",
           "In Chrome, with offline mode turned on",
           "",

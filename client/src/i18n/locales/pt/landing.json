@@ -171,7 +171,7 @@
       },
       "offline": {
         "name": "Funciona offline",
-        "more": ["O app para desktop guarda uma cópia somente leitura para apresentar; exportação em HTML offline; a edição exige conexão","Os apps para desktop","No Chrome, com o modo offline ativado","","Limitado: designs abertos antes de ficar offline","Exporte para PDF ou PowerPoint para apresentar","Exporte para PDF ou PowerPoint para apresentar","Apresente pelo app para desktop","Limitado, no app para desktop","Exporte para HTML offline para apresentar","",""]
+        "more": ["O aplicativo para desktop guarda uma cópia das suas apresentações para apresentar e editar offline, e sincroniza suas alterações quando você volta a ficar online; exportação em HTML offline","Os aplicativos para desktop","No Chrome, com o modo offline ativado","","Limitado: designs abertos antes de ficar offline","Exporte para PDF ou PowerPoint para apresentar","Exporte para PDF ou PowerPoint para apresentar","Apresente pelo aplicativo para desktop","Limitado, no aplicativo para desktop","Exporte para HTML offline para apresentar","",""]
       }
     },
     "tally": "Sim, + em parte",

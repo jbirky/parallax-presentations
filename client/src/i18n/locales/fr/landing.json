@@ -171,7 +171,7 @@
       },
       "offline": {
         "name": "Fonctionne hors ligne",
-        "more": ["L’application de bureau garde une copie en lecture seule pour présenter ; export HTML hors ligne ; la modification nécessite une connexion","Les applications de bureau","Dans Chrome, avec le mode hors ligne activé","","Limité : designs ouverts avant de passer hors ligne","Exporter en PDF ou PowerPoint pour présenter","Exporter en PDF ou PowerPoint pour présenter","Présenter depuis l’application de bureau","Limité, dans l’application de bureau","Exporter en HTML hors ligne pour présenter","",""]
+        "more": ["L’application de bureau garde une copie de vos présentations pour les présenter et les modifier hors ligne, et synchronise vos modifications à votre retour en ligne ; export HTML hors ligne","Les applications de bureau","Dans Chrome, avec le mode hors ligne activé","","Limité : designs ouverts avant de passer hors ligne","Export en PDF ou PowerPoint pour présenter","Export en PDF ou PowerPoint pour présenter","Présentation depuis l’application de bureau","Limité, dans l’application de bureau","Export en HTML hors ligne pour présenter","",""]
       }
     },
     "tally": "Oui, + en partie",
