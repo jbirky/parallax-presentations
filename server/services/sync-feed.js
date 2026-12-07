@@ -15,6 +15,9 @@
 //                                          plugin elements' pages, and the
 //                                          files it points at
 //   GET /api/sync/decks/:id/files/<path>   one of those files
+//   PUT  /api/sync/uploads/:deck/:name     a file added to a deck on the
+//                                          computer (level 2), under the name
+//                                          the app gave it
 //   POST /api/sync/sign-out                the app signing out
 //
 // The copy holds the presentations a person owns (not a team's) and those
@@ -24,6 +27,8 @@
 // in account settings gets 401 with signedOut, and stops.
 
 const crypto = require('crypto')
+const os = require('os')
+const path = require('path')
 const express = require('express')
 const { revokeToken: revokeDevice } = require('./ai-tokens')
 const fs = require('fs')
@@ -76,7 +81,11 @@ async function manifest(storage, userId) {
 // deckData(deck, ownerId) and pluginSandboxes(deck): index.js's, as a deck
 // page is built; openFile(row): { stream, size } for an uploads row, or null;
 // localFile(path): an /uploads path on this server's disk, or null.
-function createSyncRoutes({ storage, getOAuth, presentationAccess, deckData, pluginSandboxes, openFile, localFile, limiter }) {
+// For files added on the computer (PUT /uploads): quota, the upload quota
+// middleware (middleware/upload-quota.js); allowedExtensions; and keep(file,
+// { name, key, contentType }): stores a checked file under its name (R2 and
+// an uploads row, or this server's disk).
+function createSyncRoutes({ storage, getOAuth, presentationAccess, deckData, pluginSandboxes, openFile, localFile, limiter, quota = null, allowedExtensions = null, keep = null }) {
   const router = express.Router()
   if (limiter) router.use(limiter)
   router.use((req, res, next) => { res.set('Cache-Control', 'no-store'); next() })
@@ -197,6 +206,73 @@ function createSyncRoutes({ storage, getOAuth, presentationAccess, deckData, plu
     }
   })
 
+  // A file added to a deck on the computer (a picture put on a slide
+  // offline), under the name the app gave it: <deck>/<uuid><ext>, as names
+  // are given here, so the deck needs no change. Sent before the deck's edits
+  // that point at it. The file's SHA-256 comes in X-Content-SHA256 and is
+  // checked. Sending it again is fine: the same file under its name is 200.
+  // 409 when the name holds another file; 413 past the plan's limits, as any
+  // upload.
+  router.put('/uploads/:deck/:name', async (req, res, next) => {
+    const drain = (status, body) => {
+      if (res.headersSent) return
+      res.set('Connection', 'close')
+      res.status(status).json(body)
+      req.resume()
+    }
+    try {
+      const { deck: deckId, name: file } = req.params
+      const ext = path.extname(file).toLowerCase()
+      if (!/^[0-9a-f-]{36}$/i.test(deckId) || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.[a-z0-9]{1,10}$/i.test(file)) {
+        return drain(400, { error: 'Not a name this app gives a file' })
+      }
+      if (!keep || (allowedExtensions && !allowedExtensions.has(ext))) return drain(400, { error: `File type not allowed: ${ext}` })
+      const sha = String(req.get('x-content-sha256') || '').toLowerCase()
+      if (!/^[0-9a-f]{64}$/.test(sha)) return drain(400, { error: 'X-Content-SHA256 is required' })
+      const access = await presentationAccess(storage, deckId, req.device.userId)
+      if (!access) return drain(404, { error: 'Not found' })
+      if (access.role === 'viewer' || access.locked) return drain(403, { error: 'This presentation can’t be changed' })
+
+      // Already here: the same file is done; another under the name is not
+      const name = `${deckId}/${file}`
+      const { rows: [row] } = await storage.query('SELECT file_hash AS sha256 FROM uploads WHERE filename = $1 LIMIT 1', [name])
+      const onDisk = !row && localFile(name)
+      const diskSha = onDisk && fs.existsSync(onDisk) ? crypto.createHash('sha256').update(fs.readFileSync(onDisk)).digest('hex') : null
+      const held = row ? row.sha256 : diskSha
+      if (row || diskSha) {
+        return held === sha ? drain(200, { url: `/uploads/${name}`, existed: true }) : drain(409, { error: 'Another file has this name' })
+      }
+
+      // The plan's limits, as for an upload from the editor
+      req.userId = req.device.userId
+      req.userPlan = req.device.userPlan
+      req.deck = { id: deckId, ...access }
+      const store = async () => {
+        const tmp = path.join(os.tmpdir(), `parallax-sync-${crypto.randomBytes(8).toString('hex')}${ext}`)
+        const hash = crypto.createHash('sha256')
+        const out = fs.createWriteStream(tmp)
+        try {
+          await new Promise((resolve, reject) => {
+            req.on('data', chunk => { hash.update(chunk); if (!out.write(chunk)) { req.pause(); out.once('drain', () => req.resume()) } })
+            req.on('end', resolve)
+            req.on('error', reject)
+            out.on('error', reject)
+          })
+          await new Promise((resolve, reject) => out.end(err => (err ? reject(err) : resolve())))
+          if (hash.digest('hex') !== sha) return res.status(400).json({ error: 'The file doesn’t match its SHA-256' })
+          await keep(tmp, { name, deckId, ownerId: access.ownerId, sha256: sha })
+          res.status(201).json({ url: `/uploads/${name}` })
+        } finally {
+          fs.rmSync(tmp, { force: true })
+        }
+      }
+      if (!quota) return store().catch(next)
+      quota(req, res, err => (err ? next(err) : store().catch(next)))
+    } catch (err) {
+      next(err)
+    }
+  })
+
   router.use((err, req, res, next) => {
     console.error('Sync request failed:', err.message)
     if (!res.headersSent) res.status(500).json({ error: 'Something went wrong' })
@@ -205,4 +281,29 @@ function createSyncRoutes({ storage, getOAuth, presentationAccess, deckData, plu
   return router
 }
 
-module.exports = { createSyncRoutes, uploadRefs, manifest, stampOf }
+// Edits from the desktop app's copy (services/collab.js, level 2): before the
+// first after a quiet spell of DEVICE_GAP_MS, a version of the presentation
+// as it is here, named for the computer, so a whole offline session undoes in
+// one restore. Each device keeps its latest KEEP_DEVICE_VERSIONS of those per
+// presentation. Returns the version's name, or null when none was saved.
+const DEVICE_GAP_MS = 10 * 60 * 1000
+const KEEP_DEVICE_VERSIONS = 5
+async function deviceEditVersion(storage, { presentationId, ownerId, device }, { gap = DEVICE_GAP_MS } = {}) {
+  const { rows } = await storage.query(
+    `WITH prev AS (SELECT last_edit_at FROM ai_token_edits WHERE token_id = $1 AND presentation_id = $2 FOR UPDATE),
+          next AS (INSERT INTO ai_token_edits (token_id, presentation_id, last_edit_at) VALUES ($1, $2, NOW())
+                   ON CONFLICT (token_id, presentation_id) DO UPDATE SET last_edit_at = NOW())
+     SELECT (SELECT last_edit_at FROM prev) AS prev`,
+    [device.id, presentationId])
+  const prev = rows[0]?.prev
+  if (prev && Date.now() - new Date(prev).getTime() < gap) return null
+  const name = `Before edits from ${device.name || 'the desktop app'}`
+  const saved = await storage.createSnapshot(presentationId, name, ownerId, { aiTokenId: device.id })
+  await storage.query(
+    `DELETE FROM snapshots WHERE id IN (
+       SELECT id FROM snapshots WHERE presentation_id = $1 AND ai_token_id = $2 ORDER BY created_at DESC OFFSET $3)`,
+    [presentationId, device.id, KEEP_DEVICE_VERSIONS])
+  return saved ? name : null
+}
+
+module.exports = { createSyncRoutes, uploadRefs, manifest, stampOf, deviceEditVersion, DEVICE_GAP_MS }

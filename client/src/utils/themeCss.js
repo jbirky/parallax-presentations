@@ -48,8 +48,10 @@ import blockfall from '../themes/blockfall.css?raw'
 import veduta from '../themes/veduta.css?raw'
 import aporia from '../themes/aporia.css?raw'
 import stretto from '../themes/stretto.css?raw'
+import datum from '../themes/datum.css?raw'
+import latent from '../themes/latent.css?raw'
 
-const SHEETS = { bauhaus, pixel, mission, turin, gutter, lemma, beamline, kourou, ledger, preprint, transit, trace, prompt, zenith, quincunx, partition, holdout, separatrix, runlevel, fanout, cell, graticule, eigenstate, mise, valence, quadrille, inspiral, parti, downforce, parallax, 'parallax-dark': parallaxDark, fabrica, manifest, regolith, equilibrium, overtone, sheaf, cycloid, blockfall, veduta, aporia, stretto }
+const SHEETS = { bauhaus, pixel, mission, turin, gutter, lemma, beamline, kourou, ledger, preprint, transit, trace, prompt, zenith, quincunx, partition, holdout, separatrix, runlevel, fanout, cell, graticule, eigenstate, mise, valence, quadrille, inspiral, parti, downforce, parallax, 'parallax-dark': parallaxDark, fabrica, manifest, regolith, equilibrium, overtone, sheaf, cycloid, blockfall, veduta, aporia, stretto, datum, latent }
 
 // The class a theme's stylesheet is scoped to, for a slide's container
 export function deckThemeClass(themeId) {

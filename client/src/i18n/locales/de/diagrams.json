@@ -955,5 +955,75 @@
     "tikzNote": "Einfaches TikZ in Zentimetern, mit arrows.meta und decorations.markings.",
     "noSteps": "Alles erscheint auf einmal. Gib Strahlen Schritte, um es aufzubauen.",
     "snapNote": "Rastet bei 0,5 cm und 5° ein. Alt platziert frei, Shift dreht frei oder hebt eine Linse von der Achse."
+  },
+  "neuralnet": {
+    "title": "Neuronales Netz",
+    "hint": "Eine Schicht pro Zeile. Zeigen Sie auf eine Schicht für ihre Karte; klicken Sie zum Hineinzoomen; klicken Sie auf einen Block, um ihn zu öffnen oder zu schließen.",
+    "hintZoomed": "Klicken Sie auf das Innere, um weiter hineinzugehen. Der Pfad oben führt zurück, Esc zoomt eine Ebene heraus.",
+    "templates": {
+      "mlp": "MLP für MNIST",
+      "lenet": "LeNet-5",
+      "resnet": "ResNet-18",
+      "unet": "U-Net",
+      "transformer": "Transformer",
+      "vit": "Vision Transformer (ViT-B/16)",
+      "lstm": "LSTM-Klassifikator"
+    },
+    "spec": "Spezifikation",
+    "specLabel": "Das Netz, eine Schicht pro Zeile",
+    "problems": {
+      "one": "{count} Problem",
+      "other": "{count} Probleme"
+    },
+    "stats": "{params} Parameter · {layers} Schichten mit Gewichten",
+    "line": "Zeile {n}",
+    "tabs": {
+      "card": "Karte",
+      "settings": "Einstellungen"
+    },
+    "slideSteps": {
+      "one": "{count} Folienschritt",
+      "other": "{count} Folienschritte"
+    },
+    "stepBuild": "Schicht für Schicht aufbauen",
+    "stepForward": "Vorwärtsdurchlauf",
+    "stepBackward": "Rückwärtsdurchlauf",
+    "stepOpen": "{name} öffnen",
+    "stepClose": "{name} schließen",
+    "stepZoom": "Zoomen auf {path}",
+    "stepZoomOut": "Zurück zum ganzen Netz",
+    "brokenStep": "Das führt nirgends mehr hin im Netz",
+    "addStep": "Schritt hinzufügen",
+    "zoomHereStep": "Hierher zoomen als Schritt",
+    "openBlock": "Block öffnen oder schließen…",
+    "stepsNote": "Ein Aufbau oder Durchlauf braucht einen Folienschritt pro Schicht; einen Block öffnen oder zoomen braucht einen.",
+    "titleNote": "Sein Name, auf seiner Karte und am Anfang des Pfads.",
+    "onSlide": "Auf der Folie",
+    "restingAt": "Gezoomt auf {path}",
+    "restingWhole": "Das ganze Netz",
+    "restHere": "Diese Ebene auf der Folie zeigen",
+    "restWhole": "Das ganze Netz zeigen",
+    "blocksNote": "Auf der Arbeitsfläche geöffnete oder geschlossene Blöcke bleiben auf der Folie so.",
+    "explore": "Beim Präsentieren",
+    "exploreAll": "Klicks zoomen hinein",
+    "exploreNone": "Nur Karten",
+    "exploreNote": "Mit Klicks verhält sich die präsentierte Folie wie diese Fläche: Zeigen Sie auf eine Schicht für ihre Karte, klicken Sie zum Hineinzoomen und auf den Pfad, um zurückzukehren.",
+    "copyCode": "Code kopieren",
+    "pytorchNote": "Ein nn.Module für die Spezifikation: Wiederholte Blöcke werden eigene Klassen, benannte Tensoren Variablen.",
+    "view": "Ansicht",
+    "views": {
+      "blocks": "Blöcke",
+      "tensors": "Tensoren",
+      "neurons": "Neuronen",
+      "table": "Tabelle"
+    },
+    "flow": "Richtung",
+    "flows": {
+      "down": "Nach unten",
+      "up": "Nach oben",
+      "right": "Nach rechts"
+    },
+    "fold": "Normierungen und Aktivierungen einklappen",
+    "shapes": "Formen an den Pfeilen"
   }
 }

@@ -6518,7 +6518,9 @@ var THEME_LIST = [
   { id: "blockfall", label: "Blockfall", background: "#0f1424", text: "#dfe4f2", heading: "#ffffff", link: "#5cc8ff", accent: "#ffb627", dark: true, reveal: "black", font: "'Lexend', sans-serif", textStyles: { bodySize: 26, h1Size: 68, h2Size: 44, h3Size: 30, headingFont: "'Rubik', sans-serif", headingWeight: 800 }, note: "A falling-block puzzle game: a well at night whose piece drops into place on the title slide, a skyline of settled pieces under section titles, a line of cells under titles, glossy cells for bullets, a score panel for the Big Number" },
   { id: "veduta", label: "Veduta", background: "#f3ede1", text: "#3a322b", heading: "#231d19", link: "#2c5d7c", accent: "#b4432a", dark: false, reveal: "white", font: "'Alegreya Sans', sans-serif", textStyles: { bodySize: 27, h1Size: 70, h2Size: 48, h3Size: 32, headingFont: "'Cormorant Garamond', Georgia, serif", headingWeight: 600 }, note: "Drawing and linear perspective, as a draftsman’s plate: a tiled floor drawn out from the vanishing point, its rows measured by the diagonal, red chalk on laid paper" },
   { id: "aporia", label: "Aporia", background: "#efede7", text: "#2e2d33", heading: "#1c1b1f", link: "#2b5f8a", accent: "#c0392b", dark: false, reveal: "white", font: "'Public Sans', sans-serif", textStyles: { bodySize: 26, h1Size: 66, h2Size: 44, h3Size: 30, headingFont: "'Newsreader', Georgia, serif", headingWeight: 600 }, note: "Philosophy and ethics, in thought experiments: the trolley problem drawn on the title slide, a switch at night for sections, a fork under titles, premises and a therefore for arguments, truth tables, a balance for the Big Number" },
-  { id: "stretto", label: "Stretto", background: "#1b2e25", text: "#ece4d0", heading: "#f7f0dd", link: "#9fcbe6", accent: "#e2b85a", dark: true, reveal: "black", font: "'Jost', sans-serif", textStyles: { bodySize: 26, h1Size: 70, h2Size: 46, h3Size: 30, headingFont: "'EB Garamond', Georgia, serif", headingWeight: 600 }, note: "Counterpoint and the Baroque, gold leaf on a harpsichord lid: a fugue’s exposition as a piano roll on the title slide, its map of entries for sections, the subject under titles, a voice’s ink for each bullet" }
+  { id: "stretto", label: "Stretto", background: "#1b2e25", text: "#ece4d0", heading: "#f7f0dd", link: "#9fcbe6", accent: "#e2b85a", dark: true, reveal: "black", font: "'Jost', sans-serif", textStyles: { bodySize: 26, h1Size: 70, h2Size: 46, h3Size: 30, headingFont: "'EB Garamond', Georgia, serif", headingWeight: 600 }, note: "Counterpoint and the Baroque, gold leaf on a harpsichord lid: a fugue’s exposition as a piano roll on the title slide, its map of entries for sections, the subject under titles, a voice’s ink for each bullet" },
+  { id: "datum", label: "Datum", background: "#f2f4f3", text: "#2c3640", heading: "#18212b", link: "#1f5aa6", accent: "#c63a2c", dark: false, reveal: "white", font: "'Barlow', sans-serif", textStyles: { bodySize: 26, h1Size: 66, h2Size: 44, h3Size: 30, headingFont: "'Barlow Condensed', sans-serif", headingWeight: 600 }, note: "Engineering design and CAD, a drawing sheet on drafting film: a wireframe gear in a CAD viewport on the title slide, its three orthographic views for sections, a dimension under titles, datum-triangle bullets, balloon numbers, a bill-of-materials table, a title-block footer" },
+  { id: "latent", label: "Latent", background: "#0d1117", text: "#c9d3dd", heading: "#eef3f8", link: "#79b0e6", accent: "#f28e2b", dark: true, reveal: "black", font: "'IBM Plex Sans', sans-serif", textStyles: { bodySize: 26, h1Size: 64, h2Size: 44, h3Size: 30, headingFont: "'Space Grotesk', sans-serif", headingWeight: 600 }, note: "Neural networks and deep learning, activations on a dark screen: a network on the title slide with pulses running forward, feature maps for sections, a row of neurons under titles, bullets filled to an activation, attention over quotes, an epoch bar for the footer" }
 ];
 var THEMES = Object.fromEntries(THEME_LIST.map((t) => [t.id, t]));
 function themeOf(id) {
@@ -23158,6 +23160,3460 @@ function hasOptics(presentation) {
   return (presentation?.slides || []).some((s) => (s.elements || []).some((el) => el.type === "raydiagram"));
 }
 
+// client/src/utils/neuralNetRuntime.js
+function neuralNetRuntime() {
+  "use strict";
+  var NN = function() {
+    "use strict";
+    function S(t, d) {
+      return { t, d };
+    }
+    function fmt(s) {
+      if (!s) return "?";
+      return s.t === "ids" ? s.d[0] + " tokens" : s.d.join("×");
+    }
+    function same(a, b) {
+      return !!a && !!b && a.t === b.t && a.d.join() === b.d.join();
+    }
+    function num10(n) {
+      return Math.round(n).toLocaleString("en-US");
+    }
+    function compact(n) {
+      if (n >= 1e9) return (n / 1e9).toFixed(n >= 1e10 ? 1 : 2) + "B";
+      if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 1 : 2) + "M";
+      if (n >= 1e4) return (n / 1e3).toFixed(n >= 1e5 ? 0 : 1) + "K";
+      return num10(n);
+    }
+    function esc15(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function n111(v) {
+      return String(Math.round(v * 10) / 10);
+    }
+    var FAM = {
+      io: { name: "Input and output", hue: 210, sat: 0.15 },
+      conv: { name: "Convolution", hue: 212 },
+      pool: { name: "Pooling and resizing", hue: 350 },
+      linear: { name: "Linear", hue: 268 },
+      norm: { name: "Normalization", hue: 44 },
+      act: { name: "Activation", hue: 220, sat: 0.12 },
+      attn: { name: "Attention", hue: 24 },
+      embed: { name: "Embedding and tokens", hue: 160 },
+      rnn: { name: "Recurrent", hue: 322 },
+      merge: { name: "Merge", hue: 220, sat: 0.12 },
+      shape: { name: "Reshaping", hue: 188 }
+    };
+    var kk = function(a, i, d) {
+      return a.n[i] != null ? a.n[i] : d;
+    };
+    var bias = function(a, n) {
+      return a.flags.nobias ? 0 : n;
+    };
+    function needs(t, s, what) {
+      return s.t === t ? null : what + " needs " + { img: "an image (channels × height × width)", seq: "a sequence of vectors (tokens × features)", vec: "a vector", ids: "token ids (input … tokens)" }[t] + ", not " + fmt(s);
+    }
+    function feat(s) {
+      return s.t === "img" ? s.d[0] : s.d[s.d.length - 1];
+    }
+    function convOut(n, k, s, p, d) {
+      return Math.floor((n + 2 * p - d * (k - 1) - 1) / s) + 1;
+    }
+    function pad(a, k) {
+      return a.flags.same ? Math.floor((k - 1) * (a.d || 1) / 2) : a.p || 0;
+    }
+    var shapeKeep = function(a, ins) {
+      return { out: ins[0] };
+    };
+    function normParams(s) {
+      return 2 * feat(s);
+    }
+    function act(label, desc) {
+      return { fam: "act", minor: true, label: function() {
+        return label;
+      }, desc, infer: shapeKeep };
+    }
+    var L = {
+      input: {
+        fam: "io",
+        label: function(a) {
+          return a.label || "Input";
+        },
+        desc: "The data the network starts from, without the batch dimension.",
+        infer: function(a) {
+          var d = a.shape || (a.n.length ? [a.n[0]] : null);
+          if (!d) return { err: "Give the input a shape: input 3x224x224, input 784 or input 128 tokens" };
+          if (a.flags.tokens) return { out: S("ids", [d[0]]) };
+          return { out: S(d.length === 3 ? "img" : d.length === 2 ? "seq" : "vec", d) };
+        }
+      },
+      linear: {
+        fam: "linear",
+        label: function(a) {
+          return "Linear, " + kk(a, 0, "?");
+        },
+        desc: "Each output is a weighted sum of all the inputs, plus a bias.",
+        infer: function(a, ins) {
+          var s = ins[0], N3 = a.n[0];
+          if (!N3) return { err: "Linear needs a size: linear 128" };
+          if (s.t === "vec") return { out: S("vec", [N3]), params: s.d[0] * N3 + bias(a, N3), info: "y = Wx + b, with W " + N3 + "×" + s.d[0] };
+          if (s.t === "seq") return { out: S("seq", [s.d[0], N3]), params: s.d[1] * N3 + bias(a, N3), info: "Applied to each of the " + s.d[0] + " tokens: W is " + N3 + "×" + s.d[1] };
+          return { err: "Linear needs a vector or a sequence, not " + fmt(s) + ": flatten it first" };
+        }
+      },
+      conv: {
+        fam: "conv",
+        label: function(a) {
+          var k = a.k || 3;
+          return "Conv " + k + "×" + k + ", " + kk(a, 0, "?") + (a.s > 1 ? ", stride " + a.s : "");
+        },
+        desc: "Slides learned filters across the image; each filter makes one output channel.",
+        infer: function(a, ins) {
+          var s = ins[0], e = needs("img", s, "Conv");
+          if (e) return { err: e };
+          var C2 = s.d[0], N3 = a.n[0], k = a.k || 3, st = a.s || 1, d = a.d || 1, g = a.g || 1, p = pad(a, k);
+          if (!N3) return { err: "Conv needs a number of filters: conv 64 k3" };
+          if (C2 % g || N3 % g) return { err: "Groups (" + g + ") must divide the channels in (" + C2 + ") and out (" + N3 + ")" };
+          var H2 = convOut(s.d[1], k, st, p, d), W3 = convOut(s.d[2], k, st, p, d);
+          if (H2 < 1 || W3 < 1) return { err: "A " + k + "×" + k + " filter doesn't fit in " + s.d[1] + "×" + s.d[2] };
+          return {
+            out: S("img", [N3, H2, W3]),
+            params: N3 * (C2 / g) * k * k + bias(a, N3),
+            info: "Height: (" + s.d[1] + " + 2·" + p + " − " + (d > 1 ? d + "·" : "") + "(" + k + " − 1) − 1) / " + st + " + 1 = " + H2 + ". Each of " + N3 + " filters is " + C2 / g + "×" + k + "×" + k + "."
+          };
+        }
+      },
+      convt: {
+        fam: "conv",
+        label: function(a) {
+          var k = a.k || 2;
+          return "Up-conv " + k + "×" + k + ", " + kk(a, 0, "?");
+        },
+        desc: "A learned upsampling, the reverse of a strided convolution.",
+        infer: function(a, ins) {
+          var s = ins[0], e = needs("img", s, "Up-conv");
+          if (e) return { err: e };
+          var C2 = s.d[0], N3 = a.n[0], k = a.k || 2, st = a.s || 2, p = a.p || 0;
+          if (!N3) return { err: "Up-conv needs a number of filters: convT 64 k2 s2" };
+          var H2 = (s.d[1] - 1) * st - 2 * p + k, W3 = (s.d[2] - 1) * st - 2 * p + k;
+          return { out: S("img", [N3, H2, W3]), params: N3 * C2 * k * k + bias(a, N3), info: "Height: (" + s.d[1] + " − 1)·" + st + " − 2·" + p + " + " + k + " = " + H2 };
+        }
+      },
+      maxpool: { fam: "pool", label: function(a) {
+        var k = kk(a, 0, 2);
+        return "Max pool " + k + "×" + k;
+      }, desc: "Keeps the largest value in each window, shrinking the map.", infer: pool },
+      avgpool: { fam: "pool", label: function(a) {
+        var k = kk(a, 0, 2);
+        return "Avg pool " + k + "×" + k;
+      }, desc: "Averages each window, shrinking the map.", infer: pool },
+      gap: {
+        fam: "pool",
+        label: function() {
+          return "Global avg pool";
+        },
+        desc: "Averages each channel down to a single number.",
+        infer: function(a, ins) {
+          var e = needs("img", ins[0], "Global pooling");
+          return e ? { err: e } : { out: S("vec", [ins[0].d[0]]) };
+        }
+      },
+      upsample: {
+        fam: "pool",
+        label: function(a) {
+          return "Upsample ×" + kk(a, 0, 2);
+        },
+        desc: "Repeats each pixel to enlarge the map.",
+        infer: function(a, ins) {
+          var e = needs("img", ins[0], "Upsample");
+          if (e) return { err: e };
+          var f = kk(a, 0, 2), s = ins[0];
+          return { out: S("img", [s.d[0], s.d[1] * f, s.d[2] * f]) };
+        }
+      },
+      flatten: {
+        fam: "shape",
+        minor: false,
+        label: function() {
+          return "Flatten";
+        },
+        desc: "Lays every value out in one long vector.",
+        infer: function(a, ins) {
+          var s = ins[0];
+          if (s.t === "vec") return { out: s };
+          if (s.t === "ids") return { err: "Embed token ids before flattening them" };
+          var n = s.d.reduce(function(x, y) {
+            return x * y;
+          }, 1);
+          return { out: S("vec", [n]), info: s.d.join(" × ") + " = " + num10(n) };
+        }
+      },
+      bn: { fam: "norm", minor: true, label: function() {
+        return "BatchNorm";
+      }, desc: "Normalizes each channel over the batch, then scales and shifts it.", infer: function(a, ins) {
+        return ins[0].t === "ids" ? { err: "Embed token ids first" } : { out: ins[0], params: normParams(ins[0]), info: "A scale and a shift for each of " + feat(ins[0]) + " channels" };
+      } },
+      ln: { fam: "norm", minor: true, label: function() {
+        return "LayerNorm";
+      }, desc: "Normalizes each token's features, then scales and shifts them.", infer: function(a, ins) {
+        return ins[0].t === "ids" ? { err: "Embed token ids first" } : { out: ins[0], params: normParams(ins[0]) };
+      } },
+      gn: {
+        fam: "norm",
+        minor: true,
+        label: function(a) {
+          return "GroupNorm " + kk(a, 0, 32);
+        },
+        desc: "Normalizes groups of channels within each example.",
+        infer: function(a, ins) {
+          var e = needs("img", ins[0], "GroupNorm");
+          if (e) return { err: e };
+          var G2 = kk(a, 0, 32);
+          return ins[0].d[0] % G2 ? { err: G2 + " groups don't divide " + ins[0].d[0] + " channels" } : { out: ins[0], params: 2 * ins[0].d[0] };
+        }
+      },
+      dropout: { fam: "act", minor: true, label: function(a) {
+        return "Dropout " + kk(a, 0, 0.5);
+      }, desc: "While training, zeroes a random share of the values.", infer: shapeKeep },
+      relu: act("ReLU", "Keeps positive values and zeroes the rest."),
+      gelu: act("GELU", "A smooth ReLU, the usual choice in transformers."),
+      silu: act("SiLU", "x times its sigmoid; smooth, and a little negative below zero."),
+      sigmoid: act("Sigmoid", "Squashes each value into 0 to 1."),
+      tanh: act("Tanh", "Squashes each value into −1 to 1."),
+      leakyrelu: act("Leaky ReLU", "Like ReLU, but lets a little of the negative values through."),
+      softmax: { fam: "act", minor: true, label: function(a) {
+        return a.label || "Softmax";
+      }, desc: "Turns scores into probabilities that add up to 1.", infer: shapeKeep },
+      add: { fam: "merge", merge: true, refs: 1, label: function() {
+        return "Add";
+      }, desc: "Adds the skipped-over input back: a residual connection.", infer: function(a, ins) {
+        return same(ins[0], ins[1]) ? { out: ins[0] } : { err: "Can't add " + fmt(ins[0]) + " and " + fmt(ins[1]) + (ins[0] && ins[1] && ins[0].t === "img" && ins[1].t === "img" ? ". Give the skip a 1×1 conv" + (ins[0].d[1] !== ins[1].d[1] ? " with stride " + Math.round(ins[1].d[1] / ins[0].d[1]) : "") + " to " + ins[0].d[0] + " channels" : "") };
+      } },
+      concat: {
+        fam: "merge",
+        merge: true,
+        refs: 1,
+        label: function() {
+          return "Concat";
+        },
+        desc: "Stacks the two inputs' channels together.",
+        infer: function(a, ins) {
+          var x = ins[0], y = ins[1];
+          if (x.t !== y.t) return { err: "Can't concatenate " + fmt(x) + " and " + fmt(y) };
+          if (x.t === "img") return x.d[1] === y.d[1] && x.d[2] === y.d[2] ? { out: S("img", [x.d[0] + y.d[0], x.d[1], x.d[2]]), info: x.d[0] + " + " + y.d[0] + " channels" } : { err: "Can't concatenate " + fmt(x) + " and " + fmt(y) + ": their heights and widths differ" };
+          if (x.t === "seq") return x.d[0] === y.d[0] ? { out: S("seq", [x.d[0], x.d[1] + y.d[1]]) } : { err: "Can't concatenate " + fmt(x) + " and " + fmt(y) };
+          return { out: S("vec", [x.d[0] + y.d[0]]) };
+        }
+      },
+      addnorm: { fam: "norm", merge: true, refs: 1, label: function() {
+        return "Add & Norm";
+      }, desc: "Adds the sublayer's input back, then normalizes (LayerNorm).", infer: function(a, ins) {
+        return same(ins[0], ins[1]) ? { out: ins[0], params: normParams(ins[0]) } : { err: "Can't add " + fmt(ins[0]) + " and " + fmt(ins[1]) };
+      } },
+      embed: {
+        fam: "embed",
+        label: function(a) {
+          return "Embedding, " + kk(a, 1, "?");
+        },
+        desc: "Looks up a learned vector for each token.",
+        infer: function(a, ins) {
+          var e = needs("ids", ins[0], "Embedding");
+          if (e) return { err: e };
+          var V = a.n[0], D = a.n[1];
+          if (!V || !D) return { err: "Embedding needs a vocabulary and a size: embed 32000 512" };
+          return { out: S("seq", [ins[0].d[0], D]), params: V * D, info: "A table of " + num10(V) + " vectors of " + D };
+        }
+      },
+      pos: {
+        fam: "embed",
+        label: function(a) {
+          return a.flags.learned ? "Position (learned)" : "Positional encoding";
+        },
+        desc: "Adds each token's position, which attention can't see on its own.",
+        infer: function(a, ins) {
+          var e = needs("seq", ins[0], "Positional encoding");
+          if (e) return { err: e };
+          return { out: ins[0], params: a.flags.learned ? ins[0].d[0] * ins[0].d[1] : 0, info: a.flags.learned ? "A learned vector for each of " + ins[0].d[0] + " positions" : "Sines and cosines; nothing learned" };
+        }
+      },
+      attn: {
+        fam: "attn",
+        label: function(a) {
+          return (a.flags.masked ? "Masked attention, " : "Multi-head attention, ") + (a.h || kk(a, 0, 8)) + " heads";
+        },
+        desc: "Each token looks at every token and takes a weighted mix of their values.",
+        infer: function(a, ins) {
+          var e = needs("seq", ins[0], "Attention");
+          if (e) return { err: e };
+          var d = ins[0].d[1], h = a.h || kk(a, 0, 8);
+          if (d % h) return { err: h + " heads don't divide " + d + " features" };
+          return { out: ins[0], params: 4 * d * d + 4 * d, info: h + " heads of " + d / h + " features; Q, K, V and the output are " + d + "×" + d + (a.flags.masked ? ". Each token sees only those before it." : "") };
+        }
+      },
+      crossattn: {
+        fam: "attn",
+        refs: 1,
+        label: function(a) {
+          return "Cross-attention, " + (a.h || kk(a, 0, 8)) + " heads";
+        },
+        desc: "Each token looks at the encoder's output.",
+        infer: function(a, ins) {
+          var x = ins[0], m = ins[1];
+          var e = needs("seq", x, "Cross-attention") || needs("seq", m, "Cross-attention's memory");
+          if (e) return { err: e };
+          if (x.d[1] !== m.d[1]) return { err: "The memory has " + m.d[1] + " features, the tokens " + x.d[1] };
+          var d = x.d[1];
+          return { out: x, params: 4 * d * d + 4 * d, info: "Queries from these " + x.d[0] + " tokens, keys and values from " + m.d[0] };
+        }
+      },
+      ffn: {
+        fam: "linear",
+        label: function(a) {
+          return "Feed-forward, " + kk(a, 0, "?");
+        },
+        desc: "The same two-layer network, applied to each token on its own.",
+        infer: function(a, ins) {
+          var e = needs("seq", ins[0], "Feed-forward");
+          if (e) return { err: e };
+          var d = ins[0].d[1], D = a.n[0];
+          if (!D) return { err: "Feed-forward needs a hidden size: ffn 2048" };
+          return { out: ins[0], params: 2 * d * D + D + d, info: d + " → " + D + " → " + d + ", " + (a.flags.gelu ? "GELU" : "ReLU") + " between" };
+        }
+      },
+      patch: {
+        fam: "embed",
+        label: function(a) {
+          var p = kk(a, 0, 16);
+          return "Patches " + p + "×" + p + ", " + kk(a, 1, "?");
+        },
+        desc: "Cuts the image into squares and turns each into a token.",
+        infer: function(a, ins) {
+          var e = needs("img", ins[0], "Patch embedding");
+          if (e) return { err: e };
+          var s = ins[0], P2 = kk(a, 0, 16), D = a.n[1];
+          if (!D) return { err: "Patch embedding needs a size: patch 16 768" };
+          if (s.d[1] % P2 || s.d[2] % P2) return { err: P2 + "-pixel patches don't tile " + s.d[1] + "×" + s.d[2] };
+          var n = s.d[1] / P2 * (s.d[2] / P2);
+          return { out: S("seq", [n, D]), params: s.d[0] * P2 * P2 * D + D, info: s.d[1] / P2 + " × " + s.d[2] / P2 + " = " + n + " patches of " + s.d[0] + "×" + P2 + "×" + P2 + " values" };
+        }
+      },
+      cls: { fam: "embed", label: function() {
+        return "Class token";
+      }, desc: "Adds a learned token whose final value stands for the whole input.", infer: function(a, ins) {
+        var e = needs("seq", ins[0], "A class token");
+        return e ? { err: e } : { out: S("seq", [ins[0].d[0] + 1, ins[0].d[1]]), params: ins[0].d[1] };
+      } },
+      takecls: { fam: "shape", label: function() {
+        return "Take class token";
+      }, desc: "Keeps only the class token.", infer: function(a, ins) {
+        var e = needs("seq", ins[0], "Taking the class token");
+        return e ? { err: e } : { out: S("vec", [ins[0].d[1]]) };
+      } },
+      meanpool: { fam: "pool", label: function() {
+        return "Mean over tokens";
+      }, desc: "Averages the tokens into one vector.", infer: function(a, ins) {
+        var e = needs("seq", ins[0], "Mean pooling");
+        return e ? { err: e } : { out: S("vec", [ins[0].d[1]]) };
+      } },
+      lstm: { fam: "rnn", label: rnnLabel("LSTM"), desc: "Reads the sequence in order, carrying a memory from step to step.", infer: rnn(4) },
+      gru: { fam: "rnn", label: rnnLabel("GRU"), desc: "Reads the sequence in order with a gated memory, simpler than an LSTM.", infer: rnn(3) }
+    };
+    function pool(a, ins) {
+      var s = ins[0], e = needs("img", s, "Pooling");
+      if (e) return { err: e };
+      var k = kk(a, 0, 2), st = a.s || k, p = a.p || 0, H2 = convOut(s.d[1], k, st, p, 1), W3 = convOut(s.d[2], k, st, p, 1);
+      if (H2 < 1) return { err: "A " + k + "×" + k + " window doesn't fit in " + s.d[1] + "×" + s.d[2] };
+      return { out: S("img", [s.d[0], H2, W3]), info: "Height: (" + s.d[1] + (p ? " + 2·" + p : "") + " − " + k + ") / " + st + " + 1 = " + H2 };
+    }
+    function rnnLabel(name50) {
+      return function(a) {
+        return name50 + ", " + kk(a, 0, "?") + (a.flags.bi ? ", both ways" : "");
+      };
+    }
+    function rnn(gates) {
+      return function(a, ins) {
+        var e = needs("seq", ins[0], "A recurrent layer");
+        if (e) return { err: e };
+        var H2 = a.n[0], dirs = a.flags.bi ? 2 : 1, layers = a.layers || 1, din = ins[0].d[1], p = 0;
+        if (!H2) return { err: "Give it a hidden size: lstm 256" };
+        for (var i = 0; i < layers; i++) {
+          p += dirs * gates * (H2 * (i ? H2 * dirs : din) + H2 * H2 + 2 * H2);
+        }
+        return { out: a.flags.last ? S("vec", [H2 * dirs]) : S("seq", [ins[0].d[0], H2 * dirs]), params: p, info: gates + " gates" + (layers > 1 ? ", " + layers + " layers" : "") + (a.flags.last ? "; keeps the last step" + (dirs > 1 ? " of each direction" : "") : "") };
+      };
+    }
+    var ALIAS = { dense: "linear", fc: "linear", conv2d: "conv", convtranspose: "convt", upconv: "convt", deconv: "convt", batchnorm: "bn", layernorm: "ln", groupnorm: "gn", drop: "dropout", mha: "attn", attention: "attn", cross: "crossattn", mlp: "ffn", embedding: "embed", positional: "pos", lrelu: "leakyrelu", swish: "silu", pool: "maxpool", globalavgpool: "gap", clstoken: "cls", concatenate: "concat", upsampling: "upsample", patchify: "patch" };
+    var FOLD_HOSTS = { conv: 1, linear: 1, attn: 1, embed: 1, rnn: 1, shape: 0, pool: 0 };
+    function tokenize4(s) {
+      var out = [], re = /"([^"]*)"|(\S+)/g, m;
+      while (m = re.exec(s)) out.push(m[1] != null ? { q: m[1] } : m[2]);
+      return out;
+    }
+    function splitOut(s, sep) {
+      var parts = [], cur = "", q = false;
+      for (var i = 0; i < s.length; i++) {
+        if (s[i] === '"') q = !q;
+        if (!q && s.substr(i, sep.length) === sep) {
+          parts.push(cur);
+          cur = "";
+          i += sep.length - 1;
+          continue;
+        }
+        cur += s[i];
+      }
+      parts.push(cur);
+      return parts;
+    }
+    function parse51(text) {
+      var M = { nodes: [], groups: [], cols: [{ name: "", dir: 1 }], errors: [], aliases: [] };
+      var st = { cur: null, names: {}, stack: [], col: 0, branch: false, nameNext: [] };
+      var err = function(line, msg) {
+        M.errors.push({ line, msg });
+      };
+      String(text || "").split("\n").forEach(function(raw, li) {
+        var line = li + 1, s = splitOut(raw, "#")[0].trim(), m;
+        if (!s) return;
+        if (m = /^block(?:\s+(?:"([^"]*)"|([^\s"]+)))?(.*)$/i.exec(s)) {
+          var g = { id: M.groups.length, name: m[1] != null ? m[1] : m[2] || "Block", repeat: 1, collapsed: false, line, parent: st.stack.length ? st.stack[st.stack.length - 1] : null };
+          tokenize4(m[3]).forEach(function(t) {
+            var r = typeof t === "string" && /^[x×](\d+)$/i.exec(t);
+            if (r) g.repeat = Math.max(1, Math.min(1e3, +r[1]));
+            else if (t === "collapsed" || t === "closed") g.collapsed = true;
+            else err(line, 'A block takes a name, x6 to repeat it and "collapsed"; "' + (t.q || t) + `" isn't one of those`);
+          });
+          M.groups.push(g);
+          st.stack.push(g.id);
+          return;
+        }
+        if (/^end$/i.test(s)) {
+          if (!st.stack.length) err(line, "This end has no block to close");
+          else st.stack.pop();
+          return;
+        }
+        if (m = /^column(?:\s+"([^"]*)"|\s+(.+))?$/i.exec(s)) {
+          M.cols.push({ name: m[1] || m[2] || "", dir: 1 });
+          st.col = M.cols.length - 1;
+          st.cur = null;
+          return;
+        }
+        if (/^turn$/i.test(s)) {
+          M.cols.push({ name: "", dir: -M.cols[st.col].dir, turned: true });
+          st.col = M.cols.length - 1;
+          return;
+        }
+        if (m = /^from\s+@(\w+)$/i.exec(s)) {
+          if (st.names[m[1]] == null) err(line, "@" + m[1] + " isn't named yet");
+          else {
+            st.cur = st.names[m[1]];
+            st.branch = true;
+          }
+          return;
+        }
+        if (m = /^@(\w+)$/.exec(s)) {
+          if (st.cur == null) err(line, "Nothing to name yet");
+          else {
+            st.names[m[1]] = st.cur;
+            M.aliases.push({ id: st.cur, name: m[1] });
+          }
+          return;
+        }
+        var specs = [];
+        if (s.indexOf("->") >= 0) {
+          splitOut(s, "->").forEach(function(seg, i) {
+            var toks = tokenize4(seg.trim());
+            if (!toks.length) return;
+            var head = typeof toks[0] === "string" && /^\d+([x×]\d+)*$/.test(toks[0]);
+            if (head) specs.push([i === 0 && st.cur == null ? "input" : "linear", toks[0]]);
+            var rest = head ? toks.slice(1) : toks, spec2 = null;
+            rest.forEach(function(t) {
+              if (typeof t === "string" && (L[t.toLowerCase()] || ALIAS[t.toLowerCase()])) {
+                spec2 = [t];
+                specs.push(spec2);
+              } else if (spec2) spec2.push(t);
+              else specs.push([t]);
+            });
+          });
+        } else {
+          splitOut(s, ",").forEach(function(part2) {
+            var t = tokenize4(part2.trim());
+            if (t.length) specs.push(t);
+          });
+        }
+        specs.forEach(function(toks) {
+          layer(toks, line);
+        });
+      });
+      if (st.stack.length) st.stack.forEach(function(id) {
+        err(M.groups[id].line, 'Block "' + M.groups[id].name + '" has no end');
+      });
+      function layer(toks, line) {
+        var t0 = toks[0];
+        if (typeof t0 !== "string") {
+          err(line, "A line starts with a layer, such as conv or linear");
+          return;
+        }
+        var type = ALIAS[t0.toLowerCase()] || t0.toLowerCase(), def = L[type];
+        if (!def) {
+          err(line, '"' + t0 + `" isn't a layer this knows`);
+          return;
+        }
+        var a = { n: [], flags: {}, refs: [], label: null, name: null, shape: null };
+        toks.slice(1).forEach(function(t) {
+          var m;
+          if (typeof t === "object") {
+            a.label = t.q;
+            return;
+          }
+          if (m = /^@(\w+)$/.exec(t)) {
+            if (def.refs && a.refs.length < def.refs) a.refs.push(m[1]);
+            else a.name = m[1];
+            return;
+          }
+          if (m = /^\d+(?:[x×]\d+)+$/i.exec(t)) {
+            a.shape = t.split(/[x×]/i).map(Number);
+            return;
+          }
+          if (m = /^([ksdgh])(\d+)$/.exec(t)) {
+            a[m[1]] = +m[2];
+            return;
+          }
+          if (m = /^p(\d+)$/.exec(t)) {
+            a.p = +m[1];
+            return;
+          }
+          if (m = /^(?:n|layers=?)(\d+)$/.exec(t)) {
+            a.layers = +m[1];
+            return;
+          }
+          if (t === "p=same" || t === "same") {
+            a.flags.same = true;
+            return;
+          }
+          if (/^-?\d*\.?\d+(e-?\d+)?$/.test(t)) {
+            a.n.push(+t);
+            return;
+          }
+          a.flags[t.toLowerCase()] = true;
+        });
+        var n = { id: M.nodes.length, type, a, line, col: st.col, groups: st.stack.slice(), branch: st.branch, inputs: [], refs: [], params: 0 };
+        st.branch = false;
+        if (type !== "input") {
+          if (st.cur == null) n.err = 'This has no input: start with an input line, or "from @name"';
+          else n.inputs.push(st.cur);
+        }
+        if (def.refs && a.refs.length < def.refs) n.err = n.err || def.label(a) + " needs a tensor to take in: " + type + " @name";
+        a.refs.forEach(function(r) {
+          if (st.names[r] == null) n.err = n.err || "@" + r + " isn't named yet";
+          else {
+            n.inputs.push(st.names[r]);
+            n.refs.push(st.names[r]);
+          }
+        });
+        if (a.name) st.names[a.name] = n.id;
+        M.nodes.push(n);
+        st.cur = n.id;
+      }
+      M.nodes.forEach(function(n) {
+        var def = L[n.type];
+        n.fam = def.fam;
+        n.label = n.a.label || def.label(n.a);
+        n.minor = !!def.minor;
+        n.merge = !!def.merge;
+        if (n.err) {
+          err(n.line, n.err);
+          return;
+        }
+        var ins = n.inputs.map(function(i) {
+          return M.nodes[i].out;
+        });
+        if (ins.some(function(s) {
+          return !s;
+        })) {
+          n.blocked = true;
+          return;
+        }
+        var r = def.infer(n.a, ins, n);
+        if (r.err) {
+          n.err = r.err;
+          err(n.line, r.err);
+          return;
+        }
+        n.out = r.out;
+        n.params = r.params || 0;
+        n.info = r.info || "";
+      });
+      M.nodes.forEach(function(n) {
+        n.inShape = n.inputs.length ? M.nodes[n.inputs[0]].out : null;
+      });
+      M.groups.forEach(function(g) {
+        var mem = M.nodes.filter(function(n) {
+          return n.groups.indexOf(g.id) >= 0;
+        });
+        g.members = mem;
+        g.params = mem.reduce(function(s, n) {
+          return s + n.params * mult(n, g.id);
+        }, 0);
+        g.inShape = mem.length ? mem[0].inShape : null;
+        g.out = mem.length ? mem[mem.length - 1].out : null;
+        if (g.repeat > 1 && g.inShape && g.out && !same(g.inShape, g.out)) err(g.line, 'Block "' + g.name + '" is repeated ' + g.repeat + "×, so it must give back the shape it takes, " + fmt(g.inShape) + ", not " + fmt(g.out));
+      });
+      function mult(n, below) {
+        var m = 1;
+        for (var i = n.groups.length - 1; i >= 0 && n.groups[i] !== below; i--) m *= M.groups[n.groups[i]].repeat;
+        return m;
+      }
+      M.total = M.nodes.reduce(function(s, n) {
+        return s + n.params * mult(n, null);
+      }, 0);
+      M.mult = function(n) {
+        return mult(n, null);
+      };
+      M.errors.sort(function(a, b) {
+        return a.line - b.line;
+      });
+      M.output = M.nodes.length ? M.nodes[M.nodes.length - 1].out : null;
+      return M;
+    }
+    function graph(M, opt) {
+      var closed = opt.closed || {}, map = {}, nodes = [], byKey2 = {}, consumers = {};
+      M.nodes.forEach(function(n) {
+        n.inputs.forEach(function(i) {
+          consumers[i] = (consumers[i] || 0) + 1;
+        });
+      });
+      M.nodes.forEach(function(n) {
+        var g = null;
+        for (var i = 0; i < n.groups.length; i++) if (closed[n.groups[i]]) {
+          g = n.groups[i];
+          break;
+        }
+        if (g != null) {
+          var key = "g" + g, dn = byKey2[key];
+          if (!dn) {
+            dn = byKey2[key] = { key, kind: "group", group: M.groups[g], members: [], chips: [], col: n.col, branch: n.branch, fam: "group", groups: n.groups.slice(0, n.groups.indexOf(g)) };
+            nodes.push(dn);
+          }
+          dn.members.push(n);
+          map[n.id] = dn;
+          return;
+        }
+        if (opt.fold && n.minor && n.inputs.length === 1 && !n.err) {
+          var host = map[n.inputs[0]];
+          if (host && host.kind === "layer" && FOLD_HOSTS[host.fam] && consumers[n.inputs[0]] === 1 && host.node.groups.join() === n.groups.join() && host.node.col === n.col) {
+            host.chips.push(n);
+            map[n.id] = host;
+            return;
+          }
+        }
+        var d = { key: "n" + n.id, kind: "layer", node: n, fam: n.fam, chips: [], col: n.col, branch: n.branch, groups: n.groups };
+        byKey2[d.key] = d;
+        nodes.push(d);
+        map[n.id] = d;
+      });
+      nodes.forEach(function(d, i) {
+        d.order = i;
+        d.ins = [];
+        d.outs = [];
+        if (d.kind === "group") {
+          d.label = d.group.name;
+          d.out = d.group.out;
+          d.inShape = d.group.inShape;
+          d.params = d.group.params * d.group.repeat;
+          d.line = d.group.line;
+          d.err = d.members.some(function(n) {
+            return n.err;
+          });
+        } else {
+          var last = d.chips.length ? d.chips[d.chips.length - 1] : d.node;
+          d.label = d.node.label;
+          d.out = last.out;
+          d.inShape = d.node.inShape;
+          d.params = d.chips.reduce(function(s, c) {
+            return s + c.params;
+          }, d.node.params) * M.mult(d.node);
+          d.line = d.node.line;
+          d.err = !!d.node.err || d.chips.some(function(c) {
+            return c.err;
+          });
+        }
+      });
+      var edges = [], seen = {};
+      M.nodes.forEach(function(n) {
+        n.inputs.forEach(function(i, idx) {
+          var a = map[i], b = map[n.id];
+          if (!a || !b || a === b) return;
+          var k = a.key + ">" + b.key;
+          if (seen[k]) return;
+          seen[k] = 1;
+          var e = { a, b, primary: idx === 0, shape: M.nodes[i].out };
+          edges.push(e);
+          a.outs.push(e);
+          b.ins.push(e);
+        });
+      });
+      return { nodes, edges, map, byKey: byKey2 };
+    }
+    function famColor(fam, dark) {
+      if (fam === "group") return dark ? { fill: "#232a3a", stroke: "#9aa8c4", ink: "#e8ecf4", sub: "#a9b4c8" } : { fill: "#eef1f7", stroke: "#55627a", ink: "#17202b", sub: "#55627a" };
+      var f = FAM[fam] || FAM.io, s = f.sat == null ? 1 : f.sat;
+      return dark ? { fill: "hsl(" + f.hue + " " + Math.round(38 * s) + "% 22%)", stroke: "hsl(" + f.hue + " " + Math.round(70 * s) + "% 66%)", ink: "#e9edf4", sub: "hsl(" + f.hue + " " + Math.round(40 * s) + "% 78%)" } : { fill: "hsl(" + f.hue + " " + Math.round(85 * s) + "% 94%)", stroke: "hsl(" + f.hue + " " + Math.round(55 * s) + "% 42%)", ink: "#17202b", sub: "hsl(" + f.hue + " " + Math.round(45 * s) + "% 32%)" };
+    }
+    function theme(dark) {
+      return dark ? { bg: "#1e1e2e", ink: "#e9edf4", muted: "#9aa4b6", faint: "#6c7689", edge: "#aab4c6", accent: "#7cc4ff", grad: "#ff8a65", err: "#ff6b6b", frame: "#56607a" } : { bg: "#ffffff", ink: "#17202b", muted: "#5b6576", faint: "#8a93a3", edge: "#4a5466", accent: "#1f6fd1", grad: "#d9480f", err: "#d62828", frame: "#a9b1c0" };
+    }
+    var MONO = "'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace";
+    var SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
+    function layoutBlocks(G2, M, o) {
+      var vert = o.dir !== "right";
+      var BW = vert ? 178 : 128, ROW2 = vert ? 60 : 186, LANE = vert ? BW + 70 : 104, COLGAP = vert ? 70 : 60;
+      var cols = M.cols.map(function(c) {
+        return { dir: c.dir, nodes: [], lanes: 0 };
+      });
+      G2.nodes.forEach(function(d) {
+        var col = cols[d.col], sameIn = d.ins.filter(function(e) {
+          return e.a.col === d.col;
+        }), cross2 = d.ins.filter(function(e) {
+          return e.a.col !== d.col;
+        });
+        var prim = sameIn.filter(function(e) {
+          return e.primary;
+        })[0] || sameIn[0];
+        var rows = sameIn.map(function(e) {
+          return e.a.row;
+        });
+        if (col.dir > 0) d.row = rows.length ? Math.max.apply(null, rows) + 1 : 0;
+        else {
+          var cp = cross2.filter(function(e) {
+            return e.primary;
+          });
+          var base4 = rows.length ? Math.min.apply(null, rows) - 1 : cp.length ? cp[0].a.row : 0;
+          var refs = cross2.filter(function(e) {
+            return !e.primary;
+          }).map(function(e) {
+            return e.a.row;
+          });
+          d.row = refs.length ? Math.min(base4, Math.min.apply(null, refs)) : base4;
+        }
+        if (!prim) d.lane = 0;
+        else if (d.branch) {
+          var lanes = col.nodes.filter(function(x) {
+            return col.dir > 0 ? x.row >= d.row : x.row <= d.row;
+          }).map(function(x) {
+            return x.lane;
+          });
+          d.lane = (lanes.length ? Math.max.apply(null, lanes) : 0) + 1;
+        } else if (d.kind === "layer" && d.node.merge) d.lane = Math.min.apply(null, sameIn.map(function(e) {
+          return e.a.lane;
+        }));
+        else d.lane = prim.a.lane;
+        col.nodes.push(d);
+        col.lanes = Math.max(col.lanes, d.lane + 1);
+      });
+      var minRow = 0, maxRow = 0;
+      G2.nodes.forEach(function(d) {
+        minRow = Math.min(minRow, d.row);
+        maxRow = Math.max(maxRow, d.row);
+      });
+      var off = 0, colOff = cols.map(function(c) {
+        var o0 = off;
+        off += c.lanes * LANE + COLGAP;
+        return o0;
+      });
+      var per = 0, lineH = 0;
+      if (!vert && o.wrap !== false && cols.length === 1) {
+        var R2 = maxRow - minRow + 1, best = Infinity;
+        lineH = cols[0].lanes * LANE + 46;
+        for (var n = R2; n >= 2; n--) {
+          var score = Math.abs(Math.log(n * ROW2 / (Math.ceil(R2 / n) * lineH) / (o.aspect || 16 / 9)));
+          if (score < best - 0.02) {
+            best = score;
+            per = n;
+          }
+        }
+        if (per >= R2) per = 0;
+      }
+      var lineOf2 = {}, lineStart = [];
+      if (per) {
+        var ok = {};
+        for (var r0 = minRow; r0 < maxRow; r0++) ok[r0] = true;
+        G2.edges.forEach(function(e) {
+          if (!e.primary) for (var r1 = Math.min(e.a.row, e.b.row); r1 < Math.max(e.a.row, e.b.row); r1++) ok[r1] = false;
+        });
+        (M.groups || []).forEach(function(g) {
+          if ((o.closed || {})[g.id]) return;
+          var rs = G2.nodes.filter(function(d) {
+            return d.groups.indexOf(g.id) >= 0;
+          }).map(function(d) {
+            return d.row;
+          });
+          if (rs.length) for (var r2 = Math.min.apply(null, rs); r2 < Math.max.apply(null, rs); r2++) ok[r2] = false;
+        });
+        var start = minRow, ln = 0;
+        while (start <= maxRow) {
+          var end = Math.min(maxRow, start + per - 1);
+          if (end < maxRow) {
+            var cut = -1;
+            for (var r3 = end; r3 >= start + Math.ceil(per / 2) - 1; r3--) if (ok[r3]) {
+              cut = r3;
+              break;
+            }
+            if (cut < 0) {
+              for (var r4 = end + 1; r4 < Math.min(maxRow, start + 2 * per); r4++) if (ok[r4]) {
+                cut = r4;
+                break;
+              }
+            }
+            if (cut < 0) {
+              for (var r6 = end; r6 >= start; r6--) if (ok[r6]) {
+                cut = r6;
+                break;
+              }
+            }
+            end = cut < 0 ? end : cut;
+          }
+          for (var r5 = start; r5 <= end; r5++) lineOf2[r5] = ln;
+          lineStart[ln] = start;
+          ln++;
+          start = end + 1;
+        }
+      }
+      G2.nodes.forEach(function(d) {
+        var circle = d.kind === "layer" && d.node.merge && d.node.type !== "addnorm";
+        d.w = circle ? 24 : BW;
+        d.h = circle ? 24 : (vert ? 32 : 46) + (d.chips.length ? 13 : 0) + (d.kind === "group" ? 6 : 0);
+        if (!vert) {
+          d.w = circle ? 24 : BW;
+        }
+        var along2 = (o.dir === "up" ? maxRow - d.row : d.row - minRow) * ROW2, across = colOff[d.col] + d.lane * LANE;
+        d.line = 0;
+        if (per) {
+          d.line = lineOf2[d.row];
+          along2 = (d.row - lineStart[d.line]) * ROW2;
+          across = d.line * lineH + d.lane * LANE;
+        }
+        if (vert) {
+          d.cx = across + BW / 2;
+          d.cy = along2 + 30;
+        } else {
+          d.cx = along2 + BW / 2;
+          d.cy = across + 40;
+        }
+        d.circle = circle;
+      });
+      return { vert, BW, ROW: ROW2, LANE, cols, colOff, per, lineH };
+    }
+    function boxOf(d) {
+      return { x: d.cx - d.w / 2, y: d.cy - d.h / 2, w: d.w, h: d.h };
+    }
+    function drawBlocks(M, G2, o) {
+      var dark = o.dark, th = theme(dark), Lo = layoutBlocks(G2, M, o), vert = Lo.vert, up = o.dir === "up";
+      var parts = [], over = [], b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+      var grow = function(x0, y0, x1, y1) {
+        b.x0 = Math.min(b.x0, x0);
+        b.y0 = Math.min(b.y0, y0);
+        b.x1 = Math.max(b.x1, x1);
+        b.y1 = Math.max(b.y1, y1);
+      };
+      var st = o.state || {};
+      var vis = function(d) {
+        return st.mode !== "build" || d.order < st.k;
+      };
+      var depthOf = function(g) {
+        var n = 0;
+        while (g.parent != null) {
+          n++;
+          g = M.groups[g.parent];
+        }
+        return n;
+      };
+      M.groups.slice().sort(function(x, y) {
+        return depthOf(x) - depthOf(y);
+      }).forEach(function(g) {
+        var inside = G2.nodes.filter(function(d) {
+          return d.groups.indexOf(g.id) >= 0 && vis(d);
+        });
+        if (!inside.length || (o.closed || {})[g.id]) return;
+        var pad2 = 12 + 7 * (maxDepth(g) - depthOf(g)), x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        inside.forEach(function(d) {
+          var r = boxOf(d);
+          x0 = Math.min(x0, r.x);
+          y0 = Math.min(y0, r.y);
+          x1 = Math.max(x1, r.x + r.w);
+          y1 = Math.max(y1, r.y + r.h);
+        });
+        x0 -= pad2;
+        x1 += pad2;
+        y0 -= pad2 + 15;
+        y1 += pad2;
+        if (vert) x1 += 28;
+        var outside = vert && M.cols.length > 1 && inside[0].col === M.cols.length - 1;
+        grow(x0 - (g.repeat > 1 && vert && !outside ? 44 : 0), y0, x1 + (g.repeat > 1 && outside ? 44 : 0), y1);
+        parts.push('<g class="nn-frame" data-group="' + g.id + '"><rect x="' + n111(x0) + '" y="' + n111(y0) + '" width="' + n111(x1 - x0) + '" height="' + n111(y1 - y0) + '" rx="10" fill="' + th.ink + '" fill-opacity="0.035" stroke="' + th.frame + '" stroke-dasharray="5 4"/><text class="nn-toggle" data-group="' + g.id + '" x="' + n111(x0 + 10) + '" y="' + n111(y0 + 15) + '" font-family="' + SANS + '" font-size="11" font-weight="600" fill="' + th.muted + '">▾ ' + esc15(g.name) + "</text>" + (g.repeat > 1 ? vert ? '<text x="' + n111(outside ? x1 + 8 : x0 - 8) + '" y="' + n111((y0 + y1) / 2 + 7) + '" text-anchor="' + (outside ? "start" : "end") + '" font-family="' + SANS + '" font-size="20" font-weight="700" fill="' + th.ink + '">' + g.repeat + "×</text>" : '<text x="' + n111(x1 - 10) + '" y="' + n111(y0 + 17) + '" text-anchor="end" font-family="' + SANS + '" font-size="16" font-weight="700" fill="' + th.ink + '">' + g.repeat + "×</text>" : "") + "</g>");
+      });
+      function maxDepth(g) {
+        var m = depthOf(g);
+        M.groups.forEach(function(h) {
+          var p = h;
+          while (p.parent != null) {
+            if (p.parent === g.id) {
+              m = Math.max(m, depthOf(h));
+              break;
+            }
+            p = M.groups[p.parent];
+          }
+        });
+        return m;
+      }
+      var sideUse = {};
+      G2.edges.forEach(function(e) {
+        if (!vis(e.a) || !vis(e.b)) return;
+        var A = boxOf(e.a), B = boxOf(e.b), pts, label = null, hot = st.mode === "forward" && e.b.order === st.k - 1 ? th.accent : st.mode === "backward" && e.a.order === G2.nodes.length - st.k ? th.grad : null;
+        if (e.a.col !== e.b.col) {
+          if (vert) {
+            var right = e.b.cx > e.a.cx, xa = right ? A.x + A.w : A.x, xb = right ? B.x : B.x + B.w, xm = right ? Math.max(xa, xb - 34) : Math.min(xa, xb + 34);
+            pts = [[xa, e.a.cy], [xm, e.a.cy], [xm, e.b.cy], [xb, e.b.cy]];
+            label = Math.abs(e.a.cy - e.b.cy) < 1 ? [(xa + xb) / 2, e.a.cy - 6, "middle"] : [xm + 6, (e.a.cy + e.b.cy) / 2];
+          } else {
+            var below = e.b.cy > e.a.cy, ya = below ? A.y + A.h : A.y, yb = below ? B.y : B.y + B.h, ym = below ? Math.max(ya, yb - 30) : Math.min(ya, yb + 30);
+            pts = [[e.a.cx, ya], [e.a.cx, ym], [e.b.cx, ym], [e.b.cx, yb]];
+            label = [(e.a.cx + e.b.cx) / 2, ym - 5];
+          }
+        } else if (Lo.per && e.a.line !== e.b.line && e.primary) {
+          var lanesN = Lo.cols[0].lanes, yg = e.a.line * Lo.lineH + ((lanesN - 1) * Lo.LANE + 40 + 30 + lanesN * Lo.LANE + 46 + 40 - 30) / 2;
+          pts = [[A.x + A.w, e.a.cy], [A.x + A.w + 14, e.a.cy], [A.x + A.w + 14, yg], [B.x - 14, yg], [B.x - 14, e.b.cy], [B.x, e.b.cy]];
+          label = [(A.x + A.w + B.x) / 2, yg - 5, "middle"];
+        } else if (!e.primary && e.b.circle && e.a.lane !== e.b.lane) {
+          var fromRight = e.a.cx > e.b.cx || e.a.cy > e.b.cy;
+          if (vert) {
+            var sy0 = up ? A.y : A.y + A.h;
+            pts = [[e.a.cx, sy0], [e.a.cx, e.b.cy], [fromRight ? B.x + B.w : B.x, e.b.cy]];
+          } else {
+            pts = [[A.x + A.w, e.a.cy], [e.b.cx, e.a.cy], [e.b.cx, e.a.cy > e.b.cy ? B.y + B.h : B.y]];
+          }
+        } else if (!e.primary && e.a.lane === e.b.lane && Math.abs(e.a.row - e.b.row) > 1) {
+          var key = e.a.col + ":" + e.a.lane, k = sideUse[key] = (sideUse[key] || 0) + 1, gap = 18 + 10 * (k - 1);
+          if (vert) {
+            var xs = A.x + A.w + gap;
+            pts = [[A.x + A.w, e.a.cy], [xs, e.a.cy], [xs, e.b.cy], [B.x + B.w, e.b.cy]];
+          } else {
+            var ys = A.y + A.h + gap;
+            pts = [[e.a.cx, A.y + A.h], [e.a.cx, ys], [e.b.cx, ys], [e.b.cx, B.y + B.h]];
+          }
+        } else {
+          var fwd = vert ? up ? -1 : 1 : 1;
+          var start = vert ? [e.a.cx, fwd > 0 ? A.y + A.h : A.y] : [A.x + A.w, e.a.cy];
+          var end = vert ? [e.b.cx, fwd > 0 ? B.y : B.y + B.h] : [B.x, e.b.cy];
+          if (M.cols[e.a.col].dir < 0) {
+            start = vert ? [e.a.cx, fwd > 0 ? A.y : A.y + A.h] : [A.x, e.a.cy];
+            end = vert ? [e.b.cx, fwd > 0 ? B.y + B.h : B.y] : [B.x + B.w, e.b.cy];
+          }
+          var bend = function(s0, e0) {
+            var dd = e0 - s0, k2 = Math.min(Math.abs(dd) / 2, 20) * Math.sign(dd);
+            return e.a.lane < e.b.lane ? s0 + k2 : e0 - k2;
+          };
+          if (vert ? start[0] === end[0] : start[1] === end[1]) pts = [start, end];
+          else if (vert) {
+            var my = bend(start[1], end[1]);
+            pts = [start, [start[0], my], [end[0], my], end];
+          } else {
+            var mx = bend(start[0], end[0]);
+            pts = [start, [mx, start[1]], [mx, end[1]], end];
+          }
+          label = vert ? [Math.max(start[0], end[0]) + 7, (start[1] + end[1]) / 2 + 3.5] : [(start[0] + end[0]) / 2, Math.min(start[1], end[1]) - 6];
+        }
+        var d = "M" + pts.map(function(p) {
+          return n111(p[0]) + " " + n111(p[1]);
+        }).join("L");
+        var col = hot || th.edge;
+        parts.push('<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + (hot ? 2.4 : 1.3) + '" marker-end="url(#nn-arrow' + (hot ? st.mode === "backward" ? "-g" : "-h" : "") + ')"' + (e.primary ? "" : ' stroke-dasharray="' + (e.b.node && e.b.node.type === "crossattn" ? "0" : "0") + '"') + "/>");
+        pts.forEach(function(p) {
+          grow(p[0], p[1], p[0], p[1]);
+        });
+        if (o.shapes && label && e.shape && (st.mode !== "build" || true)) {
+          var t = fmt(e.shape);
+          over.push('<text x="' + n111(label[0]) + '" y="' + n111(label[1]) + '"' + (label[2] === "middle" || !vert ? ' text-anchor="middle"' : "") + ' font-family="' + MONO + '" font-size="9.5" fill="' + th.muted + '">' + esc15(t) + "</text>");
+          grow(label[0] - (vert ? 0 : t.length * 3), label[1] - 10, label[0] + t.length * 6, label[1] + 2);
+        }
+      });
+      G2.nodes.forEach(function(d) {
+        if (!vis(d)) return;
+        var r = boxOf(d), c = famColor(d.fam, dark), cur = st.mode === "forward" && d.order === st.k - 1 || st.mode === "backward" && d.order === G2.nodes.length - st.k;
+        var later = st.mode === "forward" && d.order > st.k - 1, done = st.mode === "backward" && d.order > G2.nodes.length - st.k;
+        var ring = cur ? st.mode === "backward" ? th.grad : th.accent : d.err ? th.err : null;
+        var h = '<g class="nn-node" data-key="' + d.key + '"' + (later ? ' opacity="0.38"' : "") + (d.kind === "group" ? ' data-group="' + d.group.id + '"' : "") + ">";
+        if (d.circle) {
+          h += '<circle cx="' + n111(d.cx) + '" cy="' + n111(d.cy) + '" r="12" fill="' + c.fill + '" stroke="' + (ring || c.stroke) + '" stroke-width="' + (ring ? 2.4 : 1.4) + '"/>';
+          h += '<text x="' + n111(d.cx) + '" y="' + n111(d.cy + 5.5) + '" text-anchor="middle" font-family="' + SANS + '" font-size="16" font-weight="700" fill="' + c.ink + '">' + (d.node.type === "add" ? "+" : "‖") + "</text>";
+        } else {
+          if (d.kind === "group") h += '<rect x="' + n111(r.x + 4) + '" y="' + n111(r.y + 4) + '" width="' + r.w + '" height="' + r.h + '" rx="8" fill="' + c.fill + '" stroke="' + c.stroke + '" stroke-opacity="0.6"/>';
+          h += '<rect x="' + n111(r.x) + '" y="' + n111(r.y) + '" width="' + r.w + '" height="' + r.h + '" rx="' + (d.kind === "group" ? 8 : 6) + '" fill="' + c.fill + '" stroke="' + (ring || c.stroke) + '" stroke-width="' + (ring ? 2.4 : 1.3) + '"/>';
+          var lbl = d.label, maxW = d.w - 14, fs = vert ? Math.max(9, Math.min(12, maxW / (lbl.length * 0.56))) : 11;
+          var lines = wrap(lbl, fs, maxW, vert ? 1 : 2);
+          var ty = d.cy - (lines.length - 1) * (fs + 1) / 2 + fs * 0.36 - (d.chips.length ? 6 : 0) - (d.kind === "group" ? 3 : 0);
+          lines.forEach(function(ln, i) {
+            h += '<text x="' + n111(d.cx) + '" y="' + n111(ty + i * (fs + 1)) + '" text-anchor="middle" font-family="' + SANS + '" font-size="' + fs + '" font-weight="600" fill="' + c.ink + '">' + esc15(ln) + "</text>";
+          });
+          if (d.chips.length) h += '<text x="' + n111(d.cx) + '" y="' + n111(ty + (lines.length - 1) * (fs + 1) + 13) + '" text-anchor="middle" font-family="' + SANS + '" font-size="9.5" fill="' + c.sub + '">' + esc15(d.chips.map(function(x) {
+            return x.label;
+          }).join(" · ")) + "</text>";
+          if (d.kind === "group") h += '<text x="' + n111(d.cx) + '" y="' + n111(r.y + r.h - 6) + '" text-anchor="middle" font-family="' + MONO + '" font-size="8.5" fill="' + c.sub + '">' + esc15(d.members.length + " layers" + (d.group.repeat > 1 ? " · " + d.group.repeat + "×" : "") + " · open ▸") + "</text>";
+        }
+        if (done) h += '<text x="' + n111(r.x + r.w - 3) + '" y="' + n111(r.y + 10) + '" text-anchor="end" font-family="' + SANS + '" font-size="11" font-weight="700" fill="' + th.grad + '">∇</text>';
+        h += "</g>";
+        parts.push(h);
+        grow(r.x, r.y, r.x + r.w + (d.kind === "group" ? 4 : 0), r.y + r.h + (d.kind === "group" ? 4 : 0));
+      });
+      M.cols.forEach(function(c, i) {
+        if (!c.name) return;
+        var mine = G2.nodes.filter(function(d) {
+          return d.col === i;
+        });
+        if (!mine.length) return;
+        var x0 = Math.min.apply(null, mine.map(function(d) {
+          return d.cx - d.w / 2;
+        })), y0 = Math.min.apply(null, mine.map(function(d) {
+          return d.cy - d.h / 2;
+        }));
+        over.push('<text x="' + n111(x0) + '" y="' + n111(b.y0 - 8) + '" font-family="' + SANS + '" font-size="12" font-weight="700" fill="' + th.muted + '">' + esc15(c.name) + "</text>");
+        grow(x0, b.y0 - 22, x0 + 10, y0);
+      });
+      return finish(parts.concat(over).join(""), b, th);
+    }
+    function wrap(text, fs, maxW, maxLines) {
+      var cw = fs * 0.56, words = String(text).split(" "), lines = [], cur = "";
+      words.forEach(function(w) {
+        var t = cur ? cur + " " + w : w;
+        if (t.length * cw > maxW && cur) {
+          lines.push(cur);
+          cur = w;
+        } else cur = t;
+      });
+      if (cur) lines.push(cur);
+      if (lines.length > maxLines) {
+        lines = lines.slice(0, maxLines);
+        lines[maxLines - 1] = lines[maxLines - 1].replace(/.{0,2}$/, "…");
+      }
+      return lines;
+    }
+    function finish(body, b, th, pad2) {
+      pad2 = pad2 == null ? 16 : pad2;
+      if (!isFinite(b.x0)) {
+        b = { x0: 0, y0: 0, x1: 200, y1: 60 };
+      }
+      var x = b.x0 - pad2, y = b.y0 - pad2, w = b.x1 - b.x0 + 2 * pad2, h = b.y1 - b.y0 + 2 * pad2;
+      var defs = "<defs>" + ["", "-h", "-g"].map(function(s, i) {
+        return '<marker id="nn-arrow' + s + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="' + [th.edge, th.accent, th.grad][i] + '"/></marker>';
+      }).join("") + "</defs>";
+      return { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + [x, y, w, h].map(n111).join(" ") + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Network diagram">' + defs + body + "</svg>", w, h };
+    }
+    function tdims(s) {
+      var lg = function(v) {
+        return Math.log2(Math.max(1, v));
+      };
+      if (!s) return { t: 6, h: 30, w: 6 };
+      if (s.t === "img") return { t: 3 + 2.8 * lg(s.d[0]), h: 12 + 9.5 * lg(s.d[1]), w: 12 + 9.5 * lg(s.d[2]) };
+      if (s.t === "vec") return { t: 8, h: 12 + 8.5 * lg(s.d[0]), w: 8 };
+      if (s.t === "seq") return { t: 3 + 2.8 * lg(s.d[1]), h: 12 + 7 * lg(s.d[0]), w: 12 };
+      return { t: 6, h: 12 + 7 * lg(s.d[0]), w: 6 };
+    }
+    function drawTensors(M, G2, o) {
+      var dark = o.dark, th = theme(dark), parts = [], over = [], b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+      var grow = function(x0, y0, x1, y1) {
+        b.x0 = Math.min(b.x0, x0);
+        b.y0 = Math.min(b.y0, y0);
+        b.x1 = Math.max(b.x1, x1);
+        b.y1 = Math.max(b.y1, y1);
+      };
+      var st = o.state || {}, vis = function(d) {
+        return st.mode !== "build" || d.order < st.k;
+      };
+      var bandY = 0, pos = {};
+      M.cols.forEach(function(c, ci) {
+        var mine = G2.nodes.filter(function(d) {
+          return d.col === ci;
+        });
+        if (!mine.length) return;
+        var maxH = Math.max.apply(null, mine.map(function(d) {
+          var q = tdims(d.out);
+          return q.h + q.w * 0.42;
+        }));
+        var y0 = bandY + 60 + maxH / 2, x = 0;
+        if (c.name) over.push('<text x="0" y="' + n111(bandY + 14) + '" font-family="' + SANS + '" font-size="12" font-weight="700" fill="' + th.muted + '">' + esc15(c.name) + "</text>");
+        mine.forEach(function(d) {
+          var q = tdims(d.out), dx = q.w * 0.55, dy = -q.w * 0.42;
+          pos[d.key] = { x, y: y0, q, dx, dy };
+          x += q.t + dx + (d.kind === "layer" && (d.node.type === "flatten" || d.node.minor) ? 26 : 34);
+        });
+        mine.forEach(function(d) {
+          if (!vis(d)) return;
+          var p = pos[d.key], q = p.q, c2 = famColor(d.fam, dark), top = p.y - q.h / 2, cur = st.mode === "forward" && d.order === st.k - 1 || st.mode === "backward" && d.order === G2.nodes.length - st.k;
+          var later = st.mode === "forward" && d.order > st.k - 1;
+          var ring = cur ? st.mode === "backward" ? th.grad : th.accent : d.err ? th.err : c2.stroke, sw = cur ? 2.2 : 1;
+          var face = function(pts, fill) {
+            return '<path d="M' + pts.map(function(pt) {
+              return n111(pt[0]) + " " + n111(pt[1]);
+            }).join("L") + 'Z" fill="' + fill + '" stroke="' + ring + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+          };
+          var h = '<g class="nn-node" data-key="' + d.key + '"' + (later ? ' opacity="0.38"' : "") + ">";
+          h += face([[p.x, top], [p.x + p.dx, top + p.dy], [p.x + q.t + p.dx, top + p.dy], [p.x + q.t, top]], c2.fill);
+          h += face([[p.x + q.t, top], [p.x + q.t + p.dx, top + p.dy], [p.x + q.t + p.dx, top + q.h + p.dy], [p.x + q.t, top + q.h]], c2.fill);
+          h += '<path d="M' + n111(p.x + q.t) + " " + n111(top) + "l" + n111(p.dx) + " " + n111(p.dy) + "v" + n111(q.h) + "l" + n111(-p.dx) + " " + n111(-p.dy) + 'Z" fill="#000" fill-opacity="' + (dark ? 0.25 : 0.12) + '"/>';
+          h += face([[p.x, top], [p.x + q.t, top], [p.x + q.t, top + q.h], [p.x, top + q.h]], c2.fill);
+          h += '<path d="M' + n111(p.x) + " " + n111(top) + "l" + n111(p.dx) + " " + n111(p.dy) + "h" + n111(q.t) + "l" + n111(-p.dx) + " " + n111(-p.dy) + 'Z" fill="#fff" fill-opacity="' + (dark ? 0.08 : 0.35) + '"/>';
+          h += "</g>";
+          parts.push(h);
+          var name50 = d.kind === "group" ? d.label + (d.group.repeat > 1 ? " ×" + d.group.repeat : "") : d.label;
+          var lx = p.x + q.t / 2 + p.dx / 2, ly = top + p.dy - 7;
+          over.push('<text transform="translate(' + n111(lx) + " " + n111(ly) + ') rotate(-38)" font-family="' + SANS + '" font-size="10" font-weight="600" fill="' + th.ink + '"' + (later ? ' opacity="0.38"' : "") + ">" + esc15(name50.length > 26 ? name50.slice(0, 25) + "…" : name50) + "</text>");
+          var sl = fmt(d.out);
+          over.push('<text x="' + n111(p.x + q.t / 2) + '" y="' + n111(top + q.h + 13) + '" text-anchor="middle" font-family="' + MONO + '" font-size="8.5" fill="' + th.muted + '"' + (later ? ' opacity="0.38"' : "") + ">" + esc15(sl).replace(/×/g, '×<tspan font-size="0"> </tspan>') + "</text>");
+          grow(p.x - 4, top + p.dy - 7 - name50.length * 3.6, p.x + q.t + p.dx + name50.length * 4.6, top + q.h + 18);
+          var src = d.ins.filter(function(e) {
+            return e.primary;
+          })[0];
+          if (d.kind === "layer" && (d.node.type === "conv" || d.node.type === "convt" || d.node.type === "patch") && src && pos[src.a.key] && vis(src.a)) {
+            var ps = pos[src.a.key], k = Math.min(ps.q.h * 0.3, 14), sx = ps.x + ps.q.t + ps.dx * 0.5, sy = ps.y + ps.dy * 0.5 - k / 2;
+            var tx = p.x + 1, ty = p.y;
+            parts.push('<path d="M' + n111(sx) + " " + n111(sy) + "h" + n111(k * 0.7) + "v" + n111(k) + "h" + n111(-k * 0.7) + 'Z" fill="' + th.accent + '" fill-opacity="0.25" stroke="' + th.accent + '" stroke-width="0.8"/><path d="M' + n111(sx + k * 0.7) + " " + n111(sy) + "L" + n111(tx) + " " + n111(ty) + "M" + n111(sx + k * 0.7) + " " + n111(sy + k) + "L" + n111(tx) + " " + n111(ty) + '" stroke="' + th.accent + '" stroke-width="0.8" stroke-opacity="0.7"/>');
+          }
+        });
+        G2.edges.forEach(function(e) {
+          if (e.primary && e.a.col === e.b.col) return;
+          if (!pos[e.a.key] || !pos[e.b.key] || !vis(e.a) || !vis(e.b) || e.b.col !== ci) return;
+          var pa = pos[e.a.key], pb = pos[e.b.key], xa = pa.x + pa.q.t / 2, xb = pb.x + pb.q.t / 2;
+          var ya = pa.y - pa.q.h / 2 + pa.dy, yb = pb.y - pb.q.h / 2 + pb.dy, lift = Math.min(70, 26 + Math.abs(xb - xa) * 0.08);
+          var yTop = Math.min(ya, yb) - lift;
+          if (e.a.col !== e.b.col) {
+            ya = pa.y + pa.q.h / 2 + 4;
+            yTop = (ya + yb) / 2;
+          }
+          parts.push('<path d="M' + n111(xa) + " " + n111(ya) + "C" + n111(xa) + " " + n111(yTop) + " " + n111(xb) + " " + n111(yTop) + " " + n111(xb) + " " + n111(yb - 2) + '" fill="none" stroke="' + th.edge + '" stroke-dasharray="4 3" stroke-width="1.1" marker-end="url(#nn-arrow)"/>');
+          grow(Math.min(xa, xb), yTop, Math.max(xa, xb), yTop);
+        });
+        bandY = y0 + maxH / 2 + 40;
+      });
+      return finish(parts.concat(over).join(""), b, th, 18);
+    }
+    function neuronLayers(M, G2) {
+      var layers = [];
+      for (var i = 0; i < G2.nodes.length; i++) {
+        var d = G2.nodes[i];
+        if (d.kind !== "layer" || d.col !== 0 || !d.out || d.out.t !== "vec") return null;
+        if (i === 0 ? d.node.type !== "input" : d.node.type !== "linear") return null;
+        layers.push({ d, n: d.out.d[0], acts: d.chips.map(function(c) {
+          return c.label;
+        }) });
+      }
+      return layers.length >= 2 ? layers : null;
+    }
+    function drawNeurons(M, G2, o) {
+      var th = theme(o.dark), layers = neuronLayers(M, G2), st = o.state || {};
+      if (!layers) return null;
+      var R2 = 9, parts = [], over = [], cols = [], b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+      var tallest = Math.max.apply(null, layers.map(function(L2) {
+        return L2.n <= 9 ? L2.n : 9;
+      }));
+      var gap = o.aspect > 3 ? 21 : 28;
+      var X = o.aspect && layers.length > 1 ? Math.max(90, Math.min(520, (o.aspect * ((tallest - 1) * gap + 2 * R2 + 68) - 116) / (layers.length - 1))) : 150;
+      var grow = function(x0, y0, x1, y1) {
+        b.x0 = Math.min(b.x0, x0);
+        b.y0 = Math.min(b.y0, y0);
+        b.x1 = Math.max(b.x1, x1);
+        b.y1 = Math.max(b.y1, y1);
+      };
+      layers.forEach(function(L2, li) {
+        var show = L2.n <= 9 ? L2.n : 8, ys = [], top = -((show - 1) * gap + (L2.n > 9 ? gap : 0)) / 2;
+        for (var i = 0; i < show; i++) ys.push(top + (i + (L2.n > 9 && i >= 4 ? 1 : 0)) * gap);
+        cols.push({ x: li * X, ys, more: L2.n > 9 ? top + 4 * gap : null });
+      });
+      var vis = function(li) {
+        return st.mode !== "build" || li < st.k;
+      };
+      cols.forEach(function(c, li) {
+        if (!li || !vis(li)) return;
+        var p = cols[li - 1], hot = st.mode === "forward" && li === st.k - 1 || st.mode === "backward" && li === layers.length - st.k + 1;
+        var col = hot ? st.mode === "backward" ? th.grad : th.accent : th.edge;
+        p.ys.forEach(function(ya) {
+          c.ys.forEach(function(yb) {
+            parts.push('<line x1="' + (p.x + R2) + '" y1="' + n111(ya) + '" x2="' + (c.x - R2) + '" y2="' + n111(yb) + '" stroke="' + col + '" stroke-opacity="' + (hot ? 0.55 : 0.22) + '" stroke-width="0.8"/>');
+          });
+        });
+      });
+      cols.forEach(function(c, li) {
+        if (!vis(li)) return;
+        var L2 = layers[li], cc = famColor(li === 0 ? "io" : "linear", o.dark), cur = st.mode === "forward" && li === st.k - 1 || st.mode === "backward" && li === layers.length - st.k;
+        var h = '<g class="nn-node" data-key="' + L2.d.key + '"' + (st.mode === "forward" && li > st.k - 1 ? ' opacity="0.38"' : "") + ">";
+        c.ys.forEach(function(y) {
+          h += '<circle cx="' + c.x + '" cy="' + n111(y) + '" r="' + R2 + '" fill="' + cc.fill + '" stroke="' + (cur ? st.mode === "backward" ? th.grad : th.accent : cc.stroke) + '" stroke-width="' + (cur ? 2.2 : 1.3) + '"/>';
+          grow(c.x - R2, y - R2, c.x + R2, y + R2);
+        });
+        if (c.more != null) h += '<text x="' + c.x + '" y="' + n111(c.more + 5) + '" text-anchor="middle" font-family="' + SANS + '" font-size="14" fill="' + th.muted + '">⋮</text>';
+        h += "</g>";
+        parts.push(h);
+        var yb = Math.max.apply(null, c.ys) + R2 + 18;
+        over.push('<text x="' + c.x + '" y="' + n111(yb) + '" text-anchor="middle" font-family="' + MONO + '" font-size="11" font-weight="600" fill="' + th.ink + '">' + num10(L2.n) + "</text>");
+        over.push('<text x="' + c.x + '" y="' + n111(yb + 14) + '" text-anchor="middle" font-family="' + SANS + '" font-size="10" fill="' + th.muted + '">' + esc15(li === 0 ? L2.d.node.a.label || "Input" : L2.acts.length ? L2.acts.join(", ") : "Linear") + "</text>");
+        grow(c.x - 40, yb - 12, c.x + 40, yb + 18);
+      });
+      return finish(parts.concat(over).join(""), b, th, 18);
+    }
+    function drawTable(M, G2, o) {
+      var th = theme(o.dark), rows = [], closed = o.closed || {};
+      M.nodes.forEach(function(n) {
+        var gc = null;
+        for (var i = 0; i < n.groups.length; i++) if (closed[n.groups[i]]) {
+          gc = n.groups[i];
+          break;
+        }
+        if (gc != null) {
+          if (!rows.some(function(r) {
+            return r.g === gc;
+          })) {
+            var g = M.groups[gc];
+            rows.push({ g: gc, key: "g" + gc, depth: n.groups.indexOf(gc), name: g.name + (g.repeat > 1 ? " ×" + g.repeat : "") + " ▸", shape: g.out, params: g.params * g.repeat });
+          }
+          return;
+        }
+        n.groups.forEach(function(gid, di) {
+          if (!rows.some(function(r) {
+            return r.head === gid;
+          })) {
+            var g2 = M.groups[gid];
+            rows.push({ head: gid, key: "g" + gid, depth: di, name: g2.name + (g2.repeat > 1 ? " ×" + g2.repeat : "") + " ▾", params: g2.params * g2.repeat, shape: null });
+          }
+        });
+        var dn = G2.map[n.id];
+        rows.push({ key: dn ? dn.key : "n" + n.id, depth: n.groups.length, name: n.label, shape: n.out, params: n.params * M.mult(n), err: !!n.err });
+      });
+      var longest = Math.max.apply(null, [5].concat(rows.map(function(r) {
+        return r.depth * 14 + r.name.length * 6.6;
+      })));
+      var RH = 19, W1 = Math.max(110, Math.min(300, Math.ceil(longest + 24))), W22 = 130, W3 = 110, y = 0, h = "";
+      h += '<text x="0" y="14" font-family="' + SANS + '" font-size="11" font-weight="700" fill="' + th.muted + '" letter-spacing="0.5">LAYER</text><text x="' + W1 + '" y="14" font-family="' + SANS + '" font-size="11" font-weight="700" fill="' + th.muted + '">OUTPUT</text><text x="' + (W1 + W22 + W3) + '" y="14" text-anchor="end" font-family="' + SANS + '" font-size="11" font-weight="700" fill="' + th.muted + '">PARAMETERS</text>';
+      y = 22;
+      h += '<line x1="0" x2="' + (W1 + W22 + W3) + '" y1="' + y + '" y2="' + y + '" stroke="' + th.faint + '"/>';
+      rows.forEach(function(r, i) {
+        var yy = y + 15 + i * RH, ink2 = r.err ? th.err : r.head != null ? th.muted : th.ink;
+        h += '<g class="nn-node" data-key="' + r.key + '"' + (r.g != null || r.head != null ? ' data-group="' + (r.g != null ? r.g : r.head) + '"' : "") + '><rect x="-4" y="' + (yy - 14) + '" width="' + (W1 + W22 + W3 + 8) + '" height="' + RH + '" fill="' + th.ink + '" fill-opacity="' + (i % 2 ? 0.035 : 0) + '"/>';
+        h += '<text x="' + r.depth * 14 + '" y="' + yy + '" font-family="' + SANS + '" font-size="11.5"' + (r.head != null || r.g != null ? ' font-weight="600"' : "") + ' fill="' + ink2 + '">' + esc15(r.name) + "</text>";
+        if (r.shape) h += '<text x="' + W1 + '" y="' + yy + '" font-family="' + MONO + '" font-size="10.5" fill="' + th.muted + '">' + esc15(fmt(r.shape)) + "</text>";
+        h += '<text x="' + (W1 + W22 + W3) + '" y="' + yy + '" text-anchor="end" font-family="' + MONO + '" font-size="10.5" fill="' + (r.params ? th.ink : th.faint) + '">' + (r.params ? num10(r.params) : "—") + "</text></g>";
+      });
+      var yEnd = y + rows.length * RH + 6;
+      h += '<line x1="0" x2="' + (W1 + W22 + W3) + '" y1="' + yEnd + '" y2="' + yEnd + '" stroke="' + th.faint + '"/>';
+      h += '<text x="0" y="' + (yEnd + 17) + '" font-family="' + SANS + '" font-size="12" font-weight="700" fill="' + th.ink + '">Total</text><text x="' + (W1 + W22 + W3) + '" y="' + (yEnd + 17) + '" text-anchor="end" font-family="' + MONO + '" font-size="11" font-weight="700" fill="' + th.ink + '">' + num10(M.total) + "</text>";
+      return finish(h, { x0: -4, y0: 0, x1: W1 + W22 + W3 + 4, y1: yEnd + 24 }, th, 14);
+    }
+    function pytorch(M, className) {
+      var lines = [], init = [], fwd = [], counters = {}, used = {}, classes = [];
+      var refd = {}, inner = {}, repeated = {};
+      M.groups.forEach(function(g2) {
+        if (g2.repeat > 1 && g2.parent == null && g2.members.length) g2.members.forEach(function(x) {
+          repeated[x.id] = g2;
+        });
+      });
+      M.nodes.forEach(function(n3) {
+        var used2 = n3.refs.slice();
+        if (n3.branch && n3.inputs.length) used2.push(n3.inputs[0]);
+        var g2 = repeated[n3.id];
+        used2.forEach(function(r) {
+          if (!g2) refd[r] = true;
+          else if (repeated[r] === g2 || r === g2.members[0].inputs[0]) inner[r] = true;
+          else refd[r] = true;
+        });
+      });
+      var names = {};
+      var vname = function(id) {
+        return names[id] || "x";
+      };
+      function attr(base4) {
+        counters[base4] = (counters[base4] || 0) + 1;
+        return base4 + counters[base4];
+      }
+      function emitLayer(n3, I2, F4, scope) {
+        var a = n3.a, s = n3.inShape, d = n3.out, ind = "        ", x = "x", m;
+        var at2 = function(base4, ctor) {
+          var nm = attr(base4);
+          I2.push(ind + "self." + nm + " = " + ctor);
+          return "self." + nm;
+        };
+        var ref = n3.refs.length ? refName(n3.refs[0], scope) : null;
+        switch (n3.type) {
+          case "input":
+            return;
+          case "linear":
+            m = at2("fc", "nn.Linear(" + feat(s) + ", " + a.n[0] + (a.flags.nobias ? ", bias=False" : "") + ")");
+            F4.push(ind + "x = " + m + "(x)");
+            break;
+          case "conv": {
+            var k = a.k || 3, p = pad(a, k), opts = ["kernel_size=" + k];
+            if ((a.s || 1) > 1) opts.push("stride=" + a.s);
+            if (p) opts.push("padding=" + p);
+            if ((a.d || 1) > 1) opts.push("dilation=" + a.d);
+            if ((a.g || 1) > 1) opts.push("groups=" + a.g);
+            if (a.flags.nobias) opts.push("bias=False");
+            m = at2("conv", "nn.Conv2d(" + s.d[0] + ", " + a.n[0] + ", " + opts.join(", ") + ")");
+            F4.push(ind + "x = " + m + "(x)");
+            break;
+          }
+          case "convt":
+            m = at2("up", "nn.ConvTranspose2d(" + s.d[0] + ", " + a.n[0] + ", kernel_size=" + (a.k || 2) + ", stride=" + (a.s || 2) + (a.p ? ", padding=" + a.p : "") + ")");
+            F4.push(ind + "x = " + m + "(x)");
+            break;
+          case "maxpool":
+          case "avgpool": {
+            var kp = kk(a, 0, 2), o2 = [String(kp)];
+            if (a.s && a.s !== kp) o2.push("stride=" + a.s);
+            if (a.p) o2.push("padding=" + a.p);
+            m = at2("pool", "nn." + (n3.type === "maxpool" ? "MaxPool2d" : "AvgPool2d") + "(" + o2.join(", ") + ")");
+            F4.push(ind + "x = " + m + "(x)");
+            break;
+          }
+          case "gap":
+            F4.push(ind + "x = x.mean((2, 3))");
+            break;
+          case "upsample":
+            F4.push(ind + "x = F.interpolate(x, scale_factor=" + kk(a, 0, 2) + ")");
+            break;
+          case "flatten":
+            F4.push(ind + "x = x.flatten(1)");
+            break;
+          case "bn":
+            m = at2("bn", "nn.BatchNorm" + (s.t === "img" ? "2d" : "1d") + "(" + feat(s) + ")");
+            F4.push(ind + "x = " + m + "(x)");
+            break;
+          case "ln":
+            m = at2("norm", "nn.LayerNorm(" + feat(s) + ")");
+            F4.push(ind + "x = " + m + "(x)");
+            break;
+          case "gn":
+            m = at2("norm", "nn.GroupNorm(" + kk(a, 0, 32) + ", " + s.d[0] + ")");
+            F4.push(ind + "x = " + m + "(x)");
+            break;
+          case "dropout":
+            m = at2("drop", "nn.Dropout(" + kk(a, 0, 0.5) + ")");
+            F4.push(ind + "x = " + m + "(x)");
+            break;
+          case "relu":
+            F4.push(ind + "x = F.relu(x)");
+            break;
+          case "gelu":
+            F4.push(ind + "x = F.gelu(x)");
+            break;
+          case "silu":
+            F4.push(ind + "x = F.silu(x)");
+            break;
+          case "sigmoid":
+            F4.push(ind + "x = torch.sigmoid(x)");
+            break;
+          case "tanh":
+            F4.push(ind + "x = torch.tanh(x)");
+            break;
+          case "leakyrelu":
+            F4.push(ind + "x = F.leaky_relu(x, 0.01)");
+            break;
+          case "softmax":
+            F4.push(ind + "x = x.softmax(-1)");
+            break;
+          case "add":
+            F4.push(ind + "x = x + " + ref);
+            break;
+          case "concat":
+            F4.push(ind + "x = torch.cat([x, " + ref + "], " + (s.t === "img" ? 1 : -1) + ")");
+            break;
+          case "addnorm":
+            m = at2("norm", "nn.LayerNorm(" + feat(s) + ")");
+            F4.push(ind + "x = " + m + "(x + " + ref + ")");
+            break;
+          case "embed":
+            m = at2("embed", "nn.Embedding(" + a.n[0] + ", " + a.n[1] + ")");
+            F4.push(ind + "x = " + m + "(x)");
+            break;
+          case "pos":
+            if (a.flags.learned) {
+              m = attr("pos");
+              I2.push(ind + "self." + m + " = nn.Parameter(torch.zeros(1, " + s.d[0] + ", " + s.d[1] + "))");
+              F4.push(ind + "x = x + self." + m);
+            } else {
+              m = attr("pe");
+              I2.push(ind + "self.register_buffer('" + m + "', sinusoidal(" + s.d[0] + ", " + s.d[1] + "))");
+              F4.push(ind + "x = x + self." + m + "[:x.size(1)]");
+              used.sin = true;
+            }
+            break;
+          case "attn":
+            m = at2("attn", "nn.MultiheadAttention(" + s.d[1] + ", " + (a.h || kk(a, 0, 8)) + ", batch_first=True)");
+            F4.push(ind + "x, _ = " + m + "(x, x, x" + (a.flags.masked ? ", attn_mask=causal(x.size(1)), is_causal=True" : "") + ")");
+            if (a.flags.masked) used.causal = true;
+            break;
+          case "crossattn":
+            m = at2("attn", "nn.MultiheadAttention(" + s.d[1] + ", " + (a.h || kk(a, 0, 8)) + ", batch_first=True)");
+            F4.push(ind + "x, _ = " + m + "(x, " + ref + ", " + ref + ")");
+            break;
+          case "ffn":
+            m = at2("ffn", "nn.Sequential(nn.Linear(" + s.d[1] + ", " + a.n[0] + "), nn." + (a.flags.gelu ? "GELU" : "ReLU") + "(), nn.Linear(" + a.n[0] + ", " + s.d[1] + "))");
+            F4.push(ind + "x = " + m + "(x)");
+            break;
+          case "patch": {
+            var P2 = kk(a, 0, 16);
+            m = at2("patch", "nn.Conv2d(" + s.d[0] + ", " + a.n[1] + ", kernel_size=" + P2 + ", stride=" + P2 + ")");
+            F4.push(ind + "x = " + m + "(x).flatten(2).transpose(1, 2)");
+            break;
+          }
+          case "cls":
+            m = attr("cls");
+            I2.push(ind + "self." + m + " = nn.Parameter(torch.zeros(1, 1, " + s.d[1] + "))");
+            F4.push(ind + "x = torch.cat([self." + m + ".expand(len(x), -1, -1), x], 1)");
+            break;
+          case "takecls":
+            F4.push(ind + "x = x[:, 0]");
+            break;
+          case "meanpool":
+            F4.push(ind + "x = x.mean(1)");
+            break;
+          case "lstm":
+          case "gru": {
+            var o3 = [s.d[1], a.n[0]], bi = a.flags.bi;
+            if ((a.layers || 1) > 1) o3.push("num_layers=" + a.layers);
+            if (bi) o3.push("bidirectional=True");
+            o3.push("batch_first=True");
+            m = at2(n3.type, "nn." + n3.type.toUpperCase() + "(" + o3.join(", ") + ")");
+            if (a.flags.last) {
+              F4.push(ind + "x, " + (n3.type === "lstm" ? "(h, _)" : "h") + " = " + m + "(x)");
+              F4.push(ind + "x = " + (bi ? "torch.cat([h[-2], h[-1]], 1)" : "h[-1]"));
+            } else F4.push(ind + "x, _ = " + m + "(x)");
+            break;
+          }
+        }
+      }
+      function pyVar(name50) {
+        return name50 === "x" ? "skip" : /^(in|is|if|or|and|not|for|def|class|return|lambda|self|F|nn|torch|layer|math)$/.test(name50) ? name50 + "_" : name50;
+      }
+      function refName(id, scope) {
+        return scope && scope.args[id] ? scope.args[id] : names[id] || "x";
+      }
+      var nameOf = {};
+      M.nodes.forEach(function(n3) {
+        if (n3.a.name) nameOf[n3.id] = n3.a.name;
+      });
+      (M.aliases || []).forEach(function(al) {
+        if (!nameOf[al.id]) nameOf[al.id] = al.name;
+      });
+      M.nodes.forEach(function(n3) {
+        if (refd[n3.id] || inner[n3.id]) n3.pyName = pyVar(nameOf[n3.id] || "t" + n3.id);
+      });
+      var inputs = M.nodes.filter(function(n3) {
+        return n3.type === "input";
+      });
+      var argNames = inputs.map(function(n3, i2) {
+        var w = i2 && n3.a.label ? (n3.a.label.toLowerCase().match(/[a-z][a-z0-9]*/) || [])[0] : null;
+        return i2 === 0 ? "x" : pyVar(w || "x" + (i2 + 1));
+      });
+      var I = [], F3 = [], done = {};
+      var groupStart = {};
+      M.groups.forEach(function(g2) {
+        if (g2.members.length) groupStart[g2.members[0].id] = g2;
+      });
+      var i = 0;
+      while (i < M.nodes.length) {
+        var n = M.nodes[i];
+        if (n.type === "input") {
+          var ai = inputs.indexOf(n);
+          if (ai > 0) F3.push("        x = " + argNames[ai]);
+          if (refd[n.id]) {
+            names[n.id] = n.pyName;
+            F3.push("        " + n.pyName + " = x");
+          }
+          i++;
+          continue;
+        }
+        var g = n.groups.length ? M.groups[n.groups[0]] : null;
+        if (g && g.repeat > 1 && g.members[0] === n) {
+          var cls = g.name.replace(/[^A-Za-z0-9]+/g, " ").trim().split(" ").map(function(w) {
+            return w.charAt(0).toUpperCase() + w.slice(1);
+          }).join("").replace(/^(\d)/, "B$1") || "Block";
+          var outer = {}, memIds = {}, firstIn = n.inputs[0];
+          g.members.forEach(function(x) {
+            memIds[x.id] = 1;
+          });
+          g.members.forEach(function(x) {
+            x.inputs.forEach(function(r) {
+              if (!memIds[r] && r !== firstIn) outer[r] = names[r] || "x";
+            });
+          });
+          var outerIds = Object.keys(outer).map(Number), args = {};
+          outerIds.forEach(function(r) {
+            args[r] = pyVar(nameOf[r] || "t" + r);
+          });
+          var CI = [], CF = [], saved = counters;
+          counters = {};
+          var savedNames = names;
+          names = Object.create(savedNames);
+          if (inner[firstIn]) {
+            names[firstIn] = pyVar(nameOf[firstIn] || "t" + firstIn);
+            CF.push("        " + names[firstIn] + " = x");
+          }
+          g.members.forEach(function(x, xi) {
+            if (x.branch && x.inputs.length) CF.push("        x = " + refName(x.inputs[0], { args }));
+            emitLayer(x, CI, CF, { args });
+            if (inner[x.id] && xi < g.members.length - 1) {
+              names[x.id] = x.pyName;
+              CF.push("        " + x.pyName + " = x");
+            }
+          });
+          counters = saved;
+          names = savedNames;
+          classes.push("class " + cls + "(nn.Module):\n    def __init__(self):\n        super().__init__()\n" + CI.join("\n") + "\n\n    def forward(self, x" + outerIds.map(function(r) {
+            return ", " + args[r];
+          }).join("") + "):\n" + CF.join("\n") + "\n        return x\n");
+          var snake = cls.replace(/([a-z])([A-Z])/g, "$1_$2").toLowerCase().replace(/^_/, ""), lname = counters[snake] ? attr(snake) : (counters[snake] = 1, snake);
+          I.push("        self." + lname + " = nn.ModuleList([" + cls + "() for _ in range(" + g.repeat + ")])");
+          F3.push("        for layer in self." + lname + ":");
+          F3.push("            x = layer(x" + outerIds.map(function(r) {
+            return ", " + (names[r] || "x");
+          }).join("") + ")");
+          var last = g.members[g.members.length - 1];
+          if (refd[last.id]) {
+            names[last.id] = last.pyName;
+            F3.push("        " + last.pyName + " = x");
+          }
+          i += g.members.length;
+          continue;
+        }
+        if (g && g.members[0] === n) F3.push("        # " + g.name);
+        if (n.branch && n.inputs.length) F3.push("        x = " + (names[n.inputs[0]] || "x"));
+        emitLayer(n, I, F3, null);
+        if (refd[n.id]) {
+          names[n.id] = n.pyName;
+          F3.push("        " + n.pyName + " = x");
+        }
+        i++;
+      }
+      var helpers = [];
+      if (used.sin) helpers.push("def sinusoidal(length, dim):\n    pos = torch.arange(length).unsqueeze(1)\n    freq = torch.exp(torch.arange(0, dim, 2) * (-math.log(10000.0) / dim))\n    pe = torch.zeros(length, dim)\n    pe[:, 0::2], pe[:, 1::2] = torch.sin(pos * freq), torch.cos(pos * freq)\n    return pe\n");
+      if (used.causal) helpers.push("def causal(n):\n    return torch.triu(torch.ones(n, n, dtype=torch.bool), 1)\n");
+      var head = "import " + (used.sin ? "math\n\nimport " : "") + "torch\nfrom torch import nn\nimport torch.nn.functional as F\n\n";
+      var main = "class " + (className || "Net") + "(nn.Module):\n    def __init__(self):\n        super().__init__()\n" + (I.length ? I.join("\n") : "        pass") + "\n\n    def forward(self, " + argNames.join(", ") + "):\n" + F3.join("\n") + "\n        return x\n";
+      return head + helpers.concat(classes).map(function(s) {
+        return s + "\n";
+      }).join("") + main;
+    }
+    return { parse: parse51, graph, drawBlocks, drawTensors, drawNeurons, drawTable, neuronLayers, pytorch, fmt, num: num10, compact, FAM, LAYERS: L, famColor };
+  }();
+  var TEMPLATES = [
+    { key: "mlp", name: "MLP for MNIST", view: "neurons", dir: "right", cls: "MLP", text: `# A fully connected network for handwritten digits
+  784 -> 128 relu -> 64 relu -> 10 softmax` },
+    { key: "lenet", name: "LeNet-5", view: "tensors", dir: "right", cls: "LeNet5", text: `# LeNet-5 (LeCun et al., 1998), with ReLU and max pooling
+  input 1x32x32 "Digit"
+  conv 6 k5
+  relu
+  maxpool 2
+  conv 16 k5
+  relu
+  maxpool 2
+  flatten
+  linear 120
+  relu
+  linear 84
+  relu
+  linear 10 "Classes"` },
+    { key: "resnet", name: "ResNet-18", view: "blocks", dir: "right", cls: "ResNet18", text: `# ResNet-18 (He et al., 2016). Open a block to see inside it.
+  input 3x224x224 "Image"
+  block "Stem"
+    conv 64 k7 s2 p3 nobias
+    bn
+    relu
+    maxpool 3 s2 p1
+  end
+  block "Residual block, 64" x2 collapsed
+    @x
+    conv 64 k3 p1 nobias, bn, relu
+    conv 64 k3 p1 nobias, bn
+    add @x
+    relu
+  end
+  block "Downsample to 128" collapsed
+    @x
+    conv 128 k3 s2 p1 nobias, bn, relu
+    conv 128 k3 p1 nobias, bn @main
+    from @x
+    conv 128 k1 s2 nobias "Projection 1×1, 128", bn
+    add @main
+    relu
+  end
+  block "Residual block, 128" collapsed
+    @x
+    conv 128 k3 p1 nobias, bn, relu
+    conv 128 k3 p1 nobias, bn
+    add @x
+    relu
+  end
+  block "Downsample to 256" collapsed
+    @x
+    conv 256 k3 s2 p1 nobias, bn, relu
+    conv 256 k3 p1 nobias, bn @main
+    from @x
+    conv 256 k1 s2 nobias "Projection 1×1, 256", bn
+    add @main
+    relu
+  end
+  block "Residual block, 256" collapsed
+    @x
+    conv 256 k3 p1 nobias, bn, relu
+    conv 256 k3 p1 nobias, bn
+    add @x
+    relu
+  end
+  block "Downsample to 512" collapsed
+    @x
+    conv 512 k3 s2 p1 nobias, bn, relu
+    conv 512 k3 p1 nobias, bn @main
+    from @x
+    conv 512 k1 s2 nobias "Projection 1×1, 512", bn
+    add @main
+    relu
+  end
+  block "Residual block, 512" collapsed
+    @x
+    conv 512 k3 p1 nobias, bn, relu
+    conv 512 k3 p1 nobias, bn
+    add @x
+    relu
+  end
+  gap
+  linear 1000 "Classes"` },
+    { key: "unet", name: "U-Net", view: "blocks", dir: "down", cls: "UNet", text: `# U-Net (Ronneberger et al., 2015), three levels
+  input 1x128x128 "Image"
+  block "Down 1" collapsed
+    conv 32 k3 p1, relu
+    conv 32 k3 p1, relu @e1
+  end
+  maxpool 2
+  block "Down 2" collapsed
+    conv 64 k3 p1, relu
+    conv 64 k3 p1, relu @e2
+  end
+  maxpool 2
+  block "Bottleneck" collapsed
+    conv 128 k3 p1, relu
+    conv 128 k3 p1, relu
+  end
+  turn
+  block "Up 2" collapsed
+    convT 64 k2 s2
+    concat @e2
+    conv 64 k3 p1, relu
+    conv 64 k3 p1, relu
+  end
+  block "Up 1" collapsed
+    convT 32 k2 s2
+    concat @e1
+    conv 32 k3 p1, relu
+    conv 32 k3 p1, relu
+  end
+  conv 2 k1 "Mask, 2 classes"` },
+    { key: "transformer", name: "Transformer", view: "blocks", dir: "up", cls: "Transformer", text: `# The Transformer (Vaswani et al., 2017)
+  column "Encoder"
+  input 64 tokens "Inputs"
+  embed 32000 512
+  pos
+  block "Encoder layer" x6
+    @r
+    attn 8
+    addnorm @r
+    @r
+    ffn 2048
+    addnorm @r
+  end
+  @enc
+  column "Decoder"
+  input 64 tokens "Outputs, shifted right"
+  embed 32000 512
+  pos
+  block "Decoder layer" x6
+    @r
+    attn 8 masked
+    addnorm @r
+    @r
+    crossattn 8 @enc
+    addnorm @r
+    @r
+    ffn 2048
+    addnorm @r
+  end
+  linear 32000
+  softmax "Output probabilities"` },
+    { key: "vit", name: "ViT-B/16", view: "blocks", dir: "up", cls: "ViT", text: `# Vision Transformer, ViT-B/16 (Dosovitskiy et al., 2021)
+  input 3x224x224 "Image"
+  patch 16 768
+  cls
+  pos learned
+  block "Transformer encoder" x12 collapsed
+    @r
+    ln
+    attn 12
+    add @r
+    @r
+    ln
+    ffn 3072 gelu
+    add @r
+  end
+  ln
+  takecls
+  linear 1000 "Classes"` },
+    { key: "lstm", name: "LSTM classifier", view: "blocks", dir: "right", cls: "SentimentLSTM", text: `# A sentiment classifier for movie reviews
+  input 200 tokens "Review"
+  embed 20000 128
+  lstm 256 bi last
+  dropout 0.5
+  linear 2
+  softmax "Positive or negative"` }
+  ];
+  var DRILL = function() {
+    "use strict";
+    var MONO = "'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace";
+    var SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
+    var SERIF2 = "'Latin Modern Roman', 'Times New Roman', Georgia, serif";
+    function esc15(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function n111(v) {
+      return String(Math.round(v * 10) / 10);
+    }
+    function f2(v) {
+      if (!isFinite(v)) return "—";
+      var a = Math.abs(v);
+      return (v < 0 ? "−" : "") + (a >= 100 ? a.toFixed(0) : a >= 10 ? a.toFixed(1) : a.toFixed(2));
+    }
+    function theme(dark) {
+      return dark ? { ink: "#e9edf4", muted: "#9aa4b6", faint: "#6c7689", edge: "#aab4c6", accent: "#7cc4ff", grad: "#ff8a65", base: [44, 49, 64], neg: [92, 160, 255], pos: [255, 146, 84], lo: [44, 49, 64], mid: [44, 150, 190], hi: [246, 226, 120], panel: "#262b3a", line: "#3d4558" } : { ink: "#17202b", muted: "#5b6576", faint: "#8a93a3", edge: "#4a5466", accent: "#1f6fd1", grad: "#d9480f", base: [244, 246, 250], neg: [33, 102, 204], pos: [214, 84, 20], lo: [244, 246, 250], mid: [80, 160, 200], hi: [36, 52, 120], panel: "#f3f5f9", line: "#d5dae3" };
+    }
+    function mix(a, b, t) {
+      return "rgb(" + [0, 1, 2].map(function(i) {
+        return Math.round(a[i] + (b[i] - a[i]) * t);
+      }).join(",") + ")";
+    }
+    function heat(v, sc, signed, th) {
+      var t = sc > 0 ? v / sc : 0;
+      if (signed) {
+        t = Math.max(-1, Math.min(1, t));
+        return t < 0 ? mix(th.base, th.neg, -t) : mix(th.base, th.pos, t);
+      }
+      t = Math.max(0, Math.min(1, t));
+      return t < 0.5 ? mix(th.lo, th.mid, t * 2) : mix(th.mid, th.hi, (t - 0.5) * 2);
+    }
+    function hash(s) {
+      var h = 2166136261;
+      for (var i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+    function rng(seed) {
+      var a = seed >>> 0;
+      return function() {
+        a = a + 1831565813 | 0;
+        var t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    function unif(key) {
+      return rng(hash(key))();
+    }
+    function gauss2(key) {
+      var r = rng(hash(key));
+      var u = Math.max(1e-9, r()), v = r();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+    var fieldCache = {};
+    function field(seed, c, i, j, H2, W3) {
+      var k = seed + ":" + c, F3 = fieldCache[k];
+      if (!F3) {
+        var r = rng(hash(k));
+        F3 = { b: [] };
+        for (var q = 0; q < 3; q++) F3.b.push({ x: r(), y: r(), s: 0.1 + 0.22 * r(), a: (r() * 2 - 1) * 1.5 });
+        F3.f = 1 + 3 * r();
+        F3.ang = r() * Math.PI;
+        F3.ph = r() * 6.28;
+        F3.sa = (r() * 2 - 1) * 0.8;
+        fieldCache[k] = F3;
+      }
+      var x = (j + 0.5) / W3, y = (i + 0.5) / H2, v = 0;
+      F3.b.forEach(function(b) {
+        var dx = x - b.x, dy = y - b.y;
+        v += b.a * Math.exp(-(dx * dx + dy * dy) / (2 * b.s * b.s));
+      });
+      v += F3.sa * Math.sin(2 * Math.PI * F3.f * (x * Math.cos(F3.ang) + y * Math.sin(F3.ang)) + F3.ph);
+      return v;
+    }
+    var ACT = {
+      relu: { f: function(x) {
+        return Math.max(0, x);
+      }, tex: "max(0, z)" },
+      leakyrelu: { f: function(x) {
+        return x > 0 ? x : 0.01 * x;
+      }, tex: "z if z > 0, else 0.01·z" },
+      sigmoid: { f: function(x) {
+        return 1 / (1 + Math.exp(-x));
+      }, tex: "1 / (1 + e^−z)" },
+      tanh: { f: Math.tanh, tex: "tanh z" },
+      gelu: { f: function(x) {
+        return 0.5 * x * (1 + Math.tanh(0.7978845608 * (x + 0.044715 * x * x * x)));
+      }, tex: "z · Φ(z)" },
+      silu: { f: function(x) {
+        return x / (1 + Math.exp(-x));
+      }, tex: "z · σ(z)" }
+    };
+    function Values(M) {
+      var memo = /* @__PURE__ */ new Map(), smSum = /* @__PURE__ */ new Map();
+      var src = function(n, k) {
+        return M.nodes[n.inputs[k || 0]];
+      };
+      function fanIn(n) {
+        var s = n.inShape;
+        if (!s) return 0;
+        if (n.type === "linear") return s.t === "vec" ? s.d[0] : s.d[1];
+        if (n.type === "conv") return s.d[0] / (n.a.g || 1) * (n.a.k || 3) * (n.a.k || 3);
+        return 0;
+      }
+      var fmean = {};
+      function param(n, name50, idx) {
+        var g = gauss2("p" + n.id + name50 + idx.join(","));
+        if (name50 === "W" && n.type === "conv" && idx.length === 4) {
+          var mk = n.id + ":" + idx[0], mu = fmean[mk];
+          if (mu === void 0) {
+            var k = n.a.k || 3, Cg = n.inShape.d[0] / (n.a.g || 1), sum = 0;
+            for (var c = 0; c < Cg; c++) for (var u = 0; u < k; u++) for (var v = 0; v < k; v++) sum += gauss2("p" + n.id + name50 + [idx[0], c, u, v].join(","));
+            mu = fmean[mk] = sum / (Cg * k * k);
+          }
+          g -= mu;
+        }
+        if (name50 === "b" || name50 === "beta") return 0.1 * g;
+        if (name50 === "gamma") return 1 + 0.15 * g;
+        var fi = fanIn(n) || (n.inShape ? n.inShape.t === "img" ? n.inShape.d[0] : n.inShape.d[n.inShape.d.length - 1] : 16);
+        return g * 1.7 / Math.sqrt(Math.max(1, fi));
+      }
+      var exactMemo = {}, costMemo = {}, BUDGET = 4e6;
+      function own2(n) {
+        var fi = fanIn(n), s = n.out;
+        if (!s || !fi) return 0;
+        if (n.type === "linear" && fi <= (s.t === "seq" ? 64 : 512)) return s.d.reduce(function(p, q) {
+          return p * q;
+        }, 1) * fi;
+        if (n.type === "conv" && fi <= 512 && (n.a.g || 1) === 1) return s.d.reduce(function(p, q) {
+          return p * q;
+        }, 1) * fi;
+        return 0;
+      }
+      function cost(n) {
+        if (costMemo[n.id] != null) return costMemo[n.id];
+        var c = own2(n);
+        n.inputs.forEach(function(i) {
+          c += cost(M.nodes[i]);
+        });
+        return costMemo[n.id] = c;
+      }
+      function exact(n) {
+        if (exactMemo[n.id] == null) exactMemo[n.id] = own2(n) > 0 && cost(n) <= BUDGET;
+        return exactMemo[n.id];
+      }
+      function V(n, idx) {
+        var key = n.id + ":" + idx.join(","), v = memo.get(key);
+        if (v === void 0) {
+          v = compute(n, idx);
+          memo.set(key, v);
+        }
+        return v;
+      }
+      function compute(n, idx) {
+        var s = n.out, a = n.a, t = n.type, I = n.inputs.length ? src(n) : null;
+        if (!s) return 0;
+        if (t === "input") {
+          if (s.t === "img") return 1 / (1 + Math.exp(-2.2 * field("in" + n.id, idx[0], idx[1], idx[2], s.d[1], s.d[2])));
+          if (s.t === "vec") return unif("in" + n.id + ":" + idx[0]);
+          if (s.t === "ids") return Math.floor(unif("in" + n.id + ":" + idx[0]) * 3e4);
+          return gauss2("in" + n.id + ":" + idx.join(","));
+        }
+        if (ACT[t]) return ACT[t].f(V(I, idx));
+        if (t === "dropout") return V(I, idx);
+        if (t === "softmax") {
+          var last = s.d.length - 1, row = idx.slice(0, last), rk = n.id + ":" + row.join(","), mx = smSum.get(rk);
+          if (!mx) {
+            var N3 = s.d[last], vals = [], step = N3 > 4096 ? N3 / 4096 : 1;
+            for (var q = 0; q < N3; q += step) vals.push(V(I, row.concat([Math.floor(q)])));
+            var m = Math.max.apply(null, vals), sum = 0;
+            vals.forEach(function(x) {
+              sum += Math.exp(x - m);
+            });
+            sum *= N3 / vals.length;
+            mx = { m, sum };
+            smSum.set(rk, mx);
+          }
+          return Math.exp(V(I, idx) - mx.m) / mx.sum;
+        }
+        if (t === "maxpool" || t === "avgpool") {
+          var w = window2(n, idx), best = -Infinity, tot = 0;
+          w.forEach(function(p) {
+            var x = p.pad ? 0 : V(I, p.idx);
+            best = Math.max(best, x);
+            tot += x;
+          });
+          return t === "maxpool" ? best : tot / w.length;
+        }
+        if (t === "upsample") {
+          var fct = a.n[0] || 2;
+          return V(I, [idx[0], Math.floor(idx[1] / fct), Math.floor(idx[2] / fct)]);
+        }
+        if (t === "flatten") {
+          var is = I.out;
+          if (is.t === "img") {
+            var hw = is.d[1] * is.d[2], c = Math.floor(idx[0] / hw), r = idx[0] % hw;
+            return V(I, [c, Math.floor(r / is.d[2]), r % is.d[2]]);
+          }
+          if (is.t === "seq") return V(I, [Math.floor(idx[0] / is.d[1]), idx[0] % is.d[1]]);
+          return V(I, idx);
+        }
+        if (t === "gap") {
+          var is2 = I.out, tt = 0;
+          for (var y = 0; y < is2.d[1]; y++) for (var x2 = 0; x2 < is2.d[2]; x2++) tt += V(I, [idx[0], y, x2]);
+          return tt / (is2.d[1] * is2.d[2]);
+        }
+        if (t === "add") return V(I, idx) + V(src(n, 1), idx);
+        if (t === "concat") {
+          var A = I.out, B = src(n, 1);
+          if (s.t === "img") return idx[0] < A.d[0] ? V(I, idx) : V(B, [idx[0] - A.d[0], idx[1], idx[2]]);
+          if (s.t === "seq") return idx[1] < A.d[1] ? V(I, idx) : V(B, [idx[0], idx[1] - A.d[1]]);
+          return idx[0] < A.d[0] ? V(I, idx) : V(B, [idx[0] - A.d[0]]);
+        }
+        var fi = fanIn(n), ok = exact(n);
+        if (t === "linear" && ok) {
+          var z = param(n, "b", [idx[idx.length - 1]]);
+          for (var j = 0; j < fi; j++) z += param(n, "W", [idx[idx.length - 1], j]) * V(I, s.t === "seq" ? [idx[0], j] : [j]);
+          return z;
+        }
+        if (t === "conv" && ok) {
+          var zz = a.flags.nobias ? 0 : param(n, "b", [idx[0]]);
+          convTaps(n, idx).forEach(function(p) {
+            if (!p.pad) zz += param(n, "W", p.w) * V(I, p.idx);
+          });
+          return zz;
+        }
+        if (s.t === "img") return 1.3 * field("n" + n.id, idx[0], idx[1], idx[2], s.d[1], s.d[2]) + 0.15 * gauss2(n.id + ":" + idx.join(","));
+        return gauss2("n" + n.id + ":" + idx.join(","));
+      }
+      function window2(n, idx) {
+        var a = n.a, k = a.n[0] || 2, st = a.s || k, p = a.p || 0, I = src(n).out, out = [];
+        for (var u = 0; u < k; u++) for (var v = 0; v < k; v++) {
+          var y = idx[1] * st + u - p, x = idx[2] * st + v - p;
+          out.push({ idx: [idx[0], y, x], pad: y < 0 || x < 0 || y >= I.d[1] || x >= I.d[2] });
+        }
+        return out;
+      }
+      function convTaps(n, idx) {
+        var a = n.a, I = src(n).out, k = a.k || 3, st = a.s || 1, d = a.d || 1, g = a.g || 1;
+        var p = a.flags.same ? Math.floor((k - 1) * d / 2) : a.p || 0, Cg = I.d[0] / g, c0 = Math.floor(idx[0] / (n.a.n[0] / g)) * Cg, out = [];
+        for (var c = 0; c < Cg; c++) for (var u = 0; u < k; u++) for (var v = 0; v < k; v++) {
+          var y = idx[1] * st + u * d - p, x = idx[2] * st + v * d - p;
+          out.push({ idx: [c0 + c, y, x], w: [idx[0], c, u, v], pad: y < 0 || x < 0 || y >= I.d[1] || x >= I.d[2] });
+        }
+        return out;
+      }
+      function nonneg(n) {
+        if (!n || !n.out) return false;
+        if (["relu", "sigmoid", "softmax"].indexOf(n.type) >= 0) return true;
+        if (n.type === "input") return n.out.t !== "seq";
+        if (["maxpool", "avgpool", "flatten", "dropout", "upsample", "gap"].indexOf(n.type) >= 0) return nonneg(src(n));
+        if (n.type === "concat") return nonneg(src(n)) && nonneg(src(n, 1));
+        return false;
+      }
+      return { V, param, fanIn, window: window2, convTaps, nonneg, src };
+    }
+    var OPS = {
+      linear: ["W·x + b", "y_i = Σ_j W_ij x_j + b_i"],
+      conv: ["∗ (convolve)", "y[n,i,j] = b_n + Σ_c Σ_u,v W[n,c,u,v] · x[c, s·i+u−p, s·j+v−p]"],
+      convt: ["transposed conv", "Each input pixel stamps a weighted copy of each filter into the output"],
+      maxpool: ["max over windows", "y[c,i,j] = max over the k×k window of x[c]"],
+      avgpool: ["mean over windows", "y[c,i,j] = mean of the k×k window of x[c]"],
+      gap: ["mean over H×W", "y_c = mean over i,j of x[c,i,j]"],
+      upsample: ["repeat pixels", "y[c,i,j] = x[c, ⌊i/f⌋, ⌊j/f⌋]"],
+      flatten: ["lay out", "y = x read row by row, channel by channel"],
+      bn: ["normalize", "y = γ · (x − μ) / √(σ² + ε) + β, per channel, with running μ and σ²"],
+      ln: ["normalize", "y = γ · (x − mean) / std + β, over each token’s features"],
+      gn: ["normalize", "y = γ · (x − mean) / std + β, over groups of channels"],
+      dropout: ["identity (at test)", "While training, zero each value with probability p and scale the rest by 1/(1−p)"],
+      softmax: ["softmax", "y_i = e^{x_i} / Σ_j e^{x_j}"],
+      add: ["+", "y = x + skip"],
+      concat: ["stack", "y = [x ; skip] along the channels"],
+      addnorm: ["add, then normalize", "y = LayerNorm(x + skip)"],
+      embed: ["look up", "y_t = E[token_t]"],
+      pos: ["+ position", "y_t = x_t + P_t"],
+      attn: ["attention", "A = softmax(Q Kᵀ / √d_k), y = A V W_O, with Q, K, V = x W_Q, x W_K, x W_V"],
+      crossattn: ["cross-attention", "Q from these tokens; K and V from the memory"],
+      ffn: ["two linears", "y = W₂ · act(W₁ x + b₁) + b₂, token by token"],
+      patch: ["cut into patches", "Each P×P patch, flattened, times a learned matrix"],
+      cls: ["prepend", "y = [cls ; x]"],
+      takecls: ["take row 0", "y = x_0"],
+      meanpool: ["mean over tokens", "y = mean over t of x_t"],
+      lstm: ["recur", "Gates i, f, g, o from x_t and h_{t−1}; c_t = f·c_{t−1} + i·g, h_t = o·tanh(c_t)"],
+      gru: ["recur", "Gates r, z from x_t and h_{t−1}; h_t = (1−z)·h_{t−1} + z·h̃_t"]
+    };
+    Object.keys(ACT).forEach(function(k) {
+      OPS[k] = ["f(z) = " + ACT[k].tex, "y = " + ACT[k].tex + ", value by value"];
+    });
+    function chainOf(G2, d) {
+      return d.kind === "layer" ? [d.node].concat(d.chips) : [];
+    }
+    function layerTensors(M, G2, Vs, d) {
+      var chain2 = chainOf(G2, d), host = chain2[0], out = [], ops = [];
+      var tOut = function(n, name50, role) {
+        return { tid: "n" + n.id, name: name50, role, s: n.out, node: n, signed: !Vs.nonneg(n), val: function(idx) {
+          return Vs.V(n, idx);
+        }, unit: n.type === "input" ? null : n.id };
+      };
+      var tPar = function(n, name50, label, s, role, unitOf) {
+        return { tid: "p" + n.id + name50, name: label, role: role || "Learned weights", s, signed: name50 !== "gamma", param: true, val: function(idx) {
+          return Vs.param(n, name50, idx);
+        }, unitOf };
+      };
+      host.inputs.forEach(function(i, k) {
+        var p = M.nodes[i];
+        out.push(Object.assign(tOut(p, k === 0 ? "Input" : host.type === "crossattn" ? "Memory" : "Skip", k === 0 ? "What comes in, from " + p.label : "Joins here, from " + p.label), { stage: 0, row: k }));
+      });
+      if (host.type === "input") {
+        out.push(Object.assign(tOut(host, "The input", "The data the network starts from"), { stage: 0 }));
+        return { tensors: out, ops: [] };
+      }
+      chain2.forEach(function(n, ci) {
+        var s = n.inShape, a = n.a, pars = [], extra = [], N3, last = ci === chain2.length - 1;
+        var unitRow = function(r) {
+          return function(idx) {
+            return { nid: chain2[chain2.length - 1].id, idx: n.out.t === "seq" ? [0, idx[r]] : n.out.t === "img" ? [idx[r], Math.floor(n.out.d[1] / 2), Math.floor(n.out.d[2] / 2)] : [idx[r]] };
+          };
+        };
+        switch (n.type) {
+          case "linear":
+            N3 = a.n[0];
+            pars.push(tPar(n, "W", "Weights W", { t: "mat", d: [N3, s.t === "vec" ? s.d[0] : s.d[1]] }, "Learned weights: row i feeds output unit i", unitRow(0)));
+            if (!a.flags.nobias) pars.push(tPar(n, "b", "Bias b", { t: "vec", d: [N3] }, "Learned biases, one per output unit", unitRow(0)));
+            break;
+          case "conv":
+          case "convt":
+          case "patch": {
+            var k = n.type === "patch" ? a.n[0] || 16 : a.k || (n.type === "conv" ? 3 : 2), F3 = n.type === "patch" ? a.n[1] : a.n[0];
+            pars.push(tPar(n, "W", "Filters", { t: "filt", d: [F3, n.type === "conv" ? s.d[0] / (a.g || 1) : s.d[0], k, k] }, "Learned filters: filter n makes output channel n", n.type === "conv" ? unitRow(0) : null));
+            if (!a.flags.nobias) pars.push(tPar(n, "b", "Bias", { t: "vec", d: [F3] }, "One bias per filter", n.type === "conv" ? unitRow(0) : null));
+            break;
+          }
+          case "bn":
+          case "ln":
+          case "gn":
+          case "addnorm": {
+            var C2 = s.t === "img" ? s.d[0] : s.d[s.d.length - 1];
+            pars.push(tPar(n, "gamma", "Scale γ", { t: "vec", d: [C2] }, "Learned scale, per channel"));
+            pars.push(tPar(n, "beta", "Shift β", { t: "vec", d: [C2] }, "Learned shift, per channel"));
+            break;
+          }
+          case "attn":
+          case "crossattn": {
+            var D = s.d[1], Lq = s.d[0], Lk = n.type === "crossattn" && n.refs.length ? M.nodes[n.refs[0]].out.d[0] : Lq;
+            ["Q", "K", "V", "O"].forEach(function(q) {
+              pars.push(tPar(n, "W" + q, "W_" + q, { t: "mat", d: [D, D] }));
+            });
+            extra.push({ tid: "a" + n.id, name: "Attention weights", role: "Row t: how much token t takes from each token; each row adds up to 1", s: { t: "mat", d: [Lq, Lk] }, signed: false, val: attnVal(n, Lq, Lk, a.flags.masked) });
+            break;
+          }
+          case "ffn": {
+            var d0 = s.d[1], Dh = a.n[0];
+            pars.push(tPar(n, "W1", "W₁", { t: "mat", d: [Dh, d0] }));
+            pars.push(tPar(n, "W2", "W₂", { t: "mat", d: [d0, Dh] }));
+            extra.push({ tid: "h" + n.id, name: "Hidden", role: "The " + Dh + " hidden units of each token, after " + (a.flags.gelu ? "GELU" : "ReLU"), s: { t: "seq", d: [s.d[0], Dh] }, signed: !!a.flags.gelu, val: function(idx) {
+              var z = gauss2("h" + n.id + ":" + idx.join(","));
+              return (a.flags.gelu ? ACT.gelu : ACT.relu).f(z);
+            } });
+            break;
+          }
+          case "embed":
+            pars.push(tPar(n, "E", "Embedding table E", { t: "mat", d: [a.n[0], a.n[1]] }, "Row v is the vector for token v"));
+            break;
+          case "pos":
+            if (a.flags.learned) pars.push(tPar(n, "P", "Positions P", { t: "mat", d: [s.d[0], s.d[1]] }));
+            break;
+          case "cls":
+            pars.push(tPar(n, "c", "Class token", { t: "vec", d: [s.d[1]] }));
+            break;
+          case "lstm":
+          case "gru": {
+            var g = n.type === "lstm" ? 4 : 3, H2 = a.n[0];
+            pars.push(tPar(n, "Wih", "W_ih", { t: "mat", d: [g * H2, s.d[1]] }));
+            pars.push(tPar(n, "Whh", "W_hh", { t: "mat", d: [g * H2, H2] }));
+            break;
+          }
+        }
+        var nm = last ? "Output" : ACT[chain2[ci + 1].type] ? "Pre-activation z" : "After " + n.label.split(",")[0];
+        out.push(Object.assign(tOut(n, nm, last ? "What this layer passes on" : "Between steps of this layer"), { stage: ci + 1 }));
+        pars.concat(extra).forEach(function(p, pi) {
+          p.stage = ci + 0.5;
+          p.row = pi;
+          out.push(p);
+        });
+        ops.push({ stage: ci + 0.5, n, label: (OPS[n.type] || [n.label])[0], formula: (OPS[n.type] || ["", ""])[1] });
+      });
+      return { tensors: out, ops };
+    }
+    function attnVal(n, Lq, Lk, masked) {
+      var rows = {};
+      return function(idx) {
+        var t = idx[0], r = rows[t];
+        if (!r) {
+          r = [];
+          var m = -Infinity;
+          for (var q = 0; q < Lk; q++) {
+            var z = masked && q > t ? -Infinity : 2.2 * gauss2("att" + n.id + ":" + t + "," + q) - 0.04 * Math.abs(q - t);
+            r.push(z);
+            if (z > m) m = z;
+          }
+          var sum = 0;
+          r = r.map(function(z2) {
+            var e = Math.exp(z2 - m);
+            sum += e;
+            return e;
+          });
+          r = r.map(function(e) {
+            return e / sum;
+          });
+          rows[t] = r;
+        }
+        return r[idx[1]];
+      };
+    }
+    function Canvas() {
+      var b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity }, parts = [];
+      return {
+        add: function(s) {
+          parts.push(s);
+        },
+        grow: function(x0, y0, x1, y1) {
+          b.x0 = Math.min(b.x0, x0);
+          b.y0 = Math.min(b.y0, y0);
+          b.x1 = Math.max(b.x1, x1);
+          b.y1 = Math.max(b.y1, y1);
+        },
+        svg: function(th, pad) {
+          pad = pad == null ? 18 : pad;
+          if (!isFinite(b.x0)) b = { x0: 0, y0: 0, x1: 200, y1: 80 };
+          var x = b.x0 - pad, y = b.y0 - pad, w = b.x1 - b.x0 + 2 * pad, h = b.y1 - b.y0 + 2 * pad;
+          var minW = 560, minH = 315;
+          if (w < minW) {
+            x -= (minW - w) / 2;
+            w = minW;
+          }
+          if (h < minH) {
+            y -= (minH - h) / 2;
+            h = minH;
+          }
+          var defs = '<defs><marker id="dz-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="' + th.edge + '"/></marker></defs>';
+          return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + [x, y, w, h].map(n111).join(" ") + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Zoomed-in view">' + defs + parts.join("") + "</svg>";
+        }
+      };
+    }
+    function txt(x, y, s, o) {
+      o = o || {};
+      return '<text x="' + n111(x) + '" y="' + n111(y) + '"' + (o.anchor ? ' text-anchor="' + o.anchor + '"' : "") + ' font-family="' + (o.font || SANS) + '" font-size="' + (o.size || 11) + '"' + (o.weight ? ' font-weight="' + o.weight + '"' : "") + (o.style ? ' font-style="' + o.style + '"' : "") + ' fill="' + o.fill + '">' + esc15(s) + "</text>";
+    }
+    function sample(n, max) {
+      if (n <= max) {
+        var a = [];
+        for (var i = 0; i < n; i++) a.push(i);
+        return a;
+      }
+      var out = [];
+      for (var k = 0; k < max; k++) out.push(Math.round(k * (n - 1) / (max - 1)));
+      return out;
+    }
+    function scaleOf(vals, signed) {
+      var a = vals.map(function(v) {
+        return signed ? Math.abs(v) : v;
+      }).filter(isFinite).sort(function(x, y) {
+        return x - y;
+      });
+      if (!a.length) return 1;
+      return a[Math.min(a.length - 1, Math.floor(a.length * 0.96))] || a[a.length - 1] || 1;
+    }
+    function icon(T2, cx, cy, th, big) {
+      var s = T2.s, h = "", sz = big ? 1 : 0.72, w, ht;
+      var cells = function(rows, cols, cell2, x02, y02, val) {
+        var vals2 = [], o = "";
+        rows.forEach(function(r) {
+          cols.forEach(function(c3) {
+            vals2.push(val(r, c3));
+          });
+        });
+        var sc2 = scaleOf(vals2, T2.signed), q = 0;
+        rows.forEach(function(r, ri) {
+          cols.forEach(function(c3, cj) {
+            o += '<rect x="' + n111(x02 + cj * cell2) + '" y="' + n111(y02 + ri * cell2) + '" width="' + n111(cell2) + '" height="' + n111(cell2) + '" fill="' + heat(vals2[q++], sc2, T2.signed, th) + '"/>';
+          });
+        });
+        return o + '<rect x="' + n111(x02) + '" y="' + n111(y02) + '" width="' + n111(cols.length * cell2) + '" height="' + n111(rows.length * cell2) + '" fill="none" stroke="' + th.edge + '" stroke-width="0.8"/>';
+      };
+      if (s.t === "vec") {
+        var idx = s.d[0] <= 12 ? sample(s.d[0], 12) : sample(s.d[0], 10), cell = 12 * sz;
+        w = cell;
+        ht = idx.length * cell + (s.d[0] > 12 ? cell : 0);
+        var y0 = cy - ht / 2, vals = idx.map(function(i) {
+          return T2.val([i]);
+        }), sc = scaleOf(vals, T2.signed);
+        idx.forEach(function(i, k2) {
+          var y = y0 + k2 * cell + (s.d[0] > 12 && k2 >= 6 ? cell : 0);
+          h += '<rect x="' + n111(cx - cell / 2) + '" y="' + n111(y) + '" width="' + n111(cell) + '" height="' + n111(cell - 1.5) + '" rx="2" fill="' + heat(vals[k2], sc, T2.signed, th) + '" stroke="' + th.edge + '" stroke-width="0.6"/>';
+        });
+        if (s.d[0] > 12) h += txt(cx, y0 + 6 * cell + cell * 0.8, "⋮", { anchor: "middle", size: 11, fill: th.muted });
+      } else if (s.t === "img") {
+        var C2 = Math.min(s.d[0], 5), side = 62 * sz, off = 9 * sz, rs = sample(s.d[1], 10), cs = sample(s.d[2], 10), c2 = side / 10;
+        w = side + off * (C2 - 1);
+        ht = side + off * (C2 - 1);
+        for (var c = C2 - 1; c >= 0; c--) {
+          var x0 = cx - w / 2 + c * off, yy0 = cy - ht / 2 + (C2 - 1 - c) * off;
+          h += cells(rs, cs, side / Math.max(rs.length, cs.length), x0, yy0, function(r, q) {
+            return T2.val([c, r, q]);
+          });
+        }
+        h += "";
+      } else if (s.t === "seq" || s.t === "mat") {
+        var rr = sample(s.d[0], s.t === "seq" ? 10 : 12), cc = sample(s.d[1], 14), cl = Math.min(7 * sz, 70 * sz / Math.max(rr.length, cc.length));
+        w = cc.length * cl;
+        ht = rr.length * cl;
+        h += cells(rr, cc, cl, cx - w / 2, cy - ht / 2, function(r, q) {
+          return T2.val([r, q]);
+        });
+      } else if (s.t === "filt") {
+        var F3 = Math.min(s.d[0], 6), k = s.d[2], fs = Math.min(26, 6 * k) * sz, kk = sample(k, 7), gap = 6;
+        var per = Math.min(F3, 3), rowsN = Math.ceil(F3 / per);
+        w = per * fs + (per - 1) * gap;
+        ht = rowsN * fs + (rowsN - 1) * gap;
+        for (var f = 0; f < F3; f++) {
+          var fx = cx - w / 2 + f % per * (fs + gap), fy = cy - ht / 2 + Math.floor(f / per) * (fs + gap);
+          h += cells(kk, kk, fs / kk.length, fx, fy, /* @__PURE__ */ function(ff) {
+            return function(r, q) {
+              return T2.val([ff, 0, r, q]);
+            };
+          }(f));
+        }
+      } else {
+        var ids = sample(s.d[0], 6), bh = 14 * sz;
+        w = 46 * sz;
+        ht = ids.length * bh;
+        ids.forEach(function(i, k2) {
+          var y = cy - ht / 2 + k2 * bh;
+          h += '<rect x="' + n111(cx - w / 2) + '" y="' + n111(y) + '" width="' + n111(w) + '" height="' + n111(bh - 2) + '" rx="2" fill="' + th.panel + '" stroke="' + th.edge + '" stroke-width="0.6"/>' + txt(cx, y + bh * 0.66, String(T2.val([i])), { anchor: "middle", size: 8.5, font: MONO, fill: th.ink });
+        });
+      }
+      return { svg: h, w, h: ht };
+    }
+    function shapeText(s) {
+      return s.t === "ids" ? s.d[0] + " tokens" : s.d.join("×");
+    }
+    function idxText(idx) {
+      return idx.length === 1 ? String(idx[0]) : "(" + idx.join(", ") + ")";
+    }
+    function drawLayer(M, G2, Vs, d, o) {
+      var th = theme(o.dark), C2 = Canvas(), LT = layerTensors(M, G2, Vs, d);
+      var STAGE = LT.tensors.filter(function(T2) {
+        return T2.stage !== Math.floor(T2.stage);
+      }).length > 2 ? 350 : 190;
+      var byStage = {};
+      LT.tensors.forEach(function(T2) {
+        (byStage[T2.stage] = byStage[T2.stage] || []).push(T2);
+      });
+      var mains = Object.keys(byStage).map(Number).filter(function(k) {
+        return k === Math.floor(k);
+      }).sort(function(a, b) {
+        return a - b;
+      });
+      var pos = {};
+      mains.forEach(function(st) {
+        var ts = byStage[st], x = st * STAGE, tot = 0, icons = ts.map(function(T2) {
+          var I = icon(T2, 0, 0, th, true);
+          tot += I.h + 46;
+          return I;
+        }), y = -tot / 2;
+        ts.forEach(function(T2, k) {
+          var I = icons[k], cy = y + I.h / 2;
+          pos[st + ":" + k] = { x, y: cy, w: I.w, h: I.h };
+          C2.add('<g class="nn-node dz" data-tid="' + T2.tid + '"><title>' + esc15(T2.name + " · " + shapeText(T2.s) + " · click to look inside") + "</title>" + icon(T2, x, cy, th, true).svg + '<rect x="' + n111(x - I.w / 2 - 6) + '" y="' + n111(cy - I.h / 2 - 6) + '" width="' + n111(I.w + 12) + '" height="' + n111(I.h + 12) + '" rx="6" fill="transparent" stroke="transparent" class="dz-hit"/></g>');
+          C2.add(txt(x, cy + I.h / 2 + 16, T2.name, { anchor: "middle", size: 11.5, weight: 600, fill: th.ink }) + txt(x, cy + I.h / 2 + 30, shapeText(T2.s), { anchor: "middle", size: 9.5, font: MONO, fill: th.muted }));
+          C2.grow(x - Math.max(I.w / 2, 50), cy - I.h / 2 - 8, x + Math.max(I.w / 2, 50), cy + I.h / 2 + 34);
+          y += I.h + 46;
+        });
+      });
+      LT.ops.forEach(function(op) {
+        var a = pos[Math.floor(op.stage) + ":0"], b = pos[Math.ceil(op.stage) + ":0"];
+        if (!a || !b) return;
+        var x0 = a.x + a.w / 2 + 12, x1 = b.x - b.w / 2 - 12, ym = 0;
+        C2.add('<path d="M' + n111(x0) + " " + n111(a.y) + "C" + n111((x0 + x1) / 2) + " " + n111(a.y) + " " + n111((x0 + x1) / 2) + " " + n111(b.y) + " " + n111(x1) + " " + n111(b.y) + '" fill="none" stroke="' + th.edge + '" stroke-width="1.3" marker-end="url(#dz-arrow)"/>');
+        for (var k = 1; pos[Math.floor(op.stage) + ":" + k]; k++) {
+          var s2 = pos[Math.floor(op.stage) + ":" + k];
+          C2.add('<path d="M' + n111(s2.x + s2.w / 2 + 12) + " " + n111(s2.y) + "C" + n111((x0 + x1) / 2) + " " + n111(s2.y) + " " + n111((x0 + x1) / 2) + " " + n111(b.y) + " " + n111(x1) + " " + n111(b.y) + '" fill="none" stroke="' + th.edge + '" stroke-width="1.3" stroke-dasharray="4 3"/>');
+        }
+        ym = (a.y + b.y) / 2;
+        var fam = NN.famColor(op.n.fam, o.dark), lw = Math.max(64, op.label.length * 7.2 + 20);
+        C2.add('<rect x="' + n111((x0 + x1) / 2 - lw / 2) + '" y="' + n111(ym - 30) + '" width="' + n111(lw) + '" height="20" rx="10" fill="' + fam.fill + '" stroke="' + fam.stroke + '"/>' + txt((x0 + x1) / 2, ym - 16.5, op.label, { anchor: "middle", size: 10.5, weight: 600, fill: fam.ink }));
+        var pars = byStage[op.stage] || [], py = ym + 26, per = pars.length > 2 ? 2 : 1, colW = 118;
+        for (var r0 = 0; r0 < pars.length; r0 += per) {
+          var row = pars.slice(r0, r0 + per), rh = 0;
+          row.forEach(function(T2) {
+            rh = Math.max(rh, icon(T2, 0, 0, th, false).h);
+          });
+          row.forEach(function(T2, ci) {
+            var I = icon(T2, 0, 0, th, false), cx = (x0 + x1) / 2 + (ci - (row.length - 1) / 2) * colW, cy = py + rh / 2;
+            C2.add('<g class="nn-node dz" data-tid="' + T2.tid + '"><title>' + esc15(T2.name + " · " + shapeText(T2.s) + " · click to look inside") + "</title>" + icon(T2, cx, cy, th, false).svg + '<rect x="' + n111(cx - I.w / 2 - 5) + '" y="' + n111(cy - I.h / 2 - 5) + '" width="' + n111(I.w + 10) + '" height="' + n111(I.h + 10) + '" rx="5" fill="transparent" class="dz-hit"/></g>');
+            C2.add(txt(cx, py + rh + 13, T2.name, { anchor: "middle", size: 10, weight: 600, fill: th.ink }) + txt(cx, py + rh + 26, shapeText(T2.s), { anchor: "middle", size: 9, font: MONO, fill: th.muted }));
+            C2.grow(cx - 58, cy - I.h / 2, cx + 58, py + rh + 30);
+          });
+          py += rh + 42;
+        }
+        C2.grow(x0, ym - 34, x1, ym);
+      });
+      return { svg: C2.svg(th), LT };
+    }
+    function drawTensor(M, T2, o) {
+      var th = theme(o.dark), C2 = Canvas(), s = T2.s;
+      var unitAttr = function(idx2) {
+        if (T2.unit != null) return ' data-nid="' + T2.unit + '" data-idx="' + idx2.join(",") + '"';
+        if (T2.unitOf) {
+          var u = T2.unitOf(idx2);
+          return ' data-nid="' + u.nid + '" data-idx="' + u.idx.join(",") + '"';
+        }
+        return "";
+      };
+      var tip = function(idx2, v) {
+        return "<title>" + esc15(T2.name + " " + idxText(idx2) + " = " + f2(v) + (T2.unit != null || T2.unitOf ? " · click for how it’s computed" : "")) + "</title>";
+      };
+      if (s.t === "vec") {
+        var n = s.d[0], idx = n <= 48 ? sample(n, 48) : sample(40, 40).concat(sample(8, 8).map(function(i) {
+          return n - 8 + i;
+        }));
+        var vals = idx.map(function(i) {
+          return T2.val([i]);
+        }), sc = scaleOf(vals, T2.signed), R2 = 11, per = 16, GAP2 = 30;
+        idx.forEach(function(i, k) {
+          var col = Math.floor(k / per), row = k % per, x = col * 64 + (n > 48 && k >= 40 ? 64 : 0), y = row * GAP2;
+          C2.add('<g class="nn-node dz"' + unitAttr([i]) + ">" + tip([i], vals[k]) + '<circle cx="' + x + '" cy="' + y + '" r="' + R2 + '" fill="' + heat(vals[k], sc, T2.signed, th) + '" stroke="' + th.edge + '" stroke-width="1"/></g>');
+          C2.add(txt(x - R2 - 4, y + 3.5, String(i), { anchor: "end", size: 8.5, font: MONO, fill: th.faint }));
+          C2.grow(x - R2 - 26, y - R2, x + R2, y + R2);
+        });
+        if (n > 48) C2.add(txt(Math.floor(40 / per) * 64 + 32, 7 * GAP2, "⋯ " + (n - 48).toLocaleString("en-US") + " more", { anchor: "middle", size: 11, fill: th.muted }));
+        legend(C2, th, sc, T2.signed, -20, per * GAP2 + 10);
+      } else if (s.t === "img") {
+        var Cn = s.d[0], chans = sample(Cn, Math.min(Cn, 32)), per2 = Math.min(8, Math.ceil(Math.sqrt(chans.length * 1.8))), side = 72, rs = sample(s.d[1], 14), cs = sample(s.d[2], 14);
+        var all = [];
+        chans.forEach(function(c) {
+          rs.forEach(function(r) {
+            cs.forEach(function(q) {
+              all.push(T2.val([c, r, q]));
+            });
+          });
+        });
+        var sc2 = scaleOf(all, T2.signed), qq = 0;
+        chans.forEach(function(c, k) {
+          var x = k % per2 * (side + 16), y = Math.floor(k / per2) * (side + 26), cell = side / Math.max(rs.length, cs.length), g = "";
+          rs.forEach(function(r, ri) {
+            cs.forEach(function(q, cj) {
+              g += '<rect x="' + n111(x + cj * cell) + '" y="' + n111(y + ri * cell) + '" width="' + n111(cell + 0.2) + '" height="' + n111(cell + 0.2) + '" fill="' + heat(all[qq++], sc2, T2.signed, th) + '"/>';
+            });
+          });
+          C2.add('<g class="nn-node dz" data-c="' + c + '"><title>' + esc15("Channel " + c + " · " + s.d[1] + "×" + s.d[2] + " · click to open it") + "</title>" + g + '<rect x="' + x + '" y="' + y + '" width="' + n111(cs.length * cell) + '" height="' + n111(rs.length * cell) + '" fill="none" stroke="' + th.edge + '" stroke-width="0.8" class="dz-hit"/></g>');
+          C2.add(txt(x, y + side + 12, "channel " + c, { size: 9, font: MONO, fill: th.muted }));
+          C2.grow(x, y, x + side, y + side + 14);
+        });
+        if (chans.length < Cn) C2.add(txt(0, Math.ceil(chans.length / per2) * (side + 26) + 6, "Every " + (Cn / chans.length).toFixed(0) + "th of " + Cn + " channels shown", { size: 10, fill: th.faint }));
+        legend(C2, th, sc2, T2.signed, 0, Math.ceil(chans.length / per2) * (side + 26) + 18);
+      } else if (s.t === "seq" || s.t === "mat" || s.t === "filt") {
+        var R22, C22, val, rowName, colName;
+        if (s.t === "filt") {
+          R22 = s.d[0];
+          C22 = s.d[1] * s.d[2] * s.d[3];
+          rowName = "filter";
+          colName = "c·u·v";
+          var kk2 = s.d[2] * s.d[3];
+          val = function(r, c) {
+            return T2.val([r, Math.floor(c / kk2), Math.floor(c % kk2 / s.d[3]), c % s.d[3]]);
+          };
+        } else {
+          R22 = s.d[0];
+          C22 = s.d[1];
+          rowName = s.t === "seq" ? "token" : "row";
+          colName = s.t === "seq" ? "feature" : "column";
+          val = function(r, c) {
+            return T2.val([r, c]);
+          };
+        }
+        var rows = sample(R22, 24), cols = sample(C22, 40), cell2 = Math.min(18, 560 / cols.length, 380 / rows.length), vv = [];
+        rows.forEach(function(r) {
+          cols.forEach(function(c) {
+            vv.push(val(r, c));
+          });
+        });
+        var sc3 = scaleOf(vv, T2.signed), q3 = 0;
+        rows.forEach(function(r, ri) {
+          cols.forEach(function(c, cj) {
+            var v = vv[q3++], idx3 = s.t === "filt" ? [r, Math.floor(c / kk2), Math.floor(c % kk2 / s.d[3]), c % s.d[3]] : [r, c];
+            C2.add('<g class="nn-node dz"' + unitAttr(idx3) + ">" + tip(idx3, v) + '<rect x="' + n111(cj * cell2) + '" y="' + n111(ri * cell2) + '" width="' + n111(cell2 - 0.6) + '" height="' + n111(cell2 - 0.6) + '" fill="' + heat(v, sc3, T2.signed, th) + '"/></g>');
+          });
+          if (ri % Math.ceil(rows.length / 12) === 0) C2.add(txt(-6, ri * cell2 + cell2 * 0.7, String(r), { anchor: "end", size: 8.5, font: MONO, fill: th.faint }));
+        });
+        C2.add(txt(0, -8, R22 > rows.length || C22 > cols.length ? "A sample of " + rows.length + " of " + R22.toLocaleString("en-US") + " " + rowName + "s and " + cols.length + " of " + C22.toLocaleString("en-US") + " " + colName + "s" : R22 + " " + rowName + "s × " + C22 + " " + colName + "s", { size: 10, fill: th.muted }));
+        C2.grow(-30, -20, cols.length * cell2, rows.length * cell2);
+        legend(C2, th, sc3, T2.signed, 0, rows.length * cell2 + 14);
+      } else {
+        var ids = sample(s.d[0], 24);
+        ids.forEach(function(i, k) {
+          var x = k % 12 * 52, y = Math.floor(k / 12) * 40;
+          C2.add('<rect x="' + x + '" y="' + y + '" width="46" height="26" rx="4" fill="' + th.panel + '" stroke="' + th.edge + '"/>' + txt(x + 23, y + 17, String(T2.val([i])), { anchor: "middle", size: 10, font: MONO, fill: th.ink }) + txt(x + 23, y + 38, "t" + i, { anchor: "middle", size: 8.5, font: MONO, fill: th.faint }));
+          C2.grow(x, y, x + 46, y + 40);
+        });
+      }
+      return C2.svg(th);
+    }
+    function legend(C2, th, sc, signed, x, y) {
+      var w = 140, g = "", n = 28;
+      for (var i = 0; i < n; i++) {
+        var v = signed ? (-1 + 2 * i / (n - 1)) * sc : i / (n - 1) * sc;
+        g += '<rect x="' + n111(x + i * w / n) + '" y="' + n111(y) + '" width="' + n111(w / n + 0.3) + '" height="8" fill="' + heat(v, sc, signed, th) + '"/>';
+      }
+      C2.add(g + txt(x, y + 20, signed ? f2(-sc) : "0", { size: 9, font: MONO, fill: th.muted }) + txt(x + w, y + 20, f2(sc), { anchor: "end", size: 9, font: MONO, fill: th.muted }));
+      C2.grow(x, y, x + w, y + 22);
+    }
+    function drawSlice(M, T2, c, o) {
+      var th = theme(o.dark), C2 = Canvas(), s = T2.s, rs = sample(s.d[1], 32), cs = sample(s.d[2], 32), cell = Math.min(24, 420 / Math.max(rs.length, cs.length)), vals = [];
+      rs.forEach(function(r) {
+        cs.forEach(function(q) {
+          vals.push(T2.val([c, r, q]));
+        });
+      });
+      var sc = scaleOf(vals, T2.signed), k = 0, show = cell >= 20;
+      rs.forEach(function(r, ri2) {
+        cs.forEach(function(q, cj) {
+          var v = vals[k++], idx = [c, r, q], x = cj * cell, y = ri2 * cell;
+          C2.add('<g class="nn-node dz"' + (T2.unit != null ? ' data-nid="' + T2.unit + '" data-idx="' + idx.join(",") + '"' : "") + "><title>" + esc15("Unit " + idxText(idx) + " = " + f2(v)) + '</title><rect x="' + n111(x) + '" y="' + n111(y) + '" width="' + n111(cell - 0.8) + '" height="' + n111(cell - 0.8) + '" rx="' + (show ? 2 : 0) + '" fill="' + heat(v, sc, T2.signed, th) + '"/>' + (show ? txt(x + cell / 2, y + cell * 0.62, f2(v).replace(/^(−?)0\./, "$1."), { anchor: "middle", size: 7, font: MONO, fill: Math.abs(v) > sc * 0.55 ? o.dark ? "#111" : "#fff" : th.muted }) : "") + "</g>");
+        });
+      });
+      C2.grow(-24, -20, cs.length * cell, rs.length * cell);
+      C2.add(txt(0, -8, "Channel " + c + " of " + T2.name.toLowerCase() + ", " + s.d[1] + "×" + s.d[2] + (rs.length < s.d[1] ? ", every " + Math.round(s.d[1] / rs.length) + " rows and columns" : "") + (T2.unit != null ? " · click a unit" : ""), { size: 10, fill: th.muted }));
+      for (var ri = 0; ri < rs.length; ri += Math.ceil(rs.length / 8)) C2.add(txt(-5, ri * cell + cell * 0.7, String(rs[ri]), { anchor: "end", size: 8.5, font: MONO, fill: th.faint }));
+      legend(C2, th, sc, T2.signed, 0, rs.length * cell + 12);
+      return C2.svg(th);
+    }
+    function neuronChain(G2, M, nid) {
+      var n = M.nodes[nid], dn = G2.map[nid];
+      if (dn && dn.kind === "layer") {
+        var ch = chainOf(G2, dn), at2 = ch.indexOf(n);
+        if (at2 >= 0) return ch.slice(0, at2 + 1);
+      }
+      return [n];
+    }
+    function fanInTerms(M, Vs, host, idx) {
+      var a = host.a, I = host.inputs.length ? Vs.src(host) : null, s = host.out, terms = [], total = 0, b = 0, kind = "sum", note = "", thumb = null;
+      var out = { terms, b: 0, kind };
+      if (host.type === "linear") {
+        var i = idx[idx.length - 1], fi = Vs.fanIn(host), js = fi <= 7 ? sample(fi, fi) : [0, 1, 2, 3, fi - 2, fi - 1];
+        js.forEach(function(j) {
+          var xi = s.t === "seq" ? [idx[0], j] : [j];
+          terms.push({ name: "x" + (s.t === "seq" ? "[" + idx[0] + "," + j + "]" : "[" + j + "]"), x: Vs.V(I, xi), w: Vs.param(host, "W", [i, j]), src: I, idx: xi });
+        });
+        out.b = a.flags.nobias ? 0 : Vs.param(host, "b", [i]);
+        out.fanin = fi;
+        note = fi + " inputs";
+      } else if (host.type === "conv") {
+        var taps = Vs.convTaps(host, idx), pick2 = taps.length <= 7 ? taps : sample(taps.length, 6).map(function(q) {
+          return taps[q];
+        });
+        pick2.forEach(function(p) {
+          terms.push({ name: "x[" + p.idx.join(",") + "]", x: p.pad ? 0 : Vs.V(I, p.idx), w: Vs.param(host, "W", p.w), pad: p.pad, src: I, idx: p.idx });
+        });
+        out.b = a.flags.nobias ? 0 : Vs.param(host, "b", [idx[0]]);
+        out.fanin = taps.length;
+        var k = a.k || 3;
+        note = "A " + k + "×" + k + " window × " + taps.length / (k * k) + " channels = " + taps.length + " inputs";
+        thumb = { I, c: taps[0].idx[0], y0: taps[0].idx[1], x0: taps[0].idx[2], k: (k - 1) * (a.d || 1) + 1 };
+      } else if (host.type === "maxpool" || host.type === "avgpool") {
+        var w = Vs.window(host, idx);
+        w.slice(0, 9).forEach(function(p) {
+          terms.push({ name: "x[" + p.idx.join(",") + "]", x: p.pad ? 0 : Vs.V(I, p.idx), pad: p.pad, src: I, idx: p.idx });
+        });
+        out.kind = host.type === "maxpool" ? "max" : "mean";
+        out.fanin = w.length;
+        note = (out.kind === "max" ? "The largest of " : "The mean of ") + w.length + " values";
+        thumb = { I, c: idx[0], y0: w[0].idx[1], x0: w[0].idx[2], k: a.n[0] || 2 };
+      } else if (host.type === "add") {
+        terms.push({ name: "x", x: Vs.V(I, idx), w: 1, src: I, idx });
+        terms.push({ name: "skip", x: Vs.V(Vs.src(host, 1), idx), w: 1, src: Vs.src(host, 1), idx });
+        out.fanin = 2;
+        note = "The two paths, added";
+      } else if (ACT[host.type] || host.type === "dropout" || host.type === "upsample" || host.type === "flatten" || host.type === "concat") {
+        out.kind = "pass";
+        out.fanin = 1;
+        out.passX = I ? passFrom(M, Vs, host, idx) : null;
+      } else {
+        out.kind = "formula";
+        out.formula = (OPS[host.type] || ["", ""])[1];
+      }
+      out.note = note;
+      out.thumb = thumb;
+      return out;
+    }
+    function passFrom(M, Vs, n, idx) {
+      var I = Vs.src(n), s = n.out;
+      if (n.type === "upsample") {
+        var f = n.a.n[0] || 2;
+        idx = [idx[0], Math.floor(idx[1] / f), Math.floor(idx[2] / f)];
+      } else if (n.type === "flatten" && I.out.t === "img") {
+        var hw = I.out.d[1] * I.out.d[2], r = idx[0] % hw;
+        idx = [Math.floor(idx[0] / hw), Math.floor(r / I.out.d[2]), r % I.out.d[2]];
+      } else if (n.type === "concat") {
+        var A = I.out;
+        if (idx[0] >= A.d[0]) {
+          I = Vs.src(n, 1);
+          idx = [idx[0] - A.d[0]].concat(idx.slice(1));
+        }
+      }
+      return { src: I, idx, x: Vs.V(I, idx) };
+    }
+    function drawNeuron(M, G2, Vs, nid, idx, o) {
+      var th = theme(o.dark), C2 = Canvas(), chain2 = neuronChain(G2, M, nid), host = chain2[0], F3 = fanInTerms(M, Vs, host, idx);
+      var x = 0, SX = 330, ROW2 = 44;
+      var cy = 0, z;
+      if (F3.kind === "sum" || F3.kind === "max" || F3.kind === "mean") {
+        var rows = F3.terms.length + (F3.fanin > F3.terms.length ? 1 : 0), y0 = -((rows - 1) * ROW2) / 2, xs = [];
+        F3.terms.forEach(function(t) {
+          xs.push(t.x);
+        });
+        var scx = scaleOf(xs.map(Math.abs), false) || 1, shown = 0, best = -Infinity;
+        F3.terms.forEach(function(t) {
+          if (t.x > best) best = t.x;
+        });
+        F3.terms.forEach(function(t, k) {
+          var y = y0 + k * ROW2, wcol = t.w == null ? th.edge : t.w < 0 ? mix(th.base, th.neg, 1) : mix(th.base, th.pos, 1), ww = t.w == null ? 1.2 : 0.6 + Math.min(4, Math.abs(t.w) * 5);
+          if (F3.kind === "max" && t.x === best) {
+            wcol = th.accent;
+            ww = 2.6;
+          }
+          C2.add('<path d="M' + (x + 14) + " " + n111(y) + "L" + (SX - 24) + " " + n111(cy) + '" stroke="' + wcol + '" stroke-width="' + n111(ww) + '" stroke-opacity="' + (F3.kind === "max" && t.x !== best ? 0.35 : 0.85) + '"/>');
+          var click = t.src && t.src.type !== "input" && !t.pad ? ' data-nid="' + t.src.id + '" data-idx="' + t.idx.join(",") + '"' : "";
+          C2.add('<g class="nn-node dz"' + click + "><title>" + esc15(t.pad ? "Padding: 0" : t.name + " = " + f2(t.x) + (click ? " · click to follow it back to " + t.src.label : "")) + '</title><circle cx="' + x + '" cy="' + n111(y) + '" r="12" fill="' + heat(t.x, scx, true, th) + '" stroke="' + th.edge + '"/></g>');
+          C2.add(txt(x - 18, y - 3, t.pad ? "padding" : t.name, { anchor: "end", size: 14.5, font: MONO, fill: th.muted }) + txt(x - 18, y + 12, f2(t.x), { anchor: "end", size: 12.5, font: MONO, weight: 600, fill: th.ink }));
+          if (t.w != null && F3.kind === "sum") {
+            var mx = x + 14 + (SX - 38 - x) * 0.42, my = y + (cy - y) * 0.42;
+            C2.add(txt(mx, my - 5, "w " + f2(t.w), { anchor: "middle", size: 11.5, font: MONO, fill: wcol }));
+          }
+          shown += t.w != null ? t.w * t.x : 0;
+          C2.grow(x - 150, y - 16, x + 14, y + 16);
+        });
+        if (F3.fanin > F3.terms.length) {
+          var yr = y0 + F3.terms.length * ROW2;
+          C2.add(txt(x - 18, yr + 4, "+ " + (F3.fanin - F3.terms.length).toLocaleString("en-US") + " more", { anchor: "end", size: 12.5, fill: th.faint }) + '<path d="M' + (x + 14) + " " + n111(yr) + "L" + (SX - 24) + " " + n111(cy) + '" stroke="' + th.faint + '" stroke-dasharray="3 3"/>');
+        }
+        z = Vs.V(host, idx);
+        C2.add('<circle cx="' + SX + '" cy="' + cy + '" r="22" fill="' + th.panel + '" stroke="' + th.edge + '" stroke-width="1.4"/>' + txt(SX, cy + (F3.kind === "sum" ? 7 : 4), F3.kind === "sum" ? "Σ" : F3.kind, { anchor: "middle", size: F3.kind === "sum" ? 20 : 12, weight: 700, fill: th.ink }));
+        var under = F3.kind === "sum" ? F3.fanin > F3.terms.length ? "shown " + f2(shown) + " + the rest " + f2(z - F3.b - shown) : "" : "";
+        C2.add(txt(SX, cy + 42, F3.kind === "sum" ? F3.b ? "+ b " + f2(F3.b) : "no bias" : F3.note, { anchor: "middle", size: 14.5, font: MONO, fill: th.muted }));
+        if (under) C2.add(txt(SX, cy + 56, under, { anchor: "middle", size: 11.5, font: MONO, fill: th.faint }));
+        if (F3.note && F3.kind === "sum") C2.add(txt(x - 60, y0 - 30, F3.note, { size: 13, fill: th.muted }));
+        C2.grow(SX - 30, cy - 30, SX + 60, cy + 60);
+        if (F3.thumb) thumbnail(C2, Vs, F3.thumb, th, x - 140, y0 - 30 - 12 - 90);
+        x = SX + 22;
+      } else if (F3.kind === "pass") {
+        var p = F3.passX;
+        var click2 = p && p.src.type !== "input" ? ' data-nid="' + p.src.id + '" data-idx="' + p.idx.join(",") + '"' : "";
+        C2.add('<g class="nn-node dz"' + click2 + "><title>" + esc15((p ? p.src.label + " " + idxText(p.idx) : "x") + (click2 ? " · click to follow it back" : "")) + '</title><circle cx="0" cy="0" r="14" fill="' + heat(p ? p.x : 0, Math.max(1, Math.abs(p ? p.x : 1)), true, th) + '" stroke="' + th.edge + '"/></g>');
+        C2.add(txt(0, -22, p ? "from " + p.src.label.split(",")[0] + " " + idxText(p.idx) : "x", { anchor: "middle", size: 14.5, font: MONO, fill: th.muted }) + txt(0, 30, f2(p ? p.x : 0), { anchor: "middle", size: 13, weight: 600, font: MONO, fill: th.ink }));
+        C2.grow(-80, -30, 80, 36);
+        z = p ? p.x : 0;
+        x = 14;
+        if (ACT[host.type]) chain2 = [{ type: host.type, _self: true, label: host.label, id: host.id }].concat(chain2.slice(1));
+        else chain2 = chain2.slice(1);
+      } else {
+        var fw = Math.max(260, F3.formula.length * 5.6);
+        C2.add('<rect x="0" y="-34" width="' + n111(fw) + '" height="68" rx="8" fill="' + th.panel + '" stroke="' + th.line + '"/>' + txt(14, -12, host.label, { size: 13.5, weight: 700, fill: th.ink }) + txt(14, 8, F3.formula, { size: 12.5, font: MONO, fill: th.muted }) + txt(14, 24, "Too many inputs to draw one by one", { size: 14.5, fill: th.faint }));
+        C2.grow(0, -34, fw, 34);
+        z = Vs.V(host, idx);
+        x = fw;
+      }
+      var cur = z, steps2 = F3.kind === "pass" ? chain2 : chain2.slice(1);
+      steps2.forEach(function(n) {
+        var nx = x + 96;
+        if (ACT[n.type]) {
+          var W3 = 190, H2 = 140, out = ACT[n.type].f(cur), rx = Math.max(4, Math.ceil(Math.abs(cur) * 1.25));
+          var ylo = Math.min(-0.5, ACT[n.type].f(-rx)), yhi = Math.max(1, ACT[n.type].f(rx));
+          var px = function(v2) {
+            return nx + (v2 + rx) / (2 * rx) * W3;
+          }, py = function(v2) {
+            return cy + H2 / 2 - (v2 - ylo) / (yhi - ylo) * H2;
+          };
+          var path = "";
+          for (var i = 0; i <= 80; i++) {
+            var v = -rx + 2 * rx * i / 80;
+            path += (i ? "L" : "M") + n111(px(v)) + " " + n111(py(ACT[n.type].f(v)));
+          }
+          C2.add('<line x1="' + x + '" y1="' + cy + '" x2="' + (nx - 6) + '" y2="' + cy + '" stroke="' + th.edge + '" stroke-width="1.3" marker-end="url(#dz-arrow)"/>' + txt((x + nx) / 2, cy - 8, "z = " + f2(cur), { anchor: "middle", size: 14.5, font: MONO, fill: th.muted }));
+          C2.add('<rect x="' + nx + '" y="' + (cy - H2 / 2 - 26) + '" width="' + W3 + '" height="' + (H2 + 50) + '" rx="8" fill="' + th.panel + '" stroke="' + th.line + '"/>');
+          C2.add('<line x1="' + nx + '" x2="' + (nx + W3) + '" y1="' + n111(py(0)) + '" y2="' + n111(py(0)) + '" stroke="' + th.faint + '" stroke-width="0.7"/><line x1="' + n111(px(0)) + '" x2="' + n111(px(0)) + '" y1="' + (cy - H2 / 2) + '" y2="' + (cy + H2 / 2) + '" stroke="' + th.faint + '" stroke-width="0.7"/>');
+          C2.add('<path d="' + path + '" fill="none" stroke="' + th.accent + '" stroke-width="2"/>');
+          C2.add('<line x1="' + n111(px(cur)) + '" x2="' + n111(px(cur)) + '" y1="' + n111(py(0)) + '" y2="' + n111(py(out)) + '" stroke="' + th.grad + '" stroke-dasharray="3 2"/><line x1="' + n111(px(cur)) + '" x2="' + n111(px(0)) + '" y1="' + n111(py(out)) + '" y2="' + n111(py(out)) + '" stroke="' + th.grad + '" stroke-dasharray="3 2"/><circle cx="' + n111(px(cur)) + '" cy="' + n111(py(out)) + '" r="4.5" fill="' + th.grad + '"/>');
+          C2.add(txt(nx + 10, cy - H2 / 2 - 10, (NN.LAYERS[n.type] ? NN.LAYERS[n.type].label({ n: [], flags: {} }) : n.type) + "(z) = " + ACT[n.type].tex, { size: 12.5, weight: 600, fill: th.ink }));
+          C2.add(txt(nx + W3 - 10, cy + H2 / 2 + 16, "f(" + f2(cur) + ") = " + f2(out), { anchor: "end", size: 14.5, font: MONO, weight: 600, fill: th.grad }));
+          C2.grow(nx, cy - H2 / 2 - 26, nx + W3, cy + H2 / 2 + 24);
+          cur = out;
+          x = nx + W3;
+        } else if (n.type === "softmax") {
+          cur = softmaxBars(C2, M, Vs, n, idx, nx, cy, th, x, cur);
+          x = nx + 220;
+        } else {
+          var bw = 170, nv = Vs.V(n, idx), lbl = n.label;
+          var extra = n.type === "bn" || n.type === "ln" || n.type === "gn" ? "γ " + f2(Vs.param(n, "gamma", [idx[0]])) + " · β " + f2(Vs.param(n, "beta", [idx[0]])) : n.type === "dropout" ? "identity when presenting" : "";
+          C2.add('<line x1="' + x + '" y1="' + cy + '" x2="' + (nx - 6) + '" y2="' + cy + '" stroke="' + th.edge + '" stroke-width="1.3" marker-end="url(#dz-arrow)"/>' + txt((x + nx) / 2, cy - 8, f2(cur), { anchor: "middle", size: 14.5, font: MONO, fill: th.muted }));
+          C2.add('<rect x="' + nx + '" y="' + (cy - 26) + '" width="' + bw + '" height="52" rx="8" fill="' + th.panel + '" stroke="' + th.line + '"/>' + txt(nx + bw / 2, cy - 6, lbl, { anchor: "middle", size: 13.5, weight: 600, fill: th.ink }) + txt(nx + bw / 2, cy + 12, extra, { anchor: "middle", size: 11.5, font: MONO, fill: th.muted }));
+          C2.grow(nx, cy - 26, nx + bw, cy + 26);
+          cur = nv;
+          x = nx + bw;
+        }
+      });
+      var last = chain2.length ? chain2[chain2.length - 1] : host, outV = Vs.V(M.nodes[last.id], idx), ox = x + 70;
+      C2.add('<line x1="' + x + '" y1="' + cy + '" x2="' + (ox - 22) + '" y2="' + cy + '" stroke="' + th.edge + '" stroke-width="1.3" marker-end="url(#dz-arrow)"/>');
+      C2.add('<circle cx="' + ox + '" cy="' + cy + '" r="18" fill="' + heat(outV, Math.max(1e-6, Math.abs(outV)), !Vs.nonneg(M.nodes[last.id]), th) + '" stroke="' + th.accent + '" stroke-width="2.2"/>' + txt(ox, cy + 36, f2(outV), { anchor: "middle", size: 14.5, weight: 700, font: MONO, fill: th.ink }) + txt(ox, cy - 28, "unit " + idxText(idx), { anchor: "middle", size: 14.5, font: MONO, fill: th.muted }));
+      C2.grow(ox - 40, cy - 40, ox + 40, cy + 44);
+      return { svg: C2.svg(th, 24), F: F3, chain: neuronChain(G2, M, nid), out: outV, z };
+    }
+    function softmaxBars(C2, M, Vs, n, idx, nx, cy, th, x, cur) {
+      var s = n.out, N3 = s.d[s.d.length - 1], row = idx.slice(0, -1), me = idx[idx.length - 1], pick2 = [];
+      var all = [];
+      for (var q = 0; q < Math.min(N3, 2e3); q++) all.push({ q, p: Vs.V(n, row.concat([q])) });
+      all.sort(function(a, b) {
+        return b.p - a.p;
+      });
+      var cap = N3 <= 12 ? N3 : 8;
+      pick2 = all.slice(0, cap);
+      if (!pick2.some(function(e) {
+        return e.q === me;
+      })) pick2[cap - 1] = { q: me, p: Vs.V(n, idx) };
+      pick2.sort(function(a, b) {
+        return a.q - b.q;
+      });
+      var W3 = 200, H2 = 140, bw = W3 / pick2.length, mx = Math.max.apply(null, pick2.map(function(e) {
+        return e.p;
+      }));
+      C2.add('<line x1="' + x + '" y1="' + cy + '" x2="' + (nx - 6) + '" y2="' + cy + '" stroke="' + th.edge + '" stroke-width="1.3" marker-end="url(#dz-arrow)"/>' + txt((x + nx) / 2, cy - 8, "z = " + f2(cur), { anchor: "middle", size: 14.5, font: MONO, fill: th.muted }));
+      C2.add('<rect x="' + nx + '" y="' + (cy - H2 / 2 - 26) + '" width="' + (W3 + 20) + '" height="' + (H2 + 54) + '" rx="8" fill="' + th.panel + '" stroke="' + th.line + '"/>' + txt(nx + 10, cy - H2 / 2 - 10, "softmax: e^z / Σ e^z over " + N3.toLocaleString("en-US"), { size: 12.5, weight: 600, fill: th.ink }));
+      pick2.forEach(function(e, k) {
+        var h = e.p / mx * (H2 - 20), bx = nx + 10 + k * bw;
+        C2.add('<rect x="' + n111(bx + 2) + '" y="' + n111(cy + H2 / 2 - h) + '" width="' + n111(bw - 4) + '" height="' + n111(h) + '" fill="' + (e.q === me ? th.grad : th.accent) + '" fill-opacity="' + (e.q === me ? 1 : 0.5) + '"/>' + txt(bx + bw / 2, cy + H2 / 2 + 12, String(e.q), { anchor: "middle", size: 13.5, font: MONO, fill: e.q === me ? th.grad : th.faint }));
+      });
+      C2.grow(nx, cy - H2 / 2 - 26, nx + W3 + 20, cy + H2 / 2 + 28);
+      return Vs.V(n, idx);
+    }
+    function thumbnail(C2, Vs, t, th, x, y) {
+      var s = t.I.out, side = 90, rs = sample(s.d[1], 18), cs = sample(s.d[2], 18), cell = side / Math.max(rs.length, cs.length), vals = [];
+      rs.forEach(function(r) {
+        cs.forEach(function(q) {
+          vals.push(Vs.V(t.I, [t.c, r, q]));
+        });
+      });
+      var sc = scaleOf(vals, !Vs.nonneg(t.I)), k = 0, g = "";
+      rs.forEach(function(r, ri) {
+        cs.forEach(function(q, cj) {
+          g += '<rect x="' + n111(x + cj * cell) + '" y="' + n111(y + ri * cell) + '" width="' + n111(cell + 0.2) + '" height="' + n111(cell + 0.2) + '" fill="' + heat(vals[k++], sc, !Vs.nonneg(t.I), th) + '"/>';
+        });
+      });
+      var fx = side / s.d[2], fy = side / s.d[1];
+      g += '<rect x="' + n111(x + Math.max(0, t.x0) * fx) + '" y="' + n111(y + Math.max(0, t.y0) * fy) + '" width="' + n111(Math.max(3, t.k * fx)) + '" height="' + n111(Math.max(3, t.k * fy)) + '" fill="none" stroke="' + th.grad + '" stroke-width="2"/>';
+      C2.add(g + txt(x, y - 6, "Where it looks: channel " + t.c + " of " + t.I.label.split(",")[0], { size: 14.5, fill: th.muted }));
+      C2.grow(x, y - 16, x + side, y + side);
+    }
+    return { Values, layerTensors, drawLayer, drawTensor, drawSlice, drawNeuron, neuronChain, fanInTerms, ACT, OPS, f2, idxText, shapeText };
+  }();
+  var VIEWS = ["blocks", "tensors", "neurons", "table"];
+  var FLOWS = ["down", "up", "right"];
+  var LIMIT = { spec: 2e4, title: 80, path: 400, steps: 60, open: 100, states: 600 };
+  var FIELDS = ["spec", "title", "view", "flow", "fold", "shapes", "open", "zoom", "explore", "theme", "steps", "stepStart"];
+  function str8(v, n) {
+    return typeof v === "string" ? v.slice(0, n) : "";
+  }
+  function cleanStep(s) {
+    if (!s || typeof s !== "object") return null;
+    if (s.build) return { build: true };
+    if (s.pass === "forward" || s.pass === "backward") return { pass: s.pass };
+    if (typeof s.open === "string" && s.open.trim()) return { open: s.open.slice(0, LIMIT.title) };
+    if (typeof s.close === "string" && s.close.trim()) return { close: s.close.slice(0, LIMIT.title) };
+    if (typeof s.zoom === "string") return { zoom: s.zoom.slice(0, LIMIT.path) };
+    return null;
+  }
+  function clean(el) {
+    el = el || {};
+    var m = {}, n = 0;
+    m.spec = str8(el.spec, LIMIT.spec);
+    m.title = str8(el.title, LIMIT.title);
+    m.view = VIEWS.indexOf(el.view) >= 0 ? el.view : "blocks";
+    m.flow = FLOWS.indexOf(el.flow) >= 0 ? el.flow : "down";
+    m.fold = el.fold !== false;
+    m.shapes = el.shapes !== false;
+    m.open = {};
+    if (el.open && typeof el.open === "object" && !Array.isArray(el.open)) {
+      Object.keys(el.open).forEach(function(k) {
+        if (n < LIMIT.open && typeof el.open[k] === "boolean" && k.length <= LIMIT.title) {
+          m.open[k] = el.open[k];
+          n++;
+        }
+      });
+    }
+    m.zoom = str8(el.zoom, LIMIT.path);
+    m.explore = el.explore === "none" ? "none" : "all";
+    m.theme = el.theme === "light" ? "light" : "dark";
+    m.steps = (Array.isArray(el.steps) ? el.steps : []).slice(0, LIMIT.steps).map(cleanStep).filter(Boolean);
+    var s = Math.round(Number(el.stepStart));
+    m.stepStart = s >= 1 && s <= 1e3 ? s : 1;
+    return m;
+  }
+  function fromTemplate2(key, dark) {
+    var t = TEMPLATES.filter(function(x) {
+      return x.key === key;
+    })[0] || TEMPLATES[0];
+    return clean({ spec: t.text, title: t.name, view: t.view, flow: t.dir, theme: dark === false ? "light" : "dark" });
+  }
+  var cache5 = {}, cacheOrder = [];
+  function context(m, open) {
+    var key = [m.spec, m.view, m.fold ? 1 : 0, JSON.stringify(open || {})].join("|");
+    var hit = cache5[key];
+    if (hit) return hit;
+    var M = NN.parse(m.spec), closed = {};
+    M.groups.forEach(function(g) {
+      var o = open && open[g.name];
+      closed[g.id] = o == null ? !!g.collapsed : !o;
+    });
+    var G2 = NN.graph(M, { fold: m.view === "tensors" ? true : m.fold, closed });
+    hit = { M, G: G2, closed, Vs: null };
+    hit.values = function() {
+      return hit.Vs || (hit.Vs = DRILL.Values(M));
+    };
+    cache5[key] = hit;
+    cacheOrder.push(key);
+    if (cacheOrder.length > 30) delete cache5[cacheOrder.shift()];
+    return hit;
+  }
+  function contextAll(m) {
+    var M = context(m, m.open).M, open = {};
+    M.groups.forEach(function(g) {
+      open[g.name] = true;
+    });
+    return context(m, open);
+  }
+  function stepCount(m, ctx) {
+    if (m.view === "table" || ctx.M.errors.length) return 0;
+    if (m.view === "neurons") {
+      var L = NN.neuronLayers(ctx.M, ctx.G);
+      return L ? L.length : 0;
+    }
+    return ctx.G.nodes.length;
+  }
+  var expandCache = {};
+  function expand(m) {
+    var key = JSON.stringify([m.spec, m.view, m.fold, m.open, m.zoom, m.steps]);
+    if (expandCache[key]) return expandCache[key];
+    var open = m.open, states = [], first = m.steps[0];
+    states.push(first && first.build ? { mode: "build", k: 0, open, zoom: "" } : { mode: "none", k: 0, open, zoom: m.zoom });
+    m.steps.forEach(function(s, i) {
+      if (states.length > LIMIT.states) return;
+      if (s.build || s.pass) {
+        var n = stepCount(m, context(m, open));
+        for (var k = 1; k <= n && states.length <= LIMIT.states; k++) states.push({ mode: s.build ? "build" : s.pass, k, open, zoom: "", entry: i });
+      } else if (s.open != null || s.close != null) {
+        open = JSON.parse(JSON.stringify(open));
+        open[s.open != null ? s.open : s.close] = s.open != null;
+        states.push({ mode: "none", k: 0, open, zoom: "", entry: i });
+      } else states.push({ mode: "none", k: 0, open, zoom: s.zoom, entry: i });
+    });
+    if (Object.keys(expandCache).length > 30) expandCache = {};
+    expandCache[key] = states;
+    return states;
+  }
+  function stateAt(m, step) {
+    var st = expand(m);
+    return st[Math.max(0, Math.min(st.length - 1, step | 0))];
+  }
+  var SEP = " › ";
+  function nodeNames(M) {
+    var seen = {}, out = [];
+    M.nodes.forEach(function(n) {
+      var L = n.label || n.type;
+      seen[L] = (seen[L] || 0) + 1;
+      out[n.id] = seen[L] > 1 ? L + " #" + seen[L] : L;
+    });
+    return out;
+  }
+  function findNode(M, name50) {
+    var names = nodeNames(M), i;
+    for (i = 0; i < M.nodes.length; i++) if (names[i] === name50) return M.nodes[i];
+    if (name50.charAt(0) === "@") {
+      for (i = 0; i < M.nodes.length; i++) if (M.nodes[i].a.name === name50.slice(1)) return M.nodes[i];
+    }
+    for (i = 0; i < M.nodes.length; i++) if (M.nodes[i].label === name50) return M.nodes[i];
+    return null;
+  }
+  function tensorsOf(ctx, key) {
+    var d = ctx.G.byKey[key];
+    if (!d || d.kind !== "layer") return [];
+    ctx.lt = ctx.lt || {};
+    return ctx.lt[key] || (ctx.lt[key] = DRILL.layerTensors(ctx.M, ctx.G, ctx.values(), d).tensors);
+  }
+  function tensorNames(list) {
+    var seen = {}, out = {};
+    list.forEach(function(T2) {
+      seen[T2.name] = (seen[T2.name] || 0) + 1;
+      out[T2.tid] = seen[T2.name] > 1 ? T2.name + " #" + seen[T2.name] : T2.name;
+    });
+    return out;
+  }
+  function lastOf(d) {
+    return d.chips.length ? d.chips[d.chips.length - 1] : d.node;
+  }
+  function defaultUnit(ctx, frames, i) {
+    var p = frames[i - 1];
+    if (!p) return null;
+    if (p.lv === "layer") return lastOf(ctx.G.byKey[p.key]).id;
+    if (p.lv === "tensor" || p.lv === "slice") {
+      var T2 = tensorsOf(ctx, p.key).filter(function(t) {
+        return t.tid === p.tid;
+      })[0];
+      return T2 && T2.unit != null ? T2.unit : null;
+    }
+    return null;
+  }
+  function pathOf(ctx, frames) {
+    var names = nodeNames(ctx.M), parts = [];
+    frames.forEach(function(f, i) {
+      if (f.lv === "layer") parts.push(names[ctx.G.byKey[f.key].node.id]);
+      else if (f.lv === "tensor") parts.push(tensorNames(tensorsOf(ctx, f.key))[f.tid] || f.tid);
+      else if (f.lv === "slice") parts.push("channel " + f.c);
+      else parts.push(DRILL.idxText(f.idx) + (f.nid === defaultUnit(ctx, frames, i) ? "" : " of " + names[f.nid]));
+    });
+    return parts.join(SEP);
+  }
+  function resolve(ctx, path) {
+    var segs = String(path || "").split("›").map(function(s2) {
+      return s2.trim();
+    }).filter(Boolean), frames = [];
+    if (!segs.length || ctx.M.errors.length) return { frames: [], ok: !segs.length };
+    var n = findNode(ctx.M, segs[0]), d = n && ctx.G.map[n.id];
+    if (!d || d.kind !== "layer") return { frames: [], ok: false };
+    frames.push({ lv: "layer", key: d.key });
+    for (var i = 1; i < segs.length; i++) {
+      var s = segs[i], m, prev = frames[frames.length - 1];
+      if (m = /^channel\s+(\d+)$/i.exec(s)) {
+        if (prev.lv !== "tensor") break;
+        var T0 = tensorsOf(ctx, prev.key).filter(function(t) {
+          return t.tid === prev.tid;
+        })[0];
+        if (!T0 || T0.s.t !== "img" || +m[1] >= T0.s.d[0]) break;
+        frames.push({ lv: "slice", key: prev.key, tid: prev.tid, c: +m[1] });
+      } else if (m = /^\(?\s*(-?\d+(?:\s*,\s*-?\d+)*)\s*\)?(?:\s+of\s+(.+))?$/.exec(s)) {
+        var idx = m[1].split(",").map(function(v) {
+          return +v;
+        }), nid;
+        if (m[2]) {
+          var un = findNode(ctx.M, m[2]);
+          nid = un ? un.id : null;
+        } else nid = defaultUnit(ctx, frames.concat([{ lv: "neuron" }]), frames.length);
+        var node = nid != null && ctx.M.nodes[nid];
+        if (!node || !node.out || !inShape(node.out, idx)) break;
+        frames.push({ lv: "neuron", key: frames[0].key, nid, idx });
+      } else {
+        if (prev.lv !== "layer") break;
+        var list = tensorsOf(ctx, prev.key), tn = tensorNames(list), hit = null;
+        list.forEach(function(T2) {
+          if (!hit && (tn[T2.tid] === s || T2.name === s)) hit = T2;
+        });
+        if (!hit) break;
+        frames.push({ lv: "tensor", key: prev.key, tid: hit.tid });
+      }
+    }
+    return { frames, ok: frames.length === segs.length };
+  }
+  function inShape(s, idx) {
+    if (idx.length !== s.d.length) return false;
+    for (var i = 0; i < idx.length; i++) if (idx[i] < 0 || idx[i] >= s.d[i] || idx[i] !== Math.floor(idx[i])) return false;
+    return true;
+  }
+  function findT(ctx, f) {
+    return tensorsOf(ctx, f.key).filter(function(t) {
+      return t.tid === f.tid;
+    })[0] || null;
+  }
+  function frameLabel(ctx, f) {
+    if (f.lv === "layer") return ctx.G.byKey[f.key].label;
+    if (f.lv === "tensor") {
+      var T2 = findT(ctx, f);
+      return T2 ? T2.name + " " + DRILL.shapeText(T2.s) : "?";
+    }
+    if (f.lv === "slice") return "Channel " + f.c;
+    var n = ctx.M.nodes[f.nid], d = ctx.G.byKey[f.key], mine = d && d.kind === "layer" && DRILL.neuronChain(ctx.G, ctx.M, f.nid)[0] === d.node, dn = ctx.G.map[f.nid];
+    return "Unit " + DRILL.idxText(f.idx) + (mine ? "" : " of " + (dn && dn.kind === "layer" ? dn.label : n.label));
+  }
+  function trailOf(m, ctx, frames) {
+    var g = ctx.G.byKey[frames[0].key].groups, out = [{ label: m.title || "Network", depth: 0 }];
+    if (g && g.length) out.push({ label: g.map(function(id) {
+      return ctx.M.groups[id].name;
+    }).join(SEP), group: true });
+    frames.forEach(function(f, i) {
+      out.push({ label: frameLabel(ctx, f), depth: i + 1 });
+    });
+    return out;
+  }
+  function own(svg) {
+    var h = 2166136261;
+    for (var i = 0; i < svg.length; i += 7) {
+      h ^= svg.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return svg.replace(/(nn|dz)-arrow/g, "$1-arrow-" + (h >>> 0).toString(36));
+  }
+  function msgSvg(text, dark) {
+    var ink2 = dark ? "#aab3c4" : "#4c5566";
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" preserveAspectRatio="xMidYMid meet"><text x="240" y="64" text-anchor="middle" font-family="' + SANS_UI + '" font-size="14" fill="' + ink2 + '">' + escX(text) + "</text></svg>";
+  }
+  var SANS_UI = "'Helvetica Neue', Arial, sans-serif";
+  function escX(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function aspectOf(model, opts) {
+    var a = opts && opts.aspect || model && model.aspect || (model && model.width > 0 && model.height > 0 ? model.width / model.height : 0);
+    return a > 0.2 && a < 12 ? Math.round(a * 100) / 100 : 0;
+  }
+  function netDrawing(m, ctx, state, aspect) {
+    var dark = m.theme !== "light", M = ctx.M, G2 = ctx.G;
+    if (!M.nodes.length) return { svg: msgSvg("Write a layer a line, starting with an input: input 1x28x28", dark), w: 480, h: 120, empty: true };
+    var o = { dir: m.flow, shapes: m.shapes, dark, closed: ctx.closed, aspect: aspect || 0, state: state && state.mode !== "none" ? { mode: state.mode, k: state.k } : {} }, out;
+    if (m.view === "blocks") out = NN.drawBlocks(M, G2, o);
+    else if (m.view === "tensors") out = NN.drawTensors(M, G2, o);
+    else if (m.view === "neurons") out = NN.drawNeurons(M, G2, o);
+    else out = NN.drawTable(M, G2, o);
+    if (!out) return { svg: msgSvg("The neuron view draws fully connected networks: try Blocks or Tensors", dark), w: 480, h: 120, empty: true };
+    return out;
+  }
+  function levelSvg(m, ctx, frames) {
+    var f = frames[frames.length - 1], o = { dark: m.theme !== "light" }, Vs = ctx.values();
+    if (f.lv === "layer") return DRILL.drawLayer(ctx.M, ctx.G, Vs, ctx.G.byKey[f.key], o).svg;
+    if (f.lv === "tensor") return DRILL.drawTensor(ctx.M, findT(ctx, f), o);
+    if (f.lv === "slice") return DRILL.drawSlice(ctx.M, findT(ctx, f), f.c, o);
+    return DRILL.drawNeuron(ctx.M, ctx.G, Vs, f.nid, f.idx, o).svg;
+  }
+  function viewBoxOf(svg) {
+    var v = /viewBox="([^"]+)"/.exec(svg);
+    return v ? v[1].split(/\s+/).map(Number) : [0, 0, 400, 300];
+  }
+  function still(model, opts) {
+    opts = opts || {};
+    var m = clean(model), aspect = aspectOf(model, opts), state = opts.step == null ? { mode: "none", k: 0, open: m.open, zoom: m.zoom } : stateAt(m, opts.step);
+    var ctx = context(m, state.open), dark = m.theme !== "light";
+    var frames = state.zoom ? resolve(contextAll(m), state.zoom).frames : [];
+    var svg;
+    if (frames.length) {
+      var all = contextAll(m), inner = levelSvg(m, all, frames), vb = viewBoxOf(inner), W3 = vb[2], H2 = vb[3];
+      var fs = Math.max(11, W3 / 60), band = fs * 2.2;
+      var trail = trailOf(m, all, frames).map(function(t) {
+        return t.label;
+      }).join(SEP) + "  ·  illustrative values";
+      svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W3.toFixed(1) + " " + (H2 + band).toFixed(1) + '" preserveAspectRatio="xMidYMid meet"><text x="0" y="' + (fs * 1.2).toFixed(1) + '" font-family="' + SANS_UI + '" font-size="' + fs.toFixed(1) + '" fill="' + (dark ? "#9aa4b6" : "#5b6576") + '">' + escX(trail) + "</text>" + inner.replace("<svg ", '<svg x="0" y="' + band.toFixed(1) + '" width="' + W3.toFixed(1) + '" height="' + H2.toFixed(1) + '" ') + "</svg>";
+    } else svg = netDrawing(m, ctx, state, aspect).svg;
+    svg = own(svg).replace("<svg ", '<svg style="width:100%;height:100%;display:block;overflow:visible" ');
+    if (opts.standalone) {
+      var v = viewBoxOf(svg);
+      svg = svg.replace("<svg ", '<svg width="' + Math.round(v[2] * 2) + '" height="' + Math.round(v[3] * 2) + '" ');
+    }
+    return svg;
+  }
+  function box(model) {
+    var v = viewBoxOf(still(model)), w = v[2], h = v[3], k = Math.min(1, 880 / w, 480 / h);
+    return { w: Math.max(120, Math.round(w * k)), h: Math.max(60, Math.round(h * k)) };
+  }
+  function pct2(M, p) {
+    var v = M.total ? 100 * p / M.total : 0;
+    return (v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v.toFixed(2)) + "%";
+  }
+  function bar(M, p) {
+    var v = M.total ? Math.max(1, 100 * p / M.total) : 0;
+    return '<div class="bar"><i style="width:' + v.toFixed(1) + '%"></i></div><p class="hint">' + pct2(M, p) + " of the parameters</p>";
+  }
+  function swatch(fam, dark) {
+    var c = NN.famColor(fam, dark);
+    return '<i style="background:' + c.fill + ";border-color:" + c.stroke + '"></i>';
+  }
+  function cardHtml(m, ctx, d, interactive) {
+    var M = ctx.M, dark = m.theme !== "light", html = "";
+    if (!d) {
+      var biggest = null;
+      M.nodes.forEach(function(n3) {
+        var p = n3.params * M.mult(n3);
+        if (!biggest || p > biggest.p) biggest = { n: n3, p };
+      });
+      var input = M.nodes.filter(function(n3) {
+        return n3.type === "input";
+      });
+      return '<div class="fam">The network</div><h3>' + escX(m.title || "Network") + "</h3><dl><dt>Parameters</dt><dd>" + NN.num(M.total) + "</dd><dt>In</dt><dd>" + escX(input.map(function(n3) {
+        return NN.fmt(n3.out);
+      }).join(", ") || "—") + "</dd><dt>Out</dt><dd>" + escX(NN.fmt(M.output)) + "</dd><dt>Layers</dt><dd>" + M.nodes.length + "</dd>" + (M.groups.length ? "<dt>Blocks</dt><dd>" + M.groups.length + "</dd>" : "") + "</dl>" + (biggest && biggest.p ? "<p>The most parameters: " + escX(biggest.n.label) + ", " + pct2(M, biggest.p) + " of them.</p>" : "") + (interactive ? '<p class="hint">Point at a layer for its card; click it to zoom in. Click a block to open or close it.</p>' : "");
+    }
+    if (d.kind === "group") {
+      var g = d.group;
+      html += '<div class="fam">' + swatch(d.fam, dark) + "Block" + (g.repeat > 1 ? " · repeated " + g.repeat + "×" : "") + "</div><h3>" + escX(g.name) + "</h3>";
+      html += "<dl><dt>In</dt><dd>" + escX(NN.fmt(g.inShape)) + "</dd><dt>Out</dt><dd>" + escX(NN.fmt(g.out)) + "</dd><dt>Layers</dt><dd>" + d.members.length + "</dd>";
+      html += "<dt>Parameters</dt><dd>" + (g.repeat > 1 ? NN.num(g.params) + " × " + g.repeat + " = " : "") + NN.num(g.params * g.repeat) + "</dd></dl>";
+      html += bar(M, g.params * g.repeat);
+      html += "<p>" + escX(d.members.map(function(n3) {
+        return n3.label;
+      }).join(", ")) + ".</p>" + (interactive ? '<p class="hint">Click it to open it.</p>' : "");
+      return html;
+    }
+    var n = d.node, def = NN.LAYERS[n.type], mult = M.mult(n), own2 = n.params * mult;
+    html += '<div class="fam">' + swatch(n.fam, dark) + NN.FAM[n.fam].name + "</div><h3>" + escX(n.label) + "</h3><p>" + escX(def.desc) + "</p>";
+    if (n.err) html += '<p class="warn">' + escX(n.err) + "</p>";
+    html += "<dl>" + (n.inShape ? "<dt>In</dt><dd>" + escX(n.inputs.map(function(i) {
+      return NN.fmt(M.nodes[i].out);
+    }).join(" and ")) + "</dd>" : "") + "<dt>Out</dt><dd>" + escX(NN.fmt(n.out)) + "</dd>";
+    html += "<dt>Parameters</dt><dd>" + (mult > 1 ? NN.num(n.params) + " × " + mult + " = " : "") + NN.num(own2) + "</dd></dl>";
+    if (own2) html += bar(M, own2);
+    if (n.info) html += '<div class="math">' + escX(n.info) + "</div>";
+    if (d.chips.length) html += "<p>Then " + escX(d.chips.map(function(x) {
+      return x.label + (x.params ? " (" + NN.num(x.params * mult) + " parameters)" : "");
+    }).join(", ")) + ".</p>";
+    if (interactive && !M.errors.length) html += '<p class="hint">Click to zoom in.</p>';
+    return html;
+  }
+  var NOTE = '<p class="hint">Values are illustrative: seeded random weights, worked out exactly from the layer below wherever that’s quick, so the levels agree.</p>';
+  function levelCardHtml(m, ctx, frames) {
+    var f = frames[frames.length - 1], d = ctx.G.byKey[frames[0].key], dark = m.theme !== "light", html = "";
+    if (f.lv === "layer") {
+      var LT = DRILL.layerTensors(ctx.M, ctx.G, ctx.values(), d);
+      return cardHtml(m, ctx, d, false) + LT.ops.map(function(op) {
+        return '<div class="math"><b>' + escX(op.n.label) + "</b><br>" + escX(op.formula) + "</div>";
+      }).join("") + '<p class="hint">Click a tensor, in, out or learned, to look inside it.</p>';
+    }
+    if (f.lv === "tensor" || f.lv === "slice") {
+      var T2 = findT(ctx, f), count = T2.s.d.reduce(function(a, b) {
+        return a * b;
+      }, 1);
+      html += '<div class="fam">' + (f.lv === "slice" ? "One channel" : T2.param ? "Learned tensor" : "Tensor") + "</div><h3>" + escX(f.lv === "slice" ? "Channel " + f.c + " of " + T2.name.toLowerCase() : T2.name) + "</h3><p>" + escX(T2.role) + ".</p>";
+      html += "<dl><dt>Shape</dt><dd>" + escX(f.lv === "slice" ? T2.s.d[1] + "×" + T2.s.d[2] : DRILL.shapeText(T2.s)) + "</dd><dt>Values</dt><dd>" + NN.num(f.lv === "slice" ? T2.s.d[1] * T2.s.d[2] : count) + "</dd><dt>Layer</dt><dd>" + escX(d.label) + "</dd></dl>";
+      html += '<p class="hint">' + (T2.s.t === "img" && f.lv === "tensor" ? "Click a channel to open it." : T2.unit != null || T2.unitOf ? "Click a unit to see how it’s computed." : "Point at a value to read it.") + "</p>" + NOTE;
+      return html;
+    }
+    var Vs = ctx.values(), R2 = DRILL.drawNeuron(ctx.M, ctx.G, Vs, f.nid, f.idx, { dark }), host = R2.chain[0], F3 = R2.F, f2 = DRILL.f2;
+    html += '<div class="fam">One unit</div><h3>Unit ' + escX(DRILL.idxText(f.idx)) + "</h3><p>" + escX(R2.chain.map(function(n) {
+      return n.label;
+    }).join(", then ")) + ".</p>";
+    html += "<dl>" + (F3.fanin ? "<dt>Inputs</dt><dd>" + NN.num(F3.fanin) + "</dd>" : "") + (F3.kind === "sum" ? "<dt>z</dt><dd>" + f2(R2.z) + "</dd>" : "") + "<dt>Output</dt><dd>" + f2(R2.out) + "</dd></dl>";
+    var lines = [], cur = R2.z;
+    if (F3.kind === "sum") lines.push("z = Σ w·x" + (F3.b ? " + b" : "") + " = " + f2(R2.z));
+    if (F3.kind === "max" || F3.kind === "mean") lines.push(F3.note + " = " + f2(R2.z));
+    R2.chain.slice(F3.kind === "pass" && DRILL.ACT[host.type] ? 0 : 1).forEach(function(n) {
+      var v = Vs.V(n, f.idx);
+      lines.push((DRILL.ACT[n.type] ? n.label + "(" + f2(cur) + ")" : n.label) + " = " + f2(v));
+      cur = v;
+    });
+    if (lines.length) html += '<div class="math">' + lines.map(escX).join("<br>") + "</div>";
+    html += (F3.terms && F3.terms.length || F3.kind === "pass" ? '<p class="hint">Click an input to follow it back a layer.</p>' : "") + NOTE;
+    return html;
+  }
+  var CSS = [
+    ".pxnn{position:absolute;inset:0;font-family:" + SANS_UI + "}",
+    ".pxnn-canvas{position:absolute;inset:0}",
+    ".pxnn-zoomed .pxnn-canvas{top:26px}",
+    ".pxnn-canvas>svg{width:100%;height:100%;display:block;overflow:visible}",
+    ".pxnn-trail{position:absolute;left:0;right:0;top:0;height:22px;display:none;align-items:center;gap:5px;font-size:12px;line-height:1;white-space:nowrap;overflow:hidden}",
+    ".pxnn-zoomed .pxnn-trail{display:flex}",
+    ".pxnn-trail button{font:inherit;height:22px;padding:0 8px;border-radius:11px;border:1px solid transparent;cursor:pointer;background:rgba(127,140,170,.16);color:inherit}",
+    ".pxnn-trail button:hover{border-color:currentColor}",
+    ".pxnn-trail .now{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;font-weight:600;background:rgba(127,140,170,.32)}",
+    ".pxnn-trail .sep,.pxnn-trail .grp,.pxnn-trail .note{opacity:.6}",
+    ".pxnn-trail .note{margin-left:auto;font-size:10.5px}",
+    ".pxnn .nn-node[data-key]{cursor:zoom-in}",
+    ".pxnn .nn-node[data-group],.pxnn .nn-toggle{cursor:pointer}",
+    ".pxnn .nn-node.hot rect,.pxnn .nn-node.hot circle,.pxnn .nn-node.hot path{stroke-width:2.4}",
+    ".pxnn .nn-node.dz{cursor:zoom-in}",
+    ".pxnn .nn-node.dz:not([data-tid]):not([data-c]):not([data-nid]){cursor:default}",
+    ".pxnn .nn-node.dz:hover rect.dz-hit{stroke:currentColor;stroke-width:1.5}",
+    ".pxnn .nn-node.dz:hover circle{stroke-width:2.4}",
+    ".pxnn-still .nn-node,.pxnn-still .nn-toggle{cursor:default!important}",
+    ".pxnn-float{position:absolute;z-index:5;width:250px;padding:10px 12px;border-radius:8px;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.28);font-size:12px;line-height:1.4}",
+    ".pxnn-card .fam{display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}",
+    ".pxnn-card .fam i{display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid}",
+    ".pxnn-card h3{margin:4px 0 6px;font-size:14px;font-weight:600}",
+    ".pxnn-card p{margin:6px 0}",
+    ".pxnn-card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0}",
+    ".pxnn-card dt{opacity:.65}",
+    ".pxnn-card dd{margin:0;font-variant-numeric:tabular-nums}",
+    ".pxnn-card .math{margin:6px 0;padding:6px 8px;border-radius:5px;background:rgba(127,140,170,.14);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere}",
+    ".pxnn-card .hint{opacity:.65;font-size:11px}",
+    ".pxnn-card .warn{color:#f5a524}",
+    ".pxnn-card .bar{height:5px;border-radius:3px;background:rgba(127,140,170,.25);overflow:hidden;margin-top:6px}",
+    ".pxnn-card .bar i{display:block;height:100%;background:currentColor;opacity:.7}"
+  ].join("\n");
+  function ensureCss(doc) {
+    if (doc.getElementById("pxnn-css")) return;
+    var s = doc.createElement("style");
+    s.id = "pxnn-css";
+    s.textContent = CSS;
+    doc.head.appendChild(s);
+  }
+  function attach(root, model, opts) {
+    opts = opts || {};
+    var doc = root.ownerDocument, m = clean(model), aspect = aspectOf(model, opts), step = opts.step || 0;
+    ensureCss(doc);
+    var V = { open: null, frames: [], mode: "none", k: 0, hover: null, touched: false };
+    root.innerHTML = '<div class="pxnn"><div class="pxnn-trail"></div><div class="pxnn-canvas"></div></div>';
+    var wrap = root.firstChild, trail = wrap.firstChild, canvas = wrap.lastChild, float = null;
+    if (!opts.card) {
+      float = doc.createElement("div");
+      float.className = "pxnn-card pxnn-float";
+      float.style.display = "none";
+      wrap.appendChild(float);
+    }
+    if (m.explore === "none" && !opts.editor) wrap.classList.add("pxnn-still");
+    function ctxNow() {
+      return context(m, V.open);
+    }
+    function setState(st) {
+      V.open = st.open;
+      V.mode = st.mode;
+      V.k = st.k;
+      V.hover = null;
+      V.touched = false;
+      V.frames = st.zoom ? resolve(contextAll(m), st.zoom).frames : [];
+    }
+    function colors() {
+      var dark = m.theme !== "light";
+      return { ink: dark ? "#e9edf4" : "#17202b", bg: dark ? "#262b3a" : "#ffffff", line: dark ? "#3d4558" : "#d5dae3" };
+    }
+    function draw() {
+      var c = colors(), z = V.frames.length > 0;
+      wrap.classList.toggle("pxnn-zoomed", z);
+      wrap.style.color = c.ink;
+      if (z) {
+        var all = contextAll(m);
+        canvas.innerHTML = own(levelSvg(m, all, V.frames));
+        var html = "";
+        trailOf(m, all, V.frames).forEach(function(t, i, arr) {
+          if (i) html += '<span class="sep">›</span>';
+          if (t.group) html += '<span class="grp">' + escX(t.label) + "</span>";
+          else if (i === arr.length - 1) html += '<span class="now">' + escX(t.label) + "</span>";
+          else html += '<button type="button" data-depth="' + t.depth + '">' + escX(t.label) + "</button>";
+        });
+        trail.innerHTML = html + '<span class="note">Illustrative values</span>';
+      } else {
+        canvas.innerHTML = own(netDrawing(m, ctxNow(), { mode: V.mode, k: V.k }, aspect).svg);
+        trail.innerHTML = "";
+      }
+      if (float) {
+        float.style.background = c.bg;
+        float.style.border = "1px solid " + c.line;
+        float.style.color = c.ink;
+      }
+      card();
+      changed();
+    }
+    function card() {
+      var ctx = ctxNow();
+      if (opts.card) {
+        opts.card.innerHTML = '<div class="pxnn-card">' + (V.frames.length ? levelCardHtml(m, contextAll(m), V.frames) : cardHtml(m, ctx, V.hover && ctx.G.byKey[V.hover], true)) + "</div>";
+        return;
+      }
+      var d = !V.frames.length && V.hover && ctx.G.byKey[V.hover];
+      if (!d) {
+        float.style.display = "none";
+        return;
+      }
+      float.innerHTML = cardHtml(m, ctx, d, m.explore !== "none");
+      float.style.display = "block";
+      var node = canvas.querySelector('[data-key="' + V.hover + '"]');
+      if (!node) return;
+      var R2 = root.getBoundingClientRect(), r = node.getBoundingClientRect(), sx = R2.width / (root.offsetWidth || R2.width) || 1;
+      var left = (r.right - R2.left) / sx + 10, top = (r.top - R2.top) / sx;
+      if (left + 260 > root.offsetWidth && (r.left - R2.left) / sx > 260) left = (r.left - R2.left) / sx - 260;
+      float.style.left = Math.max(0, left) + "px";
+      float.style.top = Math.max(0, Math.min(top, root.offsetHeight - float.offsetHeight)) + "px";
+    }
+    function markHot() {
+      canvas.querySelectorAll(".nn-node").forEach(function(g) {
+        g.classList.toggle("hot", g.getAttribute("data-key") === V.hover);
+      });
+    }
+    function changed() {
+      if (opts.onChange) opts.onChange({ path: V.frames.length ? pathOf(contextAll(m), V.frames) : "", depth: V.frames.length, open: V.open });
+    }
+    function animate(fromRect) {
+      var view = doc.defaultView;
+      if (!view || view.matchMedia && view.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var C2 = canvas.getBoundingClientRect();
+      if (!C2.width) return;
+      canvas.style.transition = "none";
+      if (fromRect && fromRect.width) {
+        canvas.style.transformOrigin = "0 0";
+        canvas.style.transform = "translate(" + (fromRect.left - C2.left) + "px," + (fromRect.top - C2.top) + "px) scale(" + Math.max(0.02, fromRect.width / C2.width) + "," + Math.max(0.02, fromRect.height / C2.height) + ")";
+        canvas.style.opacity = "0.15";
+      } else {
+        canvas.style.transformOrigin = "50% 50%";
+        canvas.style.transform = "scale(1.7)";
+        canvas.style.opacity = "0";
+      }
+      void canvas.offsetWidth;
+      canvas.style.transition = "transform 420ms cubic-bezier(.2,.75,.2,1), opacity 300ms ease-out";
+      canvas.style.transform = "none";
+      canvas.style.opacity = "1";
+      clearTimeout(animate.t);
+      animate.t = setTimeout(function() {
+        canvas.style.transition = "";
+        canvas.style.transform = "";
+        canvas.style.transformOrigin = "";
+        canvas.style.opacity = "";
+      }, 460);
+    }
+    function zoomTo(frames, fromEl) {
+      var r = fromEl ? fromEl.getBoundingClientRect() : null, deeper = frames.length > V.frames.length;
+      V.frames = frames;
+      V.hover = null;
+      V.touched = true;
+      draw();
+      animate(deeper ? r : null);
+    }
+    function zoomOut(depth) {
+      var ctx = contextAll(m), f0 = V.frames[0];
+      if (depth == null) depth = V.frames.length === 2 && V.frames[1].lv === "tensor" && ctx.G.byKey[f0.key].node.type === "input" ? 0 : V.frames.length - 1;
+      zoomTo(V.frames.slice(0, Math.max(0, depth)), null);
+    }
+    function live() {
+      return opts.editor || m.explore !== "none";
+    }
+    function onOver(e) {
+      if (V.frames.length) return;
+      var g = e.target.closest && e.target.closest("[data-key]"), k = g ? g.getAttribute("data-key") : null;
+      if (k !== V.hover) {
+        V.hover = k;
+        markHot();
+        card();
+      }
+    }
+    function onLeave() {
+      if (V.frames.length || !V.hover) return;
+      V.hover = null;
+      markHot();
+      card();
+    }
+    function onClick(e) {
+      if (!e.target.closest || !live()) return;
+      var b = e.target.closest("button[data-depth]");
+      if (b && trail.contains(b)) {
+        zoomOut(+b.getAttribute("data-depth"));
+        return;
+      }
+      if (!canvas.contains(e.target)) return;
+      var all = contextAll(m);
+      if (V.frames.length) {
+        var z = e.target.closest("[data-tid],[data-c],[data-nid]"), f = V.frames[V.frames.length - 1];
+        if (!z) return;
+        var fr = z.hasAttribute("data-tid") ? { lv: "tensor", key: f.key, tid: z.getAttribute("data-tid") } : z.hasAttribute("data-c") ? { lv: "slice", key: f.key, tid: f.tid, c: +z.getAttribute("data-c") } : { lv: "neuron", key: f.key, nid: +z.getAttribute("data-nid"), idx: z.getAttribute("data-idx").split(",").map(Number) };
+        zoomTo(V.frames.concat([fr]), z);
+        return;
+      }
+      var ctx = ctxNow();
+      if (ctx.M.errors.length) return;
+      var u = e.target.closest("[data-unit]");
+      if (u) {
+        var dn = all.G.byKey[u.closest("[data-key]").getAttribute("data-key")];
+        if (!dn) return;
+        if (dn.node.type === "input") zoomTo([{ lv: "layer", key: dn.key }, { lv: "tensor", key: dn.key, tid: "n" + dn.node.id }], u);
+        else zoomTo([{ lv: "layer", key: dn.key }, { lv: "neuron", key: dn.key, nid: lastOf(dn).id, idx: [+u.getAttribute("data-unit")] }], u);
+        return;
+      }
+      var t = e.target.closest("[data-group]");
+      if (t) {
+        var g = ctx.M.groups[+t.getAttribute("data-group")];
+        V.open = JSON.parse(JSON.stringify(V.open || {}));
+        V.open[g.name] = !!ctx.closed[g.id];
+        V.hover = null;
+        V.touched = true;
+        if (V.mode !== "none") {
+          V.mode = "none";
+          V.k = 0;
+        }
+        draw();
+        return;
+      }
+      var n = e.target.closest("[data-key]"), d = n && all.G.byKey[n.getAttribute("data-key")];
+      if (!d || d.kind !== "layer") return;
+      zoomTo(d.node.type === "input" ? [{ lv: "layer", key: d.key }, { lv: "tensor", key: d.key, tid: "n" + d.node.id }] : [{ lv: "layer", key: d.key }], n);
+    }
+    function onKey(e) {
+      if (e.key !== "Escape" || !V.frames.length) return;
+      if (e.target && e.target.closest && e.target.closest("input, textarea, select")) return;
+      e.preventDefault();
+      e.stopPropagation();
+      zoomOut(null);
+    }
+    wrap.addEventListener("mouseover", onOver);
+    wrap.addEventListener("mouseleave", onLeave);
+    wrap.addEventListener("click", onClick);
+    if (opts.keys) doc.addEventListener("keydown", onKey, true);
+    setState(stateAt(m, step));
+    draw();
+    return {
+      setStep: function(n, animateIt) {
+        var prev = V.frames.length;
+        step = n;
+        setState(stateAt(m, n));
+        draw();
+        if (animateIt && V.frames.length !== prev) animate(null);
+      },
+      setModel: function(next, keepPlace) {
+        var path = keepPlace && V.frames.length ? pathOf(contextAll(m), V.frames) : null;
+        m = clean(next);
+        aspect = aspectOf(next, opts) || aspect;
+        setState(stateAt(m, step));
+        if (keepPlace) V.frames = path ? resolve(contextAll(m), path).frames : [];
+        draw();
+      },
+      zoom: function(path) {
+        zoomTo(path ? resolve(contextAll(m), path).frames : [], null);
+      },
+      zoomOut: function() {
+        if (V.frames.length) zoomOut(null);
+      },
+      path: function() {
+        return V.frames.length ? pathOf(contextAll(m), V.frames) : "";
+      },
+      touched: function() {
+        return V.touched;
+      },
+      destroy: function() {
+        wrap.removeEventListener("mouseover", onOver);
+        wrap.removeEventListener("mouseleave", onLeave);
+        wrap.removeEventListener("click", onClick);
+        if (opts.keys) doc.removeEventListener("keydown", onKey, true);
+        root.innerHTML = "";
+      }
+    };
+  }
+  function stepText(m, s) {
+    if (s.build) return "Build it, layer by layer";
+    if (s.pass) return s.pass === "forward" ? "A forward pass" : "A backward pass";
+    if (s.open != null) return "Open " + s.open;
+    if (s.close != null) return "Close " + s.close;
+    return s.zoom ? "Zoom to " + s.zoom : "Zoom out to the network";
+  }
+  return {
+    NN,
+    DRILL,
+    TEMPLATES,
+    FIELDS,
+    VIEWS,
+    FLOWS,
+    clean,
+    fromTemplate: fromTemplate2,
+    context,
+    contextAll,
+    expand,
+    stateAt,
+    stepCount,
+    resolve,
+    pathOf,
+    still,
+    box,
+    cardHtml,
+    levelCardHtml,
+    attach,
+    CSS,
+    stepText
+  };
+}
+
+// client/src/utils/neuralNet.js
+var rt = null;
+var NN_RT = () => rt || (rt = neuralNetRuntime());
+var NEURALNET_FIELDS = ["spec", "title", "view", "flow", "fold", "shapes", "open", "zoom", "explore", "theme", "steps", "stepStart"];
+var NEURALNET_TEMPLATES = (() => {
+  const R2 = NN_RT();
+  return R2.TEMPLATES.map((t) => ({ key: t.key, name: t.name, cls: t.cls }));
+})();
+var fieldsOf2 = (m) => Object.fromEntries(NEURALNET_FIELDS.filter((k) => m[k] !== void 0).map((k) => [k, m[k]]));
+function neuralNetModel(el = {}) {
+  return fieldsOf2(NN_RT().clean(el));
+}
+function neuralNetSvg(el, opts = {}) {
+  return NN_RT().still(el, opts);
+}
+function neuralNetStepCount(el) {
+  return Math.max(0, NN_RT().expand(NN_RT().clean(el)).length - 1);
+}
+function neuralNetSteps(el) {
+  if (el?.type !== "neuralnet") return [];
+  const n = neuralNetStepCount(el), start = NN_RT().clean(el).stepStart;
+  return Array.from({ length: n }, (_, i) => [start + i, i + 1]).filter(([s]) => s <= 1e3);
+}
+function neuralNetStepMarkers(slide) {
+  let html = "";
+  for (const el of slide?.elements || []) {
+    const id = String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "");
+    for (const [n, s] of neuralNetSteps(el)) html += `<span class="fragment" data-fragment-index="${n}" data-nn-step="${id}" data-nn-step-at="${s}" aria-hidden="true" style="position:absolute;"></span>`;
+  }
+  return html;
+}
+function hasNeuralNet(presentation) {
+  return (presentation?.slides || []).some((s) => (s.elements || []).some((el) => el.type === "neuralnet"));
+}
+var escAttr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function neuralNetDeckHtml(el) {
+  const id = String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "");
+  const m = neuralNetModel(el), aspect = el.width > 0 && el.height > 0 ? Math.round(el.width / el.height * 100) / 100 : void 0;
+  return { id, attrs: ` data-nn="${id}" data-nn-config="${escAttr(JSON.stringify({ ...m, aspect }))}"`, svg: neuralNetSvg(m, { step: 0, aspect }) };
+}
+var deckScript4 = null;
+function neuralNetDeckScript() {
+  if (!deckScript4) deckScript4 = `
+    (function() {
+      var R = (${neuralNetRuntime.toString()})();
+      var items = [];
+      document.querySelectorAll('[data-nn]').forEach(function(el) {
+        // Not the overview's pictures of slides
+        if (el.closest('[inert]')) return;
+        var cfg;
+        try { cfg = JSON.parse(el.getAttribute('data-nn-config')); } catch (e) { return; }
+        items.push({ el: el, id: el.getAttribute('data-nn'), at: -1, api: R.attach(el, cfg, { step: 0 }) });
+      });
+      function stepOf(item) {
+        var slide = item.el.closest('section'), n = 0;
+        if (!slide) return 0;
+        slide.querySelectorAll('.fragment[data-nn-step]').forEach(function(m) {
+          if (m.getAttribute('data-nn-step') === item.id && m.classList.contains('visible')) n = Math.max(n, +m.getAttribute('data-nn-step-at') || 0);
+        });
+        return n;
+      }
+      function sync(ev) {
+        var forward = !!ev && ev.type === 'fragmentshown';
+        items.forEach(function(item) {
+          var n = stepOf(item);
+          if (n !== item.at) { item.api.setStep(n, forward); item.at = n; }
+        });
+      }
+      ['ready', 'fragmentshown', 'fragmenthidden'].forEach(function(name) { Reveal.on(name, sync); });
+      // On another slide, a place clicked to is let go
+      Reveal.on('slidechanged', function() {
+        items.forEach(function(item) { if (item.api.touched()) item.at = -1; });
+        sync();
+      });
+      sync();
+    })();
+`;
+  return deckScript4;
+}
+
 // client/src/utils/geometryEngine.js
 function geometryRuntime() {
   var NAME2 = /^[A-Za-zα-ωΑ-Ω][A-Za-z0-9α-ωΑ-Ω_']*$/;
@@ -24028,9 +27484,9 @@ var GEOMETRY_CSS = [
   "@keyframes pxgm-fade{from{opacity:0}to{opacity:1}}",
   "@media (prefers-reduced-motion:reduce){.pxgm-new,.pxgm-fade{animation:none}}"
 ].join("\n");
-var deckScript4 = null;
+var deckScript5 = null;
 function geometryDeckScript() {
-  if (!deckScript4) deckScript4 = `
+  if (!deckScript5) deckScript5 = `
     (function() {
       var G = (${geometryRuntime.toString()})();
       var css = document.createElement('style');
@@ -24078,7 +27534,7 @@ function geometryDeckScript() {
       sync();
     })();
 `;
-  return deckScript4;
+  return deckScript5;
 }
 var GEOMETRY_TEMPLATES = [
   { key: "euclid", name: "Euclid I.1: an equilateral triangle", script: `A = Point(-2, -1.5)
@@ -25529,15 +28985,15 @@ function periodicStepMarkers(slide) {
 function hasPeriodic(presentation) {
   return (presentation?.slides || []).some((s) => (s.elements || []).some((el) => el.type === "periodic"));
 }
-var escAttr = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+var escAttr2 = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 function periodicDeckHtml(el) {
   const s = PT.normalize(el);
   const id = String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "");
-  return { id, attrs: ` data-pt="${id}" data-pt-config="${escAttr(JSON.stringify(s))}"`, svg: PT.render(s, { mode: "deck" }) };
+  return { id, attrs: ` data-pt="${id}" data-pt-config="${escAttr2(JSON.stringify(s))}"`, svg: PT.render(s, { mode: "deck" }) };
 }
-var deckScript5 = null;
+var deckScript6 = null;
 function periodicDeckScript() {
-  if (!deckScript5) deckScript5 = `
+  if (!deckScript6) deckScript6 = `
     (function() {
       var PT = (${periodicRuntime.toString()})(${JSON.stringify(PERIODIC_ROWS)});
       var items = [];
@@ -25571,7 +29027,7 @@ function periodicDeckScript() {
       sync();
     })();
 `;
-  return deckScript5;
+  return deckScript6;
 }
 
 // client/src/utils/sphericalHarmonics.js
@@ -27469,20 +30925,20 @@ function harmonicsStepMarkers(slide) {
 function hasHarmonics(presentation) {
   return (presentation?.slides || []).some((s) => (s.elements || []).some((el) => el.type === "harmonics"));
 }
-var escAttr2 = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+var escAttr3 = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 function harmonicsDeckAttrs(el, step = null) {
   const s = HV.normalize(el);
   const id = String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "");
-  return ` data-sh="${id}" data-sh-config="${escAttr2(JSON.stringify(s))}"${step == null ? " data-prevent-swipe" : ` data-sh-at="${step}"`}`;
+  return ` data-sh="${id}" data-sh-config="${escAttr3(JSON.stringify(s))}"${step == null ? " data-prevent-swipe" : ` data-sh-at="${step}"`}`;
 }
 var runtimeSource2 = null;
 function runtimeJs() {
   if (!runtimeSource2) runtimeSource2 = `var HV = (${harmonicsRuntime.toString()})((${harmonicsCore.toString()})());`;
   return runtimeSource2;
 }
-var deckScript6 = null;
+var deckScript7 = null;
 function harmonicsDeckScript() {
-  if (!deckScript6) deckScript6 = `
+  if (!deckScript7) deckScript7 = `
     (function() {
       ${runtimeJs()}
       var items = [];
@@ -27525,7 +30981,7 @@ function harmonicsDeckScript() {
       sync(false);
     })();
 `;
-  return deckScript6;
+  return deckScript7;
 }
 
 // client/src/utils/svgLabels.js
@@ -51688,8 +55144,1164 @@ var stretto_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
 }
 `;
 
+// raw:client/src/themes/datum.css
+var datum_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Copyright (c) 2026 Parallax Presentations LLC */
+
+/* The Datum theme's stylesheet: engineering design, CAD and drawings. Its
+   content slides are a drawing sheet: ink (#18212b; text #2c3640) on
+   drafting film (#f2f4f3), construction blue (#1f5aa6) for links and
+   labels, dimension red (#c63a2c) for what's marked and a selection amber
+   (#e6a531). Title and section slides are a CAD viewport (#0f161d to
+   #1c2834) with a floor grid, an axis triad and a view cube. Headings in
+   Barlow Condensed capitals, text in Barlow, labels in B612 Mono
+   (utils/themes.js: the fonts and the text sizes, which the Themes panel's
+   Text tab can change).
+
+   It's scoped to .deck-theme-datum, a class on the editor's canvas and
+   thumbnails, the presented deck's .reveal and the PDF's pages. In the
+   editor and the PDF the slide (.px-slide) carries the class too, so rules
+   about the slide itself name both. The editor loads it with the app
+   (main.jsx); presented decks and the PDF write it into their page
+   (utils/themeCss.js). Presented decks are drawn on reveal.js's white
+   theme.
+
+   The title slide's picture is an 18-tooth involute spur gear in
+   wireframe, its front face selected in amber, with its centerlines and a
+   callout. Presented, it turns into place, once, in under a second; everywhere else (the editor, thumbnails, the PDF, print,
+   reduced motion, reveal's overview) it's whole. Section slides show the
+   same gear's front, side and isometric views along their foot, sliding
+   in when presented.
+
+   Content slides sit in a sheet's border, with zone ticks and centering
+   marks. Under titles is a dimension, opened out from the middle when
+   presented. Bullets are datum triangles; numbered lists are an assembly
+   drawing's balloons. A Heading 4 is a section label after a cutting-plane
+   arrow; a Heading 6 a feature control frame. A quote is a drawing's note
+   under a revision triangle, its bold first words its label; tables are a
+   bill of materials. The Big Number is dimensioned. The Comparison
+   layout's sides take blue and red. The footer is the sheet's title block:
+   the label in capitals, the page a SHEET cell. The pictures are SVG,
+   written into this file as data URIs (built by a script), and stay off
+   slides with a background of their own. */
+
+/* reveal.js: links blue, the arrows and the progress bar too */
+.deck-theme-datum {
+  --r-background-color: #f2f4f3;
+  --r-main-color: #2c3640;
+  --r-heading-color: #18212b;
+  --r-link-color: #1f5aa6;
+  --r-link-color-dark: #17457f;
+  --r-link-color-hover: #c63a2c;
+  --r-selection-background-color: #e6a531;
+  --r-selection-color: #18212b;
+  --dt-sheet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='540' viewBox='0 0 960 540'%3E%3Crect x='9.5' y='9.5' width='941' height='521' fill='none' stroke='%238d99a4' stroke-opacity='.55' stroke-width='1'/%3E%3Crect x='17' y='17' width='926' height='506' fill='none' stroke='%2318212b' stroke-opacity='.62' stroke-width='1.5'/%3E%3Cpath d='M120 9 L120 17 M120 523 L120 531 M240 9 L240 17 M240 523 L240 531 M360 9 L360 17 M360 523 L360 531 M480 9 L480 17 M480 523 L480 531 M600 9 L600 17 M600 523 L600 531 M720 9 L720 17 M720 523 L720 531 M840 9 L840 17 M840 523 L840 531 M9 135 L17 135 M943 135 L951 135 M9 270 L17 270 M943 270 L951 270 M9 405 L17 405 M943 405 L951 405' stroke='%238d99a4' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M476.0 9 L484.0 9 L480.0 22 Z M476.0 531 L484.0 531 L480.0 518 Z M9 266.0 L9 274.0 L22 270.0 Z M951 266.0 L951 274.0 L938 270.0 Z' fill='%2318212b' fill-opacity='.62'/%3E%3C/svg%3E");
+  --dt-viewport: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='540' viewBox='0 0 960 540'%3E%3Cdefs%3E%3ClinearGradient id='fade' x1='0' y1='318' x2='0' y2='540' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%232c3a48' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%232c3a48' stop-opacity='1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-154.1 318 L-992 540 M-114.5 318 L-900 540 M-74.8 318 L-808 540 M-35.2 318 L-716 540 M4.4 318 L-624 540 M44.1 318 L-532 540 M83.7 318 L-440 540 M123.3 318 L-348 540 M163 318 L-256 540 M202.6 318 L-164 540 M242.2 318 L-72 540 M281.8 318 L20 540 M321.5 318 L112 540 M361.1 318 L204 540 M400.7 318 L296 540 M440.4 318 L388 540 M480 318 L480 540 M519.6 318 L572 540 M559.3 318 L664 540 M598.9 318 L756 540 M638.5 318 L848 540 M678.2 318 L940 540 M717.8 318 L1032 540 M757.4 318 L1124 540 M797 318 L1216 540 M836.7 318 L1308 540 M876.3 318 L1400 540 M915.9 318 L1492 540 M955.6 318 L1584 540 M995.2 318 L1676 540 M1034.8 318 L1768 540 M1074.5 318 L1860 540 M1114.1 318 L1952 540 M0 540 L960 540 M0 503.2 L960 503.2 M0 473.8 L960 473.8 M0 450.2 L960 450.2 M0 431.4 L960 431.4 M0 416.3 L960 416.3 M0 404.2 L960 404.2 M0 394.6 L960 394.6 M0 386.9 L960 386.9 M0 380.7 L960 380.7 M0 375.8 L960 375.8 M0 371.8 L960 371.8 M0 368.6 L960 368.6 M0 366.1 L960 366.1' stroke='url(%23fade)' stroke-width='1'/%3E%3Cpath d='M480 378 L480 540' stroke='%235fb85f' stroke-opacity='.45' stroke-width='1.2'/%3E%3Cpath d='M0 476 L960 476' stroke='%23e5534b' stroke-opacity='.35' stroke-width='1.2'/%3E%3Cpath d='M52 486 L74.5 499' stroke='%23e5534b' stroke-width='2' stroke-linecap='round'/%3E%3Ctext x='82.3' y='507' fill='%23e5534b' font-family='ui-sans-serif,Arial,sans-serif' font-size='10' font-weight='700' text-anchor='middle'%3EX%3C/text%3E%3Cpath d='M52 486 L29.5 499' stroke='%235fb85f' stroke-width='2' stroke-linecap='round'/%3E%3Ctext x='21.7' y='507' fill='%235fb85f' font-family='ui-sans-serif,Arial,sans-serif' font-size='10' font-weight='700' text-anchor='middle'%3EY%3C/text%3E%3Cpath d='M52 486 L52 460' stroke='%234f8fe6' stroke-width='2' stroke-linecap='round'/%3E%3Ctext x='52' y='454.5' fill='%234f8fe6' font-family='ui-sans-serif,Arial,sans-serif' font-size='10' font-weight='700' text-anchor='middle'%3EZ%3C/text%3E%3Ccircle cx='52' cy='486' r='2.6' fill='%23d7dee5'/%3E%3Cellipse cx='898' cy='80' rx='33.2' ry='11.8' fill='none' stroke='%235b6d7f' stroke-width='1'/%3E%3Cpath d='M881.5 52.5 L898 43 L914.5 52.5 L898 62 Z' fill='%233b4b5c' stroke='%238fa3b7' stroke-width='1'/%3E%3Cpath d='M881.5 52.5 L898 62 L898 81 L881.5 71.5 Z' fill='%232c3a48' stroke='%238fa3b7' stroke-width='1'/%3E%3Cpath d='M898 62 L914.5 52.5 L914.5 71.5 L898 81 Z' fill='%23334354' stroke='%23e6a531' stroke-width='1.2'/%3E%3C/svg%3E");
+  --dt-gear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='420' viewBox='0 0 520 420'%3E%3Cpath d='M372.4 232.8 L380.4 236.4 L381 236.5 L382.6 236.9 L385.2 237.3 L388.8 237.3 L393.3 236.7 L398.5 235.2 L398.5 226.2 L393.3 221.4 L388.8 217.9 L385.2 215.6 L382.6 214.3 L381 213.7 L380.4 213.5 L372.4 211.9 L371.5 204.3 L370.2 196.6 L378 196.8 L378.5 196.7 L380 196.5 L382.3 195.7 L385.4 194.2 L389 191.6 L393 187.9 L390.3 178.5 L384.5 175.8 L379.7 174.2 L375.9 173.3 L373.3 173.1 L371.8 173.1 L371.3 173.2 L364 174.9 L361 167.4 L357.6 160 L364.3 156.9 L364.7 156.7 L365.9 155.8 L367.6 154 L369.7 151.1 L372 146.9 L374.3 141.3 L369.3 132.8 L363.6 132.5 L359 132.8 L355.6 133.6 L353.3 134.4 L352 135.1 L351.6 135.4 L346 140.3 L341.2 133.8 L336.2 127.7 L340.9 121.6 L341.2 121.1 L341.9 119.7 L342.9 117.1 L343.8 113.2 L344.5 107.9 L344.8 101.2 L338 94.5 L333.1 96.6 L329.3 98.9 L326.7 101.1 L325 103 L324.1 104.3 L323.8 104.7 L320.5 112.2 L314.6 107.5 L308.5 103.3 L310.7 95 L310.8 94.4 L311 92.6 L311 89.6 L310.7 85.1 L309.7 79.4 L308 72.3 L300.3 68.3 L296.7 72.6 L294.2 76.5 L292.6 80 L291.8 82.6 L291.4 84.3 L291.3 84.9 L290.7 94 L284.3 91.7 L277.9 90 L277.3 80.4 L277.3 79.8 L276.9 77.9 L276 74.7 L274.4 70.2 L271.9 64.7 L268.3 58.1 L260.7 57.3 L258.9 63.2 L258 68.4 L257.6 72.6 L257.6 75.7 L257.8 77.6 L257.9 78.2 L260.1 87.9 L254 88.3 L248.1 89.2 L244.8 79.6 L244.5 79 L243.7 77.1 L242 74.2 L239.3 70.3 L235.5 65.6 L230.6 60.4 L223.8 62.8 L224.1 69.7 L224.8 75.4 L225.8 79.9 L226.7 83.1 L227.4 85 L227.7 85.6 L232.5 94.7 L227.4 97.7 L222.6 101.1 L217 92.6 L216.6 92.1 L215.3 90.6 L213 88.2 L209.6 85.4 L205.1 82.1 L199.3 78.8 L194.3 84.1 L196.6 91.2 L198.9 96.8 L201 101 L202.8 103.9 L203.9 105.6 L204.3 106.1 L211 113.5 L207.6 118.7 L204.6 124.3 L197.4 117.9 L196.9 117.5 L195.3 116.5 L192.7 115.1 L189 113.6 L184.2 112.2 L178.3 111.2 L175.7 118.8 L179.7 125.1 L183.3 129.9 L186.3 133.4 L188.6 135.7 L190.1 136.9 L190.6 137.2 L198.5 142 L197.1 148.8 L196.2 155.9 L188.2 152.4 L187.7 152.2 L186.1 151.8 L183.4 151.5 L179.8 151.5 L175.3 152.1 L170.1 153.6 L170.1 162.6 L175.3 167.4 L179.8 170.8 L183.4 173.1 L186.1 174.5 L187.7 175.1 L188.2 175.3 L196.2 176.9 L197.1 184.5 L198.5 192.2 L190.6 192 L190.1 192 L188.6 192.3 L186.3 193.1 L183.3 194.6 L179.7 197.1 L175.7 200.9 L178.3 210.2 L184.2 213 L189 214.6 L192.7 215.4 L195.3 215.7 L196.9 215.7 L197.4 215.6 L204.6 213.8 L207.6 221.3 L211 228.7 L204.3 231.8 L203.9 232.1 L202.8 233 L201 234.8 L198.9 237.7 L196.6 241.9 L194.3 247.4 L199.3 255.9 L205.1 256.3 L209.6 255.9 L213 255.2 L215.3 254.4 L216.6 253.7 L217 253.4 L222.6 248.4 L227.4 254.9 L232.5 261.1 L227.7 267.2 L227.4 267.6 L226.7 269.1 L225.8 271.7 L224.8 275.6 L224.1 280.8 L223.8 287.6 L230.6 294.2 L235.5 292.1 L239.3 289.8 L242 287.6 L243.7 285.8 L244.5 284.5 L244.8 284 L248.1 276.5 L254 281.2 L260.1 285.4 L257.9 293.8 L257.8 294.3 L257.6 296.1 L257.6 299.2 L258 303.6 L258.9 309.4 L260.7 316.5 L268.3 320.5 L271.9 316.2 L274.4 312.2 L276 308.8 L276.9 306.2 L277.3 304.5 L277.3 303.9 L277.9 294.7 L284.3 297 L290.7 298.8 L291.3 308.3 L291.4 309 L291.8 310.9 L292.6 314.1 L294.2 318.5 L296.7 324.1 L300.3 330.6 L308 331.5 L309.7 325.6 L310.7 320.4 L311 316.2 L311 313.1 L310.8 311.2 L310.7 310.5 L308.5 300.8 L314.6 300.5 L320.5 299.6 L323.8 309.2 L324.1 309.8 L325 311.6 L326.7 314.6 L329.3 318.4 L333.1 323.1 L338 328.4 L344.8 326 L344.5 319.1 L343.8 313.4 L342.9 308.9 L341.9 305.7 L341.2 303.8 L340.9 303.2 L336.2 294.1 L341.2 291.1 L346 287.6 L351.6 296.2 L352 296.7 L353.3 298.2 L355.6 300.5 L359 303.4 L363.6 306.6 L369.3 309.9 L374.3 304.6 L372 297.6 L369.7 292 L367.6 287.7 L365.9 284.8 L364.7 283.2 L364.3 282.7 L357.6 275.3 L361 270.1 L364 264.5 L371.3 270.9 L371.8 271.3 L373.3 272.3 L375.9 273.7 L379.7 275.2 L384.5 276.6 L390.3 277.6 L393 269.9 L389 263.7 L385.4 258.8 L382.3 255.4 L380 253.1 L378.5 251.9 L378 251.5 L370.2 246.8 L371.5 239.9 Z' fill='none' stroke='%23a9c8ea' stroke-opacity='.32' stroke-width='1'/%3E%3Cpath d='M335.8 259.6 L380.4 236.4 M353.9 258.4 L398.5 235.2 M353.9 249.4 L398.5 226.2 M335.8 236.7 L380.4 213.5 M333.4 220 L378 196.8 M348.3 211.1 L393 187.9 M345.7 201.8 L390.3 178.5 M326.6 196.4 L371.3 173.2 M319.7 180.2 L364.3 156.9 M329.7 164.6 L374.3 141.3 M324.7 156.1 L369.3 132.8 M307 158.6 L351.6 135.4 M296.3 144.8 L340.9 121.6 M300.2 124.4 L344.8 101.2 M293.4 117.8 L338 94.5 M279.2 128 L323.8 104.7 M266.1 118.2 L310.7 95 M263.3 95.5 L308 72.3 M255.7 91.5 L300.3 68.3 M246.7 108.1 L291.3 84.9 M232.7 103.7 L277.3 80.4 M223.7 81.4 L268.3 58.1 M216 80.5 L260.7 57.3 M213.3 101.5 L257.9 78.2 M200.2 102.8 L244.8 79.6 M186 83.6 L230.6 60.4 M179.2 86 L223.8 62.8 M183.1 108.8 L227.7 85.6 M172.4 115.8 L217 92.6 M154.7 102.1 L199.3 78.8 M149.7 107.4 L194.3 84.1 M159.7 129.3 L204.3 106.1 M152.7 141.1 L197.4 117.9 M133.7 134.4 L178.3 111.2 M131 142.1 L175.7 118.8 M146 160.5 L190.6 137.2 M143.6 175.6 L188.2 152.4 M125.5 176.8 L170.1 153.6 M125.5 185.8 L170.1 162.6 M143.6 198.5 L188.2 175.3 M146 215.2 L190.6 192 M131 224.1 L175.7 200.9 M133.7 233.5 L178.3 210.2 M152.7 238.8 L197.4 215.6 M159.7 255.1 L204.3 231.8 M149.7 270.7 L194.3 247.4 M154.7 279.2 L199.3 255.9 M172.4 276.6 L217 253.4 M183.1 290.4 L227.7 267.2 M179.2 310.8 L223.8 287.6 M186 317.5 L230.6 294.2 M200.2 307.3 L244.8 284 M213.3 317 L257.9 293.8 M216 339.7 L260.7 316.5 M223.7 343.7 L268.3 320.5 M232.7 327.1 L277.3 303.9 M246.7 331.6 L291.3 308.3 M255.7 353.9 L300.3 330.6 M263.3 354.7 L308 331.5 M266.1 333.8 L310.7 310.5 M279.2 332.4 L323.8 309.2 M293.4 351.6 L338 328.4 M300.2 349.2 L344.8 326 M296.3 326.4 L340.9 303.2 M307 319.4 L351.6 296.2 M324.7 333.2 L369.3 309.9 M329.7 327.9 L374.3 304.6 M319.7 305.9 L364.3 282.7 M326.6 294.1 L371.3 270.9 M345.7 300.8 L390.3 277.6 M348.3 293.2 L393 269.9 M333.4 274.8 L378 251.5' stroke='%23a9c8ea' stroke-opacity='.45' stroke-width='.8'/%3E%3Cpath d='M259.7 235.9 L259.5 232 L259 228 L258.2 223.9 L257.1 219.9 L255.6 215.9 L253.9 212 L251.9 208.3 L249.6 204.7 L247.1 201.2 L244.4 198.1 L241.6 195.1 L238.5 192.5 L235.3 190.2 L232.1 188.2 L228.8 186.6 L225.4 185.3 L222 184.4 L218.7 184 L215.4 183.9 L212.3 184.2 L209.2 184.9 L206.4 186 L203.7 187.4 L201.2 189.3 L198.9 191.4 L196.9 193.9 L195.2 196.7 L193.7 199.8 L192.6 203.1 L191.8 206.6 L191.3 210.3 L191.1 214.2 L191.3 218.1 L191.8 222.1 L192.6 226.2 L193.7 230.2 L195.2 234.2 L196.9 238.1 L198.9 241.8 L201.2 245.5 L203.7 248.9 L206.4 252 L209.2 255 L212.3 257.6 L215.4 259.9 L218.7 261.9 L222 263.5 L225.4 264.8 L228.8 265.7 L232.1 266.2 L235.3 266.2 L238.5 265.9 L241.6 265.2 L244.4 264.1 L247.1 262.7 L249.6 260.9 L251.9 258.7 L253.9 256.2 L255.6 253.4 L257.1 250.3 L258.2 247 L259 243.5 L259.5 239.8 Z' fill='none' stroke='%23a9c8ea' stroke-opacity='0.9' stroke-width='1'/%3E%3Cpath d='M274 228.5 L273.8 224.6 L273.3 220.5 L272.5 216.5 L271.4 212.5 L269.9 208.5 L268.2 204.6 L266.2 200.8 L263.9 197.2 L261.4 193.8 L258.7 190.6 L255.8 187.7 L252.8 185.1 L249.6 182.8 L246.4 180.8 L243 179.1 L239.7 177.9 L236.3 177 L233 176.5 L229.7 176.4 L226.6 176.7 L223.5 177.4 L220.6 178.5 L217.9 180 L215.4 181.8 L213.2 184 L211.2 186.5 L209.5 189.3 L208 192.3 L206.9 195.7 L206.1 199.2 L205.6 202.9 L205.4 206.7 L205.6 210.7 L206.1 214.7 L206.9 218.7 L208 222.8 L209.5 226.7 L211.2 230.6 L213.2 234.4 L215.4 238 L217.9 241.4 L220.6 244.6 L223.5 247.5 L226.6 250.2 L229.7 252.5 L233 254.5 L236.3 256.1 L239.7 257.4 L243 258.2 L246.4 258.7 L249.6 258.8 L252.8 258.5 L255.8 257.8 L258.7 256.7 L261.4 255.2 L263.9 253.4 L266.2 251.2 L268.2 248.8 L269.9 246 L271.4 242.9 L272.5 239.6 L273.3 236.1 L273.8 232.4 Z' fill='none' stroke='%23a9c8ea' stroke-opacity='0.5' stroke-width='1'/%3E%3Cpath d='M318.6 205.3 L318.4 201.3 L317.9 197.3 L317.1 193.3 L316 189.2 L314.5 185.3 L312.8 181.4 L310.8 177.6 L308.6 174 L306.1 170.6 L303.4 167.4 L300.5 164.5 L297.4 161.8 L294.3 159.5 L291 157.5 L287.7 155.9 L284.3 154.6 L281 153.8 L277.6 153.3 L274.4 153.2 L271.2 153.5 L268.2 154.2 L265.3 155.3 L262.6 156.8 L260.1 158.6 L257.8 160.8 L255.8 163.2 L254.1 166 L252.6 169.1 L251.5 172.4 L250.7 175.9 L250.2 179.6 L250 183.5 L250.2 187.4 L250.7 191.5 L251.5 195.5 L252.6 199.5 L254.1 203.5 L255.8 207.4 L257.8 211.2 L260.1 214.8 L262.6 218.2 L265.3 221.4 L268.2 224.3 L271.2 226.9 L274.4 229.2 L277.6 231.2 L281 232.9 L284.3 234.1 L287.7 235 L291 235.5 L294.3 235.6 L297.4 235.3 L300.5 234.6 L303.4 233.5 L306.1 232 L308.6 230.2 L310.8 228 L312.8 225.5 L314.5 222.7 L316 219.7 L317.1 216.3 L317.9 212.8 L318.4 209.1 Z' fill='none' stroke='%23a9c8ea' stroke-opacity='0.25' stroke-width='1'/%3E%3Cpath d='M332.9 197.8 L332.7 193.9 L332.2 189.9 L331.4 185.8 L330.3 181.8 L328.8 177.8 L327.1 173.9 L325.1 170.2 L322.8 166.5 L320.3 163.1 L317.6 160 L314.8 157 L311.7 154.4 L308.6 152.1 L305.3 150.1 L302 148.5 L298.6 147.2 L295.2 146.3 L291.9 145.8 L288.7 145.8 L285.5 146.1 L282.4 146.8 L279.6 147.9 L276.9 149.3 L274.4 151.1 L272.1 153.3 L270.1 155.8 L268.4 158.6 L266.9 161.7 L265.8 165 L265 168.5 L264.5 172.2 L264.3 176.1 L264.5 180 L265 184 L265.8 188.1 L266.9 192.1 L268.4 196.1 L270.1 200 L272.1 203.7 L274.4 207.3 L276.9 210.8 L279.6 213.9 L282.4 216.9 L285.5 219.5 L288.7 221.8 L291.9 223.8 L295.2 225.4 L298.6 226.7 L302 227.6 L305.3 228 L308.6 228.1 L311.7 227.8 L314.8 227.1 L317.6 226 L320.3 224.6 L322.8 222.7 L325.1 220.6 L327.1 218.1 L328.8 215.3 L330.3 212.2 L331.4 208.9 L332.2 205.4 L332.7 201.7 Z' fill='none' stroke='%23a9c8ea' stroke-opacity='0.25' stroke-width='1'/%3E%3Cpath d='M243.1 230.7 L243 228.6 L242.8 226.6 L242.3 224.5 L241.8 222.4 L241 220.3 L240.1 218.3 L239.1 216.4 L237.9 214.5 L236.6 212.8 L235.2 211.1 L233.7 209.6 L232.2 208.2 L230.5 207 L228.9 199.7 L227.1 199.1 L225.4 198.6 L223.7 198 L221.9 197.5 L220.3 203.8 L218.6 203.9 L217.1 204.3 L215.6 204.9 L214.2 205.6 L212.9 206.6 L211.7 207.7 L210.7 209 L209.8 210.4 L209 212 L208.5 213.7 L208 215.5 L207.8 217.4 L207.7 219.4 L207.8 221.5 L208 223.5 L208.5 225.6 L209 227.7 L209.8 229.8 L210.7 231.8 L211.7 233.7 L212.9 235.6 L214.2 237.4 L215.6 239 L217.1 240.5 L218.6 241.9 L220.3 243.1 L221.9 244.1 L223.7 244.9 L225.4 245.6 L227.1 246 L228.9 246.3 L230.5 246.3 L232.2 246.2 L233.7 245.8 L235.2 245.3 L236.6 244.5 L237.9 243.6 L239.1 242.4 L240.1 241.1 L241 239.7 L241.8 238.1 L242.3 236.4 L242.8 234.6 L243 232.7 L243.1 230.7 Z' fill='none' stroke='%23a9c8ea' stroke-width='1.1'/%3E%3Cpath d='M308.2 202.3 L308 199.6 L307.4 196.9 L306.5 194.1 L305.2 191.5 L303.5 189.2 L301.7 187 L299.6 185.3 L297.4 183.9 L295.1 182.9 L292.8 182.4 L290.6 182.4 L288.5 182.9 L286.6 183.8 L285 185.1 L283.7 186.9 L282.7 189 L282.2 191.4 L282 194 L282.2 196.7 L282.7 199.4 L283.7 202.1 L285 204.7 L286.6 207.1 L288.5 209.2 L290.6 211 L292.8 212.4 L295.1 213.4 L297.4 213.9 L299.6 213.9 L301.7 213.4 L303.5 212.5 L305.2 211.1 L306.5 209.4 L307.4 207.3 L308 204.9 Z' fill='none' stroke='%23a9c8ea' stroke-opacity='.85' stroke-width='1'/%3E%3Cpath d='M352.9 179.1 L352.7 176.4 L352.1 173.6 L351.1 170.9 L349.8 168.3 L348.2 165.9 L346.3 163.8 L344.2 162 L342 160.6 L339.7 159.7 L337.4 159.2 L335.2 159.2 L333.2 159.6 L331.3 160.5 L329.7 161.9 L328.4 163.7 L327.4 165.8 L326.8 168.1 L326.6 170.7 L326.8 173.4 L327.4 176.2 L328.4 178.9 L329.7 181.5 L331.3 183.9 L333.2 186 L335.2 187.8 L337.4 189.2 L339.7 190.1 L342 190.6 L344.2 190.6 L346.3 190.2 L348.2 189.3 L349.8 187.9 L351.1 186.1 L352.1 184 L352.7 181.7 Z' fill='none' stroke='%23a9c8ea' stroke-opacity='.25' stroke-width='.8'/%3E%3Cpath d='M252.8 147.6 L252.6 144.9 L252 142.2 L251.1 139.4 L249.7 136.8 L248.1 134.5 L246.3 132.3 L244.2 130.6 L242 129.2 L239.7 128.2 L237.4 127.7 L235.2 127.7 L233.1 128.2 L231.2 129.1 L229.6 130.4 L228.3 132.2 L227.3 134.3 L226.7 136.7 L226.5 139.3 L226.7 142 L227.3 144.7 L228.3 147.4 L229.6 150 L231.2 152.4 L233.1 154.5 L235.2 156.3 L237.4 157.7 L239.7 158.7 L242 159.2 L244.2 159.2 L246.3 158.7 L248.1 157.8 L249.7 156.4 L251.1 154.7 L252 152.6 L252.6 150.2 Z' fill='none' stroke='%23a9c8ea' stroke-opacity='.85' stroke-width='1'/%3E%3Cpath d='M297.5 124.4 L297.3 121.7 L296.7 118.9 L295.7 116.2 L294.4 113.6 L292.8 111.2 L290.9 109.1 L288.8 107.3 L286.6 105.9 L284.3 105 L282 104.5 L279.8 104.5 L277.7 104.9 L275.9 105.8 L274.3 107.2 L272.9 109 L272 111.1 L271.4 113.4 L271.2 116 L271.4 118.7 L272 121.5 L272.9 124.2 L274.3 126.8 L275.9 129.2 L277.7 131.3 L279.8 133.1 L282 134.5 L284.3 135.4 L286.6 135.9 L288.8 135.9 L290.9 135.5 L292.8 134.6 L294.4 133.2 L295.7 131.4 L296.7 129.3 L297.3 127 Z' fill='none' stroke='%23a9c8ea' stroke-opacity='.25' stroke-width='.8'/%3E%3Cpath d='M197.4 167.1 L197.2 164.4 L196.6 161.6 L195.6 158.9 L194.3 156.3 L192.7 153.9 L190.8 151.8 L188.8 150 L186.6 148.6 L184.3 147.7 L182 147.2 L179.8 147.2 L177.7 147.6 L175.8 148.6 L174.2 149.9 L172.9 151.7 L171.9 153.8 L171.3 156.2 L171.1 158.7 L171.3 161.5 L171.9 164.2 L172.9 166.9 L174.2 169.5 L175.8 171.9 L177.7 174 L179.8 175.8 L182 177.2 L184.3 178.2 L186.6 178.6 L188.8 178.7 L190.8 178.2 L192.7 177.3 L194.3 175.9 L195.6 174.2 L196.6 172.1 L197.2 169.7 Z' fill='none' stroke='%23a9c8ea' stroke-opacity='.85' stroke-width='1'/%3E%3Cpath d='M242 143.9 L241.8 141.1 L241.3 138.4 L240.3 135.7 L239 133.1 L237.4 130.7 L235.5 128.6 L233.4 126.8 L231.2 125.4 L228.9 124.4 L226.6 124 L224.4 123.9 L222.3 124.4 L220.5 125.3 L218.8 126.7 L217.5 128.4 L216.6 130.5 L216 132.9 L215.8 135.5 L216 138.2 L216.6 141 L217.5 143.7 L218.8 146.3 L220.5 148.7 L222.3 150.8 L224.4 152.6 L226.6 154 L228.9 154.9 L231.2 155.4 L233.4 155.4 L235.5 155 L237.4 154 L239 152.7 L240.3 150.9 L241.3 148.8 L241.8 146.4 Z' fill='none' stroke='%23a9c8ea' stroke-opacity='.25' stroke-width='.8'/%3E%3Cpath d='M197.4 241.3 L197.2 238.6 L196.6 235.8 L195.6 233.1 L194.3 230.5 L192.7 228.1 L190.8 226 L188.8 224.2 L186.6 222.8 L184.3 221.9 L182 221.4 L179.8 221.4 L177.7 221.8 L175.8 222.7 L174.2 224.1 L172.9 225.9 L171.9 228 L171.3 230.3 L171.1 232.9 L171.3 235.6 L171.9 238.4 L172.9 241.1 L174.2 243.7 L175.8 246.1 L177.7 248.2 L179.8 250 L182 251.4 L184.3 252.3 L186.6 252.8 L188.8 252.8 L190.8 252.4 L192.7 251.5 L194.3 250.1 L195.6 248.3 L196.6 246.2 L197.2 243.9 Z' fill='none' stroke='%23a9c8ea' stroke-opacity='.85' stroke-width='1'/%3E%3Cpath d='M242 218 L241.8 215.3 L241.3 212.6 L240.3 209.9 L239 207.3 L237.4 204.9 L235.5 202.8 L233.4 201 L231.2 199.6 L228.9 198.6 L226.6 198.1 L224.4 198.1 L222.3 198.6 L220.5 199.5 L218.8 200.9 L217.5 202.6 L216.6 204.7 L216 207.1 L215.8 209.7 L216 212.4 L216.6 215.1 L217.5 217.9 L218.8 220.5 L220.5 222.8 L222.3 225 L224.4 226.7 L226.6 228.1 L228.9 229.1 L231.2 229.6 L233.4 229.6 L235.5 229.1 L237.4 228.2 L239 226.9 L240.3 225.1 L241.3 223 L241.8 220.6 Z' fill='none' stroke='%23a9c8ea' stroke-opacity='.25' stroke-width='.8'/%3E%3Cpath d='M252.8 296 L252.6 293.3 L252 290.5 L251.1 287.8 L249.7 285.2 L248.1 282.8 L246.3 280.7 L244.2 278.9 L242 277.5 L239.7 276.6 L237.4 276.1 L235.2 276.1 L233.1 276.5 L231.2 277.4 L229.6 278.8 L228.3 280.6 L227.3 282.7 L226.7 285 L226.5 287.6 L226.7 290.3 L227.3 293.1 L228.3 295.8 L229.6 298.4 L231.2 300.8 L233.1 302.9 L235.2 304.7 L237.4 306.1 L239.7 307 L242 307.5 L244.2 307.5 L246.3 307.1 L248.1 306.2 L249.7 304.8 L251.1 303 L252 300.9 L252.6 298.6 Z' fill='none' stroke='%23a9c8ea' stroke-opacity='.85' stroke-width='1'/%3E%3Cpath d='M297.5 272.7 L297.3 270 L296.7 267.3 L295.7 264.6 L294.4 262 L292.8 259.6 L290.9 257.5 L288.8 255.7 L286.6 254.3 L284.3 253.3 L282 252.8 L279.8 252.8 L277.7 253.3 L275.9 254.2 L274.3 255.6 L272.9 257.3 L272 259.4 L271.4 261.8 L271.2 264.4 L271.4 267.1 L272 269.8 L272.9 272.6 L274.3 275.2 L275.9 277.5 L277.7 279.7 L279.8 281.4 L282 282.8 L284.3 283.8 L286.6 284.3 L288.8 284.3 L290.9 283.8 L292.8 282.9 L294.4 281.6 L295.7 279.8 L296.7 277.7 L297.3 275.3 Z' fill='none' stroke='%23a9c8ea' stroke-opacity='.25' stroke-width='.8'/%3E%3Cpath d='M308.2 276.5 L308 273.8 L307.4 271 L306.5 268.3 L305.2 265.7 L303.5 263.3 L301.7 261.2 L299.6 259.4 L297.4 258 L295.1 257.1 L292.8 256.6 L290.6 256.6 L288.5 257 L286.6 258 L285 259.3 L283.7 261.1 L282.7 263.2 L282.2 265.6 L282 268.1 L282.2 270.9 L282.7 273.6 L283.7 276.3 L285 278.9 L286.6 281.3 L288.5 283.4 L290.6 285.2 L292.8 286.6 L295.1 287.6 L297.4 288 L299.6 288.1 L301.7 287.6 L303.5 286.7 L305.2 285.3 L306.5 283.6 L307.4 281.5 L308 279.1 Z' fill='none' stroke='%23a9c8ea' stroke-opacity='.85' stroke-width='1'/%3E%3Cpath d='M352.9 253.3 L352.7 250.5 L352.1 247.8 L351.1 245.1 L349.8 242.5 L348.2 240.1 L346.3 238 L344.2 236.2 L342 234.8 L339.7 233.8 L337.4 233.4 L335.2 233.3 L333.2 233.8 L331.3 234.7 L329.7 236.1 L328.4 237.8 L327.4 239.9 L326.8 242.3 L326.6 244.9 L326.8 247.6 L327.4 250.4 L328.4 253.1 L329.7 255.7 L331.3 258.1 L333.2 260.2 L335.2 262 L337.4 263.4 L339.7 264.3 L342 264.8 L344.2 264.8 L346.3 264.4 L348.2 263.4 L349.8 262.1 L351.1 260.3 L352.1 258.2 L352.7 255.8 Z' fill='none' stroke='%23a9c8ea' stroke-opacity='.25' stroke-width='.8'/%3E%3Cpath d='M327.8 256.1 L335.8 259.6 L336.3 259.8 L337.9 260.2 L340.6 260.5 L344.2 260.5 L348.7 259.9 L353.9 258.4 L353.9 249.4 L348.7 244.6 L344.2 241.2 L340.6 238.9 L337.9 237.5 L336.3 236.9 L335.8 236.7 L327.8 235.1 L326.9 227.5 L325.5 219.8 L333.4 220 L333.9 220 L335.4 219.7 L337.7 218.9 L340.7 217.4 L344.3 214.9 L348.3 211.1 L345.7 201.8 L339.8 199 L335 197.4 L331.3 196.6 L328.7 196.3 L327.1 196.3 L326.6 196.4 L319.4 198.2 L316.4 190.7 L313 183.3 L319.7 180.2 L320.1 179.9 L321.2 179 L323 177.2 L325.1 174.3 L327.4 170.1 L329.7 164.6 L324.7 156.1 L318.9 155.7 L314.4 156.1 L311 156.8 L308.7 157.6 L307.4 158.3 L307 158.6 L301.4 163.6 L296.6 157.1 L291.5 150.9 L296.3 144.8 L296.6 144.4 L297.3 142.9 L298.2 140.3 L299.2 136.4 L299.9 131.2 L300.2 124.4 L293.4 117.8 L288.5 119.9 L284.7 122.2 L282 124.4 L280.3 126.2 L279.5 127.5 L279.2 128 L275.9 135.5 L270 130.8 L263.9 126.6 L266.1 118.2 L266.2 117.7 L266.4 115.9 L266.4 112.8 L266 108.4 L265.1 102.6 L263.3 95.5 L255.7 91.5 L252.1 95.8 L249.6 99.8 L248 103.2 L247.1 105.8 L246.7 107.5 L246.7 108.1 L246.1 117.3 L239.7 115 L233.3 113.2 L232.7 103.7 L232.6 103 L232.2 101.1 L231.4 97.9 L229.8 93.5 L227.3 87.9 L223.7 81.4 L216 80.5 L214.3 86.4 L213.3 91.6 L213 95.8 L213 98.9 L213.2 100.8 L213.3 101.5 L215.5 111.2 L209.4 111.5 L203.5 112.4 L200.2 102.8 L199.9 102.2 L199 100.4 L197.3 97.4 L194.7 93.6 L190.9 88.9 L186 83.6 L179.2 86 L179.5 92.9 L180.2 98.6 L181.1 103.1 L182.1 106.3 L182.8 108.2 L183.1 108.8 L187.8 117.9 L182.8 120.9 L178 124.4 L172.4 115.8 L172 115.3 L170.7 113.8 L168.4 111.5 L165 108.6 L160.4 105.4 L154.7 102.1 L149.7 107.4 L152 114.4 L154.3 120 L156.4 124.3 L158.1 127.2 L159.3 128.8 L159.7 129.3 L166.4 136.7 L163 141.9 L160 147.5 L152.7 141.1 L152.2 140.7 L150.7 139.7 L148.1 138.3 L144.3 136.8 L139.5 135.4 L133.7 134.4 L131 142.1 L135 148.3 L138.6 153.2 L141.7 156.6 L144 158.9 L145.5 160.1 L146 160.5 L153.8 165.2 L152.5 172.1 L151.6 179.2 L143.6 175.6 L143 175.5 L141.4 175.1 L138.8 174.7 L135.2 174.7 L130.7 175.3 L125.5 176.8 L125.5 185.8 L130.7 190.6 L135.2 194.1 L138.8 196.4 L141.4 197.7 L143 198.3 L143.6 198.5 L151.6 200.1 L152.5 207.7 L153.8 215.4 L146 215.2 L145.5 215.3 L144 215.5 L141.7 216.3 L138.6 217.8 L135 220.4 L131 224.1 L133.7 233.5 L139.5 236.2 L144.3 237.8 L148.1 238.7 L150.7 238.9 L152.2 238.9 L152.7 238.8 L160 237.1 L163 244.6 L166.4 252 L159.7 255.1 L159.3 255.3 L158.1 256.2 L156.4 258 L154.3 260.9 L152 265.1 L149.7 270.7 L154.7 279.2 L160.4 279.5 L165 279.2 L168.4 278.4 L170.7 277.6 L172 276.9 L172.4 276.6 L178 271.7 L182.8 278.2 L187.8 284.3 L183.1 290.4 L182.8 290.9 L182.1 292.3 L181.1 294.9 L180.2 298.8 L179.5 304.1 L179.2 310.8 L186 317.5 L190.9 315.4 L194.7 313.1 L197.3 310.9 L199 309 L199.9 307.7 L200.2 307.3 L203.5 299.8 L209.4 304.5 L215.5 308.7 L213.3 317 L213.2 317.6 L213 319.4 L213 322.4 L213.3 326.9 L214.3 332.6 L216 339.7 L223.7 343.7 L227.3 339.4 L229.8 335.5 L231.4 332 L232.2 329.4 L232.6 327.7 L232.7 327.1 L233.3 318 L239.7 320.3 L246.1 322 L246.7 331.6 L246.7 332.2 L247.1 334.1 L248 337.3 L249.6 341.8 L252.1 347.3 L255.7 353.9 L263.3 354.7 L265.1 348.8 L266 343.6 L266.4 339.4 L266.4 336.3 L266.2 334.4 L266.1 333.8 L263.9 324.1 L270 323.7 L275.9 322.8 L279.2 332.4 L279.5 333 L280.3 334.9 L282 337.8 L284.7 341.7 L288.5 346.4 L293.4 351.6 L300.2 349.2 L299.9 342.3 L299.2 336.6 L298.2 332.1 L297.3 328.9 L296.6 327 L296.3 326.4 L291.5 317.3 L296.6 314.3 L301.4 310.9 L307 319.4 L307.4 319.9 L308.7 321.4 L311 323.8 L314.4 326.6 L318.9 329.9 L324.7 333.2 L329.7 327.9 L327.4 320.8 L325.1 315.2 L323 311 L321.2 308.1 L320.1 306.4 L319.7 305.9 L313 298.5 L316.4 293.3 L319.4 287.7 L326.6 294.1 L327.1 294.5 L328.7 295.5 L331.3 296.9 L335 298.4 L339.8 299.8 L345.7 300.8 L348.3 293.2 L344.3 286.9 L340.7 282.1 L337.7 278.6 L335.4 276.3 L333.9 275.1 L333.4 274.8 L325.5 270 L326.9 263.2 Z' fill='%23e6a531' fill-opacity='.10' stroke='%23e6a531' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M100.3 173.3 L379.1 261.9' stroke='%23a9c8ea' stroke-opacity='.55' stroke-width='.8' stroke-dasharray='14 3 2 3'/%3E%3Cpath d='M239.7 379.2 L239.7 56' stroke='%23a9c8ea' stroke-opacity='.55' stroke-width='.8' stroke-dasharray='14 3 2 3'/%3E%3Cpath d='M186.1 245.5 L337.9 166.5' stroke='%23a9c8ea' stroke-opacity='.55' stroke-width='.8' stroke-dasharray='14 3 2 3'/%3E%3Cpath d='M327.2 330.6 L357.2 370.6 L431.2 370.6' fill='none' stroke='%23e6a531' stroke-width='1'/%3E%3Ccircle cx='327.2' cy='330.6' r='2.4' fill='%23e6a531'/%3E%3Ctext x='361.2' y='365.6' fill='%23e6a531' font-family='ui-monospace,Menlo,Consolas,monospace' font-size='10.5' letter-spacing='.6'%3EN 18 · m 1.0 · 20°%3C/text%3E%3C/svg%3E");
+  --dt-views: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='160' viewBox='0 0 520 160'%3E%3Cpath d='M133.2 84.4 L137.1 84.8 L137.4 84.8 L138.2 84.8 L139.5 84.6 L141.2 84.1 L143.4 83.2 L146 81.9 L146 78.1 L143.4 76.8 L141.2 75.9 L139.5 75.4 L138.2 75.2 L137.4 75.2 L137.1 75.2 L133.2 75.6 L132.7 72.5 L132.1 69.4 L135.9 68.4 L136.2 68.3 L136.9 68 L138 67.4 L139.5 66.3 L141.3 64.8 L143.2 62.7 L141.9 59.1 L139.1 58.7 L136.7 58.6 L134.9 58.8 L133.6 59 L132.9 59.2 L132.6 59.3 L129.1 61.1 L127.6 58.3 L125.9 55.6 L129.2 53.4 L129.4 53.3 L130 52.7 L130.8 51.7 L131.9 50.2 L133 48.1 L134.1 45.5 L131.6 42.6 L128.8 43.2 L126.6 43.9 L124.9 44.7 L123.8 45.4 L123.2 45.8 L123 46 L120.2 48.9 L117.9 46.8 L115.4 44.8 L117.7 41.6 L117.9 41.4 L118.2 40.7 L118.7 39.5 L119.2 37.7 L119.5 35.4 L119.6 32.5 L116.3 30.6 L113.9 32.1 L112.1 33.6 L110.8 34.9 L109.9 35.9 L109.5 36.6 L109.4 36.8 L107.8 40.4 L104.8 39.2 L101.9 38.3 L102.9 34.4 L103 34.2 L103.1 33.4 L103.1 32.1 L102.9 30.3 L102.5 28 L101.6 25.2 L97.8 24.6 L96.1 26.8 L94.9 28.9 L94.1 30.5 L93.6 31.7 L93.5 32.5 L93.4 32.8 L93.1 36.7 L90 36.6 L86.9 36.7 L86.6 32.8 L86.5 32.5 L86.4 31.7 L85.9 30.5 L85.1 28.9 L83.9 26.8 L82.2 24.6 L78.4 25.2 L77.5 28 L77.1 30.3 L76.9 32.1 L76.9 33.4 L77 34.2 L77.1 34.4 L78.1 38.3 L75.2 39.2 L72.2 40.4 L70.6 36.8 L70.5 36.6 L70.1 35.9 L69.2 34.9 L67.9 33.6 L66.1 32.1 L63.7 30.6 L60.4 32.5 L60.5 35.4 L60.8 37.7 L61.3 39.5 L61.8 40.7 L62.1 41.4 L62.3 41.6 L64.6 44.8 L62.1 46.8 L59.8 48.9 L57 46 L56.8 45.8 L56.2 45.4 L55.1 44.7 L53.4 43.9 L51.2 43.2 L48.4 42.6 L45.9 45.5 L47 48.1 L48.1 50.2 L49.2 51.7 L50 52.7 L50.6 53.3 L50.8 53.4 L54.1 55.6 L52.4 58.3 L50.9 61.1 L47.4 59.3 L47.1 59.2 L46.4 59 L45.1 58.8 L43.3 58.6 L40.9 58.7 L38.1 59.1 L36.8 62.7 L38.7 64.8 L40.5 66.3 L42 67.4 L43.1 68 L43.8 68.3 L44.1 68.4 L47.9 69.4 L47.3 72.5 L46.8 75.6 L42.9 75.2 L42.6 75.2 L41.8 75.2 L40.5 75.4 L38.8 75.9 L36.6 76.8 L34 78.1 L34 81.9 L36.6 83.2 L38.8 84.1 L40.5 84.6 L41.8 84.8 L42.6 84.8 L42.9 84.8 L46.8 84.4 L47.3 87.5 L47.9 90.6 L44.1 91.6 L43.8 91.7 L43.1 92 L42 92.6 L40.5 93.7 L38.7 95.2 L36.8 97.3 L38.1 100.9 L40.9 101.3 L43.3 101.4 L45.1 101.2 L46.4 101 L47.1 100.8 L47.4 100.7 L50.9 98.9 L52.4 101.7 L54.1 104.4 L50.8 106.6 L50.6 106.7 L50 107.3 L49.2 108.3 L48.1 109.8 L47 111.9 L45.9 114.5 L48.4 117.4 L51.2 116.8 L53.4 116.1 L55.1 115.3 L56.2 114.6 L56.8 114.2 L57 114 L59.8 111.1 L62.1 113.2 L64.6 115.2 L62.3 118.4 L62.1 118.6 L61.8 119.3 L61.3 120.5 L60.8 122.3 L60.5 124.6 L60.4 127.5 L63.7 129.4 L66.1 127.9 L67.9 126.4 L69.2 125.1 L70.1 124.1 L70.5 123.4 L70.6 123.2 L72.2 119.6 L75.2 120.8 L78.1 121.7 L77.1 125.6 L77 125.8 L76.9 126.6 L76.9 127.9 L77.1 129.7 L77.5 132 L78.4 134.8 L82.2 135.4 L83.9 133.2 L85.1 131.1 L85.9 129.5 L86.4 128.3 L86.5 127.5 L86.6 127.2 L86.9 123.3 L90 123.4 L93.1 123.3 L93.4 127.2 L93.5 127.5 L93.6 128.3 L94.1 129.5 L94.9 131.1 L96.1 133.2 L97.8 135.4 L101.6 134.8 L102.5 132 L102.9 129.7 L103.1 127.9 L103.1 126.6 L103 125.8 L102.9 125.6 L101.9 121.7 L104.8 120.8 L107.8 119.6 L109.4 123.2 L109.5 123.4 L109.9 124.1 L110.8 125.1 L112.1 126.4 L113.9 127.9 L116.3 129.4 L119.6 127.5 L119.5 124.6 L119.2 122.3 L118.7 120.5 L118.2 119.3 L117.9 118.6 L117.7 118.4 L115.4 115.2 L117.9 113.2 L120.2 111.1 L123 114 L123.2 114.2 L123.8 114.6 L124.9 115.3 L126.6 116.1 L128.8 116.8 L131.6 117.4 L134.1 114.5 L133 111.9 L131.9 109.8 L130.8 108.3 L130 107.3 L129.4 106.7 L129.2 106.6 L125.9 104.4 L127.6 101.7 L129.1 98.9 L132.6 100.7 L132.9 100.8 L133.6 101 L134.9 101.2 L136.7 101.4 L139.1 101.3 L141.9 100.9 L143.2 97.3 L141.3 95.2 L139.5 93.7 L138 92.6 L136.9 92 L136.2 91.7 L135.9 91.6 L132.1 90.6 L132.7 87.5 Z' stroke='%23a9c8ea' fill='none' stroke-width='1.1'/%3E%3Cpath d='M106.8 80 L106.7 82.2 L106.2 84.3 L105.5 86.4 L104.5 88.4 L103.3 90.2 L101.9 91.9 L100.2 93.3 L98.4 94.5 L96.4 95.5 L94.3 96.2 L92.2 96.7 L90 96.8 L87.8 96.7 L85.7 96.2 L83.6 95.5 L81.6 94.5 L79.8 93.3 L78.1 91.9 L76.7 90.2 L75.5 88.4 L74.5 86.4 L73.8 84.3 L73.3 82.2 L73.2 80 L73.3 77.8 L73.8 75.7 L74.5 73.6 L75.5 71.6 L76.7 69.8 L78.1 68.1 L79.8 66.7 L81.6 65.5 L83.6 64.5 L85.7 63.8 L87.8 63.3 L90 63.2 L92.2 63.3 L94.3 63.8 L96.4 64.5 L98.4 65.5 L100.2 66.7 L101.9 68.1 L103.3 69.8 L104.5 71.6 L105.5 73.6 L106.2 75.7 L106.7 77.8 Z' stroke='%23a9c8ea' fill='none' stroke-width='1'/%3E%3Cpath d='M98.7 80 L98.6 81.4 L98.3 82.7 L97.7 83.9 L97 85.1 L96.1 86.1 L95.1 87 L93.9 87.7 L92.7 88.3 L91.4 88.6 L90 88.7 L88.6 88.6 L87.3 88.3 L86.1 87.7 L84.9 87 L83.9 86.1 L83 85.1 L82.3 83.9 L81.7 82.7 L81.4 81.4 L81.3 80 L81.4 78.6 L81.7 77.3 L82.3 76.1 L83 74.9 L83.9 73.9 L84.9 73 L86.1 72.3 L87.3 71.7 L88.6 71.4 L90 71.3 L91.4 71.4 L92.7 71.7 L93.9 72.3 L95.1 73 L96.1 73.9 L97 74.9 L97.7 76.1 L98.3 77.3 L98.6 78.6 Z' stroke='%23a9c8ea' fill='none' stroke-width='1'/%3E%3Cpath d='M123.6 64.3 L123.4 65.8 L123 67.1 L122.2 68.3 L121.2 69.4 L120 70.1 L118.6 70.6 L117.2 70.8 L115.7 70.6 L114.4 70.1 L113.1 69.4 L112.1 68.3 L111.4 67.1 L110.9 65.8 L110.7 64.3 L110.9 62.9 L111.4 61.5 L112.1 60.3 L113.1 59.3 L114.4 58.5 L115.7 58 L117.2 57.9 L118.6 58 L120 58.5 L121.2 59.3 L122.2 60.3 L123 61.5 L123.4 62.9 Z' stroke='%23a9c8ea' fill='none' stroke-width='1'/%3E%3Cpath d='M96.4 48.6 L96.3 50.1 L95.8 51.4 L95 52.7 L94 53.7 L92.8 54.4 L91.4 54.9 L90 55.1 L88.6 54.9 L87.2 54.4 L86 53.7 L85 52.7 L84.2 51.4 L83.7 50.1 L83.6 48.6 L83.7 47.2 L84.2 45.8 L85 44.6 L86 43.6 L87.2 42.8 L88.6 42.4 L90 42.2 L91.4 42.4 L92.8 42.8 L94 43.6 L95 44.6 L95.8 45.8 L96.3 47.2 Z' stroke='%23a9c8ea' fill='none' stroke-width='1'/%3E%3Cpath d='M69.3 64.3 L69.1 65.8 L68.6 67.1 L67.9 68.3 L66.9 69.4 L65.6 70.1 L64.3 70.6 L62.8 70.8 L61.4 70.6 L60 70.1 L58.8 69.4 L57.8 68.3 L57 67.1 L56.6 65.8 L56.4 64.3 L56.6 62.9 L57 61.5 L57.8 60.3 L58.8 59.3 L60 58.5 L61.4 58 L62.8 57.9 L64.3 58 L65.6 58.5 L66.9 59.3 L67.9 60.3 L68.6 61.5 L69.1 62.9 Z' stroke='%23a9c8ea' fill='none' stroke-width='1'/%3E%3Cpath d='M69.3 95.7 L69.1 97.1 L68.6 98.5 L67.9 99.7 L66.9 100.7 L65.6 101.5 L64.3 102 L62.8 102.1 L61.4 102 L60 101.5 L58.8 100.7 L57.8 99.7 L57 98.5 L56.6 97.1 L56.4 95.7 L56.6 94.2 L57 92.9 L57.8 91.7 L58.8 90.6 L60 89.9 L61.4 89.4 L62.8 89.2 L64.3 89.4 L65.6 89.9 L66.9 90.6 L67.9 91.7 L68.6 92.9 L69.1 94.2 Z' stroke='%23a9c8ea' fill='none' stroke-width='1'/%3E%3Cpath d='M96.4 111.4 L96.3 112.8 L95.8 114.2 L95 115.4 L94 116.4 L92.8 117.2 L91.4 117.6 L90 117.8 L88.6 117.6 L87.2 117.2 L86 116.4 L85 115.4 L84.2 114.2 L83.7 112.8 L83.6 111.4 L83.7 109.9 L84.2 108.6 L85 107.3 L86 106.3 L87.2 105.6 L88.6 105.1 L90 104.9 L91.4 105.1 L92.8 105.6 L94 106.3 L95 107.3 L95.8 108.6 L96.3 109.9 Z' stroke='%23a9c8ea' fill='none' stroke-width='1'/%3E%3Cpath d='M123.6 95.7 L123.4 97.1 L123 98.5 L122.2 99.7 L121.2 100.7 L120 101.5 L118.6 102 L117.2 102.1 L115.7 102 L114.4 101.5 L113.1 100.7 L112.1 99.7 L111.4 98.5 L110.9 97.1 L110.7 95.7 L110.9 94.2 L111.4 92.9 L112.1 91.7 L113.1 90.6 L114.4 89.9 L115.7 89.4 L117.2 89.2 L118.6 89.4 L120 89.9 L121.2 90.6 L122.2 91.7 L123 92.9 L123.4 94.2 Z' stroke='%23a9c8ea' fill='none' stroke-width='1'/%3E%3Cpath d='M24.0 80 L156.0 80 M90 14.0 L90 146.0' stroke='%23a9c8ea' stroke-opacity='.6' stroke-width='.7' stroke-dasharray='12 3 2 3'/%3E%3Cpath d='M250.5 24 L269.5 24 L269.5 136 L250.5 136 Z' stroke='%23a9c8ea' fill='none' stroke-width='1.1'/%3E%3Cpath d='M250.5 63.2 L241.5 63.2 L241.5 96.8 L250.5 96.8 M269.5 63.2 L278.5 63.2 L278.5 96.8 L269.5 96.8' stroke='%23a9c8ea' fill='none' stroke-width='1.1'/%3E%3Cpath d='M241.5 71.3 L278.5 71.3 M241.5 88.7 L278.5 88.7 M250.5 36.6 L269.5 36.6 M250.5 123.4 L269.5 123.4' stroke='%23a9c8ea' fill='none' stroke-opacity='.7' stroke-width='.9' stroke-dasharray='4 2.5'/%3E%3Cpath d='M229.5 80 L290.5 80' stroke='%23a9c8ea' stroke-opacity='.6' stroke-width='.7' stroke-dasharray='12 3 2 3'/%3E%3Cpath d='M241.5 59.2 L241.5 4 M278.5 59.2 L278.5 4' stroke='%23e6a531' stroke-opacity='.8' stroke-width='.8'/%3E%3Cpath d='M241.5 8 L278.5 8' stroke='%23e6a531' stroke-width='1'/%3E%3Cpath d='M241.5 8 L247.5 10.2 L247.5 5.8 Z' fill='%23e6a531'/%3E%3Cpath d='M278.5 8 L272.5 10.2 L272.5 5.8 Z' fill='%23e6a531'/%3E%3Cpath d='M140.4 80 L140.3 83.3 L140 86.6 L139.4 89.8 L138.7 93 L137.7 96.2 L136.6 99.3 L135.2 102.3 L133.6 105.2 L131.9 108 L130 110.7 L127.9 113.2 L125.6 115.6 L123.2 117.9 L120.7 120 L118 121.9 L115.2 123.6 L112.3 125.2 L109.3 126.6 L106.2 127.7 L103 128.7 L99.8 129.4 L96.6 130 L93.3 130.3 L90 130.4 L86.7 130.3 L83.4 130 L80.2 129.4 L77 128.7 L73.8 127.7 L70.7 126.6 L67.7 125.2 L64.8 123.6 L62 121.9 L59.3 120 L56.8 117.9 L54.4 115.6 L52.1 113.2 L50 110.7 L48.1 108 L46.4 105.2 L44.8 102.3 L43.4 99.3 L42.3 96.2 L41.3 93 L40.6 89.8 L40 86.6 L39.7 83.3 L39.6 80 L39.7 76.7 L40 73.4 L40.6 70.2 L41.3 67 L42.3 63.8 L43.4 60.7 L44.8 57.7 L46.4 54.8 L48.1 52 L50 49.3 L52.1 46.8 L54.4 44.4 L56.8 42.1 L59.3 40 L62 38.1 L64.8 36.4 L67.7 34.8 L70.7 33.4 L73.8 32.3 L77 31.3 L80.2 30.6 L83.4 30 L86.7 29.7 L90 29.6 L93.3 29.7 L96.6 30 L99.8 30.6 L103 31.3 L106.2 32.3 L109.3 33.4 L112.3 34.8 L115.2 36.4 L118 38.1 L120.7 40 L123.2 42.1 L125.6 44.4 L127.9 46.8 L130 49.3 L131.9 52 L133.6 54.8 L135.2 57.7 L136.6 60.7 L137.7 63.8 L138.7 67 L139.4 70.2 L140 73.4 L140.3 76.7 Z' fill='none' stroke='%23e6a531' stroke-opacity='.75' stroke-width='.8' stroke-dasharray='12 3 2 3'/%3E%3Cpath d='M452.8 89.7 L455.3 90.8 L455.5 90.9 L456 91 L456.8 91.1 L458 91.1 L459.4 90.9 L461 90.4 L461 87.6 L459.4 86.1 L458 85 L456.8 84.2 L456 83.8 L455.5 83.6 L455.3 83.6 L452.8 83.1 L452.5 80.6 L452.1 78.2 L454.5 78.3 L454.7 78.2 L455.2 78.2 L455.9 77.9 L456.9 77.4 L458 76.6 L459.3 75.4 L458.4 72.5 L456.6 71.6 L455.1 71.1 L453.9 70.8 L453 70.7 L452.6 70.7 L452.4 70.8 L450.1 71.3 L449.1 68.9 L448.1 66.6 L450.2 65.6 L450.3 65.5 L450.7 65.2 L451.2 64.7 L451.9 63.8 L452.6 62.4 L453.4 60.7 L451.8 58 L450 57.9 L448.5 58 L447.4 58.2 L446.7 58.5 L446.3 58.7 L446.2 58.8 L444.4 60.3 L442.9 58.3 L441.3 56.3 L442.8 54.4 L442.9 54.3 L443.1 53.8 L443.4 53 L443.7 51.7 L443.9 50.1 L444 47.9 L441.9 45.8 L440.3 46.5 L439.1 47.2 L438.3 47.9 L437.7 48.5 L437.4 48.9 L437.4 49 L436.3 51.4 L434.4 49.9 L432.5 48.6 L433.2 46 L433.2 45.8 L433.3 45.2 L433.3 44.2 L433.2 42.8 L432.9 41 L432.3 38.8 L429.9 37.5 L428.8 38.9 L428 40.1 L427.5 41.2 L427.2 42 L427.1 42.6 L427 42.8 L426.8 45.7 L424.8 44.9 L422.8 44.4 L422.6 41.3 L422.6 41.1 L422.5 40.5 L422.2 39.5 L421.7 38.1 L420.9 36.3 L419.7 34.3 L417.3 34 L416.8 35.9 L416.4 37.5 L416.3 38.9 L416.3 39.8 L416.4 40.4 L416.4 40.6 L417.1 43.7 L415.2 43.8 L413.3 44.1 L412.3 41.1 L412.2 40.9 L411.9 40.3 L411.4 39.4 L410.5 38.1 L409.3 36.7 L407.8 35 L405.6 35.7 L405.7 37.9 L405.9 39.7 L406.2 41.2 L406.5 42.2 L406.8 42.8 L406.9 43 L408.4 45.9 L406.8 46.8 L405.2 47.9 L403.5 45.2 L403.3 45 L402.9 44.6 L402.2 43.8 L401.1 42.9 L399.7 41.9 L397.9 40.8 L396.3 42.5 L397 44.7 L397.7 46.5 L398.4 47.9 L398.9 48.8 L399.3 49.3 L399.4 49.5 L401.6 51.8 L400.5 53.5 L399.5 55.3 L397.2 53.2 L397.1 53.1 L396.6 52.8 L395.7 52.3 L394.6 51.9 L393 51.4 L391.2 51.1 L390.3 53.5 L391.6 55.5 L392.8 57 L393.7 58.1 L394.5 58.9 L394.9 59.2 L395.1 59.4 L397.6 60.9 L397.1 63 L396.9 65.3 L394.3 64.2 L394.1 64.1 L393.6 64 L392.8 63.9 L391.7 63.9 L390.2 64.1 L388.6 64.5 L388.6 67.4 L390.2 68.9 L391.7 70 L392.8 70.8 L393.6 71.2 L394.1 71.4 L394.3 71.4 L396.9 71.9 L397.1 74.4 L397.6 76.8 L395.1 76.7 L394.9 76.7 L394.5 76.8 L393.7 77.1 L392.8 77.6 L391.6 78.4 L390.3 79.6 L391.2 82.5 L393 83.4 L394.6 83.9 L395.7 84.2 L396.6 84.3 L397.1 84.2 L397.2 84.2 L399.5 83.7 L400.5 86 L401.6 88.4 L399.4 89.4 L399.3 89.5 L398.9 89.7 L398.4 90.3 L397.7 91.2 L397 92.6 L396.3 94.3 L397.9 97 L399.7 97.1 L401.1 97 L402.2 96.8 L402.9 96.5 L403.3 96.3 L403.5 96.2 L405.2 94.6 L406.8 96.7 L408.4 98.7 L406.9 100.6 L406.8 100.7 L406.5 101.2 L406.2 102 L405.9 103.2 L405.7 104.9 L405.6 107.1 L407.8 109.2 L409.3 108.5 L410.5 107.8 L411.4 107.1 L411.9 106.5 L412.2 106.1 L412.3 105.9 L413.3 103.6 L415.2 105 L417.1 106.4 L416.4 109 L416.4 109.2 L416.3 109.8 L416.3 110.7 L416.4 112.2 L416.8 114 L417.3 116.2 L419.7 117.5 L420.9 116.1 L421.7 114.9 L422.2 113.8 L422.5 113 L422.6 112.4 L422.6 112.2 L422.8 109.3 L424.8 110.1 L426.8 110.6 L427 113.6 L427.1 113.8 L427.2 114.5 L427.5 115.5 L428 116.9 L428.8 118.6 L429.9 120.7 L432.3 121 L432.9 119.1 L433.2 117.5 L433.3 116.1 L433.3 115.2 L433.2 114.5 L433.2 114.3 L432.5 111.3 L434.4 111.2 L436.3 110.9 L437.4 113.9 L437.4 114.1 L437.7 114.7 L438.3 115.6 L439.1 116.9 L440.3 118.3 L441.9 120 L444 119.2 L443.9 117.1 L443.7 115.2 L443.4 113.8 L443.1 112.8 L442.9 112.2 L442.8 112 L441.3 109.1 L442.9 108.2 L444.4 107.1 L446.2 109.8 L446.3 110 L446.7 110.4 L447.4 111.2 L448.5 112.1 L450 113.1 L451.8 114.2 L453.4 112.5 L452.6 110.2 L451.9 108.5 L451.2 107.1 L450.7 106.2 L450.3 105.7 L450.2 105.5 L448.1 103.2 L449.1 101.5 L450.1 99.7 L452.4 101.8 L452.6 101.9 L453 102.2 L453.9 102.6 L455.1 103.1 L456.6 103.6 L458.4 103.9 L459.3 101.5 L458 99.5 L456.9 97.9 L455.9 96.8 L455.2 96.1 L454.7 95.7 L454.5 95.6 L452.1 94.1 L452.5 91.9 Z' stroke='%23a9c8ea' fill='none' stroke-opacity='.35' stroke-width='.8'/%3E%3Cpath d='M443.1 94.7 L445.7 95.8 L445.9 95.9 L446.4 96 L447.2 96.1 L448.3 96.1 L449.8 95.9 L451.4 95.5 L451.4 92.6 L449.8 91.1 L448.3 90 L447.2 89.2 L446.4 88.8 L445.9 88.6 L445.7 88.6 L443.1 88.1 L442.9 85.6 L442.4 83.2 L444.9 83.3 L445.1 83.3 L445.5 83.2 L446.3 82.9 L447.2 82.4 L448.4 81.6 L449.7 80.4 L448.8 77.5 L447 76.6 L445.4 76.1 L444.3 75.8 L443.4 75.7 L442.9 75.8 L442.8 75.8 L440.5 76.3 L439.5 74 L438.4 71.6 L440.6 70.6 L440.7 70.5 L441.1 70.3 L441.6 69.7 L442.3 68.8 L443 67.4 L443.7 65.7 L442.1 63 L440.3 62.9 L438.9 63 L437.8 63.2 L437.1 63.5 L436.7 63.7 L436.5 63.8 L434.8 65.4 L433.2 63.3 L431.6 61.3 L433.1 59.4 L433.2 59.3 L433.5 58.8 L433.8 58 L434.1 56.8 L434.3 55.1 L434.4 52.9 L432.2 50.8 L430.7 51.5 L429.5 52.2 L428.6 52.9 L428.1 53.5 L427.8 53.9 L427.7 54.1 L426.7 56.4 L424.8 55 L422.9 53.6 L423.6 51 L423.6 50.8 L423.7 50.2 L423.7 49.3 L423.6 47.8 L423.2 46 L422.7 43.8 L420.3 42.5 L419.1 43.9 L418.3 45.1 L417.8 46.2 L417.5 47 L417.4 47.6 L417.4 47.8 L417.2 50.7 L415.2 49.9 L413.2 49.4 L413 46.4 L412.9 46.2 L412.8 45.5 L412.5 44.5 L412 43.1 L411.2 41.4 L410.1 39.3 L407.7 39 L407.1 40.9 L406.8 42.5 L406.7 43.9 L406.7 44.8 L406.8 45.5 L406.8 45.7 L407.5 48.7 L405.6 48.8 L403.7 49.1 L402.6 46.1 L402.6 45.9 L402.3 45.3 L401.7 44.4 L400.9 43.1 L399.7 41.7 L398.1 40 L396 40.8 L396.1 42.9 L396.3 44.8 L396.6 46.2 L396.9 47.2 L397.1 47.8 L397.2 48 L398.7 50.9 L397.1 51.8 L395.6 52.9 L393.8 50.2 L393.7 50 L393.3 49.6 L392.6 48.8 L391.5 47.9 L390 46.9 L388.2 45.8 L386.6 47.5 L387.4 49.8 L388.1 51.5 L388.8 52.9 L389.3 53.8 L389.7 54.3 L389.8 54.5 L391.9 56.8 L390.9 58.5 L389.9 60.3 L387.6 58.2 L387.4 58.1 L387 57.8 L386.1 57.4 L384.9 56.9 L383.4 56.4 L381.6 56.1 L380.7 58.5 L382 60.5 L383.1 62.1 L384.1 63.2 L384.8 63.9 L385.3 64.3 L385.5 64.4 L387.9 65.9 L387.5 68.1 L387.2 70.3 L384.7 69.2 L384.5 69.1 L384 69 L383.2 68.9 L382 68.9 L380.6 69.1 L379 69.6 L379 72.4 L380.6 73.9 L382 75 L383.2 75.8 L384 76.2 L384.5 76.4 L384.7 76.4 L387.2 76.9 L387.5 79.4 L387.9 81.8 L385.5 81.7 L385.3 81.8 L384.8 81.8 L384.1 82.1 L383.1 82.6 L382 83.4 L380.7 84.6 L381.6 87.5 L383.4 88.4 L384.9 88.9 L386.1 89.2 L387 89.3 L387.4 89.3 L387.6 89.2 L389.9 88.7 L390.9 91.1 L391.9 93.4 L389.8 94.4 L389.7 94.5 L389.3 94.8 L388.8 95.3 L388.1 96.2 L387.4 97.6 L386.6 99.3 L388.2 102 L390 102.1 L391.5 102 L392.6 101.8 L393.3 101.5 L393.7 101.3 L393.8 101.2 L395.6 99.7 L397.1 101.7 L398.7 103.7 L397.2 105.6 L397.1 105.7 L396.9 106.2 L396.6 107 L396.3 108.3 L396.1 109.9 L396 112.1 L398.1 114.2 L399.7 113.5 L400.9 112.8 L401.7 112.1 L402.3 111.5 L402.6 111.1 L402.6 111 L403.7 108.6 L405.6 110.1 L407.5 111.4 L406.8 114 L406.8 114.2 L406.7 114.8 L406.7 115.8 L406.8 117.2 L407.1 119 L407.7 121.2 L410.1 122.5 L411.2 121.1 L412 119.9 L412.5 118.8 L412.8 118 L412.9 117.4 L413 117.2 L413.2 114.3 L415.2 115.1 L417.2 115.6 L417.4 118.7 L417.4 118.9 L417.5 119.5 L417.8 120.5 L418.3 121.9 L419.1 123.7 L420.3 125.7 L422.7 126 L423.2 124.1 L423.6 122.5 L423.7 121.1 L423.7 120.2 L423.6 119.6 L423.6 119.4 L422.9 116.3 L424.8 116.2 L426.7 115.9 L427.7 118.9 L427.8 119.1 L428.1 119.7 L428.6 120.6 L429.5 121.9 L430.7 123.3 L432.2 125 L434.4 124.3 L434.3 122.1 L434.1 120.3 L433.8 118.8 L433.5 117.8 L433.2 117.2 L433.1 117 L431.6 114.1 L433.2 113.2 L434.8 112.1 L436.5 114.8 L436.7 115 L437.1 115.4 L437.8 116.2 L438.9 117.1 L440.3 118.1 L442.1 119.2 L443.7 117.5 L443 115.3 L442.3 113.5 L441.6 112.1 L441.1 111.2 L440.7 110.7 L440.6 110.5 L438.4 108.2 L439.5 106.5 L440.5 104.7 L442.8 106.8 L442.9 106.9 L443.4 107.2 L444.3 107.7 L445.4 108.1 L447 108.6 L448.8 108.9 L449.7 106.5 L448.4 104.5 L447.2 103 L446.3 101.9 L445.5 101.1 L445.1 100.8 L444.9 100.6 L442.4 99.1 L442.9 97 Z' fill='%23e6a531' fill-opacity='.1' stroke='%23e6a531' stroke-width='1.1'/%3E%3Cpath d='M421.5 88.3 L421.4 86.3 L421 84.3 L420.3 82.2 L419.5 80.3 L418.3 78.4 L417 76.7 L415.6 75.2 L414 73.9 L412.4 73 L410.7 72.3 L409 71.9 L407.3 71.8 L405.7 72.1 L404.3 72.6 L403 73.5 L401.9 74.7 L401 76.1 L400.3 77.7 L399.9 79.5 L399.8 81.4 L399.9 83.4 L400.3 85.5 L401 87.5 L401.9 89.5 L403 91.3 L404.3 93 L405.7 94.5 L407.3 95.8 L409 96.8 L410.7 97.5 L412.4 97.9 L414 97.9 L415.6 97.7 L417 97.1 L418.3 96.2 L419.5 95.1 L420.3 93.7 L421 92 L421.4 90.3 Z' stroke='%23a9c8ea' fill='none' stroke-width='.9'/%3E%3C/svg%3E");
+  --dt-dim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='16' viewBox='0 0 210 16'%3E%3Cpath d='M1 1 L1 15 M209 1 L209 15' stroke='%23c63a2c' stroke-width='1.2'/%3E%3Cpath d='M1.6 9 L208.4 9' stroke='%23c63a2c' stroke-width='1.2'/%3E%3Cpath d='M1.6 9 L8.6 11.6 L8.6 6.4 Z' fill='%23c63a2c'/%3E%3Cpath d='M208.4 9 L201.4 11.6 L201.4 6.4 Z' fill='%23c63a2c'/%3E%3C/svg%3E");
+  --dt-dim-amber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='16' viewBox='0 0 400 16'%3E%3Cpath d='M1 1 L1 15 M399 1 L399 15' stroke='%23e6a531' stroke-width='1.2'/%3E%3Cpath d='M1.6 9 L398.4 9' stroke='%23e6a531' stroke-width='1.2'/%3E%3Cpath d='M1.6 9 L8.6 11.6 L8.6 6.4 Z' fill='%23e6a531'/%3E%3Cpath d='M398.4 9 L391.4 11.6 L391.4 6.4 Z' fill='%23e6a531'/%3E%3C/svg%3E");
+  --dt-dim-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='16' viewBox='0 0 210 16'%3E%3Cpath d='M1 1 L1 15 M209 1 L209 15' stroke='%23000' stroke-width='1.2'/%3E%3Cpath d='M1.6 9 L208.4 9' stroke='%23000' stroke-width='1.2'/%3E%3Cpath d='M1.6 9 L8.6 11.6 L8.6 6.4 Z' fill='%23000'/%3E%3Cpath d='M208.4 9 L201.4 11.6 L201.4 6.4 Z' fill='%23000'/%3E%3C/svg%3E");
+  --dt-datum: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M1 11 L11 11 L6 2.4 Z' fill='%23c63a2c'/%3E%3Cpath d='M6 2.4 L6 0' stroke='%23c63a2c' stroke-width='1.2'/%3E%3C/svg%3E");
+  --dt-datum-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M1.6 10.6 L10.4 10.6 L6 3 Z' fill='none' stroke='%23c63a2c' stroke-width='1.3'/%3E%3C/svg%3E");
+  --dt-cut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='14' viewBox='0 0 30 14'%3E%3Cpath d='M1 12 L14 12' stroke='%231f5aa6' stroke-width='3'/%3E%3Cpath d='M14 12 L14 4 L28 4' fill='none' stroke='%231f5aa6' stroke-width='1.3'/%3E%3Cpath d='M28 4 L21 0.6 L21 7.4 Z' fill='%231f5aa6'/%3E%3C/svg%3E");
+  --dt-pos: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Ccircle cx='7' cy='7' r='4.2' fill='none' stroke='%2318212b' stroke-width='1.2'/%3E%3Cpath d='M7 0.5 L7 13.5 M0.5 7 L13.5 7' stroke='%2318212b' stroke-width='1.2'/%3E%3C/svg%3E");
+  --dt-delta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='20' viewBox='0 0 22 20'%3E%3Cpath d='M11 1.5 L20.5 18.5 L1.5 18.5 Z' fill='none' stroke='%23c63a2c' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --dt-bigdim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='60' viewBox='0 0 700 60'%3E%3Cpath d='M1 0 L1 60 M699 0 L699 60' stroke='%23c63a2c' stroke-width='1.2'/%3E%3Cpath d='M1.6 46 L698.4 46' stroke='%23c63a2c' stroke-width='1.2'/%3E%3Cpath d='M1.6 46 L11.6 49.4 L11.6 42.6 Z' fill='%23c63a2c'/%3E%3Cpath d='M698.4 46 L688.4 49.4 L688.4 42.6 Z' fill='%23c63a2c'/%3E%3C/svg%3E");
+  --dt-vp-bg: radial-gradient(80% 75% at 62% 32%, #1e2b38, #0f161d 78%);
+}
+
+/* The inks; on a slide with a background of its own, its text color */
+.deck-theme-datum.px-slide,
+.deck-theme-datum .px-slide { --dt-ink: #18212b; --dt-text: #2c3640; --dt-muted: #5d6974; --dt-rule: #c3cbd2; --dt-panel: #e7ebed; --dt-blue: #1f5aa6; --dt-red: #c63a2c; --dt-amber: #e6a531; --dt-link: #1f5aa6; --dt-label: #1f5aa6; }
+.deck-theme-datum.px-slide[data-own-background],
+.deck-theme-datum .px-slide[data-own-background] { --dt-ink: var(--px-text); --dt-text: var(--px-text); --dt-muted: var(--px-text); --dt-rule: var(--px-text); --dt-panel: transparent; --dt-link: var(--px-link, var(--px-text)); --dt-label: var(--px-text); }
+/* The viewport's slides: light text on the dark */
+.deck-theme-datum.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]),
+.deck-theme-datum .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) {
+  --dt-ink: #f1f5f8; --dt-text: #d5dee6; --dt-muted: #93a3b3; --dt-rule: #3a4a5a; --dt-panel: #1d2935; --dt-link: #8cbcf0; --dt-label: #e6a531;
+}
+.deck-theme-datum.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-text,
+.deck-theme-datum .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-text,
+.deck-theme-datum.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-text :is(div, p, li, h1, h2, h3, h5),
+.deck-theme-datum .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-text :is(div, p, li, h1, h2, h3, h5) { color: #d5dee6 !important; }
+.deck-theme-datum.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) [data-placeholder=title] :is(h1, h2, h3),
+.deck-theme-datum .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) [data-placeholder=title] :is(h1, h2, h3) { color: #f1f5f8 !important; }
+.deck-theme-datum.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) [data-placeholder=subtitle] :is(p, li),
+.deck-theme-datum .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) [data-placeholder=subtitle] :is(p, li) { color: #a9b8c6 !important; }
+.deck-theme-datum.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-text a,
+.deck-theme-datum .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-text a { color: #8cbcf0 !important; }
+
+/* Content slides: the sheet's border, zone ticks and centering marks */
+.deck-theme-datum.px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=blank], [data-own-background])::before,
+.deck-theme-datum .px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=blank], [data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--dt-sheet) 0 0 / 960px 540px no-repeat;
+}
+
+/* Headings: Barlow Condensed capitals, tracked out a little; italic words
+   in red */
+.deck-theme-datum .px-text :is(h1, h2, h3) { letter-spacing: 0.02em !important; line-height: 1.04; }
+.deck-theme-datum .px-text :is(h1, h2) { text-transform: uppercase !important; }
+.deck-theme-datum .px-text :is(h1, h2, h3) em { color: var(--dt-red); font-style: normal; }
+.deck-theme-datum.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-text :is(h1, h2, h3) em,
+.deck-theme-datum .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-text :is(h1, h2, h3) em { color: #e6a531 !important; }
+
+/* Under content titles, a dimension */
+.deck-theme-datum.px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after,
+.deck-theme-datum .px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  content: "";
+  display: block;
+  width: 210px;
+  height: 16px;
+  margin-top: 0.14em;
+  background: var(--dt-dim) 0 0 / 210px 16px no-repeat;
+}
+.deck-theme-datum .px-text :is(h1, h2)[style*=center]:last-child::after { margin-inline: auto; }
+.deck-theme-datum .px-text :is(h1, h2)[style*=right]:last-child::after { margin-left: auto; }
+.deck-theme-datum.px-slide[data-own-background]:not([data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after,
+.deck-theme-datum .px-slide[data-own-background]:not([data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  background: currentColor;
+  -webkit-mask: var(--dt-dim-mask) 0 0 / 210px 16px no-repeat;
+  mask: var(--dt-dim-mask) 0 0 / 210px 16px no-repeat;
+}
+/* Presented, the dimension opens out from its middle as the slide opens */
+.deck-theme-datum.reveal:not(.overview) .slides section.px-slide.present:not([data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  animation: datum-open 0.6s cubic-bezier(0.3, 0.6, 0.3, 1) 0.1s backwards;
+}
+@keyframes datum-open {
+  from { clip-path: inset(0 50% 0 50%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+/* The pictures' entrances move only opacity and transforms, which the
+   compositor does: a clip-path on them would repaint the drawing on every
+   frame */
+@keyframes datum-place {
+  from { opacity: 0; transform: rotate(-14deg) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes datum-slide {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* The title slide: the viewport, the gear at the right, the words at the
+   left, sized to fit their boxes unshrunk (shrinking would move them off
+   their line) */
+.deck-theme-datum.px-slide[data-layout=title]:not([data-own-background])::before,
+.deck-theme-datum .px-slide[data-layout=title]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--dt-gear) 440px 40px / 520px 420px no-repeat, var(--dt-viewport) 0 0 / 960px 540px no-repeat, var(--dt-vp-bg);
+}
+/* Presented, the viewport is the ::before and the gear the ::after,
+   which turns into place */
+.deck-theme-datum.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--dt-viewport) 0 0 / 960px 540px no-repeat, var(--dt-vp-bg); }
+.deck-theme-datum.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 440px;
+  top: 40px;
+  width: 520px;
+  height: 420px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--dt-gear) 0 0 / 520px 420px no-repeat;
+}
+.deck-theme-datum.reveal:not(.overview) .slides section.px-slide.present[data-layout=title]:not([data-own-background])::after { animation: datum-place 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) 0.05s backwards; }
+.deck-theme-datum.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2),
+.deck-theme-datum .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2) {
+  box-sizing: border-box;
+  max-width: 500px;
+  margin: 0 !important;
+  text-align: left !important;
+  font-size: 58px !important;
+  line-height: 1;
+}
+.deck-theme-datum.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] h4,
+.deck-theme-datum .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] h4 { text-align: left !important; }
+/* The subtitle, level with it: the layout's subtitle box starts 60px in
+   from the title's */
+.deck-theme-datum.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle],
+.deck-theme-datum .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] { margin-left: -60px; }
+.deck-theme-datum.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li, h1, h2, h3, h4, h5, h6),
+.deck-theme-datum .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li, h1, h2, h3, h4, h5, h6) { max-width: 500px; margin-block: 0 !important; text-align: left !important; }
+.deck-theme-datum.px-slide[data-layout=title] [data-placeholder=subtitle] p:first-child,
+.deck-theme-datum .px-slide[data-layout=title] [data-placeholder=subtitle] p:first-child { line-height: 1.3; }
+/* The lines after the subtitle's first: who and when, in amber mono
+   capitals */
+.deck-theme-datum.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] p + p,
+.deck-theme-datum .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] p + p {
+  margin-top: 0.8em !important;
+  color: var(--dt-label) !important;
+  font-family: 'B612 Mono', ui-monospace, monospace;
+  font-size: 0.56em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Section slides: the viewport, the gear's three views along the foot */
+.deck-theme-datum.px-slide[data-layout=section-header]:not([data-own-background])::before,
+.deck-theme-datum .px-slide[data-layout=section-header]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--dt-views) 220px 372px / 520px 160px no-repeat, var(--dt-vp-bg);
+}
+.deck-theme-datum.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--dt-vp-bg); }
+.deck-theme-datum.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 220px;
+  top: 372px;
+  width: 520px;
+  height: 160px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--dt-views) 0 0 / 520px 160px no-repeat;
+}
+.deck-theme-datum.reveal:not(.overview) .slides section.px-slide.present[data-layout=section-header]:not([data-own-background])::after { animation: datum-slide 0.8s cubic-bezier(0.3, 0.5, 0.4, 1) 0.05s backwards; }
+/* The layout's rule: an amber dimension */
+.deck-theme-datum.px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"],
+.deck-theme-datum .px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"] { fill: transparent; }
+.deck-theme-datum.px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2):last-child::after,
+.deck-theme-datum .px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  content: "";
+  display: block;
+  width: 400px;
+  height: 16px;
+  margin: 0.22em auto 0;
+  background: var(--dt-dim-amber) 0 0 / 400px 16px no-repeat;
+}
+.deck-theme-datum.reveal:not(.overview) .slides section.px-slide.present[data-layout=section-header]:not([data-own-background]) [data-placeholder=title] :is(h1, h2):last-child::after { animation: datum-open 0.6s cubic-bezier(0.3, 0.6, 0.3, 1) 0.1s backwards; }
+
+/* Still for those who'd rather, on paper, and in reveal's overview: the
+   whole picture, in the ::before */
+.deck-theme-datum.reveal.overview .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--dt-gear) 440px 40px / 520px 420px no-repeat, var(--dt-viewport) 0 0 / 960px 540px no-repeat, var(--dt-vp-bg); }
+.deck-theme-datum.reveal.overview .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--dt-views) 220px 372px / 520px 160px no-repeat, var(--dt-vp-bg); }
+.deck-theme-datum.reveal.overview .slides section.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background])::after { content: none; }
+/* (reveal.js hides slides' ::before in its overview, with !important) */
+.deck-theme-datum.reveal.overview .slides section.px-slide:not([data-own-background])::before { display: block !important; }
+@media print, (prefers-reduced-motion: reduce) {
+  .deck-theme-datum.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--dt-gear) 440px 40px / 520px 420px no-repeat, var(--dt-viewport) 0 0 / 960px 540px no-repeat, var(--dt-vp-bg); }
+  .deck-theme-datum.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--dt-views) 220px 372px / 520px 160px no-repeat, var(--dt-vp-bg); }
+  .deck-theme-datum.reveal .slides section.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background])::after { content: none; }
+  .deck-theme-datum.reveal .slides section.px-slide [data-placeholder=title] :is(h1, h2)::after { animation: none !important; }
+}
+
+/* Subtitles: muted */
+.deck-theme-datum [data-placeholder=subtitle] :is(p, li) { color: var(--dt-muted) !important; }
+
+/* Body text: room between lines, bold words in ink */
+.deck-theme-datum .px-text :is(p, li) { line-height: 1.42; }
+.deck-theme-datum .px-text strong { color: var(--dt-ink); font-weight: 600; }
+
+/* A Heading 4: a section label in blue mono capitals, after a cutting-
+   plane arrow */
+.deck-theme-datum .px-text h4 {
+  margin: 0 0 0.4em !important;
+  color: var(--dt-label) !important;
+  font-family: 'B612 Mono', ui-monospace, monospace !important;
+  font-size: 0.56em;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  line-height: 1.4;
+  text-transform: uppercase !important;
+}
+.deck-theme-datum .px-text h4::before {
+  content: "";
+  display: inline-block;
+  width: 2.1em;
+  height: 1em;
+  margin-right: 0.6em;
+  vertical-align: -0.12em;
+  background: var(--dt-cut) 0 50% / contain no-repeat;
+}
+.deck-theme-datum.px-slide:is([data-layout=title], [data-layout=section-header], [data-own-background]) .px-text h4::before,
+.deck-theme-datum .px-slide:is([data-layout=title], [data-layout=section-header], [data-own-background]) .px-text h4::before { background: currentColor; -webkit-mask: var(--dt-cut) 0 50% / contain no-repeat; mask: var(--dt-cut) 0 50% / contain no-repeat; }
+
+/* A Heading 6: a feature control frame, a position symbol in its first
+   cell */
+.deck-theme-datum .px-text h6 {
+  display: inline-flex;
+  align-items: stretch;
+  margin: 0.1em 0 0.4em !important;
+  border: 1.5px solid var(--dt-ink);
+  color: var(--dt-ink) !important;
+  font-family: 'B612 Mono', ui-monospace, monospace !important;
+  font-size: 0.54em;
+  font-weight: 400 !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1;
+  text-transform: uppercase !important;
+}
+.deck-theme-datum .px-text h6::before {
+  content: "";
+  width: 1.9em;
+  margin-right: 0.55em;
+  border-right: 1.5px solid var(--dt-ink);
+  background: var(--dt-pos) 50% 50% / 0.95em no-repeat;
+}
+.deck-theme-datum .px-text h6 { padding: 0 0.55em 0 0; }
+.deck-theme-datum .px-text h6 > * { padding-block: 0.35em; }
+.deck-theme-datum .px-text h6:not(:has(> *)) { padding-block: 0.35em; }
+.deck-theme-datum.px-slide:is([data-layout=title], [data-layout=section-header], [data-own-background]) .px-text h6,
+.deck-theme-datum .px-slide:is([data-layout=title], [data-layout=section-header], [data-own-background]) .px-text h6 { border-color: currentColor; }
+.deck-theme-datum.px-slide:is([data-layout=title], [data-layout=section-header], [data-own-background]) .px-text h6::before,
+.deck-theme-datum .px-slide:is([data-layout=title], [data-layout=section-header], [data-own-background]) .px-text h6::before { border-color: currentColor; background: none; }
+
+/* Bullets: datum triangles in red; nested, open ones */
+.deck-theme-datum .px-text :is(ul, ol) { display: block; }
+.deck-theme-datum .px-text ul { list-style: none; padding-left: 1.2em; }
+.deck-theme-datum .px-text :is(ul, ol) > li { position: relative; }
+.deck-theme-datum .px-text :is(ul, ol) > li + li { margin-top: 0.38em; }
+.deck-theme-datum .px-text ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.1em;
+  top: 0.38em;
+  width: 0.56em;
+  height: 0.56em;
+  background: var(--dt-datum) 0 0 / contain no-repeat;
+}
+.deck-theme-datum .px-text ul ul > li::before { background-image: var(--dt-datum-open); }
+.deck-theme-datum.px-slide:is([data-layout=title], [data-layout=section-header], [data-own-background]) .px-text ul > li::before,
+.deck-theme-datum .px-slide:is([data-layout=title], [data-layout=section-header], [data-own-background]) .px-text ul > li::before { background: currentColor; -webkit-mask: var(--dt-datum) 0 0 / contain no-repeat; mask: var(--dt-datum) 0 0 / contain no-repeat; }
+
+/* Numbered lists: an assembly drawing's balloons */
+.deck-theme-datum .px-text ol { list-style: none; padding-left: 2.15em; }
+.deck-theme-datum .px-text ol > li { list-style: none; }
+.deck-theme-datum .px-text ol > li::before {
+  content: counter(list-item);
+  position: absolute;
+  left: -2.1em;
+  top: 0.12em;
+  box-sizing: border-box;
+  width: 1.32em;
+  height: 1.32em;
+  border: 0.075em solid var(--dt-ink);
+  border-radius: 50%;
+  color: var(--dt-ink);
+  font-family: 'B612 Mono', ui-monospace, monospace;
+  font-size: 0.82em;
+  font-weight: 700;
+  line-height: 1.17em;
+  text-align: center;
+}
+.deck-theme-datum .px-text ol > li::after {
+  content: "";
+  position: absolute;
+  left: -1.02em;
+  top: 0.66em;
+  width: 0.62em;
+  border-top: 0.06em solid var(--dt-ink);
+}
+.deck-theme-datum.px-slide:is([data-layout=title], [data-layout=section-header], [data-own-background]) .px-text ol > li::before,
+.deck-theme-datum .px-slide:is([data-layout=title], [data-layout=section-header], [data-own-background]) .px-text ol > li::before { border-color: currentColor; color: inherit; }
+.deck-theme-datum.px-slide:is([data-layout=title], [data-layout=section-header], [data-own-background]) .px-text ol > li::after,
+.deck-theme-datum .px-slide:is([data-layout=title], [data-layout=section-header], [data-own-background]) .px-text ol > li::after { border-color: currentColor; }
+
+/* Links and citation numbers: blue */
+.deck-theme-datum .px-text a { color: var(--dt-link) !important; text-decoration-thickness: 0.05em; text-underline-offset: 0.16em; }
+.deck-theme-datum .px-text sup[data-cite] { color: var(--dt-link) !important; }
+
+/* The Comparison layout: the left side blue, the right red (its boxes and
+   headings come in the app's own indigo and pink) */
+.deck-theme-datum.px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(99,102,241,0.1)"],
+.deck-theme-datum .px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(99,102,241,0.1)"] { fill: rgba(31, 90, 166, 0.05); }
+.deck-theme-datum.px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#6366f1"],
+.deck-theme-datum .px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#6366f1"] { stroke: #1f5aa6; rx: 0; ry: 0; }
+.deck-theme-datum.px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(236,72,153,0.1)"],
+.deck-theme-datum .px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(236,72,153,0.1)"] { fill: rgba(198, 58, 44, 0.05); }
+.deck-theme-datum.px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#ec4899"],
+.deck-theme-datum .px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#ec4899"] { stroke: #c63a2c; rx: 0; ry: 0; }
+.deck-theme-datum.px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#6366f1"], [style*="99, 102, 241"]),
+.deck-theme-datum .px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#6366f1"], [style*="99, 102, 241"]) { color: #1f5aa6 !important; }
+.deck-theme-datum.px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]),
+.deck-theme-datum .px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]) { color: #c63a2c !important; }
+
+/* Gantt charts: their first three sections blue, red and amber (the
+   chart's own light palette begins blue, orange, green) */
+.deck-theme-datum.px-slide:not([data-own-background]) svg [fill="#4c8dff"],
+.deck-theme-datum .px-slide:not([data-own-background]) svg [fill="#4c8dff"] { fill: #1f5aa6; }
+.deck-theme-datum.px-slide:not([data-own-background]) svg [fill="#ff8a3d"],
+.deck-theme-datum .px-slide:not([data-own-background]) svg [fill="#ff8a3d"] { fill: #c63a2c; }
+.deck-theme-datum.px-slide:not([data-own-background]) svg [fill="#2fbf71"],
+.deck-theme-datum .px-slide:not([data-own-background]) svg [fill="#2fbf71"] { fill: #e6a531; }
+
+/* Shapes' labels, and an equation's, in the text face */
+.deck-theme-datum.px-slide text:is([style*="font-family:inherit"], [style*="font-family: inherit"]),
+.deck-theme-datum .px-slide text:is([style*="font-family:inherit"], [style*="font-family: inherit"]) { font-family: 'Barlow', sans-serif !important; }
+.deck-theme-datum.px-slide .pxeq,
+.deck-theme-datum .px-slide .pxeq { font-family: 'Barlow', sans-serif !important; }
+
+/* Inline code: a value in a basic-dimension box */
+.deck-theme-datum .px-text :not(pre) > code {
+  padding: 0.02em 0.3em 0.06em;
+  border: 1.2px solid var(--dt-ink);
+  border-radius: 0;
+  background: transparent !important;
+  color: var(--dt-ink);
+  font-family: 'B612 Mono', ui-monospace, monospace;
+  font-size: 0.78em;
+}
+.deck-theme-datum.px-slide[data-own-background] .px-text :not(pre) > code,
+.deck-theme-datum .px-slide[data-own-background] .px-text :not(pre) > code { border-color: var(--px-text); color: var(--px-text); }
+
+/* Quotes: a drawing's note, framed, under a revision triangle; bold first
+   words are its label */
+.deck-theme-datum .px-text blockquote {
+  position: relative;
+  margin: 0.5em 0 0.6em 0.9em !important;
+  padding: 0.65em 1em 0.65em 1.4em !important;
+  border: 1.2px solid var(--dt-ink) !important;
+  border-radius: 0 !important;
+  background: var(--dt-panel) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  color: var(--dt-ink);
+  font-style: normal;
+}
+.deck-theme-datum .px-text blockquote::before {
+  content: "";
+  position: absolute;
+  left: -0.62em;
+  top: -0.55em;
+  width: 1.1em;
+  height: 1em;
+  background: var(--dt-delta) 0 0 / contain no-repeat;
+}
+.deck-theme-datum .px-text blockquote :is(p, li) { color: var(--dt-ink) !important; line-height: 1.38; }
+.deck-theme-datum .px-text blockquote > p:first-child > strong:first-child {
+  display: block;
+  margin-bottom: 0.3em;
+  color: var(--dt-red);
+  font-family: 'B612 Mono', ui-monospace, monospace;
+  font-size: 0.66em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.deck-theme-datum .px-text blockquote > :last-child { margin-bottom: 0 !important; }
+.deck-theme-datum.px-slide:is([data-layout=title], [data-layout=section-header], [data-own-background]) .px-text blockquote,
+.deck-theme-datum .px-slide:is([data-layout=title], [data-layout=section-header], [data-own-background]) .px-text blockquote { background: transparent !important; border-color: currentColor !important; color: inherit; }
+.deck-theme-datum.px-slide:is([data-layout=title], [data-layout=section-header], [data-own-background]) .px-text blockquote :is(p, li),
+.deck-theme-datum .px-slide:is([data-layout=title], [data-layout=section-header], [data-own-background]) .px-text blockquote :is(p, li) { color: inherit !important; }
+
+/* Code: a CAD console, a dark slab under a blue rule, in the theme's inks
+   whichever code theme the deck uses */
+.deck-theme-datum :is(pre, pre.hljs) {
+  background: #18212b !important;
+  color: #dfe6ec;
+  border: 0;
+  border-top: 2px solid #4f8fe6;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.deck-theme-datum :is(pre.hljs, pre code, pre) { font-family: 'DM Mono', monospace !important; font-variant-ligatures: none; }
+.deck-theme-datum pre > code.hljs { background: transparent !important; padding: 0 !important; color: inherit; }
+.deck-theme-datum .px-text pre { padding: 0.6em 0.8em !important; font-size: 0.58em; line-height: 1.55; }
+.deck-theme-datum pre [class*=hljs-] { color: #dfe6ec; font-style: normal; font-weight: 400; }
+.deck-theme-datum pre :is(.hljs-comment, .hljs-quote) { color: #7d8b98; font-style: italic; }
+.deck-theme-datum pre :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-built_in, .hljs-type) { color: #8cbcf0; }
+.deck-theme-datum pre :is(.hljs-string, .hljs-regexp, .hljs-addition) { color: #9fd59b; }
+.deck-theme-datum pre :is(.hljs-number, .hljs-symbol, .hljs-bullet) { color: #e6a531; }
+.deck-theme-datum pre :is(.hljs-title, .hljs-section, .hljs-title.class_, .hljs-title.function_) { color: #ffffff; font-weight: 500; }
+.deck-theme-datum pre :is(.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-property) { color: #f0a59c; }
+.deck-theme-datum pre :is(.hljs-meta, .hljs-deletion) { color: #7d8b98; }
+
+/* Tables: a bill of materials. A full grid, the header in mono capitals
+   on a tinted row, the first column (the item) in mono */
+.deck-theme-datum table { border: 1.5px solid var(--dt-ink) !important; border-collapse: collapse; background: transparent; }
+.deck-theme-datum table :is(td, th) {
+  border: 1px solid var(--dt-rule) !important;
+  background: transparent !important;
+  color: var(--dt-text) !important;
+  font-family: 'Barlow', sans-serif;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.deck-theme-datum table tr:first-child :is(td, th) {
+  border-bottom: 1.5px solid var(--dt-ink) !important;
+  background: var(--dt-panel) !important;
+  color: var(--dt-ink) !important;
+  font-family: 'B612 Mono', ui-monospace, monospace;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.deck-theme-datum table tr:not(:first-child) :is(td, th):first-child { color: var(--dt-ink) !important; font-family: 'B612 Mono', ui-monospace, monospace; font-size: 0.86em; }
+.deck-theme-datum.px-slide[data-own-background] table,
+.deck-theme-datum .px-slide[data-own-background] table { border-color: var(--px-text) !important; }
+.deck-theme-datum.px-slide[data-own-background] table :is(td, th),
+.deck-theme-datum .px-slide[data-own-background] table :is(td, th) { background: transparent !important; color: var(--px-text) !important; border-color: var(--px-text) !important; }
+
+/* The Big Number: dimensioned, extension lines at its box's sides and an
+   arrowed line under it; its unit (inline code or italic words in it) in
+   mono capitals */
+.deck-theme-datum.px-slide[data-layout=big-number]:not([data-own-background])::after,
+.deck-theme-datum .px-slide[data-layout=big-number]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 130px;
+  top: 236px;
+  width: 700px;
+  height: 60px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--dt-bigdim) 0 0 / 700px 60px no-repeat;
+}
+.deck-theme-datum.reveal.overview .slides section.px-slide[data-layout=big-number]:not([data-own-background])::after { display: block !important; }
+.deck-theme-datum.reveal:not(.overview) .slides section.px-slide.present[data-layout=big-number]:not([data-own-background])::after { animation: datum-open 0.7s cubic-bezier(0.3, 0.6, 0.3, 1) 0.1s backwards; }
+@media print, (prefers-reduced-motion: reduce) {
+  .deck-theme-datum.reveal .slides section.px-slide[data-layout=big-number]:not([data-own-background])::after { animation: none !important; }
+}
+.deck-theme-datum.px-slide[data-layout=big-number] [data-placeholder=title] h1,
+.deck-theme-datum .px-slide[data-layout=big-number] [data-placeholder=title] h1 {
+  color: var(--dt-ink) !important;
+  font-weight: 600;
+  letter-spacing: 0 !important;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.deck-theme-datum.px-slide[data-layout=big-number] [data-placeholder=title] h1 :is(code, em),
+.deck-theme-datum .px-slide[data-layout=big-number] [data-placeholder=title] h1 :is(code, em) {
+  margin-left: 0.12em;
+  padding: 0 !important;
+  border: 0;
+  background: none !important;
+  color: var(--dt-red);
+  font-family: 'B612 Mono', ui-monospace, monospace !important;
+  font-size: 0.26em;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The footer: the sheet's title block. The label in mono capitals, the page
+   a SHEET cell; with its sections in sequence, the current one boxed.
+   (The class and the slide both named, to outweigh the presented deck's
+   footer rules.) */
+.deck-theme-datum.px-slide .px-footer,
+.deck-theme-datum .px-slide .px-footer { padding-inline: 14px 14px !important; color: var(--dt-muted) !important; }
+.deck-theme-datum.px-slide .px-footer :is(.px-footer-label, .px-footer-page, .px-footer-section, .px-footer-time),
+.deck-theme-datum .px-slide .px-footer :is(.px-footer-label, .px-footer-page, .px-footer-section, .px-footer-time) {
+  color: var(--dt-muted) !important;
+  font-family: 'B612 Mono', ui-monospace, monospace !important;
+  font-size: 10.5px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.deck-theme-datum.px-slide .px-footer .px-footer-page:not(:empty),
+.deck-theme-datum .px-slide .px-footer .px-footer-page:not(:empty) {
+  padding: 2px 8px 2px 0;
+  border: 1px solid var(--dt-ink);
+  color: var(--dt-ink) !important;
+  font-weight: 700 !important;
+}
+.deck-theme-datum.px-slide .px-footer .px-footer-page:not(:empty)::before,
+.deck-theme-datum .px-slide .px-footer .px-footer-page:not(:empty)::before {
+  content: "SHEET";
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 7px;
+  border-right: 1px solid var(--dt-ink);
+  color: var(--dt-muted);
+  font-size: 8.5px;
+  font-weight: 400;
+}
+.deck-theme-datum.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-footer .px-footer-page:not(:empty),
+.deck-theme-datum .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-footer .px-footer-page:not(:empty) { border-color: #5b6d7f; color: #f1f5f8 !important; }
+.deck-theme-datum.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-footer .px-footer-page:not(:empty)::before,
+.deck-theme-datum .px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background]) .px-footer .px-footer-page:not(:empty)::before { border-color: #5b6d7f; }
+.deck-theme-datum.px-slide .px-footer .px-footer-sections,
+.deck-theme-datum .px-slide .px-footer .px-footer-sections { justify-content: flex-start !important; gap: 6px !important; }
+.deck-theme-datum.px-slide .px-footer .px-footer-section,
+.deck-theme-datum .px-slide .px-footer .px-footer-section { padding: 2px 7px; border: 1px solid transparent; opacity: 1; }
+.deck-theme-datum.px-slide .px-footer .px-footer-section[data-state=past],
+.deck-theme-datum .px-slide .px-footer .px-footer-section[data-state=past] { color: var(--dt-text) !important; }
+.deck-theme-datum.px-slide .px-footer .px-footer-section[data-state=current],
+.deck-theme-datum .px-slide .px-footer .px-footer-section[data-state=current] { border-color: var(--dt-red); color: var(--dt-red) !important; font-weight: 700 !important; }
+
+/* The theme's picture in the Themes panel (components/ThemeGallery.jsx):
+   a dimension under the title */
+.deck-theme-datum .theme-swatch-title::after {
+  content: "";
+  display: block;
+  width: 84px;
+  height: 7px;
+  margin: 4px auto 0;
+  background: var(--dt-dim) 0 0 / 84px 7px no-repeat;
+}
+`;
+
+// raw:client/src/themes/latent.css
+var latent_default = `/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Copyright (c) 2026 Parallax Presentations LLC */
+
+/* The Latent theme's stylesheet: neural networks and deep learning, a
+   network's activations on a dark screen. Light text (#c9d3dd, headings
+   #eef3f8) on a near-black blue-gray (#0d1117); activations in viridis
+   order, from #440154 through #21918c to #fde725, for heat maps, bullets
+   and the footer; positive weights orange (#f28e2b), negative weights
+   blue (#4e79a7; #79b0e6 for links), as the neural network element draws
+   them; labels in teal (#3fb6a8). Headings in Space Grotesk, text in IBM
+   Plex Sans, labels and code in JetBrains Mono (utils/themes.js: the fonts
+   and the text sizes, which the Themes panel's Text tab can change).
+
+   It's scoped to .deck-theme-latent, a class on the editor's canvas and
+   thumbnails, the presented deck's .reveal and the PDF's pages. In the
+   editor and the PDF the slide (.px-slide) carries the class too, so rules
+   about the slide itself name both. The editor loads it with the app
+   (main.jsx); presented decks and the PDF write it into their page
+   (utils/themeCss.js). Presented decks are drawn on reveal.js's black
+   theme.
+
+   The title slide is a small fully connected network at the right, its
+   edges orange or blue by the sign of their weight and their opacity by
+   its size, its nodes filled by their activation. Presented, pulses run
+   forward along the strongest edges a layer at a time and the nodes they
+   reach flash, in a 352×320 image of their own (SMIL opacity and motion),
+   so a frame repaints only that box; everywhere else (the editor,
+   thumbnails, the PDF, print, reduced motion, reveal's overview) a few
+   pulses are drawn still, mid-edge. Section slides are a convolutional
+   network's feature maps along the foot, fewer and smaller maps, more of
+   them, ending in a dense layer; presented, they rise into place once.
+
+   Under content titles is a row of six connected neurons, their
+   activations rising; content slides have an input layer down the left
+   margin. Bullets are neurons filled to an activation level; numbered
+   lists are layer indices in chips (L1, L2…). A Heading 4 is a teal mono
+   label after two nodes and an edge; a Heading 6 an orange one. A quote
+   sits under a row of attention weights, its bold first words its label;
+   tables have mono teal headers over a viridis rule. The Big Number sits
+   on an activation grid. The Comparison layout's sides take the weights'
+   orange and blue. The footer counts epochs (epoch 3), and with its
+   sections in sequence it's a training bar: those done green, the current
+   one yellow, those to come open. The pictures are SVG, written into this
+   file as data URIs (built by a script), and stay off slides with a
+   background of their own. */
+
+/* reveal.js: links blue, the arrows and the progress bar too */
+.deck-theme-latent {
+  --r-background-color: #0d1117;
+  --r-main-color: #c9d3dd;
+  --r-heading-color: #eef3f8;
+  --r-link-color: #79b0e6;
+  --r-link-color-dark: #5b93cc;
+  --r-link-color-hover: #fde725;
+  --r-selection-background-color: #21918c;
+  --r-selection-color: #ffffff;
+  --lt-net: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='540' viewBox='0 0 960 540'%3E%3Cg transform='translate(520 70)'%3E%3Cpath d='M40 130L120 84' stroke='%23f28e2b' stroke-opacity='0.5' stroke-width='1.6'/%3E%3Cpath d='M40 130L120 142' stroke='%23f28e2b' stroke-opacity='0.3' stroke-width='0.9'/%3E%3Cpath d='M40 130L120 200' stroke='%234e79a7' stroke-opacity='0.2' stroke-width='0.7'/%3E%3Cpath d='M40 130L120 258' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.9'/%3E%3Cpath d='M40 130L120 316' stroke='%23f28e2b' stroke-opacity='0.3' stroke-width='0.9'/%3E%3Cpath d='M40 200L120 84' stroke='%23f28e2b' stroke-opacity='0.3' stroke-width='0.9'/%3E%3Cpath d='M40 200L120 142' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.7'/%3E%3Cpath d='M40 200L120 200' stroke='%234e79a7' stroke-opacity='0.3' stroke-width='0.9'/%3E%3Cpath d='M40 200L120 258' stroke='%234e79a7' stroke-opacity='0.4' stroke-width='1.3'/%3E%3Cpath d='M40 200L120 316' stroke='%234e79a7' stroke-opacity='0.3' stroke-width='1'/%3E%3Cpath d='M40 270L120 84' stroke='%234e79a7' stroke-opacity='0.3' stroke-width='1.1'/%3E%3Cpath d='M40 270L120 142' stroke='%23f28e2b' stroke-opacity='0.3' stroke-width='1.1'/%3E%3Cpath d='M40 270L120 200' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.8'/%3E%3Cpath d='M40 270L120 258' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.7'/%3E%3Cpath d='M40 270L120 316' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.8'/%3E%3Cpath d='M120 84L200 55' stroke='%23f28e2b' stroke-opacity='0.4' stroke-width='1.4'/%3E%3Cpath d='M120 84L200 113' stroke='%234e79a7' stroke-opacity='0.3' stroke-width='1'/%3E%3Cpath d='M120 84L200 171' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.8'/%3E%3Cpath d='M120 84L200 229' stroke='%234e79a7' stroke-opacity='0.3' stroke-width='1.1'/%3E%3Cpath d='M120 84L200 287' stroke='%234e79a7' stroke-opacity='0.3' stroke-width='0.9'/%3E%3Cpath d='M120 84L200 345' stroke='%234e79a7' stroke-opacity='0.2' stroke-width='0.9'/%3E%3Cpath d='M120 142L200 55' stroke='%23f28e2b' stroke-opacity='0.5' stroke-width='1.5'/%3E%3Cpath d='M120 142L200 113' stroke='%234e79a7' stroke-opacity='0.2' stroke-width='0.7'/%3E%3Cpath d='M120 142L200 171' stroke='%234e79a7' stroke-opacity='0.3' stroke-width='1'/%3E%3Cpath d='M120 142L200 229' stroke='%234e79a7' stroke-opacity='0.4' stroke-width='1.2'/%3E%3Cpath d='M120 142L200 287' stroke='%234e79a7' stroke-opacity='0.3' stroke-width='0.9'/%3E%3Cpath d='M120 142L200 345' stroke='%23f28e2b' stroke-opacity='0.4' stroke-width='1.2'/%3E%3Cpath d='M120 200L200 55' stroke='%234e79a7' stroke-opacity='0.4' stroke-width='1.2'/%3E%3Cpath d='M120 200L200 113' stroke='%234e79a7' stroke-opacity='0.3' stroke-width='1'/%3E%3Cpath d='M120 200L200 171' stroke='%23f28e2b' stroke-opacity='0.5' stroke-width='1.7'/%3E%3Cpath d='M120 200L200 229' stroke='%23f28e2b' stroke-opacity='0.3' stroke-width='1'/%3E%3Cpath d='M120 200L200 287' stroke='%23f28e2b' stroke-opacity='0.3' stroke-width='1'/%3E%3Cpath d='M120 200L200 345' stroke='%23f28e2b' stroke-opacity='0.1' stroke-width='0.6'/%3E%3Cpath d='M120 258L200 55' stroke='%234e79a7' stroke-opacity='0.3' stroke-width='0.9'/%3E%3Cpath d='M120 258L200 113' stroke='%234e79a7' stroke-opacity='0.2' stroke-width='0.8'/%3E%3Cpath d='M120 258L200 171' stroke='%23f28e2b' stroke-opacity='0.1' stroke-width='0.6'/%3E%3Cpath d='M120 258L200 229' stroke='%234e79a7' stroke-opacity='0.3' stroke-width='1.1'/%3E%3Cpath d='M120 258L200 287' stroke='%234e79a7' stroke-opacity='0.4' stroke-width='1.4'/%3E%3Cpath d='M120 258L200 345' stroke='%234e79a7' stroke-opacity='0.5' stroke-width='1.6'/%3E%3Cpath d='M120 316L200 55' stroke='%234e79a7' stroke-opacity='0.3' stroke-width='1.1'/%3E%3Cpath d='M120 316L200 113' stroke='%234e79a7' stroke-opacity='0.3' stroke-width='0.9'/%3E%3Cpath d='M120 316L200 171' stroke='%23f28e2b' stroke-opacity='0.4' stroke-width='1.4'/%3E%3Cpath d='M120 316L200 229' stroke='%234e79a7' stroke-opacity='0.4' stroke-width='1.2'/%3E%3Cpath d='M120 316L200 287' stroke='%234e79a7' stroke-opacity='0.3' stroke-width='1'/%3E%3Cpath d='M120 316L200 345' stroke='%234e79a7' stroke-opacity='0.5' stroke-width='1.6'/%3E%3Cpath d='M200 55L280 84' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.9'/%3E%3Cpath d='M200 55L280 142' stroke='%23f28e2b' stroke-opacity='0.4' stroke-width='1.2'/%3E%3Cpath d='M200 55L280 200' stroke='%234e79a7' stroke-opacity='0.2' stroke-width='0.8'/%3E%3Cpath d='M200 55L280 258' stroke='%234e79a7' stroke-opacity='0.2' stroke-width='0.7'/%3E%3Cpath d='M200 55L280 316' stroke='%234e79a7' stroke-opacity='0.2' stroke-width='0.8'/%3E%3Cpath d='M200 113L280 84' stroke='%234e79a7' stroke-opacity='0.2' stroke-width='0.8'/%3E%3Cpath d='M200 113L280 142' stroke='%234e79a7' stroke-opacity='0.4' stroke-width='1.4'/%3E%3Cpath d='M200 113L280 200' stroke='%23f28e2b' stroke-opacity='0.5' stroke-width='1.6'/%3E%3Cpath d='M200 113L280 258' stroke='%234e79a7' stroke-opacity='0.2' stroke-width='0.6'/%3E%3Cpath d='M200 113L280 316' stroke='%234e79a7' stroke-opacity='0.2' stroke-width='0.7'/%3E%3Cpath d='M200 171L280 84' stroke='%23f28e2b' stroke-opacity='0.3' stroke-width='1.1'/%3E%3Cpath d='M200 171L280 142' stroke='%234e79a7' stroke-opacity='0.2' stroke-width='0.7'/%3E%3Cpath d='M200 171L280 200' stroke='%234e79a7' stroke-opacity='0.2' stroke-width='0.7'/%3E%3Cpath d='M200 171L280 258' stroke='%234e79a7' stroke-opacity='0.3' stroke-width='0.9'/%3E%3Cpath d='M200 171L280 316' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.7'/%3E%3Cpath d='M200 229L280 84' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.7'/%3E%3Cpath d='M200 229L280 142' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.7'/%3E%3Cpath d='M200 229L280 200' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.6'/%3E%3Cpath d='M200 229L280 258' stroke='%234e79a7' stroke-opacity='0.2' stroke-width='0.9'/%3E%3Cpath d='M200 229L280 316' stroke='%23f28e2b' stroke-opacity='0.1' stroke-width='0.6'/%3E%3Cpath d='M200 287L280 84' stroke='%23f28e2b' stroke-opacity='0.3' stroke-width='1.1'/%3E%3Cpath d='M200 287L280 142' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.8'/%3E%3Cpath d='M200 287L280 200' stroke='%234e79a7' stroke-opacity='0.2' stroke-width='0.8'/%3E%3Cpath d='M200 287L280 258' stroke='%234e79a7' stroke-opacity='0.4' stroke-width='1.3'/%3E%3Cpath d='M200 287L280 316' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.8'/%3E%3Cpath d='M200 345L280 84' stroke='%23f28e2b' stroke-opacity='0.4' stroke-width='1.4'/%3E%3Cpath d='M200 345L280 142' stroke='%234e79a7' stroke-opacity='0.4' stroke-width='1.3'/%3E%3Cpath d='M200 345L280 200' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.9'/%3E%3Cpath d='M200 345L280 258' stroke='%234e79a7' stroke-opacity='0.3' stroke-width='0.9'/%3E%3Cpath d='M200 345L280 316' stroke='%234e79a7' stroke-opacity='0.3' stroke-width='1'/%3E%3Cpath d='M280 84L360 165' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.9'/%3E%3Cpath d='M280 84L360 235' stroke='%23f28e2b' stroke-opacity='0.5' stroke-width='1.6'/%3E%3Cpath d='M280 142L360 165' stroke='%234e79a7' stroke-opacity='0.5' stroke-width='1.5'/%3E%3Cpath d='M280 142L360 235' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.8'/%3E%3Cpath d='M280 200L360 165' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.9'/%3E%3Cpath d='M280 200L360 235' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.6'/%3E%3Cpath d='M280 258L360 165' stroke='%23f28e2b' stroke-opacity='0.3' stroke-width='1'/%3E%3Cpath d='M280 258L360 235' stroke='%234e79a7' stroke-opacity='0.4' stroke-width='1.3'/%3E%3Cpath d='M280 316L360 165' stroke='%23f28e2b' stroke-opacity='0.2' stroke-width='0.7'/%3E%3Cpath d='M280 316L360 235' stroke='%234e79a7' stroke-opacity='0.1' stroke-width='0.6'/%3E%3Ccircle cx='40' cy='130' r='15' fill='%2332658e' fill-opacity='0.16'/%3E%3Ccircle cx='40' cy='130' r='9.5' fill='%2332658e' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='40' cy='200' r='15' fill='%2344347e' fill-opacity='0.16'/%3E%3Ccircle cx='40' cy='200' r='9.5' fill='%2344347e' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='40' cy='270' r='15' fill='%2332b37b' fill-opacity='0.16'/%3E%3Ccircle cx='40' cy='270' r='9.5' fill='%2332b37b' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='120' cy='84' r='15' fill='%23471a6b' fill-opacity='0.16'/%3E%3Ccircle cx='120' cy='84' r='9.5' fill='%23471a6b' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='120' cy='142' r='15' fill='%2320998a' fill-opacity='0.16'/%3E%3Ccircle cx='120' cy='142' r='9.5' fill='%2320998a' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='120' cy='200' r='15' fill='%232e708e' fill-opacity='0.16'/%3E%3Ccircle cx='120' cy='200' r='9.5' fill='%232e708e' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='120' cy='258' r='15' fill='%23461567' fill-opacity='0.16'/%3E%3Ccircle cx='120' cy='258' r='9.5' fill='%23461567' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='120' cy='316' r='15' fill='%2322928b' fill-opacity='0.16'/%3E%3Ccircle cx='120' cy='316' r='9.5' fill='%2322928b' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='200' cy='55' r='15' fill='%23450e60' fill-opacity='0.16'/%3E%3Ccircle cx='200' cy='55' r='9.5' fill='%23450e60' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='200' cy='113' r='15' fill='%23277f8e' fill-opacity='0.16'/%3E%3Ccircle cx='200' cy='113' r='9.5' fill='%23277f8e' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='200' cy='171' r='15' fill='%23471a6b' fill-opacity='0.16'/%3E%3Ccircle cx='200' cy='171' r='9.5' fill='%23471a6b' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='200' cy='229' r='15' fill='%23472171' fill-opacity='0.16'/%3E%3Ccircle cx='200' cy='229' r='9.5' fill='%23472171' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='200' cy='287' r='15' fill='%23287d8e' fill-opacity='0.16'/%3E%3Ccircle cx='200' cy='287' r='9.5' fill='%23287d8e' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='200' cy='345' r='15' fill='%238dd544' fill-opacity='0.16'/%3E%3Ccircle cx='200' cy='345' r='9.5' fill='%238dd544' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='280' cy='84' r='15' fill='%23472c7a' fill-opacity='0.16'/%3E%3Ccircle cx='280' cy='84' r='9.5' fill='%23472c7a' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='280' cy='142' r='15' fill='%233e4989' fill-opacity='0.16'/%3E%3Ccircle cx='280' cy='142' r='9.5' fill='%233e4989' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='280' cy='200' r='15' fill='%232dae7f' fill-opacity='0.16'/%3E%3Ccircle cx='280' cy='200' r='9.5' fill='%232dae7f' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='280' cy='258' r='15' fill='%23dbe328' fill-opacity='0.16'/%3E%3Ccircle cx='280' cy='258' r='9.5' fill='%23dbe328' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='280' cy='316' r='15' fill='%2323a386' fill-opacity='0.16'/%3E%3Ccircle cx='280' cy='316' r='9.5' fill='%2323a386' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='360' cy='165' r='15' fill='%232b778e' fill-opacity='0.16'/%3E%3Ccircle cx='360' cy='165' r='9.5' fill='%232b778e' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3Ccircle cx='360' cy='235' r='15' fill='%23eee526' fill-opacity='0.16'/%3E%3Ccircle cx='360' cy='235' r='9.5' fill='%23eee526' stroke='%23e6edf3' stroke-opacity='0.75' stroke-width='1.3'/%3E%3C/g%3E%3C/svg%3E");
+  --lt-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='540' viewBox='0 0 960 540'%3E%3Ccircle cx='684' cy='254.1' r='3' fill='%23fde725'/%3E%3Ccircle cx='604' cy='174.7' r='3' fill='%23fde725'/%3E%3Ccircle cx='844' cy='237.1' r='3' fill='%23fde725'/%3E%3Ccircle cx='764' cy='230.8' r='3' fill='%23fde725'/%3E%3Ccircle cx='684' cy='401.9' r='3' fill='%239ecae1'/%3E%3Ccircle cx='684' cy='375.9' r='3' fill='%239ecae1'/%3E%3Ccircle cx='684' cy='164.2' r='3' fill='%23fde725'/%3E%3Ccircle cx='844' cy='224.7' r='3' fill='%239ecae1'/%3E%3Ccircle cx='764' cy='198.9' r='3' fill='%239ecae1'/%3E%3Ccircle cx='764' cy='271.4' r='3' fill='%23fde725'/%3E%3Ccircle cx='844' cy='315.4' r='3' fill='%239ecae1'/%3E%3Ccircle cx='604' cy='301.9' r='3' fill='%239ecae1'/%3E%3Ccircle cx='764' cy='303.4' r='3' fill='%239ecae1'/%3E%3Ccircle cx='604' cy='269.6' r='3' fill='%23fde725'/%3E%3Ccircle cx='604' cy='237.7' r='3' fill='%239ecae1'/%3E%3Ccircle cx='844' cy='276.9' r='3' fill='%23fde725'/%3E%3C/svg%3E");
+  --lt-pulses: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='352' height='320' viewBox='24 40 352 320'%3E%3Ccircle r='3.2' fill='%23fde725' opacity='0'%3E%3CanimateMotion dur='3.2s' repeatCount='indefinite' path='M120 200L200 171' keyPoints='0;0;1;1' keyTimes='0;0.2031;0.3594;1' calcMode='linear'/%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;1;1;0;0' keyTimes='0;0.2031;0.2188;0.3437;0.3594;1'/%3E%3C/circle%3E%3Ccircle r='3.2' fill='%23fde725' opacity='0'%3E%3CanimateMotion dur='3.2s' repeatCount='indefinite' path='M40 130L120 84' keyPoints='0;0;1;1' keyTimes='0;0.0469;0.2031;1' calcMode='linear'/%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;1;1;0;0' keyTimes='0;0.0469;0.0625;0.1875;0.2031;1'/%3E%3C/circle%3E%3Ccircle r='3.2' fill='%23fde725' opacity='0'%3E%3CanimateMotion dur='3.2s' repeatCount='indefinite' path='M280 84L360 235' keyPoints='0;0;1;1' keyTimes='0;0.5156;0.6719;1' calcMode='linear'/%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;1;1;0;0' keyTimes='0;0.5156;0.5312;0.6562;0.6719;1'/%3E%3C/circle%3E%3Ccircle r='3.2' fill='%23fde725' opacity='0'%3E%3CanimateMotion dur='3.2s' repeatCount='indefinite' path='M200 113L280 200' keyPoints='0;0;1;1' keyTimes='0;0.3594;0.5156;1' calcMode='linear'/%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;1;1;0;0' keyTimes='0;0.3594;0.375;0.5;0.5156;1'/%3E%3C/circle%3E%3Ccircle r='3.2' fill='%239ecae1' opacity='0'%3E%3CanimateMotion dur='3.2s' repeatCount='indefinite' path='M120 316L200 345' keyPoints='0;0;1;1' keyTimes='0;0.2031;0.3594;1' calcMode='linear'/%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;1;1;0;0' keyTimes='0;0.2031;0.2188;0.3437;0.3594;1'/%3E%3C/circle%3E%3Ccircle r='3.2' fill='%239ecae1' opacity='0'%3E%3CanimateMotion dur='3.2s' repeatCount='indefinite' path='M120 258L200 345' keyPoints='0;0;1;1' keyTimes='0;0.2031;0.3594;1' calcMode='linear'/%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;1;1;0;0' keyTimes='0;0.2031;0.2188;0.3437;0.3594;1'/%3E%3C/circle%3E%3Ccircle r='3.2' fill='%23fde725' opacity='0'%3E%3CanimateMotion dur='3.2s' repeatCount='indefinite' path='M120 142L200 55' keyPoints='0;0;1;1' keyTimes='0;0.2031;0.3594;1' calcMode='linear'/%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;1;1;0;0' keyTimes='0;0.2031;0.2188;0.3437;0.3594;1'/%3E%3C/circle%3E%3Ccircle r='3.2' fill='%239ecae1' opacity='0'%3E%3CanimateMotion dur='3.2s' repeatCount='indefinite' path='M280 142L360 165' keyPoints='0;0;1;1' keyTimes='0;0.5156;0.6719;1' calcMode='linear'/%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;1;1;0;0' keyTimes='0;0.5156;0.5312;0.6562;0.6719;1'/%3E%3C/circle%3E%3Ccircle r='3.2' fill='%239ecae1' opacity='0'%3E%3CanimateMotion dur='3.2s' repeatCount='indefinite' path='M200 113L280 142' keyPoints='0;0;1;1' keyTimes='0;0.3594;0.5156;1' calcMode='linear'/%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;1;1;0;0' keyTimes='0;0.3594;0.375;0.5;0.5156;1'/%3E%3C/circle%3E%3Ccircle r='3.2' fill='%23fde725' opacity='0'%3E%3CanimateMotion dur='3.2s' repeatCount='indefinite' path='M200 345L280 84' keyPoints='0;0;1;1' keyTimes='0;0.3594;0.5156;1' calcMode='linear'/%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;1;1;0;0' keyTimes='0;0.3594;0.375;0.5;0.5156;1'/%3E%3C/circle%3E%3Ccircle r='3.2' fill='%239ecae1' opacity='0'%3E%3CanimateMotion dur='3.2s' repeatCount='indefinite' path='M280 258L360 235' keyPoints='0;0;1;1' keyTimes='0;0.5156;0.6719;1' calcMode='linear'/%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;1;1;0;0' keyTimes='0;0.5156;0.5312;0.6562;0.6719;1'/%3E%3C/circle%3E%3Ccircle r='3.2' fill='%239ecae1' opacity='0'%3E%3CanimateMotion dur='3.2s' repeatCount='indefinite' path='M40 200L120 258' keyPoints='0;0;1;1' keyTimes='0;0.0469;0.2031;1' calcMode='linear'/%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;1;1;0;0' keyTimes='0;0.0469;0.0625;0.1875;0.2031;1'/%3E%3C/circle%3E%3Ccircle r='3.2' fill='%239ecae1' opacity='0'%3E%3CanimateMotion dur='3.2s' repeatCount='indefinite' path='M200 345L280 142' keyPoints='0;0;1;1' keyTimes='0;0.3594;0.5156;1' calcMode='linear'/%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;1;1;0;0' keyTimes='0;0.3594;0.375;0.5;0.5156;1'/%3E%3C/circle%3E%3Ccircle r='3.2' fill='%23fde725' opacity='0'%3E%3CanimateMotion dur='3.2s' repeatCount='indefinite' path='M40 270L120 142' keyPoints='0;0;1;1' keyTimes='0;0.0469;0.2031;1' calcMode='linear'/%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;1;1;0;0' keyTimes='0;0.0469;0.0625;0.1875;0.2031;1'/%3E%3C/circle%3E%3Ccircle r='3.2' fill='%239ecae1' opacity='0'%3E%3CanimateMotion dur='3.2s' repeatCount='indefinite' path='M40 270L120 84' keyPoints='0;0;1;1' keyTimes='0;0.0469;0.2031;1' calcMode='linear'/%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;1;1;0;0' keyTimes='0;0.0469;0.0625;0.1875;0.2031;1'/%3E%3C/circle%3E%3Ccircle r='3.2' fill='%23fde725' opacity='0'%3E%3CanimateMotion dur='3.2s' repeatCount='indefinite' path='M280 258L360 165' keyPoints='0;0;1;1' keyTimes='0;0.5156;0.6719;1' calcMode='linear'/%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;1;1;0;0' keyTimes='0;0.5156;0.5312;0.6562;0.6719;1'/%3E%3C/circle%3E%3Ccircle cx='200' cy='171' r='13' fill='none' stroke='%23fde725' stroke-width='2' opacity='0'%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;0.9;0;0' keyTimes='0;0.3531;0.3719;0.5;1'/%3E%3C/circle%3E%3Ccircle cx='120' cy='84' r='13' fill='none' stroke='%23fde725' stroke-width='2' opacity='0'%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;0.9;0;0' keyTimes='0;0.1969;0.2156;0.3438;1'/%3E%3C/circle%3E%3Ccircle cx='360' cy='235' r='13' fill='none' stroke='%23fde725' stroke-width='2' opacity='0'%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;0.9;0;0' keyTimes='0;0.6656;0.6844;0.8125;1'/%3E%3C/circle%3E%3Ccircle cx='280' cy='200' r='13' fill='none' stroke='%23fde725' stroke-width='2' opacity='0'%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;0.9;0;0' keyTimes='0;0.5094;0.5281;0.6562;1'/%3E%3C/circle%3E%3Ccircle cx='200' cy='345' r='13' fill='none' stroke='%23fde725' stroke-width='2' opacity='0'%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;0.9;0;0' keyTimes='0;0.3531;0.3719;0.5;1'/%3E%3C/circle%3E%3Ccircle cx='200' cy='55' r='13' fill='none' stroke='%23fde725' stroke-width='2' opacity='0'%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;0.9;0;0' keyTimes='0;0.3531;0.3719;0.5;1'/%3E%3C/circle%3E%3Ccircle cx='360' cy='165' r='13' fill='none' stroke='%23fde725' stroke-width='2' opacity='0'%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;0.9;0;0' keyTimes='0;0.6656;0.6844;0.8125;1'/%3E%3C/circle%3E%3Ccircle cx='280' cy='142' r='13' fill='none' stroke='%23fde725' stroke-width='2' opacity='0'%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;0.9;0;0' keyTimes='0;0.5094;0.5281;0.6562;1'/%3E%3C/circle%3E%3Ccircle cx='280' cy='84' r='13' fill='none' stroke='%23fde725' stroke-width='2' opacity='0'%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;0.9;0;0' keyTimes='0;0.5094;0.5281;0.6562;1'/%3E%3C/circle%3E%3Ccircle cx='120' cy='258' r='13' fill='none' stroke='%23fde725' stroke-width='2' opacity='0'%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;0.9;0;0' keyTimes='0;0.1969;0.2156;0.3438;1'/%3E%3C/circle%3E%3Ccircle cx='120' cy='142' r='13' fill='none' stroke='%23fde725' stroke-width='2' opacity='0'%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;0.9;0;0' keyTimes='0;0.1969;0.2156;0.3438;1'/%3E%3C/circle%3E%3Ccircle cx='40' cy='130' r='13' fill='none' stroke='%23fde725' stroke-width='2' opacity='0'%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;0.9;0;0' keyTimes='0;0.0406;0.0594;0.1875;1'/%3E%3C/circle%3E%3Ccircle cx='40' cy='200' r='13' fill='none' stroke='%23fde725' stroke-width='2' opacity='0'%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;0.9;0;0' keyTimes='0;0.0406;0.0594;0.1875;1'/%3E%3C/circle%3E%3Ccircle cx='40' cy='270' r='13' fill='none' stroke='%23fde725' stroke-width='2' opacity='0'%3E%3Canimate attributeName='opacity' dur='3.2s' repeatCount='indefinite' values='0;0;0.9;0;0' keyTimes='0;0.0406;0.0594;0.1875;1'/%3E%3C/circle%3E%3C/svg%3E");
+  --lt-maps: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='150' viewBox='0 0 960 150'%3E%3Cpath d='M82.4 32h12l-4.5 12h-12z' fill='%2334608d' fill-opacity='0.8'/%3E%3Cpath d='M95.4 32h12l-4.5 12h-12z' fill='%23297c8e' fill-opacity='0.8'/%3E%3Cpath d='M108.4 32h12l-4.5 12h-12z' fill='%23b5de2b' fill-opacity='0.8'/%3E%3Cpath d='M121.4 32h12l-4.5 12h-12z' fill='%2333648d' fill-opacity='0.8'/%3E%3Cpath d='M134.4 32h12l-4.5 12h-12z' fill='%232e6f8e' fill-opacity='0.8'/%3E%3Cpath d='M147.4 32h12l-4.5 12h-12z' fill='%2326838e' fill-opacity='0.8'/%3E%3Cpath d='M160.4 32h12l-4.5 12h-12z' fill='%23471d6e' fill-opacity='0.8'/%3E%3Cpath d='M173.4 32h12l-4.5 12h-12z' fill='%232e708e' fill-opacity='0.8'/%3E%3Cpath d='M77.8 45h12l-4.5 12h-12z' fill='%2323908c' fill-opacity='0.8'/%3E%3Cpath d='M90.8 45h12l-4.5 12h-12z' fill='%2349bf6d' fill-opacity='0.8'/%3E%3Cpath d='M103.8 45h12l-4.5 12h-12z' fill='%23450b5d' fill-opacity='0.8'/%3E%3Cpath d='M116.8 45h12l-4.5 12h-12z' fill='%23433981' fill-opacity='0.8'/%3E%3Cpath d='M129.8 45h12l-4.5 12h-12z' fill='%23450b5d' fill-opacity='0.8'/%3E%3Cpath d='M142.8 45h12l-4.5 12h-12z' fill='%2355c467' fill-opacity='0.8'/%3E%3Cpath d='M155.8 45h12l-4.5 12h-12z' fill='%2323a386' fill-opacity='0.8'/%3E%3Cpath d='M168.8 45h12l-4.5 12h-12z' fill='%23440457' fill-opacity='0.8'/%3E%3Cpath d='M73.3 58h12l-4.5 12h-12z' fill='%23ece526' fill-opacity='0.8'/%3E%3Cpath d='M86.3 58h12l-4.5 12h-12z' fill='%23dbe328' fill-opacity='0.8'/%3E%3Cpath d='M99.3 58h12l-4.5 12h-12z' fill='%2321978a' fill-opacity='0.8'/%3E%3Cpath d='M112.3 58h12l-4.5 12h-12z' fill='%23248c8c' fill-opacity='0.8'/%3E%3Cpath d='M125.3 58h12l-4.5 12h-12z' fill='%23461768' fill-opacity='0.8'/%3E%3Cpath d='M138.3 58h12l-4.5 12h-12z' fill='%23440255' fill-opacity='0.8'/%3E%3Cpath d='M151.3 58h12l-4.5 12h-12z' fill='%232c748e' fill-opacity='0.8'/%3E%3Cpath d='M164.3 58h12l-4.5 12h-12z' fill='%23450659' fill-opacity='0.8'/%3E%3Cpath d='M68.8 71h12l-4.5 12h-12z' fill='%23471e6f' fill-opacity='0.8'/%3E%3Cpath d='M81.8 71h12l-4.5 12h-12z' fill='%23472a79' fill-opacity='0.8'/%3E%3Cpath d='M94.8 71h12l-4.5 12h-12z' fill='%23440356' fill-opacity='0.8'/%3E%3Cpath d='M107.8 71h12l-4.5 12h-12z' fill='%2333638d' fill-opacity='0.8'/%3E%3Cpath d='M120.8 71h12l-4.5 12h-12z' fill='%23365d8c' fill-opacity='0.8'/%3E%3Cpath d='M133.8 71h12l-4.5 12h-12z' fill='%236ccd59' fill-opacity='0.8'/%3E%3Cpath d='M146.8 71h12l-4.5 12h-12z' fill='%232d728e' fill-opacity='0.8'/%3E%3Cpath d='M159.8 71h12l-4.5 12h-12z' fill='%2322938b' fill-opacity='0.8'/%3E%3Cpath d='M64.2 84h12l-4.5 12h-12z' fill='%232f6d8e' fill-opacity='0.8'/%3E%3Cpath d='M77.2 84h12l-4.5 12h-12z' fill='%23209a8a' fill-opacity='0.8'/%3E%3Cpath d='M90.2 84h12l-4.5 12h-12z' fill='%2334618d' fill-opacity='0.8'/%3E%3Cpath d='M103.2 84h12l-4.5 12h-12z' fill='%2345337d' fill-opacity='0.8'/%3E%3Cpath d='M116.2 84h12l-4.5 12h-12z' fill='%23fbe725' fill-opacity='0.8'/%3E%3Cpath d='M129.2 84h12l-4.5 12h-12z' fill='%23f9e625' fill-opacity='0.8'/%3E%3Cpath d='M142.2 84h12l-4.5 12h-12z' fill='%236acc5a' fill-opacity='0.8'/%3E%3Cpath d='M155.2 84h12l-4.5 12h-12z' fill='%2327a783' fill-opacity='0.8'/%3E%3Cpath d='M59.6 97h12l-4.5 12h-12z' fill='%23423c82' fill-opacity='0.8'/%3E%3Cpath d='M72.7 97h12l-4.5 12h-12z' fill='%23482878' fill-opacity='0.8'/%3E%3Cpath d='M85.7 97h12l-4.5 12h-12z' fill='%2344357f' fill-opacity='0.8'/%3E%3Cpath d='M98.7 97h12l-4.5 12h-12z' fill='%2345085a' fill-opacity='0.8'/%3E%3Cpath d='M111.7 97h12l-4.5 12h-12z' fill='%2337b878' fill-opacity='0.8'/%3E%3Cpath d='M124.7 97h12l-4.5 12h-12z' fill='%233a528a' fill-opacity='0.8'/%3E%3Cpath d='M137.7 97h12l-4.5 12h-12z' fill='%236fce58' fill-opacity='0.8'/%3E%3Cpath d='M150.7 97h12l-4.5 12h-12z' fill='%233c4e8a' fill-opacity='0.8'/%3E%3Cpath d='M55.1 110h12l-4.5 12h-12z' fill='%23d5e228' fill-opacity='0.8'/%3E%3Cpath d='M68.1 110h12l-4.5 12h-12z' fill='%236fce57' fill-opacity='0.8'/%3E%3Cpath d='M81.1 110h12l-4.5 12h-12z' fill='%23440154' fill-opacity='0.8'/%3E%3Cpath d='M94.1 110h12l-4.5 12h-12z' fill='%23472373' fill-opacity='0.8'/%3E%3Cpath d='M107.1 110h12l-4.5 12h-12z' fill='%23a8db33' fill-opacity='0.8'/%3E%3Cpath d='M120.1 110h12l-4.5 12h-12z' fill='%2332658d' fill-opacity='0.8'/%3E%3Cpath d='M133.1 110h12l-4.5 12h-12z' fill='%23eae527' fill-opacity='0.8'/%3E%3Cpath d='M146.1 110h12l-4.5 12h-12z' fill='%233b518a' fill-opacity='0.8'/%3E%3Cpath d='M50.5 123h12l-4.5 12h-12z' fill='%2345085a' fill-opacity='0.8'/%3E%3Cpath d='M63.5 123h12l-4.5 12h-12z' fill='%2323908c' fill-opacity='0.8'/%3E%3Cpath d='M76.5 123h12l-4.5 12h-12z' fill='%233fbb73' fill-opacity='0.8'/%3E%3Cpath d='M89.5 123h12l-4.5 12h-12z' fill='%2345317c' fill-opacity='0.8'/%3E%3Cpath d='M102.5 123h12l-4.5 12h-12z' fill='%23450a5c' fill-opacity='0.8'/%3E%3Cpath d='M115.5 123h12l-4.5 12h-12z' fill='%23414084' fill-opacity='0.8'/%3E%3Cpath d='M128.6 123h12l-4.5 12h-12z' fill='%23dae328' fill-opacity='0.8'/%3E%3Cpath d='M141.6 123h12l-4.5 12h-12z' fill='%2334b57a' fill-opacity='0.8'/%3E%3Cpath d='M82.4 32h104l-36.4 104h-104z' fill='none' stroke='%23e6edf3' stroke-opacity='0.55' stroke-width='1'/%3E%3Cpath d='M198.4 106h30' stroke='%23e6edf3' stroke-opacity='0.35' stroke-width='1.5'/%3E%3Cpath d='M228.4 102l6 4l-6 4z' fill='%23e6edf3' fill-opacity='0.45'/%3E%3Cpath d='M293.6 49h72l-25.2 72h-72z' fill='%23238f8c' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M287.6 54h72l-25.2 72h-72z' fill='%232d718e' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M281.6 59h72l-25.2 72h-72z' fill='%233b4f8a' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M275.6 64h11l-4.2 11h-11z' fill='%23450f61' fill-opacity='0.8'/%3E%3Cpath d='M287.6 64h11l-4.2 11h-11z' fill='%23472b7a' fill-opacity='0.8'/%3E%3Cpath d='M299.6 64h11l-4.2 11h-11z' fill='%23450c5e' fill-opacity='0.8'/%3E%3Cpath d='M311.6 64h11l-4.2 11h-11z' fill='%23450659' fill-opacity='0.8'/%3E%3Cpath d='M323.6 64h11l-4.2 11h-11z' fill='%234cc06c' fill-opacity='0.8'/%3E%3Cpath d='M335.6 64h11l-4.2 11h-11z' fill='%23471b6c' fill-opacity='0.8'/%3E%3Cpath d='M271.4 76h11l-4.2 11h-11z' fill='%23297c8e' fill-opacity='0.8'/%3E%3Cpath d='M283.4 76h11l-4.2 11h-11z' fill='%23355e8c' fill-opacity='0.8'/%3E%3Cpath d='M295.4 76h11l-4.2 11h-11z' fill='%23471e6f' fill-opacity='0.8'/%3E%3Cpath d='M307.4 76h11l-4.2 11h-11z' fill='%232dae7f' fill-opacity='0.8'/%3E%3Cpath d='M319.4 76h11l-4.2 11h-11z' fill='%23461263' fill-opacity='0.8'/%3E%3Cpath d='M331.4 76h11l-4.2 11h-11z' fill='%2321948b' fill-opacity='0.8'/%3E%3Cpath d='M267.2 88h11l-4.2 11h-11z' fill='%23450f61' fill-opacity='0.8'/%3E%3Cpath d='M279.2 88h11l-4.2 11h-11z' fill='%2338578b' fill-opacity='0.8'/%3E%3Cpath d='M291.2 88h11l-4.2 11h-11z' fill='%23482374' fill-opacity='0.8'/%3E%3Cpath d='M303.2 88h11l-4.2 11h-11z' fill='%2345317c' fill-opacity='0.8'/%3E%3Cpath d='M315.2 88h11l-4.2 11h-11z' fill='%23e1e327' fill-opacity='0.8'/%3E%3Cpath d='M327.2 88h11l-4.2 11h-11z' fill='%2350c269' fill-opacity='0.8'/%3E%3Cpath d='M263 100h11l-4.2 11h-11z' fill='%23433981' fill-opacity='0.8'/%3E%3Cpath d='M275 100h11l-4.2 11h-11z' fill='%2391d642' fill-opacity='0.8'/%3E%3Cpath d='M287 100h11l-4.2 11h-11z' fill='%23472373' fill-opacity='0.8'/%3E%3Cpath d='M299 100h11l-4.2 11h-11z' fill='%233b508a' fill-opacity='0.8'/%3E%3Cpath d='M311 100h11l-4.2 11h-11z' fill='%2376d053' fill-opacity='0.8'/%3E%3Cpath d='M323 100h11l-4.2 11h-11z' fill='%2322948b' fill-opacity='0.8'/%3E%3Cpath d='M258.8 112h11l-4.2 11h-11z' fill='%23450c5e' fill-opacity='0.8'/%3E%3Cpath d='M270.8 112h11l-4.2 11h-11z' fill='%23f3e626' fill-opacity='0.8'/%3E%3Cpath d='M282.8 112h11l-4.2 11h-11z' fill='%23482474' fill-opacity='0.8'/%3E%3Cpath d='M294.8 112h11l-4.2 11h-11z' fill='%23462e7b' fill-opacity='0.8'/%3E%3Cpath d='M306.8 112h11l-4.2 11h-11z' fill='%233bba75' fill-opacity='0.8'/%3E%3Cpath d='M318.8 112h11l-4.2 11h-11z' fill='%23413f84' fill-opacity='0.8'/%3E%3Cpath d='M254.6 124h11l-4.2 11h-11z' fill='%23433780' fill-opacity='0.8'/%3E%3Cpath d='M266.6 124h11l-4.2 11h-11z' fill='%2345085a' fill-opacity='0.8'/%3E%3Cpath d='M278.6 124h11l-4.2 11h-11z' fill='%23450a5d' fill-opacity='0.8'/%3E%3Cpath d='M290.6 124h11l-4.2 11h-11z' fill='%2326828e' fill-opacity='0.8'/%3E%3Cpath d='M302.6 124h11l-4.2 11h-11z' fill='%23472b79' fill-opacity='0.8'/%3E%3Cpath d='M314.6 124h11l-4.2 11h-11z' fill='%2325878d' fill-opacity='0.8'/%3E%3Cpath d='M275.6 64h72l-25.2 72h-72z' fill='none' stroke='%23e6edf3' stroke-opacity='0.55' stroke-width='1'/%3E%3Cpath d='M377.6 106h30' stroke='%23e6edf3' stroke-opacity='0.35' stroke-width='1.5'/%3E%3Cpath d='M407.6 102l6 4l-6 4z' fill='%23e6edf3' fill-opacity='0.45'/%3E%3Cpath d='M478.8 56h55l-19.2 55h-55z' fill='%2320998a' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M472.8 61h55l-19.2 55h-55z' fill='%2325848e' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M466.8 66h55l-19.2 55h-55z' fill='%232d718e' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M460.8 71h55l-19.2 55h-55z' fill='%23365b8c' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M454.8 76h55l-19.2 55h-55z' fill='%23404386' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M448.8 81h10l-3.8 10h-10z' fill='%233d4a89' fill-opacity='0.8'/%3E%3Cpath d='M459.8 81h10l-3.8 10h-10z' fill='%2334608d' fill-opacity='0.8'/%3E%3Cpath d='M470.8 81h10l-3.8 10h-10z' fill='%23d6e228' fill-opacity='0.8'/%3E%3Cpath d='M481.8 81h10l-3.8 10h-10z' fill='%2331698e' fill-opacity='0.8'/%3E%3Cpath d='M492.8 81h10l-3.8 10h-10z' fill='%2327808e' fill-opacity='0.8'/%3E%3Cpath d='M445 92h10l-3.8 10h-10z' fill='%2380d24c' fill-opacity='0.8'/%3E%3Cpath d='M456 92h10l-3.8 10h-10z' fill='%23471c6d' fill-opacity='0.8'/%3E%3Cpath d='M467 92h10l-3.8 10h-10z' fill='%23461668' fill-opacity='0.8'/%3E%3Cpath d='M478 92h10l-3.8 10h-10z' fill='%23a6db34' fill-opacity='0.8'/%3E%3Cpath d='M489 92h10l-3.8 10h-10z' fill='%235ac663' fill-opacity='0.8'/%3E%3Cpath d='M441.1 103h10l-3.8 10h-10z' fill='%23472c7a' fill-opacity='0.8'/%3E%3Cpath d='M452.1 103h10l-3.8 10h-10z' fill='%23471e6f' fill-opacity='0.8'/%3E%3Cpath d='M463.1 103h10l-3.8 10h-10z' fill='%232fb07d' fill-opacity='0.8'/%3E%3Cpath d='M474.1 103h10l-3.8 10h-10z' fill='%23c4e02a' fill-opacity='0.8'/%3E%3Cpath d='M485.1 103h10l-3.8 10h-10z' fill='%23472070' fill-opacity='0.8'/%3E%3Cpath d='M437.3 114h10l-3.8 10h-10z' fill='%23cde129' fill-opacity='0.8'/%3E%3Cpath d='M448.3 114h10l-3.8 10h-10z' fill='%238ed543' fill-opacity='0.8'/%3E%3Cpath d='M459.3 114h10l-3.8 10h-10z' fill='%2324888d' fill-opacity='0.8'/%3E%3Cpath d='M470.3 114h10l-3.8 10h-10z' fill='%2338578b' fill-opacity='0.8'/%3E%3Cpath d='M481.3 114h10l-3.8 10h-10z' fill='%23450d5f' fill-opacity='0.8'/%3E%3Cpath d='M433.4 125h10l-3.8 10h-10z' fill='%23440456' fill-opacity='0.8'/%3E%3Cpath d='M444.4 125h10l-3.8 10h-10z' fill='%23d9e328' fill-opacity='0.8'/%3E%3Cpath d='M455.4 125h10l-3.8 10h-10z' fill='%23482a79' fill-opacity='0.8'/%3E%3Cpath d='M466.4 125h10l-3.8 10h-10z' fill='%2326a684' fill-opacity='0.8'/%3E%3Cpath d='M477.4 125h10l-3.8 10h-10z' fill='%23462e7b' fill-opacity='0.8'/%3E%3Cpath d='M448.8 81h55l-19.2 55h-55z' fill='none' stroke='%23e6edf3' stroke-opacity='0.55' stroke-width='1'/%3E%3Cpath d='M545.8 106h30' stroke='%23e6edf3' stroke-opacity='0.35' stroke-width='1.5'/%3E%3Cpath d='M575.8 102l6 4l-6 4z' fill='%23e6edf3' fill-opacity='0.45'/%3E%3Cpath d='M653.8 61h40l-14 40h-40z' fill='%231f9e89' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M647.8 66h40l-14 40h-40z' fill='%23238f8c' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M641.8 71h40l-14 40h-40z' fill='%23277f8e' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M635.8 76h40l-14 40h-40z' fill='%232d718e' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M629.8 81h40l-14 40h-40z' fill='%2334618d' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M623.8 86h40l-14 40h-40z' fill='%233b4f8a' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M617.8 91h40l-14 40h-40z' fill='%23423d83' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M611.8 96h9l-3.5 9h-9z' fill='%235fc861' fill-opacity='0.8'/%3E%3Cpath d='M621.8 96h9l-3.5 9h-9z' fill='%2325868d' fill-opacity='0.8'/%3E%3Cpath d='M631.8 96h9l-3.5 9h-9z' fill='%2344367f' fill-opacity='0.8'/%3E%3Cpath d='M641.8 96h9l-3.5 9h-9z' fill='%23471b6c' fill-opacity='0.8'/%3E%3Cpath d='M608.3 106h9l-3.5 9h-9z' fill='%232aab81' fill-opacity='0.8'/%3E%3Cpath d='M618.3 106h9l-3.5 9h-9z' fill='%2345075a' fill-opacity='0.8'/%3E%3Cpath d='M628.3 106h9l-3.5 9h-9z' fill='%23482777' fill-opacity='0.8'/%3E%3Cpath d='M638.3 106h9l-3.5 9h-9z' fill='%23297c8e' fill-opacity='0.8'/%3E%3Cpath d='M604.8 116h9l-3.5 9h-9z' fill='%2374cf54' fill-opacity='0.8'/%3E%3Cpath d='M614.8 116h9l-3.5 9h-9z' fill='%23248b8c' fill-opacity='0.8'/%3E%3Cpath d='M624.8 116h9l-3.5 9h-9z' fill='%2345337e' fill-opacity='0.8'/%3E%3Cpath d='M634.8 116h9l-3.5 9h-9z' fill='%23aedd2f' fill-opacity='0.8'/%3E%3Cpath d='M601.3 126h9l-3.5 9h-9z' fill='%23472172' fill-opacity='0.8'/%3E%3Cpath d='M611.3 126h9l-3.5 9h-9z' fill='%23440255' fill-opacity='0.8'/%3E%3Cpath d='M621.3 126h9l-3.5 9h-9z' fill='%2345307c' fill-opacity='0.8'/%3E%3Cpath d='M631.3 126h9l-3.5 9h-9z' fill='%23355e8c' fill-opacity='0.8'/%3E%3Cpath d='M611.8 96h40l-14 40h-40z' fill='none' stroke='%23e6edf3' stroke-opacity='0.55' stroke-width='1'/%3E%3Cpath d='M705.8 106h30' stroke='%23e6edf3' stroke-opacity='0.35' stroke-width='1.5'/%3E%3Cpath d='M735.8 102l6 4l-6 4z' fill='%23e6edf3' fill-opacity='0.45'/%3E%3Cpath d='M821.3 64h27l-9.4 27h-27z' fill='%2322a187' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M815.3 69h27l-9.4 27h-27z' fill='%2321958b' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M809.3 74h27l-9.4 27h-27z' fill='%2324888d' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M803.3 79h27l-9.4 27h-27z' fill='%23287c8e' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M797.3 84h27l-9.4 27h-27z' fill='%232d718e' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M791.3 89h27l-9.4 27h-27z' fill='%2333648d' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M785.3 94h27l-9.4 27h-27z' fill='%2338568b' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M779.3 99h27l-9.4 27h-27z' fill='%233e4889' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M773.3 104h27l-9.4 27h-27z' fill='%23433981' fill-opacity='0.55' stroke='%23e6edf3' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M767.3 109h8l-3.1 8h-8z' fill='%23450659' fill-opacity='0.8'/%3E%3Cpath d='M776.3 109h8l-3.1 8h-8z' fill='%23471b6c' fill-opacity='0.8'/%3E%3Cpath d='M785.3 109h8l-3.1 8h-8z' fill='%233e4989' fill-opacity='0.8'/%3E%3Cpath d='M764.1 118h8l-3.1 8h-8z' fill='%23277f8e' fill-opacity='0.8'/%3E%3Cpath d='M773.1 118h8l-3.1 8h-8z' fill='%23461263' fill-opacity='0.8'/%3E%3Cpath d='M782.1 118h8l-3.1 8h-8z' fill='%233e4888' fill-opacity='0.8'/%3E%3Cpath d='M761 127h8l-3.1 8h-8z' fill='%2396d73e' fill-opacity='0.8'/%3E%3Cpath d='M770 127h8l-3.1 8h-8z' fill='%23eae527' fill-opacity='0.8'/%3E%3Cpath d='M779 127h8l-3.1 8h-8z' fill='%2320988a' fill-opacity='0.8'/%3E%3Cpath d='M767.3 109h27l-9.4 27h-27z' fill='none' stroke='%23e6edf3' stroke-opacity='0.55' stroke-width='1'/%3E%3Ccircle cx='916.3' cy='122' r='5.5' fill='%2342bc72' stroke='%23e6edf3' stroke-opacity='0.6'/%3E%3Ccircle cx='916.3' cy='106' r='5.5' fill='%2325a485' stroke='%23e6edf3' stroke-opacity='0.6'/%3E%3Ccircle cx='916.3' cy='90' r='5.5' fill='%2345317c' stroke='%23e6edf3' stroke-opacity='0.6'/%3E%3Ccircle cx='916.3' cy='74' r='5.5' fill='%23450d5f' stroke='%23e6edf3' stroke-opacity='0.6'/%3E%3Ccircle cx='916.3' cy='58' r='5.5' fill='%2345075a' stroke='%23e6edf3' stroke-opacity='0.6'/%3E%3Ccircle cx='916.3' cy='42' r='5.5' fill='%23c3e02a' stroke='%23e6edf3' stroke-opacity='0.6'/%3E%3C/svg%3E");
+  --lt-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='18' viewBox='0 0 168 18'%3E%3Cpath d='M11.8 9.0L32 9.0' stroke='%23f28e2b' stroke-opacity='0.9' stroke-width='1.6'/%3E%3Cpath d='M42.8 9.0L63.1 9.0' stroke='%234e79a7' stroke-opacity='0.9' stroke-width='1.6'/%3E%3Cpath d='M73.9 9.0L94.1 9.0' stroke='%23f28e2b' stroke-opacity='0.9' stroke-width='1.6'/%3E%3Cpath d='M104.9 9.0L125.2 9.0' stroke='%234e79a7' stroke-opacity='0.9' stroke-width='1.6'/%3E%3Cpath d='M136 9.0L156.2 9.0' stroke='%23f28e2b' stroke-opacity='0.9' stroke-width='1.6'/%3E%3Ccircle cx='6.4' cy='9.0' r='5.4' fill='%2344347e' stroke='%23e6edf3' stroke-opacity='0.7' stroke-width='1'/%3E%3Ccircle cx='37.4' cy='9.0' r='5.4' fill='%232f6c8e' stroke='%23e6edf3' stroke-opacity='0.7' stroke-width='1'/%3E%3Ccircle cx='68.5' cy='9.0' r='5.4' fill='%231f9d89' stroke='%23e6edf3' stroke-opacity='0.7' stroke-width='1'/%3E%3Ccircle cx='99.5' cy='9.0' r='5.4' fill='%2350c269' stroke='%23e6edf3' stroke-opacity='0.7' stroke-width='1'/%3E%3Ccircle cx='130.6' cy='9.0' r='5.4' fill='%23a3da37' stroke='%23e6edf3' stroke-opacity='0.7' stroke-width='1'/%3E%3Ccircle cx='161.6' cy='9.0' r='5.4' fill='%23fde725' stroke='%23e6edf3' stroke-opacity='0.7' stroke-width='1'/%3E%3C/svg%3E");
+  --lt-rule-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='18' viewBox='0 0 168 18'%3E%3Cpath d='M11.8 9.0L32 9.0' stroke='%23000' stroke-opacity='0.9' stroke-width='1.6'/%3E%3Cpath d='M42.8 9.0L63.1 9.0' stroke='%23000' stroke-opacity='0.9' stroke-width='1.6'/%3E%3Cpath d='M73.9 9.0L94.1 9.0' stroke='%23000' stroke-opacity='0.9' stroke-width='1.6'/%3E%3Cpath d='M104.9 9.0L125.2 9.0' stroke='%23000' stroke-opacity='0.9' stroke-width='1.6'/%3E%3Cpath d='M136 9.0L156.2 9.0' stroke='%23000' stroke-opacity='0.9' stroke-width='1.6'/%3E%3Ccircle cx='6.4' cy='9.0' r='5.4' fill='%23000' stroke='%23000' stroke-opacity='0.7' stroke-width='1'/%3E%3Ccircle cx='37.4' cy='9.0' r='5.4' fill='%23000' stroke='%23000' stroke-opacity='0.7' stroke-width='1'/%3E%3Ccircle cx='68.5' cy='9.0' r='5.4' fill='%23000' stroke='%23000' stroke-opacity='0.7' stroke-width='1'/%3E%3Ccircle cx='99.5' cy='9.0' r='5.4' fill='%23000' stroke='%23000' stroke-opacity='0.7' stroke-width='1'/%3E%3Ccircle cx='130.6' cy='9.0' r='5.4' fill='%23000' stroke='%23000' stroke-opacity='0.7' stroke-width='1'/%3E%3Ccircle cx='161.6' cy='9.0' r='5.4' fill='%23000' stroke='%23000' stroke-opacity='0.7' stroke-width='1'/%3E%3C/svg%3E");
+  --lt-attn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='448' height='10' viewBox='0 0 448 10'%3E%3Crect x='0' y='0' width='12' height='10' rx='1.5' fill='%23414084'/%3E%3Crect x='14' y='0' width='12' height='10' rx='1.5' fill='%233f4788'/%3E%3Crect x='28' y='0' width='12' height='10' rx='1.5' fill='%233c4d8a'/%3E%3Crect x='42' y='0' width='12' height='10' rx='1.5' fill='%232a788e'/%3E%3Crect x='56' y='0' width='12' height='10' rx='1.5' fill='%23b6de2b'/%3E%3Crect x='70' y='0' width='12' height='10' rx='1.5' fill='%23fde725'/%3E%3Crect x='84' y='0' width='12' height='10' rx='1.5' fill='%23fde725'/%3E%3Crect x='98' y='0' width='12' height='10' rx='1.5' fill='%2397d73e'/%3E%3Crect x='112' y='0' width='12' height='10' rx='1.5' fill='%232a788e'/%3E%3Crect x='126' y='0' width='12' height='10' rx='1.5' fill='%233f4687'/%3E%3Crect x='140' y='0' width='12' height='10' rx='1.5' fill='%233c4f8a'/%3E%3Crect x='154' y='0' width='12' height='10' rx='1.5' fill='%23482475'/%3E%3Crect x='168' y='0' width='12' height='10' rx='1.5' fill='%23433880'/%3E%3Crect x='182' y='0' width='12' height='10' rx='1.5' fill='%23472c7a'/%3E%3Crect x='196' y='0' width='12' height='10' rx='1.5' fill='%23414084'/%3E%3Crect x='210' y='0' width='12' height='10' rx='1.5' fill='%2332658d'/%3E%3Crect x='224' y='0' width='12' height='10' rx='1.5' fill='%232cad7f'/%3E%3Crect x='238' y='0' width='12' height='10' rx='1.5' fill='%23e9e427'/%3E%3Crect x='252' y='0' width='12' height='10' rx='1.5' fill='%2337b878'/%3E%3Crect x='266' y='0' width='12' height='10' rx='1.5' fill='%232c748e'/%3E%3Crect x='280' y='0' width='12' height='10' rx='1.5' fill='%233d4c89'/%3E%3Crect x='294' y='0' width='12' height='10' rx='1.5' fill='%23482777'/%3E%3Crect x='308' y='0' width='12' height='10' rx='1.5' fill='%233e4a89'/%3E%3Crect x='322' y='0' width='12' height='10' rx='1.5' fill='%23472a79'/%3E%3Crect x='336' y='0' width='12' height='10' rx='1.5' fill='%2331678e'/%3E%3Crect x='350' y='0' width='12' height='10' rx='1.5' fill='%2330b27d'/%3E%3Crect x='364' y='0' width='12' height='10' rx='1.5' fill='%23d0e129'/%3E%3Crect x='378' y='0' width='12' height='10' rx='1.5' fill='%236dce58'/%3E%3Crect x='392' y='0' width='12' height='10' rx='1.5' fill='%233a528b'/%3E%3Crect x='406' y='0' width='12' height='10' rx='1.5' fill='%23462f7b'/%3E%3Crect x='420' y='0' width='12' height='10' rx='1.5' fill='%233a538b'/%3E%3Crect x='434' y='0' width='12' height='10' rx='1.5' fill='%233c4d8a'/%3E%3C/svg%3E");
+  --lt-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='660' height='210' viewBox='0 0 660 210'%3E%3Crect x='1' y='1' width='27' height='27' rx='2' fill='%23375a8c' fill-opacity='0.2'/%3E%3Crect x='31' y='1' width='27' height='27' rx='2' fill='%23306a8e' fill-opacity='0.2'/%3E%3Crect x='61' y='1' width='27' height='27' rx='2' fill='%232f6d8e' fill-opacity='0.3'/%3E%3Crect x='91' y='1' width='27' height='27' rx='2' fill='%23287c8e' fill-opacity='0.3'/%3E%3Crect x='121' y='1' width='27' height='27' rx='2' fill='%2325868d' fill-opacity='0.3'/%3E%3Crect x='151' y='1' width='27' height='27' rx='2' fill='%232b758e' fill-opacity='0.3'/%3E%3Crect x='181' y='1' width='27' height='27' rx='2' fill='%232a788e' fill-opacity='0.3'/%3E%3Crect x='211' y='1' width='27' height='27' rx='2' fill='%2329a982' fill-opacity='0.4'/%3E%3Crect x='241' y='1' width='27' height='27' rx='2' fill='%23238f8c' fill-opacity='0.4'/%3E%3Crect x='271' y='1' width='27' height='27' rx='2' fill='%2322908b' fill-opacity='0.4'/%3E%3Crect x='301' y='1' width='27' height='27' rx='2' fill='%2343bd71' fill-opacity='0.4'/%3E%3Crect x='331' y='1' width='27' height='27' rx='2' fill='%2321a088' fill-opacity='0.4'/%3E%3Crect x='361' y='1' width='27' height='27' rx='2' fill='%2331b27c' fill-opacity='0.4'/%3E%3Crect x='391' y='1' width='27' height='27' rx='2' fill='%23209b89' fill-opacity='0.4'/%3E%3Crect x='421' y='1' width='27' height='27' rx='2' fill='%23209f88' fill-opacity='0.4'/%3E%3Crect x='451' y='1' width='27' height='27' rx='2' fill='%23277f8e' fill-opacity='0.3'/%3E%3Crect x='481' y='1' width='27' height='27' rx='2' fill='%23238f8c' fill-opacity='0.3'/%3E%3Crect x='511' y='1' width='27' height='27' rx='2' fill='%2322908b' fill-opacity='0.3'/%3E%3Crect x='541' y='1' width='27' height='27' rx='2' fill='%232a798e' fill-opacity='0.3'/%3E%3Crect x='571' y='1' width='27' height='27' rx='2' fill='%232a788e' fill-opacity='0.3'/%3E%3Crect x='601' y='1' width='27' height='27' rx='2' fill='%232f6d8e' fill-opacity='0.2'/%3E%3Crect x='631' y='1' width='27' height='27' rx='2' fill='%2339558b' fill-opacity='0.2'/%3E%3Crect x='1' y='31' width='27' height='27' rx='2' fill='%232d738e' fill-opacity='0.2'/%3E%3Crect x='31' y='31' width='27' height='27' rx='2' fill='%232a788e' fill-opacity='0.3'/%3E%3Crect x='61' y='31' width='27' height='27' rx='2' fill='%232b778e' fill-opacity='0.3'/%3E%3Crect x='91' y='31' width='27' height='27' rx='2' fill='%232c748e' fill-opacity='0.3'/%3E%3Crect x='121' y='31' width='27' height='27' rx='2' fill='%2327a783' fill-opacity='0.3'/%3E%3Crect x='151' y='31' width='27' height='27' rx='2' fill='%231f9e89' fill-opacity='0.4'/%3E%3Crect x='181' y='31' width='27' height='27' rx='2' fill='%2333b57a' fill-opacity='0.4'/%3E%3Crect x='211' y='31' width='27' height='27' rx='2' fill='%235bc663' fill-opacity='0.4'/%3E%3Crect x='241' y='31' width='27' height='27' rx='2' fill='%2353c368' fill-opacity='0.4'/%3E%3Crect x='271' y='31' width='27' height='27' rx='2' fill='%2383d34b' fill-opacity='0.4'/%3E%3Crect x='301' y='31' width='27' height='27' rx='2' fill='%2333b57a' fill-opacity='0.4'/%3E%3Crect x='331' y='31' width='27' height='27' rx='2' fill='%2372cf55' fill-opacity='0.4'/%3E%3Crect x='361' y='31' width='27' height='27' rx='2' fill='%2334b679' fill-opacity='0.4'/%3E%3Crect x='391' y='31' width='27' height='27' rx='2' fill='%2376d053' fill-opacity='0.4'/%3E%3Crect x='421' y='31' width='27' height='27' rx='2' fill='%235bc663' fill-opacity='0.4'/%3E%3Crect x='451' y='31' width='27' height='27' rx='2' fill='%23238f8c' fill-opacity='0.4'/%3E%3Crect x='481' y='31' width='27' height='27' rx='2' fill='%23248a8d' fill-opacity='0.4'/%3E%3Crect x='511' y='31' width='27' height='27' rx='2' fill='%2325858d' fill-opacity='0.3'/%3E%3Crect x='541' y='31' width='27' height='27' rx='2' fill='%2320a088' fill-opacity='0.3'/%3E%3Crect x='571' y='31' width='27' height='27' rx='2' fill='%23287c8e' fill-opacity='0.3'/%3E%3Crect x='601' y='31' width='27' height='27' rx='2' fill='%232a798e' fill-opacity='0.3'/%3E%3Crect x='631' y='31' width='27' height='27' rx='2' fill='%2332668e' fill-opacity='0.2'/%3E%3Crect x='1' y='61' width='27' height='27' rx='2' fill='%232c738e' fill-opacity='0.3'/%3E%3Crect x='31' y='61' width='27' height='27' rx='2' fill='%232a798e' fill-opacity='0.3'/%3E%3Crect x='61' y='61' width='27' height='27' rx='2' fill='%2326838e' fill-opacity='0.3'/%3E%3Crect x='91' y='61' width='27' height='27' rx='2' fill='%23209b89' fill-opacity='0.3'/%3E%3Crect x='121' y='61' width='27' height='27' rx='2' fill='%2327a883' fill-opacity='0.4'/%3E%3Crect x='151' y='61' width='27' height='27' rx='2' fill='%235ac664' fill-opacity='0.4'/%3E%3Crect x='181' y='61' width='27' height='27' rx='2' fill='%2354c367' fill-opacity='0.4'/%3E%3Crect x='211' y='61' width='27' height='27' rx='2' fill='%239dd93a' fill-opacity='0.5'/%3E%3Crect x='241' y='61' width='27' height='27' rx='2' fill='%23a6db35' fill-opacity='0.5'/%3E%3Crect x='271' y='61' width='27' height='27' rx='2' fill='%23d6e228' fill-opacity='0.5'/%3E%3Crect x='301' y='61' width='27' height='27' rx='2' fill='%2395d740' fill-opacity='0.5'/%3E%3Crect x='331' y='61' width='27' height='27' rx='2' fill='%2332b47b' fill-opacity='0.5'/%3E%3Crect x='361' y='61' width='27' height='27' rx='2' fill='%23b8de2b' fill-opacity='0.5'/%3E%3Crect x='391' y='61' width='27' height='27' rx='2' fill='%23bedf2a' fill-opacity='0.5'/%3E%3Crect x='421' y='61' width='27' height='27' rx='2' fill='%2398d73e' fill-opacity='0.5'/%3E%3Crect x='451' y='61' width='27' height='27' rx='2' fill='%2342bc71' fill-opacity='0.4'/%3E%3Crect x='481' y='61' width='27' height='27' rx='2' fill='%233fbb73' fill-opacity='0.4'/%3E%3Crect x='511' y='61' width='27' height='27' rx='2' fill='%2322918b' fill-opacity='0.4'/%3E%3Crect x='541' y='61' width='27' height='27' rx='2' fill='%2328a883' fill-opacity='0.3'/%3E%3Crect x='571' y='61' width='27' height='27' rx='2' fill='%23238d8c' fill-opacity='0.3'/%3E%3Crect x='601' y='61' width='27' height='27' rx='2' fill='%232b768e' fill-opacity='0.3'/%3E%3Crect x='631' y='61' width='27' height='27' rx='2' fill='%2332658d' fill-opacity='0.3'/%3E%3Crect x='1' y='91' width='27' height='27' rx='2' fill='%2326818e' fill-opacity='0.3'/%3E%3Crect x='31' y='91' width='27' height='27' rx='2' fill='%2321968a' fill-opacity='0.3'/%3E%3Crect x='61' y='91' width='27' height='27' rx='2' fill='%23297a8e' fill-opacity='0.3'/%3E%3Crect x='91' y='91' width='27' height='27' rx='2' fill='%232bab81' fill-opacity='0.4'/%3E%3Crect x='121' y='91' width='27' height='27' rx='2' fill='%2323a286' fill-opacity='0.4'/%3E%3Crect x='151' y='91' width='27' height='27' rx='2' fill='%231f9c89' fill-opacity='0.4'/%3E%3Crect x='181' y='91' width='27' height='27' rx='2' fill='%232eaf7e' fill-opacity='0.5'/%3E%3Crect x='211' y='91' width='27' height='27' rx='2' fill='%2390d642' fill-opacity='0.5'/%3E%3Crect x='241' y='91' width='27' height='27' rx='2' fill='%23c1df2a' fill-opacity='0.5'/%3E%3Crect x='271' y='91' width='27' height='27' rx='2' fill='%232dae7f' fill-opacity='0.5'/%3E%3Crect x='301' y='91' width='27' height='27' rx='2' fill='%239dd93a' fill-opacity='0.5'/%3E%3Crect x='331' y='91' width='27' height='27' rx='2' fill='%232eb07e' fill-opacity='0.5'/%3E%3Crect x='361' y='91' width='27' height='27' rx='2' fill='%23aedc30' fill-opacity='0.5'/%3E%3Crect x='391' y='91' width='27' height='27' rx='2' fill='%234cc06c' fill-opacity='0.5'/%3E%3Crect x='421' y='91' width='27' height='27' rx='2' fill='%23a9db33' fill-opacity='0.5'/%3E%3Crect x='451' y='91' width='27' height='27' rx='2' fill='%239dd93a' fill-opacity='0.5'/%3E%3Crect x='481' y='91' width='27' height='27' rx='2' fill='%2332b47b' fill-opacity='0.4'/%3E%3Crect x='511' y='91' width='27' height='27' rx='2' fill='%2355c467' fill-opacity='0.4'/%3E%3Crect x='541' y='91' width='27' height='27' rx='2' fill='%2322908b' fill-opacity='0.4'/%3E%3Crect x='571' y='91' width='27' height='27' rx='2' fill='%232a798e' fill-opacity='0.3'/%3E%3Crect x='601' y='91' width='27' height='27' rx='2' fill='%2325858d' fill-opacity='0.3'/%3E%3Crect x='631' y='91' width='27' height='27' rx='2' fill='%2332668e' fill-opacity='0.3'/%3E%3Crect x='1' y='121' width='27' height='27' rx='2' fill='%23306a8e' fill-opacity='0.3'/%3E%3Crect x='31' y='121' width='27' height='27' rx='2' fill='%23297a8e' fill-opacity='0.3'/%3E%3Crect x='61' y='121' width='27' height='27' rx='2' fill='%23238f8c' fill-opacity='0.3'/%3E%3Crect x='91' y='121' width='27' height='27' rx='2' fill='%2326848e' fill-opacity='0.3'/%3E%3Crect x='121' y='121' width='27' height='27' rx='2' fill='%2325878d' fill-opacity='0.4'/%3E%3Crect x='151' y='121' width='27' height='27' rx='2' fill='%2355c467' fill-opacity='0.4'/%3E%3Crect x='181' y='121' width='27' height='27' rx='2' fill='%232bab80' fill-opacity='0.4'/%3E%3Crect x='211' y='121' width='27' height='27' rx='2' fill='%23a3da36' fill-opacity='0.5'/%3E%3Crect x='241' y='121' width='27' height='27' rx='2' fill='%23afdd2f' fill-opacity='0.5'/%3E%3Crect x='271' y='121' width='27' height='27' rx='2' fill='%2351c269' fill-opacity='0.5'/%3E%3Crect x='301' y='121' width='27' height='27' rx='2' fill='%2366cb5d' fill-opacity='0.5'/%3E%3Crect x='331' y='121' width='27' height='27' rx='2' fill='%2371cf56' fill-opacity='0.5'/%3E%3Crect x='361' y='121' width='27' height='27' rx='2' fill='%2386d349' fill-opacity='0.5'/%3E%3Crect x='391' y='121' width='27' height='27' rx='2' fill='%236dce59' fill-opacity='0.5'/%3E%3Crect x='421' y='121' width='27' height='27' rx='2' fill='%2356c466' fill-opacity='0.5'/%3E%3Crect x='451' y='121' width='27' height='27' rx='2' fill='%234ac06d' fill-opacity='0.4'/%3E%3Crect x='481' y='121' width='27' height='27' rx='2' fill='%235fc861' fill-opacity='0.4'/%3E%3Crect x='511' y='121' width='27' height='27' rx='2' fill='%2324a386' fill-opacity='0.4'/%3E%3Crect x='541' y='121' width='27' height='27' rx='2' fill='%2322938b' fill-opacity='0.3'/%3E%3Crect x='571' y='121' width='27' height='27' rx='2' fill='%2321948b' fill-opacity='0.3'/%3E%3Crect x='601' y='121' width='27' height='27' rx='2' fill='%232c748e' fill-opacity='0.3'/%3E%3Crect x='631' y='121' width='27' height='27' rx='2' fill='%232f6d8e' fill-opacity='0.3'/%3E%3Crect x='1' y='151' width='27' height='27' rx='2' fill='%232a798e' fill-opacity='0.2'/%3E%3Crect x='31' y='151' width='27' height='27' rx='2' fill='%232b768e' fill-opacity='0.3'/%3E%3Crect x='61' y='151' width='27' height='27' rx='2' fill='%2327818e' fill-opacity='0.3'/%3E%3Crect x='91' y='151' width='27' height='27' rx='2' fill='%232c748e' fill-opacity='0.3'/%3E%3Crect x='121' y='151' width='27' height='27' rx='2' fill='%2322908b' fill-opacity='0.3'/%3E%3Crect x='151' y='151' width='27' height='27' rx='2' fill='%2324a485' fill-opacity='0.4'/%3E%3Crect x='181' y='151' width='27' height='27' rx='2' fill='%23248a8d' fill-opacity='0.4'/%3E%3Crect x='211' y='151' width='27' height='27' rx='2' fill='%2335b779' fill-opacity='0.4'/%3E%3Crect x='241' y='151' width='27' height='27' rx='2' fill='%2347be6f' fill-opacity='0.4'/%3E%3Crect x='271' y='151' width='27' height='27' rx='2' fill='%23209b89' fill-opacity='0.4'/%3E%3Crect x='301' y='151' width='27' height='27' rx='2' fill='%2356c466' fill-opacity='0.4'/%3E%3Crect x='331' y='151' width='27' height='27' rx='2' fill='%233cba75' fill-opacity='0.4'/%3E%3Crect x='361' y='151' width='27' height='27' rx='2' fill='%2358c564' fill-opacity='0.4'/%3E%3Crect x='391' y='151' width='27' height='27' rx='2' fill='%232bac80' fill-opacity='0.4'/%3E%3Crect x='421' y='151' width='27' height='27' rx='2' fill='%2342bc71' fill-opacity='0.4'/%3E%3Crect x='451' y='151' width='27' height='27' rx='2' fill='%2334b67a' fill-opacity='0.4'/%3E%3Crect x='481' y='151' width='27' height='27' rx='2' fill='%2326838e' fill-opacity='0.4'/%3E%3Crect x='511' y='151' width='27' height='27' rx='2' fill='%23287d8e' fill-opacity='0.3'/%3E%3Crect x='541' y='151' width='27' height='27' rx='2' fill='%2322928b' fill-opacity='0.3'/%3E%3Crect x='571' y='151' width='27' height='27' rx='2' fill='%2322928b' fill-opacity='0.3'/%3E%3Crect x='601' y='151' width='27' height='27' rx='2' fill='%232f6d8e' fill-opacity='0.3'/%3E%3Crect x='631' y='151' width='27' height='27' rx='2' fill='%23306a8e' fill-opacity='0.2'/%3E%3Crect x='1' y='181' width='27' height='27' rx='2' fill='%2333638d' fill-opacity='0.2'/%3E%3Crect x='31' y='181' width='27' height='27' rx='2' fill='%2333638d' fill-opacity='0.2'/%3E%3Crect x='61' y='181' width='27' height='27' rx='2' fill='%232f6c8e' fill-opacity='0.3'/%3E%3Crect x='91' y='181' width='27' height='27' rx='2' fill='%232d728e' fill-opacity='0.3'/%3E%3Crect x='121' y='181' width='27' height='27' rx='2' fill='%23297c8e' fill-opacity='0.3'/%3E%3Crect x='151' y='181' width='27' height='27' rx='2' fill='%23238d8c' fill-opacity='0.3'/%3E%3Crect x='181' y='181' width='27' height='27' rx='2' fill='%2325868d' fill-opacity='0.3'/%3E%3Crect x='211' y='181' width='27' height='27' rx='2' fill='%2322918b' fill-opacity='0.4'/%3E%3Crect x='241' y='181' width='27' height='27' rx='2' fill='%232bab81' fill-opacity='0.4'/%3E%3Crect x='271' y='181' width='27' height='27' rx='2' fill='%2326848e' fill-opacity='0.4'/%3E%3Crect x='301' y='181' width='27' height='27' rx='2' fill='%2326a684' fill-opacity='0.4'/%3E%3Crect x='331' y='181' width='27' height='27' rx='2' fill='%232eaf7e' fill-opacity='0.4'/%3E%3Crect x='361' y='181' width='27' height='27' rx='2' fill='%2321958b' fill-opacity='0.4'/%3E%3Crect x='391' y='181' width='27' height='27' rx='2' fill='%23238c8c' fill-opacity='0.4'/%3E%3Crect x='421' y='181' width='27' height='27' rx='2' fill='%2327a783' fill-opacity='0.4'/%3E%3Crect x='451' y='181' width='27' height='27' rx='2' fill='%2326838e' fill-opacity='0.3'/%3E%3Crect x='481' y='181' width='27' height='27' rx='2' fill='%23297b8e' fill-opacity='0.3'/%3E%3Crect x='511' y='181' width='27' height='27' rx='2' fill='%23287e8e' fill-opacity='0.3'/%3E%3Crect x='541' y='181' width='27' height='27' rx='2' fill='%23277f8e' fill-opacity='0.3'/%3E%3Crect x='571' y='181' width='27' height='27' rx='2' fill='%2333648d' fill-opacity='0.3'/%3E%3Crect x='601' y='181' width='27' height='27' rx='2' fill='%2333648d' fill-opacity='0.2'/%3E%3Crect x='631' y='181' width='27' height='27' rx='2' fill='%23365c8c' fill-opacity='0.2'/%3E%3C/svg%3E");
+  --lt-margin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='460' viewBox='0 0 14 460'%3E%3Cpath d='M7 7V453' stroke='%233fb6a8' stroke-opacity='0.18' stroke-width='1'/%3E%3Ccircle cx='7' cy='7' r='3.6' fill='%23e1e327' fill-opacity='0.5' stroke='%233fb6a8' stroke-opacity='0.4' stroke-width='0.8'/%3E%3Ccircle cx='7' cy='62.8' r='3.6' fill='%23dbe328' fill-opacity='0.5' stroke='%233fb6a8' stroke-opacity='0.4' stroke-width='0.8'/%3E%3Ccircle cx='7' cy='118.5' r='3.6' fill='%23461566' fill-opacity='0.5' stroke='%233fb6a8' stroke-opacity='0.4' stroke-width='0.8'/%3E%3Ccircle cx='7' cy='174.2' r='3.6' fill='%23471f6f' fill-opacity='0.5' stroke='%233fb6a8' stroke-opacity='0.4' stroke-width='0.8'/%3E%3Ccircle cx='7' cy='230' r='3.6' fill='%2393d641' fill-opacity='0.5' stroke='%233fb6a8' stroke-opacity='0.4' stroke-width='0.8'/%3E%3Ccircle cx='7' cy='285.8' r='3.6' fill='%2359c564' fill-opacity='0.5' stroke='%233fb6a8' stroke-opacity='0.4' stroke-width='0.8'/%3E%3Ccircle cx='7' cy='341.5' r='3.6' fill='%2337b878' fill-opacity='0.5' stroke='%233fb6a8' stroke-opacity='0.4' stroke-width='0.8'/%3E%3Ccircle cx='7' cy='397.2' r='3.6' fill='%2334618d' fill-opacity='0.5' stroke='%233fb6a8' stroke-opacity='0.4' stroke-width='0.8'/%3E%3Ccircle cx='7' cy='453' r='3.6' fill='%2329a982' fill-opacity='0.5' stroke='%233fb6a8' stroke-opacity='0.4' stroke-width='0.8'/%3E%3C/svg%3E");
+  --lt-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='12' viewBox='0 0 26 12'%3E%3Ccircle cx='5' cy='6' r='3.6' fill='none' stroke='%233fb6a8' stroke-width='1.5'/%3E%3Cpath d='M9 6H17' stroke='%233fb6a8' stroke-width='1.5'/%3E%3Ccircle cx='21' cy='6' r='3.6' fill='%233fb6a8'/%3E%3C/svg%3E");
+  --lt-edge-pos: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='12' viewBox='0 0 26 12'%3E%3Ccircle cx='5' cy='6' r='3.6' fill='none' stroke='%23f28e2b' stroke-width='1.5'/%3E%3Cpath d='M9 6H17' stroke='%23f28e2b' stroke-width='1.5'/%3E%3Ccircle cx='21' cy='6' r='3.6' fill='%23f28e2b'/%3E%3C/svg%3E");
+}
+/* reveal's progress bar: the activation ramp */
+.deck-theme-latent.reveal .progress { color: #21918c; }
+.deck-theme-latent.reveal .progress span { background: linear-gradient(90deg, #440154, #3b528b, #21918c, #5ec962, #fde725); }
+
+/* The inks; on a slide with a background of its own, its text color */
+.deck-theme-latent.px-slide,
+.deck-theme-latent .px-slide { --lt-ink: #eef3f8; --lt-text: #c9d3dd; --lt-muted: #8d99a6; --lt-line: #273141; --lt-panel: #151c26; --lt-teal: #3fb6a8; --lt-green: #5ec962; --lt-yellow: #fde725; --lt-pos: #f28e2b; --lt-neg: #79b0e6; --lt-link: #79b0e6; --lt-label: #3fb6a8; --lt-bg: #0d1117; }
+.deck-theme-latent.px-slide[data-own-background],
+.deck-theme-latent .px-slide[data-own-background] { --lt-ink: var(--px-text); --lt-text: var(--px-text); --lt-muted: var(--px-text); --lt-line: var(--px-text); --lt-panel: transparent; --lt-link: var(--px-link, var(--px-text)); --lt-label: var(--px-text); --lt-pos: var(--px-text); --lt-neg: var(--px-text); --lt-bg: var(--px-bg, transparent); }
+
+/* Content slides: an input layer down the left margin */
+.deck-theme-latent.px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background])::before,
+.deck-theme-latent .px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank], [data-own-background])::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  left: 14px;
+  width: 14px;
+  height: 460px;
+  pointer-events: none;
+  background: var(--lt-margin) 0 0 / 14px 460px no-repeat;
+}
+
+/* Headings: Space Grotesk, tight; italic words in orange */
+.deck-theme-latent .px-text :is(h1, h2, h3) { letter-spacing: -0.015em !important; line-height: 1.06; }
+.deck-theme-latent .px-text :is(h1, h2, h3) em { color: var(--lt-pos); font-style: normal; }
+
+/* Under content titles, six connected neurons, their activations rising */
+.deck-theme-latent.px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after,
+.deck-theme-latent .px-slide:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  content: "";
+  display: block;
+  width: 168px;
+  height: 18px;
+  margin-top: 0.16em;
+  background: var(--lt-rule) 0 0 / 168px 18px no-repeat;
+}
+.deck-theme-latent .px-text :is(h1, h2)[style*=center]:last-child::after { margin-inline: auto; }
+.deck-theme-latent .px-text :is(h1, h2)[style*=right]:last-child::after { margin-left: auto; }
+.deck-theme-latent.px-slide[data-own-background]:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after,
+.deck-theme-latent .px-slide[data-own-background]:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  background: currentColor;
+  -webkit-mask: var(--lt-rule-mask) 0 0 / 168px 18px no-repeat;
+  mask: var(--lt-rule-mask) 0 0 / 168px 18px no-repeat;
+}
+/* Presented, the row fires in from the left as the slide opens (opacity
+   and transform only) */
+.deck-theme-latent.reveal:not(.overview) .slides section.px-slide.present:not([data-layout=title], [data-layout=section-header], [data-layout=big-number], [data-layout=blank]) [data-placeholder=title] :is(h1, h2):last-child::after {
+  animation: latent-fire 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) 0.1s backwards;
+}
+@keyframes latent-fire {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes latent-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* The title slide: the network at the right, the words at the left, sized
+   to fit their boxes unshrunk (shrinking would move them off their line) */
+.deck-theme-latent.px-slide[data-layout=title]:not([data-own-background])::before,
+.deck-theme-latent .px-slide[data-layout=title]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--lt-dots) 0 0 / 960px 540px no-repeat, var(--lt-net) 0 0 / 960px 540px no-repeat, radial-gradient(48% 62% at 76% 50%, rgba(33, 145, 140, 0.13), transparent 70%);
+}
+/* Presented, the network at rest is the ::before and the pulses the
+   ::after, over it, in their own small compositing layer */
+.deck-theme-latent.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--lt-net) 0 0 / 960px 540px no-repeat, radial-gradient(48% 62% at 76% 50%, rgba(33, 145, 140, 0.13), transparent 70%); }
+.deck-theme-latent.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 544px;
+  top: 110px;
+  width: 352px;
+  height: 320px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--lt-pulses) 0 0 / 352px 320px no-repeat;
+  will-change: transform;
+}
+.deck-theme-latent.reveal:not(.overview) .slides section.px-slide:not(.present)[data-layout=title]:not([data-own-background])::after { content: none; }
+.deck-theme-latent.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2),
+.deck-theme-latent .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2) {
+  box-sizing: border-box;
+  max-width: 470px;
+  margin: 0 !important;
+  text-align: left !important;
+  font-size: 56px !important;
+  line-height: 1.02;
+}
+.deck-theme-latent.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2)::after,
+.deck-theme-latent .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] :is(h1, h2)::after {
+  content: "";
+  display: block;
+  width: 168px;
+  height: 18px;
+  margin: 0.22em 0 0 !important;
+  background: var(--lt-rule) 0 0 / 168px 18px no-repeat;
+}
+.deck-theme-latent.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] h4,
+.deck-theme-latent .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=title] h4 { text-align: left !important; }
+/* The subtitle, level with it: the layout's subtitle box starts 60px in
+   from the title's */
+.deck-theme-latent.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle],
+.deck-theme-latent .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] { margin-left: -60px; }
+.deck-theme-latent.px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li, h1, h2, h3, h4, h5, h6),
+.deck-theme-latent .px-slide[data-layout=title]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li, h1, h2, h3, h4, h5, h6) { max-width: 440px; margin-block: 0 !important; text-align: left !important; }
+.deck-theme-latent.px-slide[data-layout=title] [data-placeholder=subtitle] p:first-child,
+.deck-theme-latent .px-slide[data-layout=title] [data-placeholder=subtitle] p:first-child { line-height: 1.32; }
+/* The lines after the subtitle's first: who and when, in teal mono */
+.deck-theme-latent.px-slide[data-layout=title] [data-placeholder=subtitle] p + p,
+.deck-theme-latent .px-slide[data-layout=title] [data-placeholder=subtitle] p + p {
+  margin-top: 0.8em !important;
+  color: var(--lt-label) !important;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.56em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+/* Section slides: feature maps along the foot, under a teal glow */
+.deck-theme-latent.px-slide[data-layout=section-header]:not([data-own-background])::before,
+.deck-theme-latent .px-slide[data-layout=section-header]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--lt-maps) 0 382px / 960px 150px no-repeat, radial-gradient(70% 60% at 50% 32%, rgba(59, 82, 139, 0.22), transparent 72%);
+}
+.deck-theme-latent.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: radial-gradient(70% 60% at 50% 32%, rgba(59, 82, 139, 0.22), transparent 72%); }
+.deck-theme-latent.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 382px;
+  width: 960px;
+  height: 150px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--lt-maps) 0 0 / 960px 150px no-repeat;
+}
+.deck-theme-latent.reveal:not(.overview) .slides section.px-slide.present[data-layout=section-header]:not([data-own-background])::after { animation: latent-rise 0.8s cubic-bezier(0.2, 0.7, 0.3, 1) 0.05s backwards; }
+/* The layout's rule, in teal */
+.deck-theme-latent.px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"],
+.deck-theme-latent .px-slide[data-layout=section-header]:not([data-own-background]) [fill="#6366f1"] { fill: #21918c; }
+.deck-theme-latent.px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li),
+.deck-theme-latent .px-slide[data-layout=section-header]:not([data-own-background]) [data-placeholder=subtitle] :is(p, li) { color: #a9b4c0 !important; }
+
+/* Still for those who'd rather, on paper, and in reveal's overview: the
+   whole picture, in the ::before */
+.deck-theme-latent.reveal.overview .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--lt-dots) 0 0 / 960px 540px no-repeat, var(--lt-net) 0 0 / 960px 540px no-repeat, radial-gradient(48% 62% at 76% 50%, rgba(33, 145, 140, 0.13), transparent 70%); }
+.deck-theme-latent.reveal.overview .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--lt-maps) 0 382px / 960px 150px no-repeat, radial-gradient(70% 60% at 50% 32%, rgba(59, 82, 139, 0.22), transparent 72%); }
+.deck-theme-latent.reveal.overview .slides section.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background])::after { content: none; }
+/* (reveal.js hides slides' ::before in its overview, with !important) */
+.deck-theme-latent.reveal.overview .slides section.px-slide:not([data-own-background])::before { display: block !important; }
+@media print, (prefers-reduced-motion: reduce) {
+  .deck-theme-latent.reveal .slides section.px-slide[data-layout=title]:not([data-own-background])::before { background: var(--lt-dots) 0 0 / 960px 540px no-repeat, var(--lt-net) 0 0 / 960px 540px no-repeat, radial-gradient(48% 62% at 76% 50%, rgba(33, 145, 140, 0.13), transparent 70%); }
+  .deck-theme-latent.reveal .slides section.px-slide[data-layout=section-header]:not([data-own-background])::before { background: var(--lt-maps) 0 382px / 960px 150px no-repeat, radial-gradient(70% 60% at 50% 32%, rgba(59, 82, 139, 0.22), transparent 72%); }
+  .deck-theme-latent.reveal .slides section.px-slide:is([data-layout=title], [data-layout=section-header]):not([data-own-background])::after { content: none; }
+  .deck-theme-latent.reveal .slides section.px-slide [data-placeholder=title] :is(h1, h2)::after { animation: none !important; }
+}
+
+/* Subtitles: muted */
+.deck-theme-latent [data-placeholder=subtitle] :is(p, li) { color: var(--lt-muted) !important; }
+
+/* Body text: room between lines, bold words in white */
+.deck-theme-latent .px-text :is(p, li) { line-height: 1.42; }
+.deck-theme-latent .px-text strong { color: var(--lt-ink); font-weight: 600; }
+
+/* A Heading 4: a teal mono label after two nodes and an edge */
+.deck-theme-latent .px-text h4 {
+  margin: 0 0 0.4em !important;
+  color: var(--lt-label) !important;
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-size: 0.5em;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  line-height: 1.35;
+  text-transform: uppercase !important;
+}
+.deck-theme-latent .px-text h4::before {
+  content: "";
+  display: inline-block;
+  width: 2.2em;
+  height: 1em;
+  margin-right: 0.6em;
+  vertical-align: -0.16em;
+  background: var(--lt-edge) 0 50% / contain no-repeat;
+}
+
+/* A Heading 6: an orange label, a positive weight */
+.deck-theme-latent .px-text h6 {
+  margin: 0.1em 0 0.4em !important;
+  color: var(--lt-pos) !important;
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-size: 0.5em;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  line-height: 1.35;
+  text-transform: uppercase !important;
+}
+.deck-theme-latent .px-text h6::before {
+  content: "";
+  display: inline-block;
+  width: 2.2em;
+  height: 1em;
+  margin-right: 0.6em;
+  vertical-align: -0.16em;
+  background: var(--lt-edge-pos) 0 50% / contain no-repeat;
+}
+.deck-theme-latent.px-slide[data-own-background] .px-text :is(h4, h6)::before,
+.deck-theme-latent .px-slide[data-own-background] .px-text :is(h4, h6)::before { content: none; }
+
+/* Bullets: neurons, each filled to an activation level in its viridis
+   color */
+.deck-theme-latent .px-text :is(ul, ol) { display: block; }
+.deck-theme-latent .px-text ul { list-style: none; padding-left: 1.25em; }
+.deck-theme-latent .px-text :is(ul, ol) > li { position: relative; --lt-a: 82%; --lt-v: #6ece58; }
+.deck-theme-latent .px-text :is(ul, ol) > li + li { margin-top: 0.4em; }
+.deck-theme-latent .px-text :is(ul, ol) > li:nth-child(4n+2) { --lt-a: 55%; --lt-v: #1f9e89; }
+.deck-theme-latent .px-text :is(ul, ol) > li:nth-child(4n+3) { --lt-a: 100%; --lt-v: #fde725; }
+.deck-theme-latent .px-text :is(ul, ol) > li:nth-child(4n+4) { --lt-a: 34%; --lt-v: #3e6ea0; }
+.deck-theme-latent .px-text ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.15em;
+  top: 0.38em;
+  box-sizing: border-box;
+  width: 0.62em;
+  height: 0.62em;
+  border: 0.09em solid var(--lt-text);
+  border-radius: 50%;
+  background: linear-gradient(to top, var(--lt-v) var(--lt-a), transparent var(--lt-a));
+}
+.deck-theme-latent .px-text ul ul > li::before { width: 0.48em; height: 0.48em; top: 0.45em; left: -1.05em; }
+.deck-theme-latent .px-text ul ul ul > li::before { background: none; }
+.deck-theme-latent.px-slide[data-own-background] .px-text ul > li::before,
+.deck-theme-latent .px-slide[data-own-background] .px-text ul > li::before { border-color: currentColor; background: linear-gradient(to top, currentColor var(--lt-a), transparent var(--lt-a)); }
+
+/* Numbered lists: layer indices in chips, L1, L2… */
+.deck-theme-latent .px-text ol { list-style: none; padding-left: 2.3em; }
+.deck-theme-latent .px-text ol > li { list-style: none; }
+.deck-theme-latent .px-text ol > li::before {
+  content: "L" counter(list-item);
+  position: absolute;
+  left: -3.8em;
+  top: 0.32em;
+  box-sizing: border-box;
+  min-width: 3.4em;
+  padding: 0.12em 0.5em 0.1em 0.55em;
+  border: 1px solid var(--lt-line);
+  border-left: 0.3em solid var(--lt-v);
+  border-radius: 0.3em;
+  background: var(--lt-panel);
+  color: var(--lt-ink);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6em;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+}
+.deck-theme-latent.px-slide[data-own-background] .px-text ol > li::before,
+.deck-theme-latent .px-slide[data-own-background] .px-text ol > li::before { border-color: currentColor; color: inherit; }
+
+/* Links and citation numbers: blue */
+.deck-theme-latent .px-text a { color: var(--lt-link) !important; text-decoration-thickness: 0.05em; text-underline-offset: 0.16em; }
+.deck-theme-latent .px-text sup[data-cite] { color: var(--lt-link) !important; }
+
+/* The Comparison layout: the left side orange, the right blue, as a
+   weight's sign (its boxes and headings come in the app's own indigo and
+   pink) */
+.deck-theme-latent.px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(99,102,241,0.1)"],
+.deck-theme-latent .px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(99,102,241,0.1)"] { fill: rgba(242, 142, 43, 0.06); }
+.deck-theme-latent.px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#6366f1"],
+.deck-theme-latent .px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#6366f1"] { stroke: #f28e2b; }
+.deck-theme-latent.px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(236,72,153,0.1)"],
+.deck-theme-latent .px-slide[data-layout=comparison]:not([data-own-background]) [fill="rgba(236,72,153,0.1)"] { fill: rgba(78, 121, 167, 0.1); }
+.deck-theme-latent.px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#ec4899"],
+.deck-theme-latent .px-slide[data-layout=comparison]:not([data-own-background]) [stroke="#ec4899"] { stroke: #4e79a7; }
+.deck-theme-latent.px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#6366f1"], [style*="99, 102, 241"]),
+.deck-theme-latent .px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#6366f1"], [style*="99, 102, 241"]) { color: #f28e2b !important; }
+.deck-theme-latent.px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]),
+.deck-theme-latent .px-slide[data-layout=comparison]:not([data-own-background]) .px-text h3:is([style*="#ec4899"], [style*="236, 72, 153"]) { color: #79b0e6 !important; }
+
+/* Shapes' labels, and an equation's, in the text face */
+.deck-theme-latent.px-slide text:is([style*="font-family:inherit"], [style*="font-family: inherit"]),
+.deck-theme-latent .px-slide text:is([style*="font-family:inherit"], [style*="font-family: inherit"]) { font-family: 'IBM Plex Sans', sans-serif !important; }
+.deck-theme-latent.px-slide .pxeq,
+.deck-theme-latent .px-slide .pxeq { font-family: 'IBM Plex Sans', sans-serif !important; }
+
+/* Inline code: a tensor's name on a dark chip, in teal */
+.deck-theme-latent .px-text :not(pre) > code {
+  padding: 0.05em 0.34em 0.08em;
+  border: 1px solid var(--lt-line);
+  border-radius: 4px;
+  background: var(--lt-panel) !important;
+  color: var(--lt-teal);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.8em;
+}
+.deck-theme-latent.px-slide[data-own-background] .px-text :not(pre) > code,
+.deck-theme-latent .px-slide[data-own-background] .px-text :not(pre) > code { background: transparent !important; color: var(--px-text); border-color: var(--px-text); }
+
+/* Quotes: under a row of attention weights; bold first words are its
+   label */
+.deck-theme-latent .px-text blockquote {
+  position: relative;
+  margin: 0.5em 0 0.6em !important;
+  padding: 1.05em 1em 0.75em !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: var(--lt-panel) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  color: var(--lt-ink);
+  font-style: normal;
+}
+.deck-theme-latent .px-text blockquote::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  border-radius: 6px 6px 0 0;
+  background: var(--lt-attn) 0 0 / auto 10px repeat-x;
+}
+.deck-theme-latent .px-text blockquote :is(p, li) { color: var(--lt-ink) !important; font-size: 1.04em; line-height: 1.38; }
+.deck-theme-latent .px-text blockquote > p:first-child > strong:first-child {
+  display: block;
+  margin-bottom: 0.35em;
+  color: var(--lt-label);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.56em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.deck-theme-latent .px-text blockquote > :last-child { margin-bottom: 0 !important; }
+.deck-theme-latent.px-slide[data-own-background] .px-text blockquote,
+.deck-theme-latent .px-slide[data-own-background] .px-text blockquote { background: transparent !important; outline: 1px solid var(--px-text); }
+.deck-theme-latent.px-slide[data-own-background] .px-text blockquote::before,
+.deck-theme-latent .px-slide[data-own-background] .px-text blockquote::before { content: none; }
+
+/* Code: a darker slab under a teal rule, in the theme's inks whichever
+   code theme the deck uses */
+.deck-theme-latent :is(pre, pre.hljs) {
+  background: #090c11 !important;
+  color: #c9d3dd;
+  border: 1px solid #1f2733;
+  border-top: 2px solid #21918c;
+  border-radius: 0 0 6px 6px !important;
+  box-shadow: none !important;
+}
+.deck-theme-latent :is(pre.hljs, pre code, pre) { font-family: 'JetBrains Mono', monospace !important; font-variant-ligatures: none; }
+.deck-theme-latent pre > code.hljs { background: transparent !important; padding: 0 !important; color: inherit; }
+.deck-theme-latent .px-text pre { padding: 0.6em 0.8em !important; font-size: 0.56em; line-height: 1.55; }
+.deck-theme-latent pre [class*=hljs-] { color: #c9d3dd; font-style: normal; font-weight: 400; }
+.deck-theme-latent pre :is(.hljs-comment, .hljs-quote) { color: #6b7785; font-style: italic; }
+.deck-theme-latent pre :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-built_in, .hljs-type) { color: #f28e2b; }
+.deck-theme-latent pre :is(.hljs-string, .hljs-regexp, .hljs-addition) { color: #5ec962; }
+.deck-theme-latent pre :is(.hljs-number, .hljs-symbol, .hljs-bullet) { color: #fde725; }
+.deck-theme-latent pre :is(.hljs-title, .hljs-section, .hljs-title.class_, .hljs-title.function_) { color: #79b0e6; font-weight: 500; }
+.deck-theme-latent pre :is(.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-property, .hljs-params) { color: #9fd8cf; }
+.deck-theme-latent pre :is(.hljs-meta, .hljs-deletion) { color: #8d99a6; }
+
+/* Tables: mono teal headers over a viridis rule, rows ruled faintly,
+   numbers in tabular figures */
+.deck-theme-latent table { border: 0 !important; border-collapse: collapse; background: transparent; }
+.deck-theme-latent table :is(td, th) {
+  border: 0 !important;
+  border-bottom: 1px solid var(--lt-line) !important;
+  background: transparent !important;
+  color: var(--lt-text) !important;
+  font-family: 'IBM Plex Sans', sans-serif;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.deck-theme-latent table tr:first-child :is(td, th) {
+  border-bottom: 0 !important;
+  background: linear-gradient(90deg, #3b528b, #21918c, #5ec962) 0 100% / 100% 2px no-repeat !important;
+  color: var(--lt-label) !important;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.74em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.deck-theme-latent table tr:not(:first-child) :is(td, th):first-child { color: var(--lt-ink) !important; font-weight: 600; }
+.deck-theme-latent.px-slide[data-own-background] table :is(td, th),
+.deck-theme-latent .px-slide[data-own-background] table :is(td, th) { background: transparent !important; color: var(--px-text) !important; border-color: var(--px-text) !important; }
+
+/* The Big Number: on an activation grid, brightest at its middle; its
+   unit (inline code or italic words in it) in teal mono */
+.deck-theme-latent.px-slide[data-layout=big-number]:not([data-own-background])::before,
+.deck-theme-latent .px-slide[data-layout=big-number]:not([data-own-background])::before {
+  content: "";
+  position: absolute;
+  left: 150px;
+  top: 74px;
+  width: 660px;
+  height: 210px;
+  pointer-events: none;
+  background: var(--lt-grid) 0 0 / 660px 210px no-repeat;
+}
+.deck-theme-latent.px-slide[data-layout=big-number] [data-placeholder=title] h1,
+.deck-theme-latent .px-slide[data-layout=big-number] [data-placeholder=title] h1 {
+  color: var(--lt-ink) !important;
+  font-weight: 600;
+  letter-spacing: -0.03em !important;
+  line-height: 1.02;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 28px rgba(13, 17, 23, 0.95), 0 0 8px rgba(13, 17, 23, 0.8);
+}
+.deck-theme-latent.px-slide[data-layout=big-number] [data-placeholder=title] h1 :is(code, em),
+.deck-theme-latent .px-slide[data-layout=big-number] [data-placeholder=title] h1 :is(code, em) {
+  margin-left: 0.12em;
+  padding: 0 !important;
+  border: 0;
+  background: none !important;
+  color: var(--lt-yellow);
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-size: 0.28em;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* The footer counts epochs (epoch 3); with its sections in sequence, it's
+   a training bar: those done green, the current one yellow, those to come
+   open. (The class and the slide both named, to outweigh the presented
+   deck's footer rules.) */
+.deck-theme-latent.px-slide .px-footer,
+.deck-theme-latent .px-slide .px-footer { padding-inline: 36px 22px !important; color: var(--lt-muted) !important; }
+.deck-theme-latent.px-slide .px-footer :is(.px-footer-label, .px-footer-page, .px-footer-section, .px-footer-time),
+.deck-theme-latent .px-slide .px-footer :is(.px-footer-label, .px-footer-page, .px-footer-section, .px-footer-time) {
+  color: var(--lt-muted) !important;
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.deck-theme-latent.px-slide .px-footer .px-footer-page,
+.deck-theme-latent .px-slide .px-footer .px-footer-page { color: var(--lt-ink) !important; }
+.deck-theme-latent.px-slide .px-footer .px-footer-page:not(:empty)::before,
+.deck-theme-latent .px-slide .px-footer .px-footer-page:not(:empty)::before { content: "epoch "; color: var(--lt-teal); }
+.deck-theme-latent.px-slide .px-footer .px-footer-sections,
+.deck-theme-latent .px-slide .px-footer .px-footer-sections { justify-content: flex-start !important; gap: 16px !important; }
+.deck-theme-latent.px-slide .px-footer .px-footer-section,
+.deck-theme-latent .px-slide .px-footer .px-footer-section { display: inline-flex; align-items: center; gap: 7px; opacity: 1; }
+.deck-theme-latent.px-slide .px-footer .px-footer-section::before,
+.deck-theme-latent .px-slide .px-footer .px-footer-section::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 22px;
+  height: 6px;
+  border: 1.2px solid currentColor;
+  border-radius: 1.5px;
+}
+.deck-theme-latent.px-slide .px-footer .px-footer-section[data-state=past],
+.deck-theme-latent .px-slide .px-footer .px-footer-section[data-state=past] { color: var(--lt-text) !important; }
+.deck-theme-latent.px-slide .px-footer .px-footer-section[data-state=past]::before,
+.deck-theme-latent .px-slide .px-footer .px-footer-section[data-state=past]::before { border-color: #35b779; background: #35b779; }
+.deck-theme-latent.px-slide .px-footer .px-footer-section[data-state=current],
+.deck-theme-latent .px-slide .px-footer .px-footer-section[data-state=current] { color: var(--lt-yellow) !important; font-weight: 600 !important; }
+.deck-theme-latent.px-slide .px-footer .px-footer-section[data-state=current]::before,
+.deck-theme-latent .px-slide .px-footer .px-footer-section[data-state=current]::before { border-color: #fde725; background: linear-gradient(90deg, #fde725 60%, transparent 60%); }
+
+/* The theme's picture in the Themes panel (components/ThemeGallery.jsx):
+   the row of neurons under the title */
+.deck-theme-latent .theme-swatch-title::after {
+  content: "";
+  display: block;
+  width: 84px;
+  height: 9px;
+  margin: 4px auto 0;
+  background: var(--lt-rule) 0 0 / 84px 9px no-repeat;
+}
+`;
+
 // client/src/utils/themeCss.js
-var SHEETS = { bauhaus: bauhaus_default, pixel: pixel_default, mission: mission_default, turin: turin_default, gutter: gutter_default, lemma: lemma_default, beamline: beamline_default, kourou: kourou_default, ledger: ledger_default, preprint: preprint_default, transit: transit_default, trace: trace_default, prompt: prompt_default, zenith: zenith_default, quincunx: quincunx_default, partition: partition_default, holdout: holdout_default, separatrix: separatrix_default, runlevel: runlevel_default, fanout: fanout_default, cell: cell_default, graticule: graticule_default, eigenstate: eigenstate_default, mise: mise_default, valence: valence_default, quadrille: quadrille_default, inspiral: inspiral_default, parti: parti_default, downforce: downforce_default, parallax: parallax_default, "parallax-dark": parallax_dark_default, fabrica: fabrica_default, manifest: manifest_default, regolith: regolith_default, equilibrium: equilibrium_default, overtone: overtone_default, sheaf: sheaf_default, cycloid: cycloid_default, blockfall: blockfall_default, veduta: veduta_default, aporia: aporia_default, stretto: stretto_default };
+var SHEETS = { bauhaus: bauhaus_default, pixel: pixel_default, mission: mission_default, turin: turin_default, gutter: gutter_default, lemma: lemma_default, beamline: beamline_default, kourou: kourou_default, ledger: ledger_default, preprint: preprint_default, transit: transit_default, trace: trace_default, prompt: prompt_default, zenith: zenith_default, quincunx: quincunx_default, partition: partition_default, holdout: holdout_default, separatrix: separatrix_default, runlevel: runlevel_default, fanout: fanout_default, cell: cell_default, graticule: graticule_default, eigenstate: eigenstate_default, mise: mise_default, valence: valence_default, quadrille: quadrille_default, inspiral: inspiral_default, parti: parti_default, downforce: downforce_default, parallax: parallax_default, "parallax-dark": parallax_dark_default, fabrica: fabrica_default, manifest: manifest_default, regolith: regolith_default, equilibrium: equilibrium_default, overtone: overtone_default, sheaf: sheaf_default, cycloid: cycloid_default, blockfall: blockfall_default, veduta: veduta_default, aporia: aporia_default, stretto: stretto_default, datum: datum_default, latent: latent_default };
 function deckThemeClass(themeId) {
   return /^[\w-]+$/.test(themeId || "") ? `deck-theme-${themeId}` : "";
 }
@@ -52687,6 +57299,10 @@ function generateRevealHTML(presentation, opts = {}) {
         const fxId = String(el.id || "").replace(/[^A-Za-z0-9_-]/g, "");
         return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2} data-fx="${fxId}" data-fx-dim="${el.dimPast ? 1 : 0}" style="${style.replace("overflow:hidden;", "overflow:visible;")}">${opticsSvg(el, { deck: fxId })}</div>`;
       }
+      if (el.type === "neuralnet") {
+        const nn = neuralNetDeckHtml(el);
+        return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2}${nn.attrs} style="${style.replace("overflow:hidden;", "overflow:visible;")}">${nn.svg}</div>`;
+      }
       if (el.type === "geometry") {
         const gm = geometryDeckHtml(el);
         return `<div${dataId2}${fragClass2}${fragIdx2}${enterAttrs2}${actionAttrs2}${gm.attrs} style="${style.replace("overflow:hidden;", "overflow:visible;")}">${gm.svg}</div>`;
@@ -53015,7 +57631,7 @@ function generateRevealHTML(presentation, opts = {}) {
     const perSlideSpeed = slide.transitionSpeed ? ` data-transition-speed="${sanitizeAttr(slide.transitionSpeed)}"` : "";
     const scrollAttr = axis === "x" ? ` data-scroll-width="${canvasW}"` : axis === "y" ? ` data-scroll-height="${canvasH}"` : "";
     const canvasBg = scrolling ? canvasBackgroundStyle(slide.background, absoluteSrc) : "";
-    const bodyHtml = (scrolling ? scrollingSlideBody({ slideW, slideH, canvasW, canvasH, axis, elementsHtml, pinnedHtml, background: canvasBg }) : elementsHtml) + stepMarkers(slide) + graphStepMarkers(slide) + equationStepMarkers(slide) + feynmanStepMarkers(slide) + circuitStepMarkers(slide) + logicStepMarkers(slide) + freebodyStepMarkers(slide) + vennStepMarkers(slide) + timingStepMarkers(slide) + ganttStepMarkers(slide) + chartStepMarkers(slide) + musicStepMarkers(slide) + viewerStepMarkers(slide) + opticsStepMarkers(slide) + geometryStepMarkers(slide) + periodicStepMarkers(slide) + harmonicsStepMarkers(slide) + htmlEmbedStepMarkers(slide) + pollStepMarkers(slide, pollMode);
+    const bodyHtml = (scrolling ? scrollingSlideBody({ slideW, slideH, canvasW, canvasH, axis, elementsHtml, pinnedHtml, background: canvasBg }) : elementsHtml) + stepMarkers(slide) + graphStepMarkers(slide) + equationStepMarkers(slide) + feynmanStepMarkers(slide) + circuitStepMarkers(slide) + logicStepMarkers(slide) + freebodyStepMarkers(slide) + vennStepMarkers(slide) + timingStepMarkers(slide) + ganttStepMarkers(slide) + chartStepMarkers(slide) + musicStepMarkers(slide) + viewerStepMarkers(slide) + opticsStepMarkers(slide) + neuralNetStepMarkers(slide) + geometryStepMarkers(slide) + periodicStepMarkers(slide) + harmonicsStepMarkers(slide) + htmlEmbedStepMarkers(slide) + pollStepMarkers(slide, pollMode);
     slideSectionHtmlByIndex.set(slideIndex, `    <section data-slide-id="${escapeHtml(String(slide.id || slideIndex))}"${slideIdAttr(slide)}${canvasBg ? "" : bgAttrs}${autoAnimateAttr}${autoAnimateDurAttr}${autoAnimateEasingAttr}${perSlideTransition}${customTransAttr}${perSlideSpeed}${scrollAttr} style="padding:0;width:${slideW}px;height:${slideH}px;overflow:hidden;font-size:42px;--r-heading-color:${palette.heading};--r-link-color:${palette.link};${cssText(paletteVars(palette))}" class="${SLIDE_CLASS}"${slideLayoutAttr(slide)}${ownBackgroundAttr(palette)}>
 ${bodyHtml}
 ${footerHtml}
@@ -53391,7 +58007,7 @@ ${ADDRESS_GUARD_SCRIPT}${svgLabelsScript(slidesHtml)}
       });
       document.addEventListener('keydown', function(e) { if (e.key === 'Escape') dismissAll(); });
     })();
-${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ""}${scrollingDeck ? SCROLLING_SCRIPT : ""}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ""}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ""}${hasEquations(presentation) ? equationDeckScript() : ""}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasChart(presentation) || hasMusic(presentation) || hasOptics(presentation) ? diagramDeckScript() : ""}${hasMusic(presentation) ? musicDeckScript() : ""}${hasViewers(presentation) ? viewerDeckScript() : ""}${hasPeriodic(presentation) ? periodicDeckScript() : ""}${hasGeometry(presentation) ? geometryDeckScript() : ""}${hasHarmonics(presentation) ? harmonicsDeckScript() : ""}${pollDeckScript(presentation, opts.live, pollMode === "presenter" ? pollGraphs(presentation) : [], words)}${(presentation.slides || []).some((s) => (s.elements || []).some((el) => el.type === "graph" || el.type === "model" || el.type === "molecule")) ? EMBED_SCALE_SCRIPT : ""}
+${CLICK_ACTION_SCRIPT}${hasShrinkText(presentation) ? SHRINK_FIT_SCRIPT : ""}${scrollingDeck ? SCROLLING_SCRIPT : ""}${hasGraphs(presentation) ? GRAPH_DECK_SCRIPT : ""}${hasHtmlEmbeds(presentation) ? EMBED_KEYS_SCRIPT + HTML_EMBED_DECK_SCRIPT : ""}${hasEquations(presentation) ? equationDeckScript() : ""}${hasFeynman(presentation) || hasCircuits(presentation) || hasLogic(presentation) || hasFreebody(presentation) || hasVenn(presentation) || hasTiming(presentation) || hasGantt(presentation) || hasChart(presentation) || hasMusic(presentation) || hasOptics(presentation) ? diagramDeckScript() : ""}${hasMusic(presentation) ? musicDeckScript() : ""}${hasViewers(presentation) ? viewerDeckScript() : ""}${hasPeriodic(presentation) ? periodicDeckScript() : ""}${hasNeuralNet(presentation) ? neuralNetDeckScript() : ""}${hasGeometry(presentation) ? geometryDeckScript() : ""}${hasHarmonics(presentation) ? harmonicsDeckScript() : ""}${pollDeckScript(presentation, opts.live, pollMode === "presenter" ? pollGraphs(presentation) : [], words)}${(presentation.slides || []).some((s) => (s.elements || []).some((el) => el.type === "graph" || el.type === "model" || el.type === "molecule")) ? EMBED_SCALE_SCRIPT : ""}
 
 ${(() => {
     const overviewLayout = presentation.overviewLayout || "linear";
@@ -53964,6 +58580,8 @@ var TEXT_FIELDS = {
   // regions.label is an option (none, roman, name), not text; members are
   // lists the diagram parses, and facts are equations
   venn: [eachOf("sets", "label", "label"), at(["universe", "label"], "label"), byKey("captions", "plain")],
+  // A network's layer labels live in its spec; its title names it in the trail and card
+  neuralnet: [at("title", "plain")],
   raydiagram: [eachOf("parts", "label", "label"), eachOf("sources", "label", "label"), at(["image", "label"], "label"), byKey("captions", "plain")],
   imageviewer: [at("alt", "plain"), at("alt2", "plain"), at("label", "plain"), at("label2", "plain"), eachOf("views", "caption", "plain")],
   // Their words live in their sources' syntax (series names, task names,
@@ -55328,6 +59946,7 @@ var KINDS = {
   music: ["score", "scores"],
   imageviewer: ["image viewer", "image viewers"],
   raydiagram: ["ray diagram", "ray diagrams"],
+  neuralnet: ["neural network diagram", "neural network diagrams"],
   geometry: ["geometry construction", "geometry constructions"],
   periodic: ["periodic table", "periodic tables"],
   poll: ["poll", "polls"],

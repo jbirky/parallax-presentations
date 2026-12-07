@@ -79,6 +79,7 @@
     "music": "Muzieknotatie",
     "imageviewer": "Afbeeldingsviewer",
     "raydiagram": "Stralengang",
+    "neuralnet": "Neuraal netwerk",
     "geometry": "Meetkundige constructie",
     "molecule": "Molecuul",
     "periodic": "Periodiek systeem",
@@ -263,6 +264,10 @@
   "ray": {
     "edit": "Stralengang bewerken…",
     "hint": "Het canvas toont elke straal. Dubbelklik om hem te bewerken."
+  },
+  "neuralnet": {
+    "edit": "Neuraal netwerk bewerken…",
+    "hint": "Het canvas toont het netwerk in rust. Dubbelklik om het te bewerken."
   },
   "geometry": {
     "edit": "Meetkunde bewerken…",

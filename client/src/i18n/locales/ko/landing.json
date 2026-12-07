@@ -90,17 +90,7 @@
     "label": "비교",
     "title": "익숙한 편집기, 본격적인 도구",
     "intro": "PowerPoint처럼 쉽게 쓰면서, 연구자와 개발자가 보통 직접 코딩해야 하는 기능을 갖췄습니다.",
-    "feature": "기능",
-    "tools": [
-      "Parallax",
-      "PowerPoint, Google Slides",
-      "Canva",
-      "Gamma",
-      "LaTeX Beamer",
-      "reveal.js"
-    ],
-    "all": "기능 {count}개 모두 비교",
-    "fewer": "간단히 보기",
+    "tools": ["Parallax","PowerPoint","Google Slides","Keynote","Canva","Gamma","Beautiful.ai","Prezi","Pitch","Slides.com","LaTeX Beamer","reveal.js"],
     "formatsIntro": "다른 소프트웨어에서 옮겨 오시나요? Parallax는 다양한 형식을 가져오고 내보낼 수 있습니다:",
     "imports": "가져오기",
     "exports": "내보내기",
@@ -122,136 +112,73 @@
     "rows": {
       "visual": {
         "name": "시각적 편집기",
-        "more": [
-          "",
-          "",
-          "",
-          "자동으로 배치되는 카드 위에서",
-          "소스를 직접 작성",
-          "소스를 직접 작성"
-        ]
+        "more": ["","","","","","자동으로 배치되는 카드 위에서","스스로 레이아웃을 잡는 스마트 슬라이드","확대·축소되는 캔버스 위에서","","reveal.js 기반 시각적 편집기","소스를 직접 작성","소스를 직접 작성"]
       },
       "collab": {
         "name": "공동 편집",
-        "more": [
-          "실시간",
-          "실시간",
-          "실시간",
-          "실시간",
-          "Overleaf를 통해",
-          ""
-        ]
+        "more": ["실시간","실시간","실시간","실시간, iCloud를 통해","실시간","실시간","팀 공유 작업 공간","실시간","실시간","팀 요금제에서 프레젠테이션 공유 편집","Overleaf를 통해",""]
       },
       "ai": {
         "name": "AI 협업",
-        "more": [
-          "Claude, ChatGPT 등 MCP 앱이 함께 실시간으로 슬라이드를 만들고 편집",
-          "PowerPoint의 Copilot, Slides의 Gemini",
-          "앱 안의 Canva AI와 Magic Studio",
-          "프롬프트로 프레젠테이션을 작성하고 다시 디자인",
-          "AI가 LaTeX 소스를 작성할 수 있음",
-          "AI가 코드를 작성할 수 있음"
-        ]
+        "more": ["Claude, ChatGPT 등 MCP 앱이 함께 실시간으로 슬라이드를 만들고 편집","Copilot","Gemini","Apple Intelligence 글쓰기 도구, 프레젠테이션 제작은 불가","앱 내 Canva AI와 Magic Studio","프롬프트로 프레젠테이션 작성 및 재디자인","DesignerBot이 프롬프트로 초안 작성","Prezi AI가 프롬프트로 초안 작성","프롬프트로 프레젠테이션 생성","AI 기능 없음","AI가 LaTeX 소스를 작성 가능","AI가 코드를 작성 가능"]
       },
       "byo": {
         "name": "원하는 AI 모델 사용",
-        "more": [
-          "모든 MCP 앱: Claude, ChatGPT 또는 직접 만든 에이전트",
-          "Copilot 또는 Gemini만",
-          "Canva 자체 AI만",
-          "Gamma 자체 AI만",
-          "어떤 AI든 LaTeX 소스를 작성할 수 있음",
-          "어떤 AI든 코드를 작성할 수 있음"
-        ]
+        "more": ["모든 MCP 앱: Claude, ChatGPT 또는 자체 에이전트","Copilot만","Gemini만","Apple 모델만","Canva 자체 AI만","Gamma 자체 AI만","Beautiful.ai 자체 AI만","Prezi 자체 AI만","Pitch 자체 AI만","","어떤 AI든 LaTeX 소스를 작성 가능","어떤 AI든 코드를 작성 가능"]
       },
       "latex": {
         "name": "LaTeX 수식",
-        "more": [
-          "",
-          "PowerPoint 수식 편집기에서",
-          "추가 앱을 통해",
-          "KaTeX 수식 블록에서",
-          "",
-          "수식 플러그인 사용"
-        ]
+        "more": ["","LaTeX를 지원하는 수식 편집기에서","부가 기능을 통해","LaTeX 및 MathML 수식 기본 제공","부가 앱을 통해","KaTeX 수식 블록에서","","","","수식 블록 기본 제공","","수식 플러그인으로"]
       },
       "cite": {
         "name": "BibTeX 인용",
-        "more": [
-          "BibTeX 또는 Zotero에서",
-          "",
-          "",
-          "",
-          "",
-          "기본 제공 안 함"
-        ]
+        "more": ["BibTeX 또는 Zotero에서","","","","","","","","","","","기본 제공 안 함"]
       },
       "data": {
         "name": "실시간 데이터 차트",
-        "more": [
-          "일정에 따라 자동",
-          "연결된 스프레드시트에서",
-          "Google Sheets에서 수동으로 가져오기",
-          "Google Sheets에서 수동으로 동기화",
-          "컴파일할 때 고정",
-          "직접 코딩하면 가능"
-        ]
+        "more": ["예약 갱신","연결된 Excel 통합 문서에서","연결된 Google Sheets에서, 수동 새로 고침","차트에 직접 입력","Google Sheets에서 수동 가져오기","Google Sheets에서 수동 동기화","스프레드시트에서 가져오기","Infogram 차트를 통해","Google Sheets 등 연결된 소스에서 동기화","직접 입력하거나 붙여 넣기","컴파일 시 고정","직접 코딩하면 가능"]
       },
       "interactive": {
         "name": "인터랙티브 그래프와 다이어그램",
-        "more": [
-          "기본 제공",
-          "",
-          "",
-          "",
-          "",
-          "직접 코딩하면 가능"
-        ]
+        "more": ["기본 제공","","","","","","","","","개발자 모드에서 직접 코딩하면 가능","","직접 코딩하면 가능"]
       },
       "embed": {
         "name": "HTML 또는 JavaScript 삽입",
-        "more": [
-          "",
-          "",
-          "지원되는 사이트의 콘텐츠만 삽입, 직접 작성한 코드는 불가",
-          "웹 페이지만 삽입, 직접 작성한 코드는 불가",
-          "",
-          ""
-        ]
+        "more": ["","","","","지원되는 사이트의 임베드, 자체 코드는 불가","웹 페이지 임베드, 자체 코드는 불가","지원되는 사이트의 임베드","지원되는 사이트의 임베드","지원되는 사이트의 임베드","iframe, 개발자 모드에서 자체 HTML","",""]
       },
       "translate": {
         "name": "다국어 번역",
-        "more": [
-          "하나의 프레젠테이션을 여러 언어로, 시청자가 언어 선택",
-          "PowerPoint는 선택한 텍스트를 번역, Google Slides는 미지원",
-          "디자인을 한 번에 한 언어씩 번역",
-          "AI로 한 번에 한 언어씩 번역",
-          "언어마다 소스 파일을 직접 관리",
-          "기본 제공 안 됨"
-        ]
+        "more": ["하나의 프레젠테이션을 여러 언어로, 시청자가 언어 선택","선택한 텍스트 번역","기본 제공 안 함","선택한 텍스트 번역, 최신 macOS에서","디자인을 한 번에 한 언어씩 번역","AI로 한 번에 한 언어씩 번역","","","","","언어별 소스 파일을 직접 관리","기본 제공 안 함"]
       },
       "git": {
         "name": "Git 기록",
-        "more": [
-          "GitHub 완전 연동, 변경 추적, 게시",
-          "",
-          "",
-          "",
-          "Git, 수동으로",
-          "Git, 수동으로"
-        ]
+        "more": ["GitHub 완전 연동, 변경 추적 및 게시","","","","","","","","","","Git, 수동으로","Git, 수동으로"]
       },
       "open": {
         "name": "오픈 소스, 자체 서버에서 실행",
-        "more": [
-          "",
-          "",
-          "",
-          "",
-          "",
-          ""
-        ]
+        "more": ["","","","","","","","","","오픈 소스 reveal.js 기반, 호스팅 서비스는 비공개","",""]
+      },
+      "plugins": {
+        "name": "사용자 정의 플러그인",
+        "more": ["GitHub의 커뮤니티 플러그인으로 요소 유형 추가","Office 추가 기능","Workspace 부가 기능과 Apps Script","","Canva Apps SDK로 만든 앱","","","","연동 기능은 있지만 플러그인 API 없음","개발자 모드의 사용자 정의 CSS와 JavaScript, 플러그인은 아님","LaTeX 패키지","자체 플러그인 API"]
+      },
+      "platforms": {
+        "name": "Mac, Windows, Linux에서 실행",
+        "more": ["브라우저, 그리고 세 운영체제용 데스크톱 앱","Mac 및 Windows 앱, Linux는 웹에서만","브라우저에서, 모든 시스템","Mac, iPad, iPhone, 그 외에는 웹의 iCloud를 통해서만","브라우저, Mac 및 Windows용 데스크톱 앱","브라우저","브라우저","브라우저, Mac 및 Windows용 데스크톱 앱","브라우저, Mac 및 Windows용 데스크톱 앱","브라우저","모든 TeX 설치 환경","모든 브라우저"]
+      },
+      "offline": {
+        "name": "오프라인 사용",
+        "more": ["데스크톱 앱이 프레젠테이션 사본을 보관해 오프라인에서도 발표하고 편집할 수 있으며, 다시 온라인이 되면 변경 사항을 동기화합니다. 오프라인 HTML 내보내기","데스크톱 앱","Chrome에서 오프라인 모드를 켠 경우","","제한적: 오프라인 전환 전에 열어 둔 디자인만","PDF 또는 PowerPoint로 내보내서 발표","PDF 또는 PowerPoint로 내보내서 발표","데스크톱 앱에서 발표","제한적, 데스크톱 앱에서","오프라인 HTML로 내보내서 발표","",""]
       }
+    },
+    "tally": "예, + 부분 지원",
+    "hint": "사각형에 마우스를 올리거나 탭하면 전체 답변을 볼 수 있습니다.",
+    "groups": {
+      "editing": "편집",
+      "ai": "AI",
+      "research": "연구 콘텐츠",
+      "extending": "확장",
+      "ownership": "소유권과 접근성"
     }
   },
   "workflow": {
@@ -402,6 +329,7 @@
     "project": "프로젝트",
     "license": "라이선스, AGPL-3.0",
     "privacy": "개인정보 보호",
+    "security": "보안",
     "support": "지원",
     "fine": "© 2026 Parallax Presentations LLC. AGPL-3.0 라이선스로 배포됩니다."
   },

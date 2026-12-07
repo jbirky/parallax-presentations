@@ -16,9 +16,11 @@ import Table from '@tiptap/extension-table'
 import TableRow from '@tiptap/extension-table-row'
 import TableHeader from '@tiptap/extension-table-header'
 import TableCell from '@tiptap/extension-table-cell'
-import { ChevronLeft, Vote, Pencil, List, ChevronDown, Play, Timer, ListChecks, Github, Settings, Check, X, Search, Share2, CloudUpload, Bot, Video, Music, Clock, History, Monitor, FileText, Users, Type, Box, Code2, Star, Minus, LayoutGrid, Puzzle, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend, Activity, ChartGantt, ChartBarBig, ChartPie, ChartLine, ChartColumnStacked, FileMusic, Aperture, ScanSearch, DraftingCompass, FlaskConical, Grid3x3, Globe, FileCode } from 'lucide-react'
+import { ChevronLeft, Vote, Pencil, List, ChevronDown, Play, Timer, ListChecks, Github, Settings, Check, X, Search, Share2, CloudUpload, Bot, Video, Music, Clock, History, Monitor, FileText, Users, Type, Box, Code2, Star, Minus, LayoutGrid, Puzzle, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend, Activity, ChartGantt, ChartBarBig, ChartPie, ChartLine, ChartColumnStacked, FileMusic, Aperture, BrainCircuit, ScanSearch, DraftingCompass, FlaskConical, Grid3x3, Globe, FileCode } from 'lucide-react'
 import { api, getAuthToken } from '../utils/api'
 import { connectLive } from '../utils/liveDeck'
+import ConflictPanel from '../components/ConflictPanel'
+import { resolveConflict } from '../utils/deckConflicts'
 import { peersFrom, distinctPeople, peopleBySlide, elementsInUse, editorOf, shouldLetGo, editingMessage } from '../utils/presence'
 import { SLIDE_TEMPLATES, layoutElements } from '../utils/slideLayouts'
 import DiffViewer from '../components/DiffViewer'
@@ -117,12 +119,14 @@ import { joinQr } from '../utils/joinQr'
 import PollResultsModal from '../components/PollResultsModal'
 import ReviewWordsModal from '../components/ReviewWordsModal'
 import OpticsEditorModal from '../components/OpticsEditorModal'
+import NeuralNetEditorModal from '../components/NeuralNetEditorModal'
 import { defaultTiming, timingBox, TIMING_FIELDS } from '../utils/timingDiagram'
 import { defaultGantt, ganttBox, GANTT_FIELDS } from '../utils/ganttChart'
 import { defaultChart, chartBox, CHART_FIELDS } from '../utils/chartData'
 import { viewerBox, viewerModel } from '../utils/imageViewer'
 import { defaultMusic, musicBox, MUSIC_FIELDS } from '../utils/musicNotation'
 import { defaultOptics, opticsBox, OPTICS_FIELDS } from '../utils/opticsDiagram'
+import { defaultNeuralNet, neuralNetBox, NEURALNET_FIELDS } from '../utils/neuralNet'
 import GeometryEditorModal from '../components/GeometryEditorModal'
 import { defaultGeometry, GEOMETRY_FIELDS, GEOMETRY_SIZE } from '../utils/geometryDiagram'
 import BibliographyModal from '../components/BibliographyModal'
@@ -442,6 +446,8 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   // or null when edits are saved by autosave instead
   const liveEligible = isCloud && !guest && !isTemplate
   const [live, setLive] = useState(null)
+  // The live document, for the conflicts offline edits left (ConflictPanel)
+  const [liveDoc, setLiveDoc] = useState(null)
   const liveRef = useRef(null)
   // Everyone's tab's state, from live editing's awareness (utils/presence.js)
   const [awarenessStates, setAwarenessStates] = useState(() => new Map())
@@ -509,6 +515,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   const [viewerEditor, setViewerEditor] = useState(null) // { elementId (null for a new one), model, box, slideBg }
   const [musicEditor, setMusicEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
   const [opticsEditor, setOpticsEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
+  const [neuralNetEditor, setNeuralNetEditor] = useState(null) // { elementId (null for a new one), diagram, slideBg }
   const [geometryEditor, setGeometryEditor] = useState(null) // { elementId (null for a new one), diagram, size, slideBg }
   const [moleculePicker, setMoleculePicker] = useState(null) // { elementId (null for a new one) }
   const [liveSession, setLiveSession] = useState(null) // { sessionId, url, reviewToken }
@@ -636,6 +643,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
           arrived = true
           clearTimeout(giveUp)
           const deck = attachDeck(doc, saved)
+          setLiveDoc(doc)
           const { awareness } = connection
           const onAwareness = () => setAwarenessStates(new Map(awareness.getStates()))
           awareness.on('change', onAwareness)
@@ -666,7 +674,10 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
         ...data,
         slides: (data.slides || []).map(migrateSlide)
       }
-      if (liveEligible) openLive(migrated)
+      // The desktop app's copy of a cloud presentation (cloudCopy) is edited
+      // live too, over the app's own /collab, from the copy on this computer
+      // (server/services/local-collab.js)
+      if (liveEligible || data.cloudCopy) openLive(migrated)
       else openSaved(migrated)
     }).catch(err => {
       console.error('Failed to load presentation', err)
@@ -866,7 +877,7 @@ export default function EditorPage({ presentationId, isTemplate = false, onGoHom
   // Editing live: tell the others where this tab is, what it has selected,
   // and what it has open (the text box being typed in, or an element editor)
   const openElementId = editingElementId || htmlEditorState?.elementId || p5EditorState?.elementId || codeEditorState?.elementId
-    || latexEditorState?.elementId || tikzEditor?.elementId || graphEditor?.elementId || equationEditor?.elementId || feynmanEditor?.elementId || circuitEditor?.elementId || logicEditor?.elementId || freebodyEditor?.elementId || vennEditor?.elementId || timingEditor?.elementId || ganttEditor?.elementId || chartEditor?.elementId || musicEditor?.elementId || viewerEditor?.elementId || opticsEditor?.elementId || geometryEditor?.elementId || moleculePicker?.elementId || recording?.elementId || null
+    || latexEditorState?.elementId || tikzEditor?.elementId || graphEditor?.elementId || equationEditor?.elementId || feynmanEditor?.elementId || circuitEditor?.elementId || logicEditor?.elementId || freebodyEditor?.elementId || vennEditor?.elementId || timingEditor?.elementId || ganttEditor?.elementId || chartEditor?.elementId || musicEditor?.elementId || viewerEditor?.elementId || opticsEditor?.elementId || neuralNetEditor?.elementId || geometryEditor?.elementId || moleculePicker?.elementId || recording?.elementId || null
   useEffect(() => {
     const awareness = live?.synced && liveRef.current?.awareness
     if (!awareness) return
@@ -2103,6 +2114,41 @@ function draw() {
     }
     setOpticsEditor(null)
   }, [opticsEditor, presentation, updateElement, slideW, slideH])
+
+  const addNeuralNet = useCallback(() => {
+    setNeuralNetEditor({ elementId: null, diagram: defaultNeuralNet(slideIsDark()), slideBg: slideBackdrop() })
+  }, [slideIsDark, slideBackdrop])
+
+  const openNeuralNetEditor = useCallback((elementId) => {
+    const element = presentation?.slides[currentSlideIndexRef.current]?.elements?.find(el => el.id === elementId)
+    if (!element || element.type !== 'neuralnet' || heldByOther(elementId)) return
+    const diagram = {}
+    for (const key of NEURALNET_FIELDS) if (element[key] !== undefined) diagram[key] = element[key]
+    setNeuralNetEditor({ elementId, diagram, slideBg: slideBackdrop(), aspect: element.width > 0 && element.height > 0 ? element.width / element.height : undefined })
+  }, [presentation, slideBackdrop])
+
+  const saveNeuralNet = useCallback((diagram) => {
+    const elementId = neuralNetEditor?.elementId
+    const box = neuralNetBox(diagram)
+    if (elementId) {
+      const element = presentation?.slides[currentSlideIndexRef.current]?.elements?.find(el => el.id === elementId)
+      // Keep its box: the drawing is laid out to fill it
+      updateElement(elementId, element?.width && element?.height ? diagram : { ...diagram, width: Math.round(box.w), height: Math.round(box.h) })
+    } else {
+      const fit = Math.min(1, (slideW * 0.9) / box.w, (slideH * 0.82) / box.h)
+      const w = Math.round(box.w * fit), h = Math.round(box.h * fit)
+      const newEl = {
+        id: crypto.randomUUID(), type: 'neuralnet', x: Math.round((slideW - w) / 2), y: Math.round((slideH - h) / 2),
+        width: w, height: h, zIndex: 2, ...diagram,
+      }
+      setPresentation(prev => {
+        if (!prev) return prev
+        return { ...prev, slides: prev.slides.map((s, i) => i === currentSlideIndexRef.current ? { ...s, elements: [...(s.elements || []), newEl] } : s) }
+      })
+      setSelectedElementIds([newEl.id])
+    }
+    setNeuralNetEditor(null)
+  }, [neuralNetEditor, presentation, updateElement, slideW, slideH])
 
   const addGeometry = useCallback(() => {
     setGeometryEditor({ elementId: null, diagram: defaultGeometry(slideIsDark()), size: GEOMETRY_SIZE, slideBg: slideBackdrop() })
@@ -3741,6 +3787,7 @@ function draw() {
     { label: t('editor.insert.freeBodyDiagram'), icon: <ArrowDownToDot size={14} />, title: t('editor.insert.freeBodyDiagramTitle'), keywords: 'forces physics mechanics', action: addFreebody },
     { label: t('editor.insert.vennDiagram'), icon: <Blend size={14} />, title: t('editor.insert.vennDiagramTitle'), keywords: 'sets', action: addVenn },
     { label: t('editor.insert.timingDiagram'), icon: <Activity size={14} />, title: t('editor.insert.timingDiagramTitle'), keywords: 'wavedrom waveform', action: addTiming },
+    { label: t('editor.insert.neuralNet'), icon: <BrainCircuit size={14} />, title: t('editor.insert.neuralNetTitle'), keywords: 'deep learning machine learning cnn transformer resnet pytorch layers', action: addNeuralNet },
     { label: t('editor.insert.rayDiagram'), icon: <Aperture size={14} />, title: t('editor.insert.rayDiagramTitle'), keywords: 'optics lens mirror refraction snell prism', action: addOptics },
     { label: t('editor.insert.timeline'), icon: <Clock size={14} />, title: t('editor.insert.timelineTitle'), action: addTimelineElement },
     { label: t('editor.insert.musicNotation'), icon: <FileMusic size={14} />, title: t('editor.insert.musicNotationTitle'), keywords: 'music score notes staff melody chords abc sheet', action: addMusic },
@@ -5574,6 +5621,7 @@ function draw() {
               onOpenMusicEditor={openMusicEditor}
               onOpenViewerEditor={openViewerEditor}
               onOpenOpticsEditor={openOpticsEditor}
+              onOpenNeuralNetEditor={openNeuralNetEditor}
               onOpenGeometryEditor={openGeometryEditor}
               onAddImage={async (file, dropX, dropY) => {
                 try {
@@ -5643,6 +5691,7 @@ function draw() {
           onEditMusic={() => selectedElementId && openMusicEditor(selectedElementId)}
           onEditViewer={() => selectedElementId && openViewerEditor(selectedElementId)}
           onEditOptics={() => selectedElementId && openOpticsEditor(selectedElementId)}
+          onEditNeuralNet={() => selectedElementId && openNeuralNetEditor(selectedElementId)}
           onEditGeometry={() => selectedElementId && openGeometryEditor(selectedElementId)}
           onEditMolecule={() => selectedElementId && openMoleculePicker(selectedElementId)}
           onCiteElement={citeElement}
@@ -6103,6 +6152,17 @@ function draw() {
         />
       )}
 
+      {neuralNetEditor && (
+        <NeuralNetEditorModal
+          initial={neuralNetEditor.diagram}
+          slideBg={neuralNetEditor.slideBg}
+          aspect={neuralNetEditor.aspect}
+          isNew={!neuralNetEditor.elementId}
+          onSave={saveNeuralNet}
+          onClose={() => setNeuralNetEditor(null)}
+        />
+      )}
+
       {geometryEditor && (
         <GeometryEditorModal
           initial={geometryEditor.diagram}
@@ -6167,6 +6227,19 @@ function draw() {
             </>
           )}
         </div>
+      )}
+
+      {liveDoc && (
+        <ConflictPanel
+          doc={liveDoc}
+          deck={sourceDeck}
+          readOnly={viewOnlyRef.current}
+          onChoose={(entry, choice) => {
+            setSourceDeck(prev => resolveConflict(prev, entry, choice))
+            liveDoc.getMap('conflicts').delete(entry.id)
+          }}
+          onGoToSlide={index => setCurrentSlideIndex(index)}
+        />
       )}
 
       {notice && (

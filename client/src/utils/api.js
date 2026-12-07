@@ -423,6 +423,15 @@ export const api = {
   createPortal: () => authFetch(`${BASE}/billing/portal`, { method: 'POST' }).then(safeJson),
   // The optional sign-up questions (server/services/signup-survey.js):
   // { questions, answers }, and saving answers
+  // The terms and policies still to agree to, and agreeing to them
+  // (server/services/agreements.js); an Error with the server's code
+  // (agreement_changed, when one changed meanwhile)
+  getAgreements: () => authFetch(`${BASE}/me/agreements`).then(adminJson('Could not load the terms')),
+  acceptAgreements: (versions) => authFetch(`${BASE}/me/agreements`, json('POST', { versions })).then(async r => {
+    const b = await safeJson(r)
+    if (!r.ok) throw Object.assign(new Error(b.error || 'Could not save your agreement'), { status: r.status, code: b.code })
+    return b
+  }),
   getSurvey: () => authFetch(`${BASE}/me/survey`).then(r => checked(r, 'Could not load the questions')),
   getEmailPreferences: () => authFetch(`${BASE}/me/email-preferences`).then(r => checked(r, 'Could not load your email choice')),
   setEmailPreferences: (optedIn) => authFetch(`${BASE}/me/email-preferences`, json('PUT', { optedIn })).then(r => checked(r, 'Could not save your email choice')),

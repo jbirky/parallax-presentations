@@ -10,7 +10,8 @@ name: Release
 # Run by hand (Actions → Release → Run workflow) to do some of that again for
 # an existing tag, e.g. to add platforms whose build failed:
 #   gh workflow run release.yml --ref dev -f tag=v1.1.0 -f targets="mac win"
-# or only to build and test a branch, uploading nothing:
+# or only to build and test a branch, publishing nothing (the installers are
+# kept for 7 days as the run's artifacts: gh run download <run id>):
 #   gh workflow run release.yml --ref dev -f tag=dev -f targets="linux mac win" -f dry_run=true
 #
 # Publishing needs, in the repository's settings: for the repositories, the
@@ -111,6 +112,17 @@ jobs:
             e2e/playwright-report-electron/
             e2e/test-results-electron/
           retention-days: 14
+      # A dry run keeps the installers as the run's artifacts, to try by hand
+      - name: Keep the installers (dry run)
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: parallax-linux
+          path: |
+            dist-electron/*.AppImage
+            dist-electron/*.deb
+            dist-electron/*.rpm
+          retention-days: 7
       - if: ${{ !inputs.dry_run }}
         uses: softprops/action-gh-release@v2
         with:
@@ -177,6 +189,16 @@ jobs:
           retention-days: 14
       - name: Pack it
         run: npx electron-builder --mac --prepackaged "$(echo dist-electron/mac*/Parallax.app)" --publish never
+      # A dry run keeps the installers as the run's artifacts, to try by hand
+      - name: Keep the installers (dry run)
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: parallax-mac
+          path: |
+            dist-electron/*.dmg
+            dist-electron/*.zip
+          retention-days: 7
       - if: ${{ !inputs.dry_run }}
         uses: softprops/action-gh-release@v2
         with:
@@ -232,6 +254,15 @@ jobs:
             e2e/playwright-report-electron/
             e2e/test-results-electron/
           retention-days: 14
+      # A dry run keeps the installers as the run's artifacts, to try by hand
+      - name: Keep the installers (dry run)
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: parallax-windows
+          path: |
+            dist-electron/*.exe
+          retention-days: 7
       - if: ${{ !inputs.dry_run }}
         uses: softprops/action-gh-release@v2
         with:

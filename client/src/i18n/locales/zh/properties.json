@@ -79,6 +79,7 @@
     "music": "乐谱",
     "imageviewer": "图片查看器",
     "raydiagram": "光路图",
+    "neuralnet": "神经网络",
     "geometry": "几何作图",
     "molecule": "分子",
     "periodic": "元素周期表",
@@ -263,6 +264,10 @@
   "ray": {
     "edit": "编辑光路图…",
     "hint": "画布显示所有光线。双击即可编辑。"
+  },
+  "neuralnet": {
+    "edit": "编辑神经网络…",
+    "hint": "画布显示静止时的网络。双击即可编辑。"
   },
   "geometry": {
     "edit": "编辑几何作图…",

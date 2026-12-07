@@ -22,7 +22,7 @@ const DECK_B = '2a1d7e5f-6e45-4c9b-9d3c-0a1f7b8e4d32'
 
 // A stand-in for the site: OAuth registration and tokens, and /api/sync
 function fakeSite() {
-  const site = { decks: [DECK_A, DECK_B], revoked: false, codes: new Map(), requests: [], signedOut: 0, version: 1 }
+  const site = { decks: [DECK_A, DECK_B], revoked: false, codes: new Map(), requests: [], signedOut: 0, version: 1, uploads: [], events: [], uploadAnswer: [201, {}] }
   const deckOf = id => ({
     id, title: id === DECK_A ? 'Stellar spots' : 'Shared talk', version: site.version,
     slides: [{ id: 's1', elements: [
@@ -33,7 +33,7 @@ function fakeSite() {
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://x')
     site.requests.push(`${req.method} ${url.pathname}`)
-    const body = await new Promise(r => { let b = ''; req.on('data', c => { b += c }); req.on('end', () => r(b)) })
+    const body = await new Promise(r => { const b = []; req.on('data', c => b.push(c)); req.on('end', () => r(Buffer.concat(b).toString('latin1'))) })
     const send = (status, obj, headers = {}) => { res.writeHead(status, { 'content-type': 'application/json', ...headers }); res.end(JSON.stringify(obj)) }
     if (url.pathname === '/api/auth/oauth2/register') {
       const reg = JSON.parse(body)
@@ -58,6 +58,12 @@ function fakeSite() {
     if (url.pathname.startsWith('/api/sync/')) {
       if (site.revoked || !/^Bearer access-\d$/.test(req.headers.authorization || '')) return send(401, { signedOut: true })
       if (url.pathname === '/api/sync/sign-out') { site.signedOut++; return send(200, { success: true }) }
+      const up = /^\/api\/sync\/uploads\/([0-9a-f-]{36})\/([^/]+)$/.exec(url.pathname)
+      if (up && req.method === 'PUT') {
+        site.uploads.push({ name: `${up[1]}/${up[2]}`, sha: req.headers['x-content-sha256'], bodySha: crypto.createHash('sha256').update(body, 'latin1').digest('hex') })
+        site.events.push(`upload ${up[2]}`)
+        return send(site.uploadAnswer[0], site.uploadAnswer[1])
+      }
       if (url.pathname === '/api/sync/manifest') {
         return send(200, { account: ACCOUNT, decks: site.decks.map(id => ({ id, title: deckOf(id).title, updatedAt: '2026-12-05T10:00:00.000Z', role: id === DECK_A ? 'owner' : 'editor', stamp: `${id.slice(0, 4)}-v${site.version}` })) })
       }
@@ -233,12 +239,188 @@ describe('the desktop app’s offline copy', () => {
     await cloud.signIn()
     await cloud.sync()
     assert.equal((await call('GET', '/api/cloud')).body.decks.length, 1)
+    // Sync now answers with the dashboard's whole view, its decks too
+    const synced = await call('POST', '/api/cloud/sync')
+    assert.equal(synced.status, 202)
+    assert.equal(synced.body.controls, true)
+    assert.equal(synced.body.decks.length, 1)
+    await cloud.sync().catch(() => {})
     const out = await call('POST', '/api/cloud/sign-out')
     assert.equal(out.status, 200)
     assert.equal(out.body.signedIn, false)
+    assert.deepEqual(out.body.decks, [])
     assert.equal(site.signedOut, 1)
     assert.deepEqual((await call('GET', '/api/cloud')).body.decks, [])
     assert.equal(fs.existsSync(path.join(cloudDir, ACCOUNT.id)), false)
     assert.equal(fs.existsSync(path.join(cloudDir, 'client.json')), false)
+  })
+})
+
+// Level 2: which decks' replicas each sync brings into step
+// (services/cloud-replica.js), with a stand-in for the replicas
+describe('the desktop app’s replicas of its decks', () => {
+  let siteServer, site, cloud, cloudDir, origin, mirror, uploadsDir
+  const calls = []
+  const held = new Set()
+  const edited = new Set()
+  const refuse = new Set()
+  const replicaDecks = {}
+
+  before(async () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'parallax-test-'))
+    cloudDir = path.join(tmp, 'cloud')
+    uploadsDir = path.join(tmp, 'uploads')
+    ;({ site, server: siteServer } = fakeSite())
+    await new Promise(resolve => siteServer.listen(0, '127.0.0.1', resolve))
+    origin = `http://127.0.0.1:${siteServer.address().port}`
+    const openBrowser = async url => {
+      const u = new URL(url)
+      const code = crypto.randomBytes(8).toString('hex')
+      site.codes.set(code, { challenge: u.searchParams.get('code_challenge'), redirect: u.searchParams.get('redirect_uri') })
+      const back = new URL(u.searchParams.get('redirect_uri'))
+      back.searchParams.set('code', code)
+      back.searchParams.set('state', u.searchParams.get('state'))
+      await (await fetch(back)).text()
+    }
+    cloud = createCloudSync({
+      dir: cloudDir, origin, openBrowser, log: { warn() {}, error() {} }, uploadsDir,
+      secrets: { available: () => true, encrypt: s => Buffer.from(s, 'utf8').reverse(), decrypt: b => Buffer.from(b).reverse().toString('utf8') },
+      createReplicas: () => ({
+        exists: id => held.has(id),
+        editedSince: id => (edited.has(id) ? '2026-12-06T10:00:00.000Z' : null),
+        deck: id => replicaDecks[id] || null,
+        closeAll() {},
+        sync: async (ids, { url, token }) => {
+          calls.push({ ids: [...ids].sort(), url, token })
+          site.events.push(`sync ${[...ids].sort().join(',')}`)
+          return Object.fromEntries(ids.map(id => {
+            if (refuse.has(id)) return [id, 'refused']
+            held.add(id)
+            edited.delete(id)
+            return [id, 'synced']
+          }))
+        },
+      }),
+    })
+    mirror = require('../services/cloud-mirror')
+    await cloud.signIn()
+    await cloud.sync()
+  })
+  after(() => {
+    cloud?.stop()
+    siteServer?.close()
+    mirror?.setBridge(null)
+  })
+
+  it('fills a replica for each deck on the first sync, over the site’s /collab', () => {
+    assert.equal(calls.length, 1)
+    assert.deepEqual(calls[0].ids, [DECK_A, DECK_B].sort())
+    assert.equal(calls[0].url, `${origin.replace('http', 'ws')}/collab`)
+    assert.match(calls[0].token, /^access-\d$/)
+  })
+
+  it('syncs again only a replica edited here, or whose deck changed on the site', async () => {
+    await cloud.sync()
+    assert.equal(calls.length, 1)
+    edited.add(DECK_A)
+    await cloud.sync()
+    assert.deepEqual(calls[1].ids, [DECK_A])
+    site.version = 2
+    await cloud.sync()
+    assert.deepEqual(calls[2].ids, [DECK_A, DECK_B].sort())
+  })
+
+  it('notes a deck the site refused', async () => {
+    refuse.add(DECK_B)
+    site.version = 3
+    await cloud.sync()
+    const meta = JSON.parse(fs.readFileSync(path.join(cloudDir, ACCOUNT.id, 'decks', DECK_B, 'meta.json'), 'utf8'))
+    assert.equal(meta.refused, true)
+    refuse.clear()
+  })
+
+  it('keeps a deck that left the account while its replica holds edits the site lacks', async () => {
+    edited.add(DECK_A)
+    refuse.add(DECK_A)
+    site.decks = [DECK_B]
+    await cloud.sync()
+    assert.equal(fs.existsSync(path.join(cloudDir, ACCOUNT.id, 'decks', DECK_A, 'meta.json')), true)
+    // Once nothing is left to send, it goes
+    edited.delete(DECK_A)
+    await cloud.sync()
+    assert.equal(fs.existsSync(path.join(cloudDir, ACCOUNT.id, 'decks', DECK_A)), false)
+    refuse.clear()
+  })
+
+  it('presents a deck from its replica, with the edits made here', () => {
+    replicaDecks[DECK_B] = { title: 'Edited here', slides: [{ id: 's1', elements: [] }] }
+    mirror.setBridge(cloud)
+    assert.equal(mirror.readDeck(cloudDir, DECK_B).deck.title, 'Edited here')
+    delete replicaDecks[DECK_B]
+    assert.equal(mirror.readDeck(cloudDir, DECK_B).deck.title, 'Shared talk')
+  })
+  // A picture put on a slide of a copy, in the editor here: in the uploads
+  // folder under the name the site would give it
+  const addFile = (deckId, bytes) => {
+    const name = `${crypto.randomUUID()}.png`
+    fs.mkdirSync(path.join(uploadsDir, deckId), { recursive: true })
+    fs.writeFileSync(path.join(uploadsDir, deckId, name), bytes)
+    return name
+  }
+  const pointAt = (deckId, ...names) => {
+    replicaDecks[deckId] = { title: 'Shared talk', slides: [{ id: 's1', elements: names.map((n, i) => ({ id: `img${i}`, type: 'image', src: `/uploads/${deckId}/${n}` })) }] }
+  }
+
+  it('sends a file added on the computer before the deck’s edits, once', async () => {
+    const name = addFile(DECK_B, PNG)
+    pointAt(DECK_B, name)
+    edited.add(DECK_B)
+    site.events.length = 0
+    await cloud.sync()
+    assert.deepEqual(site.events, [`upload ${name}`, `sync ${DECK_B}`])
+    const [sent] = site.uploads.slice(-1)
+    assert.equal(sent.name, `${DECK_B}/${name}`)
+    assert.equal(sent.sha, PNG_SHA)
+    assert.equal(sent.bodySha, PNG_SHA)
+    // Not again
+    edited.add(DECK_B)
+    site.events.length = 0
+    await cloud.sync()
+    assert.deepEqual(site.events, [`sync ${DECK_B}`])
+  })
+
+  it('notes a file the site refused, still sends the edits, and tries the file again', async () => {
+    const name = addFile(DECK_B, Buffer.from('another picture'))
+    pointAt(DECK_B, name)
+    edited.add(DECK_B)
+    site.uploadAnswer = [413, { error: 'Your storage is full', code: 'storage_full_own_free' }]
+    site.events.length = 0
+    await cloud.sync()
+    assert.deepEqual(site.events, [`upload ${name}`, `sync ${DECK_B}`])
+    mirror.setBridge(cloud)
+    const listed = mirror.listDecks(cloudDir).find(d => d.id === DECK_B)
+    assert.equal(listed.filesNotSent, 1)
+    assert.equal(listed.filesNotSentWhy, 'storage_full_own_free')
+
+    site.uploadAnswer = [201, {}]
+    edited.add(DECK_B)
+    site.events.length = 0
+    await cloud.sync()
+    assert.deepEqual(site.events, [`upload ${name}`, `sync ${DECK_B}`])
+    assert.equal(mirror.listDecks(cloudDir).find(d => d.id === DECK_B).filesNotSent, 0)
+  })
+
+  it('sends a file just added in the editor at once, before the deck points at it', async () => {
+    const name = addFile(DECK_B, Buffer.from('just added'))
+    site.events.length = 0
+    cloud.uploaded(DECK_B, name)
+    const end = Date.now() + 3000
+    while (!site.events.includes(`upload ${name}`) && Date.now() < end) await new Promise(r => setTimeout(r, 20))
+    assert.deepEqual(site.events, [`upload ${name}`])
+    // Not a name this app gives: nothing
+    cloud.uploaded(DECK_B, '../../etc/passwd')
+    await new Promise(r => setTimeout(r, 100))
+    assert.deepEqual(site.events, [`upload ${name}`])
+    delete replicaDecks[DECK_B]
   })
 })

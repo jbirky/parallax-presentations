@@ -31,6 +31,7 @@ import SlideFrame from '../components/landing/SlideFrame'
 import FeatureShowcase, { FEATURES } from '../components/landing/FeatureShowcase'
 import WorkflowSteps from '../components/landing/StepDemos'
 import InstallSteps from '../components/landing/InstallSteps'
+import CompareMatrix from '../components/landing/CompareMatrix'
 import { TutorialList, TutorialPage } from '../components/landing/Tutorials'
 import { api } from '../utils/api'
 import { useT, useI18n, Trans } from '../i18n'
@@ -40,43 +41,6 @@ import { EXAMPLES as BUILT_IN, EXAMPLE_FIELDS, HERO_EXAMPLE } from '../examples/
 
 const GITHUB = 'https://github.com/jbirky/parallax-presentations'
 const SUPPORT = 'support@parallax-presentations.com'
-
-// Parallax beside the tools people already use: each row's marks for
-// Parallax, PowerPoint and Google Slides, Canva, Gamma, Beamer and reveal.js,
-// y (yes), p (partly) or n (no). Its name, the tools' names and each cell's
-// longer answer are the catalog's (landing.compare in i18n/locales)
-const COMPARISON = [
-  ['visual', 'yyyynn'],
-  ['collab', 'yyyypn'],
-  ['ai', 'yyyypp'],
-  ['byo', 'ynnnpp'],
-  ['latex', 'yppyyy'],
-  ['cite', 'ynnnyn'],
-  ['data', 'ypppnp'],
-  ['interactive', 'ynnnnp'],
-  ['embed', 'ynppny'],
-  ['translate', 'ypppnn'],
-  ['git', 'ynnnpp'],
-  ['open', 'ynnnyy'],
-]
-// The rows shown until the table is opened up: what sets Parallax apart most
-const COMPARE_FIRST = ['visual', 'latex', 'cite', 'data', 'interactive', 'translate', 'open']
-const MARK_WORDS = { y: 'common.yes', n: 'common.no', p: 'common.partly' }
-
-// A comparison cell: Yes, No or Partly, and when there's more to say, an info
-// mark that shows it on hover or focus (a tap, on a phone)
-function CompareAnswer({ mark, more }) {
-  const t = useT()
-  return (<>
-    {t(MARK_WORDS[mark])}
-    {more && (
-      <span className="lp-info" tabIndex={0} role="note" aria-label={more}>
-        <Info size={14} aria-hidden="true" />
-        <span className="lp-tip" aria-hidden="true">{more}</span>
-      </span>
-    )}
-  </>)
-}
 
 // The home tab's sections an address can name, as in /#examples
 const HOME_SECTIONS = ['top', 'features', 'examples', 'compare', 'workflow', 'practice', 'ai', 'start']
@@ -387,7 +351,6 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
   const [scrollTo, setScrollTo] = useState(null)
   const [copied, setCopied] = useState(false)
   const [catalog, setCatalog] = useState(null)
-  const [compareAll, setCompareAll] = useState(false)
   // On a phone the hero's deck is too small to use: its first slide instead,
   // a link to the deck's own page (and no deck loaded behind it)
   const narrow = useMedia('(max-width: 600px)')
@@ -448,7 +411,6 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
     document.getElementById(scrollTo.id)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
   }, [scrollTo, tab, catalog])
 
-  const compared = t('landing.compare.tools')
   // The hero title's last word kept with the rotating subject on its line
   const heroWords = t('landing.hero.title')
   const cut = heroWords.lastIndexOf(' ')
@@ -658,19 +620,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                 <h2 id="lp-compare">{t('landing.compare.title')}</h2>
                 <p>{t('landing.compare.intro')}</p>
               </div>
-              <div className="lp-compare">
-                <table>
-                  <thead><tr><th scope="col"><span className="lp-label">{t('landing.compare.feature')}</span></th>{compared.map((name, i) => <th scope="col" key={name} className={i === 0 ? 'us' : undefined}>{name}</th>)}</tr></thead>
-                  <tbody>{COMPARISON.filter(([id]) => compareAll || COMPARE_FIRST.includes(id)).map(([id, marks]) => { const more = t(`landing.compare.rows.${id}.more`); return (
-                    <tr key={id}><th scope="row">{t(`landing.compare.rows.${id}.name`)}</th>{[...marks].map((mark, i) => <td key={i} className={`${mark}${i === 0 ? ' us' : ''}`}><span className="lp-compare-tool">{compared[i]}</span><span className="lp-compare-answer"><CompareAnswer mark={mark} more={Array.isArray(more) ? more[i] : ''} /></span></td>)}</tr>
-                  ) })}</tbody>
-                </table>
-              </div>
-              {COMPARISON.length > COMPARE_FIRST.length && (
-                <button type="button" className="lp-quiet lp-compare-more" aria-expanded={compareAll} onClick={() => { track('compare-all', { open: !compareAll }); setCompareAll(o => !o) }}>
-                  {compareAll ? t('landing.compare.fewer') : t('landing.compare.all', { count: COMPARISON.length })}
-                </button>
-              )}
+              <CompareMatrix />
               <p className="lp-formats-intro">{t('landing.compare.formatsIntro')}</p>
               <dl className="lp-formats">
                 {[[t('landing.compare.imports'), t('landing.compare.importList')], [t('landing.compare.exports'), t('landing.compare.exportList')]].map(([what, list]) => (
@@ -820,6 +770,7 @@ export default function LandingPage({ onSignIn, theme = 'dark', onToggleTheme })
                   <li><a href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => track('github', { from: 'footer' })}>GitHub</a></li>
                   <li><a href={`${GITHUB}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">{t('landing.footer.license')}</a></li>
                   <li><a href="/privacy">{t('landing.footer.privacy')}</a></li>
+                  <li><a href="/security">{t('landing.footer.security')}</a></li>
                 </ul></div>
                 <div><h4>{t('landing.footer.support')}</h4>
                   <div className="lp-support"><a href={`mailto:${SUPPORT}`} onClick={() => track('support', { how: 'email' })}>{SUPPORT}</a><button type="button" onClick={copySupport}>{copied ? t('common.copied') : t('common.copy')}</button></div>

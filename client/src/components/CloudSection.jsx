@@ -3,13 +3,15 @@
 
 // The desktop app's offline copy of a Parallax account, on its dashboard:
 // signing in, how the copy stands (synced, syncing, offline), and its
-// presentations to present with no network, read-only. The app keeps the
+// presentations to present and edit with no network (onEdit opens one in
+// the editor, which edits it on this computer; changes reach the account
+// when the app is next online). The app keeps the
 // copy (electron/cloud-sync.js) and its server shows it
 // (server/services/cloud-mirror.js); anywhere else /api/cloud doesn't exist
 // and this shows nothing.
 
 import { useCallback, useEffect, useState } from 'react'
-import { Cloud, CloudOff, Play, RefreshCw } from 'lucide-react'
+import { Cloud, CloudOff, Pencil, Play, RefreshCw } from 'lucide-react'
 import { api } from '../utils/api'
 import { useT, intlLocale } from '../i18n'
 
@@ -17,7 +19,7 @@ const when = iso => {
   try { return new Date(iso).toLocaleString(intlLocale(), { dateStyle: 'medium', timeStyle: 'short' }) } catch { return iso }
 }
 
-export default function CloudSection() {
+export default function CloudSection({ onEdit = null }) {
   const t = useT()
   const [cloud, setCloud] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -42,6 +44,10 @@ export default function CloudSection() {
     try { setCloud(await fn()) } catch (err) { setError(err.message) } finally { setBusy(false); load() }
   }
   const slides = count => t('home.common.slideCount', { count })
+  // Changes made here that haven't reached the account: signing out loses them
+  const decks = cloud.decks || []
+  const unsentCount = decks.filter(d => d.unsent).length
+  const signOutConfirm = unsentCount ? t('home.cloud.signOutConfirmUnsent', { count: unsentCount }) : t('home.cloud.signOutConfirm')
   const state = cloud.syncing ? 'syncing' : cloud.offline ? 'offline' : cloud.signedIn ? 'synced' : 'signedOut'
 
   let line
@@ -66,7 +72,7 @@ export default function CloudSection() {
               <button type="button" className="btn btn-ghost" disabled={busy || cloud.syncing} onClick={() => act(api.syncCloud)}>
                 <RefreshCw size={14} aria-hidden="true" /> {t('home.cloud.syncNow')}
               </button>
-              <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => act(api.signOutCloud, t('home.cloud.signOutConfirm'))}>
+              <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => act(api.signOutCloud, signOutConfirm)}>
                 {t('home.cloud.signOut')}
               </button>
             </>) : (
@@ -82,9 +88,9 @@ export default function CloudSection() {
         {line}
       </p>
       {(cloud.problem || error) && <p className="cloud-problem" role="alert">{t('home.cloud.problem', { message: error || cloud.problem })}</p>}
-      {cloud.decks.length > 0 ? (
+      {decks.length > 0 ? (
         <ul className="cloud-decks">
-          {cloud.decks.map(d => (
+          {decks.map(d => (
             <li key={d.id}>
               <div className="cloud-deck-name">
                 <span className="cloud-deck-title">{d.title || t('home.common.untitled')}</span>
@@ -92,8 +98,17 @@ export default function CloudSection() {
                   {slides(d.slideCount)}
                   {d.role !== 'owner' && <> · {t('home.cloud.shared')}</>}
                   {d.filesMissing > 0 && <> · {t('home.cloud.filesMissing')}</>}
+                  {d.unsent && <> · {t('home.cloud.unsent')}</>}
+                  {d.refused && <> · {t('home.cloud.refused')}</>}
+                  {d.filesNotSent > 0 && <> · {t(String(d.filesNotSentWhy || '').startsWith('storage_full') ? 'home.cloud.filesNotSentFull' : 'home.cloud.filesNotSent', { count: d.filesNotSent })}</>}
                 </span>
               </div>
+              {onEdit && d.editable && (
+                <button type="button" className="btn btn-ghost" onClick={() => onEdit(d)}
+                  aria-label={t('home.cloud.editLabel', { title: d.title || t('home.common.untitled') })}>
+                  <Pencil size={14} aria-hidden="true" /> {t('home.cloud.edit')}
+                </button>
+              )}
               <a className="btn btn-ghost" href={`/api/cloud/decks/${d.id}/present`} target="_blank" rel="noopener"
                 aria-label={t('home.cloud.presentLabel', { title: d.title || t('home.common.untitled') })}>
                 <Play size={14} aria-hidden="true" /> {t('home.cloud.present')}

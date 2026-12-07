@@ -81,6 +81,7 @@
     "music": "Partitura",
     "imageviewer": "Visualizador de imagem",
     "raydiagram": "Diagrama de raios",
+    "neuralnet": "Rede neural",
     "geometry": "Construção geométrica",
     "molecule": "Molécula",
     "periodic": "Tabela periódica",
@@ -265,6 +266,10 @@
   "ray": {
     "edit": "Editar diagrama de raios…",
     "hint": "O canvas mostra todos os raios. Clique duas vezes para editá-lo."
+  },
+  "neuralnet": {
+    "edit": "Editar rede neural…",
+    "hint": "A tela mostra a rede em repouso. Faça duplo clique para a editar."
   },
   "geometry": {
     "edit": "Editar geometria…",

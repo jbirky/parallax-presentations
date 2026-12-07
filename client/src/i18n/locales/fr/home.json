@@ -275,7 +275,7 @@
   },
   "cloud": {
     "heading": "Depuis votre compte Parallax",
-    "intro": "Connectez-vous pour garder une copie de vos présentations Parallax sur cet ordinateur et les présenter sans réseau. La copie est en lecture seule.",
+    "intro": "Connectez-vous pour garder une copie de vos présentations Parallax sur cet ordinateur, afin de les présenter et de les modifier sans réseau. Les modifications faites ici sont envoyées à votre compte dès que vous êtes de nouveau en ligne.",
     "signIn": "Se connecter à Parallax",
     "waiting": "Terminez la connexion dans votre navigateur…",
     "signedInAs": "Connecté en tant que {email}",
@@ -293,13 +293,29 @@
     "empty": "Aucune présentation à copier pour l’instant.",
     "present": "Présenter",
     "presentLabel": "Présenter {title}",
+    "edit": "Modifier",
+    "editLabel": "Modifier {title}",
     "shared": "Partagée",
     "filesMissing": "Fichiers manquants",
+    "unsent": "Modifications pas encore synchronisées",
+    "refused": "N’est plus dans votre compte",
     "status": {
       "synced": "Synchronisé",
       "syncing": "Synchronisation",
       "offline": "Hors ligne",
       "signedOut": "Déconnecté"
+    },
+    "signOutConfirmUnsent": {
+      "one": "{count} présentation contient des modifications faites sur cet ordinateur qui n’ont pas encore été envoyées à votre compte. Se déconnecter quand même ? Ces modifications seront perdues.",
+      "other": "{count} présentations contiennent des modifications faites sur cet ordinateur qui n’ont pas encore été envoyées à votre compte. Se déconnecter quand même ? Ces modifications seront perdues."
+    },
+    "filesNotSent": {
+      "one": "{count} fichier pas encore importé",
+      "other": "{count} fichiers pas encore importés"
+    },
+    "filesNotSentFull": {
+      "one": "{count} fichier non importé : stockage plein",
+      "other": "{count} fichiers non importés : stockage plein"
     }
   }
 }

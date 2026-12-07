@@ -261,7 +261,7 @@
   },
   "cloud": {
     "heading": "Uit je Parallax-account",
-    "intro": "Meld je aan om een kopie van je Parallax-presentaties op deze computer te bewaren, zodat je ze zonder netwerk kunt presenteren. De kopie is alleen-lezen.",
+    "intro": "Meld je aan om een kopie van je Parallax-presentaties op deze computer te bewaren, zodat je ze zonder netwerk kunt presenteren en bewerken. Wijzigingen die je hier maakt, komen in je account terecht zodra je weer online bent.",
     "signIn": "Aanmelden bij Parallax",
     "waiting": "Rond het aanmelden af in je browser…",
     "signedInAs": "Aangemeld als {email}",
@@ -279,13 +279,29 @@
     "empty": "Nog geen presentaties om te kopiëren.",
     "present": "Presenteren",
     "presentLabel": "{title} presenteren",
+    "edit": "Bewerken",
+    "editLabel": "{title} bewerken",
     "shared": "Gedeeld",
     "filesMissing": "Er ontbreken bestanden",
+    "unsent": "Wijzigingen nog niet gesynchroniseerd",
+    "refused": "Niet meer in je account",
     "status": {
       "synced": "Gesynchroniseerd",
       "syncing": "Synchroniseren",
       "offline": "Offline",
       "signedOut": "Afgemeld"
+    },
+    "signOutConfirmUnsent": {
+      "one": "{count} presentatie heeft wijzigingen op deze computer die nog niet in je account staan. Toch afmelden? Die wijzigingen gaan verloren.",
+      "other": "{count} presentaties hebben wijzigingen op deze computer die nog niet in je account staan. Toch afmelden? Die wijzigingen gaan verloren."
+    },
+    "filesNotSent": {
+      "one": "{count} bestand nog niet geüpload",
+      "other": "{count} bestanden nog niet geüpload"
+    },
+    "filesNotSentFull": {
+      "one": "{count} bestand niet geüpload: opslag vol",
+      "other": "{count} bestanden niet geüpload: opslag vol"
     }
   }
 }

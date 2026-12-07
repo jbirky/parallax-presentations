@@ -262,6 +262,8 @@
     "vennDiagramTitle": "式から、または領域をクリックして塗る集合",
     "timingDiagram": "タイミング図",
     "timingDiagramTitle": "クロック、信号、バスの波形",
+    "neuralNet": "ニューラルネットワーク",
+    "neuralNetTitle": "層をブロック・テンソル・ニューロンで表示し、形状とパラメータをすべて計算。クリックで1ユニットまで拡大",
     "rayDiagram": "光線図",
     "rayDiagramTitle": "レンズ、鏡、プリズム、ガラス。すべての光線を追跡して像を求めます",
     "timeline": "タイムライン",
@@ -599,5 +601,36 @@
     "p5Sketch": "p5.js スケッチ",
     "codeBlock": "コードブロック",
     "latexHint": "KaTeX の数式、LaTeX の表（LaTeX.js）、TikZ の図（TikZJax）に対応しています"
+  },
+  "conflicts": {
+    "title": {
+      "one": "サイトとの競合 {count} 件",
+      "other": "サイトとの競合 {count} 件"
+    },
+    "intro": "これらはオフラインとサイトの両方で変更されました。統合ではどちらか一方を残しています。残す方を選んでください。",
+    "show": "表示",
+    "hide": "非表示",
+    "goTo": "スライドへ移動",
+    "presentation": "プレゼンテーション",
+    "slide": "スライド {n}",
+    "slideGone": "現在は存在しないスライド",
+    "offline": "オフライン",
+    "offlineOn": "オフライン（{device}）",
+    "online": "サイト",
+    "kept": "現在採用中",
+    "empty": "（空）",
+    "keepOffline": "オフライン版を残す",
+    "keepOnline": "サイト版を残す",
+    "deletedOnline": "サイトで削除されましたが、オフラインで変更されています。",
+    "deletedOffline": "オフラインで削除されましたが、サイトで変更されています。",
+    "restore": "元に戻す",
+    "leaveDeleted": "削除したままにする",
+    "field": {
+      "text": "テキスト",
+      "notes": "発表者ノート",
+      "title": "タイトル",
+      "position": "位置",
+      "size": "サイズ"
+    }
   }
 }

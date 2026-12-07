@@ -1,6 +1,6 @@
 {
   "name": "parallax-presentations",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "description": "A WYSIWYG presentation editor powered by reveal.js",
   "homepage": "https://parallax-presentations.com",
@@ -19,6 +19,7 @@
     "build": "npm run build --workspace=client",
     "start": "NODE_ENV=production npm run start --workspace=server",
     "i18n:check": "node scripts/i18n/check.js",
+    "i18n:sync": "node scripts/i18n/sync.js",
     "electron:dev": "npm run build && electron .",
     "electron:prepare": "npm run build && node scripts/prepare-electron.js",
     "electron:build": "npm run electron:prepare && npx electron-builder",
@@ -27,6 +28,7 @@
     "electron:build:win": "npm run electron:prepare && npx electron-builder --win"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
     "@highlightjs/cdn-assets": "11.11.1",
     "3dmol": "2.5.5",
     "animejs": "3.2.2",

@@ -29,6 +29,22 @@
 //
 // The local server reads that folder (server/services/cloud-mirror.js) and
 // presents from it with no network.
+//
+// Level 2: with createReplicas (server/services/cloud-replica.js, passed in
+// from the server's folder, since this file has no node_modules), each deck
+// also gets a replica of its Yjs document beside its files, which the
+// desktop editor edits offline. Each sync brings into step, over the site's
+// /collab, every replica that is new, changed on the site, or edited here.
+// A deck gone from the manifest stays while its replica holds edits the
+// site hasn't had.
+//
+// Files added to a copy on the computer (a picture put on a slide offline)
+// are in the app's uploads folder (uploadsDir), named as the site names
+// files, <deck>/<uuid><ext>. Before a deck's edits go, the files it points at
+// that the site doesn't have yet go up, under those names
+// (PUT /api/sync/uploads). <account>/uploads.json says how each went, for
+// the dashboard: sent, or refused and why (storage full, say), in which case
+// the deck's edits still go, and the file is tried again at the next sync.
 
 const crypto = require('crypto')
 const fs = require('fs')
@@ -78,7 +94,7 @@ async function readJson(file, fallback = null) {
 // dir: where the copy lives; origin: the site (https://parallax-presentations.com);
 // secrets: { available(), encrypt(string) → Buffer, decrypt(Buffer) → string };
 // openBrowser(url); onChange(status) when anything the dashboard shows changes
-function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {}, fetchImpl = globalThis.fetch, name = deviceName(), log = console }) {
+function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {}, fetchImpl = globalThis.fetch, name = deviceName(), log = console, createReplicas = null, uploadsDir = null }) {
   origin = String(origin).replace(/\/+$/, '')
   const resource = `${origin}/mcp`
   const auth = `${origin}/api/auth`
@@ -92,6 +108,10 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
 
   const statePath = path.join(dir, 'state.json')
   const accountDir = () => (state?.account?.id && UUID.test(state.account.id) ? path.join(dir, state.account.id) : null)
+  // Each deck's Yjs document (level 2), or null
+  const replicas = createReplicas ? createReplicas({ decksDir: () => { const root = accountDir(); return root && path.join(root, 'decks') }, log, deviceName: name }) : null
+  const collabUrl = `${origin.replace(/^http/, 'ws')}/collab`
+  const unsentEdits = id => { try { return !!replicas?.editedSince(id) } catch { return false } }
 
   async function load() {
     if (state) return state
@@ -265,6 +285,10 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
   // settings), forgets the sign-in and the registration, and removes the copy
   async function signOut() {
     await load()
+    // Changes made here that haven't reached the site: one last try first
+    const root = accountDir()
+    const held = root ? (await fsp.readdir(path.join(root, 'decks')).catch(() => [])) : []
+    if (state.signedIn && held.some(unsentEdits)) await sync().catch(() => {})
     try {
       const token = await accessToken()
       await request(`${origin}/api/sync/sign-out`, { method: 'POST', headers: { authorization: `Bearer ${token}` } })
@@ -273,6 +297,7 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
     await fsp.rm(credentialsPath, { force: true })
     await fsp.rm(clientPath, { force: true })
     const mine = accountDir()
+    replicas?.closeAll()
     if (mine) await fsp.rm(mine, { recursive: true, force: true })
     manifestEtag = null
     await save({ signedIn: false, account: null, lastSync: null, problem: null, offline: false, signedOutBySite: false })
@@ -337,6 +362,7 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
     if (manifest) {
       // Another person's copy here: start over
       if (state.account?.id && state.account.id !== manifest.account.id) {
+        replicas?.closeAll()
         const old = accountDir()
         if (old) await fsp.rm(old, { recursive: true, force: true })
       }
@@ -384,7 +410,9 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
       const keep = new Set(wanted.map(d => d.id))
       const index = {}
       for (const id of await fsp.readdir(decksDir).catch(() => [])) {
-        if (!keep.has(id)) { await fsp.rm(path.join(decksDir, id), { recursive: true, force: true }); continue }
+        // Kept while its replica holds edits the site hasn't had (deleted or
+        // unshared there while edited here)
+        if (!keep.has(id) && !unsentEdits(id)) { await fsp.rm(path.join(decksDir, id), { recursive: true, force: true }); continue }
         const meta = await readJson(path.join(decksDir, id, 'meta.json'))
         Object.assign(index, meta?.files || {})
       }
@@ -394,9 +422,135 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
       }
       await writeAtomic(path.join(root, 'files.json'), JSON.stringify(index))
     }
+    if (replicas) await syncReplicas(manifest ? manifest.decks : null)
     progress = null
     await save({ lastSync: new Date().toISOString(), offline: false, problem: null })
     return status()
+  }
+
+  // --- Files added on the computer (level 2) ---
+
+  const ADDED_REF = /\/uploads\/([0-9a-f-]{36})\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.[A-Za-z0-9]{1,10})/gi
+  const uploadsLog = () => { const root = accountDir(); return root && path.join(root, 'uploads.json') }
+
+  // The files deck `id` points at that are in the uploads folder here and
+  // that the site doesn't have (not in its copy's files, not sent yet), and
+  // `also`: names of files just added, which the deck may not point at yet
+  async function pendingUploads(id, also = []) {
+    if (!uploadsDir || !replicas) return []
+    let deck = null
+    try { deck = replicas.deck(id) } catch { return [] }
+    if (!deck) return []
+    const meta = (await readJson(path.join(accountDir(), 'decks', id, 'meta.json'))) || {}
+    const sent = (await readJson(uploadsLog())) || {}
+    const found = new Map()
+    for (const m of JSON.stringify(deck).matchAll(ADDED_REF)) {
+      if (m[1].toLowerCase() !== id.toLowerCase()) continue
+      const name = `${id}/${m[2]}`
+      if (found.has(name) || (meta.files && name in meta.files) || sent[name]?.status === 'sent') continue
+      const file = path.join(uploadsDir, id, m[2])
+      if (fs.existsSync(file)) found.set(name, file)
+    }
+    for (const base of also) {
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.[A-Za-z0-9]{1,10}$/i.test(base)) continue
+      const file = path.join(uploadsDir, id, base)
+      if (sent[`${id}/${base}`]?.status !== 'sent' && fs.existsSync(file)) found.set(`${id}/${base}`, file)
+    }
+    return [...found].map(([name, file]) => ({ name, file }))
+  }
+
+  const sha256Of = file => new Promise((resolve, reject) => {
+    const hash = crypto.createHash('sha256')
+    fs.createReadStream(file).on('data', c => hash.update(c)).on('end', () => resolve(hash.digest('hex'))).on('error', reject)
+  })
+
+  // Sends deck `id`'s files the site doesn't have; a refusal is noted and
+  // doesn't stop the rest. Throws Offline or SignedOut as the other requests
+  async function pushUploads(id, also = []) {
+    const pending = await pendingUploads(id, also)
+    if (!pending.length) return
+    const results = {}
+    for (const { name, file } of pending) {
+      const sha = await sha256Of(file)
+      const token = await accessToken()
+      const size = fs.statSync(file).size
+      const res = await request(`${origin}/api/sync/uploads/${name.split('/').map(encodeURIComponent).join('/')}`, {
+        method: 'PUT', ms: FILE_FETCH_MS,
+        headers: { authorization: `Bearer ${token}`, 'x-content-sha256': sha, 'content-type': 'application/octet-stream', 'content-length': String(size) },
+        body: fs.readFileSync(file),
+      })
+      if (res.status === 401) throw new SignedOut('Signed out on the site')
+      const body = await res.json().catch(() => ({}))
+      results[name] = res.status === 200 || res.status === 201
+        ? { status: 'sent', sha }
+        : { status: 'refused', sha, code: body.code || (res.status === 409 ? 'name_taken' : res.status === 413 ? 'too_large' : `http_${res.status}`), error: body.error || null }
+    }
+    const logPath = uploadsLog()
+    await writeAtomic(logPath, JSON.stringify({ ...((await readJson(logPath)) || {}), ...results }, null, 2))
+    onChange(status())
+  }
+
+  // A file was just added to a copy in the editor: send it soon, so the
+  // site has it before (or not long after) the edit pointing at it
+  function uploaded(id, file) {
+    if (!replicas || !UUID.test(id) || !state?.signedIn) return
+    pushUploads(id, file ? [file] : []).catch(err => { if (!(err instanceof Offline)) log.warn?.(`Offline copy: sending ${id}'s files failed: ${err.message}`) })
+  }
+
+  // Level 2: brings into step with the site each replica that is new, whose
+  // deck changed there (its stamp), or that holds edits made here. decks:
+  // the manifest's, or null when it hasn't changed (then only those edited
+  // here). What the site refused is noted in the deck's meta.json.
+  const replicaStamps = new Map()
+  async function syncReplicas(decks) {
+    const root = accountDir()
+    if (!root) return
+    const decksDir = path.join(root, 'decks')
+    const held = (await fsp.readdir(decksDir).catch(() => [])).filter(id => UUID.test(id))
+    const ids = new Set(held.filter(unsentEdits))
+    for (const d of decks || []) {
+      if (!UUID.test(d.id)) continue
+      if (!replicas.exists(d.id) || replicaStamps.get(d.id) !== d.stamp) ids.add(d.id)
+    }
+    // Files first, then the edits that point at them (decks open in the
+    // editor too: their edits are already going)
+    for (const id of new Set([...ids, ...held.filter(id => replicas.isConnected?.(id))])) await pushUploads(id)
+    if (!ids.size) return
+    const results = await replicas.sync([...ids], { url: collabUrl, token: await accessToken() })
+    for (const [id, result] of Object.entries(results)) {
+      const stamp = decks?.find(d => d.id === id)?.stamp
+      if (result === 'synced' && stamp) replicaStamps.set(id, stamp)
+      const metaPath = path.join(decksDir, id, 'meta.json')
+      const meta = await readJson(metaPath)
+      if (meta && !!meta.refused !== (result === 'refused')) await writeAtomic(metaPath, JSON.stringify({ ...meta, refused: result === 'refused' }, null, 2))
+    }
+    // Nothing went through: the site can't be reached
+    if (Object.values(results).every(r => r === 'failed')) throw new Offline(`Can't reach ${new URL(origin).host}`)
+  }
+
+  // A deck open in the desktop editor (server/services/local-collab.js) stays
+  // connected to the site until it's closed, so edits go both ways as
+  // they're made, and as soon as the network is back. A refusal is noted as
+  // a sync's is.
+  function openLive(id) {
+    if (!replicas || !UUID.test(id) || !state?.signedIn) return
+    replicas.connect(id, {
+      url: collabUrl,
+      // The site turns away an empty token: signed out, it refuses
+      token: () => accessToken().catch(() => ''),
+      onRefused: async () => {
+        const root = accountDir()
+        if (!root) return
+        const metaPath = path.join(root, 'decks', id, 'meta.json')
+        const meta = await readJson(metaPath)
+        if (meta && !meta.refused) await writeAtomic(metaPath, JSON.stringify({ ...meta, refused: true }, null, 2))
+      },
+    })
+  }
+  function closeLive(id) {
+    replicas?.disconnect(id)
+    // A last sync of what's left to send, if the connection didn't manage it
+    if (unsentEdits(id) && state?.signedIn) sync().catch(() => {})
   }
 
   // One sync at a time; a problem is kept in the state for the dashboard
@@ -445,7 +599,7 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
   }
   function stop() { clearTimeout(timer) }
 
-  return { start, stop, signIn, signOut, sync, status, load }
+  return { start, stop, signIn, signOut, sync, status, load, replicas, openLive, closeLive, uploaded }
 }
 
 module.exports = { createCloudSync, deviceName, safeUploadPath, SOFTWARE_ID }

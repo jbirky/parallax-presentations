@@ -262,6 +262,8 @@
     "vennDiagramTitle": "Mengen, schattiert nach einem Ausdruck oder durch Anklicken von Bereichen",
     "timingDiagram": "Zeitdiagramm",
     "timingDiagramTitle": "Takt-, Signal- und Bus-Verläufe",
+    "neuralNet": "Neuronales Netz",
+    "neuralNetTitle": "Schichten als Blöcke, Tensoren oder Neuronen, jede Form und jeder Parameter berechnet; klicken, um bis zu einer Einheit hineinzuzoomen",
     "rayDiagram": "Strahlengang",
     "rayDiagramTitle": "Linsen, Spiegel, Prismen und Glas, mit jedem verfolgten Strahl und dem gefundenen Bild",
     "timeline": "Zeitleiste",
@@ -599,5 +601,36 @@
     "p5Sketch": "p5.js-Sketch",
     "codeBlock": "Codeblock",
     "latexHint": "Unterstützt KaTeX-Mathe, LaTeX-Tabellen (LaTeX.js) und TikZ-Diagramme (TikZJax)"
+  },
+  "conflicts": {
+    "title": {
+      "one": "{count} Konflikt mit der Website",
+      "other": "{count} Konflikte mit der Website"
+    },
+    "intro": "Diese Stellen wurden sowohl offline als auch auf der Website geändert. Beim Zusammenführen wurde eine Seite übernommen; wähle, welche du behalten willst.",
+    "show": "Anzeigen",
+    "hide": "Ausblenden",
+    "goTo": "Zur Folie",
+    "presentation": "Präsentation",
+    "slide": "Folie {n}",
+    "slideGone": "Eine Folie, die nicht mehr existiert",
+    "offline": "Offline",
+    "offlineOn": "Offline auf {device}",
+    "online": "Auf der Website",
+    "kept": "jetzt übernommen",
+    "empty": "(leer)",
+    "keepOffline": "Offline-Version behalten",
+    "keepOnline": "Version der Website behalten",
+    "deletedOnline": "Auf der Website gelöscht, aber offline geändert.",
+    "deletedOffline": "Offline gelöscht, aber auf der Website geändert.",
+    "restore": "Wiederherstellen",
+    "leaveDeleted": "Gelöscht lassen",
+    "field": {
+      "text": "Text",
+      "notes": "Sprechernotizen",
+      "title": "Titel",
+      "position": "Position",
+      "size": "Größe"
+    }
   }
 }

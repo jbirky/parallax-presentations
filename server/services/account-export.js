@@ -5,7 +5,7 @@
 // streamed as it's built so a large account never sits in memory.
 //
 //   README.txt              what's inside
-//   account.json            profile, plan, sign-up answers, teams
+//   account.json            profile, plan, sign-up answers, teams, agreements
 //   decks/<title>-<id>/     deck.json (the presentation as saved), deck.html
 //                           (the standalone export) and files/ (its uploads)
 //   files/                  uploads not tied to a presentation
@@ -43,7 +43,7 @@ function readme({ email, when, decks, missing }) {
     'datasets/   your datasets, with earlier versions of live ones.',
     'themes/     your saved themes, as Parallax stores them.',
     'fonts/      your fonts: fonts.json lists them, with uploaded font files.',
-    'account.json  your profile, plan, sign-up answers and teams.',
+    'account.json  your profile, plan, sign-up answers, teams, and the terms you agreed to.',
     '',
     `${decks} presentations.`,
     ...(missing.length
@@ -107,10 +107,15 @@ async function writeAccountExport(storage, userId, out, { deckJson, deckHtml, lo
       'SELECT category, title, body, expected, context, error, created_at AS "createdAt" FROM issue_reports WHERE user_id = $1 ORDER BY created_at', [userId]
     ))
   } catch (err) { if (err.code !== '42P01') throw err }
+  // The terms and policies they agreed to (migration 057)
+  let agreements = []
+  try {
+    agreements = await require('./agreements').history(storage, userId)
+  } catch (err) { if (err.code !== '42P01') throw err }
   const { user_id: _u, ...answers } = survey[0] || {}
   await add(JSON.stringify({
     email: user.email, name: user.name, avatarUrl: user.avatar_url, plan: user.plan,
-    createdAt: user.created_at, signupAnswers: survey.length ? answers : null, teams, problemReports: reports,
+    createdAt: user.created_at, signupAnswers: survey.length ? answers : null, teams, problemReports: reports, agreements,
   }, null, 2), 'account.json')
 
   // Presentations, with their files

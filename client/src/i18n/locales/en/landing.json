@@ -89,17 +89,20 @@
     "label": "Compared",
     "title": "Familiar editor, serious tools",
     "intro": "As easy to use as PowerPoint, with the features researchers and developers usually have to code themselves.",
-    "feature": "Feature",
     "tools": [
       "Parallax",
-      "PowerPoint, Google Slides",
+      "PowerPoint",
+      "Google Slides",
+      "Keynote",
       "Canva",
       "Gamma",
+      "Beautiful.ai",
+      "Prezi",
+      "Pitch",
+      "Slides.com",
       "LaTeX Beamer",
       "reveal.js"
     ],
-    "all": "Compare all {count} features",
-    "fewer": "Fewer features",
     "formatsIntro": "Converting from other software? Parallax can import and export from a variety of formats:",
     "imports": "Imports",
     "exports": "Exports",
@@ -125,7 +128,13 @@
           "",
           "",
           "",
+          "",
+          "",
           "On cards it lays out for you",
+          "Smart slides that lay themselves out",
+          "On a zooming canvas",
+          "",
+          "A visual editor built on reveal.js",
           "You write source",
           "You write source"
         ]
@@ -136,18 +145,47 @@
           "Live",
           "Live",
           "Live",
+          "Live, through iCloud",
           "Live",
+          "Live",
+          "Shared team workspace",
+          "Live",
+          "Live",
+          "Team plans share decks to edit",
           "Through Overleaf",
           ""
+        ]
+      },
+      "translate": {
+        "name": "Multilingual translation support",
+        "more": [
+          "One presentation in many languages; viewers pick theirs",
+          "Translates selected text",
+          "Not built in",
+          "Translates selected text, on recent macOS",
+          "Translates a design, one language at a time",
+          "Translates with AI, one language at a time",
+          "",
+          "",
+          "",
+          "",
+          "One source file per language, kept by hand",
+          "Not built in"
         ]
       },
       "ai": {
         "name": "AI collaboration",
         "more": [
           "Claude, ChatGPT and other MCP apps build and edit slides with you, live",
-          "Copilot in PowerPoint, Gemini in Slides",
+          "Copilot",
+          "Gemini",
+          "Apple Intelligence writing tools, not deck building",
           "Canva AI and Magic Studio, in the app",
           "Writes and redesigns a deck from a prompt",
+          "DesignerBot drafts a deck from a prompt",
+          "Prezi AI drafts a presentation from a prompt",
+          "Generates a deck from a prompt",
+          "No AI features",
           "An AI can write the LaTeX source",
           "An AI can write the code"
         ]
@@ -156,9 +194,15 @@
         "name": "Bring your own AI model",
         "more": [
           "Any MCP app: Claude, ChatGPT, or your own agent",
-          "Copilot or Gemini only",
+          "Copilot only",
+          "Gemini only",
+          "Apple’s models only",
           "Canva’s own AI only",
           "Gamma’s own AI only",
+          "Beautiful.ai’s own AI only",
+          "Prezi’s own AI only",
+          "Pitch’s own AI only",
+          "",
           "Any AI can write the LaTeX source",
           "Any AI can write the code"
         ]
@@ -167,11 +211,34 @@
         "name": "LaTeX math",
         "more": [
           "",
-          "In PowerPoint’s equation editor",
+          "In the equation editor, which takes LaTeX",
+          "Through add-ons",
+          "Built-in LaTeX and MathML equations",
           "Through an add-on app",
           "In KaTeX math blocks",
           "",
+          "",
+          "",
+          "Built-in math blocks",
+          "",
           "With its math plugin"
+        ]
+      },
+      "data": {
+        "name": "Charts from live data",
+        "more": [
+          "On a schedule",
+          "From linked Excel workbooks",
+          "From linked Google Sheets, refreshed by hand",
+          "Typed into the chart",
+          "From Google Sheets, imported by hand",
+          "From Google Sheets, synced by hand",
+          "Imported from spreadsheets",
+          "Through Infogram charts",
+          "Synced from Google Sheets and other connected sources",
+          "Typed or pasted in",
+          "Fixed when compiled",
+          "If you code it"
         ]
       },
       "cite": {
@@ -182,18 +249,13 @@
           "",
           "",
           "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
           "Not built in"
-        ]
-      },
-      "data": {
-        "name": "Charts from live data",
-        "more": [
-          "On a schedule",
-          "From linked spreadsheets",
-          "From Google Sheets, imported by hand",
-          "From Google Sheets, synced by hand",
-          "Fixed when compiled",
-          "If you code it"
         ]
       },
       "interactive": {
@@ -204,7 +266,30 @@
           "",
           "",
           "",
+          "",
+          "",
+          "",
+          "",
+          "If you code it, in developer mode",
+          "",
           "If you code it"
+        ]
+      },
+      "plugins": {
+        "name": "Custom plugins",
+        "more": [
+          "Community plugins add element types, from GitHub",
+          "Office add-ins",
+          "Workspace add-ons and Apps Script",
+          "",
+          "Apps built with the Canva Apps SDK",
+          "",
+          "",
+          "",
+          "Integrations, but no plugin API",
+          "Custom CSS and JavaScript in developer mode, not plugins",
+          "LaTeX packages",
+          "Its plugin API"
         ]
       },
       "embed": {
@@ -212,27 +297,62 @@
         "more": [
           "",
           "",
+          "",
+          "",
           "Embeds from supported sites, not your own code",
           "Embeds web pages, not your own code",
+          "Embeds from supported sites",
+          "Embeds from supported sites",
+          "Embeds from supported sites",
+          "Iframes, and your own HTML in developer mode",
           "",
           ""
         ]
       },
-      "translate": {
-        "name": "Multilingual translation support",
+      "platforms": {
+        "name": "Runs on Mac, Windows and Linux",
         "more": [
-          "One presentation in many languages; viewers pick theirs",
-          "PowerPoint translates selected text; Google Slides doesn’t",
-          "Translates a design, one language at a time",
-          "Translates with AI, one language at a time",
-          "One source file per language, kept by hand",
-          "Not built in"
+          "In the browser, and desktop apps for all three",
+          "Mac and Windows apps; Linux only on the web",
+          "In the browser, on any system",
+          "Mac, iPad and iPhone; elsewhere only through iCloud on the web",
+          "In the browser; desktop apps for Mac and Windows",
+          "In the browser",
+          "In the browser",
+          "In the browser; desktop apps for Mac and Windows",
+          "In the browser; desktop apps for Mac and Windows",
+          "In the browser",
+          "Any TeX installation",
+          "Any browser"
+        ]
+      },
+      "offline": {
+        "name": "Works offline",
+        "more": [
+          "The desktop app keeps a copy of your presentations to present and edit offline, and syncs your changes when you’re back online; offline HTML export",
+          "The desktop apps",
+          "In Chrome, with offline mode turned on",
+          "",
+          "Limited: designs opened before going offline",
+          "Export to PDF or PowerPoint to present",
+          "Export to PDF or PowerPoint to present",
+          "Present from the desktop app",
+          "Limited, in the desktop app",
+          "Export to offline HTML to present",
+          "",
+          ""
         ]
       },
       "git": {
         "name": "Git history",
         "more": [
           "Full GitHub integration, tracking, and publishing",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
           "",
           "",
           "",
@@ -248,9 +368,24 @@
           "",
           "",
           "",
+          "",
+          "",
+          "",
+          "",
+          "Built on open-source reveal.js; the hosted service isn’t",
+          "",
           ""
         ]
       }
+    },
+    "tally": "Yes, + partly",
+    "hint": "Hover over a square, or tap it, for the full answer.",
+    "groups": {
+      "editing": "Editing",
+      "ai": "AI",
+      "research": "Research content",
+      "extending": "Extending",
+      "ownership": "Ownership and access"
     }
   },
   "workflow": {
@@ -376,7 +511,11 @@
     },
     "tryWithout": "or try it without an account",
     "detailsLabel": "Details",
-    "billing": { "label": "Billing period", "monthly": "Billed monthly", "yearly": "Billed yearly" },
+    "billing": {
+      "label": "Billing period",
+      "monthly": "Billed monthly",
+      "yearly": "Billed yearly"
+    },
     "perMonth": "/month",
     "perSeat": "/seat/month",
     "selfHostLabel": "Self-hosted · free and unlimited",
@@ -401,6 +540,7 @@
     "project": "Project",
     "license": "License, AGPL-3.0",
     "privacy": "Privacy",
+    "security": "Security",
     "support": "Support",
     "fine": "© 2026 Parallax Presentations LLC. Licensed under AGPL-3.0."
   },
@@ -585,21 +725,81 @@
       "short": "Edit one talk together, live",
       "title": "Write the talk together, at the same time",
       "lede": "Send co-authors an invite link and edit the same presentation at once. Everyone’s changes appear as they’re made, with nothing to save, and the editor shows who’s on which slide and what they’ve selected.",
-      "facts": [["Invite link", "Anyone who opens it while signed in becomes an editor. Turn it off or replace it at any time."], ["Live editing", "Changes arrive as they’re typed. A box someone is typing in stays theirs until they finish."], ["Who’s where", "A picture for each editor, a dot on the slide they’re on, an outline on what they’ve selected."], ["Undo", "Takes back only your own changes, never a co-author’s."], ["History", "Save versions as you go, and restore any of them."], ["AI collaborators", "Give Claude or ChatGPT a link of its own, and it edits beside you like another person."], ["Plans", "Free presentations take one co-author; Pro and Team as many as you like."]],
+      "facts": [
+        [
+          "Invite link",
+          "Anyone who opens it while signed in becomes an editor. Turn it off or replace it at any time."
+        ],
+        [
+          "Live editing",
+          "Changes arrive as they’re typed. A box someone is typing in stays theirs until they finish."
+        ],
+        [
+          "Who’s where",
+          "A picture for each editor, a dot on the slide they’re on, an outline on what they’ve selected."
+        ],
+        [
+          "Undo",
+          "Takes back only your own changes, never a co-author’s."
+        ],
+        [
+          "History",
+          "Save versions as you go, and restore any of them."
+        ],
+        [
+          "AI collaborators",
+          "Give Claude or ChatGPT a link of its own, and it edits beside you like another person."
+        ],
+        [
+          "Plans",
+          "Free presentations take one co-author; Pro and Team as many as you like."
+        ]
+      ],
       "shotAlt": "The Parallax editor with three people and Claude editing one talk: their pictures by the title, outlines on what each has selected, and a note that Maya Chen is editing a text box",
       "caption": "Sam, Maya and Claude at work on one talk, in the real editor.",
-      "links": ["Editing with others", "The tutorial, step by step"]
+      "links": [
+        "Editing with others",
+        "The tutorial, step by step"
+      ]
     },
     "live": {
       "name": "Live links and polls",
       "short": "Your audience follows and answers on their phones",
       "title": "Present live, and let the room answer",
       "lede": "Start Live Present and your audience gets a link that follows your slides as you move through them. Each poll slide shows a QR code and a short address: people answer on their phones, with no account or app, and the votes fill the slide while you talk.",
-      "facts": [["Live link", "Copy it from the LIVE bar. Anyone who opens it sees the slide you’re on, on their own screen."], ["Joining a poll", "Scan the QR code, or type the short address and its six-character code."], ["Kinds of poll", "Multiple choice, quizzes, numbers, ratings, word clouds, Q&A with upvotes, and a market game."], ["On the slide", "Bars, word clouds and graphs fill in as answers arrive. A quiz shows its answer at your click."], ["Afterward", "Each session’s answers for 30 days, as a table or a CSV file."], ["Privacy", "Answers are anonymous. Up to 50 phones on Free, 500 on paid plans."]],
+      "facts": [
+        [
+          "Live link",
+          "Copy it from the LIVE bar. Anyone who opens it sees the slide you’re on, on their own screen."
+        ],
+        [
+          "Joining a poll",
+          "Scan the QR code, or type the short address and its six-character code."
+        ],
+        [
+          "Kinds of poll",
+          "Multiple choice, quizzes, numbers, ratings, word clouds, Q&A with upvotes, and a market game."
+        ],
+        [
+          "On the slide",
+          "Bars, word clouds and graphs fill in as answers arrive. A quiz shows its answer at your click."
+        ],
+        [
+          "Afterward",
+          "Each session’s answers for 30 days, as a table or a CSV file."
+        ],
+        [
+          "Privacy",
+          "Answers are anonymous. Up to 50 phones on Free, 500 on paid plans."
+        ]
+      ],
       "phonesAlt": "Two phones answering polls: one has picked an answer to a multiple-choice question, the other is typing a price",
       "shotAlt": "A poll slide during Live Present: bars for each answer with their percentages, a QR code, the short address and the code K7M2QD, and a LIVE badge counting 24 viewers",
       "caption": "A poll slide in Live Present, and phones answering it.",
-      "links": ["Audience polls", "The tutorial, step by step"]
+      "links": [
+        "Audience polls",
+        "The tutorial, step by step"
+      ]
     },
     "tabs": "Features",
     "new": "New",

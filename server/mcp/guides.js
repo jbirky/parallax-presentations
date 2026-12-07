@@ -699,6 +699,31 @@ const readOptics = el => {
   return [`   parts: ${parts.join('; ') || 'none'}`, `   light: ${sources.join('; ') || 'none'}`, ...what.slice(0, 3).map(l => `   ${clip(l, 200)}`)]
 }
 
+const NN_VIEWS = ['blocks', 'tensors', 'neurons', 'table'], NN_FLOWS = ['down', 'up', 'right']
+const nnShape = s => (!s ? '?' : s.t === 'ids' ? `${s.d[0]} tokens` : s.d.join('×'))
+function makeNeuralNet(spec, cx, template) {
+  only(spec, 'spec', shared.NEURALNET_FIELDS)
+  const start = template ? shared.neuralNetFromTemplate(templateOf(shared.NEURALNET_TEMPLATES, template, 'neuralnet').key, { dark: cx.dark }) : {}
+  const given = plain(spec, 'spec', 40000)
+  if (!template && typeof given.spec !== 'string') fail('A neural network needs spec.spec: its layers as text, one a line ("input 1x28x28\\nconv 32 k3\\nrelu\\n…"), or a template to start from.')
+  if (given.view !== undefined) oneOf(given.view, 'view', NN_VIEWS)
+  if (given.flow !== undefined) oneOf(given.flow, 'flow', NN_FLOWS)
+  if (given.steps !== undefined && !Array.isArray(given.steps)) fail('steps must be a list, such as [{ "build": true }, { "zoom": "Conv 5×5, 6" }].')
+  const m = shared.neuralNetModel({ theme: cx.dark ? 'dark' : 'light', ...start, ...given })
+  const { M } = shared.neuralNetAnalysis(m)
+  if (!M.nodes.length) fail('The spec has no layers. Start it with an input: input 3x224x224, input 784 or input 128 tokens.')
+  if (M.errors.length) fail(`The spec has ${plural(M.errors.length, 'problem')}: ${M.errors.slice(0, 6).map(e => `line ${e.line}: ${e.msg}`).join('; ')}.`)
+  for (const p of [m.zoom, ...m.steps.filter(s => s.zoom).map(s => s.zoom)]) {
+    if (p && !shared.neuralNetPathOk(m, p)) fail(`The path ${json(p)} doesn't lead anywhere in this network. A path is names joined by " › ": a layer's label (or @name, with #2 for the second of a label), then a tensor (Input, Output, Filters, Bias, …), then "channel N", then a unit's index, as "(3, 14, 9)".`)
+  }
+  const n = shared.neuralNetStepCount(m)
+  return { fields: pick(m, shared.NEURALNET_FIELDS), notes: [`${M.total.toLocaleString('en-US')} parameters in ${plural(M.nodes.length, 'layer')}; ${M.nodes.filter(x => x.type === 'input').map(x => nnShape(x.out)).join(', ')} in, ${nnShape(M.output)} out${n ? `; ${plural(n, 'slide step')}` : ''}.`] }
+}
+const readNeuralNet = el => {
+  const { M } = shared.neuralNetAnalysis(el)
+  return [`   spec: ${json(clip(el.spec, 400))}`, `   view: ${el.view || 'blocks'}; ${M.errors.length ? plural(M.errors.length, 'problem') : `${M.total.toLocaleString('en-US')} parameters`}${el.zoom ? `; zoomed to ${json(el.zoom)}` : ''}${(el.steps || []).length ? `; ${plural(shared.neuralNetStepCount(el), 'slide step')}` : ''}`]
+}
+
 function makeGeometry(spec, cx, template, size) {
   only(spec, 'spec', shared.GEOMETRY_FIELDS)
   const W = size.w, H = size.h
@@ -927,6 +952,19 @@ The result says where the image is and works the lens or mirror equation, so che
 
 Example: { "op": "add_element", "slide": 3, "type": "raydiagram", "spec": { "parts": [ { "id": "L1", "kind": "lens", "x": 0, "f": 10, "aperture": 4, "label": "L" } ], "sources": [ { "id": "O1", "kind": "object", "x": -25, "h": 3, "rays": [ { "kind": "parallel", "on": true, "step": 1 }, { "kind": "center", "on": true, "step": 2 }, { "kind": "focal", "on": true, "step": 3 } ] } ], "image": { "show": true, "label": "I", "step": 4 } } }`,
   },
+  neuralnet: {
+    label: 'Neural network', about: 'A deep learning architecture written as text, one layer a line, drawn as blocks, 3D tensors, neurons or a table, with every shape and parameter worked out; clicks zoom into a layer, its tensors and one unit; built up or passed through at steps.',
+    keepsShape: false, make: makeNeuralNet, templates: shared.NEURALNET_TEMPLATES, size: shared.neuralNetBox, fit: { cap: 1, fw: 0.9, fh: 0.82 }, read: readNeuralNet, fromTemplate: true,
+    text: `spec: { "spec": "the layers, one a line", and optional title (the network's name), view ("blocks", "tensors", "neurons" (fully connected only) or "table"), flow ("down", "up" or "right"; blocks), fold (norms and activations drawn on the layer before; default true), shapes (on the arrows; default true), open ({ "Block name": true }: blocks open at rest), zoom (a path to rest at, below), explore ("all": clicks zoom in while presenting, or "none"), theme ("dark" or "light"), steps, stepStart }.
+
+The spec: shapes leave out the batch and are channels first. A line is a layer, or several between commas; # starts a comment; "Label" names a layer's box. input 3x224x224 | input 784 | input 128 tokens | input 50x300 (a sequence); 784 -> 128 relu -> 10 softmax (a fully connected network on one line); conv 64 k3 s2 p1 (also same, d2, g32, nobias); convT 64 k2 s2; maxpool 2 | avgpool 2 | gap | upsample 2 | flatten; linear 10; bn | ln | gn 32 | dropout 0.1; relu | gelu | silu | sigmoid | tanh | leakyrelu | softmax; @x after a layer names its tensor (a line of only @x names the tensor so far); add @x | concat @x | addnorm @x (Add & Norm); from @x starts a branch beside the main path; block "Name" x6 collapsed … end (repeated blocks must give back the shape they take); column "Decoder" starts a second stack with its own input, and crossattn 8 @enc reads the first; turn sends it back the way it came (a U-Net). Transformers: embed 32000 512 | pos (sinusoidal) or pos learned | attn 8 (masked: add masked) | crossattn 8 @x | ffn 2048 (add gelu for GELU) | patch 16 768 | cls | takecls | meanpool; recurrent: lstm 256 (add bi and last) | gru 128.
+
+steps, in order: { "build": true } (a slide step a layer), { "pass": "forward" } or { "pass": "backward" } (a step a layer), { "open": "Block name" }, { "close": "Block name" }, { "zoom": "path" } ("" zooms back out). A path is names joined by " › ": a layer's label (or @name; "ReLU #2" for the second ReLU), then one of its tensors (Input, Output, Filters, Bias, W_Q, Attention weights, …), then "channel 3", then a unit's index, as "(3, 14, 9)". The values shown zoomed in are illustrative (seeded weights), and labeled so.
+
+The result gives the parameter count and the shapes in and out, so check them against the paper.
+
+Example: { "op": "add_element", "slide": 3, "type": "neuralnet", "spec": { "title": "LeNet-5", "view": "tensors", "flow": "right", "spec": "input 1x32x32 \"Digit\"\nconv 6 k5\nrelu\nmaxpool 2\nconv 16 k5\nrelu\nmaxpool 2\nflatten\nlinear 120\nrelu\nlinear 84\nrelu\nlinear 10 \"Classes\"", "steps": [ { "build": true }, { "zoom": "Conv 5×5, 6 › Output › channel 3" }, { "zoom": "" } ] } }`,
+  },
   music: {
     label: 'Music notation', about: 'A melody, scale, chord progression or piano score engraved on staves from ABC notation, with lyrics, chord symbols and dynamics; revealed a measure or a line a step, and played from a button while presenting.',
     keepsShape: true, make: makeMusic, templates: shared.MUSIC_TEMPLATES, size: shared.musicBox, fit: { cap: 1, fw: 0.9, fh: 0.82 }, read: readMusic, fromTemplate: true,
@@ -992,7 +1030,7 @@ const FIELDS = {
   timeline: ['startDate', 'endDate', 'items', 'tickSpacing', 'lineColor', 'dotColor', 'textColor', 'fontSize'],
   poll: POLL_KEYS,
   ...Object.fromEntries(Object.entries(PART_DIAGRAMS).map(([type, d]) => [type, d.fields])),
-  venn: shared.VENN_FIELDS, timing: shared.TIMING_FIELDS, gantt: shared.GANTT_FIELDS, chart: shared.CHART_FIELDS, music: shared.MUSIC_FIELDS, imageviewer: shared.VIEWER_FIELDS, raydiagram: shared.OPTICS_FIELDS, geometry: shared.GEOMETRY_FIELDS, periodic: shared.PERIODIC_FIELDS, harmonics: shared.HARMONICS_FIELDS,
+  venn: shared.VENN_FIELDS, timing: shared.TIMING_FIELDS, gantt: shared.GANTT_FIELDS, chart: shared.CHART_FIELDS, music: shared.MUSIC_FIELDS, imageviewer: shared.VIEWER_FIELDS, raydiagram: shared.OPTICS_FIELDS, neuralnet: shared.NEURALNET_FIELDS, geometry: shared.GEOMETRY_FIELDS, periodic: shared.PERIODIC_FIELDS, harmonics: shared.HARMONICS_FIELDS,
 }
 
 const TYPES = Object.keys(GUIDES)

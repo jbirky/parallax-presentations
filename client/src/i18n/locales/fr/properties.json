@@ -81,6 +81,7 @@
     "music": "Partition",
     "imageviewer": "Visionneuse d’images",
     "raydiagram": "Tracé de rayons",
+    "neuralnet": "Réseau de neurones",
     "geometry": "Construction géométrique",
     "molecule": "Molécule",
     "periodic": "Tableau périodique",
@@ -265,6 +266,10 @@
   "ray": {
     "edit": "Modifier le tracé de rayons…",
     "hint": "Le canevas montre tous les rayons. Double-cliquez pour le modifier."
+  },
+  "neuralnet": {
+    "edit": "Modifier le réseau de neurones…",
+    "hint": "Le canevas montre le réseau au repos. Double-cliquez pour le modifier."
   },
   "geometry": {
     "edit": "Modifier la géométrie…",

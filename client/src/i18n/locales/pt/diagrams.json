@@ -955,5 +955,75 @@
     "tikzNote": "TikZ simples em centímetros, com arrows.meta e decorations.markings.",
     "noSteps": "Tudo aparece de uma vez. Dê etapas aos raios para montar o diagrama.",
     "snapNote": "Encaixa em 0,5 cm e 5°. Alt posiciona livremente, Shift gira livremente ou tira uma lente do eixo."
+  },
+  "neuralnet": {
+    "title": "Rede neural",
+    "hint": "Escreva uma camada por linha. Aponte para uma camada para ver o seu cartão; clique para aproximar; clique num bloco para o abrir ou fechar.",
+    "hintZoomed": "Clique no que está dentro para ir mais fundo. O caminho acima volta atrás, e Esc afasta um nível.",
+    "templates": {
+      "mlp": "MLP para MNIST",
+      "lenet": "LeNet-5",
+      "resnet": "ResNet-18",
+      "unet": "U-Net",
+      "transformer": "Transformer",
+      "vit": "Vision Transformer (ViT-B/16)",
+      "lstm": "Classificador LSTM"
+    },
+    "spec": "Especificação",
+    "specLabel": "A rede, uma camada por linha",
+    "problems": {
+      "one": "{count} problema",
+      "other": "{count} problemas"
+    },
+    "stats": "{params} parâmetros · {layers} camadas com pesos",
+    "line": "Linha {n}",
+    "tabs": {
+      "card": "Cartão",
+      "settings": "Definições"
+    },
+    "slideSteps": {
+      "one": "{count} passo de diapositivo",
+      "other": "{count} passos de diapositivo"
+    },
+    "stepBuild": "Construí-la camada a camada",
+    "stepForward": "Passagem para a frente",
+    "stepBackward": "Passagem para trás",
+    "stepOpen": "Abrir {name}",
+    "stepClose": "Fechar {name}",
+    "stepZoom": "Aproximar de {path}",
+    "stepZoomOut": "Afastar até à rede",
+    "brokenStep": "Isto já não leva a lado nenhum na rede",
+    "addStep": "Adicionar um passo",
+    "zoomHereStep": "Aproximar aqui como passo",
+    "openBlock": "Abrir ou fechar um bloco…",
+    "stepsNote": "Uma construção ou uma passagem ocupa um passo de diapositivo por camada; abrir um bloco ou aproximar ocupa um.",
+    "titleNote": "O seu nome, no seu cartão e no início do caminho.",
+    "onSlide": "No diapositivo",
+    "restingAt": "Aproximada em {path}",
+    "restingWhole": "A rede inteira",
+    "restHere": "Mostrar este nível no diapositivo",
+    "restWhole": "Mostrar a rede inteira",
+    "blocksNote": "Os blocos abertos ou fechados na tela ficam assim no diapositivo.",
+    "explore": "Ao apresentar",
+    "exploreAll": "Os cliques aproximam",
+    "exploreNone": "Só cartões",
+    "exploreNote": "Com cliques, o diapositivo apresentado funciona como esta tela: aponte para uma camada para ver o cartão, clique para aproximar e clique no caminho para voltar.",
+    "copyCode": "Copiar código",
+    "pytorchNote": "Um nn.Module para a especificação: os blocos repetidos passam a classes próprias e os tensores com nome a variáveis.",
+    "view": "Vista",
+    "views": {
+      "blocks": "Blocos",
+      "tensors": "Tensores",
+      "neurons": "Neurónios",
+      "table": "Tabela"
+    },
+    "flow": "Sentido",
+    "flows": {
+      "down": "Para baixo",
+      "up": "Para cima",
+      "right": "Para a direita"
+    },
+    "fold": "Recolher normalizações e ativações",
+    "shapes": "Formas nas setas"
   }
 }

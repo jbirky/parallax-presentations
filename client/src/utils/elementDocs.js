@@ -11,7 +11,7 @@
 import {
   Type, Spline, Image, Shapes, Star, CircleDot, Pencil, Table2, Sigma, Hexagon, Code2, Hash, Variable,
   Video, Music, Box, FileCode, Clock, ChartSpline, Atom, CircuitBoard, Binary, ArrowDownToDot, Blend,
-  Activity, ChartGantt, ChartBarBig, FileMusic, ScanSearch, Aperture, DraftingCompass, FlaskConical, Grid3x3, Globe, Puzzle, Vote,
+  Activity, ChartGantt, ChartBarBig, FileMusic, ScanSearch, Aperture, BrainCircuit, DraftingCompass, FlaskConical, Grid3x3, Globe, Puzzle, Vote,
 } from 'lucide-react'
 
 export const ELEMENT_DOCS = {
@@ -48,6 +48,7 @@ export const ELEMENT_DOCS = {
   imageviewer: { name: 'Image viewer', icon: ScanSearch, page: 'tutorials/image-viewer' },
   music: { name: 'Music notation', plural: 'scores', icon: FileMusic, page: 'tutorials/music-notation' },
   raydiagram: { name: 'Ray diagram', icon: Aperture, page: 'tutorials/ray-diagrams' },
+  neuralnet: { name: 'Neural network', icon: BrainCircuit, page: 'tutorials/neural-networks' },
   geometry: { name: 'Geometry construction', icon: DraftingCompass, page: 'tutorials/geometry-constructions' },
   molecule: { name: 'Molecule', icon: FlaskConical, page: 'tutorials/molecules' },
   periodic: { name: 'Periodic table', plural: 'periodic tables', icon: Grid3x3, page: 'tutorials/periodic-table' },

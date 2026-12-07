@@ -955,5 +955,75 @@
     "tikzNote": "TikZ simple en centimètres, avec arrows.meta et decorations.markings.",
     "noSteps": "Tout apparaît d’un coup. Donnez des étapes aux rayons pour construire le schéma.",
     "snapNote": "S’aimante à 0.5 cm et 5°. Alt place librement, Shift tourne librement ou écarte une lentille de l’axe."
+  },
+  "neuralnet": {
+    "title": "Réseau de neurones",
+    "hint": "Écrivez une couche par ligne. Pointez une couche pour sa fiche ; cliquez pour zoomer ; cliquez sur un bloc pour l’ouvrir ou le fermer.",
+    "hintZoomed": "Cliquez sur ce qui est à l’intérieur pour aller plus loin. Le fil d’Ariane en haut revient en arrière, et Échap dézoome d’un niveau.",
+    "templates": {
+      "mlp": "MLP pour MNIST",
+      "lenet": "LeNet-5",
+      "resnet": "ResNet-18",
+      "unet": "U-Net",
+      "transformer": "Transformer",
+      "vit": "Vision Transformer (ViT-B/16)",
+      "lstm": "Classifieur LSTM"
+    },
+    "spec": "Spécification",
+    "specLabel": "Le réseau, une couche par ligne",
+    "problems": {
+      "one": "{count} problème",
+      "other": "{count} problèmes"
+    },
+    "stats": "{params} paramètres · {layers} couches avec des poids",
+    "line": "Ligne {n}",
+    "tabs": {
+      "card": "Fiche",
+      "settings": "Réglages"
+    },
+    "slideSteps": {
+      "one": "{count} étape de diapositive",
+      "other": "{count} étapes de diapositive"
+    },
+    "stepBuild": "La construire couche par couche",
+    "stepForward": "Passe avant",
+    "stepBackward": "Passe arrière",
+    "stepOpen": "Ouvrir {name}",
+    "stepClose": "Fermer {name}",
+    "stepZoom": "Zoomer sur {path}",
+    "stepZoomOut": "Revenir au réseau",
+    "brokenStep": "Ceci ne mène plus nulle part dans le réseau",
+    "addStep": "Ajouter une étape",
+    "zoomHereStep": "Zoomer ici comme étape",
+    "openBlock": "Ouvrir ou fermer un bloc…",
+    "stepsNote": "Une construction ou une passe prend une étape de diapositive par couche ; ouvrir un bloc ou zoomer en prend une.",
+    "titleNote": "Son nom, dans sa fiche et au début du fil d’Ariane.",
+    "onSlide": "Sur la diapositive",
+    "restingAt": "Zoomé sur {path}",
+    "restingWhole": "Le réseau entier",
+    "restHere": "Montrer ce niveau sur la diapositive",
+    "restWhole": "Montrer le réseau entier",
+    "blocksNote": "Les blocs ouverts ou fermés sur le canevas le restent sur la diapositive.",
+    "explore": "En présentation",
+    "exploreAll": "Les clics zooment",
+    "exploreNone": "Fiches seulement",
+    "exploreNote": "Avec les clics, la diapositive présentée fonctionne comme ce canevas : pointez une couche pour sa fiche, cliquez pour zoomer, et cliquez sur le fil d’Ariane pour revenir.",
+    "copyCode": "Copier le code",
+    "pytorchNote": "Un nn.Module pour la spécification : les blocs répétés deviennent leurs propres classes, et les tenseurs nommés des variables.",
+    "view": "Vue",
+    "views": {
+      "blocks": "Blocs",
+      "tensors": "Tenseurs",
+      "neurons": "Neurones",
+      "table": "Tableau"
+    },
+    "flow": "Sens",
+    "flows": {
+      "down": "Vers le bas",
+      "up": "Vers le haut",
+      "right": "Vers la droite"
+    },
+    "fold": "Replier normalisations et activations",
+    "shapes": "Formes sur les flèches"
   }
 }

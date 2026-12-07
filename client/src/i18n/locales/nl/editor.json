@@ -262,6 +262,8 @@
     "vennDiagramTitle": "Verzamelingen gearceerd via een expressie of door op gebieden te klikken",
     "timingDiagram": "Timingdiagram",
     "timingDiagramTitle": "Golfvormen van klok, signalen en bussen",
+    "neuralNet": "Neuraal netwerk",
+    "neuralNetTitle": "Lagen als blokken, tensoren of neuronen, met elke vorm en parameter uitgerekend; klik om in te zoomen tot één eenheid",
     "rayDiagram": "Stralengang",
     "rayDiagramTitle": "Lenzen, spiegels, prisma's en glas, met elke straal gevolgd en het beeld gevonden",
     "timeline": "Tijdlijn",
@@ -599,5 +601,36 @@
     "p5Sketch": "p5.js-schets",
     "codeBlock": "Codeblok",
     "latexHint": "Ondersteunt KaTeX-wiskunde, LaTeX-tabellen (LaTeX.js) en TikZ-diagrammen (TikZJax)"
+  },
+  "conflicts": {
+    "title": {
+      "one": "{count} conflict met de site",
+      "other": "{count} conflicten met de site"
+    },
+    "intro": "Deze zijn zowel offline als op de site gewijzigd. Bij het samenvoegen is één kant behouden; kies welke je wilt houden.",
+    "show": "Tonen",
+    "hide": "Verbergen",
+    "goTo": "Naar dia",
+    "presentation": "Presentatie",
+    "slide": "Dia {n}",
+    "slideGone": "Een dia die er niet meer is",
+    "offline": "Offline",
+    "offlineOn": "Offline op {device}",
+    "online": "Op de site",
+    "kept": "nu behouden",
+    "empty": "(leeg)",
+    "keepOffline": "Offline behouden",
+    "keepOnline": "Die van de site behouden",
+    "deletedOnline": "Verwijderd op de site, maar offline gewijzigd.",
+    "deletedOffline": "Offline verwijderd, maar op de site gewijzigd.",
+    "restore": "Terugzetten",
+    "leaveDeleted": "Verwijderd laten",
+    "field": {
+      "text": "Tekst",
+      "notes": "Sprekersnotities",
+      "title": "Titel",
+      "position": "Positie",
+      "size": "Grootte"
+    }
   }
 }

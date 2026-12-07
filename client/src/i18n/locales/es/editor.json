@@ -262,6 +262,8 @@
     "vennDiagramTitle": "Conjuntos sombreados a partir de una expresión o haciendo clic en regiones",
     "timingDiagram": "Diagrama de tiempos",
     "timingDiagramTitle": "Formas de onda de reloj, señales y buses",
+    "neuralNet": "Red neuronal",
+    "neuralNetTitle": "Capas como bloques, tensores o neuronas, con cada forma y cada parámetro calculados; haz clic para acercarte hasta una unidad",
     "rayDiagram": "Diagrama de rayos",
     "rayDiagramTitle": "Lentes, espejos, prismas y vidrio, con cada rayo trazado y la imagen encontrada",
     "timeline": "Línea de tiempo",
@@ -599,5 +601,36 @@
     "p5Sketch": "Sketch de p5.js",
     "codeBlock": "Bloque de código",
     "latexHint": "Admite matemáticas con KaTeX, tablas LaTeX (LaTeX.js) y diagramas TikZ (TikZJax)"
+  },
+  "conflicts": {
+    "title": {
+      "one": "{count} conflicto con el sitio",
+      "other": "{count} conflictos con el sitio"
+    },
+    "intro": "Esto se cambió tanto sin conexión como en el sitio. La combinación conservó una de las versiones; elige cuál quieres conservar.",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "goTo": "Ir a la diapositiva",
+    "presentation": "Presentación",
+    "slide": "Diapositiva {n}",
+    "slideGone": "Una diapositiva que ya no está",
+    "offline": "Sin conexión",
+    "offlineOn": "Sin conexión en {device}",
+    "online": "En el sitio",
+    "kept": "conservada ahora",
+    "empty": "(vacío)",
+    "keepOffline": "Conservar la versión sin conexión",
+    "keepOnline": "Conservar la del sitio",
+    "deletedOnline": "Se eliminó en el sitio, pero se cambió sin conexión.",
+    "deletedOffline": "Se eliminó sin conexión, pero se cambió en el sitio.",
+    "restore": "Restaurarla",
+    "leaveDeleted": "Dejarla eliminada",
+    "field": {
+      "text": "Texto",
+      "notes": "Notas del orador",
+      "title": "Título",
+      "position": "Posición",
+      "size": "Tamaño"
+    }
   }
 }

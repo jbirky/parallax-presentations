@@ -78,6 +78,7 @@
     "music": "Music notation",
     "imageviewer": "Image viewer",
     "raydiagram": "Ray diagram",
+    "neuralnet": "Neural network",
     "geometry": "Geometry construction",
     "molecule": "Molecule",
     "periodic": "Periodic table",
@@ -262,6 +263,10 @@
   "ray": {
     "edit": "Edit Ray Diagram…",
     "hint": "The canvas shows every ray. Double-click to edit it."
+  },
+  "neuralnet": {
+    "edit": "Edit Neural Network…",
+    "hint": "The canvas shows the network as it rests. Double-click to edit it."
   },
   "geometry": {
     "edit": "Edit Geometry…",

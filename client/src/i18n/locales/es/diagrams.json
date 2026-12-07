@@ -955,5 +955,75 @@
     "tikzNote": "TikZ simple en centímetros, con arrows.meta y decorations.markings.",
     "noSteps": "Todo aparece de una vez. Da pasos a los rayos para construirlo.",
     "snapNote": "Se ajusta a 0.5 cm y 5°. Alt coloca libremente, Shift gira libremente o separa una lente del eje."
+  },
+  "neuralnet": {
+    "title": "Red neuronal",
+    "hint": "Escribe una capa por línea. Señala una capa para ver su ficha; haz clic para acercarte; haz clic en un bloque para abrirlo o cerrarlo.",
+    "hintZoomed": "Haz clic en lo que hay dentro para seguir entrando. La ruta de arriba vuelve atrás y Esc aleja un nivel.",
+    "templates": {
+      "mlp": "MLP para MNIST",
+      "lenet": "LeNet-5",
+      "resnet": "ResNet-18",
+      "unet": "U-Net",
+      "transformer": "Transformer",
+      "vit": "Vision Transformer (ViT-B/16)",
+      "lstm": "Clasificador LSTM"
+    },
+    "spec": "Especificación",
+    "specLabel": "La red, una capa por línea",
+    "problems": {
+      "one": "{count} problema",
+      "other": "{count} problemas"
+    },
+    "stats": "{params} parámetros · {layers} capas con pesos",
+    "line": "Línea {n}",
+    "tabs": {
+      "card": "Ficha",
+      "settings": "Ajustes"
+    },
+    "slideSteps": {
+      "one": "{count} paso de diapositiva",
+      "other": "{count} pasos de diapositiva"
+    },
+    "stepBuild": "Construirla capa a capa",
+    "stepForward": "Pasada hacia delante",
+    "stepBackward": "Pasada hacia atrás",
+    "stepOpen": "Abrir {name}",
+    "stepClose": "Cerrar {name}",
+    "stepZoom": "Acercar a {path}",
+    "stepZoomOut": "Alejar hasta la red",
+    "brokenStep": "Esto ya no lleva a ninguna parte de la red",
+    "addStep": "Añadir un paso",
+    "zoomHereStep": "Acercar aquí como paso",
+    "openBlock": "Abrir o cerrar un bloque…",
+    "stepsNote": "Una construcción o una pasada ocupa un paso de diapositiva por capa; abrir un bloque o acercar ocupa uno.",
+    "titleNote": "Su nombre, en su ficha y al principio de la ruta.",
+    "onSlide": "En la diapositiva",
+    "restingAt": "Acercada a {path}",
+    "restingWhole": "La red entera",
+    "restHere": "Mostrar este nivel en la diapositiva",
+    "restWhole": "Mostrar la red entera",
+    "blocksNote": "Los bloques abiertos o cerrados en el lienzo quedan así en la diapositiva.",
+    "explore": "Al presentar",
+    "exploreAll": "Los clics acercan",
+    "exploreNone": "Solo fichas",
+    "exploreNote": "Con clics, la diapositiva presentada funciona como este lienzo: señala una capa para ver su ficha, haz clic para acercarte y haz clic en la ruta para volver.",
+    "copyCode": "Copiar código",
+    "pytorchNote": "Un nn.Module para la especificación: los bloques repetidos pasan a ser clases propias y los tensores con nombre, variables.",
+    "view": "Vista",
+    "views": {
+      "blocks": "Bloques",
+      "tensors": "Tensores",
+      "neurons": "Neuronas",
+      "table": "Tabla"
+    },
+    "flow": "Sentido",
+    "flows": {
+      "down": "Abajo",
+      "up": "Arriba",
+      "right": "Derecha"
+    },
+    "fold": "Plegar normalizaciones y activaciones",
+    "shapes": "Formas en las flechas"
   }
 }

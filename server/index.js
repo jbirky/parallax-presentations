@@ -20,9 +20,15 @@ const createStorage = require('./storage')
 const storage = createStorage()
 const { authStack, requireUser, isAdmin, IS_CLOUD, AUTH_PROVIDER, PLAN_LIMITS } = require('./middleware/auth')
 const { vendorFiles } = require('./middleware/vendor')
-const { isR2Enabled, streamFromR2, putBufferToR2, deleteFromR2, deleteManyFromR2 } = require('./services/r2')
+// The hosted service stores people's GitHub, Zotero and Zenodo tokens,
+// translation keys and live datasets' secrets encrypted, so it won't start
+// without the key
+if (IS_CLOUD && !require('./utils/crypto').hasEncryptionKey()) {
+  throw new Error('PARALLAX_ENCRYPTION_KEY must be 64 hex characters in cloud mode (openssl rand -hex 32)')
+}
+const { isR2Enabled, streamFromR2, putBufferToR2, deleteFromR2, deleteManyFromR2, uploadToR2 } = require('./services/r2')
 const { handleUpload: r2Upload, deletePresentationAndFiles } = require('./services/upload-service')
-const { setUploadHeaders } = require('./utils/upload-headers')
+const { setUploadHeaders, uploadContentType } = require('./utils/upload-headers')
 const { localizeLibraries } = require('./services/libraries')
 const {
   GUEST_IDLE_HOURS, isGuestModeEnabled, verifyTurnstile, guestSessionsMayExist,
@@ -77,7 +83,7 @@ const { resultsCsv } = require('./services/live-results')
 const {
   corsConfig, helmetConfig, clientIpKey, apiLimiter, uploadLimiter, sourceFetchLimiter, pluginImportLimiter, authLimiter, deckPageLimiter, mcpLinkLimiter, mcpMissLimiter, mcpTokenLimiter, statsLimiter, localOnly, listenHost,
   presenterLimiter, liveAudienceLimiter, liveVoteLimiter,
-  requireValidId, requireValidSlug, requireValidSHA, validateUpload, isValidUUID,
+  requireValidId, requireValidSlug, requireValidSHA, validateUpload, isValidUUID, ALLOWED_UPLOAD_EXTENSIONS,
   safeErrorMessage, PUBLIC_ORIGIN,
 } = require('./middleware/security')
 
@@ -124,6 +130,27 @@ const storageQuota = uploadQuota(storage)
 // Owner or editor of the presentation in the route's :id (or another param)
 const deckAccess = (param = 'id') => deckAccessFor(storage, param)
 
+// The desktop app's copies of cloud presentations (services/cloud-mirror.js):
+// opened and saved under their own ids, as this app's own presentations are,
+// when its own storage doesn't have the id, and edited live over /collab
+// from their replicas (services/local-collab.js), with or without a network
+let localCollab = null
+if (CLOUD_DIR) {
+  const mirror = require('./services/cloud-mirror')
+  const ownGet = storage.getPresentation.bind(storage)
+  const ownUpdate = storage.updatePresentation.bind(storage)
+  storage.getPresentation = async (id, ...rest) => (await ownGet(id, ...rest)) || mirror.replicaPresentation(CLOUD_DIR, id)
+  storage.updatePresentation = async (id, data, ...rest) =>
+    (await ownGet(id)) ? ownUpdate(id, data, ...rest) : mirror.saveReplicaPresentation(CLOUD_DIR, id, data)
+  const { createLocalCollab } = require('./services/local-collab')
+  localCollab = createLocalCollab({
+    replicas: mirror.replicas,
+    deckInfo: id => mirror.deckInfo(CLOUD_DIR, id),
+    onOpen: mirror.openLive,
+    onClose: mirror.closeLive,
+  })
+}
+
 // Live editing over a WebSocket at /collab (cloud only; services/collab.js).
 // Hocuspocus needs Node 22, which the desktop app's server may not have, so
 // it's loaded only here. Reading a presentation stores its live edits first,
@@ -131,7 +158,19 @@ const deckAccess = (param = 'id') => deckAccessFor(storage, param)
 let collab = null
 if (IS_CLOUD && storage.query) {
   const { createCollab } = require('./services/collab')
-  collab = createCollab({ storage, userIdForToken, ipOf: req => req.headers['cf-connecting-ip'] || req.socket.remoteAddress })
+  const { deviceEditVersion } = require('./services/sync-feed')
+  collab = createCollab({
+    storage,
+    userIdForToken,
+    // The desktop app's copy, with its device token (services/sync-feed.js);
+    // mcpOAuth is made further down, before the server listens
+    deviceForToken: async token => {
+      const account = await mcpOAuth?.account(token)
+      return account && !account.off && account.device ? { id: account.id, userId: account.userId, name: account.name } : null
+    },
+    beforeDeviceEdit: change => deviceEditVersion(storage, change),
+    ipOf: req => req.headers['cf-connecting-ip'] || req.socket.remoteAddress,
+  })
   storage.beforeRead = collab.flush
   storage.liveSave = collab.applySave
   // Stopping the server stores every open document first
@@ -488,8 +527,9 @@ app.get('/templates/:slug/slides/:key/:n.jpg', (req, res, next) => {
 const pluginPages = require('./services/plugin-pages')
 const GALLERY_SLUG = /^[a-z0-9][a-z0-9_-]{0,63}$/
 const pageAnalytics = () => (analyticsOn ? { websiteId: UMAMI_WEBSITE_ID } : null)
-// /privacy and /support: the hosted service's privacy policy, and where to
-// find help (services/legal-pages.js, from server/content/*.md). Cloud only.
+// /privacy, /security and /support: the hosted service's privacy policy, how
+// it protects data (with /.well-known/security.txt), and where to find help
+// (services/legal-pages.js, from server/content/*.md). Cloud only.
 const legalPages = require('./services/legal-pages')
 const translationServices = require('./services/translation-services')
 for (const name of legalPages.LEGAL_PAGES) {
@@ -497,12 +537,19 @@ for (const name of legalPages.LEGAL_PAGES) {
     if (!IS_CLOUD) return next()
     try {
       res.vary('Accept-Language').vary('Cookie')
-      res.type('html').send(await legalPages.legalPage(name, { origin: siteOrigin(req), analytics: pageAnalytics(), index: SEARCH_INDEXING, lang: sitePageLang(req).lang }))
+      const page = await legalPages.legalPage(name, { origin: siteOrigin(req), analytics: pageAnalytics(), index: SEARCH_INDEXING, lang: sitePageLang(req).lang })
+      // A page not written yet (the terms of service, for now)
+      if (!page) return next()
+      res.type('html').send(page)
     } catch (err) {
       next(err)
     }
   })
 }
+app.get('/.well-known/security.txt', deckPageLimiter, (req, res, next) => {
+  if (!IS_CLOUD) return next()
+  res.type('text/plain').send(legalPages.securityTxt({ origin: siteOrigin(req) }))
+})
 app.get('/plugins', deckPageLimiter, async (req, res, next) => {
   if (!IS_CLOUD) return next()
   try {
@@ -1008,6 +1055,27 @@ if (IS_CLOUD && storage.query) {
     },
     localFile: uploadsFile,
     limiter: apiLimiter,
+    // Files added to a deck on the computer (level 2), under the names the
+    // app gave them, with the plan's limits of any upload
+    quota: storageQuota,
+    allowedExtensions: ALLOWED_UPLOAD_EXTENSIONS,
+    keep: async (tmp, { name, deckId, ownerId, sha256 }) => {
+      const contentType = uploadContentType(name)
+      let storageKey = `local:${name}`
+      let size = fs.statSync(tmp).size
+      if (isR2Enabled()) {
+        storageKey = `${ownerId}/${name}`
+        ;({ size } = await uploadToR2(tmp, storageKey, contentType))
+      } else {
+        const dest = uploadsFile(name)
+        if (!dest) throw new Error('Not a file name')
+        fs.ensureDirSync(path.dirname(dest))
+        fs.copySync(tmp, dest)
+      }
+      await storage.query(
+        'INSERT INTO uploads (id, presentation_id, user_id, filename, storage_key, content_type, size_bytes, file_hash) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)',
+        [uuidv4(), deckId, ownerId, name, storageKey, contentType, size, sha256])
+    },
   }))
 }
 
@@ -1107,6 +1175,30 @@ app.get('/api/me', async (req, res) => {
     })
   } catch (err) { res.status(500).json({ error: safeErrorMessage(err) }) }
 })
+
+// --- The terms and policies an account agrees to (cloud only, signed-in
+// accounts; services/agreements.js). GET /api/me/agreements: { pending }, the
+// documents still to agree to; POST { versions: { <document>: <version> } }
+// agrees to them (409 if one changed meanwhile). The app asks before
+// anything else (client/src/components/AgreementGate.jsx).
+const agreements = require('./services/agreements')
+function agreementRoute(handler) {
+  return async (req, res) => {
+    if (!IS_CLOUD || !storage.query || req.isGuest || !req.userId) return res.status(404).json({ error: 'Not found' })
+    try {
+      await handler(req, res)
+    } catch (err) {
+      if (err instanceof agreements.AgreementError) return res.status(err.status).json({ error: err.message, code: err.code })
+      res.status(500).json({ error: safeErrorMessage(err) })
+    }
+  }
+}
+app.get('/api/me/agreements', agreementRoute(async (req, res) => {
+  res.json({ pending: await agreements.pending(storage, req.userId) })
+}))
+app.post('/api/me/agreements', agreementRoute(async (req, res) => {
+  res.json({ pending: await agreements.accept(storage, req.userId, req.body?.versions) })
+}))
 
 // --- The sign-up questions (cloud only, signed-in accounts; services/signup-survey.js) ---
 // GET /api/me/survey: { questions, answers }; PUT saves answers (every
@@ -2819,6 +2911,8 @@ app.post('/api/presentations/:id/upload', requireValidId(), deckAccess(), canEdi
       })
       return res.json(result)
     }
+    // A copy of a cloud presentation (the desktop app): the app sends the file on
+    if (CLOUD_DIR && pres.cloudCopy) require('./services/cloud-mirror').uploaded(req.params.id, path.basename(filePath))
     res.json({ url: `/uploads/${req.params.id}/${path.basename(filePath)}` })
   } catch (err) {
     res.status(500).json({ error: safeErrorMessage(err) })
@@ -5278,9 +5372,11 @@ async function startServer(port) {
   })
 }
 
-// Serves live editing's WebSocket on an HTTP server, in the cloud version
+// Serves live editing's WebSocket on an HTTP server: in the cloud version,
+// and in the desktop app for its copies of cloud presentations
 function attachLiveEditing(server) {
   collab?.attach(server)
+  localCollab?.attach(server)
 }
 
 // Periodic cleanup. (Presentations no longer expire: past a plan's limit

@@ -262,6 +262,8 @@
     "vennDiagramTitle": "식으로 또는 영역을 클릭해 칠하는 집합",
     "timingDiagram": "타이밍 다이어그램",
     "timingDiagramTitle": "클록, 신호, 버스 파형",
+    "neuralNet": "신경망",
+    "neuralNetTitle": "층을 블록, 텐서, 뉴런으로 보여 주고 모든 형태와 매개변수를 계산합니다. 클릭하면 유닛 하나까지 확대됩니다",
     "rayDiagram": "광선 다이어그램",
     "rayDiagramTitle": "렌즈, 거울, 프리즘, 유리. 모든 광선을 추적해 상을 찾음",
     "timeline": "타임라인",
@@ -599,5 +601,36 @@
     "p5Sketch": "p5.js 스케치",
     "codeBlock": "코드 블록",
     "latexHint": "KaTeX 수식, LaTeX 표(LaTeX.js), TikZ 다이어그램(TikZJax) 지원"
+  },
+  "conflicts": {
+    "title": {
+      "one": "사이트와 충돌 {count}건",
+      "other": "사이트와 충돌 {count}건"
+    },
+    "intro": "오프라인과 사이트 양쪽에서 변경된 항목입니다. 병합 시 한쪽만 유지되었으니 어느 쪽을 유지할지 선택하세요.",
+    "show": "보기",
+    "hide": "숨기기",
+    "goTo": "슬라이드로 이동",
+    "presentation": "프레젠테이션",
+    "slide": "슬라이드 {n}",
+    "slideGone": "더 이상 없는 슬라이드",
+    "offline": "오프라인",
+    "offlineOn": "{device}에서 오프라인",
+    "online": "사이트",
+    "kept": "현재 유지됨",
+    "empty": "(비어 있음)",
+    "keepOffline": "오프라인 버전 유지",
+    "keepOnline": "사이트 버전 유지",
+    "deletedOnline": "사이트에서 삭제되었지만 오프라인에서 변경되었습니다.",
+    "deletedOffline": "오프라인에서 삭제되었지만 사이트에서 변경되었습니다.",
+    "restore": "되돌려 놓기",
+    "leaveDeleted": "삭제된 상태로 두기",
+    "field": {
+      "text": "텍스트",
+      "notes": "발표자 노트",
+      "title": "제목",
+      "position": "위치",
+      "size": "크기"
+    }
   }
 }

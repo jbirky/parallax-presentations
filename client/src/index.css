@@ -1418,31 +1418,64 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
   .lp-proof, .lp-proof.git { grid-template-columns: 1fr; }
 }
 
-/* Comparison: marks for yes, partly and no, beside the words that say it */
-.lp-compare { margin-top: 44px; overflow-x: auto; overscroll-behavior-x: contain;
-  /* A shadow at the right edge while there's more to scroll to: the cover
-     scrolls with the table (local) and hides it at the end */
-  background:
-    linear-gradient(to left, var(--lp-bg) 30%, transparent) right center / 48px 100% no-repeat local,
-    linear-gradient(to left, rgba(0, 0, 0, 0.45), transparent) right center / 16px 100% no-repeat scroll; }
-.lp-compare table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1040px; font-size: 15px; line-height: 1.4; }
-.lp-compare th, .lp-compare td { padding: 14px 13px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--lp-line); }
-.lp-compare thead th { padding-block: 16px; font-weight: 600; color: var(--lp-strong); }
-.lp-compare thead th .lp-label { color: var(--lp-faint); }
-.lp-compare thead th + th { width: 12.5%; }
-/* Wider than the page, the table scrolls sideways under its feature names, which stay put */
-.lp-compare tbody th, .lp-compare thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--lp-bg); box-shadow: 1px 0 0 var(--lp-line); }
-.lp-compare thead th.us { font: 800 17px/1.4 var(--lp-display); }
-.lp-compare tbody th { width: 22%; font-weight: 600; color: var(--lp-strong); }
-.lp-compare td { color: var(--lp-text); }
-.lp-compare td::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 8px; }
-.lp-compare td.y::before { background: var(--lp-blue); }
-.lp-compare td.p::before { border: 2px solid var(--lp-partly); }
-.lp-compare td.n::before { height: 3px; vertical-align: 0.25em; background: #6a6a6c; }
-/* Parallax's column, in the band's opposite */
-.lp-compare .us { color: var(--lp-bg); background: var(--lp-strong); border-bottom-color: color-mix(in srgb, var(--lp-bg) 16%, var(--lp-strong)); }
-.lp-compare td.us { font-weight: 600; }
-.lp-compare tbody tr:last-child > * { border-bottom: 0; }
+/* Comparison: a matrix of features (down, in bracketed groups) and tools
+   (across, named at an angle), a block a cell for yes, partly or no. The
+   blocks stretch to the section's width, keeping their height */
+.lp-mx { --cell: 36px; --h: 38px; --bk: 40px; width: calc(100% + 4px); border-collapse: separate; border-spacing: 4px; margin: 0 0 0 -4px; }
+.lp-mx-wrap { margin-top: 12px; overflow-x: auto; overscroll-behavior-x: contain; padding-right: 44px; }
+.lp-mx-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin: 28px 0 0; padding: 0; list-style: none; font-size: 16px; color: var(--lp-text); }
+.lp-mx-legend li { display: flex; align-items: center; gap: 8px; }
+.lp-mx-legend .lp-mx-hint { margin-inline-start: 6px; color: var(--lp-faint); font-size: 15px; }
+.lp-mx-sw { flex: none; width: 18px; height: 18px; border-radius: 3px; }
+.lp-mx-sw.y, .lp-mx-sq.y { background: var(--lp-blue); }
+.lp-mx-sw.p, .lp-mx-sq.p { background: repeating-linear-gradient(135deg, var(--lp-partly) 0 3px, color-mix(in srgb, var(--lp-partly) 22%, var(--lp-bg)) 3px 7px); box-shadow: inset 0 0 0 2px var(--lp-partly); }
+.lp-mx-sw.n, .lp-mx-sq.n { background: color-mix(in srgb, var(--lp-faint) 28%, var(--lp-bg)); }
+.lp-mx th { font-weight: 600; text-align: left; color: var(--lp-strong); }
+/* The tools' names, at 45 degrees from the middle of their column */
+.lp-mx thead th { position: relative; height: 118px; padding: 0; white-space: nowrap; font-size: 15.5px; line-height: 1.25; }
+.lp-mx thead th > span { position: absolute; left: 50%; bottom: 4px; transform-origin: 0 100%; transform: rotate(-45deg); }
+.lp-mx thead th.us > span { font: 800 17px/1.25 var(--lp-display); }
+/* Wider than the page, the squares scroll sideways under the groups and the
+   features' names, which stay put */
+.lp-mx thead th:first-child { position: sticky; inset-inline-start: 0; z-index: 4; background: var(--lp-bg); }
+.lp-mx tbody th, .lp-mx tfoot th { position: sticky; inset-inline-start: 0; z-index: 3; background: var(--lp-bg); }
+.lp-mx-row { inset-inline-start: calc(var(--bk) + 4px) !important; width: 1%; padding: 0 18px 0 0; white-space: nowrap; font-size: 16px; line-height: 1.2; vertical-align: middle; box-shadow: -4px 0 0 var(--lp-bg); }
+/* A group's bracket, its name up the side */
+.lp-mx-grp { width: var(--bk); min-width: var(--bk); padding: 0; }
+.lp-mx-bk { position: absolute; top: 3px; bottom: 3px; right: 2px; width: 9px; border: 2px solid var(--lp-faint); border-right: 0; border-radius: 6px 0 0 6px; }
+.lp-mx-bk span { position: absolute; right: 16px; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; white-space: nowrap; font-size: 14px; font-weight: 600; line-height: 1; color: var(--lp-text); }
+.lp-mx-gap td { height: 6px; padding: 0; }
+.lp-mx td[data-r] { min-width: var(--cell); padding: 0; vertical-align: middle; cursor: default; outline: none; }
+.lp-mx-sq { position: relative; display: block; width: 100%; height: var(--h); border-radius: 5px; transition: transform 0.12s; }
+/* A dot for a cell with more to say */
+.lp-mx td.has .lp-mx-sq::after { content: ''; position: absolute; top: 5px; right: 5px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+.lp-mx-sq.y { color: #fff; }
+.lp-mx-sq.p { color: var(--lp-partly); }
+.lp-mx-sq.n { color: var(--lp-faint); }
+.lp-mx td[data-r]:hover .lp-mx-sq, .lp-mx td[data-r]:focus-visible .lp-mx-sq, .lp-mx td.on .lp-mx-sq { transform: scale(1.06); box-shadow: 0 0 0 2px var(--lp-strong); }
+.lp-mx td[data-r]:hover .lp-mx-sq.p, .lp-mx td[data-r]:focus-visible .lp-mx-sq.p, .lp-mx td.on .lp-mx-sq.p { box-shadow: inset 0 0 0 2px var(--lp-partly), 0 0 0 2px var(--lp-strong); }
+.lp-mx td[data-r]:focus-visible .lp-mx-sq { outline: 2px solid var(--lp-blue); outline-offset: 3px; }
+/* Each tool's count of yes and partly, under its column */
+.lp-mx tfoot th, .lp-mx tfoot td { padding-top: 6px; font-size: 15px; font-weight: 500; color: var(--lp-faint); text-align: center; }
+.lp-mx tfoot th { text-align: left; }
+.lp-mx tfoot b { display: block; font-size: 18px; line-height: 1.2; color: var(--lp-strong); }
+.lp-mx-tip { position: fixed; z-index: 30; max-width: 280px; padding: 10px 12px; font: 400 14px/1.4 var(--lp-sans); color: var(--lp-bg); background: var(--lp-strong); border-radius: 6px; box-shadow: var(--lp-small-shadow); pointer-events: none; }
+.lp-mx-tip-h { display: flex; align-items: center; gap: 7px; font-weight: 600; }
+.lp-mx-tip-h .lp-mx-sw { width: 12px; height: 12px; }
+.lp-mx-tip-f { font-size: 13px; opacity: 0.75; }
+.lp-mx-tip-m { margin-top: 6px; }
+@media (max-width: 980px) {
+  .lp-mx { --cell: 30px; --h: 34px; }
+  .lp-mx thead th { height: 104px; font-size: 14px; }
+  .lp-mx-row { width: auto; max-width: 210px; white-space: normal; font-size: 15px; }
+}
+@media (max-width: 640px) {
+  .lp-mx { --cell: 28px; --h: 30px; --bk: 30px; border-spacing: 3px; margin-left: -3px; }
+  .lp-mx thead th { height: 96px; font-size: 13.5px; }
+  .lp-mx-row { inset-inline-start: calc(var(--bk) + 3px) !important; max-width: none; padding-right: 6px; font-size: 14px; line-height: 1.15; }
+  .lp-mx-bk span { right: 13px; font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .lp-mx-sq { transition: none; } }
 /* What Parallax imports and exports, under the comparison: a row of formats each */
 .lp-formats-intro { margin-top: 32px; font-size: 16px; line-height: 1.5; color: var(--lp-text); }
 .lp-formats { display: grid; gap: 14px; margin: 16px 0 0; }
@@ -1451,36 +1484,6 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-formats dd { flex: 1 1 400px; margin: 0; }
 .lp-formats ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .lp-formats li { padding: 5px 11px; font-size: 14px; color: var(--lp-strong); border: 1px solid var(--lp-edge); }
-/* A cell's longer answer: an info mark showing it above, on hover or focus */
-.lp-info { position: relative; display: inline-flex; margin-left: 6px; vertical-align: -2px; color: var(--lp-faint); cursor: help; outline: none; }
-.lp-compare td.us .lp-info { color: color-mix(in srgb, var(--lp-bg) 60%, transparent); }
-.lp-info:focus-visible { outline: 2px solid var(--lp-blue); outline-offset: 2px; border-radius: 50%; }
-.lp-tip { position: absolute; z-index: 5; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 240px; padding: 7px 10px; font: 500 13px/1.4 var(--lp-sans); color: var(--lp-bg); background: var(--lp-strong); box-shadow: var(--lp-small-shadow); display: none; pointer-events: none; }
-/* Shown only then, so hidden ones don't widen the table's scrolling */
-.lp-info:hover .lp-tip, .lp-info:focus .lp-tip { display: block; }
-/* In the last columns, opening leftward, inside the table */
-.lp-compare td:nth-last-child(-n+2) .lp-tip { left: auto; right: -8px; transform: none; }
-.lp-compare td.us .lp-tip { color: var(--lp-strong); background: var(--lp-bg); }
-/* The tool's name in each cell, shown only when the table becomes a card a feature */
-.lp-compare-tool { display: none; }
-/* On a phone, a card a feature: its name, then Parallax, then the rest, each
-   with the tool's name, rather than a table scrolled sideways past Parallax */
-@media (max-width: 720px) {
-  .lp-compare { overflow: visible; background: none; }
-  .lp-compare table { min-width: 0; font-size: 14px; }
-  .lp-compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .lp-compare tbody { display: block; }
-  .lp-compare tr { display: flex; flex-direction: column; gap: 6px; padding: 16px 0; border-bottom: 1px solid var(--lp-line); }
-  .lp-compare tbody tr:last-child { border-bottom: 0; }
-  .lp-compare tbody th, .lp-compare td { width: auto; padding: 0; border: 0; }
-  .lp-compare tbody th { order: -2; font-size: 16px; position: static; box-shadow: none; background: none; }
-  .lp-compare td { display: grid; grid-template-columns: 10px minmax(7.5em, 38%) 1fr; gap: 0 10px; align-items: baseline; }
-  .lp-compare td::before { margin: 0; align-self: center; }
-  .lp-compare td.us { order: -1; padding: 8px 10px; }
-  .lp-compare-tool { display: block; color: var(--lp-faint); }
-  .lp-compare td.us .lp-compare-tool { color: inherit; opacity: 0.7; }
-}
-
 /* Practice Talk to try (components/landing/PracticeDemo.jsx), drawn as the
    practice window's timer and summary (utils/practice.js) */
 .lp-practice, .lp-stepdemo { margin-top: 40px; padding: clamp(18px, 3vw, 36px); display: grid; gap: 22px; background: var(--lp-bg); color: var(--lp-text); scroll-margin-top: 70px; }
@@ -1774,7 +1777,6 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .lp-agents-more > .lp-agents-ctas { flex: 0 1 auto; flex-direction: row; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 600px) { .lp-agents-ctas { width: 100%; } }
 .lp-plan-soon { padding-block: 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; color: var(--lp-faint); }
-.lp-compare-more { display: inline-block; margin-top: 20px; }
 .lp-plan-row { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: auto; padding-top: 8px; }
 /* A plan that can't be bought yet: its button says Coming soon and does nothing */
 .lp-quiet { font-size: 14px; color: var(--lp-text); text-decoration: underline; text-underline-offset: 3px; }
@@ -2065,6 +2067,22 @@ button.lp-card { font: inherit; padding: 0; width: 100%; cursor: pointer; border
 .edu-domain-list { list-style: none; padding: 0; margin: 6px 0 10px; display: flex; flex-wrap: wrap; gap: 6px; }
 .edu-domain-list li { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 2px 4px 2px 10px; border: 1px solid var(--border); border-radius: 12px; }
 .edu-domain-note { color: var(--text-muted); }
+
+/* Agreeing to the terms and privacy policy before anything else (components/AgreementGate.jsx) */
+.agreement-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--bg-primary); }
+.modal.agreement-dialog { max-width: 480px; width: 100%; }
+.agreement-dialog h2 { margin: 0; }
+.agreement-intro { font-size: 13px; color: var(--text-secondary); margin: 6px 0 14px; }
+.agreement-docs { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.agreement-docs li { display: flex; align-items: baseline; gap: 10px; font-size: 14px; }
+.agreement-docs a { color: var(--accent); font-weight: 600; }
+.agreement-date { font-size: 12px; color: var(--text-muted); }
+.agreement-check { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; cursor: pointer; margin-bottom: 14px; }
+.agreement-check input { margin-top: 2px; }
+.agreement-error { font-size: 12px; color: #ef4444; }
+.agreement-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.agreement-decline { font-size: 12px; color: var(--text-muted); margin: 14px 0 0; }
+.agreement-link { background: none; border: none; padding: 0; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; }
 
 /* The optional sign-up questions (components/SignupSurvey.jsx) */
 .modal.signup-survey { max-width: 620px; max-height: calc(100vh - 48px); overflow-y: auto; }

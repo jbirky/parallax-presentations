@@ -17,15 +17,17 @@
 //   /uploads/<path>                     a file the copy holds, for a path no
 //                                       local presentation has (uploadsFallback)
 
+const crypto = require('crypto')
 const fs = require('fs')
 const path = require('path')
 const express = require('express')
+const { META_KEYS, withIds, writeDeck, readDeck: readDocDeck } = require('./deck-doc')
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const SHA256 = /^[0-9a-f]{64}$/
 
-// The app's controls: { status(), signIn(), signOut(), sync() }, from
-// electron/cloud-sync.js; none outside the desktop app
+// The app's controls: { status(), signIn(), signOut(), sync(), replicas },
+// from electron/cloud-sync.js; none outside the desktop app
 let bridge = null
 function setBridge(b) { bridge = b }
 
@@ -50,9 +52,30 @@ function listDecks(dir) {
   const decksDir = path.join(root, 'decks')
   let ids = []
   try { ids = fs.readdirSync(decksDir).filter(id => UUID.test(id)) } catch { return [] }
+  const replicas = replicasOf()
+  // Files added here that the site refused (storage full, say): per deck,
+  // how many, and the reason of the first
+  const refusedFiles = {}
+  for (const [name, entry] of Object.entries(readJson(path.join(root, 'uploads.json')) || {})) {
+    if (entry?.status !== 'refused') continue
+    const deckId = name.split('/')[0]
+    const r = refusedFiles[deckId] || (refusedFiles[deckId] = { count: 0, code: entry.code || null })
+    r.count++
+  }
+  const has = id => { try { return !!replicas?.exists(id) } catch { return false } }
+  const unsent = id => { try { return !!replicas?.editedSince(id) } catch { return false } }
   return ids.map(id => readJson(path.join(decksDir, id, 'meta.json')))
     .filter(m => m && UUID.test(m.id))
-    .map(m => ({ id: m.id, title: m.title, role: m.role, updatedAt: m.updatedAt, slideCount: m.slideCount || 0, filesMissing: (m.notKept || []).length }))
+    .map(m => ({
+      id: m.id, title: m.title, role: m.role, updatedAt: m.updatedAt, slideCount: m.slideCount || 0, filesMissing: (m.notKept || []).length,
+      // Level 2: whether it opens in the editor here, and has changes made
+      // here that haven't reached the account yet
+      editable: has(m.id) && !m.refused && (m.role === 'owner' || m.role === 'editor'),
+      refused: !!m.refused,
+      unsent: unsent(m.id),
+      filesNotSent: refusedFiles[m.id]?.count || 0,
+      filesNotSentWhy: refusedFiles[m.id]?.code || null,
+    }))
     .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
 }
 
@@ -62,7 +85,11 @@ function readDeck(dir, id) {
   if (!root || !UUID.test(id)) return null
   const here = path.join(root, 'decks', id)
   if (!fs.existsSync(path.join(here, 'meta.json'))) return null
-  const deck = readJson(path.join(here, 'deck.json'))
+  // The replica's deck (level 2), with the edits made here, else the deck as
+  // the site last gave it
+  let deck = null
+  try { deck = bridge?.replicas?.deck(id) || null } catch (err) { console.error(`Offline copy: reading ${id}'s replica failed:`, err.message) }
+  deck = deck || readJson(path.join(here, 'deck.json'))
   if (!deck) return null
   const data = readJson(path.join(here, 'data.json')) || {}
   return { deck, deckData: data.deckData || undefined, plugins: data.plugins || {} }
@@ -85,18 +112,22 @@ function uploadFile(dir, urlPath) {
 function createCloudMirrorRoutes({ dir, render, sendDeckPage, localPlugin = () => null }) {
   const router = express.Router()
 
+  // The dashboard's whole view: every answer below gives it, so the page can
+  // take any of them in place of GET /api/cloud
+  const view = status => ({ ...stateOf(dir), ...(status || {}), controls: !!bridge, decks: listDecks(dir) })
+
   router.get('/', (req, res) => {
     res.set('Cache-Control', 'no-store')
-    res.json({ ...stateOf(dir), controls: !!bridge, decks: listDecks(dir) })
+    res.json(view())
   })
 
   const control = action => async (req, res) => {
     if (!bridge) return res.status(404).json({ error: 'Not found' })
     try {
-      if (action === 'signOut') return res.json(await bridge.signOut())
+      if (action === 'signOut') return res.json(view(await bridge.signOut()))
       // These run on, and the dashboard follows them through GET /api/cloud
       bridge[action]().catch(err => console.error(`Offline copy: ${action} failed:`, err.message))
-      res.status(202).json(bridge.status())
+      res.status(202).json(view(bridge.status()))
     } catch (err) {
       res.status(500).json({ error: err.message })
     }
@@ -124,6 +155,62 @@ function createCloudMirrorRoutes({ dir, render, sendDeckPage, localPlugin = () =
   return router
 }
 
+// --- Editing a copy (level 2) ---
+// The app's server opens a presentation the copy holds as it opens its own,
+// under the same id (index.js reads and saves through these when its own
+// storage doesn't have the id), and edits it live over services/local-collab.js.
+
+const NOT_SAVED = new Set([...META_KEYS, 'cloudCopy'])
+
+// What the copy says of presentation `id`: { title, role, refused,
+// updatedAt }, or null when it doesn't hold it
+function deckInfo(dir, id) {
+  const root = accountDir(dir)
+  if (!root || !UUID.test(id)) return null
+  const meta = readJson(path.join(root, 'decks', id, 'meta.json'))
+  return meta ? { title: meta.title, role: meta.role, refused: !!meta.refused, updatedAt: meta.updatedAt } : null
+}
+
+const replicasOf = () => bridge?.replicas || null
+// The editor has opened a presentation the copy holds, or closed it: the
+// app keeps it connected to the site meanwhile (electron/cloud-sync.js)
+const openLive = id => bridge?.openLive?.(id)
+// A file was added to a presentation the copy holds: the app sends it on
+const uploaded = (id, file) => bridge?.uploaded?.(id, file)
+const closeLive = id => bridge?.closeLive?.(id)
+
+// A presentation the copy holds, as the editor opens one, read from its
+// replica: with cloudCopy { role, refused }, which tells the editor to edit
+// it live here. Null when the copy doesn't hold it, or has no replica of it
+// yet (it hasn't synced since level 2).
+function replicaPresentation(dir, id) {
+  const info = deckInfo(dir, id)
+  const replicas = replicasOf()
+  if (!info || !replicas?.exists(id)) return null
+  const deck = replicas.deck(id)
+  if (!deck) return null
+  return { ...deck, id, title: deck.title || info.title, createdAt: info.updatedAt, updatedAt: info.updatedAt, cloudCopy: { role: info.role, refused: info.refused } }
+}
+
+// Saves a presentation the copy holds (a save from the editor before it
+// connected live, a restored version) into its replica, field by field as a
+// save always does. Returns the presentation, or null.
+function saveReplicaPresentation(dir, id, data) {
+  const info = deckInfo(dir, id)
+  const replicas = replicasOf()
+  if (!info || info.refused || !replicas?.exists(id)) return null
+  const held = replicas.acquire(id)
+  try {
+    const current = readDocDeck(held.doc)
+    const next = { ...current }
+    for (const [key, value] of Object.entries(data || {})) if (!NOT_SAVED.has(key)) next[key] = value
+    writeDeck(held.doc, current, withIds(next, () => crypto.randomUUID()))
+  } finally {
+    held.release()
+  }
+  return replicaPresentation(dir, id)
+}
+
 // For /uploads, after this app's own files: a file the copy holds
 function uploadsFallback(dir, setHeaders) {
   return (req, res, next) => {
@@ -137,4 +224,4 @@ function uploadsFallback(dir, setHeaders) {
   }
 }
 
-module.exports = { createCloudMirrorRoutes, uploadsFallback, setBridge, listDecks, readDeck, uploadFile }
+module.exports = { createCloudMirrorRoutes, uploadsFallback, setBridge, listDecks, readDeck, uploadFile, deckInfo, replicaPresentation, saveReplicaPresentation, replicas: replicasOf, openLive, closeLive, uploaded }

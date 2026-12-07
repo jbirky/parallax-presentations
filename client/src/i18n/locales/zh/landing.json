@@ -93,17 +93,7 @@
     "label": "比较",
     "title": "熟悉的编辑器，专业的工具",
     "intro": "像 PowerPoint 一样易用，同时具备研究人员和开发者通常需要自己编程才能实现的功能。",
-    "feature": "功能",
-    "tools": [
-      "Parallax",
-      "PowerPoint、Google Slides",
-      "Canva",
-      "Gamma",
-      "LaTeX Beamer",
-      "reveal.js"
-    ],
-    "all": "比较全部 {count} 项功能",
-    "fewer": "收起",
+    "tools": ["Parallax","PowerPoint","Google Slides","Keynote","Canva","Gamma","Beautiful.ai","Prezi","Pitch","Slides.com","LaTeX Beamer","reveal.js"],
     "formatsIntro": "从其他软件迁移？Parallax 支持多种格式的导入和导出：",
     "imports": "导入",
     "exports": "导出",
@@ -125,136 +115,73 @@
     "rows": {
       "visual": {
         "name": "可视化编辑器",
-        "more": [
-          "",
-          "",
-          "",
-          "在它替你排版的卡片上编辑",
-          "需要编写源代码",
-          "需要编写源代码"
-        ]
+        "more": ["","","","","","在自动排版的卡片上","自动排版的智能幻灯片","在可缩放的画布上","","基于 reveal.js 的可视化编辑器","需自己编写源代码","需自己编写源代码"]
       },
       "collab": {
         "name": "协同编辑",
-        "more": [
-          "实时",
-          "实时",
-          "实时",
-          "实时",
-          "通过 Overleaf",
-          ""
-        ]
+        "more": ["实时","实时","实时","实时，通过 iCloud","实时","实时","共享团队工作区","实时","实时","团队方案可共享演示文稿进行编辑","通过 Overleaf",""]
       },
       "ai": {
         "name": "AI 协作",
-        "more": [
-          "Claude、ChatGPT 及其他 MCP 应用与你实时共同创建和编辑幻灯片",
-          "PowerPoint 中的 Copilot，Slides 中的 Gemini",
-          "应用内的 Canva AI 和 Magic Studio",
-          "根据提示词撰写并重新设计演示文稿",
-          "AI 可以编写 LaTeX 源码",
-          "AI 可以编写代码"
-        ]
+        "more": ["Claude、ChatGPT 等 MCP 应用与你实时一起制作和编辑幻灯片","Copilot","Gemini","Apple Intelligence 写作工具，不能制作演示文稿","应用内的 Canva AI 和 Magic Studio","根据提示词撰写和重新设计演示文稿","DesignerBot 根据提示词起草演示文稿","Prezi AI 根据提示词起草演示文稿","根据提示词生成演示文稿","无 AI 功能","可由 AI 编写 LaTeX 源代码","可由 AI 编写代码"]
       },
       "byo": {
         "name": "自选 AI 模型",
-        "more": [
-          "任何 MCP 应用：Claude、ChatGPT 或你自己的智能体",
-          "仅限 Copilot 或 Gemini",
-          "仅限 Canva 自带的 AI",
-          "仅限 Gamma 自带的 AI",
-          "任何 AI 都可以编写 LaTeX 源码",
-          "任何 AI 都可以编写代码"
-        ]
+        "more": ["任何 MCP 应用：Claude、ChatGPT 或你自己的智能体","仅限 Copilot","仅限 Gemini","仅限 Apple 的模型","仅限 Canva 自有 AI","仅限 Gamma 自有 AI","仅限 Beautiful.ai 自有 AI","仅限 Prezi 自有 AI","仅限 Pitch 自有 AI","","任何 AI 都可以编写 LaTeX 源代码","任何 AI 都可以编写代码"]
       },
       "latex": {
         "name": "LaTeX 数学公式",
-        "more": [
-          "",
-          "在 PowerPoint 的公式编辑器中",
-          "通过附加应用",
-          "在 KaTeX 数学块中",
-          "",
-          "借助其数学插件"
-        ]
+        "more": ["","在支持 LaTeX 的公式编辑器中","通过附加组件","内置 LaTeX 和 MathML 公式","通过附加应用","在 KaTeX 数学公式块中","","","","内置数学公式块","","通过其数学插件"]
       },
       "cite": {
         "name": "BibTeX 引用",
-        "more": [
-          "来自 BibTeX 或 Zotero",
-          "",
-          "",
-          "",
-          "",
-          "未内置"
-        ]
+        "more": ["来自 BibTeX 或 Zotero","","","","","","","","","","","未内置"]
       },
       "data": {
         "name": "实时数据图表",
-        "more": [
-          "按计划自动更新",
-          "来自链接的电子表格",
-          "来自 Google Sheets，手动导入",
-          "来自 Google Sheets，手动同步",
-          "编译时固定",
-          "需自行编程"
-        ]
+        "more": ["按计划自动更新","来自链接的 Excel 工作簿","来自链接的 Google Sheets，需手动刷新","在图表中手动输入","来自 Google Sheets，需手动导入","来自 Google Sheets，需手动同步","从电子表格导入","通过 Infogram 图表","从 Google Sheets 及其他已连接的数据源同步","手动输入或粘贴","编译时固定","需自己编程"]
       },
       "interactive": {
         "name": "交互式图表和示意图",
-        "more": [
-          "内置",
-          "",
-          "",
-          "",
-          "",
-          "需自行编程"
-        ]
+        "more": ["内置","","","","","","","","","需在开发者模式下自己编程","","需自己编程"]
       },
       "embed": {
         "name": "嵌入 HTML 或 JavaScript",
-        "more": [
-          "",
-          "",
-          "可嵌入受支持网站的内容，不能嵌入你自己的代码",
-          "可嵌入网页，不能嵌入你自己的代码",
-          "",
-          ""
-        ]
+        "more": ["","","","","可嵌入受支持网站的内容，不能嵌入自己的代码","可嵌入网页，不能嵌入自己的代码","可嵌入受支持网站的内容","可嵌入受支持网站的内容","可嵌入受支持网站的内容","Iframe，以及开发者模式下的自定义 HTML","",""]
       },
       "translate": {
         "name": "多语言翻译",
-        "more": [
-          "一个演示文稿，多种语言；观众自选语言",
-          "PowerPoint 可翻译选中的文字；Google 幻灯片不行",
-          "一次把设计翻译成一种语言",
-          "用 AI 一次翻译成一种语言",
-          "每种语言一份源文件，手动维护",
-          "未内置"
-        ]
+        "more": ["一份演示文稿支持多种语言，观众自选语言","翻译选中的文本","未内置","在较新的 macOS 上翻译选中的文本","翻译设计，每次一种语言","用 AI 翻译，每次一种语言","","","","","每种语言一个源文件，需手动维护","未内置"]
       },
       "git": {
         "name": "Git 历史",
-        "more": [
-          "完整的 GitHub 集成：版本追踪与发布",
-          "",
-          "",
-          "",
-          "Git，手动操作",
-          "Git，手动操作"
-        ]
+        "more": ["完整的 GitHub 集成、跟踪和发布","","","","","","","","","","手动使用 Git","手动使用 Git"]
       },
       "open": {
         "name": "开源，可部署在你的服务器上",
-        "more": [
-          "",
-          "",
-          "",
-          "",
-          "",
-          ""
-        ]
+        "more": ["","","","","","","","","","基于开源的 reveal.js；托管服务本身不开源","",""]
+      },
+      "plugins": {
+        "name": "自定义插件",
+        "more": ["来自 GitHub 的社区插件可添加元素类型","Office 加载项","Workspace 插件和 Apps Script","","用 Canva Apps SDK 构建的应用","","","","提供集成，但没有插件 API","开发者模式下的自定义 CSS 和 JavaScript，并非插件","LaTeX 宏包","其插件 API"]
+      },
+      "platforms": {
+        "name": "可在 Mac、Windows 和 Linux 上运行",
+        "more": ["在浏览器中运行，并提供三个平台的桌面应用","提供 Mac 和 Windows 应用；Linux 仅限网页版","在任何系统的浏览器中运行","Mac、iPad 和 iPhone；其他平台仅能通过 iCloud 网页版","在浏览器中运行；提供 Mac 和 Windows 桌面应用","在浏览器中运行","在浏览器中运行","在浏览器中运行；提供 Mac 和 Windows 桌面应用","在浏览器中运行；提供 Mac 和 Windows 桌面应用","在浏览器中运行","任何 TeX 安装环境","任何浏览器"]
+      },
+      "offline": {
+        "name": "离线使用",
+        "more": ["桌面应用会保存一份演示文稿副本，供你离线演示和编辑，并在重新联网后同步你的更改；可导出离线 HTML","桌面应用","在 Chrome 中开启离线模式后","","有限：仅限离线前打开过的设计","需导出为 PDF 或 PowerPoint 来演示","需导出为 PDF 或 PowerPoint 来演示","通过桌面应用演示","有限，仅限桌面应用","需导出为离线 HTML 来演示","",""]
       }
+    },
+    "tally": "支持，+ 部分支持",
+    "hint": "将鼠标悬停在方格上或点按方格，即可查看完整说明。",
+    "groups": {
+      "editing": "编辑",
+      "ai": "AI",
+      "research": "科研内容",
+      "extending": "扩展",
+      "ownership": "所有权与访问"
     }
   },
   "workflow": {
@@ -405,6 +332,7 @@
     "project": "项目",
     "license": "许可证，AGPL-3.0",
     "privacy": "隐私",
+    "security": "安全",
     "support": "帮助",
     "fine": "© 2026 Parallax Presentations LLC。以 AGPL-3.0 许可证发布。"
   },

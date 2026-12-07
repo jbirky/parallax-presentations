@@ -15,11 +15,11 @@ const DECK = { id: '1f0c6f4e-5d34-4b8a-8c2b-9f0e6a7d3c21', title: 'Stellar spots
 const SHARED = { id: '2a1d7e5f-6e45-4c9b-9d3c-0a1f7b8e4d32', title: 'Shared talk', role: 'editor', updatedAt: '2026-12-04T10:00:00.000Z', slideCount: 1, filesMissing: 2 }
 const signedIn = { signedIn: true, controls: true, account: { email: 'ada@example.org' }, lastSync: '2026-12-05T10:42:00.000Z', syncing: false, offline: false, problem: null, decks: [DECK, SHARED] }
 
-async function render() {
+async function render(props = {}) {
   const el = document.createElement('div')
   document.body.appendChild(el)
   const root = createRoot(el)
-  await act(async () => root.render(<CloudSection />))
+  await act(async () => root.render(<CloudSection {...props} />))
   const button = text => [...el.querySelectorAll('button')].find(b => b.textContent.trim() === text)
   return { el, root, button }
 }
@@ -39,7 +39,7 @@ describe('the offline copy on the desktop dashboard', () => {
     api.signInCloud.mockResolvedValue({ signedIn: false, signingIn: true, controls: true, decks: [] })
     const { el, button } = await render()
     expect(el.querySelector('h2').textContent).toBe('From your Parallax account')
-    expect(el.textContent).toContain('present them with no network')
+    expect(el.textContent).toContain('present and edit them with no network')
     api.getCloud.mockResolvedValue({ signedIn: false, signingIn: true, controls: true, decks: [] })
     await click(button('Sign in to Parallax'))
     expect(api.signInCloud).toHaveBeenCalled()
@@ -65,6 +65,16 @@ describe('the offline copy on the desktop dashboard', () => {
     expect(el.textContent).toContain('Syncing 1 of 3…')
   })
 
+  it('takes an answer with no list of presentations without failing', async () => {
+    api.getCloud.mockResolvedValue(signedIn)
+    const { el, button } = await render()
+    const { decks, ...status } = signedIn
+    api.syncCloud.mockResolvedValue({ ...status, syncing: true })
+    api.getCloud.mockReturnValue(new Promise(() => {}))
+    await click(button('Sync now'))
+    expect(el.querySelector('[role="status"]').textContent).toBe('Syncing')
+  })
+
   it('says when it is offline, and when the site signed the computer out', async () => {
     api.getCloud.mockResolvedValue({ ...signedIn, offline: true })
     let r = await render()
@@ -87,6 +97,45 @@ describe('the offline copy on the desktop dashboard', () => {
     expect(api.signOutCloud).not.toHaveBeenCalled()
     await click(button('Sign out'))
     expect(api.signOutCloud).toHaveBeenCalled()
+    confirm.mockRestore()
+  })
+
+  it('opens a copy to edit, where it can be, and says which have changes not yet synced', async () => {
+    const gone = { id: '3b2e8f60-7f56-4dad-8e4d-1b2a8c9f5e43', title: 'Gone talk', role: 'owner', slideCount: 3, filesMissing: 0, editable: false, refused: true }
+    api.getCloud.mockResolvedValue({ ...signedIn, decks: [{ ...DECK, editable: true, unsent: true }, { ...SHARED, editable: true }, gone] })
+    const onEdit = vi.fn()
+    const { el } = await render({ onEdit })
+    const items = [...el.querySelectorAll('li')]
+    expect(items[0].textContent).toContain('Changes not yet synced')
+    expect(items[1].textContent).not.toContain('Changes not yet synced')
+    expect(items[2].textContent).toContain('No longer in your account')
+    const edit = items[0].querySelector('button[aria-label="Edit Stellar spots"]')
+    await click(edit)
+    expect(onEdit).toHaveBeenCalledWith(expect.objectContaining({ id: DECK.id }))
+    expect(items[2].querySelector('button[aria-label^="Edit"]')).toBeNull()
+  })
+
+  it('says which copies have files the site hasn’t taken, and why when storage is full', async () => {
+    api.getCloud.mockResolvedValue({ ...signedIn, decks: [{ ...DECK, filesNotSent: 2, filesNotSentWhy: 'storage_full_own_free' }, { ...SHARED, filesNotSent: 1, filesNotSentWhy: 'http_500' }] })
+    const { el } = await render()
+    const items = [...el.querySelectorAll('li')]
+    expect(items[0].textContent).toContain('2 files not uploaded: storage full')
+    expect(items[1].textContent).toContain('1 file not uploaded yet')
+  })
+
+  it('shows no Edit button where nothing can open the editor', async () => {
+    api.getCloud.mockResolvedValue({ ...signedIn, decks: [{ ...DECK, editable: true }] })
+    const { el } = await render()
+    expect(el.querySelector('button[aria-label^="Edit"]')).toBeNull()
+  })
+
+  it('warns before signing out when changes made here would be lost', async () => {
+    api.getCloud.mockResolvedValue({ ...signedIn, decks: [{ ...DECK, unsent: true }, { ...SHARED, unsent: true }] })
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
+    const { button } = await render()
+    await click(button('Sign out'))
+    expect(confirm.mock.calls[0][0]).toContain('2 presentations have changes made on this computer')
+    expect(api.signOutCloud).not.toHaveBeenCalled()
     confirm.mockRestore()
   })
 })

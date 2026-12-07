@@ -90,17 +90,7 @@
     "label": "Vergeleken",
     "title": "Vertrouwde editor, serieuze tools",
     "intro": "Net zo makkelijk als PowerPoint, met de functies die onderzoekers en ontwikkelaars meestal zelf moeten programmeren.",
-    "feature": "Functie",
-    "tools": [
-      "Parallax",
-      "PowerPoint, Google Slides",
-      "Canva",
-      "Gamma",
-      "LaTeX Beamer",
-      "reveal.js"
-    ],
-    "all": "Alle {count} functies vergelijken",
-    "fewer": "Minder functies",
+    "tools": ["Parallax","PowerPoint","Google Slides","Keynote","Canva","Gamma","Beautiful.ai","Prezi","Pitch","Slides.com","LaTeX Beamer","reveal.js"],
     "formatsIntro": "Stap je over van andere software? Parallax kan importeren uit en exporteren naar allerlei formaten:",
     "imports": "Importeert",
     "exports": "Exporteert",
@@ -122,136 +112,73 @@
     "rows": {
       "visual": {
         "name": "Visuele editor",
-        "more": [
-          "",
-          "",
-          "",
-          "Op kaarten die het zelf opmaakt",
-          "Je schrijft broncode",
-          "Je schrijft broncode"
-        ]
+        "more": ["","","","","","Op kaarten die het voor je opmaakt","Slimme dia's die zichzelf opmaken","Op een zoombaar canvas","","Een visuele editor gebouwd op reveal.js","Je schrijft broncode","Je schrijft broncode"]
       },
       "collab": {
         "name": "Samen bewerken",
-        "more": [
-          "Live",
-          "Live",
-          "Live",
-          "Live",
-          "Via Overleaf",
-          ""
-        ]
+        "more": ["Live","Live","Live","Live, via iCloud","Live","Live","Gedeelde teamwerkruimte","Live","Live","Teamabonnementen delen presentaties om te bewerken","Via Overleaf",""]
       },
       "ai": {
         "name": "Samenwerken met AI",
-        "more": [
-          "Claude, ChatGPT en andere MCP-apps bouwen en bewerken live dia's met je",
-          "Copilot in PowerPoint, Gemini in Slides",
-          "Canva AI en Magic Studio, in de app",
-          "Schrijft en herontwerpt een presentatie op basis van een prompt",
-          "Een AI kan de LaTeX-broncode schrijven",
-          "Een AI kan de code schrijven"
-        ]
+        "more": ["Claude, ChatGPT en andere MCP-apps maken en bewerken live dia's met je","Copilot","Gemini","Schrijfhulp van Apple Intelligence, geen presentaties maken","Canva AI en Magic Studio, in de app","Schrijft en herontwerpt een presentatie op basis van een prompt","DesignerBot maakt een conceptpresentatie op basis van een prompt","Prezi AI maakt een conceptpresentatie op basis van een prompt","Genereert een presentatie op basis van een prompt","Geen AI-functies","Een AI kan de LaTeX-broncode schrijven","Een AI kan de code schrijven"]
       },
       "byo": {
         "name": "Je eigen AI-model",
-        "more": [
-          "Elke MCP-app: Claude, ChatGPT of je eigen agent",
-          "Alleen Copilot of Gemini",
-          "Alleen Canva's eigen AI",
-          "Alleen Gamma's eigen AI",
-          "Elke AI kan de LaTeX-broncode schrijven",
-          "Elke AI kan de code schrijven"
-        ]
+        "more": ["Elke MCP-app: Claude, ChatGPT of je eigen agent","Alleen Copilot","Alleen Gemini","Alleen de modellen van Apple","Alleen de eigen AI van Canva","Alleen de eigen AI van Gamma","Alleen de eigen AI van Beautiful.ai","Alleen de eigen AI van Prezi","Alleen de eigen AI van Pitch","","Elke AI kan de LaTeX-broncode schrijven","Elke AI kan de code schrijven"]
       },
       "latex": {
         "name": "LaTeX-wiskunde",
-        "more": [
-          "",
-          "In de vergelijkingseditor van PowerPoint",
-          "Via een add-on",
-          "In KaTeX-wiskundeblokken",
-          "",
-          "Met de wiskunde-plug-in"
-        ]
+        "more": ["","In de vergelijkingseditor, die LaTeX accepteert","Via add-ons","Ingebouwde LaTeX- en MathML-vergelijkingen","Via een add-on-app","In KaTeX-wiskundeblokken","","","","Ingebouwde wiskundeblokken","","Met de wiskunde-plug-in"]
       },
       "cite": {
         "name": "Citaties uit BibTeX",
-        "more": [
-          "Uit BibTeX of Zotero",
-          "",
-          "",
-          "",
-          "",
-          "Niet ingebouwd"
-        ]
+        "more": ["Uit BibTeX of Zotero","","","","","","","","","","","Niet ingebouwd"]
       },
       "data": {
         "name": "Grafieken uit live gegevens",
-        "more": [
-          "Volgens een schema",
-          "Uit gekoppelde spreadsheets",
-          "Uit Google Sheets, handmatig geïmporteerd",
-          "Uit Google Sheets, handmatig gesynchroniseerd",
-          "Vast bij het compileren",
-          "Als je het programmeert"
-        ]
+        "more": ["Volgens een schema","Uit gekoppelde Excel-werkmappen","Uit gekoppelde Google Sheets, met de hand vernieuwd","In de grafiek getypt","Uit Google Sheets, met de hand geïmporteerd","Uit Google Sheets, met de hand gesynchroniseerd","Geïmporteerd uit spreadsheets","Via Infogram-grafieken","Gesynchroniseerd uit Google Sheets en andere gekoppelde bronnen","Getypt of geplakt","Vast bij het compileren","Als je het zelf programmeert"]
       },
       "interactive": {
         "name": "Interactieve grafieken en diagrammen",
-        "more": [
-          "Ingebouwd",
-          "",
-          "",
-          "",
-          "",
-          "Als je het programmeert"
-        ]
+        "more": ["Ingebouwd","","","","","","","","","Als je het zelf programmeert, in de ontwikkelaarsmodus","","Als je het zelf programmeert"]
       },
       "embed": {
         "name": "HTML of JavaScript insluiten",
-        "more": [
-          "",
-          "",
-          "Insluitingen van ondersteunde sites, niet je eigen code",
-          "Sluit webpagina's in, niet je eigen code",
-          "",
-          ""
-        ]
+        "more": ["","","","","Insluiten van ondersteunde sites, niet je eigen code","Sluit webpagina's in, niet je eigen code","Insluiten van ondersteunde sites","Insluiten van ondersteunde sites","Insluiten van ondersteunde sites","Iframes, en je eigen HTML in de ontwikkelaarsmodus","",""]
       },
       "translate": {
         "name": "Meertalige vertaling",
-        "more": [
-          "Eén presentatie in veel talen; kijkers kiezen hun eigen taal",
-          "PowerPoint vertaalt geselecteerde tekst; Google Slides niet",
-          "Vertaalt een ontwerp, één taal tegelijk",
-          "Vertaalt met AI, één taal tegelijk",
-          "Eén bronbestand per taal, met de hand bijgehouden",
-          "Niet ingebouwd"
-        ]
+        "more": ["Eén presentatie in veel talen; kijkers kiezen hun eigen taal","Vertaalt geselecteerde tekst","Niet ingebouwd","Vertaalt geselecteerde tekst, in recente macOS-versies","Vertaalt een ontwerp, één taal tegelijk","Vertaalt met AI, één taal tegelijk","","","","","Eén bronbestand per taal, met de hand bijgehouden","Niet ingebouwd"]
       },
       "git": {
         "name": "Git-geschiedenis",
-        "more": [
-          "Volledige GitHub-integratie, versiebeheer en publicatie",
-          "",
-          "",
-          "",
-          "Git, handmatig",
-          "Git, handmatig"
-        ]
+        "more": ["Volledige GitHub-integratie, versiebeheer en publicatie","","","","","","","","","","Git, met de hand","Git, met de hand"]
       },
       "open": {
         "name": "Open source, draait op je eigen server",
-        "more": [
-          "",
-          "",
-          "",
-          "",
-          "",
-          ""
-        ]
+        "more": ["","","","","","","","","","Gebouwd op open-source reveal.js; de gehoste dienst niet","",""]
+      },
+      "plugins": {
+        "name": "Eigen plug-ins",
+        "more": ["Communityplug-ins voegen elementtypen toe, via GitHub","Office-invoegtoepassingen","Workspace-add-ons en Apps Script","","Apps gebouwd met de Canva Apps SDK","","","","Integraties, maar geen plug-in-API","Eigen CSS en JavaScript in de ontwikkelaarsmodus, geen plug-ins","LaTeX-pakketten","De eigen plug-in-API"]
+      },
+      "platforms": {
+        "name": "Draait op Mac, Windows en Linux",
+        "more": ["In de browser, en desktop-apps voor alle drie","Apps voor Mac en Windows; Linux alleen via het web","In de browser, op elk systeem","Mac, iPad en iPhone; elders alleen via iCloud op het web","In de browser; desktop-apps voor Mac en Windows","In de browser","In de browser","In de browser; desktop-apps voor Mac en Windows","In de browser; desktop-apps voor Mac en Windows","In de browser","Elke TeX-installatie","Elke browser"]
+      },
+      "offline": {
+        "name": "Werkt offline",
+        "more": ["De desktop-app bewaart een kopie van je presentaties om offline te presenteren en te bewerken, en synchroniseert je wijzigingen zodra je weer online bent; offline HTML-export","De desktop-apps","In Chrome, met de offlinemodus ingeschakeld","","Beperkt: ontwerpen die zijn geopend voordat je offline ging","Exporteren naar PDF of PowerPoint om te presenteren","Exporteren naar PDF of PowerPoint om te presenteren","Presenteren vanuit de desktop-app","Beperkt, in de desktop-app","Exporteren naar offline HTML om te presenteren","",""]
       }
+    },
+    "tally": "Ja, + gedeeltelijk",
+    "hint": "Beweeg over een vakje of tik erop voor het volledige antwoord.",
+    "groups": {
+      "editing": "Bewerken",
+      "ai": "AI",
+      "research": "Onderzoeksinhoud",
+      "extending": "Uitbreiden",
+      "ownership": "Eigendom en toegang"
     }
   },
   "workflow": {
@@ -402,6 +329,7 @@
     "project": "Project",
     "license": "Licentie, AGPL-3.0",
     "privacy": "Privacy",
+    "security": "Beveiliging",
     "support": "Support",
     "fine": "© 2026 Parallax Presentations LLC. Gelicentieerd onder AGPL-3.0."
   },

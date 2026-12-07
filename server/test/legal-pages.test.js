@@ -7,7 +7,7 @@ const { describe, it } = require('node:test')
 const assert = require('node:assert/strict')
 
 process.env.PARALLAX_MODE = 'cloud'
-const { legalPage } = require('../services/legal-pages')
+const { legalPage, securityTxt } = require('../services/legal-pages')
 const { sitePage } = require('../services/site-pages')
 
 const origin = 'https://parallax-presentations.com'
@@ -72,3 +72,35 @@ describe('the support page', () => {
   })
 })
 
+describe('the security page', () => {
+  it('says where data is kept, what is encrypted, and how to report a vulnerability', async () => {
+    const page = await legalPage('security', { origin, analytics: null, index: true })
+    assert.match(page, /<title>Security · Parallax<\/title>/)
+    assert.match(page, /<link rel="canonical" href="https:\/\/parallax-presentations\.com\/security" \/>/)
+    for (const heading of ['Where your data is kept', 'In transit', 'Accounts and access', 'Reporting a security problem']) {
+      assert.match(page, new RegExp(`<h2>${heading}</h2>`), heading)
+    }
+    assert.match(page, /AES-256-GCM/)
+    assert.match(page, /<a href="\/privacy">privacy policy<\/a>/)
+    assert.match(page, /<a href="\/\.well-known\/security\.txt">security\.txt<\/a>/)
+  })
+
+  it('is linked from the privacy policy and the footer of the hosted site’s own pages', async () => {
+    assert.match(await legalPage('privacy', { origin, analytics: null, index: true }), /<a href="\/security">security page<\/a>/)
+    assert.match(sitePage({ meta: '', main: '' }), /<a href="\/security">Security<\/a>/)
+  })
+})
+
+describe('security.txt', () => {
+  it('gives a contact, the security page and an expiry under a year away, as RFC 9116 asks', () => {
+    const txt = securityTxt({ origin, now: new Date('2026-11-29T15:00:00Z') })
+    assert.equal(txt, [
+      'Contact: mailto:support@parallax-presentations.com',
+      'Expires: 2027-05-28T00:00:00Z',
+      'Policy: https://parallax-presentations.com/security',
+      'Preferred-Languages: en',
+      'Canonical: https://parallax-presentations.com/.well-known/security.txt',
+      '',
+    ].join('\n'))
+  })
+})

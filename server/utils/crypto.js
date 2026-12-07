@@ -42,4 +42,11 @@ function decrypt(data) {
   return decipher.update(encrypted, null, 'utf8') + decipher.final('utf8')
 }
 
-module.exports = { encrypt, decrypt }
+// Whether PARALLAX_ENCRYPTION_KEY is set and well formed (64 hex characters).
+// Without it, encrypt() stores secrets as given, which is fine on one's own
+// machine but never on the hosted service (server/index.js refuses to start)
+function hasEncryptionKey() {
+  return /^[0-9a-f]{64}$/i.test(process.env.PARALLAX_ENCRYPTION_KEY || '')
+}
+
+module.exports = { encrypt, decrypt, hasEncryptionKey }

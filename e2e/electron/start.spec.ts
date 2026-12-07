@@ -33,6 +33,21 @@ test('runs self-hosted on files, whatever the repo’s env file says', async ({ 
   expect(env).toEqual(['selfhosted', 'file', 'local'])
 })
 
+test('serves its docs pages, in English and translated, from what it was packaged with', async ({ window }) => {
+  const read = (url: string) => window.evaluate(async u => {
+    const r = await fetch(u)
+    return { status: r.status, language: r.headers.get('content-language'), text: await r.text() }
+  }, url)
+  const sidebar = await window.evaluate(() => fetch('/api/docs/sidebar').then(r => r.json()))
+  expect(sidebar.groups.length).toBeGreaterThan(0)
+  const english = await read('/api/docs/guide/getting-started')
+  expect(english.status).toBe(200)
+  expect(english.text.length).toBeGreaterThan(100)
+  const french = await read('/api/docs/guide/getting-started?lang=fr')
+  expect(french.status).toBe(200)
+  expect(french.language).toBe('fr')
+})
+
 test('starts on another port when 3002 is taken', async ({}, testInfo) => {
   const holder = net.createServer()
   await new Promise<void>((resolve, reject) => { holder.once('error', reject); holder.listen(3002, '127.0.0.1', resolve) })
