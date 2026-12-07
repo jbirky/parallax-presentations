@@ -111,4 +111,8 @@ function securityTxt({ origin, now = new Date() }) {
   ].join('\n')
 }
 
-module.exports = { legalPage, securityTxt, LEGAL_PAGES: Object.keys(PAGES) }
+// The pages that come in every language, by file (scripts/i18n/sync.js
+// translates them)
+const TRANSLATED_FILES = Object.values(PAGES).filter(p => p.translated).map(p => p.file)
+
+module.exports = { legalPage, securityTxt, LEGAL_PAGES: Object.keys(PAGES), TRANSLATED_FILES }

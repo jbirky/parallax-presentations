@@ -9,10 +9,24 @@ const has = rel => existsSync(new URL(rel, docsRoot))
 // the sidebar's names; scripts/i18n/check.js checks them). A page not
 // translated yet is linked in English, from the sidebar and from the
 // translated pages' own links (localeLinks below).
-const LOCALES = [
-  { code: 'es', label: 'Español', intro: 'Introducción', first: 'Tu primera presentación', shortcuts: 'Atajos de teclado' },
-  { code: 'zh', label: '中文', intro: '简介', first: '你的第一个演示文稿', shortcuts: '键盘快捷键' },
-].filter(l => has(`${l.code}/labels.json`))
+// scripts/i18n/sync.js adds a language's folder with its first page. Its nav
+// takes three of the sidebar's names from labels.json.
+const LANGUAGE_NAMES = {
+  ar: 'العربية', de: 'Deutsch', es: 'Español', fr: 'Français', ja: '日本語', ko: '한국어',
+  nl: 'Nederlands', pt: 'Português', ru: 'Русский', zh: '中文',
+}
+const LOCALES = Object.entries(LANGUAGE_NAMES)
+  .filter(([code]) => has(`${code}/labels.json`))
+  .map(([code, label]) => {
+    const labels = JSON.parse(readFileSync(new URL(`${code}/labels.json`, docsRoot), 'utf8'))
+    return {
+      code, label, labels,
+      dir: code === 'ar' ? 'rtl' : 'ltr',
+      intro: labels['Introduction'] || 'Introduction',
+      first: labels['Your first presentation'] || 'Your first presentation',
+      shortcuts: labels['Keyboard shortcuts'] || 'Keyboard shortcuts',
+    }
+  })
 
 // A page's address in a language: its translation, or the English page
 const pageIn = (code, link) => (code && has(`${code}/${link}.md`) ? `/${code}/${link}` : `/${link}`)
@@ -44,10 +58,11 @@ function localeLinks(md) {
 }
 
 const localeConfig = Object.fromEntries(LOCALES.map(l => {
-  const labels = JSON.parse(readFileSync(new URL(`${l.code}/labels.json`, docsRoot), 'utf8'))
+  const { labels } = l
   return [l.code, {
     label: l.label,
     lang: l.code,
+    dir: l.dir,
     link: `/${l.code}/`,
     themeConfig: {
       nav: [
