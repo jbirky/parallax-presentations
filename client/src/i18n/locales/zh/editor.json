@@ -262,6 +262,8 @@
     "vennDiagramTitle": "根据表达式或点击区域为集合着色",
     "timingDiagram": "时序图",
     "timingDiagramTitle": "时钟、信号和总线波形",
+    "neuralNet": "神经网络",
+    "neuralNetTitle": "以模块、张量或神经元显示各层,算出每个形状和参数;点击可放大到单个单元",
     "rayDiagram": "光路图",
     "rayDiagramTitle": "透镜、反射镜、棱镜和玻璃，追踪每条光线并求出像",
     "timeline": "时间线",

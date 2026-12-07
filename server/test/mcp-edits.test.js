@@ -407,6 +407,24 @@ describe("an AI collaborator's edits", () => {
     fails([{ op: 'add_element', slide: 1, type: 'raydiagram', spec: {} }], /A ray diagram needs parts/)
   })
 
+  it('add neural networks, giving their parameters and checking their spec and paths', () => {
+    const d = deck()
+    const { lines } = runEdits(d, [
+      { op: 'add_element', slide: 2, type: 'neuralnet', spec: { title: 'Tiny', spec: 'input 784\nlinear 128\nrelu\nlinear 10', view: 'neurons', steps: [{ build: true }, { zoom: 'Linear, 128 › Output' }] } },
+      { op: 'add_element', slide: 1, type: 'neuralnet', template: 'lenet' },
+    ])
+    const net = d.slides[1].elements[2], lenet = d.slides[0].elements[2]
+    assert.deepEqual([net.type, net.view, net.theme, net.steps.length], ['neuralnet', 'neurons', 'dark', 2])
+    assert.match(lines.join('\n'), /101,770 parameters in 4 layers; 784 in, 10 out; 4 slide steps/)
+    assert.match(lines.join('\n'), /61,706 parameters/)
+    assert.equal(lenet.title, 'LeNet-5')
+    assert.match([].concat(require('../mcp/guides').readElement(net)).join('\n'), /view: neurons; 101,770 parameters/)
+    fails([{ op: 'add_element', slide: 1, type: 'neuralnet', spec: { spec: 'input 3x32x32\nconv 16 k3 p1 @a\nconv 32 k3 s2 p1\nadd @a' } }], /line 4:/)
+    fails([{ op: 'add_element', slide: 1, type: 'neuralnet', spec: { spec: 'input 784\nlinear 10', zoom: 'Conv 3×3, 64' } }], /doesn't lead anywhere/)
+    fails([{ op: 'add_element', slide: 1, type: 'neuralnet', spec: { view: 'pie' } }], /needs spec\.spec/)
+    fails([{ op: 'add_element', slide: 1, type: 'neuralnet', template: 'lenet', spec: { view: 'pie' } }], /view must be one of/)
+  })
+
   it('add graphs, tables and diagrams from their guides, checked as their editors check them', () => {
     const d = { ...deck(), theme: 'white' }
     const datasets = [{ name: 'planets', columns: [{ name: 'period' }, { name: 'mass' }] }]

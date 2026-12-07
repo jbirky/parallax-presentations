@@ -79,6 +79,7 @@
     "music": "악보",
     "imageviewer": "이미지 뷰어",
     "raydiagram": "광선 다이어그램",
+    "neuralnet": "신경망",
     "geometry": "기하 작도",
     "molecule": "분자",
     "periodic": "주기율표",
@@ -263,6 +264,10 @@
   "ray": {
     "edit": "광선 다이어그램 편집…",
     "hint": "캔버스에 모든 광선이 표시됩니다. 두 번 클릭해 편집하세요."
+  },
+  "neuralnet": {
+    "edit": "신경망 편집…",
+    "hint": "캔버스에는 정지 상태의 신경망이 보입니다. 두 번 클릭하여 편집합니다."
   },
   "geometry": {
     "edit": "기하 편집…",

@@ -60,6 +60,8 @@ export const TEXT_FIELDS = {
   // regions.label is an option (none, roman, name), not text; members are
   // lists the diagram parses, and facts are equations
   venn: [eachOf('sets', 'label', 'label'), at(['universe', 'label'], 'label'), byKey('captions', 'plain')],
+  // A network's layer labels live in its spec; its title names it in the trail and card
+  neuralnet: [at('title', 'plain')],
   raydiagram: [eachOf('parts', 'label', 'label'), eachOf('sources', 'label', 'label'), at(['image', 'label'], 'label'), byKey('captions', 'plain')],
   imageviewer: [at('alt', 'plain'), at('alt2', 'plain'), at('label', 'plain'), at('label2', 'plain'), eachOf('views', 'caption', 'plain')],
   // Their words live in their sources' syntax (series names, task names,

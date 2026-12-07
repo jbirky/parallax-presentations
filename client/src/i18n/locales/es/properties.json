@@ -81,6 +81,7 @@
     "music": "Notación musical",
     "imageviewer": "Visor de imágenes",
     "raydiagram": "Diagrama de rayos",
+    "neuralnet": "Red neuronal",
     "geometry": "Construcción geométrica",
     "molecule": "Molécula",
     "periodic": "Tabla periódica",
@@ -265,6 +266,10 @@
   "ray": {
     "edit": "Editar diagrama de rayos…",
     "hint": "El lienzo muestra todos los rayos. Haz doble clic para editarlo."
+  },
+  "neuralnet": {
+    "edit": "Editar red neuronal…",
+    "hint": "El lienzo muestra la red en reposo. Haz doble clic para editarla."
   },
   "geometry": {
     "edit": "Editar geometría…",

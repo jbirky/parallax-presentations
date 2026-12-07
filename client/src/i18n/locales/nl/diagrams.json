@@ -953,5 +953,75 @@
     "tikzNote": "Gewone TikZ in centimeters, met arrows.meta en decorations.markings.",
     "noSteps": "Alles verschijnt tegelijk. Geef stralen stappen om het op te bouwen.",
     "snapNote": "Klikt vast op 0,5 cm en 5°. Alt plaatst vrij, Shift draait vrij of tilt een lens van de as."
+  },
+  "neuralnet": {
+    "title": "Neuraal netwerk",
+    "hint": "Schrijf één laag per regel. Wijs een laag aan voor haar kaart; klik om in te zoomen; klik op een blok om het te openen of te sluiten.",
+    "hintZoomed": "Klik op wat erin zit om verder te gaan. Het pad bovenaan gaat terug, en Esc zoomt één niveau uit.",
+    "templates": {
+      "mlp": "MLP voor MNIST",
+      "lenet": "LeNet-5",
+      "resnet": "ResNet-18",
+      "unet": "U-Net",
+      "transformer": "Transformer",
+      "vit": "Vision Transformer (ViT-B/16)",
+      "lstm": "LSTM-classificator"
+    },
+    "spec": "Specificatie",
+    "specLabel": "Het netwerk, één laag per regel",
+    "problems": {
+      "one": "{count} probleem",
+      "other": "{count} problemen"
+    },
+    "stats": "{params} parameters · {layers} lagen met gewichten",
+    "line": "Regel {n}",
+    "tabs": {
+      "card": "Kaart",
+      "settings": "Instellingen"
+    },
+    "slideSteps": {
+      "one": "{count} diastap",
+      "other": "{count} diastappen"
+    },
+    "stepBuild": "Laag voor laag opbouwen",
+    "stepForward": "Voorwaartse doorgang",
+    "stepBackward": "Achterwaartse doorgang",
+    "stepOpen": "{name} openen",
+    "stepClose": "{name} sluiten",
+    "stepZoom": "Inzoomen op {path}",
+    "stepZoomOut": "Uitzoomen naar het netwerk",
+    "brokenStep": "Dit leidt nergens meer heen in het netwerk",
+    "addStep": "Stap toevoegen",
+    "zoomHereStep": "Hier inzoomen als stap",
+    "openBlock": "Een blok openen of sluiten…",
+    "stepsNote": "Een opbouw of doorgang kost een diastap per laag; een blok openen of zoomen kost er één.",
+    "titleNote": "De naam, op de kaart en aan het begin van het pad.",
+    "onSlide": "Op de dia",
+    "restingAt": "Ingezoomd op {path}",
+    "restingWhole": "Het hele netwerk",
+    "restHere": "Dit niveau op de dia tonen",
+    "restWhole": "Het hele netwerk tonen",
+    "blocksNote": "Blokken die op het canvas open of dicht staan, blijven zo op de dia.",
+    "explore": "Tijdens het presenteren",
+    "exploreAll": "Klikken zoomen in",
+    "exploreNone": "Alleen kaarten",
+    "exploreNote": "Met klikken werkt de gepresenteerde dia zoals dit canvas: wijs een laag aan voor haar kaart, klik om in te zoomen en klik op het pad om terug te gaan.",
+    "copyCode": "Code kopiëren",
+    "pytorchNote": "Een nn.Module voor de specificatie: herhaalde blokken worden eigen klassen, benoemde tensoren variabelen.",
+    "view": "Weergave",
+    "views": {
+      "blocks": "Blokken",
+      "tensors": "Tensoren",
+      "neurons": "Neuronen",
+      "table": "Tabel"
+    },
+    "flow": "Richting",
+    "flows": {
+      "down": "Omlaag",
+      "up": "Omhoog",
+      "right": "Naar rechts"
+    },
+    "fold": "Normalisaties en activaties invouwen",
+    "shapes": "Vormen bij de pijlen"
   }
 }

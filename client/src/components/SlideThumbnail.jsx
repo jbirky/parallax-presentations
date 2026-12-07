@@ -36,6 +36,7 @@ import MusicView from './MusicView'
 import ImageViewerView from './ImageViewerView'
 import PollView from './PollView'
 import OpticsView from './OpticsView'
+import NeuralNetView from './NeuralNetView'
 import GeometryView from './GeometryView'
 import PeriodicView from './PeriodicView'
 import HarmonicsView from './HarmonicsView'
@@ -168,6 +169,7 @@ export default function SlideThumbnail({ slide, slideW, slideH, globalFont, cita
               {el.type === 'imageviewer' && <ImageViewerView element={el} />}
               {el.type === 'poll' && <PollView element={el} globalFont={globalFont} />}
               {el.type === 'raydiagram' && <OpticsView element={el} />}
+              {el.type === 'neuralnet' && <NeuralNetView element={el} />}
               {el.type === 'geometry' && <GeometryView element={el} />}
               {el.type === 'periodic' && <PeriodicView element={el} />}
               {el.type === 'harmonics' && <HarmonicsView element={el} />}

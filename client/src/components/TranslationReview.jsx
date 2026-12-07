@@ -47,7 +47,7 @@ export function askClaudeUrl(prompt) {
 const STATUSES = ['missing', 'draft', 'stale', 'current']
 const STATUS_COLORS = { missing: '#9ca3af', draft: '#f59e0b', stale: '#ef4444', current: '#22c55e' }
 // Element types named in panels.timeline.types; the rest in translate.types
-const PANEL_TYPES = new Set(['graph', 'equation', 'feynman', 'circuit', 'logic', 'freebody', 'venn', 'timing', 'gantt', 'music', 'imageviewer', 'raydiagram', 'geometry', 'table', 'image', 'text', 'shape', 'molecule', 'poll'])
+const PANEL_TYPES = new Set(['graph', 'equation', 'feynman', 'circuit', 'logic', 'freebody', 'venn', 'timing', 'gantt', 'music', 'imageviewer', 'raydiagram', 'neuralnet', 'geometry', 'table', 'image', 'text', 'shape', 'molecule', 'poll'])
 const OWN_TYPES = new Set(['timeline', 'markdown', 'textpath', 'text3d', 'chart'])
 
 const muted = { fontSize: 12, color: 'var(--text-muted)' }

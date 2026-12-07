@@ -262,6 +262,8 @@
     "vennDiagramTitle": "Mengen, schattiert nach einem Ausdruck oder durch Anklicken von Bereichen",
     "timingDiagram": "Zeitdiagramm",
     "timingDiagramTitle": "Takt-, Signal- und Bus-Verläufe",
+    "neuralNet": "Neuronales Netz",
+    "neuralNetTitle": "Schichten als Blöcke, Tensoren oder Neuronen, jede Form und jeder Parameter berechnet; klicken, um bis zu einer Einheit hineinzuzoomen",
     "rayDiagram": "Strahlengang",
     "rayDiagramTitle": "Linsen, Spiegel, Prismen und Glas, mit jedem verfolgten Strahl und dem gefundenen Bild",
     "timeline": "Zeitleiste",

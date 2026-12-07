@@ -262,6 +262,8 @@
     "vennDiagramTitle": "Conjuntos sombreados a partir de uma expressão ou clicando nas regiões",
     "timingDiagram": "Diagrama de tempo",
     "timingDiagramTitle": "Formas de onda de clock, sinais e barramentos",
+    "neuralNet": "Rede neural",
+    "neuralNetTitle": "Camadas como blocos, tensores ou neurónios, com cada forma e parâmetro calculados; clique para aproximar até uma unidade",
     "rayDiagram": "Diagrama de raios",
     "rayDiagramTitle": "Lentes, espelhos, prismas e vidro, com cada raio traçado e a imagem encontrada",
     "timeline": "Linha do tempo",

@@ -262,6 +262,8 @@
     "vennDiagramTitle": "式から、または領域をクリックして塗る集合",
     "timingDiagram": "タイミング図",
     "timingDiagramTitle": "クロック、信号、バスの波形",
+    "neuralNet": "ニューラルネットワーク",
+    "neuralNetTitle": "層をブロック・テンソル・ニューロンで表示し、形状とパラメータをすべて計算。クリックで1ユニットまで拡大",
     "rayDiagram": "光線図",
     "rayDiagramTitle": "レンズ、鏡、プリズム、ガラス。すべての光線を追跡して像を求めます",
     "timeline": "タイムライン",

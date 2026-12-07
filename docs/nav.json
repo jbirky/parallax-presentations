@@ -54,6 +54,7 @@
         { "text": "Gantt charts", "link": "tutorials/gantt-charts" },
         { "text": "Music notation", "link": "tutorials/music-notation" },
         { "text": "Ray diagrams", "link": "tutorials/ray-diagrams" },
+        { "text": "Neural networks", "link": "tutorials/neural-networks" },
         { "text": "Geometry constructions", "link": "tutorials/geometry-constructions" },
         { "text": "Molecules", "link": "tutorials/molecules" },
         { "text": "Periodic table", "link": "tutorials/periodic-table" },

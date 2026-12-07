@@ -953,5 +953,75 @@
     "tikzNote": "센티미터 단위의 일반 TikZ이며, arrows.meta와 decorations.markings를 씁니다.",
     "noSteps": "모든 내용이 한꺼번에 나타납니다. 단계별로 만들려면 광선에 단계를 지정하세요.",
     "snapNote": "0.5 cm와 5° 단위로 맞춰집니다. Alt는 자유롭게 놓고, Shift는 자유롭게 회전하거나 렌즈를 축에서 띄웁니다."
+  },
+  "neuralnet": {
+    "title": "신경망",
+    "hint": "한 줄에 한 층씩 씁니다. 층을 가리키면 카드가 나오고, 클릭하면 확대되며, 블록을 클릭하면 열리거나 닫힙니다.",
+    "hintZoomed": "안쪽을 클릭하면 더 깊이 들어갑니다. 위의 경로로 돌아가고, Esc는 한 단계 축소합니다.",
+    "templates": {
+      "mlp": "MNIST용 MLP",
+      "lenet": "LeNet-5",
+      "resnet": "ResNet-18",
+      "unet": "U-Net",
+      "transformer": "트랜스포머",
+      "vit": "비전 트랜스포머 (ViT-B/16)",
+      "lstm": "LSTM 분류기"
+    },
+    "spec": "명세",
+    "specLabel": "신경망, 한 줄에 한 층",
+    "problems": {
+      "one": "문제 {count}개",
+      "other": "문제 {count}개"
+    },
+    "stats": "매개변수 {params}개 · 가중치가 있는 층 {layers}개",
+    "line": "{n}번째 줄",
+    "tabs": {
+      "card": "카드",
+      "settings": "설정"
+    },
+    "slideSteps": {
+      "one": "슬라이드 단계 {count}개",
+      "other": "슬라이드 단계 {count}개"
+    },
+    "stepBuild": "한 층씩 쌓기",
+    "stepForward": "순전파",
+    "stepBackward": "역전파",
+    "stepOpen": "{name} 열기",
+    "stepClose": "{name} 닫기",
+    "stepZoom": "{path}(으)로 확대",
+    "stepZoomOut": "신경망 전체로 축소",
+    "brokenStep": "이제 신경망의 어디로도 이어지지 않습니다",
+    "addStep": "단계 추가",
+    "zoomHereStep": "여기로 확대를 단계로",
+    "openBlock": "블록 열기 또는 닫기…",
+    "stepsNote": "쌓기나 전파는 층마다 슬라이드 단계 하나, 블록을 열거나 확대하는 것은 하나를 씁니다.",
+    "titleNote": "카드와 경로 맨 앞에 나오는 이름입니다.",
+    "onSlide": "슬라이드에서",
+    "restingAt": "{path}(으)로 확대됨",
+    "restingWhole": "신경망 전체",
+    "restHere": "이 단계를 슬라이드에 표시",
+    "restWhole": "신경망 전체 표시",
+    "blocksNote": "캔버스에서 열거나 닫은 블록은 슬라이드에서도 그대로입니다.",
+    "explore": "발표 중",
+    "exploreAll": "클릭으로 확대",
+    "exploreNone": "카드만",
+    "exploreNote": "클릭을 켜면 발표 중인 슬라이드가 이 캔버스처럼 동작합니다. 층을 가리키면 카드가 나오고, 클릭하면 확대되며, 경로를 클릭하면 돌아옵니다.",
+    "copyCode": "코드 복사",
+    "pytorchNote": "명세에 맞는 nn.Module입니다. 반복 블록은 별도 클래스가, 이름 붙은 텐서는 변수가 됩니다.",
+    "view": "보기",
+    "views": {
+      "blocks": "블록",
+      "tensors": "텐서",
+      "neurons": "뉴런",
+      "table": "표"
+    },
+    "flow": "방향",
+    "flows": {
+      "down": "아래로",
+      "up": "위로",
+      "right": "오른쪽으로"
+    },
+    "fold": "정규화와 활성화 접기",
+    "shapes": "화살표에 형태 표시"
   }
 }

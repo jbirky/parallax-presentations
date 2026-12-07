@@ -20,6 +20,7 @@ import { musicSteps } from '../utils/musicNotation'
 import { viewerSteps, VIEWER_MODES } from '../utils/imageViewer'
 import PollSettings from './PollSettings'
 import { opticsSteps, opticsTikz } from '../utils/opticsDiagram'
+import { neuralNetSteps } from '../utils/neuralNet'
 import { geometrySteps, geometryTikz } from '../utils/geometryDiagram'
 import { SHAPES } from '../utils/shapeUtils'
 import { TEXT3D_DEFAULTS, TEXT3D_PRESETS, TEXT3D_LIMITS, TEXT3D_EXTRUDED_DEPTH } from '../utils/text3d'
@@ -348,7 +349,7 @@ export function elementName(el) {
   return el?.type ? el.type.charAt(0).toUpperCase() + el.type.slice(1) : tActive('properties.element.generic')
 }
 
-export default function PropertiesPanel({ slide, selectedElement, pluginInfo = null, onUpdatePlugin, onUpdateSlide, onUpdateElement, onUpdateWithGroup, onSelectElement, onDeleteElement, onBringForward, onSendBackward, onEditHtml, onEditCode, onEditLatex, onEditTikz, onEditGraph, onEditEquation, onEditFeynman, onEditCircuit, onEditLogic, onEditFreebody, onEditVenn, onEditTiming, onEditGantt, onEditChart, onEditMusic, onEditViewer, onEditOptics, onEditGeometry, onEditMolecule, onGraphPoll, onCiteElement, onEditP5, presentation, onUpdatePresentation, selectedElementIds, onDeleteSelectedElements, isTemplate = false, activeMathNode, onUpdateMathNode, onCloseMathNode, onPreviewSlide, currentSlideIndex, recordingState = null, onRecordState, tab: tabProp, onTabChange, theme = 'black', themeColors = null }) {
+export default function PropertiesPanel({ slide, selectedElement, pluginInfo = null, onUpdatePlugin, onUpdateSlide, onUpdateElement, onUpdateWithGroup, onSelectElement, onDeleteElement, onBringForward, onSendBackward, onEditHtml, onEditCode, onEditLatex, onEditTikz, onEditGraph, onEditEquation, onEditFeynman, onEditCircuit, onEditLogic, onEditFreebody, onEditVenn, onEditTiming, onEditGantt, onEditChart, onEditMusic, onEditViewer, onEditOptics, onEditNeuralNet, onEditGeometry, onEditMolecule, onGraphPoll, onCiteElement, onEditP5, presentation, onUpdatePresentation, selectedElementIds, onDeleteSelectedElements, isTemplate = false, activeMathNode, onUpdateMathNode, onCloseMathNode, onPreviewSlide, currentSlideIndex, recordingState = null, onRecordState, tab: tabProp, onTabChange, theme = 'black', themeColors = null }) {
   // The inspector's tab, Format, Animate or Slide, as in Keynote; the editor
   // can choose it (Slide › Transition… opens Animate)
   const [ownTab, setOwnTab] = useState('format')
@@ -973,6 +974,25 @@ export default function PropertiesPanel({ slide, selectedElement, pluginInfo = n
                 </div>
               )}
               <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: 0 }}>{t('properties.ray.hint')}</p>
+            </div>
+          )}
+
+          {/* Neural network */}
+          {selectedElement.type === 'neuralnet' && (
+            <div style={{ marginBottom: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <button className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', fontSize: 12, padding: '6px 8px' }} onClick={() => onEditNeuralNet?.()}>
+                {t('properties.neuralnet.edit')}
+              </button>
+              {neuralNetSteps(selectedElement).length > 0 && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{t('properties.steps.firstStep')}</div>
+                  <input className="prop-input" type="number" min={1} max={1000} step={1}
+                    value={selectedElement.stepStart || 1}
+                    onChange={e => { const n = Math.round(Number(e.target.value)); if (n >= 1 && n <= 1000) onUpdateElement({ stepStart: n }) }}
+                    style={{ width: 50, padding: '2px 4px', fontSize: 11 }} />
+                </div>
+              )}
+              <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: 0 }}>{t('properties.neuralnet.hint')}</p>
             </div>
           )}
 

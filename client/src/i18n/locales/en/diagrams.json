@@ -952,5 +952,75 @@
     "tikzNote": "Plain TikZ in centimeters, with arrows.meta and decorations.markings.",
     "noSteps": "Everything appears at once. Give rays steps to build it up.",
     "snapNote": "Snaps to 0.5 cm and 5°. Alt places freely, Shift turns freely or lifts a lens off the axis."
+  },
+  "neuralnet": {
+    "title": "Neural network",
+    "hint": "Write a layer a line. Point at a layer for its card; click it to zoom in; click a block to open or close it.",
+    "hintZoomed": "Click what's inside to go further in. The trail above goes back, and Esc zooms out a level.",
+    "templates": {
+      "mlp": "MLP for MNIST",
+      "lenet": "LeNet-5",
+      "resnet": "ResNet-18",
+      "unet": "U-Net",
+      "transformer": "Transformer",
+      "vit": "Vision Transformer (ViT-B/16)",
+      "lstm": "LSTM classifier"
+    },
+    "spec": "Spec",
+    "specLabel": "The network, one layer a line",
+    "problems": {
+      "one": "{count} problem",
+      "other": "{count} problems"
+    },
+    "stats": "{params} parameters · {layers} layers with weights",
+    "line": "Line {n}",
+    "tabs": {
+      "card": "Card",
+      "settings": "Settings"
+    },
+    "slideSteps": {
+      "one": "{count} slide step",
+      "other": "{count} slide steps"
+    },
+    "stepBuild": "Build it, layer by layer",
+    "stepForward": "Forward pass",
+    "stepBackward": "Backward pass",
+    "stepOpen": "Open {name}",
+    "stepClose": "Close {name}",
+    "stepZoom": "Zoom to {path}",
+    "stepZoomOut": "Zoom out to the network",
+    "brokenStep": "This no longer leads anywhere in the network",
+    "addStep": "Add a step",
+    "zoomHereStep": "Zoom here as a step",
+    "openBlock": "Open or close a block…",
+    "stepsNote": "A build or a pass takes a slide step per layer; opening a block or zooming takes one.",
+    "titleNote": "Its name, in its card and at the start of the trail.",
+    "onSlide": "On the slide",
+    "restingAt": "Zoomed to {path}",
+    "restingWhole": "The whole network",
+    "restHere": "Show this level on the slide",
+    "restWhole": "Show the whole network",
+    "blocksNote": "Blocks opened or closed on the canvas stay that way on the slide.",
+    "explore": "While presenting",
+    "exploreAll": "Clicks zoom in",
+    "exploreNone": "Cards only",
+    "exploreNote": "With clicks, the presented slide works as this canvas does: point at a layer for its card, click to zoom in, and click the trail to come back out.",
+    "copyCode": "Copy code",
+    "pytorchNote": "An nn.Module for the spec: repeated blocks become their own classes, and named tensors become variables.",
+    "view": "View",
+    "views": {
+      "blocks": "Blocks",
+      "tensors": "Tensors",
+      "neurons": "Neurons",
+      "table": "Table"
+    },
+    "flow": "Flow",
+    "flows": {
+      "down": "Down",
+      "up": "Up",
+      "right": "Right"
+    },
+    "fold": "Fold norms and activations",
+    "shapes": "Shapes on arrows"
   }
 }

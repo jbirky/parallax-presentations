@@ -11,7 +11,7 @@ const ELEMENT_COLORS = [
   '#ef4444', '#22c55e', '#3b82f6', '#f97316', '#06b6d4',
 ]
 
-const TYPE_NAMES = new Set(['image', 'html', 'video', 'graph', 'equation', 'feynman', 'circuit', 'logic', 'freebody', 'venn', 'timing', 'gantt', 'music', 'imageviewer', 'raydiagram', 'geometry', 'periodic', 'harmonics', 'audio', 'table'])
+const TYPE_NAMES = new Set(['image', 'html', 'video', 'graph', 'equation', 'feynman', 'circuit', 'logic', 'freebody', 'venn', 'timing', 'gantt', 'music', 'imageviewer', 'raydiagram', 'neuralnet', 'geometry', 'periodic', 'harmonics', 'audio', 'table'])
 
 function getElementLabel(el) {
   if (el.type === 'text') {

@@ -262,6 +262,8 @@
     "vennDiagramTitle": "식으로 또는 영역을 클릭해 칠하는 집합",
     "timingDiagram": "타이밍 다이어그램",
     "timingDiagramTitle": "클록, 신호, 버스 파형",
+    "neuralNet": "신경망",
+    "neuralNetTitle": "층을 블록, 텐서, 뉴런으로 보여 주고 모든 형태와 매개변수를 계산합니다. 클릭하면 유닛 하나까지 확대됩니다",
     "rayDiagram": "광선 다이어그램",
     "rayDiagramTitle": "렌즈, 거울, 프리즘, 유리. 모든 광선을 추적해 상을 찾음",
     "timeline": "타임라인",

@@ -955,5 +955,75 @@
     "tikzNote": "センチメートル単位のプレーンな TikZ（arrows.meta と decorations.markings を使用）。",
     "noSteps": "すべてが一度に表示されます。光線にステップを設定すると段階的に表示できます。",
     "snapNote": "0.5 cm と 5° に吸着します。Alt で自由に配置、Shift で自由に回転するか、レンズを光軸から外します。"
+  },
+  "neuralnet": {
+    "title": "ニューラルネットワーク",
+    "hint": "1行に1層を書きます。層を指すとカードが出ます。クリックで拡大、ブロックのクリックで開閉します。",
+    "hintZoomed": "中身をクリックするとさらに奥へ進みます。上のパスで戻り、Esc で1段階縮小します。",
+    "templates": {
+      "mlp": "MNIST 用 MLP",
+      "lenet": "LeNet-5",
+      "resnet": "ResNet-18",
+      "unet": "U-Net",
+      "transformer": "Transformer",
+      "vit": "Vision Transformer (ViT-B/16)",
+      "lstm": "LSTM 分類器"
+    },
+    "spec": "記述",
+    "specLabel": "ネットワーク(1行に1層)",
+    "problems": {
+      "one": "問題 {count} 件",
+      "other": "問題 {count} 件"
+    },
+    "stats": "パラメータ {params} 個 · 重みのある層 {layers}",
+    "line": "{n} 行目",
+    "tabs": {
+      "card": "カード",
+      "settings": "設定"
+    },
+    "slideSteps": {
+      "one": "スライドのステップ {count}",
+      "other": "スライドのステップ {count}"
+    },
+    "stepBuild": "1層ずつ組み立てる",
+    "stepForward": "順伝播",
+    "stepBackward": "逆伝播",
+    "stepOpen": "{name} を開く",
+    "stepClose": "{name} を閉じる",
+    "stepZoom": "{path} へ拡大",
+    "stepZoomOut": "ネットワーク全体へ戻る",
+    "brokenStep": "この場所はもうネットワークにありません",
+    "addStep": "ステップを追加",
+    "zoomHereStep": "ここへの拡大をステップに",
+    "openBlock": "ブロックを開く/閉じる…",
+    "stepsNote": "組み立てや伝播は層ごとに1ステップ、ブロックの開閉や拡大は1ステップです。",
+    "titleNote": "カードとパスの先頭に出る名前です。",
+    "onSlide": "スライド上",
+    "restingAt": "{path} へ拡大",
+    "restingWhole": "ネットワーク全体",
+    "restHere": "この階層をスライドに表示",
+    "restWhole": "ネットワーク全体を表示",
+    "blocksNote": "キャンバスで開閉したブロックは、スライドでもそのままです。",
+    "explore": "発表中",
+    "exploreAll": "クリックで拡大",
+    "exploreNone": "カードのみ",
+    "exploreNote": "クリックありの場合、発表中のスライドはこのキャンバスと同じように動きます。層を指すとカード、クリックで拡大、パスのクリックで戻ります。",
+    "copyCode": "コードをコピー",
+    "pytorchNote": "記述どおりの nn.Module です。繰り返しブロックは独自のクラスに、名前付きテンソルは変数になります。",
+    "view": "表示",
+    "views": {
+      "blocks": "ブロック",
+      "tensors": "テンソル",
+      "neurons": "ニューロン",
+      "table": "表"
+    },
+    "flow": "向き",
+    "flows": {
+      "down": "下へ",
+      "up": "上へ",
+      "right": "右へ"
+    },
+    "fold": "正規化と活性化をまとめる",
+    "shapes": "矢印に形状を表示"
   }
 }

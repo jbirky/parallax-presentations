@@ -262,6 +262,8 @@
     "vennDiagramTitle": "Des ensembles ombrés d’après une expression ou en cliquant sur les régions",
     "timingDiagram": "Chronogramme",
     "timingDiagramTitle": "Formes d’onde d’horloge, de signaux et de bus",
+    "neuralNet": "Réseau de neurones",
+    "neuralNetTitle": "Des couches en blocs, tenseurs ou neurones, chaque forme et chaque paramètre calculés ; cliquez pour zoomer jusqu’à une unité",
     "rayDiagram": "Tracé de rayons",
     "rayDiagramTitle": "Lentilles, miroirs, prismes et verre, avec chaque rayon tracé et l’image trouvée",
     "timeline": "Frise chronologique",

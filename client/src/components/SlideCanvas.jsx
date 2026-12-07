@@ -43,6 +43,7 @@ import MusicView from './MusicView'
 import ImageViewerView from './ImageViewerView'
 import PollView from './PollView'
 import OpticsView from './OpticsView'
+import NeuralNetView from './NeuralNetView'
 import GeometryView from './GeometryView'
 import { SHORTCUTS } from '../utils/shortcuts'
 import PeriodicView from './PeriodicView'
@@ -273,12 +274,12 @@ ${userCode}
 
 // What Edit… is called on an element that opens in an editor, or null
 // Each type's Edit command, as panels.canvas.edit.<what> in the language showing
-const EDIT_LABELS = { html: 'html', code: 'code', latex: 'latex', graph: 'graph', equation: 'equation', circuit: 'circuit', geometry: 'construction', p5: 'sketch', tikz: 'diagram', feynman: 'diagram', logic: 'diagram', freebody: 'diagram', venn: 'diagram', timing: 'diagram', gantt: 'chart', chart: 'chart', music: 'score', imageviewer: 'viewer', raydiagram: 'diagram' }
+const EDIT_LABELS = { html: 'html', code: 'code', latex: 'latex', graph: 'graph', equation: 'equation', circuit: 'circuit', geometry: 'construction', p5: 'sketch', tikz: 'diagram', feynman: 'diagram', logic: 'diagram', freebody: 'diagram', venn: 'diagram', timing: 'diagram', gantt: 'chart', chart: 'chart', music: 'score', imageviewer: 'viewer', raydiagram: 'diagram', neuralnet: 'diagram' }
 export function editLabelFor(type) {
   return EDIT_LABELS[type] ? tActive(`panels.canvas.edit.${EDIT_LABELS[type]}`) : null
 }
 
-export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unseenIds, selectedElementIds, editingElementId, showGrid, gridSize = 40, showFooter, showPageNumbers, footerTimeMode = 'none', timerDuration = 20, pageNumberFormat, pageNumber, totalSlides, sectionName, footerFontSize = 14, footerFontFamily = '-apple-system,sans-serif', footerColor = 'rgba(255,255,255,0.65)', footerInactiveColor = 'rgba(255,255,255,0.25)', smartGuidesEnabled = true, footerMode = 'basic', sequenceSections = [], activeSection = null, showRulers = false, persistentGuides = [], onAddGuide, onRemoveGuide, onUpdateGuide, onToggleSelectElement, onStartEdit, onStopEdit, onUpdateElement, onUpdateElements, onDeleteElement, onDeleteSelectedElements, onAddImage, onOpenHtmlEditor, onOpenCodeEditor, onOpenLatexEditor, onOpenTikzEditor, onOpenGraphEditor, onOpenEquationEditor, onOpenFeynmanEditor, onOpenCircuitEditor, onOpenLogicEditor, onOpenFreebodyEditor, onOpenVennEditor, onOpenTimingEditor, onOpenGanttEditor, onOpenChartEditor, onOpenMusicEditor, onOpenViewerEditor, onOpenOpticsEditor, onOpenGeometryEditor, onOpenP5Editor, slideW = 960, slideH = 540, drawTool = null, onAddDrawingStroke, globalFont = '', onUpdateAxisLines, onAddFigure, citationFontSize = 10, citationFontFamily = '-apple-system,sans-serif', citationLabels = {}, remoteUse = null, onElementCommand, onCanvasCommand, request = null, theme = 'black', textStyles = null, themeColors = null }) {
+export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unseenIds, selectedElementIds, editingElementId, showGrid, gridSize = 40, showFooter, showPageNumbers, footerTimeMode = 'none', timerDuration = 20, pageNumberFormat, pageNumber, totalSlides, sectionName, footerFontSize = 14, footerFontFamily = '-apple-system,sans-serif', footerColor = 'rgba(255,255,255,0.65)', footerInactiveColor = 'rgba(255,255,255,0.25)', smartGuidesEnabled = true, footerMode = 'basic', sequenceSections = [], activeSection = null, showRulers = false, persistentGuides = [], onAddGuide, onRemoveGuide, onUpdateGuide, onToggleSelectElement, onStartEdit, onStopEdit, onUpdateElement, onUpdateElements, onDeleteElement, onDeleteSelectedElements, onAddImage, onOpenHtmlEditor, onOpenCodeEditor, onOpenLatexEditor, onOpenTikzEditor, onOpenGraphEditor, onOpenEquationEditor, onOpenFeynmanEditor, onOpenCircuitEditor, onOpenLogicEditor, onOpenFreebodyEditor, onOpenVennEditor, onOpenTimingEditor, onOpenGanttEditor, onOpenChartEditor, onOpenMusicEditor, onOpenViewerEditor, onOpenOpticsEditor, onOpenNeuralNetEditor, onOpenGeometryEditor, onOpenP5Editor, slideW = 960, slideH = 540, drawTool = null, onAddDrawingStroke, globalFont = '', onUpdateAxisLines, onAddFigure, citationFontSize = 10, citationFontFamily = '-apple-system,sans-serif', citationLabels = {}, remoteUse = null, onElementCommand, onCanvasCommand, request = null, theme = 'black', textStyles = null, themeColors = null }) {
   // The slide's colors: its background, or the theme's (utils/themes.js)
   const palette = slidePalette(slide, theme, themeColors)
   const t = useT()
@@ -791,7 +792,7 @@ export default function SlideCanvas({ editor, onHoldStep, slide, fadedIds, unsee
     html: onOpenHtmlEditor, code: onOpenCodeEditor, latex: onOpenLatexEditor, tikz: onOpenTikzEditor,
     graph: onOpenGraphEditor, equation: onOpenEquationEditor, feynman: onOpenFeynmanEditor,
     circuit: onOpenCircuitEditor, logic: onOpenLogicEditor, freebody: onOpenFreebodyEditor,
-    venn: onOpenVennEditor, timing: onOpenTimingEditor, gantt: onOpenGanttEditor, chart: onOpenChartEditor, music: onOpenMusicEditor, imageviewer: onOpenViewerEditor, raydiagram: onOpenOpticsEditor, geometry: onOpenGeometryEditor, p5: onOpenP5Editor,
+    venn: onOpenVennEditor, timing: onOpenTimingEditor, gantt: onOpenGanttEditor, chart: onOpenChartEditor, music: onOpenMusicEditor, imageviewer: onOpenViewerEditor, raydiagram: onOpenOpticsEditor, neuralnet: onOpenNeuralNetEditor, geometry: onOpenGeometryEditor, p5: onOpenP5Editor,
   }
   const openElement = (element) => {
     if (element.type === 'text' || element.type === 'textpath') { onStartEdit(element.id); return true }
@@ -1900,6 +1901,9 @@ export function CanvasElement({ element, slideText, slideStability = null, canva
         )}
         {element.type === 'raydiagram' && (
           <OpticsView element={element} style={{ pointerEvents: 'none' }} />
+        )}
+        {element.type === 'neuralnet' && (
+          <NeuralNetView element={element} style={{ pointerEvents: 'none' }} />
         )}
         {element.type === 'geometry' && (
           <GeometryView element={element} style={{ pointerEvents: 'none' }} />

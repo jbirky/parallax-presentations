@@ -953,5 +953,75 @@
     "tikzNote": "以厘米为单位的纯 TikZ，使用 arrows.meta 和 decorations.markings。",
     "noSteps": "所有内容一次全部出现。为光线设置步骤即可逐步构建。",
     "snapNote": "吸附到 0.5 cm 和 5°。按住 Alt 可自由放置，按住 Shift 可自由旋转或使透镜离开光轴。"
+  },
+  "neuralnet": {
+    "title": "神经网络",
+    "hint": "每行写一层。指向某层可看其卡片;点击放大;点击模块可展开或收起。",
+    "hintZoomed": "点击里面的内容继续深入。上方路径可返回,Esc 缩小一级。",
+    "templates": {
+      "mlp": "用于 MNIST 的 MLP",
+      "lenet": "LeNet-5",
+      "resnet": "ResNet-18",
+      "unet": "U-Net",
+      "transformer": "Transformer",
+      "vit": "Vision Transformer (ViT-B/16)",
+      "lstm": "LSTM 分类器"
+    },
+    "spec": "描述",
+    "specLabel": "网络,每行一层",
+    "problems": {
+      "one": "{count} 个问题",
+      "other": "{count} 个问题"
+    },
+    "stats": "{params} 个参数 · {layers} 个带权重的层",
+    "line": "第 {n} 行",
+    "tabs": {
+      "card": "卡片",
+      "settings": "设置"
+    },
+    "slideSteps": {
+      "one": "{count} 个幻灯片步骤",
+      "other": "{count} 个幻灯片步骤"
+    },
+    "stepBuild": "逐层搭建",
+    "stepForward": "前向传播",
+    "stepBackward": "反向传播",
+    "stepOpen": "展开 {name}",
+    "stepClose": "收起 {name}",
+    "stepZoom": "放大到 {path}",
+    "stepZoomOut": "缩小到整个网络",
+    "brokenStep": "这在网络中已不再指向任何地方",
+    "addStep": "添加步骤",
+    "zoomHereStep": "将放大到此处设为步骤",
+    "openBlock": "展开或收起模块…",
+    "stepsNote": "搭建或传播每层占一个幻灯片步骤;展开模块或放大占一个。",
+    "titleNote": "它的名称,显示在卡片和路径开头。",
+    "onSlide": "在幻灯片上",
+    "restingAt": "放大到 {path}",
+    "restingWhole": "整个网络",
+    "restHere": "在幻灯片上显示这一级",
+    "restWhole": "显示整个网络",
+    "blocksNote": "在画布上展开或收起的模块,在幻灯片上保持原样。",
+    "explore": "演示时",
+    "exploreAll": "点击放大",
+    "exploreNone": "仅卡片",
+    "exploreNote": "开启点击后,演示中的幻灯片与此画布一样:指向某层看卡片,点击放大,点击路径返回。",
+    "copyCode": "复制代码",
+    "pytorchNote": "按描述生成的 nn.Module:重复的模块成为独立的类,命名的张量成为变量。",
+    "view": "视图",
+    "views": {
+      "blocks": "模块",
+      "tensors": "张量",
+      "neurons": "神经元",
+      "table": "表格"
+    },
+    "flow": "方向",
+    "flows": {
+      "down": "向下",
+      "up": "向上",
+      "right": "向右"
+    },
+    "fold": "合并归一化和激活",
+    "shapes": "箭头上标注形状"
   }
 }

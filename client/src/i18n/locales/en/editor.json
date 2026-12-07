@@ -259,6 +259,8 @@
     "vennDiagramTitle": "Sets shaded from an expression or by clicking regions",
     "timingDiagram": "Timing diagram",
     "timingDiagramTitle": "Clock, signal and bus waveforms",
+    "neuralNet": "Neural network",
+    "neuralNetTitle": "Layers as blocks, tensors or neurons, with every shape and parameter worked out; click to zoom in to one unit",
     "rayDiagram": "Ray diagram",
     "rayDiagramTitle": "Lenses, mirrors, prisms and glass, with every ray traced and the image found",
     "timeline": "Timeline",

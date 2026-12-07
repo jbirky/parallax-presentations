@@ -262,6 +262,8 @@
     "vennDiagramTitle": "Verzamelingen gearceerd via een expressie of door op gebieden te klikken",
     "timingDiagram": "Timingdiagram",
     "timingDiagramTitle": "Golfvormen van klok, signalen en bussen",
+    "neuralNet": "Neuraal netwerk",
+    "neuralNetTitle": "Lagen als blokken, tensoren of neuronen, met elke vorm en parameter uitgerekend; klik om in te zoomen tot één eenheid",
     "rayDiagram": "Stralengang",
     "rayDiagramTitle": "Lenzen, spiegels, prisma's en glas, met elke straal gevolgd en het beeld gevonden",
     "timeline": "Tijdlijn",

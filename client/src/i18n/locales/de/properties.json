@@ -81,6 +81,7 @@
     "music": "Notensatz",
     "imageviewer": "Bildbetrachter",
     "raydiagram": "Strahlengang",
+    "neuralnet": "Neuronales Netz",
     "geometry": "Geometrische Konstruktion",
     "molecule": "Molekül",
     "periodic": "Periodensystem",
@@ -265,6 +266,10 @@
   "ray": {
     "edit": "Strahlengang bearbeiten…",
     "hint": "Die Arbeitsfläche zeigt jeden Strahl. Doppelklick zum Bearbeiten."
+  },
+  "neuralnet": {
+    "edit": "Neuronales Netz bearbeiten…",
+    "hint": "Die Arbeitsfläche zeigt das Netz im Ruhezustand. Doppelklicken zum Bearbeiten."
   },
   "geometry": {
     "edit": "Geometrie bearbeiten…",
