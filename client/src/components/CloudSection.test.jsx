@@ -65,6 +65,16 @@ describe('the offline copy on the desktop dashboard', () => {
     expect(el.textContent).toContain('Syncing 1 of 3…')
   })
 
+  it('takes an answer with no list of presentations without failing', async () => {
+    api.getCloud.mockResolvedValue(signedIn)
+    const { el, button } = await render()
+    const { decks, ...status } = signedIn
+    api.syncCloud.mockResolvedValue({ ...status, syncing: true })
+    api.getCloud.mockReturnValue(new Promise(() => {}))
+    await click(button('Sync now'))
+    expect(el.querySelector('[role="status"]').textContent).toBe('Syncing')
+  })
+
   it('says when it is offline, and when the site signed the computer out', async () => {
     api.getCloud.mockResolvedValue({ ...signedIn, offline: true })
     let r = await render()

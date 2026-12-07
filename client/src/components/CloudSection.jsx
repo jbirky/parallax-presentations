@@ -45,7 +45,8 @@ export default function CloudSection({ onEdit = null }) {
   }
   const slides = count => t('home.common.slideCount', { count })
   // Changes made here that haven't reached the account: signing out loses them
-  const unsentCount = (cloud.decks || []).filter(d => d.unsent).length
+  const decks = cloud.decks || []
+  const unsentCount = decks.filter(d => d.unsent).length
   const signOutConfirm = unsentCount ? t('home.cloud.signOutConfirmUnsent', { count: unsentCount }) : t('home.cloud.signOutConfirm')
   const state = cloud.syncing ? 'syncing' : cloud.offline ? 'offline' : cloud.signedIn ? 'synced' : 'signedOut'
 
@@ -87,9 +88,9 @@ export default function CloudSection({ onEdit = null }) {
         {line}
       </p>
       {(cloud.problem || error) && <p className="cloud-problem" role="alert">{t('home.cloud.problem', { message: error || cloud.problem })}</p>}
-      {cloud.decks.length > 0 ? (
+      {decks.length > 0 ? (
         <ul className="cloud-decks">
-          {cloud.decks.map(d => (
+          {decks.map(d => (
             <li key={d.id}>
               <div className="cloud-deck-name">
                 <span className="cloud-deck-title">{d.title || t('home.common.untitled')}</span>

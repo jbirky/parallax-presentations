@@ -112,18 +112,22 @@ function uploadFile(dir, urlPath) {
 function createCloudMirrorRoutes({ dir, render, sendDeckPage, localPlugin = () => null }) {
   const router = express.Router()
 
+  // The dashboard's whole view: every answer below gives it, so the page can
+  // take any of them in place of GET /api/cloud
+  const view = status => ({ ...stateOf(dir), ...(status || {}), controls: !!bridge, decks: listDecks(dir) })
+
   router.get('/', (req, res) => {
     res.set('Cache-Control', 'no-store')
-    res.json({ ...stateOf(dir), controls: !!bridge, decks: listDecks(dir) })
+    res.json(view())
   })
 
   const control = action => async (req, res) => {
     if (!bridge) return res.status(404).json({ error: 'Not found' })
     try {
-      if (action === 'signOut') return res.json(await bridge.signOut())
+      if (action === 'signOut') return res.json(view(await bridge.signOut()))
       // These run on, and the dashboard follows them through GET /api/cloud
       bridge[action]().catch(err => console.error(`Offline copy: ${action} failed:`, err.message))
-      res.status(202).json(bridge.status())
+      res.status(202).json(view(bridge.status()))
     } catch (err) {
       res.status(500).json({ error: err.message })
     }
