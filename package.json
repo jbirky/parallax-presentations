@@ -1,6 +1,6 @@
 {
   "name": "parallax-presentations",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "description": "A WYSIWYG presentation editor powered by reveal.js",
   "homepage": "https://parallax-presentations.com",
