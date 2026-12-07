@@ -137,7 +137,19 @@ const deckAccess = (param = 'id') => deckAccessFor(storage, param)
 let collab = null
 if (IS_CLOUD && storage.query) {
   const { createCollab } = require('./services/collab')
-  collab = createCollab({ storage, userIdForToken, ipOf: req => req.headers['cf-connecting-ip'] || req.socket.remoteAddress })
+  const { deviceEditVersion } = require('./services/sync-feed')
+  collab = createCollab({
+    storage,
+    userIdForToken,
+    // The desktop app's copy, with its device token (services/sync-feed.js);
+    // mcpOAuth is made further down, before the server listens
+    deviceForToken: async token => {
+      const account = await mcpOAuth?.account(token)
+      return account && !account.off && account.device ? { id: account.id, userId: account.userId, name: account.name } : null
+    },
+    beforeDeviceEdit: change => deviceEditVersion(storage, change),
+    ipOf: req => req.headers['cf-connecting-ip'] || req.socket.remoteAddress,
+  })
   storage.beforeRead = collab.flush
   storage.liveSave = collab.applySave
   // Stopping the server stores every open document first

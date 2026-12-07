@@ -162,14 +162,16 @@ describe('live editing', { skip }, () => {
     assert.equal(slide.elements.length, 1)
     assert.equal(slide.elements[0].content, '<p>From before elements</p>')
 
-    // opening it writes nothing; the first change does
+    // Opening it keeps the document, so it's the same history next time (a
+    // desktop replica merges with it), but not the presentation's data or
+    // version: the first change writes those
     await new Promise(resolve => setTimeout(resolve, 300))
-    assert.deepEqual(await stored(), { kept: false, version: 0 })
+    assert.deepEqual(await stored(), { kept: true, version: 0 })
     edit(a.doc, renamed('Old deck, edited'))
     await sent(a)
     a.provider.destroy()
-    await until(async () => (await stored()).kept, 'the document to be stored')
-    assert.equal((await stored()).version, 1)
+    await until(async () => (await stored()).version === 1, 'the change to be stored')
+    assert.equal((await t.pool.query('SELECT title FROM presentations WHERE id = $1', [old])).rows[0].title, 'Old deck, edited')
     assert.equal((await call(owner, 'DELETE', `/api/presentations/${old}`)).status, 200)
   })
 

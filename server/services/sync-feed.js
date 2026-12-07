@@ -205,4 +205,29 @@ function createSyncRoutes({ storage, getOAuth, presentationAccess, deckData, plu
   return router
 }
 
-module.exports = { createSyncRoutes, uploadRefs, manifest, stampOf }
+// Edits from the desktop app's copy (services/collab.js, level 2): before the
+// first after a quiet spell of DEVICE_GAP_MS, a version of the presentation
+// as it is here, named for the computer, so a whole offline session undoes in
+// one restore. Each device keeps its latest KEEP_DEVICE_VERSIONS of those per
+// presentation. Returns the version's name, or null when none was saved.
+const DEVICE_GAP_MS = 10 * 60 * 1000
+const KEEP_DEVICE_VERSIONS = 5
+async function deviceEditVersion(storage, { presentationId, ownerId, device }, { gap = DEVICE_GAP_MS } = {}) {
+  const { rows } = await storage.query(
+    `WITH prev AS (SELECT last_edit_at FROM ai_token_edits WHERE token_id = $1 AND presentation_id = $2 FOR UPDATE),
+          next AS (INSERT INTO ai_token_edits (token_id, presentation_id, last_edit_at) VALUES ($1, $2, NOW())
+                   ON CONFLICT (token_id, presentation_id) DO UPDATE SET last_edit_at = NOW())
+     SELECT (SELECT last_edit_at FROM prev) AS prev`,
+    [device.id, presentationId])
+  const prev = rows[0]?.prev
+  if (prev && Date.now() - new Date(prev).getTime() < gap) return null
+  const name = `Before edits from ${device.name || 'the desktop app'}`
+  const saved = await storage.createSnapshot(presentationId, name, ownerId, { aiTokenId: device.id })
+  await storage.query(
+    `DELETE FROM snapshots WHERE id IN (
+       SELECT id FROM snapshots WHERE presentation_id = $1 AND ai_token_id = $2 ORDER BY created_at DESC OFFSET $3)`,
+    [presentationId, device.id, KEEP_DEVICE_VERSIONS])
+  return saved ? name : null
+}
+
+module.exports = { createSyncRoutes, uploadRefs, manifest, stampOf, deviceEditVersion, DEVICE_GAP_MS }

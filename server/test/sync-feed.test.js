@@ -184,6 +184,67 @@ describe('the desktop app’s offline copy', { skip }, () => {
     assert.equal((await call('nonsense', 'GET', '/api/sync/manifest')).status, 401)
   })
 
+  // Level 2: the app's own copy of each deck's document (services/cloud-replica.js)
+  it('keeps a replica of each deck in step with the site, both ways, with a version before its edits', async () => {
+    const os = require('os')
+    const WebSocket = require('ws')
+    const { createReplicas } = require('../services/cloud-replica')
+    const { readDeck, writeDeck } = require('../services/deck-doc')
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'parallax-replica-'))
+    const url = `${t.base.replace(/^http/, 'ws')}/collab`
+    const token = device.access_token
+    let replicas = createReplicas({ decksDir: () => dir, WebSocket })
+
+    // First sync: filled from the site's document; Bea's own deck is refused
+    assert.deepEqual(await replicas.sync([own, shared, theirs], { url, token }), { [own]: 'synced', [shared]: 'synced', [theirs]: 'refused' })
+    assert.equal(replicas.deck(own).slides[0].elements[0].src, `/uploads/${file}`)
+    assert.equal(replicas.deck(shared).title, 'Bea shares')
+    assert.equal(replicas.deck(theirs), null)
+    assert.equal(replicas.editedSince(own), null)
+
+    // Edited here with no network, then the app restarts: the edit is kept
+    const held = replicas.acquire(own)
+    held.doc.transact(() => { const prev = readDeck(held.doc); writeDeck(held.doc, prev, { ...prev, title: 'Edited offline' }) })
+    held.release()
+    assert.ok(replicas.editedSince(own))
+    replicas.closeAll()
+    replicas = createReplicas({ decksDir: () => dir, WebSocket })
+    assert.equal(replicas.deck(own).title, 'Edited offline')
+
+    // Meanwhile on the site, another slide
+    const onSite = (await call(ada.api, 'GET', `/api/presentations/${own}`)).body
+    assert.equal(onSite.title, 'Own talk')
+    const put = await call(ada.api, 'PUT', `/api/presentations/${own}`, { ...onSite, slides: [...onSite.slides, { id: 's2', elements: [] }] })
+    assert.equal(put.status, 200, put.text)
+    const versions = async () => (await t.pool.query('SELECT label FROM snapshots WHERE presentation_id = $1 ORDER BY created_at', [own])).rows.map(r => r.label)
+    const before = await versions()
+
+    // Back online: both edits on both sides
+    assert.deepEqual(await replicas.sync([own], { url, token }), { [own]: 'synced' })
+    assert.equal(replicas.editedSince(own), null)
+    assert.deepEqual(replicas.deck(own).slides.map(s => s.id), ['s1', 's2'])
+    const merged = (await call(ada.api, 'GET', `/api/presentations/${own}`)).body
+    assert.equal(merged.title, 'Edited offline')
+    assert.deepEqual(merged.slides.map(s => s.id), ['s1', 's2'])
+
+    // A version from before the edits, named for the computer, holding the site's deck as it was
+    const after = await versions()
+    assert.deepEqual(after.slice(before.length), ['Before edits from Parallax for Linux on test-box'])
+    const { rows: [version] } = await t.pool.query('SELECT data FROM snapshots WHERE presentation_id = $1 AND label LIKE $2', [own, 'Before edits from%'])
+    assert.equal(version.data.title, 'Own talk')
+
+    // Nothing new to send: no new version; another edit soon after: none either (a quiet spell first)
+    assert.deepEqual(await replicas.sync([own], { url, token }), { [own]: 'synced' })
+    const again = replicas.acquire(own)
+    again.doc.transact(() => { const prev = readDeck(again.doc); writeDeck(again.doc, prev, { ...prev, title: 'Edited twice' }) })
+    again.release()
+    assert.deepEqual(await replicas.sync([own], { url, token }), { [own]: 'synced' })
+    assert.equal((await call(ada.api, 'GET', `/api/presentations/${own}`)).body.title, 'Edited twice')
+    assert.deepEqual(await versions(), after)
+    replicas.closeAll()
+    fs.rmSync(dir, { recursive: true, force: true })
+  })
+
   it('stops a device signed out in account settings, and stops listing it', async () => {
     const { body } = await call(ada.api, 'GET', '/api/me/ai-tokens')
     const row = body.apps.find(a => a.device)
@@ -193,5 +254,10 @@ describe('the desktop app’s offline copy', { skip }, () => {
     assert.equal(res.body.signedOut, true)
     const listed = (await call(ada.api, 'GET', '/api/me/ai-tokens')).body.apps
     assert.equal(listed.some(a => a.device), false)
+    // Nor does its replica sync
+    const os = require('os')
+    const { createReplicas } = require('../services/cloud-replica')
+    const replicas = createReplicas({ decksDir: () => fs.mkdtempSync(path.join(os.tmpdir(), 'parallax-replica-')), WebSocket: require('ws') })
+    assert.deepEqual(await replicas.sync([own], { url: `${t.base.replace(/^http/, 'ws')}/collab`, token: device.access_token }), { [own]: 'refused' })
   })
 })

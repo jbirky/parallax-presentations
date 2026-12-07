@@ -14,6 +14,14 @@
 // guest, a tab that couldn't connect, a restored version) is applied to the
 // document, not written over data, so it reaches everyone editing.
 //
+// The desktop app keeps a copy of each presentation's document on the
+// computer, edits it there with or without a network, and brings it in step
+// here when it can (electron/cloud-sync.js, services/cloud-replica.js). It
+// connects with its device token (an OAuth access token for kind = 'device',
+// services/sync-feed.js) and is let in as the person it signs in for. Before
+// the first edit it brings after a quiet spell, beforeDeviceEdit saves a
+// version, so the person can undo a whole offline session in one restore.
+//
 // Hocuspocus keeps one copy of each open document per server process, which
 // is what lets the server build a document from data without two copies
 // racing. Running more than one process would need its Redis extension.
@@ -21,6 +29,7 @@
 const { randomUUID } = require('crypto')
 const Y = require('yjs')
 const decoding = require('lib0/decoding')
+const syncProtocol = require('y-protocols/sync')
 const { WebSocketServer } = require('ws')
 const { Hocuspocus, MessageType } = require('@hocuspocus/server')
 const { Forbidden } = require('@hocuspocus/common')
@@ -104,9 +113,28 @@ function checkPresence(rawMessage, userId) {
   }
 }
 
+// An update in a sync message that the document doesn't hold yet: an edit,
+// rather than a replica telling the server what it already has
+const EMPTY_UPDATE = 2
+function bringsEdits(document, update) {
+  if (!update || update.byteLength <= EMPTY_UPDATE) return false
+  try {
+    return !Y.snapshotContainsUpdate(Y.snapshot(document), update)
+  } catch {
+    return true
+  }
+}
+// How often a device that keeps sending edits says so (beforeDeviceEdit)
+const DEVICE_EDIT_EVERY_MS = 60 * 1000
+
 // userIdForToken(token): the user a sign-in token is for, or null.
+// deviceForToken(token): the desktop app a device token signs in as,
+// { id, userId, name }, or null.
+// beforeDeviceEdit({ presentationId, ownerId, device }): before a device's
+// edits are applied (the first on each connection, then at most once a
+// minute), e.g. to save a version.
 // ipOf(req): who's asking, for the connection limit.
-function createCollab({ storage, userIdForToken, ipOf = req => req.socket.remoteAddress, debounce = 2000, maxDebounce = 10000, limits = {} }) {
+function createCollab({ storage, userIdForToken, deviceForToken = null, beforeDeviceEdit = null, ipOf = req => req.socket.remoteAddress, debounce = 2000, maxDebounce = 10000, limits = {} }) {
   limits = { ...LIMITS, ...limits }
   const storeKey = id => `onStoreDocument-${id}`
   // Each open document's size: as encoded when it was loaded or last stored,
@@ -114,9 +142,19 @@ function createCollab({ storage, userIdForToken, ipOf = req => req.socket.remote
   // replace things, until the next store measures it again)
   const sizes = new Map()
 
+  // Stores under way, so a read can wait for one (flush)
+  const storing = new Map()
+
   // Writes the document to ydoc and data. The version goes up, and
   // updated_at moves, only when the presentation changed.
-  async function store(id, document) {
+  function store(id, document) {
+    const run = (storing.get(id) || Promise.resolve()).catch(() => {}).then(() => writeDocument(id, document))
+    storing.set(id, run)
+    const forget = () => { if (storing.get(id) === run) storing.delete(id) }
+    run.then(forget, forget)
+    return run
+  }
+  async function writeDocument(id, document) {
     const deck = readDeck(document)
     const state = Buffer.from(Y.encodeStateAsUpdate(document))
     sizes.set(id, state.length)
@@ -138,14 +176,33 @@ function createCollab({ storage, userIdForToken, ipOf = req => req.socket.remote
     maxDebounce,
     async onAuthenticate({ token, documentName, connectionConfig }) {
       if (!isValidUUID(documentName)) throw Forbidden
-      const userId = token ? await userIdForToken(token).catch(() => null) : null
+      let userId = token ? await userIdForToken(token).catch(() => null) : null
+      // Not a person's sign-in: perhaps the desktop app's
+      let device = null
+      if (!userId && token && deviceForToken) {
+        device = await deviceForToken(token).catch(() => null)
+        userId = device?.userId || null
+      }
       if (!userId) throw Forbidden
       const access = await presentationAccess(storage, documentName, userId)
       if (!access) throw Forbidden
       // A viewer (of a team deck) follows along; the server drops their changes
       // Viewers, and everyone on a presentation past its owner's plan's limit
       if (access.role === 'viewer' || access.locked) connectionConfig.readOnly = true
-      return { userId, role: access.role }
+      return { userId, role: access.role, ownerId: access.ownerId, ...(device && { device: { id: device.id, name: device.name } }) }
+    },
+    // A device's edits: beforeDeviceEdit first, once per connection and
+    // then at most once a minute, and awaited, so a version it saves is from
+    // before them
+    async beforeSync({ context, connection, document, documentName, type, payload }) {
+      if (!context?.device || !beforeDeviceEdit || connection?.readOnly) return
+      if (type !== syncProtocol.messageYjsSyncStep2 && type !== syncProtocol.messageYjsUpdate) return
+      if (context.deviceEdit && Date.now() - context.deviceEdit.at < DEVICE_EDIT_EVERY_MS) return context.deviceEdit.done
+      if (!bringsEdits(document, payload)) return
+      const done = Promise.resolve(beforeDeviceEdit({ presentationId: documentName, ownerId: context.ownerId, device: context.device }))
+        .catch(err => console.error(`Live editing: before ${documentName}'s edits from a device:`, err.message))
+      context.deviceEdit = { at: Date.now(), done }
+      return done
     },
     async onLoadDocument({ documentName, document }) {
       const { rows } = await storage.query(
@@ -162,7 +219,13 @@ function createCollab({ storage, userIdForToken, ipOf = req => req.socket.remote
         }
       }
       loadDeck(document, deckFromData(data))
-      sizes.set(documentName, Y.encodeStateAsUpdate(document).length)
+      // The document itself is kept at once (not data, nor the version,
+      // which wait for an edit): built again on the next load, it would be
+      // another history, which a replica that synced with this one (the
+      // desktop app's) couldn't merge with
+      const state = Buffer.from(Y.encodeStateAsUpdate(document))
+      sizes.set(documentName, state.length)
+      await storage.query('UPDATE presentations SET ydoc = $2 WHERE id = $1 AND ydoc IS NULL AND is_template = false', [documentName, state])
       return document
     },
     async onStoreDocument({ documentName, document }) {
@@ -179,9 +242,11 @@ function createCollab({ storage, userIdForToken, ipOf = req => req.socket.remote
     },
   })
 
-  // Stores a document now if a store is waiting, so reading data gets its edits
+  // Stores a document now if a store is waiting, or waits for one under way
+  // (as when its last editor has just left), so reading data gets its edits
   async function flush(id) {
     if (hocuspocus.debouncer.isDebounced(storeKey(id))) await hocuspocus.debouncer.executeNow(storeKey(id))
+    await storing.get(id)?.catch(() => {})
   }
 
   // A deck saved through the HTTP API, applied to the presentation's document

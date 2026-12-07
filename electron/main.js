@@ -88,6 +88,13 @@ function startCloud() {
       decrypt: buf => safeStorage.decryptString(buf),
     },
     openBrowser: url => shell.openExternal(url),
+    // Each deck's Yjs document, edited offline (level 2), with the server's
+    // own packages: this folder has no node_modules
+    createReplicas: options => {
+      const { createReplicas } = require(getResourcePath('server', 'services', 'cloud-replica.js'))
+      const WebSocket = require(require.resolve('ws', { paths: [getResourcePath('server')] }))
+      return createReplicas({ ...options, WebSocket })
+    },
     onChange: status => {
       if (status.signedIn !== signedIn) {
         // Back to the app once the browser has signed it in

@@ -242,3 +242,105 @@ describe('the desktop app’s offline copy', () => {
     assert.equal(fs.existsSync(path.join(cloudDir, 'client.json')), false)
   })
 })
+
+// Level 2: which decks' replicas each sync brings into step
+// (services/cloud-replica.js), with a stand-in for the replicas
+describe('the desktop app’s replicas of its decks', () => {
+  let siteServer, site, cloud, cloudDir, origin, mirror
+  const calls = []
+  const held = new Set()
+  const edited = new Set()
+  const refuse = new Set()
+  const replicaDecks = {}
+
+  before(async () => {
+    cloudDir = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'parallax-test-')), 'cloud')
+    ;({ site, server: siteServer } = fakeSite())
+    await new Promise(resolve => siteServer.listen(0, '127.0.0.1', resolve))
+    origin = `http://127.0.0.1:${siteServer.address().port}`
+    const openBrowser = async url => {
+      const u = new URL(url)
+      const code = crypto.randomBytes(8).toString('hex')
+      site.codes.set(code, { challenge: u.searchParams.get('code_challenge'), redirect: u.searchParams.get('redirect_uri') })
+      const back = new URL(u.searchParams.get('redirect_uri'))
+      back.searchParams.set('code', code)
+      back.searchParams.set('state', u.searchParams.get('state'))
+      await (await fetch(back)).text()
+    }
+    cloud = createCloudSync({
+      dir: cloudDir, origin, openBrowser, log: { warn() {}, error() {} },
+      secrets: { available: () => true, encrypt: s => Buffer.from(s, 'utf8').reverse(), decrypt: b => Buffer.from(b).reverse().toString('utf8') },
+      createReplicas: () => ({
+        exists: id => held.has(id),
+        editedSince: id => (edited.has(id) ? '2026-12-06T10:00:00.000Z' : null),
+        deck: id => replicaDecks[id] || null,
+        closeAll() {},
+        sync: async (ids, { url, token }) => {
+          calls.push({ ids: [...ids].sort(), url, token })
+          return Object.fromEntries(ids.map(id => {
+            if (refuse.has(id)) return [id, 'refused']
+            held.add(id)
+            edited.delete(id)
+            return [id, 'synced']
+          }))
+        },
+      }),
+    })
+    mirror = require('../services/cloud-mirror')
+    await cloud.signIn()
+    await cloud.sync()
+  })
+  after(() => {
+    cloud?.stop()
+    siteServer?.close()
+    mirror?.setBridge(null)
+  })
+
+  it('fills a replica for each deck on the first sync, over the site’s /collab', () => {
+    assert.equal(calls.length, 1)
+    assert.deepEqual(calls[0].ids, [DECK_A, DECK_B].sort())
+    assert.equal(calls[0].url, `${origin.replace('http', 'ws')}/collab`)
+    assert.match(calls[0].token, /^access-\d$/)
+  })
+
+  it('syncs again only a replica edited here, or whose deck changed on the site', async () => {
+    await cloud.sync()
+    assert.equal(calls.length, 1)
+    edited.add(DECK_A)
+    await cloud.sync()
+    assert.deepEqual(calls[1].ids, [DECK_A])
+    site.version = 2
+    await cloud.sync()
+    assert.deepEqual(calls[2].ids, [DECK_A, DECK_B].sort())
+  })
+
+  it('notes a deck the site refused', async () => {
+    refuse.add(DECK_B)
+    site.version = 3
+    await cloud.sync()
+    const meta = JSON.parse(fs.readFileSync(path.join(cloudDir, ACCOUNT.id, 'decks', DECK_B, 'meta.json'), 'utf8'))
+    assert.equal(meta.refused, true)
+    refuse.clear()
+  })
+
+  it('keeps a deck that left the account while its replica holds edits the site lacks', async () => {
+    edited.add(DECK_A)
+    refuse.add(DECK_A)
+    site.decks = [DECK_B]
+    await cloud.sync()
+    assert.equal(fs.existsSync(path.join(cloudDir, ACCOUNT.id, 'decks', DECK_A, 'meta.json')), true)
+    // Once nothing is left to send, it goes
+    edited.delete(DECK_A)
+    await cloud.sync()
+    assert.equal(fs.existsSync(path.join(cloudDir, ACCOUNT.id, 'decks', DECK_A)), false)
+    refuse.clear()
+  })
+
+  it('presents a deck from its replica, with the edits made here', () => {
+    replicaDecks[DECK_B] = { title: 'Edited here', slides: [{ id: 's1', elements: [] }] }
+    mirror.setBridge(cloud)
+    assert.equal(mirror.readDeck(cloudDir, DECK_B).deck.title, 'Edited here')
+    delete replicaDecks[DECK_B]
+    assert.equal(mirror.readDeck(cloudDir, DECK_B).deck.title, 'Shared talk')
+  })
+})

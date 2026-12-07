@@ -24,8 +24,8 @@ const express = require('express')
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const SHA256 = /^[0-9a-f]{64}$/
 
-// The app's controls: { status(), signIn(), signOut(), sync() }, from
-// electron/cloud-sync.js; none outside the desktop app
+// The app's controls: { status(), signIn(), signOut(), sync(), replicas },
+// from electron/cloud-sync.js; none outside the desktop app
 let bridge = null
 function setBridge(b) { bridge = b }
 
@@ -62,7 +62,11 @@ function readDeck(dir, id) {
   if (!root || !UUID.test(id)) return null
   const here = path.join(root, 'decks', id)
   if (!fs.existsSync(path.join(here, 'meta.json'))) return null
-  const deck = readJson(path.join(here, 'deck.json'))
+  // The replica's deck (level 2), with the edits made here, else the deck as
+  // the site last gave it
+  let deck = null
+  try { deck = bridge?.replicas?.deck(id) || null } catch (err) { console.error(`Offline copy: reading ${id}'s replica failed:`, err.message) }
+  deck = deck || readJson(path.join(here, 'deck.json'))
   if (!deck) return null
   const data = readJson(path.join(here, 'data.json')) || {}
   return { deck, deckData: data.deckData || undefined, plugins: data.plugins || {} }
