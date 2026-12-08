@@ -126,3 +126,13 @@ test('slides are added, and Present shows the deck in its own window', async ({ 
   await expect(slides).toHaveCount(2)
   await expect(slides.first()).toContainText('Before')
 })
+
+test('the slide panel shows a 2D graph on a slide not yet opened, drawn out of sight', async ({ page, api }) => {
+  const graph = { id: 'curve', type: 'graph', x: 100, y: 80, width: 480, height: 320, zIndex: 1, expressions: [{ id: 'e1', text: 'y = sin(x)', color: '#c74440' }] }
+  const deck = api.add({ title: 'Graph test', slides: [{ id: 's1', notes: '', elements: [text] }, { id: 's2', notes: '', elements: [graph] }] })
+  await openEditor(page, deck)
+  const second = page.locator('.slide-thumb').nth(1)
+  await expect(second.locator('img[src^="data:image/png"]')).toHaveCount(1, { timeout: 15000 })
+  // Its frame is gone once the picture came
+  await expect(page.locator('iframe[data-graph-thumbnail]')).toHaveCount(0)
+})

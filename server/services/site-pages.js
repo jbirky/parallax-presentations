@@ -11,7 +11,7 @@
 
 const TAGLINE = 'Interactive slides for complex concepts'
 const DESCRIPTION = 'Parallax is a slide editor that runs in your browser. Put live graphs, physics and circuit diagrams, equations and 3D molecules on a slide, and move them while you present. Free to start, open source.'
-const SOCIAL_IMAGE = { path: '/social/parallax.jpg', width: 1200, height: 630 }
+const SOCIAL_IMAGE = { path: '/social/parallax.jpg?v=2', width: 1200, height: 630 }
 const SUPPORT = 'support@parallax-presentations.com'
 // The hosted site has a privacy policy (/privacy, legal-pages.js); a self-hosted copy doesn't
 const CLOUD = process.env.PARALLAX_MODE === 'cloud'

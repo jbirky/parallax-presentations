@@ -4,7 +4,8 @@
 // A slide, small: as the editor's filmstrip (SlidePanel) and the dashboard's
 // cards (DeckTile) show it. The slide is laid out at its own size and scaled
 // down, so it looks as it does on the canvas. Embeds show the still captured
-// while they were live on the canvas, or a placeholder tile until then.
+// while they were live on the canvas, or a placeholder tile until then; the
+// filmstrip has its 2D graphs drawn out of sight for theirs (graphThumbnails.js).
 
 import { useRef, useEffect } from 'react'
 import { slidePalette, deckTextStyles, paletteVars } from '../utils/themes'
@@ -22,7 +23,8 @@ import { text3dHtml, text3dShadowFilter } from '../utils/text3d'
 import { getCanvasHeight, getCanvasWidth } from '../utils/scrollingSlides'
 import { modelSnapshotContent } from '../utils/modelViewer'
 import { moleculeSnapshotContent } from '../utils/moleculeViewer'
-import { graphSnapshotContent } from '../utils/graphPage'
+import { graphSnapshotContent, graphStability } from '../utils/graphPage'
+import { requestGraphThumbnail, wantsGraphThumbnail } from '../utils/graphThumbnails'
 import EquationView from './EquationView'
 import FeynmanView from './FeynmanView'
 import CircuitView from './CircuitView'
@@ -83,6 +85,14 @@ export default function SlideThumbnail({ slide, slideW, slideH, globalFont, cita
   // A scrolling slide shows its first screen, and a badge for how many it has
   const canvasH = getCanvasHeight(slide, slideH)
   const canvasW = getCanvasWidth(slide, slideW, slideH)
+  // Graphs' pictures are keyed as the canvas keys them, with the theme's colors of stability
+  const stability = graphStability(palette)
+  const graphKey = el => snapshotKey(el.id, graphSnapshotContent(el, stability))
+  const graphKeys = quiet ? '' : (slide.elements || []).filter(wantsGraphThumbnail).map(graphKey).join(' ')
+  useEffect(() => {
+    if (!graphKeys) return
+    for (const el of slide.elements || []) if (wantsGraphThumbnail(el)) requestGraphThumbnail(graphKey(el), el, stability)
+  }, [graphKeys]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="slide-thumb" style={{ width, height: thumbH, overflow: 'hidden', position: 'relative', flexShrink: 0, borderRadius: radius }}>
@@ -200,7 +210,7 @@ export default function SlideThumbnail({ slide, slideW, slideH, globalFont, cita
                   ? getSnapshot(snapshotKey(el.id, el.content))
                   : el.type === 'model' ? getSnapshot(snapshotKey(el.id, modelSnapshotContent(el)))
                   : el.type === 'molecule' ? getSnapshot(snapshotKey(el.id, moleculeSnapshotContent(el)))
-                  : el.type === 'graph' ? getSnapshot(snapshotKey(el.id, graphSnapshotContent(el)))
+                  : el.type === 'graph' ? getSnapshot(graphKey(el))
                   : null
                 if (snap) {
                   return <img src={snap} alt="" draggable={false}
