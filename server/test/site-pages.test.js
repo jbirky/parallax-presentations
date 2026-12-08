@@ -16,7 +16,7 @@ describe('what link previews and search engines see', () => {
     assert.match(meta, /<title>A &quot;quoted&quot; &lt;b&gt;title&lt;\/b&gt;<\/title>/)
     assert.match(meta, /<meta name="description" content="d &amp; e" \/>/)
     assert.match(meta, /<link rel="canonical" href="https:\/\/parallax-presentations\.com\/x" \/>/)
-    assert.match(meta, /<meta property="og:image" content="https:\/\/parallax-presentations\.com\/social\/parallax\.jpg\?v=2" \/>/)
+    assert.match(meta, /<meta property="og:image" content="https:\/\/parallax-presentations\.com\/social\/parallax\.jpg\?v=3" \/>/)
     assert.match(meta, /<meta property="og:image:width" content="1200" \/>/)
     assert.match(meta, /<meta name="twitter:card" content="summary_large_image" \/>/)
     assert.match(meta, /<meta name="robots" content="index, follow" \/>/)
