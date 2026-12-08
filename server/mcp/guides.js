@@ -27,6 +27,9 @@ const { versions: LIBRARY_VERSIONS } = require('../services/libraries')
 const ink = dark => (dark ? '#ffffff' : '#1a1a1a')
 const ID = /^[A-Za-z0-9_-]{1,40}$/
 const json = v => JSON.stringify(v)
+// A source update_element replaces whole (code, embeds, LaTeX, scripts),
+// given whole, newlines kept, so it can be changed and sent back
+const whole = s => json(String(s ?? ''))
 const clip = (s, n = 120) => { const t = String(s ?? '').replace(/\s+/g, ' ').trim(); return t.length > n ? `${t.slice(0, n - 1)}…` : t }
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
 // A field that must be plain JSON, and not too much of it
@@ -213,7 +216,7 @@ function makeEquation(spec, cx) {
   return pick(shared.equationConfig(fields), shared.EQUATION_FIELDS)
 }
 
-const readEquation = el => [`   latex: ${json(clip(el.latex, 300))}`, ...(el.terms || []).slice(0, 12).map(t => `   - term \`${t.id}\`: ${json(t.label || '')}${t.note ? ` (${clip(t.note, 80)})` : ''}`)]
+const readEquation = el => [`   latex: ${whole(el.latex)}`, ...(el.terms || []).slice(0, 12).map(t => `   - term \`${t.id}\`: ${json(t.label || '')}${t.note ? ` (${clip(t.note, 80)})` : ''}`)]
 
 // ── Table, code, LaTeX, timeline ──
 
@@ -258,7 +261,7 @@ function makeCode(spec) {
   }
 }
 const codeSize = f => ({ w: 640, h: Math.min(460, Math.round(f.content.split('\n').length * f.fontSize * 1.5 + 32)) })
-const readCode = el => [`   ${el.language || 'plaintext'}, ${plural(String(el.content || '').split('\n').length, 'line')}: ${json(clip(el.content, 200))}`]
+const readCode = el => [`   ${el.language || 'plaintext'}, ${plural(String(el.content || '').split('\n').length, 'line')}: ${whole(el.content)}`]
 
 function makeLatex(spec, cx) {
   only(spec, 'spec', ['content', 'textColor', 'fontSize'])
@@ -270,7 +273,7 @@ function makeLatex(spec, cx) {
     fontSize: spec.fontSize === undefined ? 20 : num(spec.fontSize, 'fontSize', 8, 80),
   }
 }
-const readLatex = el => [`   ${/\\begin\{tikzpicture\}|\\tikz[[{]/.test(el.content || '') ? 'TikZ' : /tabular|longtable/.test(el.content || '') ? 'table' : 'math'}: ${json(clip(el.content, 300))}`]
+const readLatex = el => [`   ${/\\begin\{tikzpicture\}|\\tikz[[{]/.test(el.content || '') ? 'TikZ' : /tabular|longtable/.test(el.content || '') ? 'table' : 'math'}: ${whole(el.content)}`]
 
 // An HTML embed: a page of its own, the size of its box, that runs its
 // scripts kept apart from the presentation (generateHTML's buildHtmlEmbed),
@@ -295,7 +298,7 @@ function makeHtml(spec) {
 }
 const readHtml = el => {
   const steps = Number(el.steps) > 0 ? `, ${plural(Number(el.steps), 'step')} from the slide's click ${Number(el.stepStart) || 1}` : ''
-  return [`   HTML, ${plural(String(el.content || '').split('\n').length, 'line')}${steps}: ${json(clip(el.content, 400))}`]
+  return [`   HTML, ${plural(String(el.content || '').split('\n').length, 'line')}${steps}: ${whole(el.content)}`]
 }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/
@@ -571,7 +574,7 @@ function makeTiming(spec, cx, template) {
   if (drawn.error) fail(`source: ${drawn.error}`)
   return pick(fields, shared.TIMING_FIELDS)
 }
-const readTiming = el => [`   source: ${json(clip(el.source, 400))}`]
+const readTiming = el => [`   source: ${whole(el.source)}`]
 
 function makeGantt(spec, cx, template) {
   only(spec, 'spec', shared.GANTT_FIELDS)
@@ -617,7 +620,7 @@ function makeChart(spec, cx, template) {
   if (drawn.error) fail(`source: ${drawn.error}`)
   return pick(fields, shared.CHART_FIELDS)
 }
-const readChart = el => [`   ${el.kind === 'pie' || el.kind === 'line' ? el.kind : el.kind === 'waterfall' ? `waterfall, ${el.orient || 'vertical'}` : `bar, ${el.orient || 'horizontal'}, ${el.mode || 'stacked'}`}; source: ${json(clip(el.source, 400))}`, `   reveal: ${el.reveal || 'none'}${el.reveal && el.reveal !== 'none' ? ` (${shared.chartStepCount(el)} steps)` : ''}`]
+const readChart = el => [`   ${el.kind === 'pie' || el.kind === 'line' ? el.kind : el.kind === 'waterfall' ? `waterfall, ${el.orient || 'vertical'}` : `bar, ${el.orient || 'horizontal'}, ${el.mode || 'stacked'}`}; source: ${whole(el.source)}`, `   reveal: ${el.reveal || 'none'}${el.reveal && el.reveal !== 'none' ? ` (${shared.chartStepCount(el)} steps)` : ''}`]
 
 // An image viewer's pictures are the presentation's: sent with
 // request_upload, or on a slide already
@@ -672,10 +675,10 @@ function makeMusic(spec, cx, template) {
 const readMusic = el => {
   const L = shared.layoutMusic(el)
   const measures = L.error ? 0 : L.systems.reduce((n, sys) => n + sys.measures.length, 0)
-  return [`   source: ${json(clip(el.source, 400))}`, `   ${measures} ${measures === 1 ? 'measure' : 'measures'}${L.error ? '' : ` in ${L.systems.length} ${L.systems.length === 1 ? 'line' : 'lines'}${L.voices.length > 1 ? ` on ${L.voices.length} staves` : ''}`}; reveal: ${el.reveal || 'none'}${el.reveal && el.reveal !== 'none' ? ` (${shared.musicStepCount(el)} steps)` : ''}`]
+  return [`   source: ${whole(el.source)}`, `   ${measures} ${measures === 1 ? 'measure' : 'measures'}${L.error ? '' : ` in ${L.systems.length} ${L.systems.length === 1 ? 'line' : 'lines'}${L.voices.length > 1 ? ` on ${L.voices.length} staves` : ''}`}; reveal: ${el.reveal || 'none'}${el.reveal && el.reveal !== 'none' ? ` (${shared.musicStepCount(el)} steps)` : ''}`]
 }
 
-const readGantt = el => [`   source: ${json(clip(el.source, 400))}`, `   reveal: ${el.reveal || 'none'}${el.reveal && el.reveal !== 'none' ? ` (${shared.ganttStepCount(el)} steps)` : ''}`]
+const readGantt = el => [`   source: ${whole(el.source)}`, `   reveal: ${el.reveal || 'none'}${el.reveal && el.reveal !== 'none' ? ` (${shared.ganttStepCount(el)} steps)` : ''}`]
 
 const OPTICS_PART_KINDS = ['lens', 'mirror', 'flatmirror', 'block', 'prism', 'semicircle', 'glasslens', 'interface', 'stop', 'screen']
 const OPTICS_SOURCE_KINDS = ['object', 'point', 'beam', 'laser']
@@ -759,7 +762,7 @@ function makeGeometry(spec, cx, template, size) {
   const missing = parsed.objs.filter(o => vals[o.name] == null && !o.opts?.hidden).map(o => o.name)
   return { fields, notes: missing.length ? [`These don't exist for the points as placed (such as circles that don't meet): ${missing.join(', ')}.`] : [] }
 }
-const readGeometry = el => [`   script: ${json(clip(el.script, 500))}`, `   view: centered on (${el.view?.x}, ${el.view?.y}), ${el.view?.w} wide`]
+const readGeometry = el => [`   script: ${whole(el.script)}`, `   view: centered on (${el.view?.x}, ${el.view?.y}), ${el.view?.w} wide`]
 
 function makePeriodic(spec, cx) {
   only(spec, 'spec', shared.PERIODIC_FIELDS)

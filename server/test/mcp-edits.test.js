@@ -464,6 +464,10 @@ describe("an AI collaborator's edits", () => {
     runEdits(d, [{ op: 'update_element', slide: 2, element: embed.id, spec: { content: stepped.replace('draw(s)', 'paint(s)') } }])
     assert.deepEqual([embed.steps, embed.stepStart], [3, 2])
     assert.match(format.slideDetail(d, format.findSlide(d, 2)), /HTML, 1 line, 3 steps from the slide's click 2:/)
+    // get_slide gives a long embed's code whole, newlines kept, to change and send back
+    const long = '<div id="b"></div>\n<script>\n' + 'draw();\n'.repeat(300) + 'parallax.onStep(s => paint(s))\n</script>'
+    runEdits(d, [{ op: 'update_element', slide: 2, element: embed.id, spec: { content: long } }])
+    assert.ok(format.slideDetail(d, format.findSlide(d, 2)).includes(JSON.stringify(long)))
 
     // get_slide reads them back as spec
     const detail = format.slideDetail(d, format.findSlide(d, 1))
