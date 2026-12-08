@@ -47,6 +47,7 @@ export const LANGUAGES = [
   { code: 'pt', name: 'Português', beta: true },
   { code: 'ru', name: 'Русский', beta: true },
   { code: 'es', name: 'Español', beta: true },
+  { code: 'vi', name: 'Tiếng Việt', beta: true },
 ]
 // A language's writing direction, for the page's dir
 export const dirOf = code => LANGUAGES.find(l => l.code === code)?.dir || 'ltr'

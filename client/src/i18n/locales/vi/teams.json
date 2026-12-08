@@ -1,0 +1,113 @@
+{
+  "_review": ["*"],
+  "title": "Nhóm",
+  "close": "Đóng",
+  "loading": "Đang tải…",
+  "notForSale": "Gói nhóm chưa được mở bán.",
+  "cancel": "Hủy",
+  "continueToPayment": "Tiếp tục thanh toán",
+  "roles": {
+    "owner": "Chủ sở hữu",
+    "admin": "Quản trị viên",
+    "member": "Thành viên",
+    "viewer": "Người xem"
+  },
+  "roleHints": {
+    "admin": "Mời người khác và quản lý nhóm",
+    "member": "Chiếm một suất",
+    "viewer": "Không chiếm suất"
+  },
+  "status": {
+    "past_due": "Lần thanh toán gần nhất cho nhóm này không thành công. Mọi thứ vẫn hoạt động trong khi hệ thống thử thanh toán lại.",
+    "lapsed": "Gói đăng ký của nhóm này đã kết thúc."
+  },
+  "price": {
+    "billed": "Thanh toán",
+    "yearly": "Hằng năm: {price}",
+    "monthly": "Hằng tháng: {price}",
+    "forSeats": "({price} cho {seats})"
+  },
+  "create": {
+    "title": "Tạo nhóm",
+    "intro": "Một nhóm dùng chung bài trình chiếu, thư mục và dung lượng lưu trữ {plan}. Chủ sở hữu, quản trị viên và thành viên mỗi người chiếm một suất; người xem thì không. Bạn sẽ thanh toán trên trang của Stripe và có thể thay đổi số suất sau.",
+    "name": "Tên nhóm",
+    "namePlaceholder": "Phòng thí nghiệm ngoại hành tinh",
+    "seats": "Số suất (tối thiểu {count})",
+    "opening": "Đang mở trang thanh toán…",
+    "button": "Tạo nhóm"
+  },
+  "billing": {
+    "title": "Thanh toán",
+    "seatsPaid": "Số suất đã thanh toán",
+    "changeSeats": "Thay đổi số suất",
+    "manage": "Quản lý thanh toán",
+    "difference": "Stripe sẽ tính thêm hoặc hoàn lại phần chênh lệch cho thời gian còn lại của kỳ thanh toán này.",
+    "portalNote": "Hóa đơn, phương thức thanh toán và việc hủy gói nằm trên trang thanh toán của Stripe.",
+    "updatePayment": "Cập nhật phương thức thanh toán",
+    "seats": "Số suất",
+    "lapsed": "Hãy thanh toán lại cho nhóm để chỉnh sửa các bài trình chiếu của nhóm.",
+    "notStripe": "Nhóm này không được thanh toán qua Stripe.",
+    "pay": "Thanh toán cho nhóm này"
+  },
+  "invite": {
+    "role": "Vai trò",
+    "roleOption": "{role}: {hint}",
+    "lasts": "Thời hạn",
+    "days": {
+      "one": "{count} ngày",
+      "other": "{count} ngày"
+    },
+    "never": "Không hết hạn",
+    "emailPlaceholder": "Email của người được mời, để gửi liên kết",
+    "onlyEmailPlaceholder": "Chỉ dành cho email này (không bắt buộc)",
+    "emailLabel": "Địa chỉ email nhận lời mời",
+    "onlyEmailLabel": "Chỉ dành cho địa chỉ email này",
+    "send": "Gửi lời mời",
+    "make": "Tạo liên kết",
+    "newLink": "Liên kết mời mới",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "emailed": "Đã gửi lời mời qua email tới {email}, kèm liên kết này, chỉ dùng được cho địa chỉ đó. Bạn cũng có thể sao chép liên kết ngay bây giờ; liên kết sẽ không hiển thị lại.",
+    "notEmailed": "Không gửi được lời mời qua email: {error} ",
+    "copyFor": "Hãy sao chép liên kết ngay và gửi cho {email}: liên kết chỉ dùng được cho địa chỉ đó và sẽ không hiển thị lại.",
+    "copyNow": "Hãy sao chép ngay: liên kết sẽ không hiển thị lại. Gửi liên kết cho những người bạn muốn mời."
+  },
+  "detail": {
+    "allTeams": "Tất cả nhóm",
+    "teamName": "Tên nhóm",
+    "rename": "Đổi tên",
+    "seatsUsed": "Đã dùng {used}/{seats} suất.",
+    "youAre": {
+      "owner": "Bạn là chủ sở hữu.",
+      "admin": "Bạn là quản trị viên.",
+      "member": "Bạn là thành viên.",
+      "viewer": "Bạn là người xem."
+    },
+    "seatRule": "Chủ sở hữu, quản trị viên và thành viên mỗi người chiếm một suất; người xem thì không.",
+    "members": "Thành viên",
+    "you": "{name} (bạn)",
+    "roleOf": "Vai trò của {name}",
+    "handTo": "Chuyển giao nhóm cho {name}",
+    "handConfirm": "Chuyển giao {team} cho {name}? Người đó sẽ trở thành chủ sở hữu, còn bạn trở thành quản trị viên.",
+    "remove": "Xóa {name}",
+    "removeConfirm": "Xóa {name} khỏi {team}?",
+    "invites": "Liên kết mời",
+    "invitesEmail": "Thêm email của một người để gửi lời mời cho họ: liên kết chỉ dùng được cho địa chỉ đó. Nếu không có email, bất kỳ ai đã đăng nhập mở liên kết sẽ tham gia với vai trò của liên kết, cho đến khi liên kết hết hạn hoặc bạn thu hồi.",
+    "invitesNoEmail": "Bất kỳ ai đã đăng nhập mở liên kết sẽ tham gia với vai trò của liên kết, cho đến khi liên kết hết hạn hoặc bạn thu hồi. Giới hạn liên kết cho một địa chỉ email để chỉ một người dùng được.",
+    "link": "Liên kết {role} …{hint}",
+    "onlyEmail": "chỉ {email}",
+    "anyone": "bất kỳ ai có liên kết",
+    "neverExpires": "không bao giờ hết hạn",
+    "expires": "hết hạn {date}",
+    "revoke": "Thu hồi",
+    "leave": "Rời nhóm",
+    "leaveConfirm": "Rời {team}? Bạn sẽ cần một lời mời mới để quay lại."
+  },
+  "list": {
+    "people": {
+      "one": "{count} người",
+      "other": "{count} người"
+    },
+    "none": "Bạn chưa ở trong nhóm nào. Để tham gia, hãy mở liên kết mời từ chủ sở hữu hoặc quản trị viên của nhóm."
+  }
+}

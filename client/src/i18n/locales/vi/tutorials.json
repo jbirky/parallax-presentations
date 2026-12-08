@@ -1,0 +1,626 @@
+{
+  "_review": ["*"],
+  "ui": {
+    "heading": "Hướng dẫn",
+    "intro": "Mỗi lần một việc, ngay trong trình soạn thảo thật, kèm ảnh chụp màn hình cho từng bước. Bạn có thể làm theo trong một thẻ khác, hoặc đọc qua trước.",
+    "more": "Bạn đang tìm một công cụ, hoặc mọi tùy chọn của nó? <docs>Tài liệu</docs> có đủ từng công cụ.",
+    "stepCount": {
+      "one": "{count} bước · khoảng {minutes} phút",
+      "other": "{count} bước · khoảng {minutes} phút"
+    },
+    "label": "Hướng dẫn · {count}",
+    "back": "Tất cả hướng dẫn",
+    "none": "Không có hướng dẫn nào ở đây. <link>Xem tất cả hướng dẫn</link>.",
+    "steps": "Các bước",
+    "where": "Ở đâu",
+    "tip": "Mẹo",
+    "onShot": "Trên ảnh chụp màn hình",
+    "stepN": "Bước {n}: ",
+    "alt": "Trình soạn thảo ở bước {n}: {title}",
+    "enlarge": "Phóng to ảnh chụp màn hình của bước {n}",
+    "stepTitle": "Bước {n}: {title}",
+    "screenshot": "Ảnh chụp màn hình",
+    "stepOf": "Bước {n} / {total}",
+    "previous": "Bước trước",
+    "next": "Bước tiếp",
+    "close": "Đóng",
+    "moreDocs": "Xem thêm trong tài liệu",
+    "nextTutorial": "Hướng dẫn tiếp theo"
+  },
+  "where": {
+    "dashboard": "Bảng điều khiển",
+    "toolbar": "Thanh công cụ",
+    "doubleClickPlaceholder": "Nhấp đúp vào một ô giữ chỗ",
+    "leftPanel": "Bảng bên trái",
+    "speakerNotes": "Ghi chú người nói, bên dưới trang chiếu",
+    "doubleClickText": "Nhấp đúp vào văn bản",
+    "slidesPanel": "Bảng trang chiếu",
+    "github": "GitHub…",
+    "thePoll": "Cuộc thăm dò",
+    "rightPanel": "Bảng bên phải",
+    "aPoll": "Một cuộc thăm dò",
+    "presentingWindow": "Cửa sổ trình chiếu",
+    "phone": "Một điện thoại",
+    "qrOrAddress": "Mã QR hoặc địa chỉ",
+    "liveBar": "Thanh LIVE",
+    "numberPoll": "Một cuộc thăm dò bằng số",
+    "css": "CSS",
+    "sectionHeader": "Tiêu đề phần",
+    "plus": "+",
+    "inviteLink": "Liên kết mời",
+    "editor": "Trình soạn thảo",
+    "rightClickFigure": "Nhấp chuột phải vào hình",
+    "languageMenu": "Nút ngôn ngữ, cạnh Toàn màn hình"
+  },
+  "first-talk": {
+    "title": "Bài nói đầu tiên của bạn",
+    "summary": "Tạo bài thuyết trình với một chủ đề, điền trang chiếu từ bố cục, viết công thức toán, phân bổ thời gian trong dàn ý và trình chiếu với ghi chú ngay trước mặt.",
+    "badge": "Bắt đầu tại đây",
+    "uses": ["Chủ đề","Bố cục","LaTeX","Dàn ý","Chế độ người trình bày"],
+    "steps": {
+      "new-deck": {
+        "title": "Tạo bài thuyết trình",
+        "text": "Trên bảng điều khiển, nhấp Bài thuyết trình mới. Đặt tên cho bài nói và chọn một chủ đề. Chủ đề quyết định màu sắc, phông chữ và kiểu tiêu đề của mọi trang chiếu, và đổi chủ đề sau này không làm mất công sức nào của bạn.",
+        "pins": {
+          "title": "Tên bài nói, như hiển thị trên bảng điều khiển.",
+          "theme": "Kourou, một trong các chủ đề. Cuộn danh sách để xem thêm: có chủ đề đơn giản, có chủ đề mang phông chữ và trang trí riêng.",
+          "create": "Mở bài nói mới trong trình soạn thảo."
+        }
+      },
+      "layouts": {
+        "title": "Thêm trang chiếu từ bố cục",
+        "text": "Mũi tên cạnh Trang chiếu mới mở danh sách bố cục: trang tiêu đề, tiêu đề và nội dung, các cột, một con số lớn và nhiều hơn nữa. Mỗi bố cục có sẵn các ô giữ chỗ theo đúng chủ đề của bạn. Chọn một bố cục, trang chiếu mới sẽ được thêm ngay sau trang bạn đang xem.",
+        "pins": {
+          "arrow": "Mở danh sách bố cục.",
+          "title-content": "Tiêu đề và nội dung: một tiêu đề phía trên danh sách gạch đầu dòng, loại trang chiếu chiếm phần lớn các bài nói.",
+          "typographic": "Bên dưới là các bố cục dựng trên lưới chữ."
+        }
+      },
+      "type": {
+        "title": "Gõ vào ô giữ chỗ, kể cả công thức toán",
+        "text": "Nhấp đúp vào một ô giữ chỗ và gõ; Enter tạo gạch đầu dòng mới. Để viết công thức, nhấp ∑ trên thanh công cụ văn bản và gõ LaTeX. Công thức được dàn ngay trong dòng, cùng cỡ chữ và màu với văn bản. Nhấn Escape hai lần khi xong.",
+        "pins": {
+          "box": "Hộp văn bản bạn đang gõ.",
+          "sigma": "Công thức trong dòng (∑) hoặc trên một dòng riêng (∫), gõ bằng LaTeX.",
+          "math": "Công thức, được dàn bằng KaTeX. Nhấp vào để sửa."
+        }
+      },
+      "outline": {
+        "title": "Phân bổ thời gian trong dàn ý",
+        "text": "Chuyển bảng bên trái sang Dàn ý, bài nói sẽ thành danh sách các trang chiếu. Gán số phút cho mỗi trang, dàn ý sẽ cộng lại và so với độ dài bài nói. Ghi chú dưới mỗi trang là của riêng bạn: chúng không bao giờ thay đổi trang chiếu và không hiện khi trình chiếu.",
+        "pins": {
+          "tab": "Chuyển giữa trang chiếu và dàn ý.",
+          "length": "Độ dài bài nói. Thanh này đầy dần khi bạn phân bổ thời gian.",
+          "minutes": "Số phút dành cho trang chiếu này.",
+          "note": "Ghi chú cho chính bạn. Enter thêm ghi chú mới, Tab đặt nó lùi vào dưới ghi chú phía trên."
+        }
+      },
+      "theme": {
+        "title": "Đổi chủ đề bất cứ lúc nào",
+        "text": "Chủ đề hiển thị danh sách chủ đề bên cạnh trang chiếu. Nhấp vào một chủ đề, mọi trang chiếu sẽ thay đổi theo. Tùy chỉnh màu điều chỉnh màu của chính chủ đề, còn các thẻ Văn bản và CSS cho phép đi xa hơn. Lưu kết quả vào Chủ đề của tôi để dùng cho bài nói tiếp theo.",
+        "pins": {
+          "button": "Mở và đóng danh sách chủ đề.",
+          "custom": "Màu trang, màu chữ và màu tiêu đề, đã đổi cho bài nói này.",
+          "mine": "Chủ đề của riêng bạn, lưu từ một bài nói bạn ưng ý."
+        }
+      },
+      "present": {
+        "title": "Thêm ghi chú người nói, rồi trình chiếu",
+        "text": "Gõ những gì bạn sẽ nói vào dải bên dưới trang chiếu. Mũi tên cạnh Trình chiếu có các cách trình bày bài nói: toàn màn hình, Chế độ người trình bày kèm ghi chú, Tập dượt để bấm giờ buổi tập, và Trình chiếu trực tiếp, một liên kết để khán giả theo dõi trên màn hình của họ.",
+        "pins": {
+          "notes": "Ghi chú người nói cho trang chiếu này. Chỉ bạn nhìn thấy.",
+          "presenter": "Trang chiếu trong một cửa sổ, kèm ghi chú và đồng hồ.",
+          "practice": "Một buổi tập, bấm giờ từng trang so với số phút bạn đã phân bổ.",
+          "live": "Một liên kết cho khán giả. Họ thấy trang bạn đang trình bày và có thể xem lại các trang trước."
+        }
+      },
+      "speaker-view": {
+        "title": "Trình bày bài nói từ Chế độ người trình bày",
+        "text": "Chế độ người trình bày mở một cửa sổ với trang chiếu, ghi chú, đồng hồ và các trang sắp tới. Di chuyển trong bài nói bằng phím mũi tên, hoặc bằng Trước và Tiếp.",
+        "pins": {
+          "notes": "Ghi chú của bạn cho trang đang hiển thị.",
+          "timer": "Thời gian bạn đã nói, và các nút để chuyển trang.",
+          "upcoming": "Các trang chiếu tiếp theo."
+        }
+      }
+    },
+    "docs": ["Bài thuyết trình đầu tiên của bạn","Lập dàn ý bài nói","Văn bản và kiểu chữ","Trình chiếu và xuất"]
+  },
+  "citations": {
+    "title": "Trích dẫn nguồn",
+    "summary": "Nhập tệp .bib, trích dẫn bài báo trên trang chiếu, và để việc đánh số cùng trang tài liệu tham khảo tự cập nhật theo bạn.",
+    "uses": ["BibTeX","Zotero","Trích dẫn","Trang tài liệu tham khảo"],
+    "steps": {
+      "import": {
+        "title": "Nhập BibTeX của bạn",
+        "text": "Mở thư mục tài liệu từ menu Công cụ. Dán các mục BibTeX hoặc tải lên tệp .bib, rồi nhấp Nhập mục. Bài báo đã có trong thư viện sẽ được bỏ qua, nên nhập cùng một tệp hai lần cũng không sao.",
+        "pins": {
+          "tab": "Nhập BibTeX: dán các mục hoặc tải lên tệp .bib.",
+          "paste": "Các mục của bạn, dạng BibTeX.",
+          "import": "Thêm chúng vào thư viện của bài nói này.",
+          "zotero": "Hoặc kết nối thư viện Zotero và nhập từ đó."
+        }
+      },
+      "library": {
+        "title": "Trích dẫn tại con trỏ",
+        "text": "Đặt con trỏ tại chỗ cần trích dẫn, rồi mở thư mục tài liệu và nhấp Trích dẫn cạnh bài báo. Dấu trích dẫn được chèn tại con trỏ, như một khối duy nhất, di chuyển và xóa cùng nhau.",
+        "pins": {
+          "entry": "Một bài báo trong thư viện, kèm tác giả, năm và khóa BibTeX.",
+          "cite": "Chèn dấu trích dẫn của nó tại con trỏ.",
+          "count": "Số bài báo trong thư viện được các trang chiếu trích dẫn."
+        }
+      },
+      "marker": {
+        "title": "Số thứ tự tự sắp xếp",
+        "text": "Dấu trích dẫn được đánh số theo thứ tự bài nói trích dẫn, từng trang một và từ trên xuống dưới. Ở đây Zwicky được trích dẫn trước, nhưng Rubin đứng trước trên trang chiếu, nên Rubin là [1]. Di chuyển một trang chiếu, số thứ tự sẽ thay đổi theo.",
+        "pins": {
+          "marker": "Các dấu trích dẫn, đánh số theo trình tự bài nói."
+        }
+      },
+      "references": {
+        "title": "Trang tài liệu tham khảo, tạo sẵn cho bạn",
+        "text": "Ngay khi bài nói trích dẫn một bài báo, trang Tài liệu tham khảo sẽ xuất hiện ở cuối. Trang này chỉ liệt kê các bài báo bạn trích dẫn, kèm liên kết đến DOI, và đi theo bài nói ở mọi nơi. Muốn thay đổi, hãy sửa thư mục tài liệu: trang sẽ cập nhật theo.",
+        "pins": {
+          "thumb": "Trang tài liệu tham khảo, luôn ở cuối.",
+          "slide": "Bản xem trước, tạo từ những gì các trang chiếu trích dẫn.",
+          "auto": "Được tạo sẵn, nên không cần sửa thủ công."
+        }
+      },
+      "style": {
+        "title": "Số, hoặc tác giả và năm",
+        "text": "Thẻ Cài đặt quyết định cách hiển thị dấu trích dẫn, dạng số hoặc dạng tác giả và năm, cùng thứ tự đánh số: theo thứ tự bài nói trích dẫn, hoặc theo bảng chữ cái.",
+        "pins": {
+          "style": "Đánh số, như [1], hoặc tác giả và năm, như (Rubin & Ford, 1970).",
+          "order": "Đánh số theo thứ tự bài nói trích dẫn, hoặc theo bảng chữ cái của tác giả đầu tiên."
+        }
+      }
+    },
+    "docs": ["Trích dẫn và thư mục tài liệu"]
+  },
+  "present-share": {
+    "title": "Tập dượt, rồi chia sẻ",
+    "summary": "Bấm giờ buổi tập so với kế hoạch, xem trang nào bị quá giờ, rồi gửi bài nói dưới dạng liên kết, tệp, hoặc trang web trên GitHub Pages.",
+    "uses": ["Tập dượt","Liên kết chia sẻ","Xuất","GitHub"],
+    "steps": {
+      "practice": {
+        "title": "Bấm giờ buổi tập",
+        "text": "Tập dượt trình chiếu bài nói với đồng hồ trên từng trang, so với số phút bạn đã phân bổ trong dàn ý. Hãy nói như khi đứng trước khán giả, tạm dừng nếu bị gián đoạn, và nhấp Kết thúc khi xong.",
+        "pins": {
+          "slide": "Thời gian của trang chiếu này, so với số phút đã dự kiến cho nó.",
+          "talk": "Thời gian của bài trình bày đến lúc này, và bạn đang nhanh hay chậm bao nhiêu so với kế hoạch.",
+          "finish": "Kết thúc lượt tập và lưu lại."
+        }
+      },
+      "runs": {
+        "title": "Xem chỗ nào bị quá giờ",
+        "text": "Mỗi lượt tập được lưu cùng bài trình bày: thời gian của từng trang chiếu so với kế hoạch, quá giờ hiện màu cam và hụt giờ hiện màu xanh lam. Lập kế hoạch từ lượt này lấy thời gian bạn đã dùng làm kế hoạch mới. Chỉ bạn thấy các lượt tập của mình; chúng không được chia sẻ hay công bố.",
+        "pins": {
+          "table": "Thời gian dự kiến và thời gian tập, theo từng trang chiếu.",
+          "use": "Lấy thời gian tập của mỗi trang chiếu làm số phút dự kiến."
+        }
+      },
+      "share": {
+        "title": "Gửi một liên kết",
+        "text": "Bật chia sẻ tạo một liên kết mở bài trình bày trong bất kỳ trình duyệt nào, không cần cài đặt gì. Nếu muốn ai đó cùng chỉnh sửa với bạn, hãy mời họ trong Chia sẻ › Người chỉnh sửa.",
+        "pins": {
+          "link": "Liên kết. Nhấp vào để sao chép.",
+          "stop": "Tắt liên kết vĩnh viễn. Chia sẻ lại sẽ tạo một liên kết mới."
+        }
+      },
+      "export": {
+        "title": "Hoặc gửi một tệp",
+        "text": "Xuất lưu bài trình bày dưới dạng PDF, tệp PowerPoint, hoặc HTML trình chiếu giống như Parallax, có cả thanh trượt. HTML ngoại tuyến chứa mọi thứ bên trong, nên chạy được từ USB mà không cần kết nối.",
+        "pins": {
+          "export": "Tệp › Xuất.",
+          "formats": "PDF, PowerPoint, HTML cho cả bài hoặc một trang chiếu, và HTML ngoại tuyến."
+        }
+      },
+      "github": {
+        "title": "Hoặc đưa lên GitHub",
+        "text": "Kết nối một kho lưu trữ một lần, bằng token từ GitHub. Mỗi lần đẩy là một commit chứa HTML, JSON và hình của bài trình bày, nên bạn luôn có thể quay lại bất kỳ phiên bản nào. Bật GitHub Pages là bài trình bày có địa chỉ riêng.",
+        "pins": {
+          "repo": "Kho lưu trữ nhận các bài trình bày của bạn.",
+          "message": "Lần đẩy này thay đổi gì, để ghi vào commit.",
+          "push": "Gửi bài trình bày lên GitHub."
+        }
+      }
+    },
+    "docs": ["Trình chiếu và xuất","Xuất và chia sẻ","Chỉnh sửa cùng người khác"]
+  },
+  "live-polls": {
+    "title": "Thăm dò ý kiến khán giả",
+    "summary": "Đặt câu hỏi lên trang chiếu, để khán giả trả lời trên điện thoại trong lúc Trình chiếu trực tiếp, duyệt từ ngữ và câu hỏi của họ, vẽ đồ thị câu trả lời, tổ chức trò chơi thị trường, và lưu kết quả.",
+    "uses": ["Thăm dò khán giả","Trình chiếu trực tiếp","Câu đố","Hỏi đáp","Đồ thị"],
+    "steps": {
+      "add": {
+        "title": "Thêm cuộc thăm dò",
+        "text": "Mở Chèn trên thanh công cụ, trong mục Tương tác chọn Thăm dò khán giả, rồi chọn loại bạn muốn: thăm dò, câu đố, đoán số, đánh giá, đám mây từ, hỏi đáp hoặc trò chơi thị trường. Nó được đặt vào trang chiếu hiện tại, sẵn sàng để điền. Mỗi lúc, một trang chiếu chỉ hỏi một cuộc thăm dò.",
+        "pins": {
+          "insert": "Mọi thứ khác có thể đặt lên trang chiếu.",
+          "poll": "Thăm dò khán giả, trong mục Tương tác.",
+          "kinds": "Các loại thăm dò."
+        }
+      },
+      "quiz": {
+        "title": "Viết câu hỏi",
+        "text": "Nhấp vào cuộc thăm dò, rồi viết câu hỏi và các câu trả lời, từ 2 đến 10, trong bảng bên phải. Đánh dấu Đúng bên cạnh một câu trả lời để biến cuộc thăm dò thành câu đố, sẽ hiển thị đáp án đúng khi bạn muốn.",
+        "pins": {
+          "question": "Câu hỏi.",
+          "answers": "Các câu trả lời. Thêm câu trả lời ở bên dưới.",
+          "correct": "Đánh dấu đáp án đúng. Đánh dấu nhiều hơn một nếu có nhiều đáp án đúng.",
+          "votes": "Các cột tăng dần trong lúc mọi người bình chọn, hay chờ đến khi đóng bình chọn."
+        }
+      },
+      "kinds": {
+        "title": "Chọn cách mọi người trả lời",
+        "text": "Trả lời bằng quy định điện thoại sẽ yêu cầu gì: một trong các câu trả lời của bạn, một con số, một mức đánh giá, từ ngữ, câu hỏi hoặc thị trường. Đám mây từ nhận các cụm từ ngắn, tối đa năm cụm từ mỗi người, và vẽ các cụm phổ biến lớn hơn. Khi bật duyệt, không từ nào lên màn hình cho đến khi bạn đã xem.",
+        "pins": {
+          "kind": "Loại câu trả lời.",
+          "each": "Mỗi người được gửi bao nhiêu từ.",
+          "approve": "Giữ lại mọi từ cho đến khi bạn duyệt.",
+          "cloud": "Trang chiếu, với các từ mẫu cho đến khi có từ thật."
+        }
+      },
+      "branch": {
+        "title": "Để khán giả chọn nơi đi tiếp",
+        "text": "Tạo các trang chiếu bạn có thể chuyển đến, rồi đánh dấu Câu trả lời chọn trang chiếu tiếp theo và chọn một trang cho mỗi câu trả lời. Trong Trình chiếu trực tiếp, lần nhấp đầu tiên đóng bình chọn và đánh dấu lựa chọn thắng, lần nhấp tiếp theo chuyển đến trang chiếu của nó. Trong bài trình bày được chia sẻ hoặc xuất, nhấp vào một câu trả lời sẽ chuyển đến đó.",
+        "pins": {
+          "check": "Biến các câu trả lời thành lựa chọn trang chiếu.",
+          "goes": "Trang chiếu mà mỗi câu trả lời dẫn đến.",
+          "slide": "Cuộc thăm dò, như khán giả sẽ thấy."
+        }
+      },
+      "start": {
+        "title": "Bắt đầu Trình chiếu trực tiếp",
+        "text": "Cuộc thăm dò nhận bình chọn trong Trình chiếu trực tiếp, trên phiên bản Parallax được lưu trữ trực tuyến. Mở menu bên cạnh Trình chiếu và chọn Trình chiếu trực tiếp: bài trình bày mở trong cửa sổ mới để đưa lên máy chiếu. Phiên chạy cho đến khi bạn nhấn Dừng trên thanh LIVE màu đỏ.",
+        "pins": {
+          "arrow": "Menu bên cạnh Trình chiếu.",
+          "live": "Bắt đầu một phiên.",
+          "results": "Câu trả lời của các phiên trước (bước cuối cùng)."
+        }
+      },
+      "votes": {
+        "title": "Mở, đóng và công bố cuộc thăm dò",
+        "text": "Chuyển đến trang chiếu có cuộc thăm dò là bình chọn mở, kèm mã QR, một địa chỉ ngắn và mã sáu ký tự để tham gia. Nhấn → (hoặc bút trình chiếu) để đóng bình chọn, và với câu đố, nhấn thêm lần nữa để hiện đáp án đúng. Quay lại một cuộc thăm dò sẽ mở lại nó, với các phiếu đã có.",
+        "pins": {
+          "join": "Mã QR, địa chỉ và mã.",
+          "badge": "Mã của phiên, và số điện thoại đang kết nối.",
+          "bars": "Số phiếu cho mỗi câu trả lời, ngay khi chúng đến.",
+          "status": "Bình chọn có đang mở không, và bao nhiêu người đã trả lời."
+        },
+        "tip": "Với gói Free, tối đa 50 điện thoại có thể bình chọn trong một phiên. Các gói trả phí cho phép 500."
+      },
+      "phones": {
+        "title": "Khán giả trả lời trên điện thoại",
+        "text": "Mọi người quét mã hoặc gõ địa chỉ, không cần ứng dụng hay tài khoản. Điện thoại chỉ hiển thị câu hỏi đang trên màn hình: họ chạm vào một câu trả lời, hoặc gõ một con số hay từ ngữ, và có thể đổi cho đến khi đóng bình chọn. Bình chọn là ẩn danh.",
+        "pins": {
+          "options": "Một câu đố: chạm một lần là trả lời.",
+          "sent": "Báo rằng câu trả lời đã được gửi.",
+          "number": "Đoán số: gõ vào rồi gửi."
+        }
+      },
+      "review": {
+        "title": "Nhận câu hỏi và duyệt những gì hiển thị",
+        "text": "Khi có Hỏi đáp trên bất kỳ trang chiếu nào, điện thoại có thể đặt câu hỏi và bình chọn cho câu hỏi của người khác ngay từ lúc phiên bắt đầu, và trang chiếu liệt kê các câu được bình chọn nhiều nhất lên đầu. Duyệt, trên thanh LIVE, mở trang của bạn để duyệt từ ngữ và câu hỏi: quét mã QR của trang bằng điện thoại của bạn, hoặc mở trên một màn hình khán giả không nhìn thấy.",
+        "pins": {
+          "ask": "Câu hỏi từ điện thoại của ai đó, gửi bất cứ lúc nào.",
+          "waiting": "Câu hỏi chờ cho đến khi bạn duyệt.",
+          "approve": "Trên trang của bạn: duyệt hoặc ẩn.",
+          "answered": "Gỡ câu hỏi bạn đã trả lời khỏi trang chiếu."
+        },
+        "tip": "Bất kỳ ai có liên kết đến trang duyệt đều có thể duyệt từ ngữ và câu hỏi, vì vậy hãy giữ riêng cho mình."
+      },
+      "graph": {
+        "title": "Vẽ đồ thị câu trả lời",
+        "text": "Chọn một cuộc thăm dò dạng số và chọn Thêm đồ thị câu trả lời, hoặc thêm một cuộc thăm dò bằng + Dữ liệu trong bất kỳ đồ thị nào. Đồ thị được lấp đầy dần khi mọi người trả lời. Hỏi mỗi người sẵn sàng trả tối đa bao nhiêu, và nó sẽ vẽ đường cầu của chính khán giả, sẵn sàng để so sánh với đường cầu của một mô hình.",
+        "pins": {
+          "price": "Mỗi mức giá mà ai đó đã trả lời.",
+          "curve": "Đường cầu của cả lớp.",
+          "count": "Số người sẵn sàng trả ít nhất mức đó."
+        }
+      },
+      "market": {
+        "title": "Tổ chức một thị trường",
+        "text": "Trò chơi thị trường biến các điện thoại thành người mua, mỗi người có một giá trị riêng, và người bán, mỗi người có một chi phí riêng, và mỗi người gửi một lời chào giá. Lần nhấp đầu tiên khớp họ ở một mức giá, trên đường cung và cầu tạo thành từ các lời chào giá. Lần nhấp tiếp theo công bố các giá trị và chi phí thật, cùng điểm cân bằng mà chúng ngụ ý.",
+        "pins": {
+          "key": "Ý nghĩa của từng đường.",
+          "price": "Mức giá thị trường đạt được.",
+          "equilibrium": "Nơi giá trị và chi phí thật gặp nhau.",
+          "status": "Các giao dịch đã thực hiện, và tỷ lệ lợi ích có thể đạt được."
+        },
+        "tip": "Nhân bản trang chiếu để chơi thêm một vòng: mọi người sẽ nhận vai mới."
+      },
+      "results": {
+        "title": "Lưu kết quả",
+        "text": "Kết quả thăm dò liệt kê từng phiên trong 30 ngày qua, cùng những gì đã được trả lời và hỏi. Tải xuống CSV lưu câu trả lời của một phiên thành bảng tính, mỗi câu trả lời một dòng, không có thông tin nào cho biết ai đã trả lời. Các phiên bị xóa sau 30 ngày, vì vậy hãy lưu những gì bạn muốn giữ.",
+        "pins": {
+          "sessions": "Mỗi phiên trực tiếp của bài trình bày này.",
+          "answers": "Cách khán giả đã trả lời.",
+          "csv": "Lưu câu trả lời của phiên thành tệp."
+        }
+      }
+    },
+    "docs": ["Thăm dò khán giả","Trình chiếu"]
+  },
+  "custom-themes": {
+    "title": "Tạo chủ đề của riêng bạn",
+    "summary": "Thay đổi màu sắc, phông chữ và cỡ chữ của chủ đề, định kiểu trang chiếu bằng CSS của riêng bạn, và lưu kết quả thành chủ đề cho bài trình bày tiếp theo.",
+    "uses": ["Chủ đề","Màu sắc","Phông chữ","CSS","Chủ đề của tôi"],
+    "steps": {
+      "colors": {
+        "title": "Bắt đầu từ một chủ đề, rồi đổi màu",
+        "text": "Nhấp Chủ đề và chọn chủ đề gần nhất với ý bạn; ở đây là Simple. Mở Tùy chỉnh màu để đổi màu trang, văn bản, tiêu đề và liên kết cho bộ trang chiếu này. Màu nhấn không tự hiển thị ở đâu cả: nó dành cho CSS của bạn sử dụng.",
+        "pins": {
+          "tabs": "Màu sắc, Văn bản và CSS: ba lớp tạo nên giao diện của bộ trang chiếu.",
+          "colors": "Màu riêng của bộ trang chiếu này, đè lên màu của chủ đề. Mũi tên bên cạnh mỗi màu sẽ đặt lại màu đó.",
+          "accent": "Màu nhấn, để các quy tắc CSS dùng dưới dạng var(--px-accent)."
+        }
+      },
+      "text": {
+        "title": "Đặt phông chữ và cỡ chữ",
+        "text": "Thẻ Văn bản đặt cỡ chữ cho tiêu đề và văn bản thân của mọi trang chiếu, cùng phông chữ dùng cho chúng. Mẫu ở trên cùng cho thấy kết quả trước khi bạn xem trang chiếu. Văn bản bạn đã chỉnh cỡ thủ công vẫn giữ cỡ riêng.",
+        "pins": {
+          "specimen": "Mẫu tiêu đề và văn bản thân, đúng như khi hiển thị.",
+          "sizes": "Cỡ chữ tính bằng pixel trang chiếu: tiêu đề phần, tiêu đề trang chiếu, tiêu đề cột và văn bản thân.",
+          "fonts": "Một phông chữ cho văn bản thân và một cho tiêu đề, cùng độ đậm của tiêu đề."
+        }
+      },
+      "css": {
+        "title": "Viết CSS cho trang chiếu",
+        "text": "Thẻ CSS là một stylesheet cho các trang chiếu của bộ này. Nó thay đổi trang chiếu ngay khi bạn gõ, và đi cùng bộ trang chiếu khi bạn trình chiếu, chia sẻ hoặc xuất PDF. Bắt đầu từ ví dụ chèn ba quy tắc: một đường kẻ dưới tiêu đề trang chiếu, dấu đầu dòng hình vuông, và tiêu đề phần trên nền màu nhấn.",
+        "pins": {
+          "css": "Stylesheet của bộ trang chiếu. Quy tắc chỉ áp dụng bên trong trang chiếu.",
+          "title": "Tiêu đề trang chiếu với quy tắc đầu tiên: một đường kẻ màu nhấn.",
+          "hooks": "Những gì một quy tắc có thể nhắm đến: mọi trang chiếu, một bố cục, hộp văn bản, phần giữ chỗ, và màu của trang chiếu."
+        }
+      },
+      "section": {
+        "title": "Định kiểu một bố cục",
+        "text": "Mỗi trang chiếu mang tên bố cục của nó, nên một quy tắc có thể định kiểu một loại trang chiếu. Ở đây [data-layout=section-header] đặt tiêu đề phần trên nền màu nhấn, chữ trắng. Màu trang của trang chiếu được đặt trên chính trang chiếu, nên quy tắc nền cần !important.",
+        "pins": {
+          "slide": "Một tiêu đề phần, được định kiểu bởi quy tắc cho bố cục của nó.",
+          "rule": "Quy tắc: .px-slide[data-layout=section-header]."
+        }
+      },
+      "save": {
+        "title": "Lưu thành chủ đề",
+        "text": "Nút + bên cạnh Chủ đề của tôi lưu giao diện của bộ trang chiếu, gồm chủ đề, màu sắc, phông chữ, cỡ chữ và CSS, dưới một tên. Nhấp vào nó trong bộ trang chiếu khác để dùng ở đó. Xuất lưu chủ đề thành tệp để chia sẻ; Nhập đưa một chủ đề vào.",
+        "pins": {
+          "save": "Lưu giao diện của bộ trang chiếu này thành chủ đề.",
+          "saved": "Chủ đề của bạn, sẵn sàng cho các bộ trang chiếu khác. Dấu tích cho biết bộ này đang dùng nó.",
+          "files": "Nhập chủ đề từ tệp, hoặc xuất chủ đề của bộ này."
+        }
+      }
+    },
+    "docs": ["Chủ đề","Văn bản và kiểu chữ"]
+  },
+  "collaborators": {
+    "title": "Mời cộng tác viên",
+    "summary": "Gửi liên kết mời, cùng chỉnh sửa bài trình bày và thấy ai đang ở đâu, rồi gỡ người chỉnh sửa khi xong việc. Hoặc cấp cho một ứng dụng trò chuyện AI một liên kết riêng.",
+    "uses": ["Liên kết mời","Chỉnh sửa trực tiếp","Người chỉnh sửa","Cộng tác viên AI"],
+    "steps": {
+      "share-menu": {
+        "title": "Mở danh sách người chỉnh sửa",
+        "text": "Chia sẻ, bên cạnh Trình chiếu, có ba cách để mời người khác vào. Liên kết chia sẻ cho phép bất kỳ ai xem qua bài trình bày. Người chỉnh sửa dành cho những người sẽ cùng bạn sửa bài. Liên kết cộng tác viên AI dành cho một ứng dụng trò chuyện AI.",
+        "pins": {
+          "share": "Chia sẻ, ở góc trên bên phải trình soạn thảo.",
+          "editors": "Những ai chỉnh sửa bài trình bày, và liên kết để mời họ.",
+          "ai": "Liên kết cho Claude, ChatGPT hoặc một ứng dụng trò chuyện AI khác (bước cuối)."
+        }
+      },
+      "invite-link": {
+        "title": "Bật liên kết mời và gửi đi",
+        "text": "Nhấp Bật liên kết mời, rồi Sao chép, và gửi liên kết qua email hoặc tin nhắn. Bất kỳ ai mở liên kết khi đã đăng nhập đều có thể chỉnh sửa bài trình bày. Tệp họ tải lên được tính vào dung lượng lưu trữ của bạn, còn việc xóa bài trình bày, liên kết chia sẻ, trình chiếu trực tiếp và GitHub vẫn chỉ do bạn quản lý.",
+        "pins": {
+          "link": "Liên kết mời.",
+          "copy": "Sao chép liên kết để gửi đi.",
+          "new": "Thay liên kết mới, nếu liên kết lọt đến nơi không nên đến. Liên kết cũ sẽ ngừng hoạt động.",
+          "off": "Ngừng cho người mới dùng liên kết. Những người đã tham gia vẫn ở lại."
+        }
+      },
+      "accept": {
+        "title": "Họ chấp nhận",
+        "text": "Người mở liên kết sẽ đăng nhập nếu chưa đăng nhập, và thấy bài trình bày này của ai. Chấp nhận và mở sẽ biến họ thành người chỉnh sửa và đưa họ thẳng vào trình soạn thảo.",
+        "pins": {
+          "who": "Ai đã mời họ, và mời vào bài nào.",
+          "accept": "Biến họ thành người chỉnh sửa và mở bài trình bày."
+        }
+      },
+      "shared": {
+        "title": "Bài xuất hiện trên bảng điều khiển của họ",
+        "text": "Từ đó, bài trình bày nằm trên bảng điều khiển của họ, trong mục Được chia sẻ với bạn, kèm tên chủ sở hữu. Khi xong việc, Rời khỏi sẽ gỡ bài đi.",
+        "pins": {
+          "section": "Các bài trình bày người khác đã mời họ chỉnh sửa.",
+          "owner": "Bài trình bày của ai.",
+          "leave": "Rời khỏi: ngừng chỉnh sửa và gỡ bài khỏi bảng điều khiển."
+        }
+      },
+      "together": {
+        "title": "Chỉnh sửa cùng lúc",
+        "text": "Mọi người đang chỉnh sửa đều thấy thay đổi của nhau ngay khi chúng diễn ra, và không cần lưu: Đã lưu, bên cạnh tiêu đề, nghĩa là mọi người đã nhận được thay đổi của bạn. Trình soạn thảo cho thấy ai đang ở đây và ở đâu: một ảnh cho mỗi người cạnh tiêu đề, một chấm màu của họ trên trang chiếu họ đang xem, và một đường viền quanh thứ họ đã chọn.",
+        "pins": {
+          "avatars": "Những ai khác đang chỉnh sửa. Nhấp vào một người để đến trang chiếu của họ.",
+          "selected": "Thứ Sam đã chọn, được viền bằng màu của Sam.",
+          "editing": "Maya đang gõ trong ô này, nên những người khác không sửa được cho đến khi Maya xong.",
+          "dot": "Claude, một cộng tác viên AI, đang làm việc ở trang chiếu 5."
+        },
+        "tip": "Hoàn tác chỉ rút lại thay đổi của chính bạn, không bao giờ rút lại thay đổi của người khác."
+      },
+      "people": {
+        "title": "Xem ai chỉnh sửa và xóa một người",
+        "text": "Người chỉnh sửa liệt kê mọi người có thể chỉnh sửa bài trình bày. Khi xong việc, hãy xóa những người đã tham gia, rồi tắt liên kết hoặc tạo liên kết mới: khi liên kết cũ còn hoạt động, bất kỳ ai có nó đều có thể tham gia lại.",
+        "pins": {
+          "owner": "Bạn, chủ sở hữu.",
+          "editor": "Một người đã tham gia qua liên kết.",
+          "remove": "Xóa họ, để họ không thể mở bài trình bày nữa."
+        }
+      },
+      "ai": {
+        "title": "Hoặc mời một AI",
+        "text": "Liên kết cộng tác viên AI cho phép một ứng dụng trò chuyện AI như Claude hoặc ChatGPT đọc và thay đổi bài trình bày trong lúc bạn trò chuyện với nó: “làm gọn trang chiếu 4”, “còn thiếu gì?”. Thêm liên kết vào ứng dụng dưới dạng trình kết nối. AI xuất hiện như một người chỉnh sửa khác, và một phiên bản được lưu trước mỗi phiên làm việc, nên bạn có thể hoàn tác thay đổi của nó từ Lịch sử.",
+        "pins": {
+          "name": "Tên hiển thị của AI trong trình soạn thảo.",
+          "lasts": "Liên kết hoạt động trong bao lâu: 7, 30 hoặc 90 ngày, hoặc đến khi bạn thu hồi.",
+          "make": "Tạo liên kết. Hãy sao chép ngay khi đó: liên kết sẽ không hiện lại."
+        }
+      }
+    },
+    "docs": ["Chỉnh sửa cùng người khác","Cộng tác viên AI"]
+  },
+  "plot-import": {
+    "title": "Đưa vào một hình matplotlib",
+    "summary": "Nhập một hình được lưu từ matplotlib dưới dạng SVG hoặc PDF, cho các lớp của hình xuất hiện từng bước, làm hình hợp với trang chiếu nền tối và chú thích dữ liệu. Hoặc biến hình thành một đồ thị động.",
+    "uses": ["matplotlib","SVG","PDF","Bước","Chú thích","Đồ thị"],
+    "steps": {
+      "charts": {
+        "title": "Mở công cụ nhập đồ thị",
+        "text": "Lưu hình từ matplotlib bằng savefig dưới dạng .svg hoặc .pdf, không phải PNG: tệp vector vẫn giữ dữ liệu. Sau đó chọn Đồ thị từ SVG/PDF trong mục Biểu đồ và chọn tệp. Lệnh này cũng có ở Chèn › Biểu đồ trên thanh menu. Bạn cũng có thể thả tệp lên một trang chiếu và chọn Chỉnh sửa các lớp của hình… từ menu chuột phải.",
+        "pins": {
+          "charts": "Biểu đồ: đồ thị, biểu đồ và hình được đưa vào từ tệp.",
+          "plot": "Đọc một hình matplotlib được lưu dưới dạng SVG hoặc PDF."
+        }
+      },
+      "read": {
+        "title": "Xem những gì đã đọc được",
+        "text": "Hình được đọc ngay trong trình duyệt của bạn, và không có gì được tải lên cho đến khi bạn chèn hình. Hộp thoại hiển thị hình với các trục tìm được được viền lại, thang đo và khoảng giá trị của chúng bên dưới, cùng các lớp tìm được, đặt tên theo chú giải của hình.",
+        "pins": {
+          "axes": "Các trục đã đọc được, được viền trên hình.",
+          "modes": "Giữ nguyên hình vẽ của matplotlib, hoặc dựng lại dữ liệu thành một đồ thị Parallax (bước cuối).",
+          "layers": "Mỗi lớp: một đường, một tập điểm hoặc cột, kèm thanh sai số và mục chú giải của nó."
+        }
+      },
+      "steps": {
+        "title": "Chọn lúc mỗi lớp xuất hiện",
+        "text": "Một lớp có thể xuất hiện cùng trang chiếu, hoặc ở một bước sau khi bạn nhấp qua bài trình bày. Ở đây số liệu đo hiện trước, rồi đến kết quả khi chỉ có sao và khí, rồi đến đường khớp có quầng vật chất tối. Đổi tên một lớp thì mục chú giải của nó cũng đổi theo. Bỏ chọn một lớp để loại nó ra.",
+        "pins": {
+          "name": "Tên của lớp, như trình soạn thảo liệt kê.",
+          "appears": "Bước mà lớp xuất hiện, hoặc Cùng trang chiếu.",
+          "leaves": "Bước mà lớp biến mất, nếu lớp không nên ở lại đến cuối.",
+          "order": "Mỗi bước một lớp đưa các lớp vào theo thứ tự của chú giải. Tất cả cùng lúc hiển thị chúng cùng nhau."
+        }
+      },
+      "look": {
+        "title": "Làm hình hợp với trang chiếu",
+        "text": "Trên trang chiếu nền tối, bật Nền trong suốt để trang chiếu hiện xuyên qua, và chuyển Trục và chữ sang Tối để có vạch chia, đường trục và nhãn màu trắng. Các lớp giữ màu riêng, nên hãy nhấp vào ô màu của một lớp màu đen để vẽ lớp đó bằng màu trắng. Tiêu đề và nhãn trục có thể được viết lại cho bài trình bày. Bản xem trước cho thấy hình sẽ trông như thế nào.",
+        "pins": {
+          "clear": "Bỏ phần nền trắng phía sau hình, như savefig(transparent=True).",
+          "dark": "Chữ và đường màu trắng, dành cho trang chiếu nền tối.",
+          "color": "Màu của một lớp: điểm đánh dấu, thanh sai số và mục chú giải. ↺ khôi phục màu ban đầu.",
+          "words": "Một tiêu đề hoặc nhãn, được viết lại và vẽ lại bằng chính phông chữ của matplotlib."
+        }
+      },
+      "annotate": {
+        "title": "Chỉ vào dữ liệu",
+        "text": "Chọn + Mũi tên và nhấp vào một điểm trên hình: mũi tên sẽ bắt vào điểm dữ liệu gần nhất. Gõ nội dung, rồi kéo chữ đến chỗ trống. Vòng tròn khoanh một điểm và Hộp đánh dấu một khoảng. Mỗi chú thích có một bước riêng, ban đầu nằm sau các lớp.",
+        "pins": {
+          "arrow": "Chữ kèm mũi tên chỉ vào một điểm. Vòng tròn và Hộp nằm bên cạnh.",
+          "note": "Chú thích, được gắn vào điểm của nó trong dữ liệu.",
+          "row": "Nội dung, điểm được chỉ vào, và các bước chú thích xuất hiện và biến mất."
+        }
+      },
+      "slide": {
+        "title": "Trên trang chiếu, từng bước một",
+        "text": "Hình được đặt lên trang chiếu dưới dạng một nhóm ảnh, mỗi ảnh một lớp, mỗi lớp ẩn cho đến bước của nó. Khi mở ra cho thấy trang chiếu lúc bắt đầu: chỉ có số liệu đo. Tệp được lưu cùng hình, nên bạn có thể đổi tên lớp hoặc thay đổi bước, màu và giao diện bất cứ lúc nào từ menu chuột phải của hình.",
+        "pins": {
+          "figure": "Hình: các lớp xếp chồng trong một nhóm, với chú thích dạng chữ và mũi tên.",
+          "edit": "Mở lại cùng hộp thoại đó để thay đổi các lớp."
+        }
+      },
+      "graph": {
+        "title": "Hoặc tạo đồ thị từ dữ liệu của hình",
+        "text": "Chọn Tạo đồ thị từ dữ liệu, và dữ liệu của các lớp sẽ vào một tập dữ liệu liên kết với bài trình bày, được vẽ bằng một đồ thị Parallax theo phong cách của bộ trang chiếu. Bạn có thể chỉ vào đồ thị, đổi kiểu và thay đổi nó như bất kỳ đồ thị nào khác.",
+        "pins": {
+          "mode": "Một đồ thị động thay cho hình vẽ của matplotlib.",
+          "fidelity": "Chính xác: điểm và cột đúng vị trí trong tệp. Như đã vẽ: đường đi qua các điểm như matplotlib đã vẽ.",
+          "dataset": "Nơi dữ liệu được lưu: một tập dữ liệu đặt tên theo tệp."
+        }
+      },
+      "graph-slide": {
+        "title": "Đồ thị theo phong cách của bộ trang chiếu",
+        "text": "Đồ thị dùng phông chữ của bộ trang chiếu và màu của hình, và các lớp vẫn xuất hiện từng bước một. Chỉnh sửa đồ thị… thay đổi mọi thứ khác, và khi trình chiếu, bạn có thể kéo, thu phóng và di chuột lên một đường cong để đọc giá trị.",
+        "pins": {
+          "graph": "Một đồ thị Parallax từ dữ liệu của hình."
+        }
+      }
+    },
+    "docs": ["Nhập hình matplotlib","Tác tử AI (import_plot)"]
+  },
+  "translations": {
+    "title": "Dịch một bài trình bày",
+    "summary": "Thêm một ngôn ngữ cho bài trình bày, dịch toàn bộ văn bản cùng lúc bằng DeepL, Google, trình duyệt của bạn hoặc một cuộc trò chuyện AI, duyệt các bản nháp và trình chiếu bằng một trong hai ngôn ngữ.",
+    "uses": ["Bản dịch","Bảng duyệt","Dịch máy","Ngôn ngữ chỉnh sửa"],
+    "steps": {
+      "language": {
+        "title": "Cho biết trang chiếu được viết bằng ngôn ngữ nào",
+        "text": "Mở Cài đặt, bên cạnh Plugin, và chọn ngôn ngữ dùng để viết trang chiếu trong mục Ngôn ngữ của nội dung. Các bản dịch bắt đầu từ ngôn ngữ này. Bài trình bày mới đã sẵn có ngôn ngữ mà Parallax đang hiển thị.",
+        "pins": {
+          "content": "Ngôn ngữ dùng để viết trang chiếu: ở đây là tiếng Anh.",
+          "help": "Thông tin này cũng cho trình đọc màn hình, công cụ tìm kiếm và chức năng ngắt từ biết trang chiếu được viết bằng ngôn ngữ nào.",
+          "none": "Các ngôn ngữ mà bài trình bày được dịch sang: chưa có."
+        }
+      },
+      "add": {
+        "title": "Thêm một ngôn ngữ",
+        "text": "Chọn một ngôn ngữ trong mục Thêm ngôn ngữ. Ngôn ngữ đó được thêm vào danh sách kèm số lượng văn bản, ban đầu đều còn thiếu. Trang chiếu, hình ảnh và đồ thị được dùng chung giữa các ngôn ngữ: mỗi bản dịch chỉ giữ chữ của riêng nó, và kích thước ô riêng khi chữ cần thêm chỗ.",
+        "pins": {
+          "language": "Tiếng Tây Ban Nha, bản dịch mới.",
+          "counts": "Số văn bản đã duyệt, là bản nháp, đã lỗi thời hoặc còn thiếu.",
+          "review": "Mở bảng duyệt cho tiếng Tây Ban Nha (bước tiếp theo).",
+          "swap": "Đặt tiếng Tây Ban Nha làm ngôn ngữ gốc của trang chiếu, giữ tiếng Anh làm bản dịch.",
+          "more": "Thêm ngôn ngữ khác. Với gói Free trên trang web lưu trữ trực tuyến, mỗi bài trình bày có một bản dịch; Pro và Team có bao nhiêu tùy thích."
+        }
+      },
+      "review": {
+        "title": "Mở bảng duyệt",
+        "text": "Bảng duyệt liệt kê mọi văn bản trong bài trình bày theo thứ tự trang chiếu: tiêu đề, hộp văn bản, ghi chú của người trình bày và tiêu đề của bài trình bày. Bảng mở ở cạnh trình soạn thảo, nên trang chiếu vẫn nằm trong tầm nhìn. Nhấp vào một hàng để hiện trang chiếu của hàng đó.",
+        "pins": {
+          "filters": "Chỉ hiện các văn bản còn thiếu, bản nháp, lỗi thời hoặc đã duyệt, hoặc văn bản của một trang chiếu.",
+          "source": "Văn bản tiếng Anh.",
+          "box": "Gõ bản tiếng Tây Ban Nha ở đây. Văn bản được lưu khi bạn rời ô, và được tính là đã duyệt.",
+          "status": "Còn thiếu: chưa được dịch. Người xem sẽ thấy văn bản tiếng Anh thay vào đó."
+        }
+      },
+      "machine": {
+        "title": "Dịch tất cả cùng lúc",
+        "text": "Các nút ở trên cùng dịch mọi văn bản còn thiếu và lỗi thời trong một lần, và lưu kết quả thành bản nháp để bạn đọc. Công thức toán, trích dẫn và mã trong hộp văn bản được giữ nguyên.",
+        "pins": {
+          "browser": "Trình dịch tích hợp của Chrome, ngay trên máy tính của bạn: không có gì được gửi đi.",
+          "deepl": "DeepL hoặc Google Dịch, với khóa từ tài khoản riêng của bạn tại dịch vụ đó. Cả hai đều có hạn mức miễn phí.",
+          "chat": "Bất kỳ cuộc trò chuyện AI nào: sao chép văn bản kèm hướng dẫn, dán vào, rồi dán câu trả lời trở lại.",
+          "keys": "Nơi bạn thêm khóa DeepL hoặc Google, được lưu mã hóa trên máy chủ."
+        }
+      },
+      "drafts": {
+        "title": "Đọc các bản nháp",
+        "text": "Mỗi bản dịch máy đều đến dưới dạng bản nháp. Đọc từng bản, sửa trong ô nếu cần, và xác nhận. Văn bản đã sửa được tính là đã duyệt ngay.",
+        "pins": {
+          "done": "Số văn bản đã được dịch, và những văn bản bị bỏ qua.",
+          "draft": "Bản nháp: dịch máy, chưa duyệt. Xác nhận sẽ đánh dấu là đã duyệt.",
+          "fix": "Sửa câu chữ ở đây nếu bản nháp dịch sai.",
+          "all": "Đánh dấu tất cả bản nháp là đã duyệt cùng lúc."
+        },
+        "tip": "Biểu đồ, sơ đồ và ký hiệu âm nhạc được viết bằng những ngôn ngữ nhỏ riêng mà trình dịch sẽ làm hỏng, nên chúng được bỏ qua. Hãy dịch chúng trong bảng bằng tay, hoặc với một cuộc trò chuyện AI."
+      },
+      "edit": {
+        "title": "Chỉnh sửa trang chiếu bằng tiếng Tây Ban Nha",
+        "text": "Chọn tiếng Tây Ban Nha trên nút chuyển Ngôn ngữ chỉnh sửa để xem trang chiếu như người đọc tiếng Tây Ban Nha sẽ thấy. Thay đổi câu chữ, và nới rộng ô nếu câu dài hơn cần chỗ: tiếng Tây Ban Nha giữ kích thước riêng, và trang chiếu tiếng Anh không bị xê dịch. Việc thêm trang chiếu hoặc thay hình ảnh được thực hiện bằng tiếng Anh.",
+        "pins": {
+          "switch": "Nút chuyển Ngôn ngữ chỉnh sửa: tiếng Anh, hoặc một trong các bản dịch.",
+          "banner": "Ngôn ngữ bạn đang chỉnh sửa, kèm cách quay lại tiếng Anh.",
+          "slide": "Trang chiếu, bằng tiếng Tây Ban Nha.",
+          "status": "Trạng thái của văn bản đang chọn, kèm Xác nhận cho bản nháp."
+        },
+        "tip": "Khi sau này bạn thay đổi văn bản tiếng Anh, các bản dịch của nó được đánh dấu là lỗi thời, không bị xóa. Người xem vẫn thấy bản tiếng Tây Ban Nha cũ cho đến khi bạn cập nhật, và lần chạy trình dịch tiếp theo chỉ dịch lại những văn bản đó."
+      },
+      "present": {
+        "title": "Trình chiếu và chia sẻ bằng ngôn ngữ bất kỳ",
+        "text": "Trình chiếu, liên kết chia sẻ và bản xuất đều có thể chọn ngôn ngữ. Người xem chọn ngôn ngữ của mình từ menu bên cạnh Toàn màn hình và vẫn ở nguyên trang chiếu hiện tại. Liên kết chia sẻ sẽ mở bằng ngôn ngữ của người xem nếu bài trình bày có ngôn ngữ đó; Chia sẻ › Mở bằng đặt một ngôn ngữ chung cho mọi người.",
+        "pins": {
+          "menu": "Menu ngôn ngữ, bên cạnh Toàn màn hình.",
+          "languages": "Các ngôn ngữ của bài trình bày. Ngôn ngữ chỉ có bản nháp được đánh dấu Dịch máy."
+        }
+      }
+    },
+    "docs": ["Dịch bài trình bày"]
+  }
+}

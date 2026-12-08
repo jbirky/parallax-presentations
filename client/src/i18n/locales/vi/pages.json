@@ -1,0 +1,91 @@
+{
+  "_review": ["*"],
+  "askNewLink": "Hãy nhờ người đã gửi liên kết này gửi cho bạn một liên kết mới.",
+  "toPresentations": "Đến các bài trình bày của bạn",
+  "openingInvitation": "Đang mở lời mời…",
+  "notNow": "Để sau",
+  "teamJoin": {
+    "already": {
+      "owner": "Bạn đã ở trong {team} với vai trò chủ sở hữu.",
+      "admin": "Bạn đã ở trong {team} với vai trò quản trị viên.",
+      "member": "Bạn đã ở trong {team} với vai trò thành viên.",
+      "viewer": "Bạn đã ở trong {team} với vai trò người xem."
+    },
+    "openTeam": "Mở nhóm",
+    "invitedBy": {
+      "owner": "{name} đã mời bạn tham gia {team} với vai trò chủ sở hữu",
+      "admin": "{name} đã mời bạn tham gia {team} với vai trò quản trị viên",
+      "member": "{name} đã mời bạn tham gia {team} với vai trò thành viên",
+      "viewer": "{name} đã mời bạn tham gia {team} với vai trò người xem"
+    },
+    "invited": {
+      "owner": "Bạn được mời tham gia {team} với vai trò chủ sở hữu",
+      "admin": "Bạn được mời tham gia {team} với vai trò quản trị viên",
+      "member": "Bạn được mời tham gia {team} với vai trò thành viên",
+      "viewer": "Bạn được mời tham gia {team} với vai trò người xem"
+    },
+    "seatsFull": "Tất cả các suất trong {team} đã được dùng hết. Hãy nhờ chủ sở hữu nhóm thêm một suất, rồi mở lại liên kết này.",
+    "roleNotes": {
+      "admin": "Với vai trò quản trị viên, bạn có thể mời người khác và thay đổi vai trò của họ.",
+      "member": "Bạn sẽ chiếm một suất của nhóm.",
+      "viewer": "Người xem không chiếm suất của nhóm."
+    },
+    "joining": "Đang tham gia…",
+    "join": "Tham gia nhóm"
+  },
+  "invite": {
+    "alreadyEdit": "Bạn đã có thể chỉnh sửa “{title}”",
+    "invitedEdit": "{name} đã mời bạn chỉnh sửa “{title}”",
+    "untitled": "Không có tiêu đề",
+    "canChange": "Bạn sẽ có thể thay đổi và tải tệp lên bài trình bày này, và nó sẽ hiển thị trên bảng điều khiển của bạn trong mục Được chia sẻ với bạn.",
+    "welcomeMonth": "Chào mừng bạn đến với Parallax: chấp nhận lời mời để nhận miễn phí một tháng Pro.",
+    "welcomeDays": "Chào mừng bạn đến với Parallax: chấp nhận lời mời để nhận miễn phí {count} ngày Pro.",
+    "opening": "Đang mở…",
+    "open": "Mở bài trình bày",
+    "accept": "Chấp nhận và mở"
+  },
+  "consent": {
+    "notHere": "Trang này sẽ mở khi một ứng dụng AI yêu cầu đăng nhập vào Parallax.",
+    "anApp": "Một ứng dụng AI",
+    "wants": "{name} muốn sử dụng tài khoản Parallax của bạn",
+    "from": "Từ <b>{host}</b>",
+    "unverifiedHost": "Parallax không thể xác nhận ai đã tạo ứng dụng này: nó sẽ đưa bạn quay lại <b>{host}</b>. Chỉ cho phép nếu chính bạn vừa kết nối ứng dụng này.",
+    "unverified": "Parallax không thể xác nhận ai đã tạo ứng dụng này. Chỉ cho phép nếu chính bạn vừa kết nối ứng dụng này.",
+    "signedInAs": "Đã đăng nhập với tên <b>{who}</b>",
+    "ableTo": "Ứng dụng sẽ có thể:",
+    "presentations": "Liệt kê các bài trình bày của bạn, tạo bài mới và thay đổi những bài bạn có quyền chỉnh sửa, giống như bạn",
+    "scopes": {
+      "profile": "Xem tên và ảnh của bạn",
+      "email": "Xem địa chỉ email của bạn",
+      "offline_access": "Duy trì kết nối cho đến khi bạn tắt nó trong mục Quyền truy cập AI"
+    },
+    "undo": "Một phiên bản được lưu trước mỗi phiên làm việc, nên bạn có thể hoàn tác các thay đổi từ mục Lịch sử. Bạn có thể tắt quyền này bất cứ lúc nào trong Parallax, ở mục Quyền truy cập AI.",
+    "goingBack": "Đang quay lại…",
+    "deny": "Từ chối",
+    "allowing": "Đang cho phép…",
+    "allow": "Cho phép"
+  },
+  "templateUse": {
+    "gone": "Mẫu đó không còn khả dụng nữa.",
+    "loadFailed": "Không thể tải các mẫu. Vui lòng thử lại sau giây lát.",
+    "seeTemplates": "Xem các mẫu",
+    "opening": "Đang mở mẫu…",
+    "title": "Bắt đầu một bài trình bày từ “{title}”",
+    "copyNote": "Một bản sao sẽ được thêm vào các bài trình bày của bạn để bạn tùy ý thay đổi. Mẫu gốc vẫn giữ nguyên.",
+    "making": "Đang tạo bản sao của bạn…",
+    "make": "Tạo bản sao của tôi"
+  },
+  "guest": {
+    "loading": "Đang tải…",
+    "unavailable": "Chế độ khách hiện không khả dụng. Hãy đăng nhập để sử dụng trình chỉnh sửa.",
+    "signIn": "Đăng nhập",
+    "ended": "Phiên khách này đã kết thúc, bài trình bày và các tệp tải lên của phiên đã bị xóa.",
+    "startNew": "Bắt đầu phiên khách mới",
+    "tryAgain": "Thử lại",
+    "verifyFailed": "Xác minh không thành công. Vui lòng tải lại trang và thử lại.",
+    "title": "Dùng thử trình chỉnh sửa với tư cách khách",
+    "intro": "Không cần tài khoản. Bài trình bày và các tệp tải lên của bạn sẽ bị xóa khi bạn đóng thẻ này, hoặc sau {hours} giờ không hoạt động. Để giữ lại kết quả làm việc, hãy dùng {path} trước khi rời đi.",
+    "opening": "Đang mở…",
+    "open": "Mở trình chỉnh sửa"
+  }
+}

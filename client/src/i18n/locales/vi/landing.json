@@ -1,0 +1,1057 @@
+{
+  "_review": [
+    "*"
+  ],
+  "nav": {
+    "main": "Chính",
+    "sections": "Các phần",
+    "templates": "Mẫu",
+    "plugins": "Plugin",
+    "tutorials": "Hướng dẫn",
+    "install": "Cài đặt",
+    "docs": "Tài liệu",
+    "support": "Hỗ trợ",
+    "signIn": "Đăng nhập",
+    "toDark": "Chuyển sang giao diện tối",
+    "toLight": "Chuyển sang giao diện sáng"
+  },
+  "sectionLinks": {
+    "features": "Tính năng",
+    "examples": "Ví dụ",
+    "compare": "So sánh với các công cụ khác",
+    "workflow": "Cách hoạt động",
+    "ai": "Tác tử AI",
+    "start": "Đăng ký, tự lưu trữ hoặc tải về"
+  },
+  "hero": {
+    "eyebrow": "Trang chiếu cho báo cáo nghiên cứu, bài giảng và ý tưởng kỹ thuật",
+    "title": "Tạo trang chiếu tương tác về",
+    "words": [
+      "thống kê Bayes",
+      "cơ học lượng tử",
+      "điều hòa gen",
+      "động lực học phi tuyến",
+      "hạ gradient",
+      "biến đổi Fourier",
+      "gấp cuộn protein",
+      "thiết kế phần mềm",
+      "cơ sinh học người",
+      "kiến tạo mảng",
+      "tổng hợp hữu cơ",
+      "tiến hóa sao",
+      "thử nghiệm lâm sàng",
+      "phân tích dữ liệu"
+    ],
+    "end": ".",
+    "posterAlt": "Trang chiếu đầu tiên của một bản trình chiếu Parallax trực tiếp",
+    "openLive": "Mở bản trình chiếu trực tiếp",
+    "liveDeck": "Một bản trình chiếu Parallax trực tiếp",
+    "hint": "Bản trình chiếu trực tiếp: kéo thanh trượt, rồi nhấp và nhấn →"
+  },
+  "tryNoAccount": "Dùng thử, không cần tài khoản",
+  "getStarted": "Bắt đầu miễn phí",
+  "features": {
+    "label": "Điểm khác biệt",
+    "title": "Trang chiếu vận hành như chính nghiên cứu của bạn",
+    "intro": "Dữ liệu, tài liệu tham khảo và mã của bạn là một phần của bài trình bày, chứ không phải được dán vào. Tất cả những điều này đều đã có trong Parallax ngay hôm nay."
+  },
+  "examples": {
+    "title": "Ví dụ",
+    "intro": "Mỗi ví dụ là một bản trình chiếu Parallax thật. Hãy mở ra, duyệt qua bằng các phím mũi tên và kéo bất cứ thứ gì có thể di chuyển.",
+    "filter": "Hiển thị ví dụ thuộc",
+    "openLive": "Mở trực tiếp",
+    "cardLabel": "{title}, {field}: mở bản trình chiếu trực tiếp",
+    "pages": "Các trang ví dụ",
+    "previous": "Ví dụ trước",
+    "next": "Ví dụ tiếp theo",
+    "page": "Trang ví dụ {n}"
+  },
+  "viewer": {
+    "previous": "Ví dụ trước",
+    "next": "Ví dụ tiếp theo",
+    "deckTitle": "{title}, một bản trình chiếu Parallax trực tiếp",
+    "madeWith": "Được tạo bằng",
+    "keys": "Nhấp vào trang chiếu, rồi nhấn <k1>→</k1> để đi tiếp và <k2>←</k2> để quay lại.",
+    "ownPage": "Trang riêng của ví dụ này, để chia sẻ",
+    "openEditor": "Mở trong trình soạn thảo",
+    "noAccount": "Mở một bản sao bạn có thể chỉnh sửa, không cần tài khoản. Bản sao tồn tại cho đến khi bạn đóng thẻ.",
+    "signIn": "Đăng nhập để tạo bản của riêng bạn"
+  },
+  "templates": {
+    "title": "Mẫu",
+    "intro": "Các bản trình chiếu dựng sẵn để bắt đầu. Khi dùng một mẫu, một bản sao sẽ mở trong tài khoản của bạn để bạn tùy ý chỉnh sửa.",
+    "none": "Chưa có mẫu nào. Trong lúc chờ đợi, các ví dụ cho thấy Parallax có thể làm được gì.",
+    "loading": "Đang tải các mẫu…",
+    "filter": "Hiển thị mẫu cho",
+    "preview": "Xem trước",
+    "cardLabel": "{title}: mở mẫu",
+    "cardField": ", {field}",
+    "cardTheme": ", với chủ đề {theme}"
+  },
+  "compare": {
+    "label": "So sánh",
+    "title": "Trình soạn thảo quen thuộc, công cụ chuyên sâu",
+    "intro": "Dễ dùng như PowerPoint, cùng những tính năng mà nhà nghiên cứu và lập trình viên thường phải tự viết mã.",
+    "tools": [
+      "Parallax",
+      "PowerPoint",
+      "Google Slides",
+      "Keynote",
+      "Canva",
+      "Gamma",
+      "Beautiful.ai",
+      "Prezi",
+      "Pitch",
+      "Slides.com",
+      "LaTeX Beamer",
+      "reveal.js"
+    ],
+    "formatsIntro": "Chuyển từ phần mềm khác sang? Parallax có thể nhập và xuất nhiều định dạng:",
+    "imports": "Nhập",
+    "exports": "Xuất",
+    "importList": [
+      "PowerPoint (.pptx)",
+      "LaTeX Beamer (.tex)",
+      "Trang PDF",
+      "Hình matplotlib (SVG, PDF)",
+      "BibTeX (.bib)",
+      "Dữ liệu (CSV, TSV, JSON)"
+    ],
+    "exportList": [
+      "PDF",
+      "PowerPoint (.pptx)",
+      "HTML",
+      "HTML ngoại tuyến",
+      "GitHub Pages"
+    ],
+    "rows": {
+      "visual": {
+        "name": "Trình soạn thảo trực quan",
+        "more": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Trên các thẻ được dàn trang tự động",
+          "Trang chiếu thông minh tự dàn trang",
+          "Trên khung vẽ thu phóng",
+          "",
+          "Trình soạn thảo trực quan dựa trên reveal.js",
+          "Bạn viết mã nguồn",
+          "Bạn viết mã nguồn"
+        ]
+      },
+      "collab": {
+        "name": "Cộng tác chỉnh sửa",
+        "more": [
+          "Trực tiếp",
+          "Trực tiếp",
+          "Trực tiếp",
+          "Trực tiếp, qua iCloud",
+          "Trực tiếp",
+          "Trực tiếp",
+          "Không gian làm việc nhóm dùng chung",
+          "Trực tiếp",
+          "Trực tiếp",
+          "Gói nhóm cho phép chia sẻ bản trình chiếu để chỉnh sửa",
+          "Qua Overleaf",
+          ""
+        ]
+      },
+      "translate": {
+        "name": "Hỗ trợ dịch đa ngôn ngữ",
+        "more": [
+          "Một bài trình bày bằng nhiều ngôn ngữ; người xem tự chọn ngôn ngữ của mình",
+          "Dịch văn bản được chọn",
+          "Không có sẵn",
+          "Dịch văn bản được chọn, trên macOS gần đây",
+          "Dịch một thiết kế, mỗi lần một ngôn ngữ",
+          "Dịch bằng AI, mỗi lần một ngôn ngữ",
+          "",
+          "",
+          "",
+          "",
+          "Mỗi ngôn ngữ một tệp nguồn, duy trì thủ công",
+          "Không có sẵn"
+        ]
+      },
+      "ai": {
+        "name": "Cộng tác với AI",
+        "more": [
+          "Claude, ChatGPT và các ứng dụng MCP khác cùng bạn tạo và chỉnh sửa trang chiếu, trực tiếp",
+          "Copilot",
+          "Gemini",
+          "Công cụ viết Apple Intelligence, không tạo bản trình chiếu",
+          "Canva AI và Magic Studio, trong ứng dụng",
+          "Viết và thiết kế lại bản trình chiếu từ một câu lệnh",
+          "DesignerBot soạn bản nháp trình chiếu từ một câu lệnh",
+          "Prezi AI soạn bản nháp bài trình bày từ một câu lệnh",
+          "Tạo bản trình chiếu từ một câu lệnh",
+          "Không có tính năng AI",
+          "AI có thể viết mã nguồn LaTeX",
+          "AI có thể viết mã"
+        ]
+      },
+      "byo": {
+        "name": "Dùng mô hình AI của riêng bạn",
+        "more": [
+          "Bất kỳ ứng dụng MCP nào: Claude, ChatGPT hoặc tác tử của riêng bạn",
+          "Chỉ Copilot",
+          "Chỉ Gemini",
+          "Chỉ mô hình của Apple",
+          "Chỉ AI riêng của Canva",
+          "Chỉ AI riêng của Gamma",
+          "Chỉ AI riêng của Beautiful.ai",
+          "Chỉ AI riêng của Prezi",
+          "Chỉ AI riêng của Pitch",
+          "",
+          "Bất kỳ AI nào cũng có thể viết mã nguồn LaTeX",
+          "Bất kỳ AI nào cũng có thể viết mã"
+        ]
+      },
+      "latex": {
+        "name": "Toán học LaTeX",
+        "more": [
+          "",
+          "Trong trình soạn phương trình, có nhận LaTeX",
+          "Qua tiện ích bổ sung",
+          "Phương trình LaTeX và MathML có sẵn",
+          "Qua ứng dụng bổ sung",
+          "Trong khối toán KaTeX",
+          "",
+          "",
+          "",
+          "Khối toán có sẵn",
+          "",
+          "Với plugin toán học"
+        ]
+      },
+      "data": {
+        "name": "Biểu đồ từ dữ liệu trực tiếp",
+        "more": [
+          "Theo lịch",
+          "Từ sổ làm việc Excel được liên kết",
+          "Từ Google Sheets được liên kết, làm mới thủ công",
+          "Nhập trực tiếp vào biểu đồ",
+          "Từ Google Sheets, nhập thủ công",
+          "Từ Google Sheets, đồng bộ thủ công",
+          "Nhập từ bảng tính",
+          "Qua biểu đồ Infogram",
+          "Đồng bộ từ Google Sheets và các nguồn kết nối khác",
+          "Gõ hoặc dán vào",
+          "Cố định khi biên dịch",
+          "Nếu bạn tự viết mã"
+        ]
+      },
+      "cite": {
+        "name": "Trích dẫn từ BibTeX",
+        "more": [
+          "Từ BibTeX hoặc Zotero",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Không có sẵn"
+        ]
+      },
+      "interactive": {
+        "name": "Đồ thị và sơ đồ tương tác",
+        "more": [
+          "Có sẵn",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Nếu bạn tự viết mã, ở chế độ nhà phát triển",
+          "",
+          "Nếu bạn tự viết mã"
+        ]
+      },
+      "plugins": {
+        "name": "Plugin tùy chỉnh",
+        "more": [
+          "Plugin cộng đồng bổ sung loại phần tử, từ GitHub",
+          "Phần bổ trợ Office",
+          "Tiện ích bổ sung Workspace và Apps Script",
+          "",
+          "Ứng dụng xây dựng bằng Canva Apps SDK",
+          "",
+          "",
+          "",
+          "Có tích hợp, nhưng không có API plugin",
+          "CSS và JavaScript tùy chỉnh ở chế độ nhà phát triển, không phải plugin",
+          "Gói LaTeX",
+          "API plugin riêng"
+        ]
+      },
+      "embed": {
+        "name": "Nhúng HTML hoặc JavaScript",
+        "more": [
+          "",
+          "",
+          "",
+          "",
+          "Nhúng từ các trang được hỗ trợ, không phải mã của bạn",
+          "Nhúng trang web, không phải mã của bạn",
+          "Nhúng từ các trang được hỗ trợ",
+          "Nhúng từ các trang được hỗ trợ",
+          "Nhúng từ các trang được hỗ trợ",
+          "Iframe, và HTML của riêng bạn ở chế độ nhà phát triển",
+          "",
+          ""
+        ]
+      },
+      "platforms": {
+        "name": "Chạy trên Mac, Windows và Linux",
+        "more": [
+          "Trên trình duyệt, và ứng dụng máy tính cho cả ba",
+          "Ứng dụng cho Mac và Windows; Linux chỉ trên web",
+          "Trên trình duyệt, mọi hệ điều hành",
+          "Mac, iPad và iPhone; nơi khác chỉ qua iCloud trên web",
+          "Trên trình duyệt; ứng dụng máy tính cho Mac và Windows",
+          "Trên trình duyệt",
+          "Trên trình duyệt",
+          "Trên trình duyệt; ứng dụng máy tính cho Mac và Windows",
+          "Trên trình duyệt; ứng dụng máy tính cho Mac và Windows",
+          "Trên trình duyệt",
+          "Mọi bản cài đặt TeX",
+          "Mọi trình duyệt"
+        ]
+      },
+      "offline": {
+        "name": "Hoạt động ngoại tuyến",
+        "more": [
+          "Ứng dụng máy tính lưu một bản sao các bài trình bày để trình chiếu và chỉnh sửa ngoại tuyến, rồi đồng bộ thay đổi khi bạn có mạng trở lại; xuất HTML ngoại tuyến",
+          "Các ứng dụng máy tính",
+          "Trong Chrome, khi bật chế độ ngoại tuyến",
+          "",
+          "Hạn chế: các thiết kế đã mở trước khi ngoại tuyến",
+          "Xuất sang PDF hoặc PowerPoint để trình chiếu",
+          "Xuất sang PDF hoặc PowerPoint để trình chiếu",
+          "Trình chiếu từ ứng dụng máy tính",
+          "Hạn chế, trong ứng dụng máy tính",
+          "Xuất sang HTML ngoại tuyến để trình chiếu",
+          "",
+          ""
+        ]
+      },
+      "git": {
+        "name": "Lịch sử Git",
+        "more": [
+          "Tích hợp GitHub đầy đủ, theo dõi và xuất bản",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Git, thủ công",
+          "Git, thủ công"
+        ]
+      },
+      "open": {
+        "name": "Mã nguồn mở, chạy trên máy chủ của bạn",
+        "more": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Xây dựng trên reveal.js mã nguồn mở; dịch vụ lưu trữ thì không",
+          "",
+          ""
+        ]
+      }
+    },
+    "tally": "Có, + một phần",
+    "hint": "Di chuột lên hoặc chạm vào một ô để xem câu trả lời đầy đủ.",
+    "groups": {
+      "editing": "Chỉnh sửa",
+      "ai": "AI",
+      "research": "Nội dung nghiên cứu",
+      "extending": "Mở rộng",
+      "ownership": "Quyền sở hữu và truy cập"
+    }
+  },
+  "workflow": {
+    "label": "Cách hoạt động",
+    "title": "Từ dàn ý đến bài trình bày",
+    "more": "Từng bước trong trình soạn thảo thật, trong phần hướng dẫn"
+  },
+  "ai": {
+    "label": "Với AI",
+    "title": "Xây dựng bài trình bày cùng tác tử AI",
+    "intro": "Kết nối Claude, ChatGPT hoặc bất kỳ ứng dụng MCP nào với Parallax. Tác tử cùng bạn lập dàn ý bài trình bày, tạo trang chiếu trong khi bạn theo dõi trong trình soạn thảo, và kiểm tra từng trang. Tác tử chạy trong ứng dụng AI của bạn; Parallax cung cấp công cụ và lưu một phiên bản trước để bạn có thể hoàn tác.",
+    "copyAddress": "địa chỉ",
+    "mcp": {
+      "name": "Máy chủ MCP của tài khoản bạn",
+      "note": "Thêm làm trình kết nối và đăng nhập bằng tài khoản Parallax. Với script, hãy tạo mã truy cập AI từ menu ảnh đại diện và gửi kèm dưới dạng header.",
+      "link": "Truy cập AI"
+    },
+    "link": {
+      "name": "Một bài trình bày, trong một cuộc trò chuyện",
+      "note": "Chia sẻ › Liên kết cộng tác viên AI… cho phép ứng dụng trò chuyện làm việc cùng bạn trên một bài trình bày, không cần mã truy cập.",
+      "link": "Liên kết cộng tác viên AI"
+    },
+    "pluginLabel": "Plugin",
+    "pluginNote": "Cài đặt gói plugin với các kỹ năng tùy chỉnh để xây dựng bài trình bày Parallax.",
+    "installPlugin": "Cài đặt plugin",
+    "tutorial": "Đọc hướng dẫn"
+  },
+  "plugin": {
+    "name": "Plugin Parallax",
+    "note": "Dành cho claude.ai, Cowork và Claude Code. Đăng nhập bằng tài khoản Parallax, và Claude sẽ biết cách xây dựng một bài thuyết trình: trước tiên là dàn ý có phân bổ số phút, một bài nói từ bài báo arXiv cùng các hình của nó, hay đánh giá toàn bộ bộ slide.",
+    "link": "Plugin trên GitHub",
+    "copyCommands": "các lệnh"
+  },
+  "copyLabel": "Sao chép {what}",
+  "install": {
+    "label": "Ứng dụng máy tính",
+    "title": "Cài đặt Parallax trên",
+    "titleWords": "máy tính của bạn",
+    "intro": "Cài đặt ứng dụng độc lập trên macOS, Windows hoặc Linux. Miễn phí và mã nguồn mở, không cần tài khoản, để chỉnh sửa ngoại tuyến.",
+    "pluginLabel": "Tác tử AI",
+    "pluginTitle": "Thêm Parallax vào",
+    "pluginIntro": "Plugin Parallax cung cấp cho Claude các công cụ để tạo và kiểm tra slide của bạn. Các ứng dụng AI khác kết nối theo cách khác: xem <link>Tác tử AI</link>."
+  },
+  "plans": {
+    "title": "Đăng ký, tự lưu trữ hoặc tải xuống",
+    "intro": "Đăng ký tài khoản trên máy chủ của chúng tôi, hoặc tự lưu trữ miễn phí trên máy chủ của riêng bạn. Dành cho thuyết trình trực tuyến và cộng tác chỉnh sửa.",
+    "free": {
+      "name": "Free",
+      "cta": "Bắt đầu miễn phí",
+      "items": [
+        "5 bài thuyết trình",
+        "250 MB dung lượng lưu trữ",
+        "1 bộ dữ liệu trực tiếp",
+        "1 cộng tác viên mỗi bộ slide",
+        "1 bản dịch mỗi bộ slide"
+      ],
+      "details": [
+        "Giữ tối đa 5 bài thuyết trình cùng lúc. Xóa một bài để có chỗ cho bài khác, hoặc nâng cấp để có số bài thuyết trình không giới hạn.",
+        "Dành cho hình ảnh, video, tệp dữ liệu và phông chữ bạn tải lên, trên tất cả các bài thuyết trình của bạn.",
+        "Bộ dữ liệu lấy từ URL hoặc API, được làm mới hằng ngày.",
+        "Mời một người khác cùng chỉnh sửa mỗi bài thuyết trình với bạn, cùng một lúc. Bất kỳ ai bạn chia sẻ liên kết đều có thể xem.",
+        "Dịch mỗi bài thuyết trình sang một ngôn ngữ khác, thủ công hoặc bằng trình duyệt, DeepL, Google hay AI. Người xem chọn ngôn ngữ từ menu."
+      ]
+    },
+    "pro": {
+      "name": "Pro",
+      "student": "Sinh viên và nhà giáo dục: <b>{price}</b>/tháng",
+      "items": [
+        "Bài thuyết trình không giới hạn",
+        "10 GB dung lượng lưu trữ",
+        "25 bộ dữ liệu trực tiếp",
+        "Cộng tác viên không giới hạn",
+        "Bản dịch không giới hạn"
+      ],
+      "details": [
+        "Tạo và chỉnh sửa bao nhiêu bài thuyết trình tùy thích. Không bài nào bị chuyển sang chỉ đọc.",
+        "Dành cho hình ảnh, video, tệp dữ liệu và phông chữ bạn tải lên, trên tất cả các bài thuyết trình của bạn.",
+        "Tối đa 25 bộ dữ liệu lấy từ URL hoặc truy vấn API, mỗi bộ có thể được làm mới thường xuyên đến mỗi giờ một lần.",
+        "Mời bao nhiêu người tùy thích cùng chỉnh sửa mỗi bài thuyết trình với bạn, cùng một lúc.",
+        "Dịch mỗi bài thuyết trình sang bao nhiêu ngôn ngữ tùy thích, mỗi ngôn ngữ có câu chữ và kích thước khung riêng."
+      ]
+    },
+    "team": {
+      "name": "Team",
+      "items": [
+        "Bài thuyết trình không giới hạn",
+        "Thư mục chung và vai trò",
+        "25 GB mỗi chỗ, dùng chung",
+        "100 bộ dữ liệu trực tiếp, dùng chung",
+        "Cộng tác viên không giới hạn",
+        "Bản dịch không giới hạn",
+        "Chủ đề, phông chữ, dữ liệu và mẫu của nhóm"
+      ],
+      "details": [
+        "Mỗi thành viên tạo và chỉnh sửa bao nhiêu bài thuyết trình tùy thích.",
+        "Bài thuyết trình của nhóm nằm trong các thư mục chung. Mỗi thành viên là chủ sở hữu, quản trị viên, thành viên hoặc người xem, quyết định những gì họ có thể thay đổi.",
+        "Dung lượng lưu trữ tăng theo từng chỗ và được cả nhóm dùng chung: 3 chỗ cho 75 GB.",
+        "Tối đa 100 bộ dữ liệu trực tiếp cho cả nhóm, được làm mới thường xuyên đến mỗi giờ một lần, dùng được trong mọi bài thuyết trình của nhóm.",
+        "Mời người ngoài nhóm cùng chỉnh sửa bài thuyết trình với bạn, bao nhiêu người tùy thích.",
+        "Dịch mỗi bài thuyết trình sang bao nhiêu ngôn ngữ tùy thích, mỗi ngôn ngữ có câu chữ và kích thước khung riêng.",
+        "Thư viện dùng chung: chủ đề, phông chữ, bộ dữ liệu hoặc mẫu được lưu một lần là sẵn sàng trong bài thuyết trình của mọi thành viên."
+      ]
+    },
+    "institution": {
+      "name": "Tổ chức",
+      "price": "Tùy chỉnh",
+      "cta": "Liên hệ với chúng tôi",
+      "mailSubject": "Parallax cho tổ chức",
+      "items": [
+        "Đăng nhập một lần, gắn tên miền",
+        "Nhật ký kiểm tra",
+        "Hóa đơn và đơn đặt hàng",
+        "Lưu trữ và dữ liệu tùy chỉnh",
+        "Thỏa thuận hỗ trợ"
+      ],
+      "details": [
+        "Thành viên đăng nhập bằng hệ thống đăng nhập của tổ chức bạn, và mọi người có tên miền email của bạn sẽ tự động tham gia tài khoản của tổ chức.",
+        "Bản ghi các lần đăng nhập, chia sẻ, thay đổi thành viên và gói, dành cho bộ phận CNTT và tuân thủ của bạn.",
+        "Thanh toán mỗi năm một lần qua hóa đơn, kèm đơn đặt hàng, thay vì thẻ.",
+        "Giới hạn lưu trữ và bộ dữ liệu trực tiếp được đặt theo nhu cầu của khoa hoặc trường bạn.",
+        "Thời gian phản hồi đã thỏa thuận và một người liên hệ cụ thể hỗ trợ thiết lập, làm quen và giải đáp thắc mắc."
+      ]
+    },
+    "tryWithout": "hoặc dùng thử không cần tài khoản",
+    "detailsLabel": "Chi tiết",
+    "billing": {
+      "label": "Chu kỳ thanh toán",
+      "monthly": "Thanh toán hằng tháng",
+      "yearly": "Thanh toán hằng năm"
+    },
+    "perMonth": "/tháng",
+    "perSeat": "/chỗ/tháng",
+    "selfHostLabel": "Tự lưu trữ · miễn phí và không giới hạn",
+    "selfHostNote": "Chạy trên máy chủ của bạn bằng Docker, không cần tài khoản và bộ slide nằm trên máy của riêng bạn.",
+    "selfHostGuide": "Hướng dẫn tự lưu trữ",
+    "desktopLabel": "Ứng dụng máy tính · miễn phí và mã nguồn mở",
+    "desktopNote": "Ứng dụng độc lập cho macOS, Windows và Linux, không cần tài khoản, để chỉnh sửa ngoại tuyến.",
+    "installApp": "Cài đặt ứng dụng",
+    "payingQuestions": "Câu hỏi về thanh toán"
+  },
+  "cta": {
+    "eyebrow": "Dùng thử",
+    "title": "Slide thay đổi",
+    "titleWords": "góc nhìn của bạn",
+    "intro": "Tạo bài thuyết trình tiếp theo của bạn bằng Parallax. Bắt đầu miễn phí, không cần thẻ."
+  },
+  "footer": {
+    "tagline": "Slide thay đổi góc nhìn của bạn.",
+    "beta": "Parallax đang trong giai đoạn beta, nên các tính năng có thể thay đổi. Hãy cho chúng tôi biết điều gì bị lỗi và bạn muốn gì tiếp theo.",
+    "product": "Sản phẩm",
+    "pricing": "Bảng giá",
+    "project": "Dự án",
+    "license": "Giấy phép, AGPL-3.0",
+    "privacy": "Quyền riêng tư",
+    "security": "Bảo mật",
+    "support": "Hỗ trợ",
+    "fine": "© 2026 Parallax Presentations LLC. Cấp phép theo AGPL-3.0."
+  },
+  "showcase": {
+    "data": {
+      "name": "Dữ liệu trực tiếp",
+      "short": "Biểu đồ tự làm mới từ nguồn",
+      "title": "Biểu đồ luôn bắt kịp kho dữ liệu",
+      "lede": "Liên kết bộ dữ liệu với một truy vấn TAP, một tệp CSV hoặc JSON trên web, hoặc một tệp tải lên. Parallax lấy dữ liệu theo lịch và lưu một phiên bản mỗi khi dữ liệu thay đổi. Mọi đồ thị vẽ từ dữ liệu đó đều được cập nhật, và slide cho biết dữ liệu mới đến mức nào.",
+      "codeName": "Bộ dữ liệu: exoplanets",
+      "facts": [
+        [
+          "Nguồn",
+          "NASA Exoplanet Archive"
+        ],
+        [
+          "Làm mới",
+          "Hằng ngày"
+        ],
+        [
+          "Hiển thị",
+          "Dữ liệu tính đến ngày bạn mở bản trình bày"
+        ]
+      ],
+      "deckTitle": "Ngoại hành tinh theo chu kỳ quỹ đạo và khối lượng, một bộ slide Parallax trực tiếp",
+      "caption": "Trực tiếp: ngày ở phía dưới là dữ liệu của hôm nay",
+      "links": [
+        "Bộ dữ liệu trực tiếp",
+        "Trang riêng của bộ slide này"
+      ]
+    },
+    "cite": {
+      "name": "Trích dẫn BibTeX",
+      "short": "Tự động tạo tài liệu tham khảo",
+      "title": "Trích dẫn từ tệp .bib của bạn. Số thứ tự tự lo liệu.",
+      "lede": "Nhập tệp .bib hoặc thư viện Zotero của bạn, rồi trích dẫn ngay trong trình chỉnh sửa. Parallax đánh số trích dẫn theo thứ tự bạn trình bày và tạo slide tài liệu tham khảo. Di chuyển một slide và số thứ tự sẽ thay đổi theo; nhập cùng một bài báo hai lần thì nó chỉ được liệt kê một lần.",
+      "codeKind": "Nhập BibTeX",
+      "deckTitle": "Trích dẫn được đánh số trên slide, một bộ slide Parallax trực tiếp",
+      "caption": "Trực tiếp: nhấp vào slide, rồi nhấn → để xem tài liệu tham khảo",
+      "links": [
+        "Trích dẫn và thư mục tài liệu",
+        "Mở trong trình chỉnh sửa"
+      ]
+    },
+    "figures": {
+      "name": "Hình nhiều lớp",
+      "short": "Đồ thị của bạn, từng lớp một",
+      "title": "Hình matplotlib của bạn, từng lớp một",
+      "lede": "Thả một hình bạn đã lưu từ matplotlib, dạng PDF hoặc SVG, vào slide. Nhấp chuột phải và chọn Edit figure layers…: Parallax tìm từng chuỗi dữ liệu, thanh sai số và mục chú giải của nó, trong mọi khung hình, và bạn chọn bước mà mỗi phần xuất hiện. Hình vẫn giữ nguyên như matplotlib đã vẽ, hoặc trở thành một đồ thị Parallax từ dữ liệu của nó.",
+      "facts": [
+        [
+          "1. Thả",
+          "decay.svg vào một trang chiếu"
+        ],
+        [
+          "2. Nhấp chuột phải",
+          "Chỉnh sửa các lớp của hình…"
+        ],
+        [
+          "3. Các bước",
+          "Mô hình ở bước 1, các phép đo ở bước 2"
+        ]
+      ],
+      "deckTitle": "Một hình matplotlib được đưa vào từng lớp một, một bộ slide Parallax trực tiếp",
+      "caption": "Trực tiếp: nhấp vào slide, rồi nhấn → cho từng lớp",
+      "links": [
+        "Nhập hình matplotlib",
+        "Mở trong trình chỉnh sửa"
+      ]
+    },
+    "code": {
+      "name": "Nhúng tương tác",
+      "short": "Nhúng bằng HTML và JavaScript",
+      "title": "Nếu bạn lập trình được, nó có thể lên slide",
+      "lede": "Nhúng mã HTML, JavaScript hoặc CSS tùy chỉnh vào slide và nó chạy trực tiếp trong trình chỉnh sửa lẫn khi bạn trình chiếu.",
+      "codeName": "Phần tử HTML",
+      "deckTitle": "Một chuỗi Fourier bạn có thể thay đổi, một bộ slide Parallax trực tiếp",
+      "caption": "Trực tiếp: kéo thanh trượt để thêm số hạng",
+      "links": [
+        "Nhúng HTML và JS",
+        "Mở trong trình chỉnh sửa"
+      ]
+    },
+    "plugins": {
+      "name": "Plugin",
+      "short": "Công cụ riêng cho từng lĩnh vực",
+      "title": "Đóng gói một phần tử một lần, dùng trong mọi bài thuyết trình",
+      "lede": "Plugin là một kho GitHub có một tệp manifest và một trang chạy trong sandbox. Bắt đầu từ mẫu, công cụ sẽ kiểm tra plugin của bạn theo các quy tắc của Parallax, gắn thẻ một bản phát hành và gửi đi. Sau khi được duyệt, plugin sẽ có trong thư viện plugin cho mọi người.",
+      "codeKind": "Manifest",
+      "exoName": "Đồ thị ngoại hành tinh",
+      "exoNote": "Mọi ngoại hành tinh đã biết theo chu kỳ quỹ đạo và khối lượng, từ NASA Exoplanet Archive, có đánh dấu Hệ Mặt Trời.",
+      "templateName": "Mẫu plugin",
+      "templateNote": "Một phần tử con lắc hoạt động sẵn để bắt đầu. <code>npm run check</code> chạy các quy tắc của Parallax trước khi bạn gửi.",
+      "templateRepo": "Mẫu trên GitHub",
+      "facts": [
+        [
+          "1. Mẫu",
+          "Dùng mẫu trên GitHub"
+        ],
+        [
+          "2. Phát hành",
+          "Gắn thẻ một phiên bản, chẳng hạn v1.0.0"
+        ],
+        [
+          "3. Gửi",
+          "Được xem xét, rồi có mặt trong thư viện"
+        ]
+      ],
+      "links": [
+        "Duyệt thư viện plugin",
+        "Viết plugin"
+      ]
+    },
+    "git": {
+      "name": "GitHub",
+      "short": "Lịch sử phiên bản và lưu trữ trên Pages",
+      "title": "Lưu mọi phiên bản bài thuyết trình của bạn trên GitHub",
+      "lede": "Đẩy bài thuyết trình lên một kho GitHub. Mỗi lần đẩy là một commit gồm tệp <code>presentation.html</code> độc lập, tệp <code>presentation.json</code> mà bạn có thể nhập lại, cùng các hình của nó. Bật GitHub Pages và mỗi bài thuyết trình sẽ có một địa chỉ mở được trên mọi trình duyệt.",
+      "graph": {
+        "label": "Lịch sử commit của một bài thuyết trình: năm lần đẩy lên main từ Parallax, và một bản rút gọn trên nhánh colloquium",
+        "branch": "colloquium",
+        "commits": [
+          "Phiên bản đầu tiên",
+          "Thêm slide đường cong quay",
+          "Sửa trích dẫn ở slide 4",
+          "Bản rút gọn 15 phút cho buổi colloquium",
+          "Thêm dữ liệu Andromeda",
+          "Bỏ các slide chứng minh"
+        ]
+      },
+      "facts": [
+        [
+          "Đẩy lên",
+          "Đồng bộ › GitHub…, một thông điệp commit, Đẩy lên"
+        ],
+        [
+          "Lịch sử",
+          "Mỗi lần đẩy lên là một commit bạn có thể quay lại"
+        ],
+        [
+          "Lưu trữ",
+          "you.github.io/talks/dark-matter-seminar/presentation.html"
+        ]
+      ],
+      "links": [
+        "Xuất và GitHub"
+      ]
+    },
+    "translate": {
+      "name": "Bản dịch",
+      "short": "Thuyết trình cho khán giả quốc tế",
+      "title": "Trình bày cùng một bài bằng bất kỳ ngôn ngữ nào",
+      "lede": "Viết slide một lần, rồi thêm ngôn ngữ. Mỗi đoạn văn bản giữ các bản dịch ngay bên cạnh, nên bố cục, hình và khảo sát vẫn là một bài thuyết trình, và khi thay đổi bản gốc, các bản dịch sẽ được đánh dấu là đã lỗi thời. Soạn bản nháp bằng trình dịch của trình duyệt, DeepL, Google hoặc ứng dụng AI của bạn, rồi xem lại song song. Người xem chọn ngôn ngữ của mình, và khán giả trực tiếp trả lời khảo sát trên điện thoại bằng ngôn ngữ của họ.",
+      "langsLabel": "Hiển thị slide bằng",
+      "deckTitle": "Một slide bằng sáu ngôn ngữ, một bộ slide Parallax trực tiếp",
+      "caption": "Trực tiếp: chọn ngôn ngữ phía trên slide",
+      "links": [
+        "Dịch bài trình bày"
+      ]
+    },
+    "ai": {
+      "name": "Cộng tác viên AI",
+      "short": "Claude hoặc ChatGPT chỉnh sửa cùng bạn",
+      "title": "Đưa Claude hoặc ChatGPT vào bài trình bày",
+      "lede": "Tạo một liên kết cho một bài trình bày và thêm nó vào ứng dụng trò chuyện AI của bạn. AI đọc các trang chiếu, thêm và sửa chúng ngay trước mắt bạn, và xuất hiện trong trình soạn thảo bên cạnh những người đang cùng làm. AI có thể xem lại các trang chiếu của mình để kiểm tra, và một phiên bản được lưu trước mỗi phiên làm việc, nên hoàn tác cả một phiên chỉ cần một cú nhấp.",
+      "chatLabel": "Một cuộc trò chuyện trong ứng dụng trò chuyện AI",
+      "you1": "Thêm một trang chiếu có đồ thị JSXGraph tương tác của y = a sin(bx), với thanh trượt cho a và b.",
+      "bot1": "Đã thêm trang chiếu 5, “Sóng sin bạn có thể điều chỉnh”, với đồ thị là một phần tử HTML: một bảng JSXGraph có thanh trượt cho a và b. Tôi đã xem lại, đường cong và các thanh trượt đều vừa khít.",
+      "you2": "Giờ hãy đánh dấu những điểm nó cắt trục hoành.",
+      "editorBar": "Trình soạn thảo · trang chiếu 5",
+      "aiName": "Claude (AI)",
+      "deckTitle": "Một đồ thị JSXGraph tương tác do AI tạo, trong một bài trình bày Parallax đang chạy",
+      "caption": "Trực tiếp: kéo các thanh trượt cho a và b",
+      "links": [
+        "Liên kết cộng tác viên AI",
+        "Tác tử AI trong Claude Code",
+        "Hoạt động với Claude, ChatGPT và các ứng dụng khác kết nối với máy chủ MCP"
+      ]
+    },
+    "collab": {
+      "name": "Cộng tác",
+      "short": "Cùng chỉnh sửa một bài nói, theo thời gian thực",
+      "title": "Cùng viết bài nói, cùng một lúc",
+      "lede": "Gửi liên kết mời cho đồng tác giả và cùng chỉnh sửa một bài trình bày một lúc. Thay đổi của mọi người hiện ra ngay khi được thực hiện, không cần lưu, và trình soạn thảo cho thấy ai đang ở trang chiếu nào và đang chọn gì.",
+      "facts": [
+        [
+          "Liên kết mời",
+          "Ai mở liên kết khi đã đăng nhập sẽ trở thành người chỉnh sửa. Bạn có thể tắt hoặc thay liên kết bất cứ lúc nào."
+        ],
+        [
+          "Chỉnh sửa trực tiếp",
+          "Thay đổi xuất hiện ngay khi đang gõ. Ô văn bản ai đang gõ vẫn thuộc về người đó cho đến khi họ gõ xong."
+        ],
+        [
+          "Ai đang ở đâu",
+          "Mỗi người chỉnh sửa có một ảnh đại diện, một chấm trên trang chiếu họ đang xem và một đường viền quanh thứ họ đang chọn."
+        ],
+        [
+          "Hoàn tác",
+          "Chỉ hoàn tác thay đổi của chính bạn, không bao giờ của đồng tác giả."
+        ],
+        [
+          "Lịch sử",
+          "Lưu các phiên bản trong lúc làm và khôi phục bất kỳ phiên bản nào."
+        ],
+        [
+          "Cộng tác viên AI",
+          "Cho Claude hoặc ChatGPT một liên kết riêng, và nó sẽ chỉnh sửa cùng bạn như một người khác."
+        ],
+        [
+          "Gói",
+          "Bản trình bày miễn phí có một đồng tác giả; Pro và Team có bao nhiêu tùy thích."
+        ]
+      ],
+      "shotAlt": "Trình soạn thảo Parallax với ba người và Claude cùng chỉnh sửa một bài nói: ảnh đại diện cạnh tiêu đề, đường viền quanh thứ mỗi người đang chọn, và ghi chú rằng Maya Chen đang sửa một ô văn bản",
+      "caption": "Sam, Maya và Claude cùng làm một bài nói, trong trình soạn thảo thật.",
+      "links": [
+        "Chỉnh sửa cùng người khác",
+        "Hướng dẫn từng bước"
+      ]
+    },
+    "live": {
+      "name": "Liên kết trực tiếp và khảo sát",
+      "short": "Khán giả theo dõi và trả lời trên điện thoại",
+      "title": "Trình chiếu trực tiếp và để khán giả trả lời",
+      "lede": "Bắt đầu Trình chiếu trực tiếp và khán giả nhận được một liên kết đi theo các trang chiếu khi bạn chuyển trang. Mỗi trang khảo sát hiển thị mã QR và một địa chỉ ngắn: mọi người trả lời trên điện thoại, không cần tài khoản hay ứng dụng, và phiếu bầu hiện lên trang chiếu trong lúc bạn nói.",
+      "facts": [
+        [
+          "Liên kết trực tiếp",
+          "Sao chép từ thanh LIVE. Ai mở liên kết sẽ thấy trang chiếu bạn đang trình bày, trên màn hình của chính họ."
+        ],
+        [
+          "Tham gia khảo sát",
+          "Quét mã QR, hoặc gõ địa chỉ ngắn và mã gồm sáu ký tự."
+        ],
+        [
+          "Các loại khảo sát",
+          "Trắc nghiệm, câu đố, số, đánh giá, đám mây từ, hỏi đáp có bình chọn, và một trò chơi thị trường."
+        ],
+        [
+          "Trên trang chiếu",
+          "Biểu đồ cột, đám mây từ và đồ thị được lấp đầy khi câu trả lời đến. Câu đố hiện đáp án khi bạn nhấp."
+        ],
+        [
+          "Sau đó",
+          "Câu trả lời của mỗi phiên trong 30 ngày, dưới dạng bảng hoặc tệp CSV."
+        ],
+        [
+          "Quyền riêng tư",
+          "Câu trả lời là ẩn danh. Tối đa 50 điện thoại với gói Free, 500 với các gói trả phí."
+        ]
+      ],
+      "phonesAlt": "Hai điện thoại đang trả lời khảo sát: một chiếc đã chọn đáp án cho câu hỏi trắc nghiệm, chiếc kia đang nhập một mức giá",
+      "shotAlt": "Một trang khảo sát trong Trình chiếu trực tiếp: cột cho mỗi đáp án kèm phần trăm, mã QR, địa chỉ ngắn và mã K7M2QD, cùng huy hiệu TRỰC TIẾP đếm 24 người xem",
+      "caption": "Một trang khảo sát trong Trình chiếu trực tiếp, và các điện thoại đang trả lời.",
+      "links": [
+        "Khảo sát khán giả",
+        "Hướng dẫn từng bước"
+      ]
+    },
+    "tabs": "Tính năng",
+    "new": "Mới",
+    "showCode": "Hiện mã",
+    "hideCode": "Ẩn mã"
+  },
+  "steps": {
+    "plan": {
+      "title": "Lên kế hoạch",
+      "text": "Phác thảo từng trang chiếu với ghi chú và số phút dành cho nó. Ghi chú nằm trong dàn ý và không bao giờ thay đổi trang chiếu.",
+      "tool": "Dàn ý",
+      "headTitle": "Lên kế hoạch bài nói trước khi dựng",
+      "intro": "Ở đầu bảng bên trái, chuyển từ Trang chiếu sang Dàn ý. Mỗi trang chiếu là một dòng với tiêu đề, ghi chú của bạn bên dưới và số phút dành cho nó; dàn ý cộng dồn chúng và so với độ dài bài nói. Ghi chú chỉ dành cho bạn: chúng không bao giờ thay đổi trang chiếu và không hiện khi bạn trình chiếu. Hãy thử: đổi số phút, hoặc gõ một ghi chú rồi nhấn Enter để thêm ghi chú khác."
+    },
+    "build": {
+      "title": "Dựng",
+      "text": "Bố trí văn bản, hình và các phần tử động trong trình soạn thảo trực quan. Toán học viết bằng LaTeX; tài liệu tham khảo lấy từ trích dẫn của bạn.",
+      "tool": "Trình soạn thảo",
+      "headTitle": "Trình soạn thảo trực quan hiểu LaTeX",
+      "intro": "Đặt văn bản, hình, phương trình, đồ thị và sơ đồ lên trang chiếu rồi kéo chúng vào chỗ. Toán học được gõ bằng LaTeX và hiển thị ngay khi gõ. Nhập thư viện BibTeX hoặc Zotero, trích dẫn từ đó, các trích dẫn được đánh số và trang tài liệu tham khảo được tạo sẵn cho bạn. Hãy thử: kéo các ô, sửa LaTeX, trích dẫn một bài báo."
+    },
+    "rehearse": {
+      "title": "Tập dượt",
+      "text": "Tập dượt bài nói đo thời gian từng trang chiếu so với kế hoạch và cho thấy chỗ bạn nói quá giờ.",
+      "tool": "Tập dượt bài nói",
+      "headTitle": "Đo thời gian từng trang chiếu so với kế hoạch",
+      "intro": "Chọn Trình chiếu ▾ › Tập dượt bài nói và bài trình bày mở ra cùng đồng hồ: thời gian của trang chiếu so với số phút bạn dự kiến, thời gian bài nói so với độ dài của nó, và bạn đang nhanh hay chậm so với kế hoạch. Kết thúc để xem lần chạy theo từng trang chiếu, rồi lên kế hoạch cho lần tiếp theo dựa trên đó."
+    },
+    "present": {
+      "title": "Trình chiếu",
+      "text": "Ghi chú cho người nói, vẽ trên trang chiếu, và một liên kết trực tiếp để khán giả theo dõi trên màn hình của họ.",
+      "tool": "Chế độ người nói",
+      "headTitle": "Trình chiếu với ghi chú, bút vẽ và một liên kết cho khán giả",
+      "intro": "Trình chiếu mở bài trình bày trong một cửa sổ riêng. Nhấn <kbd>S</kbd> để mở chế độ người nói: ghi chú, đồng hồ và trang chiếu tiếp theo. Nhấn <kbd>D</kbd> để vẽ bằng bút, bút đánh dấu hoặc con trỏ laser; nét vẽ ở lại trên trang chiếu của nó, và mỗi lần trình chiếu giữ nét vẽ riêng. Trình chiếu ▾ › Trình chiếu trực tiếp cho bạn một liên kết: khán giả tham gia tại trang chiếu bạn đang ở và có thể xem lại mọi thứ bạn đã trình bày, nhưng không xem trước được. Hãy thử: vẽ lên trang chiếu, rồi chuyển trang và xem điện thoại."
+    },
+    "share": {
+      "title": "Chia sẻ",
+      "text": "Gửi liên kết, xuất PDF hoặc PowerPoint, hoặc đẩy lên GitHub và lưu trữ trên GitHub Pages.",
+      "tool": "Chia sẻ và xuất bản",
+      "headTitle": "Chia sẻ dưới dạng liên kết, tệp hoặc trang web",
+      "intro": "Liên kết chia sẻ mở bài nói trong mọi trình duyệt, không cần cài đặt, và tắt khi bạn muốn. Tệp › Xuất lưu thành PDF, tệp PowerPoint hoặc HTML dùng được khi không có mạng. Đồng bộ › GitHub… đẩy bài nói lên một kho lưu trữ, mỗi lần đẩy là một commit, và GitHub Pages cho nó một địa chỉ riêng."
+    },
+    "label": "Các bước của một bài nói"
+  },
+  "installSteps": {
+    "distros": {
+      "apt": {
+        "label": "Ubuntu, Debian",
+        "note": "Ubuntu 22.04, Debian 12 trở lên, và Linux Mint."
+      },
+      "dnf": {
+        "label": "Fedora, RHEL",
+        "note": "Ở lần cài đặt đầu tiên, dnf sẽ hỏi bạn có tin cậy khóa Parallax Packages không."
+      },
+      "zypper": {
+        "label": "openSUSE",
+        "note": "Ở lần cài đặt đầu tiên, zypper sẽ hỏi bạn có tin cậy khóa Parallax Packages không."
+      },
+      "appimage": {
+        "label": "Arch, khác"
+      }
+    },
+    "copyCommands": "Sao chép các lệnh",
+    "showFor": "Hiện các bước cho",
+    "mac": [
+      "Từ bản phát hành mới nhất trên GitHub, tải <code>Parallax-…-arm64.dmg</code>. Bản này dành cho máy Mac dùng chip Apple (M1 trở lên).",
+      "Mở tệp và kéo Parallax vào Applications.",
+      "Ứng dụng chưa được ký bằng Apple Developer ID, nên lần đầu mở, macOS sẽ báo không thể kiểm tra phần mềm độc hại. Nhấp <b>Xong</b>, mở <b2>Cài đặt hệ thống › Quyền riêng tư & Bảo mật</b2>, rồi nhấp <b3>Vẫn mở</b3> cạnh thông báo về Parallax. Sau đó ứng dụng sẽ mở bình thường."
+    ],
+    "downloadMac": "Tải về cho macOS",
+    "downloadWindows": "Tải về cho Windows",
+    "downloadAppImage": "Tải về AppImage",
+    "windows": [
+      "Từ bản phát hành mới nhất trên GitHub, tải <code>Parallax.Setup.….exe</code>.",
+      "Chạy trình cài đặt. Trình cài đặt chưa được ký bằng chứng chỉ ký mã, nên nếu SmartScreen báo không nhận ra ứng dụng, hãy nhấp <b>Thêm thông tin</b>, rồi <b2>Vẫn chạy</b2>."
+    ],
+    "yourDistro": "Bản phân phối của bạn",
+    "appimage": "Hiện chưa có gói cho các bản này. Từ bản phát hành mới nhất trên GitHub, tải <code>Parallax-…-x86_64.AppImage</code>, rồi chạy:",
+    "appimageNote": "Trên Arch, hãy cài FUSE 2 trước: <code>sudo pacman -S fuse2</code>. Trên Ubuntu 24.04 trở lên, AppImage không khởi động được, nên hãy dùng gói cho Ubuntu.",
+    "updates": "Khi cài theo cách này, Parallax được cập nhật cùng với phần còn lại của hệ thống.",
+    "foot": "Ứng dụng chạy trình soạn thảo trên máy tính của bạn, không cần tài khoản, và lưu các bài trình bày ngay trên máy.",
+    "guide": "Hướng dẫn cài đặt"
+  },
+  "demos": {
+    "plan": {
+      "outlineLabel": "Dàn ý bài nói",
+      "editor": "Trình soạn thảo",
+      "noteOn": "Ghi chú cho trang chiếu {n}",
+      "keys": "<kbd>Enter</kbd> ghi chú mới · <kbd2>Backspace</kbd2> trên ghi chú trống để xóa nó",
+      "hint": "Nhấp vào một dòng và trang chiếu của nó hiện ở đây, đúng như hiện tại. Gõ bao nhiêu tùy ý trong dàn ý: không có gì trên trang chiếu thay đổi."
+    },
+    "build": {
+      "editor": "Trình soạn thảo",
+      "move": "{name}: kéo, hoặc di chuyển bằng các phím mũi tên",
+      "refsEmpty": "Trích dẫn một bài báo và nó sẽ được liệt kê ở đây",
+      "refsNote": "Được tạo từ những gì các trang chiếu trích dẫn, theo thứ tự trích dẫn. Danh sách thay đổi theo các trang chiếu.",
+      "texNote": "Hiển thị bằng KaTeX ngay khi gõ. Toán trong dòng văn bản là <code>$…$</code>; sơ đồ TikZ cũng dùng được.",
+      "citations": "Trích dẫn và tài liệu tham khảo",
+      "cite": "Trích dẫn {name}",
+      "undo": "Hoàn tác trích dẫn cuối cùng"
+    },
+    "rehearse": {
+      "speed": "Ở đây chạy với tốc độ {speed}×",
+      "timer": "Đồng hồ tập dượt",
+      "start": "Bắt đầu tập dượt",
+      "kept": "Trong trình soạn thảo, các lần chạy được lưu cùng bài trình bày: {path}.",
+      "nextSlide": "Trang chiếu tiếp →",
+      "againHint": "Tập dượt lại để chạy bài nói thêm lần nữa, hoặc lên kế hoạch cho lần chạy tiếp theo dựa trên lần này.",
+      "autoHint": "Bản chạy tự chuyển trang theo nhịp của một lần chạy mẫu. Nhấp Trang chiếu tiếp để chuyển sớm hơn.",
+      "outlineLabel": "Dàn ý bài nói",
+      "totals": "{planned} dự kiến · {length} bài nói",
+      "followed": "Số phút dự kiến giờ theo lần chạy này. Tập dượt lại để thử kế hoạch mới.",
+      "planHint": "Lên kế hoạch từ lần chạy này đặt số phút của mỗi trang chiếu bằng thời gian thực tế, làm tròn đến nửa phút.",
+      "before": "Số phút dự kiến của mỗi trang chiếu. Sau một lần chạy, thời gian thực tế hiện bên cạnh, màu đỏ nếu quá giờ."
+    },
+    "present": {
+      "slideOf": "Trang chiếu {n} / {total}",
+      "draw": "Vẽ trên trang chiếu",
+      "pens": {
+        "pen": "Bút",
+        "highlighter": "Bút đánh dấu",
+        "laser": "Con trỏ laser"
+      },
+      "clear": "Xóa trang chiếu",
+      "previous": "← Trước",
+      "nextSlide": "Trang chiếu tiếp →",
+      "inkHint": "Nét vẽ ở lại trên trang chiếu của nó: quay lại vẫn thấy.",
+      "speakerView": "Chế độ người nói",
+      "end": "Hết bài nói",
+      "phone": "Trình chiếu trực tiếp, trên điện thoại của một người",
+      "live": "Trực tiếp",
+      "theirPrevious": "Trang chiếu trước của họ",
+      "theirNext": "Trang chiếu tiếp theo của họ",
+      "shown": "Đã chiếu {n} / {shown}",
+      "behind": "Họ đang chậm hơn bạn. Họ có thể bắt kịp trang chiếu bạn đang ở.",
+      "ahead": "Họ đang đi trước bạn, ở một trang chiếu bạn đã chiếu.",
+      "same": "Đang ở trang chiếu bạn đang chiếu. Nét vẽ của bạn chỉ hiện trong cửa sổ của bạn."
+    },
+    "share": {
+      "ways": "Các cách chia sẻ",
+      "link": "Chia sẻ liên kết",
+      "export": "Xuất tệp",
+      "github": "GitHub và Pages",
+      "formats": {
+        "pdf": "Chế độ in hiển thị mọi bước. Lưu thành PDF từ hộp thoại in: để làm tài liệu phát tay và để lưu trữ.",
+        "pptx": "Văn bản, hình ảnh và các hình cơ bản vẫn chỉnh sửa được trong PowerPoint, Google Slides hoặc LibreOffice. LaTeX được chuyển thành hình ảnh.",
+        "html": "Một tệp duy nhất mở được trong mọi trình duyệt và trình chiếu như Parallax, kể cả thanh trượt. Các thư viện của nó được tải từ web.",
+        "offline": "Tương tự, nhưng chứa mọi thứ bên trong, nên trình chiếu được mà không cần kết nối: từ USB hoặc máy tính xách tay của phòng hội nghị."
+      },
+      "exportAs": "Xuất dưới dạng",
+      "linkOn": "Bất kỳ ai có liên kết đều có thể xem bài trình bày trong trình duyệt, không cần trình soạn thảo.",
+      "linkOff": "Tạo liên kết công khai để xem bài trình bày này mà không cần trình soạn thảo. Để cho phép ai đó chỉnh sửa, hãy mời họ trong Chia sẻ › Người chỉnh sửa.",
+      "commitLabel": "Thông điệp commit",
+      "commit": "Thêm trang chiếu đường cong quay",
+      "commitFallback": "Cập nhật từ Parallax",
+      "repo": "Nội dung của kho lưu trữ",
+      "readme": "Mục lục các bài trình bày của bạn",
+      "html": "Mở được trong mọi trình duyệt",
+      "json": "Nhập vào Parallax",
+      "assets": "Hình vẽ và đa phương tiện",
+      "notPushed": "Chưa push",
+      "justNow": "vừa xong",
+      "pushN": "lần push {n}",
+      "pages": "Khi bật GitHub Pages, đó là địa chỉ của bài trình bày. Mỗi lần push là một commit bạn có thể quay lại.",
+      "pushHint": "Hãy push, và thư mục của bài trình bày sẽ chứa HTML, JSON và các hình vẽ."
+    },
+    "talk": {
+      "title": "Vật chất tối trong mười phút",
+      "slides": {
+        "hero": {
+          "field": "Thiên văn học",
+          "title": "Vì sao các thiên hà quay quá nhanh",
+          "text": "Nếu chỉ có đĩa nhìn thấy được, các ngôi sao ở rìa ngoài lẽ ra phải chậm lại. Nhưng chúng không chậm lại: một quầng tối giữ cho đường cong phẳng."
+        },
+        "missing": {
+          "title": "Khối lượng thiếu hụt, hai lần",
+          "items": [
+            "Các thiên hà trong Coma chuyển động quá nhanh so với ánh sáng của chúng",
+            "Đường cong quay của Andromeda vẫn phẳng ở rất xa ngoài vùng phát sáng",
+            "Cả hai đều chỉ đến cùng một loại vật chất không nhìn thấy"
+          ]
+        },
+        "number": {
+          "title": "Thiếu bao nhiêu",
+          "caption": "vật chất trong vũ trụ là vật chất tối"
+        },
+        "halo": {
+          "title": "Quầng tối dự đoán điều gì",
+          "items": [
+            "Đường cong quay vẫn phẳng ở rất xa",
+            "Thấu kính hấp dẫn mạnh hơn mức ánh sáng có thể giải thích",
+            "Lượng vật chất tối gấp khoảng năm lần vật chất thông thường"
+          ]
+        },
+        "next": {
+          "title": "Tiếp theo là gì",
+          "items": [
+            "Phát hiện trực tiếp dưới lòng đất",
+            "Tìm kiếm tại các máy va chạm",
+            "Câu hỏi"
+          ]
+        },
+        "flat": {
+          "title": "Vì sao đường cong vẫn phẳng",
+          "text": "Ở xa tâm, các ngôi sao quay nhanh như những ngôi sao ở gần tâm"
+        }
+      },
+      "figure": {
+        "halo": "Khối lượng quầng tối",
+        "scale": "Độ dài thang đĩa",
+        "label": "Một đường cong quay: tốc độ quỹ đạo đo được vẫn phẳng ở xa tâm, giống như đĩa có quầng tối, chứ không phải chỉ riêng đĩa nhìn thấy được",
+        "distance": "Khoảng cách từ tâm",
+        "speed": "Tốc độ quỹ đạo",
+        "disk": "Chỉ đĩa nhìn thấy được",
+        "total": "Đĩa + quầng tối",
+        "measured": "Tốc độ đo được"
+      },
+      "sections": {
+        "opening": "Mở đầu",
+        "evidence": "Bằng chứng",
+        "meaning": "Ý nghĩa"
+      },
+      "outline": {
+        "hero": [
+          "Mở đầu bằng câu đố: kéo thanh trượt quầng tối"
+        ],
+        "missing": [
+          "Hai manh mối, cách nhau bốn mươi năm",
+          "Zwicky, 1933: các thiên hà trong Coma",
+          "Rubin và Ford, 1970: Andromeda"
+        ],
+        "number": [
+          "Con số của Planck: khoảng 84% vật chất là vật chất tối",
+          "Nói rõ 16% còn lại là gì"
+        ],
+        "halo": [
+          "Một hình ảnh thấu kính hấp dẫn, không có phương trình"
+        ],
+        "next": [
+          "Dành một phút cho câu hỏi"
+        ]
+      },
+      "notes": {
+        "hero": "Mở đầu bằng câu đố: các ngôi sao ở rìa ngoài lẽ ra phải chậm lại, nhưng không. Kéo thanh trượt quầng tối.",
+        "missing": "Zwicky trước, rồi đến các đường cong của Rubin. Hai manh mối, cách nhau bốn mươi năm.",
+        "number": "Con số của Planck. Để khán giả ngẫm một chút trước khi giải thích.",
+        "halo": "Một hình ảnh thấu kính hấp dẫn là đủ. Bỏ qua phần toán.",
+        "next": "Cảm ơn nhóm, rồi nhận câu hỏi."
+      }
+    }
+  }
+}

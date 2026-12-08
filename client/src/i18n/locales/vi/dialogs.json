@@ -1,0 +1,181 @@
+{
+  "_review": ["*"],
+  "aiLink": {
+    "lifetime": {
+      "days": {
+        "one": "{count} ngày",
+        "other": "{count} ngày"
+      },
+      "never": "Không bao giờ hết hạn"
+    },
+    "ago": {
+      "justNow": "vừa xong",
+      "minutes": "{count} phút trước",
+      "hours": "{count} giờ trước"
+    },
+    "status": {
+      "expired": "Đã hết hạn",
+      "expires": "Hết hạn {date}",
+      "never": "Không bao giờ hết hạn",
+      "used": "{expiry} · đã dùng {ago}",
+      "notUsed": "{expiry} · chưa được dùng"
+    },
+    "steps": {
+      "claude": "<b>Claude</b> (claude.ai, Desktop): Customize › Connectors › Add › Add custom connector. Dán liên kết và chọn “No sign-in”. Hãy dùng tài khoản cá nhân: với gói Team và Enterprise, connector sẽ được thêm cho tất cả mọi người.",
+      "claudeCode": "<b>Claude Code</b>:",
+      "chatgpt": "<b>ChatGPT</b> (web): Plugins › + › Add custom MCP server. Dán liên kết vào ô Server URL, chọn “No authentication” và tạo dưới dạng plugin. Trong cuộc trò chuyện, gõ @ rồi chọn plugin đó. Với không gian làm việc Business và Enterprise, chỉ quản trị viên mới có thể thêm.",
+      "pasted": "Nếu dán vào tin nhắn trò chuyện, liên kết sẽ mở một trang mà AI có thể đọc."
+    },
+    "title": "Liên kết cộng tác với AI",
+    "intro": "Thêm liên kết làm connector trong Claude, ChatGPT hoặc ứng dụng trò chuyện AI khác để AI có thể đọc và chỉnh sửa bài trình bày này. Các thay đổi của AI hiển thị tại đây ngay khi được thực hiện, và một phiên bản được lưu trước mỗi phiên làm việc, nên bạn có thể hoàn tác trong Lịch sử. Bất kỳ ai có liên kết đều dùng được cho đến khi bạn thu hồi.",
+    "copyNow": "<b>{name}</b>: hãy sao chép liên kết ngay. Liên kết sẽ không được hiển thị lại.",
+    "linkLabel": "Liên kết cộng tác với AI",
+    "makeAnother": "Tạo liên kết khác",
+    "lasts": "Thời hạn",
+    "make": "Tạo liên kết",
+    "listTitle": "Liên kết đến bài trình bày này",
+    "noneYet": "Chưa có.",
+    "renewTitle": "Gia hạn thêm 30 ngày, giữ nguyên liên kết",
+    "renew": "Gia hạn {name}",
+    "revokeTitle": "Vô hiệu hóa liên kết này",
+    "revoke": "Thu hồi {name}",
+    "revokeConfirm": "Thu hồi “{name}”? Ứng dụng AI đang dùng liên kết này sẽ mất quyền truy cập ngay lập tức."
+  },
+  "editors": {
+    "title": "Người chỉnh sửa",
+    "ownerTeam": "Bất kỳ ai mở liên kết mời khi đã đăng nhập đều có thể chỉnh sửa bài trình bày này. Tệp họ tải lên được tính vào dung lượng lưu trữ của nhóm bạn. Mọi người trong nhóm đều đã có thể mở bài trình bày.",
+    "ownerSolo": "Bất kỳ ai mở liên kết mời khi đã đăng nhập đều có thể chỉnh sửa bài trình bày này. Tệp họ tải lên được tính vào dung lượng lưu trữ của bạn. Quyền xóa, liên kết chia sẻ, trình chiếu trực tiếp và GitHub vẫn thuộc về bạn.",
+    "rewardMonth": "Mời đồng tác giả hoặc người hướng dẫn chưa từng dùng Parallax: khi họ đăng ký và tham gia, cả hai bạn đều được tặng một tháng Pro miễn phí.",
+    "rewardDays": "Mời đồng tác giả hoặc người hướng dẫn chưa từng dùng Parallax: khi họ đăng ký và tham gia, cả hai bạn đều được tặng {count} ngày Pro miễn phí.",
+    "inviteLink": "Liên kết mời",
+    "newLinkTitle": "Liên kết bạn đã gửi sẽ ngừng hoạt động",
+    "newLink": "Liên kết mới",
+    "turnOff": "Tắt liên kết",
+    "stay": "Những người chỉnh sửa đã tham gia vẫn ở lại cho đến khi bạn xóa họ.",
+    "turnOn": "Bật liên kết mời",
+    "viewer": "Bài trình bày này thuộc về nhóm của bạn. Với vai trò người xem, bạn có thể xem và trình chiếu nhưng không thể chỉnh sửa.",
+    "teamMember": "Bài trình bày này thuộc về nhóm của bạn. Bạn có thể chỉnh sửa và tải tệp lên; tệp tải lên được tính vào dung lượng lưu trữ của nhóm. Quyền xóa, liên kết chia sẻ và trình chiếu trực tiếp thuộc về người tạo cùng chủ sở hữu và quản trị viên của nhóm.",
+    "teamMemberBy": "Bài trình bày này thuộc về nhóm của bạn và do {name} tạo. Bạn có thể chỉnh sửa và tải tệp lên; tệp tải lên được tính vào dung lượng lưu trữ của nhóm. Quyền xóa, liên kết chia sẻ và trình chiếu trực tiếp thuộc về người tạo cùng chủ sở hữu và quản trị viên của nhóm.",
+    "editor": "Bạn có thể chỉnh sửa và tải tệp lên; tệp bạn tải lên được tính vào dung lượng lưu trữ của chủ sở hữu. Quyền xóa, liên kết chia sẻ, trình chiếu trực tiếp và GitHub thuộc về chủ sở hữu.",
+    "editorBy": "{name} là chủ sở hữu bài trình bày này. Bạn có thể chỉnh sửa và tải tệp lên; tệp bạn tải lên được tính vào dung lượng lưu trữ của chủ sở hữu. Quyền xóa, liên kết chia sẻ, trình chiếu trực tiếp và GitHub thuộc về chủ sở hữu.",
+    "you": "{name} (bạn)",
+    "owner": "Chủ sở hữu",
+    "editorRole": "Người chỉnh sửa",
+    "remove": "Xóa {name}",
+    "removeConfirm": "Xóa {name}? Người này sẽ không thể mở bài trình bày này nữa.",
+    "noOneElse": "Chưa có ai khác chỉnh sửa bài trình bày này.",
+    "full": {
+      "one": "Gói {plan} cho phép {count} người chỉnh sửa ngoài bạn, và bài trình bày này đã có đủ. Hãy xóa người đó để mời người khác, hoặc nâng cấp.",
+      "other": "Gói {plan} cho phép {count} người chỉnh sửa ngoài bạn, và bài trình bày này đã có đủ. Hãy xóa bớt một người để mời người khác, hoặc nâng cấp."
+    },
+    "leaveConfirm": "Rời bài trình bày này? Bạn sẽ không thể mở lại trừ khi chủ sở hữu mời bạn.",
+    "leave": "Rời bài trình bày"
+  },
+  "practiceRuns": {
+    "rightOnTime": "đúng giờ",
+    "over": "quá {time}",
+    "toSpare": "dư {time}",
+    "title": "Các lần tập",
+    "lead": "Thời gian dành cho mỗi trang chiếu trong từng lần tập, so với số phút dự kiến trong dàn ý. Chỉ bạn thấy được các số liệu này; chúng không được xuất bản, chia sẻ hay lưu trong các phiên bản.",
+    "empty": "Chưa có lần tập nào.",
+    "practice": "Tập bài nói",
+    "runs": "Các lần tập",
+    "latest": "{when} · mới nhất",
+    "of": "trên {time}",
+    "slide": "Trang chiếu",
+    "planned": "Dự kiến",
+    "practiceCol": "Lần tập",
+    "time": "Thời gian",
+    "skipped": "bỏ qua",
+    "again": "Tập lại",
+    "planTitleReplace": "Số phút dự kiến của mỗi trang chiếu được thay bằng thời gian trong lần tập này, làm tròn đến nửa phút",
+    "planTitleNew": "Mỗi trang chiếu nhận thời gian trong lần tập này làm số phút dự kiến, làm tròn đến nửa phút",
+    "plan": "Lập kế hoạch từ lần tập này",
+    "deleteTitle": "Xóa lần tập này"
+  },
+  "annotationSessions": {
+    "slides": {
+      "one": "{count} trang chiếu",
+      "other": "{count} trang chiếu"
+    },
+    "boards": {
+      "one": "{count} bảng",
+      "other": "{count} bảng"
+    },
+    "exportFailed": "Xuất thất bại: {message}",
+    "title": "Phiên chú thích",
+    "lead": "Nét vẽ từ mỗi lần bạn trình chiếu bằng bút. Bản xuất và chế độ xem có bao gồm nét vẽ, ngoài ra không có gì ở đây làm thay đổi trang chiếu.",
+    "empty": "Chưa có phiên nào. Hãy trình chiếu, nhấn {key} để vẽ, và nét vẽ của bạn sẽ được lưu tại đây.",
+    "nameLabel": "Tên phiên",
+    "viewTitle": "Trình chiếu kèm nét vẽ của phiên này, không dùng bút",
+    "view": "Xem",
+    "continueTitle": "Trình chiếu bằng bút và tiếp tục thêm vào phiên này",
+    "continue": "Tiếp tục",
+    "pdfTitle": "In hoặc lưu trang chiếu kèm nét vẽ của phiên này dưới dạng PDF",
+    "htmlTitle": "Tải trang chiếu kèm nét vẽ của phiên này dưới dạng một tệp HTML dùng được khi ngoại tuyến",
+    "exporting": "Đang xuất…",
+    "deleteConfirm": "Xóa \"{name}\" và nét vẽ của phiên này? Thao tác này không thể hoàn tác.",
+    "deleteTitle": "Xóa phiên này",
+    "deleteLabel": "Xóa {name}"
+  },
+  "pdfPages": {
+    "label": "Chọn trang PDF để chèn",
+    "title": "Chọn trang PDF để chèn",
+    "count": {
+      "one": "{count} trang — nhấp để chọn",
+      "other": "{count} trang — nhấp để chọn"
+    },
+    "page": "Trang {num}",
+    "selectAll": "Chọn tất cả",
+    "insertCount": {
+      "one": "Chèn {count} trang",
+      "other": "Chèn {count} trang"
+    }
+  },
+  "reviewWords": {
+    "title": "Duyệt",
+    "body": "Duyệt hoặc ẩn các từ và câu hỏi được gửi trên một trang riêng, và đánh dấu câu hỏi đã trả lời. Quét mã bằng điện thoại, hoặc mở trên máy tính này ở màn hình mà khán giả không nhìn thấy.<b> Đừng cho khán giả xem mã này:</b> bất kỳ ai có mã đều có thể duyệt.",
+    "openHere": "Mở tại đây",
+    "copyLink": "Sao chép liên kết"
+  },
+  "accountEmails": {
+    "codeSent": "Mã đang được gửi đến {email}. Mã có hiệu lực trong {minutes} phút.",
+    "verified": "{email} đã được xác minh.",
+    "removed": "{email} đã bị xóa.",
+    "education": "Học sinh, sinh viên và nhà giáo dục: hãy thêm địa chỉ email của trường và xác minh để được hưởng giá giáo dục.",
+    "signIn": "Địa chỉ đăng nhập",
+    "verifiedTag": "Đã xác minh",
+    "sending": "Đang gửi…",
+    "sendNew": "Gửi mã mới",
+    "sendOne": "Gửi mã",
+    "remove": "Xóa {email}",
+    "codePlaceholder": "Mã 6 chữ số",
+    "codeLabel": "Mã đã gửi đến {email}",
+    "checking": "Đang kiểm tra…",
+    "verify": "Xác minh",
+    "another": "Địa chỉ email khác",
+    "sendCode": "Gửi mã",
+    "cantSend": "Máy chủ này không thể gửi email, vì vậy không thể thêm địa chỉ tại đây."
+  },
+  "importSlide": {
+    "title": "Nhập trang chiếu",
+    "deselectAll": "Bỏ chọn tất cả",
+    "selectAll": "Chọn tất cả",
+    "beamer": "Từ LaTeX Beamer",
+    "beamerHint": "Nhập hoặc dán các frame, hoặc thả tệp .tex hay tệp .zip của một dự án",
+    "loadingDecks": "Đang tải bài trình chiếu...",
+    "noDecks": "Không tìm thấy bài trình chiếu nào khác",
+    "untitled": "Không có tiêu đề",
+    "slideCount": {
+      "one": "{count} trang chiếu",
+      "other": "{count} trang chiếu"
+    },
+    "loadingSlides": "Đang tải trang chiếu...",
+    "noSlides": "Bài trình chiếu này không có trang chiếu nào",
+    "slide": "Trang chiếu {n}",
+    "import": {
+      "one": "Nhập {count} trang chiếu",
+      "other": "Nhập {count} trang chiếu"
+    }
+  }
+}

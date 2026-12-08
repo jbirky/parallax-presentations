@@ -1,0 +1,456 @@
+{
+  "_review": ["*"],
+  "email": {
+    "signIn": {
+      "subject": "{code} là mã đăng nhập Parallax của bạn",
+      "body": "Mã để đăng nhập vào Parallax của bạn là {code}.",
+      "expires": "Mã có hiệu lực trong 10 phút. Nếu bạn không thử đăng nhập, bạn có thể bỏ qua email này: không ai vào được nếu không có mã."
+    },
+    "verify": {
+      "subject": "{code} là mã xác minh Parallax của bạn",
+      "body": "Mã để thêm địa chỉ này vào tài khoản Parallax của bạn là {code}.",
+      "expires": "Mã có hiệu lực trong {minutes} phút. Nếu bạn không yêu cầu mã này, bạn có thể bỏ qua email này: không có gì thay đổi nếu không có mã."
+    },
+    "deletion": {
+      "subject": "Tài khoản Parallax của bạn sẽ bị xóa",
+      "body": "Bạn đã yêu cầu xóa tài khoản Parallax của mình. Tài khoản và mọi thứ trong đó sẽ bị xóa vào {day}.",
+      "keep": "Bạn đổi ý? Hãy đăng nhập tại {url} trước thời điểm đó và chọn Giữ tài khoản của tôi.",
+      "download": "Bạn vẫn có thể tải xuống mọi thứ từ mục Dữ liệu của bạn trong menu tài khoản cho đến ngày đó."
+    },
+    "teamInvite": {
+      "invitedBy": "{name} đã mời bạn",
+      "invited": "Bạn được mời",
+      "subject": "{who} tham gia {team} trên Parallax",
+      "lead": "{who} tham gia {team} trên Parallax.",
+      "heading": "{who} tham gia {team}",
+      "roles": {
+        "admin": "Với vai trò quản trị viên, bạn có thể tạo và chỉnh sửa các bài trình chiếu của nhóm, mời người khác và điều hành nhóm.",
+        "member": "Với vai trò thành viên, bạn có thể tạo và chỉnh sửa các bài trình chiếu của nhóm.",
+        "viewer": "Với vai trò người xem, bạn có thể xem các bài trình chiếu của nhóm mà không thay đổi chúng."
+      },
+      "until": " đến {day}",
+      "forWhom": "Liên kết chỉ dùng được cho {email}{until}. Hãy đăng nhập hoặc tạo tài khoản miễn phí bằng địa chỉ đó để chấp nhận lời mời.",
+      "ignore": "Nếu bạn không mong đợi lời mời này, bạn có thể bỏ qua: sẽ không có gì xảy ra trừ khi bạn mở liên kết.",
+      "joinText": "Tham gia nhóm: {url}",
+      "joinButton": "Tham gia {team}",
+      "orOpen": "Hoặc mở liên kết này:"
+    }
+  },
+  "site": {
+    "tagline": "Trang chiếu tương tác cho những khái niệm phức tạp",
+    "description": "Parallax là trình chỉnh sửa trang chiếu chạy trong trình duyệt của bạn. Đặt đồ thị động, sơ đồ vật lý và mạch điện, phương trình và phân tử 3D lên trang chiếu, rồi điều khiển chúng ngay khi trình bày. Bắt đầu miễn phí, mã nguồn mở.",
+    "chrome": {
+      "main": "Chính",
+      "home": "Trang chủ Parallax",
+      "beta": "Beta",
+      "signIn": "Đăng nhập",
+      "sections": "Mục",
+      "templates": "Mẫu",
+      "plugins": "Plugin",
+      "tutorials": "Hướng dẫn",
+      "install": "Cài đặt",
+      "docs": "Tài liệu",
+      "support": "Hỗ trợ",
+      "allExamples": "Tất cả ví dụ",
+      "toDark": "Chuyển sang giao diện tối",
+      "toLight": "Chuyển sang giao diện sáng",
+      "license": "© 2026 Parallax Presentations LLC. Cấp phép theo AGPL-3.0.",
+      "supportLine": "Hỗ trợ:",
+      "help": "Trợ giúp",
+      "privacy": "Quyền riêng tư",
+      "security": "Bảo mật",
+      "sectionLinks": {
+        "features": "Tính năng",
+        "examples": "Ví dụ",
+        "compare": "So sánh với các công cụ khác",
+        "workflow": "Cách hoạt động",
+        "ai": "Tác tử AI",
+        "start": "Đăng ký, tự lưu trữ hoặc tải xuống"
+      }
+    },
+    "example": {
+      "title": "{title} · Ví dụ Parallax",
+      "description": "{desc} Một bài trình chiếu Parallax trực tiếp.",
+      "descriptionBare": "{title}, một bài trình chiếu Parallax trực tiếp.",
+      "thumbAlt": "Trang chiếu đầu tiên của {title}",
+      "frameTitle": "{title}, một bài trình chiếu Parallax trực tiếp",
+      "openEditor": "Mở trong trình chỉnh sửa",
+      "openEditorNote": "Mở một bản sao bạn có thể thay đổi, không cần tài khoản. Bản sao tồn tại cho đến khi bạn đóng thẻ.",
+      "makeOwn": "Tự tạo bài của bạn với Parallax",
+      "hint": "Một bài trình chiếu trực tiếp, đúng như khi được trình bày. Nhấp vào trang chiếu, rồi nhấn <kbd>→</kbd> để đi tiếp từng bước và <kbd>←</kbd> để quay lại.",
+      "more": "Thêm ví dụ"
+    },
+    "template": {
+      "title": "{title} · Mẫu Parallax",
+      "description": "{desc} Một mẫu Parallax để sao chép và biến thành của riêng bạn.",
+      "descriptionBare": "{title}, một mẫu Parallax để sao chép và biến thành của riêng bạn.",
+      "label": "Mẫu",
+      "back": "← Lùi",
+      "next": "Tiếp →",
+      "hint": "Lùi và Tiếp đi qua từng bước hiển thị của mỗi trang chiếu, giống như <kbd>←</kbd> và <kbd>→</kbd>. Chọn một trang chiếu bên dưới để chuyển đến đó.",
+      "slides": "Trang chiếu",
+      "slideLabel": "Trang chiếu {n}: {title}",
+      "showSlide": "Hiện trang chiếu {n}",
+      "use": "Dùng mẫu này",
+      "copyNote": "Một bản sao của cả {count} trang chiếu sẽ được thêm vào các bài trình chiếu của bạn để bạn tùy ý thay đổi. Mẫu gốc vẫn giữ nguyên.",
+      "signInNote": "Bạn sẽ cần đăng nhập hoặc đăng ký trước nếu chưa làm.",
+      "tryGuest": "Dùng thử không cần tài khoản",
+      "theme": "Chủ đề",
+      "themeSr": " chủ đề",
+      "ownTheme": ", một chủ đề riêng của bài trình chiếu, dựa trên {base}",
+      "ownColors": ", với màu sắc riêng",
+      "ownSheet": " và một stylesheet riêng",
+      "textFont": "Phông chữ văn bản",
+      "headingFont": "Phông chữ tiêu đề",
+      "stylesheet": "Stylesheet của mẫu",
+      "contents": "Có gì trong mẫu",
+      "bySlide": "Từng trang chiếu",
+      "more": "Thêm mẫu",
+      "colors": {
+        "background": "Nền",
+        "text": "Văn bản",
+        "heading": "Tiêu đề",
+        "link": "Liên kết",
+        "accent": "Màu nhấn"
+      },
+      "sizes": {
+        "bodySize": "Văn bản chính",
+        "h1Size": "Tiêu đề 1",
+        "h2Size": "Tiêu đề 2, tiêu đề trang chiếu",
+        "h3Size": "Tiêu đề 3"
+      },
+      "layouts": {
+        "title": "Trang tiêu đề",
+        "title-content": "Tiêu đề và nội dung",
+        "two-column": "Hai cột",
+        "image-text": "Hình ảnh + văn bản",
+        "section-header": "Tiêu đề phần",
+        "three-column": "Ba cột",
+        "comparison": "So sánh",
+        "big-number": "Số lớn",
+        "system-axial": "Trục",
+        "system-bilateral": "Song phương",
+        "system-grid": "Hệ lưới",
+        "system-modular": "Mô-đun",
+        "system-transitional": "Chuyển tiếp",
+        "system-radial": "Tỏa tròn"
+      },
+      "kinds": {
+        "text": {
+          "one": "Hộp văn bản",
+          "other": "{count} hộp văn bản"
+        },
+        "shape": {
+          "one": "Hình khối",
+          "other": "{count} hình khối"
+        },
+        "image": {
+          "one": "Hình ảnh",
+          "other": "{count} hình ảnh"
+        },
+        "graph": {
+          "one": "Đồ thị",
+          "other": "{count} đồ thị"
+        },
+        "equation": {
+          "one": "Phương trình",
+          "other": "{count} phương trình"
+        },
+        "code": {
+          "one": "Khối mã",
+          "other": "{count} khối mã"
+        },
+        "table": {
+          "one": "Bảng",
+          "other": "{count} bảng"
+        },
+        "latex": {
+          "one": "Khối LaTeX",
+          "other": "{count} khối LaTeX"
+        },
+        "tikz": {
+          "one": "Sơ đồ TikZ",
+          "other": "{count} sơ đồ TikZ"
+        },
+        "html": {
+          "one": "Nhúng HTML",
+          "other": "{count} nội dung nhúng HTML"
+        },
+        "video": {
+          "one": "Video",
+          "other": "{count} video"
+        },
+        "audio": {
+          "one": "Đoạn âm thanh",
+          "other": "{count} đoạn âm thanh"
+        },
+        "molecule": {
+          "one": "Phân tử",
+          "other": "{count} phân tử"
+        },
+        "model": {
+          "one": "Mô hình 3D",
+          "other": "{count} mô hình 3D"
+        },
+        "feynman": {
+          "one": "Giản đồ Feynman",
+          "other": "{count} giản đồ Feynman"
+        },
+        "circuit": {
+          "one": "Mạch điện",
+          "other": "{count} mạch điện"
+        },
+        "logic": {
+          "one": "Sơ đồ logic",
+          "other": "{count} sơ đồ logic"
+        },
+        "freebody": {
+          "one": "Sơ đồ lực",
+          "other": "{count} sơ đồ lực"
+        },
+        "venn": {
+          "one": "Biểu đồ Venn",
+          "other": "{count} biểu đồ Venn"
+        },
+        "timing": {
+          "one": "Giản đồ thời gian",
+          "other": "{count} giản đồ thời gian"
+        },
+        "gantt": {
+          "one": "Biểu đồ Gantt",
+          "other": "{count} biểu đồ Gantt"
+        },
+        "chart": {
+          "one": "Biểu đồ",
+          "other": "{count} biểu đồ"
+        },
+        "music": {
+          "one": "Bản nhạc",
+          "other": "{count} bản nhạc"
+        },
+        "imageviewer": {
+          "one": "Trình xem ảnh",
+          "other": "{count} trình xem ảnh"
+        },
+        "raydiagram": {
+          "one": "Sơ đồ tia sáng",
+          "other": "{count} sơ đồ tia sáng"
+        },
+        "geometry": {
+          "one": "Dựng hình",
+          "other": "{count} hình dựng"
+        },
+        "periodic": {
+          "one": "Bảng tuần hoàn",
+          "other": "{count} bảng tuần hoàn"
+        },
+        "poll": {
+          "one": "Bình chọn",
+          "other": "{count} cuộc bình chọn"
+        },
+        "harmonics": {
+          "one": "Hàm điều hòa cầu",
+          "other": "{count} hàm điều hòa cầu"
+        },
+        "timeline": {
+          "one": "Dòng thời gian",
+          "other": "{count} dòng thời gian"
+        },
+        "text3d": {
+          "one": "Chữ 3D",
+          "other": "{count} chữ 3D"
+        },
+        "textpath": {
+          "one": "Chữ theo đường dẫn",
+          "other": "{count} chữ theo đường dẫn"
+        },
+        "drawing": {
+          "one": "Hình vẽ",
+          "other": "{count} hình vẽ"
+        },
+        "icon": {
+          "one": "Biểu tượng",
+          "other": "{count} biểu tượng"
+        },
+        "callout": {
+          "one": "Chú thích nổi bật",
+          "other": "{count} chú thích nổi bật"
+        },
+        "markdown": {
+          "one": "Khối Markdown",
+          "other": "{count} khối Markdown"
+        },
+        "p5": {
+          "one": "Bản phác thảo p5.js",
+          "other": "{count} bản phác thảo p5.js"
+        },
+        "plugin": {
+          "one": "Plugin",
+          "other": "{count} plugin"
+        },
+        "element": {
+          "one": "Phần tử",
+          "other": "{count} phần tử"
+        }
+      }
+    },
+    "plugins": {
+      "title": "Plugin · Parallax",
+      "label": "Plugin",
+      "heading": "Plugin cho Parallax",
+      "description": "Các phần tử trang chiếu do người dùng Parallax tạo ra: đồ thị, mô phỏng và sơ đồ, mỗi plugin lấy từ một kho GitHub và được duyệt trước khi đăng.",
+      "search": "Tìm plugin",
+      "sortBy": "Sắp xếp theo",
+      "sort": {
+        "installs": "Cài đặt nhiều nhất",
+        "new": "Mới nhất",
+        "updated": "Cập nhật gần đây"
+      },
+      "category": "Danh mục",
+      "all": "Tất cả",
+      "none": "Không có plugin nào phù hợp.",
+      "empty": "Chưa có plugin nào được đăng.",
+      "installs": {
+        "one": "1 lượt cài đặt",
+        "other": "{count} lượt cài đặt"
+      },
+      "categories": {
+        "math": "Toán học",
+        "physics": "Vật lý",
+        "chemistry": "Hóa học",
+        "biology": "Sinh học",
+        "astronomy": "Thiên văn học",
+        "data": "Dữ liệu",
+        "computer science": "Khoa học máy tính",
+        "teaching": "Giảng dạy",
+        "other": "Khác"
+      },
+      "publish": {
+        "title": "Tự tạo plugin",
+        "intro": "Một plugin là một kho GitHub công khai chứa một trang web, tức là phần tử, cùng một tệp manifest mô tả nó. <link>Mẫu plugin</link> là bản để bạn sao chép: nó có một ví dụ hoạt động được, một con lắc, kèm bước build, các bài kiểm thử và bước kiểm tra các quy tắc mà Parallax áp dụng.",
+        "useTemplate": "Dùng mẫu",
+        "fork": "Fork",
+        "copy": "<strong>Sao chép mẫu.</strong> Chọn Dùng mẫu, đăng nhập GitHub nếu được yêu cầu và đặt tên kho mới theo plugin của bạn, ví dụ <code>parallax-orbits</code>. Ở lần push đầu tiên, một GitHub Action sẽ đặt tên plugin theo tên kho: id của nó trở thành <code>{pluginId}</code> và tên là Orbits. Nếu muốn fork, hãy chọn Fork, rồi chạy <code>npm run setup</code> một lần trong bản sao của bạn, vì bản fork không chạy Action. Dùng mẫu thì đơn giản hơn: plugin của bạn có lịch sử riêng.",
+        "make": "<strong>Biến nó thành của bạn.</strong> Clone kho của bạn và thay con lắc trong <code>src/</code> bằng phần tử của riêng bạn. Chỉ cần Node 18 trở lên, không cần gì khác:",
+        "build": "ghi trang của plugin vào dist/",
+        "test": "các bài kiểm thử của ví dụ, và dist/ khớp với src/",
+        "check": "các quy tắc Parallax áp dụng khi nhập",
+        "try": "Để thử phần tử bên ngoài Parallax, hãy mở <code>dist/sandbox.html</code> trong trình duyệt. Hướng dẫn <link>Viết plugin</link> trình bày về manifest, trang và những gì trang có thể truy cập.",
+        "tag": "<strong>Gắn thẻ phiên bản.</strong> Đặt cùng một phiên bản trong <code>parallax-plugin.json</code> và <code>package.json</code>, commit, rồi push một thẻ cho phiên bản đó:",
+        "publish": "<strong>Xuất bản.</strong> Trong trình soạn thảo, mở Plugin › Duyệt plugin… › Xuất bản, dán địa chỉ kho của bạn và chọn thẻ. Quản trị viên sẽ duyệt từng phiên bản, và plugin được đăng tại đây sau khi được chấp thuận. Các phiên bản sau được tự động phát hiện: mỗi đêm Parallax đều tìm các thẻ phiên bản mới."
+      },
+      "page": {
+        "title": "{name} · Plugin Parallax",
+        "allPlugins": "← Tất cả plugin",
+        "version": "Phiên bản {version}",
+        "install": "Cài đặt vào Parallax",
+        "installNote": "Sau đó, phần tử của plugin sẽ có trong menu Plugin của trình soạn thảo.",
+        "frameTitle": "{name}, trực tiếp",
+        "hint": "Chạy trực tiếp trên một trang chiếu mới, với cài đặt mặc định của một phần tử mới.",
+        "noReadme": "Plugin này không có README.",
+        "details": "Chi tiết",
+        "versions": "Phiên bản",
+        "noSites": "Không có trang nào khác",
+        "facts": {
+          "version": "Phiên bản",
+          "updated": "Cập nhật",
+          "listed": "Ngày đăng",
+          "installs": "Lượt cài đặt",
+          "license": "Giấy phép",
+          "elements": "Phần tử",
+          "reaches": "Phạm vi truy cập",
+          "source": "Mã nguồn",
+          "homepage": "Trang chủ"
+        }
+      }
+    },
+    "support": {
+      "title": "Trợ giúp và hỗ trợ · Parallax",
+      "description": "Tìm câu trả lời trong tài liệu Parallax, báo cáo sự cố hoặc gửi email cho bộ phận hỗ trợ."
+    }
+  },
+  "join": {
+    "title": "Tham gia · Parallax",
+    "noscript": "Cần bật JavaScript để trả lời câu hỏi.",
+    "footer": "Câu trả lời được ẩn danh và sẽ bị xóa sau 30 ngày.",
+    "privacy": "Quyền riêng tư",
+    "language": "Ngôn ngữ",
+    "reconnecting": "Đang kết nối lại…",
+    "joining": "Đang tham gia…",
+    "noSession": "Không có phiên trực tiếp nào có mã {code}.",
+    "badCode": "Mã gồm sáu chữ cái và chữ số.",
+    "enterCode": "Nhập mã hiển thị trên màn hình",
+    "join": "Tham gia",
+    "joinTitle": "Tham gia bài thuyết trình",
+    "votingClosed": "Đã <c>đóng</c> bình chọn.",
+    "marketClosed": "Thị trường đã <c>đóng</c>.",
+    "answers": "Số câu trả lời: {n}.",
+    "answersMedian": "Số câu trả lời: {n}, trung vị {median}.",
+    "answersAverage": "Số câu trả lời: {n}, trung bình {average}.",
+    "loadFailed": "Không tải được. Vui lòng thử lại.",
+    "sendFailed": "Không gửi được. Vui lòng thử lại.",
+    "findingPart": "Đang tìm vai trò của bạn…",
+    "buyer": "Bạn là người mua",
+    "seller": "Bạn là người bán",
+    "buyerValue": "Với bạn, một đơn vị có giá trị {amount}.",
+    "sellerCost": "Bạn tốn {amount} để làm ra một đơn vị.",
+    "buyerAsk": "Mức giá cao nhất bạn sẵn sàng trả (tối đa {amount})",
+    "sellerAsk": "Mức giá thấp nhất bạn chịu bán (từ {amount} trở lên)",
+    "makeOffer": "Đưa ra giá mua",
+    "setPrice": "Đặt giá bán",
+    "change": "Thay đổi",
+    "offerAtMost": "Giá mua tối đa là {amount}.",
+    "askAtLeast": "Giá bán tối thiểu là {amount}.",
+    "offerIn": "Đã ghi nhận giá mua của bạn: {amount}. Bạn có thể thay đổi cho đến khi thị trường đóng.",
+    "priceIn": "Đã ghi nhận giá bán của bạn: {amount}. Bạn có thể thay đổi cho đến khi thị trường đóng.",
+    "noTrades": "Không có giao dịch: không giá mua nào khớp với giá bán.",
+    "priceWas": "Giá là {amount}.",
+    "didntSend": "Bạn chưa gửi giá.",
+    "bought": "Bạn đã mua và kiếm được {amount}.",
+    "sold": "Bạn đã bán và kiếm được {amount}.",
+    "noTrade": "Lần này bạn không có giao dịch nào.",
+    "fairPrice": "Với giá trị và chi phí thực, giá sẽ là {amount}.",
+    "askPlaceholder": "Đặt câu hỏi",
+    "yourQuestion": "Câu hỏi của bạn",
+    "ask": "Hỏi",
+    "typeQuestion": "Hãy nhập câu hỏi trước.",
+    "sentPending": "Đã gửi. Câu hỏi sẽ hiển thị khi người thuyết trình duyệt.",
+    "sent": "Đã gửi.",
+    "unvote": "Rút lại bình chọn cho: {text}",
+    "upvote": "Bình chọn cho: {text}",
+    "answered": "✓ Đã trả lời",
+    "waitingApproval": "Đang chờ duyệt",
+    "noQuestions": "Chưa có câu hỏi nào.",
+    "follow": "Theo dõi các trang chiếu",
+    "youreIn": "Bạn đã tham gia",
+    "nextQuestion": "Câu hỏi tiếp theo sẽ hiển thị ở đây.",
+    "correct": "✓ Đúng",
+    "pressSend": "Nhấn Gửi câu trả lời khi bạn đã sẵn sàng.",
+    "sendAnswer": "Gửi câu trả lời",
+    "changeAnswer": "Đổi câu trả lời",
+    "pickAll": "Chọn tất cả các đáp án phù hợp.",
+    "answerIn": "Đã ghi nhận câu trả lời của bạn. Bạn có thể thay đổi cho đến khi bình chọn đóng.",
+    "answerInValue": "Đã ghi nhận câu trả lời của bạn: {value}. Bạn có thể thay đổi cho đến khi bình chọn đóng.",
+    "right": "Bạn đã trả lời đúng.",
+    "notThisTime": "Lần này chưa đúng.",
+    "numberHint": "Một số từ {min} đến {max}.",
+    "numberPlease": "Vui lòng nhập một số từ {min} đến {max}.",
+    "yourAnswer": "Câu trả lời của bạn",
+    "youSaid": "Bạn trả lời {value}.",
+    "answerIs": "Đáp án là {value}.",
+    "exactly": "Bạn trả lời chính xác.",
+    "offBy": "Bạn trả lời {value}, lệch {off}.",
+    "rateHint": "Đánh giá từ {min} đến {max}.",
+    "aWord": "Một từ hoặc cụm từ ngắn",
+    "anotherWord": "Thêm một từ nữa, nếu bạn muốn",
+    "wordN": "Từ {n}",
+    "send": "Gửi",
+    "typeWord": "Hãy nhập một từ trước.",
+    "askOne": "Gửi một từ hoặc cụm từ ngắn.",
+    "askUpTo": "Gửi tối đa {n} từ hoặc cụm từ ngắn.",
+    "sentWords": "Đã gửi: {words}. Bạn có thể thay đổi câu trả lời cho đến khi bình chọn đóng.",
+    "sending": "Đang gửi…",
+    "ended": "Phiên này đã kết thúc",
+    "thanks": "Cảm ơn bạn đã tham gia."
+  }
+}

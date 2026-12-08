@@ -6119,6 +6119,618 @@
    }
   }
  },
+ "vi": {
+  "fields": {
+   "Architecture": "Kiến trúc",
+   "Art": "Nghệ thuật",
+   "Astronomy": "Thiên văn học",
+   "Biology": "Sinh học",
+   "Business": "Kinh doanh",
+   "Chemistry": "Hóa học",
+   "Design": "Thiết kế",
+   "Earth and environment": "Trái Đất và môi trường",
+   "Economics": "Kinh tế học",
+   "Engineering": "Kỹ thuật",
+   "Engineering and CS": "Kỹ thuật và khoa học máy tính",
+   "Food and cooking": "Ẩm thực và nấu ăn",
+   "Games": "Trò chơi",
+   "History": "Lịch sử",
+   "Literature": "Văn học",
+   "Mathematics": "Toán học",
+   "Medicine": "Y học",
+   "Music": "Âm nhạc",
+   "Philosophy": "Triết học",
+   "Physics": "Vật lý",
+   "Urban planning": "Quy hoạch đô thị"
+  },
+  "items": {
+   "chemistry": {
+    "title": "Bảng tuần hoàn và caffeine",
+    "desc": "Một bảng tuần hoàn để khám phá và một phân tử caffeine từ PubChem mà bạn có thể xoay và phóng to.",
+    "tags": [
+     "Bảng tuần hoàn",
+     "Phân tử 3D"
+    ]
+   },
+   "circuit": {
+    "title": "Giải mạch điện",
+    "desc": "Một mạch chia áp và một cầu Wheatstone, với số đo từ bộ giải DC và dòng điện chạy trong mạch.",
+    "tags": [
+     "Mạch điện"
+    ]
+   },
+   "exoplanets": {
+    "title": "Mọi ngoại hành tinh, luôn cập nhật",
+    "desc": "Một bộ dữ liệu trực tiếp từ NASA Exoplanet Archive, làm mới hằng ngày: chu kỳ và khối lượng của từng hành tinh, số phát hiện theo năm và những phát hiện mới nhất.",
+    "tags": [
+     "Dữ liệu trực tiếp",
+     "Đồ thị có dữ liệu"
+    ]
+   },
+   "feynman": {
+    "title": "Giản đồ Feynman",
+    "desc": "Hợp nhất gluon tạo ra Higgs và tán xạ Compton, vẽ từng hàm truyền một.",
+    "tags": [
+     "Giản đồ Feynman"
+    ]
+   },
+   "freebody": {
+    "title": "Các lực tác dụng lên khối vật",
+    "desc": "Một khối vật trượt xuống dốc và một chiếc xe trượt được kéo theo một góc, mỗi lực hiện ở một bước riêng.",
+    "tags": [
+     "Sơ đồ lực"
+    ]
+   },
+   "gaia": {
+    "title": "Vùng lân cận Mặt Trời",
+    "desc": "Mọi ngôi sao được đo chính xác trong phạm vi 50 parsec, từ kho lưu trữ Gaia của ESA: một biểu đồ HR, rồi số lượng tăng theo bình phương khoảng cách.",
+    "tags": [
+     "Dữ liệu trực tiếp",
+     "Đồ thị có dữ liệu"
+    ]
+   },
+   "gantt": {
+    "title": "Lập kế hoạch cho một dự án quan sát",
+    "desc": "Một năm gồm đề xuất, các đợt quan sát và phân tích dưới dạng biểu đồ Gantt dựng lên từng phần, rồi một khoản tài trợ ba năm tính theo tháng.",
+    "tags": [
+     "Biểu đồ Gantt"
+    ]
+   },
+   "geometry": {
+    "title": "Euclid I.1",
+    "desc": "Dựng tam giác đều bằng compa và thước thẳng, rồi định lý Thales. Hãy kéo các điểm.",
+    "tags": [
+     "Dựng hình"
+    ]
+   },
+   "logic": {
+    "title": "Logic số",
+    "desc": "Một bộ cộng bán phần mà bạn có thể nhấp vào, rồi một byte SPI dưới dạng giản đồ thời gian.",
+    "tags": [
+     "Sơ đồ logic",
+     "Giản đồ thời gian"
+    ]
+   },
+   "navier-stokes": {
+    "title": "Navier–Stokes",
+    "desc": "Phương trình Navier–Stokes được chú thích từng số hạng, rồi dòng chảy Poiseuille giữa hai bản phẳng vẽ bằng TikZ.",
+    "tags": [
+     "Động lực học chất lưu",
+     "Phương trình tương tác",
+     "Sơ đồ TikZ"
+    ]
+   },
+   "optics": {
+    "title": "Thấu kính, gương và ánh sáng",
+    "desc": "Sơ đồ tia sáng vẽ từng tia một: thấu kính và gương lõm tạo ảnh, phản xạ toàn phần và lăng kính tách ánh sáng trắng.",
+    "tags": [
+     "Sơ đồ tia sáng"
+    ]
+   },
+   "orbitals": {
+    "title": "Orbital và mặt cong",
+    "desc": "Hàm điều hòa cầu Y₂¹ trong WebGL, rồi một mặt cong 3D tự xoay.",
+    "tags": [
+     "Hàm điều hòa cầu",
+     "Đồ thị 3D"
+    ]
+   },
+   "rotation": {
+    "title": "Vì sao thiên hà quay quá nhanh",
+    "desc": "Một đường cong quay với quầng vật chất tối mà bạn điều chỉnh bằng thanh trượt, rồi quy tắc Bayes được giải thích từng số hạng.",
+    "tags": [
+     "Đồ thị có thanh trượt",
+     "Phương trình tương tác"
+    ]
+   },
+   "venn": {
+    "title": "Biểu đồ Venn",
+    "desc": "Định luật De Morgan được tô màu từng bước, rồi một bài toán xác suất.",
+    "tags": [
+     "Biểu đồ Venn"
+    ]
+   },
+   "8-bit-talk": {
+    "title": "Bài thuyết trình 8-bit",
+    "desc": "Bảy trang chiếu theo chủ đề Pixel 8-bit về cách CPU thực hiện phép cộng: tiêu đề nền trời sao, tiêu đề phần kiểu lên cấp, gạch đầu dòng mũi tên vàng với mã viết bằng VT323, các ô so sánh, một bảng chân trị và một byte gồm các ô bit.",
+    "tags": [
+     "Chủ đề Pixel",
+     "Khoa học máy tính",
+     "Bảng",
+     "Hình khối"
+    ]
+   },
+   "anatomy-lecture": {
+    "title": "Bài giảng giải phẫu",
+    "desc": "Mười tấm hình theo chủ đề Fabrica, mang phong cách atlas giải phẫu, về đám rối cánh tay: tiêu đề kiểu khắc, gạch đầu dòng như một bảng chú giải, bản đồ dây thần kinh để di chuột và xem lần lượt từng tầng, công cụ khám phá tổn thương lâm sàng và một bảng tóm tắt. Hãy thay bằng các cấu trúc của riêng bạn.",
+    "tags": [
+     "Chủ đề Fabrica",
+     "Bài giảng",
+     "Bản đồ thần kinh tương tác",
+     "Liên hệ lâm sàng",
+     "Ghi chú người trình bày"
+    ]
+   },
+   "anatomy-of-a-fugue": {
+    "title": "Giải phẫu một bản fugue",
+    "desc": "Bản Fugue cung Đô thứ (BWV 847) của Bach được phân tích theo chủ đề Stretto: chủ đề và phần đáp dưới dạng bản nhạc có thể phát, đường nét của chúng trên một đồ thị trực tiếp, phần trình bày ba bè, bản đồ từng ô nhịp cho mọi lần vào bè, và đoạn kết trên âm bass kéo dài.",
+    "tags": [
+     "Chủ đề Stretto",
+     "Bach",
+     "Đối âm",
+     "Ký âm nhạc",
+     "Biểu đồ Gantt",
+     "Đồ thị"
+    ]
+   },
+   "architecture-design-review": {
+    "title": "Đánh giá thiết kế kiến trúc",
+    "desc": "Mười một trang chiếu theo chủ đề Parti cho buổi đánh giá thiết kế sơ bộ một ngôi nhà trên sườn dốc: trang bìa có khung tên, mặt bằng tổng thể, mặt bằng tầng lối vào và mặt cắt dưới dạng bản vẽ, ghi chú chính, nhãn phòng, đám mây sửa đổi và bảng danh mục phòng. Hãy thay bằng dự án và bản vẽ của riêng bạn.",
+    "tags": [
+     "Chủ đề Parti",
+     "Kiến trúc",
+     "Đánh giá thiết kế",
+     "Bản vẽ",
+     "Xưởng thiết kế"
+    ]
+   },
+   "bauhaus-lecture": {
+    "title": "Bài giảng Bauhaus",
+    "desc": "Mười một trang chiếu theo chủ đề Bauhaus đỏ, đen và trắng: dàn ý trượt đến từng phần khi bạn tới đó, sơ đồ chương trình học và biểu tượng xưởng dựng từ các hình khối, cùng một dòng thời gian anime.js có thể phát và tua.",
+    "tags": [
+     "Chủ đề Bauhaus",
+     "Dàn ý động",
+     "anime.js",
+     "Hình khối"
+    ]
+   },
+   "beamer-seminar-talk": {
+    "title": "Báo cáo seminar kiểu Beamer",
+    "desc": "Mười khung kiểu Beamer theo chủ đề Lemma về định lý giá trị trung gian: dàn ý có thể nhấp, đồ thị ε–δ với ghi chú khi di chuột, câu đố về tính liên tục, chứng minh hiện ra từng dòng, công cụ chạy từng bước phương pháp chia đôi, và thanh trượt cho mức giá trị, cận sai số và một đa thức bậc ba.",
+    "tags": [
+     "Chủ đề Lemma",
+     "Toán học",
+     "Đồ thị có thanh trượt",
+     "Lớp phủ"
+    ]
+   },
+   "bioinformatics-talk": {
+    "title": "Bài thuyết trình tin sinh học",
+    "desc": "Mười trang chiếu theo chủ đề DNA về việc đọc gen CFTR bằng trình tự đọc dài: tiêu đề chuỗi xoắn kép, trình tự tô màu theo từng base, bản gióng hàng đột biến mất đoạn F508del, quy trình xác định biến thể, bảng kiểu tạp chí khoa học, logo trình tự và chồng đọc.",
+    "tags": [
+     "Chủ đề DNA",
+     "Hệ gen học",
+     "Trình tự",
+     "Hình khối"
+    ]
+   },
+   "classical-mechanics-seminar": {
+    "title": "Seminar cơ học cổ điển",
+    "desc": "Mười trang chiếu theo chủ đề Cycloid, Newton đối đầu Lagrange: cuộc đua đường đoản thời ở tiêu đề, tác dụng tối thiểu dưới mọi tiêu đề, mệnh đề cho các phương trình, chân trang phần bằng các hạt cườm, và bốn sơ đồ lực dựng lên từng lực một, từ mặt phẳng nghiêng có ma sát đến con lắc.",
+    "tags": [
+     "Chủ đề Cycloid",
+     "Tác dụng tối thiểu",
+     "Sơ đồ lực",
+     "Phương trình"
+    ]
+   },
+   "close-reading-of-to-autumn": {
+    "title": "Đọc kỹ “To Autumn”",
+    "desc": "Một bài đọc kỹ mẫu về “To Autumn” của Keats: mỗi khổ thơ có chú giải từ khó khi di chuột và các lớp âm thanh, hình ảnh hiện ra sau mỗi lần nhấp, rồi phân tích vận luật, thể thơ và hai cách đọc phê bình.",
+    "tags": [
+     "Nhúng HTML",
+     "Dòng thời gian",
+     "Trích dẫn"
+    ]
+   },
+   "cooking-class-recipe": {
+    "title": "Công thức lớp học nấu ăn",
+    "desc": "Mười trang chiếu theo chủ đề Mise hướng dẫn một công thức, món shakshuka cho bữa tối thường ngày: nguyên liệu có ô đánh dấu, công cụ điều chỉnh khẩu phần chuyển đổi giữa đơn vị mét và đơn vị Mỹ, các bước đánh số, ghi chú của đầu bếp trên giấy nhớ, bảng dinh dưỡng và các biến thể. Hãy thay bằng công thức của riêng bạn.",
+    "tags": [
+     "Chủ đề Mise",
+     "Công thức",
+     "Nấu ăn",
+     "Ẩm thực",
+     "Tương tác"
+    ]
+   },
+   "design-review": {
+    "title": "Đánh giá thiết kế",
+    "desc": "Chín tờ bản vẽ kỹ thuật theo chủ đề Mission cho buổi đánh giá thiết kế một tên lửa đẩy: danh mục chi tiết gắn với bản vẽ, bộ lọc yêu cầu, sơ đồ phân hệ, thanh trượt cho phương trình tên lửa, công cụ lập quỹ đạo, bảng điều khiển giai đoạn bay lên và một cuộc bỏ phiếu go/no-go.",
+    "tags": [
+     "Chủ đề Mission",
+     "Kỹ thuật",
+     "Đồ thị có thanh trượt",
+     "Tương tác"
+    ]
+   },
+   "dynamical-systems-lecture": {
+    "title": "Bài giảng hệ động lực",
+    "desc": "Mười một trang chiếu theo chủ đề Separatrix cho bài giảng đầu tiên về hệ động lực: một attractor Lorenz tự vẽ, trường hướng, chân dung pha tuyến tính và phi tuyến dưới dạng đồ thị trực tiếp, đường phân lưu của con lắc, trang phân cách nền đêm với Rössler, sự phụ thuộc nhạy cảm, ánh xạ logistic và mô hình thú săn–con mồi.",
+    "tags": [
+     "Chủ đề Separatrix",
+     "Hệ động lực",
+     "Hỗn loạn",
+     "Chân dung pha",
+     "Tương tác"
+    ]
+   },
+   "electricity-magnetism-lecture": {
+    "title": "Bài giảng điện từ học",
+    "desc": "Một bài giảng 50 phút để bạn tùy biến: định luật Coulomb, đường sức với thanh trượt trực tiếp, câu hỏi kiểm tra khái niệm, định luật Gauss, mạch RC, cảm ứng điện từ và các phương trình Maxwell, kèm các chỗ trống để điền nội dung.",
+    "tags": [
+     "Vật lý",
+     "Bài giảng",
+     "Đồ thị",
+     "Mạch điện",
+     "Phương trình"
+    ]
+   },
+   "falling-block-game-talk": {
+    "title": "Bài thuyết trình trò chơi xếp khối",
+    "desc": "Ba trang chiếu theo chủ đề Blockfall: tiêu đề có khối rơi vào giếng khi bạn trình chiếu, dàn ý trong các ô đánh số, và một trò chơi xếp khối rơi chơi trực tiếp trên trang chiếu, có điểm số, cấp độ và ô khối tiếp theo, còn các phím sẽ trả lại cho bản trình chiếu khi tạm dừng.",
+    "tags": [
+     "Chủ đề Blockfall",
+     "Trò chơi",
+     "Nhúng chơi được",
+     "Dàn ý",
+     "Ba trang chiếu"
+    ]
+   },
+   "geometry-constructions-lesson": {
+    "title": "Bài học dựng hình",
+    "desc": "Mười lăm trang chiếu theo chủ đề Quadrille cho bài học trung học phổ thông về compa và thước thẳng: chín phép dựng tự vẽ từng bước sau mỗi lần nhấp, từ tam giác đều của Euclid qua các tâm của tam giác đến định lý Thales, kèm khung định lý, chứng minh hai cột và phiếu kiểm tra cuối giờ.",
+    "tags": [
+     "Chủ đề Quadrille",
+     "Hình học",
+     "Dựng hình",
+     "Trung học phổ thông",
+     "Tương tác"
+    ]
+   },
+   "how-a-cell-divides": {
+    "title": "Tế bào phân chia như thế nào",
+    "desc": "Mười một trang chiếu theo chủ đề Cell cho bài giảng sinh học tế bào nhập môn: một tế bào để gắn nhãn, điện thế màng từ Nernst và GHK, thẩm thấu dẫn đến ly giải, FRAP để xác định D, chu kỳ tế bào dưới tác dụng của thuốc điểm kiểm soát, thoi phân bào chờ mọi kinetochore, đường cong tăng trưởng và đếm nhân dưới kính hiển vi.",
+    "tags": [
+     "Chủ đề Cell",
+     "Sinh học tế bào",
+     "Nguyên phân",
+     "Kính hiển vi",
+     "Bài giảng",
+     "Tương tác"
+    ]
+   },
+   "how-a-linux-machine-works": {
+    "title": "Máy Linux hoạt động như thế nào",
+    "desc": "Mười một trang chiếu theo chủ đề Runlevel cho bài giảng hệ thống nhập môn: quá trình khởi động có thể phát, menu chọn độ dài bài nói, cây hệ thống tệp, bit quyền với umask, cây tiến trình để gửi tín hiệu, chuyển hướng khớp với bash, bộ lập lịch CFS, cgroups với OOM kill, phân giải gói và phần tự kiểm tra.",
+    "tags": [
+     "Chủ đề Runlevel",
+     "Hệ điều hành",
+     "Quản trị hệ thống",
+     "Lập trình hệ thống",
+     "Tương tác"
+    ]
+   },
+   "how-maps-shape-what-we-see": {
+    "title": "Bản đồ định hình những gì ta thấy",
+    "desc": "Mười hai trang chiếu theo chủ đề Graticule giới thiệu bản đồ và dữ liệu không gian: đường đồng mức để đọc, một điểm trong ba hệ tọa độ, năm phép chiếu với vòng Tissot, đường tròn lớn và đường tà hành, tỷ lệ, bốn cách phân lớp bản đồ, bóng địa hình, chỉ số Moran’s I và IDW. Mỗi trang đều chỉnh sửa qua biểu mẫu.",
+    "tags": [
+     "Chủ đề Graticule",
+     "Bản đồ học",
+     "GIS",
+     "Phép chiếu bản đồ",
+     "Thống kê không gian",
+     "Tương tác"
+    ]
+   },
+   "inside-the-atom": {
+    "title": "Bên trong nguyên tử",
+    "desc": "Mười bốn trang chiếu theo chủ đề Valence giới thiệu nguyên tử và hóa học cơ bản: dựng một nguyên tử, thí nghiệm lá vàng của Rutherford, các orbital được điền theo thứ tự, bảng tuần hoàn, đồng vị và khối lượng nguyên tử, mol, liên kết và hình dạng 3D, và cân bằng phương trình. Mỗi trang chạy trên dữ liệu thực và chỉnh sửa qua biểu mẫu.",
+    "tags": [
+     "Chủ đề Valence",
+     "Hóa học",
+     "Cấu tạo nguyên tử",
+     "Bảng tuần hoàn",
+     "Hóa học lượng pháp",
+     "Tương tác"
+    ]
+   },
+   "journal-club-paper": {
+    "title": "Bài báo cho journal club",
+    "desc": "Mười hai trang chiếu theo chủ đề Preprint về nhiệt độ và độ kim loại của sao lùn M từ APOGEE với The Cannon: phần tóm tắt, ghi chú hiện khi di chuột lên phương trình của mô hình, một bước kiểm tra có thanh trượt, các hình của bài báo trong những khung có thể chuyển đổi, một bảng kiểu booktabs, một trang Reviewer 2 và tài liệu tham khảo thật.",
+    "tags": [
+     "Chủ đề Preprint",
+     "Journal club",
+     "Đồ thị có thanh trượt",
+     "Trích dẫn",
+     "Tương tác"
+    ]
+   },
+   "listening-to-spacetime": {
+    "title": "Lắng nghe không-thời gian",
+    "desc": "Mười hai trang chiếu theo chủ đề Inspiral giới thiệu sóng hấp dẫn: các hạt thử dưới cả hai phân cực, điều gì khiến một sóng mạnh, tiếng chirp kèm âm thanh, một giao thoa kế, tín hiệu so với nhiễu, tìm kiếm bằng bộ lọc khớp, hai máy dò và bầu trời, cùng tốc độ của lực hấp dẫn. Mỗi trang đều chỉnh sửa được qua biểu mẫu.",
+    "tags": [
+     "Chủ đề Inspiral",
+     "Sóng hấp dẫn",
+     "Thuyết tương đối rộng",
+     "Vật lý thiên văn",
+     "Hội thảo chuyên đề",
+     "Tương tác"
+    ]
+   },
+   "machine-learning-lecture": {
+    "title": "Bài giảng học máy",
+    "desc": "Mười một trang chiếu theo chủ đề Holdout về cách mô hình học: hạ gradient, hồi quy tuyến tính và logistic, k láng giềng gần nhất, k-means, quá khớp, một mạng nơ-ron nhỏ và đường cong ROC, mỗi mô hình được huấn luyện trực tiếp trên trang chiếu từ dữ liệu mẫu có seed cố định mà bạn có thể chỉnh sửa, kết thúc bằng một model card.",
+    "tags": [
+     "Chủ đề Holdout",
+     "Học máy",
+     "Bài giảng",
+     "Mô hình trực tiếp",
+     "Tương tác"
+    ]
+   },
+   "open-source-package-talk": {
+    "title": "Bài thuyết trình về gói mã nguồn mở",
+    "desc": "Mười trang chiếu theo chủ đề Upstream, mô phỏng trang kho mã, về gói Python spotgp: các nhãn chủ đề và nút có bộ đếm, tiêu đề README, một bản diff, năm loại cảnh báo, một bảng kẻ sọc, thẻ kho mã, dòng thời gian các bản phát hành, một lượt chạy kiểm thử và một năm commit thật.",
+    "tags": [
+     "Chủ đề Upstream",
+     "Mã nguồn mở",
+     "Python",
+     "Diff"
+    ]
+   },
+   "parallax-research-talk": {
+    "title": "Bài thuyết trình nghiên cứu Parallax",
+    "desc": "Mười ba trang chiếu theo chủ đề Parallax, phong cách riêng của Parallax, cho một bài thuyết trình nghiên cứu về lý do các thiên hà quay quá nhanh: trang tiêu đề và trang phân mục màu mực, một đường cong quay trực tiếp có thanh trượt, một phương trình tự giải thích, mã, một bảng và trích dẫn thật. Hãy thay bằng nghiên cứu của bạn.",
+    "tags": [
+     "Chủ đề Parallax",
+     "Thuyết trình nghiên cứu",
+     "Đồ thị có thanh trượt",
+     "Phương trình tương tác",
+     "Trích dẫn"
+    ]
+   },
+   "particle-physics-colloquium": {
+    "title": "Hội thảo chuyên đề vật lý hạt",
+    "desc": "Mười một trang chiếu theo chủ đề tối Beamline về cách một máy va chạm tìm ra hạt: các chùm tia bạn có thể cho va chạm, chuỗi máy gia tốc làm dàn ý, thanh trượt tốc độ và nam châm, tốc độ va chạm trực tiếp, sáu dấu hiệu trong máy dò, một màn hình sự kiện với khối lượng bất biến, và một đỉnh Higgs lớn dần theo dữ liệu.",
+    "tags": [
+     "Chủ đề Beamline",
+     "Vật lý hạt",
+     "Đồ thị có thanh trượt",
+     "Trích dẫn",
+     "Tương tác"
+    ]
+   },
+   "perspective-workshop": {
+    "title": "Buổi thực hành phối cảnh",
+    "desc": "Một lớp vẽ theo chủ đề Veduta: kéo điểm tụ để căn phòng phối cảnh một điểm tụ được vẽ lại, di chuyển tầm mắt để chiếc hộp hai điểm tụ xoay, chia đôi và lặp lại một bức tường bằng đường chéo, xem sự thu ngắn 1/d trên đồ thị trực tiếp, sau đó là đôi nét lịch sử, các lỗi thường gặp và bài tập.",
+    "tags": [
+     "Chủ đề Veduta",
+     "Vẽ",
+     "Hình học trực tiếp",
+     "Đồ thị",
+     "Bài tập"
+    ]
+   },
+   "planetary-science-talk": {
+    "title": "Bài thuyết trình khoa học hành tinh",
+    "desc": "Hai mươi hai trang chiếu theo chủ đề Regolith về quá trình tiến hóa của Sao Kim, từ lõi ra không gian: một hành tinh được cắt lộ đến lõi và một tàu thăm dò đang hạ xuống, cùng chuyển động khi bạn trình chiếu, Hình 1 của Garcia và cộng sự (2026) dưới dạng mặt cắt tương tác về các giả định của mô hình, cùng đồ thị và phương trình trực tiếp.",
+    "tags": [
+     "Chủ đề Regolith",
+     "Khoa học hành tinh",
+     "Sao Kim",
+     "Hình tương tác",
+     "Đồ thị có thanh trượt",
+     "Phương trình"
+    ]
+   },
+   "platform-architecture-review": {
+    "title": "Đánh giá kiến trúc nền tảng",
+    "desc": "Bản đánh giá kiến trúc của một nền tảng thanh toán hư cấu, theo chủ đề Fanout: một hệ thống tự lắp ráp khi yêu cầu đi tới, một sơ đồ ngữ cảnh mở ra thành các container, biểu đồ thác nước độ trễ, số 9 của khả năng chuyển đổi dự phòng, mở rộng quy mô M/M/c, một hàng đợi, chi phí đa thuê bao, tốc độ tiêu hao SLO và nhật ký quyết định. Mỗi sơ đồ đều chỉnh sửa được qua biểu mẫu.",
+    "tags": [
+     "Chủ đề Fanout",
+     "Kiến trúc phần mềm",
+     "Thiết kế hệ thống",
+     "Độ tin cậy",
+     "SaaS",
+     "Tương tác"
+    ]
+   },
+   "probability-and-statistics-lecture": {
+    "title": "Bài giảng xác suất và thống kê",
+    "desc": "Một bài giảng nhập môn mười trang chiếu theo chủ đề Quincunx: bảng Galton trực tiếp trên trang tiêu đề, tiếp theo là tung đồng xu, hai con xúc xắc, định lý giới hạn trung tâm, ước tính π bằng Monte Carlo, cập nhật Bayes, khoảng tin cậy và kiểm định giả thuyết. Mỗi trang là một thí nghiệm có seed cố định, với chữ và số chỉnh sửa được qua biểu mẫu.",
+    "tags": [
+     "xác suất",
+     "thống kê",
+     "mô phỏng",
+     "suy luận Bayes",
+     "bài giảng"
+    ]
+   },
+   "quantum-mechanics-lecture": {
+    "title": "Bài giảng cơ học lượng tử",
+    "desc": "Mười sáu trang chiếu theo chủ đề Eigenstate cho bài giảng đầu tiên về cơ học lượng tử: hai khe với từng photon một, vị trí và động lượng, phương trình Schrödinger, hạt trong hộp, dao động tử và các orbital của hydro, một bó sóng xuyên hầm qua rào thế, và phép đo spin.",
+    "tags": [
+     "Chủ đề Eigenstate",
+     "Cơ học lượng tử",
+     "Hàm sóng",
+     "Hiệu ứng đường hầm",
+     "Tương tác"
+    ]
+   },
+   "race-car-engineering-talk": {
+    "title": "Bài thuyết trình kỹ thuật xe đua",
+    "desc": "Mười ba trang chiếu theo chủ đề Downforce về kỹ thuật chế tạo xe đua: luật thi đấu như giới hạn thiết kế, lực ép tăng theo bình phương tốc độ trên đồ thị trực tiếp, mô hình thời gian vòng đua theo thiết lập cánh gió trên hai đường đua, bộ động lực hybrid, lốp xe và dải hoạt động của chúng, cùng trọng lượng và an toàn.",
+    "tags": [
+     "Chủ đề Downforce",
+     "Kỹ thuật",
+     "Khí động học",
+     "Đua xe thể thao",
+     "Tương tác"
+    ]
+   },
+   "science-case": {
+    "title": "Luận chứng khoa học",
+    "desc": "Mười hai trang chiếu theo chủ đề Kourou xanh navy và đỏ, trình bày luận chứng cho một tàu đổ bộ lên Enceladus: trang tiêu đề với trường sao, thẻ số liệu mở ra câu chuyện của chúng, một dòng thời gian để bấm qua, đồ thị đạn đạo có thanh trượt và bản đồ địa điểm hạ cánh nơi bạn kéo hình elip.",
+    "tags": [
+     "Chủ đề Kourou",
+     "Khoa học hành tinh",
+     "Đồ thị có thanh trượt",
+     "Tương tác"
+    ]
+   },
+   "seed-pitch": {
+    "title": "Thuyết trình gọi vốn hạt giống",
+    "desc": "Mười thẻ bảng tính theo chủ đề Ledger, cho vòng gọi vốn hạt giống của một công ty hư cấu: thẻ lật, danh sách chuẩn bị có bộ chọn ngày và điểm nóng, mô hình thị trường, biểu đồ cột tăng trưởng, thanh trượt kinh tế đơn vị, bản đồ cạnh tranh có thể kéo thả và công cụ phân bổ vốn luôn cộng đủ 100%.",
+    "tags": [
+     "Chủ đề Ledger",
+     "Thuyết trình khởi nghiệp",
+     "Đồ thị có thanh trượt",
+     "Tương tác"
+    ]
+   },
+   "software-design-talk": {
+    "title": "Bài thuyết trình thiết kế phần mềm",
+    "desc": "Mười trang chiếu theo chủ đề Gutter về ports and adapters: lề và thanh trạng thái của trình soạn thảo bao quanh mọi trang chiếu, TypeScript trong phần tử mã và trong khối mã có thẻ tệp, sơ đồ kiến trúc dựng từ các hình, cùng các khung chú thích ghi chú, mẹo và cảnh báo.",
+    "tags": [
+     "Chủ đề Gutter",
+     "Mã",
+     "Hình",
+     "Khung chú thích"
+    ]
+   },
+   "space-science-public-talk": {
+    "title": "Bài nói chuyện đại chúng về khoa học vũ trụ",
+    "desc": "Bài nói chuyện thiên văn đại chúng gồm chín trang chiếu theo chủ đề Zenith: ảnh tàu vũ trụ tràn viền, mỗi ảnh đều ghi nguồn trong chú thích. Thẻ hình ảnh liên kết đến từng điểm dừng; Sao Hỏa có sáu điểm nóng, Trụ cột Sáng tạo chuyển từ ánh sáng khả kiến sang hồng ngoại, một dòng thời gian theo tỷ lệ mở ra từng sứ mệnh, và bộ sưu tập ảnh mở ở kích thước đầy đủ.",
+    "tags": [
+     "Chủ đề Zenith",
+     "Thiên văn học",
+     "Nói chuyện đại chúng",
+     "Ảnh vũ trụ",
+     "Tương tác"
+    ]
+   },
+   "special-relativity-lecture": {
+    "title": "Bài giảng thuyết tương đối hẹp",
+    "desc": "Mười ba khung Beamer theo chủ đề Turin cho bài giảng đầu tiên về thuyết tương đối hẹp: γ, sự co độ dài và giản đồ không-thời gian có thanh trượt, đồng hồ ánh sáng và đường thế giới của cặp song sinh để thử nghiệm, phép cộng vận tốc, muon từ tia vũ trụ, bốn nghịch lý để bấm mở, và E² = (pc)² + (mc²)².",
+    "tags": [
+     "Chủ đề Turin",
+     "Vật lý",
+     "Đồ thị có thanh trượt",
+     "Tương tác"
+    ]
+   },
+   "supply-and-demand-lecture": {
+    "title": "Bài giảng cung và cầu",
+    "desc": "Mười bảy trang chiếu theo chủ đề Equilibrium cho bài giảng đầu tiên về cung và cầu: đồ thị trực tiếp nơi bạn kéo giá, dịch chuyển các đường, thêm thuế và tìm doanh thu cực đại, một phương trình tự giải thích, câu đố bấm chọn, một thị trường trong lớp học và tài liệu tham khảo thật.",
+    "tags": [
+     "Chủ đề Equilibrium",
+     "Kinh tế học",
+     "Bài giảng",
+     "Đồ thị có thanh trượt",
+     "Câu đố bấm chọn",
+     "Ghi chú người thuyết trình"
+    ]
+   },
+   "supply-chain-logistics-talk": {
+    "title": "Bài thuyết trình logistics chuỗi cung ứng",
+    "desc": "Mười bốn trang chiếu theo chủ đề Manifest cho bài thuyết trình về vận tải hàng hóa toàn cầu: bản đồ thế giới các tuyến hàng hải và một tàu container chuyển động khi bạn trình chiếu, đồ thị tồn kho an toàn trực tiếp có thanh trượt, mã, bảng các điểm nghẽn và một trích dẫn thật. Hãy thay bằng các tuyến đường của bạn.",
+    "tags": [
+     "Chủ đề Manifest",
+     "Chuỗi cung ứng",
+     "Logistics",
+     "Bản đồ động",
+     "Đồ thị có thanh trượt",
+     "Tương tác"
+    ]
+   },
+   "the-trolley-problem": {
+    "title": "Bài toán xe điện",
+    "desc": "Bài nói chuyện triết học theo chủ đề Aporia: khán phòng bỏ phiếu về tình huống bẻ ghi và bài nói đi theo câu trả lời đó, rồi đến tình huống cây cầu, ý kiến của 5.000 người dưới dạng đồ thị trực tiếp, các tình huống dưới dạng bảng chân trị, và học thuyết hiệu ứng kép dưới dạng cổng logic.",
+    "tags": [
+     "Chủ đề Aporia",
+     "Đạo đức học",
+     "Thăm dò ý kiến khán giả",
+     "Trang chiếu rẽ nhánh",
+     "Bảng chân trị",
+     "Đồ thị"
+    ]
+   },
+   "thinking-in-blocks": {
+    "title": "Tư duy theo khối",
+    "desc": "Mười một trang chiếu theo chủ đề Partition về cấu trúc ma trận, vẽ dưới dạng ma trận phân khối: C = AB từng phần tử, tích khối, bộ sưu tập chín cấu trúc, trình chạy từng bước LU, phần bù Schur, hình ảnh hạng thấp từ SVD và một ánh xạ 2 × 2, mỗi phần là một nội dung nhúng trực tiếp chỉnh sửa qua biểu mẫu.",
+    "tags": [
+     "Chủ đề Partition",
+     "Đại số tuyến tính",
+     "Cấu trúc ma trận",
+     "Sơ đồ khối",
+     "Tương tác"
+    ]
+   },
+   "transit-proposal": {
+    "title": "Đề xuất giao thông công cộng",
+    "desc": "Mười một trang chiếu theo chủ đề Transit đề xuất một tuyến xuyên thành phố cho một đô thị hư cấu: chân trang là lộ trình của bài thuyết trình, các ga nhảy đến phần tương ứng, bộ chọn tuyến trên bản đồ mạng lưới, công cụ lập hành trình so sánh các chuyến đi, đồ thị tần suất có thanh trượt và thông báo vận hành.",
+    "tags": [
+     "Chủ đề Transit",
+     "Quy hoạch đô thị",
+     "Lập kế hoạch hành trình",
+     "Đồ thị có thanh trượt",
+     "Tương tác"
+    ]
+   },
+   "unix-shell-workshop": {
+    "title": "Buổi thực hành Unix shell",
+    "desc": "Mười một trang chiếu dạng cửa sổ terminal theo chủ đề Prompt cho buổi thực hành Unix shell: tiêu đề được gõ tại dấu nhắc, thanh trạng thái tmux, một shell giả lập trên dự án mẫu, một pipeline bạn xây dựng từng giai đoạn, vòng lặp và script đầu tiên, đồ thị định luật Amdahl có thanh trượt và một bài tập.",
+    "tags": [
+     "Chủ đề Prompt",
+     "Unix shell",
+     "Thực hành",
+     "Đồ thị có thanh trượt",
+     "Tương tác"
+    ]
+   },
+   "why-a-fifth-sounds-right": {
+    "title": "Vì sao quãng năm nghe hài hòa",
+    "desc": "Bài giảng âm nhạc về sự thuận tai: trượt một tỉ số tần số và xem hai sóng khớp thành một mẫu hình, nghe thử, rồi tìm hiểu lý do qua chuỗi họa âm, đường cong độ nhám và cách lên dây, với các bản nhạc được dựng dần và phát lên.",
+    "tags": [
+     "Ký âm nhạc",
+     "Thanh trượt đồ thị",
+     "Nhúng HTML"
+    ]
+   },
+   "world-war-ii-history-lecture": {
+    "title": "Bài giảng lịch sử Chiến tranh thế giới thứ hai",
+    "desc": "Mười một trang chiếu về Chiến tranh thế giới thứ hai theo phong cách hồ sơ lưu trữ, kể qua mười ba dòng thời gian: con đường dẫn đến chiến tranh, châu Âu và Thái Bình Dương trên cùng mốc ngày, Holocaust, bảng thương vong, trật tự thời hậu chiến và câu hỏi thảo luận. Ngày tháng và chi tiết nằm trong ghi chú người thuyết trình.",
+    "tags": [
+     "Lịch sử",
+     "Chiến tranh thế giới thứ hai",
+     "Bài giảng",
+     "Dòng thời gian",
+     "Ghi chú người thuyết trình"
+    ]
+   }
+  }
+ },
  "zh": {
   "fields": {
    "Architecture": "建筑",

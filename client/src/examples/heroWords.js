@@ -404,5 +404,41 @@ export const HERO_WORDS = {
       "total": "القرص + هالة المادة المظلمة",
       "measured": "السرعات المقيسة"
     }
+  },
+  "vi": {
+    "fields": {
+      "astronomy": "Thiên văn học",
+      "physics": "Vật lý",
+      "mathematics": "Toán học"
+    },
+    "galaxy": {
+      "title": "Vì sao các thiên hà quay quá nhanh",
+      "text": "Nếu chỉ có đĩa nhìn thấy được, các ngôi sao ở rìa ngoài phải quay chậm lại. Nhưng chúng không chậm lại: một quầng vật chất tối giữ cho đường cong luôn phẳng."
+    },
+    "higgs": {
+      "title": "Hợp nhất gluon tạo ra hạt Higgs",
+      "text": "Cách LHC tạo ra phần lớn các boson Higgs: hai gluon, mỗi hạt đến từ một proton, gặp nhau qua một vòng quark top.",
+      "hint": "Nhấn {key} để vẽ lần lượt từng hàm truyền",
+      "captions": [
+        "Hai gluon, mỗi hạt đến từ một proton,",
+        "hợp nhất qua một vòng quark top",
+        "và tạo ra một boson Higgs."
+      ]
+    },
+    "euclid": {
+      "title": "Euclid I.1: tam giác đều",
+      "text": "Mệnh đề đầu tiên của bộ Cơ sở: hai đường tròn, mỗi đường đi qua tâm của đường kia, cắt nhau tại đỉnh thứ ba của tam giác.",
+      "hint": "Nhấn {key} để vẽ từng bước, rồi kéo A hoặc B"
+    },
+    "chart": {
+      "halo": "Khối lượng quầng tối",
+      "scale": "Chiều dài thang đĩa",
+      "aria": "Đường cong quay: tốc độ quỹ đạo đo được vẫn phẳng ở xa tâm, giống như đĩa có quầng tối, chứ không giống chỉ riêng đĩa nhìn thấy được",
+      "distance": "Khoảng cách từ tâm",
+      "speed": "Tốc độ quỹ đạo",
+      "disk": "Chỉ riêng đĩa nhìn thấy được",
+      "total": "Đĩa + quầng tối",
+      "measured": "Tốc độ đo được"
+    }
   }
 }

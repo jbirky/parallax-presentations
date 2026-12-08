@@ -190,7 +190,7 @@ function Shot({ slug, name, alt, caption }) {
 
 // A picture of the editor taken for the landing page alone (capture.py
 // landing): client/public/landing/[<lang>/]<name>.webp, in every language
-const LANDING_LANGS = ['ar', 'de', 'es', 'fr', 'ja', 'ko', 'nl', 'pt', 'ru', 'zh']
+const LANDING_LANGS = ['ar', 'de', 'es', 'fr', 'ja', 'ko', 'nl', 'pt', 'ru', 'vi', 'zh']
 function LandingShot({ name, w, h, alt, caption }) {
   const { locale: lang } = useI18n()
   const src = LANDING_LANGS.includes(lang) ? `/landing/${lang}/${name}.webp` : `/landing/${name}.webp`

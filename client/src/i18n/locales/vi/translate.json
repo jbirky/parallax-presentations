@@ -1,0 +1,130 @@
+{
+  "_review": ["*"],
+  "languages": {
+    "heading": "Bản dịch",
+    "help": "Mỗi bản dịch giữ chữ và kích thước khung riêng. Bản thân các trang chiếu được thay đổi trong ngôn ngữ của nội dung.",
+    "none": "Chưa có bản dịch nào.",
+    "needSource": "Hãy đặt ngôn ngữ của nội dung trước, để các bản dịch có ngôn ngữ gốc.",
+    "add": "Thêm ngôn ngữ",
+    "addPlaceholder": "Chọn ngôn ngữ…",
+    "counts": "{current} hiện hành · {draft} bản nháp · {stale} đã cũ · {missing} còn thiếu",
+    "review": "Xem lại",
+    "makeSource": "Đặt làm ngôn ngữ gốc",
+    "makeSourceTitle": "Viết trang chiếu bằng {lang}: các bản dịch của ngôn ngữ này trở thành văn bản của trang chiếu, và văn bản {source} trở thành một bản dịch",
+    "confirmMakeSource": "Đặt {lang} làm ngôn ngữ của nội dung? Các bản dịch của ngôn ngữ này trở thành văn bản của trang chiếu, và văn bản {source} được giữ lại làm bản dịch {source}. Các văn bản chưa có bản dịch {lang} được giữ nguyên và hiển thị là còn thiếu trong {source}.",
+    "remove": "Xóa",
+    "removeTitle": "Xóa {lang} và các bản dịch của ngôn ngữ này",
+    "confirmRemove": "Xóa {lang}? Các bản dịch ({count}) và kích thước khung của ngôn ngữ này sẽ bị xóa.",
+    "sourceIsTranslation": "Các trang chiếu đã được dịch sang {lang}. Để viết chúng bằng {lang}, hãy dùng “Đặt làm ngôn ngữ gốc” trong mục Bản dịch, để không mất các bản dịch.",
+    "limit": {
+      "one": "Bài trình chiếu này dùng gói {plan}, cho phép dịch một bài trình chiếu sang {count} ngôn ngữ. Pro và Team cho phép dịch sang bao nhiêu ngôn ngữ tùy ý.",
+      "other": "Bài trình chiếu này dùng gói {plan}, cho phép dịch một bài trình chiếu sang {count} ngôn ngữ. Pro và Team cho phép dịch sang bao nhiêu ngôn ngữ tùy ý."
+    }
+  },
+  "switch": {
+    "label": "Ngôn ngữ đang chỉnh sửa",
+    "source": "{lang} (gốc)",
+    "sourceUnnamed": "Gốc",
+    "attention": "{count} cần kiểm tra",
+    "attentionTitle": "Trong {lang}: {draft} bản nháp và {stale} đã cũ. Hãy xem lại",
+    "review": "Xem lại bản dịch"
+  },
+  "banner": {
+    "editing": "Đang chỉnh sửa {lang}: chỉ chữ và kích thước khung. Chuyển sang {source} để thay đổi trang chiếu.",
+    "switchBack": "Chuyển sang {source}",
+    "refused": "Thao tác này thay đổi trang chiếu, không chỉ chữ hay kích thước khung. Hãy chuyển sang {source} để thực hiện.",
+    "draft": "Bản nháp — dịch máy",
+    "stale": "Đã cũ — văn bản {source} đã thay đổi",
+    "missing": "Chưa được dịch — đang hiển thị văn bản {source}",
+    "confirm": "Xác nhận",
+    "showSource": "Hiện bản {source}",
+    "hideSource": "Ẩn bản {source}"
+  },
+  "review": {
+    "title": "Xem lại bản dịch {lang}",
+    "howTo": "Cách sử dụng",
+    "howToTitle": "Mở hướng dẫn dịch bài trình chiếu",
+    "close": "Đóng",
+    "filterStatus": "Trạng thái",
+    "filterSlide": "Trang chiếu",
+    "all": "Tất cả",
+    "allSlides": "Tất cả trang chiếu",
+    "status": {
+      "missing": "Còn thiếu",
+      "draft": "Bản nháp",
+      "stale": "Đã cũ",
+      "current": "Hiện hành"
+    },
+    "colSlide": "Trang chiếu",
+    "colType": "Thành phần",
+    "colSource": "{lang} (gốc)",
+    "colStatus": "Trạng thái",
+    "deck": "Bài trình chiếu",
+    "deckTitle": "Tiêu đề",
+    "deckSections": "Phần ở chân trang",
+    "notes": "Ghi chú của người trình bày",
+    "outlineNotes": "Ghi chú dàn ý",
+    "section": "Phần",
+    "confirm": "Xác nhận",
+    "confirmAll": "Xác nhận tất cả bản nháp ({count})",
+    "go": "Hiện trang chiếu này",
+    "goTo": "Hiện trang chiếu {n}",
+    "editLabel": "{what} bằng {lang}",
+    "empty": "Không có văn bản nào phù hợp.",
+    "placeholder": "Chưa dịch",
+    "invalid": "Chưa lưu: {reason}",
+    "count": "{shown} trên {total} văn bản",
+    "browser": {
+      "button": "Dịch bằng trình duyệt",
+      "title": "Dịch các văn bản còn thiếu và đã cũ ngay trên máy tính này bằng công cụ dịch tích hợp của trình duyệt. Kết quả là bản nháp cần xem lại.",
+      "unavailable": "Trình duyệt của bạn không có công cụ dịch tích hợp (Chrome có), nên tùy chọn “Dịch bằng trình duyệt” không khả dụng ở đây.",
+      "unsupported": "Trình duyệt của bạn không thể dịch từ {source} sang {lang}.",
+      "downloading": "Đang tải công cụ dịch {lang}: {percent}%",
+      "working": "Đang dịch {done} trên {total}…",
+      "done": "Đã dịch thành bản nháp: {written}.",
+      "skippedDsl": "Đã bỏ qua vì cú pháp phải được giữ nguyên: {count} văn bản trong biểu đồ, sơ đồ hoặc bản nhạc. Hãy tự dịch các văn bản này hoặc dùng một AI chat.",
+      "failed": "Chưa dịch được: {count}.",
+      "stop": "Dừng",
+      "nothing": "Không có gì để dịch: mọi văn bản đều đã có bản dịch."
+    },
+    "ai": {
+      "copy": "Sao chép cho AI chat",
+      "copyTitle": "Sao chép hướng dẫn và các văn bản cần dịch để dán vào bất kỳ AI chat nào",
+      "copied": "Đã sao chép {count} văn bản. Hãy dán vào một AI chat, rồi dán câu trả lời vào đây.",
+      "copyFailed": "Không thể sao chép: hãy chọn văn bản bên dưới và sao chép.",
+      "paste": "Dán bản dịch",
+      "pasteHelp": "Dán câu trả lời của AI chat: mỗi văn bản một dòng JSON, đúng như đã yêu cầu.",
+      "apply": "Thêm thành bản nháp",
+      "cancel": "Hủy",
+      "result": "Đã thêm bản dịch thành bản nháp: {written}.",
+      "refused": "Bị từ chối ({count}):"
+    },
+    "services": {
+      "keys": "Dịch vụ dịch thuật",
+      "keysTitle": "Thêm khóa DeepL hoặc Google của riêng bạn để dịch bằng dịch vụ đó",
+      "help": "Khóa của riêng bạn, được lưu mã hóa trên máy chủ và chỉ dùng cho các bản dịch của bạn. Các văn bản bạn dịch sẽ được gửi đến dịch vụ đó. DeepL API Free dịch miễn phí 500.000 ký tự mỗi tháng.",
+      "keyLabel": "Khóa API {name}",
+      "save": "Lưu",
+      "checking": "Đang kiểm tra…",
+      "remove": "Xóa",
+      "saved": "Đã lưu khóa",
+      "getKey": "Lấy khóa",
+      "button": "Dịch bằng {name}",
+      "title": "Dịch các văn bản còn thiếu và đã cũ bằng {name}, với khóa của riêng bạn. Kết quả là bản nháp cần xem lại.",
+      "stopped": "Đã dừng: {reason}"
+    },
+    "claude": {
+      "button": "Nhờ Claude dịch",
+      "title": "Mở claude.ai với yêu cầu đã soạn sẵn, để Claude dịch bài trình chiếu này qua ứng dụng Parallax đã kết nối của bạn",
+      "prompt": "Hãy dịch bài trình chiếu Parallax “{title}” (id {id}) của tôi từ {source} sang {lang} bằng connector Parallax: gọi get_translatable cho {code}, dịch mọi văn bản, giữ nguyên công thức toán, trích dẫn và Markdown, rồi lưu bằng set_translations. Sau đó chạy check_deck với lang {code} và sửa mọi văn bản bị tràn.",
+      "opened": "Đã mở claude.ai trong thẻ mới. Các bản dịch sẽ xuất hiện ở đây dưới dạng bản nháp khi Claude lưu chúng."
+    }
+  },
+  "types": {
+    "timeline": "Dòng thời gian",
+    "markdown": "Markdown",
+    "textpath": "Chữ theo đường dẫn",
+    "text3d": "Chữ 3D",
+    "chart": "Biểu đồ"
+  }
+}

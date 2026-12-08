@@ -1,0 +1,483 @@
+{
+  "_review": ["*"],
+  "slidePanel": {
+    "youOtherTab": "Bạn, ở một tab khác",
+    "here": "Đang ở đây: {names}",
+    "slide": "Trang chiếu",
+    "newSlide": "Trang chiếu mới",
+    "duplicateSlide": "Nhân bản trang chiếu",
+    "deleteSlides": "Xóa {count} trang chiếu",
+    "deleteSlide": "Xóa trang chiếu",
+    "changeLayout": "Đổi bố cục…",
+    "background": "Nền…",
+    "moveToStart": "Chuyển lên đầu",
+    "moveToEnd": "Chuyển xuống cuối",
+    "newSlideAfter": "Trang chiếu mới sau trang này",
+    "newSlideFromLayout": "Trang chiếu mới từ bố cục",
+    "slides": "Trang chiếu",
+    "selected": "Đã chọn {count}",
+    "columnsCount": "{columns} cột · {slides}",
+    "moveUp": "Chuyển lên",
+    "moveDown": "Chuyển xuống",
+    "newSlideHere": "Trang chiếu mới tại đây",
+    "newSlideAfterN": "Trang chiếu mới sau trang {n}",
+    "refBadge": "TLTK",
+    "references": "Tài liệu tham khảo",
+    "moreRefs": "+{count} mục khác",
+    "column": "Cột {n}",
+    "moveColumnLeft": "Chuyển cột sang trái",
+    "moveColumnRight": "Chuyển cột sang phải",
+    "moveUpInColumn": "Chuyển lên trong cột",
+    "moveDownInColumn": "Chuyển xuống trong cột",
+    "moveToPrevColumn": "Chuyển sang cột trước",
+    "moveToNextColumn": "Chuyển sang cột sau",
+    "addColumn": "Thêm cột mới",
+    "col": "Cột"
+  },
+  "outline": {
+    "keepOneSlide": "Bài trình chiếu phải có ít nhất một trang chiếu",
+    "slideNotBlank": "Trang chiếu này có nội dung nên dàn ý giữ lại. Hãy xóa nó trong phần Trang chiếu.",
+    "panelShows": "Bảng bên trái hiển thị",
+    "slides": "Trang chiếu",
+    "outline": "Dàn ý",
+    "titleHint": "Tiêu đề của trang chiếu: hãy sửa trên trang chiếu",
+    "untitled": "Trang chiếu chưa có tiêu đề",
+    "minutesFor": "Số phút cho trang chiếu {n}",
+    "plannedOf": "phút dự kiến trên tổng",
+    "talkLength": "Thời lượng bài nói (phút)",
+    "talkLengthHint": "Thời lượng bài nói, cũng được dùng cho bộ hẹn giờ ở chân trang",
+    "min": "phút",
+    "over": "Quá {time}",
+    "toSpare": "Còn dư {time}",
+    "seeRuns": "Xem các lần tập dượt",
+    "lastPractice": "Lần tập gần nhất",
+    "onTime": "đúng giờ",
+    "sectionMinutes": "{section}: {minutes} phút",
+    "noSection": "Không có phần",
+    "refsHint": "Được tạo từ các trích dẫn trong bài trình chiếu",
+    "references": "Tài liệu tham khảo · {count}",
+    "slideLabel": "Trang chiếu {n}: {title}",
+    "noSectionName": "Không có phần · đặt tên",
+    "sectionName": "Tên phần",
+    "addNote": "Thêm ghi chú",
+    "note": "Ghi chú",
+    "section": "Phần",
+    "practicedHint": "Thời gian trên trang chiếu này trong lần tập gần nhất",
+    "minutes": "{minutes} phút",
+    "help": "Ghi chú ở đây chỉ nằm trong dàn ý: chúng không bao giờ thay đổi trang chiếu.",
+    "keys": "<enter>Enter</enter> ghi chú mới · <tab>Tab</tab> <shiftTab>⇧Tab</shiftTab> cấp độ ·",
+    "howToUse": "Cách sử dụng"
+  },
+  "notes": {
+    "clickToAdd": "Nhấp để thêm ghi chú người trình bày",
+    "resize": "Đổi kích thước ghi chú người trình bày",
+    "forSlide": "Ghi chú người trình bày cho trang chiếu {n}",
+    "placeholder": "Ghi chú người trình bày: chỉ bạn thấy, trong chế độ người trình bày"
+  },
+  "layoutPicker": {
+    "typographicSystems": "Hệ thống kiểu chữ"
+  },
+  "placeholders": {
+    "title": "Nhấp để thêm tiêu đề",
+    "subtitle": "Nhấp để thêm phụ đề",
+    "body": "Nhấp để thêm văn bản"
+  },
+  "canvas": {
+    "edit": {
+      "text": "Sửa văn bản",
+      "html": "Sửa HTML",
+      "code": "Sửa mã",
+      "latex": "Sửa LaTeX",
+      "graph": "Sửa đồ thị",
+      "equation": "Sửa phương trình",
+      "circuit": "Sửa mạch điện",
+      "construction": "Sửa hình dựng",
+      "sketch": "Sửa sketch",
+      "diagram": "Sửa sơ đồ",
+      "chart": "Sửa biểu đồ",
+      "score": "Sửa bản nhạc",
+      "viewer": "Sửa trình xem"
+    },
+    "screen": "màn hình {n}",
+    "pinned": "ĐÃ GHIM",
+    "scroll": "CUỘN",
+    "morph": "MORPH",
+    "verticalGuide": "Đường gióng dọc x={position} — kéo để di chuyển, nhấp đúp để xóa",
+    "horizontalGuide": "Đường gióng ngang y={position} — kéo để di chuyển, nhấp đúp để xóa",
+    "axisX": "Trục x={position} — kéo để di chuyển, nhấp đúp để xóa",
+    "axisY": "Trục y={position} — kéo để di chuyển, nhấp đúp để xóa",
+    "dropHint": "Thả hình ảnh hoặc hình minh họa vào đây",
+    "element": "Phần tử",
+    "slide": "Trang chiếu",
+    "menu": {
+      "cut": "Cắt",
+      "paste": "Dán",
+      "crop": "Cắt xén",
+      "resetCrop": "Đặt lại cắt xén",
+      "editFigureLayers": "Sửa các lớp của hình…",
+      "replaceImage": "Thay hình ảnh…",
+      "copyUrl": "Sao chép URL",
+      "bringToFront": "Đưa lên trên cùng",
+      "bringForward": "Đưa lên một lớp",
+      "sendBackward": "Đưa xuống một lớp",
+      "sendToBack": "Đưa xuống dưới cùng",
+      "group": "Nhóm",
+      "ungroup": "Bỏ nhóm",
+      "unlock": "Mở khóa",
+      "lock": "Khóa",
+      "selectAll": "Chọn tất cả",
+      "changeLayout": "Đổi bố cục…",
+      "background": "Nền…",
+      "grid": "Lưới",
+      "rulers": "Thước kẻ"
+    },
+    "frames": {
+      "graph": "Đồ thị",
+      "html": "Nhúng HTML",
+      "p5": "Sketch p5.js",
+      "model": "Mô hình 3D",
+      "molecule": "Phân tử",
+      "latex": "LaTeX / TikZ"
+    },
+    "edgeModeHint": "Dùng Enter để xuống dòng trong chế độ cạnh",
+    "tiltHint": "Kéo để nghiêng · xoay {turn}°, ngả {lean}° · {keys} khi xong",
+    "applyCrop": "Áp dụng",
+    "remote": {
+      "youOtherTab": "Bạn (thẻ khác)",
+      "ai": "{name} (AI)",
+      "youEditing": "Bạn đang chỉnh sửa trong một thẻ khác",
+      "editing": "{name} đang chỉnh sửa"
+    },
+    "badges": {
+      "slide": "Trang chiếu",
+      "next": "Tiếp",
+      "back": "Quay lại",
+      "web": "Web",
+      "showHide": "Hiện/ẩn",
+      "change": "Thay đổi",
+      "hover": "Di chuột",
+      "states": {
+        "one": "{count} trạng thái",
+        "other": "{count} trạng thái"
+      },
+      "hidden": "Đã ẩn",
+      "group": "Nhóm"
+    }
+  },
+  "gettingStarted": {
+    "title": "Bắt đầu",
+    "count": "{done}/{total}",
+    "closeTitle": "Đóng danh sách việc cần làm (mở lại từ Trợ giúp)",
+    "close": "Đóng danh sách việc cần làm",
+    "allSet": "Bạn đã sẵn sàng. Trợ giúp › Tìm trong menu sẽ giúp bạn tìm mọi thứ khác.",
+    "stepDone": "{step}, đã xong",
+    "steps": {
+      "theme": "Chọn chủ đề",
+      "slide": "Thêm trang chiếu",
+      "image": "Thêm hình ảnh",
+      "notes": "Thêm ghi chú diễn giả",
+      "present": "Trình chiếu"
+    }
+  },
+  "errorBoundary": {
+    "unknown": "Lỗi không xác định",
+    "title": "Đã xảy ra sự cố",
+    "body": "Parallax gặp lỗi không thể khắc phục. Các thay đổi đã lưu gần nhất của bạn vẫn an toàn; tải lại trang thường sẽ giúp bạn tiếp tục.",
+    "report": "Báo cáo sự cố này",
+    "reload": "Tải lại"
+  },
+  "themeColors": {
+    "labels": {
+      "background": "Trang",
+      "text": "Văn bản",
+      "heading": "Tiêu đề",
+      "link": "Liên kết",
+      "accent": "Màu nhấn"
+    },
+    "hints": {
+      "accent": "Dùng cho CSS chủ đề: --px-accent"
+    },
+    "backToTheme": "Đưa {name} về màu của chủ đề",
+    "themesColor": "Màu của chủ đề",
+    "reset": "Đặt lại màu {name}"
+  },
+  "themeCss": {
+    "intro": "Một bảng định kiểu cho các trang chiếu của bản trình bày này, trong trình chỉnh sửa và khi trình chiếu. Các quy tắc chỉ áp dụng bên trong trang chiếu.",
+    "label": "CSS chủ đề",
+    "characters": "{length} / {max} ký tự",
+    "example": "Bắt đầu từ một ví dụ",
+    "leftOut": "Bị bỏ qua",
+    "line": "Dòng {n}: ",
+    "targets": "Những gì một quy tắc có thể nhắm tới",
+    "hooks": {
+      "slide": "mọi trang chiếu",
+      "layout": "bố cục của trang chiếu: title, title-content, section-header, two-column…",
+      "text": "mọi hộp văn bản",
+      "placeholder": "tiêu đề, phụ đề hoặc nội dung của bố cục",
+      "colors": "màu sắc của trang chiếu",
+      "sizes": "các cỡ chữ trong thẻ Văn bản"
+    }
+  },
+  "fonts": {
+    "uploadedFile": "Tệp đã tải lên",
+    "sharedBy": " · do {name} chia sẻ",
+    "share": "Chia sẻ {name} với nhóm",
+    "removeFont": "Xóa phông chữ",
+    "remove": "Xóa {name}",
+    "mine": "Phông chữ của tôi ({count})",
+    "noneYet": "Chưa thêm phông chữ tùy chỉnh nào.",
+    "team": "Phông chữ của nhóm ({count})",
+    "shareHint": "Chia sẻ một phông chữ của bạn với nhóm để dùng nó trong mọi bản trình bày của nhóm.",
+    "teamNone": "Nhóm chưa chia sẻ phông chữ nào."
+  },
+  "textStyles": {
+    "sizes": {
+      "h1Size": {
+        "label": "Tiêu đề 1",
+        "hint": "Tiêu đề phần"
+      },
+      "h2Size": {
+        "label": "Tiêu đề 2",
+        "hint": "Tiêu đề trang chiếu"
+      },
+      "h3Size": {
+        "label": "Tiêu đề 3",
+        "hint": "Tiêu đề cột"
+      },
+      "bodySize": {
+        "label": "Văn bản nội dung",
+        "hint": "Đoạn văn, danh sách"
+      }
+    },
+    "weights": {
+      "400": "Thường",
+      "500": "Vừa",
+      "600": "Hơi đậm",
+      "700": "Đậm",
+      "800": "Rất đậm",
+      "900": "Đen"
+    },
+    "backToDefault": "Đưa {name} về cỡ mặc định",
+    "defaultSize": "Cỡ mặc định",
+    "resetSize": "Đặt lại cỡ {name}",
+    "specimen": {
+      "h1": "Tiêu đề 1",
+      "h2": "Tiêu đề trang chiếu",
+      "h3": "Tiêu đề 3",
+      "body": "Văn bản nội dung"
+    },
+    "intro": "Cỡ chữ và phông chữ cho văn bản của mọi trang chiếu. Văn bản mà bạn đã đặt cỡ hoặc phông chữ riêng sẽ giữ nguyên.",
+    "sizesHeading": "Cỡ chữ",
+    "fontsHeading": "Phông chữ",
+    "bodyText": "Văn bản nội dung",
+    "defaultFont": "Mặc định ({font})",
+    "headings": "Tiêu đề",
+    "sameAsBody": "Giống văn bản nội dung",
+    "headingWeight": "Độ đậm tiêu đề",
+    "weightDefault": "{name} (mặc định)",
+    "reset": "Đặt lại cỡ chữ và phông chữ tiêu đề"
+  },
+  "background": {
+    "uploadFailed": "Tải lên thất bại: {message}",
+    "label": "Nền",
+    "types": {
+      "color": "Màu",
+      "gradient": "Dải màu",
+      "image": "Hình ảnh",
+      "none": "Không có"
+    },
+    "color": "Màu nền",
+    "gradient": "Dải màu {n}",
+    "uploading": "Đang tải lên…",
+    "uploadImage": "Tải hình ảnh lên",
+    "cover": "Phủ kín",
+    "contain": "Vừa khung",
+    "stretch": "Kéo giãn",
+    "position": "Vị trí",
+    "none": "Không có nền riêng: hiển thị trang của chủ đề {theme}."
+  },
+  "themeLibrary": {
+    "nameForTeam": "Đặt tên chủ đề này cho nhóm",
+    "name": "Đặt tên chủ đề này",
+    "useNewest": {
+      "team": "Dùng phiên bản mới nhất của “{name}” từ thư viện của nhóm? Thao tác này sẽ thay thế màu sắc, phông chữ, kiểu văn bản và bảng định kiểu của bản trình bày này.",
+      "own": "Dùng phiên bản mới nhất của “{name}” từ thư viện của bạn? Thao tác này sẽ thay thế màu sắc, phông chữ, kiểu văn bản và bảng định kiểu của bản trình bày này."
+    },
+    "confirmDelete": {
+      "team": "Xóa “{name}” khỏi thư viện của nhóm? Các bản trình bày đang dùng chủ đề này vẫn giữ bản sao của chúng.",
+      "own": "Xóa “{name}” khỏi thư viện của bạn? Các bản trình bày đang dùng chủ đề này vẫn giữ bản sao của chúng."
+    },
+    "useBy": "Dùng “{name}” trong bản trình chiếu này (do {creator} lưu)",
+    "use": "Dùng “{name}” trong bản trình chiếu này",
+    "inThisDeck": "Trong bản trình chiếu này",
+    "copyToTeamTitle": "Sao chép “{name}” vào chủ đề của nhóm",
+    "copyToTeam": "Sao chép {name} vào nhóm",
+    "exportTitle": "Xuất “{name}”",
+    "export": "Xuất {name}",
+    "deleteTitle": "Xóa “{name}”",
+    "delete": "Xóa {name}",
+    "mine": "Chủ đề của tôi",
+    "saveAsTitle": "Lưu giao diện của bản trình chiếu này thành chủ đề",
+    "saveAs": "Lưu thành chủ đề",
+    "importTitle": "Nhập chủ đề từ tệp .json",
+    "import": "Nhập chủ đề",
+    "exportDeckTitle": "Xuất giao diện của bản trình chiếu này thành tệp .json",
+    "exportDeck": "Xuất chủ đề của bản trình chiếu này",
+    "changed": {
+      "team": "“{name}” đã thay đổi trong thư viện của nhóm.",
+      "own": "“{name}” đã thay đổi trong thư viện của bạn."
+    },
+    "update": "Cập nhật",
+    "saveChanges": "Lưu thay đổi vào “{name}”",
+    "empty": "Lưu giao diện của bản trình chiếu này, gồm màu sắc, phông chữ, kiểu văn bản và CSS, để dùng trong các bản trình chiếu khác của bạn.",
+    "team": "Chủ đề của nhóm",
+    "saveToTeamTitle": "Lưu giao diện của bản trình chiếu này vào chủ đề của nhóm",
+    "saveToTeam": "Lưu vào chủ đề của nhóm",
+    "teamHint": "Chủ đề lưu ở đây dành cho mọi người trong nhóm.",
+    "teamNone": "Nhóm chưa lưu chủ đề nào."
+  },
+  "diff": {
+    "status": {
+      "added": "đã thêm",
+      "removed": "đã xóa",
+      "modified": "đã sửa",
+      "unchanged": "không đổi",
+      "moved": "đã di chuyển",
+      "resized": "đã đổi kích thước",
+      "content-changed": "đã đổi nội dung",
+      "style-changed": "đã đổi kiểu"
+    },
+    "element": "phần tử",
+    "title": "So sánh phiên bản",
+    "summaryAdded": "+{count} đã thêm",
+    "summaryRemoved": "-{count} đã xóa",
+    "summaryModified": "{count} đã sửa",
+    "slide": "Trang chiếu {n}",
+    "elementsChanged": {
+      "one": "{count} phần tử đã thay đổi",
+      "other": "{count} phần tử đã thay đổi"
+    },
+    "newSlide": "Trang chiếu mới",
+    "deleted": "Đã xóa",
+    "noSlides": "Không có trang chiếu nào để so sánh",
+    "wasAdded": {
+      "one": "Trang chiếu này đã được thêm. Trang có {count} phần tử.",
+      "other": "Trang chiếu này đã được thêm. Trang có {count} phần tử."
+    },
+    "wasRemoved": {
+      "one": "Trang chiếu này đã bị xóa. Trang có {count} phần tử.",
+      "other": "Trang chiếu này đã bị xóa. Trang có {count} phần tử."
+    },
+    "noChanges": "Không phát hiện thay đổi nào trên trang chiếu này.",
+    "slideProperties": "Thuộc tính trang chiếu",
+    "elementChanges": "Thay đổi phần tử ({count})",
+    "selectSlide": "Chọn một trang chiếu để xem thay đổi",
+    "changes": {
+      "none": "(không có)",
+      "removed": "(đã xóa)",
+      "content": "nội dung đã thay đổi ({from} → {to} ký tự)",
+      "background": "Đã thay đổi nền",
+      "notes": "Đã thay đổi ghi chú của người thuyết trình",
+      "outlineNotes": "Đã thay đổi ghi chú dàn ý",
+      "transition": "Hiệu ứng chuyển trang: {from} → {to}",
+      "default": "mặc định",
+      "section": "Phần: \"{from}\" → \"{to}\"",
+      "oneScreen": "một màn hình",
+      "canvasHeight": "Chiều cao khung vẽ: {from} → {to}",
+      "canvasWidth": "Chiều rộng khung vẽ: {from} → {to}"
+    }
+  },
+  "timeline": {
+    "types": {
+      "graph": "Đồ thị",
+      "equation": "Phương trình",
+      "feynman": "Giản đồ Feynman",
+      "circuit": "Sơ đồ mạch điện",
+      "logic": "Sơ đồ logic",
+      "freebody": "Sơ đồ lực",
+      "venn": "Biểu đồ Venn",
+      "timing": "Giản đồ thời gian",
+      "gantt": "Biểu đồ Gantt",
+      "music": "Ký âm nhạc",
+      "imageviewer": "Trình xem ảnh",
+      "raydiagram": "Sơ đồ tia sáng",
+      "geometry": "Hình học",
+      "periodic": "Bảng tuần hoàn",
+      "harmonics": "Hàm điều hòa cầu",
+      "audio": "Âm thanh",
+      "table": "Bảng",
+      "image": "Hình ảnh",
+      "html": "Nhúng HTML",
+      "video": "Video",
+      "text": "Văn bản",
+      "shape": "Hình dạng",
+      "code": "Mã ({language})",
+      "model": "Mô hình 3D",
+      "molecule": "Phân tử",
+      "chart": {
+        "pie": "Biểu đồ tròn",
+        "line": "Biểu đồ đường",
+        "waterfall": "Biểu đồ thác nước",
+        "bar": "Biểu đồ cột"
+      },
+      "pollQuestion": "Thăm dò: {question}",
+      "poll": "Thăm dò"
+    },
+    "animations": {
+      "fade-in": "Hiện dần",
+      "fade-out": "Mờ dần",
+      "fade-up": "Hiện dần lên trên",
+      "fade-down": "Hiện dần xuống dưới",
+      "fade-left": "Hiện dần sang trái",
+      "fade-right": "Hiện dần sang phải",
+      "grow": "Phóng to",
+      "shrink": "Thu nhỏ",
+      "zoom-in": "Thu phóng vào",
+      "slide-up": "Trượt lên",
+      "slide-down": "Trượt xuống",
+      "slide-left": "Trượt sang trái",
+      "slide-right": "Trượt sang phải",
+      "flip-up": "Lật lên",
+      "flip-down": "Lật xuống",
+      "highlight-red": "Tô sáng đỏ",
+      "highlight-green": "Tô sáng xanh lá",
+      "highlight-blue": "Tô sáng xanh dương",
+      "highlight-current-red": "Đỏ hiện tại",
+      "highlight-current-green": "Xanh lá hiện tại",
+      "highlight-current-blue": "Xanh dương hiện tại",
+      "strike": "Gạch ngang",
+      "semi-fade-out": "Mờ một nửa"
+    },
+    "title": "Dòng thời gian hiệu ứng",
+    "animatedCount": {
+      "one": "{count} phần tử có hiệu ứng",
+      "other": "{count} phần tử có hiệu ứng"
+    },
+    "close": "Đóng dòng thời gian",
+    "initial": "Ban đầu",
+    "more": "+{count} mục khác",
+    "step": "Bước {n}",
+    "state": "Trạng thái",
+    "stateHint": "Thay đổi trạng thái ở bước này (thiết lập trong mục Trạng thái của bảng Thuộc tính)",
+    "element": "Phần tử",
+    "dropNewStep": "Thả vào đây để tạo bước mới"
+  },
+  "transition": {
+    "title": "Xem trước hiệu ứng chuyển trang",
+    "slides": "Trang {from} → {to}",
+    "replay": "Phát lại",
+    "names": {
+      "none": "Không có",
+      "fade": "Mờ dần",
+      "slide": "Trượt",
+      "convex": "Lồi",
+      "concave": "Lõm",
+      "zoom": "Thu phóng",
+      "differential-rotation": "Xoay vi sai"
+    }
+  },
+  "thumbnail": {
+    "scrollsSideways": "Cuộn ngang",
+    "scrollsDown": "Cuộn xuống"
+  }
+}

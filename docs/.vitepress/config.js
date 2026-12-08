@@ -13,7 +13,7 @@ const has = rel => existsSync(new URL(rel, docsRoot))
 // takes three of the sidebar's names from labels.json.
 const LANGUAGE_NAMES = {
   ar: 'العربية', de: 'Deutsch', es: 'Español', fr: 'Français', ja: '日本語', ko: '한국어',
-  nl: 'Nederlands', pt: 'Português', ru: 'Русский', zh: '中文',
+  nl: 'Nederlands', pt: 'Português', ru: 'Русский', vi: 'Tiếng Việt', zh: '中文',
 }
 const LOCALES = Object.entries(LANGUAGE_NAMES)
   .filter(([code]) => has(`${code}/labels.json`))

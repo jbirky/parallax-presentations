@@ -1,0 +1,13 @@
+{
+  "_review": ["*"],
+  "loadingDocs": "Đang tải tài liệu...",
+  "loading": "Đang tải...",
+  "failed": "Không thể tải tài liệu.",
+  "notFound": "# Không tìm thấy\n\nKhông thể tải trang tài liệu này.",
+  "search": "Tìm kiếm trong tài liệu",
+  "clearSearch": "Xóa tìm kiếm",
+  "results": "Kết quả tìm kiếm",
+  "searching": "Đang tìm kiếm…",
+  "noMatch": "Không có nội dung nào trong tài liệu khớp với “{query}”.",
+  "untranslated": "Trang này chưa được dịch nên đang hiển thị bằng tiếng Anh."
+}

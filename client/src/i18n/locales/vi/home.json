@@ -1,0 +1,319 @@
+{
+  "_review": ["*"],
+  "common": {
+    "untitled": "Không có tiêu đề",
+    "loading": "Đang tải...",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "save": "Lưu",
+    "slideCount": {
+      "one": "{count} trang chiếu",
+      "other": "{count} trang chiếu"
+    }
+  },
+  "header": {
+    "landingTitle": "Trang giới thiệu",
+    "site": "Trang web",
+    "supportTitle": "Trợ giúp, báo cáo sự cố và email hỗ trợ",
+    "support": "Hỗ trợ",
+    "adminTitle": "Lượt đăng ký, dung lượng lưu trữ và mức sử dụng máy chủ",
+    "admin": "Quản trị",
+    "lightTheme": "Chuyển sang giao diện sáng",
+    "darkTheme": "Chuyển sang giao diện tối",
+    "teamsTitle": "Các nhóm của bạn, thành viên và liên kết mời",
+    "createTeamTitle": "Tạo nhóm để chia sẻ bài trình bày và thư mục",
+    "teams": "Nhóm",
+    "forkTitle": "Nhập bài trình bày từ kho GitHub",
+    "fork": "Fork từ Git",
+    "beamerTitle": "Tạo bài trình bày từ mã nguồn LaTeX Beamer",
+    "beamerTeamTitle": "Tạo bài trình bày trong {team} từ mã nguồn LaTeX Beamer",
+    "fromBeamer": "Từ Beamer",
+    "newTeamTitle": "Bài trình bày mới trong {team}",
+    "newPresentation": "Bài trình bày mới"
+  },
+  "notes": {
+    "deletion": "Tài khoản của bạn sẽ bị xóa vào {date}.",
+    "keepAccount": "Giữ tài khoản của tôi",
+    "rewardUntil": "Bạn có gói Pro đến {date}, {reason}",
+    "rewardThanks": {
+      "one": "nhờ một người đã tham gia qua liên kết mời của bạn.",
+      "other": "nhờ {count} người đã tham gia qua liên kết mời của bạn."
+    },
+    "rewardThanksWelcomed": {
+      "one": "nhờ một người đã tham gia qua liên kết mời của bạn và lời mời bạn nhận được.",
+      "other": "nhờ {count} người đã tham gia qua liên kết mời của bạn và lời mời bạn nhận được."
+    },
+    "rewardGift": "quà chào mừng vì đã tham gia qua liên kết mời.",
+    "rewardAdds": "Mỗi người mới bạn mời sẽ cộng thêm {time}.",
+    "rewardMonth": "một tháng",
+    "rewardDays": {
+      "one": "{count} ngày",
+      "other": "{count} ngày"
+    },
+    "gotIt": "Đã hiểu",
+    "surveyLabel": "Về bạn",
+    "survey": "<b>Cùng định hình Parallax.</b> Hãy cho chúng tôi biết đôi chút về bạn: bốn câu hỏi không bắt buộc, chưa đến một phút.",
+    "answer": "Trả lời",
+    "teamWaiting": "Cảm ơn bạn! Nhóm của bạn đang được thiết lập và sẽ mở tại đây sau vài giây.",
+    "teamSlow": "Thanh toán của bạn đã thành công, nhưng nhóm vẫn chưa xuất hiện. Hãy tải lại sau một phút; nếu vẫn chưa có, hãy gửi email đến {email}."
+  },
+  "limit": {
+    "note": {
+      "one": "Gói {plan} chứa được {count} bài trình bày. Hãy xóa một bài để tạo bài khác.",
+      "other": "Gói {plan} chứa được {count} bài trình bày. Hãy xóa một bài để tạo bài khác."
+    },
+    "locked": {
+      "one": "{count} bài cũ hơn ở chế độ chỉ đọc: bạn vẫn có thể mở, trình chiếu, chia sẻ và sao chép bài đó.",
+      "other": "{count} bài cũ hơn ở chế độ chỉ đọc: bạn vẫn có thể mở, trình chiếu, chia sẻ và sao chép các bài đó."
+    },
+    "seePlans": "Xem các gói"
+  },
+  "sidebar": {
+    "label": "Bài trình bày",
+    "myPresentations": "Bài trình bày của tôi",
+    "teams": "Nhóm"
+  },
+  "decks": {
+    "heading": "Bài trình bày của tôi",
+    "rootName": "Bài trình bày của tôi",
+    "emptyText": "Tạo bài trình bày đầu tiên để bắt đầu",
+    "sharedWithYou": "Được chia sẻ với bạn",
+    "owner": "Chủ sở hữu"
+  },
+  "card": {
+    "ownedBy": "Thuộc sở hữu của {name}",
+    "by": "Bởi {name}",
+    "inFolder": "trong {folder}",
+    "lockedShared": "Vượt giới hạn gói của chủ sở hữu: có thể mở và trình chiếu, nhưng không thể chỉnh sửa",
+    "lockedOwn": "Vượt giới hạn gói của bạn: có thể mở, trình chiếu, chia sẻ và sao chép, nhưng không thể chỉnh sửa. Hãy nâng cấp hoặc xóa một bài trình bày mới hơn để chỉnh sửa bài này.",
+    "readOnly": "Chỉ đọc"
+  },
+  "deckMenu": {
+    "view": "Xem",
+    "edit": "Chỉnh sửa",
+    "move": "Di chuyển",
+    "leave": "Rời khỏi",
+    "editableCopy": "Tạo bản sao có thể chỉnh sửa",
+    "duplicate": "Nhân bản",
+    "saveTeamTemplate": "Lưu làm mẫu của nhóm",
+    "delete": "Xóa",
+    "deleteConfirm": "Xóa bài trình bày này? Không thể hoàn tác thao tác này.",
+    "leaveConfirm": "Rời khỏi “{title}”? Bạn sẽ không thể mở lại bài này trừ khi {owner} mời bạn.",
+    "theOwner": "chủ sở hữu"
+  },
+  "templates": {
+    "heading": "Mẫu của tôi",
+    "newTemplate": "Mẫu mới",
+    "untitled": "Mẫu không có tiêu đề",
+    "edit": "Chỉnh sửa mẫu",
+    "use": "Dùng mẫu",
+    "delete": "Xóa mẫu",
+    "deleteConfirm": "Xóa mẫu này?",
+    "starterTitle": "Tiêu đề mẫu",
+    "starterText": "Chỉnh sửa mẫu này"
+  },
+  "teamTemplate": {
+    "prompt": "Đặt tên cho mẫu của nhóm",
+    "defaultName": "{title} (mẫu)",
+    "saved": "Đã lưu “{title}” vào các mẫu của nhóm. Hãy tạo một bài trình bày trong nhóm để sử dụng mẫu này.",
+    "deleteConfirm": "Xóa mẫu của nhóm “{title}”? Các bài trình bày đã tạo từ mẫu này vẫn được giữ lại.",
+    "title": "Mẫu của nhóm",
+    "titleFrom": "Mẫu của nhóm, từ {name}",
+    "label": "Mẫu của nhóm",
+    "deleteTitle": "Xóa mẫu của nhóm “{title}”",
+    "deleteLabel": "Xóa mẫu của nhóm {title}"
+  },
+  "create": {
+    "title": "Bài trình bày mới",
+    "inPlace": "Bài trình bày mới trong {name}",
+    "theTeam": "nhóm",
+    "theFolder": "thư mục",
+    "titleLabel": "Tiêu đề",
+    "titlePlaceholder": "Bài trình bày của tôi",
+    "startFrom": "Bắt đầu từ",
+    "blank": "Trống",
+    "theme": "Chủ đề",
+    "transition": "Hiệu ứng chuyển trang",
+    "transitions": {
+      "none": "Không có",
+      "fade": "Mờ dần",
+      "slide": "Trượt",
+      "convex": "Lồi",
+      "concave": "Lõm",
+      "zoom": "Thu phóng"
+    },
+    "creating": "Đang tạo...",
+    "create": "Tạo"
+  },
+  "fork": {
+    "title": "Fork từ GitHub",
+    "intro": "Nhập bài trình bày từ bất kỳ kho GitHub nào đã được xuất bởi Parallax.",
+    "repoUrl": "URL kho",
+    "scanning": "Đang quét...",
+    "browse": "Duyệt",
+    "found": {
+      "one": "Tìm thấy {count} bài trình bày trong <repo>{repo}</repo>",
+      "other": "Tìm thấy {count} bài trình bày trong <repo>{repo}</repo>"
+    },
+    "forking": "Đang fork...",
+    "fork": "Fork",
+    "noneFound": "Không tìm thấy bài trình bày nào trong kho này.",
+    "browseFailed": "Không thể duyệt kho",
+    "failed": "Tạo bản sao thất bại"
+  },
+  "uploads": {
+    "storage": "Dung lượng lưu trữ",
+    "title": "Tệp đã tải lên",
+    "count": {
+      "one": "({count} tệp)",
+      "other": "({count} tệp)"
+    },
+    "filter": "Lọc theo tên, loại hoặc bài trình chiếu...",
+    "clear": "Xóa",
+    "none": "Chưa có tệp nào được tải lên.",
+    "noMatch": "Không có tệp nào khớp với bộ lọc.",
+    "file": "Tệp",
+    "presentation": "Bài trình chiếu",
+    "size": "Kích thước",
+    "date": "Ngày",
+    "delete": "Xóa tệp",
+    "deleteConfirm": "Xóa tệp này? Nếu tệp đang được dùng trong một bài trình chiếu, hình ảnh/phương tiện sẽ bị lỗi.",
+    "deleteFailed": "Không thể xóa: {message}",
+    "unknownError": "Lỗi không xác định"
+  },
+  "billing": {
+    "title": "Gói đăng ký",
+    "currentPlan": "Gói hiện tại",
+    "cancelsOn": "Hủy vào {date}",
+    "renewsOn": "Gia hạn vào {date}",
+    "usage": "Mức sử dụng",
+    "presentations": "Bài trình chiếu",
+    "storage": "Dung lượng lưu trữ",
+    "educationPrice": "Giá giáo dục: {discount} cho địa chỉ {domain} của bạn, được trừ khi thanh toán.",
+    "upgrade": "Nâng cấp lên {plan} — {price}",
+    "yearly": "hằng năm",
+    "monthly": "hằng tháng",
+    "educationHint": "Học sinh, sinh viên và nhà giáo được {discount}: hãy thêm email trường vào tài khoản (ảnh đại diện › Quản lý tài khoản › Địa chỉ email), xác minh email đó, rồi quay lại đây.",
+    "promoCode": "Bạn có mã khuyến mãi? Bạn có thể nhập mã khi thanh toán.",
+    "resume": "Tiếp tục gói đăng ký",
+    "cancelRenewal": "Hủy gia hạn",
+    "manageTitle": "Thẻ, hóa đơn và kỳ thanh toán theo tháng hoặc năm của bạn, trên Stripe",
+    "manage": "Quản lý thanh toán",
+    "checkoutFailed": "Không thể bắt đầu thanh toán",
+    "cancelConfirm": "Hủy gói đăng ký {plan}? Bạn vẫn có quyền truy cập đến hết kỳ thanh toán hiện tại.",
+    "cancelFailed": "Không thể hủy",
+    "portalFailed": "Không thể mở trang thanh toán",
+    "resumeFailed": "Không thể tiếp tục"
+  },
+  "browser": {
+    "folders": "Thư mục",
+    "rename": "Đổi tên",
+    "renameLabel": "Đổi tên {name}",
+    "deleteFolder": "Xóa thư mục",
+    "deleteLabel": "Xóa {name}",
+    "deleteConfirm": "Xóa thư mục “{name}”? Nội dung bên trong sẽ được chuyển lên {place}.",
+    "quoted": "“{name}”",
+    "folderName": "Tên thư mục",
+    "newFolder": "Thư mục mới",
+    "newFolderName": "Tên thư mục mới",
+    "showAs": "Hiển thị dạng",
+    "tiles": "Ô",
+    "list": "Danh sách",
+    "name": "Tên",
+    "slides": "Trang chiếu",
+    "modified": "Sửa đổi",
+    "actions": "Thao tác",
+    "newPresentation": "Bài trình chiếu mới",
+    "newPresentationTile": "Bài trình chiếu mới",
+    "items": {
+      "one": "{count} mục",
+      "other": "{count} mục"
+    },
+    "open": "Mở {name}",
+    "emptyFolder": "Thư mục này trống",
+    "empty": "Chưa có bài trình chiếu nào"
+  },
+  "team": {
+    "lapsed": "Gói đăng ký của nhóm này đã kết thúc, vì vậy các bài trình chiếu có thể được mở và trình chiếu nhưng không thể thay đổi.",
+    "madeBy": "Tạo bởi",
+    "empty": "Chưa có bài trình chiếu nào của nhóm",
+    "emptyText": "Tạo một bài tại đây, hoặc chuyển một bài của bạn vào từ thẻ của bài đó.",
+    "usedOf": "Đã dùng {used} / {limit}",
+    "used": "Đã dùng {used}",
+    "viewer": " · Bạn là người xem: bạn có thể mở và trình chiếu các bài này, nhưng không thể thay đổi",
+    "members": "Thành viên"
+  },
+  "moveDialog": {
+    "title": "Di chuyển “{title}”",
+    "to": "Đến",
+    "personal": "Bài trình chiếu của tôi",
+    "folder": "Thư mục",
+    "noFolder": "Không nằm trong thư mục",
+    "loading": "Đang tải…",
+    "stays": "Bài vẫn ở chỗ cũ, trong thư mục bạn chọn.",
+    "becomesYours": "Bài sẽ thuộc về bạn: bài rời khỏi nhóm, và các tệp của bài được tính vào dung lượng lưu trữ và gói của bạn.",
+    "leavesTeam": "Bài rời khỏi nhóm. Các tệp của bài được tính vào dung lượng lưu trữ và gói của bạn.",
+    "toTeam": "Mọi người trong {team} sẽ có thể mở bài này, và các tệp của bài sẽ được tính vào dung lượng lưu trữ của nhóm.",
+    "theTeam": "nhóm",
+    "moving": "Đang di chuyển…",
+    "move": "Di chuyển"
+  },
+  "themes": {
+    "sampleTitle": "Tiêu đề bài trình chiếu",
+    "sampleSubtitle": "Tiêu đề phụ",
+    "label": "Chủ đề",
+    "dark": "{name}, tối",
+    "light": "{name}, sáng",
+    "panel": "Chủ đề",
+    "close": "Đóng chủ đề",
+    "colors": "Màu sắc",
+    "text": "Văn bản",
+    "hint": "Màu trang, văn bản và tiêu đề của mọi trang chiếu không có nền riêng. Bauhaus và Pixel còn có phông chữ và phong cách riêng: di chuột lên một chủ đề để xem nó thêm gì. Phông chữ bạn chọn trong Cài đặt › Phông chữ hoặc thẻ Văn bản sẽ được ưu tiên.",
+    "customize": "Tùy chỉnh màu sắc"
+  },
+  "cloud": {
+    "heading": "Từ tài khoản Parallax của bạn",
+    "intro": "Đăng nhập để lưu một bản sao các bài trình chiếu Parallax trên máy tính này, để bạn có thể trình chiếu và chỉnh sửa mà không cần mạng. Các thay đổi thực hiện tại đây sẽ được gửi đến tài khoản của bạn khi bạn trực tuyến trở lại.",
+    "signIn": "Đăng nhập vào Parallax",
+    "waiting": "Hãy hoàn tất đăng nhập trong trình duyệt…",
+    "signedInAs": "Đã đăng nhập với {email}",
+    "synced": "Đã đồng bộ {time}",
+    "neverSynced": "Chưa đồng bộ",
+    "syncing": "Đang đồng bộ…",
+    "syncingCount": "Đang đồng bộ {done} / {total}…",
+    "offline": "Ngoại tuyến: bản sao từ {time}",
+    "offlineNever": "Ngoại tuyến: chưa sao chép gì",
+    "signedOutBySite": "Máy tính này đã bị đăng xuất trong phần cài đặt tài khoản của bạn. Bản sao bên dưới là từ {time}; hãy đăng nhập lại để luôn cập nhật.",
+    "problem": "Đồng bộ thất bại: {message}",
+    "syncNow": "Đồng bộ ngay",
+    "signOut": "Đăng xuất",
+    "signOutConfirm": "Đăng xuất khỏi Parallax trên máy tính này? Bản sao sẽ bị xóa khỏi máy tính này; các bài trình chiếu vẫn còn trong tài khoản của bạn.",
+    "signOutConfirmUnsent": {
+      "one": "{count} bài trình chiếu có thay đổi trên máy tính này chưa được gửi đến tài khoản của bạn. Vẫn đăng xuất? Những thay đổi đó sẽ bị mất.",
+      "other": "{count} bài trình chiếu có thay đổi trên máy tính này chưa được gửi đến tài khoản của bạn. Vẫn đăng xuất? Những thay đổi đó sẽ bị mất."
+    },
+    "empty": "Chưa có bài trình chiếu nào để sao chép.",
+    "present": "Trình chiếu",
+    "presentLabel": "Trình chiếu {title}",
+    "edit": "Chỉnh sửa",
+    "editLabel": "Chỉnh sửa {title}",
+    "shared": "Đã chia sẻ",
+    "filesMissing": "Thiếu một số tệp",
+    "unsent": "Thay đổi chưa được đồng bộ",
+    "refused": "Không còn trong tài khoản của bạn",
+    "filesNotSent": {
+      "one": "{count} tệp chưa được tải lên",
+      "other": "{count} tệp chưa được tải lên"
+    },
+    "filesNotSentFull": {
+      "one": "{count} tệp chưa được tải lên: bộ nhớ đã đầy",
+      "other": "{count} tệp chưa được tải lên: bộ nhớ đã đầy"
+    },
+    "status": {
+      "synced": "Đã đồng bộ",
+      "syncing": "Đang đồng bộ",
+      "offline": "Ngoại tuyến",
+      "signedOut": "Đã đăng xuất"
+    }
+  }
+}

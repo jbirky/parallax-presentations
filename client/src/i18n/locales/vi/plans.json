@@ -1,0 +1,29 @@
+{
+  "_review": ["*"],
+  "unlimited": "Không giới hạn số bài trình chiếu",
+  "max": {
+    "one": "Tối đa {count} bài trình chiếu",
+    "other": "Tối đa {count} bài trình chiếu"
+  },
+  "storage": "{size} dung lượng lưu trữ",
+  "filesUpTo": "Mỗi tệp tối đa {size}",
+  "percentOff": "Giảm {percent}%",
+  "amountOff": "Giảm {amount}",
+  "forMonths": {
+    "one": "{amount} trong {count} tháng",
+    "other": "{amount} trong {count} tháng"
+  },
+  "firstTime": "{amount} cho lần đầu",
+  "by": {
+    "month": "theo tháng",
+    "year": "theo năm"
+  },
+  "per": {
+    "month": "{amount} mỗi tháng",
+    "year": "{amount} mỗi năm"
+  },
+  "perSeat": {
+    "month": "{amount} mỗi người dùng mỗi tháng",
+    "year": "{amount} mỗi người dùng mỗi năm"
+  }
+}

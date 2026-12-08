@@ -28,7 +28,7 @@ describe('the phone’s page in the phone’s language', () => {
   it('has every word of English in each language, falling back to English', () => {
     const en = serverWords('en', 'join')
     assert.ok(Object.keys(en).length > 50)
-    for (const lang of ['es', 'zh', 'de', 'fr', 'ja', 'pt', 'ar', 'nl', 'ko', 'ru']) {
+    for (const lang of ['es', 'zh', 'de', 'fr', 'ja', 'pt', 'ar', 'nl', 'ko', 'ru', 'vi']) {
       assert.deepEqual(Object.keys(serverWords(lang, 'join')).sort(), Object.keys(en).sort())
     }
     assert.equal(serverWords('xx', 'join').join, 'Join')

@@ -33594,8 +33594,164 @@ var viewer_default11 = {
   }
 };
 
+// client/src/i18n/locales/vi/viewer.json
+var viewer_default12 = {
+  _review: ["*"],
+  deck: {
+    untitled: "Bài trình bày",
+    references: "Tài liệu tham khảo"
+  },
+  controls: {
+    fullscreen: "Toàn màn hình",
+    fullscreenTitle: "Vào chế độ toàn màn hình (F)",
+    overview: "Tổng quan",
+    overviewTitle: "Tổng quan trang chiếu (G)",
+    slides: "Trang chiếu",
+    noSection: "(Không có phần)"
+  },
+  frames: {
+    graph: "Đồ thị",
+    model: "Mô hình 3D",
+    molecule: "Phân tử"
+  },
+  print: {
+    pdfTitle: "{title} — PDF",
+    pages: {
+      one: "{n} trang (đã mở rộng các phân đoạn)",
+      other: "{n} trang (đã mở rộng các phân đoạn)"
+    },
+    backgroundHint: "bật {setting} trong cài đặt in",
+    backgroundGraphics: "Đồ họa nền",
+    print: "In / Lưu dưới dạng PDF"
+  },
+  poll: {
+    next: "Tiếp →",
+    answer: "Đáp án: {answer}",
+    answerRange: "Trả lời bằng một số từ {min} đến {max}",
+    answersWhenClosed: "Câu trả lời sẽ hiển thị khi kết thúc bình chọn",
+    answerWords: "Trả lời bằng một từ hoặc cụm từ ngắn",
+    wordsWhenClosed: "Các từ sẽ hiển thị khi kết thúc bình chọn",
+    waitingForWords: "Đang chờ các từ",
+    askFromPhone: "Đặt câu hỏi từ điện thoại trong Live Present",
+    more: "+ {n} nữa",
+    questionsComing: "Câu hỏi sẽ hiển thị ở đây khi được gửi đến",
+    marketGame: "Trò chơi thị trường: khán giả mua và bán trên điện thoại trong Live Present",
+    orders: {
+      one: "Đã nhận {n} lệnh",
+      other: "Đã nhận {n} lệnh"
+    },
+    buyersSellers: "{buyers} người mua · {sellers} người bán",
+    marketHow: "Người mua trả giá; người bán chào giá.",
+    units: "{n} đơn vị",
+    demand: "Cầu (giá mua)",
+    supply: "Cung (giá bán)",
+    dashed: "Nét đứt: giá trị và chi phí thực",
+    supplyDemand: "Cung và cầu",
+    priceLine: "Giá {price}",
+    equilibrium: "Cân bằng {price}",
+    answers: {
+      one: "{n} câu trả lời",
+      other: "{n} câu trả lời"
+    },
+    average: "trung bình {average}",
+    waiting: "{n} đang chờ duyệt",
+    trades: {
+      one: "{n} giao dịch",
+      other: "{n} giao dịch"
+    },
+    tradesOf: {
+      one: "{n} giao dịch trên {possible} giao dịch có thể",
+      other: "{n} giao dịch trên {possible} giao dịch có thể"
+    },
+    gains: "{percent}% lợi ích có thể đạt được",
+    price: "giá {price}",
+    noPrice: "không có giá: không giá mua nào khớp với giá bán",
+    median: "trung vị {median}",
+    questionsLive: "Câu hỏi sẽ hiển thị ở đây trong Live Present",
+    onceApproved: "sau khi bạn duyệt",
+    marketOpen: "Thị trường {state}",
+    marketClosed: "Thị trường {state}",
+    ordersLive: "Các lệnh sẽ hiển thị ở đây trong Live Present",
+    votingOpen: "Bình chọn đang {state}",
+    winnerNext: "kết quả thắng sẽ hiển thị tiếp theo",
+    pickAll: "chọn tất cả các đáp án phù hợp",
+    votingClosed: "Bình chọn {state}",
+    marketOpenWord: "mở",
+    marketClosedWord: "đóng",
+    votingOpenWord: "mở",
+    votingClosedWord: "đã đóng",
+    wordsLive: "Các từ sẽ hiển thị ở đây trong Live Present",
+    ratingsLive: "Đánh giá sẽ hiển thị ở đây trong Live Present",
+    winnerSlideNext: "Trang chiếu của câu trả lời thắng sẽ hiển thị tiếp theo",
+    votesLive: "Phiếu bầu sẽ hiển thị ở đây trong Live Present",
+    severalAllowed: "được chọn nhiều đáp án",
+    fromTo: "từ {min} đến {max}",
+    clickToGo: "Nhấp vào một câu trả lời để chuyển đến trang chiếu của nó",
+    answerOnPhone: "Trả lời trên điện thoại: {link}",
+    scanOrGo: "Quét mã, hoặc truy cập",
+    waitingForAnswers: "Đang chờ câu trả lời"
+  },
+  annotate: {
+    toolbar: "Chú thích",
+    toggle: "Chú thích (D)",
+    pen: "Bút",
+    highlighter: "Bút đánh dấu",
+    eraser: "Tẩy (E)",
+    laser: "Bút laser",
+    red: "Đỏ",
+    orange: "Cam",
+    green: "Xanh lá",
+    blue: "Xanh dương",
+    purple: "Tím",
+    white: "Trắng",
+    black: "Đen",
+    thin: "Mảnh",
+    medium: "Vừa",
+    thick: "Dày",
+    undo: "Hoàn tác (Ctrl+Z)",
+    clear: "Xóa trang chiếu",
+    clearConfirm: "Xóa nét vẽ trên trang chiếu này?",
+    newBoard: "Bảng mới sau trang chiếu này",
+    board: "Bảng",
+    deleteBoard: "Xóa bảng này",
+    deleteBoardConfirm: "Xóa bảng này và nét vẽ trên đó?",
+    stop: "Dừng chú thích (Esc)",
+    done: "Xong",
+    saving: "Đang lưu…",
+    saved: "Đã lưu",
+    keptLocally: "Đã lưu trên thiết bị này. Nội dung sẽ được lưu khi bạn mở lại bài trình bày."
+  },
+  presenter: {
+    windowTitle: "Người trình bày — {title}",
+    slideOf: "Trang chiếu {n} / {total}",
+    prev: "← Trước",
+    prevTitle: "Trước (←)",
+    next: "Tiếp →",
+    nextTitle: "Tiếp (→)",
+    elapsed: "Thời gian từ lúc bắt đầu",
+    notes: "Ghi chú của người trình bày",
+    noNotes: "Không có ghi chú cho trang chiếu này",
+    upcoming: "Các trang chiếu tiếp theo",
+    presentingIn: "Đang trình bày bằng {language}",
+    showSourceNotes: "Hiển thị ghi chú bằng {language}",
+    sourceNotes: "Ghi chú bằng {language}"
+  },
+  elements: {
+    play: "Phát",
+    stop: "Dừng",
+    zoomIn: "Phóng to",
+    zoomOut: "Thu nhỏ",
+    showWhole: "Hiển thị toàn bộ hình",
+    fade: "Chuyển mờ dần giữa các hình ảnh"
+  },
+  language: {
+    choose: "Ngôn ngữ",
+    machine: "Dịch máy"
+  }
+};
+
 // client/src/i18n/viewer.js
-var FILES = { en: viewer_default, es: viewer_default2, zh: viewer_default3, de: viewer_default4, fr: viewer_default5, ja: viewer_default6, pt: viewer_default7, ar: viewer_default8, nl: viewer_default9, ko: viewer_default10, ru: viewer_default11 };
+var FILES = { en: viewer_default, es: viewer_default2, zh: viewer_default3, de: viewer_default4, fr: viewer_default5, ja: viewer_default6, pt: viewer_default7, ar: viewer_default8, nl: viewer_default9, ko: viewer_default10, ru: viewer_default11, vi: viewer_default12 };
 var VIEWER_LANGUAGES = Object.keys(FILES);
 function flatten(obj, prefix = "", out = {}) {
   for (const [k, v] of Object.entries(obj || {})) {
@@ -59017,6 +59173,42 @@ var HERO_WORDS = {
       "disk": "القرص المرئي وحده",
       "total": "القرص + هالة المادة المظلمة",
       "measured": "السرعات المقيسة"
+    }
+  },
+  "vi": {
+    "fields": {
+      "astronomy": "Thiên văn học",
+      "physics": "Vật lý",
+      "mathematics": "Toán học"
+    },
+    "galaxy": {
+      "title": "Vì sao các thiên hà quay quá nhanh",
+      "text": "Nếu chỉ có đĩa nhìn thấy được, các ngôi sao ở rìa ngoài phải quay chậm lại. Nhưng chúng không chậm lại: một quầng vật chất tối giữ cho đường cong luôn phẳng."
+    },
+    "higgs": {
+      "title": "Hợp nhất gluon tạo ra hạt Higgs",
+      "text": "Cách LHC tạo ra phần lớn các boson Higgs: hai gluon, mỗi hạt đến từ một proton, gặp nhau qua một vòng quark top.",
+      "hint": "Nhấn {key} để vẽ lần lượt từng hàm truyền",
+      "captions": [
+        "Hai gluon, mỗi hạt đến từ một proton,",
+        "hợp nhất qua một vòng quark top",
+        "và tạo ra một boson Higgs."
+      ]
+    },
+    "euclid": {
+      "title": "Euclid I.1: tam giác đều",
+      "text": "Mệnh đề đầu tiên của bộ Cơ sở: hai đường tròn, mỗi đường đi qua tâm của đường kia, cắt nhau tại đỉnh thứ ba của tam giác.",
+      "hint": "Nhấn {key} để vẽ từng bước, rồi kéo A hoặc B"
+    },
+    "chart": {
+      "halo": "Khối lượng quầng tối",
+      "scale": "Chiều dài thang đĩa",
+      "aria": "Đường cong quay: tốc độ quỹ đạo đo được vẫn phẳng ở xa tâm, giống như đĩa có quầng tối, chứ không giống chỉ riêng đĩa nhìn thấy được",
+      "distance": "Khoảng cách từ tâm",
+      "speed": "Tốc độ quỹ đạo",
+      "disk": "Chỉ riêng đĩa nhìn thấy được",
+      "total": "Đĩa + quầng tối",
+      "measured": "Tốc độ đo được"
     }
   }
 };

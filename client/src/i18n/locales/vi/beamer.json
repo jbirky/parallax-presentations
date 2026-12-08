@@ -1,0 +1,121 @@
+{
+  "_review": ["*"],
+  "titleInsert": "Trang chiếu từ LaTeX Beamer",
+  "titleNew": "Bản trình bày mới từ LaTeX Beamer",
+  "intro": "Các frame trở thành trang chiếu bạn có thể chỉnh sửa: văn bản, công thức toán, danh sách, hình, bảng, các bước và ghi chú.",
+  "help": "Beamer được chuyển đổi thế nào",
+  "close": "Đóng",
+  "defaultTitle": "Bài trình bày Beamer",
+  "thumb": {
+    "latexTable": "Bảng LaTeX",
+    "stepByStep": "Hiển thị từng bước",
+    "steps": {
+      "one": "{count} bước",
+      "other": "{count} bước"
+    }
+  },
+  "errors": {
+    "source": "Không đọc được mã nguồn này: {error}",
+    "files": "Không đọc được các tệp đó: {error}",
+    "upload": "Một hình chưa tải lên được",
+    "generic": "Đã xảy ra lỗi",
+    "layout": "Không dàn trang được các trang chiếu: {error}"
+  },
+  "busy": {
+    "uploading": "Đang tải hình lên ({n}/{total})…",
+    "making": "Đang tạo bản trình bày…",
+    "adding": "Đang thêm trang chiếu…",
+    "readingFigures": "Đang đọc hình…"
+  },
+  "files": {
+    "drop": "Thả tệp <code>.tex</code>, tệp <code>.zip</code> của dự án (như Overleaf tải xuống), tệp <code>.bib</code> hoặc hình vào đây.",
+    "figures": {
+      "one": "{count} hình",
+      "other": "{count} hình"
+    },
+    "choose": "Chọn tệp"
+  },
+  "source": {
+    "label": "Mã nguồn Beamer",
+    "placeholder": "Nhập hoặc dán mã nguồn Beamer: cả tài liệu hoặc chỉ một vài frame.",
+    "example": "Bắt đầu từ một ví dụ"
+  },
+  "options": {
+    "look": "Giao diện",
+    "light": "Sáng",
+    "dark": "Tối",
+    "steps": "Các bước",
+    "stepsTitle": "\\pause và overlay như <2->",
+    "buildUp": "Hiện dần từng trang chiếu",
+    "slidePerStep": "Mỗi bước một trang chiếu",
+    "finalOnly": "Chỉ bước cuối",
+    "size": "Kích thước",
+    "asSource": "Như mã nguồn",
+    "asSourceRatio": "Như mã nguồn ({ratio})",
+    "selectAll": "Chọn tất cả",
+    "selectNone": "Bỏ chọn tất cả"
+  },
+  "notes": {
+    "title": "Ghi chú",
+    "missingCount": {
+      "one": "Không tìm thấy {count} hình",
+      "other": "Không tìm thấy {count} hình"
+    },
+    "unlinkedCount": {
+      "one": "{count} trích dẫn không có mục tương ứng",
+      "other": "{count} trích dẫn không có mục tương ứng"
+    },
+    "crowdedCount": {
+      "one": "{count} frame quá chật",
+      "other": "{count} frame quá chật"
+    },
+    "warningCount": {
+      "one": "{count} ghi chú",
+      "other": "{count} ghi chú"
+    },
+    "missing": "Không tìm thấy: {list}. Hãy thả các hình hoặc tệp .zip của dự án vào đây; cho đến lúc đó chúng hiển thị dưới dạng ô trống.",
+    "unreadable": "Không thể hiển thị: {list}.",
+    "unreadableEps": "Không thể hiển thị: {list} (hình EPS cần được chuyển sang PDF hoặc PNG trước).",
+    "unlinked": "Các trích dẫn có khóa không nằm trong tệp .bib nào được cung cấp sẽ hiển thị là [key]. Hãy thả tệp .bib vào để liên kết chúng với danh mục tài liệu tham khảo.",
+    "crowded": {
+      "one": "Frame {list} vẫn bị tràn sau khi thu nhỏ; hãy kiểm tra sau khi nhập.",
+      "other": "Các frame {list} vẫn bị tràn sau khi thu nhỏ; hãy kiểm tra sau khi nhập."
+    },
+    "frames": {
+      "one": "(frame {list})",
+      "other": "(các frame {list})"
+    }
+  },
+  "preview": {
+    "empty1": "Các trang chiếu hiển thị ở đây khi bạn nhập.",
+    "empty2": "Mỗi frame trở thành một trang chiếu, hoặc mỗi bước một trang chiếu nếu bạn chọn.",
+    "noFrames": "Chưa có frame nào: frame có dạng <code>{code}</code>.",
+    "titlePage": "Trang tiêu đề",
+    "untitled": "Không có tiêu đề",
+    "slides": {
+      "one": "{count} trang chiếu",
+      "other": "{count} trang chiếu"
+    }
+  },
+  "footer": {
+    "frames": {
+      "one": "{chosen}/{count} frame",
+      "other": "{chosen}/{count} frame"
+    },
+    "slides": {
+      "one": "{count} trang chiếu",
+      "other": "{count} trang chiếu"
+    },
+    "references": {
+      "one": "{count} tài liệu tham khảo trong .bib",
+      "other": "{count} tài liệu tham khảo trong .bib"
+    },
+    "cancel": "Hủy",
+    "create": "Tạo bản trình bày",
+    "addNone": "Thêm trang chiếu",
+    "add": {
+      "one": "Thêm {count} trang chiếu",
+      "other": "Thêm {count} trang chiếu"
+    }
+  }
+}

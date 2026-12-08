@@ -1,0 +1,960 @@
+{
+  "_review": ["*"],
+  "harmonics": {
+    "source": {
+      "single": "Một hàm",
+      "sum": "Tổng",
+      "cap": "Chỏm cầu",
+      "sky": "Bầu trời ngẫu nhiên"
+    },
+    "partAuto": "Giá trị: có dấu khi là số thực, tô màu theo pha khi là số phức",
+    "view": {
+      "lobes": "Thùy",
+      "sphere": "Mặt cầu",
+      "sphereTitle": "Mặt cầu đơn vị tô màu theo f",
+      "shape": "Hình dạng",
+      "map": "Bản đồ",
+      "mapTitle": "Bản đồ Mollweide hoặc plate carrée",
+      "table": "Bảng",
+      "tableTitle": "Mọi hàm điều hòa đến một giá trị ℓ"
+    },
+    "motion": {
+      "none": "Đứng yên",
+      "spin": "Xoay",
+      "wave": "Sóng",
+      "waveTitle": "Nhân với e^(−iωt): hàm điều hòa phức thì lan truyền, hàm thực thì đứng"
+    },
+    "norm": {
+      "orthonormal": "Trực chuẩn (vật lý)",
+      "4pi": "4π (trắc địa)",
+      "schmidt": "Bán chuẩn hóa Schmidt (địa từ)",
+      "unnormalized": "Không chuẩn hóa"
+    },
+    "build": {
+      "m": "Từng m của ℓ này",
+      "l": "ℓ = 0, 1, … đến giá trị này",
+      "band": "Giới hạn dải 1, 2, 4, … (chỏm cầu hoặc bầu trời)",
+      "terms": "Một tổng, từng số hạng một"
+    },
+    "stepDown": "Giảm {name}",
+    "stepUp": "Tăng {name}",
+    "copyFailed": "Không thể sao chép: {message}",
+    "err": {
+      "band": "Giới hạn dải cần chỏm cầu hoặc bầu trời ngẫu nhiên.",
+      "terms": "Từng số hạng một cần một tổng đọc được.",
+      "one": "Như vậy chỉ tạo ra một hình."
+    },
+    "startFrom": "Bắt đầu từ",
+    "startingPoint": "Điểm bắt đầu…",
+    "editingStep": "Đang sửa bước {n}",
+    "editingStart": "Đang sửa phần bắt đầu",
+    "function": "Hàm",
+    "atChar": "{error} (tại ký tự {pos})",
+    "readsAs": "Được đọc là",
+    "sumNote": "Y(ℓ,m) theo dạng bên dưới; Y_ℓ^m là phức; Y_{ℓ,m} và các tên như p_x, d_{xy}, d_z2 là thực. Hệ số có thể dùng i, sqrt và pi.",
+    "form": "Dạng",
+    "complex": "Phức Yₗᵐ",
+    "real": "Thực (orbital)",
+    "radius": "Bán kính α",
+    "seed": "Hạt giống {seed}",
+    "newDraw": "Lấy mẫu mới",
+    "show": "Hiển thị",
+    "viewLabel": "Chế độ xem",
+    "amplitude": "Biên độ ε",
+    "plate": "Plate carrée",
+    "eastLeft": "Kinh độ tăng về bên trái, như trên bầu trời",
+    "upTo": "Đến ℓ =",
+    "eachAs": "Mỗi hàm dưới dạng",
+    "aSphere": "Mặt cầu",
+    "motionLabel": "Chuyển động",
+    "speed": "Tốc độ",
+    "nodes": "Đường nút (mặt cầu, hình dạng, bản đồ)",
+    "axes": "Trục",
+    "key": "Chú giải màu",
+    "label": "Nhãn",
+    "formula": "Tên và công thức",
+    "colors": "Màu sắc",
+    "dark": "Cho trang chiếu nền tối",
+    "light": "Cho trang chiếu nền sáng",
+    "conventions": "Quy ước",
+    "cs": "Pha Condon–Shortley (−1)<sup>m</sup>",
+    "convNote": "θ được đo từ +z và φ từ +x. Các tùy chọn này thay đổi công thức và trọng số của từng số hạng trong tổng; một hàm điều hòa đơn lẻ luôn được co giãn cho vừa. Hàm điều hòa thực luôn giữ thùy dương của p_x trên +x bất kể pha.",
+    "normalized": ": đã chuẩn hóa.",
+    "capNote": "{count} số hạng. Các gợn sóng ở rìa là hiện tượng Gibbs: chúng hẹp lại khi ℓ tăng nhưng vẫn giữ nguyên độ cao.",
+    "skyNote": "a_ℓm Gauss với Cℓ ∝ ℓ^−{slope}, 2 ≤ ℓ ≤ {lmax}. Tăng ℓ max sẽ thêm chi tiết mà không làm dịch chuyển những gì đã có.",
+    "tableNoteReal": "Mọi hàm điều hòa thực với ℓ ≤ {max}: {count} hình.",
+    "tableNoteComplex": "Mọi hàm điều hòa phức với ℓ ≤ {max}: {count} hình.",
+    "copyPython": "Sao chép Python",
+    "copyTex": "Sao chép TeX",
+    "stepAngle": "Góc của bước {n}",
+    "startAngle": "Góc ban đầu",
+    "keepTitle": "Bắt đầu từ góc đang xoay hiện tại",
+    "keepFirst": "Hãy xoay nó trên canvas trước",
+    "keep": "Giữ góc nhìn này",
+    "resetView": "Đặt lại góc nhìn",
+    "steps": "Các bước",
+    "step": "Bước {n}",
+    "startTitle": "Hình khi trang chiếu mở ra",
+    "start": "Bắt đầu",
+    "captionPlaceholder": "Chú thích cho bước này",
+    "addStepTitle": "Một bước mới sau bước này, hiển thị cùng hình",
+    "addStep": "Thêm bước",
+    "earlier": "Sớm hơn",
+    "later": "Muộn hơn",
+    "removeStep": "Xóa bước này",
+    "wrote": {
+      "one": "Đã tạo phần bắt đầu và {count} bước.",
+      "other": "Đã tạo phần bắt đầu và {count} bước."
+    },
+    "buildUp": "Dựng dần…",
+    "firstStep": "Bước đầu tiên tại bước trang chiếu",
+    "dragNote": "Kéo để xoay, trên canvas khi đã chọn và khi trình chiếu. Khi chuyển từ bước này sang bước khác, hình sẽ biến đổi dần thành hình tiếp theo."
+  },
+  "periodic": {
+    "show": {
+      "all": "Toàn bộ bảng",
+      "periods-1-4": "Chu kỳ 1–4",
+      "main-group": "Nhóm chính (khối s và p)",
+      "periods-1-3": "Chu kỳ 1–3, nhóm chính",
+      "element": "Thẻ của một nguyên tố"
+    },
+    "card": {
+      "gap": "Trong khoảng trống phía trên các kim loại chuyển tiếp",
+      "side": "Bên cạnh bảng"
+    },
+    "colorBy": {
+      "category": "Loại",
+      "block": "Khối (s, p, d, f)",
+      "state": "Trạng thái ở 298 K"
+    },
+    "tileText": {
+      "auto": "Tên (trong bản đồ nhiệt là giá trị)",
+      "mass": "Khối lượng nguyên tử",
+      "valence": "Electron hóa trị",
+      "none": "Không có"
+    },
+    "view": {
+      "boxes": "Ô orbital",
+      "shells": "Lớp vỏ Bohr",
+      "clouds": "Đám mây orbital",
+      "none": "Không hiển thị"
+    },
+    "group3": {
+      "gap": "Sc, Y, rồi 57–71 và 89–103",
+      "la": "Sc, Y, La, Ac",
+      "lu": "Sc, Y, Lu, Lr (IUPAC 2021)"
+    },
+    "hl": {
+      "none": "Không có",
+      "group": "Nhóm",
+      "period": "Chu kỳ",
+      "block": "Một khối",
+      "category": "Một loại",
+      "state": "Trạng thái",
+      "z": "Nguyên tố"
+    },
+    "asAtRest": "Như khi không tương tác",
+    "heatMap": "Bản đồ nhiệt",
+    "elementPlaceholder": "Fe hoặc 26",
+    "elementTitle": "Ký hiệu hoặc số hiệu nguyên tử",
+    "blockOption": "Khối {block}",
+    "symbolsTitle": "Ký hiệu hoặc số hiệu nguyên tử, cách nhau bằng dấu phẩy",
+    "groupsTitle": "Nhóm 1–18, cách nhau bằng dấu phẩy",
+    "periodsTitle": "Chu kỳ 1–7, cách nhau bằng dấu phẩy",
+    "step": "Bước {n}",
+    "slideStep": "· bước trang chiếu {n}",
+    "earlier": "Sớm hơn",
+    "later": "Muộn hơn",
+    "removeStep": "Xóa bước này",
+    "highlight": "Tô sáng",
+    "pinTitle": "Nguyên tố mà thẻ hiển thị và giữ ở bước này",
+    "pin": "Ghim",
+    "trendArrows": "Mũi tên xu hướng",
+    "colorByLabel": "Tô màu theo",
+    "showLabel": "Hiển thị",
+    "cardTitle": "Khoảng trống chỉ có trong bảng đầy đủ và chu kỳ 1–4; ở chỗ khác, thẻ nằm bên cạnh bảng",
+    "cardLabel": "Thẻ",
+    "restTitle": "Nội dung thẻ hiển thị cho đến khi có người trỏ vào một ô, và trong PDF",
+    "rest": "Thẻ hiển thị khi không tương tác",
+    "doubleClick": "Hoặc nhấp đúp vào một ô trên khung vẽ.",
+    "electronsAs": "Hiển thị electron dạng",
+    "tilesShow": "Ô hiển thị",
+    "group3Title": "Những nguyên tố nào nằm dưới scandi và yttri",
+    "group3Label": "Nhóm 3",
+    "colors": "Màu sắc",
+    "dark": "Cho trang chiếu nền tối",
+    "light": "Cho trang chiếu nền sáng",
+    "showCore": "Hiển thị electron lõi",
+    "labels": "Số nhóm và số chu kỳ",
+    "legend": "Chú giải",
+    "source": "“Dữ liệu: PubChem” trên thẻ",
+    "highlightRest": "Tô sáng khi không tương tác",
+    "arrowsTitle": "Mũi tên dọc cạnh trên và cạnh bên, theo chiều tăng của tính chất",
+    "arrowsRest": "Mũi tên xu hướng khi không tương tác",
+    "steps": "Các bước",
+    "addStep": "Thêm bước",
+    "firstStep": "Bước đầu tiên tại bước trang chiếu",
+    "note": "Khi trình chiếu, trỏ vào một ô sẽ hiển thị nó trên thẻ và nhấp sẽ ghim nó; {key} để bỏ ghim. Khung vẽ hiển thị điều này khi được chọn."
+  },
+  "equation": {
+    "style": {
+      "callout": "Chú thích",
+      "brace": "Dấu ngoặc nhọn",
+      "sentence": "Câu"
+    },
+    "anyColor": "Màu bất kỳ",
+    "badName": "Tên số hạng có thể gồm chữ cái, chữ số, - và _, và bắt đầu bằng chữ cái: \"{name}\" không đúng quy tắc này.",
+    "cantWrap": "Phần đó không thể tự làm một số hạng. Nhấp lại để chọn thêm phần xung quanh.",
+    "selectWords": "Trước tiên, hãy chọn một số từ trong câu, rồi nhấp vào số hạng mà chúng mô tả.",
+    "untitled": "Số hạng chưa đặt tên",
+    "before": "Trước",
+    "allTerms": "Tất cả số hạng",
+    "title": "Phương trình tương tác",
+    "howTo": "Cách sử dụng",
+    "equation": "Phương trình",
+    "syntax": "Số hạng được viết dưới dạng <code>{syntax}</code>. Chọn một phần mã nguồn cũng sẽ chọn phần đó trong hình vẽ.",
+    "terms": "Số hạng",
+    "termsCount": "Số hạng ({count})",
+    "noTerms": "Chưa có số hạng nào. Nhấp vào một phần của phương trình ở bên phải, rồi nhấp <b>Tạo số hạng</b>.",
+    "colorOf": "Màu của {name}",
+    "stepTitle": "Bước của trang chiếu khi số hạng được tô màu",
+    "labelPlaceholder": "Nhãn, ví dụ Hàm hợp lý",
+    "label": "Nhãn",
+    "notePlaceholder": "Ý nghĩa (hiển thị cùng nhãn)",
+    "explanation": "Giải thích",
+    "earlier": "Sớm hơn",
+    "moveEarlier": "Chuyển lên sớm hơn",
+    "later": "Muộn hơn",
+    "moveLater": "Chuyển xuống muộn hơn",
+    "removeTitle": "Xóa số hạng (giữ nguyên công thức)",
+    "removeTerm": "Xóa số hạng",
+    "labels": "Nhãn",
+    "labelStyle": "Kiểu nhãn",
+    "calloutHint": "Một khung quanh số hạng, có đường nối tới nhãn và lời giải thích.",
+    "braceHint": "Một dấu ngoặc nhọn dưới (hoặc trên) số hạng, kèm nhãn và lời giải thích.",
+    "sentenceHint": "Một câu dưới phương trình, các cụm từ mang màu của số hạng mà chúng mô tả.",
+    "sentencePlaceholder": "Mô tả phương trình bằng lời",
+    "linkTo": "Liên kết các từ đã chọn với:",
+    "linkSyntax": "Cụm từ được liên kết được viết dưới dạng <code>{syntax}</code>.",
+    "presenting": "Trình chiếu",
+    "howShown": "Cách hiển thị số hạng",
+    "steps": "Tô màu một số hạng mỗi bước (→ hoặc nhấp chuột)",
+    "hover": "Tô màu số hạng khi con trỏ nằm trên nó",
+    "both": "Cả hai",
+    "firstAt": "Số hạng đầu tiên tại bước",
+    "firstAtTitle": "Bước của trang chiếu (các phân đoạn cũng được tính)",
+    "showAll": "Kết thúc bằng một bước tô màu mọi số hạng",
+    "keepTinted": "Giữ màu nhạt cho các số hạng trước đó",
+    "box": "Khung",
+    "boxNote": "Nhãn có thể vượt ra ngoài khung; đường nét đứt trong bản xem trước là cạnh của khung.",
+    "mode": "Chế độ",
+    "selectTerms": "Chọn số hạng",
+    "selectHint": "Nhấp vào một phần của phương trình để chọn. Nhấp lại để chọn thêm phần xung quanh, hoặc kéo qua các phần.",
+    "hoverHint": "Trỏ vào một số hạng để thử hiệu ứng di chuột.",
+    "termCount": {
+      "one": "{count} số hạng. Chọn một phần khác để thêm, hoặc nhấp vào một số hạng để chỉnh sửa.",
+      "other": "{count} số hạng. Chọn một phần khác để thêm, hoặc nhấp vào một số hạng để chỉnh sửa."
+    },
+    "nothing": "Chưa chọn gì.",
+    "isTerm": "là một số hạng. Chỉnh sửa ở bên trái.",
+    "selected": "Đã chọn",
+    "makeTerm": "Tạo số hạng",
+    "step": "Bước",
+    "palette": {
+      "cat": {
+        "greek": "Hy Lạp",
+        "operators": "Toán tử",
+        "relations": "Quan hệ",
+        "arrows": "Mũi tên",
+        "functions": "Hàm",
+        "accents": "Dấu",
+        "structures": "Cấu trúc",
+        "misc": "Khác"
+      },
+      "desc": {
+        "fraction": "Phân số",
+        "sqrt": "Căn bậc hai",
+        "nthRoot": "Căn bậc n",
+        "superscript": "Chỉ số trên",
+        "subscript": "Chỉ số dưới",
+        "sum": "Tổng",
+        "integral": "Tích phân",
+        "product": "Tích",
+        "parentheses": "Dấu ngoặc đơn",
+        "brackets": "Ngoặc vuông",
+        "braces": "Ngoặc nhọn",
+        "abs": "Giá trị tuyệt đối",
+        "matrix": "Ma trận",
+        "cases": "Các trường hợp",
+        "dotsCenter": "Dấu chấm (giữa)",
+        "dotsVertical": "Dấu chấm (dọc)",
+        "text": "Văn bản trong công thức"
+      },
+      "titled": "{desc}: {latex}"
+    }
+  },
+  "mathGrid": {
+    "preset": {
+      "cartesian": "Descartes",
+      "polar": "Cực",
+      "waveMesh": "Lưới sóng",
+      "logPolar": "Cực logarit",
+      "perspective": "Phối cảnh",
+      "gravityWell": "Giếng hấp dẫn",
+      "saddle": "Yên ngựa",
+      "spiral": "Xoắn ốc",
+      "diamond": "Hình thoi",
+      "sinusoidal": "Hình sin"
+    },
+    "invalid": "Biểu thức không hợp lệ",
+    "noPoints": "Không có điểm hợp lệ",
+    "title": "Lưới toán học",
+    "presets": "Mẫu có sẵn",
+    "min": "{v} nhỏ nhất",
+    "max": "{v} lớn nhất",
+    "lines": "Số đường {v}",
+    "showLines": "Đường {v}",
+    "bg": "Nền",
+    "dark": "Tối",
+    "slate": "Xám đá",
+    "white": "Trắng",
+    "black": "Đen",
+    "available": "Có thể dùng: {list}",
+    "enterValid": "Hãy nhập biểu thức hợp lệ"
+  },
+  "imageViewer": {
+    "modeNote": {
+      "zoom": "Một ảnh để phóng to và di chuyển xung quanh.",
+      "slider": "Cả hai ở cùng một chỗ, với một thanh chia để kéo qua lại giữa chúng.",
+      "fade": "Ảnh thứ hai hiện dần lên trên ảnh thứ nhất.",
+      "side": "Đặt cạnh nhau, phóng to và di chuyển cùng lúc."
+    },
+    "mode": {
+      "zoom": "Phóng to",
+      "slider": "Thanh trượt",
+      "fade": "Hiện dần",
+      "side": "Cạnh nhau"
+    },
+    "loadFailed": "Không thể tải ảnh đó.",
+    "uploadFailed": "Không thể tải ảnh lên: {message}",
+    "needHttps": "Địa chỉ phải bắt đầu bằng https://.",
+    "discard": "Hủy các thay đổi của bạn với trình xem ảnh này?",
+    "first": "Ảnh thứ nhất",
+    "second": "Ảnh thứ hai",
+    "sizePx": "{w} × {h} px",
+    "sizeUnknown": "Không rõ kích thước",
+    "tiles": ", IIIF, dạng ô",
+    "removeSecond": "Xóa ảnh thứ hai",
+    "replace": "Thay thế…",
+    "upload": "Tải lên…",
+    "address": "Địa chỉ của {name}",
+    "addressPlaceholder": "hoặc địa chỉ ảnh hay IIIF",
+    "use": "Dùng",
+    "labelOf": "Nhãn của {name}",
+    "labelBefore": "Nhãn trên ảnh, ví dụ Trước",
+    "labelAfter": "Nhãn trên ảnh, ví dụ Sau",
+    "altOf": "Văn bản thay thế của {name}",
+    "altPlaceholder": "Văn bản thay thế: ảnh thể hiện gì",
+    "title": "Trình xem ảnh",
+    "previewHint": "{next} hoặc {space} chuyển sang bước tiếp theo, {back} quay lại, {esc} trở về chỉnh sửa.",
+    "editHint": "Cuộn để phóng to, kéo để di chuyển, nhấp đúp để phóng to.",
+    "startHint": "Hãy bắt đầu với một ảnh: tải lên hoặc dán địa chỉ của ảnh.",
+    "backToEditing": "Quay lại chỉnh sửa",
+    "previewSteps": "Xem trước các bước",
+    "howTo": "Cách sử dụng",
+    "prevStep": "Bước trước",
+    "nextStep": "Bước tiếp theo",
+    "stepOf": "Bước {n} / {total}",
+    "noSteps": "Chưa có bước nào. Hãy thêm góc nhìn ở bên phải.",
+    "compare": "So sánh",
+    "direction": "Hướng",
+    "leftRight": "Trái và phải",
+    "topBottom": "Trên và dưới",
+    "lineUp": "Căn ảnh thứ hai khớp với ảnh thứ nhất",
+    "alignRight": "Sang phải, %",
+    "alignDown": "Xuống dưới, %",
+    "alignSize": "Kích thước, %",
+    "startsAt": "Bắt đầu tại",
+    "useView": "Dùng góc nhìn này",
+    "goThere": "Đến đó ({zoom})",
+    "goThereTitle": "Đến đó",
+    "views": "Góc nhìn theo bước",
+    "viewsHint": "Mỗi lần nhấp trên trang chiếu sẽ bay đến góc nhìn tiếp theo. Di chuyển ảnh đến vị trí bạn muốn (hiện tại {zoom}), rồi thêm vào.",
+    "setNowTitle": "Đặt theo góc nhìn hiện tại",
+    "setNow": "Đặt góc nhìn {n} theo góc nhìn hiện tại",
+    "moveUp": "Di chuyển góc nhìn {n} lên",
+    "moveDown": "Di chuyển góc nhìn {n} xuống",
+    "deleteView": "Xóa góc nhìn {n}",
+    "caption": "Chú thích của góc nhìn {n}",
+    "captionPlaceholder": "Chú thích (không bắt buộc)",
+    "addView": "Thêm góc nhìn này",
+    "firstAt": "Lần đầu tại bước trang chiếu",
+    "presenting": "Khi trình chiếu",
+    "controls": "Nút phóng to",
+    "minimap": "Bản đồ nhỏ khi phóng to",
+    "zoomsTo": "Phóng to đến",
+    "maxSharp": "Đến mức ảnh còn sắc nét (ít nhất 8×)",
+    "background": "Nền",
+    "backgroundColor": "Màu nền"
+  },
+  "music": {
+    "syntax": [
+      "Tiêu đề và người sáng tác",
+      "Nhịp (C là nhịp 4/4, C| là nhịp 2/2)",
+      "Độ dài của một nốt thường: ở đây là nốt móc đơn",
+      "Tốc độ khi phát (cũng có thể Q:\"Allegro\" 1/4=120)",
+      "Giọng, đặt cuối phần đầu; thêm bass, alto hoặc tenor để chọn khóa nhạc",
+      "Các nốt từ Đô giữa trở lên; C, thấp hơn và c' cao hơn",
+      "Dấu thăng, giáng, bình",
+      "Gấp đôi, một nửa, gấp rưỡi; A có chấm dôi, rồi B ngắn",
+      "Dấu lặng; Z lặng cả ô nhịp",
+      "Hợp âm gồm các nốt; ký hiệu hợp âm phía trên",
+      "Dấu nối, dấu luyến, liên ba",
+      "Vạch nhịp, dấu nhắc lại và các đoạn kết",
+      "Staccato, nhấn, fermata (cũng có tenuto, láy)",
+      "Cường độ và dấu crescendo (!>(! cho diminuendo)",
+      "Lời bài hát, mỗi âm tiết một nốt, dưới dòng phía trên",
+      "Một khuông nhạc riêng; [V:RH] ở đầu dòng sẽ viết vào khuông đó"
+    ],
+    "discard": "Hủy các thay đổi của bạn với bản nhạc này?",
+    "replaceTemplate": "Thay bản nhạc này bằng mẫu?",
+    "copyFailed": "Không thể sao chép: {message}",
+    "previewHint": "{next} hoặc {space} chuyển sang bước tiếp theo, {back} quay lại, {esc} trở về chỉnh sửa.",
+    "measures": {
+      "one": "{count} ô nhịp",
+      "other": "{count} ô nhịp"
+    },
+    "onStaves": "{measures} trên {staves} khuông nhạc",
+    "hint": "{measures}. Ký hiệu ABC: một giai điệu từ tuyển tập ABC có thể dán vào nguyên trạng.",
+    "title": "Ký hiệu âm nhạc",
+    "templateLabel": "Bắt đầu từ mẫu",
+    "startFrom": "Bắt đầu từ…",
+    "stop": "Dừng",
+    "play": "Phát",
+    "backToEditing": "Quay lại chỉnh sửa",
+    "previewBuild": "Xem trước các bước hiện",
+    "howTo": "Cách sử dụng",
+    "abc": "Ký hiệu ABC",
+    "syntaxTitle": "Cú pháp",
+    "syntaxNote": "Các nốt viết liền nhau không có dấu cách sẽ được nối dầm. Mỗi dòng nhạc là một dòng của bản nhạc. Nốt hoa mỹ được đọc nhưng bị bỏ qua.",
+    "prevStep": "Bước trước",
+    "nextStep": "Bước tiếp theo",
+    "stepOf": "Bước {n} / {total}",
+    "atOnce": "Mọi thứ hiện ra cùng lúc. Chọn cách hiện dần ở bên phải.",
+    "colors": "Màu sắc",
+    "dark": "Cho trang chiếu nền tối",
+    "light": "Cho trang chiếu nền sáng",
+    "played": "Các nốt đang phát sáng lên màu cam.",
+    "noteNames": "Tên nốt",
+    "justNotes": "Chỉ các nốt.",
+    "namesHint": "Dưới mỗi nốt, kèm dấu thăng hoặc giáng, để dạy đọc nhạc.",
+    "steps": "Các bước",
+    "build": "Hiện dần",
+    "allAtOnce": "Tất cả cùng lúc",
+    "byMeasure": "Theo ô nhịp",
+    "byLine": "Theo dòng",
+    "wholeScore": "Toàn bộ bản nhạc hiện ra khi mở trang chiếu.",
+    "stepsMeasure": {
+      "one": "{count} bước: mỗi ô nhịp hiện ra sau một lần nhấp, trên tất cả khuông nhạc cùng lúc.",
+      "other": "{count} bước: mỗi ô nhịp hiện ra sau một lần nhấp, trên tất cả khuông nhạc cùng lúc."
+    },
+    "stepsLine": {
+      "one": "{count} bước: mỗi dòng hiện ra sau một lần nhấp, trên tất cả khuông nhạc cùng lúc.",
+      "other": "{count} bước: mỗi dòng hiện ra sau một lần nhấp, trên tất cả khuông nhạc cùng lúc."
+    },
+    "dimPast": "Làm mờ các bước trước",
+    "presenting": "Khi trình chiếu",
+    "player": "Nút phát trên bản nhạc",
+    "playerHint": "Nhấp vào nút khi trình chiếu để nghe bản nhạc theo nhịp độ của nó (Q:), mỗi nốt sáng lên khi được phát. Các đoạn lặp lại và kết thúc được phát đúng như đã viết.",
+    "copy": "Sao chép",
+    "copyHint": "ABC mở được trong MuseScore (bằng tính năng nhập ABC), EasyABC và abcjs."
+  },
+  "poll": {
+    "title": "Tiêu đề",
+    "market": "Thị trường",
+    "question": "Câu hỏi",
+    "answerWith": "Trả lời bằng",
+    "kind": {
+      "choice": "Các lựa chọn",
+      "number": "Một con số",
+      "rating": "Một mức đánh giá",
+      "words": "Từ ngữ (đám mây từ)",
+      "qa": "Câu hỏi (hỏi đáp)",
+      "market": "Trò chơi thị trường"
+    },
+    "scale": "Thang điểm",
+    "range": "{min} đến {max}",
+    "lowEnd": "Mức thấp",
+    "lowPlaceholder": "Hoàn toàn không",
+    "highEnd": "Mức cao",
+    "highPlaceholder": "Rất nhiều",
+    "wordsEach": "Số từ mỗi người có thể gửi",
+    "approveWords": "Duyệt từ trước khi hiển thị",
+    "reviewNote": "Trong Live Present, <b>Review</b> trên thanh LIVE màu đỏ mở một trang chỉ bạn thấy, trên máy tính này hoặc điện thoại của bạn.",
+    "approveQuestions": "Duyệt câu hỏi trước khi hiển thị",
+    "qaNote": "Khi có phần hỏi đáp trên bất kỳ trang chiếu nào, điện thoại có thể đặt câu hỏi và bình chọn câu hỏi trong suốt Live Present; trang chiếu này hiển thị các câu được bình chọn nhiều nhất. Duyệt chúng bằng <b>Review</b> trên thanh LIVE màu đỏ. Chỉ dùng một phần hỏi đáp: phần đầu tiên của bài trình chiếu.",
+    "lowestValue": "Giá trị thấp nhất",
+    "highestValue": "Giá trị cao nhất",
+    "before": "Trước",
+    "beforeNumber": "Trước con số",
+    "after": "Sau",
+    "afterNumber": "Sau con số",
+    "marketNote": "Mỗi điện thoại trở thành người mua hoặc người bán với giá trị hoặc chi phí riêng trong khoảng này, và gửi mức giá muốn giao dịch. Để chơi thêm một vòng, hãy nhân bản trang chiếu.",
+    "lowest": "Thấp nhất",
+    "highest": "Cao nhất",
+    "correctQuiz": "Đáp án đúng (biến thành câu đố)",
+    "correctAnswer": "Đáp án đúng",
+    "outside": "Đáp án đúng nằm ngoài khoảng nên không được dùng.",
+    "graphTitle": "Một trang chiếu mới sau trang này, với các câu trả lời được sắp xếp trên biểu đồ",
+    "graph": "Thêm biểu đồ các câu trả lời",
+    "answers": "Câu trả lời",
+    "correct": "Đúng",
+    "answer": "Câu trả lời {letter}",
+    "removeAnswer": "Xóa câu trả lời {letter}",
+    "isCorrect": "Câu trả lời {letter} là đúng",
+    "goesTo": "Câu trả lời {letter} chuyển đến",
+    "nowhere": "Không đâu cả",
+    "deletedSlide": "Một trang chiếu đã xóa",
+    "addAnswer": "Thêm câu trả lời",
+    "branching": "Câu trả lời quyết định trang chiếu tiếp theo",
+    "multiple": "Cho phép chọn nhiều",
+    "showVotes": "Hiển thị phiếu bầu",
+    "live": "Ngay khi có",
+    "closed": "Khi kết thúc bình chọn",
+    "textSize": "Cỡ chữ",
+    "firstStep": "Bước đầu tiên",
+    "closesAt": "Kết thúc ở bước",
+    "liveMarket": "Trong <b>Live Present</b> (phiên bản đám mây), khán giả trả lời trên điện thoại. Lần nhấp {step} đóng thị trường và hiển thị giá; lần nhấp {next} hiển thị giá trị và chi phí thực. Mỗi trang chiếu chỉ hỏi cuộc thăm dò đầu tiên của nó.",
+    "liveGoTo": "Trong <b>Live Present</b> (phiên bản đám mây), khán giả trả lời trên điện thoại. Lần nhấp {step} kết thúc bình chọn và lần nhấp {next} chuyển đến trang chiếu của câu trả lời thắng. Khi trình chiếu theo cách khác, nhấp vào một câu trả lời sẽ chuyển đến trang chiếu của nó. Mỗi trang chiếu chỉ hỏi cuộc thăm dò đầu tiên của nó.",
+    "liveQuiz": "Trong <b>Live Present</b> (phiên bản đám mây), khán giả trả lời trên điện thoại. Lần nhấp {step} kết thúc bình chọn và lần nhấp {next} hiển thị đáp án. Khi trình chiếu theo cách khác, lần nhấp {step} hiển thị đáp án. Mỗi trang chiếu chỉ hỏi cuộc thăm dò đầu tiên của nó.",
+    "livePlain": "Trong <b>Live Present</b> (phiên bản đám mây), khán giả trả lời trên điện thoại. Lần nhấp {step} kết thúc bình chọn. Khi trình chiếu theo cách khác, trang chiếu hiển thị câu hỏi và cách trả lời. Mỗi trang chiếu chỉ hỏi cuộc thăm dò đầu tiên của nó.",
+    "results": {
+      "answers": {
+        "one": "{count} câu trả lời",
+        "other": "{count} câu trả lời"
+      },
+      "correctAnswer": "Đáp án đúng",
+      "notReviewed": "chưa duyệt",
+      "status": {
+        "answered": "đã trả lời",
+        "hidden": "đã ẩn"
+      },
+      "noAnswers": "Không có câu trả lời.",
+      "trades": {
+        "one": "{count} giao dịch",
+        "other": "{count} giao dịch"
+      },
+      "market": "{buyers} người mua và {sellers} người bán · {trades}",
+      "marketAt": "{buyers} người mua và {sellers} người bán · {trades} với giá <b>{price}</b>",
+      "equilibrium": "Với giá trị và chi phí thực: {trades} với giá {price}",
+      "efficiency": " · thị trường đạt {percent}% lợi ích có thể có",
+      "number": "Trung vị <b>{median}</b> · trung bình {mean} · từ {lowest} đến {highest}",
+      "numberAnswer": " · đáp án đúng {answer}",
+      "rating": "Trung bình <b>{mean}</b> trên thang từ {low} đến {high}",
+      "withLabel": "{value} ({label})",
+      "answer": "Câu trả lời {letter}",
+      "title": "Kết quả thăm dò",
+      "lead": "Những gì khán giả của bạn đã trả lời trong Live Present. Các phiên và câu trả lời sẽ bị xóa 30 ngày sau khi bắt đầu. Câu trả lời là ẩn danh.",
+      "reading": "Đang đọc kết quả…",
+      "none": "Không có phiên trực tiếp nào của bài trình chiếu này đặt câu hỏi thăm dò trong 30 ngày qua.",
+      "sessions": "Phiên",
+      "running": "{when} · đang diễn ra",
+      "polls": {
+        "one": "<b>{count}</b> cuộc thăm dò · {answers}",
+        "other": "<b>{count}</b> cuộc thăm dò · {answers}"
+      },
+      "questions": {
+        "one": "{count} câu hỏi từ {people}",
+        "other": "{count} câu hỏi từ {people}"
+      },
+      "people": {
+        "one": "{count} người",
+        "other": "{count} người"
+      },
+      "orders": {
+        "one": "{count} lệnh",
+        "other": "{count} lệnh"
+      },
+      "downloadCsv": "Tải xuống CSV"
+    }
+  },
+  "bibliography": {
+    "noEntries": "Không tìm thấy mục BibTeX hợp lệ nào",
+    "allDuplicates": {
+      "one": "Mục đó đã có trong thư viện của bạn (cùng khóa, DOI, hoặc tiêu đề và năm)",
+      "other": "Tất cả {count} mục đã có trong thư viện của bạn (cùng khóa, DOI, hoặc tiêu đề và năm)"
+    },
+    "parseFailed": "Không thể phân tích BibTeX: {message}",
+    "zoteroInvalid": "Thông tin đăng nhập đã lưu không hợp lệ: {message}",
+    "zoteroNeed": "Nhập User ID và API Key Zotero của bạn",
+    "zoteroFailed": "Không thể kết nối: {message}",
+    "searchFailed": "Tìm kiếm thất bại: {message}",
+    "title": "Tài liệu tham khảo",
+    "citedCount": "Đã trích dẫn {cited}/{total}",
+    "tab": {
+      "library": "Thư viện",
+      "import": "Nhập BibTeX",
+      "zotero": "Zotero",
+      "settings": "Cài đặt"
+    },
+    "added": {
+      "one": "Đã thêm {count} mục.",
+      "other": "Đã thêm {count} mục."
+    },
+    "skipped": "Đã bỏ qua {count} mục đã có trong thư viện: {list}{more}.",
+    "skippedItem": "“{title}”",
+    "skippedAs": "“{title}” (dưới khóa {key})",
+    "andMore": " và {count} mục khác",
+    "dismiss": "Đóng",
+    "searchPlaceholder": "Tìm theo tiêu đề, tác giả, năm, khóa...",
+    "searchLabel": "Tìm trong thư viện",
+    "matchCount": "{count}/{total}",
+    "duplicates": {
+      "one": "{count} mục trùng lặp",
+      "other": "{count} mục trùng lặp"
+    },
+    "duplicatesNote": "Cùng một bài báo có trong thư viện nhiều lần, nên có thể bị liệt kê hai lần trong danh mục tham khảo. Hãy xóa các bản sao được đánh dấu bên dưới.",
+    "noMatch": "Không có mục nào khớp với “{query}”",
+    "empty": "Chưa có mục tài liệu tham khảo nào",
+    "emptyHint": "Nhập tệp .bib hoặc kết nối với Zotero để thêm tài liệu tham khảo",
+    "cited": "Đã trích dẫn trong bài trình bày này",
+    "notCited": "Chưa được trích dẫn — mục này không có số thứ tự và không xuất hiện trên trang tham khảo",
+    "untitled": "Không có tiêu đề",
+    "duplicateTitle": "Cùng DOI, hoặc cùng tiêu đề và năm: hãy xóa bản sao này để bài báo chỉ được liệt kê một lần trong danh mục tham khảo",
+    "duplicateOf": "trùng với {key}",
+    "citeTitle": "Chèn trích dẫn tại vị trí con trỏ",
+    "cite": "Trích dẫn",
+    "clearToReorder": "Xóa nội dung tìm kiếm để sắp xếp lại",
+    "removeEntry": "Xóa {key}",
+    "footer": "Chỉ các mục được trích dẫn mới được đánh số và liệt kê trên trang “Tài liệu tham khảo” được tạo tự động. Các mũi tên sắp xếp chính thư viện — việc đánh số theo <b>{order}</b>, được đặt trong Cài đặt.",
+    "orderAlphabetical": "thứ tự bảng chữ cái",
+    "orderPresentation": "thứ tự trong bài trình bày",
+    "citationStyle": "Kiểu trích dẫn",
+    "numbered": "Đánh số — [1], [2], [3]",
+    "authorYear": "Tác giả & năm — (Smith et al., 2020)",
+    "indexOrder": "Thứ tự đánh số",
+    "presentation": "Thứ tự trong bài trình bày",
+    "presentationHelp": "Đánh số theo lần xuất hiện đầu tiên của trích dẫn, lần lượt từng trang và từ trên xuống dưới trong mỗi trang.",
+    "alphabetical": "Thứ tự bảng chữ cái",
+    "alphabeticalHelp": "Đánh số theo tác giả đầu tiên, rồi đến năm, rồi đến tiêu đề.",
+    "index": "Chỉ mục · đã trích dẫn {cited}/{total} mục trong thư viện",
+    "nothingCited": "Chưa có mục nào được trích dẫn, nên chưa có gì được đánh số và không có trang tham khảo nào được tạo. Hãy trích dẫn một mục từ thẻ Thư viện để gán số cho mục đó.",
+    "stale": {
+      "one": "{count} dấu trích dẫn trong các trang vẫn hiển thị số cũ.",
+      "other": "{count} dấu trích dẫn trong các trang vẫn hiển thị số cũ."
+    },
+    "unlinked": {
+      "one": "{count} dấu trích dẫn được tạo trước khi dấu trích dẫn gắn với mục của chúng, nên không thể theo chỉ mục.",
+      "other": "{count} dấu trích dẫn được tạo trước khi dấu trích dẫn gắn với mục của chúng, nên không thể theo chỉ mục."
+    },
+    "renumberNote": "Khi trình chiếu và xuất luôn dùng chỉ mục ở trên; thao tác này ghi lại nội dung lưu trong các trang cho khớp.",
+    "linkRenumber": "Liên kết và đánh số lại dấu trích dẫn",
+    "renumber": "Đánh số lại dấu trích dẫn",
+    "uploadBib": "Tải lên tệp .bib",
+    "pastePlaceholder": "Dán các mục BibTeX vào đây...",
+    "importEntries": "Nhập các mục",
+    "zoteroIntro": "Kết nối với thư viện Zotero của bạn. Tìm User ID dạng số và tạo API key tại <link>zotero.org/settings/keys</link>.",
+    "userId": "User ID",
+    "userIdHint": "(dạng số, không phải tên người dùng)",
+    "userIdPlaceholder": "vd: 12345678 (từ zotero.org/settings/keys)",
+    "apiKey": "API Key",
+    "apiKeyPlaceholder": "Nhập API key Zotero của bạn",
+    "connecting": "Đang kết nối...",
+    "connect": "Kết nối với Zotero",
+    "zoteroSearchPlaceholder": "Tìm theo tiêu đề, tác giả, năm...",
+    "allCollections": "Tất cả bộ sưu tập",
+    "loading": "Đang tải...",
+    "itemsFound": {
+      "one": "Tìm thấy {count} mục",
+      "other": "Tìm thấy {count} mục"
+    },
+    "importAll": "Nhập tất cả mục hiển thị",
+    "alreadyAs": "Đã có trong thư viện với khóa {key}",
+    "import": "Nhập",
+    "added2": "Đã thêm",
+    "inLibrary": "Có trong thư viện",
+    "page": "{from}–{to}/{total}",
+    "disconnect": "Ngắt kết nối Zotero"
+  },
+  "anime": {
+    "template": {
+      "scatterDots": {
+        "name": "Chấm phân tán",
+        "desc": "Các chấm tỏa ra từ tâm rồi xếp lại thành hoa văn"
+      },
+      "staggerGrid": {
+        "name": "Lưới so le",
+        "desc": "Lưới ô vuông với hiệu ứng gợn sóng so le"
+      },
+      "morphPath": {
+        "name": "Biến hình đường",
+        "desc": "Đường SVG biến đổi giữa hai hình dạng"
+      },
+      "orbit": {
+        "name": "Quỹ đạo",
+        "desc": "Các phần tử quay quanh một điểm trung tâm"
+      },
+      "waveBars": {
+        "name": "Cột sóng",
+        "desc": "Các cột dọc chuyển động theo dạng sóng sin"
+      },
+      "particleBurst": {
+        "name": "Bùng nổ hạt",
+        "desc": "Các hạt bung ra ngoài rồi mờ dần"
+      },
+      "textScramble": {
+        "name": "Xáo trộn chữ",
+        "desc": "Các ký tự xáo trộn rồi hiện thành văn bản"
+      },
+      "breathing": {
+        "name": "Nhịp thở",
+        "desc": "Các vòng đồng tâm co giãn theo nhịp thở"
+      },
+      "cascadeLines": {
+        "name": "Đường xếp tầng",
+        "desc": "Các đường ngang lần lượt được vẽ ra theo thời điểm so le"
+      },
+      "springGrid": {
+        "name": "Lưới lò xo",
+        "desc": "Lưới có hiệu ứng lò xo đàn hồi khi di chuột qua"
+      },
+      "pendulum": {
+        "name": "Con lắc",
+        "desc": "Con lắc dao động kèm vệt chuyển động"
+      },
+      "fireworks": {
+        "name": "Pháo hoa",
+        "desc": "Những chùm hạt nhiều màu bung ra như pháo hoa"
+      },
+      "custom": {
+        "name": "Mã tùy chỉnh",
+        "desc": "Tự viết hoạt ảnh anime.js của riêng bạn từ đầu"
+      }
+    },
+    "title": "Hoạt ảnh Anime.js",
+    "preview": "Xem trước Anime.js",
+    "customLabel": "Mã HTML + anime.js tùy chỉnh",
+    "refresh": "Làm mới bản xem trước",
+    "color1": "Màu 1",
+    "color2": "Màu 2",
+    "count": "Số lượng",
+    "duration": "Thời lượng (giây)",
+    "bg": "Nền",
+    "dark": "Tối",
+    "slate": "Xám đá",
+    "black": "Đen",
+    "white": "Trắng",
+    "editAsCodeTitle": "Sao chép mã của mẫu này sang trình soạn thảo tùy chỉnh để chỉnh sửa thủ công",
+    "editAsCode": "Chỉnh sửa dưới dạng mã"
+  },
+  "kinetic": {
+    "template": {
+      "typewriter": {
+        "name": "Máy đánh chữ",
+        "desc": "Các ký tự xuất hiện lần lượt cùng con trỏ nhấp nháy"
+      },
+      "wordReveal": {
+        "name": "Hiện từng từ",
+        "desc": "Các từ lần lượt hiện dần và trượt vào"
+      },
+      "revolve": {
+        "name": "Xoay vòng",
+        "desc": "Xoay 3D quanh trục Y"
+      },
+      "wave": {
+        "name": "Sóng",
+        "desc": "Các chữ cái uốn lượn theo sóng sin"
+      },
+      "splitFlap": {
+        "name": "Bảng lật",
+        "desc": "Hiệu ứng lật như bảng giờ khởi hành ở sân bay"
+      },
+      "fadeCascade": {
+        "name": "Hiện dần nối tiếp",
+        "desc": "Các chữ cái hiện dần với độ trễ nối tiếp"
+      },
+      "circular": {
+        "name": "Quỹ đạo tròn",
+        "desc": "Văn bản xếp trên một vòng tròn đang xoay"
+      },
+      "glitch": {
+        "name": "Nhiễu số",
+        "desc": "Hiệu ứng nhiễu kỹ thuật số với tách kênh màu"
+      },
+      "bounce": {
+        "name": "Nảy vào",
+        "desc": "Các chữ cái rơi xuống với chuyển động lò xo"
+      },
+      "staggerCenter": {
+        "name": "Lan từ giữa",
+        "desc": "Các chữ cái tỏa ra từ chính giữa"
+      },
+      "custom": {
+        "name": "Mã tùy chỉnh",
+        "desc": "Tự viết HTML/CSS/JS cho văn bản động"
+      }
+    },
+    "title": "Văn bản động",
+    "backToTemplate": "Quay lại mẫu",
+    "editAsCode": "Chỉnh sửa dưới dạng mã",
+    "preview": "Xem trước văn bản động",
+    "customHint": "HTML/CSS/JS đầy đủ — tự viết hiệu ứng động của bạn",
+    "refresh": "Làm mới bản xem trước",
+    "sizePx": "Cỡ chữ (px)",
+    "weight": "Độ đậm",
+    "duration": "Thời lượng (giây)",
+    "bold": "Đậm",
+    "italic": "Nghiêng",
+    "underline": "Gạch chân",
+    "templateLabel": "Mẫu"
+  },
+  "three": {
+    "template": {
+      "rotatingCube": {
+        "name": "Khối lập phương xoay",
+        "desc": "Khối lập phương có màu đơn giản với điều khiển xoay quanh"
+      },
+      "wireframeSphere": {
+        "name": "Khối cầu khung dây",
+        "desc": "Khối hai mươi mặt dạng khung dây có hiệu ứng phát sáng"
+      },
+      "particleCloud": {
+        "name": "Đám mây hạt",
+        "desc": "Hàng nghìn hạt lơ lửng"
+      },
+      "torusKnot": {
+        "name": "Nút xuyến",
+        "desc": "Nút xuyến bóng loáng có phản chiếu"
+      },
+      "wavePlane": {
+        "name": "Mặt phẳng sóng",
+        "desc": "Sóng sin chuyển động làm biến dạng lưới mặt phẳng"
+      },
+      "galaxy": {
+        "name": "Thiên hà",
+        "desc": "Thiên hà xoắn ốc tạo từ các hạt sao"
+      },
+      "terrain": {
+        "name": "Địa hình",
+        "desc": "Địa hình tạo theo thủ tục, tô màu theo độ cao"
+      },
+      "instancedSpheres": {
+        "name": "Khối cầu nhân bản",
+        "desc": "Lưới khối cầu với hiệu ứng sóng"
+      },
+      "custom": {
+        "name": "Mã tùy chỉnh",
+        "desc": "Tự viết cảnh Three.js của bạn"
+      }
+    },
+    "title": "Cảnh Three.js",
+    "preview": "Xem trước Three.js",
+    "customLabel": "Mã Three.js tùy chỉnh (nhập theo ES module)",
+    "refresh": "Làm mới bản xem trước",
+    "background": "Nền",
+    "transparent": "Trong suốt",
+    "dark": "Tối",
+    "slate": "Xám đá",
+    "black": "Đen",
+    "navy": "Xanh hải quân",
+    "white": "Trắng",
+    "speed": "Tốc độ",
+    "descHint": "{desc} — kéo để xoay, cuộn để thu phóng",
+    "editAsCodeTitle": "Sao chép mẫu này sang trình soạn thảo tùy chỉnh",
+    "editAsCode": "Chỉnh sửa dưới dạng mã"
+  },
+  "molecule": {
+    "file": "Tệp",
+    "fetching": "Đang tải về…",
+    "adding": "Đang thêm…",
+    "replacing": "Đang thay thế…",
+    "addTitle": "Thêm phân tử",
+    "changeTitle": "Đổi phân tử",
+    "lead": "Một cấu trúc 3D mà bạn và khán giả có thể xoay trong lúc trình chiếu. Cấu trúc được lưu cùng bài trình chiếu, nên khi trình chiếu không cần internet.",
+    "pdbPlaceholder": "Mã PDB, ví dụ 1UBQ",
+    "pubchemPlaceholder": "Tên hoặc CID, ví dụ caffeine hoặc 2519",
+    "pdbLabel": "Mã PDB",
+    "pubchemLabel": "Tên hợp chất hoặc PubChem CID",
+    "replace": "Thay thế",
+    "try": "Thử",
+    "pdbNote": "Protein, axit nucleic và các phức hợp của chúng từ rcsb.org, hiển thị dạng ruy băng cùng các phối tử.",
+    "pubchemNote": "Phân tử nhỏ từ pubchem.ncbi.nlm.nih.gov, theo hình dạng 3D do PubChem tính toán.",
+    "chooseFile": "↑ Chọn tệp cấu trúc",
+    "formats": "PDB, mmCIF, SDF, MOL, MOL2, XYZ, PQR hoặc GRO, tối đa {size}."
+  },
+  "tikz": {
+    "loadFailed": "Không thể tải trình soạn thảo: {message}",
+    "didntStart": "Trình soạn thảo không khởi động được. Hãy đóng lại và thử lại.",
+    "empty": "Sơ đồ đang trống. Hãy vẽ gì đó, hoặc chọn Hủy.",
+    "discard": "Bỏ các thay đổi của bạn với sơ đồ này?",
+    "title": "Sơ đồ TikZ",
+    "hint": "Dùng $$…$$ cho công thức toán trong nhãn. Lưu sẽ đặt sơ đồ lên trang chiếu và giữ lại mã TikZ của nó.",
+    "frame": "Trình soạn thảo sơ đồ TikZ",
+    "loading": "Đang tải trình soạn thảo…"
+  },
+  "htmlEmbed": {
+    "label": "Nhúng HTML",
+    "title": "Nhúng HTML / D3",
+    "content": "Nội dung",
+    "code": "Mã",
+    "contentHint": "Các chữ và số mà phần nhúng này hiển thị. Áp dụng sẽ đưa chúng lên trang chiếu.",
+    "codeHint": "D3, HTML thuần hoặc bất kỳ JavaScript nào — hiển thị trong iframe",
+    "fixInCode": "Sửa trong mã",
+    "previewFrame": "Xem trước phần nhúng",
+    "contentNote": "Phần nhúng đọc các trường này từ một khối JSON trong mã của nó, được đánh dấu <code>{marker}</code>. Mọi thứ khác nằm trong thẻ Mã.",
+    "codeLabel": "Mã nhúng"
+  },
+  "embed": {
+    "badJson": "JSON chưa hợp lệ: giá trị hợp lệ gần nhất được giữ lại",
+    "onePerLine": "Mỗi dòng một mục",
+    "row": "Hàng",
+    "cellLabel": "{label}, hàng {n}",
+    "addCell": "+ thêm",
+    "moveUp": "Chuyển hàng {n} lên",
+    "moveUpTitle": "Chuyển lên",
+    "moveDown": "Chuyển hàng {n} xuống",
+    "moveDownTitle": "Chuyển xuống",
+    "removeRow": "Xóa hàng {n}",
+    "addRow": "+ Thêm hàng",
+    "onePerLineHint": " · mỗi dòng một mục",
+    "empty": "Khối nội dung đang trống."
+  },
+  "plugins": {
+    "status": {
+      "pending": "Đang chờ duyệt",
+      "approved": "Đã duyệt",
+      "rejected": "Không được duyệt",
+      "revoked": "Đã thu hồi"
+    },
+    "title": "Plugin",
+    "browse": "Duyệt",
+    "publish": "Phát hành",
+    "browseIntro": "Các plugin do người khác tạo, mỗi plugin lấy từ một repo GitHub và được xét duyệt trước khi đưa vào danh sách. Các phần tử của plugin đã cài nằm trong menu Plugin. <link>Xem trực tiếp trong thư viện</link>",
+    "search": "Tìm plugin",
+    "noneListed": "Chưa có plugin cộng đồng nào trong danh sách. Hãy phát hành một plugin từ repo GitHub.",
+    "noMatch": "Không có plugin nào phù hợp.",
+    "installs": {
+      "one": "{count} lượt cài",
+      "other": "{count} lượt cài"
+    },
+    "installed": "Đã cài",
+    "install": "Cài đặt",
+    "publishIntro": "Phát hành plugin từ một repo GitHub công khai. Quản trị viên xét duyệt từng phiên bản trước khi người khác có thể cài đặt. Mới làm quen với plugin? Hãy bắt đầu từ <link>mẫu plugin</link>.",
+    "needs": "Những gì repo cần có tại tag",
+    "need1": "<code>parallax-plugin.json</code> ở thư mục gốc, với <code>version</code> trùng với tag (tag <code>v1.2.0</code> hoặc <code>1.2.0</code>)",
+    "need2": "Plugin đã build được commit trong <code>dist/</code>: trang <code>sandbox</code> của nó là một tệp HTML độc lập, tổng dung lượng tối đa 2 MB",
+    "need3": "Một <code>id</code> như <code>io.github.you.plugin</code>, một <code>license</code> và các loại phần tử trong <code>contributes.elementTypes</code>",
+    "need4": "Không có <code>main</code>: plugin cộng đồng chỉ chạy trong sandbox của nó",
+    "need5": "Mỗi máy chủ mà plugin tải từ đó hoặc gửi dữ liệu đến, ghi dưới dạng <code>network:host</code> trong <code>permissions</code>; plugin không thể truy cập máy chủ nào khác",
+    "repo": "Repo GitHub",
+    "lookUp": "Tra cứu",
+    "noTags": "Repo này chưa có tag phiên bản nào. Hãy gắn tag <code>v1.0.0</code> cho một commit rồi tra cứu lại.",
+    "version": "Phiên bản",
+    "importing": "Đang nhập…",
+    "importTag": "Nhập {tag}",
+    "import": "Nhập",
+    "imported": "Đã nhập {name} {version}. Plugin đang chờ xét duyệt.",
+    "yourImports": "Plugin bạn đã nhập",
+    "noneYet": "Chưa có."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "_review": ["*"],
+  "file_too_big_guest": "Tệp tải lên ở chế độ khách được giới hạn {limit} mỗi tệp.",
+  "file_too_big_team": "Với gói {plan} của nhóm, mỗi tệp được giới hạn {limit}.",
+  "file_too_big_owner": "Với gói {plan} của chủ sở hữu, mỗi tệp được giới hạn {limit}.",
+  "file_too_big_own": "Với gói {plan}, mỗi tệp được giới hạn {limit}.",
+  "file_too_big_own_free": "Với gói {plan}, mỗi tệp được giới hạn {limit}.",
+  "storage_full_guest": "Dung lượng lưu trữ của khách đã đầy ({limit}). Hãy xóa bớt tệp để tải lên thêm.",
+  "storage_full_team": "Dung lượng lưu trữ của nhóm đã đầy ({limit}). Hãy đề nghị chủ sở hữu nhóm mua thêm chỗ, hoặc xóa bớt tệp.",
+  "storage_full_owner": "Dung lượng lưu trữ của chủ sở hữu đã đầy ({limit} với gói {plan}). Hãy đề nghị họ giải phóng bớt dung lượng.",
+  "storage_full_own": "Dung lượng lưu trữ của bạn đã đầy ({limit} với gói {plan}). Hãy xóa bớt tệp để tải lên thêm.",
+  "storage_full_own_free": "Dung lượng lưu trữ của bạn đã đầy ({limit} với gói {plan}). Hãy xóa bớt tệp hoặc nâng cấp để tải lên thêm.",
+  "template_limit": "Bạn có thể giữ tối đa {limit} mẫu. Hãy xóa một mẫu để lưu mẫu khác.",
+  "version_limit": "Mỗi bài trình bày có thể giữ tối đa {limit} phiên bản đã lưu. Hãy xóa một phiên bản trong Lịch sử để lưu phiên bản khác.",
+  "guest_presentation_limit": "Chế độ khách chỉ được tạo một bài trình bày.",
+  "presentation_limit": {
+    "one": "Gói {plan} cho phép {count} bài trình bày. Hãy xóa một bài để tạo bài khác.",
+    "other": "Gói {plan} cho phép {count} bài trình bày. Hãy xóa một bài để tạo bài khác."
+  },
+  "collaborator_limit": {
+    "one": "Bài trình bày này thuộc gói {plan}, cho phép {count} người chỉnh sửa ngoài chủ sở hữu, và đã có đủ người. Hãy đề nghị chủ sở hữu bớt người hoặc nâng cấp.",
+    "other": "Bài trình bày này thuộc gói {plan}, cho phép {count} người chỉnh sửa ngoài chủ sở hữu, và đã có đủ người. Hãy đề nghị chủ sở hữu bớt người hoặc nâng cấp."
+  },
+  "guest_expired": "Phiên khách này đã kết thúc.",
+  "guest_forbidden": "Hãy tạo tài khoản miễn phí để dùng tính năng này.",
+  "view_only": "Bạn có thể xem nhưng không thể thay đổi bài trình bày này.",
+  "not_signed_in": "Chưa đăng nhập",
+  "live_limit": {
+    "one": "Gói {plan} có {count} bộ dữ liệu trực tiếp, và bạn đang dùng bộ đó.",
+    "other": "Gói {plan} có {count} bộ dữ liệu trực tiếp, và bạn đang dùng hết."
+  },
+  "live_none": "Gói {plan} không bao gồm bộ dữ liệu trực tiếp.",
+  "team_no_room": "{team} không đủ chỗ cho mục này ({size}; còn trống {free}).",
+  "team_no_room_deck": "{team} không đủ chỗ cho các tệp và dữ liệu của bài này ({size}; còn trống {free}).",
+  "own_no_room_deck": "Bộ nhớ của bạn không đủ chỗ cho các tệp của bài này ({size}; còn trống {free} với gói {plan}).",
+  "bad_locale": "Ngôn ngữ đó không khả dụng.",
+  "translation_limit": {
+    "one": "Bài trình bày này thuộc gói {plan}, cho phép dịch một bài trình bày sang {count} ngôn ngữ. Pro và Team cho phép dịch sang bao nhiêu ngôn ngữ tùy ý. Hãy xóa một ngôn ngữ để thêm ngôn ngữ khác.",
+    "other": "Bài trình bày này thuộc gói {plan}, cho phép dịch một bài trình bày sang {count} ngôn ngữ. Pro và Team cho phép dịch sang bao nhiêu ngôn ngữ tùy ý. Hãy xóa một ngôn ngữ để thêm ngôn ngữ khác."
+  }
+}

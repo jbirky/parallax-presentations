@@ -57,7 +57,7 @@ const at = indexSrc.indexOf('export const LANGUAGES')
 const ALL = [...indexSrc.slice(at, indexSrc.indexOf(']', at)).matchAll(/\{ code: '(\w+)'/g)].map(m => m[1]).filter(c => c !== 'en').sort()
 const LANGS = only.length ? ALL.filter(c => only.includes(c)) : ALL
 
-const NAMES = { ar: 'Arabic', de: 'German', es: 'Spanish', fr: 'French', ja: 'Japanese', ko: 'Korean', nl: 'Dutch', pt: 'Portuguese', ru: 'Russian', zh: 'Simplified Chinese' }
+const NAMES = { ar: 'Arabic', de: 'German', es: 'Spanish', fr: 'French', ja: 'Japanese', ko: 'Korean', nl: 'Dutch', pt: 'Portuguese', ru: 'Russian', vi: 'Vietnamese', zh: 'Simplified Chinese' }
 // Choices already made for a language (keep in step with the catalogs)
 const STYLE = {
   es: 'Latin American Spanish (es-419): "agregar" (not "añadir"), "presionar" (not "pulsar"), "Configuración".',
@@ -65,6 +65,7 @@ const STYLE = {
   de: 'Address the reader as "du". German nouns keep their capitals inside sentences.',
   zh: 'Simplified Chinese, as used in mainland China.',
   pt: 'Brazilian Portuguese.',
+  vi: 'Vietnamese with full diacritics; address the reader politely and neutrally (bạn).',
   ar: 'Modern Standard Arabic. Keep Latin-script names, code and numbers as they are.',
 }
 

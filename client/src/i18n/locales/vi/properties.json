@@ -1,0 +1,741 @@
+{
+  "_review": ["*"],
+  "easing": {
+    "smooth": "Mượt",
+    "easeInOut": "Chậm đầu và cuối",
+    "easeOut": "Chậm dần",
+    "easeIn": "Nhanh dần",
+    "steady": "Đều",
+    "spring": "Lò xo"
+  },
+  "code": {
+    "plainText": "Văn bản thuần",
+    "edit": "Sửa mã",
+    "language": "Ngôn ngữ"
+  },
+  "citation": {
+    "textPlaceholder": "vd. Smith et al. (2023)",
+    "link": "Liên kết (tùy chọn)",
+    "title": "Trích dẫn",
+    "cites": "Trích dẫn {title}",
+    "stopTitle": "Ngừng trích dẫn, trừ khi văn bản có nhắc đến",
+    "stop": "Ngừng trích dẫn",
+    "display": "Hiển thị",
+    "caption": "Thanh chú thích",
+    "side": "Tham chiếu bên cạnh",
+    "align": "Căn chỉnh"
+  },
+  "copy": {
+    "failed": "Không thể sao chép: {message}",
+    "as": "Sao chép {format}",
+    "truthTable": "Sao chép bảng chân trị",
+    "expression": "Sao chép biểu thức"
+  },
+  "font": {
+    "useGlobal": "↺ Dùng phông chung ({font})",
+    "defaultSans": "Sans mặc định",
+    "group": {
+      "sansSerif": "Sans-serif",
+      "rounded": "Bo tròn",
+      "condensed": "Hẹp",
+      "serif": "Serif",
+      "monospace": "Đơn cách",
+      "display": "Tiêu đề"
+    }
+  },
+  "element": {
+    "text": "Hộp văn bản",
+    "textpath": "Văn bản theo đường",
+    "text3d": "Văn bản 3D",
+    "kinetic": "Văn bản chuyển động",
+    "image": "Hình ảnh",
+    "shape": "Hình dạng",
+    "table": "Bảng",
+    "video": "Video",
+    "audio": "Âm thanh",
+    "model": "Mô hình 3D",
+    "icon": "Biểu tượng",
+    "callout": "Chú thích nổi",
+    "drawing": "Hình vẽ",
+    "html": "Nhúng HTML",
+    "d3": "Nhúng D3",
+    "p5": "Phác thảo p5.js",
+    "code": "Mã",
+    "latex": "LaTeX",
+    "markdown": "Markdown",
+    "equation": "Phương trình tương tác",
+    "timeline": "Dòng thời gian",
+    "graph": "Đồ thị",
+    "tikz": "Sơ đồ TikZ",
+    "diagram": "Sơ đồ",
+    "feynman": "Giản đồ Feynman",
+    "circuit": "Sơ đồ mạch điện",
+    "logic": "Sơ đồ logic",
+    "freebody": "Sơ đồ lực",
+    "venn": "Biểu đồ Venn",
+    "timing": "Giản đồ thời gian",
+    "gantt": "Biểu đồ Gantt",
+    "chart": "Biểu đồ",
+    "music": "Ký âm",
+    "imageviewer": "Trình xem ảnh",
+    "raydiagram": "Sơ đồ tia sáng",
+    "neuralnet": "Mạng nơ-ron",
+    "geometry": "Dựng hình",
+    "molecule": "Phân tử",
+    "periodic": "Bảng tuần hoàn",
+    "harmonics": "Hàm điều hòa cầu",
+    "poll": "Thăm dò ý kiến",
+    "graph3d": "Đồ thị 3D",
+    "generic": "Phần tử"
+  },
+  "uploadFailed": "Tải lên thất bại: {message}",
+  "model": {
+    "wrongFile": "Mô hình 3D có thể là tệp STL hoặc GLB.",
+    "file": "Tệp mô hình",
+    "replace": "↑ Thay tệp STL / GLB",
+    "view": "Góc nhìn",
+    "views": {
+      "iso": "Đẳng cự",
+      "front": "Trước",
+      "top": "Trên",
+      "right": "Phải"
+    },
+    "upAxis": "Trục hướng lên",
+    "upAxisTitle": "Tự động: Z cho STL, Y cho GLB",
+    "colorTitle": "Tệp STL không có màu riêng",
+    "color": "Màu (STL)",
+    "background": "Nền",
+    "transparent": "Nền trong suốt",
+    "autoRotate": "Tự xoay",
+    "edges": "Hiện cạnh",
+    "hint": "Kéo để xoay, cuộn để thu phóng, kéo chuột phải để di chuyển: trên khung vẽ khi đã chọn, và khi trình chiếu."
+  },
+  "noSlide": "Chưa chọn trang chiếu",
+  "preview": {
+    "title": "Xem trước trang chiếu {n} trong cửa sổ mới",
+    "button": "Xem trước trang {n}"
+  },
+  "math": {
+    "title": "Công thức trong dòng",
+    "close": "Đóng trình soạn công thức",
+    "source": "Mã nguồn LaTeX",
+    "display": "Chế độ hiển thị (khối căn giữa)",
+    "fontSize": "Cỡ chữ (px)"
+  },
+  "tabs": {
+    "label": "Bảng thuộc tính",
+    "format": "Định dạng",
+    "animate": "Hiệu ứng",
+    "slide": "Trang chiếu"
+  },
+  "multi": {
+    "selected": {
+      "one": "Đã chọn {count} phần tử",
+      "other": "Đã chọn {count} phần tử"
+    },
+    "deleteAll": "Xóa tất cả"
+  },
+  "text": {
+    "lineHeight": "Chiều cao dòng",
+    "letterSpacing": "Ký tự (px)",
+    "wordSpacing": "Từ (px)",
+    "fontSize": "Cỡ chữ",
+    "fontFamily": "Phông chữ",
+    "weight": "Độ đậm",
+    "style": "Kiểu",
+    "weights": {
+      "thin": "Mảnh",
+      "light": "Nhạt",
+      "normal": "Thường",
+      "medium": "Vừa",
+      "bold": "Đậm",
+      "black": "Rất đậm",
+      "extraBold": "Đậm hơn"
+    },
+    "styles": {
+      "normal": "Thường",
+      "italic": "Nghiêng",
+      "oblique": "Xiên"
+    },
+    "align": "Căn chỉnh",
+    "textColor": "Màu chữ",
+    "textColorTitle": "Màu chữ"
+  },
+  "html": {
+    "editContent": "Sửa nội dung…",
+    "editCode": "Sửa mã HTML / D3",
+    "formHint": "Chữ và số của phần tử này là một biểu mẫu: nhấp đúp vào phần tử để mở",
+    "codeHint": "Nhấp đúp vào phần tử để mở trình soạn mã",
+    "stepsTitle": "Các lần nhấp của trang chiếu mà tập lệnh nhận được qua parallax.onStep",
+    "steps": "Bước"
+  },
+  "steps": {
+    "firstStep": "Bước đầu tiên ở bước trang chiếu",
+    "firstView": "Khung nhìn đầu tiên ở bước trang chiếu",
+    "fadeEarlier": "Làm mờ dần các bước trước",
+    "dimEarlier": "Làm tối các bước trước"
+  },
+  "p5": {
+    "edit": "Sửa sketch p5.js",
+    "hint": "Nhấp đúp vào phần tử để mở trình soạn sketch"
+  },
+  "diagram": {
+    "lines": "Đường",
+    "lineColor": "Màu đường và nhãn",
+    "symbols": "Ký hiệu",
+    "usSymbols": "Ký hiệu Mỹ",
+    "iecSymbols": "Ký hiệu IEC",
+    "colors": "Màu sắc",
+    "forDark": "Cho trang chiếu tối",
+    "forLight": "Cho trang chiếu sáng",
+    "build": "Hiện dần",
+    "allAtOnce": "Tất cả cùng lúc"
+  },
+  "feynman": {
+    "edit": "Sửa sơ đồ…",
+    "hint": "Khung vẽ hiển thị toàn bộ sơ đồ. Nhấp đúp để sửa."
+  },
+  "circuit": {
+    "edit": "Sửa mạch điện…",
+    "flow": "Hiện dòng điện và đèn sáng",
+    "readings": "Hiện số đo của đồng hồ",
+    "hint": "Khung vẽ hiển thị mạch ở trạng thái cuối; dòng điện chuyển động khi trình chiếu. Nhấp đúp để sửa."
+  },
+  "logic": {
+    "edit": "Sửa sơ đồ logic…",
+    "values": "Tô màu dây theo tín hiệu",
+    "table": "Hiện bảng chân lý",
+    "hint": "Khung vẽ hiển thị sơ đồ như khi trang chiếu bắt đầu. Nhấp đúp để sửa."
+  },
+  "freebody": {
+    "edit": "Sửa sơ đồ lực…",
+    "values": "Ghi giá trị trên nhãn",
+    "hint": "Khung vẽ hiển thị mọi lực. Nhấp đúp để sửa."
+  },
+  "timing": {
+    "edit": "Sửa giản đồ thời gian…",
+    "hint": "Khung vẽ hiển thị mọi chu kỳ. Nhấp đúp để sửa."
+  },
+  "gantt": {
+    "edit": "Sửa biểu đồ Gantt…",
+    "byTask": "Mỗi bước một công việc",
+    "bySection": "Mỗi bước một phần",
+    "hint": "Khung vẽ hiển thị mọi công việc. Nhấp đúp để sửa."
+  },
+  "chart": {
+    "edit": {
+      "bar": "Sửa biểu đồ cột…",
+      "line": "Sửa biểu đồ đường…",
+      "waterfall": "Sửa biểu đồ thác nước…",
+      "pie": "Sửa biểu đồ tròn…"
+    },
+    "bySlice": "Mỗi bước một lát",
+    "byPoint": "Mỗi bước một điểm",
+    "byBar": "Mỗi bước một cột",
+    "byCategory": "Mỗi bước một danh mục",
+    "byLine": "Mỗi bước một đường",
+    "bySeries": "Mỗi bước một chuỗi",
+    "hint": "Khung vẽ hiển thị toàn bộ biểu đồ. Nhấp đúp để sửa dữ liệu."
+  },
+  "music": {
+    "edit": "Sửa bản nhạc…",
+    "noteNames": "Tên nốt",
+    "letters": "Chữ cái (C D E)",
+    "solfege": "Solfège (đô rê mi)",
+    "byMeasure": "Mỗi bước một ô nhịp",
+    "byLine": "Mỗi bước một dòng",
+    "player": "Nút phát khi trình chiếu",
+    "hint": "Khung vẽ hiển thị toàn bộ bản nhạc. Nhấp đúp để sửa hoặc phát."
+  },
+  "viewer": {
+    "edit": "Sửa trình xem ảnh…",
+    "mode": {
+      "zoom": "Thu phóng",
+      "slider": "Thanh trượt",
+      "fade": "Chuyển mờ",
+      "side": "Cạnh nhau"
+    },
+    "hint": "{mode}. Khung vẽ hiển thị điểm bắt đầu. Nhấp đúp để sửa.",
+    "hintSteps": {
+      "one": "{mode}, {count} khung nhìn theo bước. Khung vẽ hiển thị điểm bắt đầu. Nhấp đúp để sửa.",
+      "other": "{mode}, {count} khung nhìn theo bước. Khung vẽ hiển thị điểm bắt đầu. Nhấp đúp để sửa."
+    }
+  },
+  "ray": {
+    "edit": "Sửa sơ đồ tia sáng…",
+    "hint": "Khung vẽ hiển thị mọi tia. Nhấp đúp để sửa."
+  },
+  "neuralnet": {
+    "edit": "Sửa mạng nơ-ron…",
+    "hint": "Khung vẽ hiển thị mạng ở trạng thái nghỉ. Nhấp đúp để sửa."
+  },
+  "geometry": {
+    "edit": "Sửa hình học…",
+    "axes": "Trục",
+    "grid": "Lưới",
+    "hint": "Khung vẽ hiển thị toàn bộ hình dựng. Khi trình chiếu, bất kỳ ai cũng có thể kéo các điểm xanh dương và xanh lá; hình trở lại như đã lưu khi trang chiếu được hiển thị lại. Nhấp đúp để sửa."
+  },
+  "venn": {
+    "edit": "Sửa biểu đồ Venn…",
+    "hint": "Khung vẽ hiển thị bước cuối cùng. Nhấp đúp để sửa."
+  },
+  "tikz": {
+    "edit": "Sửa sơ đồ TikZ"
+  },
+  "latex": {
+    "edit": "Sửa LaTeX / TikZ",
+    "hint": "Nhấp đúp vào phần tử để mở trình soạn"
+  },
+  "textpath": {
+    "content": "Nội dung văn bản",
+    "angle": "Góc (°)",
+    "alignment": "Căn chỉnh",
+    "offset": "Độ lệch (%)",
+    "anchor": {
+      "start": "Đầu",
+      "middle": "Giữa",
+      "end": "Cuối"
+    },
+    "pathShape": "Hình dạng đường dẫn",
+    "shape": {
+      "line": "Đường thẳng",
+      "arc": "Cung",
+      "circle": "Hình tròn",
+      "wave": "Sóng"
+    },
+    "arcHint": "Góc điều khiển độ mở của cung. Đổi chiều cao để chỉnh khoảng không gian dọc.",
+    "circleHint": "Văn bản chạy theo đường elip. Chiều rộng/chiều cao điều khiển elip.",
+    "showPath": "Hiện đường dẫn hướng",
+    "pathPosition": "Vị trí đường dẫn",
+    "side": {
+      "base": "Chân",
+      "mid": "Giữa",
+      "cap": "Đỉnh",
+      "below": "Bên dưới",
+      "leftEdge": "← Trái",
+      "rightEdge": "Phải →"
+    },
+    "edgeHint": "Đổi chiều cao phần tử để điều khiển độ dài đường dẫn. Văn bản chạy từ trên → xuống dọc theo cạnh."
+  },
+  "text3d": {
+    "flat": "Phẳng",
+    "extruded": "Nổi khối",
+    "angle": "Góc",
+    "preset": {
+      "front": "Chính diện",
+      "turn-left": "Xoay trái",
+      "turn-right": "Xoay phải",
+      "lean-back": "Ngả ra sau"
+    },
+    "dragHint": "Hoặc nhấp đúp vào văn bản trên trang chiếu và kéo để nghiêng",
+    "depth": "Độ sâu",
+    "turn": "Xoay",
+    "lean": "Nghiêng",
+    "perspective": "Phối cảnh",
+    "perspectiveHint": "Phối cảnh thấp hơn trông gần hơn và ấn tượng hơn",
+    "face": "Mặt trước",
+    "sides": "Mặt bên",
+    "sideShade": "Đổ bóng mặt bên: {n}%"
+  },
+  "markdown": {
+    "content": "Nội dung Markdown"
+  },
+  "callout": {
+    "number": "Số",
+    "bgColor": "Màu nền"
+  },
+  "shape": {
+    "stroke": "Viền",
+    "fill": "Tô màu",
+    "transparentFill": "Màu tô trong suốt",
+    "transparentStroke": "Viền trong suốt",
+    "strokeWidth": "Độ dày viền: {n}px",
+    "strokeStyle": "Kiểu viền",
+    "solid": "Liền",
+    "dashed": "Gạch ngang",
+    "dotted": "Chấm",
+    "centerX": "Tâm X",
+    "centerY": "Tâm Y",
+    "outerR": "Bán kính ngoài",
+    "innerR": "Bán kính trong",
+    "label": "Văn bản nhãn",
+    "labelPlaceholder": "Văn bản bên trong hình",
+    "textSize": "Cỡ chữ",
+    "reflow": "Dàn chữ theo đường biên của hình"
+  },
+  "icon": {
+    "name": "Biểu tượng: {name}"
+  },
+  "roundCorners": "Bo góc: {n}px",
+  "image": {
+    "objectFit": "Cách hiển thị ảnh",
+    "fit": {
+      "contain": "vừa khung",
+      "cover": "phủ kín",
+      "fill": "kéo giãn",
+      "none": "không"
+    },
+    "brightness": "Độ sáng: {n}%",
+    "contrast": "Độ tương phản: {n}%",
+    "grayscale": "Thang xám: {n}%",
+    "clickToExpand": "Nhấp để phóng to khi trình chiếu",
+    "popup": "Văn bản bật lên (chế độ trình chiếu)",
+    "popupPlaceholder": "Nhấp để hiện văn bản này...",
+    "popupPosition": "Vị trí",
+    "popupBelow": "Bên dưới",
+    "popupCenter": "Chính giữa",
+    "popupSide": "Bên cạnh",
+    "popupFontSize": "Cỡ chữ"
+  },
+  "opacityPct": "Độ mờ đục: {n}%",
+  "cornerRadius": "Bán kính góc: {n}px",
+  "paddingPx": "Khoảng đệm (px)",
+  "timeline": {
+    "tickSpacing": "Khoảng cách vạch chia",
+    "day": "1 ngày",
+    "month": "1 tháng",
+    "years": {
+      "one": "{count} năm",
+      "other": "{count} năm"
+    },
+    "start": "Bắt đầu",
+    "startYear": "Bắt đầu (năm)",
+    "end": "Kết thúc",
+    "endYear": "Kết thúc (năm)",
+    "line": "Đường",
+    "dots": "Điểm",
+    "events": "Sự kiện",
+    "connector": "Độ lệch đường nối",
+    "removeEvent": "Xóa sự kiện",
+    "year": "Năm",
+    "label": "Nhãn",
+    "description": "Mô tả (không bắt buộc)",
+    "imageUrl": "URL hình ảnh (không bắt buộc)",
+    "details": "Mô tả chi tiết (hiện khi mở rộng)",
+    "addEvent": "+ Thêm sự kiện"
+  },
+  "media": {
+    "sourceUrl": "URL nguồn",
+    "uploading": "Đang tải lên…",
+    "controls": "Hiện nút điều khiển",
+    "autoplay": "Tự động phát",
+    "loop": "Lặp lại",
+    "muted": "Tắt tiếng"
+  },
+  "video": {
+    "urlPlaceholder": "URL video hoặc tải lên bên dưới",
+    "upload": "↑ Tải lên MP4 / tệp video",
+    "poster": "URL ảnh bìa",
+    "posterPlaceholder": "URL ảnh thu nhỏ (không bắt buộc)",
+    "startTime": "Thời điểm bắt đầu (giây)",
+    "endTime": "Thời điểm kết thúc (giây)",
+    "endPlaceholder": "cuối",
+    "speed": "Tốc độ phát"
+  },
+  "graph": {
+    "edit": "Chỉnh sửa đồ thị…",
+    "sliders": "Thanh trượt trên trang chiếu",
+    "lockView": "Khóa kéo và thu phóng",
+    "hint": "Khi trình chiếu: kéo để di chuyển, cuộn để thu phóng, di chuột lên đường cong để đọc giá trị."
+  },
+  "equation": {
+    "edit": "Chỉnh sửa phương trình…",
+    "labels": "Nhãn",
+    "labelStyle": "Kiểu nhãn",
+    "callout": "Chú thích",
+    "brace": "Dấu ngoặc nhọn",
+    "sentence": "Câu",
+    "whenPresenting": "Khi trình chiếu",
+    "steps": "Mỗi bước một số hạng",
+    "hover": "Số hạng dưới con trỏ",
+    "both": "Cả hai",
+    "firstTerm": "Số hạng đầu tiên ở bước",
+    "hint": "Khung vẽ hiển thị nhãn của mọi số hạng. Nhấp đúp để chỉnh sửa các số hạng."
+  },
+  "audio": {
+    "urlPlaceholder": "URL âm thanh"
+  },
+  "table": {
+    "addRow": "+ Hàng",
+    "removeRow": "- Hàng",
+    "addCol": "+ Cột",
+    "removeCol": "- Cột",
+    "headerRow": "Hàng tiêu đề",
+    "headerBg": "Nền tiêu đề",
+    "border": "Đường viền",
+    "editCells": "Chỉnh sửa ô"
+  },
+  "drawing": {
+    "title": "Hình vẽ",
+    "smooth": "Tự động làm mượt",
+    "strokes": {
+      "one": "{count} nét vẽ",
+      "other": "{count} nét vẽ"
+    },
+    "clear": "Xóa tất cả nét vẽ"
+  },
+  "plugin": {
+    "version": "Phiên bản {version}",
+    "page": "Trang của plugin",
+    "unavailable": "Phiên bản này không còn khả dụng.",
+    "use": "Dùng {version} trong bản trình chiếu này",
+    "update": "Cập nhật bản trình chiếu này lên {version}"
+  },
+  "box": {
+    "title": "Hộp",
+    "fit": "Vừa nội dung",
+    "fixed": "Kích thước cố định",
+    "shrink": "Thu nhỏ chữ",
+    "grow": "Mở rộng hộp",
+    "autoTitle": "Hộp mở rộng để vừa với chữ",
+    "shrinkTitle": "Chữ thu nhỏ để vừa với hộp",
+    "fixedTitle": "Hộp và chữ giữ nguyên kích thước",
+    "shadow": "Đổ bóng",
+    "blur": "Làm mờ"
+  },
+  "arrange": {
+    "title": "Sắp xếp",
+    "rot": "Xoay",
+    "rotTitle": "Góc xoay tính bằng độ",
+    "w": "R",
+    "h": "C",
+    "lock": "Khóa phần tử",
+    "anchorTitle": "Điểm của phần tử được bắt vào lưới và đường gióng",
+    "anchor": "Điểm neo",
+    "anchors": {
+      "ul": "Trên bên trái",
+      "uc": "Trên ở giữa",
+      "ur": "Trên bên phải",
+      "ml": "Giữa bên trái",
+      "mc": "Chính giữa",
+      "mr": "Giữa bên phải",
+      "ll": "Dưới bên trái",
+      "lc": "Dưới ở giữa",
+      "lr": "Dưới bên phải"
+    },
+    "pin": "Ghim khi cuộn",
+    "pinHint": "Luôn ở trên màn hình trong khi phần còn lại của trang chiếu cuộn qua, vì vậy phần tử này nằm trong màn hình đầu tiên.",
+    "forward": "↑ Đưa lên trên",
+    "backward": "↓ Đưa xuống dưới"
+  },
+  "slide": {
+    "heading": "Trang chiếu {n}",
+    "selectHint": "Chọn một mục trên trang chiếu để định dạng.",
+    "background": "Nền"
+  },
+  "animation": {
+    "entry": "Hiệu ứng xuất hiện khi trang chiếu mở ra",
+    "group": {
+      "fade": "Mờ dần",
+      "zoom": "Thu phóng",
+      "slide": "Trượt",
+      "flip": "Lật",
+      "zoomScale": "Thu phóng / Co giãn",
+      "highlight": "Tô sáng",
+      "other": "Khác"
+    },
+    "fadeIn": "Hiện dần",
+    "fadeOut": "Mờ dần",
+    "fadeUp": "Hiện dần lên trên",
+    "fadeDown": "Hiện dần xuống dưới",
+    "fadeLeft": "Hiện dần sang trái",
+    "fadeRight": "Hiện dần sang phải",
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ",
+    "slideUp": "Trượt lên",
+    "slideDown": "Trượt xuống",
+    "slideLeft": "Trượt sang trái",
+    "slideRight": "Trượt sang phải",
+    "flipX": "Lật theo trục X",
+    "flipY": "Lật theo trục Y",
+    "flipUp": "Lật lên",
+    "flipDown": "Lật xuống",
+    "grow": "Phóng lớn",
+    "shrink": "Thu nhỏ dần",
+    "highlightRed": "Tô sáng màu đỏ",
+    "highlightGreen": "Tô sáng màu xanh lá",
+    "highlightBlue": "Tô sáng màu xanh dương",
+    "currentRed": "Đỏ khi hiện hành",
+    "currentGreen": "Xanh lá khi hiện hành",
+    "currentBlue": "Xanh dương khi hiện hành",
+    "strike": "Gạch ngang",
+    "semiFadeOut": "Mờ một nửa",
+    "delay": "Độ trễ (ms)",
+    "duration": "Thời lượng (ms)",
+    "appearOnClick": "Xuất hiện khi nhấp",
+    "order": "Thứ tự",
+    "animation": "Hiệu ứng",
+    "selectHint": "Chọn một mục trên trang chiếu để tạo hiệu ứng. Cách trang chiếu xuất hiện được thiết lập ở bên dưới."
+  },
+  "interactions": {
+    "group": "Nhóm: {name}",
+    "toggle": "Bật/tắt",
+    "targets": "Những gì {name} hiện hoặc ẩn",
+    "selectIt": "Chọn",
+    "this": "{name} (phần tử này)",
+    "hiddenAtStart": "ẩn lúc đầu",
+    "onName": "{label}: khi {name}",
+    "stateOnName": "{label}: trạng thái khi {name}",
+    "clickName": "Nhấp vào một tên để chọn.",
+    "empty": "Chưa có gì khác trên trang chiếu này.",
+    "title": "Tương tác",
+    "ownClicks": "Phần tử này tự xử lý thao tác nhấp và di chuột, nhưng nhấp hoặc di chuột vào phần tử khác vẫn có thể hiện hoặc ẩn nó.",
+    "onClick": "Khi nhấp",
+    "imageClick": "Hình ảnh này phóng to hoặc hiện chú thích bật lên khi được nhấp. Hãy tắt các tùy chọn đó ở trên để gán thao tác nhấp khác.",
+    "nothing": "Không làm gì",
+    "goToSlide": "Đi tới trang chiếu",
+    "nextSlide": "Trang chiếu tiếp theo",
+    "prevSlide": "Trang chiếu trước",
+    "visibility": "Hiện, ẩn hoặc thay đổi phần tử",
+    "url": "Mở trang web",
+    "slideToGo": "Trang chiếu cần đi tới",
+    "slideDeleted": "Trang chiếu đã bị xóa",
+    "chooseSlide": "Chọn trang chiếu",
+    "nameClick": "nhấp",
+    "nameHover": "di chuột",
+    "webAddress": "Địa chỉ web",
+    "urlHint": "Mở các địa chỉ https://, http:// và mailto:.",
+    "newTab": "Mở trong thẻ mới",
+    "hoverStyle": "Kiểu khi di chuột",
+    "brighten": "Làm sáng",
+    "lift": "Nâng lên",
+    "grow": "Phóng lớn",
+    "onHover": "Khi di chuột",
+    "hoverHint": "Được hoàn tác khi con trỏ rời khỏi phần tử và những gì nó hiện. Trên màn hình cảm ứng, chạm một lần để bật và tắt.",
+    "hoverHintClick": "Được hoàn tác khi con trỏ rời khỏi phần tử và những gì nó hiện. Trên màn hình cảm ứng, chạm một lần để bật và tắt, trừ khi phần tử có thao tác nhấp.",
+    "startHidden": "Ẩn cho đến khi được hiện bằng nhấp hoặc di chuột",
+    "notShown": "Chưa có gì trên trang chiếu này hiện phần tử này.",
+    "wholeGroup": "Áp dụng cho cả nhóm.",
+    "works": "Hoạt động khi trình chiếu, trong HTML đã xuất và trên liên kết chia sẻ."
+  },
+  "states": {
+    "title": "Trạng thái",
+    "toggle": "Bật/tắt {name}",
+    "unnamed": "Trạng thái",
+    "next": "Trạng thái tiếp theo",
+    "deleted": "Trạng thái đã bị xóa",
+    "addTitle": "Thêm trạng thái và ghi lại diện mạo của phần tử trong trạng thái đó",
+    "add": "+ Trạng thái",
+    "recording": "Đang ghi: di chuyển, đổi kích thước, xoay hoặc đổi màu phần tử để thay đổi trạng thái này. Nhấn Mặc định hoặc Esc để dừng.",
+    "recordingShape": "Đang ghi: di chuyển, đổi kích thước, xoay, đổi màu hoặc thay đổi hình dạng phần tử để thay đổi trạng thái này. Nhấn Mặc định hoặc Esc để dừng.",
+    "name": "Tên trạng thái",
+    "takes": "Thời lượng",
+    "durationLabel": "Thời lượng tính bằng mili giây",
+    "easing": "Hiệu ứng chuyển động",
+    "flipAcross": "Lật ngang",
+    "flipOver": "Lật dọc",
+    "scale": "Tỉ lệ",
+    "shape": "Hình dạng",
+    "shapeLabel": "Hình dạng ở trạng thái này",
+    "opacityLabel": "Độ mờ đục ở trạng thái này",
+    "inFront": "Nằm trên cùng",
+    "clear": "Xóa thay đổi",
+    "delete": "Xóa trạng thái",
+    "chooseHint": "Chọn một trạng thái để ghi lại giao diện của phần tử ở trạng thái đó. Một cú nhấp hoặc di chuột qua sẽ đưa phần tử vào một trạng thái (xem Khi nhấp và Khi di chuột qua).",
+    "startsAs": "Bắt đầu ở",
+    "atStep": "Ở bước",
+    "step": "Bước {step}",
+    "stateAtStep": "Trạng thái ở bước {step}",
+    "removeStepTitle": "Xóa bước này",
+    "removeStep": "Xóa bước {step}",
+    "addStepTitle": "Đổi trạng thái khi trang chiếu chuyển bước, bằng → hoặc bút trình chiếu",
+    "addStep": "+ Bước",
+    "stepsHint": "Các bước được đếm cùng với các phân đoạn của trang chiếu: bước 1 là lần nhấn → hoặc bút trình chiếu đầu tiên. Quay lại sẽ hoàn tác các bước.",
+    "backface": "Không nhìn thấy khi bị lật mặt (cho thẻ lật)",
+    "zoomTitle": "Thêm trạng thái Phóng to và một cú nhấp để bật/tắt trạng thái đó",
+    "zoom": "Phóng to khi nhấp"
+  },
+  "transition": {
+    "title": "Chuyển tiếp",
+    "autoAnimate": "Tự động tạo hiệu ứng từ trang chiếu trước",
+    "autoAnimateHint": "Các phần tử có cùng ID trên các trang chiếu liền kề sẽ biến đổi mượt mà giữa các vị trí. Hãy nhân bản một trang chiếu, sắp xếp lại các phần tử và bật tùy chọn này để xem hiệu ứng chuyển tiếp biến đổi.",
+    "durationS": "Thời lượng (giây)",
+    "easing": {
+      "ease": "Mượt",
+      "easeIn": "Chậm đầu",
+      "easeOut": "Chậm cuối",
+      "easeInOut": "Chậm đầu và cuối",
+      "linear": "Tuyến tính"
+    },
+    "slideTransition": "Chuyển tiếp trang chiếu",
+    "type": {
+      "fade": "Mờ dần",
+      "slide": "Trượt",
+      "convex": "Lồi",
+      "concave": "Lõm",
+      "zoom": "Thu phóng",
+      "differentialRotation": "Xoay vi sai"
+    },
+    "speed": "Tốc độ",
+    "fast": "Nhanh",
+    "slow": "Chậm"
+  },
+  "footer": {
+    "title": "Chân trang",
+    "show": "Hiện chân trang trên trang chiếu này",
+    "pageNumber": "Hiện số trang trên trang chiếu này",
+    "sectionPlaceholder": "Tên phần (hiển thị ở chân trang)",
+    "activeSection": "Phần hiện tại",
+    "noSections": "Chưa có phần nào. Hãy thêm trong Kiểu chân trang bên dưới.",
+    "section": "Phần {n}"
+  },
+  "advanced": {
+    "title": "Nâng cao",
+    "hint": "Nhóm trang chiếu, cuộn, lưới trình chiếu, lưới bố cục và đường trục."
+  },
+  "slideGroup": {
+    "title": "Nhóm trang chiếu",
+    "position": "Trang chiếu {n}/{total} trong nhóm ({total} trang chiếu dùng chung số trang)",
+    "remove": "Xóa khỏi nhóm",
+    "ungroupAll": "Bỏ nhóm tất cả",
+    "hint": "Nhóm với các trang chiếu liền kề để dùng chung số trang.",
+    "withPrev": "Nhóm với trang trước",
+    "withNext": "Nhóm với trang sau"
+  },
+  "scroll": {
+    "title": "Cuộn",
+    "scroll": "Cuộn",
+    "down": "↓ Xuống",
+    "sideways": "→ Ngang",
+    "canvasWidth": "Chiều rộng khung vẽ",
+    "canvasHeight": "Chiều cao khung vẽ",
+    "widthPx": "Chiều rộng (px)",
+    "heightPx": "Chiều cao (px)",
+    "screens": "Màn hình",
+    "hintDown": "Khi trình chiếu, mỗi lần chỉ hiện một màn hình. Cuộn xuống bằng con lăn chuột, bàn di chuột hoặc ngón tay; các phím mũi tên vẫn chuyển trang chiếu như bình thường. Khi xuất PDF và PowerPoint, mỗi màn hình là một trang.",
+    "hintAcross": "Khi trình chiếu, mỗi lần chỉ hiện một màn hình. Cuộn ngang bằng con lăn chuột, bàn di chuột hoặc ngón tay; các phím mũi tên vẫn chuyển trang chiếu như bình thường. Khi xuất PDF và PowerPoint, mỗi màn hình là một trang.",
+    "hintOff": "Làm khung vẽ cao hơn hoặc rộng hơn màn hình để cuộn qua trang chiếu này khi trình chiếu.",
+    "offCanvas": {
+      "one": "{count} phần tử nằm ngoài khung vẽ nên không hiển thị.",
+      "other": "{count} phần tử nằm ngoài khung vẽ nên không hiển thị."
+    }
+  },
+  "presentGrid": {
+    "title": "Lưới trình chiếu",
+    "defaultOn": "Mặc định: bật lưới (điều khiển từ thanh trên cùng)",
+    "defaultOff": "Mặc định: tắt lưới (điều khiển từ thanh trên cùng)"
+  },
+  "layoutGrid": {
+    "title": "Lưới bố cục",
+    "show": "Hiện lưới bố cục",
+    "columns": "Cột",
+    "rows": "Hàng",
+    "gutter": "Khoảng cách (px)",
+    "marginX": "Lề X (px)",
+    "marginY": "Lề Y (px)",
+    "snap": "Bám theo cột/hàng",
+    "presets": "Mẫu có sẵn"
+  },
+  "axisLines": {
+    "title": "Đường trục",
+    "vertical": "D",
+    "horizontal": "N",
+    "snap": "Bám",
+    "remove": "Xóa đường trục",
+    "add": "+ Thêm đường trục"
+  },
+  "customCss": {
+    "title": "CSS tùy chỉnh",
+    "hint": "CSS áp dụng cho mọi trang chiếu trong các bài trình chiếu tạo từ mẫu này, khi trình chiếu hoặc xuất."
+  }
+}
