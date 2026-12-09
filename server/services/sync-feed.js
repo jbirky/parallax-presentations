@@ -29,6 +29,7 @@
 const crypto = require('crypto')
 const os = require('os')
 const path = require('path')
+const { minimumAppVersion, tooOld } = require('./app-version')
 const express = require('express')
 const { revokeToken: revokeDevice } = require('./ai-tokens')
 const fs = require('fs')
@@ -85,7 +86,7 @@ async function manifest(storage, userId) {
 // middleware (middleware/upload-quota.js); allowedExtensions; and keep(file,
 // { name, key, contentType }): stores a checked file under its name (R2 and
 // an uploads row, or this server's disk).
-function createSyncRoutes({ storage, getOAuth, presentationAccess, deckData, pluginSandboxes, openFile, localFile, limiter, quota = null, allowedExtensions = null, keep = null }) {
+function createSyncRoutes({ storage, getOAuth, presentationAccess, deckData, pluginSandboxes, openFile, localFile, limiter, quota = null, allowedExtensions = null, keep = null, minAppVersion = minimumAppVersion }) {
   const router = express.Router()
   if (limiter) router.use(limiter)
   router.use((req, res, next) => { res.set('Cache-Control', 'no-store'); next() })
@@ -102,6 +103,12 @@ function createSyncRoutes({ storage, getOAuth, presentationAccess, deckData, plu
       }
       if (!account.device) return res.status(403).json({ error: 'Only the Parallax desktop app reads this.' })
       req.device = account
+      // An app too old to sync is asked to update (services/app-version.js);
+      // it may still sign out
+      const minimum = minAppVersion()
+      if (req.path !== '/sign-out' && tooOld(req.get('x-parallax-app-version'), minimum)) {
+        return res.status(426).json({ error: `Update Parallax to version ${minimum} or later to sync.`, code: 'update_required', minimum })
+      }
       next()
     } catch (err) {
       next(err)

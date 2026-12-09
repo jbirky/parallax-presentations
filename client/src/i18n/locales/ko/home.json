@@ -297,6 +297,10 @@
     "filesMissing": "일부 파일 없음",
     "unsent": "아직 동기화되지 않은 변경 내용",
     "refused": "더 이상 계정에 없음",
+    "updateRequired": "계정과 동기화하려면 Parallax를 {version} 이상 버전으로 업데이트하세요. 그 전까지는 여기에서 변경한 내용이 이 컴퓨터에만 남습니다.",
+    "saveAsNew": "새 프레젠테이션으로 저장",
+    "saveAsNewLabel": "{title}을(를) 이 컴퓨터에 새 프레젠테이션으로 저장",
+    "saveAsNewTitle": "여기에서 변경한 내용을 포함해 이 컴퓨터의 프레젠테이션으로 보관한 다음, 오프라인 사본에서 삭제합니다",
     "status": {
       "synced": "동기화됨",
       "syncing": "동기화 중",

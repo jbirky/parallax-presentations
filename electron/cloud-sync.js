@@ -69,6 +69,8 @@ const b64u = buf => Buffer.from(buf).toString('base64url')
 
 class SignedOut extends Error {}
 class Offline extends Error {}
+// The site wants a newer app to sync (server/services/app-version.js)
+class UpdateRequired extends Error { constructor(minimum) { super(`Update Parallax to version ${minimum} or later to sync`); this.minimum = minimum } }
 
 // The name the site shows for this computer: "Parallax for Mac on MacBook Pro"
 function deviceName(platform = process.platform, host = os.hostname()) {
@@ -93,8 +95,10 @@ async function readJson(file, fallback = null) {
 
 // dir: where the copy lives; origin: the site (https://parallax-presentations.com);
 // secrets: { available(), encrypt(string) → Buffer, decrypt(Buffer) → string };
-// openBrowser(url); onChange(status) when anything the dashboard shows changes
-function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {}, fetchImpl = globalThis.fetch, name = deviceName(), log = console, createReplicas = null, uploadsDir = null }) {
+// openBrowser(url); onChange(status) when anything the dashboard shows changes;
+// appVersion: this app's version, told to the site, which may ask an older
+// one to update before it syncs
+function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {}, fetchImpl = globalThis.fetch, name = deviceName(), log = console, createReplicas = null, uploadsDir = null, appVersion = null }) {
   origin = String(origin).replace(/\/+$/, '')
   const resource = `${origin}/mcp`
   const auth = `${origin}/api/auth`
@@ -105,12 +109,14 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
   let signingIn = null
   let progress = null // { done, total } while syncing
   let manifestEtag = null
+  // Decks open in the editor here
+  const live = new Set()
 
   const statePath = path.join(dir, 'state.json')
   const accountDir = () => (state?.account?.id && UUID.test(state.account.id) ? path.join(dir, state.account.id) : null)
   // Each deck's Yjs document (level 2), or null
   const replicas = createReplicas ? createReplicas({ decksDir: () => { const root = accountDir(); return root && path.join(root, 'decks') }, log, deviceName: name }) : null
-  const collabUrl = `${origin.replace(/^http/, 'ws')}/collab`
+  const collabUrl = `${origin.replace(/^http/, 'ws')}/collab${appVersion ? `?app=${encodeURIComponent(appVersion)}` : ''}`
   const unsentEdits = id => { try { return !!replicas?.editedSince(id) } catch { return false } }
 
   async function load() {
@@ -137,6 +143,8 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
       lastSync: s.lastSync || null,
       offline: !!s.offline,
       problem: s.problem || null,
+      // The version the site wants before this app syncs again, or null
+      updateRequired: s.updateRequired || null,
       signedOutBySite: !!s.signedOutBySite,
       dir: accountDir(),
     }
@@ -148,7 +156,8 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
     const ac = new AbortController()
     const t = setTimeout(() => ac.abort(), ms)
     try {
-      return await fetchImpl(url, { method, headers, body, signal: ac.signal, redirect: 'error' })
+      const own = appVersion && String(url).startsWith(`${origin}/`)
+      return await fetchImpl(url, { method, headers: own ? { ...headers, 'x-parallax-app-version': appVersion } : headers, body, signal: ac.signal, redirect: 'error' })
     } catch (err) {
       throw new Offline(err.name === 'AbortError' ? 'The site took too long to answer' : `Can't reach ${new URL(origin).host}`)
     } finally {
@@ -351,6 +360,10 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
     if (!state.signedIn) return status()
     const res = await get('/api/sync/manifest', { etag: manifestEtag })
     let manifest
+    if (res.status === 426) {
+      const body = await res.json().catch(() => ({}))
+      throw new UpdateRequired(body.minimum || 'newer')
+    }
     if (res.status === 304) {
       manifest = null
     } else if (res.status === 200) {
@@ -424,7 +437,7 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
     }
     if (replicas) await syncReplicas(manifest ? manifest.decks : null)
     progress = null
-    await save({ lastSync: new Date().toISOString(), offline: false, problem: null })
+    await save({ lastSync: new Date().toISOString(), offline: false, problem: null, updateRequired: null })
     return status()
   }
 
@@ -493,7 +506,7 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
   // A file was just added to a copy in the editor: send it soon, so the
   // site has it before (or not long after) the edit pointing at it
   function uploaded(id, file) {
-    if (!replicas || !UUID.test(id) || !state?.signedIn) return
+    if (!replicas || !UUID.test(id) || !state?.signedIn || state.updateRequired) return
     pushUploads(id, file ? [file] : []).catch(err => { if (!(err instanceof Offline)) log.warn?.(`Offline copy: sending ${id}'s files failed: ${err.message}`) })
   }
 
@@ -533,7 +546,8 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
   // they're made, and as soon as the network is back. A refusal is noted as
   // a sync's is.
   function openLive(id) {
-    if (!replicas || !UUID.test(id) || !state?.signedIn) return
+    live.add(id)
+    if (!replicas || !UUID.test(id) || !state?.signedIn || state.updateRequired) return
     replicas.connect(id, {
       url: collabUrl,
       // The site turns away an empty token: signed out, it refuses
@@ -548,6 +562,7 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
     })
   }
   function closeLive(id) {
+    live.delete(id)
     replicas?.disconnect(id)
     // A last sync of what's left to send, if the connection didn't manage it
     if (unsentEdits(id) && state?.signedIn) sync().catch(() => {})
@@ -567,6 +582,10 @@ function createCloudSync({ dir, origin, secrets, openBrowser, onChange = () => {
           await fsp.rm(credentialsPath, { force: true })
           await fsp.rm(clientPath, { force: true })
           await save({ signedIn: false, signedOutBySite: !!state.account, problem: null, offline: false })
+        } else if (err instanceof UpdateRequired) {
+          // Nothing more goes to the site; edits made here stay here meanwhile
+          for (const id of [...live]) replicas?.disconnect(id)
+          await save({ updateRequired: err.minimum, offline: false, problem: null })
         } else if (err instanceof Offline) {
           await save({ offline: true, problem: null })
         } else {

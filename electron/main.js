@@ -88,6 +88,8 @@ function startCloud() {
       decrypt: buf => safeStorage.decryptString(buf),
     },
     openBrowser: url => shell.openExternal(url),
+    // The site may ask an older app to update before it syncs
+    appVersion: app.getVersion(),
     // Where the editor keeps files added to a copy, to send them to the site
     uploadsDir: process.env.SLIDES_UPLOADS_DIR,
     // Each deck's Yjs document, edited offline (level 2), with the server's

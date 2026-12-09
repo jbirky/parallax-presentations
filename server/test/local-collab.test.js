@@ -166,6 +166,35 @@ describe('editing the desktop app’s copy of a cloud presentation', () => {
     editor.provider.destroy()
   })
 
+  it('saves a copy the site refused as a new presentation of the app’s own, with its files, and lets the copy go', async () => {
+    // The copy holds a picture the deck shows
+    const root = path.join(process.env.SLIDES_CLOUD_DIR, ACCOUNT.id)
+    const picture = Buffer.from('not really a png')
+    const sha = require('crypto').createHash('sha256').update(picture).digest('hex')
+    fs.mkdirSync(path.join(root, 'blobs'), { recursive: true })
+    fs.writeFileSync(path.join(root, 'blobs', sha), picture)
+    const metaPath = path.join(root, 'decks', REFUSED, 'meta.json')
+    fs.writeFileSync(metaPath, JSON.stringify({ ...JSON.parse(fs.readFileSync(metaPath, 'utf8')), files: { 'gone/pic.png': sha, '../escape.png': sha } }))
+    // A copy still in the account isn't one to save this way
+    assert.equal((await call('POST', `/api/cloud/decks/${DECK}/save-as-new`)).status, 409)
+
+    const res = await until(async () => {
+      const r = await call('POST', `/api/cloud/decks/${REFUSED}/save-as-new`)
+      return r.status === 201 && r
+    }, 'the copy to be saved')
+    assert.equal(res.body.title, 'Gone talk')
+    assert.notEqual(res.body.id, REFUSED)
+    const saved = (await call('GET', `/api/presentations/${res.body.id}`)).body
+    assert.equal(saved.slides[0].elements[0].content, '<p>Hi</p>')
+    assert.equal(saved.cloudCopy, undefined)
+    assert.deepEqual(fs.readFileSync(path.join(process.env.SLIDES_UPLOADS_DIR, 'gone', 'pic.png')), picture)
+    assert.equal(fs.existsSync(path.join(process.env.SLIDES_UPLOADS_DIR, '..', 'escape.png')), false)
+    // and the copy is gone
+    assert.deepEqual(res.body.decks.map(d => d.id), [DECK])
+    assert.equal(replicas.exists(REFUSED), false)
+    assert.equal((await call('POST', `/api/cloud/decks/${REFUSED}/save-as-new`)).status, 404)
+  })
+
   it('lets only the app’s own pages connect', async () => {
     const tryOrigin = (origin, host = `127.0.0.1:${port}`) => new Promise(resolve => {
       const ws = new WebSocket(`ws://127.0.0.1:${port}/collab`, { origin, headers: { host } })

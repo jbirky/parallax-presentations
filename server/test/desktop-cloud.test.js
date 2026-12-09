@@ -57,6 +57,9 @@ function fakeSite() {
     }
     if (url.pathname.startsWith('/api/sync/')) {
       if (site.revoked || !/^Bearer access-\d$/.test(req.headers.authorization || '')) return send(401, { signedOut: true })
+      site.appVersion = req.headers['x-parallax-app-version'] || null
+      // As services/app-version.js asks an app too old to sync to update
+      if (site.minimum && url.pathname !== '/api/sync/sign-out' && site.appVersion !== site.minimum) return send(426, { code: 'update_required', minimum: site.minimum })
       if (url.pathname === '/api/sync/sign-out') { site.signedOut++; return send(200, { success: true }) }
       const up = /^\/api\/sync\/uploads\/([0-9a-f-]{36})\/([^/]+)$/.exec(url.pathname)
       if (up && req.method === 'PUT') {
@@ -117,7 +120,7 @@ describe('the desktop app’s offline copy', () => {
       site.landing = await (await fetch(back)).text()
     }
     cloud = createCloudSync({
-      dir: cloudDir, origin, openBrowser, name: 'Parallax for Linux on test-box', log: { warn() {}, error() {} },
+      dir: cloudDir, origin, openBrowser, name: 'Parallax for Linux on test-box', log: { warn() {}, error() {} }, appVersion: '1.3.1',
       secrets: { available: () => true, encrypt: s => Buffer.from(s, 'utf8').reverse(), decrypt: b => Buffer.from(b).reverse().toString('utf8') },
     })
     mirror = require('../services/cloud-mirror')
@@ -214,6 +217,23 @@ describe('the desktop app’s offline copy', () => {
     assert.match((await call('GET', `/api/cloud/decks/${DECK_B}/present`)).text, /Shared talk v2/)
     assert.equal(fs.existsSync(path.join(cloudDir, ACCOUNT.id, 'blobs', PNG_SHA)), false)
     assert.equal((await fetch(`${base}/uploads/${DECK_A}/pic.png`)).status, 404)
+  })
+
+  it('tells the site its version, and stops syncing when the site wants a newer app', async () => {
+    await cloud.sync()
+    assert.equal(site.appVersion, '1.3.1')
+    site.minimum = '1.4.0'
+    const before = site.requests.length
+    const stopped = await cloud.sync()
+    assert.equal(stopped.updateRequired, '1.4.0')
+    assert.equal(stopped.problem, null)
+    assert.deepEqual(site.requests.slice(before), ['GET /api/sync/manifest'])
+    const res = await call('GET', '/api/cloud')
+    assert.equal(res.body.updateRequired, '1.4.0')
+    // The copy still presents
+    assert.equal((await call('GET', `/api/cloud/decks/${DECK_B}/present`)).status, 200)
+    site.minimum = null
+    assert.equal((await cloud.sync()).updateRequired, null)
   })
 
   it('stops when signed out on the site, keeping the copy to present', async () => {

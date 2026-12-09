@@ -3133,6 +3133,8 @@ if (CLOUD_DIR) {
     render: async (deck, { deckData, pluginSandbox }, req) => localizeLibraries(await deckHtml.generateRevealHTML(deckInLang(deck, req.query.lang), { deckData, pluginSandbox, locale: viewerLocale(req) })),
     sendDeckPage,
     localPlugin: el => localPlugin(el.pluginId),
+    createLocal: deck => storage.createPresentation(deck),
+    uploadsDir: UPLOADS_DIR,
   }))
 }
 

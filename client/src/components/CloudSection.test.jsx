@@ -4,7 +4,7 @@ import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 
 vi.mock('../utils/api', () => ({
-  api: { getCloud: vi.fn(), signInCloud: vi.fn(), syncCloud: vi.fn(), signOutCloud: vi.fn() },
+  api: { getCloud: vi.fn(), signInCloud: vi.fn(), syncCloud: vi.fn(), signOutCloud: vi.fn(), saveCloudCopyAsNew: vi.fn() },
 }))
 import { api } from '../utils/api'
 import CloudSection from './CloudSection'
@@ -121,6 +121,23 @@ describe('the offline copy on the desktop dashboard', () => {
     const items = [...el.querySelectorAll('li')]
     expect(items[0].textContent).toContain('2 files not uploaded: storage full')
     expect(items[1].textContent).toContain('1 file not uploaded yet')
+  })
+
+  it('saves a copy the site refused as a new presentation, and opens it', async () => {
+    const gone = { ...DECK, refused: true, editable: false, unsent: true }
+    api.getCloud.mockResolvedValue({ ...signedIn, decks: [gone, SHARED] })
+    api.saveCloudCopyAsNew.mockResolvedValue({ ...signedIn, decks: [SHARED], id: 'b7a0c3d1-0000-4000-8000-000000000001', title: 'Stellar spots' })
+    const onOpen = vi.fn()
+    const { el, button } = await render({ onEdit: vi.fn(), onOpen })
+    const items = [...el.querySelectorAll('li')]
+    expect(items[0].textContent).toContain('No longer in your account')
+    expect(items[1].textContent).not.toContain('Save as a new presentation')
+    const save = button('Save as a new presentation')
+    expect(save.getAttribute('aria-label')).toBe('Save Stellar spots as a new presentation on this computer')
+    api.getCloud.mockResolvedValue({ ...signedIn, decks: [SHARED] })
+    await click(save)
+    expect(api.saveCloudCopyAsNew).toHaveBeenCalledWith(DECK.id)
+    expect(onOpen).toHaveBeenCalledWith('b7a0c3d1-0000-4000-8000-000000000001', 'Stellar spots')
   })
 
   it('shows no Edit button where nothing can open the editor', async () => {

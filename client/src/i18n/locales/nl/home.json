@@ -285,6 +285,10 @@
     "filesMissing": "Er ontbreken bestanden",
     "unsent": "Wijzigingen nog niet gesynchroniseerd",
     "refused": "Niet meer in je account",
+    "updateRequired": "Werk Parallax bij naar versie {version} of hoger om met je account te synchroniseren. Tot die tijd blijven wijzigingen die je hier maakt op deze computer.",
+    "saveAsNew": "Opslaan als nieuwe presentatie",
+    "saveAsNewLabel": "{title} opslaan als nieuwe presentatie op deze computer",
+    "saveAsNewTitle": "Bewaart hem, met de wijzigingen die je hier hebt gemaakt, als presentatie op deze computer en verwijdert hem daarna uit de offline kopie",
     "status": {
       "synced": "Gesynchroniseerd",
       "syncing": "Synchroniseren",

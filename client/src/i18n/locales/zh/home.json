@@ -285,6 +285,10 @@
     "filesMissing": "缺少部分文件",
     "unsent": "更改尚未同步",
     "refused": "已不在你的账户中",
+    "updateRequired": "请将 Parallax 更新到 {version} 或更高版本，才能与账户同步。在此之前，你在这里所做的更改只会保留在这台电脑上。",
+    "saveAsNew": "另存为新演示文稿",
+    "saveAsNewLabel": "将 {title} 另存为这台电脑上的新演示文稿",
+    "saveAsNewTitle": "连同在这里所做的更改，将其作为演示文稿保留在这台电脑上，然后从离线副本中移除",
     "status": {
       "synced": "已同步",
       "syncing": "正在同步",

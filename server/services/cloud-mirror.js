@@ -14,6 +14,12 @@
 //   POST /api/cloud/sign-out            signs out and removes the copy
 //   POST /api/cloud/sync                syncs now
 //   GET  /api/cloud/decks/:id/present   the presentation's page, built here
+//   POST /api/cloud/decks/:id/save-as-new
+//                                       a presentation the site refused (deleted
+//                                       or unshared there while edited here),
+//                                       saved as a new presentation of this app's
+//                                       own, with the edits made here and its
+//                                       files; the copy then goes
 //   /uploads/<path>                     a file the copy holds, for a path no
 //                                       local presentation has (uploadsFallback)
 
@@ -106,10 +112,50 @@ function uploadFile(dir, urlPath) {
   return fs.existsSync(file) ? file : null
 }
 
+// Saves presentation `id`, which the site refused, as a new presentation of
+// this app's own: createLocal(deck) makes it (index.js's storage), and the
+// files it uses are copied into uploadsDir, where this app keeps its own, so
+// they stay once the copy is gone. Then the copy and its replica go. Resolves
+// to the new presentation, or throws an Error with a status.
+async function saveAsNew(dir, id, { createLocal, uploadsDir }) {
+  const fail = (status, message) => Object.assign(new Error(message), { status })
+  const info = deckInfo(dir, id)
+  if (!info) throw fail(404, 'Not found')
+  if (!info.refused) throw fail(409, 'This presentation is still in your account')
+  const replicas = replicasOf()
+  if (replicas?.isConnected?.(id)) throw fail(409, 'Close this presentation in the editor first')
+  const held = readDeck(dir, id)
+  if (!held) throw fail(404, 'Not found')
+  const root = accountDir(dir)
+  const here = path.join(root, 'decks', id)
+  const meta = readJson(path.join(here, 'meta.json')) || {}
+  // Its files: /uploads paths, kept by their SHA-256 in the copy's blobs
+  const base = path.resolve(uploadsDir)
+  for (const [urlPath, sha] of Object.entries(meta.files || {})) {
+    if (!SHA256.test(String(sha))) continue
+    const to = path.resolve(base, urlPath)
+    if (!to.startsWith(base + path.sep) || fs.existsSync(to)) continue
+    const from = path.join(root, 'blobs', sha)
+    if (!fs.existsSync(from)) continue
+    fs.mkdirSync(path.dirname(to), { recursive: true })
+    fs.copyFileSync(from, to)
+  }
+  const { id: _, cloudCopy, createdAt, updatedAt, version, ...deck } = held.deck
+  const created = await createLocal({ ...deck, title: deck.title || info.title || 'Untitled' })
+  // The copy is done with: nothing of it is waiting for the site any more.
+  // (A replica the editor still holds open stays, with its folder, until the
+  // next sync finds it gone.)
+  let removed = true
+  try { removed = replicas ? replicas.remove(id) !== false : true } catch { removed = false }
+  if (removed) fs.rmSync(here, { recursive: true, force: true })
+  return created
+}
+
 // dir: the copy's folder; render(deck, { deckData, pluginSandbox }, req):
 // the page's HTML, as index.js builds a deck's page; sendDeckPage(res, html);
-// localPlugin(el): a plugin's page from this app's folders
-function createCloudMirrorRoutes({ dir, render, sendDeckPage, localPlugin = () => null }) {
+// localPlugin(el): a plugin's page from this app's folders; createLocal(deck)
+// and uploadsDir: where Save as a new presentation puts it and its files
+function createCloudMirrorRoutes({ dir, render, sendDeckPage, localPlugin = () => null, createLocal = null, uploadsDir = null }) {
   const router = express.Router()
 
   // The dashboard's whole view: every answer below gives it, so the page can
@@ -135,6 +181,17 @@ function createCloudMirrorRoutes({ dir, render, sendDeckPage, localPlugin = () =
   router.post('/sign-in', control('signIn'))
   router.post('/sign-out', control('signOut'))
   router.post('/sync', control('sync'))
+
+  router.post('/decks/:id/save-as-new', async (req, res) => {
+    if (!createLocal || !uploadsDir) return res.status(404).json({ error: 'Not found' })
+    try {
+      const created = await saveAsNew(dir, req.params.id, { createLocal, uploadsDir })
+      res.status(201).json({ id: created.id, title: created.title, ...view() })
+    } catch (err) {
+      if (!err.status) console.error('Offline copy: saving as a new presentation failed:', err.message)
+      res.status(err.status || 500).json({ error: err.status ? err.message : 'The presentation couldn’t be saved' })
+    }
+  })
 
   router.get('/decks/:id/present', async (req, res) => {
     const held = readDeck(dir, req.params.id)
@@ -224,4 +281,4 @@ function uploadsFallback(dir, setHeaders) {
   }
 }
 
-module.exports = { createCloudMirrorRoutes, uploadsFallback, setBridge, listDecks, readDeck, uploadFile, deckInfo, replicaPresentation, saveReplicaPresentation, replicas: replicasOf, openLive, closeLive, uploaded }
+module.exports = { createCloudMirrorRoutes, saveAsNew, uploadsFallback, setBridge, listDecks, readDeck, uploadFile, deckInfo, replicaPresentation, saveReplicaPresentation, replicas: replicasOf, openLive, closeLive, uploaded }

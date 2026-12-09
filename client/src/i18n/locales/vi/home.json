@@ -301,6 +301,10 @@
     "filesMissing": "Thiếu một số tệp",
     "unsent": "Thay đổi chưa được đồng bộ",
     "refused": "Không còn trong tài khoản của bạn",
+    "updateRequired": "Hãy cập nhật Parallax lên phiên bản {version} trở lên để đồng bộ với tài khoản của bạn. Cho đến lúc đó, các thay đổi bạn thực hiện tại đây sẽ chỉ được lưu trên máy tính này.",
+    "saveAsNew": "Lưu thành bài trình chiếu mới",
+    "saveAsNewLabel": "Lưu {title} thành bài trình chiếu mới trên máy tính này",
+    "saveAsNewTitle": "Giữ lại bài này, cùng các thay đổi thực hiện tại đây, thành một bài trình chiếu trên máy tính này, rồi xóa nó khỏi bản sao ngoại tuyến",
     "filesNotSent": {
       "one": "{count} tệp chưa được tải lên",
       "other": "{count} tệp chưa được tải lên"

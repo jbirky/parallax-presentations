@@ -26,6 +26,7 @@
 // is what lets the server build a document from data without two copies
 // racing. Running more than one process would need its Redis extension.
 
+const { minimumAppVersion, tooOld } = require('./app-version')
 const { randomUUID } = require('crypto')
 const Y = require('yjs')
 const decoding = require('lib0/decoding')
@@ -134,7 +135,7 @@ const DEVICE_EDIT_EVERY_MS = 60 * 1000
 // edits are applied (the first on each connection, then at most once a
 // minute), e.g. to save a version.
 // ipOf(req): who's asking, for the connection limit.
-function createCollab({ storage, userIdForToken, deviceForToken = null, beforeDeviceEdit = null, ipOf = req => req.socket.remoteAddress, debounce = 2000, maxDebounce = 10000, limits = {} }) {
+function createCollab({ storage, userIdForToken, deviceForToken = null, beforeDeviceEdit = null, ipOf = req => req.socket.remoteAddress, debounce = 2000, maxDebounce = 10000, limits = {}, minAppVersion = minimumAppVersion }) {
   limits = { ...LIMITS, ...limits }
   const storeKey = id => `onStoreDocument-${id}`
   // Each open document's size: as encoded when it was loaded or last stored,
@@ -174,13 +175,15 @@ function createCollab({ storage, userIdForToken, deviceForToken = null, beforeDe
     quiet: true,
     debounce,
     maxDebounce,
-    async onAuthenticate({ token, documentName, connectionConfig }) {
+    async onAuthenticate({ token, documentName, connectionConfig, requestParameters }) {
       if (!isValidUUID(documentName)) throw Forbidden
       let userId = token ? await userIdForToken(token).catch(() => null) : null
-      // Not a person's sign-in: perhaps the desktop app's
+      // Not a person's sign-in: perhaps the desktop app's, unless it's too
+      // old to sync (services/app-version.js; it learns so from /api/sync)
       let device = null
       if (!userId && token && deviceForToken) {
         device = await deviceForToken(token).catch(() => null)
+        if (device && tooOld(requestParameters?.get?.('app'), minAppVersion())) throw Forbidden
         userId = device?.userId || null
       }
       if (!userId) throw Forbidden

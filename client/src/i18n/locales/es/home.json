@@ -299,6 +299,10 @@
     "filesMissing": "Faltan algunos archivos",
     "unsent": "Cambios aún sin sincronizar",
     "refused": "Ya no está en tu cuenta",
+    "updateRequired": "Actualiza Parallax a la versión {version} o posterior para sincronizar con tu cuenta. Mientras tanto, los cambios que hagas aquí se quedan en este equipo.",
+    "saveAsNew": "Guardar como nueva presentación",
+    "saveAsNewLabel": "Guardar {title} como nueva presentación en este equipo",
+    "saveAsNewTitle": "La conserva, con los cambios hechos aquí, como presentación en este equipo y luego la quita de la copia sin conexión",
     "status": {
       "synced": "Sincronizado",
       "syncing": "Sincronizando",

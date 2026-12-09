@@ -386,6 +386,7 @@ export const api = {
   signInCloud: () => authFetch(`${BASE}/cloud/sign-in`, { method: 'POST' }).then(r => checked(r, 'Could not sign in')),
   syncCloud: () => authFetch(`${BASE}/cloud/sync`, { method: 'POST' }).then(r => checked(r, 'Could not sync')),
   signOutCloud: () => authFetch(`${BASE}/cloud/sign-out`, { method: 'POST' }).then(r => checked(r, 'Could not sign out')),
+  saveCloudCopyAsNew: id => authFetch(`${BASE}/cloud/decks/${encodeURIComponent(id)}/save-as-new`, { method: 'POST' }).then(r => checked(r, 'Could not save the presentation')),
 
   // User / plan
   getMe: () => authFetch(`${BASE}/me`).then(safeJson),

@@ -285,6 +285,10 @@
     "filesMissing": "Some files missing",
     "unsent": "Changes not yet synced",
     "refused": "No longer in your account",
+    "updateRequired": "Update Parallax to version {version} or later to sync with your account. Until then, changes you make here stay on this computer.",
+    "saveAsNew": "Save as a new presentation",
+    "saveAsNewLabel": "Save {title} as a new presentation on this computer",
+    "saveAsNewTitle": "Keeps it, with the changes made here, as a presentation on this computer, then removes it from the offline copy",
     "filesNotSent": { "one": "{count} file not uploaded yet", "other": "{count} files not uploaded yet" },
     "filesNotSentFull": { "one": "{count} file not uploaded: storage full", "other": "{count} files not uploaded: storage full" },
     "status": {

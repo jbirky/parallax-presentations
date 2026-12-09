@@ -5,13 +5,14 @@
 // signing in, how the copy stands (synced, syncing, offline), and its
 // presentations to present and edit with no network (onEdit opens one in
 // the editor, which edits it on this computer; changes reach the account
-// when the app is next online). The app keeps the
+// when the app is next online; onOpen(id, title) opens one of the app's own,
+// as Save as a new presentation makes from a copy the site refused). The app keeps the
 // copy (electron/cloud-sync.js) and its server shows it
 // (server/services/cloud-mirror.js); anywhere else /api/cloud doesn't exist
 // and this shows nothing.
 
 import { useCallback, useEffect, useState } from 'react'
-import { Cloud, CloudOff, Pencil, Play, RefreshCw } from 'lucide-react'
+import { Cloud, CloudOff, FilePlus, Pencil, Play, RefreshCw } from 'lucide-react'
 import { api } from '../utils/api'
 import { useT, intlLocale } from '../i18n'
 
@@ -19,7 +20,7 @@ const when = iso => {
   try { return new Date(iso).toLocaleString(intlLocale(), { dateStyle: 'medium', timeStyle: 'short' }) } catch { return iso }
 }
 
-export default function CloudSection({ onEdit = null }) {
+export default function CloudSection({ onEdit = null, onOpen = null }) {
   const t = useT()
   const [cloud, setCloud] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -42,6 +43,17 @@ export default function CloudSection({ onEdit = null }) {
     setBusy(true)
     setError(null)
     try { setCloud(await fn()) } catch (err) { setError(err.message) } finally { setBusy(false); load() }
+  }
+  // A presentation the site refused, kept with the edits made here, as one of
+  // this app's own; the copy goes
+  const saveAsNew = async d => {
+    setBusy(true)
+    setError(null)
+    try {
+      const saved = await api.saveCloudCopyAsNew(d.id)
+      setCloud(saved)
+      onOpen?.(saved.id, saved.title)
+    } catch (err) { setError(err.message) } finally { setBusy(false); load() }
   }
   const slides = count => t('home.common.slideCount', { count })
   // Changes made here that haven't reached the account: signing out loses them
@@ -87,6 +99,7 @@ export default function CloudSection({ onEdit = null }) {
         {cloud.signedIn && cloud.account?.email && <>{t('home.cloud.signedInAs', { email: cloud.account.email })} · </>}
         {line}
       </p>
+      {cloud.signedIn && cloud.updateRequired && <p className="cloud-problem" role="alert">{t('home.cloud.updateRequired', { version: cloud.updateRequired })}</p>}
       {(cloud.problem || error) && <p className="cloud-problem" role="alert">{t('home.cloud.problem', { message: error || cloud.problem })}</p>}
       {decks.length > 0 ? (
         <ul className="cloud-decks">
@@ -107,6 +120,13 @@ export default function CloudSection({ onEdit = null }) {
                 <button type="button" className="btn btn-ghost" onClick={() => onEdit(d)}
                   aria-label={t('home.cloud.editLabel', { title: d.title || t('home.common.untitled') })}>
                   <Pencil size={14} aria-hidden="true" /> {t('home.cloud.edit')}
+                </button>
+              )}
+              {cloud.controls && d.refused && (
+                <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => saveAsNew(d)}
+                  title={t('home.cloud.saveAsNewTitle')}
+                  aria-label={t('home.cloud.saveAsNewLabel', { title: d.title || t('home.common.untitled') })}>
+                  <FilePlus size={14} aria-hidden="true" /> {t('home.cloud.saveAsNew')}
                 </button>
               )}
               <a className="btn btn-ghost" href={`/api/cloud/decks/${d.id}/present`} target="_blank" rel="noopener"

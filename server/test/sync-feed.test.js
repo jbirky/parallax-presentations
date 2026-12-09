@@ -460,6 +460,31 @@ describe('the desktop app’s offline copy', { skip }, () => {
     await t.pool.query('DELETE FROM uploads WHERE id = $1', [big.id])
   })
 
+  it('asks an app too old to sync to update, on /api/sync and /collab', async () => {
+    const os = require('os')
+    const { createReplicas } = require('../services/cloud-replica')
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'parallax-replica-'))
+    const replicas = createReplicas({ decksDir: () => dir, WebSocket: require('ws') })
+    const collab = `${t.base.replace(/^http/, 'ws')}/collab`
+    const manifestAs = version => fetch(`${t.base}/api/sync/manifest`, { headers: { authorization: `Bearer ${device.access_token}`, ...(version && { 'x-parallax-app-version': version }) } })
+    // Today's minimum: 1.3.0, which is what an app that says nothing is
+    assert.equal((await manifestAs(null)).status, 200)
+    process.env.PARALLAX_MIN_DESKTOP_VERSION = '1.4.0'
+    try {
+      for (const version of [null, '1.3.9', 'nonsense']) {
+        const res = await manifestAs(version)
+        assert.equal(res.status, 426, String(version))
+        assert.deepEqual(await res.json(), { error: 'Update Parallax to version 1.4.0 or later to sync.', code: 'update_required', minimum: '1.4.0' })
+      }
+      assert.equal((await manifestAs('1.4.0')).status, 200)
+      assert.equal((await manifestAs('1.10.0')).status, 200)
+      assert.deepEqual(await replicas.sync([own], { url: `${collab}?app=1.3.9`, token: device.access_token }), { [own]: 'refused' })
+      assert.deepEqual(await replicas.sync([own], { url: `${collab}?app=1.4.0`, token: device.access_token }), { [own]: 'synced' })
+    } finally {
+      delete process.env.PARALLAX_MIN_DESKTOP_VERSION
+    }
+  })
+
   it('stops a device signed out in account settings, and stops listing it', async () => {
     const { body } = await call(ada.api, 'GET', '/api/me/ai-tokens')
     const row = body.apps.find(a => a.device)

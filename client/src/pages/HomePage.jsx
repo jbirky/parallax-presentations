@@ -867,7 +867,7 @@ export default function HomePage({ onOpen, theme, onToggleTheme, initialSlug }) 
         )}
 
         {/* The desktop app's copy of a Parallax account, to present offline */}
-        {!isCloud && <CloudSection onEdit={d => onOpen(d.id, false, d.title)} />}
+        {!isCloud && <CloudSection onEdit={d => onOpen(d.id, false, d.title)} onOpen={(id, title) => onOpen(id, false, title)} />}
 
         {/* My Templates Section */}
         <h2 style={{ marginTop: 40 }}>{t('home.templates.heading')}</h2>
