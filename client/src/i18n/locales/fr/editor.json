@@ -531,7 +531,7 @@
       "one": "{count} diapositive",
       "other": "{count} diapositives"
     },
-    "confirmRestore": "Restaurer cet instantané ? Les modifications actuelles seront écrasées.",
+    "confirmRestore": "Restaurer cette version ? La présentation dans son état actuel est d’abord conservée dans l’historique : vous pourrez y revenir.",
     "confirmRestoreCommit": "Restaurer depuis le commit {sha} ? Les modifications actuelles seront écrasées.",
     "restoreFailed": "Échec de la restauration : {error}",
     "restore": "Restaurer",
@@ -539,6 +539,9 @@
     "versionHistory": "Historique des versions",
     "snapshotNameOptional": "Nom de l’instantané (facultatif)",
     "noSnapshotsYet": "Aucun instantané pour l’instant",
+    "checkpoint": "Point de sauvegarde",
+    "beforeRestoring": "Avant la restauration",
+    "checkpointsHint": "Des points de sauvegarde sont conservés pendant que vous modifiez, au plus un toutes les 10 minutes, ainsi qu’avant chaque restauration. Les 30 plus récents sont gardés.",
     "compare": "Comparer",
     "deleteSnapshotTitle": "Supprimer l’instantané",
     "gitHistory": "Historique Git",

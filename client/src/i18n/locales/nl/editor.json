@@ -531,7 +531,7 @@
       "one": "{count} dia",
       "other": "{count} dia's"
     },
-    "confirmRestore": "Deze momentopname terugzetten? Huidige wijzigingen worden overschreven.",
+    "confirmRestore": "Deze versie terugzetten? De presentatie zoals die nu is, wordt eerst bewaard in Geschiedenis, zodat je ernaar kunt teruggaan.",
     "confirmRestoreCommit": "Terugzetten vanuit commit {sha}? Huidige wijzigingen worden overschreven.",
     "restoreFailed": "Terugzetten mislukt: {error}",
     "restore": "Terugzetten",
@@ -539,6 +539,9 @@
     "versionHistory": "Versiegeschiedenis",
     "snapshotNameOptional": "Naam van momentopname (optioneel)",
     "noSnapshotsYet": "Nog geen momentopnamen",
+    "checkpoint": "Controlepunt",
+    "beforeRestoring": "Vóór terugzetten",
+    "checkpointsHint": "Tijdens het bewerken worden controlepunten voor je bewaard, hooguit één per 10 minuten, en vóór elke keer terugzetten. De laatste 30 blijven bewaard.",
     "compare": "Vergelijken",
     "deleteSnapshotTitle": "Momentopname verwijderen",
     "gitHistory": "Git-geschiedenis",

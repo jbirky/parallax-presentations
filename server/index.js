@@ -4234,7 +4234,7 @@ app.get('/live/:id', deckPageLimiter, async (req, res) => {
 // POST /api/presentations/:id/snapshot
 app.post('/api/presentations/:id/snapshot', requireValidId(), deckAccess(), canEdit, async (req, res) => {
   try {
-    if (!await belowLimit(res, 'SELECT COUNT(*)::int AS count FROM snapshots WHERE presentation_id = $1', [req.params.id],
+    if (!await belowLimit(res, 'SELECT COUNT(*)::int AS count FROM snapshots WHERE presentation_id = $1 AND kind IS NULL', [req.params.id],
       MAX_VERSIONS, `A presentation can keep up to ${MAX_VERSIONS} saved versions. Delete one in History to save another.`, 'version_limit')) return
     const result = await storage.createSnapshot(req.params.id, req.body.name, req.deck.ownerId)
     if (!result) return res.status(404).json({ error: 'Not found' })

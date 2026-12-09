@@ -531,7 +531,7 @@
       "one": "{count} diapositiva",
       "other": "{count} diapositivas"
     },
-    "confirmRestore": "¿Restaurar esta versión guardada? Se sobrescribirán los cambios actuales.",
+    "confirmRestore": "¿Restaurar esta versión? Antes se guarda en el Historial la presentación tal como está ahora, para que puedas volver a ella.",
     "confirmRestoreCommit": "¿Restaurar desde el commit {sha}? Se sobrescribirán los cambios actuales.",
     "restoreFailed": "Falló la restauración: {error}",
     "restore": "Restaurar",
@@ -539,6 +539,9 @@
     "versionHistory": "Historial de versiones",
     "snapshotNameOptional": "Nombre de la versión (opcional)",
     "noSnapshotsYet": "Aún no hay versiones guardadas",
+    "checkpoint": "Punto de control",
+    "beforeRestoring": "Antes de restaurar",
+    "checkpointsHint": "Los puntos de control se guardan automáticamente mientras editas, como máximo uno cada 10 minutos, y antes de cada restauración. Se conservan los 30 más recientes.",
     "compare": "Comparar",
     "deleteSnapshotTitle": "Eliminar versión",
     "gitHistory": "Historial de Git",

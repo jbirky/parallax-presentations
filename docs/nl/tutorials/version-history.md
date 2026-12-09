@@ -1,22 +1,30 @@
 ---
-source: a51aa2de9640
+source: 74493ff7b9e5
 ---
 
 # Versiegeschiedenis
 
-**Geschiedenis** (naast Delen) bewaart versies van een presentatie waar je naar terug kunt, en laat zien wat er sindsdien is veranderd.
+**Geschiedenis** (naast Delen) bewaart versies van een presentatie waarnaar je kunt teruggaan, en laat zien wat er tussen een versie en nu is veranderd.
 
 ## Versies opslaan en terugzetten
 
 1. Kies **Geschiedenis**.
-2. Typ eventueel een naam voor de versie (dit is optioneel) en klik op **Opslaan**.
-3. Klik op **Terugzetten** naast een versie om ernaar terug te gaan.
+2. Typ eventueel een naam voor de versie (dat hoeft niet) en klik op **Opslaan**.
+3. Om naar een versie terug te gaan, klik je op **Terugzetten** ernaast.
 
-Er wordt ook een versie opgeslagen vóór de eerste wijziging die een AI-agent na een tijdje doet, zodat je ook die wijzigingen hier ongedaan kunt maken (zie [AI-medewerkers](./ai-collaborators.md)).
+Bij het terugzetten wordt de presentatie zoals die vlak daarvoor was bewaard als een versie met de naam **Voor het terugzetten**, zodat je ook een terugzetting ongedaan kunt maken.
+
+## Controlepunten
+
+Je hoeft geen versies op te slaan om terug te kunnen gaan. Terwijl je bewerkt, bewaart Parallax **controlepunten**: de presentatie zoals die was vóór je wijzigingen, maximaal één per 10 minuten zolang er iets verandert. Wijzigingen van medebewerkers, AI-agents en de desktop-app tellen ook mee. Elke presentatie bewaart de laatste 30 controlepunten, en die tellen niet mee voor het aantal versies dat je kunt opslaan. Tekenen op dia's tijdens het presenteren levert geen controlepunt op.
+
+Om terug te gaan naar hoe de presentatie eerder was, open je **Geschiedenis**, zoek je het controlepunt van rond dat moment en klik je op **Vergelijken** om het te bekijken of op **Terugzetten** om ernaar terug te gaan.
+
+Er wordt ook een versie opgeslagen vóór de eerste wijziging van een AI-agent na een tijdje, zodat je ook diens wijzigingen hier ongedaan kunt maken (zie [AI-medewerkers](./ai-collaborators.md)).
 
 ## Versies vergelijken
 
-Vergelijk twee willekeurige versies om precies te zien wat er is veranderd: welke dia's zijn toegevoegd of verwijderd, en welke elementen zijn verplaatst, van grootte zijn veranderd of nieuwe inhoud hebben gekregen.
+Vergelijk twee willekeurige versies om precies te zien wat er is veranderd: welke dia's zijn toegevoegd of verwijderd, en welke elementen zijn verplaatst, van grootte veranderd of een andere inhoud hebben gekregen.
 
 ## De vergelijking openen
 
@@ -27,25 +35,25 @@ Je kunt versies op twee manieren vergelijken:
 1. Open je presentatie in de editor.
 2. Kies **Geschiedenis**.
 3. Klik naast een opgeslagen momentopname op **Vergelijken**.
-4. De vergelijkingsweergave opent en vergelijkt die momentopname met de huidige staat van je presentatie.
+4. Het vergelijkingsvenster opent en vergelijkt die momentopname met de huidige staat van je presentatie.
 
 ### Vanuit de git-geschiedenis
 
 1. Klik rechtsboven in de editor op **Synchroniseren** en kies **Git-geschiedenis…**.
 2. Klik naast een commit op **Vergelijken**.
-3. De vergelijkingsweergave opent en vergelijkt de presentatie bij die commit met je huidige versie.
+3. Het vergelijkingsvenster opent en vergelijkt de presentatie bij die commit met je huidige versie.
 
 ::: tip
 Sla een momentopname op voordat je grote wijzigingen maakt, zodat je altijd iets hebt om mee te vergelijken. Momentopnamen zijn gratis en direct klaar.
 :::
 
-## De vergelijkingsweergave lezen
+## Het vergelijkingsvenster lezen
 
-De vergelijkingsweergave is een venster met twee deelvensters:
+Het vergelijkingsvenster bestaat uit twee deelvensters:
 
 ### Dialijst (linkerdeelvenster)
 
-Elke dia van je presentatie staat erin met een gekleurde statusstip:
+Elke dia in je presentatie staat erin met een gekleurde statusstip:
 
 | Kleur | Betekenis |
 |-------|---------|
@@ -56,21 +64,21 @@ Elke dia van je presentatie staat erin met een gekleurde statusstip:
 
 Bovenaan staat een overzicht: het totale aantal toegevoegde, verwijderde en gewijzigde dia's.
 
-Klik op een dia in de lijst om de details ervan in het rechterdeelvenster te zien.
+Klik op een dia in de lijst om de details in het rechterdeelvenster te zien.
 
 ### Detailvenster (rechts)
 
-Voor **gewijzigde dia's** toont het deelvenster twee onderdelen:
+Bij **gewijzigde dia's** toont het deelvenster twee onderdelen:
 
 **Dia-eigenschappen** — wijzigingen aan de dia zelf (achtergrondkleur, sprekersnotities, overgang, sectielabel).
 
-**Elementwijzigingen** — een lijst van alle elementen die zijn toegevoegd, verwijderd of gewijzigd. Bij elk item zie je:
+**Wijzigingen in elementen** — een lijst van alle elementen die zijn toegevoegd, verwijderd of gewijzigd. Bij elk item zie je:
 
-- Een pictogram dat het soort wijziging aangeeft (verplaatsing, formaatwijziging, inhoud bewerkt, stijlwijziging)
-- Het type element (tekst, afbeelding, vorm, enz.)
+- Een pictogram voor het soort wijziging (verplaatst, grootte, inhoud, stijl)
+- Het soort element (tekst, afbeelding, vorm, enz.)
 - Een statuslabel
 
-Klik op een rij met een elementwijziging om die uit te klappen en de precieze verschillen per eigenschap te zien, bijvoorbeeld:
+Klik op een regel om die uit te klappen en de afzonderlijke eigenschapswijzigingen te zien, bijvoorbeeld:
 
 ```
 x: 100 → 250
@@ -81,26 +89,26 @@ content changed (45 → 120 chars)
 
 ## Soorten wijzigingen
 
-De vergelijking deelt elementwijzigingen in deze categorieën in:
+De vergelijking deelt wijzigingen in elementen in deze categorieën in:
 
 | Status | Betekenis | Voorbeeld |
 |--------|---------|---------|
-| **added** | Element bestaat in de huidige versie, maar niet in de oude | Een nieuwe afbeelding toegevoegd |
-| **removed** | Element bestond in de oude versie, maar is verwijderd | Een tekstvak verwijderd |
-| **moved** | Positie (x, y) is veranderd | Een element naar een nieuwe plek gesleept |
-| **resized** | Afmetingen (breedte, hoogte) zijn veranderd | Een afbeelding breder getrokken |
-| **content-changed** | De inhoud van het element is bewerkt | Tekst aangepast, src van een afbeelding vervangen |
-| **style-changed** | Visuele eigenschappen zijn veranderd | Dekking, vulkleur, hoekafronding |
+| **toegevoegd** | Element staat in de huidige versie, maar niet in de oude | Een nieuwe afbeelding toegevoegd |
+| **verwijderd** | Element stond in de oude versie, maar is verwijderd | Een tekstvak verwijderd |
+| **verplaatst** | Positie (x, y) is veranderd | Een element naar een nieuwe plek gesleept |
+| **grootte gewijzigd** | Afmetingen (breedte, hoogte) zijn veranderd | Een afbeelding breder gemaakt |
+| **inhoud gewijzigd** | De inhoud van het element is bewerkt | Tekst aangepast, andere afbeeldingsbron |
+| **stijl gewijzigd** | Visuele eigenschappen zijn veranderd | Dekking, vulkleur, hoekafronding |
 
-Als een element zowel is verplaatst als van grootte veranderd, wordt het als "moved" getoond (de belangrijkste ruimtelijke wijziging). Inhoudswijzigingen gaan voor op stijlwijzigingen.
+Als een element zowel is verplaatst als van grootte veranderd, wordt het als "verplaatst" getoond (de belangrijkste ruimtelijke wijziging). Inhoudswijzigingen gaan voor stijlwijzigingen.
 
-## Hoe het koppelen werkt
+## Hoe het vergelijken werkt
 
 De vergelijking koppelt dia's en elementen aan de hand van hun interne ID's, niet op positie of inhoud. Dat betekent:
 
-- **Dia's in een andere volgorde zetten** telt niet als wijziging — de vergelijking herkent dat dia 3 naar positie 1 is verplaatst.
-- **Elementen in een andere volgorde zetten** (naar voren / naar achteren) verandert `zIndex`, wat als stijlwijziging wordt getoond.
-- **Een dia dupliceren** maakt een nieuwe dia met nieuwe ID's, dus die verschijnt als "added" (niet als "gewijzigde kopie van").
+- **Dia's herschikken** telt niet als wijziging — de vergelijking herkent dat dia 3 naar positie 1 is verplaatst.
+- **Elementen herschikken** (naar voren / naar achteren) verandert `zIndex`, wat als stijlwijziging wordt getoond.
+- **Een dia dupliceren** maakt een nieuwe dia met nieuwe ID's, dus die verschijnt als "toegevoegd" (niet als "gewijzigde kopie van").
 
 ::: tip
 Kleine afrondingsverschillen in positie (minder dan 0,5px) worden genegeerd, zodat afrondingen tijdens het slepen geen ruis veroorzaken.
@@ -108,6 +116,6 @@ Kleine afrondingsverschillen in positie (minder dan 0,5px) worden genegeerd, zod
 
 ## Tips
 
-- **Snel controleren na grote bewerkingen**: sla een momentopname op, voer je wijzigingen door en vergelijk daarna om alles na te lopen voordat je presenteert.
-- **Wijzigingen van een teamgenoot bekijken**: als iemand naar jullie gedeelde GitHub-repo pusht, haal je de git-geschiedenis op en vergelijk je diens commit met je lokale versie.
-- **Ongewenste veranderingen opsporen**: als een presentatie er anders uitziet nadat je een back-up hebt teruggezet, vergelijk dan om te zien welke elementen zijn verschoven.
+- **Snel controleren na grote wijzigingen**: sla een momentopname op, maak je wijzigingen en vergelijk dan om alles na te lopen voordat je presenteert.
+- **Wijzigingen van een teamgenoot bekijken**: als iemand naar je gedeelde GitHub-repository pusht, haal dan de git-geschiedenis op en vergelijk diens commit met je lokale versie.
+- **Ongewenste veranderingen opsporen**: als een presentatie er na het terugzetten van een back-up anders uitziet, vergelijk dan om te zien welke elementen zijn verschoven.

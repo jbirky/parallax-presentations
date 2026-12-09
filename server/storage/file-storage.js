@@ -8,6 +8,13 @@ const { v4: uuidv4 } = require('uuid')
 const StorageInterface = require('./interface')
 const { encrypt, decrypt } = require('../utils/crypto')
 
+// Checkpoints (see _checkpoint)
+const CHECKPOINT_GAP_MS = 10 * 60 * 1000
+const KEEP_CHECKPOINTS = 30
+// A presentation's slides and settings, without what a change to it ignores:
+// its own fields, present-mode ink and practice runs
+const versionOf = ({ id, createdAt, updatedAt, expiresAt, version, annotationSets, practiceRuns, ...rest }) => rest
+
 class FileStorage extends StorageInterface {
   constructor(dataDir) {
     super()
@@ -61,7 +68,9 @@ class FileStorage extends StorageInterface {
     const all = await this._readAll()
     const i = all.findIndex(p => p.id === id)
     if (i === -1) return null
+    const before = all[i]
     all[i] = { ...all[i], ...data, id, updatedAt: new Date().toISOString() }
+    if (!before.isTemplate && JSON.stringify(versionOf(before)) !== JSON.stringify(versionOf(all[i]))) this._checkpoint(before)
     await this._writeAll(all)
     return all[i]
   }
@@ -278,21 +287,46 @@ class FileStorage extends StorageInterface {
     fs.writeJsonSync(path.join(dir, `${id}.json`), snap, { spaces: 2 })
     return { id, name: snap.name, createdAt: snap.createdAt }
   }
+  // A checkpoint (as migration 058 keeps in Postgres): the presentation as
+  // it was before a change, unless one was kept in the last 10 minutes, or
+  // always for kind 'restore'. A presentation keeps its latest 30.
+  _checkpoint(stored, kind = 'autosave') {
+    const dir = path.join(this.historyDir, stored.id)
+    fs.ensureDirSync(dir)
+    const checkpoints = fs.readdirSync(dir).filter(f => f.endsWith('.json'))
+      .map(f => ({ f, s: fs.readJsonSync(path.join(dir, f)) })).filter(c => c.s.kind)
+      .sort((a, b) => b.s.createdAt.localeCompare(a.s.createdAt))
+    if (kind === 'autosave' && checkpoints[0] && Date.now() - new Date(checkpoints[0].s.createdAt) < CHECKPOINT_GAP_MS) return
+    const id = uuidv4()
+    fs.writeJsonSync(path.join(dir, `${id}.json`), {
+      id, name: kind === 'restore' ? 'Before restoring' : 'Checkpoint', kind, createdAt: new Date().toISOString(),
+      data: { ...versionOf(stored), id: stored.id, createdAt: stored.createdAt, updatedAt: stored.updatedAt },
+    }, { spaces: 2 })
+    for (const c of checkpoints.slice(KEEP_CHECKPOINTS - 1)) fs.removeSync(path.join(dir, c.f))
+  }
   async listSnapshots(presentationId) {
     const dir = path.join(this.historyDir, presentationId)
     if (!fs.existsSync(dir)) return []
     return fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => {
       const s = fs.readJsonSync(path.join(dir, f))
-      return { id: s.id, name: s.name, createdAt: s.createdAt, slideCount: (s.data?.slides || []).length }
-    }).reverse()
+      return { id: s.id, name: s.name, createdAt: s.createdAt, ...(s.kind && { kind: s.kind }), slideCount: (s.data?.slides || []).length }
+    }).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   }
   async restoreSnapshot(presentationId, snapshotId) {
     const file = path.join(this.historyDir, presentationId, `${snapshotId}.json`)
     if (!fs.existsSync(file)) return null
     const snap = fs.readJsonSync(file)
+    // The presentation as it is now, first, so the restore can be undone
+    const current = await this.getPresentation(presentationId)
+    if (current) this._checkpoint(current, 'restore')
     // The presentation keeps its present-mode ink and practice runs, which aren't part of a version
     const { annotationSets, practiceRuns, ...restored } = snap.data || {}
     return this.updatePresentation(presentationId, restored)
+  }
+  async getSnapshotData(presentationId, snapshotId) {
+    const file = path.join(this.historyDir, presentationId, `${snapshotId}.json`)
+    if (!fs.existsSync(file)) return null
+    return fs.readJsonSync(file).data || null
   }
   async deleteSnapshot(presentationId, snapshotId) {
     const file = path.join(this.historyDir, presentationId, `${snapshotId}.json`)
