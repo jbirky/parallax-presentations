@@ -41,6 +41,31 @@ describe('pages built from a deck', { skip }, () => {
     assert.match(await own.text(), /SPEAKER ONLY/)
   })
 
+  it('sends a share link’s page gzipped, built again when the deck changes', async () => {
+    const id = await t.createDeck(owner, 'Cached talk', { slides: [{ id: 's1', elements: [{ id: 'e1', type: 'text', x: 0, y: 0, width: 100, height: 40, content: '<p>First words</p>' }] }] })
+    const { token } = (await t.call(owner, 'POST', `/api/presentations/${id}/share`)).body
+    const view = () => fetch(`${t.base}/share/${token}`, { headers: { 'Accept-Encoding': 'gzip' } })
+    const first = await view()
+    assertSandboxed(first)
+    assert.equal(first.headers.get('content-encoding'), 'gzip')
+    assert.match(first.headers.get('vary'), /Accept-Language, Cookie, Accept-Encoding/)
+    assert.match(await first.text(), /First words/)
+    assert.match(await (await view()).text(), /First words/)
+    const deckNow = (await t.call(owner, 'GET', `/api/presentations/${id}`)).body
+    const saved = await t.call(owner, 'PUT', `/api/presentations/${id}`, { version: deckNow.version, slides: [{ id: 's1', elements: [{ id: 'e1', type: 'text', x: 0, y: 0, width: 100, height: 40, content: '<p>Second words</p>' }] }] })
+    assert.equal(saved.status, 200, JSON.stringify(saved.body))
+    const after = await (await view()).text()
+    assert.match(after, /Second words/)
+    assert.doesNotMatch(after, /First words/)
+    // and a browser that takes no gzip gets it plain
+    const plain = await new Promise((resolve, reject) => require('http').get(`${t.base}/share/${token}`, { headers: { 'Accept-Encoding': 'identity' } }, res => {
+      let body = ''
+      res.setEncoding('utf8').on('data', c => { body += c }).on('end', () => resolve({ encoding: res.headers['content-encoding'], body }))
+    }).on('error', reject))
+    assert.equal(plain.encoding, undefined)
+    assert.match(plain.body, /Second words/)
+  })
+
   it('gives a new share link after sharing is turned off, and the old one stops', async () => {
     const first = (await t.call(owner, 'POST', `/api/presentations/${deck}/share`)).body.token
     // Turning it on again while it's on keeps the link

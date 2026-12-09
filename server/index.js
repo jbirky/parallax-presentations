@@ -75,7 +75,8 @@ const { renewSlideIds } = require('./services/click-actions')
 const deckHtml = require('./services/deck-html')
 // A deck's translations (client/src/utils/translations.js)
 const { localizeDeck, pickDeckLang, requestLanguages, deckLanguages, cleanLang, deckLanguageMenu } = require('./mcp/shared')
-const { deckDataFor } = require('./services/deck-data')
+const { deckDataFor, readsData } = require('./services/deck-data')
+const { createDeckPageCache, sendPage } = require('./services/deck-page-cache')
 const { createLiveSessions, qaOf, LiveError } = require('./services/live-sessions')
 const joinPage = require('./services/join-page')
 const reviewPage = require('./services/review-page')
@@ -3093,11 +3094,33 @@ function hreflangLinks(deck, url) {
 }
 const withHeadLinks = (html, links) => (links ? html.replace('</head>', `${links}</head>`) : html)
 
+const DECK_PAGE_HEADERS = { 'Content-Type': 'text/html', Vary: 'Accept-Language, Cookie', 'Content-Security-Policy': DECK_PAGE_SANDBOX }
 function sendDeckPage(res, html) {
-  res.setHeader('Content-Type', 'text/html')
-  res.setHeader('Vary', 'Accept-Language, Cookie')
-  res.setHeader('Content-Security-Policy', DECK_PAGE_SANDBOX)
+  for (const [name, value] of Object.entries(DECK_PAGE_HEADERS)) res.setHeader(name, value)
   res.send(html)
+}
+
+// Share links' and live sessions' pages, built once per version of what's in
+// them (services/deck-page-cache.js)
+const deckPages = createDeckPageCache()
+// What a deck's page shows of its datasets: each one's version as the deck
+// reads it, so new data builds the page again
+async function deckDataKey(presentation) {
+  if (!readsData(presentation)) return ''
+  const linked = await storage.getPresentationDatasets(presentation.id)
+  return linked.map(ds => [ds.id, ds.alias || '', ds.pinnedVersionId || ds.currentVersionId || '', ds.updatedAt || '', JSON.stringify(ds.transforms || null)].join(':')).join(',')
+}
+// A deck page from the cache: key, what else the page depends on; build(),
+// its HTML and whether its data came through
+async function cachedDeckPage(req, res, presentation, key, build) {
+  // Its version, or (self-hosted, which keeps none) when it was last saved, to the millisecond
+  const version = presentation.version ?? (presentation.updatedAt ? new Date(presentation.updatedAt).getTime() : '')
+  const fullKey = [presentation.id, version, viewerLocale(req), ...key, await deckDataKey(presentation)].join('|')
+  const page = await deckPages.get(fullKey, async () => {
+    const built = await build()
+    return { html: built.html, keep: !(built.wantedData && !built.deckData) }
+  })
+  sendPage(req, res, page, DECK_PAGE_HEADERS)
 }
 
 // The desktop app's offline copy (services/cloud-mirror.js): its state and
@@ -3960,10 +3983,13 @@ app.get('/share/:token', deckPageLimiter, requireValidId('token'), async (req, r
     // Its content in the viewer's language when it's translated into it; the
     // page's own words in theirs either way
     const lang = contentLang(req, presentation)
-    const shown = localizeDeck(presentation, lang)
     rememberLang(req, res, presentation, lang)
-    const html = localizeLibraries(await generateRevealHTML(shown, { notes: false, deckData: await deckData(presentation, ownerId), locale: viewerLocale(req), langMenu: langMenu(presentation, lang, `/share/${req.params.token}`) }))
-    sendDeckPage(res, withHeadLinks(html, hreflangLinks(presentation, `${siteOrigin(req)}/share/${req.params.token}`)))
+    const origin = siteOrigin(req)
+    await cachedDeckPage(req, res, presentation, ['share', req.params.token, lang || '', origin, ownerId || ''], async () => {
+      const data = await deckData(presentation, ownerId)
+      const html = localizeLibraries(await generateRevealHTML(localizeDeck(presentation, lang), { notes: false, deckData: data, locale: viewerLocale(req), langMenu: langMenu(presentation, lang, `/share/${req.params.token}`) }))
+      return { html: withHeadLinks(html, hreflangLinks(presentation, `${origin}/share/${req.params.token}`)), wantedData: readsData(presentation), deckData: data }
+    })
   } catch (err) {
     res.status(500).json({ error: safeErrorMessage(err) })
   }
@@ -4131,99 +4157,101 @@ app.get('/live/:id', deckPageLimiter, async (req, res) => {
     // correct answers
     const live = { viewer: true, joinUrl: `${PUBLIC_ORIGIN}/j/${session.code}`, code: session.code }
     const lang = contentLang(req, presentation)
-    const shown = localizeDeck(presentation, lang)
     rememberLang(req, res, presentation, lang)
-    const baseHtml = localizeLibraries(await generateRevealHTML(shown, { notes: false, deckData: await deckData(presentation, ownerId), live, locale: viewerLocale(req), langMenu: langMenu(presentation, lang, `/live/${session.code}`) }))
-    const liveScript = `
-    <script>
-    // ── Live session viewer ──────────────────────────────────
-    (function() {
-      var sessionId = '${session.code}';
-      var unlocked = new Set([0]);
-      var maxUnlocked = 0;
-      // Under the deck's Fullscreen button
-      var badge = document.createElement('div');
-      badge.style.cssText = 'position:fixed;top:56px;right:12px;z-index:99999;background:rgba(34,197,94,0.9);color:white;padding:6px 12px;border-radius:20px;font-family:-apple-system,sans-serif;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;backdrop-filter:blur(4px);pointer-events:none;transition:background 0.3s;';
-      badge.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:white;display:inline-block"></span> LIVE';
-      document.body.appendChild(badge);
+    await cachedDeckPage(req, res, presentation, ['live', session.code, lang || '', ownerId || ''], async () => {
+      const data = await deckData(presentation, ownerId)
+      const baseHtml = localizeLibraries(await generateRevealHTML(localizeDeck(presentation, lang), { notes: false, deckData: data, live, locale: viewerLocale(req), langMenu: langMenu(presentation, lang, `/live/${session.code}`) }))
+      const liveScript = `
+      <script>
+      // ── Live session viewer ──────────────────────────────────
+      (function() {
+        var sessionId = '${session.code}';
+        var unlocked = new Set([0]);
+        var maxUnlocked = 0;
+        // Under the deck's Fullscreen button
+        var badge = document.createElement('div');
+        badge.style.cssText = 'position:fixed;top:56px;right:12px;z-index:99999;background:rgba(34,197,94,0.9);color:white;padding:6px 12px;border-radius:20px;font-family:-apple-system,sans-serif;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;backdrop-filter:blur(4px);pointer-events:none;transition:background 0.3s;';
+        badge.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:white;display:inline-block"></span> LIVE';
+        document.body.appendChild(badge);
 
-      function say(background, dot, word) {
-        badge.style.background = background;
-        badge.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:' + dot + ';display:inline-block"></span> ' + word;
-      }
-
-      var es;
-      function over() {
-        say('rgba(100,100,100,0.8)', '#999', 'ENDED');
-        es.close();
-      }
-
-      function connect() {
-        es = new EventSource('/api/live/' + sessionId + '/stream');
-        es.onopen = function() { say('rgba(34,197,94,0.9)', 'white', 'LIVE'); };
-
-        es.onmessage = function(e) {
-          var data = JSON.parse(e.data);
-          if (data.type === 'init' || data.type === 'slide') {
-            data.unlocked.forEach(function(i) { unlocked.add(i); });
-            maxUnlocked = Math.max.apply(null, Array.from(unlocked));
-            if (data.type === 'init') {
-              // Join on the presenter's slide, once the deck is ready
-              var join = function() { var at = flatToHV(data.currentSlide); Reveal.slide(at.h, at.v); };
-              if (Reveal.isReady()) join(); else Reveal.on('ready', join);
-            }
-          }
-          if (data.type === 'ended') over();
-        };
-
-        es.onerror = function() {
-          say('rgba(239,68,68,0.9)', 'white', 'RECONNECTING');
-          // A refused feed, as a gateway's 502 while the server restarts, is
-          // closed for good: unless the session is over, open another
-          if (es.readyState !== 2) return;
-          var again = function() { setTimeout(connect, 5000); };
-          fetch('/api/live/' + sessionId + '/status').then(function(res) {
-            if (res.status === 404) over(); else again();
-          }, again);
-        };
-      }
-      connect();
-
-      // Build flat→(h,v) map after Reveal is ready
-      var flatMap = [];
-      Reveal.on('ready', function() {
-        var slides = Reveal.getSlides();
-        slides.forEach(function(s) {
-          flatMap.push(Reveal.getIndices(s));
-        });
-      });
-
-      function flatToHV(fi) {
-        if (flatMap[fi]) return flatMap[fi];
-        return { h: fi, v: 0 };
-      }
-
-      function currentFlat() {
-        // As the presenter's window counts them
-        return Reveal.getSlides().indexOf(Reveal.getCurrentSlide());
-      }
-
-      // Intercept navigation — block forward past unlocked
-      Reveal.on('slidechanged', function(e) {
-        var fi = currentFlat();
-        if (fi > maxUnlocked) {
-          var target = flatMap[maxUnlocked] || { h: 0, v: 0 };
-          Reveal.slide(target.h, target.v);
+        function say(background, dot, word) {
+          badge.style.background = background;
+          badge.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:' + dot + ';display:inline-block"></span> ' + word;
         }
-      });
-    })();
-    <\/script>`
 
-    const lastBodyIdx = baseHtml.lastIndexOf('</body>')
-    const html = lastBodyIdx >= 0
-      ? baseHtml.slice(0, lastBodyIdx) + liveScript + '\n</body>' + baseHtml.slice(lastBodyIdx + 7)
-      : baseHtml + liveScript
-    sendDeckPage(res, html)
+        var es;
+        function over() {
+          say('rgba(100,100,100,0.8)', '#999', 'ENDED');
+          es.close();
+        }
+
+        function connect() {
+          es = new EventSource('/api/live/' + sessionId + '/stream');
+          es.onopen = function() { say('rgba(34,197,94,0.9)', 'white', 'LIVE'); };
+
+          es.onmessage = function(e) {
+            var data = JSON.parse(e.data);
+            if (data.type === 'init' || data.type === 'slide') {
+              data.unlocked.forEach(function(i) { unlocked.add(i); });
+              maxUnlocked = Math.max.apply(null, Array.from(unlocked));
+              if (data.type === 'init') {
+                // Join on the presenter's slide, once the deck is ready
+                var join = function() { var at = flatToHV(data.currentSlide); Reveal.slide(at.h, at.v); };
+                if (Reveal.isReady()) join(); else Reveal.on('ready', join);
+              }
+            }
+            if (data.type === 'ended') over();
+          };
+
+          es.onerror = function() {
+            say('rgba(239,68,68,0.9)', 'white', 'RECONNECTING');
+            // A refused feed, as a gateway's 502 while the server restarts, is
+            // closed for good: unless the session is over, open another
+            if (es.readyState !== 2) return;
+            var again = function() { setTimeout(connect, 5000); };
+            fetch('/api/live/' + sessionId + '/status').then(function(res) {
+              if (res.status === 404) over(); else again();
+            }, again);
+          };
+        }
+        connect();
+
+        // Build flat→(h,v) map after Reveal is ready
+        var flatMap = [];
+        Reveal.on('ready', function() {
+          var slides = Reveal.getSlides();
+          slides.forEach(function(s) {
+            flatMap.push(Reveal.getIndices(s));
+          });
+        });
+
+        function flatToHV(fi) {
+          if (flatMap[fi]) return flatMap[fi];
+          return { h: fi, v: 0 };
+        }
+
+        function currentFlat() {
+          // As the presenter's window counts them
+          return Reveal.getSlides().indexOf(Reveal.getCurrentSlide());
+        }
+
+        // Intercept navigation — block forward past unlocked
+        Reveal.on('slidechanged', function(e) {
+          var fi = currentFlat();
+          if (fi > maxUnlocked) {
+            var target = flatMap[maxUnlocked] || { h: 0, v: 0 };
+            Reveal.slide(target.h, target.v);
+          }
+        });
+      })();
+      <\/script>`
+
+      const lastBodyIdx = baseHtml.lastIndexOf('</body>')
+      const html = lastBodyIdx >= 0
+        ? baseHtml.slice(0, lastBodyIdx) + liveScript + '\n</body>' + baseHtml.slice(lastBodyIdx + 7)
+        : baseHtml + liveScript
+      return { html, wantedData: readsData(presentation), deckData: data }
+    })
   } catch (err) {
     res.status(500).send('Error loading presentation')
   }

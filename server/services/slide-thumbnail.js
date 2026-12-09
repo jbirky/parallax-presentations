@@ -31,8 +31,12 @@ const { safeFetch } = require('./safe-fetch')
 
 const CANDIDATES = ['/usr/bin/chromium-headless-shell', '/usr/lib/chromium/chromium-headless-shell', '/usr/bin/chromium-browser', '/usr/bin/chromium']
 const WIDTH = 960, HEIGHT = 540
-// WebGL (3D graphs, molecules, harmonics) in software, as there's no GPU
-const BROWSER_ARGS = ['--no-sandbox', '--disable-dev-shm-usage', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+// WebGL (3D graphs, molecules, harmonics) in software, as there's no GPU,
+// and the page put together in software too: composited through SwiftShader,
+// a slide with an HTML embed took 12 s to screenshot and 30 s to close on 2
+// vCPUs, and with --disable-gpu-compositing a fifth of a second each, WebGL
+// drawn the same
+const BROWSER_ARGS = ['--no-sandbox', '--disable-dev-shm-usage', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu-compositing']
 // No network: a proxy nothing listens on, for every address, the machine's
 // own too (loopback skips a proxy unless told not to)
 const NO_NETWORK = ['--proxy-server=http://127.0.0.1:9', '--proxy-bypass-list=<-loopback>']
@@ -238,7 +242,7 @@ async function drawSlide({ html, origin, slideId, width, height, fetchOutside, p
       return true
     }, String(slideId))
     if (!found) throw new ThumbnailError('That slide isn’t in the presented deck (it may be hidden)')
-    await page.waitForTimeout(1200)
+    await page.waitForTimeout(600)
     await stepToEnd(page)
     await page.addStyleTag({ content: HIDE_CONTROLS })
     await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {})

@@ -369,12 +369,12 @@ class PgStorage extends StorageInterface {
 
   async getSharedPresentation(token) {
     const { rows } = await this.query(
-      'SELECT id, data, created_at as "createdAt", updated_at as "updatedAt" FROM presentations WHERE share_token = $1 AND share_enabled = true',
+      'SELECT id, data, created_at as "createdAt", updated_at as "updatedAt", version FROM presentations WHERE share_token = $1 AND share_enabled = true',
       [token]
     )
     if (!rows.length) return null
     const r = rows[0]
-    return { ...r.data, id: r.id, createdAt: r.createdAt, updatedAt: r.updatedAt }
+    return { ...r.data, id: r.id, createdAt: r.createdAt, updatedAt: r.updatedAt, version: r.version }
   }
 
   // Whose a presentation is (and so whose its linked datasets are), for pages

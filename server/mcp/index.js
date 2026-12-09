@@ -324,6 +324,21 @@ const SHEETS_PER_HOUR = 6
 const MAX_RENDER_QUEUE = 4
 const KEEP_RENDERS = 40
 
+// The deck as render_slide and render_deck draw it: the slides drawn whole,
+// every other slide with only the elements that cost nothing to load. Slide
+// numbers, citation numbers and the outline's titles stay as presented (they
+// come from text), while the other slides' embeds, graphs, diagrams and
+// pictures, and the data those graphs plot, aren't loaded at all.
+const LIGHT_ELEMENTS = new Set(['text', 'shape', 'table', 'equation', 'markdown', 'callout', 'icon'])
+function forDrawing(deck, drawnIds) {
+  const drawn = new Set(drawnIds.map(String))
+  return {
+    ...deck,
+    slides: (deck.slides || []).map(slide => drawn.has(String(slide.id)) ? slide
+      : { ...slide, elements: (slide.elements || []).filter(el => LIGHT_ELEMENTS.has(el.type)) }),
+  }
+}
+
 // The deck as it reads in `lang` (utils/translations.js): itself for no
 // language or its own, null for one it isn't translated into
 function inLanguage(deck, lang) {
@@ -754,7 +769,7 @@ function createMcpRoute({ storage, origin, collab, deckPage, sandbox = 'sandbox 
     let image
     const problems = []
     try {
-      image = await renderer.renderSlide({ html: await deckPage(deck, link.ownerId), origin: local, slideId: found.slide.id, width, height, problems })
+      image = await renderer.renderSlide({ html: await deckPage(forDrawing(deck, [found.slide.id]), link.ownerId), origin: local, slideId: found.slide.id, width, height, problems })
     } catch (err) {
       if (err instanceof renderer.ThumbnailError) return failure(`${err.message.replace(/\.$/, '')}. Read the slide with get_slide instead.`)
       throw err
@@ -803,7 +818,7 @@ function createMcpRoute({ storage, origin, collab, deckPage, sandbox = 'sandbox 
     const problems = []
     try {
       image = await renderer.renderSheet({
-        html: await deckPage(deck, link.ownerId), origin: local, width, height, problems,
+        html: await deckPage(forDrawing(deck, chosen.map(({ slide }) => slide.id)), link.ownerId), origin: local, width, height, problems,
         slides: chosen.map(({ slide, number }) => ({ id: slide.id, label: `${number} · ${format.titleOf(slide) || '(no title)'}` })),
       })
     } catch (err) {
@@ -1242,4 +1257,4 @@ function createMcpRoute({ storage, origin, collab, deckPage, sandbox = 'sandbox 
   return mcpRoute
 }
 
-module.exports = { createMcpRoute, buildServer, deckTools, GONE, INSTRUCTIONS }
+module.exports = { forDrawing, createMcpRoute, buildServer, deckTools, GONE, INSTRUCTIONS }
