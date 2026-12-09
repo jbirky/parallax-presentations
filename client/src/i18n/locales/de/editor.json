@@ -303,7 +303,6 @@
     "offlineHtml": "Offline-HTML",
     "offlineHtmlTitle": "Eine Datei zum Präsentieren ohne Internetverbindung",
     "withAnnotations": "Mit Anmerkungen…",
-    "versionHistory": "Versionsverlauf…",
     "files": "Dateien…",
     "filesTitle": "In diese Präsentation hochgeladene Dateien",
     "cut": "Ausschneiden",
@@ -401,6 +400,8 @@
     "pluginsTitle": "Element eines Plugins hinzufügen oder weitere Plugins finden",
     "sync": "Sync",
     "syncTitle": "GitHub und Git-Verlauf",
+    "history": "Verlauf",
+    "historyTitle": "Versionsverlauf: Version speichern, eine mit dem aktuellen Stand vergleichen oder zu einer zurückkehren",
     "share": "Teilen",
     "shareTitle": "Link teilen und Bearbeiter"
   },

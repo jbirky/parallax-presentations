@@ -303,7 +303,6 @@
     "offlineHtml": "HTML sin conexión",
     "offlineHtmlTitle": "Un solo archivo que se presenta sin conexión",
     "withAnnotations": "Con anotaciones…",
-    "versionHistory": "Historial de versiones…",
     "files": "Archivos…",
     "filesTitle": "Archivos subidos a esta presentación",
     "cut": "Cortar",
@@ -401,6 +400,8 @@
     "pluginsTitle": "Agrega el elemento de un plugin o encuentra más plugins",
     "sync": "Sincronizar",
     "syncTitle": "GitHub e historial de git",
+    "history": "Historial",
+    "historyTitle": "Historial de versiones: guarda una versión, compara una con la actual o vuelve a una",
     "share": "Compartir",
     "shareTitle": "Enlace para compartir y editores"
   },

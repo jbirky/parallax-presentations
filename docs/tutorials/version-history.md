@@ -1,10 +1,10 @@
 # Version history
 
-**File › Version history…** keeps versions of a presentation to go back to, and shows what changed between one and now.
+**History** (beside Share) keeps versions of a presentation to go back to, and shows what changed between one and now.
 
 ## Saving and restoring versions
 
-1. Choose **File › Version history…**.
+1. Choose **History**.
 2. Type a name for the version if you like (it's optional), and click **Save**.
 3. To go back to a version, click **Restore** next to it.
 
@@ -21,7 +21,7 @@ There are two ways to compare versions:
 ### From snapshots
 
 1. Open your presentation in the editor.
-2. Choose **File › Version history…**.
+2. Choose **History**.
 3. Next to each saved snapshot, click **Compare**.
 4. The diff viewer opens, comparing that snapshot against your current presentation state.
 

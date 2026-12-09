@@ -112,7 +112,7 @@ If you have multiple presentations in one repo, they each get their own folder. 
 
 Parallax can also pull commit history from GitHub to browse and restore previous versions of a presentation:
 
-- Choose **File › Version history…** in the editor.
+- Choose **History** (beside Share) in the editor.
 - Browse past commits with timestamps and messages.
 - Click any version to preview it, and restore it if needed.
 

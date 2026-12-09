@@ -3945,7 +3945,6 @@ function draw() {
         })) },
       ].filter(Boolean) },
       '-',
-      { label: t('editor.menu.versionHistory'), action: openHistory },
       { label: t('editor.menu.files'), title: t('editor.menu.filesTitle'), action: openFiles },
     ] },
     { key: 'edit', label: t('common.edit'), items: [
@@ -4155,6 +4154,12 @@ function draw() {
           </button>
           <HeaderMenu label={t('editor.header.plugins')} icon={<Puzzle size={14} />} title={t('editor.header.pluginsTitle')} items={pluginItems} />
           {!guest && !isEditor && <HeaderMenu label={t('editor.header.sync')} icon={<CloudUpload size={14} />} title={t('editor.header.syncTitle')} items={syncItems} />}
+          <button type="button" className="btn btn-secondary" aria-label={t('editor.header.history')}
+            title={t('editor.header.historyTitle')}
+            onClick={openHistory}>
+            <History size={14} />
+            <span className="header-btn-label">{t('editor.header.history')}</span>
+          </button>
           <HeaderMenu label={t('editor.header.share')} icon={<Share2 size={14} />} title={t('editor.header.shareTitle')} items={shareItems} />
 
           <div style={{ position: 'relative' }}>

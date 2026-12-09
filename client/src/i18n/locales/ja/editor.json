@@ -303,7 +303,6 @@
     "offlineHtml": "オフライン HTML",
     "offlineHtmlTitle": "接続なしで発表できる 1 つのファイル",
     "withAnnotations": "書き込みあり…",
-    "versionHistory": "バージョン履歴…",
     "files": "ファイル…",
     "filesTitle": "このプレゼンテーションにアップロードしたファイル",
     "cut": "切り取り",
@@ -401,6 +400,8 @@
     "pluginsTitle": "プラグインの要素を追加、またはプラグインを探します",
     "sync": "同期",
     "syncTitle": "GitHub と Git 履歴",
+    "history": "履歴",
+    "historyTitle": "バージョン履歴：バージョンを保存、現在との比較、または以前のバージョンに戻します",
     "share": "共有",
     "shareTitle": "共有リンクと編集者"
   },

@@ -303,7 +303,6 @@
     "offlineHtml": "Offline HTML",
     "offlineHtmlTitle": "Eén bestand dat zonder verbinding presenteert",
     "withAnnotations": "Met aantekeningen…",
-    "versionHistory": "Versiegeschiedenis…",
     "files": "Bestanden…",
     "filesTitle": "Bestanden die naar deze presentatie zijn geüpload",
     "cut": "Knippen",
@@ -401,6 +400,8 @@
     "pluginsTitle": "Een element van een plug-in toevoegen, of meer plug-ins zoeken",
     "sync": "Sync",
     "syncTitle": "GitHub en Git-geschiedenis",
+    "history": "Geschiedenis",
+    "historyTitle": "Versiegeschiedenis: een versie opslaan, een versie met nu vergelijken of naar een versie teruggaan",
     "share": "Delen",
     "shareTitle": "Deellink en bewerkers"
   },

@@ -303,7 +303,6 @@
     "offlineHtml": "오프라인 HTML",
     "offlineHtmlTitle": "인터넷 연결 없이 발표할 수 있는 파일 하나",
     "withAnnotations": "주석 포함…",
-    "versionHistory": "버전 기록…",
     "files": "파일…",
     "filesTitle": "이 프레젠테이션에 업로드한 파일",
     "cut": "잘라내기",
@@ -401,6 +400,8 @@
     "pluginsTitle": "플러그인 요소를 추가하거나 플러그인 더 찾기",
     "sync": "동기화",
     "syncTitle": "GitHub 및 Git 기록",
+    "history": "기록",
+    "historyTitle": "버전 기록: 버전을 저장하거나, 현재와 비교하거나, 이전 버전으로 되돌리기",
     "share": "공유",
     "shareTitle": "공유 링크 및 편집자"
   },

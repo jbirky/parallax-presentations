@@ -303,7 +303,6 @@
     "offlineHtml": "离线 HTML",
     "offlineHtmlTitle": "无需联网即可演示的单个文件",
     "withAnnotations": "包含批注…",
-    "versionHistory": "版本历史…",
     "files": "文件…",
     "filesTitle": "上传到这份演示文稿的文件",
     "cut": "剪切",
@@ -401,6 +400,8 @@
     "pluginsTitle": "添加插件的元素，或查找更多插件",
     "sync": "同步",
     "syncTitle": "GitHub 和 Git 历史",
+    "history": "历史",
+    "historyTitle": "版本历史：保存版本、与当前版本比较，或恢复到某个版本",
     "share": "分享",
     "shareTitle": "分享链接和编辑者"
   },

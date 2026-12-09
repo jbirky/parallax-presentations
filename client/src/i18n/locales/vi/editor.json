@@ -301,7 +301,6 @@
     "offlineHtml": "HTML ngoại tuyến",
     "offlineHtmlTitle": "Một tệp duy nhất để trình chiếu mà không cần kết nối mạng",
     "withAnnotations": "Kèm chú thích…",
-    "versionHistory": "Lịch sử phiên bản…",
     "files": "Tệp…",
     "filesTitle": "Các tệp đã tải lên bài thuyết trình này",
     "cut": "Cắt",
@@ -399,6 +398,8 @@
     "pluginsTitle": "Thêm phần tử của plugin, hoặc tìm thêm plugin",
     "sync": "Đồng bộ",
     "syncTitle": "GitHub và lịch sử git",
+    "history": "Lịch sử",
+    "historyTitle": "Lịch sử phiên bản: lưu một phiên bản, so sánh một phiên bản với hiện tại, hoặc quay lại một phiên bản",
     "share": "Chia sẻ",
     "shareTitle": "Liên kết chia sẻ và người chỉnh sửa"
   },

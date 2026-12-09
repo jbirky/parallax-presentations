@@ -72,17 +72,18 @@ describe('the editor, shared', () => {
   }
   const closeMenus = async () => act(async () => document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })))
 
-  it('has a menu bar where the top bar’s buttons were, and keeps Settings, Plugins, Sync, Share and Present', async () => {
+  it('has a menu bar where the top bar’s buttons were, and keeps Settings, Plugins, Sync, History, Share and Present', async () => {
     await open('owner')
     expect([...el.querySelectorAll('.menu-bar .menu-title')].map(b => b.textContent)).toEqual(['File', 'Edit', 'View', 'Insert', 'Format', 'Slide', 'Tools', 'Help'])
     expect(el.querySelector('.menu-bar').getAttribute('role')).toBe('menubar')
-    for (const gone of ['Export', 'History', 'Files', 'Data']) expect(button(gone)).toBeUndefined()
-    // Settings, Plugins, Sync, Share, then Present
-    const settings = button('Settings'), plugins = button('Plugins'), sync = button('Sync'), share = button('Share'), present = button('Present')
-    expect(settings && plugins && sync && share && present).toBeTruthy()
+    for (const gone of ['Export', 'Files', 'Data']) expect(button(gone)).toBeUndefined()
+    // Settings, Plugins, Sync, History, Share, then Present
+    const settings = button('Settings'), plugins = button('Plugins'), sync = button('Sync'), history = button('History'), share = button('Share'), present = button('Present')
+    expect(settings && plugins && sync && history && share && present).toBeTruthy()
     expect(settings.compareDocumentPosition(plugins) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(plugins.compareDocumentPosition(sync) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(sync.compareDocumentPosition(share) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(sync.compareDocumentPosition(history) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(history.compareDocumentPosition(share) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(share.compareDocumentPosition(present) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
