@@ -1,10 +1,10 @@
 ---
-source: 74493ff7b9e5
+source: a51aa2de9640
 ---
 
 # Historique des versions
 
-**Historique** (à côté de Partager) conserve des versions d’une présentation auxquelles revenir, et montre ce qui a changé entre l’une d’elles et l’état actuel.
+**Historique** (à côté de Partager) conserve des versions d’une présentation auxquelles revenir, et montre ce qui a changé entre l’une d’elles et maintenant.
 
 ## Enregistrer et restaurer des versions
 
@@ -12,15 +12,7 @@ source: 74493ff7b9e5
 2. Saisissez un nom pour la version si vous le souhaitez (c’est facultatif), puis cliquez sur **Enregistrer**.
 3. Pour revenir à une version, cliquez sur **Restaurer** à côté de celle-ci.
 
-La restauration conserve la présentation telle qu’elle était juste avant, sous la forme d’une version nommée **Avant la restauration** : une restauration peut donc elle aussi être annulée.
-
-## Points de contrôle
-
-Vous n’êtes pas obligé d’enregistrer des versions pour revenir en arrière. Pendant que vous modifiez, Parallax conserve des **points de contrôle** : la présentation telle qu’elle était avant vos modifications, au plus un toutes les 10 minutes tant qu’elle change. Les modifications faites par les co-éditeurs, les agents IA et l’application de bureau comptent aussi. Chaque présentation conserve ses 30 derniers points de contrôle, et ils ne sont pas décomptés des versions que vous pouvez enregistrer. Dessiner sur les diapositives pendant une présentation n’en crée pas.
-
-Pour retrouver la présentation telle qu’elle était plus tôt, ouvrez **Historique**, repérez le point de contrôle correspondant à ce moment, puis cliquez sur **Comparer** pour le vérifier ou sur **Restaurer** pour y revenir.
-
-Une version est aussi enregistrée avant la première modification d’un agent IA après un certain temps, pour que ses modifications puissent elles aussi être annulées d’ici (voir [Collaborateurs IA](./ai-collaborators.md)).
+Une version est aussi enregistrée avant la première modification d’un agent IA depuis un moment, ce qui permet d’annuler ses modifications ici aussi (voir [Collaborateurs IA](./ai-collaborators.md)).
 
 ## Comparer des versions
 
@@ -28,57 +20,57 @@ Comparez deux versions pour voir précisément ce qui a changé : quelles diapos
 
 ## Ouvrir la comparaison
 
-Il existe deux façons de comparer des versions :
+Il y a deux façons de comparer des versions :
 
 ### Depuis les instantanés
 
 1. Ouvrez votre présentation dans l’éditeur.
 2. Choisissez **Historique**.
 3. À côté de chaque instantané enregistré, cliquez sur **Comparer**.
-4. La vue de comparaison s’ouvre et compare cet instantané à l’état actuel de votre présentation.
+4. Le comparateur s’ouvre et compare cet instantané avec l’état actuel de votre présentation.
 
-### Depuis l’historique Git
+### Depuis l’historique git
 
 1. Cliquez sur **Synchroniser** en haut à droite de l’éditeur et choisissez **Historique Git…**.
 2. À côté de chaque commit, cliquez sur **Comparer**.
-3. La vue de comparaison s’ouvre et compare la présentation à ce commit avec votre version actuelle.
+3. Le comparateur s’ouvre et compare la présentation telle qu’elle était à ce commit avec votre version actuelle.
 
 ::: tip
-Enregistrez un instantané avant d’apporter des modifications importantes, pour toujours disposer d’un point de comparaison. Les instantanés sont gratuits et instantanés.
+Enregistrez un instantané avant de faire de gros changements, pour toujours avoir un point de comparaison. Les instantanés sont gratuits et instantanés.
 :::
 
-## Lire la vue de comparaison
+## Lire le comparateur
 
-La vue de comparaison est une fenêtre divisée en deux volets :
+Le comparateur est une fenêtre en deux volets :
 
 ### Liste des diapositives (volet de gauche)
 
-Chaque diapositive de votre présentation apparaît avec une pastille de couleur indiquant son état :
+Chaque diapositive de votre présentation apparaît avec un point de couleur indiquant son état :
 
 | Couleur | Signification |
 |-------|---------|
-| Vert | La diapositive a été ajoutée (nouvelle dans la version actuelle) |
-| Rouge | La diapositive a été supprimée (n’existait que dans l’ancienne version) |
-| Orange | La diapositive a été modifiée (éléments ou propriétés changés) |
-| Gris | La diapositive est inchangée |
+| Vert | Diapositive ajoutée (nouvelle dans la version actuelle) |
+| Rouge | Diapositive supprimée (n’existait que dans l’ancienne version) |
+| Orange | Diapositive modifiée (éléments ou propriétés changés) |
+| Gris | Diapositive inchangée |
 
-L’en-tête affiche un résumé : nombre total de diapositives ajoutées, supprimées et modifiées.
+L’en-tête affiche un résumé : le total des diapositives ajoutées, supprimées et modifiées.
 
-Cliquez sur une diapositive de la liste pour afficher ses détails dans le volet de droite.
+Cliquez sur une diapositive de la liste pour voir ses détails dans le volet de droite.
 
-### Volet de détails (à droite)
+### Volet de détails (droite)
 
 Pour les **diapositives modifiées**, le volet affiche deux sections :
 
-**Propriétés de la diapositive** : les modifications de la diapositive elle-même (couleur d’arrière-plan, notes de l’orateur, transition, libellé de section).
+**Propriétés de la diapositive** — les changements apportés à la diapositive elle-même (couleur d’arrière-plan, notes de l’orateur, transition, libellé de section).
 
-**Modifications des éléments** : la liste de tous les éléments ajoutés, supprimés ou modifiés. Chaque entrée affiche :
+**Changements des éléments** — la liste de tous les éléments ajoutés, supprimés ou modifiés. Chaque entrée affiche :
 
-- Une icône indiquant le type de modification (déplacement, redimensionnement, modification du contenu, changement de style)
+- Une icône indiquant le type de changement (déplacement, redimensionnement, modification du contenu, changement de style)
 - Le type d’élément (texte, image, forme, etc.)
 - Un badge d’état
 
-Cliquez sur une ligne de modification d’élément pour la déplier et voir le détail des propriétés modifiées, par exemple :
+Cliquez sur une ligne de changement pour la déplier et voir le détail des propriétés modifiées, par exemple :
 
 ```
 x: 100 → 250
@@ -87,35 +79,35 @@ width: 400 → 600
 content changed (45 → 120 chars)
 ```
 
-## Catégories de modifications
+## Catégories de changements
 
-La comparaison classe les modifications des éléments dans ces catégories :
+Le comparateur classe les changements des éléments dans ces catégories :
 
 | État | Signification | Exemple |
 |--------|---------|---------|
 | **added** | L’élément existe dans la version actuelle mais pas dans l’ancienne | Ajout d’une nouvelle image |
 | **removed** | L’élément existait dans l’ancienne version mais a été supprimé | Suppression d’une zone de texte |
-| **moved** | La position (x, y) a changé | Élément déplacé à un nouvel endroit |
+| **moved** | La position (x, y) a changé | Élément glissé à un nouvel endroit |
 | **resized** | Les dimensions (largeur, hauteur) ont changé | Image élargie |
 | **content-changed** | Le contenu de l’élément a été modifié | Texte modifié, src de l’image remplacée |
-| **style-changed** | Des propriétés visuelles ont changé | Opacité, couleur de remplissage, arrondi des angles |
+| **style-changed** | Des propriétés visuelles ont changé | Opacité, couleur de remplissage, arrondi des bords |
 
-Si un élément a été à la fois déplacé et redimensionné, il apparaît comme « moved » (la modification spatiale la plus importante). Les modifications de contenu priment sur les changements de style.
+Si un élément a été à la fois déplacé et redimensionné, il apparaît comme « moved » (le changement spatial le plus important). Les changements de contenu priment sur les changements de style.
 
 ## Comment fonctionne la correspondance
 
-La comparaison associe les diapositives et les éléments grâce à leurs identifiants internes, et non à leur position ou à leur contenu. Cela signifie que :
+Le comparateur fait correspondre les diapositives et les éléments par leurs identifiants internes, et non par leur position ou leur contenu. Cela signifie que :
 
-- **Réordonner les diapositives** ne compte pas comme une modification : la comparaison reconnaît que la diapositive 3 est passée en position 1.
-- **Réordonner les éléments** (mettre au premier plan / à l’arrière-plan) modifie `zIndex`, ce qui apparaît comme un changement de style.
-- **Dupliquer une diapositive** crée une nouvelle diapositive avec de nouveaux identifiants : elle apparaît donc comme « ajoutée » (et non comme « copie modifiée de »).
+- **Réordonner des diapositives** ne compte pas comme un changement — le comparateur reconnaît que la diapositive 3 est passée en position 1.
+- **Réordonner des éléments** (mettre au premier plan / à l’arrière-plan) modifie `zIndex`, ce qui apparaît comme un changement de style.
+- **Dupliquer une diapositive** crée une nouvelle diapositive avec de nouveaux identifiants ; elle apparaît donc comme « added » (et non comme une copie modifiée).
 
 ::: tip
-Les petites différences de position dues aux nombres à virgule flottante (moins de 0,5 px) sont ignorées, pour éviter le bruit causé par les arrondis lors des déplacements.
+Les petits écarts de position en virgule flottante (moins de 0,5 px) sont ignorés, pour éviter le bruit dû aux arrondis lors des glissements.
 :::
 
 ## Conseils
 
-- **Vérification rapide après de grosses modifications** : enregistrez un instantané, faites vos modifications, puis comparez pour tout passer en revue avant de présenter.
-- **Relire les modifications d’un collègue** : si quelqu’un pousse des modifications vers votre dépôt GitHub partagé, récupérez l’historique Git et comparez son commit à votre version locale.
+- **Vérification rapide après de gros changements** : enregistrez un instantané, faites vos modifications, puis comparez pour tout passer en revue avant de présenter.
+- **Relire les changements d’un collègue** : si quelqu’un pousse sur votre dépôt GitHub partagé, récupérez l’historique git et comparez son commit avec votre version locale.
 - **Repérer les régressions** : si une présentation a changé d’aspect après une restauration depuis une sauvegarde, comparez pour voir quels éléments se sont décalés.

@@ -531,7 +531,7 @@
       "one": "슬라이드 {count}장",
       "other": "슬라이드 {count}장"
     },
-    "confirmRestore": "이 버전으로 복원할까요? 현재 상태의 프레젠테이션은 먼저 기록에 보관되므로 다시 되돌아갈 수 있습니다.",
+    "confirmRestore": "이 스냅샷을 복원할까요? 현재 변경 사항을 덮어씁니다.",
     "confirmRestoreCommit": "커밋 {sha}에서 복원할까요? 현재 변경 사항을 덮어씁니다.",
     "restoreFailed": "복원 실패: {error}",
     "restore": "복원",
@@ -539,9 +539,6 @@
     "versionHistory": "버전 기록",
     "snapshotNameOptional": "스냅샷 이름(선택 사항)",
     "noSnapshotsYet": "아직 스냅샷이 없습니다",
-    "checkpoint": "체크포인트",
-    "beforeRestoring": "복원 전",
-    "checkpointsHint": "체크포인트는 편집하는 동안 최대 10분마다 한 번씩, 그리고 복원할 때마다 그 전에 자동으로 보관됩니다. 최근 30개가 유지됩니다.",
     "compare": "비교",
     "deleteSnapshotTitle": "스냅샷 삭제",
     "gitHistory": "Git 기록",

@@ -560,7 +560,7 @@
       "one": "{count} trang chiếu",
       "other": "{count} trang chiếu"
     },
-    "confirmRestore": "Khôi phục phiên bản này? Bản trình bày ở trạng thái hiện tại sẽ được lưu vào Lịch sử trước, để bạn có thể quay lại.",
+    "confirmRestore": "Khôi phục bản lưu nhanh này? Các thay đổi hiện tại sẽ bị ghi đè.",
     "confirmRestoreCommit": "Khôi phục từ commit {sha}? Các thay đổi hiện tại sẽ bị ghi đè.",
     "restoreFailed": "Khôi phục thất bại: {error}",
     "restore": "Khôi phục",
@@ -568,9 +568,6 @@
     "versionHistory": "Lịch sử phiên bản",
     "snapshotNameOptional": "Tên bản lưu nhanh (không bắt buộc)",
     "noSnapshotsYet": "Chưa có bản lưu nhanh nào",
-    "checkpoint": "Điểm lưu",
-    "beforeRestoring": "Trước khi khôi phục",
-    "checkpointsHint": "Các điểm lưu được tự động giữ lại khi bạn chỉnh sửa, tối đa một điểm mỗi 10 phút, và trước mỗi lần khôi phục. 30 điểm lưu gần nhất được giữ lại.",
     "compare": "So sánh",
     "deleteSnapshotTitle": "Xóa bản lưu nhanh",
     "gitHistory": "Lịch sử Git",

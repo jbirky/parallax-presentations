@@ -414,27 +414,18 @@ class PgStorage extends StorageInterface {
       : { rows: [1] }
     if (!ownerCheck.rows.length) return []
     const { rows } = await this.query(
-      `SELECT id, label as name, created_at as "createdAt", kind,
+      `SELECT id, label as name, created_at as "createdAt",
         jsonb_array_length(COALESCE(data->'slides', '[]'::jsonb)) as "slideCount"
       FROM snapshots WHERE presentation_id = $1 ORDER BY created_at DESC`,
       [presentationId]
     )
-    return rows.map(({ kind, ...r }) => ({ ...r, ...(kind && { kind }), slideCount: parseInt(r.slideCount) || 0 }))
+    return rows.map(r => ({ ...r, slideCount: parseInt(r.slideCount) || 0 }))
   }
 
   async restoreSnapshot(presentationId, snapshotId, userId) {
     const { rows } = await this.query('SELECT data FROM snapshots WHERE id = $1 AND presentation_id = $2', [snapshotId, presentationId])
     if (!rows.length) return null
     const snapData = typeof rows[0].data === 'string' ? JSON.parse(rows[0].data) : rows[0].data
-    // The presentation as it is now, first, so the restore can be undone
-    // (migration 058), with a live document's latest edits. The checkpoint
-    // trigger then skips this change.
-    if (this.beforeRead) await this.beforeRead(presentationId)
-    await this.query(
-      `INSERT INTO snapshots (presentation_id, data, label, created_at, kind)
-       SELECT id, data - '{annotationSets,practiceRuns,version}'::text[], 'Before restoring', NOW(), 'restore'
-         FROM presentations WHERE id = $1`,
-      [presentationId])
     // The presentation keeps its present-mode ink and practice runs, which aren't part of a version
     const { annotationSets, practiceRuns, ...restored } = snapData
     return this.updatePresentation(presentationId, restored, userId)

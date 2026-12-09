@@ -87,22 +87,6 @@ describe('the editor, shared', () => {
     expect(share.compareDocumentPosition(present) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
-  it('opens version history from History, naming checkpoints by kind', async () => {
-    api.getSnapshots.mockResolvedValue([
-      { id: 'v3', name: 'Before restoring', kind: 'restore', createdAt: '2026-12-08T12:20:00Z', slideCount: 1 },
-      { id: 'v2', name: 'Checkpoint', kind: 'autosave', createdAt: '2026-12-08T12:10:00Z', slideCount: 1 },
-      { id: 'v1', name: 'Draft for Tuesday', createdAt: '2026-12-08T12:00:00Z', slideCount: 1 },
-    ])
-    await open('owner')
-    await act(async () => button('History').click())
-    expect(api.getSnapshots).toHaveBeenCalledWith('p1')
-    expect(el.textContent).toContain('Version History')
-    expect(el.textContent).toMatch(/Checkpoints are kept for you as you edit/)
-    const names = [...el.querySelectorAll('button')].filter(b => b.textContent.trim() === 'Restore')
-      .map(b => b.parentElement.firstElementChild.firstElementChild.textContent)
-    expect(names).toEqual(['Before restoring', 'Checkpoint', 'Draft for Tuesday'])
-  })
-
   // A header button's menu items (Share, Sync), after opening it
   async function headerMenu(name) {
     const b = button(name)

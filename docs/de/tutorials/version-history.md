@@ -1,10 +1,10 @@
 ---
-source: 74493ff7b9e5
+source: a51aa2de9640
 ---
 
 # Versionsverlauf
 
-**Verlauf** (neben Teilen) speichert Versionen einer Präsentation, zu denen du zurückkehren kannst, und zeigt, was sich zwischen einer Version und jetzt geändert hat.
+**Verlauf** (neben Teilen) speichert Versionen einer Präsentation, zu denen du zurückkehren kannst, und zeigt, was sich zwischen einer Version und dem aktuellen Stand geändert hat.
 
 ## Versionen speichern und wiederherstellen
 
@@ -12,15 +12,7 @@ source: 74493ff7b9e5
 2. Gib der Version bei Bedarf einen Namen (optional) und klicke auf **Speichern**.
 3. Um zu einer Version zurückzukehren, klicke daneben auf **Wiederherstellen**.
 
-Beim Wiederherstellen wird der Stand direkt davor als Version namens **Vor dem Wiederherstellen** gespeichert, sodass du auch eine Wiederherstellung rückgängig machen kannst.
-
-## Sicherungspunkte
-
-Du musst keine Versionen speichern, um zurückzugehen. Während du bearbeitest, legt Parallax **Sicherungspunkte** an: den Stand der Präsentation vor deinen Änderungen, höchstens einen alle 10 Minuten, solange sie sich ändert. Änderungen von Mitbearbeitenden, KI-Agenten und der Desktop-App zählen ebenfalls. Jede Präsentation behält ihre letzten 30 Sicherungspunkte, und diese zählen nicht zu den Versionen, die du speichern kannst. Zeichnen auf Folien während einer Präsentation erzeugt keinen Sicherungspunkt.
-
-Um zu einem früheren Stand zurückzukehren, öffne **Verlauf**, such den Sicherungspunkt aus etwa dieser Zeit und klicke auf **Vergleichen**, um ihn zu prüfen, oder auf **Wiederherstellen**, um zu ihm zurückzukehren.
-
-Außerdem wird vor der ersten Änderung eines KI-Agenten nach längerer Pause eine Version gespeichert, sodass du auch seine Änderungen hier rückgängig machen kannst (siehe [KI-Mitarbeitende](./ai-collaborators.md)).
+Bevor ein KI-Agent nach einer Weile zum ersten Mal etwas ändert, wird ebenfalls eine Version gespeichert, sodass du seine Änderungen auch hier rückgängig machen kannst (siehe [KI-Mitarbeiter](./ai-collaborators.md)).
 
 ## Versionen vergleichen
 
@@ -28,7 +20,7 @@ Vergleiche zwei beliebige Versionen, um genau zu sehen, was sich geändert hat: 
 
 ## Den Vergleich öffnen
 
-Es gibt zwei Wege, Versionen zu vergleichen:
+Es gibt zwei Möglichkeiten, Versionen zu vergleichen:
 
 ### Aus Snapshots
 
@@ -49,7 +41,7 @@ Speichere vor größeren Änderungen einen Snapshot, damit du immer einen Vergle
 
 ## Die Vergleichsansicht lesen
 
-Die Vergleichsansicht ist ein zweigeteiltes Dialogfenster:
+Die Vergleichsansicht ist ein zweigeteiltes Fenster:
 
 ### Folienliste (linker Bereich)
 
@@ -64,7 +56,7 @@ Jede Folie deiner Präsentation erscheint mit einem farbigen Statuspunkt:
 
 Die Kopfzeile zeigt eine Zusammenfassung: Anzahl der hinzugefügten, entfernten und geänderten Folien.
 
-Klicke in der Liste auf eine Folie, um ihre Details im rechten Bereich zu sehen.
+Klicke auf eine Folie in der Liste, um rechts ihre Details zu sehen.
 
 ### Detailbereich (rechts)
 
@@ -74,11 +66,11 @@ Für **geänderte Folien** zeigt der Bereich zwei Abschnitte:
 
 **Elementänderungen** – eine Liste aller Elemente, die hinzugefügt, entfernt oder geändert wurden. Jeder Eintrag zeigt:
 
-- Ein Symbol für die Art der Änderung (Verschieben, Größe ändern, Inhalt bearbeiten, Stil ändern)
+- Ein Symbol für die Art der Änderung (Verschieben, Größenänderung, Inhaltsänderung, Stiländerung)
 - Den Elementtyp (Text, Bild, Form usw.)
 - Ein Status-Badge
 
-Klicke auf eine Zeile mit einer Elementänderung, um sie aufzuklappen und die einzelnen Eigenschaftsunterschiede zu sehen, zum Beispiel:
+Klicke auf eine Zeile, um sie aufzuklappen und die einzelnen Eigenschaftsänderungen zu sehen, zum Beispiel:
 
 ```
 x: 100 → 250
@@ -95,27 +87,27 @@ Der Vergleich ordnet Elementänderungen diesen Kategorien zu:
 |--------|---------|---------|
 | **added** | Element ist in der aktuellen, aber nicht in der alten Version vorhanden | Neues Bild hinzugefügt |
 | **removed** | Element war in der alten Version vorhanden, wurde aber gelöscht | Textfeld entfernt |
-| **moved** | Position (x, y) geändert | Element an eine neue Stelle gezogen |
-| **resized** | Abmessungen (Breite, Höhe) geändert | Bild breiter gezogen |
+| **moved** | Position (x, y) hat sich geändert | Element an eine neue Stelle gezogen |
+| **resized** | Abmessungen (Breite, Höhe) haben sich geändert | Bild breiter gezogen |
 | **content-changed** | Inhalt des Elements wurde bearbeitet | Text geändert, Bildquelle ausgetauscht |
-| **style-changed** | Visuelle Eigenschaften geändert | Deckkraft, Füllfarbe, Eckenradius |
+| **style-changed** | Visuelle Eigenschaften haben sich geändert | Deckkraft, Füllfarbe, Eckenradius |
 
-Wurde ein Element sowohl verschoben als auch in der Größe geändert, erscheint es als „moved“ (die bedeutendste räumliche Änderung). Inhaltsänderungen haben Vorrang vor Stiländerungen.
+Wurde ein Element sowohl verschoben als auch in der Größe geändert, erscheint es als „moved“ (die bedeutendere räumliche Änderung). Inhaltsänderungen haben Vorrang vor Stiländerungen.
 
 ## So funktioniert die Zuordnung
 
-Der Vergleich ordnet Folien und Elemente anhand ihrer internen IDs zu, nicht nach Position oder Inhalt. Das bedeutet:
+Der Vergleich ordnet Folien und Elemente über ihre internen IDs zu, nicht über Position oder Inhalt. Das bedeutet:
 
-- **Folien umsortieren** zählt nicht als Änderung – der Vergleich erkennt, dass Folie 3 an Position 1 verschoben wurde.
+- **Folien umsortieren** zählt nicht als Änderung – der Vergleich erkennt, dass Folie 3 an Position 1 gerutscht ist.
 - **Elemente umsortieren** (in den Vordergrund / in den Hintergrund) ändert `zIndex` und erscheint als Stiländerung.
-- **Folie duplizieren** erzeugt eine neue Folie mit neuen IDs, daher erscheint sie als „added“ (nicht als „geänderte Kopie von“).
+- **Folie duplizieren** erzeugt eine neue Folie mit neuen IDs, daher erscheint sie als „added“ (nicht als geänderte Kopie).
 
 ::: tip
-Kleine Gleitkomma-Abweichungen in der Position (unter 0,5px) werden ignoriert, um Rauschen durch Rundungen beim Ziehen zu vermeiden.
+Kleine Gleitkommaabweichungen bei der Position (unter 0,5px) werden ignoriert, damit Rundungen beim Ziehen keine unnötigen Änderungen anzeigen.
 :::
 
 ## Tipps
 
-- **Schnelle Prüfung nach größeren Änderungen**: Speichere einen Snapshot, nimm deine Änderungen vor und vergleiche dann, um vor dem Präsentieren alles durchzusehen.
-- **Änderungen von Teammitgliedern prüfen**: Wenn jemand in dein gemeinsames GitHub-Repo pusht, hol dir den Git-Verlauf und vergleiche den Commit mit deiner lokalen Version.
-- **Fehler aufspüren**: Wenn eine Präsentation nach dem Wiederherstellen aus einem Backup anders aussieht, vergleiche, um zu sehen, welche Elemente sich verschoben haben.
+- **Schneller Check nach großen Änderungen**: Speichere einen Snapshot, nimm deine Änderungen vor und vergleiche dann, um vor dem Vortrag alles zu prüfen.
+- **Änderungen von Teammitgliedern prüfen**: Wenn jemand in dein gemeinsames GitHub-Repo pusht, lade den Git-Verlauf und vergleiche den Commit mit deiner lokalen Version.
+- **Ungewollte Änderungen finden**: Wenn eine Präsentation nach dem Wiederherstellen aus einem Backup anders aussieht, vergleiche, um zu sehen, welche Elemente sich verschoben haben.

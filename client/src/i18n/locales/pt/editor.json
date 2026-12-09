@@ -531,7 +531,7 @@
       "one": "{count} slide",
       "other": "{count} slides"
     },
-    "confirmRestore": "Restaurar esta versão? A apresentação como está agora é guardada antes no Histórico, para que você possa voltar a ela.",
+    "confirmRestore": "Restaurar este snapshot? As alterações atuais serão substituídas.",
     "confirmRestoreCommit": "Restaurar a partir do commit {sha}? As alterações atuais serão substituídas.",
     "restoreFailed": "A restauração falhou: {error}",
     "restore": "Restaurar",
@@ -539,9 +539,6 @@
     "versionHistory": "Histórico de versões",
     "snapshotNameOptional": "Nome do snapshot (opcional)",
     "noSnapshotsYet": "Nenhum snapshot ainda",
-    "checkpoint": "Ponto de restauração",
-    "beforeRestoring": "Antes de restaurar",
-    "checkpointsHint": "Pontos de restauração são guardados para você enquanto edita, no máximo um a cada 10 minutos, e antes de cada restauração. Os 30 mais recentes ficam guardados.",
     "compare": "Comparar",
     "deleteSnapshotTitle": "Excluir snapshot",
     "gitHistory": "Histórico do Git",

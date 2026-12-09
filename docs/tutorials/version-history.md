@@ -8,14 +8,6 @@
 2. Type a name for the version if you like (it's optional), and click **Save**.
 3. To go back to a version, click **Restore** next to it.
 
-Restoring keeps the presentation as it was just before, as a version named **Before restoring**, so a restore can be undone too.
-
-## Checkpoints
-
-You don't have to save versions to go back. As you edit, Parallax keeps **checkpoints**: the presentation as it was before your changes, at most one every 10 minutes while it's changing. Changes made by co-editors, AI agents and the desktop app count too. Each presentation keeps its latest 30 checkpoints, and they don't count toward the versions you can save. Drawing on slides while presenting doesn't make one.
-
-To go back to how the presentation was earlier, open **History**, find the checkpoint from around that time, and click **Compare** to check it or **Restore** to go back to it.
-
 A version is also saved before an AI agent's first change in a while, so its changes can be undone from here too (see [AI collaborators](./ai-collaborators.md)).
 
 ## Comparing versions

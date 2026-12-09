@@ -563,7 +563,7 @@
       "many": "{count} شريحة",
       "other": "{count} شريحة"
     },
-    "confirmRestore": "أتريد استعادة هذه النسخة؟ يُحفظ العرض التقديمي بحالته الحالية في السجل أولًا، لتتمكن من الرجوع إليه.",
+    "confirmRestore": "أتريد استعادة هذه اللقطة؟ ستُستبدل التغييرات الحالية.",
     "confirmRestoreCommit": "أتريد الاستعادة من الإيداع {sha}؟ ستُستبدل التغييرات الحالية.",
     "restoreFailed": "فشلت الاستعادة: {error}",
     "restore": "استعادة",
@@ -571,9 +571,6 @@
     "versionHistory": "سجل النسخ",
     "snapshotNameOptional": "اسم اللقطة (اختياري)",
     "noSnapshotsYet": "لا لقطات بعد",
-    "checkpoint": "نقطة حفظ",
-    "beforeRestoring": "قبل الاستعادة",
-    "checkpointsHint": "تُحفظ نقاط الحفظ تلقائيًا أثناء التحرير، بحد أقصى نقطة كل 10 دقائق، وقبل كل استعادة. وتُحتفظ بأحدث 30 نقطة.",
     "compare": "مقارنة",
     "deleteSnapshotTitle": "حذف اللقطة",
     "gitHistory": "سجل Git",

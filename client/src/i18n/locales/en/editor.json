@@ -550,7 +550,7 @@
       "one": "{count} slide",
       "other": "{count} slides"
     },
-    "confirmRestore": "Restore this version? The presentation as it is now is kept in History first, so you can go back to it.",
+    "confirmRestore": "Restore this snapshot? Current changes will be overwritten.",
     "confirmRestoreCommit": "Restore from commit {sha}? Current changes will be overwritten.",
     "restoreFailed": "Restore failed: {error}",
     "restore": "Restore",
@@ -558,9 +558,6 @@
     "versionHistory": "Version History",
     "snapshotNameOptional": "Snapshot name (optional)",
     "noSnapshotsYet": "No snapshots yet",
-    "checkpoint": "Checkpoint",
-    "beforeRestoring": "Before restoring",
-    "checkpointsHint": "Checkpoints are kept for you as you edit, at most one every 10 minutes, and before each restore. The latest 30 stay.",
     "compare": "Compare",
     "deleteSnapshotTitle": "Delete snapshot",
     "gitHistory": "Git History",

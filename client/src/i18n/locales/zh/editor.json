@@ -531,7 +531,7 @@
       "one": "{count} 张幻灯片",
       "other": "{count} 张幻灯片"
     },
-    "confirmRestore": "恢复此版本？演示文稿的当前状态会先保存在历史记录中，以便你随时恢复。",
+    "confirmRestore": "恢复此快照？当前的修改将被覆盖。",
     "confirmRestoreCommit": "从提交 {sha} 恢复？当前的修改将被覆盖。",
     "restoreFailed": "恢复失败：{error}",
     "restore": "恢复",
@@ -539,9 +539,6 @@
     "versionHistory": "版本历史",
     "snapshotNameOptional": "快照名称（可选）",
     "noSnapshotsYet": "还没有快照",
-    "checkpoint": "检查点",
-    "beforeRestoring": "恢复之前",
-    "checkpointsHint": "编辑时会自动为你保存检查点，最多每 10 分钟一个，每次恢复前也会保存一个。保留最近 30 个。",
     "compare": "比较",
     "deleteSnapshotTitle": "删除快照",
     "gitHistory": "Git 历史",

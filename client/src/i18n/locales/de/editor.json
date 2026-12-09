@@ -531,7 +531,7 @@
       "one": "{count} Folie",
       "other": "{count} Folien"
     },
-    "confirmRestore": "Diese Version wiederherstellen? Der aktuelle Stand der Präsentation wird vorher im Verlauf gesichert, sodass du zu ihm zurückkehren kannst.",
+    "confirmRestore": "Diesen Snapshot wiederherstellen? Aktuelle Änderungen werden überschrieben.",
     "confirmRestoreCommit": "Aus Commit {sha} wiederherstellen? Aktuelle Änderungen werden überschrieben.",
     "restoreFailed": "Wiederherstellen fehlgeschlagen: {error}",
     "restore": "Wiederherstellen",
@@ -539,9 +539,6 @@
     "versionHistory": "Versionsverlauf",
     "snapshotNameOptional": "Name des Snapshots (optional)",
     "noSnapshotsYet": "Noch keine Snapshots",
-    "checkpoint": "Zwischenstand",
-    "beforeRestoring": "Vor dem Wiederherstellen",
-    "checkpointsHint": "Zwischenstände werden beim Bearbeiten automatisch für dich gesichert, höchstens einer alle 10 Minuten, und vor jedem Wiederherstellen. Die letzten 30 bleiben erhalten.",
     "compare": "Vergleichen",
     "deleteSnapshotTitle": "Snapshot löschen",
     "gitHistory": "Git-Verlauf",

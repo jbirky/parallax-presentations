@@ -3850,8 +3850,6 @@ function draw() {
     return next
   })
   const clearGuides = () => { setGuides([]); setPresentation(p => p ? { ...p, guides: [] } : p) }
-  // A version's name in History: checkpoints (server migration 058) by kind
-  const versionName = snap => snap.kind === 'autosave' ? t('editor.history.checkpoint') : snap.kind === 'restore' ? t('editor.history.beforeRestoring') : snap.name
   const openHistory = async () => {
     setSnapshots(await api.getSnapshots(presentationId))
     setShowHistoryModal(true)
@@ -5038,7 +5036,6 @@ function draw() {
                 {t('common.save')}
               </button>
             </div>
-            <p style={{ margin: '-8px 0 12px', fontSize: 11, color: '#888' }}>{t('editor.history.checkpointsHint')}</p>
 
             <div style={{ flex: 1, overflow: 'auto' }}>
               {snapshots.length === 0 ? (
@@ -5047,7 +5044,7 @@ function draw() {
                 snapshots.map(snap => (
                   <div key={snap.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 10px', borderBottom: '1px solid #2a2a3e' }}>
                     <div style={{ flex: 1 }}>
-                      <div style={{ fontSize: 13, color: snap.kind ? '#a0a0b0' : '#e0e0e0', fontWeight: snap.kind ? 400 : 500 }}>{versionName(snap)}</div>
+                      <div style={{ fontSize: 13, color: '#e0e0e0', fontWeight: 500 }}>{snap.name}</div>
                       <div style={{ fontSize: 11, color: '#888' }}>
                         {new Date(snap.createdAt).toLocaleString(locale)} &middot; {t('editor.history.slides', { count: snap.slideCount })}
                       </div>
@@ -5058,7 +5055,7 @@ function draw() {
                       onClick={async () => {
                         const data = await api.getSnapshotData(presentationId, snap.id)
                         setDiffOldData(data)
-                        setDiffOldLabel(snap.kind ? `${versionName(snap)}, ${new Date(snap.createdAt).toLocaleString(locale)}` : snap.name || new Date(snap.createdAt).toLocaleString(locale))
+                        setDiffOldLabel(snap.name || new Date(snap.createdAt).toLocaleString(locale))
                         setShowDiffViewer(true)
                       }}
                     >

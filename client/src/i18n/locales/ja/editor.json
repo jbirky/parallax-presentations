@@ -531,7 +531,7 @@
       "one": "スライド {count} 枚",
       "other": "スライド {count} 枚"
     },
-    "confirmRestore": "このバージョンを復元しますか？現在のプレゼンテーションは先に履歴に保存されるため、あとで戻すことができます。",
+    "confirmRestore": "このスナップショットを復元しますか？現在の変更は上書きされます。",
     "confirmRestoreCommit": "コミット {sha} から復元しますか？現在の変更は上書きされます。",
     "restoreFailed": "復元できませんでした：{error}",
     "restore": "復元",
@@ -539,9 +539,6 @@
     "versionHistory": "バージョン履歴",
     "snapshotNameOptional": "スナップショット名（任意）",
     "noSnapshotsYet": "スナップショットはまだありません",
-    "checkpoint": "チェックポイント",
-    "beforeRestoring": "復元前",
-    "checkpointsHint": "チェックポイントは編集中に自動で保存されます（最大 10 分ごとに 1 回、および復元の前）。最新の 30 件が残ります。",
     "compare": "比較",
     "deleteSnapshotTitle": "スナップショットを削除",
     "gitHistory": "Git 履歴",
