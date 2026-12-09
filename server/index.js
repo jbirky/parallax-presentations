@@ -3979,14 +3979,13 @@ app.get('/share/:token', deckPageLimiter, requireValidId('token'), async (req, r
     const presentation = await storage.getSharedPresentation(req.params.token)
     if (!presentation) return res.status(404).send('Presentation not found or sharing disabled')
 
-    const ownerId = await storage.getPresentationOwner(presentation.id)
     // Its content in the viewer's language when it's translated into it; the
     // page's own words in theirs either way
     const lang = contentLang(req, presentation)
     rememberLang(req, res, presentation, lang)
     const origin = siteOrigin(req)
-    await cachedDeckPage(req, res, presentation, ['share', req.params.token, lang || '', origin, ownerId || ''], async () => {
-      const data = await deckData(presentation, ownerId)
+    await cachedDeckPage(req, res, presentation, ['share', req.params.token, lang || '', origin], async () => {
+      const data = await deckData(presentation, await storage.getPresentationOwner(presentation.id))
       const html = localizeLibraries(await generateRevealHTML(localizeDeck(presentation, lang), { notes: false, deckData: data, locale: viewerLocale(req), langMenu: langMenu(presentation, lang, `/share/${req.params.token}`) }))
       return { html: withHeadLinks(html, hreflangLinks(presentation, `${origin}/share/${req.params.token}`)), wantedData: readsData(presentation), deckData: data }
     })
@@ -4152,14 +4151,13 @@ app.get('/live/:id', deckPageLimiter, async (req, res) => {
     const presentation = await storage.getPresentation(session.presentationId, session.ownerId)
     if (!presentation) return res.status(404).send('Presentation not found')
 
-    const ownerId = (await storage.getPresentationOwner(presentation.id)) || session.userId
     // The audience's copy shows each poll with a link to answer it, never its
     // correct answers
     const live = { viewer: true, joinUrl: `${PUBLIC_ORIGIN}/j/${session.code}`, code: session.code }
     const lang = contentLang(req, presentation)
     rememberLang(req, res, presentation, lang)
-    await cachedDeckPage(req, res, presentation, ['live', session.code, lang || '', ownerId || ''], async () => {
-      const data = await deckData(presentation, ownerId)
+    await cachedDeckPage(req, res, presentation, ['live', session.code, lang || ''], async () => {
+      const data = await deckData(presentation, (await storage.getPresentationOwner(presentation.id)) || session.userId)
       const baseHtml = localizeLibraries(await generateRevealHTML(localizeDeck(presentation, lang), { notes: false, deckData: data, live, locale: viewerLocale(req), langMenu: langMenu(presentation, lang, `/live/${session.code}`) }))
       const liveScript = `
       <script>
