@@ -36,7 +36,7 @@ up)
   docker run -d --name parallax-load-app --network $NET -p 127.0.0.1:3010:3002 --cpuset-cpus="$CPUS" --memory=6g --memory-swap=6g \
     -v "$HERE":/load:ro -e PARALLAX_MODE=cloud -e PARALLAX_DB=postgres -e DATABASE_URL="$DB" -e NODE_ENV=production \
     -e PARALLAX_PUBLIC_URL=http://127.0.0.1:3010 -e CLERK_PUBLISHABLE_KEY=pk_test_Y2xlcmsubG9hZC50ZXN0JA -e CLERK_SECRET_KEY=sk_test_load \
-    -e PARALLAX_LIVE_DATASETS=off "$IMAGE" node /load/serve.js >/dev/null
+    -e PARALLAX_LIVE_DATASETS=off -e PARALLAX_ENCRYPTION_KEY="$(openssl rand -hex 32)" "$IMAGE" node /load/serve.js >/dev/null
   for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:3010/api/health && break; sleep 1; done
   BASE=http://127.0.0.1:3010 node "$HERE/setup.js" > "$OUT/config.json"
   echo "up: config in $OUT/config.json"
